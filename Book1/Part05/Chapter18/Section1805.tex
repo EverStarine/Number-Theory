@@ -1,0 +1,218 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 18.5 射线特征的 \(L\) 函数与非零性
+% 纲要位置：数论计划纲要.md，第 921 行。
+
+\section{射线特征的 \texorpdfstring{\(L\)}{\detokenize{L}} 函数与非零性}
+\label{n1:sec:1805}
+
+要数某个射线类中的素理想，可以先用一个特征给每个理想加权。取不同的特征，再利用正交关系组合这些加权和，就能挑出所求的类。先在有理数域上看一个只用正负号的权，了解加权后怎样改变级数在 \(1\) 附近的行为。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q\) 上，二次特征 \(\chi_5\) 在模 \(5\) 的剩余类 \(1,2,3,4\) 上分别取 \(1,-1,-1,1\)。每一类中不超过 \(X\) 的正整数都有 \(X/5+O(1)\) 个，所以对应的四个级数在 \(s=1\) 的留数均为 \(1/5\)。将第一、四类的级数相加，再减去第二、三类的级数，所得 \(L\) 函数的极点便消去了。数域的射线类有同样的性质。为证明消去极点后 \(L(1,\chi)\ne0\)，本节先把射线类的部分 \(\zeta\) 函数延拓到 \(\operatorname{Re}s>0\)，再比较若干 \(L\) 函数相乘时得到的 Euler 因子。
+
+% 纲要位置：数论计划纲要.md，第 923 行。
+\subsection{有限阶射线特征与部分 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数}
+\label{n1:subsec:1805:01}
+
+设 \(K\) 为数域，\(\mathfrak m=\mathfrak m_0\mathfrak m_\infty\) 为一个模。由\cref{n1:cor:ray-class-order}，射线类群 \(G=\operatorname{Cl}_{\mathfrak m}(K)\) 有限，故同态 \(\chi:G\to\mathbb C^\times\) 的值都是单位根。对与 \(\mathfrak m_0\) 互素的非零整理想 \(\mathfrak a\)，写 \(\chi(\mathfrak a)=\chi([\mathfrak a])\)；对其余非零整理想取值 \(0\)。
+
+\begin{definition}\label{n1:def:ray-character-l-function}
+	对 \(C\in G\) 和特征 \(\chi\)，在 \(\operatorname{Re}s>1\) 上定义模 \(\mathfrak m\) 的\term[shexianleibufenzeta]{射线类部分 \(\zeta\) 函数}[ray class partial zeta function]和\term[shexiantezhengl]{射线特征 \(L\) 函数}[ray class \(L\)-function]，分别为
+	\[
+		\zeta_{\mathfrak m}(s,C)=\sum_{[\mathfrak a]=C}(\mathrm N\mathfrak a)^{-s},
+		\qquad
+		L_{\mathfrak m}(s,\chi)=\sum_{\mathfrak a}
+		          \chi(\mathfrak a)(\mathrm N\mathfrak a)^{-s}.
+	\]
+	第一个和遍历位于 \(C\) 中的非零整理想，第二个和遍历全部非零整理想。
+\end{definition}
+
+两级数均可用 \(\zeta_K(\operatorname{Re}s)\) 控制。按射线类归组或按素理想分解，分别得到
+\begin{equation}\label{n1:eq:ray-l-fourier-euler}
+	L_{\mathfrak m}(s,\chi)
+	=\sum_{C\in G}\chi(C)\zeta_{\mathfrak m}(s,C)
+	=\prod_{\mathfrak p\nmid\mathfrak m_0}
+	 (1-\chi(\mathfrak p)(\mathrm N\mathfrak p)^{-s})^{-1}.
+\end{equation}
+特别地，平凡特征 \(\mathbf1\) 对应的函数为
+\[
+	\zeta_K^{\mathfrak m}(s)=L_{\mathfrak m}(s,\mathbf1)
+	=\zeta_K(s)\prod_{\mathfrak p\mid\mathfrak m_0}
+	    (1-(\mathrm N\mathfrak p)^{-s}).
+\]
+即使 \(\chi\) 已可由较小的模表示，式~\eqref{n1:eq:ray-l-fourier-euler}仍要删去当前模内的全部 Euler 因子。此处理想级数与模的约定也见\cite[第~V~章第~2~节，第~155~页]{Milne-CFT}。
+
+% 纲要位置：数论计划纲要.md，第 924 行。
+\subsection{非平凡特征的解析延拓范围}
+\label{n1:subsec:1805:02}
+
+为什么要把部分级数延拓到 \(1\) 的邻域以外？对实值特征，稍后要从模外平方理想的贡献中看出一个级数在 \(s=1/2\) 发散。这个级数在实数 \(s>1\) 时收敛，所以收敛横坐标落在 \([1/2,1]\) 内。要用 Landau 引理排除 \(L_{\mathfrak m}(1,\chi)=0\) 的可能，就要在这整个区间的邻域内掌握解析延拓。当 \(n=[K:\mathbb Q]>1\) 时，\secref{n1:sec:1802}的边界误差只保证能延拓到 \(\operatorname{Re}s>1-1/n\)。这一次给格点加上随各嵌入值的绝对值平滑衰减的高斯权，再对尺度积分，恢复原来的范数负幂。对加权格点和作 Fourier 展开时，零频项由格的余体积决定，其他频率的贡献则迅速衰减。
+
+\begin{theorem}\label{n1:thm:ray-partial-continuation}
+	设 \(K\) 为数域，\(\mathfrak m\) 为一个模。每个 \(\zeta_{\mathfrak m}(s,C)\) 在 \(\operatorname{Re}s>0\) 有亚纯延拓，唯一的极点是 \(s=1\) 处的单极点。各射线类在此的留数相同，均为
+	\[
+		\frac{\operatorname*{Res}_{s=1}\zeta_K(s)}{|\operatorname{Cl}_{\mathfrak m}(K)|}
+		    \prod_{\mathfrak p\mid\mathfrak m_0}(1-(\mathrm N\mathfrak p)^{-1}).
+	\]
+	因而每个非平凡射线特征的 \(L_{\mathfrak m}(s,\chi)\) 在这个半平面上全纯。
+\end{theorem}
+\begin{proof}
+	先在 \(C\) 中选一个与 \(\mathfrak m_0\) 互素的非零整理想 \(\mathfrak b\)。为此，从任一分式理想代表 \(\mathfrak a\in I^{\mathfrak m}\) 出发。它在模内各素理想处的指数为零，所以分母理想 \(\{\beta\in\mathcal O_K:\beta\mathfrak a\subseteq\mathcal O_K\}\) 与 \(\mathfrak m_0\) 互素。由中国剩余定理，可在分母理想中选一个模 \(\mathfrak m_0\) 同余于 \(1\) 的元素。再加上属于这两个理想之交的充分大的正有理整数，使它非零且在全部实位置为正。这样得到的元素满足射线条件，将它生成的主理想乘以 \(\mathfrak a\)，就得到所需的 \(\mathfrak b\)。类 \(C\) 中的非零整理想恰好是 \((\alpha)\mathfrak b\)，其中 \(\alpha\) 满足
+	\[
+		0\ne\alpha\in 1+\Lambda,\qquad
+		\Lambda=\mathfrak m_0\mathfrak b^{-1},\qquad
+		v(\alpha)>0\quad(v\in S=\mathfrak m_\infty).
+	\]
+	这里 \(\alpha\in\mathfrak b^{-1}\) 表示整理想条件。因为 \(1\in\mathfrak b^{-1}\) 且 \(\mathfrak b\) 与模互素，再要求 \(\alpha-1\) 在模内各处具有指定的整除性，就等于要求 \(\alpha-1\in\Lambda\)。两个这样的 \(\alpha\) 给出同一理想当且仅当它们相差射线单位 \(u\in E=E_{\mathfrak m,1}\)。
+
+	先将实符号条件写成几个符号函数的线性组合。对 \(J\subseteq S\) 记
+	\[
+		\eta_J(\alpha)=\prod_{v\in J}\operatorname{sgn}(v(\alpha)).
+	\]
+	在 \(S\) 处全为正的示性函数等于 \(2^{-|S|}\sum_{J\subseteq S}\eta_J\)。射线单位 \(u\in E\) 满足 \(u-1\in\mathfrak m_0\subseteq\Lambda\)，且 \(u\Lambda=\Lambda\)，故乘以 \(u\) 保持陪集 \(1+\Lambda\)。又因 \(u\) 在 \(S\) 上为正，\(\eta_J(u\alpha)=\eta_J(\alpha)\)。令
+	\[
+		Z_J(s)=\sum_{\substack{0\ne\alpha\in1+\Lambda\\\bmod\,E}}
+		     \eta_J(\alpha)\,|\operatorname N_{K/\mathbb Q}\alpha|^{-s}.
+	\]
+	这里对每个 \(E\)-轨道取一项。即使暂时放开符号条件，每个理想的轨道原像数也至多为 \([\mathcal O_K^\times:E]\)，由式~\eqref{n1:eq:ray-unit-exact}此数有限，故在 \(\operatorname{Re}s>1\) 绝对收敛。由生成元的描述，
+	\begin{equation}\label{n1:eq:ray-sign-projection}
+		\zeta_{\mathfrak m}(s,C)
+		=2^{-|S|}(\mathrm N\mathfrak b)^{-s}\sum_{J\subseteq S} Z_J(s).
+	\end{equation}
+
+	要把每个符号权 \(\eta_J\) 写进一个光滑函数，可以用 \(\prod_{v\in J}x_v\) 提供符号，在后续的尺度积分中消去这个乘积的大小。为此在 Minkowski 空间 \(V=\mathbb R^{r_1}\times\mathbb C^{r_2}\) 中，实、复位置的权数分别取 \(d_v=1,2\)，令 \(n=\sum_{v\mid\infty}d_v\)。写 \(x_v\) 为局部坐标，\(|x|^2=\sum_v |x_v|^2\)，取
+	\[
+		f_J(x)=\left(\prod_{v\in J}x_v\right)e^{-\pi|x|^2}.
+	\]
+	令 \(t=(t_v)_{v\mid\infty}\) 的各分量均为正实数，记 \(tx=(t_vx_v)_v\)，
+	\(r=\prod_v t_v^{d_v}\)，\(\mathrm{d}^\times t=\prod_v \mathrm{d}t_v/t_v\)。对 \(\operatorname{Re}s>0\) 和单个非零 \(\alpha\in K\)，在各坐标作代换 \(z=\pi t_v^2|v(\alpha)|^2\)，得到
+	\[
+		\int f_J(t\alpha)r^s\,\mathrm{d}^\times t
+		=G_J(s)\eta_J(\alpha)|\operatorname N_{K/\mathbb Q}\alpha|^{-s},\qquad
+		G_J(s)=\prod_{v\mid\infty}\frac{\Gamma((d_vs+\epsilon_v)/2)}
+		                         {2\pi^{(d_vs+\epsilon_v)/2}},
+	\]
+	积分遍历全部正尺度。若 \(v\in J\)，取 \(\epsilon_v=1\)，其余取 \(0\)。事实上，\(\mathrm{d}t_v/t_v=\mathrm{d}z/(2z)\)，而 \(v\in J\) 时多出的 \(t_v v(\alpha)\) 等于 \(\operatorname{sgn}(v(\alpha))\sqrt{z/\pi}\)，这就给出各处的 Gamma 因子。
+
+	下面说明 \(G_J(s)\) 在 \(\operatorname{Re}s>0\) 上全纯且无零点。对 \(\operatorname{Re}z>0\)，积分 \(\Gamma(z)=\int_0^\infty x^{z-1}e^{-x}\,\mathrm{d}x\) 局部一致绝对收敛，故全纯。将 \(e^{-x}\) 换成在 \([0,k]\) 上的 \((1-x/k)^k\)，区间外取零。因 \(0\le(1-x/k)^k\le e^{-x}\)，可用控制收敛定理取极限。对替换后的积分逐次分部积分，将 \(k\) 次幂降到零次，得到
+	\[
+		\Gamma(z)=\lim_{k\to\infty}
+		\frac{k!\,k^z}{z(z+1)\cdots(z+k)}\qquad(\operatorname{Re}z>0).
+	\]
+	将极限中的分式写成
+	\[
+		\frac1z\exp\left(z\log k-\sum_{j=1}^k\log(1+z/j)\right),
+	\]
+	其中各对数在右半平面取主值。因 \(\log(1+z/j)-z/j=O_z(j^{-2})\)，且 \(\sum_{j=1}^k 1/j-\log k\) 单调递减而有下界，指数有有限极限。所以 \(\Gamma(z)\ne0\)，从而 \(G_J(s)\ne0\)。
+
+	写 \(\log t_v=y_v+n^{-1}\log r\)，则 \(\sum_v d_vy_v=0\)。对 \(u\in E\)，把式~\eqref{n1:eq:unit-log-map}中的第 \(v\) 个坐标除以 \(d_v\)，就得到 \(\log|v(u)|\)。由\cref{n1:thm:dirichlet-unit}及 \(E\) 的有限指数，\((\log|v(u)|)_v\)（\(u\in E\)）在这个超平面中组成满格，核为 \(E\) 的单位根群，其阶记为 \(w_E\)。在此超平面上取常数测度 \(\mathrm{d}y\)，使 \(\mathrm{d}^\times t=\mathrm{d}y\,\mathrm{d}r/r\)，并固定该格的半开基本平行多面体 \(P\)。这些选择对所有射线类相同。对每个 \(E\)-轨道选定代表后，上一积分的对数尺度变量遍历整个超平面。将超平面分成 \(P\) 的格平移，每次固定积分区域 \(P\)，改将对应的单位乘到轨道代表上。再对各个轨道求和，得到
+	\begin{equation}\label{n1:eq:ray-unfolded-gaussian}
+		w_E G_J(s) Z_J(s)
+		=\int_0^\infty\int_P
+		     \sum_{0\ne\alpha\in1+\Lambda} f_J(t\alpha)\,\mathrm{d}y\,r^s\frac{\mathrm{d}r}{r}.
+	\end{equation}
+	事实上，把 \(\alpha\) 换成 \(u\alpha\) 相当于把 \(t_v\) 换成 \(|v(u)|t_v\)。复坐标的转动不改变高斯函数，而 \(J\) 内的实嵌入上 \(u\) 均为正。每个对数格点对应 \(w_E\) 个单位，这就解释了左边的倍数。当 \(\sigma=\operatorname{Re}s>1\) 时，先将被积函数换为绝对值，按轨道逐项积分，得到 \(w_E G_J(\sigma)Z_{\varnothing}(\sigma)<\infty\)，故上述交换合法。
+
+	下面估计式~\eqref{n1:eq:ray-unfolded-gaussian}在 \(r\) 的两端。因 \(P\) 有界，所有 \(t_v/r^{1/n}\) 及其倒数都有界。\(r\to\infty\) 时，陪集中的非零格点与原点有正距离，故格点和一致为 \(O(e^{-c r^{2/n}})\)，其中 \(c>0\)。确实，半径 \(R\ge1\) 的球至多含 \(O(R^n)\) 个格点，把互不相交的小等半径球放在这些点上即可见这一点；逐层求和就能用高斯衰减吸收多项式因子。
+
+	当 \(r\to0\) 时，先对整个陪集 \(1+\Lambda\) 求和。若陪集含原点，最后再减去原点项。用实部、虚部坐标的欧氏内积定义对偶格 \(\Lambda^*=\{\xi:\langle\xi,\lambda\rangle\in\mathbb Z\;(\lambda\in\Lambda)\}\)。固定 \(t\)，令
+	\[
+		\Phi_t(x)=\sum_{\lambda\in\Lambda}f_J\bigl(t(x+\lambda)\bigr).
+	\]
+	由上面的格点数估计和高斯衰减，该和在 \(x\) 的每个有界集上一致收敛，因而是连续的 \(\Lambda\)-周期函数。计算它的 Fourier 系数时，可在格的基本域上逐项积分。因 \(\xi\in\Lambda^*\)，指数因子在平移一个格向量后保持不变。拼合所有平移后的基本域，\(\xi\) 的系数便是
+	\[
+		\frac{1}{\operatorname{covol}(\Lambda)}
+			\int_V f_J(tx)e^{-2\pi i\langle\xi,x\rangle}\,\mathrm{d}x.
+	\]
+	代换 \(z=tx\) 后，体积元给出 \(r^{-1}\)，因为 \(r=\prod_v t_v^{d_v}\) 是 \(t\) 的实行列式。又因 \(t\) 在实坐标中是对角缩放，\(\langle\xi,t^{-1}z\rangle=\langle t^{-1}\xi,z\rangle\)，所以积分为 \(r^{-1}\widehat f_J(t^{-1}\xi)\)，其中 \(\widehat f(\xi)=\int_V f(z)e^{-2\pi i\langle\xi,z\rangle}\,\mathrm{d}z\)。一维高斯函数 \(e^{-\pi x^2}\) 的 Fourier 变换 \(g\) 满足 \(g(0)=1\)，这可将高斯积分平方后改用极坐标算出。对 Fourier 积分求导，再分部积分，得 \(g'(\xi)=-2\pi\xi g(\xi)\)，所以 \(g(\xi)=e^{-\pi\xi^2}\)。逐坐标相乘即得多维公式。原函数乘以一个坐标，对应于 Fourier 变换在该坐标上求导再乘以 \(-1/(2\pi i)\)。因此 \(\widehat f_J\) 是多项式乘高斯函数，所得 Fourier 级数绝对且一致收敛。
+
+	这个级数的和与 \(\Phi_t\) 之差是连续周期函数，全部 Fourier 系数为零。为看出这个差恒为零，先用格基作坐标变换，使差函数在每个坐标上都以 \(1\) 为周期。取
+	\[
+		K_N(u)=\frac1N\left|\sum_{j=0}^{N-1}e^{2\pi iju}\right|^2 .
+	\]
+	这是非负三角多项式，展开平方可见它在一个周期上的积分为 \(1\)。在距整数至少 \(\delta>0\) 处，由几何级数公式有 \(K_N(u)=O_\delta(1/N)\)。记差函数为 \(D\)。对固定的 \(x\)，在单位立方体上把 \(D(x-u)\) 乘以 \(\prod_{j=1}^n K_N(u_j)\) 后对 \(u\) 积分。将权函数展开，所得积分是 \(D\) 的 Fourier 系数的线性组合，因而为零。另一方面，权的总质量为 \(1\)，且在任一坐标距整数至少 \(\delta\) 的部分上总质量趋于零。由差函数的一致连续性，加权平均趋于差函数本身，故差函数恒为零。在 \(1\) 的嵌入向量处求值，得到
+	\[
+		\sum_{\alpha\in1+\Lambda} f_J(t\alpha)
+		=\frac{1}{r\operatorname{covol}(\Lambda)}
+		  \sum_{\xi\in\Lambda^*}e^{2\pi i\langle\xi,1\rangle}
+		   \widehat f_J(t^{-1}\xi).
+	\]
+	因 \(P\) 有界，存在 \(c>0\) 使 \(|t^{-1}\xi|\ge c r^{-1/n}|\xi|\) 对所有 \(y\in P\) 成立。把多项式因子吸收到高斯衰减中，各非零频率的绝对值可用 \(r^{-1}\exp(-c_1r^{-2/n}|\xi|^2)\) 的常数倍控制，其中 \(c_1>0\)。非零对偶格点的长度有正下界。分出一半指数用这个下界，剩下一半在 \(0<r\le1\) 时由收敛的格上高斯和控制，即知所有非零频率的总贡献为 \(O(r^{-1}e^{-c_2r^{-2/n}})\)，其中 \(c_2>0\)。这个界对 \(y\in P\) 一致，且对每个 \(A>0\) 都是 \(O(r^A)\)。零频系数中，\(J\ne\varnothing\) 时被积函数在某个实坐标上为奇函数，故 \(\widehat f_J(0)=0\)；\(J=\varnothing\) 时各个一维高斯积分为 \(1\)，故 \(\widehat f_\varnothing(0)=1\)。
+
+	因此当 \(0<r\le1\) 时，式~\eqref{n1:eq:ray-unfolded-gaussian}中的非零格点和为
+	\[
+		\frac{\widehat f_J(0)}{r\operatorname{covol}(\Lambda)}
+		-\mathbf1_{\{0\in1+\Lambda\}} f_J(0)+O(r^A).
+	\]
+	第二项在 \(\operatorname{Re}s>0\) 可积，误差项与大尺度一端的积分在此半平面局部一致收敛，均全纯。第一项积分给出
+	\(\operatorname{vol}(P)\widehat f_J(0)/(\operatorname{covol}(\Lambda)(s-1))\)。
+	代回式~\eqref{n1:eq:ray-sign-projection}，只有 \(J=\varnothing\) 贡献极点，留数为正。它与代表 \(\mathfrak b\) 有关的因子只有 \((\mathrm N\mathfrak b\,\operatorname{covol}(\Lambda))^{-1}\)。由\cref{n1:prop:ideal-covolume}，
+	\(\operatorname{covol}(\Lambda)=\operatorname{covol}(\mathcal O_K)\,\mathrm N\mathfrak m_0/\mathrm N\mathfrak b\)，所以各类留数相同。对所有类求和得到 \(\zeta_K^{\mathfrak m}\)，便求得定理中的留数。最后，对非平凡 \(\chi\) 有 \(\sum_{C\in G}\chi(C)=0\)，这可由选择一个 \(\chi(D)\ne1\) 并将求和指标平移 \(C\mapsto DC\) 看出。式~\eqref{n1:eq:ray-l-fourier-euler}中的留数完全抵消。
+\end{proof}
+
+取 \(K=\mathbb Q\)、\(\mathfrak m=5\infty\) 作一次检验。对四个射线类分别取代表 \(\mathfrak b=(b)\)，其中 \(b=1,2,3,4\)，则 \(\Lambda=(5/b)\mathbb Z\)。这里 \(E=\{1\}\)，\(P\) 为一个点且体积取 \(1\)，又有 \(G_\varnothing(1)=\Gamma(1/2)/(2\sqrt\pi)=1/2\)。式~\eqref{n1:eq:ray-sign-projection}的符号投影贡献 \(1/2\)，所以每一类的留数均为 \(b^{-1}/(2\cdot(1/2)\cdot(5/b))=1/5\)。四类相加得到 \(4/5\)，正是 \((1-5^{-s})\zeta_{\mathbb Q}(s)\) 在 \(1\) 处的留数。
+
+% 纲要位置：数论计划纲要.md，第 925 行。
+\subsection{实值与非实值特征}
+\label{n1:subsec:1805:03}
+
+若 \(\chi\) 有非实值，则 \(\bar\chi\ne\chi\)。由原级数逐项共轭及延拓的唯一性，
+\[
+	L_{\mathfrak m}(\bar s,\bar\chi)=\overline{L_{\mathfrak m}(s,\chi)}.
+\]
+于是 \(s=1\) 若是一个零点，就同时是两个不同因子的零点。将全部特征的 \(L\) 函数相乘时，只有平凡特征提供一个单极点，一个共轭对的零点便足以让整个乘积趋于零。若 \(\chi\) 是非平凡实特征，它在 \(G\) 上只取 \(1,-1\)，与自身共轭。它的一个零点可能恰好消去那个单极点，这时还要从级数系数中另找矛盾。
+
+\begin{example}\label{n1:exm:quartic-ray-character-five}
+	在 \(\mathbb Q\) 的模 \(5\infty\) 上，以正生成元取模 \(5\) 来表示射线类。取 \(\chi(2)=i\)，则 \(\chi(1)=1,\ \chi(4)=-1,\ \chi(3)=-i\)。按长度 \(5\) 分组，得到
+	\[
+		L_{5\infty}(1,\chi)=
+		\sum_{k\ge0}\left(\frac1{5k+1}-\frac1{5k+4}\right)
+		+i\sum_{k\ge0}\left(\frac1{5k+2}-\frac1{5k+3}\right).
+	\]
+	对实数 \(1\le s\le2\)，将分母换为相应的 \(s\) 次幂，每个差由中值定理估为 \(O((k+1)^{-2})\)，故可从 \(s>1\) 令 \(s\downarrow1\)。两组级数中每个括号都为正，所以所得 \(L\) 值的实部和虚部都大于零。对共轭特征 \(\bar\chi\)，实部相同，虚部取相反数。若将同一特征拉回到模 \(20\infty\)，则还应删去 \(2\) 处的 Euler 因子，函数值多出因子 \(1-i/2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 926 行。
+\subsection{正性和乘积引理}
+\label{n1:subsec:1805:04}
+
+\begin{lemma}\label{n1:lem:ray-l-positive-products}
+	令 \(\widehat G\) 为模 \(\mathfrak m\) 的全部射线特征。对实数 \(\sigma>1\)，有
+	\(\prod_{\psi\in\widehat G}L_{\mathfrak m}(\sigma,\psi)\ge1\)。
+	若 \(\chi\) 是实特征，则 \(\zeta_K^{\mathfrak m}(s)L_{\mathfrak m}(s,\chi)\) 在 \(\operatorname{Re}s>1\) 的理想级数具有非负系数，每个与 \(\mathfrak m_0\) 互素的平方理想的系数至少为 \(1\)。
+\end{lemma}
+\begin{proof}
+	对每个 Euler 因子取由幂级数 \(-\log(1-z)=\sum_{j\ge1}z^j/j\) 给出的对数。因 \(\sigma>1\)，各素理想上的对数级数绝对可和。所有特征的这些对数之和为
+	\[
+		\sum_{\mathfrak p\nmid\mathfrak m_0}\sum_{j\ge1}
+		\frac{\sum_{\psi\in\widehat G}\psi([\mathfrak p]^j)}
+		     {j(\mathrm N\mathfrak p)^{j\sigma}} .
+	\]
+	由有限交换群的特征正交性，分子在 \([\mathfrak p]^j=1\) 时为 \(|G|\)，其余为 \(0\)。确实，将 \(G\) 分解成循环群的直积以后，每个因子上的特征和都是有限几何级数。因此上式是非负实数，取指数即得第一个不等式。
+
+	对第二个乘积，在每个 \(\mathfrak p\nmid\mathfrak m_0\) 处令 \(X=(\mathrm N\mathfrak p)^{-s}\)。当 \(\chi(\mathfrak p)=1\) 时，局部因子是 \((1-X)^{-2}=\sum_{j\ge0}(j+1)X^j\)；当 \(\chi(\mathfrak p)=-1\) 时，因子是 \((1-X^2)^{-1}=\sum_{j\ge0}X^{2j}\)。各系数非负，偶数次项的系数至少为 \(1\)。由理想的唯一分解，乘开 Euler 乘积就得到所述的两个系数性质。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 927 行。
+\subsection{\texorpdfstring{\(s=1\)}{s=1} 处的非零性}
+\label{n1:subsec:1805:05}
+
+\begin{theorem}\label{n1:thm:ray-character-nonvanishing}
+	设 \(K\) 为数域，\(\chi\) 为模 \(\mathfrak m\) 的非平凡射线特征，则 \(L_{\mathfrak m}(1,\chi)\ne0\)。若 \(\chi\) 取实值，则 \(L_{\mathfrak m}(1,\chi)>0\)。
+\end{theorem}
+\begin{proof}
+	先设 \(\chi\ne\bar\chi\)。若 \(L_{\mathfrak m}(1,\chi)=0\)，则 \(L_{\mathfrak m}(1,\bar\chi)=0\)。由\cref{n1:thm:ray-partial-continuation}，平凡特征只提供一个单极点，其余因子均全纯。于是全部特征的乘积在实轴上当 \(\sigma\downarrow1\) 时趋于零，这与\cref{n1:lem:ray-l-positive-products}给出的下界 \(1\) 矛盾。
+
+	设 \(\chi=\bar\chi\)。若 \(L_{\mathfrak m}(1,\chi)=0\)，乘积
+	\(F(s)=\zeta_K^{\mathfrak m}(s)L_{\mathfrak m}(s,\chi)\) 在 \(1\) 处的奇点可去，因而在 \(\operatorname{Re}s>0\) 全纯。把它的系数按理想范数归组，得到非负系数的普通 Dirichlet 级数。此级数在 \(\sigma>1\) 收敛，而在 \(\sigma=1/2\) 时，仅取模外理想 \(\mathfrak a\) 的平方 \(\mathfrak a^2\)，各项之和就至少为
+	\[
+		\sum_{(\mathfrak a,\mathfrak m_0)=1}
+		(\mathrm N\mathfrak a^2)^{-1/2}
+		=\sum_{(\mathfrak a,\mathfrak m_0)=1}(\mathrm N\mathfrak a)^{-1}
+		=+\infty .
+	\]
+	若最后这个级数收敛，由于各项非负，其和就是 \(\zeta_K^{\mathfrak m}(\sigma)\) 在 \(\sigma>1\) 上的一个上界，与它在 \(1\) 处有正留数的单极点矛盾。于是 \(F\) 的级数有有限收敛横坐标 \(\sigma_c\in[1/2,1]\)。按\cref{n1:lem:landau-positive-series}，实点 \(\sigma_c\) 必是奇点，与上面的全纯性矛盾。因每个实 Euler 因子在 \(\sigma>1\) 上都为正，令 \(\sigma\downarrow1\)，所得非零极限必为正数。
+\end{proof}
+
+特别地，对实数 \(\sigma>1\)，各非平凡特征的 Euler 对数在 \(\sigma\downarrow1\) 时都有界。事实上，在 \(1\) 的充分小圆盘内，可为全纯无零点的 \(L_{\mathfrak m}(s,\chi)\) 选定一个全纯对数。它在实区间上与由 Euler 乘积确定的对数相差一个固定的 \(2\pi i\) 的整数倍。这给\hyperref[n1:sec:1806]{下一节}按射线类分离素理想的和提供了所需的界。

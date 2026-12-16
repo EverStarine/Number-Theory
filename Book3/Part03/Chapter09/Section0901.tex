@@ -1,0 +1,139 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 9.1 概形的构造
+% 纲要位置：数论计划纲要.md，第 3158 行。
+
+\section{概形的构造}
+\label{n3:sec:0901}
+
+整数既可以看作有理数，也可以取模 \(p\)。这两个环同态 \(\mathbb Z\to\mathbb Q\) 和 \(\mathbb Z\to\mathbb F_p\) 的核分别是 \((0)\) 和 \((p)\)。两类理想都是素理想，可以把它们作为同一空间的点。再看分数 \(1/6\)：它在 \(\mathbb Q\) 中有定义，模五也可以取值，因为 \(6\) 模五可逆；模二和模三却无法取值。这个例子提示我们把 \(6\) 不变成零的点组成一个开集，并在上面允许以 \(6\) 为分母。本节对任意含幺交换环作这种构造，环同态均保持幺元。
+
+% 纲要位置：数论计划纲要.md，第 3160 行。
+% 纲要条目：Zariski 开集和结构层
+\subsection{素谱的拓扑与结构层}
+\label{n3:subsec:0901:01}
+
+环 \(A\) 的全体素理想构成它的\term[supu]{素谱}[prime spectrum]，记为 \(\operatorname{Spec}A\)。\symidx{\(\operatorname{Spec}A\)：环的素谱}对理想 \(I\subset A\)，令 \(V(I)\) 为所有包含 \(I\) 的素理想组成的集合。因为 \(V(0)\) 是全谱，\(V(A)\) 为空集，且
+\[
+    V(I)\cup V(J)=V(IJ),\qquad
+    \bigcap_\alpha V(I_\alpha)=V\Bigl(\sum_\alpha I_\alpha\Bigr),
+\]
+这些集合恰可取作一族拓扑闭集。所得拓扑称为\term[Zariskituopu]{Zariski 拓扑}[Zariski topology]。\footnote{奥斯卡·扎里斯基（Oscar Zariski，1899--1986），研究代数簇的局部环、奇点和双有理变换。}
+
+\ProseParagraphBreak
+
+对 \(f\in A\)，写 \(D(f)=\{\mathfrak p:f\notin\mathfrak p\}\)。因为 \(V(I)\) 的补集等于 \(\bigcup_{f\in I}D(f)\)，而 \(D(f)\cap D(g)=D(fg)\)，这些\term[jibenkaiji]{基本开集}[distinguished open]构成开集基。
+
+\ProseParagraphBreak
+
+对每个 \(\mathfrak p\in D(f)\)，\(f\) 在 \(\operatorname{Frac}(A/\mathfrak p)\) 中都非零，因而可以用它作分母。我们把局部化 \(A_f=A[1/f]\) 配给 \(D(f)\)，称其中的元素为这个开集上的\term[jiemian]{截面}[section]。若 \(D(g)\subset D(f)\)，则 \(A_g\) 的每个素理想对应于 \(D(g)\) 中的一点，故 \(f\) 在 \(A_g\) 中不属于任何极大理想，是单位。由局部化的泛性质即得限制映射 \(A_f\to A_g\)。
+
+\ProseParagraphBreak
+
+若两个基本开集上的分式在交集上相同，能否在两者的并集上把它们看作同一个截面的限制？一般地，给每个开集 \(U\) 配一个环，给每个包含 \(V\subset U\) 配一个限制同态，要求从 \(U\) 到自身的限制是恒等映射，逐次限制和直接限制相同，就得到环的\term[yuceng]{预层}[presheaf]。如果一个开集的任意开覆盖上，所有在两两交集上限制相等的截面都能黏合成该开集上的唯一截面，就称它为\term[huanceng]{环层}[sheaf of rings]。下面先对基本开集的覆盖验证黏合性质。
+\begin{lemma}\label{n3:lem:principal-open-sheaf}
+ 在 \(\operatorname{Spec}A\) 的任意基本开覆盖 \(D(f)=\bigcup_i D(g_i)\) 上，若各个 \(A_{g_i}\) 的截面在两两交集上相等，就有唯一的 \(A_f\) 中的截面限制为它们。
+\end{lemma}
+\begin{proof}
+ 以 \(B=A_f\) 代替 \(A\)，在 \(B\) 中记 \(g_i\) 的像为 \(u_i\)。若所有 \(u_i\) 生成真理想，一个包含它的极大理想就不属于任何 \(D(u_i)\)，与覆盖条件矛盾。因此 \(1\) 是有限多个 \(u_i\) 的线性组合，相应的开集已覆盖 \(\operatorname{Spec} B\)。暂取这一有限覆盖。对任意正整数 \(N\)，这些 \(u_i^N\) 也生成单位理想，否则一个包含它们的极大理想必包含所有 \(u_i\)。
+
+ 覆盖有限，可以统一分母的指数，将截面写成 \(s_i=a_i/u_i^n\)，其中 \(n\ge1\)。在交集 \(D(u_i u_j)\) 上，\(s_i=s_j\)。将等式乘以 \(u_i^n\)，可知 \(a_i-u_i^n s_j\) 从 \(B_{u_j}\) 映到 \(B_{u_i u_j}\) 后为零。按局部化中分式为零的判据，存在 \(u_i\) 的某个幂，在 \(B_{u_j}\) 中已经把这个差乘成零。取同一个指数 \(m\) 适用于所有 \(i,j\)，得到 \(u_i^m a_i=u_i^{m+n}s_j\)。选 \(b_i\in B\) 使 \(\sum_i b_i u_i^{m+n}=1\)，再令 \(s=\sum_i b_i u_i^m a_i\)。将和式限制到任意 \(B_{u_j}\)，就得到 \(\sum_i b_i u_i^{m+n}s_j=s_j\)。
+
+ 若 \(t\in B\) 限制到各基本开集都为零，有限多个 \(u_i\) 的某个共同次幂都消去 \(t\)。用这些幂的线性组合表示 \(1\)，得 \(t=0\)，故黏合唯一。若原覆盖无限，在任一未选的开集上与有限覆盖取交，刚得的唯一性说明 \(s\) 在那里也等于原来指定的截面。
+\end{proof}
+现在可以在任意开集 \(U\) 上取覆盖它的基本开集，令截面为这些图上彼此相容的截面族。比较两种覆盖时，先在两两交集上限制。每个交集仍是基本开集，引理把共同细分上的相容截面唯一黏回每张图，因而得到的截面环与原来所选覆盖无关。这样得到的环层称为素谱的\term[jiegouceng]{结构层}[structure sheaf]，记作 \(\mathcal O_{\operatorname{Spec}A}\)。一般把 \(\mathcal O_X\) 在 \(U\) 上的截面环写作 \(\mathcal O_X(U)\) 或 \(\Gamma(U,\mathcal O_X)\)。特别地，\(\operatorname{Spec}A\) 的全局截面环是 \(A_1=A\)。
+
+% 纲要位置：数论计划纲要.md，第 3161 行。
+% 纲要条目：仿射概形
+\subsection{仿射概形}
+\label{n3:subsec:0901:02}
+
+设 \(x\) 是带环层 \(\mathcal O_X\) 的空间 \(X\) 的一点。取含 \(x\) 的开邻域上的截面，当两个截面在某个更小的邻域上相同时，就把它们看作同一个芽。这些芽组成的环称为 \(\mathcal O_X\) 在 \(x\) 处的\term[jing]{茎}[stalk]，记作 \(\mathcal O_{X,x}\)。
+
+\ProseParagraphBreak
+
+在素谱的点 \(\mathfrak p\) 处，基本开邻域为 \(D(f)\)，其中 \(f\notin\mathfrak p\)。因此每个芽都给出 \(A_{\mathfrak p}\) 的一个元素。反过来，\(a/f\in A_{\mathfrak p}\) 在 \(D(f)\) 上已有定义。如果两个这样的分式在 \(A_{\mathfrak p}\) 中相等，将它们交叉相乘后，差被某个 \(h\notin\mathfrak p\) 消去；在同时倒置两分母和 \(h\) 的邻域上，两截面就相同。由此得到
+\[
+   \mathcal O_{\operatorname{Spec}A,\mathfrak p}=A_{\mathfrak p},
+   \qquad
+   \kappa(\mathfrak p)=A_{\mathfrak p}/\mathfrak p A_{\mathfrak p}
+                       =\operatorname{Frac}(A/\mathfrak p).
+\]
+截面在 \(\mathfrak p\) 的值是其芽在剩余域 \(\kappa(\mathfrak p)\) 中的像。芽比这个值保留更多信息。例如在 \(\mathbb Z_{(5)}\) 中，\(5\) 是非零的芽，而它在剩余域中的值为零。
+
+\ProseParagraphBreak
+
+若每一点的茎都是局部环，称 \((X,\mathcal O_X)\) 为\term[jubuhuankongjian]{局部环空间}[locally ringed space]。其态射 \(f:X\to Y\) 包括连续映射以及对每个开集 \(V\subseteq Y\) 给出的、与限制相容的环同态
+\(\mathcal O_Y(V)\to\mathcal O_X(f^{-1}V)\)，并要求诱导的每个茎同态
+\(\mathcal O_{Y,f(x)}\to\mathcal O_{X,x}\) 为局部同态，即目标极大理想的逆像为源极大理想。\(\operatorname{Spec}A\) 连同刚构造的结构层便是一个局部环空间，任何与它同构的局部环空间都称为\term[fangshegaixing]{仿射概形}[affine scheme]。若一个局部环空间有仿射概形构成的开覆盖，就称它为\term[gaixing]{概形}[scheme]。概形之间的态射取为局部环空间之间的态射。
+
+\ProseParagraphBreak
+
+概形 \(X\) 的开集 \(U\) 配上限制层 \(\mathcal O_X|_U\)，仍是概形，因为 \(U\) 能用仿射图中的基本开集覆盖。这样的 \(U\) 称为\term[kaizigaixing]{开子概形}[open subscheme]，将源概形同构地映到目标的开子概形上的态射称为\term[kaijinru]{开浸入}[open immersion]。事实上，\(D(f)\) 连同限制层就是 \(\operatorname{Spec}A_f\)：点由素理想的局部化对应，两边在基本开集上的截面也都是相同的迭代局部化。
+
+\begin{proposition}\label{n3:prop:affine-morphism-points}
+ 对任一概形 \(X\) 和环 \(B\)，取全局截面给出自然双射
+ \[
+   \operatorname{Hom}(X,\operatorname{Spec}B)
+           \simeq \operatorname{Hom}_{\mathrm{Ring}}(B,\Gamma(X,\mathcal O_X)).
+ \]
+\end{proposition}
+\begin{proof}
+ 给定右端的同态 \(u\)，令 \(x\) 对应于 \(B\to\mathcal O_{X,x}\to\kappa(x)\) 的核，这里第一箭头是 \(u\) 后取芽。\(D(b)\) 的逆像恰是 \(u(b)\) 的芽为单位的点集，此集为开集：若在一点的茎中有逆，可把这个逆写成邻域上的截面，缩小邻域使乘积等于一。在这个开集上各个逆截面唯一而能黏合，故 \(u\) 诱导 \(B_b\) 到其截面环的同态。这些同态与限制相容，确定了层同态。按核的定义，它在各点的茎同态都是局部同态，因而构成态射。反过来，任一态射必须把 \(x\) 送到刚才的核，又必须在 \(D(b)\) 上将每个 \(a/b^n\) 拉回为 \(u(a)/u(b)^n\)。故给定全局截面上的同态，整条态射已经确定。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3162 行。
+% 纲要条目：概形黏合及态射
+\subsection{概形的黏合}
+\label{n3:subsec:0901:03}
+
+要用多组坐标描述一个概形，需指明每两张坐标图在哪里重合，以及在重合处如何变换坐标。给定概形 \(X_i\)、开子概形 \(U_{ij}\subset X_i\) 及同构 \(\phi_{ij}:U_{ij}\to U_{ji}\)，要求 \(U_{ii}=X_i\)，\(\phi_{ii}\) 是恒等映射，\(\phi_{ji}=\phi_{ij}^{-1}\)。在三图交叠时，还要求 \(\phi_{ij}\) 把 \(U_{ij}\cap U_{ik}\) 映到 \(U_{ji}\cap U_{jk}\)，且在那里 \(\phi_{jk}\phi_{ij}=\phi_{ik}\)。
+
+\ProseParagraphBreak
+
+在各 \(X_i\) 的不交并里把 \(x\in U_{ij}\) 与 \(\phi_{ij}(x)\) 认同。三图条件使认同关系具有传递性，各张图中不同的点仍然不同。取商拓扑后，\(X_i\) 的像为开集，因为它在每张 \(X_j\) 中的逆像就是 \(U_{ji}\)；同理，图内的开集在商中也是开集。对商空间中的开集 \(V\)，定义其截面为 \(V\cap X_i\) 上在交叠处经 \(\phi_{ij}\) 拉回后相等的截面族。逐图使用层的黏合性质即得一个环层，限制回每张图恰是原来的结构层。因此所得空间是概形。要从它到另一个概形构造态射，只需给出各图上的态射，并验证在交叠处相等：连续映射按点黏合，截面的拉回按层黏合，茎上的局部性可在任一张图检验。这也说明所得概形连同各张图在唯一同构意义下确定。
+
+\begin{example}\label{n3:exm:glue-projective-line}
+ 将 \(\operatorname{Spec}k[t]\) 和 \(\operatorname{Spec}k[s]\) 沿 \(t\ne0,\ s\ne0\) 的开集按 \(s=1/t\) 黏合，其中 \(k\) 为域。所得是射影直线 \(\mathbb P^1_k\)。全局截面满足 \(a(t)=b(1/t)\)，其中 \(a,b\) 都是多项式；比较 Laurent 展开的正负次幂，二者只能取同一个常数。因此全局截面环是 \(k\)。若这条直线本身仿射，就须同构于其全局截面环的谱 \(\operatorname{Spec}k\)，后者只有一个点，而两张图的原点在射影直线上是不同的点。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3163 行。
+% 纲要条目：纤维积
+\subsection{纤维积}
+\label{n3:subsec:0901:04}
+
+固定底概形 \(S\)。一个 \(S\)-概形是配有指定结构态射 \(X\to S\) 的概形。若 \(X\to Y\) 与两边到 \(S\) 的结构态射相容，就称它为 \(S\)-态射。两个 \(S\)-概形 \(X,Y\) 的\term[xianweiji]{纤维积}[fibre product] \(X\times_S Y\) 带有到 \(X,Y\) 的投影，使两个到 \(S\) 的复合相同。它由如下性质确定：对任意概形 \(T\)，从 \(T\) 到纤维积的态射，恰对应于一对到 \(X,Y\) 的态射，且这两个态射在 \(S\) 上相容。特别地，当 \(S=\operatorname{Spec}A,\ X=\operatorname{Spec} B,\ Y=\operatorname{Spec} C\) 时，
+\[
+       X\times_S Y=\operatorname{Spec}(B\otimes_A C).
+\]
+事实上，到右端的态射由 \(B\otimes_A C\to\Gamma(T,\mathcal O_T)\) 的同态给出；张量积的泛性质将其化为一对在 \(A\) 上相同的环同态。由\cref{n3:prop:affine-morphism-points}，这正是所需的一对相容态射。
+
+\ProseParagraphBreak
+
+一般情形先用仿射开集覆盖 \(S\)，再用仿射图分别覆盖这些开集在 \(X,Y\) 中的逆像。对同一底图上方的一对仿射图，用张量积构造它们的纤维积。若把其中一张图缩小到基本开集，就只需在相应的张量因子中倒置一个元素，所得谱是原纤维积的开子概形。
+
+\ProseParagraphBreak
+
+怎样认出两个乘积图的交叠部分？在每个乘积图中，要求两个投影分别落到 \(X\) 和 \(Y\) 中相应两图的交集里。这两个条件给出一个开子概形。由泛性质，映到这个开子概形等价于给出一对映到上述两个交集、在 \(S\) 上相容的态射。即使两个乘积图所用的底图不同，两个复合也都经过底图的交集。这样从两边得到的开子概形具有同一泛性质，所以有唯一保持投影的同构。唯一性也保证三图交叠处相容。由此将各乘积图黏合成概形。给定相容的 \(T\to X,\ T\to Y\)，将 \(T\) 限制到相应各图的公共逆像即可逐图构造态射，再由唯一性将其黏合，这就验证了全局的泛性质。
+
+\ProseParagraphBreak
+
+对每个 \(S\)-概形 \(T\)，记 \(X(T)=\operatorname{Hom}_S(T,X)\)。态射 \(T'\to T\) 通过复合给出 \(X(T)\to X(T')\)，这个反变函子称为 \(X\) 的\term[dianhanzi]{点函子}[functor of points]。它连同这些复合映射确定 \(X\)：若有自然双射 \(X(T)\simeq Y(T)\)，将其用于 \(T=X\) 的恒等态射得到 \(X\to Y\)；对逆双射作同样的事得到 \(Y\to X\)。自然性使两个复合都是恒等态射。
+
+\ProseParagraphBreak
+
+当 \(T=\operatorname{Spec}R\) 时，常把 \(X(T)\) 简写成 \(X(R)\)。例如，对\subsecref{n3:subsec:0401:02}中的仿射曲线 \(f(x,y)=0\)，取 \(S=\operatorname{Spec}k\)，给出曲线的一个 \(L\)-点（\(L/k\) 为域扩张），等价于给出 \(k\)-代数同态 \(k[x,y]/(f)\to L\)。\(x,y\) 的像正是原来所说的一组 \(L\) 中的解。
+
+\ProseParagraphBreak
+
+现在令 \(X=\operatorname{Spec}k[t]/(t^2)\)，\(S=\operatorname{Spec}k\)。对域扩张 \(L/k\)，唯一的 \(L\)-点由 \(t\mapsto0\) 给出。若取 \(T=\operatorname{Spec}k[\epsilon]/(\epsilon^2)\)，每个 \(t\mapsto a\epsilon\) 都给出一个 \(T\)-点，其中 \(a\in k\)。从域换到带幂零元的环以后，方程在 \(t=0\) 附近的一阶信息就能被检测到。
+
+% 纲要位置：数论计划纲要.md，第 3164 行。
+% 纲要条目：整数谱的一般点与闭点
+\subsection{整数环的素谱}
+\label{n3:subsec:0901:05}
+
+\(\operatorname{Spec}\mathbb Z\) 的点为 \((0)\) 和各素数 \(p\) 给出的 \((p)\)。一般地，\(\mathfrak p\) 的闭包为 \(V(\mathfrak p)\)，因为闭集 \(V(I)\) 包含这个点恰在 \(I\subseteq\mathfrak p\) 时成立。因此 \((0)\) 的闭包是全谱。像 \((0)\) 这样闭包是全空间的点称为这个空间的\term[fandian]{泛点}[generic point]。每个 \((p)\) 的闭包只有自身，所以它是一个\term[bidian]{闭点}[closed point]。泛点的剩余域为 \(\mathbb Q\)，闭点 \((p)\) 的剩余域为 \(\mathbb F_p\)。在 \(D(6)\) 上取截面就是取 \(\mathbb Z[1/6]\)，允许的分母只有素因子二和三，因为这里恰好删去了 \((2),(3)\)。
+
+\ProseParagraphBreak
+
+对数域的整数环 \(\mathcal O_K\)，每个非零素理想也是极大理想。全谱以 \((0)\) 为泛点，其剩余域是 \(K\)，其余各点 \(\mathfrak p\) 的剩余域是有限域 \(\mathcal O_K/\mathfrak p\)。同一个 \(\mathcal O_K\)-方程可以在这两种剩余域上分别求解。沿 \(\mathcal O_K\to K\) 得到泛纤维，沿 \(\mathcal O_K\to\mathcal O_K/\mathfrak p\) 得到该素理想处的特殊纤维；\hyperref[n3:sec:0902]{下一节}将把这两步直接用在同一个整模型上。

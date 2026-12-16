@@ -1,0 +1,228 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 9.3 分圆单位与显式互反
+% 纲要位置：数论计划纲要.md，第 504 行。
+
+\section{分圆单位与显式互反}
+\label{n1:sec:0903}
+
+\hyperref[n1:sec:0902]{上一节}在处理素数幂阶的单位根时，用两个形如 \(1-\zeta^a\) 的整元之商构造了单位。若还希望这个单位属于最大实子域，就要让它在复共轭下保持不变。五次分圆域中可以直接算出取商和调整共轭的结果。
+
+\ProseParagraphBreak
+
+设 \(\zeta_5=e^{2\pi i/5}\)。把 \(1+\zeta_5+\cdots+\zeta_5^4=0\) 中互逆的幂配对，记 \(t=\zeta_5+\zeta_5^{-1}\)，得 \(1+t+(t^2-2)=0\)，即 \(t^2+t-1=0\)。因 \(t=2\cos(2\pi/5)>0\)，有
+\[
+	\zeta_5^{-1}\frac{1-\zeta_5^3}{1-\zeta_5}
+	=1+t=\frac{1+\sqrt5}{2}.
+\]
+等式左边的商是 \(1+\zeta_5+\zeta_5^2=\zeta_5(1+t)\)，乘以 \(\zeta_5^{-1}\) 后才得到实数 \(1+t\)，即\cref{n1:exm:fundamental-unit-five}中的基本单位。这里 \(\zeta_5^3,\zeta_5\) 同为五次本原单位根。一般来说，从同阶的两个本原单位根也能得到这样的商。下面先证明商是单位，再对它取复共轭，算出使它变为实数的单位根因子。
+
+% 纲要位置：数论计划纲要.md，第 506 行。
+\subsection{共轭、实子域及分圆单位}
+\label{n1:subsec:0903:01}
+
+对 \(n\ge3\)，记 \(\zeta_n=e^{2\pi i/n}\)，\(K_n=\mathbb Q(\zeta_n)\)，\(F_n=K_n^+=\mathbb Q(\zeta_n+\zeta_n^{-1})\)。由\subsecref{n1:subsec:0902:05}，\(F_n\) 是复共轭 \(c\) 的不动域，\([K_n:F_n]=2\)。设 \(\sigma_a(\zeta_n)=\zeta_n^a\)，其中 \(\gcd(a,n)=1\)，则 \(c=\sigma_{-1}\)。当 \(d\mid n\) 时，取 \(\zeta_d=\zeta_n^{n/d}\)，因而 \(K_d\subseteq K_n\)。
+
+\begin{definition}\label{n1:def:cyclotomic-unit-group}
+	在 \(K_n^\times\) 中，取由全部单位根及以下各元素生成的乘法子群 \(D_n\)：
+	\[
+		1-\zeta_d^{\,a},\qquad d\mid n,\quad d>1,\quad \gcd(a,d)=1.
+	\]
+	群 \(C_n=D_n\cap\mathcal O_{K_n}^{\times}\) 中的元素称为\term[fenyuandanwei]{分圆单位}[cyclotomic units]。其中属于 \(F_n\) 的元素组成实分圆单位群 \(C_n^+=C_n\cap F_n^\times\)。
+\end{definition}
+\symidx{\(C_n\)：第 \(n\) 个分圆域的分圆单位群}
+
+这里 \(n\) 是所选单位根的阶数。让 \(d\) 遍历 \(n\) 的所有大于 \(1\) 的正因子，就把各个子域 \(K_d\) 中的 \(1-\zeta_d^a\) 也列进来了。由\cref{n1:thm:cyclotomic-integers-disc}证明中对 \(\Phi_d(1)\) 的计算，\(1-\zeta_d\) 从 \(K_d\) 到 \(\mathbb Q\) 的范数在 \(d=\ell^s\) 为素数幂时等于 \(\ell\)，在 \(d>1\) 有至少两个不同素因子时等于 \(1\)。因此它在后一种情形已经是单位。在素数幂层，可以取两个共轭因子的商来构造单位。
+
+\begin{proposition}\label{n1:prop:cyclotomic-real-units}
+	设 \(n\ge3\)，\(a\) 是与 \(n\) 互素的正整数。则
+	\[
+		u_{a,n}=\frac{1-\zeta_n^{\,a}}{1-\zeta_n}\in C_n .
+	\]
+	当 \(a\) 为奇数时，乘以单位根 \(\zeta_n^{(1-a)/2}\) 可得到一个实分圆单位。在选定的复嵌入下，它的值为
+	\[
+		\eta_{a,n}=\zeta_n^{(1-a)/2}u_{a,n}
+		=\frac{\sin(\pi a/n)}{\sin(\pi/n)} .
+	\]
+\end{proposition}
+\begin{proof}
+	几何级数给出 \(u_{a,n}=1+\zeta_n+\cdots+\zeta_n^{a-1}\)。取正整数 \(b\) 使 \(ab\equiv1\pmod n\)，则 \(u_{a,n}\sigma_a(u_{b,n})=u_{ab,n}=1\)。因此它及其逆均为整元，而定义中两个差的比值属于 \(D_n\)。又
+	\[
+		c(u_{a,n})=\frac{1-\zeta_n^{-a}}{1-\zeta_n^{-1}}
+		=\zeta_n^{\,1-a}u_{a,n}.
+	\]
+	乘以 \(\zeta_n^{(1-a)/2}\) 后恰被 \(c\) 固定。将 \(1-e^{2i\theta}=-2i\,e^{i\theta}\sin\theta\) 用于分子分母，所得相位正好抵消，于是得到正弦商。
+\end{proof}
+\symidx{\(\eta_{a,n}\)：由单位根之差得到的实分圆单位}
+
+每个模 \(n\) 的可逆类都能选奇数代表。若 \(n\) 是偶数，可逆类的所有代表本来就是奇数。若 \(n\) 是奇数，偶数代表加上 \(n\) 就成为奇数。对于两个同余的奇数代表，正弦商相差的至多是一个符号，因为将 \(a\) 换成 \(a+kn\) 会把 \(\sin(\pi a/n)\) 乘以 \((-1)^k\)。
+
+% 纲要位置：数论计划纲要.md，第 507 行。
+% 纲要条目：理想类群奇素数主部分的正负分解
+\subsection{理想类群奇素数主部分的正负分解}
+\label{n1:subsec:0903:02}
+
+将类群写成加法。若把一个类 \(x\) 写成复共轭固定的部分和在共轭下变号的部分，则 \(x\) 与其共轭 \(cx\) 的和、差分别是这两部分的两倍。只要可以唯一地除以 \(2\)，便能从一个类本身求出这两部分。对有限交换群 \(A\) 及素数 \(\ell\)，其 \(\ell\) \term[zhubufen]{主部分}[\(\ell\)-primary subgroup] \(A[\ell^\infty]\) 由被某个 \(\ell^j\) 消去的元素组成。不同元素可以有不同的 \(\ell\) 幂阶。
+
+\begin{proposition}\label{n1:prop:odd-involution-splitting}
+	设 \(\ell\) 为奇素数，\(A\) 为有限交换 \(\ell\)-群，\(c\) 为 \(A\) 上满足 \(c^2=1\) 的自同构。记 \(A^\pm=\{x\in A:cx=\pm x\}\)。则
+	\[
+		A=A^+\oplus A^-,\qquad
+		x=e^+x+e^-x,\qquad e^\pm=\frac{1\pm c}{2}.
+	\]
+\end{proposition}
+\begin{proof}
+	若 \(\ell^s A=0\)，取整数 \(h\) 满足 \(2h\equiv1\pmod{\ell^s}\)。乘 \(h\) 是乘 \(2\) 的逆映射，因而不依赖 \(h\) 的选取。于是 \(e^\pm x=h(x\pm cx)\) 在 \(A\) 上有定义。由 \(c^2=1\)，两项分别被 \(c\) 固定或变为其相反数，而两项之和为 \(2hx=x\)。在两子群的交中有 \(2x=0\)，所以 \(x=0\)。这既证明分解唯一，也说明 \(e^\pm\) 是相应的投影。
+\end{proof}
+
+\symidx{\(e^\pm\)：奇素数主部分上的正负投影}
+若改取 \(A=\mathbb Z/4\mathbb Z\)，令 \(c(x)=-x\)，则 \(A^+=\{0,2\}\) 已包含在 \(A^-=A\) 中，故上式的直和结论在 \(2\) 处会失效。
+
+\ProseParagraphBreak
+
+现在取 \(A\) 为分圆域理想类群的奇素数主部分。为了说明它的正部怎样来自最大实子域，先看一般的 Galois 扩张中，理想的延拓与范数先后复合会得到什么。
+
+\begin{lemma}\label{n1:lem:galois-ideal-norm-extension}
+	设 \(L/F\) 是有限 Galois 数域扩张，\(G=\operatorname{Gal}(L/F)\)。记理想的延拓为 \(j(\mathfrak a)=\mathfrak a\mathcal O_L\)。对 \(\mathcal O_L\) 的非零素理想 \(\mathfrak P\)，令 \(N(\mathfrak P)=\mathfrak p^f\)，其中 \(\mathfrak p=\mathfrak P\cap\mathcal O_F\)，\(f\) 为剩余次数，按乘法延拓到所有非零分式理想。则对 \(F,L\) 的非零分式理想 \(\mathfrak a,I\)，分别有
+	\[
+		Nj(\mathfrak a)=\mathfrak a^{[L:F]},\qquad
+		jN(I)=\prod_{\sigma\in G}\sigma(I).
+	\]
+	两个映射都把主理想送到主理想，因而在理想类群之间诱导同态。
+\end{lemma}
+\begin{proof}
+	只须在素理想上验证两式。设 \(\mathfrak p\) 上方有 \(g\) 个素理想，分歧指数为 \(e\)。在 \(j(\mathfrak p)\) 中，每个因子都出现 \(e\) 次，取范数后得到 \(\mathfrak p^{efg}=\mathfrak p^{[L:F]}\)。再看 \(jN(\mathfrak P)=j(\mathfrak p)^f\)，其中每个上方素理想都出现 \(ef\) 次。由\cref{n1:prop:galois-prime-transitivity,n1:thm:decomposition-inertia}，这些素理想恰是 \(\mathfrak P\) 的全部共轭，且稳定子的阶为 \(ef\)，故它们在右端也各出现 \(ef\) 次。
+
+	延拓显然保持主理想。对 \(z\in L^\times\)，第二式给出
+	\[
+		jN(z\mathcal O_L)=\Bigl(\prod_{\sigma\in G}\sigma(z)\Bigr)\mathcal O_L
+		=j\bigl(\operatorname N_{L/F}(z)\mathcal O_F\bigr).
+	\]
+	在分式理想群上，\(j\) 是单射，因为 \(\mathfrak a\) 中 \(\mathfrak p\) 的指数乘以 \(e\)，就是 \(j(\mathfrak a)\) 中 \(\mathfrak P\) 的指数。因此 \(N(z\mathcal O_L)=\operatorname N_{L/F}(z)\mathcal O_F\)。
+\end{proof}
+
+在类群上，延拓未必仍是单射。不过，若一个类在延拓后变为单位类，再取范数便知它的阶整除 \([L:F]\)。因此当 \([L:F]=2\) 时，延拓在每个奇素数主部分上都是单射。
+
+\begin{proposition}\label{n1:prop:cyclotomic-class-plus}
+	设 \(L=K_n,\ F=F_n,\ n\ge3\)，\(\ell\) 为奇素数。令 \(A=\operatorname{Cl}(L)[\ell^\infty]\)、\(B=\operatorname{Cl}(F)[\ell^\infty]\)，复共轭 \(c\) 按理想的共轭作用在 \(A\) 上。延拓理想诱导 \(B\xrightarrow{\sim}A^+\)，从 \(A\) 到 \(B\) 的理想范数映射的核是 \(A^-\)。
+\end{proposition}
+\begin{proof}
+	对二次扩张 \(L/F\) 应用\cref{n1:lem:galois-ideal-norm-extension}。用加法写类群运算，两个恒等式成为 \(Nj=2,\ jN=1+c\)。这里 \(j\) 和 \(N\) 分别把 \(B\) 映入 \(A\)、把 \(A\) 映入 \(B\)，因为同态保持被 \(\ell\) 的幂消去的性质。
+
+	因 \(2\) 在 \(B\) 上可逆，\(j\) 在 \(B\) 上单射。延拓所得的理想都被 \(c\) 固定，所以 \(jB\subseteq A^+\)。反过来，对 \(x\in A^+\) 有 \(2x=jN(x)\)，所以 \(x=j(N(x)/2)\)，这就给出 \(jB=A^+\)。
+
+	最后 \(N(x)=0\) 当且仅当 \(jN(x)=(1+c)x=0\)，即 \(cx=-x\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 508 行。
+\subsection{分圆元素的范数关系}
+\label{n1:subsec:0903:03}
+
+将分圆阶数 \(n\) 乘以素数 \(\ell\) 后，要比较两层的单位，可以先算 \(1-\zeta_{n\ell}\) 到 \(K_n\) 的范数。固定 \(\zeta_n=\zeta_{n\ell}^{\ell}\) 的自同构只能把 \(\zeta_{n\ell}\) 送到 \(\zeta_{n\ell}^{1+kn}\)（\(0\le k<\ell\)），而且指数必须与 \(n\ell\) 互素。若 \(\ell\mid n\)，每个候选都满足条件。若 \(\ell\nmid n\)，则恰有一个候选需要去掉。这就是下面两种公式的区别。
+
+\begin{proposition}\label{n1:prop:cyclotomic-unit-distribution}
+	设 \(n\ge3\)，\(\ell\) 为素数，\(a\) 为与 \(n\ell\) 互素的正整数。记 \(N=\operatorname N_{K_{n\ell}/K_n}\)。有
+	\[
+		N(1-\zeta_{n\ell}^{\,a})=
+		\begin{cases}
+			1-\zeta_n^{\,a},&\ell\mid n,\\[2pt]
+			(1-\zeta_n^{\,a})/(1-\zeta_n^{\,ab}),&\ell\nmid n,\quad b\ell\equiv1\pmod n .
+		\end{cases}
+	\]
+	因而在这两种情形下，\(N(u_{a,n\ell})\) 分别为 \(u_{a,n}\) 和 \(u_{a,n}/\sigma_b(u_{a,n})\)。
+\end{proposition}
+\begin{proof}
+	\(X^\ell-\zeta_n^a\) 的全部根为 \(\zeta_{n\ell}^{\,a+kn}\)（\(0\le k<\ell\)）。若 \(a+kn\) 与 \(n\ell\) 互素，取 \(t\equiv(a+kn)a^{-1}\pmod{n\ell}\)。则 \(t\equiv1\pmod n\)，故 \(\sigma_t\) 固定 \(K_n\)，并把 \(\zeta_{n\ell}^a\) 送到这个根。反过来，每个相对共轭都是这样的根。
+
+	若 \(\ell\mid n\)，所有指数都与 \(n\ell\) 互素，在 \(X=1\) 处求积即得第一式。若 \(\ell\nmid n\)，则恰有一个指数 \(a+kn\) 被 \(\ell\) 整除。写 \(a+kn=\ell u\)，便有 \(u\equiv ab\pmod n\)，对应的根是 \(\zeta_n^{ab}\)。从 \(X=1\) 的乘积中除去 \(1-\zeta_n^{ab}\) 即得第二式。再将所得范数除以 \(a=1\) 时的范数，便得单位的两条关系。其中 \(\sigma_b=\sigma_\ell^{-1}\) 是算术 Frobenius 的逆，取逆来自上面的同余式 \(\ell u\equiv a\pmod n\)。
+\end{proof}
+
+例如 \(3\) 在模 \(5\) 下的逆为 \(2\)，故 \(\operatorname N_{K_{15}/K_5}(1-\zeta_{15})=(1-\zeta_5)/(1-\zeta_5^2)=1/(1+\zeta_5)\)。这里 \(15\) 有两个不同的素因子，所以被取范数的 \(1-\zeta_{15}\) 本身已是单位。另一种情形是奇素数 \(\ell\) 的幂次塔。若 \(n=\ell^s,\ s\ge1\)，则 \(\zeta_{n\ell}\) 的相对共轭为 \(X^\ell-\zeta_n\) 的全部根，其乘积为 \(\zeta_n\)。因此当 \(a\) 为奇数且与 \(\ell\) 互素时，
+\begin{equation}\label{n1:eq:real-unit-norm-tower}
+	\operatorname N_{F_{n\ell}/F_n}(\eta_{a,n\ell})=\eta_{a,n}.
+\end{equation}
+实子域的范数可以用从复分圆域限制下来的自同构计算。固定 \(K_n\) 的相对自同构群有 \(\ell\) 个元素。若其中一个限制到 \(F_{n\ell}\) 后为恒等，它只能是恒等或复共轭，因为 \(K_{n\ell}/F_{n\ell}\) 为二次扩张。但复共轭在 \(K_n\) 上并非恒等，所以这 \(\ell\) 个限制互不相同。又 \([F_{n\ell}:F_n]=\ell\)，故相对范数正取这 \(\ell\) 个像的乘积。特别地，\(\eta_{3,25}\) 在 \(F_5\) 中的范数恰是节首的 \((1+\sqrt5)/2\)，而此数到 \(\mathbb Q\) 的范数为 \(-1\)。
+
+\ProseParagraphBreak
+
+上述计算也确定了奇素数幂层 \(n=\ell^s\) 的 \(C_n^+\) 由哪些元素生成。由范数关系，低层的 \(1-\zeta_{\ell^j}^{\,a}\) 是顶层若干共轭差的乘积。故 \(D_n\) 中每个元素都是一个单位根乘以若干 \((1-\zeta_n^a)^{m_a}\)，其中 \(m_a\in\mathbb Z\)。每个差的绝对范数均为 \(\ell\)，要得到单位必有 \(\sum_a m_a=0\)。在此条件下，可把每个差换成与 \(1-\zeta_n\) 的比值而乘积不变。选奇数代表，所得比值又都与 \(\eta_{a,n}\) 只差一个单位根。因此 \(C_n\) 由单位根和 \(\eta_{a,n}\) 生成，若所得乘积为实数，剩下的单位根只能是 \(\pm1\)。所以 \(C_n^+\) 由 \(-1\) 和这些 \(\eta_{a,n}\) 生成。至于 \(C_n^+\) 在 \(\mathcal O_{F_n}^\times\) 中的指数，\subsecref{n1:subsec:1804:05}将用对数格计算 \(n=\ell\) 的情形，并给出一般奇素数幂情形的文献出处。
+
+% 纲要位置：数论计划纲要.md，第 509 行。
+% 纲要条目：分圆扩张中的二次互反律
+\subsection{分圆扩张中的二次互反律}
+\label{n1:subsec:0903:04}
+
+奇素数 \(p\) 的分圆域 \(K_p\) 有唯一的二次子域，因为 \((\mathbb Z/p\mathbb Z)^\times\) 是循环群，其中的平方元构成唯一的指数二子群。要写出这个二次子域的生成元，可在各个 \(\zeta_p^x\) 前面放上二次特征的符号。记 \(\chi(x)=(x/p)\)，定义\term[erciGausshe]{二次 Gauss 和}[quadratic Gauss sum]
+\[
+	\tau_p=\sum_{x\in\mathbb F_p^\times}\chi(x)\zeta_p^{\,x}.
+\]
+
+\begin{lemma}\label{n1:lem:quadratic-gauss-resolvent}
+	设 \(p\) 为奇素数，\(p^*=(-1)^{(p-1)/2}p\)。则 \(\sigma_a(\tau_p)=\chi(a)\tau_p\)（\(p\nmid a\)）且 \(\tau_p^2=p^*\)，故 \(K_p\) 的二次子域为 \(\mathbb Q(\sqrt{p^*})\)。
+\end{lemma}
+\symidx{\(\tau_p\)：模奇素数的二次 Gauss 和}
+\begin{proof}
+	将求和指标从 \(x\) 换成 \(ax\)，因 \(\chi(a^{-1})=\chi(a)\)，即得自同构的作用公式。特别地，\(\overline{\tau_p}=\chi(-1)\tau_p\)。为计算乘积 \(\tau_p\overline{\tau_p}\)，在二重和中写 \(x=uy\)，则
+	\[
+		\tau_p\overline{\tau_p}
+		=\sum_{u\in\mathbb F_p^\times}\chi(u)
+		\sum_{y\in\mathbb F_p^\times}\zeta_p^{(u-1)y}.
+	\]
+	当 \(u=1\) 时内和为 \(p-1\)，其余情形内和为 \(-1\)。又 \(\sum_{u\ne0}\chi(u)=0\)，因为非零平方与非平方各占一半。故这个乘积为 \(p\)，从而 \(\tau_p^2=\chi(-1)p=p^*\)，最后一步由\cref{n1:thm:euler-quadratic-criterion}得出。现在 \(\tau_p\ne0\)，固定它的恰是所有平方元对应的自同构，故它生成所述二次子域。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:cyclotomic-quadratic-reciprocity}
+	若 \(p,q\) 是不同的奇素数，则 \(q\) 在 \(\mathbb Q(\sqrt{p^*})\) 上的算术 Frobenius 在生成元 \(\tau_p\) 上作用为乘 \((q/p)\)，并有
+	\[
+		\left(\frac{q}{p}\right)=\left(\frac{p^*}{q}\right),\qquad
+		\left(\frac{p}{q}\right)\left(\frac{q}{p}\right)
+		=(-1)^{(p-1)(q-1)/4}.
+	\]
+\end{theorem}
+\begin{proof}
+	因 \(q\nmid p\)，\(q\) 在 \(K_p\) 中无分歧。在任一 \(q\) 上方素理想 \(\mathfrak Q\) 的剩余域中，映射 \(\zeta_p\mapsto\zeta_p^q\) 是 \(q\) 次幂映射。由 \(\mathcal O_{K_p}=\mathbb Z[\zeta_p]\)，这一同余在整个整数环上成立，故算术 Frobenius 是 \(\sigma_q\)。将其限制到 \(\mathbb Q(\tau_p)\)，引理给出作用符号 \((q/p)\)。另一方面，在模 \(\mathfrak Q\) 的剩余域中有
+	\[
+		(q/p)\tau_p\equiv\tau_p^q
+		=\tau_p(p^*)^{(q-1)/2}\pmod{\mathfrak Q}.
+	\]
+	因 \(\tau_p^2=p^*\) 且 \(q\ne p\)，可约去 \(\tau_p\)。右端的幂由 Euler 判别法同余于 \((p^*/q)\)。两个符号都是 \(\pm1\)，而 \(q\) 为奇数，所以同余即相等。用 \((-1/q)=(-1)^{(q-1)/2}\) 展开 \(p^*\)，便得到第二式。
+\end{proof}
+
+取 \(p=7\)，则 \(p^*=-7\)。素数 \(11\) 在 \(K_7\) 的 Frobenius 对应于 \(4\bmod7\)，它固定 \(\tau_7\)，因为 \(4\) 是平方。于是 \(11\) 在二次子域 \(\mathbb Q(\sqrt{-7})\) 分裂，与 \(-7\equiv4\pmod{11}\) 相符。相比之下，\(3\) 在模 \(7\) 下为非平方，故使 \(\tau_7\) 变号，且 \(-7\equiv2\pmod3\) 确为非平方。这就把\cref{n1:thm:quadratic-reciprocity}的两个剩余符号解释成了同一自同构在二次子域上的作用。
+
+% 纲要位置：数论计划纲要.md，第 510 行。
+\subsection{复乘与类域的生成}
+\label{n1:subsec:0903:05}
+
+我们已经用 \(\zeta_n\mapsto\zeta_n^q\) 描述了素数 \(q\nmid n\) 在分圆域中的算术 Frobenius。若底域换成虚二次域 \(k\)，怎样写出素理想在某个交换扩张的生成元上的作用？这里先介绍第三卷将讨论的复乘情形，本章后两节不依赖这一小节。
+
+\ProseParagraphBreak
+
+固定嵌入 \(k\subset\mathbb C\)。由\cref{n1:thm:form-ideal-correspondence}，其整数环的非零分式理想 \(\mathfrak a\) 给出一个有定向的复格，同类理想只差一个复标量。以此格为周期格，可以构造复椭圆曲线 \(E_{\mathfrak a}=\mathbb C/\mathfrak a\)。
+
+\ProseParagraphBreak
+
+为了确定它的自同态环，将覆盖映射 \(\mathbb C\to E_{\mathfrak a}\) 与一个全纯群自同态 \(E_{\mathfrak a}\to E_{\mathfrak a}\) 复合。由于源空间 \(\mathbb C\) 单连通，这个复合可沿同一覆盖提升为在 \(0\) 处取 \(0\) 的映射 \(f:\mathbb C\to\mathbb C\)。覆盖映射局部双全纯，所以 \(f\) 也是全纯的。因为原映射是群同态，差 \(f(u+v)-f(u)-f(v)\) 恒取值于 \(\mathfrak a\)。这个差是从连通空间 \(\mathbb C^2\) 到离散格 \(\mathfrak a\) 的连续映射，故为常数，在原点取值为零。对 \(v\) 在 \(0\) 处求导得 \(f'(u)=f'(0)\)，于是 \(f(u)=zu\)，其中 \(z\mathfrak a\subseteq\mathfrak a\)。这样的 \(z\) 是两个格元素之商，故属于 \(k\)。将包含关系乘以逆理想 \(\mathfrak a^{-1}\)，就得到 \(z\in\mathcal O_k\)。反过来，乘以每个 \(z\in\mathcal O_k\) 都给出自同态。因此这条椭圆曲线的自同态环是 \(\mathcal O_k\)，称它具有\term[fucheng]{复乘}[complex multiplication]。
+
+\ProseParagraphBreak
+
+复格的模不变量 \(j\) 是一个复数，把格乘以非零复标量并不改变这个数。因此 \(j(\mathfrak a)\) 只依赖于理想类。复乘主定理断言，对最大序 \(\mathcal O_k\)，\(k(j(\mathfrak a))=H_k\)，其中 \(H_k\) 是 \(k\) 的\term[Hilbertleiyu]{Hilbert 类域}[Hilbert class field]，即在所有有限位置无分歧的最大交换扩张。\footnote{希尔伯特（David Hilbert，1862--1943），德国数学家，研究代数数域与不变量理论。}取将素理想送到算术 Frobenius 的类域互反映射，则对应于理想类 \([\mathfrak b]\) 的自同构将 \(j(\mathfrak a)\) 送到 \(j(\mathfrak b^{-1}\mathfrak a)\)。例如\cref{n1:exm:forms-minus-twentythree}中判别式 \(-23\) 的三个型类就给出三个共轭的 \(j\) 值。生成断言与作用公式见\cite[定理~6.9]{Cohen-Stevenhagen-CFT}。
+
+\ProseParagraphBreak
+
+第三卷第~21.1.3~小节建立理想类在复乘格上的作用，第~21.2.5~小节用这个作用组织 \(j\) 值，第~21.3.1~小节给出生成环类域的定理，其中最大序对应 Hilbert 类域。
+
+\ProseParagraphBreak
+
+固定整数 \(m\ge2\)。在与 \(m\mathcal O_k\) 互素的分式理想中，若两个理想之商为主理想 \((\alpha)\)，且在每个 \(\mathfrak p\mid m\) 处都有 \(\alpha-1\in m(\mathcal O_k)_{\mathfrak p}\)，便把这两个理想归入同一个射线类。要区分这些比普通理想类更细的类，还要记录扭点的函数值。
+
+\ProseParagraphBreak
+
+取复环面 \(\mathbb C/\mathcal O_k\) 在 \(H_k\) 上的一个 Weierstrass 模型 \(E\)。按其保原点自同构群取商，所得曲线同构于射影直线。取在 \(H_k\) 上定义且满足 \(h(0)=\infty\) 的商映射 \(h\)，称为\term[Weberhanshu]{Weber 函数}[Weber function]。\footnote{韦伯（Heinrich Weber，1842--1913），德国数学家，研究椭圆函数及代数数论。}记 \(H_m\) 为模 \(m\mathcal O_k\) 的射线类域。复乘定理给出
+\[
+	H_m=H_k\bigl(h(P):P\in E[m],\ P\ne0\bigr).
+\]
+这里 \(E[m]\) 是被 \(m\) 消去的点组成的群。通常保原点的自同构只有 \(\{\pm1\}\)，取短 Weierstrass 方程后，可用适当归一化的横坐标 \(x\) 作商映射。在 \(k=\mathbb Q(i)\) 或 \(\mathbb Q(\sqrt{-3})\) 中，保原点的自同构分别有四个或六个，需要分别用 \(x^2\) 或 \(x^3\) 构造不变函数。函数的归一化和生成定理见\cite[式~(6.14)、定理~6.15]{Cohen-Stevenhagen-CFT}。
+
+\ProseParagraphBreak
+
+若只在 \(H_k\) 上加入一个扭点值 \(h(P)\)，所得域是 \(\operatorname{Gal}(H_m/H_k)\) 中固定这个值的子群的不动域。第三卷第~21.4.3~小节给出归一化的公式，第~21.4.4~小节按扭点的零化理想确定单个扭点值生成的域。非极大序的导子如何影响环类域的次数，见第三卷第~21.4.2~小节。

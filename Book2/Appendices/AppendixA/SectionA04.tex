@@ -1,0 +1,72 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2695 行。
+
+\section{归一化误差的区间平均}
+\label{n2:sec:A04}
+
+把\hyperref[n2:sec:A03]{上一节}的递推不等式除以 \(t^2\)，就得到
+\[
+ |r(t)|\le\int_0^t\frac{2(t-v)}{t^2}\,|r(v)|\,\mathrm dv+\frac Ct,
+ \qquad r(t)=e^{-t}\psi(e^t)-1,\quad t\ge1.
+\]
+若只把积分中的 \(|r(v)|\) 换成上界 \(U\)，右边就变成 \(U+C/t\)。怎样得到比 \(U\) 更小的上界？下面在每个足够长的区间里考察 \(r\) 的正负。若 \(r\) 长时间同号，带符号积分的界便能控制它的绝对值积分。若 \(r\) 从较大的正值降到负值，\(\psi\) 的单调性又能保证它在零附近停留一段时间。
+
+\begin{lemma}\label{n2:lem:A04:mean-descent}
+ 存在常数 \(K,D>0\)，使得对一切 \(0\le u\le v\)，都有
+ \[
+ \left|\int_u^v r(t)\,\mathrm dt\right|\le K,\qquad
+ r(v)\ge r(u)-D(v-u).
+ \]
+\end{lemma}
+\begin{proof}
+ 在第一式中先取 \(u=0\)，作换元 \(y=e^t\)。把 \(\psi(y)\) 按素数幂展开，对每个 \(\Lambda(n)\) 从 \(n\) 积分到 \(x=e^v\)，得到
+ \[
+ \begin{aligned}
+ \int_0^{\log x} r(t)\,\mathrm dt
+   &=\int_1^x\frac{\psi(y)}{y^2}\,\mathrm dy-\log x\\
+   &=\sum_{n\le x}\frac{\Lambda(n)}{n}
+                  -\frac{\psi(x)}{x}-\log x .
+ \end{aligned}
+ \]
+ 由式~\eqref{n2:eq:appa:mertens}，右边的加权和减去 \(\log x\) 后有界。\cref{n2:lem:appa:chebyshev} 又保证 \(\psi(x)/x\) 有界，故左边在 \(x\ge1\) 上有界。将两个端点处的积分相减便得第一式。
+
+ 取 \(D\ge1\) 使 \(\psi(x)/x\le D\) 对 \(x\ge1\) 成立。由 \(\psi(e^v)\ge\psi(e^u)\)，
+ \[
+ r(v)+1\ge e^{-(v-u)}(r(u)+1).
+ \]
+ 因而 \(r(u)-r(v)\le D(1-e^{-(v-u)})\le D(v-u)\)。常数 \(D\) 取自 \(\psi(x)/x\) 的整体上界，区间内有多少个素数幂都不影响这个下降估计。
+\end{proof}
+
+例如在 \(8\le x<9\) 时，\(\psi(x)=3\log2+\log3+\log5+\log7=\log840\)，所以 \(r(\log x)=\log(840)/x-1\) 随 \(x\) 下降。到 \(x=9\) 时，\(\psi\) 又增加 \(\log3\)，\(r\) 向上跳了 \((\log3)/9\)。引理的第二式只限制函数可以降得多快。
+
+\begin{lemma}\label{n2:lem:A04:interval-gain}
+ 对任意 \(m>0\)，可取只依赖于 \(m,K,D\) 的 \(H>0\) 和 \(\eta>0\)，使下述断言成立。若 \(U\ge m\)，且在区间 \(I=[b,b+2H]\subset[0,\infty)\) 上有 \(\lvert r(t)\rvert\le U\)，则
+ \[
+       \int_I\lvert r(t)\rvert\,\mathrm dt\le 2HU-\eta .
+ \]
+\end{lemma}
+\begin{proof}
+ 取 \(a=m/8\)，并选 \(H\ge\max(1,4K/m)\)。先在 \(I\) 的前半段寻找一个使 \(r(u)\ge a\) 的点。若找不到这样的点，正部 \(r_+(t)=\max(r(t),0)\) 在前半段 \(J\) 上至多为 \(a\)。利用 \(\lvert r\rvert=2r_+-r\) 和\cref{n2:lem:A04:mean-descent}的积分界，得到
+ \[
+       \int_J\lvert r(t)\rvert\,\mathrm dt
+            \le 2aH+K\le mH/2 .
+ \]
+ 把这个上界与 \(UH\) 比较，至少节省了 \(mH/2\)。若在后半段找不到使 \(r(v)\le-a\) 的点，则同样以负部 \(r_-=\max(-r,0)\) 改写 \(\lvert r\rvert=2r_-+r\)，也能节省 \(mH/2\)。
+
+ 最后设前半段有 \(r(u)\ge a\)，后半段有 \(r(v)\le-a\)。从 \(u\) 走到 \(v\)，先找 \(r\) 最后一次仍不低于 \(a\) 的位置，再找此后第一次不高于 \(-a\) 的位置。因为 \(r\) 可能有跳跃，用上确界和下确界来确定这两个位置。令
+ \[
+ \alpha=\sup\{t\in[u,v]:r(t)\ge a\},\qquad
+ \beta=\inf\{t\in[\alpha,v]:r(t)\le-a\}.
+ \]
+ 前一集合含 \(u\)，后一集合含 \(v\)。若 \(s\) 属于前一集合，\(t\) 属于后一集合，则 \(s\le\alpha\le t\)，由下降估计得
+ \[
+   2a\le r(s)-r(t)\le D(t-s).
+ \]
+ 在各自的集合内令 \(s\to\alpha,\ t\to\beta\)，就得 \(\beta-\alpha\ge2a/D\)。这个推导不要求 \(r\) 在两端连续。由 \(\alpha,\beta\) 的定义，在 \((\alpha,\beta)\) 内有 \(-a<r(t)<a\)。对这一段用 \(a\) 代替 \(U\) 来估计 \(|r|\)，积分的上界就减少了至少 \((m-a)2a/D\)。其余部分仍用 \(U\)。取
+ \[
+       \eta=\min\{mH/2,\,(m-a)2a/D\}>0
+ \]
+ 即可兼顾上述各情形。
+\end{proof}
+
+只要 \(m\) 已经选定，在满足引理条件的每个长为 \(2H\) 的区间上，都能从积分上界 \(2HU\) 中减去同一个 \(\eta\)。\hyperref[n2:sec:A05]{下一节}先把各段的估计相加，再用\secref{n2:sec:A03}的三角形权重求平均。

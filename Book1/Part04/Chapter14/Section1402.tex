@@ -1,0 +1,186 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 14.2 Brauer 等价与交叉积
+% 纲要位置：数论计划纲要.md，第 729 行。
+
+\section{Brauer 等价与交叉积}
+\label{n1:sec:1402}
+
+\hyperref[n1:sec:1401]{上一节}把中心单代数写成 \(M_r(D)\)，其中 \(D\) 是中心除代数。为了判断扩域 \(E/K\) 能否使 \(M_r(D)\) 分裂，可以先计算 \(D\otimes_K E\)。设 \(\Delta\) 是中心除 \(E\)-代数。若 \(D\otimes_K E\simeq M_t(\Delta)\)，则 \(M_r(D)\otimes_K E\) 同构于 \(M_{rt}(\Delta)\)。因此 \(D\) 和 \(M_r(D)\) 在 \(E\) 上分裂的条件相同，都是 \(\Delta=E\)。我们可以先把有相同系数除代数的中心单代数归为一类，再考察哪些扩域能使这一类分裂。
+
+\ProseParagraphBreak
+
+归类之后，还可以用张量积将两个类相加。如果两个代数有共同的 Galois 分裂域，计算张量积的类可以转化为乘两个因子集。这些因子集记录分裂域的自同构在矩阵模型上怎样作用。
+
+% 纲要位置：数论计划纲要.md，第 731 行。
+\subsection{Brauer 群的构造}
+\label{n1:subsec:1402:01}
+
+在向量空间 \(A\) 上，左乘与右乘彼此交换。记 \(b^{\mathrm{op}}\) 为 \(b\in A\) 在反代数 \(A^{\mathrm{op}}\) 中对应的元素。将左乘 \(a\) 和右乘 \(b\) 合在一起，就得到 \(a\otimes b^{\mathrm{op}}\) 对 \(A\) 的作用。
+
+\begin{proposition}\label{n1:prop:csa-tensor-opposite}
+	设 \(A,B\) 为中心单 \(K\)-代数，则 \(A\otimes_K B\) 也是中心单 \(K\)-代数，且 \(\deg(A\otimes_K B)=\deg(A)\deg(B)\)。左右乘法给出自然同构
+	\[
+		A\otimes_K A^{\mathrm{op}}\longrightarrow\operatorname{End}_K(A),
+		\qquad a\otimes b^{\mathrm{op}}\longmapsto(x\mapsto axb).
+	\]
+\end{proposition}
+\begin{proof}
+	由\cref{n1:lem:csa-tensor-simple}，\(A\otimes_K B\) 是单代数，其中心为 \(1\otimes Z(B)=K\)。张量积的维数是两因子维数之积，取正平方根便得次数公式。
+
+	\(A^{\mathrm{op}}\) 的中心、双边理想与 \(A\) 相同，所以也是中心单代数。由于右乘复合时次序颠倒，所给箭头是代数同态。它把单位送到恒等映射，核是单代数中的真双边理想，因而为零。两边 \(K\)-维数都是 \((\dim_K A)^2\)，故此映射满射。
+\end{proof}
+
+设 \(A,B\) 是中心单 \(K\)-代数。若存在正整数 \(r,s\)，使 \(M_r(A)\) 与 \(M_s(B)\) 作为 \(K\)-代数同构，就称 \(A\) 与 \(B\) \term[Brauerdengjia]{Brauer 等价}[Brauer equivalent]。若还有 \(M_t(B)\simeq M_u(C)\)，就在前一个同构两边取 \(t\) 阶矩阵，在后一个同构两边取 \(s\) 阶矩阵。两次所得的 \(B\) 一侧同为 \(M_{st}(B)\)，因而 \(M_{rt}(A)\simeq M_{su}(C)\)。这给出传递性，自反性和对称性直接来自同构。所有中心单 \(K\)-代数的等价类组成域 \(K\) 的\term[Brauerqun]{Brauer 群}[Brauer group]，记作 \(\operatorname{Br}(K)\)。\symidx{\(\operatorname{Br}(K)\)：域 \(K\) 的 Brauer 群}用加法记这个群的运算，三条公式为
+\[
+	[A]+[B]=[A\otimes_K B],\qquad 0=[K],\qquad -[A]=[A^{\mathrm{op}}].
+\]
+事实上，按矩阵单位逐项作张量积，有 \(M_r(A)\otimes_K B\simeq M_r(A\otimes_K B)\)。因此，把 \(A\) 换成其上的矩阵代数不改变张量积的 Brauer 类。对 \(B\) 作同样的替换也如此，所以加法与代表元的选择无关。张量积的结合和两因子互换分别给出结合律和交换律；\cref{n1:prop:csa-tensor-opposite}给出逆元。对任意扩域 \(E/K\)，扩张标量保持矩阵代数、张量积和反代数，因而 \([A]\mapsto[A\otimes_K E]\) 是群同态，记作 \(\operatorname{res}_{E/K}\)。
+
+% 纲要位置：数论计划纲要.md，第 732 行。
+\subsection{除代数代表、周期和指标}
+\label{n1:subsec:1402:02}
+
+由\cref{n1:thm:csa-artin-wedderburn}，\(A\simeq M_r(D)\)，其中中心除代数 \(D\) 由 \(A\) 确定到 \(K\)-同构。对 \(A\) 再取矩阵环只改变 \(r\)。反过来，若 \(M_r(D)\) 与 \(M_s(D)\) 有同一个系数除代数，则对两边分别取 \(s\) 阶与 \(r\) 阶矩阵环，都会得到 \(M_{rs}(D)\)。于是每个 Brauer 类中恰有一个除代数代表（在同构意义下），而且两个次数相同的中心单代数只要 Brauer 等价，就已同构。特别地，\([A]=0\) 等价于 \(A\) 分裂。
+
+\ProseParagraphBreak
+
+若 \(\alpha=[M_r(D)]\)，称 \(\deg D\) 为 \(\alpha\) 的\term[Brauerzhibiao]{指标}[index]，记作 \(\operatorname{ind}(\alpha)\)；称 \(\alpha\) 在群 \(\operatorname{Br}(K)\) 中的阶为其\term[Brauerzhouqi]{周期}[period]，记作 \(\operatorname{per}(\alpha)\)。零类的指标与周期都等于 \(1\)。下面先从模的维数读出指标对分裂域的约束；在给出上同调描述后，就能证明周期总有限。
+\symidx{\(\operatorname{ind}(\alpha)\)：Brauer 类的指标}\symidx{\(\operatorname{per}(\alpha)\)：Brauer 类的周期}
+
+\begin{proposition}\label{n1:prop:brauer-index-splitting-degree}
+	设中心单 \(K\)-代数 \(A\) 在有限扩张 \(E/K\) 上分裂。则 \(\operatorname{ind}([A])\) 整除 \([E:K]\)，也整除 \(\deg A\)。
+\end{proposition}
+\begin{proof}
+	写 \(A=M_r(D)\)，令 \(d=\deg D\)。有 \(\deg A=rd\)。因为 \(A\) 在 \(E\) 上分裂，其 Brauer 等价代表 \(D\) 在 \(E\) 上也分裂，故 \(D\otimes_K E\simeq M_d(E)\)。这个矩阵作用使 \(E^d\) 成为左 \(D\)-向量空间，而每个 \(D\)-基向量张成的 \(D\)-直线在 \(K\) 上的维数都是 \(d^2\)。因此 \(d^2\mid d[E:K]\)，即 \(d\mid[E:K]\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:quaternion-stable-index}
+	实四元数除代数 \(\mathbb H\) 的共轭 \(x\mapsto\bar x\) 把乘积次序颠倒，给出 \(\mathbb H\simeq\mathbb H^{\mathrm{op}}\)。所以 \(2[\mathbb H]=0\)。其除代数代表有实维数四，故 \([\mathbb H]\ne0\)，指标和周期均为二。\(M_3(\mathbb H)\) 的次数为六，却仍代表这一类。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 733 行。
+\subsection{因子集与交叉积的中心单性}
+\label{n1:subsec:1402:03}
+
+设 \(L/K\) 为有限 Galois 扩张，群为 \(G\)。在一个含有 \(L\) 的 \(K\)-代数中，假设对每个 \(g\in G\) 都有可逆元 \(u_g\) 实现 \(g\) 对 \(L\) 的作用，即 \(u_gx=g(x)u_g\)（\(x\in L\)）。取 \(u_1=1\)。由于 \(u_gu_h\) 与 \(u_{gh}\) 实现同一作用，故 \(u_gu_hu_{gh}^{-1}\) 与 \(L\) 交换。当 \(L\) 是自身的中心化子时，因子 \(f(g,h)=u_gu_hu_{gh}^{-1}\) 就属于 \(L^\times\)，而 \(u_1=1\) 保证 \(f(1,g)=f(g,1)=1\)。按\cref{n1:prop:factor-set-extensions}的乘法记号，一个规范化因子集是满足
+\begin{equation}\label{n1:eq:crossed-product-factor-set}
+	\begin{aligned}
+		f(1,g)&=f(g,1)=1,\\
+		f(g,h)f(gh,k)&=g(f(h,k))f(g,hk)
+	\end{aligned}
+\end{equation}
+的映射 \(f:G\times G\to L^\times\)。在左 \(L\)-空间 \(\bigoplus_{g\in G}Lu_g\) 上规定
+\[
+	(xu_g)(yu_h)=xg(y)f(g,h)u_{gh},\qquad x,y\in L .
+\]
+所得代数称为由 \(L/K\) 和 \(f\) 定义的\term[jiaochaji]{交叉积}[crossed product]，记作 \(X_f\)。下面把 \(u_1\) 与 \(1\) 认同，并用 \(x u_1\) 将 \(L\) 嵌入 \(X_f\)。
+
+\begin{proposition}\label{n1:prop:crossed-product-central-simple}
+	设 \(L/K\) 为 \(n\) 次有限 Galois 扩张，\(f\) 为取值于 \(L^\times\) 的规范化二次余圈。则 \(X_f\) 是次数 \(n\) 的中心单 \(K\)-代数，且由 \(L\) 分裂。把 \(f\) 换成与它相差一个余边界的规范化因子集，所得代数与原代数之间有一个在 \(L\) 上为恒等的同构。
+\end{proposition}
+\begin{proof}
+	对三个基元按两种次序加括号，系数分别是 \(f(g,h)f(gh,k)\) 和 \(g(f(h,k))f(g,hk)\)。若三个因子还带有 \(L\) 中的系数，两个乘积都会多出同一个系数 \(x\,g(y)\,gh(z)\)。于是结合律恰是\eqref{n1:eq:crossed-product-factor-set}的第二式，而第一式给出单位元。因 \(u_gu_{g^{-1}}\) 与 \(u_{g^{-1}}u_g\) 都属于 \(L^\times\)，每个 \(u_g\) 都可逆。若 \(\sum_g x_g u_g\) 与所有 \(y\in L\) 交换，比较系数得 \(x_g(g(y)-y)=0\)。对 \(g\ne1\) 选 \(g(y)\ne y\)，便有 \(x_g=0\)，所以 \(L\) 的中心化子正是 \(L\)。其中再与全部 \(u_g\) 交换的元素恰为 \(L^G=K\)。
+
+	若 \(I\) 为非零双边理想，在 \(I\) 的非零元素中选一个非零分量最少的。取它的一个非零分量 \(x_hu_h\)，将原元素右乘 \(u_h^{-1}\)，再左乘 \(x_h^{-1}\)，可令其恒等分量为 \(1\)，记所得元素为 \(z\)。对 \(y\in L\)，\(zy-yz\) 的恒等分量为零，其余支撑包含在 \(z\) 的支撑内。由最少性它必为零，故 \(z\in L\)，从而 \(z=1\)。于是 \(I=X_f\)，且 \(\dim_K X_f=n^2\)。
+
+	在左 \(L\)-空间 \(V=X_f\) 上，让 \(X_f^{\mathrm{op}}\) 以右乘作用，让 \(L\) 以左乘作用。这两作用交换，给出 \(L\)-代数同态 \(X_f^{\mathrm{op}}\otimes_K L\to\operatorname{End}_L(V)\)。源是扩域后的中心单代数，含单位的同态必单射；两边 \(L\)-维数都是 \(n^2\)，故同构。取反代数可知 \(L\) 分裂 \(X_f\)。最后，把 \(u_g\) 换成 \(t(g)u_g\)（\(t(g)\in L^\times,\ t(1)=1\)），使 \(f(g,h)\) 乘上 \(t(g)\,g(t(h))/t(gh)\)，这正是乘上一个余边界。
+\end{proof}
+
+当 \(f=1\) 时，\(X_1\) 已在 \(K\) 上分裂。具体地，让 \(xu_g\) 在 \(L\) 上作 \(v\mapsto xg(v)\)。这保持乘法且保单位，由单性和维数相等得 \(X_1\simeq\operatorname{End}_K(L)\)。所以因子集 \(f=1\) 对应于\(\operatorname{Br}(K)\) 的零类。
+
+% 纲要位置：数论计划纲要.md，第 734 行。
+\subsection{相对 Brauer 群和 \texorpdfstring{\(H^2\)}{\detokenize{H^2}}}
+\label{n1:subsec:1402:04}
+
+对任意扩域 \(L/K\)，记
+\[
+	\operatorname{Br}(L/K)
+	=\ker\bigl(\operatorname{Br}(K)\longrightarrow\operatorname{Br}(L)\bigr),
+\]
+称为\term[xiangduiBrauerqun]{相对 Brauer 群}[relative Brauer group]。
+
+\ProseParagraphBreak
+
+现在设 \(L/K\) 是有限 Galois 扩张，群为 \(G\)。要从相对群中的一类找出因子集，我们将代表 \(A\) 的反代数 \(A^{\mathrm{op}}\) 在 \(L\) 上写成矩阵代数。这个次序与上面用右乘表示 \(X_f^{\mathrm{op}}\) 的做法一致。Galois 群作用于矩阵代数，把这个作用提升到矩阵所作用的向量空间时，两个提升的复合与乘积元素的提升只差一个标量。正如\hyperref[n1:ch:13]{前一章}群扩张的因子集，这些标量组成一个取值于 \(L^\times\) 的二次余圈。
+
+\begin{theorem}\label{n1:thm:relative-brauer-crossed-product}
+	设 \(L/K\) 为有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)。在每个二次上同调类中取规范化代表 \(f\)（见\cref{n1:prop:factor-set-extensions}），则
+	\[
+		H^2(G,L^\times)\longrightarrow\operatorname{Br}(L/K),\qquad
+		[f]\longmapsto [X_f]
+	\]
+	是群同构。其中余圈以乘法相乘，Brauer 类以张量积相加。
+\end{theorem}
+\begin{proof}
+	先从相对 Brauer 群构造反向映射。若 \(A\) 由 \(L\) 分裂，选取 \(L\)-代数同构 \(A^{\mathrm{op}}\otimes_K L\simeq\operatorname{End}_L(V)\)。左边由 \(g\in G\) 作用为 \(1\otimes g\)，将所得半线性代数自同构记为 \(\rho_g\)。在 \(V\) 上选基，令 \(\gamma_g\) 对坐标逐项施行 \(g\)。在 \(\operatorname{End}_L(V)\) 上，\(\rho_g\) 与由 \(\gamma_g\) 诱导的共轭都在标量上作用为 \(g\)，故先用 \(\gamma_g^{-1}\) 共轭，再施行 \(\rho_g\)，所得映射是 \(L\)-代数自同构。由\cref{n1:thm:csa-skolem-noether}，它由某个可逆矩阵实现。将实现这一内自同构的矩阵与 \(\gamma_g\) 复合，就得到一个 \(g\)-半线性双射 \(T_g:V\to V\)，使 \(\rho_g(b)=T_g b T_g^{-1}\)，并取 \(T_1=1\)。
+
+	因 \(\rho_g\rho_h=\rho_{gh}\)，线性算子 \(T_gT_hT_{gh}^{-1}\) 与所有矩阵交换，故是某个标量 \(f(g,h)\in L^\times\)。算子复合的结合律给出\eqref{n1:eq:crossed-product-factor-set}，其中 \(g(f(h,k))\) 来自 \(T_g\) 的半线性。另一组提升与 \(T_g\) 相差标量，因而只改变一个余边界。两种矩阵模型之间的 \(L\)-代数同构也由换基实现：先任取两个向量空间的线性同构，再用内自同构消去剩下的差。把所有 \(T_g\) 同时沿此换基传递，\(f\) 保持不变。
+
+	给 \(A^{\mathrm{op}}\)、\(B^{\mathrm{op}}\) 分别选取 \(V,W\) 上的矩阵模型。两组矩阵单位的张量积正好是张量积基下的矩阵单位，故 \(\operatorname{End}_L(V)\otimes_L\operatorname{End}_L(W)\simeq\operatorname{End}_L(V\otimes_L W)\)。这就给出了 \((A\otimes_K B)^{\mathrm{op}}\) 的矩阵模型。若原来两个模型的提升分别为 \(T_g,S_g\)，则在张量积上取 \(v\otimes w\mapsto T_g(v)\otimes S_g(w)\)。由于两个提升都按 \(g\) 作用于标量，无论把标量乘在 \(v\) 或 \(w\) 上，映射后都会出现同一个标量 \(g(\lambda)\)。所以这个公式在张量积上定义了一个半线性提升。两个提升复合时，两个标量因子相乘，所得因子集就是原来两个因子集的乘积。对 \(K\) 上已经分裂的矩阵代数，只须取逐坐标作用 \(\gamma_g\)，所得因子集恒为 \(1\)。特别地，把 \(A\) 与全矩阵代数作张量积不改变 \([f]\)，故得到群同态 \(\delta:\operatorname{Br}(L/K)\to H^2(G,L^\times)\)。
+
+	若 \(\delta[A]=0\)，因子集是余边界 \(f=dt\)。将 \(T_g\) 换成 \(t(g)^{-1}T_g\)，新提升仍记为 \(T_g\)，则 \(T_gT_h=T_{gh}\)。由\cref{n1:thm:semilinear-galois-descent}，\(V=L\otimes_K V^G\)。取 \(V^G\) 的 \(K\)-基，固定矩阵恰为这个基下的 \(K\)-系数矩阵。原模型中的固定代数为 \(A^{\mathrm{op}}\)（用 \(K\)-基逐坐标看即知），故 \(A^{\mathrm{op}}\) 及 \(A\) 都分裂。这证明了 \(\delta\) 的单射性。
+
+	最后用 \(A=X_f\) 计算 \(\delta\)。取上面给出的 \(X_f^{\mathrm{op}}\otimes_K L\simeq\operatorname{End}_L({}_L X_f)\)。\(u_g\) 的左乘是 \(g\)-半线性的，和所有右乘算子交换，又将标量左乘 \(x\) 共轭为 \(g(x)\) 的左乘。因此可取 \(T_g\) 为 \(u_g\) 的左乘。等式 \(u_g u_h=f(g,h)u_{gh}\) 说明 \(\delta[X_f]=[f]\)。由\cref{n1:prop:crossed-product-central-simple}，相差一个余边界的因子集给出同构代数，从而 \([f]\mapsto[X_f]\) 正是 \(\delta\) 的逆映射。
+\end{proof}
+
+这里在 \(A^{\mathrm{op}}\) 上作下降，是为了让 \(u_g\) 的左乘给出 \(f\) 本身。若改从 \(A\) 的矩阵模型出发，就等于将上述构造用于 \(A^{\mathrm{op}}\)，而 \([A^{\mathrm{op}}]=-[A]\)，所以得到逆类。两种惯例的关系可对照\cite[第~X~章第~5~节，第~158--159~页]{Serre-LocalFields}；交叉积方向的同构亦见\cite[第~IV~章定理~3.14]{Milne-CFT}。
+
+\begin{proposition}\label{n1:prop:brauer-factor-set-functoriality}
+	设 \(L/K\) 为有限 Galois 扩张。若 \(M/K\) 也是有限 Galois 扩张，且 \(M\supseteq L\)，则 \(\operatorname{Br}(L/K)\subseteq\operatorname{Br}(M/K)\) 在\cref{n1:thm:relative-brauer-crossed-product}下对应膨胀。若改将底域扩张为 \(E/K\)，在 \(E\) 的代数闭包中选取 \(L\) 的一个 \(K\)-嵌入，置 \(P=EL\)，则扩张标量 \(\operatorname{Br}(L/K)\to\operatorname{Br}(P/E)\) 对应于将因子集限制到 \(\operatorname{Gal}(P/E)\) 并将值嵌入 \(P^\times\)。
+\end{proposition}
+\begin{proof}
+	在第一种情形下，把原矩阵模型的向量空间换成 \(M\otimes_L V\)。对 \(s\in\operatorname{Gal}(M/K)\)，提升取为 \(\lambda\otimes v\mapsto s(\lambda)\otimes T_{s|_L}(v)\)。直接复合可知新因子为 \(f(s|_L,t|_L)\in L^\times\subseteq M^\times\)，这就是膨胀。第二种情形下，\(P/E\) 是有限 Galois 扩张，因为它是一个在 \(K\) 上可分且以 \(L\) 为分裂域的多项式在 \(E\) 上的分裂域。限制将 \(\operatorname{Gal}(P/E)\) 嵌入 \(\operatorname{Gal}(L/K)\)。在 \(P\otimes_L V\) 上用同一公式提升 \(s\in\operatorname{Gal}(P/E)\)，正好得到所说的限制余圈。
+\end{proof}
+
+取 \(K\) 的可分闭包 \(K^{\mathrm{sep}}\)，记其绝对 Galois 群为 \(G_K\)。由\cref{n1:thm:csa-separable-splitting}，每一 Brauer 类都落入某个有限 Galois 层的相对群。在这些层取并，利用刚证明的膨胀相容性和\cref{n1:thm:continuous-cohomology-colimit}，得到自然同构
+\begin{equation}\label{n1:eq:absolute-brauer-cohomology}
+	\operatorname{Br}(K)\simeq H^2\bigl(G_K,(K^{\mathrm{sep}})^\times\bigr).
+\end{equation}
+右边的系数群取离散拓扑，上同调由连续余链计算。
+
+\begin{corollary}\label{n1:cor:brauer-period-index}
+	对任意域 \(K\) 和 \(\alpha\in\operatorname{Br}(K)\)，周期 \(\operatorname{per}(\alpha)\) 整除指标 \(\operatorname{ind}(\alpha)\)，且二者具有相同的素因子。
+\end{corollary}
+\begin{proof}
+	取 \(\alpha\) 的除代数代表 \(D\)，令 \(d=\deg D\)。在有限 Galois 分裂域 \(L/K\) 上，\(D^{\mathrm{op}}\) 的矩阵模型为 \(M_d(L)\)。用上面证明的提升 \(T_g=P_g\gamma_g\)，其中 \(P_g\in\operatorname{GL}_d(L)\)。由 \(P_g g(P_h)=f(g,h)P_{gh}\)，取行列式得
+	\[
+		f(g,h)^d=\frac{\det(P_g)\,g(\det P_h)}{\det(P_{gh})}.
+	\]
+	所以 \(f^d\) 是余边界，\(d\alpha=0\)，得周期整除指标。
+
+	反过来要说明指标的每个素因子都整除周期。设 \(p\) 不整除周期，在 \(G=\operatorname{Gal}(L/K)\) 中取一个 Sylow \(p\)-子群 \(S\)，令 \(E=L^S\)。限制类 \(\alpha_E\) 的阶整除 \(\operatorname{per}(\alpha)\)，它在 \(H^2(S,L^\times)\) 中又被 \(|S|\) 消去（\cref{n1:prop:cohomology-transfer}）。两整数互素，故 \(\alpha_E=0\)。由\cref{n1:prop:brauer-index-splitting-degree}，\(d\) 整除 \([E:K]=[G:S]\)，后者素于 \(p\)。因此 \(p\) 也不整除指标。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 735 行。
+\subsection{循环代数的分裂范数判据}
+\label{n1:subsec:1402:05}
+
+设 \(L/K\) 为 \(n\) 次循环扩张，取生成元 \(\sigma\) 及 \(a\in K^\times\)。考虑下列由 \(L\) 和一个元 \(u\) 生成的代数，称为\term[xunhuandaishu]{循环代数}[cyclic algebra]，其关系为
+\begin{equation}\label{n1:eq:cyclic-algebra-presentation}
+	(L/K,\sigma,a)=\bigoplus_{j=0}^{n-1}Lu^j,\qquad
+	ux=\sigma(x)u\ (x\in L),\qquad u^n=a .
+\end{equation}
+用 \(u^i,u^j\) 分别提升 \(\sigma^i,\sigma^j\)，其中 \(0\le i,j<n\)。若 \(i+j<n\)，其乘积正是 \(\sigma^{i+j}\) 的标准提升。若 \(i+j\ge n\)，则 \(u^{i+j}=a u^{i+j-n}\)，因此因子集为 \(a^{\lfloor(i+j)/n\rfloor}\)。三项相加的总进位数与括号位置无关，且 \(a\) 被 \(\sigma\) 固定，故这确实是一个二次余圈。
+
+\begin{theorem}\label{n1:thm:cyclic-algebra-norm}
+	设 \(L/K\) 为有限循环扩张，生成元为 \(\sigma\)。则
+	\[
+		K^\times/N_{L/K}(L^\times)\longrightarrow\operatorname{Br}(L/K),
+		\qquad [a]\longmapsto[(L/K,\sigma,a)]
+	\]
+	是群同构。特别地，\((L/K,\sigma,a)\) 分裂当且仅当 \(a=N_{L/K}(b)\) 对某个 \(b\in L^\times\) 成立。
+\end{theorem}
+\begin{proof}
+	平凡扩张的两群都为零。设 \(n=[L:K]>1\)。任给一个交叉积 \(X_f\)，在其中取 \(u=u_\sigma\)。则 \(u^j\) 是 \(u_{\sigma^j}\) 的非零 \(L\)-倍数，\(u^n\in L^\times\)。又因 \(u\) 与 \(u^n\) 交换，\(a=u^n\) 由 \(\sigma\) 固定，故在 \(K^\times\) 中。于是 \(X_f\) 为\eqref{n1:eq:cyclic-algebra-presentation}所给的循环代数。\cref{n1:thm:relative-brauer-crossed-product}保证相对群的每一类都有这种表示；进位因子集相乘对应参数相乘，故 \(a\) 到 Brauer 类的映射为群同态。
+
+	设 \(a=N_{L/K}(b)\)，让 \(L\) 在 \(K\)-空间 \(L\) 上以左乘作用，并令 \(u\) 作用为 \(z\mapsto b\sigma(z)\)。该算子与标量的交换关系正是 \(ux=\sigma(x)u\)，其 \(n\) 次幂为乘以 \(N_{L/K}(b)=a\)。这给出保持单位的代数同态到 \(\operatorname{End}_K(L)\)，由单性与维数即为同构。反过来，若此代数在 \(K\) 上分裂，将它写为 \(\operatorname{End}_K(W)\)，其中 \(\dim_K W=n\)。子域 \(L\) 的作用使 \(W\) 成为一维 \(L\)-空间。取一个 \(L\)-基向量 \(w\)，写 \(uw=bw\)。由于 \(u\) 可逆，\(b\ne0\)。计算 \(u^2w\) 时用交换关系 \(ub=\sigma(b)u\)，得到 \(u^2w=\sigma(b)bw\)。每多乘一个 \(u\)，就多一个共轭因子。连乘 \(n\) 次后得到 \(a w=u^nw=N_{L/K}(b)w\)，即得所求。
+\end{proof}
+
+\begin{example}\label{n1:exm:gaussian-cyclic-parameters}
+	取 \(L=\mathbb Q(i)\)，\(\sigma\) 为复共轭。因 \(N(1+2i)=5\)，参数 \(5\) 给出 \(M_2(\mathbb Q)\)。在基 \(1,i\) 下，\(i\) 和 \(u:z\mapsto(1+2i)\bar z\) 的矩阵分别为
+	\[
+		\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+		\begin{pmatrix}1&2\\2&-1\end{pmatrix}.
+	\]
+	后一矩阵的平方为 \(5I_2\)，两矩阵反交换。若换成参数 \(3\)，分裂就要求 \(x^2+y^2=3\) 在有理数中有解。清分母可得整数 \(X,Y,Z\) 满足 \(Z\ne0,\ \gcd(X,Y,Z)=1,\ X^2+Y^2=3Z^2\)。模 \(3\) 约化先得 \(3\mid X,Y\)，代回后又得 \(3\mid Z\)，矛盾。因此这个次数二的循环代数不分裂，只能是四维除代数。参数 \(15\) 与 \(3\) 的比值是范数 \(5\)，故给出同一 Brauer 类；二者次数也相同，因而作为 \(\mathbb Q\)-代数同构。
+\end{example}

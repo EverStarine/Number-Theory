@@ -1,0 +1,38 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2716 行。
+\section{Iwahori--Hecke 代数}
+\label{n2:sec:C04}
+
+球 Hecke 代数的函数在左右乘标准格的稳定子时都不变。若只要求它们在左右乘一个更小的子群时不变，允许的函数就更多。这里选取保持标准格、并在剩余域中保持第一条坐标轴的子群。
+
+\ProseParagraphBreak
+
+在 \(G=\mathrm{GL}_2(F)\) 中，保持标准格 \(\mathcal O^2\) 的矩阵组成紧开子群 \(K=\mathrm{GL}_2(\mathcal O)\)。取剩余域 \(k=\mathbb F_q\)，在约化后的列向量空间 \(k^2\) 中标出第一条坐标轴。若还要求矩阵的约化保持这条直线，所得子群 \(J\) 正是\secref{n2:sec:2802}的 Iwahori 子群。\(K\) 的约化作用在直线上是传递的，所以 \(K/J\) 可辨认为 \(\mathbb P^1(k)\)。球 Hecke 代数中的函数在左右乘 \(K\) 时都保持不变。将左右不变的条件改为对 \(J\) 成立，便得到\term[IwahoriHeckedaishu]{Iwahori--Hecke 代数}[Iwahori--Hecke algebra] \(\mathcal H(G,J)\)。两种代数的函数都取复值，支撑都紧。
+
+\ProseParagraphBreak
+
+为使每个 \(J\) 陪集在卷积求和中占一项，本节取 \(\operatorname{vol}(J)=1\)。于是 \(\operatorname{vol}(K)=q+1\)，卷积单位为 \(e_J=\mathbf 1_J\)。置
+\[
+ e_K=\frac{\mathbf 1_K}{q+1},\qquad
+ w=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad H=\mathbf 1_{JwJ}.
+\]
+对于平滑表示 \(V\)，函数 \(h\) 的作用是 \(\pi(h)v=\int_G h(g)\pi(g)v\,\mathrm dg\)。特别地，\(e_K\) 把 \(V^J\) 投影到 \(V^K\)。\cref{n2:thm:2803:satake}取 \(\operatorname{vol}(K)=1\)，本节的 Haar 测度是那里的 \(q+1\) 倍。因此那里的球 Hecke 代数中的函数 \(h\) 在这里要写成 \(h/(q+1)\)，才对每个表示给出原来的算子。换算后，球代数恰为 \(e_K*\mathcal H(G,J)*e_K\)。事实上，对任意 \(h\) 左右各卷积一次 \(e_K\)，就是对左右两种 \(K\) 平移分别取平均。若 \(h\) 已经双 \(K\) 不变，两次平均都保持 \(h\)。
+
+\begin{proposition}\label{n2:prop:appc:iwahori-quadratic}
+ 在上述测度下，\(H*H=q e_J+(q-1)H\)，且 \(e_K=(e_J+H)/(q+1)\)。在任意平滑复表示 \(V\) 的 \(J\) 不变空间上，\(H\) 的 \(q\) 本征空间等于 \(V^K\)，\(-1\) 本征空间等于 \(K\) 平均限制在 \(V^J\) 上的核。
+\end{proposition}
+\begin{proof}
+  \(J\) 在 \(K/J\) 上固定第一条坐标轴。在其余的直线上用 \([x:1]\) 作坐标，上三角幺幂矩阵以平移作用，所以这 \(q\) 条直线同属另一个轨道。因此 \(K=J\sqcup JwJ\)，其中 \(JwJ\) 由 \(q\) 个形如 \(gJ\) 的陪集组成，且 \(\mathbf 1_K=e_J+H\)。在 \(\mathbf 1_K*\mathbf 1_K\) 的积分中，若目标元素 \(g\in K\)，每个 \(x\in K\) 都使 \(x^{-1}g\in K\)，所得积分为 \(q+1\)。若 \(g\notin K\)，没有这样的 \(x\)。故
+ \[
+ (e_J+H)*(e_J+H)=(q+1)(e_J+H).
+ \]
+ 展开左边并消去 \(e_J\) 和 \(2H\)，即得二次关系。在 \(V^J\) 上 \(e_J\) 作用为恒等，故 \(\pi(H)=(q+1)\pi(e_K)-1\)。投影的像与核分别给出所述两个本征空间。
+\end{proof}
+
+\begin{example}\label{n2:exm:appc:iwahori-noncommuting}
+ 上面的二次关系只涉及支撑在 \(K\) 内的函数。离开 \(K\)，可以直接找到两个不能交换的算子。令
+ \[
+ u=\begin{pmatrix}0&1\\ \varpi&0\end{pmatrix}.
+ \]
+ 把 \(\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in J\) 用 \(u\) 共轭，得到 \(\left(\begin{smallmatrix}d&c/\varpi\\\varpi b&a\end{smallmatrix}\right)\in J\)。这给出 \(uJu^{-1}\subseteq J\)。再共轭一次，由于 \(u^2=\varpi I_2\) 是中心元，便得反向包含。于是 \(uJ=Ju\)，故 \(U=\mathbf 1_{uJ}\) 属于 \(\mathcal H(G,J)\)。各个 \(J\) 陪集体积为一，对任意 \(h\in\mathcal H(G,J)\) 有 \((U*h)(g)=h(u^{-1}g)\)、\((h*U)(g)=h(gu^{-1})\)。所以 \(U^{-1}=\mathbf 1_{u^{-1}J}\)，且 \(U*H*U^{-1}\) 是 \(Ju w u^{-1}J\) 的示性函数。矩阵 \(uwu^{-1}\) 的右上元是 \(-\varpi^{-1}\)，故它不属于 \(K\)，而 \(JwJ\subset K\)。两个支撑不同，因而 \(U*H\ne H*U\)。相形之下，球代数由\cref{n2:thm:2803:satake}同构于两个变量的对称 Laurent 多项式代数，乘法可交换。
+\end{example}

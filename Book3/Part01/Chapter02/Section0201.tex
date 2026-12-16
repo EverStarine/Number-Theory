@@ -1,0 +1,84 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 2.1 Liouville 数
+% 纲要位置：数论计划纲要.md，第 2786 行。
+
+\section{Liouville 数}
+\label{n3:sec:0201}
+
+\hyperref[n3:ch:01]{上一章}用 \(x^2-2y^2=\pm1\) 的正整数解构造了 \(\sqrt2\) 的一列有理近似，误差约为分母平方的倒数。对任意次数为 \(d\) 的实代数无理数，Liouville 下界保证误差至少为 \(c q^{-d}\)，其中 \(q\) 是分母，\(c>0\) 仅由被逼近的数决定。现在要构造一个无理数，使得对每个正整数 \(m\)，都能找到既约分数 \(p/q\)，使分母 \(q\) 任意大而误差小于 \(q^{-m}\)。若这个数是代数数，取 \(m\) 大于它的次数，分母足够大时就会与下界矛盾。
+
+% 纲要位置：数论计划纲要.md，第 2788 行。
+% 纲要条目：明确级数与有理截断
+\subsection{阶乘位置的进制展开}
+\label{n3:subsec:0201:01}
+
+固定整数 \(b\ge2\) 和正整数 \(m\)。在 \(b\) 进小数的第 \(N\) 位截断，若既约分母为 \(q=b^N\)，则 \(q^{-m}=b^{-mN}\)。要使误差小于这个数，可以让下一处非零数字迟至第 \(mN+2\) 位才出现。怎样使这种安排对任意给定的 \(m\) 最终都有效？取数位序列 \(1!,2!,3!,\ldots\)，相邻两项之比 \((n+1)!/n!=n+1\) 趋于无穷。在这些位置写 \(1\)，其余位置写 \(0\)。所得实数及其前 \(n\) 项和分别记为
+\begin{equation}\label{n3:eq:liouville-truncations}
+	\xi_b=\sum_{k=1}^{\infty}b^{-k!},\qquad
+	s_n=\sum_{k=1}^n b^{-k!}=\frac{p_n}{q_n},
+	\qquad q_n=b^{n!}.
+\end{equation}
+因 \(k!\ge k\)，这个正项级数不超过收敛的几何级数 \(\sum_{k\ge1}b^{-k}\)。把 \(s_n\) 乘以 \(q_n\)，最后一项变为 \(1\)，此前的每一项都成为 \(b\) 的倍数。因此 \(p_n\equiv1\pmod b\)，与 \(b^{n!}\) 互素。这里写出的 \(q_n\) 已是既约分母。
+
+\begin{example}[Liouville 常数]\label{n3:exm:liouville-decimal}
+ 取 \(b=10\)，所得 \(\xi_{10}\) 通常称为\term[Liouvillechangshu]{Liouville 常数}[Liouville constant]。前三个非零数字在小数点后的第 \(1,2,6\) 位，得到 \(s_3=110001/10^6\)。下一位 \(1\) 要到第 \(24\) 位才出现。这个分数只有六位小数，误差却不足 \(2\cdot10^{-24}\)，又因后面还有正项，误差严格大于 \(10^{-24}\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2789 行。
+% 纲要条目：误差远小于任意固定幂
+\subsection{阶乘截断的误差}
+\label{n3:subsec:0201:02}
+
+第 \(n\) 次截断后，第一项遗漏的是 \(b^{-(n+1)!}=q_n^{-(n+1)}\)，它单独就给出下界。若从第 \((n+1)!\) 位开始把每一位都填上 \(1\)，得到的几何级数便是上界。因此
+\begin{equation}\label{n3:eq:liouville-tail}
+	q_n^{-(n+1)}
+	< \xi_b-s_n
+	< \frac{b}{b-1}\,q_n^{-(n+1)} .
+\end{equation}
+上界中的因子来自公比为 \(1/b\) 的几何级数。由于这个级数算进了原展开中为零的数位，上界为严格不等式。现在固定正整数 \(m\)。只要 \(n\ge m\) 且 \(q_n>b/(b-1)\)，上界就小于 \(q_n^{-m}\)。而 \(q_n=b^{n!}\) 趋于无穷，所以对每个固定的 \(m\) 都有无穷多个这样的既约近似。
+
+\ProseParagraphBreak
+
+设 \(\xi\) 是无理实数。如果对每个正整数 \(m\) 都存在整数 \(p,q\)，其中 \(q\ge2\)、\(\gcd(p,q)=1\)，使
+\[
+	0<\left|\xi-\frac pq\right|<q^{-m},
+\]
+就称 \(\xi\) 为\term[Liouvilleshu]{Liouville 数}[Liouville number]。
+
+\ProseParagraphBreak
+
+对每个固定的 \(m\)，还可以在满足条件的分数中取到任意大的分母。事实上，给定上限 \(Q\)，与 \(\xi\) 相距小于 \(1\)、分母满足 \(2\le q\le Q\) 的既约分数只有有限多个。若这张表非空，取其中各分数到 \(\xi\) 的最小距离 \(\delta>0\)。将指数增大到 \(M\ge m\) 且 \(2^{-M}<\delta\)，则定义中满足 \(q^{-M}\) 误差界的分数必有 \(q>Q\)。若表为空，任何满足定义中误差界的分数都已有 \(q>Q\)。
+
+% 纲要位置：数论计划纲要.md，第 2790 行。
+% 纲要条目：利用次数下界排除代数性
+\subsection{Liouville 数的超越性}
+\label{n3:subsec:0201:03}
+
+先验证 \(\xi_b\) 确是无理数。若 \(\xi_b=a/c\)，其中 \(a,c\in\mathbb Z\) 且 \(c>0\)，则 \(s_n<\xi_b\) 使 \(a q_n-cp_n\) 为正整数。于是
+\[
+	\xi_b-s_n\ge\frac1{c q_n}.
+\]
+由式~\eqref{n3:eq:liouville-tail}，左边乘以 \(q_n\) 后趋于零，与右边乘以 \(q_n\) 后恒等于 \(1/c\) 矛盾。结合前面的截断估计，\(\xi_b\) 就是一个 Liouville 数。
+
+\ProseParagraphBreak
+
+若一个复数不是任何非零有理系数多项式的根，就称它为\term[chaoyueshu]{超越数}[transcendental number]。清去多项式系数的分母，也可等价地使用整系数多项式。
+\begin{theorem}\label{n3:thm:liouville-transcendence}
+	每个 Liouville 数都是超越数。特别地，对每个整数 \(b\ge2\)，式~\eqref{n3:eq:liouville-truncations} 中的 \(\xi_b\) 都是超越数。
+\end{theorem}
+\begin{proof}
+	设 Liouville 数 \(\xi\) 是代数数。因它无理，其次数 \(d\) 至少为二。由\cref{n3:thm:liouville-lower}，存在仅依赖于 \(\xi\) 的常数 \(c>0\)，使每个既约分数都满足 \(\lvert\xi-p/q\rvert\ge c q^{-d}\)。取 \(m=d+1\)，按\hyperref[n3:subsec:0201:02]{上一小节}的论证，可在 Liouville 近似中取 \(q>1/c\)。此时 \(q^{-(d+1)}<c q^{-d}\)，与该近似的误差上界矛盾。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2791 行。
+% 纲要条目：无理性与超越性的不同证明任务
+\subsection{由截断误差判定无理性}
+\label{n3:subsec:0201:04}
+
+证明无理性时，刚才只用到了 \(q_n(\xi_b-s_n)\to0\) 和 \(\xi_b-s_n>0\)。这是因为两个不同的分数 \(a/c,p/q\)（\(c,q>0\)）之差的绝对值至少为 \(1/(cq)\)。但若要排除某个未知次数的代数方程，误差便须与可能的 \(q^{-d}\) 下界比较。下面将阶乘位置换成等比数列，看看当误差的指数保持不变时，截断估计还能证明什么。
+
+\begin{example}\label{n3:exm:lacunary-truncation}
+	把非零数字的位置换成 \(2,4,8,\ldots\)，考虑 \(\eta_b=\sum_{k\ge1}b^{-2^k}\)。在第 \(2^n\) 位截断，得到既约分母 \(Q_n=b^{2^n}\)，因为分子仍模 \(b\) 余一。下一项是 \(Q_n^{-2}\)，更远的各项可用同样的几何级数估计。于是截断误差介于 \(Q_n^{-2}\) 与 \(\frac b{b-1}Q_n^{-2}\) 之间。误差乘以 \(Q_n\) 后趋于零，故这些分数足以证明 \(\eta_b\) 无理。但截断误差总大于 \(Q_n^{-2}\)，仅把这列截断的误差与 Liouville 下界比较，无法排除次数 \(d\ge2\) 的代数数。
+\end{example}
+
+对于指数函数的值，级数的尾项也很小，但截断分数的分母未必合适。\hyperref[n3:sec:0202]{下一节}把待检验的整系数关系放进积分，使误差的大小和整数的整除性可以同时利用。

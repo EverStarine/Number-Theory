@@ -1,0 +1,89 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 9.3 固有态射
+% 纲要位置：数论计划纲要.md，第 3174 行。
+
+\section{固有态射}
+\label{n3:sec:0903}
+
+设 \(R\) 是分式域为 \(K\)、统一化元为 \(\pi\) 的离散赋值环。\hyperref[n3:sec:0902]{上一节}的 \(K\)-点 \(1/\pi\) 在仿射直线上无法延拓，因为它的坐标不属于 \(R\)。在射影直线上，同一个点可用两个整坐标写成 \([1:\pi]\)，因此可以延拓。换一个模型，同一个 \(K\)-点还可能有两个不同的延拓，在闭点处给出两个不同的值。本节将说明怎样用分离性保证延拓唯一，再用固有性保证延拓存在。
+
+% 纲要位置：数论计划纲要.md，第 3176 行。
+% 纲要条目：态射的有限性条件
+\subsection{态射的有限性条件}
+\label{n3:subsec:0903:01}
+
+设 \(f:X\to S\) 是概形态射。如果 \(S\) 有仿射开覆盖，使每张图 \(\operatorname{Spec}A\) 的逆像能用若干仿射开集 \(\operatorname{Spec}B_i\) 覆盖，且每个 \(B_i\) 都是有限生成 \(A\)-代数，就称 \(f\) 局部有限型。若对每张底图都能只用有限多个这样的 \(\operatorname{Spec}B_i\)，则称 \(f\) 为\term[youxianxingtaishe]{有限型态射}[morphism of finite type]。
+
+\ProseParagraphBreak
+
+一个开集若每个开覆盖都有有限子覆盖，就称它拟紧。仿射概形总是拟紧的，因为开覆盖可细化成基本开覆盖，而\cref{n3:lem:principal-open-sheaf}的证明已说明只须取其中有限个。若每个拟紧开集的逆像都拟紧，就称 \(f\) 拟紧。有限型态射是拟紧的。事实上，底上任一拟紧开集都能用上述底图中的有限多个基本开集覆盖，而基本开集在每张源图上的逆像仍是基本开集。
+
+\ProseParagraphBreak
+
+若可取上述每个 \(\operatorname{Spec}A\) 的逆像本身为仿射概形 \(\operatorname{Spec} B\)，且 \(B\) 作为 \(A\)-模有限生成，就称 \(f\) 为\term[youxiantaishe]{有限态射}[finite morphism]。此时对底上的任意仿射开集，上述条件都成立，见 \cite[Tag~01WI]{StacksProject}。有限个模生成元也是代数生成元，因此有限态射是有限型的。本章把数域整数环上的有限型概形称为\term[suanshugaixing]{算术概形}[arithmetic scheme]。在研究一个素位时，还要把它的底环局部化。
+
+\ProseParagraphBreak
+
+称有限型态射 \(f\) 是\term[niyouxiantaishe]{拟有限态射}[quasi-finite morphism]，如果每个纤维只有有限多个点。有限态射必拟有限。事实上，其在 \(s\in S\) 处的纤维代数 \(B\otimes_A\kappa(s)\) 是有限维代数，因而是 Artin 环，只有有限多个素理想。拟有限态射未必有限。例如开浸入 \(\operatorname{Spec}\mathbb Z[1/p]\to\operatorname{Spec}\mathbb Z\) 是有限型的，因为 \(\mathbb Z[1/p]\) 由 \(1/p\) 一个元素生成。每个纤维为空或只有一点，故它拟有限。但有限多个分数的整数线性组合只能含有有界的 \(p\) 分母幂次，无法生成所有 \(1/p^n\)，所以这个态射不是有限态射。
+
+% 纲要位置：数论计划纲要.md，第 3177 行。
+\subsection{对角态射与分离性}
+\label{n3:subsec:0903:02}
+
+将 \((\operatorname{id}_X,\operatorname{id}_X)\) 对应的态射 \(\Delta_f:X\to X\times_S X\) 称为 \(f\) 的\term[duijiaotaishe]{对角态射}[diagonal morphism]。若 \(u,v:T\to X\) 与到 \(S\) 的映射相容，则 \(u=v\) 当且仅当 \((u,v):T\to X\times_S X\) 经过 \(\Delta_f\) 分解。
+
+\ProseParagraphBreak
+
+若在目标的一个仿射开覆盖上，态射的限制都形如由商映射给出的 \(\operatorname{Spec}(A/I)\to\operatorname{Spec}A\)，就称它为\term[bijinru]{闭浸入}[closed immersion]。若 \(\Delta_f\) 是闭浸入，则称 \(f\) 为\term[fenlitaishe]{分离态射}[separated morphism]。由于张量积保持商映射，闭浸入经基变换后仍是闭浸入。因此沿 \((u,v)\) 拉回 \(\Delta_f\) 所得的等值概形是 \(T\) 的闭子概形。
+
+\ProseParagraphBreak
+
+例如，对 \(\operatorname{Spec}B\to\operatorname{Spec}A\)，对角来自乘法 \(B\otimes_A B\to B\)。它是满射，核由 \(b\otimes1-1\otimes b\) 生成，因为模去这些差后，\(b\otimes c\) 都等于 \(bc\otimes1\)。所以仿射概形间的这个态射是分离的。若 \(T=\operatorname{Spec}R\)，其中 \(R\) 是整环，两个到分离 \(S\)-概形的 \(S\)-态射只要在分式域上一致，在 \(T\) 上也一致：等值概形的理想在分式域中为零，而 \(R\) 嵌入自己的分式域。
+
+% 纲要位置：数论计划纲要.md，第 3178 行。
+% 纲要条目：赋值判据及有理点延拓
+\subsection{固有态射的赋值判据}
+\label{n3:subsec:0903:03}
+
+称 \(f:X\to S\) 是\term[guyoutaishe]{固有态射}[proper morphism]，如果它有限型、分离，并且普遍闭，即任意基变换 \(X\times_S S'\to S'\) 都将闭集映成闭集。为了判定普遍闭性，需要允许一般的赋值环：若局部整环 \(V\) 的分式域为 \(F\)，且每个 \(z\in F^\times\) 至少有 \(z,z^{-1}\) 之一在 \(V\) 中，就称 \(V\) 是 \(F\) 的赋值环。下面的\term[fuzhipanju]{赋值判据}[valuative criterion for properness]把延拓的存在性与普遍闭性联系起来，把延拓的唯一性与分离性联系起来。
+
+\begin{theorem}[赋值判据]\label{n3:thm:scheme-valuative-proper}
+  设 \(f:X\to S\) 有限型且拟分离，即 \(\Delta_f\) 拟紧。则 \(f\) 固有当且仅当以下条件成立：任取赋值环 \(V\)、其分式域 \(F\)、一个 \(\operatorname{Spec}V\to S\) 及其泛点上方的一个 \(\operatorname{Spec}F\to X\)，都存在唯一的 \(\operatorname{Spec}V\to X\) 同时与这两个态射相容。
+\end{theorem}
+\begin{proof}
+  先证明对任一拟紧态射，普遍闭等价于上述延拓总是存在。设态射普遍闭，将底换成 \(\operatorname{Spec}V\)。给定的 \(F\)-点在泛纤维中落在一个点 \(x\)，结构映射给出 \(F\to\kappa(x)\)，而这个 \(F\)-点给出反向的映射 \(\kappa(x)\to F\)。两者的复合是恒等，故 \(\kappa(x)=F\)。取 \(x\) 的闭包，赋予约化结构，记为 \(Z\)。这就是说，在每张与闭包相交的仿射图上，对 \(x\) 所对应的素理想取商。于是 \(Z\) 是函数域为 \(F\) 的整概形。其像为包含泛点的闭集，必包含 \(V\) 的闭点。取闭点上方的 \(z\in Z\)，则 \(V\subset\mathcal O_{Z,z}\subset F\)，且 \(V\) 的极大理想映入 \(\mathcal O_{Z,z}\) 的极大理想。若 \(u\in F\setminus V\)，则 \(u^{-1}\) 属于 \(V\) 的极大理想，在 \(\mathcal O_{Z,z}\) 中也不可逆，故 \(u\notin\mathcal O_{Z,z}\)。这说明 \(\mathcal O_{Z,z}=V\)，其局部概形到 \(Z\) 的自然态射就是所求延拓。
+
+  反向需要一个初等事实：给定域 \(F\) 中的局部整环 \(A_0\)，存在 \(F\) 的赋值环支配它，即包含它且极大理想收缩为它的极大理想。事实上，按支配关系排列 \(F\) 中包含并支配 \(A_0\) 的局部子环，链的并仍是这样的局部环。取极大者 \((V,\mathfrak m)\)。若 \(u\notin V\)，则 \(\mathfrak mV[u]=V[u]\)，否则可在包含该理想的极大理想处局部化，得到严格更大的支配环。写 \(1=a_0+a_1u+\cdots+a_nu^n\)，其中 \(a_i\in\mathfrak m\)。除以单位 \(1-a_0\)，再乘 \(u^{-n}\)，可见 \(u^{-1}\) 在 \(V\) 上整。有限 \(V\)-代数 \(V[u^{-1}]\) 非零，故由第一卷第~5.2.3~小节的 Nakayama 引理\footnote{中山正（\OriginalHanName{なかやま ただし}，Tadashi Nakayama，1912--1964），日本数学家，研究环论与表示论。}，\(\mathfrak m V[u^{-1}]\) 是真理想。再次局部化及使用极大性便得 \(u^{-1}\in V\)。这证明 \(V\) 是所求的赋值环。
+
+  现在假定每个赋值图都可延拓。这一性质在基变换后仍成立，因为可把所得延拓与已给的底态射配成纤维积上的态射。在任一基变换后取闭集 \(Z\)，在底的仿射开集 \(\operatorname{Spec}A\) 上检验其像是否闭。由于原态射拟紧，基变换仍拟紧（取有限仿射覆盖并作仿射基变换即可），\(Z\) 在此开集上也拟紧。给它赋予约化结构并取有限仿射覆盖。若 \(\mathfrak p\) 在 \(Z\) 的像的闭包中，它必在某个覆盖片 \(\operatorname{Spec}B\) 的像的闭包中。这个像包含在闭集 \(V(\ker(A\to B))\) 中，故 \(\ker(A\to B)\subseteq\mathfrak p\)。于是 \(B\otimes_A A_{\mathfrak p}\ne0\)，否则某个不属于 \(\mathfrak p\) 的元素在 \(B\) 中为零。取此局部化中的一个素理想，它在 \(B\) 中对应的素理想记为 \(\mathfrak q\)，在 \(A\) 中的收缩记为 \(\mathfrak r\subseteq\mathfrak p\)。
+
+  在域 \(F=\kappa(\mathfrak q)\) 中取支配 \((A/\mathfrak r)_{\mathfrak p/\mathfrak r}\) 的赋值环。它的泛点经 \(\mathfrak q\) 落在 \(Z\)，闭点在底上的像正是 \(\mathfrak p\)。由假设，泛点处的抬升延拓到了整个赋值环；\(Z\) 闭，故闭点的像也在 \(Z\)。因此 \(\mathfrak p\) 属于 \(Z\) 的像，证明了普遍闭性。
+
+  最后检验唯一性。若 \(f\) 分离，由等值闭子概形的论证，延拓至多有一个。反过来，给 \(\Delta_f\) 一个赋值图，等于给出两个在泛点上一致的 \(V\)-点。若延拓总是唯一，这两个点相等，便构成图中所需的对角抬升。对拟紧的 \(\Delta_f\) 应用刚证的存在性判据，其像是闭的。在像上每一点附近，可选 \(S\) 上的仿射开集和其上 \(X\) 中的仿射邻域 \(U\)；在 \(U\times_S U\) 内，对角由\hyperref[n3:subsec:0903:02]{上一小节}的乘法满射给出。再添上对角像的开补集，就在整个目标上验证了 \(\Delta_f\) 是闭浸入。两部分合起来即得定理。
+\end{proof}
+普遍闭性所用的拟紧版本也可对照 \cite[命题~26.20.6，Tag~01KF]{StacksProject}。
+
+% 纲要位置：数论计划纲要.md，第 3179 行。
+% 纲要条目：射影与固有的区别
+\subsection{射影态射}
+\label{n3:subsec:0903:04}
+
+在仿射底 \(S\) 上，称可分解为 \(X\hookrightarrow\mathbb P^n_S\to S\) 的态射为\term[sheyingtaishe]{射影态射}[projective morphism]，其中第一步是闭浸入。在每张标准仿射图上，闭子概形的坐标环是有限变元多项式环的商，故这样的态射是有限型的。射影空间的对角由 \(X_iY_j-X_jY_i=0\) 定义，在标准仿射图上这些等式正是两点坐标相等的条件，所以射影空间及其闭子概形都分离。
+
+\ProseParagraphBreak
+
+给定到 \(S\) 的态射 \(\operatorname{Spec}V\to S\)，其中 \(V\) 是赋值环。取 \(\mathbb P^n_S\) 中与之相容的分式域点。在非零齐次坐标中可取一个 \(x_i\)，使每个 \(x_j/x_i\) 均属于 \(V\)：任意两个非零元素的比或其倒数属于 \(V\)，有限次比较就可选到这个坐标。把第 \(i\) 个坐标归一为一，就得到一个 \(V\)-点。若泛点在闭子概形 \(X\) 中，所有定义方程代入后都在 \(V\) 中为零，因为它们在分式域中为零。由\cref{n3:thm:scheme-valuative-proper}，射影态射固有。相同论证对局部可写成射影丛的闭子概形的情形也适用，因为 \(\operatorname{Spec}V\) 中包含闭点的开集就是全空间。
+
+\ProseParagraphBreak
+
+反过来，赋值判据只构造延拓，并不提供射影嵌入。Hironaka 的一个例子是固有但不射影的复三维簇\footnote{\OriginalHanName{廣中平祐}（\OriginalHanName{ひろなか へいすけ}，Heisuke Hironaka，1931--2026），日本数学家，证明了特征零域上代数簇的奇点解消定理。}，见 \cite[引理~110.67.1，Tag~08J1]{StacksProject}。在复射影三维空间中选两条光滑二次曲线，使它们的概形交恰是两个约化点，在一个交点附近先吹起第一条曲线，再吹起第二条的严格变换，在另一交点附近颠倒次序。离开两个交点，两条曲线不相交，两种构造可按自然同构黏合。所得三维簇到原射影空间的态射在底的两个开集上都射影，故固有；再与射影空间到 \(\operatorname{Spec}\mathbb C\) 的结构态射复合，仍然固有。事实上，可依次沿两个固有态射作唯一延拓，而有限型与分离性在复合下保持。上述引理通过比较例外曲线上的线丛次数，证明这个三维簇没有到任何复射影空间的闭嵌入。吹起和严格变换的坐标例见\secref{n3:sec:0906}。
+
+% 纲要位置：数论计划纲要.md，第 3180 行。
+% 纲要条目：延拓失败的两种情形
+\subsection{延拓失败的两种情形}
+\label{n3:subsec:0903:05}
+
+\begin{example}[双原点直线]\label{n3:exm:valuative-two-origins}
+  令 \(k\) 为域，取 \(V=k[[t]]\)，\(F=k((t))\)。在 \(\mathbb A^1_k\) 中，坐标为 \(t^{-1}\) 的 \(F\)-点不能延拓成 \(V\)-点，因为 \(t^{-1}\notin V\)。这里的态射分离，却不固有。再取两份仿射直线，沿 \(D(x)\) 用恒等映射黏合，保留两个原点。把 \(x\) 送到 \(t\)，在两份直线上分别得到一个 \(V\)-点。泛点上的 \(t\ne0\)，故这两个点在 \(F\) 上相同；闭点在两份直线上却分别落到两个原点。由赋值判据的唯一性部分，双原点直线不分离。
+\end{example}
+这两种失效在整数底上也能区别。例如删去 \(\operatorname{Spec}\mathbb Z\) 中的 \((p)\) 后，泛点上的恒等映射在 \(\mathbb Z_{(p)}\) 上没有延拓；若把两份 \(\operatorname{Spec}\mathbb Z\) 沿 \(D(p)\) 黏合，该映射在 \(\mathbb Z_{(p)}\) 上则有两个延拓。

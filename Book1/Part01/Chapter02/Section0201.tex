@@ -1,0 +1,125 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 2.1 线性同余与中国剩余定理
+% 纲要位置：数论计划纲要.md，第 151 行。
+
+\section{线性同余与中国剩余定理}
+\label{n1:sec:0201}
+
+要算 \(19^2\) 除以 \(5\) 的余数，可以先求 \(19^2=361\)，再除以 \(5\)，得到余数 \(1\)。也可以先把 \(19\) 换成它除以 \(5\) 的余数 \(4\)，再求 \(4^2=16\) 除以 \(5\) 的余数，同样得到 \(1\)。在加法和乘法中，为什么可以先把参与运算的整数换成余数？
+
+\ProseParagraphBreak
+
+知道怎样用余数做运算以后，可以反过来求未知数。给定整数 \(a\)、模数 \(m\ge2\) 和余数 \(b\in\{0,\ldots,m-1\}\)，哪些整数 \(x\) 使 \(ax\) 除以 \(m\) 余 \(b\)？若 \(a\) 与 \(m\) 互素，由\hyperref[n1:ch:01]{上一章}的 Bézout 等式可求出整数 \(u,v\) 使 \(au+mv=1\)。两边乘以 \(b\)，便有 \(a(ub)=b-mvb\)，所以 \(x=ub\) 是一个解。本节还要用 Bézout 等式，把一个数对几个两两互素的模数所取的余数组合起来，求出这个数除以各模数之积的余数。
+
+% 纲要位置：数论计划纲要.md，第 153 行。
+\subsection{剩余类环}
+\label{n1:subsec:0201:01}
+
+\begin{definition}\label{n1:def:congruence}
+设 \(m\) 为正整数，\(a,b\in\mathbb Z\)。若 \(m\mid(a-b)\)，就称 \(a\) 与 \(b\) \term[tongyu]{模 \(m\) 同余}[congruent modulo \(m\)]，记作 \(a\equiv b\pmod m\)。所有与 \(a\) 模 \(m\) 同余的整数组成 \(a\) 的\term[shengyulei]{剩余类}[residue class]，记作 \([a]_m=a+m\mathbb Z\)。
+\end{definition}
+任意整数与自身之差为 \(0\)，所以每个整数都与自身同余。若 \(m\mid(a-b)\)，取相反数得 \(m\mid(b-a)\)，因此同余关系是对称的。若 \(m\) 同时整除 \(a-b\) 和 \(b-c\)，就整除两者的和 \(a-c\)，因此同余关系也是传递的。根据带余除法，每个整数 \(a\) 除以 \(m\) 的余数，是 \(0,1,\ldots,m-1\) 中唯一一个与 \(a\) 同余的整数。这个余数称为 \(a\) 所在剩余类的最小非负代表元。模 \(1\) 时所有整数同属一类。除非另有说明，本章取 \(m\ge2\)。
+
+\ProseParagraphBreak
+
+在这些类上规定
+\[
+ [a]_m+[b]_m=[a+b]_m,\qquad [a]_m[b]_m=[ab]_m .
+\]
+若分别换用代表元 \(a',b'\)，则两种和之差为 \((a-a')+(b-b')\)，两种积之差为 \(a(b-b')+(a-a')b'\)，都被 \(m\) 整除。因此换代表元后得到的仍是同一个和、同一个积。
+
+\ProseParagraphBreak
+
+对剩余类所作的加法和乘法，可以先在整数代表元上计算，再取所得的类。由此可知，整数的结合律、交换律和分配律在剩余类上仍然成立。零元是 \([0]_m\)，乘法单位元是 \([1]_m\)，每个 \([a]_m\) 的加法逆元是 \([-a]_m\)。在这两种运算下，剩余类组成一个有单位元的交换环，称为\term[shengyuleihuan]{剩余类环}[residue class ring]，记作 \(R_m\coloneqq\mathbb Z/m\mathbb Z\)。
+
+\ProseParagraphBreak
+
+从 \(\mathbb Z\) 到 \(R_m\) 的映射 \(a\mapsto[a]_m\) 保持加法、乘法及乘法单位元，称为\term[zirantouying]{自然投影}[natural projection]。每个剩余类都有整数代表元，故投影是满射。若 \(d\mid m\) 且 \(d>0\)，整数模 \(m\) 同余也必模 \(d\) 同余。于是 \([a]_m\mapsto[a]_d\) 不依赖于 \(a\) 的选取，这个映射称为从模 \(m\) 到模 \(d\) 的约化。
+\symidx{\(\mathbb Z/m\mathbb Z\)：剩余类环}
+
+\begin{proposition}\label{n1:prop:modular-unit}
+设 \(m\ge2\)，\(a\in\mathbb Z\)。类 \([a]_m\) 有乘法逆元当且仅当 \(\gcd(a,m)=1\)。若整数 \(u,v\) 满足 \(au+mv=1\)，则 \([u]_m\) 是 \([a]_m\) 的乘法逆元。
+\end{proposition}
+\begin{proof}
+如果 \(au+mv=1\)，则 \(au\equiv1\pmod m\)，于是 \([a]_m[u]_m=[1]_m\)。反过来，如果 \([a]_m[u]_m=[1]_m\)，则 \(1-au=mv\) 对某个整数 \(v\) 成立。只要有这样的等式，\(a,m\) 的每个公因子都整除 \(1\)，所以 \(\gcd(a,m)=1\)。若 \(\gcd(a,m)=1\)，\cref{n1:thm:euclid-bezout}又保证能找到这样的 \(u,v\)。若 \([u]_m,[w]_m\) 都是 \([a]_m\) 的逆元，则 \([u]_m=[u]_m[a]_m[w]_m=[w]_m\)，故逆元唯一。
+\end{proof}
+
+有乘法逆元的类称为\term[danwei]{单位}[unit]，其乘法逆元也称为\term[moniyuan]{模逆元}[modular inverse]。例如 \(5\cdot5-2\cdot12=1\)，所以在 \(R_{12}\) 中，\([5]_{12}\) 是自身的逆元。在同一个环中，\([6]_{12}\) 没有逆元。尽管 \(6\cdot1\equiv6\cdot3\pmod{12}\)，\(1\) 和 \(3\) 模 \(12\) 并不同余，可见这里不能把共同的因子 \(6\) 约去。
+
+\ProseParagraphBreak
+
+如果一个有乘法单位元的交换环满足 \(0\ne1\)，而且每个非零元素都有乘法逆元，就称它为\term[yu]{域}[field]。当 \(p\) 为素数时，模 \(p\) 的每个非零类都由与 \(p\) 互素的整数代表，由\cref{n1:prop:modular-unit}知 \(R_p\) 是域，记作 \(\mathbb F_p\)。它有 \(p\) 个元素，是\term[youxianyu]{有限域}[finite field]，即元素个数有限的域。
+
+% 纲要位置：数论计划纲要.md，第 154 行。
+\subsection{一元线性同余的解}
+\label{n1:subsec:0201:02}
+
+\begin{theorem}\label{n1:thm:linear-congruence}
+设 \(a,b\in\mathbb Z\)、\(m\ge2\)，令 \(d=\gcd(a,m)\)。同余 \(ax\equiv b\pmod m\) 有解当且仅当 \(d\mid b\)。有解时，任选 \(u,v\in\mathbb Z\) 使 \(au+mv=d\)，并置 \(x_0=u(b/d)\)。全部整数解为 \(x=x_0+k(m/d)\)（\(k\in\mathbb Z\)），在模 \(m\) 下恰有 \(d\) 个解类。
+\end{theorem}
+\begin{proof}
+若 \(x\) 是解，便可写 \(b=ax+mt\)，其中 \(t\) 是整数。因为 \(d\) 同时整除 \(a,m\)，所以 \(d\mid b\)。反过来，当 \(d\mid b\) 时，将 \(au+mv=d\) 两边同乘 \(b/d\)，得到 \(ax_0+m(vb/d)=b\)，因此 \(x_0\) 是解。
+
+要确定全部解，把 \(ax_0\equiv b\pmod m\) 从 \(ax\equiv b\pmod m\) 中减去。可知 \(x\) 是解当且仅当 \(m\mid a(x-x_0)\)。将模数 \(m\) 和 \(a(x-x_0)\) 同时除以 \(d\)，再由 \(a/d\) 与 \(m/d\) 互素及\cref{n1:prop:coprime-cancellation}，可将该条件化为 \((m/d)\mid(x-x_0)\)。于是 \(x=x_0+k(m/d)\)，其中 \(k\in\mathbb Z\)。两个参数 \(k,k'\) 对应的解之差是 \((k-k')(m/d)\)，它被 \(m\) 整除恰好等价于 \(d\mid(k-k')\)。所以 \(k=0,\ldots,d-1\) 各给出一个不同的模 \(m\) 解类。
+\end{proof}
+
+\begin{example}\label{n1:exm:linear-mod-fifteen}
+解 \(6x\equiv9\pmod{15}\)。由于 \(\gcd(6,15)=3\)，可把系数、右端和模数同时除以 \(3\)，得到 \(2x\equiv3\pmod5\)。由 \(2\cdot3-5=1\) 可知，\(2\) 模 \(5\) 的逆元是 \(3\)。两边乘以 \(3\)，得到 \(x\equiv9\equiv4\pmod5\)。写成 \(x=4+5k\)，取 \(k=0,1,2\) 就得到全部三个模 \(15\) 的解类，代表元为 \(4,9,14\)。若把原式的右端改成 \(8\)，则因 \(3\nmid8\) 而无解。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 155 行。
+\subsection{中国剩余同构与幂等元}
+\label{n1:subsec:0201:03}
+
+怎样让一个整数模 \(9\) 与 \(a\) 同余、模 \(5\) 与 \(b\) 同余？由 \(2\cdot5-9=1\)，其中的 \(10\) 模 \(9\) 余 \(1\)、模 \(5\) 余 \(0\)，而 \(-9\) 模 \(9\) 余 \(0\)、模 \(5\) 余 \(1\)。于是 \(10a-9b\) 就满足要求。取章首的 \(a=1,b=-1\)，算得 \(10+9=19\)。下面的\term[zhongguoshengyudingli]{中国剩余定理}[Chinese remainder theorem]将这种做法推广到任意一组两两互素的模数。定理中所说的环同构，是指既保持加法、乘法和乘法单位元，又是双射的映射。
+
+\begin{theorem}[中国剩余定理]\label{n1:thm:integer-crt}
+设 \(r\ge1\)，整数 \(m_1,\ldots,m_r\ge2\) 两两互素，令 \(M=\prod_i m_i\)。把模 \(M\) 的剩余类分别约化到各个模数 \(m_i\)，得到环同构
+\[
+ R_M\longrightarrow R_{m_1}\times\cdots\times R_{m_r},
+ \qquad [x]_M\longmapsto([x]_{m_1},\ldots,[x]_{m_r}),
+\]
+右边的加法和乘法按坐标分别计算。对每个 \(i\)，令 \(M_i=M/m_i\)，取整数 \(u_i\) 使 \(M_i u_i\equiv1\pmod {m_i}\)，并令 \(E_i=M_i u_i\)。给定各坐标的剩余类 \(([a_i]_{m_i})_i\)，对应的模 \(M\) 的剩余类为 \(\bigl[\sum_i a_i E_i\bigr]_M\)。
+\end{theorem}
+\begin{proof}
+从模 \(M\) 到模 \(m_i\) 的约化保持加法、乘法及单位元，所以整个映射也保持这些运算。若两个整数在每个模数 \(m_i\) 下的剩余类相同，它们的差就被每个 \(m_i\) 整除。因为 \(m_i\) 两两互素，这个差也被乘积 \(M\) 整除。因此两个整数原本就属于同一个模 \(M\) 的剩余类，故映射是单射。
+
+为证明满射，给定任意一组类 \(([a_i]_{m_i})_i\)。因为 \(M_i\) 与 \(m_i\) 互素，由\cref{n1:prop:modular-unit}可取 \(u_i\) 使 \(E_i\equiv1\pmod{m_i}\)。对每个 \(j\ne i\)，\(m_j\) 是 \(M_i\) 的因子，所以 \(E_i\equiv0\pmod{m_j}\)。将和式 \(\sum_i a_i E_i\) 模 \(m_j\) 约化，只留下 \(a_jE_j\equiv a_j\pmod{m_j}\)，所以所给各类都能同时取到。由单射性，求得的模 \(M\) 的剩余类只取决于给定的各个剩余类，因而不随 \(a_i\) 或 \(u_i\) 的代表元而变。
+\end{proof}
+
+在 \(R_M\) 中写 \(e_i=[E_i]_M\)。它的第 \(i\) 个坐标是 \(1\)，其余坐标都是 \(0\)，所以逐个坐标平方，所得的坐标都不变，即 \(e_i^2=e_i\)。满足 \(e^2=e\) 的元素称为\term[midengyuan]{幂等元}[idempotent]。同样按坐标计算，\(i\ne j\) 时 \(e_i e_j=0\)，并且 \(\sum_i e_i=1\)。因此乘以 \(e_i\) 恰好保留第 \(i\) 个坐标而消去其余坐标。
+
+\begin{example}\label{n1:exm:crt-forty-five}
+求同时满足 \(x\equiv4\pmod9\) 和 \(x\equiv2\pmod5\) 的整数。将前面用到的 \(10,-9\) 换成模 \(45\) 的最小非负代表元 \(10,36\)，分别乘以 \(4,2\) 后相加，得到 \(4\cdot10+2\cdot36=112=2\cdot45+22\)。由中国剩余定理，全部解为 \(x\equiv22\pmod{45}\)。验算时，将 \(22\) 分别除以 \(9\) 和 \(5\)，得到 \(22=2\cdot9+4=4\cdot5+2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 156 行。
+\subsection{非互素模数的相容条件}
+\label{n1:subsec:0201:04}
+
+若两个模数有正公因子 \(d\)，把两个同余式都约化到模 \(d\)，它们规定的两个余数必须模 \(d\) 同余，方程组才可能有解。例如 \(x\equiv5\pmod{12}\) 要求 \(x\) 为奇数，不能和规定 \(x\) 为偶数的同余式同时成立。下面的命题说明，只要每一对余数在两个模数的最大公因子上相容，就能找到公共解。
+
+\begin{proposition}\label{n1:prop:generalized-integer-crt}
+设 \(m_i\ge2\)、\(a_i\in\mathbb Z\)（\(1\le i\le r\)，\(r\ge1\)）。方程组 \(x\equiv a_i\pmod{m_i}\) 有解当且仅当对每一对 \(i,j\) 都有 \(\gcd(m_i,m_j)\mid(a_i-a_j)\)。有解时，全部解组成模 \(L=\operatorname{lcm}(m_1,\ldots,m_r)\) 的一个剩余类。
+\end{proposition}
+\begin{proof}
+若 \(x\) 为公共解，则 \(\gcd(m_i,m_j)\) 同时整除 \(a_i-x\) 和 \(a_j-x\)，也就整除它们的差 \(a_i-a_j\)。
+
+反过来，设所有相容条件均成立。对 \(L\) 的每个素因子 \(p\)，在所有模数中选一个 \(p\) 的指数最大的 \(m_j\)，记这个指数为 \(e\)。先要求 \(x\equiv a_j\pmod{p^e}\)。如果某个模数 \(m_i\) 含有 \(p^b\)（\(b=v_p(m_i)>0\)），则 \(p^b\) 同时整除 \(m_i,m_j\)，相容条件给出 \(a_j\equiv a_i\pmod{p^b}\)。因此只要满足所选的最高次幂模数，也就满足所有较低次幂模数的要求。
+
+对不同的 \(p\)，选定的素数幂两两互素，可以用\cref{n1:thm:integer-crt}求得一个同时满足这些规定的 \(x\)。它在每个 \(m_i\) 的各个素数幂模数下都与 \(a_i\) 同余，故在模 \(m_i\) 下也与 \(a_i\) 同余。任意两解的差都是各 \(m_i\) 的公倍数，必被 \(L\) 整除。给一解加上 \(L\) 的任意倍数仍是解。
+\end{proof}
+
+\begin{example}\label{n1:exm:compatible-moduli}
+合并 \(x\equiv5\pmod{12}\) 与 \(x\equiv11\pmod{18}\)。余数之差 \(6\) 被 \(\gcd(12,18)=6\) 整除。令 \(x=5+12t\)，则 \(12t\equiv6\pmod{18}\)，即 \(2t\equiv1\pmod3\)。因为 \(2\cdot2\equiv1\pmod3\)，可写 \(t=2+3k\)，其中 \(k\in\mathbb Z\)。代回得 \(x=5+12(2+3k)=29+36k\)，公差 \(36\) 是两个模数的最小公倍数。若第二个余数改为 \(10\)，余数之差为 \(5\)，相容条件失效。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 157 行。
+\subsection{素数幂分量上的方程}
+\label{n1:subsec:0201:05}
+
+设 \(m=\prod_i p_i^{a_i}\) 是 \(m\) 的素因子分解，\(f\) 是整系数多项式。要求 \(f(x)\equiv0\pmod m\)，可以先解每个 \(f(x_i)\equiv0\pmod{p_i^{a_i}}\)。从每个模数下的解中各选一个剩余类 \([x_i]_{p_i^{a_i}}\)，再用\cref{n1:thm:integer-crt}求出对应的 \([x]_m\)。因为约化保持加法和乘法，\(f(x)\) 在模 \(p_i^{a_i}\) 下的余数与 \(f(x_i)\) 相同，都是零。各个 \(p_i^{a_i}\) 两两互素，所以它们的乘积 \(m\) 整除 \(f(x)\)。反过来，模 \(m\) 的每个解约化后也给出这样一组解，而且不同的模 \(m\) 解对应不同的组。因此模 \(m\) 的解数等于各个模 \(p_i^{a_i}\) 下的解数相乘。
+
+\begin{example}\label{n1:exm:idempotents-forty-five}
+求模 \(45\) 的全部幂等元，即解 \(x(x-1)\equiv0\pmod{45}\)。相邻两整数互素，故 \(p^a\mid x(x-1)\) 当且仅当 \(p^a\) 整除 \(x\) 或 \(x-1\)。于是模 \(9\) 和模 \(5\) 的两个局部方程分别只有 \(0,1\) 两个根。用\cref{n1:exm:crt-forty-five}的 \(10,36\) 还原，坐标 \((0,0),(1,0),(0,1),(1,1)\) 依次给出 \(0,10,36,1\) 四个模 \(45\) 的类。各解由坐标对区分，这也验证了列表的完备性。
+\end{example}

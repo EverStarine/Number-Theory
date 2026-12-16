@@ -1,0 +1,37 @@
+% !TeX root = ../Book3.tex
+% 纲要标题：# 第二编　代数曲线的算术
+% 纲要位置：数论计划纲要.md，第 2869 行。
+
+\BookPart{代数曲线的算术}{n3:part:02}
+\BookPartGuide
+\label{n3:guide:02}
+
+直角边长为 \(3/2\) 和 \(20/3\) 的直角三角形，斜边长为 \(41/6\)，面积为 \(5\)。哪些直角三角形的三边都是有理数，面积也等于五？\cref{n3:exm:congruent-triangle}用曲线方程 \(y^2=x^3-25x\) 表达这个问题。将两条直角边同时取负，在换算公式中代入 \((-3/2,-20/3,41/6)\)，便得到曲线上的点 \(P=(-4,6)\)。在 \(P\) 处作切线，斜率为 \((3(-4)^2-25)/(2\cdot6)=23/12\)。求出第三个交点并将纵坐标变号，所得新点的横坐标是 \(1681/144\)。为什么这个新点记作 \(2P\)？只用 \(P\) 和曲线上的加法，能得到哪些有理点？
+
+\ProseParagraphBreak
+
+\chapref{n3:ch:04}从光滑射影圆锥曲线上的一个有理点出发，用经过它的直线给曲线作参数化。换成光滑平面三次曲线，在代数闭包上，一条直线按重数截出三个点。给定两条直线，它们的方程之商是曲线上的有理函数，主除子恰是两组交点所成除子之差。\chapref{n3:ch:05}在光滑射影几何整的亏格一曲线上选定有理点 \(O\)，用 Riemann--Roch 定理将每个次数为零的除子类唯一写成 \([(Q)-(O)]\)。取 \(O\) 为原点，这个对应就把除子类的加法变成点的加法。在 Weierstrass 方程上，割线和切线就能用来计算这种加法。
+
+\ProseParagraphBreak
+
+对有限域 \(\mathbb F_q\) 上的椭圆曲线 \(E\)，令 \(F\) 为 \(q\) 次 Frobenius 同态。一个几何点有理，当且仅当它被 \(F\) 固定。因此 \(E(\mathbb F_q)\) 正是同源 \(1-F\) 在几何点上的核。\secref{n3:sec:0505}把点数写成这个同源的次数，由此证明 Hasse 界，并计算有限扩域上的点数。\chapref{n3:ch:06}为各有限位置选取最小整方程，以便考察曲线的约化。在分裂乘法约化时，将局部域的乘法群除以一个周期生成的子群，所得商群就与曲线的局部点群同构。例如在 \(\mathbb Q_5\) 上取周期 \(125=5^3\)，参数 \(5\) 在乘法商中恰有三阶，因此给出相应 Tate 曲线上的一个三阶点，见\cref{n3:exm:tate-period-125}。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n3:ch:04}{除子与 Riemann--Roch}\arrow[r] & \BookGuideChapter{n3:ch:05}{椭圆曲线与同源}\arrow[r]\arrow[d] & \BookGuideChapter{n3:ch:06}{统一化与约化}\arrow[d] \\
+	 & \BookGuideChapter{n3:ch:07}{Mordell--Weil 定理}\arrow[r] & \BookGuideChapter{n3:ch:08}{显式下降与 BSD}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\secref{n3:sec:0501}用 Riemann--Roch 选坐标，\secref{n3:sec:0801}用 Kummer 映射和约化限制下降类。
+
+\ProseParagraphBreak
+
+现在回到开头的曲线 \(E:y^2=x^3-25x\) 和点 \(P=(-4,6)\)。\chapref{n3:ch:07}先证明 \(E(\mathbb Q)/2E(\mathbb Q)\) 有限。在每一类中先选一个代表。给定一点 \(Q\)，取它所在类的代表 \(R\)，再取满足 \(2Q'=Q-R\) 的点 \(Q'\)。典范高度的估计说明，重复这一步，最终会得到一个高度不超过固定上界的点。\chapref{n3:ch:08}用两个二次同源求出开头曲线的秩为一。还须判断 \(P\) 是否生成自由部分，因为一个无穷阶点模挠点后仍可能是另一个点的倍数。\secref{n3:sec:0804}用高度限制待查的陪集代表，证明每个有理点都能唯一写成 \(nP+T\)，其中 \(n\in\mathbb Z\)，\(T\) 是四个有理挠点之一。
+
+\input{Part02/Chapter04/Chapter04}
+\input{Part02/Chapter05/Chapter05}
+\input{Part02/Chapter06/Chapter06}
+\input{Part02/Chapter07/Chapter07}
+\input{Part02/Chapter08/Chapter08}

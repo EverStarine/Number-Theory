@@ -1,0 +1,115 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 18.1 射影空间的高度计数
+
+\section{射影空间的高度计数}
+\label{n3:sec:1801}
+
+\chapref{n3:ch:01}列出了射影直线上高度不超过二的八个有理点。若将高度上界换成 \(B\)，就要在正方形 \([-B,B]^2\) 内数本原整数对。对于给定的正整数 \(d\)，两坐标都被 \(d\) 整除的整数对恰好构成间隔为 \(d\) 的网格。下面扣除原点，把这些网格的点数按 Möbius 函数加权，使有公因子的坐标贡献为零，再将同时换号的两个代表合并。
+
+\subsection{本原齐次坐标}
+\label{n3:subsec:1801:01}
+
+设 \(U\) 是定义在 \(\mathbb Q\) 上的簇，\(H\) 是其有理点上的一个正值高度，且任一有界高度范围内的有理点只有有限个。给定实数 \(B>0\)，称
+\[
+      N_{U,H}(B)=\#\{P\in U(\mathbb Q): H(P)\le B\}
+\]
+为相应的\term[gaodujishuhanshu]{高度计数函数}[height counting function]。\symidx{\(N_{U,H}(B)\)：高度有界的有理点数}在 \(\mathbb P^n\) 上取\cref{n3:def:absolute-projective-height}的标准乘法高度 \(H\) 时，这个有限性来自\cref{n3:thm:northcott}。以下将它的计数函数简记为 \(N_n(B)\)。
+
+\ProseParagraphBreak
+
+任取 \(P\in\mathbb P^n(\mathbb Q)\)。先清除一组齐次坐标的分母，再除去所得整数的最大公因子，就得到一个本原向量 \(a=(a_0,\ldots,a_n)\)，即 \(\gcd(a_0,\ldots,a_n)=1\)。对每个素数 \(p\)，至少一个 \(a_i\) 是 \(p\) 进单位，其余坐标都是 \(p\) 进整数。因而式~\eqref{n3:eq:rational-projective-height}中每个有限位置的最大绝对值都是一，仅剩实位置的因子
+\[
+                H(P)=\max_{0\le i\le n}\lvert a_i\rvert .
+\]
+若 \(a'\) 是 \(P\) 的另一组本原坐标，写 \(a'=(u/v)a\)，其中 \(v>0\) 且 \(\gcd(u,v)=1\)。由 \(v\mid u a_i\) 对所有 \(i\) 成立，可知 \(v\) 整除全部 \(a_i\)，故 \(v=1\)。再对 \(a'\) 求最大公因子，得到 \(\lvert u\rvert=1\)。因此原点以外的本原向量恰好两个一组，\(a\) 与 \(-a\) 表示同一点。特别地，在整个立方体 \([-B,B]^{n+1}\) 中计数后，只须将所得本原向量数除以二。
+
+\subsection{坐标理想与单位}
+\label{n3:subsec:1801:02}
+
+如果把底域换成数域 \(K\)，上面的两步要分别处理。对于非零坐标向量 \(x=(x_0,\ldots,x_n)\in K^{n+1}\)，各坐标生成非零分式理想 \(\mathfrak a(x)=\sum_i x_i\mathcal O_K\)。把 \(x\) 换为 \(\lambda x\) 时，理想也变为 \((\lambda)\mathfrak a(x)\)，所以其理想类仅依赖于射影点。能否像在 \(\mathbb Q\) 上那样，使坐标生成单位理想？这要求有 \(\lambda\in K^\times\) 使 \(\mathfrak a(x)=(\lambda)^{-1}\)，即 \(\mathfrak a(x)\) 为主理想。一般可在每个理想类中选定一个整理想作代表，将同类的坐标理想缩放到这个代表上。同一个射影点的两组坐标若都生成选定的代表理想，就相差一个单位：若 \(\lambda\mathfrak a=\mathfrak a\)，两边乘以逆理想，就有 \((\lambda)=\mathcal O_K\)。
+
+\begin{example}\label{n3:ex:height-coordinate-ideal}
+ 在 \(K=\mathbb Q(\sqrt{-5})\) 中，\(\mathcal O_K=\mathbb Z[\sqrt{-5}]\)。点 \([2:1+\sqrt{-5}]\) 的坐标生成理想 \(\mathfrak a=(2,1+\sqrt{-5})\)。在商环中有 \(2=0,\ \sqrt{-5}=1\)，而将 \(\sqrt{-5}\) 送到 \(1\) 也确实给出到 \(\mathbb F_2\) 的满同态，故 \(\mathcal O_K/\mathfrak a=\mathbb F_2\)。若 \(\mathfrak a\) 由 \(a+b\sqrt{-5}\) 生成，其范数便要求 \(a^2+5b^2=2\)，这个等式没有整数解。此点虽有整坐标，却没有生成单位理想的坐标。
+\end{example}
+
+坐标理想还说明了有限位置怎样进入高度的计算。记 \(D=[K:\mathbb Q]\)，取无穷位置 \(v\) 的嵌入 \(\sigma_v\)，令 \(n_v=1\)（实处）或 \(2\)（复处）。对每个非零素理想 \(\mathfrak p\)，坐标中最小的 \(\mathfrak p\) 进赋值等于 \(v_{\mathfrak p}(\mathfrak a(x))\)，故相应高度因子的 \(D\) 次幂是 \((\mathrm N\mathfrak p)^{-v_{\mathfrak p}(\mathfrak a(x))}\)。相乘得到
+\[
+    H([x])^D=
+      \frac{\displaystyle\prod_{v\mid\infty}
+                  \max_i \lvert\sigma_v(x_i)\rvert^{n_v}}
+           {\mathrm N\mathfrak a(x)} .
+\]
+数域单位可以改变各个无穷位置的最大值，却由乘积公式保持分子不变。例如在 \(\mathbb Q(\sqrt2)\) 中，将坐标反复同乘 \(1+\sqrt2\)，一个实嵌入处的绝对值逐次增大，另一个实嵌入处的绝对值逐次减小。因此不能把一个点的全体整代表简单地按符号配对。
+
+\ProseParagraphBreak
+
+固定射影点 \(P\) 和坐标理想 \(\mathfrak a\)，用上式分子中各个因子的对数组成向量。它的分量之和恒为 \(D\log H(P)+\log\mathrm N\mathfrak a\)，所以这些向量都落在同一个仿射超平面内。把坐标同乘一个单位，相当于在这个超平面内加上该单位的对数向量。由第一卷定理--定义~7.5.4，这些平移向量组成一个满格。在上述仿射超平面内取这个格的一个半开基本平行体，每条平移轨道就只在其中留下一个向量。此时 \(P\) 的坐标还可以同乘对数向量为零的单位，即单位根。下面回到 \(\mathbb Q\)，此时单位只有 \(\pm1\)。
+
+\subsection{本原向量的 Möbius 反演}
+\label{n3:subsec:1801:03}
+
+设 \(n\ge1,\ B\ge1\)。立方体中的非零整向量 \(a\) 的正最大公因子 \(m\) 至多为 \(B\)。由第一卷定理~1.5.1 的 Möbius 反演公式，\(\sum_{d\mid m}\mu(d)\) 在 \(m=1\) 时等于一，在 \(m>1\) 时等于零。\footnote{奥古斯特·费迪南德·默比乌斯（August Ferdinand Möbius，1790--1868），德国数学家和天文学家，研究了从约数和恢复算术函数的反演公式。}因此可把“向量本原”的条件换成有限的约数和。将求和次序交换，对于每个 \(d\) 先数坐标都被 \(d\) 整除的非零向量。每个坐标可取从 \(-d\lfloor B/d\rfloor\) 到 \(d\lfloor B/d\rfloor\) 的 \(2\lfloor B/d\rfloor+1\) 个倍数。将各坐标的选择数相乘，扣去全零向量，再把同时换号的代表两两合并，得到
+\begin{equation}\label{n3:eq:primitive-box-count}
+       N_n(B)=\frac12\sum_{1\le d\le B}\mu(d)
+          \left(\bigl(2\lfloor B/d\rfloor+1\bigr)^{n+1}-1\right).
+\end{equation}
+这里必须先去掉零向量。它的坐标同时被每个正整数整除，前面按正最大公因子分类的步骤对它没有定义。
+
+\begin{example}\label{n3:ex:projective-plane-height-three}
+ 在 \(\mathbb P^2(\mathbb Q)\) 上取 \(B=3\)。边长为六的立方体中共有 \(7^3-1=342\) 个非零整向量。坐标全被二整除的有 \(3^3-1=26\) 个，全被三整除的也有 \(26\) 个。若同时满足两种整除条件，三个坐标都是六的倍数，只能得到已经扣除的零向量。因此本原向量有 \(290\) 个，给出 \(145\) 个射影点。
+\end{example}
+
+\subsection{射影空间的点数渐近式}
+\label{n3:subsec:1801:04}
+
+\begin{theorem}\label{n3:thm:projective-count-height}
+ 设整数 \(n\ge1\)，\(H\) 为 \(\mathbb P^n(\mathbb Q)\) 上的标准乘法高度。对于实数 \(B\ge 2\)，高度至多为 \(B\) 的点数满足
+ \[
+    N_n(B)=\frac{2^n}{\zeta(n+1)}B^{n+1}
+             +\begin{cases}
+                O(B\log B),& n=1,\\
+                O_n(B^n),& n\ge2 .
+               \end{cases}
+ \]
+\end{theorem}
+\begin{proof}
+ 令 \(s=n+1\ge2\)。在式~\eqref{n3:eq:primitive-box-count}中，\(d\le B\) 使 \(u=B/d\ge1\)。由于 \(2\lfloor u\rfloor+1\) 与 \(2u\) 之差的绝对值不超过一，展开 \(s\) 次幂，再扣除原点，得到
+ \[
+            (2\lfloor u\rfloor+1)^s-1=(2u)^s+O_s(u^{s-1}).
+ \]
+ 代回有限和，得到
+ \[
+  N_n(B)=2^{s-1}B^s\sum_{d\le B}\frac{\mu(d)}{d^s}
+            +O_s\left(B^{s-1}\sum_{d\le B}d^{1-s}\right).
+ \]
+
+ 先看主项。因 \(s>1\)，把约数恒等式乘以 \(m^{-s}\) 并对 \(m\) 求和，可在绝对收敛的级数中交换次序，得到
+ \[
+        1=\sum_{m\ge1}m^{-s}\sum_{d\mid m}\mu(d)
+         =\zeta(s)\sum_{d\ge1}\frac{\mu(d)}{d^s}.
+ \]
+ 而 \(\sum_{d>B}d^{-s}=O_s(B^{1-s})\)，故将有限和补成全级数给点数带来的误差为 \(O_s(B)\)。再看立方体边界带来的误差和。若 \(s=2\)，调和级数的部分和 \(\sum_{d\le B}1/d\) 至多为 \(1+\log B\)；若 \(s\ge3\)，则 \(\sum_{d\le B}d^{1-s}\le\zeta(s-1)\)。将这两种估计代入便得到所述渐近式。
+\end{proof}
+
+特别地，\(N_1(B)=2B^2/\zeta(2)+O(B\log(2B))\) 对 \(B\ge1\) 成立，其中 \(2/\zeta(2)=12/\pi^2\)。若只数有限坐标中的既约分数，删去唯一的无穷远点即可，点数恰好少一。对 \(n=0\)，射影空间只有一个高度为一的点，应直接计为一个。对于 \(n\ge1\)，主项中的 \(2^{n+1}\) 来自实立方体的体积，系数除以二则是因为一对相反的本原向量只给出一个射影点。余下的因子 \(1/\zeta(n+1)\) 是越来越大的整立方体中本原向量所占的极限比例。
+
+\subsection{射影高度的换算}
+\label{n3:subsec:1801:05}
+
+同一条射影直线上，只改变实位置的坐标范数，就可能改变主项常数。例如保留所有有限位置的最大值，把实位置的因子取为 \(\max(2\lvert a\rvert,\lvert b\rvert)\)。这个范数仍满足同时缩放两坐标时的齐次性，故所有位置的乘积仍定义射影点的高度 \(H'\)。对本原坐标而言，\(H'([a:b])\le B\) 对应于矩形 \(\lvert a\rvert\le B/2,\ \lvert b\rvert\le B\)。式~\eqref{n3:eq:primitive-box-count}中括号里的计数现为
+\[
+ \bigl(2\lfloor B/(2d)\rfloor+1\bigr)
+ \bigl(2\lfloor B/d\rfloor+1\bigr)-1
+     =2(B/d)^2+O(B/d),\qquad 1\le d\le B.
+\]
+用 \(\mu(d)\) 加权，对 \(d\) 求和并除以二，得 \(N_{\mathbb P^1,H'}(B)=B^2/\zeta(2)+O(B\log(2B))\)。主项系数减半，恰与矩形的面积减半相符。更一般地，若两高度满足 \(cH\le H'\le CH\)，其中 \(0<c\le C\) 为常数，则用 \(H\) 在 \(B/C\) 和 \(B/c\) 处的计数可分别从下方和上方估计 \(H'\) 在 \(B\) 处的计数。这组夹逼可比较增长阶，上例说明它不足以确定同一个首项系数。
+
+\ProseParagraphBreak
+
+若改用超平面线丛的 \(k\) 次张量幂，情形又不同。取所有 \(k\) 次坐标单项式作为齐次坐标，其中 \(k\ge1\)。在每一个位置，各单项式的最大绝对值恰为 \((\max_i\lvert x_i\rvert_v)^k\)，因为使原坐标达到最大值的那个坐标的纯 \(k\) 次幂也在其中。对此嵌入取标准度量，便逐点得到 \(H_k=H^k\)。于是
+\[
+              N_{\mathbb P^n,H_k}(B)=N_n(B^{1/k})
+                 \sim \frac{2^n}{\zeta(n+1)}B^{(n+1)/k}
+                 \qquad(n\ge1).
+\]
+这里首项中的指数发生了改变。后面考察反典范高度时，还会用到这种幂次的换算。

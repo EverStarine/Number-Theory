@@ -1,0 +1,187 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 24.1 局部 Tate 对偶
+% 纲要位置：数论计划纲要.md，第 1146 行。
+
+\section{局部 Tate 对偶}
+\label{n1:sec:2401}
+
+设 \(K\) 为特征不等于二的非 Archimedes 局部域，取非平方元 \(b\in K^\times\)。想知道 \(a\in K^\times\) 能否从二次扩张 \(K(\sqrt b)\) 中取范数，可以计算 Hilbert 符号 \((b,a)_K\)。固定 \(b\) 时，这相当于用扩张对应的二次特征检验 \(a\) 的局部互反像。
+
+\ProseParagraphBreak
+
+若 \(a\) 不是平方，Hilbert 符号的完美性保证能找到 \(b\)，使 \((b,a)_K=-1\)。在上同调中，\(a\) 给出 \(\mu_2\) 上的一次 Kummer 类，特征则给出 \(\mathbb Z/2\mathbb Z\) 上的一次类。若把 \(2\) 换成在 \(K\) 中可逆的正整数 \(n\)，\(G_K\) 可能不再固定所有 \(n\) 次单位根。为了让两个一次类仍能通过杯积给出局部 Brauer 不变量，需要在定义对偶系数时把 Galois 群对单位根的作用计入。
+
+% 纲要位置：数论计划纲要.md，第 1148 行。
+\subsection{Cartier 对偶与扭曲}
+\label{n1:subsec:2401:01}
+
+固定域 \(K\) 的可分闭包 \(K^{\mathrm{sep}}\)，记 \(G_K=\operatorname{Gal}(K^{\mathrm{sep}}/K)\)。以下写 \(H^i(K,M)=H^i(G_K,M)\)，取连续上同调。一个有限 Galois 模是带连续 \(G_K\) 作用的有限交换群，取离散拓扑，其作用因而经过一个有限商。
+
+\begin{definition}\label{n1:def:finite-module-cartier-dual}
+	设有限 \(G_K\)-模 \(M\) 被正整数 \(n\) 消去，且 \(n\) 在 \(K\) 中可逆。由 \(M\) 到 \((K^{\mathrm{sep}})^\times\) 的群同态组成的模称为 \(M\) 的\term[Cartierduiou]{Cartier 对偶}[Cartier dual]。其作用由下式给出。\footnote{卡蒂埃（Pierre Cartier，1932--2024），法国数学家，研究交换形式群及其对偶。}
+	\[
+		M^D=\operatorname{Hom}(M,(K^{\mathrm{sep}})^\times),\qquad
+		(gf)(m)=g\bigl(f(g^{-1}m)\bigr).
+	\]
+	每个 \(f\) 的像都在 \(\mu_n\) 中，故也可写 \(M^D=\operatorname{Hom}(M,\mu_n)\)。
+	\symidx{\(M^D\)：有限 Galois 模的 Cartier 对偶}
+\end{definition}
+
+求值映射 \((m,f)\mapsto f(m)\) 与 Galois 作用相容，因为 \((gf)(gm)=g(f(m))\)。先忘掉作用，选一个本原 \(n\) 次单位根，就能将 \(\mu_n\) 识别为 \(\tfrac1n\mathbb Z/\mathbb Z\)。将 \(M\) 分解成循环群，可知 \(\lvert M^D\rvert=\lvert M\rvert\)，而每个非零元素都能被某个特征检出。因此自然求值映射 \(M\to(M^D)^D\) 是同构，由求值的相容性可知它还保持 \(G_K\) 的作用。
+
+\ProseParagraphBreak
+
+对被 \(n\) 消去的有限模的短正合列取 Cartier 对偶，箭头反向，所得序列仍正合。要验证满射性，设 \(B\subseteq M\) 是子模，给定 \(B\) 上的特征 \(h\)。按上面的识别用加法记特征值。取 \(x\in M\)，设它在 \(M/B\) 中的阶为 \(d\)。利用 \(\mathbb Q/\mathbb Z\) 可除，取 \(t\) 使 \(dt=h(dx)\)。在 \(B+\mathbb Z x\) 上规定 \(h(b+kx)=h(b)+kt\)。若 \(kx\in B\)，则 \(d\mid k\)，从而 \(h(kx)=(k/d)h(dx)=kt\)，所以这个规定与写法无关。反复添入生成元，得到在全群上的特征。因为全群被 \(n\) 消去，延拓的值仍在 \(\tfrac1n\mathbb Z/\mathbb Z\)，即仍在所选的 \(\mu_n\) 中。
+
+\ProseParagraphBreak
+
+记 \(\mathbb Z/n(1)=\mu_n\)，其中的作用是 \(G_K\) 在单位根上的自然作用。对带有 \(G_K\) 作用的 \(\mathbb Z/n\mathbb Z\)-模 \(A\) 作\term[Tateniqu]{Tate 扭曲}[Tate twist]，是取 \(A(1)=A\otimes_{\mathbb Z/n\mathbb Z}\mu_n\) 并让群同时作用在两个因子上。记 \(\mathbb Z/n(r)\) 为 \(\mu_n\) 的第 \(r\) 个张量幂，\(r=0\) 时取平凡的秩一模，\(r<0\) 时取 \(\operatorname{Hom}(\mu_n,\mathbb Z/n\mathbb Z)\) 的第 \(-r\) 个张量幂。在这个记号下，
+\[
+	M^D\simeq\operatorname{Hom}(M,\mathbb Z/n\mathbb Z)(1),
+	\qquad
+	(\mathbb Z/n(r))^D\simeq\mathbb Z/n(1-r).
+\]
+第一个同构把 \(h\otimes\zeta\) 送到 \(m\mapsto\zeta^{h(m)}\)，在为 \(\mu_n\) 选定生成元后就成为恒等识别。特别地，常值模 \(\mathbb Z/n\mathbb Z\) 与 \(\mu_n\) 互为对偶，后者的对偶由幂映射 \(\zeta\mapsto\zeta^j\) 标记。本章对有限交换群 \(X\) 记 \(X^\vee=\operatorname{Hom}(X,\mathbb Q/\mathbb Z)\)。它记下对上同调群取特征的运算，而系数的单位根作用由 \(M^D\) 记下。
+
+% 纲要位置：数论计划纲要.md，第 1149 行。
+\subsection{局部杯积配对}
+\label{n1:subsec:2401:02}
+
+设 \(K\) 为非 Archimedes 局部域。将求值配对 \(M\times M^D\to(K^{\mathrm{sep}})^\times\) 代入\eqref{n1:eq:inhomogeneous-cup}，次数之和为二时所得的杯积便落在 \(\operatorname{Br}(K)\) 中。对 \(0\le i\le2\)，用\cref{n1:thm:local-brauer-invariant}取不变量，写作
+\begin{equation}\label{n1:eq:local-finite-module-pairing}
+	\langle x,y\rangle_K=\operatorname{inv}_K(x\smile y),
+	\qquad x\in H^i(K,M),\quad y\in H^{2-i}(K,M^D).
+\end{equation}
+这里 \(x\smile y\) 已包括求值这一步。例如对两个一次余圈，乘法二次余圈在 \((g,h)\) 上的值是 \((g\,y(h))(x(g))\)。取一次余链 \(c(g)=y(g)(x(g))\)，用两个余圈恒等式展开 \(c(gh)\)，即得
+\[
+	dc(g,h)=\bigl((g\,y(h))(x(g))\cdot y(g)(g\,x(h))\bigr)^{-1}.
+\]
+因此 \(x\smile y\) 与 \(y\smile x\) 的乘积是一个余边界，交换两个一次类只使配对值变号。对有限可分扩张 \(F/K\)，\cref{n1:prop:cup-projection-formula}和\cref{n1:thm:local-brauer-res-cor}给出
+\begin{equation}\label{n1:eq:local-duality-restriction-corestriction}
+	\langle\operatorname{res}x,z\rangle_F=\langle x,\operatorname{cor}z\rangle_K,\qquad
+	\langle w,\operatorname{res}y\rangle_F=\langle\operatorname{cor}w,y\rangle_K ,
+\end{equation}
+其中 \(z\in H^{2-i}(F,M^D)\)，\(w\in H^i(F,M)\)。
+
+\begin{proposition}\label{n1:prop:kummer-local-character-duality}
+	设 \(K\) 为非 Archimedes 局部域，\(n\) 在 \(K\) 中可逆。对 \(a\in K^\times\) 记 \(\kappa_n(a)\in H^1(K,\mu_n)\) 为其 Kummer 类。对连续特征 \(\chi:G_K\to\mathbb Z/n\mathbb Z\)，记 \(\bar\chi\) 为由 \(j\mapsto j/n\bmod\mathbb Z\) 得到的 \(\mathbb Q/\mathbb Z\) 值特征。按算术 Frobenius 的互反约定，
+	\begin{equation}\label{n1:eq:local-kummer-character-pairing}
+		\langle\chi,\kappa_n(a)\rangle_K
+		=\bar\chi(\operatorname{rec}_K(a)),\qquad
+		\langle\kappa_n(a),\chi\rangle_K
+		=-\bar\chi(\operatorname{rec}_K(a)).
+	\end{equation}
+	这两个次序均给出有限群间的完美配对，即由求值诱导的映射将任一方同构到另一方的特征群。
+\end{proposition}
+\begin{proof}
+	取 \(\alpha^n=a\)，则 \(r(g)=g\alpha/\alpha\) 代表 \(\kappa_n(a)\)。以 \(0,\ldots,n-1\) 中的整数 \(f(g)\) 代表 \(\chi(g)\)，则 \(f\) 连续，令 \(k(g,h)=(f(g)+f(h)-f(gh))/n\)，这就是连接类 \(\delta\bar\chi\) 的整数值代表。\(\chi\smile r\) 在 \((g,h)\) 上等于 \((gh\alpha/g\alpha)^{f(g)}\)。一次余链 \(b(g)=(g\alpha)^{f(g)}\) 满足
+	\[
+		db(g,h)=a^{k(g,h)}(g\alpha/gh\alpha)^{f(g)}.
+	\]
+	所以 \(\chi\smile r\) 与 \(a^{k(g,h)}\) 代表同一个 Brauer 类。反序杯积 \(r\smile\chi\) 的值为 \(r(g)^{f(h)}\)，而 \(b'(g)=\alpha^{f(g)}\) 的余边界为 \(a^{k(g,h)}r(g)^{f(h)}\)，故反序杯积给出相反的 Brauer 类。因 \(\chi\) 经有限商分解，可在 \(\ker\chi\) 的不动域上应用有限层的互反公式。由\cref{n1:prop:artin-character-invariant}，前一个类的不变量恰为 \(\bar\chi(\operatorname{rec}_K(a))\)。
+
+	由\cref{n1:prop:kummer-connecting-isomorphism}，Kummer 类组成 \(K^\times/K^{\times n}\)。该群有限。赋值贡献 \(\mathbb Z/n\mathbb Z\)，单位群中则有 \(1+\mathfrak m_K^s\subset K^{\times n}\) 对一切 \(s>2v_K(n)\) 成立，这是对 \(X^n-u\) 以 \(1\) 为近似根使用 Hensel 引理的结果。于是 \(K^{\times n}\) 为开子群，单位部分是有限环 \(\mathcal O_K/\mathfrak m_K^s\) 的单位群的商。由\cref{n1:thm:local-topological-reciprocity}，该有限商 \(K^\times/K^{\times n}\) 的全部特征与 \(G_K\) 上被 \(n\) 消去的连续特征一一对应。由已证公式，这正是取值配对，故它完美。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1150 行。
+\subsection{有限模的局部 Tate 对偶}
+\label{n1:subsec:2401:03}
+
+\begin{theorem}[局部 Tate 对偶]\label{n1:thm:finite-local-tate-duality}
+	设 \(K\) 为非 Archimedes 局部域，\(M\) 为阶在 \(K\) 中可逆的有限 \(G_K\)-模。对 \(i=0,1,2\)，式\eqref{n1:eq:local-finite-module-pairing}给出有限群间的完美配对
+	\[
+		H^i(K,M)\times H^{2-i}(K,M^D)\longrightarrow\mathbb Q/\mathbb Z .
+	\]
+	对 \(i>2\) 有 \(H^i(K,M)=0\)。
+	\termidx[Tatejubuduiou]{局部 Tate 对偶}\foreignidx{local Tate duality}
+\end{theorem}
+\begin{proof}
+	先固定素数 \(\ell\ne\operatorname{char}K\)，处理 \(\ell\) 主部分，即被某个 \(\ell\) 的幂消去的有限模。我们先在一个次数与 \(\ell\) 互素的有限可分扩张 \(F/K\) 上，通过短正合列归结到一维平凡模，再由限制与余限制回到 \(K\)。在每一步同时证明系数模和对偶模的上同调群有限并在次数大于二时消失。对单位根系数，先引用高次消失的结论。若 \(\ell\) 在非 Archimedes 局部域 \(F\) 中可逆，则 \(H^j(F,\mu_\ell)=0\) 对 \(j\ge3\) 成立，见\cite[第~I~章第~2~节，定理~2.1 的证明，第~27~页]{Milne-ADT}。
+
+	先设基域 \(F\) 含 \(\mu_\ell\)，且系数为平凡模 \(\mathbb Z/\ell\mathbb Z\)。Kummer 正合列与 Hilbert 第~90~定理给出 \(H^2(F,\mu_\ell)=\operatorname{Br}(F)[\ell]\)，其局部不变量像为 \(\tfrac1\ell\mathbb Z/\mathbb Z\)。零次与二次的配对把 \((j,\beta)\) 送到 \(j\operatorname{inv}_F(\beta)\)，所以完美。选一个本原单位根即能互换两个系数模，故二次与零次的配对也完美。中间的一次配对由\cref{n1:prop:kummer-local-character-duality}给出。高次消失从上述 \(\mu_\ell\) 的情形得到。
+
+	若对短正合列 \(0\to A\to B\to C\to0\) 的两端已证结论，则由长正合列，中间项的各次群也有限，并在次数大于二时消失。对 \(0\to C^D\to B^D\to A^D\to0\) 同样如此。把后一条上同调长正合列取特征，箭头再次反向，仍是一条正合列。用求值杯积将前一条上同调列映到这条对偶列。系数同态的箭头与求值交换。
+
+	连接箭头要考虑符号。对 \(j=0,1\)，将 \(x\in H^j(F,C)\)、\(y\in H^{1-j}(F,A^D)\) 的余圈提升为 \(B,B^D\) 上的余链 \(\tilde x,\tilde y\)。微分 \(d\tilde x,d\tilde y\) 分别取值于 \(A,C^D\)，代表两个连接类 \(\delta x,\delta y\)。将杯积的值群写成加法记号，有
+	\[
+		d(\tilde x\smile\tilde y)
+		=d\tilde x\smile\tilde y+(-1)^j\tilde x\smile d\tilde y .
+	\]
+	左侧是余边界，右侧两项的求值分别只依赖 \(\tilde y\) 在 \(A^D\) 中的像和 \(\tilde x\) 在 \(C\) 中的像。取 Brauer 不变量，得到
+	\[
+		\langle\delta x,y\rangle_F=(-1)^{j+1}\langle x,\delta y\rangle_F .
+	\]
+	因此可逐项调节竖直箭头的符号，使两条正合列构成交换图。在上行取以 \(H^i(F,B)\) 为中项的五个相邻项，缺项补零，四个相邻项均来自 \(A,C\) 或为零，故它们对应的竖直箭头均为同构。若这五项的箭头依次为 \(u,v,w,t\)，由正合性有
+	\[
+		0\longrightarrow\operatorname{coker}u
+		\longrightarrow H^i(F,B)\longrightarrow\ker t\longrightarrow0 .
+	\]
+	这里第二个箭头由 \(v\) 诱导，第三个箭头由 \(w\) 给出。与下行对应的短正合列比较，两端同构，故中间项的映射 \(H^i(F,B)\to H^{2-i}(F,B^D)^\vee\) 也是同构。
+
+	对任意有限 \(\ell\)-群系数 \(M\)，取有限 Galois 扩张 \(E/K\) 使 \(G_E\) 在 \(M,\mu_\ell\) 上都平凡。取 \(\operatorname{Gal}(E/K)\) 的一个 \(\ell\)-Sylow 子群 \(P\)，令 \(F=E^P\)。则 \([F:K]=[\operatorname{Gal}(E/K):P]\) 与 \(\ell\) 互素。\(P\) 的阶是 \(\ell\) 的幂，而 \(\operatorname{Aut}(\mu_\ell)\) 的阶是 \(\ell-1\)，故 \(P\) 固定 \(\mu_\ell\)，即 \(F\) 含 \(\mu_\ell\)。\(G_F\) 在 \(M\) 上通过 \(P\) 作用。
+
+	若 \(M\ne0\)，这个 \(\ell\)-群在 \(M[\ell]\) 上的非单点轨道大小都是 \(\ell\) 的倍数。由 \(\ell\mid\lvert M[\ell]\rvert\)，不动点个数也是 \(\ell\) 的倍数。因此存在非零不动点，它生成阶 \(\ell\) 的平凡子模。在商模中重复，得到商因子全为平凡 \(\mathbb Z/\ell\mathbb Z\) 的滤过。逐次应用上面的短正合列论证，就知定理在 \(F\) 上对 \(M\) 成立。
+
+	最后，\(\operatorname{cor}\operatorname{res}=[F:K]\)，而 \([F:K]\) 与 \(\ell\) 互素，故限制映射在这些 \(\ell\)-幂挠群上单射。因此 \(K\) 上的群也是有限的，且在次数大于二时为零。若 \(x\in H^i(K,M)\) 与 \(H^{2-i}(K,M^D)\) 中每个类的配对都为零，则对任意 \(z\in H^{2-i}(F,M^D)\)，式\eqref{n1:eq:local-duality-restriction-corestriction}给出 \(\langle\operatorname{res}x,z\rangle_F=0\)。由 \(F\) 上的完美性得 \(\operatorname{res}x=0\)，从而 \(x=0\)。同一式的第二个等号证明右侧的零化子也为零。两个有限群于是分别嵌入对方的特征群，阶数相等，只能互为对偶。一般的 \(M\) 是各素数主部分的直和。不同素数的主部分之间的配对值被两个互素的素数幂消去，因而为零。逐个主部分应用上面的结论即得定理。
+\end{proof}
+此形式的定理亦见\cite[第~I~章第~2~节，推论~2.3，第~28~页]{Milne-ADT}。次数的次序在此很重要。例如 \(H^2(K,M)\) 的阶由对偶模的不变元 \((M^D)^{G_K}\) 决定，可能与 \(M^{G_K}\) 的阶不同。
+
+% 纲要位置：数论计划纲要.md，第 1151 行。
+\subsection{实位置的 Tate 修正}
+\label{n1:subsec:2401:04}
+
+在实位置，\(G_{\mathbb R}\) 是由复共轭 \(c\) 生成的二阶群。为了使零次群与二次群也能配对，零次需要改用 Tate 上同调。设 \(D=c-1\)、\(N=1+c\)。由\cref{n1:thm:cyclic-tate-periodicity}，对任一整数 \(r\) 有
+\[
+	\widehat H^{2r}(\mathbb R,M)=\ker D/NM,\qquad
+	\widehat H^{2r+1}(\mathbb R,M)=\ker N/DM .
+\]
+特别地，在零次要把不变元中的范数像除去；正次数与通常上同调相同。
+
+\begin{proposition}\label{n1:prop:real-modified-local-duality}
+	设 \(M\) 为有限 \(G_{\mathbb R}\)-模。对 \(i=0,1,2\)，以修正的群 \(\widehat H^i(\mathbb R,M)\) 与 \(\widehat H^{2-i}(\mathbb R,M^D)\) 作杯积，再取实 Brauer 不变量，得到取值于 \(\{0,\tfrac12\}\subset\mathbb Q/\mathbb Z\) 的完美配对。复位置的修正群在所有次数均为零。
+\end{proposition}
+\begin{proof}
+	将复单位根 \(e^{2\pi i t}\) 记为 \(t\in\mathbb Q/\mathbb Z\)，写 \(e(m,f)\) 为求值。因为复共轭在单位根群上取逆，\(e(cm,cf)=-e(m,f)\)。故 \(D\) 的伴随为 \(-N\)，而 \(N\) 的伴随为 \(-D\)。例如 \(e(Dm,f)=e(cm,f)-e(m,f)=-e(m,Nf)\)。于是 \((NM)^\perp=\ker D\) 在 \(M^D\) 中成立，且 \((\ker D)^\perp=NM^D\)，后一个等式可由前者在对偶模上的形式取两次零化子得到。因此求值在两个偶次商上诱导完美配对。在奇次商上将 \(D,N\) 对换，同样得到完美配对。这些商都被 \(2\) 消去。
+
+	在零次与二次的配对中，取一个零次不变元，并以规范化余圈代表另一侧的二次类。这个余圈在 \((c,c)\) 上的值也是不变元，故无论哪一侧为零次，杯积在 \((c,c)\) 上就是这两个不变元的求值。改回乘法记号，此值为 \(1\) 或 \(-1\)，模去从 \(\mathbb C^\times\) 来的范数 \(\mathbb R_{>0}\) 后，其不变量分别为 \(0\) 或 \(1/2\)。在两个一次类上，以 \(x,y\) 代表相应余圈在 \(c\) 上的值，则 \(Nx=Ny=0\)，杯积在 \((c,c)\) 上对应于 \(e(x,cy)=-e(x,y)\)。因 \(cx=-x\)、\(cy=-y\)，有 \(e(x,y)=e(cx,cy)=-e(x,y)\)，所以这也等于 \(e(x,y)\)。故两种计算一致。复位置的绝对 Galois 群平凡，零次的范数为恒等，正次及全部 Tate 群均为零。
+\end{proof}
+
+例如实处的常值模 \(M=\mathbb Z/4\mathbb Z\) 有四个不变元，但 \(\widehat H^0(\mathbb R,M)=(\mathbb Z/4\mathbb Z)/2(\mathbb Z/4\mathbb Z)\) 只有两个元素。对偶模 \(\mu_4\) 的范数恒为一，不变元是 \(\{1,-1\}\)，故 \(\widehat H^2(\mathbb R,\mu_4)\) 也只有两个元素。两边各自唯一的非零类配出 \(1/2\)。以下对整体域的一个位置 \(v\)，统一用 \(H^i_v(M)\) 表示非 Archimedes 位置的 \(H^i(K_v,M)\) 和 Archimedes 位置的 \(\widehat H^i(K_v,M)\)。
+
+% 纲要位置：数论计划纲要.md，第 1152 行。
+\subsection{Kummer 模的计算}
+\label{n1:subsec:2401:05}
+
+在非 Archimedes 局部域 \(K\) 中取可逆正整数 \(n\)。有了完美配对以后，可以把 \(\mu_n\) 与常值模在三个次数的群一同算出。记 \(U=K^\times/K^{\times n}\)，则
+\begin{equation}\label{n1:eq:kummer-dual-local-degrees}
+	\begin{array}{c|ccc}
+		& i=0 & i=1 & i=2\\ \hline
+		H^i(K,\mu_n) & \mu_n(K) & U & \tfrac1n\mathbb Z/\mathbb Z\\[2pt]
+		H^i(K,\mathbb Z/n\mathbb Z) & \mathbb Z/n\mathbb Z & U^\vee &
+		\mu_n(K)^\vee
+	\end{array}
+\end{equation}
+第一行依次来自不变元、Kummer 同构和 \(\operatorname{Br}(K)[n]\)。第二行的一次项由互反映射给出，二次项由零次与二次的局部对偶给出。若再有 \(n\ge2\) 且 \(\mu_n\subset K\)，取本原根 \(\zeta\)，对 \(b\in K^\times\) 写 \(g\sqrt[n]b/\sqrt[n]b=\zeta^{\chi_b(g)}\)。式\eqref{n1:eq:local-kummer-character-pairing}说明 \(\langle\chi_b,\kappa_n(a)\rangle_K=j/n\) 当且仅当\chapref{n1:ch:15}约定的 Hilbert 符号 \((b,a)_{K,n}=\zeta^j\)。
+
+\begin{example}\label{n1:exm:cubic-local-duality-seven}
+	在 \(K=\mathbb Q_7\) 取 \(n=3\)。主单位均为立方，因为 Hensel 引理可从剩余类 \(1\) 提升立方根。剩余域的乘法群 \(\mathbb F_7^\times\) 由 \(3\) 生成，因为 \(3^2\equiv2\)、\(3^3\equiv-1\bmod7\)。所以 \(K^\times/K^{\times3}\) 由 \(7\) 和 \(3\) 的类生成，二者均为三阶。把 \(X^3-1\) 模 \(7\) 的单根 \(2\) 提升为本原三次单位根 \(\zeta\)，并取 \(\alpha^3=3\)。六阶乘法群的生成元不是立方，故 \(X^3-3\) 在 \(\mathbb F_7\) 上没有根，因而不可约且可分。所以 \(K(\alpha)/K\) 无分歧且次数为三。算术 Frobenius 在 \(\alpha\) 上的作用满足 \(F\alpha/\alpha\equiv\alpha^6=9\equiv 2\pmod7\)。约化在 \(\mu_3\) 上单射，故 \(F\alpha/\alpha=\zeta\)。于是 \((3,7)_{K,3}=\zeta\)，相应的局部不变量为 \(1/3\)。若交换这两个一次类，式\eqref{n1:eq:local-kummer-character-pairing}给出 \(-1/3\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1153 行。
+% 纲要条目：局部对偶的系数范围　（正特征时系数阶与域特征互素，特征零时允许剩余特征的主部分）
+\subsection{局部对偶的系数范围}
+\label{n1:subsec:2401:06}
+
+在 \(K=\mathbb Q_p\) 上，整数 \(p\) 在域中可逆，所有 \(p\)-幂阶系数都属于\cref{n1:thm:finite-local-tate-duality}的范围。这时取 \(p\) 次幂在主单位群上可能有非平凡余核。下面的三进计算与上面的七进立方给出不同的单位贡献。
+
+\begin{example}\label{n1:exm:kummer-three-at-three}
+	取 \(K=\mathbb Q_3\)，\(n=3\)。因 \(\mathbb Z_3^\times=\{\pm1\}(1+3\mathbb Z_3)\)，且两种符号均为立方，只须考察主单位。对 \(z\in\mathbb Z_3\) 有
+	\[
+		(1+3z)^3=1+9(z+3z^2+3z^3).
+	\]
+	括号内的多项式模 \(3\) 为 \(z\)，其导数总模 \(3\) 余 \(1\)。对任一 \(t\in\mathbb Z_3\)，从 \(z\equiv t\bmod 3\) 作 Hensel 提升，即得括号内的值为 \(t\)。于是主单位的立方构成 \(1+9\mathbb Z_3\)，模去它的商由 \(4\) 的类生成。赋值另给出 \(3\) 的类，因此 \(H^1(K,\mu_3)\simeq(\mathbb Z/3\mathbb Z)^2\)，可取分别读出这两个坐标的特征作为对偶基。
+
+	然而 \(\mu_3(K)=\{1\}\)，因为三次单位根模 \(3\) 只能余 \(1\)，而对 \(u\equiv1\bmod3\) 有 \(u^2+u+1\equiv3\bmod9\)。所以 \(H^2(K,\mathbb Z/3\mathbb Z)=0\)，而 \(H^2(K,\mu_3)\) 有三个元素。
+\end{example}
+
+若改取 \(K=\mathbb F_p(\!(T)\!)\)，在特征 \(p\) 下有 \(X^p-1=(X-1)^p\)，所以可分闭包上的 \(\mu_p\) 只有单位元。\(X^p=T\) 的根是纯不可分的，故对可分闭包中的元素取 \(p\) 次幂无法得到 \(T\)。但常值模 \(\mathbb Z/p\mathbb Z\) 仍有非零的一次类。例如由\cref{n1:prop:artin-schreier-classes}，只需证明 \(T^{-1}\) 不能写成 \(x^p-x\)。若 \(v_T(x)\ge0\)，则 \(x^p-x\) 属于 \(\mathbb F_p[[T]]\)。若 \(v_T(x)<0\)，两项的赋值不同，故 \(v_T(x^p-x)=p\,v_T(x)\)，仍不可能为 \(-1\)。因此只取几何点的 \(\mu_p\) 已经无法与这个常值模对偶。要处理这种系数，须保留有限平坦群概形并用平坦上同调。本章在正特征下只使用阶与域特征互素的有限模。

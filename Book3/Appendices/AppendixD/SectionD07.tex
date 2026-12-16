@@ -1,0 +1,53 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：Galois 表示的来源
+
+\section{Galois 表示的来源}
+\label{n3:sec:D07}
+
+细 Siegel 模空间的一个有理点代表一个 Abel 簇。若要计算这个点在好素数处的 Frobenius，可以取相应 Abel 簇的挠点，或取它的一次平展上同调。若要研究整个模空间，则把各个纤维的一次上同调组成局部系统，再用该局部系统作系数取上同调。这时 Hecke 算子还可以把具有指定本征值的部分分出来。
+
+\ProseParagraphBreak
+
+设 \(S\) 是数域 \(L\) 上的细 Siegel 模空间，\(a:\mathcal A\to S\) 是通用 Abel 簇。例如，可以取全辛层 \(N\ge3\)，并在含有所选本原 \(N\) 次单位根的 \(L\) 上固定 Weil 配对的值。由于 \(a\) 光滑且固有，光滑固有基变换定理将 \(R^1a_*\mathbb Q_\ell\) 的每个几何茎识别为相应 Abel 簇的一次平展上同调。若 \(s\in S(L)\) 代表 \(A_s\)，则
+\[
+     (R^1a_*\mathbb Q_\ell)_{\bar s}
+         = H^1_{\mathrm{\acute et}}(A_{s,\bar L},\mathbb Q_\ell)
+         \simeq \operatorname{Hom}_{\mathbb Q_\ell}(V_\ell A_s,\mathbb Q_\ell).
+\]
+这里 \(V_\ell A_s\) 是把各级 \(\ell\) 幂挠点按乘 \(\ell\) 取逆极限，再张量 \(\mathbb Q_\ell\) 所得的 Tate 模空间。取 \(\bar s\) 为基点，算术基本群 \(\pi_1(S,\bar s)\) 作用在局部系统的茎上。沿几何底空间 \(S_{\bar L}\) 取限制，便得到几何基本群 \(\pi_1(S_{\bar L},\bar s)\) 的单值化作用。沿有理点 \(s:\operatorname{Spec}L\to S\) 拉回时，作用的则是绝对 Galois 群 \(G_L=\operatorname{Gal}(\bar L/L)\)。对于已经在 \(L\) 上给出的 Abel 簇，直接取挠点并取对偶，就能计算这个 Galois 表示。
+
+\begin{example}\label{n3:exm:appd:product-frobenius}
+ 在 \(\mathbb Q\) 上取椭圆曲线 \(E_1:y^2=x^3-x\)、\(E_2:y^2=x^3+1\)，给 \(A=E_1\times E_2\) 配备积主极化。两方程的判别式分别为 \(64,-432\)，在五处均为单位。模五的平方是 \(0,1,4\)。按横坐标列出纵坐标的个数，得到
+ \[
+ \begin{array}{c|ccccc|c}
+  x&0&1&2&3&4&\text{加上无穷远点后的总数}\\ \hline
+  E_1&1&1&2&2&1&8\\
+  E_2&2&0&2&0&1&6
+ \end{array}
+ \]
+ 于是两条曲线的 Frobenius 迹分别为 \(5+1-8=-2\) 和 \(5+1-6=0\)。固定 \(\ell\ne5\)。乘积的挠点群按两个因子逐项分解，故 \(V_\ell A=V_\ell E_1\oplus V_\ell E_2\)。在这个协变表示上取算术 Frobenius \(F_5\)，按\secref{n3:sec:2302}的正规化，有
+ \[
+     \det(1-TF_5\mid V_\ell A)=(1+2T+5T^2)(1+5T^2).
+ \]
+ 两个因子在 \(T=1\) 处的值分别是 \(8\) 和 \(6\)。两者相乘得 \(48\)，也就是乘积特殊纤维的五元域点数。若改用 \(H^1_{\mathrm{\acute et}}(A_{\overline{\mathbb Q}},\mathbb Q_\ell)\)，则取几何 Frobenius \(F_5^{-1}\)。若 \(F_5\) 在 Tate 模上的矩阵为 \(M\)，\(F_5^{-1}\) 在该模上的矩阵为 \(M^{-1}\)，换到对偶后再取逆转置，得到 \(M^{\mathsf T}\)。因此两个 Frobenius 算子给出相同的局部多项式。
+\end{example}
+
+转到模空间本身。设 \(S\) 是反射域 \(E\) 上的光滑 Shimura 簇，\(\mathcal L\) 是定义在 \(S\) 上的 \(\ell\) 进局部系统，可以取常值系数，也可以取上面由通用族构造的系数。选定 \(\bar E\)，则 \(H^i_{\mathrm{\acute et}}(S_{\bar E},\mathcal L)\) 和紧支集上同调 \(H^i_c(S_{\bar E},\mathcal L)\) 都带有 \(G_E\) 的连续作用。为单独考察从紧支集类得到的普通上同调类，取\term[neishangtongdiao]{内上同调}[interior cohomology]
+\[
+ H^i_!(S_{\bar E},\mathcal L)
+   =\operatorname{im}\bigl(H^i_c(S_{\bar E},\mathcal L)
+                          \longrightarrow H^i_{\mathrm{\acute et}}(S_{\bar E},\mathcal L)\bigr).
+\]
+忘掉支集的映射与底域自同构相容，像因而仍是 Galois 表示。
+
+\ProseParagraphBreak
+
+设 \(S\xleftarrow{p_1}S'\xrightarrow{p_2}S\) 是定义在 \(E\) 上的有限平展对应，并在对应上给定两个拉回系数层之间的、同样定义在 \(E\) 上的识别。先沿 \(p_1\) 拉回，再用此识别换成 \(p_2\) 的拉回系数，最后沿 \(p_2\) 取迹。这些操作都在 \(E\) 上定义，所得算子与 \(G_E\) 交换。两条有限态射都是固有的，故同一对应也作用在紧支集上同调上。它与忘掉支集的映射交换，所以保持内上同调。
+
+\ProseParagraphBreak
+
+将系数扩到一个含所考察的 Hecke 本征值的有限扩域，令 \(G_E\) 在新系数上作用平凡。若 \(Tv=\lambda v\)，则对任意 \(\sigma\in G_E\)，有 \(T(\sigma v)=\sigma(Tv)=\lambda\sigma v\)。所以本征空间本身带有 \(G_E\) 的表示。对多个 Hecke 算子取同时本征空间，或把这个等式用于 \((T-\lambda)^j\) 的核，也得到 Galois 稳定的空间。
+
+\ProseParagraphBreak
+
+在模曲线上，这一步已有算术结论可以核对。设 \(f\) 是层 \(N\)、平凡特征的权二归一化新形式，系数域为 \(K_f\)。按\cref{n3:prop:newform-quotient-dimension}，\(J_0(N)\) 的新形式商 \(A_f\) 的维数为 \([K_f:\mathbb Q]\)；对每个 \(\lambda\mid\ell\)，用 \(K_f\otimes\mathbb Q_\ell\) 中对应于 \(K_{f,\lambda}\) 的幂等元作用在 \(V_\ell A_f\) 上，所得 \(V_{f,\lambda}\) 是二维 \(K_{f,\lambda}\)-空间，见\secref{n3:sec:2302}。在 \(p\nmid N\ell\) 时，算术 Frobenius 的迹为 \(a_p(f)\)，行列式为 \(p\)，见\cref{n3:thm:newform-galois-construction}。这里的二维性来自新形式商的维数和系数域的作用。换成高维 Shimura 簇时，与 Galois 作用交换只能证明相应本征空间稳定；其维数、出现在哪一次上同调，以及好素数处对应哪一个局部多项式，还须分别证明。

@@ -1,0 +1,48 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1285 行。
+
+\section{Reed–Solomon 码}
+\label{n1:sec:B04}
+
+若只丢失了几个位置的值，其余符号都正确，能不能用留下的符号补回缺失的值？可以把消息写成多项式，发送它在若干点的值。只要保留下来的值足够多，接收方就能用插值恢复原来的多项式。
+
+\ProseParagraphBreak
+
+要传送 \(\mathbb F_7\) 中的三个符号，可以将它们用作一个次数至多为二的多项式的系数，再把多项式在六个不同点的取值发出去。若有三个位置的值缺失，且其余三个值正确，接收方就可以用这三个已知求值点和相应的值插值，恢复多项式并补回缺失的值。这里码的长度来自求值点的个数，消息的维数来自允许使用的系数个数。
+
+\begin{definition}\label{n1:def:appendix-evaluation-code}
+	设 \(a_0,\ldots,a_{n-1}\) 是 \(\mathbb F_q\) 中两两不同的元素，\(1\le k\le n\le q\)。记 \(A=(a_0,\ldots,a_{n-1})\)，以 \(\mathcal P_{<k}\) 表示由 \(1,X,\ldots,X^{k-1}\) 张成的 \(\mathbb F_q\)-空间。求值映射及其像为
+	\[
+		\operatorname{ev}_A(f)=(f(a_0),\ldots,f(a_{n-1})),\qquad
+		C_k(A)=\operatorname{ev}_A(\mathcal P_{<k}) .
+	\]
+	这一\term[qiuzhima]{求值码}[evaluation code]称为\term[ReedSolomonma]{Reed--Solomon 码}[Reed--Solomon code]。\footnote{欧文·里德（Irving Stoy Reed，1923--2012）和古斯塔夫·所罗门（Gustave Solomon，1930--1996）在有限域上用多项式求值构造纠错码。}
+\end{definition}
+
+原文在二幂阶有限域的全体元素上求值，因而取 \(n=q\)\cite[第~300~页]{ReedSolomon1960}。这里的 \(A\) 可以取有限域中任意一组互异点。若消息是系数行向量 \((u_0,\ldots,u_{k-1})\)，求值的生成矩阵第 \(j\) 列就是 \((1,a_j,\ldots,a_j^{k-1})^{\mathsf T}\)。也可以事先选定 \(k\) 个位置，把要传送的消息直接排在这些位置上。此时编码要先找到在这些点取指定值的多项式。
+
+\begin{theorem}\label{n1:thm:appendix-rs-parameters}
+	设 \(1\le k\le n\)，\(A\) 是 \(\mathbb F_q\) 中 \(n\) 个互异元素组成的有序组。求值码 \(C_k(A)\) 的参数为 \([n,k,n-k+1]_q\)。任意选定 \(k\) 个坐标并指定它们的值，恰有一个码字在这 \(k\) 个位置上取给定的值。
+\end{theorem}
+\begin{proof}
+	若非零 \(f\in\mathcal P_{<k}\)，由\cref{n1:lem:field-root-bound}，在 \(n\) 个求值点中至多有 \(k-1\) 个是它的根。因此没有非零的 \(f\) 在全部求值点上都取零，求值映射是单射，其像的维数为 \(k\)，且每个非零码字的重量至少为 \(n-k+1\)。任取 \(k-1\) 个求值点 \(b_j\)，多项式 \(\prod_{j=1}^{k-1}(X-b_j)\) 恰在这些位置为零，其码字的重量达到下界。当 \(k=1\) 时空积取 \(1\)。线性码中两个码字的距离等于它们之差的重量，故最小距离为 \(n-k+1\)。
+
+	设所选的 \(k\) 个点为 \(b_1,\ldots,b_k\)，给定值为 \(v_1,\ldots,v_k\)。因为分母非零，可以构造
+	\begin{equation}\label{n1:eq:appendix-evaluation-interpolation}
+		f(X)=\sum_{j=1}^{k}v_j\prod_{\substack{1\le h\le k\\h\ne j}}
+			\frac{X-b_h}{b_j-b_h}.
+	\end{equation}
+	每项的基多项式在 \(b_j\) 取 \(1\)，在其余所选点取 \(0\)，所以 \(f(b_j)=v_j\)，且 \(\deg f<k\) 或 \(f=0\)。两个这样的多项式之差有 \(k\) 个根，只能为零。将 \(f\) 在所有 \(n\) 个点求值，即得唯一的码字。
+\end{proof}
+
+因此 \(C_k(A)\) 达到\cref{n1:thm:appB-code-bounds}中的 Singleton 界，是最大距离可分码。丢失任意 \(n-k\) 个坐标后，正好还剩可供插值的 \(k\) 个值。
+
+\begin{example}\label{n1:exm:appendix-six-evaluations}
+	在 \(\mathbb F_7\) 上取 \(A=(0,1,2,3,4,5)\)、\(k=3\)。若前三个坐标为 \(1,4,2\)，先用 \(f(0)=1\) 确定常数项。为了使最后一项在 \(0,1\) 两点都取零，写 \(f(X)=1+bX+cX(X-1)\)。在 \(1\) 处代入得 \(b=3\)，在 \(2\) 处代入得 \(1+6+2c=2\)，故 \(c=1\)。整理后 \(f(X)=(X+1)^2\)，完整码字为 \((1,4,2,2,4,1)\)。这三个给定值也可以是原先传送的消息，此时后三个坐标便是编码时补上的校验符号。
+\end{example}
+
+插值还给出校验矩阵。令 \(w_i=\bigl(\prod_{j\ne i}(a_i-a_j)\bigr)^{-1}\)。对次数小于 \(n\) 的多项式 \(P\) 在全部 \(n\) 个点使用\eqref{n1:eq:appendix-evaluation-interpolation}，比较 \(X^{n-1}\) 的系数便得
+\begin{equation}\label{n1:eq:appendix-interpolation-leading}
+	[X^{n-1}]P=\sum_{i=0}^{n-1}w_i P(a_i),
+\end{equation}
+其中方括号表示取相应系数。若 \(k<n\)，对 \(f\in\mathcal P_{<k}\) 及 \(0\le h<n-k\)，取 \(P=X^h f\)，则 \(P=0\) 或 \(\deg P\le(n-k-1)+(k-1)=n-2\)，所以上式左边为零。因此 \(H_{h,i}=w_i a_i^h\) 给出 \(n-k\) 行校验式，其中 \(h=0\) 时按常数多项式 \(1\) 取值。这些行线性无关：若行关系的系数为 \(u_h\)，每一列给出 \(w_i\sum_h u_h a_i^h=0\)。约去非零的 \(w_i\)，就得到次数小于 \(n-k\) 的多项式 \(\sum_h u_hX^h\) 在 \(n\) 个不同点都为零，所以各 \(u_h=0\)。故 \(H\) 的核恰由求值码字的转置组成。

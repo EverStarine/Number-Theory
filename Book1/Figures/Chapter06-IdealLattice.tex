@@ -1,0 +1,21 @@
+% !TeX root = ../Book1.tex
+\begin{tikzpicture}[x=.96cm,y=.96cm,>=stealth,font=\small]
+	\fill[NumberTheoryBlueLight] (0,0) circle[radius=1.92cm];
+	\draw[NumberTheoryGray!65,thin,->] (-3.65,0) -- (3.85,0) node[right] {\(\operatorname{Re}\)};
+	\draw[NumberTheoryGray!65,thin,->] (0,-2.78) -- (0,2.95) node[above] {\(\operatorname{Im}\)};
+	\draw[NumberTheoryBlue,thick] (0,0) circle[radius=1.92cm];
+	\foreach \b in {-1,0,1}{
+		\foreach \a in {-3,...,3}{
+			\pgfmathtruncatemacro{\parity}{mod(abs(\a+\b),2)}
+			\ifnum\parity=0
+				\fill[NumberTheoryBlue] (\a,{\b*sqrt(5)}) circle[radius=2.3pt];
+			\else
+				\draw[NumberTheoryGray,fill=white] (\a,{\b*sqrt(5)}) circle[radius=2pt];
+			\fi
+		}
+	}
+	\node[below left] at (-2,0) {\(-2\)};
+	\node[below right] at (0,0) {\(0\)};
+	\node[below right] at (2,0) {\(2\)};
+	\node[above right] at (1,{sqrt(5)}) {\(1+i\sqrt5\)};
+\end{tikzpicture}

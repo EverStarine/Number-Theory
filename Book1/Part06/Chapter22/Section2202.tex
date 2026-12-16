@@ -1,0 +1,137 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 22.2 整体 Brauer 正合列
+% 纲要位置：数论计划纲要.md，第 1091 行。
+
+\section{整体 Brauer 正合列}
+\label{n1:sec:2202}
+
+局部 Brauer 群允许在每个位置选择一个不变量。在数域上给定一个中心单代数，扩张标量便确定了它在每处的类。反过来，给定各处的类，怎样判断它们能否由同一个整体代数实现？
+
+\ProseParagraphBreak
+
+例如，想找一个 \(\mathbb Q\) 上的中心单代数，使它在实处变为 Hamilton 四元数除代数，在所有有限处都分裂。这样选取的局部不变量只有实处的 \(1/2+\mathbb Z\) 非零。本节将证明，一个整体类的所有局部不变量之和必须为零，所以这组指定无法实现。若再把某一个有限位置的不变量也改成 \(1/2+\mathbb Z\)，两项的和就是零，本节的正合列将给出实现这组数据的唯一 Brauer 类。
+
+% 纲要位置：数论计划纲要.md，第 1093 行。
+\subsection{Brauer 类的局部化}
+\label{n1:subsec:2202:01}
+
+设 \(K\) 为整体域，可以是数域，也可以是有限域上的一元函数域。对位置 \(v\)，把中心单 \(K\)-代数 \(A\) 扩张标量到 \(K_v\)，得到 \(A_v=A\otimes_K K_v\)。矩阵化与张量积均同扩张标量相容，因而 \(\alpha=[A]\mapsto\alpha_v=[A_v]\) 是群同态。记其局部不变量为 \(t_v(\alpha)=\operatorname{inv}_v(\alpha_v)\)。由\cref{n1:thm:local-brauer-invariant,n1:prop:brauer-real-complex-finite}，非 Archimedes 位置的不变量群为 \(\mathbb Q/\mathbb Z\)，实位置为 \((\tfrac12\mathbb Z)/\mathbb Z\)，复位置为零。以下把它们都看作 \(\mathbb Q/\mathbb Z\) 的子群。
+
+\begin{lemma}\label{n1:lem:brauer-finite-local-support}
+	对整体域 \(K\) 上的任一类 \(\alpha\in\operatorname{Br}(K)\)，只有有限多个位置 \(v\) 满足 \(\alpha_v\ne0\)。
+\end{lemma}
+\begin{proof}
+	取有限 Galois 分裂域 \(L/K\)，令 \(G=\operatorname{Gal}(L/K)\)。由\cref{n1:thm:csa-separable-splitting,n1:thm:relative-brauer-crossed-product}，可用因子集 \(c:G\times G\to L^\times\) 表示 \(\alpha\)。取 \(S\) 包含所有 Archimedes 位置及所有分歧位置。若某个 \(c(g,h)\) 在 \(L\) 的一个非 Archimedes 位置上赋值非零，就把它下方的 \(K\) 的位置也加入 \(S\)。群 \(G\) 有限，每个 \(c(g,h)\in L^\times\) 只在有限多个位置赋值非零，所以可取 \(S\) 为有限集。
+
+	在 \(v\notin S\) 选取 \(w\mid v\)。由\cref{n1:prop:brauer-factor-set-functoriality}，\(\alpha_v\) 由 \(c\) 在分解群 \(D_w\) 上的限制给出，其中余圈的值沿 \(L^\times\hookrightarrow L_w^\times\) 映入。此时 \(L_w/K_v\) 无分歧，限制后的余圈又取值于 \(\mathcal O_w^\times\)。由\cref{n1:lem:unramified-units-tate-zero}，\(H^2(D_w,\mathcal O_w^\times)=0\)，这个余圈在单位群中已是余边界，故 \(\alpha_v=0\)。
+\end{proof}
+
+因此整体类局部化后落在各局部 Brauer 群的直和中。对直和中的一族局部类 \((\beta_v)_v\)，可以定义
+\[
+	\Sigma((\beta_v)_v)=\sum_v\operatorname{inv}_v(\beta_v)
+	\quad\text{取值于 }\mathbb Q/\mathbb Z.
+\]
+这个和只有有限项非零。比如在 \(\mathbb Q\) 的 \(2,3,5\) 三个位置分别取不变量 \(1/2,1/3,1/6\)，其余取零。这三个数加起来是 \(1\)，在 \(\mathbb Q/\mathbb Z\) 中就是零。
+
+% 纲要位置：数论计划纲要.md，第 1094 行。
+\subsection{循环代数的局部不变量}
+\label{n1:subsec:2202:02}
+
+先在循环分裂域上说明这个和为什么消失。设 \(E/K\) 为有限循环扩张，选取忠实特征标 \(\chi:\operatorname{Gal}(E/K)\to\mathbb Q/\mathbb Z\)。若 \([E:K]=n>1\)，用 \(\chi(\sigma)=1/n+\mathbb Z\) 确定生成元 \(\sigma\)。给 \(a\in K^\times\)，记 \(A(\chi,a)\) 为循环代数 \((E/K,\sigma,a)\) 的 Brauer 类。对 \(E=K\) 则记此类为零。令 \(r_v:K_v^\times\to\operatorname{Gal}(E/K)\) 为取值于分解群的局部互反映射。
+
+\ProseParagraphBreak
+
+\subsecref{n1:subsec:1904:04}中用因子集说明了 \(A(\chi,a)=a_*\delta\chi\)。同一计算对函数域也成立。由\cref{n1:prop:brauer-factor-set-functoriality}，扩张标量到 \(K_v\) 只须把 \(\chi\) 限制到分解群，参数 \(a\) 不变。按本书的算术 Frobenius 约定，在非 Archimedes 位置由\cref{n1:prop:artin-character-invariant}得到
+\begin{equation}\label{n1:eq:cyclic-brauer-local-evaluation}
+	t_v(A(\chi,a))=\chi(r_v(a)).
+\end{equation}
+这条公式在无限位置也成立。实处若变为复处，负参数对应复共轭及不变量 \(1/2\)，正参数的两边均为零。其余无限位置两边都为零。由整体互反律（数域用\cref{n1:thm:global-artin-reciprocity}，函数域用\cref{n1:thm:function-field-global-reciprocity}），主 idèle 的局部互反像之积为 \(1\)。对该乘积取加法特征标就得到 \(\sum_v t_v(A(\chi,a))=0\)。
+
+\begin{lemma}\label{n1:lem:cyclic-brauer-local-global}
+	设 \(E/K\) 是整体域的有限循环扩张。若 \(\alpha\in\operatorname{Br}(E/K)\) 在 \(K\) 的每个完备化上分裂，则 \(\alpha=0\)。
+\end{lemma}
+\begin{proof}
+	平凡扩张的相对群为零。否则，按\cref{n1:thm:cyclic-algebra-norm}可写 \(\alpha=A(\chi,a)\)。对每个 \(v\)，局部不变量为零，故由式~\eqref{n1:eq:cyclic-brauer-local-evaluation}及 \(\chi\) 的忠实性，\(r_v(a)=1\)。局部互反律说明 \(a\) 是 \(E_w/K_v\) 的范数，其中 \(w\) 可取 \(v\) 上方的任一位置。循环扩张的 Hasse 范数定理（\cref{n1:cor:cyclic-hasse-norm,n1:lem:function-field-norm-bound}）给出 \(a\in N_{E/K}E^\times\)。循环代数的范数判据遂给出 \(\alpha=0\)。
+\end{proof}
+
+这个论证用到了分裂域的 Galois 群是循环群，因而存在忠实的一维特征标。要证明一般的整体类也由局部类唯一决定，可以先取一个 Galois 分裂域，再用 Sylow 子群构造素数次循环扩张的塔。要反过来从局部类构造整体类，则须另选一个循环扩张，使给定的局部不变量都能在扩张后消失。
+
+% 纲要位置：数论计划纲要.md，第 1095 行。
+\subsection{Brauer–Hasse–Noether 定理}
+\label{n1:subsec:2202:03}
+
+给定有限支集的局部类族 \((\beta_v)\)，可取一个循环扩张 \(E/K\)，使每个 \(\beta_v\) 在 \(E\) 的各个上方完备化中都分裂。事实上，取正整数 \(m\) 为各非零不变量的分母的公倍数。若 \(K\) 是数域，\cref{n1:lem:auxiliary-cyclic-cyclotomic-extension}给出一个没有实嵌入的循环扩张，使支集中每个有限处的局部次数都被 \(m\) 整除。非零的实不变量 \(1/2+\mathbb Z\) 在扩到复数域后也变为零，因为局部次数是二。若 \(K\) 是全常数域为 \(\mathbb F_q\) 的函数域，取 \(E=K\mathbb F_{q^r}\)，其中 \(r\) 为所有 \(m\deg v\)（\(v\) 在支集中）的公倍数。依\cref{n1:prop:constant-field-artin-degree}，在这些 \(v\) 处的局部次数为 \(r/\gcd(r,\deg v)=r/\deg v\)。在非 Archimedes 位置，按\cref{n1:thm:local-brauer-res-cor}，扩张标量使局部不变量乘以局部次数，故上述扩张满足要求。支集为空时取 \(E=K\) 即可。这里所用的辅助域只须满足局部次数的整除条件，它的总次数可以大于 \(m\)。
+
+\ProseParagraphBreak
+
+以下\term[BrauerHasseNoetherdingli]{Brauer–Hasse–Noether 定理}[Brauer--Hasse--Noether theorem]把这些局部计算组合为一条正合列。数域形式亦见\cite[第~VIII~章定理~4.2，第~241~页]{Milne-CFT}。
+\begin{theorem}[Brauer–Hasse–Noether]\label{n1:thm:global-brauer-exact}
+	设 \(K\) 为整体域，\(v\) 遍历 \(K\) 的所有位置。则下列群同态构成正合列。
+	\[
+		0\longrightarrow\operatorname{Br}(K)
+		\xrightarrow{\ \mathrm{loc}\ }\bigoplus_v\operatorname{Br}(K_v)
+		\xrightarrow{\ \Sigma\ }\mathbb Q/\mathbb Z
+		\longrightarrow0.
+	\]
+	其中 \(\mathrm{loc}\) 逐处扩张标量，\(\Sigma\) 对局部不变量求和。
+\end{theorem}
+\begin{proof}
+	先证 \(\mathrm{loc}\) 是单射。设 \(\alpha\) 处处分裂，取有限 Galois 分裂域 \(L/K\)，群为 \(G\)。若 \(L=K\)，则 \(\alpha=0\)。以下设 \(L\ne K\)。选一个整除 \(|G|\) 的素数 \(p\)，取 Sylow \(p\)-子群 \(P\)，令 \(F=L^P\)。在 \(P\) 的共轭作用下，每个非单点轨道的长度都被 \(p\) 整除，故中心的阶也被 \(p\) 整除。在中心中取一个非恒等元，设其阶为 \(p^j\)，则它的 \(p^{j-1}\) 次幂生成一个阶为 \(p\) 的中心子群。对所得商群重复这一步，直至商群平凡。把各层子群拉回到 \(P\)，再取不动域，便将 \(L/F\) 写成每步都是 \(p\) 次循环扩张的塔。
+
+	将 \(\alpha\) 限制到塔中的任一域，它仍处处分裂。在塔顶 \(L\)，整体类为零。现在从塔顶向下，每一步都用\cref{n1:lem:cyclic-brauer-local-global}。下一层的类处处分裂，又在上一层的循环扩张中分裂，因此下一层的整体类也为零。降到 \(F\) 得 \(\alpha_F=0\)。于是 \(\operatorname{ind}(\alpha)\mid[F:K]=[G:P]\)（\cref{n1:prop:brauer-index-splitting-degree}），所以 \(p\) 不整除指标。指标还整除 \([L:K]=|G|\)。对 \(|G|\) 的每个素因子都这样做，便知指标为一，故 \(\alpha=0\)。
+
+	现在给任意整体类 \(\alpha\)，对它的有限支集应用定理前的构造。所得循环扩张 \(E/K\) 使 \(\alpha_E\) 在 \(E\) 的每个完备化上分裂。已经证明的单射性对整体域 \(E\) 也适用，故 \(\alpha_E=0\)。因此当 \(E\ne K\) 时可以写 \(\alpha=A(\chi,a)\)，而这类的局部不变量之和已由式~\eqref{n1:eq:cyclic-brauer-local-evaluation}及主 idèle 的互反律算出为零。若 \(E=K\)，则 \(\alpha=0\)。由此得到 \(\Sigma\circ\mathrm{loc}=0\)。
+
+	反过来，给定一族有限支集的局部类 \((\beta_v)\)，记 \(t_v=\operatorname{inv}_v(\beta_v)\)，假设 \(\sum_v t_v=0\)。若各项均为零，取整体零类即可。否则选取上面构造的循环扩张 \(E/K\)，以及它的 Galois 群上的一个忠实特征标 \(\chi\)。记 \(D_v\) 为 \(v\) 的分解群，\(d_v=|D_v|=[E_w:K_v]\)。由于扩张后每个局部类都分裂，有 \(d_v t_v=0\)。而 \(\chi(D_v)\) 恰是 \(\mathbb Q/\mathbb Z\) 中由 \(1/d_v+\mathbb Z\) 生成的子群，于是能在 \(D_v\) 中选 \(h_v\) 使 \(t_v=\chi(h_v)\)。再用局部互反映射的满射性，选 \(x_v\in K_v^\times\) 满足 \(r_v(x_v)=h_v\)，在支集外取 \(x_v=1\)。这些分量组成 idèle \(x=(x_v)\)。由不变量之和为零可得
+	\[
+		\chi\!\left(\prod_v r_v(x_v)\right)=0.
+	\]
+	因为 \(\chi\) 忠实，乘积等于 \(1\)，即 \(x\) 的整体互反像为 \(1\)。从 \(C_K\) 到 \(\operatorname{Gal}(E/K)\) 的整体互反映射的核为 \(N_{E/K}C_E\)，所以存在 \(a\in K^\times\) 和 \(y\in\mathbb I_E\)，使 \(x=aN_{E/K}y\)。对同一位置 \(v\)，范数 idèle 的分量是 \(v\) 上方各局部范数的乘积，其局部互反像为 \(1\)。故 \(r_v(a)=r_v(x_v)\)。代入式~\eqref{n1:eq:cyclic-brauer-local-evaluation}，可知 \(A(\chi,a)\) 在每处的不变量正是指定的 \(t_v\)。局部不变量是单射，所以其局部类就是 \(\beta_v\)。整体类的唯一性来自第一步证明的单射性。
+
+	最后固定一个非 Archimedes 位置 \(v_0\)。任何 \(t\in\mathbb Q/\mathbb Z\) 都是 \(v_0\) 处某个类的不变量，令其他分量为零，就得到 \(\Sigma\) 的一个取值为 \(t\) 的原像。故 \(\Sigma\) 满射。
+\end{proof}
+
+当 \(\operatorname{char}K\ne2\) 时，把定理用于四元数代数 \((a,b)_K\)，其中 \(a,b\in K^\times\)。其局部不变量在分裂处为零，在除代数处为 \(1/2\)；对应的二次 Hilbert 符号分别是 \(+1,-1\)。因此
+\begin{equation}\label{n1:eq:global-quadratic-hilbert-product}
+	\prod_v(a,b)_v=1.
+\end{equation}
+特别地，四元数除代数出现的局部位置个数为偶数。反过来，给定有限偶数个非复位置，在这些位置取 \(1/2\)、其余处取零，就得到唯一的整体 Brauer 类。要确定其除代数代表的次数，还需把局部分母同整体指标比较。
+
+% 纲要位置：数论计划纲要.md，第 1096 行。
+\subsection{Brauer 类的分裂域与指标}
+\label{n1:subsec:2202:04}
+
+\begin{corollary}\label{n1:cor:global-brauer-splitting-degrees}
+	设 \(K\) 为整体域，\(\alpha\in\operatorname{Br}(K)\)，令 \(m_v\) 为 \(t_v(\alpha)\) 在 \(\mathbb Q/\mathbb Z\) 中的阶，零的阶取一。有限可分扩张 \(F/K\) 分裂 \(\alpha\) 当且仅当对每个 \(v\) 和每个 \(w\mid v\)，有 \(m_v\mid[F_w:K_v]\)。
+\end{corollary}
+\begin{proof}
+	限制到 \(F_w\) 后的不变量等于 \([F_w:K_v]t_v(\alpha)\)。非 Archimedes 位置用\cref{n1:thm:local-brauer-res-cor}，实处只有留在实处或扩到复处两种可能，次数分别为一、二，公式仍成立。复处不变量总为零。因此整除条件等价于 \(\alpha_F\) 的所有局部不变量为零。对 \(F\) 应用\cref{n1:thm:global-brauer-exact}的单射性，得到等价结论。
+\end{proof}
+
+\begin{corollary}\label{n1:cor:global-brauer-period-index}
+	在上述记号下，有
+	\[
+		\operatorname{per}(\alpha)=\operatorname{ind}(\alpha)
+		=\operatorname{lcm}_v m_v .
+	\]
+\end{corollary}
+\begin{proof}
+	记这个最小公倍数为 \(m\)。由局部化的单射性，\(b\alpha=0\) 当且仅当每个 \(m_v\) 都整除 \(b\)，故周期等于 \(m\)。又由\cref{n1:cor:brauer-period-index}，\(m\mid\operatorname{ind}(\alpha)\)。若 \(m=1\)，\(\alpha=0\)。以下设 \(m>1\)，构造一个次数恰为 \(m\) 的分裂域。
+
+	将 \(\alpha_v\ne0\) 的非 Archimedes 位置组成集合 \(S\)，并在 \(S\) 为空时添入一个非 Archimedes 位置。在每个 \(v\in S\) 的有限剩余域上取一个首一不可约 \(m\) 次多项式。对每个满足 \(\alpha_v\ne0\) 的实位置，必有 \(2\mid m\)，在该处指定一个没有实根的首一 \(m\) 次实多项式，例如 \((X^2+1)^{m/2}\)。无实根条件在此多项式的系数邻域内成立。在一个固定的大区间上，它的正最小值在小扰动后仍为正，区间外首项则一致支配低次项。数域上对各系数分别使用\cref{n1:thm:weak-approximation}，可取一个首一 \(f\in K[X]\) 满足全部约化条件及实处条件。
+
+	函数域上只须满足有限个剩余类条件。选 \(P\notin S\)，在 \(L(jP)\) 中选各系数。到 \(\prod_{v\in S} k_v\) 的求值映射的核是 \(L(jP-\sum_{v\in S}v)\)。这两空间都在全常数域上取维数。对充分大的 \(j\)，由\cref{n1:thm:function-field-riemann-roch}，两空间的维数差为 \(\sum_{v\in S}\deg v\)，正是目标空间的维数。因此求值映射的像与目标空间维数相同，可以逐个选出 \(f\) 的待定系数，使它们在 \(S\) 的各处取到各自指定的剩余类。
+
+	在 \(S\) 中每处，\(f\) 的不可约可分约化保证它在 \(K_v\) 上不可约且可分。因此 \(f\) 在 \(K\) 上也不可约且可分。令 \(F=K[X]/(f)\)，则 \([F:K]=m\)。每个 \(v\in S\) 只有一个上方位置，局部次数为 \(m\)。在所指定的实位置，\(F\) 的上方位置全为复位置，局部次数为二。其余处 \(m_v=1\)。故\cref{n1:cor:global-brauer-splitting-degrees}表明 \(F\) 分裂 \(\alpha\)。这给出 \(\operatorname{ind}(\alpha)\mid [F:K]=m\)，从而完成证明。
+\end{proof}
+
+特别地，在特征不为二的整体域上，每个非零二阶类都由四元数除代数表示。事实上，其除代数 \(D\) 的次数为二，故有一个可分二次极大子域 \(E\)（\cref{n1:cor:csa-maximal-subfield}）。它分裂 \(D\)，相对类由次数二的循环代数给出；写 \(E=K(\sqrt a)\)，此循环代数就是某个 \((a,b)_K\)。两个次数相同且 Brauer 等价的中心单代数同构，故有限偶数个非复位置的非空集合也恰好指定了一个四元数除代数的同构类。
+
+\begin{example}\label{n1:exm:global-cubic-brauer-two-seven}
+	令 \(E=\mathbb Q(\zeta_7+\zeta_7^{-1})\)，取 \(\sigma\) 为 \(\zeta_7\mapsto\zeta_7^2\) 在 \(E\) 上的限制。群 \((\mathbb Z/7\mathbb Z)^\times/\{1,-1\}\) 是三阶群，\(2\) 的像生成它。考虑循环代数 \(A=(E/\mathbb Q,\sigma,2)\)。在 \(2\) 处扩张无分歧，参数是统一化元，算术 Frobenius 为 \(\sigma\)。取 \(\chi(\sigma)=1/3+\mathbb Z\)，故 \(t_2([A])=1/3+\mathbb Z\)。在 \(p\ne2,7\) 处扩张无分歧，参数为单位，因而局部类为零。扩张全实，故实处的类也为零。由总和公式和\cref{n1:cor:global-brauer-period-index}得
+	\[
+		t_7([A])=-1/3+\mathbb Z,\qquad
+		\operatorname{ind}([A])=3 .
+	\]
+	\(A\) 的次数就是三，故它本身是除代数。实二次域 \(\mathbb Q(\sqrt2)\) 虽在 \(2\) 处有非平凡局部次数，次数二仍不能消去分母三，所以它不能分裂 \(A\)。原来的三次域 \(E\) 在 \(2\) 处惰性、在 \(7\) 处全分歧，两处的局部次数都是三，满足分裂判据。
+\end{example}

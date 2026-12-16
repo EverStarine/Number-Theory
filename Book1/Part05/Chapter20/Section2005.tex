@@ -1,0 +1,114 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 20.5 函数域的显式交换扩张
+% 纲要位置：数论计划纲要.md，第 1044 行。
+
+\section{函数域的显式交换扩张}
+\label{n1:sec:2005}
+
+类域存在定理给出了按导子限制分歧的交换扩张。若还想写出扩张域的方程，可以先从 Artin--Schreier 方程入手。右端若取成 \(T\) 的正整数次幂，就只在无穷位置有极点，便于单独改变该处的分歧。
+
+\ProseParagraphBreak
+
+在特征 \(p\) 的有理函数域 \(\mathbb F_q(T)\) 中，令 \(m\) 为正整数。方程 \(y^p-y=T^m\) 给出的扩张在有限位置都无分歧。若 \(p\nmid m\)，改变 \(m\) 不改变扩张次数和分歧位置，却会改变无穷处的分歧跳跃。用 Witt 向量代替单个 \(y\)，可以把这种加法方程用于更高次数的循环扩张。另一个构造让 \(\mathbb F_q[T]\) 通过加法多项式作用在根上，所得自同构直接对应于模不可约多项式的非零剩余类。
+
+% 纲要位置：数论计划纲要.md，第 1046 行。
+% 纲要条目：Artin–Schreier–Witt 扩张　（说明固定分歧集合下有限性结论的适用范围）
+\subsection{Artin–Schreier–Witt 扩张}
+\label{n1:subsec:2005:01}
+
+设 \(r\ge1\)。在特征 \(p\) 的域 \(K\) 中，\(X^{p^r}-1=(X-1)^{p^r}\)。要描述循环 \(p^r\) 次扩张，可以让加法群提供 \(p^r\) 个不同的平移。若在 \(r\) 个 \(\mathbb F_p\) 坐标上逐项相加，每个平移至多只有 \(p\) 阶。因此当 \(r>1\) 时，要得到一个 \(p^r\) 阶的平移，就得改变加法。下面用 Witt 加法实现这一点。
+
+\ProseParagraphBreak
+
+设 \(B\) 是特征 \(p\) 的交换环，记 \(W_r(B)\) 为 \(B\) 上长度为 \(r\) 的 \(p\)-典型 \term[Wittxiangliang]{Witt 向量}[Witt vector]组成的加法群。\footnote{恩斯特·维特（Ernst Witt，1911--1991）引入了这类向量，研究了正特征域上的循环扩张。}作为集合，\(W_r(B)=B^r\)，其元素写成 \((x_0,\ldots,x_{r-1})\)。加法由整数系数的 Witt 加法多项式给出：先在整数系数上要求
+\[
+	w_j(X+_W Y)=w_j(X)+w_j(Y),\qquad
+	w_j(X)=\sum_{i=0}^j p^i X_i^{p^{j-i}},
+\]
+先从 \(j=0\) 起逐次解出和的各坐标。求第 \(j\) 个坐标时须除以 \(p^j\)，所得多项式仍有整数系数，故可再把系数约化到 \(B\) 中。因而第 \(j\) 个和坐标是 \(X_j+Y_j\) 加上只涉及低位的多项式。以下使用 Witt 向量的两个基本运算恒等式：\(F(x)=(x_0^p,\ldots,x_{r-1}^p)\) 为加法自同态，且 \(px=(0,x_0^p,\ldots,x_{r-2}^p)\)。后式说明，在特征 \(p\) 下，乘 \(p\) 等于先作 \(F\)，再作移位 \(V\)，即补首位零并截去末位。运算多项式的整系数性质及这些恒等式见\cite[第~II~章第~6~节]{Serre-LocalFields}。
+
+\ProseParagraphBreak
+
+特别地，\(W_r(\mathbb F_p)\) 的加法群有 \(p^r\) 个元素，而 \((1,0,\ldots,0)\) 的阶为 \(p^r\)，故这个群可用 \(\mathbb Z/p^r\mathbb Z\) 表示。取 \(p=2,r=2\) 时，先在整数系数上由 \(w_1=X_0^2+2X_1\) 算出和的第二个坐标为 \(X_1+Y_1-X_0Y_0\)。约化到特征 \(2\)，得到
+\[
+	(a,b)+_W(c,d)=(a+c,b+d+ac).
+\]
+于是 \((1,0)+(1,0)=(0,1)\)，可以直接看到四阶平移从何而来。
+
+\begin{theorem}[Artin--Schreier--Witt 特征]\label{n1:thm:function-field-witt-characters}
+	设 \(r\ge1\)，\(K\) 是特征 \(p>0\) 的域，\(G_K=\operatorname{Gal}(K^{\mathrm{sep}}/K)\)，在 \(W_r\) 上按 Witt 加法作差，记 \(\wp=F-1\)。存在自然同构
+	\[
+		W_r(K)/\wp W_r(K)\ \xrightarrow{\ \sim\ }\
+		\operatorname{Hom}_{\mathrm{cont}}(G_K,\mathbb Z/p^r\mathbb Z).
+	\]
+	取 \(\wp y=a\) 时，与 \([a]\) 对应的特征在 \(\sigma\) 处取 \(\sigma y-y\)。向 \(K\) 添入 \(y\) 的所有坐标，就是该特征的核的不动域，其次数为 \([a]\) 在左端商群中的阶。
+\end{theorem}
+\begin{proof}
+	在 \(K^{\mathrm{sep}}\) 上，\(\wp y=a\) 可逐坐标求解。先解 \(y_0^p-y_0=a_0\)，再解 \(y_j^p-y_j=b_j\)，其中 \(b_j\) 由 \(a\) 和已求出的低位确定。每个方程的导数为 \(-1\)，所以有可分根。核由满足 \(Fy=y\) 的向量组成，恰为 \(W_r(\mathbb F_p)\)。由此得到 \(G_K\)-模短正合列
+	\[
+		0\longrightarrow \mathbb Z/p^r\mathbb Z
+		\longrightarrow W_r(K^{\mathrm{sep}})
+		\xrightarrow{\ \wp\ }W_r(K^{\mathrm{sep}})\longrightarrow0 .
+	\]
+	为计算连接同态的余核，用截去末位的映射 \(W_j\to W_{j-1}\)。其核只有最后一位，按通常的加法相加。加法 Hilbert 第 90 定理给出 \(H^1(G_K,(K^{\mathrm{sep}},+))=0\)：对有限 Galois 层的一次余圈 \(c_\sigma\)，取迹为 \(1\) 的元素 \(t\)，则 \(b=-\sum_\sigma c_\sigma\sigma(t)\) 满足 \(c_\tau=\tau b-b\)。连续余圈可在有限层计算。截断的长正合列遂从 \(j=1\) 归纳给出 \(H^1(G_K,W_r(K^{\mathrm{sep}}))=0\)。对前一短正合列取不变元，利用 \(W_r(K^{\mathrm{sep}})^{G_K}=W_r(K)\)，便得所述同构。连接像按定义为 \(\sigma y-y\)，其值在常数核中，所以改变 \(y\) 的选择不影响它。这个差为零恰在 \(\sigma\) 固定每个坐标时成立，最后的次数断言随之得证。
+\end{proof}
+
+\begin{proposition}\label{n1:prop:as-pole-conductor}
+	设 \(K_P\) 是特征 \(p\) 的局部函数域，\(v_P(a)=-m<0\)，\(p\nmid m\)。则 \(y^p-y=a\) 给出全分歧的循环 \(p\) 次扩张，其上下标分歧滤过均只有一个跳跃 \(m\)，导子指数为 \(m+1\)。
+\end{proposition}
+\begin{proof}
+	若 \(b^p-b\) 有极点，其极点阶必被 \(p\) 整除，所以 \(a\notin\wp K_P\)。由\cref{n1:prop:artin-schreier-classes}，扩张的群正是 \(y\mapsto y+c\)（\(c\in\mathbb F_p\)）。把上方赋值 \(w\) 规范为整数值，则 \(w(y)<0\)，且 \(p\,w(y)=-em\)，其中 \(e\) 是分歧指数。于是 \(p\mid e\)，只能有 \(e=p,\ w(y)=-m\)。
+
+	取底域统一化元 \(u\)，因 \(p\nmid m\)，可在 \(1\le b\le p-1\) 中解出 \(bm\equiv-1\pmod p\)，再取 \(s=(1+bm)/p\)。则 \(\pi=u^s y^b\) 是上方统一化元。对 \(c\ne0\)，令 \(\sigma_c(y)=y+c\)，有
+	\[
+		\frac{\sigma_c(\pi)}{\pi}-1=(1+c/y)^b-1 .
+	\]
+	右端首项为 \(bc/y\)，赋值 \(m\)，其余项赋值更高。因此 \(w(\sigma_c(\pi)-\pi)=m+1\)。由\cref{n1:prop:inertia-uniformizer-depth}，所有非平凡元都留在 \(G_m\)，却都不在 \(G_{m+1}\)。Herbrand 函数在 \([0,m]\) 上斜率为 \(1\)，所以最后的上标跳跃也是 \(m\)。局部互反将第 \(j\) 层主单位送到 \(G^j\)，故最先作用平凡的是第 \(m+1\) 层。关于这一局部计算，亦见\cite[命题~2.1]{Thomas-ASW-Ramification}。
+\end{proof}
+
+在\cref{n1:exm:as-character-local-depth}中，导子指数由对数微分的留数读出；上命题还算出了整个分歧滤过。回到 \(k(T)\)，仍设 \(m>0,\ p\nmid m\)，令 \(y^p-y=T^m\)。在有限位置，右端是整元，约化多项式可分；其根在有限剩余域扩张中出现，Hensel 引理将它们提升到无分歧扩张。在 \(T=0\) 处约化为 \(Y^p-Y\)，已有 \(p\) 个不同的根，故这个一次位置完全分裂。特别地，上方有一次位置，全常数域仍为 \(k\)。无穷处的导子指数却是 \(m+1\)。所以即使固定常数域、扩张次数以及唯一的分歧位置，仍有无穷多个不同的循环扩张。
+
+\ProseParagraphBreak
+
+若再固定一个导子上界 \(\mathfrak m\)，情形便不同。令 \(U(\mathfrak m)\) 在模外取局部单位群，在模内取指定的主单位群。记 \(q_K:\mathbb I_K\to C_K\) 为商映射。在 \(R_{\mathfrak m}=C_K/q_K(U(\mathfrak m))\) 上，次数映射的像仍是整个 \(\mathbb Z\)，核 \(B_{\mathfrak m}\) 有限，因为它是紧群 \(C_K^1\) 的离散商。选一个次数一的类，便有 \(R_{\mathfrak m}\simeq B_{\mathfrak m}\oplus\mathbb Z\)。由\secref{n1:sec:2004}的互反律，导子整除 \(\mathfrak m\) 且全常数域为 \(k\) 的有限交换扩张，其 Galois 群由 \(B_{\mathfrak m}\) 满射得到。该群的阶因而整除 \(|B_{\mathfrak m}|\)。这些扩张对应的商全部通过有限群 \(R_{\mathfrak m}/|B_{\mathfrak m}|R_{\mathfrak m}\) 分解，故扩张只有有限多个。若对常数域和扩张次数都不加限制，仅常数扩张就有无穷多个，而且它们处处无分歧。
+
+% 纲要位置：数论计划纲要.md，第 1047 行。
+\subsection{Carlitz 模的扭点扩张}
+\label{n1:subsec:2005:02}
+
+选 \(K=\mathbb F_q(T)\) 的一次无穷位置，令 \(A=\mathbb F_q[T]\) 为该处以外处处正则的函数环。非常数多项式在无穷处的极点阶就是次数，\(A^\times=\mathbb F_q^\times\)。这个环的每个非零理想都有唯一的首一生成元。下面考察由首一不可约多项式 \(P\) 给出的模，目标是把 \((A/P)^\times\) 的作用写在某个方程的根上。
+
+\ProseParagraphBreak
+
+以 \(\tau\) 表示 \(X\mapsto X^q\)，以系数 \(c\in K\) 表示乘法算子 \(X\mapsto cX\)。用复合作为这些加法多项式的乘法，则 \(\tau c=c^q\tau\)。\term[Carlitzmo]{Carlitz 模}[Carlitz module]\footnote{伦纳德·卡利茨（Leonard Carlitz，1907--1999）通过多项式的加法作用构造了函数域中的分圆扩张。}由下面的 \(A\)-作用给出：
+\[
+	C_T(X)=TX+X^q,\qquad C_c(X)=cX\quad(c\in\mathbb F_q),
+	\qquad C_{ab}=C_a\circ C_b,\quad C_{a+b}=C_a+C_b .
+\]
+因为 \(A\) 由 \(T\) 自由生成，且 \(C_T\) 与常数作用交换，这些规则唯一确定每个 \(C_a\)。若 \(a\) 首一、次数为 \(d\)，则 \(C_a\) 首一，普通多项式次数为 \(q^d\)，其一次项为 \(aX\)；这些断言从 \(C_T\) 的迭代按最高项及一次项归纳即得。故当 \(a\ne0\) 时 \(C_a'=a\)，添入 \(C_a\) 的根得到可分扩张。在 \(K\) 的代数闭包中，\(C_a\) 的核就是 \(a\)-扭点群。
+
+\begin{theorem}\label{n1:thm:carlitz-prime-torsion}
+	设 \(P\in A\) 为首一不可约多项式，\(d=\deg P\)，\(\lambda\) 是 \(C_P(X)\) 的一个非零根。对 \(b\in(A/P)^\times\)，用任意多项式代表计算 \(C_b(\lambda)\)。则 \(K(\lambda)\) 是 \(C_P\) 的分裂域，且
+	\[
+		\operatorname{Gal}(K(\lambda)/K)\simeq (A/P)^\times,\qquad
+		\sigma_b(\lambda)=C_b(\lambda).
+	\]
+	对另一个首一不可约多项式 \(Q\)，在 \(Q\) 处无分歧，其算术 Frobenius 对应于 \(Q\bmod P\)。
+\end{theorem}
+\begin{proof}
+	先证明 \(C_P(X)\equiv X^{q^d}\pmod P\)。约化后的导数为零。若存在非零根 \(z\)，\(A\to\overline{A/P}\) 的加法映射 \(a\mapsto C_a(z)\) 的核是一个含 \(P\) 的真理想（\(C_1(z)=z\ne0\)），故核就是 \((P)\)。又 \(C_P(C_a(z))=C_a(C_P(z))=0\)，所以 \(a\) 遍历模 \(P\) 的剩余类时给出 \(q^d\) 个不同的根；但约化多项式有次数 \(q^d\)，导数为零，不可能有这么多不同的根。所以它只有根 \(0\)，由首一性得到同余式。因此 \(C_P(X)/X\) 中除首项外的各项系数均被 \(P\) 整除，其常数项为 \(P\)，这是一个 Eisenstein 多项式。于是 \([K(\lambda):K]=q^d-1\)。
+
+	现在到未约化的扩域 \(K(\lambda)\) 中考察 \(a\mapsto C_a(\lambda)\)。核仍是 \((P)\)，因为它包含 \(P\) 且 \(C_1(\lambda)\ne0\)。所有 \(q^d\) 个根已在 \(K(\lambda)\) 中，它们组成自由秩一的 \(A/P\)-模。Galois 作用与 \(A\) 的作用交换，故给出到 \((A/P)^\times\) 的单射；两者阶相等，因而是同构。
+
+	在 \(Q\ne P\) 处，\(C_P\) 的约化导数为单位，其不同的根在无分歧扩张中由 Hensel 引理提升。上面已经证明的同余式用于 \(Q\) 本身，有 \(C_Q(X)\equiv X^{q^{\deg Q}}\pmod Q\)。故 \(C_Q(\lambda)\) 和算术 Frobenius 所给的根有相同约化。各根的约化互异，这两个根必相等。关于这些多项式及其在一般有限常数域的形式，见\cite[定理~2.11、推论~2.12 及第~32~页]{Conrad-Carlitz}。
+\end{proof}
+
+\begin{example}\label{n1:exm:carlitz-three-linear}
+	取 \(\mathbb F_3[T]\) 和 \(P=T\)。非零 \(T\)-扭点满足 \(\lambda^2=-T\)，两个根为 \(\pm\lambda\)。在 \(Q=T-1\) 处，\(C_Q(\lambda)=C_T(\lambda)-\lambda=-\lambda\)，所以该处惰性；也可从 \(-1\) 在 \(\mathbb F_3\) 中非平方直接读出。在 \(Q=T+1\) 处，\(C_Q(\lambda)=\lambda\)，因而完全分裂。在无穷处，\(v_\infty(-T)=-1\)，这个二次扩张在那里分歧；选无穷位置来定义 \(A\) 并不保证扭点扩张在该处完全分裂。
+\end{example}
+
+一般的 \(\mathbb F_q[T]\) 上的 \term[Drinfeldmo]{Drinfeld 模}[Drinfeld module]\footnote{弗拉基米尔·德林费尔德（\OriginalName{Владимир Гершонович Дринфельд}，Vladimir Drinfeld，1954 年生）将这类模的构造推广到高秩，并用来研究函数域的算术。}从同一复合运算出发。设域 \(B\) 有给定的 \(\mathbb F_q\)-代数结构映射 \(\gamma:A\to B\)。在 \(B\) 上仍以 \(c\) 表示算子 \(X\mapsto cX\)，以 \(\tau\) 表示 \(X\mapsto X^q\)。指定
+\[
+	\phi_T=\gamma(T)+b_1\tau+\cdots+b_s\tau^s,\qquad b_s\ne0,\quad s\ge1 ,
+\]
+并令 \(\phi_c=c\)（\(c\in\mathbb F_q\)），就得到秩为 \(s\) 的 \(A\)-作用。对次数为 \(d\) 的首一多项式 \(a\)，\(\phi_a\) 的 \(\tau\) 次数是 \(sd\)：第 \(d\) 次复合的最高系数是非零系数及其 Frobenius 幂的乘积，低次复合均不能抵消它。若 \(P\) 为首一不可约多项式且 \(\gamma(P)\ne0\)，则 \(\phi_P'=\gamma(P)\)，故 \(\phi_P\) 在 \(B^{\mathrm{sep}}\) 中有 \(q^{s\deg P}\) 个不同的根，其核是 \(A/P\) 上的 \(s\) 维向量空间。于是 \(\operatorname{Gal}(B^{\mathrm{sep}}/B)\) 在这些点上的作用落入 \(\operatorname{GL}_s(A/P)\)。在 Carlitz 模中 \(B=K,\ \gamma(T)=T,\ s=1,\ b_1=1\)，素数扭点的 Galois 作用正是上定理给出的全部标量。这说明改变秩如何把显式互反中的单位群作用推广为矩阵作用。

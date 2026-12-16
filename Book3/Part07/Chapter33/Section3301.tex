@@ -1,0 +1,104 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 33.1 动机的实现
+
+\section{动机的实现}
+\label{n3:sec:3301}
+
+对一条定义在 \(\mathbb Q\) 上的椭圆曲线，沿复点上的闭路积分，可以算出周期；在好素数处数点，可以算出 Frobenius 的迹。周期比较的是复拓扑中的闭路与代数微分，Frobenius 则作用在平展上同调上。我们先写出这三种上同调空间和它们之间的比较，再用同一条曲线核对两种计算。
+
+\subsection{上同调实现}
+\label{n3:subsec:3301:01}
+
+设 \(X/\mathbb Q\) 为光滑射影簇，固定嵌入 \(\overline{\mathbb Q}\hookrightarrow\mathbb C\)。取非负整数 \(j\)。记号 \(h^j(X)\) 指 \(X\) 的第 \(j\) 次上同调所对应的几何对象。在以下计算中，可以取整个第 \(j\) 次上同调，也可以取一个有理代数对应所截出的直和因子。后一种情形要求相应算子 \(e\) 满足 \(e^2=e\)；其像与 \(1-e\) 的像互为补空间。在各种上同调理论中同时取这个像，再允许张量和 Tate 扭曲，就得到本章使用的\term[dongji]{动机}[motive]的几何例子。下文的 \(h^j(X)\) 可直接按各个上同调空间来读；凡要用代数对应截出因子，均须另外给出该对应。\cite[第 0.1--0.3 节]{Deligne1979Valeurs}
+
+\ProseParagraphBreak
+
+先以 \(M=h^j(X)\) 为例。对 \(X(\mathbb C)\) 的复拓扑取奇异上同调，得到\term[Bettishixian]{Betti 实现}[Betti realization]
+\(M_B=H^j(X(\mathbb C),\mathbb Q)\)。\footnote{恩里科·贝蒂（Enrico Betti，1823--1892），意大利数学家，研究了高维空间中的连通性和同调数。}复共轭在复点上作用，拉回给出 \(M_B\) 上的有理线性对合 \(F_\infty\)。在 \(M_B\otimes\mathbb C\) 上，我们把它复线性延拓。另一个运算 \(b\otimes z\mapsto b\otimes\bar z\) 只共轭系数，是反线性的；讨论无穷位置的正负特征空间时，用的是 \(F_\infty\)。
+
+\ProseParagraphBreak
+
+取代数微分形式复形的超上同调，得到\term[deRhamshixian]{de Rham 实现}[de Rham realization]
+\(M_{\rm dR}=\mathbb H^j(X,\Omega^\bullet_{X/\mathbb Q})\)。从次数至少为 \(a\) 的截断复形取像，便有下降的 Hodge 滤过 \(F^a M_{\rm dR}\)。它在有理数域上已经有定义。对任意素数 \(\ell\)，另取\term[pingzhanshixian]{平展实现}[étale realization]
+\(M_\ell=H^j_{\mathrm{\acute et}}(X_{\overline{\mathbb Q}},\mathbb Q_\ell)\)。这个空间记得 \(G_{\mathbb Q}\) 的连续作用。固定上述嵌入后，复数域上的平展比较定理把 \(M_\ell\) 的底层向量空间与 \(M_B\otimes\mathbb Q_\ell\) 识别；这里用到了系数为 \(\mathbb Z/\ell^m\mathbb Z\) 的比较，再对 \(m\) 取逆极限并张量 \(\mathbb Q_\ell\)。在这项识别下，所选嵌入的复共轭作用与 \(F_\infty\) 相符。\cite[第 0.2--0.4 节]{Deligne1979Valeurs}
+
+\subsection{比较同构与周期矩阵}
+\label{n3:subsec:3301:02}
+
+把代数 de Rham 类送到它在各个闭链上的积分，得到复线性同构
+\[
+ \operatorname{per}: M_{\rm dR}\otimes\mathbb C
+       \xrightarrow{\ \sim\ } M_B\otimes\mathbb C .
+\]
+对高次上同调，可先用光滑闭微分形式代表相应的解析 de Rham 类，再在闭链上积分。由 Stokes 公式，改动代表元或在链上加一个边界都不改变配对。这里同构性用的是代数 de Rham 比较定理。本章记反向的同构为 \(I_\infty=\operatorname{per}^{-1}\)；下文构造 Deligne 周期时，正是从 Betti 空间经 \(I_\infty\) 投到 de Rham 商空间。\cite[第~0.4~节、命题~1.4]{Deligne1979Valeurs}
+
+\ProseParagraphBreak
+
+取有理同调基 \(\gamma_1,\ldots,\gamma_d\) 与 de Rham 基 \(\omega_1,\ldots,\omega_d\)。对一个直和因子，在相应对偶空间中选取 \(\gamma_i\)。在 \(\gamma_i\) 的对偶基下，\(\operatorname{per}\) 的矩阵是
+\[
+       P=\left(\int_{\gamma_i}\omega_j\right)_{i,j},
+\]
+称为\term[zhouqijuzhen]{周期矩阵}[period matrix]。相同基下 \(I_\infty\) 的矩阵为 \(P^{-1}\)。若 \(\gamma'_i=\sum_k a_{ki}\gamma_k\)，\(\omega'_j=\sum_l b_{lj}\omega_l\)，积分的双线性表明 \(P'=A^{\mathsf t}PB\)。所以选取不同的有理基，周期矩阵的行列式会乘以 \(\det A\det B\)，这是一个非零有理数。
+
+\begin{example}\label{n3:exm:motivic-loop-period}
+ 取 \(X=\mathbb G_m\)。虽然 \(X\) 不固有，仍可以手算比较同构。对 \(\mathbb Q[t,t^{-1}]\) 求导，每个 \(t^k\,\mathrm dt\) 在 \(k\ne-1\) 时都有 Laurent 多项式原函数，\(t^{-1}\,\mathrm dt\) 则没有。因此 \(H^1_{\rm dR}(X)\) 由 \(\mathrm dt/t\) 生成。复点空间收缩到单位圆；取逆时针回路 \(\gamma(u)=\exp(2\pi i u)\)，积分为 \(2\pi i\)。在这些基下，\(\operatorname{per}\) 的矩阵是 \((2\pi i)\)，而 \(I_\infty\) 的矩阵是 \(((2\pi i)^{-1})\)。共轭把圆周方向反转，所以 \(F_\infty\) 在一次 Betti 上同调上乘以 \(-1\)。
+\end{example}
+
+\subsection{Tate 扭曲与对偶}
+\label{n3:subsec:3301:03}
+
+将射影直线的二次上同调记为 \(\mathbb Q(-1)\)，取其对偶得 \(\mathbb Q(1)\)；这两个秩一对象称为\term[Tatedongji]{Tate 动机}[Tate motives]。按代数 de Rham 类与拓扑类的通常取法，\(\mathbb Q(-1)\) 的积分因子为 \(2\pi i\)。具体地，用两个仿射图覆盖 \(\mathbb P^1\)，交集上的 \(\mathrm dt/t\) 表示二次 de Rham 上同调的生成元。沿两个半球的公共边界积分，就归结为\cref{n3:exm:motivic-loop-period}的圆周积分；改变定向只差一个符号。对偶把生成元的配对取倒数，故 \(\mathbb Q(1)\) 的积分因子为 \((2\pi i)^{-1}\)。平展一侧，\(\mathbb Q_\ell(1)\) 由各层 \(\ell\) 幂单位根构成，在 \(p\ne\ell\) 处算术 Frobenius 按 \(p\) 作用，几何 Frobenius 是它的逆，按 \(p^{-1}\) 作用。
+
+\begin{proposition}\label{n3:prop:motivic-dual-twist}
+ 在对偶基与张量基下，\(M^\vee\) 的积分矩阵为 \(P^{-\mathsf t}\)，而 \(M(n)=M\otimes\mathbb Q(1)^{\otimes n}\) 的积分矩阵为 \((2\pi i)^{-n}P\)，其中负张量幂取对偶。若几何 Frobenius 在 \(M_\ell\) 上的特征值为 \(\alpha_i\)，则在好素数 \(p\ne\ell\) 处，这两个操作分别把特征值换成 \(\alpha_i^{-1}\) 和 \(p^{-n}\alpha_i\)。
+\end{proposition}
+\begin{proof}
+ 设对偶空间的比较矩阵为 \(U\)。求值配对经过比较后仍取原来的值，对任意坐标列向量 \(v,w\) 都有 \((Uv)^{\mathsf t}(Pw)=v^{\mathsf t}w\)，故 \(U^{\mathsf t}P=1\)。张量一个秩一空间，只需将原矩阵各列乘以该空间的比较因子。平展一侧的对偶作用同样是逆矩阵的转置。张量 \(\mathbb Q_\ell(n)\) 则把 Frobenius 矩阵乘以标量 \(p^{-n}\)，于是得到所述特征值。
+\end{proof}
+
+\subsection{Hodge 结构}
+\label{n3:subsec:3301:04}
+
+有理空间 \(V\) 的复化若有分解 \(V_{\mathbb C}=\bigoplus_{a+b=w}V^{a,b}\)，且系数共轭交换 \(V^{a,b}\) 与 \(V^{b,a}\)，就称它带有权 \(w\) 的\term[chunHodgejiegou]{纯 Hodge 结构}[pure Hodge structure]。下降滤过由第一指标决定，\(F^rV_{\mathbb C}=\bigoplus_{a\ge r}V^{a,b}\)。对光滑射影 \(X\)，经典 Hodge 分解给出 \(H^j\) 的权 \(j\) 结构，\(I_\infty\) 将它的滤过识别为代数 de Rham 滤过的复化。几何 Frobenius 在好约化处的特征值也有权 \(j\)（\cref{n3:thm:weil-purity-smooth-projective}）。Tate 对象 \(\mathbb Q(1)\) 的型是 \((-1,-1)\)；在复数一侧扭曲 \(n\) 次把 \((a,b)\) 换成 \((a-n,b-n)\)，在有限素数处把特征值的复绝对值乘以 \(p^{-n}\)。两边的权都因此减少 \(2n\)。
+
+\ProseParagraphBreak
+
+若在有限维有理空间上给定从零增至全空间的有限递增滤过 \(W\)，在其复化上给定从全空间降至零的有限滤过 \(F\)，并且每个商 \(W_j/W_{j-1}\) 取诱导的 Hodge 滤过后都是权 \(j\) 的纯结构，就称 \((V,W,F)\) 为\term[hunheHodgejiegou]{混合 Hodge 结构}[mixed Hodge structure]。下面的例子中，直接积分就能读出两个纯商之间的扩张。
+
+\begin{example}\label{n3:exm:motivic-kummer-log-two}
+ 取 \(U=\mathbb G_m,\ S=\{1,2\}\)，考察相对上同调 \(V=H^1(U,S)\)。由长正合列，\(H^0(U)\to H^0(S)\) 是常数的对角嵌入，\(H^1(S)=0\)。因而有正合列
+ \[
+             0\longrightarrow\mathbb Q(0)\longrightarrow V
+                  \longrightarrow\mathbb Q(-1)\longrightarrow0 .
+ \]
+ 在混合 Hodge 结构中也有这条正合列，它给出 \(W_{-1}=0,\ W_0=W_1=\mathbb Q(0),\ W_2=V\)。此处采用代数簇对的混合 Hodge 结构定理。\cite[例~8.3.8、命题~8.3.9]{Deligne1974HodgeIII}
+
+ 取从 \(1\) 到 \(2\) 的正实线段 \(\delta\) 与绕原点一周的正向回路 \(\gamma\) 为相对同调基。微分 \(\mathrm dt\) 的原函数在两个端点取值不同，所以它虽在绝对上同调中为零，在相对上同调中却有非零的周期。依次对 \(\mathrm dt,\mathrm dt/t\) 积分得到
+ \[
+      \begin{pmatrix}1&\log 2\\0&2\pi i\end{pmatrix}.
+ \]
+ 两列独立，故这两个相对类是一组基。在紧化 \(\mathbb P^1\) 上，容许沿 \(0,\infty\) 有对数极点的一次微分由 \(\mathrm dt/t\) 生成；端点只有零次形式。因此对数 de Rham 滤过的 \(F^1\) 正是第二列张成的复直线。若上述扩张在有理混合 Hodge 结构中分裂，权二的一维补空间必为有理直线，其复化必等于 \(F^1\)。然而第二列两个坐标之比 \(\log 2/(2\pi i)\) 是非零纯虚数，而有理直线的这个比值必须是有理数。这就证明该扩张不分裂。只写下两个纯商时，矩阵中的 \(\log 2\) 便无从读出。
+\end{example}
+
+\subsection{椭圆曲线的一次上同调}
+\label{n3:subsec:3301:05}
+
+在椭圆曲线上，一次上同调有两个 Hodge 型 \((1,0),(0,1)\)。来看 \(E:y^2=x^3-x\)。置 \(\omega=\mathrm dx/(2y),\ \eta=x\omega\)。前者是处处正则的微分，后者只在无穷远点 \(O\) 有二阶极点，且留数为零。事实上，取参数 \(t=-x/y\)，则 \(x\) 的首项为 \(t^{-2}\)，\(\omega\) 的首项为 \(\mathrm dt\)；又因取负点对应 \(t\mapsto-t\)，\(\eta\) 的系数只含 \(t\) 的偶次幂。在 \(O\) 附近用 \(\eta+\mathrm d(t^{-1})\) 消掉二阶极点；它与 \(E\setminus\{O\}\) 上的 \(\eta\) 在交集上相差恰当微分，连同交集上的函数 \(t^{-1}\)，这两份局部形式给出一个 de Rham 类。若 \(a\omega+b\eta\) 的 de Rham 类为零，将它限制到仿射曲线 \(E\setminus\{O\}\)，便是一个正则函数的微分。这个函数可看作 \(E\) 上只容许在 \(O\) 有极点的有理函数。当 \(b\ne0\) 时，原函数在 \(O\) 恰有一阶极点。但由亏格一的 Riemann--Roch 定理，\(\dim H^0(E,\mathcal O_E(O))=1\)，这样的函数只能是常数。若 \(b=0\)，原函数没有极点，只能是常数，因此 \(a\omega=0\) 且 \(a=0\)。故 \(\omega,\eta\) 的类线性无关，构成二维 de Rham 空间的一组基，其中 \(F^1=\mathbb Q\omega\)。
+
+\ProseParagraphBreak
+
+在 \(E(\mathbb R)\) 的恒等分支上取周圈 \(\gamma_+\)，选取定向使 \(a=\int_{\gamma_+}\omega>0\)。令 \(\iota(x,y)=(-x,iy)\)，\(\gamma_-=\iota_*\gamma_+\)。这个复乘自同构满足 \(\iota^*\omega=i\omega,\ \iota^*\eta=-i\eta\)。因为 \(\bar\iota=[-1]\circ\iota\)，且 \([-1]\) 在同调上乘以 \(-1\)，复共轭固定 \(\gamma_+\)，把 \(\gamma_-\) 变为 \(-\gamma_-\)。两者均非零，故构成有理同调基。写 \(b=\int_{\gamma_+}\eta\)，在积分含有 \(\eta\) 时，选避开 \(O\) 的同调代表；围绕 \(O\) 的小圈积分因留数为零而消失。积分矩阵由此成为
+\begin{equation}\label{n3:eq:motivic-elliptic-period-matrix}
+                   P=\begin{pmatrix}a&b\\ ia&-ib\end{pmatrix}.
+\end{equation}
+杯积给出 \(\bigwedge^2 H^1(E)\simeq H^2(E)=\mathbb Q(-1)\)。在上述两侧的有理基取外积，左边的积分因子是 \(\det P\)，右边的积分因子是 \(2\pi i\)。因此 \(\det P\) 与 \(2\pi i\) 相差一个非零有理因子。实三次多项式 \(x^3-x\) 有三个实根，故实点群有两个分支；按\secref{n3:sec:3201}对全体实点积分的约定，此曲线的实周期为 \(2a\)。
+
+\ProseParagraphBreak
+
+平展实现还可以在素数处直接检验。模五令 \(x=0,1,2,3,4\)，方程右边依次为 \(0,0,1,4,0\)，所得 \(y\) 的数目之和为七；加上无穷远点共有八个点。由好约化时的迹公式，几何 Frobenius 在 \(H^1\) 上的迹为 \(1+5-8=-2\)。在外积上它按 \(5\) 作用，于是对 \(\ell\ne5\) 得
+\[
+       \det(1-T\,\mathrm{Frob}_5\mid H^1_{\mathrm{\acute et}}
+                       (E_{\overline{\mathbb Q}},\mathbb Q_\ell))
+                        =1+2T+5T^2 .
+\]
+在五处，行列式中的最高次系数是 \(5\)；在复数域上，式~\eqref{n3:eq:motivic-elliptic-period-matrix}的行列式是 \(2\pi i\) 的有理倍数。两次计算识别出的都是同一条 Tate 直线。

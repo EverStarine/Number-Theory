@@ -1,0 +1,124 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第35章*　完美胚与倾斜
+
+\OptionalChapter{完美胚与倾斜}{n3:ch:35}
+\BookChapterNumber{n3:ch:35}
+
+\begin{chapterabstract}
+在一层层添入单位根的分圆塔中，单位根与一的差可有任意小的正赋值。把整数环模 \(p\) 后，还可以到更高一层开 \(p\) 次根。将相容的剩余类排成一列，就能从混合特征的完备域构造出一个特征 \(p\) 的完备域。两边的加法不同，值群与剩余域却一致，有限扩张也相互对应。本章先在分圆塔上计算这种倾斜，再考察添入各层坐标根的解析圆盘，说明有理开集和有限平展覆盖如何随倾斜变化。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从分圆多项式计算单位根之差的赋值，验证无穷塔的完备化满足完美胚条件。
+ \item 在相容根列上计算倾斜域的运算，确定分圆塔的正特征模型，并辨认非倾斜化所需的选择。
+ \item 在完美胚圆盘上写出有理子域与交集，跟踪倾斜如何作用在赋值点及其邻域上。
+ \item 用有限平展代数计算覆盖的次数，并在赋值环上检验几乎有限生成与有限生成的差别。
+\end{itemize}
+\end{learninggoals}
+
+对每个 \(n\ge1\)，取一个本原 \(p^n\) 次单位根 \(\zeta_{p^n}\)，要求 \(\zeta_{p^{n+1}}^p=\zeta_{p^n}\)，再把这些根都添入 \(\mathbb Q_p\)。每个根在剩余域中都等于一。但在 \(n\) 足够大时，\(\zeta_{p^n}-1\) 的赋值大于零而小于 \(v(p)=1\)。因此在整数环模 \(p\) 的商里，仍能区分 \(\zeta_{p^n}\) 和一。
+
+\ProseParagraphBreak
+
+这些模 \(p\) 的差还能逐层开根。由于 \(\zeta_{p^{n+1}}^p=\zeta_{p^n}\)，\(\zeta_{p^{n+1}}-1\) 的 \(p\) 次幂模 \(p\) 等于 \(\zeta_{p^n}-1\)。我们将用这样一列相容的剩余类构造一个特征 \(p\) 的域，再检验它是否保留原域的值群、剩余域和有限扩张。
+
+\ProseParagraphBreak
+
+先在\secref{n3:sec:3501}用第一卷定理~11.2.4 找出分圆塔各层的统一化元，再按第一卷命题~11.2.5 写出整数环的基。\secref{n3:sec:2501}曾在 \(\mathbb C_p\) 中用相容根列构造 Fontaine 同态，这里也用同样的极限办法。\secref{n3:sec:3502}将这项构造用于\secref{n3:sec:2402}的 Tate 代数和\secref{n3:sec:2403}的赋值谱，考察圆盘的有理开集及有限平展覆盖。
+
+\input{Part08/Chapter35/Section3501}
+\input{Part08/Chapter35/Section3502}
+
+\begin{chaptersummary}
+逐项相乘会保持精确根列的相容性，因此倾斜的乘法可直接在这些根列上计算。求和时，可先对模 \(p\) 的各分量逐项相加，再取极限恢复精确根列。这样得到的特征 \(p\) 域保留了原域的值群和剩余域。固定原域与倾斜的对应后，有限扩张相互对应；在解析空间上，倾斜还对应有理开集及其有限平展覆盖。若要比较覆盖的整模型，就要用几乎纯性定理控制幂有界元素。\hyperref[n3:ch:36]{下一章}将从倾斜赋值环的 Witt 向量出发，使用 Fontaine 同态的核研究整系数比较。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:perfectoid-residue-obstruction}
+ 令 \(k=\mathbb F_p(u)\)，选定 \(t\) 的相容 \(p\) 次幂根，取 \(F\) 为 \(\bigcup_{n\ge0}k((t^{1/p^n}))\) 关于 \(v(t)=1\) 的完备化。求 \(F\) 的值群和剩余域，判断它是否为完美胚域。另一方面，\(\mathbb Q_p\) 的整数环模 \(p\) 后 Frobenius 是满射，能否从这一点判定 \(\mathbb Q_p\) 为完美胚域？
+\end{exercise}
+\begin{solution}
+ 第 \(n\) 层的值群为 \(p^{-n}\mathbb Z\)，每层的剩余域都是 \(k\)。若 \(x\ne0\) 是完备化中的元素，可取有限层中的 \(a\) 满足 \(v(x-a)>v(x)\)，于是 \(v(a)=v(x)\)。对整元素另取误差赋值大于零的近似即可得到相同的剩余类。因此 \(F\) 的值群为 \(\mathbb Z[1/p]\)，剩余域为 \(k\)。若 \(u\) 是 \(F\) 中某个元素的 \(p\) 次幂，这个元素必为单位，取剩余类便得 \(u\in k^p\)。但在 \(k=\mathbb F_p(u)\) 的素处 \(u\) 取赋值，\(u\) 的赋值为一，任何 \(p\) 次幂的赋值都是 \(p\) 的倍数。所以 \(F\) 的 Frobenius 不满。由于 \(F\) 为特征 \(p\)，这直接违反完美胚条件。对 \(\mathbb Q_p\)，模 \(p\) 的 Frobenius 的确是满射，但值群是离散的 \(\mathbb Z\)，同样不满足完美胚域的定义。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:perfectoid-cyclotomic-action}
+ 在完备分圆塔 \(K=\widehat{\mathbb Q_p(\mu_{p^\infty})}\) 中选相容本原单位根，记 \(\varepsilon=(1,\zeta_p,\zeta_{p^2},\ldots)\in K^\flat\)，并取 \(t=\varepsilon-1\)。设正整数 \(a=1+p^s b\)，其中 \(s\ge1,\ p\nmid b\)，且 \(b>0\)。以 \(\sigma_a\) 表示把每个单位根升到 \(a\) 次幂的自同构。在规范 \(v(p)=1\) 下求 \(v^\flat(\sigma_a(t)-t)\)。
+\end{exercise}
+\begin{solution}
+ 当 \(n\ge2\) 时，由\secref{n3:sec:3501}的分圆层计算，\(v(\zeta_{p^n}-1)=1/(p^{n-1}(p-1))\)。用这些差作 \(t\) 的剩余分量的提升，取 \(p^n\) 次幂后赋值恒为 \(p/(p-1)\)。它们收敛到 \(t^\sharp\)，其绝对值也收敛，故 \(v^\flat(t)=p/(p-1)\)。倾斜域中特征为 \(p\)，所以
+ \[
+   \sigma_a(t)-t=(1+t)\bigl((1+t^{p^s})^b-1\bigr).
+ \]
+ 第一因子是单位。第二因子的一次项为 \(b\,t^{p^s}\)，其系数在 \(\mathbb F_p\) 中非零；其余各项都有更大的赋值。因此答案为 \(p^s v^\flat(t)=p^{s+1}/(p-1)\)。这也从倾斜侧算出了深层分圆自同构对参数的首个非零改变量。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:perfectoid-cyclotomic-fontaine}
+ 沿用\cref{n3:exm:perfectoid-cyclotomic-kernel}的 \(K,S,\theta,\xi\)。记 \(\varphi\) 为 \(W(S)\) 的 Witt Frobenius；因 \(S\) 完美，\(\varphi\) 是自同构。给定 \(r\ge1\)，求所有满足
+ \(\theta(\varphi^{-j}(w))=0\ (0\le j\le r)\) 的 \(w\in W(S)\) 所成的理想。
+\end{exercise}
+\begin{solution}
+ 记 \(I_j=\ker(\theta\circ\varphi^{-j})\)。对 \(\ker\theta=(\xi)\) 施 \(\varphi^j\)，得到 \(I_j=(\varphi^j(\xi))\)。由于 \(W(S)/I_j\simeq\mathcal O_K\) 是整环，\(I_j\) 是素理想。若 \(j>i\)，由 \(\varphi([x])=[x^p]\) 得
+ \[
+   (\theta\circ\varphi^{-i})(\varphi^j(\xi))
+    =\sum_{h=0}^{p-1}\bigl((\varepsilon^{p^{j-i-1}})^\sharp\bigr)^h=p .
+ \]
+ 最后一步用到了 \(\varepsilon^\sharp=1\)。因 \(K\) 为特征零，\(\varphi^j(\xi)\notin I_i\)。
+
+ 现从 \(I_r\) 开始。任取交集中的 \(w\)，先写成 \(w=\varphi^r(\xi)w_{r-1}\)。因 \(w\in I_{r-1}\) 而第一因子不在 \(I_{r-1}\) 中，素性说明 \(w_{r-1}\in I_{r-1}\)，故还能提出因子 \(\varphi^{r-1}(\xi)\)。按下标递减重复此步，每次已经提出的因子都不在当前素理想中。因此 \(w\) 是 \(\prod_{j=0}^r\varphi^j(\xi)\) 的倍数。反过来，这个乘积属于每个 \(I_j\)，所以它生成所求交理想。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:perfectoid-two-points}
+ 仍在分圆塔 \(K\) 中取 \(t=\varepsilon-1\)，令 \(R=K\langle T^{1/p^\infty}\rangle\)。在完美胚闭圆盘上，分别令 \(T^{1/p^n}\) 取值 \(1\) 和 \(\zeta_{p^n}\) 得到两点，约定 \(\zeta_1=1\)。在倾斜圆盘上写 \(U=(T,T^{1/p},T^{1/p^2},\ldots)\)。有理开集 \(\{|U-1|\le |t|^2\}\) 包含哪一点的倾斜？在原圆盘上写出对应的有理开集。
+\end{exercise}
+\begin{solution}
+ 两组取值均与取 \(p\) 次幂相容且绝对值为一，故有限层上的求值同态有界，延拓到 \(R\) 的完备化。逐层对求值同态作倾斜，\(U\) 在第一点的值为 \(1\)，在第二点的值为 \(\varepsilon\)。因此 \(|U-1|\) 分别为零和 \(|t|\)。因 \(0<|t|<1\)，只有第一点满足不等式。
+
+ 倾斜的点对应满足 \(|f(x^\flat)|=|f^\sharp(x)|\)。故原圆盘上的有理开集是
+ \[
+        \bigl\{\,x: |(U-1)^\sharp(x)|\le |t^\sharp|^2\,\bigr\}.
+ \]
+ 分母是可逆常数，所以这是有理开集。若把左边换成 \(|T(x)-1|\)，两点处都等于零，便无法区分它们。这个计算直接用到对整个差取 \(\sharp\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:perfectoid-circle-gluing}
+ 令 \(F\) 为特征 \(p\) 的完美胚域，\(0<|a|<1\)。在 \(F\langle T^{1/p^\infty}\rangle\) 的闭圆盘上，用 \(|T|\le |a|\) 的内盘和 \(|a|\le|T|\le1\) 的外环作覆盖。证明交集上的每个幂有界函数都是这两个开集上幂有界函数之差，并证明两个开集上取值相合的幂有界函数能唯一黏成原圆盘上的幂有界函数。
+\end{exercise}
+\begin{solution}
+ 置 \(Z=T/a\)，令 \(\Gamma=\mathbb Z[1/p]\)；常数 \(a\) 的各层 \(p\) 次根在 \(F\) 中唯一。交集为 \(|Z|=1\)，其函数是 Laurent 多项式在 Gauss 范数下的完备化。因而每个函数唯一写成 \(\sum_{\nu\in\Gamma}c_\nu Z^\nu\)，其中对任意 \(\delta>0\)，只有有限多个 \(|c_\nu|\ge\delta\)。幂有界等价于 \(\sup_\nu |c_\nu|\le1\)。将 \(\nu\ge0\) 的项保留在内盘，将 \(\nu<0\) 的项取相反数后延拓到外环：在外环 \(|Z^{-1}|\le1\)，故后一个级数也一致收敛且幂有界。两者限制之差就是原函数。
+
+ 再设两个幂有界函数在交集上一致。在内盘只有非负指数；由 Laurent 展开的唯一性，外环的所有负指数系数都为零，非负指数系数则同为 \(c_\nu\)。在外环的另一端 \(|T|=1\)，用 \(T\) 展开所得系数为 \(c_\nu a^{-\nu}\)。由该端的 Gauss 范数公式，各系数的绝对值均不超过一。外环上的 Laurent 多项式近似在这一端也一致收敛，故相应的系数族在上确界范数下收敛。有限支系数族的这种极限，在每个正阈值以上只有有限项。因此 \(\sum_{\nu\ge0}c_\nu a^{-\nu}T^\nu\) 是原圆盘上的幂有界函数，并且限制到两个开集就是所给的函数。它的唯一性由交集上的系数唯一性得出。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:perfectoid-disc-branch}
+ 取特征 \(p\) 的完美胚域 \(F\)，置 \(R=F\langle T^{1/p^\infty}\rangle\)，令 \(m>1\) 且 \(p\nmid m\)。证明 \(B=R[Y]/(Y^m-T)\) 在 \(|T|=1\) 的有理子域上是有限平展代数，但在整个圆盘上不平展，且 \(B\) 的 Frobenius 不满。
+\end{exercise}
+\begin{solution}
+ 关系式首一，故 \(1,Y,\ldots,Y^{m-1}\) 是 \(B\) 的一组 \(R\) 基。在 \(|T|=1\) 的有理子域上，\(T\) 在局部化后的函数环中可逆，\(Y^m=T\) 说明 \(Y\) 也可逆。导数 \(mY^{m-1}\) 因而是单位，由单生成平展代数的导数判据，此处的代数有限平展。在原点令所有 \(T^{1/p^n}\) 取零，纤维是 \(F[Y]/(Y^m)\)，其中 \(\bar Y\ne0\) 为幂零元，所以它不是域 \(F\) 上的平展代数。平展性在换底下保持，故整个 \(B/R\) 不平展。
+
+ 在这一纤维中，任一多项式的 \(p\) 次幂只含指数为 \(p\) 的倍数的项，模 \(Y^m\) 后一次项总为零。因此 \(\bar Y\) 没有 \(p\) 次根。若 \(Y\) 在 \(B\) 中有 \(p\) 次根，其像也会给出纤维中的根，矛盾。在特征 \(p\) 的完美胚代数中 Frobenius 是同构，可见把圆盘上的有限平展假设放宽为有限自由，会改变结论。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:perfectoid-immediate-as}
+ 令 \(k=\overline{\mathbb F}_p\)，\(F\) 为 \(\bigcup_{n\ge0}k((t^{1/p^n}))\) 关于 \(v(t)=1\) 的完备化。设 \(y^p-y=t^{-1}\)，证明 \(L=F(y)\) 是 \(p\) 次 Galois 扩张，并且 \(F,L\) 有相同的值群和剩余域。
+\end{exercise}
+\begin{solution}
+ 设 \(b_n=\sum_{j=1}^nt^{-1/p^j}\)，其中 \(b_0=0\)，则 \(b_n^p-b_n=t^{-1}-t^{-1/p^n}\)。若 \(y\in F\)，可取某层中的 \(z\in k((t^{1/p^n}))\) 使 \(v(y-z)>0\)。于是 \(z^p-z-t^{-1}\) 有正赋值，因而 \((z-b_n)^p-(z-b_n)\) 的赋值为 \(-1/p^n\)。但在这一层，若元素 \(w\) 有负赋值，\(v(w^p-w)=pv(w)\in p^{1-n}\mathbb Z\)；若 \(w\) 整，则 \(w^p-w\) 也整。两种情形都排除 \(-1/p^n\)。故该方程在 \(F\) 中无根。它可分且所有根都是 \(y+j,\ j\in\mathbb F_p\)。分裂域的 Galois 群通过平移嵌入阶为素数的加法群，且扩张非平凡，所以群阶为 \(p\)。
+
+ 各层之间允许继续开 \(p\) 次根，且 \(k\) 完美，故该并域完美；Cauchy 列的根仍是 Cauchy 列，其完备化 \(F\) 也完美。与本章第一题一样，\(F\) 的值群为 \(\Gamma=\mathbb Z[1/p]\)，剩余域为 \(k\)。\(F\) 完备，因而赋值唯一延拓到 \(L\)，且 Galois 共轭保赋值。对 \(x\in L^\times\)，有 \(p\,v(x)=v(N_{L/F}x)\in\Gamma\)；由于 \(\Gamma\) 可被 \(p\) 整除，\(v(x)\in\Gamma\)。有限扩张的剩余域扩张是代数扩张，而 \(k\) 已代数闭，所以剩余域也没有增大。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:perfectoid-trace-ideal}
+ 在\cref{n3:ex:perfectoid-immediate-as}的扩张中，计算 \(\operatorname{Tr}_{L/F}(\mathcal O_L)\)，并判断迹映射的余核是否几乎为零。这里的几乎结构取自 \(\mathcal O_F\) 的极大理想 \(\mathfrak m_F\)。
+\end{exercise}
+\begin{solution}
+ 两个剩余域相同，所以 Galois 群在剩余域上作用平凡。对 \(x\in\mathcal O_L\)，其 \(p\) 个共轭元有同一个剩余类，相加的剩余类是零。因此迹落在 \(\mathfrak m_F\) 中。
+
+ 反过来，给定 \(0\ne c\in\mathfrak m_F\)，写 \(y_n=y-b_n\)，其中 \(b_n\) 如上题。因 \(y_n^p-y_n=t^{-1/p^n}\)，有 \(v(y_n)=-1/p^{n+1}\)。取 \(n\) 足够大使 \(v(c)\ge(p-1)/p^{n+1}\)，则 \(-c\,y_n^{p-1}\) 是整元素。其迹可以逐个平移计算：
+ \[
+       \operatorname{Tr}_{L/F}(y_n^{p-1})
+            =\sum_{j\in\mathbb F_p}(y_n+j)^{p-1}=-1 .
+ \]
+ 事实上，展开后常数幂的和 \(\sum_j1=p=0\)，对 \(1\le h<p-1\) 有 \(\sum_j j^h=0\)，因为 \(\mathbb F_p^\times\) 是循环群；最后 \(\sum_j j^{p-1}=p-1=-1\)。故 \(\operatorname{Tr}_{L/F}(-c\,y_n^{p-1})=c\)。于是迹像恰为 \(\mathfrak m_F\)，余核 \(\mathcal O_F/\mathfrak m_F\) 非零，却被 \(\mathfrak m_F\) 全部消去。
+\end{solution}

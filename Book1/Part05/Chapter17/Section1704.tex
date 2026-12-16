@@ -1,0 +1,132 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 17.4 Artin 符号
+% 纲要位置：数论计划纲要.md，第 877 行。
+
+\section{Artin 符号}
+\label{n1:sec:1704}
+
+\hyperref[n1:sec:1703]{上一节}只用底域的理想、同余和实符号构造了射线类群。给定数域的有限交换扩张，现在把底域的素理想送到扩张的 Galois 群中，再问所得自同构何时只依赖于理想的射线类。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q(i)\) 中，奇素数 \(p\) 处的算术 Frobenius 把 \(i\) 送到 \(i^p\)。例如 \(3\) 和 \(7\) 处都是复共轭，两者相乘便得到恒等自同构。由此，分式理想 \((3)(7)\) 对应于恒等自同构。一般地，只要理想的素因子均无分歧，就可按理想分解把各处的 Frobenius 幂相乘。若在分歧位置也想计算局部互反像，只记赋值就不够。例如在 \(\mathbb Q_2(i)/\mathbb Q_2\) 中，\(1\) 和 \(3\) 的赋值都是零。\(1\) 的互反像是恒等元，而 \(3\) 不是范数（\cref{n1:exm:dyadic-sum-two-squares}），其互反像将 \(i\) 送到 \(-i\)。用 idèle 记录局部分量，就能分辨这两个单位。
+
+% 纲要位置：数论计划纲要.md，第 879 行。
+\subsection{无分歧素理想的 Frobenius}
+\label{n1:subsec:1704:01}
+
+设 \(L/K\) 是数域的有限 Galois 扩张，\(\mathfrak p\) 是 \(K\) 中在 \(L\) 无分歧的有限素理想，选 \(\mathfrak P\mid\mathfrak p\)。记 \(q=\mathrm N\mathfrak p\)。由\cref{n1:thm:decomposition-inertia}，分解群 \(D_{\mathfrak P}\) 同构于剩余域扩张的 Galois 群。其中唯一满足
+\[
+	\operatorname{Frob}_{\mathfrak P}(z)\equiv z^q\pmod{\mathfrak P}
+	\qquad(z\in\mathcal O_L)
+\]
+的元素是算术 Frobenius。它的阶是剩余次数 \(f(\mathfrak P/\mathfrak p)\)。对 \(\sigma\in\operatorname{Gal}(L/K)\)，在同余式两边施以 \(\sigma\)，可知 \(\sigma\operatorname{Frob}_{\mathfrak P}\sigma^{-1}=\operatorname{Frob}_{\sigma\mathfrak P}\)。因此底域的素理想确定一个共轭类。当扩张交换时，它确定单个元素，记为 \(\operatorname{Frob}_{\mathfrak p}(L/K)\)。它等于 \(1\) 当且仅当 \(\mathfrak p\) 完全分裂，因为此时各处分歧指数已经是 \(1\)，只须再有 \(f=1\)。
+
+\begin{definition}\label{n1:def:ideal-artin-symbol}
+	设 \(L/K\) 是数域的有限交换扩张，非零分式理想 \(\mathfrak a\) 在所有分歧有限素理想处的指数均为零。称
+	\[
+		(L/K,\mathfrak a)=\prod_{\mathfrak p\ \text{无分歧}}
+		    \operatorname{Frob}_{\mathfrak p}(L/K)^{v_{\mathfrak p}(\mathfrak a)}
+	\]
+	为 \(\mathfrak a\) 的\term[artinfuhao]{Artin 符号}[Artin symbol]。
+\end{definition}
+理想唯一分解保证只有有限多个指数非零。目标群交换，故上述乘积与排列次序无关，且把分式理想的乘法变为自同构的复合。
+
+\begin{proposition}\label{n1:prop:ideal-artin-tower}
+	设 \(L/K\) 是有限交换扩张，\(E\) 是中间域，\(\mathfrak p\) 在 \(L\) 中无分歧。取 \(E\) 的素理想 \(\mathfrak q\mid\mathfrak p\)，记 \(f=f(\mathfrak q/\mathfrak p)\)。则
+	\[
+		(L/K,\mathfrak p)|_E=(E/K,\mathfrak p),\qquad
+		(L/E,\mathfrak q)=(L/K,\mathfrak p)^f=(L/K,\mathrm N_{E/K}\mathfrak q),
+	\]
+	其中第二式把 \(\operatorname{Gal}(L/E)\) 看作 \(\operatorname{Gal}(L/K)\) 的子群。
+\end{proposition}
+\begin{proof}
+	在 \(L\) 中取 \(\mathfrak P\mid\mathfrak q\)。在 \(\mathcal O_E\) 上限制模 \(\mathfrak P\) 的同余式，便得到模 \(\mathfrak q\) 的 \(\mathrm N\mathfrak p\) 次幂作用，由唯一性得第一式。由于 \(\mathfrak q/\mathfrak p\) 无分歧，相应分解群同构于剩余域的 Galois 群。因此 \((E/K,\mathfrak p)\) 的阶为 \(f\)，由第一式可知 \((L/K,\mathfrak p)^f\) 固定 \(E\)。它在 \(\mathfrak P\) 的剩余域上取 \((\mathrm N\mathfrak p)^f=\mathrm N\mathfrak q\) 次幂，因而是相对于 \(E\) 的 Frobenius。最后用 \(\mathrm N_{E/K}\mathfrak q=\mathfrak p^f\) 即可。由乘法性，两式分别推广到避开 \(L/K\) 分歧素理想的分式理想及其上方的分式理想。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 880 行。
+\subsection{理想式和 idèle 式的比较}
+\label{n1:subsec:1704:02}
+
+固定有限交换扩张 \(L/K\)，记 \(G=\operatorname{Gal}(L/K)\)。对每个有限位置 \(v\)，选 \(w\mid v\)。经由 \(\operatorname{Gal}(L_w/K_v)\simeq D_w\subseteq G\)，把\cref{n1:thm:local-artin-finite}的局部互反映射记为 \(r_v:K_v^\times\to G\)。更换 \(w\) 时，完备化及其互反映射由共轭对应，而共轭在 \(G\) 上的作用平凡。因此 \(r_v\) 与此选择无关。在实位置，若 \(L_w=\mathbb C\)，则正数映为 \(1\)，负数映为复共轭，此时范数群为 \(\mathbb R_{>0}\)；若 \(L_w=\mathbb R\)，则映射平凡。复位置的映射也平凡。
+
+\begin{proposition}\label{n1:prop:idelic-artin-product}
+	对 \(x=(x_v)\in\mathbb I_K\)，局部互反像的乘积
+	\begin{equation}\label{n1:eq:idelic-artin-product}
+		\Theta_{L/K}(x)=\prod_v r_v(x_v)
+	\end{equation}
+	给出连续同态 \(\mathbb I_K\to G\)，其核包含 \(\mathrm N_{L/K}\mathbb I_L\)。若 \(\mathfrak a\) 与所有有限分歧素理想互素，在每个出现于 \(\mathfrak a\) 的位置取统一化元 \(\pi_v\)，并令 \(x_v=\pi_v^{v(\mathfrak a)}\)，其余分量取 \(1\)，则 \(\Theta_{L/K}(x)=(L/K,\mathfrak a)\)。
+\end{proposition}
+\begin{proof}
+	在每个无分歧的有限位置 \(v\)，由式~\eqref{n1:eq:local-artin-unramified-frobenius}有
+	\[
+		r_v(x_v)=\operatorname{Frob}_v(L/K)^{v(x_v)}.
+	\]
+	故局部单位在这里的像为 \(1\)。只有有限多个位置分歧，而 idèle 在几乎所有位置都是单位，所以乘积有意义。取所有无限位置和分歧位置组成的有限集，在其中各处取 \(r_v\) 的开核，其外取各局部单位群，便得到 \(\Theta_{L/K}\) 核内的开邻域。因 \(G\) 交换，逐处相乘给出同态。这个同态的核包含单位元的开邻域，故核是开子群，映入离散群 \(G\) 时便连续。
+
+	对 \(y\in\mathbb I_L\)，范数在 \(v\) 处的分量是所有 \(w\mid v\) 的局部范数之积。每个局部范数都被 \(r_v\) 消去，这在有限处由局部互反定理得到，在无限处由上述符号规则得到。最后，对代表 \(\mathfrak a\) 的 idèle，逐处代入无分歧公式就得到理想的 Artin 符号。换统一化元只相差一个局部单位，所得值相同。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 881 行。
+% 纲要条目：射线主理想的 Artin 符号
+\subsection{射线主理想的 Artin 符号}
+\label{n1:subsec:1704:03}
+
+怎样判别理想的 Artin 符号是否只依赖于射线类？先将全部有限分歧位置放入 \(\mathfrak m_0\)，并在每个这样的 \(\mathfrak p\) 处取充分大的指数 \(n_{\mathfrak p}\)，使 \(1+\mathfrak p^{n_{\mathfrak p}}\mathcal O_{\mathfrak p}\subseteq\ker r_{\mathfrak p}\)。这些子群构成局部单位元的邻域基，因而这样的指数存在。再将所有延拓为复位置的实位置列入 \(\mathfrak m_\infty\)。由式~\eqref{n1:eq:ray-local-subgroups}的各项可见，\(U(\mathfrak m)\subseteq\ker\Theta_{L/K}\)。
+
+\begin{lemma}\label{n1:lem:artin-ray-comparison}
+	对如上选取的模和 \(x\in\mathbb I_K\)，取 \(b\in K^\times\)，使 \(y=x/b\) 在模内满足射线条件。记 \(\mathfrak a(y)=\prod_{\mathfrak p\nmid\mathfrak m_0}\mathfrak p^{v_{\mathfrak p}(y_{\mathfrak p})}\)。则
+	\[
+		\Theta_{L/K}(x)=\Theta_{L/K}(b)\,(L/K,\mathfrak a(y)).
+	\]
+	特别地，若 \(a\in K_{\mathfrak m,1}\)，则 \(\Theta_{L/K}(a)=(L/K,(a))\)。
+\end{lemma}
+\begin{proof}
+	由\cref{n1:thm:weak-approximation}可选到 \(b\)，正如\cref{n1:thm:idele-ray-quotient}的证明。对 \(y\) 用式~\eqref{n1:eq:idelic-artin-product}。模内各分量的像为 \(1\)，其余无限位置作用平凡；留下的正是模外无分歧位置的 Frobenius 幂。再乘上 \(\Theta_{L/K}(b)\) 就得到第一式。若 \(x=a\) 已满足射线条件，可取 \(b=1\)，此时 \(\mathfrak a(y)=(a)\)。
+\end{proof}
+
+现在可以准确说出尚需证明的整体等式。对每个 \(b\in K^\times\)，各个局部像 \(r_v(b)\) 可以非平凡，整体互反律断言它们的乘积为 \(1\)。一旦有此等式，上引理便说明理想符号在 \(P_{\mathfrak m,1}\) 上平凡，且 \(\Theta_{L/K}\) 可通过射线类群计算。\secref{n1:sec:1904}将证明一般数域上的乘积等式，并确定 \(C_K\) 上诱导同态的整个核，由此得到 \(C_K/\mathrm N_{L/K} C_L\simeq G\)。下面先用单位根在 \(\mathbb Q\) 上直接计算这个乘积。
+
+% 纲要位置：数论计划纲要.md，第 882 行。
+\subsection{\texorpdfstring{\(\mathbb Q\)}{Q} 的射线条件与分圆模型}
+\label{n1:subsec:1704:04}
+
+固定整数 \(m\ge2\) 和本原 \(m\) 次单位根 \(\zeta_m\)。分圆域 \(L=\mathbb Q(\zeta_m)\) 的 Galois 群由 \(\sigma_t(\zeta_m)=\zeta_m^t\) 辨认为 \((\mathbb Z/m\mathbb Z)^\times\)（\cref{n1:thm:cyclotomic-irreducibility}）。取模 \(m\infty\)，其中 \(\infty\) 表示唯一的实位置。
+
+\begin{proposition}\label{n1:prop:rational-cyclotomic-ray}
+	把与 \(m\) 互素的分式理想送到它的正生成元模 \(m\) 的剩余类，得到同构
+	\[
+		\operatorname{Cl}_{m\infty}(\mathbb Q)\simeq(\mathbb Z/m\mathbb Z)^\times .
+	\]
+	在此同构下，\((L/\mathbb Q,\mathfrak a)\) 在 \(\zeta_m\) 上的幂指数就是 \(\mathfrak a\) 的像。去掉实位置后，所得商为 \((\mathbb Z/m\mathbb Z)^\times/\langle-1\rangle\)，它给出在最大实子域上的作用。
+\end{proposition}
+\begin{proof}
+	正生成元唯一。将它写成既约分数 \(a/b\)，分子和分母都与 \(m\) 互素，故可在模 \(m\) 的单位群中取 \(ab^{-1}\)。所有单位类都有互素于 \(m\) 的正整数代表，给出满射。正生成元映为 \(1\) 恰好是模 \(m\infty\) 的射线条件，这证明了第一个同构。对素数 \(\ell\nmid m\)，由\cref{n1:thm:cyclotomic-prime-decomposition}，算术 Frobenius 把 \(\zeta_m\) 送到 \(\zeta_m^\ell\)。再由分式理想的乘法性，便得到任意 \(\mathfrak a\) 的公式。若省去实位置，生成元可任选正负号，故正生成元模 \(m\) 同余于 \(1\) 或 \(-1\) 的理想恰好构成到射线类群的映射的核。自同构 \(\sigma_{-1}\) 是复共轭，它的不动域是最大实子域，结论随之成立。分圆 Artin 映射的理想写法也可参看\cite[第~V~章例~3.2]{Milne-CFT}。
+\end{proof}
+
+要从任意 idèle \(x\) 读出相同的指数，可以先用一个有理数消去它的全部有限赋值和实符号。令
+\begin{equation}\label{n1:eq:rational-idelic-cyclotomic}
+	a(x)=\operatorname{sgn}(x_\infty)\prod_\ell\ell^{v_\ell(x_\ell)},\qquad
+	B_m(x)\equiv a(x)/x_p\pmod{p^e}\quad(p^e\Vert m).
+\end{equation}
+对每个 \(p\mid m\)，有 \(v_p(a(x))=v_p(x_p)\)，所以 \(a(x)/x_p\) 是 \(p\) 进单位。中国剩余定理唯一确定 \(B_m(x)\in(\mathbb Z/m\mathbb Z)^\times\)。它是同态，且对任意 \(b\in\mathbb Q^\times\) 有 \(a(bx)=b\,a(x)\)，故 \(B_m(bx)=B_m(x)\)。
+
+\ProseParagraphBreak
+
+为看清逆元的来源，对 \(x\) 除以 \(a(x)\)，所得有限分量全是单位，实分量为正。选正整数 \(c\)，使它在每个 \(p^e\Vert m\) 处同余于 \(x_p/a(x)\)。按\cref{n1:thm:idele-ray-quotient}再除以 \(c\)，模内各分量便落入指定子群。除以 \(c\) 之前，模外的各有限分量全是单位。除以 \(c\) 以后，它们的赋值为 \(-v_\ell(c)\)，所以对应的理想是 \((1/c)\)。由上面的理想表示，\(x\) 所代表的射线类对应于 \(c^{-1}\equiv B_m(x)\pmod m\)。特别地，\(B_m\) 的核恰为 \(\mathbb Q^\times U(m\infty)\)。
+
+\ProseParagraphBreak
+
+现在把 \(B_m\) 与局部互反映射逐处比较。用算术 Frobenius 约定，在 \(p^e\Vert m\) 处写 \(x_p=p^ju\)，其中 \(j\in\mathbb Z\)，\(u\in\mathbb Z_p^\times\)。对 \(\mathbb Q_p\) 上的 \(p^e\) 次本原单位根，有显式局部公式
+\[
+	r_p(p^ju)(\zeta_{p^e})=\zeta_{p^e}^{\,u^{-1}\bmod p^e}.
+\]
+在选读章的\cref{n1:exm:lt-multiplicative-coordinate}中，取 \(g(X)=(1+X)^p-1\)。令 \(t=\zeta_{p^e}-1\)，则 \(t\) 在极大理想中，且 \(g^{\circ e}(t)=0\)。由式~\eqref{n1:eq:lt-explicit-action}，局部互反像把 \(t\) 送到 \([u^{-1}]_g(t)=(1+t)^{u^{-1}}-1\)，其中 \(u^{-1}\) 可用任一模 \(p^e\) 同余的正整数代替，因为此处作用在 \(p^e\) 扭点上。这就给出上式。特别地，\(p\) 的互反像固定 \(\zeta_{p^e}\)。若 \(m/p^e>1\)，则 \(m/p^e\) 次单位根生成无分歧扩张，\(r_p(p^ju)\) 在这些根上的幂指数是 \(p^j\bmod (m/p^e)\)。当 \(j<0\) 时，在相应的单位群中对 \(p^{-j}\) 取乘法逆元。对仅在 \(p\) 处放入 \(p^ju\)、其余分量取 \(1\) 的 idèle，式~\eqref{n1:eq:rational-idelic-cyclotomic} 恰好给出上述指数。
+
+\ProseParagraphBreak
+
+在 \(\ell\nmid m\) 处，无分歧公式给出的指数为 \(\ell^{v_\ell(x_\ell)}\bmod m\)。实处的指数是 \(\operatorname{sgn}(x_\infty)\)。这也正是 \(B_m\) 在各相应单分量 idèle 上的取值。对给定的 \(x\)，在 \(\ell\nmid m\) 的素数中，只有有限多个满足 \(v_\ell(x_\ell)\ne0\)。两个公式在其余这些素数处的单位群直积上都给出指数 \(1\)。所以把各处作用乘起来，得到 \(\Theta_{L/\mathbb Q}(x)=\sigma_{B_m(x)}\)。对主 idèle \(b\)，由 \(a(b)=b\) 得 \(B_m(b)=1\)。
+
+\begin{example}\label{n1:exm:cyclotomic-idele-fifteen}
+	在 \(\mathbb Q(\zeta_{15})\) 中，取 \(x_3=6\)，其余位置均取 \(1\)。此时 \(a(x)=3\)。在三次单位根上，指数为 \(3/6=1/2\equiv2\pmod3\)；在五次单位根上，指数为 \(3\pmod5\)。在 \(3,8,13\) 这三个模 \(5\) 余 \(3\) 的候选数中，只有 \(8\) 模 \(3\) 余 \(2\)，故 \(B_{15}(x)=8\bmod15\)，即 \(\zeta_{15}\mapsto\zeta_{15}^8\)。这里同一个 \(3\) 进分量的单位部分决定三次单位根的像，赋值部分决定五次单位根的像。
+\end{example}

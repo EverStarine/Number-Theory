@@ -1,0 +1,129 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第22章*　平展上同调的算术应用
+
+\OptionalChapter{平展上同调的算术应用}{n3:ch:22}
+\BookChapterNumber{n3:ch:22}
+
+\begin{chapterabstract}
+同一个簇在有限域及其各次扩域上有多少个点？把这些点数编成 \(\zeta\) 函数，迹公式便把它写成有限多个行列式之商。分子、分母分别来自奇次和偶次的紧支撑平展上同调。对光滑射影簇，Weil 定理给出各次 Frobenius 特征值的复绝对值，据此可以从 \(\zeta\) 函数分别读出这些行列式。对数域上的光滑射影簇，在每个有限位置选取异于剩余特征的辅助素数 \(\ell\)。几何 Frobenius 在 \(\ell\) 进上同调的惯性不变空间上的作用，决定了该处的 \(L\) 函数因子。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从有限系数构造 \(\ell\) 进上同调，指出何时可将上同调与逆极限交换。
+ \item 从 Frobenius 的几何点轨道得到闭点乘积，再由紧支撑迹公式推出行列式表达。
+ \item 用对偶推出有限域 \(\zeta\) 函数的函数方程，用纯性估计各次扩域上的点数。
+ \item 分别计算好约化和乘法约化椭圆曲线的局部因子，并辨认 Tate 扭曲后由底域上的代数圈给出的不变类。
+\end{itemize}
+\end{learninggoals}
+
+对椭圆曲线 \(y^2=x^3+x+1\)，代入模五的五个横坐标可数得八个仿射点，加上无穷远点共九个。若要数 \(\mathbb F_{25}\) 上的点，可以用\chapref{n3:ch:05}已经得到的 Frobenius 公式。模五的点数给出迹 \(5+1-9=-3\)，而行列式为五，所以平方的迹是 \((-3)^2-2\cdot5=-1\)。于是扩域上的点数是 \(25+1-(-1)=27\)。同一个二次多项式还可用来递推更高次扩域的点数。
+
+\ProseParagraphBreak
+
+换成一张光滑射影曲面，第零次到第四次上同调都可能对点数有贡献。我们将从平展上同调构造 Frobenius 作用的有限维空间，再用迹公式把各次的贡献按正负交错相加。随后利用 Deligne 纯性定理，按特征值的绝对值区分这些贡献。\secref{n3:sec:2204}回到数域，说明为什么同一条椭圆曲线在好素数和乘法约化素数处会给出次数不同的局部多项式。
+
+\input{Part05/Chapter22/Section2201}
+\input{Part05/Chapter22/Section2202}
+\input{Part05/Chapter22/Section2203}
+\input{Part05/Chapter22/Section2204}
+
+\begin{chaptersummary}
+次数为 \(d\) 的闭点恰在 \(d\mid m\) 时贡献 \(d\) 个 \(\mathbb F_{q^m}\) 点。用迹公式计算同一个点数，取的是几何 Frobenius 的 \(m\) 次幂在紧支撑上同调上的交错迹。对光滑射影簇，各次上同调的特征值具有不同的复绝对值，因此可以从 \(\zeta\) 函数中逐次辨认对应的行列式。回到数域，在选定的有限位置取异于剩余特征的辅助素数 \(\ell\)。好约化处，可以在光滑固有模型的几何特殊纤维上计算行列式。坏约化处须回到原来的 Galois 表示，求 Frobenius 在惯性不变空间上的作用。\hyperref[n3:ch:23]{下一章}会用好素数处的特征多项式比较从模形式得到的 Galois 表示。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:etale-finite-field-kummer-limit}
+ 取 \(k=\mathbb F_7\) 和 \(\ell=3\)。求 \(H^0(k,\mu_{3^n})\)、\(H^1(k,\mu_{3^n})\) 及两个系统在相邻层之间的映射。再求连续上同调 \(H^0(k,\mathbb Z_3(1))\)、\(H^1(k,\mathbb Z_3(1))\)。
+\end{exercise}
+\begin{solution}
+ \(k^\times\) 是六阶循环群。对每个 \(n\ge1\)，域中的 \(3^n\) 次单位根恰为三个三次单位根。在零次上同调上，从第 \(n+1\) 层到第 \(n\) 层是取三次幂，像只含单位元，故逆极限为零。
+
+ 由 Kummer 正合列及乘法形式的 Hilbert 第 90 定理，一次上同调是 \(k^\times/(k^\times)^{3^n}\)，阶为三。从 \(3^{n+1}\) 次幂的 Kummer 序列映到 \(3^n\) 次幂的序列时，对取幂映射的源作立方，在靶上取恒等。因此在上述商群之间，过渡映射将一个元素送到同一元素的类。各层的幂子群都是 \(k^\times\) 中的二阶子群，故一次上同调的过渡映射都是同构。零次系统虽非满射系统，但从后一层起在给定层中的像已经稳定，故其 \(\varprojlim^1\) 为零。由\cref{n3:prop:etale-continuous-limit}，所求两个连续上同调群分别为 \(0\) 与 \(\mathbb Z/3\mathbb Z\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:open-line-degree-three}
+ 从 \(\mathbb P^1_{\mathbb F_q}\) 去掉一个次数为三的闭点，记所得曲线为 \(U\)。取素数 \(\ell\nmid q\)。求 \(Z(U,T)\)，再用去掉的三个几何点求 \(H_c^1(U_{\overline{\mathbb F}_q},\mathbb Q_\ell)\) 上几何 Frobenius 的行列式 \(\det(1-TF)\)。
+\end{exercise}
+\begin{solution}
+ 设该闭点为 \(D\)。它的三个几何点恰在 \(3\mid m\) 时成为 \(\mathbb F_{q^m}\)-有理点，其余情形一个也没有。因此
+ \[
+       \#U(\mathbb F_{q^m})=1+q^m-3\,\mathbf 1_{3\mid m},\qquad
+       Z(U,T)=\frac{1-T^3}{(1-T)(1-qT)}
+             =\frac{1+T+T^2}{1-qT}.
+ \]
+ 第二式也可从射影直线的 Euler 乘积中删去 \(D\) 的因子得到。对开集及其补集写紧支撑上同调正合列，其中 \(H^0(\mathbb P^1)\to H^0(\bar D)\) 将一个常数送到三处相同的值。又因 \(H^1(\mathbb P^1)=0\)，\(H_c^1(\bar U)\) 就是三维置换表示除以这条常数线。Frobenius 将三点循环置换，在商空间上的行列式因子为 \((1-T^3)/(1-T)\)。这个因子在 \(\zeta\) 函数中位于分子，一次群上的特征值来自边界，绝对值为一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:genus-two-reconstruction}
+ 在 \(\mathbb F_3\) 上，设 \(C\) 为 \(y^2=x^5-x+1\) 的光滑射影模型。先在 \(\mathbb F_3\) 与 \(\mathbb F_9\) 上计数，再恢复 \(H^1\) 的多项式 \(P_1(T)\)，并由此求出 \(\#C(\mathbb F_{27})\)。
+\end{exercise}
+\begin{solution}
+ 令 \(f(x)=x^5-x+1\)。若 \(f'(x)=0\)，则 \(x^4=2\)，从而 \(f(x)=x+1\)，其根 \(-1\) 的四次幂却等于一。故 \(f\) 无重根。向 \(x\) 直线的二次覆盖在五个有限根与无穷远处分歧，均为温和的二重分歧。由\cref{n3:thm:curve-hurwitz}可得 \(2g-2=-4+6=2\)，故亏格为二，无穷远上方恰有一个有理点。在 \(\mathbb F_3\) 中恒有 \(x^5=x\)，每个 \(x\) 都给出两个 \(y\)，因此点数是七。
+
+ 写 \(\mathbb F_9=\mathbb F_3[u]/(u^2+1)\)。非零平方为 \(1,-1,u,-u\)，因为 \(u^2=-1\)，而 \((1\pm u)^2=\pm2u\)。对 \(x=0,\pm1,\pm u\)，有 \(x=0\) 或 \(x^4=1\)，所以 \(x^5-x=0\)，\(f(x)=1\)。对 \(x=1\pm u\)，有 \(x^4=-1\)，故 \(f(x)=x+1=2\pm u\)，均非平方；对 \(x=-1\pm u\)，同样计算得 \(f(x)=\pm u\)，均为非零平方。加上无穷远点得 \(2(5+2)+1=15\)。
+
+ 设 \(s_m\) 为四个一次上同调特征值的 \(m\) 次幂之和。由点数公式 \(s_1=4-7=-3,\ s_2=10-15=-5\)。二次基本对称函数等于 \((s_1^2-s_2)/2=7\)。把 \(H^1\) 上由对偶得到的交错配对写成二次外形式 \(\omega\)，则 \(F^*\omega=3\omega\)。因配对非退化，\(\omega\wedge\omega\) 是非零顶次形式，\(F^*\) 将它乘以 \(3^2\)，故 \(\det F=9\)。又因 \(3/\alpha\) 随 \(\alpha\) 遍历同一组特征值，三次基本对称函数等于 \(9\sum_\alpha\alpha^{-1}=3s_1=-9\)。于是
+ \[
+                   P_1(T)=1+3T+7T^2+9T^3+9T^4 .
+ \]
+ Newton 恒等式给出 \(s_3=(-3)(-5)-7(-3)+3(-9)=9\)，所求点数为 \(28-9=19\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:quadratic-ruling-frobenius}
+ 设曲面 \(X/\mathbb F_q\) 在 \(\mathbb F_{q^2}\) 上同构于 \(\mathbb P^1\times\mathbb P^1\)，在所选坐标中，其下降数据由交换两因子的同构给出。计算所有有限扩域上的点数和 \(Z(X,T)\)，并找出底域上由两族直线给出的 Tate 类。
+\end{exercise}
+\begin{solution}
+ 若 \(m\) 为偶数，两个因子都在 \(\mathbb F_{q^m}\) 上分开，点数为 \((1+q^m)^2\)。若 \(m\) 为奇数，固定点条件是 \(Q=P^{q^m}\) 且 \(P=Q^{q^m}\)，其中上标表示在射影坐标上取幂。因此可任取 \(P\in\mathbb P^1(\mathbb F_{q^{2m}})\)，再由 \(P\) 唯一确定 \(Q\)，点数为 \(1+q^{2m}\)。两种情形统一写成 \(1+q^{2m}+q^m+(-q)^m\)，故
+ \[
+                 Z(X,T)=\frac{1}{(1-T)(1-q^2T^2)(1-q^2T)} .
+ \]
+ 在 \(H^2(X_{\overline{\mathbb F}_q},\mathbb Q_\ell(1))\) 中，两族直线的除子类形成一组基，因为它们的交数为一，自交数均为零，而乘积的二次上同调维数为二。几何 Frobenius 交换这两类，不变空间由它们之和张成。例如在两因子各取 \(\infty\)，两条相应直线之和就是在底域上定义的一个除子。去掉扭曲，两个特征值是 \(q\) 和 \(-q\)，恰好给出分母中的 \(1-q^2T^2\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:blowup-closed-point-zeta}
+ 设 \(X/\mathbb F_q\) 为光滑射影几何连通曲面，在一个次数为 \(b\) 的闭点 \(x\) 处吹起得到 \(X'\)。求 \(Z(X',T)/Z(X,T)\)，并判断哪一次上同调的维数发生改变。
+\end{exercise}
+\begin{solution}
+ 吹起在 \(x\) 以外是同构，在 \(x\) 上方的例外曲线是切平面的射影化，即 \(\mathbb P^1_{\mathbb F_{q^b}}\)。当 \(b\nmid m\) 时，两曲面的 \(\mathbb F_{q^m}\)-点数相等。当 \(b\mid m\) 时，有 \(b\) 个 \(\mathbb F_{q^b}\) 到 \(\mathbb F_{q^m}\) 的嵌入；每个嵌入原给出一个点，现在换为有 \(1+q^m\) 个点的射影直线，净增 \(bq^m\) 个点。故
+ \[
+  \log\frac{Z(X',T)}{Z(X,T)}
+         =\sum_{b\mid m}\frac{b(qT)^m}{m}
+         =-\log(1-(qT)^b).
+ \]
+ 取指数得到比值 \(1/(1-(qT)^b)\)。新增分母因子的 \(b\) 个倒数根为 \(q\) 乘以所有 \(b\) 次单位根，绝对值均为 \(q\)。两曲面均光滑射影，由纯性，只有二次上同调能贡献这种权。因此 \(b_2(X')=b_2(X)+b\)，其他 Betti 数相同。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:tate-divisors-elliptic-square}
+ 取 \(E/\mathbb F_5:y^2=x^3-x\)。证明 \(E\times E\) 在底域上的余维一 Tate 类由四条曲线的类张成。可取两条坐标轴、对角线及自同态 \([i]:(x,y)\mapsto(-x,iy)\) 的图，其中 \(i\in\mathbb F_5\) 满足 \(i^2=-1\)。
+\end{exercise}
+\begin{solution}
+ 将 \(x=0,1,2,3,4\) 代入 \(x^3-x\)，依次得到 \(0,0,1,4,0\)。加上无穷远点得 \(\#E(\mathbb F_5)=8\)，所以 \(H^1(E)\) 的两个 Frobenius 特征值 \(\alpha,\beta\) 是 \(U^2+2U+5\) 的不同根。由乘积的 Künneth 公式，\(H^2(E\times E)\) 由两端的 \(H^0\otimes H^2,H^2\otimes H^0\) 及中间的 \(H^1\otimes H^1\) 组成。两端各有一个特征值五，中间四个特征值是 \(\alpha^2,5,5,\beta^2\)。两根不同且乘积为五，故 \(\alpha^2,\beta^2\ne5\)。将系数扩到代数闭包，\(F\) 在 \(H^1(E)\) 上可对角化，故扭曲后的 \(H^2(1)\) 的不变空间维数正好为四。
+
+ 记两轴为 \(A,B\)，两张图为 \(D,G\)。这四条曲线都是从 \(E\times E\) 到 \(E\) 的光滑群同态在原点的纤维。两轴用投影，图则用 \((P,Q)\mapsto Q-f(P)\)，其中 \(f=1\) 或 \([i]\)。每条曲线的除子线丛都是从 \(E\) 拉回的，限制到这条纤维上是平凡线丛，故自交数为零。两轴互交一次；每一轴与任一张图也交一次，因为两个作图的自同态均为自同构。两张图的交数等于 \(\deg(1-[i])=2\)：该同源与其对偶 \(1+[i]\) 复合为 \([2]\)，两者次数相等。于是按 \(A,B,D,G\) 排列的交矩阵是
+ \[
+           \begin{pmatrix}
+            0&1&1&1\\1&0&1&1\\1&1&0&2\\1&1&2&0
+           \end{pmatrix}.
+ \]
+ 它的行列式是 \(-4\)。圈类的杯积再取迹等于交数，故四个类线性无关；它们又都在 \(\mathbb F_5\) 上定义，正好张成刚算出的四维空间。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:symmetric-square-multiplicative-factor}
+ 设 \(K_v\) 为数域的一个非阿基米德完备化，椭圆曲线 \(E/K_v\) 有分裂乘法约化，\(V=H^1_{\mathrm{\acute et}}(E_{\bar K_v},\mathbb Q_\ell)\)，且 \(\ell\) 异于剩余特征。求 \(\operatorname{Sym}^2V\) 的局部多项式。若将 \(V\) 先张量一个在惯性上非平凡的二次特征，再分别求它及其对称平方的局部多项式，结果如何？
+\end{exercise}
+\begin{solution}
+ 取不变线的基 \(x\)，再选 \(y\) 使 \(Ny=x\)，则 \(Nx=0\)。几何 Frobenius 在 \(x\) 上作用为一。在对称平方的基 \(x^2,xy,y^2\) 上，单值算子按乘积法则分别给出 \(0,x^2,2xy\)。故单值核只由 \(x^2\) 张成，几何 Frobenius 在这条线上仍作用为一，局部多项式为 \(1-T\)。
+
+ 将 \(V\) 张量分歧二次特征 \(\eta\) 后，可取惯性元素 \(\sigma\) 使 \(\eta(\sigma)=-1\)。此元素在原空间上幺幂，在扭曲空间上只有特征值 \(-1\)，所以不变空间为零，\(V\otimes\eta\) 的局部多项式为一。另一方面，\(\operatorname{Sym}^2(V\otimes\eta)=\operatorname{Sym}^2 V\otimes\eta^2\)，而 \(\eta^2=1\)，故对称平方的局部多项式仍为 \(1-T\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:global-projective-line-zeta}
+ 对数域 \(K\) 上的射影直线，将所有有限位置的零次和二次上同调因子相乘。用 \(K\) 的完成 Dedekind \(\zeta\) 函数写出该乘积的一种完成函数，求其反射公式及各极点的阶。
+\end{exercise}
+\begin{solution}
+ 射影直线在每个有限位置都有光滑射影模型。几何 Frobenius 在两层上分别乘一和 \(q_v\)，故有限部分是 \(\zeta_K(s)\zeta_K(s-1)\)。在每个位置取异于该位置剩余特征的辅助素数，就能由同一个公式取得所有局部因子。
+
+ 令 \(\Lambda_K(s)\) 是第二卷定理~6.6.2 中取平凡特征所得的完成 Dedekind \(\zeta\) 函数，含判别式与 Gamma 因子。平凡特征在各处的根数均为一，故 \(\Lambda_K(s)=\Lambda_K(1-s)\)。它在零与一各有一个单极点。取 \(\Lambda_K(s)\Lambda_K(s-1)\) 作完成函数，将 \(s\) 换为 \(2-s\)，两个因子分别成为 \(\Lambda_K(s-1)\) 和 \(\Lambda_K(s)\)，所以乘积不变。\(s=1\) 处两个单极点相乘，得到二阶极点。\(s=0,2\) 处分别只有一个因子有单极点，另一个因子等于 \(\Lambda_K(2)\ne0\)，故均为一阶极点。其余各点由上述定理可知两个因子都无极点。
+\end{solution}

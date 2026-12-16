@@ -1,0 +1,110 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第11章　下降与挠子
+% 纲要位置：数论计划纲要.md，第 3249 行。
+
+\chapter{下降与挠子}
+\label{n3:ch:11}
+\BookChapterNumber{n3:ch:11}
+
+\begin{chapterabstract}
+一个向量空间或一组仿射方程，在扩域后可能更容易写出。要恢复原域上的对象，还须知道扩域后各个共轭之间的对应。本章先由半线性 Galois 作用恢复向量空间和代数，再用双重与三重张量积处理忠实平坦的环扩张。在二次域扩张中，若指定的范数值是基域中的非零元素，则范数方程的两个局部解之比具有范数一。对单位的开方方程，两个局部解的比值则是单位根。这些方程给出挠子，挠子的一次上同调类记录方程能否在原来的底上求解。最后用 Kummer 正合列处理单位的开方，用 Artin--Schreier 正合列处理正特征下的一类加法方程。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从半线性 Galois 作用恢复基域上的向量空间和方程，算出二次扭曲对应的余圈。
+ \item 在双重张量积上给出比较同构，在三重张量积上检验余圈条件，验证所得模经换底后恢复原模。
+ \item 由挠子的局部截面计算过渡函数，判定范数方程何时已有基域上的解。
+ \item 对单位开方及特征 \(p\) 的加法方程选择合适的覆盖，用一次上同调计算挠子类。
+\end{itemize}
+\end{learninggoals}
+
+在 \(\mathbb Q\) 上考察方程 \(x^2+y^2=3\)。若有有理数解，通分并除去公因子，就有 \(\gcd(r,s,t)=1\) 且 \(t\ne0\) 的整数 \(r,s,t\) 满足 \(r^2+s^2=3t^2\)。模三的平方只有零和一，所以 \(r,s\) 都被三整除。代回方程可知 \(t\) 也被三整除，矛盾。因此这条用有理系数写出的曲线没有有理点。
+
+\ProseParagraphBreak
+
+若允许在 \(\mathbb Q(i)\) 中求解，取 \(x=2\) 便有 \(y^2=-1\)，于是得到 \((2,i)\) 和 \((2,-i)\)。复共轭交换这两个点，这两个点都不在 \(\mathbb Q\) 上。这里的曲线从一开始就在 \(\mathbb Q\) 上定义，要下降的是它的点。若起初只给出扩域后的一组方程，问题就变了。还要在坐标环上指定怎样的共轭作用，才能恢复原域上的曲线？
+
+\ProseParagraphBreak
+
+本章先在有限 Galois 扩张中用不动元素恢复原域上的向量空间和代数。随后把共轭比较写成双重张量积上的同构；在三重张量积上，先比较第一份与第二份、再比较第二份与第三份，须等于直接比较第一份与第三份。即便对没有非平凡自同构的纯不可分扩张，也能用这种方式比较。对于开方和范数方程，我们还要问，能否调整覆盖各片上选出的局部解，把它们黏成原底上的解？
+
+\input{Part03/Chapter11/Section1101}
+\input{Part03/Chapter11/Section1102}
+\input{Part03/Chapter11/Section1103}
+\input{Part03/Chapter11/Section1104}
+\input{Part03/Chapter11/Section1105}
+
+\begin{chaptersummary}
+设 \(L/K\) 是有限 Galois 扩张。一个 \(K\)-向量空间扩张标量到 \(L\) 后，自然带有半线性 Galois 作用。反过来，取这个作用的不动向量便恢复了原空间。对于一般忠实平坦环扩张，须在双重交上指定两份拉回之间的同构，在三重交上检验从第一份经第二份到第三份的同构与直接从第一份到第三份的同构相同。满足这一条件时，就能取等化子恢复底环上的模或代数。
+
+\ProseParagraphBreak
+
+范数方程和开方方程还提出了另一个问题：方程已经写在基底上，解是否也能选在基底上？一个挠子的两个局部解拉回到双重交以后，有唯一的群元素把第一个解变为第二个。这些群元素给出一个一次上同调类。它是平凡类时，重新选择局部解便可使它们黏成整体解。在\hyperref[n3:ch:12]{下一章}的 Abel 簇上，乘 \(n\) 的核也是群概形；本章在特征 \(p\) 下看到的现象说明，研究挠点时还需要保留核的概形结构。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:semilinear-unipotent-basis}
+ 设 \(L=\mathbb F_4=\mathbb F_2(\omega)\)，其中 \(\omega^2+\omega+1=0\)，写 \(\bar a=a^2\)。在 \(L^2\) 上令 \(T(x,y)=(\bar x+\bar y,\bar y)\)。验证这是二阶半线性作用，找出一组不动向量作 \(L\)-基，并判定 \(1+T\) 在不动空间上如何作用。
+\end{exercise}
+\begin{solution}
+ \(T\) 保持加法并满足 \(T(av)=\bar aT(v)\)。再作用一次得到 \((x+y+y,y)=(x,y)\)，而 \(T(0,1)\ne(0,1)\)。不动方程为 \(y=\bar y,\ x+\bar x=y\)，所以 \(y\in\mathbb F_2\)。由于 \(\omega+\bar\omega=1\)，任意解都唯一写成 \(y(\omega,1)+c(1,0)\)，其中 \(c=x-y\omega\in\mathbb F_2\)。这两向量组成的矩阵行列式为单位，故也是一组 \(L\)-基。若 \(v\) 不动，则 \((1+T)v=2v=0\)。因此在这个特征中不能把共轭之和除以群的阶来构造投影，尽管上述不动基确实存在。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:twist-conjugate-point}
+ 在 \(\mathbb Q\) 上取 \(E:y^2=x^3-2x+3\) 及 \(E':Y^2=X^3-2X-3\)，均以无穷远点为原点。写出它们在 \(\mathbb Q(i)\) 上的一个同构。点 \((2,1)\in E'(\mathbb Q)\) 对应于 \(E\) 上的哪一点？两曲线在 \(\mathbb Q\) 上是否同构为带原点的曲线？
+\end{exercise}
+\begin{solution}
+ 两式均满足 \(4(-2)^3+27(\pm3)^2=211\ne0\)。从 \(E\) 到 \(E'\) 取 \((X,Y)=(-x,-iy)\)。此时 \(Y^2=-y^2\)，而 \(X^3-2X-3=-x^3+2x-3\)，所以方程相符。逆映射为 \((x,y)=(-X,iY)\)，且射影坐标变换保持无穷远点。所求的点为 \((-2,i)\)；复共轭把它送到 \((-2,-i)\)，恰是群律中的相反点。这是 \(d=-1\) 的二次扭曲。在特征零，保持原点的两个短 Weierstrass 方程间的同构按 \(X=u^2x,\ Y=u^3y\) 变换：一般坐标替换中的平移项和一次剪切项由两式均无 \(XY,Y,X^2\) 项而为零。比较一次项与常数项便须 \(u^4=1,\ u^6=-1\)，在 \(\mathbb Q\) 中无解。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:descent-localized-integers}
+ 用 \(D(2)\) 和 \(D(3)\) 覆盖整数谱，在两张图上各给一个秩一自由模，在交集上规定同一截面的坐标满足 \(a=(9/8)b\)，其中 \(a\in\mathbb Z[1/2]\)、\(b\in\mathbb Z[1/3]\)。求下降所得的模及其一组基。若只保留 \(D(2)\)，能否检验乘二映射 \(\mathbb Z\to\mathbb Z\) 是否为同构？
+\end{exercise}
+\begin{solution}
+ 有 \(D(2)\cup D(3)=\operatorname{Spec}\mathbb Z\)，因为没有素理想同时含二和三。两个环都嵌入 \(\mathbb Z[1/6]\)，而 \(9/8\) 在交集上是单位。等化子中的一对坐标满足 \(8a=9b\)。左端属于 \(\mathbb Z[1/2]\)，右端属于 \(\mathbb Z[1/3]\)，两环在 \(\mathbb Q\) 中的交只有 \(\mathbb Z\)。故有唯一整数 \(m\) 使 \((a,b)=m(1/8,1/9)\)。这个生成元的两个分量分别是各图上的单位，所以用它作基，换底到每张图后仍得到给定自由模的一组基。若仅取 \(D(2)\)，乘二已经可逆，但原映射 \(\mathbb Z\to\mathbb Z\) 的余核为 \(\mathbb Z/2\mathbb Z\)；它在这张图上消失了。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:nonsplit-torus-finite-field}
+ 在 \(k=\mathbb F_5\) 上令 \(T:x^2-2y^2=1\)，乘法来自二次代数 \(k[\sqrt2]\)。计算每个 \(m\ge1\) 的 \(\#T(\mathbb F_{5^m})\)，并求 \(x^2-2y^2=3\) 在这些域中的解数。
+\end{exercise}
+\begin{solution}
+ 二不是模五平方，故在 \(\mathbb F_{25}\) 中取 \(\delta^2=2\) 后有 \(\delta^5=-\delta\)。在代数闭包上，用 \(z=x+\delta y\) 将 \(T\) 的点与非零元素一一对应，另一坐标 \(w=x-\delta y\) 等于 \(z^{-1}\)。把 \((x,y)\) 的坐标分别取五次幂时，新点的 \(z\) 坐标是 \(x^5+\delta y^5=(x-\delta y)^5=z^{-5}\)。作用 \(m\) 次后变为 \(z^{(-5)^m}\)。若 \(m\) 是奇数，不动点满足 \(z^{5^m+1}=1\)；若 \(m\) 是偶数，则满足 \(z^{5^m-1}=1\)。两个指数都与五互素，所以相应的单位根互不相同，得 \(\#T(\mathbb F_{5^m})=5^m-(-1)^m\)。范数三的纤维已有 \(\mathbb F_5\)-点 \((0,1)\)，因为 \(-2=3\)。以此点作平移，在每个扩域上都得到 \(T\) 与该纤维的双射，故解数相同。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:two-infinitesimal-group-laws}
+ 在特征 \(p\) 的域 \(k\) 上，\(\alpha_p\) 和 \(\mu_p\) 作为概形同构。证明它们作为群概形不同构。可比较从 \(\alpha_p\) 到 \(\mathbb G_m\) 的群同态。
+\end{exercise}
+\begin{solution}
+ 两个概形的坐标环分别以 \(x\) 和 \(z-1\) 为生成元，都同构于 \(k[t]/(t^p)\)。一个群同态 \(\alpha_p\to\mathbb G_m\) 则要把乘法坐标拉回到某个多项式 \(f(x)\)，满足 \(f(0)=1\) 及
+ \[
+    f(x+y)=f(x)f(y)\quad\text{于 }k[x,y]/(x^p,y^p).
+ \]
+ 取次数小于 \(p\) 的唯一代表元。若其次数为 \(m>0\)，首项系数为 \(a_m\)，右端的 \(x^my^m\) 项系数为 \(a_m^2\ne0\)，而左边总次数至多为 \(m\)，不能出现这一项。矛盾，故 \(f=1\)。但是 \(\mu_p\hookrightarrow\mathbb G_m\) 是非平凡同态，其坐标 \(z\) 在 \(k[z]/(z^p-1)\) 中不等于一。若有群概形同构，与此嵌入复合就会得到一个非平凡的 \(\alpha_p\to\mathbb G_m\)，不可能。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:artin-schreier-affine-line}
+ 设 \(k\) 是特征 \(p\) 的代数闭域。求 \(H^1_{\mathrm{\acute et}}(\mathbb A^1_k,\underline{\mathbb F_p})\) 中每个类的唯一多项式代表，使其常数项为零，且出现的次数均不被 \(p\) 整除。说明 \(z^p-z=x\) 在每个闭点的纤维上都有解，却没有整体截面。
+\end{exercise}
+\begin{solution}
+ 由 Artin--Schreier 正合列，所求群是加法商 \(k[x]/\wp(k[x])\)。若 \(a x^{pj}\)（\(j>0\)）是次数被 \(p\) 整除的一项，取 \(b^p=a\)，减去 \(\wp(bx^j)=a x^{pj}-b x^j\)，即可将这一项换成次数较低的一项。每次处理最高的待处理次数，过程必停。常数也可消去，因为 \(k\) 中的方程 \(T^p-T=c\) 总有根。若两个这种形式的代表之差等于 \(\wp(g)\)，且 \(g\) 非常数，右边最高次为 \(p\deg g\)，而左边没有这样的次数。故 \(g\) 为常数，比较常数项可知两代表相等。特别地，\(x\) 已是上述正规形式且非零，故对应的挠子无整体截面。每个闭点却形如 \(x=c\in k\)，多项式 \(z^p-z-c\) 在 \(k\) 中有 \(p\) 个不同的根。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:kummer-lift-nonprincipal-ideal}
+ 令 \(A=\mathbb Z[\sqrt{-5}]\)，\(I=(2,1+\sqrt{-5})\)，\(S=\operatorname{Spec}A\)。利用\cref{n3:ex:ideal-line-bundle}的计算，描述 \(H^1_{\mathrm{fppf}}(S,\mu_2)\to\operatorname{Pic}(S)[2]\) 在 \([\widetilde I]\) 上方的全部类，并写出其中一个挠子的泛纤维方程。
+\end{exercise}
+\begin{solution}
+ 已知 \(I\) 局部自由且秩为一，\(I^2=(2)\)，但 \(I\) 不是主理想。乘法 \(I\otimes_A I\to I^2\) 在每个局部基上把 \(e\otimes e\) 送到 \(e^2\)，是同构。因此 \(\theta(a\otimes b)=ab/2\) 给出 \(I^{\otimes2}\simeq A\)。另一份平凡化与 \(\theta\) 只相差 \(A\) 中的单位。若 \(m+n\sqrt{-5}\) 是单位，其正整数范数 \(m^2+5n^2\) 也必须是一，故 \(A^\times=\{1,-1\}\)。线丛的自同构局部由单位给出；因秩为一，这些单位在交集上相同，从而是整体单位。用单位 \(u\) 乘以局部基，基的张量平方就乘上 \(u^2=1\)，因而不能把 \(\theta\) 变成 \(-\theta\)。所以 \((\widetilde I,\theta)\) 与 \((\widetilde I,-\theta)\) 恰给出两个不同的类。取分式域 \(K=\mathbb Q(\sqrt{-5})\)，可用 \(2\) 作 \(I_K\) 的基。对于第一对，将基向量写成 \(2z\)，便有 \(\theta((2z)^{\otimes2})=2z^2\)，故其泛纤维为 \(2z^2=1\)，带 \(\mu_2\) 的乘法作用。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:etale-square-roots-over-two}
+ 在 \(S=\operatorname{Spec}\mathbb Z_2\) 上，\(z^2=3\) 和 \(z^2=5\) 是否分别有 fppf 局部解、平展局部解？将平展局部可解性与根概形本身是否平展区分开来。
+\end{exercise}
+\begin{solution}
+ 两个方程都由首一二次式定义，因此根概形在底上有限自由、秩为二，都是给出局部解的 fppf 覆盖。模二的方程都为 \((z-1)^2=0\)，几何纤维非约化，所以两个根概形本身都不平展。
+
+ 若有一张平展覆盖使 \(z^2=3\) 有解，选覆盖中落在闭点 \((2)\) 上方的一点，令 \(R\) 为那一点的局部环。闭纤维在该点的局部环是 \(\mathbb F_2\) 的有限可分扩张，故 \(R/2R\) 是域，且其特征是二。由 \(z^2=1\bmod 2\) 得 \(z=1+2b\)。平方后必有 \(z^2\equiv1\bmod 4R\)，而 \(3-1=2\notin4R\)：平坦性使二在 \(R\) 中是非零因子，若 \(2=4c\)，约去二会使二成为单位，与所选点在闭纤维上矛盾。因此 \(3\) 没有平展局部平方根。
+
+ 对 \(5\) 改取代数 \(\mathbb Z_2[\theta]/(\theta^2-\theta-1)\)。它是正秩的有限自由代数，且 \((2\theta-1)^2=5\) 为单位，故导数 \(2\theta-1\) 也是单位。由此其谱给出有限平展覆盖，在此覆盖上 \(2\theta-1\) 正是 \(5\) 的平方根。
+\end{solution}

@@ -1,0 +1,112 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2212 至 2217 行。
+
+\section{有理逼近集的 Hausdorff 维数}
+\label{n2:sec:2305}
+
+误差分别取 \(q^{-3}\) 和 \(q^{-4}\) 时，无穷多次达到所需精度的点都构成零测集，而且后一个集合包含于前一个集合。怎样用覆盖区分这两类点的大小？限制覆盖区间的最大长度，把每段长度 \(r\) 改按 \(r^s\) 计，再对所有覆盖取总和的下确界。让所允许的最大长度趋于零，所得极限随 \(s\) 不同而变化。从无穷变到零的临界指数就是 Hausdorff 维数。
+
+\subsection{Hausdorff 维数的估计}
+\label{n2:subsec:2305:01}
+
+设 \(E\subseteq\mathbb R,\ s>0,\ \delta>0\)。在覆盖 \(E\) 的所有可数区间族中，只取每个区间 \(I_j\) 的长度 \(|I_j|\le\delta\) 的那些，定义
+\[
+ \mathcal H_\delta^s(E)\coloneqq
+ \inf\left\{\sum_j |I_j|^s:\ E\subseteq\bigcup_j I_j,\quad |I_j|\le\delta\right\}.
+\]
+若不限制直径，所得下确界称为 \(s\) 维\term[Hausdorffneirong]{Hausdorff 内容}[Hausdorff content]。\footnote{费利克斯·豪斯多夫（Felix Hausdorff，1868--1942），德国数学家，引入了用覆盖直径的幂度量点集的方法。}在实线上，任一非空有界集都包含在一个与它直径相同的闭区间中，所以用任意集合覆盖得到相同的下确界。随着 \(\delta\downarrow0\)，允许的覆盖变少，下确界单调不减。定义 \(s\) 维\term[Hausdorffcedu]{Hausdorff 测度}[Hausdorff measure]及\term[Hausdorffweishu]{Hausdorff 维数}[Hausdorff dimension]为
+\[
+ \mathcal H^s(E)\coloneqq\lim_{\delta\downarrow0}\mathcal H_\delta^s(E),
+ \qquad
+ \dim_{\rm H}E\coloneqq\inf\{s>0:\mathcal H^s(E)=0\}.
+\]
+\symidx{\(\mathcal H^s\)：\(s\) 维 Hausdorff 测度}
+这一定义确实区分出临界指数。若 \(t>s\)，对每个覆盖区间都有 \(|I_j|^t\le\delta^{t-s}|I_j|^s\)。所以只要 \(\mathcal H^s(E)<\infty\)，就有 \(\mathcal H^t(E)=0\)。例如，对长度为 \(L>0\) 的有界区间，等分为 \(m\) 段所得的 \(t\) 次幂之和为 \(L^t m^{1-t}\)，在 \(t>1\) 时趋于零。反过来，若 \(0<s<1\)，每个直径至多为 \(\delta\) 的覆盖都满足 \(\sum_j |I_j|^s\ge \delta^{s-1}\sum_j|I_j|\ge\delta^{s-1}L\)。令 \(\delta\downarrow0\)，得到区间的维数为一，并且它的 \(s\) 维测度为无穷。
+
+\begin{lemma}[质量分布原理]\label{n2:lem:2305:mass-distribution}
+ 设 \(E\subseteq\mathbb R\) 是 Borel 集，概率测度 \(\mu\) 满足 \(\mu(E)=1\)。若存在 \(s,C,\delta_0>0\)，使每个长度不超过 \(\delta_0\) 的区间 \(I\) 都满足 \(\mu(I)\le C|I|^s\)，则 \(\mathcal H^s(E)\ge1/C\)，从而 \(\dim_{\rm H}E\ge s\)。
+\end{lemma}
+\begin{proof}
+ 用区间 \(I_j\) 覆盖 \(E\)，并令每个 \(|I_j|\le\delta\le\delta_0\)。把各覆盖区间的质量相加，\(1=\mu(E)\le\sum_j\mu(I_j)\le C\sum_j|I_j|^s\)。对所有这样的覆盖取下确界，再令 \(\delta\downarrow0\)，便得到测度下界。若在某个 \(t<s\) 已有 \(\mathcal H^t(E)=0\)，那么 \(\mathcal H^s(E)\) 也会为零，故维数至少为 \(s\)。
+\end{proof}
+
+\subsection{极好逼近与坏逼近}
+\label{n2:subsec:2305:02}
+
+对 \(\tau>2\)，记
+\[
+ E_\tau=\left\{x\in[0,1):\
+        \left|x-\frac aq\right|<q^{-\tau}
+        \text{ 对无穷多个正整数 }q\text{ 和相应的整数 }a\text{ 成立}\right\}.
+\]
+这是前面 \(W(\psi)\) 在 \(\psi(q)=q^{1-\tau}\) 时的情形。由于 \(\sum_q q^{1-\tau}<\infty\)，有 \(\lambda(E_\tau)=0\)。称一个无理数为\term[jihaobijinshu]{极好逼近数}[very well approximable number]，是指对某个固定的 \(\tau>2\)，它满足上述无穷多次逼近条件。在 \([0,1)\) 中，这些数都属于 \(\bigcup_{m\ge1}E_{2+1/m}\)：给定 \(\tau>2\)，只须选 \(m\) 使 \(1/m<\tau-2\)。每个 \(E_{2+1/m}\) 都有零测度，所以这个可数并仍是零测集。此并集也含有 \([0,1)\) 中的全部有理点，因为分母可以取既约分母的任意倍数。
+
+\ProseParagraphBreak
+
+在另一端，\([0,1)\) 中的坏逼近数组成集合 \(\mathrm{Bad}\)。对其中每个 \(x\)，都存在常数 \(c>0\)，使任意整数 \(a\) 和正整数 \(q\) 都满足 \(|x-a/q|\ge c/q^2\)。\hyperref[n2:sec:2304]{上一节}已由部分商的出现频率证明 \(\lambda(\mathrm{Bad})=0\)。从 \([0,1)\) 中除去 \(\mathrm{Bad}\) 和上面的可数并。对每个余下的 \(x\)，\(q^2|x-a/q|\) 可以任意小，但对每个 \(\tau>2\)，都只有有限多个分母 \(q\) 能使 \(|x-a/q|<q^{-\tau}\)。这两条性质在 \(x\) 加上任一整数后不变，因而对几乎每个实数同时成立。
+
+\ProseParagraphBreak
+
+对于单个无理数，\cref{n2:cor:2304:bounded-digits}用部分商判定它是否属于 \(\mathrm{Bad}\)。比如 \([0;1,1,\ldots]\) 的部分商有界，属于 \(\mathrm{Bad}\)，而 \([0;1,2,3,\ldots]\) 的部分商无界。
+
+\subsection{坏逼近集合的维数}
+\label{n2:subsec:2305:03}
+
+要使 \(x\) 成为坏逼近数，得有一个 \(c>0\)，使 \(x\) 到每个分数 \(a/q\) 的距离都不小于 \(c/q^2\)。为了构造一批这样的数，可以按分母大小分步挖去各有理点附近的区间。分母上限决定中心彼此能有多近，分母下限决定要挖去的区间能有多宽。把这两个界配合起来，就能在每一步保留足够多的子区间。
+
+\begin{theorem}\label{n2:thm:2305:bad-dimension}
+ 区间 \([0,1)\) 中坏逼近数的 Hausdorff 维数等于 \(1\)。
+\end{theorem}
+\begin{proof}
+ 取整数 \(R\ge6\)，置 \(c=1/(10R^2)\)。从 \([0,1]\) 出发，第 \(n\) 步把每个保留的父区间等分成 \(R\) 个长度为 \(R^{-n}\) 的闭子区间。此步处理满足
+ \[
+           R^{(n-2)/2}\le q<R^{(n-1)/2}
+ \]
+ 的正整数分母。第一步这一范围为空，此后各段合在一起恰好包括所有正整数。对每个这样的既约分数 \(a/q\)，删去与闭区间 \([a/q-c/q^2,a/q+c/q^2]\) 相交的子区间。这里 \(c/q^2\le R^{-n}/10\)，故单个分数至多删去父区间中的两个子区间。
+
+ 两个相异的既约分数之差至少为其分母乘积的倒数。因为本步分母都小于 \(R^{(n-1)/2}\)，两个中心的间距大于 \(R^{-(n-1)}\)，也就是一个父区间的长度。会影响该父区间的中心必须在它两端各扩大 \(R^{-n}/10\) 得到的区间内，其长度小于两个父区间的长度。因而至多有两个这样的中心，一共至多删去四个子区间。每步在余下的子区间中保留恰好 \(b=R-4\) 个，例如取从左到右的前 \(b\) 个。将各层保留区间的并依次相交，得到闭集 \(K_R\)。
+
+ 每个既约分母都在某一步处理过，所以 \(K_R\) 中每点到每个既约分数 \(a/q\) 的距离至少为 \(c/q^2\)。若 \(a/q\) 约分后等于 \(a'/d\)，则 \(d\le q\)，距离下界 \(c/d^2\) 也不小于 \(c/q^2\)。这个正的距离下界也排除了所有有理点，包括 \([0,1]\) 的两个端点。因此 \(K_R\) 中的点都是 \((0,1)\) 内的坏逼近数，即 \(K_R\subseteq\mathrm{Bad}\)。
+
+ 在每个父区间中，把保留的 \(b\) 个子区间从左到右编号。每一步从 \(1,\ldots,b\) 中独立等可能地抽一个编号，走进当前父区间的相应子区间。得到的闭区间依次嵌套且长度趋于零，因此交于 \(K_R\) 中唯一的一点。取该点的分布为 \(\mu\)，则指定前 \(n\) 个编号的概率为 \(b^{-n}\)。
+
+ 取长度在 \((0,1/R]\) 内的区间 \(I\)。若 \(R^{-(n+1)}<|I|\le R^{-n}\)，它至多与三个第 \(n\) 层的网格区间相交（计入端点）。若极限点落在 \(I\) 中，前 \(n\) 次选择结束时便已进入其中一个区间。令 \(s_R=\log b/\log R\)，得到
+ \[
+    \mu(I)\le 3b^{-n}=3(R^{-n})^{s_R}\le 3b\,|I|^{s_R}.
+ \]
+ 令 \(|I|\downarrow0\) 也可知单点的质量为零。由\cref{n2:lem:2305:mass-distribution}，\(\dim_{\rm H}K_R\ge s_R\)。由 \(K_R\subseteq\mathrm{Bad}\)，也有 \(\dim_{\rm H}\mathrm{Bad}\ge s_R\)。令 \(R\to\infty\)，则 \(\log(R-4)/\log R\to1\)。另一方面，\(\mathrm{Bad}\subseteq[0,1]\)，维数至多为一。
+\end{proof}
+
+\subsection{Jarník–Besicovitch 定理}
+\label{n2:subsec:2305:04}
+
+回到半径为 \(q^{-\tau}\) 的有理邻域。逐个分母列出小区间，便能估计覆盖的代价，得到维数上界。下界则要证明这些小区间在每一段内都足够多。Beresnevich 与 Velani 的\term[zhiliangzhuanyiyuanli]{质量转移原理}[mass transference principle]把下界问题转化成放大区间以后的覆盖问题。固定 \(0<s<1\)，当 \(0<r<1\) 时，将半径由 \(r\) 换成 \(r^s\) 会放大区间。若放大以后，几乎每点都落入无穷多个区间，便能推知原区间上极限集的 \(s\) 维测度很大。
+
+\begin{theorem}[质量转移原理的一维形式]\label{n2:thm:2305:mass-transference}
+ 设 \(0<s<1\)，\(B_i\) 是实直线上的闭区间，半径 \(r_i>0\) 满足 \(r_i\to0\)。把各区间的半径换成 \(r_i^s\)，中心不动，所得区间记为 \(B_i^{(s)}\)。若每个有界非退化区间 \(J\) 都满足
+ \[
+ \lambda\bigl(J\cap\limsup_i B_i^{(s)}\bigr)=|J|,
+ \]
+ 则对每个这样的 \(J\)，有
+ \(\mathcal H^s(J\cap\limsup_i B_i)=\mathcal H^s(J)=\infty\)。
+\end{theorem}
+此处引用\cite[第~977~页定理~2]{Beresnevich-Velani-Mass-2006}。取原定理的空间维数 \(k=1\)，度量覆盖的函数为 \(f(r)=r^s\)，则 \(r^{-1}f(r)=r^{s-1}\) 单调，放大后的半径 \(f(r)^{1/k}\) 就是 \(r^s\)。实直线上的闭球是闭区间。原文按半径 \(r\) 的 \(s\) 次幂计算覆盖的代价\cite[第~974~页第~2.1~节]{Beresnevich-Velani-Mass-2006}，本章按直径 \(2r\) 的 \(s\) 次幂计算。因此本章的 \(\mathcal H^s\) 是原文相应测度的 \(2^s\) 倍，满测度和无穷测度的结论都不变。若改用其他端点约定，两种上极限集只可能在这些区间的端点处不同。端点一共只有可数多个，故 Lebesgue 测度和 \(s\) 维 Hausdorff 测度都不变。假设中的满测度要在每个局部区间内验证，因此接下来会用到整条直线上的有理中心。
+
+\begin{theorem}[Jarník--Besicovitch]\label{n2:thm:2305:jarnik-besicovitch}
+ 设 \(\tau>2\)。则 \(\dim_{\rm H} E_\tau=2/\tau\)。对每个非退化子区间 \(J\subset(0,1)\)，还有 \(\mathcal H^{2/\tau}(J\cap E_\tau)=\infty\)。
+\end{theorem}
+\begin{proof}
+ 对每个 \(Q\ge2\)，\(E_\tau\) 都包含在分母 \(q\ge Q\) 的逼近区间的并中。由于 \(x\in[0,1)\) 且 \(\tau>2\)，每个 \(q\) 只需用 \(0\le a\le q\) 的 \(q+1\) 个中心，各区间的直径是 \(2q^{-\tau}\)。若 \(t>2/\tau\)，这次覆盖的 \(t\) 次幂代价不超过
+ \[
+     \sum_{q\ge Q}(q+1)(2q^{-\tau})^t .
+ \]
+ 因为 \(1-\tau t<-1\)，令 \(Q\to\infty\)，这个级数尾和趋于零，覆盖的最大直径也趋于零。于是 \(\mathcal H^t(E_\tau)=0\)。
+
+ 取 \(s=2/\tau\)。为在整条直线上应用质量转移原理，按分母递增列出以 \(a/q\) 为中心、半径为 \(q^{-\tau}/2\) 的闭区间，规定 \(|a|\le q^2\)。这样每个分母只列有限多个区间，半径确实趋于零。在任一固定有界区间内，相关分数的分子大小至多是 \(q\) 的常数倍，故 \(q\) 充分大时，这个限制不影响覆盖。
+
+ 放大后的半径为 \((q^{-\tau}/2)^s=2^{-s}q^{-2}\)。相应的逼近函数 \(\psi(q)=2^{-s}/q\) 单调且和发散，由\cref{n2:thm:khintchine}，放大后的区间在 \([0,1)\) 中的上极限集有满测度。给 \(x\) 加上整数 \(h\)，对应分子从 \(a\) 变成 \(a+hq\)，而误差不变。因为充分大的 \(q\) 仍满足分子界，同一满测度结论在每个整数平移的单位区间中都成立，因而也在任一有界区间中成立。
+
+ 应用\cref{n2:thm:2305:mass-transference}。对任一非退化区间 \(J\subset(0,1)\)，原闭区间的上极限集在 \(J\) 中有无穷的 \(s\) 维测度；又因原半径只取了 \(q^{-\tau}/2\)，落入这些闭区间的点满足定义 \(E_\tau\) 所用的严格不等式。故 \(\mathcal H^s(J\cap E_\tau)=\infty\)，维数下界也随之成立。
+\end{proof}
+
+维数公式就是\term[JarnikBesicovitchdingli]{Jarník--Besicovitch 定理}[Jarník--Besicovitch theorem]的一维形式。\footnote{沃伊捷赫·雅尔尼克（Vojtěch Jarník，1897--1970），捷克数学家，研究丢番图逼近与格点问题。阿布拉姆·别西科维奇（\OriginalName{Абрам Самойлович Безикович}，Abram Samoilovitch Besicovitch，1891--1970）生于俄国，后在英国研究测度和维数。}质量转移还给出了临界维数处的无穷测度。Beresnevich 与 Velani 对既约分数使用 \(|x-a/q|<q^{-1-v}\)（\(v>1\)），相应维数为 \(2/(1+v)\)\cite[第~971~页式~(1)、第~977--978~页第~3.2~节]{Beresnevich-Velani-Mass-2006}。这对应于本章的 \(\tau=1+v\)。对无理数 \(x\)，若有无穷多个分母满足要求，约分后误差不变、允许的半径不减，且所得分母仍无界，否则 \(x\) 附近只有有限多个不同的逼近分数。这两种定义的集合只可能在可数个有理点上不同，不影响维数和上述临界测度。例如，半径为 \(q^{-3}\) 和 \(q^{-4}\) 时，两个逼近集的长度都为零，维数分别为 \(2/3\) 和 \(1/2\)。

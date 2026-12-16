@@ -1,0 +1,95 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2227 至 2232 行。
+
+\section{模群作用与基本域}
+\label{n2:sec:2401}
+
+在复平面上，\((1,i)\) 和 \((1,1+i)\) 张成同一个格，因为可将第二个向量加上或减去第一个向量，在两组基之间转换。两组基的向量之比却分别是 \(i\) 和 \(1+i\)。因此若要用一个比值描述格在复数缩放下的形状，先得知道换基可能产生哪些比值，再从这些比值中选出一个代表。
+
+\subsection{分式线性作用与双曲度量}
+\label{n2:subsec:2401:01}
+
+固定复平面的通常定向。设 \((\omega_1,\omega_2)\) 是格的一组正向基，即 \(\operatorname{Im}(\omega_2/\omega_1)>0\)。同时除以 \(\omega_1\)，格写成 \(\mathbb Z+\mathbb Z z\)，其中 \(z=\omega_2/\omega_1\)。比值 \(z\) 的虚部为正，所有这样的复数构成\term[shangbanpingmian]{上半平面}[upper half-plane] \(\mathbb H\)。换一组正向基，可把新基写成 \((d\omega_1+c\omega_2,b\omega_1+a\omega_2)\)，其中 \(a,b,c,d\) 是整数，且 \(ad-bc=1\)。因此新比值为
+\[
+ \gamma z=\frac{az+b}{cz+d},\qquad
+ \gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in
+ \Gamma=\operatorname{SL}_2(\mathbb Z).
+\]
+反之，每个这样的矩阵都对应一次正向换基。直接代入可知 \(\gamma_1(\gamma_2 z)=(\gamma_1\gamma_2)z\)。矩阵 \(\gamma\) 与 \(-\gamma\) 对每个 \(z\) 给出同一个值。若 \(\gamma\) 固定上半平面中每一点，则 \(cz^2+(d-a)z-b\) 恒为零，故 \(\gamma=\pm I\)。因此按实际不同的变换来计，作用群是 \(\overline\Gamma=\Gamma/\{\pm I\}=\operatorname{PSL}_2(\mathbb Z)\)。下文仍称 \(\Gamma\) 为\term[moqun]{模群}[modular group]。数稳定子时，\(\pm I\) 在 \(\Gamma\) 中是两个元素，在有效群 \(\overline\Gamma\) 中只算一个。
+
+\ProseParagraphBreak
+
+写 \(z=x+iy\)。将分式的分子、分母同乘 \(c\bar z+d\)，取虚部，再对原分式求导，得到
+\begin{equation}\label{n2:eq:2401:height}
+ \operatorname{Im}(\gamma z)=\frac{y}{|cz+d|^2},
+ \qquad \gamma'(z)=\frac{1}{(cz+d)^2}.
+\end{equation}
+因此在 \(\mathbb H\) 上沿曲线按 \(\mathrm ds=|\mathrm dz|/y\) 计长时，分子和分母在换元后同乘 \(1/|cz+d|^2\)。这个\term[shuangquduliang]{双曲度量}[hyperbolic metric]在模群作用下不变；面积元 \(\mathrm dx\,\mathrm dy/y^2\) 也不变，因为平面面积的变换因子为 \(|\gamma'(z)|^2\)。
+
+\subsection{标准基本域}
+\label{n2:subsec:2401:02}
+
+两种最简单的换基对应于
+\[
+ T=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad Tz=z+1,
+ \qquad S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad Sz=-1/z.
+\]
+这两个矩阵生成 \(\Gamma\)。可以对第一列作带余除法。若第一列为 \((a,c)^{\mathsf t}\) 且 \(c\ne0\)，先左乘 \(T^{-m}\)，用第一行减去第二行的 \(m\) 倍，使新上项 \(r=a-mc\) 满足 \(0\le r<|c|\)。再左乘 \(S\)，将第一列变为 \((-c,r)^{\mathsf t}\)。反复做下去，下项最终变成零。此时行列式为一，所得矩阵是 \(\pm T^n\)。又有 \(S^2=-I\)，所以把这些行变换逐一倒过来，便得到原矩阵的表达式。
+
+\begin{theoremdefinition}\label{n2:thm:2401:domain}
+ 考虑上半平面中的闭区域
+ \[
+ \mathcal F=\{z\in\mathbb H:|\operatorname{Re}z|\le\tfrac12,\ |z|\ge1\}.
+ \]
+ 每条 \(\Gamma\) 轨道都与 \(\mathcal F\) 相交。若两个内点属于同一轨道，则两点相等，且将一个送到另一个的矩阵为 \(\pm I\)。称 \(\mathcal F\) 为模群的\term[jibenyu]{标准基本域}[standard fundamental domain]。
+\end{theoremdefinition}
+\begin{proof}
+ 固定 \(z=x+iy\)。若 \(|cz+d|\le B\)，则 \(|c|y\le B\)，且 \(|d|\le B+|cx|\)，故整数对 \((c,d)\) 只有有限多个。取遍互素对时总可用 \((0,1)\)，所以 \(|cz+d|\) 的正最小值能够取到。由 Bézout 等式，可把取到它的 \((c,d)\) 补为行列式为一的矩阵的底行。按式~\eqref{n2:eq:2401:height}，这就找到了轨道上虚部最大的一个点。作整数平移，使其实部落入 \([-1/2,1/2]\)，所得点 \(w\) 仍有最大虚部。若 \(|w|<1\)，则 \(Sw\) 的虚部比 \(w\) 大，矛盾。因此 \(w\in\mathcal F\)。
+
+ 对 \(z=x+iy\in\mathcal F\)，由 \(|z|\ge1,\ |x|\le1/2\) 得 \(y\ge\sqrt3/2\)。若 \(|c|\ge2\)，则 \(|cz+d|\ge |c|y>1\)。若 \(|c|=1\)，必要时将 \(\gamma\) 换为 \(-\gamma\)，使 \(c=1\)。这时只须比较 \(|z+d|\) 与 \(1\) 的大小。对任一整数 \(d\)，都有 \(|x+d|\ge |x|\)，故 \(|z+d|\ge|z|\ge1\)。在内点最后一个不等式是严格的。因此，只要 \(c\ne0\)，内点变换后的虚部就严格减小。若这时 \(\gamma\) 将内点送到内点，由于 \(\gamma^{-1}\) 的左下项是 \(-c\ne0\)，反过来作用也会使虚部严格减小，矛盾。余下 \(c=0\) 的矩阵只作整数平移，两个内点的实部都在 \((-1/2,1/2)\)，平移量只可能是零。
+\end{proof}
+
+实际约化时，先平移到上述竖带。若点还在单位圆内，就作 \(S\)，再平移到竖带；每次作 \(S\) 都严格提高虚部。比初始虚部高的轨道高度只有有限多种，因为相应底行满足 \(|cz+d|<1\)。算法因此终止。例如对 \(z=(3+i)/5\)，先减去 \(1\)，得到 \((-2+i)/5\)；取负倒数得 \(2+i\)，再减去 \(2\) 就到了 \(i\)。
+
+\subsection{基本域的边界识别}
+\label{n2:subsec:2401:03}
+
+左右直边由 \(T\) 配对，单位圆的左右两段由 \(S\) 配对，因为 \(|z|=1\) 时 \(Sz=-\bar z\)。要查有没有其他识别，设 \(z,\gamma z\) 都在 \(\mathcal F\) 中。正反两个方向的高度比较迫使 \(|cz+d|=1\)。当 \(c=0\) 时，只有整数平移，再要使实部仍落在竖带内，非零平移只能把一条直边送到另一条。由前面的估计，\(c\ne0\) 时可整体变号令 \(c=1\)。若 \(d=0\)，则 \(z\) 在单位圆上，且 \(\gamma=T^aS\)。除了两个圆弧端点，作 \(S\) 后仍在竖带内，若再平移非零整数就会离开竖带。若 \(d\ne0\)，等号 \(|x+d|=|x|\) 给出 \(d=\pm1,\ x=-d/2\)，又有 \(|z|=1\)。此时变换前后的虚部均为 \(\sqrt3/2\)，所以 \(z\) 和 \(\gamma z\) 都只能是这段圆弧的端点。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=2.6cm,y=2.6cm,font=\small]
+  \fill[blue!8] (-.5,1.86)--(-.5,.8660254) arc[start angle=120,end angle=60,radius=1]--(.5,1.86)--cycle;
+  \draw[gray,->] (-.88,0)--(.95,0) node[right]{\(x\)};
+  \draw[gray,->] (0,-.06)--(0,1.95) node[above]{\(y\)};
+  \draw[thick] (-.5,1.86)--(-.5,.8660254) arc[start angle=120,end angle=60,radius=1]--(.5,1.86);
+  \draw[densely dashed,gray] (-.5,.84)--(-.5,0) node[below,text=black]{\(-1/2\)};
+  \draw[densely dashed,gray] (.5,.84)--(.5,0) node[below,text=black]{\(1/2\)};
+  \node at (.23,1.54){\(\mathcal F\)};
+  \fill (0,1) circle[radius=.65pt] node[above left]{\(i\)};
+  \fill (-.5,.8660254) circle[radius=.65pt] node[left]{\(\rho\)};
+  \fill (.5,.8660254) circle[radius=.65pt] node[right]{\(\rho+1\)};
+ \end{tikzpicture}
+ \caption[模群的标准基本域]{阴影区域沿两条直边向上无限延伸。平移 \(T\) 将左直边送到右直边，\(S\) 将左半圆弧送到右半圆弧，并固定 \(i\)。}
+ \label{n2:fig:2401:domain}
+\end{figure}
+
+在\cref{n2:fig:2401:domain}的圆弧中点，\(Si=i\)；在左端点 \(\rho=(-1+i\sqrt3)/2\)，由 \(\rho^2+\rho+1=0\) 有 \(ST\rho=\rho\)。在 \(\overline\Gamma\) 中，两点的稳定子分别由 \(S\) 和 \(ST\) 生成，阶为 \(2\) 和 \(3\)。为查明没有别的稳定元，令 \(\gamma z=z\)。在 \(i\) 处，方程给出 \(a=d,\ b=-c\)，从而 \(a^2+c^2=1\)。在 \(\rho\) 处，比较 \(cz^2+(d-a)z-b\) 和 \(z^2+z+1\)，得 \(d=a+c,\ b=-c\)，故
+\(a^2+ac+c^2=1\)。后式等价于 \((2a+c)^2+3c^2=4\)，共有六组整数解，模去整体符号只余三个。又 \((ST)^3=-I\)，上述两个生成元确有相应的阶。右端点 \(\rho+1=T\rho\) 的稳定子由 \(\rho\) 的稳定子经 \(T\) 共轭得到。除 \(i,\rho,\rho+1\) 外，圆弧和直边上的点都与另一个边界点配对，不被有效群中的非单位元固定。因此，稳定子在有效作用下非平凡的点，即\term[tuoyuandian]{椭圆点}[elliptic point]，恰有这两条轨道。
+
+\subsection{椭圆点附近的商映射}
+\label{n2:subsec:2401:04}
+
+要在商空间里给 \(z_0\) 的像选局部坐标，先弄清哪些群元会把 \(z_0\) 附近的点彼此识别。若紧集 \(K\subset\mathbb H\) 和 \(\gamma K\) 相交，则存在 \(z\) 使 \(z\) 和 \(\gamma z\) 都在 \(K\) 中。由式~\eqref{n2:eq:2401:height}，再用 \(K\) 上虚部的上下界及实部的有界性，可依次得到 \(|cz+d|,|c|,|d|\) 的上界。固定底行，选一个相应的矩阵 \(\gamma_0\)，其余矩阵都可写成 \(T^m\gamma_0\)。因为 \(\gamma_0K\) 与 \(K\) 的实部都有界，能使 \(T^m\gamma_0K\) 与 \(K\) 相交的整数 \(m\) 也只有有限多个。对每个紧集 \(K\)，使 \(\gamma K\cap K\ne\varnothing\) 的群元 \(\gamma\) 只有有限多个，这一性质称为群作用的\term[zhenbulianxuxing]{真不连续性}[proper discontinuity]。
+
+\ProseParagraphBreak
+
+先在 \(z_0\) 周围取一个紧圆盘。对于上述有限多个群元中不固定 \(z_0\) 的每一个，都可以缩小圆盘，使它与自己的像分开。经过有限次缩小，能在圆盘内识别两点的只剩下 \(z_0\) 的稳定子。同理，给定分属两条轨道的点，取包含这两点邻域的紧集 \(K\)，再缩小两个邻域，避开这有限多个群元造成的交叠，就能在商空间中分开两点的像。
+
+\ProseParagraphBreak
+
+取坐标 \(u=(z-z_0)/(z-\bar z_0)\)，它把上半平面映到单位圆盘，并把 \(z_0\) 送到原点。在这个坐标中，固定 \(z_0\) 的变换成为固定原点的圆盘自同构。对自同构及其逆各用一次 Schwarz 引理，得到它一定是旋转。在 \(u\) 坐标中取一个以 \(0\) 为中心的小圆盘，使它落在前面已与其他群像分开的邻域内。由于固定 \(z_0\) 的变换都绕 \(0\) 旋转，这个小圆盘仍由稳定子保持。若有效稳定子的阶为 \(e\)，小圆盘内的识别恰由各个 \(e\) 次单位根给出，所以 \(v=u^e\) 是商空间的局部坐标。于是普通点附近的投影是局部双全纯映射；在 \(i,\rho\) 附近则分别有局部模型 \(u\mapsto u^2\) 和 \(u\mapsto u^3\)。
+
+\ProseParagraphBreak
+
+删去两条椭圆轨道后，每一点都可选一个与有效群中各非单位元给出的像互不相交的小圆盘。其像在商空间中是开邻域，原像由互不相交的小圆盘组成，每个圆盘都同构地映到这个开邻域，因而投影是通常的覆盖映射。标准基本域及其边界配对也可对照\cite[第~32--33~页定理~2.12]{Milne-Modular-Functions-MF}。

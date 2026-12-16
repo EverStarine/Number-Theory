@@ -1,0 +1,82 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 16.3 高亏格曲线的有理点
+
+\section{高亏格曲线的有理点}
+\label{n3:sec:1603}
+
+椭圆曲线的 Jacobi 簇就是曲线本身，所以一个无穷阶点的整数倍全在曲线上。亏格二曲线的 Jacobi 簇是曲面，选定基点后，曲线在这个曲面中的像只有一维。即使这个曲面上有无穷多个有理点，也还要问这些点中有多少落在曲线上。Faltings 定理断言，固定底数域以后，其中只有有限多个。本节说明一个有理点怎样决定一条覆盖，而有限多种覆盖又怎样给出这个有限性结论。
+
+\subsection{Faltings 定理}
+\label{n3:subsec:1603:01}
+
+\begin{theorem}[Faltings]\label{n3:thm:faltings-curve-points}
+设 \(K\) 是数域，\(C\) 是 \(K\) 上光滑、射影、几何整的曲线。若 \(g(C)\geq 2\)，则 \(C(K)\) 是有限集。
+\end{theorem}
+
+原证明见 \cite[第~365~页，定理~7]{Faltings1983Endlichkeit}。结论适用于每一个给定的数域 \(K\)。即使从同一条有理数域上的曲线出发，扩大底域也可能增加有理点，本节末尾将算出这样的例子。
+
+\ProseParagraphBreak
+
+把数域换成函数域，首先要看曲线是否已经定义在常数域上。设 \(B\) 是 \(\mathbb C\) 上的光滑射影整曲线，\(K=\mathbb C(B)\)。将一条复曲线 \(C_0\) 的标量扩张到 \(K\)，得到的曲线称为\term[changzhiquxian]{常值曲线}[constant curve]。若曲线在 \(K\) 的某个有限扩张上与一条常值曲线同构，就称它为\term[dengchangquxian]{等常曲线}[isotrivial curve]。设 \(C/K\) 是亏格至少为二的光滑射影几何整曲线。若 \(C\) 非等常，则 \(C(K)\) 有限。这是 Grauert 证明的\term[hanshuyuMordelldingli]{函数域 Mordell 定理}[Mordell theorem over function fields]在这里的应用\cite[第~131--132~页]{Grauert1965Mordell}。\footnote{汉斯·格劳尔特（Hans Grauert，1930--2011），德国数学家，研究多复变和复解析几何，并给出了函数域上 Mordell 猜想的代数证明。}
+
+\begin{example}\label{n3:ex:constant-high-genus}
+取 \(B=\mathbb P^1_{\mathbb C}\)，设 \(C_0\) 是亏格至少为 \(2\) 的光滑射影复整曲线。它的每个复点都是常值曲线在 \(\mathbb C(t)\) 上的有理点，反过来也成立。事实上，一个 \(\mathbb C(t)\)-点给出从 \(\mathbb P^1_{\mathbb C}\) 到 \(C_0\) 的有理映射。由于源曲线光滑而目标射影，这个映射可延拓到整条射影直线。若延拓后的映射不是常值映射，记其次数为 \(d\)，则由 Riemann--Hurwitz 公式（\cref{n3:thm:curve-hurwitz}），
+\[
+ -2=d\bigl(2g(C_0)-2\bigr)+\sum_Q(e_Q-1).
+\]
+右边为正，矛盾。因此 \(C_0(\mathbb C(t))=C_0(\mathbb C)\)，这个集合是无限的。
+\end{example}
+
+\subsection{好约化曲线的有限性}
+\label{n3:subsec:1603:02}
+
+为什么 Jacobi 簇会出现在曲线有理点的证明中？设 \(C\) 是数域 \(K\) 上的光滑射影几何整曲线。若已知 \(P_0\in C(K)\)，可以把每个 \(P\in C(K)\) 送到除子类 \([(P)-(P_0)]\in J_C(K)\)。当 \(g(C)\geq 1\) 时，这个映射在几何点上是单射。事实上，若两个不同的点 \(P,Q\) 的像相等，就存在以 \((P)-(Q)\) 为除子的有理函数。它只有一个一阶极点，因而定义了到射影直线的次数为 \(1\) 的映射。这会使两条光滑射影曲线同构，与 \(g(C)\geq 1\) 矛盾。据此，在亏格为正时，若 \(J_C(K)\) 的秩为零，由 Mordell--Weil 定理（\cref{n3:thm:mordell-weil-abelian}）便知 \(C(K)\) 有限。若秩为正，\(J_C(K)\) 本身是无限群。在 \(g(C)\ge2\) 时，还须说明其中只有有限多个点落在 \(C\) 的像上。
+
+\ProseParagraphBreak
+
+Faltings 的证明要用到一族 Abel 簇的有限性。固定数域 \(K\) 和维数 \(g\)，另取 \(K\) 的有限多个非 Archimedes 位置组成集合 \(S\)。一个 Abel 簇在 \(S\) 外有好约化，是指它在每个不属于 \(S\) 的有限位置都能延拓为当地整数环上的 Abel 概形。具有这些性质的 Abel 簇只属于有限多个 \(K\)-同源类。再固定极化的次数，Faltings 利用高度估计证明，每个同源类中的这类极化 Abel 簇只有有限多个 \(K\)-同构类\cite[第~362--365~页，定理~5、6]{Faltings1983Endlichkeit}。
+
+\ProseParagraphBreak
+
+现在令 \(g\geq2\)。若 \(D/K\) 是亏格为 \(g\) 的光滑射影几何整曲线，且在 \(S\) 外有好约化，则对每个有限位置 \(v\notin S\)，都可取 \(D\) 在当地整数环上的光滑固有模型。该模型的相对 Jacobi 簇给出 \(J_D\) 在 \(v\) 处的好约化模型\cite[第~8~节、推论~12.3]{MilneJacobianVarieties}。每个 \(J_D\) 都带有典范的主极化，极化的次数恒为 \(1\)，因此这些主极化 Jacobi 簇只有有限多个 \(K\)-同构类。由\term[Torellidingli]{Torelli 定理}[Torelli theorem]\nobreak\footnote{鲁杰罗·托雷利（Ruggiero Torelli，1884--1915），意大利数学家，研究曲线及其 Jacobi 簇。}，两条曲线的主极化 Jacobi 簇若在 \(K\) 上同构，两条曲线也在 \(K\) 上同构\cite[定理~12.1、推论~12.2]{MilneJacobianVarieties}。所以固定 \(K\)、\(S\) 和亏格 \(g\) 后，在 \(S\) 外有好约化的光滑射影几何整曲线只有有限多个 \(K\)-同构类。这就是\term[Shafarevichyouxianxing]{曲线的 Shafarevich 有限性定理}[Shafarevich finiteness theorem for curves]\cite[第~365~页，推论~1]{Faltings1983Endlichkeit}。
+
+\ProseParagraphBreak
+
+现在固定一条亏格至少为二的曲线 \(C/K\)。为了用上述有限性定理研究它的有理点，Parshin\nobreak\footnote{阿列克谢·尼古拉耶维奇·帕尔申（\OriginalName{Алексей Николаевич Паршин}，Aleksei Nikolaevich Parshin，1942--2022），俄罗斯数学家，研究代数曲线的算术和高维类域论。}为每个 \(P\in C(K)\) 构造一条覆盖曲线，要求 \(P\) 是覆盖的唯一分歧值。这样只要能把覆盖映射列进一个有限的集合，就能从每个映射读回相应的点。由\cref{n3:prop:spread-smooth-projective-model}和\subsecref{n3:subsec:1502:03}中关于几何整纤维的说明，\(C\) 只有有限多个坏约化素位。令 \(S\) 由这些素位和 \(2\) 上方的全部素位组成。构造所得的覆盖
+\[
+ f_P\colon Y_P\longrightarrow C_{K_P}
+\]
+具有如下性质。扩张 \(K_P/K\) 在 \(S\) 外不分歧，\(Y_P\) 是光滑射影几何整曲线，在 \(S\) 上方以外有好约化。映射 \(f_P\) 的几何分歧值恰为 \(P\)，而 \([K_P:K]\) 与 \(\deg f_P\) 都有只依赖于 \(g(C)\) 的上界。构造先把 \(C\) 按基点 \(P\) 映入 \(J_C\)，沿 \(J_C\) 上的倍乘 \([2]\) 拉回，得到第一层无分歧覆盖。由于 \(P\) 映到零元，在第一层覆盖中可以选取 \(P\) 上方的 \((P,0)\) 作基点。把其余原像相加得到一个有效除子，以这个除子为模的广义 Jacobi 簇可用来构造第二层覆盖，使复合映射恰在 \(P\) 上方分歧。这里引用覆盖的存在性及其好约化结论\cite[命题~9.9、定理~9.11 的证明]{MilneJacobianVarieties}。有了这些性质，从曲线的有限性到有理点的有限性还要经过下面两步。
+
+\ProseParagraphBreak
+
+先找一个共同的定义域。对上界以内的每个次数应用第一卷推论~11.6.4，在 \(S\) 外不分歧的 \(K_P/K\) 只有有限多个同构类，所以这些域在固定的 \(\overline K\) 中也只有有限多个。取它们的合成域 \(L\)，便能在同一个域上比较所有 \(f_P\)。还须限制覆盖曲线的亏格。设 \(d=\deg f_P\)，且 \(P\) 的几何原像共有 \(r\) 个点。特征为零，Riemann--Hurwitz 公式中的分歧项等于
+\[
+ \sum_{Q\mapsto P}(e_Q-1)=d-r .
+\]
+因此 \(2g(Y_P)-2=d(2g(C)-2)+d-r\)。由于 \(1\leq r\leq d\) 且 \(d\) 有界，\(g(Y_P)\) 只取有限多个值，并且都至少为 \(2\)。把各处的光滑固有模型换底到 \(L\) 上，可知 \(Y_{P,L}\) 仍在 \(S\) 上方以外有好约化。对每个可能的亏格使用曲线的 Shafarevich 有限性定理，便知 \(Y_{P,L}\) 只有有限多个 \(L\)-同构类。
+
+\ProseParagraphBreak
+
+再固定其中一个代表 \(Y\)。由\term[deFranchisdingli]{de Franchis 定理}[de Franchis theorem]\nobreak\footnote{米凯莱·德·弗兰基斯（Michele de Franchis，1875--1946），意大利数学家，研究代数曲线间的映射和代数曲面。}，从 \(Y_{\overline K}\) 到固定的亏格至少为 \(2\) 的曲线 \(C_{\overline K}\) 只有有限多个非常值映射\cite[定理~9.11的证明]{MilneJacobianVarieties}。把每个同构于 \(Y\) 的覆盖源换成这个代表，所得映射都在这个有限集中。每个 \(f_P\) 又只有一个分歧值，从映射就可以读回 \(P\)。所有代表合起来，只能产生有限多个这样的 \(P\)，这便从上述有限性定理推出了\cref{n3:thm:faltings-curve-points}。
+
+\subsection{二次点}
+\label{n3:subsec:1603:03}
+
+设 \(g(C)\ge2\)。若 \(L/K\) 是有限扩张，\(C_L\) 仍光滑、射影、几何整，而且亏格不变。因此\cref{n3:thm:faltings-curve-points}也适用于 \(C_L\)，即 \(C(L)\) 有限。下面的计算说明，虽然对每个二次域都可以作这个断言，把所有二次域中的点合起来却可能得到无限集。
+
+\begin{example}\label{n3:ex:genus-two-quadratic-points}
+设 \(C\) 是 \(y^2=x^5+1\) 在 \(\mathbb Q\) 上的光滑射影模型。横坐标 \(x\) 给出到 \(\mathbb P^1\) 的二重覆盖。多项式 \(x^5+1\) 与其导数 \(5x^4\) 互素，五个几何根都是单根。在这些根处，\(x^5+1\) 的零点阶数为 \(1\)，而在射影直线的无穷远点，它的极点阶数为 \(5\)。开平方所得的二重覆盖在这六点分歧，在其余各点不分歧。于是 Riemann--Hurwitz 公式给出
+\[
+ 2g(C)-2=2(-2)+6=2,
+\]
+所以 \(g(C)=2\)。仿射点 \((-1,0),(0,1),(0,-1)\) 都是有理点。在无穷远点附近写 \(u=1/x\)、\(v=y/x^3\)，方程成为 \(v^2=u+u^6\)，因此无穷远点 \((u,v)=(0,0)\) 也是有理点。由 Faltings 定理，\(C(\mathbb Q)\) 有限，列出的四个点是否已经穷尽有理点还须另证。
+
+\ProseParagraphBreak
+
+现在取正整数 \(n\equiv1\pmod 3\)。由于 \(n^5+1\equiv2\pmod 3\)，它在 \(\mathbb Q_3\) 中是剩余类为 \(2\) 的单位，不能是平方，所以在 \(\mathbb Q\) 中也没有平方根。因此
+\[
+ P_n=(n,\sqrt{n^5+1})\in C\bigl(\mathbb Q(\sqrt{n^5+1})\bigr)
+\]
+的最小定义域恰为二次域。不同的 \(n\) 给出不同的横坐标，故这些二次点有无穷多个。若它们的定义域只有有限多个，每个域上的点集根据 Faltings 定理都是有限的，其并集也就有限。这与刚才的构造矛盾，故这里出现的二次域也有无穷多个。
+\end{example}

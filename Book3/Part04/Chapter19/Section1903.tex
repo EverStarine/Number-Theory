@@ -1,0 +1,128 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 19.3 无穷位置的交理论
+
+\section{无穷位置的交理论}
+\label{n3:sec:1903}
+
+当 \(m>0\) 为整数时，\hyperref[n3:sec:1902]{上一节}算出零截面与 \(t=m\) 的有限处交数为 \(\log m\)。两条截面都由 \(\mathcal O(1)\) 的齐次一次式给出。给这条线丛选定复度量后，将切出零截面的齐次一次式在 \(t=m\) 处取值并求范数。取范数的负对数时，会出现恰能抵消有限处贡献的 \(-\log m\)。算术交数还将计入曲率积分，下面先说明这两项怎样由同一个度量确定。
+
+\subsection{Hermitian 线丛的曲率}
+\label{n3:subsec:1903:01}
+
+设 \(X\) 是数域 \(K\) 的整数环上的正则射影平坦曲面，泛纤维光滑且几何连通。每个嵌入 \(\sigma:K\hookrightarrow\mathbb C\) 给出一条紧连通 Riemann 曲面 \(C_\sigma=X_\sigma(\mathbb C)\)。在 \(X\) 的线丛 \(L\) 上，对每个 \(\sigma\) 指定随基点光滑变化的 Hermitian 范数，并要求复共轭把 \(C_\sigma\) 上的纤维等距地送到 \(C_{\bar\sigma}\) 上对应的纤维。这样的线丛连同度量称为\term[Hermitianxiancong]{Hermitian 线丛}[Hermitian line bundle]，记为 \(\overline L\)。
+
+\ProseParagraphBreak
+
+暂时省去下标 \(\sigma\)。在一张复坐标图上取处处非零的全纯标架 \(e\)，写 \(\varphi_e=-\log\lVert e\rVert^2\)。以下取
+\[
+  \mathrm d^c=\frac{i}{4\pi}(\bar\partial-\partial),\qquad
+  \mathrm d\mathrm d^c=\frac{i}{2\pi}\partial\bar\partial,\qquad
+  c_1(\overline L)=\mathrm d\mathrm d^c\varphi_e .
+\]
+\(\partial,\bar\partial\) 分别取微分中含 \(\mathrm dz,\mathrm d\bar z\) 的部分。把 \(e\) 换成 \(u e\) 时，\(\varphi_e\) 减去 \(\log|u|^2\)；处处非零的全纯函数 \(u\) 局部有全纯对数，所以 \(\log|u|^2\) 调和。这就证明了上述局部二形式能拼成整张 Riemann 曲面上的实二形式，称为度量的归一化曲率形式。两条带度量线丛作张量积时，标架的范数相乘，曲率便相加。
+
+\subsection{Green 函数的对数奇点}
+\label{n3:subsec:1903:02}
+
+取 \(L\) 的非零亚纯截面 \(s\)，设 \(D=\operatorname{div}(s)=\sum_P n_P[P]\)。在 \(P\) 附近以 \(z(P)=0\) 为坐标，可写 \(s=z^{n_P}u e\)，其中 \(u\) 是全纯单位。于是 \(g_s=-\log\lVert s\rVert^2\) 与 \(-n_P\log|z|^2\) 之差光滑。记在点 \(P\) 处取测试函数的值的点质量为 \(\delta_P\)，并记 \(\delta_D=\sum_P n_P\delta_P\)。在分布意义下有
+\begin{equation}\label{n3:eq:green-curvature}
+       \mathrm d\mathrm d^c g_s+\delta_D=c_1(\overline L).
+\end{equation}
+为核定点质量的系数，写 \(z=x+iy\)，则 \(\mathrm d\mathrm d^c h=(h_{xx}+h_{yy})\,\mathrm dx\,\mathrm dy/(4\pi)\)。函数 \(\log|z|^2\) 在原点外调和，在半径为 \(r\) 的圆上的径向导数是 \(2/r\)。将这个导数乘以紧支撑的光滑测试函数，沿圆周积分。当 \(r\to0^+\) 时，积分趋于测试函数在零处的值乘 \(4\pi\)。另一个含测试函数法向导数的边界项为 \(O(r|\log r|)\)。分部积分便得 \(\mathrm d\mathrm d^c\log|z|^2=\delta_0\)。将此式逐点用于 \(g_s\)，即得式~\eqref{n3:eq:green-curvature}。在紧曲面上对常数函数一取值，还得 \(\int_C c_1(\overline L)=\deg D\)。
+
+\ProseParagraphBreak
+
+反过来，设 \(D\) 是紧连通 Riemann 曲面 \(C\) 上的除子。若实函数 \(g_D\) 在其支集外光滑，且在每个 \(P\) 附近 \(g_D+n_P\log|z|^2\) 光滑，就称其为 \(D\) 的\term[Greenhanshu]{Green 函数}[Green function for a divisor]\nobreak\footnote{乔治·格林（George Green，1793--1841），英国数学家，在电与磁的势理论中引入了以点为源的核函数。}。其曲率 \(\omega_D=\mathrm d\mathrm d^c g_D+\delta_D\) 是光滑二形式。即使已知 \(\omega_D\)，给 \(g_D\) 加一个常数也保持这个方程。若两个解有相同的曲率，它们之差处处光滑且调和，由紧致性和最大值原理，必是常数。因此选定总质量为一的光滑正面积形式 \(\mu\) 后，可以用 \(\int_C g_D\mu=0\) 唯一确定加法常数。这个积分收敛，因为 \(\int_0^1 r|\log r|\,\mathrm dr<\infty\)。
+
+\subsection{Green 函数的存在性}
+\label{n3:subsec:1903:03}
+
+现在给定总积分为 \(\deg D\) 的光滑实二形式 \(\omega\)。为了得到曲率恰为 \(\omega\) 的 Green 函数，对 \(D\) 支集中的各点 \(P\) 取互不相交的坐标圆盘，在每个圆盘内选择光滑截断函数 \(\chi_P\)，使它在 \(P\) 附近等于一，在圆盘边缘附近等于零。把 \(-n_P\chi_P\log|z|^2\) 延拓为圆盘外的零函数，对 \(P\) 求和得 \(g_0\)。由式~\eqref{n3:eq:green-curvature}的局部计算，\(\omega_0=\mathrm d\mathrm d^c g_0+\delta_D\) 光滑且总积分为 \(\deg D\)。所以 \(\omega-\omega_0\) 在紧连通定向曲面上代表零上同调类。
+
+\ProseParagraphBreak
+
+复曲线上的正面积形式是二形式，在实维二时自动闭合，因而定义 Kähler 度量。可以使用紧 Kähler 流形的 \(\partial\bar\partial\) 引理，见\cite[定理~1.2.1]{GilletSoule1990Intersection}。在复维一，它断言积分为零的光滑实二形式可写成 \(\mathrm d\mathrm d^c u\)，其中 \(u\) 是光滑实函数。用它解出 \(\mathrm d\mathrm d^c u=\omega-\omega_0\)，便得到 \(g=g_0+u\)。再减去 \(\int_C g\mu\)，所得函数具有给定的奇点、曲率和零均值。常用的选择是 \(\omega=(\deg D)\mu\)。
+
+\begin{example}\label{n3:ex:fs-green-kernel}
+ 在 \(\mathbb P^1(\mathbb C)\) 上给 \(\mathcal O(1)\) 配备\term[FubiniStudyduliang]{Fubini--Study 度量}[Fubini--Study metric]\nobreak\footnote{圭多·富比尼（Guido Fubini，1879--1943），意大利数学家；爱德华·施图迪（Eduard Study，1862--1930），德国数学家。二人都研究过复射影空间的度量。}。齐次一次式 \(\ell\) 在点 \([Z_0:Z_1]\) 的范数为
+ \[
+   \lVert\ell([Z_0:Z_1])\rVert
+         =\frac{|\ell(Z_0,Z_1)|}{\sqrt{|Z_0|^2+|Z_1|^2}} .
+ \]
+ 以 \(z=Z_1/Z_0\) 为坐标，标架 \(Z_0\) 的权函数为 \(\log(1+|z|^2)\)。求二阶导数得曲率
+ \[
+       \mu=\frac{i\,\mathrm dz\wedge\mathrm d\bar z}{2\pi(1+|z|^2)^2}.
+ \]
+ 按辐角积分后，径向体积元是 \(2r\,\mathrm dr/(1+r^2)^2\)，其总积分为一。给定 \(P=[A_0:A_1]\) 和 \(Q=[Z_0:Z_1]\)，当 \(P\ne Q\) 时，令
+ \[
+     G(P,Q)=-\log
+        \frac{|A_0Z_1-A_1Z_0|^2}
+             {(|A_0|^2+|A_1|^2)(|Z_0|^2+|Z_1|^2)} .
+ \]
+ 把以 \(P\) 为单零点的一次式除以其系数向量的长度，对所得截面的范数平方取负对数，就得到 \(G(P,Q)\)。由式~\eqref{n3:eq:green-curvature}，它相对于 \(Q\) 的曲率为 \(\mu\)。酉坐标变换保持此式及 \(\mu\)，所以计算平均值时可取 \(P=[0:1]\)。这时 \(G(P,Q)=\log(1+|z|^2)\)，从而
+ \[
+       \int_{\mathbb P^1(\mathbb C)}G(P,Q)\,\mu(Q)
+          =\int_1^\infty \frac{\log t}{t^2}\,\mathrm dt=1 .
+ \]
+ 因此以 \(\mu\) 为面积形式时的零均值 Green 函数是 \(G(P,Q)-1\)。直接从给定的线丛度量取得的函数则保留上式算出的常数。
+\end{example}
+
+\subsection{算术除子的交数}
+\label{n3:subsec:1903:04}
+
+回到算术曲面 \(X\)。给它的 Cartier 除子 \(D\) 在每个 \(C_\sigma\) 上配一个 \(D_\sigma\) 的 Green 函数 \(g_{D,\sigma}\)，并要求共轭点处的值相同。这样的数据 \(\widehat D=(D,(g_{D,\sigma})_\sigma)\) 称为\term[suanshuchuzi]{算术除子}[arithmetic divisor]。带度量线丛的非零有理截面 \(s\) 就给出 \((\operatorname{div}(s),(-\log\lVert s\rVert_\sigma^2)_\sigma)\)。反过来，若 \(s_D\) 是 \(\mathcal O_X(D)\) 的典范有理截面，规定 \(\lVert s_D\rVert_\sigma^2=e^{-g_{D,\sigma}}\)，就得到该线丛的度量。事实上，在 \(s_D=z^{n_P}u e\) 的写法下，\(\lVert e\rVert^2=e^{-(g_D+n_P\log|z|^2)}/|u|^2\) 光滑且处处为正。垂直除子的复纤维为空，可以在每个嵌入取零函数。
+
+\ProseParagraphBreak
+
+先设 \(D,E\) 没有公共不可约分支。它们的支集只交于有限多个闭点，故只有有限多个素位可能有贡献。沿用\secref{n3:sec:1902}的记号 \((D\cdot E)_{\mathfrak p}\)，它已计入各交点的剩余次数。Riemann 曲面 \(C_\sigma\) 上的两个除子支集不交，故可按 \(E_\sigma\) 的重数取值求和，记为 \(g_{D,\sigma}(E_\sigma)\)。令 \(\omega_{D,\sigma}=\mathrm d\mathrm d^c g_{D,\sigma}+\delta_{D_\sigma}\)。两个算术除子的\term[suanshujiaoshu]{算术交数}[arithmetic intersection number]由
+\begin{equation}\label{n3:eq:arithmetic-intersection}
+ \begin{aligned}
+   \widehat D\cdot\widehat E
+   ={}&\sum_{\mathfrak p}(D\cdot E)_{\mathfrak p}\log q_{\mathfrak p}\\
+    &+\frac12\sum_{\sigma:K\hookrightarrow\mathbb C}
+      \left(g_{D,\sigma}(E_\sigma)+
+             \int_{C_\sigma}g_{E,\sigma}\,\omega_{D,\sigma}\right)
+ \end{aligned}
+\end{equation}
+计算。这是 Green 函数交积在曲面上的公式，见\cite[第~2.2.1、3.4.3~节、定理~4.3.2]{GilletSoule1990Intersection}。若两个 Green 函数采用同一面积形式的零均值约定，且 \(\omega_{D,\sigma}=(\deg D_\sigma)\mu_\sigma\)，积分项便可直接按均值化为零。
+
+\ProseParagraphBreak
+
+无穷处那两项虽写法不同，交换 \(D,E\) 却保持其和。事实上，在每个纤维上有
+\[
+       \int_C g_E\,\mathrm d\mathrm d^c g_D
+              =\int_C g_D\,\mathrm d\mathrm d^c g_E .
+\]
+可把两个函数各写成光滑部分与前面构造的截断对数项之和。两组奇点的截断圆盘可以选得互不相交，两个奇异项之间的积分为零；其余项至少有一个因子光滑，应用分布导数的分部积分即可。在此等式中代入 \(\mathrm d\mathrm d^c g_D=\omega_D-\delta_D\) 及 \(E\) 的同类等式，移项就得到两个顺序下相同的无穷处贡献。
+
+\subsection{主算术除子的交数}
+\label{n3:subsec:1903:05}
+
+式~\eqref{n3:eq:arithmetic-intersection}遍历全部嵌入。实位置只对应一个嵌入，复位置对应两个嵌入，同一位置的这两个嵌入给出相同的交数贡献。事实上，共轭点处的函数值相同，复共轭反转曲面定向，同时将相应的曲率形式拉回为原形式的相反数，故积分也相同。由于 Green 函数中用的是范数平方，外面的 \(1/2\) 将 \(\log|a|^2\) 换为 \(\log|a|\)。因此写成对无穷位置的和时，每个复位置的普通对数要计两次。
+
+\ProseParagraphBreak
+
+将有理截面 \(s\) 换为 \(fs\)，其中 \(f\in K(X)^\times\)，所得算术除子加上
+\(\widehat{\operatorname{div}}(f)=(\operatorname{div}(f),(-\log|f|_\sigma^2)_\sigma)\)。这个主算术除子在各复纤维上的曲率恒为零。来看它与无公共分支的水平素除子 \(E\) 的交数。设 \(E\) 的泛点对应泛纤维的闭点 \(P\)，剩余域为 \(F\)。将 \(f\) 限制到 \(E\) 的泛点，得到非零数 \(f(P)\in F\)。在 \(E\) 的正规化 \(\operatorname{Spec}\mathcal O_F\) 上，有限交数由这个数在各素位的赋值给出。事实上，在每个交点处把 \(f\) 写成约尽公因子的分式，对分子和分母分别应用\cref{n3:lem:intersection-on-branches}再相减。若 \(\mathfrak q\) 在 \(E\) 上映到 \(x\)，则它的对数权为 \([\kappa(\mathfrak q):\kappa(x)]\log\#\kappa(x)=\log\mathrm N\mathfrak q\)。在无穷处，遍历各 \(\sigma\) 及 \(P\) 在其上方的点，恰好遍历 \(F\) 到 \(\mathbb C\) 的所有嵌入。式~\eqref{n3:eq:arithmetic-intersection}化为
+\[
+    \sum_{\mathfrak q}v_{\mathfrak q}(f(P))\log\mathrm N\mathfrak q
+       -\sum_{\tau:F\hookrightarrow\mathbb C}\log|\tau(f(P))|=0 ,
+\]
+最后一步是 \(F\) 的乘积公式。若 \(E\) 为垂直分支，它在各复纤维上都为空；有限处只剩 \(f|_E\) 在 \(E\) 的正规化上的主除子次数，也等于零。因此主算术除子与任何不含其分支的算术除子的交数为零。
+
+\ProseParagraphBreak
+
+若要与一个固定的除子配对，可选取有理截面，使它的除子避开对方的各个分支。具体地，这些分支的泛点给出函数域上两两不等价的离散赋值。在第 \(i\) 个分支处，若原截面的阶为 \(d_i\)，就选函数域中的 \(a_i\)，使 \(v_i(a_i)=-d_i\)。第一卷式~(10.4) 的分离元素和定理~10.5.4 证明中的加权和，对任意域上两两不等价的离散赋值同样适用。用这个构造求 \(f\)，使每个 \(i\) 都有 \(v_i(f-a_i)>v_i(a_i)\)。于是 \(v_i(f)=v_i(a_i)=-d_i\)，故将原截面乘以 \(f\) 后，在每个指定分支上的阶都为零。
+
+\ProseParagraphBreak
+
+固定 \(\widehat E\)。若同一带度量线丛的两个代表 \(\widehat D,\widehat D'\) 都不含 \(E\) 的分支，它们之差是一个也不含这些分支的主算术除子。因此，两者与 \(\widehat E\) 的交数相同。比较两组代表时，先选第一条线丛的一个代表，同时避开第二条线丛的两种代表的全部分支。利用对称性逐项更换，所得交数始终相同。这也就允许用两组无公共分支的代表来计算同一线丛的自交数。
+
+\begin{example}\label{n3:ex:fs-section-intersection}
+ 在 \(\mathbb P^1_{\mathbb Z}\) 上对 \(\mathcal O(1)\) 取上面的 Fubini--Study 度量。用 \(D=(Z_1=0)\) 和 \(E=(Z_1-mZ_0=0)\) 代表它，其中 \(m\) 是正整数。在 \(z=Z_1/Z_0\) 图上，两个方程的商环为 \(\mathbb Z/(m)\)，故有限处的总和为 \(\log m\)。复纤维上
+ \[
+   g_D(E)=-\log\frac{m^2}{1+m^2},\qquad
+   g_E(Q)=G([1:m],Q)-\log(1+m^2).
+ \]
+ 由\cref{n3:ex:fs-green-kernel}，积分项等于 \(1-\log(1+m^2)\)。两项相加再除以二，得 \(1/2-\log m\)。因此标准度量下的 \(\mathcal O(1)\) 算术自交数为 \(1/2\)，与所取的 \(m\) 无关。
+\end{example}

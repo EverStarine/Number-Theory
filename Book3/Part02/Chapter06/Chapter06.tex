@@ -1,0 +1,109 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第6章　椭圆曲线的统一化与约化
+% 纲要位置：数论计划纲要.md，第 2984 行。
+
+\chapter{椭圆曲线的统一化与约化}
+\label{n3:ch:06}
+\BookChapterNumber{n3:ch:06}
+
+\begin{chapterabstract}
+在复数域上，沿闭路积分一个非零全纯微分，便得到椭圆曲线的周期格。反过来，Weierstrass 函数把相应的复环面写成一条三次曲线。在有限位置，先取最小整方程，再由特殊纤维辨认约化类型。本章用形式群描述约化到原点的点。在 \(\mathbb Q_p\) 的有限扩张上，若曲线有分裂乘法约化，Tate 统一化就把整个点群写成乘法群的商。由参数的赋值和各次根可以计算分支群及挠点的惯性作用。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+    \item 用 Weierstrass 函数把复环面写成三次曲线，并由微分的积分恢复周期格。
+    \item 判断一份整方程是否最小，从约化方程的切线判定结点是否分裂。
+    \item 用形式群证明，当正整数 \(m\) 与剩余特征互素时，乘 \(m\) 在约化核上是自同构。
+    \item 对分裂乘法约化的曲线，利用 Tate 参数求分支群及挠点的惯性作用。
+    \item 对一个坏位置执行 Tate 算法，分别计算最小判别式的赋值、导子指数、Tamagawa 数和局部 Euler 因子。
+\end{itemize}
+\end{learninggoals}
+
+\hyperref[n3:ch:05]{上一章}用 \(y^2=x^3-x\) 比较了模 \(5\) 和模 \(7\) 的两条曲线。原方程的判别式是 \(64\)，所以这两个素数处的约化都光滑。若模 \(2\)，方程在 \((1,0)\) 处却出现奇点。这个奇点能不能通过更换整方程消去？
+
+\ProseParagraphBreak
+
+要回答这个问题，可以寻找判别式赋值最小的整方程。若赋值能降到零，约化就是光滑的。若仍出现奇点，可以先研究那些约化后落在光滑部分的点。其中约化到原点的点还能用一个局部坐标区分。把两点相加的公式写成这个参数的幂级数，就能保留约化时丢掉的信息。
+
+\ProseParagraphBreak
+
+在复数域上，取周期格的一组基 \(\omega_1,\omega_2\)，使 \(\tau=\omega_2/\omega_1\) 的虚部为正。要从格写出曲线方程，先找两个以这组基为周期的函数，分别充当横、纵坐标。若改用 \(u=\exp(2\pi i z/\omega_1)\)，沿 \(\omega_1\) 平移不改变 \(u\)，沿 \(\omega_2\) 平移则使 \(u\) 乘以 \(q=e^{2\pi i\tau}\)。这一乘法商将引出有限位置上的 Tate 曲线。
+
+\ProseParagraphBreak
+
+有限位置的计算用到第一卷第~10.2.2~小节的赋值环和第一卷定理~10.3.1 的 Hensel 引理，以及\hyperref[n3:ch:05]{上一章}的坐标变换和挠点配对。
+
+\input{Part02/Chapter06/Section0601}
+\input{Part02/Chapter06/Section0602}
+\input{Part02/Chapter06/Section0603}
+\input{Part02/Chapter06/Section0604}
+\input{Part02/Chapter06/Section0605}
+\input{Part02/Chapter06/Section0606}
+\input{Part02/Chapter06/Section0607}
+
+\begin{chaptersummary}
+由非零全纯微分的周期格可以恢复复椭圆曲线。若 \(\Lambda\subseteq\Lambda'\)，则自然映射 \(\mathbb C/\Lambda\to\mathbb C/\Lambda'\) 给出核为 \(\Lambda'/\Lambda\)、次数为 \([\Lambda':\Lambda]\) 的同源。在有限位置，最小整方程的约化可能光滑，也可能有结点或尖点。形式群描述约化到原点的点。分裂乘法约化时，Tate 参数 \(q\) 的赋值给出分支群的阶。对异于剩余特征的素数 \(\ell\)，只须考察 \(q\) 的 \(\ell^r\) 次根能否在无分歧扩张中取到，就能判断第 \(r\) 层的 \(\ell\) 幂挠点是否无分歧。
+
+    \ProseParagraphBreak
+
+    对好约化曲线，若 \(m\) 与剩余特征互素，乘 \(m\) 在约化核上可逆。因此要解 \(mQ=P\)，可以先在剩余域扩张中求分点，再在原点附近唯一地修正。\hyperref[n3:ch:07]{下一章}对数域有理点作 Kummer 下降时，将用这一事实把可能分歧的位置限制在有限集内。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:eisenstein-period-kernel}
+ 令 \(\zeta=e^{2\pi i/3}\)，\(\Lambda=\mathbb Z+\mathbb Z\zeta\)。求 \(g_2(\Lambda)\)，并在复环面 \(\mathbb C/\Lambda\) 和相应的三次曲线上分别找出乘 \(1-\zeta\) 的核。
+\end{exercise}
+\begin{solution}
+ 非零格点经乘 \(\zeta\) 后重新排列。故绝对收敛的和 \(\sum_{\omega\ne0}\omega^{-4}\) 等于其 \(\zeta^{-4}\) 倍。由于 \(\zeta^{-4}\ne1\)，该和为零，因而 \(g_2=0\)。判别式非零又给出 \(g_3\ne0\)。相对于基 \(1,\zeta\)，乘 \(1-\zeta\) 的两列分别为 \((1,-1)\)、\((1,2)\)，行列式为三。环面上的核为 \((1-\zeta)^{-1}\Lambda/\Lambda\)，阶为三。由于 \(1/(1-\zeta)=(2+\zeta)/3\notin\Lambda\)，它的类生成整个核。另一方面，级数换元给出 \(\wp(\zeta z)=\zeta^{-2}\wp(z)=\zeta\wp(z)\)，\(\wp'(\zeta z)=\wp'(z)\)。在 \(Y^2=4X^3-g_3\) 上，核就是 \((X,Y)\mapsto(\zeta X,Y)\) 的不动点，恰为原点及 \((0,\pm\sqrt{-g_3})\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:real-torus-components}
+ 设 \(b>0\)，分别取格 \(\Lambda=\mathbb Z+\tau\mathbb Z\)，其中 \(\tau=ib\) 或 \(\tau=\tfrac12+ib\)。两格均在复共轭下不变。直接从环面求其实点集的连通分支数及分支群。
+\end{exercise}
+\begin{solution}
+ 类 \(z=x+iy\) 被共轭固定，当且仅当 \(2iy=m+n\tau\) 对某对整数 \(m,n\) 成立。若 \(\tau=ib\)，则 \(m=0,\ y=nb/2\)。模去格的平移以后，偶数 \(n\) 给出实轴上的圆，奇数 \(n\) 给出高度 \(b/2\) 的圆。两圆相离，各自连通；后一个分支自加回到第一个，故分支群为 \(\mathbb Z/2\mathbb Z\)。若 \(\tau=\tfrac12+ib\)，则 \(m+n/2=0\)，从而 \(n=2j,\ y=jb\)。减去 \(j\tau\) 后点落在实轴上，实轴中相差整数的点才代表同一类。故实点集同构于 \(\mathbb R/\mathbb Z\)，分支群平凡。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:legendre-local-twist}
+ 在 \(\mathbb Q_7\) 上取 \(E:y^2=x(x-1)(x-49)\)，并取它关于 \(3\) 的二次扭曲 \(E':Y^2=X(X-3)(X-147)\)。求两曲线的约化类型、局部 Tamagawa 数和局部多项式。
+\end{exercise}
+\begin{solution}
+ 第一条曲线的判别式 \(16\cdot49^2\cdot48^2\) 的七进赋值为四。第二个三次式的根是原来各根的三倍，所以判别式多出因子 \(3^6\)，赋值仍为四。两个方程均已最小。第一条曲线模七为 \(y^2=x^2(x-1)\)，结点的切线斜率满足 \(s^2=-1\)。因 \(-1\) 在 \(\mathbb F_7\) 中不是平方，得到非分裂乘法约化。第二条曲线的切线斜率满足 \(s^2=-3=4\)，两切线均在剩余域有定义。两者的几何类型都是 \(\mathrm I_4\)。第一条的 \(c=\gcd(2,4)=2,\ P_7(T)=1+T\)；第二条的 \(c=4,\ P_7(T)=1-T\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:three-adic-filtration}
+ 对 \(E/\mathbb Q_3:y^2=x^3-x\)，求 \([E(\mathbb Q_3):E_3(\mathbb Q_3)]\) 及全部局部有理挠点。
+\end{exercise}
+\begin{solution}
+ 判别式 \(64\) 为三进单位。模三时三个横坐标都使 \(x^3-x=0\)，故特殊纤维的四个有理点为原点和三个纵坐标为零的点。由约化正合列，第一层商 \(E/E_1\) 的阶为四。随后 \(E_1/E_2,\ E_2/E_3\) 分别同构于 \(3\mathbb Z_3/9\mathbb Z_3,\ 9\mathbb Z_3/27\mathbb Z_3\) 的加法群，所求指数为 \(4\cdot3^2=36\)。由于 \(1>v_3(3)/(3-1)=1/2\)，形式对数已在 \(E_1\) 上给出到 \(3\mathbb Z_3\) 的同构。约化核无挠，故整个挠子群单射到那四个剩余点。曲线本来就有 \((0,0),(1,0),(-1,0)\) 三个不同的二阶点，故挠子群恰为它们与原点组成的 \((\mathbb Z/2\mathbb Z)^2\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:tate-period-maps}
+ 设 \(K/\mathbb Q_p\) 有限，\(q\in K^\times\) 满足 \(v_K(q)>0\)，\(d\ge2\) 为整数。比较由 \(u\mapsto u^d\) 和 \(u\mapsto u\) 诱导的两个映射 \(E_q(\bar K)\to E_{q^d}(\bar K)\) 与 \(E_{q^d}(\bar K)\to E_q(\bar K)\)。求核，验证两种复合，再说明第二个映射在 \(K\) 有理分支群上怎样作用。
+\end{exercise}
+\begin{solution}
+ 若把 \(u\) 换成 \(uq^j\)，则 \(u^d\) 多出的因子是 \((q^d)^j\)，故第一个映射有定义。反向映射利用包含关系 \((q^d)^{\mathbb Z}\subset q^{\mathbb Z}\)。两者都是群同态。任意代数参数有 \(d\) 次根，故第一个满射；第二个满射只需取同一代表。若 \(u^d=q^{dj}\)，则 \(u/q^j\in\mu_d\)，而 \(\mu_d\cap q^{\mathbb Z}=\{1\}\)，故第一个核为 \(\mu_d\)。第二个核为 \(q^{\mathbb Z}/q^{d\mathbb Z}\)，由 \(q\) 的类生成，阶为 \(d\)。两种复合都把参数变成 \(u^d\)，即曲线上乘 \(d\)。最后记 \(n=v_K(q)\)。对原域上的点，第二个映射保留参数赋值，故在分支群上就是自然的商映射 \(\mathbb Z/(dn)\mathbb Z\to\mathbb Z/n\mathbb Z\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:two-type-ii}
+ 对 \(p=3,5\) 分别考察 \(E_p/\mathbb Q_p:y^2=x^3+p\)。求几何纤维型、最小判别式赋值、导子指数以及 Swan 导子。
+\end{exercise}
+\begin{solution}
+ 判别式为 \(-432p^2=-2^4 3^3p^2\)。当 \(p=3\) 时，常数 \(432\) 额外贡献三阶赋值，所以 \(v_3(\Delta)=5\)。当 \(p=5\) 时，\(432\) 是单位，所以 \(v_5(\Delta)=2\)。两者均小于十二，故方程都已最小。两条曲线模 \(p\) 后都成为尖点曲线 \(y^2=x^3\)。由于两次都有 \(b_2=0\) 且 \(a_6=p\) 的赋值为一，Tate 算法在加法约化的第一项检验就给出类型 \(\mathrm{II}\)。此类型只有一个几何分量，\(c=1\)，故 Ogg 公式给出 \(f=v_p(\Delta_{\min})\)。加法约化时，\(V_\ell=T_\ell E\otimes_{\mathbb Z_\ell}\mathbb Q_\ell\)（\(\ell\ne p\)）的惯性固定空间为零，余维为二。从 \(f\) 中减去二，得到三进例的 Swan 导子为三，五进例的为零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:i0star-residue-cubic}
+ 在 \(\mathbb Q_5\) 上取 \(E:y^2=x^3-25x\)，\(E':y^2=x^3+25x+125\)。验证它们的几何纤维型和导子指数相同，并求各自的局部 Tamagawa 数。
+\end{exercise}
+\begin{solution}
+ 第一条曲线有判别式 \(64\cdot5^6\)，第二条的判别式是 \(-16(4+27)5^6\)。两者的五进赋值都为六，故已最小。两个方程模五后的奇点都是仿射点 \((0,0)\)。此时 \(b_2=0,\ v_5(a_6)\ge3,\ v_5(b_8)\ge4,\ v_5(b_6)\ge3\)，所以算法进入三次多项式的分支。对 \(E\)，所需多项式是 \(Z^3-Z\)，在剩余域有三个不同根。对 \(E'\)，所需多项式是 \(Z^3+Z+1\)，代入 \(0,1,2,3,4\) 的值依次为 \(1,3,1,1,4\)。它在 \(\mathbb F_5\) 中无根，因而是不可约三次式，在代数闭包中有三个不同的根。因此两者均为 \(\mathrm I_0^*\)，具有五个几何分量，\(f=6+1-5=2\)。有理分支群的阶按 \(1+\#\{k\text{ 中的根}\}\) 计算，分别为四和一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:good-unramified-division}
+ 设 \(K/\mathbb Q_p\) 有限，\(E/K\) 有好约化，\(m\ge2\) 与 \(p\) 互素。给定 \(P\in E(K)\)，证明满足 \(mQ=P\) 的所有 \(Q\in E(\bar K)\) 都在 \(K^{\mathrm{nr}}\) 上有理。
+\end{exercise}
+\begin{solution}
+ 记 \(K\) 的剩余域为 \(k\)。在特殊纤维上，\([m]\) 是满射，故可先在 \(\bar k\) 上取一点 \(\bar Q\) 满足 \(m\bar Q=\bar P\)。其坐标属于某个有限扩张 \(k'/k\)。取相应的有限无分歧扩张 \(L/K\)，利用光滑提升在 \(E(L)\) 中取 \(\bar Q\) 的原像 \(Q_0\)。此时 \(mQ_0-P\) 约化为原点。\([m]\) 在 \(E_1(L)\) 上是自同构，故其中存在唯一的 \(U\) 满足 \(mU=mQ_0-P\)。于是 \(Q_0-U\) 是所求的一个分点。其余分点都是它加上 \(E[m](\bar K)\) 中的点。由\cref{n3:prop:good-prime-to-p-specialization}，这些挠点也都定义在有限无分歧扩张上，取诸域的合成即可容纳全部分点。
+\end{solution}

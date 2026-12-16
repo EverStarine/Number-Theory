@@ -1,0 +1,142 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1870 至 1875 行。
+
+\section{大筛的算术应用}
+\label{n2:sec:1404}
+
+要用乘法大筛比较各剩余类的计数，先要确定各类共同的平均数。例如将 \(1,\dots,8\) 按模 \(5\) 的可逆剩余类分组，四类分别有 \(2,2,2,1\) 个整数。因为 \(5\) 落在零类，进入这四类的只有七个整数，各类的计数应与 \(7/4\) 比较。同样，若给整数赋复权，就把互素整数的总权重除以可逆类数，作为各类的平均权重。
+
+\ProseParagraphBreak
+
+在乘法特征展开中，这个平均正是主特征的贡献。减去平均后，只留下非主特征。由正交性，各类偏差的模平方和恰好等于所有非主特征和的模平方之和除以 \(\varphi(q)\)。当 \(q\) 是素数时，乘法大筛就能用来估计偏差过大的模数有多少个。
+
+\subsection{可逆剩余类的平方偏差}
+\label{n2:subsec:1404:01}
+
+设 \(I=(M,M+N]\cap\mathbb Z\)，其中 \(M\) 为整数，\(N\ge1\) 为整数，在 \(I\) 上给定复系数 \(a_n\)。对 \(q\ge2\)，记 \(U_q=(\mathbb Z/q\mathbb Z)^\times\)。对每个 \(r\in U_q\)，令
+\[
+ A_q(r)=\sum_{\substack{n\in I\\n\equiv r\bmod q}}a_n,\qquad
+ \mu_q=\frac1{\varphi(q)}\sum_{\substack{n\in I\\(n,q)=1}}a_n,\qquad
+ D_q(r)=A_q(r)-\mu_q .
+\]
+用 \(V_q=\sum_{r\in U_q}|D_q(r)|^2\) 记录各可逆类偏差的模平方和。除以 \(\varphi(q)\)，就得到对所有可逆类取平均的平方偏差。
+
+\begin{proposition}\label{n2:prop:ls-prime-variance}
+ 设 \(I\) 为 \(N\ge1\) 个连续整数所成的区间，\(a_n\) 为其上的复系数，记 \(T(\chi)=\sum_{n\in I}a_n\chi(n)\)，\(\chi_0\) 为相应模数的主特征。则对每个 \(q\ge2\)，可逆类的平方偏差满足
+ \begin{equation}\label{n2:eq:ls-all-character-variance}
+   V_q=\frac1{\varphi(q)}
+              \sum_{\substack{\chi\bmod q\\\chi\ne\chi_0}}|T(\chi)|^2 .
+ \end{equation}
+ 对任意整数 \(Q\ge2\)，素数模数满足
+ \begin{equation}\label{n2:eq:ls-prime-variance}
+    \sum_{\substack{p\le Q\\p\ \text{为素数}}}pV_p
+      \le (N-1+Q^2)\sum_{n\in I}|a_n|^2 .
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 按剩余类整理得 \(T(\chi)=\sum_{r\in U_q} A_q(r)\chi(r)\)。固定 \(r_0\in U_q\)，将此式乘以 \(\overline{\chi(r_0)}\)，对全体特征求和，再用式\eqref{n2:eq:finite-character-orthogonality}。除以 \(\varphi(q)\) 后得到 \(A_q(r_0)\)，其中主特征一项恰为 \(\mu_q\)。故对每个 \(r\in U_q\)，
+ \[
+ D_q(r)=\frac1{\varphi(q)}
+             \sum_{\substack{\chi\bmod q\\\chi\ne\chi_0}}
+                        \overline{\chi(r)}\,T(\chi).
+ \]
+ 取模平方并对 \(r\) 求和。由于 \(\sum_{r\in U_q}\overline{\chi(r)}\psi(r)\) 在 \(\chi\ne\psi\) 时为零，在 \(\chi=\psi\) 时为 \(\varphi(q)\)，只剩下各项 \(|T(\chi)|^2/\varphi(q)\)，这就得到式\eqref{n2:eq:ls-all-character-variance}。模素数 \(p\) 的非主特征全是本原特征，故 \(pV_p\) 正是乘法大筛中模 \(p\) 对应的一项。对 \(p\le Q\) 求和后用\cref{n2:thm:multiplicative-large-sieve}即可。
+\end{proof}
+
+对每个 \(q\ge2\)，在 \(D_q(r)\) 的展开中只保留本原特征，记所得函数为 \(D_q^*(r)\)。由同一个正交关系，乘法大筛给出
+\[
+ \sum_{2\le q\le Q}q\sum_{r\in U_q}|D_q^*(r)|^2
+    =\sum_{2\le q\le Q}\frac{q}{\varphi(q)}
+                         \sum_{\chi\bmod q}^{*}|T(\chi)|^2
+    \le (N-1+Q^2)\sum_{n\in I}|a_n|^2 .
+\]
+模素数 \(p\) 时 \(D_p^*=D_p\)。若 \(q\) 为合数，要恢复完整的 \(D_q\)，一般还须计入由较小导子诱导的非主特征。
+
+\begin{example}\label{n2:exm:ls-prime-composite-variance}
+ 对节首的模 \(5\) 计数，取 \(a_n=1\)，四个可逆类的偏差为 \(1/4,1/4,1/4,-3/4\)，所以 \(V_5=3/4\)。每个非主特征的完整周期和为零，因而 \(T(\chi)=\chi(1)+\chi(2)+\chi(3)=-\chi(4)\)。模平方相加共得 \(3\)，除以 \(4\) 恰为 \(V_5\)。
+
+ 再取 \(I=\{1,\dots,8\}\)，令 \(a_n=\chi_4(n)\)，其中 \(\chi_4\) 为模 \(4\) 的非主特征。模 \(8\) 的四个单位类 \(1,3,5,7\) 各有一项，权依次为 \(1,-1,1,-1\)，故 \(\mu_8=0,\ V_8=4\)。这些权在 \(U_8\) 上组成一个由模 \(4\) 诱导的实特征，与每个模 \(8\) 的本原特征正交。由于这个诱导特征等于自身的共轭，对所有模 \(8\) 的本原特征都有 \(T(\chi)=0\)，所以 \(D_8^*(r)\) 对所有 \(r\) 都为零。
+\end{example}
+
+\subsection{例外素数模的个数}
+\label{n2:subsec:1404:02}
+
+先固定阈值 \(t>0\)。若在 \(Q/2<p\le Q\) 中有一个素数满足 \(\max_{r\in U_p}|D_p(r)|\ge t\)，则它在式\eqref{n2:eq:ls-prime-variance}左边至少贡献 \(Qt^2/2\)。因此这样的素数至多有
+\[
+       \frac{2(N-1+Q^2)}{Qt^2}\sum_{n\in I}|a_n|^2
+\]
+个。若要求同一个模数上有若干个剩余类都超过阈值，每个这样的类都至少贡献 \(Qt^2/2\)。对区间中的计数，可用 \(N/p\) 作为阈值的单位，随后要求超过阈值的类占可逆类的某个固定比例。
+
+\begin{corollary}\label{n2:cor:ls-exceptional-primes}
+ 在\cref{n2:prop:ls-prime-variance}的条件下，取 \(0<\eta\le1\) 和 \(\lambda>0\)。记 \(\mathcal E\) 为满足下列条件的素数 \(p\le Q\) 所成的集合：至少有 \(\eta(p-1)\) 个可逆类 \(r\) 满足 \(|D_p(r)|\ge\lambda N/p\)。则
+ \[
+   |\mathcal E|
+      \le\frac{2(N-1+Q^2)}{\eta\lambda^2N^2}\sum_{n\in I}|a_n|^2 .
+ \]
+\end{corollary}
+\begin{proof}
+ 每个 \(p\in\mathcal E\) 的贡献至少为
+ \[
+ pV_p\ge p\,\eta(p-1)\left(\frac{\lambda N}{p}\right)^2
+       \ge \tfrac12\eta\lambda^2 N^2 .
+ \]
+ 将此下界对 \(\mathcal E\) 求和，再用式\eqref{n2:eq:ls-prime-variance}即可。
+\end{proof}
+
+例如用 \(a_n\) 表示 \(I\) 中任一子集的示性函数。取 \(2\le Q\le\sqrt N\)，则 \(\sum|a_n|^2\le N\)，故 \(|\mathcal E|\le4/(\eta\lambda^2)\)。固定偏差比例 \(\lambda\) 与受影响的剩余类比例 \(\eta\)，这个上界与区间长度及子集的选择都无关。对于很稀疏的子集，\(N/p\) 可能远大于实际平均 \(\mu_p\)；判断相对于 \(\mu_p\) 的偏差时，须把相应的阈值代回平方偏差式。
+
+\subsection{偏差在单个模数上的集中}
+\label{n2:subsec:1404:03}
+
+\begin{example}\label{n2:exm:ls-concentrated-modulus}
+ 固定奇素数 \(p\) 和正整数 \(L\)。在 \((0,Lp]\) 中只保留 \(n\equiv1\bmod p\) 的项，令这些项的系数为 \(1\)，其余系数为零。模 \(p\) 时，在可逆类 \(1\) 中，权重和为 \(L\)，其余可逆类的权重和都为零，所以
+ \[
+   V_p=\left(L-\frac L{p-1}\right)^2
+          +(p-2)\left(\frac L{p-1}\right)^2
+       =L^2\frac{p-2}{p-1}.
+ \]
+ 同样地，每个非主特征都给出 \(T(\chi)=L\)。取 \(Q=p\)，式\eqref{n2:eq:ls-prime-variance}的右端为 \((Lp-1+p^2)L\)。当 \(p\) 固定而 \(L\) 增大时，单个模数的 \(pV_p\) 与这个上界之比趋于 \((p-2)/(p-1)\)。先取较大的 \(p\)，再取足够大的 \(L\)，一个指定模数便能占去整个上界中任意接近于一的比例。
+\end{example}
+
+若要对一个指定特征估计无权短和，还能利用特征本身的乘法性。例如对模 \(p\) 的非主特征，取 \(N=\lfloor\sqrt p\rfloor\)。固定模数的模平方和公式\eqref{n2:eq:burgess-fixed-prime-mean}在区间 \((0,N]\) 给出个体上界 \(\sqrt{(p-1)N}\)，超过直接数项所得的 \(N\)。而\cref{n2:thm:burgess-prime}中取 \(r=2\)，得到 \(O_\varepsilon(p^{7/16+\varepsilon})\)，这个估计对每个起点都成立。固定 \(0<\varepsilon<1/16\) 时，它比 \(N\) 小一个幂次。对于上一例那样专门集中在一个剩余类的系数，由系数本身造成的偏差则要保留在均方和中。
+
+\subsection{长方形区间的双线性估计}
+\label{n2:subsec:1404:04}
+
+把素数权拆成卷积后，常会遇到形如 \(\alpha_m\beta_n\chi(mn)\) 的项。若 \(m,n\) 分别遍历两个固定区间，求和范围就是一个长方形。由特征的完全乘法性，双重和可写成两个特征和的乘积 \(A_\chi B_\chi\)。要对 \(|A_\chi B_\chi|\) 按特征加权求和，用一次 Cauchy--Schwarz 不等式，就只需分别估计 \(|A_\chi|^2\) 和 \(|B_\chi|^2\) 的加权和。
+
+\begin{proposition}\label{n2:prop:ls-bilinear-rectangle}
+ 设 \(I_1,I_2\) 分别由 \(U,V\) 个连续正整数组成，\(U,V\ge1\)，并在两个区间上分别给定复系数 \(\alpha_m,\beta_n\)。对整数 \(Q\ge1\)，有
+ \begin{equation}\label{n2:eq:ls-bilinear-rectangle}
+ \begin{aligned}
+ &\sum_{q\le Q}\frac q{\varphi(q)}
+    \sum_{\chi\bmod q}^{*}
+    \left|\sum_{\substack{m\in I_1\\n\in I_2}}
+                      \alpha_m\beta_n\chi(mn)\right|\\
+ &\qquad\le
+   \sqrt{(U-1+Q^2)(V-1+Q^2)}\,\|\alpha\|_2\|\beta\|_2 ,
+ \end{aligned}
+ \end{equation}
+ 其中 \(\|\alpha\|_2^2=\sum_{m\in I_1}|\alpha_m|^2\)，\(\|\beta\|_2\) 同样定义。
+\end{proposition}
+\begin{proof}
+ 令 \(A_\chi=\sum_{m\in I_1}\alpha_m\chi(m)\)，\(B_\chi=\sum_{n\in I_2}\beta_n\chi(n)\)。由完全乘法性，即使 \(mn\) 与 \(q\) 不互素，也有 \(\chi(mn)=\chi(m)\chi(n)\)，故双重和恰为 \(A_\chi B_\chi\)。记 \(w_q=q/\varphi(q)\)。对同一组 \((q,\chi)\) 用带权 Cauchy--Schwarz 不等式，得到
+ \[
+ \sum_{q\le Q}w_q\sum_{\chi\bmod q}^{*}|A_\chi B_\chi|
+ \le\left(\sum_{q\le Q}w_q\sum_{\chi\bmod q}^{*}|A_\chi|^2\right)^{1/2}
+     \left(\sum_{q\le Q}w_q\sum_{\chi\bmod q}^{*}|B_\chi|^2\right)^{1/2}.
+ \]
+ 对右端两个括号内的和分别应用\cref{n2:thm:multiplicative-large-sieve}，相应的区间长度为 \(U,V\)。将所得上界开平方再相乘即得结论。
+\end{proof}
+
+回到可逆剩余类的计数时，特征展开带有 \(1/\varphi(q)\) 的系数。若只取 \(Q/2<q\le Q\)，由于区间内 \(1/q\le 2/Q\)，式\eqref{n2:eq:ls-bilinear-rectangle}给出
+\[
+ \sum_{Q/2<q\le Q}\frac1{\varphi(q)}
+       \sum_{\chi\bmod q}^{*}|A_\chi B_\chi|
+ \le\frac2Q\sqrt{(U-1+Q^2)(V-1+Q^2)}\,\|\alpha\|_2\|\beta\|_2 .
+\]
+例如 \(U=V=K\ge4\)，系数模都至多为 \(1\)，并取 \(Q=\lfloor\sqrt K\rfloor\)。此时 \(\|\alpha\|_2,\|\beta\|_2\le\sqrt K\)，且 \(Q\asymp\sqrt K\)，故上式右端为 \(O(K^{3/2})\)。若对每个特征都用 \(|A_\chi B_\chi|\le K^2\)，再用本原特征数至多为 \(\varphi(q)\)，加到 \(Q\) 只得到 \(O(K^{5/2})\)。
+
+\ProseParagraphBreak
+
+若卷积带有截断条件 \(mn\le x\)，固定 \(m\) 后第二个变量的上限会变成 \(\lfloor x/m\rfloor\)，双重和就不能直接写作 \(A_\chi B_\chi\)。\secref{n2:sec:1601}将把素数权分解成卷积，\secref{n2:sec:1602}用 Perron 积分分离条件 \(mn\le x\) 中的两个变量，再在各个长方形上应用乘法大筛。\secref{n2:sec:1603}将另行估计小导子的贡献，并计入重复诱导的权重，从而控制各模数下等差数列中的素数计数偏差。

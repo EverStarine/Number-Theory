@@ -1,0 +1,194 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1924 至 1933 行。
+
+\section{双线性特征和的均值}
+\label{n2:sec:1602}
+
+若在一个长方形内对 \(\alpha_m\beta_n\chi(mn)\) 求和，范围允许 \(m,n\) 各自在自己的区间内变化。因此利用 \(\chi(mn)=\chi(m)\chi(n)\)，便能把它写成两个一元和的乘积。加入 \(mn\le y\) 后，原来 \(N<n\le2N\) 的范围就要缩为 \(N<n\le\min(2N,\lfloor y/m\rfloor)\)。一旦上限随 \(m\) 改变，原来的两个一元和就不能直接相乘了。
+
+\ProseParagraphBreak
+
+为恢复变量分离，用 Perron 积分表示条件 \(mn\le y\) 的示性函数。积分中的 \((y/(mn))^s\) 可分解为 \(y^s m^{-s}n^{-s}\)。因此先对含 \(y\) 的因子取上界，再在两个一元和上分别用大筛，便能对每个特征各自选取的截断端点给出同一个估计。实际取积分时会把 \(y\) 换成半整数 \(\lfloor y\rfloor+1/2\)，以便统一控制截断误差。
+
+\subsection{双曲线下的分块求和}
+\label{n2:subsec:1602:01}
+
+以下设 \(x\ge3\)，记 \(L=\log(2x)\)。对正整数 \(M,N\)，令 \(I_M=(M,2M]\cap\mathbb Z,\ I_N=(N,2N]\cap\mathbb Z\)。分割双曲线下的求和范围时，再从 \(1,2,4,\dots\) 中取 \(M,N\)。对支集分别在这两个区间上的复系数，写
+\[
+ H_\chi(y)\coloneqq
+  \sum_{\substack{m\in I_M,\ n\in I_N\\mn\le y}}
+       \alpha_m\beta_n\chi(mn).
+\]
+若卷积还有条件 \(m>U,\ n>V\)，把不符合条件的 \(\alpha_m,\beta_n\) 分别置零即可。对于 \(0\le y\le x\)，块内有项须有 \(MN<x\)。若这些项还满足 \(m>U,\ n>V\)，则 \(2M>U,\ 2N>V\)。用 \(2\) 的幂来分块时，每个大于 \(1\) 的整数恰属一个区间。由于 \(m,n\le x\)，两个变量各有 \(O(L)\) 个区间，共至多 \(O(L^2)\) 个块。
+
+\begin{example}\label{n2:exm:bv-hyperbola-block}
+ 取 \(M=N=4,\ y=42\)。在\cref{n2:fig:bv-cut-block}中从左向右看，固定 \(m=5,6,7,8\) 时各有 \(4,3,2,1\) 个允许的 \(n\)。其中 \((6,7)\) 与 \((7,6)\) 都在双曲线上。若将端点改为 \(42+\tfrac12\)，十个入选的格点保持不变，而每个整数乘积与新端点的距离都至少为 \(1/2\)。
+\end{example}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1.22cm,y=.72cm,font=\small]
+   \draw[gray!35] (5,5) grid (8,8);
+   \draw[->] (4.45,4.45)--(8.65,4.45) node[right]{\(m\)};
+   \draw[->] (4.45,4.45)--(4.45,8.75) node[above]{\(n\)};
+   \foreach \k in {5,6,7,8}{
+     \draw (\k,4.45)--(\k,4.34) node[below]{\(\k\)};
+     \draw (4.45,\k)--(4.38,\k) node[left]{\(\k\)};
+   }
+   \draw[thick,blue!55!black,domain=4.9:8.4,samples=45]
+       plot (\x,{42/\x});
+   \foreach \m in {5,6,7,8}{
+     \foreach \n in {5,6,7,8}{
+       \ifnum\numexpr\m*\n\relax>42\relax
+         \draw[draw=gray,fill=white] (\m,\n) circle[radius=2.2pt];
+       \else
+         \fill[blue!55!black] (\m,\n) circle[radius=2.35pt];
+       \fi
+     }
+   }
+ \end{tikzpicture}
+ \caption[卷积块中的双曲线截断]{在 \(I_4\times I_4\) 内，实心点满足 \(mn\le42\)，空心点满足 \(mn>42\)。}
+ \label{n2:fig:bv-cut-block}
+\end{figure}
+
+\subsection{用 Perron 积分分离变量}
+\label{n2:subsec:1602:02}
+
+对 \(0\le y\le x\)，令 \(Y=\lfloor y\rfloor+1/2\)。对每个整数 \(k\)，都有 \(k\le y\) 当且仅当 \(k<Y\)，并且 \(|Y-k|\ge1/2\)。取 \(c=1/L,\ T=(2x)^4\)。在 \(MN\le x\) 的块中，乘积 \(k=mn\) 至多为 \(4x\)，而 \(Y\le x+1/2\)。由中值定理，
+\[
+  |\log(Y/k)|\ge\frac{|Y-k|}{\max(Y,k)}
+                    \ge\frac1{8x}.
+\]
+又有 \((Y/k)^c\le(2x)^c=e\)。在\cref{n2:lem:perron-kernel}中取自变量 \(Y/k\)，便得到对整个块和所有端点一致的公式
+\[
+ \mathbf1_{k\le y}
+   =\frac1{2\pi}\int_{-T}^T
+       \frac{(Y/k)^{c+it}}{c+it}\,\mathrm dt +O(x/T).
+\]
+半整数端点保证整个块中每个乘积都有同一个截断误差界。
+
+\ProseParagraphBreak
+
+令 \(s=c+it\)，定义 \(A_\chi(s)=\sum_{m\in I_M}\alpha_m\chi(m)m^{-s}\)，
+\(B_\chi(s)=\sum_{n\in I_N}\beta_n\chi(n)n^{-s}\)。把示性函数的积分公式代入 \(H_\chi(y)\) 的定义，利用 \((mn)^{-s}=m^{-s}n^{-s}\) 和 \(\chi(mn)=\chi(m)\chi(n)\)，得
+\begin{equation}\label{n2:eq:bv-cut-separation}
+ H_\chi(y)=\frac1{2\pi}\int_{-T}^T
+   \frac{Y^{s}A_\chi(s)B_\chi(s)}{s}\,\mathrm dt
+  +O\!\left(\frac{x\sqrt{MN}}T\|\alpha\|_2\|\beta\|_2\right).
+\end{equation}
+估计误差时，两列系数分别用 \(\sum_{I_M}|\alpha_m|\le\sqrt M\|\alpha\|_2\) 和 \(\sum_{I_N}|\beta_n|\le\sqrt N\|\beta\|_2\)。积分里只有 \(Y^s\) 依赖端点，而 \(|Y^s|\le e\)。取绝对值后，所得积分界对全部 \(y\) 都适用。
+
+\subsection{长方形上的乘法大筛}
+\label{n2:subsec:1602:03}
+
+取 \(1\le R\le\sqrt x\)，只考察 \(R<r\le2R\) 中模 \(r\) 的本原特征。对固定的 \(t\)，先看
+\[
+ \sum_{R<r\le2R}\frac1{\varphi(r)}
+              \sum_{\chi\bmod r}^{*}|A_\chi(s)B_\chi(s)|.
+\]
+因 \(r>R\)，可把权 \(1/\varphi(r)\) 换成较大的 \(r/(R\varphi(r))\)。提出 \(1/R\)，把非负项的求和范围扩大到 \(r\le\lfloor2R\rfloor\)，就可用\cref{n2:prop:ls-bilinear-rectangle}。取 \(Q=\lfloor2R\rfloor\)，两列系数分别为 \(\alpha_m m^{-s}\) 和 \(\beta_n n^{-s}\)。由于 \(c>0\)，它们的范数分别不超过 \(\|\alpha\|_2,\|\beta\|_2\)，故
+\begin{equation}\label{n2:eq:bv-fixed-height}
+ \sum_{R<r\le2R}\frac1{\varphi(r)}
+   \sum_{\chi\bmod r}^{*}|A_\chi(s)B_\chi(s)|
+ \ll \frac{\sqrt{(M+R^2)(N+R^2)}}R\,
+                    \|\alpha\|_2\|\beta\|_2 .
+\end{equation}
+隐常数与 \(t\) 无关。这里的星号表示只对本原特征求和。把导子限制在 \(R<r\le2R\) 所得到的因子 \(1/R\) 将一直保留到最后。
+
+\subsection{双曲线截断的大筛估计}
+\label{n2:subsec:1602:04}
+
+\begin{lemma}\label{n2:lem:bv-hyperbola-large-sieve}
+ 设 \(x\ge3,\ 1\le R\le\sqrt x\)，\(M,N\) 为正整数且 \(MN\le x\)。在 \(I_M,I_N\) 上给定复系数 \(\alpha,\beta\)。对上面定义的截断和 \(H_\chi(y)\)，有
+ \[
+  \sum_{R<r\le2R}\frac1{\varphi(r)}
+      \sum_{\chi\bmod r}^{*}\max_{0\le y\le x}|H_\chi(y)|
+  \ll \frac{\log(2x)}R\sqrt{(M+R^2)(N+R^2)}\,
+                \|\alpha\|_2\|\beta\|_2 .
+ \]
+ 隐常数为绝对常数。
+\end{lemma}
+\begin{proof}
+ 对每个 \(\chi\)，在式\eqref{n2:eq:bv-cut-separation}中用三角不等式估计积分，再用 \(|Y^s|\le e\)。所得上界不含 \(y\)，因而也控制 \(\max_{0\le y\le x}|H_\chi(y)|\)。将各个特征的估计相加，然后把固定 \(t\) 时的和用式\eqref{n2:eq:bv-fixed-height}控制。分 \(0\le |t|\le c\) 与 \(c<|t|\le T\) 两段积分，有
+ \[
+   \int_{-T}^T\frac{\mathrm dt}{|c+it|}
+           \le 2+2\log(T/c)\ll L .
+ \]
+剩下的是截断误差。每个 \(r\) 至多有 \(\varphi(r)\) 个本原特征，乘权 \(1/\varphi(r)\) 后合计至多为 \(1\)。加过所有 \(r\) 后，式\eqref{n2:eq:bv-cut-separation}中乘在 \(\|\alpha\|_2\|\beta\|_2\) 前的误差系数为 \(O(Rx\sqrt{MN}/T)=O(x^{-2})\)。而 \(\sqrt{(M+R^2)(N+R^2)}/R\ge R\ge1\)，故这笔误差也由所写上界控制。
+\end{proof}
+
+\subsection{诱导特征的素数幂修正}
+\label{n2:subsec:1602:05}
+
+等差数列的正交展开包含模 \(q\) 的全部特征。要用只对本原特征求和的大筛，须先比较 \(\psi(y,\chi)=\sum_{n\le y}\Lambda(n)\chi(n)\) 与其本原特征所对应的和。由\cref{n2:thm:dirichlet-inducing-primitive}，每个模 \(q\) 的 \(\chi\) 都由唯一一个模 \(r\) 的本原特征 \(\chi^*\) 诱导，且 \(r\mid q\)。若素数 \(p\) 整除 \(q\) 而不整除 \(r\)，就有 \(\chi(p)=0\) 而 \(\chi^*(p)\ne0\)，这会使两笔和在 \(p\) 的各次幂上不同。
+
+\begin{lemma}\label{n2:lem:bv-imprimitive-prime-powers}
+ 设模 \(q\) 的特征 \(\chi\) 由模 \(r\) 的本原特征 \(\chi^*\) 诱导。对 \(x\ge3,\ 0\le y\le x\)，有
+ \begin{align*}
+  \psi(y,\chi^*)-\psi(y,\chi)
+     &=\sum_{\substack{p\mid q\\p\nmid r}}
+                \log p\sum_{\substack{j\ge1\\p^j\le y}}\chi^*(p)^j ,\\
+  \bigl|\psi(y,\chi^*)-\psi(y,\chi)\bigr|
+        &\le\omega(q)\log x .
+ \end{align*}
+ 其中 \(\omega(q)\) 为 \(q\) 的不同素因子数，\(\omega(1)=0\)。
+\end{lemma}
+\begin{proof}
+ 仅素数幂 \(p^j\) 有非零的 \(\Lambda\) 权。若 \(p\nmid q\)，两特征在 \(p^j\) 上一致；若 \(p\mid r\)，两者都在 \(p^j\) 上为零。其余素数满足 \(p\mid q,\ p\nmid r\)，只有 \(\chi^*(p)^j\) 留下。每个这样的 \(p\) 至多贡献 \(\lfloor\log x/\log p\rfloor\log p\)，于是得到估计。\(r=1\) 时同一证明给出主特征的修正。
+\end{proof}
+
+\begin{example}\label{n2:exm:bv-induced-twelve}
+ 模 \(4\) 的非主特征 \(\chi^*\) 在 \(3\) 上取 \(-1\)。将它诱导到模 \(12\) 得 \(\chi\)，多出一个需要删去的素数 \(3\)。当 \(y=20\) 时，\(3,9\) 两项的加权和为 \(({-1}+1)\log3=0\)，两个 \(\psi\) 相等。到 \(y=28\) 时又有 \(27\) 这一项，故 \(\psi(28,\chi^*)-\psi(28,\chi)=-\log3\)。模数中已有的素数 \(2\) 在两次计数中都没有贡献。
+\end{example}
+
+\subsection{I 型和的逐个估计}
+\label{n2:subsec:1602:06}
+
+在\cref{n2:prop:vaughan-identity}中取 \(U=V=x^{1/10}\)，仍设 \(1\le R\le\sqrt x\)。若 \(R<r\le2R\) 且 \(\chi\bmod r\) 本原，因 \(r>1\)，此特征非主。又因 \(r\le2\sqrt x\)，有 \(\log(2r)\ll L\)。由\cref{n2:thm:polya-vinogradov}，在全部 \(1\le w\le x\) 上有
+\[
+    \left|\sum_{n\le w}\chi(n)\right|\ll\sqrt R\,L .
+\]
+从而\hyperref[n2:sec:1601]{上一节}由部分求和得到的 I 型界 \((2U+UV)LC_\chi^*(x)\) 给出 \(O(UV\sqrt R\,L^2)\)，且对所有 \(y\) 一致。单独的 \(\Lambda_{\le V}\) 项绝对值至多为 \(VL\)。在 \(y<1\) 时各项都是空和。
+
+\subsection{II 型和的分块上界}
+\label{n2:subsec:1602:07}
+
+在 II 型和中，两列系数分别为 \(b_m=\sum_{d\mid m,\,d>U}\mu(d)\) 和 \(\Lambda(n)\)。将它们限制在 \(I_M,I_N\) 内，并将 \(m\le U,\ n\le V\) 的对应系数置零，所得系数记为 \(\alpha,\beta\)。由\cref{n2:lem:vaughan-coefficients}的平方和界及 \(\Lambda(n)\le\log n\)，在每个可能贡献的块上均有
+\[
+     \|\alpha\|_2^2\ll M L^3,\qquad
+     \|\beta\|_2^2\ll N L^2 .
+\]
+这里 \(M,N\le x\)，故 \(n\le2N\) 时有 \(\log n\le L\)。将这两个界的平方根代入\cref{n2:lem:bv-hyperbola-large-sieve}，可知一个非空块在导子和本原特征上的加权和不超过下式的某个绝对常数倍
+\[
+   \frac{L^{7/2}}{R}\sqrt{MN(M+R^2)(N+R^2)}.
+\]
+由 \(\sqrt{M+R^2}\le\sqrt M+R\) 以及对 \(N\) 的同一不等式，去掉 \(L^{7/2}\) 后，上式至多为
+\begin{equation}\label{n2:eq:bv-four-sizes}
+  \frac{MN}{R}+M\sqrt N+N\sqrt M+R\sqrt{MN}.
+\end{equation}
+因为 \(MN\le x\) 而 \(M,N>x^{1/10}/2\)，中间两项分别满足 \(M\sqrt N=MN/\sqrt N\ll x^{19/20}\)、\(N\sqrt M\ll x^{19/20}\)。首尾两项分别至多是 \(x/R\)、\(R\sqrt x\)。由三角不等式，即使各块的和在不同端点达到最大，把各块的最大值相加仍然控制整个最大值。块数为 \(O(L^2)\)，所以总对数因子至多为 \(O(L^{11/2})\)。
+
+\ProseParagraphBreak
+
+每个模数 \(r\) 下的本原特征各带权 \(1/\varphi(r)\)，合计至多为 \(1\)，故整个导子区间内的总权为 \(O(R)\)。将\hyperref[n2:subsec:1602:06]{上一小节}的两个 I 型和的上界按此权求和，得到 \(O(UV R^{3/2}L^2)\)。此时 \(UV=x^{1/5}\)，而 \(R^{3/2}\le x^{3/4}\)，故 \(UVR^{3/2}\le x^{19/20}\)。短项的总贡献 \(O(RVL)\) 也在这个范围内。这样，\(x^{19/20}\) 同时控制了 I 型和中的 \(UVR^{3/2}\) 和 II 型和中的两个混合项。II 型和还须保留来自导子范围两端的 \(x/R\) 和 \(R\sqrt x\)。
+
+\subsection{素数幂权特征和的导子均值}
+\label{n2:subsec:1602:08}
+
+\begin{theorem}\label{n2:thm:bv-conductor-block}
+ 设 \(x\ge3,\ 1\le R\le\sqrt x\)，记 \(L=\log(2x)\) 及 \(\psi(y,\chi)=\sum_{n\le y}\Lambda(n)\chi(n)\)。令
+ \[
+   W(R)\coloneqq\sum_{R<r\le2R}\frac1{\varphi(r)}
+                  \sum_{\chi\bmod r}^{*}\max_{0\le y\le x}|\psi(y,\chi)|.
+ \]
+ 其中星号表示只对本原特征求和。则有如下估计，隐常数为绝对常数。
+ \begin{equation}\label{n2:eq:bv-conductor-block}
+   W(R)\ll \left(\frac{x}{R}+x^{19/20}+R\sqrt x\right)L^6 .
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ 对每个特征在 \(\psi(y,\chi)\) 中代入\cref{n2:prop:vaughan-identity}，将四项分别在 \(0\le y\le x\) 上取模的最大值，再按定义中的权求和。单独的短项和两个 I 型和共贡献 \(O(x^{19/20}L^2)\)。余下的 II 型和按式\eqref{n2:eq:bv-four-sizes}逐块估计，总贡献为
+ \(O\bigl((x/R+x^{19/20}+R\sqrt x)L^{11/2}\bigr)\)。因 \(L\ge1\)，合并即得结论。
+\end{proof}
+
+式\eqref{n2:eq:bv-conductor-block}中的 \(x/R\) 要在 \(R\) 超过一定的对数幂后才给出所需的节省，\(R\sqrt x\) 则限制了 \(R\) 接近 \(\sqrt x\) 的程度。\hyperref[n2:sec:1603]{下一节}先处理不足这个对数幂的小导子，再计算一个本原特征在各个诱导模数上所带的总权。

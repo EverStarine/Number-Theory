@@ -1,0 +1,147 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 20.3 次数零类群与 \(\zeta\) 函数
+% 纲要位置：数论计划纲要.md，第 1028 行。
+
+\section{次数零类群与 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数}
+\label{n1:sec:2003}
+
+在 \(\mathbb F_q(T)\) 中，怎样列出所有次数为 \(n\ge0\) 的有效除子？先任取一个次数 \(j\le n\) 的首一多项式，用它的不可约因子及重数记录有限部分，再把余下的次数 \(n-j\) 放在无穷位置。每个有效除子都恰好出现一次。
+
+\ProseParagraphBreak
+
+在一般函数域中，可以按除子类计数。对每个非零 \(f\in L(D)\)，\(D+(f)\) 都是与 \(D\) 同类的有效除子。哪些函数给出同一个代表？算清每个代表出现的次数，就能用 Riemann--Roch 公式求出这一类中有效除子的个数。
+
+% 纲要位置：数论计划纲要.md，第 1030 行。
+\subsection{除子类中的有效代表}
+\label{n1:subsec:2003:01}
+
+设 \(K\) 为全常数域 \(k=\mathbb F_q\)、亏格 \(g\) 的一元函数域。主除子次数为零，所以次数只依赖于除子类。记 \(\operatorname{Pic}(K)\) 中次数为 \(n\) 的类所成的集合为 \(\operatorname{Pic}^n(K)\)。其中 \(\operatorname{Pic}^0(K)\) 是次数映射的核，称为\term[cishulingleiqun]{次数零除子类群}[degree-zero divisor class group]。
+
+\begin{lemma}\label{n1:lem:effective-in-divisor-class}
+	设 \(D\) 为 \(K\) 的一个除子，\(\ell(D)=\dim_k L(D)\)。与 \(D\) 线性等价的有效除子共有
+	\begin{equation}\label{n1:eq:effective-in-divisor-class}
+		\frac{q^{\ell(D)}-1}{q-1}
+	\end{equation}
+	个。当 \(\deg D\ge g\) 时，至少有一个这样的代表。
+\end{lemma}
+\begin{proof}
+	每个非零 \(f\in L(D)\) 给出有效除子 \(D+(f)\)，而同类的有效除子均由此得到。两个函数 \(f_1,f_2\) 确定同一个除子，当且仅当 \((f_1/f_2)=0\)。由\cref{n1:prop:function-field-principal-divisor}，这等价于 \(f_1/f_2\in k^\times\)。于是每个有效代表对应于 \(L(D)\) 的一条 \(k\)-直线。把非零向量数除以每条直线的非零向量数，即得式~\eqref{n1:eq:effective-in-divisor-class}。再由\cref{n1:thm:function-field-riemann-roch}，\(\ell(D)\ge\deg D+1-g\)，得到代表存在的充分条件。
+\end{proof}
+
+当 \(n>2g-2\) 时，由\cref{n1:cor:canonical-degree-and-vanishing}，每个次数为 \(n\) 的除子 \(D\) 都有 \(\ell(D)=n+1-g\)，所以同一次数的每个类都有同样多的有效代表。
+
+% 纲要位置：数论计划纲要.md，第 1031 行。
+\subsection{次数零类群有限性}
+\label{n1:subsec:2003:02}
+
+对每个整数 \(b\ge1\)，\(K\) 中次数至多为 \(b\) 的位置只有有限多个。事实上，由\cref{n1:lem:separating-transcendence-element}取分离超越元 \(x\)。在 \(k(x)\) 中只需考虑无穷位置和次数至多为 \(b\) 的首一不可约多项式，这样的底域位置只有有限多个。\(K\) 的每个位置限制后，其下方位置的次数都不超过原次数，而每个底域位置只有有限多个延拓。特别地，固定 \(n\ge1\)，次数为 \(n\) 的有效除子只用到次数不超过 \(n\) 的位置，且每个位置 \(v\) 的重数至多为 \(\lfloor n/\deg v\rfloor\)。当 \(n=0\) 时，唯一的有效除子是零除子。
+
+\begin{proposition}\label{n1:prop:function-field-class-number}
+	全常数域为 \(k=\mathbb F_q\) 的一元函数域 \(K\) 的次数零除子类群有限。记其阶为 \(h_K\)，则对一切整数 \(n\)，都有 \(\#\operatorname{Pic}^n(K)=h_K\)。
+\end{proposition}
+\begin{proof}
+	由\subsecref{n1:subsec:1702:05}的 F.~K.~Schmidt 一次除子存在定理，取 \(\deg B=1\) 的除子 \(B\)。这里允许 \(B\) 有负系数。平移 \([D]\mapsto[D+gB]\) 给出 \(\operatorname{Pic}^0(K)\) 到 \(\operatorname{Pic}^g(K)\) 的双射。由\cref{n1:lem:effective-in-divisor-class}，每个次数为 \(g\) 的类都有有效代表；上段已证这些代表总共只有有限多个。于是 \(h_K\) 有限。再用 \(nB\) 作平移，即得对所有 \(n\) 的断言。
+\end{proof}
+
+在亏格零的情形，每个次数零的类已有有效代表，故只能是零类，\(h_K=1\)。在亏格一的情形，次数为一的每个类都有 \(\ell(D)=1\)，故有且只有一个有效代表。一次有效除子必是一次位置，所以这时 \(h_K\) 恰等于一次位置数。
+
+% 纲要位置：数论计划纲要.md，第 1032 行。
+\subsection{有效除子生成函数}
+\label{n1:subsec:2003:03}
+
+记 \(A_n\) 为 \(K\) 中次数为 \(n\) 的有效除子数，并约定 \(n<0\) 时 \(A_n=0\)。定义 \(K\) 的\term[hanshuyuzetahanshu]{函数域 \(\zeta\) 函数}[zeta function of a function field]为生成函数
+\begin{equation}\label{n1:eq:function-field-zeta-euler}
+	Z_K(u)=\sum_{n\ge0}A_n u^n
+	      =\prod_v(1-u^{\deg v})^{-1}.
+\end{equation}
+\symidx{\(Z_K(u)\)：整体函数域的 \(\zeta\) 函数}第二个等号是有效除子按位置唯一分解的结果。第 \(v\) 个因子中取出 \(u^{j\deg v}\) 就是在有效除子中给 \(v\) 指定重数 \(j\)。计算任一固定次数的系数只用到有限多个位置，故这个等号首先是 \(\mathbb Z[[u]]\) 中的恒等式。
+
+把\cref{n1:lem:effective-in-divisor-class}在 \(\operatorname{Pic}^n(K)\) 上求和，得到
+\begin{equation}\label{n1:eq:function-field-high-degree-count}
+	A_n=h_K\,\frac{q^{n+1-g}-1}{q-1}\qquad(n\ge0,\ n>2g-2).
+\end{equation}
+特别地 \(A_n=O(q^n)\)，隐含常数只依赖于 \(K\)。在 \(|u|<1/q\) 内，幂级数绝对收敛。又因次数为 \(d\) 的位置数不超过 \(A_d\)，\(\sum_v |u|^{\deg v}\) 在此圆盘内收敛，Euler 乘积也绝对收敛。取 \(u=q^{-s}\)，就得到以 \(q^{\deg D}\) 为除子范数的 Dirichlet 级数。当 \(\operatorname{Re}s>1\) 时，\(|q^{-s}|<1/q\)，所以这个级数绝对收敛。
+
+\begin{example}\label{n1:exm:zeta-rational-function-field}
+	在 \(K=\mathbb F_q(T)\) 中，一个有效除子的有限部分由某个首一多项式的各个零点按重数相加得到。若这部分次数为 \(j\)，共有 \(q^j\) 种取法，剩余的次数 \(n-j\) 全部放在无穷位置。故 \(A_n=1+q+\cdots+q^n\)，求和得
+	\[
+		Z_{\mathbb F_q(T)}(u)=\frac{1}{(1-u)(1-qu)}.
+	\]
+	在一般函数域中，式~\eqref{n1:eq:function-field-high-degree-count}表明，大次数尾项仍由两列几何级数组成。亏格和小次数的有效除子将改变上式的分子。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1033 行。
+\subsection{\texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的有理性与函数方程}
+\label{n1:subsec:2003:04}
+
+取典范除子 \(W\)，写 \(r=2g-2=\deg W\)。对次数为 \(n\) 的除子 \(D\)，映射 \([D]\mapsto[W-D]\) 在次数 \(n\) 和 \(r-n\) 的类之间给出双射。Riemann--Roch 公式中的两项维数相差 \(n+1-g\)。先把它们代入式~\eqref{n1:eq:effective-in-divisor-class}，再在所有次数为 \(n\) 的类上求和，即得
+\begin{equation}\label{n1:eq:function-field-complementary-counts}
+	A_n=q^{n+1-g}A_{r-n}
+	     +h_K\,\frac{q^{n+1-g}-1}{q-1}\qquad(n\in\mathbb Z).
+\end{equation}
+这条关系也适用于负的 \(n\)，此时左边为零。当 \(n>r\) 时，它给出刚才的大次数公式；中间各次则按 \(n\) 与 \(r-n\) 配对。
+
+\begin{theorem}\label{n1:thm:function-field-zeta-functional}
+	设 \(K\) 为全常数域 \(\mathbb F_q\)、亏格 \(g\) 的一元函数域。存在 \(P_K\in\mathbb Z[u]\)，其次数为 \(2g\)，常数项为 \(1\)，满足
+	\[
+		Z_K(u)=\frac{P_K(u)}{(1-u)(1-qu)},\qquad
+		P_K(u)=q^g u^{2g}P_K\bigl(1/(qu)\bigr).
+	\]
+	此外 \(P_K(1)=h_K\)，而 \(Z_K\) 作为有理函数满足
+	\[
+		Z_K(u)=(qu^2)^{g-1}Z_K\bigl(1/(qu)\bigr).
+	\]
+\end{theorem}
+\begin{proof}
+	先在形式幂级数中令 \(P_K=(1-u)(1-qu)Z_K\)。对一切整数 \(n\) 写
+	\[
+		c_n=A_n-(1+q)A_{n-1}+qA_{n-2}.
+	\]
+	非负的 \(n\) 给出 \(P_K\) 的整系数，负的 \(n\) 给出零。将式~\eqref{n1:eq:function-field-complementary-counts}用于右边的三项。含 \(h_K\) 的三项相加得零，因为数列 \(q^n\) 与常数列 \(1\) 分别满足这个差分关系。其余三项给出
+	\[
+		c_n=q^{n-g}
+		\bigl(qA_{2g-n-2}-(1+q)A_{2g-n-1}+A_{2g-n}\bigr)
+		=q^{n-g}c_{2g-n}.
+	\]
+	所以 \(n>2g\) 时 \(c_n=0\)，而 \(c_0=A_0=1\)、\(c_{2g}=q^g\)。这证明了多项式的次数和系数对称式。将对称式除以相应分母，就得到 \(Z_K\) 的函数方程。
+
+	最后取 \(M=\max(0,2g-1)\)。按式~\eqref{n1:eq:function-field-high-degree-count}，\(Z_K\) 从 \(M\) 开始的尾项等于
+	\[
+		\frac{h_K}{q-1}
+		\left(q^{1-g}\frac{(qu)^M}{1-qu}
+		      -\frac{u^M}{1-u}\right).
+	\]
+	乘以 \((1-u)(1-qu)\) 并令 \(u=1\)，次数小于 \(M\) 的有限和及第一项都消失，第二项的值为 \(h_K\)。这就证明了类数公式 \(P_K(1)=h_K\)。由对称性又有 \(P_K(1/q)=q^{-g}h_K\)，故两个分母零点都是单极点。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1034 行。
+% 纲要条目：Hasse–Weil 界
+\subsection{Hasse–Weil 界}
+\label{n1:subsec:2003:05}
+
+为了读出有理点数，把 \(P_K(u)\) 在 \(\mathbb C\) 上写成 \(\prod_{i=1}^{2g}(1-\alpha_i u)\)，按重数列出倒根 \(\alpha_i\)。令 \(C\) 是 \(K\) 的光滑射影曲线，\(N_m=\#C(\mathbb F_{q^m})\)。一个次数为 \(d\) 的闭点在 \(\mathbb F_{q^m}\) 上的点对应于其剩余域到 \(\mathbb F_{q^m}\) 的 \(k\)-嵌入，因而在 \(d\mid m\) 时贡献 \(d\) 个点，其余情形贡献零。由式~\eqref{n1:eq:function-field-zeta-euler}作形式对数微分可得
+\[
+	\frac{u Z_K'(u)}{Z_K(u)}
+	=\sum_v\frac{(\deg v)u^{\deg v}}{1-u^{\deg v}}
+	=\sum_{m\ge1} N_m u^m.
+\]
+对\cref{n1:thm:function-field-zeta-functional}的分式作同样的运算，比较 \(u^m\) 的系数，得到
+\begin{equation}\label{n1:eq:function-field-point-count}
+	N_m=q^m+1-\sum_{i=1}^{2g}\alpha_i^m.
+\end{equation}
+函数方程将每个倒根 \(\alpha\) 配以 \(q/\alpha\)。这一对称性只规定配对的乘积。例如 \(1+5u+5u^2\) 满足 \(P(u)=5u^2P(1/(5u))\)，其两个倒根却是绝对值不同的实数 \((-5\pm\sqrt5)/2\)。
+
+\ProseParagraphBreak
+
+对全常数域为 \(\mathbb F_q\) 的函数域，其 \(\zeta\) 分子 \(P_K\) 满足更强的限制。\term[HasseWeildingli]{Hasse--Weil 定理}[Hasse--Weil theorem]断言每个倒根都满足 \(\lvert\alpha_i\rvert=\sqrt q\)。\footnote{安德烈·韦伊（André Weil，1906--1998）证明了有限域上光滑射影曲线的 Riemann 假设。}这里使用这条独立的曲线定理，证明见\cite[定理~5.2.1，第~197~页起]{Stichtenoth-FunctionFields}。将其代入式~\eqref{n1:eq:function-field-point-count}并取绝对值，立即得到
+\begin{equation}\label{n1:eq:function-field-weil-bound}
+	\bigl|N_m-(q^m+1)\bigr|\le 2g\,q^{m/2}\qquad(m\ge1).
+\end{equation}
+
+\begin{example}\label{n1:exm:zeta-elliptic-five}
+	再看\cref{n1:exm:rr-elliptic-five}的亏格一曲线 \(E:y^2=x^3-x\)。当 \(x=0,1,2,3,4\) 时，方程在 \(\mathbb F_5\) 中分别有 \(1,1,2,2,1\) 个 \(y\) 值。加上无穷远点，得 \(N_1=8\)。由\cref{n1:thm:function-field-zeta-functional}，分子的常数项为 \(1\)，二次项为 \(5u^2\)。其一次项由 \(A_1=N_1\) 决定，系数为 \(8-(5+1)=2\)，故
+	\[
+		Z_K(u)=\frac{1+2u+5u^2}{(1-u)(1-5u)},\qquad h_K=P_K(1)=8 .
+	\]
+	倒根为 \(-1+2i,-1-2i\)，模长均为 \(\sqrt5\)。它们的平方和为 \(-6\)，所以 \(N_2=25+1+6=32\)。其中一次位置贡献 \(8\) 个点，剩余 \(24\) 个点每两个来自同一个二次位置，故 \(E\) 有 \(12\) 个二次位置。
+\end{example}

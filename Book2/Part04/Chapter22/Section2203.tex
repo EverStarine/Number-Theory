@@ -1,0 +1,153 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2162 至 2167 行。
+
+\section{素因子个数的正常阶}
+\label{n2:sec:2203}
+
+均值给出了素因子个数的中心位置，还需要估计多数整数离它有多远。\hyperref[n2:sec:2202]{上一节}求出了两种素因子个数的方差。这里把二阶估计推广到任意可加函数，再用同一个不等式说明偏差大的整数有多少。
+
+\ProseParagraphBreak
+
+一个素数 \(p\) 在 \(n\) 中恰好出现 \(a\ge1\) 次时，对 \(\omega\) 贡献 \(1\)，对 \(\Omega\) 贡献 \(a\)。一般的可加函数可以为每个 \(p^a\) 指定不同的贡献。估计平方偏差时，要区分两条精确整除条件所用的素数：\(v_2(n)=1\) 与 \(v_2(n)=2\) 互斥，\(v_2(n)=1\) 与 \(v_3(n)=2\) 则可能同时成立。以下分别数出这两类条件对二阶矩的贡献。
+
+\subsection{精确整除指标的二阶矩}
+\label{n2:subsec:2203:01}
+
+设 \(N\ge2\) 为整数，以下的概率和期望都对 \(1\le n\le N\) 取均匀平均。给定素数幂 \(q=p^a\)，其中 \(a\ge1\)，用 \(q\parallel n\) 表示 \(p^a\mid n\) 且 \(p^{a+1}\nmid n\)。记
+\[
+  J_q(n)=\mathbf1_{q\parallel n},\qquad
+  w_q=\frac{1-1/p}{q}.
+\]
+从 \(q\) 的倍数中删去 \(pq\) 的倍数，便有
+\[
+  \mathbb E_N J_q
+   =\frac{\lfloor N/q\rfloor-\lfloor N/(pq)\rfloor}{N}
+   =w_q+O(1/N).
+\]
+另取素数 \(\ell\) 与整数 \(b\ge1\)，令 \(r=\ell^b\)。若 \(\ell\ne p\)，则 \(J_qJ_r\) 是从 \(qr\) 的倍数中同时排除 \(pqr\) 和 \(\ell qr\) 的倍数所剩的示性函数。用容斥原理展开为四项，各项去掉取整所带来的误差都至多为 \(1/N\)。主项为
+\((1-1/p)(1-1/\ell)/(qr)=w_qw_r\)。若两幂的底数相同，则当 \(q\ne r\) 时，两事件互斥；当 \(q=r\) 时，\(J_q^2=J_q\)。
+
+\ProseParagraphBreak
+
+以 \(1,\ldots,72\) 为例，恰被 \(2\) 整除一次的有 \(18\) 个，恰被 \(3\) 整除一次的有 \(16\) 个。两者同时发生的整数是 \(6,30,42,66\)，其比例恰为 \((18/72)(16/72)\)。若把第二个条件换成恰被 \(2\) 整除两次，就没有整数能同时满足两者。现在从两个示性函数分别减去主项 \(w_q,w_r\)，再将所得两式相乘并取期望，展开后含有联合期望 \(\mathbb E_N(J_qJ_r)\)、两个单独的期望和常数 \(w_qw_r\)。代入前面的计数，得到
+\begin{equation}\label{n2:eq:tk-local-products}
+ \mathbb E_N\big[(J_q-w_q)(J_r-w_r)\big]
+ =
+ \begin{cases}
+   O(1/N), & p\ne\ell,\\
+   \mathbf1_{q=r}w_q-w_qw_r+O(1/N), & p=\ell .
+ \end{cases}
+\end{equation}
+这里的误差常数与 \(p,\ell,a,b\) 无关。异底时，四项的主项同为 \(w_qw_r\) 的倍数，系数相加为 \(1-1-1+1=0\)，所以只剩 \(O(1/N)\) 的误差。同底时，即使 \(q\ne r\)，上式仍有负项 \(-w_qw_r\)，它反映了同一素数的两个精确指数不能同时出现。
+
+\subsection{Turán–Kubilius 不等式}
+\label{n2:subsec:2203:02}
+
+设 \(f\) 是复值可加函数。按素因子分解，\(f(n)\) 等于各个精确整除的素数幂处的 \(f(p^a)\) 之和。若将每个 \(J_{p^a}\) 替换为 \(\mathbb E_N J_{p^a}\)，就得到 \(f\) 在 \([N]\) 上的平均值。将它换成易于计算的主项 \(w_{p^a}\)，便得到中心 \(A_f(N)\)。二阶偏差将用另一份加权和 \(B_f(N)^2\) 来控制。
+\begin{equation}\label{n2:eq:tk-centre-scale}
+ A_f(N)=\sum_{p^a\le N}\frac{1-1/p}{p^a}f(p^a),
+ \qquad
+ B_f(N)^2=\sum_{p^a\le N}\frac{|f(p^a)|^2}{p^a}.
+\end{equation}
+两式的求和都取素数 \(p\) 和正整数 \(a\)，\(B_f(N)\) 取非负平方根。
+
+\begin{theorem}[Turán--Kubilius]\label{n2:thm:turan-kubilius}
+ 存在绝对常数 \(C\)，使每个复值可加函数 \(f\) 和每个整数 \(N\ge2\) 都满足
+ \[
+    \frac1N\sum_{n=1}^{N}|f(n)-A_f(N)|^2\le C B_f(N)^2,
+ \]
+ 其中 \(A_f(N),B_f(N)\) 由式~\eqref{n2:eq:tk-centre-scale} 定义。
+\end{theorem}
+这里采用\term[turankubiliusbudengshi]{Turán--Kubilius 不等式}[Turán--Kubilius inequality]的均匀权形式。\footnote{帕尔·图兰（Pál Turán，1910--1976），匈牙利数学家，用二阶矩研究素因子个数的正常阶。约纳斯·库比柳斯（Jonas Kubilius，1921--2011），立陶宛数学家，将这类估计发展到一般可加函数。}以式~\eqref{n2:eq:tk-centre-scale} 为中心和尺度的陈述也可对照\cite[第~97~页式~(1.1)--(1.3)]{Breteche-Tenenbaum-Weighted-TK}，其中取权函数恒等于 \(1\)。
+
+\begin{proof}
+ 取 \(X=\sqrt N\)。因为一个 \(n\le N\) 至多被一个大于 \(X\) 的素数幂精确整除，大素数幂的部分可以单独估计。先把 \(f(n)-A_f(N)\) 中与 \(q=p^a\le X\) 有关的项记为
+ \(S(n)=\sum_{q\le X} f(q)(J_q(n)-w_q)\)，这里和以下带 \(q\) 的求和只取素数幂。展开 \(|S|^2\) 后，每对 \(q,r\) 的系数都是 \(f(q)\overline{f(r)}\)。按式~\eqref{n2:eq:tk-local-products}，不同素数之间的主项为零。同一素数 \(p\) 的各项合起来，主项为
+ \[
+  \sum_{p^a\le X} w_{p^a}|f(p^a)|^2
+   -\left|\sum_{p^a\le X} w_{p^a} f(p^a)\right|^2 ,
+ \]
+ 这里两处求和都只让指数 \(a\) 变化。舍去被减的平方，再对 \(p\) 求和，所得至多为 \(B_f(N)^2\)。
+
+ 所有取整误差的绝对值之和至多为常数乘以 \(N^{-1}(\sum_{q\le X}|f(q)|)^2\)。对这个和用 Cauchy--Schwarz 不等式，有
+ \[
+   \left(\sum_{q\le X}|f(q)|\right)^2
+      \le \left(\sum_{q\le X}\frac{|f(q)|^2}{q}\right)
+          \left(\sum_{q\le X}q\right).
+ \]
+ 不同的素数幂是不同的整数，故第二个和至多为 \(\sum_{j\le X}j\le X^2=N\)。这样连同取整误差一起，便有 \(\mathbb E_N|S|^2\ll B_f(N)^2\)。
+
+ 还须估计 \(q>X\) 的部分。固定 \(n\le N\)，不可能有两个不同的这种 \(q\) 同时精确整除 \(n\)：若底数相同，确切指数只能有一个；若底数不同，它们的乘积会超过 \(N\)。因此
+ \[
+  T(n)=\sum_{X<q\le N} f(q)J_q(n)
+  \quad\text{满足}\quad
+  \mathbb E_N|T|^2=\sum_{X<q\le N}|f(q)|^2\mathbb E_N J_q
+          \le B_f(N)^2 ,
+ \]
+ 末步用了 \(\mathbb E_N J_q\le \lfloor N/q\rfloor/N\le1/q\)。这一段对中心的贡献记为 \(A_{>}=\sum_{X<q\le N}w_q f(q)\)。再用一次 Cauchy--Schwarz 不等式及 \(w_q\le1/q\)，得
+ \[
+    |A_{>}|^2\le B_f(N)^2\sum_{X<q\le N}\frac1q .
+ \]
+ 在最后的和中，素数的部分由\cref{n2:prop:pnt-reciprocal-sum}为 \(O(1)\)，因为 \(\log\log N-\log\log\sqrt N=\log2\)；有限个较小的 \(N\) 可以并入常数。高次幂的部分至多为 \(\sum_p\sum_{a\ge2}p^{-a}=\sum_p1/[p(p-1)]<\infty\)。现在将 \(f(n)-A_f(N)=S(n)+T(n)-A_{>}\) 代入，用三项绝对值平方和的三倍作上界，再取平均，即得结论。
+\end{proof}
+
+Turán--Kubilius 不等式围绕易于计算的 \(A_f(N)\) 估计均方偏差。对复值 \(f\)，其方差定义为 \(\mathbb E_N|f-\mathbb E_N f|^2\)。要估计它，可以把中心移到 \(\mathbb E_N f\)。对任意 \(z\in\mathbb C\)，用 \(f-z=(f-\mathbb E_N f)+(\mathbb E_N f-z)\) 展开模平方，得到
+\[
+ \mathbb E_N|f-z|^2
+   =\mathbb E_N|f-\mathbb E_N f|^2+|\mathbb E_N f-z|^2.
+\]
+交叉项消失是因为 \(f-\mathbb E_N f\) 的均值为零。因此同一上界也适用于 \(f\) 的实际方差，并且 \(|\mathbb E_N f-A_f(N)|\le \sqrt C\,B_f(N)\)。
+
+\subsection{素因子个数的 Hardy–Ramanujan 定理}
+\label{n2:subsec:2203:03}
+
+若某些整数有特别多的素因子，便可能把平均数拉高，所以还要估计偏差较大的整数有多少。按\cref{n2:def:average-normal-order}，要证明 \(\log\log n\) 是正常阶，可以固定允许的相对误差，再证明超过这个误差的整数所占比例趋于零。以下是\term[hardyramanujan]{Hardy--Ramanujan 定理}[Hardy--Ramanujan theorem]。\footnote{戈弗雷·哈罗德·哈代（Godfrey Harold Hardy，1877--1947），英国数学家，与拉马努金共同研究了素因子个数和分拆数。}原文分别讨论不计重数和计重数的两种素因子个数\cite[转录本定理~\(\mathrm B''\)、\(\mathrm C''\)]{Hardy-Ramanujan-Normal}。
+
+\begin{theorem}[Hardy--Ramanujan]\label{n2:thm:hardy-ramanujan-normal}
+ 设 \(f=\omega\) 或 \(f=\Omega\)。对每个固定的 \(\varepsilon>0\)，有
+ \[
+    \#\{3\le n\le N:\ |f(n)-\log\log n|>\varepsilon\log\log n\}
+       \ll_{\varepsilon} \frac{N}{\log\log N}\qquad(N\to\infty).
+ \]
+ 因此这两个函数都以 \(\log\log n\) 为正常阶，其中比较函数在 \(n=1,2\) 处补上任意正值。
+\end{theorem}
+\begin{proof}
+ 对两种函数都有 \(f(p)=1\) 及 \(0\le f(p^a)\le a\)。在 \(A_f(N)\) 和 \(B_f(N)^2\) 中，一次幂分别贡献 \(\sum_{p\le N}(1-1/p)/p\) 和 \(\sum_{p\le N}1/p\)，差额至多为 \(\sum_p p^{-2}\)。高次幂的两项贡献均一致有界，因为
+ \[
+     \sum_p\sum_{a\ge2}\frac{a^2}{p^a}
+     \le\left(\sum_{a\ge2}\frac{a^2}{2^{a-2}}\right)\sum_p\frac1{p^2}<\infty .
+ \]
+ 由\cref{n2:prop:pnt-reciprocal-sum}，记 \(L_N=\log\log N\)，便有 \(A_f(N)=L_N+O(1)\) 和 \(B_f(N)^2=L_N+O(1)\)。把中心从 \(A_f(N)\) 移到 \(L_N\)，用 \(|u+v|^2\le2|u|^2+2|v|^2\) 及\cref{n2:thm:turan-kubilius}，得到
+ \begin{equation}\label{n2:eq:tk-factor-concentration}
+      \mathbb E_N|f-L_N|^2\ll L_N\qquad(N\to\infty).
+ \end{equation}
+
+ 对 \(\sqrt N<n\le N\)，有 \(L_N-\log2\le\log\log n\le L_N\)。若 \(n\) 落在定理所列的例外集中，则
+ \[
+    |f(n)-L_N|>\varepsilon(L_N-\log2)-\log2
+                     \ge \tfrac12\varepsilon L_N
+ \]
+ 对充分大的 \(N\) 成立。这样的 \(n\) 每个对平方和至少贡献 \(\varepsilon^2 L_N^2/4\)。把式~\eqref{n2:eq:tk-factor-concentration} 乘以 \(N\) 再除以这一贡献，就得到 \(O_\varepsilon(N/L_N)\) 个例外。剩下的 \(n\le\sqrt N\) 至多有 \(\sqrt N\) 个，也在这个界内。
+\end{proof}
+
+\subsection{偏差概率的二阶界}
+\label{n2:subsec:2203:04}
+
+二阶估计还给出偏差大小与例外比例之间的关系。对任意 \(t>0\) 和 \(B_f(N)>0\)，每个偏差超过 \(t B_f(N)\) 的整数，都在\cref{n2:thm:turan-kubilius}的平方和中至少贡献 \(t^2 B_f(N)^2\)。所以
+\[
+ \frac1N\#\{n\le N:|f(n)-A_f(N)|>t B_f(N)\}\le\frac{C}{t^2}.
+\]
+若 \(B_f(N)=0\)，则所有 \(p^a\le N\) 处的 \(f(p^a)\) 都是零，故 \(f\) 在 \([N]\) 上恒为零。特别地，对 \(f=\omega,\Omega\)，由式~\eqref{n2:eq:tk-factor-concentration} 可直接使用中心 \(L_N\) 和尺度 \(\sqrt{L_N}\)。当 \(t=t_N\to\infty\) 时，满足 \(|f(n)-L_N|>t_N\sqrt{L_N}\) 的整数所占比例趋于零。若 \(t>0\) 固定，要确定 \(|f(n)-L_N|\le t\sqrt{L_N}\) 的整数所占比例，还需知道标准化后偏差的分布。
+
+\begin{example}\label{n2:exm:tk-divisor-count}
+ 记正整数 \(n\) 的正约数个数为 \(\tau(n)\)。由约数在各素数处的指数可独立选取，\(\tau(n)=\prod_{p^a\parallel n}(a+1)\)，故 \(g(n)=\log\tau(n)\) 是可加函数，并且 \(g(p^a)=\log(a+1)\)。在式~\eqref{n2:eq:tk-centre-scale} 中，指数 \(a=1\) 的系数现在分别带有 \(\log2\) 和 \((\log2)^2\)。对 \(a\ge2\)，用 \(\log(a+1)\le a\) 即可沿用上面收敛的级数。于是
+ \[
+   A_g(N)=(\log2)L_N+O(1),\qquad
+   B_g(N)^2=(\log2)^2 L_N+O(1).
+ \]
+ 与正常阶定理的证明一样，先按二阶矩估计偏差，再在 \(\sqrt N<n\le N\) 上将 \(L_N\) 换成 \(\log\log n\)，可知对每个固定的 \(\varepsilon>0\)，除去 \(O_\varepsilon(N/L_N)\) 个整数以后，有
+ \[
+  |\log\tau(n)-(\log2)\log\log n|\le\varepsilon\log\log n .
+ \]
+ 把绝对值不等式改写成 \(\log\tau(n)\) 的上下界，再取指数，便得 \((\log n)^{\log2-\varepsilon}\le\tau(n)\le(\log n)^{\log2+\varepsilon}\)。
+\end{example}

@@ -1,0 +1,112 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 13.4 Néron 模型
+% 纲要位置：数论计划纲要.md，第 3358 行。
+
+\section{Néron 模型}
+\label{n3:sec:1304}
+
+在 \(\mathbb Q_5\) 上取 \(q=5^3\) 的 Tate 曲线。参数 \(5\) 和 \(5^2\) 在 \(\mathbb Q_5^\times/q^{\mathbb Z}\) 中落在不同的类里。它们的赋值分别为一和二，都不被三整除，所以按\chapref{n3:ch:06}的判据，这两个点都约化到最小 Weierstrass 方程的结点。若只取方程的光滑部分，就没有地方容纳这两个点的约化。
+
+\ProseParagraphBreak
+
+另选一个光滑群模型，要求每个有理点都能延拓成整截面，便有希望在特殊纤维中保留这些点。Néron 映射性质把这项要求用于整族点：只要参数概形在整数环上光滑，泛纤维上给定的一族点就要能唯一地一起延拓。本节最后回到这条 Tate 曲线，说明各点会落到哪些分支上。
+
+% 纲要位置：数论计划纲要.md，第 3360 行。
+\subsection{Néron 映射性质}
+\label{n3:subsec:1304:01}
+
+设 \(R\) 是离散赋值环，分式域为 \(K\)，剩余域为 \(\kappa\)，记 \(S=\operatorname{Spec}R\)。对 \(S\)-概形 \(T\)，以 \(T_K\) 表示其泛纤维。给定 \(K\)-概形 \(A\) 的一个 \(S\)-模型时，还要指定其泛纤维到 \(A\) 的同构。
+
+\begin{definition}\label{n3:def:neron-model}
+ 设 \(A/K\) 是 Abel 簇。若它的一个 \(S\)-模型 \(\mathcal A\) 光滑、分离、有限型，并且对每个光滑 \(S\)-概形 \(T\)，限制映射
+ \begin{equation}\label{n3:eq:neron-mapping-property}
+    \operatorname{Hom}_S(T,\mathcal A)\longrightarrow
+      \operatorname{Hom}_K(T_K,A)
+ \end{equation}
+ 是双射，就称 \(\mathcal A\) 为 \(A\) 的\term[Neronmoxing]{Néron 模型}[Néron model]。式~\eqref{n3:eq:neron-mapping-property} 所表达的延拓性质称为\term[Neronyingshexingzhi]{Néron 映射性质}[Néron mapping property]。
+\end{definition}
+
+取 \(T=S\)，式~\eqref{n3:eq:neron-mapping-property} 就把每个 \(K\)-点唯一地延拓为一个 \(R\)-截面。取一般的 \(T\)，还要求以 \(T_K\) 为参数的一族点共同延拓为一个态射。唯一性可直接由分离性说明。两个延拓的等化子是 \(T\) 的闭子概形，其理想层限制到 \(T_K\) 后为零。在 \(T\) 的任一仿射开集上，这个理想里的每个元素都被某个统一化元的幂消去；\(T\) 光滑从而在 \(R\) 上平坦，乘以统一化元是单射，所以该理想为零。困难在于证明延拓存在。
+
+% 纲要位置：数论计划纲要.md，第 3361 行。
+\subsection{模型的唯一性与群律}
+\label{n3:subsec:1304:02}
+
+\begin{proposition}\label{n3:prop:neron-unique-group}
+ 给定泛纤维的识别，\(A\) 的 Néron 模型若存在，则在唯一同构意义下确定，且有唯一延拓 \(A\) 上群律的群概形结构。若 \(A,B\) 都有 Néron 模型，则每个 \(K\)-同态 \(A\to B\) 唯一地延拓为模型间的群同态。
+\end{proposition}
+\begin{proof}
+ 设 \(\mathcal A,\mathcal A'\) 是两个模型。取 \(T=\mathcal A\)，以 \(\mathcal A'\) 为目标，将泛纤维上的恒等映射延拓为 \(u:\mathcal A\to\mathcal A'\)。交换两者得到 \(v:\mathcal A'\to\mathcal A\)。两个复合都与相应的恒等映射有同一泛纤维，由唯一性，它们就是恒等映射。
+
+ 因为 \(\mathcal A\times_S\mathcal A\) 光滑，泛纤维上的加法有唯一延拓。以 \(S\) 或 \(\mathcal A\) 为源，同样可以延拓零元和取负态射。结合律的两端都是从光滑概形 \(\mathcal A^3\) 到 \(\mathcal A\) 的态射，它们在泛纤维上相等，故处处相等。交换律、单位律和逆元律逐一由同样的唯一性得到。最后，以 \(\mathcal A\) 为测试对象把给定同态延拓到 \(\mathcal B\)，再于 \(\mathcal A\times_S\mathcal A\) 上比较先延拓再相加和先相加再延拓，两者在泛纤维上相等。
+\end{proof}
+
+这一证明还说明，两个 Néron 模型的纤维积是两个泛纤维之积的 Néron 模型，因为到积的态射由其两个投影决定。如果 \(R'/R\) 是有限平展的离散赋值环扩张，换底后的 \(\mathcal A_{R'}\) 也是新泛纤维的 Néron 模型。事实上，任一光滑 \(R'\)-概形也是光滑 \(R\)-概形。将泛纤维上的态射先投到 \(A\)，用式~\eqref{n3:eq:neron-mapping-property} 延拓到 \(\mathcal A\)，再配上已有的 \(R'\)-结构态射，就得到以 \(\mathcal A_{R'}\) 为目标的唯一延拓。分歧扩张不满足这一步使用的光滑性，节末的 Tate 曲线将给出换底的具体差别。
+
+% 纲要位置：数论计划纲要.md，第 3362 行。
+\subsection{Néron 模型的存在定理}
+\label{n3:subsec:1304:03}
+
+\begin{theorem}[Néron]\label{n3:thm:neron-existence-abelian}
+ 对任一离散赋值环 \(R\)，它的分式域 \(K\) 上的每个 Abel 簇都具有有限型的 Néron 模型。
+\end{theorem}
+这里采用 Néron 的存在定理，离散赋值环及更一般的 Dedekind 底上的定理见 \cite[第~1.3~节推论~2、第~1.4~节定理~3]{BoschLutkebohmertRaynaud1990Neron}。对已有好约化的 \(A\)，即已能把它延拓为一个 \(R\) 上的 Abel 概形时，这个光滑固有群模型本身就满足 Néron 映射性质，见同书第~1.4~节命题~2。由\subsecref{n3:subsec:1303:01}中 Abel 概形的定义，此时特殊纤维仍是 Abel 簇。沿单位截面拉回相对切丛，所得局部自由模的秩不变，故特殊纤维与 \(A\) 同维。
+
+\begin{example}\label{n3:exm:bounded-valuations-gm}
+ 为看出有限型的要求，考察 \(K\) 上的乘法群 \(\mathbb G_m\)。设某个有限型 \(R\)-模型 \(X\) 能将每个 \(K^\times\) 中的点延拓成截面。用有限个仿射开集 \(\operatorname{Spec}B_i\) 覆盖 \(X\)，取统一化元 \(\pi\)。泛纤维的坐标 \(z,z^{-1}\) 在每个 \(B_i[1/\pi]\) 中都有值。取足够大的同一个 \(N\)，则对所有 \(i\)，\(\pi^Nz\) 和 \(\pi^Nz^{-1}\) 都来自 \(B_i\)。若某截面的闭点落在第 \(i\) 张图，则整条截面均经过该图，因为 \(S\) 中含闭点的开集只能是 \(S\)。故它在泛点处的值 \(a\in K^\times\) 同时满足 \(\pi^N a,\pi^N/a\in R\)。按 \(v(\pi)=1\) 归一化，就有 \(-N\le v(a)\le N\)，与 \(a=\pi^{N+1}\) 也能延拓矛盾。因此乘法群甚至无法用一个有限型模型延拓全部 \(K\)-点。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3363 行。
+\subsection{特殊纤维的群结构}
+\label{n3:subsec:1304:04}
+
+记 \(\mathcal A_\kappa\) 为 Néron 模型的特殊纤维，\(\mathcal A_\kappa^0\) 为其中包含零元的连通分支。几何特殊纤维中每一个分支都是恒等分支的平移。由于 \(\mathcal A_\kappa\) 光滑且有限型，这些分支只有有限多个，并在有限可分扩域后分开。群运算给分支集一个与剩余域 Galois 作用相容的群结构。由有限平展概形与有限 Galois 集的对应，所得有限平展群概形就是特殊纤维的分支群（也称分量群），记作
+\[
+                \Phi_A=\mathcal A_\kappa/\mathcal A_\kappa^0 .
+\]
+\symidx{\(\Phi_A\)：Néron 模型特殊纤维的分支群}给定 \(P\in A(K)\)，先取它的唯一整截面，再在闭点处取值，就得到 \(\mathcal A_\kappa(\kappa)\) 中的点；再取其分支，得到 \(\Phi_A(\kappa)\) 中的元素。分支类只记录了点落在哪个分支上。即使分支类相同，两点在特殊纤维上的约化仍可能不同。
+
+\ProseParagraphBreak
+
+在代数闭包 \(\bar\kappa\) 上，令 \(G=(\mathcal A^0_\kappa)_{\bar\kappa}\)。连通代数群的结构定理给出正合列
+\[
+       0\longrightarrow H\longrightarrow G\longrightarrow B\longrightarrow0 ,
+\]
+其中 \(B\) 是 Abel 簇，\(H\) 是光滑连通仿射子群，见 \cite[第~9.2~节定理~1]{BoschLutkebohmertRaynaud1990Neron}。在代数闭域上，交换仿射群 \(H\) 分解为 \(U\times\mathbb G_m^t\)，其中 \(U\) 是光滑连通幺幂群，即在忠实矩阵表示中各元素的特征值都为一，\(\mathbb G_m^t\) 是秩为 \(t\) 的分裂环面（同书第~7.3~节，第~178--179~页）。写 \(b=\dim B,\ u=\dim U\)。由 \(\mathcal A\) 的光滑性，沿单位截面比较相对切空间，可知 \(\dim G=\dim A\)。再由群扩张的维数公式，
+\[
+                         \dim A=b+t+u.
+\]
+
+若 \(u=0\)，上述正合列的核就是环面，这时称 \(A\) 有\term[banwendingyuehua]{半稳定约化}[semistable reduction]。若 \(u=t=0\)，恒等分支本身已是 Abel 簇；这等价于 \(\mathcal A\) 是 Abel 概形，即 \(A\) 有好约化（\cite[第~7.4~节定理~5中 \textup{(a)} 到 \textup{(b)} 的蕴含]{BoschLutkebohmertRaynaud1990Neron}）。因此可以用恒等分支的群结构辨认好约化。只知道分支群的阶还不够。
+
+\ProseParagraphBreak
+
+对于局部数域上的椭圆曲线 \(E\)，可以在一张三次曲线上看清这三项维数的意义。设 \(W\) 为最小 Weierstrass 模型，\(\mathscr C\) 为最小正则固有模型。\(W\) 的相对光滑部分同构于从 Néron 模型删去特殊纤维的非恒等分支后所得的开子群，而 \(\mathscr C\) 的相对光滑部分同构于整个 Néron 模型。这里使用两个模型与 Néron 模型的比较定理 \cite[定理~5.4、5.5]{ConradMinimalModels}。于是由\cref{n3:prop:reduction-type}，光滑三次曲线给出好约化；有结点时，几何恒等分支是 \(\mathbb G_m\)，有乘法约化；有尖点时，该分支是 \(\mathbb G_a\)，有加法约化。前两种半稳定，第三种的幺幂部分维数为一。
+
+% 纲要位置：数论计划纲要.md，第 3364 行。
+\subsection{潜在好约化}
+\label{n3:subsec:1304:05}
+
+以下设 \(K/\mathbb Q_p\) 为有限扩张。若存在有限扩张 \(L/K\)，使 \(A_L\) 在 \(L\) 的赋值环上有好约化，就称 \(A\) 有\term[qianzaihaoyuehua]{潜在好约化}[potentially good reduction]。把同一条件中的好约化换成半稳定约化，得到\term[qianzaibanwendingyuehua]{潜在半稳定约化}[potentially semistable reduction]。半稳定约化定理保证每个 Abel 簇都有潜在半稳定约化（\cite[第~7.4~节定理~1]{BoschLutkebohmertRaynaud1990Neron}）。扩域后，环面部分还可能保留下来。
+
+\begin{example}\label{n3:exm:potential-good-quartic}
+ 在 \(\mathbb Q_5\) 上取 \(E:y^2=x^3+5x\)。判别式是 \(-64\cdot5^3\)，赋值为三。整模型之间判别式的赋值相差十二的倍数，因此这个方程已经最小。模五得到尖点三次曲线 \(y^2=x^3\)，故 \(E\) 在 \(\mathbb Q_5\) 上有加法约化。取 \(\varpi^4=5\)，在 \(\mathbb Q_5(\varpi)\) 上换成 \(x=\varpi^2X,\ y=\varpi^3Y\)，就得到 \(Y^2=X^3+X\)，判别式 \(-64\) 为单位。因此这条曲线有潜在好约化。
+\end{example}
+
+另一方面，取\chapref{n3:ch:06}的 Tate 曲线 \(E_q\)，其参数满足 \(v(q)>0\)。最小方程上 \(c_4\) 为单位且 \(v(\Delta)=v(q)\)，所以 \(v(j(E_q))=-v(q)<0\)。若 \(L/K\) 的分歧指数为 \(e\)，在 \(L\) 上按整数值归一化即得 \(v_L(j(E_q))=-e\,v(q)<0\)。好约化的整方程有整的 \(c_4\) 和可逆的判别式，其 \(j\) 必为整数。故 \(E_q\) 已有半稳定约化，却在每个有限扩域上都没有好约化。
+
+% 纲要位置：数论计划纲要.md，第 3365 行。
+\subsection{Tate 曲线的 Néron 模型}
+\label{n3:subsec:1304:06}
+
+设 \(n=v(q)\)，令 \(\mathcal E\) 为 \(E_q\) 的 Néron 模型。最小 Weierstrass 特殊纤维为 \(y^2+xy=x^3\)。结点的两条切线都在 \(\kappa\) 上，故 \(\mathcal E_\kappa^0\simeq\mathbb G_{m,\kappa}\)。还有哪些分支？由\cref{n3:thm:tate-uniformization,n3:prop:tate-components}，在每个有限无分歧扩域 \(F/K\) 上都可写成
+\[
+  E_q(F)=F^\times/q^{\mathbb Z},\qquad
+  E_q(F)/E_0(F)\xrightarrow{\ \sim\ }\mathbb Z/n\mathbb Z,\qquad
+                      [z]\longmapsto v_F(z)\bmod n .
+\]
+这里 \(E_0(F)\) 是约化到最小三次曲线光滑部分的子群。由模型比较定理，这恰是整截面约化到恒等分支的条件。任一几何分支上都有一个定义在某个有限剩余域扩张上的点；在相应的有限无分歧扩域上，由光滑性和 Hensel 引理，该点提升为整截面。因此对所有这些 \(F\) 取并，上式就给出了全部几何分支。赋值在剩余域 Galois 作用下不变，故 \(\Phi_{E_q}\) 是常群概形 \(\underline{\mathbb Z/n\mathbb Z}\)。特别地，\(n=1\) 时分支群平凡，恒等分支仍是乘法群。
+
+\begin{example}\label{n3:exm:tate-neron-base-change}
+ 回到节首 \(\mathbb Q_5\) 上 \(q=125\) 的例子。此时 \(n=3\)，所以参数 \(5\) 和 \(5^2\) 的整截面分别落在标号为 \(1\) 和 \(2\) 的分支。参数 \(z=10\) 的截面落在标号为 \(1\) 的分支。把相应点乘三后，参数 \(10^3\) 与单位 \(10^3/125=8\) 等价，因此新点落在恒等分支，按\secref{n3:sec:0605}，它的乘法坐标为 \(\bar 8=3\in\mathbb F_5^\times\)。若扩域到 \(L=\mathbb Q_5(\sqrt5)\)，则 \(v_L(q)=6\)，新模型的特殊纤维有六个几何分支，同一参数 \(z=10\) 改落在标号为 \(2\) 的分支。把原 Néron 模型直接换底到 \(\mathcal O_L\) 则仍只有三个几何分支，故不能得到新泛纤维的 Néron 模型。
+\end{example}

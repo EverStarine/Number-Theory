@@ -1,0 +1,135 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 7.2 二次无理数的连分数周期
+% 纲要位置：数论计划纲要.md，第 401 行。
+
+\section{二次无理数的连分数周期}
+\label{n1:sec:0702}
+
+对一个无理数反复减去整数部分、再取倒数，可以一直产生完全商。若有两步的完全商相等，从这两步起，算法往后取得的整数部分就会逐项相同，形成周期。对平方根，可以先看每一步的完全商由哪些数确定。
+
+\ProseParagraphBreak
+
+例如 \(4^2<23<5^2\)，所以 \(\sqrt{23}\) 的整数部分是 \(4\)。减去 \(4\) 后取倒数，再将分母有理化，得到 \((\sqrt{23}+4)/7\)。继续计算，每一步的完全商都形如 \((P+\sqrt{23})/Q\)，其中 \(P,Q\) 是整数。要证明完全商会重复，可以证明从某一步起只有有限对 \(P,Q\) 会出现。下面用完全商及其共轭的大小来限制这两个整数。
+
+% 纲要位置：数论计划纲要.md，第 403 行。
+\subsection{完全商与约化二次无理数}
+\label{n1:subsec:0702:01}
+
+设 \(\alpha\) 是实二次无理数，即在 \(\mathbb Q\) 上次数为 \(2\) 的实数。记其最小多项式的另一个根为 \(\alpha'\)。对 \(\alpha_0=\alpha\) 作简单连分数展开，记 \(a_j=\lfloor\alpha_j\rfloor\)、\(\alpha_{j+1}=1/(\alpha_j-a_j)\)。每步都有逆变换 \(\alpha_j=a_j+1/\alpha_{j+1}\)，故每个完全商都生成同一个二次数域。对递推式取共轭，得到 \(\alpha'_{j+1}=1/(\alpha'_j-a_j)\)。\(a_j\) 是整数，取共轭时保持不变。
+
+\begin{definition}\label{n1:def:reduced-quadratic-irrational}
+	若实二次无理数 \(\beta\) 及其共轭数 \(\beta'\) 满足 \(\beta>1\) 且 \(-1<\beta'<0\)，就称 \(\beta\) 为\term[yuehuaerciwulishu]{约化二次无理数}[reduced quadratic irrational]。
+\end{definition}
+
+若 \(\beta\) 约化，令 \(a=\lfloor\beta\rfloor\)，则 \(a\ge1\)，所以 \(1/(\beta'-a)\) 仍在 \((-1,0)\) 中。下一完全商 \(1/(\beta-a)\) 大于 \(1\)，也是约化的。反过来，设约化的完全商 \(\gamma\) 有一个约化前项 \(\beta=a+1/\gamma\)。由 \(-1<\beta'<0\) 得
+\[
+	-1/\gamma'-1<a<-1/\gamma'.
+\]
+上端点 \(-1/\gamma'\) 是大于 \(1\) 的无理数，故此区间恰含一个整数 \(a=\lfloor-1/\gamma'\rfloor\)，且 \(a\ge1\)。这样取 \(a\)，便有 \(\beta>1\) 和 \(-1<\beta'<0\)，又因 \(0<1/\gamma<1\)，有 \(\lfloor\beta\rfloor=a\)。所以每个约化完全商都有唯一的约化前项。
+
+\begin{lemma}\label{n1:lem:eventually-reduced-quotients}
+	任一实二次无理数的完全商从某一步起都是约化二次无理数。
+\end{lemma}
+\begin{proof}
+	记 \(p_n/q_n\) 为 \(\alpha\) 的第 \(n\) 个渐近分数。由\eqref{n1:eq:cf-complete-quotient}反解 \(\alpha_{n+1}\)，并取共轭，得
+	\[
+		\alpha'_{n+1}=-\frac{q_{n-1}\alpha'-p_{n-1}}{q_n\alpha'-p_n}.
+	\]
+	这里分母非零，因为 \(\alpha'\) 无理。由于 \(p_n/q_n\to\alpha\ne\alpha'\)，充分大的 \(n\) 使分子和分母中两个差 \(q_{n-1}\alpha'-p_{n-1}\)、\(q_n\alpha'-p_n\) 同号。于是 \(\alpha'_{n+1}<0\)。再迭代一步，因 \(a_{n+1}\ge1\)，有 \(-1<\alpha'_{n+2}<0\)。而 \(\alpha_{n+2}>1\)，故它已约化，往后各项也都约化。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 404 行。
+% 纲要条目：约化完全商的有限性
+\subsection{约化完全商的有限性}
+\label{n1:subsec:0702:02}
+
+要数清会遇到多少个约化完全商，可以用一对整数记下每一步。取正的非平方整数 \(\Delta\)，使
+\[
+	\alpha=\frac{P_0+\sqrt\Delta}{Q_0},\qquad
+	P_0,Q_0\in\mathbb Z,\quad Q_0\ne0,\quad Q_0\mid(\Delta-P_0^2).
+\]
+这样的表示总存在。取 \(\alpha\) 满足的整系数二次方程 \(AX^2+BX+C=0\)，其中 \(A\ne0\)。因为 \(\alpha\) 是实无理根，判别式 \(\Delta=B^2-4AC\) 必为正且非平方。根据求根公式的符号，取 \((P_0,Q_0)=(-B,2A)\) 或 \((B,-2A)\)。两种情形都有 \(\Delta-P_0^2=-4AC\)，可被 \(Q_0\) 整除。
+
+\ProseParagraphBreak
+
+设 \(\alpha_j=(P_j+\sqrt\Delta)/Q_j\)。减去 \(a_j\)，再取倒数并有理化分母，得到
+\begin{equation}\label{n1:eq:quadratic-quotient-update}
+	P_{j+1}=a_jQ_j-P_j,\qquad
+	Q_{j+1}=\frac{\Delta-P_{j+1}^2}{Q_j},\qquad
+	\alpha_{j+1}=\frac{P_{j+1}+\sqrt\Delta}{Q_{j+1}} .
+\end{equation}
+由于 \(Q_j\mid(P_{j+1}+P_j)\)，故 \(Q_j\mid(P_{j+1}^2-P_j^2)\)。再用 \(Q_j\mid(\Delta-P_j^2)\)，可知分式给出的 \(Q_{j+1}\) 是整数，且 \(\Delta\) 非平方保证它非零。从 \(\Delta-P_{j+1}^2=Q_jQ_{j+1}\) 可知，下一步的整除条件也已成立。在固定的 \(\Delta\) 下，完全商与这对整数一一对应，因为 \(1,\sqrt\Delta\) 在 \(\mathbb Q\) 上线性无关。
+
+\ProseParagraphBreak
+
+若存在整数 \(h\ge0,\ \ell\ge1\)，使 \(a_{j+\ell}=a_j\) 对所有 \(j\ge h\) 成立，就称此展开为\term[zhongzhouqilianfenshu]{终周期连分数}[eventually periodic continued fraction]。可取 \(h=0\) 时，称为\term[chunzhouqilianfenshu]{纯周期连分数}[purely periodic continued fraction]。下文在反复出现的最短部分商块上加横线。
+
+\begin{proposition}\label{n1:prop:reduced-cf-cycle}
+	实二次无理数的简单连分数都是终周期的，即从某项起，一个非空的有限部分商序列反复出现。它的展开从首项起就周期，当且仅当这个二次无理数约化。
+\end{proposition}
+\begin{proof}
+	由\cref{n1:lem:eventually-reduced-quotients}，只须考察约化的完全商。若 \(\alpha_j\) 约化，则 \(\alpha_j-\alpha'_j=2\sqrt\Delta/Q_j>1\)，故 \(0<Q_j<2\sqrt\Delta\)。又因 \(\alpha_j+\alpha'_j=2P_j/Q_j>0\)，有 \(P_j>0\)。由 \(\alpha'_j=(P_j-\sqrt\Delta)/Q_j<0\)，得 \(P_j<\sqrt\Delta\)。两坐标都取整数，故只有有限多种可能。递推式从一对整数唯一确定下一对，因而必有完全商重复，随后各完全商以及它们的整数部分依次重复。
+
+	若初始的 \(\alpha_0\) 已经约化，则每一步均约化。由约化前项的唯一性，从 \(\alpha_h=\alpha_{h+\ell}\)（\(\ell>0\)）可反推到 \(\alpha_0=\alpha_\ell\)，所以展开从头周期。反过来，若各部分商从头以 \(\ell\) 为周期，则 \(\alpha_0,\alpha_\ell,\alpha_{2\ell},\ldots\) 有相同的无限展开，由渐近分数的收敛性可知它们相等。其中后面的项已经约化，故 \(\alpha_0\) 也约化。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 405 行。
+% 纲要条目：周期矩阵与二次方程
+\subsection{周期矩阵与二次方程}
+\label{n1:subsec:0702:03}
+
+给定一个无限简单连分数，如果仅知道它的部分商最终开始重复，怎样恢复它满足的方程？一个部分商 \(a\) 对应变换 \(z\mapsto a+1/z\)，其矩阵为 \(\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)\)。一周期的矩阵乘积以这个周期的初始完全商为不动点。这就给出了\term[Lagrangezhouqixingdingli]{Lagrange 周期性定理}[Lagrange's theorem on periodic continued fractions]的另一方向。
+
+\begin{theorem}[Lagrange 周期性定理]\label{n1:thm:quadratic-cf-periodicity}
+	一个无理实数是实二次无理数，当且仅当它的简单连分数终周期。
+\end{theorem}
+\begin{proof}
+	正向已由\cref{n1:prop:reduced-cf-cycle}证明。反过来，可从某个 \(j\ge1\) 开始截取一个周期 \(b_1,\ldots,b_\ell\)，于是 \(b_i\ge1\)。记这段的初始完全商为 \(\gamma=\alpha_j\)，令
+	\[
+		\begin{pmatrix}A&B\\ C&E\end{pmatrix}
+		=\begin{pmatrix}b_1&1\\1&0\end{pmatrix}\cdots
+		 \begin{pmatrix}b_\ell&1\\1&0\end{pmatrix}.
+	\]
+	这四个系数都是非负整数，且 \(C>0\)。事实上，单个因子左下项为 \(1\)，右乘下一因子后左下项变为 \(Cb_i+E>0\)。一周期后的完全商与 \(\gamma\) 的无限展开相同，所以等于 \(\gamma\)。复合这一周期内的变换便得到
+	\[
+		\gamma=\frac{A\gamma+B}{C\gamma+E},
+		\qquad C\gamma^2+(E-A)\gamma-B=0 .
+	\]
+	因 \(\gamma\) 无理且 \(C>0\)，它的次数恰为 \(2\)。周期以前的有限多个步骤和各自的逆变换都具有有理系数，所以 \(\mathbb Q(\alpha)=\mathbb Q(\gamma)\)，即 \(\alpha\) 也是二次无理数。
+\end{proof}
+
+例如 \(\gamma=[\overline{1,2}]\) 表示部分商 \(1,2\) 从首项起交替重复。两矩阵相乘得到 \(\left(\begin{smallmatrix}3&1\\2&1\end{smallmatrix}\right)\)，所以 \(2\gamma^2-2\gamma-1=0\)。由 \(\gamma>1\) 选得 \(\gamma=(1+\sqrt3)/2\)，它的共轭 \((1-\sqrt3)/2\) 确实在 \((-1,0)\) 中。
+
+% 纲要位置：数论计划纲要.md，第 406 行。
+\subsection{周期计算及约化轨道的算例}
+\label{n1:subsec:0702:04}
+
+现在取非平方整数 \(D>1\)，从 \(\alpha_0=\sqrt D\) 开始。在\eqref{n1:eq:quadratic-quotient-update}中可直接取 \(\Delta=D,\ P_0=0,\ Q_0=1\)。有 \(a_0=\lfloor\sqrt D\rfloor\)。此时不必一直保存全部算过的完全商，只要观察哪一步的分母回到 \(1\)，就能确定最短周期。
+
+\begin{proposition}\label{n1:prop:sqrt-cf-period}
+	设 \(D>1\) 为非平方整数，\(\alpha_j,P_j,Q_j\) 为上述 \(\sqrt D\) 的完全商及其整数坐标。部分商从 \(a_1\) 起纯周期。若最短周期长为 \(\ell\)，则对每个 \(j\ge1\)，
+	\[
+		Q_j=1\quad\Longleftrightarrow\quad\ell\mid j .
+	\]
+	此时 \(P_j=a_0\)，因此每个周期的末项为 \(a_\ell=2a_0\)。
+\end{proposition}
+\begin{proof}
+	\(\alpha_1=1/(\sqrt D-a_0)>1\)，其共轭为 \(-1/(\sqrt D+a_0)\in(-1,0)\)，所以 \(\alpha_1\) 约化。由\cref{n1:prop:reduced-cf-cycle}，部分商从 \(a_1\) 起纯周期。给定一个完全商，递推便唯一确定此后的部分商。反过来，无限展开也唯一确定其值。因此 \(\alpha_{j+1}=\alpha_1\) 当且仅当从 \(a_{j+1}\) 起的部分商序列与从 \(a_1\) 起的序列相同。
+
+	写 \(j=k\ell+r,\ 0\le r<\ell\)。由周期性，\(\alpha_{j+1}=\alpha_{r+1}\)。若 \(r>0\) 且 \(\alpha_{r+1}=\alpha_1\)，则 \(r\) 也是周期长，与 \(\ell\) 最小矛盾。因此 \(\alpha_{j+1}=\alpha_1\) 恰在 \(\ell\mid j\) 时发生。
+
+	数 \(\sqrt D+a_0\) 的共轭为 \(a_0-\sqrt D\in(-1,0)\)，它的整数部分为 \(2a_0\)，下一完全商恰是 \(\alpha_1\)。它因而是 \(\alpha_1\) 唯一的约化前项。若 \(\ell\mid j\)，则 \(\alpha_j=\sqrt D+a_0\)，由整数坐标的唯一性得 \(P_j=a_0,\ Q_j=1\)。若反过来有 \(Q_j=1\)，则由 \(\alpha_j\) 约化知 \(-1<P_j-\sqrt D<0\)，其中唯一可能的整数为 \(P_j=a_0\)。因此 \(\alpha_{j+1}=\alpha_1\)，证明了另一方向。
+\end{proof}
+
+\begin{example}\label{n1:exm:sqrt23-cf}
+	对 \(\sqrt{23}\) 有 \(a_0=4\)。反复使用\eqref{n1:eq:quadratic-quotient-update}得到下列整数。
+	\[
+		\begin{array}{c|rrrrrr}
+			j   &0&1&2&3&4&5\\ \hline
+			P_j &0&4&3&3&4&4\\
+			Q_j &1&7&2&7&1&7\\
+			a_j &4&1&3&1&8&1
+		\end{array}
+	\]
+	例如从 \(\alpha_1=(4+\sqrt{23})/7\) 出发，有 \(a_1=1,\ P_2=1\cdot7-4=3,\ Q_2=(23-3^2)/7=2\)。从第 \(1\) 步算起，分母第一次回到 \(1\) 是在第 \(4\) 步，接着 \((P_5,Q_5)=(P_1,Q_1)\)。因此 \(\sqrt{23}=[4;\overline{1,3,1,8}]\)，最短周期长为 \(4\)。
+\end{example}

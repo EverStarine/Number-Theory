@@ -1,0 +1,147 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 12.1 下标分歧与不同
+% 纲要位置：数论计划纲要.md，第 637 行。
+
+\section{下标分歧与不同}
+\label{n1:sec:1201}
+
+要知道一个自同构有没有移动整元，可以先比较整元在作用前后模极大理想的剩余类。若所有剩余类都相同，就再模极大理想的平方比较，依次增加精度。
+
+\ProseParagraphBreak
+
+在无分歧二次扩张 \(\mathbb Q_3(i)/\mathbb Q_3\) 中，非平凡自同构把 \(i\) 送到 \(-i\)。两者在 \(\mathbb F_9\) 中的剩余类已经不同，尽管自同构固定统一化元 \(3\)。在全分歧二次扩张 \(\mathbb Q_3(\sqrt3)/\mathbb Q_3\) 中，非平凡自同构则固定整个剩余域。统一化元 \(\pi=\sqrt3\) 被送到 \(-\pi\)，两者相差 \(-2\pi\)，所以模 \(\pi\) 看不出变化，模 \(\pi^2\) 才能区分。下标分歧群记录的是哪些自同构在这些精度下固定所有剩余类。
+
+% 纲要位置：数论计划纲要.md，第 639 行。
+\subsection{惯性群和野惯性}
+\label{n1:subsec:1201:01}
+
+设 \(L/K\) 是非 Archimedes 局部域的有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)。记 \(\mathcal O_L\) 的极大理想为 \(\mathfrak m_L\)，剩余域为 \(k_L\)，剩余特征为 \(p\)，并使 \(v_L(L^\times)=\mathbb Z\)。由\cref{n1:thm:complete-valued-extension}，每个 \(\sigma\in G\) 保持 \(v_L\)，故 \(G\) 在每个商环 \(\mathcal O_L/\mathfrak m_L^j\)（\(j\ge1\)）上都有作用。
+
+\begin{definition}\label{n1:def:lower-ramification-groups}
+	设 \(G=\operatorname{Gal}(L/K)\) 是有限 Galois 局部域扩张的群。置 \(G_{-1}=G\)。对整数 \(i\ge0\)，称 \(G\) 在 \(\mathcal O_L/\mathfrak m_L^{i+1}\) 上的作用之核为第 \(i\) 个\term[xiabiaofenqiqun]{下标分歧群}[ramification group in the lower numbering]，记为 \(G_i\)。具体地，
+	\[
+		G_i=\{\,\sigma\in G:v_L(\sigma x-x)\ge i+1
+		\ \text{对所有 }x\in\mathcal O_L\text{ 成立}\,\}.
+	\]
+	其中 \(G_0\) 是惯性群，\(G_1\) 称为\term[yeguanxingqun]{野惯性群}[wild inertia group]。\symidx{\(G_i\)：有限局部 Galois 扩张的下标分歧群}
+\end{definition}
+
+这些作用的核都是 \(G\) 的正规子群，且 \(G_{i+1}\subseteq G_i\)。若 \(\sigma\ne1\)，可取一个整元 \(x\) 使 \(\sigma x\ne x\)，因为整数环的分式域是 \(L\)。于是当 \(i\ge v_L(\sigma x-x)\) 时，\(\sigma\notin G_i\)。群 \(G\) 有限，故充分大的 \(i\) 都有 \(G_i=\{1\}\)。
+
+\ProseParagraphBreak
+
+写 \(f=[k_L:k_K]\)，取\cref{n1:prop:maximal-unramified-subfield}给出的最大无分歧子扩张 \(U/K\)。它有次数 \(f\)，且 \(k_U=k_L\)。由\cref{n1:thm:unramified-residue-lift}，\(U/K\) 是 Galois 扩张，约化把 \(\operatorname{Gal}(U/K)\) 同构到 \(\operatorname{Gal}(k_L/k_K)\)。由于 \(L/K\) 是 Galois 扩张，限制映射 \(G\to\operatorname{Gal}(U/K)\) 满射。把它与上述同构复合，所得映射的核恰由在 \(k_L\) 上作用为恒等的自同构组成，即为 \(G_0\)，故有正合列
+\begin{equation}\label{n1:eq:local-inertia-exact}
+	1\longrightarrow G_0\longrightarrow G\longrightarrow
+	\operatorname{Gal}(k_L/k_K)\longrightarrow1 .
+\end{equation}
+特别地，\(G_0=\operatorname{Gal}(L/U)\)，\(\lvert G_0\rvert=e(L/K)\)。现在可以先在全分歧层 \(L/U\) 内研究每个惯性自同构。
+
+% 纲要位置：数论计划纲要.md，第 640 行。
+\subsection{分歧深度的统一化元判据}
+\label{n1:subsec:1201:02}
+
+对于 \(\sigma\in G\)，置 \(v_L(0)=+\infty\)，定义它的分歧深度为
+\begin{equation}\label{n1:eq:ramification-depth}
+	i_G(\sigma)=\min_{x\in\mathcal O_L}v_L(\sigma x-x).
+\end{equation}
+\symidx{\(i_G(\sigma)\)：自同构在整数环上的最小差值赋值}每个非零差都在 \(\mathcal O_L\) 中，赋值是非负整数。若 \(\sigma\ne1\)，至少有一个非零差，因此最小值是有限的。恒等元的每个差都是零，所以 \(i_G(1)=+\infty\)。由下标群的定义，\(\sigma\in G_i\) 当且仅当 \(i_G(\sigma)\ge i+1\)（\(i\ge0\)）。对非恒等惯性自同构，\(i_G(\sigma)-1\) 就是它出现的最后一个下标。
+
+\begin{proposition}\label{n1:prop:inertia-uniformizer-depth}
+	设 \(L/K\) 为有限 Galois 局部域扩张，\(\pi\) 是 \(L\) 的任一统一化元，\(G_0\) 为惯性群。若 \(\sigma\notin G_0\)，则 \(i_G(\sigma)=0\)。若 \(\sigma\in G_0\)，则
+	\[
+		i_G(\sigma)=v_L(\sigma\pi-\pi).
+	\]
+\end{proposition}
+\begin{proof}
+	在第一种情形中，剩余域存在被 \(\sigma\) 移动的元素，取这个元素的任一整提升 \(x\)，就有 \(v_L(\sigma x-x)=0\)。在第二种情形中，\(\sigma\) 固定最大无分歧子域 \(U\)。因 \(L/U\) 全分歧，由\cref{n1:prop:totally-ramified-power-basis}，每个 \(x\in\mathcal O_L\) 均可写为 \(P(\pi)\)，其中 \(P\in\mathcal O_U[X]\)。于是
+	\[
+		\sigma x-x=P(\sigma\pi)-P(\pi)\in(\sigma\pi-\pi)\mathcal O_L.
+	\]
+	故这些差的赋值都至少为 \(v_L(\sigma\pi-\pi)\)，而 \(x=\pi\) 达到等号。
+\end{proof}
+
+例如对 \(L=\mathbb Q_2(i)\)，取 \(\pi=i-1\)，则非平凡自同构 \(\sigma(i)=-i\) 给出 \(\sigma\pi-\pi=-2i\)，赋值为 \(2\)，所以 \(G_0=G_1=G,\ G_2=\{1\}\)。对 \(L=\mathbb Q_2(\sqrt2)\) 取 \(\pi=\sqrt2\)，非平凡自同构的差为 \(-2\pi\)，赋值为 \(3\)，所以 \(G_0=G_1=G_2=G,\ G_3=\{1\}\)。两次都用了扩张域的规范化赋值 \(v_L(2)=2\)。
+
+% 纲要位置：数论计划纲要.md，第 641 行。
+\subsection{分歧商的结构}
+\label{n1:subsec:1201:03}
+
+若 \(\sigma\) 固定剩余域，先将单位 \(\sigma\pi/\pi\) 模 \(\mathfrak m_L\) 约化。约化为 \(1\) 时，\(\sigma\in G_1\)。更一般地，\(\sigma\in G_i\)（\(i\ge1\)）意味着 \(\sigma\pi/\pi-1\) 可被 \(\pi^i\) 整除。除以 \(\pi^i\) 再约化，便能看出 \(\sigma\) 是否还在 \(G_{i+1}\) 中。
+
+\begin{theorem}\label{n1:thm:ramification-graded-quotients}
+	设 \(L/K\) 是有限 Galois 局部域扩张，剩余域 \(k_L\) 的特征为 \(p\)。固定 \(L\) 的统一化元 \(\pi\)，以横线表示约化。以下映射诱导群的单射
+	\begin{align*}
+		G_0/G_1&\lhook\joinrel\longrightarrow k_L^\times,
+			&\sigma G_1&\longmapsto\overline{\sigma\pi/\pi},\\
+		G_i/G_{i+1}&\lhook\joinrel\longrightarrow (k_L,+),
+			&\sigma G_{i+1}&\longmapsto
+			\overline{(\sigma\pi-\pi)/\pi^{i+1}}\quad(i\ge1).
+	\end{align*}
+	因此 \(G_0/G_1\) 是阶与 \(p\) 互素的循环群，\(G_1\) 是 \(G_0\) 的唯一 Sylow \(p\)-子群。这里 Sylow \(p\)-子群的阶按定义是整除 \(|G_0|\) 的最大 \(p\) 幂。\footnote{西罗（Peter Ludwig Mejdell Sylow，1832--1918），挪威数学家，研究有限群的素数幂阶子群。}
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Sylow/
+\end{theorem}
+\begin{proof}
+	写 \(u_\sigma=\sigma\pi/\pi\)，则 \(u_{\sigma\tau}=u_\sigma\,\sigma(u_\tau)\)。当 \(\sigma,\tau\in G_0\) 时，\(\sigma\) 在剩余域上恒等，故 \(\overline{u_{\sigma\tau}}=\bar u_\sigma\bar u_\tau\)。由统一化元判据，\(\bar u_\sigma=1\) 当且仅当 \(\sigma\in G_1\)，就得到第一条单射。
+
+	固定 \(i\ge1\)，对 \(\sigma,\tau\in G_i\) 写 \(u_\sigma=1+c_\sigma\pi^i,\ u_\tau=1+c_\tau\pi^i\)，其中 \(c_\sigma,c_\tau\in\mathcal O_L\)。因 \(\sigma\in G_1\)，有 \(\bar u_\sigma=1\)，从而 \(\sigma(\pi)^i=\pi^i u_\sigma^i\equiv\pi^i\pmod{\mathfrak m_L^{i+1}}\)。又 \(\overline{\sigma(c_\tau)}=\bar c_\tau\)，且 \(2i\ge i+1\)。于是
+	\[
+		u_{\sigma\tau}
+		=(1+c_\sigma\pi^i)\bigl(1+\sigma(c_\tau)\sigma(\pi)^i\bigr)
+		\equiv1+(c_\sigma+c_\tau)\pi^i\pmod{\mathfrak m_L^{i+1}} .
+	\]
+	这就给出取值于加法群的同态，核为 \(G_{i+1}\)。由于 \(k_L^\times\) 是阶与 \(p\) 互素的循环群，而 \(k_L\) 的加法子群都是 \(\mathbb F_p\)-向量空间，\(G_1\) 以下每个相邻商的阶都是 \(p\) 的幂。分歧群最终为平凡群，沿这些商逐层相乘可知 \(G_1\) 的阶是 \(p\) 的幂。它在 \(G_0\) 中的指数与 \(p\) 互素，故其阶正是 \(|G_0|\) 的最大 \(p\) 幂因子。\(G_0\) 中任一阶为 \(p\) 的幂的子群在 \(G_0/G_1\) 中的像只能平凡，故必包含在 \(G_1\) 中。这就证明了唯一性。
+\end{proof}
+
+这也给出了“野惯性群”与野分歧的联系。由于 \(\lvert G_0\rvert=e(L/K)\)，\(G_1=\{1\}\) 当且仅当 \(p\nmid e(L/K)\)，即扩张温和分歧。分歧群及统一化元判据的另一表述见\cite[引理~7.57、定理~7.58]{Milne-ANT}。
+
+% 纲要位置：数论计划纲要.md，第 642 行。
+\subsection{不同指数的求和公式}
+\label{n1:subsec:1201:04}
+
+在全分歧的有限 Galois 扩张中，令 \(F\) 为统一化元 \(\pi\) 的最小多项式。将 \(F\) 写成所有一次因子的乘积，在根 \(\pi\) 处求导，只剩下与其他根的差的乘积。对非恒等的 \(\sigma\)，差 \(\pi-\sigma\pi\) 的赋值等于 \(i_G(\sigma)\)。因此可以先把这些深度相加，也可以逐层数有多少个非恒等自同构仍在分歧群中。这就是\term[Hilbertbutonggongshi]{Hilbert 不同公式}[Hilbert's different formula]。一般情形先取出最大无分歧子域，再对全分歧的一层作同样的计算。
+
+\begin{theorem}[Hilbert 不同公式]\label{n1:thm:hilbert-different-formula}
+	设 \(L/K\) 为有限 Galois 局部域扩张，\(G_i\) 为其下标分歧群，\(d_{L/K}=v_L(\mathfrak D_{L/K})\) 为不同指数。则
+	\begin{equation}\label{n1:eq:hilbert-different-sum}
+		d_{L/K}=\sum_{\substack{\sigma\in G\\\sigma\ne1}}i_G(\sigma)
+		=\sum_{i\ge0}(\lvert G_i\rvert-1).
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	设 \(U\) 是 \(L/K\) 的最大无分歧子域。因 \(d_{U/K}=0\)，由\cref{n1:thm:different-tower,n1:thm:tame-wild-different}，\(d_{L/K}=d_{L/U}\)。取 \(L\) 的统一化元 \(\pi\)。它在 \(U\) 上的共轭元正是 \(\sigma\pi\)（\(\sigma\in G_0\)），且 \(\mathcal O_L=\mathcal O_U[\pi]\)。由\cref{n1:thm:monogenic-different}，在 \(\pi\) 处对最小多项式求导给出
+	\[
+		d_{L/K}=v_L\!\left(\prod_{\sigma\in G_0,\ \sigma\ne1}
+		(\pi-\sigma\pi)\right).
+	\]
+	由\cref{n1:prop:inertia-uniformizer-depth}，每个非恒等惯性元素的贡献是 \(i_G(\sigma)\)，惯性群外各元素的贡献为零，故得第一式。若 \(i_G(\sigma)=s<\infty\)，则满足 \(i\ge0,\ \sigma\in G_i\) 的整数恰有 \(s\) 个。先对每个非恒等元素计数，再改为对每层计数，就得到第二式。
+\end{proof}
+
+按下标求和时，\(i=0\) 的一项为 \(e(L/K)-1\)。在温和分歧的情形，后续各项均为零。若扩张野分歧，则 \(\lvert G_1\rvert-1>0\)，其余非平凡层也分别为不同指数增加一项。例如前面两个二进二次扩张的不同指数分别为 \(1+1=2\) 和 \(1+1+1=3\)，与导数算出的值相同。
+
+% 纲要位置：数论计划纲要.md，第 643 行。
+\subsection{Artin–Schreier 与分圆局部塔的计算}
+\label{n1:subsec:1201:05}
+
+设 \(L/K\) 是全分歧的 \(p\) 次循环扩张。由于 \(p\) 为素数，Galois 群只有两个子群，即全群和平凡群。所以必有一个下标 \(b\)，使 \(G_b=G,\ G_{b+1}=\{1\}\)。下面先从 Artin–Schreier 方程的极点阶数确定这一层，再从分圆塔中单位根的阶数读出多个分歧层。
+
+\begin{example}[单极点的 Artin–Schreier 扩张]\label{n1:exm:artin-schreier-lower-break}
+	设 \(K=\mathbb F_q(\!(T)\!)\) 的特征为 \(p\)，\(m\ge1\) 且 \(p\nmid m\)。取 \(y^p-y=T^{-m}\)，令 \(L=K(y)\)。由\cref{n1:prop:artin-schreier-infinite-family}，\(L/K\) 是全分歧的 \(p\) 次循环扩张，自同构为 \(\sigma_c(y)=y+c\)，其中 \(c\in\mathbb F_p\)。规范化 \(v_L(T)=p\)，方程给出 \(v_L(y)=-m\)。要找一个赋值为 \(1\) 的单项式 \(T^ay^b\)，只需解 \(ap-bm=1\)。因 \(p\nmid m\)，可选 \(1\le b\le p-1\) 使 \(-bm\equiv1\pmod p\)，并取 \(a=(bm+1)/p\)。则 \(\pi=T^ay^b\) 的赋值为 \(ap-bm=1\)，可以用它检验分歧。若 \(c\ne0\)，有
+	\[
+		\frac{\sigma_c\pi}{\pi}-1=(1+c/y)^b-1.
+	\]
+	其中一次项 \(bc/y\) 的赋值为 \(m\)，其余非零项的赋值至少为 \(2m\)。所以 \(i_G(\sigma_c)=m+1\)。因此 \(G_0=\cdots=G_m=G\)，\(G_{m+1}=\{1\}\)，不同指数是 \((m+1)(p-1)\)。特别地，取 \(m=ps-1\) 可恢复\eqref{n1:eq:artin-schreier-eisenstein-limit}所得的 \(p(p-1)s\)。
+\end{example}
+
+\begin{example}[素数幂阶单位根的分歧群]\label{n1:exm:cyclotomic-lower-groups}
+	取素数 \(p\)、整数 \(h\ge1\)，令 \(L_h=\mathbb Q_p(\zeta)\)，其中 \(\zeta\) 为本原 \(p^h\) 次单位根，置 \(\pi=\zeta-1\)。由\cref{n1:lem:cyclotomic-prime-power-basis}在 \(p\) 处完备化，\(L_h/\mathbb Q_p\) 全分歧，次数为 \(e_h=(p-1)p^{h-1}\)，且 \(\pi\) 为统一化元。域中含有全部共轭根，群 \(G=\operatorname{Gal}(L_h/\mathbb Q_p)\) 的元素恰为 \(\sigma_a(\zeta)=\zeta^a\)，其中 \(a\in(\mathbb Z/p^h\mathbb Z)^\times\)。对 \(a\not\equiv1\pmod{p^h}\)，用任一整数代表计算 \(s=v_p(a-1)\)。更换代表只会给 \(a-1\) 加上 \(p^h\) 的倍数，故 \(s\) 不变，且 \(0\le s<h\)。于是 \(\zeta^{a-1}\) 是本原 \(p^{h-s}\) 次单位根。元素 \(\zeta^{a-1}-1\) 在子域 \(\mathbb Q_p(\zeta^{a-1})\) 中是统一化元。余下的全分歧层次数为 \(e_h/e_{h-s}=p^s\)，故
+	\begin{equation}\label{n1:eq:cyclotomic-automorphism-depth}
+		i_G(\sigma_a)=v_{L_h}\bigl(\zeta(\zeta^{a-1}-1)\bigr)=p^s .
+	\end{equation}
+	由全分歧性，\(G_0=G\)。对 \(1\le j<h\) 及 \(p^{j-1}\le i\le p^j-1\)，条件 \(p^s\ge i+1\) 等价于 \(s\ge j\)，故 \(G_i\) 恰由 \(a\equiv1\pmod{p^j}\) 的元素组成。对 \(i\ge p^{h-1}\) 有 \(G_i=\{1\}\)。在 \eqref{n1:eq:hilbert-different-sum} 中按自同构计数，当 \(s=0\) 时，\(a\) 模 \(p\) 既非 \(0\) 也非 \(1\)，故有 \((p-2)p^{h-1}\) 个元素，每个贡献 \(1\)。对 \(1\le s<h\)，从模 \(p^s\) 同余于 \(1\) 的 \(p^{h-s}\) 个类中，去掉模 \(p^{s+1}\) 仍同余于 \(1\) 的 \(p^{h-s-1}\) 个类，恰余 \((p-1)p^{h-s-1}\) 个元素，每个贡献 \(p^s\)。相加得到
+	\[
+		d_{L_h/\mathbb Q_p}=p^{h-1}\bigl(h(p-1)-1\bigr).
+	\]
+
+	例如 \(p=3,h=2\) 时，群中的六个剩余类是 \(1,2,4,5,7,8\bmod9\)。其中 \(4,7\) 在模 \(3\) 时是 \(1\)，却在模 \(9\) 时与 \(1\) 不同。因此 \(\lvert G_0\rvert=6,\ G_1=G_2=\{\sigma_1,\sigma_4,\sigma_7\},\ G_3=\{1\}\)。按层计数得到 \(d_{L_2/\mathbb Q_3}=5+2+2=9\)。这条塔在下标 \(0,2\) 各下降一次，\hyperref[n1:sec:1202]{下一节}将考察下降的位置在取商群时怎样变化。
+\end{example}

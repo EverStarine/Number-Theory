@@ -1,0 +1,129 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第12章　Abel 簇的结构与极化
+% 纲要位置：数论计划纲要.md，第 3293 行。
+
+\chapter{Abel 簇的结构与极化}
+\label{n3:ch:12}
+\BookChapterNumber{n3:ch:12}
+
+\begin{chapterabstract}
+在椭圆曲线上，选定原点后，每个零次除子类恰好对应于一个点。对亏格大于一的光滑射影几何整曲线，即使在代数闭包上，一般的零次类也不能写成一个点与固定基点之差。本章从固有群簇的刚性出发，说明对偶簇参数化哪些线丛，以及充足线丛怎样给出极化，再用曲线的对称幂把零次除子类组成 Jacobi 簇。最后考察有限域和数域上挠点的 Galois 作用，说明它在什么意义下决定 Abel 簇的同源类。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从刚性引理推出群律交换，并区分倍乘映射的次数与核的几何点数。
+ \item 由线丛及其平移构造极化，在椭圆曲线及其乘积上计算对偶同态与 Rosati 对合。
+ \item 用非特殊有效除子给 Jacobi 簇选局部坐标，并用 Abel--Jacobi 泛性质从曲线态射构造群同态。
+ \item 在协变 Tate 模上写出配对与 Galois 作用，判断有限域或数域上的两个 Abel 簇是否同源。
+\end{itemize}
+\end{learninggoals}
+
+椭圆曲线上，选定原点 \(O\) 以后，要把 \(P,Q\) 相加，只须找一个点 \(R\)，使 \([(R)-(O)]=[(P)-(O)]+[(Q)-(O)]\)，也就是 \((P)+(Q)\sim (R)+(O)\)。如果把曲线的亏格改成二，还能用这个等式定义加法吗？
+
+\ProseParagraphBreak
+
+设 \(C\) 是一条光滑、射影、几何整的亏格二曲线，\(O\) 是其上的一个有理点。以下在代数闭包上取点。固定 \(P\ne O\)，记典范除子为 \(K_C\)。若 \(\ell((P))>1\)，就有一个只在 \(P\) 有一阶极点的函数，给出 \(C\) 到射影直线的次数一映射，这与亏格为二矛盾。于是由 Riemann--Roch 公式，\(\ell(K_C-(P))=\ell((P))=1\)。这说明只有一个点 \(Q\) 使 \((P)+(Q)\sim K_C\)。
+
+\ProseParagraphBreak
+
+现在取 \(Q\) 避开这个点和 \(O\)。零次除子 \(K_C-(P)-(Q)\) 不等价于零，故没有有效代表。再用一次 Riemann--Roch 公式，得到 \(\ell((P)+(Q))=1\)。于是 \((P)+(Q)\) 是其类中唯一的有效除子。若它与 \((R)+(O)\) 线性等价，两者就必须是同一个除子。但右边含有 \(O\)，左边没有。因此这两个零次类的和不能写成 \([(R)-(O)]\)。
+
+\ProseParagraphBreak
+
+要容纳这些和，可以用一个簇来参数化全部零次除子类。办法仍来自 Riemann--Roch：给零次类加上一个固定的次数为二的除子类，就能找到一个有效代表。代表唯一时，可以用这一对无序的点作坐标，两点也可重合。换一个固定除子可得到另一张图。将这些图黏合，便得到 Jacobi 簇，零次除子类的加法在这个簇上成为处处有定义的群律。下面先研究具有这种群律的固有簇。
+
+\input{Part03/Chapter12/Section1201}
+\input{Part03/Chapter12/Section1202}
+\input{Part03/Chapter12/Section1203}
+\input{Part03/Chapter12/Section1204}
+
+\begin{chaptersummary}
+在光滑、固有、几何连通的群簇 \(A\) 上，交换子在两条坐标轴上都是单位元。由刚性引理，它在整个乘积上都是单位元，所以 Abel 簇的群律交换。对正整数 \(n\)，对称充足线丛 \(L\) 经过乘 \(n\) 拉回后变成 \(L^{\otimes n^2}\)。设 \(g=\dim A\)，比较拉回前后 \(g\) 个除子的交数，得到 \([n]\) 的次数 \(n^{2g}\)。立方定理还说明，线丛沿两次平移产生的变化量在对偶簇上相加，由此得到同态 \(a\mapsto t_a^*L\otimes L^{-1}\)。当 \(L\) 充足时，这个同态的核有限，因而给出极化。定义基域上的极化时，要求同源定义在基域上，给出它的充足线丛则只需在代数闭包上存在。
+
+\ProseParagraphBreak
+
+在曲线 \(C\) 上选定有理点 \(P\) 以后，把 \(Q\) 送到零次类 \([(Q)-(P)]\)，便得到 Abel--Jacobi 映射 \(j_P:C\to J\)。若态射 \(f:C\to A\) 把 \(P\) 送到 Abel 簇 \(A\) 的原点，就有唯一的群同态 \(u:J\to A\) 使 \(f=u\circ j_P\)。在有限域或数域 \(k\) 上，固定一个在 \(k\) 中可逆的素数 \(\ell\)，则两个 Abel 簇在 \(k\) 上同源当且仅当它们的有理 Tate 模 \(V_\ell\) 同构为 \(G_k\)-表示。\hyperref[n3:ch:13]{下一章}用对称充足线丛给有理点定义高度，再用挠点的惯性作用研究各有限位置的约化。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:abel-product-restrictions}
+ 设 \(E/k\) 是椭圆曲线，\(R\in E(k)\)。已知态射 \(h:E\times E\to E\) 在两条曲线上的限制为 \(h(P,P)=R+3P\)、\(h(P,-P)=R+P\)，两式都是态射恒等式。求 \(h\)，并说明答案在特征二时是否仍唯一。
+\end{exercise}
+\begin{solution}
+ 代入原点得 \(h(O,O)=R\)。由刚性引理，\(h-R\) 是群同态。因此先分别限制到两条坐标轴，便可写成 \(h(P,Q)=R+u(P)+v(Q)\)，其中 \(u,v\in\operatorname{End}_k(E)\)。条件化为 \(u+v=[3]\)、\(u-v=[1]\)。相加相减得 \(2(u-[2])=2(v-[1])=0\)。若一个同态被二消去，其像落在有限群概形 \(E[2]\) 中；像又是连通光滑的 Abel 子簇，只能是原点。这一论证在特征二也成立。故 \(h(P,Q)=R+2P+Q\)，代回两条曲线分别得 \(R+3P\) 与 \(R+P\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:abelian-matrix-isogeny-five}
+ 设 \(E/k\) 是椭圆曲线。在 \(E\times E\) 上定义 \(u(P,Q)=(2P+Q,P+3Q)\)。求它的概形核和次数，并判断它在哪些特征下平展。
+\end{exercise}
+\begin{solution}
+ 要求 \(u(P,Q)=0\)，先从第一项 \(2P+Q=0\) 解出 \(Q=-2P\)，再代入 \(P+3Q=0\)，得 \(-5P=0\)。这两步在每个测试概形上都成立。因此 \(P\mapsto(P,-2P)\) 把整个 \(E[5]\) 同构地送到 \(\ker u\)，逆映射是第一投影。核有限且源、目标同维，故 \(u\) 是同源，次数等于核的长度 \(25\)。在单位元的切空间上，选 \(E\) 的同一个非零切向量作两个因子的基，微分的矩阵为 \(\left(\begin{smallmatrix}2&1\\1&3\end{smallmatrix}\right)\)，行列式为 \(5\)。因此恰在特征不为五时平展。特征五时，行列式为零，概形核的长度仍为 \(25\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:weighted-product-rosati}
+ 设 \(E/k\) 是以 \(O\) 为原点的椭圆曲线。在 \(E\times E\) 上用两因子的椭圆主极化识别对偶，给积取极化 \(\lambda\)，其矩阵为 \(H=\operatorname{diag}(1,3)\)。说明这种极化来自哪条线丛，并对 \(u(P,Q)=(P+2Q,Q)\) 求 \(u^\dagger\) 及 \(\operatorname{Tr}(u^\dagger u)\)。
+\end{exercise}
+\begin{solution}
+ 设 \(p_i\) 为两个投影，\(L=\mathcal O_E((O))\)。线丛 \(p_1^*L\otimes p_2^*L^{\otimes3}\) 充足，因为可取同一个正整数 \(r\)，使 \(L^{\otimes r},L^{\otimes 3r}\) 都很充足，再将两组射影坐标两两相乘，便得到乘积的射影嵌入。它在两坐标上的平移差分别由 \(\lambda_E\) 与 \(3\lambda_E\) 给出，所以对应矩阵为 \(H\)。用积的主极化识别对偶时，整数矩阵的对偶是转置。对 \(U=\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)\) 便有
+ \[
+ U^\dagger=H^{-1}U^{\mathsf t}H=
+   \begin{pmatrix}1&0\\ 2/3&1\end{pmatrix},
+ \qquad
+ U^\dagger U=\begin{pmatrix}1&2\\ 2/3&7/3\end{pmatrix}.
+ \]
+ 每个分量的有理 Tate 模均有维数二，因此所求迹是 \(2(1+7/3)=20/3\)。这里的 \(H^{-1}\) 取在有理自同态代数中，即使 \(k\) 的特征为三，计算仍然成立。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:genus-two-weierstrass-torsion}
+ 在 \(k=\mathbb Q(i)\) 上考虑 \(C:y^2=x^5-x\) 的光滑射影模型。记 \(O\) 为无穷远点，对多项式的每个根 \(a\) 记 \(W_a=(a,0)\)。证明五个类 \([W_a-O]\) 生成 \(J[2](\bar k)\)，并求出它们在 \(\mathbb F_2\) 上的全部关系。这里 \(J\) 为 \(C\) 的 Jacobi 簇。
+\end{exercise}
+\begin{solution}
+ 五个根 \(0,1,-1,i,-i\) 互异，加上无穷远点共有六个二重覆盖的分歧点，Riemann--Hurwitz 公式给出 \(g=2\)。比较零点与极点，有
+ \[
+ \operatorname{div}(x-a)=2W_a-2O,\qquad
+ \operatorname{div}y=\sum_a W_a-5O .
+ \]
+ 因此每个类都被二消去，五个类之和为零。利用这一关系，任意子集的和都可换成其补集的和，只需排除含一个或两个根的子集给出零类。
+
+ 若这类和为零，就存在一个函数，极点只在 \(O\)，阶至多二，零除子是相应的一个或两个相异的 \(W_a\)。在 \(C\setminus\{O\}\) 上的正则函数唯一写成 \(b(x)+y c(x)\)，其中 \(b,c\in\bar k[x]\)。因为 \(x,y\) 在 \(O\) 的极点阶是二与五，两项非零时其极点阶一偶一奇，不能相消。极点阶至多二的非常数函数只能是一次式 \(b(x)\)。它在 \(O\) 的极点是二阶，不能给出单点类为零所需的一阶极点。若在某个 \(W_a\) 消失，则零除子为 \(2W_a\)，也不能有两个相异的分歧点作单零点。故只有五个类的总和这一条独立关系，所得子群有 \(2^4=16\) 个元素。由 \(\dim J=2\) 及\cref{n3:prop:abelian-torsion-bases}，这已是全部几何二挠点，而且每个都在 \(k\) 上有理。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:split-bielliptic-jacobian}
+ 在 \(\mathbb C\) 上取 \(C:y^2=x^6-1\) 的光滑射影模型及基点 \(P_0=(0,i)\)。令 \(E_1:v^2=u^3-1\)、\(E_2:v^2=1-u^3\)，均以无穷远点为原点。利用
+ \[
+ f_1(x,y)=(x^2,y),\qquad f_2(x,y)=(x^{-2},y/x^3)
+ \]
+ 构造 \(J(C)\to E_1\times E_2\) 的同源。可考察曲线上的对合 \((x,y)\mapsto(-x,y)\)。
+\end{exercise}
+\begin{solution}
+ 将坐标代入，两式分别满足 \(v^2=u^3-1\) 与 \(v^2=1-u^3\)。由于 \(C\) 光滑而两条目标曲线固有，有理映射在缺少定义的点处依赋值判据唯一延拓。它们都是非常数态射，故满射。又 \(f_2\) 的第一坐标在 \(P_0\) 有极点，故 \(f_2(P_0)\) 为原点。用 \(f_1-f_1(P_0)\) 作第一分量，再用 \(f_2\) 作第二分量，所得态射保持基点。由 Abel--Jacobi 的泛性质，它通过一个群同态 \(u:J(C)\to E_1\times E_2\)。
+
+ 记 \(H\) 为 \(u\) 的像。它在两个因子上的投影均满射。对合固定 \(P_0\)，在第一分量上保持 \(f_1\) 不变，在第二分量上将 \(f_2\) 变为 \(-f_2\)。因 \(j_{P_0}(C)\) 生成 \(J(C)\) 的几何点群，\(H\) 在 \((a,b)\mapsto(a,-b)\) 下稳定。将这两个点相减，得 \((0,2b)\in H\)。第二投影满射且 \([2]\) 满射，故 \(H\) 包含整个 \(\{0\}\times E_2\)。对任一 \((a,b)\in H\) 再减去 \((0,b)\)，由第一投影满射知 \(H\) 还包含 \(E_1\times\{0\}\)。所以 \(u\) 满射。到 \(x\)-直线的二重覆盖在六个有限根处各有一个分歧点；在无穷远处改用 \(t=1/x,\ w=y/x^3\)，方程为 \(w^2=1-t^6\)，在 \(t=0\) 有两个不分歧的点。由 Riemann--Hurwitz 得 \(g(C)=2\)，因而源、目标同维，\(u\) 是同源。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:nonprincipal-polarization-mod-four}
+ 设 \(E\) 是特征不为二的域 \(k\) 上的椭圆曲线。在 \(A=E^2\) 上取由 \((\lambda_E,2\lambda_E)\) 给出的乘积极化 \(\lambda\)。求 \(A[4](\bar k)\) 上的配对 \(e_4^\lambda\) 的根基（与所有点配对均为一的点）。再证明对 \(\sigma\in G_k\)，有 \(\det(\sigma\mid V_2 A)=\chi_2(\sigma)^2\)。
+\end{exercise}
+\begin{solution}
+ 在 \(\bar k\) 上，\(\lambda\) 对第一个四挠分量是同构，在第二个分量上则先乘二再作主极化。由对偶簇上的完美配对，右核是 \(\{0\}\times E[2](\bar k)\)，共有四个元素。由于配对交替，左核与之相同，这就是所求根基。转到有理 Tate 模上，二已可逆，这个极化给出的交替形式 \(\omega\) 非退化。选定 \(\mathbb Q_2(1)\) 的一个基后，\(\omega\) 是四维空间上的辛形式，\(\omega\wedge\omega\) 是非零的顶次形式：在辛基中它是相应基体积形式的两倍。由等变性，\(\sigma^*\omega=\chi_2(\sigma)\omega\)，故 \(\sigma^*(\omega\wedge\omega)=\chi_2(\sigma)^2(\omega\wedge\omega)\)。线性变换对顶次形式的拉回乘以行列式，这就给出了等式。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:frobenius-hom-over-five}
+ 在 \(\mathbb F_5\) 上取 \(E:y^2=x^3-x\) 和 \(E':y^2=x^3+1\)。取素数 \(\ell\ne5\)。计算算术 Frobenius 在 \(V_\ell E\) 和 \(V_\ell E'\) 上的特征多项式，并分别求出 \(\operatorname{Hom}_{\mathbb F_5}(E,E')\) 与 \(\operatorname{Hom}_{\mathbb F_{25}}(E,E')\)。
+\end{exercise}
+\begin{solution}
+ 域中的平方是 \(0,1,4\)。将 \(x=0,1,2,3,4\) 依次代入，第一条曲线上可取的 \(y\) 的数目分别为 \(1,1,2,2,1\)，第二条上分别为 \(2,0,2,0,1\)。各加一个无穷远点，得点数 \(8,6\)。由\secref{n3:sec:0505}，在任意 \(\ell\ne5\) 的协变有理 Tate 模上，两特征多项式分别为 \(X^2+2X+5\) 与 \(X^2+5\)。它们互素。若一个线性映射与两边的 Frobenius 相容，其像必被这两个多项式同时消去，故像为零。由式~\eqref{n3:eq:abelian-tate-hom}的单射性，第一组同态只有零。
+
+ 到二次扩域后，Frobenius 变为原来算子的平方。若原迹为 \(t\)、行列式为 \(5\)，平方后的迹是 \(t^2-10\)，行列式是 \(25\)。因此两多项式变为 \(X^2+6X+25\) 与 \(X^2+10X+25\)。其差为 \(4X\)，常数项又都非零，故仍互素。同样的论证证明第二组同态也只有零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:tate-hom-algebraically-closed}
+ 取 \(E/\mathbb C:y^2=x^3-x\) 及 \(\ell=3\)。用自同构 \(I:(x,y)\mapsto(-x,iy)\) 说明式~\eqref{n3:eq:abelian-tate-hom} 在这个基域上不是满射。
+\end{exercise}
+\begin{solution}
+ 代入曲线方程可知 \(I\) 保持曲线与原点，且 \(I^2=[-1]\)。在特征零，一条椭圆曲线的非零群自同态是可分同源，在原点有非零微分。因此取原点处的微分给出从 \(\operatorname{End}_{\mathbb C}(E)\) 到一维切空间的自同态环 \(\mathbb C\) 的单射，且它保持加法和复合。特别地，每个群自同态都与 \(I\) 交换，所以式~\eqref{n3:eq:abelian-tate-hom} 像中的每个算子都与 \(T_3 I\) 交换。
+
+ 多项式 \(X^2+1\) 模三没有根，在 \(\mathbb Q_3\) 上也没有根：若有根，必是三进单位，约化就得到矛盾。仍用 \(I\) 表示它在 \(V_3E\) 上诱导的算子。任取 \(V_3 E\) 中的非零向量 \(v\)，则 \(v,Iv\) 线性无关，组成一组基。取投影 \(v\mapsto v,\ Iv\mapsto0\)，它与 \(I\) 不交换。乘以 \(3^m\)，取足够大的 \(m\)，可使这个非零算子保持格 \(T_3E\)，并且仍与 \(I\) 不交换。因为 \(\mathbb C\) 的绝对 Galois 群平凡，它却是一个 Galois 等变的 \(\mathbb Z_3\)-线性映射，故不在式~\eqref{n3:eq:abelian-tate-hom}的像中。
+\end{solution}

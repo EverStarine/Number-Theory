@@ -1,0 +1,180 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 19.8 类域论的应用
+% 纲要位置：数论计划纲要.md，第 1000 行。
+
+\section{类域论的应用}
+\label{n1:sec:1908}
+
+把一个素理想延拓到 Hilbert 类域后，可以问它分解成几个素理想，也可以问延拓所得的理想能否由一个元素生成。第一个问题由它在底域的理想类决定。下面先看一个算例，说明第二个问题为何要另作计算。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q(\sqrt{-5})\) 中，\(2\) 上方唯一的素理想不是主理想，所以它在二次 Hilbert 类域中惰性。然而，该类域含有 \(i\)，延拓理想恰由 \(1+i\) 生成。下文将用转移同态证明，在一般 Hilbert 类域中，底域的每个非零分式理想都延拓为主理想。然后从局部条件出发，分别考察一个数能否成为循环扩张的范数，以及一组局部特征能否由同一个整体特征给出。
+
+% 纲要位置：数论计划纲要.md，第 1002 行。
+\subsection{主理想化和分裂条件}
+\label{n1:subsec:1908:01}
+
+由\cref{n1:thm:ordinary-hilbert-class-field}，数域 \(K\) 的素理想 \(\mathfrak p\) 在普通 Hilbert 类域 \(H\) 中完全分裂，当且仅当 \([\mathfrak p]=1\) 于 \(\operatorname{Cl}_K\)。要考察延拓理想 \(\mathfrak p\mathcal O_H\) 的类，可以再取 \(H\) 的 Hilbert 类域。
+
+\ProseParagraphBreak
+
+沿用式~\eqref{n1:eq:artin-group-transfer}的群转移。设 \(A\) 是有限群 \(G\) 的子群，为右陪集 \(A\backslash G\) 选代表 \(r\)，其中包括 \(1\)。给定 \(g\in G\)，写 \(rg=a_{r,g}r'\)，其中 \(a_{r,g}\in A\)，\(r'\) 代表 \(Arg\)。则 \(g\) 的转移像就是所有 \(a_{r,g}\) 在 \(A/[A,A]\) 中的乘积。以下用这个公式计算 \(A=[G,G]\) 时的转移。
+
+\begin{lemma}\label{n1:lem:witt-principal-transfer}
+  设 \(G\) 是有限群，\(A=[G,G]\)，\(B=G/A\)。从 \(G\) 到 \(A/[A,A]\) 的转移同态恒为单位元。
+\end{lemma}
+\begin{proof}
+
+  对任一群 \(T\)，以 \(I_T\) 表示整数群环 \(\mathbb Z[T]\) 的增广理想，即系数和为零的元素组成的理想。令
+  \[
+    U=I_G/(I_A I_G),\qquad R=\mathbb Z[B],\qquad N_B=\sum_{b\in B}b .
+  \]
+  因 \(A\) 正规，\(I_A I_G\) 在 \(G\) 的左乘下稳定，而左乘 \(A\) 在 \(U\) 上作用平凡，故 \(U\) 是左 \(R\)-模。映射 \(a\mapsto a-1\) 将 \(A/[A,A]\) 嵌入 \(U\) 的加法群。事实上，\(I_A/I_A^2\simeq A/[A,A]\)：恒等式 \(ab-1=(a-1)+(b-1)+(a-1)(b-1)\) 给出一个方向，而将 \(I_A\) 的基元素 \(a-1\)（\(a\ne1\)）送到 \([a]\) 的加法映射消去 \(I_A^2\)，给出逆映射。再将 \(ar\mapsto a\) 线性延拓为 \(\mathbb Z[G]\to\mathbb Z[A]\)。此投影保持增广且左 \(\mathbb Z[A]\)-线性，故将 \(I_A I_G\) 送入 \(I_A^2\)，证明了所需的单射。
+
+  给定 \(g\in G\)，右乘 \(g\) 置换各个右陪集，从而在所选代表之间诱导置换 \(r\mapsto r'\)。在 \(U\) 中，
+  \[
+    N_B(g-1)=\sum_r(rg-r')=\sum_r(a_{r,g}-1)r'=\sum_r(a_{r,g}-1).
+  \]
+  最后一个等号用到 \((a_{r,g}-1)(r'-1)\in I_A I_G\)。右端正是转移像在 \(U\) 中的表示。要证 \(N_B U=0\)，我们先构造一个消去 \(U\) 且增广为 \(|B|\) 的元素 \(D\in R\)，再用自然投影 \(U\to I_B\) 证明它只能是 \(N_B\)。
+
+  取 \(G\) 的生成元 \(g_1,\dots,g_t\)。把生成元之间的一个关系字中各字母的指数和排成一行，所得行向量恰组成满秩格 \(\ker(\mathbb Z^t\to B)\)：事实上，自由群中映入 \([G,G]\) 的字，可以乘上一个代表其像的逆元的交换子积而成为 \(G\) 的关系字。这样做保持各生成元的指数和，所以恰得到映入 \(B\) 时为零的那些向量。选这个格的一组基，用关系字 \(w_1,\dots,w_t\) 表示，并使基矩阵行列式为正，其值便是格的指数 \(|B|\)。记 \(\delta g=g-1\)，用
+  \[
+    \delta(xy)=\delta x+x\delta y,\qquad
+    \delta(x^{-1})=-x^{-1}\delta x
+  \]
+  展开 \(w_i-1=0\)，再取到 \(U\) 中，得到 \(P(\delta g_1,\ldots,\delta g_t)^{\mathsf T}=0\)，其中 \(P\) 是 \(R\) 上的方阵。对 \(P\) 逐项取增广，所得矩阵正是刚选出的指数和矩阵，故 \(D=\det P\) 的增广为 \(|B|\)。由于 \(B\) 交换，可乘 \(P\) 的伴随矩阵，得到 \(D\) 消去每个 \(\delta g_i\)。同一展开公式表明这些元素生成 \(U\)，故 \(DU=0\)。
+
+  自然投影 \(U\to I_B\) 满射，因 \(D\) 消去 \(U\)，也就消去 \(I_B\)。特别地 \(D(b-1)=0\) 对每个 \(b\in B\) 成立。右乘 \(b\) 置换群环的系数，所以 \(D\) 的所有系数相等，亦即 \(D=kN_B\)。取增广得到 \(k|B|=|B|\)，遂有 \(D=N_B\)。这证明了转移恒平凡。此群环证明取自 Witt \cite[第~71--73~页]{Witt-Transfer-1954}。
+\end{proof}
+
+\begin{theorem}[主理想定理]\label{n1:thm:hilbert-principal-ideal}
+  设 \(H\) 是数域 \(K\) 的普通 Hilbert 类域。\(K\) 的每个非零分式理想 \(\mathfrak a\) 的延拓 \(\mathfrak a\mathcal O_H\) 都是主理想。
+\end{theorem}
+\begin{proof}
+  令 \(M\) 为 \(H\) 的普通 Hilbert 类域。每个 \(K\)-嵌入把 \(H\) 映到自身，又保持 \(M/H\) 的最大性、交换性、有限处无分歧和实处完全分裂，因而保持 \(M\)。所以 \(M/K\) 是 Galois 扩张。置 \(G=\operatorname{Gal}(M/K)\)，\(A=\operatorname{Gal}(M/H)\)。塔中两层均在有限处无分歧、实处完全分裂，\(M/K\) 也如此。其最大交换子扩张由 \(H\) 的最大性恰为 \(H\)，故 \(A=[G,G]\)，而 \(A\) 本身交换。
+
+  取 \(M\) 的一个素理想 \(\mathfrak P\) 位于 \(K\) 的素理想 \(\mathfrak p\) 上方，记其算术 Frobenius 为 \(g\)。把右陪集 \(Ar\) 送到 \(\mathfrak q=r\mathfrak P\cap H\)。因为 \(\mathfrak P\) 的分解群为 \(\langle g\rangle\)，右乘 \(g\) 不改变 \(\mathfrak q\)。反过来，若 \(r\mathfrak P,r'\mathfrak P\) 位于同一个 \(\mathfrak q\) 上方，由 \(A\) 在这些素理想上的传递性，存在 \(a\in A\) 使 \(ar\mathfrak P=r'\mathfrak P\)，于是 \(r'\in Ar\langle g\rangle\)。所以右乘 \(g\) 的各个循环与 \(H\) 中 \(\mathfrak p\) 上方的素理想一一对应。
+
+  每个循环的长度都是 \(g\) 在 \(G/A\) 中的阶，即剩余次数 \(f=f(\mathfrak q/\mathfrak p)\)。沿一个循环将 \(a_{r,g}=rg(r')^{-1}\) 依次相乘，相邻的陪集代表互相消去，得到 \(rg^fr^{-1}\)。它在 \(r\mathfrak P\) 处的剩余域上取 \((\mathrm N\mathfrak p)^f=\mathrm N\mathfrak q\) 次幂，正是 \(M/H\) 在 \(\mathfrak q\) 处的 Frobenius。在所有循环上取积，便得到 \(\mathfrak p\mathcal O_H=\prod_{\mathfrak q\mid\mathfrak p}\mathfrak q\) 的 Artin 像。由\cref{n1:lem:witt-principal-transfer}，这个像为 \(1\)。对 \(H\) 应用 Hilbert 类域同构即知 \(\mathfrak p\mathcal O_H\) 是主理想。素理想生成分式理想群，结论随之成立。
+\end{proof}
+
+在\cref{n1:exm:hilbert-minus-five-field}中取 \(K=\mathbb Q(\sqrt{-5})\)。\(2\) 上方的素理想 \(\mathfrak p\) 在 \(K\) 中非主，因而在 \(H/K\) 中不完全分裂。但 \(i\in H\)，且 \(\mathfrak p^2=(2)\)、\((1+i)^2=2i\)。延拓到 \(H\) 的两个理想 \(\mathfrak p\mathcal O_H\) 和 \((1+i)\) 的平方相等。由理想唯一分解便得 \(\mathfrak p\mathcal O_H=(1+i)\)。
+
+% 纲要位置：数论计划纲要.md，第 1003 行。
+\subsection{范数方程的算术应用}
+\label{n1:subsec:1908:02}
+
+\cref{n1:cor:cyclic-hasse-norm}把循环扩张中的整体范数方程化为各处的局部方程。以 \(\mathbb Q(i)/\mathbb Q\) 为例，可以只用有理数的素因子分解写出可解条件。
+
+\begin{proposition}\label{n1:prop:two-rational-squares-norm}
+  给定 \(a\in\mathbb Q^\times\)，方程 \(x^2+y^2=a\) 在有理数中可解，当且仅当 \(a>0\) 且对每个 \(p\equiv3\pmod4\) 的素数都有 \(v_p(a)\) 为偶数。
+\end{proposition}
+\begin{proof}
+  在实处，复数的非零范数恰为正实数。在 \(p\equiv3\pmod4\) 处，\(\mathbb Q_p(i)/\mathbb Q_p\) 为无分歧二次扩张，单位范数满射而范数的赋值属于 \(2\mathbb Z\)。这给出必要性。在 \(p\equiv1\pmod4\) 处扩张代数分裂，局部范数 \((u,v)\mapsto uv\) 满射。
+
+  反过来，设所列条件成立。在 \(2\) 处写 \(a=2^j u\)，其中 \(j=v_2(a)\)，\(u\in\mathbb Z_2^\times\)。由 \(a>0\) 及其素因子分解，所有模 \(4\) 余 \(3\) 的奇素数的指数均为偶数，故 \(u\equiv1\pmod4\)，这里可在 \(\mathbb Z_2^\times\) 中取分母的逆。又 \(2=N(1+i)\)。当 \(u\equiv1\pmod8\) 时，二进单位的平方判据给出 \(u=s^2=N(s)\)。当 \(u\equiv5\pmod8\) 时，\(u-4=s^2\)，故 \(u=N(s+2i)\)。至此 \(a\) 在各处都是局部范数。扩张为循环扩张，Hasse 范数定理给出 \(a=N(x+iy)\)，其中 \(x,y\in\mathbb Q\)。
+\end{proof}
+
+例如 \(65/9\) 在 \(3\) 处的赋值为 \(-2\)，其他模 \(4\) 余 \(3\) 的素数也满足判据；实际有 \(65/9=(7/3)^2+(4/3)^2\)。而 \(21\) 虽然在实处和 \(2\) 处都是范数，在 \(3\) 和 \(7\) 两处的赋值却都是 \(1\)，所以方程在有理数中无解。整体乘积公式允许两个非平凡的局部符号相消；求一个元素的范数原像需要逐处检查。
+
+% 纲要位置：数论计划纲要.md，第 1004 行。
+\subsection{Grunwald–Wang 例外及二进限制}
+\label{n1:subsec:1908:03}
+
+从数域 \(K\) 的位置中选出有限多个组成集合 \(S\)，在每个 \(v\in S\) 处给定一个连续有限阶特征标 \(\chi_v:K_v^\times\to\mathbb Q/\mathbb Z\)。若连续有限阶特征 \(\chi:C_K\to\mathbb Q/\mathbb Z\) 满足 \(\chi\circ j_v=\chi_v\) 对每个 \(v\in S\) 成立，就说这个整体特征延拓了所给的局部特征。它的阶必是各局部阶的公倍数。能否恰好取最小公倍数？主 idèle 在 \(C_K\) 中为 \(1\)，因而一个在 \(S\) 外处处为 \(n\) 次幂的整体元素，可以给出局部特征之间的一个关系。置
+\[
+  P(n,S)=\{a\in K^\times:a\in K_v^{\times n}\text{ 对每个 }v\notin S\text{ 成立}\}.
+\]
+这里的条件遍及未列入 \(S\) 的所有位置，包括未列入的无限位置。
+
+\begin{proposition}\label{n1:prop:prescribed-local-character-criterion}
+  设所有 \(\chi_v\) 的阶都整除正整数 \(n\)。存在阶整除 \(n\) 的连续特征 \(\chi:C_K\to\mathbb Q/\mathbb Z\)，使得 \(\chi\circ j_v=\chi_v\) 对每个 \(v\in S\) 成立，当且仅当
+  \begin{equation}\label{n1:eq:prescribed-local-character-obstruction}
+    \sum_{v\in S}\chi_v(a)=0\qquad(a\in P(n,S)).
+  \end{equation}
+\end{proposition}
+\begin{proof}
+  在 \(S\) 处放入给定坐标、其余各处放 \(1\)，得到同态
+  \[
+    j:\prod_{v\in S} K_v^\times/K_v^{\times n}\longrightarrow C_K/C_K^n .
+  \]
+  它的核恰是 \(P(n,S)\) 在左端的对角像。事实上，局部元组 \(x\) 的 idèle 代表落在 \(K^\times\mathbb I_K^n\) 中，当且仅当存在 \(a\in K^\times\)，使得 \(x_v/a\) 在 \(v\in S\) 处是 \(n\) 次幂，同时 \(a\) 在所有其余位置都是 \(n\) 次幂。逐处选取的根可组成 idèle，因为几乎处处被开方的元素都是单位，其根仍是单位。因此式~\eqref{n1:eq:prescribed-local-character-obstruction}恰是使 \(\sum_{v\in S}\chi_v\) 在 \(j\) 的像上给出特征的条件。
+
+  记 \(X=C_K/C_K^n\)。由\cref{n1:thm:norm-one-idele-classes-compact}，\(C_K\simeq C_K^1\times\mathbb R_{>0}\)，其中第一因子紧，第二因子上取 \(n\) 次幂满射。子群 \((C_K^1)^n\) 是紧群的连续像，因而紧且闭。故 \(X\simeq C_K^1/(C_K^1)^n\) 是紧 Hausdorff 群。它的单位元有开子群邻域基。事实上，将一个邻域拉回 idèle 群，在有限多个指定的非 Archimedes 位置取足够小的开子群，在其余有限处取单位群。无限处的单位元连通分支都由 \(n\) 次幂组成，可并入这个乘积而不改变它在 \(X\) 中的像。由商映射的开性，就得到所需的开子群。
+
+  每个 \(K_v^\times/K_v^{\times n}\) 都有限。在实处，商至多保留一个符号；在复处商平凡。在有限处，赋值部分取模 \(n\)，充分深的主单位群则包含在 \(K_v^{\times n}\) 中。这里用的是式~\eqref{n1:eq:local-nth-power-index}证明中在 \(1\) 处应用 Hensel 引理的那一步，这一步不要求 \(K_v\) 含 \(\mu_n\)。故 \(D=\operatorname{im}j\) 有限。取 \(X\) 的一个开子群 \(V\)，避开 \(D\) 中所有非单位元素；紧性使 \(X/V\) 有限，且 \(D\) 嵌入 \(X/V\)。
+
+  有限交换群中，任一子群上的 \(\mathbb Q/\mathbb Z\) 值特征都能延拓到全群：每添入一个元 \(y\)，令 \(e\) 是其陪集的阶，只须给原特征在 \(ey\) 处的值取一个 \(e\) 等分作为 \(y\) 的值。这样得到的特征拉回 \(C_K\) 就连续，且因 \(X\) 被 \(n\) 消去，其阶整除 \(n\)。反之，任何所求的特征都通过 \(X\) 分解，因而必须消去 \(\ker j\)。
+\end{proof}
+
+为应用此判据，只需找出 \(P(n,S)\) 中模整体 \(n\) 次幂的余类。
+
+\begin{lemma}\label{n1:lem:wang-power-obstruction}
+  设 \(n\) 为正整数，\(2^t\parallel n\)。群 \(P(n,S)/K^{\times n}\) 至多有两个元素。若 \(8\nmid n\)，或扩张 \(K(\mu_{2^t})/K\) 为循环扩张，则此群平凡。对任意 \(n\) 总有 \(P(2n,S)\subseteq K^{\times n}\)。
+\end{lemma}
+\begin{proof}
+  对任一交换群 \(A\)，由中国剩余定理有 \(A/A^n\simeq\prod_{m\parallel n}A/A^m\)，这里 \(m\) 遍历 \(n\) 的各个素数幂因子 \(p^{v_p(n)}\)（\(p\mid n\)）。此同构与从整体到局部的映射相容，故从 \(K^\times/K^{\times n}\) 向 \(S\) 外各处的局部商之积映射时，核 \(P(n,S)/K^{\times n}\) 也按这些因子分解。先考察 \(a\in P(m,S)\)。令 \(B=K(\mu_m)\)。在 \(B\) 上，\(T=B(\sqrt[m]{a})\) 为 Galois 扩张，全部 \(m\) 次根都在 \(T\) 中。除 \(S\) 上方有限多个位置以外，\(a\) 在每个 \(B_w\) 中已有根；因 \(\mu_m\subset B\)，多项式在该处完全分裂。这些位置都在 \(T/B\) 中完全分裂。由\cref{n1:thm:completely-split-prime-density}，\(T=B\)。
+
+  若 \(G=\operatorname{Gal}(B/K)\) 循环，由\cref{n1:prop:frobenius-generates-cyclic-subgroup}可选 \(v\notin S\)，使其无分歧且 Frobenius 生成 \(G\)。取 \(w\mid v\)，则分解群就是 \(G\)。在 \(K_v\) 中取 \(a\) 的一个 \(m\) 次根。由于全部根都属于 \(B\)，这个根在 \(B_w\) 中等于某个 \(\alpha\in B\) 的像。它被整个分解群固定，故 \(\alpha\in K\)。对奇素数幂 \(m\) 以及 \(m=2,4\)，单位群 \((\mathbb Z/m\mathbb Z)^\times\) 循环，其子群 \(G\) 必循环。
+
+  只剩 \(m=2^t\ge8\) 且 \(G\) 非循环的情形。把 \(G\) 视为模 \(m\) 的单位群的子群，取 \(J=\{g\in G:g\equiv1\bmod4\}\)。由于 \(1\bmod4\) 的单位构成由 \(5\) 生成的循环群，\(J\) 循环。又 \(G\) 非循环，故 \([G:J]=2\) 且 \(J\ne1\)。令 \(F=B^J\)，记 \(\tau\) 为 \(F/K\) 的非平凡自同构。现在 \(F(\mu_m)=B\) 在 \(F\) 上循环，\(a\) 在 \(F\) 的 \(S\) 上方以外仍处处为 \(m\) 次幂。刚才的循环情形给出 \(\alpha\in F^\times\)，满足 \(\alpha^m=a\)。
+
+  记 \(W=\mu_m\cap F\)，置 \(\beta=\tau(\alpha)/\alpha\)。有 \(\beta\in W\) 且 \(\tau(\beta)\beta=1\)。改变根 \(\alpha\) 只使 \(\beta\) 乘以 \(\tau(\zeta)/\zeta\)（\(\zeta\in W\)）；把 \(a\) 乘以 \(K\) 中的 \(m\) 次幂也不影响其类。所以有同态
+  \[
+    P(m,S)/K^{\times m}\longrightarrow
+    \{\beta\in W:\tau(\beta)\beta=1\}/\{\tau(\zeta)/\zeta:\zeta\in W\}.
+  \]
+  若右边的类平凡，则可将 \(\alpha\) 除以适当的 \(\zeta\)，使所得根被 \(\tau\) 固定。这个根属于 \(K\)，所以 \(a\) 已是 \(K\) 中的 \(m\) 次幂，原来的类也平凡。由此可知该同态是单射。右边是循环群 \(W\) 的子商，且被 \(2\) 消去，因为 \(\tau(\beta)/\beta=\beta^{-2}\)。因此 \(m=2^t\) 这一因子也至多给出两个类。
+
+  最后对 \(a\in P(2n,S)\) 分解 \(2n\)。各奇素数幂的部分已是相应的整体幂。取 \(m=2^{t+1}\)，则 \(m\parallel 2n\)。若上面的循环情形适用，\(a\) 已是整体 \(m\) 次幂。其余情形中 \(J\ne1\)，所以 \(W\) 不含本原 \(m\) 次单位根，否则 \(B=F\)。于是 \(\beta^{m/2}=1\)，从而
+  \[
+    N_{F/K}(\alpha)^{m/2}=(\alpha^2\beta)^{m/2}=a.
+  \]
+  这给出所需的整体 \(m/2\) 次根。与奇素数幂结果合并，就有 \(a\in K^{\times n}\)。
+\end{proof}
+
+\begin{theorem}[Grunwald--Wang 的局部特征指定定理]\label{n1:thm:grunwald-wang-characters}
+  设 \(S\) 是数域 \(K\) 的位置所成的一个非空有限集，\(n\) 为所给局部特征 \(\chi_v\) 的阶的最小公倍数。若式~\eqref{n1:eq:prescribed-local-character-obstruction}成立，则有阶恰为 \(n\) 的整体特征延拓这些局部特征。否则存在阶恰为 \(2n\) 的延拓，此时 \(8\mid n\)。相应的循环扩张在各指定位置的局部范数群都是 \(\ker\chi_v\)。
+\end{theorem}
+\begin{proof}
+  判据成立时，延拓的阶整除 \(n\)，又是各局部阶的公倍数，只能等于 \(n\)。若判据失败，按\cref{n1:lem:wang-power-obstruction}，必有 \(8\mid n\)。将指数放宽为 \(2n\)，每个 \(a\in P(2n,S)\) 都是整体 \(n\) 次幂，所以各 \(\chi_v(a)=0\)。用\cref{n1:prop:prescribed-local-character-criterion}得到阶整除 \(2n\) 的延拓；它的阶是 \(n\) 的倍数，又不能等于 \(n\)，故为 \(2n\)。由\cref{n1:thm:global-class-field-existence}，整体特征的开核对应于循环扩张；整体 Artin 映射限制到单处 idèle 就是局部 Artin 映射，给出所述局部范数群。另见\cite[第~VIII~章定理~1.4、2.4]{Milne-CFT}。
+\end{proof}
+
+可以进一步指出，式~\eqref{n1:eq:prescribed-local-character-obstruction}中只有 \(2\) 上方的指定位置可能产生障碍。事实上，对 \(m=2^t\) 和 \(a\in P(m,S)\)，取 \(v\in S\) 及 \(B=K(\mu_m)\) 的一个位置 \(w\mid v\)，记其分解群为 \(D\)。若 \(D\) 循环，在 \(F=B^D\) 上应用引理证明中的循环情形，得到 \(a\) 的一个 \(m\) 次根属于 \(F\)。记 \(u=w|_F\)。因 \([B_w:K_v]=|D|=[B_w:F_u]\)，有 \(F_u=K_v\)，所以这个根也在 \(K_v\) 中。无限位置的分解群至多二阶。在剩余特征为奇数的位置，所有 \(m\) 次单位根都能从有限剩余域扩张的单根提升，故 \(B/K\) 在这里无分歧，分解群仍循环。结合奇素数幂部分的整体结论可知，若没有在 \(2\) 上方指定位置，则总能按局部阶数的最小公倍数实现。
+
+\begin{example}[Grunwald–Wang 反例]\label{n1:exm:wang-sixteen}
+  取 \(K=\mathbb Q\)、\(S=\{2\}\)。对奇素数 \(p\)，若 \(2\) 或 \(-2\) 在 \(\mathbb F_p\) 中为平方，其平方根可提升到 \(\mathbb Q_p\)，所得元的八次幂为 \(16\)。若两者都是非平方，则其积 \(-4\) 为平方，所以 \(-1\) 有平方根 \(i\in\mathbb Q_p\)，此时 \((1+i)^8=16\)。在实处 \(16\) 也有八次根。故 \(16\in P(8,\{2\})\)，而 \(v_2(16)=4\)，在 \(\mathbb Q_2\) 中它不是八次幂。
+
+  指定无分歧特征 \(\chi_2(x)=v_2(x)/8+\mathbb Z\)。它在 \(16\) 处取 \(1/2+\mathbb Z\)，违反式~\eqref{n1:eq:prescribed-local-character-obstruction}。故不存在满足此指定的八次整体特征。放宽到十六次后可直接取 \(\mathbb Q(\zeta_{17})\)：由 \(3^8\equiv-1\pmod{17}\) 知 \(3\) 在模 \(17\) 的乘法群中有阶 \(16\)，又 \(2\cdot3^2\equiv1\pmod{17}\)，故 \(2\equiv3^{-2}\pmod{17}\)。将幂指数 \(3\) 送到 \(-1/16+\mathbb Z\)，就在 \(2\) 的算术 Frobenius 上得到 \(1/8+\mathbb Z\)。此处无分歧，因而这一特征在 \(\mathbb Q_2^\times\) 上的限制恰是 \(\chi_2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1005 行。
+\subsection{三次方程给出的 Hilbert 类域}
+\label{n1:subsec:1908:04}
+
+给出类域的方程，需要验证它在底域上的 Galois 群、分歧位置以及对应的理想类。下面的三次方程在有理数域和一个二次域上具有不同的分歧行为。
+
+\begin{example}\label{n1:exm:hilbert-minus-twentythree-cubic}
+  令 \(K=\mathbb Q(\sqrt{-23})\)，取 \(f(X)=X^3-X-1\) 的一个根 \(\theta\)。则 \(K(\theta)\) 是 \(K\) 的普通 Hilbert 类域。\(2\) 上方的两个素理想在这次扩张中均惰性，而 \(59\) 上方的两个素理想均完全分裂。
+
+  首先求 \(f\) 的分裂域 \(M\)。有理根只能是 \(\pm1\)，均不满足方程，所以 \(f\) 在 \(\mathbb Q\) 上不可约。其判别式为 \(-4(-1)^3-27(-1)^2=-23\)。三个根的两两之差的乘积是 \(-23\) 的一个平方根，根的奇置换改变其符号。因此传递群 \(\operatorname{Gal}(M/\mathbb Q)\subseteq S_3\) 不能包含在 \(A_3\) 中，只能是 \(S_3\)。固定 \(K\) 的子群是 \(A_3\)，循环地置换三个根，于是 \(M=K(\theta)\)，且 \([M:K]=3\)。
+
+  对 \(p\ne23\)，判别式在 \(p\) 处是单位。令三个根在 \(M\) 中任一 \(p\) 上方的位置约化，则三个根两两之差仍非零，所以约化后互异。惯性群逐个固定这些约化根，因而也逐个固定原来的根。在 \(23\) 处有
+  \[
+    f(X)\equiv(X-3)(X-10)^2\pmod{23}.
+  \]
+  惯性群固定唯一约化为 \(3\) 的根，至多交换其余两根，故与 \(A_3\) 的交平凡。这已经证明 \(M/K\) 在 \(23\) 上方也无分歧。\(K\) 没有实位置，所以扩张 \(M/K\) 的导子是单位模。
+
+  为确定这个无分歧扩张是否已经达到最大次数，写 \(\omega=(1+\sqrt{-23})/2\)，则 \(\mathcal O_K=\mathbb Z[\omega]\)，且 \(\omega^2-\omega+6=0\)。Minkowski 界为 \(2\sqrt{23}/\pi<4\)，故 \(2,3\) 上方的素理想的类生成类群。这两个有理素数都分裂，因为 \(X^2-X+6\) 在两个剩余域中都有互异根 \(0,1\)。记
+  \[
+    \mathfrak p=(2,\omega),\qquad \mathfrak q=(3,\omega).
+  \]
+  由 \(N(\omega)=6\) 及两处理想的范数得 \((\omega)=\mathfrak p\mathfrak q\)。又 \(N(\omega-2)=8\)，且 \(\omega-2\) 在 \(\mathfrak p\) 中、在其共轭素理想中约化为 \(1\)，故 \((\omega-2)=\mathfrak p^3\)。共轭素理想的类互逆，因而整个类群由 \([\mathfrak p]\) 生成。若 \(\mathfrak p\) 主，则应有整数 \(x,y\) 使
+  \[
+    2=x^2+xy+6y^2=(x+y/2)^2+23y^2/4.
+  \]
+  若 \(y\ne0\)，右端至少为 \(23/4>2\)。故只能取 \(y=0\)，这又要求整数 \(x\) 满足 \(x^2=2\)。因此 \(\mathfrak p\) 不是主理想。由此 \(h_K=3\)，而 \(M/K\) 已有次数 \(3\)，于是 \(M\) 就是 Hilbert 类域。
+
+  在 \(\mathfrak p\) 处，\(f\bmod 2=X^3+X+1\) 没有一次因子，故在 \(\mathbb F_2\) 上不可约。算术 Frobenius 在三个根上作三循环；选定 \(\mathfrak p\) 上方的位置后，它将 \(\bar\theta\) 送到 \(\bar\theta^2\)。共轭素理想的 Artin 像为其逆。另一方面，\(N(5+2\omega)=25+10+24=59\)，所以 \((5+2\omega)\) 是 \(59\) 上方的主素理想；其共轭素理想也主。因 \(59\nmid23\)，两者不同，且在 \(M/K\) 中均完全分裂。直接验算，\(f\bmod 59\) 的三个根为 \(4,13,42\)。这里有理系数方程的判别式记录了 \(K/\mathbb Q\) 在 \(23\) 处分歧，而判定 \(M/K\) 的导子时，考察的是固定 \(K\) 的惯性元素。
+\end{example}

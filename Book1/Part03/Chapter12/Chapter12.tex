@@ -1,0 +1,168 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第12章　高阶分歧与表示的导子
+% 纲要位置：数论计划纲要.md，第 634 行。
+
+\chapter{高阶分歧与表示的导子}
+\label{n1:ch:12}
+\BookChapterNumber{n1:ch:12}
+
+\begin{chapterabstract}
+	在局部域的有限 Galois 扩张中，一个自同构可能固定整个剩余域，直到把整数环模去极大理想的更高次幂时，才有剩余类被它移动。逐层取在相应商环上作用为恒等的自同构，便得到下标分歧群。各层群的阶可以用来求不同指数，但分歧群传到商群后，原来的下标未必适用。用 Herbrand 函数把下标换成上标，就能使分歧群的编号与取商相容。对有限维复表示，还可以逐层计算固定子空间的余维，由此求出 Artin 导子与 Swan 导子。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 由一个惯性自同构对统一化元的作用确定其分歧深度，并从各层群的阶求不同指数。
+		\item 给定下标滤过，写出 Herbrand 函数，在中间域和商扩张中换算分歧跳跃。
+		\item 由不变量空间或诱导公式求表示的 Artin 与 Swan 导子，并用判别式核验置换表示的导子。
+		\item 在交换和非交换的具体扩张中计算上标跳跃，用单位范数核对二次扩张的上标跳跃。
+	\end{itemize}
+\end{learninggoals}
+
+\hyperref[n1:ch:11]{上一章}发现，分歧指数相同的两个扩张，不同指数仍可能有差别。这种差别可以通过自同构来观察。一个自同构即使固定了剩余域中的每个元素，模极大理想的高次幂时，也可能有整元与它的像不同余。若把自同构限制到一个由它保持的中间域，这种差别会在哪一层首次出现？下面比较由本原九次单位根生成的分圆域在 \(3\) 处的完备化及其三次子域。
+
+\ProseParagraphBreak
+
+取一个本原九次单位根 \(\zeta\)，令 \(L=\mathbb Q_3(\zeta)\)。由\cref{n1:lem:cyclotomic-prime-power-basis}中 \(3\) 的分解，\(L/\mathbb Q_3\) 是全分歧的六次扩张，统一化元为 \(\pi=\zeta-1\)。取 \(\sigma(\zeta)=\zeta^4\)。因为 \(4^2\equiv7,\ 4^3\equiv1\pmod9\)，\(\sigma\) 的阶为 \(3\)。先在 \(L\) 中比较 \(\sigma(\pi)\) 与 \(\pi\)。两者相差 \(\zeta(\zeta^3-1)\)，其中 \(\zeta\) 是单位，所以只须计算
+\[
+	\zeta^3-1=(1+\pi)^3-1=3\pi+3\pi^2+\pi^3,
+\]
+按 \(v_L(\pi)=1\) 规范化赋值，则 \(v_L(3)=6\)，右边三项的赋值依次为 \(7,8,3\)。只有最后一项达到最小值，所以 \(\sigma(\pi)-\pi\) 的赋值为 \(3\)。因此 \(\sigma(\pi)\) 与 \(\pi\) 模 \(\pi^3\) 同余，模 \(\pi^4\) 时便已不同。
+
+\ProseParagraphBreak
+
+现在把 \(\sigma\) 限制到由 \(\theta=\zeta+\zeta^{-1}\) 生成的子域 \(M=\mathbb Q_3(\theta)\)。\(\zeta\) 满足 \(X^2-\theta X+1=0\)，而反演 \(\zeta\mapsto\zeta^{-1}\) 非平凡且固定 \(\theta\)，故 \([L:M]=2\)，\(M\) 正是反演的不动域。分圆扩张的群交换，故 \(\sigma\) 保持 \(M\)。因 \(\operatorname{Gal}(L/M)\) 的阶为 \(2\)，它不含三阶元 \(\sigma\)，故 \(\sigma\) 在 \(M\) 上的作用仍然非平凡。扩张 \(L/M\) 全分歧，因而 \(v_L|_{M^\times}=2v_M\)。于是 \(\theta-2=(\zeta-1)^2/\zeta\) 的 \(v_M\) 值为 \(1\)，可用它作为 \(M\) 的统一化元。限制后的差可写为
+\[
+	\sigma(\theta)-\theta=(\zeta^4-\zeta)(1-\zeta^{-5}).
+\]
+第一因子的 \(v_L\) 值已算得为 \(3\)。因为 \(\zeta^{-5}\) 也是本原九次单位根，按同一个分圆结果，第二因子是 \(L\) 的统一化元，\(v_L\) 值为 \(1\)。故 \(v_L(\sigma(\theta)-\theta)=4\)，在 \(M\) 的尺度下则是 \(v_M(\sigma(\theta)-\theta)=2\)。因此在 \(M\) 中，\(\theta-2\) 与它的像模 \((\theta-2)^2\) 仍然同余，模 \((\theta-2)^3\) 时就已不同，比在 \(L\) 中早了一层。怎样给分歧群重新编号，才能在取商时直接传递各层？
+
+\input{Part03/Chapter12/Section1201}
+\input{Part03/Chapter12/Section1202}
+\input{Part03/Chapter12/Section1203}
+\input{Part03/Chapter12/Section1204}
+
+\begin{chaptersummary}
+	在 \(\mathbb Q_3(\zeta_9)/\mathbb Q_3\) 中，\(G_0\) 有 \(6\) 个元素，\(G_1=G_2\) 有 \(3\) 个，以后各层只剩恒等元。因此不同指数为 \(5+2+2=9\)，唯一的正下标跳跃 \(2\) 对应上标 \(\varphi(2)=1\)。在三次商扩张中，非平凡自同构移动统一化元 \(\theta-2\) 所产生的差有赋值 \(2\)，故下标跳跃改为 \(1\)。三次商扩张的 Herbrand 函数在 \([0,1]\) 上的斜率为 \(1\)，所以上标跳跃仍是 \(1\)。一般的取商规律由 Herbrand 商群定理给出。
+
+	\ProseParagraphBreak
+
+	求 Artin 导子时，先算每一层分歧群的固定子空间，再把余维乘以权重 \(|G_j|/|G_0|\)，从 \(j=0\) 起求和。对 \(j\ge1\)，这个权重就是下标区间 \((j-1,j]\) 对应的上标区间长度，所以 Swan 导子是固定子空间余维在正上标上的积分。在本章的 \(S_3\) 例子中，余维为 \(2\) 的正上标区间长 \(1/2\)，两者相乘得到 Swan 导子 \(1\)。
+
+	\ProseParagraphBreak
+
+	若 Galois 群交换，每个非负上标跳跃都可以由某个在惯性群上非平凡的一维特征标检测。这个特征标最后一次非平凡作用的上标就是它的 Swan 导子。无分歧特征标的 Swan 导子为 \(0\)，即使它在上标 \(-1\) 处仍有非平凡的作用。Hasse–Arf 定理指出，有限交换扩张的每个上标跳跃都是整数。\subsecref{n1:subsec:1506:04}将通过互反映射与单位滤过的对应给出证明。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:inertia-uniformizer-failure}
+	设 \(K=\mathbb Q_5,\ L=K(\sqrt2,\sqrt5)\)。写出 \(G=\operatorname{Gal}(L/K)\) 的下标分歧群、不同指数和判别式指数。用统一化元 \(\pi=\sqrt5\) 说明为什么在统一化元判据中要先假设自同构属于惯性群。
+\end{exercise}
+\begin{solution}
+	\(X^2-2\) 模 \(5\) 不可约，故 \(K(\sqrt2)/K\) 是无分歧二次扩张。在该域上 \(X^2-5\) 仍是 Eisenstein 多项式。于是 \(e=f=2\)，\(G\) 的四个自同构分别对两个平方根独立取符号。令 \(\tau\) 只改变 \(\sqrt5\) 的符号。最大无分歧子域是 \(K(\sqrt2)\)，故 \(G_{-1}=G,\ G_0=\{1,\tau\}\)。因为 \(v_L(\tau\pi-\pi)=v_L(-2\pi)=1\)，\(G_1=1\)。故 \(d_{L/K}=2-1=1\)，判别式指数为 \(fd_{L/K}=2\)。只改变 \(\sqrt2\) 符号的自同构固定 \(\pi\)，但它改变剩余类 \(\overline{\sqrt2}\)，深度是 \(0\)。仅检查 \(\pi\) 就会漏掉这个作用。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:as-remove-fifth-power}
+	令 \(K=\mathbb F_5(\!(T)\!)\)，\(L=K(z)\)，其中 \(z^5-z=T^{-15}-T^{-3}+T^{-7}\)。找出 \(L\) 的一个统一化元，直接计算非平凡自同构的深度，并求不同指数与非平凡一维特征标的两个导子。
+\end{exercise}
+\begin{solution}
+	因 \(T^{-15}-T^{-3}=(T^{-3})^5-T^{-3}\)，置 \(y=z-T^{-3}\)，则 \(y^5-y=T^{-7}\)。由\cref{n1:exm:artin-schreier-lower-break}，这是全分歧五次扩张，\(v_L(T)=5,\ v_L(y)=-7\)，自同构为 \(\tau_c(y)=y+c\)，其中 \(c\in\mathbb F_5\)。由 \(3\cdot5-2\cdot7=1\)，可取 \(\pi=T^3y^2\)。当 \(c\ne0\) 时，
+	\[
+		\tau_c(\pi)-\pi=T^3(2cy+c^2),\qquad
+		v_L\bigl(\tau_c(\pi)-\pi\bigr)=15-7=8 .
+	\]
+	因此 \(G_0=\cdots=G_7\) 阶为 \(5\)，\(G_8=1\)，不同指数为 \(8(5-1)=32\)。非平凡一维特征标在这八层上的不变量均为零，Artin 导子为 \(8\)，Swan 导子为 \(7\)。原方程的十五阶极点来自底域中一个元素的五次幂减去它自身，换生成元后才读出了跳跃。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cyclotomic-twentyfive-quotient}
+	在 \(L=\mathbb Q_5(\zeta_{25})\) 中取对 \(\mathbb Q_5\) 次数为 \(5\) 的唯一子域 \(M\)。求 \(L/\mathbb Q_5\) 与 \(M/\mathbb Q_5\) 的上下标跳跃和不同指数，并在塔中核验结果。
+\end{exercise}
+\begin{solution}
+	\(G=(\mathbb Z/25\mathbb Z)^\times\) 是二十阶循环群。全分歧性给出 \(G_0=G\)。在 \(a\not\equiv1\bmod5\) 时深度为 \(1\)，在 \(a\equiv1\bmod5,\ a\not\equiv1\bmod25\) 时深度为 \(5\)。故 \(G_1=\cdots=G_4\) 是五阶子群，\(G_5=1\)。下标跳跃为 \(0,4\)，正的跳跃 \(4\) 在上标刻度上变为 \(4\cdot(5/20)=1\)，所以上标跳跃为 \(0,1\)。由 Hilbert 公式，\(d_{L/\mathbb Q_5}=19+4\cdot4=35\)。
+
+	域 \(M\) 对应于唯一的四阶子群 \(H\)。当 \(0<u\le1\) 时，\(G^u\) 的阶为 \(5\)，同 \(H\) 只交于单位元，故它映满 \(G/H\)。由 Herbrand 商群定理，商扩张的上标群直到 \(1\) 都是整个五阶群，其后平凡。由于跳跃前这个群就是惯性群，商扩张的 Herbrand 函数在这一段的斜率为 \(1\)，故唯一的下标和上标跳跃都是 \(1\)，\(d_{M/\mathbb Q_5}=2(5-1)=8\)。扩张 \(L/M\) 四次全分歧且温和，\(d_{L/M}=3\)。塔式公式给出 \(3+4\cdot8=35\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:two-breaks-nine-characters}
+	在 \(K=\mathbb F_3(\!(T)\!)\) 上令 \(x^3-x=T^{-1},\ y^3-y=T^{-2}\)，\(L=K(x,y)\)。求 \(L/K\) 的上标和下标跳跃，再用不同指数和全体一维特征标的 Artin 导子之和互相检验。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:ex:artin-schreier-four-lines}，这个扩张全分歧，\(G\cong\mathbb F_3^2\) 按 \((x,y)\mapsto(x+s,y+t)\) 作用。每个非零线性形式 \(as+bt\) 给出一个三阶商，对应 \(K(ax+by)\)。其生成元的 Artin–Schreier 方程右端为 \(aT^{-1}+bT^{-2}\)。若 \(b=0\)，极点阶数为 \(1\)；若 \(b\ne0\)，极点阶数为 \(2\)。两种情形下求赋值及统一化元的计算都与\cref{n1:exm:artin-schreier-lower-break}相同，因为最高阶项的系数是单位，故相应的唯一上标跳跃为 \(1\) 或 \(2\)。
+
+	在 \(0\le u\le1\) 时，\(G^u\) 在所有三阶商中的像均非平凡。任何真子群都包含在某个线性形式的核中，故 \(G^u=G\)。在 \(1<u\le2\) 时，第一个坐标商的像平凡，第二个仍非平凡，故 \(G^u=\{(0,t)\}\)。此后两个坐标像均平凡。上标跳跃为 \(1,2\)。在这两段上逆函数 \(\psi\) 的斜率依次为 \(1,3\)，故下标跳跃为 \(1,4\)。不同指数为 \(2(9-1)+3(3-1)=22\)。
+
+	取本原三次单位根 \(\zeta_3\)。两个基向量的像可分别取任一三次单位根，故所有一维特征标恰为 \(\chi_{a,b}(s,t)=\zeta_3^{as+bt}\)，其中 \(a,b\in\mathbb F_3\)。当 \(b=0,\ a\ne0\) 时，两个特征标的最后非平凡上标都是 \(1\)，Artin 导子为 \(2\)。当 \(b\ne0\) 时，六个特征标在 \(\{(0,t)\}\) 上仍非平凡，导子为 \(3\)。加上平凡特征标，导子之和为 \(2\cdot2+6\cdot3=22\)，与此全分歧扩张的判别式指数相符。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:coset-depth-sixteen}
+	令 \(L=\mathbb Q_2(\zeta_{16})\)，\(M=\mathbb Q_2(\sqrt2)\subset L\)。把 \(\operatorname{Gal}(M/\mathbb Q_2)\) 中的非平凡元提升到 \(L\)，列出所有提升的深度。用陪集公式计算商元素的深度，并判断 \(L/\mathbb Q_2\) 的下标群 \(G_3\) 在商群中的像是否等于 \(M/\mathbb Q_2\) 的下标群 \(Q_3\)。
+\end{exercise}
+\begin{solution}
+	设 \(\zeta=\zeta_{16}\)，可取 \(\sqrt2=\zeta^2+\zeta^{-2}\)。固定此和的指数 \(a\) 恰满足 \(a\equiv\pm1\bmod8\)，因为 \(\zeta^{2a}\) 必为 \(X^2-\sqrt2 X+1\) 的两个根之一。于是非平凡商元素的提升指数模 \(16\) 为 \(3,5,11,13\)。由\eqref{n1:eq:cyclotomic-automorphism-depth}，其深度分别为 \(2,4,2,4\)。\(L/M\) 全分歧且次数为 \(4\)，陪集公式给出的商深度是 \((2+4+2+4)/4=3\)，与 \(v_M(-2\sqrt2)=3\) 一致。在 \(L\) 中，指数 \(5,13\) 的提升还属于第三个下标群，故 \(G_3\) 的像含有非平凡元，是整个二阶商群。在 \(M\) 中，非平凡元的深度只有 \(3\)，而属于 \(Q_3\) 需要深度至少为 \(4\)。所以 \(Q_3=\{1\}\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:tame-change-of-base-break}
+	设 \(k\) 是特征 \(p\) 的有限域，\(e\ge2\) 整除 \(|k^\times|\)。在 \(K=k(\!(T)\!)\) 上令 \(s^e=T,\ y^p-y=T^{-m}\)，其中 \(m\ge1,\ p\nmid m\)。比较 \(K(y)/K\)、\(K(s,y)/K(s)\) 的正上标跳跃，并计算 \(K(s,y)/K\) 的正上标跳跃。
+\end{exercise}
+\begin{solution}
+	在 \(K\) 上右端的极点阶为 \(m\)，在 \(K(s)=k(\!(s)\!)\) 上为 \(em\)，二者都与 \(p\) 互素。两个 \(p\) 次扩张全分歧，其唯一正下标和上标跳跃分别为 \(m,em\)。由于 \(X^e-T\) 是 Eisenstein 多项式，\(K(s)/K\) 是 \(e\) 次全分歧扩张。又 \(e\mid |k^\times|\)，故 \(k\) 含全部 \(e\) 次单位根，自同构 \(s\mapsto\zeta s\) 随 \(\zeta^e=1\) 给出 \(e\) 阶循环群。两个底层扩张的次数互素，交为 \(K\)，合成域 \(L=K(s,y)\) 的群是 \(C_e\times C_p\)。由塔 \(L/K(s)/K\)，整个扩张全分歧。
+
+	野惯性是唯一的 \(p\) 阶子群 \(P=\operatorname{Gal}(L/K(s))\)。对每个 \(j\ge1\) 有 \(G_j\subseteq P\)，由下标的子群相容性，\(G_j=P_j\)。所以在 \(1\le j\le em\) 时 \(G_j=P\)，以后平凡。全扩张这一段的 Herbrand 斜率为 \(p/(ep)=1/e\)，正上标跳跃是 \(em/e=m\)。这与取商所得 \(K(y)/K\) 的正上标跳跃相同。对于子群所对应的扩张 \(L/K(s)\)，同一下标 \(em\) 对应的上标则是 \(em\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:product-of-ramified-characters}
+	设 \(\chi_1,\chi_2\) 是同一个有限 Galois 局部域扩张的两个分歧的一维复特征标，各自最后一次非平凡作用的上标为 \(b_1,b_2\)。若 \(b_1<b_2\)，求乘积 \(\chi_1\chi_2\) 的 Artin 导子。若 \(b_1=b_2\)，给出乘积变成平凡以及仍保持原导子的例子。
+\end{exercise}
+\begin{solution}
+	在最后一层 \(G^{b_2}\) 上，\(\chi_1\) 已平凡而 \(\chi_2\) 仍非平凡，故乘积在该层非平凡。在所有 \(u>b_2\) 上两者都平凡，故乘积的最后一层恰为 \(b_2\)。由于群递减，直线的不变量在整个 \([0,b_2]\) 上都为零，故 Artin 导子为 \(1+b_2\)。这一论证对非交换的 Galois 群也适用。
+
+	取 \(\mathbb F_3(\!(T)\!)\) 上由 \(y^3-y=T^{-1}\) 给出的循环三次扩张，令 \(\chi\) 是其非平凡一维特征标。它和 \(\chi^{-1}\) 的最后一层都在上标 \(1\)，但乘积为平凡特征标，Artin 导子为零。若取两份 \(\chi\)，则 \(\chi^2\) 仍非平凡，导子仍为 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:induction-unramified-constant}
+	在 \(K=\mathbb F_3(\!(T)\!)\) 上取无分歧二次扩张 \(M=\mathbb F_9(\!(T)\!)\)，令 \(L=M(y)\)，其中 \(y^3-y=T^{-2}\)。设 \(\eta\) 为 \(\operatorname{Gal}(L/M)\) 的一个非平凡一维复特征标。分别用诱导公式和逐层不变量计算 \(\operatorname{Ind}_{\operatorname{Gal}(L/M)}^{\operatorname{Gal}(L/K)}\eta\) 的 Artin 与 Swan 导子。
+\end{exercise}
+\begin{solution}
+	\(K(y)/K\) 全分歧且循环，次数为 \(3\)。两个底层 Galois 扩张次数互素，故 \(\operatorname{Gal}(L/K)=C_3\times C_2\)，其中三阶因子 \(P\) 为惯性群。\(\eta\) 在 \(M\) 上的最后上标为 \(2\)，所以 \(a_M(\eta)=3\)。由 \(d_{M/K}=0,\ f_{M/K}=2\)，诱导公式给出 \(a_K(\operatorname{Ind}\eta)=2\cdot3=6\)。
+
+	诱导空间由两个陪集各给出一条直线。因 \(P\) 与二阶因子交换，\(P\) 在两条直线上都按 \(\eta\) 作用，惯性不变量余维为 \(2\)。于是 Swan 导子为 \(6-2=4\)。也可直接逐层求和。由于 \(G_j\subseteq G_0=P\) 且 \(P_j=P\cap G_j\)，有 \(G_0=G_1=G_2=P,\ G_3=1\)。前三层权重均为 \(1\)，每层贡献 \(2\)，从下标 \(0\) 或 \(1\) 开始求和分别得 \(6,4\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-permutation-unramified-sign}
+	设 \(K=\mathbb Q_2,\ M=K(\sqrt[3]{2})\)，令 \(L\) 为 \(X^3-2\) 的分裂域。求其 Galois 群、惯性群和野惯性群。计算根上的三维置换表示及置换群的符号特征标的 Artin 导子，并用 \(M/K\) 的判别式检验置换表示的结果。
+\end{exercise}
+\begin{solution}
+	写 \(\alpha^3=2\)，设 \(\omega\) 是本原三次单位根。\(X^3-2\) 是 Eisenstein 多项式，\(M/K\) 三次全分歧。\(X^2+X+1\) 模 \(2\) 不可约，故 \(K(\omega)/K\) 无分歧且次数为 \(2\)。\(L=K(\omega,\alpha)\) 是六次扩张，群忠实置换三个根，故为 \(S_3\)。\(L/K(\omega)\) 在 \(2\) 处仍由 Eisenstein 方程生成，惯性群为作用在三个根上的 \(A_3\)，其阶与 \(2\) 互素，野惯性群平凡。
+
+	\(A_3\) 在三个根上只有一个轨道，因而置换表示的惯性不变量空间维数为 \(1\)，Artin 导子为 \(3-1=2\)。符号特征标在 \(A_3\) 上平凡，是无分歧特征标，Artin 导子为 \(0\)。在 \(M\) 中用幂基求不同，\(v_M(3\alpha^2)=2\)，且 \(f_{M/K}=1\)，故判别式指数也是 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:symmetric-square-ramification}
+	沿用\cref{n1:exm:s3-conductor-three}中的扩张 \(L/\mathbb Q_3\) 和 \(S_3\) 的二维复标准表示 \(V\)。计算 \(\bigwedge^2V\)、\(\operatorname{Sym}^2V\) 和 \(V\otimes V\) 的 Artin 与 Swan 导子。
+\end{exercise}
+\begin{solution}
+	三维置换表示分解为平凡直线与标准表示 \(V\) 的直和，故置换矩阵的行列式就是 \(V\) 上的行列式，等于符号特征标 \(\epsilon\)。在 \(\bigwedge^2V\) 上，每个群元素都按这个行列式作用。在本题的全分歧 \(S_3\) 扩张中，惯性为 \(S_3\)，野惯性为 \(A_3\)。\(\epsilon\) 在前者上非平凡、在后者上平凡，所以 \(\bigwedge^2V\) 的两个导子依次为 \(1,0\)。
+
+	恒等元、对换、三循环在 \(V\) 上的特征值分别为 \((1,1),(1,-1),(\omega,\omega^2)\)，其中 \(\omega\) 为本原三次单位根。取相应的特征向量组成基 \(v,w\)，记特征值为 \(\lambda,\mu\)。对称平方有基 \(v\otimes v,\ v\otimes w+w\otimes v,\ w\otimes w\)，因此其特征标值为 \(\lambda^2+\lambda\mu+\mu^2\)。三类元素上所得的值为 \(3,1,0\)，恰等于 \(\mathbf1\oplus V\) 的特征标值。由不变量的平均公式，两者在每个分歧群下都有相同的不变量维数。故 \(\operatorname{Sym}^2V\) 的两个导子与 \(V\) 相同，为 \(3,1\)。交换两个张量因子的算子与群作用可交换，其特征值 \(1,-1\) 对应的空间分别是对称与反对称张量空间。因此在复数域上 \(V\otimes V=\operatorname{Sym}^2V\oplus\bigwedge^2V\)，它的两个导子为 \(4,1\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:norm-unit-sqrt-three-at-two}
+	在 \(L=\mathbb Q_2(\sqrt3)\) 中直接计算上标跳跃，再用单位范数方程找出最小的 \(c\ge0\)，使 \(U_{\mathbb Q_2}^c\) 全由范数组成。比较 \(L\) 和 \(\mathbb Q_2(i)\) 的单位范数与全体非零范数。
+\end{exercise}
+\begin{solution}
+	\(\pi=\sqrt3-1\) 满足 Eisenstein 方程 \(X^2+2X-2=0\)，故 \(L/\mathbb Q_2\) 全分歧，\(\mathcal O_L=\mathbb Z_2[\sqrt3]\)。共轭自同构在 \(\pi\) 上的差为 \(-2\sqrt3\)，赋值为 \(2\)。于是 \(G_0=G_1\) 为二阶群，\(G_2=1\)，唯一上标跳跃为 \(1\)。
+
+	因 \(L/\mathbb Q_2\) 的剩余次数为 \(1\)，对 \(x\in L^\times\) 有 \(v_2(N_{L/\mathbb Q_2}(x))=v_L(x)\)。如果范数是单位，则 \(x=a+b\sqrt3\) 为单位，\(a,b\in\mathbb Z_2\)。模 \(2\) 有 \(N(x)=a^2-3b^2\equiv a+b\)，故 \(a,b\) 的奇偶相反。于是 \(a^2-3b^2\equiv1\bmod4\)。反过来，模 \(8\) 余 \(1\) 的单位是平方，故为范数；模 \(8\) 余 \(5\) 的单位除以 \(-3=N(\sqrt3)\) 后也成为平方。单位范数恰为 \(1+4\mathbb Z_2\)。因此整个 \(U_{\mathbb Q_2}^2\) 都是范数，而 \(3\in U_{\mathbb Q_2}^1\) 不是，所求最小整数为 \(c=2\)。
+
+	由\cref{n1:exm:dyadic-sum-two-squares}，这与 \(\mathbb Q_2(i)\) 的单位范数相同。但在 \(L\) 中 \(N(\pi)=-2\)，非零范数组成的群为 \((-2)^{\mathbb Z}(1+4\mathbb Z_2)\)；在 \(\mathbb Q_2(i)\) 中 \(N(1+i)=2\)，非零范数组成的群为 \(2^{\mathbb Z}(1+4\mathbb Z_2)\)。例如 \(2\) 只在后一群中，因为 \(-1\not\equiv1\bmod4\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:affine-five-quarter-break}
+	令 \(K=\mathbb F_5(\!(T)\!)\)，取 \(s^4=T,\ y^5-y=s^{-3}\)，置 \(L=K(s,y)\)。证明 \(L/K\) 为二十次 Galois 扩张，且 \(G=\operatorname{Gal}(L/K)\) 同构于 \(\mathbb F_5\) 上的仿射变换群。求这个扩张的正上标跳跃。由仿射变换在 \(\mathbb F_5\) 上的作用得到 \(G\) 的五维复置换表示。将这个表示对常数子空间取商，求所得四维表示的两个导子。
+\end{exercise}
+\begin{solution}
+	令 \(M=K(s)\)。因 \(X^4-T\) 是 Eisenstein 多项式，且 \(\mathbb F_5^\times\) 由 \(2\) 生成，\(M/K\) 是四次温和全分歧循环扩张。在 \(M=\mathbb F_5(\!(s)\!)\) 上，\(s^{-3}\) 的极点阶数为 \(3\)，故 \(L/M\) 是五次全分歧 Artin–Schreier 扩张。自同构 \(\tau\) 固定 \(s\)，把 \(y\) 送到 \(y+1\)。又因 \(2^{-3}=2\) 在 \(\mathbb F_5\) 中成立，令 \(\sigma(s)=2s,\ \sigma(y)=2y\) 保持两个方程，给出一个四阶自同构。计算得 \(\sigma\tau\sigma^{-1}(y)=y+2^{-1}\)，故 \(\sigma\tau\sigma^{-1}=\tau^3\)。对 \(0\le i<4,\ 0\le j<5\)，\(\tau^j\sigma^i\) 把 \(s\) 送到 \(2^is\)，把 \(y\) 送到 \(2^i(y+j)\)。这些像先后确定 \(i,j\)，所以得到了 \(20=[L:K]\) 个不同的自同构。因而 \(L/K\) 为 Galois 扩张，群为非交换半直积。它同构于五元域上的仿射变换群，例如把 \(\tau\) 对应于 \(z\mapsto z+1\)，把 \(\sigma\) 对应于 \(z\mapsto3z\)，就满足上述关系，并生成全部仿射变换。
+
+	全扩张的惯性群为 \(G\)，野惯性为 \(P=\langle\tau\rangle\)。由 \(P_j=P\cap G_j\)，正下标群在 \(1\le j\le3\) 时为 \(P\)，以后平凡。因此唯一正上标跳跃是 \(\varphi(3)=3\cdot5/20=3/4\)。平移群 \(P\) 传递地作用于五个点，故五维置换空间的 \(P\)-不变量恰为常数向量。把每个坐标都减去五个坐标的平均值。这个映射与置换作用可交换，核是常数直线，像是坐标和为零的子空间，因而四维商表示与这个子空间上的表示同构。这个子空间中没有非零的常数向量。故四维商表示在 \(G_0\) 及三个非平凡正下标群下的不变量余维都是 \(4\)。Swan 导子为 \(3(5/20)\cdot4=3\)，Artin 导子为 \(4+3=7\)。
+\end{solution}

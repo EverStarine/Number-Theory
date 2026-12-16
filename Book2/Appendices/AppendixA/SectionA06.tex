@@ -1,0 +1,38 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2697 行。
+\section{素数定理}
+\label{n2:sec:A06}
+
+\hyperref[n2:sec:A05]{上一节}已经得到 \(\psi(x)\sim x\)。由\secref{n2:sec:A03}，其中 \(p^2,p^3,\ldots\) 的总贡献为 \(O(\sqrt x)\)，扣除后仍有 \(\theta(x)\sim x\)。现在每个素数 \(p\) 在和中仍带权 \(\log p\)。下面在部分求和中用 \(1/\log u\) 作权，使每个 \(p\) 的贡献变成一。
+
+\begin{theorem}[素数定理]\label{n2:thm:appa:elementary-pnt}
+ 当实数 \(x\to\infty\) 时，
+ \[
+   \theta(x)\sim x,\qquad \pi(x)\sim\frac{x}{\log x}.
+ \]
+\end{theorem}
+\begin{proof}
+ 由\cref{n2:thm:A05:psi-asymptotic}和式~\eqref{n2:eq:appa:power-gap}，
+ \(\theta(x)=\psi(x)+O(\sqrt x)=x+o(x)\)。对每个 \(2\le p\le x\)，有
+ \[
+  \frac1{\log p}=\frac1{\log x}+
+                     \int_p^x\frac{\mathrm du}{u(\log u)^2}.
+ \]
+ 乘以 \(\log p\) 再对素数求和，将有限和放入积分，就有
+ \begin{equation}\label{n2:eq:appa:unweight}
+  \pi(x)=\frac{\theta(x)}{\log x}
+            +\int_2^x\frac{\theta(u)}{u(\log u)^2}\,\mathrm du .
+ \end{equation}
+ 第一项等于 \((1+o(1))x/\log x\)。第二项只需用 \(\theta(u)\ll u\)。对 \(x\ge4\)，从 \(2\) 到 \(\sqrt x\) 的部分为 \(O(\sqrt x)\)，从 \(\sqrt x\) 到 \(x\) 的部分为 \(O(x/\log^2x)\)。两者都比 \(x/\log x\) 低阶。
+\end{proof}
+
+初等证明中的几个误差界各起什么作用？从刚才的计数公式向前看，可以逐一分清。
+
+\begin{enumerate}
+ \item 在式~\eqref{n2:eq:appa:unweight} 中，只要知道 \(\theta(u)\ll u\) 就能控制积分。系数一全部来自端项，所以此前必须先把 \(\psi(x)\ll x\) 提高到 \(\psi(x)/x\to1\)。
+ \item 假如 \(|r|\) 的上极限为正，\cref{n2:lem:A04:interval-gain}就能在每个足够靠后、长度固定的区间上，把 \(|r|\) 的积分上界降低同一个正量。带符号积分的界来自 \(\sum_{n\le x}\Lambda(n)/n-\log x=O(1)\)，下降速度的界来自 \(\psi\) 单调不减且 \(\psi(x)\ll x\)。
+ \item 在式~\eqref{n2:eq:A03:selberg-integral}中，两次使用式~\eqref{n2:eq:appa:signed}产生了左端的 \(t^2\)，积分前面的系数 \(2\) 则来自 Selberg 对称公式的主项。两边除以 \(t^2\) 后，权重的积分恰好为一，剩余误差为 \(O(1/t)\)。所以区间平均值的降低可以直接用来改进逐点上界。
+ \item 系数 \(2\) 最终来自式~\eqref{n2:eq:appa:harmonic}中的 \(\tfrac12(\log y)^2\)。把 \(\sum_{m\le y}(\log m)/m\) 换成渐近式时，保留常数项使它乘上带符号的 \(T_0\)，从而把对称公式的余项控制在 \(O(x)\) 以内。这里用到的素数幂权和的上界已由阶乘直接证明。
+\end{enumerate}
+
+例如，要数 \(x<p\le 2x\) 的素数，可以在两个端点处应用刚证的定理。由于 \(\log(2x)/\log x\to1\)，把两项都除以 \(x/\log x\)，分别趋于 \(2\) 与 \(1\)。相减便得该区间内的素数个数渐近于 \(x/\log x\)。若右端点改为 \(x+h\) 且 \(h=o(x)\)，则两项这样归一化后都趋于 \(1\)。要估计它们的差，还须把端点误差同 \(h/\log x\) 比较。

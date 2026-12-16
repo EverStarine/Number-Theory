@@ -1,0 +1,54 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1283 行。
+
+\section{最小距离与码字数上界}
+\label{n1:sec:B02}
+
+若一个码字只改动一位就成了另一个码字，这次改动就无法靠校验发现。对于\hyperref[n1:sec:B01]{上一节}的七位码，任一列非零，所以单次翻转一定会改变校验值。若要知道最少改动几位才可能让校验仍为零，应当在所有不同码字中找出相差坐标最少的一对。
+
+\begin{definition}\label{n1:def:appB-distance}
+	对 \(x,y\in\mathbb F_q^n\)，它们相异的坐标数
+	\[
+		d_H(x,y)\coloneqq\#\{j:x_j\ne y_j\}
+	\]
+	称为两者的\term[Hammingjuli]{Hamming 距离}[Hamming distance]。\symidx{\(d_H(x,y)\)：两个字的 Hamming 距离}\footnote{汉明（Richard Wesley Hamming，1915--1998），美国数学家，研究数值计算和检错、纠错码。}字 \(x\) 的非零坐标数称为它的\term[Hammingzhongliang]{Hamming 重量}[Hamming weight]，记为 \(\operatorname{wt}(x)\)。\symidx{\(\operatorname{wt}(x)\)：字的 Hamming 重量}一个至少含两个字的码 \(C\subseteq\mathbb F_q^n\) 的\term[zuixiaojuli]{最小距离}[minimum distance]是不同码字间距离的最小值，记为 \(d(C)\)。
+\end{definition}
+
+每个使 \(x_j\ne z_j\) 的坐标，至少满足 \(x_j\ne y_j\) 和 \(y_j\ne z_j\) 中的一项，因此 \(d_H(x,z)\le d_H(x,y)+d_H(y,z)\)。又有 \(d_H(x,y)=\operatorname{wt}(x-y)\)。若 \(C\) 是正维线性码，两个不同码字之差仍是非零码字。反过来，每个非零码字 \(c\) 都可写成 \(c-0\)，故
+\[
+	d(C)=\min_{0\ne c\in C}\operatorname{wt}(c).
+\]
+长度、维数与最小距离分别为 \(n,k,d\) 的线性码，简记为 \([n,k,d]_q\) 码。
+
+\begin{proposition}\label{n1:prop:appB-distance-columns}
+	设 \(C\) 是正维数的 \(\mathbb F_q\) 线性码，\(H\) 是其校验矩阵。最小距离 \(d(C)\) 等于 \(H\) 中可以构成线性相关组的最少列数。
+\end{proposition}
+\begin{proof}
+	把 \(H\) 的列记为 \(h_0,\ldots,h_{n-1}\)。一个码字 \(c\) 给出关系 \(\sum_j c_jh_j=0\)。若 \(c\ne0\)，取非零系数所在的 \(\operatorname{wt}(c)\) 列，就得到一个相关组。反过来，任一相关列组有一组不全为零的关系系数；在其余位置填零，所得向量满足 \(Hc^{\mathsf T}=0\)，且重量至多等于所取的列数。两边取最小值得证。
+\end{proof}
+
+对\eqref{n1:eq:appB-seven-check}中的 \(H\)，任意一列非零，任意两列不同。在 \(\mathbb F_2\) 上，这就保证每两列线性无关。但 \(h_0+h_1+h_3=0\)，所以最小距离恰好为 \(3\)。在一般有限域上比较两列时，须排除一列为另一列的非零标量倍数。
+
+\begin{theorem}\label{n1:thm:appB-code-bounds}
+	设 \(C\subseteq\mathbb F_q^n\) 有 \(M\ge2\) 个码字，最小距离为 \(d\)，令 \(t=\lfloor(d-1)/2\rfloor\)。则
+	\[
+		M\le q^{\,n-d+1},\qquad
+		M\sum_{j=0}^{t}\binom nj(q-1)^j\le q^n .
+	\]
+	特别地，对 \([n,k,d]_q\) 线性码，第一式给出 \(d\le n-k+1\)。
+\end{theorem}
+\begin{proof}
+	选定 \(d-1\) 个坐标，把每个码字的这些坐标删去。若两个不同的码字留下的部分相同，它们至多在删去的 \(d-1\) 处不同，与距离至少为 \(d\) 矛盾。因此剩下的 \(n-d+1\) 个符号仍能区分全部码字，给出第一式。线性情形代入 \(M=q^k\) 即得最后一个不等式。
+
+	以一个给定的字为中心，恰有 \(\binom nj(q-1)^j\) 个字与它相距 \(j\)：先选改变的 \(j\) 个坐标，再为每处选一种不同于原符号的取值。假设有一个字同时属于以两个不同码字为中心、半径为 \(t\) 的闭球，三角不等式就给出两中心相距至多 \(2t<d\)，矛盾。因此以码字为中心的 \(M\) 个球两两不交，它们的大小之和至多是 \(\mathbb F_q^n\) 的大小，得到第二式。
+\end{proof}
+
+\cref{n1:thm:appB-code-bounds}的第一式称为\term[Singletonjie]{Singleton 界}[Singleton bound]。\footnote{辛格尔顿（Richard Collom Singleton，1928--2007），美国数学家，研究给定码长与距离下的码字数上界。}线性码在这条界中取等号时，称为\term[zuidajulikafenma]{最大距离可分码}[maximum distance separable code]，简称 MDS 码。以 \(\sum_{j=0}^{n-1}c_j=0\) 定义的线性码（\(n\ge2\)）维数为 \(n-1\)；它没有重量一的字，而 \((1,-1,0,\ldots,0)\) 的重量为二，因此 \(d=2=n-(n-1)+1\)。对这个码，任意删去一个坐标，原字都能由保留下的坐标恢复。
+
+\ProseParagraphBreak
+
+\cref{n1:thm:appB-code-bounds}的第二式称为\term[qiuxingjie]{球形界}[sphere-packing bound]，也称 Hamming 界。以码字为中心、半径为 \(\lfloor(d-1)/2\rfloor\) 的闭球恰好分割全空间时，称 \(C\) 为\term[wanmeima]{完美码}[perfect code]。这正是球形界取等号的情形。
+
+\begin{example}\label{n1:exm:appB-seven-perfect}
+	在\cref{n1:exm:appB-seven-matrices}的 \([7,4,3]_2\) 码中，每个半径一的球有 \(1+7=8\) 个字，\(2^4\) 个球合计 \(128=2^7\) 个字。因此每个七位字都与唯一一个码字相距至多一，所得码是完美码。它是长度为七的\term[Hammingma]{Hamming 码}[Hamming code]。Hamming 在原文中把校验位放在编号为 \(1,2,4\) 的位置\cite[第~152--153~页，表~III]{Hamming1950}；\eqref{n1:eq:appB-seven-check}把单位矩阵的三列排在最前，坐标从 \(0\) 编起。给坐标重新编号会置换各个球中的字，球的大小和码的最小距离都保持不变。
+\end{example}

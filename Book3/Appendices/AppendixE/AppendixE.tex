@@ -1,0 +1,130 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 附录 E　非交换 Iwasawa 理论与 \(p\) 进局部 Langlands 对应
+
+\chapter[非交换 Iwasawa 理论与 \texorpdfstring{\(p\)}{\detokenize{p}} 进局部 Langlands 对应]{\mbox{非交换 Iwasawa 理论}\allowbreak\mbox{与 \texorpdfstring{\(p\)}{\detokenize{p}} 进局部 Langlands 对应}}
+\label{n3:app:E}
+\BookChapterNumber{n3:app:E}
+
+\begin{chapterabstract}
+在非交换的 Galois 塔中，模的关系矩阵通常没有普通行列式。我们先在一个半直积的完备群代数中计算分母怎样换边，再用局部化后的 \(K\) 群定义特征元素。另一个问题是怎样由局部 Galois 表示确定线性群表示。晶体表示的一个算例说明，经典 Weil--Deligne 参数会忘掉滤过，\(p\) 进局部对应仍能区分由不同滤过得到的表示。最后在模曲线的完成上同调中固定一个整体 Galois 表示，辨认与它配对的各处局部表示。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 在一个半直积的完备群代数中展开乘积，检验给定的分母能否从右边移到左边。
+ \item 从局部化的边界映射辨认特征元素，并在交换情形下由高度一处的长度恢复特征理想。
+ \item 检验具体 Banach 表示是否有不变范数，分别计算单值算子和晶体滤过所保留的信息。
+ \item 沿有限层计算上同调的拉回，说明完成上同调中的群作用，以及固定整体 Galois 表示后所得重数空间上的局部作用。
+\end{itemize}
+\end{learninggoals}
+
+\chapref{n3:ch:29}的分圆塔只有一个拓扑生成元，相应的群代数是单变量幂级数环。现在设一座塔的 Galois 群有两个生成元，其中一个把另一个共轭成它的某个幂。那么前后相乘的次序会影响结果，写在右边的分母也未必能照原样移到左边。先在一个具体的半直积中算清怎样换序，再找哪些分母可以用来构造局部化环。在这个环上，一些原来不可逆的关系矩阵变成可逆矩阵，可以用它们来定义模的特征元素。
+
+\ProseParagraphBreak
+
+附录后半部考察局部 \(p\) 进 Galois 表示。第二卷定义~32.1.1 中的 Weil--Deligne 参数记录了惯性作用和单值算子。在\secref{n3:sec:E06}，我们从两套不同的滤过得到两个晶体表示，算出它们的 Weil--Deligne 参数相同，再用 \(p\) 进局部对应辨认它们各自的 Banach 表示。为说明这种 Banach 表示如何出现在整体算术中，最后从模曲线的各个有限层构造完成上同调，并取出一个给定的整体 Galois 表示在其中的重数空间。
+
+\input{Appendices/AppendixE/SectionE01}
+\input{Appendices/AppendixE/SectionE02}
+\input{Appendices/AppendixE/SectionE03}
+\input{Appendices/AppendixE/SectionE04}
+\input{Appendices/AppendixE/SectionE05}
+\input{Appendices/AppendixE/SectionE06}
+\input{Appendices/AppendixE/SectionE07}
+\input{Appendices/AppendixE/SectionE08}
+\input{Appendices/AppendixE/SectionE09}
+
+\begin{chaptersummary}
+在半直积的完备群代数中，把一个变量的幂总放在另一个变量的幂的左边，仍可得到唯一的幂级数展开。乘法则要用共轭关系把两种变量移回规定的次序。选定 Ore 分母后，局部化的边界映射把特征元素送到原模在 Grothendieck 群中的类。在单变量的交换情形，对特征元素取行列式，便恢复通常的特征理想。
+
+\ProseParagraphBreak
+
+两套晶体滤过的算例中，Frobenius 和单值算子相同，而 \(p\) 进局部对应所得的两个 Banach 表示不同。在模曲线塔上，先沿各层的拉回取正向极限，再按系数精度取逆极限，便得到带连续群作用的完成上同调。固定整体 Galois 表示 \(V\) 后，从 \(V\) 到完成上同调的等变映射组成重数空间。局部—整体相容定理在这个空间中同时辨认 \(p\) 处的 Banach 表示和其余有限位置的平滑表示。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:appe:abelianization}
+ 对\secref{n3:sec:E01}的 \(G=H\rtimes\Gamma\)，求其交换化。若连续特征 \(\chi:G\to 1+p\mathbb Z_p\)，它在 \(H\) 上能否非平凡？若允许特征取值于含本原 \(p\) 次单位根的 \(p\) 进域，答案如何？
+\end{exercise}
+\begin{solution}
+ 由 \(\gamma h\gamma^{-1}h^{-1}=h^p\)，交换子群的闭包含有 \(pH\)。反过来，对每个 \(b\in\Gamma\) 有 \((1+p)^b\equiv1\bmod p\)，故在 \(G/pH\) 中两个因子彼此交换。于是交换子群的闭包恰为 \(pH\)，拓扑交换化为 \((\mathbb Z/p\mathbb Z)\times\mathbb Z_p\)。任一连续特征在 \(h\) 处的值都满足 \(\chi(h)^p=1\)。因 \(p\) 是奇素数，对数把 \(1+p\mathbb Z_p\) 同构到无挠加法群 \(p\mathbb Z_p\)，所以第一问中 \(\chi(h)=1\)，由连续性可知它在 \(H\) 上平凡。若系数域含本原 \(p\) 次单位根 \(\zeta\)，则 \((a,b)\mapsto\zeta^{\,a\bmod p}\) 是一个在 \(H\) 上非平凡的连续特征。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appe:normal-denominator}
+ 令 \(q=1+p\)。设一个 \(\mathbb Q_p\)-代数的元素唯一写成 \(\sum_{j=0}^m f_j(U)V^j\)，其中 \(f_j\in\mathbb Q_p[U]\)，乘法由 \(VU=qUV\) 确定。证明 \(U\) 的各个非负整数次幂构成两侧 Ore 集。在局部化环中，将 \(VU^{-2}\) 写成分母在左边的分式。
+\end{exercise}
+\begin{solution}
+ 设两个非零因子的首项分别为 \(f_m(U)V^m\) 和 \(g_n(U)V^n\)。由 \(V^m g_n(U)=g_n(q^mU)V^m\)，积中 \(V^{m+n}\) 的系数为
+ \[
+        f_m(U)\,g_n(q^mU)\ne0.
+ \]
+ 因此环中没有零因子。令 \(\tau\) 固定 \(U\) 及系数，把 \(V\) 送到 \(qV\)。此代换保持定义关系，以 \(V\mapsto q^{-1}V\) 为逆，故为自同构。对每个单项式及其和都有 \(rU^n=U^n\tau^n(r)\)。用 \(\tau^{-n}(r)\) 代入，还得到 \(U^nr=\tau^{-n}(r)U^n\)，这就验证了左右两个条件。取 \(r=V\)，在局部化后即得 \(VU^{-2}=q^{-2}U^{-2}V\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appe:nonsplit-extension}
+ 在\cref{n3:prop:appe:ordered-series}的半直积群代数 \(R\) 中，令 \(M=R/RY,\ M_2=R/RY^2\)。证明有一个不分裂的短正合列 \(0\to M\to M_2\to M\to0\)。求 \(M_2\) 在 \(\mathfrak M_H(G)\) 的 Grothendieck 群中的类及其一个特征元素。
+\end{exercise}
+\begin{solution}
+ 自然满射 \(M_2\to M\) 的核为 \(RY/RY^2\)。按有序幂级数展开，右乘 \(Y\) 是单射，且 \(rY\in RY^2\) 当且仅当 \(r\in RY\)。所以 \(r\bmod RY\mapsto rY\bmod RY^2\) 把 \(M\) 同构到核上。若存在左 \(R\)-模截面，\(1\bmod RY\) 的像可由 \(1+bY\) 代表。因为 \(Y\) 消去 \(1\bmod RY\)，应有 \(Y(1+bY)\in RY^2\)。现沿 \(G\to\Gamma\) 投影到 \(\mathbb Z_p[[Y]]\)。上式左边成为 \(Y+\bar bY^2\)，其一次项系数为一，故不属于 \((Y^2)\)，矛盾。由所构造的短正合列，有 \([M_2]=2[M]\)。局部化后 \(Y\) 可逆，采用本附录的边界符号，\(Y^2\) 所代表的 \(K_1\) 类就是一个特征元素。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appe:special-value}
+ 令 \(R=\mathbb Z_p[[T]]\)，取 \(M=R/(T(T-p))\)。求它的特征理想。对于 \(a=0,p,p^2\)，分别计算代入 \(T=a\) 后的模 \(M/(T-a)M\)，并说明在哪些点得到有限群。
+\end{exercise}
+\begin{solution}
+ 这是一个循环扭模，在高度一素理想处的长度正好是 \(T(T-p)\) 在该处的阶，因而特征理想为 \((T(T-p))\)。因 \(a\in p\mathbb Z_p\)，每个幂级数都能在 \(a\) 处收敛，并且代换 \(T\mapsto T+a\) 是连续自同构。故 \(\mathbb Z_p[[T]]/(T-a)\simeq\mathbb Z_p\)，再施加 \(M\) 的关系得到 \(\mathbb Z_p/(a(a-p))\)。若 \(a=0\) 或 \(p\)，结果都是 \(\mathbb Z_p\)。若 \(a=p^2\)，则 \(a(a-p)=p^3(p-1)\)，商群同构于 \(\mathbb Z/p^3\mathbb Z\)。三个专门化中只有最后一个是有限群。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appe:unitary-twist}
+ 对整数 \(k\) 和 \(g\in\mathrm{GL}_2(\mathbb Q_p)\)，在 \(\mathbb Q_p^2\) 上令
+ \[
+       \rho_k(g)=(\det g)^k
+            \begin{pmatrix}1&v_p(\det g)\\0&1\end{pmatrix},
+       \qquad v_p(p)=1 .
+ \]
+ 验证这是连续表示，判定哪些 \(k\) 使它有不变范数。对这些 \(k\)，判定它是否平滑。
+\end{exercise}
+\begin{solution}
+ \(v_p(\det(g_1g_2))\) 等于两项之和，正好是两个幺幂矩阵相乘所得的右上角；标量因子也保持乘法。行列式连续，赋值在 \(\mathbb Q_p^\times\) 上局部常值，故表示连续。若有不变范数，\(\operatorname{diag}(p,1)\) 在第一条坐标轴上的作用为乘 \(p^k\)，因此必须有 \(|p^k|_p=1\)，即 \(k=0\)。反过来，\(v_p(\det g)\) 是整数，矩阵 \(\rho_0(g)\) 及其逆都保持 \(\mathbb Z_p^2\)，故保持坐标的最大值范数。开子群 \(\mathrm{GL}_2(\mathbb Z_p)\) 逐点固定整个空间，因而 \(\rho_0\) 也是平滑表示。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appe:symmetric-square}
+ 在\cref{n3:exm:appe-wd-euler}的二维 Weil--Deligne 参数中取 \(Ne_2=e_1,\ Ne_1=0\)。求其对称平方上的单值算子和几何 Frobenius 在该算子核上的特征值。若把原参数的 \(N\) 改成零，同一计算有什么变化？
+\end{exercise}
+\begin{solution}
+ 在对称平方上，Frobenius 作用在 \(e_1^2,e_1e_2,e_2^2\) 上的特征值分别为 \(1,p,p^2\)。单值算子作用于乘积时满足 \(N(xy)=N(x)y+xN(y)\)，所以这三个基向量依次被送到 \(0,e_1^2,2e_1e_2\)。系数域特征为零，核仅由 \(e_1^2\) 张成，Frobenius 在核上的特征值为一。原参数改取 \(N=0\) 时，诱导的单值算子也为零；核扩为整个对称平方，三个特征值都保留下来。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appe:torus-cover}
+ 令 \(d\ge2\) 与 \(p\) 互素，在二维实环面 \(S^1\times S^1\) 的覆盖塔中，每一级映射都是 \((z,w)\mapsto(z^p,w^d)\)。以 \(\mathbb Z/p^s\mathbb Z\) 为系数，先按拉回取各层的正向极限，再按 \(s\) 取逆极限。计算这样得到的一次及二次上同调。
+\end{exercise}
+\begin{solution}
+ 设 \(A_s=\mathbb Z/p^s\mathbb Z\)。环面的两个坐标圈给出一次上同调 \(A_s^2\) 的对偶基。沿覆盖拉回，这两个基向量分别乘 \(p\) 和 \(d\)。连续拉回 \(s\) 次便消去第一分量；第二分量上的 \(d\) 是单位，将第 \(n\) 层中的 \(b\) 送到 \(d^{-n}b\) 即可把它的正向极限识别为 \(A_s\)。二次上同调由两个一次生成元的杯积生成，拉回等于乘 \(pd\)，其 \(s\) 次迭代为零。上述识别与系数约化相容，所以取逆极限后，一次上同调为 \(\mathbb Z_p\)，保留的是第二个坐标圈的方向；二次上同调为零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appe:dual-number-trace}
+ 令 \(A=\mathbb Q_p[\varepsilon]/(\varepsilon^2)\)。在 \(A^2\) 上考虑加法群 \(\mathbb Z_p\) 的平凡表示，并与
+ \[
+        a\longmapsto
+        \begin{pmatrix}1+a\varepsilon&0\\0&1-a\varepsilon\end{pmatrix}
+ \]
+ 比较。证明后者也是连续表示。对每个 \(a\) 比较两个特征多项式，再判定两个表示能否通过 \(A\) 上的换基彼此得到。
+\end{exercise}
+\begin{solution}
+ 因为 \(\varepsilon^2=0\)，有 \((1+a\varepsilon)(1+b\varepsilon)=1+(a+b)\varepsilon\)，将两个正号换成负号也成立。两个矩阵元都随 \(a\) 连续，所以这确为连续表示。矩阵的迹为 \(2\)，行列式为 \(1-a^2\varepsilon^2=1\)，特征多项式恒为 \((X-1)^2\)，与平凡表示相同。然而平凡表示在任何换基下都将 \(1\in\mathbb Z_p\) 送到单位矩阵，第二个表示在 \(1\) 处的矩阵则与单位矩阵相差 \(\operatorname{diag}(\varepsilon,-\varepsilon)\ne0\)。故这两个表示不等价，虽然它们模去 \(\varepsilon\) 后相同。
+\end{solution}
+
+\pagebreak[3]
+\begin{exercise}\label{n3:ex:appe:unramified-restriction}
+ 设 \(L/\mathbb Q_p\) 是有限系数扩张，\(u\in\mathcal O_L^\times\)。取 \(G_{\mathbb Q_p}\) 的非分歧特征，使算术 Frobenius 的值为 \(u\)。若有限扩张 \(K/\mathbb Q_p\) 的剩余次数为 \(f\)，求其在 \(G_K\) 上的限制对应于 \(K^\times\) 的哪个特征。分别从剩余域和局部域的范数作一次检验。
+\end{exercise}
+\begin{solution}
+ 在剩余域的代数闭包上，\(K\) 的算术 Frobenius 为 \(x\mapsto x^{p^f}\)，恰是 \(\mathbb Q_p\) 的算术 Frobenius 的 \(f\) 次幂。所以限制后的 Frobenius 值为 \(u^f\)，惯性群的像仍为一。按第一卷命题~15.5.1 的算术互反约定，统一化元映到未分歧商中的算术 Frobenius，而单位映入惯性群。因此将 \(v_K\) 规范为在统一化元上取一后，所求特征是 \(x\mapsto u^{f v_K(x)}\)。
+
+ 再从范数检验。设 \(\mathfrak p_K\) 为 \(K\) 的极大理想，其剩余域的大小为 \(p^f\)，故理想范数满足 \(N_{K/\mathbb Q_p}\mathfrak p_K=(p)^f\)。将分式理想 \((x)=\mathfrak p_K^{v_K(x)}\) 代入，得
+ \[
+       v_p(N_{K/\mathbb Q_p}x)=f v_K(x).
+ \]
+ 由第一卷定理~15.3.5 中互反映射和范数的相容性，把原特征 \(y\mapsto u^{v_p(y)}\) 与域范数复合，恰好得到上面算出的特征。
+\end{solution}

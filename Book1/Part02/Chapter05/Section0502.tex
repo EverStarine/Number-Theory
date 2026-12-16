@@ -1,0 +1,139 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 5.2 局部化、有限模与局部判据
+% 纲要位置：数论计划纲要.md，第 306 行。
+
+\section{局部化、有限模与局部判据}
+\label{n1:sec:0502}
+
+一个整数被 \(12\) 整除，当且仅当它同时被 \(4\) 和 \(3\) 整除。如果只关心它是否被 \(4\) 整除，可以允许用一切奇数作分母。这样做以后，模 \(12\) 的运算还会保留哪些信息？
+
+\ProseParagraphBreak
+
+由\cref{n1:thm:ring-ideal-crt}，\(\mathbb Z/12\mathbb Z\) 由模 \(4\) 与模 \(3\) 两个分量组成。每个奇数在模 \(4\) 下已有逆元，所以允许用奇数作分母以后，模 \(4\) 的分量无需改变。模 \(3\) 的分量里，每个元素 \(x\) 都满足 \(3x=0\)。因为 \(3\) 也可以作分母，两边除以 \(3\) 就得到 \(x=0\)。这种允许用指定的一组元素作分母的做法称为局部化。本节要说明在环和模中怎样规定这些新分数的运算。
+
+% 纲要位置：数论计划纲要.md，第 308 行。
+\subsection{局部化的泛性质与正合性}
+\label{n1:subsec:0502:01}
+
+把向量空间的标量域换成环 \(A\)，就得到 \(A\)-\term[mo]{模}[module]。具体地，\(M\) 是一个加法交换群，\(A\) 中的元素可以乘到 \(M\) 的元素上，数乘满足两条分配律、\((ab)x=a(bx)\) 和 \(1x=x\)。例如，\(A\) 的每个理想都是 \(A\)-模，节首的 \(\mathbb Z/12\mathbb Z\) 是 \(\mathbb Z\)-模。模之间保持加法和数乘的映射称为 \(A\)-线性映射，也叫模同态。对数乘封闭的加法子群 \(P\subseteq M\) 是子模，用 \(a(x+P)=ax+P\) 定义数乘，得到商模 \(M/P\)。
+
+\ProseParagraphBreak
+
+设 \(S\subseteq A\) 含 \(1\) 且对乘法封闭，\(M\) 是 \(A\)-模。我们想把 \(S\) 中的元素用作分母。分子 \(x\) 如果被某个 \(u\in S\) 消去，加入 \(u\) 的逆元后，\(x\) 也必须等于零。比较两个分数时，先交叉相乘，再判断所得的差会不会这样变成零。于是对 \(x,y\in M,\ s,t\in S\)，规定
+\begin{equation}\label{n1:eq:localization-fractions}
+	\frac{x}{s}=\frac{y}{t}
+	\quad\Longleftrightarrow\quad
+	u(tx-sy)=0\ \text{对某个 }u\in S\text{ 成立}.
+\end{equation}
+这是 \(M\times S\) 上的等价关系。取两个相同的分数，交叉相乘后两项之差为零，所以关系有自反性。交换两个分数只会使交叉乘积之差变号，所以关系有对称性。若 \(u(tx-sy)=0,\ v(wy-tz)=0\)，则把第一式乘以 \(vw\)、第二式乘以 \(us\) 再相加，得到 \(uvt(wx-sz)=0\)。因为 \(uvt\in S\)，根据定义，\(x/s=z/w\)，所以关系也有传递性。
+
+\ProseParagraphBreak
+
+这些分数的集合称为 \(M\) 关于 \(S\) 的\term[jubuhua]{局部化}[localization]，记作 \(S^{-1}M\)。\symidx{\(S^{-1}M\)：模关于乘法封闭集的局部化}同样构造 \(S^{-1}A\)，以通分定义加法，以分子、分母分别相乘定义环乘法和标量作用。例如
+\[
+	\frac{x}{s}+\frac{y}{t}=\frac{tx+sy}{st},\qquad
+	\frac{a}{s}\frac{x}{t}=\frac{ax}{st}.
+\]
+这些运算不依赖于分数的代表。若把 \(x/s\) 换成 \(x'/s'\)，其中 \(u(s'x-sx')=0\)，新旧和式的交叉乘积之差为 \(t^2(s'x-sx')\)，仍被 \(u\) 消去。固定标量时，新旧标量倍的交叉乘积之差也是 \(s'x-sx'\) 的倍数。另一变量可用同样的计算处理。因此这些运算给出环 \(S^{-1}A\) 和 \(S^{-1}A\)-模 \(S^{-1}M\)。自然映射把 \(x\) 送到 \(x/1\)。由\eqref{n1:eq:localization-fractions}，有
+\begin{equation}\label{n1:eq:localization-zero}
+	x/s=0\quad\Longleftrightarrow\quad ux=0\ \text{对某个 }u\in S\text{ 成立}.
+\end{equation}
+
+\begin{proposition}\label{n1:prop:localization-exact}
+	设 \(S\) 为环 \(A\) 中含 \(1\) 的乘法封闭集。每个把 \(S\) 映入 \(B^\times\) 的环同态 \(f:A\to B\) 唯一地延拓为 \(S^{-1}A\to B\)。若 \(M\) 是 \(A\)-模，\(N\) 是 \(S^{-1}A\)-模，以 \(a/1\) 给出 \(a\in A\) 在 \(N\) 上的作用，则每个 \(A\)-线性映射 \(M\to N\) 唯一地延拓为 \(S^{-1}A\)-线性映射 \(S^{-1}M\to N\)。此外，每个正合的 \(A\)-模序列经 \(S^{-1}\) 局部化后仍正合。
+\end{proposition}
+
+\begin{proof}
+	环延拓必将 \(a/s\) 送到 \(f(a)f(s)^{-1}\)。若两个分数由\eqref{n1:eq:localization-fractions}相等，对该等式应用 \(f\)，再消去可逆的 \(f(u)\)，便知两个候选的像相同。通分和乘法公式给出同态性。对 \(A\)-线性映射 \(g:M\to N\)，取 \(x/s\mapsto(s/1)^{-1}g(x)\)。同样对\eqref{n1:eq:localization-fractions}应用 \(g\) 并消去 \(u/1\)，可见它与代表元无关。通分即可验证这个映射保持加法和 \(S^{-1}A\) 的标量乘法。反过来，\(x/s=(s/1)^{-1}(x/1)\)，所以一旦规定 \(x/1\) 的像为 \(g(x)\)，每个分数的像就已确定。
+
+	设 \(M'\xrightarrow{h}M\xrightarrow{k}M''\) 在 \(M\) 处正合，即 \(h\) 的像等于 \(k\) 的核。局部化的映射只在分子上施行 \(h,k\)，因此两者的复合仍为零。反过来，若局部化后的 \(k\) 把 \(x/s\) 送到零，则由\eqref{n1:eq:localization-zero}，存在 \(u\in S\) 使 \(k(ux)=0\)。由原序列的正合性，取 \(y\in M'\) 使 \(h(y)=ux\)。因为 \(x/s=ux/(us)\)，原来的分数正好是 \(y/(us)\) 的像。对序列的每一处这样检查，便得到局部化后的正合性。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 309 行。
+\subsection{素理想对应和局部环}
+\label{n1:subsec:0502:02}
+
+对理想 \(I\subseteq A\)，\(S^{-1}I\) 可由正合性视为 \(S^{-1}A\) 的理想，它由分子在 \(I\) 中的分数组成，称为 \(I\) 的扩张。对 \(S^{-1}A\) 的理想 \(J\)，自然映射下的原像 \(\{a\in A:a/1\in J\}\) 称为 \(J\) 的收缩。将 \(J\) 收缩后再扩张一定得到 \(J\)，因为 \(a/s\in J\) 当且仅当 \(a/1\in J\)。特别地，若 \(A\) 为 Noether 环，从任一理想 \(J\) 的收缩中取有限组生成元，它们的像就生成 \(J\)，故 \(S^{-1}A\) 也是 Noether 环。
+
+\begin{proposition}\label{n1:prop:localization-primes}
+	设 \(S\) 是环 \(A\) 中含 \(1\) 的乘法封闭集。扩张和收缩给出 \(A\) 中与 \(S\) 不相交的素理想与 \(S^{-1}A\) 的素理想之间的保序双射。
+\end{proposition}
+
+\begin{proof}
+	若 \(J\) 是 \(S^{-1}A\) 的素理想，它的原像为素理想。由于 \(s/1\) 是单位，任何 \(s\in S\) 都不在原像中。
+
+	反过来，若 \(\mathfrak p\) 与 \(S\) 不相交，则 \(a/s\in S^{-1}\mathfrak p\) 当且仅当存在 \(u\in S\) 使 \(ua\in\mathfrak p\)。若 \(a/s=b/t\)，其中 \(b\in\mathfrak p\)，由\eqref{n1:eq:localization-fractions}有 \(vta=vsb\in\mathfrak p\)（某个 \(v\in S\)），所以可取 \(u=vt\)。反过来，若 \(ua\in\mathfrak p\)，则 \(a/s=ua/(us)\) 就给出所需表示。又因 \(\mathfrak p\) 为素理想且 \(u\notin\mathfrak p\)，这个判据还等价于 \(a\in\mathfrak p\)。于是 \(S^{-1}\mathfrak p\) 不含 \(1\)，且若两个分数的积在其中，则至少一个分子在 \(\mathfrak p\) 中。因此扩张后仍是素理想，收缩后恰回到 \(\mathfrak p\)。结合收缩后再扩张会回到 \(J\)，即得所述保序双射。
+\end{proof}
+
+设 \(\mathfrak p\) 是 \(A\) 的素理想。于是 \(S=A\setminus\mathfrak p\) 含 \(1\) 且对乘法封闭。记 \(A_{\mathfrak p}=S^{-1}A,\ M_{\mathfrak p}=S^{-1}M\)。若 \(a\notin\mathfrak p\)，则 \(a/s\) 有逆元 \(s/a\)。若 \(a\in\mathfrak p\)，则 \(a/s\) 属于真理想 \(\mathfrak p A_{\mathfrak p}\)。因此每个真理想都包含在 \(\mathfrak p A_{\mathfrak p}\) 中。具有唯一极大理想的环称为\term[jubuhuan]{局部环}[local ring]，所以 \(A_{\mathfrak p}\) 是局部环。由 \(a/s\mapsto\bar a/\bar s\)，它的\term[shengyuyu]{剩余域}[residue field]为
+\[
+	k(\mathfrak p)\coloneqq A_{\mathfrak p}/\mathfrak p A_{\mathfrak p}
+	\simeq\operatorname{Frac}(A/\mathfrak p).
+\]
+\symidx{\(A_{\mathfrak p}\)：环在素理想处的局部化}\symidx{\(k(\mathfrak p)\)：素理想处的剩余域}这里映射的核由分子在 \(\mathfrak p\) 中的分数组成，而 \(A/\mathfrak p\) 的每个非零元素都有 \(S\) 中的代表元，故映射满射。若 \(\mathfrak p\) 极大，上述同构直接把 \(k(\mathfrak p)\) 与 \(A/\mathfrak p\) 识别。
+
+\begin{example}\label{n1:exm:localization-twelve}
+	取 \(M=\mathbb Z/12\mathbb Z\)，把它看作 \(\mathbb Z\)-模。对任意素数 \(p\)，局部化 \(\mathbb Z\xrightarrow{\times12}\mathbb Z\to M\to0\)，得 \(M_{(p)}\simeq\mathbb Z_{(p)}/12\mathbb Z_{(p)}\)。在 \(\mathbb Z_{(2)}\) 中 \(3\) 是单位，故这里的理想 \((12)\) 等于 \((4)\)。每个奇数分母模 \(4\) 都有逆元，映射 \(a/s\mapsto a s^{-1}\bmod4\) 满射，核为 \(4\mathbb Z_{(2)}\)，从而 \(M_{(2)}\simeq\mathbb Z/4\mathbb Z\)。同理，在 \(\mathbb Z_{(3)}\) 中 \(4\) 可逆，模 \(3\) 后得到 \(M_{(3)}\simeq\mathbb F_3\)。对 \(p>3\)，\(12\) 本身可逆，故 \(M_{(p)}=0\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 310 行。
+\subsection{有限呈示与 Nakayama 引理}
+\label{n1:subsec:0502:03}
+
+若 \(A\)-模 \(M\) 的每个元素都是 \(x_1,\ldots,x_r\in M\) 的 \(A\)-线性组合，就称 \(M\) 是有限生成模，简称有限模。此时映射 \(A^r\to M,\ (a_i)\mapsto\sum_i a_ix_i\) 是满射。它的核由所有满足 \(\sum_i a_ix_i=0\) 的向量 \((a_i)\) 组成，每个这样的向量给出生成元之间的一条关系。若能选取有限组生成元使这个核也有限生成，就称 \(M\) 是\term[youxianchengshimo]{有限呈示模}[finitely presented module]。这等价于有正合列 \(A^s\to A^r\to M\to0\)，其中 \(r,s\) 均有限。由\cref{n1:prop:localization-exact}，把生成元和关系同时局部化，便得到局部化环上的生成元和关系。
+
+\ProseParagraphBreak
+
+若 \(A\) 为 Noether 环，有限生成模总是有限呈示的。事实上，\(A^r\) 的任一子模 \(H\) 都有限生成。把 \(H\) 投影到最后一个坐标，像是有限生成理想，核是 \(A^{r-1}\) 的子模。将像的一组生成元提升到 \(H\)，再加上核的生成元，对 \(r\) 归纳即可。把这个结论用于 \(A^r\to M\) 的核便得断言。
+
+\begin{proposition}\label{n1:prop:localization-hom}
+	设 \(M\) 为有限呈示 \(A\)-模，\(N\) 为任意 \(A\)-模。对 \(A\) 的每个乘法封闭集 \(S\)（\(1\in S\)），自然映射
+	\[
+		S^{-1}\operatorname{Hom}_A(M,N)
+		\longrightarrow \operatorname{Hom}_{S^{-1}A}(S^{-1}M,S^{-1}N)
+	\]
+	是同构。这里 \(h/s\) 将 \(x/t\) 映到 \(h(x)/(st)\)。
+\end{proposition}
+
+\begin{proof}
+	选有限呈示 \(A^s\xrightarrow{D}A^r\to M\to0\)，记 \(D=(d_{ij})\)。一个 \(A\)-线性映射 \(M\to N\) 由 \(r\) 个生成元的像 \(y_1,\ldots,y_r\) 确定。指定的 \(y_i\) 能给出这样的映射，当且仅当它们满足生成元之间的全部关系。因为 \(D\) 的各列生成全部关系，只须对每个 \(j\) 检验 \(\sum_i d_{ij}y_i=0\)。因此 \(\operatorname{Hom}_A(M,N)\) 就是映射 \(N^r\to N^s,\ (y_i)\mapsto(\sum_i d_{ij}y_i)_j\) 的核。
+
+	由局部化的正合性，核的局部化等于局部化后的核。因为 \(r,s\) 有限，元组中的分数可以通分，所以 \(S^{-1}(N^r)=(S^{-1}N)^r\)，对 \(s\) 同样成立。局部化后的核仍由这些列给出的关系确定，只是 \(y_i\) 现在取自 \(S^{-1}N\)。这恰好给出所有 \(S^{-1}A\)-线性映射 \(S^{-1}M\to S^{-1}N\)，得到的同构就是命题中的自然映射。
+\end{proof}
+
+在一般局部环 \((R,\mathfrak m)\) 中，\(\mathfrak m\) 外的元素都是单位，因为每个真理想都含在极大理想中。对 \(R\)-模 \(M\)，记 \(\mathfrak m M\) 为所有 \(ax\)（\(a\in\mathfrak m,\ x\in M\)）的有限和组成的子模。因为 \(\mathfrak m\) 中的元素在 \(M/\mathfrak m M\) 上都作用为零，这个商模是域 \(R/\mathfrak m\) 上的向量空间。若 \(M\) 有限生成，就可以先在这个向量空间中选基，再把基向量提升到 \(M\) 中得到一组生成元。这是\term[Nakayamayinli]{Nakayama 引理}[Nakayama's lemma]\footnote{中山正（\OriginalHanName{なかやま ただし}，Tadashi Nakayama，1912--1964），日本数学家，研究环论与表示论。}的一个用途。
+% 人物资料：https://id.ndl.go.jp/auth/ndlna/00053108 及 https://doi.org/10.1017/S0027763000011788
+
+\begin{lemma}[Nakayama]\label{n1:lem:nakayama-local}
+	设 \((R,\mathfrak m)\) 为局部环，\(M\) 为有限生成 \(R\)-模。若 \(M=\mathfrak m M\)，则 \(M=0\)。一组元素 \(x_1,\ldots,x_d\in M\) 生成 \(M\)，当且仅当它们的像张成 \(R/\mathfrak m\)-向量空间 \(M/\mathfrak m M\)。
+\end{lemma}
+
+\begin{proof}
+	设 \(M=\mathfrak m M\)。若 \(M\ne0\)，选元素个数最少的一组生成元 \(y_1,\ldots,y_r\)，其中 \(r\ge1\)。将 \(y_r\) 写成 \(\mathfrak m M\) 中的有限和，再将各项中的模元素用这组生成元展开，便得 \(y_r=\sum_{j=1}^r a_jy_j\)，各 \(a_j\in\mathfrak m\)。因 \(1-a_r\) 是单位，移项后便可用前 \(r-1\) 个生成元表示 \(y_r\)，与最少性矛盾。
+
+	第二个断言的正向由取商得到。反过来，设 \(P=\sum_{j=1}^d Rx_j\)。若这些像张成商空间，则 \(M\) 中每个元素与 \(P\) 中某个元素之差属于 \(\mathfrak m M\)，即 \(M=P+\mathfrak m M\)。对 \(P\) 取商，得 \(M/P=\mathfrak m(M/P)\)。由于 \(M/P\) 仍有限生成，第一部分给出 \(M/P=0\)，故 \(P=M\)。
+\end{proof}
+
+例如在 \(R=\mathbb Z_{(p)}\) 中，\(\mathbb Q\) 作为 \(R\)-模满足 \(p\mathbb Q=\mathbb Q\)，却有非零元素。任何有限个有理数的分母中，\(p\) 的指数都有共同上界，用 \(R\) 中的系数作线性组合仍有这个上界。因此这些元素无法生成整个 \(\mathbb Q\)，这说明引理中的有限生成条件有实际作用。
+
+% 纲要位置：数论计划纲要.md，第 311 行。
+\subsection{用局部化检测理想和模同态}
+\label{n1:subsec:0502:04}
+
+要判断两个理想 \(P,Q\) 是否相等，可以逐个极大理想 \(\mathfrak m\) 检查 \(P_{\mathfrak m}\) 与 \(Q_{\mathfrak m}\) 是否相等。之所以能这样做，是因为模中的任意一个非零元素，至少在一个极大理想处局部化以后仍然非零。这个事实也可以用来检验模同态 \(f:M\to N\) 的核或余核是否为零。这里的\term[yuhe]{余核}[cokernel]是商模 \(N/f(M)\)。
+
+\begin{lemma}\label{n1:lem:local-global-modules}
+	设 \(M\) 为环 \(A\) 上的模。\(M=0\) 当且仅当对所有极大理想 \(\mathfrak m\) 都有 \(M_{\mathfrak m}=0\)。一个模同态为单射、满射或同构，当且仅当它在每个极大理想处的局部化分别具有相应性质。对同一模中的子模 \(P,Q\)，\(P\subseteq Q\) 当且仅当 \(P_{\mathfrak m}\subseteq Q_{\mathfrak m}\) 对所有极大理想成立，特别地可以逐处检验两个理想是否相等。
+\end{lemma}
+
+\begin{proof}
+	若 \(x\in M\) 非零，它的零化理想 \(\operatorname{Ann}_A(x)=\{a\in A:ax=0\}\) 不含 \(1\)。取包含这个理想的一个极大理想 \(\mathfrak m\)。因为 \(\mathfrak m\) 外的元素都不能消去 \(x\)，所以由\eqref{n1:eq:localization-zero}，对应的 \(x/1\) 在 \(M_{\mathfrak m}\) 中仍非零。因此只要 \(M\) 中有一个非零元素，就至少有一处局部化非零。反过来，零模的局部化仍是零模。
+
+	设 \(f\) 是模同态。\(f\) 为单射当且仅当它的核为零，是满射当且仅当它的余核为零。局部化保持核和余核，由刚才的零模判据，便可逐处判断单射、满射与同构。最后，\(P\subseteq Q\) 等价于 \((P+Q)/Q=0\)。把这个模在每处局部化得到 \((P_{\mathfrak m}+Q_{\mathfrak m})/Q_{\mathfrak m}\)，从而可逐处检验包含关系。
+\end{proof}
+
+对 \(f\in A\)，记 \(M_f\) 为以 \(1,f,f^2,\ldots\) 作分母的局部化。设 \(f_1,\ldots,f_r\) 生成单位理想，也就是说每个极大理想外至少有一个 \(f_i\)。若每个 \(M_{f_i}\) 都有限生成，则 \(M\) 有限生成。事实上，从各处的有限组生成元取出分子，用这些分子在 \(M\) 中生成子模 \(P\)，则 \((M/P)_{f_i}=0\) 对所有 \(i\) 成立。给定极大理想 \(\mathfrak m\)，选 \(f_i\notin\mathfrak m\)。对每个 \(x\in M/P\) 都有 \(f_i\) 的某次幂消去 \(x\)，所以 \(x/1=0\) 于 \((M/P)_{\mathfrak m}\)。由\cref{n1:lem:local-global-modules}得 \(M/P=0\)。有限多个分子因而生成 \(M\)。
+
+\begin{example}\label{n1:exm:stalkwise-finite-generation}
+	令 \(M=\bigoplus_p\mathbb Z/p\mathbb Z\)，其中 \(p\) 遍历所有有理素数。固定素数 \(\ell\) 后，对 \(p\ne\ell\)，\(\mathbb Z/p\mathbb Z\) 被在 \(\mathbb Z_{(\ell)}\) 中可逆的 \(p\) 消去。由于每个向量只含有限个非零分量，这些素数的乘积可以同时消去它在 \(\ell\) 以外的分量。在 \(\ell\) 分量上，任一与 \(\ell\) 互素的分母已经可逆，故 \(M_{(\ell)}\simeq\mathbb F_\ell\) 只需一个生成元。然而 \(M\) 中的任意有限组元素只涉及有限多个素数，无法生成其余分量。这个例子中每处都能选出一个生成元，合起来却涉及无穷多个素数。
+\end{example}

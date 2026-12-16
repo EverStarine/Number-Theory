@@ -1,0 +1,116 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 4.7 有限映射与分歧
+% 纲要位置：数论计划纲要.md，第 2926 行。
+
+\section{有限映射与分歧}
+\label{n3:sec:0407}
+
+先在特征不为二的代数闭域上看射影直线的平方映射 \(s=u^2\)。每个非零有限取值有两个不同的原像，而 \(s=0\) 只有原像 \(u=0\)，且 \(s\) 拉回后在这里有二阶零点。曲线之间的有限态射也可以这样读出重数。取目标曲线上一个点的局部参数，将它拉回到原曲线，再看它在每个原像处有几阶零点。当态射可分时，对拉回的参数求导，可以进一步算出微分的阶数怎样变化。将各点的变化相加，再用典范除子的次数公式，就能比较两条曲线的亏格。
+
+% 纲要位置：数论计划纲要.md，第 2928 行。
+% 纲要条目：函数域扩张与态射次数
+\subsection{有限态射的次数}
+\label{n3:subsec:0407:01}
+
+设 \(k\) 是完美域，\(\varphi:C\rightarrow C'\) 是光滑射影几何整曲线之间的非常值 \(k\)-态射。在函数域上，\(\varphi\) 诱导嵌入 \(k(C')\hookrightarrow k(C)\)。两域在 \(k\) 上的超越次数都是一，故上域在下域上是有限生成的代数扩张，因而是有限扩张。在 \(C'\) 的每个仿射开集上，取其坐标环在 \(k(C)\) 中的整闭包。由\secref{n3:sec:0403}所用的曲线正规化有限性，这些环在原坐标环上是有限模，黏合起来便得到一条有限映到 \(C'\) 的正规射影曲线。它与 \(C\) 有同一个函数域，在完美域上又都是光滑模型，故由模型的唯一性彼此同构。在这个同构下，到 \(C'\) 的映射就是 \(\varphi\)，因为两者诱导同一个函数域嵌入。称扩张次数 \(d=[k(C):k(C')]\) 为\term[taishecishu]{态射的次数}[degree of a morphism]。当这个扩张可分时，称 \(\varphi\) 为可分态射。态射的次数也计入域扩张的不可分次数。
+
+\ProseParagraphBreak
+
+取 \(C'\) 的闭点 \(Q\) 与其上方的闭点 \(P\)，把两个局部环的离散赋值都规范到值群 \(\mathbb Z\)。设 \(s\) 是 \(Q\) 的局部参数，定义\term[fenqizhishu]{分歧指数}[ramification index] \(e_P=\operatorname{ord}_P(\varphi^*s)\) 和剩余次数 \(f_P=[\kappa(P):\kappa(Q)]\)。若 \(e_P>1\)，就称 \(P\) 为这个态射的\term[fenqidian]{分歧点}[ramification point]。换一个局部参数只是给 \(s\) 乘上一个局部单位，故 \(e_P\) 不变。在 \(\mathcal O_{C',Q}\) 上方取其在 \(k(C)\) 中的整闭包 \(B\)，它是有限无挠模，因而是秩 \(d\) 的自由模。模 \(s\) 后得到一个 \(d\) 维 \(\kappa(Q)\)-向量空间。另一方面，理想 \(sB\) 的素理想分解中，各指数恰为 \(e_P\)。将 \(B/sB\) 按 \(P\mid Q\) 分解，每一部分有 \(e_P\) 层相邻的极大理想幂商，每层与 \(\kappa(P)\) 同构。因此
+\begin{equation}\label{n3:eq:curve-degree-fiber}
+      \sum_{P\mid Q} e_P f_P=d .
+\end{equation}
+即使几何点的数目变少，总次数仍由这些局部重数与剩余次数补足。
+
+% 纲要位置：数论计划纲要.md，第 2929 行。
+% 纲要条目：拉回除子及微分
+\subsection{除子与微分的拉回}
+\label{n3:subsec:0407:02}
+
+定义闭点除子的拉回 \(\varphi^*Q=\sum_{P\mid Q}e_P P\)，再按加法延拓到任意除子。若 \(h\in k(C')^\times\)，在 \(Q\) 将 \(h\) 写成 \(s^m\) 乘一个单位，则 \(\operatorname{ord}_P(\varphi^*h)=e_Pm\)，故拉回主除子仍是相应拉回函数的主除子。又因 \([\kappa(P):k]=f_P[\kappa(Q):k]\)，由式~\eqref{n3:eq:curve-degree-fiber}得
+\[
+        \deg(\varphi^*D)=d\,\deg D .
+\]
+
+\ProseParagraphBreak
+
+以下先设 \(\varphi\) 可分。取 \(P\) 的参数 \(u\)，在完备局部环中写
+\[
+       \varphi^*s=S(u)=a_eu^e+a_{e+1}u^{e+1}+\cdots,
+       \qquad e=e_P,\quad a_e\ne0 .
+\]
+这里系数属于 \(\kappa(P)\)。因剩余域是 \(k\) 的有限可分扩张，其元素在完备局部环里有相容的系数域提升：一个本原元是可分多项式的单根，Hensel 引理唯一提升这个指定的根。这些系数在 \(k\) 上的微分为零。若两个正则函数之差属于 \((u^N)\)，由乘积法则，它们的微分之差的阶至少为 \(N-1\)。因此在完备化中可对幂级数的截断式求导后取极限，得到 \(\varphi^*(\mathrm ds)=S'(u)\,\mathrm du\)。取 \(k(C)/k(C')\) 的一个本原元 \(\theta\)，最小多项式记为 \(M\)。在 \(M(\theta)=0\) 中求微分，\(\mathrm d\theta\) 的系数 \(M'(\theta)\) 非零，故底域上的每一个 \(k\)-导子都唯一延拓到 \(k(C)\)。因此从 \(k(C')\) 到 \(k(C)\) 扩张标量后，微分空间自然同构，非零微分 \(\mathrm ds\) 的拉回也非零。若 \(\omega=H\,\mathrm ds\) 是 \(C'\) 上的非零有理微分，便有
+\begin{equation}\label{n3:eq:curve-pulled-differential}
+ \operatorname{ord}_P(\varphi^*\omega)
+   = e_P\operatorname{ord}_Q(\omega)+\operatorname{ord}_u S'(u).
+\end{equation}
+换参数时，两个微分基之间只差一个单位，故最后这项与参数的选取无关。
+
+% 纲要位置：数论计划纲要.md，第 2930 行。
+% 纲要条目：不同理想的局部贡献
+\subsection{不同指数}
+\label{n3:subsec:0407:03}
+
+要看出 \(\operatorname{ord}_u S'(u)\) 在局部扩张中度量什么，记 \(F=\kappa(Q),\ E=\kappa(P)\)，并写
+\[
+ A=F[\![s]\!]\ \subseteq\ A'=E[\![s]\!]\ \subseteq\ B=E[\![u]\!] ,
+ \qquad s=S(u).
+\]
+沿用第一卷定义~11.4.1，将所有满足 \(\operatorname{Tr}(xB)\subseteq A\) 的 \(x\in\operatorname{Frac}(B)\) 组成的分式理想称为 \(B/A\) 的逆不同理想。这里的迹从 \(\operatorname{Frac}(B)\) 取到 \(\operatorname{Frac}(A)\)。将逆不同理想取逆，得到\term[butonglixiang]{不同理想}[different ideal]。这个理想可以写成 \((u)^{d_P}\)，其中 \(d_P\) 称为\term[butongzhishu]{不同指数}[different exponent]。下面计算 \(d_P\)，说明它与\hyperref[n3:subsec:0407:02]{上一小节}的导数阶数相等。
+
+\begin{proposition}\label{n3:prop:curve-local-different}
+ 对上述完备局部环的有限可分扩张，\(d_P=\operatorname{ord}_u S'(u)\)。若 \(\operatorname{char}k=0\)，或 \(\operatorname{char}k=p>0\) 且 \(p\nmid e_P\)，则 \(d_P=e_P-1\)。在 \(p\mid e_P\) 时有 \(d_P\ge e_P\)。
+\end{proposition}
+\begin{proof}
+ 由 \(E/F\) 可分，\(E\) 的一组 \(F\)-基有迹对偶基。把它们视为常系数，即得 \(A'\) 上方相对于 \(A\) 的两组对偶基，故 \(A'\) 的迹对偶格就是 \(A'\)。由迹的传递性，条件 \(\operatorname{Tr}_{\operatorname{Frac}(B)/\operatorname{Frac}(A)}(xB)\subseteq A\) 等价于
+ \(\operatorname{Tr}_{\operatorname{Frac}(B)/\operatorname{Frac}(A')}(xB)\subseteq A'\)。事实上，\(xB\) 对 \(A'\) 的乘法封闭，中间的每个迹乘任意 \(A'\) 元素后再往下取迹仍须属于 \(A\)，这正是属于 \(A'\) 的迹对偶格的条件。因此只需计算 \(B/A'\) 的不同理想。
+
+ 模 \(s\) 后 \(B/sB=E[\![u]\!]/(u^e)\) 有基 \(1,u,\ldots,u^{e-1}\)。如\secref{n3:sec:0405}的范数计算，提升这组基可知 \(B=A'[u]\)。写 \(u\) 的首一最小多项式为 \(M(Z,s)=Z^e+\sum_{i<e}c_i(s)Z^i\)。乘以 \(u\) 的矩阵模 \(s\) 幂零，故各 \(c_i(s)\) 都是 \(s\) 的倍数。又因 \(u^e/s\) 是单位，等式 \(M(u,s)/s=0\) 模 \(u\) 后表明 \(c_0(s)/s\) 是单位。因此 \(M_s(u,s)\) 也是单位：模 \(u\) 只剩 \(c_0(s)\) 的一次项系数。对 \(M(u,S(u))=0\) 形式求导，得
+ \[
+        M_Z(u,S(u))=-M_s(u,S(u))S'(u).
+ \]
+ 第一卷定理~11.4.3 将有幂基的扩张的不同理想写成最小多项式导数生成的理想。这个证明只用到幂基、可分最小多项式的插值公式和迹配对，因此也适用于这里的 \(B/A'\)，得到不同理想 \((M_Z(u,S(u)))\)。上式的 \(M_s(u,S(u))\) 是单位，所以 \(M_Z(u,S(u))\) 与 \(S'(u)\) 的阶相等，即 \(d_P=\operatorname{ord}_u S'(u)\)。
+
+ 若 \(e\) 在 \(E\) 中非零，导数的首项是 \(ea_e u^{e-1}\)，给出 \(d_P=e-1\)。若 \(p\mid e\)，此项消失，而可分性保证 \(S'(u)\ne0\)，故首个非零项的次数至少为 \(e\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2931 行。
+% 纲要条目：Riemann–Hurwitz 的证明
+\subsection{Riemann–Hurwitz 公式}
+\label{n3:subsec:0407:04}
+
+把式~\eqref{n3:eq:curve-pulled-differential}在所有闭点写在一起，就得到\term[RiemannHurwitzgongshi]{Riemann--Hurwitz 公式}[Riemann--Hurwitz formula]\footnote{阿道夫·赫尔维茨（Adolf Hurwitz，1859--1919），德国数学家，研究了代数曲线的分支覆盖与自同构。}。用不同理想表述的一般形式也见\cite[《代数曲线》，Tag~0C1B]{StacksProject}。
+
+\begin{theorem}[Riemann--Hurwitz]\label{n3:thm:curve-hurwitz}
+ 设 \(\varphi:C\rightarrow C'\) 是完美域 \(k\) 上光滑射影几何整曲线之间的 \(d\) 次有限可分态射。若 \(d_P\) 是闭点 \(P\) 处的不同指数，则
+ \[
+    2g(C)-2=d\bigl(2g(C')-2\bigr)+\sum_{P}d_P[\kappa(P):k] .
+ \]
+\end{theorem}
+\begin{proof}
+ 在 \(C'\) 上取非零有理微分 \(\omega\)。由可分性，\(\varphi^*\omega\) 是 \(C\) 上的非零有理微分。\cref{n3:prop:curve-local-different}与式~\eqref{n3:eq:curve-pulled-differential}给出除子等式
+ \[
+     \operatorname{div}(\varphi^*\omega)
+      =\varphi^*\operatorname{div}(\omega)+\sum_P d_P P .
+ \]
+ 左端以及右端的拉回都只有有限支集，故和中只有有限多个 \(d_P\) 非零。由\cref{n3:thm:curve-rr}所得的典范除子次数公式，两边取次数即得所证。
+\end{proof}
+
+若特征为零，或在特征 \(p>0\) 时各处均有 \(p\nmid e_P\)，则所有分歧都是\term[xunfenqi]{驯分歧}[tame ramification]，和中可将 \(d_P\) 换成 \(e_P-1\)。取整数 \(m\ge2\)，设 \(m\) 在 \(k\) 中非零。考虑映射 \(\mathbb P^1\rightarrow\mathbb P^1,\ x=z^m\)。在源射影直线的 \(0,\infty\) 处参数分别是 \(z,1/z\)，每处的分歧指数都是 \(m\)。在其他几何点 \(m z^{m-1}\ne0\)，所以均不分歧。总贡献为 \(2(m-1)\)，代入公式得到 \(-2=-2m+2(m-1)\)。
+
+% 纲要位置：数论计划纲要.md，第 2932 行。
+% 纲要条目：正特征的曲线覆盖
+\subsection{正特征的曲线覆盖}
+\label{n3:subsec:0407:05}
+
+设 \(\operatorname{char}k=p>0\)。对这里的有限可分态射，各闭点处的剩余域扩张都可分。若 \(p\mid e_P\)，就称在 \(P\) 处发生\term[yefenqi]{野分歧}[wild ramification]。考虑两条射影直线之间的映射 \(x=z^p-z\)。它在无穷远处只有一个极点，极点阶为 \(p\)，故扩张次数为 \(p\)。多项式 \(Z^p-Z-x\) 对 \(Z\) 的导数为 \(-1\)，所以这个扩张可分。有限点处 \(\mathrm dx=-\mathrm dz\)，均不分歧。在无穷远处令 \(u=1/z,\ s=1/x\)，则
+\[
+   s=\frac{u^p}{1-u^{p-1}},\qquad
+   \frac{\mathrm ds}{\mathrm du}
+      =\frac{(p-1)u^{2p-2}}{(1-u^{p-1})^2}.
+\]
+于是 \(e_\infty=p\)，而 \(d_\infty=2p-2\)。这一次总贡献仍将 \(-2p\) 补到 \(-2\)，但仅计 \(e_\infty-1=p-1\) 就会漏掉 \(p-1\)。
+
+\ProseParagraphBreak
+
+改取 \(x=z^p\)，在两个有理函数域之间得到同为 \(p\) 次的纯不可分扩张。此时 \(\mathrm dx\) 的拉回恒为零；对任意有理微分 \(h(x)\,\mathrm dx\) 也如此。于是证明中用来定义典范除子的非零拉回微分已不存在。对于同时含有可分和不可分部分的扩张，可先取 \(k(C)/k(C')\) 中在 \(k(C')\) 上可分的元素所成的中间域。它在 \(k(C')\) 上可分，而 \(k(C)\) 在它上面纯不可分。函数域对应把这两步写成曲线的两个态射，Riemann--Hurwitz 公式适用于其中可分的一步。

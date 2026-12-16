@@ -1,0 +1,155 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 12.1 环面序列的均匀分布
+% 纲要位置：数论计划纲要.md，第 1776 行。
+
+\section{环面序列的均匀分布}
+\label{n2:sec:1201}
+
+把圆周分成十段等长的半开弧，从一点出发，每次沿同一方向转过 \(\alpha\) 圈。若 \(\alpha=1/10\)，每十步恰好访问各段一次。不过，在相邻两个停点之间取一条更短的弧，就会发现这条弧虽然有正长度，却从来不会被访问。
+
+\ProseParagraphBreak
+
+若步长 \(\alpha\) 换成无理数，例如 \(\sqrt2\)，两个不同的步数就不会落到同一点。此时能否证明，每段弧被访问的频率都等于它占整个圆周的比例？访问某段弧的次数，就是把这段弧的示性函数在各个停点上取值后相加。示性函数在两端有跳跃，可以先用两个连续函数从上下夹住它，再用有限个指数函数逼近这两个连续函数。这样，只要求出各个指数函数在轨道上的平均，就能反推任一弧段的访问频率。
+
+% 纲要位置：数论计划纲要.md，第 1778 行。
+\subsection{Weyl 判别法}
+\label{n2:subsec:1201:01}
+
+对正整数 \(d\)，记 \(\mathbb T^d=\mathbb R^d/\mathbb Z^d\)，它可由闭立方体 \([0,1]^d\) 中每对相对的面粘合得到。每个点在半开立方体 \([0,1)^d\) 中有唯一代表元，用这个半开立方体上的 Lebesgue 测度给环面定义体积，总体积为 \(1\)。用 \(\{u\}=u-\lfloor u\rfloor\) 表示小数部分，用 \(\lVert u\rVert=\min_{m\in\mathbb Z}|u-m|\) 表示实数 \(u\) 到最近整数的距离。沿用\chapref{n2:ch:02}的记号 \(e(u)=\exp(2\pi i u)\)。对 \(h\in\mathbb Z^d\)，函数 \(x\mapsto e(h\cdot x)\) 在给 \(x\) 加整数向量后保持原值，因而是环面上的函数。
+\symidx{\(\mathbb T^d\)：实环面}\symidx{\(\lVert u\rVert\)：实数到最近整数的距离}
+
+\begin{definition}\label{n2:def:torus-equidistribution}
+ 设 \(d\ge1\)，\(x_1,x_2,\ldots\in\mathbb T^d\)。若对每个半开长方体 \(B=\prod_{j=1}^d[a_j,b_j)\)，\(0\le a_j<b_j\le1\)，都有
+ \[
+  \lim_{N\to\infty}\frac1N\#\{1\le n\le N:x_n\in B\}
+      =\operatorname{vol}(B)=\prod_{j=1}^d(b_j-a_j),
+ \]
+ 就称序列 \((x_n)\) 在环面上\term[junyunfenbu]{均匀分布}[uniformly distributed]。对实数序列取小数部分后使用这个定义，就得到模 \(1\) 的均匀分布。
+\end{definition}
+
+在\cref{n2:thm:lattice-poisson}的证明中，我们用一个非负核证明了 Fourier 系数的唯一性。用同一个核在每个点附近对连续函数求加权平均，可以得到只含有限多个频率的函数。核的质量越集中，加权平均就越接近原函数的值。对正整数 \(M\) 引入\term[Fejerhe]{Fejér 核}[Fejér kernel]\footnote{利波特·费耶尔（Lipót Fejér，1880--1959），匈牙利数学家，研究了 Fourier 级数的求和与三角逼近。}
+\[
+ K_M(t)=\frac1M\left|\sum_{r=0}^{M-1}e(rt)\right|^2
+       =\sum_{|h|<M}\left(1-\frac{|h|}{M}\right)e(ht).
+\]
+展开模平方后，对每个 \(|h|<M\)，满足 \(0\le r,s<M,\ r-s=h\) 的整数对共有 \(M-|h|\) 个，这就给出最后一式。\(K_M\) 非负，在一周期上的积分为 \(1\)。对于 \(0<\delta<1/2\)，当 \(\lVert t\rVert\ge\delta\) 时，几何级数公式给出 \(K_M(t)\le1/(M\sin^2(\pi\delta))\)。于是积分质量逐渐集中到 \(0\) 附近。
+
+\ProseParagraphBreak
+
+对连续函数 \(F:\mathbb T^d\to\mathbb C\)，令
+\[
+ P_M(x)=\int_{\mathbb T^d}F(x-y)\prod_{j=1}^d K_M(y_j)\,\mathrm dy .
+\]
+先在积分中令 \(u=x-y\)。将每个 \(K_M(x_j-u_j)\) 展开后，关于 \(x\) 的项形如 \(e(h\cdot x)\)，其系数由 \(\int_{\mathbb T^d}F(u)e(-h\cdot u)\,\mathrm du\) 乘以核在相应频率处的权给出。所以 \(P_M\) 是频率满足 \(|h_j|<M\) 的三角多项式。
+
+\ProseParagraphBreak
+
+给定 \(\varepsilon>0\)，由一致连续性，可取 \(0<\delta<1/2\) 使每个 \(\lVert y_j\rVert<\delta\) 时有 \(|F(x-y)-F(x)|<\varepsilon\)。在其余区域，至少有一个坐标到整数的距离不小于 \(\delta\)。对这个坐标用前面的核上界，其余各坐标的核积分都是 \(1\)。再对可能的 \(d\) 个坐标求和，得到
+\[
+ \sup_x |P_M(x)-F(x)|
+ \le \varepsilon+\frac{2d\,\sup_x|F(x)|}{M\sin^2(\pi\delta)} .
+\]
+先固定 \(\delta\) 再增大 \(M\)，便得到所需的一致逼近。
+
+\begin{theorem}[Weyl 判别法]\label{n2:thm:weyl-criterion-torus}
+ 对序列 \(x_n\in\mathbb T^d\)，下列三项等价：
+ \begin{enumerate}
+ \item \((x_n)\) 在 \(\mathbb T^d\) 上均匀分布。
+ \item 对每个连续函数 \(F:\mathbb T^d\to\mathbb C\)，有
+ \(\displaystyle N^{-1}\sum_{n=1}^N F(x_n)\longrightarrow\int_{\mathbb T^d}F(x)\,\mathrm dx\)。
+ \item 对每个固定的非零 \(h\in\mathbb Z^d\)，有
+ \(\displaystyle N^{-1}\sum_{n=1}^N e(h\cdot x_n)\longrightarrow0\)。
+ \end{enumerate}
+\end{theorem}
+\begin{proof}
+ 把 \([0,1)^d\) 等分为有限个小长方体，在每一块上用一点处的函数值代替 \(F\)。由一致连续性，分割足够细时，误差处处小于给定的 \(\varepsilon\)。由第一项，每块的访问比例趋于体积。相加后便知第二项中两边之差的模的上极限至多为 \(2\varepsilon\)。令 \(\varepsilon\downarrow0\) 得第二项。将它用于 \(F(x)=e(h\cdot x)\)，在 \(h_j\ne0\) 的一个坐标上积分便得零，故有第三项。
+
+ 再设第三项成立。常数频率的平均恒为 \(1\)，故第二项对三角多项式成立。用上面的 \(P_M\) 一致逼近 \(F\)，函数的访问平均与积分各自改变至多 \(\sup|P_M-F|\)，这就证明了第二项。
+
+ 最后固定一个长方体 \(B\)。对长度小于 \(1\) 的每条边，取 \(\delta\) 小于该边及其补弧两者中较短者长度的一半。下界函数在区间外和端点处为 \(0\)，从两端各向内走 \(\delta\) 时线性升到 \(1\)，中间保持 \(1\)。上界函数在闭区间上为 \(1\)，从两端各向外走 \(\delta\) 时线性降到 \(0\)，其余处取 \(0\)。斜坡跨过 \(0\) 时沿圆周接续，长度为 \(1\) 的边直接用常函数 \(1\)。将各坐标的下界相乘，再将上界相乘，得到夹住 \(\mathbf1_B\) 的两个连续函数。两者只可能在某一坐标距某一端点至多 \(\delta\) 的区域不同，故积分之差至多 \(4d\delta\)。用第二项分别求这两个函数的访问平均，再令 \(\delta\downarrow0\)，即得第一项。
+\end{proof}
+\term[Weylpanbiefa]{Weyl 判别法}[Weyl's criterion]\footnote{赫尔曼·外尔（Hermann Weyl，1885--1955），研究了模 \(1\) 的均匀分布、群表示与微分几何。}的一维形式与多维形式分别见 Weyl 原文\cite[定理~1、3，第~315、319~页]{Weyl-Equidistribution-1916}。
+
+% 纲要位置：数论计划纲要.md，第 1779 行。
+\subsection{圆周旋转的均匀分布}
+\label{n2:subsec:1201:02}
+
+在一维圆周上依次访问 \(x_n=\beta+n\alpha\bmod1\)。对固定非零整数 \(h\) 和正整数 \(N\)，若 \(h\alpha\notin\mathbb Z\)，则 \(e(hx_n)\) 的相邻两项之比是 \(e(h\alpha)\)，因此
+\begin{equation}\label{n2:eq:weyl-geometric-rotation}
+ \begin{aligned}
+ \sum_{n=1}^Ne\bigl(h(\beta+n\alpha)\bigr)
+    &=e\bigl(h(\beta+\alpha)\bigr)\frac{1-e(Nh\alpha)}{1-e(h\alpha)},\\
+ \left|\sum_{n=1}^Ne\bigl(h(\beta+n\alpha)\bigr)\right|
+    &\le\min\!\left(N,\frac1{2\lVert h\alpha\rVert}\right).
+ \end{aligned}
+\end{equation}
+这里用了 \(|1-e(u)|=2|\sin(\pi u)|\ge4\lVert u\rVert\)，因为正弦在 \([0,\pi/2]\) 上位于两端连线之上。若 \(\alpha\) 无理，则每个固定的非零整数 \(h\) 都满足 \(\lVert h\alpha\rVert>0\)。因而可以取 \(1/(2\lVert h\alpha\rVert)\) 为上界，它与 \(N\) 无关。将指数和除以 \(N\)，其极限为零，由\cref{n2:thm:weyl-criterion-torus}即知轨道均匀分布。若 \(\alpha=a/q\) 为既约分数且 \(q>0\)，取 \(h=q\)，每项均为 \(e(q\beta)\)，指数平均便不会趋于零，所以轨道不均匀分布。此时 \(na\bmod q\) 每 \(q\) 步走遍一套剩余类，轨道只访问 \(q\) 个点，每个点的访问频率是 \(1/q\)。
+
+\begin{example}\label{n2:exm:rotation-half-circle}
+ 取 \(\beta=0,\ \alpha=\sqrt2\)。在 \([0,1/2)\) 中的访问次数为 \(N/2+o(N)\)，在 \([0,1/10)\) 中为 \(N/10+o(N)\)。若换成 \(\alpha=2/5\)，一个周期依次访问 \(2/5,4/5,1/5,3/5,0\)，其中 \(0,1/5,2/5\) 落入 \([0,1/2)\)，而落入 \([0,1/10)\) 的只有 \(0\)。两个区间的访问频率因而分别是 \(3/5\) 和 \(1/5\)。要用判别法证明每个区间的访问频率都等于它的长度，须验证所有非零整数频率。仅取 \(h=1\) 时，有理和无理这两个例子的指数平均都趋于零。
+\end{example}
+
+刚才只在一个圆周上转动。若在几个圆周上各取一个步长，并让它们共用同一个步数 \(n\)，就要问哪些位置可以同时接近。若各步长组成向量 \(\alpha\)，则频率 \(h\in\mathbb Z^d\) 对应的指数和仍是等比和，公比为 \(e(h\cdot\alpha)\)。
+
+% 纲要位置：数论计划纲要.md，第 1780 行。
+\subsection{Kronecker 同时逼近定理}
+\label{n2:subsec:1201:03}
+
+对 \(\alpha\in\mathbb R^d\)，记
+\[
+ L_\alpha=\{h\in\mathbb Z^d:h\cdot\alpha\in\mathbb Z\},\qquad
+ H_\alpha=\{y\in\mathbb T^d:h\cdot y=0\bmod1\ \text{对每个 }h\in L_\alpha\}.
+\]
+整数向量 \(h\) 使第二个条件与 \(y\) 的代表元无关。集合 \(H_\alpha\) 是闭子群，因为它是连续特征 \(e(h\cdot y)\) 的核的交。若从 \(x_0\) 出发，轨道及其闭包都由从原点出发的相应集合平移 \(x_0\) 得到。
+
+\begin{theorem}[Kronecker 同时逼近定理]\label{n2:thm:kronecker-orbit-closure}
+ 设 \(\alpha\in\mathbb R^d\)。轨道 \(\{n\alpha\bmod1:n\ge1\}\) 的闭包恰为 \(H_\alpha\)。具体地，给定 \(y\in\mathbb T^d\)，对每个 \(\delta>0\) 都有无穷多个 \(n\ge1\) 满足 \(\max_j\lVert n\alpha_j-y_j\rVert<\delta\)，当且仅当对每个满足 \(h\cdot\alpha\in\mathbb Z\) 的 \(h\in\mathbb Z^d\) 都有 \(h\cdot y=0\bmod1\)。轨道在整个环面上均匀分布当且仅当 \(1,\alpha_1,\ldots,\alpha_d\) 在 \(\mathbb Q\) 上线性无关。
+\end{theorem}
+\begin{proof}
+ 对每个 \(h\in\mathbb Z^d\)，几何级数给出
+ \begin{equation}\label{n2:eq:orbit-character-limit}
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N e(nh\cdot\alpha)
+    =\begin{cases}1,&h\in L_\alpha,\\0,&h\notin L_\alpha.\end{cases}
+ \end{equation}
+ 当 \(h\in L_\alpha\) 时，每个轨道点都满足 \(h\cdot(n\alpha)=0\bmod1\)，故闭包包含在 \(H_\alpha\) 中。由\cref{n2:thm:weyl-criterion-torus}及上式，在全环面上均匀分布恰好要求 \(L_\alpha=\{0\}\)。若 \(1,\alpha_1,\ldots,\alpha_d\) 满足非平凡的有理线性关系，清去分母后便有一个非零整数向量 \(h\) 满足 \(h\cdot\alpha\in\mathbb Z\)。反过来，这样的 \(h\) 也给出包括常数项在内的有理线性关系。
+
+ 为证反向包含，取 \(y\in H_\alpha\)，固定 \(0<\delta<1/2\)。要证明轨道进入 \(y\) 的邻域，可以找一个在远处很小的非负函数，再证明其轨道平均大于这个上界。为此取正整数 \(m\)，用下列在原点取 \(1\) 的三角多项式
+ \[
+  Q_m(x)=\prod_{j=1}^d\cos^{2m}(\pi x_j)=\sum_h c_h e(h\cdot x).
+ \]
+ 从 \(\cos(\pi t)=(e^{\pi it}+e^{-\pi it})/2\) 展开可见，\(c_h\ge0\)，且常数项
+ \(c_0=(4^{-m}\binom{2m}{m})^d\ge(2m+1)^{-d}\)。最后一步用了中间的二项式系数最大，而 \(2m+1\) 个系数之和为 \(4^m\)。由式\eqref{n2:eq:orbit-character-limit}及 \(y\in H_\alpha\)，\(Q_m(n\alpha-y)\) 的访问平均趋于
+ \[
+    \sum_{h\in L_\alpha}c_h e(-h\cdot y)=\sum_{h\in L_\alpha}c_h\ge c_0 .
+ \]
+ 写 \(\rho=\cos(\pi\delta)\in(0,1)\)。若至少一个坐标满足 \(\lVert n\alpha_j-y_j\rVert\ge\delta\)，则 \(Q_m(n\alpha-y)\le\rho^{2m}\)。设前 \(N\) 步进入目标邻域的比例为 \(d_N\)。在邻域内有 \(Q_m\le1\)，所以整个访问平均至多为 \(d_N+\rho^{2m}\)。结合上式，得到 \(\liminf_{N\to\infty}d_N\ge(2m+1)^{-d}-\rho^{2m}\)。指数衰减比固定负幂快，故可取一个 \(m\) 使右边为正。于是轨道无穷多次进入该邻域，\(y\) 属于轨道闭包。
+\end{proof}
+例如，应用\term[Kroneckertongshibijin]{Kronecker 同时逼近定理}[Kronecker's approximation theorem]，可找到同一个整数 \(n\)，使 \(n\sqrt2,n\sqrt3\) 的小数部分同时接近两个给定目标。为此只须证明 \(1,\sqrt2,\sqrt3\) 在 \(\mathbb Q\) 上线性无关。设 \(a+b\sqrt2+c\sqrt3=0\)，其中 \(a,b,c\in\mathbb Z\)。移项再平方，得 \(3c^2=a^2+2b^2+2ab\sqrt2\)，所以 \(ab=0\)。若 \(b=0\)，由 \(\sqrt3\) 无理可知 \(a=c=0\)。若 \(a=0\)，则 \(2b^2=3c^2\)。当 \(b,c\) 都非零时，两边的 \(3\) 进赋值一偶一奇，所以这个等式只可能在 \(b=c=0\) 时成立。
+
+\begin{example}\label{n2:exm:kronecker-three-circles}
+ 取 \(\alpha=(\sqrt2,\sqrt2+1/3)\)。整数向量 \((r,s)\) 满足 \((r+s)\sqrt2+s/3\in\mathbb Z\)，当且仅当 \(r+s=0\) 且 \(3\mid s\)。所以 \(L_\alpha\) 由 \((-3,3)\) 生成，闭包由 \(3(y_2-y_1)=0\bmod1\) 刻画。它是三条圆周的并，见\cref{n2:fig:rotation-three-circles}。目标 \((1/6,5/6)\) 在其中，\((0,1/2)\) 在其外。当 \(n=3k+j\)，\(j=0,1,2\) 时，两坐标之差 \(y_2-y_1\equiv j/3\pmod1\)。要逼近第一个目标，就取 \(j=2\)。固定 \(j\) 后，第一坐标随 \(k\) 每步增加 \(3\sqrt2\)，故轨道点在相应的圆周上均匀分布。三类步数的比例都趋于 \(1/3\)。
+\end{example}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=3.35cm,y=3.35cm]
+  \draw[gray] (0,0) rectangle (1,1);
+  \begin{scope}
+   \clip (0,0) rectangle (1,1);
+   \foreach \offset in {-0.666667,-0.333333,0,0.333333,0.666667}
+       \draw[blue!48!black] (0,\offset)--(1,{1+\offset});
+   \foreach \n in {1,...,24}{
+     \pgfmathsetmacro{\xx}{mod(\n*sqrt(2),1)}
+     \pgfmathsetmacro{\yy}{mod(\xx+mod(\n,3)/3,1)}
+     \fill[blue!50!black] (\xx,\yy) circle[radius=1.3pt];}
+  \end{scope}
+  \node[below left] at (0,0) {\(0\)};
+  \foreach \p/\v in {0.333333/{1/3},0.666667/{2/3},1/{1}}{
+    \draw (\p,0)--++(0,-.02) node[below] {\(\v\)};
+    \draw (0,\p)--++(-.02,0) node[left] {\(\v\)};}
+  \node[right] at (1.02,0) {\(y_1\)};
+  \node[above] at (0,1.02) {\(y_2\)};
+ \end{tikzpicture}
+ \caption[环面旋转的三条轨道闭包分支]{对边粘合后，图中的斜线段组成三条圆周。圆点为前 \(24\) 个轨道点}
+ \label{n2:fig:rotation-three-circles}
+\end{figure}

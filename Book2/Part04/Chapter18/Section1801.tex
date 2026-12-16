@@ -1,0 +1,78 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1990 至 1995 行。
+
+\section{幂和表示数的积分公式}
+\label{n2:sec:1801}
+
+要数一个正整数写成两个正平方之和的有序表示，交换两个底数所得的解也要计入，除非两个底数恰好相同。例如，\(50\) 同时有 \(1^2+7^2\) 和 \(5^2+5^2\) 两种形式，前者给出 \((1,7),(7,1)\) 两组，后者只给出 \((5,5)\)。
+
+\ProseParagraphBreak
+
+怎样用一个式子同时计入这些解？把每个不超过 \(50\) 的正平方 \(x^2\) 写成单项式 \(z^{x^2}\)，把这些单项式相加，再求所得多项式的平方。展开时有序地从两个因子各选一项，所得指数恰好等于两个平方的和。因此所求的是 \(z^{50}\) 的系数。先乘 \(z^{-50}\)，它就转成常数项；接着令 \(z\) 沿单位圆转一圈，各个非常数项的平均值都是零。
+
+\subsection{Fourier 正交与表示数}
+\label{n2:subsec:1801:01}
+
+固定整数 \(k\ge2,\ s\ge1\)，设 \(N\) 为正整数。取实数 \(P=N^{1/k}\)，记 \(e(t)=\exp(2\pi i t)\)。用 \(\alpha\in\mathbb R/\mathbb Z\) 表示圆周上的点，积分时取总长为 \(1\) 的弧长测度。令
+\[
+ f(\alpha)=\sum_{1\le x\le P}e(\alpha x^k),\qquad
+ R_{s,k}(N)=\#\{(x_1,\ldots,x_s)\in\mathbb Z_{\ge1}^{\,s}:
+                              x_1^k+\cdots+x_s^k=N\}.
+\]
+这里按位置区分各坐标，所以底数的排列不同就算不同的解。\symidx{\(R_{s,k}(N)\)：正幂和的有序表示数}正整数解的每一项都满足 \(x_i^k\le N\)，因此取到 \(P\) 已包括全部候选底数。对整数 \(m\) 有
+\[
+   \int_0^1e(m\alpha)\,\mathrm d\alpha=\mathbf1_{m=0}.
+\]
+若 \(m=0\)，被积函数恒为 \(1\)。若 \(m\ne0\)，原函数 \(e(m\alpha)/(2\pi i m)\) 在两端取相同的值，积分为零。展开指数和的 \(s\) 次幂，乘以 \(e(-N\alpha)\)，就只有满足 \(\sum_i x_i^k=N\) 的项在积分后保留下来。
+\begin{equation}\label{n2:eq:waring-circle}
+ R_{s,k}(N)=\int_0^1 f(\alpha)^s e(-N\alpha)\,\mathrm d\alpha .
+\end{equation}
+这里要取 \(f^s\)。例如 \(|f|^2\) 的展开记录的是 \(x^k-y^k\)，改取模方就会换掉所数的方程。
+
+\subsection{加权表示数}
+\label{n2:subsec:1801:02}
+
+若第 \(i\) 个位置只允许 \(x\) 取有限集合 \(I_i\) 中的整数，并赋权 \(w_i(x)\)，同一计算给出
+\[
+ \sum_{\substack{x_i\in I_i\\\sum_i x_i^k=N}}\prod_{i=1}^s w_i(x_i)
+ =\int_0^1 e(-N\alpha)
+           \prod_{i=1}^s\left(\sum_{x\in I_i}w_i(x)e(\alpha x^k)\right)
+               \,\mathrm d\alpha .
+\]
+例如让各坐标取 \(0\) 到 \(P\) 之间的整数，权都取 \(1\)，则每个指数和变为 \(1+f\)。按非零位置的个数展开，对 \(N>0\) 所得计数是
+\(\sum_{j=1}^s\binom{s}{j}R_{j,k}(N)\)。这里的二项式系数计数的是非零项可以占据的不同位置。
+
+\ProseParagraphBreak
+
+若要数素数变量，使用 von Mangoldt 权会额外计入高次素数幂。对任意满足 \(|b(x)|\le1\) 的权 \(b(x)\)，有
+\[
+ \sum_{x\le P}\Lambda(x)b(x)-\sum_{p\le P}(\log p)b(p)
+  =\sum_{\substack{j\ge2\\p^j\le P}}(\log p)b(p^j).
+\]
+右端的绝对值至多为 \(\psi(P)-\theta(P)\ll\sqrt P\)，见式~\eqref{n2:eq:pnt-prime-power-gap}。取 \(b(x)=e(\alpha x^k)\) 时这个界对整个圆周一致。在表示数积分中，若有多个素数变量，可以逐个替换相应的指数和。每换一个因子，就用这一上界估计它的变化量，再结合其余因子的估计来控制误差。
+
+\subsection{本原幂和表示数}
+\label{n2:subsec:1801:03}
+
+若要求 \(\gcd(x_1,\ldots,x_s)=1\)，称所得表示为\term[benyuanbiaoshi]{本原表示}[primitive representation]，记其个数为 \(R_{s,k}^{\mathrm{prim}}(N)\)。固定正整数 \(d\)。若各坐标都被 \(d\) 整除，则 \(d^k\mid N\)。把各坐标都除以 \(d\)，这些解就与 \(N/d^k\) 的有序表示一一对应。由 \(\sum_{d\mid m}\mu(d)=\mathbf1_{m=1}\)，逐解求和得到
+\begin{equation}\label{n2:eq:waring-primitive}
+ R_{s,k}^{\mathrm{prim}}(N)=\sum_{d^k\mid N}\mu(d)\,R_{s,k}(N/d^k).
+\end{equation}
+\begin{example}\label{n2:exm:waring-fifty}
+ 对 \(N=50,\ k=s=2\)，可取的平方是 \(1,4,9,16,25,36,49\)，其中相加为 \(50\) 的有序配对正是节首三项。因 \(5^2\mid50\)，要扣去 \(R_{2,2}(2)=1\)。被扣去的解是 \((5,5)\)，本原解数为 \(2\)。
+\end{example}
+
+对正整数 \(q\)，记 \(M(q;N)\) 为 \(\sum_i x_i^k\equiv N\bmod q\) 的有序解数，变量取遍模 \(q\) 的剩余类，特别地 \(M(1;N)=1\)。取素数 \(p\) 和整数 \(h\ge k\)，考察模 \(p^h\) 的解。若 \(p^k\nmid N\)，没有所有坐标都被 \(p\) 整除的解。若 \(p^k\mid N\)，写 \(x_i=py_i\) 后只要求 \(\sum_i y_i^k\equiv N/p^k\bmod p^{h-k}\)，而每个 \(y_i\) 取遍模 \(p^{h-1}\) 的类。每个模 \(p^{h-k}\) 的类都对应 \(p^{k-1}\) 个模 \(p^{h-1}\) 的类，于是所有坐标都被 \(p\) 整除的解恰有
+\[
+         p^{(k-1)s}M(p^{h-k};N/p^k)
+\]
+个。因 \((k-1)s-h(s-1)+(h-k)(s-1)=k-s\)，除以 \(p^{h(s-1)}\) 后，这部分计数等于模 \(p^{h-k}\) 的归一化解数的 \(p^{k-s}\) 倍。本章的 \(R_{s,k}(N)\) 允许非本原解，因此在局部主项中要保留这部分。
+
+\subsection{幂和表示的局部条件}
+\label{n2:subsec:1801:04}
+
+若有整数解，把各个坐标约化模 \(q\)，便得到同余解。因此只要有一个模数无解，式~\eqref{n2:eq:waring-circle} 的值就必为零。若 \(q\) 是合数，把它分解成两两互素的素数幂之积，先分别求解，再用中国剩余定理逐坐标合并，就得到模 \(q\) 的全部解。至于一个素数幂上的解能否升到更高一层，需要另外检验。
+\begin{example}\label{n2:exm:waring-cubes-nine}
+ 整数的立方模 \(9\) 只能与 \(0,1,-1\) 同余，因为 \(x=3y,\ 3y+1,\ 3y-1\) 的立方分别属于这三类。因此三个整数立方之和模 \(9\) 必是 \(-3,-2,\ldots,3\) 中的一类。余 \(4\) 或 \(5\) 的整数连任意符号的三立方表示都没有。这两个局部障碍也适用于正立方表示。
+\end{example}
+正整数 \(N\) 总有正实数表示，例如各坐标都取 \((N/s)^{1/k}\)。为了估计整数解数，\secref{n2:sec:1802}和\secref{n2:sec:1803}分别计算各素数处的归一化同余解数，以及实解附近每单位厚度的体积。两项密度都会出现在主弧积分的主项里。

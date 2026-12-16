@@ -1,0 +1,99 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 6.5 整体积分与 Euler 乘积
+% 纲要位置：数论计划纲要.md，第 1550 行。
+
+\section{整体积分与 Euler 乘积}
+\label{n2:sec:0605}
+
+在有理数上取平凡乘法特征，用 \(\|x\|_v^s\) 作权。在每个有限位置对单位球积分，得到 \((1-p^{-s})^{-1}\)，在实位置对高斯函数作乘法积分，得到 \(\pi^{-s/2}\Gamma(s/2)\)。在 \(\Re s>1\) 处将这些因子相乘，正好是\chapref{n2:ch:04}的完成 \(\zeta\) 函数。
+
+\ProseParagraphBreak
+
+对于一般数域，能否将各处局部积分的乘积写成一个整体积分，再用\hyperref[n2:sec:0604]{上一节}的 Poisson 公式处理？以下取数域 \(K\)，记其 idèle 群为 \(\mathbb I_K\)，idèle 类群为 \(C_K=\mathbb I_K/K^\times\)。我们先写出在这两个群上的积分怎样相互转换，再证明哪些测试函数可以逐处积分。
+
+% 纲要位置：数论计划纲要.md，第 1552 行。
+\subsection{整体 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 积分的商群表示}
+\label{n2:subsec:0605:01}
+
+令 \(\|a\|_{\mathbb A}=\prod_v\|a_v\|_v\) 为 idèle 的模。乘积公式表明它在 \(C_K\) 上有定义。取连续的酉特征 \(\chi:C_K\to\{z\in\mathbb C:|z|=1\}\)，并以同一字母表示它在 \(\mathbb I_K\) 上的拉回。对 \(\Phi\in\mathcal S(\mathbb A_K)\)，置
+\begin{equation}\label{n2:eq:tate-global-zeta}
+ Z(\Phi,\chi,s)=\int_{\mathbb I_K}\Phi(a)\chi(a)\|a\|_{\mathbb A}^s\,\mathrm d^\times a
+ \qquad(\Re s>1).
+\end{equation}
+\symidx{\(Z(\Phi,\chi,s)\)：idèle 上的整体 \(\zeta\) 积分}乘法测度取\secref{n2:sec:0601}所定的局部测度之积；在所有有限位置，参考子群 \(\mathcal O_v^\times\) 的体积为 \(1\)。乘法子群 \(K^\times\) 离散，在其上用计数测度，在 \(C_K\) 上用相应的商测度 \(\mathrm d^\times c\)。这样，对非负可测函数 \(g\) 有
+\[
+ \int_{\mathbb I_K}g(a)\,\mathrm d^\times a
+  =\int_{C_K}\sum_{\alpha\in K^\times}g(\alpha a)\,\mathrm d^\times c,\qquad c=[a].
+\]
+事实上，由 \(K^\times\) 离散，可选单位元的开邻域 \(V\)，使 \(V^{-1}V\cap K^\times=\{1\}\)。任一平移 \(aV\) 就单射到商群，且它的各个 \(K^\times\) 平移两两不交。在这样的开集的像上，商测度取自任一提升。若两个开集的像相交，则对交集中的每一点，两种提升相差某个 \(\alpha\in K^\times\) 的平移。按这个 \(\alpha\) 把交集分成可数个可测块，逐块用平移不变性即可看出商测度与所选提升无关。群有可数拓扑基，将商分成可数个落在这类开集中的可测块，再相加就得上式。可积复函数则对实部、虚部分别使用该公式。
+
+\ProseParagraphBreak
+
+在绝对收敛的前提下，对 \(g(a)=\Phi(a)\chi(a)\|a\|_{\mathbb A}^s\) 使用这条公式。若 \(\alpha\in K^\times\)，有 \(\chi(\alpha)=\|\alpha\|_{\mathbb A}=1\)，所以同一个类中的各代表只改变 \(\Phi\) 的取值。先对这些代表求和，得到商群上的积分
+\begin{equation}\label{n2:eq:tate-global-unfold}
+ Z(\Phi,\chi,s)=\int_{C_K}\Theta_\Phi^\times(c)\chi(c)
+                       \|c\|_{\mathbb A}^s\,\mathrm d^\times c .
+\end{equation}
+这里 \(\Theta_\Phi^\times([a])=\sum_{\alpha\in K^\times}\Phi(\alpha a)\)。单个 \(\Phi(a)\) 通常随代表元而变；格点和却只依赖 idèle 类。下面证明所用积分在所标出的半平面确实绝对收敛。
+
+% 纲要位置：数论计划纲要.md，第 1553 行。
+\subsection{纯张量的 Euler 乘积}
+\label{n2:subsec:0605:02}
+
+将 \(\chi\) 限制到只在 \(v\) 处变化的 idèle 上，得到 \(K_v^\times\) 的特征 \(\chi_v\)。取单位圆中不包含非平凡子群的单位元小弧。由连续性，可选由有限多个非 Archimedes 位置组成的集合 \(S\)，使 \(\prod_{v\notin S,\,v\nmid\infty}\mathcal O_v^\times\) 的像落在此弧中。因此 \(\chi\) 在这个子群上平凡。给定 \(a\)，把所有无穷分量、\(S\) 中的分量和余下的有限个非单位分量提出。剩余分量组成上述单位子群中的一个元素，特征值为 \(1\)。因此 \(\chi(a)=\prod_v\chi_v(a_v)\)，只需乘有限多个因子。
+
+\ProseParagraphBreak
+
+若 \(\Phi=\prod_v\phi_v\) 是由各位置上的 Schwartz--Bruhat 函数构成的纯张量，几乎处处有 \(\phi_v=\mathbf1_{\mathcal O_v}\)。取有限集 \(S\) 包含所有无穷位置、特征分歧的有限位置以及 \(\phi_v\ne\mathbf1_{\mathcal O_v}\) 的有限位置。对有限集 \(T\supseteq S\)，先将 \(v\notin T\) 处的 \(a_v\) 限制在 \(\mathcal O_v^\times\)。这些位置上的被积因子和单位群的体积都为 \(1\)，所以只须对 \(T\) 中的各位置积分。让 \(T\) 逐步增大，积分区域就会覆盖全部 idèle。\hyperref[n2:subsec:0605:03]{下一小节}证明绝对收敛后，即可取极限得到
+\begin{equation}\label{n2:eq:tate-global-factor}
+ Z(\Phi,\chi,s)=\prod_v Z(\phi_v,\chi_v,s)
+   =\prod_{v\in S} Z(\phi_v,\chi_v,s)
+        \prod_{v\notin S}(1-\chi_v(\pi_v)q_v^{-s})^{-1}.
+\end{equation}
+这里 \(q_v\) 是剩余域的基数，\(\pi_v\) 为统一化元。\(v\notin S\) 时更换统一化元不会改变 \(\chi_v(\pi_v)\)。若无穷部分是 \(K_\infty\) 上的联合 Schwartz 函数，仍可将它作为一个整体积分，只有在选了可分解的无穷测试函数时才可把它继续拆开。
+
+% 纲要位置：数论计划纲要.md，第 1554 行。
+\subsection{整体 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 积分的收敛}
+\label{n2:subsec:0605:03}
+
+\begin{proposition}\label{n2:prop:tate-global-convergence}
+	设 \(K\) 为数域，\(\chi\) 为 \(C_K\) 的酉特征，\(\Phi\in\mathcal S(\mathbb A_K)\)。式\eqref{n2:eq:tate-global-zeta}的积分在 \(\Re s>1\) 绝对收敛，在此半平面内全纯；对纯张量，式\eqref{n2:eq:tate-global-factor}成立。
+\end{proposition}
+\begin{proof}
+	先取纯张量并令 \(\sigma=\Re s>1\)。在 \(T\) 外将 \(a_v\) 限制在 \(\mathcal O_v^\times\)，在所得区域上先对被积函数的绝对值积分。\(S\) 内各处由式\eqref{n2:eq:local-tate-integral}的收敛论证给出有限值；\(T\setminus S\) 中的积分，各为 \((1-q_v^{-\sigma})^{-1}\)。若 \([K:\mathbb Q]=d\)，每个有理素数 \(p\) 上方至多有 \(d\) 个位置，且 \(q_v\ge p\)。因此 \(T\setminus S\) 中这些积分的乘积至多是 \(\prod_p(1-p^{-\sigma})^{-d}=\zeta(\sigma)^d\)。当 \(T\) 依次加入所有位置时，积分区域递增，穷尽全部 idèle，由单调收敛得到绝对积分有界，再由支配收敛得到复积分的乘积公式。
+
+	一般 \(\Phi\) 是式\eqref{n2:eq:adelic-schwartz-tensor}中函数的有限和。对联合无穷部分，可对任意 \(M>0\) 用 \(C_M\prod_{v\mid\infty}(1+|x_v|)^{-M}\) 控制，其中 \(|x_v|\) 取通常的实模或复模；这是因为有限多个多项式权的乘积仍只有多项式增长。取 \(M>2\sigma\)，在无穷远处便可逐坐标积分，原点附近则仍用 \(\sigma>0\)。最后，在 \(1<\sigma_0\le\Re s\le\sigma_1\) 上，\(\|a\|_{\mathbb A}^{\Re s}\) 可由两端点的幂之和控制。对紧集稍向两侧扩大此区间，还能吸收任意固定次的 \(|\log\|a\|_{\mathbb A}|\)。于是可在积分号内对 \(s\) 求导。
+\end{proof}
+
+\begin{example}\label{n2:exm:tate-rational-zeta}
+	在 \(K=\mathbb Q\) 上取平凡特征、实处高斯 \(e^{-\pi x^2}\) 及各有限处的 \(\mathbf1_{\mathbb Z_p}\)。逐处积分得 \(Z(\Phi,1,s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\)。另一方面，取 \(u>0\)，以实分量 \(\sqrt u\)、有限分量均为 \(1\) 的 idèle 做伸缩，\(\Theta_\Phi^\times\) 就等于\chapref{n2:ch:04}的 \(\theta(u)-1\)。有限处的测试函数把对角有理数限制为整数，这解释了为什么这里的格点和重现了\chapref{n2:ch:04}的整数格。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1555 行。
+\subsection{Hecke 特征的 \texorpdfstring{\(L\)}{L} 函数}
+\label{n2:subsec:0605:04}
+
+数域 \(K\) 的 idèle 类群上的连续准特征称为\term[Hecketezheng]{Hecke 特征}[Hecke character]\footnote{埃里希·赫克（Erich Hecke，1887--1947），德国数学家，用数域上的特征推广了 Dirichlet 级数的解析延拓和函数方程。}。第一卷第~17.2.2~小节证明模一子群 \(C_K^1\) 紧，且模映射有连续的乘法截面。由于正实乘法群的唯一紧子群是 \(\{1\}\)，准特征的绝对值在 \(C_K^1\) 上恒为 \(1\)，只依赖于模。沿截面取值可知，这仍是模变量 \(r\) 的连续函数。取对数后，连续乘法关系化成实直线上的连续加法关系，所以绝对值形如 \(r^b\)（\(b\in\mathbb R\)）。将 \(b\) 并入 \(s\)，剩下的因子就是酉特征。
+
+\ProseParagraphBreak
+
+以下仍设 \(\chi\) 为酉特征。以 \(n_v\) 表示有限位置 \(\chi_v\) 的乘法导子指数，令 \(\mathfrak f_\chi=\prod_{v\nmid\infty}\mathfrak p_v^{n_v}\)。给每个与导子互素的素理想 \(\mathfrak p_v\) 赋值 \(\chi(\mathfrak p_v)=\chi_v(\pi_v)\)，再按完全乘法性延拓到与导子互素的非零整理想。有限部分的 \term[HeckeLhanshu]{Hecke \(L\) 函数}[Hecke \(L\)-function]为
+\[
+ L_K(s,\chi)=
+   \sum_{(\mathfrak a,\mathfrak f_\chi)=1}
+       \chi(\mathfrak a)(\mathrm N\mathfrak a)^{-s}
+    =\prod_{v\nmid\infty} L(s,\chi_v) \qquad(\Re s>1),
+\]
+其中 \(\mathfrak a\) 遍历非零整理想。等式来自理想的唯一分解与上面的绝对收敛估计。为恢复无穷处的因子，各处可同时采用\secref{n2:sec:0603}中满足 \(Z(\phi_v,\chi_v,s)=L(s,\chi_v)\) 的测试函数。未分歧有限处取 \(\mathbf1_{\mathcal O_v}\)，分歧有限处取 \(\bar\chi_v\mathbf1_{\mathcal O_v^\times}\)，实、复处取相应的多项式乘高斯函数。所得整体函数记为 \(h_\chi\)，于是
+\begin{equation}\label{n2:eq:tate-chosen-global-test}
+ Z(h_\chi,\chi,s)=L_K(s,\chi)\prod_{v\mid\infty}L(s,\chi_v).
+\end{equation}
+若误在某个分歧处仍取 \(\mathbf1_{\mathcal O_v}\)，每个单位壳层的积分都为零，整个测试积分便恒为零。
+
+\begin{example}\label{n2:exm:tate-dirichlet-idele}
+	设 \(\eta\) 是导子为 \(f\) 的本原 Dirichlet 特征。把单位群上的 \(\eta\) 写成各 \(p\mid f\) 处特征 \(\eta_p\) 的乘积，其中 \(\eta_p\) 在 \(\mathbb Z_p^\times\) 上按模 \(p^{v_p(f)}\) 的剩余类取值。给定 \(a\in\mathbb I_{\mathbb Q}\)，取正有理数 \(r=\prod_p p^{v_p(a_p)}\)，令 \(u_p=a_p/r\in\mathbb Z_p^\times\)。若 \(\eta(-1)=(-1)^e\)，置
+	\[
+	  \chi(a)=\operatorname{sgn}(a_\infty)^e\prod_{p\mid f}\eta_p(u_p)^{-1}.
+	\]
+	由于各处的赋值可在 idèle 的一个邻域中同时固定，\(r\) 局部常值。故上式给出连续特征。给 \(a\) 乘以一个对角正有理数不改变任何 \(u_p\)；乘以 \(-1\) 时，有限与实位置的两个符号相消。上式因而给出 idèle 类特征。把统一化元 \(p\nmid f\) 只放在 \(p\) 处，各 \(\ell\mid f\) 分量的 \(u_\ell=p^{-1}\)，故 \(\chi_p(p)=\eta(p)\)。当 \(p\mid f\) 时，单位上的局部特征是 \(\eta_p^{-1}\)，其导子指数恰为 \(v_p(f)\)。若只在这个位置放入 \(p\)，则 \(u_p=1\)，其余 \(\ell\mid f\) 处的 \(u_\ell=p^{-1}\)，故 \(\chi_p(p)=\prod_{\ell\mid f,\,\ell\ne p}\eta_\ell(p)\)。因此 \(L_{\mathbb Q}(s,\chi)=L(s,\eta)\)。这里的逆号来自要求特征在对角有理数上平凡，与未分歧处指派给素数的值相容。
+\end{example}

@@ -1,0 +1,173 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 1.2 素因子分解与整数赋值
+% 纲要位置：数论计划纲要.md，第 115 行。
+
+\section{素因子分解与整数赋值}
+\label{n1:sec:0102}
+
+将 \(252\) 和 \(198\) 反复除以 \(2\)，直到商是奇数，再对所得的奇数尽可能多次地除以 \(3\)，得到
+\[
+	252=2^2\cdot3^2\cdot7,\qquad 198=2\cdot3^2\cdot11.
+\]
+从这两式中可以同时约去 \(2\cdot3^2=18\)。要从分解式看出没有更大的公因子，得先回答一个问题。假如先除以别的素数，最后得到的素因子和各自出现的次数会不会改变？只要证明分解是唯一的，就能断定，每个正公因子的素因子都出现在这两式中，且 \(2\) 至多出现一次，\(3\) 至多出现两次。
+
+% 纲要位置：数论计划纲要.md，第 117 行。
+\subsection{素数、合数与 Euclid 引理}
+\label{n1:subsec:0102:01}
+
+\begin{definition}\label{n1:def:prime-integer}
+	设 \(p\) 是大于 \(1\) 的整数。如果 \(p\) 的正因子只有 \(1\) 和 \(p\)，就称 \(p\) 为\term[sushu]{素数}[prime number]。如果一个大于 \(1\) 的整数有介于 \(1\) 和它本身之间的正因子，就称它为\term[heshu]{合数}[composite number]。
+\end{definition}
+
+整数 \(n>1\) 为合数当且仅当它能写成 \(n=ab\)，其中 \(1<a,b<n\)。若 \(n\) 有正因子 \(1<a<n\)，由 \(n=ab\) 可得 \(1<b<n\)。反过来，这样的分解中 \(a\) 就是 \(n\) 的一个介于 \(1\) 和 \(n\) 之间的因子。比如 \(15=3\cdot5\) 是合数，\(2\) 是素数。
+
+\ProseParagraphBreak
+
+若一个素数不整除某个整数，它就与这个整数互素。把\cref{n1:prop:coprime-cancellation}的互素消去律用于这种情形，便得到\term[euclidyinli]{Euclid 引理}[Euclid's lemma]。
+
+\begin{lemma}[Euclid]\label{n1:lem:euclid}
+	设 \(p\) 为素数，\(a,b\in\mathbb Z\)。若 \(p\mid ab\)，则 \(p\mid a\) 或 \(p\mid b\)。
+\end{lemma}
+
+\begin{proof}
+	若 \(p\nmid a\)，则 \(p\) 的正因子 \(1,p\) 中只有 \(1\) 整除 \(a\)，所以 \(\gcd(p,a)=1\)。由\cref{n1:prop:coprime-cancellation}得 \(p\mid b\)。
+\end{proof}
+
+如果一个素数整除有限个整数的乘积，就至少整除其中一个因子。乘积只有一个因子时，结论已经成立。若 \(p\mid a_1\cdots a_m\) 且 \(m>1\)，就对 \(a_1\) 和 \(a_2\cdots a_m\) 用 Euclid 引理。如果 \(p\mid a_1\)，已经找到了一个被 \(p\) 整除的因子。如果 \(p\nmid a_1\)，则 \(p\mid a_2\cdots a_m\)，对剩下的因子继续做同样的判断即可。
+
+% 纲要位置：数论计划纲要.md，第 118 行。
+\subsection{算术基本定理}
+\label{n1:subsec:0102:02}
+
+把 \(12\) 分解成素数的乘积，可以先写成 \(2\cdot6\)，再分解 \(6\)；也可以先写成 \(3\cdot4\)，再分解 \(4\)。两种算法最终都得到两个 \(2\) 和一个 \(3\)。下面的\term[suanshujibendingli]{算术基本定理}[fundamental theorem of arithmetic]说明，对每个大于 \(1\) 的整数，反复分解其中的合数因子，最终都会得到同一组素因子。
+
+\begin{theorem}[算术基本定理]\label{n1:thm:fundamental-arithmetic}
+	每个大于 \(1\) 的整数都能表示成有限个素数的乘积。在同一整数的任意两个这样的分解中，各个素因子出现的次数都相同。
+\end{theorem}
+
+\begin{proof}
+	假如有大于 \(1\) 的整数不能分解成素数的乘积，由良序性可取其中最小的一个 \(n\)。如果 \(n\) 是素数，直接把它写成只有一个因子的乘积即可。如果 \(n\) 是合数，可以写成 \(n=ab\)，其中 \(1<a,b<n\)。因为 \(n\) 是最小反例，\(a,b\) 都能分解成素数的乘积。将它们的素因子放在一起，就是 \(n\) 的分解。两种情形都与 \(n\) 不能分解矛盾。
+
+	为证唯一性，设同一整数的两组分解满足 \(p_1\cdots p_r=q_1\cdots q_s\)。由\cref{n1:lem:euclid}在有限乘积中的形式，\(p_1\) 整除某个 \(q_j\)。由于 \(q_j\) 为素数，只能有 \(p_1=q_j\)。在等式两边约去这两个因子，再对剩下的因子重复上述步骤。若一边的因子先约完，余下的乘积就等于 \(1\)。任何非空的素数乘积都大于 \(1\)，所以另一边也已约完。因此两边的素因子及其重数都相同。
+\end{proof}
+
+对任意非零整数 \(n\)，将 \(|n|\) 分解后合并相同的素因子，再添上 \(n\) 的符号，就得到
+\begin{equation}\label{n1:eq:prime-factorization}
+	n=\operatorname{sgn}(n)\prod_p p^{e_p},
+\end{equation}
+其中 \(p\) 遍历素数，\(e_p\) 是非负整数，且只有有限多个 \(e_p\) 非零。这就是整数的\term[suyinzifenjie]{素因子分解}[prime factorization]。乘积只需写出 \(e_p>0\) 的因子。空乘积取为 \(1\)，因此 \(n=\pm1\) 时所有指数都是 \(0\)。例如
+\[
+	252=2^2\cdot3^2\cdot7,\qquad -198=-2\cdot3^2\cdot11.
+\]
+
+% 纲要位置：数论计划纲要.md，第 119 行。
+\subsection{素因子指数与整数上的 \texorpdfstring{\(p\)}{\detokenize{p}} 进赋值}
+\label{n1:subsec:0102:03}
+
+\begin{definition}\label{n1:def:integer-valuation}
+	设 \(p\) 为素数。对非零整数 \(n\)，定义 \(v_p(n)\) 为使 \(p^k\mid n\) 的最大非负整数 \(k\)，并约定 \(v_p(0)=+\infty\)。映射 \(v_p\) 称为整数上的 \term[pjinfuzhi]{\(p\) 进赋值}[\(p\)-adic valuation]。\symidx{\(v_p\)：整数上的 \(p\) 进赋值}
+\end{definition}
+
+为什么这个最大值存在？在非零整数 \(n\) 的分解式~\eqref{n1:eq:prime-factorization}中，若素数 \(p\) 的指数是 \(e_p\)，就有 \(p^{e_p}\mid n\)。反过来，若 \(n=p^k m\)，其中 \(k\) 是非负整数、\(m\) 是整数，把 \(m\) 也作素因子分解，便得到一个至少含 \(k\) 个 \(p\) 的分解。由唯一性，\(k\le e_p\)。所以 \(v_p(n)=e_p\)。例如 \(-198=-2\cdot3^2\cdot11\)，故 \(v_3(-198)=2\)，\(v_7(-198)=0\)。
+
+\ProseParagraphBreak
+
+要计算两个整数的乘积或和的赋值，可以先把每个非零整数写成 \(p^{v_p(n)}u\)，其中 \(u\) 不被 \(p\) 整除。做乘法时，两个 \(p\) 的幂的指数相加，剩下两个都不被 \(p\) 整除的整数相乘。做加法时，先提出两项共有的最高次 \(p\) 幂，再检查括号里的和是否还能被 \(p\) 整除。
+
+\begin{proposition}\label{n1:prop:valuation-arithmetic}
+	设 \(p\) 为素数，\(a,b\in\mathbb Z\)。把 \(+\infty\) 看作比所有有限的非负整数都大，并对 \(t\in\mathbb N\cup\{+\infty\}\) 约定 \(+\infty+t=t+(+\infty)=+\infty\)。则
+	\[
+		v_p(ab)=v_p(a)+v_p(b),\qquad
+		v_p(a+b)\ge \min\{v_p(a),v_p(b)\}.
+	\]
+	当 \(v_p(a)\ne v_p(b)\) 时，加法不等式取等。
+\end{proposition}
+
+\begin{proof}
+	若 \(a=b=0\)，两式由 \(v_p(0)=+\infty\) 及加法约定得到。若恰有一项为零，乘积为零，乘法等式两边都是 \(+\infty\)。和等于非零项，故加法不等式取等。下面设 \(a,b\) 均非零，写 \(a=p^i u\)、\(b=p^j w\)，其中 \(i=v_p(a)\)、\(j=v_p(b)\)，且 \(p\) 既不整除 \(u\) 也不整除 \(w\)。由\cref{n1:lem:euclid}，\(p\) 不整除 \(uw\)，故 \(ab=p^{i+j}uw\) 的赋值是 \(i+j\)。互换 \(a,b\) 后可设 \(i\le j\)，于是
+	\[
+		a+b=p^i(u+p^{j-i}w).
+	\]
+	因此 \(p^i\mid a+b\)，即 \(v_p(a+b)\ge i\)。若 \(i<j\)，则 \(p\mid p^{j-i}w\)。如果 \(p\) 也整除括号中的和，两者相减就得到 \(p\mid u\)，与 \(u\) 的选取矛盾。所以此时 \(v_p(a+b)=i\)。
+\end{proof}
+
+当两项的赋值相等时，还需检查除去相同幂之后的和。例如 \(v_3(1)=v_3(2)=0\)，但 \(v_3(1+2)=1\)。
+
+% 纲要位置：数论计划纲要.md，第 120 行。
+\subsection{最大公因子、最小公倍数与赋值运算}
+\label{n1:subsec:0102:04}
+
+对非零整数 \(a,b\)，若 \(a\mid b\)，则 \(b=ac\) 中的非零整数 \(c\) 使每个指数满足 \(v_p(b)=v_p(a)+v_p(c)\ge v_p(a)\)。反过来，若每个指数都满足这一不等式，就能在两个素因子分解中逐个约去 \(a\) 的因子，得到整数 \(b/a\)。这个整除判据也适用于零。如果 \(b=0\)，每个指数都满足 \(v_p(a)\le v_p(0)\) 且 \(a\mid b\)。如果 \(a=0\) 而 \(b\ne0\)，则 \(v_2(a)=+\infty>v_2(b)\)，并且 \(a\nmid b\)。
+
+\begin{proposition}\label{n1:prop:gcd-lcm-valuation}
+	设 \(a,b\in\mathbb Z\)。对每个素数 \(p\)，有
+	\[
+		v_p(\gcd(a,b))=\min\{v_p(a),v_p(b)\},\qquad
+		v_p(\operatorname{lcm}(a,b))=\max\{v_p(a),v_p(b)\}.
+	\]
+	此外，\(\gcd(a,b)\operatorname{lcm}(a,b)=|ab|\)。
+\end{proposition}
+
+\begin{proof}
+	先设 \(a,b\) 非零。对每个 \(p\) 取指数的较小值，得到正整数 \(g=\prod_p p^{\min\{v_p(a),v_p(b)\}}\)。由整除判据，\(g\) 整除 \(a,b\)，且每个公因子的指数都不超过 \(g\) 中对应的指数，因此每个公因子都整除 \(g\)。所以 \(g\) 是最大公因子。对每个 \(p\) 取较大值，得到正整数 \(m=\prod_p p^{\max\{v_p(a),v_p(b)\}}\)。由同一判据，\(m\) 是公倍数，且整除每个公倍数，所以是最小正公倍数。两个指数的最小值与最大值之和等于其和，因此 \(gm=|ab|\)。
+
+	若 \(a\ne0\) 而 \(b=0\)，则 \(\gcd(a,b)=|a|\)、\(\operatorname{lcm}(a,b)=0\)，相应的最小值为 \(v_p(a)\)，最大值为 \(+\infty\)，乘积为 \(0=|ab|\)。若 \(a=0\) 而 \(b\ne0\)，交换两者即可。若 \(a=b=0\)，最小值、最大值与最大公因子、最小公倍数的赋值都为 \(+\infty\)，乘积等式两边都为零。
+\end{proof}
+
+\begin{example}\label{n1:exm:gcd-lcm-252-198}
+	由 \(252=2^2\cdot3^2\cdot7\) 和 \(198=2\cdot3^2\cdot11\)，分别取指数的最小值和最大值，得到
+	\[
+		\gcd(252,198)=2\cdot3^2=18,\qquad
+		\operatorname{lcm}(252,198)=2^2\cdot3^2\cdot7\cdot11=2772.
+	\]
+	第一式与\cref{n1:exm:euclid-252-198}的计算一致。若两项活动在时刻 \(0\) 同时开始，此后分别每隔 \(252\) 和 \(198\) 个时间单位重复一次，则下一次同时开始是在时刻 \(2772\)。到那时，两项活动分别过了 \(11\) 和 \(14\) 个周期。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 121 行。
+\subsection{素因子指数的应用}
+\label{n1:subsec:0102:05}
+
+\begin{definition}\label{n1:def:squarefree-part}
+	设 \(n\) 为正整数。如果没有素数的平方整除 \(n\)，就称 \(n\) 为\term[wupingfangzhengshu]{无平方整数}[squarefree integer]。将 \(n\) 的所有不同素因子相乘，得到它的\term[wupingfanghe]{无平方核}[radical] \(\operatorname{rad}(n)\)。只乘其中指数为奇数的素因子，得到它的\term[wupingfangbufen]{无平方部分}[squarefree part] \(s(n)\)：
+	\[
+		\operatorname{rad}(n)\coloneqq\prod_{p\mid n}p,\qquad
+		s(n)\coloneqq\prod_{\substack{p\text{ 为素数}\\v_p(n)\text{ 为奇数}}}p .
+	\]
+\end{definition}
+
+\(\operatorname{rad}(n)\) 和 \(s(n)\) 都是无平方整数。\(n\) 的每个无平方约数都只含 \(n\) 的素因子，且每个素因子至多出现一次。因此这些约数都整除 \(\operatorname{rad}(n)\)，而 \(\operatorname{rad}(n)\) 本身也是 \(n\) 的无平方约数，所以它是最大的一个。
+
+\ProseParagraphBreak
+
+要把 \(n\) 写成 \(s(n)t^2\)，把每个指数 \(v_p(n)\) 除以 \(2\)。商是 \(p\) 在 \(t\) 中的指数，余数是 \(p\) 在 \(s(n)\) 中的指数。对实数 \(x\in\mathbb R\)，记 \(\lfloor x\rfloor\) 为不超过 \(x\) 的最大整数。\symidx{\(\mathbb R\)：实数集}\symidx{\(\lfloor x\rfloor\)：向下取整}于是取
+\[
+	t=\prod_p p^{\lfloor v_p(n)/2\rfloor},
+\]
+则 \(n=s(n)t^2\)。若另有 \(n=du^2\)，其中 \(d\) 是无平方的正整数，\(u\) 是整数，则对每个素数 \(p\) 都有 \(v_p(n)=v_p(d)+2v_p(u)\)。由于 \(v_p(d)\) 只能为 \(0\) 或 \(1\)，它就是 \(v_p(n)\) 除以 \(2\) 的余数，故 \(d=s(n)\)。例如，\(252=2^2\cdot3^2\cdot7\)，所以 \(\operatorname{rad}(252)=2\cdot3\cdot7=42\)。只有 \(7\) 的指数是奇数，故 \(s(252)=7\)，且 \(252=7\cdot6^2\)。当 \(n=1\) 时，定义 \(\operatorname{rad}(n)\) 和 \(s(n)\) 的两个乘积均为空，故两者都等于 \(1\)。
+
+\begin{proposition}\label{n1:prop:perfect-power}
+	设 \(n>0\) 为整数，\(k\ge2\) 为整数。\(n\) 是某个正整数的 \(k\) 次幂当且仅当对每个素数 \(p\) 都有 \(k\mid v_p(n)\)。
+\end{proposition}
+
+\begin{proof}
+	如果 \(n=m^k\)，则 \(v_p(n)=kv_p(m)\)。若每个指数都被 \(k\) 整除，取 \(m=\prod_p p^{v_p(n)/k}\)，就有 \(m^k=n\)。
+\end{proof}
+
+若一个整数可以写成 \(m^k\)（\(m\in\mathbb Z\)，整数 \(k\ge2\)），就称它为\term[wanquanmi]{完全幂}[perfect power]。给定整数 \(k\ge2\)，负整数能写成整数的 \(k\) 次幂，当且仅当 \(k\) 为奇数且它的绝对值满足\cref{n1:prop:perfect-power}的条件。对每个 \(k\ge2\)，都有 \(0^k=0\)。例如，\(72=2^3\cdot3^2\) 的两个正指数没有大于 \(1\) 的公因子，因此 \(72\) 不是完全幂。
+
+\ProseParagraphBreak
+
+要算 \(n!\) 中素数 \(p\) 的指数，可以先数 \(1,\ldots,n\) 中 \(p\) 的倍数，每个至少含一个因子 \(p\)。其中 \(p^2\) 的倍数各含第二个因子 \(p\)，\(p^3\) 的倍数各含第三个因子 \(p\)，依此类推。把这些倍数的个数依次加起来，就得到\term[legendregongshi]{Legendre 公式}[Legendre's formula]\footnote{勒让德（Adrien-Marie Legendre，1752--1833），法国数学家，著有系统讨论整数问题的《数论试论》。}。
+\begin{theorem}[Legendre]\label{n1:thm:legendre-factorial}
+	设 \(n\) 为非负整数，\(p\) 为素数，约定 \(0!=1\)。则
+	\begin{equation}\label{n1:eq:legendre-factorial}
+		v_p(n!)=\sum_{j\ge1}\left\lfloor\frac{n}{p^j}\right\rfloor.
+	\end{equation}
+	其中只有 \(p^j\le n\) 的项可能非零。
+\end{theorem}
+
+\begin{proof}
+	由\cref{n1:prop:valuation-arithmetic}，\(v_p(n!)=\sum_{m=1}^{n}v_p(m)\)。对固定的 \(m\)，\(v_p(m)\) 就是满足 \(p^j\mid m\) 的正整数 \(j\) 的个数。改为固定 \(j\) 来数，在 \(1,\ldots,n\) 中恰有 \(\lfloor n/p^j\rfloor\) 个 \(p^j\) 的倍数。对 \(j\) 求和即得\eqref{n1:eq:legendre-factorial}。当 \(n=0\) 时，左边是 \(v_p(1)=0\)，右边每项也都是零。
+\end{proof}
+
+例如，求 \(10!\) 的十进制表示末尾有几个零，就是求使 \(10^j\mid10!\) 的最大非负整数 \(j\)。因为 \(10^j=2^j5^j\)，只需比较 \(10!\) 中 \(2\) 和 \(5\) 的指数。由\eqref{n1:eq:legendre-factorial}，\(v_2(10!)=5+2+1=8\)，而 \(v_5(10!)=2\)。较小的指数是 \(2\)，故末尾恰有两个零。

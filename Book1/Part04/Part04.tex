@@ -1,0 +1,35 @@
+% !TeX root = ../Book1.tex
+% 纲要标题：# 第四编　局部类域论
+% 纲要位置：数论计划纲要.md，第 669 行。
+
+\BookPart{局部类域论}{n1:part:04}
+\BookPartGuide
+
+\hyperref[n1:part:03]{上一编}用赋值和剩余类判定一个非零元素是否为范数。在 \(K=\mathbb Q_3\) 上，两个二次扩张给出的条件很不一样。对无分歧扩张 \(K(i)/K\)，非零范数的赋值必为偶数。反过来，\(3\) 在扩张域中仍是统一化元，范数为 \(9\)，而每个底域单位都是单位的范数（\cref{n1:thm:local-unramified-unit-norm}），所以每个赋值为偶数的元素都是范数。对全分歧扩张 \(K(\sqrt3)/K\)，\(\sqrt3\) 的范数为 \(-3\)，非零范数的赋值因而可以是任意整数。但这个扩张是温和分歧的，由同一定理，单位是范数当且仅当它模 \(3\) 是非零平方，即模 \(3\) 余 \(1\)。这样，两个扩张的范数群在 \(K^\times\) 中都有两个陪集，非平凡陪集的代表可分别取 \(3\) 和 \(2\)。两个扩张又各有两个自同构。能否把范数群对应到恒等自同构，另一个陪集对应到非平凡自同构，并使这样的对应在扩张塔中彼此相容？
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:13}先求出局部域的有限循环扩张中有多少个这样的陪集。设 \(L/K\) 是非 Archimedes 局部域的有限循环扩张，\(\sigma\) 生成它的 Galois 群。对每个 \(b\in L^\times\)，\(\sigma(b)/b\) 的范数都是 \(1\)。Hilbert 第 90 定理说明，范数为 \(1\) 的元素都能这样写。若要求 \(b\) 是单位，会有哪些范数为 \(1\) 的单位无法写成这种比值？把这个问题与范数方程放在一起，就能分别计算单位群和整个乘法群中的范数指数。\cref{n1:thm:cyclic-local-norm-index}证明，这两个指数分别等于分歧指数和扩张次数。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:14}仍可从上面的无分歧二次域 \(L=K(i)\) 读起。记 \(\sigma\) 为其非平凡自同构。取 \(a\in K^\times\)，在由 \(L\) 和一个元 \(j\) 生成的 \(K\) 代数中规定 \(jz=\sigma(z)j\)（\(z\in L\)）及 \(j^2=a\)。若 \(a=N_{L/K}(b)\)，可让 \(L\) 按乘法作用在自身，并让 \(j\) 按 \(z\mapsto b\sigma(z)\) 作用。这一作用满足交换关系，连续施行两次便是乘以 \(b\sigma(b)=a\)。\cref{n1:thm:cyclic-algebra-norm}证明，这个代数与 \(K\) 上的二阶矩阵代数同构，当且仅当 \(a\) 是范数。局部 Brauer 不变量可以用来检验这种同构是否存在。在本例中，不变量是 \(v_3(a)/2\) 模 \(\mathbb Z\) 的类，取 \(a=1\) 时为 \(0\)，取 \(a=3\) 时为 \(1/2\)。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n1:ch:13}{余圈与上同调}\arrow[r]\arrow[dr] & \BookGuideChapter{n1:ch:14}{Brauer 不变量}\arrow[d] \\
+	 & \BookGuideChapter{n1:ch:15}{局部互反}\arrow[r] & \BookGuideChapter*{n1:ch:16}{Lubin--Tate 扭点}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\chapref{n1:ch:15}将两章的工具合在一起。在\secref{n1:sec:1501}，由 Hilbert 第 90 定理和相对 Brauer 群的计算，对非 Archimedes 局部域的每个 \(n\) 次 Galois 扩张，可以取到一个上同调类，其不变量是 \(1/n\) 在 \(\mathbb Q/\mathbb Z\) 中的类。这个上同调类称为基本类。由基本类构造的互反映射，在有限交换扩张中将底域乘法群的范数商同构到 Galois 群。在 \(K(i)/K\) 中，\(3\) 的互反像是算术 Frobenius，将 \(i\) 送到 \(-i\)，单位的互反像都是恒等。在 \(K(\sqrt3)/K\) 中，单位 \(2\) 就已代表非平凡自同构。一般地，给定有限交换扩张，非负整数 \(r\) 至少要多大，才能保证每个模 \(\mathfrak m_K^r\) 同余于 \(1\) 的单位都对应恒等自同构？\secref{n1:sec:1506}将各层单位群的互反像与上标分歧群对应起来，由此回答这个问题，并证明 Hasse--Arf 定理。
+
+\ProseParagraphBreak
+
+若想直接算出单位的互反像，可以读选读的\chapref{n1:ch:16}。例如在 \(\mathbb Q_5\) 上，\eqref{n1:eq:lt-explicit-action}说明单位 \(2\) 的互反像把本原二十五次单位根 \(\zeta\) 送到 \(\zeta^{13}\)，其中 \(13\) 是 \(2\) 模 \(25\) 的逆元。
+
+\input{Part04/Chapter13/Chapter13}
+\input{Part04/Chapter14/Chapter14}
+\input{Part04/Chapter15/Chapter15}
+\input{Part04/Chapter16/Chapter16}

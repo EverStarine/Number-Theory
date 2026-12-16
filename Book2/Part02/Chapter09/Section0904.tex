@@ -1,0 +1,126 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 9.4 Riemann 假设与素数定理的余项
+% 纲要位置：数论计划纲要.md，第 1683 行。
+
+\section{Riemann 假设与素数定理的余项}
+\label{n2:sec:0904}
+
+在显式公式中，每计入一次非平凡零点 \(\rho=\beta+i\gamma\)，相应项的模就等于 \(x^\beta/|\rho|\)。\hyperref[n2:sec:0903]{上一节}给 \(\beta\) 求了一个随高度变化的上界。若 Riemann 假设成立，每个非平凡零点的实部都是 \(1/2\)，因而每一项中都有 \(|x^\rho|=\sqrt x\)。再用零点计数估计截断和 \(\sum_{|\gamma|\le T}1/|\rho|\)，就可以给出更小的素数计数误差。
+
+\ProseParagraphBreak
+
+还可以把问题反过来：如果实际的素数计数已经达到这样的精度，能否据此确定零点的位置？这一方向的困难在于不同零点的贡献可能彼此相消。下面将用计数误差的积分重建负对数导数，以便直接检查它在哪些地方可能有极点。
+
+% 纲要位置：数论计划纲要.md，第 1685 行。
+\subsection{Riemann 假设的零点表述}
+\label{n2:subsec:0904:01}
+
+由\cref{n2:thm:zeta-zero-symmetries}，非平凡零点正是整函数 \(\xi(s)\) 的零点，都满足 \(0<\Re s<1\)。Riemann 假设断言，对每个这样的零点 \(\rho\)，都有 \(\Re\rho=1/2\)。它并不规定零点的重数。以下的零点和总是按重数求和。
+
+\begin{example}\label{n2:exm:rh-conjugate-wave}
+ 在式\eqref{n2:eq:explicit-conjugate-pair}中取一对非平凡共轭零点 \(\rho=\beta+i\gamma,\bar\rho\)，其中 \(\gamma>0\)，先各计一次。它们在 \(\psi_0\) 的显式公式中合起来贡献
+ \[
+  -\frac{x^\rho}{\rho}-\frac{x^{\bar\rho}}{\bar\rho}
+      =-\frac{2x^\beta}{|\rho|}
+             \cos\bigl(\gamma\log x-\arg\rho\bigr).
+ \]
+ 因而随 \(\log x\) 变化的余弦项周期为 \(2\pi/\gamma\)。在 Riemann 假设下，以 \(\sqrt x\) 除这个贡献以后，振幅恰为 \(2/|\rho|\)。若该零点的重数为 \(m\)，振幅也乘以 \(m\)。
+\end{example}
+
+函数方程还给出反方向的一个简化。任何实部小于 \(1/2\) 的非平凡零点 \(\rho\)，都伴随同高度、实部大于 \(1/2\) 的零点 \(1-\bar\rho\)。所以，要从素数计数推出 Riemann 假设，只须证明在 \(\Re s>1/2\) 没有零点。
+
+% 纲要位置：数论计划纲要.md，第 1686 行。
+\subsection{Riemann 假设下的素数计数}
+\label{n2:subsec:0904:02}
+
+先把零点数换成显式公式所用的带权和。对 \(T\ge2\)，由\cref{n2:cor:zeta-local-zero-count}有
+\begin{equation}\label{n2:eq:rh-zero-reciprocals}
+  \sum_{|\Im\rho|\le T}\frac1{|\rho|}\ll \log^2(2T).
+\end{equation}
+事实上，\(|\Im\rho|\le1\) 的零点只有有限个，而且 \(\rho\ne0\)。在 \(j<|\Im\rho|\le j+1\) 中，正负两侧共计 \(O(\log(j+2))\) 个零点，每个倒数的模至多为 \(1/j\)。从 \(j=1\) 加到 \(\lfloor T\rfloor\)，最后一段即使超出高度 \(T\)，也只会使上界变大。再用积分比较，即得所述估计。
+
+\begin{theorem}\label{n2:thm:rh-prime-errors}
+ 若 Riemann 假设成立，则对所有实数 \(x\ge2\)，有
+ \begin{align}
+  \psi(x)&=x+O\bigl(\sqrt x\log^2 x\bigr),&
+  \theta(x)&=x+O\bigl(\sqrt x\log^2 x\bigr),\label{n2:eq:rh-psi-theta}\\
+  \pi(x)&=\operatorname{Li}(x)+O\bigl(\sqrt x\log x\bigr), &&
+  \label{n2:eq:rh-pi-li}
+ \end{align}
+ 其中 \(\operatorname{Li}(x)=\int_2^x \mathrm dt/\log t\)，隐含常数是绝对常数。
+\end{theorem}
+\begin{proof}
+ 先取半整数 \(y\ge9/2\) 估计 \(\psi(y)\)。在\cref{n2:thm:zeta-explicit-truncated}中取 \(T=\sqrt y\)。截断误差为 \(O(\sqrt y\log^2 y)\)。所计零点满足 \(|\Im\rho|\le T\)，而假设给出 \(|y^\rho|=\sqrt y\)。由式\eqref{n2:eq:rh-zero-reciprocals}，整个零点和的模也至多为 \(O(\sqrt y\log^2 y)\)。
+
+ 对任意 \(x\ge4\)，取 \(y=\lfloor x\rfloor+1/2\)。因 \(\lfloor y\rfloor=\lfloor x\rfloor\)，有 \(\psi(y)=\psi(x)\)，且 \(|y-x|\le1/2\)，故得到 \(\psi(x)\) 的估计。有界区间 \(2\le x<4\) 可由调整常数一并计入。式\eqref{n2:eq:pnt-prime-power-gap}给出 \(\psi(x)-\theta(x)=O(\sqrt x)\)，于是 \(\theta(x)\) 满足同一误差界。
+
+ 在式\eqref{n2:eq:zeta-pi-li-from-theta}中取 \(E(t)=\theta(t)-t\)。端点项 \(E(x)/\log x\) 为 \(O(\sqrt x\log x)\)，积分项为 \(O(\int_2^x t^{-1/2}\,\mathrm dt)=O(\sqrt x)\)，即得式\eqref{n2:eq:rh-pi-li}。
+\end{proof}
+
+若用 \(x/\log x\) 替换主项 \(\operatorname{Li}(x)\)，两者之差有多大？分部积分得 \(\operatorname{Li}(x)-x/\log x=\int_2^x\mathrm dt/\log^2t-2/\log2\)。只取 \(t\in[x/2,x]\) 的积分就至少有 \(x/(2\log^2x)\)（\(x\ge4\)）。这个下界除以 \(\sqrt x\log x\) 后得到 \(\sqrt x/(2\log^3x)\to\infty\)，减去常数 \(2/\log 2\) 也不影响比较。因此在式\eqref{n2:eq:rh-pi-li}中将主项换成 \(x/\log x\) 会失去所述精度。
+
+% 纲要位置：数论计划纲要.md，第 1687 行。
+% 纲要条目：Riemann 假设的素数计数判据
+% 编写要求：给出所选判据两个方向的条件。
+\subsection{Riemann 假设的素数计数判据}
+\label{n2:subsec:0904:03}
+
+从显式公式出发，可以用零点的位置估计计数余项。要反过来用计数排除零点，直接比较各个零点项会遇到相消的问题。另一种办法是把 \(\psi(x)-x\) 作 Mellin 积分：余项越小，积分能收敛到的半平面越大。在那里延拓了负对数导数，就可以排除它本应在零点处产生的极点。
+
+\begin{theorem}\label{n2:thm:rh-error-criterion}
+ 对 Riemann \(\zeta\) 函数，以下三个命题等价。
+ \begin{enumerate}
+  \item Riemann 假设成立。
+  \item 对每个 \(\varepsilon>0\)，当 \(x\to\infty\) 时有
+    \(\psi(x)=x+O_\varepsilon(x^{1/2+\varepsilon})\)。
+  \item 当 \(x\to\infty\) 时有
+    \(\pi(x)=\operatorname{Li}(x)+O(\sqrt x\log x)\)。
+ \end{enumerate}
+\end{theorem}
+\begin{proof}
+ 从第一项出发，\cref{n2:thm:rh-prime-errors}直接给出第三项。同一定理还给出 \(\psi(x)-x=O(\sqrt x\log^2x)\)。对任意固定的 \(\varepsilon>0\)，代入 \(\log^2x=O_\varepsilon(x^\varepsilon)\)，即得第二项。
+
+ 为由第三项推出第二项，把计数权 \(1\) 换回 \(\log p\)。记 \(V(x)=\pi(x)-\operatorname{Li}(x)\)。由于 \(\pi(2^-)=0\)，部分求和给出
+ \[
+  \theta(x)=\pi(x)\log x-\int_2^x\frac{\pi(t)}{t}\,\mathrm dt .
+ \]
+ 由 \(\operatorname{Li}(2)=0\) 及 \(\operatorname{Li}'(t)=1/\log t\)，将右边的 \(\pi\) 换为 \(\operatorname{Li}\) 时恰得 \(x-2\)。端点误差 \(V(x)\log x=O(\sqrt x\log^2 x)\)，积分误差至多为 \(O(\sqrt x\log x)\)。再计入 \(O(\sqrt x)\) 的高次素数幂，就得第二项。
+
+ 现在假设第二项成立。当 \(\sigma=\Re s>1\) 时，
+ \[
+    \sum_{n\ge1}\Lambda(n)\int_n^\infty x^{-\sigma-1}\,\mathrm dx
+       =\frac{D(\sigma)}{\sigma}<\infty .
+ \]
+ 因此可以把 \(\psi(x)\) 展开后逐项积分，得到
+ \begin{equation}\label{n2:eq:rh-mellin-reverse}
+  -\frac{\zeta'}{\zeta}(s)
+   =s\int_1^\infty\psi(x)x^{-s-1}\,\mathrm dx
+   =\frac{s}{s-1}
+        +s\int_1^\infty\bigl(\psi(x)-x\bigr)x^{-s-1}\,\mathrm dx .
+ \end{equation}
+ 对 \(\Re s>1/2\) 中任意紧集 \(K\)，取 \(0<\varepsilon<\min_{s\in K}\Re s-1/2\)，再令 \(\delta=\min_{s\in K}\Re s-1/2-\varepsilon>0\)。第二项假设使末一积分的被积函数在 \(K\) 上由 \(C_Kx^{-1-\delta}\) 控制，因此积分在整个 \(\Re s>1/2\) 全纯。由亚纯函数的恒等定理，式\eqref{n2:eq:rh-mellin-reverse}的右边就是 \(-\zeta'/\zeta\) 在该半平面上的延拓，其中只有 \(s=1\) 是极点。若 \(\zeta\) 在该半平面有 \(m\) 阶零点 \(\rho\)，其负对数导数在 \(\rho\) 的留数应为 \(-m\)，与此延拓矛盾。最后用 \(s\mapsto1-\bar s\) 的零点对称性，得到第一项。
+\end{proof}
+
+上述论证也表明，式\eqref{n2:eq:rh-psi-theta}中单独一个关于 \(\psi\) 的估计就等价于 Riemann 假设。第二项里的“对每个 \(\varepsilon>0\)”使延拓能到达任意一条 \(\Re s=1/2+\eta\)（\(\eta>0\)）；若只掌握一个固定指数 \(1/2+\varepsilon_0\)，同一推导只排除实部严格大于该指数的零点。
+
+% 纲要位置：数论计划纲要.md，第 1688 行。
+% 纲要条目：有限高度的零点验证
+% 编写要求：说明数值验证的高度范围。
+\subsection{有限高度的零点验证}
+\label{n2:subsec:0904:04}
+
+固定 \(H>0\)。要验证 \(0<\gamma\le H\) 的非平凡零点都在临界线上，可以把线上找到的零点数与整个临界带内按重数统计的 \(N(H)\) 比较。例如，由函数方程和共轭对称性，\(\xi(1/2+it)\) 为实数。假设 \(H\) 不是零点纵标，在 \([0,H]\) 中按从小到大的次序取一组采样点，每对异号的相邻采样值都保证其间至少有一个零点。若这些区间的个数恰为 \(N(H)\)，就再无遗漏，且找到的都是单零点。若 \(H\) 本身是零点纵标，还须另计上端点的零点。\cref{n2:ex:zeta-critical-sign-count}给出了这种方法的一个判据。仅有带 \(O(\log H)\) 误差的计数主项，还不足以检验两个数是否相等。
+
+\ProseParagraphBreak
+
+Platt 和 Trudgian 用区间算术确定函数值的符号，再用 Turing 方法核对零点总数，证明高度 \(0<\gamma\le3\,000\,175\,332\,800\) 的非平凡零点全在临界线上\cite[作者稿定理~1、第~2~节]{Platt-Trudgian-RH}。由共轭对称性，满足 \(-3\,000\,175\,332\,800\le\gamma<0\) 的非平凡零点也都在临界线上。
+
+\begin{example}\label{n2:exm:rh-finite-height}
+ 设 \(H\ge4\)，且已知 \(|\Im\rho|\le H\) 的所有非平凡零点都在临界线上。对 \(4\le x\le H^2\)，仍有
+ \[
+   |\psi(x)-x|\ll\sqrt x\log^2 x
+ \]
+ 且隐含常数与 \(H\) 无关。事实上，取 \(y=\lfloor x\rfloor+1/2\)，在\cref{n2:thm:zeta-explicit-truncated}中取 \(T=\sqrt x\)。这里用 \(x\) 确定高度，因为 \(x=H^2\) 时，\(y\) 可能略大于 \(H^2\)。由 \(2\le T\le y\)，截断误差为 \(O(\sqrt x\log^2 x)\)。又因 \(T\le H\)，零点和中的每个 \(y^\rho\) 都有模 \(\sqrt y\)。式\eqref{n2:eq:rh-zero-reciprocals}给出的上界与 \(H\) 无关，再用 \(\psi(y)=\psi(x)\) 和 \(|y-x|\le1/2\) 就得到结论。
+\end{example}
+
+若让 \(x\) 无界增长，证明所需的截断高度也随之增长。固定 \(H\) 的核验给出了一个相应的 \(x\) 范围，而\cref{n2:thm:rh-error-criterion}中的渐近判据要求估计对一切充分大的 \(x\) 成立。

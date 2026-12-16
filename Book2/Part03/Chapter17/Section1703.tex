@@ -1,0 +1,195 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1967 至 1973 行。
+
+\section{Maynard 变分问题}
+\label{n2:sec:1703}
+
+\hyperref[n2:sec:1702]{上一节}算出的素数个数的加权平均，取决于一个关于 \(F\) 的积分商。把 \(F\) 整体放大，分子和分母会同时乘以放大倍数的平方。要把商提高，就得调整 \(F\) 在单纯形内各处的大小。分母直接积分 \(F^2\)，分子则先沿一个坐标方向积分，再将这个积分的平方对其余坐标积分，最后对方向求和。先用常值函数算出一个基准，再找一种函数，让较多截线上的积分相对于分母足够大。
+
+\subsection{单纯形上的截线积分}
+\label{n2:subsec:1703:01}
+
+设 \(k\ge2\)。仍记
+\[
+ \Delta_k=\{(t_1,\ldots,t_k): t_j\ge0,\ t_1+\cdots+t_k\le1\}.
+\]
+若 \(t_j=\log d_j/\log R\)，斜面 \(\sum_jt_j=1\) 对应乘积 \(d_1\cdots d_k=R\)。把某个坐标增大时，留给其他坐标的总量便随之减小。固定除 \(t_i\) 以外的坐标，记这组坐标为 \(\widehat{\boldsymbol t}_i\)，令 \(s=\sum_{j\ne i}t_j\)。若 \(s<1\)，与第 \(i\) 个坐标轴平行的截线便是 \(0\le t_i\le1-s\)。
+
+\ProseParagraphBreak
+
+设 \(F\) 是 \(\Delta_k\) 上的实平方可积函数，把它向外延拓为零。由 Fubini 定理，对几乎所有 \(\widehat{\boldsymbol t}_i\in\Delta_{k-1}\)，函数 \(F\) 在相应截线上平方可积。对这些截线定义
+\[
+   (T_iF)(\widehat{\boldsymbol t}_i)
+   =\int_0^{1-s}F(\boldsymbol t)\,\mathrm dt_i
+   \qquad(\widehat{\boldsymbol t}_i\in\Delta_{k-1}).
+\]
+\cref{n2:fig:maynard-simplex-slices}画出 \(k=2\) 时计算 \(T_1F\) 所用的线段。把 \(t_2\) 从 \(u\) 增至 \(v\)，右端点的第一坐标便从 \(1-u\) 减至 \(1-v\)。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=4.5cm,y=3.2cm,font=\small]
+   \fill[blue!5] (0,0)--(1,0)--(0,1)--cycle;
+   \draw[->] (0,0)--(1.13,0) node[right]{\(t_1\)};
+   \draw[->] (0,0)--(0,1.15) node[above]{\(t_2\)};
+   \draw (0,1)--(1,0);
+   \node[above right] at (.62,.38) {\(t_1+t_2=1\)};
+   \draw[gray,densely dashed] (.70,0)--(.70,.30);
+   \draw[gray,densely dashed] (.31,0)--(.31,.69);
+   \draw[thick,blue!55!black] (0,.30)--(.70,.30);
+   \draw[thick,blue!55!black] (0,.69)--(.31,.69);
+   \fill[blue!55!black] (.70,.30) circle[radius=1.7pt] (.31,.69) circle[radius=1.7pt];
+   \node[below left] at (0,0) {\(0\)};
+   \foreach \p/\a in {.31/{1-v},.70/{1-u},1/1}{
+     \draw (\p,0)--(\p,-.025) node[below]{\(\a\)};
+   }
+   \foreach \p/\a in {.30/u,.69/v,1/1}{
+     \draw (0,\p)--(-.018,\p) node[left]{\(\a\)};
+   }
+ \end{tikzpicture}
+ \caption[二维单纯形的坐标截线]{在 \(\Delta_2\) 内固定 \(t_2=u\) 或 \(t_2=v\)，两条水平截线的长度分别为 \(1-u\) 和 \(1-v\)。}
+ \label{n2:fig:maynard-simplex-slices}
+\end{figure}
+
+在一般维数，沿 \(t_i\) 方向的线段应用 Cauchy--Schwarz 不等式可得
+\[
+ |T_iF|^2\le (1-s)\int_0^{1-s}|F(\boldsymbol t)|^2\,\mathrm dt_i .
+\]
+再对其余坐标积分，并用 \(1-s\le1\)，就有 \(\|T_i F\|_2\le\|F\|_2\)。对两个测试函数的差应用同一不等式，就有 \(\|T_iF-T_iG\|_2\le\|F-G\|_2\)，这正是随后用光滑函数逼近 \(F\) 时所需的估计。
+
+\subsection{筛权的变分商}
+\label{n2:subsec:1703:02}
+
+沿用\cref{n2:thm:multisieve-moments}中的记号，写
+\[
+ I_k(F)=\int_{\Delta_k}|F|^2,\qquad
+ J_k^{(i)}(F)=\int_{\Delta_{k-1}}|T_iF|^2 .
+\]
+对 \(I_k(F)>0\) 的实函数定义
+\begin{equation}\label{n2:eq:maynard-quotient}
+  \mathcal Q_k(F)=\frac{\sum_{i=1}^kJ_k^{(i)}(F)}{I_k(F)},
+  \qquad
+  M_k=\sup_{0\ne F\in L^2(\Delta_k)}\mathcal Q_k(F).
+\end{equation}
+这里用 Lebesgue 测度，在 \(L^2\) 中几乎处处相等的函数视为相同。\symidx{\(M_k\)：多维筛中变分商的上确界}由 \(T_i\) 的范数界，\(0\le \mathcal Q_k(F)\le k\)。而且若 \(F_j\to F\) 于 \(L^2\) 且 \(I_k(F)>0\)，则 \(I_k(F_j)\to I_k(F)\)，每个 \(J_k^{(i)}(F_j)\to J_k^{(i)}(F)\)。所以商也收敛。这个连续性使我们可以选容易计算的函数求下界，最后再换成筛法需要的光滑函数。
+
+\begin{example}\label{n2:exm:maynard-simplex-constant}
+ 取 \(F=\mathbf1_{\Delta_k}\)。由逐次积分，当 \(a\ge0\) 时，单纯形 \(\{\sum t_j\le a,\ t_j\ge0\}\) 体积为 \(a^k/k!\)。故 \(I_k(F)=1/k!\)。固定其余 \(k-1\) 个坐标时，\(T_iF=1-s\)；而 \(u,v\ge0,\ u+v\le1-s\) 围成的三角形面积为 \((1-s)^2/2\)。把这两个新坐标连同原先的 \(k-1\) 个坐标积分，所得恰为 \(\Delta_{k+1}\) 的体积。因此
+ \[
+   J_k^{(i)}(F)=\frac{2}{(k+1)!},\qquad
+   \mathcal Q_k(F)=\frac{2k}{k+1}.
+ \]
+ 即使允许的坐标数不断增多，这个测试函数的商仍小于 \(2\)。
+\end{example}
+
+\subsection{乘积型测试函数}
+\label{n2:subsec:1703:03}
+
+常值函数的商始终小于 \(2\)。若 \(F\) 是若干个一元函数的乘积，沿一个坐标积分再平方，就会出现 \((\int g)^2\)，而分母中相应的是 \(\int g^2\)。因此可以先找一元函数 \(g\)，使这两个量的比值较大，再估计把乘积限制到单纯形内时损失了多少。为此取
+\[
+ g(u)=\frac{\mathbf1_{[0,k]}(u)}{1+u},\qquad
+ a=\int_0^k g(u)\,\mathrm du=\log(k+1),\qquad
+ b=\int_0^k g(u)^2\,\mathrm du=\frac{k}{k+1}.
+\]
+这个函数的积分随 \(k\) 增长，平方积分却小于 \(1\)。每个坐标都取一份 \(g\)，将自变量统一缩放后相乘，再截到单纯形内。下面取缩放参数 \(C=4ka\)，使典型的截线仍能容下完整的一份 \(g\)。定义
+\[
+ F(\boldsymbol t)=\mathbf1_{\Delta_k}(\boldsymbol t)
+                      \prod_{j=1}^k g(Ct_j).
+\]
+在 \(u_j=Ct_j\) 的坐标中，截断条件是 \(\sum_j u_j\le C\)。分母可以扩大积分域至整个盒子 \(0\le u_j\le k\)，得到 \(0<I_k(F)\le(b/C)^k\)。严格正性来自原点附近的一小块正体积区域。
+
+\ProseParagraphBreak
+
+估计分子时，我们只计入一些容易计算的截线。固定 \(i\)。若其余坐标满足 \(\sum_{j\ne i}u_j\le C-k\)，第 \(i\) 个坐标便可以从 \(0\) 积到 \(k\)，在 \(u_i\) 坐标下完整取得因子 \(a\)。在其余坐标的平方积分中，每个坐标的权是 \(g(u)^2\)。把这个权用 \(b\) 归一化，就可把允许区域所占的比例看成概率。为此取 \(k-1\) 个独立的随机变量 \(U_j\)（\(j\ne i\)），在 \([0,k]\) 上各有概率密度 \(g(u)^2/b\)。由于 \(u/(1+u)^2=1/(1+u)-1/(1+u)^2\)，有
+\[
+ \mathbb E U_j=\frac{a-b}{b}
+     =a+\frac ak-1\le a,
+\]
+这里用了 \(\log(1+k)\le k\)，故总和的期望至多为 \((k-1)a\)。当 \(k\ge2\) 时 \(a\ge1\)，于是 \(C-k=4ka-k\ge3ka\)。在 \(\sum_{j\ne i}U_j>C-k\) 的事件上，总和至少是 \(C-k\)。由 Markov 不等式，
+\[
+ \mathbb P\!\left(\sum_{j\ne i}U_j>C-k\right)
+ \le\frac{\sum_{j\ne i}\mathbb E U_j}{C-k}\le\frac13 .
+\]
+在 \(\sum_{j\ne i}u_j\le C-k\) 的区域内，沿第 \(i\) 个坐标积分取得因子 \(a/C\)，其中 \(1/C\) 来自 \(\mathrm dt_i=\mathrm du_i/C\)。将它平方，再对其余坐标积分，每个坐标贡献归一化因子 \(b/C\)。因此
+\[
+ J_k^{(i)}(F)\ge\left(\frac aC\right)^2\left(\frac bC\right)^{k-1}
+   \mathbb P\!\left(\sum_{j\ne i}U_j\le C-k\right)
+   \ge\frac23\left(\frac aC\right)^2\left(\frac bC\right)^{k-1}.
+\]
+把 \(k\) 项相加，再除以分母的上界，得到
+\begin{equation}\label{n2:eq:maynard-product-lower}
+  \mathcal Q_k(F)\ge\frac{2k a^2}{3Cb}
+             =\frac a{6b}\ge\frac{\log(k+1)}6 .
+\end{equation}
+若一开始就要求整个盒子都落在单纯形内，须有 \(C\ge k^2\)。这里只要求沿一个坐标积分时，其余坐标通常能为它留下长度 \(k\)；这样 \(C\) 取到 \(4k\log(k+1)\) 已经足够。
+
+\subsection{变分上确界的对数增长}
+\label{n2:subsec:1703:04}
+
+\begin{theorem}\label{n2:thm:maynard-variation}
+ 对整数 \(k\ge2\)，式~\eqref{n2:eq:maynard-quotient} 定义的变分上确界满足
+ \[
+    \frac{\log(k+1)}6\le M_k\le\frac{k}{k-1}\log k.
+ \]
+ 特别地，无论预先给定的阈值多大，取足够大的有限维数，都能使某个测试函数的商严格超过它。
+\end{theorem}
+\begin{proof}
+ 下界已由式~\eqref{n2:eq:maynard-product-lower}得到。为证上界，固定其余坐标，记 \(r=1-\sum_{j\ne i}t_j>0\)，使内层积分区间为 \([0,r]\)。在 \(\int_0^r F\,\mathrm dt_i\) 中把被积函数写成 \(\sqrt{r+(k-1)t_i}\,F\) 与 \((r+(k-1)t_i)^{-1/2}\) 的乘积，再用 Cauchy--Schwarz 不等式。第二个因子的平方积分为
+ \[
+    \int_0^r\frac{\mathrm dt_i}{r+(k-1)t_i}=\frac{\log k}{k-1},
+ \]
+ 故 \(|T_iF|^2\) 至多为 \(\log k/(k-1)\) 乘以 \(\int_0^r(r+(k-1)t_i)|F|^2\,\mathrm dt_i\)。把这个界对其余坐标积分，并对 \(i\) 求和。每个内层权可写为 \(1-\sum_j t_j+kt_i\)，所有权的和恰为 \(k\)。于是 \(\sum_iJ_k^{(i)}(F)\le k\log k\,I_k(F)/(k-1)\)。余下的边界 \(r=0\) 不影响积分，取上确界即得所求。
+\end{proof}
+
+更仔细地控制乘积函数在单纯形外损失的积分，可以改进下界的系数。Maynard 证明，对充分大的 \(k\) 有 \(M_k>\log k-2\log\log k-2\)\cite[作者稿命题~4.3(3)]{Maynard-SmallGaps}。若目标只要求超过一个指定常数，也可以直接在小维数中挑选一个可精确计算的函数。
+
+\begin{example}\label{n2:exm:maynard-five}
+ 五维时可以使变分商严格超过 \(2\)。在 \(\Delta_5\) 上置 \(z=1-\sum_jt_j,\ v=\sum_jt_j^2\)，取 Maynard 的多项式\cite[作者稿式~(8.16)--(8.17)]{Maynard-SmallGaps}
+ \[
+       F=zv+\frac7{10}z^2+\frac1{14}v-\frac3{14}z .
+ \]
+ 将它在单纯形外取为零。固定前四个坐标，记 \(s=1-\sum_{j=1}^4t_j,\ u=\sum_{j=1}^4t_j^2\)。以 \(z=s-t_5,\ v=u+t_5^2\) 代入并从 \(0\) 到 \(s\) 积分，得
+ \[
+ T_5 F=
+ \left(\frac{s^2}2+\frac{s}{14}\right)u
+       +\frac{s^4}{12}+\frac{9s^3}{35}-\frac{3s^2}{28}.
+ \]
+ 两个平方积分可用同一公式核算。对非负整数 \(a_0,\ldots,a_d\)，
+ \[
+  \int_{\Delta_d}\!\left(1-\sum_{j=1}^dt_j\right)^{a_0}
+       \prod_{j=1}^dt_j^{a_j}\,\mathrm d\boldsymbol t
+       =\frac{\prod_{j=0}^d a_j!}{(d+\sum_{j=0}^d a_j)!}.
+ \]
+ 事实上，固定前 \(d-1\) 个坐标，令 \(r=1-\sum_{j<d}t_j\)，代入 \(t_d=rw\)。一维积分给出因子 \(a_0!a_d!/(a_0+a_d+1)!\) 与幂 \(r^{a_0+a_d+1}\)；前一因子由在 \([0,1]\) 上对 \(w^{a_d}(1-w)^{a_0}\) 分部积分得到。对 \(d\) 归纳即得公式。为简化展开，在 \(\Delta_d\) 上记 \(Z=1-\sum_jt_j,\ V=\sum_jt_j^2\)。对非负整数 \(a\) 和 \(b=0,1,2\)，上式给出
+ \[
+  \begin{gathered}
+   \int_{\Delta_d} Z^aV^b\,\mathrm d\boldsymbol t
+     =\frac{a!\,C_{d,b}}{(d+a+2b)!},\\
+  C_{d,0}=1,\quad C_{d,1}=2d,\quad C_{d,2}=24d+4d(d-1).
+  \end{gathered}
+ \]
+ 最后一个常数来自 \(V^2\) 中的 \(d\) 个四次项和 \(d(d-1)\) 个有序交叉项。展开 \(F^2\) 时取 \(d=5,\ Z=z,\ V=v\)，展开 \((T_5F)^2\) 时取 \(d=4,\ Z=s,\ V=u\)，得到
+ \[
+ I_5(F)=\frac{29509}{1222452000},\qquad
+ J_5^{(5)}(F)=\frac{40493}{4191264000}.
+ \]
+ 五个方向由对称性给出相同的积分。因此
+\(\mathcal Q_5(F)=1417255/708216>2\)，因为 \(1417255-2\cdot708216=823>0\)。这一差值留出了平滑时所需的余量。
+\end{example}
+
+\subsection{测试函数的光滑逼近}
+\label{n2:subsec:1703:05}
+
+前面的乘积和多项式都用了单纯形的示性函数，而\cref{n2:thm:multisieve-moments}要求 \(F\) 光滑，且支集落在单纯形内部。先将 \(F\in L^2(\Delta_k)\) 向外延为零。取 \(\delta>0\)，只留下各 \(t_j\ge\delta\) 且 \(\sum_jt_j\le1-\delta\) 的部分。随着 \(\delta\) 减小，删掉的部分趋于单纯形的边界。边界是零测集，故截断函数在 \(L^2\) 中趋于 \(F\)。
+
+\ProseParagraphBreak
+
+固定 \(\delta\)，再取一个积分为 \(1\) 的非负光滑核，支撑在以原点为中心、半径 \(\epsilon<\delta/(2k)\) 的球内。与该核卷积，相当于对截断函数的小平移作平均。每个坐标至多变化 \(\epsilon\)，坐标和至多增大 \(k\epsilon\)，所得光滑函数的支集仍在单纯形内部。它与截断函数的 \(L^2\) 距离，至多是截断函数平移不超过 \(\epsilon\) 时的最大 \(L^2\) 距离。这个量随 \(\epsilon\downarrow0\) 趋于零。对有界长方体的示性函数，距离的平方等于平移前后两个长方体的对称差的体积，随平移量趋于零而趋于零。由三角不等式，这些示性函数的有限线性组合也满足平移连续性。再用这类函数在 \(L^2\) 中的稠密性与平移保持范数即可。
+
+\ProseParagraphBreak
+
+由式~\eqref{n2:eq:maynard-quotient} 后的连续性，若原函数的商严格大于 \(c\)，即可固定一组 \(\delta,\epsilon\)，使新函数的商仍大于 \(c\)。这说明 \(M_k\) 的上确界也可只对单纯形内部的光滑紧支集函数取。固定这样一个测试函数后，\cref{n2:thm:multisieve-moments} 的分母主项为正，两式相除得到
+\begin{equation}\label{n2:eq:maynard-weighted-ratio}
+     \frac{S_2}{S_1}
+       =\frac{\log R}{\log X}\bigl(\mathcal Q_k(F)+o(1)\bigr).
+\end{equation}
+这里 \(X\to\infty\) 时 \(k\)、元组、光滑函数和 \(\varepsilon\) 都已固定。若要使右端超过某个整数，须在选维数和测试函数时就留下严格余量；随后增大 \(X\)，才可以把离散求和产生的误差吸收到这个余量中。

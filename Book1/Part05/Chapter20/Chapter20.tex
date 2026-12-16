@@ -1,0 +1,170 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第20章　整体函数域的算术
+% 纲要位置：数论计划纲要.md，第 1009 行。
+
+\chapter{整体函数域的算术}
+\label{n1:ch:20}
+\BookChapterNumber{n1:ch:20}
+
+\begin{chapterabstract}
+	给定一条有限域上的光滑射影几何整曲线，在若干点指定函数的主部，并要求在其余各点无极点，何时能找到这样的有理函数？留数给出全部相容条件。若只规定各处极点阶数的上界，则 Riemann--Roch 公式给出函数空间的维数。由此逐类计数有效除子，可以证明函数域 \(\zeta\) 函数的有理性和函数方程。在乘法群上，位置的次数决定 Frobenius 对常数的作用，主单位群的互反像则给出野分歧的信息。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 计算主除子，在常数扩张前后核对一个位置的次数及其 Frobenius 的阶。
+		\item 用微分的留数判断给定主部能否同时实现，并用 Riemann--Roch 公式求函数空间的维数。
+		\item 按除子类计数有效除子，求 \(\zeta\) 函数的分子，从它计算扩域上的点数和闭点数。
+		\item 区分几何扩张与常数扩张，计算 Artin--Schreier 扩张的分歧跳跃和 Carlitz 扭点上的算术 Frobenius。
+	\end{itemize}
+\end{learninggoals}
+
+沿着一条曲线研究有理函数时，可以指定函数只在某些位置有极点，再给每个位置的极点阶数设上界。在射影直线上，若只允许在无穷远点有极点，函数就是多项式，极点阶的上界也就是多项式次数的上界。换一条曲线后，放宽一级极点上界，是否总会多出一个线性无关的函数？
+
+\ProseParagraphBreak
+
+在有理函数域 \(\mathbb F_5(T)\) 中，\(T\) 只有一个极点，而且是单极点。现在取仿射曲线
+\[
+	y^2=x^3-x\qquad\text{（定义于 \(\mathbb F_5\)）},
+\]
+记它的光滑射影模型为 \(E\)。\secref{n1:sec:2002}将算出，坐标函数 \(x,y\) 都只在无穷远点 \(O\) 有极点，极点阶分别为 \(2,3\)。因此允许二阶极点时，至少有常数函数和 \(x\) 可用。若只允许一阶极点，能否在 \(x,y\) 的有理式中找到一个非常数函数，使它在其他位置都正则？
+
+\ProseParagraphBreak
+
+可以先在 \(O\) 的完备化中写下一阶主部 \(c/u\)（\(u\) 为统一化元，\(c\in\mathbb F_5^\times\)）。若它真来自一个在别处都正则的有理函数 \(f\)，则 \(f\,\mathrm dx/(2y)\) 只可能在 \(O\) 有极点。下面将验证 \(\mathrm dx/(2y)\) 处处正则且无零点，所以可在 \(O\) 处写成 \(h(u)\,\mathrm du\)，其中 \(h(0)\ne0\)。这样 \(f\,\mathrm dx/(2y)\) 在 \(O\) 处的留数为 \(ch(0)\ne0\)，其余各处的留数都为零，与整体留数和公式矛盾。\secref{n1:sec:2002}将说明，在有限多个位置指定主部、要求其余位置无极点时，只要每个处处正则的微分与这些主部相乘后，所得留数取迹到常数域再求和都为零，就有满足要求的有理函数。
+
+\ProseParagraphBreak
+
+除了求函数，还可以问曲线有多少个点。在 \(\mathbb F_5\) 中，取 \(x=0,1,4\) 时都只有 \(y=0\) 一个解，取 \(x=2,3\) 时 \(x^3-x\) 分别为 \(1,4\)，各有两个平方根。再计入无穷远点，共有八个有理点。换到 \(\mathbb F_{25}\) 后，原先次数为二的闭点各给出两个新点。为同时计算各次常数扩张上的点数，可以先按线性等价类数出各个次数的有效除子，再从它们的生成函数中取出所需的闭点数。位置的次数还决定常数扩张中的 Frobenius。\secref{n1:sec:2004}、\secref{n1:sec:2005}将用这一点证明整体互反律，并用导子区分只在同一位置分歧的交换扩张。
+
+\input{Part05/Chapter20/Section2001}
+\input{Part05/Chapter20/Section2002}
+\input{Part05/Chapter20/Section2003}
+\input{Part05/Chapter20/Section2004}
+\input{Part05/Chapter20/Section2005}
+
+\begin{chaptersummary}
+	在某个位置 \(P\) 放宽一级极点上界，新增的 Laurent 系数属于该位置的剩余域，因而有 \(\deg P\) 个常数域参数。主部的正合列给出 \(\deg P=(\ell(D+P)-\ell(D))+(i(D)-i(D+P))\)。第一项是函数空间增加的维数，第二项是障碍空间减少的维数。将这一关系与留数对偶合用，就得到 Riemann--Roch 公式。对章首的曲线，\(L(O)\) 只含常数，\(L(2O)\) 则以 \(1,x\) 为基。
+
+	\ProseParagraphBreak
+
+	当除子次数充分大时，每个同次数类的有效代表数相等。求和得到 \(\zeta\) 函数的有理性，典范除子则将互补次数的系数配对。在乘法一侧，对于以 \(\mathbb F_q\) 为全常数域的底域，算术 Frobenius 在扩大后的常数上作 \(q^{\deg P}\) 次幂，次数零的 idèle 类给出几何部分。在分歧处还要记录主单位群：Artin--Schreier 方程表明，即使扩张次数固定为特征 \(p\)，同一个位置的分歧跳跃也可以任意高。\hyperref[n1:ch:21]{下一章}将由交换扩张的互反符号转向一般 Galois 扩张中的 Frobenius 共轭类。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:cubic-place-constant-extension}
+	在 \(K=\mathbb F_3(T)\) 中取多项式 \(f=T^3-T-1\) 所定的位置。分别将常数域扩为 \(\mathbb F_9\) 和 \(\mathbb F_{27}\)，求上方位置的个数、相对剩余次数以及它们相对于新常数域的次数。
+\end{exercise}
+\begin{solution}
+	\(a^3=a\) 对每个 \(a\in\mathbb F_3\) 成立，故 \(f\) 无根，作为三次多项式它不可约。设 \(\alpha\) 为一根，则 \(\alpha^3=\alpha+1\)，三个根依次是 \(\alpha,\alpha+1,\alpha+2\)。原位置的剩余域是 \(\mathbb F_{27}\)。扩常数到 \(\mathbb F_9\) 后，相对于 \(\mathbb F_9\) 的 Frobenius 在根上作 \(\alpha\mapsto\alpha^9=\alpha+2\)，仍是三循环。故只有一个位置，其剩余域是 \(\mathbb F_{3^6}\)，相对原剩余域的次数为 \(2\)，相对新常数域的次数为 \(3\)。扩常数到 \(\mathbb F_{27}\) 后三个根都已在常数域中，得到三个一次位置，各自的剩余域都是 \(\mathbb F_{27}\)，相对原剩余域的次数也为 \(1\)。两次扩张都无分歧。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:rr-finite-quadratic-place}
+	设 \(K=\mathbb F_3(T)\)，\(P\) 是 \(b(T)=T^2+1\) 所定的位置，\(\infty\) 是无穷位置。求 \(L(P-2\infty)\)、\(L(2P-3\infty)\) 的基，并列出与 \(2P-3\infty\) 线性等价的全部有效除子。
+\end{exercise}
+\begin{solution}
+	\(b\) 在 \(\mathbb F_3\) 上无根，因而 \((b)=P-2\infty\)。对 \(f\in K^\times\)，有 \(L(D+(f))=f^{-1}L(D)\)，因为非零函数 \(u\) 属于左边当且仅当 \((uf)+D\ge0\)。故第一个空间由 \(1/b\) 生成。又 \(2P-3\infty=2(b)+\infty\)，而 \(L(\infty)\) 由 \(1,T\) 张成，第二个空间的一组基为 \(1/b^2,T/b^2\)。非零元素模去常数倍，对应于 \(1,T,T-1,T-2\) 四个分子。把这些函数的主除子分别加到 \(2P-3\infty\)，得到 \(\infty\) 和 \(T=0,1,2\) 这四个一次位置。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:function-field-jets-moments}
+	在 \(\mathbb F_5(T)\) 中，要求 \(f\) 在 \(0\) 和 \(1\) 的主部分别为 \(a/T^2+b/T\) 和 \(c/(T-1)\)，在其余有限位置正则。在无穷处令 \(u=1/T\)，还要求 \(f=d_0+d_1u+d_2u^2+O(u^3)\)，其中给定的六个系数都属于 \(\mathbb F_5\)。求可解的充要条件，并用留数解释所得关系。
+\end{exercise}
+\begin{solution}
+	减掉题中两个主部的和以后，所得函数在所有有限位置均无极点，因而是多项式。由于原函数在无穷处正则且这两个主部都在那里消失，这个多项式只能是常数 \(d_0\)。在无穷处展开 \(1/(T-1)=u/(1-u)=u+u^2+O(u^3)\)，可知条件恰为 \(d_1=b+c,\ d_2=a+c\)。条件满足时，原来的两个主部加上 \(d_0\) 即为唯一的解。
+
+	也可对 \(f\,\mathrm dT\) 取留数。它在 \(0,1\) 处的留数为 \(b,c\)，在无穷处因 \(\mathrm dT=-u^{-2}\,\mathrm du\) 而为 \(-d_1\)。对 \(Tf\,\mathrm dT\) 作同一计算，三个留数依次为 \(a,c,-d_2\)。每组三个留数之和都为零，分别给出上述两个条件。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:elliptic-fifth-pole-space}
+	在 \(\mathbb F_5\) 上取 \(E:y^2=x^3-x\)，记无穷远点为 \(O\)，并置 \(P=(0,0),Q=(1,0)\)。给出 \(L(5O)\) 和 \(L(4O-P-Q)\) 的基。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:exm:rr-elliptic-five}，\(x,y\) 只在 \(O\) 有极点，极点阶分别为 \(2,3\)，且曲线亏格为 \(1\)。函数 \(1,x,y,x^2,xy\) 在 \(O\) 的赋值为 \(0,-2,-3,-4,-5\)。这些赋值两两不同，故五个函数线性无关。由 Riemann--Roch，对此曲线任意正次数除子 \(D\) 有 \(\ell(D)=\deg D\)，所以这些函数构成 \(L(5O)\) 的基。
+
+	函数 \(y\) 和 \(x(x-1)\) 在 \(P,Q\) 均取零，且在 \(O\) 的极点阶分别为 \(3,4\)。它们属于 \(L(4O-P-Q)\) 且线性无关。这个除子的次数是 \(2\)，故已得一组基。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:function-field-extension-point-count}
+	设 \(B_d\) 是曲线 \(C/\mathbb F_q\) 的 \(d\) 次闭点数，\(N_m=\#C(\mathbb F_{q^m})\)。用 \(N_m\) 表示 \(B_d\)，并求上题曲线 \(E\) 的三次闭点数。再求 \(E\) 在常数域扩为 \(\mathbb F_{125}\) 后的 \(\zeta\) 函数和次数零除子类数。
+\end{exercise}
+\begin{solution}
+	每个 \(d\) 次闭点在 \(d\mid m\) 时贡献 \(d\) 个点，故 \(N_m=\sum_{d\mid m}d B_d\)。Möbius 反演给出 \(dB_d=\sum_{s\mid d}\mu(s)N_{d/s}\)。由\cref{n1:exm:zeta-elliptic-five}，\(E\) 的两个倒根 \(\alpha,\beta\) 满足 \(\alpha+\beta=-2,\ \alpha\beta=5\)。故
+	\[
+		\alpha^3+\beta^3=(-2)^3-3\cdot5\cdot(-2)=22,\qquad
+		N_3=125+1-22=104 .
+	\]
+	于是 \(B_3=(104-8)/3=32\)。扩常数后在第 \(m\) 次扩域上计数，就是在原来的第 \(3m\) 次扩域上计数。因此其倒根为 \(\alpha^3,\beta^3\)：由式~\eqref{n1:eq:function-field-point-count}逐项代入可得相同的对数导数，再由常数项 \(1\) 确定 \(\zeta\) 函数。于是新分子为 \(1-22u+125u^2\)，分母为 \((1-u)(1-125u)\)。由\cref{n1:thm:function-field-zeta-functional}令分子中的 \(u=1\)，得新类数为 \(104\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:genus-two-zeta-reconstruction}
+	设 \(C\) 为 \(\mathbb F_3\) 上曲线 \(y^2=x^5-x\) 的光滑射影模型。求其亏格、在 \(\mathbb F_3\) 和 \(\mathbb F_9\) 上的点数、\(\zeta\) 函数的分子和次数零除子类数，并从分子直接验证四个倒根的绝对值。
+\end{exercise}
+\begin{solution}
+	多项式 \(x^5-x\) 的根都是单根。在非零根处有 \(x^4=1\)，故导数 \(5x^4-1\ne0\)，在零根处导数是 \(-1\)。于是 \(x^5-x\) 不是 \(\mathbb F_3(x)\) 的平方，添入 \(y\) 得到可分二次扩张。在 \(y\) 为单位的有限处，扩张无分歧，\(\mathrm dx/(2y)\) 的阶为零。若 \(y\) 在某个有限位置消失，则 \(x^5-x\) 在下方位置的赋值为 \(1\)，故 \(2v(y)=e\)，其中 \(e\) 是分歧指数。于是 \(e=2\)，\(y\) 为统一化元，\(\mathrm dx/(2y)=\mathrm dy/(5x^4-1)\) 的阶仍为零。
+
+	在无穷位置上方，\(v(x)=-e,\ 2v(y)=-5e\)，故 \(e=2\)。同\cref{n1:exm:rr-elliptic-five}，上方只有一个次数为一的位置 \(O\)，且 \(v_O(x)=-2,\ v_O(y)=-5\)。在特征 \(3\) 下，\(x\) 的 Laurent 展开中次数为 \(-2\) 的首项求导后仍非零，故 \(\mathrm dx\) 的阶为 \(-3\)。因此 \((\mathrm dx/(2y))=2O\)，由典范除子次数公式得 \(g=2\)。
+
+	对 \(x\in\mathbb F_3\)，都有 \(x^5-x=0\)，计入 \(O\) 得 \(N_1=4\)。在 \(\mathbb F_9^\times\) 中，四个平方元满足 \(x^4=1\)，各给一个点；其余四个元满足 \(x^4=-1\)，此时 \(x^5-x=-2x=x\) 是非平方。加上 \(x=0\) 对应的点和 \(O\)，得 \(N_2=6\)。
+
+	设四个倒根为 \(\alpha_i\)。点数公式给出 \(\sum_i\alpha_i=3+1-4=0\) 及 \(\sum_i\alpha_i^2=9+1-6=4\)。故一次项系数为零，二次项系数为 \(\bigl((\sum_i\alpha_i)^2-\sum_i\alpha_i^2\bigr)/2=-2\)。由函数方程，三次项系数是一次项系数的 \(3\) 倍，四次项系数为 \(9\)。所以 \(P(u)=1-2u^2+9u^4\)，且 \(h=P(1)=8\)。每个倒根满足 \(X^4-2X^2+9=0\)，故其平方为 \(1\pm2\sqrt2\,i\)，绝对值为 \(3\)。四个倒根的绝对值因此都是 \(\sqrt3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:geometric-and-constant-frobenius}
+	设 \(K=\mathbb F_3(T)\)，对 \(a\in\mathbb F_3\)，记 \(P_a\) 为 \(T=a\) 处的一次位置。取 idèle 类 \(c\)，其代表在 \(P_1\) 处取统一化元，在 \(P_0\) 处取统一化元的逆，其余处取 \(1\)。求它在任意有限常数扩张中的 Artin 像，再求它在 \(L=K(y),\ y^3-y=T\) 中的 Artin 像。
+\end{exercise}
+\begin{solution}
+	\(c\) 的次数为 \(1-1=0\)，所以它在每个常数扩张中都作恒等。对题中的三次方程，在 \(K\) 中若 \(z^3-z\) 在无穷处有极点，其阶必为 \(3\) 的倍数，而 \(T\) 的极点阶为 \(1\)。故三次多项式无根，从而不可约，三个根为 \(y+j,\ j\in\mathbb F_3\)。又 \(L=\mathbb F_3(y)\)，全常数域仍为 \(\mathbb F_3\)。
+
+	多项式在每个有限处均整，导数为 \(-1\)，三个根的约化互异，惯性群平凡。在 \(P_a\) 处算术 Frobenius 在剩余域上作三次幂，所以它把 \(y\) 送到 \(y+a\)：这个根的约化是 \(\bar y^3=\bar y+a\)，其余两根的约化不同。因此 \(P_1\) 的 Frobenius 是平移 \(1\)，\(P_0\) 的是恒等，所求 Artin 像为 \(y\mapsto y+1\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:rational-unramified-two-splitting-degrees}
+	设 \(K=\mathbb F_3(T)\)，固定一个四次位置 \(P\) 和一个六次位置 \(Q\)。求处处无分歧且 \(P,Q\) 均完全分裂的最大有限交换扩张。只指定 \(P\) 完全分裂时答案如何改变？
+\end{exercise}
+\begin{solution}
+	在 idèle 类群中除以所有位置的单位群之像，相当于先取赋值除子，再模去主除子，故所得群是 \(\operatorname{Pic}(K)\)。有理函数域的次数零类群平凡，无穷位置次数为 \(1\)，所以这个商由次数映射同构到 \(\mathbb Z\)。在处处无分歧的有限交换扩张上，Artin 映射通过这个商分解。要求 \(P,Q\) 完全分裂，就要消去 \(4\) 与 \(6\) 对应的 Frobenius，故可取的商都是 \(\mathbb Z/(4\mathbb Z+6\mathbb Z)=\mathbb Z/2\mathbb Z\) 的商。二次常数扩张 \(\mathbb F_9(T)\) 处处无分歧，其 Artin 核在次数群中正是 \(2\mathbb Z\)，两个指定位置都完全分裂。由类域对应，它就是所求最大扩张。若只指定 \(P\)，同一计算把 \(2\mathbb Z\) 换成 \(4\mathbb Z\)，所得域为 \(\mathbb F_{3^4}(T)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:rational-ray-two-infinity}
+	在 \(K=\mathbb F_p(T)\) 上取模 \(2\infty\)，并指定 \(P_0=(T)\) 完全分裂。求这个射线类商及其类域。对于首一不可约多项式 \(F=T^d+bT^{d-1}+\cdots\)，在一个类域生成元上写出算术 Frobenius。
+\end{exercise}
+\begin{solution}
+	记 \(u=1/T\)。模外除子群由有限位置生成。对 \(D=\sum_F n_F P_F\)，置 \(f_D=\prod_F F^{n_F}\)，并取 \(v_D=f_D/T^{\deg D}\)。则 \((v_D)=D-(\deg D)P_0\)，在无穷处有 \(v_D=1+c_D u+O(u^2)\)。乘法使 \(c_D\) 相加。除去 \(P_0\) 的类以后，\(D\) 代表单位类恰在 \(c_D=0\) 时成立：若 \(c_D=0\)，已有生成元 \(v_D\equiv1\bmod u^2\)；反之若 \(D-jP_0\) 是这种生成元的主除子，取次数得 \(j=\deg D\)，且首项为 \(1\) 唯一确定了生成元的常数倍。记 \(P_a\) 为 \(T=a\) 所定的位置。由于 \(P_a-P_0\) 对应的 \((T-a)/T=1-au\) 可取到任意一次系数，所求商同构于 \((\mathbb F_p,+)\)。
+
+	令 \(y^p-y=T\)。一个根生成分裂域，其 Galois 群按平移嵌入 \(\mathbb F_p\)。由于 \(T\) 在无穷处有一阶极点，不能等于 \(K\) 中某个 \(z^p-z\)，故扩张次数为 \(p\)。在有限处方程约化可分，惯性群平凡；在 \(P_0\) 处约化有 \(p\) 个不同的有理根，故完全分裂。由\cref{n1:prop:as-pole-conductor}，无穷处导子指数为 \(2\)，所以这个域包含于所求类域，两者次数相同而相等。
+
+	在 \(P_F\) 的剩余域中，\(\bar T\) 的最小多项式是 \(F\)，故其迹为次高项系数的相反数 \(-b\)。将 \(\bar y^p=\bar y+\bar T\) 迭代 \(d\) 次，得 \(\bar y^{p^d}-\bar y=\operatorname{Tr}_{\mathbb F_{p^d}/\mathbb F_p}(\bar T)=-b\)。因此算术 Frobenius 把 \(y\) 送到 \(y-b\)；与 \(c_{P_F}=b\) 相比，平移量取负号。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:as-local-reduction-and-different}
+	在 \(\mathbb F_3((t))\) 上取 \(y^3-y=t^{-6}+2t^{-3}+t^{-2}\)。化去极点阶被 \(3\) 整除的项，求扩张次数、分歧跳跃、导子指数和不同指数。
+\end{exercise}
+\begin{solution}
+	记 \(\wp(z)=z^3-z\)。右边先减去 \(\wp(t^{-2})=t^{-6}-t^{-2}\)，再减去 \(\wp(2t^{-1})=2t^{-3}-2t^{-1}\)，得到 \(2t^{-2}+2t^{-1}\)；相应地，把未知元换成 \(y-t^{-2}-2t^{-1}\)。新主项的极点阶为 \(2\)，而任何有极点的 \(\wp(z)\) 都有被 \(3\) 整除的极点阶。故新方程无根，给出三次循环扩张。由\cref{n1:prop:as-pole-conductor}，扩张全分歧，唯一的下标跳跃是 \(2\)。在该跳跃以前惯性群保持全群，故上标跳跃也是 \(2\)，非平凡特征的导子指数为 \(3\)。在下标 \(0,1,2\) 处分歧群都有阶 \(3\)，其后平凡，不同指数为 \(\sum_{j\ge0}(|G_j|-1)=3(3-1)=6\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:witt-length-two-cyclic-four}
+	令 \(K=\mathbb F_2(T)\)，在长度为 \(2\) 的 Witt 向量群 \(W_2(K)\) 中取 \(\boldsymbol a=(T,0)\)，以 \(F\) 表示 Witt Frobenius。求 \(\boldsymbol a\) 在 \(W_2(K)/(F-1)W_2(K)\) 中的阶，确定方程 \(F\boldsymbol y-\boldsymbol y=\boldsymbol a\) 所给扩张的唯一二次子域。
+\end{exercise}
+\begin{solution}
+	在特征 \(2\) 中，长度二的 Witt 加法为 \((r,s)+(u,v)=(r+u,s+v+ru)\)，故 \(2\boldsymbol a=(0,T^2)\)，再乘以 \(2\) 即为零。若 \((F-1)(x_0,x_1)=(0,T^2)\)，第一坐标给出 \(x_0^2=x_0\)，所以 \(x_0\in\mathbb F_2\)。减去 \(F\) 固定的 \((x_0,0)\) 后，可令原像为 \((0,z)\)，于是须有 \(z^2-z=T^2\)。但 \(T^2\) 与 \(T\) 之差为 \(T^2-T\)，两者在 \(K/(F-1)K\) 的类相同，而 \(T\) 的一阶极点表明它不是 \(z^2-z\) 的值。故 \(2\boldsymbol a\) 的类非零，所求阶为 \(4\)。
+
+	由\cref{n1:thm:function-field-witt-characters}，这个类给出四次循环扩张，自同构通过 \(W_2(\mathbb F_2)\) 的平移作用在解上。第一坐标满足 \(y_0^2-y_0=T\)，故 \(K(y_0)/K\) 是二次扩张。四阶循环群只有一个指数二的子群，所求子域就是 \(K(y_0)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:carlitz-quadratic-prime-three}
+	在 \(K=\mathbb F_2(T)\) 上取 Carlitz 模，写 \(C_T(X)=TX+X^2\)。令 \(P=T^2+T+1\)，\(\lambda\) 为非零 \(P\)-扭点。求 \(\lambda\) 的最小多项式，并计算 \(T\) 与 \(T+1\) 两处的算术 Frobenius 在 \(\lambda\) 上的作用。
+\end{exercise}
+\begin{solution}
+	先算 \(C_T(C_T(X))=T(TX+X^2)+(TX+X^2)^2=T^2X+(T+T^2)X^2+X^4\)。再由 \(C_P=C_T\circ C_T+C_T+C_1\) 及 \(C_1(X)=X\) 得到
+	\[
+		C_P(X)=X^4+(T^2+T+1)X^2+(T^2+T+1)X.
+	\]
+	\(P\) 是二次多项式，在 \(\mathbb F_2\) 中无根，故不可约，而 \(C_P(X)/X=X^3+PX+P\) 在 \(P\) 处满足 Eisenstein 判据，所以是 \(\lambda\) 的最小多项式。由\cref{n1:thm:carlitz-prime-torsion}，Galois 群在非零扭点上的作用由 \((\mathbb F_2[T]/P)^\times\simeq\mathbb F_4^\times\) 给出。两个一次位置均无分歧，其算术 Frobenius 分别将 \(\lambda\) 送到
+	\[
+		C_T(\lambda)=T\lambda+\lambda^2,\qquad
+		C_{T+1}(\lambda)=(T+1)\lambda+\lambda^2 .
+	\]
+	各自模相应素数约化后都成为二次幂，符合算术 Frobenius 的方向。模 \(P\) 有 \(T(T+1)\equiv1\)，而两者的类均非 \(1\)，故所得两个自同构有阶 \(3\) 且互逆。
+\end{solution}

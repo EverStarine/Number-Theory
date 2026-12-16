@@ -1,0 +1,82 @@
+% !TeX root = ../../Book3.tex
+
+\section{Châtelet 曲面上的 Brauer--Manin 障碍}
+\label{n3:sec:1404}
+
+下面把章首的两平方和方程补成一张射影曲面，因而还要在无穷远处的纤维上求值。对有理点来说，只要选定一个 Brauer 类，它在各处的不变量总和必须为零。要用这条等式排除有理点，计算一种局部点的选法还不够。我们将先在每个完备化上找一个点，再对那里任意选取的局部点计算同一类的不变量。
+
+\subsection{圆锥曲线丛上的四元数类}
+\label{n3:subsec:1404:01}
+
+在 \(\mathbb Q\) 上取
+\begin{equation}\label{n3:eq:iskovskikh-surface}
+            y^2+z^2=(x^2-2)(3-x^2).
+\end{equation}
+这个仿射曲面是 Iskovskikh 考察的一张\term[Chateletqumian]{Châtelet 曲面}[Châtelet surface]的开集\footnote{弗朗索瓦·沙特莱（François Châtelet，1912--1987）研究有理曲面上的丢番图问题。瓦西里·伊斯科夫斯基赫（\OriginalName{Василий Алексеевич Исковских}，Vasilii Alekseevich Iskovskikh，1939--2009）研究代数簇的双有理几何，并给出了这里的局部—整体反例。}，见 \cite[第~8.2.5.3~节，命题~8.2.14、8.2.15]{Poonen2017RationalPoints}。为了也能对边界上的点求值，在 \(x\) 有限处取射影坐标 \([Y:Z:W]\)，令
+\[
+  Y^2+Z^2=(x^2-2)(3-x^2)W^2.
+\]
+在另一个坐标片上令 \(t=1/x\)，把左边的两个坐标换成 \(Y'=t^2Y,\ Z'=t^2Z\)，保留 \(W\)。此时方程为
+\[
+      (Y')^2+(Z')^2=(1-2t^2)(3t^2-1)W^2 .
+\]
+这两个射影圆锥曲线族按上述坐标变换黏合，在 \(\mathbb P^1\) 的一个射影平面丛中确定了闭曲面 \(X\)。它是射影曲面。四个几何退化纤维分别位于 \(x=\pm\sqrt2,\pm\sqrt3\)。每条退化纤维是两条直线的并，在唯一的交点 \([0:0:1]\) 处，对底坐标 \(x\) 求导，得到非零数，因为四次多项式的每个根都是单根。其余各点至少有一个纤维方向的偏导数非零。由此 \(X\) 光滑；几何泛纤维是一条光滑圆锥曲线。曲面由射影平面丛中的一个方程切出，各不可约分支均为二维，而每条纤维都是一维，故没有分支完全落在单个纤维上。因此每个几何不可约分支都支配底曲线，而几何泛纤维不可约，所以整个曲面也只有一个几何不可约分支。它已光滑，因而几何整。
+
+\ProseParagraphBreak
+
+在函数域 \(\mathbb Q(X)\) 上记四元数代数的 Brauer 类为 \((a,b)\)。方程~\eqref{n3:eq:iskovskikh-surface} 左边是 \(y+iz\) 从添入 \(i=\sqrt{-1}\) 的扩张取下的范数。第一卷定理~14.2.8的循环代数范数判据与四元数类的双线性说明
+\[
+   (-1,x^2-2)+(-1,3-x^2)=(-1,y^2+z^2)=0 .
+\]
+两个类均被二消去，因而相等，记它们的公共值为 \(\alpha\)。在 \(x\) 有限处，两个因子的和等于一，因此任一点附近至少有一个因子可逆。取该因子作为第二个参数便得到一个 Azumaya 代数。在无穷远处，把第二个参数 \(3-x^2\) 乘以函数域中的非零平方 \(t^2\)，便有 \(\alpha=(-1,3t^2-1)\)。第二个参数在 \(t=0\) 附近可逆。这样，在每个余维一的点附近都能选择表示，使两个参数同时可逆，故所有剩余都为零。由\cref{n3:thm:brauer-purity}，\(\alpha\) 唯一延拓为 \(\operatorname{Br}(X)\) 的元素。在上述每个开集上，Brauer 群到函数域的限制都是单射，所以延拓的类与该开集上选出的类相同。以下在任一纤维上求值时，总选取该处可逆的参数。
+
+\subsection{各完备化上的点}
+\label{n3:subsec:1404:02}
+
+在实数域上，按章首的计算取 \(x=3/2\)，右边等于 \(3/16\)，可取 \(y=\sqrt3/4,\ z=0\)。在 \(\mathbb Q_2\) 上取 \(x=0,\ y=1\)，余下的方程是 \(z^2=-7\)。由于 \(-7\equiv1\pmod8\)，由二进单位的平方判据可取 \(z\in\mathbb Z_2^\times\)。在 \(\mathbb Q_3\) 上，\(x=0\) 使右端为 \(-6\)，其赋值为一，不可能是无分歧二次扩张 \(\mathbb Q_3(i)/\mathbb Q_3\) 的范数。改取 \(x=1\)，右端为 \(-2\)。令 \(z=0\)，方程 \(y^2=-2\) 模三有单根 \(1\)，可由 Hensel 引理提升。
+
+\ProseParagraphBreak
+
+对其余奇素数 \(p\)，仍取 \(x=0\)。此时右端 \(c=-6\) 为 \(p\) 进单位。以下说明在任一奇素数处每个单位 \(c\) 都可写成两平方和。若 \(-1\) 模 \(p\) 是平方，由 Hensel 引理可取 \(i\in\mathbb Z_p\) 使 \(i^2=-1\)，令
+\[
+            y=(c+1)/2,\qquad z=(c-1)/(2i)
+\]
+即可使 \((y+iz)(y-iz)=c\)。若 \(-1\) 模 \(p\) 不是平方，\(\mathbb F_{p^2}=\mathbb F_p(i)\) 的乘法群是循环群，其中生成元的 \(p+1\) 次幂阶为 \(p-1\)，故范数映射的像是整个 \(\mathbb F_p^\times\)。于是 \(\bar c\) 可写为 \(\bar y^2+\bar z^2\)，其中至少一个坐标非零。固定另一个坐标的任一整数提升，对非零坐标用 Hensel 引理，便得到 \(y^2+z^2=c\) 的 \(p\) 进整数解。这也证明了不分裂的奇素数处每个单位都是从 \(\mathbb Q_p(i)\) 来的范数。以上构造在几乎所有位置都是整数点，故 \(X(\mathbb A_{\mathbb Q})\ne\varnothing\)。
+
+\subsection{奇素数处的求值}
+\label{n3:subsec:1404:03}
+
+固定奇素数 \(p\)，任取 \(P\in X(\mathbb Q_p)\)。若 \(x(P)\in\mathbb Z_p\)，两个因子 \(x(P)^2-2,3-x(P)^2\) 都是 \(p\) 进整数，且相加为一，所以至少一个是单位。若 \(x(P)\) 的赋值为负，则用 \(t=1/x\)，此时 \(t(P)\in p\mathbb Z_p\)，因而 \(3t(P)^2-1\) 是单位。无穷远纤维上 \(t(P)=0\)，这个参数同样是单位。\hyperref[n3:subsec:1404:02]{上一小节}证明了奇素数处的单位都能写成两平方和，因此在以上情形中，用所选的单位求值得到的四元数代数都分裂。故
+\[
+                       \operatorname{inv}_p\alpha(P)=0 .
+\]
+
+\subsection{二进与实位置的求值}
+\label{n3:subsec:1404:04}
+
+先看一个二进单位什么时候不能是范数。若 \(a^2+b^2\) 为奇单位，把 \(a,b\in\mathbb Q_2\) 同时写成 \(2^m a_0,2^m b_0\)，其中 \(a_0,b_0\in\mathbb Z_2\)，且至少一个为奇数。若两者皆奇，\(a_0^2+b_0^2\equiv2\pmod8\)，故原来两平方和的赋值为奇数 \(2m+1\)，与单位矛盾。若只有一个为奇数，赋值为 \(2m\)，故 \(m=0\)，两平方和模四等于一。特别地，模四等于三的单位绝不可能是范数。
+
+\ProseParagraphBreak
+
+任取 \(P\in X(\mathbb Q_2)\)。若 \(x(P)\in2\mathbb Z_2\)，则 \(3-x(P)^2\equiv3\pmod4\)。若 \(x(P)\) 是奇单位，则 \(x(P)^2-2\equiv3\pmod4\)。若 \(x(P)\) 的赋值为负，或 \(P\) 在无穷远纤维上，则 \(t(P)\in2\mathbb Z_2\)，故 \(3t(P)^2-1\equiv3\pmod4\)。每种情形所选的参数都不是范数，得到的四元数代数都是非分裂的。因此 \(\operatorname{inv}_2\alpha(P)=1/2\)。
+
+\ProseParagraphBreak
+
+在实位置，无穷远纤维的方程是 \((Y')^2+(Z')^2=-W^2\)，没有实射影点。有限纤维上的实点必有 \(W\ne0\)，故 \((x^2-2)(3-x^2)\ge0\)，即 \(2\le x^2\le3\)。两个因子均非负，且和为一。任选一个严格为正的因子，它就是复数的范数，故 \(\operatorname{inv}_\infty\alpha(P)=0\)。当 \(x^2=2\) 或 \(3\) 时，所选因子等于一，这个计算仍然适用。
+
+\subsection{局部不变量之和}
+\label{n3:subsec:1404:05}
+
+\begin{proposition}[Iskovskikh]\label{n3:prop:iskovskikh-obstruction}
+ 曲面 \(X/\mathbb Q\) 在每一个完备化上都有点，但 \(X(\mathbb A_{\mathbb Q})^{\operatorname{Br}}=\varnothing\)，因而 \(X(\mathbb Q)=\varnothing\)。
+\end{proposition}
+\begin{proof}
+ 上面已构造一个 adèle 点。对任意 adèle 点 \((P_v)_v\)，各处的计算都给出
+ \[
+             \sum_v\operatorname{inv}_v\alpha(P_v)
+                  =\operatorname{inv}_2\alpha(P_2)=\tfrac12
+                         \quad\text{于 }\mathbb Q/\mathbb Z .
+ \]
+ 所以没有一个 adèle 点与 \(\alpha\) 正交。若有有理点，它的对角像应当与 \(\operatorname{Br}X\) 的每一个类正交，矛盾。
+\end{proof}
+

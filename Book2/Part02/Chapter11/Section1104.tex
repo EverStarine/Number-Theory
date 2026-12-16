@@ -1,0 +1,202 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 11.4 乘法函数的移位相关与动力正交
+% 纲要位置：数论计划纲要.md，第 1761 行。
+
+\section{乘法函数的移位相关与动力正交}
+\label{n2:sec:1104}
+
+章首按素因子总数的奇偶给整数记正、负号。例如，按重数计，\(12=2^2\cdot3\) 有三个素因子，\(13\) 有一个，所以两者都记负号。若改用 Möbius 函数，因 \(4\mid12\)，便有 \(\mu(12)=0\)、\(\mu(13)=-1\)。要问两个相邻整数有多常取同一个符号，须先说明用哪一个函数。
+
+\ProseParagraphBreak
+
+我们先求出这两个函数的每种取值在正整数中所占的比例。接下来固定正整数 \(h\)，考察 \(n\) 和 \(n+h\)。在 Liouville 函数的情形下，两处同号时乘积为 \(1\)，异号时乘积为 \(-1\)，所以乘积的平均值恰是两种频率之差。若用 Möbius 函数，还要考虑有一处或两处取零的情形。
+
+% 纲要位置：数论计划纲要.md，第 1763 行。
+\subsection{Möbius 函数与 Liouville 函数的均值}
+\label{n2:subsec:1104:01}
+
+设 \(n=\prod_p p^{v_p(n)}\)，记 \(\Omega(n)=\sum_p v_p(n)\)，特别地 \(\Omega(1)=0\)。\symidx{\(\Omega(n)\)：按重数计的素因子个数}
+称 \(\lambda(n)=(-1)^{\Omega(n)}\) 为 \term[Liouvillehanshu]{Liouville 函数}[Liouville function]\footnote{约瑟夫·刘维尔（Joseph Liouville，1809--1882），法国数学家，研究了算术函数与超越数。}。\symidx{\(\lambda(n)\)：Liouville 函数}
+
+\ProseParagraphBreak
+
+等式 \(\Omega(mn)=\Omega(m)+\Omega(n)\) 表明 \(\lambda\) 是完全乘法函数。Möbius 函数在无平方整数上与它相等，在其余整数上取零，故
+\[
+ \mu(n)=\mu(n)^2\lambda(n).
+\]
+反过来，只用 \(\mu\) 的值也能恢复 \(\lambda\)。
+
+\begin{proposition}\label{n2:prop:liouville-moebius-means}
+ 对每个正整数 \(n\)，有
+ \[
+  \lambda(n)=\sum_{d^2\mid n}\mu(n/d^2).
+ \]
+ 而且，当 \(x\to\infty\) 时，\(\sum_{n\le x}\mu(n)=o(x)\) 且 \(\sum_{n\le x}\lambda(n)=o(x)\)。
+\end{proposition}
+
+\begin{proof}
+ 在所有使 \(n/d^2\) 无平方的 \(d\) 中，每个 \(v_p(d)\) 都必须等于 \(\lfloor v_p(n)/2\rfloor\)，所以恰有一个这样的 \(d\)。除以 \(d^2\) 不改变素因子总数的奇偶性，故唯一非零的项等于 \(\lambda(n)\)。
+
+ 记 \(M(x)=\sum_{n\le x}\mu(n)\)。在 \(\Re s>1\)，Euler 乘积给出 \(\sum_{n\ge1}\mu(n)n^{-s}=1/\zeta(s)\)。由\cref{n2:prop:pnt-zeta-right-line}，倒数在直线 \(\Re s=1\) 上每一点附近全纯，在 \(1\) 处取零。因此系数为 \(1+\mu(n)\ge0\) 的级数 \(\zeta(s)+1/\zeta(s)\) 扣除 \(1/(s-1)\) 后具有连续边界值。\cref{n2:thm:pnt-tauber-boundary}给出 \(\lfloor x\rfloor+M(x)=x+o(x)\)，故 \(M(x)=o(x)\)。
+
+ 把已证的恒等式对 \(n\le x\) 求和，先固定 \(d\) 再对 \(n/d^2\) 求和，得到 \(\sum_{n\le x}\lambda(n)=\sum_{d\le\sqrt x}M(x/d^2)\)。给定整数 \(D\ge1\)，其中 \(d\le D\) 的有限项之和是 \(o_D(x)\)。用 \(|M(u)|\le u\) 估计余项，其绝对值至多为 \(x\sum_{d>D}d^{-2}\le x/D\)。先让 \(x\to\infty\)，再让 \(D\to\infty\)，即得第二个均值。
+\end{proof}
+
+因为 \(\lambda(n)\) 只取 \(1,-1\)，相应的示性函数分别是 \((1+\lambda(n))/2\) 和 \((1-\lambda(n))/2\)。将这两个函数取平均，由 \(\lambda\) 的均值为零可知，两种取值各占自然密度 \(1/2\)。对 \(\mu\)，还须知道它在哪些整数上非零。\(\mu(n)=1,-1\) 的示性函数分别是 \((\mu(n)^2+\mu(n))/2\) 和 \((\mu(n)^2-\mu(n))/2\)。又因 \(\mu(n)^2\) 是无平方整数的示性函数，由\cref{n2:thm:squarefree-density}，这两个集合的自然密度各为 \(1/(2\zeta(2))\)。其余整数都被某个素数的平方整除，在这些整数上 \(\mu(n)=0\)，自然密度为 \(1-1/\zeta(2)\)。
+
+% 纲要位置：数论计划纲要.md，第 1764 行。
+\subsection{Chowla 猜想}
+\label{n2:subsec:1104:02}
+
+固定整数 \(k\ge1\) 和两两不同的非负整数 \(h_1,\ldots,h_k\)。对一个实值有界序列 \(a\)，称
+\begin{equation}\label{n2:eq:ordinary-shift-correlation}
+ C_a(N;h_1,\ldots,h_k)=\frac1N\sum_{n=1}^N\prod_{j=1}^k a(n+h_j)
+\end{equation}
+为这些移位的 \(k\) 点相关平均，其中 \(N\) 为正整数。\(k=1\) 时，固定移位只改变和的有限个端点项。\(k=2\) 时即使均值已知，相关仍可能很大。例如周期序列 \(a(n)=(-1)^{n-1}\) 的均值为零，而 \(a(n)a(n+h)=(-1)^h\) 恒成立。
+
+\begin{conjecture}\label{n2:conj:chowla-correlation}
+ \term[Chowlacaixiang]{Chowla 猜想}[Chowla conjecture]\footnote{萨尔瓦达曼·乔拉（Sarvadaman Chowla，1907--1995）研究了解析数论中的特征和与算术函数的相关。}对 Liouville 函数的表述如下。对每个固定整数 \(k\ge1\) 和任意两两不同的固定非负整数 \(h_1,\ldots,h_k\)，当 \(N\to\infty\) 时，有 \(C_\lambda(N;h_1,\ldots,h_k)\to0\)。
+\end{conjecture}
+
+要求移位互异可以避免某些乘积恒为 \(1\)。例如若两个移位都取 \(h\)，它们给出的因子相乘就得到 \(\lambda(n+h)^2=1\)。对 \(\mu\) 的通常表述还包括无平方条件。给定指数 \(e_j\in\{1,2\}\)，只要至少一个 \(e_j=1\)，就猜想 \(N^{-1}\sum_{n\le N}\prod_j\mu(n+h_j)^{e_j}\to0\)。这时 \(e_j=2\) 指定 \(n+h_j\) 须无平方。
+
+\begin{example}\label{n2:exm:two-signs-liouville}
+ 固定正整数 \(h\)，取 \(\epsilon,\delta\in\{-1,1\}\)。等式
+ \[
+  \boldsymbol{1}_{\lambda(n)=\epsilon,\ \lambda(n+h)=\delta}
+   =\frac{(1+\epsilon\lambda(n))(1+\delta\lambda(n+h))}{4}
+ \]
+ 把符号对的频率化成两个一阶均值和一个二点相关。两个一阶均值由\cref{n2:prop:liouville-moebius-means}趋于零，所以四种符号对各占密度 \(1/4\) 当且仅当 \(C_\lambda(N;0,h)\to0\)。若观察三个位置，同样展开三个因子，其中会出现三项的乘积。它的均值需要另行估计。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1765 行。
+\subsection{短区间平均与对数平均}
+\label{n2:subsec:1104:03}
+
+取整数 \(2\le H\le X\)。\(\lambda\) 在 \((X,2X]\) 上的均值趋于零，在长度 \(H\) 的窗口 \((x,x+H]\) 上能否看出同样的抵消？Matomäki 与 Radziwiłł 证明，对实值乘法函数，只要窗口长度趋于无穷，绝大多数起点的局部均值都接近长区间均值。准确地说，设 \(f\) 是取值于 \([-1,1]\) 的乘法函数，\(H=H(X)\to\infty\)，\(H\le X\)。对每个 \(\varepsilon>0\)，满足
+\begin{equation}\label{n2:eq:mr-local-vs-long}
+ \left|\frac1H\sum_{x<n\le x+H} f(n)
+       -\frac1X\sum_{X<n\le2X} f(n)\right|>\varepsilon
+\end{equation}
+的整数 \(X<x\le2X\) 只有 \(o_\varepsilon(X)\) 个。在\cite[定理~1，第~1--2~页]{Matomaki-Radziwill-ShortIntervals}中取 \(\delta=\varepsilon/3\)，例外起点的比例至多为
+\[
+ O_\delta\!\left(\frac{(\log H)^{1/3}}{H^{\delta/25}}+\frac1{(\log X)^{1/50}}\right),
+\]
+这个比例趋于零。其余起点的偏差至多为 \(\delta+O((\log\log H)/\log H)\)。两处求和改用左开区间，只增加 \(O(1/H+1/X)\) 的误差，所以对充分大的 \(X\)，总偏差不超过 \(\varepsilon\)。
+
+\ProseParagraphBreak
+
+取 \(f=\lambda\) 或 \(\mu\) 时，长区间均值由\cref{n2:prop:liouville-moebius-means}趋于零。例如取 \(H=\lfloor\log\log(3X)\rfloor\)。对充分大的 \(X\)，\(\lambda\) 的长区间均值的模至多为 \(\varepsilon/2\)。在式\eqref{n2:eq:mr-local-vs-long}中也用精度 \(\varepsilon/2\)，便知除去 \(o_\varepsilon(X)\) 个起点后，每个短区间内两种 Liouville 符号的个数之差的绝对值都至多为 \(\varepsilon H\)。
+
+\ProseParagraphBreak
+
+考察这个局部均值的平方，就能看见短区间与二点相关的关系。设 \(a\) 是绝对值不超过 \(1\) 的实序列，记 \(B_X(d)=X^{-1}\sum_{X<n\le2X}a(n)a(n+d)\)，其中 \(X\) 为正整数。展开平方可得
+\begin{equation}\label{n2:eq:short-correlation-triangular}
+ \frac1X\sum_{X<x\le2X}\left|\frac1H\sum_{j=1}^H a(x+j)\right|^2
+ =\frac{B_X(0)}H+\frac2{H^2}\sum_{d=1}^{H-1}(H-d)B_X(d)+O(H/X).
+\end{equation}
+事实上，对 \(j=i+d\)，令 \(n=x+i\)，这对指标给出的和就在 \((X+i,2X+i]\) 上求 \(a(n)a(n+d)\) 的和。换回 \((X,2X]\) 时，两端合计至多改变 \(2i\) 项。对角线有 \(H\) 项，每个正偏移 \(d\) 有 \(H-d\) 项，负偏移的贡献相同。将端点误差相加并除以 \(XH^2\)，就得到 \(O(H/X)\)。
+
+\ProseParagraphBreak
+
+取 \(a=\lambda\) 及 \(H\to\infty,\ H=o(X)\)，由式\eqref{n2:eq:mr-local-vs-long}，给定 \(\varepsilon>0\)，除去 \(o_\varepsilon(X)\) 个起点后，局部均值的模都不超过 \(\varepsilon\)。在例外起点上其模也不超过 \(1\)，故式\eqref{n2:eq:short-correlation-triangular}左边至多为 \(\varepsilon^2+o_\varepsilon(1)\)。再令 \(\varepsilon\to0\)，左边便趋于零。这控制了许多偏移的加权和，而任一个固定偏移的权重随 \(H\) 增大趋于零。
+
+\ProseParagraphBreak
+
+另一种平均赋予小整数较大的权重。记 \(\mathcal H_N=\sum_{n=1}^N1/n=\log N+O(1)\)，称 \(\mathcal H_N^{-1}\sum_{n=1}^N a(n)/n\) 为序列 \(a\) 的\term[duishupingjun]{对数平均}[logarithmic average]。对集合的示性函数取对数平均，其极限（若存在）称为该集合的对数密度，上极限称为对数上密度。若 \(A(t)=\sum_{n\le t}a(n)=o(t)\)，部分求和给出
+\[
+  \sum_{n\le N}\frac{a(n)}n=\frac{A(N)}N+\int_1^N\frac{A(t)}{t^2}\,\mathrm dt
+  =o(\log N).
+\]
+最后一步可先固定 \(T\)，使 \(t\ge T\) 时 \(|A(t)|\le\varepsilon t\)，再将积分在 \(T\) 处分开。反过来，一个数列的对数平均即使趋于零，普通平均也可能没有极限。例如固定实数 \(t\ne0\)，有
+\[
+ \sum_{n\le N} n^{-1+it}
+  =\int_1^N u^{-1+it}\,\mathrm du+O_t(1)
+  =\frac{N^{it}-1}{it}+O_t(1)=O_t(1).
+\]
+第一步的误差由末项的模及 \(\int_1^\infty|(-1+it)u^{-2+it}|\,\mathrm du\) 控制。因此 \(n^{it}\) 的对数平均趋于零。普通平均由\cref{n2:prop:mean-archimedean-twist}等于 \(N^{it}/(1+it)+o(1)\)。将 \(e^{2\pi j/|t|}\) 和 \(e^{(2j+1)\pi/|t|}\) 分别向下取整作 \(N\)，取整使对数只改变 \(o(1)\)，故 \(N^{it}\) 分别趋于 \(1\) 和 \(-1\)。
+
+\ProseParagraphBreak
+
+对 Liouville 函数的二点相关，陶哲轩的定理允许只在右端为 \(x\) 的窗口里取对数平均。固定整数 \(0\le h_1<h_2\)，设窗口是 \((x/W(x),x]\)，其中 \(1<W(x)\le x\) 且 \(W(x)\to\infty\)。则有
+\begin{equation}\label{n2:eq:log-two-point-window}
+ \frac1{\log W(x)}
+    \sum_{x/W(x)<n\le x}\frac{\lambda(n+h_1)\lambda(n+h_2)}n\longrightarrow0 .
+\end{equation}
+这是\cite[定理~1.2]{Tao-LogChowla}在线性多项式 \(n+h_j\) 上的结论。窗口内权重之和为 \(\log W(x)+O(1)\)，因为 \(\sum_{n\le y}1/n=\log y+O(1)\) 对 \(y\ge1\) 成立。对于每个固定的正奇数 \(k\) 和两两不同的固定非负整数移位，陶哲轩与 Teräväinen 证明了
+\[
+ \frac1{\mathcal H_N}\sum_{n\le N}\frac{\lambda(n+h_1)\cdots\lambda(n+h_k)}n
+ \longrightarrow0 .
+\]
+见\cite[定理~1.1、注~1.2，第~999~页]{Tao-Teravainen-OddChowla}。原定理使用正整数常数项。有移位为零时，可将所有移位同时加一，换元后的两个加权和之差由 \(\sum_{n\ge1}(1/n-1/(n+1))\) 和端点项控制。对数二点定理和奇数阶定理均未给出一般四点对数相关的极限。
+
+% 纲要位置：数论计划纲要.md，第 1766 行。
+\subsection{动力系统的 Möbius 正交性}
+\label{n2:subsec:1104:04}
+
+在紧度量空间 \((Y,d)\) 上取一个同胚 \(T:Y\to Y\)。给定 \(y\in Y\) 和连续函数 \(F:Y\to\mathbb C\)，沿轨道记录观测值就得到测试序列 \(F(T^n y)\)。例如，在有限循环群 \(\mathbb Z/q\mathbb Z\) 上取 \(T(y)=y+1\)，这样恰能得到所有周期为 \(q\) 的序列（不要求 \(q\) 最小）。先证明 \(\mu\) 与每个这样的测试序列都正交。
+
+\begin{proposition}\label{n2:prop:mobius-periodic-orthogonal}
+ 设 \(w:\mathbb Z\to\mathbb C\) 具有正整数周期 \(q\)。则
+ \(\displaystyle \lim_{X\to\infty}\frac1X\sum_{n\le X}\mu(n)w(n)=0\)。
+\end{proposition}
+
+\begin{proof}
+ 将 \(w\) 按模 \(q\) 的剩余类展开，只须证明每一类的 \(\mu\) 和是 \(o(X)\)。取代表元 \(1\le a\le q\)，设 \(d=(a,q)\)、\(b=a/d\)、\(Q=q/d\)。条件 \(n\equiv a\bmod q\) 等价于 \(n=dm,\ m\equiv b\bmod Q\)，且 \((b,Q)=1\)。若有素数的平方整除 \(d\)，该类的和恒为零。若 \(d\) 无平方，则 \(\mu(dm)=\mu(d)\mu(m)\boldsymbol{1}_{(m,d)=1}\)。
+
+ 用模 \(Q\) 的特征正交关系展开 \(m\equiv b\bmod Q\) 的示性函数，只须对每个这样的特征 \(\chi\) 证明 \(u(m)=\mu(m)\chi(m)\boldsymbol{1}_{(m,d)=1}\) 具有零均值。其 Dirichlet 级数在 \(\Re s>1\) 上为
+ \[
+  G(s)=\frac1{L(s,\chi)}\prod_{p\mid d}(1-\chi(p)p^{-s})^{-1}.
+ \]
+ 由\cref{n2:thm:pnt-dirichlet-line}，\(1/L(s,\chi)\) 在直线 \(\Re s=1\) 的每一点附近全纯，当 \(\chi\) 为主特征时，这个倒数在 \(1\) 处有一个零点。每个附加因子在这条线上也全纯。令 \(G^*(s)=\overline{G(\bar s)}\)。系数 \(1+\Re u(m)\) 和 \(1+\Im u(m)\) 均非负，对应级数为
+ \(\zeta+(G+G^*)/2\) 和 \(\zeta+(G-G^*)/(2i)\)。两者扣除 \(1/(s-1)\) 后都满足\cref{n2:thm:pnt-tauber-boundary}的边界条件。减去常数序列的部分和 \(\lfloor x\rfloor\)，即知 \(\sum_{m\le x}u(m)=o(x)\)。取 \(x=X/d\)，对有限个特征和剩余类求和即得结论。
+\end{proof}
+
+\begin{example}\label{n2:exm:mobius-adding-machine}
+ 在 \(2\) 进整数 \(\mathbb Z_2\) 上取 \(T(y)=y+1\)。给定连续函数 \(F:\mathbb Z_2\to\mathbb C\) 和 \(\varepsilon>0\)，由紧性与一致连续性，可取 \(r\) 使模 \(2^r\) 同余的两点的函数值相差至多 \(\varepsilon\)。每个剩余类选一个代表元，将该类上函数值都改为代表元处的值，所得函数记为 \(F_r\)。对每个 \(y\)，序列 \(F_r(y+n)\) 具有周期 \(2^r\)，故由\cref{n2:prop:mobius-periodic-orthogonal}，它与 \(\mu\) 的乘积均值趋于零。将 \(F_r\) 换回 \(F\) 使均值改变至多 \(\varepsilon\)。令 \(\varepsilon\to0\)，得到对整个加一轨道的正交性。
+\end{example}
+
+轨道上的观测序列也可能没有周期。为了衡量同一系统中不同轨道有多容易区分，先固定距离 \(r>0\) 和观察步数 \(N\)。如果两个起点 \(u,v\) 在某一步 \(0\le j<N\) 满足 \(d(T^ju,T^jv)>r\)，就说它们在 \(N\) 步之内可以区分。记 \(s(N,r)\) 为能选出的起点的最大数目，要求每两个起点都可以这样区分。将起点 \(u\) 映到 \((u,Tu,\ldots,T^{N-1}u)\in Y^N\)，用各坐标距离的最大值度量两个像的距离。因 \(Y^N\) 紧，可用有限个半径为 \(r/2\) 的球覆盖，而每个球至多含一个所选起点的像，故 \(s(N,r)\) 有限。若对每个 \(r>0\) 都有 \(\limsup_{N\to\infty}N^{-1}\log s(N,r)=0\)，就称系统有\term[lingtuopushang]{零拓扑熵}[zero topological entropy]。上例中，平移不改变两点的 \(2\) 进距离，所以无论再观察多少步，\(s(N,r)=s(1,r)\)。
+\begin{conjecture}\label{n2:conj:sarnak-orthogonality}
+ 设 \(Y\) 是紧度量空间，同胚 \(T:Y\to Y\) 有零拓扑熵。\term[Sarnakcaixiang]{Sarnak 猜想}[Sarnak conjecture]\footnote{彼得·萨尔纳克（Peter Sarnak，1953 年生）研究了自守形式和算术序列的动力性质。}断言，对每个连续函数 \(F:Y\to\mathbb C\) 和每个 \(y\in Y\) 都有
+ \[
+  \frac1N\sum_{n\le N}\mu(n)F(T^ny)\longrightarrow0 \qquad(N\to\infty).
+ \]
+\end{conjecture}
+
+Frantzikinakis 与 Host 证明了一个有附加假设的对数版本。若系统具有零拓扑熵，且至多有可数多个遍历不变 Borel 概率测度，则对每个 \(F,y\) 和 \(v=\mu,\lambda\) 都有 \(\mathcal H_N^{-1}\sum_{n\le N}v(n)F(T^ny)/n\to0\)，见\cite[定理~1.1]{Frantzikinakis-Host-LogSarnak}。原文用 \(\log N\) 代替 \(\mathcal H_N\)，两者之比趋于 \(1\)。这里不变概率测度 \(\nu\) 的遍历性指，若可测集 \(A\) 与 \(T^{-1}A\) 的对称差的测度为零，就有 \(\nu(A)=0\) 或 \(1\)。该定理的平均带有权 \(1/n\)，上述猜想的平均则给每个整数同样的权重。
+
+% 纲要位置：数论计划纲要.md，第 1767 行。
+% 纲要题名：普通二点相关
+% 编写要求：写明引用结果的尺度和假设。
+\subsection{普通二点相关}
+\label{n2:subsec:1104:05}
+
+以 \(n,n+1\) 为例，普通二点相关给区间尾部 \((X/2,X]\) 约一半的总权重，对数平均只给它约 \((\log 2)/\log X\) 的总权重。两份 2026 年的预印本给出了普通平均的定量估计。一份估计 Liouville 函数在固定的一对仿射式上的相关，另一份估计相邻整数上的 Möbius 相关。
+
+\ProseParagraphBreak
+
+OpenAI 的预印本断言，存在绝对常数 \(c>0\)，对任意固定的整数 \(a_1,a_2\ge1,\ b_1,b_2\ge0\)，若 \(a_1b_2-a_2b_1\ne0\)，则对 \(X\ge3\) 有
+\begin{equation}\label{n2:eq:ordinary-binary-liouville}
+ \left|\sum_{n\le X}\lambda(a_1n+b_1)\lambda(a_2n+b_2)\right|
+ \ll_{a_1,a_2,b_1,b_2}\frac X{(\log X)^c}.
+\end{equation}
+见\cite[定理~1.1，第~3~页]{OpenAI-OrdinaryTwoPoint}。固定正整数 \(h\)，取 \(a_1=a_2=1,\ b_1=0,\ b_2=h\)，令 \(X=N\) 并将上式除以 \(N\)，便有 \(C_\lambda(N;0,h)\to0\)。由\cref{n2:exm:two-signs-liouville}，四种符号对各占自然密度 \(1/4\)。行列式条件也有具体含义。若取多项式 \(n,2n\)，则每一项 \(\lambda(n)\lambda(2n)=\lambda(2)=-1\)。此外，式\eqref{n2:eq:ordinary-binary-liouville}的隐常数可以依赖于这对多项式，且原文未保证其有效性。若要让移位 \(h\) 随 \(X\) 变化，还须控制常数对 \(h\) 的依赖。
+
+\ProseParagraphBreak
+
+一般乘法函数的二点相关也可以用前文的素数距离来研究。设 \(f_1,f_2\) 为绝对值不超过 \(1\) 的复值乘法函数。若其中至少一个函数 \(f\) 对每个固定的 Dirichlet 特征 \(\chi\) 都满足
+\[
+ \inf_{|t|\le N}\ \sum_{p\le N}\frac{1-\Re(f(p)\overline{\chi(p)}p^{-it})}{p}
+ \longrightarrow\infty\qquad(N\to\infty),
+\]
+则对固定的两个不同的非负整数移位 \(h_1,h_2\)，有 \(N^{-1}\sum_{n\le N}f_1(n+h_1)f_2(n+h_2)\to0\)，见\cite[式~(1.2)、定理~1.2，第~4~页]{OpenAI-OrdinaryTwoPoint}。对每个固定的 \(\chi\)，即使每次都在 \(|t|\le N\) 内重新挑选使 \(\chi(n)n^{it}\) 最接近 \(f\) 的频率，距离仍须趋于无穷。这里检验的频率范围远大于\cref{n2:thm:halasz-mean}中 \(T\le\log N\) 的范围。
+
+\ProseParagraphBreak
+
+对相邻的 Möbius 值，Lichtman 的预印本给出，对每个固定的 \(0<\varepsilon<1\)，
+\begin{equation}\label{n2:eq:ordinary-binary-moebius}
+ \left|\sum_{n\le X}\mu(n)\mu(n+1)\right|
+ \ll_\varepsilon \frac X{(\log X)^{1-\varepsilon}}\qquad (X\ge3),
+\end{equation}
+见\cite[定理~1.1，式~(1.4)]{Lichtman-BinaryChowla}。乘积只有在两个相邻整数都无平方时才可能非零，故这个估计说的是两者同号与异号的计数之差。与之相比，\(\lambda(n)\lambda(n+1)\) 的和计入了所有相邻整数对。本小节所引的两项定量估计都处理固定的两个线性多项式，未给出三个或更多互异移位的一般普通平均，见同文第~1~节。

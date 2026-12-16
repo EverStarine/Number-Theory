@@ -1,0 +1,109 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 7.4 二次范数方程
+% 纲要位置：数论计划纲要.md，第 416 行。
+
+\section{二次范数方程}
+\label{n1:sec:0704}
+
+对每个非平方整数 \(D>1\)，\(x^2-Dy^2=1\) 都有正整数解。把右端改为 \(-1\) 后，有时仍能解出整数 \(x,y\)，有时在取模时就会遇到矛盾。
+
+\ProseParagraphBreak
+
+对 \(D=2\)，\(1^2-2\cdot1^2=-1\)，将对应的 \(1+\sqrt2\) 平方就得到 \(3+2\sqrt2\)。对 \(D=3\)，若 \(x^2-3y^2=-1\)，则 \(x^2\equiv2\pmod3\)。整数的平方除以 \(3\) 只能余 \(0\) 或 \(1\)，所以这个方程没有整数解。\hyperref[n1:sec:0703]{前一节}已说明，若最短周期长为 \(\ell\)，在第一个周期的末项 \(a_\ell\) 之前截断，所得的 \(p_{\ell-1}+q_{\ell-1}\sqrt D\) 的范数为 \((-1)^\ell\)。本节要证明，若最短周期长为偶数，负 Pell 方程就没有整数解。
+
+\ProseParagraphBreak
+
+若右端换成任意非零整数 \(m\)，用范数一单位乘一个范数为 \(m\) 的解，所得仍是解。但已有的一组解未必能生成全部解。下面用一个有界区间找出必须分别取作起点的那些解。
+
+% 纲要位置：数论计划纲要.md，第 418 行。
+\subsection{负范数解与周期奇偶性的完整判据}
+\label{n1:subsec:0704:01}
+
+设 \(D>1\) 为非平方整数，在实嵌入下取 \(\sqrt D>0\)，写 \(R=\mathbb Z[\sqrt D]\)。解方程 \(x^2-Dy^2=-1\)，就是找 \(R\) 中范数为 \(-1\) 的单位。它的两个实嵌入异号。我们先固定第一个嵌入，在大于 \(1\) 的解中找最小者。
+
+\begin{theorem}[负 Pell 方程的周期判据]\label{n1:thm:negative-pell-parity}
+	设 \(D>1\) 是非平方整数，取 \(\sqrt D>0\)，令 \(R=\mathbb Z[\sqrt D]\)。设 \(\sqrt D\) 的简单连分数从 \(a_1\) 开始的最短周期长为 \(\ell\)，渐近分数记为 \(p_n/q_n\)（\(p_0=a_0,\ q_0=1\)）。方程 \(x^2-Dy^2=-1\) 有整数解当且仅当 \(\ell\) 为奇数。这时令
+	\[
+		\eta=p_{\ell-1}+q_{\ell-1}\sqrt D .
+	\]
+	则在 \(R\) 中，\(\eta\) 是大于 \(1\) 的最小负范数单位，\(\eta^2\) 是大于 \(1\) 的最小范数一单位。负范数方程的全部解由 \(x+y\sqrt D=\pm\eta^{2k+1}\)（\(k\in\mathbb Z\)）给出。
+\end{theorem}
+\begin{proof}
+	若有整数解，\(y=0\) 会给出 \(x^2=-1\)，而 \(x=0\) 会给出 \(Dy^2=1\)，两者都不可能。分别取绝对值，可设 \(x,y>0\)。任何公因子的平方都整除 \(1\)，所以 \(\gcd(x,y)=1\)。又因 \(x^2=Dy^2-1\ge 2y^2-1\ge y^2\)，有 \(x/y\ge1\)。因此 \(\sqrt D+x/y>2\)，且
+	\[
+		0<\sqrt D-\frac{x}{y}=\frac{1}{y^2(\sqrt D+x/y)}
+		<\frac{1}{2y^2}.
+	\]
+	由\cref{n1:thm:cf-legendre}，\(x/y=p_n/q_n\)；两边既约，分子和分母分别相等。由\cref{n1:lem:pell-convergent-norm}，其范数等于 \(-1\) 恰好要求 \(n+1\) 是 \(\ell\) 的倍数而且是奇数。这只有在 \(\ell\) 为奇数时才可能。反过来，\(\ell\) 为奇数时取 \(n=\ell-1\)，同一公式就给出范数为 \(-1\) 的 \(\eta\)。
+
+	范数为 \(-1\) 的元素 \(z=x+y\sqrt D>1\) 满足 \(\bar z=-z^{-1}\)，故 \(x=(z-z^{-1})/2>0,\ y=(z+z^{-1})/(2\sqrt D)>0\)。它已在上面考察的渐近分数中。对 \(\sqrt D\)，\(p_n\) 从 \(n=0\) 起严格递增，\(q_n\) 不减，这由 \(a_0\ge1,\ a_j\ge1\ (j\ge1)\) 和递推式可得。因此第一个可用指标 \(\ell-1\) 给出最小的 \(z\)。
+
+	以 \(\varepsilon\) 记大于 \(1\) 的最小范数一单位。由\cref{n1:thm:pell-all-solutions}，\(\eta^2=\varepsilon^h\) 对某个 \(h\ge1\) 成立。若 \(h\ge2\)，则 \(\eta\ge\varepsilon\)，两者范数不同，故严格大于。于是 \(1<\eta/\varepsilon<\eta\)，其范数为 \(-1\)，与最小性矛盾。故 \(h=1\)。任一负范数单位除以 \(\eta\) 即得范数一单位，必形如 \(\pm\varepsilon^k\)。反过来，每个 \(\pm\eta^{2k+1}\) 都在 \(R\) 中且范数为 \(-1\)，这也包括负指数。
+\end{proof}
+
+\begin{example}\label{n1:exm:negative-pell-34-41}
+	对 \(D=34\)，在整数部分 \(5\) 后，完全商依次为
+	\[
+		\frac{\sqrt{34}+5}{9},\quad
+		\frac{\sqrt{34}+4}{2},\quad
+		\frac{\sqrt{34}+4}{9},\quad
+		\sqrt{34}+5 .
+	\]
+	再走一步回到第一项，最短周期为 \(1,4,1,10\)。周期长为偶数，故 \(x^2-34y^2=-1\) 没有整数解，尽管 \((x,y)=(3/5,1/5)\) 是有理数解。对 \(D=41\)，整数部分为 \(6\)，接下来的完全商是 \((\sqrt{41}+6)/5,\ (\sqrt{41}+4)/5,\ \sqrt{41}+6\)，随后重复。周期 \(2,2,12\) 长为奇数。取 \([6;2,2]=32/5\)，果然有 \(32^2-41\cdot5^2=-1\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 419 行。
+\subsection{固定范数解的单位轨道}
+\label{n1:subsec:0704:02}
+
+以下取非零整数 \(m\)。方程 \(x^2-Dy^2=m\) 称为\term[guangyiPellfangcheng]{广义 Pell 方程}[generalized Pell equation]。将解写成 \(z=x+y\sqrt D\) 后，若一个解乘以某个范数一单位就能得到另一个解，便说它们属于同一个轨道。记 \(\varepsilon\) 为大于 \(1\) 的最小范数一单位。固定 \(L>0\)，先用符号将 \(z\) 变为正数，再除以适当的 \(\varepsilon^k\)，使它落在 \([L,\varepsilon L)\) 内。由于半开区间 \([\varepsilon^kL,\varepsilon^{k+1}L)\) 依次铺满正半轴，每个正数只落在其中一个区间内，由此得到各轨道的唯一代表。
+
+\begin{theorem}\label{n1:thm:pell-norm-orbits}
+	设 \(D>1\) 是非平方整数，\(m\in\mathbb Z\setminus\{0\}\)，\(\varepsilon\) 为 \(R=\mathbb Z[\sqrt D]\) 中大于 \(1\) 的最小范数一单位。置
+	\[
+		L=\sqrt{|m|/\varepsilon},\qquad U=\sqrt{|m|\varepsilon}.
+	\]
+	对范数一单位群 \(\{\pm\varepsilon^k:k\in\mathbb Z\}\) 的作用，方程 \(N(z)=m\) 的每个整数解轨道恰有一个代表 \(z=x+y\sqrt D\) 满足 \(L\le z<U\)。这些代表只有有限多个，并且可以在
+	\[
+		|x|\le (U+L)/2,\qquad |y|\le (U+L)/(2\sqrt D)
+	\]
+	内枚举整数对，再检验方程及半开区间条件，得到全部代表。
+\end{theorem}
+\begin{proof}
+	因 \(m\ne0\)，可先选唯一的符号使 \(z>0\)。由于 \(U=\varepsilon L\)，区间 \([\varepsilon^kL,\varepsilon^kU)\) 的右端恰是下一个区间的左端，并且只属于后一个区间。这些区间两两不交且覆盖正半轴。将 \(z\) 除以相应的 \(\varepsilon^k\) 即得所求代表。单位的逆仍在 \(R\) 中，故新解仍有整数坐标。同一轨道中的两个正代表之比是 \(\varepsilon\) 的幂，而 \([L,U)\) 中两数之比严格介于 \(\varepsilon^{-1}\) 和 \(\varepsilon\) 之间，故代表唯一。
+
+	在此区间内有 \(\bar z=m/z\)，所以
+	\[
+		2x=z+m/z,\qquad 2\sqrt D\,y=z-m/z .
+	\]
+	展开 \((U-z)(z-L)\ge0\)，再除以正数 \(z\)，得到 \(z+LU/z\le U+L\)。因 \(LU=|m|\)，上面两式右端的绝对值都不超过 \(U+L\)。分别除以 \(2\) 和 \(2\sqrt D\)，便得到枚举 \(x,y\) 的两个界。若 \(m>0\)，还可用 \(|z-m/z|\le U-L\) 进一步收紧 \(y\) 的界，因为 \(L\le z\le U\) 且 \(L\le m/z\le U\)。
+\end{proof}
+
+\begin{example}[范数为七的两条轨道]\label{n1:exm:pell-two-orbits-seven}
+	在 \(\mathbb Z[\sqrt2]\) 中取 \(m=7\)。这里 \(\varepsilon=3+2\sqrt2=(1+\sqrt2)^2\)，故 \(L=(\sqrt2-1)\sqrt7,\ U=(\sqrt2+1)\sqrt7\)。由于 \(m>0\)，代表满足 \(|y|\le(U-L)/(2\sqrt2)=\sqrt{7/2}<2\)。若 \(y=0\)，就须有 \(x^2=7\)。若 \(y=\pm1\)，则 \(x^2=9\)。两个实嵌入同为正，所以 \(x=3\)。所得 \(3+\sqrt2,\ 3-\sqrt2\) 均落在 \([L,U)\) 中，例如平方后比较便有 \(L<3-\sqrt2<3+\sqrt2<U\)。由代表的唯一性，全部解恰为
+	\[
+		x+y\sqrt2=\pm(3+\sqrt2)\varepsilon^k
+		\quad\text{或}\quad
+		x+y\sqrt2=\pm(3-\sqrt2)\varepsilon^k,\qquad k\in\mathbb Z .
+	\]
+	例如 \(13+9\sqrt2=(3+\sqrt2)\varepsilon\)，\(5+3\sqrt2=(3-\sqrt2)\varepsilon\)。这两组正整数解分别来自不同轨道。
+\end{example}
+
+若还要求 \(x,y\) 满足模 \(h\) 的同余条件，其中 \(h\ge2\)，可在每条轨道中分别筛选指数。有限环 \(R/hR\) 上乘以 \(\varepsilon\) 是一个置换，逆置换为乘以 \(\varepsilon^{-1}\)。因此，从任意一个代表出发反复乘以 \(\varepsilon\)，得到的剩余类从第一项起就按周期重复。只要检验一个周期内哪些指数使两个坐标都满足同余条件，再对相反数作同样检验，就能列出全部允许的指数。这里 \(x,y\) 是序 \(R\) 的基 \(1,\sqrt D\) 下的坐标。若改用最大序中的范数一单位，须核对乘积仍在 \(R\) 中。例如 \((3+\sqrt5)/2\) 是最大序的范数一单位，乘以它却会把 \(1\) 移出 \(\mathbb Z[\sqrt5]\)。
+
+\ProseParagraphBreak
+
+当 \(m=0\) 时，数域中非零元素的范数非零，故 \(x^2-Dy^2=0\) 只有解 \((0,0)\)。
+
+\ProseParagraphBreak
+
+对 \(Ax^2+Bxy+Cy^2=m\)，其中 \(A,B,C,m\) 都是整数，\(A>0,\ m\ne0\)，且判别式 \(\Delta=B^2-4AC\) 为正的非平方整数，也可以用保持二次型的整变换划分轨道。配方可知 \(z=(2Ax+By)+y\sqrt\Delta\) 的范数是 \(4Am\)。若 \(s,t\in\mathbb Z\) 满足 \(s^2-\Delta t^2=4\)，则 \(s^2\equiv B^2t^2\pmod4\)，故 \(s\equiv Bt\pmod2\)。于是
+\[
+	u=\frac{s+t\sqrt\Delta}{2}=\frac{s-Bt}{2}+t\,\frac{B+\sqrt\Delta}{2}
+\]
+属于序 \(\mathbb Z[(B+\sqrt\Delta)/2]\)，其中 \((B+\sqrt\Delta)/2\) 满足方程 \(X^2-BX+AC=0\)。因 \(u\bar u=1\) 且 \(\bar u=s-u\) 属于同一序，\(u\) 是其中的范数一单位。将 \(uz\) 写为 \((2Ax'+By')+y'\sqrt\Delta\)，比较系数得到
+\[
+	x'=\frac{s-Bt}{2}x-Cty,\qquad
+	y'=Atx+\frac{s+Bt}{2}y .
+\]
+由上述奇偶性，\(x',y'\) 仍为整数。乘以 \(\bar u\) 给出逆变换，而范数不变保证了二次型的值不变。关于这种变换及各轨道代表的取值范围，见\cite[式~(1.4)、定理~1.3]{Matthews-Robertson-Srinivasan}。

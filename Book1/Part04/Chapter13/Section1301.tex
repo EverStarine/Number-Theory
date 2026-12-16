@@ -1,0 +1,126 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 13.1 投射有限群与无限 Galois 对应
+% 纲要位置：数论计划纲要.md，第 675 行。
+
+\section{投射有限群与无限 Galois 对应}
+\label{n1:sec:1301}
+
+有限域 \(\mathbb F_{q^n}\) 在 \(\mathbb F_q\) 上的 Galois 群由算术 Frobenius \(F:x\mapsto x^q\) 生成。要指定一个自同构，只需给出 \(F\) 的指数模 \(n\) 的剩余类。换成整个代数闭包时，自同构在每个含 \(\mathbb F_q\) 的有限子域上的限制仍可用一个指数描述，但这些指数要相容。例如从 \(\mathbb F_{q^6}\) 限制到 \(\mathbb F_{q^2}\)，指数模 \(6\) 的类还要约化到模 \(2\)。
+
+\ProseParagraphBreak
+
+反过来，只要在这些含 \(\mathbb F_q\) 的有限子域上指定的自同构彼此相容，就可对任意元素选一个包含它的有限子域，在该子域上求出它的像。这样得到整个代数闭包上的自同构。以下用各有限层上的限制来定义 Galois 群的拓扑，并用这个拓扑辨认哪些子群由它们的不动域唯一确定。
+
+% 纲要位置：数论计划纲要.md，第 677 行。
+\subsection{逆极限拓扑与紧性}
+\label{n1:subsec:1301:01}
+
+设 \(L/K\) 是代数、正规且可分的扩张，记 \(G=\operatorname{Gal}(L/K)\)。用 \(E\) 遍历 \(L\) 中在 \(K\) 上有限 Galois 的子扩张。给定 \(L\) 的一个有限子集，将其中各元素及其在 \(K\) 上的共轭元一并添到 \(K\) 中，就得到包含这个有限子集的一个有限 Galois 层。两个有限 Galois 层的合成域仍是这样的层。
+
+\ProseParagraphBreak
+
+在直积 \(\prod_E\operatorname{Gal}(E/K)\) 中，只保留满足 \(g_{E'}|_E=g_E\)（\(E\subseteq E'\)）的族 \((g_E)_E\)，就得到这些有限群关于限制映射的逆极限。给每个有限群取离散拓扑，在直积中指定有限多个坐标的值，就得到一个基本开集。这样的开集与逆极限的交构成逆极限拓扑的一组基。
+
+\begin{theoremdefinition}\label{n1:prop:krull-inverse-limit}
+	对任意 Galois 扩张 \(L/K\)，限制自同构给出群同构
+	\[
+		\operatorname{Gal}(L/K)\longrightarrow
+		\varprojlim_{E}\operatorname{Gal}(E/K),\qquad
+		g\longmapsto(g|_E)_E ,
+	\]
+	其中 \(E\) 取遍有限 Galois 层，过渡映射是限制。给右侧各有限群取离散拓扑，逆极限是紧 Hausdorff 拓扑群。由上述同构在 \(\operatorname{Gal}(L/K)\) 上取得的拓扑称为 \term[Krulltuopu]{Krull 拓扑}[Krull topology]\footnote{克鲁尔（Wolfgang Krull，1899--1971），德国数学家，在无限 Galois 对应中引入了 Galois 群上的拓扑。}。对每个 \(E\)，投影到 \(\operatorname{Gal}(E/K)\) 都是满射。
+\end{theoremdefinition}
+\begin{proof}
+	若 \(g\) 在每一层都恒等，它在 \(L\) 上便恒等。反过来，给定相容族 \((g_E)_E\)，对 \(x\in E\) 定义 \(g(x)=g_E(x)\)。两次选择 \(E\) 可在合成域中比较，故定义一致。加法、乘法也可在一个共同的有限层内检验，且 \((g_E^{-1})_E\) 给出逆映射。这样便得到了群同构。
+
+	两个不同的点在某个坐标上不同，分别指定这一坐标的值就能用不交的开集将两点分开，故乘积空间是 Hausdorff 的。为证明紧性，只需证明每个具有有限交性质的闭集族都有公共点。这里有限交性质是说，任取有限多个成员，它们的交都非空。按包含关系排成链的这类族的并仍有有限交性质，因为有限多个成员必同时出现在链中的某一族内。由极大原理，可以把原来的闭集族扩充为极大的这类族。
+
+	固定一个坐标，按这个坐标的取值把乘积分成有限个既开又闭的柱集。至少有一个柱集与族中任意有限个闭集的交都相交，否则可以为每个柱集找到一个与之不交的有限交，再合并成一个空的有限交。按极大性，这个柱集属于该族，且因柱集两两不交只能选中一个。各坐标选中的取值合成一个点。该点的每个基本邻域只规定有限多个坐标，因此包含这些坐标对应的柱集的交。由有限交性质，这个邻域与族中每个闭集相交。闭性保证该点属于所有这些闭集。这就证明了乘积空间的紧性。逆极限由相容族所满足的限制等式定义，每个条件都是闭的，所以逆极限也紧。乘法与取逆逐坐标连续。
+
+	若 \(E\subset E'\)，\(E\) 的 \(K\)-自同构可逐个添加代数元而延拓成 \(E'\) 到代数闭包的嵌入。由 \(E'/K\) 正规、有限，其像是 \(E'\)。现在指定一个坐标 \(g_E\)。在乘积中，固定该坐标的条件与全部相容条件构成具有有限交性质的一族闭集。事实上，任取有限多个条件，可在涉及的有限层与 \(E\) 的合成域上，取 \(g_E\) 的延拓，再作限制。由紧性，全部条件有公共解，故给定 \(g_E\) 确能提升到 \(L\)。
+\end{proof}
+
+若一个拓扑群与一族有限离散群的逆极限拓扑同构，就称它为\term[tousheyouxianqun]{投射有限群}[profinite group]。这样的群都是紧 Hausdorff 群。各坐标投影之核的有限交是开正规子群，并构成单位元的邻域基。
+
+\ProseParagraphBreak
+
+反过来，设紧 Hausdorff 群 \(P\) 在单位元处有一组由开正规子群组成的邻域基。让 \(U\) 遍历全部开正规子群。开陪集覆盖 \(P\)，由紧性，每个 \(P/U\) 都是有限群。自然映射 \(P\to\varprojlim_U P/U\) 是单射，因为所有 \(U\) 的交只有单位元。一个相容族给出一族闭陪集，任取有限多个，它们都包含对应子群的交所给出的那个陪集。由紧性，这些闭陪集有公共点，故自然映射满射。它连续，且从紧空间映到 Hausdorff 空间，所以是同胚。
+
+\ProseParagraphBreak
+
+设 \(H\) 是投射有限群 \(P\) 的闭子群。它紧且 Hausdorff，取 \(H\cap U\) 就得到单位元处的开正规子群基，所以 \(H\) 也是投射有限群。若 \(N\) 是 \(P\) 的闭正规子群，商映射 \(q:P\to P/N\) 将开集 \(W\) 映为开集，因为 \(q^{-1}(q(W))=WN\) 是 \(W\) 的若干平移之并。因此 \(q(U)=UN/N\) 在商群中构成单位元处的开正规子群基。若 \(g\notin N\)，由 \(N\) 闭可取 \(U\) 使 \(gU\) 与 \(N\) 不交，于是 \(q(gU)\) 与 \(q(U)\) 不交。由平移可知任意两个不同的点都有不相交的邻域，故商群是 Hausdorff 的。它又是紧群 \(P\) 的连续像，所以 \(P/N\) 也是投射有限群。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Krull/
+
+% 纲要位置：数论计划纲要.md，第 678 行。
+\subsection{开子群和有限层}
+\label{n1:subsec:1301:02}
+
+对有限 Galois 层 \(E/K\)，记 \(N_E=\operatorname{Gal}(L/E)\)。在 \(g\) 的一个基本邻域内，只要求若干坐标与 \(g\) 的相应限制相同。若 \(E\) 是这些有限层的合成域，规定限制到 \(E\) 等于 \(g|_E\) 就同时满足这些条件。因此各陪集 \(gN_E\) 构成邻域基。每个 \(N_E\) 都是开正规子群，且 \(G/N_E\simeq\operatorname{Gal}(E/K)\)。
+
+\begin{proposition}\label{n1:prop:open-galois-subgroups}
+	设 \(L/K\) 为 Galois 扩张，赋予 \(G=\operatorname{Gal}(L/K)\) 以 Krull 拓扑。子群 \(H\) 开当且仅当它包含某个 \(N_E\)。每个开子群都闭且具有有限指数，反之每个闭的有限指数子群都开。开子群恰为 \(\operatorname{Gal}(L/F)\)，其中 \(F/K\) 是 \(L/K\) 内的有限子扩张，并有 \([G:H]=[F:K]\)。
+\end{proposition}
+\begin{proof}
+	开子群包含单位元的某个基本邻域 \(N_E\)；包含 \(N_E\) 的子群则是其开陪集之并。此时 \(H/N_E\) 是有限群 \(G/N_E\) 的子群，故 \(H\) 指数有限。其余各开陪集之并给出 \(H\) 的开补集。若反过来 \(H\) 闭且指数有限，其补集是有限个闭陪集之并，故 \(H\) 开。
+
+	对包含 \(N_E\) 的 \(H\)，由有限 Galois 对应取 \(F=E^{H/N_E}\)。一个 \(g\in G\) 固定 \(F\) 当且仅当其在 \(E\) 上的限制属于 \(H/N_E\)，故 \(\operatorname{Gal}(L/F)=H\)，其指数由有限对应给出。若已给定有限的 \(F/K\)，取包含 \(F\) 的有限 Galois 层 \(E\)，则 \(\operatorname{Gal}(L/F)\) 包含 \(N_E\)，从而开。
+\end{proof}
+
+取 \(L=\overline{\mathbb F}_q\)。在 \(E=\mathbb F_{q^n}\) 上，自同构由 \(F^a\) 的指数 \(a\bmod n\) 唯一确定。若 \(n\mid m\)，从 \(m\) 次层限制到 \(n\) 次层，就是将指数模 \(n\) 约化。所以
+\[
+	\operatorname{Gal}(\overline{\mathbb F}_q/\mathbb F_q)
+	\simeq\widehat{{}\mathbb Z}
+	=\varprojlim_{n\ge1}\mathbb Z/n\mathbb Z .
+\]
+\symidx{\(\widehat{{}\mathbb Z}\)：整数加法群的投射有限完备化}在这个同构下，固定 \(\mathbb F_{q^n}\) 的子群正是向 \(\mathbb Z/n\mathbb Z\) 投影的核，指数为 \(n\)。
+
+% 纲要位置：数论计划纲要.md，第 679 行。
+\subsection{子群的闭包与不动域}
+\label{n1:subsec:1301:03}
+
+对任意子群 \(H\subseteq G\)，记 \(L^H=\{x\in L:h(x)=x\ \text{对所有 }h\in H\}\)。每个元素 \(x\in L\) 的稳定子是开闭子群，因为它包含某个 \(N_E\)。因此固定 \(x\) 的条件由 \(H\) 传到其闭包 \(\overline H\)，从而 \(L^H=L^{\overline H}\)。反过来，若 \(g\notin\overline H\)，取基本邻域 \(gN_E\) 与 \(H\) 不交，则
+\[
+	g|_E\notin H_E,\qquad H_E=\{h|_E:h\in H\}\subseteq\operatorname{Gal}(E/K).
+\]
+由有限 Galois 对应，\(g|_E\) 必移动某个 \(x\in E^{H_E}\)。这个 \(x\) 被 \(H\) 固定。于是得到
+\begin{equation}\label{n1:eq:galois-fixed-field-closure}
+	\operatorname{Gal}(L/L^H)=\overline H .
+\end{equation}
+
+\begin{example}\label{n1:exm:dense-frobenius-powers}
+	在 \(\widehat{{}\mathbb Z}\) 中，规定指数模 \(n\) 的剩余类就得到一个基本开集。每个这样的开集都含有整数，故整数幂组成的子群 \(\langle F\rangle\) 稠密。它还是一个真子群。对 \(n=2^r m\)（\(m\) 为奇数），用中国剩余定理取 \(a_n\bmod n\)，使 \(a_n\equiv0\bmod 2^r,\ a_n\equiv1\bmod m\)。这些类在约化时相容。若它们来自一个整数 \(a\)，则对每个 \(r\) 都有 \(2^r\mid a\)。能被任意高的 \(2\) 的幂整除的整数只有 \(0\)，而在模 \(3\) 的分量上又须有 \(a\equiv1\bmod3\)，矛盾。所得自同构不属于 \(\langle F\rangle\)。此真子群与整个 Galois 群有相同的不动域 \(\mathbb F_q\)，也可直接由 \(x^q=x\) 看出。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 680 行。
+\subsection{离散连续模和有限层实现}
+\label{n1:subsec:1301:04}
+
+令 \(G\) 是投射有限群。给交换群 \(A\) 配上离散拓扑和 \(G\) 的连续左作用，若各 \(g\) 都作用为群自同构，就称 \(A\) 为\term[lisanlianxumo]{离散连续模}[discrete continuous module]。作用连续等价于每个 \(a\in A\) 具有开稳定子。事实上，在 \((1,a)\) 处取目标的开集 \(\{a\}\) 就得到必要性；反之，\((g\operatorname{Stab}(a))\times\{a\}\) 上作用映射恒等于 \(g a\)。
+
+\begin{proposition}\label{n1:prop:discrete-galois-finite-level}
+	设 \(A\) 是投射有限群 \(G\) 的离散连续模。每个 \(a\in A\) 的轨道有限，且
+	\(A=\bigcup_N A^N\)，其中 \(N\) 遍历开正规子群。若 \(r\ge1\)，每个连续映射 \(c:G^r\to A\) 都可写为一个映射
+	\((G/N)^r\to A^N\) 与商映射的复合。
+\end{proposition}
+\begin{proof}
+	有限群逆极限的各坐标投影的核，以及这些核的有限交，构成单位元的开正规邻域基。故 \(\operatorname{Stab}(a)\) 包含开正规子群 \(N\)。\(N\) 在紧群 \(G\) 中只有有限个陪集，从而 \(a\) 的轨道有限，且 \(a\in A^N\)。正规性还保证 \(A^N\) 对 \(G\) 稳定，作用经 \(G/N\) 分解。
+
+	由于 \(A\) 离散，\(c\) 在每一点的某个基本开邻域上为常值。这样的邻域可取为各坐标中开正规子群的陪集的乘积。由 \(G^r\) 紧，选取有限多个这样的邻域即可覆盖 \(G^r\)，所以 \(c\) 的像有限。把这些邻域涉及的开正规子群与固定各个像元素的开正规子群取交，得 \(N\)。若两个元组逐坐标模 \(N\) 相同，则包含其中一个的所选邻域也包含另一个。故 \(c\) 在两者上取值相同，且其值属于 \(A^N\)。
+\end{proof}
+
+例如，给 \(K\) 的可分闭包 \(K^{\mathrm{sep}}\) 的加法群和乘法群取离散拓扑。每个元素落在某个有限 Galois 层中，绝对 Galois 群 \(G_K=\operatorname{Gal}(K^{\mathrm{sep}}/K)\) 的作用便是连续的。\symidx{\(G_K\)：域 \(K\) 的绝对 Galois 群}由上面的命题，每个连续映射 \(G_K^r\to K^{\mathrm{sep}}\) 都只取有限多个值。计算它时，可取一个有限 Galois 扩张 \(E/K\)，使所有值都在 \(E\) 中，而自变量也只须知道在 \(E\) 上的限制。
+
+% 纲要位置：数论计划纲要.md，第 681 行。
+\subsection{无限 Galois 对应的证明}
+\label{n1:subsec:1301:05}
+
+由\eqref{n1:eq:galois-fixed-field-closure}可知，从闭子群出发，先取不动域再取固定该域的子群，能回到原来的闭子群。另一方向需从任意中间域 \(F\) 出发，证明对每个 \(x\in L\setminus F\)，都能找到一个固定 \(F\) 却移动 \(x\) 的自同构。
+
+\begin{theorem}[无限 Galois 对应]\label{n1:thm:infinite-galois-correspondence}
+	设 \(L/K\) 是 Galois 扩张，\(G=\operatorname{Gal}(L/K)\) 带 Krull 拓扑。映射 \(F\mapsto\operatorname{Gal}(L/F)\) 与 \(H\mapsto L^H\) 在所有中间域和所有闭子群之间给出互逆的反序双射。有限子扩张对应于开子群；Galois 子扩张对应于闭正规子群。后一情形有拓扑群同构 \(G/H\simeq\operatorname{Gal}(L^H/K)\)。
+\end{theorem}
+\begin{proof}
+	给定中间域 \(F\)，则 \(H=\operatorname{Gal}(L/F)\) 是所有 \(a\in F\) 的闭稳定子的交，故闭。扩张 \(L/F\) 也可分正规，因为每个 \(x\in L\) 在 \(F\) 上的最小多项式整除它在 \(K\) 上的最小多项式，其共轭根全部在 \(L\) 中。若 \(x\notin F\)，它在 \(F\) 上的次数大于 \(1\)。在 \(L/F\) 的某个含 \(x\) 的有限 Galois 层上，有限对应给出一个移动 \(x\) 的自同构。由\cref{n1:prop:krull-inverse-limit}，此自同构延拓到 \(L/F\)，故 \(x\notin L^H\)。这证明 \(L^H=F\)。从闭子群出发的另一方向已由\eqref{n1:eq:galois-fixed-field-closure}证明。包含关系反转可从定义直接读出，有限扩张的断言见\cref{n1:prop:open-galois-subgroups}。
+
+	若 \(H\) 闭且 \(F=L^H\)，则 \(g(F)=L^{gHg^{-1}}\)。所以 \(H\) 正规当且仅当所有 \(g\in G\) 都保持 \(F\)。若此条件成立，\(x\in F\) 的每个 \(K\)-共轭元都能在某个含 \(x\) 的有限 Galois 层中由自同构得到。把这个自同构延拓到 \(L\)，便知该共轭元形如 \(g(x)\)，因而在 \(F\) 中，这说明 \(F/K\) 正规；反过来，正规性也保证所有 \(g\) 保持 \(F\)。此时限制 \(G\to\operatorname{Gal}(F/K)\) 的核为 \(H\)。它连续，因为固定 \(F/K\) 的一个有限 Galois 层是 \(G\) 中的开条件。对 \(F/K\) 中的任一这样的层 \(E\)，复合限制 \(G\to\operatorname{Gal}(E/K)\) 满射，故像稠密。这个像又是紧空间在 Hausdorff 群中的紧子集，因而闭，故限制满射。所得 \(G/H\) 到 \(\operatorname{Gal}(F/K)\) 的连续双射由紧性和 Hausdorff 性即为同胚。
+\end{proof}

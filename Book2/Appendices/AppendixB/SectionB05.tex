@@ -1,0 +1,46 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2707 行。
+\section{不可约概率与无根概率}
+\label{n2:sec:B05}
+
+从 \(\mathbb F_q[T]\) 的全部 \(q^n\) 个 \(n\) 次首一多项式中等概率选取 \(f\)，其中 \(q\) 是素数幂，\(n\ge1\)。它不可约的概率有多大？它在 \(\mathbb F_q\) 中没有根的概率又有多大？若 \(n=3\)，这两个概率相同，因为三次多项式一旦可约，必有一次因子。在 \(\mathbb F_2\) 上，\hyperref[n2:sec:B04]{上一节}已经数出两个无根的首一三次多项式，占全部八个的四分之一。到了四次，两个不可约二次多项式的乘积也没有根。下面分别算出这两种概率，再看次数或常数域增大时，它们各怎样变化。
+
+\begin{proposition}\label{n2:prop:appb:irreducible-estimate}
+  设 \(q\) 是素数幂，\(n\ge1\)。次数恰好为 \(n\) 的首一不可约多项式数满足
+ \begin{equation}\label{n2:eq:appb:irreducible-count}
+ N_q(n)=\frac1n\sum_{d\mid n}\mu(d)q^{\,n/d}.
+ \end{equation}
+ 当 \(n=1\) 时，\(N_q(1)=q\)。对所有 \(q\) 和 \(n\ge2\)，有一致估计
+ \begin{equation}\label{n2:eq:appb:degree-error}
+ 0\le q^n-nN_q(n)\le 2q^{\lfloor n/2\rfloor}.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ \hyperref[n2:sec:B04]{上一节}对次数 \(m\) 的首一多项式求和，得到
+ \(q^m=\sum_{e\mid m}eN_q(e)\)。以 \(m=n/d\) 代入，乘 \(\mu(d)\) 后对 \(d\mid n\) 求和。固定 \(e\mid n\) 时，\(eN_q(e)\) 的系数为 \(\sum_{d\mid n/e}\mu(d)\)，仅在 \(e=n\) 时为一，其余都为零。这便证明了式~\eqref{n2:eq:appb:irreducible-count}。
+
+ 要估计误差，可直接回到带正项的次数恒等式。其中每项 \(eN_q(e)\le q^e\)，而 \(n\) 的真因子都不超过 \(\lfloor n/2\rfloor\)，于是
+ \[
+ q^n-nN_q(n)=\sum_{\substack{e\mid n\\e<n}}eN_q(e)
+ \le\sum_{1\le j\le\lfloor n/2\rfloor}q^j
+ \le\frac q{q-1}\,q^{\lfloor n/2\rfloor}.
+ \]
+ 最后用 \(q\ge2\)。当 \(n=1\) 时没有真因子，恒等式直接给出 \(N_q(1)=q\)。
+\end{proof}
+
+若固定 \(q\) 让 \(n\to\infty\)，不可约的概率 \(N_q(n)/q^n\) 渐近于 \(1/n\)，因而趋于零。若固定 \(n\) 而让 \(q\) 沿素数幂趋于无穷，同一个比值趋于固定数 \(1/n\)。例如 \(N_q(3)=(q^3-q)/3\)，代入 \(q=2,5\)，相应的不可约概率分别为 \(1/4,8/25\)。式~\eqref{n2:eq:appb:degree-error} 还给出了误差界。将不可约概率乘 \(n\) 后，它与一的差的绝对值至多为 \(2q^{-\lceil n/2\rceil}\)。
+
+\ProseParagraphBreak
+
+要判断 \(f\) 在 \(\mathbb F_q\) 中有没有根，只须考察 \(q\) 个一次因子 \(T-a\)。若要求 \(j\) 个指定的不同元素都是根，它们对应的一次因子两两互素，因而只须让这些因子的乘积整除 \(f\)。当 \(j\le n\) 时，余下的首一因子次数为 \(n-j\)，有 \(q^{n-j}\) 种选择。它仍可含有上述一次因子，因此计数包括指定的根为重根的情形。若 \(j>n\)，则没有选择。对 \(q\) 个整除条件作容斥，再除以 \(q^n\)，得
+\begin{equation}\label{n2:eq:appb:root-free}
+ \mathbb P\bigl(f(a)\ne0\ \text{对所有 }a\in\mathbb F_q\bigr)
+       =\sum_{j=0}^{\min(n,q)}(-1)^j\binom qj q^{-j}.
+\end{equation}
+在固定的 \(\mathbb F_q\) 上，只要 \(n\ge q\)，就可以用二项式定理将右边写成 \((1-1/q)^q\)。例如在 \(\mathbb F_2\) 上，对每个 \(n\ge2\)，恰有四分之一的 \(n\) 次首一多项式既不被 \(T\) 也不被 \(T+1\) 整除。若固定 \(n\) 让 \(q\) 增长，则当 \(q\ge n\) 时，式中保留到 \(j=n\)。对固定的 \(j\)，
+\[
+ \binom qj q^{-j}=\frac1{j!}\prod_{i=0}^{j-1}(1-i/q)
+      \longrightarrow\frac1{j!}.
+\]
+ 所以无根的概率趋于 \(\sum_{j=0}^n(-1)^j/j!\)。每个一次多项式都不可约，也都恰有一个根，故不可约概率为一，无根概率为零。二次或三次多项式一旦可约，必有一次因子，因此在这两个次数上，两种概率始终相同。四次多项式则可能无根而可约。例如 \((T^2+T+1)^2\) 在 \(\mathbb F_2\) 中没有根，却是一个二次多项式的平方。
+

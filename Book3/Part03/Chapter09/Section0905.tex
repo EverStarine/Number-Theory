@@ -1,0 +1,150 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 9.5 相对光滑性
+% 纲要位置：数论计划纲要.md，第 3191 行。
+
+\section{相对光滑性}
+\label{n3:sec:0905}
+
+导读中求出了 \(t^2=2\) 模七的一个根 \(3\)。能否找到一个模 \(49\) 的根，使它模七还是 \(3\)？这样的根必须形如 \(t=3+7u\)。代入后得到 \(t^2-2=7+42u+49u^2\)，因此只需解 \(1+6u\equiv0\pmod7\)。系数 \(6\) 是原式的导数 \(2t\) 在 \(3\) 处的值，模七可逆，所以有唯一的修正 \(u\equiv1\pmod7\)，得到 \(t\equiv10\pmod{49}\)。
+
+\ProseParagraphBreak
+
+模二的根 \(0\) 则无法提升到模四。任何提升都形如 \(t=2u\)，此时 \(t^2-2=4u^2-2\) 模四始终余二。这里导数在模二的根处为零，修正坐标无法改变误差。若需同时满足若干方程，修正量就要解一组线性方程。本节用相对微分及 Jacobian 矩阵表述这些条件。
+
+% 纲要位置：数论计划纲要.md，第 3193 行。
+% 纲要条目：Kähler 微分和余法序列
+\subsection{Kähler 微分与余法序列}
+\label{n3:subsec:0905:01}
+
+设 \(A\to B\) 是交换环同态，\(M\) 是 \(B\)-模。若加法映射 \(D:B\to M\) 在 \(A\) 的像上为零，且满足 \(D(bb')=bD(b')+b'D(b)\)，就称 \(D\) 为一个 \(A\)-\term[daozi]{导子}[derivation]。在以符号 \(\mathrm db\)（\(b\in B\)）为基的自由 \(B\)-模上施加这三组关系，所得的模称为相对 \term[Kahlerweifenmo]{Kähler 微分模}[module of Kähler differentials]，记为 \(\Omega_{B/A}\)。\footnote{埃里希·凯勒（Erich Kähler，1906--2000），德国数学家，研究复几何、微分系统与代数微分。}
+
+\ProseParagraphBreak
+
+指定 \(B\)-线性映射 \(\Omega_{B/A}\to M\) 等价于指定一个 \(A\)-导子：取 \(\mathrm db\mapsto D(b)\) 即可。特别地，若 \(P=A[x_1,\ldots,x_n]\)，可任意指定各个 \(D(x_i)\)，其余值由多项式的加法和乘法确定。因此 \(\Omega_{P/A}\) 是以 \(\mathrm dx_1,\ldots,\mathrm dx_n\) 为基的自由 \(P\)-模。
+
+\begin{proposition}\label{n3:prop:conormal-sequence}
+ 设 \(P\) 是 \(A\)-代数，\(I\subset P\) 是理想，\(B=P/I\)。有 \(B\)-模正合列
+ \begin{equation}\label{n3:eq:conormal-sequence}
+ I/I^2 \xrightarrow{\;\partial\;} \Omega_{P/A}\otimes_P B
+       \longrightarrow\Omega_{B/A}\longrightarrow 0,
+ \qquad \partial(f\bmod I^2)=\mathrm df\otimes1 .
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 两个 \(I\) 中元素的乘积求导后，每一项都有一个系数属于 \(I\)。所以 \(\partial\) 在 \(I^2\) 上为零，并且模 \(I\) 后有 \(\mathrm d(af)=a\,\mathrm df\)（\(a\in P,\ f\in I\)）；这说明箭头有定义且是 \(B\)-线性映射。任给 \(B\)-模 \(M\)，从 \(P\) 到 \(M\) 的 \(A\)-导子能降到 \(B\) 上，当且仅当它在 \(I\) 上为零。按微分模的泛性质，这正是对应的线性映射在 \(\partial(I/I^2)\) 上为零的条件。因此中间项模去这个像以后就得到 \(\Omega_{B/A}\)。
+\end{proof}
+
+称 \(I/I^2\) 为这个闭浸入的\term[yufamo]{余法模}[conormal module]。式~\eqref{n3:eq:conormal-sequence}称为\term[yufaxulie]{余法序列}[conormal sequence]，其中第一支箭头可能有核。例如在特征 \(p\) 的域 \(k\) 上，取 \(P=k[t],\,I=(t^p)\)。元素 \(t^p\bmod I^2\) 非零，却有 \(\mathrm d(t^p)=0\)。当 \(P=A[x_1,\ldots,x_n]\) 且 \(I\) 由 \(f_1,\ldots,f_c\) 生成时，在 \(B\) 上只须把 \(\mathrm df_i=\sum_j(\partial f_i/\partial x_j)\,\mathrm dx_j\) 置零，就得到 \(\Omega_{B/A}\) 的一个呈示。导子对可逆元满足 \(D(b^{-1})=-b^{-2}D(b)\)，故局部化与取微分模可交换；各仿射开集上的这些模由此黏合为态射 \(X\to S\) 的相对微分层 \(\Omega_{X/S}\)。
+
+% 纲要位置：数论计划纲要.md，第 3194 行。
+% 纲要条目：光滑态射的局部方程
+\subsection{光滑态射的局部方程}
+\label{n3:subsec:0905:02}
+
+设 \(C\) 是 \(A\)-代数，\(J\subset C\) 满足 \(J^2=0\)。沿 \(C\to C/J\) 提升一个 \(A\)-代数同态 \(B\to C/J\)，就是在保留各个剩余值的同时，把坐标选在 \(C\) 中，并使它们精确满足 \(B\) 的关系式。若任给这样的 \(C,J\) 和同态都存在提升，称 \(B\) 在 \(A\) 上\term[xingshiguanghua]{形式光滑}[formally smooth]。
+
+\ProseParagraphBreak
+
+若闭浸入 \(T_0\hookrightarrow T\) 的定义理想平方为零，就称它为平方零闭浸入。给定 \(X\to S\)，考虑任意这样的闭浸入、态射 \(T\to S\) 和相容的 \(S\)-态射 \(T_0\to X\)。形式光滑性要求 \(T\) 有一个开覆盖，使每个开集 \(U\) 上都有 \(S\)-态射 \(U\to X\) 延拓 \(U\times_T T_0\to X\)。局部有限呈示且形式光滑的态射称为\term[guanghuataishe]{光滑态射}[smooth morphism]。这个无穷小判据及其仿射表述见 \cite[Tag~02H6]{StacksProject}。
+
+\begin{proposition}[Jacobian 判据]\label{n3:prop:square-zero-jacobian}
+ 对局部有限呈示的态射 \(X\to S\)，光滑性等价于下列局部条件。对每个 \(x\in X\)，可在 \(S\) 中选一个含其像的仿射开集 \(\operatorname{Spec}A\)，再在逆像中取 \(x\) 的一个仿射开邻域，使该邻域的坐标环形如
+ \[
+    \bigl(A[x_1,\ldots,x_n]/(f_1,\ldots,f_c)\bigr)_g ,
+ \]
+ 其中 \(0\le c\le n\)，且偏导数矩阵 \((\partial f_i/\partial x_j)\) 的某个 \(c\) 阶子式在此环上可逆。\(c=0\) 时子式取一。
+\end{proposition}
+\begin{proof}
+ 先设有这组方程。任意提升各坐标为 \(a_j\in C\)，则 \(f_i(a)\in J\)。写修正量为 \(u_j\in J\)，因为 \(J^2=0\)，有精确等式
+ \[
+  f_i(a+u)=f_i(a)+\sum_j(\partial f_i/\partial x_j)(a)u_j .
+ \]
+ 选中的子式在 \(C/J\) 中可逆，故其任一提升在 \(C\) 中也可逆：若 \(bc=1+e,\ e\in J\)，则 \(bc(1-e)=1\)。同理 \(g(a)\) 可逆。把选中列以外的 \(u_j\) 置零，解对应的可逆线性方程组，便使所有 \(f_i(a+u)=0\)，且 \(g(a+u)\) 仍可逆。这就构造了提升。对一般的平方零闭浸入，两个概形的底空间相同，因而可逐点缩小到与上述仿射图相容的仿射开集，分别作出所需的局部提升。
+
+ 反过来，在所考察的点附近取一张仿射图，写其有限呈示坐标环为 \(B=P/I\)，其中 \(P=A[x_1,\ldots,x_n]\)，理想 \(I\) 有限生成。把形式光滑性用于平方零扩张 \(P/I^2\to B\) 和 \(\operatorname{Spec}B\) 的恒等态射。两环的素谱有相同的底空间，所以在给定点附近可选取基本开集 \(D(h)\)，使自然映射 \(B\to B_h\) 有提升 \(B\to(P/I^2)_h\)，其中 \(h\in P\)。在这个提升下，\(h\bmod I\) 的像模平方零理想后可逆，因而本身可逆。于是提升延拓为商映射 \((P/I^2)_h\to B_h\) 的截面 \(s:B_h\to(P/I^2)_h\)。对 \(a\in P\)，令
+ \[
+    D(a)=(a\bmod I^2)/1-s((a\bmod I)/1)\ \in (I/I^2)_h .
+ \]
+ 对乘积 \(ab\) 展开两个同态的差，含 \(D(a)D(b)\) 的一项为零，因为两个差值都在平方零理想中。剩下的两项正是 Leibniz 公式，所以 \(D\) 是取值于 \((I/I^2)_h\) 的 \(A\)-导子。对 \(a\in I\)，\(D(a)=(a\bmod I^2)/1\)，所以将式~\eqref{n3:eq:conormal-sequence}在 \(h\) 处局部化以后，导子对应的线性映射就是 \(\partial\) 的左逆。于是 \((I/I^2)_h\) 是自由模 \(B_h^n\) 的直和因子。
+
+ 这个直和因子有限生成且平坦。由有限自由模到这个因子的投影以补模为核，补模也有限生成，故这个因子有限呈示。由\cref{n3:prop:flat-fp-locally-free}，在给定点的局部环上，余法模是自由模。设余法模在此的秩为 \(c\)，从 \(I\) 的一组生成元中选 \(f_1,\ldots,f_c\)，使其像在剩余域上构成基。设该点在 \(P\) 中对应素理想 \(\mathfrak q\)。由 Nakayama 引理，所选元素生成局部化后的余法模，因此在 \(P_{\mathfrak q}\) 中 \(I=(f_1,\ldots,f_c)+I^2\)。此时 \(I\subset\mathfrak q P_{\mathfrak q}\)，所以 \(I^2\subset\mathfrak q I\)。因而有限模 \(I/(f_1,\ldots,f_c)\) 等于 \(\mathfrak q\) 乘这个模。再用一次 Nakayama 引理，就得 \(I=(f_1,\ldots,f_c)\)。将 \(\partial\) 的左逆张量到剩余域，所选的 \(c\) 个微分仍线性无关，所以偏导数矩阵有一个 \(c\) 阶子式在该点非零。理想 \(I\) 有限生成，可同时清去上述理想等式中的分母，再缩小到子式可逆的开集，即得所需呈示。
+\end{proof}
+
+在\term[Jacobianpanju]{Jacobian 判据}[Jacobian criterion for smoothness]\footnote{雅可比（Carl Gustav Jacob Jacobi，1804--1851），德国数学家，研究椭圆函数与行列式。}中选定一个可逆的 \(c\) 阶子式。式~\eqref{n3:eq:conormal-sequence}中的 \(c\) 条微分关系可以解出这个子式的 \(c\) 列所对应的坐标微分。因此其余 \(n-c\) 个坐标的微分构成相对微分模的一组基。平方零提升时，也可先任取这些坐标的修正量，再按所选子式解出其余修正量。这个自由选择的坐标数 \(n-c\) 正是相对微分模的秩，称为光滑态射在这张图上的\term[xiangduiweishu]{相对维数}[relative dimension]。
+
+% 纲要位置：数论计划纲要.md，第 3195 行。
+% 纲要条目：非分歧的条件
+\subsection{非分歧态射}
+\label{n3:subsec:0905:03}
+
+设已给定一个提升 \(h:B\to C\)。若 \(h'\) 是另一个提升，则 \(h'-h\) 取值在 \(J\) 中。经 \(B\to C/J\) 将 \(J\) 看成 \(B\)-模，两提升的差就是 \(A\)-导子；反过来，加上任意这种导子仍给出提升。因而两个提升之间的差异由 \(\operatorname{Hom}_B(\Omega_{B/A},J)\) 描述。
+
+\ProseParagraphBreak
+
+若每次提升至多有一个，称态射\term[xingshifeifenqi]{形式非分歧}[formally unramified]。在仿射情形，这一条件恰等价于 \(\Omega_{B/A}=0\)。微分模消失时，刚才的差必为零。反过来，对平方零扩张 \(B\oplus\Omega_{B/A}\to B\)，其中第二个直和项的乘积恒为零，同态 \(b\mapsto(b,0)\) 和 \(b\mapsto(b,\mathrm db)\) 都提升恒等映射。若提升唯一，则每个 \(\mathrm db\) 都为零。局部有限型且形式非分歧的态射称为\term[feifenqitaishe]{非分歧态射}[unramified morphism]。由于 \(\Omega_{B/A}\) 在有限型情形是有限生成的 \(B\)-模，判定一个点附近是否非分歧，只须检验微分模张量到该点的剩余域后是否为零：Nakayama 引理将这个条件还原为茎为零，而有限多个生成元的茎若都为零，就有一个开邻域使它们全为零。
+
+\ProseParagraphBreak
+
+例如，对任意满同态 \(A\to A/I\)，一个 \(A\)-代数同态从 \(A/I\) 出发时，其取值已由 \(A\) 的结构映射决定，所以闭浸入都是非分歧态射。但是取 \(A=\mathbb Z,\ I=(p)\)，恒等映射 \(\mathbb F_p\to\mathbb F_p\) 沿 \(\mathbb Z/p^2\to\mathbb F_p\) 就没有提升，因为 \(p\) 在 \(\mathbb Z/p^2\) 中非零。
+
+% 纲要位置：数论计划纲要.md，第 3196 行。
+% 纲要条目：光滑态射的平坦性
+\subsection{光滑态射的平坦性}
+\label{n3:subsec:0905:04}
+
+当每个平方零提升问题都有唯一的解时，称态射\term[xingshipingzhan]{形式平展}[formally étale]。对概形可先要求提升局部存在，唯一性使它们在交集上一致，从而黏合。局部有限呈示且形式平展的态射称为\term[pingzhantaishe]{平展态射}[étale morphism]（\cite[Tag~02HM]{StacksProject}）。因此一个光滑态射若相对微分层为零，就是平展态射。在\cref{n3:prop:square-zero-jacobian}的局部方程中，此时 \(c=n\)，因为相对微分模在此自由且秩为 \(n-c\)。
+
+\ProseParagraphBreak
+
+一个 Noether 局部环 \((R,\mathfrak m,k)\) 若满足 \(\dim_k(\mathfrak m/\mathfrak m^2)=\dim R\)，称为\term[zhengzejubuhuan]{正则局部环}[regular local ring]。这里 \(\dim R\) 是素理想严格上升链的长度的上确界。由 Nakayama 引理，左端是极大理想所需的最少生成元个数。对于\subsecref{n3:subsec:0403:05}的整曲线闭点，局部环维数为一，因此这个定义恰好要求极大理想能由一个元素生成。在任意 Noether 局部环中，若极大理想中的元素 \(a_1,\ldots,a_c\) 满足：对每个 \(i\)，在模去 \(a_1,\ldots,a_{i-1}\) 的商环上乘以 \(a_i\) 都是单射，就称它们构成一条\term[zhengzexulie]{正则序列}[regular sequence]。下面要在纤维上辨认这样的序列。
+
+\begin{proposition}\label{n3:prop:etale-flat}
+ 平展态射是平坦态射。更一般地，光滑态射也是平坦态射。
+\end{proposition}
+\begin{proof}
+ 标准光滑呈示要从多项式环依次模去若干方程。为此先证明何时模去一个方程仍保持平坦。设 \((R,\mathfrak m)\to(D,\mathfrak n)\) 是 Noether 局部环之间的平坦局部同态，\(a\in\mathfrak n\)。若在闭纤维环 \(D/\mathfrak mD\) 上乘以 \(a\) 是单射，则 \(D/aD\) 在 \(R\) 上平坦。
+
+ 为应用\cref{n3:prop:flat-ideal-test}，取 \(R\) 的任一真理想 \(J\)。记 \(T=D/JD\) 和 \(\overline{\mathfrak m}=\mathfrak m/J\)。由于 \(D\) 在 \(R\) 上平坦，换底所得的 \(T\) 在 \(R/J\) 上平坦。因而对每个 \(i\ge0\) 有
+ \[
+   \mathfrak m^iT/\mathfrak m^{i+1}T
+      \simeq (\overline{\mathfrak m}^{\,i}/
+              \overline{\mathfrak m}^{\,i+1})
+             \otimes_{R/\mathfrak m}(D/\mathfrak mD).
+ \]
+ 右端的第一个因子是剩余域上的向量空间。在右端乘以 \(a\) 只作用于第二个因子，故在每一层上都是单射。若 \(az=0\) 在 \(T\) 中成立，逐层应用单射性便知 \(z\in\mathfrak m^iT\) 对所有 \(i\) 成立。因为 \(\mathfrak mD\subset\mathfrak n\)，且 \(T\) 是有限生成的 \(D\)-模，\term[Krulljiaodingli]{Krull 交定理}[Krull's intersection theorem]\footnote{沃尔夫冈·克鲁尔（Wolfgang Krull，1899--1971），德国数学家，研究理想论、赋值与局部环。}给出 \(\bigcap_i\mathfrak m^iT=0\)（\cite[Tag~00IP]{StacksProject}）。因此 \(ab\in JD\) 蕴含 \(b\in JD\)，即 \(aD\cap JD=aJD\)。由 \(D\) 的平坦性有 \(J\otimes_R D\simeq JD\)，再模去 \(a\)，就得到
+ \[
+   J\otimes_R(D/aD)\simeq JD/aJD\lhook\joinrel\longrightarrow D/aD .
+ \]
+ 对每个 \(J\) 都有这一单射，故 \(D/aD\) 在 \(R\) 上平坦。
+
+ 现在看\cref{n3:prop:square-zero-jacobian}的局部坐标环 \(B=(A[\mathbf x]/(f_1,\ldots,f_c))_g\)，记可逆的偏导数子式为 \(\Delta\)。取 \(A\) 中由各 \(f_i\) 和 \(g\) 的全部系数在素子环上生成的子环 \(A_0\)。它是有限生成的 \(\mathbb Z\)-代数，因而是 Noether 环。置
+ \[
+    B_0=\bigl(A_0[\mathbf x]/(f_1,\ldots,f_c)\bigr)_{g\Delta}.
+ \]
+ 因 \(\Delta\) 在 \(B\) 中已经可逆，\(B_0\otimes_{A_0}A\simeq B\)。故只须证明 \(B_0\) 在 \(A_0\) 上平坦。事实上，对任意 \(A\)-模 \(M\)，由张量积的结合律有 \(M\otimes_A B\simeq M\otimes_{A_0} B_0\)，故右边保持单射时左边也保持单射。
+
+ 取 \(\operatorname{Spec}B_0\) 的任一点，记它在 \(A_0[\mathbf x]\) 和 \(A_0\) 中对应的素理想为 \(\mathfrak q,\mathfrak p\)。令 \(R=(A_0)_{\mathfrak p}\)、\(D=A_0[\mathbf x]_{\mathfrak q}\)。多项式环自由，局部化保持平坦性，故 \(D\) 在 \(R\) 上平坦。闭纤维环 \(F=D/\mathfrak pD\) 是域 \(\kappa(\mathfrak p)\) 上多项式环在素理想处的局部化，因此是正则局部环（\cite[Tag~00OQ]{StacksProject}）。记其极大理想为 \(\mathfrak l\)。\(\Delta\) 在这一点的剩余域中可逆。
+
+ 各 \(f_i\) 的像都属于 \(\mathfrak l\)，且其微分在 \(\Omega_{F/\kappa(\mathfrak p)}\otimes_F(F/\mathfrak l)\) 中线性无关，因为它们的系数矩阵含有可逆子式 \(\Delta\)。微分将 \(\mathfrak l^2\) 映入 \(\mathfrak l\Omega_{F/\kappa(\mathfrak p)}\)，所以各 \(f_i\) 在 \(\mathfrak l/\mathfrak l^2\) 中的像也线性无关。它们可补成一组基，提升后得到 \(\mathfrak l\) 的一组极小生成元。在正则局部环中，这样的一组生成元构成正则序列（\cite[Tag~00NQ]{StacksProject}）。特别地，依次模去前面的方程后，下一项 \(f_i\) 在相应的闭纤维上仍是非零因子。
+
+ 从 \(D\) 开始，先取 \(a=f_1\) 应用开头的局部结论，再对 \(D/(f_1)\) 取 \(a=f_2\)，如此逐次模去全部方程。所得 \(D/(f_1,\ldots,f_c)\) 在 \(R\) 上平坦；若 \(c=0\)，直接使用 \(D\) 的平坦性即可。这个商环正是给定点处 \(B_0\) 的局部环。所有点都满足平坦性的局部判据，所以每个光滑局部模型都平坦。平展态射是其中相对维数为零的情形，故也平坦。
+\end{proof}
+
+\begin{example}\label{n3:exm:etale-quadratic}
+ 取 \(A=\mathbb Z[1/2]\)，\(B=A[t]/(t^2-2)\)。在 \(B\) 中 \(t\) 可逆，导数 \(2t\) 也可逆，所以这是一份秩二的有限平展代数。模七有两个不同的根 \(\pm3\)，其纤维环为 \(\mathbb F_7\times\mathbb F_7\)。模五没有根，纤维环为二次域 \(\mathbb F_{25}\)。两个纤维在各自剩余域上的有理点数不同；扩到代数闭包以后，它们都分成两个约化点。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3197 行。
+% 纲要条目：正则与相对光滑的区别
+\subsection{正则性与相对光滑性}
+\label{n3:subsec:0905:05}
+
+概形在一点正则，指该点的局部环正则。光滑性则是相对于底概形而言的。一个局部有限呈示态射 \(X\to S\) 光滑，当且仅当它平坦，且对每个 \(s\in S\)，纤维 \(X_s\) 在 \(\kappa(s)\) 上几何正则。这里几何正则指对于剩余域的每个有限生成域扩张，扩域后的纤维在各点都有正则局部环。这个判据见 \cite[Tag~01V8、038X]{StacksProject}。
+
+\begin{example}\label{n3:exm:ramified-regular-model}
+ 取奇素数 \(p\)，考察 \(B=\mathbb Z[t]/(t^2-p)\) 到整数谱上的族，即结构态射 \(\operatorname{Spec}B\to\operatorname{Spec}\mathbb Z\)。这个代数在 \(\mathbb Z\) 上自由，基为 \(1,t\)。多项式在 \(\mathbb Q\) 上不可约，故 \(B\) 是整环。在 \(p\) 上方的点 \(\mathfrak q=(p,t)\) 处，因 \(p=t^2\)，局部环的极大理想由 \(t\) 一个元素生成。又有素理想链 \((0)\subsetneq\mathfrak q\)，且 \(B\) 在 \(\mathbb Z\) 上整，素理想链中的严格包含收缩后仍严格，故该局部环的维数恰为一。它是正则局部环。
+
+ 但在 \(p\) 上方，纤维环为 \(\mathbb F_p[t]/(t^2)\)。试把纤维中的点 \(t=0\) 提升为 \(\mathbb Z/p^2\)-点，则 \(t\) 必须取 \(pa\) 的形式。其平方模 \(p^2\) 等于零，无法满足 \(t^2=p\)。这个平方零提升没有解，所以态射在 \(\mathfrak q\) 处不光滑。在 \(2p\) 可逆的开集上，\(2t\) 则处处可逆，态射在那里的限制是平展的。
+\end{example}
+
+即使底概形是域的谱，也要留意底域是否完美。设 \(k=\mathbb F_p(s)\)，\(s\) 是不定元，令 \(L=k[t]/(t^p-s)\)。因为 \(s\) 在 \(s=0\) 处的赋值为一，它不是 \(k\) 中的 \(p\) 次幂，而 \(t^p-s\) 对 \(s\) 在 \(\mathbb F_p[s][t]\) 中满足 Eisenstein 判据，故 \(L\) 是域。它作为零维局部环是正则的。取 \(C=k[t]/((t^p-s)^2)\) 及其中的平方零理想 \(J=(t^p-s)\)。若恒等映射 \(L\to C/J=L\) 有提升，则 \(t\) 的像形如 \(t+e,\ e\in J\)。在 \(C\) 中 \((t+e)^p-s=t^p-s\ne0\)，因而提升不可能存在。扩到 \(\bar k\) 后更可直接看到原因：\(L\otimes_k\bar k\simeq\bar k[u]/(u^p)\)，其中 \(u=t-\sqrt[p]{s}\)。这个例子同时说明了为何检查相对光滑时必须留心几何纤维的局部环。

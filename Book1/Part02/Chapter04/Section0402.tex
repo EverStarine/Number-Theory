@@ -1,0 +1,172 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 4.2 迹、范数与判别式
+% 纲要位置：数论计划纲要.md，第 254 行。
+
+\section{迹、范数与判别式}
+\label{n1:sec:0402}
+
+\(\mathbb Q(\sqrt5)\) 的两个复嵌入分别把 \(\sqrt5\) 送到 \(\sqrt5\) 和 \(-\sqrt5\)。将这两个像相加得到 \(0\)，相乘得到 \(-5\)。由根与系数的关系，两数之和的相反数是最小多项式 \(T^2-5\) 的一次项系数，两数之积是常数项。能否直接在数域里算出这个和与积？
+
+\ProseParagraphBreak
+
+把 \(\mathbb Q(\sqrt5)\) 看成以 \(1,\sqrt5\) 为基的向量空间。乘以 \(\sqrt5\) 后，第一个基向量变成 \(\sqrt5\)，第二个变成 \(5\)，因此乘法矩阵的两列分别是 \((0,1)^{\mathsf T}\) 和 \((5,0)^{\mathsf T}\)。这个矩阵的迹是 \(0\)，行列式是 \(-5\)，恰与上面的和与积相同。本节将证明，在有限可分扩张中，乘法矩阵的迹和行列式总能用嵌入来计算。对一组基，还可以把每两个基向量的乘积取迹，排成一个矩阵。它的行列式就是判别式。
+
+% 纲要位置：数论计划纲要.md，第 256 行。
+\subsection{乘法算子与共轭元公式}
+\label{n1:subsec:0402:01}
+
+\begin{definition}\label{n1:def:field-trace-norm}
+	设 \(L/K\) 为域的有限扩张，\(a\in L\)。以 \(m_a:L\to L\) 表示 \(K\)-线性映射 \(x\mapsto ax\)。称 \(\operatorname{Tr}_{L/K}(a)=\operatorname{tr}(m_a)\) 为 \(a\) 从 \(L\) 到 \(K\) 的迹，称 \(\operatorname{N}_{L/K}(a)=\det(m_a)\) 为它的范数。
+\end{definition}
+
+在不同的 \(K\)-基下，\(m_a\) 的矩阵彼此相似，故迹和行列式与所选的基无关。由 \(m_{a+b}=m_a+m_b\) 及 \(m_{ca}=c m_a\)（\(c\in K\)），迹是 \(K\)-线性的。由 \(m_{ab}=m_a m_b\)，范数具有乘法性。当 \(a\in K\) 时，\(m_a\) 就是把每个坐标乘以 \(a\)，故迹为 \([L:K]a\)，范数为 \(a^{[L:K]}\)。
+
+\begin{theorem}[迹与范数的共轭元公式]\label{n1:thm:conjugate-trace-norm}
+	设 \(L/K\) 为有限扩张，\(a\in L\)，\(f_a\in K[T]\) 为 \(a\) 的首一最小多项式。乘法算子 \(m_a\) 的特征多项式为
+	\begin{equation}\label{n1:eq:multiplication-charpoly}
+		\det(TI-m_a)=f_a(T)^{[L:K(a)]}.
+	\end{equation}
+	若 \(L/K\) 可分，固定 \(K\) 的一个代数闭包 \(\Omega\)，则
+	\begin{equation}\label{n1:eq:field-trace-norm-embeddings}
+		\operatorname{Tr}_{L/K}(a)=\sum_{\sigma}\sigma(a),\qquad
+		\operatorname{N}_{L/K}(a)=\prod_{\sigma}\sigma(a),
+	\end{equation}
+	其中 \(\sigma\) 遍历固定 \(K\) 的全部嵌入 \(L\to\Omega\)。
+\end{theorem}
+
+\begin{proof}
+	先在 \(K(a)\) 上考虑乘以 \(a\) 的算子，记 \(d=\deg f_a\)。把多项式 \(h\in K[T]\) 作用到 \(m_a\) 上，所得 \(h(m_a)\) 就是乘以 \(h(a)\) 的算子。它是零算子当且仅当 \(h(a)=0\)，因为将它应用到 \(1\) 上就得到 \(h(a)\)。因此算子的最小多项式是 \(f_a\)。由 Cayley--Hamilton 定理，\(f_a\) 整除这个算子的特征多项式。两者都是首一的，而且特征多项式的次数等于 \([K(a):K]=d\)，所以两者相等。
+
+	现在取 \(L\) 的一组 \(K(a)\)-基 \(u_1,\ldots,u_s\)，其中 \(s=[L:K(a)]\)。乘以 \(a\) 把每个 \(K(a)u_j\) 映入自身。限制在这个子空间上，\(m_a\) 在基 \(u_j,au_j,\ldots,a^{d-1}u_j\) 下的矩阵，与乘以 \(a\) 在 \(K(a)\) 的基 \(1,a,\ldots,a^{d-1}\) 下的矩阵相同。将这些基合并，所得矩阵由 \(s\) 个相同的对角块组成，故特征多项式为 \(f_a^s\)。
+
+	若 \(L/K\) 可分，\(f_a\) 的每个根恰好对应 \(K(a)\) 的一个 \(K\)-嵌入。按\cref{n1:thm:embedding-extension}，每个嵌入有 \(s\) 个到 \(L\) 的延拓。因此 \(f_a(T)^s=\prod_\sigma(T-\sigma(a))\)，因子按嵌入计数。令 \(n=[L:K]\)。特征多项式的 \(T^{n-1}\) 项系数为 \(-\operatorname{tr}(m_a)\)，常数项为 \((-1)^n\det(m_a)\)。同右端乘积的对应系数相比，分别得到迹等于各个像之和、范数等于各个像之积。
+\end{proof}
+
+对有限域扩张 \(L/K\)，记 \(q=|K|\)。固定 \(K\) 的各个嵌入正是 Frobenius 映射 \(x\mapsto x^q\) 的各个不同的幂，所以\eqref{n1:eq:field-trace-norm-embeddings}给出\eqref{n1:eq:finite-field-trace-norm}。再看数域的例子。取 \(\alpha=\sqrt[3]{2}\)，在 \(\mathbb Q(\alpha)\) 中选有序基 \(1,\alpha,\alpha^2\)。由 \(\alpha^3=2\)，乘以 \(\alpha\) 的矩阵为
+\[
+	A=\begin{pmatrix}0&0&2\\1&0&0\\0&1&0\end{pmatrix}.
+\]
+因此，乘以 \(1+\alpha\) 的矩阵是 \(I+A\)，其迹和行列式都是 \(3\)。也可用共轭值核验。\cref{n1:exm:cuberoot-two-action}中的三个根 \(u\) 满足 \(\prod_u(T-u)=T^3-2\)。比较 \(T^2\) 的系数，得 \(\sum_u u=0\)，所以 \(\sum_u(1+u)=3\)。再取 \(T=-1\)，左端是 \(-\prod_u(1+u)\)，右端为 \(-3\)，所以 \(\operatorname{N}_{\mathbb Q(\alpha)/\mathbb Q}(1+\alpha)=3\)。
+
+% 纲要位置：数论计划纲要.md，第 257 行。
+\subsection{迹配对的非退化性与可分性}
+\label{n1:subsec:0402:02}
+
+已知元素 \(x\) 的迹通常不足以决定 \(x\)。例如，在 \(\mathbb Q(\sqrt5)\) 中，\(0\) 和 \(\sqrt5\) 的迹都为零。若再将它们分别乘以 \(\sqrt5\) 后取迹，所得值分别为 \(0\) 和 \(10\)。这提示我们用乘积的迹来区分元素。对域的有限扩张 \(L/K\)，对称 \(K\)-双线性型
+\[
+	B(x,y)=\operatorname{Tr}_{L/K}(xy),\qquad x,y\in L
+\]
+称为这个扩张的\term[jipeidui]{迹配对}[trace pairing]。
+
+\begin{theorem}\label{n1:thm:trace-pairing}
+	设 \(L/K\) 为域的有限扩张。迹配对非退化当且仅当 \(L/K\) 可分。这里非退化是指，对每个非零 \(x\in L\)，都能找到 \(y\in L\) 使 \(B(x,y)\ne0\)。
+\end{theorem}
+
+\begin{proof}
+	双线性与对称性来自迹的线性和 \(L\) 的乘法。若 \(L/K\) 可分，由\eqref{n1:eq:field-trace-norm-embeddings}，迹是所有 \(K\)-嵌入之和。将它们限制到 \(L^\times\)，由\cref{n1:lem:independence-characters}知其和不恒为零。选 \(t\in L\) 使 \(\operatorname{Tr}_{L/K}(t)\ne0\)。对任何 \(x\ne0\)，取 \(y=t/x\) 即可。
+
+	反过来，若 \(L/K\) 不可分，底域的特征为某个素数 \(p\)。取 \(a\in L\) 使其在 \(K\) 上的最小多项式 \(f\) 有重根。因为 \(f\) 不可约，它的导数只能是零，所以 \(f(T)=h(T^p)\)。若 \(h\) 可约，代入 \(T^p\) 就会分解 \(f\)，故 \(h\) 不可约。又有 \(h(a^p)=0\)，所以 \(h\) 是 \(a^p\) 的最小多项式。令 \(D=K(a^p)\)、\(E=K(a)\)。由 \([E:K]=\deg f=p\deg h\) 与 \([D:K]=\deg h\) 得到 \([E:D]=p\)，于是 \(1,a,\ldots,a^{p-1}\) 是 \(E\) 的一组 \(D\)-基。
+
+	对 \(1\le j<p\)，考虑乘以 \(a^j\) 的算子。若 \(0\le k<p\)，写 \(j+k=mp+r\)，其中 \(0\le r<p\)，则 \(a^j a^k=(a^p)^m a^r\)。系数 \((a^p)^m\) 在 \(D\) 中，而 \(r\ne k\)，因为 \(r=k\) 会使 \(p\mid j\)。因此每个 \(a^k\) 的像在 \(a^k\) 处的坐标为零，乘法矩阵的对角元全为零。乘以 \(1\) 的矩阵的迹为 \(p=0\)。由于迹是 \(D\)-线性的，\(\operatorname{Tr}_{E/D}(z)=0\) 对一切 \(z\in E\) 成立。
+
+	怎样从 \(\operatorname{Tr}_{E/D}=0\) 推出 \(\operatorname{Tr}_{L/K}=0\)？先看把标量域缩小时，算子的迹怎样变化。设 \(V/U\) 为域的有限扩张，有限维 \(V\)-向量空间上的线性算子在一组基下的矩阵为 \((b_{ij})\)。固定 \(V\) 的一组 \(U\)-基，将向量的每个坐标按这组基展开。此时 \(b_{ij}\) 作用于第 \(j\) 个坐标，就是在 \(V\) 上乘以 \(b_{ij}\)。把矩阵的每个 \(b_{ij}\) 换成相应的乘法矩阵，就得到原算子的 \(U\)-线性矩阵。它的迹是各个对角块的迹之和，即 \(\sum_i\operatorname{Tr}_{V/U}(b_{ii})=\operatorname{Tr}_{V/U}(\sum_i b_{ii})\)。
+
+	对 \(x\in L\)，先将 \(m_x\) 的 \(E\)-矩阵按这种方式展开到 \(D\)。由于 \(\operatorname{Tr}_{E/D}\) 恒为零，所得 \(D\)-矩阵的迹为零。再从 \(D\) 展开到 \(K\)，得到的迹为 \(\operatorname{Tr}_{D/K}(0)=0\)。因此任一元素的迹均为零，取 \(x\ne0\) 时也找不到使 \(B(x,y)\ne0\) 的 \(y\)，所以迹配对退化。
+\end{proof}
+
+\begin{definition}\label{n1:def:tuple-discriminant}
+	设 \(L/K\) 为 \(n\) 次有限扩张。对 \(b_1,\ldots,b_n\in L\)，称
+	\[
+		\operatorname{disc}(b_1,\ldots,b_n)
+		=\det\bigl(\operatorname{Tr}_{L/K}(b_i b_j)\bigr)_{1\le i,j\le n}
+	\]
+	为这组元素关于 \(L/K\) 的\term[panbieshi]{判别式}[discriminant]。\symidx{\(\operatorname{disc}(b_1,\ldots,b_n)\)：一组元素关于给定扩张的判别式}
+\end{definition}
+
+在可分扩张中，这个行列式非零当且仅当 \(b_1,\ldots,b_n\) 是一组 \(K\)-基。若 \(\sum_i c_i b_i=0\) 是一个非平凡的线性关系，将等式乘以每个 \(b_j\) 再取迹，就得到矩阵各行之间的线性关系。若 \(b_1,\ldots,b_n\) 是一组基，矩阵将列向量 \((c_j)_j\) 送到 \((\operatorname{Tr}_{L/K}(b_i x))_i\)，其中 \(x=\sum_j c_j b_j\)。如果所得向量为零，\(x\) 与每个基向量的迹配对都为零，于是 \(x\) 与 \(L\) 的每个元素的迹配对也为零。由\cref{n1:thm:trace-pairing}，只能有 \(x=0\)，所以矩阵可逆。
+
+% 纲要位置：数论计划纲要.md，第 258 行。
+\subsection{塔式公式及基变换平方因子}
+\label{n1:subsec:0402:03}
+
+对域塔 \(K\subseteq M\subseteq L\)，若 \(L/K\) 有限可分，从 \(L\) 到 \(K\) 的迹可以对 \(L\) 的全部 \(K\)-嵌入求和。将这些嵌入限制到 \(M\)，在 \(M\) 上相同的嵌入归为一组。每组先求和，再对各组求和，就得到下面的迹公式。将求和换成求积，可以得到范数公式。
+
+\begin{proposition}[迹与范数的塔式公式]\label{n1:prop:trace-norm-tower}
+	设 \(K\subseteq M\subseteq L\) 是域塔且 \(L/K\) 有限可分。对任意 \(a\in L\)，有
+	\begin{align*}
+		\operatorname{Tr}_{L/K}(a)&=\operatorname{Tr}_{M/K}\bigl(\operatorname{Tr}_{L/M}(a)\bigr),\\
+		\operatorname{N}_{L/K}(a)&=\operatorname{N}_{M/K}\bigl(\operatorname{N}_{L/M}(a)\bigr).
+	\end{align*}
+\end{proposition}
+
+\begin{proof}
+	固定 \(K\) 的代数闭包 \(\Omega\)，取 \(K\)-嵌入 \(\tau:M\to\Omega\)。以 \(L\) 的一组 \(M\)-基写出 \(m_a\) 的矩阵，对其系数应用 \(\tau\) 后，迹与行列式分别取值为 \(\tau(\operatorname{Tr}_{L/M}(a))\) 和 \(\tau(\operatorname{N}_{L/M}(a))\)。由\eqref{n1:eq:multiplication-charpoly}，此矩阵的特征多项式为 \(\tau(f_a)^{[L:M(a)]}\)，其中 \(f_a\) 是 \(a\) 在 \(M\) 上的最小多项式。\(\tau(f_a)\) 的每个根给出 \(\tau\) 到 \(M(a)\) 的一个延拓，再按\cref{n1:thm:embedding-extension}各延拓 \([L:M(a)]\) 次到 \(L\)。所以该矩阵的特征根，按重数计，恰为所有满足 \(\sigma|_M=\tau\) 的 \(\sigma(a)\)。它们的和与积分别等于上述迹与行列式。最后对所有 \(\tau\) 求和或求积，\(\sigma:L\to\Omega\) 的每个 \(K\)-嵌入恰出现一次，再用\eqref{n1:eq:field-trace-norm-embeddings}即得结论。
+\end{proof}
+
+变换有序基时，迹配对矩阵的行和列都要改变。若一个新基向量是旧基向量的线性组合，求两个新基向量的迹配对时，须把两个线性组合都代入 \(\operatorname{Tr}_{L/K}(xy)\)。因此换基矩阵分别从左、右各出现一次，判别式也就乘上换基行列式的平方。
+
+\begin{proposition}\label{n1:prop:disc-change-basis}
+	设 \(L/K\) 为 \(n\) 次有限扩张，\(b_1,\ldots,b_n\) 为 \(L\) 的一组 \(K\)-基，\(c_j=\sum_{i=1}^n b_i a_{ij}\)，其中 \(A=(a_{ij})\) 为 \(K\) 上的 \(n\) 阶矩阵。则
+	\[
+		\operatorname{disc}(c_1,\ldots,c_n)
+		=(\det A)^2\operatorname{disc}(b_1,\ldots,b_n).
+	\]
+\end{proposition}
+
+\begin{proof}
+	设 \(B_{ij}=\operatorname{Tr}_{L/K}(b_i b_j)\)。由双线性，\(\operatorname{Tr}_{L/K}(c_j c_k)=\sum_{i,\ell}a_{ij}B_{i\ell}a_{\ell k}\)。因此新矩阵为 \(A^{\mathsf T}BA\)，两边取行列式即得。
+\end{proof}
+
+若 \(L=K(\theta)\) 是 \(K\) 的 \(n\) 次可分扩张，记 \(\theta\) 的全部共轭根为 \(\theta_1,\ldots,\theta_n\)。令 \(V_{ij}=\theta_i^{j-1}\)。由共轭元公式，\(\operatorname{Tr}_{L/K}(\theta^{j-1}\theta^{k-1})=\sum_i V_{ij}V_{ik}\)，所以幂基的迹配对矩阵为 \(V^{\mathsf T}V\)。相应的行列式为
+\begin{equation}\label{n1:eq:disc-power-basis}
+	\operatorname{disc}(1,\theta,\ldots,\theta^{n-1})
+	=\prod_{1\le i<j\le n}(\theta_j-\theta_i)^2.
+\end{equation}
+事实上，把第 \(i\) 行写成 \(1,X_i,\ldots,X_i^{n-1}\)。当 \(X_i=X_j\) 时，两行相同，故行列式被 \(X_j-X_i\) 整除。不同的 \(i<j\) 对应互不相伴的一次不可约因子，所以它们的乘积也整除行列式。乘积与行列式的总次数同为 \(n(n-1)/2\)，且两式中 \(X_2X_3^2\cdots X_n^{n-1}\) 的系数都为 \(1\)，所以二者相等。最后代入各个共轭根并平方，即得\eqref{n1:eq:disc-power-basis}。
+
+\begin{example}\label{n1:exm:cuberoot-two-disc}
+	取 \(L=\mathbb Q(\alpha)\)，其中 \(\alpha=\sqrt[3]{2}\)。它的三个像是 \(\alpha,\zeta\alpha,\zeta^2\alpha\)，其中 \(\zeta\) 是一个本原三次单位根。由 \(1+\zeta+\zeta^2=0\)，三个像之和为零；三个像的平方和也为零，因为 \(\zeta^4=\zeta\)。所以 \(\alpha,\alpha^2\) 的迹都为零。又因为 \(\alpha^3=2\)、\(\alpha^4=2\alpha\)，\(\alpha^3\) 的迹是 \(6\)，\(\alpha^4\) 的迹仍是零。因此在有序基 \(1,\alpha,\alpha^2\) 下，迹配对矩阵及其行列式为
+	\[
+		B=\begin{pmatrix}3&0&0\\0&0&6\\0&6&0\end{pmatrix},
+		\qquad \det B=-108.
+	\]
+	换成 \(1,\alpha,2\alpha^2\) 后，换基矩阵为 \(\operatorname{diag}(1,1,2)\)，所以判别式为 \(-432\)。两个数都是同一扩张 \(L/\mathbb Q\) 中有理基的判别式，相差换基行列式的平方。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 259 行。
+\subsection{实复签名与算术嵌入}
+\label{n1:subsec:0402:04}
+
+数域 \(K\) 的复嵌入中，像落在 \(\mathbb R\) 内的称为\term[shiqianru]{实嵌入}[real embedding]，记其数目为 \(r_1\)。其余嵌入在复共轭下两两配对，记对数为 \(r_2\)。有序对 \((r_1,r_2)\) 称为 \(K\) 的\term[qianming]{签名}[signature]。由\cref{n1:thm:embedding-extension}，\([K:\mathbb Q]=r_1+2r_2\)。\symidx{\((r_1,r_2)\)：数域的实嵌入数与非实共轭嵌入对数}
+
+\ProseParagraphBreak
+
+要判断迹配对中有哪些正、负平方项，可以先把它看成实数上的二次型。取 \(K\) 的一组有理基，并让展开式中的系数取实数。乘法仍按原有的基向量之间的乘法关系展开。所得实代数记为 \(\mathbb R\otimes_{\mathbb Q}K\)，称为把数域 \(K\) 的标量从 \(\mathbb Q\) 扩到 \(\mathbb R\)。
+
+\begin{theoremdefinition}\label{n1:prop:archimedean-coordinates}
+	设数域 \(K\) 的实嵌入为 \(\sigma_1,\ldots,\sigma_{r_1}\)，从每对非实嵌入中选一个 \(\tau_j\)。映射
+	\[
+		x\longmapsto
+		\bigl(\sigma_1(x),\ldots,\sigma_{r_1}(x),\tau_1(x),\ldots,\tau_{r_2}(x)\bigr)
+	\]
+	是从 \(K\) 到 \(\mathbb R^{r_1}\times\mathbb C^{r_2}\) 的单射，称为 \(K\) 的\term[suanshuqianru]{算术嵌入}[canonical embedding]。它延拓为实代数同构 \(\mathbb R\otimes_{\mathbb Q}K\simeq\mathbb R^{r_1}\times\mathbb C^{r_2}\)。扩张到实数后的迹配对有 \(r_1+r_2\) 个正平方项、\(r_2\) 个负平方项。因此 \(K/\mathbb Q\) 的任一有理基的判别式符号都是 \((-1)^{r_2}\)。
+\end{theoremdefinition}
+
+\begin{proof}
+	取本原元素 \(\theta\)，设 \(f\) 为其最小多项式，\(n=\deg f\)。在幂基 \(1,\theta,\ldots,\theta^{n-1}\) 下，两个元素相乘就是把它们对应的多项式相乘后除以 \(f\) 取余。把基的系数从有理数扩充到实数，这条乘法规则仍然不变，所以 \(\mathbb R\otimes_{\mathbb Q}K\simeq\mathbb R[X]/(f)\)。
+
+	在 \(\mathbb R[X]\) 中，\(f\) 分解为 \(r_1\) 个不同的一次因子和 \(r_2\) 个不同的不可约二次因子。对每个一次因子，在它的实根处取值，所得商域为 \(\mathbb R\)。对每个二次因子，在选定的一个非实根处取值，所得商域为 \(\mathbb C\)。若一个实多项式在这些点全部取零，它便被每个因子整除。各因子两两互素，同时取值的核因而是乘积理想 \((f)\)。所得商与目标的实维数同为 \(r_1+2r_2\)，故诱导的单射是实代数同构。它在 \(K\) 上的限制即题中映射，各个域嵌入皆为单射。
+
+	在这些坐标下，若 \(x\in K\) 的像为 \((t_i,z_j)\)，\eqref{n1:eq:field-trace-norm-embeddings}给出
+	\[
+		\operatorname{Tr}_{K/\mathbb Q}(x)=\sum_i t_i+2\sum_j\operatorname{Re}z_j,\qquad
+		\operatorname{N}_{K/\mathbb Q}(x)=\prod_i t_i\prod_j |z_j|^2.
+	\]
+	将迹配对按实双线性延拓，用 \(z_j=u_j+iv_j\) 写出其二次型，得 \(\sum_i t_i^2+2\sum_j(u_j^2-v_j^2)\)。从这个实对角式读出正、负平方项数。换到任何有理基，作为实基的换基行列式的平方为正，所以判别式的符号保持不变。
+\end{proof}
+
+取各实坐标 \(t_i\) 与各复坐标的实部 \(u_j\)、虚部 \(v_j\) 为坐标轴，采用通常的乘积测度 \(\prod_i\mathrm d t_i\prod_j\mathrm d u_j\,\mathrm d v_j\)。给定有理基 \(b_1,\ldots,b_n\)，以 \(S\) 表示其算术嵌入的实坐标列组成的矩阵。这些列张成的平行多面体体积为 \(\lvert\det S\rvert\)。上面求出的实坐标迹配对矩阵为对角矩阵 \(D\)，每个实嵌入贡献对角元 \(1\)，每对非实嵌入贡献 \(2,-2\)。基 \(b_1,\ldots,b_n\) 的迹配对矩阵为 \(S^{\mathsf T}DS\)，故
+\begin{equation}\label{n1:eq:archimedean-volume}
+	\lvert\det S\rvert=2^{-r_2}\sqrt{\lvert\operatorname{disc}(b_1,\ldots,b_n)\rvert}.
+\end{equation}
+例如在\cref{n1:exm:cuberoot-two-disc}中，\(\alpha=\sqrt[3]{2}\) 对应于 \((\alpha,\zeta\alpha)\in\mathbb R\times\mathbb C\)。数域的签名为 \((1,1)\)，判别式 \(-108\) 的符号与之相符，基 \(1,\alpha,\alpha^2\) 张成的平行六面体体积为 \(\sqrt{108}/2=3\sqrt3\)。

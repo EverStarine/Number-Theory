@@ -1,0 +1,58 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1284 行。
+
+\section{循环码}
+\label{n1:sec:B03}
+
+对\eqref{n1:eq:appB-seven-check}确定的七位码，如果把每个符号依次后移一格、末位移到首位，所得字还会通过原来的校验吗？可以把七个坐标当作七项系数，把移动的规则写成多项式乘法。
+
+\ProseParagraphBreak
+
+将字 \((c_0,\ldots,c_{n-1})\) 的最后一个符号移到开头，其余符号顺次后移。若长度为 \(n\) 的线性码 \(C\) 中每个字经这种移位仍在 \(C\) 中，就称 \(C\) 为\term[xunhuanma]{循环码}[cyclic code]。把这些符号用作多项式的系数，向后移一格就相当于乘以 \(X\)，再把 \(X^n\) 项移到常数项。这正是模 \(X^n-1\) 计算乘积。
+
+\begin{theoremdefinition}\label{n1:thm:appB-cyclic-ideal}
+	设 \(n\ge1\)，\(R_n=\mathbb F_q[X]/(X^n-1)\)。将行向量 \(c=(c_0,\ldots,c_{n-1})\) 对应到 \(c(X)=\sum_{j=0}^{n-1}c_jX^j\) 的剩余类，长度为 \(n\) 的循环码恰好对应于 \(R_n\) 的理想。每一个这样的码均由 \(X^n-1\) 的唯一首一因子 \(g\) 决定，称 \(g\) 为该码的\term[shengchengduoxiangshi]{生成多项式}[generator polynomial]。次数小于 \(n\) 的多项式 \(c(X)\) 属于该码当且仅当 \(g\mid c(X)\)。码的维数为 \(k=n-\deg g\)；若 \(k>0\)，则 \(g,Xg,\ldots,X^{k-1}g\) 的系数向量为一组基。
+\end{theoremdefinition}
+\begin{proof}
+	上述对应是向量空间同构。在 \(R_n\) 中，\(X^n=1\)，故乘以 \(X\) 恰好使坐标循环移动一格。一个子空间对乘以 \(X\) 封闭，就对乘以 \(X\) 的各次幂及其任意线性组合封闭，因而是理想。理想当然对乘以 \(X\) 封闭。
+
+	将理想沿商映射拉回 \(\mathbb F_q[X]\)，得到一个包含 \(X^n-1\) 的非零理想。多项式环是主理想整环，这个理想有唯一的首一生成元 \(g\)，且 \(g\mid X^n-1\)。反过来，任一这样的首一因子都给出一个包含 \((X^n-1)\) 的理想 \((g)\)，其像就是相应的循环码。每个剩余类均有唯一的次数小于 \(n\) 的代表（包括零多项式）。代表在拉回理想内当且仅当它在多项式环中能被 \(g\) 整除。故对非零码，每个码字都有唯一的表示 \(a(X)g(X)\)，其中 \(a=0\) 或 \(\deg a<n-\deg g\)。按 \(a\) 的各项展开即得所列基。零码对应于 \(g=X^n-1\)，维数为零。
+\end{proof}
+
+写
+\[
+	h(X)\coloneqq (X^n-1)/g(X).
+\]
+对任意字的代表 \(c(X)\)，有 \(h(X)c(X)=0\) 于 \(R_n\) 当且仅当 \(gh\mid hc\) 于 \(\mathbb F_q[X]\)。在多项式环中约去非零因子 \(h\)，所得条件正是 \(g\mid c\)。因此 \(h\) 称为\term[jiaoyanduoxiangshi]{校验多项式}[check polynomial]。由此得到的整除判据在 \(X^n-1\) 有重根时仍然成立。
+
+\begin{example}\label{n1:exm:appB-seven-cyclic}
+	在 \(\mathbb F_2[X]\) 中，多项式 \(g=X^3+X+1\) 在 \(0,1\) 处都不为零，故作为三次式不可约。令 \(\mathbb F_8=\mathbb F_2[\alpha]\)，其中 \(\alpha\) 是 \(g\) 的一个根。由 \(\alpha^3=\alpha+1\)，将 \(1,\alpha,\ldots,\alpha^6\) 依次写在基 \(1,\alpha,\alpha^2\) 下，得到
+	\[
+		1,\quad \alpha,\quad \alpha^2,\quad 1+\alpha,\quad
+		\alpha+\alpha^2,\quad 1+\alpha+\alpha^2,\quad 1+\alpha^2 .
+	\]
+	这七个元素的坐标列正是\eqref{n1:eq:appB-seven-check}中 \(H\) 的各列。任给一个字 \(c\)，其伴随式 \(Hc^{\mathsf T}\) 就是 \(c(\alpha)=\sum_{j=0}^6 c_j\alpha^j\) 的坐标列。因为 \(g\) 是 \(\alpha\) 的最小多项式，\(c(\alpha)=0\) 等价于 \(g\mid c(X)\)。此外，\(\alpha^7=1\)，可直接分解得到
+	\[
+		X^7-1=(X^3+X+1)(X^4+X^2+X+1)\qquad\text{于 }\mathbb F_2[X].
+	\]
+	于是这个 \([7,4,3]_2\) 码正是由 \(g\) 生成的循环码。原先矩阵给出的字 \(c=(0,0,1,1,0,1,0)\) 对应于 \(X^2+X^3+X^5=X^2g(X)\)，与整除判据吻合。
+\end{example}
+
+对长度为七的这个循环码，只须算 \(c(\alpha)\) 就能判定一个字是否满足校验。一般地，如果生成多项式的根中含有同一个元素的若干连续次幂，那么把这些根分别代入码字多项式，可得到一组约束其非零系数的线性方程。下面用这组方程排除重量太小的码字。
+
+\begin{proposition}[BCH 界]\label{n1:prop:appB-consecutive-zeros}
+	设 \(C\) 是 \(\mathbb F_q\) 上非零的长度 \(n\) 循环码，生成多项式为 \(g\)。设 \(\mathbb F_q\) 的一个扩域中有乘法阶为 \(n\) 的元素 \(\beta\)。若对某两个整数 \(b,\delta\)（\(2\le\delta\le n\)），元素 \(\beta^b,\beta^{b+1},\ldots,\beta^{b+\delta-2}\) 全是 \(g\) 的根，则 \(d(C)\ge\delta\)。
+\end{proposition}
+\begin{proof}
+	设有一个重量为 \(1\le w<\delta\) 的码字，其非零项为 \(a_iX^{j_i}\)（\(1\le i\le w\)），其中指数两两不同且在 \(0,\ldots,n-1\) 中。置 \(z_i=\beta^{j_i}\)。因 \(\beta\) 的阶为 \(n\)，\(z_i\) 两两不同且非零。码字多项式是 \(g\) 的倍数，故在给定的各个根处都取零值。取前 \(w\) 个根代入便得
+	\[
+		\sum_{i=1}^w (a_i z_i^b)z_i^\ell=0,\qquad 0\le\ell\le w-1 .
+	\]
+	以 \(a_i z_i^b\) 为未知量，系数矩阵的转置把一个次数小于 \(w\) 的多项式的系数列送到它在 \(z_1,\ldots,z_w\) 的取值列。若取值全零，由\cref{n1:lem:field-root-bound}可知多项式为零，故这个方阵可逆。所以各 \(a_i z_i^b=0\)，与 \(a_i\ne0\) 矛盾。
+\end{proof}
+
+在\cref{n1:exm:appB-seven-cyclic}中，\(\alpha^7=1\) 且 \(1,\alpha,\ldots,\alpha^6\) 互异，故其阶为 \(7\)。又有 \(g(\alpha^2)=g(\alpha)^2=0\)，这两个根是 \(\alpha\) 的连续两次幂，故由上述距离界有 \(d\ge3\)。另一方面，生成多项式 \(g\) 本身就是码字，恰有三个非零系数，故 \(d\le3\)。这就从多项式的根和系数重新得到了最小距离。
+
+\begin{example}\label{n1:exm:appB-repeated-root}
+	取 \(q=2,\ n=4\)，则 \(X^4-1=(X+1)^4\)。用 \(g_1=X+1\) 和 \(g_2=(X+1)^2\) 生成的两个循环码维数分别为 \(3\) 和 \(2\)，两者的生成多项式却都只有根 \(1\)。例如 \(c(X)=1+X\) 使 \(c(1)=0\)，但它不能被 \((X+1)^2\) 整除，故只属于前一个码。若 \(\operatorname{char}\mathbb F_q\) 不整除 \(n\)，则 \(X^n-1\) 与其导数 \(nX^{n-1}\) 互素，在分裂域内的根互异；这时检验 \(g\) 的每个根是否为 \(c\) 的根，就足以检验 \(g\mid c\)。
+\end{example}

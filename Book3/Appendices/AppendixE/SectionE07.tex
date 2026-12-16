@@ -1,0 +1,32 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：完成上同调
+\section{完成上同调}
+\label{n3:sec:E07}
+
+在模曲线上固定一个 \(p\) 处的层结构后，有些矩阵会把这条曲线送到另一层。例如将 \(p\) 进格的一条基向量乘以 \(p\)，就把原格换成指数为 \(p\) 的子格。为了让 \(\mathrm{GL}_2(\mathbb Q_p)\) 的所有矩阵都能在同一个上同调空间上作用，固定 \(p\) 以外的层，允许 \(p\) 处的层继续加深。对足够细的层，可以沿遗忘部分层结构的映射把已有的上同调类拉回。
+
+\ProseParagraphBreak
+
+取有限扩张 \(L/\mathbb Q_p\)，记其整数环为 \(\mathcal O\)，统一化元为 \(\varpi\)。固定 \(\mathrm{GL}_2(\mathbb A_f^p)\) 中的紧开子群 \(K^p\)，其中 \(\mathbb A_f^p\) 是略去 \(p\) 处的有限 adèle 环。令 \(K_p\) 遍历 \(\mathrm{GL}_2(\mathbb Q_p)\) 的紧开子群，记 \(Y(K_pK^p)\) 为相应的开模曲线。取充分小的 \(K_p\) 构成共尾系，遗忘部分层结构便给出曲线间的有限平展映射。先固定系数 \(\mathcal O/\varpi^s\)，沿这些映射拉回普通平展上同调，对层取正向极限。再沿系数约化取逆极限，所得空间称为\term[wanchengshangtongdiao]{完成上同调}[completed cohomology]：
+
+\begin{equation}\label{n3:eq:appe-completed-cohomology}
+ \widetilde H^i(K^p,\mathcal O)
+ =\varprojlim_{s}\ \varinjlim_{K_p}
+ H^i_{\mathrm{\acute et}}\bigl(Y(K_pK^p)_{\overline{\mathbb Q}},
+                                  \mathcal O/\varpi^s\bigr).
+\end{equation}
+对 \(s\) 的映射是降低系数精度。取定一个精度后，一个类可在某个有限层上表示；提高精度时，可以换到更细的层。最后才令 \(\widetilde H^i(K^p,L)=\widetilde H^i(K^p,\mathcal O)\otimes_{\mathcal O}L\)。对于模曲线的一次上同调，这确实是各层整上同调的正向极限先作 \(\varpi\) 进完成、再逆转 \(\varpi\) 所得的空间，见 \cite[第~5.1~节，式~(5.1.1)--(5.1.2)]{Emerton2011LocalGlobal}。
+
+\ProseParagraphBreak
+
+模曲线、降层映射以及以下的换层同构都定义在 \(\mathbb Q\) 上，故 Galois 作用与这些映射诱导的拉回交换。取 \(g\in\mathrm{GL}_2(\mathbb Q_p)\)。双陪集的右乘映射 \(r_g\) 把层 \(K_p\) 的曲线送到层 \(g^{-1}K_pg\) 的曲线。在正向极限中，拉回满足 \(r_g^*r_h^*=r_{gh}^*\)，所以得到左作用。固定精度时，从 \(K_p\) 层来的类被 \(K_p\) 固定。取逆极限后，每个精度仍有开子群固定该精度的约化，因此群作用连续。\hyperref[n3:sec:E08]{下一节}采用 Emerton 在 \cite[第~2~节、第~5.1~节及脚注~11]{Emerton2011LocalGlobal} 中的作用约定；若按该文所引 Carayol 的约定给群元素编号，则要把 \(g\) 换成 \((g^{-1})^{\mathsf t}\)。固定 \(K^p\) 时，\(\widetilde H^1(K^p,L)\) 是 \(\mathrm{GL}_2(\mathbb Q_p)\) 的可容许酉 Banach 表示，见同文第~5.1~节。
+
+\begin{example}\label{n3:exm:appe-zero-tower}
+ 先把模曲线换成有限点集 \(X_n=\mathbb Z/p^n\mathbb Z\)，层间取自然投影，系数取 \(\mathbb Z_p\)。此时 \(H^0(X_n,\mathbb Z/p^s\mathbb Z)\) 就是 \(X_n\) 上的函数。沿投影拉回并对 \(n\) 取并，得到 \(\mathbb Z_p\) 上所有取值于 \(\mathbb Z/p^s\mathbb Z\) 的连续函数。事实上，连续性使每一点都有一个函数为常数的剩余类邻域；由紧性可取有限子覆盖，再细分到同一模数 \(p^n\)。反过来，经过 \(X_n\) 分解的函数自然连续。
+
+ 对 \(s\) 取逆极限，所得空间便是 \(C(\mathbb Z_p,\mathbb Z_p)\)：将各个精度的值逐点提升得到唯一的 \(\mathbb Z_p\) 值函数，它模每个 \(p^s\) 的约化都连续，因而本身连续。恒等函数 \(x\mapsto x\) 是其中一个元素。它模 \(p^s\) 可在第 \(s\) 层表示，但没有一个有限层能同时表示它的所有精度。
+\end{example}
+
+\begin{example}\label{n3:exm:appe-circle-tower}
+ 对圆周覆盖塔 \(S^1\xleftarrow{\,z\mapsto z^p\,}S^1\leftarrow\cdots\) 取奇异上同调。定向圆周的基本圈绕行一次，经过覆盖映射后绕行 \(p\) 次，所以拉回在一次上同调上是乘 \(p\)。模 \(p^s\) 时连续拉回 \(s\) 次，每个类都变为零。于是在每个精度对层取正向极限，都已得到零模，再对精度取逆极限仍然为零。若在各层先取 \(\mathbb Z_p\) 系数，再沿乘 \(p\) 取正向极限，第 \(n\) 层的 \(a\) 对应 \(p^{-n}a\)，所有这样的子群的并是 \(\mathbb Q_p\)。这个正向极限尚未完成。每个 \(p^s\) 在 \(\mathbb Q_p\) 上都是可逆的，故模 \(p^s\) 的商全为零，取 \(p\) 进完成便得到零。
+\end{example}

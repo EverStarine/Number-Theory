@@ -1,0 +1,98 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 5.3 Dedekind 整环与离散赋值
+% 纲要位置：数论计划纲要.md，第 313 行。
+
+\section{Dedekind 整环与离散赋值}
+\label{n1:sec:0503}
+
+在 \(\mathbb Z_{(3)}\) 中，分母可以是任何不被 \(3\) 整除的整数。要判断 \(45/7\) 能被 \(3\) 的哪次幂整除，可将它写成 \(3^2(5/7)\)。\(5/7\) 和它的逆元 \(7/5\) 都在 \(\mathbb Z_{(3)}\) 中，所以 \(45/7\) 与 \(3^2\) 可以互相整除，因而生成同一个理想。
+
+\ProseParagraphBreak
+
+将数域整数环在非零素理想 \(\mathfrak p\) 处局部化以后，能否也用一个整数指数描述每个非零理想？第一步要找到生成局部环极大理想的一个元素 \(\pi\)，让它在这个局部环里起到 \(3\) 在 \(\mathbb Z_{(3)}\) 中的作用。第二步要证明，从任何非零非单位开始，反复除以 \(\pi\)，总能在有限次除法后得到一个单位。
+
+% 纲要位置：数论计划纲要.md，第 315 行。
+\subsection{一维正规 Noether 局部环的统一化元}
+\label{n1:subsec:0503:01}
+
+设 \(R\) 是整环。若 \(R\) 不是域，且每个非零素理想都是极大理想，就称 \(R\) 是一维整环。这也就是说，从零理想出发，一条严格递增的素理想链至多再有一项，而且确实有这样的链。整环的正规性是指它在分式域中整闭。
+
+\ProseParagraphBreak
+
+在 Noether 环中，任取一条理想升链，链中各理想的并仍是理想，因而有一组有限生成元。每个生成元都在链上的某一项中，且只有有限多个生成元，所以链上终有一项包含全部生成元。此后各项都等于这个并。因此，在证明由包含关系衡量的命题时，若有反例，可以取一个没有更大反例的理想。下面就用这个办法证明，每个真理想中都含有某些素理想的乘积。证明方法参见\cite[引理~3.8]{Milne-ANT}。
+
+\begin{lemma}\label{n1:lem:prime-product-contained}
+	设 \(R\) 为交换 Noether 环，\(J\subsetneq R\) 为理想。存在有限个包含 \(J\) 的素理想 \(\mathfrak p_1,\ldots,\mathfrak p_s\)，使 \(\mathfrak p_1\cdots\mathfrak p_s\subseteq J\)。
+\end{lemma}
+\begin{proof}
+	若有反例，由升链条件可取一个按包含关系极大的反例 \(J\)。若 \(J\) 为素理想，取一个因子 \(J\) 即可。故可取 \(a,b\notin J\) 使 \(ab\in J\)。理想 \(J+(a)\) 和 \(J+(b)\) 都严格大于 \(J\)，且都是真理想，例如 \(J+(a)=R\) 时两边乘以 \(b\) 就有 \(b\in J\)。由极大性，这两个理想分别包含一个所求的素理想乘积。把两个乘积再相乘，每个素因子都包含 \(J\)，而总乘积包含在 \((J+(a))(J+(b))\subseteq J\) 中，矛盾。
+\end{proof}
+
+\begin{definition}\label{n1:def:discrete-valuation-ring}
+	设 \(R\) 为局部整环，其极大理想为 \(\mathfrak m\ne0\)。若存在 \(0\ne\pi\in\mathfrak m\)，使每个非零 \(a\in R\) 都可写成 \(a=\pi^r u\)，其中 \(r\ge0\) 为整数且 \(u\in R^\times\)，则称 \(R\) 为\term[lisanfuzhihuan]{离散赋值环}[discrete valuation ring]，称这样的 \(\pi\) 为\term[tongyihuayuan]{统一化元}[uniformizer]。
+\end{definition}
+
+固定 \(\pi\) 后，若 \(\pi^r u=\pi^s w\) 且 \(r<s\)，约去 \(\pi^r\) 就得到 \(u=\pi^{s-r}w\in\mathfrak m\)，与 \(u\) 是单位矛盾。交换两种表示可同样排除 \(s<r\)，所以 \(r=s\)，再约去共同的幂便知 \(u=w\)。非零元是非单位恰在指数为正时成立，因此 \(\mathfrak m=\pi R\)。
+
+\begin{theorem}\label{n1:thm:local-dvr}
+	设 \(R\) 是极大理想为 \(\mathfrak m\ne0\) 的 Noether 局部整环。则 \(R\) 是离散赋值环当且仅当 \(R\) 一维且整闭。
+\end{theorem}
+\begin{proof}
+	先设 \(R\) 一维且整闭。要找出 \(\mathfrak m\) 的生成元 \(\pi\)，可以反过来找一个分式 \(x\) 使 \(x\mathfrak m=R\)，再取 \(\pi=x^{-1}\)。我们先把要求放宽到 \(x\notin R\) 且 \(x\mathfrak m\subseteq R\)。
+
+	取 \(0\ne a\in\mathfrak m\)。包含 \((a)\) 的素理想只能是 \(\mathfrak m\)。由\cref{n1:lem:prime-product-contained}，存在正整数 \(n\) 使 \(\mathfrak m^n\subseteq(a)\)。取最小的这样的 \(n\)，再取 \(y\in\mathfrak m^{n-1}\setminus(a)\)，其中 \(\mathfrak m^0=R\)。令 \(x=y/a\)。由 \(y\notin(a)\) 知 \(x\notin R\)，而 \(y\mathfrak m\subseteq\mathfrak m^n\subseteq(a)\) 给出 \(x\mathfrak m\subseteq R\)。
+
+	若 \(x\mathfrak m\subseteq\mathfrak m\)，就可以仿照有限模判据来检验 \(x\) 的整性。取 \(\mathfrak m\) 的一组有限生成元，写成列向量 \(w\)。因为每个生成元乘以 \(x\) 后仍在 \(\mathfrak m\) 中，存在系数在 \(R\) 中的矩阵 \(C\)，使 \((xI-C)w=0\)。左乘 \(xI-C\) 的伴随矩阵，得到 \(\det(xI-C)w=0\)。这里 \(w\) 至少有一个分量非零，而等式在 \(R\) 的分式域中成立，所以仍可推出 \(\det(xI-C)=0\)。这给出 \(x\) 在 \(R\) 上的首一方程，与整闭性及 \(x\notin R\) 矛盾。已知 \(x\mathfrak m\subseteq R\)，所以这个理想中必有元素在 \(\mathfrak m\) 外，它就是单位。故 \(x\mathfrak m=R\)，从而 \(\mathfrak m=x^{-1}R\)。取 \(\pi=x^{-1}\) 即得极大理想的一个生成元。
+
+	每个非零非单位元 \(c\) 都属于 \(\mathfrak m=\pi R\)，所以至少可除一次 \(\pi\)。如果始终得不到单位，就能一直除下去，并得到主理想的升链 \(cR\subseteq(c/\pi)R\subseteq(c/\pi^2)R\subseteq\cdots\)。由 Noether 性，相邻两项终将相等。若 \((c/\pi^{j+1})R=(c/\pi^j)R\)，则有 \(c/\pi^{j+1}=r c/\pi^j\)（\(r\in R\)）。约去非零的 \(c/\pi^{j+1}\) 就得到 \(1=r\pi\)，与 \(\pi\) 不是单位矛盾。所以反复除以 \(\pi\) 必在一个单位处停止。
+
+	反过来，若 \(R\) 是离散赋值环，任一非零真素理想中都有非零元 \(\pi^r u\)，其中 \(r>0\)。由素性，\(\pi\) 属于该理想，故它就是 \(\mathfrak m\)，从而 \(R\) 一维。将分式的分子分母各写成 \(\pi\) 的幂乘单位，可知若 \(z\in\operatorname{Frac}(R)\setminus R\)，则 \(z^{-1}\in\mathfrak m\)。若 \(z\) 满足首一方程 \(z^d+a_1z^{d-1}+\cdots+a_d=0\)，除以 \(z^d\) 就得 \(1=-\sum_{i=1}^d a_i z^{-i}\in\mathfrak m\)，矛盾。这证明了整闭性。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 316 行。
+\subsection{局部理想的阶函数}
+\label{n1:subsec:0503:02}
+
+设 \(F\) 是离散赋值环 \(R\) 的分式域，\(\pi\) 是统一化元。每个 \(x\in F^\times\) 唯一写成 \(x=\pi^n u\)，其中 \(n\in\mathbb Z\)、\(u\in R^\times\)。记 \(v(x)=n\)，并约定 \(v(0)=+\infty\)。另一统一化元和 \(\pi\) 生成同一主理想，它们相差一个单位，所以 \(v\) 与选择无关。直接相乘可得 \(v(xy)=v(x)+v(y)\)。若 \(x,y\ne0\)，从 \(x+y\) 中提出 \(\pi^{\min(v(x),v(y))}\)，余因子在 \(R\) 中，故 \(v(x+y)\ge\min(v(x),v(y))\)，相消为零时由上述约定解释。这样的函数称为\term[lisanfuzhi]{离散赋值}[discrete valuation]，这里按 \(v(\pi)=1\) 规范化，值群为 \(\mathbb Z\)。
+
+\begin{proposition}\label{n1:prop:dvr-ideals}
+	设 \(R\) 是离散赋值环，极大理想为 \(\mathfrak m=(\pi)\)。每个非零理想 \(I\subseteq R\) 唯一写成 \(I=\mathfrak m^r\)，其中 \(r=\min_{0\ne x\in I}v(x)\)。设 \(F\) 是 \(R\) 的分式域。\(F\) 的非零 \(R\)-子模 \(J\) 称为分式理想，如果存在 \(0\ne d\in R\) 使 \(dJ\subseteq R\)。所有这些分式理想恰为 \(\pi^nR\)，其中 \(n\in\mathbb Z\)。
+\end{proposition}
+\begin{proof}
+	非零整理想 \(I\) 中各非零元的赋值组成非空的非负整数集，故有最小值 \(r\)。取赋值为 \(r\) 的元素，它与 \(\pi^r\) 相差一个单位，故 \(\pi^rR\subseteq I\)。反过来，\(I\) 中每个元素都是 \(\pi^r\) 的倍数，所以两理想相等。不同的幂有不同的最小赋值，故表示唯一。
+
+	对分式理想 \(J\)，按定义取 \(0\ne d\in R\) 使 \(dJ\subseteq R\)。若 \(dJ=\pi^r R\)，则 \(J=\pi^{r-v(d)}R\)。反过来，\(n\ge0\) 时 \(\pi^nR\) 是非零整理想。若 \(n<0\)，乘以 \(\pi^{-n}\in R\) 便得到 \(R\)，所以 \(\pi^nR\) 也是分式理想。
+\end{proof}
+
+例如将 \(\mathbb Z\) 在 \((3)\) 处局部化。在 \(\mathbb Z_{(3)}\) 中，\(45/7\) 和 \(27/10\) 的 \(3\) 进赋值分别为 \(2,3\)。它们生成的理想就是 \(9\mathbb Z_{(3)}\)。这个局部环的剩余域为 \(\mathbb Z_{(3)}/3\mathbb Z_{(3)}\simeq\mathbb F_3\)。
+
+% 纲要位置：数论计划纲要.md，第 317 行。
+\subsection{Dedekind 性的局部—整体等价}
+\label{n1:subsec:0503:03}
+
+称一维整闭 Noether 整环为 \term[Dedekindzhenghuan]{Dedekind 整环}[Dedekind domain]\footnote{戴德金（Julius Wilhelm Richard Dedekind，1831--1916），德国数学家，发展了代数数域的理想理论。}。这里按一维的定义将域单独处理。如果一个 Dedekind 整环只有一个非零素理想，它已经是离散赋值环。接下来说明，从一般的 Dedekind 整环出发，固定一个非零素理想并局部化后，也能得到这种环。
+
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/
+\begin{theorem}\label{n1:thm:dedekind-local-criterion}
+	设 \(A\) 为不是域的 Noether 整环。则 \(A\) 是 Dedekind 整环当且仅当每个极大理想 \(\mathfrak m\) 处的局部环 \(A_{\mathfrak m}\) 都是离散赋值环。
+\end{theorem}
+\begin{proof}
+	若 \(A\) 是 Dedekind 整环，由\cref{n1:prop:localization-primes}的素理想对应，\(A_{\mathfrak m}\) 的素理想只有 \(0\) 和 \(\mathfrak m A_{\mathfrak m}\)。局部环的每个理想都是它在 \(A\) 中的收缩理想的扩张，故它也是 Noether 环。若分式 \(z\) 满足 \(A_{\mathfrak m}\) 上的首一方程，取一个 \(s\notin\mathfrak m\) 清去所有系数的分母。把方程乘以 \(s^d\)，其中 \(d\) 为方程次数，就得到 \(sz\) 在 \(A\) 上的首一方程。由整闭性，\(sz\in A\)，即 \(z\in A_{\mathfrak m}\)。于是可应用\cref{n1:thm:local-dvr}。
+
+	反过来，设每个 \(A_{\mathfrak m}\) 都是离散赋值环。若 \(0\ne\mathfrak p\subseteq\mathfrak m\) 为素理想，局部化所得非零素理想必等于 \(\mathfrak m A_{\mathfrak m}\)，收缩后得 \(\mathfrak p=\mathfrak m\)。因 \(A\) 不是域，这说明它一维。若 \(z\in\operatorname{Frac}(A)\) 在 \(A\) 上整，它也在每个 \(A_{\mathfrak m}\) 上整，故属于各 \(A_{\mathfrak m}\)。考虑分母理想 \(J=\{a\in A:az\in A\}\)。对每个 \(\mathfrak m\)，由 \(z\in A_{\mathfrak m}\) 得 \(J\) 中有一个元素在 \(\mathfrak m\) 外，故 \(J\) 不包含在任何极大理想中。于是 \(1\in J\)，即 \(z\in A\)。这就证明 \(A\) 整闭。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 318 行。
+\subsection{数域整数环的逐项验证}
+\label{n1:subsec:0503:04}
+
+\chapref{n1:ch:04}已经证明数域的整数环整闭且为 Noether 环。要把局部刻画应用于整数环，还须检验它的一维性。这个条件可以直接从整基读出。
+
+\begin{theorem}\label{n1:thm:integers-dedekind}
+	设 \(K\) 为数域，则 \(\mathcal O_K\) 是 Dedekind 整环。每个非零素理想 \(\mathfrak p\) 的剩余域 \(\mathcal O_K/\mathfrak p\) 都是有限域，局部环 \((\mathcal O_K)_{\mathfrak p}\) 是离散赋值环。
+\end{theorem}
+\begin{proof}
+	记 \(A=\mathcal O_K\)。由\cref{n1:cor:integers-integrally-closed-noetherian}，\(A\) 是整闭 Noether 整环。它不是域，因为 \(2\in A\) 而 \(1/2\notin A\)。给定非零素理想 \(\mathfrak p\)，取 \(0\ne a\in\mathfrak p\)。它的首一最小多项式有整数系数，且常数项 \(c\ne0\)。代入 \(a\) 得 \(c\in aA\subseteq\mathfrak p\)。由\cref{n1:thm:integral-basis-exists}，\(A/cA\) 是有限环，其商 \(A/\mathfrak p\) 因而是有限整环。在有限整环中乘以非零元是单射，也是满射，故该元有逆。这样 \(A/\mathfrak p\) 是域，\(\mathfrak p\) 极大。最后应用\cref{n1:thm:dedekind-local-criterion}得到局部断言。
+\end{proof}
+
+设 \(A=\mathcal O_K\)，\(\mathfrak p\) 为 \(A\) 的非零素理想。对 \(0\ne x\in K\)，记 \(v_{\mathfrak p}(x)\) 为离散赋值环 \(A_{\mathfrak p}\) 在其分式域 \(K\) 上给出的规范化赋值。\symidx{\(v_{\mathfrak p}(x)\)：数域元素在素理想处的规范化赋值}例如 \(v_{\mathfrak p}(x)=2\) 表示 \(xA_{\mathfrak p}=(\mathfrak p A_{\mathfrak p})^2\)。要恢复主理想 \(xA\)，须把所有非零素理想处的指数合起来。\hyperref[n1:sec:0504]{下一节}将把这项计算推广到任意非零理想。

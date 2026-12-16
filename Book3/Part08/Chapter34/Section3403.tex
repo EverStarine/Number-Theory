@@ -1,0 +1,102 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 34.3 shtuka 的几何
+
+\section{shtuka 的几何}
+\label{n3:sec:3403}
+
+记 \(\vartheta\) 为 \(T\) 在系数域中的像，另用 \(t\) 表示曲线坐标。Carlitz 模的公式 \(C_T=\vartheta+\tau\) 中，\(\tau\) 是取 \(q\) 次幂的算子。把 \(C_T\) 的作用写成乘以 \(t\) 后，Frobenius 线性化在生成元上的作用就由乘以 \(t-\vartheta\) 表示。这个一次多项式在 \(t=\vartheta\) 有一个零点，在无穷远处有一个极点。下面用线丛的两次修改记录这两处的变化，再将构造推广到向量丛。
+
+\subsection{向量丛的初等修改}
+\label{n3:subsec:3403:01}
+
+设 \(X/\mathbb F_q\) 是光滑、射影、几何连通的曲线。先在一个域 \(k\supseteq\mathbb F_q\) 上取点 \(x\in X(k)\)，记 \(X_k=X\times_{\mathbb F_q}k\)。秩 \(r\) 的向量丛在每个足够小的开集上都是自由模 \(\mathcal O^r\)。在 \(x\) 处取局部参数 \(u\) 和一组基，丛的完备茎便是 \(k((u))^r\) 中的格 \(\Lambda=k[[u]]^r\)。设两个丛已在 \(x\) 以外认同。它们在 \(x\) 处可以保留同一个一般纤维，却选取两个不同的格，这就称为在 \(x\) 处的\term[Heckexiugai]{Hecke 修改}[Hecke modification]。
+
+\ProseParagraphBreak
+
+例如在基 \(e_1,\ldots,e_r\) 中，用 \(ue_1,e_2,\ldots,e_r\) 生成的新格 \(\Lambda'\) 包含 \(u\Lambda\)，且 \(\Lambda/\Lambda'\simeq k\)。在整条曲线上，只须选纤维 \(E|_x\) 的一维商 \(L\)，令 \(E'=\ker(E\to i_{x*}L)\)，其中 \(i_x\) 是点 \(x\) 的嵌入。取一组基使商映射成为第一个坐标，就得到刚才的格。因此 \(E'\) 仍为秩 \(r\) 的丛。把丛缩小一步称为\term[fuchudengxiugai]{负初等修改}[lower elementary modification]；反过来，将 \(E\) 扩大到 \(E^+\) 并要求 \(E^+/E\) 在 \(x\) 处长为一，称为\term[zhengchudengxiugai]{正初等修改}[upper elementary modification]。
+
+\ProseParagraphBreak
+
+记 \(\deg E=\deg(\det E)\)，其中 \(\det E=\bigwedge^rE\)。在负修改的基中取最高外积，所得格恰为 \(u\det\Lambda\)，所以 \(\det E'=(\det E)(-x)\)。这说明负修改使次数减一，正修改使次数加一。在剩余域次数为 \(d\) 的闭点，长度一的商在定义域上有维数 \(d\)，相应的次数变化为 \(\pm d\)。
+
+\subsection{两条腿的 shtuka}
+\label{n3:subsec:3403:02}
+
+令 \(S\) 是 \(\mathbb F_q\) 概形，写 \(X_S=X\times_{\mathbb F_q}S\)。态射 \(x:S\to X\) 的图像记为 \(\Gamma_x\subset X_S\)，它是相对有效 Cartier 除子。对 \(S\) 上的一族修改，要求余核是 \(\Gamma_x\) 上的线丛推前到 \(X_S\) 所得的层。这份余核作为 \(S\) 上的模局部自由，因而平坦。沿 \(S'\to S\) 换底时，正合列保持正合，余核成为新图像上的线丛。
+
+\ProseParagraphBreak
+
+记 \(F_S\) 为 \(S\) 上的 \(q\) 次幂 Frobenius，置 \(\sigma=\operatorname{id}_X\times F_S\)。\symidx{\(\sigma^*E\)：沿参数概形的 Frobenius 拉回曲线上的丛}有了两个截面 \(x_\infty,x_0:S\to X\)，取 \(X_S\) 上秩 \(r\) 的向量丛和如下映射
+\begin{equation}\label{n3:eq:shtuka-two-legs}
+       E_0 \xrightarrow{\ j\ } E_1
+           \xleftarrow{\ i\ } E_2,\qquad
+       \theta:\sigma^*E_0\xrightarrow{\ \sim\ }E_2 .
+\end{equation}
+其中 \(j,i\) 都是单射。沿箭头 \(j\) 扩大一步，商支撑在 \(\Gamma_{x_\infty}\)；再从 \(E_1\) 缩小到 \(i(E_2)\)，商支撑在 \(\Gamma_{x_0}\)，两商均满足上述线丛条件。这组数据称为秩 \(r\) 的\term[shtuka]{右 shtuka}[right shtuka]。两个截面称为\term[shtukatui]{腿}[legs of a shtuka]，\(x_\infty\) 称为极腿，\(x_0\) 称为零腿。除去这两张图像，\(j^{-1}i\theta\) 将 \(\sigma^*E_0\) 与 \(E_0\) 认同。这里的拉回固定曲线坐标，只对参数概形作 Frobenius。\cite[第~17~页，定义~I.1]{Lafforgue-Chtoucas}
+
+\begin{example}\label{n3:exm:shtuka-carlitz-line}
+ 取 \(X=\mathbb P^1\)，仿射坐标记为 \(t\)。设 \(A=\mathbb F_q[T]\) 的生成元在系数域 \(L\) 中的像为 \(\vartheta\)，取 \(S=\operatorname{Spec}L\)。在 Carlitz 模 \(C_T=\vartheta+\tau\) 中，\(\tau\) 表示 \(q\) 次幂。在扭多项式环 \(M=L\{\tau\}\) 上定义 \(tP=P C_T\)，即在右边复合 \(C_T\)。这个作用与左乘系数相交换，故 \(M\) 成为 \(L[t]\) 模。因为 \(t^n\cdot1=C_T^n\) 的 \(\tau\) 次数为 \(n\)，首项系数为一，按次数逐项消去最高项可知，这些元素是 \(M\) 的一组 \(L\) 基。于是 \(M=L[t]e\)，其中 \(e=1\)。
+
+ 左乘 \(\tau\) 与右乘 \(C_T\) 相交换，并把左系数升至 \(q\) 次幂。由 \(te=\vartheta+\tau\) 得 \(\tau e=(t-\vartheta)e\)，所以半线性作用对应的 \(L[t]\) 线性映射 \(\sigma^*M\to M\) 在这组基下就是乘以 \(t-\vartheta\)。取 \(E_0=\mathcal O\)，\(E_1=\mathcal O(\infty)\)。自然包含 \(\mathcal O\hookrightarrow\mathcal O(\infty)\) 的商位于 \(\infty\)。取 \(E_2=\sigma^*\mathcal O=\mathcal O\)，第二个单射从 \(E_2\) 出发，乘以 \(t-\vartheta\) 后落入 \(\mathcal O(\infty)\)。这个截面在 \(t=\vartheta\) 有单零点；在无穷远处相对于局部基 \(t\)，它的系数是单位 \(1-\vartheta/t\)。因而此箭头的商只在 \(t=\vartheta\) 处，给出的正是极腿为 \(\infty\)、零腿为 \(\vartheta\) 的秩一 shtuka。
+\end{example}
+
+\subsection{修改的相对位置}
+\label{n3:subsec:3403:03}
+
+每条腿还带有整数数据，记录各个格方向变化了多少。在一个几何纤维上，设修改前后的完备格为 \(\Lambda,\Lambda'\)，将它们放在同一分式向量空间中。先乘以足够高的 \(u\) 次幂，把 \(\Lambda'\) 移入 \(\Lambda\)，再应用离散赋值环上的初等因子定理并移回，就能取基使
+\[
+    \Lambda'=\bigoplus_{a=1}^r u^{-\lambda_a}k[[u]]e_a,\qquad
+          \lambda_1\ge\cdots\ge\lambda_r .
+\]
+这里 \(k\) 为几何点的剩余域。初等因子的唯一性说明这个有序整数组是两格的内在量，称为\term[xiangduiweizhi]{相对位置}[relative position]。按这个符号，正、负初等修改分别有类型 \((1,0,\ldots,0)\) 与 \((0,\ldots,0,-1)\)。沿式~\eqref{n3:eq:shtuka-two-legs}的顺序，行列式满足
+\[
+     \det E_2\simeq(\det E_0)(\Gamma_{x_\infty}-\Gamma_{x_0}),
+     \qquad \det E_2\simeq\sigma^*\det E_0 .
+\]
+在几何纤维上，\(\sigma\) 对系数域作自同构，故保持次数。这说明任意长的修改链若要以 \(\sigma^*E_0\) 收尾，各步的次数变化之和必须为零。若两条腿重合，定义仍保留中间丛 \(E_1\)；如果两次修改相互抵消，合成映射也无法恢复曾选定的中间丛。
+
+\ProseParagraphBreak
+
+更一般地，给定一个递减整数组 \(\mu\)。规定位置以 \(\mu\) 为界，指几何点上的 \(\lambda\) 满足
+\[
+  \sum_{a=1}^{j}\lambda_a\le\sum_{a=1}^{j}\mu_a\quad(1\le j<r),
+  \qquad \sum_{a=1}^r\lambda_a=\sum_{a=1}^r\mu_a .
+\]
+各不等式可以在第 \(j\) 个外幂上检验，因为其中最大的分母次数恰是前 \(j\) 个 \(\lambda_a\) 的和。特别地，\(\lambda_1\le\mu_1,\ \lambda_r\ge\mu_r\)。令 \(b=\max(|\mu_1|,|\mu_r|)\)，必有 \(u^b\Lambda\subseteq\Lambda'\subseteq u^{-b}\Lambda\)。因此在一处寻找有界的格，只需求有限维空间 \(u^{-b}\Lambda/u^b\Lambda\) 中在乘以 \(u\) 下稳定的子空间，再核对上述外幂条件。初等负修改更为简单：对给定的丛和腿，只需在 \(r\) 维纤维中选一个超平面，参数空间为 \(\mathbb P^{r-1}\)。
+
+\subsection{shtuka 模叠的截断}
+\label{n3:subsec:3403:04}
+
+让 \(S\) 变化，并将保持两腿、两支单射及 \(\theta\) 的丛同构作为对象之间的同构，就得到\term[shtukamodie]{shtuka 模叠}[moduli stack of shtukas]。即便在秩一，\(\mathbb F_q^\times\) 中的每个标量也同时与两支箭头和 Frobenius 交换，给出对象的自同构。对式~\eqref{n3:eq:shtuka-two-legs}的两次初等修改，Drinfeld 的模叠定理断言，所得模叠是局部有限型的 Deligne--Mumford 叠；把每个对象映到它的两条腿，所得模叠到 \(X^2\) 的态射是光滑的，相对维数为 \(2(r-1)\)。若要加水平结构，取 \(X\) 的有限闭子概形 \(N\)，令两腿避开 \(N\)。在 \(N\times S\) 上两支修改都是同构，可以给 \(E_0\) 选一个与 Frobenius 认同相容的平凡化。忘掉该平凡化得到有限平展覆盖。\cite[定义~I.1--I.2 及其后的结论]{Lafforgue-Chtoucas}
+
+\begin{example}\label{n3:exm:shtuka-fixed-degree-unbounded}
+ 仍取射影直线，令两腿为 \(\infty,0\)。对每个 \(m\ge1\)，将\cref{n3:exm:shtuka-carlitz-line}中 \(\vartheta=0\) 的对象张量以定义在 \(\mathbb F_q\) 上的 \(\mathcal O(m)\)，再与在 \(\mathcal O(-m)\) 上各箭头均为恒等的图表取直和。张量时 \(\sigma^*\mathcal O(m)\simeq\mathcal O(m)\)，直和时新增的两个余核又都是零，故得到的正、负修改仍各长为一。起始丛 \(E_0=\mathcal O(m)\oplus\mathcal O(-m)\) 的次数恒为零，却有
+ \[
+           \dim_{\mathbb F_q}H^0(X,E_0)=m+1 .
+ \]
+ 事实上，第一项的截面是次数至多为 \(m\) 的多项式，第二项因次数为负而没有非零截面。在任何有限型参数族中，这个截面维数都有上界：由\subsecref{n3:subsec:1003:06}的上半连续性，截面维数小于 \(b\) 的开集随整数 \(b\) 增大而覆盖参数空间，拟紧性保证其中某一个开集已覆盖全空间。若固定次数为零的秩二模叠是拟紧的，就能用有限个有限型概形的平展图册覆盖它，在这些图册上分别取上界，便与 \(m+1\) 无界矛盾。
+\end{example}
+
+要得到有限型的开子叠，除固定 \(\deg E_0\) 外，还可以限制子丛的次数。在几何纤维上取与两支箭头相容的子丛 \(B_0\subset E_0,\ B_1\subset E_1\)，要求商无挠且两者的秩同为 \(s\)；相容意指 \(j(B_0)\) 与 \(i\theta(\sigma^*B_0)\) 都落在 \(B_1\) 中。取 Lafforgue 截断参数的值为零，则在这些子对象的滤过中，秩 \(s\) 的一项对应高度 \(\deg B_0-(s/r)\deg E_0\)。在每个滤过中依次连起这些点，并补上端点 \((0,0),(r,0)\)。给定一个上界多边形，要求所有这样的折线都在它的下方。Lafforgue 的截断定理说明，这个条件在固定次数的模叠中划出有限型开子叠；增大截断多边形可穷尽该次数的模叠。\cite[第~20--21~页，命题~I.3 及其后]{Lafforgue-Chtoucas}在上例中，第一直和因子本身给出秩一子对象，其高度为 \(m\)。因而任何固定的截断只会保留这族例子中的有限多个。
+
+\subsection{Hecke 对应与部分 Frobenius}
+\label{n3:subsec:3403:05}
+
+两条腿以外还能再作一次修改。固定避开水平与两腿的闭点 \(v\)，在 \(v\) 处改变丛的格，同时要求这项改变与 shtuka 的 Frobenius 认同相容。记下改变前后的两个对象，便有从修改数据到原模叠的两支投影。给定局部双陪集规定的修改类型后，这两支投影在腿避开其支撑的开集上都是有限平展的。沿一支投影拉回，再沿另一支取迹，就能把这次格的改变变为紧支撑平展上同调上的算子；连续做两次修改对应于两个 Hecke 算子的卷积。\cite[第~19--20~页，第~I.1c~节]{Lafforgue-Chtoucas}
+
+\ProseParagraphBreak
+
+另一种运算移动腿本身。从 \(E_1\) 开始读式~\eqref{n3:eq:shtuka-two-legs}，先缩小到 \(E_2=\sigma^*E_0\)（经 \(\theta\) 识别），再用 \(\sigma^*j\) 扩大到 \(\sigma^*E_1\)，便得到
+\[
+     E_1 \longleftarrow \sigma^*E_0
+         \longrightarrow \sigma^*E_1 .
+\]
+从 \(E_1\) 出发，第一次是沿 \(x_0\) 缩小，第二次是沿 \(F_X\circ x_\infty\) 扩大。这是因为沿 \(\operatorname{id}_X\times F_S\) 拉回 \(\Gamma_{x_\infty}\) 得到 \(\Gamma_{x_\infty\circ F_S}\)，而 \(x_\infty\circ F_S=F_X\circ x_\infty\)。若这两个图像不相交，就能交换次序。先以 \(E_1\) 为起点，只在 \(F_X\circ x_\infty\) 的图像附近换成 \(\sigma^*E_1\)，在其余地方沿用 \(E_1\)。两份丛在这些邻域的交上均与 \(\sigma^*E_0\) 认同，所以可以黏合。这给出一个同时包含 \(E_1\) 和 \(\sigma^*E_1\) 的中间丛，两个商分别支撑在移动后的极腿和原来的零腿上。这样就得到以 \(E_1\) 为起点的右 shtuka。
+
+\ProseParagraphBreak
+
+只移动零腿时，先在 \(E_1\) 中将 \(E_0\) 与 \(E_2\) 相交，得到 \(B\)。从 \(E_0\) 先缩小到 \(B\)，再扩大到 \(E_2\)，两步分别在原来的零腿和极腿处。改从 \(B\) 起步，就有 \(B\to E_2=\sigma^*E_0\leftarrow\sigma^*B\)。它的极腿仍为 \(x_\infty\)，零腿变为 \(F_X\circ x_0\)。在两腿的 Frobenius 迭代始终互不相遇的底上，两种操作给出两个\term[bufenFrobenius]{部分 Frobenius}[partial Frobenius]。依次对两条腿各做一次，相当于把整条修改链沿 \(\sigma\) 拉回一次。\cite[第~18--19~页，第~I.1b~节]{Lafforgue-Chtoucas}
+
+\ProseParagraphBreak
+
+取素数 \(\ell\nmid q\)，在两腿变化的底上研究这些模叠的紧支撑 \(\ell\) 进上同调。Hecke 对应比较同一对腿上方的丛，部分 Frobenius 则分别比较一条腿移动前后的纤维。二者都可以改变截断所需的上界，所以须比较各个有限型截断中的上同调。Laurent Lafforgue 从中分离出贡献尖点表示的部分，在尖点部分中，随两条腿改变的两个 Galois 作用分别给出参数及其对偶。比较这些上同调时还要计入 Tate 扭曲。\footnote{洛朗·拉福格（Laurent Lafforgue，1966 年生），在任意秩证明了整体函数域上一般线性群的 Langlands 对应。}证明还用到了迹公式和较低秩的对应。\cite[引言第~3--8~页、定理~VI.27]{Lafforgue-Chtoucas}\secref{n3:sec:3404}将准确说明，对于一个尖点表示，在每个未分歧位置用哪个 Frobenius 多项式辨认相应的 Galois 表示。

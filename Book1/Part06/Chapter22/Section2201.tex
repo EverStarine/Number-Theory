@@ -1,0 +1,177 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 22.1 局部二次型的分类
+% 纲要位置：数论计划纲要.md，第 1083 行。
+
+\section{局部二次型的分类}
+\label{n1:sec:2201}
+
+写成对角式后，二次型可以用一列系数描述。但是即使只把某个坐标乘以一个非零标量，相应系数也会乘上这个标量的平方。要判断给定的两个型能否通过可逆换元互相化成，就要找换元前后不变的量。
+
+\ProseParagraphBreak
+
+在特征不为二的域上，比较 \(x_1^2+x_2^2+x_3^2+x_4^2\) 与 \(x_1^2-x_2^2+x_3^2-x_4^2\)。两者的行列式都是 \(1\)，但后一个型总有非零向量 \((1,1,0,0)\) 使型值为零，前一个型在 \(\mathbb Q_2\) 上却没有这样的向量。因此两型在 \(\mathbb Q_2\) 上无法等距。这个差别在 \(\mathbb Q_3\) 上消失，局部分类将说明两型在该域上等距。为建立这个判据，先研究找到非平凡零点后可以从二次空间中分出什么。
+
+% 纲要位置：数论计划纲要.md，第 1085 行。
+\subsection{Witt 分解与消去}
+\label{n1:subsec:2201:01}
+
+设 \(F\) 为特征不为二的域。有限维 \(F\)-向量空间 \(V\) 上的二次型 \(q\) 在一组基下是坐标的二次齐次式。它由下式确定一个对称双线性型
+\[
+	B(x,y)=\tfrac12\bigl(q(x+y)-q(x)-q(y)\bigr),\qquad q(x)=B(x,x).
+\]
+若 \(B(x,y)=0\)，就说 \(x,y\) 正交。本节考虑非退化二次空间，即只有零向量才与空间中所有向量正交。保持型值的线性同构称为\term[dengju]{等距}[isometry]，由极化公式可知它也保持双线性配对。用 \(\perp\) 表示正交直和，用 \(\simeq\) 表示等距。
+
+\ProseParagraphBreak
+
+先说明每个非退化二次空间都可选到一组正交基。若空间非零，必有向量 \(e\) 满足 \(q(e)\ne0\)，否则极化公式会给出 \(B=0\)，与非退化性矛盾。给定 \(x\)，从中减去 \(\frac{B(x,e)}{q(e)}e\)，剩下的向量与 \(e\) 正交。于是 \(V=Fe\perp e^\perp\)，而 \(e^\perp\) 仍非退化，因为与 \(e^\perp\) 正交的向量若也属于 \(e^\perp\)，就和整个 \(V\) 正交。按维数归纳即得正交基。记 \(\langle a_1,\ldots,a_n\rangle\) 为对角型 \(\sum_i a_ix_i^2\)，其中 \(a_i\in F^\times\)。
+
+\begin{definition}\label{n1:def:isotropy-hyperbolic-plane}
+	若存在 \(x\ne0\) 满足 \(q(x)=0\)，则称 \(x\) 为各向同性向量，称 \((V,q)\) 为\term[gexiangtongxing]{各向同性}[isotropic]二次空间。若没有这样的向量，则称它为\term[gexiangyixing]{各向异性}[anisotropic]二次空间。称型 \(H_F=\langle1,-1\rangle\) 为\term[shuangqupingmian]{双曲平面}[hyperbolic plane]。在基 \((1,1),(1/2,-1/2)\) 上，它写成 \(2xy\)，因而表示每个 \(F\) 中的元素。
+\end{definition}
+
+\begin{theoremdefinition}[Witt 分解与消去]\label{n1:thm:witt-decomposition-cancellation}
+	在特征不为二的域 \(F\) 上，每个有限维非退化二次空间都等距于 \(H_F^{\perp r}\perp A\)，其中 \(A\) 各向异性，\(r\) 和 \(A\) 的等距类唯一。这样的正交直和称为\term[Wittfenjie]{Witt 分解}[Witt decomposition]，\(r\) 称为\term[Wittzhishu]{Witt 指数}[Witt index]。若 \(W\perp V\simeq W\perp V'\)，且 \(W,V,V'\) 均为 \(F\) 上的有限维非退化二次空间，则 \(V\simeq V'\)。
+\end{theoremdefinition}
+\begin{proof}
+	给定非零各向同性向量 \(u\)，由非退化性可选 \(v\) 使 \(B(u,v)=1\)。令 \(v'=v-q(v)u/2\)。由于 \(q(u)=0\)，仍有 \(B(u,v')=1\)，而展开 \(q(v')\) 得 \(q(v)-q(v)B(u,v)=0\)。故 \(u,v'\) 张成的平面上的型为 \(2XY\)，它是非退化的双曲平面。从任一向量 \(x\) 减去 \(B(x,v')u+B(x,u)v'\)，所得向量与这个平面正交。因此该平面与它的正交补直和为 \(V\)，正交补仍非退化。从正交补中继续分出双曲平面，每次将维数减少二，直到剩下的型没有非平凡零点。
+
+	为从两个等距空间中消去一条共同的直线，先在同一个空间中比较型值相同的两个向量 \(e,f\)，设 \(q(e)=q(f)=a\ne0\)。对 \(q(z)\ne0\) 定义反射 \(s_z(x)=x-2B(x,z)z/q(z)\)。它在 \(Fz\) 上取负，在 \(z^\perp\) 上恒等，因而保持型值。由 \(q(e-f)+q(e+f)=4a\)，\(q(e-f)\) 和 \(q(e+f)\) 不会同时为零。若 \(q(e-f)\ne0\)，将 \(z=e-f\) 代入反射公式，利用 \(2B(e,e-f)=q(e-f)\)，便得 \(s_{e-f}(e)=f\)。否则用 \(z=e+f\) 将 \(e\) 送到 \(-f\)，再用 \(s_f\) 送到 \(f\)。
+
+	回到 \(W\perp V\simeq W\perp V'\)。若 \(W=0\)，结论已成立。否则取 \(W\) 的一组正交基，记首向量为 \(e_1\)。给定的等距将它送到一个型值相同的向量，用上面的反射再把这个像送到目标空间的 \(e_1\)。调整后的等距限制到 \(e_1\) 的正交补，便从两边同时消去了这条直线。逐个消去 \(W\) 的基向量，得到 \(V\simeq V'\)。现在比较同一个空间的两个 Witt 分解，先从两边消去相同数目的双曲平面。如果一边还剩下一个双曲平面，就不可能与另一边的各向异性部分等距。因此两边的双曲平面数相同，消去后两个各向异性部分也等距。
+\end{proof}
+
+定理中消去共同正交直和项的结论称为\term[Wittxiaoqudingli]{Witt 消去定理}[Witt cancellation theorem]。要比较各向异性部分，还需要识别不同对角式何时能表示同一个非零数。
+
+% 纲要位置：数论计划纲要.md，第 1086 行。
+\subsection{Hilbert 符号和对角型}
+\label{n1:subsec:2201:02}
+
+设 \(F\) 为特征不为二的非 Archimedes 局部域，简记 \((a,b)_F=(a,b)_{F,2}\)。这是\cref{n1:thm:local-hilbert-norm-pairing}的二次 Hilbert 符号，是平方类群 \(M=F^\times/F^{\times2}\) 上的完美对称双乘法配对。当 \(a\) 非平方时，\(-a\) 是 \(\sqrt a\) 的范数；当 \(a\) 是平方时，配对在这一项上平凡。由范数判据，\((a,-a)_F=1\)，从而 \((a,a)_F=(a,-1)_F\)。为与取值为 \(\pm1\) 的 Hilbert 符号区分，本节用 \(D_F(a,b)\) 表示由 \(i^2=a,\ j^2=b,\ ij=-ji\) 生成的代数；按\cref{n1:prop:quaternion-split-norm}，它分裂当且仅当符号 \((a,b)_F=1\)。
+
+\begin{lemma}\label{n1:lem:local-binary-values}
+	设 \(a,b,t\in F^\times\)。二元型 \(\langle a,b\rangle\) 表示 \(t\) 当且仅当 \((-ab,t/a)_F=1\)。它各向同性当且仅当 \(-ab\) 是平方。
+\end{lemma}
+\begin{proof}
+	将 \(ax^2+by^2=t\) 除以 \(a\)，得 \(t/a=x^2-(-ab)(y/a)^2\)。若 \(-ab\) 不是平方，右端是 \(x+(y/a)\sqrt{-ab}\) 在二次域 \(F(\sqrt{-ab})\) 中的范数，所以是否能表示 \(t\) 由 Hilbert 符号判定。这个范数只有在 \(x=y=0\) 时为零。若 \(-ab=\lambda^2\)，右端分解为 \((x-\lambda y/a)(x+\lambda y/a)\)，两个因子可独立指定，故能取遍 \(F\)，也能在非零向量处取零。此时 \((-ab,t/a)_F\) 对每个 \(t\ne0\) 都为 \(1\)。
+\end{proof}
+
+例如，对剩余域大小为奇数 \(Q\) 的局部域，取统一化元 \(\pi\)，将非零元素写为 \(a=\pi^r u,\ b=\pi^s v\)，其中 \(u,v\) 是单位。记 \(\eta\) 为剩余域的二次特征。将\cref{n1:prop:tame-hilbert-residue}中的次数取为二，得到
+\begin{equation}\label{n1:eq:odd-local-quadratic-hilbert}
+	(a,b)_F=\eta(-1)^{rs}\eta(\bar u)^s\eta(\bar v)^r .
+\end{equation}
+特别地，两个单位的符号为 \(1\)。在 \(\mathbb Q_3\) 上，\((-1,3)_{\mathbb Q_3}=-1\)，故 \(3\) 不能写成两个平方之和；取 \(t=2\) 时符号为 \(1\)，解 \(2=1^2+1^2\) 可直接核对。
+
+% 纲要位置：数论计划纲要.md，第 1087 行。
+\subsection{非 Archimedes 局部域上二次型的等距判据}
+\label{n1:subsec:2201:03}
+
+对特征不为二的域 \(F\)，在正交基上写 \(q=\langle a_1,\ldots,a_n\rangle\)。本章采用不带符号的\term[ercixingpanbieshi]{二次型的判别式}[discriminant of a quadratic form]，即
+\[
+	d(q)\coloneqq a_1\cdots a_n\pmod{F^{\times2}}.
+\]
+这是 \(B\) 的矩阵的行列式平方类，因为换基将行列式乘以换基矩阵行列式的平方。若采用带符号的判别式，则另乘 \((-1)^{n(n-1)/2}\)。例如对\chapref{n1:ch:08}的二元型 \(ax^2+bxy+cy^2\)，那里用的是 \(D=b^2-4ac\)，这里的行列式为 \(ac-b^2/4=-D/4\)。
+
+\begin{theoremdefinition}\label{n1:lem:hasse-invariant-basis}
+	设 \(F\) 为特征不为二的非 Archimedes 局部域。在一组正交基下写非退化二次型 \(q=\langle a_1,\ldots,a_n\rangle\)。下列乘积与正交基的选取无关，称为 \(q\) 的\term[Hassebubianliang]{Hasse 不变量}[Hasse invariant]。
+	\begin{equation}\label{n1:eq:local-hasse-invariant}
+		\varepsilon_F(q)\coloneqq\prod_{1\le i<j\le n}(a_i,a_j)_F .
+	\end{equation}
+	若 \(n\le1\)，空乘积取 \(1\)。对两个非退化型 \(q,q'\)，有
+	\[
+		\varepsilon_F(q\perp q')
+		=\varepsilon_F(q)\varepsilon_F(q')\bigl(d(q),d(q')\bigr)_F .
+	\]
+\end{theoremdefinition}
+\begin{proof}
+	先只改动两个正交基向量。在 \(\langle a,b\rangle\simeq\langle c,d\rangle\) 中，\(ab\) 与 \(cd\) 是同一平方类，且 \(c\) 由左边表示。由\cref{n1:lem:local-binary-values}，有 \((-ab,c/a)_F=1\)。因此
+	\[
+		(a,b)_F=(a,-ab)_F=(c,-ab)_F=(c,d)_F.
+	\]
+	它们与任一其余系数 \(h\) 产生的交叉项也相等，因为 \((a,h)_F(b,h)_F=(ab,h)_F=(cd,h)_F\)。基向量的换序或乘以非零标量同样保持乘积。
+
+	现说明这些换基已经足够。设目标正交基的首向量 \(v=\sum x_i e_i\)，其型值非零。若至少有两个非零坐标，可在其中挑两个，使相应两项 \(a_ix_i^2+a_jx_j^2\ne0\)。确实，若恰有两项，则其和就是 \(q(v)\)。若至少三项，则三项两两相加不可能全为零，因为 \(2\ne0\)。在所选二元平面内，以 \(x_ie_i+x_je_j\) 和与它正交的一个非零向量为基。向量 \(v\) 在这个平面内只沿第一个新基向量有非零坐标，在平面外的坐标不变，故非零坐标总数减少一个。重复后，调换次序并缩放即可让 \(v\) 成为首基向量。在 \(v^\perp\) 上按维数归纳，便可到达目标基。直和公式由两个对角基拼接后逐对相乘得到。
+\end{proof}
+
+若两个型都能表示同一个非零数 \(t\)，就能从两边各分出一条 \(\langle t\rangle\)，再比较正交补。为找这样的 \(t\)，先用四元数代数确定三元型能表示哪些非零数。
+
+\begin{lemma}\label{n1:lem:local-ternary-values}
+	在特征不为二的非 Archimedes 局部域 \(F\) 上，非退化三元型 \(q\) 若各向同性，就表示所有 \(F^\times\) 中的元素；若各向异性，恰好只有平方类 \(-d(q)\) 中的元素不能由它表示。
+\end{lemma}
+\begin{proof}
+	各向同性的情形由双曲平面立即得到。以下设 \(q\) 各向异性。写 \(q=\langle a,b,c\rangle\)，取 \(d=abc\)，令 \(A=-bc,\ B=-ac\)。型 \(-dq\) 的三个对角系数是 \(a^2A,b^2B,-AB\)，因此把前两个坐标分别乘以 \(a,b\) 得到
+	\[
+		-dq\simeq\langle A,B,-AB\rangle .
+	\]
+	在 \(D_F(A,B)\) 的约化迹零子空间中写 \(z=xi+yj+tij\)。三个基元两两反交换，故 \(z^2=Ax^2+By^2-ABt^2\)。若代数分裂，取矩阵单位 \(E_{12}\)，其迹和平方都为零，便得到 \(-dq\) 的非平凡零点，与假设矛盾。故该代数必为除代数。此时非零 \(z\) 的平方不能是标量的平方 \(h^2\)。否则 \((z-h)(z+h)=0\)，从而 \(z=\pm h\)，与非零标量的迹非零矛盾。
+
+	对任一非平方 \(s\in F^\times\)，由 Hilbert 配对的完美性可取 \(b_0\) 使 \((s,b_0)_F=-1\)。于是 \(D_F(s,b_0)\) 为四元数除代数，其中 \(i\) 的迹为零、平方为 \(s\)。按\cref{n1:thm:local-brauer-invariant}，每个四元数除代数的局部不变量都是 \(1/2+\mathbb Z\)，除代数代表在同构意义下唯一。故在原除代数中也存在这样的 \(z\)。这证明了迹零子空间中非零元素的平方恰好取遍非平方元素。所以对 \(t\ne0\)，\(q\) 表示 \(t\) 当且仅当 \(-dt\) 不是平方，即 \(q\) 漏掉的正是 \(-d\) 的平方类。
+\end{proof}
+
+\begin{corollary}\label{n1:cor:local-five-isotropic}
+	在特征不为二的非 Archimedes 局部域 \(F\) 上，维数至少为五的非退化型总各向同性；四元型若各向异性，则行列式为平方。
+\end{corollary}
+\begin{proof}
+	平方类群至少有四个元素。事实上，\(F\) 的无分歧二次扩张可写作 \(F(\sqrt u)\)，若 \(v_F(u)\) 为奇数，则在延拓 \(v_F\) 的赋值下，平方根有半整数赋值，扩张就会分歧。故 \(v_F(u)\) 为偶数，除去统一化元的这一偶次幂，便可取 \(u\) 为非平方单位。因此 \(u\) 和统一化元的平方类彼此独立。由\cref{n1:lem:local-binary-values}，非退化二元型所表示的非零平方类是某个指数至多为二的子群的陪集，所以至少有两个。
+
+	把五元型写为 \(q_3\perp(-q_2)\)，其中下标为维数，三元型最多漏掉一个平方类，故能与 \(q_2\) 表示同一个非零值。两边的表示向量拼合就是非平凡零点。更高维取五维非退化对角子型即可。若 \(q_3\perp\langle h\rangle\) 各向异性，则 \(q_3\) 各向异性且不表示 \(-h\)，由三元情形 \(h\) 与 \(d(q_3)\) 同平方类，故四元型的行列式是平方。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:local-quadratic-classification}
+	在特征不为二的非 Archimedes 局部域 \(F\) 上，两个非退化二次型等距，当且仅当它们的维数、行列式平方类和 Hasse 不变量分别相等。
+\end{theorem}
+\begin{proof}
+	必要性已证。反过来，维数为零或一时由维数和平方类即可判定。设两个二元型为 \(\langle a,b\rangle,\langle c,h\rangle\)，共同的行列式平方类为 \(d\)。它们的 Hasse 不变量相同即 \((a,-d)_F=(c,-d)_F\)，故 \((-d,c/a)_F=1\)。由\cref{n1:lem:local-binary-values}，第一个型表示 \(c\)。分出这条直线，正交补的系数由 \(d/c\) 的平方类唯一确定，与 \(h\) 同类。
+
+	设共同维数至少为三，两个型的行列式平方类均为 \(d\)。在两个型中各取一个非退化三元对角子型。每个子型至多排除一个平方类。平方类群至少有四个元素，避开这两项限制便得到一个二者均表示的非零值 \(t\)。从两个型中都分出 \(\langle t\rangle\)，所得正交补的行列式平方类同为 \(d/t\)。由直和公式，原 Hasse 不变量相等蕴含两个正交补的 Hasse 不变量也相等。按维数归纳，它们等距，添回 \(\langle t\rangle\) 即得结论。
+\end{proof}
+
+给定维数和行列式平方类 \(d\)，还可以问有哪些 Hasse 不变量确实出现。一维时没有系数对可配，只能得到 \(1\)。在二维取 \(\langle a,d/a\rangle\)，其不变量为 \((a,-d)_F\)。若 \(-d\) 为平方，这个配对恒为 \(1\)；否则完美性保证它能随 \(a\) 取到两个符号。在三维，分别取分裂四元数代数和除代数的迹零平方型 \(\langle A,B,-AB\rangle\)，再将两个型都乘以 \(-d\)。两型的行列式都属于平方类 \(d\)，但分裂代数给出各向同性型，除代数给出各向异性型。由分类定理，两型的 Hasse 不变量必不同。若要在更高维中实现该符号，添上若干 \(\langle1\rangle\) 即可，因为与系数 \(1\) 配对得到的每一项都等于 \(1\)。
+
+\ProseParagraphBreak
+
+四元型的行列式为平方时，只要分出一个双曲平面，剩下的二元型行列式便是 \(-1\) 的平方类，因而也是双曲平面。于是这种四元型各向同性当且仅当它等距于 \(H_F\perp H_F\)，可直接比较其 Hasse 不变量与 \((-1,-1)_F\)。
+
+% 纲要位置：数论计划纲要.md，第 1088 行。
+\subsection{二进域的 Hilbert 符号}
+\label{n1:subsec:2201:04}
+
+在 \(\mathbb Q_2\) 上，奇单位的平方恰是 \(1+8\mathbb Z_2\)（\secref{n1:sec:1006}）。因此平方类由 \(-1,2,5\) 独立生成，奇单位在模 \(8\) 下的四个类分别由 \(1,-1,5,-5\) 代表。式~\eqref{n1:eq:odd-local-quadratic-hilbert}中两个单位配对恒为 \(1\) 的结论在这里需要替换。
+
+\begin{proposition}\label{n1:prop:rational-two-hilbert-formula}
+	在 \(\mathbb Q_2^\times\) 中写 \(a=2^r u,\ b=2^s v\)，其中 \(u,v\) 为奇单位。令
+	\[
+		E(u)=\frac{u-1}{2}\bmod 2,\qquad
+		W(u)=\frac{u^2-1}{8}\bmod 2 .
+	\]
+	则
+	\begin{equation}\label{n1:eq:rational-two-hilbert-formula}
+		(a,b)_{\mathbb Q_2}=(-1)^{E(u)E(v)+rW(v)+sW(u)} .
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	在平方类群中 \(u=(-1)^{E(u)}5^{W(u)}\)，可对四个模 \(8\) 的奇剩余类逐个检验。由\cref{n1:exm:dyadic-hilbert-pairing}，\((-1,-1)_{\mathbb Q_2}=(2,5)_{\mathbb Q_2}=-1\)，而 \((2,-1)_{\mathbb Q_2}=1\)。由 \(5=1^2+2^2\) 得 \((-1,5)_{\mathbb Q_2}=1\)。又 \((h,h)_{\mathbb Q_2}=(h,-1)_{\mathbb Q_2}\)，故 \((2,2)_{\mathbb Q_2}=(5,5)_{\mathbb Q_2}=1\)。这就确定了三个生成元的全部配对，展开即得公式。
+\end{proof}
+
+\begin{example}\label{n1:exm:local-four-squares-versus-hyperbolic}
+	节首两型的 Hasse 不变量分别是 \(1\) 和 \((-1,-1)_F\)。对任何奇素数 \(p\)，在 \(\mathbb Q_p\) 上有 \((-1,-1)_{\mathbb Q_p}=1\)，故两型等距。在 \(\mathbb Q_2\) 上，\((-1,-1)_{\mathbb Q_2}=-1\)。四个平方之和在此处只有平凡零点，也可用同余直接验证。若有非零零点，将所有坐标同乘一个二的幂，使它们都是二进整数且至少有一个是奇数。每个奇平方模 \(4\) 余 \(1\)，每个偶平方模 \(4\) 余 \(0\)，所以奇坐标数是 \(4\) 的倍数，四个坐标只能全是奇数。但每个奇平方模 \(8\) 余 \(1\)，其和模 \(8\) 余 \(4\)，矛盾。
+\end{example}
+
+一般二进局部数域 \(F/\mathbb Q_2\) 中也能用有限次模运算判定所需符号。记 \(\pi\) 为统一化元，令 \(v_F(\pi)=1,\ e=v_F(2)\)。去除平方因子后可设 \(v_F(a),v_F(b)\in\{0,1\}\)。符号 \((a,b)_F=1\) 当且仅当 \(Q(X,Y,Z)=X^2-aY^2-bZ^2\) 各向同性。若 \(a\) 非平方，非平凡零点满足 \(Z\ne0\)，除以 \(Z^2\) 即得范数方程。若 \(a\) 为平方，取 \(Z=0\) 就有非零解。
+
+\ProseParagraphBreak
+
+将非平凡局部零点缩放到坐标皆整且至少一个为单位，约化便得到模 \(\pi^{2e+3}\) 的同类解。反过来，若找到这样的模解，任选整提升并固定其余两个坐标，对一个单位坐标应用\cref{n1:thm:hensel-newton-bound}。该偏导数是 \(2\) 与相应对角系数、单位坐标的乘积，赋值至多为 \(e+1\)。型值的赋值至少为 \(2e+3>2(e+1)\)，所以 Hensel 修正的赋值为正，改过的坐标仍是单位。因此枚举有限环中的本原解即可判定各对系数的符号。
+
+% 纲要位置：数论计划纲要.md，第 1089 行。
+\subsection{Archimedes 位置的二次型}
+\label{n1:subsec:2201:05}
+
+在 \(\mathbb R\) 上，每个非零对角系数可以缩放到 \(1\) 或 \(-1\)。设其中正项有 \(r\) 个，负项有 \(s\) 个。所有正定子空间的最大维数恰为 \(r\)。正坐标空间达到此数，任何维数大于 \(r\) 的子空间都和 \(s\) 维的负坐标空间有非零交。对 \(-q\) 同理得到 \(s\)。所以等距类由\term[guanxingzhishu]{惯性指数}[indices of inertia] \((r,s)\) 决定，任一正项与一负项配成双曲平面，Witt 指数为 \(\min(r,s)\)。
+
+\ProseParagraphBreak
+
+在实位置，Hilbert 符号恰在两变元皆负时为 \(-1\)，这是因为 \(\mathbb C^\times\) 到 \(\mathbb R^\times\) 的范数像为正半轴。因此 \(\varepsilon_{\mathbb R}(q)=(-1)^{s(s-1)/2}\)。例如正定与负定的四元型具有相同的维数、行列式平方类和 Hasse 不变量，惯性指数却分别是 \((4,0),(0,4)\)。
+
+\ProseParagraphBreak
+
+在 \(\mathbb C\) 上每个非零数都有平方根，非退化型一律化为 \(\langle1,\ldots,1\rangle\)，等距类只依赖于维数。从二维起便有非零各向同性向量 \((1,\sqrt{-1},0,\ldots,0)\)。这样，逐处比较数域上的两个非退化型时，有限位置用\cref{n1:thm:local-quadratic-classification}，实位置看惯性指数，复位置看维数。

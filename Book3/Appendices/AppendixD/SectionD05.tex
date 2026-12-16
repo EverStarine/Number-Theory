@@ -1,0 +1,55 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：反射域上的典范模型
+
+\section{反射域上的典范模型}
+\label{n3:sec:D05}
+
+\hyperref[n3:sec:D04]{上一节}把模空间写成复解析商。若要问一个域自同构把其中的复乘点送到哪里，还须先在数域上定义这个空间。对于 Shimura 数据 \((G,X)\)，每个 \(h:\mathbb S\to G_{\mathbb R}\) 都在复化后给出一个乘法群同态。用它的共轭类求固定域，就能确定典范模型的底域。
+
+\ProseParagraphBreak
+
+固定 \(\overline{\mathbb Q}\subset\mathbb C\)。把 \(\mathbb S_{\mathbb C}\) 写成 \(\mathbb G_{m,\mathbb C}\times\mathbb G_{m,\mathbb C}\)，使实点 \(z\in\mathbb C^\times\) 对应于 \((z,\bar z)\)。令
+\[
+                 \mu_h(t)=h_{\mathbb C}(t,1).
+\]
+这个从乘法群到 \(G_{\mathbb C}\) 的同态称为余特征。因为 \(X\) 是一个共轭类，换用其中任一 \(h'\)，所得 \(\mu_{h'}\) 都与 \(\mu_h\) 共轭。要让 Galois 群作用，先找一个在 \(\overline{\mathbb Q}\) 上定义的代表。选取 \(G_{\overline{\mathbb Q}}\) 的一个极大环面。复数域上的极大环面彼此共轭，故可将 \(\mu_h\) 移到该环面的复化中。这个环面在 \(\overline{\mathbb Q}\) 上已经分裂，余特征由各坐标上的整数幂给出，因而在 \(\overline{\mathbb Q}\) 上也有定义。同一环面内的两个余特征是否共轭，由 Weyl 群是否能把一个送到另一个决定，这在 \(\overline{\mathbb Q}\) 与 \(\mathbb C\) 上相同。
+
+\ProseParagraphBreak
+
+令 \(E(G,X)\) 为保持上述 \(G(\overline{\mathbb Q})\)-共轭类的 Galois 自同构的不动域，称为 \((G,X)\) 的\term[fansheyu]{反射域}[reflex field]。环面及代表余特征在某个有限扩张上就有定义，所以稳定子是开子群，\(E(G,X)\) 是数域。这里用的是 \(G\) 本身的共轭类。若只取伴随群，中心上的余特征可能全部消失。以下两例呈现了这种区别，亦见 \cite[第~12~节，例~12.4]{Milne2017ShimuraVarieties}。
+
+\pagebreak[3]
+\begin{example}\label{n3:exm:appd-reflex-fields}
+ 对 Siegel 数据 \(G=\mathrm{GSp}_{2g}\)，在标准表示的复化上，\(\mu_h(t)\) 在两个互补的 Lagrange 子空间上分别作 \(t\) 倍和恒等变换。选取一对由辛形式配成对偶的基，它的共轭类便有代表 \(\operatorname{diag}(tI_g,I_g)\)，相似因子为 \(t\)。这个矩阵公式定义在 \(\mathbb Q\) 上，故反射域是 \(\mathbb Q\)。
+
+ 再取虚二次域 \(F\subset\mathbb C\)，令 \(T=\operatorname{Res}_{F/\mathbb Q}\mathbb G_m\)，并取 \(h:\mathbb S\to T_{\mathbb R}\) 为所选嵌入给出的同构。按 \(F\) 的两个嵌入标号，\(T_{\mathbb C}\simeq\mathbb G_m^2\)，且 \(\mu_h(t)=(t,1)\)。环面内的共轭作用平凡。固定 \(F\) 的自同构保持两个标号，其他自同构将它们互换，把余特征送到 \((1,t)\)。所以 \(E(T,\{h\})=F\)。虽然 \(T\) 的伴随群是平凡群，两个嵌入在反射域的计算中仍然可辨。
+\end{example}
+
+为了说明什么条件能指定反射域上的模型，先找出可以用类域论计算共轭的点。设 \(K\subset G(\mathbb A_f)\) 为紧开子群，仍用 \([h,a]_K\) 表示双陪集中的点。如果 \(h\) 可经由 \(G\) 的某个 \(\mathbb Q\)-环面 \(T\) 的实化分解，就称 \([h,a]_K\) 为\term[teshudian]{特殊点}[special point]。记 \(E_h=E(T,\{h\})\)。固定 \(\mu_h\) 的自同构也保持它在 \(G\) 中的共轭类，故 \(E_h\) 包含 \(E(G,X)\)。利用定义在 \(E_h\) 上的 \(\mu_h\)，先作限制标量，再取环面的范数，得到同态
+\[
+ r_h:\operatorname{Res}_{E_h/\mathbb Q}\mathbb G_m
+ \xrightarrow{\ \operatorname{Res}\mu_h\ }
+ \operatorname{Res}_{E_h/\mathbb Q}T_{E_h}
+ \xrightarrow{\ \mathrm{Nm}\ }T .
+\]
+最后的范数将各嵌入所对应的共轭分量相乘。特别地，\(r_h\) 将 \(E_h\) 的有限 idèle 送到 \(T(\mathbb A_f)\)。
+
+\ProseParagraphBreak
+
+一个定义在 \(E(G,X)\) 上的代数簇，连同其复化与 \(\mathrm{Sh}_K(G,X)_{\mathbb C}\) 的指定同构，若满足如下互反条件，就称为该层的\term[dianfanmoxing]{典范模型}[canonical model]。每个上述特殊点都定义在 \(E_h^{\mathrm{ab}}\) 上；对任意 idèle \(s\in\mathbb A_{E_h}^\times\)，若 \(\sigma=\operatorname{Art}_{E_h}(s)\)，则
+\begin{equation}\label{n3:eq:appd-special-reciprocity}
+       \sigma [h,a]_K=[h,r_h(s_f)^{-1}a]_K .
+\end{equation}
+这里 \(s_f\) 是有限分量。\(\operatorname{Art}_{E_h}\) 在每个有限交换层上采用第一卷定理~19.4.5 的互反映射，无分歧有限位置的统一化元因此对应算术 Frobenius。Milne 使用与之互逆的映射，所以换用这里的 \(\operatorname{Art}_{E_h}\) 时，右侧乘的是 \(r_h(s_f)^{-1}\)，见 \cite[式~(59)--(62)、定义~12.8]{Milne2017ShimuraVarieties}。各层的典范模型之间，遗忘部分层结构的映射和有限 adèle 作用都在反射域上定义 \cite[定义~12.10]{Milne2017ShimuraVarieties}。一般存在定理见\secref{n3:sec:D08}。
+
+\begin{example}\label{n3:exm:appd-inverse-class}
+ 在上例的虚二次环面上，\(r_h\) 是恒等映射。事实上在复化后的两个坐标上，\(\mu_h(t)=(t,1)\)，共轭余特征为 \((1,t)\)，故先施以两余特征再取乘积，得到 \((b_1,1)(1,b_2)=(b_1,b_2)\)。若取 \(K_T=\prod_{v\nmid\infty}\mathcal O_{F_v}^\times\)，有限 idèle \(a\) 的类对应于分式理想 \(I=\prod_{\mathfrak p}\mathfrak p^{v_{\mathfrak p}(a_{\mathfrak p})}\) 的理想类。因此在 \(\mathfrak p\) 处取统一化元、其余分量取一的 idèle，通过式~\eqref{n3:eq:appd-special-reciprocity}将 \([I]\) 送到 \([\mathfrak p^{-1}I]\)。忘掉环面作用，只记椭圆曲线 \(\mathbb C/I\) 的 \(j\) 值，便得到\cref{n3:thm:cm-ring-reciprocity}中的 \(j_I\mapsto j_{\mathfrak p^{-1}I}\)。
+
+ 取 \(F=\mathbb Q(\sqrt{-23})\)。根据第一卷定理~8.4.2，计算 \(F\) 的类数等价于计算判别式为 \(-23\) 的本原正定型的类数。第一卷例~8.3.4 枚举了这些类的约化代表。具体说，由约化条件 \(|b|\le a\le c\) 得 \(3a^2\le4ac-b^2=23\)，所以 \(a=1,2\)，而 \(b^2\equiv-23\bmod4\) 要求 \(b\) 为奇数。若 \(a=1\)，按边界约定须取 \(b=1\)，解 \(4ac=b^2+23\) 得 \(c=6\)。若 \(a=2\)，取 \(b=\pm1\)，两次都得到 \(c=3\)。三型各代表一个理想类，故类数为三。
+
+ 写 \(\omega=(1+\sqrt{-23})/2\)。由于 \(\omega^2-\omega+6=0\)，商环 \(\mathcal O_F/(2,\omega)\) 是 \(\mathbb F_2\)。素理想 \(\mathfrak p=(2,\omega)\) 不是主理想：若它由 \(x+y\omega\) 生成，便须有
+ \[
+     2=(x+y/2)^2+23y^2/4,\qquad x,y\in\mathbb Z.
+ \]
+ 取 \(y\ne0\) 时右边至少为 \(23/4\)，而 \(y=0\) 时没有整数解。因此 \([\mathfrak p]\) 的阶是三。算术 Frobenius 把 \(j_{\mathcal O_F}\) 送到 \(j_{\mathfrak p^{-1}}\)，再作用一次才到 \(j_{\mathfrak p}\)。于是环面的反射域是 \(F\)，这个特殊点的 \(j\) 值却在 \(F\) 上有三个共轭。
+\end{example}

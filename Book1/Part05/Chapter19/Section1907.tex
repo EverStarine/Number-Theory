@@ -1,0 +1,123 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 19.7 射线类域
+% 纲要位置：数论计划纲要.md，第 992 行。
+
+\section{射线类域}
+\label{n1:sec:1907}
+
+在 \(\mathbb Q(\sqrt{-5})\) 中，\(3\) 和 \(29\) 都分裂。方程 \(x^2+5y^2=3\) 没有整数解，而 \(29=3^2+5\cdot2^2\)。所以 \(3\) 上方的素理想都非主，\(29\) 上方的素理想都是主理想。能否找一个扩张，使这两类素理想在其中有不同的分解？
+
+\ProseParagraphBreak
+
+类域存在定理能把普通理想类群实现为一个扩张的 Galois 群，使每个非零素理想的类对应于它的 Frobenius。这样，一个素理想是主理想，恰好等价于它在这个扩张中完全分裂。若还要求生成元满足给定的同余和符号条件，就用射线类群构造扩张，对模外素理想作同样的判断。
+
+% 纲要位置：数论计划纲要.md，第 994 行。
+\subsection{Hilbert 类域}
+\label{n1:subsec:1907:01}
+
+\begin{theoremdefinition}\label{n1:thm:ordinary-hilbert-class-field}
+	对数域 \(K\)，在一个固定代数闭包中，存在最大的有限交换扩张 \(H/K\)，使所有有限位置均无分歧、所有实位置均完全分裂。称 \(H\) 为 \(K\) 的\term[Hilbertleiyu]{Hilbert 类域}[Hilbert class field]。在算术 Frobenius 的约定下，Artin 映射诱导同构
+	\[
+		\operatorname{Cl}(\mathcal O_K)\xrightarrow{\ \sim\ }\operatorname{Gal}(H/K),
+		\qquad [\mathfrak p]\longmapsto\operatorname{Frob}_{\mathfrak p}(H/K).
+	\]
+	于是 \(\mathfrak p\) 在 \(H\) 中完全分裂当且仅当 \(\mathfrak p\) 是主理想，更一般地，它的剩余次数等于 \([\mathfrak p]\) 在普通类群中的阶。
+\end{theoremdefinition}
+\begin{proof}
+	取有限部分为单位理想、无限部分为空的模 \(1\)。由\cref{n1:thm:idele-ray-quotient}，\(C_K/q_K(U(1))\) 就是普通理想类群，其中 \(q_K:\mathbb I_K\to C_K\) 是商映射。令 \(H\) 为 \(q_K(U(1))\) 的类域。有限处的所有单位在 \(H\) 上作用平凡，而单位的互反像就是惯性群；在实处，整个 \(\mathbb R^\times\) 都在核中，所以分解群平凡。反过来，具有这两项局部性质的任意有限交换扩张，其 Artin 核必包含 \(q_K(U(1))\)：局部互反像在每个指定因子上平凡，故其乘积平凡。由\cref{n1:lem:norm-fields-order}，这样的域包含在 \(H\) 中。最后，无分歧素理想的统一化元映为算术 Frobenius，它的阶是剩余次数（\cref{n1:prop:galois-prime-transitivity,n1:thm:decomposition-inertia}）。由此得出完全分裂的判据。
+\end{proof}
+
+若只要求有限位置无分歧，则可以允许实处延拓为复处。把所有实位置列入无限模，记它们之积为 \(\mathfrak m_{\mathbb R}\)。相应的类域 \(H^+\) 称为\term[zhaiHilbertleiyu]{窄 Hilbert 类域}[narrow Hilbert class field]，其 Galois 群同构于窄类群。此时实处只要求正数的像平凡，而这一条件对所有实处的局部扩张都成立。故 \(H^+\) 是在全部有限位置无分歧的最大有限交换扩张，且 \(H\subseteq H^+\)。一个素理想在 \(H^+\) 中完全分裂，当且仅当它由一个全正元素生成。
+
+为检验数域扩张 \(A/K\) 在有限位置是否无分歧，可以由两个域的判别式求相对判别式的范数。把\cref{n1:thm:different-tower}的局部塔式公式用于各个有限位置，由\cref{n1:prop:discriminant-localization}得到
+\[
+	\mathfrak D_{A/\mathbb Q}
+	=\mathfrak D_{A/K}(\mathfrak D_{K/\mathbb Q}\mathcal O_A).
+\]
+对两边取绝对范数。不同理想的相对范数就是相对判别式，且 \(\mathfrak a\mathcal O_A\) 的绝对范数为 \((\mathrm N\mathfrak a)^{[A:K]}\)，后者对素理想由 \(\sum ef=[A:K]\) 得出。于是
+\[
+	|d_A|=|d_K|^{[A:K]}\,\mathrm N_{K/\mathbb Q}\mathfrak d_{A/K}.
+\]
+
+\begin{example}\label{n1:exm:narrow-hilbert-sqrt-three}
+	令 \(K=\mathbb Q(\sqrt3)\)。\cref{n1:exm:ray-real-sqrt-three}算出普通类群平凡、窄类数为 \(2\)。因此 \(H=K\)，而 \(H^+/K\) 为二次扩张。考虑 \(A=K(i)\)。取 \(\zeta_{12}=e^{2\pi i/12}=(\sqrt3+i)/2\)，则 \(\zeta_{12}^3=i\)，故 \(A=\mathbb Q(\zeta_{12})\)。由\cref{n1:thm:cyclotomic-integers-disc}，\(A\) 的判别式的绝对值为 \(144=12^2\)，而 \(K\) 的判别式为 \(12\)。判别式塔公式因而给出相对判别式为单位理想，故全部有限位置无分歧。由最大性，\(A\subseteq H^+\)。两者在 \(K\) 上的次数都是 \(2\)，故 \(H^+=A\)。\(K\) 的两个实位置在 \(A\) 中都变成复位置。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 995 行。
+\subsection{射线类域和最小导子}
+\label{n1:subsec:1907:02}
+
+\begin{theoremdefinition}\label{n1:thm:ray-class-fields}
+	给定数域 \(K\) 的模 \(\mathfrak m=\mathfrak m_0\mathfrak m_\infty\)，令 \(H_{\mathfrak m}\) 为 \(q_K(U(\mathfrak m))\) 的类域，称为模 \(\mathfrak m\) 的\term[shexianleiyu]{射线类域}[ray class field]。则
+	\[
+		\operatorname{Gal}(H_{\mathfrak m}/K)\simeq\operatorname{Cl}_{\mathfrak m}(K).
+	\]
+	若 \(\mathfrak p\nmid\mathfrak m_0\)，该素理想在 \(H_{\mathfrak m}\) 中无分歧，其 Frobenius 由 \([\mathfrak p]_{\mathfrak m}\) 给出。对于任意有限交换扩张 \(L/K\)，有
+	\[
+		L\subseteq H_{\mathfrak m}\quad\Longleftrightarrow\quad
+		\mathfrak f_{L/K}\mid\mathfrak m ,
+	\]
+	其中 \(\mathfrak f_{L/K}\) 是包括实位置在内的扩张导子。
+\end{theoremdefinition}
+\begin{proof}
+	由\cref{n1:thm:global-class-field-existence}及射线类群的 idèle 表示，得到所述同构。模外的所有局部单位在 \(U(\mathfrak m)\) 内，在局部统一化元处评价 Artin 映射就得到 Frobenius。对 \(L/K\)，\cref{n1:lem:norm-fields-order}说明 \(L\subseteq H_{\mathfrak m}\) 等价于 \(q_K(U(\mathfrak m))\subseteq N_{L/K}C_L\)。按\cref{n1:thm:global-artin-conductor}，后一条件正等价于各有限处的主单位深度及各实处的符号条件都满足导子的要求，即 \(\mathfrak f_{L/K}\mid\mathfrak m\)。
+\end{proof}
+
+因此 \(\mathfrak m\mid\mathfrak n\) 时 \(H_{\mathfrak m}\subseteq H_{\mathfrak n}\)。对不整除 \(\mathfrak m_0\) 的素理想 \(\mathfrak p\)，它在 \(H_{\mathfrak m}\) 中完全分裂当且仅当 \(\mathfrak p=(a)\)，其中 \(a\) 在每个 \(\mathfrak q^e\Vert\mathfrak m_0\) 处模 \(\mathfrak q^e\) 余 \(1\)，并在 \(\mathfrak m_\infty\) 中的实位置取正值。同一个扩张可能包含在多个射线类域中。扩张的导子整除这些射线类域的每一个模，并且该扩张已经包含在以导子为模的射线类域中。
+
+% 纲要位置：数论计划纲要.md，第 996 行。
+\subsection{\texorpdfstring{\(\mathbb Q\)}{Q} 的射线类群}
+\label{n1:subsec:1907:03}
+
+有理数域只有一个实位置，全部模均为 \(m\infty\) 或 \(m\)，其中 \(m\ge1\)。对模 \(m\infty\)，把与 \(m\) 互素的分式理想的唯一正生成元写成既约分数 \(a/b\)，将该理想送到 \(ab^{-1}\bmod m\)。其核要求这个正生成元在模 \(m\) 下余 \(1\)；每个单位剩余类又有正整数代表。若不列实位置，则还可以用 \(-a/b\) 作生成元，所以要再除去 \(-1\) 的像。即
+\[
+	\operatorname{Cl}_{m\infty}(\mathbb Q)\simeq(\mathbb Z/m\mathbb Z)^\times,\qquad
+	\operatorname{Cl}_{m}(\mathbb Q)\simeq
+	      (\mathbb Z/m\mathbb Z)^\times/\langle-1\rangle .
+\]
+这也是\cref{n1:prop:rational-cyclotomic-ray}的计算。当 \(m=1\) 时把单位群解释为平凡群；当 \(m=2\) 时 \(-1\equiv1\)，两群仍然都平凡。对 \(m>2\)，两个群的阶分别为 \(\varphi(m)\) 和 \(\varphi(m)/2\)。
+
+\ProseParagraphBreak
+
+以 \(m=7\) 为例，\(2\) 在模 \(7\infty\) 的射线类中的阶是 \(3\)，因为 \(2^3\equiv1\bmod7\) 且 \(2,4\not\equiv1\bmod7\)。删去实位置，它的阶仍为 \(3\)，因为 \(2,4\) 也不等于 \(-1\bmod7\)。素数 \(13\equiv-1\bmod7\) 则在前一群中有阶 \(2\)，而在后一群中平凡。因此 \(13\) 在模 \(7\) 的射线类域中完全分裂，在模 \(7\infty\) 的射线类域中剩余次数却为 \(2\)。
+
+% 纲要位置：数论计划纲要.md，第 997 行。
+\subsection{Kronecker–Weber 定理}
+\label{n1:subsec:1907:04}
+
+\begin{theorem}[Kronecker–Weber]\label{n1:thm:global-kronecker-weber}
+	在 \(\mathbb Q\) 的固定代数闭包中，对每个正整数 \(m\)，有
+	\[
+		H_{m\infty}=\mathbb Q(\zeta_m),\qquad
+		H_m=\mathbb Q(\zeta_m+\zeta_m^{-1}),
+	\]
+	其中 \(\zeta_m\) 是一个本原 \(m\) 次单位根。特别地，\(\mathbb Q\) 的每个有限交换扩张都包含在某个分圆域中。
+\end{theorem}
+\begin{proof}
+	对 \(m=1,2\)，各域都是 \(\mathbb Q\)。令 \(m>2,\ P=\mathbb Q(\zeta_m)\)，以对 \(\zeta_m\) 的幂指数辨认 \(\operatorname{Gal}(P/\mathbb Q)\) 和 \((\mathbb Z/m\mathbb Z)^\times\)。取 \(m\infty\) 和 \(P/\mathbb Q\) 的导子的任一公倍模 \(\mathfrak n\)，使 \(H_{m\infty},P\) 均包含在 \(H_{\mathfrak n}\) 中。在 \(\operatorname{Cl}_{\mathfrak n}(\mathbb Q)\) 上比较通往这两个子域 Galois 群的映射。对 \(\ell\nmid\mathfrak n_0\)，投影到模 \(m\infty\) 的射线类所对应的指数为 \(\ell\bmod m\)。另一方面，分圆域中的算术 Frobenius 将 \(\zeta_m\) 送到 \(\zeta_m^\ell\)，给出同一个指数。避开 \(\mathfrak n_0\) 的素理想生成模 \(\mathfrak n\) 的分式理想群，故也生成其射线类群，两个映射有相同的核。由 Galois 对应得到 \(H_{m\infty}=P\)。
+
+	从模 \(m\infty\) 降到模 \(m\) 时，群上除去由 \(-1\) 生成的子群，域上遂取复共轭的不动域。\(\zeta_m+\zeta_m^{-1}\) 为实数，而 \(\zeta_m\) 在它生成的域上满足二次方程 \(X^2-(\zeta_m+\zeta_m^{-1})X+1=0\)。因 \(\zeta_m\) 非实，它在这个实子域上的次数恰为 \(2\)。所以该子域就是复共轭的不动域，证明了第二式。最后，任何有限交换扩张的导子都整除某个 \(m\infty\)，由\cref{n1:thm:ray-class-fields}便知它包含在 \(\mathbb Q(\zeta_m)\) 中。
+\end{proof}
+
+例如 \(\mathbb Q(\zeta_{10})=\mathbb Q(\zeta_5)\)，因为 \(-\zeta_5\) 已是本原十次单位根。可见给出一个分圆域的下标不必是它的最小模。含实位置的模 \(5\infty\) 已经给出这个域，且确为其导子：删去实位置会只剩实子域，而删去有限因子 \(5\) 后射线类群平凡。
+
+% 纲要位置：数论计划纲要.md，第 998 行。
+\subsection{虚二次域的 Hilbert 类域算例}
+\label{n1:subsec:1907:05}
+
+在 \(\mathbb Q\) 上，单位根及其与逆元之和给出了全部射线类域的生成元。对一般数域，知道类数和理想类的乘法表，可以读出 Hilbert 类域的次数和各素理想的分裂行为。要为它写出方程，则可以先提出候选扩张，检验分歧和次数，再利用最大性辨认。
+
+\begin{example}\label{n1:exm:hilbert-minus-five-field}
+	设 \(K=\mathbb Q(\sqrt{-5})\)。由\cref{n1:exm:class-number-minus-twenty}，\(h_K=2\)。考察
+	\[
+		A=\mathbb Q(i,\sqrt5)=K(i).
+	\]
+	实二次域 \(\mathbb Q(\sqrt5)\) 不含 \(i\)，故 \([A:\mathbb Q]=4\) 且 \(A/K\) 是二次交换扩张。令 \(\phi=(1+\sqrt5)/2\)。整元 \(1,i,\phi,i\phi\) 构成序 \(\mathbb Z[i,\phi]\) 的一组基。两个二次域的嵌入可独立选择，故此基的迹矩阵在同时排列行列后是两组二次整基的迹矩阵的张量积，其行列式为 \((-4)^2\cdot5^2=400\)。于是 \(|d_A|\le400\)，且 \(400/|d_A|\) 是该序在整数环 \(\mathcal O_A\) 中的指数平方。另一方面，判别式的塔式公式给出
+	\[
+		|d_A|=|d_K|^2\,\mathrm N_{K/\mathbb Q}\mathfrak d_{A/K}
+		      =400\,\mathrm N_{K/\mathbb Q}\mathfrak d_{A/K}.
+	\]
+	相对判别式的范数是正整数，所以 \(|d_A|=400\)，相对判别式为单位理想。这同时证明所选的序就是整数环 \(\mathcal O_A\)，且 \(A/K\) 在每个有限处无分歧。\(K\) 没有实位置，于是 \(A\subseteq H\)。两者在 \(K\) 上的次数都为 \(2\)，故 \(A=H\)。
+
+	由此还能在生成元上看见本节开头的差异。在 \(3\) 和 \(29\) 上方，\(K\) 的素理想都有剩余次数 \(1\)。对 \(p=3,29\)，因 \(p\) 为奇数，\(i\) 和 \(-i\) 约化后互异，故只须求 \(i\mapsto i^p\) 就能确定 \(A/K\) 的 Frobenius。\(i^3=-i\)，所以 \(3\) 上方两个素理想在 \(A/K\) 中都惰性；\(i^{29}=i\)，所以 \(29\) 上方两个素理想在 \(A/K\) 中都完全分裂。这正符合 \(x^2+5y^2=3\) 无整数解而 \(29=3^2+5\cdot2^2\) 的理想类计算。
+\end{example}

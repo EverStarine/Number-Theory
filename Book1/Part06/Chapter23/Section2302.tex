@@ -1,0 +1,140 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 23.2 属与旋量属
+% 纲要位置：数论计划纲要.md，第 1126 行。
+
+\section{属与旋量属}
+\label{n1:sec:2302}
+
+给定两个二次型之间的有理等距，怎样判断它在 \(\mathbb Z_p\) 上是否也是整等距？要检查换元矩阵和逆矩阵的系数是否都在 \(\mathbb Z_p\) 中。只要有一个系数不满足条件，就得另找整可逆的换元。上一节末的例子说明，有时这样的换元根本不存在。
+
+\ProseParagraphBreak
+
+以章首两个判别式为 \(-23\) 的二元型为例，分母为 \(2\) 的换元及其逆在每个奇素数处都可用，所以只需在 \(2\) 处另找整可逆矩阵。即使把 \(2\) 处也补齐，两个型仍然没有整等距，因为它们表示 \(1\) 的次数不同。给定各处的局部格，怎样找出同时具有这些局部化的整体格？若把所得的整体格按整等距分类，哪些局部选择给出同一类？
+
+% 纲要位置：数论计划纲要.md，第 1128 行。
+\subsection{整格的属}
+\label{n1:subsec:2302:01}
+
+设 \((V,Q)\) 是非退化的有理二次空间，\(L\) 是其中的满整格。记 \(V_p=V\otimes_{\mathbb Q}\mathbb Q_p,\ L_p=L\otimes_{\mathbb Z}\mathbb Z_p\)。对扩域 \(F/\mathbb Q\)，用 \(\mathrm O(V)(F)\) 表示 \(V\otimes_{\mathbb Q}F\) 上保持 \(Q\) 的 \(F\)-线性自同构群，\(\mathrm{SO}(V)(F)\) 为其行列式为一的子群。两者分别称为\term[zhengjiaoqun]{正交群}[orthogonal group]和\term[teshuzhengjiaoqun]{特殊正交群}[special orthogonal group]。
+
+\begin{definition}\label{n1:def:genus-integral-lattice}
+	两个满整格在实数域上等距，且对每个素数 \(p\)，其局部格在 \(\mathbb Z_p\) 上等距，则称它们同\term[zhenggeshu]{属}[genus of lattices]。固定有理二次空间 \(V\) 后，若每个 \(p\) 都可用 \(g_p\in\mathrm{SO}(V)(\mathbb Q_p)\) 将 \(L_p\) 映到 \(M_p\)，则称 \(M\) 与 \(L\) 同\term[shidangshu]{适当属}[proper genus]。在 \(V\) 中仅使用行列式为一的有理等距得到的整等距类，称为\term[shidanglei]{适当类}[proper class]。
+\end{definition}
+
+第一项定义允许两个格起初位于不同的有理空间。每个局部整等距延拓标量便成为域上的等距，故由\cref{n1:thm:hasse-minkowski-isometry}可以先用一个有理等距将两个格放在同一个 \(V\) 中。此后实位置的空间已经固定，只须记录有限位置的格。任意两个满格 \(L,M\subset V\) 都有公共分母：比较两组有理基并清去两个方向的分母，可取 \(d\ge1\) 使 \(dL\subseteq M\subseteq d^{-1}L\)。对 \(p\nmid d\) 这两端都等于 \(L_p\)，所以 \(M_p=L_p\)。这说明把一个给定的格与 \(L\) 比较时，只有有限多个位置需要更换格。
+
+% 纲要位置：数论计划纲要.md，第 1129 行。
+\subsection{属的双陪集描述}
+\label{n1:subsec:2302:02}
+
+假设已在有限多个素数处选定新的格，其余位置都保留 \(L_p\)。要恢复一个整体格，可以只保留在每个位置都属于所选格的有理向量。为了说明这些条件确实给出所要的局部化，下面把各处的格夹在两组固定的格之间，再用中国剩余定理合并有限商中的条件。
+
+\begin{lemma}\label{n1:lem:lattice-patching-finite-places}
+	对每个素数 \(p\)，给定 \(V_p\) 中的满 \(\mathbb Z_p\)-格 \(M^{(p)}\)，且几乎处处 \(M^{(p)}=L_p\)。则唯一满足 \(M_p=M^{(p)}\) 的有理满格为
+	\[
+		M=\{x\in V:x\in M^{(p)}\ \text{对每个素数 }p\}.
+	\]
+	若 \(Q\) 在给定的每个局部格上取 \(\mathbb Z_p\) 中的值，则 \(Q(M)\subseteq\mathbb Z\)。
+\end{lemma}
+\begin{proof}
+	选取整数 \(d\ge1\)，使每处都有 \(dL_p\subseteq M^{(p)}\subseteq d^{-1}L_p\)。只需在有限多个例外素数处取足够大的幂即可。由中国剩余定理，自然映射给出
+	\[
+		d^{-1}L/dL\ \simeq\ \prod_{p\mid d}d^{-1}L_p/dL_p .
+	\]
+	事实上，乘以 \(d\) 后，左侧在一组基下是若干个 \(\mathbb Z/d^2\mathbb Z\) 的直和，右侧正是它的素数幂分解。取子群 \(\prod_{p\mid d}M^{(p)}/dL_p\) 在 \(d^{-1}L\) 中的原像，便得到夹在 \(dL,d^{-1}L\) 之间的满格 \(M\)。对每个 \(p\mid d\)，\(M\) 在第 \(p\) 个商中的像正是 \(M^{(p)}/dL_p\)，而 \(M_p\) 又包含 \(dL_p\)，所以 \(M_p=M^{(p)}\)。在 \(p\nmid d\) 处，两端的格都等于 \(L_p\)。最后，任何有理格都等于其局部格在 \(V\) 中的交，因为在格的一组基下，有理坐标若属于所有 \(\mathbb Z_p\)，便全是整数。这给出交的公式和唯一性。对 \(Q(x)\in\mathbb Q\) 使用同一整数判据即得最后的断言。
+\end{proof}
+
+以 \(\mathbb A_f\) 记 \(\mathbb Q\) 的有限 adèle 环。在每个有限位置令 \(K_{L,p}=\{g\in\mathrm O(V)(\mathbb Q_p):gL_p=L_p\}\)，并记 \(K_L=\prod_pK_{L,p}\)。在 \(L_p\) 的一组基下，\(K_{L,p}\) 就是保型矩阵群与 \(\mathrm{GL}_n(\mathbb Z_p)\) 的交，因而是紧开子群。有限 adèle 正交群 \(\mathrm O(V)(\mathbb A_f)\) 是各个 \(\mathrm O(V)(\mathbb Q_p)\) 相对于 \(K_{L,p}\) 的限制直积；其元素 \(g=(g_p)_p\) 在几乎处处稳定 \(L_p\)。换一个参考满格后，几乎处处的稳定子群相同，所得限制直积不变。对 \(g\) 记 \(L(g)\) 为上引理从 \((g_pL_p)_p\) 重建的格。
+
+\begin{proposition}\label{n1:prop:adelic-genus-lattice-classes}
+	设 \(L\) 为非退化有理二次空间 \(V\) 中的满整格。映射 \(g\mapsto [L(g)]\) 在 \(L\) 的属内给出双射
+	\[
+		\mathrm O(V)(\mathbb Q)\backslash\mathrm O(V)(\mathbb A_f)/K_L
+		\ \longrightarrow\ \{\text{属内的整等距类}\}.
+	\]
+	将三个群都限制为行列式为一的等距，便得到 \(L\) 的适当属中所有适当类。此时右侧稳定子群记为 \(K_L^+=\prod_p(K_{L,p}\cap\mathrm{SO}(V)(\mathbb Q_p))\)。
+\end{proposition}
+\begin{proof}
+	在 \(L(g)\) 中任取两个向量，配对值在每个 \(\mathbb Z_p\) 中，因而在 \(\mathbb Z\) 中。故 \(L(g)\) 为整格。若右乘 \(k\in K_L\)，各处都有 \(k_pL_p=L_p\)，所以所得整体格不变。若左乘有理等距 \(\gamma\)，各处的新格是 \(\gamma g_pL_p\)，由唯一性可知所得整体格是 \(\gamma L(g)\)。因此双陪集中的元素给出同一个整等距类。
+
+	若 \(M\) 与 \(L\) 同属，可在各处选 \(g_pL_p=M_p\)，在 \(M_p=L_p\) 的位置就选恒等。因为只有有限多个例外，这些分量组成一个有限 adèle 等距，且由唯一性有 \(L(g)=M\)。若 \(L(g)\) 与 \(L(h)\) 整等距，把这个等距延拓到 \(\mathbb Q\) 上就得到满足 \(L(h)=\gamma L(g)\) 的有理等距 \(\gamma\)。于是各处 \(h_pL_p=\gamma g_pL_p\)，即 \(h_p^{-1}\gamma g_p\in K_{L,p}\)。所以 \(g,h\) 属于同一个双陪集。同样的论证适用于所有等距都要求行列式为一的情形。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1130 行。
+\subsection{旋量范数}
+\label{n1:subsec:2302:03}
+
+刚才用行列式区分了两种等距。为了进一步区分同一个适当属内的格，可以把等距写成反射的乘积，再看各反射方向的型值。以下设 \(F\) 为特征不为二的域，\((W,Q)\) 为非退化二次空间，记 \(b(x,y)=Q(x+y)-Q(x)-Q(y)\)。若 \(Q(u)\ne0\)，沿 \(u\) 的反射写为
+\[
+	s_u(x)=x-\frac{b(x,u)}{Q(u)}u .
+\]
+这个反射在 \(Fu\) 上取负，在 \(u^\perp\) 上恒等。下文只用 Cartan--Dieudonné 定理中关于反射生成正交群的结论，先给出这个结论的证明，再用它定义旋量范数。\footnote{埃利·嘉当（Élie Joseph Cartan，1869--1951）和让·迪厄多内（Jean Dieudonné，1906--1992）是法国数学家，分别研究了 Lie 群与古典群。}
+
+\begin{theoremdefinition}\label{n1:prop:spinor-norm-reflections}
+	每个 \(g\in\mathrm O(W)(F)\) 都是若干个上述反射的乘积。若 \(g=s_{u_1}\cdots s_{u_r}\)，则
+	\[
+		\theta_F(g)=Q(u_1)\cdots Q(u_r)\pmod{F^{\times2}}
+	\]
+	与分解无关，给出群同态 \(\mathrm O(W)(F)\to F^\times/F^{\times2}\)，称为\term[xuanliangfanshu]{旋量范数}[spinor norm]。\symidx{\(\theta_F\)：域 \(F\) 上二次空间的旋量范数}在 \(\mathrm{SO}(W)(F)\) 上，将 \(Q\) 乘以非零常数不改变该同态。
+\end{theoremdefinition}
+\begin{proof}
+	在零维空间上恒等映射是空积。在正维空间上，从一条非退化直线 \(Fu\) 开始。\cref{n1:thm:witt-decomposition-cancellation}证明中的反射构造表明，用至多两个反射可将 \(g(u)\) 送回 \(u\)。复合等距于是稳定 \(u^\perp\)，在正交补上按维数归纳。正交补中每个反射都延拓为 \(W\) 中固定 \(u\) 的反射，便得到所求分解。每个反射的行列式为 \(-1\)，故分解长度的奇偶性由 \(g\) 决定。
+
+	要证明 \(\theta_F(g)\) 与反射分解无关，可以先在一个代数中把反射的向量相乘，再比较两种分解给出的乘积。取由 \(W\) 生成、满足 \(x^2=Q(x)\cdot1\) 的\term[Clifforddaishu]{Clifford 代数}[Clifford algebra] \(C(W,Q)\)，即在以拼接为乘法的张量代数 \(\bigoplus_{j\ge0}W^{\otimes j}\) 中，除去由这些关系生成的双边理想。\footnote{威廉·金登·克利福德（William Kingdon Clifford，1845--1879），英国数学家，研究将二次型的关系引入乘法所产生的代数。}在正交基 \(e_1,\ldots,e_n\) 上，由 \(xy+yx=b(x,y)\) 知不同基元反交换。按下标递增排列且无重复的单项式 \(e_I\)（包括 \(1\)）张成全代数，也线性无关。
+
+	为验证线性无关性，另取一个向量空间，以 \(\{1,\ldots,n\}\) 的各个子集 \(J\) 标记一组基 \(w_J\)。规定 \(e_i\) 对 \(w_J\) 的作用如下。当 \(i\notin J\) 时插入 \(i\)，当 \(i\in J\) 时删去 \(i\) 并乘 \(Q(e_i)\)；两种情形都再乘 \((-1)^{\#\{j\in J:j<i\}}\)。同一个运算作两次即乘 \(Q(e_i)\)，交换两个不同运算的次序恰多一个负号，故得到了 \(C(W,Q)\) 的作用。将各个 \(e_I\) 作用于 \(w_\varnothing\) 分别得到 \(w_I\)，所以这些单项式无关。
+
+	当 \(Q(u)\ne0\) 时，\(u^{-1}=u/Q(u)\)，由 \(ux+xu=b(u,x)\) 得 \(s_u(x)=-uxu^{-1}\)。令 \(c=u_1\cdots u_r\)，则 \(g(x)=(-1)^r cxc^{-1}\)。若另一分解给出 \(c'\)，由奇偶性相同知 \(c'^{-1}c\) 与每个 \(x\in W\) 交换，且属于由偶数个向量的乘积张成的子空间，即 \(C(W,Q)\) 的偶次部分。
+
+	在偶次部分中，只有标量与每个基向量 \(e_j\) 交换。确实，若 \(j\notin I\)，把 \(e_j\) 移过 \(e_I\) 的每个因子都会得到一个负号，一共得到偶数个，故共轭后 \(e_I\) 不变。若 \(j\in I\)，与同为 \(e_j\) 的因子交换没有符号，其余 \(|I|-1\) 个因子给出奇数个负号，故共轭后 \(e_I\) 变号。与所有 \(e_j\) 交换的元素因此只有空指标的系数可以非零。于是 \(c=\lambda c'\)，其中 \(\lambda\in F^\times\)。
+
+	将单项式反序给出反自同构 \(c\mapsto c^*\)，因为反序保持上述生成关系。逐对消去相邻向量可得 \(c^*c=\prod_i Q(u_i)\)，改用 \(c'\) 仅相差 \(\lambda^2\)。这就证明了良定性；拼接反射分解给出乘法性。行列式为一时 \(r\) 为偶数，缩放 \(Q\) 带来的因子也是平方。
+\end{proof}
+
+\begin{example}\label{n1:exm:binary-spinor-norm-for-torus}
+	仍设 \(\operatorname{char}F\ne2\)，\(E/F\) 为二次可分域扩张或分裂代数 \(F\times F\)。记共轭为 \(z\mapsto\bar z\)，在两维空间 \(E\) 上取 \(Q(z)=z\bar z=N(z)\)。若 \(N(u)=1\)，乘以 \(u\) 保持范数，行列式也为一。反过来，一个保定向等距把 \(1\) 送到某个这样的 \(u\)；再乘以 \(u^{-1}\) 后固定 \(1\)，在一维正交补上的行列式也只能为一，故是恒等。这样 \(\mathrm{SO}(E,N)(F)\) 就是范数一乘子群。
+
+	直接用反射公式得 \(s_t(z)=-(t/\bar t)\bar z\)，其中 \(t\in E^\times\)。每个范数一元素 \(u\) 都可写成 \(t/\bar t\)：若 \(u\ne-1\) 取 \(t=1+u\)，若 \(u=-1\) 则取一个可逆的迹零元素。在分裂情形，\(u=(a,a^{-1})\ne-1\) 时 \(1+u\) 的两个分量都非零，而 \(u=-1\) 时可取 \(t=(1,-1)\)。因此乘以 \(u\) 等于 \(s_t s_1\)，其旋量范数为 \(N(t)\bmod F^{\times2}\)。若 \(N(t)=c^2\)，则 \(u=(t/c)^2\) 且 \(N(t/c)=1\)。反过来平方乘子的旋量范数总是平凡的。所以在 \(\mathrm{SO}(E,N)(F)\) 上，旋量范数的核恰是范数一群的平方子群。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1131 行。
+\subsection{旋量属}
+\label{n1:subsec:2302:04}
+
+现在令 \(G=\mathrm{SO}(V)\)，对每个素数取局部旋量范数 \(\theta_p\)，并令 \(\theta_f\) 为它们在 \(G(\mathbb A_f)\) 上逐分量给出的映射，值在 \(\prod_p(\mathbb Q_p^\times/\mathbb Q_p^{\times2})\) 中。条件 \(\theta_f(h)=1\) 要求每个 \(\theta_p(h_p)\) 都是平凡平方类。若 \(M=L(\gamma h)\)，其中 \(\gamma\in G(\mathbb Q)\)，\(h\in G(\mathbb A_f)\) 且 \(\theta_f(h)=1\)，称 \(M\) 与 \(L\) 同\term[shidangxuanliangshu]{适当旋量属}[proper spinor genus]。保持对 \(h\) 的要求不变，若容许 \(\gamma\in\mathrm O(V)(\mathbb Q)\)，便得到通常所说的\term[xuanliangshu]{旋量属}[spinor genus]。这里的“适当”与\cref{n1:def:form-proper-equivalence}中二元型的约定一致，均指保定向。关于两种旋量属以及偶数个反射给出的旋量范数，亦见\cite[定义~9.9、9.13，引理~9.10]{SchulzePillot-QuadraticForms}。
+
+\ProseParagraphBreak
+
+令 \(I=\theta_f(G(\mathbb A_f))\)，把 \(G(\mathbb Q)\) 对角嵌入有限 adèle 群。在固定的适当属内，所有适当旋量属与下列商群一一对应：
+\begin{equation}\label{n1:eq:finite-adelic-spinor-cosets}
+	I\big/\bigl(\theta_f(G(\mathbb Q))\,\theta_f(K_L^+)\bigr).
+\end{equation}
+确实，若将 \(L(g_1)\) 先用旋量范数平凡的保定向等距移动，再作有理保定向等距，就有 \(g_2=\gamma h g_1 k\)，其中 \(k\in K_L^+\)，故 \(\theta_f(g_1),\theta_f(g_2)\) 在上式中同类。反过来，若二者同类，可取 \(\gamma,k\) 使 \(\theta_f(g_2)=\theta_f(\gamma g_1 k)\)，于是 \(h=\gamma^{-1}g_2k^{-1}g_1^{-1}\) 的旋量范数平凡，给出所求移动。因此，给定逐处的保定向等距，要判定两格是否同适当旋量属，还须看这些等距的旋量范数能否由一个有理保定向等距和各处的保定向稳定子共同消去。同一个适当旋量属中也可能有多个整等距类。
+
+% 纲要位置：数论计划纲要.md，第 1132 行。
+\subsection{虚二次范数格的适当旋量属}
+\label{n1:subsec:2302:05}
+
+在虚二次域上，范数型的保定向等距就是乘以范数为一的元素。因此在范数格中施行局部等距时，可以用理想在各素理想处的赋值记录格的变化。下面用这种对应把\chapref{n1:ch:08}的主属定理与适当旋量属联系起来。
+
+\begin{proposition}\label{n1:prop:binary-norm-spinor-genera}
+	设 \(E\) 为虚二次域，\(\mathcal O_E\) 为其最大序。在范数空间 \((E,N_{E/\mathbb Q})\) 中取格 \(L=\mathcal O_E\)，记 \(C=\operatorname{Cl}(\mathcal O_E)\)。则 \(L\) 的适当属内的适当类与 \(C^2=\{c^2:c\in C\}\) 一一对应，\(L\) 所在的适当旋量属对应于 \(C^4\)，其余适当旋量属对应于 \(C^4\) 在 \(C^2\) 中的陪集。
+\end{proposition}
+\begin{proof}
+	由\cref{n1:exm:binary-spinor-norm-for-torus}，局部保定向等距都是范数一元素 \(u_p\) 的乘法。拼合 \(u_p(\mathcal O_E\otimes\mathbb Z_p)\) 后所得格 \(J\) 是分式理想，因为各局部格均在 \(\mathcal O_E\) 的乘法作用下稳定。在惰性处和分歧处，局部代数是一个二次域，范数的赋值是上方赋值乘剩余次数，故范数一元素的赋值为零。在分裂处，范数是两个分量的乘积，故两边的赋值互为相反数。因此 \(J\bar J=\mathcal O_E\)。反过来，每个满足这个条件的分式理想只在分裂素数上可能有非零赋值，且赋值成对为 \(k,-k\)。在该处取 \(u_p=(p^k,p^{-k})\)，其余处取 \(1\)，就实现了这个理想。两个这样的理想若属同一理想类，便相差一个乘子 \(\alpha\in E^\times\)，且 \(N(\alpha)\mathcal O_E=\mathcal O_E\)。因范数是正有理数，必有 \(N(\alpha)=1\)，故它们适当等距；适当等距显然也给出相同理想类。
+
+	由上述成对的赋值，\(J\bar J=\mathcal O_E\) 的理想恰可写为 \(B/\bar B\)，其中 \(B\) 为分式理想。具体地，在每对分裂素理想中只选一个，把它在 \(J\) 中的指数用作它在 \(B\) 中的指数，其余素理想在 \(B\) 中的指数全取零。因 \(B\bar B\) 为主理想，有 \([B/\bar B]=[B]^2\)，得到 \(C^2\) 的描述。局部范数一群中旋量范数平凡的元素正是平方。可逐处选范数一平方根；在 \(u_p\) 是单位的每一处分量，其平方根也必是单位，故所得平方根仍形成有限 adèle 等距。于是由旋量核从 \(L\) 得到的理想恰是上述 \(J\) 的平方，在理想类群中对应于 \(C^4\)。有理保定向等距的作用不改变理想类，而局部范数一乘子群交换，所以从其他类出发所得的正是这个子群的各个陪集。
+\end{proof}
+
+\begin{example}\label{n1:exm:minus23-genus-spinor-classes}
+	回到 \(Q_1=x^2+xy+6y^2\) 和 \(Q_2=2x^2+xy+3y^2\)。下列两个矩阵的行列式都为一，代入展开都给出 \(Q_1(M_i(x,y))=Q_2(x,y)\)：
+	\[
+		M_2=\frac12\begin{pmatrix}1&-3\\1&1\end{pmatrix},
+		\qquad M_3=\frac13\begin{pmatrix}3&-3\\1&2\end{pmatrix}.
+	\]
+	例如，对 \(M_3\)，第一坐标是 \(x-y\)，第二坐标是 \((x+2y)/3\)，代入后三个系数恰为 \(2,1,3\)。用 \(M_2\) 处理所有奇素数，用 \(M_3\) 处理 \(2\)，便得到了每处的整可逆换元。实处可用其中任一个。要在同一个有理二次空间内比较两格，就在 \(Q_1\) 的空间中取 \(L=\mathbb Z^2\) 与 \(L'=M_2\mathbb Z^2\)。对奇素数 \(p\) 有 \(L'_p=L_p\)。在 \(2\) 处，\(M_2M_3^{-1}\) 保持 \(Q_1\)，行列式为一，并将 \(L_2\) 映到 \(L'_2\)。故两格同适当属。
+
+	然而 \(Q_1\) 表示 \(1\)，\(Q_2=2(x+y/4)^2+23y^2/8\) 在 \(y\ne0\) 的整数向量上大于 \(2\)，在 \(y=0\) 时非零最小值为 \(2\)。所以它们连普通整等距也不存在。
+
+	再看这两个格的旋量属。令 \(E=\mathbb Q(\sqrt{-23})\)。在基 \(1,(1+\sqrt{-23})/2\) 下，\(\mathcal O_E\) 的范数型就是 \(Q_1\)。由\cref{n1:exm:forms-minus-twentythree,n1:thm:form-ideal-correspondence}，理想类群 \(C\) 的阶为三。平方和四次幂都是双射，因此 \(C^2=C^4=C\)。由上命题，三个适当类归入同一个适当旋量属。第三类 \([2,-1,3]\) 可由 \((x,y)\mapsto(x,-y)\) 化为 \([2,1,3]\)。这个换元的行列式为 \(-1\)，所以这两个适当类在普通整等距下合为一类。
+\end{example}

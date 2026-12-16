@@ -1,0 +1,172 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2468 至 2474 行。
+
+\section{尖点条件与离散谱}
+\label{n2:sec:2902}
+
+要检查经典模形式是否在有理尖点消失，先把该尖点移到无穷远，再计算变换后函数在一条水平周期线上的平均。这个平均恰好取出 Fourier 展开的常数项。对\hyperref[n2:sec:2901]{上一节}提升得到的函数，可以把尖点所用的换元写入有限部分，再沿上三角幺幂子群取平均。下面先核对两种平均的关系。
+
+\ProseParagraphBreak
+
+常数项还影响函数在尖点处的平方积分。用同为权十二的 \(\Delta\) 和 \(E_4^3\) 比较，可以看到指数衰减怎样使前一个函数的平方积分收敛，以及后一个函数的常数项为什么会导致发散。
+
+\subsection{自守形式的常数项}
+\label{n2:subsec:2902:01}
+
+设 \(F\) 为数域，\(\mathbb A=\mathbb A_F\)，\(G=\mathrm{GL}_2\)，\(Z\) 为标量矩阵的中心。固定 \(F^\times\backslash\mathbb A^\times\) 的酉特征 \(\omega\)。考察满足
+\[
+ \phi(\gamma zg)=\omega(z)\phi(g)
+ \qquad(\gamma\in G(F),\ z\in Z(\mathbb A))
+\]
+的连续函数，其中对 \(z=tI_2\) 写 \(\omega(z)=\omega(t)\)。写 \(n(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)\)，上三角幺幂群记为 \(N\)。令紧加法商 \(F\backslash\mathbb A\) 的体积等于一。由于 \(\phi(n(x)g)\) 在 \(x\) 加上 \(F\) 的元素时不变，可以定义沿 \(N\) 的\term[yaomichangshuxiang]{常数项}[constant term]
+\begin{equation}\label{n2:eq:2902:constant}
+ C_N\phi(g)=\int_{F\backslash\mathbb A}\phi(n(x)g)\,\mathrm dx .
+\end{equation}
+\symidx{\(C_N\phi\)：自守形式沿上三角幺幂群的常数项}
+若 \(C_N\phi(g)=0\) 对每个 \(g\in G(\mathbb A)\) 成立，就说 \(\phi\) 满足\term[jiandiantiaojian]{尖点条件}[cuspidality]。每个 \(F\)-有理直线都是 \(G(F)\) 中某个 \(\gamma\) 对第一条坐标轴的像，因此对应的幺幂群为 \(\gamma N\gamma^{-1}\)。用 \(\gamma n(x)\gamma^{-1}\) 作积分变量，并用 \(\phi\) 的左 \(G(F)\)-不变性，所得积分恰是 \(C_N\phi(\gamma^{-1}g)\)。让 \(g\) 遍历全群，就已经检验了这些共轭子群。
+
+\ProseParagraphBreak
+
+在 \(F=\mathbb Q\) 时，取 \(\Gamma_0(M)\) 上权为 \(k\)、特征为 \(\chi\) 的全纯模形式 \(f\)，记其提升为 \(\Phi_f\)。取 \(\sigma\in\mathrm{SL}_2(\mathbb Z)\)，则 \(\sigma\infty\) 是一个有理尖点。将 \(\sigma\) 对角嵌入有限 adèle 群，记所得矩阵为 \(\sigma_f\)。对 \(z=u+iy\in\mathbb H\)，沿用\hyperref[n2:sec:2901]{上一节}将 \(i\) 送到 \(z\) 的矩阵 \(h_z\)。下面计算有限位置取 \(\sigma_f^{-1}\) 时的常数项。
+
+\ProseParagraphBreak
+
+由于 \(\mathbb A_f=\mathbb Q+M\widehat{{}\mathbb Z}\) 且 \(\mathbb Q\cap M\widehat{{}\mathbb Z}=M\mathbb Z\)，可用 \([0,M)\times M\widehat{{}\mathbb Z}\) 作 \(\mathbb Q\backslash\mathbb A_{\mathbb Q}\) 的基本域。\(\widehat{{}\mathbb Z}\) 的加法体积为一，而 \(M\widehat{{}\mathbb Z}\) 在其中指数为 \(M\)，故有限部分的体积为 \(1/M\)。当 \(x_f\in M\widehat{{}\mathbb Z}\) 时，\(\sigma_f n(x_f)\sigma_f^{-1}\) 模 \(M\) 等于单位矩阵，因而属于 \(K_1(M)\)。这样，\(n(x_f)\sigma_f^{-1}\) 中的幺幂因子就可以移到右侧消去。实位置则有 \(n(t)h_z=h_{z+t}\)，故由\hyperref[n2:sec:2901]{上一节}的尖点换元公式得到
+\begin{equation}\label{n2:eq:2902:classical-constant}
+ C_N\Phi_f(h_z,\sigma_f^{-1})
+   =\frac{y^{k/2}}{M}\int_0^M(f|_k\sigma)(z+t)\,\mathrm dt .
+\end{equation}
+
+令 \(T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\)。因 \(\sigma T^M\sigma^{-1}\) 模 \(M\) 等于单位矩阵，\(f|_k\sigma\) 以 \(M\) 为周期。其 Fourier 展开在所积分的水平线段上一致收敛，逐项积分便知右边等于 \(y^{k/2}\) 乘以零频系数。若尖点宽度为 \(w\)，则 \(w\mid M\)。平移 \(w\) 时，\(f|_k\sigma\) 乘以 \(\chi(d_{\sigma T^w\sigma^{-1}})\)。当这个数为一时，\(M\) 长的区间上的平均就等于一个宽度上的平均。当它不为一时，它的 \(M/w\) 次幂等于一，把各段积分相加得到零。
+
+\ProseParagraphBreak
+
+例如在层四取模四的非平凡特征和奇权。对尖点 \(1/2\)，可取 \(\sigma=\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)\)。此时 \(\sigma T\sigma^{-1}=\left(\begin{smallmatrix}-1&1\\-4&3\end{smallmatrix}\right)\)，宽度为一，而特征在 \(3\) 处取值 \(-1\)。四段宽度为一的积分交替抵消。这样的尖点处没有零频项。由于 \(f\) 在尖点处全纯，零频系数为零等价于 \(f\) 在该处消失。
+
+\ProseParagraphBreak
+
+还要说明，这些 \((h_z,\sigma_f^{-1})\) 足以检验所有 \(g\)。由\secref{n2:sec:2802}，在每个有限处可将矩阵分解为上三角矩阵乘以整可逆矩阵。几乎处处原矩阵就整可逆，可取上三角因子为单位矩阵。利用 \(\mathbb A_f^\times=\mathbb Q_{>0}^\times\widehat{{}\mathbb Z}^\times\)，可先用有理对角矩阵把两个对角元化为单位。设此时右上元为 \(b\)，右下元 \(d\) 是有限单位 idèle。用 \(\mathbb A_f=\mathbb Q+\widehat{{}\mathbb Z}\) 选 \(r\in\mathbb Q\) 使 \(b/d+r\) 整，再左乘 \(n(r)\)，右上元就成为 \((b/d+r)d\)，也是整的。于是 \(G(\mathbb A_f)=B(\mathbb Q)K_f\)，其中 \(B\) 是上三角群，\(K_f=G(\widehat{{}\mathbb Z})\)。共轭 \(n(x)\) 时，有理上三角矩阵只将 \(x\) 乘以非零有理数，因乘积公式而保持商测度。由左 \(G(\mathbb Q)\)-不变性，用这样的矩阵左乘不改变常数项。必要时再左乘 \(\operatorname{diag}(-1,1)\)，即可使实分量具有正行列式，有限分量仍在 \(K_f\) 中。
+
+\ProseParagraphBreak
+
+对任意 \(\kappa\in K_f\)，先右乘 \(\operatorname{diag}(\det\kappa,1)^{-1}\in K_0(M)\)，使其行列式为一。由\cref{n2:prop:2901:strong}，可选 \(\sigma\in\mathrm{SL}_2(\mathbb Z)\)，使 \(\sigma_f^{-1}\) 与所得矩阵模 \(M\) 同余：在 \(p\mid M\) 处指定相应的同余邻域，在其他素数处要求整性即可。因此 \(\kappa=\sigma_f^{-1}k_0\)，其中 \(k_0\in K_0(M)\)。右乘 \(k_0\) 只给常数项乘以 \(\chi(d_{k_0})^{-1}\)。任一正行列式的实矩阵都写成 \(h_z\) 乘以正标量和旋转，后两个因子同样只乘以非零标量。这样，所有 \(g\) 处的常数项消失，当且仅当式~\eqref{n2:eq:2902:classical-constant} 在所有尖点处消失。特别地，在层一取 \(\sigma=I_2\) 时，\(\Delta\) 的积分为零，而 \(E_4\) 的积分为 \(y^2\)。
+
+\subsection{增长条件与平方可积性}
+\label{n2:subsec:2902:02}
+
+\(\phi\) 的模平方可以降到 \(X=Z(\mathbb A)G(F)\backslash G(\mathbb A)\)。取右不变商测度 \(\mathrm dg\)，用
+\[
+ \|\phi\|_2^2=\int_X|\phi(g)|^2\,\mathrm dg
+\]
+表示平方范数，右端有限时称 \(\phi\) 平方可积。模去中心保留了尖点方向：即使固定行列式的模，矩阵的两个对角元仍可以一个增大、一个减小。例如在上半平面的尖点 \(y\to\infty\)，双曲面积元是 \(\mathrm du\,\mathrm dy/y^2\)，而经典提升的模平方为 \(y^k|f(u+iy)|^2\)。保持权十二不变，用 \(\Delta\) 与 \(E_4^3\) 就能比较常数项对这份积分的影响。
+
+\ProseParagraphBreak
+
+以 \(\Delta\) 为例，令 \(M=\max_{0\le u\le1}|\Delta(u+i)|\)。在高度一处积分取系数，得 \(|\tau(m)|\le M e^{2\pi m}\)。由于 \(\Delta\) 的常数项为零，\(y\ge2\) 时可直接求和：
+\[
+ |\Delta(u+iy)|
+ \le M\frac{e^{-2\pi(y-1)}}{1-e^{-2\pi(y-1)}} .
+\]
+所以尖点处的平方积分由常数乘以 \(\int_2^\infty y^{10}e^{-4\pi(y-1)}\,\mathrm dy\) 控制。层一基本域除去这个尖点邻域后是紧的；有限部分和旋转变量只给积分乘以有限常数，故 \(\Phi_\Delta\) 平方可积。相反，对常数项为一的 \(E_4^3\)，Cauchy--Schwarz 不等式和式~\eqref{n2:eq:2902:classical-constant} 给出 \(\int_0^1|E_4(u+iy)^3|^2\,\mathrm du\ge1\)。其提升的平方积分至少含有 \(\int_2^\infty y^{10}\,\mathrm dy\)，因而发散。
+
+\ProseParagraphBreak
+
+在一般数域上，考虑满足本节开头两条变换律的函数 \(\phi\)。若它在有限处被某个紧开子群固定，在无穷处光滑，并满足以下有限性及增长条件，就称为\term[zishouxingshi]{自守形式}[automorphic form]。有限性有两项。无穷处最大紧子群 \(K_\infty\) 对 \(\phi\) 的右平移张成有限维空间。无穷处 Lie 代数的复通用包络代数的中心作用在 \(\phi\) 上，所得向量也张成有限维空间。
+
+\ProseParagraphBreak
+
+增长条件描述 \(\phi\) 在尖点附近能有多大。按约化理论，在模去中心的商 \(X\) 上，可用有限个 Siegel 集的像覆盖全空间。将代表写为 \(n(x)\operatorname{diag}(a,d)k\)，其中 \(k\) 在最大紧子群中。除紧集内变化的坐标外，只需考察高度 \(H=|a/d|_{\mathbb A}\) 趋于无穷的情形。要求在每个这样的集合上有 \(|\phi(g)|\le C(1+H)^b\)，其中 \(C,b\) 可依赖于函数和所取的集合。这就是适度增长条件\cite[定理~2.7.2、引理~6.3.1 及定义~6.5，第~61--62、144--145~页]{Getz-Hahn-Automorphic}。
+
+\ProseParagraphBreak
+
+若自守形式还满足尖点条件，快速下降定理给出更强的估计。在同一个 Siegel 集上，对每个 \(A>0\) 都有 \(|\phi(g)|\le C_A(1+H)^{-A}\)\cite[第~9.6--9.7~节，定理~9.7.1]{Getz-Hahn-Automorphic}。这里可先按下文的做法乘以行列式模的一个酉幂，消去正实分裂中心上的特征，函数的绝对值不变。用 Hecke 代数表述的版本见\cite[第二章第~10~节，命题~10.6--10.7，作者版第~171--173~页]{Jacquet-Langlands-GL2}。有界部分体积有限，而尖点方向的测度因子为 \(H^{-1}\,\mathrm dH/H\)，所以上述估计给出 \(\|\phi\|_2<\infty\)。
+
+\subsection{尖点空间的右正则表示}
+\label{n2:subsec:2902:03}
+
+对 \(t\in G(\mathbb A)\) 取右平移 \(R(t)\phi(g)=\phi(gt)\)。对连续函数，直接把定义代入常数项积分便得
+\[
+ C_N(R(t)\phi)(g)=C_N\phi(gt).
+\]
+所以这个平移保持尖点条件；商测度右不变又给出 \(\|R(t)\phi\|_2=\|\phi\|_2\)。在无穷位置任取 \(t\) 作平移时，\(K_\infty\)-有限向量未必仍是 \(K_\infty\)-有限向量。要让整个群作用，应在带中心特征 \(\omega\) 的 Hilbert 空间 \(L^2(X,\omega)\) 中取尖点部分。这里记号中的 \(\omega\) 指函数在中心按 \(\omega\) 变换，真正降到 \(X\) 上的是模平方。
+
+\ProseParagraphBreak
+
+平方可积函数只确定到零测集，直接限制到幺幂轨道未必有意义。设 \(h\) 是 \(G(\mathbb A)\) 上的光滑紧支函数（有限处局部常值），先取平滑化
+\[
+ R(h)\phi=\int_{G(\mathbb A)}h(t)R(t)\phi\,\mathrm dt .
+\]
+在实、复位置可将微分移到 \(h\) 上，有限位置则由 \(h\) 在某个紧开子群的左平移下不变得到局部常值性。定义 \(L^2_{\mathrm{cusp}}(X,\omega)\) 为对所有 \(h,g\) 都满足 \(C_N(R(h)\phi)(g)=0\) 的向量空间。
+
+\begin{proposition}\label{n2:prop:2902:closed}
+ \(L^2_{\mathrm{cusp}}(X,\omega)\) 是闭的右平移不变子空间。它由其中的光滑尖点函数在平方范数下取闭包得到。
+\end{proposition}
+\begin{proof}
+ 固定 \(g,h\)，取覆盖 \(F\backslash\mathbb A\) 的紧代表集 \(D\subset\mathbb A\)。在 \(n(D)g\) 上计算 \(R(h)\phi\) 只须积分到紧集 \(C=n(D)g\operatorname{supp}(h)\)。把 \(\phi\) 从商上提升到群上时，有
+ \(\int_C|\phi(t)|^2\,\mathrm dt\le c_C\|\phi\|_2^2\)。事实上，模去中心后，矩阵的共轭作用把 \(G(F)/Z(F)\) 忠实地送进矩阵空间 \(\mathrm M_4(F)\)。该空间对角嵌入 \(\mathrm M_4(\mathbb A)\) 是离散的，故 \(G(F)/Z(F)\) 在模中心群中离散。在模中心群的充分小的邻域上，到自守商的投影因此单射。用有限多个这样的邻域覆盖 \(C\) 的像；在每个邻域上分开积分中心变量。与 \(C\) 相交的每条中心轨道可选 \(c\in C\) 为代表。若 \(zc\in C\)，则 \(z\in CC^{-1}\cap Z(\mathbb A)\)，这是固定的紧集，故所需中心体积有统一的有限上界。再对 \(R(h)\phi\) 用 Cauchy--Schwarz 不等式，便得到 \(\sup_{u\in n(D)g}|R(h)\phi(u)|\le c_{g,h}\|\phi\|_2\)。因此每个条件都是连续线性泛函的核，其交闭。
+
+ 对 \(R(t)\phi\) 作平滑化，只须在 \(R(h)\phi\) 的定义中把 \(h(u)\) 换为 \(h(ut^{-1})\)，这是由 Haar 测度的右不变性得到的。因此这个核的交也对右平移不变。对连续的平方可积函数，原来的尖点条件蕴含平滑化后的条件，因为可以先取常数项再对右平移求积分。反过来，取非负、积分为一且支撑缩向单位元的光滑近似恒等元 \(h_j\)，则 \(R(h_j)\phi\to\phi\) 在每个紧集上一致，故也可在 \(n(D)g\) 上取极限恢复尖点条件。
+
+ 对支撑在 \(X\) 上的像为紧集的连续函数，右平移在平方范数下连续。这样的函数在 \(L^2(X,\omega)\) 中稠密，且右平移保范，故整个右正则表示强连续。因而对一般 \(\phi\) 也有 \(R(h_j)\phi\to\phi\) 的平方范数收敛。若 \(\phi\) 在尖点子空间中，这些平滑化都是光滑尖点函数，给出所需的稠密性。
+\end{proof}
+
+\subsection{尖点谱的离散分解}
+\label{n2:subsec:2902:04}
+
+先看去掉常数项后，怎样用导数估计尖点附近的平方范数。例如在经典情形，设光滑函数 \(\phi(u,y)\) 关于 \(u\) 以一为周期，且在每条水平线上的平均为零，则
+\[
+ \int_0^1 |\phi(u,y)|^2\,\mathrm du
+ \le \frac1{4\pi^2}\int_0^1|\partial_u\phi(u,y)|^2\,\mathrm du .
+\]
+事实上，若 Fourier 系数为 \(b_n(y)\)，则由 Parseval 等式，左边为 \(\sum_{n\ne0}|b_n(y)|^2\)，右边为 \(\sum_{n\ne0}n^2|b_n(y)|^2\)。在 \(y\ge Y\) 的区域上再乘以双曲面积元，得到尾部平方范数至多为 \((2\pi Y)^{-2}\int_{y\ge Y}|y\partial_u\phi|^2\,\mathrm du\,\mathrm dy/y^2\)。若保留常数项，右侧微分便看不见这部分。这个估计解释了在尖点上控制平滑函数的导数为何也能控制它的尾部质量。
+
+\ProseParagraphBreak
+
+在数域的 adèle 群上，一般的紧性定理使我们能从尖点条件推出谱的离散性。给定 \(r>0\)，在所有无穷位置取同一个标量 \(rI_2\)，在有限位置取 \(I_2\)。令 \(A_G\) 为这些元素组成的中心子群。在模去 \(A_G\) 的自守商上，每个光滑紧支函数给出的尖点卷积算子都是迹类算子，即奇异值之和有限，因而是紧算子\cite[第~215~页，定理~9.1.1 及推论~9.1.2，证明见第~9.3--9.5~节]{Getz-Hahn-Automorphic}。
+
+\ProseParagraphBreak
+
+要把这个定理用于固定中心特征的空间，先注意 \(a\mapsto |a|_{\mathbb A}=r^{[F:\mathbb Q]}\) 给出 \(A_G\) 到正实数乘法群的同构。因而存在 \(t\in\mathbb R\)，使每个 \(a\in A_G\) 都满足 \(\omega(a)=|a|_{\mathbb A}^{it}\)。将函数乘以 \(|\det g|_{\mathbb A}^{-it/2}\)，新的中心特征在 \(A_G\) 上就平凡。这一扭曲保持范数，且不改变常数项是否为零，因为 \(\det n(x)=1\)。
+
+\ProseParagraphBreak
+
+在 \(A_G\) 作用平凡的空间上，用 \(h\) 在群上卷积，等于用
+\[
+ \bar h(g)=\int_{A_G}h(ag)\,\mathrm da
+\]
+在商群上卷积。事实上，按行列式模分解有 \(G(\mathbb A)\simeq A_G\times\ker D\)，只要先沿 \(A_G\) 积分即可。反过来，任一商群上的测试函数都可以乘以 \(A_G\) 上积分为一的光滑紧支函数，得到群上的测试函数 \(h\)。因此两种平滑化给出的尖点条件相同。
+
+\ProseParagraphBreak
+
+余下的中心 \(Z(F)A_G\backslash Z(\mathbb A)\) 与范数一 idèle 类群同构。具体地，先用唯一的正实标量消去整体模，再取模一代表的类。由第一卷定理~17.2.3，这个群是紧群。取其中按指定特征变换的函数，就得到固定中心特征的闭子空间。由于函数的绝对值在中心轨道上不变，两种平方范数只差一个中心体积因子。卷积算子保持这一子空间，限制后仍然紧。还原扭曲时只须给测试函数乘一个光滑特征，故固定任意酉中心特征时，尖点卷积算子仍为紧算子。
+
+\begin{theoremdefinition}\label{n2:thm:2902:discrete}
+ 对数域 \(F\) 和酉中心特征 \(\omega\)，存在 Hilbert 空间的正交直和分解
+ \[
+  L^2_{\mathrm{cusp}}(X,\omega)
+     \simeq \widehat{\bigoplus}_{\pi}
+          \mathcal H_\pi^{\oplus m(\pi)} ,
+ \]
+ 其中所列 \(\pi\) 是两两不同构的不可约酉表示，\(0<m(\pi)<\infty\)。这种由不可约闭子表示的正交直和组成的谱称为\term[lisanpu]{离散谱}[discrete spectrum]。在尖点子空间中出现的这些表示称为\term[jiandianzishoubiaoshi]{尖点自守表示}[cuspidal automorphic representation]。
+\end{theoremdefinition}
+\begin{proof}
+ 先说明每个非零闭不变子空间 \(V\) 含有一个不可约闭子空间。近似恒等元的卷积在 \(V\) 上强收敛到恒等算子，所以可取 \(h\) 使 \(R(h)|_V\ne0\)。正紧算子 \(A=R(h)^*R(h)|_V\) 有一个正本征值 \(\lambda\)，其本征空间 \(E\) 非零且有限维。每个闭不变子空间的正交补也不变，因为群作酉作用。因而相应的正交投影与所有右平移交换，也与 \(A\) 交换。
+
+ 在满足 \(E\cap Y\ne0\) 的闭不变子空间 \(Y\subseteq V\) 中，选取使 \(\dim(E\cap Y)\) 最小的一个。取 \(0\ne v\in E\cap Y\)，令 \(Y_0\) 为其群平移张成空间的闭包。它也达到同一个最小维数。若 \(Y_0\) 分成两个闭不变子空间的正交直和，由投影与 \(A\) 交换，\(E\cap Y_0\) 也沿这两项分解。若两项与 \(E\) 的交都非零，则每个交的维数都小于 \(\dim(E\cap Y_0)\)，与最小性矛盾。若只有一项与 \(E\) 的交非零，\(v\) 就属于这一项。其平移稠密地张成 \(Y_0\)，所以这一项已是全空间。这证明 \(Y_0\) 不可约。现在取极大的两两正交不可约子空间族。其正交补若非零就还能找到一项，故该族的直和稠密；因 Hilbert 空间可分，这个直和至多可数。
+
+ 最后，若某一等价类出现无限多次，取 \(h\) 及该表示中的单位向量 \(v\)，使 \(\|\pi(h)v\|=c>0\)。在每一个正交副本中取 \(v\) 对应的单位向量。这些向量经 \(R(h)\) 映到相互正交、范数同为 \(c\) 的向量，像序列没有收敛子列，与紧性矛盾。
+\end{proof}
+
+\subsection{尖点谱的重数}
+\label{n2:subsec:2902:05}
+
+给定一个不可约酉表示 \(\pi\)，怎样判断两个看似不同的实现是否占据分解中的两份？考虑所有从 \(\mathcal H_\pi\) 到尖点子空间的有界交织映射，它们组成复向量空间
+\[
+ M(\pi)=\operatorname{Hom}_{G(\mathbb A)}^{\mathrm{bdd}}
+       \bigl(\mathcal H_\pi,L^2_{\mathrm{cusp}}(X,\omega)\bigr).
+\]
+在上面的分解中，把这样的映射投影到每个不可约副本。由酉表示的 Schur 引理，投影到不同构副本的映射为零，到同构副本的映射则由一个复标量决定。这里用的引理可从谱投影看出：若自伴算子与全部群作用交换，它的每个谱投影的像都不变，不可约性使每个谱投影只能是零或恒等，故该算子是标量。若 \(T\) 是两不可约酉表示间的非零有界交织映射，对 \(T^*T\) 应用这一结论便知 \(T\) 是等距映射的常数倍。它的像是非零闭不变子空间，故为全空间。固定一个这样的同构后，任何另一映射与其逆复合都成为自交织算子。将这个算子分解为两个自伴部分，就知它是标量。由此 \(\dim M(\pi)=m(\pi)\)；若 \(\pi\) 从未出现，维数为零。这个维数称为 \(\pi\) 在尖点谱中的\term[jiandianchongshu]{重数}[multiplicity]。
+
+\ProseParagraphBreak
+
+例如在层一找到一个由 \(\Delta\) 提升而来的向量后，对它作有限位置的右平移，可以得到同一表示中多个线性无关的向量。这样的向量数要通过同余子群的不变空间计算。重数所数的则是整个群表示的独立交织映射。\secref{n2:sec:2905} 将用每一个非零幺幂 Fourier 系数满足的局部唯一性来比较这些映射。

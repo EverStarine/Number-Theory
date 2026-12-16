@@ -1,0 +1,124 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 6.5 Hermite–Minkowski 定理
+% 纲要位置：数论计划纲要.md，第 379 行。
+
+\section{Hermite–Minkowski 定理}
+\label{n1:sec:0605}
+
+若一个数域由整元 \(\alpha\) 生成，知道 \(\alpha\) 的最小多项式就能确定这个域的同构类。如果能为每个待考察的数域选出一个整生成元，使这些最小多项式的次数和各系数的绝对值都有统一上界，那么可能的整系数多项式就只有有限多个。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q(\sqrt5)\) 中，\(\sqrt5+m\) 对每个整数 \(m\) 都是整生成元。域判别式一直等于 \(5\)，而 \(\sqrt5+m\) 的最小多项式 \(X^2-2mX+(m^2-5)\) 的常数项却可以任意大。要用域判别式限制多项式系数，必须先选好生成元。下面用逐次极小值找到一组各嵌入坐标都有界的独立格向量，据此构造整基，再从整基的整数线性组合中选出一个各个共轭值都有界的生成元。
+
+% 纲要位置：数论计划纲要.md，第 381 行。
+\subsection{用短基控制生成元和系数}
+\label{n1:subsec:0605:01}
+
+设 \(K\) 为 \(n\) 次数域，实嵌入有 \(r_1\) 个，非实嵌入有 \(r_2\) 对。在 \(V_K=\mathbb R^{r_1}\times\mathbb C^{r_2}\) 上，以各实、复坐标的绝对值中的最大者为范数，记作 \(\|\cdot\|_\infty\)。其闭单位球 \(U\) 是 \(r_1\) 个闭区间 \([-1,1]\) 与 \(r_2\) 个复闭单位圆盘的直积。两个共轭嵌入给出的绝对值相同，故对 \(a\in K\) 有 \(\|\iota(a)\|_\infty=\max_{\sigma:K\hookrightarrow\mathbb C}|\sigma(a)|\)，下文将它简记为 \(\|a\|_\infty\)。
+
+\begin{lemma}\label{n1:lem:short-integral-basis}
+	设 \(K\) 为 \(n\) 次数域，域判别式为 \(d_K\)。存在 \(K\) 的一组整基 \(\omega_1,\ldots,\omega_n\)，对每个 \(i\) 及每个嵌入 \(\sigma:K\to\mathbb C\)，都有
+	\[
+		|\sigma(\omega_i)|\le \frac{i+1}{2}\sqrt{|d_K|}.
+	\]
+\end{lemma}
+\begin{proof}
+	记 \(\Lambda\) 为 \(\mathcal O_K\) 的嵌入格，\(\lambda_1,\ldots,\lambda_n\) 为它关于 \(U\) 的逐次极小值。对非零整元 \(a\)，由\cref{n1:lem:integral-trace-norm}，有 \(1\le|\operatorname N_{K/\mathbb Q}(a)|\le\|a\|_\infty^n\)。故 \(\lambda_1\ge1\)。由\cref{n1:prop:ideal-covolume}和\cref{n1:thm:minkowski-second}的上界，
+	\[
+		\lambda_n\le\prod_{i=1}^n\lambda_i
+		\le\frac{2^n\,2^{-r_2}\sqrt{|d_K|}}{2^{r_1}\pi^{r_2}}
+		=(2/\pi)^{r_2}\sqrt{|d_K|}\le\sqrt{|d_K|}.
+	\]
+	逐次极小值可以达到，由\cref{n1:prop:successive-minima-flag}可在 \(\Lambda\) 中取 \(n\) 个线性无关的向量 \(v_1,\ldots,v_n\)，各自的范数都不超过 \(R=\sqrt{|d_K|}\)。
+
+	这些短向量未必生成整个格。由\cref{n1:thm:smith-lattice-index}，它们生成的子格在 \(\Lambda\) 中有有限指数 \(h\)。令 \(V_i\) 为前 \(i\) 个向量的实线性张成空间，\(\Lambda_i=\Lambda\cap V_i\)，并置 \(\Lambda_0=0\)。我们逐次把 \(\Lambda_{i-1}\) 的格基扩充为 \(\Lambda_i\) 的格基。
+
+	在 \(\Lambda_i\) 上，取格点关于基 \(v_1,\ldots,v_i\) 的最后一个坐标，所得同态的核恰为 \(\Lambda_{i-1}\)。任一格点乘以 \(h\) 后都在 \(\sum_j\mathbb Z v_j\) 中，故该坐标属于 \(h^{-1}\mathbb Z\)。这些坐标组成的子群含 \(1\)，因为 \(v_i\) 的最后一个坐标是 \(1\)。将这个子群乘以 \(h\)，便得到 \(\mathbb Z\) 中含 \(h\) 的子群，故它由 \(h\) 的某个正因子 \(d_i\) 生成。令 \(m_i=h/d_i\)，原同态的像就是 \(m_i^{-1}\mathbb Z\)。
+
+	在 \(\Lambda_i\) 中取最后一个坐标为 \(1/m_i\) 的格向量。将其余坐标各减去一个最近的整数，相当于减去 \(v_1,\ldots,v_{i-1}\) 的整数线性组合，所得向量 \(w_i\) 仍属于 \(\Lambda_i\)。它的最后一个坐标仍为 \(1/m_i\)，故任一格点 \(x\in\Lambda_i\) 减去 \(w_i\) 的适当整数倍后就落在 \(\Lambda_{i-1}\) 中。因此 \(\Lambda_i=\Lambda_{i-1}\oplus\mathbb Zw_i\)。因 \(w_i\) 的前 \(i-1\) 个坐标都在 \([-1/2,1/2]\) 中，由三角不等式，
+	\[
+		\|w_i\|_\infty\le R/m_i+(i-1)R/2\le(i+1)R/2 .
+	\]
+	依次取到 \(i=n\)，所得 \(w_i\) 构成 \(\Lambda\) 的一组格基，对应的整元便是所求整基。
+\end{proof}
+
+要从这组整基中得到 \(K\) 的生成元，可以取一个线性组合，使 \(K\) 的 \(n\) 个嵌入在它上面的取值两两不同。每一对嵌入都给出一个须避开的线性方程。设 \(n\ge2\)，共有 \(H=\binom n2\) 对。在整基的整数线性组合 \(\alpha=\sum_j c_j\omega_j\) 中，将每个 \(c_j\) 限制在 \(\{0,1,\ldots,H\}\)。若两个不同的嵌入 \(\sigma,\tau\) 在 \(\alpha\) 上取值相等，则
+\[
+	\sum_{j=1}^n c_j\bigl(\sigma(\omega_j)-\tau(\omega_j)\bigr)=0 .
+\]
+至少一个系数 \(\sigma(\omega_j)-\tau(\omega_j)\) 非零，因为整基也是 \(K\) 的 \(\mathbb Q\)-基。固定其余 \(n-1\) 个整数后，这个等式至多允许一个 \(c_j\)。全部 \(H\) 对嵌入因而至多排除 \(H(H+1)^{n-1}\) 种选择，小于总数 \((H+1)^n\)。选余下的一组，\(\alpha\) 在 \(n\) 个嵌入下就有 \(n\) 个不同的像，故最小多项式的次数为 \(n\)，且 \(K=\mathbb Q(\alpha)\)。由整基的界，\(|\sigma(\omega_j)|\le ((j+1)/2)\sqrt{|d_K|}\le j\sqrt{|d_K|}\)。再用 \(0\le c_j\le H\) 与 \(1+\cdots+n=n(n+1)/2\)，得到
+\begin{equation}\label{n1:eq:bounded-primitive-conjugates}
+	\max_\sigma|\sigma(\alpha)|
+	\le \frac{n(n+1)}{2}\binom n2\sqrt{|d_K|}.
+\end{equation}
+
+% 纲要位置：数论计划纲要.md，第 382 行。
+% 纲要条目：Hermite–Minkowski 定理
+\subsection{Hermite–Minkowski 定理}
+\label{n1:subsec:0605:02}
+
+固定次数后，\eqref{n1:eq:bounded-primitive-conjugates}给出整生成元的共轭值上界，从而限制其最小多项式的系数。还要知道可能的次数只有有限多个。为此，将 Minkowski 给出的非零整元范数上界与 \(1\) 比较，就能用判别式限制次数。合起来便得到\term[HermiteMinkowskidingli]{Hermite–Minkowski 定理}[Hermite--Minkowski theorem]\footnote{埃尔米特（Charles Hermite，1822--1901），法国数学家，研究二次型，并证明了自然对数的底 \(e\) 是超越数。}。关于给定判别式的有限性，也可参阅\cite[定理~8.43]{Milne-ANT}。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Hermite/
+
+\begin{theorem}[Hermite–Minkowski]\label{n1:thm:hermite-minkowski}
+	给定实数 \(D\ge1\)，满足 \(|d_K|\le D\) 的数域 \(K\) 只有有限多个 \(\mathbb Q\)-同构类。
+\end{theorem}
+\begin{proof}
+	先固定次数 \(n\ge2\)。将\eqref{n1:eq:bounded-primitive-conjugates}右端的 \(|d_K|\) 换成 \(D\)，记所得常数为 \(M\)。取该式给出的整生成元 \(\alpha\)，它的首一最小多项式为
+	\[
+		f(X)=\prod_{\sigma:K\hookrightarrow\mathbb C}(X-\sigma(\alpha))
+		=X^n+a_1X^{n-1}+\cdots+a_n\in\mathbb Z[X].
+	\]
+	系数 \(a_j\) 是 \(\binom nj\) 个 \(j\) 重乘积之和再乘以 \((-1)^j\)，因而 \(|a_j|\le\binom nj M^j\)。每个系数只有有限多个整数值，故只得到有限多个多项式。由 \(K\simeq\mathbb Q[X]/(f)\)，这些多项式已经给出所有可能的域。
+
+	再来限制 \(n\)。对 \(\mathcal O_K\) 应用\cref{n1:thm:minkowski-small-norm}，所得非零整元的绝对范数至少为 \(1\)。于是
+	\begin{equation}\label{n1:eq:degree-discriminant-bound}
+		\sqrt{|d_K|}\ \ge\
+		\left(\frac{\pi}{4}\right)^{r_2}\frac{n^n}{n!}
+		\ \ge\ b_n,\qquad
+		b_n=\left(\frac{\pi}{4}\right)^{\lfloor n/2\rfloor}\frac{n^n}{n!}.
+	\end{equation}
+	记 \(b_n\) 为上式右端的下界，其中用 \(\lfloor n/2\rfloor\) 代替 \(r_2\) 是因为 \(r_2\le\lfloor n/2\rfloor\) 且 \(\pi/4<1\)。有 \(b_1=1\)。从 \(n\) 到 \(n+1\)，第一个因子之比是 \(1\) 或 \(\pi/4\)，第二个因子之比是 \((1+1/n)^n\)，其二项式展开的前两项之和为 \(2\)。所以 \(b_{n+1}/b_n\ge\pi/2>1\)。若 \(|d_K|\le D\)，则 \((\pi/2)^{n-1}\le\sqrt D\)，可能的次数只有有限多个。一次域只有 \(\mathbb Q\)，再合并前面各个固定次数的结论，便得到定理。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 383 行。
+\subsection{次数与判别式界的分别作用}
+\label{n1:subsec:0605:03}
+
+仅固定次数会怎样？当 \(p\) 遍历奇素数时，二次域 \(\mathbb Q(\sqrt p)\) 的判别式为 \(p\) 或 \(4p\)，视 \(p\bmod 4\) 而定。这些判别式两两不同，故所得域也两两不同构。反过来，一个很小的判别式上界已经足以列出全部可能的次数，有时还可以列出所有的域。
+
+\begin{example}\label{n1:exm:fields-disc-eight}
+	在\eqref{n1:eq:degree-discriminant-bound}中有 \(b_3=9\pi/8>\sqrt8\)，且 \(b_n\) 随 \(n\) 递增。因此 \(|d_K|\le8\) 时只需考察一次、二次域。一次域 \(\mathbb Q\) 的判别式为 \(1\)。
+
+	在任一二次域 \(K\) 的整基中取一个不属于 \(\mathbb Q\) 的元素 \(\theta\)。它生成 \(K\)，最小多项式形如 \(X^2+bX+c\in\mathbb Z[X]\)。由 \((2\theta+b)^2=b^2-4c\)，将 \(b^2-4c\) 中的平方因子提出，就得到 \(K=\mathbb Q(\sqrt m)\)，其中 \(m\ne0,1\) 且 \(|m|\) 无平方。
+
+	由\cref{n1:thm:quadratic-integers}，若 \(m\equiv1\pmod4\)，判别式就是 \(m\)，条件 \(|m|\le8\) 给出 \(-7,-3,5\)。若 \(m\equiv2,3\pmod4\)，判别式为 \(4m\)，条件 \(|m|\le2\) 给出 \(-2,-1,2\)。所以共有一个一次域和六个二次域。它们的判别式依次为 \(1\) 以及 \(-7,-3,5,-8,-4,8\)，各不相同。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 384 行。
+% 纲要条目：有限分歧集合与局部判别式界　（局部判别式界的证明见本卷第 11.6 节）
+\subsection{有限分歧集合与局部判别式界}
+\label{n1:subsec:0605:04}
+
+\cref{n1:thm:discriminant-ramification}表明，若有理素数 \(p\) 在 \(K\) 中分歧，则 \(p\mid d_K\)，反之亦然。于是对一个给定的有限素数集合 \(S\)，若 \(K\) 在 \(S\) 外无分歧，就有
+\[
+	|d_K|=\prod_{p\in S}p^{v_p(d_K)} .
+\]
+给定 \(S\) 限制了这个乘积的素因子。要用\cref{n1:thm:hermite-minkowski}，还须控制各指数。例如在 \(\mathbb Q(\sqrt{-1})\) 和 \(\mathbb Q(\sqrt2)\) 中，分歧素数同为 \(2\)，但 \(v_2(d_K)\) 分别为 \(2,3\)。
+
+\ProseParagraphBreak
+
+若允许次数增长，分歧素数始终只有 \(2\) 的数域也可以有无穷多个。对 \(m\ge1\) 置 \(q=2^m\)，取 \(a\) 为 \(2\) 的正实 \(q\) 次方根。多项式 \(f=X^q-2\) 在 \(2\) 处满足\cref{n1:thm:eisenstein-test}，故 \([\mathbb Q(a):\mathbb Q]=q\)。由\cref{n1:prop:polynomial-discriminant}，其判别式的绝对值是各根 \(\alpha\) 处的 \(|f'(\alpha)|\) 之积。因 \(f'=qX^{q-1}\)，各根乘积的绝对值为 \(2\)，故 \(|\operatorname{disc}(f)|=q^q2^{q-1}\)。由\eqref{n1:eq:power-order-index}，域判别式整除这个 \(2\) 的幂，而\eqref{n1:eq:degree-discriminant-bound}又给出 \(|d_{\mathbb Q(a)}|>1\)。所以恰有 \(2\) 分歧。这些域的次数两两不同。
+
+\ProseParagraphBreak
+
+固定次数 \(n\) 后，我们先用\chapref{n1:ch:11}将要证明的判别式界。对每个有理素数 \(p\)，所有 \(n\) 次数域 \(K\) 都满足
+\[
+	v_p(d_K)\le B(n,p),\qquad B(n,p)=n-1+n\lfloor\log_p n\rfloor .
+\]
+\subsecref{n1:subsec:1106:02}估计 \(p\) 上方各个素理想在不同理想分解中的指数，\subsecref{n1:subsec:1106:03}将这些指数各乘以相应的剩余次数再求和，得到上式。
+
+\ProseParagraphBreak
+
+因此，固定次数 \(n\) 和有限素数集合 \(S\) 后，在 \(S\) 外无分歧的数域都满足 \(|d_K|\le\prod_{p\in S}p^{B(n,p)}\)。由 Hermite–Minkowski 定理，这样的数域只有有限多个同构类。

@@ -1,0 +1,224 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2333 至 2340 行。
+
+\section{平滑近似函数方程}
+\label{n2:sec:2603}
+
+前面的估计只保证酉规范的级数在 \(\Re u>1\) 时绝对收敛。要算出中心 \(u=1/2\) 处的值，可以利用函数方程。\secref{n2:sec:0506}曾用这个方法把本原 Dirichlet \(L\) 函数写成两段平滑和。在中心处，两段都可以取约 \(\sqrt q\) 的有效长度，其中 \(q\) 是特征的导子；过了这个范围，求和的权迅速衰减。若改算原始层 \(N\) 的新形式，权 \(k\) 也会进入 Gamma 因子。先计算 \(N,k\) 和高度 \(t\) 怎样决定两段和的长度，再估计具体截断造成的误差。
+
+\subsection{完成因子与解析导子}
+\label{n2:subsec:2603:01}
+
+沿用\secref{n2:sec:0603}的约定，记
+\[
+ \Gamma_{\mathbb R}(u)=\pi^{-u/2}\Gamma(u/2),\qquad
+ \Gamma_{\mathbb C}(u)=2(2\pi)^{-u}\Gamma(u).
+\]
+由 Gamma 函数的倍乘公式，\(\Gamma_{\mathbb C}(u)=\Gamma_{\mathbb R}(u)\Gamma_{\mathbb R}(u+1)\)。因此一个复 Gamma 因子可以统一写成两个实 Gamma 因子。设 \(Q\ge1\) 是函数方程中的有限导子，\(\mu_1,\ldots,\mu_d\) 是无穷处的参数，写
+\begin{equation}\label{n2:eq:2603:completion}
+ D(u)=Q^{u/2}\prod_{j=1}^{d}\Gamma_{\mathbb R}(u+\mu_j),
+ \qquad \Lambda(u)=D(u)L(u).
+\end{equation}
+这里 \(d\) 是按实 Gamma 因子计数的次数。在酉规范的中心线上，以
+\begin{equation}\label{n2:eq:2603:conductor}
+ \mathcal C(t)=Q\prod_{j=1}^{d}\bigl(1+|\tfrac12+it+\mu_j|\bigr)
+\end{equation}
+作为解析导子的尺度。\symidx{\(\mathcal C(t)\)：带有无穷参数的 \(L\) 函数在高度 \(t\) 的解析导子尺度}对于导子为 \(q\)、奇偶指标为 \(a=0,1\) 的本原 Dirichlet 特征，\(d=1,\ Q=q,\ \mu_1=a\)，故 \(\mathcal C(t)\asymp q(1+|t|)\)，与\secref{n2:sec:0505}的解析导子同阶。该节完成因子中另有常数 \(q^{a/2}\)，它在函数方程两侧相同，取商时会约去。后面将由 \(D(s+w)/D(s)\) 直接看出这个乘积怎样进入截断长度。
+
+\subsection{新形式的解析导子}
+\label{n2:subsec:2603:02}
+
+设 \(f=\sum_{n\ge1}a_nq^n\) 是权 \(k\ge2\)、原始层 \(N\) 的归一化新形式，令 \(h=(k-1)/2\)。酉规范下有 \(L_{\mathrm u}(f,u)=L(f,u+h)\)。作换元 \(v=u+h\) 后，这个函数在式~\eqref{n2:eq:2603:completion} 中的参数是什么？
+
+\ProseParagraphBreak
+
+\hyperref[n2:sec:2602]{上节}在算术规范下使用的完成因子是 \(N^{v/2}(2\pi)^{-v}\Gamma(v)\)。代入 \(v=u+h\)，它等于
+\[
+ \frac{N^{h/2}}{2}\,N^{u/2}
+       \Gamma_{\mathbb R}(u+h)\Gamma_{\mathbb R}(u+h+1).
+\]
+常数 \(N^{h/2}/2\) 在函数方程两边相同，在完成因子的商中也会约去。因此在式~\eqref{n2:eq:2603:completion}中可取 \(Q=N,\ (\mu_1,\mu_2)=(h,h+1)\)。在高度 \(t\)，两个因子的尺度分别是 \(1+|k/2+it|\) 与 \(1+|k/2+1+it|\)，故
+\[
+       \mathcal C_f(t)\asymp N(k+|t|)^2 .
+\]
+这里的比较常数对 \(k\ge2,N\ge1,t\in\mathbb R\) 一致，因为 \(a+|t|\) 与 \(|a+it|\) 对 \(a\ge0\) 至多相差 \(\sqrt2\) 倍。
+
+\subsection{近似函数方程的两段平滑和}
+\label{n2:subsec:2603:03}
+
+为同时处理原级数和对偶级数，设
+\[
+ L(u)=\sum_{n\ge1}b_n n^{-u},\qquad
+ \widetilde L(u)=\sum_{n\ge1}\widetilde b_n n^{-u}
+\]
+在某个右半平面绝对收敛。对偶完成因子 \(\widetilde D\) 取相同的 \(Q\)，将每个 \(\mu_j\) 换成 \(\bar\mu_j\)。假设 \(\Lambda\) 与 \(\widetilde\Lambda=\widetilde D\widetilde L\) 可亚纯延拓到全平面，各只有有限多个极点，并满足
+\[
+        \Lambda(u)=\varepsilon\,\widetilde\Lambda(1-u),
+        \qquad |\varepsilon|=1 .
+\]
+另设两完成函数在每个固定闭竖带上，当虚部的绝对值充分大时，增长至多为虚部绝对值的某个幂。对尖点形式，这由\cref{n2:thm:2601:mellin}立即得到。
+
+\ProseParagraphBreak
+
+取 \(s\) 使 \(0<\Re s<1\)，且 \(\Lambda(s)\) 正则。假设每个 \(s+\mu_j,\ 1-s+\bar\mu_j\) 的实部都为正，这保证下面用于相除的两个完成因子有限且不为零。取 \(G(w)=e^{w^2}\)，给定 \(x>0\)。选取 \(c>0\) 充分大，使 \(\Re(s+c),\Re(1-s+c)\) 都在级数绝对收敛的半平面，且 \(\Lambda(s+w)\) 的全部极点都位于 \(-c<\Re w<c\)。记 \(\int_{(c)}\) 为沿 \(\Re w=c\) 自下而上的积分。定义
+\begin{equation}\label{n2:eq:2603:weight}
+ V_s(y)=\frac1{2\pi i}\int_{(c)}
+   \frac{D(s+w)}{D(s)}G(w)y^{-w}\frac{\mathrm dw}{w},
+       \qquad y>0 .
+\end{equation}
+以 \(\widetilde D\) 代替 \(D\) 就得到 \(\widetilde V_{1-s}\)，其基点取 \(1-s\)。平滑权依赖无穷参数和导子，可以在给定这些参数后先行计算。
+
+\begin{theorem}\label{n2:thm:2603:afe}
+ 在上述条件下，令 \(P(s,x)\) 为留数修正项，定义为
+ \[
+ P(s,x)=\frac{1}{D(s)}
+     \sum_\rho\operatorname*{Res}_{w=\rho-s}
+      \left(\Lambda(s+w)G(w)\frac{x^w}{w}\right).
+ \]
+ 其中 \(\rho\) 遍历 \(\Lambda\) 的极点。则有绝对收敛的恒等式
+ \begin{equation}\label{n2:eq:2603:afe}
+ \begin{aligned}
+ L(s)={}&\sum_{n\ge1}\frac{b_n}{n^s}V_s(n/x)\\
+ &+\varepsilon\,\frac{\widetilde D(1-s)}{D(s)}
+       \sum_{n\ge1}\frac{\widetilde b_n}{n^{1-s}}
+                      \widetilde V_{1-s}(nx)-P(s,x).
+ \end{aligned}
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ 令 \(I\) 为 \(\Lambda(s+w)G(w)x^w/w\) 沿直线 \((c)\) 的积分除以 \(2\pi i\)。在这条线上展开 \(L(s+w)\)。因为 \(\sum |b_n|n^{-\Re s-c}<\infty\)，且固定实部上的 Gamma 因子乘以 \(G(c+iv)\) 后对 \(v\) 绝对可积，可以交换积分与求和。将 \(x^w n^{-w}\) 写为 \((n/x)^{-w}\)，便得第一段和乘以 \(D(s)\)。
+
+ 将积分线移到 \((-c)\)。两条水平边上的 \(G\) 均以 \(O_c(e^{-|\Im w|^2})\) 衰减，足以压过假设中的多项式。越过 \(w=0\) 得留数 \(\Lambda(s)\)，其余留数共计 \(D(s)P(s,x)\)。在左边界使用函数方程，再令 \(v=-w\)。此时 \(\mathrm dw/w=\mathrm dv/v\)，但路径方向变为自上而下，恢复向上积分时出现负号。由于 \(G(-v)=G(v)\)，左边界积分等于
+ \[
+ -\frac{\varepsilon}{2\pi i}\int_{(c)}
+   \widetilde\Lambda(1-s+v)G(v)x^{-v}\frac{\mathrm dv}{v}.
+ \]
+ 按刚才的办法展开对偶级数，\(x^{-v}n^{-v}\) 变为 \((nx)^{-v}\)。将留数等式解出 \(\Lambda(s)\) 后除以 \(D(s)\)，即得式~\eqref{n2:eq:2603:afe}，两次换序同时给出绝对收敛性。
+\end{proof}
+
+\subsection{对偶项与留数修正}
+\label{n2:subsec:2603:04}
+
+若 \(\rho\) 是单极点，留数为 \(r_\rho\)，则 \(P(s,x)\) 中相应的项是
+\[
+ \frac{r_\rho}{D(s)}\,\frac{G(\rho-s)x^{\rho-s}}{\rho-s}.
+\]
+重极点处要取整个乘积的留数。例如 \(\Lambda(s+w)\) 在 \(w_0=\rho-s\) 处的主部为 \(A/(w-w_0)^2+B/(w-w_0)\)，写 \(H(w)=G(w)x^w/w\)，则贡献为 \(\bigl(AH'(w_0)+BH(w_0)\bigr)/D(s)\)。对于尖点形式 \(P=0\)；对于带极点的完成函数 \(\pi^{-u/2}\Gamma(u/2)\zeta(u)\)，\(0,1\) 处的留数分别为 \(-1,1\)，代入就还原式~\eqref{n2:eq:zeta-afe-polar-correction}中的两项。与根数相乘的是对偶级数，留数修正则从两段和中减去。
+
+\ProseParagraphBreak
+
+在 \(s=1/2+it\) 上，\(\widetilde D(1-s)=\overline{D(s)}\)，所以对偶和前面因子的模长为一。若原级数、对偶级数及各自的完成因子分别相同，在中心点 \(s=1/2\) 取 \(x=1\)，则两段和相同。对于整的自对偶完成函数，根数为 \(-1\) 时中心值为零，根数为 \(1\) 时两段相加。
+
+\ProseParagraphBreak
+
+用本原 Dirichlet 特征扭曲后，要把扭曲的有限导子、无穷参数、对偶系数和根数代入公式。例如\hyperref[n2:sec:2602]{上节}互素导子情形将 \(N\) 换成 \(Nq^2\)，其中 \(q\) 是扭曲特征的导子。固定全纯权时，中心处的有效长度便由约 \(k\sqrt N\) 变为约 \(qk\sqrt N\)。
+
+\ProseParagraphBreak
+
+\secref{n2:sec:3003}将给出 Rankin--Selberg \(L\) 函数的完成因子、函数方程及极点，这些都是代入式~\eqref{n2:eq:2603:afe}所需的数据。若配对使完成函数出现极点，两段级数之外还须减去相应的留数修正。有效长度也要按新的有限导子和无穷参数重算。
+
+\subsection{平滑权的有效长度与截断误差}
+\label{n2:subsec:2603:05}
+
+积分等式对单个 \(L\) 函数成立。若要让 \(N,k\) 或高度 \(t\) 同时改变，还须查明估计中的常数依赖什么。下面固定次数 \(d\)。先控制权，再引入级数系数的上界。
+
+\begin{lemma}\label{n2:lem:2603:weight}
+ 设 \(s=1/2+it,\ \Re(1/2+\mu_j)\ge\delta>0\)，记 \(E=y\,\mathrm d/\mathrm dy\)。取整数 \(\ell\ge0\)、实数 \(B>0\) 和 \(0<\eta<\delta\)。则
+ \[
+ \begin{aligned}
+ |E^\ell V_s(y)|
+   &\ll_{d,\delta,B,\ell}(\sqrt{\mathcal C(t)}/y)^B
+       &&(y\ge\sqrt{\mathcal C(t)}),\\
+ |E^\ell(V_s(y)-1)|
+   &\ll_{d,\delta,\eta,\ell}(y/\sqrt{\mathcal C(t)})^\eta
+       &&(0<y\le\sqrt{\mathcal C(t)}).
+ \end{aligned}
+ \]
+ 对偶权满足相同的界。常数对 \(Q,t\) 及满足实部条件的全部 \(\mu_j\) 一致。
+\end{lemma}
+\begin{proof}
+ 固定 \(b=B\) 或 \(b=-\eta\)，写 \(w=b+iv,\ z=(s+\mu_j)/2\)。于是 \(\Re z\ge\delta/2\)，\(\Re(z+b/2)\) 也有严格正的下界。先沿实方向平移。在右半平面内应用 Gamma 商的 Stirling 渐近式，大 \(|z|\) 时 \(\Gamma(z+b/2)/\Gamma(z)\sim z^{b/2}\)；有界部分用连续性。因此
+ \[
+  \left|\Gamma(z+b/2)/\Gamma(z)\right|
+       \ll_{b,\delta}(1+|z|)^{b/2}.
+ \]
+ 为沿虚方向平移而仍允许 \(\Re z\) 任意大，写 \(\psi=\Gamma'/\Gamma\)。对 \(a>0\)，由其级数展开有
+ \[
+ |\Im\psi(a+iu)|\le
+   \sum_{m\ge0}\frac{|u|}{(m+a)^2+u^2}
+   \le \frac{1}{2a}+\frac{\pi}{2}.
+ \]
+ 当 \(u\ne0\) 时，首项至多为 \(1/(2a)\)。余下各项由 \(\int_0^\infty |u|/((x+a)^2+u^2)\,\mathrm dx\le\pi/2\) 控制，因为被积函数递减。\(u=0\) 时左端为零。所用的 Gamma 商和对数导数公式见\cite[式~(5.11.12)、(5.7.6)]{DLMF-Gamma}。现将 \(\log|\Gamma(a+iu)|\) 对 \(u\) 的导数从 \(u=\Im z\) 积到 \(u=\Im z+v/2\)；被积导数是 \(-\Im\psi(a+iu)\)。取 \(a=\Re z+b/2\)，得到
+ \[
+ \frac{|\Gamma(z+b/2+iv/2)|}{|\Gamma(z+b/2)|}
+    \le \exp(C_{b,\delta}|v|).
+ \]
+ 将各实 Gamma 因子的两个估计相乘，并计入 \(Q^{b/2}\) 和各个 \(\pi^{-b/2}\)，便有
+ \[
+ \left|\frac{D(s+w)}{D(s)}\right|
+ \ll_{d,b,\delta}\mathcal C(t)^{b/2}\exp(C_{d,b,\delta}|v|).
+ \]
+
+ 对式~\eqref{n2:eq:2603:weight}作用 \(E^\ell\)，只会在被积函数中添上 \((-w)^\ell\)。在 \(y\) 的任意紧区间上，高斯衰减允许逐次求导。把积分线移到 \(\Re w=b\) 后，式中的 \(y\) 只出现在 \(y^{-w}\) 里，取模为 \(y^{-b}\)。计入式中的 Gamma 商并沿竖线积分，就得到常数倍的
+ \[
+  y^{-b}\mathcal C(t)^{b/2}=(\sqrt{\mathcal C(t)}/y)^b .
+ \]
+ 因为高斯因子 \(e^{b^2-v^2}\) 压过 \(e^{C_{d,b,\delta}|v|}\) 及 \(w\) 的幂，这里的常数对 \(Q,t,\mu_j\) 一致。移到 \(b=B>0\) 时不跨过极点，故得第一式。移到 \(b=-\eta\) 时，\(\Re(s+\mu_j+w)>0\) 在所经带内成立，仍没有 Gamma 极点；只须扣去 \(w=0\) 处的留数，它在 \(\ell=0\) 时为一，在 \(\ell\ge1\) 时为零。水平边的积分趋于零可用固定参数的竖带 Stirling 公式。对偶参数满足 \(1-s+\bar\mu_j=\overline{s+\mu_j}\)，因此共用同一导子尺度。
+\end{proof}
+
+由引理，两段和的有效长度分别为
+\[
+       Y_+=x\sqrt{\mathcal C(t)},\qquad
+       Y_-=\sqrt{\mathcal C(t)}/x .
+\]
+例如取 \(x=2\) 会把第一段的长度加倍并把第二段减半，两者的积仍为 \(\mathcal C(t)\)。权在超过有效长度以后迅速减小，要使尾和达到给定精度，截断点的选择还取决于系数的大小。具体地，设存在 \(K>0,\ \theta\ge0\) 使 \(|b_n|,|\widetilde b_n|\le K n^\theta\)。将两段分别截到 \(n\le M_\pm\)，其中 \(M_\pm\) 为满足 \(M_\pm\ge\max(1,Y_\pm)\) 的整数。保留原有的留数项，则对 \(B>\theta+1/2\)，两段尾和的总误差至多为
+\begin{equation}\label{n2:eq:2603:cut}
+ O_{d,\delta,B,\theta}\!\left(
+ K\sum_{\pm}Y_\pm^B M_\pm^{\,\theta+1/2-B}\right).
+\end{equation}
+事实上，第一段的尾项绝对值之和至多为常数倍的 \(K Y_+^B\sum_{n>M_+}n^{\theta-1/2-B}\)，用积分比较即得其界。对偶和的前因子模长为一，第二段同理。
+
+\ProseParagraphBreak
+
+若一族的 \(d,\delta,\theta\) 固定，且 \(K\le K_0\mathcal C(t)^\kappa\) 有共同的 \(K_0,\kappa\ge0\)，取 \(x=1,\ M_\pm=\lceil\mathcal C(t)^{1/2+\xi}\rceil\)，其中 \(\xi>0\)。式~\eqref{n2:eq:2603:cut}中解析导子的指数至多为
+\[
+ \kappa+\tfrac12(\theta+\tfrac12)+\xi(\theta+\tfrac12-B).
+\]
+给定 \(A>0\)，令 \(B\) 充分大便得到全族一致的 \(O(\mathcal C(t)^{-A})\)，常数可以依赖 \(A,\xi,K_0,\kappa\) 以及上面固定的参数。
+
+\begin{example}\label{n2:exm:2603:delta-center}
+ 对 \(\Delta\)，还可直接从分割后的 Mellin 积分得到一个便于计算的权函数。\secref{n2:sec:2601}已经证明，在算术中心 \(s=6\) 处两段积分相等。除去完成因子，便有
+ \[
+ L(\Delta,6)=\frac{2(2\pi)^6}{5!}
+             \int_1^\infty \Delta(iy)y^5\,\mathrm dy .
+ \]
+ 在 \(y\ge1\) 上展开 \(\Delta(iy)=\sum_{n\ge1}\tau(n)e^{-2\pi n y}\)。由先前的 Fourier 系数多项式界，展开后各项的绝对值对 \(y^5\,\mathrm dy\) 的积分之和收敛。令 \(v=2\pi n y\)，并对 \(\int_z^\infty v^5e^{-v}\,\mathrm dv\) 分部积分五次，得到
+ \[
+       L(\Delta,6)
+        =2\sum_{n\ge1}\frac{\tau(n)}{n^6}e^{-2\pi n}
+                    \sum_{j=0}^{5}\frac{(2\pi n)^j}{j!}.
+ \]
+ 为估计数值误差，在全模群的标准基本域上写 \(z=x+iy,\ r=e^{-2\pi y}\)。由 \(y\ge\sqrt3/2\) 知 \(r<1/200\)。在 \(\Delta\) 的乘积展开中取绝对值，利用 \(|1-q^m|\le e^{r^m}\)，得到
+ \[
+ y^6|\Delta(z)|\le y^6e^{-2\pi y}\exp(24r/(1-r))
+      \le (3/(\pi e))^6e^{24/199}<1 .
+ \]
+ 左端在模群作用下不变，这个界便适用于整个上半平面。在高度 \(y=1/n\) 处按 Fourier 反演公式取出第 \(n\) 项系数，得 \(|\tau(n)|\le e^{2\pi}n^6\)。对 \(n\ge10\)，上式中的五次多项式不超过 \(3(2\pi n)^5\)，而 \(n^5 e^{-2\pi n}\) 的相邻两项之比至多为 \((11/10)^5 e^{-2\pi}<1/200\)。因此只取 \(1\le n\le9\)，尾和的绝对值就小于
+ \[
+    6e^{2\pi}(2\pi)^5\,10^5 e^{-20\pi}\cdot\frac{200}{199}
+       < 2\cdot10^{-15}.
+ \]
+ 从 \(\Delta\) 的乘积展开取前九个系数，代入有限和得 \(L(\Delta,6)\approx0.792122838646\)。
+\end{example}
+
+\subsection{加权的族平均}
+\label{n2:subsec:2603:06}
+
+在一个有限族 \(\mathcal F\) 中，先设所有成员具有相同的导子和无穷参数，在同一个 \(s\) 求值。截断后的第一段可以写为 \(P_f=\sum_{n\le M}c_n b_f(n)\)，其中公共的 \(c_n=n^{-s}V_s(n/x)\) 可移出族平均。任选非负实权 \(\omega_f\)，并取有限和 \(A_f=\sum_{\ell\le H}\alpha_\ell b_f(\ell)\)。乘开绝对值平方得到
+\[
+ \sum_{f\in\mathcal F}\omega_f|A_fP_f|^2
+  =\sum_{m,n\le M}c_m\bar c_n
+     \sum_{f\in\mathcal F}\omega_f |A_f|^2
+                         b_f(m)\overline{b_f(n)} .
+\]
+若要控制某个指定成员 \(f_0\)，先给它正权 \(\omega_{f_0}>0\)。左边各项非负，总和至少为 \(\omega_{f_0}|A_{f_0}P_{f_0}|^2\)。因此，若能估计右边的系数乘积平均，并能取 \(\alpha_\ell\) 使 \(|A_{f_0}|>0\)，就可用这个估计除以 \(\omega_{f_0}|A_{f_0}|^2\) 来控制 \(|P_{f_0}|^2\)。对偶段可按同样步骤处理，在中心线上取绝对值时根数的模长为一。这是\secref{n2:sec:3104}中放大法所需的有限和。若族内无穷参数或导子变化，\(c_n\) 也随 \(f\) 变化，应保留在内层求和中；\secref{n2:sec:3302}讨论这种情形下的权和截断。

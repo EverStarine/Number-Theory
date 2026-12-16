@@ -1,0 +1,135 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 2.5 移线估计与 Tauber 方法
+% 纲要位置：数论计划纲要.md，第 1378 行。
+
+\section{移线估计与 Tauber 方法}
+\label{n2:sec:0205}
+
+反演公式把求和换成了竖线积分。怎样从中算出主项？例如对 \(x>0\)，要估计 \(\sum_{n\ge1}e^{-n/x}\)，权 \(e^{-u}\) 的 Mellin 变换为 \(\Gamma(s)\)，所以被积函数含有 \(\zeta(s)\Gamma(s)x^s\)。把积分线从 \(\Re s=2\) 移到 \(0<\Re s<1\)，可以提取 \(\zeta\) 在 \(1\) 处的留数。这个留数产生一个与 \(x\) 成正比的项。
+
+\ProseParagraphBreak
+
+要由留数得到渐近式，还须证明新竖边的积分是 \(o(x)\)，并控制上下两条水平边。指数权下可以用 \(\Gamma\) 的衰减来控制水平边。若改用 Perron 核，\(1/s\) 的衰减较慢，有时还须选取离零点或极点足够远的截断高度。最后回到三角权的例子，看看系数非负时怎样从带权和的渐近式恢复原来的部分和。
+
+% 纲要位置：数论计划纲要.md，第 1380 行。
+\subsection{竖直带上的 Phragmén--Lindelöf 原理}
+\label{n2:subsec:0205:01}
+
+若已知全纯函数在条带两条竖直边界上的增长界，怎样估计中间各条直线上的函数值？截取有限矩形后可以用最大模原理，但还缺少上下两条水平边的界。给函数乘一个在大高度迅速衰减的因子，先让矩形的高度趋于无穷，再去掉这个因子，就能把两条竖直边上的界推到整条带。下面给出适用于多项式增长的 \term[PhragmenLindelofyuanli]{Phragmén--Lindelöf 原理}[Phragmén--Lindelöf principle]\footnote{拉尔斯·爱德华·弗拉格门（Lars Edvard Phragmén，1863--1937）与恩斯特·莱昂纳德·林德勒夫（Ernst Leonard Lindelöf，1870--1946）将最大模原理推广到无界区域，研究边界条件对全纯函数增长的限制。}。
+
+\begin{proposition}[Phragmén--Lindelöf 原理]\label{n2:prop:pl-strip}
+	设 \(a<b\) 为实数，\(f\) 在 \(a<\Re s<b\) 内全纯，在闭条带上连续且满足 \(|f(\sigma+it)|\le C(1+|t|)^K\)，其中 \(C,K\ge0\) 为常数。若两边分别满足 \(|f(a+it)|\le M_a,\ |f(b+it)|\le M_b\)，其中 \(M_a,M_b>0\)，则在 \(\sigma=(1-\theta)a+\theta b,\ 0\le\theta\le1\) 上，
+	\[
+	 |f(\sigma+it)|\le M_a^{1-\theta}M_b^\theta .
+	\]
+	若两边的界分别为 \(C_a(1+|t|)^A,\ C_b(1+|t|)^B\)，其中 \(A,B\ge0\)，则在同一条直线上
+	\begin{equation}\label{n2:eq:strip-interpolation}
+	 |f(\sigma+it)|\ll (1+|t|)^{(1-\theta)A+\theta B}.
+	\end{equation}
+	隐含常数可依赖条带、\(A,B,C_a,C_b\)，对 \(\sigma,t\) 一致。
+\end{proposition}
+\begin{proof}
+	令 \(\ell(s)=(s-a)/(b-a)\)。将 \(f(s)\) 除以 \(M_a^{1-\ell(s)}M_b^{\ell(s)}\)，得到 \(g\)。在左、右竖边上，分母的模分别为 \(M_a,M_b\)，因此 \(|g|\le1\)。记 \(D=\max(a^2,b^2)\)。对 \(\varepsilon>0\)，给 \(g(s)\) 乘上 \(e^{\varepsilon(s^2-D)}\)。因为 \(\Re(s^2-D)=\sigma^2-t^2-D\le-t^2\)，这个因子在两条竖边上的模至多为 \(1\)。在高度 \(\pm T\) 上，\(g\) 的多项式增长乘上 \(e^{-\varepsilon T^2}\) 后也趋于零。因此对所有充分大的 \(T\)，整个矩形边界上的模都至多为 \(1\)，最大模原理把这个界推到矩形内部。固定 \(s\) 再令 \(\varepsilon\downarrow0\)，最后乘回原分母，便得到第一个结论。
+
+	为证第二个结论，固定所考察的高度 \(t_0\)，置 \(L=1+|t_0|\)，对
+	\[
+	 f(s)e^{(s-it_0)^2}\,L^{-A(1-\ell(s))-B\ell(s)}
+	\]
+	用刚证的有界情形。固定 \(t_0\) 时，\(L\) 的幂所给的模长在条带上有界，而指数因子的模为 \(e^{\sigma^2-(t-t_0)^2}\)。它抵消了原函数的多项式增长，故新函数满足前面的增长假设。在左边，利用 \(1+|t|\le L(1+|t-t_0|)\)，其模由 \(C_a e^{a^2}(1+|t-t_0|)^A e^{-(t-t_0)^2}\) 控制，故有独立于 \(t_0\) 的上界。右边用 \(B,C_b\) 得到同样结论。取 \(t=t_0\) 后，指数因子模长为 \(e^{\sigma^2}\ge1\)，恢复 \(L\) 的幂便得到式\eqref{n2:eq:strip-interpolation}。
+\end{proof}
+
+条带内部的初步增长假设有实际作用。例如在 \(0\le\Re s\le1\) 上，\(f(s)=\exp(\sin\pi s)\) 在两边的模恒为 \(1\)，但在中线上的模等于 \(\exp(\cosh\pi t)\)。
+
+% 纲要位置：数论计划纲要.md，第 1381 行。
+\subsection{Jensen 公式与零点计数}
+\label{n2:subsec:0205:02}
+
+移线时常遇到对数导数 \(f'/f\)。若 \(\rho\) 是 \(f\) 的 \(m\) 重零点，则局部分解 \(f(s)=(s-\rho)^m h(s)\)、\(h(\rho)\ne0\)，给出 \(f'/f=m/(s-\rho)+h'/h\)。为了使路径避开这些极点，要先估计一块小区域内可能有多少个零点。
+
+\begin{lemma}[Jensen 公式]\label{n2:lem:jensen-disk}
+	设 \(R>0\)，\(f\) 在闭圆盘 \(|s-z_0|\le R\) 的邻域全纯，\(f(z_0)\ne0\)，且圆周上无零点。将盘内零点按重数列为 \(\rho\)，则
+	\[
+	 \sum_{\rho}\log\frac R{|\rho-z_0|}
+	 =\frac1{2\pi}\int_0^{2\pi}\log|f(z_0+Re^{iv})|\,\mathrm dv-\log|f(z_0)|.
+	\]
+	若 \(0<r<R\)，\(M=\max_{|s-z_0|=R}|f(s)|\)，则闭盘 \(|s-z_0|\le r\) 中的零点数（计重数）至多为 \(\log(M/|f(z_0)|)/\log(R/r)\)。
+\end{lemma}
+\begin{proof}
+	平移后取 \(z_0=0\)。我们先除去盘内的零点，再对剩下的函数取对数的圆周平均。对每个零点 \(\alpha\)，选用因子
+	\(b_\alpha(s)=R(s-\alpha)/(R^2-\bar\alpha s)\)。
+	当 \(|s|=R\) 时，\(|R^2-\bar\alpha s|=|s(\bar s-\bar\alpha)|=R|s-\alpha|\)，故 \(|b_\alpha(s)|=1\)，而 \(|b_\alpha(0)|=|\alpha|/R\)。按各零点的重数，将 \(f\) 除以这些因子。分子和分母的零点相消，商延拓为盘上无零点的全纯函数 \(g\)。于是 \(\log|g|\) 调和，其圆周平均值等于 \(\log|g(0)|\)。在圆周上 \(|g|=|f|\)，在圆心处 \(\log|g(0)|=\log|f(0)|+\sum_\alpha\log(R/|\alpha|)\)。代入即得等式。落在小盘内的每个零点至少贡献 \(\log(R/r)\)，其余贡献非负。再以 \(\log M\) 控制圆周平均值，便得到零点数的上界。
+\end{proof}
+\term[Jensengongshi]{Jensen 公式}[Jensen's formula]\footnote{约翰·延森（Johan Ludwig William Valdemar Jensen，1859--1925），丹麦数学家，研究解析函数的零点分布与凸函数不等式。}把盘内零点到圆心的距离同圆周上函数模的对数平均联系起来。
+\begin{example}\label{n2:exm:jensen-polynomial}
+	取 \(f(s)=(1-2s)^2(1-s/3)\)、\(z_0=0,\ R=1\)。由于 \(f(0)=1\)，盘内又只有二重零点 \(1/2\)，所以 \(\log|f(e^{iv})|\) 的平均值为 \(2\log2\)。因子 \(1-s/3\) 在圆心处取 \(1\)，唯一的零点在盘外，所以它的模的对数在圆周上的平均值为零。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1382 行。
+\subsection{水平积分的估计}
+\label{n2:subsec:0205:03}
+
+含有 \(f'/f\) 的被积函数在 \(f\) 的零点附近可能很大，所以上下两条水平边须避开这些点。设 \(T>0\)。假设在条带 \(a\le\Re s\le b\) 中，满足 \(T-1\le|\Im s|\le T+2\) 的零点共有 \(N\) 个。对每个点 \(\rho\)，从候选高度 \([T,T+1]\) 中删去以 \(|\Im\rho|\) 为中心、半径 \(1/(4(N+1))\) 的区间。总共删去的长度小于 \(1/2\)，故可在余下部分选取 \(T'\)。高度为 \(\pm T'\) 的两条水平线与这些点的纵向距离都至少为 \(1/(4(N+1))\)。若条带中还有高度在所考察范围以外的点，其纵向距离至少为 \(1\)。
+
+\ProseParagraphBreak
+
+例如取 \(T\ge2\)，用固定个数的小圆盘覆盖上述区域，在每个小盘外再取一个同心的大盘，使小盘与大盘的半径比固定小于 \(1\)。设 \(f\) 在各大盘的邻域全纯，盘中有 \(|f|\ll T^A\)，圆心处有 \(|f|\gg T^{-B}\)。若某个大圆周上恰有 \(f\) 的零点，可把外圆周稍向内移，使它避开零点，同时使外圆与小圆的半径比仍一致大于 \(1\)。逐盘应用\cref{n2:lem:jensen-disk}，每个小盘计数的分子是 \(O(\log(2T))\)，而分母由大小两盘固定的半径比给出正下界。相加后即得 \(N\ll\log(2T)\)。因此 \(T'\) 可距每个相关零点的纵坐标至少常数倍的 \(1/\log(2T)\)。这个距离控制 \(f'/f\) 中来自单个零点的分式。估计整个被积函数时，还要计入其余正则部分和所乘的权。
+
+\ProseParagraphBreak
+
+具体地，若在所选的两条水平边上 \(|F(\sigma\pm iT')|\le U(T')\)、\(|W(\sigma\pm iT')|\le V(T')\)，对 \(x\ge1\)，每边都有
+\begin{equation}\label{n2:eq:horizontal-control}
+ \left|\int_{a\pm iT'}^{b\pm iT'}F(s)W(s)x^s\,\mathrm ds\right|
+ \le (b-a)x^b U(T')V(T').
+\end{equation}
+对于正半轴内有紧支集的光滑权，由\eqref{n2:eq:mellin-support-bound}，若 \(U(T')\ll (T')^K\)，取 \(V(T')\ll (T')^{-K-2}\) 即可在固定 \(x\) 时消去水平边。对于 Perron 核 \(W(s)=1/s\)，只能据此得到 \(O(x^b U(T')/T')\)。在 \(x\) 也增长的问题中须保留这个因子，再与式\eqref{n2:eq:truncated-perron}的截断误差一同比较。
+
+% 纲要位置：数论计划纲要.md，第 1383 行。
+\subsection{主项的留数公式}
+\label{n2:subsec:0205:04}
+
+移线跨过极点 \(s=\alpha\) 时，需要的是 \(F(s)W(s)x^s\) 的留数。若 \(F(s)W(s)\) 有简单极点且留数为 \(r\)，乘上 \(x^s\) 后，\((s-\alpha)^{-1}\) 的系数是 \(rx^\alpha\)。若 \(F(s)W(s)\) 的主部为 \(c_{-2}(s-\alpha)^{-2}+c_{-1}(s-\alpha)^{-1}\)，展开 \(x^s=x^\alpha\exp((s-\alpha)\log x)\)。取 \((s-\alpha)^{-1}\) 的系数时，\(c_{-2}\) 要乘展开式的一次项系数，\(c_{-1}\) 则乘常数项，因此留数为 \(x^\alpha(c_{-2}\log x+c_{-1})\)。只有当移线后剩下的积分更小时，所得留数才能用作渐近公式的主项。
+
+\begin{example}\label{n2:exm:shifted-zeta-weight}
+	设 \(x\ge1\)，求 \(S(x)=\sum_{n\ge1}e^{-n/x}\) 的主项。对 \(\Re s>1\) 定义 \(\zeta(s)=\sum_{n\ge1}n^{-s}\)。将 \(n^{-s}\) 写成 \(\int_n^\infty s u^{-s-1}\,\mathrm du\) 后求和，绝对值的积分由 \(|s|\int_1^\infty u^{-\Re s}\,\mathrm du\) 控制，故
+	\begin{equation}\label{n2:eq:zeta-floor-continuation}
+	 \zeta(s)=s\int_1^\infty\lfloor u\rfloor u^{-s-1}\,\mathrm du
+	 =\frac{s}{s-1}-s\int_1^\infty\{u\}u^{-s-1}\,\mathrm du ,
+	\end{equation}
+	其中 \(\{u\}=u-\lfloor u\rfloor\)。因为 \(0\le\{u\}<1\)，末项的积分在 \(\Re s>0\) 的每个紧子集上绝对且一致收敛，定义了全纯函数。于是右边给出 \(\zeta\) 的亚纯延拓，唯一极点 \(s=1\) 来自 \(s/(s-1)\)，留数为 \(1\)。在 \(0<\eta\le\Re s\le2,\ |\Im s|\ge1\) 上，积分本身的模至多为 \(\int_1^\infty u^{-1-\eta}\,\mathrm du=1/\eta\)，所以右边为 \(O_\eta(1+|\Im s|)\)。
+
+	\(e^{-u}\) 的 Mellin 变换是 \(\Gamma(s)\)，沿 \(\Re s=2\) 的反演可由\cref{n2:thm:mellin-inversion}得到：\(v\mapsto e^{2v-e^v}\) 及其各阶导数在两端迅速衰减。用\cref{n2:thm:vertical-stirling}控制 \(\Gamma(2+it)\) 并用 \(\sum_n n^{-2}<\infty\)，便可逐项反演，得到
+	\[
+	  S(x)=\frac1{2\pi i}\int_{2-i\infty}^{2+i\infty}\zeta(s)\Gamma(s)x^s\,\mathrm ds .
+	\]
+	取 \(0<\eta<1\) 并移至 \(\Re s=\eta\)。在 \(\Re s\in[\eta,2]\) 上，\(\Gamma\) 因子在大高度 \(T\) 的模为 \(O_\eta((1+T)^{3/2}e^{-\pi T/2})\)。由式\eqref{n2:eq:horizontal-control}，水平边积分对固定 \(x\) 趋于零。在新竖边上，\(\zeta(s)\Gamma(s)\) 在 \(|t|\le1\) 时连续有界，在 \(|t|\ge1\) 时其模由可积函数 \((1+|t|)^{5/2}e^{-\pi|t|/2}\) 的常数倍控制。乘上 \(x^s\) 后，积分对一切 \(x\ge1\) 都是 \(O_\eta(x^\eta)\)。只跨过 \(s=1\)，且 \(\Gamma(1)=1\)，所以 \(S(x)=x+O_\eta(x^\eta)\)。对原式直接求几何级数的和，再用指数函数在 \(0\) 处的 Taylor 展开，得到 \(S(x)=1/(e^{1/x}-1)=x-\tfrac12+O(1/x)\)，也就核对了留数给出的系数。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1384 行。
+\subsection{非负系数求和的 Tauber 型估计}
+\label{n2:subsec:0205:05}
+
+三角权求和给出的是部分和函数 \(A(u)=\sum_{n\le u}a_n\) 在 \((0,x)\) 上的平均。怎样从这些平均值反过来估计 \(A(x)\)？选取一个以 \(x\) 为右端点的区间，一个以 \(x\) 为左端点的区间。若 \(a_n\ge0\)，则 \(A\) 单调不减，左侧区间的平均至多为 \(A(x)\)，右侧区间的平均至少为 \(A(x)\)。利用单调性等附加条件从平均值的渐近式反推原和，这类定理称为 \term[Tauberdingli]{Tauber 型定理}[Tauberian theorem]\footnote{阿尔弗雷德·陶伯（Alfred Tauber，1866--1942）研究级数求和，给出了由幂级数的径向极限恢复系数级数收敛的条件。}。
+
+\begin{proposition}\label{n2:prop:tauber-means}
+	设 \(a_n\ge0\)，\(A(x)=\sum_{n\le x}a_n\)。若对常数 \(C,\rho>0\)，当 \(x\to\infty\) 时有
+	\(\sum_{n\le x}a_n(1-n/x)\sim Cx^\rho/(\rho+1)\)，则 \(A(x)\sim Cx^\rho\)。
+\end{proposition}
+\begin{proof}
+	记 \(I(x)=\int_0^x A(u)\,\mathrm du\)。对 \(n\le x\)，系数 \(a_n\) 在 \(n\le u\le x\) 的区间上被积分，所以在 \(I(x)\) 中贡献 \((x-n)a_n\)。因此题设的三角权和等于 \(I(x)/x\)，从而 \(I(x)\sim Cx^{\rho+1}/(\rho+1)\)。固定 \(\lambda>1\)。分别在 \([x/\lambda,x]\) 和 \([x,\lambda x]\) 上求 \(A\) 的平均，由单调性得
+	\[
+	 \frac{I(x)-I(x/\lambda)}{x(1-1/\lambda)}
+	 \le A(x)\le
+	 \frac{I(\lambda x)-I(x)}{x(\lambda-1)}.
+	\]
+	除以 \(Cx^\rho\) 并令 \(x\to\infty\)。下极限至少为 \((1-\lambda^{-\rho-1})/((\rho+1)(1-1/\lambda))\)，上极限至多为 \((\lambda^{\rho+1}-1)/((\rho+1)(\lambda-1))\)。再令 \(\lambda\downarrow1\)，两端均趋于 \(1\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:dyadic-tauber}
+	取 \(a_{2^j}=2^j\)（\(j=0,1,\ldots\)），其余系数为零。对 \(\Re s>1\)，按几何级数求和得
+	\[
+		F(s)=\sum_{j\ge0}2^{j(1-s)}=\frac{1}{1-2^{1-s}} .
+	\]
+	右边的极点是 \(s=1+2\pi i k/\log 2\)（\(k\in\mathbb Z\)）。在 \(s=1\) 附近，\(1-2^{1-s}=(s-1)\log2+O(|s-1|^2)\)，所以这个实极点的留数为 \(1/\log2\)。同一条竖直线上还有非实极点。对 \(2^j\le x<2^{j+1}\)，直接求和得 \(A(x)=2^{j+1}-1\)。沿 \(x=2^j\) 和 \(x=2^{j+1}-1\)，比值 \(A(x)/x\) 分别趋于 \(2\) 和 \(1\)。可见系数即使全非负，只知道实点处的简单极点和留数，也不足以推出 \(A(x)/x\) 收敛。
+\end{example}
+
+在素数计数中，所求的渐近式是 \(\sum_{n\le x}\Lambda(n)\sim x\)。因为 \(\Lambda(n)\ge0\)，一旦得到足够精确的平滑渐近式，就可以用单调性夹住原来的和。\secref{n2:sec:0804}将证明 \(-\zeta'/\zeta\) 减去 \(1/(s-1)\) 后在直线 \(\Re s=1\) 上每一点附近都全纯。结合\secref{n2:sec:0805}的 Wiener--Ikehara 定理，\secref{n2:sec:0806}由此推出所求渐近式。

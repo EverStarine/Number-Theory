@@ -1,0 +1,112 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2342 至 2347 行。
+
+\section{模符号的 Manin 呈示}
+\label{n2:sec:2604}
+
+对权二、平凡特征的尖点形式，\(L(f,1)\) 可以由从 \(0\) 到 \(\infty\) 的积分求出。把这条路径投影到 \(X_0(N)\) 上。由于 \(f(z)\,\mathrm dz\) 是这条曲线上的全纯微分，积分只取决于路径的相对同调类。要用有限个符号比较这样的积分，先把路径拆成相邻分数之间的小段，再用三角形的边界化简这些小段之和。
+
+\subsection{尖点间路径与相对同调}
+\label{n2:subsec:2604:01}
+
+本节取 \(N\ge1\)、\(H=\Gamma_0(N)\)，使用平凡特征和有理系数。记 \(X=X_0(N)\) 为紧化模曲线，\(\mathcal C=H\backslash\mathbb P^1(\mathbb Q)\) 为尖点集。对 \(r,s\in\mathbb P^1(\mathbb Q)\)，当 \(r\ne s\) 时，在上半平面沿双曲测地线从 \(r\) 走到 \(s\)，再投影到 \(X\)。这条路通常并不闭合，但两个端点都在 \(\mathcal C\) 中。
+
+\ProseParagraphBreak
+
+在 \(H_1(X,\mathcal C;\mathbb Q)\) 中，完全落在尖点集内的链视为零。若一维链的边界是尖点的线性组合，就称它为相对闭链。两个相对闭链若只相差一个二维链的边界，便代表同一个相对同调类。上述路径的类称为\term[mofuhao]{模符号}[modular symbol]，记作 \(\{r,s\}\)；约定 \(\{r,r\}=0\)。
+\symidx{\(\{r,s\}\)：从尖点 \(r\) 到尖点 \(s\) 的权二模符号}
+
+\ProseParagraphBreak
+
+反向走过同一条路会改变符号。三条路径 \(r\to s\to t\to r\) 围成一个理想三角形，它连同三个尖点一起投影到 \(X\)，其边界在相对同调中为零。因此
+\[
+ \{s,r\}=-\{r,s\},\qquad \{r,s\}+\{s,t\}=\{r,t\}.
+\]
+对 \(\gamma\in H\)，两条路在商曲面上的像相同，故 \(\{\gamma r,\gamma s\}=\{r,s\}\)。例如 \(\{0,1\}=\{0,\infty\}+\{\infty,1\}=0\)，因为平移 \(z\mapsto z+1\) 把 \(\{\infty,0\}\) 送到 \(\{\infty,1\}\)。
+
+\ProseParagraphBreak
+
+若 \(f\in S_2(H)\)，则按 \(\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in H\) 作换元 \(z\mapsto(az+b)/(cz+d)\) 时，权二因子与微分的因子相消。在尖点 \(A\infty\) 处，取 \(A\in\operatorname{SL}_2(\mathbb Z)\)，令 \(t=A^{-1}z\)，则 \(f(z)\,\mathrm dz=(f|_2 A)(t)\,\mathrm dt\)。若该尖点的宽度为 \(h\)，就在参数 \(u=e^{2\pi it/h}\) 中展开 \(f|_2 A\)。展开从 \(u\) 或更高次幂开始，乘上 \(\mathrm dt=h\,\mathrm du/(2\pi i u)\) 后，微分在 \(u=0\) 处仍全纯。
+
+\ProseParagraphBreak
+
+在阶为 \(e\) 的椭圆点附近，取局部坐标 \(v\) 使稳定子按 \(v\mapsto e^{2\pi i/e}v\) 作用；不变微分中能出现的项都是 \(v^{ej-1}\mathrm dv\)（\(j\ge1\)），因而可用商坐标 \(v^e\) 写成全纯微分。这样 \(f(z)\,\mathrm dz\) 便从上半平面下降到整个 \(X\)。全纯微分是闭的，由 Stokes 公式，它在二维链的边界上积分为零，在尖点集内的常值路径上积分也为零，故
+\begin{equation}\label{n2:eq:2604:pair}
+ I_f(\{r,s\})=2\pi i\int_r^s f(z)\,\mathrm dz
+\end{equation}
+只依赖相对同调类。这里的常数约定将用来比较 Fourier 系数与周期。
+
+\subsection{Manin 关系}
+\label{n2:subsec:2604:02}
+
+分母很大的两个端点未必容易直接处理。先取相邻的既约分数，即满足 \(\lvert ad-bc\rvert=1\) 的 \(a/b,c/d\)，其中 \(\infty=1/0\)。必要时将 \(c,d\) 同时变号，使 \(cb-ad=1\)。从第一个分数指向第二个分数的边就可写为
+\[
+ [g]=\{g0,g\infty\},\qquad
+ g=\begin{pmatrix}c&a\\ d&b\end{pmatrix}\in\operatorname{SL}_2(\mathbb Z).
+\]
+这里矩阵的第二列给出起点，第一列给出终点。称 \([g]\) 为\term[Maninfuhao]{Manin 符号}[Manin symbol]。\footnote{尤里·伊万诺维奇·马宁（\OriginalName{Юрий Иванович Манин}，Yuri Ivanovich Manin，1937–2023）用模群的两个有限阶元素写出了这些生成元之间的关系。}它只依赖陪集 \(Hg\)。设
+\[
+ S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ R=\begin{pmatrix}1&-1\\1&0\end{pmatrix}.
+\]
+右乘 \(S\) 交换 \(0,\infty\)，因而将一条边反向。\(R\) 将 \(0,\infty,1\) 循环置换，所以 \([g],[gR],[gR^2]\) 分别是 \(g\) 作用于同一个三角形三条连续的有向边。于是有\term[Maninguanxi]{Manin 关系}[Manin relations]
+\begin{equation}\label{n2:eq:2604:manin}
+ [g]+[gS]=0,\qquad [g]+[gR]+[gR^2]=0 .
+\end{equation}
+给边定向时沿用 Stein 的约定，从 \(g0\) 走向 \(g\infty\)\cite[第~42--44~页，命题~3.11、定理~3.13]{Stein-Computational-Modular}。右乘 \(S,R\) 首先置换的是陪集。要在模去关系后的空间上定义算子，还须证明它保持这些关系。
+
+\begin{theorem}[Manin]\label{n2:thm:2604:manin}
+ 对 \(H=\Gamma_0(N)\)，以有限集 \(H\backslash\operatorname{SL}_2(\mathbb Z)\) 为基取有理向量空间，再模去式~\eqref{n2:eq:2604:manin} 所列关系张成的子空间。将 \(Hg\) 送到路径 \(\{g0,g\infty\}\)，所得空间同构于 \(H_1(X_0(N),\mathcal C;\mathbb Q)\)。
+\end{theorem}
+\begin{proof}
+ 在上半平面画出所有相邻分数之间的测地线。任意一条边都能用模群元素送到 \(0\) 与 \(\infty\) 之间的虚轴。若另一条边从虚轴一侧穿到另一侧，其端点在实轴上异号；把两个分母取正，两个非零分子异号使交叉乘积之差的绝对值至少为二。这与相邻条件矛盾。因此不同的边不会在内部交叉。
+
+ 这些边将上半平面铺成三角形。先画出顶点为 \(n,n+1,\infty\) 的各个三角形。在底边的半圆之内，若端点是相邻分数 \(a/b<c/d\)，就在中间插入 \((a+c)/(b+d)\)。从新顶点连向两端所得边仍满足相邻条件。逐次插入以后，未填满的每个区域都是一个半圆盖，其直径是 \(1/(bd)\)。沿任何嵌套的半圆盖下降一步，分母对 \((b,d)\) 换为 \((b,b+d)\) 或 \((b+d,d)\)，故分母乘积至少增加一。直径趋于零，虚部为正的点都在有限步内落到已铺出的边或面中。每个三角形是 \(0,1,\infty\) 所成三角形的模群像：取定一条有向边后，两列给定它的两个端点，作和或作差就得到该边两侧的第三个顶点。
+
+ 先在一个无椭圆点的正规子群上取商。可在有效模群中取 \(\Gamma(m)\) 的像，其中 \(N\mid m,\ m\ge3\)。事实上，对 \(I+mA\in\Gamma(m)\)，由行列式为一得 \(\operatorname{tr}(I+mA)=2-m^2\det A\)。若它在有效模群中的像有有限阶，则其某个正整数次幂为 \(\pm I\)，矩阵本身也有有限阶。其迹在 \([-2,2]\) 中且模 \(m^2\) 同余于 \(2\)，只能是 \(2\)。又因有限阶矩阵的极小多项式整除某个 \(X^d-1\)，它在复数上可对角化。迹为 \(2\)、行列式为 \(1\) 说明两个特征值都是 \(1\)，所以它是 \(I\)。
+
+ 所有三角形都是同一个三角形的模群像，而 \(\Gamma(m)\) 的指数有限，故在覆盖曲面上只留下有限个边和面。补上尖点后，各三角形的理想顶点成为曲面的顶点。计算相对于顶点集的一维同调时，每条边都是相对闭链。把反向边记作原边的负数，再除去各个三角形的有向边界，就正好得到该同调群。
+
+ 最后按有限群 \(H/\bigl(\{\pm I\}\Gamma(m)\bigr)\) 识别这些边和面。为了说明这一步仍能算出商曲面的有理同调，先将覆盖上的三角形作重心细分，使得保持一小单形的群元素逐点固定它。于是细分后的商链群以小单形的轨道为基，也就是将每条链与其各个群像识别的空间。在有理数上，这种取商与取同调可交换，因为群平均把该商自然同构到不变向量空间；对不变的边界，将任一原像取平均就得到不变的原像。
+
+ 细分前后的相对同调自然同构，故也可在原来的边和三角形呈示中直接识别各个群像。每条有向边现在用一个 \(Hg\) 表示，反向和三角形边界给出的恰分别是式~\eqref{n2:eq:2604:manin} 的两类关系；即使商下有边或面带稳定子，上面的有理系数论证仍然适用。
+\end{proof}
+
+\subsection{模符号的边界映射}
+\label{n2:subsec:2604:03}
+
+计算边界需要知道每个生成元的两个端点分别在哪条尖点轨道上。可以用矩阵底行的同余类来区分陪集。把 \(g\) 的底行 \((c,d)\) 模 \(N\) 归约，并允许同时乘一个模 \(N\) 的单位。这样得到的本原行的等价类记为 \((c:d)\in\mathbb P^1(\mathbb Z/N\mathbb Z)\)，这里本原指 \(\gcd(c,d,N)=1\)。这给出陪集与射影行的一一对应。事实上，左乘 \(H\) 只将底行乘以单位；若两个底行相差单位，则两个代表的商 \(g'g^{-1}\) 的左下元模 \(N\) 为零。反过来，本原行可由 Bézout 等式补成模 \(N\) 的行列式一矩阵，再用\cref{n2:prop:2402:indices}证明中的满射提升到整数矩阵。对 \(N=1\) 只有一个陪集，直接取 \(g=I\)。
+
+\ProseParagraphBreak
+
+在以尖点为基的空间 \(\mathbb Q[\mathcal C]\) 中记尖点的像为 \([r]\)，则\term[bianjieyingshemofuhao]{模符号的边界映射}[boundary map on modular symbols] 为
+\begin{equation}\label{n2:eq:2604:boundary}
+ \partial\{r,s\}=[s]-[r].
+\end{equation}
+尖点 \(g\infty\) 对应于 \(Hg\) 在平移矩阵 \(T\) 的右作用下所在的循环，因为全模群中固定 \(\infty\) 的元素都是 \(\pm T^j\)。所以计算 \(\partial[g]\) 时，在 \(Hg\) 的循环上记 \(+1\)，在 \(HgS\) 的循环上记 \(-1\)。若两个循环相同，正负两项恰好相消。
+
+\ProseParagraphBreak
+
+每条路径的边界都是两个尖点之差，反过来，任何两个尖点之差又都来自连接它们的路径。因此边界像恰由所有系数和为零的尖点线性组合构成。相对同调的长正合列以及 \(H_1(\mathcal C;\mathbb Q)=0\) 表明，\(\ker\partial\) 自然同构于 \(H_1(X;\mathbb Q)\)，称为模符号的\term[jiandianbufen]{尖点部分}[cuspidal subspace of modular symbols]。
+
+\subsection{模符号上的 Hecke 算子}
+\label{n2:subsec:2604:04}
+
+设 \(\mathcal A_n\) 为\cref{n2:lem:2501:representatives}中的三角代表所成的集合。权二、平凡特征时，路径上的算子为
+\begin{equation}\label{n2:eq:2604:path-hecke}
+ T_n\{r,s\}=\sum_{\alpha\in\mathcal A_n}\{\alpha r,\alpha s\}.
+\end{equation}
+代表左乘 \(H\) 不改变投影路径；对输入路径换一个 \(H\) 中的代表时，右乘该元素只会置换这些陪集。将路径反向后，右端每一项都反向。三角形边界的像则是若干三角形边界之和。因此两类 Manin 关系都得到保持。由\cref{n2:thm:2604:manin}，这个公式在相对同调上定义了线性算子。作用于尖点时也按同一组代表求和，这个和在更换尖点代表时仍由陪集的重新排列保持不变。取端点与作用 \(\alpha\) 可交换，故 \(\partial T_n=T_n\partial\)，特别是 \(T_n\) 保持边界核。
+
+\ProseParagraphBreak
+
+当素数 \(p\mid N\) 时，只有 \(z\mapsto(z+b)/p,\ 0\le b<p\) 这 \(p\) 项；当 \(p\nmid N\) 时，还要加 \(z\mapsto pz\) 的一项。对积分逐段换元，\(\mathrm d(\alpha z)=(\det\alpha)(cz+d)^{-2}\mathrm dz\) 正是权二斜杠因子，而算术规范中的前因子是 \(n^0=1\)，因此
+\begin{equation}\label{n2:eq:2604:hecke-pair}
+ I_f(T_n c)=I_{T_n f}(c).
+\end{equation}
+
+即使 \(r,s\) 是相邻分数，变换得到的 \(\alpha r,\alpha s\) 也可能不再相邻。先在 \(\infty\) 处分段，写成 \(\{\infty,\alpha s\}-\{\infty,\alpha r\}\)。若某一段的两端都是 \(\infty\)，便将其略去。对其余的 \(\{\infty,u/v\}\)，从 \(\infty=p_{-1}/q_{-1}=1/0\) 起，依次列出 \(u/v\) 的简单连分数的渐近分数 \(p_j/q_j\)。由第一卷式~(7.2)，
+\[
+ p_jq_{j-1}-p_{j-1}q_j=(-1)^{j+1}.
+\]
+因此从 \(p_{j-1}/q_{j-1}\) 到 \(p_j/q_j\) 的每一段都是相邻分数之间的边。取终点列 \((-1)^{j+1}(p_j,q_j)^{\mathsf t}\) 和起点列 \((p_{j-1},q_{j-1})^{\mathsf t}\)，依次排成两列，所得矩阵的行列式便是 \(1\)，给出这一段的 Manin 符号。将这些符号相加，再按式~\eqref{n2:eq:2604:manin}消元，就求得 \(T_n\) 矩阵的一列。\hyperref[n2:sec:2605]{下一节}用层十一的矩阵比较开路与闭路的积分。

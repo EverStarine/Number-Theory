@@ -1,0 +1,128 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 7.5 弱 Mordell–Weil 定理
+% 纲要位置：数论计划纲要.md，第 3071 行。
+
+\section{弱 Mordell--Weil 定理}
+\label{n3:sec:0705}
+
+\hyperref[n3:sec:0704]{上一节}已把 \(E(K)/mE(K)\) 嵌入第一 Galois 上同调群。要证明这个像有限，先看产生这些类的除点域可能在哪些位置分歧。以作用平凡的系数群 \(\mathbb Z/2\mathbb Z\) 为例，\(\mathbb Q\) 的每个二次扩张都给出一个到 \(\mathbb Z/2\mathbb Z\) 的连续满同态。不同的二次扩张给出的核不同，而余边界全为零，所以第一上同调群本身可以是无限的。椭圆曲线的除点给出的类则有额外限制。当 \(P\) 遍历 \(E(K)\) 时，下面将证明 \(mQ=P\) 的除点域可能分歧的有限位置都属于一个由曲线方程和 \(m\) 事先确定的有限集。
+
+% 纲要位置：数论计划纲要.md，第 3073 行。
+% 纲要条目：统一选择挠点、坏约化和分母位置
+\subsection{可能的分歧位置}
+\label{n3:subsec:0705:01}
+
+固定数域 \(K\)、椭圆曲线 \(E/K\) 及整数 \(m\ge2\)。为 \(E\) 选一个 Weierstrass 方程，记判别式为 \(\Delta\ne0\)。令 \(S\) 为以下三类有限位置的并集：系数有分母的位置、\(\Delta\) 不是单位的位置以及剩余特征整除 \(m\) 的位置。这样的 \(S\) 是有限集，只依赖这条方程与 \(m\)。以下 \(v\notin S\) 都指集合 \(S\) 以外的有限位置。在这样的 \(v\) 处，方程延拓成 \(\mathcal O_{K_v}\) 上的光滑射影模型，曲线在这里有好约化。
+
+\ProseParagraphBreak
+
+即使 \(P\) 的仿射坐标在 \(v\) 处有分母，仍可把它的射影坐标同乘一个因子，使三个坐标都在 \(\mathcal O_{K_v}\) 中、至少一个是单位。将它们约化就得到特殊纤维上的点，可能正是无穷远点。故选 \(S\) 时无须加入各个 \(P\) 的分母。在\cref{n3:exm:mordell-minus-two-double}中，倍点的横坐标为 \(129/100\)。素数 \(5\) 整除分母，但方程的判别式 \(-1728\) 是五进单位；取 \(m=2\) 时可以把 \(5\) 留在 \(S\) 外。
+
+% 纲要位置：数论计划纲要.md，第 3074 行。
+% 纲要条目：扩域使有限系数的作用可控制
+\subsection{挠点域}
+\label{n3:subsec:0705:02}
+
+沿用\hyperref[n3:sec:0704]{上一节}的 \(M=E[m](\bar K)\)。先把 \(M\) 中的全部点添入底域，记 \(L=K(M)\)。每个共轭都置换这些点，所以 \(L/K\) 是有限 Galois 扩张。选定 \(M\) 的一组 \(\mathbb Z/m\mathbb Z\)-基后，作用给出单射
+\[
+      \operatorname{Gal}(L/K)\hookrightarrow
+            \operatorname{GL}_2(\mathbb Z/m\mathbb Z).
+\]
+这是因为逐点固定 \(M\) 就固定了 \(L\) 的一组域生成元。在 \(v\notin S\) 处，\cref{n3:prop:good-prime-to-p-specialization}说明惯性群在 \(M\) 上作用平凡，所以 \(L/K\) 在这些位置无分歧。
+
+\ProseParagraphBreak
+
+群 \(G_L=\operatorname{Gal}(\bar K/L)\) 在 \(M\) 上作用平凡，限制后的 Kummer 余圈是一个连续同态 \(G_L\to M\)，并且与所选的除点无关。它的取值已在固定有限群 \(M\) 中。要证明可能出现的同态有限，接下来要限制这些同态的核所对应的数域。
+
+% 纲要位置：数论计划纲要.md，第 3075 行。
+% 纲要条目：好约化位置的未分歧性
+\subsection{好约化处的除点}
+\label{n3:subsec:0705:03}
+
+\begin{proposition}\label{n3:prop:unramified-division-fibre}
+  设 \(F\) 为数域在一个有限位置的完备化，剩余特征为 \(p\)，\(E/F\) 有好约化，特殊纤维为 \(\widetilde E\)。设 \(m\ge2\) 且 \(p\nmid m\)。对每个 \(P\in E(F)\)，约化把 \(mQ=P\) 的几何解与特殊纤维上 \(m\widetilde Q=\widetilde P\) 的几何解一一对应，且与 Galois 作用相容。特别地，原方程的全部几何解都定义在 \(F\) 的某个有限无分歧扩张上。
+\end{proposition}
+\begin{proof}
+  将 \(P\) 约化为 \(\widetilde P\)。在剩余域的代数闭包中，\([m]\) 是可分同源，故可取 \(\widetilde R\) 满足 \(m\widetilde R=\widetilde P\)。取剩余域的一个有限扩张，使 \(\widetilde R\) 及特殊纤维的全部 \(m\)-挠点都在其上有理，令 \(F'/F\) 为相应的无分歧扩张。由光滑提升（\cref{n3:prop:elliptic-reduction-sequence}），可取 \(R\in E(F')\) 约化到 \(\widetilde R\)。因而 \(mR-P\) 属于约化核 \(E_1(F')\)。
+
+  由\cref{n3:cor:local-torsion-reduction}，乘 \(m\) 在约化核上可逆，故 \(E_1(F')\) 中有唯一的 \(U\) 满足 \(mU=mR-P\)。取 \(Q_0=R-U\)，就有 \(mQ_0=P\)，且 \(Q_0\) 约化到 \(\widetilde R\)。
+
+  两个方程的全部几何解分别为 \(Q_0+E[m](\bar F)\) 和 \(\widetilde R+\widetilde E[m](\bar k)\)，其中 \(k\) 是 \(F\) 的剩余域。由\cref{n3:prop:good-prime-to-p-specialization}，约化将两个挠点群一一对应，且全部几何 \(m\) 挠点都在 \(F'\) 上有理。于是两个解集也一一对应，原方程的所有解都属于 \(E(F')\)。约化与共轭交换，故此双射保持 Galois 作用。
+\end{proof}
+因此，要找使全部除点都有定义的最小无分歧扩张，只须求出剩余域 Frobenius 在特殊纤维的解集上所给置换的阶。这个阶恰是使 Frobenius 的相应次幂固定每个解的最小正整数，也就是所求扩张的次数。这里约化再提升的一步，在 \(F=\mathbb Q_p\) 时可对照 \cite[第~IV~章，引理~3.5，第~115~页]{Milne2021EllipticCurves}。
+
+% 纲要位置：数论计划纲要.md，第 3076 行。
+% 纲要条目：余圈对应的有限扩张及群阶界
+\subsection{除点域的 Galois 群}
+\label{n3:subsec:0705:04}
+
+给定 \(P\in E(K)\)，选 \(Q\in E(\bar K)\) 使 \(mQ=P\)，记 \(N_P=L(Q)\)，即在挠点域上再添入 \(Q\) 的坐标。由于 \(Q\) 的其余选择都形如 \(Q+T\) 且 \(T\in E(L)\)，换除点不改变 \(N_P\)。这个域包含纤维 \(Q+M\) 的所有点。任意 \(\sigma\in G_K\) 都把 \(L\) 映到自身，又把 \(Q\) 送到同一纤维，所以也保持 \(N_P\)。因此 \(N_P/K\) 是有限 Galois 扩张。
+
+\ProseParagraphBreak
+
+对 \(\sigma\in G_L\)，同态 \(\sigma\mapsto\sigma Q-Q\) 的核恰由固定 \(Q\) 的元素组成，其不动域就是 \(N_P\)。由此有
+\[
+     \operatorname{Gal}(N_P/L)\ \hookrightarrow M,
+     \qquad
+     [N_P:L]\le m^2,\quad [N_P:K]\le m^2[L:K].
+\]
+特别是 \(N_P/L\) 的 Galois 群为交换群。对 \(v\notin S\)，在 \(v\) 上方选定 \(\bar K\) 的一个赋值，取与它相容的嵌入 \(\bar K\hookrightarrow\overline{K_v}\)。相应的 \(N_P\) 的完备化由 \(K_v\) 添入全部 \(m\) 挠点及 \(Q\) 的坐标得到。这些坐标都属于有限无分歧扩张，挠点的情形已在前面说明，除点的情形见\cref{n3:prop:unramified-division-fibre}。因此 \(N_P/K\) 在 \(S\) 外的有限位置均无分歧。
+
+% 纲要位置：数论计划纲要.md，第 3077 行。
+% 纲要条目：有限分歧扩张的算术有限性
+\subsection{判别式与域的有限性}
+\label{n3:subsec:0705:05}
+
+第一卷定理~11.6.3 证明，给定绝对次数和允许分歧的有理素数的有限集后，满足条件的数域只有有限多个同构类。为应用这个结论，先把 \(N_P/K\) 的界换成 \(N_P/\mathbb Q\) 的界。扩张次数相乘给出 \(n=[N_P:\mathbb Q]\le D=m^2[L:K][K:\mathbb Q]\)。令 \(S_0\) 由 \(S\) 中各位置下方的有理素数，以及在 \(K/\mathbb Q\) 中分歧的有理素数组成。若 \(p\notin S_0\)，两层扩张在它上方的分歧指数都是一，所以 \(N_P/\mathbb Q\) 在 \(p\) 处无分歧。至于 \(S_0\) 中的素数，第一卷定理~11.6.3 的证明还给出了判别式指数的界：
+\[
+     v_p\bigl(\lvert\operatorname{disc}(N_P)\rvert\bigr)
+          \le n-1+n\lfloor\log_p n\rfloor .
+\]
+所以 \(\lvert\operatorname{disc}(N_P)\rvert\) 至多为
+\(\prod_{p\in S_0}p^{D-1+D\lfloor\log_p D\rfloor}\)，这个界与 \(P\) 无关。对每个 \(1\le n\le D\) 应用第一卷定理~6.5.2 的 Hermite--Minkowski 定理，得知可能的同构类总共只有有限多个。对每一个次数为 \(n\) 的同构类，一个代表至多有 \(n\) 个嵌入到固定的 \(\bar K\) 中，因此作为 \(\bar K\) 的实际子域，可能的 \(N_P\) 也只有有限多个。
+
+% 纲要位置：数论计划纲要.md，第 3078 行。
+% 纲要条目：每个扩张中的有限余圈数据
+\subsection{有限商上的余圈}
+\label{n3:subsec:0705:06}
+
+固定一个可能的除点域 \(N\supseteq L\)。对每个满足 \(N_P=N\) 的点 \(P\)，相应的 Kummer 余圈限制到 \(G_L\) 后都经过有限商 \(\operatorname{Gal}(N/L)\) 分解。即使列出该有限群到 \(M\) 的全部映射，也只有 \(\lvert M\rvert^{[N:L]}\) 个。对刚得到的有限多个 \(N\) 分别计数，就知道所有 \(P\in E(K)\) 在 \(H^1(L,M)\) 中只产生有限多个类。
+
+\begin{example}\label{n3:exm:halves-gaussian}
+  在 \(E:y^2=x^3-x\) 上取 \(K=\mathbb Q,\ m=2,\ P=(0,0)\)。三个非零二挠点的横坐标是 \(0,1,-1\)，故 \(L=\mathbb Q\)。若 \(2Q=P\)，则 \(Q=(x,y)\) 有 \(y\ne0\)。由倍点公式，
+  \[
+        x(2Q)=\frac{(3x^2-1)^2-8x(x^3-x)}{4y^2}
+              =\frac{(x^2+1)^2}{4y^2}.
+  \]
+  因此 \(x=\pm i\)。在 \(x=i\) 上方是 \(y=\pm(1-i)\)，其共轭给出 \(x=-i\) 上方的两个点。它们的二倍点均有横坐标零，故都是 \(P\) 的除点。于是 \(N_P=\mathbb Q(i)\)，其唯一的分歧素数是 \(2\)。还可以算出余圈的像。取 \(Q=(i,1-i)\)，设 \(\sigma\) 为复共轭。连接 \(\sigma Q=(-i,1+i)\) 与 \(-Q=(i,-1+i)\) 的直线斜率为 \(i\)，故 \(\sigma Q-Q\) 的横坐标为 \(i^2-(-i)-i=-1\)。余圈把 \(\sigma\) 送到 \((-1,0)\)，其像恰有两个元素，与 \([N_P:\mathbb Q]=2\) 相符。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3079 行。
+% 纲要条目：回到原数域的限制与核
+\subsection{限制映射的核}
+\label{n3:subsec:0705:07}
+
+两个不同的上同调类限制到 \(G_L\) 后可能成为同一个类。令 \(H=G_L,\ \Gamma=\operatorname{Gal}(L/K)=G_K/H\)。\(H\) 在 \(M\) 上的作用平凡，所以 \(\Gamma\) 在 \(M\) 上有自然作用。我们直接计算限制映射
+\(\operatorname{res}:H^1(K,M)\to H^1(L,M)\) 的核。
+
+\ProseParagraphBreak
+
+若类 \([c]\) 的限制为零，则 \(c|_H\) 是余边界。因 \(H\) 的作用平凡，所有这样的余边界都恒为零，于是 \(c(h)=0\) 对每个 \(h\in H\) 成立。对 \(g\in G_K\) 使用余圈关系，得 \(c(gh)=c(g)+g c(h)=c(g)\)。故 \(c\) 是从 \(\Gamma\) 上的余圈拉回的。反过来，\(\Gamma\) 上的余圈拉回后在 \(H\) 上为零。两种拉回相差 \(gT-T\) 当且仅当原来在 \(\Gamma\) 上的余圈相差同一个 \(T\in M\) 的余边界，因为 \(gT\) 只依赖陪集 \(gH\)。我们得到
+\[
+    \ker(\operatorname{res})\simeq H^1(\Gamma,M).
+\]
+右端由两个有限群算出，至多有 \(\lvert M\rvert^{|\Gamma|}\) 个元素。两个类限制后相等，恰好是因为它们之差属于这个核。因此每个非空的限制纤维都是核的一个陪集，只含有限多个类。
+
+% 纲要位置：数论计划纲要.md，第 3080 行。
+% 纲要条目：弱 Mordell–Weil 定理的证明
+\subsection{弱 Mordell--Weil 定理的证明}
+\label{n3:subsec:0705:08}
+
+\begin{theorem}[弱 Mordell--Weil 定理]\label{n3:thm:weak-mordell-weil}
+  对数域 \(K\)、椭圆曲线 \(E/K\) 及整数 \(m\ge2\)，群 \(E(K)/mE(K)\) 有限。
+\end{theorem}
+\begin{proof}
+  由\cref{n3:prop:kummer-injection}，所求商群同构于 \(\delta_{m,K}\) 的像。限制到 \(G_L\) 后，这个像中的类都来自前面得到的有限多个除点域，而每个有限群 \(\operatorname{Gal}(N_P/L)\) 到 \(M\) 都只有有限多个同态。由于限制映射的核有限，每个限制值只对应有限多个原来的类。把这些有限集合取并即得结论。
+\end{proof}
+
+特别地，可在 \(E(K)\) 中选有限多个点，使每个 \(K\)-有理点都可写成其中一个点与某个 \(K\)-有理点的 \(m\) 倍之和。要由这里推出有限生成，还需使逐次相减、再除以 \(m\) 的过程在有限步内停下。

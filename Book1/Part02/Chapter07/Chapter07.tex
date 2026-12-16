@@ -1,0 +1,178 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第7章　从连分数到数域单位群
+% 纲要位置：数论计划纲要.md，第 388 行。
+% 纲要内容开始
+% > 这是连分数、周期性、Pell 全部解和一般单位定理的共同主位置；卷首仅作问题引入。
+% 纲要内容结束
+
+\chapter{从连分数到数域单位群}
+\label{n1:ch:07}
+\BookChapterNumber{n1:ch:07}
+
+\begin{chapterabstract}
+	设 \(D>1\) 是非平方整数。要求 \(x^2-Dy^2=1\) 的最小正整数解，可以先找逼近 \(\sqrt D\) 的分数 \(x/y\)。\(\sqrt D\) 的连分数从整数部分之后开始按周期重复，最短周期长决定从哪个渐近分数读出这个解，也决定 \(x^2-Dy^2=-1\) 是否有整数解。右端为其他非零整数时，范数一单位把所有解分成有限条轨道，可以从有界区间中找出每条轨道的代表。
+
+	\ProseParagraphBreak
+
+	在一般数域中，对整数环的单位取各嵌入值的绝对值，再取对数。每个实嵌入给出一个坐标，每对共轭非实嵌入合计一个坐标，权数为 \(2\)。所得向量组成一个格，它的秩是单位群的秩，余体积与调节子相差一个由坐标约定决定的因子。允许在指定素理想处出现分母后，单位能取哪些赋值，由这些素理想在类群中的关系决定。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 用相邻渐近分数的行列式和误差公式判定最佳逼近，求 Farey 序列中两个相邻分数之间的最小分母。
+		\item 由完全商的递推找出实二次无理数的周期，并从 \(\sqrt D\) 的周期读出 Pell 方程的最小正解，判定负 Pell 方程是否有解。
+		\item 对非零整数 \(m\)，枚举方程 \(x^2-Dy^2=m\) 的各条单位轨道的代表，再按需要筛选满足同余条件的解。
+		\item 用整数环的嵌入格证明单位秩公式，由调节子和有限位置的赋值检验一组单位的生成范围。
+	\end{itemize}
+\end{learninggoals}
+
+对 \(x^2-2y^2=1\)，依次试 \(y=1,2\) 就能找到最小的正整数解 \(x=3,\ y=2\)。\subsecref{n1:subsec:0305:03}已说明，取 \(3+2\sqrt2\) 的正整数次幂，可以得到无穷多组正整数解。反过来，若给定任意一组正整数解 \((x,y)\)，怎样证明 \(x+y\sqrt2\) 一定是 \(3+2\sqrt2\) 的幂？
+
+\ProseParagraphBreak
+
+先把未知数 \(x,y\) 放到同一个分数里。若它们满足 \(x^2-2y^2=1\) 且都为正，则由平方差公式，
+\[
+	\frac{x}{y}-\sqrt2=\frac{1}{y^2(x/y+\sqrt2)} .
+\]
+由于 \(x/y>\sqrt2\)，上式右端小于 \(1/(2y^2)\)。又因 \(x,y\) 的公因子的平方须整除 \(1\)，\(x/y\) 已经约分。\secref{n1:sec:0701}将证明，这样的分数一定是 \(\sqrt2\) 的某个渐近分数，即把它的连分数在某一项截断所得到的分数。
+
+\ProseParagraphBreak
+
+对任意非平方整数 \(D>1\)，同样只须在 \(\sqrt D\) 的渐近分数中寻找 \(x^2-Dy^2=1\) 的正整数解。利用连分数的周期找出最小正解，记对应的单位为 \(\varepsilon\)。给定另一组正解，把 \(x+y\sqrt D\) 除以适当的 \(\varepsilon\) 的幂，所得范数一单位落在 \([1,\varepsilon)\) 中。由最小性，它只能等于 \(1\)。若把右端换成 \(7\)，情形就不同了。例如 \(x^2-2y^2=7\) 的解须分别从 \(3+\sqrt2\) 和 \(3-\sqrt2\) 出发，乘以范数一单位才能找全。
+
+\ProseParagraphBreak
+
+在一般数域中，除去单位根，单位群可能还需要多个乘法独立的生成元。要确定这样的生成元需要多少个，可以在各个嵌入下先取绝对值，再取对数，把单位乘法转成向量加法。借助\chapref{n1:ch:06}的凸体定理，我们将求出这些向量张成的实空间的维数。
+
+\input{Part02/Chapter07/Section0701}
+\input{Part02/Chapter07/Section0702}
+\input{Part02/Chapter07/Section0703}
+\input{Part02/Chapter07/Section0704}
+\input{Part02/Chapter07/Section0705}
+\input{Part02/Chapter07/Section0706}
+
+\begin{chaptersummary}
+	设 \(D>1\) 是非平方整数。若正整数 \(x,y\) 满足 \(x^2-Dy^2=\pm1\)，由 Legendre 判据，既约分数 \(x/y\) 必为 \(\sqrt D\) 的某个渐近分数 \(p_n/q_n\)。由 \(p_n^2-Dq_n^2=(-1)^{n+1}Q_{n+1}\)，只须检查 \(Q_{n+1}\) 是否为 \(1\) 以及 \(n+1\) 的奇偶性。找到 \(\mathbb Z[\sqrt D]\) 中大于 \(1\) 的最小范数一单位 \(\varepsilon\) 后，所有范数一单位都能写成 \(\pm\varepsilon^k\)，其中 \(k\in\mathbb Z\)。对其他非零范数 \(m\)，用这些单位把解分成轨道。每条轨道在半开区间 \([L,U)\) 中有唯一代表 \(z\)，其中 \(L=\sqrt{|m|/\varepsilon},\ U=\varepsilon L\)。由 \(LU=|m|\)，其共轭满足 \(|m/z|\le U\)，所以两个整数坐标都有界，只须枚举有限多个候选。
+
+	\ProseParagraphBreak
+
+	对一般数域，单位的加权对数向量落在坐标和为零的超平面中。凸体定理给出对数坐标接近指定向量的非零整元，且这些整元只生成有限多个不同的主理想。将整元除以为其主理想预先选定的生成元，就得到一个单位。它的对数向量与目标向量之间的距离有一个与目标无关的统一上界，故离散的单位对数像是超平面中的满格。对数映射的核是有限的单位根群，所以单位秩为 \(r_1+r_2-1\)。删去一个坐标以后，按剩余坐标计算的余体积是调节子 \(R_K\)。在原来的超平面上，诱导欧氏体积下的余体积是 \(\sqrt{r_1+r_2}\,R_K\)。允许在 \(S\) 中的素理想处出现分母后，单位秩增加 \(|S|\)，能实现的赋值向量由这些素理想在类群中的关系决定。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:negative-rational-cf}
+	求 \(-29/12\) 的末项大于 \(1\) 的有限简单连分数，并列出它的渐近分数。怎样改写末项能得到同一个有理数的另一种展开？
+\end{exercise}
+\begin{solution}
+	取下整得到 \(-29/12=-3+7/12\)。依次取倒数并分出整数部分，有 \(12/7=1+5/7,\ 7/5=1+2/5,\ 5/2=2+1/2\)，最后的完全商是 \(2\)。所以展开为 \([-3;1,1,2,2]\)。从左往右截断，所得分数依次为
+	\[
+		-3,\qquad -2,\qquad -5/2,\qquad -12/5,\qquad -29/12 .
+	\]
+	末项 \(2=1+1/1\)，故还可写成 \([-3;1,1,2,1,1]\)。第一步若将负数向零取整，余数便是负的，后续的部分商也不再满足简单连分数的约定。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:two-approximation-errors}
+	在整数对 \((p,q)\) 中取 \(1\le q\le3\)。分别求使 \(\lvert\sqrt2-p/q\rvert\) 最小和使 \(\lvert q\sqrt2-p\rvert\) 最小的整数对。
+\end{exercise}
+\begin{solution}
+	固定 \(q\) 时，两种误差只相差一个因子 \(q\)，都在 \(p\) 为 \(q\sqrt2\) 的最近整数时取到最小值。三个候选为 \((1,1),(3,2),(4,3)\)。
+
+	比较 \(\lvert\sqrt2-p/q\rvert\) 时，由 \(1<4/3<\sqrt2<3/2\)，可先舍去比 \(4/3\) 离 \(\sqrt2\) 更远的 \(1\)。余下的比较是 \(\sqrt2-4/3<3/2-\sqrt2\)，等价于 \(12\sqrt2<17\)，平方即可验证。因此答案为 \((4,3)\)。
+
+	比较 \(\lvert q\sqrt2-p\rvert\) 时，\((3,2)\) 的误差是 \(3-2\sqrt2\)。它小于 \(\sqrt2-1\) 和 \(3\sqrt2-4\)，因为这两项不等式化简为 \(4<3\sqrt2\) 和 \(7<5\sqrt2\)，平方后均成立。因此答案为 \((3,2)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:farey-hundred}
+	求 \(17/43\) 在 \(\mathcal F_{100}\) 中的左右相邻项。在这两个相邻项与 \(17/43\) 各自围成的开区间中，分别求分母最小的既约分数。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:thm:farey-neighbors}，左邻项 \(a/b\) 须满足 \(17b-43a=1\) 和 \(b+43>100\)。用 \(43=2\cdot17+9,\ 17=9+8\) 回代得 \(1=9-8=2\cdot43-5\cdot17\)，故 \(b\equiv-5\pmod{43}\)。在 \(57<b\le100\) 内只有 \(b=81\)，代回得 \(a=32\)。右邻项满足 \(43a-17b=1\) 和同样的分母限制。由同一等式有 \(b\equiv5\pmod{43}\)，故 \(b=91,\ a=36\)。
+
+	两段开区间中，分母最小的既约分数都是各自的中介分数。将两端的分子和分母分别相加，得到左边的 \(49/124\) 和右边的 \(53/134\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:pure-period-three}
+	求 \(\gamma=[\overline{2,1,3}]\) 的最小多项式及其两个根。比较 \(\gamma\) 与 \(5+\gamma\) 的连分数，判断哪些是纯周期的。
+\end{exercise}
+\begin{solution}
+	写 \(M_a=\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)\)，它表示分式线性变换 \(t\mapsto a+1/t\)。一周期的乘积
+	\(M_2M_1M_3=\left(\begin{smallmatrix}11&3\\4&1\end{smallmatrix}\right)\)
+	固定 \(\gamma\)，故 \(4\gamma^2-10\gamma-3=0\)。判别式 \(148\) 不是平方数，所以首一最小多项式为 \(X^2-\tfrac52X-\tfrac34\)。两根为 \((5\pm\sqrt{37})/4\)，取正号的是 \(\gamma>2\)，另一个根在 \((-1,0)\)。\(\gamma\) 的展开从首项起重复，三个部分商互异，最短周期长为 \(3\)。加上 \(5\) 只把首项从 \(2\) 改成 \(7\)，所以 \(5+\gamma=[7;\overline{1,3,2}]\)。首项 \(7\) 此后不再出现，故它的展开不是纯周期的。这也可由其共轭 \(5+(5-\sqrt{37})/4>0\) 判定。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:pell-order-twelve}
+	用 \(\sqrt{12}\) 的周期求 \(x^2-12y^2=1\) 的全部整数解，并判定右端为 \(-1\) 的情形。再在 \(\mathbb Z[\sqrt3]\) 中说明，\(2+\sqrt3\) 的哪些整数次幂属于 \(\mathbb Z[\sqrt{12}]\)。
+\end{exercise}
+\begin{solution}
+	整数部分为 \(3\)。接下来的完全商依次为 \((\sqrt{12}+3)/3,\ \sqrt{12}+3\)，再取一步就回到第一项，故 \(\sqrt{12}=[3;\overline{2,6}]\)。周期长 \(2\)，末项前的渐近分数为 \([3;2]=7/2\)。由\cref{n1:thm:pell-all-solutions,n1:thm:negative-pell-parity}，范数一解恰为 \(x+y\sqrt{12}=\pm(7+2\sqrt{12})^k\)（\(k\in\mathbb Z\)），右端为 \(-1\) 时方程无整数解。
+
+	又 \(7+2\sqrt{12}=(2+\sqrt3)^2\)。在 \(\mathbb Z[\sqrt3]/2\mathbb Z[\sqrt3]\) 中，\(2+\sqrt3\) 的像是 \(\sqrt3\) 的剩余类，它的平方是 \(1\)，它本身与 \(1\) 不同，因为 \(1,\sqrt3\) 是整基。幂的像因此按奇偶交替。元素属于 \(\mathbb Z[\sqrt{12}]=\mathbb Z+2\mathbb Z\sqrt3\) 恰好要求 \(\sqrt3\) 的系数为偶数，故所求指数正是偶数，包括负偶数。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:pell-neighboring-squares}
+	给定整数 \(t\ge2\)，分别求 \(\sqrt{t^2+1}\) 和 \(\sqrt{t^2-1}\) 的最短周期。在相应的序 \(\mathbb Z[\sqrt{t^2+1}]\) 和 \(\mathbb Z[\sqrt{t^2-1}]\) 中，大于 \(1\) 的最小范数一单位各是什么？哪个序有负范数单位？
+\end{exercise}
+\begin{solution}
+	置 \(\alpha=\sqrt{t^2+1}\)。因 \((\alpha-t)(\alpha+t)=1\) 且 \(2t<\alpha+t<2t+1\)，第一完全商为 \(\alpha+t\)，其小数部分仍是 \(\alpha-t\)。于是 \(\alpha=[t;\overline{2t}]\)。周期长 \(1\)，\(t+\alpha\) 就是大于 \(1\) 的最小负范数单位，其平方为大于 \(1\) 的最小范数一单位。
+
+	置 \(\beta=\sqrt{t^2-1}\)，其整数部分为 \(t-1\)。第一完全商是 \((\beta+t-1)/(2t-2)\)，在 \(1\) 与 \(2\) 之间。减去 \(1\) 再取倒数，得 \(\beta+t-1\)。它的整数部分是 \(2t-2\)，小数部分又是 \(\beta-(t-1)\)。因此 \(\beta=[t-1;\overline{1,2t-2}]\)。两项不同，最短周期长为 \(2\)。由周期判据，\(\mathbb Z[\beta]\) 中没有范数为 \(-1\) 的单位。由 \([t-1;1]=t/1\)，大于 \(1\) 的最小范数一单位为 \(t+\beta\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:pell-orbit-endpoint}
+	求 \(x^2-3y^2=-2\) 的全部整数解。用\cref{n1:thm:pell-norm-orbits}选择代表时，检验区间的两个端点是否也满足方程。
+\end{exercise}
+\begin{solution}
+	在\cref{n1:ex:pell-neighboring-squares}中取 \(t=2\)，得大于 \(1\) 的最小范数一单位 \(\varepsilon=2+\sqrt3\)。因为 \(\varepsilon^{-1}=2-\sqrt3\)，两端为 \(L=\sqrt{2/\varepsilon}=\sqrt3-1\)、\(U=\sqrt{2\varepsilon}=\sqrt3+1\)。它们的范数都是 \(-2\)，且 \(U=\varepsilon L\)。代表满足 \(z=x+y\sqrt3>0\) 和 \(\bar z=-2/z<0\)，所以 \(y>0\)。由定理中的界，\(y\le (U+L)/(2\sqrt3)=1\)。只能取 \(y=1\)，方程给出 \(x=\pm1\)。两者恰好对应两个端点，其中只有 \(L\) 落在 \([L,U)\) 内。因此方程只有一条轨道，全部解为
+	\[
+		x+y\sqrt3=\pm(\sqrt3-1)(2+\sqrt3)^k,\qquad k\in\mathbb Z .
+	\]
+\end{solution}
+
+\begin{exercise}\label{n1:ex:pell-orbits-mod-three}
+	在 \(x^2-2y^2=7\) 的整数解中，求满足 \(x+y\sqrt2>0,\ x\equiv0\pmod3,\ y\equiv1\pmod3\) 的全部解。
+\end{exercise}
+\begin{solution}
+	在\cref{n1:exm:pell-two-orbits-seven}中两个代表都为正。置 \(\varepsilon=3+2\sqrt2\)，满足 \(x+y\sqrt2>0\) 的解分成 \((3+\sqrt2)\varepsilon^k,\ (3-\sqrt2)\varepsilon^k\) 两族。在模 \(3\) 的商环中，若 \(r\) 是 \(\sqrt2\) 的像，则 \(r^2=-1\)，\(\varepsilon\) 的像是 \(-r\)，阶为 \(4\)。所要的剩余类是 \(r\)。两条轨道分别要求 \(r(-r)^k=r\) 和 \(-r(-r)^k=r\)。约去可逆元 \(r\) 后，得 \(k\equiv0\pmod4\) 与 \(k\equiv2\pmod4\)。故全部答案是
+	\[
+		(3+\sqrt2)\varepsilon^{4j},\qquad
+		(3-\sqrt2)\varepsilon^{4j+2},\qquad j\in\mathbb Z .
+	\]
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-unit-log}
+	设 \(\theta\) 是 \(X^3-X-1\) 的实根，\(K=\mathbb Q(\theta)\)。求 \(K\) 的单位秩与单位根群，证明 \(\theta\) 是单位，算出它在一个实嵌入和一对非实嵌入下的加权对数向量。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:ex:cubic-minus-twentythree-pid}，签名为 \((1,1)\)，因此单位秩为 \(1\)。在实嵌入下单位根只能取实数 \(1,-1\)，而嵌入单射，所以 \(\mu(K)=\{1,-1\}\)。由 \(\theta(\theta^2-1)=1\)，整元 \(\theta\) 是单位，且其范数由最小多项式的常数项得 \(1\)。设 \(\tau\) 是一个非实嵌入，则 \(\theta\,|\tau(\theta)|^2=1\)。多项式 \(X^3-X-1\) 在 \(1,2\) 处的值分别为 \(-1,5\)，故唯一的实根满足 \(1<\theta<2\)。于是两个加权对数坐标为
+	\[
+		\bigl(\log\theta,\,2\log|\tau(\theta)|\bigr)
+		=(\log\theta,-\log\theta).
+	\]
+	若把第二个坐标的权数遗漏，两个坐标之和就不再是范数的对数。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:totally-real-cubic-units}
+	设 \(\alpha\) 为 \(f(X)=X^3-3X+1\) 的一个根，\(K=\mathbb Q(\alpha)\)。证明 \(\alpha\) 与 \(1-\alpha\) 是单位，并且它们连同单位根生成 \(\mathcal O_K^\times\) 的一个有限指数子群。
+\end{exercise}
+\begin{solution}
+	首一三次多项式 \(f\) 的有理根只可能是 \(\pm1\)，代入均非零，故 \(f\) 不可约。对 \((-2,-1),(0,1),(1,2)\) 这三个区间，\(f\) 在各自的左右端点取异号值。每个区间至少有一根，而三次多项式至多有三根，所以每个区间恰有一根，\(K\) 是全实三次域。由 \(f\) 的常数项可知 \(\operatorname N_{K/\mathbb Q}(\alpha)=-1\)，而 \(\operatorname N_{K/\mathbb Q}(1-\alpha)=f(1)=-1\)，所以两个整元都是单位。
+
+	按上述区间排列三个嵌入。对数向量 \(L(\alpha)\) 的符号依次为 \(+,-,+\)，\(L(1-\alpha)\) 的符号依次为 \(+,-,-\)。首坐标同号而末坐标异号，两向量不成比例，故实线性无关。由\cref{n1:thm:dirichlet-unit}，整个对数格的秩为 \(3-1=2\)。把两向量在一组格基下写成两列，所得整数矩阵行列式非零，其绝对值就是子格指数。再由对数映射的核为单位根群，即得所求的有限指数结论。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:s-units-above-three}
+	在 \(A=\mathbb Z[\sqrt{-5}]\) 中置 \(s=\sqrt{-5},\ \mathfrak q=(3,1+s),\ \overline{\mathfrak q}=(3,1-s)\)，取 \(S=\{\mathfrak q,\overline{\mathfrak q}\}\)。求 \(S\)-单位的赋值向量组成的子格与 \(S\)-理想类群。给出 \(S\)-单位群模去单位根群后的一组基。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:ex:ideals-norm-six-twelve,n1:exm:class-number-minus-twenty}，\((3)=\mathfrak q\overline{\mathfrak q}\)，两个素理想的范数均为 \(3\)，而 \(\operatorname{Cl}(A)\) 的阶为 \(2\)。若其中之一为主理想，便须有 \(a^2+5b^2=3\)，这对整数 \(a,b\) 无解。因此两个素理想都代表唯一的非平凡类。\cref{n1:thm:s-unit-exact}中的 \(\delta\) 把 \((a,b)\) 送到这个类的 \(a+b\) 次幂，故赋值像为 \(a+b\) 偶的全部整数对，\(S\)-理想类群平凡。
+
+	元素 \(3\) 的赋值向量为 \((1,1)\)。元素 \(2-s\) 的范数为 \(9\)，它模 \(\mathfrak q\) 为 \(0\)，模 \(\overline{\mathfrak q}\) 为 \(1\)。因而它的主理想只含范数为 \(3\) 的素因子 \(\mathfrak q\)，且 \((2-s)=\mathfrak q^2\)，赋值向量为 \((2,0)\)。每个允许的向量都有唯一分解 \((a,b)=b(1,1)+((a-b)/2)(2,0)\)。除去 \(3\) 和 \(2-s\) 的相应幂后，所余元素在每个素理想处的赋值都是零，所以是普通单位。由 \(a^2+5b^2=1\) 可知普通单位只有 \(\pm1\)。因此每个 \(S\)-单位唯一写作 \(\pm3^j(2-s)^k\)，其中 \(j,k\in\mathbb Z\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:regulator-gcd}
+	在 \(K=\mathbb Q(\sqrt3)\) 中，令 \(u=7+4\sqrt3,\ v=26+15\sqrt3\)。分别计算 \(\langle-1,u\rangle\) 和 \(\langle-1,v\rangle\) 在 \(\mathcal O_K^\times\) 中的指数。这两个子群能否共同生成全部单位？求 \(R_K\) 和对数格在直线 \(y_1+y_2=0\) 上的欧氏余体积。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:thm:quadratic-integers}，\(\mathcal O_K=\mathbb Z[\sqrt3]\)。由 \(\sqrt3=[1;\overline{1,2}]\)，最小正解给出的范数一单位为 \(\varepsilon=2+\sqrt3\)，且范数 \(-1\) 无解，故全部单位为 \(\pm\varepsilon^k\)。直接相乘得 \(u=\varepsilon^2,\ v=\varepsilon^3\)，两个子群的指数分别是 \(2,3\)。又 \(v/u=\varepsilon\)，所以 \(u,v,-1\) 共同生成全部单位。两个对数坐标为 \(\log\varepsilon,-\log\varepsilon\)，删去任一坐标都得 \(R_K=\log(2+\sqrt3)\)。在直线上，基向量的欧氏长度为 \(\sqrt2\log(2+\sqrt3)\)，这才是诱导欧氏体积下的余体积。
+\end{solution}

@@ -1,0 +1,160 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 7.3 交换扩张与 Hecke 特征
+% 纲要位置：数论计划纲要.md，第 1586 行。
+
+\section{交换扩张与 Hecke 特征}
+\label{n2:sec:0703}
+
+同一个模 \(5\) 的四阶特征，前面既用来给整数赋权，也用来给第五分圆域的自同构赋权。两种定义在 \(p\ne5\) 处取值相同，因为 \(p\) 的 Frobenius 正好由 \(p\bmod5\) 决定。对数域的一般有限交换扩张，要把无分歧素理想与相应的 Frobenius 元素联系起来，所需的就是整体互反映射。
+
+\ProseParagraphBreak
+
+对于一维 Galois 表示，沿整体互反映射取值就得到\hyperref[n2:ch:06]{上一章}使用的 idèle 类特征。在有限交换扩张的每个有限位置，局部单位群的像恰为惯性群。因此给定特征是否在局部单位群上恒为 \(1\)，恰好对应表示是否有非零惯性不变量。下面将据此逐处比较它的 Artin 因子与 Hecke 因子。
+
+% 纲要位置：数论计划纲要.md，第 1588 行。
+\subsection{从 Galois 特征到 Hecke 特征}
+\label{n2:subsec:0703:01}
+
+设 \(E/K\) 为数域的有限交换扩张，\(G=\operatorname{Gal}(E/K)\)，\(C_K=\mathbb I_K/K^\times\) 为 idèle 类群。第一卷第~19.4.6~小节的整体互反律给出连续满射
+\[
+ \operatorname{Art}_{E/K}:C_K\longrightarrow G,\qquad
+ \ker\operatorname{Art}_{E/K}=N_{E/K}C_E .
+\]
+记 \(\widehat G\) 为 \(G\) 的一维复特征全体。给定 \(\chi\in\widehat G\)，置 \(\eta=\chi\circ\operatorname{Art}_{E/K}\)，这就是有限阶 Hecke 特征。由于互反映射为满射，不同的 \(\chi\) 得到不同的 \(\eta\)，而凡是在 \(N_{E/K}C_E\) 上取 \(1\) 的特征都可经该商映射得到。反过来，给定 \(C_K\) 的连续有限阶特征 \(\eta\)，其核开且指数有限。由第一卷第~19.6.4~小节的类域存在定理，在固定的代数闭包中有唯一的交换扩张 \(E_\eta/K\) 以此核为范数群。于是 \(\operatorname{Gal}(E_\eta/K)\) 同构于 \(\eta\) 的像，这是一个有限循环群，\(\eta\) 来自这个群上的忠实特征。
+
+\ProseParagraphBreak
+
+若一维特征 \(\chi\) 最初给在任意有限 Galois 群 \(G\) 上，先取 \(\ker\chi\) 的不动域即可。因 \(G/\ker\chi\) 同构于由单位根组成的循环群 \(\operatorname{im}\chi\)，这一步保留了该表示的全部信息。
+
+% 纲要位置：数论计划纲要.md，第 1589 行。
+\subsection{一维 Artin 因子与 Hecke 因子}
+\label{n2:subsec:0703:02}
+
+\begin{theorem}\label{n2:thm:artin-hecke-one-dim}
+  设 \(E/K\) 是数域的有限交换扩张，\(\chi\) 是其 Galois 群的一维复特征，\(\eta=\chi\circ\operatorname{Art}_{E/K}\)，且局部互反将统一化元映为无分歧商上的算术 Frobenius。则在每个有限位置 \(v\)，Artin 与 Hecke 的局部 \(L\) 因子相等，一维表示的 Artin 导子指数等于 \(\eta_v\) 的乘法导子指数。相应的完成函数为
+  \begin{equation}\label{n2:eq:artin-hecke-one-dim}
+   \Lambda_K(s,\chi)
+    =(|d_K|\,\mathrm N\mathfrak f_\chi)^{s/2}
+      \prod_{v\in S_{\mathbb R}}\Gamma_{\mathbb R}(s+a_v)
+      \prod_{v\in S_{\mathbb C}}\Gamma_{\mathbb C}(s)\ L_K(s,\chi)
+    =\Lambda_K(s,\eta).
+  \end{equation}
+  这里 \(d_K\) 是 \(K\) 的判别式，\(\mathfrak f_\chi\) 是有限 Artin 导子，\(S_{\mathbb R},S_{\mathbb C}\) 分别由 \(K\) 的实位置和复位置组成。在实位置 \(v\)，由 \(\chi(c_v)=(-1)^{a_v}\) 确定 \(a_v\in\{0,1\}\)，其中 \(c_v\) 是按延拓 \(v\) 的嵌入 \(E\hookrightarrow\mathbb C\) 得到的复共轭。改变延拓只会把 \(c_v\) 换成共轭元，因 \(G\) 交换，\(c_v\) 不变。
+\end{theorem}
+\begin{proof}
+  取 \(w\mid v\)。由第一卷第~19.5.1~小节的局部相容性，\(\eta_v=\chi|_{D_w}\circ\operatorname{rec}_{E_w/K_v}\)。在有限处，局部单位群的像就是惯性群 \(I_w\)。若 \(\chi\) 在 \(I_w\) 上非平凡，表示直线没有非零的惯性不变量，所以 \(P_v(\chi,T)=1\)。此时 \(\eta_v\) 在单位群上也非平凡，Hecke 因子同样为 \(1\)。若 \(\chi|_{I_w}=1\)，则 \(\chi\) 可以在 \(D_w/I_w\) 上取值。统一化元在商群 \(D_w/I_w\) 中的像是算术 Frobenius，故 \(\eta_v(\pi_v)=\chi(\operatorname{Frob}_{w/v})\)，两边局部因子同为 \((1-\eta_v(\pi_v)q_v^{-s})^{-1}\)，其中 \(q_v\) 是剩余域的阶。
+
+  令 \(U_v^0=\mathcal O_v^\times\)，\(U_v^j=1+\mathfrak p_v^j\)（\(j\ge1\)）。按第一卷第~15.6.4~小节的一维导子计算，\(a_v(\chi)\) 等于使 \(\chi\) 在 \(\operatorname{rec}_{E_w/K_v}(U_v^j)\) 上平凡的最小 \(j\ge0\)。由 \(\eta_v\) 的定义，这也就是 \(\eta_v\) 在 \(U_v^j\) 上开始恒取 \(1\) 的最小 \(j\)，即它的乘法导子指数。因此两个有限导子理想相同。
+
+  在实处，\(\operatorname{rec}(-1)\) 是 \(c_v\)，若该实处完全分裂则 \(c_v=1\)。正实半轴连通，故有限阶特征在其上恒取 \(1\)，从而 \(\eta_v=\operatorname{sgn}^{a_v}\)。同理，\(\mathbb C^\times\) 连通，复位置的 \(\eta_v\) 必平凡。代入式\eqref{n2:eq:local-tate-archimedean}与式\eqref{n2:eq:tate-completed-Hecke}即得所述完成因子。
+\end{proof}
+
+\ProseParagraphBreak
+
+对分圆域 \(\mathbb Q(\zeta_{p^a})\)（\(p\) 为素数，\(a\ge1\)），可由特征能降到的最小模数求 Artin 导子。将 \(\chi\) 看成 \((\mathbb Z/p^a\mathbb Z)^\times\) 上的特征。按第一卷第~19.4.2~小节的分圆互反公式，单位 \(u\in\mathbb Z_p^\times\) 的局部互反像将 \(\zeta_{p^a}\) 送到 \(\zeta_{p^a}^{u^{-1}}\)，指数取模 \(p^a\)。故 \(\eta_p(u)=\chi(u)^{-1}\)。对 \(0\le j\le a\)，\(\eta_p\) 在 \(U_p^j\) 上恒为 \(1\)，当且仅当 \(\chi\) 可降到模 \(p^j\) 的单位群。其余素数在该扩张中无分歧。由\cref{n2:thm:artin-hecke-one-dim}，若最小的这种 \(j\) 为 \(b\)，则 Artin 导子为 \((p^b)\)，正与 Dirichlet 导子 \(p^b\) 相合。
+
+\ProseParagraphBreak
+
+回到一般的有限交换扩张 \(E/K\)。当 \(\chi\ne1\) 时，\(\eta\) 在模一类群 \(C_K^1\) 上非平凡。否则它会通过 \(C_K/C_K^1\simeq\mathbb R_{>0}\) 分解，连通群不可能连续地映满非平凡有限群。因此\cref{n2:thm:tate-completed-Hecke}给出 \(\Lambda_K(s,\chi)\) 的整延拓和函数方程，且对偶特征为 \(\bar\chi\)。去掉 \(\Gamma\) 因子和导子幂仍得整函数 \(L_K(s,\chi)\)，因为 \(1/\Gamma\) 是整函数。平凡特征在所有有限位置的 Euler 乘积则是 \(\zeta_K(s)\)。
+
+\begin{example}\label{n2:exm:artin-abelian-bad-prime}
+  在 \(E=\mathbb Q(i,\sqrt5)\) 中，取分别属于两个二次子域的特征 \(\chi_{-4},\chi_5\)。\(5\) 在 \(\mathbb Q(\sqrt5)\) 中分歧，却在 \(\mathbb Q(i)\) 中分裂，因为 \(2^2\equiv-1\pmod5\)。所以在 \(5\) 处，\(\chi_5\) 及 \(\chi_{-4}\chi_5\) 的惯性不变量均为零，而 \(\chi_{-4}\) 与平凡特征都给出 \((1-5^{-s})^{-1}\)。由 \((1+i)^2=2i\) 知 \(2\) 在 \(\mathbb Q(i)\) 中分歧，而 \((1+\sqrt5)/2\) 的方程 \(X^2-X-1\) 模 \(2\) 不可约。因此 \(\chi_5\) 在 \(2\) 处给出 \((1+2^{-s})^{-1}\)。若按全扩张的分歧集把这两个素数一同删去，就会漏掉 \(\chi_{-4}\) 在 \(5\) 处和 \(\chi_5\) 在 \(2\) 处的非平凡局部因子。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1590 行。
+% 纲要条目：交换扩张的 \(\zeta\) 函数分解
+\subsection{交换扩张的 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数分解}
+\label{n2:subsec:0703:03}
+
+设 \(E/K\) 有限交换，群为 \(G\)。在正则表示中，\(h\in G\) 左乘向量 \(\sum_{g\in G}\chi(g)^{-1}[g]\)，等于将它乘以 \(\chi(h)\)。由特征正交性，这 \(|G|\) 个向量两两正交，构成一组基，故正则表示分解为 \(\bigoplus_{\chi\in\widehat G}\chi\)。由\cref{n2:cor:artin-permutation-zeta}和式\eqref{n2:eq:artin-direct-sum}，先在 \(\Re s>1\)，再经亚纯延拓，有
+\begin{equation}\label{n2:eq:abelian-artin-factorization}
+ \zeta_E(s)=\prod_{\chi\in\widehat G}L_K(s,\chi)
+           =\zeta_K(s)\prod_{\chi\ne1}L_K(s,\chi).
+\end{equation}
+为比较 \(s=1\) 的留数，对任意数域 \(F\) 写
+\[
+ B_F=\frac{2^{r_1(F)}(2\pi)^{r_2(F)}h_F R_F}{w_F\sqrt{|d_F|}},
+\]
+其中 \(r_1(F),r_2(F)\) 计实、复位置，\(h_F,R_F,w_F\) 分别为类数、调节子和单位根数。由\cref{n2:cor:tate-class-number}，\(\operatorname*{Res}_{s=1}\zeta_F=B_F>0\)。因其余特征的因子在 \(1\) 处全纯，两边乘 \(s-1\) 并取极限便得
+\begin{equation}\label{n2:eq:abelian-artin-residue-ratio}
+  \prod_{\substack{\chi\in\widehat G\\\chi\ne1}} L_K(1,\chi)
+    =\frac{B_E}{B_K}.
+\end{equation}
+右端非零，所以每个非平凡特征的 \(L_K(1,\chi)\) 都非零。第一卷第~18.5.5~小节也证明了非平凡射线特征在 \(1\) 处的非零性。这里先用第一卷第~19.4.6~小节的整体互反律识别一维 Artin 因子，再从两个 \(\zeta\) 函数的留数得到同一非零结论。\hyperref[n2:subsec:0703:04]{下一小节}将用它计算单个 Frobenius 共轭类的 Dirichlet 密度。
+
+\ProseParagraphBreak
+
+为比较分解两边的完成因子，还要计算各个一维特征的 Artin 导子之积。固定有限位置 \(v\) 及 \(w\mid v\)，以 \(D_i\) 表示 \(E_w/K_v\) 的下标分歧群（\(i\ge0\)）。在正则表示中，\(D_i\) 左乘 \(G\) 的每个轨道都有 \(|D_i|\) 个元素，每条轨道贡献一个不变向量，故不变量维数为 \(|G|/|D_i|\)。导子指数对直和可加，将正则表示的不变维数代入式\eqref{n2:eq:artin-local-conductor}，得到
+\[
+ \sum_{\chi\in\widehat G} a_v(\chi)
+ =\sum_{i\ge0}\frac{|D_i|}{|D_0|}
+      \left(|G|-\frac{|G|}{|D_i|}\right)
+ =\frac{|G|}{|D_0|}\sum_{i\ge0}(|D_i|-1).
+\]
+第一卷第~12.1.4~小节的 Hilbert 不同公式将最后的和认作局部不同指数。由 \(e=|D_0|\) 且 \(|G|=efg\)，其中 \(g\) 是 \(v\) 上方的位置数、\(f\) 是剩余次数，所以 \(|G|/|D_0|=fg\)。取局部不同理想的范数时，每处的指数先乘 \(f\)，再对 \(g\) 个位置相加。因此上式最右端就是相对判别式在 \(v\) 处的指数。各有限处比较完后，得到\term[daozipanbieshigongshi]{导子与判别式公式}[conductor-discriminant formula]
+\begin{equation}\label{n2:eq:artin-abelian-conductor-discriminant}
+ \prod_{\chi\in\widehat G}\mathfrak f_\chi=\mathfrak d_{E/K}.
+\end{equation}
+由判别式的塔公式 \(|d_E|=|d_K|^{[E:K]}\mathrm N_{K/\mathbb Q}\mathfrak d_{E/K}\)，各完成函数的导子幂相乘为 \(|d_E|^{s/2}\)。无穷处还需要恒等式
+\[
+ \Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)=\Gamma_{\mathbb C}(s).
+\]
+先取实数 \(a,b>0\)。在 \(\Gamma(a)\Gamma(b)\) 的二重积分中作代换 \(x=rt,\ y=r(1-t)\)，Jacobi 行列式的绝对值为 \(r\)，故
+\[
+ B(a,b):=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt
+          =\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.
+\]
+在 \(B(a,a)\) 中用对称性把积分化为 \((0,1/2)\) 上积分的两倍，再令 \(u=4t(1-t)\)，得到 \(B(a,a)=2^{1-2a}B(a,1/2)\)。代入 \(a=s/2\) 和 \(\Gamma(1/2)=\sqrt\pi\)，化简即得上述恒等式，再由亚纯延拓推广到全平面。
+
+\ProseParagraphBreak
+
+在 \(K\) 的实位置若 \(c_v\ne1\)，则恰有一半的特征在 \(c_v\) 上取 \(-1\)：正交关系给出 \(\sum_\chi\chi(c_v)=0\)。将取值相反的特征配成对，实处的两个因子相乘给出 \(\Gamma_{\mathbb C}(s)\)，每对对应 \(E\) 的一个复位置。若 \(c_v=1\)，所有实因子都为 \(\Gamma_{\mathbb R}(s)\)，对应 \(E\) 的 \([E:K]\) 个实位置。\(K\) 的每个复位置有 \([E:K]\) 个复位置在其上方。由此，式\eqref{n2:eq:abelian-artin-factorization}两侧也可同时完成。
+
+% 纲要位置：数论计划纲要.md，第 1591 行。
+\subsection{Chebotarev 定理的 Dirichlet 密度形式}
+\label{n2:subsec:0703:04}
+
+第一卷第~21.2.4~小节求出了 Frobenius 落在一个指定共轭类中的无分歧素理想的密度，这是\term[Chebotarevmidudingli]{Chebotarev 密度定理}[Chebotarev density theorem]\footnote{尼古拉·格里戈里耶维奇·切博塔廖夫（\OriginalName{Николай Григорьевич Чеботарёв}，Nikolai Grigorievich Chebotarev，1894--1947）证明了数域中 Frobenius 共轭类的密度定理。}的单个共轭类情形。这里用 Artin \(L\) 函数另作计算。对数展开中的一次幂项恰含 Frobenius 的特征标，而较高幂的项在 \(s\to1\) 时仍有界。于是只须将共轭类的示性函数写成诱导特征标的线性组合，再用相应的一维 \(L\) 函数求主项。
+
+\begin{proposition}\label{n2:prop:artin-cyclic-density}
+  设 \(E/K\) 为有限 Galois 数域扩张，群为 \(G\)，\(C\) 为 \(G\) 的一个共轭类，\(S\) 是 \(K\) 的位置的一个有限子集，包含全部无穷位置和分歧的有限位置。对 \(v\notin S\)，令 \(q_v=\#k_v\)，记 \(\operatorname{Frob}_v\) 为无分歧有限位置的算术 Frobenius 共轭类。当实数 \(\sigma\downarrow1\) 时，
+  \[
+  \sum_{\substack{v\notin S\\ \operatorname{Frob}_v=C}} q_v^{-\sigma}
+     =\frac{|C|}{|G|}\log\frac1{\sigma-1}+O_{E/K,S}(1).
+  \]
+  因此这些素理想的 Dirichlet 密度为 \(|C|/|G|\)。
+\end{proposition}
+\begin{proof}
+  选 \(g\in C\)，置 \(H=\langle g\rangle\)，\(M=E^H\)，\(Z_G(g)=\{x\in G:xg=gx\}\)。先对 \(\xi\in\widehat H\) 求诱导表示在 \(t\in G\) 处的迹。只有被 \(t\) 固定的陪集 \(xH\) 有贡献，即 \(x^{-1}tx\in H\)。此时 \(t\) 在该陪集的直线上作用为乘以 \(\xi(x^{-1}tx)\)。按 \(x\in G\) 求和会将每个陪集算 \(|H|\) 次，所以
+  \[
+   (\operatorname{Ind}_H^G\xi)(t)
+   =\frac1{|H|}\!\!\sum_{\substack{x\in G\\x^{-1}tx\in H}}\xi(x^{-1}tx).
+  \]
+  两边乘 \(\overline{\xi(g)}\)，再对 \(\xi\) 求和。由 \(H\) 上的特征正交性，右端就是方程 \(x^{-1}tx=g\) 的解数。若 \(t\) 与 \(g\) 共轭，解集是 \(Z_G(g)\) 的一个左陪集；否则解集为空。故有类函数恒等式
+  \[
+   \mathbf1_C(t)=\frac1{|Z_G(g)|}
+      \sum_{\xi\in\widehat H}\overline{\xi(g)}
+               (\operatorname{Ind}_H^G\xi)(t),
+  \]
+  其中 \((\operatorname{Ind}_H^G\xi)(t)\) 表示上面算出的迹。
+
+  对任一有限维表示 \(V\)，在实轴 \(\sigma>1\) 上按 Euler 乘积展开 \(\log L_K(\sigma,V)\)，取在 \(\sigma\to\infty\) 时趋于零的对数。在 \(S\) 中的有限位置，各局部因子的对数在 \(\sigma=1\) 附近有界。未分歧处的特征值模长均为 \(1\)，故所有 \(k\ge2\) 的素数幂对展开的总贡献绝对值至多为 \(2\dim V\sum_{v\nmid\infty} q_v^{-2}<\infty\)。于是
+  \[
+   \sum_{v\notin S}\operatorname{tr}\bigl(V(\operatorname{Frob}_v)\bigr)
+                                     q_v^{-\sigma}
+     =\log L_K(\sigma,V)+O_{E/K,S,V}(1).
+  \]
+  取 \(V=\operatorname{Ind}_H^G\xi\)。由式\eqref{n2:eq:artin-induction}，右端的对数就是 \(\log L_M(\sigma,\xi)\)，因两个对数在正无穷端的选支相同。若 \(\xi=1\)，则 \(\zeta_M\) 的单极点贡献 \(\log(1/(\sigma-1))+O(1)\)。若 \(\xi\ne1\)，将式\eqref{n2:eq:abelian-artin-residue-ratio}用于循环扩张 \(E/M\)，可知 \(L_M(1,\xi)\ne0\)，且一维函数在此全纯。在 \(1\) 的一个圆盘中可取全纯对数，它在相交的实区间上与 Euler 对数相差 \(2\pi i\) 的固定整数倍，故后者有界。将这些估计代入类函数恒等式，只有 \(\xi=1\) 的项留下对数主项，其系数 \(1/|Z_G(g)|=|C|/|G|\)。对全部素理想求和时，\(\log\zeta_K(\sigma)\) 给出系数为 \(1\) 的同一主项；取比即得 Dirichlet 密度。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1592 行。
+\subsection{一维 Artin \texorpdfstring{\(L\)}{L} 函数的 Tate 积分}
+\label{n2:subsec:0703:05}
+
+若已知 \(\chi\) 在 Galois 群上的作用，惯性不变量给出 \(P_v(\chi,T)\)，各层分歧群的作用给出导子。把 \(\chi\) 拉回成 \(\eta\) 以后，导子指出式\eqref{n2:eq:tate-chosen-global-test}须在哪些位置采用分歧测试函数；具体取值还由 \(\eta_v\) 在单位群上的限制决定。在无分歧有限处取赋值环的示性函数，每个非负赋值层贡献几何级数的一项。在分歧有限处取 \(\overline{\eta_v}\mathbf1_{\mathcal O_v^\times}\)，乘法积分就等于 \(1\)；作 Fourier 变换后，支撑它的对偶壳层和相位仍记录导子与 Gauss 和。无穷处的高斯函数或一次多项式乘高斯则给出式\eqref{n2:eq:artin-hecke-one-dim}中的 \(\Gamma\) 因子。由整体 Poisson 求和，\(\Lambda_K(s,\chi)=W_\eta\,\Lambda_K(1-s,\bar\chi)\)。
+
+\begin{example}\label{n2:exm:artin-five-test}
+  回到\cref{n2:exm:artin-abelian-bad-prime}中的 \(\chi_5\)。它记录自同构对 \(\sqrt5\) 的作用，故可通过 \(\mathbb Q(\sqrt5)\) 把它看作第五分圆域的 Galois 群的特征。在 \(\mathbb Q(\zeta_5)\) 中，\(\zeta_5+\zeta_5^{-1}=(-1+\sqrt5)/2\)（取 \(\zeta_5=e^{2\pi i/5}\)）。因此在 \(\operatorname{Gal}(\mathbb Q(\zeta_5)/\mathbb Q)\simeq(\mathbb Z/5\mathbb Z)^\times\) 中，逐点固定 \(\mathbb Q(\sqrt5)\) 的正是平方子群 \(\{1,-1\}\)。每个素数 \(p\ne5\) 的 Frobenius 将 \(\zeta_5\) 送到 \(\zeta_5^p\)，故 \(\eta_p(p)=(p/5)\)。实位置的 \(\eta_\infty\) 平凡。对任一与 \(5\) 互素的正整数 \(n\)，将其作为主 idèle，便有 \(\eta_5(n)=\prod_{p\mid n}(p/5)^{-v_p(n)}=(n/5)\)。由稠密性，这个等式确定了 \(5\) 处的单位特征。再取主 idèle \(5\)，其余各处均取值 \(1\)，故 \(\eta_5(5)=1\)。
+
+  现在实处取 \(e^{-\pi x^2}\)，\(5\) 处在单位上取 Legendre 符号、在其余点取零，其他有限处一律取 \(\mathbf1_{\mathbb Z_p}\)。\(2\) 处的局部积分保留因子 \((1+2^{-s})^{-1}\)，\(5\) 处的乘法积分为 \(1\)。取标准加法特征，则 \(5\) 处有 \(d_5=0\)，而 \(\eta_5\) 的导子指数 \(n_5=1\)，且 \(\eta_5(5)=1\)。由\cref{n2:thm:quadratic-gauss-sign}，\(5\) 处在中心的局部根数是二次 Gauss 和 \(\sqrt5\) 除以 \(\sqrt5\)，其余各处的根数也都是 \(1\)。因此完成函数 \(5^{s/2}\Gamma_{\mathbb R}(s)L(s,\chi_5)\) 关于 \(s\leftrightarrow1-s\) 对称。
+\end{example}

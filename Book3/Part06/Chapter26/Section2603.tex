@@ -1,0 +1,104 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 26.3 从通用形变环到 Hecke 代数
+
+\section{从通用形变环到 Hecke 代数}
+\label{n3:sec:2603}
+
+要把通用形变环与 Hecke 代数比较，先要把模形式给出的提升合成一个取值于整 Hecke 代数的表示。如果只把各个表示并列起来，矩阵元目前只知道属于若干整数环的直积。Hecke 代数是其中由本征值的有序组生成的子环。下面先用剩余本征值选出相关的局部因子，再从 Frobenius 迹出发，选择使全部矩阵元都落在该子环内的基。
+
+\subsection{Hecke 代数的局部分解}
+\label{n3:subsec:2603:01}
+
+固定奇素数 \(p\)，令 \(\mathcal O\) 是有限扩张 \(E/\mathbb Q_p\) 的整数环，\(\varpi\) 是统一化元，\(k=\mathcal O/(\varpi)\)。在固定层的权二尖形式空间上，取各 Hecke 算子及所需的菱形算子生成的整 Hecke 代数，再把系数扩张到 \(\mathcal O\)，记所得代数为 \(\mathbf T\)。例如在 \(\Gamma_0(N)\) 和平凡特征的情形，只需取 \(T_n\) 在整 Fourier 展开格上的作用。这样的格有限自由，算子代数是其自同态环的一个 \(\mathcal O\)-子模，故有限且无挠，在离散赋值环上也就自由。权二情形的整结构及生成元见\cite[引理~4.1~及其前文]{DarmonDiamondTaylor1995Fermat}。
+
+\ProseParagraphBreak
+
+设 \(\mathfrak m\) 是 \(\mathbf T\) 的一个极大理想。\(\mathbf T\) 在 \(\mathcal O\) 上整，故 \(\mathfrak m\) 在 \(\mathcal O\) 中的缩回就是 \((\varpi)\)。写 \(\mathbf T_{\mathfrak m}\) 为在此极大理想处的局部化。下面说明为什么这一次局部化已经是完备的。
+
+\begin{proposition}\label{n3:prop:hecke-local-product}
+ 设 \(\mathcal O\) 是完备离散赋值环，\(B\) 是非零的有限自由交换 \(\mathcal O\)-代数。则自然映射 \(B\to\prod_{\mathfrak m}B_{\mathfrak m}\) 是同构，其中乘积取遍 \(B\) 的极大理想。每一个因子都是有限自由的完备局部 \(\mathcal O\)-代数。
+\end{proposition}
+\begin{proof}
+ 对 \(n\ge1\)，商环 \(B/\varpi^nB\) 是 Artin 环，其极大理想与 \(B/\varpi B\) 的极大理想一一对应。这个商环的 Jacobson 根是幂零理想，不同极大理想的高次幂两两互素。因此中国剩余定理把它分解成各极大理想对应的局部因子的直积。各因子的单位幂等元由它在每个局部因子上等于零或一唯一确定，随 \(n\) 的约化相容。因 \(B\) 有限自由，它等于这些商环的逆极限。相容的幂等元在 \(B\) 内给出直积分解。
+
+ 每个因子 \(B_i\) 模 \(\varpi\) 是局部环，且每个极大理想都包含 \(\varpi\)，所以 \(B_i\) 只有一个极大理想 \(\mathfrak m_i\)。该因子正是 \(B\) 在相应极大理想处的局部化。由于 \(\mathfrak m_i/\varpi B_i\) 幂零，有 \(\mathfrak m_i^a\subseteq\varpi B_i\) 对某个 \(a\) 成立，而 \(\varpi B_i\subseteq\mathfrak m_i\)。两种理想的幂给出相同的拓扑。作为 \(B\) 的直和项，\(B_i\) 在 \(\mathcal O\) 上有限自由，故对这两种拓扑均完备。
+\end{proof}
+
+\subsection{剩余本征系统}
+\label{n3:subsec:2603:02}
+
+归一化本征形式 \(f=\sum_{n\ge1}a_n(f)q^n\) 给出一个环同态，按 \(T_n\mapsto a_n(f)\) 取本征值。将本征值在其整数环内约化，就得到剩余本征系统。必要时扩大 \(E\)，使这里使用的剩余本征值都在 \(k\) 中。在整 Hecke 代数中，剩余系统对应的极大理想是此约化同态的核。若只用好素数处的算子生成代数，给定剩余表示 \(\bar\rho\) 后，这个核包含 \(\varpi\) 以及每个 \(T_\ell\) 与 \(\operatorname{tr}\bar\rho(\operatorname{Frob}_\ell)\) 的任一整提升之差。这些差与 \(\varpi\) 已生成核，因为模掉它们后，每个生成元都已是 \(k\) 中指定的标量。
+
+\ProseParagraphBreak
+
+好素数处的迹指定了各个 \(T_\ell\) 的剩余值。若用全 Hecke 代数选取局部因子，还要指定坏素数处 \(U_\ell\) 的剩余值。下文先在好素数处生成所需的代数。经典最小层与某一全 Hecke 代数的局部因子之间的识别，有额外的层选择与坏处本征值条件，见\cite[引理~4.6、命题~4.7]{DarmonDiamondTaylor1995Fermat}。
+
+\subsection{取值于 Hecke 代数的表示}
+\label{n3:subsec:2603:03}
+
+设 \(\mathcal F\) 是非空的有限组权二归一化新形式，特征平凡。固定它们的系数域到 \(\overline{\mathbb Q}_p\) 的嵌入；可扩大 \(E\) 以容纳这些系数。设 \(S\) 包含 \(p\)、无穷位和各层的素因子。按\secref{n3:sec:2301}取稳定格，假设各形式的表示模 \(\varpi\) 后均同构于同一个绝对不可约表示 \(\bar\rho\)。固定这个剩余表示的一组基。对 \(\ell\notin S\) 令
+\[
+  T_\ell=(a_\ell(f))_{f\in\mathcal F},\qquad
+  T=\mathcal O[T_\ell:\ell\notin S]\ \subseteq\
+                             \prod_{f\in\mathcal F}\mathcal O .
+\]
+这里的 \(\operatorname{Frob}_\ell\) 取算术 Frobenius，每个分量上相应矩阵的迹和行列式分别为 \(a_\ell(f)\) 与 \(\ell\)。代数 \(T\) 有限自由。它只有一个剩余系统：各坐标映射模 \(\varpi\) 后相同，而各坐标的单位向量作为 \(T\)-模生成整个乘积环（因为 \(T\) 含有对角标量 \(\mathcal O\)），故乘积环在 \(T\) 上有限整，所以 \(T\) 的每个极大理想都是乘积环某个极大理想的缩回。故 \(T\) 是剩余域为 \(k\) 的完备局部环。
+
+\begin{proposition}\label{n3:prop:hecke-valued-descent}
+ 在上述权二、奇素数及共同绝对不可约剩余表示的假设下，可以选择整基，使各个新形式的表示合成连续表示 \(\rho_T:G_{\mathbb Q,S}\to\operatorname{GL}_2(T)\)。它的行列式是 \(p\) 进分圆特征，且对每个 \(\ell\notin S\) 有 \(\operatorname{tr}\rho_T(\operatorname{Frob}_\ell)=T_\ell\)。
+\end{proposition}
+\begin{proof}
+ 先取各分量表示的直积，矩阵元此时属于 \(\prod_f\mathcal O\)。其迹在各个好素数的 Frobenius 上都在 \(T\) 中。由\cref{n3:prop:frobenius-dense-comparison}，这些共轭类在每个有限商上遍历全部共轭类；迹连续，且有限 \(\mathcal O\)-模 \(T\) 紧，从而在乘积环中闭。于是每个群元素的迹都属于 \(T\)。
+
+ 取复共轭 \(c\)。因 \(p\) 为奇数，投影 \((1\pm\rho_f(c))/2\) 把各个整格分成两条直和项。行列式在 \(c\) 上为 \(-1\)，故两项均为秩一。先固定剩余空间里相应两条直线的基，再在各分量提升，使所有 \(\rho_f(c)\) 均为 \(\operatorname{diag}(1,-1)\)。将乘积表示在 \(g\) 上的矩阵写为 \(\left(\begin{smallmatrix}a_g&b_g\\c_g&d_g\end{smallmatrix}\right)\)。在 \(cg\) 的矩阵中，第二行是 \(g\) 的第二行取负，所以两道迹分别为 \(a_g+d_g\) 与 \(a_g-d_g\)。对它们取半和与半差，得到 \(a_g,d_g\in T\)。
+
+ 由剩余不可约性，可以选 \(\sigma\) 使 \(b_\sigma\) 模 \(\varpi\) 非零，否则第二条坐标线稳定。它在每个分量内都是单位。分别把第一基向量乘以这个分量的 \(b_\sigma\)，使新矩阵中 \(b_\sigma=1\)。各分量所作的剩余换基相同。现在由矩阵乘法得到
+ \[
+                   c_g=a_{\sigma g}-a_\sigma a_g\in T .
+ \]
+ 同理，第一条坐标线也不稳定，故有 \(\tau\) 使 \(c_\tau\) 的剩余值非零。它已属于局部环 \(T\)，所以是 \(T\) 的单位。于是
+ \[
+                   b_g=c_\tau^{-1}(d_{\tau g}-d_\tau d_g)\in T .
+ \]
+ 对 \(g^{-1}\) 作同样的计算，可知所得矩阵在 \(T\) 上可逆。最后将恢复指定剩余基所需的同一个剩余换基矩阵提升到 \(\operatorname{GL}_2(\mathcal O)\)，并在各分量同时换基；这仍保持矩阵取值于 \(T\)。\(T\) 上的拓扑与乘积环所诱导的拓扑一致，因为紧空间到 Hausdorff 空间的连续单射是到其像的同胚。故所得表示仍连续。行列式与 Frobenius 的迹可逐分量核对。这个下降论证见\cite[作者稿引理~3.27]{DarmonDiamondTaylor1995Fermat}。
+\end{proof}
+
+\subsection{通用性质与 Hecke 满射}
+\label{n3:subsec:2603:04}
+
+现在给 \(\bar\rho\) 的提升指定局部条件 \(\mathcal D\)，令 \(R_{\mathcal D}\) 为相应的通用形变环，\(\rho^{\mathrm{univ}}\) 为通用提升。要将通用性质用于 \(\rho_T\)，须验证它在每个 \(T/\mathfrak m_T^n\) 上都满足这些条件。例如对一个指定的不分歧位置，所有分量上的惯性矩阵均为单位矩阵，故在子环 \(T\) 上也是单位矩阵。有限平坦性涉及整群概形的存在，仅验证每个特征零本征形式的周期维数并不足以作这一步。在 Darmon、Diamond 与 Taylor 的经典局部类型下，\(\rho_T\) 满足所规定的类型是\cite[作者稿引理~3.27(a)]{DarmonDiamondTaylor1995Fermat}的组成部分。
+
+\begin{proposition}\label{n3:prop:universal-to-hecke}
+ 若上述 \(\rho_T\) 约化为指定的 \(\bar\rho\)，且满足由 \(R_{\mathcal D}\) 表示的形变条件，则有唯一连续局部 \(\mathcal O\)-代数同态
+ \[
+                         \phi:R_{\mathcal D}\longrightarrow T
+ \]
+ 使 \(\phi\circ\rho^{\mathrm{univ}}\) 与 \(\rho_T\) 严格等价。此同态是满射。
+\end{proposition}
+\begin{proof}
+ 各个 Artin 商 \(T/\mathfrak m_T^n\) 上的表示由通用性确定唯一的同态。将第 \(n+1\) 层约化到第 \(n\) 层，所得两种同态对应同一形变，因而相等。取逆极限得到 \(\phi\)，也得到唯一性。再看严格换基群 \(1+M_2(\mathfrak m_T)\)。在其中使两表示模 \(\mathfrak m_T^n\) 共轭的矩阵构成非空闭集，因为有限商中的严格换基矩阵可提升。这些闭集随 \(n\) 递减；严格换基群紧，故交非空。取交中任一矩阵即得 \(T\) 上的严格等价。对每个好素数，严格共轭保持迹，因此
+ \[
+    \phi\bigl(\operatorname{tr}\rho^{\mathrm{univ}}
+                              (\operatorname{Frob}_\ell)\bigr)=T_\ell .
+ \]
+ 这些 \(T_\ell\) 与标量 \(\mathcal O\) 生成 \(T\)，故像已是全环。
+\end{proof}
+
+\subsection{层五十七的 Hecke 同余}
+\label{n3:subsec:2603:05}
+
+\begin{example}\label{n3:exm:level57-hecke-order}
+ 取 \(p=3\)。在层 \(57\) 的权二新形式中，\cite[作者稿例~3.28]{DarmonDiamondTaylor1995Fermat}算出了同一个剩余系统上的两个特征零分支。它们在所有好素数处的迹模三相同，而在二处，两个迹分别为 \(1,-2\)。因此这个局部 Hecke 代数包含对角标量以及 \(z=1-T_2=(0,3)\)。反过来，每个好素数处的迹对都属于
+ \[
+      \{(x,y)\in\mathbb Z_3^2:x\equiv y\bmod3\}
+          =\mathbb Z_3(1,1)+\mathbb Z_3(0,3).
+ \]
+ 右边的等式来自 \((x,y)=x(1,1)+((y-x)/3)z\)。这些有序对构成一个环，且包含生成元，因而包含 \(T\)。另一方面，等式右边的两个基向量都在 \(T\) 中。因此该环恰好等于 \(T\)。又因 \(z^2=3z\) 且 \(1,z\) 线性无关，得到
+ \[
+      T\simeq\mathbb Z_3[Z]/(Z(Z-3)),\qquad
+      T/3T\simeq\mathbb F_3[Z]/(Z^2).
+ \]
+ 例如 \(T_2=1-z\)，所以它在 \(T/3T\) 中还带有非零的一阶项。若先把两个坐标各自模三，就只能得到 \((1,1)\)。这两种约化不同，是因为 \(z/3=(0,1)\) 不在 \(T\) 中。
+\end{example}
+
+设想手中只有到这个具体 \(T\) 的满射，即使知道其所有特征零点和模三切空间，也还不能断定核为零。令 \(g(Z)=Z(Z-3)\)，在 \(\mathbb Z_3[[Z]]\) 中以 \((Zg,3g)\) 代替 \((g)\)，就得到一个满射到 \(T\) 的环。它的核由 \(g\) 的剩余类生成，且非零：若 \(g=(Za+3b)g\)，在整环中约去 \(g\) 就会得到 \(1\in(Z,3)\)。这个核被三消去，逆置三后消失。由于 \(g\in(3,Z)^2\)，两边向 \(\mathbb F_3[\varepsilon]/(\varepsilon^2)\) 的局部 \(\mathbb Z_3\)-代数映射也完全一样。\hyperref[n3:sec:2604]{下一节}将允许表示在若干新素数处有受控的分歧，从附加层的整结构中取得判断核是否消失的信息。

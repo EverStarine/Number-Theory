@@ -1,0 +1,103 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 1.2 Northcott 有限性
+% 纲要位置：数论计划纲要.md，第 2763 行。
+
+\section{Northcott 有限性}
+\label{n3:sec:0102}
+
+\hyperref[n3:sec:0101]{上一节}用本原整数坐标定义有理点的高度。要列出所有高度至多 \(B\) 的有理点，只需在有限范围内枚举这些整数坐标。若把有理数换成次数为 \(d\) 的代数数，可以尝试枚举它们的本原最小多项式，再求出各多项式的根。要使这一过程只检查有限多个多项式，就要从代数数的高度与次数推出各系数的上界。
+
+% 纲要位置：数论计划纲要.md，第 2765 行。
+\subsection{有界高度有理点的枚举}
+\label{n3:subsec:0102:01}
+
+设 \(N\ge1\)，\(B\ge1\)。为使每个有理点只被枚举一次，用本原整数坐标表示 \(P\in\mathbb P^N(\mathbb Q)\)，并规定第一个非零坐标为正。同一点的两组本原整数坐标只能相差一个总符号，故这项规定使坐标唯一。此时 \(H(P)\le B\) 恰好要求每个坐标取自 \(-\lfloor B\rfloor,\ldots,\lfloor B\rfloor\)。因此可先让各坐标分别取遍这个范围，再保留最大公因数为一且第一个非零坐标为正的向量。
+
+\begin{example}\label{n3:exm:rational-height-two}
+	列举射影直线上高度至多为二的点。对有限坐标，将 \(t\) 写成最简分数 \(a/b\)，其中 \(b>0\)。当 \(b=1\) 时，允许的分子为 \(0,\pm1,\pm2\)。当 \(b=2\) 时，绝对值至多为二且与 \(2\) 互素的分子只有 \(\pm1\)，给出 \(\pm1/2\)。再计入无穷远点 \([1:0]\)，一共有八个点。要求分子与分母互素排除了重复写法，例如 \(2/2\) 已由 \(1/1\) 计入。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2766 行。
+\subsection{最小多项式的系数界}
+\label{n3:subsec:0102:02}
+
+设代数数 \(\alpha\) 的次数为 \(d\)，将它的本原最小多项式写成
+\[
+	f(T)=a_d\prod_{i=1}^d(T-\alpha_i)
+	     =a_dT^d+a_{d-1}T^{d-1}+\cdots+a_0,\qquad a_d>0 .
+\]
+这里把全部共轭根取在 \(\mathbb C\) 中。从多项式的分解式可以看出，要用根的绝对值估计各项系数，还得知道首项系数 \(a_d\)。下面计算各共轭根的高度之积。有限位置给出的因子相乘，恰好就得到 \(a_d\)。
+
+\begin{proposition}\label{n3:prop:root-coefficient-height}
+	在上述约定下，
+	\begin{equation}\label{n3:eq:root-product-height}
+		H(\alpha)^d=a_d\prod_{i=1}^d\max(1,\lvert\alpha_i\rvert).
+	\end{equation}
+	对 \(0\le j\le d\)，有
+	\(\lvert a_{d-j}\rvert\le\binom dj H(\alpha)^d\)。
+\end{proposition}
+\begin{proof}
+	在 \(f\) 的分裂域 \(E\) 中计算高度。任取有限位置 \(v\)，沿用延拓自 \(\mathbb Q_p\) 的绝对值 \(\lvert\cdot\rvert_v\)。对多项式 \(g\) 记 \(c_v(g)\) 为系数绝对值的最大值。若 \(g,h\) 非零，将每个多项式分别除以它的一个绝对值最大的系数，所得系数都是局部整数，且各有一个系数是单位。模极大理想约化后得到剩余域上的两个非零多项式，它们的积非零。于是归一化后的积也至少有一个系数是单位。乘回两个系数就有 \(c_v(gh)=c_v(g)c_v(h)\)。由于 \(f\) 的整系数互素，对每个素数 \(p\) 至少有一个系数是 \(p\) 进单位，因而
+	\[
+		1=c_v(f)=\lvert a_d\rvert_v\prod_{i=1}^d\max(1,\lvert\alpha_i\rvert_v).
+	\]
+
+	令 \(n_v\) 为 \(E\) 在 \(v\) 处相对于 \(\mathbb Q\) 的局部次数。把上式在所有有限位置取 \(n_v/[E:\mathbb Q]\) 次幂并相乘。正整数 \(a_d\) 在每个无穷位置的通常绝对值都等于 \(a_d\)，故由乘积公式，有限位置的根因子总乘积为 \(a_d\)。在任一无穷位置，嵌入只会重新排列 \(f\) 的全部复根，又因所有无穷位置的权重之和为一，根因子的总贡献正是 \(\prod_i\max(1,\lvert\alpha_i\rvert)\)。合并所有位置便算出了 \(\prod_iH(\alpha_i)\)。
+
+	由于 \(f\) 在 \(\mathbb Q\) 上不可约，对每个 \(i\) 都有 \(\sigma\in\operatorname{Gal}(E/\mathbb Q)\) 将 \(\alpha\) 送到 \(\alpha_i\)。令 \(\sigma v\) 表示由 \(\lvert x\rvert_{\sigma v}=\lvert\sigma^{-1}x\rvert_v\) 确定的位置。这样 \(\sigma\) 置换 \(E\) 的各个位置，并诱导完备化之间的同构 \(E_v\simeq E_{\sigma v}\)，所以局部次数不变。由 \(\lvert\alpha_i\rvert_{\sigma v}=\lvert\alpha\rvert_v\) 得 \(H(\alpha_i)=H(\alpha)\)，从而 \(\prod_iH(\alpha_i)=H(\alpha)^d\)。
+
+	最后展开根的乘积。系数 \(a_{d-j}\) 是 \(a_d\) 乘以 \(\binom dj\) 个带符号乘积之和。每项只含彼此不同的 \(j\) 个根，其绝对值至多为 \(\prod_i\max(1,\lvert\alpha_i\rvert)\)。逐项估计即得所述界。
+\end{proof}
+
+\begin{example}\label{n3:exm:lead-height}
+	多项式 \(3T^2-2\) 没有有理根，两个实根的绝对值都小于一。取正根，式~\eqref{n3:eq:root-product-height} 给出 \(H(\sqrt{2/3})=\sqrt3\)。这个高度完全来自有限位置。只看两个实根的大小，就看不到分母中的素数 \(3\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2767 行。
+\subsection{有界次数和高度的代数点}
+\label{n3:subsec:0102:03}
+
+给定 \(P=[x_0:\cdots:x_N]\in\mathbb P^N(\overline{\mathbb Q})\)，取一个 \(x_j\ne0\)，用全部比值 \(x_i/x_j\) 在 \(\mathbb Q\) 上生成数域 \(\mathbb Q(P)\)。将全部坐标同乘一个非零数不改变这些比值。换用另一个非零坐标作分母，各新比值都是原比值的商，反之亦然。因而这个域与两种选择都无关。用这些比值作齐次坐标，就能在 \(\mathbb Q(P)\) 中写出 \(P\)。反过来，凡是能写出 \(P\) 的一组齐次坐标的数域，必含全部比值。因此称 \(\mathbb Q(P)\) 为 \(P\) 的\term[zuixiaodingyiyu]{最小定义域}[minimal field of definition]。
+
+\begin{theorem}[Northcott 有限性定理]\label{n3:thm:northcott}
+	固定整数 \(N,D\ge1\) 及实数 \(B\ge1\)。满足
+	\[
+		P\in\mathbb P^N(\overline{\mathbb Q}),\qquad
+		[\mathbb Q(P):\mathbb Q]\le D,\qquad H(P)\le B
+	\]
+	的点只有有限多个。
+\end{theorem}
+\term[northcottyouxianxingdingli]{Northcott 有限性定理}[Northcott's finiteness theorem]\footnote{道格拉斯·杰弗里·诺思科特（Douglas Geoffrey Northcott，1916--2005），英国数学家，研究代数点的高度和交换代数中的理想。}也常用于固定数域中的点。两种表述见 \cite[第~3--4~页]{Silverman2006HeightFunctions}。该文记作 \(H_K(P)\) 的量是本章 \(H_K(P)\) 的 \([K:\mathbb Q]\) 次幂，两处的绝对对数高度相同。
+\begin{proof}
+	先看代数数 \(\alpha\)。若 \(d=[\mathbb Q(\alpha):\mathbb Q]\le D\) 且 \(H(\alpha)\le B\)，由\cref{n3:prop:root-coefficient-height}，其本原最小多项式的每个系数都落在 \([-2^D B^D,2^D B^D]\) 中。这给出一个有限的整系数表，每个非零多项式至多贡献 \(D\) 个根。
+
+ 对一般的 \(P\)，取 \(x_j\ne0\)，把所有坐标除以 \(x_j\)，记 \(y_i=x_i/x_j\)。因为 \(y_j=1\)，在每个位置都有 \(\max(1,\lvert y_i\rvert_v)\le\max_k\lvert y_k\rvert_v\)。按各处权重取幂再相乘，得到 \(H(y_i)\le H(P)\)。又因 \(y_i\in\mathbb Q(P)\)，它的次数不超过 \(D\)，所以每个比值都来自上一步得到的有限根集。按第 \(j\) 个坐标为 \(1\) 来写点时，只须从这个集合中选取其余 \(N\) 个坐标。让 \(j\) 遍历各坐标，所得有限表便包含所有满足条件的点。
+\end{proof}
+
+特别地，若只在一个数域 \(K\) 中取坐标，可取 \(D=[K:\mathbb Q]\)。这个特例不需要为 \(K\) 的整数环选择一组互素坐标。在一般数域中，坐标生成的理想甚至可能不是主理想。
+
+% 纲要位置：数论计划纲要.md，第 2768 行。
+\subsection{无次数界的反例}
+\label{n3:subsec:0102:04}
+
+只限制高度时，一个最直接的例子是单位根。若 \(\zeta^m=1\)，则在每个位置都有 \(\lvert\zeta\rvert_v^m=1\)，从而 \(H(\zeta)=1\)。取阶数各异的单位根便有无穷多个高度为一的点。也可以在实数中举例。对每个 \(m\ge2\)，取方程 \(T^m=2\) 的正实根。由幂的高度公式，\(H(2^{1/m})^m=H(2)=2\)，所以这无穷多个互不相同的根都有高度至多二。Northcott 定理说明，它们的次数不能有共同的上界。
+
+\ProseParagraphBreak
+
+反过来，若非零代数数 \(\alpha\) 满足 \(H(\alpha)=1\)，那么 \(\alpha,\alpha^2,\ldots\) 的高度都为一，并且始终属于同一个数域 \(\mathbb Q(\alpha)\)。由\cref{n3:thm:northcott}，幂序列中有两项相等。用较小的幂除两边，可知某个正整数 \(r\) 满足 \(\alpha^r=1\)。因此，高度为一的非零代数数恰为单位根。这个结论称为\term[Kroneckerdingli]{Kronecker 定理}[Kronecker's theorem]\footnote{克罗内克（Leopold Kronecker，1823--1891）研究了代数数和椭圆函数。}。
+
+% 纲要位置：数论计划纲要.md，第 2769 行。
+\subsection{由高度界作有限搜索}
+\label{n3:subsec:0102:05}
+
+Northcott 定理的证明还给出了搜索的停止条件。若已知正整数 \(D\) 和有理数 \(B\ge1\)，对每个 \(1\le d\le D\)，先按
+\(\lvert a_{d-j}\rvert\le\lfloor\binom dj B^d\rfloor\)
+ 枚举整系数，并只保留首项为正、本原且不可约的多项式。系数界只是高度合格的必要条件。还须用式~\eqref{n3:eq:root-product-height}比较 \(a_d\prod_i\max(1,|\alpha_i|)\) 与 \(B^d\)，其中 \(\alpha_i\) 为本原多项式的根。取复根时，\(\lvert\alpha_i\rvert=\sqrt{\alpha_i\overline{\alpha_i}}\)，所以所比较的仍是正实代数数。先用代数数运算判定两者是否相等。若不相等，把它们的有理隔离区间细分到彼此不交，就能判出大小。
+
+\ProseParagraphBreak
+
+若要搜索射影点，可用这些根按\cref{n3:thm:northcott}的证明组合出候选坐标。此时还要检查所有坐标比共同生成的域 \(\mathbb Q(P)\) 的次数，以及点 \(P\) 本身的高度。例如，两个坐标比即使都是二次代数数，合起来也可能生成四次域。高度也要按式~\eqref{n3:eq:absolute-projective-height}重新计算，因为不同位置上的最大值可能由不同坐标取得。若只证明了某方程的解高度有界，却还没有得到上界的值，就无法确定系数的枚举范围。
+
+\begin{example}\label{n3:exm:bounded-conic-search}
+	在圆锥曲线 \(X^2+Y^2=5Z^2\) 上寻找高度至多 \(3\) 的有理点。取本原整数坐标。若 \(Z=0\)，方程迫使 \(X=Y=0\)，这不能表示射影点。因此可以统一选取 \(Z>0\) 的代表。高度界给出 \(|X|,|Y|\le3\)，所以 \(5Z^2=X^2+Y^2\le18\)，只能取 \(Z=1\)。此时 \(X^2,Y^2\) 都只能取 \(0,1,4,9\)，其中只有 \(1\) 和 \(4\) 的和为 \(5\)。交换这两个平方的次序，并分别为 \(X,Y\) 选择符号，得到 \([\pm1:\pm2:1]\) 与 \([\pm2:\pm1:1]\) 共八个点。高度更高的点也可能满足方程，例如 \([11:2:5]\) 的高度为 \(11\)。
+\end{example}

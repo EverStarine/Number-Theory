@@ -1,0 +1,50 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1300 行。
+
+\section{射线类域的复乘构造}
+\label{n1:sec:C06}
+
+在 \(\mathbb Q(i)\) 上指定模 \((3)\) 后，从射线类群可以知道所求类域是二次扩张。要写出它的定义方程，可以在椭圆曲线上选一个在 Gauss 整数环的单位作用下不变的函数，再求它在扭点处的值。
+
+\ProseParagraphBreak
+
+这里取 \(E:y^2=x^3-x\)，Gauss 单位 \(i\) 给出它的一个自同构 \((x,y)\mapsto(-x,iy)\)。这个自同构保持三扭点的集合，却可能改变某个扭点的横坐标。因此用横坐标的平方作为候选值：单位可以改变点，却不会改变这个平方。下面先算候选值所满足的方程，再用剩余符号核对素理想的 Frobenius 怎样置换这些值。
+
+\ProseParagraphBreak
+
+一般地，固定虚二次域 \(K\subset\mathbb C\)，令 \(\mathcal O_K\) 为其最大序。如\subsecref{n1:subsec:0903:05}所述，格 \(\mathcal O_K\) 的 \(j\) 值生成 Hilbert 类域 \(H_K=K(j(\mathcal O_K))\)。若 \(m\ge2\)，在 \(\mathbb C/\mathcal O_K\) 的全部非零 \(m\) 扭点上取 Weber 函数值，再将这些值添入 \(H_K\)，所得就是模 \(m\mathcal O_K\) 的射线类域。这里取在 \(H_K\) 上定义的 Weber 函数，它给出按单位作用取商后所得射影直线上的一个坐标，并把原点送到 \(\infty\)。因此两点有相同的函数值，当且仅当它们相差一个单位的作用。一般生成定理见\cite[定理~6.9、6.15]{Cohen-Stevenhagen-CFT}。
+
+\ProseParagraphBreak
+
+第三卷第~21.1.3~小节说明理想类群的作用，第三卷第~21.3.4~小节计算算术 Frobenius 对奇异模值的作用，第三卷第~21.4.4~小节按扭点的零化理想确定单个函数值生成的域。
+
+\begin{example}\label{n1:exm:appendix-weber-mod-three}
+	取 \(K=\mathbb Q(i)\)，求模 \((3)\) 的射线类域。\cref{n1:exm:ray-mod-three-gaussian}已算得 \(h_K=1\)，故由\cref{n1:thm:ray-class-fields}知 \(H_K=K\)。模 \((3)\) 的射线类群为
+	\[
+		(\mathbb Z[i]/3)^\times/\{\pm1,\pm i\}
+		=\mathbb F_9^\times/\{\pm1,\pm i\},
+	\]
+	阶为 \(2\)。在 \(K\) 上取椭圆曲线 \(E:y^2=x^3-x\)，记无穷远点为 \(O\)。自同构 \([i](x,y)=(-x,iy)\) 固定 \(O\)，平方为 \([-1]\)。因为 \(\mathrm d(-x)/(2iy)=i\,\mathrm dx/(2y)\)，它把不变微分乘以 \(i\)。在复环面表示 \(\mathbb C/\Lambda\) 中，固定原点的全纯自同构提升为复数乘法，乘数正是微分上的作用系数，所以这里的提升为 \(z\mapsto iz\)，从而 \(i\Lambda=\Lambda\)。取非零周期 \(\lambda\)，则 \(\lambda,i\lambda\) 在 \(\mathbb Q\) 上线性无关，张成 \(\Lambda\) 的有理线性包。因此 \(\lambda^{-1}\Lambda\subset K\)；它是乘以 \(i\) 稳定的有限秩整格，清去基向量的分母便知它是 \(\mathbb Z[i]\) 的分式理想。Gauss 整数环为主理想环，故 \(\Lambda\) 与 \(\mathbb Z[i]\) 相似，这正是生成定理中所需的复环面。
+
+	\ProseParagraphBreak
+
+	点 \(P,-P\) 的横坐标相同，\([i]P\) 的横坐标则为 \(-x(P)\)，所以 \(w(P)=x(P)^2\) 在四个单位的作用下不变。在方程 \(Y^2=4x^3-4x\)（\(Y=2y\)）中，\(g_2=4,\ g_3=0,\ \Delta=g_2^3-27g_3^2=64\)。按\cite[第~7~节，式~(7.1) 后的特殊情形]{Cohen-Stevenhagen-CFT}的归一化，Weber 函数为 \((g_2^2/\Delta)x^2=x^2/4\)。第三卷第~21.4.3~小节给出的 Weber 函数在这条曲线上为 \(-x^2\)。这两种取法和这里的 \(w=x^2\) 只差非零有理常数倍，因此对应的函数值生成同一个域。
+
+	\ProseParagraphBreak
+
+	为了算出 \(w\) 的值，在 \(K\) 的代数闭包中取点的坐标。若仿射点 \(P=(x,y)\) 满足 \(y=0\)，则 \(P=-P\)，因而 \(2P=O\)，所以非零三扭点的纵坐标必不为零。在 \(y\ne0\) 的点 \(P\) 处，切线斜率为 \(s=(3x^2-1)/(2y)\)。切线与曲线的交点横坐标满足 \(X^3-X-(s(X-x)+y)^2=0\)，这个首一三次式的二次项系数为 \(-s^2\)。切点贡献两个根 \(x,x\)，第三个交点为 \(-2P\)，其横坐标也是 \(x(2P)\)。由三根之和为 \(s^2\)，得
+	\[
+		x(2P)=\frac{(3x^2-1)^2}{4(x^3-x)}-2x .
+	\]
+	若 \(P\) 是非零三扭点，则 \(2P=-P\)，所以 \(x(2P)=x\)。清去分母得到 \(3x^4-6x^2-1=0\)。反过来，这个四次式在 \(x=0,\pm1\) 处都不为零，故取它的任一根 \(x\)，可为 \(x^3-x\) 选取一个非零平方根 \(y\)。对 \(P=(x,y)\)，代入上式得到 \(x(2P)=x(P)\)，即 \(2P=\pm P\)。若 \(2P=P\)，便有 \(P=O\)，与仿射坐标矛盾，所以 \(2P=-P\)。于是 \(3w^2-6w-1=0\)，两个值为
+	\begin{equation}\label{n1:eq:appendix-weber-three-values}
+		w_+=1+\frac{2\sqrt3}{3},\qquad w_-=1-\frac{2\sqrt3}{3}.
+	\end{equation}
+	任取一个值便生成 \(L=K(\sqrt3)\)，这就是模 \((3)\) 的射线类域。反过来看点的横坐标会得到更大的域。由于 \(\sqrt3\notin K\)，有 \(N_{L/K}(w_\pm)=w_+w_-=-1/3\)。它在素理想 \((3)\) 处的赋值为 \(-1\)，从而不是 \(K\) 中的平方。若 \(x(P)\in L\)，则 \(w(P)=x(P)^2\) 的范数必是平方，矛盾。所以连一个非零三扭点的横坐标都不属于 \(L\)。
+\end{example}
+
+取 \(\mathfrak p=(2+i)\)，其范数为 \(5\)。将 \(2+i\) 模 \(3\) 约化，实部和虚部都不为零，故所得的类不在 \(\{\pm1,\pm i\}\) 中。因此 \(\mathfrak p\) 代表非平凡射线类，它的算术 Frobenius 必交换\eqref{n1:eq:appendix-weber-three-values}中的两个值。直接写 \(\zeta_3=(-1+i\sqrt3)/2\)，则 \(L=K(\zeta_3)\)。算术 Frobenius 把 \(\zeta_3\) 送到 \(\zeta_3^5=\zeta_3^2\)，确实把 \(\sqrt3\) 送到 \(-\sqrt3\)。
+
+\ProseParagraphBreak
+
+再用四次剩余符号核对这个作用。因为 \(\mathfrak p\nmid4\) 且 \(3\) 在 \(\mathfrak p\) 处是单位，可以应用\cref{n1:prop:appC-frob-residue}。在 \(\mathcal O_K/\mathfrak p=\mathbb F_5\) 中有 \(i=-2=3\)，故 \(3^{(5-1)/4}\equiv i\pmod{\mathfrak p}\)，即 \((3/\mathfrak p)_4=i\)。取 \(\alpha^4=3\) 且 \(\alpha^2=\sqrt3\)。Frobenius 在 \(K(\alpha)\) 中把 \(\alpha\) 送到 \(i\alpha\)，故在子域 \(L\) 中把 \(\sqrt3\) 送到 \(i^2\alpha^2=-\sqrt3\)。

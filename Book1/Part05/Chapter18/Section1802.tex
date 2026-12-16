@@ -1,0 +1,132 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 18.2 理想类中的整理想计数
+% 纲要位置：数论计划纲要.md，第 897 行。
+
+\section{理想类中的整理想计数}
+\label{n1:sec:1802}
+
+\hyperref[n1:sec:1801]{上一节}用 \(n^{-s}\) 的系数记录了范数恰为 \(n\) 的整理想个数。为使用部分求和，现在要估计前 \(\lfloor X\rfloor\) 个系数之和。我们先在一个指定的理想类中计数，把理想对应到格中的元素。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Z[i]\) 中，每个非零理想都是主理想。由 \(a+bi\ne0\) 生成的理想，其范数为 \(a^2+b^2\)。因此可以数半径为 \(\sqrt X\) 的圆盘内的非零整数格点，再除以 \(4\)，因为每个非零理想恰有四个生成元。在实二次域中，非零主理想 \((\alpha)\) 的生成元却有无限多个。若 \(\varepsilon\) 是基本单位，这些生成元恰为 \(\pm\varepsilon^j\alpha\)（\(j\in\mathbb Z\)）。若 \((\alpha)\) 的范数不超过 \(X\)，每个生成元的两个实嵌入值 \(x_1,x_2\) 就都满足 \(|x_1x_2|\le X\)，但一个坐标可以很大，只要另一个足够小。怎样用单位调整两者的比例，使选出的代表落在有界区域内？
+
+% 纲要位置：数论计划纲要.md，第 899 行。
+\subsection{按理想类参数化}
+\label{n1:subsec:1802:01}
+
+设 \(K\) 是 \(n\) 次数域，整数环为 \(\mathcal O_K\)。固定理想类 \(C\in\operatorname{Cl}(\mathcal O_K)\)，记
+\[
+	A_C(X)=\#\{\mathfrak a\subseteq\mathcal O_K:
+	\mathfrak a\ne0,\ [\mathfrak a]=C,\ \mathrm N\mathfrak a\le X\}.
+\]
+在逆类 \(C^{-1}\) 中选一个非零整理想 \(\mathfrak b\)。任一分式理想都能乘以非零整数清除分母，故这样的代表总是存在。
+
+\begin{lemma}\label{n1:lem:ideal-class-generators}
+	设 \(C\) 为数域 \(K\) 的一个理想类，\(\mathfrak b\) 是逆类 \(C^{-1}\) 中的非零整理想。由 \(\alpha\mapsto(\alpha)\mathfrak b^{-1}\) 得到从 \(\mathfrak b\setminus\{0\}\) 的单位轨道到类 \(C\) 中非零整理想的双射，对应的理想范数为
+	\(\lvert\operatorname N_{K/\mathbb Q}\alpha\rvert/\mathrm N\mathfrak b\)。
+\end{lemma}
+\begin{proof}
+	对 \(\alpha\in\mathfrak b\setminus\{0\}\)，由 \((\alpha)\subseteq\mathfrak b\) 知 \((\alpha)\mathfrak b^{-1}\subseteq\mathcal O_K\)，它的类为 \(C\)。反过来，类 \(C\) 中的非零整理想 \(\mathfrak a\) 满足 \(\mathfrak a\mathfrak b=(\alpha)\subseteq\mathfrak b\)，故 \(\mathfrak a\mathfrak b\) 的生成元属于 \(\mathfrak b\)。同一主理想的任意两个生成元恰差一个整体单位。最后取理想范数，由\cref{n1:prop:ideal-norm-multiplicative}即得所述公式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 900 行。
+\subsection{对数格的基本区域}
+\label{n1:subsec:1802:02}
+
+沿用 Minkowski 嵌入 \(\iota:K\to V_K=\mathbb R^{r_1}\times\mathbb C^{r_2}\)，记 \(m=r_1+r_2\)。实坐标取权数 \(d_i=1\)，复坐标取 \(d_i=2\)，故 \(\sum_{i=1}^m d_i=n\)。对于各分量均非零的 \(x=(x_i)\in V_K\)，置
+\begin{equation}\label{n1:eq:unit-sector-coordinates}
+	y_i=d_i\log|x_i|,\qquad \tau=\sum_i y_i,\qquad
+	h_i=y_i-\frac{d_i}{n}\tau .
+\end{equation}
+此时 \(e^\tau=\prod_i|x_i|^{d_i}\)，在 \(x=\iota(\alpha)\) 时就是 \(\alpha\) 的绝对范数。向量 \(h=(h_i)\) 属于 \(H=\{h\in\mathbb R^m:\sum h_i=0\}\)。把所有坐标同时乘以正实数 \(t\)，只使 \(\tau\) 增加 \(n\log t\)，保持 \(h\) 不动。而乘以整体单位 \(\varepsilon\) 保持 \(\tau\)，使 \(h\) 平移单位对数向量 \(L(\varepsilon)\)，其中 \(L\) 如式~\eqref{n1:eq:unit-log-map}。
+
+\ProseParagraphBreak
+
+由\cref{n1:thm:dirichlet-unit}，\(L\) 在 \(\mathcal O_K^\times\) 上的像是 \(H\) 中的满格，核为单位根群 \(\mu(K)\)。取像格的基 \(b_1,\ldots,b_{m-1}\)，记 \(F=\{\sum_j t_j b_j:0\le t_j<1\}\)，在 \(m=1\) 时取 \(F=\{0\}\)。给定 \(Y>0\)，令
+\begin{equation}\label{n1:eq:unit-counting-region}
+	\mathcal D(Y)=\{x\in V_K: x_i\ne0\text{ 对所有 }i,\ 
+	              e^\tau\le Y,\ h\in F\}.
+\end{equation}
+半开边界保证每个 \(h\) 只由一种格平移进入 \(F\)。于是每个绝对范数不超过 \(Y\) 的非零整元在其单位轨道上恰有 \(w_K=|\mu(K)|\) 个代表落入 \(\mathcal D(Y)\)：选到一个代表以后，其余的正是它的单位根倍数。这些倍数互不相同。
+
+\begin{example}\label{n1:exm:real-quadratic-unit-sector}
+	在实二次域中，取一个在第一实嵌入下取值为 \(\varepsilon_1>1\) 的基本单位 \(\varepsilon\)。有 \(h_1=\tfrac12\log|x_1/x_2|\)、\(h_2=-h_1\)，而该单位在第一坐标上的对数是 \(\log\varepsilon_1\)。以 \(L(\varepsilon)\) 为格基，\(h\in F\) 就是 \(0\le h_1<\log\varepsilon_1\)，即 \(1\le |x_1/x_2|<\varepsilon_1^2\)。在每个象限，两条定比值射线截出的部分与 \(|x_1x_2|\le Y\) 相交，两个坐标都变得有界。由于单位 \(-1\) 不改变比例，互为相反数的两个代表仍须分别计入。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 901 行。
+\subsection{格点主项及边界控制}
+\label{n1:subsec:1802:03}
+
+写 \(\mathcal D=\mathcal D(1)\)。式~\eqref{n1:eq:unit-sector-coordinates}给出 \(\mathcal D(Y)=Y^{1/n}\mathcal D\)。将空间按格的基本胞铺开时，完全落在区域内部的每一胞恰贡献一个格点，区域外的胞则没有贡献。格点数与用体积折算的结果只会在边界附近有差别，下面估计有多少个基本胞接触边界。
+
+\begin{lemma}\label{n1:lem:lipschitz-lattice-count}
+	设 \(D\subset\mathbb R^n\) 有界，边界能被有限个从 \([0,1]^{n-1}\) 出发的 Lipschitz 映射的像覆盖。若 \(\Lambda\) 为满格，则对 \(T\ge1\) 及任意平移 \(z+\Lambda\) 都有
+	\[
+		\#\bigl((z+\Lambda)\cap TD\bigr)
+		=\frac{T^n\operatorname{vol}(D)}{\operatorname{covol}(\Lambda)}
+		 +O_{D,\Lambda}(T^{n-1}).
+	\]
+	其中 \(n=1\) 时要求边界为有限点集，误差为 \(O(1)\)。
+\end{lemma}
+\begin{proof}
+	取 \(\Lambda\) 的一个含有顶点零的半开基本平行多面体，在 \(z+\Lambda\) 的各点平移它，便铺满空间。先挑出闭包与 \(TD\) 的边界相交的胞。其余胞全部位于区域内，或全部位于区域外。对这些其余的胞，以格点个数计和以体积除以余体积计完全相同。边界的体积为零。当 \(n>1\) 时，每个参数立方体分成边长 \(1/k\) 的小块，像可用 \(O(k^{n-1})\) 个半径 \(O(1/k)\) 的球盖住，令 \(k\to\infty\) 即可。特别地，\(D\) 可测。
+
+	现在取 \(k=\lceil T\rceil\)。将参数小块的像放大 \(T\) 倍，其直径仍有统一的常数上界。闭包与其中一块相交的胞，其顶点都在一个半径有界的球中，因为基本胞本身有界。不同顶点之间的距离有正下界，故每个这样的球至多含常数个顶点，该常数与平移 \(z\) 无关。所有边界胞的总数为 \(O(T^{n-1})\)，每胞至多引起一个计数单位的差，便得所述估计。若 \(n=1\)，每个边界点只接触有界个数的基本区间，论证相同。
+\end{proof}
+
+为把引理用于 \(\mathcal D\)，写 \(\rho=e^{\tau/n}\)。按实坐标的符号固定一个分支，并以 \(\theta_i\) 表示各复坐标的辐角，则
+\[
+	|x_i|=\rho\,e^{h_i/d_i},\qquad
+	0<\rho\le1,\quad h\in F,\quad 0\le\theta_i\le2\pi .
+\]
+由于 \(\overline F\) 有界，这个参数式在闭参数盒上有界且导数有界，连同各复坐标的正弦、余弦即给出 Lipschitz 映射。这些闭盒子的像都是紧集，合起来覆盖 \(\overline{\mathcal D}\)。若 \(\rho\) 和 \(F\) 的基坐标都在开区间内，角度也避开参数端点，则由式~\eqref{n1:eq:unit-sector-coordinates}和局部辐角可连续地恢复参数，所得点是内点。因此边界被这些盒子各个面的像覆盖。参数的总数是 \(1+(m-1)+r_2=n\)，每个面只用 \(n-1\) 个参数。\(\rho=0\) 的整个面都映到原点。这样在靠近原点处也得到引理要求的边界控制。若只保留某些实符号分支，同一证明仍适用。
+
+\begin{theorem}\label{n1:thm:ideal-class-counting}
+	设 \(K\) 为 \(n\) 次数域，\(\mathcal D\) 如式~\eqref{n1:eq:unit-counting-region}中 \(Y=1\) 时所定，\(d_K\) 为域判别式。记
+	\[
+		c_K=\frac{\operatorname{vol}(\mathcal D)}
+		 {w_K\,2^{-r_2}\sqrt{|d_K|}} .
+	\]
+	则对每个普通理想类 \(C\)，当 \(X\ge1\) 时有
+	\begin{equation}\label{n1:eq:ordinary-ideal-class-count}
+		A_C(X)=c_KX+O_K(X^{1-1/n}).
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	在 \(C^{-1}\) 中固定非零整理想 \(\mathfrak b\)。由\cref{n1:lem:ideal-class-generators}及单位轨道代表的重数，
+	\[
+		w_K A_C(X)
+		=\#\bigl(\iota(\mathfrak b)\cap\mathcal D(X\,\mathrm N\mathfrak b)\bigr).
+	\]
+	对 \(T=(X\,\mathrm N\mathfrak b)^{1/n}\) 应用\cref{n1:lem:lipschitz-lattice-count}。体积项的分子是 \(X\,\mathrm N\mathfrak b\,\operatorname{vol}(\mathcal D)\)，而\cref{n1:prop:ideal-covolume}给出的格余体积是 \(2^{-r_2}\sqrt{|d_K|}\,\mathrm N\mathfrak b\)。两处的 \(\mathrm N\mathfrak b\) 相消，除以 \(w_K\) 就是 \(c_KX\)。误差对固定的 \(\mathfrak b\) 为 \(O(X^{1-1/n})\)。由\cref{n1:thm:class-number-finite}，只需预选有限多个 \(\mathfrak b\)，所以可对所有 \(C\) 使用同一误差常数。参数盒的内部给出非空开集，故 \(c_K>0\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 902 行。
+\subsection{部分 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 的极点与留数}
+\label{n1:subsec:1802:04}
+
+将\cref{n1:def:dedekind-zeta}中的求和限制到普通理想类 \(C\)，所得级数称为该类的\term[bufenzetahanshu]{部分 \(\zeta\) 函数}[partial zeta function]，记为
+\[
+	\zeta_C(s)=\sum_{\substack{0\ne\mathfrak a\subseteq\mathcal O_K\\
+	    [\mathfrak a]=C}}(\mathrm N\mathfrak a)^{-s}
+	\qquad(\operatorname{Re}s>1).
+\]
+绝对收敛域内有 \(\zeta_K(s)=\sum_C\zeta_C(s)\)。这里各个部分级数可以具有不同的初始系数，例如只有主类贡献范数 \(1\) 的项。
+
+\begin{corollary}\label{n1:cor:partial-zeta-residue}
+	对 \(n\) 次数域 \(K\) 的每个普通理想类 \(C\)，函数 \(\zeta_C(s)-c_K/(s-1)\) 在半平面 \(\operatorname{Re}s>1-1/n\) 上有全纯延拓。因此 \(\zeta_C\) 在 \(s=1\) 的极点为单极点，留数与 \(C\) 无关。
+\end{corollary}
+\begin{proof}
+	计数函数 \(A_C(x)\) 正是级数系数的部分和。将式~\eqref{n1:eq:ordinary-ideal-class-count}代入\cref{n1:lem:counting-dirichlet-continuation}。主项给出 \(c_Ks/(s-1)\)，误差项的积分在 \(\operatorname{Re}s>1-1/n\) 上局部一致绝对收敛。因为 \(c_K>0\)，极点确实存在。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 903 行。
+\subsection{整理想在各类中的渐近比例}
+\label{n1:subsec:1802:05}
+
+在同一理想类内，单位根造成的重数 \(w_K\) 进入分母。无限阶单位决定了区域 \(\mathcal D\) 在对数超平面中要截取多宽；类数 \(h_K=|\operatorname{Cl}(\mathcal O_K)|\) 则在加总各类时出现。于是全体非零整理想的计数主项是 \(h_Kc_KX\)，而每个类所占的比例趋于 \(1/h_K\)。
+
+\begin{example}\label{n1:exm:partial-count-minus-five}
+	在 \(K=\mathbb Q(\sqrt{-5})\) 中，取复平面的通常面积。这里只有一个复位置，故 \(h=0\)，\(e^\tau=|x|^2\)，\(\mathcal D\) 是去掉原点的单位圆盘，面积为 \(\pi\)。由\cref{n1:exm:class-number-minus-twenty}，可以分别取 \(\mathfrak b=\mathcal O_K\) 和 \(\mathfrak b=(2,1+\sqrt{-5})\) 代表两个逆类。前一个格中要数半径 \(\sqrt X\) 的圆盘，后一个格中要数半径 \(\sqrt{2X}\) 的圆盘。后者面积加倍，格余体积也由 \(\sqrt5\) 增至 \(2\sqrt5\)（\cref{n1:exm:minus-five-covolume}）。单位群为 \(\{1,-1\}\)，所以还须把格点数除以 \(2\)，两类各得 \(\pi X/(2\sqrt5)+O(\sqrt X)\)。
+\end{example}

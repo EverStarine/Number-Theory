@@ -1,0 +1,137 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 7.1 Artin 局部因子与导子
+% 纲要位置：数论计划纲要.md，第 1570 行。
+
+\section{Artin 局部因子与导子}
+\label{n2:sec:0701}
+
+在数域的有限 Galois 扩张中，无分歧素理想的剩余次数等于它上方任一 Frobenius 元素的阶。不过两个同阶的自同构仍可能不同。第五分圆域给出一个直接的例子。模 \(5\) 的 \(2\) 和 \(3\) 都有乘法阶 \(4\)，但一个是另一个的逆，它们在分圆域上给出的自同构也不同。
+
+\ProseParagraphBreak
+
+记 \(\zeta_5=e^{2\pi i/5}\)。选取把 \(\zeta_5\mapsto\zeta_5^2\) 送到 \(i\) 的一维表示后，两个 Frobenius 的作用便分别成为 \(i\) 和 \(-i\)。Artin 局部因子把这个作用写进一个行列式，因而能在这个例子里区分出两处。到分歧位置，剩余域上的 Frobenius 在分解群中有多个提升。要使行列式不依赖提升，可以只考虑惯性群已经逐点固定的子空间。
+
+% 纲要位置：数论计划纲要.md，第 1572 行。
+\subsection{有限 Galois 群的特征标}
+\label{n2:subsec:0701:01}
+
+设 \(K\) 为数域，\(E/K\) 为有限 Galois 扩张，记 \(G=\operatorname{Gal}(E/K)\)。取有限维复向量空间 \(V\) 及表示 \(\rho:G\to\operatorname{GL}(V)\)。复合绝对 Galois 群 \(G_K=\operatorname{Gal}(\overline K/K)\) 到 \(G\) 的限制映射，就得到 \(G_K\) 的连续有限像表示。反过来，一个连续有限像复表示的核是开正规子群，因为其有限像在复矩阵群中带离散拓扑。核的固定域是有限 Galois 扩张，原表示通过这个有限扩张的 Galois 群分解。
+
+\ProseParagraphBreak
+
+函数 \(\chi_V(g)=\operatorname{tr}(\rho(g))\) 称为 \(V\) 的\term[biaoshidetezhengbiao]{特征标}[character of a representation]。共轭的群元素对应相似的矩阵，所以特征标在每个共轭类上为常数。若 \(g\) 的阶为 \(h\)，则 \(\rho(g)^h=1\)，其最小多项式整除没有重根的 \(X^h-1\)。因此 \(\rho(g)\) 可以对角化，且特征值都是单位根，从而 \(\lvert\chi_V(g)\rvert\le\dim V\)。要分解整个表示，先对任一正定复内积取所有 \(G\)-平移的平均。所得内积在群作用下不变，所以每个不变子空间的正交补仍然不变。反复取不变子空间和它的正交补，就得到不可约表示的直和。
+
+\ProseParagraphBreak
+
+特征标还决定表示的同构类。事实上，对不可约表示 \(U\)，让 \(g\) 在 \(\operatorname{Hom}_{\mathbb C}(U,V)\) 上作用为 \(A\mapsto\rho_V(g)A\rho_U(g)^{-1}\)。对 \(g\) 平均所得的算子投影到 \(\operatorname{Hom}_G(U,V)\)。为计算投影的迹，把 \(\operatorname{Hom}_{\mathbb C}(U,V)\) 写成 \(V\otimes U^\vee\)。两个算子的张量积的迹等于各自的迹的乘积。又因 \(g\) 在对偶空间 \(U^\vee\) 上的特征值是原特征值的倒数，其迹为 \(\chi_U(g^{-1})=\overline{\chi_U(g)}\)。对投影取迹得到
+\[
+ \dim\operatorname{Hom}_G(U,V)
+   =\frac{1}{|G|}\sum_{g\in G}\chi_V(g)\overline{\chi_U(g)}.
+\]
+不可约表示间的非零同态因核与像不变而是同构，且不可约表示的每个自同态都是标量，因为任一特征值的特征空间不变。因此左端正是 \(U\) 在 \(V\) 中的重数。对各个 \(U\) 求得重数，就能恢复上述直和分解。
+
+\begin{example}\label{n2:exm:artin-cyclotomic-orientation}
+  取 \(E=\mathbb Q(\zeta_5)\)，其中 \(\zeta_5=e^{2\pi i/5}\)。把 \(\zeta_5\mapsto\zeta_5^a\) 的自同构记为 \(\sigma_a\)，则 \(\sigma_2\) 生成四阶 Galois 群。取一维表示 \(\chi(\sigma_2)=i\)。在 \(p\ne5\) 处，五次单位根约化后仍然互异，算术 Frobenius 将 \(\zeta_5\) 的约化送到其 \(p\) 次幂，故它在 \(G\) 中等于 \(\sigma_p\)。于是 \(p=2\) 的特征值为 \(i\)，而 \(3\equiv2^{-1}\pmod5\)，故 \(p=3\) 的特征值为 \(-i\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1573 行。
+\subsection{惯性不变量上的 Frobenius 作用}
+\label{n2:subsec:0701:02}
+
+取 \(K\) 的有限位置 \(v\)，选 \(E\) 的位置 \(w\mid v\)。设 \(k_v\) 为 \(v\) 的剩余域，\(q_v=\#k_v\)。按第一卷第~5.6.2~小节的分解群正合列，\(w\) 的分解群 \(D_w\) 在 \(k_w\) 上的作用将 \(D_w/I_w\) 同构到 \(\operatorname{Gal}(k_w/k_v)\)，其中 \(I_w\) 是惯性群。记 \(F_w\in D_w\) 为 \(x\mapsto x^{q_v}\) 的任一提升。为了使 \(F_w\) 的作用与提升无关，取惯性不变量
+\[
+ V^{I_w}=\{u\in V:\rho(h)u=u \text{ 对一切 }h\in I_w\}.
+\]
+因为 \(I_w\) 在 \(D_w\) 中正规，对 \(d\in D_w,\ h\in I_w\) 有 \(d^{-1}hd\in I_w\)。所以若 \(u\in V^{I_w}\)，则 \(\rho(h)\rho(d)u=\rho(d)u\)，即 \(D_w\) 保持这个子空间。\(I_w\) 在其中逐点作用为恒等，故 \(D_w\) 的作用通过 \(D_w/I_w\) 分解。
+
+\begin{definition}\label{n2:def:artin-local-factor}
+  设 \(V\) 是有限 Galois 扩张 \(E/K\) 的 Galois 群的有限维复表示。在有限位置 \(v\) 定义局部多项式与\term[Artinjubuyinzi]{Artin 局部因子}[local Artin factor]为
+  \begin{equation}\label{n2:eq:artin-local-polynomial}
+    P_v(V,T)=\det\!\left(1-T\rho(F_w)\mid V^{I_w}\right),\qquad
+    L_v(s,V)=P_v(V,q_v^{-s})^{-1}.
+  \end{equation}
+  这里 \(w\mid v\)，\(F_w\) 提升算术 Frobenius。零维空间上的行列式取 \(1\)。
+\end{definition}
+\symidx{\(P_v(V,T)\)：有限像表示在有限位置的局部多项式}
+
+\begin{proposition}\label{n2:prop:artin-inflation}
+  对数域 \(K\) 的连续有限像复表示 \(V\)，式\eqref{n2:eq:artin-local-polynomial}只依赖 \(V\) 的同构类与 \(v\)。改变 Frobenius 的提升、\(v\) 上方的位置或实现 \(V\) 的有限 Galois 扩张，所得多项式相同。
+\end{proposition}
+\begin{proof}
+  在 \(V^{I_w}\) 上，同一剩余自同构的两个提升作用相同。将 \(w\) 换成 \(g w\) 时，分解群与惯性群被 \(g\) 共轭，\(gF_wg^{-1}\) 提升新位置的算术 Frobenius，而 \(\rho(g)\) 给出两不变子空间间的同构。这些变化都保持行列式。
+
+  现取包含 \(E\) 的有限 Galois 扩张 \(E'/K\)，并选 \(w'\mid w\)。限制映射 \(D_{w'}\to D_w\) 满射。确实，先将 \(D_w\) 的一个元素延拓到 \(E'\)，再用 \(\operatorname{Gal}(E'/E)\) 的元素把 \(w'\) 的像移回 \(w'\)。惯性群也满射到 \(I_w\)。给定 \(h\in I_w\)，任取其分解群提升 \(h'\)。它在 \(k_{w'}\) 上的作用固定 \(k_w\)。对扩张 \(E'/E\) 应用分解群正合列，可在 \(\operatorname{Gal}(E'/E)\) 内找到保持 \(w'\) 的元素，抵消 \(h'\) 的剩余作用。所得提升就在 \(I_{w'}\) 内。因此拉回表示的 \(I_{w'}\)-不变量仍为 \(V^{I_w}\)，而 \(k_{w'}\) 上的 \(q_v\) 次幂限制到 \(k_w\) 仍为 \(q_v\) 次幂。这就证明放大扩张不影响多项式。比较任意两个实现时，在同一个代数闭包内取它们的合成域即可。表示同构在各不变子空间上共轭对应的算子，故也保持多项式。
+\end{proof}
+
+从特征标表也能读出惯性不变量上的迹。平均算子 \(e_{I_w}=|I_w|^{-1}\sum_{h\in I_w}\rho(h)\) 是到 \(V^{I_w}\) 的投影；\(F_w\) 正规化 \(I_w\)，所以 \(\rho(F_w)\) 与 \(e_{I_w}\) 交换，保持这个投影的核与像。于是对 \(m\ge1\) 有
+\begin{equation}\label{n2:eq:artin-inertia-trace}
+  \operatorname{tr}\!\left(\rho(F_w)^m\mid V^{I_w}\right)
+    =\operatorname{tr}(\rho(F_w)^m e_{I_w})
+    =\frac1{|I_w|}\sum_{h\in I_w}\chi_V(F_w^m h).
+\end{equation}
+
+% 纲要位置：数论计划纲要.md，第 1574 行。
+\subsection{Artin 导子与分歧处的因子}
+\label{n2:subsec:0701:03}
+
+若 \(I_w\) 在 \(V\) 上作用平凡，称 \(V\) 在 \(v\) 处无分歧；否则称它在此处分歧。局部多项式的次数为 \(\dim V^{I_w}\)，因为 Frobenius 在这个空间上可逆。故表示分歧时，多项式的次数下降，下降的程度是 \(\dim V-\dim V^{I_w}\)。扩张本身只在有限多个位置分歧，表示的分歧位置包含在这些位置中。
+
+\ProseParagraphBreak
+
+局部多项式的次数只反映惯性群固定的维数。若还要知道野分歧各层怎样作用，须逐层看下标分歧群。令 \(D_{w,j}\) 为完备化 \(E_w/K_v\) 的第 \(j\) 个下标分歧群，其中 \(D_{w,0}=I_w\)。依第一卷第~12.3.2~小节，定义 \(v\) 处的\term[Artindaozi]{Artin 导子}[Artin conductor]指数及整体导子理想
+\begin{equation}\label{n2:eq:artin-local-conductor}
+  a_v(V)=\sum_{j\ge0}
+     \frac{|D_{w,j}|}{|D_{w,0}|}
+       \bigl(\dim V-\dim V^{D_{w,j}}\bigr),
+  \qquad
+  \mathfrak f_K(V)=\prod_{v\nmid\infty}\mathfrak p_v^{\,a_v(V)} .
+\end{equation}
+\symidx{\(\mathfrak f_K(V)\)：有限像表示的 Artin 导子理想}其中 \(\mathfrak p_v\) 为 \(v\) 对应的素理想。\(j=0\) 的一项恰是局部多项式损失的次数，\(j>0\) 的各项给出野分歧的贡献。各项非负，所以 \(a_v(V)=0\) 当且仅当 \(V\) 无分歧于 \(v\)。
+
+\ProseParagraphBreak
+
+第一卷第~12.3.2~小节把加权和写成上标积分。用第一卷第~12.2.3~小节的上标商定理，放大实现域后各个上标分歧群在表示中的像都不变，因而导子不变。第一卷第~12.3.4~小节的导子整数性定理保证 \(a_v(V)\) 是整数，其中一维情形所用的 Hasse--Arf 定理在第一卷第~15.6.4~小节证明。又只有有限多个位置分歧，故右端乘积为非零整理想。
+
+\begin{example}\label{n2:exm:artin-partial-inertia-five}
+  在 \(E=\mathbb Q(\sqrt2,\sqrt5)\) 中，令 \(V\) 为两个二次特征 \(\chi_2,\chi_5\) 所在直线的直和，它们分别记录对 \(\sqrt2,\sqrt5\) 的作用。模 \(5\) 时 \(X^2-2\) 不可约且可分，对应的二次扩张在 \(5\) 处无分歧，Frobenius 在第一条直线上取 \(-1\)。另一方面，\(X^2-5\) 在 \(\mathbb Q_5\) 上是 Eisenstein 多项式，第二个二次扩张全分歧且温和。因此 \(V^{I_w}\) 仅为第一条直线，\(P_5(V,T)=1+T\)。合成扩张的局部次数整除 \(4\)，野惯性群为 \(5\)-群，故为平凡群。由式\eqref{n2:eq:artin-local-conductor}有 \(a_5(V)=1\)。删去 \(5\) 处将丢掉一个非平凡的局部因子 \((1+5^{-s})^{-1}\)。
+\end{example}
+
+给定由有限多个有限位置组成的集合 \(S\)。在 \(\Re s>1\) 时，记
+\begin{equation}\label{n2:eq:artin-finite-product}
+ L_K(s,V)=\prod_{v\nmid\infty}P_v(V,q_v^{-s})^{-1},\qquad
+ L_K^S(s,V)=L_K(s,V)\prod_{v\in S}P_v(V,q_v^{-s}).
+\end{equation}
+\(L_K(s,V)\) 称为有限像表示的\term[ArtinLhanshu]{Artin \(L\) 函数}[Artin \(L\)-function]，\(L_K^S(s,V)\) 称为删去 \(S\) 处因子的不完全 \(L\) 函数。这两个函数均只计有限位置，前者包含每个分歧位置按惯性不变量计算的因子。以下证明它们在 \(\Re s>1\) 绝对收敛。
+
+% 纲要位置：数论计划纲要.md，第 1575 行。
+\subsection{Euler 乘积的绝对收敛}
+\label{n2:subsec:0701:04}
+
+\begin{proposition}\label{n2:prop:artin-absolute-convergence}
+  设 \(K\) 为数域，\(V\) 为 \(G_K\) 的连续有限像有限维复表示。式\eqref{n2:eq:artin-finite-product}的 Euler 乘积在 \(\Re s>1\) 绝对且局部一致收敛，给出无零点的全纯函数。在此半平面，取实变量 \(s\to+\infty\) 时趋于零的对数分支，有
+  \begin{equation}\label{n2:eq:artin-log-series}
+    \log L_K(s,V)=\sum_{v\nmid\infty}\sum_{m\ge1}
+        \frac{\operatorname{tr}\!\left(\rho(F_w)^m\mid V^{I_w}\right)}
+             {m\,q_v^{ms}} .
+  \end{equation}
+\end{proposition}
+\begin{proof}
+  把 \(P_v(V,T)\) 写成 \(\prod_{j=1}^{d_v}(1-\alpha_{v,j}T)\)，其中 \(d_v=\dim V^{I_w}\le d=\dim V\)，各 \(\alpha_{v,j}\) 的模为 \(1\)。对每个一次因子用 \(-\log(1-z)=\sum_{m\ge1}z^m/m\)，再对 \(j\) 求和，分子即为 \(m\) 次幂的迹。对固定 \(\sigma_0>1\)，在 \(\Re s\ge\sigma_0\) 上各项绝对值之和至多为
+  \[
+     \frac{d}{1-2^{-\sigma_0}}\sum_{v\nmid\infty}q_v^{-\sigma_0}
+      \le \frac{d[K:\mathbb Q]}{1-2^{-\sigma_0}}\sum_p p^{-\sigma_0}<\infty .
+  \]
+  最后一式把所有 \(v\) 按下方的有理素数 \(p\) 分组，每个 \(p\) 上方至多有 \([K:\mathbb Q]\) 个位置，且每个 \(q_v\ge p\)。由一致收敛，双级数定义全纯函数，沿正实轴趋于零。对它取指数得到局部因子乘积及其非零性。
+\end{proof}
+
+固定一个实现扩张 \(E/K\)，令 \(S_E\) 为其分歧的有限位置集。对实数 \(\sigma\downarrow1\)，式\eqref{n2:eq:artin-log-series}中 \(m\ge2\) 的项总共为 \(O_{K,d}(1)\)。事实上，每处的绝对和至多为 \(d q_v^{-2}/(1-q_v^{-1})\)，上面的估计对 \(\sum_v q_v^{-2}\) 仍然适用。在一次项中删去 \(S_E\) 也只引入有界误差，其余一次项为 \(\sum_{v\notin S_E,\ v\nmid\infty}\chi_V(F_w)q_v^{-\sigma}\)。这解释了以后用 \(\log L_K\) 研究素理想时，为什么出现的是 Frobenius 的特征标值。
+
+% 纲要位置：数论计划纲要.md，第 1576 行。
+\subsection{一维表示的 Artin 因子}
+\label{n2:subsec:0701:05}
+
+对一维表示 \(\eta:G\to\mathbb C^\times\)，只要 \(\eta|_{I_w}\) 非平凡，就没有非零惯性不变量，故 \(L_v(s,\eta)=1\)；在 \(\eta|_{I_w}=1\) 时则为 \((1-\eta(F_w)q_v^{-s})^{-1}\)。例如\cref{n2:exm:artin-cyclotomic-orientation}的四阶特征在 \(p=2,3\) 的局部因子依次为 \((1-i2^{-s})^{-1}\) 与 \((1+i3^{-s})^{-1}\)。\(5\) 在第五分圆域全分歧，因为 \(\zeta_5-1\) 的最小多项式 \(((1+X)^5-1)/X\) 在 \(5\) 处是 Eisenstein 多项式；该处的局部因子于是为 \(1\)。整个乘积恰为模 \(5\) 满足 \(\chi(2)=i\) 的 Dirichlet \(L\) 函数。一般连续有限阶一维表示与 Hecke 特征的对应将在\secref{n2:sec:0703}用整体互反建立。
+
+\ProseParagraphBreak
+
+若 \(V=\mathbf1\) 是平凡直线，则所有有限位置的局部多项式都是 \(1-T\)，所以 \(L_K(s,\mathbf1)=\zeta_K(s)\)。也可以用二次扩张直接检查这条联系。设 \(E/K\) 二次，\(\eta\) 是其非平凡特征，置 \(T=q_v^{-s}\)。在分裂处，\(\zeta_E\) 在 \(v\) 上方的两个因子之积为 \((1-T)^{-2}\)；在惰性处，唯一素理想的剩余次数为 \(2\)，给出 \((1-T^2)^{-1}\)。两种结果分别等于 \((1-T)^{-1}(1-\eta(F_w)T)^{-1}\)，因为 \(\eta(F_w)\) 依次为 \(1,-1\)。在分歧处，唯一素理想的剩余次数为 \(1\)，而 \(\eta\) 没有非零惯性不变量，只余下 \(\zeta_K\) 的因子。绝对收敛半平面内逐处相乘，便得 \(\zeta_E(s)=\zeta_K(s)L_K(s,\eta)\)。\hyperref[n2:sec:0702]{下一节}将用素理想上方的群轨道来解释这个分解。

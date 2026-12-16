@@ -1,0 +1,48 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1276 行。
+
+\section{数论术语的适用对象}
+\label{n1:sec:A07}
+
+\hyperref[n1:sec:A06]{上一节}的 \(I\subset R\) 既是序中的理想，也是复平面中的格。作为理想，可以问它在类群中的阶；作为周期格，可以问它与 \(R\) 的包含给出一条什么样的映射。
+
+\ProseParagraphBreak
+
+将复平面分别模去 \(I\) 与 \(R\)，便得到两个一维复环面。由于 \(I\subset R\)，若两个复数代表 \(\mathbb C/I\) 中的同一点，它们也代表 \(\mathbb C/R\) 中的同一点。因此保持复数 \(z\) 不变，就能从前一个环面得到后一个环面上的点。
+
+\begin{example}\label{n1:exm:appendix-isogeny-of-lattices}
+	设 \(R=\mathbb Z+3i\mathbb Z\)、\(I=2\mathbb Z+\mathbb Z(1+3i)\)。按第三卷第~6.2.4~小节的复统一化，这两个一维复环面可看作复椭圆曲线。其间的映射为
+	\[
+		\phi:\mathbb C/I\longrightarrow\mathbb C/R,\qquad z+I\longmapsto z+R.
+	\]
+	这是全纯群同态。任给 \(z+R\)，都可取 \(z+I\) 为原像。\(z+I\) 在核中当且仅当 \(z\in R\)，所以核为 \(R/I\)。由 \([R:I]=2\) 且 \(1\notin I\)，核中恰有两点 \(I,1+I\)。若两条椭圆曲线之间的代数群同态是满射且核有限，就称它为\term[tongyuan]{同源}[isogeny]，两条曲线间存在同源时称它们同源（isogenous）。第三卷第~6.2.6~小节说明，这里的全纯同态给出代数映射，故 \(\phi\) 是同源。每个纤维有两个点，且 \(\phi\) 在局部用 \(z\mapsto z\) 表示，每个原像的重数都是一，所以次数为 \(2\)。
+
+	曲线间的\term[duioutongyuan]{对偶同源}[dual isogeny]沿相反方向，和原同源作两个次序的复合，都给出乘以原同源次数的映射。这里 \(2R\subset I\)，所以可以直接写出
+	\[
+		\widehat\phi:\mathbb C/R\longrightarrow\mathbb C/I,\qquad z+R\longmapsto 2z+I.
+	\]
+	按上述公式复合，两个次序都将代表元 \(z\) 变为 \(2z\)，即 \(\widehat\phi\phi=[2]\) 和 \(\phi\widehat\phi=[2]\)。因 \(\phi\) 是满射，第一个等式已唯一确定 \(\widehat\phi\)。一般椭圆曲线上的对偶同源见第三卷第~5.3.3~小节。
+\end{example}
+
+代数环面之间核有限的满代数群态射也称为同源。以特征 \(p>0\) 的域 \(k\) 为底域，在乘法群上作 \(t\mapsto t^p\)。由于 \(1,t,\ldots,t^{p-1}\) 是 \(k[t,t^{-1}]\) 在 \(k[t^p,t^{-p}]\) 上的一组基，这个映射是次数为 \(p\) 的有限映射。在代数闭包中每个非零元都有 \(p\) 次根，故这是代数群的满态射。单位元的原像是核，坐标环是 \(k[t,t^{-1}]/((t-1)^p)\)。这个 \(k\)-向量空间的维数为 \(p\)，故核的长度为 \(p\)。在代数闭包中，核只有一个几何点 \(t=1\)。在正特征用核求次数时，须保留核的重数。
+
+\ProseParagraphBreak
+
+取 \(K=\mathbb Q(i)\)。复数 \(z=1+3i\) 既是 \(K\) 的元素，也是平面中的向量。按\cref{n1:def:field-trace-norm}，域范数 \(\operatorname{N}_{K/\mathbb Q}(z)=z\bar z=10\) 是乘以 \(z\) 的行列式。将 \(z\) 看成欧氏平面中的向量，长度是 \(\lvert z\rvert=\sqrt{10}\)。再看 \(B=\mathbb Z[i]\) 中的主理想 \(zB\)，理想绝对范数是商环 \(B/zB\) 的元素个数，也是 \(10\)。主理想的范数与生成元的域范数满足
+\[
+	\mathrm N(\alpha\mathcal O_L)=\lvert\operatorname N_{L/\mathbb Q}(\alpha)\rvert,
+	\qquad 0\ne\alpha\in\mathcal O_L
+\]
+（\(L\) 为数域，见\cref{n1:prop:ideal-norm-multiplicative}）。绝对值在实二次域中就可能改变结果。例如 \(\sqrt 2\) 的两个共轭元乘积为 \(-2\)，它在 \(\mathbb Z[\sqrt 2]\) 中生成的理想却有指数 \(2\)。
+
+\ProseParagraphBreak
+
+对偶同源是一条映射，对偶格则由一个配对决定。在 \(\mathbb Q(i)\) 上用迹配对 \((z,w)\mapsto\operatorname{Tr}_{K/\mathbb Q}(zw)\)，求 \(R=\mathbb Z+3i\mathbb Z\) 的对偶格。写 \(z=a+bi\)，其中 \(a,b\in\mathbb Q\)。检验基 \(1,3i\) 即得 \(2a,-6b\in\mathbb Z\)，故
+\[
+	R^\vee=\tfrac12\mathbb Z+\tfrac i6\mathbb Z.
+\]
+若把同一个格放在欧氏平面，让 \(a,b\in\mathbb R\)，改用实内积 \((z,w)\mapsto\operatorname{Re}(z\bar w)\)，两个检验条件就变成 \(a,3b\in\mathbb Z\)，所得对偶格是 \(\mathbb Z+\tfrac i3\mathbb Z\)。
+
+\ProseParagraphBreak
+
+有限 Galois 模的对偶还带有群作用。例如在 \(\mathbb Q\) 上，设 \(M=\mathbb Z/3\mathbb Z\) 带平凡作用。由\cref{n1:def:finite-module-cartier-dual}，它的 Cartier 对偶为 \(\operatorname{Hom}(M,\mu_3)\)。每个群同态由 \(1\) 的像唯一确定，于是对偶模同构于单位根群 \(\mu_3\)，复共轭在其上取逆。若改取加法群对偶 \(\operatorname{Hom}(M,\mathbb Q/\mathbb Z)\)，并让 \(\mathbb Q/\mathbb Z\) 带平凡作用，则 \(1\) 的像在 \(\{0,\tfrac13,\tfrac23\}\bmod\mathbb Z\) 中，三者都被复共轭固定。两种对偶都是三阶群，但它们作为 Galois 模有不同的作用。

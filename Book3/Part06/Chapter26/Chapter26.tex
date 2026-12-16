@@ -1,0 +1,108 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第26章*　Taylor–Wiles 方法
+
+\OptionalChapter{Taylor--Wiles 方法}{n3:ch:26}
+\BookChapterNumber{n3:ch:26}
+
+\begin{chapterabstract}
+层 \(57\) 的两个权二新形式在好素数处的 Hecke 本征值模三相同，却给出不同的三进提升。形变环记录满足指定局部条件的提升，整 Hecke 代数记录由本征形式产生的族。以本章的最小情形为例，在 \(p\) 处固定有限平坦条件，在异于 \(p\) 的素数处保持原有的不分歧条件或指定的分歧类型。先计算这一问题的一阶形变，再暂时允许表示在辅助素数处分歧。比较这些辅助层，可以证明回到最小层时，形变环到 Hecke 代数的满射是同构。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 把剩余表示的一阶提升写成余圈，算出严格换基、固定行列式和局部条件对切空间的影响。
+ \item 对小扩张计算乘法关系的误差，判定一个给定的提升能否再提升一层。
+ \item 从好素数处的 Frobenius 迹构造到 Hecke 代数的满射，并计算层五十七的两个本征系统如何相交。
+ \item 用辅助素数检测对偶 Selmer 类，从补丁模的自由性推导最小层的环同构，并以整余切模及同余理想检验具体例子。
+\end{itemize}
+\end{learninggoals}
+
+一个模 \(p\) 的 Galois 表示可能有多个整提升。要判断这些提升中哪些来自模形式，可以把给出同一个剩余表示的本征系统放在一起，考察它们的 Hecke 本征值之间有哪些整系数关系。
+
+\ProseParagraphBreak
+
+例如，层 \(57\) 有两个权二新形式，在好素数处的 Hecke 本征值逐项模三同余。将两个本征系统并列起来，每个 Hecke 算子就给出一个三进整数对，且两个坐标模三同余。\(T_2\) 对应于 \((1,-2)\)，所以 \(1-T_2\) 对应于 \((0,3)\)。两个坐标都能被三整除，可是除得的 \((0,1)\) 已经不满足同余条件。因此 \(1-T_2\) 在整 Hecke 代数中不是三的倍数。这个计算将在\cref{n3:exm:level57-hecke-order}中用来确定整环。
+
+\ProseParagraphBreak
+
+由\secref{n3:sec:2301}，好素数处的 Hecke 本征值等于相应 Galois 表示的 Frobenius 迹。借助这个等式，通用形变环映到 Hecke 代数，通用表示的迹映成 Hecke 算子。本章要判断这个满射何时为同构。我们先计算在原有分歧条件下有哪些一阶提升，再选取异于 \(p\) 的辅助素数，暂时允许提升在这些位置分歧。\(p\) 处的有限平坦条件始终固定，所需的有限平坦群概形见\secref{n3:sec:2504}。
+
+\input{Part06/Chapter26/Section2601}
+\input{Part06/Chapter26/Section2602}
+\input{Part06/Chapter26/Section2603}
+\input{Part06/Chapter26/Section2604}
+\input{Part06/Chapter26/Section2605}
+
+\begin{chaptersummary}
+将剩余矩阵放到双数环上，群乘法给出余圈方程，严格换基使余圈相差一个余边界。再按各处的分歧条件筛选余圈的上同调类，就得到形变 Selmer 群。好素数处的 Frobenius 迹映成 Hecke 代数的生成元，因而通用形变环到 Hecke 代数的映射是满射。在经典最小问题中，每选一个合适的辅助素数，可以添入一个惯性特征，同时用局部化排除一个对偶 Selmer 方向。对不同辅助层的矩阵取有限精度的相容截断，得到幂级数环上的自由模。令辅助惯性特征都为平凡，降下来的模仍有忠实作用，从而证明最小层满射的核为零。\hyperref[n3:ch:27]{下一章}要把模性提升用于椭圆曲线，为此须先验证剩余模性，再检查 Tate 模所满足的局部条件。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:dihedral-tangent}
+ 设 \(k=\mathbb F_p\)，\(p\) 为奇素数。群 \(G=\mathbb Z_p\rtimes\{1,s\}\) 中，\(s\) 在 \(\mathbb Z_p\) 上取负，令 \(u\) 是 \(\mathbb Z_p\) 的一个拓扑生成元。在剩余表示中令 \(s\) 作用为 \(D=\operatorname{diag}(1,-1)\)，\(u\) 作用为单位矩阵。求保持原行列式的保留框架的一阶提升数及严格等价类数。
+\end{exercise}
+\begin{solution}
+ 在 \(k[\varepsilon]/(\varepsilon^2)\) 上写 \(\rho(s)=(1+\varepsilon A)D\)、\(\rho(u)=1+\varepsilon B\)。将 \(\rho(s)\) 平方并比较 \(\varepsilon\) 的系数，得到 \(A+DAD^{-1}=0\)。在关系 \(sus^{-1}=u^{-1}\) 中，\(\rho(s)\) 的无穷小部分对 \(\rho(u)\) 的共轭不起作用，因为 \(\varepsilon^2=0\)。因此第二个关系给出 \(DBD^{-1}=-B\)。用 \(D\) 共轭会保持对角元并改变非对角元的符号。由于二可逆，这两个关系恰好要求 \(A,B\) 的对角元都为零，从而自动满足行列式条件。反过来，任取这样的 \(A,B\)，矩阵 \(1+\varepsilon B\) 的阶整除 \(p\)，因此 \(u\) 的像经由 \(\mathbb Z_p/p\mathbb Z_p\) 定义连续作用。连同 \(s\) 的两个关系，就得到 \(G\) 的表示。\(A,B\) 各有两个可任选的非对角元，故共有 \(p^4\) 个框架形变。
+
+ 用 \(1+\varepsilon X\) 共轭，将 \(A\) 换成 \(A+X-DXD^{-1}\)，而 \(B\) 不变。取 \(X\) 的非对角部分为 \(-A/2\) 即可消去 \(A\)。两组非对角元不同的 \(B\) 无法严格共轭，故共有 \(p^2\) 个严格等价类。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:commuting-obstruction}
+ 对 \(G=\mathbb Z_p^2\) 的二维平凡剩余表示，给两个生成元分别指定一阶矩阵 \(1+tA,1+tB\)，其中 \(A,B\in M_2(\mathbb F_p)\)，\(p\) 为奇素数。求同时提升到 \(\mathbb F_p[t]/(t^3)\) 的充要条件。若要求行列式恒等于一，还须作什么修改？
+\end{exercise}
+\begin{solution}
+ 将两个提升写为 \(1+tA+t^2C\) 与 \(1+tB+t^2D\)。正序乘积的二次项为 \(C+D+AB\)，逆序乘积的二次项为 \(C+D+BA\)。故必要条件是 \(AB=BA\)，反之若此式成立，任取 \(C,D\) 就得到可交换矩阵。它们位于有限 \(p\) 群 \(1+tM_2(\mathbb F_p[t]/(t^3))\)，所以确能定义 \(\mathbb Z_p^2\) 的连续表示。例如 \(A=E_{12}\)、\(B=E_{21}\) 在一阶允许，二阶则因 \(AB-BA=\operatorname{diag}(1,-1)\ne0\) 而受阻。
+
+ 若固定行列式，一阶须有 \(\operatorname{tr}A=\operatorname{tr}B=0\)。由
+ \[
+ \det(1+tA+t^2C)=1+t\operatorname{tr}A+t^2(\det A+\operatorname{tr}C)
+ \]
+ 可知还应取 \(\operatorname{tr}C=-\det A\)、\(\operatorname{tr}D=-\det B\)。可指定每个矩阵的第一个对角元取得所需的迹，所以这项要求不改变交换子的障碍。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:selmer-change-one}
+ 令 \(M=\operatorname{ad}^0\bar\rho\)，其中 \(\bar\rho\) 是 \(p\ge5\) 时奇的二维绝对不可约 \(G_{\mathbb Q,S}\)-表示，系数域 \(k\) 是特征 \(p\) 的有限域。设 \(S\) 含 \(p\) 和无穷位，在 \(S\) 外取不分歧条件。在 \(p\) 处取维数为 \(\dim H^0(\mathbb Q_p,M)+1\) 的局部切子空间，在每个 \(v\in S\) 的其他有限处取维数为 \(\dim H^0(\mathbb Q_v,M)\) 的切子空间。证明原 Selmer 群与对偶 Selmer 群维数相等。若在某个有限处把条件放宽一维，且对偶 Selmer 群恰好下降一维，新 Selmer 群比原群大多少？
+\end{exercise}
+\begin{solution}
+ 由绝对不可约性，群作用的中心化子只有标量；因 \(p\ne2\)，其中无迹的标量为零。因此 \(H^0(\mathbb Q,M)=0\)。迹配对在无迹矩阵上非退化，故 \(M^\vee(1)\simeq M(1)\)。若后者有非零整体不变量，就有非零等变映射 \(\bar\rho\to\bar\rho(1)\)，由不可约性它是同构。取行列式会要求模 \(p\) 分圆特征的平方为一，与该特征在 \(\mathbb Q\) 上的像有 \(p-1>2\) 个元素矛盾。
+
+ 在实处将复共轭写成 \(\operatorname{diag}(1,-1)\)。与它交换的无迹矩阵是对角线上的一维空间，而正次数局部上同调为零，因为二可逆。于是全局维数公式中实处贡献 \(-1\)，\(p\) 处贡献 \(1\)，其余处贡献零。得到所求相等。若原来的共同维数是 \(d\)，放宽以后维数之差成为一。新的对偶群维数既然是 \(d-1\)，新的 Selmer 群维数就是 \(d\)。原 Selmer 群自然嵌入其中，因此二者实际上相同。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:three-hecke-branches}
+ 令 \(p\) 为奇素数，\(\mathcal O=\mathbb Z_p\)。用 \(h=(0,p,2p)\) 在 \(\mathcal O^3\) 的对角标量上生成子代数 \(B\)。给出判断 \((a,b,c)\in B\) 的两个整除条件，并求 \(B/pB\)。三个坐标模 \(p\) 相同是否已经足够？
+\end{exercise}
+\begin{solution}
+ 在三点 \(0,p,2p\) 处取值的映射将 \(Z\) 送到 \(h\)。用首一多项式 \(Z(Z-p)(Z-2p)\) 带余除法，余式可写成 \(u+vZ+wZ(Z-p)\)。三个值依次是 \(u,u+pv,u+2pv+2p^2w\)。若三值全为零，逐步代回得 \(u=v=w=0\)，故核恰为上述多项式生成的理想。给定三值后，系数为 \(u=a\)、\(v=(b-a)/p\)、\(w=(c-2b+a)/(2p^2)\)。因二是单位，条件恰为 \(p\mid b-a\) 与 \(p^2\mid c-2b+a\)。例如 \((0,0,p)\) 的三个坐标模 \(p\) 相同，却不满足第二个条件。将多项式呈示模 \(p\)，可得 \(B/pB\simeq\mathbb F_p[Z]/(Z^3)\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:tame-ratio-resonance}
+ 在 \(\mathbb Q_7\) 上取系数特征 \(5\)，令剩余算术 Frobenius 为 \(\operatorname{diag}(2,1)\)，剩余惯性作用平凡。构造一个到 \(\mathbb F_5[\varepsilon]/(\varepsilon^2)\) 的提升，使 Frobenius 仍为该对角矩阵，而表示不能分解为提升两条剩余特征线的稳定直线之和。
+\end{exercise}
+\begin{solution}
+ 取 \(F=\operatorname{diag}(2,1)\)，使驯惯性的 pro-\(5\) 部分的一个生成元作用为 \(\tau=1+\varepsilon E_{12}\)，其余惯性平凡。因为 \(FE_{12}F^{-1}=2E_{12}\)，有 \(F\tau F^{-1}=1+2\varepsilon E_{12}=\tau^7\)。这正是算术 Frobenius 的驯关系，两矩阵的阶分别为四与五，故给出连续的有限像表示。若秩一直和项提升第二条剩余线且由 \(F\) 保持，它必是第二条坐标线：将生成元写作 \((b,1)\)，比较第二坐标后有 \(2b=b\)。然而 \(\tau(0,1)=(\varepsilon,1)\) 不在此线上。这里两个剩余特征值虽不同，其比值二等于 \(7\bmod5\)。辅助素数要求的 \(q\equiv1\bmod p\) 正是局部分解证明中排除这种非对角惯性作用的条件之一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:augmentation-norm}
+ 设 \(\Delta=\langle\gamma\rangle\) 的阶是 \(p\)，\(S=\mathbb Z_p[\Delta]\)，记 \(M_\Delta=M/(\gamma-1)M\)，\(M^\Delta=\ker(\gamma-1\mid M)\)。证明 \(N=1+\gamma+\cdots+\gamma^{p-1}\) 诱导 \(S_\Delta\simeq S^\Delta\)。若改令 \(\Delta\) 平凡作用于 \(L=\mathbb Z_p^p\)，求同一映射的余核，并由此判定 \(L\) 是否为自由 \(S\)-模。
+\end{exercise}
+\begin{solution}
+ 因 \((\gamma-1)N=0\)，乘以 \(N\) 从余不变量映到不变量。写 \(s=\sum_{i=0}^{p-1}a_i\gamma^i\)。有 \(\gamma s=s\) 当且仅当全部 \(a_i\) 相等，故 \(S^\Delta=\mathbb Z_p N\)。取增广可识别 \(S_\Delta=\mathbb Z_p\)，而 \(Ns=(\sum_i a_i)N\)，所求映射是同构。若作用平凡，两端都是 \(L\)，\(N\) 即乘 \(p\)，其余核为 \(\mathbb F_p^p\)。若 \(L\) 在 \(S\) 上自由，由 \(\mathbb Z_p\)-秩可知其自由秩为一，于是 \(N\) 应当诱导同构，与上述余核矛盾。即使底层 \(\mathbb Z_p\)-模的秩正确，辅助层所需的群环自由性仍是实质条件。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:three-branch-defect}
+ 在 \(\mathcal O=\mathbb Z_p\) 上取 \(T=\{(a,b,c)\in\mathcal O^3:a\equiv b\equiv c\bmod p\}\)，以第一个坐标为增广。计算同余理想和整余切模，判定 \(T\) 是否为完全交环。与\cref{n3:ex:three-hecke-branches}的 \(B\) 比较，两者逆置 \(p\) 后是否还不同？
+\end{exercise}
+\begin{solution}
+ 令 \(u=(0,p,0),v=(0,0,p)\)。则 \(1,u,v\) 是 \(T\) 的 \(\mathcal O\)-基，\(u^2=pu,\ v^2=pv,\ uv=0\)。这是有限自由局部代数：若一个元素的共同剩余值非零，逐坐标取倒数仍在环内；否则它在到 \(\mathbb F_p\) 的剩余映射核中。记增广核为 \(I\)，则 \(I=\mathcal O u+\mathcal O v,\ I^2=pI\)，故 \(I/I^2\simeq\mathbb F_p^2\)。同时零化 \(u,v\) 要求第二、第三坐标都是零，所以零化子是 \(\{(pa,0,0):a\in\mathcal O\}\)，其增广像为 \((p)\)。对恒等满射 \(T\to T\) 应用\cref{n3:thm:wiles-lenstra-numerical}，左边长度为二，右边为一，故 \(T\) 不是完全交环。逆置 \(p\) 后 \(u/p,v/p\) 都是坐标投影，故得 \(\mathbb Q_p^3\)。先前的 \(B\) 逆置 \(p\) 后也由三个互异根分裂为同一乘积，但其整环由一个首一多项式呈示，是完全交环。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:level57-all-precisions}
+ 在\cref{n3:exm:level57-hecke-order}中，求所有 \(\mathbb Z_3\)-代数映射 \(T\to\mathbb Z/3^n\mathbb Z\) 的个数。哪些映射能相容地提升到任意精度？说明这些计数对同一局部类型的 Galois 形变给出什么信息。（\(n=2\) 的问题见\cite[作者稿习题~3.29]{DarmonDiamondTaylor1995Fermat}。）
+\end{exercise}
+\begin{solution}
+ 写 \(z\) 的像为 \(b\)。所求条件是 \(b(b-3)\equiv0\bmod3^n\)。模三时只有 \(b=0\)。当 \(n\ge2\) 时必须有 \(b=3u\)，其中 \(u\) 模 \(3^{n-1}\) 取值。当 \(n=2\) 时，乘积 \(b(b-3)\) 已含因子 \(3^2\)，所以 \(u\) 的三个模三取值都可用；对 \(n\ge3\) 需要 \(3^{n-2}\mid u(u-1)\)。两因子互素，故 \(u\equiv0\) 或 \(1\bmod3^{n-2}\)。两组不相交，每组都有三种提升，因此共有六种。
+
+ 一列相容的像有极限 \(b\in\mathbb Z_3\)，仍满足 \(b(b-3)=0\)。由于 \(\mathbb Z_3\) 是整环，恰有 \(b=0,3\) 两个整值，且二者确实定义相容系统。所以在固定精度能一直提升的，只有这两个值的约化，模三时它们重合。每个环映射与通用环到 \(T\) 的满射复合，都给出一个形变；因通用环到 \(T\) 的映射满射，不同的本征值系统对应不同的形变。满射给出各层形变数的下界；若通用环与 \(T\) 同构，才数得全部形变。原例中的三进类型满足该文的半稳定条件，而剩余表示在三处没有有限平坦模型。要数全，须用\cite[作者稿例~3.28、定理~3.42]{DarmonDiamondTaylor1995Fermat}在三处允许这种半稳定类型的最小层版本。该定理给出同构，所算得的数也就是相应最小形变的严格等价类数。
+\end{solution}

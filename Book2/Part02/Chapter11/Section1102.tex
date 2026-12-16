@@ -1,0 +1,171 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 11.2 Selberg–Delange 方法
+% 纲要位置：数论计划纲要.md，第 1745 行。
+
+\section{Selberg--Delange 方法}
+\label{n2:sec:1102}
+
+若每次出现新的素因子都把权重减半，那么素数处的权重一律为 \(1/2\)。由于素数倒数和发散，\(\sum_p(1-1/2)/p\) 也发散。\hyperref[n2:sec:1101]{上一节}的均值判据表明，总权重是 \(o(x)\)。但这还看不出总权重随 \(x\) 增长得有多快。这里要计算它的渐近式。
+
+\ProseParagraphBreak
+
+记 \(\omega(n)\) 为 \(n\) 的不同素因子的个数，取 \(\omega(1)=0\)。\symidx{\(\omega(n)\)：不同素因子的个数}上述权重是 \(2^{-\omega(n)}\)。更一般地，若给 \(n\) 记 \(z^{\omega(n)}\)，那么每个 \(p^j\)（\(j\ge1\)）都取值 \(z\)，所以 Dirichlet 级数在素数 \(p\) 处的 Euler 因子以 \(1+zp^{-s}\) 开头。\(\zeta(s)^z\) 在 \(p\) 处的 Euler 因子也以这两项开头。将所求级数的 Euler 因子除以 \(\zeta(s)^z\) 的对应因子，就消去了 \(p^{-s}\) 项，余下的乘积在 \(\Re s=1\) 附近全纯。\term[SelbergDelangefangfa]{Selberg--Delange 方法}[Selberg--Delange method]\footnote{阿特勒·塞尔伯格（Atle Selberg，1917--2007），挪威数学家，研究了素数分布与筛法。于贝尔·德朗日（Hubert Delange，1914--2003），法国数学家，研究了 Tauber 定理和乘法函数的渐近分布。}利用这个分解，把 \(s=1\) 附近的展开变成部分和的渐近公式。
+
+% 纲要位置：数论计划纲要.md，第 1747 行。
+\subsection{Dirichlet 级数的 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 幂因子}
+\label{n2:subsec:1102:01}
+
+先取 \(|z|\le1\)，约定 \(z^0=1\)，并在 \(\Re s>1\) 定义
+\[
+ \log\zeta(s)=\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k},
+ \qquad \zeta(s)^z=\exp\!\bigl(z\log\zeta(s)\bigr).
+\]
+这个绝对收敛的对数在实轴 \(s>1\) 上取实值。写 \(u=p^{-s}\)，则 \(z^{\omega(n)}\) 在 \(p\) 处的因子为 \(1+zu/(1-u)\)，\(\zeta(s)^z\) 的因子为 \((1-u)^{-z}\)。于是
+\begin{equation}\label{n2:eq:sd-omega-factor}
+ \sum_{n\ge1}\frac{z^{\omega(n)}}{n^s}
+     =\zeta(s)^z G_z(s),\qquad
+ G_z(s)=\prod_p \bigl(1+(z-1)p^{-s}\bigr)(1-p^{-s})^{z-1}.
+\end{equation}
+这里 \((1-u)^{z-1}\) 取 \(\log(1-u)=-\sum_{k\ge1}u^k/k\) 所定的分支。乘开两个因子，\(u\) 的系数为 \((z-1)-(z-1)=0\)。在 \(|u|\le 2^{-1/2}\)、\(|z|\le1\) 上，余项一致为 \(O(|u|^2)\)，因为因子关于 \(u\) 在单位圆盘内全纯，可在稍大的固定圆上用 Cauchy 估计。由于 \(\sum_p p^{-2\sigma}\) 在每个闭半平面 \(\sigma\ge\sigma_0>1/2\) 上一致收敛，乘积在 \(\Re s\ge3/4\) 一致收敛且有界，并在 \(\Re s>1/2\) 的紧子集上一致收敛到全纯函数。个别因子可以取零；下文只对 \(\zeta\) 的无零部分取对数。\cite[定理~2 及第~86~页末的第二个 Euler 乘积]{Selberg-Sathe-1954}也给出这一族的首项。
+
+\begin{example}\label{n2:exm:sd-omega-twelve}
+ 不超过 \(12\) 的整数中，\(2,3,4,5,7,8,9,11\) 恰有一个不同素因子，\(6,10,12\) 恰有两个。因此 \(\sum_{n\le12}z^{\omega(n)}=1+8z+3z^2\)。在 \(z=1/2\) 处，精确的部分和为 \(23/4\)。对这个 \(z\)，\(G_{1/2}(1)>0\)（见本节末例）。因此 \(\zeta(s)\) 在 \(1\) 处的单极点使式\eqref{n2:eq:sd-omega-factor}中的级数延拓后在此处有一个平方根型奇点。我们将看到，总权重的量级也随之从 \(x\) 降为 \(x/\sqrt{\log x}\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1748 行。
+\subsection{极点附近的复幂展开}
+\label{n2:subsec:1102:02}
+
+令 \(w=s-1\)、\(V(w)=w\zeta(1+w)\)。由式\eqref{n2:eq:zeta-laurent-one}，\(V(0)=1\)、\(V'(0)=\gamma\)。取一个固定的小圆盘 \(|w|\le2r_0<1/4\)，使其中 \(V\) 全纯且非零，并选 \(\log V(0)=0\)。在圆盘内沿负实轴作割线，约定 \(-\pi<\arg w<\pi\)。当 \(0<w<2r_0\) 时，\(\log w\) 与 \(\log V(w)\) 均为实数，从而由解析延拓，
+\[
+ \zeta(1+w)^z=w^{-z}\exp\!\bigl(z\log V(w)\bigr).
+\]
+一般地，设 \(F_z(s)=\zeta(s)^zG_z(s)\)，且各 \(G_z\) 在 \(|s-1|\le2r_0\) 的邻域内全纯。Perron 积分的被积函数在此处便具有形式
+\begin{equation}\label{n2:eq:sd-local-factor}
+  F_z(s)\frac{x^s}{s}
+      =x e^{w\log x} w^{-z}H_z(w),\qquad
+  H_z(w)=\frac{V(w)^zG_z(1+w)}{1+w}.
+\end{equation}
+要算出第二项，须将 \(V(w)^z=1+z\gamma w+O(|w|^2)\)、\(G_z(1+w)\) 的展开和 \(1/(1+w)=1-w+O(|w|^2)\) 相乘。把 \(H_z(w)=\sum_{j\ge0} c_j(z)w^j\) 的常数项和一次项写出来，就是
+\begin{equation}\label{n2:eq:sd-first-coefficients}
+ c_0(z)=G_z(1),\qquad
+ c_1(z)=G_z'(1)+(z\gamma-1)G_z(1),
+\end{equation}
+其中导数对 \(s\) 求。若对 \(|z|\le1\) 及 \(|s-1|\le2r_0\) 有 \(|G_z(s)|\le M\)，则 \(H_z(w)\) 在 \(|w|\le2r_0\) 上也一致有界。因此对任一给定整数 \(N\ge1\)，Cauchy 估计与几何级数给出
+\[
+ H_z(w)=\sum_{j=0}^{N-1}c_j(z)w^j+O_{M,N}(|w|^N),
+ \qquad |w|\le r_0,\quad |z|\le1.
+\]
+对固定的 \(j\)，还有 \(|c_j(z)|\ll_{M,j}1\)。即使 \(c_0(z)=0\)，这个加法形式的展开仍然适用。
+
+% 纲要位置：数论计划纲要.md，第 1749 行。
+\subsection{Hankel 积分与主项}
+\label{n2:subsec:1102:03}
+
+\hyperref[n2:subsec:1102:02]{上一小节}的积分含有 \(w^{-z}\)。当 \(z\) 不是整数时，把积分线向左移就要绕开所选分支的割线。换元后，需用到下述路径。在 \(u\) 平面中，从负实轴下侧的 \(-\infty\) 走到 \(-1\)，沿单位圆逆时针绕过原点，再从负实轴上侧回到 \(-\infty\)。这条有向路径称为\term[Hankellunkuo]{Hankel 轮廓}[Hankel contour]\footnote{赫尔曼·汉克尔（Hermann Hankel，1839--1873），德国数学家，研究了复函数与柱函数。}，记为 \(\mathcal H\)。在\cref{n2:fig:sd-hankel}中，下侧直段取 \(\arg u=-\pi\) 的边界值，上侧取 \(\arg u=\pi\) 的边界值。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[scale=1.05]
+  \draw[dashed,gray] (-3.7,0)--(0,0);
+  \draw[gray,->] (0,0)--(1.65,0) node[right] {\(\Re u\)};
+  \draw[gray,->] (0,-1.12)--(0,1.18) node[above] {\(\Im u\)};
+  \fill (0,0) circle (1.25pt) node[below right] {\(0\)};
+  \draw[blue!65!black,thick,->] (-3.5,-.139)--(-2.1,-.139);
+  \draw[blue!65!black,thick] (-2.1,-.139)--(-170:.8);
+  \draw[blue!65!black,thick,->] (-170:.8) arc (-170:-35:.8);
+  \draw[blue!65!black,thick,->] (-35:.8) arc (-35:120:.8);
+  \draw[blue!65!black,thick] (120:.8) arc (120:170:.8)--(-2.1,.139);
+  \draw[blue!65!black,thick,->] (-2.1,.139)--(-3.5,.139);
+  \node[below] at (-2.65,-.20) {\(\arg u=-\pi\)};
+  \node[above] at (-2.65,.20) {\(\arg u=\pi\)};
+ \end{tikzpicture}
+ \caption{Hankel 轮廓的积分方向。负实轴的上下边界分开绘出}
+ \label{n2:fig:sd-hankel}
+\end{figure}
+
+\begin{lemma}\label{n2:lem:sd-hankel}
+ 对每个 \(v\in\mathbb C\)，在上述分支下有
+ \[
+   \frac1{2\pi i}\int_{\mathcal H}e^u u^{-v}\,\mathrm du
+       =\frac1{\Gamma(v)} .
+ \]
+ 右端取 \(\Gamma\) 函数的倒数在全平面上的整延拓。
+\end{lemma}
+\begin{proof}
+ 左边的无穷远尾段按指数衰减，对 \(v\) 的每个紧集一致，故给出 \(v\) 的整函数。先设 \(0<\Re v<1\)。由 Cauchy 定理可将小圆的半径缩到 \(r>0\)，其贡献为 \(O_v(r^{1-\Re v})\)。令 \(r\downarrow0\)，在两段上分别置 \(u=-t\)，下侧由大 \(t\) 走向小 \(t\)，上侧相反，得到
+ \[
+ \frac{e^{\pi i v}-e^{-\pi i v}}{2\pi i}
+       \int_0^\infty e^{-t}t^{-v}\,\mathrm dt
+   =\frac{\sin(\pi v)}{\pi}\Gamma(1-v)
+   =\frac1{\Gamma(v)}.
+ \]
+ 最后用\cref{n2:thm:gamma-reflection}及整函数的恒等定理完成延拓。这也给出\cite[式~(5.9.2)]{DLMF-Gamma}所取的方向。
+\end{proof}
+
+令 \(L=\log x\)。在式\eqref{n2:eq:sd-local-factor}中换元 \(u=Lw\)，第 \(j\) 个 Taylor 项乘上 \(\mathrm dw\) 后变成 \(x c_j(z)L^{z-j-1}e^u u^{-(z-j)}\,\mathrm du\)。引理因而给出系数 \(c_j(z)/\Gamma(z-j)\)。下面检验截断的 Perron 路径确能变成这条轮廓，并估计剩下的积分。
+
+% 纲要位置：数论计划纲要.md，第 1750 行。
+\subsection{无零区域中的复幂估计}
+\label{n2:subsec:1102:04}
+
+移动 Perron 积分线时，须在新围道上估计 \(\zeta(s)^z\)。当 \(z\) 非实时，这个幂的模也受 \(\log\zeta(s)\) 的虚部影响。先在绝对收敛的竖线 \(\Re s=1+\delta\) 上估计对数，再沿水平线用对数导数算出它在左侧的变化。
+
+\begin{lemma}\label{n2:lem:sd-outer-contour}
+ 对充分大的 \(T\)，置 \(U=\log(T+4)\)、\(\delta=d/U^2\)，其中 \(d>0\) 为一个充分小的绝对常数。在矩形 \(1-\delta\le\sigma\le1+\delta,\ |t|\le T\) 中，沿 \([1-\delta,1]\) 作割线，取延拓自 \(\sigma>1\) 的 \(\log\zeta(s)\)。考虑矩形的左边 \(\sigma=1-\delta\) 及两条水平边 \(t=\pm T\)。在这些边上（左边同割线相交处分别取上下极限），对所有 \(|z|\le1\) 都有 \(|\zeta(s)^z|\ll U^C\)，其中 \(C\) 为绝对常数。
+\end{lemma}
+\begin{proof}
+ 由\cref{n2:thm:zeta-classical-zero-free}，取 \(d\) 足够小后，稍扩大的矩形中唯一的奇点为 \(1\)，并无零点。全矩形内的 \((s-1)\zeta(s)\) 有单值对数，可在 \(1\) 处取值 \(0\)。减去割平面上 \(\log(s-1)\)，就得到指定分支。
+
+ 在 \(s=1+\delta+it\) 上，Euler 乘积给出 \(|\log\zeta(s)|\le\log\zeta(1+\delta)\ll1+\log(1/\delta)\)。设 \(1\le |t|\le T\)。由\cref{n2:lem:dirichlet-conductor-local}的导子 \(1\) 情形，高度 \(t\) 的局部展开含 \(O(U)\) 个零点。这些零点的纵标满足 \(|\Im\rho|\le T+2\)，由经典无零区域，它们的实部至多为 \(1-c_0/\log(T+5)\)。水平线段上的每个 \(s\) 离这些零点至少为常数乘 \(1/U\)，也离极点 \(1\) 至少为 \(1\)。于是 \(|\zeta'(s)/\zeta(s)|\ll U^2\)。沿该水平段积分，长度至多为 \(2\delta\)，故 \(|\log\zeta(s)|\ll1+\log(1/\delta)\)。
+
+ 在左竖边的 \(|t|\le1\) 段，\((s-1)\zeta(s)\) 的对数在一个固定无零矩形内有界，这个矩形可由实部为 \(1\) 的紧线段稍向两侧加宽取得。此外 \(\delta\le |s-1|\le2\)、\(|\arg(s-1)|\le\pi\)，故 \(|\log(s-1)|\ll1+\log(1/\delta)\)。两部分的界合在一起，所求复幂的模至多为 \(\exp(C'(1+\log(1/\delta)))\ll U^C\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1751 行。
+% 纲要条目：Selberg–Delange 渐近公式
+% 编写要求：完整推导所选的渐近公式。
+\subsection{Selberg--Delange 渐近公式}
+\label{n2:subsec:1102:05}
+
+\begin{theorem}[Selberg--Delange 渐近公式]\label{n2:thm:selberg-delange-bounded}
+ 设 \(K\) 为 \(\{z\in\mathbb C:|z|\le1\}\) 的紧子集。对 \(z\in K\)，设 \(|a_z(n)|\le1\)，且在 \(\Re s>1\) 中有
+ \[
+   \sum_{n\ge1}a_z(n)n^{-s}=\zeta(s)^z G_z(s),
+ \]
+ 其中复幂取 Euler 乘积所定的分支。假设各 \(G_z\) 在 \(\Re s>3/4\) 全纯，且在此半平面上对所有 \(z\in K\) 都满足 \(|G_z(s)|\le M\)。取 \(c_j(z)\) 为式\eqref{n2:eq:sd-local-factor}中 \(H_z(w)\) 的第 \(j\) 个 Taylor 系数。对固定整数 \(N\ge1\)，当 \(x\ge3\) 时一致地有
+ \begin{equation}\label{n2:eq:sd-sharp-sum}
+ \sum_{n\le x} a_z(n)
+   =x\sum_{j=0}^{N-1}\frac{c_j(z)}{\Gamma(z-j)}
+                  (\log x)^{z-j-1}
+      +O_{M,N}\!\left(x(\log x)^{\Re z-N-1}\right).
+ \end{equation}
+ 其中 \((\log x)^b=\exp(b\log\log x)\)，\(1/\Gamma(z-j)\) 在非正整数处取零。
+\end{theorem}
+\begin{proof}
+ 先取 \(x=m+1/2\)，其中 \(m\) 为充分大的正整数，记 \(L=\log x,\ \kappa=1+2/L,\ T=L^{N+6}\)，并按\cref{n2:lem:sd-outer-contour}取 \(\delta=d/\log^2(T+4)\)。此时 \(2/L<\delta<r_0\)。由\cref{n2:thm:truncated-perron}，在 \(\kappa\) 上积到高度 \(T\) 的误差为 \(O(xL/T)\)。具体地，在 \(n\notin(x/2,2x)\) 上用绝对和 \(\zeta(\kappa)\ll L\) 和 \(x^\kappa=e^2x\)，在 \(x/2<n<2x\) 上用 \(|\log(x/n)|\gg|x-n|/x\)；半整数处 \(\sum_{x/2<n<2x}|x-n|^{-1}\ll L\)。这些界只用了 \(|a_z(n)|\le1\)。
+
+ 将竖线左移到 \(1-\delta\)。新路径在 \([1-\delta,1]\) 的割线上下绕行，并留出以 \(1\) 为心、半径 \(1/L\) 的圆。由 Cauchy 定理，原积分等于这条有限 Hankel 路径和三条外边的积分之和。可先让路径与割线保持正距离，再移到两侧的边界。在左端点 \(1-\delta\) 附近，从左竖边的下段、上段分别接到割线的下侧、上侧。由于被积函数在此处的两个单侧极限均有限，这些接段的长度趋于零时，积分也趋于零。
+
+ 写 \(U=\log(T+4)\)。由\cref{n2:lem:sd-outer-contour}和 \(|G_z|\le M\)，在左边上取出 \(x^{1-\delta}\)，对 \(1/|s|\) 积分再给一个 \(O(U)\)，故该边贡献为 \(O_M(xe^{-\delta L}U^{C+1})\)。两条水平边上 \(1/|s|\le1/T\)、\(x^\sigma\le e^2x\)，故合计为 \(O_M(xU^C/T)\)。因 \(U\asymp_N\log L\) 且 \(\delta L=dL/U^2\)，对每个固定的 \(A>0\)，有 \(e^{-\delta L}U^{C+1}=o(L^{-A})\)。再用 \(T=L^{N+6}\)，可知三条外边的积分及 Perron 截断误差均为 \(O_{M,N}(xL^{-N-2})\)。
+
+ 余下的路径从 \(w=-\delta\) 下侧走向 \(-1/L\)，沿圆周逆时针绕到上侧，再返回 \(w=-\delta\) 的上侧。令 \(u=Lw\)，小圆变成单位圆，直段截在 \(-\delta L\)。将 \(H_z(w)\) 展开至 \(w^{N-1}\)。余项为 \(O_{M,N}(|w|^N)\)，换元后加上 \(w^{-z}\) 和 \(\mathrm dw\) 的因子，便有下列积分上界
+ \[
+ O_{M,N}\!\left(xL^{\Re z-N-1}
+     \left[1+\int_1^{\delta L}e^{-t}t^{N-\Re z}\,\mathrm dt\right]\right).
+ \]
+ 这里上下边的相位因子绝对值至多为 \(e^\pi\)，圆上的指数也有统一上界。方括号因 \(-1\le\Re z\le1\) 而一致有界。对每个留下的单项，将两条边延至负无穷，在这两条延长段上的积分为 \(O_N(e^{-\delta L/2})\)，因为 \(j<N\) 且 \(\delta L\to\infty\)。即使乘回 \(xL^{\Re z-j-1}\)，这部分尾项仍可并入所述误差。由\cref{n2:lem:sd-hankel}逐项积分，便得半整数情形的式\eqref{n2:eq:sd-sharp-sum}。
+
+ 对任意实数 \(x\) 令 \(y=\lfloor x\rfloor+1/2\)，两处的部分和相同。函数 \(t(\log t)^{z-j-1}\) 的导数是 \((\log t)^{z-j-1}(1+(z-j-1)/\log t)\)，在 \(t\ge3\) 上对所取参数一致有界。各系数亦有界，故将右边主项中的 \(y\) 换回 \(x\) 只差 \(O_{M,N}(1)\)，小于所需误差。增大常数可包括有界 \(x\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:sd-half-omega}
+ 在式\eqref{n2:eq:sd-omega-factor}中取 \(z=1/2\)。各局部因子在 \(s=1\) 处都为正，且与 \(1\) 之差为 \(O(p^{-2})\)，故其乘积严格为正。取 \(N=1\) 并用 \(\Gamma(1/2)=\sqrt{\pi}\)，得到
+ \[
+   \sum_{n\le x}2^{-\omega(n)}
+     =\frac{x}{\sqrt{\pi\log x}}
+         \prod_p\frac{1-1/(2p)}{\sqrt{1-1/p}}
+         +O\!\left(\frac{x}{(\log x)^{3/2}}\right).
+ \]
+ 素数 \(2\) 和 \(3\) 给出的因子依次为 \(3\sqrt2/4,\ 5\sqrt6/12\)。在 \(z=1\) 处，同一公式族有 \(G_1=1\)，首项为 \(x\)，其余各项的因子 \(1/\Gamma(1-j)\) 都为零。在 \(z=0\) 处，左边仅 \(n=1\) 贡献 \(1\)，所有渐近系数都为零；对固定 \(N\)，\(1\) 落在式\eqref{n2:eq:sd-sharp-sum}所给的误差内。
+\end{example}

@@ -1,0 +1,81 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：高维模形式的 Fourier 展开
+
+\section{高维模形式的 Fourier 展开}
+\label{n3:sec:D03}
+
+第二卷公式~(24.3) 用模曲线在尖点处的平移宽度确定局部参数。把尖点移到 \(\infty\) 后，若在新坐标 \(z\) 中平移宽度为 \(N\)，局部参数就是 \(e^{2\pi iz/N}\)。有多个实方向可供平移时，需要先找出这些平移向量组成的格。能够出现在 Fourier 展开中的指数项必须在该格的每次平移下都保持原值。
+
+\ProseParagraphBreak
+
+在 Hilbert 情形取尖点 \(\rho\infty\)，其中 \(\rho\in\mathrm{SL}_2(F)\)，记 \(h=f|_{\boldsymbol k}\rho\)。令
+\[
+ \Lambda_\rho=\left\{b\in F:
+     \begin{pmatrix}1&b\\0&1\end{pmatrix}\in\rho^{-1}\Gamma\rho\right\},
+ \qquad
+ \Lambda_\rho^\vee=\{\nu\in F:
+    \operatorname{Tr}_{F/\mathbb Q}(\nu b)\in\mathbb Z
+    \text{ 对所有 } b\in\Lambda_\rho\}.
+\]
+先验证 \(\Lambda_\rho\) 确实是满格。令 \(M=\rho\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\rho^{-1}\)。把平移矩阵共轭回原坐标，可知 \(b\in\Lambda_\rho\) 等价于 \(I+bM\in\Gamma\)。选 \(M\) 的一个非零矩阵元 \(m\)。若 \(I+bM\in\Gamma\)，就有 \(bm\in\mathcal O_F\)，所以 \(\Lambda_\rho\subseteq m^{-1}\mathcal O_F\)。另一方面，取正整数 \(D\) 使 \(DM\) 的各项都在 \(\mathcal O_F\) 中，再取非零整数 \(r\in\mathfrak n\)。若 \(b\in rD\mathcal O_F\)，则 \(bM\) 的各项都在 \(\mathfrak n\) 中，故 \(I+bM\in\Gamma(\mathfrak n)\subseteq\Gamma\)。这样，\(\Lambda_\rho\) 夹在两个满格之间，本身也是满格。由迹配对的非退化性，\(\Lambda_\rho^\vee\) 也是满格。
+
+\ProseParagraphBreak
+
+由变换律，\(h\) 在实方向上以 \(\Lambda_\rho\) 为周期。固定虚部 \(y\)，便可把 \(h(x+iy)\) 看成实环面 \(\mathbb R^d/\Lambda_\rho\) 上的函数。对每个 \(\nu\in F\)，指数函数 \(x\mapsto\exp(2\pi i\sum_\sigma\sigma(\nu)x_\sigma)\) 在格平移下不变，当且仅当 \(\nu\in\Lambda_\rho^\vee\)。反过来，格上的每个整值线性泛函都可由迹配对写成 \(b\mapsto\operatorname{Tr}_{F/\mathbb Q}(\nu b)\)，所以这些 \(\nu\) 恰好给出实环面的全部 Fourier 频率。按这些频率展开，再用全纯性把虚部并入指数项，得到
+\begin{equation}\label{n3:eq:appd:hilbert-fourier}
+   h(z)=\sum_{\nu\in\Lambda_\rho^\vee}a_\nu
+    \exp\left(2\pi i\sum_\sigma\sigma(\nu)z_\sigma\right).
+\end{equation}
+具体而言，用总质量为一的 Haar 测度对 \(h(x+iy)\) 取 Fourier 系数。把系数对 \(y_\sigma\) 的导数移进积分，用 Cauchy--Riemann 方程把 \(h\) 的导数换成 \(i\) 倍的 \(x_\sigma\) 导数，再按 \(x_\sigma\) 分部积分，得到该系数的导数等于该系数乘以 \(-2\pi\sigma(\nu)\)。解这些微分方程，便知系数是常数 \(a_\nu\) 乘以 \(\exp(-2\pi\sum_\sigma\sigma(\nu)y_\sigma)\)。当 \(y\) 在正象限的紧子集内变化时，周期函数的各阶导数一致有界。反复分部积分可知 Fourier 系数按频率的任意负幂衰减，从而得到局部一致绝对收敛。
+
+\ProseParagraphBreak
+
+在标准无穷尖点，全级群的平移格是 \(\mathcal O_F\)，主同余子群 \(\Gamma(\mathfrak n)\) 的平移格是 \(\mathfrak n\)。例如 \(\mathfrak n=N\mathcal O_F\) 时，配对 \(\operatorname{Tr}(\nu Nb)\) 对每个 \(b\in\mathcal O_F\) 都取整数，恰要求 \(N\nu\in\mathcal O_F^\vee\)。所以主同余子群的指标格是全级指标格的 \(1/N\) 倍。
+
+\begin{example}\label{n3:exm:appd:trace-one}
+ 再取 \(F=\mathbb Q(\sqrt5)\)，\(\mathcal O_F=\mathbb Z[\omega]\)。将 \(\nu\in F\) 写成 \((r+s\omega)/\sqrt5\)，其中 \(r,s\in\mathbb Q\)。用 \(\omega^2=\omega+1\) 以及 \(\sqrt5\) 在两处嵌入下符号相反，得
+ \[
+      \operatorname{Tr}(\nu)=s,\qquad
+      \operatorname{Tr}(\nu\omega)=r+s .
+ \]
+ 这两个迹都为整数，恰好等价于 \(r,s\in\mathbb Z\)，故 \(\mathcal O_F^\vee=(1/\sqrt5)\mathcal O_F\)。沿对角线代入同一个 \(z\) 后，指标 \(\nu\) 的指数项成为 \(e^{2\pi isz}\)。要算 \(e^{2\pi iz}\) 的系数，取 \(s=1\)，再检验全正性。因为 \(\sqrt5\) 的两个嵌入值正负相反，必须同时有 \(r+\omega>0\) 和 \(r+\omega'<0\)，故 \(r=-1,0\)。这两个指标互为共轭。交换两个坐标时，\cref{n3:exm:appd:hilbert-eisenstein}中的 \(g_2\) 不变，两个系数因此相等。它们之和就是 \(E_4\) 的一次项系数，第二卷公式~(24.10) 给出该系数为 \(240\)，所以这两个 Hilbert Fourier 系数各为 \(120\)。
+\end{example}
+
+在 Siegel 情形，令 \(g\) 为亏格，写 \(Z=X+iY\)，其中 \(X,Y\) 为实对称矩阵且 \(Y\) 正定。主同余子群 \(\Gamma_g(N)\) 由模 \(N\) 同余于单位阵的整辛矩阵组成。对于这个群，标量整数权 \(k\)、平凡特征的变换律为
+\[
+   F\bigl((AZ+B)(CZ+D)^{-1}\bigr)
+      =\det(CZ+D)^kF(Z).
+\]
+在 \(\mathfrak H_g\) 上全纯、满足这条变换律且在各零维有理尖点全纯的函数称为\term[Siegelmoxingshi]{Siegel 模形式}[Siegel modular form]。下面用 Fourier 系数刻画尖点处的条件。在标准尖点，用上三角分块矩阵作用，得到平移 \(Z\mapsto Z+B\)，其中 \(B\) 遍历 \(N\operatorname{Sym}_g(\mathbb Z)\)。因此 \(F\) 按 \(e^{2\pi i\operatorname{tr}(TZ)}\) 展开，实对称指标 \(T\) 恰须满足
+\[
+             NT_{ii}\in\mathbb Z,\qquad 2NT_{ij}\in\mathbb Z
+                     \quad (i<j).
+\]
+这是因为 \(\operatorname{tr}(TB)=\sum_iT_{ii}B_{ii}
++2\sum_{i<j}T_{ij}B_{ij}\)，各个独立的 \(B_{ij}\) 可以遍历 \(N\mathbb Z\)。取 \(N=1\) 就得到通常的半整对称矩阵；换到其他尖点，先共轭所作用的群，再对相应的平移格取迹对偶。
+
+\ProseParagraphBreak
+
+平移格只决定哪些指数与周期相容。高维情形下，保持尖点的其他变换还会使一部分系数必定为零。这种由变换律推出边界全纯性的现象称为\term[Koecheryuanli]{Koecher 原理}[Koecher principle]。\footnote{马克斯·克歇尔（Max Koecher，1924--1990），德国数学家，研究了 Siegel 模形式及有界对称域。}
+
+\pagebreak[3]
+\begin{proposition}[Koecher 原理]\label{n3:prop:appd:positive-indices}
+ 设 Hilbert 模群的同余子群作用在 \(d\ge2\) 个上半平面上，或 Siegel 主同余子群作用在亏格 \(g\ge2\) 的上半空间上。若一个全纯函数满足上面相应的整数权变换律，且特征平凡，则在标准无穷尖点，非零 Fourier 系数只能出现在如下指标上：Hilbert 情形是零或全正元，Siegel 标量权情形是半正定矩阵。
+\end{proposition}
+\begin{proof}
+ 对 Hilbert 情形，在式~\eqref{n3:eq:appd:hilbert-fourier}中固定每个 \(y_\sigma=1\)。实环面紧，积分公式给出与 \(\nu\) 无关的常数 \(M\)，使
+ \[
+    |a_\nu|\le M\exp\bigl(2\pi\operatorname{Tr}_{F/\mathbb Q}(\nu)\bigr).
+ \]
+ 对 \(u\equiv1\bmod\mathfrak n\) 的全正单位，群中有 \(\operatorname{diag}(u,u^{-1})\)。此矩阵将 \(z_\sigma\) 变为 \(\sigma(u)^2z_\sigma\)。在变换律左侧，这会把指标 \(\nu\) 换成 \(u^2\nu\)。右侧的权因子则是 \(\prod_\sigma\sigma(u)^{-k_\sigma}\)。比较同一个指标 \(u^2\nu\) 的系数，得到 \(a_\nu=(\prod_\sigma\sigma(u)^{-k_\sigma})a_{u^2\nu}\)，也就是 \(a_{u^2\nu}=(\prod_\sigma\sigma(u)^{k_\sigma})a_\nu\)。
+
+ 若有 \(\sigma_0(\nu)<0\)，就设法选一个单位，使第 \(\sigma_0\) 项在 \(\operatorname{Tr}(u^{2j}\nu)\) 中越来越负，其余项都趋于零。第一卷定理-定义~7.5.4 表明，单位的对数向量在坐标和为零的超平面里构成满格。符号映射和模 \(\mathfrak n\) 的取剩余映射都只有有限像，所以要求单位全正且模 \(\mathfrak n\) 同余于一后，仍得到满格。超平面中第 \(\sigma_0\) 个坐标为正、其余坐标为负的向量形成非空开锥。相对于一组格基，用有理坐标逼近锥内一点，再清去分母，便得到一个仍在开锥中的格点。因此可选 \(u\) 使 \(\sigma_0(u)>1\)，其余各 \(\sigma(u)<1\)。
+
+ 对这个单位有 \(\operatorname{Tr}(u^{2j}\nu)=\sigma_0(u)^{2j}\sigma_0(\nu)+o(1)\)。把指标 \(u^{2j}\nu\) 代入系数上界，右边比任意固定正数的 \(j\) 次幂都衰减得快；系数关系却给出 \(|a_{u^{2j}\nu}|=|a_\nu|(\prod_\sigma\sigma(u)^{k_\sigma})^j\)。所以 \(a_\nu=0\)。非零域元素的每个嵌入值都非零，故能留下非零系数的指标只有零和全正元。
+
+ 对 Siegel 情形，同样在 \(Y=I_g\) 的平移环面上积分，可得 \(|a_T|\le M\exp(2\pi\operatorname{tr}T)\)。若 \(T\) 非半正定，先取一个使二次型取负值的实向量，再用有理向量逼近并清去分母，便得到满足 \(v^tTv<0\) 的整向量 \(v\)。因 \(g\ge2\)，线性方程 \(w^tv=0\) 有非零整解 \(w\)。令 \(U_j=I_g+jNvw^t\)。该矩阵模 \(N\) 等于单位阵，行列式为 \(1+jNw^tv=1\)。因此分块矩阵 \(\operatorname{diag}(U_j,U_j^{-t})\) 属于 \(\Gamma_g(N)\)，且 \(Z\mapsto U_j ZU_j^t\) 的权因子等于一。用 \(\operatorname{tr}(TU_jZU_j^t)=\operatorname{tr}(U_j^tTU_jZ)\) 改写指数项，再比较 Fourier 系数，得到 \(a_{U_j^tTU_j}=a_T\)。
+
+ 最后展开 \(U_j^tTU_j\)。其中 \(j^2\) 项为 \(N^2(v^tTv)ww^t\)，取迹后得到的二次项系数为 \(N^2(w^tw)(v^tTv)<0\)。所以当 \(j\to\infty\) 时，\(\operatorname{tr}(U_j^tTU_j)\to-\infty\)，相应的系数上界趋于零。由于这些系数均等于 \(a_T\)，必有 \(a_T=0\)。
+\end{proof}
+
+Hilbert 模形式是尖点形式，当且仅当各尖点处的零指标系数都为零。Siegel 模形式是尖点形式，当且仅当在各零维尖点的展开中，所有秩小于 \(g\) 的指标的系数都为零。例如在亏格二、全级时，写 \(T=\left(\begin{smallmatrix}a&b/2\\b/2&c\end{smallmatrix}\right)\)。半正定要求 \(a,c\ge0\) 且 \(4ac-b^2\ge0\)；尖点形式的非零系数则要求 \(a>0\) 且 \(4ac-b^2>0\)。沿 \(Z=\operatorname{diag}(z,it)\) 令 \(t\to\infty\)，秩一指标 \(\operatorname{diag}(a,0)\) 所对应的项 \(e^{2\pi iaz}\) 不随 \(t\) 衰减。检查这一边界时，除常数项外，还要检查这些仍依赖 \(z\) 的项。

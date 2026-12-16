@@ -1,0 +1,153 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 7.6 调节子、S-整数与 S-单位
+% 纲要位置：数论计划纲要.md，第 432 行。
+
+\section{调节子、S-整数与 S-单位}
+\label{n1:sec:0706}
+
+找到了足够多个对数向量线性无关的单位，仍须判断它们连同单位根是否生成整个单位群。它们的对数向量可能只生成对数格的一个有限指数子格。比较两个格的余体积，就能算出这个指数。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q(\sqrt5)\) 中，\(\varepsilon=(1+\sqrt5)/2\) 是一个基本单位。用 \(\varepsilon^2\) 和单位根生成的子群只含 \(\varepsilon\) 的偶次幂及其相反数。取对数后，子格的步长是原来的两倍，所以指数为 \(2\)。在高秩情形，调节子相当于在一套固定坐标下测得的余体积。
+
+\ProseParagraphBreak
+
+改变整数环允许的分母，也会改变单位群。例如在 \(\mathbb Z\) 中允许以 \(2\) 的幂为分母，\(2\) 就有了乘法逆元 \(1/2\)。所得环的单位 \(\pm2^k\) 在素数 \(2\) 处可以取任意整数赋值 \(k\)。对一般数域，要判定指定素理想处的一组赋值能否同时实现，还须看这些素理想在类群中的关系。
+
+% 纲要位置：数论计划纲要.md，第 434 行。
+\subsection{基本单位的选择与调节子归一化}
+\label{n1:subsec:0706:01}
+
+设 \(K\) 的签名为 \((r_1,r_2)\)，记 \(s=r_1+r_2\)、\(r=s-1\)。取\cref{n1:thm:dirichlet-unit}中的一组基本单位 \(\varepsilon_1,\ldots,\varepsilon_r\)，将 \(L(\varepsilon_j)\) 按列排成 \(s\times r\) 矩阵 \(M\)。沿用\eqref{n1:eq:unit-log-map}的权数，每一对非实嵌入贡献一行 \(2\log\lvert\sigma_i(\varepsilon_j)\rvert\)。删去第 \(k\) 行后，剩下的方阵记作 \(M_{\widehat k}\)。数域 \(K\) 的\term[tiaojiezi]{调节子}[regulator]定义为
+\begin{equation}\label{n1:eq:unit-regulator}
+	R_K\coloneqq\lvert\det M_{\widehat k}\rvert .
+\end{equation}
+\symidx{\(R_K\)：数域的调节子}当 \(r=0\) 时，取空行列式为 \(1\)，故 \(R_K=1\)。
+
+\begin{proposition}\label{n1:prop:unit-regulator-index}
+	式\eqref{n1:eq:unit-regulator}给出一个正实数，与所删的行及所选的基本单位无关。在 \(H\subset\mathbb R^s\) 的诱导欧氏体积下，单位对数格的余体积为 \(\sqrt{s}\,R_K\)。若 \(u_1,\ldots,u_r\) 是单位，其对数向量实线性无关，则以这些单位算得的删行行列式的绝对值为
+	\[
+		[\,\mathcal O_K^\times:\mu(K)\langle u_1,\ldots,u_r\rangle\,]\,R_K .
+	\]
+\end{proposition}
+\begin{proof}
+	由于每一列的坐标和为零，这 \(s\) 个行向量的和为零。若改删另一行，就要用原先删去的行替换现有方阵中的一行。将新补入的行写成其余各行之和的负数，再按该行展开，凡是与现有行重复的项都为零，只余被换下的那一行所给的一项。因此两种删行行列式的绝对值相等。从 \(H\) 中删去任一坐标给出 \(H\to\mathbb R^r\) 的线性同构，故基本单位所得方阵可逆。更换格基时 \(M\) 在右侧乘一个行列式为 \(\pm1\) 的整数矩阵，而改变基本单位的单位根因子完全不改变 \(M\)。
+
+	取 \(k=s\)，删行坐标的逆映射是 \(t\mapsto(t_1,\ldots,t_r,-\sum t_i)\)。它将标准基映到 \(e_i-e_s\)，这些向量的内积矩阵对角元为 \(2\)，其余元为 \(1\)。若 \(r>0\)，这个矩阵在全一向量上的特征值为 \(1+r=s\)，在与其正交的子空间上为恒等，故体积放大 \(\sqrt{s}\) 倍。若 \(r=0\)，两种余体积都为 \(1\)。
+
+	最后，把 \(L(u_j)\) 在基本单位的对数基下表示，得满秩整数矩阵 \(T\)。新的删行矩阵为 \(M_{\widehat k}T\)。由\cref{n1:thm:smith-lattice-index}，\(\lvert\det T\rvert\) 是相应子格的指数。由于 \(L\) 的核是 \(\mu(K)\)，这个子格的原像正是 \(\mu(K)\langle u_1,\ldots,u_r\rangle\)，故该单位子群的指数也等于 \(\lvert\det T\rvert\)。
+\end{proof}
+
+例如\cref{n1:exm:fundamental-unit-five}给出基本单位 \(\varepsilon=(1+\sqrt5)/2\)，故 \(R_{\mathbb Q(\sqrt5)}=\log\varepsilon\)。由于 \(\varepsilon\) 的范数是 \(-1\)，范数一单位恰为 \(\pm\varepsilon^{2j}\)（\(j\in\mathbb Z\)）。用这个子群的生成元 \(-1,\varepsilon^2\) 计算对数格的删行余体积，所得 \(2\log\varepsilon\) 是原调节子的两倍。
+
+% 纲要位置：数论计划纲要.md，第 435 行。
+\subsection{局部赋值映射和 S-理想类群}
+\label{n1:subsec:0706:02}
+
+以下令 \(A=\mathcal O_K\)。数域 \(K\) 的有限位置对应于 \(A\) 的非零素理想，无穷位置则对应于各实嵌入及各对共轭非实嵌入。这里约定 \(S\) 是有限位置的一个有限集，始终保留全部无穷位置，不把它们计入 \(S\)。
+
+\ProseParagraphBreak
+
+对非零素理想 \(\mathfrak p\) 和 \(a\in K^\times\)，写 \(v_{\mathfrak p}(a)\) 为 \(\mathfrak p\) 在分式主理想 \(aA\) 的分解中的指数。若对所有 \(\mathfrak p\notin S\) 都有 \(v_{\mathfrak p}(a)\ge0\)，就称 \(a\) 为 \term[Szhengshu]{\(S\)-整数}[S-integers]，并约定 \(0\) 也是 \(S\)-整数。由于赋值在乘法下相加，且和的赋值至少为两项赋值中的较小者，\(S\)-整数构成环 \(A_S=\mathcal O_{K,S}\)。其中的可逆元称为 \term[Sdanwei]{\(S\)-单位}[S-units]。由于 \(v_{\mathfrak p}(a^{-1})=-v_{\mathfrak p}(a)\)，有
+\[
+	U_S\coloneqq A_S^\times
+	=\{a\in K^\times:v_{\mathfrak p}(a)=0\ \text{对每个 }\mathfrak p\notin S\}.
+\]
+\symidx{\(\mathcal O_{K,S}\)：仅允许在有限素理想集 \(S\) 中出现分母的整数环}
+
+\ProseParagraphBreak
+
+为看清这个环允许哪些分母，令 \(h_K\) 为 \(K\) 的类数。对每个 \(\mathfrak p\in S\)，由\cref{n1:thm:class-number-finite}可取 \(c_{\mathfrak p}\in A\) 使 \(\mathfrak p^{h_K}=c_{\mathfrak p}A\)。置 \(c=\prod_{\mathfrak p\in S}c_{\mathfrak p}\)，空积取 \(1\)。于是 \(A_S=A[1/c]\)。事实上，\(c\) 在 \(S\) 外的赋值为零，在 \(S\) 内每个素理想的赋值都是 \(h_K\)。所以 \(1/c\in A_S\)。反过来，对任一非零 \(S\)-整数 \(a\)，取充分大的 \(m\)，则 \(c^ma\) 的全部有限赋值非负，由\eqref{n1:eq:ideal-inclusion-valuations}有 \(c^ma\in A\)。每个 \(\mathfrak p\in S\) 都含有在 \(A[1/c]\) 中可逆的 \(c\)，所以它在扩环后成为单位理想。
+
+\ProseParagraphBreak
+
+由\cref{n1:prop:localization-primes}，当 \(\mathfrak q\) 遍历 \(A\) 中不属于 \(S\) 的非零素理想时，\(\mathfrak q A_S\) 恰好逐一遍历 \(A_S\) 的非零素理想。取一个不在 \(S\) 中任何素理想下方的有理素数，在它上方必有这样的 \(\mathfrak q\)，所以 \(A_S\) 不是域。它是 Noether 整环 \(A\) 的局部化，仍为 Noether 整环。在 \(\mathfrak q A_S\) 处再作局部化，所得仍是离散赋值环 \(A_{\mathfrak q}\)，因为 \(c\) 在其中本来就可逆。由\cref{n1:thm:dedekind-local-criterion}，\(A_S\) 是 Dedekind 整环。
+
+\ProseParagraphBreak
+
+对 \(A\) 的非零分式理想 \(I\)，从它的素理想分解中删去 \(S\) 内的因子，所得乘积记为 \(\pi_S(I)\)。由上面的素理想对应，\(IA_S\) 的分解正是将 \(\pi_S(I)\) 中每个 \(\mathfrak q\) 换成 \(\mathfrak q A_S\)。因此，\(A_S\) 的非零分式理想群可以与 \(S\) 外的非零素理想自由生成的交换群 \(J^S\) 等同。其中主理想 \(aA_S\) 对应于 \(\pi_S(aA)\)。于是 \(A_S\) 的理想类群就是
+\[
+	\operatorname{Cl}_S(K)\coloneqq J^S/\{\pi_S(aA):a\in K^\times\},
+\]
+称为 \term[Slixiangleiqun]{\(S\)-理想类群}[S-ideal class group]。
+
+% 纲要位置：数论计划纲要.md，第 436 行。
+\subsection{S-单位秩的正合列证明}
+\label{n1:subsec:0706:03}
+
+一个 \(S\)-单位在 \(S\) 中的赋值可以有正有负。给定一组整数 \((m_{\mathfrak p})_{\mathfrak p\in S}\)，它来自某个 \(S\)-单位的充要条件是分式理想 \(\prod_{\mathfrak p\in S}\mathfrak p^{m_{\mathfrak p}}\) 为主理想。把这个条件写成群同态，就得到如下正合列。
+
+\begin{theorem}\label{n1:thm:s-unit-exact}
+	设 \(K\) 为数域，\(A=\mathcal O_K\)，\(S\) 为有限个非零素理想组成的集合，\(U_S=\mathcal O_{K,S}^\times\)。有正合列
+	\[
+		1\longrightarrow A^\times\longrightarrow U_S
+		\xrightarrow{\ \nu_S\ }\mathbb Z^S
+		\xrightarrow{\ \delta\ }\operatorname{Cl}(A)
+		\longrightarrow\operatorname{Cl}_S(K)\longrightarrow1 .
+	\]
+	其中 \(\nu_S(a)=(v_{\mathfrak p}(a))_{\mathfrak p\in S}\)，\(\delta((m_{\mathfrak p}))=[\prod_{\mathfrak p\in S}\mathfrak p^{m_{\mathfrak p}}]\)，最后一个类群同态由 \(\pi_S\) 诱导。
+\end{theorem}
+\begin{proof}
+	由包含映射，普通单位嵌入 \(U_S\) 中。在 \(U_S\) 上再令 \(S\) 内的赋值也为零，就得到所有满足 \(aA=A\) 的元素，恰是普通单位。若 \(a\in U_S\)，则由素理想分解可知 \(\prod_{\mathfrak p\in S}\mathfrak p^{v_{\mathfrak p}(a)}=aA\)，所以 \(\delta(\nu_S(a))=1\)。若整数向量属于 \(\ker\delta\)，同一个乘积为某个 \(aA\)。这时 \(a\) 在 \(S\) 外的赋值都是零，且其在 \(S\) 内的赋值恰为所给向量。
+
+	从 \(\operatorname{Cl}(A)\) 到 \(\operatorname{Cl}_S(K)\) 的映射满射，因为 \(J^S\) 的每个元素本来就是 \(A\) 的分式理想。一个理想 \(I\) 的类落入核，当且仅当存在 \(a\in K^\times\) 使 \(\pi_S(I)=\pi_S(aA)\)。于是 \(I(aA)^{-1}\) 只含 \(S\) 中的素因子，正好说明 \([I]\in\operatorname{im}\delta\)。反向包含由删去这些因子的定义给出。
+\end{proof}
+
+\begin{corollary}[\(S\)-单位定理]\label{n1:cor:s-unit-rank}
+	设 \(K\) 的签名为 \((r_1,r_2)\)，\(S\) 只包含有限位置，且 \(|S|<\infty\)。有群同构
+	\[
+		\mathcal O_{K,S}^\times\simeq\mu(K)\times\mathbb Z^{\,r_1+r_2-1+|S|}.
+	\]
+\end{corollary}
+\begin{proof}
+	由\cref{n1:thm:s-unit-exact}，\(\mathbb Z^S/\nu_S(U_S)\) 同构于 \(\operatorname{Cl}(A)\) 中由 \([\mathfrak p]\)（\(\mathfrak p\in S\)）生成的有限子群。故 \(\nu_S(U_S)\) 在 \(\mathbb Z^S\) 中的指数有限，是秩为 \(|S|\) 的格。取一组格基并选 \(S\)-单位 \(a_1,\ldots,a_{|S|}\) 提升它们。对任意 \(u\in U_S\)，其赋值向量唯一确定若干整数 \(m_j\)，使 \(u\prod_j a_j^{-m_j}\) 的赋值向量为零。这一商是普通单位。对它应用\cref{n1:thm:dirichlet-unit}即得唯一表示和所述同构。
+\end{proof}
+
+允许在 \(|S|\) 个素理想处出现分母，使单位秩增加 \(|S|\)。赋值像虽然与 \(\mathbb Z^S\) 同秩，却可能是它的真子格。例如，若 \(S\) 只含一个素理想 \(\mathfrak p\)，则能取到的赋值恰为 \([\mathfrak p]\) 的阶的所有整数倍。秩公式也见\cite[定理~5.11]{Milne-ANT}。
+
+\begin{example}\label{n1:exm:s-unit-nonprincipal-prime}
+	在 \(K=\mathbb Q(\sqrt{-5})\) 中，取 \(S=\{\mathfrak p\}\)，其中 \(\mathfrak p=(2,1+\sqrt{-5})\)。由\cref{n1:exm:class-number-minus-twenty}，\([\mathfrak p]\) 生成二阶类群，且 \((2)=\mathfrak p^2\)。因此 \(\delta:\mathbb Z\to\operatorname{Cl}(A)\) 的核为 \(2\mathbb Z\)，\(\nu_S(U_S)=2\mathbb Z\)，而 \(\operatorname{Cl}_S(K)\) 平凡。赋值 \(2\) 的提升可取 \(2\)。由 \(a^2+5b^2=1\) 得普通单位只有 \(\pm1\)，故全部 \(S\)-单位为 \(\pm2^m\)（\(m\in\mathbb Z\)）。在这个例子中，没有赋值为 \(1\) 的 \(S\)-单位。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 437 行。
+\subsection{近似对数与精确生成证书}
+\label{n1:subsec:0706:04}
+
+若已找到 \(r=s-1\) 个单位 \(u_1,\ldots,u_r\)，可先为每个对数坐标求出一个包含真值的区间，再由这些区间估计删行行列式。所得区间若不含 \(0\)，便证明这些向量线性无关。要确认这组单位连同单位根生成整个单位群，还要核对对数子格的指数是否为 \(1\)。
+
+\ProseParagraphBreak
+
+例如对 \(\varepsilon=(1+\sqrt5)/2\)，取 \(t=(\varepsilon-1)/(\varepsilon+1)=\sqrt5-2\)。用有理数平方比较可得 \(0.236<t<0.237\)。将 \(2/(1-x^2)\) 从 \(0\) 积分到 \(t\)，所得 \(\log((1+t)/(1-t))\) 正是 \(\log\varepsilon\)。把被积函数展开为几何级数，在 \([0,t]\) 上逐项积分，再将 \(j\ge1\) 的各项分母 \(2j+1\) 换成 \(3\) 来估计上界，得到
+\[
+	2(t+t^3/3)<\log\varepsilon
+	=2\sum_{j\ge0}\frac{t^{2j+1}}{2j+1}
+	\le 2\left(t+\frac{t^3}{3(1-t^2)}\right).
+\]
+代入两端的有理数界，得 \(0.48<\log\varepsilon<0.49\)。这个区间既证明 \(\varepsilon\) 的对数非零，也证明 \(\varepsilon^2\) 的对数非零。但由\cref{n1:exm:fundamental-unit-five}，\(\varepsilon\) 与 \(-1\) 生成全部单位，而 \(\varepsilon^2\) 与 \(-1\) 生成的子群指数为 \(2\)。
+
+\ProseParagraphBreak
+
+有一种有限核验可以直接从整数环的格来做。设这些对数向量已证线性无关，它们便是 \(H\) 的一组实基。对任意单位 \(u\)，把 \(L(u)\) 在这组实基下的每个坐标减去其整数部分，相当于将 \(u\) 除以候选单位的一些整数次幂。所得单位 \(v\) 满足
+\[
+	L(v)=\sum_{j=1}^r t_jL(u_j),\quad 0\le t_j<1,
+	\qquad
+	\lvert\sigma_i(v)\rvert\le\prod_{j=1}^r\max\{1,\lvert\sigma_i(u_j)\rvert\}.
+\]
+因此只须在右端给出的有界区域中枚举整元。具体地，可将每个上界换成更大的有理数，用整基的实坐标矩阵的逆算出每个整基坐标的上下界。逐个枚举这些范围内的整数坐标，并用范数等于 \(\pm1\) 筛出单位。
+
+\ProseParagraphBreak
+
+怎样检验枚举出的单位 \(v\) 能否写成 \(\zeta\prod_j u_j^{m_j}\)？在 \(L(v)\) 和各列 \(L(u_j)\) 中删去同一个坐标，所得方程组的解若不是整数向量，就没有这种表示。为避免把近似值误当作整数，可用包含真值的区间求解。由于系数矩阵的行列式已与零隔开，每个 \(m_j\) 都落在一个有界区间内。对区间内的有限多组整数指数，逐组用整基下的精确乘法检验 \(v\prod_j u_j^{-m_j}\) 是否为单位根。这个检验也是有限的。所有单位根的嵌入值的绝对值都是 \(1\)，故都已列入上一步的枚举。若列出 \(N\) 个单位，则单位根群的阶至多为 \(N\)，只须检查所求元素的前 \(N\) 个正整数次幂中是否有 \(1\)。
+
+\ProseParagraphBreak
+
+若每个枚举出的单位都有这样的表示，则每个陪集都有代表属于候选子群，故指数为 \(1\)。对 \(S\)-单位，还可先用\cref{n1:thm:s-unit-exact}算出允许的赋值格，给出其一组基的提升，再与已核验的普通单位合在一起。
+
+\begin{example}\label{n1:exm:s-unit-certificate-five}
+	取 \(K=\mathbb Q(\sqrt5)\)，仍写 \(\varepsilon=(1+\sqrt5)/2\)，并令 \(S=\{(2)\}\)。由\cref{n1:exm:fundamental-unit-five}，\(A/2A\) 为四元素域，故 \((2)\) 本身就是素理想，且 \(v_{(2)}(2)=1\)。由同一例的迹不等式，普通单位已确认为 \(\pm\varepsilon^j\)。给定任意 \(S\)-单位 \(u\)，以 \(k=v_{(2)}(u)\) 消去 \(2^k\)，所余为普通单位。因此
+	\[
+		U_S=\{\pm2^k\varepsilon^j:k,j\in\mathbb Z\}.
+	\]
+	模去单位根 \(\{\pm1\}\) 后，\(2,\varepsilon\) 的像构成一组基。两个候选 \(2\varepsilon,2/\varepsilon\) 在这组基下的指数列分别为 \((1,1)^{\mathsf T}\)、\((1,-1)^{\mathsf T}\)。两列线性无关，但行列式为 \(-2\)。即使加入全部单位根，它们也只生成指数为 \(2\) 的子群。例如要使 \((2\varepsilon)^a(2/\varepsilon)^b\) 与 \(\varepsilon\) 至多相差一个符号，须有 \(a+b=0,\ a-b=1\)，这两个方程没有公共整数解。
+\end{example}

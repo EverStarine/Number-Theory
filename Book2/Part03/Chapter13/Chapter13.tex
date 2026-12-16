@@ -1,0 +1,270 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1806 行。
+
+\chapter{不完全特征和}
+\label{n2:ch:13}
+\BookChapterNumber{n2:ch:13}
+
+\begin{chapterabstract}
+ 非主 Dirichlet 特征在一个完整周期上的和为零，截取较短的一段后却可能很大。本章先将区间中各剩余类的出现次数作有限 Fourier 展开，再用 Gauss 和证明 Pólya--Vinogradov 不等式。对模素数 \(p\) 的非主特征，Burgess 方法把原区间作若干次短平移，利用乘法性将平移平均写成同一个短和函数在有限域各点取值的加权和。估计这个函数的高阶矩，可以在区间长度达到 \(p^{1/4+\delta}\)（\(\delta>0\) 固定）时证明抵消。这种估计既能限制最小二次非剩余的大小，也能给出素数导子 Dirichlet \(L\) 函数的中心值上界。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+  \item 由区间的 Fourier 展开求对偶权，辨明平均起点与平均特征各自给出的二次矩。
+  \item 用本原 Gauss 和证明 Pólya--Vinogradov 界，并按导子处理非本原特征。
+  \item 在 Burgess 证明中计数重合的剩余类和退化元组，选择平移参数，完成对区间长度的归纳。
+  \item 从短区间和的幂次节省推出最小二次非剩余的上界和素数导子 Dirichlet \(L\) 函数中心值的次凸界。
+ \end{itemize}
+\end{learninggoals}
+
+给定一个奇素数 \(p\)，要比较一段连续整数里非零二次剩余和二次非剩余的个数，可以给前者记 \(1\)，后者记 \(-1\)，给 \(p\) 的倍数记 \(0\)。将这些值相加，就得到个数之差。在一个完整周期内，非零二次剩余和二次非剩余一样多。但如果手边的区间比一个周期短，正项和负项还能互相抵消吗？
+
+\ProseParagraphBreak
+
+若 \(-1\) 模 \(p\) 是二次非剩余，把不被 \(p\) 整除的整数换成它的相反数，就会翻转符号。这便于构造一正一负的两段和。例如取 \(p=23\)，模 \(23\) 的单位群有 \(22\) 个元素。若某个元素的平方为 \(-1\)，它的阶就等于 \(4\)，但 \(4\) 不整除 \(22\)。再检查最靠近 \(0\) 的四个正整数：\(1,4\) 本身就是平方，另外 \(5^2\equiv2,\ 7^2\equiv3\pmod{23}\)，因此 \(1,2,3,4\) 都是二次剩余，四个特征值之和为 \(4\)。它们的相反数在模 \(23\) 下是 \(19,20,21,22\)，每项的符号都翻转，和为 \(-4\)。当 \(p\) 增大时，区间要有多长，才能对每个起点都保证有抵消？
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:03}已经算出本原特征在每个加性频率上的 Gauss 和。对不足一个周期的区间，将它所占剩余类的示性函数展开成加性特征的线性组合，就能从这些完全和计算区间上的和。所得上界约为 \(\sqrt p\log p\)。区间比 \(\sqrt p\) 还短时，逐项取绝对值得到的界反而更小。为处理更短的区间，Burgess 方法把起点稍作平移。每次平移只改动两端各一小段，因此可以用这些小段的和估计平移带来的误差。再利用特征的乘法性，就能将许多平移的和一起估计。
+
+\input{Part03/Chapter13/Section1301}
+\input{Part03/Chapter13/Section1302}
+\input{Part03/Chapter13/Section1303}
+\input{Part03/Chapter13/Section1304}
+
+\begin{chaptersummary}
+ 对模 \(q\) 的本原非主特征 \(\chi\)，区间核在零频率的值为 \(K_H(0)=H\)，但相应的 Gauss 和 \(G_\chi(0)\) 是零。在非零频率上，\(|K_H(a)|\le q/(2|a|_q)\)。将这些上界相加得到 \(O(q\log q)\)，再乘以 Fourier 反演中的因子 \(|\tau(\chi)|/q=q^{-1/2}\)，便得到 Pólya--Vinogradov 界。对非本原的非主特征，先求诱导它的本原特征在同一区间上的和。若模数比导子多出某些素因子，还须删去相应的倍数。用容斥处理这些项，仍可得到 \(O(\sqrt q\log q)\) 的上界。
+
+ \ProseParagraphBreak
+
+ 对模素数 \(p\) 的非主特征，Burgess 方法用乘积 \(ab\) 作短平移。按 \(n/a\bmod p\) 归类后，许多对 \((a,n)\) 可能给出同一个剩余类，其重数由一个二次矩控制。对 \(1\le b\le B\) 的短和则用 \(2r\) 次矩。在这次展开中，至多 \(O_r(B^r)\) 个元组使对应的有理函数成为 \(d\) 次幂，其中 \(d\) 是特征的阶。其余元组的完全和有 Weil 型平方根界。让两类贡献同阶，再以归纳法估计两端的短区间，就得到对任意起点成立的 Burgess 界。
+
+ \ProseParagraphBreak
+
+ 固定 \(\delta>0\)，令 \(p\to\infty\)。对模 \(p\) 的非主特征，若 \(H\ge p^{1/4+\delta}\)，则区间和的模与 \(H\) 之比为 \(O_\delta(p^{-c_\delta})\)，其中 \(c_\delta>0\)。若不超过 \(y\) 的素数全是二次剩余，由它们组成的整数的二次特征值也都为 \(1\)。估计这些整数所占的比例，就能把最小二次非剩余的指数降到 \(1/(4\sqrt e)+\varepsilon\)。在近似函数方程中，要把 \(r=2\) 的短和估计用于带权的两段和。对自然长度约为 \(\sqrt p\) 的区段，权 \(n^{-1/2}\) 将 \(7/16+\varepsilon\) 的无权指数降为中心值估计中的 \(3/16+\varepsilon\)。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:half-period-character}
+ 设 \(q\ge3\) 为奇数，\(\chi\bmod q\) 为非主特征。证明若 \(\chi(-1)=1\)，则 \(S_\chi(0,(q-1)/2)=0\)。若 \(\chi(-1)=-1\)，此结论是否仍成立？给出计算依据。
+\end{exercise}
+\begin{solution}
+ 令 \(m=(q-1)/2\)。将全周期中的非零类配成 \(n,q-n\)，其中 \(1\le n\le m\)。因为 \(\chi(q-n)=\chi(-1)\chi(n)\) 在非单位处也成立，全周期的和等于 \((1+\chi(-1))S_\chi(0,m)\)。非主特征的全周期和为零。若 \(\chi(-1)=1\)，这个等式便是 \(2S_\chi(0,m)=0\)。若 \(\chi(-1)=-1\)，每一对的两项已经相消，半周期的和仍可能非零。例如模 \(7\) 的非零平方只有 \(1,2,4\)，故二次特征满足 \(\chi(-1)=-1\)。它在 \(1,2,3\) 上依次取 \(1,1,-1\)，半周期和等于 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:interval-kernel-many-periods}
+ 对任意长的区间，写 \(H=bq+h,\ 0\le h<q\)。分别利用剩余类的重数和非零频率的周期性，求出 \(\sum_{a\bmod q}|K_H(a)|^2\)。
+\end{exercise}
+\begin{solution}
+ \(w_{0,H}\) 在 \(h\) 个剩余类上为 \(b+1\)，在其余 \(q-h\) 个类上为 \(b\)，因此 Parseval 等式给出
+ \[
+ \sum_{a\bmod q}|K_H(a)|^2
+     =q\bigl[h(b+1)^2+(q-h)b^2\bigr]
+     =q^2b^2+2qbh+qh .
+ \]
+ 另一方面，对 \(a\ne0\bmod q\)，在 \(K_H(a)\) 中删去 \(b\) 个整周期得 \(K_h(a)\)，而 \(K_H(0)=H\)。因此所求亦等于 \(H^2+qh-h^2\)，展开后与上式一致。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:interval-character-covariance}
+ 设 \(\chi\) 是模素数 \(p\) 的非主特征，\(0\le H,K\le p\) 为整数，\(d\in\mathbb Z\)。以 \(I,J\) 分别表示 \(1,\ldots,H\) 与 \(d+1,\ldots,d+K\) 在 \(\mathbb F_p\) 中的像。求
+ \(\sum_{M\bmod p} S_\chi(M,H)\overline{S_\chi(M+d,K)}\)。在 \(p=11,H=4,K=5,d=8\) 时求其值。
+\end{exercise}
+\begin{solution}
+ 展开后，对每一对 \(i\in I,j\in J\) 要计算 \(C(i,j)=\sum_{M\bmod p}\chi(M+i)\overline{\chi(M+j)}\)。当 \(i=j\) 时，恰有 \(p-1\) 项为 \(1\)。当 \(i\ne j\) 时，删去零项 \(M=-j\)。当 \(M+j\) 遍历非零类时，其逆也遍历全部非零类，因此 \((M+i)/(M+j)=1+(i-j)/(M+j)\) 遍历 \(1\) 以外的所有类，其中 \(M=-i\) 给出 \(0\)。从完整特征和 \(0\) 中减去 \(\chi(1)=1\)，得 \(C(i,j)=-1\)。故总和是
+ \[
+   (p-1)|I\cap J|-(HK-|I\cap J|)=p|I\cap J|-HK .
+ \]
+ 在给定的例子中 \(J=\{9,10,0,1,2\}\)，和 \(I\) 的公共点为 \(1,2\)，所以总和等于 \(22-20=2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:interval-maximal-translate}
+ 设 \(\chi\) 是模素数 \(p\) 的非主特征，整数 \(H\) 满足 \(1\le H\le p\)。证明
+ \[
+ \sum_{M\bmod p}\max_{1\le h\le H}|S_\chi(M,h)|^2\ll pH(\log(2H))^2 .
+ \]
+ 最大值中的 \(h\) 允许随起点 \(M\) 改变。
+\end{exercise}
+\begin{solution}
+ 取最小的 \(N=2^k\ge H\)，于是 \(N<2H\)。把 \((0,N]\) 依次二等分。对每个 \(0\le j\le k\)，长度为 \(2^j\) 的各段为 \((\nu2^j,(\nu+1)2^j]\)，其中 \(0\le\nu<N/2^j\)。按 \(h\) 的二进制展开，从长到短拼出 \((0,h]\)。拼接长为 \(2^j\) 的一段时，已拼好的长度是 \(2^j\) 的倍数，所以这段必在上述分割中。每种长度至多取一次，一共至多用 \(k+1\) 段。对固定 \(M\)，先用 Cauchy--Schwarz，再把所选各段特征和的模平方之和扩大到所有区间，得
+ \[
+ \max_{h\le H}|S_\chi(M,h)|^2
+ \le (k+1)\sum_{j=0}^k\sum_{\nu=0}^{N/2^j-1}
+                |S_\chi(M+\nu2^j,2^j)|^2 .
+ \]
+ 对 \(M\bmod p\) 求和时，把起点加上 \(\nu2^j\) 只会重排模 \(p\) 的全部起点。一个长度为 \(L=2^j\) 的区间可以先删去完整周期，只留长度 \(l\)（\(0\le l<p\)）。由式\eqref{n2:eq:interval-translate-moment}，该区间的特征和对所有起点取模平方后相加，结果为 \(l(p-l)\le pL\)。每种长度 \(2^j\) 含有 \(N/2^j\) 个区间，所以合计至多为 \(pN\)。再对 \(j=0,\ldots,k\) 求和，并乘上 Cauchy--Schwarz 给出的因子 \(k+1\)，得到 \(pN(k+1)^2\ll pH(\log(2H))^2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:interval-imprimitive-spectrum}
+ 将模 \(4\) 的非主特征 \(\chi_4\) 诱导到模 \(16\)，所得特征记为 \(\chi\)。求所有 \(G_\chi(a)=\sum_{n\bmod16}\chi(n)e_{16}(an)\)，并指出把本原 Gauss 和公式直接用于 \(\chi\) 会在哪些频率上出错。
+\end{exercise}
+\begin{solution}
+ 两个模数的非单位都是偶数，因此 \(\chi(n)=\chi_4(n)\) 对每个 \(n\) 成立。写 \(n=j+4t,\ 0\le j,t<4\)，内和 \(\sum_t e_4(at)\) 在 \(4\nmid a\) 时为零，在 \(a=4b\) 时为 \(4\)。于是
+ \[
+    G_\chi(4b)=4\sum_{j\bmod4}\chi_4(j)e_4(bj)
+     =4\bigl(e_4(b)-e_4(3b)\bigr)=8i\,\chi_4(b).
+ \]
+ 因此 \(G_\chi(a)\) 只在 \(a\equiv4,12\bmod16\) 时非零。特别地，\(\tau(\chi)=G_\chi(1)=0\)，若照搬 \(G_\chi(a)=\bar\chi(a)\tau(\chi)\)，这两个非单位频率上的值都会丢失。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pv-additively-twisted}
+ 设 \(\chi\) 是模素数 \(p\) 的非主特征，\(b,M\in\mathbb Z\)。证明对整数 \(0\le H\le p\) 有
+ \[
+  \left|\sum_{M<n\le M+H}\chi(n)e_p(bn)\right|\ll\sqrt p\log(2p)
+ \]
+ 且隐常数为绝对常数。举例说明将长度限制去掉以后会发生什么。
+\end{exercise}
+\begin{solution}
+ 在式\eqref{n2:eq:interval-completion-general}中取 \(f(n)=\chi(n)e_p(bn)\)，则 \(G_f(a)=G_\chi(a+b)\)，故每个频率上的振幅都至多为 \(\sqrt p\)。零频率项的模至多为 \(H/\sqrt p\le\sqrt p\)，其他项用式\eqref{n2:eq:pv-interval-harmonic}，总计为 \(O(\sqrt p\log(2p))\)。若 \(b=1,H=kp\)，每个完整周期的和都是 \(\tau(\chi)\)，所以全和的模等于 \(k\sqrt p\)。随着 \(k\) 增大，上界不能再与长度无关。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pv-interval-smoothing}
+ 设 \(\chi\) 是模 \(q\) 的本原非主特征，\(M\in\mathbb Z\)，整数 \(H,J\) 满足 \(1\le H,J\le q\)。证明
+ \[
+ \left|\frac1J\sum_{t=0}^{J-1}S_\chi(M+t,H)\right|
+       \le\sqrt{\frac{qH}{J}} .
+ \]
+ 当 \(J=H\) 时，对数因子消失。写出由此还原原区间和时要加回的端点误差。
+\end{exercise}
+\begin{solution}
+ 在式\eqref{n2:eq:pv-primitive-completion}中平均平移，相当于把每一项乘以 \(J^{-1}\sum_{t=0}^{J-1}e_q(-at)\)，该因子的模为 \(|K_J(a)|/J\)。由 \(|\tau(\chi)|=\sqrt q\)，扩大至全体频率后得
+ \[
+ \left|\frac1J\sum_{t=0}^{J-1}S_\chi(M+t,H)\right|
+ \le\frac1{J\sqrt q}\sum_{a\bmod q}|K_H(a)K_J(a)|
+ \le \frac{(qH)^{1/2}(qJ)^{1/2}}{J\sqrt q}.
+ \]
+ 末步用 Cauchy--Schwarz 和两个区间核的 Parseval 等式。逐一比较原区间与平移区间，式\eqref{n2:eq:character-shift-ends}给出的平均误差至多为 \(J^{-1}\sum_{t=0}^{J-1}2t=J-1\)。当 \(J=H\) 时，平移平均的上界为 \(\sqrt q\)，还原到原区间后，所得上界为 \(\sqrt q+H-1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:burgess-exact-collisions}
+ 在 Burgess 平移平均中取 \(M=0,\ A=H=m\)，其中 \(m\) 为正整数，\(m^2<p\)。证明原像重数的平方和有精确表达式
+ \[
+   \sum_{x\in\mathbb F_p}\nu(x)^2
+     =m^2+2\sum_{v=2}^m\varphi(v)\left\lfloor\frac mv\right\rfloor^2 .
+ \]
+ 解释约数和在重数引理中出现的原因。
+\end{exercise}
+\begin{solution}
+ 因 \(a,n\) 均在 \([1,m]\)，交叉乘积小于 \(p\)。所以两个分数 \(n/a,n'/a'\) 模 \(p\) 相同，当且仅当它们作为有理数相等。将一个分数约分成 \(u/v'\)，并令 \(v=\max(u,v')\)。它的所有原像都形如 \((n,a)=k(u,v')\)，故重数为 \(\lfloor m/v\rfloor\)。当 \(v=1\) 时只有 \(1/1\)，贡献 \(m^2\)。当 \(v\ge2\) 时，可以令分子或分母等于 \(v\)，另一个取 \(1\) 至 \(v-1\) 中与 \(v\) 互素的数，两者合有 \(2\varphi(v)\) 种。逐项平方相加便得公式。
+
+ 对一般区间，\cref{n2:lem:burgess-collisions}用两个分母的最大公因数控制重数。再用 \(\sum_{d\mid a,\,d\mid a'}d\) 估计 \((a,a')\)。固定较大的分母 \(v\) 后，对每个 \(d\mid v\)，另一个分母若也要被 \(d\) 整除，就有 \(\lfloor v/d\rfloor\) 种取法。因此除以 \(v\) 后，便出现 \(\sum_{d\mid v}d\lfloor v/d\rfloor/v=\sum_{d\mid v}1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:burgess-exceptional-fourth}
+ 设 \(\chi\) 为模素数 \(p\) 的 \(d\) 阶特征，\(d>1\)，且 \(B\subset\mathbb{F}_p\) 有 \(V\) 个元素。展开 \(\sum_{x\bmod p}|\sum_{b\in B}\chi(x+b)|^4\)。分别在 \(d>2\) 和 \(d=2\) 时，求使有理函数
+ \[
+   \frac{(X+b_1)(X+b_2)}{(X+b_3)(X+b_4)}
+ \]
+ 约分后成为 \(d\) 次幂的有序四元组数，并求这些四元组对四阶矩的总贡献。
+\end{exercise}
+\begin{solution}
+ 沿用\subsecref{n2:subsec:1303:03}中的记号，取 \(r=2\)，展开四阶矩得 \(\sum_{\boldsymbol b\in B^4} C(\boldsymbol b)\)。对每个 \(b\in B\)，记 \(m_b\) 为它在前两位的出现次数减去在后两位的出现次数。每个不同的 \(b\) 给出不同的一次因子，且首项系数均为 \(1\)，故所求条件等价于 \(d\mid m_b\) 对所有 \(b\) 成立。若 \(d>2\)，由 \(|m_b|\le2\) 得 \(m_b=0\)。当 \(b_1=b_2\) 时四项全同，有 \(V\) 组。当 \(b_1\ne b_2\) 时，后两位须为前两位的一种排列，有 \(2V(V-1)\) 组，共 \(2V^2-V\) 组。
+
+ 若 \(d=2\)，则每个值的总出现次数须为偶数。除 \(V\) 组全同的四元组外，还可从 \(B\) 中任选两个不同的值，各用两次。为其中一个值选定两个位置，得 \(\binom V2\binom42=3V(V-1)\) 组，共 \(3V^2-2V\) 组。上述两种情形下，每个退化元组对应的被加项含有四个特征因子，遇到任一 \(x=-b_j\) 就取值 \(0\)。在其余点，该项为一个非零 \(d\) 次幂的特征值，等于 \(1\)。因此总贡献在 \(d>2\) 时为 \(V(p-1)+2V(V-1)(p-2)\)，在 \(d=2\) 时为 \(V(p-1)+3V(V-1)(p-2)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:burgess-progression}
+ 设 \(p\) 为素数，\(\chi\) 为模 \(p\) 的非主特征，\(a,b,M\) 为整数，\(H\) 为正整数。证明当 \(p\nmid b\) 时，对 \(\sum_{M<j\le M+H}\chi(a+bj)\) 有与式\eqref{n2:eq:burgess-prime-bound}相同的上界，且常数与 \(a,b\) 无关。当 \(p\mid b\) 时求此和的准确值。
+\end{exercise}
+\begin{solution}
+ 若 \(p\nmid b\)，取整数 \(c\equiv ab^{-1}\pmod p\)。对每个整数 \(j\) 均有 \(\chi(a+bj)=\chi(b)\chi(c+j)\)，在 \(p\mid c+j\) 时两边都为零。所求和即 \(\chi(b)S_\chi(M+c,H)\)。由 \(|\chi(b)|=1\) 及\cref{n2:thm:burgess-prime}，它的绝对值为 \(O_{r,\varepsilon}(H^{1-1/r}p^{(r+1)/(4r^2)+\varepsilon})\)，其中 \(r\ge2\) 为整数，\(\varepsilon>0\)。若 \(p\mid b\)，每一项均为 \(\chi(a)\)，总和为 \(H\chi(a)\)。它在 \(p\mid a\) 时等于零，在 \(p\nmid a\) 时绝对值等于 \(H\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:burgess-explicit-saving}
+ 给定 \(0<\delta\le 3/4\)，令 \(s_\delta=\delta^2/(1+2\delta)\)。证明对每个 \(\varepsilon>0\)、每个素数 \(p\)、每个模 \(p\) 的非主特征 \(\chi\)、每个整数起点 \(M\) 和所有满足 \(p^{1/4+\delta}\le H\le p\) 的整数长度，一致地有
+ \[
+     |S_\chi(M,H)|\ll_{\delta,\varepsilon}H p^{-s_\delta+\varepsilon}.
+ \]
+\end{exercise}
+\begin{solution}
+ 式\eqref{n2:eq:burgess-prime-bound}除以 \(H\) 后，利用长度下界得到 \(O_{r,\varepsilon}(p^{-\Delta_r+\varepsilon})\)，其中 \(\Delta_r=\delta/r-1/(4r^2)\)。若 \(0<\delta<1/2\)，取 \(r=\lceil1/(2\delta)\rceil\)。此时 \(r\ge2\)，且 \(1/(2\delta)\le r\le (1+2\delta)/(2\delta)\)，故
+ \[
+      \Delta_r\ge\frac{\delta}{2r}\ge\frac{\delta^2}{1+2\delta}.
+ \]
+ 若 \(1/2\le\delta\le3/4\)，取 \(r=2\)，则 \(\Delta_2-s_\delta=(6\delta-1)/(16(1+2\delta))\ge0\)。两种取法都只依赖于 \(\delta\)。取 \(\varepsilon<s_\delta\) 即有严格的幂次节省。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:burgess-subgroup-cosets}
+ 设 \(p\) 为素数，\(G\subset\mathbb{F}_p^\times\) 为指数 \(k\) 的子群，\(a\in\mathbb{F}_p^\times\)。记 \(I=(M,M+H]\cap\mathbb Z\)，其中 \(M\) 为整数，\(H\) 为正整数。证明
+ \[
+   \#\{n\in I:n\bmod p\in aG\}
+   =\frac{\#\{n\in I:p\nmid n\}}{k}
+      +O_{r,\varepsilon}\!\left(\frac{k-1}{k}
+        H^{1-1/r}p^{(r+1)/(4r^2)+\varepsilon}\right)
+ \]
+ 对 \(r\ge2\)、\(\varepsilon>0\) 成立，其中 \(r\) 为整数。沿用\cref{n2:ex:burgess-explicit-saving}的记号，说明若 \(p^{1/4+\delta}\le H\le p\)、\(0<2\varepsilon<s_\delta\) 且 \(k\le p^{s_\delta-2\varepsilon}\)，则对充分大的 \(p\)，每个陪集都在 \(I\) 中出现。
+\end{exercise}
+\begin{solution}
+ 取 \(\mathbb{F}_p^\times\) 的生成元 \(g\)。因 \(G=\langle g^k\rangle\)，由 \(\psi(g)=\exp(2\pi i/k)\) 给出的特征满足 \(\ker\psi=G\)。将 \(\psi^j\)（包括主特征 \(\psi^0\)）在 \(p\) 的倍数处延拓为零。有限几何级数给出
+ \[
+    \boldsymbol{1}_{aG}(n\bmod p)
+      =\frac1k\sum_{j=0}^{k-1}\overline{\psi^j(a)}\,\psi^j(n).
+ \]
+ 对 \(n\in I\) 求和，\(j=0\) 给出题中的主项，其余 \(k-1\) 项由\cref{n2:thm:burgess-prime}一致估计，得到第一个公式。在指定长度范围内，\cref{n2:ex:burgess-explicit-saving}把误差估为 \(O_{\delta,\varepsilon}(Hp^{-s_\delta+\varepsilon})\)。因 \(H\le p\)，区间中至多有一个 \(p\) 的倍数，主项至少为 \((H-1)/k\)。误差与主项之比为 \(O_{\delta,\varepsilon}(kp^{-s_\delta+\varepsilon})=O_{\delta,\varepsilon}(p^{-\varepsilon})\)，对所有陪集同时趋于零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:burgess-least-outside-subgroup}
+ 设 \(p\) 为素数，\(G\) 为 \(\mathbb{F}_p^\times\) 的真子群，记 \(m(G)\) 为满足 \(1\le n<p\) 且 \(n\bmod p\notin G\) 的最小整数。证明 \(m(G)\) 是素数，并对每个 \(\varepsilon>0\) 证明
+ \[
+     m(G)\ll_\varepsilon p^{1/(4\sqrt e)+\varepsilon}.
+ \]
+ 若 \([\mathbb{F}_p^\times:G]\ge3\)，证明可将指数中的 \(1/(4\sqrt e)\) 改为 \(1/(4e^{2/3})\)，且隐含常数与 \(G\) 无关。
+\end{exercise}
+\begin{solution}
+ 真子群漏掉至少一个非零剩余类，故最小值存在，且 \(m(G)>1\)。若它为合数，写成两个严格较小的正因子的乘积，则两因子的剩余类均属于 \(G\)，乘积的剩余类也属于 \(G\)，矛盾。因此 \(m(G)\) 为素数。
+
+ 对一般真子群取 \(k_0=2\)，对指数至少为 \(3\) 的子群取 \(k_0=3\)。置 \(u_0=\exp(1-1/k_0)\)，在这两种情形下均有 \(1<u_0<2\)。先取 \(1<u<u_0\) 足够接近 \(u_0\)，再取 \(\theta>1/4\) 足够接近 \(1/4\)，使 \(\theta<1\) 且 \(\theta/u<1/(4u_0)+\varepsilon\)。令 \(x=\lfloor p^\theta\rfloor\)，\(y=x^{1/u}\)。取 \(\delta=(\theta-1/4)/2\)，则 \(p\) 充分大时 \(p^{1/4+\delta}\le x<p\)。
+
+ 记 \(k=[\mathbb F_p^\times:G]\ge k_0\)。对 \(I=(0,x]\cap\mathbb Z\)、\(a=1\) 用\cref{n2:ex:burgess-subgroup-cosets}的计数公式，其中无须限制 \(k\) 的上界。取 \(0<\eta<s_\delta\)，由\cref{n2:ex:burgess-explicit-saving}，计数为 \(x/k+O_{\delta,\eta}(xp^{-s_\delta+\eta})\)，故至多为 \(x/k_0+o(x)\)，误差对各个 \(G\) 一致。
+
+ 若 \(m(G)>y\)，则每个不超过 \(y\) 的素数都落在 \(G\) 中，于是 \(\Psi(x,y)\) 所计的全部整数也落在 \(G\) 中。由式\eqref{n2:eq:burgess-smooth-proportion}，这些整数在 \([1,x]\) 中所占比例趋于 \(1-\log u>1/k_0\)，与上述计数矛盾。故 \(m(G)\le y\le p^{\theta/u}\)。将有限个较小的 \(p\) 并入常数，分别代入 \(u_0=\sqrt e\) 和 \(u_0=e^{2/3}\) 即得两界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:burgess-central-block-exponents}
+ 设 \(p\) 为奇素数，\(\chi\) 为模 \(p\) 的非主特征，\(N=\lfloor\sqrt p\rfloor\)。对 \(\psi=\chi,\bar\chi\) 分别考察 \(S_\psi(N,h)\)，其中 \(1\le h\le N\)。在中心点近似函数方程中，对应的一个区段为
+ \[
+    \sum_{N<n\le2N}\frac{\psi(n)V(n)}{\sqrt n},
+    \qquad |V(y)|+|yV'(y)|\ll1\quad(N\le y\le2N).
+ \]
+ 分别求固定 \(r\ge2\) 的 Burgess 界给无权部分和与上述加权区段带来的 \(p\) 指数，并说明哪个整数 \(r\) 最好。比较这两处估计各自比逐项取绝对值节省了多少。
+\end{exercise}
+\begin{solution}
+ 特征与共轭特征都是非主特征。在式\eqref{n2:eq:burgess-prime-bound}中用 \(h\le N\le\sqrt p\)，两者的所有部分和都为 \(O_{r,\varepsilon}(p^{E_r+\varepsilon})\)，其中
+ \[
+    E_r=\frac12\left(1-\frac1r\right)+\frac{r+1}{4r^2}
+        =\frac12-\frac{r-1}{4r^2}.
+ \]
+ 权 \(g(y)=V(y)y^{-1/2}\) 满足 \(|g(2N)|+\int_N^{2N}|g'(y)|\,\mathrm dy\ll N^{-1/2}\ll p^{-1/4}\)。这里用了 \(g'(y)=V'(y)y^{-1/2}-V(y)y^{-3/2}/2\)，故 \(|g'(y)|\ll y^{-3/2}\)。部分求和后，加权区段的指数降为 \(E_r-1/4\)；对偶区段前的根数模为 \(1\)，估计相同。由于
+ \[
+    E_r-E_2=\frac{(r-2)^2}{16r^2},
+ \]
+ 两个指数均在 \(r=2\) 时最小，依次为 \(7/16\) 和 \(3/16\)，各自另有任意小的 \(\varepsilon\)。若要求对 \(1\le h\le N\) 一致，逐项估计分别给出 \(N\ll p^{1/2}\) 与 \(N^{1/2}\ll p^{1/4}\)，两处的指数均节省了 \(1/16\)（扣除 \(\varepsilon\)）。对单独一个很小的 \(h\)，直接取上界 \(h\) 可能更好。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:burgess-smooth-twist}
+ 设 \(p\) 为素数，\(\chi\) 为模 \(p\) 的非主特征，\(1\le H\le X\) 为整数，\(w\in C^1([0,1])\)。记 \(u_n=(n-X)/H,\ \lambda=H/X\)，并在区间 \(X<n\le X+H\) 上定义
+ \[
+    D(t)=\sum_n\chi(n)w(u_n)n^{-it},\qquad
+    A_j=\sum_n\chi(n)u_n^j w(u_n)\quad(j=0,1).
+ \]
+ 令 \(B=H^{1-1/r}p^{(r+1)/(4r^2)+\varepsilon}\)，其中 \(r\ge2\) 为整数且 \(\varepsilon>0\)。证明对实数 \(t\) 有 \(D(t)\ll_{r,\varepsilon,w}(1+|t|\lambda)B\)。进一步证明以下一次展开
+ \[
+    D(t)=X^{-it}(A_0-it\lambda A_1)
+          +O_{r,\varepsilon,w}\bigl((|t|+t^2)\lambda^2B\bigr).
+ \]
+\end{exercise}
+\begin{solution}
+ 对每个 \(b\in C^1([0,1])\)，用\cref{n2:thm:burgess-prime}估计从 \(X\) 开始、长度不超过 \(H\) 的所有部分和，再作部分求和，得
+ \[
+   \left|\sum_{X<n\le X+H}\chi(n)b(u_n)\right|
+       \ll_{r,\varepsilon}B
+          \left(|b(1)|+\int_0^1|b'(u)|\,\mathrm du\right).
+ \]
+ 令 \(f(u)=(1+\lambda u)^{-it}\)，则 \(n^{-it}=X^{-it}f(u_n)\)，且 \(|f|=1,\ |f'|\le |t|\lambda\)。将 \(b=wf\) 代入上式即得第一界。再令 \(R(u)=f(u)-1+it\lambda u\)，有 \(R(0)=R'(0)=0\)，且
+ \[
+    |R''(u)|=|(-it)(-it-1)|\lambda^2(1+\lambda u)^{-2}
+       \le (|t|+t^2)\lambda^2 .
+ \]
+ 积分两次可知 \(\|R\|_\infty+\|R'\|_\infty\ll (|t|+t^2)\lambda^2\)。在部分求和式中取 \(b=wR\) 即得余项估计。对固定 \(t\)，提出 \(X^{-it}\) 并保留一次项后，余项相对于 \(B\) 多出因子 \((H/X)^2\)。
+\end{solution}

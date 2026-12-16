@@ -1,0 +1,170 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 1.1 整数的整除
+% 纲要位置：数论计划纲要.md，第 107 行。
+
+\section{整数的整除}
+\label{n1:sec:0101}
+
+把长 \(198\) 和 \(252\) 的两条线段切成一样长的小段，每小段的长度取正整数，两条线段恰好都切完。每小段最长能有多长？因为每小段的长度必须同时整除 \(198\) 和 \(252\)，所求的正是约分时要找的最大公因子。
+
+\ProseParagraphBreak
+
+同样两个数若表示两项活动各自重复的周期，问题就变了。设两项活动都在时刻 \(0\) 开始，下一次同时开始时，经过的时间必须既是 \(198\) 的倍数，又是 \(252\) 的倍数。我们要找的是这两个数的最小正公倍数。
+
+% 纲要位置：数论计划纲要.md，第 109 行。
+\subsection{整数的整除与良序性}
+\label{n1:subsec:0101:01}
+
+本书用 \(\mathbb Z\) 表示整数集，用 \(\mathbb N\coloneqq\{0,1,2,\ldots\}\) 表示自然数集，用 \(\mathbb Z_{>0}\) 表示正整数集。\symidx{\(\mathbb Z\)：整数集}\symidx{\(\mathbb N\)：含零的自然数集}\symidx{\(\mathbb Z_{>0}\)：正整数集}
+
+\begin{definition}\label{n1:def:divisibility}
+	设 \(a,b\in\mathbb Z\)。如果存在 \(k\in\mathbb Z\) 使 \(b=ak\)，就称 \(a\) \term[zhengchu]{整除}[divisibility] \(b\)，记作 \(a\mid b\)。这时也称 \(a\) 为 \(b\) 的\term[yinzi]{因子}[divisor]，\(b\) 为 \(a\) 的\term[beishu]{倍数}[multiple]。\symidx{\(a\mid b\)：\(a\) 整除 \(b\)}
+\end{definition}
+
+例如，\(4\mid -12\)，因为 \(-12=4(-3)\)。每个整数 \(a\) 都整除 \(0\)，因为 \(0=a\cdot0\)。\(0\) 只整除 \(0\)，因为 \(0\) 的任何倍数都是 \(0\)。若 \(a\mid b\) 且 \(b\ne0\)，则在 \(b=ak\) 中，整数 \(k\) 的绝对值至少为 \(1\)，所以 \(|a|\le |b|\)。整除关系可以传递：若 \(a\mid b\) 且 \(b\mid c\)，写成 \(b=ak\)、\(c=b\ell\)，就有 \(c=a(k\ell)\)，故 \(a\mid c\)。
+
+\ProseParagraphBreak
+
+若整数 \(d\) 同时整除 \(a,b\)，就称 \(d\) 为它们的公因子。将 \(a,b\) 写成 \(du,dv\)，其中 \(u,v\in\mathbb Z\)。任取整数 \(x,y\)，都有
+\[
+	ax+by=d(ux+vy).
+\]
+形如 \(ax+by\) 的数称为 \(a,b\) 的\term[zhengshuxianxingzuhe]{整数线性组合}[integer linear combination]。上式说明，\(a,b\) 的每个公因子都整除它们的每个整数线性组合。
+
+\ProseParagraphBreak
+
+自然数的\term[liangxuxing]{良序性}[well-ordering principle]是指每个非空的自然数子集都有最小元。这个性质可以用来说明\term[shuxueguinafa]{数学归纳法}[mathematical induction]为什么成立。设已经证明某个性质对 \(0\) 成立，并且只要它对 \(n\) 成立，就对 \(n+1\) 成立。假如仍有不满足该性质的自然数，由良序性可取其中最小的一个 \(m\)。因为 \(0\) 满足该性质，所以 \(m>0\)。依据 \(m\) 的最小性，\(m-1\) 满足该性质，再用递推步便得 \(m\) 也满足，矛盾。这是\term[fanzhengfa]{反证法}[proof by contradiction]的一种用法。
+
+\ProseParagraphBreak
+
+最小反例的好处在于，归纳时可以同时用到几个较小的数。例如，\cref{n1:thm:fundamental-arithmetic}要证明每个大于 \(1\) 的整数都能写成素数的乘积。假如有反例，取最小的一个 \(m\)。若能写成 \(m=uv\)，其中 \(1<u,v<m\)，就可以断定 \(u,v\) 都能分解，因而 \(m\) 也能分解。
+
+% 纲要位置：数论计划纲要.md，第 110 行。
+\subsection{带余除法、最大公因子与最小公倍数}
+\label{n1:subsec:0101:02}
+
+\begin{theoremdefinition}\label{n1:thm:division-algorithm}
+	设 \(a\in\mathbb Z\)，\(b\in\mathbb Z_{>0}\)。存在唯一的一对整数 \(q,r\) 使
+	\[
+		a=bq+r,\qquad 0\le r<b.
+	\]
+	这样将 \(a\) 写成 \(bq+r\) 的运算称为\term[daiyuchufa]{带余除法}[division algorithm]。\(q\) 和 \(r\) 分别称为商和余数。
+\end{theoremdefinition}
+
+\begin{proof}
+	先从形如 \(a-bk\)（\(k\in\mathbb Z\)）的整数中选出非负的那些。由于 \(b\ge1\)，取 \(k=-|a|\) 就有 \(a+b|a|\ge0\)，所以这个集合非空。取其中最小的数，写成 \(r=a-bq\)。若 \(r\ge b\)，则 \(r-b=a-b(q+1)\) 也是集合中的一个数，且比 \(r\) 小，与 \(r\) 最小矛盾。所以 \(0\le r<b\)，而 \(a=bq+r\)。
+
+	若 \(a=bq+r=bq'+r'\)，且两个余数均在 \(0\) 到 \(b-1\) 之间，则 \(b(q-q')=r'-r\)。右边的绝对值小于 \(b\)，而 \(b\) 的倍数中只有 \(0\) 满足这个条件。因此 \(r=r'\) 且 \(q=q'\)。
+\end{proof}
+
+即使被除数为负，余数也取在 \(0\) 到 \(b-1\) 之间。例如 \(-17=5(-4)+3\)。余数为零恰好表示 \(b\mid a\)。
+
+\begin{theoremdefinition}\label{n1:def:gcd-lcm}
+	设 \(a,b\in\mathbb Z\)。如果 \(a,b\) 至少有一个非零，则它们的正公因子中有最大者，称为\term[zuidagongyinzi]{最大公因子}[greatest common divisor]，记作 \(\gcd(a,b)\)。约定 \(\gcd(0,0)=0\)。
+
+	同时是 \(a,b\) 的倍数的整数称为它们的公倍数。如果 \(a,b\) 均非零，则它们的正公倍数中有最小者，称为\term[zuixiaogongbeishu]{最小公倍数}[least common multiple]，记作 \(\operatorname{lcm}(a,b)\)。如果 \(a,b\) 至少有一个为零，则约定 \(\operatorname{lcm}(a,b)=0\)。\symidx{\(\gcd(a,b)\)：最大公因子}\symidx{\(\operatorname{lcm}(a,b)\)：最小公倍数}
+\end{theoremdefinition}
+
+\begin{proof}
+	若 \(a,b\) 至少有一个非零，则每个正公因子都不超过其中非零数的绝对值。正公因子只有有限多个，又至少有 \(1\)，所以其中有最大者。若 \(a,b\) 均非零，\(|ab|\) 是一个正公倍数。由良序性，正公倍数中有最小者。
+\end{proof}
+
+例如，\(-12\) 的每个因子也都整除 \(0\)，而 \(0\) 只有一个倍数 \(0\)，所以 \(\gcd(-12,0)=12\)，\(\operatorname{lcm}(-12,0)=0\)。
+
+% 纲要位置：数论计划纲要.md，第 111 行。
+\subsection{Euclid 算法}
+\label{n1:subsec:0101:03}
+
+设 \(u,v\) 是整数，且 \(v>0\)。将 \(u\) 除以 \(v\)，写成 \(u=qv+r\)，其中 \(0\le r<v\)。若 \(d\) 同时整除 \(u,v\)，它也整除 \(r=u-qv\)。反过来，若 \(d\) 同时整除 \(v,r\)，它也整除 \(u=qv+r\)。因此 \((u,v)\) 与 \((v,r)\) 的公因子完全相同。若 \(r>0\)，就接着把 \(v\) 除以 \(r\)。每次得到的余数都比除数小，所以反复这样做，终会得到余数 \(0\)。
+
+\begin{theorem}\label{n1:thm:euclid-bezout}
+	设 \(a,b\in\mathbb Z\)，取 \(r_0=\lvert a\rvert\)、\(r_1=\lvert b\rvert\)。只要 \(r_i>0\)，就用带余除法取
+	\[
+		r_{i-1}=q_i r_i+r_{i+1},\qquad 0\le r_{i+1}<r_i.
+	\]
+	在首次遇到 \(r_{i+1}=0\) 时返回 \(r_i\)。如果 \(r_1=0\)，直接返回 \(r_0\)。所得整数 \(g\) 等于 \(\gcd(a,b)\)，且 \(a,b\) 的每个公因子都整除 \(g\)。同时可以求得 \(x,y\in\mathbb Z\) 使
+	\begin{equation}\label{n1:eq:bezout}
+		ax+by=g.
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	如果 \(r_1>0\)，每次除法都把正的除数换成严格小于它的非负余数，最多做 \(r_1\) 次除法就会得到余数 \(0\)。前面已经证明，每一步都保留所用的两个数的全部公因子。取绝对值也不改变公因子，所以 \(a,b\) 的公因子恰好是最后一对 \((g,0)\) 的公因子，也就是 \(g\) 的因子。若 \(g>0\)，最大的正因子就是 \(g\) 自身。若 \(g=0\)，则 \(r_0=r_1=0\)，即 \(a=b=0\)，而 \(\gcd(0,0)=0\)。
+
+	计算每个余数时，可以同时记录它是 \(a,b\) 的哪个整数线性组合。记 \(\operatorname{sgn}(u)\) 为整数 \(u\) 的符号，\(u\) 为正、为零、为负时分别取 \(1,0,-1\)。初值可写成 \(r_0=a\operatorname{sgn}(a)+b\cdot0\) 和 \(r_1=a\cdot0+b\operatorname{sgn}(b)\)。已有 \(r_{i-1}\) 和 \(r_i\) 的线性组合时，用前者减去后者的 \(q_i\) 倍，便得到 \(r_{i+1}=r_{i-1}-q_i r_i\) 的线性组合。这样，算法返回 \(g\) 时，也得到\eqref{n1:eq:bezout}中的 \(x,y\)。
+\end{proof}
+
+逐次取余求最大公因子的过程称为\term[euclidsuanfa]{Euclid 算法}[Euclidean algorithm]\footnote{欧几里得（\OriginalName{Εὐκλείδης}，Eukleidēs，约公元前 300 年活动），古希腊数学家。《几何原本》第七卷以辗转相减求两个正整数的最大公因子。}。同时追踪系数的做法称为\term[kuozhaneuclidsuanfa]{扩展 Euclid 算法}[extended Euclidean algorithm]。等式\eqref{n1:eq:bezout}称为\term[bezoutdengshi]{Bézout 等式}[Bézout identity]\footnote{贝祖（Étienne Bézout，1730--1783），法国数学家，研究代数方程与消元理论。}。
+
+\begin{algorithm}[htbp]
+	\caption{扩展 Euclid 算法}\label{n1:alg:extended-euclid}
+	\begin{algorithmsteps}{整数 \(a,b\)}{非负最大公因子 \(g\) 及满足 \(ax+by=g\) 的整数 \(x,y\)}
+		\State 令 \(R=(|a|,\operatorname{sgn}(a),0)\)，\(S=(|b|,0,\operatorname{sgn}(b))\)。每行都按 \((r,x,y)\) 的顺序记录，且满足 \(r=ax+by\)。
+		\State 若 \(S\) 的第一项为零，返回 \(R\) 的三个分量。
+		\State 以 \(R\) 的第一项除以 \(S\) 的第一项，取整数商 \(q\)。按分量算出 \(T=R-qS\)，将 \(R,S\) 依次换为旧行 \(S\) 与新行 \(T\)，回到第 2 步。
+	\end{algorithmsteps}
+\end{algorithm}
+
+\begin{example}\label{n1:exm:euclid-252-198}
+	用 Euclid 算法求 \(252\) 与 \(198\) 的最大公因子。把 \(252\) 除以 \(198\)，接着每次用所得的非零余数作下一次除法的除数，得到
+	\[
+		\begin{aligned}
+			252&=1\cdot198+54,&\qquad 198&=3\cdot54+36,\\
+			54&=1\cdot36+18,& 36&=2\cdot18+0.
+		\end{aligned}
+	\]
+	最后一个非零余数是 \(18\)。为把它写成 \(252\) 和 \(198\) 的整数线性组合，从 \(18=54-36\) 开始，依次用前面的等式消去 \(36\) 和 \(54\)，得到
+	\[
+		18=54-36=4\cdot54-198=4\cdot252-5\cdot198.
+	\]
+	按扩展 Euclid 算法逐行算系数时，\(252\) 和 \(198\) 的系数对分别从 \((1,0)\) 和 \((0,1)\) 开始。由 \(54=252-198\)，得到 \((1,0)-(0,1)=(1,-1)\)。再按后两步的商 \(3,1\) 相减，就得到表示 \(36\) 和 \(18\) 的系数对
+	\[
+		(0,1)-3(1,-1)=(-3,4),\qquad (1,-1)-(-3,4)=(4,-5).
+	\]
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 112 行。
+\subsection{互素、整除乘积与整数线性组合}
+\label{n1:subsec:0101:04}
+
+对任意 \(a,b\in\mathbb Z\)，若 \(\gcd(a,b)=1\)，就称 \(a,b\) \term[husu]{互素}[coprime]。例如，由 \(\gcd(a,0)=|a|\) 可知，与 \(0\) 互素的整数只有 \(1\) 和 \(-1\)。
+
+\begin{proposition}\label{n1:prop:integer-linear-combinations}
+	设 \(a,b,c\in\mathbb Z\)，令 \(g=\gcd(a,b)\)。方程 \(ax+by=c\) 有整数解当且仅当 \(g\mid c\)。特别地，\(a,b\) 互素当且仅当存在 \(x,y\in\mathbb Z\) 使 \(ax+by=1\)。
+\end{proposition}
+
+\begin{proof}
+	若 \(ax+by=c\) 有整数解，因为 \(g\) 整除 \(a,b\)，所以 \(g\) 也整除 \(c\)。反过来，设 \(c=kg\)，其中 \(k\in\mathbb Z\)。由\cref{n1:thm:euclid-bezout}可取整数 \(x_0,y_0\) 使 \(ax_0+by_0=g\)。将等式两边同乘 \(k\)，就得到解 \((kx_0,ky_0)\)。当 \(c=1\) 时，有解的条件是 \(g\mid1\)。由于 \(g\) 非负，这就等价于 \(g=1\)，即 \(a,b\) 互素。
+\end{proof}
+
+\begin{proposition}\label{n1:prop:coprime-cancellation}
+	设 \(a,b,c\in\mathbb Z\)，且 \(\gcd(a,b)=1\)。如果 \(a\mid bc\)，则 \(a\mid c\)。
+\end{proposition}
+
+\begin{proof}
+	取 \(x,y\in\mathbb Z\) 使 \(ax+by=1\)。乘以 \(c\) 后得到 \(c=a(cx)+(bc)y\)。右边两项都被 \(a\) 整除，故 \(a\mid c\)。
+\end{proof}
+
+若互素的整数 \(a,b\) 都整除 \(n\)，写 \(n=ak\)。因为 \(b\mid ak\) 且 \(b\) 与 \(a\) 互素，由\cref{n1:prop:coprime-cancellation}知 \(b\mid k\)，从而 \(ab\mid n\)。这个推论用到了互素条件。例如，\(4\) 和 \(6\) 都整除 \(12\)，它们的乘积 \(24\) 却不整除 \(12\)。
+
+% 纲要位置：数论计划纲要.md，第 113 行。
+\subsection{最大公因子的 Bézout 证书}
+\label{n1:subsec:0101:05}
+
+给定两个整数 \(a,b\) 和一个非负整数 \(g\)，怎样验明 \(g=\gcd(a,b)\)？检查 \(g\) 同时整除 \(a,b\)，只能说明它是公因子。若再给出一对整数 \(x,y\) 使 \(ax+by=g\)，就能断定每个公因子都整除 \(g\)。这对系数可以用作核对答案的 Bézout 证书。
+
+\begin{proposition}\label{n1:prop:gcd-certificate}
+	设 \(a,b\in\mathbb Z\)，\(g\) 为非负整数。如果 \(g\mid a\)、\(g\mid b\)，并且给定 \(x,y\in\mathbb Z\) 使 \(ax+by=g\)，则 \(g=\gcd(a,b)\)。
+\end{proposition}
+
+\begin{proof}
+	若 \(g=0\)，由 \(0\mid a\) 和 \(0\mid b\) 得到 \(a=b=0\)，所以 \(g=\gcd(a,b)\)。若 \(g>0\)，则 \(g\) 是正公因子。任一正公因子都整除 \(ax+by=g\)，因而不超过 \(g\)，所以 \(g\) 是最大的正公因子。
+\end{proof}
+
+对\cref{n1:exm:euclid-252-198}的计算，可以直接核对三条等式
+\[
+	252=14\cdot18,\qquad
+	198=11\cdot18,\qquad
+	4\cdot252-5\cdot198=18.
+\]
+前两式说明 \(18\) 是公因子，第三式把 \(18\) 写成 \(252\) 与 \(198\) 的整数线性组合。由\cref{n1:prop:gcd-certificate}，\(18\) 就是最大公因子，章首的分数约成 \(11/14\)。将第三式除以 \(18\)，得 \(4\cdot14-5\cdot11=1\)，也可用这个等式直接验明 \(11\) 和 \(14\) 互素。

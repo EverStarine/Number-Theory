@@ -1,0 +1,38 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：对数结构
+
+\section{对数结构}
+\label{n3:sec:C04}
+
+把平面的两条坐标轴当作边界，先沿 \(x=0\) 和 \(y=0\) 分别考察 \(x^2y^3\)。它沿前一条轴消失二阶，沿后一条轴消失三阶。离开两条轴，\(x^2y^3\) 又是可逆函数。若换用同一条轴的另一个局部方程，新的方程只比原来多一个单位因子，消失阶不变。因此可以收集所有在边界外可逆的正则函数，在边界处把相差一个单位的函数视为同一类。
+
+\ProseParagraphBreak
+
+设 \(X\) 是概形，\(D\) 是闭边界，\(U=X\setminus D\)。本节的边界分支可在 Zariski 开邻域中分别写出方程，以下先在这些开集上构造层。若局部分支要经过平展扩张才能分开，可在平展拓扑上作同样的构造。对开集 \(V\subseteq X\)，令
+\[
+ M_D(V)=\{f\in\mathcal O_X(V):f|_{V\cap U}\in\mathcal O_U(V\cap U)^\times\}.
+\]
+正则函数及其逆元都可以局部黏合，故这些乘法幺半群组成一个层。一般地，若交换幺半群层 \(M\) 带有到 \(\mathcal O_X\) 的乘法同态 \(\alpha\)，且 \(\alpha^{-1}(\mathcal O_X^\times)\to\mathcal O_X^\times\) 是同构，就称 \((M,\alpha)\) 是 \(X\) 的\term[duishujiegou]{对数结构}[log structure]。上述 \(M_D\) 取包含映射就满足此条件。借助该同构，把 \(\mathcal O_X^\times\) 看作 \(M\) 的子群。对点 \(z\)，商幺半群 \(\overline M_z=M_z/\mathcal O_{X,z}^\times\) 称为该点的\term[tezhengyaobanqun]{特征幺半群}[characteristic monoid]。这个商按单位的乘法作用取等价类。下面把指数幺半群写成加法，令 \(\mathbb N=\{0,1,2,\ldots\}\)。
+
+\pagebreak[3]
+\begin{proposition}\label{n3:prop:appc:boundary-chart}
+ 设 \(X\) 是局部 Noether 正则概形，在 \(z\) 处通过的 \(r\) 个边界分支分别由正则参数系的一部分 \(t_1,\ldots,t_r\) 定义，边界在此处是这些分支的并。则 \(M_{D,z}\) 中的函数恰可唯一写成
+ \[
+             u\,t_1^{a_1}\cdots t_r^{a_r},
+       \qquad u\in\mathcal O_{X,z}^\times,\quad a_i\in\mathbb N .
+ \]
+ 其中唯一性是相对于所选的参数而言。消失阶 \((a_1,\dots,a_r)\) 给出 \(\overline M_{D,z}\simeq\mathbb N^r\)；若改变各分支的局部方程而保留编号，所得同构相同。
+\end{proposition}
+\begin{proof}
+ 令 \(A=\mathcal O_{X,z}\)，\(T=t_1\cdots t_r\)。函数芽 \(f\) 属于 \(M_{D,z}\) 当且仅当它在 \(A[1/T]\) 中可逆。将逆元写成 \(g/T^n\)，就有 \(fg=T^n\)，这里用到了 \(A\) 是整环。每个 \(t_i\) 都是素元，因为 \(A/(t_i)\) 仍为正则局部整环。对等式右边的每个素因子，逐次从左边的 \(f\) 或 \(g\) 中除去它；全部除尽后，剩下的两因子相乘是一，故都是单位。这样就得到所需表示。各 \(t_i\) 两两不相伴，比较两种表示中每个素元的幂次可得相同的指数，再约去它们便得到同一个单位。反过来，每个这样的乘积在 \(T\) 可逆处都是单位。最后，将 \(t_i\) 换成 \(u_i t_i\) 只改变单位因子，故消失阶不变。
+\end{proof}
+
+也可以先给出一组指数及其关系，再由这些数据构造对数结构。设 \(P\) 是交换幺半群，\(\alpha:P\to\mathcal O_X(V)\) 是到函数乘法幺半群的同态。在点 \(z\) 处，把 \(P\) 的元素与 \(\mathcal O_{X,z}^\times\) 的单位配对。若 \(a\in P\) 在 \(\alpha\) 下已映成局部单位，则应该能把这个因子从指数部分移到单位部分。具体说，令 \(S_z=\{p\in P:\alpha(p)\in\mathcal O_{X,z}^\times\}\)，在 \(P\oplus\mathcal O_{X,z}^\times\) 中认同 \((p+a,u)\) 与 \((p,\alpha(a)u)\)，其中 \(a\in S_z\)。这些关系可局部写出，取相应的幺半群层便得到对数结构。这样的局部表示称为\term[duishutubiao]{对数图表}[chart of a log structure]。定义、添入单位的构造及正规交叉边界的例子见 \cite[\S1.1--1.5]{Kato1989LogStructures}。
+
+\ProseParagraphBreak
+
+对平面的两条坐标轴，图表可取 \(\mathbb N^2\to k[x,y]\)，\((a,b)\mapsto x^ay^b\)。在 \(x=0,\ y\ne0\) 处，\(y\) 已是单位，故在特征幺半群中只剩下沿 \(x=0\) 的阶数 \(a\)。离开两条轴以后，\(x,y\) 都是单位，特征幺半群只有零元。
+
+\begin{example}[标准对数点]\label{n3:exm:appc:log-point}
+ 设 \(R\) 为离散赋值环，\(\pi\) 为素元，\(k=R/(\pi)\)。闭点所定的边界有图表 \(\mathbb N\to R,\ n\mapsto\pi^n\)。限制到闭点，图表中的 \(0\) 映到 \(1\)，每个正整数都映到 \(k\) 中的零。添入单位后所得幺半群是 \(\mathbb N\oplus k^\times\)，特征幺半群仍为 \(\mathbb N\)。带此对数结构的 \(\operatorname{Spec}k\) 称为\term[biaozhunduishudian]{标准对数点}[standard log point]。尽管正指数在剩余域中的像全都相同，它们在幺半群中仍各自保留着原来的消失阶。
+\end{example}

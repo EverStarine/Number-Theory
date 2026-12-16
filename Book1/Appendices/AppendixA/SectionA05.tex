@@ -1,0 +1,51 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1274 行。
+
+\section{范数方程的求解算法}
+\label{n1:sec:A05}
+
+\hyperref[n1:sec:A04]{上一节}证明了哪些素数能写成 \(x^2+xy+y^2\)。实际求解时，若只要一组坐标，还需要像列出全部解那样逐一试算吗？
+
+\ProseParagraphBreak
+
+给定正整数 \(n\)，要列出 \(x^2+xy+y^2=n\) 的全部整数解，可以先固定 \(y\)，再求二次方程的整数根 \(x\)。要使枚举能够结束，先确定 \(y\) 的上下界。记 \(Q(x,y)=x^2+xy+y^2\)，配方得
+
+\begin{equation}\label{n1:eq:appendix-positive-norm-search}
+	4Q(x,y)=(2x+y)^2+3y^2.
+\end{equation}
+所以任一解都满足 \(3y^2\le 4n\)。逐一检查这个范围内的整数 \(y\)。若 \(4n-3y^2=s^2\)，其中 \(s\) 是非负整数且与 \(y\) 同奇偶，则把 \(x=(-y\pm s)/2\) 代回，相同的根只取一次。由\eqref{n1:eq:appendix-positive-norm-search}，每一组输出都是解，而任一解的第二个坐标必在已经检查的范围内。因此即使输入一个没有表示的数，枚举也会结束，并能判定无解。全程只须整数运算，检验一个数是否为平方可用二分法求它的整数平方根。
+
+\ProseParagraphBreak
+
+在这个界内逐一试取 \(y\)，可以列全所有解，但要检查的 \(y\) 的个数与 \(\sqrt n\) 同阶。若输入是按二进制给出的素数 \(p\equiv1\pmod3\)，而只要一组解，可以先从模 \(p\) 的一个根出发，再用 Euclid 算法。按\secref{n1:sec:A04}的办法试算 \((p-1)/3\) 次幂，便能在 \(\mathbb F_p^\times\) 中找到一个三阶元素，它就是 \(T^2+T+1\) 的根。设已经取得这样一个根的整数代表 \(t\)，满足 \(0\le t<p\)。在 Eisenstein 整数环 \(R=\mathbb Z[\omega]\) 中取 \(\omega=(-1+\sqrt{-3})/2\)，则 \(Q(x,y)=N(x-y\omega)\)。用 \(t\) 代入 \(\omega\) 并模 \(p\) 约化，把寻找解的问题变成求一个理想的生成元。
+
+\begin{proposition}\label{n1:prop:appendix-norm-gcd}
+	设 \(p\equiv1\pmod3\) 是素数，\(t^2+t+1\equiv0\pmod p\)。在 \(R=\mathbb Z[\omega]\) 中用 Euclid 算法求 \(p\) 与 \(t-\omega\) 的一个最大公因子 \(g=a+b\omega\)，则 \((a,-b)\) 是 \(Q(x,y)=p\) 的整数解。
+\end{proposition}
+\begin{proof}
+	由于 \(t\) 在模 \(p\) 下满足 \(\omega\) 的定义方程，代入给出满射 \(R\longrightarrow\mathbb F_p\)。其核是 \(J=(p,t-\omega)\)。事实上，若 \(u+v\omega\) 在核中，则 \(p\mid u+vt\)，而 \(u+v\omega=(u+vt)-v(t-\omega)\)；反过来，两个生成元都落在核中。于是 \([R:J]=p\)。
+
+	对任一除法 \(A=qB+r\)，有 \((A,B)=(B,r)\)，故最后一个非零余数 \(g\) 生成 \(J\)。在基 \(1,\omega\) 下，乘以 \(g\) 的两列分别是 \((a,b)\) 和 \((-b,a-b)\)。它们张成理想 \(gR\)，行列式 \(a^2-ab+b^2\) 为正，等于指数 \([R:gR]=p\)。因此 \(Q(a,-b)=p\)。
+\end{proof}
+
+\begin{algorithm}[htbp]
+	\caption{由一个模根求素数的范数表示}\label{n1:alg:appendix-norm-gcd}
+	\begin{algorithmsteps}{素数 \(p\equiv1\pmod3\)，及满足 \(0\le t<p,\ p\mid t^2+t+1\) 的整数 \(t\)}{一对满足 \(x^2+xy+y^2=p\) 的整数 \(x,y\)}
+		\State 置 \(A=p,\ B=t-\omega\)。
+		\State 若 \(B=0\)，写 \(A=a+b\omega\)，输出 \((a,-b)\) 并停止。
+		\State 在基 \(1,\omega\) 下写 \(A/B=c+d\omega\)。将有理数 \(c,d\) 分别取最近整数 \(u,v\)，遇半整数时取较小者。
+		\State 置 \(r=A-(u+v\omega)B\)，以 \(B,r\) 替换 \(A,B\)，回到第 2 步。
+	\end{algorithmsteps}
+\end{algorithm}
+
+算法中的有理商可由 \(A\overline B/N(B)\) 精确计算。每次取整误差的两个坐标的绝对值都不超过 \(1/2\)，由\subsecref{n1:subsec:0801:03}的范数估计可得 \(N(r)\le 3N(B)/4\)。初始除数的范数为 \(t^2+t+1\le p^2\)，所以经过 \(O(\log p)\) 次除法，余数范数便降为零。\cref{n1:prop:appendix-norm-gcd}保证最后的输出正确。这里计算的是已知 \(t\) 时所需的除法次数。若只给了 \(p\)，还须把寻找 \(t\) 的开销计入：直接搜索虽一定能找到根，检验次数的上界却是 \(p\)，而二进制输入的位数与 \(\log p\) 同阶。
+
+\begin{example}\label{n1:exm:appendix-norm-sixty-one}
+	以 \(p=61\) 为例。由 \(2^{20}\equiv47\pmod{61}\)，再平方得 \(47^2\equiv13\pmod{61}\)。取 \(t=13\)，有 \(13^2+13+1=3\cdot61\)。将分子和分母同乘 \(13-\omega\) 的共轭，得
+	\[
+		\frac{61}{13-\omega}=\frac{61(14+\omega)}{3\cdot61}=\frac{14+\omega}{3}.
+	\]
+	将两个坐标 \(14/3,1/3\) 分别取最近整数，得到 \(5,0\)，所以整商为 \(5\)，余数为 \(61-5(13-\omega)=-4+5\omega\)。下一步恰好整除，\(13-\omega=(-2-\omega)(-4+5\omega)\)。读出解 \((-4,-5)\)，同时换号便得到 \(61=4^2+4\cdot5+5^2\)。这给出了一组解。要求全部有序解时，可以使用节首的有界枚举，再用\cref{n1:prop:eisenstein-norm-count}核对总数。
+\end{example}
+
+换成实二次范数，固定范数就未必能限制坐标大小。例如 \((3+2\sqrt2)^k=x_k+y_k\sqrt2\) 对任意 \(k\ge1\) 都给出 \(x_k^2-2y_k^2=1\)，而 \(2x_k=(3+2\sqrt2)^k+(3-2\sqrt2)^k\) 随 \(k\) 无界。对 \(x^2-2y^2=m\)（\(m\) 为非零整数），可以改求范数一单位作用下的轨道代表。\cref{n1:thm:pell-norm-orbits}先在每个轨道里选取实嵌入值落在指定半开区间内的代表，再给出代表的坐标界。找一组解、列出全部解、列出全部轨道代表，这三个要求决定了何时可以结束计算。

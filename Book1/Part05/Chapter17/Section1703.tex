@@ -1,0 +1,156 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 17.3 射线类群
+% 纲要位置：数论计划纲要.md，第 869 行。
+
+\section{射线类群}
+\label{n1:sec:1703}
+
+在普通理想类群中，两个分式理想属于同一类，恰好当它们的商有一个生成元。给定一个生成元，乘遍整体单位就得到全部生成元。若进一步要求生成元在指定位置同余于 \(1\)，就要检查乘单位能否满足这个条件。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Z[i]\) 中，\((2+i)\) 的四个生成元来自 \(2+i\) 与单位 \(1,-1,i,-i\) 相乘。它们模 \(3\) 后，在基 \(1,i\) 下的两个系数都非零，所以没有一个模 \(3\) 同余于 \(1\)。于是 \((2+i)\) 和单位理想在普通理想类群中属于同一类，若再要求理想之商有模 \(3\) 同余于 \(1\) 的生成元，两者就不再同类。有实嵌入时，还可以像章首那样，要求生成元在指定实位置取正。射线类群正是按这两类条件重新划分理想。
+
+% 纲要位置：数论计划纲要.md，第 871 行。
+\subsection{有限位置的同余和实位置的正性}
+\label{n1:subsec:1703:01}
+
+\begin{definition}\label{n1:def:ray-modulus}
+	设 \(K\) 是数域，\(\mathcal O_K\) 是其整数环。一个非零整理想 \(\mathfrak m_0=\prod_{\mathfrak p}\mathfrak p^{n_{\mathfrak p}}\) 与一组实位置 \(\mathfrak m_\infty\) 合称为 \(K\) 的一个\term[shexianmo]{模}[modulus]，记作 \(\mathfrak m=\mathfrak m_0\mathfrak m_\infty\)。这个记号记录的是有限部分 \(\mathfrak m_0\) 与实位置集合 \(\mathfrak m_\infty\) 这一对数据。这里 \(n_{\mathfrak p}\ge0\)，只有有限多个指数非零。称 \(a\in K^\times\) 满足模 \(\mathfrak m\) 的\term[shexiantiaojian]{射线条件}[ray condition]，若
+	\[
+		v_{\mathfrak p}(a-1)\ge n_{\mathfrak p}
+		\quad(\mathfrak p\mid\mathfrak m_0),\qquad
+		v(a)>0\quad(v\in\mathfrak m_\infty).
+	\]
+	第一式用整数值赋值并约定 \(v_{\mathfrak p}(0)=+\infty\)，等价于 \(a-1\in\mathfrak p^{n_{\mathfrak p}}\mathcal O_{\mathfrak p}\)，其中 \(\mathcal O_{\mathfrak p}\) 是完备化 \(K_{\mathfrak p}\) 的赋值环。第二式中的 \(v:K\hookrightarrow\mathbb R\) 是实嵌入。
+\end{definition}
+
+例如章首的 \(17/5\) 可在 \(2\) 和 \(3\) 处通过分母的逆元计算同余。一般地，局部同余允许 \(a\) 在模以外有分母。若 \(v_{\mathfrak p}(a-1)\ge1\)，则 \(a\) 在 \(\mathfrak p\) 处必是单位。记 \(K_{\mathfrak m,1}\) 为满足全部射线条件的元素组成的群，记 \(E_{\mathfrak m,1}=\mathcal O_K^\times\cap K_{\mathfrak m,1}\)。在 idèle 群中，相应的开子群为
+\begin{equation}\label{n1:eq:ray-local-subgroups}
+	U(\mathfrak m)=\prod_v U_v(\mathfrak m),\qquad
+	U_v(\mathfrak m)=
+	\begin{cases}
+		1+\mathfrak p^{n_{\mathfrak p}}\mathcal O_v,
+		  &v=\mathfrak p\mid\mathfrak m_0,\\
+		\mathcal O_v^\times,&v=\mathfrak p\nmid\mathfrak m_0,\\
+		\mathbb R_{>0},&v\in\mathfrak m_\infty,\\
+		K_v^\times,&\text{其余无限位置}.
+	\end{cases}
+\end{equation}
+\symidx{\(U(\mathfrak m)\)：模 \(\mathfrak m\) 的射线条件在 idèle 群中确定的开子群}在模外有限位置，\(K_{\mathfrak m,1}\) 对整体元素的赋值没有要求，\(U(\mathfrak m)\) 却要求对应分量是单位。因此能对角嵌入 \(U(\mathfrak m)\) 的元素必须在每个有限位置都是单位，故 \(K^\times\cap U(\mathfrak m)=E_{\mathfrak m,1}\)。当 \(\mathfrak m_0=\mathcal O_K\)、\(\mathfrak m_\infty=\varnothing\) 时，把这个模记为 \(1\)。
+
+% 纲要位置：数论计划纲要.md，第 872 行。
+\subsection{射线类群的理想与 idèle 表示}
+\label{n1:subsec:1703:02}
+
+以 \(I^{\mathfrak m}\) 表示在 \(\mathfrak m_0\) 的每个素因子处指数为零的非零分式理想群。它由所有 \(\mathfrak p\nmid\mathfrak m_0\) 自由生成。若 \(a\in K_{\mathfrak m,1}\)，则 \((a)\in I^{\mathfrak m}\)。置 \(P_{\mathfrak m,1}=\{(a):a\in K_{\mathfrak m,1}\}\)，称商群
+\[
+	\operatorname{Cl}_{\mathfrak m}(K)=I^{\mathfrak m}/P_{\mathfrak m,1}
+\]
+为模 \(\mathfrak m\) 的\term[shexianleiqun]{射线类群}[ray class group]。\symidx{\(\operatorname{Cl}_{\mathfrak m}(K)\)：数域模 \(\mathfrak m\) 的射线类群}在平凡模下得到普通类群 \(\operatorname{Cl}(\mathcal O_K)\)。只取全部实位置、有限部分取单位理想时，得到\term[zhaileiqun]{窄理想类群}[narrow ideal class group]，记为 \(\operatorname{Cl}^+(K)\)。在这时，两个理想属于同一个窄类，当且仅当它们之商有一个在所有实嵌入下均为正的生成元。
+
+\begin{theorem}\label{n1:thm:idele-ray-quotient}
+	设 \(K\) 为数域，\(\mathfrak m\) 为它的一个模。约定只在模外有限位置 \(\mathfrak p\) 放入统一化元、其余分量取 \(1\) 的 idèle 对应于素理想 \(\mathfrak p\) 的类。于是有自然同构
+	\begin{equation}\label{n1:eq:idele-ray-quotient}
+		\mathbb I_K/\bigl(K^\times U(\mathfrak m)\bigr)
+		\xrightarrow{\ \sim\ }\operatorname{Cl}_{\mathfrak m}(K).
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	对 idèle \(x=(x_v)\)，先找一个整体元素 \(a\)，在模内各位置与 \(x_v\) 属于同一个乘法陪集。由弱逼近定理（\cref{n1:thm:weak-approximation}）取 \(a\in K^\times\)，使 \(y=x/a\) 在每个 \(\mathfrak p\mid\mathfrak m_0\) 的分量属于 \(1+\mathfrak p^{n_{\mathfrak p}}\mathcal O_{\mathfrak p}\)，在每个 \(v\in\mathfrak m_\infty\) 的分量为正。确实，这些要求分别把 \(a\) 限制在 \(x_{\mathfrak p}(1+\mathfrak p^{n_{\mathfrak p}}\mathcal O_{\mathfrak p})\) 及与 \(x_v\) 同号的开半轴内。若没有要求，取 \(a=1\)。令
+	\[
+		\mathfrak a(y)=\prod_{\mathfrak p\nmid\mathfrak m_0}
+		         \mathfrak p^{v_{\mathfrak p}(y_{\mathfrak p})}.
+	\]
+	这是有限乘积。若改用 \(a'\)，则 \(a/a'\) 满足全部射线条件，\(\mathfrak a(x/a')=(a/a')\mathfrak a(x/a)\)，因而所得射线类相同。对两个 idèle 可把选出的整体元素相乘，这说明 \(x\mapsto[\mathfrak a(y)]\) 是同态。在模外素理想处放入相应次幂的统一化元、其余分量取 \(1\)，便能得到 \(I^{\mathfrak m}\) 的任一理想，因而每个射线类都有原像。
+
+	主 idèle 和 \(U(\mathfrak m)\) 都映到平凡类。反过来，若 \(\mathfrak a(y)=(b)\)，其中 \(b\in K_{\mathfrak m,1}\)，则 \(y/b\) 在模外有限位置都是单位，在模内各位置仍满足式~\eqref{n1:eq:ray-local-subgroups}的条件。因此 \(x=ab(y/b)\in K^\times U(\mathfrak m)\)，核恰如式~\eqref{n1:eq:idele-ray-quotient}所示。由于该核开，商群带有离散拓扑。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 873 行。
+\subsection{射线类群正合列}
+\label{n1:subsec:1703:03}
+
+给定 \(\mathfrak m\)，把模内各有限位置的可逆剩余类和实位置的符号合在一起，得到乘积群
+\[
+	D_{\mathfrak m}=(\mathcal O_K/\mathfrak m_0)^\times
+	 \times \prod_{v\in\mathfrak m_\infty}\{1,-1\}.
+\]
+当 \(\mathfrak m_0=\mathcal O_K\) 时，第一个因子取平凡群。由\cref{n1:thm:ring-ideal-crt}，有限因子可分解为各 \((\mathcal O_K/\mathfrak p^{n_{\mathfrak p}})^\times\) 的积。每个这样的商环与 \(\mathcal O_{\mathfrak p}/\mathfrak p^{n_{\mathfrak p}}\mathcal O_{\mathfrak p}\) 自然同构。事实上，先在 \(\mathfrak p\) 处局部化时，所添分母模 \(\mathfrak p^{n_{\mathfrak p}}\) 已经可逆，再完备化时，由局部化环的稠密性，每个剩余类仍可用该环中的元素代表，而两个代表同余与否只由差的赋值决定。由此，任何在 \(\mathfrak m_0\) 的素因子处为单位的 \(a\in K^\times\) 都有确定的剩余类，连同实位置的符号得到 \(d_{\mathfrak m}(a)\in D_{\mathfrak m}\)。弱逼近保证每组这样的数据都可由一个 \(a\) 实现。
+
+\begin{theorem}\label{n1:thm:ray-unit-exact}
+	记 \(E=\mathcal O_K^\times\)，且 \(E_{\mathfrak m,1}\) 为满足射线条件的单位群。则有正合列
+	\begin{equation}\label{n1:eq:ray-unit-exact}
+		1\longrightarrow E/E_{\mathfrak m,1}
+		\xrightarrow{\,d_{\mathfrak m}\,}D_{\mathfrak m}
+		\xrightarrow{\ \partial\ }\operatorname{Cl}_{\mathfrak m}(K)
+		\longrightarrow\operatorname{Cl}(\mathcal O_K)\longrightarrow1 .
+	\end{equation}
+	这里 \(\partial(d_{\mathfrak m}(a))=[(a)]_{\mathfrak m}\)，从射线类群到普通类群的箭头把每个模外理想的射线类送到它的普通理想类。
+\end{theorem}
+\begin{proof}
+	两个实现同一局部数据的元素之比在模内各有限位置同余于 \(1\)，在模内实位置为正。故它们的主理想有同一射线类，\(\partial\) 定义良好，且为同态。若 \([(a)]_{\mathfrak m}=1\)，存在 \(b\in K_{\mathfrak m,1}\) 使 \((a)=(b)\)，于是 \(a/b\in E\)，且 \(d_{\mathfrak m}(a)=d_{\mathfrak m}(a/b)\)。反过来，任何整体单位生成单位理想，故 \(d_{\mathfrak m}(E)=\ker\partial\)。\(d_{\mathfrak m}\) 在 \(E\) 上的核由定义恰为 \(E_{\mathfrak m,1}\)。
+
+	一个模外理想在普通类群中平凡，当且仅当它形如 \((a)\)。因该理想在模内素因子处的指数为零，\(a\) 在这些位置都是单位，故此理想的射线类就是 \(\partial(d_{\mathfrak m}(a))\)。最后，给定任一分式理想 \(\mathfrak b\)，只需在每个 \(\mathfrak p\mid\mathfrak m_0\) 处指定 \(v_{\mathfrak p}(z)=-v_{\mathfrak p}(\mathfrak b)\)。这些条件对应非空开集，由弱逼近可同时实现。若没有这样的素因子，取 \(z=1\)。于是 \((z)\mathfrak b\) 与 \(\mathfrak b\) 有同一普通理想类，且属于 \(I^{\mathfrak m}\)。这给出最后的满射。
+\end{proof}
+
+这里 \(\partial\) 用整体元素 \(a\) 生成理想。若把同一组数据放在 idèle 的模内分量，模外全取 \(1\)，则除以主 idèle \(a\) 后，模外各分量变成 \(a^{-1}\)。所以这个 idèle 按式~\eqref{n1:eq:idele-ray-quotient}对应于逆类 \([(a)^{-1}]_{\mathfrak m}\)。
+
+% 纲要位置：数论计划纲要.md，第 874 行。
+\subsection{射线类群有限性及模的改变}
+\label{n1:subsec:1703:04}
+
+\begin{corollary}[射线类数公式]\label{n1:cor:ray-class-order}
+	对数域 \(K\) 和模 \(\mathfrak m=\mathfrak m_0\mathfrak m_\infty\)，记 \(h_K=|\operatorname{Cl}(\mathcal O_K)|,\ s=|\mathfrak m_\infty|\)。射线类群有限，其阶为
+	\[
+		|\operatorname{Cl}_{\mathfrak m}(K)|
+		=h_K\,\frac{2^s\,\mathrm N\mathfrak m_0}{[E:E_{\mathfrak m,1}]}
+		     \prod_{\mathfrak p\mid\mathfrak m_0}
+		            \left(1-\frac{1}{\mathrm N\mathfrak p}\right).
+	\]
+\end{corollary}
+\begin{proof}
+	由\cref{n1:thm:class-number-finite}，\(h_K\) 有限。对 \(n\ge1\)，商环 \(\mathcal O_K/\mathfrak p^n\) 有 \((\mathrm N\mathfrak p)^n\) 个元素，其中恰有 \((\mathrm N\mathfrak p)^{n-1}\) 个属于极大理想，余下的全是单位。对模内各素理想相乘，再计入 \(2^s\) 种符号，就得到 \(|D_{\mathfrak m}|\)。代入式~\eqref{n1:eq:ray-unit-exact}即得所求。
+\end{proof}
+
+\begin{example}\label{n1:exm:ray-mod-three-gaussian}
+	在 \(K=\mathbb Q(i)\) 中取 \(\mathfrak m_0=(3)\)。Gauss 整数环是 Euclid 整环，每个理想都是主理想，故 \(h_K=1\)。模 \(3\) 时 \(X^2+1\) 不可约，所以 \(\mathcal O_K/(3)=\mathbb F_9\)。其八个非零元素中，\(1,-1,i,-i\) 是四个不同的单位像。射线类群因而有 \(8/4=2\) 个元素。开头的 \(\alpha=2+i\) 的剩余类不在这四个像中，故 \((\alpha)\) 没有模 \(3\) 同余于 \(1\) 的生成元。但 \(\alpha^2/i=4-3i\equiv1\bmod(3)\)，所以这个非平凡射线类的平方确实平凡。
+\end{example}
+
+\begin{example}\label{n1:exm:ray-real-sqrt-three}
+	取 \(K=\mathbb Q(\sqrt3)\)，在模中只取两个实位置。由\cref{n1:thm:quadratic-integers,n1:thm:minkowski-class-bound}，整数环是 \(\mathbb Z[\sqrt3]\)，判别式为 \(12\)，理想类的范数界为 \(\sqrt{12}/2<2\)，故普通类群平凡。因为 \(x^2-3y^2=-1\) 模 \(3\) 无解，所有单位的范数都是 \(1\)，其两个实符号必相同。单位 \(1,-1\) 恰好实现 \((+,+),(-,-)\)。由式~\eqref{n1:eq:ray-unit-exact}，窄类群有两个元素。\((\sqrt3)\) 是非平凡类，因为它的生成元的两个符号总是相反。若在模中只取一个实位置，单位 \(-1\) 就能改换那里唯一的符号，此时射线类群平凡。
+\end{example}
+
+若 \(\mathfrak m_0\mid\mathfrak n_0\) 且 \(\mathfrak m_\infty\subseteq\mathfrak n_\infty\)，写 \(\mathfrak m\mid\mathfrak n\)。增大模可能强化同一个位置的条件，也可能增加新的位置。
+
+\begin{proposition}\label{n1:prop:ray-modulus-change}
+	若 \(\mathfrak m\mid\mathfrak n\)，忘去较强条件给出满射
+	\(\operatorname{Cl}_{\mathfrak n}(K)\to\operatorname{Cl}_{\mathfrak m}(K)\)，其核同构于
+	\(U(\mathfrak m)/(E_{\mathfrak m,1}U(\mathfrak n))\)。
+\end{proposition}
+\begin{proof}
+	局部子群满足 \(U(\mathfrak n)\subseteq U(\mathfrak m)\)，因此式~\eqref{n1:eq:idele-ray-quotient}中的自然商映射满射。在理想一侧，这就是将一个与 \(\mathfrak n_0\) 互素的理想直接取模 \(\mathfrak m\) 的类。核是 \(U(\mathfrak m)\) 在较大射线类群中的像。若 \(x\in U(\mathfrak m)\cap K^\times U(\mathfrak n)\)，写 \(x=au\)，其中 \(u\in U(\mathfrak n)\)。则 \(a=x/u\in K^\times\cap U(\mathfrak m)=E_{\mathfrak m,1}\)。反向包含由定义可见，即得核公式。
+\end{proof}
+
+正合列及类数公式也可对照\cite[第~V~章第~1~节，定理~1.7，第~150--151~页]{Milne-CFT}。
+
+% 纲要位置：数论计划纲要.md，第 875 行。
+\subsection{射线类特征的导子}
+\label{n1:subsec:1703:05}
+
+设 \(\chi:\operatorname{Cl}_{\mathfrak m}(K)\to\mathbb C^\times\) 是一个特征标。用式~\eqref{n1:eq:idele-ray-quotient} 将它拉回为 \(\mathbb I_K\) 上的特征标，仍记为 \(\chi\)。两个模下的特征标若拉回后相同，就视为同一个特征标。若拉回后的 \(\chi\) 通过 \(\operatorname{Cl}_{\mathfrak n}(K)\) 分解，称 \(\chi\) 可由模 \(\mathfrak n\) 表示。对每个位置 \(v\)，将 \(K_v^\times\) 放到 idèle 的第 \(v\) 个分量，其他分量均取 \(1\)，所得限制记作 \(\chi_v\)。
+
+\begin{theoremdefinition}\label{n1:thm:ray-character-conductor}
+	每个射线类特征 \(\chi\) 都有唯一的模 \(\mathfrak f(\chi)\)，使它可由模 \(\mathfrak n\) 表示当且仅当 \(\mathfrak f(\chi)\mid\mathfrak n\)。这个最小模称为 \(\chi\) 的\term[shexiantezhengdaozi]{导子}[conductor of a ray class character]。在有限位置 \(\mathfrak p\)，令 \(U_{\mathfrak p}^0=\mathcal O_{\mathfrak p}^\times\)，\(U_{\mathfrak p}^j=1+\mathfrak p^j\mathcal O_{\mathfrak p}\)（\(j\ge1\)）。则导子在该处的指数为
+	\[
+		c_{\mathfrak p}=\min\{j\ge0:\chi_{\mathfrak p}(U_{\mathfrak p}^j)=1\}.
+	\]
+	无限部分恰由 \(\chi_v(-1)\ne1\) 的实位置组成。
+\end{theoremdefinition}
+\begin{proof}
+	原来的模 \(\mathfrak m\) 使每个 \(c_{\mathfrak p}\) 存在且不超过 \(n_{\mathfrak p}\)，故只有有限多个非零。实位置上的 \(\chi_v\) 在正半轴上平凡，所以它只可能通过符号分解。复位置的整个乘法群已经在 \(U(\mathfrak m)\) 中。将所列有限指数和实位置合成模 \(\mathfrak f\)。若 \(\chi\) 通过模 \(\mathfrak n\) 分解，则它在 \(U(\mathfrak n)\) 上平凡，逐处限制就有 \(\mathfrak f\mid\mathfrak n\)。
+
+	反过来，若 \(\mathfrak f\mid\mathfrak n\)，则对每个 \(v\)，\(\chi_v\) 在 \(U_v(\mathfrak n)\) 上都取 \(1\)。对 \(x\in U(\mathfrak n)\)，保留 \(\mathfrak p\mid\mathfrak m_0\) 及 \(v\in\mathfrak m_\infty\) 处的分量，把其余分量都改为 \(1\)，得到只含有限多个非平凡分量的 \(y\)。在每个不整除 \(\mathfrak m_0\) 的有限位置，\(x_v\) 已是单位。在每个未列入 \(\mathfrak m_\infty\) 的无限位置，\(U(\mathfrak m)\) 无限制。因此 \(x/y\in U(\mathfrak m)\)，而 \(\chi(y)\) 是有限多个平凡值的乘积，遂有 \(\chi(x)=1\)。由式~\eqref{n1:eq:idele-ray-quotient}，\(\chi\) 通过模 \(\mathfrak n\) 的射线类群分解。这证明了最小性和唯一性。特别地，若两个模都能表示该特征，把有限指数逐处取较小者、实位置取交集，得到的最大公因模仍能表示它。
+\end{proof}
+
+例如，\cref{n1:exm:ray-mod-three-gaussian}的非平凡特征的导子是 \((3)\)，因为它的模只有真因子 \(1\)，而普通类群平凡。\cref{n1:exm:ray-real-sqrt-three}中窄类群的非平凡特征必须保留两个实位置，删去其中任一处就只能得到平凡特征。对给定交换扩张，哪些射线类特征恰好来自其 Galois 群，要用整体互反映射来辨认。扩张导子与这些特征导子的关系将在\secref{n1:sec:1905}、\subsecref{n1:subsec:1907:02}中讨论。

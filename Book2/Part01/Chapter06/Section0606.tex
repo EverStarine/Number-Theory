@@ -1,0 +1,162 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 6.6 整体函数方程与解析类数公式
+% 纲要位置：数论计划纲要.md，第 1557 行。
+
+\section{整体函数方程与解析类数公式}
+\label{n2:sec:0606}
+
+\chapref{n2:ch:04}证明 \(\zeta\) 的函数方程时，把 \(\theta\) 积分在尺度 \(1\) 处切开，再用 Poisson 公式把小尺度的一段换到大尺度。现在的整体积分也含有格点和，只是尺度由 idèle 的模给出。我们仍在模等于 \(1\) 处分割积分。
+
+\ProseParagraphBreak
+
+大模的一段因 \(\Theta_\Phi^\times\) 快速衰减，对于任意 \(s\) 都收敛。小模的一段先代入 adèle Poisson 公式，再把 idèle 取逆。这样非零格点的部分也变成大模积分。剩下两个零项，分别来自 \(\widehat\Phi(0)\) 和 \(\Phi(0)\)。若 \(\chi\) 在模一 idèle 类群上非平凡，这两项乘上 \(\chi\) 后各自的平均值都为零。若 \(\chi\) 在该群上平凡，则每个非零的系数都给出一个单极点，而留数中会出现这个群的体积。
+
+% 纲要位置：数论计划纲要.md，第 1559 行。
+\subsection{按 idèle 模分割积分}
+\label{n2:subsec:0606:01}
+
+以下先设 \(K\) 为数域。取\cref{n2:prop:idele-theta-rapid}证明中的截面 \(h(r)\)，记 \(C_K^1=\ker\|\cdot\|_{\mathbb A}\)。每个类唯一写成 \(u h(r)\)，其中 \(u\in C_K^1,\ r>0\)。用\hyperref[n2:sec:0605]{上一节}的商测度确定 \(C_K^1\) 上的 Haar 测度 \(\mathrm du\)，使
+\[
+ \mathrm d^\times c=\mathrm du\,\frac{\mathrm dr}{r},\qquad
+ \kappa_K=\int_{C_K^1}\mathrm du .
+\]
+\symidx{\(\kappa_K\)：模一 idèle 类群的体积}这个分解来自 \(C_K^1\times\mathbb R_{>0}\simeq C_K\) 和 Haar 测度的唯一性。对酉特征 \(\chi\)，定义
+\begin{equation}\label{n2:eq:tate-large-norm}
+ I_+(\Phi,\chi,s)=\int_{\|c\|_{\mathbb A}\ge1}
+     \Theta_\Phi^\times(c)\chi(c)\|c\|_{\mathbb A}^{s}\,\mathrm d^\times c .
+\end{equation}
+这是 \(s\) 的整函数。事实上，在 \(\Re s\le M\) 的任意紧集上，取 \(B>\max(0,M+1)\)。由\cref{n2:prop:idele-theta-rapid}，被积函数的绝对值至多为常数乘 \(r^{M-B}\)，各阶导数只多一个 \(\log r\) 的相应幂次。它们在 \([1,\infty)\) 上对 \(\mathrm dr/r\) 均可积，且界对紧群 \(C_K^1\) 上的 \(u\) 一致。
+
+% 纲要位置：数论计划纲要.md，第 1560 行。
+\subsection{整体 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 积分的极点与函数方程}
+\label{n2:subsec:0606:02}
+
+\begin{theorem}\label{n2:thm:tate-global-functional}
+  设 \(K\) 是数域，\(\chi\) 是 \(C_K\) 的连续酉特征，\(\Phi\in\mathcal S(\mathbb A_K)\)。积分 \(Z(\Phi,\chi,s)\) 亚纯延拓到全平面，且
+  \begin{equation}\label{n2:eq:tate-global-functional}
+    Z(\Phi,\chi,s)=Z(\widehat\Phi,\chi^{-1},1-s).
+  \end{equation}
+  若 \(\chi\) 在 \(C_K^1\) 上非平凡，积分延拓为整函数。若 \(\chi=\|\cdot\|_{\mathbb A}^{i\tau}\)，则至多在 \(s=1-i\tau,-i\tau\) 有单极点，对应留数依次为 \(\kappa_K\widehat\Phi(0)\) 和 \(-\kappa_K\Phi(0)\)。
+\end{theorem}
+\begin{proof}
+  先取 \(\Re s>1\)。把式\eqref{n2:eq:tate-global-unfold}沿 \(\|c\|_{\mathbb A}=1\) 分开；模等于 \(1\) 的这一层在 \(\mathrm dr/r\) 下测度为零。在较小的一侧代入式\eqref{n2:eq:adelic-theta-zero-terms}。对非零格点项作代换 \(c\mapsto c^{-1}\)，商群交换，反演保持 Haar 测度，故此项给出 \(I_+(\widehat\Phi,\chi^{-1},1-s)\)。其余两项都含 \(\int_{C_K^1}\chi(u)\,\mathrm du\)。特征在此紧群上非平凡时，取一个使 \(\chi(u_0)\ne1\) 的平移即可知积分为零。特征在核上平凡时，它经模映射分解，是正实乘法群的某个酉特征 \(r^{i\tau}\)。
+
+  写 \(z=s+i\tau\)。后一种情形要算的两个积分为 \(\int_0^1 r^{z-1}\,\mathrm dr/r=1/(z-1)\) 及 \(\int_0^1 r^z\,\mathrm dr/r=1/z\)。由此得到
+  \begin{equation}\label{n2:eq:tate-polar-decomposition}
+  \begin{aligned}
+    Z(\Phi,\chi,s)
+    ={}&I_+(\Phi,\chi,s)+I_+(\widehat\Phi,\chi^{-1},1-s)\\
+       &+P(\Phi,\chi,s),
+  \end{aligned}
+  \end{equation}
+  其中 \(P=0\) 或 \(P=\kappa_K\bigl(\widehat\Phi(0)/(z-1)-\Phi(0)/z\bigr)\)，依 \(\chi|_{C_K^1}\) 是否非平凡而定。两个 \(I_+\) 均整，故这同时给出延拓和留数。以 \((\widehat\Phi,\chi^{-1},1-s)\) 替换 \((\Phi,\chi,s)\)，两项 \(I_+\) 互换，因为 \(\widehat{\widehat\Phi}(x)=\Phi(-x)\)，而乘以 \(-1\) 置换 \(K^\times\)。有极点项时 \(z\) 换成 \(1-z\)，同时交换 \(\Phi(0)\) 与 \(\widehat\Phi(0)\)，故 \(P\) 也保持不变。这就证明了式\eqref{n2:eq:tate-global-functional}。
+\end{proof}
+
+改取全常数域为 \(\mathbb F_q\) 的函数域。仍用式\eqref{n2:eq:tate-global-zeta}定义整体积分，每个位置都取 \(\mathcal O_v^\times\) 的体积为 \(1\)，商测度仍由 \(K^\times\) 上的计数测度确定。由第一卷第~17.2.5~小节的次数映射可知，模的像为 \(q^{\mathbb Z}\)。取一个模等于 \(q\) 的 idèle 来提升生成元 \(q\)，并在模像上用计数测度，由此确定 \(C_K^1\) 的体积 \(\kappa_K\)。此时模等于 \(1\) 的一层有正测度，且取逆仍留在这一层。因此在 \(I_+\) 中取模严格大于 \(1\) 的各层，再加上模等于 \(1\) 的一层的一半。其余一半计入小模部分，这样取逆仍恰好交换两边。
+
+\ProseParagraphBreak
+
+每个模层都是紧群 \(C_K^1\) 的平移。像证明\cref{n2:prop:idele-theta-rapid}时那样，可以在 idèle 群中取一个紧集 \(E_r\)，使其像覆盖该层。若 \(a\in E_r\) 且 \(\Phi(a\alpha)\ne0\)，则 \(\alpha\) 属于 \(K\) 与 \(E_r^{-1}\operatorname{supp}\Phi\) 的交集。后一个集合是紧集，与闭离散的 \(K\) 只交于有限多个点。因此格点和在该层上有界，可以逐层积分。
+
+\ProseParagraphBreak
+
+此外，\(\Phi\) 的紧支撑包含在某个 \(\prod_v\mathfrak p_v^{-m_v}\) 内，其中 \(m_v\) 几乎处处为零。若 \(a\alpha\) 落入支撑且 \(\alpha\ne0\)，必有 \(\|a\|_{\mathbb A}=\|a\alpha\|_{\mathbb A}\le\prod_v q_v^{m_v}\)，因此 \(I_+\) 只剩有限层。在小模端把 Poisson 公式用于局部常值紧支函数 \(|\Phi|\)，大模端的对偶非零项最终消失，故 \(\sum_{\alpha\in K^\times}|\Phi(a\alpha)|=O(r^{-1}+1)\)，这里 \(r=\|a\|_{\mathbb A}\)。乘以 \(r^{\Re s}\) 再对 \(r=q^{-j}\)（\(j\ge1\)）求和，可知商群上的积分以及原 idèle 积分在 \(\Re s>1\) 仍绝对收敛。
+
+\ProseParagraphBreak
+
+若 \(\chi\) 在 \(C_K^1\) 上平凡，则它由模等于 \(q\) 的一个 idèle 上的取值 \(q^{i\tau}\) 决定。这里 \(\tau\) 在模 \(2\pi/\log q\) 的意义下唯一，且 \(\chi=\|\cdot\|_{\mathbb A}^{i\tau}\)。取 \(z=s+i\tau\)，将 \(r=q^{-j},\ j\ge1\) 的几何级数与半个 \(r=1\) 层相加，极点项变成
+\[
+ \kappa_K\left[
+ \widehat\Phi(0)\left(\frac12+\frac1{q^{z-1}-1}\right)
+ -\Phi(0)\left(\frac12+\frac1{q^z-1}\right)\right].
+\]
+其余酉特征在模一子群上的积分仍为零。因为 \(\tfrac12+1/(X^{-1}-1)=-(\tfrac12+1/(X-1))\)，交换两端仍给出同一函数方程。可能出现的极点按 \(2\pi i/\log q\) 周期重复。
+
+% 纲要位置：数论计划纲要.md，第 1561 行。
+\subsection{完成 Hecke \texorpdfstring{\(L\)}{L} 函数}
+\label{n2:subsec:0606:03}
+
+设 \(K\) 为判别式 \(d_K\) 的数域，\(\chi\) 为 \(C_K\) 的连续酉特征，记 \(A_\chi=|d_K|\,\mathrm N\mathfrak f_\chi\)。相对于本章的无穷因子，定义\term[wanchengHeckeLhanshu]{完成 Hecke \(L\) 函数}[completed Hecke \(L\)-function]为
+\begin{equation}\label{n2:eq:tate-completed-Hecke}
+ \Lambda_K(s,\chi)=A_\chi^{\,s/2}
+       \biggl(\prod_{v\mid\infty} L(s,\chi_v)\biggr)L_K(s,\chi).
+\end{equation}
+
+\symidx{\(\Lambda_K(s,\chi)\)：数域的完成 Hecke \(L\) 函数}
+
+\begin{theorem}\label{n2:thm:tate-completed-Hecke}
+  设 \(K\) 为数域，\(\chi\) 为其 idèle 类群的连续酉特征。对迹特征 \(\psi_K\) 取局部自对偶加法测度，令 \(W_v=\varepsilon(1/2,\chi_v,\psi_v)\)。只有有限多个 \(W_v\ne1\)。乘积 \(W_\chi=\prod_v W_v\) 的模为 \(1\)，且有
+  \[
+     \Lambda_K(s,\chi)=W_\chi\,\Lambda_K(1-s,\chi^{-1}).
+  \]
+  若 \(\chi\) 在 \(C_K^1\) 上非平凡，则完成函数为整函数。若 \(\chi=\|\cdot\|_{\mathbb A}^{i\tau}\)，则完成函数恰有 \(1-i\tau,-i\tau\) 两个单极点。
+\end{theorem}
+\begin{proof}
+  对式\eqref{n2:eq:tate-chosen-global-test}的纯张量 \(h_\chi\)，各处的局部积分除以相应的 \(L\) 因子恒为 \(1\)。因此对偶一侧的每个局部积分可以写成 \(\varepsilon(s,\chi_v,\psi_v)L(1-s,\chi_v^{-1})\)。在 \(\Re(1-s)>1\) 时，对偶一侧的整体积分可用绝对收敛的乘积写成
+  \[
+    Z(\widehat h_\chi,\chi^{-1},1-s)
+     =\left(\prod_v\varepsilon(s,\chi_v,\psi_v)\right)
+         Z(h_{\chi^{-1}},\chi^{-1},1-s).
+  \]
+  这里先在对偶积分的收敛半平面相乘，再由整体积分的亚纯延拓把等式推广到全平面。有限处由式\eqref{n2:eq:local-tate-epsilon-finite}，
+  \(\varepsilon_v=W_v q_v^{(n_v+d_v)(1/2-s)}\)，其中 \(d_v\) 是局部不同的指数。几乎处处 \(n_v=d_v=0\) 且 \(W_v=1\)。利用 \(\prod_v q_v^{n_v+d_v}=A_\chi\)（乘积只取有限处），并计入无穷处的相位，得到总乘数 \(W_\chi A_\chi^{1/2-s}\)。由\cref{n2:thm:tate-global-functional}，
+  \[
+    Z(h_\chi,\chi,s)=Z(\widehat h_\chi,\chi^{-1},1-s)
+       =W_\chi A_\chi^{1/2-s} Z(h_{\chi^{-1}},\chi^{-1},1-s).
+  \]
+  两端乘以 \(A_\chi^{s/2}\)，右端的幂变成 \(A_\chi^{(1-s)/2}\)。因为 \(A_{\chi^{-1}}=A_\chi\)，这正是所求的函数方程。各处根数的模均为 \(1\)，故 \(|W_\chi|=1\)。
+
+  若 \(\chi|_{C_K^1}\ne1\)，整性来自\cref{n2:thm:tate-global-functional}。若 \(\chi=\|\cdot\|_{\mathbb A}^{i\tau}\)，可取 \(h_\chi=h_1\)，并有 \(Z(h_1,\chi,s)=Z(h_1,1,s+i\tau)\)。这个标准函数在原点取值 \(1\)，且其加法积分为正，故两个留数都非零。最后，乘上处处非零的 \(A_\chi^{s/2}\) 保持极点阶数。
+\end{proof}
+
+若用 \(x\mapsto\psi_K(bx)\) 替换整体加法特征，其中 \(b\in K^\times\)，式\eqref{n2:eq:local-tate-additive-change}给出的额外乘数之积为 \(\chi(b)\|b\|_{\mathbb A}^{s-1/2}=1\)。在 \(\mathbb Q\) 上取本原 Dirichlet 特征时，\cref{n2:exm:tate-dirichlet-idele}使式\eqref{n2:eq:tate-completed-Hecke}化成 \(f^{s/2}\Gamma_{\mathbb R}(s+e)L(s,\eta)\)。\chapref{n2:ch:05}的约定多出与 \(s\) 无关的 \(f^{e/2}\)，两边相同，故两种写法给出同一根数。局部因子与整体积分的关系亦见\cite[定理~5.16、5.22]{Poonen-Tate}。
+
+% 纲要位置：数论计划纲要.md，第 1562 行。
+\subsection{解析类数公式}
+\label{n2:subsec:0606:04}
+
+为算出留数，还须确定模一 idèle 类群的体积。设 \(K\) 的实位置数、复位置数分别为 \(r_1,r_2\)，类数、调节子及单位根数分别为 \(h_K,R_K,w_K\)。按第一卷第~7.6.1~小节的约定，将单位的像写在 \(y_v=\log\|a_v\|_v\) 坐标中，从基本单位的对数矩阵删去一行，再取行列式的绝对值，即为 \(R_K\)。单位秩为零时取 \(R_K=1\)。
+
+\begin{proposition}\label{n2:prop:tate-norm-one-volume}
+  取式\eqref{n2:eq:tate-global-zeta}中的乘法测度及模方向上的 \(\mathrm dr/r\)。则 \(\kappa_K=2^{r_1+r_2}h_K R_K/w_K\)。
+\end{proposition}
+\begin{proof}
+  将一个模一 idèle 类送到其有限位置的赋值确定的普通理想类。对于给定的理想，可以先选出具有所需赋值的有限分量，再调整无穷分量使总模为 \(1\)，所以这个映射是满射。按第一卷第~17.2.2~小节的理想类正合列，主理想类的原像为
+  \[
+   \left(\prod_{v\nmid\infty}\mathcal O_v^\times
+       \times \{x\in K_\infty^\times:\textstyle\sum_{v\mid\infty}y_v=0\}\right)
+       \big/ \mathcal O_K^\times .
+  \]
+  其余 \(h_K-1\) 个纤维为平移，均有相同体积。有限单位群的乘积体积为 \(1\)。在实位置，每个符号分支上的测度是 \(\mathrm dy_v\)。在复位置写 \(x=\rho e^{i\theta}\)，则 \(y_v=2\log\rho\)，乘法测度为 \(\mathrm dy_v\,\mathrm d\theta/\pi\)。各处的符号群或角度圆因而都贡献体积 \(2\)。
+
+  设 \(m=r_1+r_2\)。从 \(y_1,\ldots,y_m\) 换成 \(y_1,\ldots,y_{m-1},\log r=\sum_j y_j\)，Jacobian 行列式的绝对值为 \(1\)。除去模变量的测度 \(\mathrm dr/r\)，余下的测度就是在 \(\sum_j y_j=0\) 上用前 \(m-1\) 个坐标写出的 \(\mathrm dy_1\cdots\mathrm dy_{m-1}\)。基本单位的对数向量张成余体积为 \(R_K\) 的格，所以可将对数坐标限制在该格的一个基本平行多面体内。固定这些对数坐标后，剩下的 \(w_K\) 个单位根在有限单位、实符号及复角度分量上作平移，无非平凡单位根固定其中的点。因此再除以 \(w_K\)，就得到一个理想类所占的体积。乘以理想类数 \(h_K\) 即得公式。
+\end{proof}
+
+\begin{corollary}[解析类数公式]\label{n2:cor:tate-class-number}
+  对数域 \(K\) 的 Dedekind \(\zeta\) 函数有
+  \begin{equation}\label{n2:eq:tate-class-number}
+   \operatorname*{Res}_{s=1}\zeta_K(s)
+       =\frac{2^{r_1}(2\pi)^{r_2}h_K R_K}{w_K\sqrt{|d_K|}},
+   \qquad
+   \lim_{s\to0}s^{1-r_1-r_2}\zeta_K(s)=-\frac{h_K R_K}{w_K}.
+  \end{equation}
+\end{corollary}
+\begin{proof}
+  在所有有限处取 \(\mathbf1_{\mathcal O_v}\)，无穷处取平凡特征的标准高斯，所得函数为 \(h_1\)。它在原点取值 \(1\)。实、复处高斯的加法积分均为 \(1\)，有限部分的体积为 \(|d_K|^{-1/2}\)，故 \(\widehat h_1(0)=|d_K|^{-1/2}\)。另一方面，
+  \[
+     Z(h_1,1,s)=\Gamma_{\mathbb R}(s)^{r_1}\Gamma_{\mathbb C}(s)^{r_2}\zeta_K(s).
+  \]
+  由\cref{n2:thm:tate-global-functional}，左端在 \(1\) 处的留数为 \(\kappa_K/\sqrt{|d_K|}\)。右端有 \(\Gamma_{\mathbb R}(1)=1,\ \Gamma_{\mathbb C}(1)=1/\pi\)，故除去无穷因子就得到第一式。左端在 \(0\) 处的留数为 \(-\kappa_K\)，而两种 \(\Gamma\) 因子在原点都以 \(2/s\) 为首项；因此 \(\zeta_K(s)\) 的首项为 \(-2^{-m}\kappa_K s^{m-1}\)，其中 \(m=r_1+r_2\)。代入前一命题即得第二式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1563 行。
+\subsection{由理想计数求留数}
+\label{n2:subsec:0606:05}
+
+第一卷第~18.2.3~小节固定一个理想类 \(C\)，将范数不超过 \(X\) 的非零整理想数化为理想格中单位基本区域内的点数。若 \(d=[K:\mathbb Q]\)，所得计数为 \(c_KX+O_C(X^{1-1/d})\)。第一卷第~18.2.4~小节对这个计数作部分求和，主项产生 \(s=1\) 的单极点，误差给出 \(\Re s>1-1/d\) 内的全纯函数。本节同样对每个理想类取单位轨道的基本区域，\cref{n2:prop:tate-norm-one-volume}把这些区域的体积直接计入紧群体积。Poisson 公式又把非零格点的贡献化为两个在模大的一端快速收敛的积分，所以延拓可到达整个 \(s\) 平面。
+
+\begin{example}\label{n2:exm:tate-gaussian-ideals}
+  回到章首的 \(K=\mathbb Q(i)\)。Gauss 整数环可按范数作带余除法，因此 \(h_K=1\)。这个域的判别式为 \(-4\)，没有实位置，单位根为 \(\pm1,\pm i\)，故 \(R_K=1,\ w_K=4\)。按体积公式，\(\kappa_K=2/4=1/2\)。有限各处标准球的加法体积相乘为 \(|d_K|^{-1/2}=1/2\)，所以 \(Z(h_1,1,s)\) 在 \(1\) 处的留数是 \(1/4\)。除以复位置的 \(\Gamma_{\mathbb C}(1)=1/\pi\)，得到 \(\operatorname*{Res}_{s=1}\zeta_K(s)=\pi/4\)。
+
+  直接计数时，非零理想均为 \((a+bi)\)，范数为 \(a^2+b^2\)，每个理想有四个生成元。以半径 \(\sqrt X\) 的圆盘内每个整格点为中心，作边平行于坐标轴的单位正方形。圆盘与所取正方形并集的对称差位于离圆周不超过 \(\sqrt2/2\) 的区域内，面积为 \(O(\sqrt X+1)\)。去掉原点并除以 \(4\)，即得 \(\#\{\mathfrak a:\mathrm N\mathfrak a\le X\}=\pi X/4+O(\sqrt X+1)\)。格点数中的四个单位，与模一群体积计算中须除去的四个单位根是同一个群。
+\end{example}

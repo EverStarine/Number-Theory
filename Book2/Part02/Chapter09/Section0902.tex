@@ -1,0 +1,214 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 9.2 Chebyshev 函数的显式公式
+% 编写要求：给出显式公式的推导。
+% 纲要位置：数论计划纲要.md，第 1667 行。
+
+\section{Chebyshev 函数的显式公式}
+\label{n2:sec:0902}
+
+上一节选出了能够避开零点的两条水平边。现在沿这两条边将 Perron 积分的竖线向左移，计算移线时越过的极点和零点所贡献的留数。越过 \(\zeta\) 在 \(1\) 处的极点会给出主项 \(x\)，越过一个非平凡单零点 \(\rho=\beta+i\gamma\) 则会加上 \(-x^\rho/\rho\)。将 \(x^\rho\) 写成 \(x^\beta e^{i\gamma\log x}\) 就能看出，零点的实部决定 \(x\) 的幂次，虚部决定相位随 \(\log x\) 变化的速度。
+
+% 纲要位置：数论计划纲要.md，第 1669 行。
+\subsection{对数导数的 Perron 反演}
+\label{n2:subsec:0902:01}
+
+记 \(D(s)=-\zeta'(s)/\zeta(s)\)。由式\eqref{n2:eq:euler-log-derivative}，在 \(\Re s>1\) 有绝对收敛的级数 \(D(s)=\sum_{n\ge1}\Lambda(n)n^{-s}\)。对实数 \(x>1\) 定义半权和
+\[
+ \psi_0(x)=\sum_{n<x}\Lambda(n)+
+ \begin{cases}\Lambda(x)/2,&x\in\mathbb Z,\\0,&x\notin\mathbb Z.\end{cases}
+\]
+\symidx{\(\psi_0(x)\)：端点取半权的 \(\Lambda\) 函数部分和}
+它在 \(x\) 不是素数幂时等于 \(\psi(x)\)，在 \(x\) 是素数幂时只取最后一项的一半。取 \(c>1\) 和实数 \(U>0\)，记
+\begin{equation}\label{n2:eq:explicit-perron-integral}
+ I_c(x,U)=\frac1{2\pi i}
+      \int_{c-iU}^{c+iU}D(s)\frac{x^s}{s}\,\mathrm{d}s .
+\end{equation}
+由\cref{n2:thm:truncated-perron}，固定 \(x,c\) 并令 \(U\to\infty\)，有 \(I_c(x,U)\to\psi_0(x)\)。为估计有限高度下的误差，需要控制 \(x\) 与附近整数的距离。若要计算 \(n\le N\) 的部分和，可取 \(x=N+\tfrac12\)，这样计入的项相同，且 \(x\) 离每个整数都至少有半个单位。
+
+\begin{lemma}\label{n2:lem:explicit-half-perron}
+ 设 \(x=N+\tfrac12\)，其中 \(N\ge2\) 是整数。取 \(c=1+1/\log x\)。对一切 \(U\ge2\)，有
+ \[
+  \psi(x)=I_c(x,U)+O\!\left(\frac{x\log^2(2x)}{U}\right),
+ \]
+ 其中隐含常数为绝对常数。
+\end{lemma}
+\begin{proof}
+ 在式\eqref{n2:eq:truncated-perron}中，若 \(n\le x/2\) 或 \(n\ge2x\)，则 \(|\log(x/n)|\ge\log2\)，这部分误差至多为 \(O(x^cD(c)/U)\)。由\cref{n2:thm:pnt-chebyshev-bounds}及部分求和，
+ \[
+  D(c)=c\int_1^\infty \psi(t)t^{-c-1}\,\mathrm dt
+      \ll\frac{c}{c-1}=1+\log x .
+ \]
+ 再由 \(x^c=ex\)，远端的误差是 \(O(x\log(2x)/U)\)。
+
+ 对 \(x/2<n<2x\)，因 \(c\le1+1/\log(5/2)\)，有 \(\Lambda(n)\le\log(2x)\)、\((x/n)^c\le2^c\ll1\)，且对 \(\log u\) 用中值定理得 \(|\log(x/n)|\ge |x-n|/(2x)\)。半整数 \(x\) 与整数的距离依次为 \(\tfrac12,\tfrac32,\ldots\)，每个距离至多出现两次，区间内各距离的倒数之和为 \(O(\log(2x))\)。逐项用 \(2x/(U|x-n|)\) 控制核的截断误差中的最小值，得到所述上界。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1670 行。
+\subsection{零点与极点的留数项}
+\label{n2:subsec:0902:02}
+
+把式\eqref{n2:eq:explicit-perron-integral}的积分线向左推，首先越过 \(s=1\)。因为 \(\zeta\) 在此处有单极点，\(D\) 的留数为 \(+1\)，故被积函数的留数是 \(x\)。若 \(\rho\) 是 \(\zeta\) 的 \(m\) 重非平凡零点，局部分解 \(\zeta(s)=(s-\rho)^m g(s)\)、\(g(\rho)\ne0\) 给出 \(D(s)=-m/(s-\rho)-g'(s)/g(s)\)。于是 \(\rho\) 贡献 \(-m x^\rho/\rho\)。下文的零点和都按重数计入。
+
+\ProseParagraphBreak
+
+此外，核 \(1/s\) 在 \(0\) 处有极点。为算出常数 \(D(0)\)，把函数方程\eqref{n2:eq:zeta-gamma-ratio}写成
+\begin{equation}\label{n2:eq:explicit-zeta-sine}
+ \zeta(s)=2(2\pi)^{s-1}\sin(\pi s/2)\,\Gamma(1-s)\zeta(1-s).
+\end{equation}
+先用反射公式\eqref{n2:eq:gamma-reflection}把 \(1/\Gamma(s/2)\) 写成 \(\sin(\pi s/2)\Gamma(1-s/2)/\pi\)。剩下的两个 \(\Gamma\) 因子可以用倍乘公式
+\[
+ \Gamma(z)\Gamma(z+\tfrac12)=2^{1-2z}\sqrt\pi\,\Gamma(2z)
+\]
+合并，只须取 \(z=(1-s)/2\)。这就得到式\eqref{n2:eq:explicit-zeta-sine}，亦见\cite[式~(25.4.2)]{DLMF-Zeta}。
+
+\ProseParagraphBreak
+
+为证明倍乘公式，先设 \(\Re a,\Re b>0\)。在 \(\Gamma(a)\Gamma(b)\) 的二重积分中令 \(x=ru,\ y=r(1-u)\)，Jacobi 行列式的绝对值为 \(r\)，故
+\[
+ B(a,b)\coloneqq\int_0^1 u^{a-1}(1-u)^{b-1}\,\mathrm du
+      =\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.
+\]
+在 \(B(z,z)\)（\(\Re z>0\)）中作代换 \(u=(1+v)/2\)，利用被积函数关于 \(v\) 的偶对称性，再令 \(w=v^2\)，得 \(B(z,z)=2^{1-2z}B(\tfrac12,z)\)。代入上式及 \(\Gamma(\tfrac12)=\sqrt\pi\)，约去公因子就得到倍乘公式，再作亚纯延拓即可。
+
+\ProseParagraphBreak
+
+以 \(\gamma_{\mathrm E}\) 记 Euler 常数。由式\eqref{n2:eq:zeta-laurent-one}，\(\zeta(1-s)=-1/s+\gamma_{\mathrm E}+O(s)\)。为了求 \(\Gamma(1-s)\) 的一次项，回到\cref{n2:thm:vertical-stirling}证明中的有限乘积
+\[
+  P_N(z)=\frac{N^z N!}{z(z+1)\cdots(z+N)}
+        =\int_0^N u^{z-1}(1-u/N)^N\,\mathrm du.
+\]
+在 \(0<a\le\Re z\le b\) 上，\(|u^{z-1}|\le u^{a-1}+u^{b-1}\)。把积分中的 \((1-u/N)^N\) 在 \(u>N\) 时补为零，它与 \(e^{-u}\) 之差的模不超过 \(e^{-u}\)，且逐点趋于零。由支配收敛，\(P_N\) 在右半平面局部一致趋于 \(\Gamma\)，故可取导数的极限。于是
+\[
+ \Gamma'(1)=\lim_{N\to\infty}\frac{P_N'(1)}{P_N(1)}
+     =\lim_{N\to\infty}\left(\log N-\sum_{j=0}^N\frac1{1+j}\right)
+     =-\gamma_{\mathrm E}.
+\]
+这样 \(\Gamma(1-s)=1+\gamma_{\mathrm E}s+O(s^2)\)，与 \(\zeta(1-s)\) 相乘后常数项抵消，得到 \(-1/s+O(s)\)。再乘回正弦与指数因子，便有
+\[
+  \zeta(s)=-\tfrac12\bigl(1+s\log(2\pi)\bigr)+O(s^2),
+  \qquad D(0)=-\log(2\pi).
+\]
+最后，由\cref{n2:cor:zeta-trivial-zeros}，每个负偶整数 \(-2j\)（\(j\ge1\)）都是单零点。在 \(D(s)x^s/s\) 中，它的留数为 \(x^{-2j}/(2j)\)。
+
+% 纲要位置：数论计划纲要.md，第 1671 行。
+\subsection{整数端点的半权}
+\label{n2:subsec:0902:03}
+
+在 \(x=n\) 处，系数 \(\Lambda(n)\) 乘上的 Perron 核为 \(\pi^{-1}\arctan(U/c)\)，令 \(U\to\infty\) 得到半权。若 \(n<x\) 或 \(n>x\)，极限的权分别为 \(1\) 或 \(0\)。但在有限高度上，当 \(x\ne n\) 而逐渐靠近素数幂 \(n\) 时，式\eqref{n2:eq:sharp-kernel}中的 \(U|\log(x/n)|\) 便趋于零，误差界中的最小值最终便取到 \(1\)。因此要得到统一的截断误差，前面把 \(x\) 选在两个相邻整数之间的中点。
+
+\begin{example}\label{n2:exm:explicit-psi-nine}
+ 不超过 \(8\) 的素数幂为 \(2,3,4,5,7,8\)，其对数权之和是 \(\log840\)。到 \(x=9\)，新增的一项是 \(\Lambda(9)=\log3\)。因此 \(\psi(9)=\log2520\)，而 \(\psi_0(9)=\log840+\tfrac12\log3\)。在任何不是素数幂的整数处，左右极限相等，两种计数也相等。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1672 行。
+\subsection{截断显式公式}
+\label{n2:subsec:0902:04}
+
+先估计推移围道时留下的两条水平边。给定 \(T\ge2\)，由\cref{n2:lem:zeta-good-ordinate}取 \(U\in[T,T+1]\)，使 \(\pm U\) 距每个零点纵标至少为常数倍的 \(1/\log(2T)\)。\hyperref[n2:sec:0903]{下节}的\cref{n2:lem:zeta-local-logder}从圆盘中的零点直接展开对数导数，其证明只用函数的局部增长与零点计数。当 \(T\ge10\) 时，在 \(-1\le\sigma\le2\) 上，该展开式里至多有 \(O(\log(2T))\) 项，每一项都为 \(O(\log(2T))\)，故
+\begin{equation}\label{n2:eq:explicit-good-horizontal}
+  |D(\sigma\pm iU)|\ll\log^2(2T)\qquad(-1\le\sigma\le2).
+\end{equation}
+若 \(2\le T<10\)，所选线段都落在紧集 \(-1\le\sigma\le2,\ 2\le|\Im s|\le11\) 内，且到所有零点的距离有统一的正下界。由连续性，上式对这些高度也成立。若 \(\sigma\ge2\)，绝对收敛级数给出 \(|D(\sigma\pm iU)|\le D(2)\)。
+
+\ProseParagraphBreak
+
+在更左侧取式\eqref{n2:eq:explicit-zeta-sine}的负对数导数，得到
+\[
+ D(s)=-\log(2\pi)-\frac{\pi}{2}\cot(\pi s/2)
+       +\frac{\Gamma'}{\Gamma}(1-s)+\frac{\zeta'}{\zeta}(1-s).
+\]
+若 \(\sigma\le-1\)，最后一项的模不超过 \(D(2)\)。式\eqref{n2:eq:gamma-trapezoid}中余项 \(R(z)=\int_0^\infty q(u)(z+u)^{-2}\,\mathrm{d}u\) 的导数在 \(\Re z\ge2\) 一致有界，因为 \(0\le q(u)\le1/8\) 且 \(\int_0^\infty(2+u)^{-3}\,\mathrm{d}u<\infty\)。对该式取对数导数，得 \(\Gamma'(z)/\Gamma(z)=\operatorname{Log}z+O(1)\)。再由 \(\cot(\pi s/2)=i(e^{i\pi s}+1)/(e^{i\pi s}-1)\)，余切在 \(|\Im s|\ge1\) 时一致有界，在每条负奇整数竖线上的模也不超过 \(1\)。因此在这两类路径上都有
+\begin{equation}\label{n2:eq:explicit-left-logder}
+ |D(s)|\ll\log(2+|s|)
+ \quad\bigl(\sigma\le-1,\quad |\Im s|\ge1\ \text{或}\ \sigma\ \text{为负奇整数}\bigr).
+\end{equation}
+
+\begin{theorem}\label{n2:thm:zeta-explicit-symmetric}
+ 对每个实数 \(x>1\)，半权和满足
+ \begin{equation}\label{n2:eq:explicit-symmetric-psi}
+ \psi_0(x)=x-\lim_{T\to\infty}
+     \sum_{\substack{\rho=\beta+i\gamma\\|\gamma|\le T}}\frac{x^\rho}{\rho}
+     -\log(2\pi)-\tfrac12\log(1-x^{-2}).
+ \end{equation}
+ 和取遍 \(\zeta\) 的非平凡零点，按重数计算，截断同时包括上下两个半平面。
+\end{theorem}
+\begin{proof}
+ 固定 \(x>1,\ c>1\) 与刚选取的 \(U\)。沿高度 \(\pm U\) 的两条水平线将积分线从 \(c\) 移到 \(-A\)，其中 \(A=2m+1\)，\(m\ge0\) 为整数。由式\eqref{n2:eq:explicit-left-logder}，新竖边积分的模为
+ \[
+ O\!\left(\frac{U}{A}x^{-A}\log(2+A+U)\right),
+ \]
+ 故先固定 \(U\) 并令 \(A\to\infty\)，这条竖边便消失。两条水平边中，\(-1\le\sigma\le c\) 的部分在 \(\sigma\le2\) 时用式\eqref{n2:eq:explicit-good-horizontal}估计，在 \(\sigma\ge2\) 时用 \(D(2)\) 作上界。对 \(\sigma\le-1\)，写 \(v=-1-\sigma\ge0\)，则 \(x^\sigma=x^{-1}e^{-v\log x}\)，足以使 \(\log(3+U+v)\) 可积。因为在水平边上 \(|s|\ge U\)，两侧的估计合起来是
+ \begin{equation}\label{n2:eq:explicit-horizontal-integrals}
+ O\!\left(\frac{\log^2(2U)}{U}\int_{-1}^c x^\sigma\,\mathrm{d}\sigma
+    +\frac{x^{-1}}{U}\int_0^\infty e^{-v\log x}\log(3+U+v)\,\mathrm{d}v\right).
+ \end{equation}
+ 由 \(\log(3+U+v)\le\log(3+U)+v\)，对固定的 \(x,c\)，上式为 \(O_{x,c}(\log^2(2U)/U)\)。
+
+ 由\cref{n2:prop:rectangle-shift}，\(I_c(x,U)\) 与围道内留数之和的差由这三条边的积分控制。令 \(A\to\infty\)，负偶整数的贡献之和为绝对收敛的 \(\sum_{j\ge1}x^{-2j}/(2j)=-\tfrac12\log(1-x^{-2})\)。再计入 \(1,0\) 和非平凡零点处的留数，便有
+ \[
+    I_c(x,U)=x-\sum_{|\gamma|\le U}\frac{x^\rho}{\rho}
+       -\log(2\pi)-\tfrac12\log(1-x^{-2})
+       +O_{x,c}\!\left(\frac{\log^2(2U)}U\right).
+ \]
+ 现在令 \(T\to\infty\)，则 \(U\in[T,T+1]\) 也趋于无穷。由 Perron 反演，左端趋于 \(\psi_0(x)\)。由\cref{n2:cor:zeta-local-zero-count}，\(T<|\gamma|\le U\) 中至多有 \(O(\log(2T))\) 个零点，每一项的模至多为 \(x/T\)。因此即使把和的上限改为任意给定的 \(T\)，极限也不变。
+\end{proof}
+式\eqref{n2:eq:explicit-symmetric-psi}把素数幂的加权和写成主项、非平凡零点的和及两个初等项，这就是 \(\psi_0\) 的\term[xianshigongshi]{显式公式}[explicit formula]。取上半平面的一个零点 \(\beta+i\gamma\)，将它与共轭零点各计一次，合并两项，得到实数
+\begin{equation}\label{n2:eq:explicit-conjugate-pair}
+ -2x^\beta\,
+ \frac{\beta\cos(\gamma\log x)+\gamma\sin(\gamma\log x)}{\beta^2+\gamma^2}.
+\end{equation}
+在这对共轭零点的贡献中，\(\beta\) 决定 \(x\) 的幂次，\(\gamma\) 则是以 \(\log x\) 为变量的振荡频率。对称截断每次保留完整的一对。要用有限多个零点估计 \(\psi_0(x)\)，还须估计截去高处零点所产生的总误差。
+
+\begin{example}\label{n2:exm:explicit-fortynine}
+ 在章首的 \(49=7^2\) 附近，取式\eqref{n2:eq:explicit-symmetric-psi}右端的全部初等项，只将非平凡零点截到上半平面的前 \(M\) 个及其共轭，所得数记为 \(S_M(x)\)。这里用到的零点都已验证在临界线上，见\hyperref[n2:subsec:0904:04]{本章末尾的有限高度验证}。例如 \(M=4\) 时，在式\eqref{n2:eq:explicit-conjugate-pair}中取 \(\beta=1/2\)，将前四个正纵标（第一个约为 \(14.134725\)）分别代入 \(\gamma\)，求和后加上 \(x-\log(2\pi)-\tfrac12\log(1-x^{-2})\)。下表用 Platt 的零点数据计算，各列取到小数点后三位\cite[正纵标第~1--64~项]{Platt-LMFDB-Zeta-Zeros}。
+ \begin{center}
+ \begin{tabular}{@{}rrrrr@{}}
+ \toprule
+  \(x\) & \(S_4(x)\) & \(S_{16}(x)\) & \(S_{64}(x)\) & \(\psi_0(x)\) \\
+ \midrule
+  \(48.5\) & \(47.962\) & \(48.225\) & \(47.461\) & \(47.539\)\\
+  \(49\)   & \(48.404\) & \(48.947\) & \(48.567\) & \(48.512\)\\
+  \(49.5\) & \(48.796\) & \(49.365\) & \(49.520\) & \(49.485\)\\
+ \bottomrule
+ \end{tabular}
+ \end{center}
+ 最后一列可独立用整数算出。从 \(\log\operatorname{lcm}(1,\dots,48)\) 起，三行依次增加 \(0,\tfrac12\log7,\log7\)。在 \(49\) 处，从四对零点加到十六对时偏差反而增大；级数的对称收敛不要求每一次截断都更接近半权值。
+\end{example}
+
+\begin{theorem}\label{n2:thm:zeta-explicit-truncated}
+ 设 \(x=N+\tfrac12\)，其中 \(N\ge2\) 是整数。对所有 \(2\le T\le x\)，一致地有
+ \begin{equation}\label{n2:eq:explicit-truncated-psi}
+ \psi(x)=x-\sum_{\substack{\rho=\beta+i\gamma\\|\gamma|\le T}}\frac{x^\rho}{\rho}
+       +O\!\left(\frac{x\log^2(2xT)}{T}\right).
+ \end{equation}
+ 其中零点按重数计算，隐含常数为绝对常数。
+\end{theorem}
+\begin{proof}
+ 仍取 \(T\le U\le T+1\) 为上面的截断高度，令 \(c=1+1/\log x\)。因 \(x\ge5/2\) 和 \(x^c=ex\)，式\eqref{n2:eq:explicit-horizontal-integrals}中第一个积分不超过 \(x^c/\log x\ll x\)，第二个积分为 \(O(\log(2U))\)。故水平边总共贡献 \(O(x\log^2(2T)/T)\)。由\cref{n2:lem:explicit-half-perron}，右竖边积分与 \(\psi(x)\) 的差为 \(O(x\log^2(2x)/T)\)。平凡零点项之和与 \(D(0)\) 均为 \(O(1)\)，因 \(T\le x\) 可并入所列误差；由 \(U\) 换到 \(T\) 的代价至多为 \(O(x\log(2T)/T)\)。合并即得式\eqref{n2:eq:explicit-truncated-psi}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1673 行。
+\subsection{平滑显式公式}
+\label{n2:subsec:0902:05}
+
+在前面的 \(\psi(x)\) 中，随着 \(n\) 越过 \(x\)，第 \(n\) 项的权重从 \(1\) 跳到 \(0\)。若可以按 \(n/x\) 给各项一个平滑变化的权重，就能让反演积分在高处衰减得更快。取 \(w\in C_c^\infty((0,\infty))\)，对每一项使用权重 \(w(n/x)\)，记 \(W(s)=\int_0^\infty w(u)u^{s-1}\,\mathrm{d}u\)。在任意固定竖带 \(\alpha\le\sigma\le\beta\) 中，对每个整数 \(k\ge0\)，都有 \(W(\sigma+it)\ll_{w,k,\alpha,\beta}(1+|t|)^{-k}\)。在积分中代入 \(v=\log u\)，再反复分部积分，即得这一估计，见式\eqref{n2:eq:mellin-support-bound}。下面将用它证明零点项绝对可和。
+
+\begin{theorem}\label{n2:thm:zeta-explicit-smooth}
+ 设 \(w\) 为支集包含于 \([a,b]\subset(0,\infty)\) 的光滑函数，\(W\) 为其 Mellin 变换。对 \(x>0\) 有
+ \begin{align}
+ \sum_{n\ge1}\Lambda(n)w(n/x)
+    &=xW(1)-\sum_{\rho}x^\rho W(\rho)+R_w(x),\label{n2:eq:explicit-smooth}\\
+ R_w(x)&=\frac1{2\pi i}\int_{\Re s=-1}D(s)x^sW(s)\,\mathrm{d}s
+        =O_w(x^{-1}).\notag
+ \end{align}
+ 非平凡零点按重数计算，零点和绝对收敛。若 \(ax>1\)，则亦有绝对收敛的展开
+ \[
+     R_w(x)=-\sum_{j\ge1}x^{-2j}W(-2j).
+ \]
+\end{theorem}
+\begin{proof}
+ 从式\eqref{n2:eq:smooth-dirichlet-inversion}出发，在 \(\Re s=2\) 上反演。先将积分移到负奇整数竖线 \(-A\)，其中 \(A=2m+1\)，\(m\ge0\) 为整数。按\cref{n2:lem:zeta-good-ordinate}选取 \(U\) 并令它趋于无穷。在高度 \(\pm U\) 的两条水平边上，式\eqref{n2:eq:explicit-good-horizontal}与式\eqref{n2:eq:explicit-left-logder}给出对数导数的 \(O_A(\log^2(2U))\) 上界，\(W\) 的快速衰减使两条水平边消失。每个单位高度区间有 \(O(\log(2+|t|))\) 个非平凡零点，故取 \(k=2\) 已足以保证零点和绝对收敛。由于 \(W\) 是整函数，\(s=0\) 处没有 Perron 核带来的极点。取 \(A=1\)，只跨过 \(1\) 与非平凡零点。式\eqref{n2:eq:explicit-left-logder}在 \(\Re s=-1\) 上给出 \(R_w(x)=O_w(x^{-1})\)。
+
+ 若 \(ax>1\)，取更大的 \(A\)。在 \(W(-A+it)\) 的积分中令 \(v=\log u\)，被积的振幅是 \(w(e^v)e^{-Av}\)。当 \(|t|\ge1\) 时对 \(e^{itv}\) 分部积分两次，当 \(|t|<1\) 时直接估计积分的模，合起来得 \(|W(-A+it)|\ll_w a^{-A}(1+A)^2(1+|t|)^{-2}\)。于是左竖边积分至多为 \(O_w((ax)^{-A}(1+A)^2\log(2+A))\)，随 \(A\to\infty\) 趋于零。新跨过的每个平凡零点都贡献 \(-x^{-2j}W(-2j)\)，由 \(|W(-2j)|\ll_w a^{-2j}\) 知它们的和绝对收敛。
+\end{proof}
+例如对固定的 \(w\) 与 \(x\ge1\)，将平滑公式中的零点和截在 \(|\gamma|\le T\) 时，其尾项对每个整数 \(k\ge2\) 都是 \(O_{w,k}(x T^{1-k}\log(2T))\)（\(T\ge2\)）。逐个单位区间用 \(W(\rho)\) 的衰减界再求和便得此式。若把 \(w\) 的过渡区间收窄，分部积分所得的常数还依赖于它的各阶导数；因此要从平滑界回到阶跃界，须重新估计端点的误差。

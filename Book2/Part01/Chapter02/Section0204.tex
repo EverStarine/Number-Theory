@@ -1,0 +1,138 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 2.4 截断 Perron 公式
+% 纲要位置：数论计划纲要.md，第 1370 行。
+
+\section{截断 Perron 公式}
+\label{n2:sec:0204}
+
+固定 \(x>0\)。要从 \(F(s)=\sum_{n\ge1}a_n n^{-s}\) 取出 \(n<x\) 的系数，可以给每个 \(a_n\) 乘一个权。当 \(n/x<1\) 时取 \(1\)，当 \(n/x\ge1\) 时取 \(0\)，所得的就是 \(\sum_{n<x}a_n\)。如果要把整数端点也计入，还得另算 \(n=x\) 的权。
+
+\ProseParagraphBreak
+
+阶跃权的 Mellin 变换是 \(\int_0^1 u^{s-1}\,\mathrm du=1/s\)（\(\Re s>0\)）。沿右半平面内的任一竖直线，\(1/s\) 的模不可积，因此这里直接考察从 \(c-iT\) 到 \(c+iT\) 的有限积分。让 \(T\) 增大，看看积分在跳跃点 \(n=x\) 恢复的是哪个值，也看看当 \(n\) 非常接近 \(x\) 时，截断误差还有多大。
+
+% 纲要位置：数论计划纲要.md，第 1372 行。
+\subsection{截断 Perron 核}
+\label{n2:subsec:0204:01}
+
+取 \(c>0,\ T>0,\ y>0\)，沿竖线从下向上定义 \term[Perronhe]{Perron 核}[Perron kernel]\footnote{奥斯卡·佩龙（Oskar Perron，1880--1975），德国数学家，研究连分数和用复积分表示算术函数的求和。}
+\[
+ K_T(y;c)=\frac1{2\pi i}\int_{c-iT}^{c+iT}\frac{y^s}{s}\,\mathrm ds,
+ \qquad y^s=\exp(s\log y).
+\]
+记 \(H(y)\) 在 \(0<y<1,\ y=1,\ y>1\) 处的值依次为 \(0,\tfrac12,1\)。
+
+\begin{lemma}\label{n2:lem:perron-kernel}
+	对任意 \(c,T>0\) 及 \(y>0,\ y\ne1\)，有
+	\begin{equation}\label{n2:eq:sharp-kernel}
+	 |K_T(y;c)-H(y)|\ll y^c\min\left\{1,\frac1{T|\log y|}\right\},
+	\end{equation}
+	其中隐含常数为绝对常数。在 \(y=1\) 处，\(K_T(1;c)=\pi^{-1}\arctan(T/c)\)。
+\end{lemma}
+\begin{proof}
+	先设 \(u=\log y>0\)。把积分线段向左移到 \(\Re s=-R\)，跨过的唯一极点 \(s=0\) 的留数为 \(1\)。在新竖边上，\(|y^s|=e^{-Ru}\)、\(|s|\ge R\)，而边长固定为 \(2T\)，所以 \(R\to\infty\) 时该边的积分趋于零。两条水平边上都有 \(|s|\ge T\)，将积分区间延长到 \((-\infty,c]\) 后，未除以 \(2\pi\) 的每边积分的模至多为
+	\(\int_{-\infty}^c e^{\sigma u}\,\mathrm d\sigma/T=y^c/(Tu)\)。
+	若 \(u<0\)，应向右移到 \(\Re s=R\)，此时矩形内没有极点。新竖边上的分子模为 \(e^{Ru}\)，积分仍趋于零。每条水平边的积分则用 \(\int_c^\infty e^{\sigma u}\,\mathrm d\sigma/T=y^c/(T|u|)\) 控制。这就证明了含 \(1/(T|\log y|)\) 的估计。
+
+	因此只须在 \(T|u|\le1\) 时再证一个不含 \(1/|u|\) 的界。把高度 \(t\) 与 \(-t\) 的被积函数配对，得到
+	\[
+	 \frac{\pi K_T(y;c)}{y^c}
+	 =\int_0^T\frac{c\cos(tu)+t\sin(tu)}{c^2+t^2}\,\mathrm dt .
+	\]
+	余弦项的积分绝对值至多为 \(\int_0^T c/(c^2+t^2)\,\mathrm dt=\arctan(T/c)\le\pi/2\)。对正弦项，用 \(|\sin(tu)|\le t|u|\)，可知其积分绝对值至多为
+	\[
+		|u|\int_0^T\frac{t^2}{c^2+t^2}\,\mathrm dt\le T|u|\le1.
+	\]
+	因此在这个范围内 \(K_T(y;c)\ll y^c\)。又因 \(H(y)\le y^c\)，这就补足了\eqref{n2:eq:sharp-kernel}的估计。取 \(u=0\)，正弦项消失，余弦项的积分恰为 \(\arctan(T/c)\)，故 \(K_T(1;c)=\pi^{-1}\arctan(T/c)\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1373 行。
+\subsection{整数端点的半权}
+\label{n2:subsec:0204:02}
+
+把 \(y=x/n\) 代入 Perron 核，固定 \(x,c>0\) 后令 \(T\to\infty\)。若 \(n<x\)，核趋于 \(1\)，若 \(n>x\)，核趋于 \(0\)。而在整数端点 \(n=x\)，核趋于 \(1/2\)。因此先记
+\[
+ A^*(x)=\sum_{n<x}a_n+\begin{cases}a_m/2,&x=m\in\mathbb Z_{>0},\\0,&\text{其余情形}.\end{cases}
+\]
+若要闭区间内的和，须在 \(A^*(m)\) 上加回 \(a_m/2\)。要把核的极限用于无穷级数，还须说明可以逐项取极限。先看只有两项的例子。
+\begin{example}\label{n2:exm:perron-jump}
+	取 Dirichlet 多项式 \(2^{-s}-3\cdot3^{-s}\)，用它检查端点系数为负时，半权怎样改变部分和。只要 \(x>2\)，就已计入 \(a_2=1\)。在 \(2<x<3\) 时还没有计入 \(a_3\)，到 \(x=3\) 时计入它的一半，过了 \(3\) 就计入全部。因此半权和依次为 \(1,-1/2,-2\)。在 \(x=3\) 的有限积分中，第二项为 \(-3K_T(1;c)=-3\arctan(T/c)/\pi\)，在 \(T\to\infty\) 时趋于 \(-3/2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1374 行。
+\subsection{端点附近的截断误差}
+\label{n2:subsec:0204:03}
+
+把核的误差界用于 \(y=x/n\) 时，分母中的 \(|\log(x/n)|\) 可以用整数 \(n\) 到上限 \(x\) 的距离来估计。若 \(x/2<n<2x\)，在 \(x\) 与 \(n\) 之间对实对数用中值定理，得到
+\[
+ \frac{|n-x|}{2x}\le|\log(x/n)|\le\frac{2|n-x|}{x}.
+\]
+因此在 \(n\) 与 \(x\) 的距离约为 \(x/T\) 时，\(T|\log(x/n)|\) 约为 \(1\)，核的误差界在这一带没有给出随 \(T\) 增大而减小的因子。若 \(n\le x/2\) 或 \(n\ge2x\)，则 \(|\log(x/n)|\ge\log2\)，上界中的 \(\min\{1,1/(T|\log(x/n)|)\}\) 至多为 \(1/(T\log 2)\)。
+
+\begin{lemma}\label{n2:lem:perron-near-integer}
+	设 \(x\ge2,\ T\ge1\)，记 \(\delta=\min_{m\in\mathbb Z}|x-m|\)。则
+	\[
+	 \sum_{\substack{x/2<n<2x\\n\ne x}}
+	   \min\left(1,\frac{x}{T|n-x|}\right)
+	 \ll \frac{x\log(2x)}{T}+
+	 \begin{cases}\min(1,x/(T\delta)),&\delta>0,\\0,&\delta=0.\end{cases}
+	\]
+\end{lemma}
+\begin{proof}
+	取一个最近整数 \(m\)。在 \(\delta>0\) 时单列其贡献，在 \(\delta=0\) 时和中本已排除 \(m\)。其余整数写成 \(m\pm k\)，其中 \(1\le k\le 2x\)，各自距 \(x\) 至少 \(k-\tfrac12\ge k/2\)。对每个 \(k\) 至多有两项，故总贡献至多为 \((4x/T)\sum_{k\le2x}1/k\)，即得所需估计。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1375 行。
+\subsection{截断 Perron 公式的误差项}
+\label{n2:subsec:0204:04}
+
+\begin{theorem}[截断 Perron 公式]\label{n2:thm:truncated-perron}
+	设 \(F(s)=\sum_{n\ge1}a_n n^{-s}\)，其中 \(a_n\in\mathbb C\)，取 \(c>0\) 使 \(B(c)=\sum_{n\ge1}|a_n|n^{-c}<\infty\)。对 \(x>0,\ T>0\)，有
+	\begin{equation}\label{n2:eq:truncated-perron}
+	 A^*(x)=\frac1{2\pi i}\int_{c-iT}^{c+iT} F(s)\frac{x^s}{s}\,\mathrm ds+O(E),
+	\end{equation}
+	其中可取
+	\[
+	 E=\sum_{n\ne x}|a_n|(x/n)^c\min\left(1,\frac1{T|\log(x/n)|}\right)
+	  +\begin{cases}|a_m|\min(1,c/T),&x=m\in\mathbb Z_{>0},\\0,&\text{其余情形}.\end{cases}
+	\]
+	隐含常数为绝对常数。固定 \(c,x\) 后，令 \(T\to\infty\)，积分趋于 \(A^*(x)\)。
+\end{theorem}
+\begin{proof}
+	在 \(s=c+it\) 上，每一项含 \(a_n(x/n)^s/s\)。先对各项取模再积分，所得总和至多为
+	\(x^c B(c)\int_{-T}^T (c^2+t^2)^{-1/2}\,\mathrm dt<\infty\)。
+	故可逐项积分，得到 \(\sum_n a_nK_T(x/n;c)\)。另一方面，\(A^*(x)=\sum_n a_nH(x/n)\)。当 \(n\ne x\) 时，用\cref{n2:lem:perron-kernel}估计 \(K_T(x/n;c)-H(x/n)\)。当 \(n=x\) 时，用 \(\tfrac12-\pi^{-1}\arctan(T/c)=\pi^{-1}\arctan(c/T)\) 估计核值与半权之差。将误差的界相加就得到 \(O(E)\)。
+
+	固定 \(c,x\) 后，\(E\) 的每项都随 \(T\to\infty\) 趋于零，而且均不超过可求和的 \(|a_n|(x/n)^c\)，所以 \(E\) 也趋于零。
+\end{proof}
+
+\begin{example}\label{n2:exm:half-integer-perron}
+	设 \(|a_n|\le1\)，要求 \(\sum_{n\le N}a_n\)，其中 \(N\ge3\) 为整数。取 \(x=N+\tfrac12\)，既保留原来的求和范围，又使 \(x\) 到最近整数的距离为 \(\tfrac12\)。取 \(T\ge1\)，令 \(c=1+1/\log x<2\)。这个选择使 \(x^c=ex\)，同时积分比较给出 \(B(c)\le1+1/(c-1)=1+\log x\)。对 \(n\le x/2\) 或 \(n\ge2x\)，误差之和至多为 \(x^c B(c)/(T\log2)\)。对 \(x/2<n<2x\)，用 \((x/n)^c\le4\) 和\cref{n2:lem:perron-near-integer}，这部分误差也是 \(O(x\log x/T)\)。于是式\eqref{n2:eq:truncated-perron}的积分与 \(\sum_{n\le N}a_n\) 相差 \(O(x\log x/T)\)，常数对所有这样的系数一致。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1376 行。
+\subsection{平滑权下的反演}
+\label{n2:subsec:0204:05}
+
+仍设 \(x>0,\ c>0\) 且 \(B(c)=\sum_n|a_n|n^{-c}<\infty\)。若权函数 \(w\) 在正半轴内光滑且有紧支集，\(\mathcal Mw(s)=\int_0^\infty w(u)u^{s-1}\,\mathrm du\) 在每条固定的竖线上迅速衰减。由\cref{n2:thm:mellin-inversion}及上面的绝对收敛条件，
+\begin{equation}\label{n2:eq:smooth-dirichlet-inversion}
+ \sum_{n\ge1}a_n w(n/x)
+  =\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty} F(s)x^s\mathcal Mw(s)\,\mathrm ds .
+\end{equation}
+确实，\(x^c B(c)\int_{\mathbb R}|\mathcal Mw(c+it)|\,\mathrm dt\) 有限，可以直接交换积分与级数。由式\eqref{n2:eq:mellin-support-bound}，对每个固定的 \(j\ge1\)，用 \(j+1\) 次分部积分可将 \(|t|>T\ge1\) 的尾部估为 \(O_{w,c,j}(x^c B(c)T^{-j})\)。若改变 \(w\) 使其越来越接近区间的示性函数，还须跟踪其导数，因而这里不能把隐含常数看成对所有权都通用。
+
+\ProseParagraphBreak
+
+还有一种权来自对部分和取平均。让上限 \(u\) 从 \(0\) 变到 \(x\)。每项 \(a_n\) 在上限超过 \(n\) 时才计入，因此它在平均数中的权为 \(w(n/x)\)，其中 \(w(u)=(1-u)_+\)，\(v_+=\max(v,0)\)。在 \(\Re s>0\) 上，这个权的 Mellin 变换是 \(1/s-1/(s+1)=1/(s(s+1))\)。这就是\cref{n2:exm:two-pole-kernel}中通过移线求过的核。直接对半权和取平均，得到
+\[
+ \frac1x\int_0^x A^*(u)\,\mathrm du=\sum_{n\le x}a_n(1-n/x).
+\]
+整数点的半权不影响平均。对有限高度的 Perron 积分同样在 \(0<u<x\) 上取平均。由于 \(|F(c+it)|\le B(c)\)，而 \(u^c\) 在 \((0,x)\) 上可积，因此可以交换两次积分。由 \(\frac1x\int_0^x u^s\,\mathrm du=x^s/(s+1)\)，被积函数变为 \(F(s)x^s/[s(s+1)]\)。
+
+\ProseParagraphBreak
+
+令 \(T\to\infty\)。原来的有限高度积分等于 \(\sum_n a_n K_T(u/n;c)\)，由\cref{n2:lem:perron-kernel}，它的模不超过 \(u^c B(c)\) 的常数倍，故可在平均中取极限。交换次序后的竖线积分则绝对收敛。于是得到三角权的反演公式
+\begin{equation}\label{n2:eq:triangular-dirichlet-inversion}
+ \sum_{n\le x}a_n(1-n/x)=\frac1{2\pi i}\int_{(c)}\frac{F(s)x^s}{s(s+1)}\,\mathrm ds .
+\end{equation}
+在 \(a_n\ge0\) 时，\cref{n2:prop:tauber-means}将说明怎样从这个平均的渐近式恢复原部分和的渐近式。

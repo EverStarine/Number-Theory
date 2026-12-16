@@ -1,0 +1,121 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 11.2 无分歧与全分歧扩张
+% 纲要位置：数论计划纲要.md，第 592 行。
+
+\section{无分歧与全分歧扩张}
+\label{n1:sec:1102}
+
+\hyperref[n1:sec:1101]{上一节}证明了 \([L:K]=ef\)。这里 \(f\) 来自剩余域的次数，\(e\) 来自值群的指数。能否在 \(K\) 与 \(L\) 之间找一个域，先让剩余域达到 \(k_L\)，再在下一层扩大值群？
+
+\ProseParagraphBreak
+
+以 \(\mathbb Q_3(i,\sqrt[3]{3})\) 为例，在各层都取 \(v(3)=1\)。先添入 \(i\)，使剩余域从 \(\mathbb F_3\) 变为 \(\mathbb F_9\)，值群仍为 \(\mathbb Z\)。再添入 \(\sqrt[3]{3}\)，值群变为 \(\tfrac13\mathbb Z\)，剩余域仍为 \(\mathbb F_9\)。对局部域的任一有限扩张，可以先用 Hensel 引理把剩余域的生成元提升到 \(L\)，得到第一层。第二层由 \(L\) 的统一化元生成。
+
+% 纲要位置：数论计划纲要.md，第 594 行。
+\subsection{剩余域扩张的 Hensel 提升}
+\label{n1:subsec:1102:01}
+
+设 \(L/K\) 是完备离散赋值域的有限扩张。若 \(e(L/K)=1\) 且剩余域扩张可分，就称 \(L/K\) 为\term[wufenqikuozhang]{无分歧扩张}[unramified extension]。对局部域，有限剩余域的扩张自动可分，此时只需检验 \(e=1\)，也即 \(f=[L:K]\)。若 \(e(L/K)=[L:K]\)，就称 \(L/K\) 为\term[quanfenqikuozhang]{全分歧扩张}[totally ramified extension]。由\cref{n1:thm:local-fundamental-equality}，后一条件等价于 \(k_L=k_K\)。
+
+\begin{theorem}\label{n1:thm:unramified-residue-lift}
+	设 \(K\) 为局部域，剩余域 \(k=k_K\) 有 \(q\) 个元素。对每个正整数 \(m\)，在 \(\overline K\) 内恰有一个 \(m\) 次无分歧扩张 \(K_m/K\)。\symidx{\(K_m\)：局部域 \(K\) 的 \(m\) 次无分歧扩张}它是 \(X^{q^m}-X\) 在 \(K\) 上的分裂域，其剩余域有 \(q^m\) 个元素。约化诱导同构
+	\[
+		\operatorname{Gal}(K_m/K)\ \longrightarrow\
+		\operatorname{Gal}(k_{K_m}/k).
+	\]
+	若 \(\bar F\in k[X]\) 是 \(m\) 次首一不可约多项式，\(F\in\mathcal O_K[X]\) 是其任一同次首一提升，则 \(F\) 的任一根 \(a\) 都生成 \(K_m\)，并有 \(\mathcal O_{K_m}=\mathcal O_K[a]\)。
+\end{theorem}
+\begin{proof}
+	由有限域分类，\(\mathbb F_{q^m}\) 在 \(k\) 上有一个生成元。取其首一最小多项式 \(\bar F\)，任意首一提升为 \(F\)。若 \(F\) 在 \(K[X]\) 中分解成两个正次数首一因子，因为 \(F\) 的根都在 \(\mathcal O_K\) 上整，两个因子的系数也都在 \(\mathcal O_K\) 上整。这些系数又属于 \(K\)，故都在 \(\mathcal O_K\) 中。约化保留两个因子的次数，与 \(\bar F\) 不可约矛盾。故 \(F\) 不可约。取 \(F\) 的任一根 \(a\)，置 \(B=K(a)\)。\(a\) 的剩余类 \(\bar a\) 满足 \(\bar F\)，所以 \([k(\bar a):k]=m\)。由于 \([B:K]=m\)，次数等式给出 \(k_B=k(\bar a)\) 及 \(e(B/K)=1\)。将 \(1,\bar a,\ldots,\bar a^{m-1}\) 这组剩余域基提升，由\cref{n1:thm:local-fundamental-equality}即得 \(\mathcal O_B=\mathcal O_K[a]\)。
+
+	\(\bar F\) 在 \(k_B\) 中分裂成 \(m\) 个不同的一次因子。由\cref{n1:thm:hensel-simple-root}，这 \(m\) 个根在 \(\mathcal O_B\) 中各有唯一的 \(F\)-根提升。故 \(B/K\) 正规且可分。它的自同构保持赋值，因而可以约化。若某个自同构在剩余域上为恒等，它把 \(a\) 送到和 \(a\) 具有相同剩余类的 \(F\)-根，由唯一性只能固定 \(a\)。因 \(B=K(a)\)，固定 \(a\) 的自同构只能是恒等映射。约化映射的核因而平凡，两边的群又同为 \(m\) 阶，所以约化映射是同构。
+
+	再考察 \(H_m=X^{q^m}-X\)。它在 \(k_B\) 的每一元上取零，导数约化为 \(-1\)。由 Hensel 引理，\(H_m\) 的全部 \(q^m\) 个根都在 \(B\) 中。设它们生成 \(C\subseteq B\)，这些根的剩余类已取遍 \(k_B\)，故 \(k_C=k_B\)。比较次数便有 \(m=[k_C:k]\le[C:K]\le[B:K]=m\)，从而 \(C=B\)。对任一 \(m\) 次无分歧扩张，它的剩余域也有 \(q^m\) 个元素。逐个提升这些元素便能在该扩张中找到 \(H_m\) 的所有根，同样比较次数可知，这些根生成了整个扩张域。在给定的 \(\overline K\) 内，这唯一确定了 \(K_m\)。
+\end{proof}
+
+由定理，\(K_m/K\) 的 Galois 群由算术 Frobenius 生成，它在剩余域上作用为 \(q\) 次幂映射。对 \(\bar u\in k_{K_m}\)，记 \([\bar u]\) 为 \(X^{q^m}-X\) 在相应剩余类中的唯一根，则该生成元把 \([\bar u]\) 送到 \([\bar u^q]\)。这是\cref{n1:prop:teichmuller-units}中单位代表的同一种提升。若 \(m\mid d\)，由\cref{n1:thm:finite-field-frobenius-subfields}，\(k_{K_d}\) 中有 \(q^m\) 元子域，将它的元素提升为 \(H_m\) 的根就得 \(K_m\subseteq K_d\)。反过来，域包含由次数的乘法性给出 \(m\mid d\)。
+
+\begin{example}\label{n1:exm:unramified-gaussian-three}
+	在 \(K=\mathbb Q_3\) 上，\(X^2+1\) 约化后没有根，是不可约二次式。故 \(K_2=K(i)\)，\(\mathcal O_{K_2}=\mathbb Z_3[i]\)，剩余域为 \(\mathbb F_9\)。因 \(\bar i^3=-\bar i\)，算术 Frobenius 把 \(i\) 送到 \(-i\)。例如它把 \(1+i\) 送到 \(1-i\)，而 \((1+i)^3=-2+2i\)。这两个像相差 \(3(1-i)\)，约化后才相等。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 595 行。
+\subsection{最大无分歧子扩张}
+\label{n1:subsec:1102:02}
+
+无分歧提升可以在一个给定的有限扩张 \(L\subseteq\overline K\) 内完成。对 \(k_L\) 中的每个元素，在 \(\mathcal O_L\) 中选它的唯一 Teichmüller 代表，把这些代表添到底域。
+
+\begin{theoremdefinition}\label{n1:prop:maximal-unramified-subfield}
+	设 \(L/K\) 为局部域的有限扩张，\(f=[k_L:k_K]\)。则 \(L\) 包含唯一的\term[zuidawufenqizikuozhang]{最大无分歧子扩张}[maximal unramified subextension] \(K_f/K\)，并且 \(L/K_f\) 全分歧，次数为 \(e(L/K)\)。
+\end{theoremdefinition}
+\begin{proof}
+	写 \(q=|k_K|\)。因 \(k_L\) 有 \(q^f\) 个元素，\(X^{q^f}-X\) 的所有根都可用 Hensel 引理在 \(\mathcal O_L\) 中提升出来。因此它们的分裂域 \(K_f\) 含于 \(L\)，且 \(k_{K_f}=k_L\)。由次数等式，\(L/K_f\) 全分歧，次数为 \([L:K]/f=e(L/K)\)。若 \(E\) 是 \(L/K\) 中的无分歧子扩张，则 \(E=K_m\)，其中 \(m=[k_E:k_K]\) 整除 \(f\)，因而 \(E\subseteq K_f\)。
+\end{proof}
+
+这个描述也给出剩余域中间域与无分歧中间域的一一对应。例如，若 \(|k_L|=q^6\)，则 \(L\) 中无分歧部分的中间域恰为 \(K,K_2,K_3,K_6\)。其中 \(K_2\cap K_3\) 对 \(K\) 的次数同时整除 \(2\) 和 \(3\)，故交域为 \(K\)。合成域则在 \(K_6\) 内，次数又同时被 \(2\) 和 \(3\) 整除，故为 \(K_6\)。无分歧提升及这一对应也见\cite[命题~7.50、推论~7.51]{Milne-ANT}。
+
+% 纲要位置：数论计划纲要.md，第 596 行。
+\subsection{Eisenstein 多项式与统一化元}
+\label{n1:subsec:1102:03}
+
+取完备离散赋值域 \(K\)，记赋值环 \(\mathcal O_K\) 的极大理想为 \(\mathfrak m_K\)。设
+\[
+	F(X)=X^d+a_{d-1}X^{d-1}+\cdots+a_0\in\mathcal O_K[X]
+\]
+是正次数首一多项式。若所有 \(a_j\) 都在 \(\mathfrak m_K\) 中，且 \(a_0\notin\mathfrak m_K^2\)，则称 \(F\) 为 \(\mathfrak m_K\) 处的\term[eisensteinduoxiangshi]{Eisenstein 多项式}[Eisenstein polynomial]。这里是把\cref{n1:thm:eisenstein-test}中被素数整除的条件改写成离散赋值条件。
+
+\begin{theorem}\label{n1:thm:eisenstein-uniformizer}
+	设 \(K\) 是完备离散赋值域。若 \(\pi\) 是 \(d\) 次 Eisenstein 多项式的根，则 \(K(\pi)/K\) 全分歧，次数为 \(d\)，且 \(\pi\) 是 \(K(\pi)\) 的统一化元。反过来，若 \(L/K\) 是有限全分歧扩张，则 \(L\) 的每一个统一化元都生成 \(L/K\)，其首一最小多项式都是 Eisenstein 多项式。
+\end{theorem}
+\begin{proof}
+	若 \(F\) 在 \(K[X]\) 中分解为两个正次数首一因子的乘积，两因子的系数都在 \(\mathcal O_K\) 中，因为它们的根在 \(\mathcal O_K\) 上整。约化后两因子的乘积是 \(X^d\)，故两个常数项都在 \(\mathfrak m_K\) 中。这会使 \(a_0\in\mathfrak m_K^2\)，矛盾。因此 \(F\) 不可约，\(L=K(\pi)\) 的次数为 \(d\)。由范数与最小多项式常数项的关系及\eqref{n1:eq:local-norm-valuation}，
+	\[
+		1=v_K(a_0)=v_K(\operatorname N_{L/K}(\pi))=f(L/K)\,v_L(\pi).
+	\]
+	两个因子都是正整数，故 \(f=1\) 且 \(v_L(\pi)=1\)。
+
+	反之，设 \(L/K\) 全分歧，次数为 \(d\)，取统一化元 \(\pi\)。非零项 \(c_j\pi^j\)（\(c_j\in K,\ 0\le j<d\)）的赋值为 \(d\,v_K(c_j)+j\)，彼此模 \(d\) 不同。因此 \(1,\pi,\ldots,\pi^{d-1}\) 线性无关，必为 \(L/K\) 的基。特别地 \(\pi\) 生成 \(L\)。它的每一个共轭元在分裂域中都有与 \(\pi\) 相同的绝对值，小于 \(1\)。因此最小多项式的每个非首项系数都是绝对值小于 \(1\) 的元素之和，属于 \(\mathfrak m_K\)。常数项的赋值仍由\eqref{n1:eq:local-norm-valuation}给出，为 \(f(L/K)v_L(\pi)=1\)，这就得到 Eisenstein 条件。
+\end{proof}
+
+例如在特征 \(p\) 的局部域 \(K=\mathbb F_p(\!(T)\!)\) 上，\(X^p-T\) 是 Eisenstein 多项式。若 \(\pi^p=T\)，则 \(K(\pi)/K\) 全分歧，次数为 \(p\)。因 \(X^p-T=(X-\pi)^p\)，这个扩张纯不可分。上面的证明按重数计算共轭根，在这一情形仍然适用。
+
+% 纲要位置：数论计划纲要.md，第 597 行。
+\subsection{全分歧整数环的基}
+\label{n1:subsec:1102:04}
+
+\begin{proposition}\label{n1:prop:totally-ramified-power-basis}
+	设 \(L/K\) 是完备离散赋值域的 \(d\) 次全分歧扩张，\(\pi\) 为 \(L\) 的统一化元。则 \(\mathcal O_L=\mathcal O_K[\pi]\)，且 \(1,\pi,\ldots,\pi^{d-1}\) 是 \(\mathcal O_L\) 的一组 \(\mathcal O_K\)-基。
+\end{proposition}
+\begin{proof}
+	由\cref{n1:thm:eisenstein-uniformizer}的证明，任一 \(x\in L^\times\) 有唯一的展开 \(\sum_{j=0}^{d-1}c_j\pi^j\)，且
+	\[
+		v_L(x)=\min_{j:\,c_j\ne0}\{d\,v_K(c_j)+j\}.
+	\]
+	最低赋值只出现一次，因而不会抵消。若某个 \(v_K(c_j)\le-1\)，则 \(d\,v_K(c_j)+j\le-d+j<0\)。所以 \(x\) 为整元当且仅当所有 \(c_j\) 都属于 \(\mathcal O_K\)。这既给出所称的基，也表明整数环由 \(\pi\) 在 \(\mathcal O_K\) 上生成。
+\end{proof}
+
+\begin{example}\label{n1:exm:local-generator-index}
+	取 \(\pi^3=3\)，令 \(T=\mathbb Q_3(\pi)\)。因 \(X^3-3\) 在 \(\mathbb Q_3\) 上是 Eisenstein 多项式，故 \(\mathcal O_T=\mathbb Z_3+\mathbb Z_3\pi+\mathbb Z_3\pi^2\)。元素 \(\beta=3\pi\) 也是整元并且生成同一个域，但 \(\beta^3=81\)，其生成的环是
+	\[
+		\mathbb Z_3[\beta]=\mathbb Z_3+3\mathbb Z_3\pi+9\mathbb Z_3\pi^2.
+	\]
+	从 \(\pi,\pi^2\) 两个坐标读出，\([\mathcal O_T:\mathbb Z_3[\beta]]=3\cdot9=27\)。此处 \(v_T(\beta)=4\)，而统一化元应当有赋值 \(1\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 598 行。
+\subsection{有限扩张塔中的分解}
+\label{n1:subsec:1102:05}
+
+设 \(K\subseteq E\subseteq L\) 为局部域的有限扩张塔。在各域分别把统一化元的赋值取为 \(1\)。对 \(a\in K^\times\)，先用 \(v_L(a)=e(L/E)v_E(a)\)，再用 \(v_E(a)=e(E/K)v_K(a)\)；剩余域的次数则可直接按塔相乘。因此
+\[
+	e(L/K)=e(L/E)e(E/K),\qquad f(L/K)=f(L/E)f(E/K).
+\]
+若 \(L_0\) 是 \(L/K\) 的最大无分歧子域，则 \(E/K\) 的最大无分歧子域是 \(E\cap L_0\)。事实上，\(E\cap L_0\) 作为无分歧扩张 \(L_0/K\) 的中间域，分歧指数为 \(1\)，剩余域可分。另一方面，\(E\) 中任何无分歧子域都已含在 \(L_0\) 内。
+
+\begin{example}\label{n1:exm:mixed-local-extension-tower}
+	取 \(K=\mathbb Q_3,\ U=K(i),\ i^2=-1\)，令 \(\pi^3=3,\ L=U(\pi)\)。由\cref{n1:exm:unramified-gaussian-three}，\(U/K\) 无分歧，\(3\) 仍是 \(U\) 的统一化元。因此 \(X^3-3\) 在 \(U\) 上仍是 Eisenstein 多项式，\(L/U\) 全分歧，次数为 \(3\)。故
+	\[
+		[L:K]=6,\qquad e(L/K)=3,\qquad f(L/K)=2 .
+	\]
+	这算出 \(U\) 就是 \(L/K\) 的最大无分歧子域，并给出 \(\mathcal O_L\) 的 \(\mathbb Z_3\)-基 \(1,i,\pi,i\pi,\pi^2,i\pi^2\)。若先取 \(T=K(\pi)\)，则 \(T/K\) 全分歧，剩余域仍为 \(\mathbb F_3\)。\(X^2+1\) 在该剩余域上不可约，故 \(L=T(i)\) 在 \(T\) 上是二次无分歧扩张。由两条塔算得的 \(e,f\) 一致。
+\end{example}

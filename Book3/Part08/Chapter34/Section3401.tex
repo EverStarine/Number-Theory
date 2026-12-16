@@ -1,0 +1,117 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 34.1 Drinfeld 模
+
+\section{Drinfeld 模}
+\label{n3:sec:3401}
+
+在 \(\mathbb F_q(T)\) 上，\(Tx=0\) 只有一个根。若在左边加上 \(x^q\)，所得映射仍保持加法，而方程的次数变为 \(q\)，导数仍是非零的 \(T\)。因此 \(Tx+x^q=0\) 在代数闭包中有 \(q\) 个不同的根。第一卷第~20.5.2~小节以这条加法多项式引入 Carlitz 模。本节先写清任一 \(a(T)\) 怎样通过加法多项式作用，再求出 Carlitz 模在无穷处的指数函数和周期格。
+
+\subsection{系数环与结构映射}
+\label{n3:subsec:3401:01}
+
+令 \(q\) 是素数 \(p\) 的幂，\(X\) 是 \(\mathbb F_q\) 上光滑、射影、几何连通的曲线。在 \(X\) 上固定一个闭点 \(\infty\)，取
+\[
+ A=\Gamma(X\setminus\{\infty\},\mathcal O_X),\qquad K=\mathbb F_q(X).
+\]
+这里 \(A\) 由只允许在 \(\infty\) 有极点的有理函数组成，分式域是 \(K\)。例如在射影直线上取仿射坐标 \(T\) 及通常的无穷远点，便有 \(A=\mathbb F_q[T]\)。对 \(0\ne a\in A\)，记 \(\deg_A(a)=\dim_{\mathbb F_q}A/(a)\)。把 \((a)\) 分解为各个有限位置的素理想幂，一个位置 \(v\) 的贡献是 \(v(a)[\kappa(v):\mathbb F_q]\)：相邻两次幂的商都是剩余域上的一维空间。由主除子次数为零，
+\[
+       \deg_A(a)=-v_\infty(a)[\kappa(\infty):\mathbb F_q].
+\]
+在多项式环中，这就是多项式的次数。
+
+\ProseParagraphBreak
+
+要在域 \(L\) 上定义标量作用，先给定保持 \(\mathbb F_q\) 的环同态 \(\gamma:A\to L\)，称为结构映射。它的核是一个素理想，称为 \(L\) 的 \(A\)-特征。当核为零时，\(\gamma\) 延拓为 \(K\hookrightarrow L\)，称为一般特征；核为非零素理想 \(\mathfrak p\) 时，\(\gamma\) 经由剩余域 \(A/\mathfrak p\) 分解，称为有限特征。两种情形下域 \(L\) 自身的特征都是 \(p\)。例如在 \(A=\mathbb F_q[T]\) 时，只需指定 \(\theta=\gamma(T)\)。若 \(\theta\) 在 \(\mathbb F_q\) 上超越，便是一般特征；若 \(\theta\) 的最小多项式是 \(P\)，则 \(A\)-特征为 \((P)\)。\cite[第 2.2 节、定义 3.1]{Poonen2022Drinfeld}
+
+\subsection{Frobenius 扭多项式}
+\label{n3:subsec:3401:02}
+
+记 \(\tau(x)=x^q\)。在任一 \(L\)-代数上，这个运算都保持加法和 \(\mathbb F_q\) 的数乘。先乘 \(b\in L\) 再取 \(q\) 次幂，得到的是 \(b^qx^q\)。因而用复合做乘法时，应写 \(\tau b=b^q\tau\)。以此规则相乘的有限和 \(\sum_i b_i\tau^i\) 构成\term[Frobeniusniuduoxiangshihuan]{Frobenius 扭多项式环}[Frobenius twisted polynomial ring] \(L\{\tau\}\)。在这里 \(1=\tau^0\) 表示恒等映射，\(b_0\) 表示 \(x\mapsto b_0x\)。
+
+\begin{proposition}\label{n3:prop:drinfeld-additive-ring}
+ 由 \(\sum_i b_i\tau^i\mapsto\sum_i b_ix^{q^i}\)，环 \(L\{\tau\}\) 可识别为加法群 \(\mathbb G_{a,L}\) 上所有保持 \(\mathbb F_q\) 数乘的多项式自同态所成的环。
+\end{proposition}
+\begin{proof}
+ 对应下每一项都保持加法和数乘，且 \((b\tau^i)(c\tau^j)=bc^{q^i}\tau^{i+j}\) 正是复合的结果。不同的 \(i\) 给出不同次数，所以这个对应是单射。反过来，设 \(f(x)\in L[x]\) 满足多项式恒等式 \(f(x+y)=f(x)+f(y)\)。先得 \(f(0)=0\)。若 \(x^n\) 的系数非零，比较总次数为 \(n\) 的项，所有中间二项式系数 \(\binom{n}{k}\) 都必须在特征 \(p\) 下消失。写 \(n=\sum_j n_jp^j\)，则 \((1+Z)^n=\prod_j(1+Z^{p^j})^{n_j}\)。取最小的 \(j\) 使 \(n_j>0\)。右边 \(Z^{p^j}\) 的系数是 \(n_j\ne0\)。若 \(n>p^j\)，这就是一个不消失的中间项，故只能有 \(n=p^j\)。再比较 \(f(cx)=cf(x)\) 在 \(x^{p^j}\) 处的系数，可知 \(c^{p^j}=c\) 对所有 \(c\in\mathbb F_q\) 成立。设 \(q=p^e\)，因 \(p\) 次幂自同构在 \(\mathbb F_q\) 上的阶为 \(e\)，必有 \(e\mid j\)。所以 \(f\) 恰是所述 \(q\) 次幂单项式的线性组合。
+\end{proof}
+
+若 \(f,g\ne0\)，最高项的系数公式还说明 \(\deg_\tau(fg)=\deg_\tau f+\deg_\tau g\)。另一端，\(f\) 的 \(\tau^0\) 系数就是普通多项式的导数 \(f'(0)\)。把双数环中的 \(\varepsilon\) 代入时，所有 \(\varepsilon^{q^i}\)（\(i\ge1\)）均为零，只剩 \(f(\varepsilon)=f'(0)\varepsilon\)，所以这个系数描述了在原点切空间上的作用。
+
+\subsection{Drinfeld 模的秩与特征}
+\label{n3:subsec:3401:03}
+
+\begin{definition}\label{n3:def:drinfeld-module}
+ 给定结构映射 \(\gamma:A\to L\) 和正整数 \(r\)。设 \(\phi:A\to L\{\tau\}\) 是保持 \(\mathbb F_q\) 的环同态，写 \(a\mapsto\phi_a\)。若对每个 \(a\ne0\) 都有
+ \[
+     \phi_a'(0)=\gamma(a),\qquad \deg_\tau\phi_a=r\deg_A(a),
+ \]
+ 就称 \(\phi\) 是 \(L\) 上秩为 \(r\) 的\term[Drinfeldmo]{Drinfeld 模}[Drinfeld module]。\footnote{弗拉基米尔·德林费尔德（\OriginalName{Владимир Гершонович Дринфельд}，Vladimir Drinfeld，1954 年生）引入任意秩的这类模，并用相关模空间研究函数域上的 Langlands 对应。}
+\end{definition}
+
+第一条等式规定每个标量在切空间上怎样作用，第二条则规定它作为多项式映射的次数。对一般的曲线函数环，也可以从忠实的 \(A\) 作用和切空间条件出发，并要求至少有一个 \(\phi_a\) 的 \(\tau\) 次数为正。秩定理再说明所有这些次数都由同一个正整数 \(r\) 给出。\cite[定义 3.2、注 3.3、命题 3.5 及 3.13(a)]{Poonen2022Drinfeld}以下计算取 \(A=\mathbb F_q[T]\)。此时只要选定
+\begin{equation}\label{n3:eq:drinfeld-generator}
+ \phi_T=\theta+g_1\tau+\cdots+g_r\tau^r,\qquad g_r\ne0,
+\end{equation}
+就有唯一的这样的作用。事实上，若 \(a=\sum_j a_jT^j\)，须取 \(\phi_a=\sum_j a_j\phi_T^j\)。常数 \(a_j\in\mathbb F_q\) 与 \(\tau\) 交换，故这确实给出环同态。各次复合的 \(\tau\) 次数依次为 \(0,r,2r,\ldots\)，最高次项无法被其余项抵消。又由复合的导数公式，\(\phi_a'(0)=a(\theta)\)，两条要求均已满足。
+
+\begin{example}\label{n3:exm:drinfeld-char-rank}
+ 在 \(\mathbb F_q(T)\) 上取 \(\phi_T=T+\tau^2\)。其秩为二，普通多项式 \(Tx+x^{q^2}\) 的导数是 \(T\)，所以在代数闭包中有 \(q^2\) 个不同的根。把系数在 \(T=0\) 处约化，\(\bar\phi_T=\tau^2\) 仍给出秩二的模，\(A\)-特征却已变为 \((T)\)。此时零是唯一的几何根，重数为 \(q^2\)。在同一个剩余域上改取 \(\psi_T=\tau+\tau^2\)，秩和特征与 \(\bar\phi\) 都一样，但 \(\psi_T(x)=(x+x^q)^q\) 有 \(q\) 个不同的根，每个重数为 \(q\)。所以在特征素理想处，仅凭秩不能数出不同的扭点。
+\end{example}
+
+\subsection{Carlitz 指数与周期格}
+\label{n3:subsec:3401:04}
+
+取 \(K=\mathbb F_q(T)\)，结构映射为包含映射。由 \(C_T=T+\tau\) 确定的秩一模称为\term[Carlitzmo]{Carlitz 模}[Carlitz module]。\footnote{伦纳德·卡利茨（Leonard Carlitz，1907--1999）构造了这一秩一模及其指数函数，并借此研究函数域的分圆扩张。}我们要找一个函数，把普通乘法 \(z\mapsto Tz\) 变为 \(x\mapsto Tx+x^q\)。取 \(K_\infty=\mathbb F_q((1/T))\)，规定 \(|T|_\infty=q\)，把其代数闭包的完备化记为 \(\mathbb C_\infty\)。这是完备的代数闭域。\cite[第 2.2 节]{Poonen2022Drinfeld}
+
+\ProseParagraphBreak
+
+从一次项为 \(z\) 的形式级数 \(e(z)=\sum_{i\ge0}b_i z^{q^i}\) 出发。在 \(e(Tz)=Te(z)+e(z)^q\) 两端比较 \(z^{q^i}\) 的系数，得到 \(b_0=1\) 及 \((T^{q^i}-T)b_i=b_{i-1}^q\)。因此如下递推唯一确定了\term[Carlitzzhishu]{Carlitz 指数}[Carlitz exponential]：
+\begin{equation}\label{n3:eq:carlitz-exponential-series}
+ D_0=1,\qquad D_i=(T^{q^i}-T)D_{i-1}^q\quad(i\ge1),\qquad
+ e_C(z)=\sum_{i\ge0}\frac{z^{q^i}}{D_i}.
+\end{equation}
+递推给出 \(\deg D_i=iq^i\)。在任意闭球 \(|z|_\infty\le R\) 上，第 \(i\) 项的绝对值至多为 \((R/q^i)^{q^i}\)，随 \(i\to\infty\) 趋于零。由非 Archimedes 三角不等式，级数在此球上一致收敛，因而在 \(\mathbb C_\infty\) 上处处有定义。逐项相加可知 \(e_C\) 保持加法和 \(\mathbb F_q\) 数乘。再对 \(e_C(Tz)=C_T(e_C(z))\) 作迭代和线性组合，即得 \(e_C(az)=C_a(e_C(z))\) 对所有 \(a\in A\) 成立。
+
+\begin{theoremdefinition}\label{n3:thm:carlitz-period-lattice}
+ 存在 \(\widetilde\pi\in\mathbb C_\infty\)，使得 \(\ker e_C=\widetilde\pi A\)，且 \(|\widetilde\pi|_\infty=q^{q/(q-1)}\)。这个周期格的任一生成元称为 \term[Carlitzzhouqi]{Carlitz 周期}[Carlitz period]。对于 \(0\ne a\in A\)，指数诱导 \(A\)-模同构
+ \[
+       a^{-1}\widetilde\pi A/\widetilde\pi A
+               \xrightarrow{\ \sim\ } C[a],\qquad
+       C[a]=\{x\in\mathbb C_\infty:C_a(x)=0\}.
+ \]
+\end{theoremdefinition}
+\begin{proof}
+ 先求指数在原点附近的逆。令 \(\rho=q^{q/(q-1)}\)，在 \(0<R<\rho\) 的闭球上写 \(h(z)=e_C(z)-z\)。对 \(i\ge1\) 有 \(iq^i/(q^i-1)\ge q/(q-1)\)：当 \(i=1\) 取等号，当 \(i\ge2\) 用 \(i\ge q/(q-1)\) 即可。因此 \(R^{q^i-1}/|D_i|_\infty<1\)，而且这些数趋于零，其上确界 \(c_R\) 也小于一。由加法性，
+ \[
+ |h(z)-h(w)|_\infty\le c_R|z-w|_\infty .
+ \]
+ 给定同一闭球中的 \(y\)，映射 \(z\mapsto y-h(z)\) 保持该球且是压缩映射，故有唯一不动点。于是 \(e_C\) 在这个闭球上为双射，并由上式得到 \(|e_C(z)|_\infty=|z|_\infty\)。
+
+ 取 \(\lambda^{q-1}=-T\)，则 \(C[T]=\mathbb F_q\lambda\)，且 \(|\lambda|_\infty=q^{1/(q-1)}<\rho\)。在半径 \(|\lambda|_\infty\) 的闭球中取唯一的 \(u\) 使 \(e_C(u)=\lambda\)，令 \(\widetilde\pi=Tu\)。由函数方程 \(e_C(\widetilde\pi)=C_T(\lambda)=0\)，又有 \(|\widetilde\pi|_\infty=q|\lambda|_\infty=\rho\)。因 \(e_C\) 把普通标量乘法变为 Carlitz 作用，\(\widetilde\pi\) 的每个 \(A\) 倍都在核中。反过来，若 \(e_C(z)=0\)，则 \(C_T(e_C(z/T))=0\)，故 \(e_C(z/T)=b\lambda\)，其中 \(b\in\mathbb F_q\)。写
+ \[
+                 z=b\widetilde\pi+Tw,\qquad
+                 w=z/T-bu\in\ker e_C .
+ \]
+ 当 \(|z|_\infty>\rho\) 时，\(|w|_\infty=|z|_\infty/q\)，可以反复除到绝对值至多为 \(\rho\)。当 \(|z|_\infty\le\rho\) 时，此式给出 \(|w|_\infty\le\rho/q<\rho\)。由第一段的单射性，\(w=0\)。逐次代回去即得 \(z\in\widetilde\pi A\)。
+
+ 最后，若 \(az\in\widetilde\pi A\)，则 \(C_a(e_C(z))=0\)。由已求出的核，指数在题述商空间上诱导单射；函数方程又说明它保持 \(A\) 的作用。这个商经 \(b\bmod a\mapsto\widetilde\pi b/a\bmod\widetilde\pi A\) 与 \(A/(a)\) 同构，共有 \(q^{\deg a}\) 个元素。多项式 \(C_a\) 的次数恰为 \(q^{\deg a}\)，这些点已经给出了全部根。
+\end{proof}
+
+将 \(\lambda\) 换成 \(b\lambda\)（\(b\in\mathbb F_q^\times\)）时，\(u\) 和 \(\widetilde\pi\) 也都乘以 \(b\)，所得周期格相同。特别地，\(e_C(\widetilde\pi/a)\) 给出 \(C[a]\) 的一个生成元。关于这个周期格的无穷乘积表示，见\cite[定理~8.3、8.5 及第~9~节]{Conrad-Carlitz}，其中第~9~节说明由 \(\mathbb F_p\) 到 \(\mathbb F_q\) 的换法。
+\symidx{\(\widetilde\pi\)：Carlitz 指数的周期格生成元}
+
+\subsection{Drinfeld 模的同源}
+\label{n3:subsec:3401:05}
+
+对同一个 \(A\)-域 \(L\) 上的两个 Drinfeld 模 \(\phi,\psi\)，一个同态是满足 \(u\phi_a=\psi_a u\)（\(a\in A\)）的 \(u\in L\{\tau\}\)。若 \(u\ne0\)，则对应的普通多项式非常数，在代数闭包上满射，其核是有限群概形。事实上，若多项式次数为 \(d\)，除以首项系数后，关系 \(u(x)=y\) 可将 \(x^d\) 写成较低次幂的组合；由带余除法，\(L[x]\) 作为 \(L[y]\)-模以 \(1,x,\dots,x^{d-1}\) 为基。因此这个映射有限平坦且满射，称为\term[Drinfeldmotongyuan]{Drinfeld 模的同源}[isogeny of Drinfeld modules]。在 \(u\phi_a=\psi_a u\) 两边比较 \(\tau\) 次数，并选一个非常数 \(a\)，可知同源的两个模具有相同的秩。\cite[定义 3.8 及命题 3.9]{Poonen2022Drinfeld}
+
+\begin{example}\label{n3:exm:drinfeld-factor-isogeny}
+ 在 \(K=\mathbb F_q(T)\) 上，取 \(u=\tau-1,\ v=\tau-T\)。用 \(\tau T=T^q\tau\) 分别作两次复合，得到
+ \[
+ \begin{aligned}
+       \phi_T=vu&=T-(T+1)\tau+\tau^2,\\
+       \psi_T=uv&=T-(T^q+1)\tau+\tau^2.
+ \end{aligned}
+ \]
+ 两个式子都定义了秩二模。因 \(u(vu)=(uv)u\)，\(u\) 与 \(T\) 的作用相容；它也保持 \(\mathbb F_q\) 数乘，故是从 \(\phi\) 到 \(\psi\) 的同源。其核由 \(x^q-x=0\) 的根组成，正是 \(\mathbb F_q\)，而且 \(vu=\phi_T\) 说明这个核包含在 \(\phi[T]\) 中。反向的 \(v\) 也是同源，两次复合分别是源模和目标模上的 \(T\) 作用。由于 \(u\) 有非零的核，这个同源没有逆同态。
+\end{example}

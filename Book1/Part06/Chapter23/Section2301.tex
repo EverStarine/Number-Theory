@@ -1,0 +1,130 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 23.1 整格的结构
+% 纲要位置：数论计划纲要.md，第 1119 行。
+
+\section{整格的结构}
+\label{n1:sec:2301}
+
+即使一个二次型在每个整数向量上都取整数值，它的对称矩阵也可能含有分母。要定义对偶格，先要确定用哪个双线性配对检验整性。
+
+\ProseParagraphBreak
+
+例如 \(Q(x,y)=xy\) 在 \(\mathbb Z^2\) 上取整数值。若写成 \(Q(X)=X^{\mathsf T}AX\) 且 \(A\) 对称，两个非对角元都须取 \(1/2\)，因为展开后它们合起来才是 \(xy\) 的系数 \(1\)。用这个矩阵配对，两个坐标基向量的配对就是 \(1/2\)，所以连这两个基向量都不能与所有整向量配对取整。若用 \(Q(u+v)-Q(u)-Q(v)\) 作配对，这一对基向量的配对为 \(1\)，而任意两个整向量配对都得整数。以下用这种配对处理整值二次型。它是矩阵 \(A\) 给出的配对的两倍，求二进对偶时因子 \(2\) 无法约掉。
+
+% 纲要位置：数论计划纲要.md，第 1121 行。
+\subsection{格的整性与偶性}
+\label{n1:subsec:2301:01}
+
+设 \(V\) 为有限维有理向量空间。这里的格总是 \(V\) 的满格，即 \(V\) 的一组有理基的 \(\mathbb Z\)-张成。和\chapref{n1:ch:06}用格计算体积时相比，本章还要考虑有理空间上的双线性型，并要求等距保持这个配对。
+
+\begin{definition}\label{n1:def:integral-bilinear-lattice}
+	设 \(B\) 为 \(V\) 上的非退化对称双线性型，\(L\subset V\) 为满格。若 \(B(L,L)\subseteq\mathbb Z\)，称 \((L,B)\) 为\term[zhengge]{整格}[integral lattice]。在整格中，若对一切 \(x\in L\) 还有 \(B(x,x)\in2\mathbb Z\)，称它为\term[ouge]{偶格}[even lattice]。否则称为奇格。两整格的整等距是保持配对的 \(\mathbb Z\)-模同构。
+\end{definition}
+
+本章讨论的有理二次型 \(Q\) 默认非退化。记它的极化双线性型为
+\begin{equation}\label{n1:eq:integral-quadratic-polarization}
+	b_Q(x,y)=Q(x+y)-Q(x)-Q(y).
+\end{equation}
+若 \(Q(L)\subseteq\mathbb Z\)，则 \(b_Q(L,L)\subseteq\mathbb Z\)，且 \(b_Q(x,x)=2Q(x)\)。反过来，设 \((L,B)\) 为偶格，则 \(Q(x)=B(x,x)/2\) 在 \(L\) 上取整数值，且 \(b_Q=B\)。因此对于一个给定的整值二次型，下面总取 \(B=b_Q\) 来计算格的配对。\chapref{n1:ch:22}在域上为使二次型写成 \(Q(x)=B(x,x)\)，取的是 \(b_Q/2\)。在奇格上也可从双线性型得到整值多项式 \(x\mapsto B(x,x)\)，但那个多项式的极化是 \(2B\)，取对偶时须区分这两种配对。
+
+\ProseParagraphBreak
+
+对整格 \((L,B)\)，在格基 \(e_1,\dots,e_n\) 下，记 \(G=(B(e_i,e_j))\) 为 Gram 矩阵。偶性等价于 \(G\) 的对角元均为偶数，因为 \(B(x,x)\) 中的交叉项带因子 \(2\)。在上述基下，整值二次型 \(Q\) 可以唯一写成
+\[
+	Q(x)=\sum_i Q(e_i)x_i^2+\sum_{i<j}b_Q(e_i,e_j)x_ix_j .
+\]
+节首的 \(xy\) 给出偶格，其极化矩阵是 \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\)。若把新基按坐标列排成 \(P\)，配对矩阵变为 \(P^{\mathsf T}GP\)。新旧两组向量生成同一个格，恰好要求 \(P\in\operatorname{GL}_n(\mathbb Z)\)，此时 \(\det P=\pm1\)，Gram 行列式保持原值。
+
+% 纲要位置：数论计划纲要.md，第 1122 行。
+\subsection{对偶格与判别式模}
+\label{n1:subsec:2301:02}
+
+给定整格 \((L,B)\)，将所有与 \(L\) 配对取整的有理向量组成的格称为关于 \(B\) 的\term[duiouge]{对偶格}[dual lattice]，记为
+\[
+	L^\vee=\{x\in V:B(x,L)\subseteq\mathbb Z\} .
+\]
+\symidx{\(L^\vee\)：整格关于给定配对的对偶格}例如，\chapref{n1:ch:04}的迹对偶格用的就是数域的迹配对。因为 \(L\) 是整格，每个 \(L\) 中的向量都属于 \(L^\vee\)。若 \(L=L^\vee\)，就称 \(L\) 为\term[yaomoge]{幺模格}[unimodular lattice]。
+
+\begin{theoremdefinition}\label{n1:prop:lattice-discriminant-module}
+	设整格 \((L,B)\) 在一组格基下的 Gram 矩阵为 \(G\)。其\term[panbieshimo]{判别式模}[discriminant module]的底群 \(A_L=L^\vee/L\) 有 \(\lvert\det G\rvert\) 个元素，并带有完美的双线性配对
+	\[
+		\bar b_L:A_L\times A_L\longrightarrow\mathbb Q/\mathbb Z,\qquad
+		\bar b_L(\bar x,\bar y)=B(x,y)\bmod\mathbb Z .
+	\]
+	\symidx{\(A_L\)：整格的判别式模}若 \(L\) 为偶格，还有二次型 \(\bar q_L(\bar x)=B(x,x)/2\bmod\mathbb Z\)，其极化就是 \(\bar b_L\)。
+\end{theoremdefinition}
+\begin{proof}
+	在所取格基下 \(L=\mathbb Z^n\)，故 \(x\in L^\vee\) 等价于 \(Gx\in\mathbb Z^n\)。于是 \(L^\vee=G^{-1}\mathbb Z^n\)，乘以 \(G\) 给出
+	\[
+		A_L\simeq\mathbb Z^n/G\mathbb Z^n .
+	\]
+	由\cref{n1:thm:smith-lattice-index}，群阶为 \(\lvert\det G\rvert\)。在 \(B(x,y)\) 中将任一代表元加上 \(L\) 中的元素，配对值只改变一个整数，故其在 \(\mathbb Q/\mathbb Z\) 中的类与代表元的选取无关。若 \(B(x,L^\vee)\subseteq\mathbb Z\)，则 \(B(x,G^{-1}e_i)=x_i\in\mathbb Z\) 对每个 \(i\) 成立，故 \(x\in L\)。因此，把 \(\bar x\) 映为特征 \(\bar y\mapsto\bar b_L(\bar x,\bar y)\) 所得的同态 \(A_L\to\operatorname{Hom}(A_L,\mathbb Q/\mathbb Z)\) 的核为零。将有限交换群分解为循环群可见这两个群阶数相同，从而配对完美。
+
+	若 \(x\in L^\vee,\ l\in L\)，则 \(B(x+l,x+l)/2-B(x,x)/2=B(x,l)+B(l,l)/2\)。偶性使右侧为整数。故 \(\bar q_L\) 与代表元无关，而式~\eqref{n1:eq:integral-quadratic-polarization} 在模去 \(\mathbb Z\) 后给出它的极化。若 \(L\) 为奇格，取 \(x=0\) 和自配对为奇数的 \(l\)，便可看到同一个公式不能下降到 \(A_L\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:discriminant-module-minus-twentythree}
+	章首比较的两个型之一是 \(Q(x,y)=x^2+xy+6y^2\)。以 \(B=b_Q\) 为配对，其矩阵和逆矩阵为
+	\[
+		G=\begin{pmatrix}2&1\\1&12\end{pmatrix},\qquad
+		G^{-1}=\frac1{23}\begin{pmatrix}12&-1\\-1&2\end{pmatrix}.
+	\]
+	\(u=(-1,2)^{\mathsf T}/23=G^{-1}e_2\) 的第一坐标是 \(-1/23\)，故其像 \(\bar u\in A_L\) 的阶为 \(23\)。这正是 \(A_L\) 的阶，所以 \(\bar u\) 生成整个判别式模。由 \(Gu=e_2\) 得 \(B(u,u)=2/23\)，故 \(\bar q_L(k\bar u)=k^2/23\bmod\mathbb Z\)。这里的 Gram 行列式是 \(23\)，整二元多项式的判别式 \(1^2-4\cdot1\cdot6\) 是 \(-23\)。
+\end{example}
+
+在同一个有理空间内，固定配对 \(B\)，称包含 \(L\) 的整格为 \(L\) 的\term[shangge]{上格}[overlattice]。要扩大 \(L\)，新向量既要与 \(L\) 中的向量配对取整，也要彼此配对取整。前一个条件意味着只需从 \(L^\vee\) 中选向量。后一个条件在模去 \(L\) 以后，就是检查这些向量在判别式模中的配对是否为零。
+\begin{proposition}\label{n1:prop:lattice-overlattices}
+	设 \(L\) 为非退化整格。映射 \(M\mapsto M/L\) 给出 \(L\) 的上格与满足 \(\bar b_L(H,H)=0\) 的子群 \(H\subseteq A_L\) 之间的双射。记 \(H^\perp\) 为 \(A_L\) 中与 \(H\) 的每个元素配对为零的元素组成的子群。相应的判别式模底群为 \(A_M\simeq H^\perp/H\)，配对由 \(\bar b_L\) 诱导。若 \(L\) 为偶格，则 \(M\) 也是偶格当且仅当 \(\bar q_L\) 在 \(H\) 上恒为零。
+\end{proposition}
+\begin{proof}
+	由 \(B(M,L)\subseteq\mathbb Z\) 得 \(L\subseteq M\subseteq L^\vee\)。反过来，给定子群 \(H\)，取其在 \(L^\vee\) 中的原像 \(M\)。该原像是满格，因为它含 \(L\) 且 \(L^\vee/L\) 有限。任意 \(x,y\in M\) 的配对为整数恰好等价于 \(\bar b_L(\bar x,\bar y)=0\)。同理，\(M^\vee\) 是 \(H^\perp\) 在 \(L^\vee\) 中的原像，所以再除以 \(M\) 就给出所述商和配对。最后，偶性要求 \(B(x,x)/2\in\mathbb Z\) 对 \(M\) 的每个元素成立，这正是 \(\bar q_L|_H=0\)。此时 \(\bar q_M\) 也由 \(\bar q_L\) 诱导，因为二者都由同一个有理向量的 \(B(x,x)/2\) 计算。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1123 行。
+\subsection{局部整格的 Jordan 分解}
+\label{n1:subsec:2301:03}
+
+对于素数 \(p\)，在原格 \(L\) 的基中容许 \(\mathbb Z_p\) 系数，得到 \(V_p=V\otimes_{\mathbb Q}\mathbb Q_p\) 中的局部格 \(L_p=L\otimes_{\mathbb Z}\mathbb Z_p\)。局部对偶格由条件 \(B(x,L_p)\subseteq\mathbb Z_p\) 定义。对偶格仍由 \(G^{-1}\) 算出，所以 \(L_p^\vee=(L^\vee)\otimes\mathbb Z_p\)。在 \(G\) 的 Smith 标准形中，与 \(p\) 互素的因子在 \(\mathbb Z_p\) 上可逆，因此 \(L_p^\vee/L_p\) 只保留 \(A_L\) 中被 \(p\) 的某个幂消去的子群。在 \(p\nmid\det G\) 时，整个局部格已经幺模。若 \(p\mid\det G\)，可以将配对拆成正交块，使每块除以其公有的 \(p\) 幂后成为幺模配对。
+
+\ProseParagraphBreak
+
+在下面的 Jordan 分解中，把一个块写成 \(p^jU\)，是用 \(p^j\) 缩放配对。若改把格的每个基向量都乘以 \(p^j\)，Gram 矩阵会乘以 \(p^{2j}\)。\footnote{若尔当（Marie Ennemond Camille Jordan，1838--1922），法国数学家，研究群论与整二次型的等价问题。}
+
+\begin{theoremdefinition}[Jordan 分解]\label{n1:thm:local-jordan-lattice-splitting}
+	设 \(L\) 为有限秩自由 \(\mathbb Z_p\)-模，\(B\) 为其上的整对称双线性型，且在 \(\mathbb Q_p\) 上非退化。对某组 \(\mathbb Z_p\)-基，\(B\) 的矩阵可写成正交块的直和，各块为 \(p^j U_j\)，其中各指数 \(j\ge0\) 互异，\(U_j\) 是行列式为单位的整对称矩阵。称这样的正交分解为\term[Jordanfenjie]{Jordan 分解}[Jordan decomposition]。每一指数所占的秩由配对确定。若 \(p\) 是奇素数，每个 \(U_j\) 还可在 \(\mathbb Z_p\) 上对角化。若 \(p=2\)，则可将 \(U_j\) 分成单位系数的一维块与形如 \(\left(\begin{smallmatrix}2a&u\\u&2b\end{smallmatrix}\right)\) 的二维块，其中 \(a,b\in\mathbb Z_2,\ u\in\mathbb Z_2^\times\)。
+\end{theoremdefinition}
+\begin{proof}
+	秩为零时取空分解。以下设秩为正。在任一格基下，令 \(j\) 为非零矩阵元的最小赋值。则 \(C=p^{-j}B\) 仍为整配对，且至少一个矩阵元是单位。若有向量 \(z\) 使 \(C(z,z)\) 为单位，则投影 \(x\mapsto C(x,z)z/C(z,z)\) 在 \(\mathbb Z_p\) 上有定义，将格分为 \(\mathbb Z_p z\) 与其正交补。这就分出了一个系数为 \(p^j\) 乘单位的一维块。
+
+	若每个自配对都不是单位，先考察奇素数的情形。在一组基中必有 \(i\ne k\) 使 \(C(e_i,e_k)\) 为单位，\(C(e_i+e_k,e_i+e_k)\) 模 \(p\) 便等于 \(2C(e_i,e_k)\)，仍是单位，矛盾。因此这种情况只会发生在 \(p=2\)。此时在同一对基向量上，\(C\) 的矩阵 \(U\) 对角元皆偶、非对角元为单位，其行列式为奇数。要将 \(x\) 正交投影到这两向量张成的平面，只需将 \((C(x,e_i),C(x,e_k))^{\mathsf T}\) 乘以 \(U^{-1}\)，仍得到整坐标。于是这一平面也从原格中正交分出。
+
+	每分出一块，正交补的秩就降低，其中任意两向量的 \(B\)-配对仍能被 \(p^j\) 整除。重复下去，再合并指数相同的块，便得到所述分解。还要说明各指数的秩不依赖这些选择。块 \(p^jU_j\) 中的 \(U_j\) 可逆，所以对整个配对矩阵作 Smith 化简时，这一块贡献 \(\operatorname{rank}U_j\) 个初等因子 \(p^j\)。这些因子可以由原矩阵的子式读出。新矩阵的每个 \(k\) 阶子式都是原矩阵同阶子式的 \(\mathbb Z_p\)-线性组合，对逆操作再用一次，即知两者生成同一理想。若初等因子按非降次序写为 \(p^{s_1},\ldots,p^{s_n}\)，对角阵的 \(k\) 阶子式生成的理想就是 \((p^{s_1+\cdots+s_k})\)，因为这个乘积整除其余的非零子式。比较相邻两阶的赋值和便得到各 \(s_i\)，从而得到每种指数的秩。
+\end{proof}
+
+以\cref{n1:exm:discriminant-module-minus-twentythree}的格为例。在任意奇素数处，可改用基 \(e_1,e_2-\tfrac12 e_1\)，于是配对矩阵成为 \(\operatorname{diag}(2,23/2)\)。在 \(p=23\) 处，指数零和指数一各占一维；在其他奇素数处，整个格已幺模。在 \(p=2\) 处，刚才的第二个基向量不属于格。原矩阵的行列式虽是单位，对角元却都是偶数。下例说明这会怎样改变可取的整基。
+
+\begin{example}\label{n1:exm:two-adic-even-blocks}
+	取两个二进整格，其 Gram 矩阵分别为
+	\[
+		U=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+		W=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+	\]
+	二者都是偶的幺模二元格。若其中任一矩阵能用整基对角化，对角系数都须为偶数，行列式就不能是单位。因此二维块确有必要。单凭块的指数和秩也分不清这两个格。相应的整值二次型模 \(2\) 分别为 \(xy\) 与 \(x^2+xy+y^2\)。前者在 \((1,0)\) 处为零，后者在三个非零向量上均为一。若两个格整等距，模 \(2\) 约化后仍应有保型的可逆线性变换，不可能出现这种差别，故两格在 \(\mathbb Z_2\) 上不等距。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1124 行。
+\subsection{有理等距与整等距}
+\label{n1:subsec:2301:04}
+
+比较两个整格时，域上的条件有时能在几乎所有素数处直接给出整等距。设在指定的两组整基下，\(P\in\operatorname{GL}_n(\mathbb Q)\) 给出一个有理等距。如果 \(P\) 和 \(P^{-1}\) 的各条目在 \(p\) 处都整，这两个矩阵就在 \(\mathbb Z_p\) 上给出互逆的等距。分母只涉及有限多个素数，所以固定一个有理等距后，只需在有限多个位置继续寻找局部整变换。反方向上，若同一个有理矩阵及其逆在每个 \(p\) 处都整，则各条目作为既约分数的分母都没有素因子，故它们均为整数。于是这个有理等距本身就给出了整等距。
+
+\begin{example}\label{n1:exm:rationally-equal-local-lattices}
+	在配有标准点积的 \(\mathbb Q^2\) 中取
+	\[
+		L=\mathbb Z e_1+\mathbb Z(9e_2),\qquad
+		M=\mathbb Z(3e_1)+\mathbb Z(3e_2).
+	\]
+	它们张成同一个有理空间，按所给基计算，Gram 矩阵为 \(\operatorname{diag}(1,81)\) 与 \(\operatorname{diag}(9,9)\)，行列式也相等。在 \(p\ne3\) 时 \(3\) 为单位，两格的完备化都是 \(\mathbb Z_p^2\)。但 \(A_L\simeq\mathbb Z/81\mathbb Z\)，\(A_M\simeq(\mathbb Z/9\mathbb Z)^2\)。前者含阶为 \(81\) 的元素，后者没有，故在 \(\mathbb Z_3\) 上已经不能等距。也可直接在 \(L_3\) 中取自配对为一的 \(e_1\)，而 \(M_3\) 中每个向量的自配对都能被 \(9\) 整除。
+\end{example}
+
+此例在 \(3\) 处就能排除整等距。章首两个判别式为 \(-23\) 的型在每个 \(\mathbb Z_p\) 上都等距，\hyperref[n1:sec:2302]{下一节}会给出所用的换基，并用这个例子说明属内还可以怎样分类。

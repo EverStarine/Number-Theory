@@ -1,0 +1,126 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 3.4 混合特征和的 Weil 型界
+% 纲要位置：数论计划纲要.md，第 1419 行。
+
+\section{混合特征和的 Weil 型界}
+\label{n2:sec:0304}
+
+\hyperref[n2:sec:0303]{上一节}遇到常数乘以平方的多项式时，二次特征在该多项式的非零值上恒定，因此这些项不会相消。若在和里再乘上一个加法特征，有哪些情形能从有理函数的表达式直接看出这个新因子也恒定？
+
+\ProseParagraphBreak
+
+设 \(p\) 为素数，\(r\) 为正整数。在 \(k=\mathbb F_{p^r}\) 中，\(x^p\) 与 \(x\) 的绝对迹相同，所以对 \(f(x)\) 加上 \(x^p-x\)，标准迹特征的值不变。这使我们可以消去某些高次项。若 \(f\) 是有理函数，化简后仍只在原来可以代入的点上求和。
+
+% 纲要位置：数论计划纲要.md，第 1421 行。
+\subsection{Artin–Schreier 退化}
+\label{n2:subsec:0304:01}
+
+记 \(q=p^r\)、\(k=\mathbb F_q\)、\(\operatorname{Tr}=\operatorname{Tr}_{k/\mathbb F_p}\)，并记
+\[
+ \psi_1(u)=e_p(\operatorname{Tr}(u)),\qquad
+ \psi_b(u)=\psi_1(bu)\quad(b\in k^\times).
+\]
+由\cref{n2:prop:trace-characters}，这些 \(\psi_b\) 给出全部非平凡加法特征。设 \(f\in k(X)\)。对 \(h\in k(X)\) 写 \(\wp(h)=h^p-h\)。若 \(bf=\wp(h)+c\)，其中 \(c\in k\)，称相位 \(f\) 对 \(\psi_b\) 出现\term[ArtinSchreiertuihua]{Artin--Schreier 退化}[Artin--Schreier degeneracy]\footnote{阿廷（Emil Artin，1898--1962）和施赖尔（Otto Schreier，1901--1929）共同研究了正特征域的循环扩张。}。这时 \(f\) 与 \(h\) 的极点相同。由 \(\operatorname{Tr}(v^p)=\operatorname{Tr}(v)\)，在 \(f\) 的每个正则有理点都有 \(\psi_b(f(x))=\psi_1(c)\)。
+
+\ProseParagraphBreak
+
+对单个域元素有一个判别法。若 \(u\in k\) 的迹为零，能否将 \(u\) 写成 \(y^p-y\)？映射 \(y\mapsto y^p-y\) 在 \(k\) 上是 \(\mathbb F_p\)-线性的，核为 \(\mathbb F_p\)，像因此有 \(q/p\) 个元素。像中的每个元素迹为零，而迹映射是满射，所以迹零子空间也有 \(q/p\) 个元素。两个子空间相等，每个像中的元素恰有 \(p\) 个原像。再将迹为零的条件写成 \(\mathbb F_p\) 上的特征和，得到
+\[
+ \#\{y\in k:y^p-y=u\}
+  =\sum_{j\in\mathbb F_p}\psi_1(ju)
+  =\begin{cases}p,&\operatorname{Tr}(u)=0,\\0,&\operatorname{Tr}(u)\ne0.\end{cases}
+\]
+对每个使 \(f(x)\) 有限的 \(x\in k\) 取 \(u=bf(x)\)，再对这些 \(x\) 求和，就把曲线 \(y^p-y=bf(x)\) 的仿射有理点数写成了加法特征和。
+
+\begin{example}\label{n2:exm:as-scaled-trace}
+	比较同一个 \(f\) 在两种加法特征下的和。取 \(k=\mathbb F_4=\mathbb F_2[\alpha]\)，其中 \(\alpha^2+\alpha+1=0\)。令 \(f(x)=x^2-x\)。当 \(x=0,1\) 时，\(f(x)=0\)；当 \(x=\alpha,1+\alpha\) 时，\(f(x)=1\)。标准迹特征在 \(0,1\) 处都取 \(1\)，因此总和为 \(4\)。改用 \(\psi_\alpha\) 时，要先将 \(f(x)\) 乘以 \(\alpha\)。因为 \(\operatorname{Tr}(\alpha)=\alpha+\alpha^2=1\)，在 \(f(x)=1\) 的两处权都变成 \(-1\)，总和随之变为 \(0\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1422 行。
+\subsection{加法相位的次数约化}
+\label{n2:subsec:0304:02}
+
+若 \(h\) 在代数闭包上的点 \(P\) 有 \(v\) 阶极点，则 \(h^p\) 在该点有 \(pv\) 阶极点。因为 \(pv>v\)，\(h^p-h+c\) 的极点阶仍为 \(pv\)。因此 \(bf\) 只要有一个阶数不被 \(p\) 整除的极点，就不可能退化。对非常数多项式，唯一的极点在无穷远处，其阶等于多项式的次数。若次数恰被 \(p\) 整除，可以先做以下化简。
+
+\begin{lemma}\label{n2:lem:additive-phase-reduction}
+	设 \(P\in k[X]\)。存在 \(H\in k[X]\)、\(c\in k\) 和唯一的多项式
+	\(R=\sum_{j\ge1,\ p\nmid j}r_jX^j\)，使 \(P=H^p-H+c+R\)。若 \(R\ne0\)，则 \(P\) 不能写成 \(h^p-h+c'\)，其中 \(h\in\overline{k}(X)\)、\(c'\in\overline{k}\)。
+\end{lemma}
+\begin{proof}
+	取指数为 \(pj>0\) 的一项 \(AX^{pj}\)。有限域 \(k\) 上取 \(p\) 次幂是双射，故可取 \(B\in k\) 使 \(B^p=A\)。从原多项式减去 \((BX^j)^p-BX^j\)，就把 \(AX^{pj}\) 换成了 \(BX^j\)。每次处理最大的可被 \(p\) 整除的正指数，新出现的指数严格更小，所以有限步后只留下常数项和指数不被 \(p\) 整除的项。被减去的各项之和仍可写成 \(H^p-H\)。
+
+	若有两种表示，将等式相减，得到 \(R_1-R_2=\wp(H_2-H_1)+c_2-c_1\)。若余式之差不为零，其次数不能被 \(p\) 整除，但右端若非常数，次数必被 \(p\) 整除。故 \(R_1=R_2\)。最后，若 \(P=\wp(h)+c'\)，则 \(R=\wp(h-H)+c'-c\)。有理函数 \(h-H\) 的任何有限极点都会成为 \(R\) 的极点，所以 \(h-H\) 必为多项式。当 \(R\ne0\) 时再比较无穷远处的极点阶，便得到同样的矛盾。
+\end{proof}
+对多项式 \(f\) 应用引理时取 \(P=bf\)，有 \(\psi_b(f(x))=\psi_1(c)\psi_1(R(x))\)。例如 \(p\) 为奇数时，\(f(X)=X^{2p}+uX\)、\(u\in k\)，在标准迹特征下只需取 \(R=X^2+uX\)。平移 \(x\mapsto x+u/2\) 得
+\[
+ \sum_{x\in k}\psi_1(f(x))
+   =\psi_1(-u^2/4)\sum_{x\in k}\psi_1(x^2).
+\]
+若 \(\eta\) 为二次特征，\(x^2=y\) 的解数为 \(1+\eta(y)\)，其中 \(\eta(0)=0\)。常数项对非平凡加法特征求和为零，故最后一个和是模为 \(\sqrt q\) 的二次 Gauss 和。
+
+% 纲要位置：数论计划纲要.md，第 1423 行。
+\subsection{有理函数的混合特征和界}
+\label{n2:subsec:0304:03}
+
+现在考察乘法权 \(\chi(g(x))\)。设 \(g\in k(X)^\times\)，\(\chi:k^\times\to\mathbb C^\times\) 的阶为 \(m\)，仍约定包括平凡特征在内的所有 \(\chi\) 都在零处取零。若 \(g=c h^m\)（\(c\in k^\times,\ h\in k(X)^\times\)），则在 \(g\) 的零点和极点之外，\(\chi(h(x))^m=1\)，所以 \(\chi(g(x))=\chi(c)\)。要检验能否抽出这个幂，可先将 \(g\) 约分，再从分子分母中提出首项系数，把余下的部分分解为首一不可约因子的乘积。分母中因子的指数记为负。\(g\) 可写成常数乘以 \(m\) 次幂，当且仅当每个指数都被 \(m\) 整除。有限域上的不可约多项式没有重根，所以这些指数也给出了代数闭包中各有限零点或极点的带符号重数。
+
+\ProseParagraphBreak
+
+这里检验的是有理函数的分解。即使无法抽出 \(m\) 次幂，乘法权在有限个求和点上仍可能恒定。例如 \(X^q-X+1\) 在 \(k\) 上恒取 \(1\)，但它的导数为 \(-1\)，因此当 \(m>1\) 时它不可能是常数乘以 \(m\) 次幂。若确有 \(g=c h^m\)，并且加法相位也退化，保留下来的每项都有同一个值。若只有乘法权退化，先对所有使 \(f(x)\) 有限的 \(x\in k\) 求加法和，再从中扣去 \(g\) 的零点或极点对应的项，最后乘上 \(\chi(c)\)。
+
+\ProseParagraphBreak
+
+下面的\term[Weilxingguji]{Weil 型估计}[Weil bound for character sums]\footnote{安德烈·韦伊（André Weil，1906--1998）证明了有限域上曲线的 Riemann 假设，并用它估计特征和。}采用有理函数在仿射直线上的版本。对于 \(f,g\in k(X)\)、\(g\ne0\)，令 \(D\) 为全体 \(x\in k\) 中同时使 \(f(x)\) 有限、\(g(x)\) 有限且非零的点，并写
+\[
+ S_b(f,g;\chi)=\sum_{x\in D}\chi(g(x))\psi_b(f(x)).
+\]
+和中的 \(x\) 只取 \(k\) 中的有限点。界里的零点和极点则按 \(\overline{k}\) 上的不同点数，即使某个不可约因子的根都不在 \(k\) 中，也要把它的各个根计入常数。
+
+\begin{theorem}\label{n2:thm:rational-character-bound}
+	设 \(k=\mathbb F_q\) 的特征为 \(p\)，\(b\in k^\times\)，\(f\in k(X)\) 非恒定，\(g\in k(X)^\times\)，\(\chi\) 为 \(k^\times\) 的任一乘法特征。假设 \(f\) 在射影直线上的每个几何极点的阶数都不被 \(p\) 整除。设 \(P_f\) 为它的有限几何极点集，各点的极点阶为 \(e_z\)；在无穷远处若有极点，其阶记为 \(M\)，否则取 \(M=0\)。令 \(B_g\) 是 \(g\) 的所有有限几何零点与极点的集合。则
+	\begin{equation}\label{n2:eq:rational-character-bound}
+	 |S_b(f,g;\chi)|\le (M+L-1)\sqrt q,\qquad
+	 L=\sum_{z\in P_f}(e_z+1)+\#(B_g\setminus P_f).
+	\end{equation}
+\end{theorem}
+
+当 \(g=1\)，或 \(g\) 非恒定且对每个整除 \(q-1\) 的整数 \(t>1\) 都不能写成常数乘以 \(t\) 次幂时，可直接引用 Cochrane 与 Pinner 的结果\cite[定理~1.1，式~(1.7)、(1.11)--(1.13)]{CochranePinner-RationalSums}。在 \(k_n=\mathbb F_{q^n}\) 上以 \(\psi_b\circ\operatorname{Tr}_{k_n/k}\) 和 \(\chi\circ N_{k_n/k}\) 为加法特征和乘法特征时，和可以写成 \(-\sum_{j=1}^{M+L-1}\omega_j^n\)，其中 \(|\omega_j|\) 取 \(1\) 或 \(\sqrt q\)。下面先核对该结果的条件，再对一般的 \(g\) 导出式\eqref{n2:eq:rational-character-bound}。
+
+\begin{proof}
+	先设 \(g=1\)，或 \(g\) 非恒定且它的各有限零、极点阶数的最大公因数为 \(1\)（极点取负阶）。后一条件保证 \(g\) 不能写成常数乘以任何次数大于 \(1\) 的幂，故特别满足所引定理对次数整除 \(q-1\) 的幂的排除条件。将 \(\psi_b(f(x))\) 写成 \(\psi_1(bf(x))\)。\(bf\) 在每个极点的阶与 \(f\) 相同，故定理的加法假设也满足。每个有限极点贡献其阶数加 \(1\)，不与它重合的每个有限乘法零点或极点另贡献 \(1\)，这正是原定理的 \(L\)。原文在 \(g(x)=0\) 处令特征值为零，与这里直接删去该点等价。取扩张次数 \(n=1\)，对 \(M+L-1\) 项取绝对值即得所需界。
+
+	若 \(g\) 是非零常数，只多出模为 \(1\) 的因子。对一般的非恒定 \(g\)，取其首一不可约因子各指数绝对值的最大公因数 \(t\)，写成 \(g=c h^t\)。\(h\) 的各指数的最大公因数为 \(1\)，且 \(h\) 与 \(g\) 有相同的零、极点。在共同的求和域上，将 \(\chi\) 换为 \(\chi^t\)，和只差因子 \(\chi(c)\)。第一步允许 \(\chi^t\) 为平凡特征，因而也涵盖这种情形。
+\end{proof}
+
+特别地，当 \(f\) 是 \(d\ge1\) 次多项式且 \(p\nmid d\)，纯加法和满足 \(\big|\sum_{x\in k}\psi_b(f(x))\big|\le(d-1)\sqrt q\)。若再乘上 \(\chi(g(x))\)，其中 \(g\) 是非零多项式，在代数闭包中恰有 \(s\) 个不同的根，则常数变为 \(d+s-1\)。此处 \(f\) 在无穷远处的极点贡献 \(d\)，而 \(g\) 的重根只按一个点计。
+
+\ProseParagraphBreak
+
+设 \(\chi\) 的阶为 \(m>1\)。若加法相位退化，而 \(g\) 不是常数乘以 \(m\) 次幂，还可用纯乘法和的估计。具体地说，只要 \(g\) 在某个有限几何零点或极点的阶不被 \(m\) 整除，就有
+\[
+ \left|\sum_{x\in k\setminus B_g}\chi(g(x))\right|
+ \le (\#B_g-1)\sqrt q .
+\]
+为得到这个界，仍把 \(g\) 写成 \(c h^t\)。由假设 \(m\nmid t\)，所以 \(\chi^t\) 的阶 \(m/\gcd(m,t)\) 大于 \(1\)。在 \(B_g\) 的各点 \(z\) 处，记 \(h\) 的带符号重数为 \(\operatorname{ord}_z h\)。这些重数的最大公因数为 \(1\)，所以不可能全都被 \(\chi^t\) 的阶整除。这恰使纯乘法版本\cite[定理~1.2，式~(1.14)]{CochranePinner-RationalSums}中的 \(L>U\) 成立，其中 \(L=\#B_g\)，\(U\) 只数 \(B_g\) 中使 \((\chi^t)^{\operatorname{ord}_z h}\) 为平凡特征的点 \(z\)。该定理把和写成 \(L-1\) 项，每项的模至多为 \(\sqrt q\)，从而得到上式。将此界用于退化的混合和时，先从纯乘法和里扣去 \(f\) 的有限有理极点中没有被 \(g\) 排除的那些项，再把恒定相位 \(\psi_1(c_0)\) 整体乘回去，其中 \(bf=\wp(h_0)+c_0\)。
+
+% 纲要位置：数论计划纲要.md，第 1424 行。
+\subsection{两个单极点的混合和}
+\label{n2:subsec:0304:04}
+
+取 \(A,B\in k^\times\)，考虑同时含有 \(x\) 和 \(x^{-1}\) 的有理函数 \(Ax+B/x\)。它在零和无穷远处各有一个单极点。加上乘法权 \(\chi(x)\) 时，有限处只有零点 \(0\)，而这个点已经从加法和中排除。
+
+\begin{corollary}\label{n2:cor:two-pole-bound}
+	设 \(k=\mathbb F_q\)，\(\psi\) 为非平凡加法特征，\(A,B\in k^\times\)。对任意乘法特征 \(\chi\)，有
+	\[
+	   \left|\sum_{x\in k^\times}\chi(x)\psi(Ax+B/x)\right|\le 2\sqrt q .
+	\]
+\end{corollary}
+\begin{proof}
+	在 \(x=0\) 处，\(B/x\) 有单极点；以 \(u=1/x\) 为局部变量，在无穷远处 \(A/u\) 也有单极点。阶数 \(1\) 对任意 \(p\) 均满足要求。取 \(g=X\)，其唯一有限零点 \(0\) 已在 \(P_f\) 中，所以 \(M=1,\ L=1+1=2\)。求和域正是 \(k^\times\)。代入式\eqref{n2:eq:rational-character-bound}，系数为 \(1+2-1=2\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:mixed-overlap}
+	为看清零点和极点重合时怎样计数，在 \(\mathbb F_5\) 上取 \(f=X+1/X,\ g=X(X-1)\)、二次特征 \(\eta\) 和 \(\psi(u)=e_5(u)\)。\(x=0\) 是 \(f\) 的极点，也是 \(g\) 的零点；\(x=1\) 只因 \(g(1)=0\) 而被排除。余下的 \(x=2,3,4\) 分别给出 \(f\) 值 \(0,0,3\) 和 \(g\) 值 \(2,1,2\)。所以三个乘法权依次为 \(-1,1,-1\)，前两项相消，原和等于 \(-e_5(3)\)，模为 \(1\)。同样的 \(f,g\) 在一般有限域上满足 \(M=1\)，有限极点 \(0\) 给 \(L\) 贡献 \(2\)，另外只有 \(1\) 给 \(L\) 贡献 \(1\)。因此所得界为 \(3\sqrt q\)。
+\end{example}
+
+约化可以消去极点，但原来的求和范围仍由原函数决定。例如取标准迹特征，令 \(f=X^{-p}-X^{-1}+X\)，原和只取 \(x\ne0\)。因前两项等于 \(\wp(X^{-1})\)，在这些点上可以把 \(f(x)\) 换成 \(x\)。对约化后的 \(\psi_1(x)\) 在全域上求和为零，再减去 \(x=0\) 的一项，得到 \(\sum_{x\ne0}\psi_1(f(x))=-1\)。

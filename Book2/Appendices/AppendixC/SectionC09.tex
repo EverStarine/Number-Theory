@@ -1,0 +1,45 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2721 行。
+
+\section{对称幂的自守提升}
+\label{n2:sec:C09}
+
+在无分歧的有限位置，二维 Satake 参数可用半单矩阵表示。若在本征基上两个本征值为 \(\alpha,\beta\)，那么在对称平方上，取两个基向量各自的平方，再取它们的乘积，依次得到本征值 \(\alpha^2,\beta^2,\alpha\beta\)。逐处算出这些本征值以后，可以问是否有一个整体自守表示，在每个好位置都给出相应的三维参数。若还要辨认分歧和实位置，也须计算对称平方怎样改变单值算子和实 Weil 群的作用。
+
+\ProseParagraphBreak
+
+先在数域 \(F\) 的一个有限位置 \(v\) 计算。设剩余域有 \(q_v\) 个元素，记 \(X=q_v^{-s}\)。设 \(\pi_v\) 是 \(\mathrm{GL}_2(F_v)\) 的不可约可容许球表示，酉规范下的 Satake 共轭类用矩阵 \(A=\operatorname{diag}(\alpha,\beta)\) 表示，写 \(t=\alpha+\beta,\ d=\alpha\beta\)。把 \(A\) 作用于对称平方的基 \(e_1^2,e_1e_2,e_2^2\)，三个本征值依次是 \(\alpha^2,d,\beta^2\)。它们的和为 \(t^2-d\)，两两乘积之和为 \(d(\alpha^2+d+\beta^2)\)，三者之积为 \(d^3\)。因此对称平方的局部 Euler 因子是下列多项式的倒数。
+\begin{equation}\label{n2:eq:appc:sym-square}
+ \det(1-X\operatorname{Sym}^2 A)
+   =1-(t^2-d)X+d(t^2-d)X^2-d^3X^3.
+\end{equation}
+右边只含原来二次多项式的系数，故交换两根或更换本征基都不会改变答案。
+
+\ProseParagraphBreak
+
+ 在分歧位置，\secref{n2:sec:3201}先取 \((\ker N)^{I_v}\)，再在这个空间上用几何 Frobenius 写出标准因子。其中 \(I_v\) 是惯性群，\(N\) 是单值算子。作对称平方时，先求三维空间上的新单值算子。下面同一个 Weil 作用配上两个不同的单值算子，所得局部因子的次数也不同。
+
+\begin{example}\label{n2:exm:appc:sym-special}
+ 设 \(\pi_v\) 是无分歧特征扭曲的 Steinberg 表示。按\secref{n2:sec:3203}取基 \(e_1,e_2\)，使 \(Ne_1=0,\ Ne_2=e_1\)。若扭曲特征在素元的值为 \(z\)，则几何 Frobenius 在这组基上的本征值是 \(zq_v^{-1/2},zq_v^{1/2}\)，惯性作用平凡。由
+ \(\exp(uN)e_1=e_1,\ \exp(uN)e_2=e_2+ue_1\)，在三个二次单项式的像中取 \(u\) 的一次项，便得到新的单值算子 \(N'\)，它满足
+ \[
+ N'(e_1^2)=0,\qquad N'(e_1e_2)=e_1^2,\qquad N'(e_2^2)=2e_1e_2 .
+ \]
+ 核由 \(e_1^2\) 张成，所以此处的因子是 \((1-z^2q_v^{-1}X)^{-1}\)。若保留相同的 Weil 作用而把原来的 \(N\) 改为零，新的单值算子也为零，此时整个三维空间都参与行列式，分母还要乘上 \((1-z^2X)(1-z^2q_vX)\)。
+\end{example}
+
+ 对数域 \(F\) 上的分裂连通约化群，从 \(H\) 向 \(G\) 作函子转移时，给定的是从对偶群 \(\widehat H\) 到 \(\widehat G\) 的代数群同态。在 \(W_F\) 上配以恒等映射，就得到一个 \(L\) 同态。对于一般的连通约化群，则直接给定 \(L\) 同态。若 \(\pi\) 是 \(H(\mathbb A_F)\) 上的自守表示，在双方都无分歧的好位置，所求的 \(G(\mathbb A_F)\) 上的自守表示 \(\Pi\) 应以该同态下的像为 Satake 共轭类。只要求在除有限个位置外满足这项条件，称为\term[ruozhuanyi]{弱转移}[weak transfer]。若有相应的局部参数化，记两边的局部参数为 \(\phi_{\pi_v},\phi_{\Pi_v}\)，给定的 \(L\) 同态在 \(v\) 处为 \(\eta_v\)。还可要求在每个位置，\(\phi_{\Pi_v}\) 都与 \(\eta_v\circ\phi_{\pi_v}\) 在 \(\widehat G\) 下共轭。在分歧有限位置，这个要求用到\cref{n2:exm:appc:sym-special}中出现的单值算子，在实位置则用到实 Weil 群上的作用。对一般群，同一个参数还可能对应一组局部表示。
+
+\begin{example}\label{n2:exm:appc:idele-sign}
+ 在 \(\mathbb Q\) 的每个有限位置取平凡特征，在实位置取符号特征。它们的乘积是 idèle 群上的连续特征。它能否成为 \(\mathrm{GL}_1\) 的自守表示？按\secref{n2:sec:0605}，idèle 类特征必须在对角嵌入的 \(\mathbb Q^\times\) 上平凡。代入有理数 \(-1\)，所有有限因子都等于 \(1\)，实因子等于 \(-1\)，故乘积不能下降到 idèle 类群。如果只指定上述有限位置，则整体平凡特征已经满足要求。是否还指定实位置，改变了这个存在性问题的答案。
+\end{example}
+
+ 对称幂的整体存在性在一类重要的模形式上已有定理。设 \(\pi\) 是 \(\mathrm{GL}_2(\mathbb A_{\mathbb Q})\) 的正则代数尖点自守表示，且没有复乘。按 Newton 和 Thorne 的定理，对每个整数 \(m\ge1\)，存在 \(\mathrm{GL}_{m+1}(\mathbb A_{\mathbb Q})\) 的正则代数尖点自守表示 \(\operatorname{Sym}^m\pi\)，各位置的局部参数均由 \(m\) 次对称幂得到\cite[第~117~页，引言及定理~A]{Newton-Thorne-Symmetric-II}。
+
+\ProseParagraphBreak
+
+对权至少二的无复乘全纯新形式，可按\secref{n2:sec:3204}换到本卷的酉规范。具体说，设 \(\chi\) 是 idèle 类群的一个准特征。若原表示扭以 \(\chi\circ\det\)，则提升扭以 \(\chi^m\circ\det\)。这是因为每个位置的二维参数乘上一个特征后，它在每个 \(m\) 次单项式上都贡献该特征的 \(m\) 次幂。取 \(m=2\) 时，式~\eqref{n2:eq:appc:sym-square}中多项式的倒数给出整体提升在好素数处的标准因子。若某处分量是\cref{n2:exm:appc:sym-special}中无分歧扭曲的 Steinberg 表示，该处的因子由同一例给出。
+
+\ProseParagraphBreak
+
+即使只要求弱转移，尖点提升的同构类也是唯一的。事实上，两个这样的提升在几乎所有位置都有相同的 Satake 参数，因而在那里局部同构。再由 \(\mathrm{GL}_{m+1}\) 的强重数一得到整体同构\cite[作者稿第~12~页，第~1.3~节]{Cogdell-GLn-PCMI}。\cref{n2:thm:3004:strong}已经证明了 \(\mathrm{GL}_2\) 上酉尖点自守表示的强重数一。

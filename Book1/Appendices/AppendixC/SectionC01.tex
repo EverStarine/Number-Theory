@@ -1,0 +1,54 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1295 行。
+
+\section{幂剩余符号}
+\label{n1:sec:C01}
+
+在剩余域的乘法群中，两个元素之商是立方，当且仅当它们属于立方子群的同一个陪集。为了把这些陪集写入互反公式，需要给每个陪集分配一个值，并且让这个值与乘法相容。
+
+\ProseParagraphBreak
+
+模 \(7\) 的非零立方为 \(1,-1\)。乘以 \(-1\) 会更换剩余类，但不改变它的平方，所以三个陪集 \(\{\pm1\},\{\pm2\},\{\pm3\}\) 分别平方得到 \(1,4,2\)。这三个结果是 \(\mathbb F_7\) 中的三次单位根，只有第一组对应立方。一般地，把各处算出的单位根提升到同一个数域，就能比较不同素理想处的符号。
+
+\begin{theoremdefinition}\label{n1:def:appC-power-residue}
+	设整数 \(m\ge2\)，数域 \(K\) 含有全部 \(m\) 次单位根 \(\mu_m\)。设 \(\mathfrak p\) 是 \(\mathcal O_K\) 中不整除 \(m\) 的非零素理想，剩余域 \(k_{\mathfrak p}\) 有 \(q\) 个元素。则 \(m\mid q-1\)。对 \(a\in K^\times\) 满足 \(v_{\mathfrak p}(a)=0\)，以 \(\bar a\) 表示它在 \(k_{\mathfrak p}^\times\) 中的像。满足
+	\begin{equation}\label{n1:eq:appC-residue-euler}
+		\left(\frac{a}{\mathfrak p}\right)_m
+		\equiv \bar a^{(q-1)/m}\pmod{\mathfrak p}
+	\end{equation}
+	的唯一 \(m\) 次单位根称为 \(a\) 在 \(\mathfrak p\) 处的 \term[micishengyufuhao]{\(m\) 次幂剩余符号}[power residue symbol]。当 \(\mathfrak p=(\pi)\) 时，也把分母写成 \(\pi\)。
+	\symidx{\(\left(\frac{a}{\mathfrak p}\right)_m\)：在素理想 \(\mathfrak p\) 处取值于 \(\mu_m\) 的幂剩余符号}
+\end{theoremdefinition}
+
+\begin{proof}
+	将 \(T^m-1=\prod_{\zeta\in\mu_m}(T-\zeta)\) 模 \(\mathfrak p\) 约化。因为剩余特征不整除 \(m\)，约化后没有重根，所以 \(\mu_m\) 与 \(k_{\mathfrak p}\) 中的全部 \(m\) 次单位根逐一对应。由\cref{n1:thm:finite-field-subgroup-cyclic}，\(k_{\mathfrak p}^\times\) 是 \(q-1\) 阶循环群，故 \(m\mid q-1\)。取一个生成元 \(g\)，则 \(g^{(q-1)/m}\) 的阶恰为 \(m\)。于是式~\eqref{n1:eq:appC-residue-euler}在剩余域乘法群上给出到 \(\mu_m\) 的满同态，其核为 \(\langle g^m\rangle\)。特别地，
+\[
+	\left(\frac{a}{\mathfrak p}\right)_m=1
+	\quad\Longleftrightarrow\quad
+	X^m=\bar a\ \text{在 }k_{\mathfrak p}\text{ 中有解}.
+\]
+\end{proof}
+
+若非零整理想 \(\mathfrak b=\prod_{\mathfrak p}\mathfrak p^{e_{\mathfrak p}}\) 与 \(m\) 互素，且 \(a\) 在其每个素因子处都是单位，则约定 \((a/\mathfrak b)_m=\prod_{\mathfrak p}(a/\mathfrak p)_m^{e_{\mathfrak p}}\)，单位理想所对应的空乘积取 \(1\)。若 \(\mathfrak b=(b)\)，也记作 \((a/b)_m\)。
+
+\begin{example}\label{n1:exm:appC-conjugate-residues}
+	令 \(\omega=(-1+\sqrt{-3})/2\)。Eisenstein 整数 \(\pi=3+\omega\) 的范数为 \(7\)。在模 \(\pi\) 的剩余域 \(\mathbb F_7\) 中，\(\omega=-3=4\)，而 \(2^{(7-1)/3}=4\)，故 \((2/\pi)_3=\omega\)。在模 \(\bar\pi=3+\omega^2\) 的剩余域中，则有 \(\omega^2=4\)，故 \((2/\bar\pi)_3=\omega^2\)。
+
+	在 Gauss 整数环里，\(\tau=-1+2i\) 的范数为 \(5\)。模 \(\tau\) 有 \(2i=1\)，故 \(i=3\)；模 \(\bar\tau\) 则有 \(i=2\)。两处都要计算 \(2^{(5-1)/4}=2\)，而认回四次单位根后得到 \((2/\tau)_4=-i\) 和 \((2/\bar\tau)_4=i\)。
+\end{example}
+
+沿用\cref{n1:def:appC-power-residue}中的 \(\mathfrak p,a\)，取 \(\alpha^m=a\)。当 \(\mathfrak p\) 在根式域中无分歧时，可以计算算术 Frobenius 把 \(\alpha\) 乘上哪个单位根。在剩余域中，这个比值等于 \(\bar\alpha^{q-1}\)。因为 \(m\mid q-1\)，它正是\eqref{n1:eq:appC-residue-euler}中用 \(\bar a\) 算出的幂。下面证明在所给条件下确实无分歧，这一对应也见\cite[第~VIII~章第~5~节，5.1--5.3，第~244--245~页]{Milne-CFT}。
+
+\begin{proposition}\label{n1:prop:appC-frob-residue}
+	设 \(m,K,\mathfrak p,a\) 满足\cref{n1:def:appC-power-residue}的条件。取 \(\alpha^m=a\)，令 \(E=K(\alpha)\)。则 \(E/K\) 为循环扩张，\(\mathfrak p\) 在 \(E\) 中无分歧，并且算术 Frobenius 满足
+	\[
+		\frac{\operatorname{Frob}_{\mathfrak p}(\alpha)}{\alpha}
+		=\left(\frac{a}{\mathfrak p}\right)_m.
+	\]
+	因此这个符号的阶等于 \(\mathfrak p\) 在 \(E/K\) 中的剩余次数，特别地，符号为 \(1\) 当且仅当 \(\mathfrak p\) 完全分裂。
+\end{proposition}
+\begin{proof}
+	\(T^m-a\) 的全部根都是 \(\zeta\alpha\)，其中 \(\zeta\in\mu_m\subset K\)，所以 \(E/K\) 是 Galois 扩张。映射 \(\sigma\mapsto\sigma(\alpha)/\alpha\) 是到循环群 \(\mu_m\) 的单同态，故 \(E/K\) 是循环扩张。换用根 \(\zeta\alpha\) 不改变这个比值，因为 \(\sigma\) 固定 \(\zeta\)。取 \(k_{\mathfrak p}\) 的有限扩张使之包含 \(T^m-\bar a\) 的一个根。由\cref{n1:thm:unramified-residue-lift}，该剩余域扩张可提升为 \(K_{\mathfrak p}\) 的无分歧扩张。由于 \(\bar a\ne0\) 且剩余特征不整除 \(m\)，这个根是单根，由\cref{n1:thm:hensel-simple-root}可提升为 \(T^m-a\) 的一个根。其余根是这个根乘以 \(\mu_m\) 的元素，也在同一个无分歧扩张中。于是每个 \(E_{\mathfrak P}\) 都是该无分歧扩张的子域，故 \(\mathfrak p\) 在 \(E\) 中无分歧。
+
+	取 \(\mathfrak P\mid\mathfrak p\)。根 \(\alpha\) 是 \(\mathfrak P\) 处的单位，而算术 Frobenius 在剩余域上作 \(q\) 次幂。因此上式左边模 \(\mathfrak P\) 等于 \(\bar\alpha^{q-1}=\bar a^{(q-1)/m}\)。约化前的比值 \(\operatorname{Frob}_{\mathfrak p}(\alpha)/\alpha\) 属于 \(\mu_m\)，而约化在这个群上是单射，所以该比值就是所求的剩余符号。无分歧素理想的分解群由算术 Frobenius 生成，其阶即剩余次数，最后两个结论随之而得。
+\end{proof}

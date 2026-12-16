@@ -1,0 +1,133 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第8章　椭圆曲线的显式下降与 BSD 猜想
+% 纲要位置：数论计划纲要.md，第 3093 行。
+% 纲要内容开始
+% > 先建立可计算的算术数据，再提出它们与整体 \(L\) 函数的联系。配对的详细构造和特殊值的深层定理保持后置。
+% 纲要内容结束
+
+\chapter[椭圆曲线的显式下降与 BSD 猜想]{\mbox{椭圆曲线的显式下降}\allowbreak\mbox{与 BSD 猜想}}
+\label{n3:ch:08}
+\BookChapterNumber{n3:ch:08}
+
+\begin{chapterabstract}
+在椭圆曲线上找到一个无穷阶有理点，就知道有理点群的秩至少为一。要估计秩的上界，可以从各个完备化上的除点问题入手，把可能来自整体有理点的类限制在有限的 Selmer 群中。本章在一条同余数曲线上算出挠子群和秩，并证明给定点的类生成整个自由商。最后讨论怎样把这些算术量代入 Birch--Swinnerton-Dyer 猜想的首项公式。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 由各个完备化上的 Kummer 映射构造 Selmer 群，对素数 \(\ell\)，从 \(\ell\)-Selmer 群的维数给出秩的上界，并判断这个上界何时取到。
+ \item 写出二同源下降中的四次方程，利用实数域或 \(p\) 进域上的障碍排除平方类，并用有理点检验留下的类。
+ \item 用好素数处的约化控制挠点，用局部约化和高度界判定给定的独立点是否生成整个自由部分。
+ \item 写出椭圆曲线的整体 \(L\) 函数，区分消失阶与首项系数，并在首项公式中使用与高度配对相符的调节子。
+\end{itemize}
+\end{learninggoals}
+
+直角边长分别为 \(3/2\) 和 \(20/3\) 的直角三角形，斜边长为 \(41/6\)，面积恰为 \(5\)。\hyperref[n3:guide:02]{本编导读}把这个三角形的两条直角边都取负号，再用\cref{n3:exm:congruent-triangle}的换算公式，得到曲线 \(E/\mathbb Q:y^2=x^3-25x\) 上的点 \(P=(-4,6)\)。反过来，曲线上纵坐标非零的有理点也能用同一算例的公式换回面积为 \(5\) 的有理边长三角形。因此可以先问，曲线的群律能从已知点 \(P\) 生成多少有理点。若 \(P\) 有无穷阶，它的整数倍就是无穷多个不同的点。
+
+\ProseParagraphBreak
+
+\hyperref[n3:ch:07]{上一章}已经说明 \(E(\mathbb Q)\) 有限生成。曲线上的每个有理点是否都能写成 \(nP+T\)，其中 \(n\in\mathbb Z\)，\(T\) 是有理挠点？\secref{n3:sec:0802}先确定秩并检验 \(P\) 是否有无穷阶。办法是把乘二拆成两个二次同源，将有理点的分类转化为一组四次方程，再用实数域和五进域上的可解性缩小范围。\secref{n3:sec:0803}通过有限域上的点数找全挠点。即使秩为一，\(P\) 的类仍可能是自由商中某个生成元的三倍或五倍。\secref{n3:sec:0804}用高度界作有限枚举，判定 \(P\) 在自由部分中生成的子群是否已经是整个群。
+
+\input{Part02/Chapter08/Section0801}
+\input{Part02/Chapter08/Section0802}
+\input{Part02/Chapter08/Section0803}
+\input{Part02/Chapter08/Section0804}
+\input{Part02/Chapter08/Section0805}
+\input{Part02/Chapter08/Section0806}
+
+\begin{chaptersummary}
+对章首的 \(y^2=x^3-25x\)，实数域和五进域上的检验排除了若干平方类，剩下的类各有一个有理点作为代表。由两个同源商的阶得到 \(\#(E(\mathbb Q)/2E(\mathbb Q))=8\)。由式~\eqref{n3:eq:mw-finite-quotient-rank}，四个有理二挠点在这里贡献因子四，所以秩为一。再用模七和模三的点数限制有理挠子群的阶，就能证明这四个点已是全部有理挠点。最后，高度界将 \(E(\mathbb Q)/(\mathbb Z P+E(\mathbb Q)_{\mathrm{tors}})\) 中各陪集的代表元限制在少数几个横坐标上。逐一代回方程后，只剩挠点，因此 \(P=(-4,6)\) 的类生成整个自由商。
+
+\ProseParagraphBreak
+
+一般椭圆曲线的下降可能留下处处有局部点却没有整体点的覆盖。这些覆盖在 Tate--Shafarevich 群中代表非零类，因此 Selmer 群给出的秩上界可能取不到。同一个障碍群也出现在 BSD 猜想中。对 \(E/\mathbb Q\)，猜想预言 \(L(E,s)\) 在 \(s=1\) 的消失阶等于有理点群的秩，Tate--Shafarevich 群有限，且第一个非零 Taylor 系数由实周期、调节子、挠点数、Tamagawa 数和障碍群的阶给出。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:selmer-two-good-fields}
+ 对 \(E:y^2=x^3-2\)，分别求模五、模七的二挠点，并求 \(\mathbb Q_5,\mathbb Q_7\) 上乘二的局部 Kummer 像的阶。
+\end{exercise}
+\begin{solution}
+ 判别式 \(-1728\) 在五和七处都是单位，所以两处都有好约化。剩余特征为奇数，非零二挠点的纵坐标必为零，因而只需解 \(x^3=2\)。模五的非零元组成四阶群，取立方是双射，唯一的解为 \(x=3\)。模七的非零元组成六阶群，取立方所得只有 \(1,-1\)，所以没有解。计入 \(O\)，两处的二挠点分别为 \(O,(3,0)\) 和 \(O\)。由\cref{n3:prop:unramified-kummer-image}的证明，局部 Kummer 像的阶等于剩余域的二挠点数，分别为二和一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:real-isogeny-squareclasses}
+ 对 \(E:y^2=x^3-25x\) 和 \(E':Y^2=X^3+100X\)，分别求两条曲线上的实点在平方类映射 \(\alpha_E,\alpha_{E'}\) 下的像。
+\end{exercise}
+\begin{solution}
+ 实数的非零平方类由符号决定。在 \(E\) 上，\(O\) 代表正类，\((0,0)\) 按特殊值 \([-25]\) 代表负类，故两类都在像中。在 \(E'\) 上，\(X^3+100X=X(X^2+100)\) 对 \(X<0\) 为负，故任何横坐标非零的实点都有 \(X>0\)。\((0,0)\) 代表的 \([100]\) 和 \(O\) 代表的类也为正，像只含平凡类。这就解释了为什么两次下降在实位置要用不同的筛选条件。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:dual-isogeny-correction-factor}
+ 对 \(E:y^2=x^3+x\) 与对应的 \(E':Y^2=X^3-4X\) 作二同源下降，求 \(E(\mathbb Q)/2E(\mathbb Q)\) 的阶和 \(E(\mathbb Q)\) 的秩。写明两个同源商的阶，以及用它们的乘积求模二商的阶时须除去的因子。
+\end{exercise}
+\begin{solution}
+ 在 \(E\) 一侧，平方类的无平方代表只能是 \(\pm1\)。实点满足 \(x\ge0\)，而原点和 \((0,0)\) 的类均为一，所以 \(\alpha_E(E(\mathbb Q))=\{1\}\)。在 \(E'\) 一侧，候选为 \(\pm1,\pm2\)。原点、\((0,0),(2,0),(-2,0)\) 的平方类依次为 \(1,-4,2,-2\)，恰好给出全部四类。
+
+ 令 \(\varphi:E\to E'\) 为以 \((0,0)\) 生成的子群为核的二次同源，\(\psi\) 为对偶同源。\(x(x^2+1)=0\) 说明 \(E(\mathbb Q)[2]\) 恰为 \(\ker\varphi\)，所以 \(\varphi(E(\mathbb Q)[2])\) 平凡，而 \(E'(\mathbb Q)[\psi]\) 有两个元素。由式~\eqref{n3:eq:two-isogeny-index}，所求商的阶为 \(1\cdot4/2=2\)。其中有理二挠点已贡献因子二，故自由秩为零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:regulator-height-interval}
+ 对 \(E:y^2=x^3-25x\) 的点 \(P=(-4,6)\)，只作一次倍点，按本书的高度归一化求调节子 \(R_{\widehat h}(E/\mathbb Q)\) 的一个近似值，并给出严格的误差界。
+\end{exercise}
+\begin{solution}
+ 由\cref{n3:thm:five-full-basis}，\(R_{\widehat h}(E/\mathbb Q)=\widehat h(P)\)。用 \(u=x/5=-4/5\) 的倍点式，得
+ \[
+     u(2P)=[(16+25)^2:4(-4)\cdot5(16-25)]=[1681:720].
+ \]
+ 分子 \(41^2\) 与分母 \(2^4\cdot3^2\cdot5\) 互素，所以 \(h(u(2P))=\log1681\)。此倍点式的高度误差常数为 \(\log4\)，代入式~\eqref{n3:eq:canonical-height-truncation}在 \(j=1\) 的估计，即得
+ \[
+ \left|R_{\widehat h}(E/\mathbb Q)-\frac{\log1681}{8}\right|
+       \le \frac{\log4}{24}.
+ \]
+\end{solution}
+
+\begin{exercise}\label{n3:ex:torsion-saturation-trap}
+ 在 \(E:y^2=x^3-25x\) 上取 \(P=(-4,6)\)、\(T=(0,0)\) 和 \(R=2P+T\)。证明 \(R\) 在 \(E(\mathbb Q)\) 中不能除以二，但它在自由部分中生成的子群在二处没有饱和。
+\end{exercise}
+\begin{solution}
+ 由\cref{n3:thm:five-full-basis}，每个点唯一写为 \(nP+T_0\)，其中 \(2T_0=O\)。将任一点乘二时，挠点分量都变成零，因此挠点分量为 \(T\ne O\) 的 \(R\) 在 \(E(\mathbb Q)\) 中不能被二整除。模去挠子群后，\(R\) 的类是 \(P\) 的类的二倍，生成的子群指数为二。按\cref{n3:prop:mw-prime-saturation}，这个子群在二处没有饱和。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:integral-translates-five}
+ 在 \(E:y^2=x^3-25x\) 上取 \(P=(-4,6)\)。求陪集 \(P+E(\mathbb Q)_{\mathrm{tors}}\) 中的全部整数点。
+\end{exercise}
+\begin{solution}
+ 设 \(\alpha,\beta,\gamma\) 为 \(0,5,-5\) 的一个排列。设 \(x\ne\alpha\)。在点 \((x,y)\) 与 \((\alpha,0)\) 间作割线，斜率为 \(y/(x-\alpha)\)。从斜率的平方减去 \(x+\alpha\)，利用 \(y^2=(x-\alpha)(x-\beta)(x-\gamma)\) 及 \(\alpha+\beta+\gamma=0\)，得和点横坐标为 \(\alpha+(\alpha-\beta)(\alpha-\gamma)/(x-\alpha)\)。将割线上第三个交点取负，纵坐标为 \(-y(\alpha-\beta)(\alpha-\gamma)/(x-\alpha)^2\)。
+
+ 对 \(P=(-4,6)\) 分别取 \(\alpha=0,5,-5\)，所得三点依次为
+ \[
+     (25/4,75/8),\qquad (-5/9,-100/27),\qquad (45,-300).
+ \]
+ 再计入 \(P+O=P\)，恰有 \((-4,6)\) 和 \((45,-300)\) 两个整数点；后一点满足 \(45^3-25\cdot45=90000=300^2\)。这四次平移已经遍历题设的陪集。
+\end{solution}
+
+\begin{optionalexercise}\label{n3:ex:ct-radical-finite-model}
+ 在 \(X=(\mathbb Z/4\mathbb Z)^2\oplus(\mathbb Z/2\mathbb Z)^2\) 上，给两个坐标对各取交替行列式配对，分别除以四和二，再把结果在 \(\mathbb Q/\mathbb Z\) 中相加。求此配对在 \(X\) 上及在 \(X[2]\) 上的根基，并列出 \(X[2]\) 中能在 \(X\) 内被二等分的元素。
+\end{optionalexercise}
+\begin{solution}
+ 若某个坐标对与两个标准基向量的行列式都被其模数整除，则该坐标对为零。分别在两个直和因子内检验，故整个 \(X\) 上的根基为零。\(X[2]\) 的前两个坐标都是偶数，任意两个这样的坐标对的行列式是四的倍数，对受限配对贡献零。后两个坐标上的配对仍无核，故受限配对的根基为 \(\{(2a,2b,0,0):a,b\in\{0,1\}\}\)。二倍映射消去后两个坐标，在前两个坐标上恰以这些偶数对为像，所以这四个元素也正是 \(X[2]\) 中能被二等分的元素。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:euler-coefficients-five}
+ 写 \(L(E,s)=\sum_{n\ge1}a_n n^{-s}\)，其中 \(E:y^2=x^3-25x\)。求 \(a_3,a_9,a_5,a_{25},a_7,a_{49}\)，并解释两个不同原因怎样使 \(a_p=0\)。
+\end{exercise}
+\begin{solution}
+ 由\cref{n3:exm:five-torsion}，\(\#\widetilde E(\mathbb F_3)=4,\ \#\widetilde E(\mathbb F_7)=8\)，所以好素数 \(p=3,7\) 处都有 \(a_p=p+1-\#\widetilde E(\mathbb F_p)=0\)。展开 \((1-a_p T+pT^2)^{-1}\) 到二次项，得 \(a_{p^2}=a_p^2-p=-p\)。在 \(p=5\) 处，判别式的赋值为六，小于十二，所给整方程已经最小；约化后的 \(y^2=x^3\) 有尖点，是加法约化，故局部 Euler 因子为一。所求值按题目次序为 \(0,-3,0,0,0,-7\)。好素数处的零迹保留了 Euler 多项式的二次项，加法约化处则没有这个二次项。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:bsd-completed-derivative}
+ 在 \(E:y^2=x^3-25x\) 上取 \(P=(-4,6)\)，记导子为 \(N\)，实周期为 \(\Omega_E\)，有限位置的 Tamagawa 数之积为 \(C\)。假设这条曲线满足完整的 BSD 猜想。若已算得完成函数的导数 \(\Lambda'(E,1)\)，用它、\(\widehat h(P)\) 和上述三个量表示该猜想给出的 \(\#\operatorname{Sha}(E/\mathbb Q)\)，并判断这个阶的奇偶性。
+\end{exercise}
+\begin{solution}
+ 已证算术秩为一。在题设假定下 \(L(E,1)=0\)，所以对式~\eqref{n3:eq:elliptic-completed-l}求导时，完成因子的导数所乘的一项为零，余下
+ \(\Lambda'(E,1)=\sqrt N\,L'(E,1)/(2\pi)\)。
+ \cref{n3:thm:five-full-basis}给出的自由基为 \(P\)，有理挠子群有四个元素。因此 BSD 调节子为 \(2\widehat h(P)\)，而首项公式中的挠点分母为 \(16\)。解出
+ \[
+    \#\operatorname{Sha}(E/\mathbb Q)
+       =\frac{16\pi\,\Lambda'(E,1)}
+                 {\sqrt N\,\Omega_E\,C\,\widehat h(P)} .
+ \]
+ 这里 \(\Omega_E\) 已在全体实点上积分。两次同源下降已经证明 \(\operatorname{Sha}(E/\mathbb Q)[2]=0\)。在题设假定下该群有限，若阶为偶数便有二阶元素，故其阶必为奇数。
+\end{solution}

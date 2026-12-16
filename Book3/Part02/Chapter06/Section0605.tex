@@ -1,0 +1,175 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 6.5 Tate 曲线与分支群
+% 纲要位置：数论计划纲要.md，第 3018 行。
+
+\section{Tate 曲线与分支群}
+\label{n3:sec:0605}
+
+从周期格 \(\Lambda=\mathbb Z\omega_1+\mathbb Z\omega_2\) 出发，取 \(\tau=\omega_2/\omega_1\)，使 \(\operatorname{Im}\tau>0\)。令 \(q=e^{2\pi i\tau}\)，便有 \(0<|q|<1\)。把格乘以 \(2\pi i/\omega_1\)，得到 \(2\pi i\mathbb Z+(\log q)\mathbb Z\)，其中 \(\log q\) 的任意两个取值只差 \(2\pi i\) 的整数倍。指数函数在新坐标下消去第一个周期，沿第二个周期平移则使函数值乘以 \(q\)。这样就把复环面写成了乘法商 \(\mathbb C^\times/q^{\mathbb Z}\)。
+
+\ProseParagraphBreak
+
+本节将在有限扩张 \(K/\mathbb Q_p\) 上用同样的乘法商描述一类椭圆曲线。代表同一点的两个参数之比是 \(q\) 的整数次幂，故赋值之差是 \(v(q)\) 的倍数。下面将用赋值模 \(v(q)\) 的余数计算曲线的分支群。
+
+\subsection{Tate 方程}
+\label{n3:subsec:0605:01}
+
+本节设 \(K/\mathbb Q_p\) 为有限扩张，赋值 \(v\) 规范为 \(v(K^\times)=\mathbb Z\)，赋值环、极大理想和剩余域分别记作 \(R,\mathfrak m,\kappa\)。参数 \(q\in K^\times\) 满足 \(v(q)>0\)。这里 \(q\) 表示乘法周期，剩余域的基数记作 \(Q=\#\kappa\)。对正整数 \(j\) 置
+\[
+ s_j(q)=\sum_{m\ge1}\frac{m^j q^m}{1-q^m},\qquad
+ a_4=-5s_3(q),\qquad a_6=-\frac{5s_3(q)+7s_5(q)}{12}.
+\]
+分母 \(1-q^m\) 是单位，通项的赋值至少为 \(m v(q)\)，故级数收敛。对于 \(a_6\)，即使 \(p=2,3\)，也可先在整数中计算 \((5m^3+7m^5)/12\)：模三时用 \(m^3(m^2-1)\equiv0\)，模四时分别考察偶数 \(m\) 和满足 \(m^2\equiv1\pmod4\) 的奇数 \(m\)。因此两个系数都属于 \(q\mathbb Z[[q]]\) 在 \(K\) 中的取值。
+
+\ProseParagraphBreak
+
+称下列带无穷远点 \(O\) 的曲线为参数 \(q\) 的\term[Tatequxian]{Tate 曲线}[Tate curve]：
+\begin{equation}\label{n3:eq:tate-curve-model}
+        E_q:\qquad y^2+xy=x^3+a_4x+a_6 .
+\end{equation}
+代入\chapref{n3:ch:05}的公式，得 \(c_4=1-48a_4=1+240s_3(q)\)。在 \(\mathbb Z[[q]]\) 中有 \(a_4=-5q+O(q^2)\)、\(a_6=-q+O(q^2)\)。再用 \(b_2=1,\ b_8=a_6-a_4^2\)，可知判别式的首项为 \(q\)。它的完整展开与第二卷第~25.5.2~小节所证的模判别式乘积相同：
+\[
+       \Delta(q)=q\prod_{m\ge1}(1-q^m)^{24},\qquad
+       j(q)=c_4^3/\Delta(q)=q^{-1}+744+O(q).
+\]
+在复数域上，这个乘积就是格 \(2\pi i\mathbb Z+(\log q)\mathbb Z\) 的判别式 \(\Delta_\Lambda\) 的展开。逐项比较 \(q\) 的各次幂的系数可将它写成 \(\mathbb Z[[q]]\) 中的恒等式，再代入局部域中的 \(q\)，见 \cite[式~(14)、(17$'$)、(18)]{Tate1995NonArchimedeanElliptic}。特别地 \(v(\Delta)=v(q)\)，方程光滑。因 \(c_4\) 是单位，任何使整方程判别式赋值下降的允许变换都将使 \(c_4\) 的赋值变成负数，所以这个方程已经最小。模 \(\mathfrak m\) 后得到 \(y^2+xy=x^3\)，其结点 \((0,0)\) 有两条在 \(\kappa\) 上不同的切线 \(y=0,\ y=-x\)，故约化是分裂乘法约化。
+
+\subsection{乘法参数的统一化}
+\label{n3:subsec:0605:02}
+
+给定有限扩域 \(L/K\)，对 \(u\in L^\times\setminus q^{\mathbb Z}\) 定义
+\begin{equation}\label{n3:eq:tate-coordinates}
+ \begin{aligned}
+ X(u)&=\sum_{m\in\mathbb Z}\frac{q^m u}{(1-q^m u)^2}-2s_1(q),\\
+ Y(u)&=\sum_{m\in\mathbb Z}\frac{(q^m u)^2}{(1-q^m u)^3}+s_1(q).
+ \end{aligned}
+\end{equation}
+当 \(m\to+\infty\) 时，两项的分母最终都是单位。当 \(m\to-\infty\) 时，置 \(w=(q^m u)^{-1}\)，两项分别写成 \(w/(1-w)^2\) 和 \(-w/(1-w)^3\)，仍趋于零。这个估计在避开极点的小闭环域上一致。把求和下标平移一位就知道，\(u\) 与 \(qu\) 有相同的坐标。
+
+\begin{theorem}[Tate 统一化]\label{n3:thm:tate-uniformization}
+ 设 \(K/\mathbb Q_p\) 有限，\(q\in K^\times,\ v(q)>0\)。对任意有限扩域 \(L/K\)，在 \(u\notin q^{\mathbb Z}\) 时取 \(\phi_q(u)=(X(u),Y(u))\)，在 \(u\in q^{\mathbb Z}\) 时取 \(\phi_q(u)=O\)。这样得到群同构
+ \[
+       L^\times/q^{\mathbb Z}\ \xrightarrow{\;\sim\;}\ E_q(L).
+ \]
+ 这些同构与扩域相容。对所有有限扩域取并，得到 \(G_K\)-等变同构 \(\bar K^\times/q^{\mathbb Z}\simeq E_q(\bar K)\)。
+\end{theorem}
+\begin{proof}
+ 先核实方程及加法。把 \eqref{n3:eq:tate-coordinates} 看成 \(q\) 的级数，将负下标项按上面的方式改写。除 \(m=0\) 外，其余分母都可按几何级数展开。于是各次系数属于 \(\mathbb Z[u,u^{-1},(1-u)^{-1}]\)，在 \(|q|<|u|<|q|^{-1}\)、\(u\ne1\) 时可逐项求和。对满足 \(0<|q|<1\) 的复数 \(q\) 和 \(u=e^z\)，周期格 \(2\pi i\mathbb Z+(\log q)\mathbb Z\) 的经典 Fourier 公式给出
+ \[
+       \wp(z)=X(u)+1/12,\qquad \wp'(z)=X(u)+2Y(u).
+ \]
+ 这个格的两个不变量是 \(g_2=1/12+20s_3(q),\ g_3=-1/216+(7/3)s_5(q)\)，见 \cite[式~(5)、(6)、(9)、(13)]{Tate1995NonArchimedeanElliptic}。将两坐标和这两个不变量代入 \(\wp\) 的微分方程，整理后正得式~\eqref{n3:eq:tate-curve-model}。固定复数 \(u\ne0,1\)，比较 \(q=0\) 附近的系数，再让 \(u\) 变化，得到上述有理函数环中的恒等式，故在 \(L\) 上同样成立。任意 \(u\notin q^{\mathbb Z}\) 均可乘以一个 \(q\) 的幂而落入所需环域。
+
+ 在复数上，参数 \(u_1u_2\) 对应于环面上相加。在割线公式中清去 \(X(u_1)-X(u_2)\) 的分母，再对 \(q\) 比较系数，同样得到以 \(u_1,u_2\) 为变量的有理函数恒等式。取代表使
+ \[
+   |q|<|u_1|\le1,\qquad 1\le|u_2|<|q|^{-1}.
+ \]
+ 这样 \(u_1,u_2,u_1u_2\) 全在展开的环域内，故只要两个像点是横坐标不同的有限点、且 \(u_1u_2\notin q^{\mathbb Z}\)，就有 \(\phi_q(u_1u_2)=\phi_q(u_1)+\phi_q(u_2)\)。当 \(u_1u_2\in q^{\mathbb Z}\) 时，对求和下标取负可得 \(X(u^{-1})=X(u),\ Y(u^{-1})=-X(u)-Y(u)\)，这正是取负公式。参数本身在 \(q^{\mathbb Z}\) 时，则由周期性直接验证加法。
+
+ 为处理相同横坐标，在 \(u=1+h\) 处观察 \(m=0\) 的两项。它们是 \((1+h)/h^2\) 和 \(-(1+h)^2/h^3\)，其余各项在 \(h=0\) 附近为整系数幂级数。记 \(R_L\) 为 \(L\) 的赋值环，\(\mathfrak m_L\) 为其极大理想。原点坐标图中的两个坐标满足
+ \[
+  -X/Y\in h+h^2R_L[[h]],\qquad -1/Y\in h^3R_L[[h]].
+ \]
+ 故当 \(h\in\mathfrak m_L\) 时，像点约化到 \(O\)。第一个级数的合成逆可逐次比较系数求出，也有整系数。由\hyperref[n3:sec:0604]{上一节}的局部参数描述，\(\phi_q\) 把 \(1+\mathfrak m_L\) 双射到 \(E_1(L)\)，所以像集有无穷多个点。
+
+  若 \(u,v,uv\) 中有一个属于 \(q^{\mathbb Z}\)，前面已验证加法等式。否则选 \(w\)，使 \(\phi_q(w)\) 避开下列有限多个点
+  \[
+      O,\qquad \pm\phi_q(u),\qquad
+      \pm\phi_q(v)-\phi_q(u),\qquad \pm\phi_q(uv).
+  \]
+  排除 \(O\) 与 \(\pm\phi_q(u)\)，就可对 \((w,u)\) 应用已证的加法，得到 \(\phi_q(wu)=\phi_q(w)+\phi_q(u)\)。据此，排除 \(\pm\phi_q(v)-\phi_q(u)\) 就等于让 \(\phi_q(wu)\) 避开 \(\pm\phi_q(v)\)。因 \(\phi_q(wu)\ne O\)，便可对 \((wu,v)\) 作加法。最后一组排除项则保证可对 \((w,uv)\) 作加法。于是
+  \[
+   \phi_q(wuv)=\phi_q(w)+\phi_q(uv)
+              =\phi_q(w)+\phi_q(u)+\phi_q(v).
+  \]
+  消去 \(\phi_q(w)\) 即得加法等式。故 \(\phi_q\) 是群同态，且只有 \(q^{\mathbb Z}\) 中的参数映到 \(O\)。
+
+ 还须证明没有遗漏 \(L\)-有理点。曲线 \(E_q(L)\) 是紧空间 \(\mathbb P^2(L)\) 的闭子集，而 \(\phi_q\) 的像包含开子群 \(E_1(L)\)，故像的指数有限。于是对任一 \(P\in E_q(L)\)，可取正整数 \(m\) 和 \(a\in L^\times\) 使 \(mP=\phi_q(a)\)。在 \(\bar K\) 中取 \(b^m=a\)。差 \(P-\phi_q(b)\) 是 \(m\)-挠点。乘法商 \(\bar K^\times/q^{\mathbb Z}\) 中被 \(m\) 消去的类有 \(m^2\) 个：可让代表的 \(m\) 次幂依次等于 \(1,q,\ldots,q^{m-1}\)，每个等式都有 \(m\) 个不同的解，不同等式的解的赋值模 \(v(q)\) 互异，同一等式的解之商若属于 \(q^{\mathbb Z}\) 就只能是一。由\cref{n3:prop:prime-to-char-torsion}，特征零曲线上的全部几何 \(m\)-挠点也恰有 \(m^2\) 个（\(m=1\) 时只有原点）。已证的单射因而取尽这些挠点，故 \(P=\phi_q(u)\) 对某个 \(u\in\bar K^\times\) 成立。这里每个代数参数都在一个有限完备扩域中，级数有定义。
+
+ 最后，\(\sigma\in\operatorname{Gal}(\bar K/L)\) 保持绝对值且固定 \(q\)，故 \(\phi_q(\sigma u)=\sigma P=P\)。于是 \(\sigma u/u=q^j\)，同时左边赋值为零；由 \(v(q)>0\) 得 \(j=0\)。这说明 \(u\in L^\times\)，从而得到满射。同理，对任意 \(\sigma\in G_K\)，在级数中逐项作用就有 \(\phi_q(\sigma u)=\sigma\phi_q(u)\in E_q(\sigma L)\)。
+\end{proof}
+
+\subsection{挠点的 Galois 作用}
+\label{n3:subsec:0605:03}
+
+\begin{proposition}\label{n3:prop:tate-torsion-action}
+ 对任意整数 \(m\ge2\)，参数为 \(q\) 的曲线有如下 \(G_K=\operatorname{Gal}(\bar K/K)\)-模正合列：
+ \[
+   0\longrightarrow\mu_m\longrightarrow E_q[m](\bar K)
+     \longrightarrow\mathbb Z/m\mathbb Z\longrightarrow0 .
+ \]
+ 取素数 \(\ell\ne p\)，则相应的 Tate 模有短正合列
+ \[
+  0\longrightarrow\mathbb Z_\ell(1)\longrightarrow T_\ell E_q\longrightarrow\mathbb Z_\ell\longrightarrow0 .
+ \]
+\end{proposition}
+\begin{proof}
+ 若 \(\phi_q(u)\) 被 \(m\) 消去，则 \(u^m=q^a\)。将它送到 \(a\bmod m\)，更换代表 \(u\mapsto uq^j\) 只会把 \(a\) 增加 \(mj\)。取 \(u=q^{1/m}\) 可知这个映射为满射。若 \(a\) 被 \(m\) 整除，将 \(u\) 乘以 \(q^{-a/m}\) 就得到一个单位根；反之每个 \(m\) 次单位根都在核中。因 \(\mu_m\cap q^{\mathbb Z}=\{1\}\)，不同的单位根给出不同的点。这些映射都与 Galois 作用交换。
+
+ 取 \(m=\ell^r\)。逐层选择本原单位根 \(\zeta_r\) 与 \(\beta_r^{\ell^r}=q\)，并使 \(\zeta_{r+1}^\ell=\zeta_r,\ \beta_{r+1}^\ell=\beta_r\)。\(\phi_q(\zeta_r),\phi_q(\beta_r)\) 是第 \(r\) 层的一组基，层间映射就是乘 \(\ell\)。相对于这两列给出的极限基，\(\sigma\in G_K\) 的矩阵为
+ \[
+   \begin{pmatrix}\chi_\ell(\sigma)&c_q(\sigma)\\0&1\end{pmatrix},
+   \qquad
+   \frac{\sigma\beta_r}{\beta_r}
+          =\zeta_r^{\,c_q(\sigma)\bmod\ell^r}.
+ \]
+ 其中 \(\chi_\ell\) 是分圆特征；右上角的指数相容，记录的正是为 \(q\) 开各次根时的 Galois 作用。
+\end{proof}
+
+哪些分裂乘法约化的曲线具有这种参数？设 \(E/K\) 有乘法约化，其最小整方程的 \(c_4\) 是单位且 \(v(\Delta)>0\)，故 \(v(j(E))<0\)。因 \(1/j(q)=q+O(q^2)\) 有整系数，逐次反演得到整系数级数 \(q=z+O(z^2)\)。代入 \(z=1/j(E)\) 得到唯一的 \(q\in\mathfrak m\) 使 \(j(E_q)=j(E)\)。此时 \(j(E)\ne0,1728\)，由\secref{n3:sec:0502}的分类，\(E\) 是 \(E_q\) 的二次扭曲（允许平凡扭曲）。在 \(\bar K\) 上取一个同构，Galois 共轭只能使这个同构保持不变或复合取负。将相应的符号记作特征 \(\eta:G_K\to\{\pm1\}\)，则 \(T_\ell E\) 上的矩阵就是前述矩阵乘以 \(\eta(\sigma)\)。
+
+\ProseParagraphBreak
+
+这个符号可从结点的两条切线读出。记 \(\epsilon\) 为 \(G_K\) 在这两条切线上的置换符号。约化曲线的光滑部分在剩余域的代数闭包上是乘法群，互换两切线正是将其乘法参数取逆：在结点的正规化上，把两原像标作零与无穷远，再把群原点标作一，就确定了这个参数。故该光滑部分的 \(\ell^r\)-挠点上，Galois 元素的作用是分圆作用再乘 \(\epsilon\)。这里 \(\ell\ne p\)，每个 \(\ell^r\) 次单位根都是单根，由 Hensel 引理可唯一提升到无分歧扩张中，故两边的分圆作用一致。
+
+\ProseParagraphBreak
+
+在无分歧扩张后，\(c_4\) 仍为单位，故原方程仍最小。光滑部分的每个 \(\ell^r\) 挠点都可在相应的无分歧扩张中唯一提升为 \(E_0\) 的 \(\ell^r\) 挠点。事实上，先利用光滑性取一个提升 \(P\)，则 \(\ell^r P\in E_1\)。由于 \([\ell^r]\) 在形式群 \(E_1\) 上可逆，其中有唯一的 \(U\) 满足 \(\ell^r U=\ell^r P\)。所求的挠点就是 \(P-U\)。由唯一性，这些提升与乘 \(\ell\) 及 Galois 作用相容。
+
+\ProseParagraphBreak
+
+因此 \(T_\ell E\otimes\mathbb Q_\ell\) 中有一条作用特征为 \(\epsilon\chi_\ell\) 的直线。按上面的扭曲矩阵，模去第一条坐标线后，商空间上的特征是 \(\eta\)。若刚才所得直线在这个商中的像非零，须有 \(\epsilon\chi_\ell=\eta\)。这不可能，因为算术 Frobenius 在素于 \(p\) 的单位根上作 \(Q\) 次幂，\(Q>1\) 在 \(\mathbb Q_\ell^\times\) 中有无限阶。故该直线就是矩阵的第一条坐标线，比较其特征得到 \(\epsilon\chi_\ell=\eta\chi_\ell\)，即 \(\epsilon=\eta\)。于是 \(E\) 在 \(K\) 上同构于 \(E_q\) 当且仅当乘法约化分裂。在非分裂情形，使两条切线分别有定义的无分歧二次扩张就是所需的分裂域。
+
+\subsection{分裂乘法约化的分支群}
+\label{n3:subsec:0605:04}
+
+\begin{proposition}\label{n3:prop:tate-components}
+ 令 \(n=v(q)\)。对最小方程~\eqref{n3:eq:tate-curve-model}，约化到光滑点的子群 \(E_0(K)\) 对应于单位参数，约化到 \(O\) 的子群 \(E_1(K)\) 对应于 \(1+\mathfrak m\)。特别地，
+ \[
+       E_q(K)/E_0(K)\simeq\mathbb Z/n\mathbb Z,\qquad
+       E_0(K)/E_1(K)\simeq\kappa^\times .
+ \]
+\end{proposition}
+\begin{proof}
+ 对参数 \(u\) 先乘以适当的 \(q\) 次幂，使 \(0\le v(u)<n\)。每个参数类恰好有一个这样的代表，因为乘 \(q^j\) 会使赋值增加 \(jn\)。若 \(0<v(u)<n\)，则 \(m\ge0\) 时 \(q^m u\) 有正赋值，\(m<0\) 时 \((q^m u)^{-1}\) 有正赋值。逐项约化，两坐标都为零，所得正是结点。若 \(u\) 是单位而 \(\bar u\ne1\)，只有下标零的项保留，给出
+ \[
+       (\bar X,\bar Y)=
+       \left(\frac{\bar u}{(1-\bar u)^2},
+             \frac{\bar u^2}{(1-\bar u)^3}\right).
+ \]
+ 这是光滑点，且 \(\bar u=\bar Y/(\bar X+\bar Y)\)。余下的单位 \(\bar u=1\) 恰好映到 \(E_1(K)\)，已由原点处的幂级数证明。因此取 \(v(u)\bmod n\) 的核恰为 \(E_0(K)\)，而统一化元的像生成 \(\mathbb Z/n\mathbb Z\)。单位再按 \(1+\mathfrak m\) 取商便得第二式。
+\end{proof}
+
+在每个有限无分歧扩域上，赋值群仍为 \(\mathbb Z\)，故同一个 \(v(u)\bmod n\) 也标出所有几何分支。这就是乘法约化的\term[fenzhiqun]{分支群}[component group]在分裂情形下的参数描述；用 Néron 模型的语言，它是特殊纤维对其恒等分支的商。这两个描述的对应关系将在\subsecref{n3:subsec:1304:06}说明。
+
+\subsection{局部 Tamagawa 数}
+\label{n3:subsec:0605:05}
+
+对于局部域 \(K\) 上的椭圆曲线，指数 \(c(E/K)=[E(K):E_0(K)]\) 称为\term[jubuTamagawashu]{局部 Tamagawa 数}[local Tamagawa number]\footnote{玉河恒夫（Tsuneo Tamagawa，1925--2017），日本数学家，研究代数群的算术及其 adèle 商上的测度。}。分裂乘法约化时，刚才已得 \(c(E_q/K)=v(q)=v(\Delta_{\min})\)。在非分裂情形，\(c_4\) 仍是单位，且 \(j(E)=j(E_q)\)，故 \(v(\Delta_{\min})=-v(j(E))=v(q)\)。下面用下降条件计算哪些分支来自 \(K\) 上的点，再由这些分支的个数求 \(c(E/K)\)。
+
+\ProseParagraphBreak
+
+令 \(n=v(q)\)，取无分歧二次扩张 \(L/K\)，记其非平凡自同构为 \(\sigma\)。扩张前后的规范赋值一致。可在 \(L\) 上检验一个 \(K\)-点是否约化到光滑点，因为原最小方程在 \(L\) 上仍最小，且由\cref{n3:prop:local-minimality-test}，它与 Tate 方程之间的整坐标变换有整逆。
+
+\ProseParagraphBreak
+
+按上述扭曲描述，\(E(K)\) 的点对应于满足 \([\sigma u]=[u^{-1}]\) 的参数类，即 \(N_{L/K}u=q^a\) 对某个整数 \(a\) 成立。两边取赋值得 \(2v(u)=an\)，所以分支指标 \(v(u)\bmod n\) 只能是零或 \(n\) 为偶数时的 \(n/2\)。
+
+\ProseParagraphBreak
+
+若 \(n\) 为偶数，写 \(q=\varpi^n b\)，其中 \(\varpi\) 是 \(K\) 的统一化元，\(b\in R^\times\)。无分歧扩张的单位范数是满射：在剩余域上有限域范数满射，在主单位的逐层商上范数诱导剩余域的迹，迹也满射，逐层提升并利用完备性即可。取 \(N_{L/K}w=b\)，则 \(u=\varpi^{n/2}w\) 有范数 \(q\)，确实代表另一个分支。因此非分裂乘法约化的 \(c(E/K)\) 为 \(\gcd(2,n)\)。
+
+\begin{example}\label{n3:exm:tate-period-125}
+ 要在同一条 Tate 曲线上比较两个挠点层，可以令乘法周期是三次幂，却不是九次幂。在 \(K=\mathbb Q_5\) 中取 \(q=5^3=125\)，分裂模型的最小判别式赋值和 Tamagawa 数都是三。参数 \(u=5\) 的赋值为一，所以代表分支群的生成元。对应的曲线点也恰有三阶，因为 \(5^3=q\)，而 \(5,25\notin q^{\mathbb Z}\)。全部三挠点由 \(5\) 的类和三次单位根生成，而三次单位根都在无分歧扩张中。九挠点则包含由 \(q^{1/9}=5^{1/3}\) 代表的点。固定该点的 Galois 元素须把参数送到与它相差一个 \(q\) 的幂的数。共轭保持赋值，而 \(v(q)>0\)，所以这个幂只能为零。由于 \(T^3-5\) 是 Eisenstein 多项式，开立方根需要分歧扩张，故惯性在九挠点上有非平凡作用。同一曲线作无分歧二次扭曲后，三个几何分支中有两个被 Frobenius 交换，原域上的 Tamagawa 数便为一。
+\end{example}
+

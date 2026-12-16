@@ -1,0 +1,104 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1810 至 1815 行。
+
+\section{区间特征和的完成}
+\label{n2:sec:1301}
+
+要计算一段整数中的特征和，先把其中每个剩余类出现的次数记下来。特征值在同一剩余类上相等，所以这个和可以改为在一套完整剩余类上求和，每类按它在区间内出现的次数加权。把出现次数看作剩余类上的函数，用有限 Fourier 反演将它展开，所得每一项都含一个完全特征和。这样表示时，平移起点只改变各频率的相位，各频率上区间权的模只由区间长度决定。
+
+\subsection{区间特征和的周期分解}
+\label{n2:subsec:1301:01}
+
+设 \(q\ge2\)，\(\chi\) 是模 \(q\) 的 Dirichlet 特征，按惯例在与 \(q\) 不互素的整数上取零。给定整数 \(M\) 和非负整数 \(H\)，记
+\[
+ S_\chi(M,H)=\sum_{M<n\le M+H}\chi(n).
+\]
+\symidx{\(S_\chi(M,H)\)：乘法特征的区间和}
+这个\term[buwanquantezhenghe]{不完全特征和}[incomplete character sum]恰取 \(H\) 项，因而 \(|S_\chi(M,H)|\le H\)。一个周期上的和可以算得更准。主特征 \(\chi_0\) 在每个可逆类上取 \(1\)，故其周期和为 \(\varphi(q)\)。若 \(\chi\ne\chi_0\)，选可逆类 \(u\) 使 \(\chi(u)\ne1\)。把一套完全剩余类中的每一类乘以 \(u\)，仍得到一套完全剩余类。因而周期和乘上 \(\chi(u)\) 后保持不变，只能等于零。写 \(H=bq+h\)，其中 \(0\le h<q\)，便有
+\[
+ S_\chi(M,H)=bS_\chi(0,q)+S_\chi(M,h).
+\]
+起点 \(M\) 只需按模 \(q\) 考虑。若余下的区间越过 \(q\) 的倍数，就从模 \(q\) 的零类继续取后面的剩余类。零类本身贡献零。
+
+\subsection{周期函数的完成公式}
+\label{n2:subsec:1301:02}
+
+记 \(e_q(t)=\exp(2\pi i t/q)\)。令 \(w_{M,H}(x)\) 是区间 \((M,M+H]\) 中与 \(x\) 模 \(q\) 同余的整数个数。当 \(0\le H\le q\) 时，同一剩余类在区间中至多出现一次，所以 \(w_{M,H}\) 就是区间在模 \(q\) 下所对应集合的示性函数。采用\cref{n2:thm:finite-fourier-inversion}的 Fourier 变换约定，有
+\[
+ \widehat w_{M,H}(a)=\sum_{x\bmod q}w_{M,H}(x)e_q(-ax)
+     =e_q(-aM)K_H(a),\qquad K_H(a)=\sum_{j=1}^{H}e_q(-aj).
+\]
+\symidx{\(K_H(a)\)：长度为 \(H\) 的区间的 Fourier 核}
+
+\begin{proposition}\label{n2:prop:interval-completion-general}
+ 设 \(f:\mathbb Z\to\mathbb C\) 以 \(q\) 为周期，记 \(G_f(a)=\sum_{x\bmod q} f(x)e_q(ax)\)。对任意整数 \(M\) 和非负整数 \(H\)，有
+ \begin{equation}\label{n2:eq:interval-completion-general}
+   \sum_{M<n\le M+H} f(n)
+    =\frac1q\sum_{a\bmod q}G_f(a)e_q(-aM)K_H(a).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 对 \(w_{M,H}\) 作 Fourier 反演，将所得等式乘以 \(f(x)\)，再对 \(x\bmod q\) 求和。左端的计数权给出原区间和。右端中每个 \(a\) 所对应的内和为 \(G_f(a)\)，代入刚求出的 \(\widehat w_{M,H}(a)\) 即得结论。
+\end{proof}
+
+在 \(0\le H\le q\) 时，这正是\chapref{n2:ch:03}的完成和公式\eqref{n2:eq:finite-completion}：换元 \(a=-h\) 后，\(\widehat f(h)=G_f(a)\)。这里用重数 \(w_{M,H}\) 将公式延伸到了任意长度。当 \(a=0\) 时 \(K_H(0)=H\)。当 \(a\ne0\bmod q\) 时，令 \(|a|_q=\min_{k\in\mathbb Z}|a-kq|\)。几何级数公式及 \(0\le t\le1/2\) 上的不等式 \(\sin(\pi t)\ge 2t\) 给出
+\[
+ |K_H(a)|=\frac{|\sin(\pi aH/q)|}{|\sin(\pi a/q)|}
+   \le\min\!\left(H,\frac{q}{2|a|_q}\right).
+\]
+在 \(0\le H\le q\) 时，由 Parseval 等式还有 \(\sum_{a\bmod q}|K_H(a)|^2=qH\)，因为此时 \(w_{0,H}\) 恰在 \(H\) 个点上为 \(1\)。
+
+\begin{example}\label{n2:exm:wrapped-interval-kernel}
+ 取 \(q=8,\ M=6,\ H=4\)。区间给出的剩余类依次是 \(7,0,1,2\)。核 \(K_4(a)\) 在 \(a=2,4,6\) 时为零，因为此时 \(e_8(-a)\) 是不等于 \(1\) 的四次单位根。由上面的正弦公式，在 \(a=\pm1\) 处其模平方为 \(1/\sin^2(\pi/8)=4+2\sqrt2\)，在 \(a=\pm3\) 处为 \(4-2\sqrt2\)。连同零频率的 \(16\)，模平方之和恰是 \(32=8\cdot4\)。平移到起点 \(6\) 只给核乘以 \(e_8(-6a)\)，所以模平方之和保持不变。
+\end{example}
+
+\subsection{平移平均的频率权}
+\label{n2:subsec:1301:03}
+
+对本原特征 \(\chi\bmod q\)，\cref{n2:prop:primitive-gauss-transform}给出 \(G_\chi(a)=\overline{\chi}(a)\tau(\chi)\) 及 \(|\tau(\chi)|=\sqrt q\)。于是，在全部可逆频率上，\(G_\chi(a)\) 的模都是 \(\sqrt q\)，哪些频率能有较大贡献由 \(K_H\) 决定。当 \(H|a|_q/q\) 很小时，\(K_H(a)\) 中的 \(H\) 个单位向量几乎同向。随 \(|a|_q\) 增大，刚才得到的上界 \(q/(2|a|_q)\) 逐渐降低。
+
+\ProseParagraphBreak
+
+改变区间端点也可以直接在原和上计算。对整数 \(t\ge0\)，两次将 \((M,M+H+t]\) 分成相邻区间，得到
+\begin{equation}\label{n2:eq:character-shift-ends}
+ S_\chi(M+t,H)-S_\chi(M,H)
+       =S_\chi(M+H,t)-S_\chi(M,t).
+\end{equation}
+两端同时右移 \(t\) 步带来的变化至多为 \(2t\)。对正整数 \(J\)，将 \(t=0,\ldots,J-1\) 的平移取平均，便有
+\[
+ \left|S_\chi(M,H)-\frac1J\sum_{t=0}^{J-1}S_\chi(M+t,H)\right|\le J-1
+ \qquad(J\ge1).
+\]
+在完成公式中，将起点从 \(M\) 换成 \(M+t\) 会多出 \(e_q(-at)\)。对平移量取平均，相当于把第 \(a\) 项乘上 \(J^{-1}\sum_{t=0}^{J-1}e_q(-at)\)。当频率非零时，这个因子的模至多为 \(\min(1,q/(2J|a|_q))\)。增大 \(J\) 可以压低更多频率的上界，却也要承担更大的端点误差。后面证明 Burgess 界时仍需比较两端，只是平移量将取成乘积。
+
+\subsection{区间特征和的二次矩}
+\label{n2:subsec:1301:04}
+
+设 \(0\le H\le q\)。先固定区间，对每个特征的区间和取模平方，再对全体乘法特征平均。乘法正交关系消去不同单位类之间的交叉项，由于同一剩余类至多出现一次，最后只留下区间中与模数互素的整数个数。也可以固定一个特征，对区间平移一周所得各和的模平方求和。这时用加性正交关系消去不同频率的交叉项。
+
+\begin{proposition}\label{n2:prop:interval-two-means}
+ 设 \(M\in\mathbb Z,\ 0\le H\le q\)，其中 \(H\) 为整数，记 \(U_q(M,H)\) 为 \((M,M+H]\) 中与 \(q\) 互素的整数个数。对模 \(q\) 的全体特征有
+ \[
+   \frac1{\varphi(q)}\sum_{\chi\bmod q}|S_\chi(M,H)|^2=U_q(M,H).
+ \]
+ 若 \(q=p\) 为素数且 \(\chi\) 为固定的非主特征，则
+ \begin{equation}\label{n2:eq:interval-translate-moment}
+   \sum_{M\bmod p}|S_\chi(M,H)|^2=H(p-H).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 将第一式左端的模平方展开。在两项都是单位时，由式\eqref{n2:eq:finite-character-orthogonality}，乘法特征的平均恰为两项同余的示性函数；有非单位时乘积为零。因 \(H\le q\)，两个不同的区间元素不能同余，故只留下 \(U_q(M,H)\) 个对角项。
+
+ 对第二式，把式\eqref{n2:eq:interval-completion-general}看作变量 \(M\) 的 Fourier 展开。由加性正交关系，
+ \[
+ \sum_{M\bmod p}|S_\chi(M,H)|^2
+   =\frac1p\sum_{a\bmod p}|G_\chi(a)|^2|K_H(a)|^2 .
+ \]
+ 模素数的非主特征本原，因此 \(G_\chi(0)=0\)，其余 \(p-1\) 个频率的 Gauss 和模平方都是 \(p\)。从 \(\sum_a|K_H(a)|^2=pH\) 中减去 \(|K_H(0)|^2=H^2\)，便得所需等式。
+\end{proof}
+
+\begin{example}\label{n2:exm:quadratic-seven-two-means}
+ 取模 \(7\) 的二次特征，令 \(H=3\)。由非零平方类 \(1,2,4\) 可知，起点从 \(0\) 到 \(6\) 时，七个和依次为 \(1,1,-1,-1,-2,0,2\)。模平方之和为 \(12=3(7-3)\)。若固定起点 \(0\)，改对六个特征的区间和取模平方后相加，则 \((0,3]\) 中的三个数都是单位，六个模平方之和为 \(6\cdot3=18\)，其中主特征一项就占了 \(9\)。
+\end{example}
+
+式\eqref{n2:eq:interval-translate-moment}除以 \(p\)，得到起点在一周期内均匀选取时的均方值 \(H(1-H/p)\)。要对预先指定的起点、预先指定的特征得到逐个成立的界，还要利用完成公式中各频率的大小，或者比较许多彼此接近的区间。

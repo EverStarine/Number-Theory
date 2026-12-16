@@ -1,0 +1,80 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 6.7 好约化的无分歧判据
+% 纲要位置：数论计划纲要.md，第 3034 行。
+
+\section{好约化的无分歧判据}
+\label{n3:sec:0607}
+
+设 \(K/\mathbb Q_p\) 有限，椭圆曲线 \(E/K\) 有好约化，且正整数 \(m\) 与剩余特征互素。要寻找原曲线的 \(m\) 挠点，可以先在特殊纤维上找。取一个特殊纤维上的 \(m\) 挠点，用 Hensel 引理任取原曲线上的提升 \(P_0\)。这时 \(mP_0\) 约化为原点，因而落在约化核内。按\secref{n3:sec:0604}，乘 \(m\) 在核上可逆，可以从 \(P_0\) 减去核中唯一的、满足 \(mU=mP_0\) 的点 \(U\)。结果仍约化到原来的挠点，且被 \(m\) 消去。若起初的点只在剩余域的某个扩张上有理，同一计算就在相应的无分歧扩张中进行。
+
+% 纲要位置：数论计划纲要.md，第 3036 行。
+\subsection{惯性群与挠点域}
+\label{n3:subsec:0607:01}
+
+记 \(K\) 的剩余域为 \(k\)。在指定的代数闭包 \(\bar K\) 中，所有有限无分歧扩张的并记为 \(K^{\mathrm{nr}}\)，它的剩余域为 \(\bar k\)，值群与 \(K\) 相同。惯性群 \(I_K=\operatorname{Gal}(\bar K/K^{\mathrm{nr}})\) 中的每个元素都在 \(\bar k\) 上作用平凡。对素于 \(p\) 的正整数 \(m\)，由\chapref{n3:ch:05}，\(E[m](\bar K)\) 是有限群，它的所有点的坐标生成一个有限 Galois 扩张。说这个挠点群\term[naodianwufenqi]{无分歧}[unramified torsion]，就是指惯性群逐点固定它，等价地说，全部坐标都属于 \(K^{\mathrm{nr}}\)。
+
+\ProseParagraphBreak
+
+扩张的剩余次数也有作用。即使惯性逐点固定 \(E[m]\)，剩余域上的 Frobenius 仍可能置换这些点。因此一个挠点可以只在较大的无分歧扩张上有理。下面的提升给出辨认这个扩张的办法。
+
+% 纲要位置：数论计划纲要.md，第 3037 行。
+\subsection{好约化下的挠点提升}
+\label{n3:subsec:0607:02}
+
+\begin{proposition}\label{n3:prop:good-prime-to-p-specialization}
+ 设 \(E/K\) 有好约化，光滑特殊纤维为 \(\widetilde E/k\)，并设 \(m\) 为与 \(p\) 互素的正整数。对任意有限扩张 \(k'/k\)，令 \(L/K\) 为剩余域为 \(k'\) 的无分歧扩张。约化诱导群同构
+ \[
+       E(L)[m]\ \xrightarrow{\ \sim\ }\ \widetilde E(k')[m].
+ \]
+ 在代数闭包上也有 \(G_K\)-等变同构 \(E[m](\bar K)\simeq\widetilde E[m](\bar k)\)，右边的作用通过 \(\operatorname{Gal}(\bar k/k)\) 分解。
+\end{proposition}
+\begin{proof}
+ 好约化模型在扩域后仍光滑，因为其判别式是单位。光滑点的提升和约化正合列（\cref{n3:prop:elliptic-reduction-sequence}）给出 \(E(L)\to\widetilde E(k')\) 的满射，核为形式群 \(E_1(L)\)。由\cref{n3:cor:local-torsion-reduction}及其前面的形式逆元计算，\([m]\) 在 \(E_1(L)\) 上是双射：参数级数首项为 \(mT\)，系数 \(m\) 是单位，因此具有整系数合成逆。于是约化在 \(m\)-挠点上是单射。
+
+ 给定 \(\bar P\in\widetilde E(k')[m]\)，先取任一提升 \(P_0\in E(L)\)。因 \(mP_0\) 的约化为原点，存在唯一 \(U\in E_1(L)\) 满足 \(mU=mP_0\)。点 \(P=P_0-U\) 既约化到 \(\bar P\)，又满足 \(mP=O\)。若更换初始提升，所得挠点之差是 \(E_1(L)\) 中的 \(m\)-挠点，故为零。这证明了第一个同构并给出其逆。
+
+ 在特殊纤维上，每个几何 \(m\)-挠点的坐标都在某个有限剩余域内。对 \(\widetilde E[m](\bar k)\) 的全部坐标取同一有限扩域 \(k'\)。刚才在对应的 \(L\) 内已经找到 \(m^2\) 个不同的提升。特征零的 \(E\) 同样只有 \(m^2\) 个几何 \(m\)-挠点，所以这些就是全部。约化与共轭交换，且每个提升唯一，故所得同构与 \(G_K\) 作用相容。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3038 行。
+\subsection{Tate 模的无分歧性}
+\label{n3:subsec:0607:03}
+
+对一个固定的素数 \(\ell\ne p\)，在刚才的同构中依次取 \(m=\ell^r\)。约化与乘 \(\ell\) 交换，在各层取逆极限，便有一个保持 Galois 作用的同构
+\[
+          T_\ell E \simeq T_\ell\widetilde E .
+\]
+右边的 Galois 作用通过剩余域的 Galois 群分解，故 \(I_K\) 在 \(T_\ell E\) 上作用平凡。对同一个 \(\ell\) 而言，\(T_\ell E\) 无分歧与所有 \(E[\ell^r]\) 无分歧等价：投影到每一层都是满射，且 \(T_\ell E\) 的元素正是相容的点列。这里需要的是所有层。
+
+\begin{example}\label{n3:exm:unramified-two-division}
+ 在 \(\mathbb Q_7\) 上取 \(E:y^2=x^3+x+1\)。判别式为 \(-16\cdot31\)，是七进单位。非零二挠点的横坐标满足 \(x^3+x+1=0\)。模七从 \(x=0\) 到 \(6\) 代入，所得值依次为 \(1,3,4,3,6,5,6\)。没有根的三次式不可约，故其三个根位于三次剩余域扩张中，Frobenius 循环置换它们。它们都是单根，逐根 Hensel 提升后得到 \(\mathbb Q_7\) 的无分歧三次扩张上的全部二挠点。任何更小的定义域也须在约化后包含这个三次式的根，故三次就是所需的扩张次数。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3039 行。
+\subsection{Néron--Ogg--Shafarevich 判据}
+\label{n3:subsec:0607:04}
+
+\begin{theorem}[Néron--Ogg--Shafarevich 判据]\label{n3:thm:elliptic-nos-local}
+ 设 \(K/\mathbb Q_p\) 有限，\(E/K\) 为椭圆曲线。下列条件等价：\(E\) 在 \(K\) 上有好约化；存在一个素数 \(\ell\ne p\)，使 \(I_K\) 在 \(T_\ell E\) 上作用平凡；对每个与 \(p\) 互素的正整数 \(m\)，\(E[m](\bar K)\) 都无分歧。
+\end{theorem}
+在\term[NeronOggShafarevichpanju]{Néron--Ogg--Shafarevich 判据}[Néron--Ogg--Shafarevich criterion]\footnote{安德烈·内龙（André Néron，1922--1985）构造了 Abel 簇的光滑群模型。伊戈尔·沙法列维奇（Igor Rostislavovich Shafarevich，1923--2017）研究代数数域和代数曲面的算术。}中，\cref{n3:prop:good-prime-to-p-specialization}已从好约化推出第三个条件。取 \(m=\ell^r\) 再取逆极限，即得第二个条件。反过来，若某个 \(T_\ell E\) 无分歧，则相应的惯性固定空间维数为二。由\subsecref{n3:subsec:0606:01}的维数计算，这只可能发生在好约化时。此处用到了 Serre 与 Tate 的比较结果，判据见 \cite[第~493~页，定理~1~及推论~1]{SerreTate1968GoodReduction}。\secref{n3:sec:1305}将在介绍 Néron 模型之后补全椭圆曲线情形的逆向论证。
+
+\ProseParagraphBreak
+
+限制 \(\ell\ne p\) 对前向结论也不可去掉。例如 \(E/\mathbb Q_p\) 即使好约化，\(T_pE\) 的行列式仍是 \(p\) 进分圆特征。这是特征零基域上的 Weil 配对给出的。若惯性在 \(T_pE\) 上平凡，它就必须固定所有 \(p\) 幂次单位根。但对充分大的 \(r\)，\(\Phi_{p^r}(1+X)\) 是次数 \(p^{r-1}(p-1)>1\) 的 Eisenstein 多项式，故本原 \(p^r\) 次单位根生成非平凡的全分歧扩张。
+
+% 纲要位置：数论计划纲要.md，第 3040 行。
+% 纲要条目：乘法约化的非平凡惯性；逆向论证在 Néron 模型之后
+\subsection{乘法约化的惯性作用}
+\label{n3:subsec:0607:05}
+
+对于乘法约化，可以直接在矩阵中找到非平凡的惯性作用。先设乘法约化分裂，取\cref{n3:thm:tate-uniformization}的参数 \(q\)，写 \(n=v_K(q)>0\)，令 \(\ell\ne p\)。剩余域代数闭包中含有全部 \(\ell^r\) 次单位根；这些根都是单根，由 Hensel 引理，它们的提升都在 \(K^{\mathrm{nr}}\)。再写 \(q=\varpi^n b\)，其中 \(b\in R^\times\)。在有限剩余域扩张中选取 \(\bar b\) 的一个 \(\ell^r\) 次根，同样可以在无分歧扩张内把它提升为 \(b\) 的 \(\ell^r\) 次根。因此，是否还须作分歧扩张，只取决于 \(\varpi^n\)。
+\begin{proposition}\label{n3:prop:tate-unramified-level}
+ 在上述分裂乘法约化的情形，惯性在 \(E_q[\ell^r]\) 上作用平凡当且仅当 \(\ell^r\mid n\)。在任意乘法约化（包括非分裂情形）处，惯性在 \(T_\ell E\) 上都有非平凡且无限的像。
+\end{proposition}
+\begin{proof}
+ 由\cref{n3:prop:tate-torsion-action}，只要检验 \(\beta_r^{\,\ell^r}=q\) 的一个根。若 \(\ell^r\mid n\)，把 \(\varpi^{n/\ell^r}\) 与上面所得的单位 \(b\) 的 \(\ell^r\) 次根相乘，就能在无分歧扩张内选到 \(\beta_r\)。反之，如果惯性固定由 \(\beta_r\) 代表的曲线点，则对每个 \(\sigma\in I_K\)，\(\sigma\beta_r/\beta_r\) 属于 \(q^{\mathbb Z}\)。两者赋值相同，而 \(v_K(q)>0\)，只能有 \(\sigma\beta_r=\beta_r\)。所以 \(\beta_r\in K^{\mathrm{nr}}\)，其赋值 \(n/\ell^r\) 必须为整数。
+
+ 取 \(r>v_\ell(n)\)，这一层已有非平凡作用。在 Tate 模上，惯性矩阵的两项对角元均为一，右上角落在 \(\mathbb Z_\ell(1)\) 中；乘法对应于右上角相加。该加法群没有非零有限阶元，故任何非平凡子群都是无限群。非分裂乘法约化在无分歧二次扩张上变为分裂，惯性群不变，于是同一论证适用。
+\end{proof}
+例如当 \(\ell^r\mid n\) 时，\(E_q[\ell^r]\) 无分歧，整个 \(T_\ell E_q\) 却仍有分歧。\hyperref[n3:ch:07]{下一章}讨论数域上的除点时将用好约化给出的更精确事实：若正整数 \(m\) 与剩余特征互素，则对每个 \(P\in E_1(K)\)，在 \(E_1(K)\) 中恰有一个 \(Q\) 满足 \(mQ=P\)。

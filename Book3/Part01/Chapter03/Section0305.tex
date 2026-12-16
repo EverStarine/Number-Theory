@@ -1,0 +1,158 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 3.5 复与 \(p\) 进对数线性形式
+% 纲要位置：数论计划纲要.md，第 2851 行。
+
+\section{复与 \texorpdfstring{\(p\)}{\detokenize{p}} 进对数线性形式}
+\label{n3:sec:0305}
+
+要找全 \(3^b-2^a=1\) 的正整数解，可以先求出指数的上界。将等式除以 \(2^a\)，可知 \(3^b/2^a=1+2^{-a}\)。因此 \(a\) 越大，这个比就越接近 \(1\)。取实对数后，\(b\log3-a\log2=\log(1+2^{-a})\) 是一个很小的正数。现在 \(a,b\) 成了线性组合的系数。若能用系数的大小给这个组合一个下界，就可以比较上下界，看看 \(a\) 从什么时候起会使两个界互相矛盾。
+
+% 纲要位置：数论计划纲要.md，第 2853 行。
+% 纲要条目：非零性的独立检验
+\subsection{乘法关系与非零性}
+\label{n3:subsec:0305:01}
+
+固定一个嵌入复数域的数域 \(K\)，取正整数 \(t\) 和 \(K\) 中的非零元素 \(\alpha_1,\ldots,\alpha_t\)。为每个 \(\alpha_j\) 选定一个复数 \(\lambda_j\)，使 \(e^{\lambda_j}=\alpha_j\)。给定整数 \(b_1,\ldots,b_t\)，称
+\[
+ \Lambda=b_1\lambda_1+\cdots+b_t\lambda_t
+\]
+为这些代数数的\term[duishuxianxingxingshi]{对数线性形式}[linear form in logarithms]。令 \(\eta=\prod_{j=1}^t\alpha_j^{b_j}\)，则 \(e^\Lambda=\eta\)。若 \(\eta\ne1\)，无论对数怎样选取都有 \(\Lambda\ne0\)。对于正实数及其实对数，反过来也成立。若用复对数，\(\eta=1\) 只说明 \(\Lambda\in2\pi i\mathbb Z\)。例如取 \(\log(-1)=i\pi\)，则 \((-1)^2=1\)，而 \(2\log(-1)=2\pi i\)。
+
+\ProseParagraphBreak
+
+为检验 \(\eta\ne1\)，可以找一个素理想 \(\mathfrak p\)，使 \(\sum_j b_j\operatorname{ord}_{\mathfrak p}(\alpha_j)\ne0\)。这里 \(\operatorname{ord}_{\mathfrak p}\) 是主分式理想分解中 \(\mathfrak p\) 的指数。这样算出的和就是 \(\eta\) 的赋值，而 \(1\) 的赋值是零。以 \(3^b2^{-a}\) 为例，取 \(2\) 处的赋值就得到 \(-a\)。若各有限处的赋值都为零，\(\eta\) 是单位。此时可以直接在 \(K\) 中算出乘积。若 \(K\) 有实嵌入，还可以在这个嵌入下比较 \(\eta\) 与 \(1\) 的大小。例如 \((1+\sqrt2)^n\) 在所有有限处都是单位，在 \(\sqrt2>0\) 的嵌入下却只有 \(n=0\) 才等于 \(1\)。
+
+% 纲要位置：数论计划纲要.md，第 2854 行。
+% 纲要条目：分支和局部收敛
+\subsection{复对数的分支与局部对数的收敛}
+\label{n3:subsec:0305:02}
+
+设 \(0<|\eta-1|\le 1/2\)。在 \(1\) 的附近选取满足 \(\log(1)=0\) 的分支。写 \(z=\eta-1\)，逐项估计 \(\log(1+z)\) 的幂级数，得到
+\[
+ 0<|\log\eta|\le\sum_{m\ge1}|z|^m
+             =\frac{|z|}{1-|z|}\le 2|z|.
+\]
+固定各 \(\lambda_j\) 以后，存在整数 \(k\) 使 \(\log\eta=\sum_j b_j\lambda_j+2k\pi i\)，因为取指数后等式两端都等于 \(\eta\)。取 \(\log(-1)=i\pi\)，额外一项便写成 \(2k\log(-1)\)。若 \(B=\max_j|b_j|\)，则
+\[
+ 2\pi|k|\le |\log\eta|+\sum_j |b_j\lambda_j|
+         \le 1+B\sum_j|\lambda_j|.
+\]
+这样，估计这一个选定的小对数时，新添的整数系数 \(2k\) 的绝对值至多是 \(B\) 的一个固定倍数。正实数的实对数满足乘法公式，无须加这一项。
+
+\ProseParagraphBreak
+
+在有限位置，若 \(\eta-1\) 被高次素理想幂整除，也可以用对数把乘法转化为加法。设 \(K_{\mathfrak p}\) 的剩余特征为 \(p\)，取整数值赋值 \(v=\operatorname{ord}_{\mathfrak p}\)，使 \(v\) 在统一化元上取 \(1\)。记 \(e_{\mathfrak p}=v(p)\)，并令 \(v(0)=+\infty\)。由第一卷定理--定义~10.4.3，在 \(v(z)>0\) 时，\term[pjinduishu]{\(p\) 进对数}[\(p\)-adic logarithm]的级数
+\[
+ \log_p(1+z)=\sum_{m\ge1}(-1)^{m+1}z^m/m
+\]
+收敛，并在主单位群上把乘法变为加法。若 \(v(z)>e_{\mathfrak p}/(p-1)\)，还有 \(v(\log_p(1+z))=v(z)\)。当 \(z=0\) 时两边同为 \(+\infty\)。若 \(z\ne0\)，则对 \(m\ge2\)，从 \(m\ge p^{v_p(m)}\ge1+(p-1)v_p(m)\) 得到 \(v_p(m)\le(m-1)/(p-1)\)。故
+\[
+ v(z^m/m)-v(z)\ge (m-1)\bigl(v(z)-e_{\mathfrak p}/(p-1)\bigr)>0.
+\]
+于是一次项的赋值严格最小。
+
+\ProseParagraphBreak
+
+若 \(\alpha_1,\ldots,\alpha_t\) 都是局部单位，怎样使各项都落入这个范围？取整数 \(r>e_{\mathfrak p}/(p-1)\)，记模 \(\mathfrak p^r\) 的单位群的阶为 \(M\)。于是所有 \(\alpha_j^M\) 和 \(\eta^M\) 都属于 \(1+\mathfrak p^r\)，故
+\[
+ \log_p(\eta^M)=\sum_{j=1}^t b_j\log_p(\alpha_j^M).
+\]
+这个对数线性形式非零当且仅当 \(\eta^M\ne1\)，此时 \(v(\log_p(\eta^M))=v(\eta^M-1)\)。即使 \(\eta\ne1\)，也可能有 \(\eta^M=1\)，例如 \(p\) 为奇素数且 \(\eta=-1\) 时就是如此。
+
+\begin{example}
+ 要知道 \(4^n-1\) 能被多高的 \(3\) 的幂整除，可在 \(\mathbb Q_3\) 中对 \(4^n\) 取对数。选 \(4=1+3\) 是因为 \(v_3(4-1)=1>1/2\)，已经满足对数保持赋值的条件。对每个正整数 \(n\)，\(4^n\equiv1\pmod3\)，所以 \(4^n\) 也满足该条件。由 \(\log_3(4^n)=n\log_3(4)\) 得
+ \[
+ v_3(4^n-1)=v_3(n)+v_3(\log_3(4))=1+v_3(n).
+ \]
+ 例如 \(4^n\equiv1\pmod{81}\) 当且仅当 \(27\mid n\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2855 行。
+% 纲要条目：Baker 型有效下界的参数
+\subsection{Baker 型下界}
+\label{n3:subsec:0305:03}
+
+固定底数及所取的对数值后，若整数系数的最大绝对值为 \(B\)，Baker 型估计给非零对数线性形式的绝对值一个形如 \((eB)^{-C}\) 的下界，其中 \(C\) 由这些固定的底数和对数值决定。\footnote{艾伦·贝克（Alan Baker，1939--2018），英国数学家，建立了代数数对数线性形式的有效下界。}下面的\term[Matveevdingli]{Matveev 定理}[Matveev’s theorem on linear forms in logarithms]给出了一个显式常数。\footnote{叶夫根尼·米哈伊洛维奇·马特维耶夫（\OriginalName{Евгений Михайлович Матвеев}，Evgenii Mikhailovich Matveev，1955 年生），俄罗斯数学家，研究代数数的对数线性形式及其在丢番图逼近中的应用。}
+
+\begin{theorem}[Matveev]\label{n3:thm:matveev-logarithms}
+ 设 \(K\subseteq\mathbb C\) 是次数为 \(D\) 的数域，\(t\ge2\)。对 \(\alpha_j\in K^\times\) 选定非零的对数值 \(\lambda_j\)，对 \(b_j\in\mathbb Z\) 设 \(B=\max_j|b_j|\)。若 \(\Lambda=\sum_j b_j\lambda_j\ne0\)，取
+ \[
+ A_j\ge\max\{D h(\alpha_j),|\lambda_j|,0.16\},\qquad
+ \kappa=\begin{cases}1,&K\subseteq\mathbb R,\\ 2,&K\not\subseteq\mathbb R,\end{cases}
+ \]
+ 其中 \(h(\alpha)=\log H([\alpha:1])\) 是绝对对数高度。则
+ \begin{align}
+ \log|\Lambda|&>-c(t,\kappa)D^2(1+\log D)A_1\cdots A_t(1+\log B),
+       \label{n3:eq:arch-log-bound}\\
+ c(t,\kappa)&=\frac{1}{\kappa}\left(\frac{et}{2}\right)^\kappa 30^{t+3}t^{7/2}.
+       \notag
+ \end{align}
+\end{theorem}
+
+这个下界见\cite[第~1218~页式~(1.4)，第~1219~页推论~2.3]{Matveev2000LogarithmsII}。上式中的 \(B\) 是原文式~(1.4) 中的 \(B^*\)，即各系数绝对值的最大值。原文推论允许用它代替加权的参数，其中的常数取两项的较小值。上式只用其中第一项。高度计算要计入所有位置。选定嵌入以后，\(|\lambda_j|\) 还取决于所选分支，所以它与 \(D h(\alpha_j)\) 分别进入 \(A_j\)。
+
+\ProseParagraphBreak
+
+有限处相应的问题是，非零的 \(\eta-1\) 能被 \(\mathfrak p\) 的多高次幂整除？设 \(t\ge2\)，\(\alpha_1,\ldots,\alpha_t\) 为非零代数数，\(b_j\in\mathbb Z\)，\(B=\max_j|b_j|\)，且 \(\eta=\prod_j\alpha_j^{b_j}\ne1\)。令 \(K=\mathbb Q(\alpha_1,\ldots,\alpha_t)\)，\(D=[K:\mathbb Q]\)。取素理想 \(\mathfrak p\mid p\)，记 \(f_{\mathfrak p}=[\mathcal O_K/\mathfrak p:\mathbb F_p]\)。於坤瑞\footnote{於坤瑞（发表署名 Kunrui Yu），香港科技大学数学家，研究 \(p\) 进对数线性形式与丢番图方程。}的估计\cite[第~241--242~页，\S0.1]{Yu1994PadicLogarithmsIII}给出
+\begin{equation}\label{n3:eq:finite-log-bound}
+ \operatorname{ord}_{\mathfrak p}(\eta-1)
+       < C_{\mathfrak p}\log\bigl(D\max\{3,B\}\bigr).
+\end{equation}
+其中赋值在统一化元上取 \(1\)。要算出一个可用的 \(C_{\mathfrak p}\)，先选取实数
+\[
+ h_j\ge\max\{h(\alpha_j),|\log\alpha_j|/(10D),\log p\}.
+\]
+这里的 \(\log\alpha_j\) 是虚部在 \((-\pi,\pi]\) 内的主值复对数。将各对 \((\alpha_j,b_j)\) 连同相应的 \(h_j\) 重新排序，使 \(h_1\le\cdots\le h_t\)。令 \(h'=\max\{h_t,1\}\)，原文中可取
+\[
+ C_{\mathfrak p}
+ =22000\left(\frac{9.5(t+1)D}{\sqrt{\log p}}\right)^{2(t+1)}
+  (p^{f_{\mathfrak p}}-1) h_1\cdots h_t\log(10tD h').
+\]
+若用延拓自 \(\mathbb Q_p\) 的绝对值，\(|x|_{\mathfrak p}=p^{-\operatorname{ord}_{\mathfrak p}(x)/e_{\mathfrak p}}\)，故式~\eqref{n3:eq:finite-log-bound}给出 \(|\eta-1|_{\mathfrak p}\) 的下界。这个估计直接用于乘积减一，各底数无须落在局部对数级数的收敛范围内。
+
+% 纲要位置：数论计划纲要.md，第 2856 行。
+% 纲要条目：高度、次数和指数的联立控制
+\subsection{有理单位方程的指数界}
+\label{n3:subsec:0305:04}
+
+现在考察有理数中的二项单位方程 \(x+y=1\)。给定非空有限素数集 \(P\)，设 \(x,y\) 都非零，且它们的分子与分母都只含 \(P\) 中的素因子。把等式乘以两个既约分母的最小公倍数，再约去三个整数的公因子，得到 \(U+V=W\)，其中 \(U,V,W\ne0\)，素因子仍在 \(P\) 中。任意两项的公因子都整除第三项，故三者两两互素。设
+\[
+ L=\max_{p\in P}\max\{v_p(U),v_p(V),v_p(W)\}.
+\]
+若 \(L=0\)，三项都等于 \(1\) 或 \(-1\)，但两个这样的数之和是偶数，不可能等于第三项。若 \(L>0\)，选择达到这个最大值的素数 \(p\)。把等式写成 \(U+V-W=0\)，将被 \(p^L\) 整除的一项记为 \(X\)，其余两项记为 \(Y,-Z\)。于是 \(X+Y=Z\)，而 \(p\nmid YZ\)。因此
+\[
+  \operatorname{ord}_p(Z/Y-1)=\operatorname{ord}_p(X/Y)=L.
+\]
+写 \(Z/Y=(-1)^\delta\prod_{q\in P}q^{m_q}\)，其中 \(\delta\in\{0,1\}\)，\(m_q=v_q(Z)-v_q(Y)\)，故 \(|m_q|\le L\)。特别地，\(m_p=0\)，且 \(B=\max(\delta,\max_{q\in P}|m_q|)\le L\)。因 \(X\ne0\)，这个乘积不等于 \(1\)。现在对固定底数 \(-1\) 及所有 \(q\in P\) 应用式~\eqref{n3:eq:finite-log-bound}。它们所在的域为 \(\mathbb Q\)，相应的绝对对数高度分别为 \(0\) 及 \(\log q\)，而 \(-1\) 的主值复对数为 \(i\pi\)。这组底数共有 \(t=|P|+1\ge2\) 个。把各 \(p\in P\) 处所得常数的最大值记为 \(C\)，则
+\[
+   L<C\log\max\{3,L\}.
+\]
+取可计算的整数 \(C'\ge C\)。从 \(k=2\) 开始逐次增加 \(k\)，直到 \(2^k>C'k\)。因为 \(2^k/k\) 趋于无穷，这个整数判据一定能满足。取 \(T=2^k\)，由 \(\log 2<1\) 得 \(T>C\log T\)。若 \(L\ge T\)，则 \(L>3\)，而 \(x/\log x\) 在 \(x>e\) 时递增，故 \(L/\log L\ge T/\log T>C\)，与刚才的指数不等式矛盾。于是 \(L<T\)，只须从 \(0\) 到 \(T-1\) 选取各素因子的指数并检验符号，便能找齐所有 \(U,V,W\)，进而得到 \(x=U/W,\ y=V/W\)。
+
+% 纲要位置：数论计划纲要.md，第 2857 行。
+% 纲要条目：得到明确指数界的过程
+\subsection{相邻的二幂与三幂}
+\label{n3:subsec:0305:05}
+
+回到 \(3^b-2^a=1\)，其中 \(a,b\) 都是正整数。这次在实数域可以直接算出常数。若 \(b>a\)，则 \(3^b\ge3^{a+1}>2^a+1\)，所以 \(B=\max\{a,b\}=a\)。取两个正底数的实对数，由 \(3^b=2^a(1+2^{-a})\) 得
+\[
+ 0<\Lambda=b\log3-a\log2=\log(1+2^{-a})<2^{-a}.
+\]
+最后一个不等式可由 \(\log(1+s)=\int_0^s(1+t)^{-1}\,\mathrm dt<s\) 得到。现在 \(D=\kappa=1\)，\(t=2\)。取 \(A_1=1\) 对应底数 \(2\)，取 \(A_2=\log3\) 对应底数 \(3\)。于是 \(\log|\Lambda|<-a\log2\)，再用式~\eqref{n3:eq:arch-log-bound}给出的下界，得到
+\[
+ a\log2< C(1+\log a),\qquad
+ C=\tfrac e2\,2^{9/2}30^5\log3<10^9.
+\]
+同一常数也可用有理数的乘积形式核算。Evertse 的讲义\cite[第~3~页，定理~1.7]{Evertse2011Logarithms}把单个高度因子取作 \(\max\{1,\log H(\alpha_j)\}\)，直接估计 \(\lvert3^b2^{-a}-1\rvert=2^{-a}\)。对于底数 \(2,3\)，这两个因子恰为 \(1,\log3\)，故所得的 \(C\) 与上式相同。
+
+\ProseParagraphBreak
+
+用 \(e<11/4,\ \sqrt2<3/2,\ \log3<6/5\) 代入 \(C\) 的表达式，得 \(C<962\,280\,000<10^9\)。又 \(\log2=\int_1^2\mathrm dx/x>1/2\)，故 \(a/(1+\log a)<2\cdot10^9\)。函数 \(x/(1+\log x)\) 在 \(x>1\) 时的导数为 \(\log x/(1+\log x)^2>0\)。在 \(x=10^{11}\) 处，利用 \(\log10<3\)，有
+\[
+ \frac{10^{11}}{1+11\log10}>\frac{10^{11}}{34}>2\cdot10^9.
+\]
+于是每个正整数解都满足
+\begin{equation}\label{n3:eq:two-three-initial-bound}
+ 1\le b\le a<10^{11}.
+\end{equation}
+\hyperref[n3:sec:0306]{下一节}利用同一个小量 \(b\log3-a\log2\)，继续缩小这两个指数的范围。

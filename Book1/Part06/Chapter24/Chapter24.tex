@@ -1,0 +1,190 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第24章*　有限 Galois 模的局部与整体对偶
+% 纲要位置：数论计划纲要.md，第 1143 行。
+
+\OptionalChapter[有限 Galois 模的局部与整体对偶]{有限 Galois 模的\\局部与整体对偶}{n1:ch:24}
+\BookChapterNumber{n1:ch:24}
+
+\begin{chapterabstract}
+	在 \(\mathbb Q\) 的各个完备化中给定一族平方类，假设几乎处处可取单位代表。要判定它是否来自同一个有理平方类，可以用每个整体平方类逐处作 Hilbert 配对，检验每一次的局部不变量之和是否为零。这个判据可以推广到整体域上的有限 Galois 模。在正特征下，要求模的阶与域特征互素。局部 Tate 对偶在有限模与其 Cartier 对偶模的局部一次上同调群之间给出完美配对。在几乎所有位置，两边取未分歧类时配对值为零，所以这些值可以相加。Poitou--Tate 序列说明，这些求和条件恰好判定整体类能否实现给定的局部类。若允许每个分量在指定子群的陪集中调整，且子群几乎处处取未分歧子群，就只须检验对偶 Selmer 群中的类。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 写出有限 Galois 模的 Cartier 对偶作用，用局部互反计算特征与 Kummer 类的配对，说明交换两者时符号如何变化。
+		\item 在实位置作 Tate 修正，在非 Archimedes 位置辨认未分歧类，并说明局部配对之和为何只有有限项。
+		\item 在 Poitou--Tate 九项正合序列中定位给定的局部数据，区分拼合的障碍与整体类的局部化核。
+		\item 求出一组局部条件及其正交补，计算放宽一个位置的条件前后的 Selmer 群。
+	\end{itemize}
+\end{learninggoals}
+
+在 \(\mathbb Q\) 的有限多个完备化中各指定一个平方类，可以找到一个有理数同时属于这些平方类。这是因为每个平方类都是当地乘法群的开子集，可以用弱逼近来满足这些条件。但选出的有理数可能在这些位置之外带有新的素因子，而且这些素因子可能以奇数次出现。若要求各奇素数处的赋值都是偶数，也就是在这些位置都能用单位代表平方类，弱逼近给出的有理数一定能满足这个附加要求吗？
+
+\ProseParagraphBreak
+
+取 \(a\in\mathbb Q^\times\)。若 \(a>0\)，且 \(a\) 在 \(\mathbb Q_2\) 中是平方，那么 \(v_2(a)\) 是偶数。若各奇素数处的赋值也都是偶数，分解分子和分母就可看出 \(a\) 是有理数的平方。可是 \(2\) 模 \(5\) 不是平方。若再要求 \(a\) 在 \(5\) 处与 \(2\) 同平方类，就不可能找到这样的 \(a\)。若只保留实处、\(2\) 处和 \(5\) 处的要求，弱逼近又保证能找到 \(a\)。
+
+\ProseParagraphBreak
+
+例如 \(17\) 是正数，在 \(\mathbb Q_2\) 中又因 \(17\equiv1\bmod8\) 而为平方。在 \(5\) 处，\(17/2\equiv1\bmod5\)，所以 \(17\) 与 \(2\) 同平方类。它满足这三处的指定，却在 \(17\) 处有奇数赋值。
+
+\ProseParagraphBreak
+
+还可以用 Hilbert 符号看出，为什么其余奇素数处的赋值不能全是偶数。设 \((a_v)_v\) 是满足全部条件的局部平方类，再在每个位置用同一个数 \(5\) 与 \(a_v\) 配对。在 \(\mathbb Q_5\) 中，\(5\) 是统一化元，故 \((a_5,5)_5=(2,5)_5=-1\)。在其他奇素数处两边都可取单位代表，符号为 \(1\)。在 \(2\) 处 \(a_2\) 是平方，在实处 \(5\) 为正，符号也为 \(1\)。因此乘积为 \(-1\)。由 Hilbert 符号的乘积公式~\eqref{n1:eq:global-quadratic-hilbert-product}，这族局部平方类不可能来自同一个整体平方类。若改用刚才的整体数 \(17\)，因 \(\bigl(\frac5{17}\bigr)=\bigl(\frac25\bigr)=-1\)，在 \(17\) 处就会多出 \((17,5)_{17}=-1\)，使乘积恢复为 \(1\)。
+
+\ProseParagraphBreak
+
+这里的局部平方类 \(a_v\) 可以因位置而异，与它们配对的却始终是整体数 \(5\)。换成有限 Galois 模 \(M\) 的局部一次类时，可以让对偶模 \(M^D\) 的整体一次类扮演 \(5\) 的角色。此时配对值用加法记号，乘积等于 \(1\) 就变成不变量之和等于零。若每个整体对偶类都给出零，能否找到一个整体类，具有所有指定的局部化？
+
+\input{Part06/Chapter24/Section2401}
+\input{Part06/Chapter24/Section2402}
+\input{Part06/Chapter24/Section2403}
+
+\begin{chaptersummary}
+	章首让同一个整体平方类去检验一族局部平方类。对本章的有限 Galois 模 \(M\)，构造 \(M^D\) 时还要计入 Galois 群在单位根上的作用。这个扭曲使求值与 Galois 作用相容，从而可以把互补次数的杯积送入局部 Brauer 群。非 Archimedes 位置用普通上同调。在实位置，零次群要取不变元对范数像的商，正次群与普通上同调相同。复位置的修正群为零。在剩余特征不整除系数阶、系数又未分歧的位置，一次未分歧子群互为正交补，因而限制直积中的两族局部类即使在无穷多处非零，也只有有限多个配对值需要相加。
+
+	\ProseParagraphBreak
+
+	Poitou--Tate 序列说明，限制直积中的一族局部一次类可由同一个整体类给出，当且仅当它与每个整体对偶一次类的配对之和都为零。若允许给定族的每个分量在相应的局部子群陪集中调整，且这些子群几乎处处是未分歧子群，则只须检验满足正交局部条件的整体对偶类。章首的平方类问题由 \(5\) 检出障碍；在模 \(7\) 射线类群的三次特征算例中，改变 \(7\) 处的局部条件，使原先检验障碍的特征在新的对偶 Selmer 群中消失。这两种计算都要同时跟踪整体类在各处的限制和每处仍可调整的部分。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:cartier-twist-at-two-primes}
+	在 \(\mathbb Q\) 上取 \(M=\mathbb F_5(2)\)，即让 Galois 群以模 \(5\) 分圆特征的平方作用在一条 \(\mathbb F_5\)-直线上。求 \(M^D\)。在 \(p=2,19\) 分别求 \(H^1(\mathbb Q_p,M)\) 与 \(H^1(\mathbb Q_p,M^D)\) 的维数，并判定其中的未分歧子空间。
+\end{exercise}
+\begin{solution}
+	记模 \(5\) 分圆特征为 \(\chi\)。计算 \(M^D\) 上的作用时，输入先乘 \(\chi^{-2}\)，而求值所在的 \(\mu_5\) 再乘 \(\chi\)。所以总作用为 \(\chi\chi^{-2}=\chi^{-1}\)，即 \(M^D\simeq\mathbb F_5(-1)\)。因为 \(2,19\) 都不等于 \(5\)，惯性在两条线上作用平凡。算术 Frobenius 的作用分别是乘以 \(p^2\) 和 \(p^{-1}\bmod5\)。由未分歧上同调的公式，要把对应直线除以 \((\varphi-1)\) 的像。因此若 Frobenius 的特征值为 \(1\)，未分歧子空间的维数为一；否则它为零。
+
+	在 \(2\) 处两个特征值为 \(4,3\)，两个未分歧子群均为零。由\cref{n1:prop:unramified-local-annihilators}，一个未分歧子群的正交补是另一个，而零子群的正交补是整个对偶空间，所以两个一次群都为零。在 \(19\) 处两个特征值为 \(1,-1\)，未分歧维数分别为 \(1,0\)。第二条线上的未分歧子群为零，其正交补为整个第一空间，故 \(H^1(\mathbb Q_{19},M)\) 全是未分歧类且维数为一。由局部完美性，对偶一次群也为一维，每个非零类都有非平凡的惯性限制。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:real-eight-dual-cocycle}
+	令 \(c\) 为复共轭，取常值模 \(M=\mathbb Z/8\mathbb Z\) 及 \(M^D=\mu_8\)。求实处两模的零次、一次和二次 Tate 上同调。用余圈计算将 \(c\) 送到 \(4\) 的特征与 \(-1\) 的 Kummer 类的配对。
+\end{exercise}
+\begin{solution}
+	用 \(\zeta_8=\exp(2\pi i/8)\) 的指数标记 \(\mu_8\)。在常值模上 \(c-1=0,\ 1+c=2\)，在单位根的指数上 \(c-1=-2,\ 1+c=0\)。对两模中的任一个 \(A\)，偶次群为 \(\ker(c-1)/(1+c)A\)，奇次群为 \(\ker(1+c)/(c-1)A\)。所求六个群均有两个元素。在常值模上，偶次和奇次的非零类分别由 \(1\) 和 \(4\) 代表。在 \(\mu_8\) 上，它们分别由 \(-1\) 和 \(\zeta_8\) 代表。在常值模上，零次普通不变元却有八个元素，模去范数才得到上述阶数。
+
+	取 \(-1\) 的八次根 \(\alpha=\exp(\pi i/8)\)，则 \(\kappa(-1)(c)=\bar\alpha/\alpha=\zeta_8^{-1}\)。按先特征后 Kummer 类的顺序，杯积在 \((c,c)\) 处为 \(\bigl(c(\zeta_8^{-1})\bigr)^4=-1\)。这是实数模去复范数所得群的非平凡元，局部不变量为 \(1/2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:explicit-quartic-local-dual-bases}
+	在 \(\mathbb Q_{13}^\times/\mathbb Q_{13}^{\times4}\) 中选取一组 \(\mathbb Z/4\mathbb Z\)-基，并在常值模 \(\mathbb Z/4\mathbb Z\) 的一次上同调中构造对偶基。求无分歧四次扩张的范数子群，再计算两个基特征与 \(13^3\cdot4\) 的 Kummer 类的配对。
+\end{exercise}
+\begin{solution}
+	先找一个单位来生成剩余域的乘法群。\(2^6\equiv-1\pmod{13}\) 排除了阶整除 \(6\) 的可能，而 \(2^4\not\equiv1\pmod{13}\) 排除了另一个真因子 \(4\)，所以 \(2\bmod13\) 的阶为 \(12\)。对每个 \(u\in1+13\mathbb Z_{13}\)，\(X^4-u\) 在模 \(13\) 有单根 \(1\)，唯一提升给出 \(u\) 的一个主单位四次根。因此每个四次幂类可唯一写为 \(13^r2^s\)，其中 \(r,s\in\mathbb Z/4\mathbb Z\)：\(r\) 记录赋值，\(s\) 记录剩余域的单位类。由局部互反，这两个坐标分别给出 Galois 特征 \(\chi_v,\chi_u\)。按先特征后 Kummer 类的约定，它们与 \(13^r2^s\) 的配对分别为 \(r/4,s/4\bmod\mathbb Z\)，所以对偶基的配对矩阵为 \(\operatorname{diag}(1/4,1/4)\)。
+
+	无分歧四次扩张由 \(\ker\chi_v\) 切出，其范数子群是 \(13^{4\mathbb Z}\mathbb Z_{13}^\times\)。给定元素为 \(13^3\cdot2^2\)，\(\chi_v,\chi_u\) 与其 Kummer 类配对依次得 \(3/4,1/2\)。若交换两个一次类的次序，这两个值都在 \(\mathbb Q/\mathbb Z\) 中取负号。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:three-adic-ninth-powers-finite-dual}
+	在 \(F=\mathbb Q_3\) 上求 \(F^\times/F^{\times9}\) 的生成元与阶数，并据此求 \(H^1(F,\mathbb Z/9\mathbb Z)\) 的阶数。比较 \(\mu_9\) 与 \(\mathbb Z/9\mathbb Z\) 的未分歧一次子群。
+\end{exercise}
+\begin{solution}
+	每个 \(3\) 进单位唯一写成 \(\pm(1+3t)\)，符号本身是九次幂。对 \(s\ge1\)，由
+	\[
+		(1+3^s t)^3=1+3^{s+1}(t+3^s t^2+3^{2s-1}t^3)
+	\]
+	可知取三次幂将第 \(s\) 层主单位映满第 \(s+1\) 层。事实上，括号内的多项式模 \(3\) 为 \(t\)，导数为 \(1\bmod3\)，可逐次提升到任一指定的 \(3\) 进值。连续使用两次，得主单位的九次幂群为 \(1+27\mathbb Z_3\)。主单位模 \(27\) 恰有 \(1+3t\)（\(0\le t<9\)）这九个剩余类，故单位商阶为九，而且 \(4^3-1=63\) 不能被 \(27\) 整除，所以 \(4\) 的类生成单位商。赋值方向再给出由 \(3\) 生成的九阶商。故 Kummer 群同构于 \((\mathbb Z/9\mathbb Z)^2\)，对偶的常值模一次群有 \(81\) 个元素。
+
+	\(F(\zeta_3)/F\) 全分歧，因为 \(\zeta_3-1\) 满足 Eisenstein 多项式 \(X^2+3X+3\)。若 \(\mu_9^{I_F}\) 非平凡，其中就含有三阶元，这与全分歧性矛盾。由膨胀限制得 \(H^1_{\mathrm{ur}}(F,\mu_9)=0\)。常值模的未分歧类则可任取 Frobenius 的像，共有九个。此处两未分歧子群的阶数之积是 \(9\)，而整个一次群的阶数为 \(81\)，可见好位置的正交补结论确实需要剩余特征条件。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:artin-schreier-dual-boundary}
+	设 \(F=\mathbb F_p((T))\)。证明 \(1\) 以及所有 \(T^{-j}\)（\(j>0,\ p\nmid j\)）在 \(F/\{x^p-x:x\in F\}\) 中的像在 \(\mathbb F_p\) 上线性无关。解释为什么本章用有限 Galois 模表述的局部对偶不能将这一群和 \(\mu_p(F^{\mathrm{sep}})\) 的一次上同调完美地配对。
+\end{exercise}
+\begin{solution}
+	要证明线性无关，取一组以 \(\mathbb F_p\) 为系数的有限线性组合，假设它等于 \(x^p-x\)。如果有负幂项的系数非零，取其中最大的指数 \(j\)，组合的极点阶数就是 \(j\)，不被 \(p\) 整除。但 \(x^p-x\) 有极点只可能因为 \(x\) 有极点，此时 \(v_T(x^p-x)=p\,v_T(x)\)，极点阶数一定是 \(p\) 的倍数。如果线性组合只有一个非零常数项，则 \(x\) 必须整，取剩余类就有 \(\bar x^p-\bar x=0\)，也不可能等于该常数。故所有系数都必须为零。
+
+	由\cref{n1:prop:artin-schreier-classes}，这个商就是 \(H^1(F,\mathbb Z/p\mathbb Z)\)。它是无限群，而 \(X^p-1=(X-1)^p\) 说明 \(\mu_p(F^{\mathrm{sep}})=\{1\}\)，后者的一次 Galois 上同调为零。要在特征 \(p\) 保留这个单位根对象，需要使用有限平坦群概形及其平坦上同调。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:restriction-norm-nine-character}
+	令 \(L/\mathbb Q_5\) 为无分歧三次扩张。取值于 \(\mathbb Z/9\mathbb Z\) 的无分歧特征 \(\chi\) 在底域的算术 Frobenius 上取 \(1\)。计算其限制与 \(\kappa_9(5)\in H^1(L,\mu_9)\) 的配对，再在底域用范数核对结果。分别求这两个域中以特征和统一化元配成的 Brauer 类的阶，其中底域取 \(\chi\)，扩域取 \(\operatorname{res}\chi\)。
+\end{exercise}
+\begin{solution}
+	扩域的剩余域为 \(\mathbb F_{125}\)，其算术 Frobenius 在无分歧商中是底域算术 Frobenius 的三次方。故 \((\operatorname{res}\chi)(\operatorname{Frob}_L)=3\bmod9\)。\(5\) 在两域中均为统一化元，按特征在先的约定，在 \(L\) 中配得 \(3/9=1/3\bmod\mathbb Z\)。由 \(N_{L/\mathbb Q_5}(5)=5^3\)，底域中的 \(\chi\) 与 \(\kappa_9(5^3)\) 也配得 \(1/3\)。这与式~\eqref{n1:eq:local-duality-restriction-corestriction}一致。
+
+	若底域也以 \(5\) 为参数，其不变量为 \(1/9\)，阶为九。限制后，杯积的两个因子分别成为 \(\operatorname{res}\chi\) 与 \(\kappa_9(5)\)，其不变量乘了扩张次数三，因而阶降为三。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:restricted-product-moving-prime}
+	令 \(p_1,p_2,\ldots\) 为互异的奇素数，在每个 \(\mathbb Z_{p_j}^\times\) 中选一个非平方单位 \(u_j\)。在 \(P^1(\mathbb Q,\mu_2)\) 中取两列局部平方类 \(x_j,y_j\)，二者只在 \(p_j\) 处可能非平凡，那里分别取 \(p_j,u_j\) 的类。判定它们在逐坐标收敛的拓扑和限制直积拓扑中是否趋于零。
+\end{exercise}
+\begin{solution}
+	对任一固定位置 \(v\)，每一列中至多有一项在 \(v\) 处非零，因此都逐坐标趋于零。限制直积的拓扑还允许同时检验所有奇素数处的未分歧条件。取一个零邻域，在 \(2\) 处和实处取全群，在每个奇素数处取未分歧子群。该邻域要求每个奇素数处的赋值都是偶数，而 \(x_j\) 在 \(p_j\) 处的代表就是统一化元 \(p_j\)，赋值为一。因此没有任何 \(x_j\) 落入这个邻域。
+
+	反之，所有 \(y_j\) 都在上述紧开子群中，而该子群的拓扑就是各分量的乘积拓扑。任一基本零邻域只在有限多个奇素数处进一步限制单位平方类，对充分大的 \(j\)，\(p_j\) 已不在这些位置中。因此 \(y_j\) 也在限制直积拓扑下趋于零。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:kummer-virtual-units-class-group}
+	设 \(K\) 为数域，取一个包含全部无限位置的有限集 \(S\)，记相应的 \(S\)-整数环为 \(\mathcal O_{K,S}\)。给定 \(n\ge2\)，令 \(V_{n,S}\subset K^\times/K^{\times n}\) 由满足 \(n\mid v(a)\) 对每个 \(v\notin S\) 成立的类组成。证明有正合列
+	\[
+		1\longrightarrow\mathcal O_{K,S}^\times/\mathcal O_{K,S}^{\times n}
+		\longrightarrow V_{n,S}\longrightarrow
+		\operatorname{Cl}(\mathcal O_{K,S})[n]\longrightarrow1 .
+	\]
+	在 \(K=\mathbb Q(\sqrt{-5})\)、\(S\) 只含无限位置、\(n=2\) 时给出全部类的代表。
+\end{exercise}
+\begin{solution}
+	对 \([a]\in V_{n,S}\)，将 \((a)\mathcal O_{K,S}\) 的素理想分解中各指数除以 \(n\)，所得分式理想 \(\mathfrak b\) 唯一满足 \((a)\mathcal O_{K,S}=\mathfrak b^n\)。将 \(a\) 乘以 \(b^n\) 会将 \(\mathfrak b\) 乘以主理想 \((b)\)，因此理想类 \([\mathfrak b]\) 只依赖于 \([a]\)。又因 \(\mathfrak b^n\) 是主理想，\([\mathfrak b]\) 属于类群的 \(n\) 挠子群。反过来，每个 \(n\) 挠理想类的代表 \(\mathfrak b\) 的 \(n\) 次幂为主理想，其生成元就给出一个原像。若 \(\mathfrak b=(b)\)，则 \(a/b^n\) 是 \(S\)-单位，故中间的核恰是单位类。最后，若一个 \(S\)-单位在 \(K\) 中等于 \(b^n\)，则每个 \(v\notin S\) 都有 \(v(b)=0\)，所以 \(b\) 已是 \(S\)-单位。这给出左端单射。
+
+	在给定的虚二次域中，单位为 \(\{\pm1\}\)，类群为二阶，且非主素理想 \(\mathfrak p=(2,1+\sqrt{-5})\) 满足 \(\mathfrak p^2=(2)\)（\cref{n1:exm:class-number-minus-twenty}）。于是 \([2]\) 映到非主类，\([{-1}]\) 生成左端，四个代表为 \(1,-1,2,-2\)。本题在 \(2\) 上方也规定赋值为偶；要在那里进一步要求 Kummer 类在惯性群上为零，还须检查单位部分。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:unramified-cubic-rational-function-field}
+	取 \(K=\mathbb F_7(T)\)。对 \(\mu_3\) 及其 Cartier 对偶 \(\mathbb Z/3\mathbb Z\)，在每个位置都规定未分歧条件。分别计算两个 Selmer 群，并说明将其中任何一侧在无穷远处的条件改为局部类为零后，该侧还留下哪些类。
+\end{exercise}
+\begin{solution}
+	这里所有位置的剩余特征都是 \(7\)。在 Kummer 一侧，未分歧等价于赋值被 \(3\) 整除。把有理函数的分子、分母分解成首一不可约多项式，可知在除无穷远处之外的每个位置都满足条件的非零函数恰为 \(c f(T)^3\)，其中 \(c\in\mathbb F_7^\times,\ f(T)\in K^\times\)。它在无穷远处也满足赋值条件。因此 Selmer 群为 \(\mathbb F_7^\times/\mathbb F_7^{\times3}\)，由 \(3\) 的类生成。若要求无穷远处为立方，常数 \(c\) 必须在该处的剩余域 \(\mathbb F_7\) 中为立方，故只剩平凡类。
+
+	由\secref{n1:sec:2004}的整体互反律和存在定理，处处未分歧的特征对应于除子类群上的特征，因为处处模去局部单位群后，idèle 类群的商就是除子类群。在本例，每个首一不可约多项式 \(P\) 的函数除子是 \([P]-(\deg P)[\infty]\)，所以每个除子都与其次数乘 \([\infty]\) 等价。由主除子次数为零，除子类群经次数同构于 \(\mathbb Z\)。因此另一侧的 Selmer 群是 \(\operatorname{Hom}(\mathbb Z,\mathbb Z/3\mathbb Z)\)，由取次数模三的特征生成。其在位置 \(v\) 的 Frobenius 上取 \(\deg v\bmod3\)，在一次位置 \(\infty\) 上取 \(1\)。再要求该处特征平凡，也就只剩零类。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:three-torsion-brauer-test}
+	对 \(M=\mu_3\) 和 \(K=\mathbb Q\)，在 \(2,5,7\) 处各指定不变量 \(1/3\)，其余处均指定零。用九项正合列判断这些二次上同调类能否拼合，若能，求整体类的阶、指标，并判断它限制到 \(\mathbb Q(\sqrt[3]{10})\) 后是否平凡。
+\end{exercise}
+\begin{solution}
+	\(M^D=\mathbb Z/3\mathbb Z\)，故序列末端的障碍只需在对偶不变元 \(1\) 处计算。三个非零不变量的和为 \(1=0\bmod\mathbb Z\)。所以有整体原像，且由 \(H^2(\mathbb Q,\mu_3)\simeq\operatorname{Br}(\mathbb Q)[3]\) 及整体 Brauer 正合列，这个原像唯一。不变量在 \(2\) 处的阶已经为三，所以整体类的阶为三；由\cref{n1:cor:global-brauer-period-index}，指标也为三。
+
+	多项式 \(X^3-10\) 在 \(2,5\) 处均满足 Eisenstein 判据。在 \(7\) 处，非零立方剩余只有 \(1,-1\)，而 \(10\equiv3\bmod7\)，三次约化多项式没有根，因而不可约。三处的局部扩张次数遂都为三。不变量在限制后乘相应的局部次数，故全部变为零。在其余位置零类的限制仍为零，再用新底域的整体 Brauer 正合列可知，限制后的整体类平凡。
+\end{solution}
+
+\begin{optionalexercise}\label{n1:ex:dyadic-eight-character-obstruction}
+	给定连续特征 \(\chi_2:G_{\mathbb Q_2}\to\mathbb Z/8\mathbb Z\)，其他位置的分歧不受限制。用 Poitou--Tate 对偶求 \(\chi_2\) 能延拓为 \(G_{\mathbb Q}\) 上连续特征的充要条件，并指出一个不能延拓的未分歧特征。
+\end{optionalexercise}
+\begin{solution}
+	记所有整体特征在 \(2\) 处的限制所成的群为 \(C\)。按\cref{n1:prop:kummer-local-character-duality}，它的正交补在 \(\mathbb Q_2^\times/\mathbb Q_2^{\times8}\) 中。对其中任一待检验的类 \(b_2\)，令 \(b\in P^1(\mathbb Q,\mu_8)\) 在 \(2\) 处取 \(b_2\)，其余位置均取平凡类。则 \(b_2\in C^\perp\) 当且仅当 \(b\) 对所有整体特征的配对总和都为零。互换两个一次类的次序只改变符号，不改变和是否为零。由\cref{n1:thm:poitou-tate-nine}，这等价于存在 \(a\in\mathbb Q^\times\)，在 \(2\) 处给出 \(b_2\)，在其余所有完备化中都是八次幂。
+
+	实位置要求 \(a>0\)，而每个奇素数的赋值必须是八的倍数。除去有理数的八次幂，可以取 \(a=2^j\)，其中 \(0\le j<8\)。要进一步筛除候选，可以取一个能区分这些单位类的奇素数。模 \(17\) 时，乘法群的阶为 \(16\)，所以非零八次幂只有 \(\pm1\)。又 \(2^4\equiv-1\bmod17\)，故 \(2\bmod17\) 的阶为八。若 \(a\) 在 \(\mathbb Q_{17}\) 中是八次幂，约化后必须有 \(2^j\equiv\pm1\bmod17\)，所以只剩 \(j=0,4\)。
+
+	检验 \(2^4=16\)。若奇素数 \(p\equiv1,7\bmod8\)，则 \(2\) 是模 \(p\) 的平方；若 \(p\equiv3\bmod8\)，则 \(-2\) 是模 \(p\) 的平方。将相应的单根提升到 \(\mathbb Q_p\)，分别有 \((\sqrt{2})^8=16\) 或 \((\sqrt{-2})^8=16\)。余下 \(p\equiv5\bmod8\)，此时 \(\mathbb Q_p\) 含 \(i\)，而 \((1+i)^2=2i,\ (1+i)^8=16\)。实处也有八次根。在 \(2\) 处，\(16\) 的赋值是四，故其八次幂类非平凡，又因 \(16^2=2^8\) 而恰有二阶。这就证明 \(C^\perp=\langle[16]\rangle\)。这正是\secref{n1:sec:1908}中阻碍八次特征延拓的数 \(16\)。
+
+	局部群有限且配对完美，所以 \(C=(C^\perp)^\perp\)。由式~\eqref{n1:eq:local-kummer-character-pairing}，所求条件是
+	\[
+		\chi_2(\operatorname{rec}_2(16))
+		=4\chi_2(\operatorname{rec}_2(2))=0
+		\quad\text{于 }\mathbb Z/8\mathbb Z .
+	\]
+	因此 \(\chi_2(\operatorname{rec}_2(2))\) 必须且只需是偶剩余类，这在局部特征群中规定了一个指数为二的子群。将惯性群映到零、将算术 Frobenius 映到 \(1\bmod8\) 的未分歧特征就不能延拓，因为 \(\operatorname{rec}_2(2)\) 在无分歧商上的像是算术 Frobenius。
+\end{solution}
+
+\begin{optionalexercise}\label{n1:ex:quadratic-selmer-graph-laplacian}
+	设 \(p_1,\ldots,p_r\) 是两两不同且模八余一的素数，\(D=p_1\cdots p_r\)。对 \(M=\mu_2\)，要求整体平方类在实处为正、在 \(2\) 处为平方、在每个 \(p_i\) 处属于局部平方类子群 \(\langle[D]\rangle\)，在其余有限位置取偶赋值。证明每个 \(p_i\) 处所给的直线都是自身的正交补。以这些素数为顶点，当 \(i\ne j\) 且 \(\bigl(\frac{p_j}{p_i}\bigr)=-1\) 时连接 \(i,j\)。证明所求 Selmer 群同构于此图的 Laplacian 矩阵在 \(\mathbb F_2\) 上的核，并求出 \((p_1,p_2,p_3,p_4)=(17,41,89,113)\) 时的生成元。
+\end{optionalexercise}
+\begin{solution}
+	用 \(-1\in\mu_2\) 标记 \(1\in\mathbb Z/2\mathbb Z\)，二次局部配对便由 Hilbert 符号给出，其正交性等价于符号为 \(1\)。在 \(p_i\) 处，赋值模二与单位剩余平方类各贡献一维，故局部平方类群为二维 \(\mathbb F_2\) 空间。由 \(v_{p_i}(D)=1\) 知 \([D]\ne0\)。又因 \(p_i\equiv1\bmod4\)，\(-1\) 在 \(\mathbb Q_{p_i}\) 中是平方，故 \((D,D)_{p_i}=(D,-1)_{p_i}=1\)。此直线包含在自身的正交补中，而完美配对下它的正交补也只有一维，故二者相等。
+
+	由符号与赋值条件，每个候选平方类恰有一个代表
+	\(a=\prod_{j=1}^r p_j^{e_j}\)，其中 \(e_j\in\{0,1\}\)。所有这些正整数模八都余一，故已是二进平方。对固定的 \(i\)，若 \([a]=[D]^t\) 在 \(\mathbb Q_{p_i}\) 中成立，比较赋值模二便知 \(t=e_i\)（模二）。所以只须检验单位
+	\[
+		aD^{-e_i}=\prod_{j\ne i}p_j^{e_j-e_i}
+	\]
+	在 \(\mathbb Q_{p_i}\) 中是否为平方。因 \(p_i\) 奇，Hensel 引理把这个条件化为其剩余为非零平方。对 \(i\ne j\)，写 \(\bigl(\frac{p_j}{p_i}\bigr)=(-1)^{c_{ij}}\)，置 \(c_{ii}=0\)。二次互反律和 \(p_i\equiv1\bmod4\) 给出 \(c_{ij}=c_{ji}\)。对每个顶点 \(i\)，上述单位的平方条件就是
+	\[
+		\sum_{j\ne i}c_{ij}(e_i-e_j)=0\qquad\text{于 }\mathbb F_2 .
+	\]
+	若 \(C=(c_{ij})\) 是邻接矩阵，\(d_i=\sum_j c_{ij}\) 是顶点的度，这些方程便是 \((\operatorname{diag}(d_i)-C)e=0\)。指数向量相加对应平方类相乘。由素因数分解，\(e\mapsto[a]\) 是单射，且该核中的每个向量都满足全部局部条件，故所求群正由这个核给出。
+
+	现在计算四个素数之间的边。按 \((12,13,14,23,24,34)\) 排列，Legendre 符号依次为 \((-1,1,-1,-1,1,-1)\)。前三项分别检查 \(41,89,113\) 模 \(17\) 的余数 \(7,4,11\)。后三项用 \(89\equiv7\bmod41\)、\(113\equiv20^2\bmod41\)、\(113\equiv24\bmod89\)，以及 \(\bigl(\frac{7}{41}\bigr)=\bigl(\frac{6}{7}\bigr)=-1\)、\(\bigl(\frac{2}{89}\bigr)=1\)、\(\bigl(\frac{24}{89}\bigr)=\bigl(\frac{3}{89}\bigr)=\bigl(\frac23\bigr)=-1\)。因此边为 \(12,14,23,34\)，四个顶点的度都为二。在 \(\mathbb F_2\) 上，对角项 \(2e_i\) 都消失。顶点 \(1,3\) 的方程都是 \(e_2+e_4=0\)，顶点 \(2,4\) 的方程都是 \(e_1+e_3=0\)。所以核由 \((s,t,s,t)\) 组成，对应生成元 \([17\cdot89]\) 与 \([41\cdot113]\)。
+\end{solution}

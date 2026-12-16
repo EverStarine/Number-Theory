@@ -1,0 +1,176 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 9.2 分圆域的整基与素数分解
+% 纲要位置：数论计划纲要.md，第 496 行。
+
+\section{分圆域的整基与素数分解}
+\label{n1:sec:0902}
+
+\hyperref[n1:sec:0901]{上一节}用 Frobenius 的轨道长度求出不可约因子的次数。要把这个办法用于素理想分解，还要看这些因子是否重复。例如在二十一次分圆域中，在 \(7\) 上方的任一剩余域中，七次单位根全变成 \(1\)，三个三次单位根却仍然互不相同。
+
+\ProseParagraphBreak
+
+在特征 \(7\) 下，\(X^{21}-1=(X^3-1)^7\)。由于 \(X^3-1\) 与导数互素，共有三个不同的根。每个根的阶都整除 \(3\)，在 \(X^{21}-1\) 中重数都是 \(7\)。在特征 \(2\) 下，\(X^{21}-1\) 与导数 \(X^{20}\) 没有公共根，所以 \(21\) 个根互不相同。为了从这个差别读出 \(7\) 和 \(2\) 在分圆域中的分解，需要确定哪些因子属于本原单位根的最小多项式，还要证明这个单位根生成整个整数环。
+
+% 纲要位置：数论计划纲要.md，第 498 行。
+% 纲要条目：分圆多项式的不可约性
+\subsection{分圆多项式的不可约性}
+\label{n1:subsec:0902:01}
+
+对正整数 \(n\)，取 \(\zeta_n=\exp(2\pi i/n)\)。它在乘法下的阶为 \(n\)，称为一个\term[benyuandanweigen]{本原单位根}[primitive root of unity]。所有本原 \(n\) 次单位根是 \(\zeta_n^a\)，其中 \(1\le a\le n\) 且 \(\gcd(a,n)=1\)。以这些根构成的首一多项式称为第 \(n\) 个\term[fenyuanduoxiangshi]{分圆多项式}[cyclotomic polynomial]，这些根在 \(\mathbb Q\) 上生成的域称为\term[fenyuanyu]{分圆域}[cyclotomic field]。记
+\[
+	\Phi_n(X)=\prod_{\substack{1\le a\le n\\(a,n)=1}}(X-\zeta_n^a),
+	\qquad K_n=\mathbb Q(\zeta_n).
+\]
+\symidx{\(\Phi_n(X)\)：第 \(n\) 个分圆多项式}\symidx{\(K_n\)：由本原 \(n\) 次单位根生成的分圆域}每个 \(n\) 次单位根的阶都是 \(n\) 的一个因子。按阶分组得
+\begin{equation}\label{n1:eq:cyclotomic-factorization}
+	X^n-1=\prod_{d\mid n}\Phi_d(X).
+\end{equation}
+从 \(\Phi_1=X-1\) 开始归纳，每次用真因子 \(d\mid n\) 对应的首一多项式之积去除 \(X^n-1\)。首一除法在整数系数环内进行，而上式保证余数为零，故 \(\Phi_n\in\mathbb Z[X]\)。
+
+\begin{theorem}\label{n1:thm:cyclotomic-irreducibility}
+	对每个 \(n\ge1\)，\(\Phi_n\) 在 \(\mathbb Q\) 上不可约，次数为 \(\varphi(n)\)。扩张 \(K_n/\mathbb Q\) 为 Galois 扩张，且有同构
+	\[
+		(\mathbb Z/n\mathbb Z)^\times\xrightarrow{\ \sim\ }
+		\operatorname{Gal}(K_n/\mathbb Q),\qquad
+		a\longmapsto \sigma_a,\quad \sigma_a(\zeta_n)=\zeta_n^a .
+	\]
+	当 \(n=1\) 时两边均为平凡群。
+\end{theorem}
+\begin{proof}
+	设 \(f\) 是 \(\zeta_n\) 的首一最小多项式。由 Gauss 引理，\(\Phi_n=fg\)，其中 \(f,g\in\mathbb Z[X]\) 均首一。要证明 \(f=\Phi_n\)，可以证明 \(f\) 的根在取与 \(n\) 互素的素数次幂后仍是 \(f\) 的根。
+
+	取 \(f\) 的一个根 \(\eta\) 及一个不整除 \(n\) 的素数 \(q\)。\(\eta^q\) 仍为本原 \(n\) 次单位根。若它是 \(g\) 的根，则 \(g(X^q)\) 在 \(\eta\) 处为零，所以 \(\eta\) 的最小多项式 \(f\) 整除 \(g(X^q)\)。由首一除法，商多项式也有整数系数。因此可将整除关系模 \(q\) 约化，得到 \(\bar f\mid\bar g(X^q)=\bar g(X)^q\)。取 \(\bar f\) 的任一不可约因子，它必须也整除 \(\bar g\)，所以其平方整除 \(\bar\Phi_n\)，继而整除 \(X^n-1\)。这与 \(X^n-1\) 和导数 \(nX^{n-1}\) 在 \(\mathbb F_q[X]\) 中互素矛盾。故 \(\eta^q\) 必是 \(f\) 的根。
+
+	把每个与 \(n\) 互素的正整数 \(a\) 分解成素数，逐次应用上段结论，得 \(\zeta_n^a\) 是 \(f\) 的根。故 \(f=\Phi_n\)。域 \(K_n\) 含有 \(X^n-1\) 的全部根，这些根互异，所以扩张为 Galois 扩张。由不可约性，\(\zeta_n\) 可在嵌入下取任一本原根为像，且其像唯一决定嵌入。复合两个自同构使相应的指数相乘，即得群同构。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 499 行。
+\subsection{局部与整体整性检验}
+\label{n1:subsec:0902:02}
+
+令 \(A_n=\mathbb Z[\zeta_n]\)。由最小多项式的次数和首一性，\(A_n\) 有一组 \(\mathbb Z\)-基 \(1,\zeta_n,\ldots,\zeta_n^{\varphi(n)-1}\)。现在要证明 \(A_n\) 就是 \(K_n\) 的整数环。由\cref{n1:thm:order-index-discriminant}，若素数 \(\ell\) 整除指数 \([\mathcal O_{K_n}:A_n]\)，则它整除这组幂基的判别式。对 \(\ell\nmid n\)，多项式 \(X^n-1\) 模 \(\ell\) 无重根，因而其因子 \(\Phi_n\) 也无重根。由\cref{n1:prop:polynomial-discriminant}可知 \(\ell\) 不整除幂基判别式。剩下只须考察 \(n\) 的素因子。
+
+\begin{lemma}\label{n1:lem:cyclotomic-prime-power-basis}
+	设 \(p\) 为素数、\(r\ge1\)，记 \(K=K_{p^r}\)、\(\pi=1-\zeta_{p^r}\)、\(e=\varphi(p^r)\)。在 \(\mathcal O_K\) 中，\(\mathfrak P=(\pi)\) 是范数为 \(p\) 的素理想，且 \(p\mathcal O_K=\mathfrak P^e\)。此外，\(\mathcal O_K=\mathbb Z[\pi]=\mathbb Z[\zeta_{p^r}]\)。
+\end{lemma}
+\begin{proof}
+	写 \(\zeta=\zeta_{p^r}\)。由\eqref{n1:eq:cyclotomic-factorization}得
+	\[
+		\Phi_{p^r}(X)=\frac{X^{p^r}-1}{X^{p^{r-1}}-1}
+		=\sum_{j=0}^{p-1}X^{jp^{r-1}},\qquad
+		\operatorname N_{K/\mathbb Q}(1-\zeta)=\Phi_{p^r}(1)=p .
+	\]
+	因而 \(\mathcal O_K/(\pi)\) 有 \(p\) 个元素，是域。若 \(1\le a\le p^r\) 与 \(p\) 互素，则 \((1-\zeta^a)/(1-\zeta)\) 是几何和，属于 \(\mathbb Z[\zeta]\)。取正整数 \(b\) 使 \(ab\equiv1\pmod{p^r}\)，同样的几何和表明这个比值的逆也属于 \(\mathbb Z[\zeta]\)。将 \(1-\zeta\) 的全部 \(e\) 个共轭相乘，便得 \(p\mathcal O_K=\mathfrak P^e\)。
+
+	在\subsecref{n1:subsec:0503:02}的规范化下取 \(v_{\mathfrak P}(\pi)=1\)，于是对 \(a\in\mathbb Q^\times\) 有 \(v_{\mathfrak P}(a)=e v_p(a)\)。任一整元可唯一写成
+	\(\alpha=\sum_{j=0}^{e-1}a_j\pi^j,\ a_j\in\mathbb Q\)，因为 \(1-\zeta\) 生成 \(e\) 次扩张。对非零 \(\alpha\)，每个非零项的赋值为 \(e v_p(a_j)+j\)，这些整数模 \(e\) 两两不同。取其中最小的赋值 \(s\)，各项都除以 \(\pi^s\) 后，都在局部环 \((\mathcal O_K)_{\mathfrak P}\) 中，且恰有一项模其极大理想非零，所以 \(v_{\mathfrak P}(\alpha)=s\)。由于 \(\alpha\) 为整元，所有非零项的赋值都至少为 \(s\ge0\)。又因 \(0\le j<e\)，若 \(v_p(a_j)<0\)，则 \(e v_p(a_j)+j<0\)。所以每个坐标的既约分母都与 \(p\) 互素，即 \(a_j\in\mathbb Z_{(p)}\)。
+
+	现有 \(\mathbb Z[\pi]=\mathbb Z[\zeta]\)。若其在 \(\mathcal O_K\) 中的指数被 \(p\) 整除，有限加法商群就有一个阶为 \(p\) 的元素。代表它的整元 \(\alpha\) 满足 \(p\alpha\in\mathbb Z[\pi]\) 且 \(\alpha\notin\mathbb Z[\pi]\)，故至少一个坐标的既约分母是 \(p\)，与上段矛盾。其他素数已由无重根检验排除，所以指数是 \(1\)。
+\end{proof}
+
+对一般的 \(n\)，把各素数幂对应的整基中的元素相乘，所得乘积能否在 \(\mathbb Z\) 上张成整个整数环？下面用迹来检验，另见\cite[引理~6.5]{Milne-ANT}。
+
+\begin{lemma}\label{n1:lem:coprime-discriminant-bases}
+	设 \(K,L\) 为数域，\([KL:\mathbb Q]=[K:\mathbb Q][L:\mathbb Q]\)，且其域判别式 \(d_K,d_L\) 互素。若 \(\alpha_i,\beta_j\) 分别组成 \(K,L\) 的整基，则所有乘积 \(\alpha_i\beta_j\) 组成 \(KL\) 的整基。
+\end{lemma}
+\begin{proof}
+	各乘积均为整元。这些乘积的有理线性张成空间对乘法封闭，含 \(K,L\)，又是有限维的。乘以其中任一非零元素给出单射，因而也是满射，故它是域，只能等于 \(KL\)。由次数假设，列出的乘积数正好等于维数，它们构成有理基。给定整元 \(x=\sum_i\alpha_i y_i\)，其中 \(y_i=\sum_j c_{ij}\beta_j,\ c_{ij}\in\mathbb Q\)。\(\alpha_i\) 也是 \(KL/L\) 的基。在这组基下，乘以任一 \(z\in K\) 的矩阵与它在 \(K/\mathbb Q\) 中相同，因此两者的迹相同。对每个 \(k\) 作相对迹，得到
+	\[
+		\operatorname{Tr}_{KL/L}(x\alpha_k)
+		=\sum_i\operatorname{Tr}_{K/\mathbb Q}(\alpha_i\alpha_k)y_i\in\mathcal O_L .
+	\]
+	左端是整元的共轭之和，又属于 \(L\)。系数矩阵的行列式是 \(d_K\)，乘其伴随矩阵即得 \(d_Ky_i\in\mathcal O_L\)，所以每个 \(d_Kc_{ij}\) 都是整数。交换 \(K,L\)，又知 \(d_Lc_{ij}\in\mathbb Z\)。由 \(\gcd(d_K,d_L)=1\)，每个 \(c_{ij}\) 已经是整数。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 500 行。
+\subsection{分圆整数环及判别式}
+\label{n1:subsec:0902:03}
+
+设 \(u,v\) 为互素正整数，取整数 \(a,b\) 使 \(av+bu=1\)。由于 \(\zeta_{uv}^v=\zeta_u,\ \zeta_{uv}^u=\zeta_v\)，有 \(\zeta_{uv}=\zeta_u^a\zeta_v^b\)。单位根的逆仍是它的非负次幂，所以 \(K_{uv}=K_uK_v\) 且 \(\mathbb Z[\zeta_{uv}]=\mathbb Z[\zeta_u,\zeta_v]\)。由 \(\varphi(uv)=\varphi(u)\varphi(v)\)，两个分圆域的次数在合成时相乘。素数幂的结果因而可以逐次合并。
+
+\begin{theorem}\label{n1:thm:cyclotomic-integers-disc}
+	对每个 \(n\ge1\)，都有 \(\mathcal O_{K_n}=\mathbb Z[\zeta_n]\)，且 \(1,\zeta_n,\ldots,\zeta_n^{\varphi(n)-1}\) 是一组整基。若 \(n>2\)，则
+	\begin{equation}\label{n1:eq:cyclotomic-discriminant}
+		d_{K_n}=(-1)^{\varphi(n)/2}
+		\frac{n^{\varphi(n)}}{\displaystyle\prod_{p\mid n}p^{\varphi(n)/(p-1)}} .
+	\end{equation}
+	\(n=1,2\) 时域均为 \(\mathbb Q\)，判别式为 \(1\)。
+\end{theorem}
+\begin{proof}
+	当 \(n=1,2\) 时结论显然。以下设 \(n>2\)，对 \(n\) 的各素数幂因子应用\cref{n1:lem:cyclotomic-prime-power-basis}。对任一正整数 \(u\)，\(\ell\nmid u\) 时，无重根检验已给出 \(\ell\) 不整除 \(\mathbb Z[\zeta_u]\) 的判别式，也就不整除 \(d_{K_u}\)。因此互素的 \(u,v\) 给出互素的域判别式。由\cref{n1:lem:coprime-discriminant-bases}逐一合并各素数幂，整基的乘积在 \(\mathbb Z[\zeta_n]\) 中，已经张成整个整数环。再用 \(\Phi_n\) 的首一性和次数即可取上述幂基。
+
+	下面计算判别式的绝对值。记 \(h=\varphi(n)\)、\(\zeta=\zeta_n\)。在\eqref{n1:eq:cyclotomic-factorization}中作乘法形式的 Möbius 反演，得 \(\Phi_n(X)=\prod_{d\mid n}(X^d-1)^{\mu(n/d)}\)。事实上把右端各 \(X^d-1\) 分解后，\(\Phi_t\) 的指数为 \(\sum_{k\mid n/t}\mu(k)\)，恰在 \(t=n\) 时为 \(1\)。除去因子 \(X^n-1\)，其余因子在 \(\zeta\) 都非零，故
+	\[
+		\Phi_n'(\zeta)=n\zeta^{n-1}
+		\prod_{\substack{d\mid n\\d<n}}(\zeta^d-1)^{\mu(n/d)} .
+	\]
+	若 \(k=n/d>1\)，则 \(\zeta^d=\zeta_k\)，由范数的塔式公式，
+	\(\lvert\operatorname N_{K_n/\mathbb Q}(1-\zeta^d)\rvert
+	=\Phi_k(1)^{h/\varphi(k)}\)。这里 \(\Phi_k(1)>0\)，可由共轭根配对看出，\(k=2\) 时直接取值。将 \(X^k-1\) 除以 \(X-1\) 后在 \(1\) 处取值，有 \(\prod_{t\mid k,\ t>1}\Phi_t(1)=k\)。素数幂 \(p^r\) 给出 \(\Phi_{p^r}(1)=p\)，它们在此乘积中的贡献已是 \(k\)。于是对其余因子按 \(k\) 归纳，得 \(k\) 含至少两种素因子时 \(\Phi_k(1)=1\)。
+
+	综上，在导数的范数中只有 \(k=p\) 的因子留下分母（\(k=p^r,\ r\ge2\) 时 \(\mu(k)=0\)）。每个这样的因子贡献 \(p^{-h/(p-1)}\)，而 \(n\zeta^{n-1}\) 的范数的绝对值为 \(n^h\)。相乘便得\eqref{n1:eq:cyclotomic-discriminant}右端的绝对值。由\cref{n1:prop:polynomial-discriminant}，这就是幂基判别式的绝对值。当 \(n>2\) 时无实嵌入，复共轭在嵌入矩阵的各行间交换 \(h/2\) 对。故其行列式的共轭等于自身乘以 \((-1)^{h/2}\)，而判别式是这个行列式的平方，符号即为 \((-1)^{h/2}\)。
+\end{proof}
+
+素数幂的素理想分解和任意分圆域的整基也可对照\cite[命题~6.2、定理~6.4]{Milne-ANT}。例如 \(n=21\) 时，域的次数为 \(12\)，判别式为 \(21^{12}/(3^6 7^2)=3^6 7^{10}\)。所以只有 \(3,7\) 会分歧。要区分不分歧的素数是惰性、完全分裂，还是介于两者之间，还要计算它在单位根上的作用。
+
+% 纲要位置：数论计划纲要.md，第 501 行。
+\subsection{分圆域中的素数分解}
+\label{n1:subsec:0902:04}
+
+给定素数 \(\ell\)，把 \(n\) 写成 \(\ell^r m\)，其中 \(\ell\nmid m\)。模 \(\ell\) 后，\(\ell\) 的幂次影响根的重数，而 \(m\) 决定不同的根在 Frobenius 作用下走多长的轨道。当 \(m=1\) 时，以下约定 \(\operatorname{ord}_1(\ell)=1\)，并把模 \(1\) 的单位群视为平凡群。
+
+\begin{theorem}\label{n1:thm:cyclotomic-prime-decomposition}
+	设正整数 \(n=\ell^r m\)，其中 \(\ell\) 为素数，\(r\) 为非负整数，\(\gcd(\ell,m)=1\)。在 \(K_n/\mathbb Q\) 中，\(\ell\) 上方各素理想的分歧指数 \(e\)、剩余次数 \(f\) 和不同素理想的个数 \(g\) 为
+	\[
+		e=\varphi(\ell^r),\qquad f=\operatorname{ord}_m(\ell),\qquad
+		g=\varphi(m)/f .
+	\]
+	在\cref{n1:thm:cyclotomic-irreducibility}的同构下，令 \(b\) 遍历 \((\mathbb Z/n\mathbb Z)^\times\)。每个上方素理想 \(\mathfrak P\) 的分解群与惯性群分别为
+	\[
+		D_{\mathfrak P}=\{\sigma_b:b\bmod m\in\langle\ell\bmod m\rangle\},
+		\qquad I_{\mathfrak P}=\{\sigma_b:b\equiv1\pmod m\}.
+	\]
+	在 \(D_{\mathfrak P}/I_{\mathfrak P}\) 中，剩余域上的算术 Frobenius 对应于陪集 \(\sigma_b I_{\mathfrak P}\)，其中 \(b\equiv\ell\pmod m\)。
+\end{theorem}
+\begin{proof}
+	若 \(r>0\)，则
+	\[
+		\Phi_{m\ell^r}(X)
+		=\Phi_m(X^{\ell^r})/\Phi_m(X^{\ell^{r-1}}).
+	\]
+	事实上，复数 \(z\) 的 \(\ell^r\) 次幂的阶等于 \(m\)，当且仅当 \(z\) 的阶形如 \(m\ell^j,\ 0\le j\le r\)。这些根都是单根，分母恰好去除 \(j<r\) 的部分。模 \(\ell\) 时，由 \(\bar\Phi_m(X^{\ell^j})=\bar\Phi_m(X)^{\ell^j}\)，得 \(\bar\Phi_n=\bar\Phi_m^{\,\varphi(\ell^r)}\)；当 \(r=0\) 时此式也成立。模 \(\ell\) 的 \(X^m-1\) 无重根。在\eqref{n1:eq:cyclotomic-factorization}中，归纳地对每个真因子 \(d\mid m\)，由 \(\bar\Phi_d\) 取走阶恰为 \(d\) 的根。剩下的根阶恰为 \(m\)，都属于 \(\bar\Phi_m\)。
+
+	取其中一个根 \(\xi\)，其 \(\ell\) 次幂轨道在第 \(f\) 步首次重复，因为 \(\xi^{\ell^j}=\xi\) 等价于 \(m\mid\ell^j-1\)。由\cref{n1:thm:finite-field-minimal-polynomial}，\(\bar\Phi_m\) 分成 \(g=\varphi(m)/f\) 个互异的 \(f\) 次不可约因子。整基定理使我们可以直接应用\cref{n1:thm:dedekind-kummer}。每个首一不可约因子 \(\bar H\) 对应一个 \(\mathfrak P=(\ell,H(\zeta_n))\)，其中 \(H\in\mathbb Z[X]\) 是任一首一提升。它在 \(\ell\mathcal O_{K_n}\) 中的指数为 \(e\)，剩余域是 \(\mathbb F_\ell[X]/(\bar H)\)。
+
+	把 \(\zeta_n\bmod\mathfrak P\) 对应到 \(\bar H\) 的根 \(\xi\)。由 \(\sigma_b\mathfrak P=(\ell,H(\zeta_n^b))\)，包含关系 \(\sigma_b\mathfrak P\subseteq\mathfrak P\) 等价于 \(\bar H(\xi^b)=0\)。两边都是极大理想，有包含关系就相等。故 \(\sigma_b\) 保持 \(\mathfrak P\) 当且仅当 \(\xi^b\) 仍为 \(\bar H\) 的根。这样的根就是 \(\xi^{\ell^j}\)，所以分解群由 \(b\bmod m\) 落在 \(\ell\) 生成的子群中刻画。由于 \(\xi\) 生成剩余域，在这群里作用为恒等又等价于 \(\xi^b=\xi\)，即 \(b\equiv1\pmod m\)。取 \(\xi\mapsto\xi^\ell\) 就给出所述 Frobenius 陪集。
+\end{proof}
+
+特别地，\(\ell\nmid n\) 时惯性群平凡，算术 Frobenius 就是 \(\sigma_\ell\)。若 \(\ell\mid n\)，则 \(\ell\) 不是模 \(n\) 的可逆类，须另选与 \(\ell\) 模 \(m\) 同余的可逆类 \(b\)。例如 \(n=2m\) 且 \(m\) 为奇数时，\(K_{2m}=K_m\)，因为 \(K_2=\mathbb Q\)。这时 \(2\mid n\) 却有 \(e=\varphi(2)=1\)。满足 \(b\equiv2\pmod m\) 的整数模 \(2m\) 只有 \(2,m+2\) 两类，其中只有 \(m+2\) 为奇数，故算术 Frobenius 是 \(\sigma_{m+2}\)。
+
+\begin{example}\label{n1:exm:cyclotomic-twenty-one}
+	取 \(n=21\)。在 \(7\) 处，\(m=3\) 且 \(7\equiv1\pmod3\)。\(\Phi_3(X)=X^2+X+1\) 模 \(7\) 分为 \((X-2)(X-4)\)。因 \(\bar\Phi_{21}=\bar\Phi_3^{\,6}\)，\(7\mathcal O_{K_{21}}\) 是 \((7,\zeta_{21}-2)\) 与 \((7,\zeta_{21}-4)\) 各取六次幂之积，两个剩余域均为 \(\mathbb F_7\)。在 \(3\) 处，\(3\) 模 \(7\) 的阶为 \(6\)，因为 \(3^2\equiv2,\ 3^3\equiv-1\pmod7\)。这里只有一个素理想，分歧指数为 \(2\)，剩余次数为 \(6\)。在 \(2\) 处，因 \(2\) 模 \(3,7\) 的阶分别是 \(2,3\)，模 \(21\) 的阶为 \(\operatorname{lcm}(2,3)=6\)，故有两个剩余次数均为 \(6\) 的素理想，且均不分歧。三种情形的 \(efg\) 都等于 \(12\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 502 行。
+% 纲要条目：最大实子域及其整基
+\subsection{最大实子域及其整基}
+\label{n1:subsec:0902:05}
+
+复共轭将 \(\zeta_n\) 送到 \(\zeta_n^{-1}\)，故固定 \(t_n=\zeta_n+\zeta_n^{-1}\)。实子域是否还需要别的生成元？关系 \(\zeta_n^2=t_n\zeta_n-1\) 同时控制着扩张次数和整数环。
+
+\begin{theoremdefinition}\label{n1:prop:cyclotomic-real-integers}
+	设 \(n\ge3\)。复共轭 \(c=\sigma_{-1}\) 的不动域是\term[zuidashiziyu]{最大实子域}[maximal real subfield]
+	\(K_n^+=K_n\cap\mathbb R=\mathbb Q(t_n)\)。它在 \(\mathbb Q\) 上的次数为 \(\varphi(n)/2\)，Galois 群为 \((\mathbb Z/n\mathbb Z)^\times/\{1,-1\}\)。其整数环为 \(\mathbb Z[t_n]\)，以 \(1,t_n,\ldots,t_n^{\varphi(n)/2-1}\) 为整基。
+\end{theoremdefinition}
+\begin{proof}
+	\(\zeta_n\) 满足 \(X^2-t_nX+1=0\)，但因 \(n\ge3\) 它不是实数，所以 \(K_n/\mathbb Q(t_n)\) 的次数为 \(2\)。这个扩张的非平凡自同构正是复共轭，故得不动域的描述和次数。由 Galois 对应及群的交换性，自同构群是所述商群。
+
+	又因 \(\zeta_n^2=t_n\zeta_n-1\)，每个 \(\zeta_n\) 的非负整数次幂都属于 \(\mathbb Z[t_n]+\zeta_n\mathbb Z[t_n]\)。而 \(t_n\in\mathbb Z[\zeta_n]\)，所以\cref{n1:thm:cyclotomic-integers-disc}给出
+	\[
+		\mathcal O_{K_n}=\mathbb Z[t_n]\oplus\zeta_n\mathbb Z[t_n].
+	\]
+	和为直和，因为 \(1,\zeta_n\) 在 \(\mathbb Q(t_n)\) 上线性无关。若 \(A+\zeta_n B\)（\(A,B\in\mathbb Z[t_n]\)）被复共轭固定，则 \((\zeta_n-\zeta_n^{-1})B=0\)，从而 \(B=0\)。在 \(K_n^+\) 中的整元恰是 \(\mathcal O_{K_n}\) 中的这些不动元，故整数环为 \(\mathbb Z[t_n]\)。由 \(t_n\) 的次数和整性即得幂基。
+\end{proof}
+\symidx{\(K_n^+\)：分圆域 \(K_n\) 的最大实子域}
+
+例如取 \(n=7,\ t=\zeta_7+\zeta_7^{-1}\)。等式 \(1+\zeta_7+\cdots+\zeta_7^6=0\) 把互逆的幂配对后成为 \(1+t+(t^2-2)+(t^3-3t)=0\)，故 \(t^3+t^2-2t-1=0\)。由 \([K_7^+:\mathbb Q]=\varphi(7)/2=3\) 且 \(K_7^+=\mathbb Q(t)\)，\(t\) 的最小多项式次数为三，故正是上面的首一三次式。又因 \(\mathcal O_{K_7^+}=\mathbb Z[t]\)，\(1,t,t^2\) 是一组整基。素数 \(13\equiv-1\pmod7\)，在 \(K_7\) 的剩余次数是 \(2\)。其算术 Frobenius 是复共轭。限制到 \(K_7^+\) 后，它在相应的剩余域上仍是取 \(13\) 次幂，故是实子域中的算术 Frobenius。复共轭在实子域中为恒等，所以剩余次数降为 \(1\)。由于 \(13\) 在实子域中仍不分歧，它在 \(K_7^+\) 中完全分裂。

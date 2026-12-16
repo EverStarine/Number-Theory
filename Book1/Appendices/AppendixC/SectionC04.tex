@@ -1,0 +1,60 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1298 行。
+
+\section{Artin–Schreier 符号的留数公式}
+\label{n1:sec:C04}
+
+在特征 \(p\) 下，\(X^p-a\) 的根只能给出纯不可分扩张。若要从域 \(F\) 得到循环 \(p\) 次扩张，可以改用 \(y^p-y=a\)，取 \(a\in F\) 使这个方程在 \(F\) 中无解。它的根彼此相差 \(\mathbb F_p\) 中的常数，因而可以用平移量来描述 Galois 作用。
+
+\ProseParagraphBreak
+
+现在取 \(F=k((t))\)，其中 \(k=\mathbb F_q,\ q=p^f\)。给定 \(b\in F^\times\)，它的局部互反像将根 \(y\) 平移了多少？即使两个输入的赋值相同，平移量也可能不同。稍后的例子分别代入 \(t\) 与 \(t(1+t)\)，就会看到单位因子 \(1+t\) 怎样改变答案。取 \(v_F(t)=1\)，并沿用 \(t\) 在无分歧商上对应算术 Frobenius 的约定。
+
+\begin{definition}\label{n1:def:appC-as-symbol}
+	设 \(F=k((t))\)，其中 \(k\) 是特征 \(p\) 的有限域。对 \(a\in F\)、\(b\in F^\times\)，取 \(y^p-y=a\) 的一个根并令 \(E=F(y)\)。其余根都形如 \(y+c\)（\(c\in\mathbb F_p^\times\)），故 \(E\) 是分裂域，Galois 群通过平移嵌入 \((\mathbb F_p,+)\)。因此 \(E/F\) 是循环扩张，允许 \(E=F\)。称
+	\[
+		[a,b)_F=\operatorname{rec}_{E/F}(b)(y)-y\in\mathbb F_p
+	\]
+	为这两个元素的\term[ArtinSchreierfuhao]{Artin--Schreier 符号}[Artin--Schreier symbol]。
+	\symidx{\([a,b)_F\)：局部互反像在 Artin--Schreier 方程的根上给出的平移量}
+\end{definition}
+
+记 \(\wp(z)=z^p-z\)。换根只给 \(y\) 加上一个 \(\mathbb F_p\) 中的元素，对 \(z\in F\)，换 \(a\) 为 \(a+\wp(z)\) 可同时换 \(y\) 为 \(y+z\)。这两种改变都保持平移量。互反像的复合使平移量相加，特别地，\(b\) 的 \(p\) 次幂给出零平移。在两个根域的合成上对 \(y_1+y_2\) 取平移量，又得到第一变元的加法性。因此符号在 \(F/\wp(F)\) 与 \(F^\times/F^{\times p}\) 上给出配对：第一变元相加、第二变元相乘，都使相应的符号值相加。
+
+\begin{theorem}[Schmid 留数公式]\label{n1:thm:appC-artin-schreier-residue}
+	\termidx[Schmidliushugongshi]{Schmid 留数公式}\foreignidx[Schmidformula]{Schmid formula}
+	设 \(F=k((t))\)，其中 \(k\) 是特征 \(p\) 的有限域。对 \(a\in F\)、\(b\in F^\times\)，将 \(b\) 的 Laurent 级数逐项求导，记 \(\mathrm db=b'(t)\,\mathrm dt\)。取微分中 \(t^{-1}\,\mathrm dt\) 的系数为 \(\operatorname{res}_t\)，则
+	\begin{equation}\label{n1:eq:appC-schmid}
+		[a,b)_F=\operatorname{Tr}_{k/\mathbb F_p}
+		\operatorname{res}_t\!\left(a\,\frac{\mathrm db}{b}\right).
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	先将 \(a\) 写成 \(A+h\)，其中 \(A\in k[t^{-1}]\) 包含常数项和所有负次幂项，\(h\in tk[[t]]\)。级数 \(z=-\sum_{j\ge0}h^{p^j}\) 在 \(F\) 中收敛，且 \(z^p-z=h\)。故 \([a,b)_F=[A,b)_F\)。另一方面，写 \(b=t^r u\)，其中 \(u\in k[[t]]^\times\)，则
+	\[
+		\frac{\mathrm db}{b}=r\frac{\mathrm dt}{t}
+			+\frac{u'(t)}{u(t)}\,\mathrm dt .
+	\]
+	第二项正则，且 \(h\) 被 \(t\) 整除，所以 \(h\) 乘第一项后也正则。故 \(h\,\mathrm db/b\) 的留数为零。公式两边都只须对 \(A\) 证明。
+
+	把 \(A\) 看作有理函数域 \(k(t)\) 的元素，取 idèle \(x\) 在位置 \(t=0\) 的分量为 \(b\)，在其余位置的分量为 \(1\)。对整体方程 \(Y^p-Y=A\) 应用\cref{n1:lem:function-field-as-characters}。只有 \(t=0\) 的分量可能在互反像的乘积中有贡献。将整体根域在选定的上方位置完备化，所得局部根域就是 \(F(y)\)，其中 \(y^p-y=A\)。于是整体互反像在根上的平移量正是 \([A,b)_F\)。式\eqref{n1:eq:function-field-as-residue-character}的和只有 \(t=0\) 处可能非零，给出所求等式。
+\end{proof}
+
+局部公式亦见\cite[命题~2.2，第~696~页]{Thomas-ASW-Ramification}。当 \(a=c\in k\) 时，式\eqref{n1:eq:appC-schmid}给出 \([c,t)_F=\operatorname{Tr}_{k/\mathbb F_p}(c)\)。从方程直接验算，根可取在常数域的有限扩张中，对 \(y^p-y=c\) 迭代求和即得 \(y^q-y=\sum_{j=0}^{f-1}c^{p^j}\)。这确定了公式中平移的正负号。\cref{n1:lem:function-field-local-trace-residue}中取扩张次数为一，便知更换参数不改变同一个微分的留数。
+
+\ProseParagraphBreak
+
+对有极点的 \(a\)，可以先化简负次幂。若其中一项为 \(c\,t^{-pj}\)，取 \(d\in k\) 使 \(d^p=c\)，减去 \(\wp(d\,t^{-j})\)，便把这一项换成 \(d\,t^{-j}\)。按极点阶从高到低处理所有指数是 \(p\) 的倍数的项，每次代换都会降低这一项的极点阶。再消去正次幂部分，就得到代表元
+\[
+	a_0+\sum_{\substack{1\le j\le m\\p\nmid j}} c_j t^{-j},
+	\qquad a_0,c_j\in k .
+\]
+若没有负次幂，平移量已由常数项和 \(b\) 的赋值决定。否则取 \(m\ge1\) 为最大的极点阶，故 \(c_m\ne0\) 且 \(p\nmid m\)。对 \(U^j=1+t^jk[[t]]\)（\(j\ge1\)），每个 \(b\in U^{m+1}\) 都有 \(b'/b\in t^mk[[t]]\)，故 \([a,b)_F=0\)。在上一层，对 \(d\in k\) 有
+\begin{equation}\label{n1:eq:appC-as-last-unit}
+	[a,1+d\,t^m)_F=\operatorname{Tr}_{k/\mathbb F_p}(m c_m d).
+\end{equation}
+事实上，\((1+d\,t^m)'/(1+d\,t^m)\) 在 \(t^{m-1}\) 的系数为 \(m d\)，其下各项皆零。有限域的迹配对非退化，而 \(mc_m\ne0\)，故总有某个 \(d\) 给出非零平移。由此算出特征 \(b\mapsto[a,b)_F\) 的导子指数为 \(m+1\)。
+
+\begin{example}\label{n1:exm:appC-as-three}
+	在 \(F=\mathbb F_3((t))\) 中取 \(a=t^{-2}+1\)。对参数 \(t\) 有 \([a,t)_F=1\)。对单位 \(1+t\)，其对数导数为 \(1-t+t^2-\cdots\)，乘以 \(t^{-2}+1\) 后，\(t^{-1}\) 的系数为 \(-1\)。故 \([a,1+t)_F=-1\)，而 \([a,t(1+t))_F=0\)。这说明两个赋值同为 \(1\) 的参数可以在这个分歧扩张上给出不同的互反像。进一步，由\eqref{n1:eq:appC-as-last-unit}有 \([a,1+d\,t^2)_F=2d\)，其中 \(d\in\mathbb F_3\)。特征在 \(U^2\) 上仍非平凡，到 \(U^3\) 上才恒为零。
+\end{example}

@@ -1,0 +1,111 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 14.3 Brauer–Manin 配对
+
+\section{Brauer--Manin 配对}
+\label{n3:sec:1403}
+
+一个数域上的 Brauer 类限制到各个完备化后，可以为每个限制类算一个局部不变量。第一卷定理~22.2.3的 Brauer--Hasse--Noether 定理说明，所得不变量只有有限项非零，且总和为零。
+
+\ProseParagraphBreak
+
+现在改用簇上的一个 Brauer 类，让每个位置分别选一点来求值。若各处都由同一个有理点 \(P\) 得到，便可先在 \(P\) 处得到一个数域上的类，再将它限制到各处，总和仍为零。若各处的点分别选取，就须先说明怎样选才能保证求和只有有限项。下面用整模型给出这一限制，再检验这些点是否满足同一个求和等式。
+
+\subsection{adèle 点与整模型}
+\label{n3:subsec:1403:01}
+
+设 \(K\) 为数域，\(X\) 为 \(K\) 上光滑拟射影概形。以下允许 \(X\) 有多个几何连通分支，例如有限挠子的扭曲就可能如此。记 \(\mathbb A_K\) 为第一卷定义~17.1.1中的 adèle 环。取包含全部无穷位置的有限集 \(S\)，记 \(\mathcal O_{K,S}\) 为 \(S\) 外整数环。在射影空间里用有限多个方程和开集写出 \(X\)，清去系数的分母，便得到 \(\mathcal O_{K,S}\) 上的有限呈示分离模型 \(\mathcal X\)，其泛纤维为 \(X\)。对 \(v\notin S\)，记 \(K_v\) 的整数环为 \(\mathcal O_v\)。一个整点是一个态射 \(\operatorname{Spec}\mathcal O_v\to\mathcal X\)。由分离性，整点由其泛纤维上的 \(K_v\)-点唯一决定。
+
+\begin{definition}\label{n3:def:adelic-point-variety}
+若一族点 \(P_v\in X(K_v)\) 对几乎所有有限位置都属于 \(\mathcal X(\mathcal O_v)\)，便称 \((P_v)_v\) 为 \(X\) 的一个\term[adele dian]{adèle 点}[adelic point]。全体 adèle 点记作 \(X(\mathbb A_K)\)。在这个限制直积的拓扑中，基本开集在包含 \(S\) 的有限多个位置指定局部开集，在其余位置取整点集。
+\end{definition}
+
+整点集在 \(X(K_v)\) 中是开集。给定一个整点，在 \(\mathcal X_{\mathcal O_v}\) 中选一张包含其闭点像的仿射图 \(\operatorname{Spec} B\)。截面就全部落在这张图内，因为 \(\operatorname{Spec}\mathcal O_v\) 中含闭点的开集只能是全空间。在 \(B\) 中选一组有限的 \(\mathcal O_v\)-代数生成元。这张图上的 \(K_v\)-点能在图内延拓为整点，当且仅当这些生成元在该点的值都属于 \(\mathcal O_v\)。这给出了解析拓扑中的开条件。
+
+\ProseParagraphBreak
+
+换一个有限呈示模型，至多改变有限多个位置的整点条件。事实上，泛纤维上两个模型间的同构及其逆，只涉及有限张仿射图上的有限多个函数与等式。再倒置有限多个素理想，两个态射及其互逆关系就都能延拓。若 \(X\) 射影，可取射影闭包作为固有模型；固有性的赋值判据使每个 \(K_v\)-点都唯一延拓为整点。因此在射影情形，\(X(\mathbb A_K)=\prod_vX(K_v)\)，其拓扑就是乘积拓扑。
+
+\begin{example}\label{n3:ex:adelic-point-units}
+在 \(K=\mathbb Q\) 上，对 \(X=\mathbb G_m\) 取模型 \(\operatorname{Spec}\mathbb Z[t,t^{-1}]\)。一个有理素数 \(p\) 处的整点须同时使 \(t,t^{-1}\) 取整值，故 \(t\) 必须是 \(p\)-进单位。取 \(t_\infty=1\)，再逐个取 \(t_p=p\) 可以得到每个 \(\mathbb Q_p\) 上的点，但这族局部点不属于 \(\mathbb G_m(\mathbb A_{\mathbb Q})\)。
+\end{example}
+
+\subsection{局部求值的连续性}
+\label{n3:subsec:1403:02}
+
+\begin{proposition}\label{n3:prop:bm-local-constant}
+设 \(F\) 为数域的一个完备化，\(X/F\) 为光滑拟射影概形，\(\alpha\in\operatorname{Br}(X)\)。在 \(X(F)\) 的解析拓扑下，求值映射 \(P\mapsto P^*\alpha\in\operatorname{Br}(F)\) 局部常值。
+\end{proposition}
+\begin{proof}
+固定 \(P_0\in X(F)\)。把 \(\alpha(P_0)\) 沿结构态射拉回，从 \(\alpha\) 中减去这个常数类，所得的类 \(\beta\) 在 \(P_0\) 处为零。由拟射影情形的比较定理，取一个代表 \(\beta\) 的 Azumaya 代数 \(\mathcal B\)，将 \(X\) 缩小到 \(P_0\) 的一个开邻域，使 \(\mathcal B\) 的次数恒为 \(d\)。
+
+ 在 \(\mathcal B\) 中选一个秩为 \(d\) 的子丛 \(I\)，要求商也局部自由。参数化这些子丛的概形称为\term[xiangduiGrassmanncu]{相对 Grassmann 簇}[relative Grassmannian]。\footnote{赫尔曼·格拉斯曼（Hermann Günter Grassmann，1809--1877），德国数学家，研究向量空间和外代数。}在 \(\mathcal B\) 有基的图上，选定 \(d\) 个坐标，要求 \(I\) 投影到这些坐标上是同构。其余坐标便是它们的线性函数，以这些函数的系数为仿射坐标就得到一张图。每个子丛局部都有这样一组坐标，换图只需把另一个可逆子矩阵化成单位矩阵。再要求复合 \(I\otimes\mathcal B\to\mathcal B\to\mathcal B/I\) 为零，这是闭条件。由此得到参数化右理想的概形 \(Y\to X\)。
+
+ 在分裂 \(\mathcal B\) 的平展覆盖上，右乘矩阵单位可以把任一列移到指定位置并清空其余列。因此右理想 \(I\) 由各列都落在同一子模 \(W\) 中的矩阵组成。按列分解，\(I\) 是 \(d\) 份 \(W\) 的直和，商亦按列分解，所以 \(W\) 是平凡秩 \(d\) 丛中的一条子线丛。反过来每条这样的子线丛都给出右理想。这说明 \(Y\) 在该覆盖上是射影空间丛，故 \(Y\to X\) 光滑。
+
+在 \(F\)-有理纤维上，次数 \(d\) 的中心单代数若有维数 \(d\) 的右理想 \(I\)，它的反代数就经右乘作用在 \(I\) 上。此作用的核为双边理想，且单位元作用非零，故反代数嵌入 \(\operatorname{End}_F(I)\)。两边维数同为 \(d^2\)，所以代数分裂。分裂时矩阵代数确有这样的右理想。由此 \(P\) 上方有 \(F\)-点当且仅当 \(\beta(P)=0\)。
+
+取 \(P_0\) 上方的一个 \(F\)-点。光滑态射在该点附近可写成先平展映到相对仿射空间、再投影到基底。局部域的逆函数定理使平展映射在有理点附近成为局部同胚，坐标投影是开映射。因此 \(Y(F)\) 的像含 \(P_0\) 的一个邻域，\(\alpha\) 在这个邻域上恒取 \(\alpha(P_0)\)。对一般簇用 Hensel 化的证明见 \cite[命题~8.2.9]{Poonen2017RationalPoints}。
+\end{proof}
+
+实点集的每个连通分支上，局部常值函数只能取一个值。复位置的 Brauer 群为零。在非阿基米德位置，局部常值意味着给定一点后，可以用足够精细的同余条件固定其求值；这个精度可以随位置、类和点而变。
+
+\subsection{局部不变量的有限支集}
+\label{n3:subsec:1403:03}
+
+\begin{lemma}\label{n3:lem:bm-integral-vanishing}
+设 \(K\) 是数域，\(X/K\) 是光滑拟射影概形，\(\alpha\in\operatorname{Br}(X)\)。扩大有限集 \(S\) 后，在每个 \(v\notin S\) 和每个 \(P_v\in\mathcal X(\mathcal O_v)\) 上都有 \(\alpha(P_v)=0\)。
+\end{lemma}
+\begin{proof}
+取代表 \(\alpha\) 的 Azumaya 代数 \(\mathcal B\)。它的局部自由模、乘法、单位元和黏合映射都是有限呈示数据。将它们与关系式一同延拓到某个 \(S\) 外，还可延拓由左右乘法给出的同构
+\[
+ \mathcal B\otimes\mathcal B^{\mathrm{op}}
+      \longrightarrow \mathcal E\!\mathit{nd}(\mathcal B)
+\]
+及其逆。对处处正秩的有限局部自由代数，这个映射为同构等价于平展局部为矩阵代数，见 \cite[定义~6.6.12(i)、(iv)]{Poonen2017RationalPoints}。因此 \(\mathcal B\) 延拓为 \(\mathcal X\) 上的 Azumaya 代数。对 \(v\notin S\)，沿整点拉回就得到 \(\mathcal O_v\) 上的 Azumaya 代数。它在有限剩余域上分裂，因为有限除环皆为交换域。记拉回代数的次数为 \(d\)。如\cref{n3:prop:bm-local-constant}的证明所示，参数化秩 \(d\) 右理想的概形是光滑的，且在剩余域上有点。由光滑态射的提升性质，可将这个点逐次提升到各个 \(\mathcal O_v/\mathfrak m_v^j\) 上；在包含剩余点的一张仿射图内取相容坐标的极限，由 \(\mathcal O_v\) 的完备性得到整点。其泛纤维提供了分裂所需的右理想，所以 \(\alpha(P_v)=0\)。
+\end{proof}
+
+固定 \(\alpha\) 和 adèle 点 \((P_v)\)。只要把 \(P_v\) 不整的位置也计入例外集，就得到 \(\alpha(P_v)\) 的有限支集。若 \(X\) 射影，前面的固有模型已容纳每个局部点，此时可只依赖于 \(\alpha\) 选择例外集。
+
+\subsection{Brauer--Manin 集合}
+\label{n3:subsec:1403:04}
+
+对非阿基米德位置，使用第一卷定理~14.4.3的局部 Brauer 不变量同构 \(\operatorname{inv}_v:\operatorname{Br}(K_v)\to\mathbb Q/\mathbb Z\)。在实位置，按第一卷命题~14.4.8把 Hamilton 四元数除代数送到 \(1/2\)。复位置的 Brauer 群为零，取零映射。
+
+\begin{definition}\label{n3:def:bm-pairing}
+设 \(X/K\) 为数域上的光滑拟射影概形。它的\term[BrauerManinpeidui]{Brauer--Manin 配对}[Brauer--Manin pairing]在 adèle 点 \(P=(P_v)\) 与类 \(\alpha\in\operatorname{Br}(X)\) 上取值为
+\begin{equation}\label{n3:eq:bm-sum}
+ \langle P,\alpha\rangle
+   \coloneqq\sum_v\operatorname{inv}_v\bigl(P_v^*\alpha\bigr)
+     \quad\text{于}\quad\mathbb Q/\mathbb Z .
+\end{equation}
+给定子群 \(B\subseteq\operatorname{Br}(X)\)，记与 \(B\) 中每个类都正交的点集为 \(X(\mathbb A_K)^B\)。取 \(B=\operatorname{Br}(X)\) 时，简记为 \(X(\mathbb A_K)^{\operatorname{Br}}\)，称为 \term[BrauerManinjihe]{Brauer--Manin 集合}[Brauer--Manin set]。
+\end{definition}
+
+根据\cref{n3:lem:bm-integral-vanishing}，式~\eqref{n3:eq:bm-sum} 只须把有限多个数相加。类相加对应于代数的张量积，故配对在第二个变量上是群同态。对固定的类，在给定 adèle 点的一个基本邻域内，可以固定例外位置的求值，并要求其余位置都取整点。邻域上整个和就恒定。因此一个类的零值集既开又闭，任意多个类的公共零值集为闭集。
+
+\subsection{有理点的整体正交性}
+\label{n3:subsec:1403:05}
+
+\begin{theorem}\label{n3:thm:bm-orthogonality}
+设 \(K\) 是数域，\(X/K\) 是光滑拟射影概形。对角嵌入下，\(X(K)\) 及其在 \(X(\mathbb A_K)\) 中的闭包都包含在 \(X(\mathbb A_K)^{\operatorname{Br}}\) 中。每个 adèle 点都与常数 Brauer 类正交。
+\end{theorem}
+\begin{proof}
+有理点 \(P:\operatorname{Spec}K\to X\) 在适当扩大 \(S\) 后延拓成 \(\mathcal O_{K,S}\)-点，因此确定一个 adèle 点。给定 \(\alpha\)，先沿 \(P\) 拉回，得到域上的单个类 \(b=P^*\alpha\in\operatorname{Br}(K)\)。再把 \(b\) 限制到 \(K_v\)，结果正是 \(\alpha(P_v)\)。由第一卷定理~22.2.3的 Brauer--Hasse--Noether 正合列，各处不变量之和为零。对所有 \(\alpha\) 应用此式，再用前段的闭性，便得到闭包的包含关系。
+
+若 \(\alpha\) 已是某个 \(b\in\operatorname{Br}(K)\) 的拉回，则在任意局部点 \(P_v\) 上，\(\alpha(P_v)\) 都是 \(b\) 在 \(K_v\) 的限制，与 \(P_v\) 的选法无关。再次应用同一条互反律即得最后的断言。
+\end{proof}
+
+将结构态射的拉回像记为 \(\operatorname{Br}_0(X)\)。由上述定理，可以用 \(\operatorname{Br}(X)/\operatorname{Br}_0(X)\) 的代表来检验正交性。若 \(X(\mathbb A_K)\ne\varnothing\) 而 \(X(\mathbb A_K)^{\operatorname{Br}}=\varnothing\)，就称有理点的存在受到 \term[BrauerManinzhangai]{Brauer--Manin 障碍}[Brauer--Manin obstruction]\nobreak\footnote{尤里·伊万诺维奇·马宁（\OriginalName{Юрий Иванович Манин}，Yuri Ivanovich Manin，1937--2023）把概形的 Brauer 群用于研究丢番图方程有理点的局部与整体性质。}。即使有理点已经存在，闭包的包含关系仍然可能排除某些局部逼近条件。
+
+\subsection{弱逼近与强逼近}
+\label{n3:subsec:1403:06}
+
+弱逼近要求，对任意由有限多个位置组成的集合 \(T\)，对角像在 \(\prod_{v\in T}X(K_v)\) 中稠密，即可在指定的有限多个位置同时逼近。若 \(X\) 射影且有 adèle 点，这等价于 \(X(K)\) 在整个乘积 \(X(\mathbb A_K)\) 中稠密。于是只要找出一个与某个 Brauer 类不正交的点族，就找到了一个不含有理点的基本开集。若 \(X\) 非固有，要推出通常的弱逼近失败，须找出一个有限子积中的开集，其中的局部数据无论怎样补全，都不能来自有理点。
+
+\ProseParagraphBreak
+
+取 \(K\) 的有限多个位置组成集合 \(S\)。在 \(S\) 之外的强逼近要求 \(X(K)\) 在删去 \(S\) 中各位置的分量的限制直积 \(X(\mathbb A_K^S)\) 中稠密。这样的邻域允许在有限多处指定精度，同时要求点在其余未删去的有限位置都整。在用式~\eqref{n3:eq:bm-sum} 排除这样的开集时，还须考虑 \(S\) 中被删去的分量可能提供多少补偿。
+
+\begin{example}\label{n3:ex:strong-additive-crt}
+在 \(\mathbb A^1/\mathbb Q\) 上删去实位置。设要在有限多个 \(p\in T\) 处逼近 \(a_p\in\mathbb Q_p\)，误差属于 \(p^{e_p}\mathbb Z_p\)，同时在 \(T\) 外各有限处取整。选一个只含 \(T\) 中素因子的正整数 \(D\)，使各 \(Da_p\) 都整，而且 \(e_p+v_p(D)\ge 1\)。用中国剩余定理选 \(b\in\mathbb Z\) 同时满足 \(b\equiv Da_p\bmod p^{e_p+v_p(D)}\)。则 \(b/D\) 满足全部条件，因而仿射直线在实位置之外有强逼近性质。对 \(\mathbb G_m\) 则必须连同倒数一起保持整性，所以 \(T\) 外有限位置的整性要求使可选的非零有理数限于 \(\mathbb Z[1/p:p\in T]\) 的单位群。
+\end{example}

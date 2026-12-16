@@ -1,0 +1,127 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 14.2 Brauer 类的限制与延拓
+% 纲要位置：数论计划纲要.md，第 3389 行。
+
+\section{Brauer 类的限制与延拓}
+\label{n3:sec:1402}
+
+将簇的底域换成代数闭包后，来自底域的 Brauer 类都变成零。还有哪些类也会变成零？本节先用几何 Picard 群来回答这个问题。
+
+\ProseParagraphBreak
+
+在具体计算中，也常从泛点开始，例如直接用两个有理函数写一个四元数代数。若这两个函数在某个点有零点或极点，未必能按原公式取出该处的值。对特征零域上的光滑整簇，要知道这个类能否在整个簇上求值，可以对每个素除子计算剩余，检验它能否由函数域延拓到簇上。
+
+% 纲要位置：数论计划纲要.md，第 3391 行。
+\subsection{Hochschild--Serre 正合列}
+\label{n3:subsec:1402:01}
+
+设 \(k\) 是特征零的域，\(X/k\) 是光滑、固有、几何整的簇，\(\bar X=X\times_k\bar k\)，\(G_k=\operatorname{Gal}(\bar k/k)\)。态射 \(p:X\to\operatorname{Spec}k\) 的拉回 \(p^*:\operatorname{Br}(k)\to\operatorname{Br}(X)\) 对每个类作标量扩张。另一种扩张是限制到 \(\bar X\)。记
+\[
+ \operatorname{Br}_0(X)=p^*\operatorname{Br}(k),\qquad
+ \operatorname{Br}_1(X)=\ker\big(\operatorname{Br}(X)\longrightarrow
+                                      \operatorname{Br}(\bar X)\big).
+\]
+第一个群的元素称为常数类，第二个群称为\term[daishuBrauerqun]{代数 Brauer 群}[algebraic Brauer group]。\symidx{\(\operatorname{Br}_0(X),\operatorname{Br}_1(X)\)：常数类子群与代数 Brauer 群}
+因为代数闭域的 Brauer 群为零，常数类都是代数类。
+
+\ProseParagraphBreak
+
+对每个有限 Galois 扩张 \(L/k\)，可以先在 \(X_L\) 上取整体截面，再取 \(\operatorname{Gal}(L/k)\) 不变量，得到 \(X\) 上的整体截面。向上取直极限，就可以先在 \(\bar X\) 上取截面，再取 \(G_k\) 不变量。对这两个函子取上同调，有\term[HochschildSerrepuxulie]{Hochschild--Serre 谱序列}[Hochschild--Serre spectral sequence]\footnote{格哈德·霍赫希尔德（Gerhard Paul Hochschild，1915--2010），生于德国，在美国研究同调代数及其在群论中的应用。}
+\[
+ E_2^{a,b}=H^a\big(G_k,H^b_{\mathrm{\acute et}}(\bar X,\mathbb G_m)\big)
+ \ \Longrightarrow\ H^{a+b}_{\mathrm{\acute et}}(X,\mathbb G_m).
+\]
+群上同调取连续余链。谱序列及其低阶正合列见 \cite[定理~6.7.5、注~6.7.6、推论~6.7.8]{Poonen2017RationalPoints}。本章只用由此得到的低阶正合列
+\begin{equation}\label{n3:eq:brauer-hs}
+ \begin{aligned}
+ 0\longrightarrow\operatorname{Pic}(X)&\longrightarrow
+  \operatorname{Pic}(\bar X)^{G_k}\xrightarrow{\,d\,}\operatorname{Br}(k)
+  \xrightarrow{p^*}\operatorname{Br}_1(X)\\
+ &\longrightarrow H^1(G_k,\operatorname{Pic}(\bar X))
+  \longrightarrow H^3(G_k,\bar k^\times).
+ \end{aligned}
+\end{equation}
+为看清这些项，注意 \(\bar X\) 固有且整，所以其可逆正则函数只有 \(\bar k^\times\)。于是在 \(b=0\) 行出现域的上同调，在 \(b=1\) 行出现几何 Picard 群的上同调。Hilbert 第 90 定理消去 \(E_2^{1,0}\)，而二次上同调限制到几何纤维的核恰是 \(\operatorname{Br}_1(X)\)。
+
+\ProseParagraphBreak
+
+低阶正合列中的 \(d\) 衡量一条线丛能否下降。给定 \(G_k\)-不变的线丛类，取代表 \(L\)，再选同构 \(\varphi_\sigma:\sigma^*L\to L\)。这里 \(\sigma^*\) 对系数施行 \(\sigma\)，使 \(\sigma^*\tau^*=(\sigma\tau)^*\)。这些选择可在有限 Galois 层上作出。先在某一层定义 \(L\)，再为有限多个共轭各选一个同构，扩大这一层使所有同构都有定义，便得到随 \(\sigma\) 连续变化的一族同构。比较先后使用两个同构与直接使用乘积元素的同构，得到
+\[
+      \varphi_\sigma\circ\sigma^*\varphi_\tau\circ
+                   \varphi_{\sigma\tau}^{-1}\in\operatorname{Aut}(L)=\bar k^\times .
+\]
+这些标量构成表示 \(d([L])\) 的二次余圈。其类为零时，可用标量调整所选同构使之满足下降条件，因而 \(L\) 来自 \(X\) 上的线丛。
+
+% 纲要位置：数论计划纲要.md，第 3392 行。
+\subsection{代数 Brauer 群}
+\label{n3:subsec:1402:02}
+
+若 \(X\) 有 \(k\)-点 \(P\)，则 \(P^*p^*\) 是恒等映射。因此 \(p^*\) 是单射，此时可借它将 \(\operatorname{Br}(k)\) 视为 \(\operatorname{Br}(X)\) 的子群。即使不知道 \(X(k)\) 是否为空，也可以在式~\eqref{n3:eq:brauer-hs} 中除去 \(p^*\) 的像。对于数域 \(k\)，类域论给出 \(H^3(G_k,\bar k^\times)=0\)（\cite[注~6.7.10]{Poonen2017RationalPoints}），因而
+\[
+       \operatorname{Br}_1(X)/\operatorname{Br}_0(X)
+          \ \simeq\ H^1(G_k,\operatorname{Pic}(\bar X)).
+\]
+另一方面，限制映射将 \(\operatorname{Br}(X)/\operatorname{Br}_1(X)\) 嵌入
+\(\operatorname{Br}(\bar X)^{G_k}\)。这个商称为 Brauer 群的超越部分。\(\operatorname{Br}(\bar X)\) 本身是几何 Brauer 群，上述正合列并不能推出每个几何不变类都来自 \(X\)。
+
+\begin{example}\label{n3:exm:brauer-projective-line}
+ 在 \(X=\mathbb P^1_k\) 上，\(\mathcal O(1)\) 在 \(k\) 上有定义，并在扩域后生成 \(\operatorname{Pic}(\mathbb P^1_{\bar k})=\mathbb Z\)。因此 \(G_k\) 在该群上的作用平凡，而从紧群 \(G_k\) 到离散无挠群 \(\mathbb Z\) 的连续同态都为零。又由 \cite[定理~6.9.7]{Poonen2017RationalPoints}，代数闭域上的固有曲线没有非零 Brauer 类。于是 \(\operatorname{Br}_1(X)=\operatorname{Br}(X)\)，由式~\eqref{n3:eq:brauer-hs} 得 \(\operatorname{Br}_0(X)=\operatorname{Br}(X)\)。无穷远点是 \(k\)-点，故 \(p^*\) 是同构。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3393 行。
+\subsection{离散赋值的剩余}
+\label{n3:subsec:1402:03}
+
+现取离散赋值环 \(R\)，分式域记为 \(F\)，剩余域记为 \(\kappa\)，把赋值 \(v\) 归一为 \(v(F^\times)=\mathbb Z\)。取在 \(\kappa\) 中可逆的正整数 \(m\)。一个 \(m\) 挠 Brauer 类能否从 \(F\) 延拓到 \(R\)，由下列正合列判断（\cite[命题~6.8.1]{Poonen2017RationalPoints}）：
+\begin{equation}\label{n3:eq:brauer-dvr-residue}
+  0\longrightarrow\operatorname{Br}(R)[m]\longrightarrow
+  \operatorname{Br}(F)[m]\xrightarrow{\partial_v}
+  H^1(\kappa,\mathbb Z/m\mathbb Z).
+\end{equation}
+最后一群的元素是 \(G_\kappa\) 的连续特征，借 \(1\mapsto 1/m\) 嵌入取值于 \(\mathbb Q/\mathbb Z\) 的特征群。称 \(\partial_v\) 为\term[Brshengyuyingshe]{Brauer 类的剩余映射}[residue map]，剩余为零的类称为在 \(v\) 处未分歧。
+
+\ProseParagraphBreak
+
+这个特征怎样从代数读出？先扩张到 \(F\) 的完备化。在 \(m\)-挠部分，可用最大无分歧扩张上的因子集表示该类（同上，命题~6.8.1 后的构造）。无分歧扩张的值群仍为 \(\mathbb Z\)。对因子集逐项取赋值，得到 \(H^2(G_\kappa,\mathbb Z)\) 中的类，再沿 \(0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0\) 的连接同构回到 \(H^1(\kappa,\mathbb Q/\mathbb Z)\)。这里连接映射是同构，因为离散系数 \(\mathbb Q\) 的正次连续上同调为零。事实上，每条连续余圈都经有限商分解，在有限商上可用平均法消去。
+
+\ProseParagraphBreak
+
+例如，设 \(L/\widehat F\) 是次数 \(d\mid m\) 的无分歧循环扩张，\(\sigma\) 是其 Galois 群的生成元。给定 \(b\in\widehat F^\times\)，循环代数由关系 \(j^d=b,\ jx=\sigma(x)j\)（\(x\in L\)）确定。以 \(1,j,\ldots,j^{d-1}\) 写因子集，指数和小于 \(d\) 时因子为 \(1\)，达到或超过 \(d\) 时提出一次 \(j^d=b\)，因子为 \(b\)。逐项取赋值后恰是特征 \(\sigma\mapsto v(b)/d\bmod\mathbb Z\) 的连接余圈。这里把循环商上的特征沿商映射拉回到 \(G_\kappa\)。这同时固定了剩余映射所取的符号。
+
+% 纲要位置：数论计划纲要.md，第 3394 行。
+\subsection{Brauer 群的纯性}
+\label{n3:subsec:1402:04}
+
+对正则整簇 \(X\) 的任一素除子 \(D\)，局部环 \(\mathcal O_{X,D}\) 是离散赋值环。其分式域是 \(k(X)\)，剩余域 \(\kappa(D)\) 是 \(D\) 的函数域。这使我们能够在每个素除子处应用式~\eqref{n3:eq:brauer-dvr-residue}。从各局部环回到整个簇，需要\term[Brauerqundechunxing]{Brauer 群的纯性定理}[purity theorem for the Brauer group]。
+
+\begin{theorem}[Brauer 群的纯性]\label{n3:thm:brauer-purity}
+ 设 \(X\) 为正则整的 Noether 概形，\(m\) 为在 \(X\) 上可逆的正整数，\(X^{(1)}\) 为余维一的点集。则下列序列正合：
+ \[
+  0\longrightarrow \operatorname{Br}(X)[m]\longrightarrow
+  \operatorname{Br}(k(X))[m]\xrightarrow{\oplus\partial_D}
+  \bigoplus_{D\in X^{(1)}}H^1(\kappa(D),\mathbb Z/m\mathbb Z).
+ \]
+\end{theorem}
+这是 \cite[定理~6.8.3]{Poonen2017RationalPoints} 的素于剩余特征的形式，使用了平展上同调的纯性定理。为什么右边可以用直和？给定函数域上的中心单代数，先选有限可分分裂域，将它在某个非空开集上延拓成有限平展覆盖。再缩小这个开集，使代数的乘法表、覆盖上的分裂矩阵及逆矩阵的系数都有定义，并使相应的等式成立。于是该代数延拓为这个开集上的 Azumaya 代数。这样，可能出现非零剩余的素除子只剩下开集补集的有限多个余维一分支。定理的实质在于，只要这些剩余也为零，这个类在整个 \(X\) 上就有唯一的延拓。特别地，从 \(X\) 删去余维至少为二的闭子集时，函数域和全部余维一局部环都不变，所以限制映射在 \(m\)-挠 Brauer 群上为同构。若从仿射开集转到固有模型，边界上的素除子则须一并检查。
+
+% 纲要位置：数论计划纲要.md，第 3395 行。
+\subsection{四元数类的剩余公式}
+\label{n3:subsec:1402:05}
+
+设 \(F\) 的特征不等于二。对 \(a,b\in F^\times\)，以 \((a,b)\) 记由 \(i^2=a,\ j^2=b,\ ij=-ji\) 定义的四元数代数的 Brauer 类。若 \(a\) 非平方，由第一卷定理~14.2.8，固定 \(a\) 时，第二个参数相乘对应于类相加，且类为零当且仅当第二个参数是 \(F(\sqrt a)/F\) 的范数。若 \(a\) 为平方，\cref{n3:exm:real-quaternion-family}中的矩阵写法（将 \(\mathrm i,t\) 换成 \(\sqrt a,b\)）说明代数总分裂，且分裂二次代数 \(F\times F\) 的范数取遍 \(F^\times\)。互换 \(i,j\) 得 \((a,b)=(b,a)\)，所以第一个参数也有同样的乘法公式。平方都是二次平展代数的范数，因此每个参数只依赖于平方类。在 \(F[s]/(s^2-a)\) 中取 \(s\) 本身，有 \(N(s)=-a\)，故 \((a,a)+(a,-1)=(a,-a)=0\)。两个类都是二挠类，于是 \((a,a)=(a,-1)\)。
+
+\begin{proposition}\label{n3:prop:quaternion-tame-residue}
+ 对剩余特征不等于二的离散赋值 \(v\)，记 \(r=v(a)\)、\(s=v(b)\)。用 Kummer 同构将 \(H^1(\kappa,\mathbb Z/2\mathbb Z)\) 写成 \(\kappa^\times/\kappa^{\times2}\)，则
+ \begin{equation}\label{n3:eq:quaternion-tame-residue}
+    \partial_v(a,b)=
+      \left[\overline{\,(-1)^{rs}a^{s}/b^{r}\,}\right].
+ \end{equation}
+ 横线表示将赋值为零的单位取剩余，方括号表示其平方类。
+\end{proposition}
+\begin{proof}
+ 记 \(R\) 为 \(v\) 的赋值环。取统一化元 \(\pi\)，写 \(a=u\pi^r,\ b=w\pi^s\)，其中 \(u,w\) 为单位。类 \((u,w)\) 有 \(R\) 上的代表：在有限平展覆盖 \(R[\sqrt u]\)（即 \(R[T]/(T^2-u)\)）上可用与\cref{n3:exm:real-quaternion-family}相同的矩阵表示，将其中的 \(\mathrm i\) 和 \(t\) 分别换成 \(\sqrt u\) 和 \(w\)。故其剩余为零。对 \((u,\pi)\)，在完备化后，若 \(\bar u\) 为平方则 \(u\) 也是平方；否则添入 \(\sqrt u\) 得无分歧二次扩张，其剩余域是 \(\kappa(\sqrt{\bar u})\)。由上面循环因子集的计算，\(\partial_v(u,\pi)\) 正是此扩张的特征，即 \([\bar u]\)。利用对称性及 \((\pi,\pi)=(-1,\pi)\)，将两参数分别展开，所得平方类是 \([(-1)^{rs}\bar u^{s}\bar w^{r}]\)。平方类与其逆相同，用 \(\bar w^{-r}\) 替换 \(\bar w^r\) 就得到式~\eqref{n3:eq:quaternion-tame-residue}。
+\end{proof}
+
+\begin{example}\label{n3:exm:brauer-residue-on-line}
+ 在 \(\mathbb Q(t)\) 中取 \(\alpha=(-1,t)\)。在 \(t=0\) 处有 \(v(t)=1\)，其剩余为 \([-1]\)。无穷远点取统一化元 \(1/t\)，这次 \(v(t)=-1\)，剩余仍为 \([-1]\)。两个剩余域都是 \(\mathbb Q\)，其中 \(-1\) 不是平方。其余闭点处两参数均为单位，剩余为零。于是 \(\alpha\) 在删去零点和无穷远点的开集上有定义，不能延拓到 \(\mathbb P^1_{\mathbb Q}\)。在范数曲面上则可能有同一类的另一种表示。例如函数域中若有 \(y^2-az^2=f(t)g(t)\ne0\)，则 \((a,fg)=0\)，所以 \((a,f)=(a,g)\)。若其中一种表示的两个参数在某个素除子处都是单位，便可直接判定该处的剩余为零。
+\end{example}

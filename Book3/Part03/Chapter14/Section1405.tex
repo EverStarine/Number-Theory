@@ -1,0 +1,110 @@
+% !TeX root = ../../Book3.tex
+
+\section{平展 Brauer--Manin 障碍}
+\label{n3:sec:1405}
+
+\hyperref[n3:sec:1404]{上一节}在曲面上直接选一个 Brauer 类。若一族局部点通过了底簇上全部 Brauer 类的检验，还可以将它们提升到一个覆盖上，再用覆盖上新增的类检验这些提升。
+
+\ProseParagraphBreak
+
+先在 \(\mathbb G_{m,\mathbb Q}\) 上看平方覆盖 \(u^2=x\)。底点 \(x=2\) 在 \(\mathbb Q\) 上有理，却没有有理提升。若直接要求有理提升，就会把本来有理的底点排除。改用 \(2u^2=x\)，则 \(x=2\) 上方有提升 \(u=1\)。两条覆盖在 \(\mathbb Q(\sqrt2)\) 上同构，只须把第二个方程中的 \(u\) 乘以 \(\sqrt2\)。将这个做法推广到一般挠子时，给定底簇上的有理点，就能找到一个整体扭曲，使该点有有理提升。
+
+\subsection{挠子的扭曲}
+\label{n3:subsec:1405:01}
+
+设 \(K\) 是数域，\(X\) 是 \(K\) 上的光滑几何整拟射影簇，\(G\) 是 \(K\) 上的\term[xianxingdaishuqun]{线性代数群}[linear algebraic group]，即光滑的仿射有限型群概形，这里允许它不连通。取右 \(G\)-挠子 \(f:Y\to X\)。对 \(K\) 上的右 \(G\)-挠子 \(T\)，令 \(T_X=T\times_K X\)。在每个 \(X\)-概形 \(U\) 上考察所有等变同构 \(T_U\to Y_U\)，其中 \(T_U=T\times_K U,\ Y_U=Y\times_X U\)。把两个挠子同时平凡化后，等变同构就是群上的左平移，故由 \(G\) 参数化。由\subsecref{n3:subsec:1102:03}的仿射下降，这些局部参数空间连同换图同构下降为 \(X\) 上的仿射概形，记为
+\[
+                  Y^T=\operatorname{Isom}_G(T_X,Y),
+                    \qquad f^T:Y^T\longrightarrow X .
+\]
+这是 \(Y\) 的一个\term[niuqu]{扭曲}[twist]。令 \(\varphi\cdot h=\varphi\circ h\)，其中 \(h\) 是 \(T\) 的等变自同构，则 \(Y^T\) 成为 \(\operatorname{Aut}_G(T)\) 的右挠子。在使 \(T\) 平凡的扩域上，选定 \(T\) 的一点就可以把这个挠子与原挠子等同。在 \(K\) 上，作用群本身也可能发生扭曲。根据\chapref{n3:ch:11}的挠子下降，\(T\) 的同构类 \([T]\) 遍历带基点集合 \(H^1(K,G)\)。
+
+\ProseParagraphBreak
+
+对任意扩域 \(F/K\) 及 \(x\in X(F)\)，\(x\) 在 \(Y^T(F)\) 中的一个提升正是 \(T_F\) 与纤维 \(Y_x\) 的一个 \(G_F\)-等变同构。因此
+\begin{equation}\label{n3:eq:twist-fibre-test}
+             x\in f^T\bigl(Y^T(F)\bigr)
+                \quad\Longleftrightarrow\quad
+                     [Y_x]=[T_F]\ \text{于 } H^1(F,G).
+\end{equation}
+特别地，每个 \(x\in X(K)\) 都可以取 \(T=Y_x\)，恒等同构给出一个有理提升。对 adèle 点 \((x_v)_v\) 而言，每个纤维都有自己的局部挠子类；要在同一个扭曲上得到 adèle 提升，须有一个整体类在所有位置同时匹配这些纤维，并选到几乎处处为整点的一族提升。
+
+\subsection{下降集合}
+\label{n3:subsec:1405:02}
+
+先说明为什么可以谈论 \(Y^T\) 的 adèle 点。在平凡化挠子的覆盖上，\(f^T\) 是从 \(G\) 与底的积到该底的投影。故 \(f^T\) 是光滑仿射有限型态射，光滑性和有限型可在忠实平坦拟紧换底后检验（\cite[定理~4.3.7]{Poonen2017RationalPoints}）。将 \(X\) 上的充足线丛沿仿射态射 \(f^T\) 拉回，仍得到充足线丛，所以 \(Y^T\) 也是光滑拟射影概形（\cite[引理~29.38.7(2)，Tag~0892；引理~29.40.4(1)、(5)，Tag~01VT]{StacksProject}）。给定两边的整模型后，\(f^T\) 也能在去掉有限多个素位后延拓，因而把几乎处处为整点的一族提升映到 \(X\) 的 adèle 点。
+
+\ProseParagraphBreak
+
+对固定的 \(f\)，把所有扭曲的 adèle 点像取并，再对所有线性代数群 \(G\) 和所有右 \(G\)-挠子 \(f:Y\to X\) 取交，就得到\term[xiajiangjihe]{下降集合}[descent set]
+\begin{equation}\label{n3:eq:linear-descent-set}
+ \begin{split}
+             X(\mathbb A_K)^f
+                &=\bigcup_{[T]\in H^1(K,G)}
+                    f^T\bigl(Y^T(\mathbb A_K)\bigr),\\
+             X(\mathbb A_K)^{\mathrm{desc}}
+                &=\bigcap_{(G,f)}X(\mathbb A_K)^f .
+ \end{split}
+\end{equation}
+取另一个同构的 \(T\) 只改变提升的写法，不改变其像。对每个有理点，式~\eqref{n3:eq:twist-fibre-test} 给出的有理提升也是 adèle 提升，因此 \(X(K)\subseteq X(\mathbb A_K)^{\mathrm{desc}}\)。对固定的 \(f\)，一次 adèle 提升在所有位置都用同一个整体扭曲 \(T\)。改换所检验的挠子 \(f\) 时，可以重新选择 \(T\)。
+
+\begin{example}\label{n3:ex:square-torsor-descent-adele}
+ 在 \(X=\mathbb G_{m,\mathbb Q}\) 上取平方态射 \(u\mapsto x=u^2\)。这是右 \(\mu_2\)-挠子，扭曲由 \(d\in\mathbb Q^\times/\mathbb Q^{\times2}\) 参数化，方程可写为 \(x=d u^2\)。两种参数相差平方时，缩放 \(u\) 就得到同构；给定 \(x\in\mathbb Q^\times\)，取 \(d=x,\ u=1\) 即得有理提升。现在取 adèle 点 \(x_5=2\)，其余位置 \(x_v=1\)。若能在同一扭曲上提升，则对每个素数 \(p\) 都有 \(v_p(d)\equiv v_p(x_p)=0\pmod2\)，在实处还有 \(d>0\)。正有理数若在所有素数处的赋值皆偶，便是有理平方，所以 \(d\) 在 \(\mathbb Q_5\) 上也是平方。然而 \(2\) 模五不是平方，\(x_5=d u_5^2\) 无解。这一个挠子便排除了所取的 adèle 点。
+\end{example}
+
+\subsection{平展 Brauer--Manin 集合}
+\label{n3:subsec:1405:03}
+
+还有一种提升条件同时用到挠子和 Brauer 类。取有限 \(K\)-群概形 \(F\)，在特征零时它是平展的。对每个右 \(F\)-挠子 \(f:Y\to X\) 及它的各个扭曲，先检验提升是否与 \(\operatorname{Br}Y^T\) 正交，再映回 \(X\)。这种扭曲仍光滑、拟射影，可能有多个几何连通分支。因此在这样的扭曲上，仍用\secref{n3:sec:1403}定义的 adèle 点和 Brauer--Manin 配对。所得的交集称为\term[pingzhanBrauerManinjihe]{平展 Brauer--Manin 集合}[étale Brauer--Manin set]，记为
+\[
+      X(\mathbb A_K)^{\mathrm{et},\operatorname{Br}}
+       =\bigcap_{(F,f)}
+             \ \bigcup_{[T]\in H^1(K,F)}
+                f^T\bigl(Y^T(\mathbb A_K)^{\operatorname{Br}}\bigr).
+\]
+其中也包括平凡群的恒等覆盖，所以这个集合包含在 \(X(\mathbb A_K)^{\operatorname{Br}}\) 中。另一方面，每个有理点都能提升到一个扭曲的有理点，而该提升与扭曲上的全部 Brauer 类正交。于是平展 Brauer--Manin 集合仍包含 \(X(K)\)。
+
+\begin{theorem}\label{n3:thm:descent-etale-brauer-comparison}
+ 若 \(X\) 是数域 \(K\) 上的光滑几何整拟射影簇，则
+ \[
+             X(\mathbb A_K)^{\mathrm{desc}}
+                =X(\mathbb A_K)^{\mathrm{et},\operatorname{Br}} .
+ \]
+\end{theorem}
+此处采用 Cao、Demarche 与 Xu 的比较定理 \cite[定理~1.5，推论~6.7、定理~7.6]{CaoDemarcheXu2019Descent}。等式左边对任意线性代数群的挠子检验提升，右边只用有限群，但选定一个扭曲后，找到的同一族提升须与该扭曲的全部 Brauer 类正交。例如，对 \(b\in\operatorname{Br}X\)，在提升 \(y_v\) 上取 \((f^T)^*b\) 的值，就是在 \(x_v=f^T(y_v)\) 上取 \(b\) 的值。这部分检验只能读出底簇上的求值。右侧还会用到扭曲上那些不能从底簇拉回的类。
+
+\subsection{Châtelet 曲面的 Brauer--Manin 判据}
+\label{n3:subsec:1405:04}
+
+由\cref{n3:thm:bm-orthogonality}，有理点的闭包包含在 Brauer--Manin 集合中。对 Châtelet 曲面，还能反过来从正交的 adèle 点得到有理点，并在指定的有限多个位置同时逼近它。
+
+\begin{theorem}\label{n3:thm:chatelet-brauer-manin}
+ 设 \(K\) 是数域，\(a\in K^\times\)，\(P\in K[x]\) 是无重根的四次多项式。设 \(X\) 是 \(y^2-az^2=P(x)\) 的光滑射影模型。则
+ \[
+             \overline{X(K)}=X(\mathbb A_K)^{\operatorname{Br}}
+ \]
+ 成立，闭包取在 \(X(\mathbb A_K)=\prod_v X(K_v)\) 的乘积拓扑中。
+\end{theorem}
+这里引用 Colliot-Thélène、Sansuc 与 Swinnerton-Dyer 的结果 \cite[第~41~页，定理~B(i)(a)、(ii)(a)]{CTSSD1987ChateletI}。由有理点的正交性及求值的连续性，闭包包含在等式右边。他们的定理首先从右边非空推出 \(X(K)\ne\varnothing\)；在已有有理点时，它又保证能在任意有限组位置逼近每个正交 adèle 点，得到反向包含。对式~\eqref{n3:eq:iskovskikh-surface}，四次多项式的四个根互异，确实满足定理的假设，而\hyperref[n3:sec:1404]{上一节}已独立算出右边为空。
+
+\subsection{Poonen 的三维反例}
+\label{n3:subsec:1405:05}
+
+对一族给定的局部点，即使每个有限挠子都容许在某个整体扭曲上作正交提升，底簇仍可能没有有理点。Poonen 的构造从\hyperref[n3:sec:1404]{上一节}的曲面 \(V_\infty\) 出发。在 \(V_\infty\) 上，类 \(\alpha\) 的求值足以排除有理点。把这张曲面放入一个三维簇中，\(\alpha\) 却不能延拓到整个簇上。
+
+\ProseParagraphBreak
+
+取 \(P_\infty(x)=(x^2-2)(3-x^2)\)，另选与它互素且无重根的四次多项式 \(P_0(x)\in\mathbb Q[x]\)。以 \([u:v]\in\mathbb P^1\) 为参数，将原来的右端换成 \(u^2P_\infty(x)+v^2P_0(x)\)。在参数的两张图上分别除以 \(u^2\) 或 \(v^2\)，并相应缩放 \(y,z\)。按上一节的办法射影化，便得到以 \(V_\infty\) 为 \([1:0]\) 处纤维的曲面族。把两个多项式齐次化为 \(\widetilde P_\infty,\widetilde P_0\)，记 \(F\) 为曲线
+\[
+          u^2\widetilde P_\infty(w,x)+v^2\widetilde P_0(w,x)=0
+\]
+向参数直线投影的分支值集。取光滑射影几何整曲线 \(C/\mathbb Q\) 及非常值态射 \(\gamma:C\to\mathbb P^1\)，使 \(C(\mathbb Q)\) 有限且非空，\(\gamma(C(\mathbb Q))=\{\infty\}\)，且 \(\gamma\) 在 \(F\) 上方平展。这里采用 \cite[第~6~节、引理~7.1及定理~7.2的证明]{Poonen2010Insufficiency} 的构造和结论。沿 \(\gamma\) 拉回上述曲面族，得到光滑射影几何整的三维簇 \(\pi:Z\to C\)，且 \(\pi^*:\operatorname{Br}(C)\to\operatorname{Br}(Z)\) 是同构。
+
+\ProseParagraphBreak
+
+若 \(Z\) 有有理点，投影到 \(C\) 后，它必落在一个与 \(V_\infty\) 同构的纤维上，与 \(V_\infty(\mathbb Q)=\varnothing\) 矛盾。另一方面，取 \(c\in C(\mathbb Q)\) 和该纤维上的任一 adèle 点 \((P_v)_v\)。对任意 \(b\in\operatorname{Br}Z\)，写 \(b=\pi^*b_0\)，则 \(b(P_v)=b_0(c)|_{\mathbb Q_v}\)。这些值的局部不变量之和为零，因为 \(b_0(c)\) 是 \(\mathbb Q\) 上的 Brauer 类。\hyperref[n3:sec:1404]{上一节}的 \(\alpha\) 在这个纤维上求和为 \(1/2\)，因而确实不能从 \(\operatorname{Br}Z\) 限制得到。
+
+\ProseParagraphBreak
+
+更进一步，Poonen 证明，从 \(C\) 拉回有限平展覆盖给出与 \(Z\) 上有限平展覆盖的范畴等价。因而 \(Z\) 上每个有限挠子连同群作用都从 \(C\) 上拉回。先在 \(C\) 上扭曲相应的挠子，使 \(c\) 有一个有理提升。含这个提升的连通分支 \(D\) 是光滑射影曲线，因有有理点而几何连通，故几何整。又 \(D\to C\) 有限平展，所以 \(D(\mathbb Q)\) 仍有限，复合 \(D\to C\to\mathbb P^1\) 仍把全部有理点送到 \(\infty\)，在 \(F\) 上方也仍平展。于是可对 \(Z\times_C D\to D\) 再用一次上述 Brauer 群计算。把每个 \(P_v\) 与 \(c\) 的同一个有理提升配成一点，就得到与扭曲上的全部 Brauer 类正交的提升，见 \cite[引理~8.1、定理~8.2]{Poonen2010Insufficiency}。所以 \(Z(\mathbb A_{\mathbb Q})^{\mathrm{et},\operatorname{Br}}\ne\varnothing\)，尽管 \(Z(\mathbb Q)=\varnothing\)。由\cref{n3:thm:descent-etale-brauer-comparison}，这个例子也通过了所有线性代数群挠子的下降检验。
+

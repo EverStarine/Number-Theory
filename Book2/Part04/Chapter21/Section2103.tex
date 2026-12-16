@@ -1,0 +1,155 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2125 至 2131 行。
+
+\section{整数区间上的 Roth 定理}
+\label{n2:sec:2103}
+
+\hyperref[n2:sec:2102]{上一节}在 \(\mathbb F_3^n\) 中找密度较高的超平面，用的是同一个特征在每一层上取常值。在整数区间上，怎样找到类似的分组？对给定的频率，可以选一个公差 \(s\)，使每走一步所乘的复数都接近 \(1\)。再把区间分成公差为 \(s\) 的短等差数列，每一段上的相位就近似不变。若集合在各段中所占的比例都接近全区间的密度，那么减去均匀权后，这个频率处的 Fourier 系数就不会大。反过来，由一个大系数可以找到密度较高的一段。要在其中继续用同样的方法，还须为这段的长度求一个下界。
+
+\subsection{区间上的平衡函数}
+\label{n2:subsec:2103:01}
+
+记 \([N]=\{1,\ldots,N\}\)，设 \(A\subseteq I=[N]\) 的密度为 \(\alpha=|A|/N>0\)。按照\cref{n2:prop:2102:interval}，把 \(I\) 嵌入循环群 \(G=\mathbb Z/q\mathbb Z\)，其中 \(q=2N+1\)。在 \(I\) 外将两个示性函数都取为零，置
+\[
+ u=\mathbf1_A,\qquad v=\alpha\mathbf1_I,\qquad f=u-v .
+\]
+函数 \(f\) 称为 \(A\) 在 \(I\) 上的\term[pinghenghanshu]{平衡函数}[balanced function]，因为它在 \(I\) 上各点的偏差和为零。这也给出 \(\widehat f(0)=0\)。若 \(A\) 中有序三项等差数列的条数远少于按均匀权 \(v\) 算出的总权，下面的引理会从其他频率中找出一个大系数。
+
+\begin{lemma}\label{n2:lem:roth-interval-frequency}
+ 沿用上述 \(A,f,q\) 的记号。若 \(N\ge4\alpha^{-2}\)，且 \(A\) 中没有正公差的三项等差数列，则存在整数 \(1\le r<q\) 使
+ \[
+   \left|\sum_{x=1}^N f(x)e(-rx/q)\right|\ge\frac{\alpha^3 N}{12}.
+ \]
+\end{lemma}
+\begin{proof}
+ 由\cref{n2:prop:2102:interval}，对 \(I\) 中的三元组，在循环群中成为等差数列，就等同于满足整数等式 \(x+z=2y\)。因而固定有序端点 \(x,z\in I\) 时，只有在二者同奇偶时，算术平均数 \((x+z)/2\) 才是整数。此时中点还在 \(I\) 内，恰给 \(\Lambda\) 中的一组解。区间有 \(\lfloor N/2\rfloor\) 个偶数和 \(\lceil N/2\rceil\) 个奇数，所以
+ \[
+ q^2\Lambda(\mathbf1_I,\mathbf1_I,\mathbf1_I)
+   =\lfloor N/2\rfloor^2+\lceil N/2\rceil^2\ge N^2/2.
+ \]
+ 在 \(A\) 中，倒序排列可以把负公差改成正公差，所以按假设只剩下 \((x,x,x)\) 这 \(\alpha N\) 组。于是
+ \[
+ q^2\bigl(\Lambda(v,v,v)-\Lambda(u,u,u)\bigr)
+ \ge \alpha^3 N^2/2-\alpha N\ge\alpha^3N^2/4 .
+ \]
+ 
+ 从 \(\Lambda(u,u,u)\) 开始，逐个把三个位置的 \(u\) 换成 \(v\)。将换前与换后的值相减，再把三次差加起来，得到
+ \[
+ \Lambda(u,u,u)-\Lambda(v,v,v)
+ =\Lambda(f,u,u)+\Lambda(v,f,u)+\Lambda(v,v,f).
+ \]
+ 记 \(M=\max_r|\widehat f(r)|\)。在式~\eqref{n2:eq:2102:triple} 的频率和中，先用 \(M\) 控制含 \(f\) 的因子，再对其余两个因子用 Cauchy--Schwarz 不等式。因为 \(q\) 为奇数，\(r\mapsto -2r\) 是剩余类的置换。无论 \(f\) 在哪个位置，其余每个因子 \(w=u\) 或 \(v\) 的平方和都满足
+ \[
+ \sum_{r\bmod q}|\widehat w(r)|^2
+   =q^{-1}\sum_{x\bmod q}|w(x)|^2\le N/q .
+ \]
+ 因此三个差项的绝对值都不超过 \(MN/q\)。将 \(3MN/q\) 与先前得到的下界 \(\alpha^3N^2/(4q^2)\) 比较，便得 \(qM\ge\alpha^3N/12\)。最大值取在非零频率，而 \(q\widehat f(r)\) 正是引理中的和。
+\end{proof}
+
+\subsection{等差数列上的密度增量}
+\label{n2:subsec:2103:02}
+
+\hyperref[n2:subsec:2103:01]{上一小节}找到了一个大系数。现在用其频率选一个步长，使同一条短等差数列上的相位近似恒定。这个选法只需要知道频率的值，所以下面的引理直接写成任意实数频率 \(\theta\) 的形式。
+
+\begin{lemma}\label{n2:lem:roth-interval-increment}
+ 设 \(A\subseteq [N]\) 的密度为 \(\alpha\)，\(0<\eta\le1\)，\(Q=\lfloor\sqrt N\rfloor\)。若 \(\eta Q\ge16\pi\)，且某个实数 \(\theta\) 满足
+ \[
+    \left|\sum_{x=1}^N(\mathbf1_A(x)-\alpha)e(-\theta x)\right|
+    \ge\eta N ,
+ \]
+ 则 \([N]\) 中有一条正公差的等差数列 \(P\)，满足
+ \[
+     |P|\ge\frac{\eta\sqrt N}{32\pi},
+     \qquad
+     \frac{|A\cap P|}{|P|}\ge\alpha+\frac{\eta}{4}.
+ \]
+\end{lemma}
+\begin{proof}
+ 把 \([0,1)\) 等分成 \(Q\) 段，在其中标出 \(0,\theta,\ldots,Q\theta\) 的小数部分。至少有两个不同的下标对应的小数部分落在同一段内，取它们下标之差的绝对值 \(s\)，就有 \(1\le s\le Q\)，且 \(s\theta\) 到最近整数的距离至多为 \(1/Q\)。沿公差 \(s\) 走 \(j\) 步，相位的变化满足
+ \[
+ |e(-js\theta)-1|\le j|e(-s\theta)-1|\le 2\pi j/Q .
+ \]
+ 
+ 取 \(L=\lfloor\eta Q/(8\pi)\rfloor\)。由上式，走不到 \(2L\) 步时，相位与起点处的相位相差至多 \(\eta/2\)。现在按模 \(s\) 的剩余类将 \([N]\) 分成 \(s\) 条等差数列。每条至少有 \(\lfloor N/s\rfloor\ge Q\) 项，所以可以按 \(L\) 项一段截开，末尾不足 \(L\) 项时并入前一段。所得各段 \(P\) 的长度在 \(L\) 与 \(2L-1\) 之间。由 \(\eta Q/(8\pi)\ge2\) 及 \(Q\ge\sqrt N/2\)，有 \(L\ge\eta\sqrt N/(32\pi)\)。记 \(P\) 的首项为 \(x_P\)，于是每个 \(x\in P\) 都满足
+ \[
+    |e(-\theta x)-e(-\theta x_P)|\le4\pi L/Q\le\eta/2 .
+ \]
+ 
+ 对每段记 \(S_P=\sum_{x\in P}(\mathbf1_A(x)-\alpha)\)。由于 \(|\mathbf1_A(x)-\alpha|\le1\)，把所有点的相位分别换成本段首项的相位，总误差至多为 \(\eta N/2\)。剩下的和按各段的 \(S_P\) 汇总，由三角不等式得
+ \[
+ \sum_P|S_P|\ge
+ \left|\sum_P e(-\theta x_P) S_P\right|
+ \ge \eta N-\eta N/2=\eta N/2 .
+ \]
+ 各段合起来恰是 \([N]\)，故 \(\sum_P S_P=0\)。于是所有正的 \(S_P\) 之和至少为 \(\eta N/4\)。这些段的长度之和至多为 \(N\)，其中必有一段满足 \(S_P\ge\eta|P|/4\)。展开这一段的 \(S_P\) 就得到所需的密度。
+\end{proof}
+
+\begin{example}\label{n2:exm:roth-interval-parity}
+ 先用一个小例子看看公差的选择如何影响相位。在 \([12]\) 中取六个偶数组成 \(A\)，密度为 \(1/2\)。由于 \(q=25\) 为奇数，频率 \(r/25\) 不能恰好等于 \(1/2\)。取 \(r=12\)。由于 \(\mathbf1_A(x)-1/2=(-1)^x/2\)，有
+ \[
+  (\mathbf1_A(x)-1/2)e(-12x/25)=\tfrac12 e(x/50).
+ \]
+ 对 \(1\le x\le12\)，右边各项的辐角都在 \(0\) 与 \(\pi/2\) 之间。例如，将它们都投影到辐角为 \(\pi/4\) 的方向上，就可看出和的模至少为 \(12/(2\sqrt2)\)。这说明频率接近 \(1/2\) 时，平衡函数也能有大系数。把区间按公差 \(2\) 分开后，每走一步，原相位只乘以 \(e(1/25)\)。集合 \(A\) 在偶数列中的密度为 \(1\)，在奇数列中的密度为 \(0\)。
+\end{example}
+
+\subsection{密度增量迭代}
+\label{n2:subsec:2103:03}
+
+固定初始密度的下界 \(0<\delta\le1\)。若当前区间长度为 \(n\)，集合的密度为 \(\alpha\ge\delta\)，且当前集合不含正公差的三项等差数列，就先按第一个引理取 \(1\le r<2n+1\)，再在第二个引理中用 \(\theta=r/(2n+1)\) 和 \(\eta=\alpha^3/12\)。为了在下一轮仍有一条长数列可用，取
+\[
+ H(\delta)=\left\lceil(400\pi/\delta^3)^6\right\rceil .
+\]
+当 \(n\ge H(\delta)\) 时，\(n\ge4\alpha^{-2}\)。又因 \(\lfloor\sqrt n\rfloor\ge\sqrt n/2\)，有 \(\eta\lfloor\sqrt n\rfloor\ge\delta^3\sqrt n/24\ge16\pi\)。所取数列的长度 \(n'\) 和其中的密度 \(\alpha'\) 满足
+\begin{equation}\label{n2:eq:roth-interval-step}
+ n'\ge\frac{\alpha^3\sqrt n}{384\pi}\ge n^{1/3},
+ \qquad \alpha'\ge\alpha+\frac{\alpha^3}{48}
+                       \ge\alpha+\frac{\delta^3}{48}.
+\end{equation}
+长度的第二个不等式用到 \(n^{1/6}\ge400\pi/\delta^3\)。
+
+\ProseParagraphBreak
+
+把所取数列从小到大重新编号为 \(1,\ldots,n'\)。若它的首项是 \(a\)，公差是 \(s\)，则下标 \(j\) 对应原来的整数 \(a+(j-1)s\)。取出所有使 \(a+(j-1)s\) 属于原集合的下标，就得到 \([n']\) 中密度为 \(\alpha'\) 的子集。下标中公差为 \(h>0\) 的三项等差数列还原后，公差是 \(hs>0\)。因此若原集合不含正公差的三项等差数列，新集合也不含。只要 \(n'\) 仍足够大，就可以再次使用式~\eqref{n2:eq:roth-interval-step}。
+
+\ProseParagraphBreak
+
+这样的增量至多能发生有限次。更具体地，取 \(t=\lceil48/\delta^3\rceil\)。若能连续进行 \(t\) 次，最后的密度便至少是 \(\delta+t\delta^3/48>1\)。为使区间长度不会先于密度成为限制，只须起始时取 \(N\ge H(\delta)^{3^t}\)。由 \(n'\ge n^{1/3}\) 归纳，经过 \(j\) 次后的长度仍至少为 \(N^{1/3^j}\)，在 \(0\le j\le t\) 时都不小于 \(H(\delta)\)。
+
+\subsection{Roth 定理的证明}
+\label{n2:subsec:2103:04}
+
+上述迭代证明了\term[Rothsanxiangdengchashuliedingli]{Roth 三项等差数列定理}[Roth's theorem on three-term arithmetic progressions]。\footnote{克劳斯·弗里德里希·罗特（Klaus Friedrich Roth，1925--2015），英国数学家。他研究了整数集中的等差数列以及代数数的有理逼近。}关于这种密度增量证明，可参看 Green 的讲义\cite[第~1~节命题~1、第~4~节引理~6]{Green-RothProgressions}。
+
+\begin{theorem}[Roth]\label{n2:thm:roth-interval}
+ 对每个 \(0<\delta\le1\)，存在整数 \(N_0(\delta)\)，使得当 \(N\ge N_0(\delta)\) 时，每个满足 \(|A|\ge\delta N\) 的子集 \(A\subseteq[N]\) 都含有三个整数 \(x,x+d,x+2d\)，其中 \(d>0\)。
+\end{theorem}
+\begin{proof}
+ 用\hyperref[n2:subsec:2103:03]{上一小节}的 \(H(\delta)\) 和 \(t\)，取 \(N_0(\delta)=H(\delta)^{3^t}\)。若原集合中没有正公差的三项等差数列，则在每次重新编号后所得的集合中也没有。事实上，若在第 \(j\) 次重新编号后找到一条公差为 \(h>0\) 的三项等差数列，依次将下标代回原数列，公差就成为 \(hs_j\cdots s_1>0\)，其中每个 \(s_i\) 都是取子数列时的正步长。因而在找不到数列的假设下可以连续取 \(t\) 次增量，这与密度至多为 \(1\) 矛盾。
+\end{proof}
+
+例如，若 \(B\) 是正整数集的子集，并且 \(\limsup_{N\to\infty}|B\cap[N]|/N>0\)，就可取一个严格介于零与该上极限之间的 \(\delta\)。满足 \(|B\cap[N]|\ge\delta N\) 的 \(N\) 可以任意大。取其中一个 \(N\ge N_0(\delta)\)，便在 \(B\) 中得到一条公差为正的三项等差数列。
+
+\subsection{三项等差数列的数量下界}
+\label{n2:subsec:2103:05}
+
+固定 \(\delta>0\)，当 \(N\) 充分大时，Roth 定理保证 \([N]\) 中密度至少为 \(\delta\) 的集合含有一条公差为正的三项等差数列。还可以在许多条较长的等差数列里各找一个三元组，再检查同一个三元组至多会被找到多少次。除去重复计数后，得到的正公差三元组已有 \(N^2\) 量级。这种平均法也可用于更长的数列\cite[第~486~页，命题~2.3~后的说明]{Green-Tao-Primes-2008}。
+
+\begin{corollary}\label{n2:cor:roth-progression-count}
+ 对每个 \(0<\delta\le1\)，存在 \(c(\delta)>0\)，使得对充分大的 \(N\) 和每个满足 \(|A|\ge\delta N\) 的 \(A\subseteq[N]\)，至少有 \(c(\delta)N^2\) 对整数 \((x,h)\) 满足 \(h>0\) 且 \(x,x+h,x+2h\in A\)。
+\end{corollary}
+\begin{proof}
+ 取 \(M=\max\{3,N_0(\delta/2)\}\)，并设 \(N\ge8M/\delta\)。固定 \(1\le s\le\lfloor\delta N/(4M)\rfloor\)，考虑所有落在 \([N]\) 中的数列
+ \[
+     P_{a,s}=\{a,a+s,\ldots,a+(M-1)s\},\qquad 1\le a\le N-(M-1)s .
+ \]
+ 对每个位置 \(0\le j<M\)，当首项 \(a\) 遍历时，\(a+js\) 恰好遍历一个区间，它在 \([N]\) 两端合计只遗漏 \((M-1)s\) 个整数。逐位置统计 \(A\) 中的点，得到
+ \[
+ \sum_a |A\cap P_{a,s}|\ge M\bigl(\delta N-(M-1)s\bigr)
+                       \ge 3\delta MN/4 .
+ \]
+ 密度小于 \(\delta/2\) 的各条数列对左边的贡献合计至多为 \(\delta MN/2\)。其余各条至多贡献 \(M\)，所以至少有 \(\delta N/4\) 条的密度达到 \(\delta/2\)。将这些数列依次看作由位置编号的区间 \([M]\)，由\cref{n2:thm:roth-interval}可知，每一条都含有一个正公差的三元组，其三项都属于 \(A\)。
+ 
+ 公差 \(s\) 至少有 \(\delta N/(8M)\) 种取法。固定一个已找到的三元组 \((x,x+h,x+2h)\)，如果头两项在 \(P_{a,s}\) 中的位置是 \(j<k\)（从零起算），则 \(s=h/(k-j)\) 和 \(a=x-js\) 都已确定。位置对少于 \(M^2\) 个，故同一三元组至多被计入 \(M^2\) 次。用数列的条数除以 \(M^2\)，得到所需下界，其中可取 \(c(\delta)=\delta^2/(32M^3)\)。
+\end{proof}
+
+若把一条递增的三项等差数列倒过来，就得到一条递减的数列。因此，从有序三项等差数列的总数中扣除 \(|A|\) 个常值三元组，再将余数除以 \(2\)，就得到推论所数的递增三元组的个数。

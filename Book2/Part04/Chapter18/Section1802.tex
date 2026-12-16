@@ -1,0 +1,208 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1997 至 2005 行。
+
+\section{主弧近似与奇异级数}
+\label{n2:sec:1802}
+
+圆周积分中的 \(f(\alpha)\) 要对许多底数求和。若频率 \(\alpha\) 是分母很小的分数，指数因子会按底数的余数重复，求和便可分成少数几组。以二次幂为例，取频率 \(1/4\)，就能从模 \(4\) 的四个余数看出这种重复。
+
+\ProseParagraphBreak
+
+当 \(\alpha=1/4\) 时，\(e(\alpha x^2)\) 在偶数上恒为 \(1\)，在奇数上恒为 \(i\)，每四项相加得 \(2+2i\)。若频率变为 \(1/4+\beta\)，原来的模 \(4\) 周期因子仍在，每项只再乘一个 \(e(\beta x^2)\)。一般地，\(\alpha=a/q+\beta\) 时，\(e(ax^k/q)\) 按 \(x\bmod q\) 周期重复，而 \(e(\beta x^k)\) 在同一剩余类的相邻两项之间变化多少，取决于 \(|\beta|((x+q)^k-x^k)\)。当 \(x+q\le P\) 时，这个量至多为 \(kq|\beta|P^{k-1}\)。选取主弧的宽度时使这个上界很小，就能用连续积分近似每一组的和。
+
+\ProseParagraphBreak
+
+把小分母既约分数附近的弧称为\term[zhuhu]{主弧}[major arcs]，其补集称为\term[cihu]{次弧}[minor arcs]。将式~\eqref{n2:eq:waring-circle}的积分分在两部分估计，这种方法称为\term[yuanfa]{圆法}[circle method]。这里把频率看成 \(\mathbb R/\mathbb Z\) 中的点，相差整数的两个代表元对应同一个频率。
+
+\subsection{主弧的选取}
+\label{n2:subsec:1802:01}
+
+固定 \(k\ge2\)，令 \(N\) 为正整数，\(P=N^{1/k}\)，取 \(Q=P^{1/10}\)。在圆 \(\mathbb R/\mathbb Z\) 上，对每个正整数 \(q\le Q\) 和每个满足 \(0\le a<q,\ (a,q)=1\) 的分子 \(a\)，取弧
+\[
+  \mathfrak M(q,a)=\{\alpha:\|\alpha-a/q\|\le QP^{-k}\},
+\]
+其中 \(\|t\|\) 是 \(t\) 到最近整数的距离。当 \(q=1\) 时取 \(a=0\)。记这些弧的并为 \(\mathfrak M\)，其补集为 \(\mathfrak m\)。把圆画成区间 \([0,1]\) 时，绕过 \(0\) 的一条弧画成两端分开的两段。\cref{n2:fig:waring-arcs}以分母不超过 \(3\) 的弧心示意这个划分，图中放大了弧宽。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=9cm,y=1cm,font=\small]
+   \draw[gray] (0,0)--(1,0);
+   \foreach \l/\r in {0/.033333,.300000/.366667,.466667/.533333,.633333/.700000,.966667/1}{
+      \draw[line width=3.2pt,blue!60!black] (\l,0)--(\r,0);
+   }
+   \foreach \x/\v in {0/0,.333333/{1/3},.5/{1/2},.666667/{2/3},1/1}{
+      \draw (\x,.12)--(\x,-.13) node[below]{\(\v\)};
+   }
+ \end{tikzpicture}
+ \caption[圆周上的主弧与次弧]{取分母不超过 \(3\) 的既约分数，各向两侧延伸 \(1/30\)。粗段为主弧，细段为次弧，区间两端的粗段合为一弧。}
+ \label{n2:fig:waring-arcs}
+\end{figure}
+
+要把每条弧的贡献单独算出再相加，先验证这些弧两两不交。若两个弧心 \(a/q,b/r\) 不同，将它们的差减去任意整数后通分，分子仍为非零整数。因此它们在圆上的距离至少为 \(1/(qr)\ge Q^{-2}\)。当 \(P\) 充分大时，\(2Q^3<P^k\)，即两条弧的半宽之和 \(2QP^{-k}\) 小于上述距离。弧数至多为 \(\sum_{q\le Q}q\ll Q^2\)，故总长度为 \(O(Q^3P^{-k})\)。弧内取 \(\alpha\equiv a/q+\beta\bmod1\)，使 \(|\beta|\le QP^{-k}\)，则 \(q|\beta|P^{k-1}\le Q^2/P\)。这就控制了节首所说的相位变化。
+
+\ProseParagraphBreak
+
+选定主弧后，次弧上的频率仍可用有理数逼近，只是分母不能再太小。置 \(H=\lfloor P^k/Q\rfloor\)，将 \(0,\alpha,\ldots,H\alpha\) 的小数部分放在圆上。若两点重合，两指标之差乘以 \(\alpha\) 就是整数。若各点互异，按圆周顺序排列后，至少有一道间隔不超过 \(1/(H+1)\)，因为 \(H+1\) 段间隔的总长为 \(1\)。两种情形下都可取整数 \(b,r\)，使 \(1\le r\le H\) 且 \(|r\alpha-b|\le1/(H+1)\)。将 \(b/r\) 约成 \(a/q\)，由 \(q\le r\) 得
+\[
+   q\le H,\qquad
+   |\alpha-a/q|\le\frac1{q(H+1)}<\frac{Q}{qP^k}
+   \qquad (\alpha\in[0,1]).
+\]
+这里 \(a/q\) 是实直线上的近似分数。回到圆周上时，可将 \(a\) 换成它模 \(q\) 的最小非负剩余。若 \(\alpha\in\mathfrak m\)，必有 \(Q<q\le P^k/Q\)，因为 \(q\le Q\) 时，上式给出的距离足以使 \(\alpha\) 落在相应的主弧上。
+
+\subsection{主弧上的剩余类分解}
+\label{n2:subsec:1802:02}
+
+为写出按剩余类分组后的近似式，记
+\[
+ f(\alpha)=\sum_{1\le x\le P}e(\alpha x^k),\qquad
+ S(q,a)=\sum_{r\bmod q}e(ar^k/q),\qquad
+ v(t)=\int_0^1 e(tu^k)\,\mathrm du.
+\]
+\(S(q,a)\) 的求和遍历模 \(q\) 的一个完整剩余系，在 \(q=1\) 时取值为 \(1\)。当 \(\alpha=a/q+\beta\) 时，我们把 \(f\) 按 \(x\bmod q\) 分组。对任一组 \(r\)，其在 \((0,u]\) 中的项数为 \(u/q+O(1)\)，误差对 \(q,r,u\) 一致。以 \(g(u)=e(\beta u^k)\) 作部分求和，得到
+\[
+ \sum_{\substack{1\le x\le P\\x\equiv r\bmod q}}g(x)
+  =\frac1q\int_0^P g(u)\,\mathrm du
+     +O\!\left(1+\int_0^P|g'(u)|\,\mathrm du\right).
+\]
+部分求和中的端点误差来自计数函数在 \(P\) 处与 \(P/q\) 之差，故 \(P\) 可以是实数。这里 \(|g'(u)|=2\pi k|\beta|u^{k-1}\)，积分得 \(2\pi|\beta|P^k\)。每组乘上自己的 \(e(ar^k/q)\) 后，\(q\) 个主项含有同一个积分，合并所得因子就是 \(S(q,a)\)。换元 \(u=Pz\)，有
+\begin{equation}\label{n2:eq:waring-arc-approx}
+   f(a/q+\beta)=q^{-1}S(q,a)\,P v(\beta P^k)
+                +O\bigl(q(1+|\beta|P^k)\bigr).
+\end{equation}
+在主项中，剩余类 \(r\) 只出现在完全和 \(S(q,a)\) 里。连续积分对全部剩余类相同。
+
+\begin{example}\label{n2:exm:waring-four-phase}
+ 在节首的二次例子中，\(S(4,1)=2+2i\)。因而 \(f(1/4)=(1+i)P/2+O(1)\)。当 \(P\) 是 \(4\) 的倍数时，完整的四项周期恰好填满区间，误差为零。另取 \(q=2,a=1\)，对任意 \(k\ge2\) 都有 \(S(2,1)=1-1=0\)。在整条主弧上，周期和的抵消使式~\eqref{n2:eq:waring-arc-approx} 中只剩误差项。
+\end{example}
+
+\subsection{主弧积分的截断主项}
+\label{n2:subsec:1802:03}
+
+对正整数 \(s\) 定义
+\begin{equation}\label{n2:eq:waring-A}
+   A(q;N)=\sum_{\substack{a\bmod q\\(a,q)=1}}
+         \left(\frac{S(q,a)}q\right)^s e(-Na/q),
+   \qquad A(1;N)=1 .
+\end{equation}
+这里限制为既约的 \(a/q\)，是因为每个弧心只应出现一次。
+
+\begin{proposition}\label{n2:prop:waring-major}
+ 固定 \(k\ge2,\ s\ge1\)。当 \(P=N^{1/k}\) 趋于无穷时，
+ \[
+ \begin{aligned}
+ \int_{\mathfrak M} f(\alpha)^s e(-N\alpha)\,\mathrm d\alpha
+   ={}&P^{s-k}\left(\sum_{q\le Q}A(q;N)\right)
+        \int_{-Q}^{Q}v(t)^s e(-t)\,\mathrm dt\\
+    &+O_{k,s}\!\left(P^{s-k-1}Q^5\right).
+ \end{aligned}
+ \]
+\end{proposition}
+\begin{proof}
+ 式~\eqref{n2:eq:waring-arc-approx}中的 \(f(\alpha)\) 和近似主项的模都不超过 \(P\)。在主弧上，二者之差由 \(q(1+|\beta|P^k)\ll Q^2\) 控制。用 \(z^s-w^s=(z-w)\sum_{j=0}^{s-1}z^{s-1-j}w^j\) 估计 \(s\) 次幂之差，得到 \(O_s(P^{s-1}Q^2)\) 的逐点误差。再乘弧长总和 \(O(Q^3P^{-k})\)，即得命题中的误差。
+
+ 对绕过 \(0\) 的弧，先借助周期性把两段合成以 \(0\) 为中点的区间。对每条弧的主项积分时，令 \(t=\beta P^k\)，则 \(\mathrm d\alpha=P^{-k}\mathrm dt\)，且 \(e(-N\beta)=e(-t)\)。每条弧的半宽相同，换元后都在 \([-Q,Q]\) 上积分。其余因子只依赖弧心 \(a/q\)，相加后正是 \(\sum_{q\le Q}A(q;N)\)。
+\end{proof}
+
+取 \(Q=P^{1/10}\)，误差为 \(O_{k,s}(P^{s-k-1/2})\)。主项中还剩两个截断因子。先从 \(A(q;N)\) 求模 \(q\) 的同余解数，再在\hyperref[n2:sec:1803]{下一节}计算连续积分的极限。
+
+\subsection{素数幂模数上的局部密度}
+\label{n2:subsec:1802:04}
+
+沿用上一节的记号 \(M(q;N)\)。每个 \(s\) 元组的幂和只落在右端的一个类中，所以 \(\sum_{b\bmod q}M(q;b)=q^s\)。在这 \(q\) 个可能的右端上，平均解数为 \(q^{s-1}\)。因此以下用 \(q^{1-s}M(q;N)\) 比较不同模数和不同右端的解数。
+
+\begin{lemma}\label{n2:lem:waring-local-count}
+ 对每个正整数 \(q\)，有
+ \[
+                   q^{1-s}M(q;N)=\sum_{d\mid q} A(d;N).
+ \]
+\end{lemma}
+\begin{proof}
+ 同余示性函数的 Fourier 展开给出
+ \[
+  q^{1-s}M(q;N)=
+       \sum_{b\bmod q}\left(\frac{S(q,b)}q\right)^s e(-Nb/q).
+ \]
+这里 \(b\) 取遍模 \(q\) 的类。将 \(b/q\) 约成 \(a/d\) 后，指数因子只依赖 \(x\bmod d\)，而每个模 \(d\) 的类在模 \(q\) 的完整求和中出现 \(q/d\) 次。因此 \(S(q,b)/q=S(d,a)/d\)。对给定的 \(d\mid q\)，所得分子 \(a\) 恰遍历模 \(d\) 的互素类，便合成 \(A(d;N)\)。零频率对应 \(d=1\)。
+\end{proof}
+
+在 \(q=p^h\) 时，右端是 \(\sum_{j=0}^h A(p^j;N)\)。只要这串部分和有极限，就得到素数 \(p\) 处的局部密度
+\begin{equation}\label{n2:eq:waring-local-density}
+      \sigma_p(N)=\lim_{h\to\infty}p^{-h(s-1)} M(p^h;N).
+\end{equation}
+由于每层解数非负，存在时这个极限一定非负。
+
+\subsection{奇异级数系数的乘法性}
+\label{n2:subsec:1802:05}
+
+设 \((q,r)=1\)。由中国剩余定理，分别给定模 \(q,r\) 的两个解，便唯一确定一个模 \(qr\) 的解。于是 \(M(qr;N)=M(q;N)M(r;N)\)，归一化后的 \(D(q)=q^{1-s}M(q;N)\) 也是 \(q\) 的乘法函数。由\cref{n2:lem:waring-local-count}及 Möbius 反演，
+\[
+                 A(q;N)=\sum_{d\mid q}\mu(d)D(q/d).
+\]
+因 \(\mu,D\) 都是乘法函数，把 \(qr\) 的每个约数唯一分成 \(q\) 的约数与 \(r\) 的约数的积，就得到 \(A(qr;N)=A(q;N)A(r;N)\)。
+
+\ProseParagraphBreak
+
+对主弧系数求和得到此表示问题的奇异级数 \(\mathfrak S_{k,s}(N)=\sum_{q\ge1}A(q;N)\)，以下给出它绝对收敛的一个充分条件。\secref{n2:sec:1701}用同一名称指素数元组的局部因子乘积。这里的各素数因子来自归一化的同余解数，绝对收敛将允许我们把这些因子也相乘。
+
+\subsection{奇异级数的绝对收敛}
+\label{n2:subsec:1802:06}
+
+\begin{proposition}\label{n2:prop:waring-euler}
+ 设 \(k\ge2,\ s>2^k\)。存在 \(\gamma=\gamma(k,s)>0\)，使对所有正整数 \(N\) 及 \(T\ge1\)，有
+ \[
+ \sum_{q>T}|A(q;N)|\ll_{k,s}T^{-\gamma},
+ \qquad
+ \mathfrak S_{k,s}(N)=\prod_p\sigma_p(N).
+ \]
+ 每个素数 \(p\) 处的局部密度都存在，且 \(\sigma_p(N)=1+O_{k,s}(p^{-1-\gamma})\)，隐常数与 \(N\) 无关。
+\end{proposition}
+\begin{proof}
+ 置 \(\delta=2^{1-k}\)。在\cref{n2:thm:weyl-polynomial-bound}中取求和区间 \(1\le x\le q\) 和首项系数 \(a/q\)。当 \(q\ge2,\ (a,q)=1\) 时，括号中的三项之和为 \(2/q+q^{1-k}\le3/q\)，故
+ \[
+   \left|\frac{S(q,a)}q\right|\ll_{k,\varepsilon}q^{-\delta+\varepsilon}.
+ \]
+ 令 \(B_s(q)\) 为 \(|S(q,a)/q|^s\) 遍历模 \(q\) 的互素类 \(a\) 所得的和，则 \(|A(q;N)|\le B_s(q)\)。因为 \(s\delta>2\)，取 \(\gamma=(s\delta-2)/2\) 和 \(\varepsilon=\gamma/s\)，至多 \(q\) 个分子给出
+ \[
+                B_s(q)\ll_{k,s} q^{1-s\delta+s\varepsilon}
+                          =q^{-1-\gamma}.
+ \]
+ 对 \(q>T\) 求和给出尾项界。取 \(q=p^j\)，由 \(\sum_{j\ge1}p^{-j(1+\gamma)}\ll p^{-1-\gamma}\) 和\cref{n2:lem:waring-local-count}即得式~\eqref{n2:eq:waring-local-density}的极限和所述局部估计。最后，将 \(\prod_{p\le y}\sum_{j\ge0}A(p^j;N)\) 展开。由乘法性，这恰是对素因子均不超过 \(y\) 的整数 \(q\) 取和。所漏的 \(q\) 都大于 \(y\)，绝对尾项趋于零，故极限为 \(\mathfrak S_{k,s}(N)\)。
+\end{proof}
+
+\subsection{局部因子的正性}
+\label{n2:subsec:1802:07}
+
+模 \(p\) 的解未必能升到模 \(p^2\)。例如 \(x^2\equiv2\bmod2\) 有解，而模 \(4\) 无解。对当前的幂和方程，若模 \(p\) 的解 \(\mathbf a\) 有某个偏导数 \(k a_i^{k-1}\) 在模 \(p\) 下非零，就称它为非奇异解。对 \(h\ge1\)，任取一个约化到 \(\mathbf a\) 的模 \(p^h\) 解，并选取整数代表 \(\mathbf x\)。下一层的候选是 \(\mathbf x+p^h\mathbf u\)，其中 \(\mathbf u\) 模 \(p\) 取值。展开各个幂次并约去 \(p^h\)，新添的一位须满足
+\[
+    \sum_j kx_j^{k-1}u_j\equiv (N-\sum_jx_j^k)/p^h\pmod p .
+\]
+其中 \(u_i\) 的系数等于 \(k a_i^{k-1}\bmod p\)，是模 \(p\) 的单位。任意选其余 \(s-1\) 个坐标后，\(u_i\) 唯一确定。故此解每升一层恰分出 \(p^{s-1}\) 个解，且这些解仍非奇异。从这个模 \(p\) 的解出发，至少可数出 \(p^{(h-1)(s-1)}\) 个模 \(p^h\) 的解。若局部密度的极限存在，将此下界除以 \(p^{h(s-1)}\) 再取极限，即得 \(\sigma_p(N)\ge p^{-(s-1)}\)。
+
+\begin{example}\label{n2:exm:waring-three-density}
+ 取 \(k=2,s=5,N\equiv1\bmod3\)。每个非零坐标的平方模 \(3\) 为 \(1\)，故非零坐标的个数只能是 \(1\) 或 \(4\)。模 \(3\) 解共有
+ \[
+   \binom51 2+\binom54 2^4=90 .
+ \]
+ 每个解都有非零坐标，因此全是非奇异解。上面的逐层计数给出 \(M(3^h;N)=90\cdot3^{4(h-1)}\)，故 \(\sigma_3(N)=90/3^4=10/9\)。
+\end{example}
+
+当 \(p\mid k\) 时，上述偏导数都被 \(p\) 整除，下面改用精度更高的近似解。下面给出的下界也包括这种情形。以 \(v_p\) 表示 \(p\) 进赋值，约定 \(v_p(0)=+\infty\)。
+
+\begin{lemma}\label{n2:lem:waring-strong-lift}
+ 设 \(p\) 为素数，\(k\ge2,\ s>2^k\)。若有整数组 \(\mathbf a\) 与坐标 \(i\) 满足 \(t=v_p(k a_i^{k-1})<\infty\)，并且 \(\sum_j a_j^k\equiv N\bmod p^{2t+1}\)，则
+ \[
+                  \sigma_p(N)\ge p^{-(2t+1)(s-1)} .
+ \]
+\end{lemma}
+\begin{proof}
+ 固定 \(h\ge 2t+1\)，在其余每个坐标上任取模 \(p^h\) 的剩余类 \(x_j\equiv a_j\bmod p^{2t+1}\)，并选取整数代表。只须对余下的一个坐标解
+ \(g(X)=X^k+\sum_{j\ne i}x_j^k-N\equiv0\bmod p^h\)。从 \(z=a_i\) 开始已有 \(p^{2t+1}\mid g(z)\)。若 \(r\ge2t+1,\ p^r\mid g(z)\) 且 \(v_p(g'(z))=t\)，取 \(z'=z+bp^{r-t}\)。因 \(2(r-t)\ge r+1\)，二次及以上的项都被 \(p^{r+1}\) 整除，故
+ \[
+      \frac{g(z')}{p^r}\equiv
+       \frac{g(z)}{p^r}+b\,\frac{g'(z)}{p^t}\pmod p .
+ \]
+ 系数 \(g'(z)/p^t\) 是单位，可选 \(b\) 使右端为零。又 \(r-t\ge t+1\)，故 \(g'(z')\equiv g'(z)\bmod p^{t+1}\)，导数赋值仍为 \(t\)。反复此步便得模 \(p^h\) 的一个根。注意，当 \(t>0\) 时，修正后的 \(z'\) 只保证模 \(p^{r-t}\) 与 \(z\) 同余，未必还代表原来模 \(p^r\) 的类。计数时只需对其余坐标的每种选法找到一个根。其余坐标共有 \(p^{(h-2t-1)(s-1)}\) 种选法，所得的解彼此不同。将这个数除以 \(p^{h(s-1)}\) 并取极限即得下界。
+\end{proof}
+
+若某一层的同余式无解，更高层也必无解，因为任何高层的解约化后都应给出这一层的解。此时相应的局部因子为零。要证明\cref{n2:prop:waring-euler}中的乘积严格为正，先用 \(\sigma_p(N)=1+O(p^{-1-\gamma})\) 处理大素数：因子充分接近 \(1\)，对数可绝对求和，尾部乘积严格为正。剩下的有限个因子可以逐个验证正性。若要对每个充分大的 \(N\) 用同一个误差界推出有解，还需要这些因子的下界与 \(N\) 无关。\secref{n2:sec:1805}将利用足够多的变量构造这种下界。

@@ -1,0 +1,162 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 24.2 局部条件与限制直积
+% 纲要位置：数论计划纲要.md，第 1155 行。
+
+\section{局部条件与限制直积}
+\label{n1:sec:2402}
+
+给定一个整体一次类，可以在每个位置取它的限制。要把这些限制收在同一个群里，先看一个固定的整体类在几乎所有位置的限制是否都为零。
+
+\ProseParagraphBreak
+
+取由 \(\mathbb Q(i)/\mathbb Q\) 给出的二次特征。它在每个奇素数处都无分歧，也就是在惯性群上为零。但若 \(p\equiv3\bmod4\)，算术 Frobenius 把 \(i\) 送到 \(-i\)，所以它在整个局部 Galois 群上的限制并非零。由\cref{n1:thm:chebotarev-dirichlet}，这样的素数有无穷多个。因而要让这个整体特征的所有限制都落在同一个局部化群里，不能要求非零分量只有有限个。对一次上同调，本节改用限制直积，只要求几乎所有分量限制到惯性群后为零。
+
+% 纲要位置：数论计划纲要.md，第 1157 行。
+\subsection{未分歧上同调}
+\label{n1:subsec:2402:01}
+
+设 \(F\) 为非 Archimedes 局部域，剩余域 \(k\) 有 \(q\) 个元素。记 \(G_F\) 的惯性群为 \(I\)，商群为 \(\Gamma=G_k\simeq\widehat{{}\mathbb Z}\)，取算术 Frobenius \(\varphi:x\mapsto x^q\) 为拓扑生成元。在有限离散 \(G_F\)-模 \(M\) 上，若 \(I\) 的作用平凡，称 \(M\) 在此处无分歧。即使模本身在此处分歧，仍可以问哪些一次上同调类限制到 \(I\) 后消失。
+
+\begin{theoremdefinition}\label{n1:prop:unramified-cohomology-frobenius}
+	设 \(M\) 为有限离散 \(G_F\)-模。其\term[weifenqishangtongdiao]{未分歧上同调}[unramified cohomology]在一次定义为
+	\[
+		H^1_{\mathrm{ur}}(F,M)=
+		\ker\bigl(H^1(F,M)\longrightarrow H^1(I,M)\bigr).
+	\]
+	\symidx{\(H^1_{\mathrm{ur}}(F,M)\)：限制到惯性群后消失的一次上同调类}膨胀与在 \(\varphi\) 处取值给出
+	\[
+		H^1_{\mathrm{ur}}(F,M)\simeq H^1(\Gamma,M^I)
+		\simeq M^I/(\varphi-1)M^I .
+	\]
+	对任一有限离散 \(\Gamma\)-模 \(A\)，还有 \(H^2(\Gamma,A)=0\)。
+\end{theoremdefinition}
+\begin{proof}
+	第一个同构来自\cref{n1:thm:inflation-restriction-one}。对 \(\Gamma\)-模 \(A=M^I\)，连续一次余圈由 \(a=c(\varphi)\) 确定，因为余圈恒等式决定其在 \(\varphi\) 的所有整数次幂上的值，而这些幂稠密。反过来，取 \(d\ge1\) 使 \(\varphi^d\) 在 \(A\) 上恒等，再取正整数 \(n\) 使 \(nA=0\)。有
+	\[
+		(1+\varphi+\cdots+\varphi^{dn-1})a
+		=n(1+\varphi+\cdots+\varphi^{d-1})a=0 .
+	\]
+	故任意 \(a\in A\) 已能定义在 \(dn\) 阶循环商上的余圈。在 \(\varphi\) 处，一次余边界取到的值恰为 \((\varphi-1)A\)。
+
+	再设 \(A\) 为任意有限离散 \(\Gamma\)-模，取 \(n\ge1\) 使 \(nA=0\)。由\cref{n1:thm:continuous-cohomology-colimit}，\(H^2(\Gamma,A)\) 的任一类来自某个循环商 \(C_d\)，可取 \(\varphi^d\) 在 \(A\) 上恒等。在 \(H^2(C_d,A)\) 的群扩张描述中（\cref{n1:prop:factor-set-extensions}），取生成元的提升 \(t\)，则 \(t^d=b\in A^\varphi\)。拉回到 \(C_{dn}\) 后，其生成元的相应提升的 \(dn\) 次幂为 \(nb=0\)（在 \(A\) 中用加法）。这个提升于是给出 \(C_{dn}\) 的群截面，膨胀类为零。有限层的每个二次类都在后续某层消失，故直极限为零。
+\end{proof}
+
+当 \(n\) 与 \(k\) 的特征互素时，全部 \(n\) 次单位根都属于最大无分歧扩张 \(F^{\mathrm{nr}}\)。事实上，在某个有限剩余域扩张内，\(X^n-1\) 分裂且没有重根，把这些根提升到相应的无分歧域即可。同样，\(F^{\mathrm{nr}}\) 中的每个单位都属于某个有限无分歧扩张。再作有限无分歧扩张，可在剩余域中为它开 \(n\) 次根，继而提升成单位的 \(n\) 次根。因为 \(I=G_{F^{\mathrm{nr}}}\)，\(a\in F^\times\) 的 Kummer 类未分歧当且仅当 \(a\) 在 \(F^{\mathrm{nr}}\) 中是 \(n\) 次幂。这又等价于 \(n\mid v_F(a)\)。特别地，
+\begin{equation}\label{n1:eq:kummer-unramified-units}
+	H^1_{\mathrm{ur}}(F,\mu_n)=
+	\mathcal O_F^\times/\mathcal O_F^{\times n}
+	\ \subseteq\ F^\times/F^{\times n}.
+\end{equation}
+这里用到 \(F^{\mathrm{nr}}\) 的值群仍为 \(\mathbb Z\)。若 \(v_F(a)=nj\)，乘以统一化元的 \(-nj\) 次幂即可取到单位代表。
+
+% 纲要位置：数论计划纲要.md，第 1158 行。
+\subsection{未分歧子群的正交补}
+\label{n1:subsec:2402:02}
+
+设 \(K\) 为整体域，\(M\) 为有限连续 \(G_K\)-模，\(n\) 为其指数。若 \(K\) 的特征为 \(p>0\)，假设 \(p\nmid n\)。有限多个位置之外，\(M\) 无分歧，并且剩余特征与 \(n\) 互素。前一条是因为 \(G_K\) 在 \(M\) 上的作用经过某个有限 Galois 扩张，而有限可分扩张只在有限多个位置分歧。在满足这两条的非 Archimedes 位置，\(M^D=\operatorname{Hom}(M,\mu_n)\) 也无分歧。局部对偶将两边的未分歧条件联系起来。
+
+\begin{proposition}\label{n1:prop:unramified-local-annihilators}
+	设 \(F\) 为非 Archimedes 局部域，\(M\) 为其上的有限无分歧模，且 \(M\) 的指数 \(n\) 与剩余特征互素。在 \(H^1(F,M)\) 和 \(H^1(F,M^D)\) 的局部 Tate 配对下，两边的未分歧子群互为正交补。
+\end{proposition}
+\begin{proof}
+	两个未分歧类都从 \(\Gamma=G_F/I\) 上的类膨胀而来。先在 \(\Gamma\) 上取杯积，再通过 \(M\otimes M^D\to\mu_n\) 求值，所得项属于 \(H^2(\Gamma,\mu_n)=0\)，故膨胀到局部群后也是零。这说明两边的未分歧子群互相正交。要证明它们恰好互为正交补，只需比较其中一边的未分歧子群的指数与另一边未分歧子群的阶。下面用限制到惯性群的映射计算这个指数。
+
+	固定统一化元 \(\pi\)，取 \(\alpha^n=\pi\)。惯性群在 \(\mu_n\) 上平凡，故 \(t_n(\sigma)=\sigma(\alpha)/\alpha\) 是 \(I\to\mu_n\) 的同态。\(\pi\) 在 \(F^{\mathrm{nr}}\) 上的赋值为一，由 Kummer 同构知这个特征的阶为 \(n\)，因而它是满射。每个连续同态 \(I\to M\) 都唯一地经过 \(t_n\)。为看清这一点，先取 \(d\mid n\)。由\cref{n1:prop:kummer-connecting-isomorphism}和前面对单位的计算，
+	\[
+		\operatorname{Hom}_{\mathrm{cts}}(I,\mu_d)
+		\simeq (F^{\mathrm{nr}})^\times/(F^{\mathrm{nr}})^{\times d}
+		\simeq\mathbb Z/d\mathbb Z .
+	\]
+	可用 \(\alpha^{n/d}\) 作 \(\pi\) 的一个 \(d\) 次根，所以生成元 \([\pi]\) 给出的特征就是 \(t_n^{\,n/d}\)。选定本原 \(n\) 次单位根，将 \(M\) 的底群分解成循环群并把每个 \(d\) 阶因子识别为 \(\mu_d\)。于是每个分量都经 \(t_n\) 分解，唯一性来自 \(t_n\) 的满射性。
+
+	刚才的分解只针对底群。要看 Galois 作用，注意若 \(g\in G_F\)，则 \(g\alpha/\alpha\in\mu_n\) 被 \(I\) 固定，故 \(t_n(g\sigma g^{-1})=g(t_n(\sigma))\)。因此所得同构 \(H^1(I,M)\simeq\operatorname{Hom}(\mu_n,M)\) 保持 \(\Gamma\) 的作用。
+
+	置 \(D=\operatorname{Hom}(\mu_n,M)\)。复合 \(f\circ h\)，其中 \(h\in D,\ f\in M^D\)，是 \(\mu_n\) 上取某个 \(j\) 次幂的自同态。以 \(j/n\bmod\mathbb Z\) 为配对值，就得到 \(D\) 与 \(M^D\) 之间的 \(\Gamma\)-不变完美配对。事实上，设 \(\zeta_n\) 是本原 \(n\) 次单位根，\(z\) 生成 \(M\) 的一个 \(d\) 阶循环直和因子。只看这个因子的贡献，写 \(h(\zeta_n)=az,\ f(z)=\zeta_n^{bn/d}\)，则配对值正是 \(ab/d\bmod\mathbb Z\)。由于配对在 \(\varphi\) 下不变，\((\varphi-1)M^D\) 的正交补恰是 \(D^\varphi\)。因此 \(D^\varphi\) 对偶于 \(M^D/(\varphi-1)M^D\)。由\cref{n1:thm:inflation-restriction-one}及 \(H^2(\Gamma,M)=0\)，有
+	\[
+		0\longrightarrow H^1_{\mathrm{ur}}(F,M)
+		\longrightarrow H^1(F,M)\longrightarrow D^\varphi\longrightarrow0 .
+	\]
+	这就证明 \(H^1_{\mathrm{ur}}(F,M)\) 的指数等于 \(\lvert H^1_{\mathrm{ur}}(F,M^D)\rvert\)。由\cref{n1:thm:finite-local-tate-duality}，一个子群的正交补的阶等于它的指数，故已知的包含给出等号。
+\end{proof}
+
+这个结论也是\cite[第~I~章定理~2.6]{Milne-ADT}的有限系数情形。若在数域的某个位置，剩余特征整除 \(n\)，\secref{n1:sec:2401}的局部对偶仍然成立。不过证明中把单位的 \(n\) 次根从剩余域提升到无分歧扩张的一步，需要 \(n\) 在剩余域可逆。因此这时要另算未分歧子群的正交补。
+
+\begin{example}\label{n1:exm:unramified-cubes-two-seven}
+	对 \(M=\mu_3\)，其对偶是常值模 \(\mathbb Z/3\mathbb Z\)。在 \(F=\mathbb Q_2\) 上，算术 Frobenius 对 \(\mu_3\) 取平方，故 \(\varphi-1\) 在 \(\mu_3\) 上可逆，\(H^1_{\mathrm{ur}}(F,\mu_3)=0\)。每个二进单位都是立方，因为其模 \(2\) 的立方根 \(1\) 是单根。故 \(F^\times/F^{\times3}\) 由 \(2\) 生成且阶为三。对偶侧的未分歧特征有三个，已占满整个 \(H^1(F,\mathbb Z/3\mathbb Z)\)。
+
+	在 \(\mathbb Q_7\) 上，Frobenius 固定 \(\mu_3\)，未分歧子群的阶为三。在 \(\mathbb F_7^\times\) 中，非零立方只有 \(1,-1\)，而主单位由 Hensel 引理都是立方。故 \(2\) 的单位类生成未分歧子群。再添入 \(7\) 的赋值类便得到整个九阶的立方类群。对偶侧也有九个特征，其中三个在惯性群上平凡，恰好湮灭 \(2\) 的单位类。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1159 行。
+\subsection{限制直积的拓扑}
+\label{n1:subsec:2402:03}
+
+取由有限多个位置组成的集合 \(S_0\)，使它包含所有 Archimedes 位置、\(M\) 分歧的位置以及剩余特征整除 \(n\) 的位置。记 \(H_v^i(M)\) 为\secref{n1:sec:2401}约定的局部群，在实、复位置取 Tate 修正。对 \(v\notin S_0\)，令 \(U_v^i(M)\) 为从剩余域的 \(H^i(k_v,M)\) 膨胀到 \(H_v^i(M)\) 的像。由\cref{n1:prop:unramified-cohomology-frobenius}，
+\[
+	U_v^0(M)=H_v^0(M),\qquad
+	U_v^1(M)=H^1_{\mathrm{ur}}(K_v,M),\qquad U_v^2(M)=0 .
+\]
+
+\begin{definition}\label{n1:def:restricted-local-cohomology}
+	设 \(0\le i\le2\)。用 \(P^i(K,M)\) 表示各局部群 \(H_v^i(M)\) 关于 \(U_v^i(M)\) 的限制直积，即所有满足 \(x_v\in U_v^i(M)\) 对几乎所有 \(v\) 成立的族 \(x=(x_v)_v\)。\symidx{\(P^i(K,M)\)：各位置上同调群关于未分歧像的限制直积}对每个包含 \(S_0\) 的有限集 \(S\)，令
+	\[
+		B_S^i(M)=\prod_{v\in S}H_v^i(M)\times
+		\prod_{v\notin S}U_v^i(M).
+	\]
+	限制直积的拓扑规定这些子群均为开子群，并在每个子群上取有限离散群的乘积拓扑。
+\end{definition}
+
+这些子群的并就是 \(P^i(K,M)\)。若 \(S\subseteq T\)，在新增的有限多个位置，\(U_v^i(M)\) 是离散群 \(H_v^i(M)\) 的开子群，所以两种乘积拓扑相容。每个 \(B_S^i(M)\) 都是紧群，从而 \(P^i(K,M)\) 是局部紧 Hausdorff 交换群。这是\cref{n1:prop:restricted-products-locally-compact}中的构造在有限局部群上的应用。特别地，
+\[
+	P^0(K,M)=\prod_v H_v^0(M),\qquad
+	P^2(K,M)=\bigoplus_v H_v^2(M).
+\]
+\(P^0(K,M)\) 是一族有限离散群的直积，因而是紧群。\(P^2(K,M)\) 中零元本身是开集，所以它是离散群。在一次上同调中，未分歧类往往非零，节首的二次特征就在无穷多个位置有非零分量。
+
+\ProseParagraphBreak
+
+对局部紧交换群 \(X\)，它到 \(\mathbb R/\mathbb Z\) 的连续特征组成的群称为它的\term[Pontryaginduiou]{Pontryagin 对偶}[Pontryagin dual]，记为 \(X^\vee\)，取紧开拓扑。\footnote{庞特里亚金（\OriginalName{Лев Семёнович Понтрягин}，Lev Semyonovich Pontryagin，1908--1988），苏联数学家，研究局部紧交换群及其特征群之间的对偶。}若 \(nX=0\)，每个特征的值都在 \(\tfrac1n\mathbb Z/\mathbb Z\) 中，故有限群情形与\hyperref[n1:sec:2401]{上一节}的记号一致。
+
+\begin{proposition}\label{n1:prop:restricted-cohomology-duality}
+	对上述整体域 \(K\)、有限模 \(M\) 及 \(0\le i\le2\)，对局部 Tate 配对求和
+	\begin{equation}\label{n1:eq:restricted-cup-invariant-sum}
+		(x,y)\longmapsto \sum_v\langle x_v,y_v\rangle_v ,
+		\qquad x\in P^i(K,M),\quad y\in P^{2-i}(K,M^D),
+	\end{equation}
+	给出拓扑群同构 \(P^{2-i}(K,M^D)\simeq P^i(K,M)^\vee\)。这里右侧取连续特征，并赋予紧开拓扑。
+\end{proposition}
+\begin{proof}
+	在 \(v\notin S_0\)，\(U_v^i(M)\) 和 \(U_v^{2-i}(M^D)\) 互为正交补。一次情形是\cref{n1:prop:unramified-local-annihilators}，另外两次由 \(U_v^0=H_v^0,\ U_v^2=0\) 和局部完美性得出。因此对给定的 \(x,y\)，和式中只有有限项非零。固定 \(y\)，取 \(S\) 大到使 \(y\in B_S^{2-i}(M^D)\)。与 \(y\) 的配对在 \(S\) 内分量全为零、在 \(S\) 外分量均属于 \(U_v^i(M)\) 的开子群上消失，故为连续特征。
+
+	反过来，取 \(P^i(K,M)\) 上的一个连续特征 \(\chi\)。因 \(n\) 消去全群，\(\chi\) 的值都在有限群 \(\tfrac1n\mathbb Z/\mathbb Z\) 中，其核为开集。将 \(\chi\) 限制到每个坐标子群，由局部对偶唯一确定 \(y_v\in H_v^{2-i}(M^D)\)。由核的开性，可取有限的 \(S\supseteq S_0\)，使 \(\chi\) 在 \(S\) 外所有 \(U_v^i(M)\) 的乘积上为零（其余分量取零）。于是对 \(v\notin S\)，有 \(y_v\in U_v^{2-i}(M^D)\)。由这些 \(y_v\) 定义的和式在每个有限支集的族上与 \(\chi\) 一致。截取有限坐标可在每个 \(B_T^i(M)\) 中逼近任意元素，故连续性给出两者相等。
+
+	最后，特征的值都在有限群 \(\tfrac1n\mathbb Z/\mathbb Z\) 中。取 \(\mathbb R/\mathbb Z\) 中一个只含该群零元的小邻域，要求特征把一个紧集送入此邻域，就等于要求它在这个紧集上恒为零。任一紧集都落在某个 \(B_S^i(M)\) 中，因为这些群组成有向的开覆盖。因此各 \(B_S^i(M)\) 的零化子构成特征群在紧开拓扑下的一组零邻域基。在上述双射下，这个零化子由 \(S\) 内分量全为零、\(S\) 外分量属于 \(U_v^{2-i}(M^D)\) 的族组成。它们恰是 \(P^{2-i}(K,M^D)\) 在零处的一组邻域基，故双射保持两边的拓扑。若固定第一项而让第二项变化，同样的论证给出 \(P^i(K,M)\simeq P^{2-i}(K,M^D)^\vee\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1160 行。
+\subsection{扩大例外集}
+\label{n1:subsec:2402:04}
+
+把 \(w\notin S\) 加入例外集后，该处从只能取未分歧像 \(U_w^i(M)\)，变为可以取整个 \(H_w^i(M)\)。其余位置的条件保持原样，所以紧开子群的商就由 \(w\) 处新允许的陪集组成。对 \(S_0\subseteq S\subseteq T\) 且 \(T\) 有限的一般情形，逐坐标取商即得
+\begin{equation}\label{n1:eq:restricted-cohomology-change-S}
+	B_T^i(M)/B_S^i(M)\simeq
+	\prod_{v\in T\setminus S}H_v^i(M)/U_v^i(M).
+\end{equation}
+右侧的任意元素都可在这些位置取代表、在其余位置补零，所以映射是满射。核恰是先前的子群。若把起初选定的例外集 \(S_0\) 扩大，原来每个 \(S\) 与新集合取并，就得到一个包含它们二者的有限集，所以限制直积及其拓扑都相同。例如在 \(\mathbb Q\) 上取 \(M=\mu_3\)，将 \(7\notin S\) 加入 \(S\) 时，一次群新增的商由 \(7\) 的赋值类生成，阶为三。
+
+\begin{proposition}\label{n1:prop:global-localization-restricted-product}
+	设 \(S\supseteq S_0\) 是由有限多个位置组成的集合，\(K_S\) 为 \(K\) 在 \(S\) 外无分歧的最大 Galois 扩张，\(G_{K,S}=\operatorname{Gal}(K_S/K)\)。对 \(0\le i\le2\)，有相容的局部化映射
+	\[
+		H^i(G_{K,S},M)\longrightarrow B_S^i(M).
+	\]
+	随着 \(S\) 扩大，源群间取膨胀，目标间取包含。对所有这样的 \(S\) 取直极限，得到 \(H^i(K,M)\longrightarrow P^i(K,M)\)。特别地，在一次，\(H^1(G_{K,S},M)\) 经膨胀恰好对应于 \(S\) 外处处未分歧的整体类。
+\end{proposition}
+\begin{proof}
+	\(M\) 的作用经过 \(G_{K,S}\)。选定各位置上方的嵌入以取分解群。对 \(v\notin S\)，自然同态 \(G_{K_v}\to G_{K,S}\) 在惯性群上平凡，故从它拉回的类属于 \(U_v^i(M)\)。对实、复位置，零次限制之后再取 Tate 商。若 \(S\subseteq T\)，则 \(G_{K,T}\to G_{K,S}\) 为满射，沿它拉回再限制到 \(G_{K_v}\)，就是原先的局部限制。
+
+	由\cref{n1:thm:continuous-cohomology-colimit}，任一整体类都来自某个有限 Galois 商。把对应扩张的分歧位置并入 \(S\)，就得到 \(\varinjlim_S H^i(G_{K,S},M)\to H^i(K,M)\) 的满射性。若某一层的余圈膨胀后成为余边界，给出该余边界的连续余链也经某个有限商分解。再将这个商对应扩张的分歧位置并入 \(S\)，原来的类就已在新层变成零，故又有单射性。
+
+	在一次，设整体余圈 \(c\) 的类在 \(S\) 外未分歧。那些位置的惯性群在 \(M\) 上平凡，其一次余边界为零，所以 \(c\) 在这些惯性群上都取零。群同态 \(g\mapsto(c(g),g|_M)\) 从 \(G_K\) 映入有限半直积 \(M\rtimes\operatorname{Aut}(M)\)，其核包含所有这些惯性群及其闭正规包。这个闭正规包正是 \(\operatorname{Gal}(K^{\mathrm{sep}}/K_S)\)，所以 \(c\) 来自 \(G_{K,S}\)。一次膨胀的单射性由\cref{n1:thm:inflation-restriction-one}给出。
+\end{proof}
+
+对一个整体类，可以选有限集 \(S\)，使它在 \(S\) 外的每个局部化都属于未分歧子群。用 \(B_S^i(M)\) 记录这些局部化时，\(S\) 外非零的分量仍然保留。\hyperref[n1:sec:2403]{下一节}将局部化与对偶模的局部化逐处配对，再把得到的值相加，检验给定的一族局部类能否来自同一个整体类。

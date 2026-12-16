@@ -1,0 +1,107 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 27.1 半稳定模性提升
+
+\section{半稳定模性提升}
+\label{n3:sec:2701}
+
+在好约化的素数 \(q\) 处给椭圆曲线 \(E\) 数点，可以算出 \(a_q(E)=q+1-\#E(\mathbb F_q)\)。若 \(E\) 有模性，同一个权二新形式就在每个这样的素数处给出本征值 \(a_q(E)\)。为了建立这个对应，我们先把点数写成一个 \(p\) 进表示的 Frobenius 迹。随后从 \(E[p]\) 出发，说明怎样由模 \(p\) 的本征系统得到与整个 Tate 模相符的新形式。
+
+\subsection{椭圆曲线与权二新形式}
+\label{n3:subsec:2701:01}
+
+设 \(E/\mathbb Q\) 是导子为 \(N_E\) 的椭圆曲线。\symidx{\(N_E\)：椭圆曲线 \(E\) 的导子}在每个好约化素数 \(q\) 处，令 \(a_q(E)\coloneqq q+1-\#E(\mathbb F_q)\)。若存在定义在 \(\mathbb Q\) 上从模曲线 \(X_0(N_E)\) 到 \(E\) 的非常值态射，就称 \(E\) 具有\term[moxing]{模性}[modularity of an elliptic curve]。把有理尖点 \(\infty\) 的像平移到原点，这个态射就通过 Jacobian \(J_0(N_E)\) 到 \(E\) 的满同态分解。反过来，把这样的满同态与 \(P\mapsto[P-\infty]\) 复合，得到的态射必非常值，因为这些除子类生成 Jacobian。按新形式分解 \(J_0(N_E)\)，与 \(E\) 对应的便是一个权二、平凡特征、系数域为 \(\mathbb Q\) 的归一化新形式 \(f\)，其层数正好是 \(N_E\)。这里层数等于曲线导子用到新形式因子的导子公式，见\cite[定理~1.52、命题~1.53、命题~3.20]{DarmonDiamondTaylor1995Fermat}。
+
+\ProseParagraphBreak
+
+固定素数 \(p\)。写 \(T_pE=\varprojlim_n E[p^n](\overline{\mathbb Q})\)、\(V_pE=T_pE\otimes_{\mathbb Z_p}\mathbb Q_p\)，过渡映射为乘以 \(p\)。在 \(q\nmid pN_E\) 处，算术 Frobenius 作用在 \(V_pE\) 上的特征多项式是
+\[
+                    X^2-a_q(E)X+q .
+\]
+另一方面，按\cref{n3:thm:newform-galois-construction}，权二、平凡特征的新形式 \(f\) 在层数和 \(p\) 以外也给出这个形状的多项式，中间系数用 \(a_q(f)\) 代替 \(a_q(E)\)。若 \(E\) 与新形式的椭圆曲线因子 \(A_f\) 同源，则同源在 \(V_p\) 上诱导同构，故对每个 \(p\) 都有 \(V_pE\simeq V_{f,\lambda}\)，这里 \(\lambda\) 是系数域在 \(p\) 上方的素位，并在需要时扩张系数。
+
+\ProseParagraphBreak
+
+反向判断只须比较一个 \(p\)。设 \(V_pE\) 与某个权二新形式的 \(V_{f,\lambda}\) 同构。比较行列式可知 \(f\) 的特征平凡。比较迹，又有 \(a_q(f)=a_q(E)\in\mathbb Z\) 对几乎所有 \(q\) 成立。因此 \(f\) 的每一个系数域共轭与 \(f\) 在几乎所有素数处的本征值都相同。由新形式的重数一定理，所有这些共轭都等于 \(f\)，故其系数域就是 \(\mathbb Q\)。这时 \(A_f\) 的维数为一，其 \(p\) 进表示与 \(V_pE\) 同构。Faltings 同源定理推出 \(A_f\) 与 \(E\) 在 \(\mathbb Q\) 上同源，因而 \(E\) 具有模性。这就从一个 \(p\) 处的同构恢复了曲线的模性，也说明同一个 \(f\) 随后适用于每一个素数。该判据见\cite[命题~3.20]{DarmonDiamondTaylor1995Fermat}。
+
+\subsection{剩余模性和特征零模性}
+\label{n3:subsec:2701:02}
+
+设 \(K/\mathbb Q_p\) 是有限扩张，\(\mathcal O\) 是其整数环，\(\varpi\) 是统一化元，\(k=\mathcal O/(\varpi)\)。给定连续表示 \(\rho:G_{\mathbb Q}\to\mathrm{GL}_2(K)\)，选取稳定格 \(T\) 后便可在 \(T/\varpi T\) 上约化。在比较不同格的约化时取半单化，所得同构类记作 \(\bar\rho\)。此后只对不可约的 \(\bar\rho\) 使用提升定理，此时格的约化本身已经不可约。对 \(E\) 取格 \(T_pE\)，模 \(p\) 的表示就是 \(E[p]\)。
+
+\ProseParagraphBreak
+
+若存在一个归一化权二新形式 \(g\) 和一个 \(p\) 上方的素位 \(\lambda\)，使 \(\bar\rho\) 与 \(\bar\rho_{g,\lambda}\) 扩张到共同剩余域后同构，就称 \(\bar\rho\) 具有\term[shengyumoxing]{剩余模性}[residual modularity]。若 \(\rho\) 本身在扩张特征零系数后与某个 \(V_{f,\lambda'}\) 同构，则说 \(\rho\) 具有模性。由\cref{n3:prop:frobenius-dense-comparison,n3:thm:brauer-nesbitt-comparison}，两种同构都可用几乎所有好素数处的 Frobenius 特征多项式比较半单化。对剩余模性，将特征多项式的系数模相应素位约化，再在共同剩余域中比较；对特征零模性，则在共同的 \(p\) 进系数域中比较。
+
+\ProseParagraphBreak
+
+为什么提升后允许换一个新形式？在层 \(57\) 的\cref{n3:exm:level57-hecke-order}中，两个权二新形式有相同的模 \(3\) 本征系统，在 \(2\) 处的本征值却分别为 \(1\) 和 \(-2\)。它们模 \(3\) 相等，模 \(9\) 已经不同。一个剩余本征系统因而可以属于几个不同的特征零新形式。给定 \(\rho\) 后，要确定的是其中是否有一个新形式恢复 \(\rho\) 在各好素数处的全部迹。
+
+\subsection{权二提升的局部条件}
+\label{n3:subsec:2701:03}
+
+以下设 \(p\) 为奇素数，记 \(\chi_p\) 为 \(p\) 进分圆特征，写 \(G_q\) 和 \(I_q\) 分别表示素数 \(q\) 处的分解群和惯性群。对 \(E\) 的表示，Weil 配对把 \(\bigwedge^2T_pE\) 与 \(\mathbb Z_p(1)\) 等同，从而 \(\det V_pE=\chi_p\)。特别地，复共轭 \(c\) 的行列式为 \(-1\)，即此表示是奇的。约化到 \(k\) 后，\(c^2=1\) 且行列式仍是 \(-1\)，故 \(c\) 有两条在 \(k\) 上定义、特征值分别为 \(1,-1\) 的直线。如果 \(\bar\rho\) 在 \(\bar k\) 上有不变直线，它必是这两条直线之一，于是早已在 \(k\) 上给出不变直线。因此在这里，只要在 \(k\) 上证得不可约，就已经证得绝对不可约。要使用提升定理，下面还须验证 (E[p]) 的不可约性。
+
+\ProseParagraphBreak
+
+若 \(E/\mathbb Q\) 在每个有限素数处都有好约化或乘法约化，就称 \(E\) 是半稳定椭圆曲线。先看 \(q\ne p\)。好约化时 \(I_q\) 在 \(T_pE\) 上作用平凡。乘法约化时，至多作无分歧二次扩张即得分裂的 Tate 曲线。由 Tate 参数化得到的格含有子模 \(\mathbb Z_p(1)\)，相应的商为 \(\mathbb Z_p\)，非分裂时两项再同时扭以一个无分歧二次特征。由于添加 \(p\) 幂次单位根在 \(q\) 处只产生无分歧扩张，这两个秩一项上的惯性作用都平凡。在适当的同一组基下，各惯性元素 \(\sigma\) 因而都作用为
+\[
+                     \begin{pmatrix}1&t_q(\sigma)\\0&1\end{pmatrix}.
+\]
+其中 \(t_q(\sigma)\) 可能是 \(p\) 的倍数。故特征零表示可以有分歧，而约化模 \(p\) 后分歧却消失。
+
+\ProseParagraphBreak
+
+在 \(p\) 处需要另一种整条件。设二维表示的行列式在 \(I_p\) 上等于 \(\chi_p\)。下文说一个 \(G_p\)-稳定的格 \(T\) 满足\term[quanerbanwendingtiaojian]{权二半稳定条件}[semistable condition in weight two]，是指满足下述两种条件之一，参见\cite[第~2.4~节、引理~2.22]{DarmonDiamondTaylor1995Fermat}。
+\begin{enumerate}
+ \item 有限平坦情形。\(T\) 的每个有限离散 \(G_p\)-商，作为 \(\mathbb Z_p[G_p]\)-模，都同构于某个 \(\mathbb Z_p\) 上有限平坦群概形的几何泛纤维点群。若 \(E\) 在 \(p\) 处有好约化，椭圆整模型上乘 \(p^n\) 的核给出 \(T_pE/p^nT_pE\) 的有限平坦模型。一般有限离散商是其中某一层的商，而这类模在取商时仍有有限平坦模型，所用的取商性质见引理~2.22。
+ \item \term[putongtiaojian]{普通条件}[ordinary condition]。\(T\) 有 \(G_p\)-稳定的秩一子格，商也是自由秩一模，\(I_p\) 在子格上按 \(\chi_p\) 作用，在商上作用平凡。若 \(E\) 在 \(p\) 处有乘法约化，由 Tate 参数化的正合列就得到这条秩一过滤。非分裂情形的无分歧扭曲仍不改变惯性作用。
+\end{enumerate}
+这两种情况可以重合，例如 \(E\) 在 \(p\) 处的约化良好且普通时，\(T_pE\) 同时满足两项。半稳定椭圆曲线的格及其约化所满足的局部条件见\cite[命题~2.23]{DarmonDiamondTaylor1995Fermat}。
+
+\subsection{半稳定模性提升定理}
+\label{n3:subsec:2701:04}
+
+\begin{theorem}\label{n3:thm:semistable-weight-two-lift}
+ 设 \(p\) 为奇素数，\(\rho:G_{\mathbb Q}\to\mathrm{GL}_2(\mathcal O)\) 连续，在有限多个素数以外无分歧，且 \(\det\rho=\chi_p\)。假设其剩余表示绝对不可约并具有剩余模性。在每个 \(q\ne p\) 处，假设可取一组基，使全部惯性元素都作用为上三角矩阵，两个对角元均为 \(1\)。在 \(p\) 处，假设表示的格满足上述权二半稳定条件。则存在平凡特征的权二新形式 \(f\)，使 \(\rho\otimes_{\mathcal O}K\) 在扩张系数后与 \(V_{f,\lambda}\) 同构。
+\end{theorem}
+
+下面从一般局部条件下的环同构推出此定理。所用的外部结果是\cite[第~2.7~节、定义~3.25、定理~3.42]{DarmonDiamondTaylor1995Fermat}；由它得到的提升结论即该文的推论~3.46。
+
+\begin{proof}
+ 先收集所有这样的素数 \(q\ne p\)：\(\bar\rho\) 在 \(q\) 处无分歧，\(\rho\) 在 \(q\) 处有分歧。将这些素数组成的集合记为 \(\Sigma\)。若 \(\bar\rho\) 在 \(p\) 处有限平坦而 \(\rho\) 在该处只满足普通条件，还把 \(p\) 放入 \(\Sigma\)。此时 \(\bar\rho\) 在 \(p\) 处也满足普通条件，因为格的秩一过滤可以约化。这样选的 \(\Sigma\) 是有限集，且其中各素数都属于所引文献的定义~3.25 允许放宽条件的素数。在 \(\Sigma\) 之外，\(\rho\) 保持了剩余表示的无分歧条件，在 \(p\notin\Sigma\) 且剩余表示有限平坦时也保持了有限平坦条件。连同行列式及惯性矩阵的假设，这正说明 \(\rho\) 是第~2.7~节所规定的 \(\Sigma\) 型提升。
+
+ 为应用环同构，还须核对\hyperref[n3:ch:26]{上一章}出现的二次域限制条件。此处剩余行列式是模 \(p\) 分圆特征，在 \(p\) 处满足半稳定条件。在 \(q\ne p\) 处，野惯性在幺单剩余像上作用平凡，驯惯性的 pro-\(p\) 商是拓扑循环群，故其有限像为循环群。由于每个非单位的二阶幺单矩阵在特征 \(p\) 中阶为 \(p\)，惯性像的阶整除 \(p\)。在这些条件及给定的剩余模性下，\cite[引理~3.24]{DarmonDiamondTaylor1995Fermat}保证剩余表示限制到 \(\mathbb Q(\sqrt{(-1)^{(p-1)/2}p})\) 后仍绝对不可约。
+
+ 由形变环的通用性质，\(\rho\) 对应于局部同态 \(R_\Sigma\to\mathcal O\)。定理~3.42 断言，剩余表示具有上述模性及局部性质时，\(R_\Sigma\to\mathbb T_\Sigma\) 是同构，其中 \(\mathbb T_\Sigma\) 由相应权二新形式的 Hecke 本征值构成。因此得到 \(\mathbb T_\Sigma\to\mathcal O\)，在有限多个素数以外把 \(T_q\) 送到 \(\operatorname{tr}\rho(\operatorname{Frob}_q)\)。扩张特征零系数使各本征值都落入系数域后，Hecke 代数分解为域的直积，每个因子对应一个本征系统。向一个域的同态在恰好一个因子的单位幂等元上取值 \(1\)，故上述同态由一个归一化新形式 \(f\) 的本征值给出。其特征平凡，也可由比较行列式得到。
+
+ 如此得到 \(\rho\) 与 \(V_{f,\lambda}\) 在几乎所有素数处相同的 Frobenius 特征多项式。由\cref{n3:prop:frobenius-dense-comparison,n3:thm:brauer-nesbitt-comparison}，二者的半单化同构。若 \(\rho\) 在扩张系数后有不变直线，用此直线与扩张后的格相交，所得饱和秩一子格模统一化元后仍是一条不变直线，这与 \(\bar\rho\) 绝对不可约矛盾。故这个半单化同构就是所求的表示同构。
+\end{proof}
+
+\cref{n3:thm:minimal-taylor-wiles-ring}给出的是 \(p\) 处有限平坦、其余各处保持最小分歧时的环同构。若本节选出的 \(\Sigma\) 非空，就要在放宽局部条件之后再次比较形变环与 Hecke 代数。即使 \(\Sigma\) 为空，若在 \(p\) 处只满足普通条件，也要用包含普通形变的版本。单从有限平坦最小层的等式不能得出这两步。
+
+\subsection{半稳定椭圆曲线的模性}
+\label{n3:subsec:2701:05}
+
+Wiles 证明了有理数域上的半稳定椭圆曲线都具有模性。其原文定理~0.4 用到他与 Taylor 共同完成的环同构，见\cite[第~448~页]{Wiles1995ModularElliptic}。要将刚证明的提升定理用于一条半稳定椭圆曲线，首先须证明某个素数处的剩余模性。对 \(p=3\)，Langlands--Tunnell 定理有如下推论：取值于 \(\mathrm{GL}_2(\mathbb F_3)\) 的连续表示只要是奇的且绝对不可约，就具有剩余模性。\footnote{罗伯特·费伦·朗兰兹（Robert Phelan Langlands，1936 年生），加拿大数学家。杰罗尔德·贝茨·滕内尔（Jerrold Bates Tunnell，1950--2022），美国数学家。}
+% 人物资料：https://publications.ias.edu/rpl
+% 人物资料：https://www.ams.org/journals/notices/202306/rnoti-p945.pdf
+为什么取 \(p=3\)？射影直线 \(\mathbb P^1(\mathbb F_3)\) 有四个点。射影群 \(\mathrm{PGL}_2(\mathbb F_3)\) 忠实地置换它们，而群的阶为 \((9-1)(9-3)/2=24\)，故它同构于可解群 \(S_4\)。线性群只多出一个标量核，因此也可解。这里用到一个群截面：按 \((1+\sqrt{-2})\) 约化给出的 \(\mathrm{GL}_2(\mathbb Z[\sqrt{-2}])\to\mathrm{GL}_2(\mathbb F_3)\) 有截面。将原表示与这个截面复合，就得到二维复表示。所得复表示的像与原表示的像同构，因而是有限可解群。约化就是原表示，因而抬起的复表示是奇的且不可约。Langlands--Tunnell 定理由此给出权一新形式，再由权一形式的模三迹和行列式取得一个权二的剩余本征系统。见\cite[注~3.6、定理~3.9、定理~3.14(a)~及其证明]{DarmonDiamondTaylor1995Fermat}。
+
+\begin{theorem}[Wiles]\label{n3:thm:semistable-elliptic-modularity}
+ 每条定义在 \(\mathbb Q\) 上的半稳定椭圆曲线都具有模性。
+\end{theorem}
+\begin{proof}
+ 若 \(E[3]\) 不可约，由奇性知它绝对不可约。刚才的模 \(3\) 定理给出其剩余模性。对 \(T_3E\) 应用\cref{n3:thm:semistable-weight-two-lift}，可知 \(V_3E\) 具有模性。由本节开头的判据，\(E\) 具有模性。
+
+ 设 \(E[3]\) 可约。此时 \(E[5]\) 必不可约。否则，两条 Galois 稳定直线分别对应一个阶为 \(3\) 和一个阶为 \(5\) 的稳定子群，它们之和就是一个阶为 \(15\) 的稳定循环子群。曲线连同这个子群决定 \(X_0(15)\) 的一个非尖有理点。对这条模曲线的有理点计算表明，它只有四个非尖有理点，都不来自半稳定椭圆曲线，见\cite[定理~3.48~的证明]{DarmonDiamondTaylor1995Fermat}。这与 \(E\) 半稳定矛盾。
+
+ 为取得 \(E[5]\) 的剩余模性，引用\cite[引理~3.49]{DarmonDiamondTaylor1995Fermat}：存在半稳定椭圆曲线 \(A/\mathbb Q\)，其 \(A[3]\) 不可约，且有 \(G_{\mathbb Q}\)-模同构 \(A[5]\simeq E[5]\)。引理的证明用 \(X(5)\) 的一个扭曲来参数化这些曲线，五阶挠点同构还要求保持 Weil 配对。原曲线给出一个有理点，而此扭曲的亏格为零，故此扭曲在 \(\mathbb Q\) 上同构于射影直线，有无穷多个有理点。另带有有理三阶循环子群的点来自一条亏格大于一的覆盖；由 Faltings 定理，这样只需排除有限多个点。其余点还可在五进拓扑中取得任意接近原曲线，从而保持五处半稳定。五以外各处的半稳定性也由引理保证。
+
+ 刚刚证过的第一种情形适用于 \(A\)，故 \(A\) 具有模性。于是 \(V_5A\) 来自权二新形式，约化后 \(A[5]\) 具有剩余模性。由同构可知 \(E[5]\) 也具有剩余模性。最后对原曲线的 \(T_5E\) 应用\cref{n3:thm:semistable-weight-two-lift}，得到 \(V_5E\) 的模性，从而得到 \(E\) 的模性。这一改换素数的论证称为\term[sanwujiqiao]{三五技巧}[three-five trick]。
+\end{proof}
+
+\begin{example}\label{n3:exm:modularity-conductor-thirty-seven}
+ 看曲线 \(E:y^2+y=x^3-x\)。由整 Weierstrass 方程算得 \(b_2=0,\ b_4=-2,\ b_6=1\)，故 \(c_4=48,\ \Delta=37\)。除 \(37\) 外各处都有好约化，在 \(37\) 处判别式赋值为一，模型已经极小。因 \(37\nmid c_4\)，该处是乘法约化，所以 \(E\) 半稳定，导子为 \(37\)。
+
+ 模 \(2\) 时，\(x=0,1\) 都使右端为零，两个 \(y\) 值也都满足 \(y^2+y=0\)。计入无穷远点，得到 \(\#E(\mathbb F_2)=5\)，故 \(a_2(E)=-2\)。于是 \(\operatorname{Frob}_2\) 在 \(E[3]\) 上的特征多项式是 \(X^2+2X+2\bmod 3\)。其判别式 \(-4\equiv2\bmod3\) 不是平方，故连这个元素都没有 \(\mathbb F_3\) 上的特征直线。由此可知 \(E[3]\) 不可约，再由奇性知它绝对不可约。现在直接在 \(3\) 处应用前面的证明就能得到层 \(37\) 的权二新形式，且它在 \(2\) 处的本征值恰为 \(-2\)。
+\end{example}

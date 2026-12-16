@@ -1,0 +1,128 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 25.1 整数算法的代价与核验
+% 纲要位置：数论计划纲要.md，第 1175 行。
+
+\section{整数算法的代价与核验}
+\label{n1:sec:2501}
+
+给定两个正整数，辗转相除可以求出它们的最大公因子。假如别人已经算出答案，怎样只核对一份简短的算式，就能确认这个答案？
+
+\ProseParagraphBreak
+
+以 \(55,34\) 为例。这是两个相邻的 Fibonacci 数，\(55-34=21\) 又是前一项。辗转相除时，余数要沿着这个数列一步步退回去，直到第八次除法才能除尽。若有人给出 \(13\cdot55-21\cdot34=1\)，验算这个等式就能确认两数互素，因为它们的每个公因子都整除左边，也就整除 \(1\)。
+
+% 纲要位置：数论计划纲要.md，第 1177 行。
+\subsection{Euclid 算法的位复杂度}
+\label{n1:subsec:2501:01}
+
+正整数 \(n\) 的二进制\term[weichang]{位长}[bit length]为 \(\ell(n)=1+\lfloor\log_2 n\rfloor\)，约定 \(\ell(0)=1\)。\symidx{\(\ell(n)\)：非负整数的二进制位长}逐位读写、比较和逻辑运算各计常数步，所得运算量称为\term[weifuzadu]{位复杂度}[bit complexity]。一条长除法的代价因参与运算的位数而异。
+
+\begin{proposition}\label{n1:prop:euclidean-bit-cost}
+	设 \(a>b\ge1\)，\(d=\gcd(a,b)\)。若 Euclid 算法共作 \(t\) 次带余除法（计入余数为零的末次），则
+	\[
+		a\ge F_{t+2}d,\qquad b\ge F_{t+1}d ,
+	\]
+	其中 \(F_0=0,F_1=1,F_{j+2}=F_{j+1}+F_j\)。两个界可以同时达到。用二进制长除法实现时，总代价为 \(O(\ell(a)^2)\) 位运算。
+\end{proposition}
+\begin{proof}
+	置 \(r_0=a,r_1=b\)，写 \(r_{i-1}=q_i r_i+r_{i+1}\)，其中 \(r_t=d,r_{t+1}=0\)。因 \(r_{t-1}>r_t=d\)，故 \(r_{t-1}=q_td\ge2d\)。在此之前，每一步都有 \(r_{i-1}\ge r_i+r_{i+1}\)。倒推即得 \(r_{t-j}\ge F_{j+2}d\)（\(0\le j\le t\)）。令末商为 \(2\)、此前各商全为 \(1\)，倒推就处处取等号。这说明相邻的 \term[fibonaccishulie]{Fibonacci 数}[Fibonacci numbers]为何出现在最坏情形中。\footnote{斐波那契（Leonardo Pisano，亦称 Fibonacci，约 1170 年生，1240 年后去世），意大利数学家，在《算盘书》中用繁殖问题给出了这一递推数列。}
+
+	由 \(F_{j+2}\ge2F_j\)（\(j\ge1\)），Fibonacci 数每隔两项至少翻一倍。因此由 \(b\ge F_{t+1}d\) 得 \(t=O(\ell(b))\)。但每次除法的位代价并不相同。记 \(L_i=\ell(r_i)\)（\(i\le t\)）。第 \(i\) 次除法时，先把 \(r_i\) 的最高位向左对齐 \(r_{i-1}\) 的最高位，之后每向右移一位便试商的一位。这样最多试 \(L_{i-1}-L_i+1\) 位，每次比较和减法花 \(O(L_{i-1})\) 位运算。用 \(L=\ell(a)\) 控制每次比较的代价，再将各次试商位数相加，得到
+	\[
+		O\!\left(L\sum_{i=1}^t(L_{i-1}-L_i+1)\right)
+		=O\bigl(L(L_0-L_t+t)\bigr)=O(L^2).\qedhere
+	\]
+\end{proof}
+
+节首的 \(55,34\) 就是 \(F_{10},F_9\)，逐步相除得到余数 \(21,13,8,5,3,2,1,0\)。这两个数同时达到了 \(t=8,d=1\) 时的下界。节首验算互素的方法也适用于一般的最大公因子。只要给出整数 \(d,u,v\)，验明 \(d>0\)、\(d\mid a\)、\(d\mid b\) 和 \(ua+vb=d\)，就能断定 \(d=\gcd(a,b)\)，因为每个公因子都整除 \(d\)。
+
+% 纲要位置：数论计划纲要.md，第 1178 行。
+\subsection{Kummer 进位定理}
+\label{n1:subsec:2501:02}
+
+设 \(m\) 为非负整数，\(p\) 为素数。要算 \(m!\) 中 \(p\) 的指数，可以直接使用 \(m\) 的 \(p\) 进制数字。记 \(s_p(m)\) 为 \(m\) 的 \(p\) 进制数字和，\(s_p(0)=0\)。\symidx{\(s_p(m)\)：\(p\) 进制数字和}写 \(m=\sum_{i\ge0}m_i p^i\)。在\cref{n1:thm:legendre-factorial}的第 \(j\) 项 \(\lfloor m/p^j\rfloor\) 中，数字 \(m_i\) 在 \(i\ge j\) 时贡献 \(m_i p^{i-j}\)。按数字 \(m_i\) 汇总，得到
+\begin{equation}\label{n1:eq:factorial-digit-sum}
+	v_p(m!)=\sum_{i\ge1}m_i(1+p+\cdots+p^{i-1})
+	=\frac{m-s_p(m)}{p-1}.
+\end{equation}
+
+将\eqref{n1:eq:factorial-digit-sum}用于 \(\binom{a+b}{a}\) 时，要比较 \(s_p(a)+s_p(b)\) 与 \(s_p(a+b)\)。两者的差正好记录了加法中发生的进位，由此得到\term[kummerjinwei]{Kummer 进位定理}[Kummer's theorem on carries]。
+
+\begin{theorem}[Kummer 进位定理]\label{n1:thm:kummer-carries}
+	设 \(a,b\) 为非负整数，\(p\) 为素数。将 \(a,b\) 按 \(p\) 进制相加，则 \(v_p\binom{a+b}{a}\) 等于此次加法中发生进位的位数。
+\end{theorem}
+\begin{proof}
+	记 \(m=a+b\)，\(c_i\) 为传入第 \(i\) 位的数，\(c_0=0\)。把最高位以后的数字补零，则 \(a_i+b_i+c_i=m_i+pc_{i+1}\)，每个 \(c_{i+1}\) 只取 \(0,1\)。各位相加，得
+	\[
+		s_p(a)+s_p(b)-s_p(m)=(p-1)\sum_{i\ge0}c_{i+1}.
+	\]
+	把\eqref{n1:eq:factorial-digit-sum}用于 \(m!/(a!b!)\)，得到左端除以 \(p-1\)，也就是进位次数 \(\sum_{i\ge0}c_{i+1}\)。
+\end{proof}
+
+例如，\(7+9\) 写成二进制是 \(0111+1001=10000\)。从个位起，低四位各产生一次进位，所以 \(v_2\binom{16}{7}=4\)。同一加法写成三进制是 \(021+100=121\)，每位和都小于 \(3\)，所以 \(v_3\binom{16}{7}=0\)。
+
+% 纲要位置：数论计划纲要.md，第 1179 行。
+\subsection{Fermat 数与 Mersenne 数的素性判据}
+\label{n1:subsec:2501:03}
+
+设 \(m\) 为正整数。若 \(m=uv\) 且 \(u,v>1\)，则 \(2^u-1\mid2^m-1\)。若 \(m\) 有奇因子 \(v>1\)，令 \(u=m/v\ge1\)，则 \(2^u+1\mid2^{uv}+1\)。因此在 \(2^m-1\) 中寻找素数，只须考虑素指数；在 \(2^m+1\) 中寻找素数，只须考虑 \(m\) 为 \(2\) 的幂。形如 \(M_m=2^m-1\) 的数称为 \term[mersenneshu]{Mersenne 数}[Mersenne number]，形如 \(2^{2^j}+1\)（\(j\ge0\)）的数称为 \term[fermatshu]{Fermat 数}[Fermat number]。\footnote{梅森（Marin Mersenne，1588--1648），法国数学家，研究过哪些指数使 \(2^p-1\) 为素数。}这两个数族有一个共同点：在适当的群里，可以用连续平方证明某个元素的阶非常大，从而排除真素因子。
+
+\begin{proposition}[Pépin]\label{n1:prop:pepin-fermat-number}
+	设 \(j\ge1\)，\(N=2^{2^j}+1\)。则 \(N\) 为素数当且仅当 \(3^{(N-1)/2}\equiv-1\pmod N\)。
+\end{proposition}
+\begin{proof}
+	因 \(2^j\) 为正偶数，\(N\equiv5\bmod12\)。若 \(N\) 为素数，二次互反律给出 \(\bigl(\frac3N\bigr)=\bigl(\frac N3\bigr)=-1\)，Euler 判据即给出所述同余。反过来，取任一素因子 \(q\mid N\)。同余说明 \(3\) 模 \(q\) 的阶整除 \(N-1\)，却不整除 \((N-1)/2\)。由于 \(N-1\) 是 \(2\) 的幂，此阶只能是 \(N-1\)。又因它整除 \(q-1\)，必有 \(q\ge N\)，故 \(N=q\)。
+\end{proof}
+
+例如 \(3^4\equiv13\bmod17\)，再平方得 \(3^8\equiv-1\bmod17\)。这就用 \term[pepinpanju]{Pépin 判据}[Pépin's test]\footnote{佩潘（Théophile Pépin，1826--1904），法国数学家，研究 Fermat 数的素性判定。}证明了 \(17\) 为素数。首个 Fermat 数 \(2^{2^0}+1=3\) 可直接判定。要对 \(2^p-1\) 作类似论证，需在二次扩域里寻找阶为 \(2^p\) 的元素。
+
+\begin{theorem}[Lucas--Lehmer]\label{n1:thm:lucas-lehmer-mersenne}
+	设 \(p\) 为奇素数，\(N=2^p-1\)。从 \(S_0=4\) 出发，递推 \(S_{i+1}=S_i^2-2\bmod N\)。则 \(N\) 为素数当且仅当 \(S_{p-2}\equiv0\pmod N\)。
+\end{theorem}
+\begin{proof}
+	取素因子 \(q\mid N\)。因 \(N\equiv7\bmod12\)，有 \(q\ne2,3\)。在 \(\mathbb F_{q^2}\) 中取 \(\alpha^2=3\)，令 \(u=2+\alpha\)。由 \(u^{-1}=2-\alpha\) 和平方递推可知
+	\[
+		S_i\equiv u^{2^i}+u^{-2^i}\pmod q .
+	\]
+	取 \(i=p-2\)，将右端乘以 \(u^{2^{p-2}}\)，可见 \(S_{p-2}\equiv0\bmod q\) 等价于 \(u^{2^{p-1}}=-1\)。
+
+	若 \(N\) 为素数，取 \(q=N\)。由 \(N\equiv7\bmod{12}\) 与 \(N\equiv7\bmod8\)，二次互反律及其补充律给出 \(\bigl(\frac3N\bigr)=-1\)、\(\bigl(\frac2N\bigr)=1\)。故 \(\alpha^N=-\alpha\)，且存在 \(\beta\in\mathbb F_N\) 使 \(\beta^2=2\)。取 \(w=(1+\alpha)/\beta\)，则 \(w^2=u\)，并且
+	\[
+		u^{2^{p-1}}=w^{N+1}
+		=\frac{(1-\alpha)(1+\alpha)}{\beta^2}=-1 .
+	\]
+	于是最后一项为零。
+
+	反之，若 \(S_{p-2}\equiv0\bmod N\)，则对 \(N\) 的每个素因子 \(q\)，在 \(\mathbb F_{q^2}\) 中构造的 \(u\) 都满足 \(u^{2^{p-1}}=-1\)，故恰有阶 \(2^p\)。当 \(3\) 在 \(\mathbb F_q\) 中为平方时，\(u\in\mathbb F_q^\times\)，阶整除 \(q-1\)。否则 \(\alpha^q=-\alpha\)，于是 \(u^q=u^{-1}\)，阶整除 \(q+1\)。在两种情形中都有 \(2^p\le q+1\)，即 \(q\ge N\)，从而 \(N\) 为素数。
+\end{proof}
+
+对于 \(p=5\)，\term[lucaslehmerpanju]{Lucas--Lehmer 判据}[Lucas--Lehmer test]\footnote{卢卡斯（Édouard Lucas，1842--1891），法国数学家，研究递推数列与素性判定。莱默（Derrick Henry Lehmer，1905--1991），美国数学家，研究数论算法，发展了这一判据。}给出的模 \(31\) 余数依次为 \(4,14,8,0\)。例如 \(14^2-2=194=6\cdot31+8\)。每一步都可把结果约化到 \(0,\ldots,30\) 后再平方。定理以奇素数为指数；余下的素指数 \(p=2\) 直接给出 \(M_2=3\)。
+
+% 纲要位置：数论计划纲要.md，第 1180 行。
+\subsection{Las Vegas 与 Monte Carlo 算法}
+\label{n1:subsec:2501:04}
+
+若一个随机算法输出的答案总是正确的，且对每个允许的输入都有有限的期望运行时间，就称它为 \term[lasvegas]{Las Vegas 算法}[Las Vegas algorithm]。例如在 \(\mathbb F_{13}\) 中找 \(10\) 的平方根，可以独立均匀地抽取 \(t\)，直到 \(t^2=10\)。因为 \(6^2\equiv10\bmod13\) 且 \(7\equiv-6\bmod13\)，恰有 \(6,7\) 两个成功值。若把同样的过程用于非平方，便永不停止，所以输入是否保证有根，是这个算法的条件之一。
+
+\begin{proposition}\label{n1:prop:random-trial-tail}
+	设每次尝试在给定过去所有失败的条件下，成功概率至少为 \(\delta>0\)。记首次成功所需的尝试次数为 \(T\)。则 \(\Pr(T>k)\le(1-\delta)^k\)，且 \(\mathbb E T\le1/\delta\)。
+\end{proposition}
+\begin{proof}
+	用条件概率乘法逐次估计前 \(k\) 次都失败的概率，即得第一式。逐项相加并用 \(\mathbb E T=\sum_{k\ge0}\Pr(T>k)\) 得第二式。这个期望公式来自恒等式 \(T=\sum_{k\ge0}\mathbf{1}_{\{T>k\}}\)。
+\end{proof}
+
+在前面求平方根的例子中，每次成功的条件概率都等于 \(2/13\)，上述两个界都取到等号，故平均要试 \(13/2\) 次。
+
+\ProseParagraphBreak
+
+另一类随机算法在规定时间内给出判断，但对给定输入允许有受控的误判概率，称为 \term[montecarlo]{Monte Carlo 算法}[Monte Carlo algorithm]。例如要检查 \(\mathbb F_q[X]\) 中两个次数至多为 \(D<q\) 的多项式是否相等，可以在随机的域元素处比较取值。若两者相等，每次都会通过。若两者不同，差多项式至多有 \(D\) 个根，一次均匀取样误报相等的概率至多为 \(D/q\)。取 \(k\) 个独立样本均通过才报相等，误判概率便至多为 \((D/q)^k\)。同一个点重复使用 \(k\) 次，只得到原来一次比较的信息。次数限制也有实质作用，例如 \(X^q-X\) 在 \(\mathbb F_q\) 的每一点都取零。
+
+% 纲要位置：数论计划纲要.md，第 1181 行。
+\subsection{算术证书}
+\label{n1:subsec:2501:05}
+
+模幂 \(a^e\bmod n\) 是后面几种核验共同用到的运算。设 \(n\ge2,e\ge1\)，先约化底数。从 \(y=1,b=a\bmod n,h=e\) 开始。若 \(h\) 为奇数，将 \(y\) 乘以 \(b\)；随后把 \(b\) 平方，并把 \(h\) 换成 \(\lfloor h/2\rfloor\)。所有乘法都在模 \(n\) 下进行。每轮保持 \(yb^h\equiv a^e\bmod n\)，故在 \(h=0\) 时 \(y\) 是所求余数。实现时只须从低位到高位逐位读取 \(e\)，无须每轮移动整个数。循环共 \(\ell(e)\) 轮，每轮至多两次模乘；按普通乘法和长除法，约化底数后的代价是 \(O(\ell(e)\ell(n)^2)\) 位运算。输入若改为 Fermat 数的下标 \(j\)，单是写出 \(2^{2^j}+1\) 已须 \(2^j+1\) 位。因此复杂度必须随同输入的表示方式一起说明。
+
+\ProseParagraphBreak
+
+称一串有限数据 \(c\) 为某个断言的\term[suanshuzhengshu]{算术证书}[arithmetic certificate]，是指有明确的核验步骤，使任何通过核验的 \(c\) 都能推出该断言。例如对于整数 \(n\ge2\)，一个满足 \(1<d<n\) 且 \(d\mid n\) 的 \(d\) 就证明 \(n\) 是合数。当讨论某类断言都有短证书时，还须证明每个真例都有长度受输入位长的多项式控制的证书，且核验能在多项式时间内完成。发现 \(d\) 的过程即使曾反复随机试验，验算除法时也用不到那些随机数。反过来，保存若干次随机检测中用过的底数，能让人重算每一步；这段记录所能证明的结论，仍取决于那些同余究竟是必要条件还是充分条件。

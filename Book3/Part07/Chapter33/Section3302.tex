@@ -1,0 +1,96 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 33.2 动机 \(L\) 函数
+
+\section{动机 \texorpdfstring{\(L\)}{\detokenize{L}} 函数}
+\label{n3:sec:3302}
+
+椭圆曲线的函数方程将 \(s\) 与 \(2-s\) 配对，Riemann \(\zeta\) 函数的函数方程却将 \(s\) 与 \(1-s\) 配对。将它们分别写成权一和权零的上同调对象的 \(L\) 函数，就能从对偶和 Tate 扭曲算出两个不同的中心。以下先用有限素数处的 Frobenius 写 Euler 因子，再根据实位置的 Hodge 型和复共轭作用确定哪些整数是临界的。
+
+\subsection{有限素数的 Euler 因子}
+\label{n3:subsec:3302:01}
+
+在素数 \(p\) 处选另一个素数 \(\ell\ne p\)，取 \(M\) 的 \(\ell\) 进实现 \(V_\ell\)，并将 Galois 作用限制到 \(\mathbb Q_p\) 的分解群。设 \(I_p\) 是惯性群，\(\Phi_p\) 是几何 Frobenius 的一个提升。它在剩余域上诱导 \(x\mapsto x^p\) 的逆。在 \(V_\ell^{I_p}\) 上，各种提升的作用相同。设已知所取实现的局部多项式有有理系数并与 \(\ell\) 无关，写
+\[
+ P_p(M,T)=\det(1-T\Phi_p\mid V_\ell^{I_p}),\qquad
+ L_p(M,s)=P_p(M,p^{-s})^{-1}.
+\]
+这里 \(L_p\) 表示复 \(L\) 函数在有限素数 \(p\) 的 Euler 因子。好素数处惯性作用平凡，几何 Frobenius 的每个特征值在复嵌入下都有绝对值 \(p^{w/2}\)。因此好素数处各因子的乘积在 \(\operatorname{Re}s>1+w/2\) 绝对收敛。事实上，若 \(d=\dim V_\ell\) 且 \(\sigma=\operatorname{Re}s\)，每个局部对数的绝对值至多是 \(d\sum_{k\ge1}p^{-k(\sigma-w/2)}/k\)。在所给半平面内，先对 \(k\) 再对 \(p\) 求和收敛。将有限多个坏因子也乘进去，便得到 \(L(M,s)\)。若只知道好素数处的兼容性，按此法先定义删去坏因子的乘积。两种乘积相差有限个局部多项式或其倒数，在特殊点需计入这些因子对值和消失阶的影响，正如\cref{n3:exm:bsd-removed-eleven-factor}所示。
+
+\ProseParagraphBreak
+
+有单值作用时，用\secref{n3:sec:2204}的 Weil--Deligne 表示 \((r,N)\) 计算上述行列式。此时 \(r(I_p)\) 有限，幂零算子 \(N\) 记录惯性作用的幺幂部分。若一个向量在惯性下不变，先在 \(r\) 平凡的开惯性子群上考察，即有 \(\exp(tN)v=v\)，其中 \(t\) 是驯惯性参数，可取非零值。因 \(\exp(tN)-1=tN U\)，且 \(U\) 是关于 \(N\) 的常数项为一的多项式，\(U\) 可逆，于是 \(Nv=0\)。反过来，在 \(\ker N\) 上惯性的作用只剩下 \(r(I_p)\)。故计算 \(P_p(M,T)\) 时，应在 \((\ker N)^{r(I_p)}\) 上取 \(r(\Phi_p)\) 的多项式 \(\det(1-T\,r(\Phi_p))\)。\cite[第~19-06 至 19-09~页]{Serre1970LocalFactors}
+
+\begin{example}\label{n3:exm:motivic-symmetric-square-finite}
+ 取 \(M=\operatorname{Sym}^2 H^1(E)\)，即在各实现上取椭圆曲线一次上同调的对称平方。在好素数 \(p\) 处，若 \(H^1(E)\) 的两个特征值为 \(\alpha,\beta\)，则 \(\alpha\beta=p\)，对称平方的特征值为 \(\alpha^2,p,\beta^2\)。例如\secref{n3:sec:3204}中的曲线 \(y^2+y=x^3-x\) 在二处的 Frobenius 迹为 \(-2\)，故特征多项式为 \(X^2+2X+2\)。两根分别是 \(-1+i,-1-i\)，从而 \(P_2(M,T)=(1-2T)(1+4T^2)\)。
+
+ 在乘法约化的素数处，取 \(H^1(E)\) 的一组基 \(e,f\) 使 \(Ne=0,\ Nf=e\)。对称平方上的单值算子按乘积法则作用，依次把 \(e^2,ef,f^2\) 送到 \(0,e^2,2ef\)，所以它的核只有直线 \(\mathbb Q_\ell e^2\)。分裂乘法约化时，\(r(\Phi_p)\) 在 \(e\) 上作用为一；非分裂时相差一个未分歧二次特征，在 \(e\) 上作用为负一。在两种情形下，惯性都固定 \(e^2\)，Frobenius 也都固定 \(e^2\)，故 \(P_p(M,T)=1-T\)。
+\end{example}
+
+\subsection{实位置的 \texorpdfstring{\(\Gamma\)}{\NumberTheoryPdfGamma{}} 因子}
+\label{n3:subsec:3302:02}
+
+沿用第二卷第~26.3.1~小节的无穷处因子记号
+\[
+ \Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+ \Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s).
+\]
+写 \(h^{a,b}=\dim_{\mathbb C}M^{a,b}\)。实位置的复共轭在 Betti 实现上诱导一个对合 \(F_\infty\)，把它按复线性延拓后，它交换 \(M^{a,b}\) 与 \(M^{b,a}\)。每一对 \(a<b\) 的分量贡献 \(h^{a,b}\) 个因子 \(\Gamma_{\mathbb C}(s-a)\)。若有中间分量 \(M^{a,a}\)，则 \(w=2a\)。在这个分量上，分别以 \(h^{a,a}_0,h^{a,a}_1\) 表示 \(F_\infty\) 的特征值为 \((-1)^a,(-1)^{a+1}\) 的子空间维数。合并两类贡献，得实处因子
+\begin{equation}\label{n3:eq:motivic-arch-factor}
+ L_\infty(M,s)=
+ \prod_{a<b}\Gamma_{\mathbb C}(s-a)^{h^{a,b}}\,
+ \prod_{2a=w}\prod_{\delta=0}^1
+       \Gamma_{\mathbb R}(s-a+\delta)^{h^{a,a}_\delta}.
+\end{equation}
+第一项只取 \(a+b=w\) 的 Hodge 类型。第二项在 \(w\) 为奇数时为空积。关于这些因子按 Hodge 类型及复共轭分量的分配，见\cite[第~5.2--5.3~节，印刷第~329~页的表]{Deligne1979Valeurs}。
+
+\ProseParagraphBreak
+
+可以直接用 Tate 扭曲核对中间分量的符号。在 \(M(j)\) 中，\((a,b)\) 变为 \((a-j,b-j)\)，而 \(F_\infty\) 的作用乘以 \((-1)^j\)。原特征值 \((-1)^{a+\delta}\) 就变为 \((-1)^{a-j+\delta}\)，所以指标 \(\delta\) 保持原值，将式~\eqref{n3:eq:motivic-arch-factor}里的每个 \(s\) 换为 \(s+j\) 即可。在有限素数 \(p\ne\ell\) 处，\(\mathbb Q_\ell(j)\) 未分歧且几何 Frobenius 乘以 \(p^{-j}\)。原有的不变空间只须张量这条直线。因此
+\begin{equation}\label{n3:eq:motivic-twist-euler-arch}
+ L_p(M(j),s)=L_p(M,s+j),\qquad
+ L_\infty(M(j),s)=L_\infty(M,s+j).
+\end{equation}
+
+\begin{example}\label{n3:exm:motivic-middle-hodge-sign}
+ 对 \(V=H^1(E)\)，取 \(V^{1,0}\) 的一个非零元 \(u\)，置 \(v=F_\infty u\)。于是 \(v\) 张成 \(V^{0,1}\)，且 \(F_\infty v=u\)。在 \(\bigwedge^2 V\) 中，\(F_\infty(u\wedge v)=-u\wedge v\)，这一类型为 \((1,1)\) 的直线贡献 \(\Gamma_{\mathbb R}(s-1)\)，与 \(\bigwedge^2V=\mathbb Q(-1)\) 相符。在 \(\operatorname{Sym}^2 V\) 中，\(F_\infty(uv)=vu=uv\)。这条中间直线改为贡献 \(\Gamma_{\mathbb R}(s)\)，另有 \(u^2,v^2\) 所在的 \((2,0),(0,2)\) 分量。故对称平方的实处因子为 \(\Gamma_{\mathbb C}(s)\Gamma_{\mathbb R}(s)\)。
+\end{example}
+
+\subsection{函数方程}
+\label{n3:subsec:3302:03}
+
+记 \(M^\vee\) 为普通线性对偶，其 Hodge 类型由 \((a,b)\) 变为 \((-a,-b)\)，权为 \(-w\)。对无穷处因子与全部有限因子的乘积，预期解析延拓后满足亚纯函数等式
+\[
+ L_\infty(M,s)L(M,s)
+     =\varepsilon(M,s)\,L_\infty(M^\vee,1-s)L(M^\vee,1-s).
+\]
+这里 \(\varepsilon(M,s)\) 是局部常数的乘积，包含有限导子的指数因子，在 \(s\) 平面上全纯且处处非零。一般纯动机的亚纯延拓与此函数方程属于猜想。\cite[第~1.2、5.2~节]{Deligne1979Valeurs}
+
+\ProseParagraphBreak
+
+若有非退化极化 \(M\otimes M\to\mathbb Q(-w)\)，将一个向量和另一个向量配对，就得到 \(M\simeq M^\vee(-w)\)，即 \(M^\vee\simeq M(w)\)。将式~\eqref{n3:eq:motivic-twist-euler-arch}用于对偶端，其自变量随之变为 \(w+1-s\)。这时同一 \(L\) 函数的算术中心为 \((w+1)/2\)。用酉变量 \(u=s-w/2\)，反射变为 \(u\mapsto1-u\)。这一换元只使用了权和极化，函数方程是否成立还取决于具体的 \(M\)。
+
+\ProseParagraphBreak
+
+对单位动机 \(\mathbb Q(0)\)，每个有限素数的局部多项式为 \(1-T\)，实处因子为 \(\Gamma_{\mathbb R}(s)\)。第二卷定理--定义~4.2.3 中 Riemann \(\zeta\) 函数的函数方程给出绕 \(1/2\) 的反射。取 \(M=H^1(E)\) 时，杯积给出值在 \(\mathbb Q(-1)\) 中的交错配对，故 \(M^\vee\simeq M(1)\)，中心移至一。算术规范下，完成函数可取为
+\[
+              N_E^{s/2}\Gamma_{\mathbb C}(s)L(E,s),
+\]
+其中 \(N_E\) 是曲线的导子。此式比\secref{n3:sec:0806}的完成函数多出常数二；由模性，二者满足同一个带根数的函数方程。
+
+\subsection{Deligne 临界整数}
+\label{n3:subsec:3302:04}
+
+对整数 \(m\)，若 \(L_\infty(M,s)\) 与 \(L_\infty(M^\vee,1-s)\) 在 \(s=m\) 都没有极点，则称 \(m\) 为 \(M\) 的\term[Delignelinjiezhengshu]{Deligne 临界整数}[Deligne critical integer]。\cite[定义~1.3]{Deligne1979Valeurs}这个判据完全取决于 Hodge 类型和复共轭作用，因而可在讨论中心值是否消失之前使用。
+
+\begin{proposition}\label{n3:prop:motivic-critical-hodge-test}
+ 对每个满足 \(a<b,\ h^{a,b}>0\) 的类型，临界条件要求 \(a<m\le b\)。对每个 \(h^{a,a}_\delta>0\) 的分量，记 \(t=m-a\)。当 \(t\le0\) 时，临界条件要求 \(t+\delta\) 为奇数；当 \(t>0\) 时，它要求 \(t+\delta\) 为偶数。满足所有这些条件的整数恰是临界整数。
+\end{proposition}
+\begin{proof}
+ \(\Gamma_{\mathbb C}(z)\) 的极点是所有非正整数。与 \((a,b)\) 对应的因子在两端分别取自变量 \(m-a\) 和 \(1-m+b\)，因为对偶类型中较小的指标是 \(-b\)。这两个整数都为正，恰好要求 \(a<m\le b\)。
+
+ \(\Gamma_{\mathbb R}(z)\) 在所有非正偶数处有极点。中间类型在对偶中对应于 \((-a,-a)\)，其特征值为原特征值的逆，仍为 \((-1)^{-a+\delta}\)。两端的自变量因而为 \(t+\delta\) 与 \(1-t+\delta\)。当 \(t\le0\) 时后者为正，前者若为偶数则必非正；当 \(t>0\) 时前者为正，后者若为偶数则必非正。由此得到两条奇偶要求。由于 Gamma 函数无零点，各因子的极点不会相消；取各项条件的交即得结论。
+\end{proof}
+
+\begin{example}\label{n3:exm:motivic-critical-integers}
+ 单位动机只有 \(h^{0,0}_0=1\)，故 \(\zeta(s)\) 的临界整数是正偶数及负奇数。对 \(\mathbb Q(j)\)，式~\eqref{n3:eq:motivic-twist-euler-arch}将这两列整数都平移 \(-j\)。对 \(H^1(E)\)，唯一的区间来自 \((0,1)\)，其中只有 \(m=1\)。该点即使为临界整数，\(L(E,1)\) 仍可能为零，例如\hyperref[n3:ch:32]{上一章}导子为三十七的曲线。在 \(\operatorname{Sym}^2 H^1(E)\) 上，\((0,2)\) 先留下 \(m=1,2\)；中间分量有 \(a=\delta=1\)，两者都通过奇偶检验。
+\end{example}

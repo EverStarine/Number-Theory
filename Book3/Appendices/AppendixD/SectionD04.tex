@@ -1,0 +1,59 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：Shimura 数据
+
+\section{Shimura 数据}
+\label{n3:sec:D04}
+
+在\secref{n3:sec:D02}中，整辛群作用在周期矩阵上，同一轨道中的矩阵代表同一个带主极化的复 Abel 簇。要把这类参数空间写成由有理群构造的商，先把群扩大到实辛群，求 \(iI_g\) 的轨道及稳定群。给定 \(Z=X+iY\)，令 \(S=Y^{1/2}\) 为实对称正定平方根。分块矩阵
+\[
+   \begin{pmatrix} S&XS^{-1}\\0&S^{-1}\end{pmatrix}
+\]
+是实辛矩阵，因为 \(S^{\mathsf t}S^{-1}=I_g\) 且 \(S^{-1}XS^{-1}\) 对称。将 \(iI_g\) 代入式~\eqref{n3:eq:appd-siegel-action}，所得为 \((iS+XS^{-1})S=X+iY\)，所以实辛群的作用是传递的。若某个实辛矩阵固定 \(iI_g\)，把分母移到等号左边，得到 \(iI_g(CiI_g+D)=AiI_g+B\)。比较实部和虚部，得 \(B=-C\) 和 \(A=D\)。再代入辛关系，得到 \(A^{\mathsf t}A+B^{\mathsf t}B=I_g\) 和 \(A^{\mathsf t}B=B^{\mathsf t}A\)，这恰好等价于 \(A+iB\) 为酉矩阵。故
+\[
+           \mathfrak H_g \simeq \operatorname{Sp}_{2g}(\mathbb R)/\operatorname U(g).
+\]
+点 \(iI_g\) 由全纯对合 \(Z\mapsto-Z^{-1}\) 固定。该映射在 \(iI_g\) 处的微分为 \(U\mapsto(iI_g)^{-1}U(iI_g)^{-1}=-U\)。由作用的传递性，把这个对合用群作用共轭，就能在每一点得到相应的对合。先在 \(iI_g\) 的切空间取一个在酉稳定群下不变的 Hermitian 内积，再用群作用把它移到各点，所得度量与所选群元无关，因为改变群元只相差一个稳定元。因此 \(\mathfrak H_g\) 是\term[Hermiteduichengyu]{Hermitian 对称域}[Hermitian symmetric domain]的一个例子。这类域的每个点都有一个固定该点且在切空间上作用为负恒等的全纯等距对合。
+
+\ProseParagraphBreak
+
+要由这样的复域建立算术商，还须指定定义在 \(\mathbb Q\) 上的群。设 \(G\) 是 \(\mathbb Q\) 上的连通约化群，即光滑连通仿射代数群，其在代数闭包上没有非平凡的连通正规幺幂子群。记 \(G^{\mathrm{ad}}=G/Z(G)\)，并令
+\(\mathbb S=\operatorname{Res}_{\mathbb C/\mathbb R}\mathbb G_m\)，故 \(\mathbb S(\mathbb R)=\mathbb C^\times\)。将实代数群同态 \(h:\mathbb S\to G_{\mathbb R}\) 按 \(G(\mathbb R)\) 共轭所得的全体记为 \(X\)。给定 \(h'\in X\) 和 \(G_{\mathbb R}\) 的一个实表示，与 \(h'\) 合成后，表示空间的复化就按 \(\mathbb S_{\mathbb C}\) 的特征分解。为了得到 \term[Shimurashuju]{Shimura 数据}[Shimura datum]，对 \((G,X)\) 加上下列三个条件，见 \cite[定义~5.5、命题~5.7 和~5.9]{Milne2017ShimuraVarieties}。
+\begin{enumerate}
+ \item 在复化的李代数上，\(\operatorname{Ad}\circ h\) 只允许平凡特征、\(z/\bar z\) 和 \(\bar z/z\)。这三个特征分别对应型 \((0,0)\) 以及互为共轭的型 \((1,-1),(-1,1)\)。
+ \item \(h(i)\) 的共轭作用在 \(G^{\mathrm{ad}}_{\mathbb R}\) 上是 Cartan 对合。用伴随李代数的 Killing 型 \(B\) 表示，就是该对合的微分 \(\theta\) 满足 \(-B(u,\theta v)\) 为正定形式。
+ \item 对 \(G^{\mathrm{ad}}\) 的每个非平凡 \(\mathbb Q\)-单因子，\(h\) 在该因子实化上的投影都非平凡。
+\end{enumerate}
+这些条件在共轭下保持，所以只需检查一个 \(h\)。第一条限制了可能的复切方向，第二条使伴随实群中相应的稳定群紧；所得 \(X\) 的每个连通分支都自然成为 Hermitian 对称域。第三条排除了在全部这些复域上都不起作用的有理伴随因子。环面的伴随群是平凡群，它自身的共轭类就是一个点。
+
+\begin{example}\label{n3:exm:appd-similitude-domains}
+ 对 \(\mathbb Q\) 上的辛空间 \((\mathbb Q^{2g},J)\)，取辛相似群 \(G=\operatorname{GSp}_{2g}\)。其元素满足 \(\gamma^{\mathsf t}J\gamma=\nu(\gamma)J\)，非零标量 \(\nu(\gamma)\) 称为相似因子。取
+ \[
+       h_0(a+bi)=
+       \begin{pmatrix}a I_g&b I_g\\-b I_g&a I_g\end{pmatrix}.
+ \]
+ 它的相似因子是 \(a^2+b^2\)。在标准表示的复化上，\(h_0(z)\) 的特征为 \(z\) 和 \(\bar z\)，各出现 \(g\) 次；从一个特征空间到另一个的线性映射按两个特征之商变化，因此在自同态空间及其子空间李代数上，只可能出现第一条所列的三种特征。又有 \(h_0(i)=J\)。对实辛群，\(J\gamma J^{-1}=(\gamma^{\mathsf t})^{-1}\)，这是标准 Cartan 对合，固定的实辛矩阵恰为正交辛矩阵。伴随群只有一个 \(\mathbb Q\)-单因子，\(h_0\) 在其中非平凡。因此得到 Siegel 的 Shimura 数据。
+
+ 对 \(\nu(\gamma)>0\) 的实点，除以 \(\sqrt{\nu(\gamma)}\) 就得到辛矩阵，且分式作用保持原样。辛群中与 \(h_0(i)\) 交换的恰为前面算出的酉稳定群，故可将 \(h_0\) 的正相似共轭类标作 \(\mathfrak H_g\)，以 \(iI_g\) 为基点。这个标记也与周期格相容：用 \((x,y)\mapsto x-Zy\) 把 \(\mathbb C^{2g}/L_Z\) 识别为 \(\mathbb C^g\)，所得格仍是 \(\mathbb Z^g+Z\mathbb Z^g\)。在这组坐标中，极化形式由 \(-J\) 表示，其辛相似群与 \(J\) 的相同。在 \(Z=iI_g\) 处，\(h_0(a+bi)\) 在这个商上就是乘以 \(a+bi\)。由于 \(\gamma L_Z=L_{\gamma Z}\)，这一描述能随辛基变换一起移动。
+
+ 相似因子为负的矩阵则交换两个连通分支。例如 \(\operatorname{diag}(I_g,-I_g)\) 的相似因子为负一，按分式公式将 \(Z\) 送到 \(-Z\)。这样整个 \(G(\mathbb R)\) 共轭类对应于 \(\mathfrak H_g\sqcup(-\mathfrak H_g)\)，后一个分支上周期矩阵的虚部负定。
+\end{example}
+
+对全实域 \(F\)，取 \(G=\operatorname{Res}_{F/\mathbb Q}\operatorname{GL}_2\)。在每个实嵌入所对应的 \(\operatorname{GL}_2(\mathbb R)\) 因子中都取上例 \(g=1\) 的 \(h_0\)，即得 Hilbert 模情形的同态。每一实因子上的伴随特征和 Cartan 对合已由同一计算给出，而各个实因子上的投影又都非平凡。此时 \(X\) 是各实嵌入处上下半平面的乘积。各处行列式的符号可以独立改变；选所有虚部为正的一支，便回到\secref{n3:sec:D01}的域。
+
+\ProseParagraphBreak
+
+最后把算术层级放回商空间。记 \(\mathbb A_f\) 为 \(\mathbb Q\) 的有限 adèle 环。取紧开子群 \(K\subset G(\mathbb A_f)\)，复点集写为
+\begin{equation}\label{n3:eq:appd-shimura-quotient}
+  \operatorname{Sh}_K(G,X)(\mathbb C)
+      =G(\mathbb Q)\backslash\bigl(X\times G(\mathbb A_f)/K\bigr).
+\end{equation}
+其中 \(\gamma\in G(\mathbb Q)\) 把 \((h,aK)\) 送到 \((\gamma h\gamma^{-1},\gamma aK)\)。取一个连通分支 \(X^+\)，用 \(G(\mathbb Q)_+\) 表示保持 \(X^+\) 的有理点子群。由实逼近定理，\(G(\mathbb R)\) 的每个连通分支都含有 \(G(\mathbb Q)\) 中的点。因为 \(G(\mathbb R)\) 在 \(X\) 上的作用是传递的，其恒等分支又保持 \(X\) 的各个连通分支，所以 \(G(\mathbb Q)\) 已在这些分支上作传递作用。于是可以先把 \(h\) 移到 \(X^+\)，余下的等价关系只涉及 \(G(\mathbb Q)_+\)。让 \(a\) 遍历 \(G(\mathbb Q)_+\backslash G(\mathbb A_f)/K\) 的代表元，便可把上式写成
+\[
+  \coprod_{a}\Gamma_a\backslash X^+,\qquad
+       \Gamma_a=G(\mathbb Q)_+\cap aKa^{-1}.
+\]
+事实上，固定 \(aK\) 后，两个点 \((h_1,aK),(h_2,aK)\) 等价，恰好是存在 \(\gamma\in\Gamma_a\) 使 \(\gamma h_1\gamma^{-1}=h_2\)。改变双陪集代表只会共轭所得的群。对充分小的 \(K\)，Baily--Borel 的定理给各个算术商赋予复拟射影结构。任意层再由充分小的正规子层取有限商。这便得到用来考虑数域模型的复代数簇。实逼近、分解和代数结构分别见 \cite[定理~3.12、5.4，引理~5.13 及其后讨论]{Milne2017ShimuraVarieties}。
+
+\ProseParagraphBreak
+
+例如在 Siegel 情形取全整层 \(K=\prod_p\operatorname{GSp}_{2g}(\mathbb Z_p)\) 和 \(a=1\)。有理矩阵及其逆若在每个素数处均为整矩阵，就都是整矩阵。相似因子是处处为单位的正有理数，只能为一。因此 \(\Gamma_1=\operatorname{Sp}_{2g}(\mathbb Z)\)，相应连通分支的商恰是\secref{n3:sec:D02}得到的粗模空间。

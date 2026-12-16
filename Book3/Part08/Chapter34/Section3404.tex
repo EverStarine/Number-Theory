@@ -1,0 +1,84 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 34.4 函数域上的 Langlands 对应
+
+\section{函数域上的 Langlands 对应}
+\label{n3:sec:3404}
+
+在 Carlitz 扩张中，对 Galois 群取一个一维特征，就可以用一个数记录未分歧素位的 Frobenius。对 \(n\) 维表示，相应数据是一个 \(n\) 次特征多项式。函数域上的 Langlands 对应说明，可以从一般线性群的球 Hecke 算子恢复这个多项式。要比较两边，先得固定 Frobenius 的方向和 Hecke 算子的正规化。
+
+\subsection{尖点表示与中心特征}
+\label{n3:subsec:3404:01}
+
+设 \(X/\mathbb F_q\) 是光滑、射影、几何连通的曲线，\(F=\mathbb F_q(X)\)，全常数域为 \(\mathbb F_q\)。闭点 \(v\) 给出完备域 \(F_v\)、整数环 \(\mathcal O_v\) 和剩余域 \(\kappa(v)\)。记 \(\mathbb A_F=\prod'_v F_v\)，其中几乎所有分量属于 \(\mathcal O_v\)。写 \(G=\mathrm{GL}_n\)。一个复值自守函数 \(f\) 在左边对 \(G(F)\) 不变，在右边对某个紧开子群不变。若其中心特征为 \(\omega\)，则对标量 idèle \(z\in\mathbb A_F^\times\) 有 \(f(zg)=\omega(z)f(g)\)；中心的有理点已在左不变群内，故 \(\omega\) 是 \(F^\times\backslash\mathbb A_F^\times\) 上的特征。本节要求存在正整数 \(h\) 使 \(\omega^h=1\)。
+
+\ProseParagraphBreak
+
+对每个真标准抛物子群 \(P\)，令 \(U\) 为其幺幂根基，即上分块三角矩阵中对角块均为单位矩阵的子群。若对一切 \(g\) 均有
+\[
+       \int_{U(F)\backslash U(\mathbb A_F)} f(ug)\,\mathrm du=0 ,
+\]
+就称 \(f\) 为尖点形式。这里可任取 Haar 测度，条件与其正的常数倍无关。例如 \(n=2\) 时只须检验上三角子群，积分就是让上三角幺幂矩阵的右上角在紧商 \(F\backslash\mathbb A_F\) 中变化，求 \(f\) 的常数项。对这些形式作右平移，所得空间中出现的不可约表示称为\term[jiandianzishoubiaoshi]{尖点自守表示}[cuspidal automorphic representation]。下文在同构意义下区分这些表示。\(n=1\) 时没有真抛物子群，函数 \(f(g)=\omega(g)\) 在右平移下生成特征 \(\omega\) 本身。\cite[第~157~页]{Lafforgue-Chtoucas}
+
+\subsection{Galois 参数}
+\label{n3:subsec:3404:02}
+
+设 \(\ell\nmid q\) 为素数，固定域同构 \(\iota:\overline{\mathbb Q}_\ell\xrightarrow{\sim}\mathbb C\)，用它比较两侧的特征值。Galois 一侧取连续表示
+\[
+       \sigma:G_F=\operatorname{Gal}(F^{\rm sep}/F)
+                 \longrightarrow \mathrm{GL}_n(\overline{\mathbb Q}_\ell).
+\]
+要求 \(\sigma\) 可在 \(\mathbb Q_\ell\) 的某个有限扩张上定义，在 \(\overline{\mathbb Q}_\ell\) 上不可约，并且除有限多个 \(v\) 外，惯性群 \(I_v\) 均作用平凡。另要求 \((\det\sigma)^h=1\) 对某个 \(h>0\) 成立。这样的\term[quanjuGaloiscanshu]{整体 Galois 参数}[global Galois parameter]按共轭分类。去掉有限多个分歧点，\(\sigma\) 也可看作余下开曲线上的秩 \(n\) 光滑 \(\ell\) 进层。这里 \(\ell\) 与常数域的特征相异；\secref{n3:sec:3402}中 Drinfeld 模的 Tate 模则取值于系数环在一个素理想处的完备化，其系数域与 \(F\) 同特征。
+
+\ProseParagraphBreak
+
+为什么要同时限制中心特征和行列式？假设 \(v\) 处的自守表示由未分歧特征 \(\chi_1,\ldots,\chi_n\) 作正规化抛物诱导得到其球子商，标量 \(z\) 的作用就是 \(\prod_i\chi_i(z)\)，因为上三角群的模特征在中心上为一。若对应的 Frobenius 特征值依次是 \(\chi_i(\varpi_v)\)，其乘积也等于 \(\omega_v(\varpi_v)\)，其中 \(\varpi_v\) 为统一化元。因此取行列式恰好将这一项比较化为秩一的互反律。有限阶条件也有实际内容：若赋予秩一常数层一次 Tate 扭曲，几何 Frobenius 在 \(v\) 处的值变为 \(\#\kappa(v)^{-1}\)，已经具有无穷阶。
+
+\subsection{未分歧局部因子}
+\label{n3:subsec:3404:03}
+
+置 \(q_v=\#\kappa(v)\)，取 \(|\varpi_v|_v=q_v^{-1}\)。设不可约光滑局部表示 \(\pi_v\) 有非零的 \(K_v=\mathrm{GL}_n(\mathcal O_v)\) 不变向量。这个不变空间是一条直线，每个球 Hecke 算子都在其上按一个标量作用。这些标量组成球 Hecke 代数的特征。采用第二卷第~32.3.1~小节的正规化诱导，若 \(\pi_v\) 是由未分歧特征 \(\chi_i\) 诱导的主系列的球子商，其 Satake 参数为无序多重集 \(\alpha_{v,i}=\chi_i(\varpi_v)\)。球 Satake 同构保证这组数由该 Hecke 特征唯一确定。对一个未分歧的 \(\sigma\)，记 \(\Phi_v\) 为几何 Frobenius 的任意提升。惯性作用平凡，提升的选择不影响特征多项式。先取不定元 \(T\)，令 \(\iota\) 逐项作用在多项式的系数上，两侧要比较的是
+\begin{equation}\label{n3:eq:ff-langlands-local-poly}
+ \prod_{i=1}^n(1-\alpha_{v,i}T)
+   =\iota\!\left(\det(1-T\sigma(\Phi_v))\right).
+\end{equation}
+代入 \(T=q_v^{-s}\) 后，取多项式的倒数便得到标准局部 \(L\) 因子。Laurent Lafforgue 原文使用全局变量 \(Z=q^{-s}\)，所以在 \(v\) 处代入 \(Z^{\deg v}\)。原文若将算术 Frobenius 的特征值记为 \(z_i\)，则 Galois 多项式中出现 \(1-z_i^{-1}Z^{\deg v}\)，也就是用几何 Frobenius 的特征值。\cite[第~152--154、158~页]{Lafforgue-Chtoucas}
+
+\begin{example}\label{n3:exm:ff-langlands-spherical-two}
+ 对 \(n=2\)，取 \(K_v\) 的体积为一，令双陪集 \(K_v\operatorname{diag}(\varpi_v,1)K_v\) 的示性函数按右平移积分作用。写 \(\alpha=\chi_1(\varpi_v),\ \beta=\chi_2(\varpi_v)\)。把这个双陪集分成若干集合 \(gK_v\)。每个集合由子格 \(g\mathcal O_v^2\) 唯一确定，所得子格恰是 \(\mathcal O_v^2\) 中指数为 \(q_v\) 的子格。这样的子格是模 \(\varpi_v\) 后一条直线的原像。按直线方向取代表。第一个矩阵的第二列约化给出 \((u,1)\) 所张的直线，后一矩阵给出 \((1,0)\) 所张的直线。
+ \[
+ \begin{pmatrix}\varpi_v&u\\0&1\end{pmatrix}
+       \quad(u\bmod\varpi_v),\qquad
+ \begin{pmatrix}1&0\\0&\varpi_v\end{pmatrix}.
+ \]
+ 在正规化主系列中，球向量在单位元处取一时，在对角元为 \(a,d\) 的上三角矩阵处取值 \(|a/d|_v^{1/2}\chi_1(a)\chi_2(d)\)。逐个陪集相加，Hecke 特征值为 \(q_v q_v^{-1/2}\alpha+q_v^{1/2}\beta=q_v^{1/2}(\alpha+\beta)\)。另一方面，标量矩阵 \(\varpi_v I_2\) 的特征值为 \(\alpha\beta\)。所以要恢复局部多项式 \(1-(\alpha+\beta)T+\alpha\beta T^2\)，须先将第一个双陪集算子的特征值除以 \(q_v^{1/2}\)。
+\end{example}
+
+\subsection{一般线性群的整体对应}
+\label{n3:subsec:3404:04}
+
+\begin{theoremdefinition}[Laurent Lafforgue]\label{n3:thm:ff-global-langlands}
+ 设 \(X/\mathbb F_q\) 为光滑射影几何连通曲线，\(F=\mathbb F_q(X)\)，\(n\ge1\)，取素数 \(\ell\nmid q\)，并固定 \(\iota:\overline{\mathbb Q}_\ell\simeq\mathbb C\)。中心特征有限阶的 \(\mathrm{GL}_n(\mathbb A_F)\) 不可约尖点自守表示，与行列式有限阶、几乎处处未分歧且可在 \(\mathbb Q_\ell\) 的某个有限扩张上定义的 \(n\) 维连续不可约 \(\overline{\mathbb Q}_\ell\) 表示 \(G_F\to\mathrm{GL}_n(\overline{\mathbb Q}_\ell)\)，在同构类之间有唯一的双射 \(\pi\mapsto\sigma_\pi\)，使式~\eqref{n3:eq:ff-langlands-local-poly}在共同未分歧处成立。对应双方的分歧位置完全相同。这个双射称为\term[hanshuyuLanglandsduiying]{函数域上的 Langlands 对应}[Langlands correspondence over function fields]。
+\end{theoremdefinition}
+
+秩一情形是类域论，秩二情形由 Drinfeld 证明。任意秩的存在性采用 Laurent Lafforgue 定理。其证明在两条腿的 shtuka 的上同调中同时考察 Hecke 作用和两份 Galois 作用，以迹公式分离出所求表示；由 Galois 一侧回到自守一侧时还用到自守 \(L\) 函数的逆定理。进一步取两组对应 \(\pi\leftrightarrow\sigma_\pi\)、\(\pi'\leftrightarrow\sigma_{\pi'}\)。原文证明在每个位置，\(\pi_v\times\pi'_v\) 的 Rankin--Selberg 局部 \(L\) 因子与 \(\sigma_{\pi,v}\otimes\sigma_{\pi',v}\) 的局部 \(L\) 因子相等；在相同的局部加法特征与相容的测度规范下，两侧的局部 \(\varepsilon\) 因子也相等。\cite[引言第~2--3~页、定理~VI.9、命题~VI.11]{Lafforgue-Chtoucas}
+
+\ProseParagraphBreak
+
+若 \(\sigma,\sigma'\) 都与同一个 \(\pi\) 匹配，在共同未分歧处，比较式~\eqref{n3:eq:ff-langlands-local-poly}的一次项，得到相同的几何 Frobenius 迹。第一卷定理~21.2.4 的函数域情形表明，在每个有限 Galois 商中，即使排除有限多个位置，算术 Frobenius 仍遍历所有共轭类。取逆后对几何 Frobenius 同样成立，故这些共轭类在 \(G_F\) 中的并稠密。由连续性，两个迹函数在整个 \(G_F\) 上相等。特征零的 Brauer--Nesbitt 定理说明迹决定半单表示，而这里两个表示都不可约，故 \(\sigma\simeq\sigma'\)。反过来，若 \(\pi,\pi'\) 配同一参数，它们在几乎所有位置的 Satake 参数相等，由此得到同构的球表示。一般线性群的强重数一定理遂给出 \(\pi\simeq\pi'\)。\cite[第~159~页]{Lafforgue-Chtoucas}
+
+\begin{example}\label{n3:exm:ff-langlands-degree-character}
+ 取 \(F=\mathbb F_q(t)\) 和一个三次本原单位根 \(\xi\in\mathbb C\)。对 idèle \(a=(a_v)\) 定义 \(\deg(a)=\sum_v v(a_v)\deg v\)，并令 \(\chi(a)=\xi^{\deg(a)}\)。主除子的次数为零，故 \(\chi\) 在 \(F^\times\) 上平凡，且在每个 \(\mathcal O_v^\times\) 上平凡。在度数为 \(d\) 的位置有 \(\chi_v(\varpi_v)=\xi^d\)。要使该数等于 \(\iota(\sigma(\Phi_v))\)，在三次常数域扩张 \(F\mathbb F_{q^3}/F\) 上须把算术生成元 \(c\mapsto c^q\) 送到 \(\iota^{-1}(\xi^{-1})\)。此时几何 Frobenius 是这个生成元的 \(-d\) 次幂，作用为 \(\iota^{-1}(\xi^d)\)，确实得到 \(L_v=(1-\xi^d T)^{-1}\)。按第一卷定理~20.4.3 把统一化元送到算术 Frobenius 的互反映射 \(\operatorname{Art}_{\rm ar}\)，秩一时的通式即 \(\iota(\sigma_\chi(\operatorname{Art}_{\rm ar}(a)))=\chi(a)^{-1}\)。对上述特征，次数一处的 \(\xi\) 和 \(\xi^{-1}\) 便可区分两个方向。
+\end{example}
+
+\subsection{函子性与约化群的参数化}
+\label{n3:subsec:3404:05}
+
+若从两个对应的 Galois 参数造出一个新表示，能否在自守一侧找到具有相同局部因子的表示？这就是函子性在张量积上的问题。设 \(\sigma,\sigma'\) 的维数为 \(n,m\)。在共同未分歧处，将两个 Frobenius 矩阵各自上三角化，张量积的对角元就是所有的 \(\alpha_{v,i}\beta_{v,j}\)。Laurent Lafforgue 定理 VII.1(i) 在 \(\mathrm{GL}_{nm}\) 上给出相应的自守张量积，容许取\term[dengyazishouhe]{等压和}[isobaric sum]，即由较小秩的尖点自守表示按 Langlands 分类合成的表示。在未分歧处，组成等压和的各组 Satake 参数按重数合并。例如取 \(\sigma'=\sigma^\vee,\ n>1\)，则 \(\sigma\otimes\sigma^\vee\) 是自同态空间，含有恒等映射张成的平凡子表示，并由迹零自同态给出不变补空间。这个参数已经可约，所以张量转移确实需要容许非尖点的自守表示。\cite[第~193--194~页，定理~VII.1]{Lafforgue-Chtoucas}
+
+\ProseParagraphBreak
+
+对其他群还要改变参数的目标。以 \(F\) 上的分裂连通约化群 \(H\) 为例，记 \(\widehat H\) 为在 \(\overline{\mathbb Q}_\ell\) 上交换根与余根所得的对偶群。给定有限层结构及中心 idèle 类群中的余紧格，Vincent Lafforgue 利用多条腿的 shtuka，在相应的有限维尖点函数空间上构造了一族相互交换的算子。\footnote{樊尚·拉福格（Vincent Lafforgue，1974 年生），法国数学家，利用多条腿的 shtuka 建立了约化群的整体参数化。}这些算子称为\term[chuyousuanzi]{出游算子}[excursion operator]。给各条腿指定 Galois 元素 \(\gamma_i\)，再取 \(\widehat H^I\) 上的正则函数 \(f\)，要求它对每一种同时变换 \(g_i\mapsto a g_i b^{-1}\) 都不变，其中 \(a,b\in\widehat H\) 可独立选择，就有一个算子 \(S_{I,f,(\gamma_i)}\)。取这族算子的同时广义特征空间，其非零分量用按 \(\widehat H\) 共轭类分类的连续半单参数 \(\sigma:G_F\to\widehat H(\overline{\mathbb Q}_\ell)\) 标号。参数可在 \(\mathbb Q_\ell\) 的某个有限扩张上定义。这里半单指像若包含在一个抛物子群中，就包含在该抛物子群的某个 Levi 子群中。参数怎样记录一个广义特征空间，可以直接从特征值来读。在与 \(\sigma\) 对应的分量上，\(S_{I,f,(\gamma_i)}\) 的广义特征值是 \(f((\sigma(\gamma_i))_{i\in I})\)。改变各条腿的 \(\gamma_i\) 及函数 \(f\)，便能同时比较若干 Galois 元素的像。该参数在层结构之外未分歧。具体地，在这样的 \(v\) 处，为对偶群的表示 \(W\) 取相应的球 Hecke 算子，其特征值由 \(W\) 的特征标在对应 Frobenius 半单共轭类上的值给出。\cite[作者稿定理~0.1、11.11]{VincentLafforgue2018Parametrisation}
+
+\ProseParagraphBreak
+
+这个分解按参数归集尖点函数。判断某个给定参数是否出现、求各个非零分量中的自守表示及其重数，还需要更多信息。对非分裂群，参数还记载 Galois 群对根数据的作用，目标要换成 \(L\) 群；原文定理~12.3 的分解还涉及内形式。因而从一般线性群的双射转到约化群时，首先须明确所讨论的是哪一个群的尖点空间，以及所求的是参数还是某个参数下的全部表示。\cite[作者稿第~0.1、12.1--12.2~节]{VincentLafforgue2018Parametrisation}

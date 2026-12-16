@@ -1,0 +1,37 @@
+% !TeX root = ../Book1.tex
+% 纲要标题：# 第三编　局部域及其扩张
+% 纲要位置：数论计划纲要.md，第 531 行。
+
+\BookPart{局部域及其扩张}{n1:part:03}
+\BookPartGuide
+\label{n1:guide:03}
+
+\hyperref[n1:part:02]{上一编}计算了一个素理想在数域扩张中分解成几个素理想，以及每个因子出现几次。现在固定上方的一个素理想 \(\mathfrak P\)，问两个不同的共轭整元依次模 \(\mathfrak P,\mathfrak P^2,\ldots\) 约化时，最早在哪一级出现差别。先比较两个分歧指数同为 \(2\) 的例子。
+
+\ProseParagraphBreak
+
+取 \(p=3\) 或 \(2\)。两个不同的有理数 \(x,y\) 越接近，它们的差中 \(p\) 的指数就应当越大。为此，取它们之间的距离为 \(p^{-v_p(x-y)}\)。把 \(\mathbb Q\) 按这种距离完备化，就得到 \(\mathbb Q_p\)。在这个域中，非零元素的赋值都是整数，且 \(v_p(p)=1\)。平方会使赋值加倍，所以 \(p\) 在 \(\mathbb Q_p\) 中没有平方根。
+
+\ProseParagraphBreak
+
+添入一个满足 \(\pi^2=p\) 的根，另一个根就是 \(-\pi\)。在扩域中把赋值 \(w\) 规范化为 \(w(\pi)=1\)，则 \(w(p)=2\)。两根相差 \(2\pi\)。当 \(p=3\) 时，\(2\) 是单位，故 \(w(2\pi)=1\)，两根模 \(\pi\) 相同、模 \(\pi^2\) 不同。当 \(p=2\) 时，\(2\pi=\pi^3\)，两根直到模 \(\pi^4\) 才出现差别。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:10}先解决底域中能不能找到根的问题。记 \(\mathbb Z_p\) 为 \(\mathbb Q_p\) 中赋值非负的元素所成的环。设 \(f\in\mathbb Z_p[X]\)，\(a\in\mathbb Z_p\)。若 \(f(a)\equiv0\pmod p\) 而 \(f'(a)\not\equiv0\pmod p\)，模 \(p\) 的这一个根就可以逐位提升。遇到重根时，还要比较 \(f(a)\) 和 \(f'(a)\) 的赋值。例如对 \(f(X)=X^2-17\)，有 \(v_2(f(1))=4>2v_2(f'(1))=2\)。由\cref{n1:thm:hensel-newton-bound}，从 \(1\) 出发作 Newton 迭代，可以求得 \(\mathbb Z_2\) 中同余于 \(1\bmod4\) 的那个平方根。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:11}考察必须扩域才能找到根的情形。在开头的两个二次扩张中，\cref{n1:thm:eisenstein-uniformizer}说明 \(\pi\) 确实是统一化元，\cref{n1:prop:totally-ramified-power-basis}说明每个整元都能唯一写成 \(a+b\pi\)，其中 \(a,b\in\mathbb Z_p\)。最小多项式 \(X^2-p\) 的导数在 \(\pi\) 处等于 \(2\pi\)，恰是两根之差。由\cref{n1:thm:monogenic-different}，\(2\pi\) 生成不同理想，因此三进和二进扩张的不同指数分别是 \(1\) 和 \(3\)。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:12}用分歧群逐层记录上述差别。对 \(j\ge0\)，若一个自同构对每个整元的作用都不改变它模 \(\pi^{j+1}\) 的剩余类，就把这个自同构放入 \(G_j\)。上述二次扩张的非平凡自同构 \(\sigma\) 把 \(\pi\) 变为 \(-\pi\)，故 \(\sigma(a+b\pi)-(a+b\pi)=-2b\pi\)。差的赋值在 \(b=1\) 时达到最小值 \(w(2\pi)\)。因此三进情形只有 \(G_0\) 含 \(\sigma\)，二进情形则有 \(G_0,G_1,G_2\) 三层含它。按\cref{n1:thm:hilbert-different-formula}，把每一层的 \(|G_j|-1\) 相加就得到不同指数，结果仍是 \(1\) 和 \(3\)。若给定一个群表示，也可以逐层计算被分歧群固定的子空间，以此求 Artin 导子。
+
+\ProseParagraphBreak
+
+同时还可以从范数研究同一个二进扩张。\cref{n1:exm:unit-norm-sqrt-two}将 \(a^2-2b^2\) 模 \(8\) 约化，求出哪些二进单位可以写成扩张域中单位的范数。\hyperref[n1:part:04]{下一编}将把这种范数条件和分歧群联系起来。为此，\secref{n1:sec:1201}先用最大无分歧子扩张识别惯性群，\secref{n1:sec:1202}再调整分歧群的编号，使上标分歧群在取商时保留相同的上标。\secref{n1:sec:1204}说明有限交换扩张的上标跳跃都是整数，并给出算例，证明将在\secref{n1:sec:1506}由局部互反的分歧定理完成。
+
+\input{Part03/Chapter10/Chapter10}
+\input{Part03/Chapter11/Chapter11}
+\input{Part03/Chapter12/Chapter12}

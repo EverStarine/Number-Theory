@@ -1,0 +1,72 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 26.1 Galois 表示的通用形变
+
+\section{Galois 表示的通用形变}
+\label{n3:sec:2601}
+
+给定一个模 \(p\) 表示，如果逐个提升群元素的矩阵，就要检验乘积元素的提升是否等于两个提升矩阵的乘积。此外，约化后为单位矩阵的换基会保留原来的剩余表示。怎样把群乘法写成系数环上的方程，再用同一个环来描述这些提升的换基类？
+
+\subsection{Artin 局部系数环}
+\label{n3:subsec:2601:01}
+
+固定奇素数 \(p\)。令 \(\mathcal O\) 为 \(\mathbb Q_p\) 的一个有限扩张的整数环，\(\varpi\) 为统一化元，\(k=\mathcal O/(\varpi)\)。本节考察剩余域已认定为 \(k\) 的交换 Artin 局部 \(\mathcal O\)-代数 \(A\)，记其极大理想为 \(\mathfrak m_A\)，态射取诱导 \(k\) 上恒等的局部 \(\mathcal O\)-代数同态。例如 \(\mathcal O/(\varpi^m)\) 记录通常的逐位提升；\(k[\varepsilon]/(\varepsilon^2)\) 上的结构映射经过 \(k\)，可以用 \(\varepsilon\) 记录一阶改动，而 \(\varpi\) 在这个系数环中为零。这样的 \(A\) 都是有限环：\(\mathfrak m_A\) 幂零，各商 \(\mathfrak m_A^i/\mathfrak m_A^{i+1}\) 都是有限维 \(k\)-空间。
+
+\ProseParagraphBreak
+
+令 \(G\) 为投射有限群，即有限离散群的逆极限，固定连续表示 \(\bar\rho:G\to\operatorname{GL}_2(k)\) 及其基。本章的整体例子取 \(G=G_{\mathbb Q,S}\)，即 \(\mathbb Q\) 的 \(S\) 外不分歧最大代数扩张的 Galois 群，其中 \(S\) 是含 \(p\) 及无穷位的有限位置集合。若连续同态 \(\rho_A:G\to\operatorname{GL}_2(A)\) 的逐项约化是 \(\bar\rho\)，就称它是 \(\bar\rho\) 到 \(A\) 的一个\term[biaoshitisheng]{提升}[lift]。这里给有限群 \(\operatorname{GL}_2(A)\) 赋离散拓扑，连续性等价于这次提升经过 \(G\) 的某个有限商。
+
+\subsection{严格等价与框架形变}
+\label{n3:subsec:2601:02}
+
+提升之后能不能换基，取决于是否还要记录所选的基。若记录它，一次提升就是一组确定的矩阵，称为\term[kuangjiaxingbian]{框架形变}[framed deformation]。若只保留模 \(\mathfrak m_A\) 后的基，则允许用
+\[
+ U_A=\ker\bigl(\operatorname{GL}_2(A)\longrightarrow\operatorname{GL}_2(k)\bigr)
+     =1+M_2(\mathfrak m_A)
+\]
+中的矩阵换基。若有 \(P\in U_A\) 使每个 \(g\in G\) 都满足 \(\rho'_A(g)=P\rho_A(g)P^{-1}\)，就说两次提升\term[yangedengjia]{严格等价}[strictly equivalent]，其等价类称为一个\term[Galoisxingbian]{Galois 形变}[Galois deformation]。用 \(D^\mdlgwhtsquare(A)\) 记框架形变集，\(D(A)\) 记形变集。系数环的同态逐项作用于矩阵，并把严格换基矩阵送到严格换基矩阵，所以两个集合随 \(A\) 协变地组成函子。
+
+\begin{example}\label{n3:exm:frame-change-involution}
+ 取 \(G=\{1,s\}\)、\(s^2=1\)，并取 \(\bar\rho(s)=\operatorname{diag}(1,-1)\)。在 \(k[\varepsilon]/(\varepsilon^2)\) 上令 \(P=1+\varepsilon E_{12}\)，其中 \(E_{12}\) 在第一行第二列为一，其他位置为零。用 \(P\) 共轭原对角矩阵，就在第一行第二列多出了 \(-2\varepsilon\)，平方仍为单位矩阵。因为 \(p\) 是奇素数，这给出两个不同的框架形变，但二者代表同一形变。
+\end{example}
+
+\subsection{通用形变环的存在性}
+\label{n3:subsec:2601:03}
+
+若有一个剩余域为 \(k\) 的完备 Noether 局部 \(\mathcal O\)-代数 \(R\)，使 \(D(A)\) 对每个 Artin 系数环 \(A\) 都自然等同于从 \(R\) 到 \(A\) 的连续局部 \(\mathcal O\)-代数同态集，就称 \(R\) 为\term[tongyongxingbianhuan]{通用形变环}[universal deformation ring]，也称 \(D\) 在 Artin 系数环上是\term[yuankebiao]{原可表}[pro-representable]的。对 \(D^\mdlgwhtsquare\) 作相同定义，得到通用框架形变环 \(R^\mdlgwhtsquare\)。\symidx{\(R^\mdlgwhtsquare\)：通用框架形变环}所需的群论有限性条件是，对每个开子群 \(H\subseteq G\)，连续同态 \(H\to\mathbb F_p\) 只有有限多个。对 \(G_{\mathbb Q,S}\)，非零同态的核给出相应数域上一个次数 \(p\) 的循环扩张；该扩张只在指定有限集合内分歧，选定其 Galois 群与 \(\mathbb F_p\) 加法群的同构即可恢复同态。Hermite--Minkowski 有限性定理的有界次数、有限分歧版本保证了所需的有限性，见\cite[定理~2.2]{DarmonDiamondTaylor1995Fermat}。事实上，每个这样的扩张作为 \(\mathbb Q\) 上的数域，其次数也有共同上界，且只可能在 \(S\) 内分歧。
+
+\begin{theorem}[Mazur]\label{n3:thm:universal-fixed-frame}
+ 设 \(G,\mathcal O,k,\bar\rho\) 如上，并满足上述有限性条件。框架形变函子原可表。若 \(\operatorname{End}_{k[G]}(k^2)=k\)，即与剩余表示的全部矩阵可交换的只有标量矩阵，则形变函子也原可表。
+\end{theorem}
+框架情形采用\cite[第~3.1~节，引理~3.2]{Gee2022ModularityLifting}的存在性定理。其构造把一组群生成元的提升矩阵视为未知元，再以群关系为方程。有限性条件保证只需有限个参数：\(\ker\bar\rho\) 在每个提升下都映入有限 \(p\)-群 \(U_A\)，这是因为 \(1+M_2(\mathfrak m_A^i)\) 的相邻商都是加法 \(p\)-群。故所有提升都经过同一个商，其中 \(\ker\bar\rho\) 已换成它的最大 pro-\(p\) 商。由上述有限性条件及 pro-\(p\) 群的生成元判据，其开核拓扑有限生成。给开核的一组生成元添上剩余像的有限组生成元的提升，就得到整个商群的拓扑生成元。
+
+\ProseParagraphBreak
+
+在标量自同态条件下，我们从框架环直接证明后一条，亦见\cite[引理~3.5]{Gee2022ModularityLifting}。对迹零矩阵 \(X\in M_2(k)\) 考察所有交换子 \(X\bar\rho(g)-\bar\rho(g)X\) 的矩阵元。它们的公共核为零，因为与所有 \(\bar\rho(g)\) 可交换的只有标量，而 \(p\ne2\) 时迹零标量只有零。迹零空间是三维的，故可从这些矩阵元中选出三个线性函数，合起来构成到 \(k^3\) 的同构。对相应的三个 \(g\) 和位置，各选一个 \(\mathcal O\) 中的常数提升剩余矩阵元。我们要求这三个位置的提升值恰等于所选的常数。
+
+\ProseParagraphBreak
+
+任一提升都能严格换基而满足这三个方程。它们模 \(\mathfrak m_A\) 已成立；若模 \(\mathfrak m_A^j\) 已成立，就用 \(1+Y\) 换基，其中 \(Y\) 的元素属于 \(\mathfrak m_A^j\)。模 \(\mathfrak m_A^{j+1}\)，三个位置的改变量正是刚才所取的三个线性函数作用于 \(Y\bmod\mathfrak m_A^{j+1}\) 的结果。把前述同构与 \(\mathfrak m_A^j/\mathfrak m_A^{j+1}\) 张量，就能唯一选定 \(Y\) 的迹零部分来消去这三项误差。继续到极大理想的幂为零，便得到满足方程的代表。若两个这样的代表由严格换基矩阵 \(P\) 联系，那么 \(P\) 模 \(\mathfrak m_A\) 是标量。假设它模 \(\mathfrak m_A^j\) 仍为标量，先除以该标量的一个单位提升，再用同一组线性函数看下一层。两个代表在这三个位置都已等于所选常数，故三个改变量全为零；线性方程的唯一性说明这一层的迹零部分也为零。归纳得到 \(P\) 本身为标量，两组矩阵完全相同。因此在 \(R^\mdlgwhtsquare\) 中将所选三个通用矩阵元与所选常数的差置零，就得到形变函子 \(D\) 的通用环。绝对不可约的剩余表示满足标量自同态条件：扩到 \(\bar k\) 后，一个可交换矩阵的任一特征空间都是不变子空间，故矩阵是标量，再由其矩阵元在 \(k\) 中可知标量属于 \(k\)。
+
+\subsection{完备系数环上的通用性质}
+\label{n3:subsec:2601:04}
+
+上述正规化还在 \(R\) 上选出了一个实际的表示 \(\rho^{\mathrm{univ}}\)。不作正规化选择时，通用对象是它的严格等价类。对任意 \(f:R\to A\)，逐项作用所得 \(f\circ\rho^{\mathrm{univ}}\) 是对应于 \(f\) 的形变。特别地，恒等同态模 \(\mathfrak m_R^n\) 的约化对应一列有限层形变。若 \(B\) 是更一般的完备 Noether 局部系数环，则
+\[
+ \operatorname{Hom}_{\mathcal O}^{\mathrm{cont}}(R,B)
+    \simeq \varprojlim_{n}
+             \operatorname{Hom}_{\mathcal O}^{\mathrm{cont}}(R,B/\mathfrak m_B^n)
+\]
+（均取诱导剩余域恒等的局部同态）。事实上，相容的右端映射逐元素取逆极限就在 \(B\) 中给出同态，且它将 \(\mathfrak m_R^n\) 送入 \(\mathfrak m_B^n\)，因而连续。取各层唯一的正规化代表，各矩阵元也逐层相容，极限是所求提升。反之，一个给定提升逐层正规化后，可使换基矩阵相容：已选定第 \(n\) 层的换基后先任意提升它，再在下一层用刚才的三个线性方程校正。这样就识别了完备系数环上的形变与右端的相容系。
+
+\begin{example}\label{n3:exm:deform-procyclic-character}
+ 以加法群 \(\mathbb Z_p\) 的一维平凡剩余表示为例。提升后的特征由 \(1\) 的像 \(1+a\) 决定，其中 \(a\in\mathfrak m_A\)。反之，每个这样的 \(1+a\) 都属于有限 \(p\)-群 \(1+\mathfrak m_A\)。设其阶整除 \(p^j\)，将 \(\mathbb Z_p\) 先约化到 \(\mathbb Z/p^j\mathbb Z\)，再把一映到 \(1+a\)，便得到连续提升。由于整数在 \(\mathbb Z_p\) 中稠密，\(1\) 的像唯一决定这个提升。维数为一时共轭没有影响。由于连续局部同态 \(\mathcal O[[X]]\to A\) 恰由 \(X\mapsto a\) 决定，此例的通用形变环是 \(\mathcal O[[X]]\)。
+\end{example}
+
+\subsection{固定行列式与局部条件}
+\label{n3:subsec:2601:05}
+
+在二维模形式的情形，权与特征已经规定了 Galois 表示的行列式。因此选定连续特征 \(\psi:G\to\mathcal O^\times\) 提升 \(\det\bar\rho\)，只取满足 \(\det\rho_A=\psi_A\) 的提升；下标 \(A\) 表示把 \(\psi\) 沿结构映射取值到 \(A^\times\)。若已有通用形变环 \(R\)，取 \(R\) 对所有 \(\det\rho^{\mathrm{univ}}(g)-\psi(g)\) 生成的闭理想的商。一个同态 \(R\to A\) 恰在消去每个生成元时经过这个商，也就是由它得到的提升恰有指定的行列式。框架环上的同一构造也成立。
+
+\ProseParagraphBreak
+
+对 \(G_{\mathbb Q,S}\)，为每个有限位置 \(v\in S\) 固定一个分解群，记绝对局部 Galois 群到整体群的同态为 \(G_v\to G_{\mathbb Q,S}\)。先在局部框架形变环上给定闭理想，且要求它规定的条件在严格换基下不变。限制整体通用表示，就从各局部框架环得到取值于整体环的同态。商去这些局部理想的像所生成的闭理想后，一个 \(A\)-值点恰好对应于在每个指定位置都满足要求的形变。局部剩余表示即使可约，这个做法仍然适用，因为在局部使用了框架。比如当 \(\bar\rho\) 在 \(v\) 无分歧，要求提升也无分歧，就是令每个惯性元素 \(\tau\) 的通用矩阵 \(\rho(\tau)-1\) 逐项为零。若指定 \(p\) 处的晶体类型，还要选取刻画该类型的整系数局部商环。\chapref{n3:ch:25}的晶体周期刻画特征零表示，不能把那个维数条件直接套在有 \(p\)-挠元的 Artin 环上。

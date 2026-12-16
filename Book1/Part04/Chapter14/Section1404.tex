@@ -1,0 +1,164 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 14.4 局部 Brauer 不变量
+% 纲要位置：数论计划纲要.md，第 746 行。
+
+\section{局部 Brauer 不变量}
+\label{n1:sec:1404}
+
+\hyperref[n1:sec:1403]{上一节}用一个无分歧极大子域和一个循环生成元描述了局部除代数。换成次数更高的无分歧分裂域时，可以用另一个循环代数表示同一 Brauer 类。例如取统一化元 \(\pi\)，在无分歧三次层上令循环生成元满足 \(u^3=\pi\)。要改用六次层，就要将六次层的算术 Frobenius 限制到三次层。它在三次层上仍是算术 Frobenius，连续作用六次恰好走完两个三次循环。因此把因子集沿限制映射拉回后，六次层的循环参数是 \(\pi^2\)。下面会详细核对这种换算。
+
+\ProseParagraphBreak
+
+三次层的参数赋值是 \(1\)，六次层的是 \(2\)。若各自除以分裂层的次数，就得到同一个分数 \(1/3\)。在同一层换参数代表时，参数的赋值还可以相差层次数的整数倍，所以应取分数模 \(\mathbb Z\) 的类。这个类将用来计算张量积，并判定一个给定的扩张能否使原代数分裂。
+
+% 纲要位置：数论计划纲要.md，第 748 行。
+\subsection{无分歧循环代数的参数}
+\label{n1:subsec:1404:01}
+
+以下 \(K\) 是非 Archimedes 局部域，赋值 \(v_K\) 的值群为 \(\mathbb Z\)，剩余域有 \(q\) 个元素。在固定的可分闭包内令 \(K_n/K\) 为唯一的无分歧 \(n\) 次扩张（\cref{n1:thm:unramified-residue-lift}），以 \(F_n\) 记在剩余域上诱导 \(x\mapsto x^q\) 的算术 Frobenius。对 \(a\in K^\times\)，记
+\[
+	C_n(a)=(K_n/K,F_n,a),\qquad
+	ux=F_n(x)u\quad(x\in K_n),\qquad u^n=a .
+\]
+在 \(n=1\) 时约定 \(C_1(a)=K\)。在 Brauer 群中用加法写张量积的类。
+
+\begin{proposition}\label{n1:prop:unramified-brauer-parameter}
+	对每个 \(n\ge1\)，将无分歧扩张 \(K_n/K\) 上分裂的类 \([C_n(a)]\) 送到 \(v_K(a)\bmod n\)，给出同构
+	\[
+		\operatorname{Br}(K_n/K)\longrightarrow\mathbb Z/n\mathbb Z .
+	\]
+\end{proposition}
+\begin{proof}
+	由\cref{n1:thm:cyclic-algebra-norm}，参数 \(a\) 的范数剩余类给出 \(K^\times/N_{K_n/K}(K_n^\times)\) 与相对 Brauer 群的同构。无分歧扩张的单位范数映射是满射，而底域的统一化元 \(\pi\) 在上层仍是统一化元，范数等于 \(\pi^n\)（\cref{n1:thm:local-unramified-unit-norm}）。因此范数群恰由赋值属于 \(n\mathbb Z\) 的元素组成。取 \(a=\pi\) 即得目标群的生成元。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 749 行。
+\subsection{统一化元与循环生成元}
+\label{n1:subsec:1404:02}
+
+若 \(\pi'=\epsilon\pi\)，其中 \(\epsilon\in\mathcal O_K^\times\)，对每个 \(s\in\mathbb Z\)，\((\pi')^s/\pi^s\) 均为无分歧扩张的单位范数。因此 \(C_n((\pi')^s)\) 和 \(C_n(\pi^s)\) 表示同一类。若改变的是 Galois 群的生成元，则要同时计算新生成元的幂才能核对参数。
+
+\ProseParagraphBreak
+
+设 \(n>1\)，且 \(\gcd(t,n)=1\)。仍在 \(C_n(a)\) 内，将 \(u\) 换为 \(u^t\)。它实现 \(F_n^t\)，其 \(n\) 次幂为 \(a^t\)。因存在整数 \(s,h\) 使 \(st=1+hn\)，从 \(u^t\) 与 \(K_n\) 可以恢复 \(u=(u^t)^s a^{-h}\)。所以
+\begin{equation}\label{n1:eq:brauer-change-frobenius}
+	(K_n/K,F_n,a)\simeq(K_n/K,F_n^t,a^t).
+\end{equation}
+反过来，若给定的表示为 \((K_n/K,F_n^t,b)\)，换回算术 Frobenius 的参数就是 \(b^s\)，其中 \(st\equiv1\bmod n\)。特别地，在固定参数的情况下将算术 Frobenius 换为几何 Frobenius \(F_n^{-1}\)，所得类恰为原类的相反数。
+
+\begin{example}\label{n1:exm:brauer-inverse-frobenius}
+	在无分歧五次层上，若 \(u x u^{-1}=F_5^2(x)\) 且 \(u^5=\pi\)，则 \(u^3\) 实现 \(F_5\)，因为 \(2\cdot3\equiv1\bmod5\)。算术 Frobenius 下的参数为 \(\pi^3\)，参数的赋值类是 \(3\bmod5\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 750 行。
+\subsection{张量乘法与不变量的可加性}
+\label{n1:subsec:1404:03}
+
+设 \(n\mid m\)，写 \(m=hn\)。限制自同构给出 \(F_m\mapsto F_n\)。同一个类从 \(K_n\) 那一层移到 \(K_m\) 那一层时，有
+\begin{equation}\label{n1:eq:brauer-unramified-inflation}
+	[C_n(a)]=[C_m(a^h)]\quad\text{于 }\operatorname{Br}(K).
+\end{equation}
+当 \(n=1\) 时，左边是零类，右边的参数 \(a^m\) 是 \(a\) 在 \(K_m/K\) 中的范数，故右边也是零类。设 \(n>1\)，按\cref{n1:prop:brauer-factor-set-functoriality}将因子集沿循环商映射膨胀。将膨胀后交叉积中 \(F_m\) 的标准提升连乘 \(m\) 次。沿商映射看，每次相乘都让 \(F_n\) 的指数增加 \(1\)。从 \(F_n^{n-1}\) 回到 \(1\) 时，因子集取值 \(a\)，其余各步取值 \(1\)。一共经过 \(h\) 次这样的进位，故新参数为 \(a^h\)。两个交叉积的次数分别为 \(n,m\)，上式断言的是它们的 Brauer 类相等。
+
+\ProseParagraphBreak
+
+在式\eqref{n1:eq:brauer-unramified-inflation}中，参数的赋值与分裂层的次数都乘以了 \(h\)，故 \(v_K(a)/n=v_K(a^h)/m\)。若一个类在两层 \(K_n,K_\ell\) 上都有表示，取 \(n,\ell\) 的最小公倍数 \(m\)。在公共层 \(K_m\) 上两个参数之比是范数，赋值之差是 \(m\) 的倍数。于是分数在 \(\mathbb Q/\mathbb Z\) 中相同。这样，在所有无分歧层的相对 Brauer 群之并上得到映射
+\begin{equation}\label{n1:eq:local-brauer-invariant}
+	\operatorname{inv}_K[C_n(a)]=\frac{v_K(a)}n+\mathbb Z
+	\quad\in\mathbb Q/\mathbb Z .
+\end{equation}
+这个数称为\term[jubuBrauerbubianliang]{局部 Brauer 不变量}[local Brauer invariant]。\symidx{\(\operatorname{inv}_K\)：取算术 Frobenius 的局部 Brauer 不变量}对任意两个这样的类，先到公共层，再将参数相乘；赋值相加，所以不变量把张量积送到和。赋值与二次余圈之间的这种换算也可对照\cite[第~III~章第~1~节，定理~1.7，第~99--102~页]{Milne-CFT}。
+
+% 纲要位置：数论计划纲要.md，第 751 行。
+\subsection{局部不变量的单射性}
+\label{n1:subsec:1404:04}
+
+先说明不变量在整个 Brauer 群上都有定义。给定 \(K\) 上任一中心单代数 \(A\)，取它的除代数代表 \(D\)，记 \(d=\deg D\)。由\cref{n1:thm:local-division-unramified-subfield}，\(D\) 有次数 \(d\) 的无分歧极大子域，该子域与 \(K_d\) 在 \(K\) 上同构，且分裂 \(D\)。\(A\) 是 \(D\) 上的矩阵代数，也由这个无分歧层分裂。于是每个 Brauer 类都在某个无分歧层的相对群中，可以用式\eqref{n1:eq:local-brauer-invariant}求不变量。
+
+\ProseParagraphBreak
+
+若 \(\operatorname{inv}_K[A]=0\)，在某个分裂层上写 \([A]=[C_n(a)]\)。不变量为零意味着 \(v_K(a)/n\) 是整数。由\cref{n1:prop:unramified-brauer-parameter}，\(a\) 的赋值是 \(n\) 的倍数恰好当 \(a\) 是范数，此时 \(A\) 分裂。这证明了单射性。特别地，即使两个代数起初由不同的分裂域或不同的生成关系给出，也能用一个分数检验它们的除代数代表是否同构。
+
+% 纲要位置：数论计划纲要.md，第 752 行。
+\subsection{局部不变量的满射性}
+\label{n1:subsec:1404:05}
+
+\begin{theorem}[局部 Brauer 不变量定理]\label{n1:thm:local-brauer-invariant}
+	设 \(K\) 是非 Archimedes 局部域，\(F_n\) 是无分歧 \(n\) 次扩张 \(K_n/K\) 的算术 Frobenius。式\eqref{n1:eq:local-brauer-invariant}给出群同构 \(\operatorname{inv}_K:\operatorname{Br}(K)\xrightarrow{\sim}\mathbb Q/\mathbb Z\)。若一个类的不变量的最简正分母为 \(d\)（零类取 \(d=1\)），它的周期、指标都等于 \(d\)。
+\end{theorem}
+\begin{proof}
+	已经证明不变量映射是单射。为证明它还是满射，给定既约分数 \(r/d\) 并选一个统一化元 \(\pi\)，则 \(C_d(\pi^r)\) 的不变量就是 \(r/d+\mathbb Z\)。这样便找到了每个目标元素的原像。这个分数在加法群中的阶是 \(d\)，故周期为 \(d\)。另一方面，\(C_d(\pi^r)\) 的次数是 \(d\)，其除代数代表的次数整除 \(d\)。由\cref{n1:cor:brauer-period-index}，周期又整除指标，因此指标等于 \(d\)。于是当 \(\gcd(r,d)=1\) 时，这个次数 \(d\) 的循环代数本身就是除代数。
+\end{proof}
+
+\begin{example}\label{n1:exm:local-brauer-matrix-size}
+	在无分歧六次层上取 \(a=\pi^4\)，得到次数六的代数 \(C_6(\pi^4)\)。不变量 \(4/6=2/3\) 的分母是三，所以它同构于 \(M_2(C_3(\pi^2))\)。这里分母读出除代数的次数，再将原代数的次数除以它，便得到矩阵大小。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 753 行。
+\subsection{限制、余限制和次数公式}
+\label{n1:subsec:1404:06}
+
+设 \(L/K\) 为有限扩张，分歧指数和剩余次数分别为 \(e,f\)。换底域时，先要确定合成域 \(LK_n\) 在 \(L\) 上的次数。原来参数的赋值变为 \(v_L(a)=e\,v_K(a)\)。另一方面，\(L\) 的剩余域有 \(q^f\) 个元素，新的算术 Frobenius 在原无分歧 \(n\) 次层上就是 \(F_n^f\)。下一步用这个作用求出换底域后的参数。
+
+\begin{theorem}\label{n1:thm:local-brauer-res-cor}
+	对非 Archimedes 局部域的有限扩张 \(L/K\)，令 \(\operatorname{res}_{L/K}[A]=[L\otimes_K A]\)。若 \(L/K\) 可分，由\eqref{n1:eq:absolute-brauer-cohomology}和二次连续 Galois 上同调的余限制定义 \(\operatorname{cor}_{L/K}:\operatorname{Br}(L)\to\operatorname{Br}(K)\)。则
+	\begin{align*}
+		\operatorname{inv}_L(\operatorname{res}_{L/K}\alpha)&=[L:K]\operatorname{inv}_K(\alpha)
+		      &&(\alpha\in\operatorname{Br}(K)),\\
+		\operatorname{inv}_K(\operatorname{cor}_{L/K}\beta)&=\operatorname{inv}_L(\beta)
+		      &&(\beta\in\operatorname{Br}(L),\ L/K\text{ 可分}).
+	\end{align*}
+\end{theorem}
+\begin{proof}
+	若 \(\alpha=0\)，限制公式直接成立。以下写 \(\alpha=[C_n(a)]\)，其中 \(n>1\)，并记 \(g=\gcd(n,f),\ m=n/g\)。由\cref{n1:prop:maximal-unramified-subfield}，\(L\) 的无分歧部分是 \(K_f\)，故 \(K_n\cap L=K_g\)。令 \(E=LK_n\)。因为 \(K_n/K\) 是 Galois 扩张，\(E/L\) 也是 Galois 扩张。将 \(\operatorname{Gal}(E/L)\) 限制到 \(K_n\)，所得子群的不动域为 \(K_n\cap L=K_g\)，且限制是单射，故 \([E:L]=[K_n:K_g]=m\)。另一方面，\(E\) 的剩余域包含 \(k_L k_{K_n}\)，这个有限域在 \(k_L\) 上的次数是 \(\operatorname{lcm}(f,n)/f=m\)。因而剩余次数已等于扩张次数，\(E/L\) 无分歧。
+
+	由\cref{n1:prop:brauer-factor-set-functoriality}，在 \(E/L\) 表示限制类时，要沿 \(\operatorname{Gal}(E/L)\to\operatorname{Gal}(K_n/K)\) 提回因子集，并把系数嵌入 \(E^\times\)。这些步骤也适用于不可分的 \(L/K\)。
+
+	算术 Frobenius \(F_{E/L}\) 限制为 \(F_n^f\)。写 \(f=kn+r\)，其中 \(0\le r<n\)。在原交叉积中，\(F_n^f=F_n^r\) 的标准提升是 \(u^r\)，而 \(u^f=a^k u^r\)。记新交叉积中 \(F_{E/L}\) 的标准提升为 \(\widetilde u\)。因子集是拉回得到的，连乘 \(m\) 个 \(\widetilde u\) 时出现的因子与连乘 \(m\) 个 \(u^r\) 时相同。这两个乘积都落在各自的系数域中。所以 \(\widetilde u^m=(u^r)^m\)。
+
+	为了直接用 \(f\) 来算新参数，将 \(\widetilde u\) 乘上标量 \(a^k\)，这对应于把 \(u^r\) 换成 \(u^f\)。新生成元仍实现 \(F_{E/L}\)，而 \((a^k\widetilde u)^m=(u^f)^m=(u^n)^{f/g}=a^{f/g}\)。这就给出了限制类的循环参数。若 \(m=1\)，新交叉积已是 \(L\)，上述元素只是标量，此时也符合 \(C_1(a^{f/g})=L\) 的约定。于是
+	\[
+		\operatorname{inv}_L(\operatorname{res}_{L/K}\alpha)
+		=\frac{(f/g)\,e\,v_K(a)}{n/g}
+		=ef\,\frac{v_K(a)}n\pmod{\mathbb Z}.
+	\]
+	由于 \([L:K]=ef\)，第一式得证。
+
+	若 \(L/K\) 可分，取共同的可分闭包，则 \(G_L\) 是 \(G_K\) 的指数 \([L:K]\) 的开子群。用\eqref{n1:eq:absolute-brauer-cohomology}将两个 Brauer 群分别写成 \(G_K\) 与 \(G_L\) 的二次连续上同调，系数都是这个可分闭包的乘法群。\cref{n1:prop:cohomology-transfer}给出 \(\operatorname{cor}_{L/K}\operatorname{res}_{L/K}\alpha=[L:K]\alpha\)。由第一式及 \(\mathbb Q/\mathbb Z\) 中乘任一正整数均为满射，每个 \(\beta\) 都可写为 \(\operatorname{res}_{L/K}\alpha\)。对上述复合取不变量即得第二式。
+\end{proof}
+
+\begin{example}\label{n1:exm:purely-inseparable-brauer-restriction}
+	令 \(K=\mathbb F_3(\!(T)\!)\)，\(L=\mathbb F_3(\!(S)\!)\)，嵌入由 \(T=S^3\) 给出。\(L/K\) 纯不可分，\(e=3,\ f=1\)。取 \(\alpha=[C_9(T)]\)，它在 \(K\) 上的不变量是 \(1/9+\mathbb Z\)。到了 \(L\) 上，无分歧九次层仍由扩张常数域得到，算术 Frobenius 也仍是在常数上取三次幂；参数却变为 \(S^3\)，故不变量为 \(3/9=1/3\bmod\mathbb Z\)。这一例中，限制公式的次数因子完全来自赋值。
+\end{example}
+
+\begin{corollary}\label{n1:cor:local-relative-brauer-line}
+	设 \(L/K\) 是非 Archimedes 局部域的有限扩张，次数 \(m\)。在 \(\operatorname{inv}_K\) 下，相对 Brauer 群 \(\operatorname{Br}(L/K)\) 恰对应于 \((\tfrac1m\mathbb Z)/\mathbb Z\)。一个指标为 \(d\) 的中心单代数在 \(L\) 上分裂当且仅当 \(d\mid m\)。
+\end{corollary}
+\begin{proof}
+	相对群是限制的核。由定理，这个核对应 \(\mathbb Q/\mathbb Z\) 中被 \(m\) 消去的元素；一个既约分数被 \(m\) 消去恰在其分母整除 \(m\) 时成立。
+\end{proof}
+
+当 \(L/K\) 为有限 Galois 扩张时，相对群中不变量为 \(1/m+\mathbb Z\) 的类由此唯一确定。\secref{n1:sec:1501}将把这个类作为基本类。
+
+% 纲要位置：数论计划纲要.md，第 754 行。
+\subsection{实域、复域、有限域的独立计算}
+\label{n1:subsec:1404:07}
+
+以上计算的关键是离散赋值及任意次数的无分歧层。在另几种常用底域上，可以从除代数代表或一个固定的循环分裂域直接求出答案。
+
+\begin{proposition}\label{n1:prop:brauer-real-complex-finite}
+	有 \(\operatorname{Br}(\mathbb C)=0,\ \operatorname{Br}(\mathbb F_q)=0\)，而 \(\operatorname{Br}(\mathbb R)\) 是二阶群，唯一非零类由实 Hamilton 四元数代数代表。因此有唯一的群嵌入 \(\operatorname{inv}_{\mathbb R}:\operatorname{Br}(\mathbb R)\hookrightarrow\mathbb Q/\mathbb Z\)。
+\end{proposition}
+\begin{proof}
+	在以 \(\mathbb C\) 为中心的有限维除代数中，每个元素都满足一个非零复系数多项式。将多项式分成一次因子的乘积，除代数无零因子，故该元素等于某个复标量。在有限域上，有限维除代数只有有限多个元素，由\cref{n1:thm:wedderburn-finite-division-ring}，它交换，因而等于其中心。
+
+	每个实中心单代数都在 \(\mathbb C\) 上分裂。因此对二次扩张 \(\mathbb C/\mathbb R\) 应用循环代数分类，得到
+	\[
+		\operatorname{Br}(\mathbb R)
+		\simeq \mathbb R^\times/N_{\mathbb C/\mathbb R}(\mathbb C^\times)
+		=\mathbb R^\times/\mathbb R_{>0}.
+	\]
+	负数的类可用 \(-1\) 表示，此时 \(j^2=-1,\ jz=\bar z j\)。再取复数单位 \(i\)，就有 \(i^2=j^2=-1,\ ij=-ji\)，这正是 Hamilton 四元数的乘法。因 \(\mathbb Q/\mathbb Z\) 中唯一的二阶元素是 \(1/2+\mathbb Z\)，规定 \(\operatorname{inv}_{\mathbb R}[\mathbb H]=1/2+\mathbb Z\) 就给出了唯一的群嵌入。
+\end{proof}
+
+这个唯一的群嵌入 \(\operatorname{inv}_{\mathbb R}\) 称为实位置的不变量映射。

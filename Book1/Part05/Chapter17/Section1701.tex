@@ -1,0 +1,165 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 17.1 限制直积与整体域的对角嵌入
+% 纲要位置：数论计划纲要.md，第 853 行。
+
+\section{限制直积与整体域的对角嵌入}
+\label{n1:sec:1701}
+
+给每个完备化各指定一个元素，怎样的元组适合与同一个整体数在各处的像作比较？若把有理数写成既约分数，那么对于每个不整除分母的素数 \(p\)，它都属于 \(\mathbb Z_p\)。因此可以要求所指定的元组也只在有限多个位置不整。
+
+\ProseParagraphBreak
+
+有理数 \(6/5\) 除了在 \(5\) 处，在每个 \(p\) 进域里都整。它的倒数 \(5/6\) 只在 \(2,3\) 两处不整。因此 \(6/5\) 在 \(2,3,5\) 以外都是 \(p\) 进单位。仿照这两个条件，下面分别用局部整数环和局部单位群来构造加法群和乘法群。给出一个邻域时，可以在少数位置指定逼近精度，同时在其余位置要求分量为整元或单位。
+
+% 纲要位置：数论计划纲要.md，第 855 行。
+\subsection{adèle 环和 idèle 群的拓扑}
+\label{n1:subsec:1701:01}
+
+本节的整体域 \(K\) 可以是数域，也可以是有限域 \(k\) 上的一元函数域，即由有限多个元素生成、超越次数为一的域扩张 \(K/k\)。以 \(v\) 遍历全部位置，记 \(K_v\) 为完备化，在非 Archimedes 位置记 \(\mathcal O_v\) 为赋值环、\(\mathcal O_v^\times\) 为其单位群。数域的 Archimedes 位置有实、复两种。函数域的位置都是非 Archimedes 的。在 \(k(T)\) 中，\(T\) 的极点给出无穷位置。有限扩张中可以有多个位置位于它上方。
+
+\begin{definition}\label{n1:def:adele-idele-topology}
+	给定一族拓扑群 \(G_v\)，除有限多个位置外，各指定一个紧开子群 \(H_v\)。对元组 \((g_v)_v\) 要求几乎处处有 \(g_v\in H_v\)，即至多有有限多个位置例外。给这些元组组成的群配上以下拓扑，称为相对于 \(H_v\) 的\term[xianzhizhiji]{限制直积}[restricted direct product]。开集基由
+	\[
+		\prod_{v\in S}V_v\times\prod_{v\notin S}H_v
+	\]
+	给出，其中 \(S\) 有限并包含未指定 \(H_v\) 的位置，\(V_v\subseteq G_v\) 是开集。要给某个元组选取基本邻域，先将它不在 \(H_v\) 中的各个坐标都列入 \(S\)。在 \(S\) 内逐处指定开邻域，在 \(S\) 外则同时要求分量属于 \(H_v\)。
+
+	以下只在非 Archimedes 位置指定 \(H_v\)，所以 \(S\) 总要包含全部 Archimedes 位置。取 \(G_v=(K_v,+),\ H_v=\mathcal O_v\)，并逐分量相乘，所得的环称为 \(K\) 的\term[adele huan]{adèle 环}[adèle ring]，记为 \(\mathbb A_K\)。取 \(G_v=K_v^\times,\ H_v=\mathcal O_v^\times\)，所得的群称为 \(K\) 的\term[idele qun]{idèle 群}[idèle group]，记为 \(\mathbb I_K\)。\symidx{\(\mathbb A_K\)：整体域 \(K\) 的 adèle 环}\symidx{\(\mathbb I_K\)：整体域 \(K\) 的 idèle 群}
+\end{definition}
+
+要在两个给定的 adèle 处检验加法和乘法的连续性，可把目标基本邻域的有限集 \(S\) 扩大到包含这两个 adèle 的分量不整的所有位置。在 \(S\) 内用局部运算的连续性，在 \(S\) 外用 \(\mathcal O_v\) 对加法、乘法封闭，便知 adèle 环是拓扑环。idèle 的乘法和求逆同样连续，因为 \(\mathcal O_v^\times\) 对这两种运算封闭。一个 adèle 可逆，当且仅当各分量都非零，且它们的倒数组成 adèle。换言之，各分量须处处非零、几乎处处为单位。因此作为集合有 \(\mathbb I_K=\mathbb A_K^\times\)。自然包含 \(\mathbb I_K\to\mathbb A_K\) 连续，因为每个局部包含都连续，且在 \(S\) 外将分量限制为单位就能保证它整。
+
+\begin{example}\label{n1:exm:moving-prime-idele}
+	令 \(p\) 依次遍历有理素数，取 idèle \(x^{(p)}\)，使其在 \(p\) 处的分量为 \(p\)，其余分量均为 \(1\)。在 \(\mathbb A_{\mathbb Q}\) 中，它们趋于 \(1\)：给定 \(1\) 的基本邻域，只要 \(p\notin S\)，所有指定分量都恰为 \(1\)，在其余位置又处处整。在 \(\mathbb I_{\mathbb Q}\) 中，\(1\) 的开邻域 \(\mathbb R_{>0}\times\prod_\ell\mathbb Z_\ell^\times\) 不含列中的任何一项。idèle 的限制直积拓扑因此严格细于 adèle 环诱导的子空间拓扑。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 856 行。
+\subsection{限制条件与局部紧性}
+\label{n1:subsec:1701:02}
+
+先核对函数域在各处的完备化都是局部域。有限常数域上的绝对值必平凡。在特征 \(p>0\) 的域上，由 \((x+y)^{p^j}=x^{p^j}+y^{p^j}\) 得 \(|x+y|\le 2^{1/p^j}\max(|x|,|y|)\)。令 \(j\) 趋于无穷，就得到强三角不等式。对 \(F=k(T)\) 的非平凡绝对值，若 \(|T|>1\)，多项式的最高次项决定其绝对值，得到以 \(1/T\) 为统一化元的无穷位置。若 \(|T|\le1\)，所有多项式的绝对值至多为 \(1\)，其中绝对值小于 \(1\) 的构成素理想。这个理想非零，否则绝对值在 \(F^\times\) 上恒为 \(1\)。它由某个首一不可约多项式 \(P\) 生成。将任一非零多项式写成 \(P\) 的幂乘以不被 \(P\) 整除的多项式，便得到 \(P\) 进位置。这些位置的赋值离散，剩余域分别为 \(k\) 和 \(k[T]/(P)\)，都是有限域。
+
+\ProseParagraphBreak
+
+若 \(K/F\) 有限，\(K\) 的任一位置 \(w\) 限制到 \(F\) 仍给出非平凡的位置 \(v\)。否则，对任一 \(a\in K^\times\)，若 \(|a|_w>1\) 或 \(|a|_w<1\)，其最小多项式在 \(a\) 处便分别有最高次项或常数项的绝对值严格大于其余各项，不可能取值为零。在 \(K_w\) 中，\(K\) 在 \(F_v\) 上张成有限维空间。由\cref{n1:thm:complete-valued-extension}证明中的范数比较，这个空间完备。它含有稠密子域 \(K\)，因而就是 \(K_w\)。所以 \(K_w/F_v\) 有限，由\cref{n1:thm:local-fundamental-equality}可知 \(K_w\) 仍是局部域。
+
+\begin{proposition}\label{n1:prop:restricted-products-locally-compact}
+	整体域的 adèle 环与 idèle 群都是局部紧 Hausdorff 空间。若 \(C\subseteq\mathbb A_K\) 紧，则各位置的投影 \(C_v\) 紧，并有一个包含全部 Archimedes 位置的有限集 \(S\)，使 \(C_v\subseteq\mathcal O_v\) 对所有 \(v\notin S\) 同时成立。
+\end{proposition}
+\begin{proof}
+	不同的元组可在一处用不交开集分开。取包含全部 Archimedes 位置的有限集 \(S\)，允许 \(S\) 内分量任取，且在 \(S\) 外保留 \(\mathcal O_v\)，就得到开加法子群 \(\mathbb A_K(S)\)。在 \(\mathbb A_K(S)\) 中，一个基本邻域只在有限多个坐标上比这一开子群规定得更细，其余因子保持不变。这正是有限多个 \(K_v\) 与其余 \(\mathcal O_v\) 的乘积拓扑。每个 \(\mathcal O_v\) 紧，而各 \(K_v\) 局部紧（见\cref{n1:prop:local-field-compactness}及实、复情形）。在有限多个因子中取紧邻域，并在其余因子中保留整个 \(\mathcal O_v\)，按紧空间的乘积定理得到紧邻域。
+
+	乘法情形改用 \(K_v^\times,\mathcal O_v^\times\)。后者是紧环 \(\mathcal O_v\) 的闭子集。最后，各坐标投影都连续，且所有 \(\mathbb A_K(S)\) 组成一个开覆盖。紧集 \(C\) 被其中有限多个覆盖，将对应的 \(S\) 取并即得结论。
+\end{proof}
+
+
+
+% 纲要位置：数论计划纲要.md，第 857 行。
+\subsection{整体域的离散性}
+\label{n1:subsec:1701:03}
+
+对角子域的离散性先在有理数域和有理函数域上证明，再借助有限可分扩张的基推广到一般整体域。处理函数域时，首先要挑选一个超越元，使相应的扩张可分。
+
+\begin{theoremdefinition}\label{n1:lem:separating-transcendence-element}
+	设 \(k\) 是有限域，\(K\) 是 \(k\) 上的一元函数域。存在超越元 \(T\in K\)，使 \(K/k(T)\) 有限可分。这样的 \(T\) 称为\term[fenlichaoyueyuan]{分离超越元}[separating transcendence element]。
+\end{theoremdefinition}
+\begin{proof}
+	记 \(p=\operatorname{char}k\) 和 \(K^p=\{u^p:u\in K\}\)，取任意超越元 \(s\in K\)。因为超越次数为一，\(K\) 在 \(k(s)\) 上代数。它又由有限多个元素生成，所以扩张 \(K/k(s)\) 有限。由于 \(k\) 完美，取 \(p\) 次幂把 \(K/k(s)\) 同构地送到 \(K^p/k(s^p)\)。另一方面，\(s\) 满足 \(X^p-s^p=0\)，故 \([k(s):k(s^p)]\le p\)。而 \(1,s,\ldots,s^{p-1}\) 在 \(k(s^p)\) 上线性无关。将假设的线性关系清去分母后，第 \(j\) 个加数形如 \(s^j P_j(s^p)\)，其中 \(P_j\in k[X]\)。它只含指数模 \(p\) 余 \(j\) 的项，各个加数的次数集合没有重合，所以若其和为零，每个 \(P_j\) 都为零。于是 \([k(s):k(s^p)]=p\)。按两条塔计算 \([K:k(s^p)]\)，便得
+	\[
+		[K:K^p]=\frac{[K:k(s)]\,[k(s):k(s^p)]}{[K^p:k(s^p)]}=p.
+	\]
+	取 \(T\in K\setminus K^p\)。\(K\) 中在 \(k\) 上代数的元素都属于有限子域，因而在 \(K\) 中有 \(p\) 次根。所以 \(T\) 超越于 \(k\)，且 \(K/k(T)\) 有限。
+
+	令 \(F=k(T)\)，取 \(F'=k(T^{1/p})\)。\(X^p-T\) 在 \(K[X]\) 中不可约：在代数闭包中它只有根 \(T^{1/p}\)，若有次数为 \(d\) 的首一真因子，其中 \(1\le d<p\)，其 \(X^{d-1}\) 的系数就是 \(-dT^{1/p}\)，这将推出 \(T^{1/p}\in K\)，与 \(T\notin K^p\) 矛盾。因此
+	\[
+		K\otimes_F F'\simeq K[X]/(X^p-T)
+	\]
+	是域。
+
+	若 \(K/F\) 不可分，取一个在 \(F\) 上不可分的元素 \(a\in K\)，设其最小多项式为 \(g(X)\)。因 \(g'=0\)，\(g\) 只含 \(X^p\) 的幂。又因 \(k\) 完美，\(F\) 中的每个系数在 \(F'\) 中都有 \(p\) 次根，所以 \(g(X)=h(X)^p\) 对某个非常数 \(h\in F'[X]\) 成立。于是 \(F(a)\otimes_F F'\simeq F'[X]/(h^p)\) 中 \(h\) 的像是非零幂零元。然而，把 \(F(a)\) 的一组 \(F\)-基扩充为 \(K\) 的一组 \(F\)-基，扩张标量到 \(F'\) 后前者仍线性无关。这就把上述环嵌入了域 \(K\otimes_F F'\)，矛盾。因此 \(K/F\) 可分。
+\end{proof}
+
+以下取 \(F=\mathbb Q\) 或 \(F=\mathbb F_q(T)\)，并设 \(K/F\) 有限可分。若 \(K\) 是函数域，可由\cref{n1:lem:separating-transcendence-element}选择这样的 \(T\)。用 \(v\) 表示 \(F\) 的位置，\(w\mid v\) 表示 \(K\) 中位于它上方的位置。
+
+\begin{lemma}\label{n1:lem:adelic-basis}
+	设 \(K/F\) 是上述有限可分扩张，次数为 \(d\)。选定 \(F\)-基 \(e_1,\ldots,e_d\) 后，以此基取线性组合给出加法拓扑群同构
+	\[
+		\mathbb A_F^d\longrightarrow\mathbb A_K,\qquad
+		(x_1,\ldots,x_d)\longmapsto
+		\left(\sum_i x_{i,v}e_i\right)_{w\mid v}.
+	\]
+	其中 \(x_{i,v}\in F_v\) 通过 \(F_v\hookrightarrow K_w\) 进入第 \(w\) 个坐标。该同构将对角嵌入的 \(F^d\) 送到对角嵌入的 \(K\)。
+\end{lemma}
+\begin{proof}
+	取 \(K=F(\theta)\)，设 \(g\) 是 \(\theta\) 的最小多项式。对每个 \(v\)，把可分多项式 \(g\) 在 \(F_v\) 上分成互异的首一不可约因子。由中国剩余定理，\(K\otimes_F F_v\) 是相应有限扩域的直积。对每个因子 \(g_i\)，取 \(F_v[X]/(g_i)\) 中 \(X\) 的像作为根，令 \(\theta\) 映到这个根，就得到 \(K\) 的嵌入。其像稠密，因为 \(F\) 在 \(F_v\) 中稠密，且该根的幂张成这个局部扩域。
+
+	反过来，在任一 \(K_w\) 中，\(\theta\) 满足其中一个不可约因子。由此得到的子域 \(F_v(\theta)\) 含有稠密子域 \(K\)，且在 \(F_v\) 上有限维，因而完备。取闭包可知 \(F_v(\theta)=K_w\)。同一因子的根互为共轭，由完备域上绝对值延拓的唯一性给出同一个位置。若两个因子给出同一位置，则相应完备化在固定对角嵌入的意义下同构，因而其中的两个根有相同的最小多项式。故不同因子给出不同位置。这就得到 \(\prod_{w\mid v}K_w\)，与数域情形的\cref{n1:thm:completion-tensor-product}一致。每处所用的基坐标映射及其逆都连续，因为有限维局部向量空间上的基坐标给出乘积拓扑。
+
+	先取幂基 \(1,\theta,\ldots,\theta^{d-1}\)。因为 \(g\) 的判别式非零，除去 Archimedes 位置和有限多个非 Archimedes 位置后，\(g\) 的系数都整，且判别式是单位。此时各个 \(\theta\) 的像都整，故整坐标的像落在 \(\prod_{w\mid v}\mathcal O_w\)。为证反向包含，取这个直积中的 \(y\)，在幂基中写为 \(y=\sum_{j=0}^{d-1}b_j\theta^j\)。令 \(t_i\) 为 \(y\theta^i\) 在 \(K\otimes_F F_v\) 上的迹。它是各分量上整元的局部迹之和，属于 \(\mathcal O_v\)。由迹的线性及其在扩标下不变，有
+	\[
+		t_i=\sum_{j=0}^{d-1}\operatorname{Tr}_{K/F}(\theta^{i+j})\,b_j
+		\qquad(0\le i<d).
+	\]
+	系数矩阵的行列式是 \(g\) 的判别式，在 \(\mathcal O_v\) 中为单位，所以逆矩阵的系数也整。因此 \(y\) 的坐标全整。在任意基下，只须再除去换基矩阵或逆矩阵有不整系数的位置。于是各处的同构在几乎所有位置也恰好对应了指定的整子群，将它们合在一起即得限制直积的拓扑同构。取系数全在 \(F\) 中便得到最后一项结论。
+\end{proof}
+
+\begin{proposition}\label{n1:prop:diagonal-global-discrete}
+	对每个整体域 \(K\)，对角嵌入给出 \(\mathbb A_K\) 的离散闭加法子群 \(K\)，以及 \(\mathbb I_K\) 的离散闭乘法子群 \(K^\times\)。
+\end{proposition}
+\begin{proof}
+	对 \(\mathbb Q\)，在所有素数处整的有理数是整数。再要求实绝对值小于 \(1\)，便只有零。对 \(F=\mathbb F_q(T)\)，在所有多项式位置整的有理函数是多项式。再要求它在无穷位置属于 \(T^{-1}\mathcal O_\infty\)，也只有零。这两组条件分别给出了孤立对角零元的开邻域。由\cref{n1:lem:adelic-basis}，对角 \(K\) 同样离散。在 Hausdorff 拓扑群中，离散子群是闭的：取单位元邻域 \(V\) 使 \(V^{-1}V\) 与子群只交于单位元，每个平移 \(xV\) 便至多含一个子群元素。若 \(x\) 属于子群的闭包，就必须等于这唯一的元素。这里在加法群中将 \(V^{-1}V\) 写作 \(V-V\) 即可。
+
+	对 \(a\in K^\times\)，引理说明 \(a\) 和 \(a^{-1}\) 都是 adèle，所以 \(a\) 给出 idèle。沿连续包含 \(\mathbb I_K\to\mathbb A_K\) 将孤立 \(1\in K\) 的加法开集拉回，便在 \(K^\times\) 中孤立了单位元；闭性同上。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 858 行。
+\subsection{加法强逼近}
+\label{n1:subsec:1701:04}
+
+删去一个位置 \(w\)，其余位置的加法限制直积记作 \(\mathbb A_K^{(w)}\)。要在这个群里逼近一个元组，既要在指定的位置达到给定的精度，又要在其余保留位置满足整性。先处理一个较宽松的要求：找一个固定的紧集，使任意 adèle 减去一个整体元素后都落在这个集合里。随后把紧集在 \(w\) 以外的各个坐标缩小到误差许可的范围。
+
+\begin{lemma}\label{n1:lem:adelic-compact-representatives}
+	对每个整体域 \(K\)，存在紧集 \(C\subseteq\mathbb A_K\)，使 \(\mathbb A_K=K+C\)。
+\end{lemma}
+\begin{proof}
+	先令 \(F=\mathbb Q\) 或 \(\mathbb F_q(T)\)，分别取 \(A=\mathbb Z\) 或 \(\mathbb F_q[T]\)。在前者取实位置为 \(\infty\)，后者取 \(T\) 的极点为 \(\infty\)。给定 adèle \(x\)，取非零 \(D\in A\)，使除 \(\infty\) 外的全部 \(Dx_v\) 都整：只须用可能出现分母的有限多个素元的适当幂相乘。选同一个 \(c\in A\)，使每个恰好整除 \(D\) 的素元幂 \(P^a\) 都满足
+	\[
+		c\equiv Dx_P\pmod{P^a\mathcal O_P}.
+	\]
+	因为 \(A/P^a A\simeq\mathcal O_P/P^a\mathcal O_P\)，这些条件可用中国剩余定理同时满足。于是 \(x-c/D\) 在 \(\infty\) 以外处处整。对 \(\mathbb Q\)，再减去一个整数，使实分量落入 \([0,1)\)。对 \(\mathbb F_q(T)\)，将无穷分量在 \(\mathbb F_q((T^{-1}))\) 中展开，减去 \(T\) 的全部非负次项组成的多项式。这样可分别取
+	\begin{equation}\label{n1:eq:basic-adelic-representatives}
+		C_{\mathbb Q}=[0,1]\times\prod_p\mathbb Z_p,\qquad
+		C_{\mathbb F_q(T)}=T^{-1}\mathcal O_\infty\times\prod_P\mathcal O_P .
+	\end{equation}
+	上述两个集合都是紧集。对 \(K/F\) 取\cref{n1:lem:adelic-basis}中的基坐标同构，将等式 \(\mathbb A_F^d=F^d+C_F^d\) 两边取像。子空间 \(F^d\) 的像是 \(K\)，紧集 \(C_F^d\) 的像仍是紧集，记为 \(C\)。于是 \(\mathbb A_K=K+C\)。
+\end{proof}
+
+现在证明加法群的\term[qiangbijin]{强逼近}[strong approximation]。删去的位置可以用来调节其余位置的误差。
+
+\begin{theorem}[加法强逼近]\label{n1:thm:adelic-strong-approximation}
+	对整体域 \(K\) 的任一位置 \(w\)，\(K\) 的对角像在 \(\mathbb A_K^{(w)}\) 中稠密。
+\end{theorem}
+\begin{proof}
+	取上引理的 \(C\)，记其在位置 \(v\) 的投影为 \(C_v\)。给定 \(\mathbb A_K^{(w)}\) 中的基本零邻域 \(U=\prod_{v\ne w}U_v\)，其中 \(U_v=\mathcal O_v\) 对几乎所有 \(v\) 成立。我们先求一个 \(b\in K^\times\)，使 \(b C_v\subseteq U_v\) 对所有 \(v\ne w\) 成立。这样把目标除以 \(b\)，模 \(K\) 选取紧集中的代表，再乘回 \(b\)，就能把各处误差限制在 \(U_v\) 内。由\cref{n1:prop:restricted-products-locally-compact}，几乎处处 \(C_v\subseteq\mathcal O_v\)。在这些位置若 \(U_v=\mathcal O_v\)，取 \(W_v=\mathcal O_v\)。在其余有限多个 \(v\ne w\) 处，因 \(C_v\) 紧而有界，可取足够小的开球 \(W_v\) 以 \(0\) 为心，使 \((W_v-W_v)C_v\subseteq U_v\)。
+
+	在 \(K_w\) 中任选有界开零邻域 \(W_w\)，令 \(W=\prod_v W_v\)。紧集 \(C\) 被有限多个 \(W\) 的平移覆盖。在仅有第 \(w\) 个分量允许非零的子群 \(K_w\subseteq\mathbb A_K\) 中，取无限多个 \(z_i\)，使两两之差在 \(w\) 处均不属于 \(W_w-W_w\)。例如在非 Archimedes 处可取适当大的统一化元负次幂，在实、复处可取间隔足够大的实数。写 \(z_i=a_i+c_i\)，其中 \(a_i\in K,\ c_i\in C\)。必有不同的 \(i,j\) 使 \(c_i,c_j\) 落在同一个平移中。于是 \(c_i-c_j\in W-W\)，且 \(b=a_i-a_j\ne0\)，否则 \(z_i-z_j=c_i-c_j\) 会违反 \(w\) 处的选择。在 \(v\ne w\) 处，\(z_i,z_j\) 均为零，故 \(b\) 的第 \(v\) 个分量等于 \((c_j-c_i)_v\)，属于 \(W_v-W_v\)。由所取的 \(W_v\)，\(b\) 满足全部要求。
+
+	现在给定 \(x\in\mathbb A_K^{(w)}\)，令它在 \(w\) 处取零，将其延拓成 adèle。因为 \(b\ne0\) 是整体元素，\(x/b\) 仍为 adèle。写 \(x/b=y+c\)，其中 \(y\in K,\ c\in C\)。则 \(x-by=bc\) 在每个 \(v\ne w\) 的分量都在 \(U_v\) 中。因此整体元素 \(by\) 给出了所需逼近。
+\end{proof}
+
+\begin{example}\label{n1:exm:strong-approx-away-three}
+	在 \(\mathbb Q\) 上删去 \(3\) 进位置，要求实分量到 \(1/2\) 的距离小于 \(1/100\)，在 \(2\) 处模 \(8\) 余 \(3\)，在其他保留的素数处均整。取 \(3\) 的幂作分母，分子便只须满足一个模 \(8\) 的同余式。为使相邻候选数的间距小于 \(2/100\)，可取分母 \(3^6=729\)。这时分子须模 \(8\) 同余于 \(3\cdot729\equiv3\)。在 \(3+8\mathbb Z\) 中，最靠近 \(729/2\) 的数是 \(363\)。所得 \(363/729=121/243\) 的实误差为 \(1/486\)，且在 \(3\) 以外处处整。若所有位置都保留，同时要求在 \(3\) 处也整，则所求有理数必须是整数，没有一个整数满足这里的实条件。\cref{n1:thm:weak-approximation}只规定有限多个位置的邻域，强逼近中还可在它们之外的全部保留位置同时要求整性。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 859 行。
+\subsection{adèle 加法商的紧性}
+\label{n1:subsec:1701:05}
+
+\begin{theorem}\label{n1:thm:additive-adele-quotient}
+	对每个整体域 \(K\)，加法商 \(\mathbb A_K/K\) 是紧 Hausdorff 拓扑群。
+\end{theorem}
+\begin{proof}
+	由\cref{n1:prop:diagonal-global-discrete}，对角子群是闭子群，故商群是 Hausdorff 群。由\cref{n1:lem:adelic-compact-representatives}，每个陪集至少有一个代表元属于紧集 \(C\)。因此整个商群是 \(C\) 在连续商映射下的像，也是紧群。
+\end{proof}
+
+式~\eqref{n1:eq:basic-adelic-representatives}还给出两个商的具体模型。在 \(\mathbb Q\) 的情形，若两个代表 \((r,z),(s,z')\) 给出同一点，其差在各个有限位置整，故为对角整数。由于 \(0\le r,s\le1\)，除两代表相等外，只需将 \((1,z)\) 与 \((0,z-1)\) 等同。这里 \(z-1\) 是从每个有限分量同时减 \(1\)。对 \(\mathbb F_q(T)\)，所得紧集本身是加法子群；它与对角域的交只有零，因而每个 adèle 类有唯一的这个子群中的代表。紧群到 Hausdorff 商的连续双射是同胚，在此即得到 \(\mathbb A_{\mathbb F_q(T)}/\mathbb F_q(T)\) 与上式第二个紧群的拓扑同构。限制直积拓扑及数域中对角嵌入的另一种叙述见\cite[第~V~章第~4~节，第~168--172~页]{Milne-CFT}。

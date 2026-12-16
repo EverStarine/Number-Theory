@@ -1,0 +1,89 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 2.4 特殊值的代数性质
+% 纲要位置：数论计划纲要.md，第 2810 行。
+
+\section{特殊值的代数性质}
+\label{n3:sec:0204}
+
+\(e\) 和 \(e^2\) 各自都是超越数。将 \(X=e,Y=e^2\) 代入非零多项式 \(Y-X^2\)，所得值却为零，因为 \(X^2\) 和 \(Y\) 在代入后都给出同一个指数值。现在改用 \(X=e,Y=e^{\sqrt2}\)，则单项式 \(X^jY^k\) 在代入后等于 \(e^{j+k\sqrt2}\)。由于 \(\sqrt2\) 无理，不同的非负整数对 \((j,k)\) 会给出不同的指数。下面用\hyperref[n3:sec:0203]{上一节}的线性无关定理，证明 \(e\) 和 \(e^{\sqrt2}\) 之间不存在非零的代数系数多项式关系。
+
+% 纲要位置：数论计划纲要.md，第 2812 行。
+% 纲要条目：线性独立、代数独立及周期的不同问题
+\subsection{指数值与周期}
+\label{n3:subsec:0204:01}
+
+设 \(K\) 是 \(\mathbb C\) 的子域，\(u_1,\ldots,u_r\) 是 \(r\ge1\) 个复数。若将它们依次代入任何非零的 \(r\) 元 \(K\) 系数多项式，所得值都不为零，就称这组数在 \(K\) 上\term[daishuduli]{代数独立}[algebraically independent]。当 \(r=1\) 时，这个条件就是说 \(u_1\) 在 \(K\) 上超越。对多个数，线性无关只要求非平凡的一次齐次关系不存在。例如 \(e,e^2\) 在 \(\overline{\mathbb Q}\) 上线性无关。若 \(a,b\in\overline{\mathbb Q}\) 且 \(a e+b e^2=0\)，除以 \(e\) 得 \(a+be=0\)。一旦 \(b\ne0\)，便会推出 \(e=-a/b\) 是代数数。于是 \(b=0\)，进而 \(a=0\)。本节开头的二次关系却确实存在。
+
+\ProseParagraphBreak
+
+下一命题是 Lindemann--Weierstrass 定理的代数独立形式\cite[第~145~页，定理~5]{Waldschmidt2008EllipticTranscendence}。证明的关键是把多项式的不同单项式化为指数各不相同的指数值。
+
+\begin{proposition}[Lindemann--Weierstrass]\label{n3:prop:0204-independent-exp}
+ 若代数数 \(\alpha_1,\ldots,\alpha_r\) 在 \(\mathbb Q\) 上线性无关，则 \(e^{\alpha_1},\ldots,e^{\alpha_r}\) 在 \(\overline{\mathbb Q}\) 上代数独立。
+\end{proposition}
+\begin{proof}
+ 取非零多项式 \(P\in\overline{\mathbb Q}[X_1,\ldots,X_r]\)。合并同类项后，记其各项的指数向量为 \(\nu=(\nu_1,\ldots,\nu_r)\)，相应的非零系数为 \(a_\nu\)。代入这些指数值，便有
+ \[
+ P(e^{\alpha_1},\ldots,e^{\alpha_r})
+ =\sum_\nu a_\nu\exp(\nu_1\alpha_1+\cdots+\nu_r\alpha_r).
+ \]
+ 每一个指数都是代数数。如果其中两个指数相等，相减就得到 \(\sum_j(\nu_j-\mu_j)\alpha_j=0\)。各系数是整数，由线性无关性必有 \(\nu=\mu\)。因此右边各指数两两相异。由\cref{n3:thm:0203-lindemann-weierstrass}，相应的指数值在 \(\overline{\mathbb Q}\) 上线性无关，这个和不可能为零。
+\end{proof}
+
+取 \(\alpha_1=1,\alpha_2=\sqrt2\)。若 \(a+b\sqrt2=0\) 且 \(a,b\in\mathbb Q\)，则 \(\sqrt2\) 的无理性迫使 \(a=b=0\)。所以 \(e\) 和 \(e^{\sqrt2}\) 在 \(\overline{\mathbb Q}\) 上代数独立。若把 \(\sqrt2\) 换成 \(2\)，上面证明中指数就会重合。\(X^2\) 与 \(Y\) 两项代入后都等于 \(e^2\)。
+
+ \ProseParagraphBreak
+
+ 把自变量保留下来，再比较两个函数 \(e^z,e^{\sqrt2 z}\)。若某个非零复系数多项式在这两个函数上恒为零，展开后就得到有限多个 \(c_\lambda e^{\lambda z}\) 的和，其中各实数 \(\lambda=j+k\sqrt2\) 两两不同。选最大的指数 \(\lambda_0\)，同除以 \(e^{\lambda_0z}\)，再让 \(z\) 沿实轴趋于正无穷。其余各项趋于零，留下 \(c_{\lambda_0}=0\)，与选取的项系数非零矛盾。这说明两个函数在复常数域 \(\mathbb C\) 上没有非零多项式关系。可是，代入 \(z=0\)，两个值都等于 \(1\)。所以函数之间没有多项式关系，不能保证取值后仍然如此。对于 \(z=1\) 处的两个值，我们刚才用 Lindemann--Weierstrass 定理证明的是它们在 \(\overline{\mathbb Q}\) 上的代数独立性。
+
+\ProseParagraphBreak
+
+单个常数也可以按它能否由某类积分表示来研究。例如 \(\pi\) 是单位圆盘的面积，描述这个圆盘的不等式只用到整数系数。设一个复数的实部和虚部都能写成绝对收敛的积分。若被积函数是有理系数的有理函数，且积分域是某个 \(\mathbb R^m\) 中由有限个有理系数多项式等式、不等式及其布尔组合确定的集合，就称这个复数为\term[zhouqi]{周期}[period]。这一定义见\cite[第~1.1~节]{KontsevichZagier2001Periods}。若容许任意实数作为积分端点，每个正实数 \(b\) 都可以写成 \(\int_0^b1\,\mathrm{d}t\)。按上述定义，积分域与被积函数都只用有限个有理系数多项式来描述。这样的描述只有可数多个，所以全体周期构成一个可数集。
+
+\begin{example}\label{n3:exm:0204-periods}
+ 区间 \(\{x\in\mathbb R:x\ge0,\ x^2\le2\}\) 的长度为 \(\sqrt2\)，单位圆盘 \(\{(x,y):x^2+y^2\le1\}\) 的面积为 \(\pi\)。两次积分的被积函数都是 \(1\)，所以一个代数无理数和一个超越数都可以是周期。又如
+ \[
+   \log 2=\int_1^2\frac{\mathrm{d}t}{t}.
+ \]
+ 这个积分说明 \(\log2\) 是周期。若 \(\log2\) 是代数数，因它非零，Hermite--Lindemann 定理就会推出 \(e^{\log2}\) 超越，与 \(e^{\log2}=2\) 矛盾。因此 \(\log2\) 也是超越数。
+\end{example}
+
+在函数论中，说 \(\omega\ne0\) 是函数 \(f\) 的周期，则是说平移 \(\omega\) 保持定义域并且 \(f(z+\omega)=f(z)\)。两种用法有时描述同一个数。例如在单位圆上取 \(z=e^{it}\)，沿逆时针方向走一圈，有 \(\oint \mathrm{d}z/z=\int_0^{2\pi}i\,\mathrm{d}t=2\pi i\)。因 \(2\pi\) 是单位圆盘上常数函数 \(2\) 的积分，\(2\pi i\) 的实部与虚部都满足上面的算术定义。又由 \(e^{z+2\pi i}=e^z\)，它也是指数函数的平移周期。
+
+% 纲要位置：数论计划纲要.md，第 2813 行。
+% 纲要条目：Schanuel 型框架与已证特例的边界
+\subsection{Schanuel 猜想}
+\label{n3:subsec:0204:02}
+
+ 上面处理 \(e,e^{\sqrt2}\) 时，两个指数都是代数数。若允许指数也超越，可以把指数和指数值放在一起，问其中至少能选出几个在 \(\mathbb Q\) 上代数独立的数。设 \(L/\mathbb Q\) 是有限生成扩张。从 \(L\) 中所能选出的、在 \(\mathbb Q\) 上代数独立的元素的最大个数，称为扩张的\term[chaoyuecishu]{超越次数}[transcendence degree]，记作 \(\operatorname{trdeg}_{\mathbb Q}L\)。\symidx{\(\operatorname{trdeg}_{\mathbb Q}L\)：域扩张 \(L/\mathbb Q\) 的超越次数}
+
+\ProseParagraphBreak
+
+在 \(L\) 的一组有限生成元中，选出一个在 \(\mathbb Q\) 上代数独立且不能再添入其他生成元的子集 \(t_1,\ldots,t_r\)。若所有生成元都在 \(\mathbb Q\) 上代数，所取的是空集，此时 \(r=0\)。添入任何一个余下的生成元就会产生代数关系，而 \(t_1,\ldots,t_r\) 本身代数独立，故这个关系给出了新生成元在 \(\mathbb Q(t_1,\ldots,t_r)\) 上的非零多项式方程。因此 \(L\) 在这个域上代数。为什么即使允许从 \(L\) 中任意选取，代数独立的元素也不会多于 \(r\) 个？
+
+\ProseParagraphBreak
+
+先说明怎样用一个新元素换掉一个旧元素。设 \(F\) 是 \(L\) 的子域，\(L\) 在 \(F(t_1,\ldots,t_r)\) 上代数，且 \(u\in L\) 在 \(F\) 上超越。取最小的 \(j\) 使 \(u\) 在 \(F(t_1,\ldots,t_j)\) 上代数，记 \(E=F(t_1,\ldots,t_{j-1})\)。在 \(u\) 满足的 \(E(t_j)\) 系数方程中清去分母，得
+\[
+  R(t_j,u)=0,\qquad 0\ne R(T,U)\in E[T,U].
+\]
+由于 \(u\) 在 \(E\) 上超越，\(R(T,u)\) 仍是非零多项式。于是 \(t_j\) 在 \(E(u)\) 上代数。把 \(t_j\) 换成 \(u\) 以后，由代数扩张的传递性，\(L\) 在新的一组元素与 \(F\) 生成的域上仍然代数。
+
+\ProseParagraphBreak
+
+现在取 \(L\) 中任意一组在 \(\mathbb Q\) 上代数独立的元素 \(u_1,\ldots,u_s\)。从 \(F=\mathbb Q\) 开始，每换入一个 \(u_i\)，就把它添入 \(F\)。由代数独立性，下一项仍在新的 \(F\) 上超越，因而可以继续换掉一个原来的 \(t_j\)。一旦 \(r\) 个旧元素全换完，\(L\) 就在此时的 \(F\) 上代数，再也不能换入超越元。所以 \(s\le r\)，所选的 \(r\) 就是超越次数。例如 \(e\) 超越，\(e^2\in\mathbb Q(e)\)，故 \(\mathbb Q(e,e^2)\) 的超越次数为一。
+
+\begin{conjecture}[Schanuel]\label{n3:conj:0204-schanuel}
+ 设 \(n\ge1\)，复数 \(z_1,\ldots,z_n\) 在 \(\mathbb Q\) 上线性无关。则在 \(z_1,\ldots,z_n,\allowbreak e^{z_1},\ldots,e^{z_n}\) 中，至少可以选出 \(n\) 个在 \(\mathbb Q\) 上代数独立的数，即
+ \[
+   \operatorname{trdeg}_{\mathbb Q}\mathbb Q
+     (z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\ge n .
+ \]
+\end{conjecture}
+\term[Schanuelcaixiang]{Schanuel 猜想}[Schanuel's conjecture]\footnote{斯蒂芬·沙努埃尔（Stephen H. Schanuel，1933--2014），美国数学家，研究同调代数与范畴论，提出了上述有关指数值的猜想。}的这一表述见\cite[第~7~节，猜想~6]{Waldschmidt2023FourExponentials}。取 \(n=1\) 时，假设就是 \(z_1\ne0\)。若 \(z_1\) 超越，它自己已可选入。若 \(z_1\) 是非零代数数，Hermite--Lindemann 定理说明 \(e^{z_1}\) 超越。这就无条件地证明了 \(n=1\) 的情形。对任意 \(n\)，若 \(z_1,\ldots,z_n\) 是在 \(\mathbb Q\) 上线性无关的代数数，由\cref{n3:prop:0204-independent-exp}可直接选出全部 \(n\) 个指数值。一般复数的情形仍是猜想。
+
+\begin{example}\label{n3:exm:0204-e-pi}
+ 若 Schanuel 猜想成立，则 \(e,\pi\) 在 \(\mathbb Q\) 上代数独立。事实上，取 \(z_1=1,\ z_2=i\pi\)。比较实部和虚部可知二者在 \(\mathbb Q\) 上线性无关。四个数为 \(1,i\pi,e,-1\)，其中的 \(1,-1\) 都是代数数，故猜想所断言的两个代数独立的数只能是 \(i\pi\) 与 \(e\)。
+
+ 现在若有非零 \(P\in\mathbb Q[X,Y]\) 使 \(P(e,\pi)=0\)，把 \(P\) 看作 \(Y\) 的多项式。由于 \(e\) 超越，任一非零的系数多项式在 \(X=e\) 处取值仍非零，故 \(\pi\) 在 \(\mathbb Q(e)\) 上是代数元。再添入代数数 \(i\)，便知 \(i\pi\) 在 \(\mathbb Q(e)\) 上也是代数元。将相应多项式方程的系数清去分母，就得到 \(e,i\pi\) 之间的非零有理系数多项式关系，矛盾。这个论证依赖 Schanuel 猜想。
+\end{example}

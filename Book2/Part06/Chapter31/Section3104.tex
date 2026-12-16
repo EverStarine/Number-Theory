@@ -1,0 +1,172 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2567 至 2572 行。
+
+\section{迹公式的应用}
+\label{n2:sec:3104}
+
+Petersson 公式把许多形式的贡献加在一起。怎样从中估计一个首项为一的新形式 \(f_0\) 的权重？先对 \(f_0\) 取一段 Fourier 系数的线性组合，设法使它的绝对值尽量大。再对每个基向量取同样的线性组合，将结果取模平方并按 Petersson 公式中的权重求和。总和至少与 \(f_0\) 的贡献一样大。因此，一旦用迹公式估出了总和的上界，就能得到 \(f_0\) 的权重上界。
+
+\subsection{素数放大器}
+\label{n2:subsec:3104:01}
+
+固定偶权 \(k\ge4\)、层 \(N\) 和平凡特征。取一个首项为一的新形式 \(f_0\)，把它补成 \(S_k(\Gamma_0(N))\) 的一组正交基 \(\mathcal B\)。对每个基向量 \(f\) 记
+\[
+ \lambda_f(n)=a_f(n)n^{-(k-1)/2},\qquad
+ w_f=\frac{\Gamma(k-1)}{(4\pi)^{k-1}\langle f,f\rangle}.
+\]
+对任意只有有限项非零的复数列 \(b_r\)，记 \(A_f=\sum_r b_r\lambda_f(r)\)。展开模平方并交换有限求和的次序，由式~\eqref{n2:eq:3102:petersson} 得到
+\begin{equation}\label{n2:eq:3104:amplifier}
+ w_{f_0}|A_{f_0}|^2\ \le\sum_{f\in\mathcal B} w_f|A_f|^2
+   =\sum_{m,n}\overline{b_m}b_nD_{k,N}(m,n).
+\end{equation}
+左边的不等式只用了各项非负。右边 \(m=n\) 时，Petersson 公式的恒等陪集贡献 \(\sum_r|b_r|^2\)。我们希望在这个和较小时，使指定的 \(|A_{f_0}|\) 尽量大。为此选择的短和 \(A_f\) 称为\term[fangdaqi]{放大器}[amplifier]。
+
+\ProseParagraphBreak
+
+取实数 \(L\ge2\)，令 \(\mathcal P\) 为区间 \((L,2L]\) 中不整除 \(N\) 的素数集合，设 \(P=|\mathcal P|>0\)。由\cref{n2:prop:2503:adjoint}，平凡特征下好素数处的 Hecke 算子自伴，故 \(\lambda_{f_0}(p)\) 为实数。\secref{n2:sec:2502}的递推式在此归一化下写作
+\[
+ \lambda_{f_0}(p^2)=\lambda_{f_0}(p)^2-1.
+\]
+若 \(|\lambda_{f_0}(p)|\ge1/2\)，选 \(r(p)=p\)；若它小于 \(1/2\)，选 \(r(p)=p^2\)，这时 \(\lambda_{f_0}(p^2)<-3/4\)。令 \(b_{r(p)}\) 等于 \(\lambda_{f_0}(r(p))\) 的符号，其余 \(b_r=0\)。各素数选出的下标两两不同。因此
+\[
+ A_{f_0}=\sum_{p\in\mathcal P}|\lambda_{f_0}(r(p))|\ge P/2,
+ \qquad \sum_r |b_r|^2=P.
+\]
+因此，纵然 \(\lambda_{f_0}(p)\) 的绝对值很小，下标 \(p^2\) 处的系数仍能给这个和提供足够大的贡献。
+
+\subsection{放大二次型的估计}
+\label{n2:subsec:3104:02}
+
+在式~\eqref{n2:eq:3104:amplifier} 的二次型中，恒等陪集已经给出 \(\sum_r|b_r|^2\)。其余陪集按正整数 \(c\) 求和，它们在 \(m=n\) 时仍有贡献。用式~\eqref{n2:eq:3102:error} 同时估计所有下标对，得到
+\begin{equation}\label{n2:eq:3104:quadratic}
+ \left|\sum_{m,n}\overline{b_m}b_nD_{k,N}(m,n)-\sum_r|b_r|^2\right|
+ \le \frac{C_k}{N^{k-1}}\left(\sum_r |b_r|r^{(k-1)/2}\right)^2 .
+\end{equation}
+事实上，每对下标的误差至多为 \(C_k(\sqrt{mn}/N)^{k-1}\)，故对 \(m,n\) 分别求和即得右端。
+
+\begin{proposition}\label{n2:prop:3104:bound}
+ 对上面选定的首项归一化新形式与素数集合，有
+ \begin{equation}\label{n2:eq:3104:bound}
+ w_{f_0}\le \frac4P+4C_k\left(\frac{4L^2}{N}\right)^{k-1}.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 所有入选下标均不超过 \(4L^2\)，且 \(\sum_r|b_r|=P\)。由式~\eqref{n2:eq:3104:quadratic}，平均的上界为
+ \(P+C_kP^2(4L^2/N)^{k-1}\)。式~\eqref{n2:eq:3104:amplifier} 左边至少是 \(w_{f_0}P^2/4\)。两边除以 \(P^2/4\) 即得结论。
+\end{proof}
+
+\begin{example}\label{n2:exm:3104:prime-level}
+ 固定 \(k\)，让层 \(N\) 沿素数趋于无穷。取 \(L=N^{1/3}\) 时，最大的入选下标至多为 \(4N^{2/3}\)，这样 \(L^2/N\) 与 \(1/L\) 都等于 \(N^{-1/3}\)，便于同时估计两项。当 \(N\) 充分大时，\((L,2L]\) 中的素数都与 \(N\) 互素。素数定理给出 \(P\sim L/\log L\)，而 \((4L^2/N)^{k-1}=4^{k-1}N^{-(k-1)/3}\)。所以每个首项归一化的新形式都满足 \(w_{f_0}\ll_k N^{-1/3}\log N\)。由于 \(w_{f_0}\) 与范数平方成反比，这也给出 \(\langle f_0,f_0\rangle\gg_k N^{1/3}/\log N\)。
+\end{example}
+
+怎样把同一方法用于一段 \(L\) 级数？\secref{n2:sec:2603}的近似函数方程给出两段平滑和。固定权和层，从其中一段截取有限和 \(B_{f_0}=\sum_n c_n\lambda_{f_0}(n)\)，把可能随形式变化的根数留在和的外面。为估计 \(|B_{f_0}|^2\)，先乘以放大器，再将乘积改写成 Fourier 系数的线性组合。仍用上面的 \(b_\ell\)，并假设 \(c_n\) 只在与 \(N\) 互素的正整数上非零。则对乘积中出现的每对下标，Hecke 乘法公式给出
+\[
+ \lambda_{f_0}(\ell)\lambda_{f_0}(n)=\sum_{d\mid(\ell,n)}\lambda_{f_0}(\ell n/d^2).
+\]
+于是 \(A_{f_0} B_{f_0}=\sum_r u_r\lambda_{f_0}(r)\)，其中 \(u_r\) 等于所有满足 \(d\mid(\ell,n)\)、\(\ell n/d^2=r\) 的三元组所贡献的 \(b_\ell c_n\) 之和。现在让 \(f\) 遍历正交基 \(\mathcal B\)，对线性组合 \(\sum_r u_r\lambda_f(r)\) 作模平方平均。由式~\eqref{n2:eq:3104:amplifier} 和式~\eqref{n2:eq:3104:quadratic} 得
+\[
+ w_{f_0}|A_{f_0}B_{f_0}|^2\le
+ \sum_r |u_r|^2+\frac{C_k}{N^{k-1}}
+                 \left(\sum_r |u_r|r^{(k-1)/2}\right)^2 .
+\]
+再用 \(|A_{f_0}|\ge P/2\) 就得到 \(|B_{f_0}|^2\) 的上界。这里仅对指定的新形式使用 Hecke 关系，其他基向量只在最后的线性组合中出现。若 \(c_n\) 的支撑很长，右端第二项也可能很大。要改进这个估计，可以在取绝对值以前考察 Kloosterman 和随下标变化时的抵消。
+
+\subsection{Arthur--Selberg 迹公式}
+\label{n2:subsec:3104:03}
+
+在 Petersson 与 Kuznetsov 公式中，固定两个 Fourier 下标后，同一个配对可以按谱或按陪集计算。通常意义的算子迹也有两种算法，不过其几何项要按共轭类整理。先取 \(G=\mathrm{PSL}_2(\mathbb R)\)，取离散子群 \(\Gamma\) 使 \(X=\Gamma\backslash G\) 紧致。群 \(G\) 幺模，固定其左右不变的 Haar 测度及相应商测度。给定 \(G\) 上的光滑紧支函数 \(h\)，令
+\[
+ (R(h)v)(x)=\int_G h(g)v(xg)\,\mathrm dg,\qquad
+ K_h(x,y)=\sum_{\gamma\in\Gamma}h(x^{-1}\gamma y).
+\]
+在群积分中把 \(xg\) 写成 \(\gamma y\)，即得 \(R(h)\) 在 \(X\) 上的积分核 \(K_h\)。更换 \(x,y\) 的代表只会重新排列求和项。由于商紧致，可取紧集 \(C\subset G\) 使 \(\Gamma C=G\)。当 \(x,y\in C\) 时，对核有贡献的 \(\gamma\) 都在有限集 \(\Gamma\cap C\operatorname{supp}(h)C^{-1}\) 中。因而积分核光滑且平方可积，\(R(h)\) 是 Hilbert--Schmidt 算子，特别是紧算子。
+
+\ProseParagraphBreak
+
+令 \(h^*(g)=\overline{h(g^{-1})}\)，取卷积 \(f=h^*\ast h\)。则 \(R(f)=R(h)^*R(h)\) 为正的迹类算子。对 \(L^2(X)\) 的任一标准正交基 \((v_j)\)，由 Parseval 等式及核的复合律有
+\[
+ \operatorname{tr}R(f)=\sum_j\|R(h)v_j\|^2
+   =\int_{X\times X}|K_h(y,x)|^2\,\mathrm dy\,\mathrm dx
+   =\int_X K_f(x,x)\,\mathrm dx .
+\]
+对每个光滑紧支函数 \(h\)，卷积算子都是紧的，故\cref{n2:thm:2902:discrete}证明中用紧算子分解酉表示的论证在这里同样适用。于是 \(L^2(X)\) 是各不可约酉表示的 Hilbert 直和，每个等价类的重数 \(m(\pi)\) 有限。在每个直和分量内取标准正交基，左端就是 \(\sum_\pi m(\pi)\operatorname{tr}\pi(f)\)。
+
+\ProseParagraphBreak
+
+为计算最后一个积分，将核中的求和按 \(\Gamma\) 内的共轭类排列。固定代表 \(\gamma\)，记它在 \(\Gamma\) 中的中心化子为 \(\Gamma_\gamma\)。每个共轭元都唯一对应于一个陪集 \(\Gamma_\gamma\delta\)，写作 \(\delta^{-1}\gamma\delta\)。由于 \(f\) 也有紧支撑，前面的有限性论证保证可以在积分号内重新分组。对各项令 \(x\mapsto \delta x\)，便将积分区域合并为 \(\Gamma_\gamma\backslash G\)，得到
+\begin{equation}\label{n2:eq:3104:compact-trace}
+ \operatorname{tr}R(f)=
+ \sum_{[\gamma]_\Gamma}\int_{\Gamma_\gamma\backslash G}f(x^{-1}\gamma x)\,\mathrm dx .
+\end{equation}
+例如恒等元贡献 \(\operatorname{vol}(X)f(1)\)。一般地，记 \(\gamma\) 在 \(G\) 中的中心化子为 \(G_\gamma\)。商 \(\Gamma_\gamma\backslash G_\gamma\) 也紧致。事实上，若 \(x=\delta c\in G_\gamma\)，其中 \(\delta\in\Gamma,\ c\in C\)，则
+\[
+ \delta^{-1}\gamma\delta=c\gamma c^{-1}\in \Gamma\cap C\gamma C^{-1}.
+\]
+右端只有有限个元素，故 \(\delta\) 只落在有限个陪集 \(\Gamma_\gamma\delta_i\) 中。于是每个类在紧集 \(\bigcup_i(\delta_i C\cap G_\gamma)\) 中都有代表。
+
+\ProseParagraphBreak
+
+被积函数在左乘 \(G_\gamma\) 时不变。取相容测度，先沿 \(\Gamma_\gamma\backslash G_\gamma\) 积分，便得到该共轭类的贡献
+\[
+ \operatorname{vol}(\Gamma_\gamma\backslash G_\gamma)
+       \int_{G_\gamma\backslash G} f(x^{-1}\gamma x)\,\mathrm dx .
+\]
+其中的积分称为\term[guidaojifen]{轨道积分}[orbital integral]。紧商的谱展开和轨道积分展开可参看\cite[第~8--9~页，式~(1.3)--(1.5)]{Arthur-Introduction-Trace-Formula}。
+
+ \ProseParagraphBreak
+
+为什么不能把这个计算直接搬到模曲面上？改取 \(\Gamma=\mathrm{PSL}_2(\mathbb Z)\)，选非负且不恒为零的 \(h\)，仍令 \(f=h^*\ast h\)。则 \(f\ge0\)，且 \(f(1)=\|h\|_2^2>0\)。在尖点附近把群元写成
+\[
+ g=n(x)a(y)k,\quad
+ n(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix},\quad
+ a(y)=\operatorname{diag}(\sqrt y,1/\sqrt y),\quad k\in\mathrm{PSO}(2).
+\]
+核 \(K_f(g,g)\) 中，幺幂元 \(n(m)\)，\(m\in\mathbb Z\)，给出
+\[
+ g^{-1}n(m)g=k^{-1}n(m/y)k.
+\]
+由连续性和旋转群的紧性，存在 \(\varepsilon>0\)，使 \(|m|\le\varepsilon y\) 时上述每个群元处的 \(f\) 值都至少为 \(f(1)/2\)。因此 \(K_f(g,g)\gg_f y\)。在宽一的尖点区域，商测度正比于 \(\mathrm dx\,\mathrm dy\,\mathrm dk/y^2\)，于是对角积分至少像 \(\int^\infty \mathrm dy/y\) 一样发散。
+
+\ProseParagraphBreak
+
+对数域 \(F\) 上的连通约化群 \(G\)，先从自守商中除去中心的分裂实方向。Arthur--Selberg 迹公式在尖点区域对核作截断。取 \(G(\mathbb A_F)\) 上的光滑紧支函数 \(f\)。对标准抛物子群 \(P=M_P N_P\)，将原来对 \(G(F)\) 的求和改为对 Levi 子群的有理点 \(M_P(F)\) 求和，并沿幺幂根基 \(N_P(\mathbb A_F)\) 积分，得到
+\[
+ K_P(x,x)=\int_{N_P(\mathbb A_F)}\sum_{\gamma\in M_P(F)}
+             f(x^{-1}\gamma n x)\,\mathrm dn .
+\]
+这里 \(\mathrm dn\) 取使 \(N_P(F)\backslash N_P(\mathbb A_F)\) 体积为一的 Haar 测度。取 \(P=G\) 就得到原核。对真抛物子群 \(P\)，让 \(\delta\) 遍历 \(P(F)\backslash G(F)\) 的代表。当 \(\delta x\) 落在截断参数指定的尖点区域时，就把 \(K_P(\delta x,\delta x)\) 按符号 \((-1)^{r_P-r_G}\) 加入原核，其中 \(r_P,r_G\) 分别为 \(M_P,G\) 的中心的 \(F\)-分裂秩。对 \(F=\mathbb Q\)，附录\secref{n2:sec:C07}具体说明怎样由高度和基本权确定这些区域。
+
+\ProseParagraphBreak
+
+截断参数在正室内充分远离各壁时，修正后的对角积分绝对收敛\cite[式~(4.1)、(6.1) 及定理~6.1，第~23、29--30~页]{Arthur-Introduction-Trace-Formula}。展开这个积分，几何一侧会出现加权轨道积分，谱一侧还要处理从 Levi 子群诱导而来的连续谱及交织算子\cite[第~11、14--15~节]{Arthur-Introduction-Trace-Formula}。一般迹公式的形式写法见\cite[作者稿第~4~页，式~(2) 及下文]{Arthur-Trace-Transfer-Ngo}。\footnote{詹姆斯·阿瑟（James Arthur，1944 年生），加拿大数学家，建立了约化群的一般迹公式并研究了它的稳定化。}
+
+\subsection{迹公式的稳定化}
+\label{n2:subsec:3104:04}
+
+要比较两个群的迹公式，首先要知道哪些共轭类可以互相对应。在 \(\mathrm{SL}_2(\mathbb R)\) 中，两个元素即使在 \(\mathrm{SL}_2(\mathbb C)\) 中共轭，在原群中也未必共轭。取 \(0<\theta<\pi\)，令
+\[
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ R_\theta=(\cos\theta)I+(\sin\theta)J.
+\]
+在 \(\mathrm{SL}_2(\mathbb C)\) 中，\(i\,\mathrm{diag}(1,-1)\) 将 \(R_\theta\) 共轭为 \(R_{-\theta}\)。若 \(A\in\mathrm{SL}_2(\mathbb R)\) 也能做到，就有 \(AJ=-JA\)。比较四个矩阵元可得 \(A=\left(\begin{smallmatrix}u&v\\v&-u\end{smallmatrix}\right)\)，其行列式是 \(-u^2-v^2\)，不可能等于 \(1\)。所以这两个旋转在 \(\mathrm{SL}_2(\mathbb R)\) 中分属两个共轭类。
+
+\ProseParagraphBreak
+
+设 \(F_v\) 为数域 \(F\) 的一个完备化，\(G\) 为 \(F_v\) 上的连通约化群。若一个半单元的中心化子是极大环面，就称它为强正则半单元。若 \(G(F_v)\) 中两个这样的元素在代数闭包上共轭，就称它们\term[wendinggonge]{稳定共轭}[stable conjugacy]。对一个稳定类，可取相容测度，把其中各 \(G(F_v)\) 共轭类的轨道积分相加，得到稳定轨道积分。一般群的迹公式中仍可能出现对同一稳定类内各共轭类取不同权重的项。为了按稳定类来比较，须引入与这些权重对应的其他群。
+
+\ProseParagraphBreak
+
+在普通内窥理论中，一组内窥数据给出一个拟分裂群 \(H\)，称为\term[neikuiqun]{内窥群}[endoscopic group]。其对偶群 \(\widehat H\) 可在 \(\widehat G\) 中实现为指定半单元的中心化子的单位连通分支。数据还要规定相应的 Galois 作用和嵌入。这里仅考虑能选取 \(L\) 群嵌入 \({}^LH\longrightarrow{}^LG\) 的情形。设 \(\gamma_H\in H(F_v)\) 是强 \(G\)-正则半单元，即它对应到 \(G\) 的几何共轭类由强正则半单元组成。取相容测度，\(G(F_v)\) 上的测试函数 \(f_v\) 与它在 \(H(F_v)\) 上的转移 \(f_v^H\) 满足
+\[
+ \mathrm{SO}_{\gamma_H}(f_v^H)
+       =\sum_{\gamma}\Delta(\gamma_H,\gamma)\,O_{\gamma}(f_v).
+\]
+ 右端对匹配的 \(G(F_v)\) 共轭类求和，\(O_\gamma\) 为普通轨道积分，\(\Delta\) 为转移因子；左端是 \(H\) 上对应的稳定轨道积分。若没有匹配的 \(G(F_v)\) 共轭类，右端的空和为零。在 \(G\) 和内窥数据都无分歧的好有限位置，给两群选取相匹配的超特殊极大紧子群，并用相容的 Haar 测度和转移因子归一化。若各极大紧子群体积取为一，基本引理保证它们的示性函数彼此匹配。整体稳定化将 \(G\) 的不变迹公式中的分布写成各内窥群上稳定分布的加权和。局部匹配、单位函数和整体稳定化见\cite[作者稿第~5--6~页、第~9~页式~(5)]{Arthur-Trace-Transfer-Ngo}。
+
+\ProseParagraphBreak
+
+函数转移比较几何侧的积分。要说明表示在不同群之间怎样对应，还须在谱侧辨认其参数。Langlands 函子性预言，给定 \(L\) 群同态，源群表示的局部参数与该同态复合，应当给出目标群表示的参数。无分歧处可以直接算出复合的效果。例如让 \(\mathrm{GL}_2(\mathbb C)\) 按共轭作用在迹为零的二阶矩阵空间上。若 \(\pi_v\) 在好位置的参数是 \(\mathrm{diag}(a,b)\)，在 \(E_{12},\, E_{11}-E_{22},\, E_{21}\) 三个基向量上分别乘 \(a/b,\,1,\,b/a\)。\hyperref[n2:ch:30]{上一章}将 \(\pi_v\) 与它自己的对偶配对，四个参数中还有一个 \(1\)，正来自标量矩阵。去掉这一维，在剩余域大小为 \(q_v\) 的好位置，伴随表示的局部因子便是
+\[
+ \frac{1}{(1-(a/b)q_v^{-s})(1-q_v^{-s})(1-(b/a)q_v^{-s})}.
+\]
+要涵盖分歧和惯性，还需更精细的局部参数，这正是\hyperref[n2:ch:32]{下一章}从 Weil 群出发要处理的问题。

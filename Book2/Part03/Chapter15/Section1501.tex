@@ -1,0 +1,125 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1882 至 1885 行。
+
+\section{筛法的局部计数}
+\label{n2:sec:1501}
+
+先从 \(1,\ldots,30\) 中筛去能被 \(2,3,5\) 中至少一个整除的整数。这里有十五个 \(2\) 的倍数，十个 \(3\) 的倍数，六个 \(5\) 的倍数。三数相加已经超过三十，因为有些整数重复计算了。例如 \(6\) 计入两次，\(30\) 计入三次。要数清筛后的整数，可以先扣去单个素数的倍数，再补回每两个素数的公共倍数，最后扣去三个素数的公共倍数。若只需要一侧的界，可以提前停止。停在奇数层和停在偶数层，各给出哪一侧的界？
+
+\subsection{筛法中的容斥截断}
+\label{n2:subsec:1501:01}
+
+取一个有限支集的非负数列 \(\mathcal A=(a_n)_{n\ge1}\)。若 \(a_n\) 是某集合的示性函数，求和时每个入选的整数只算一次。若需保留重数，则令 \(a_n\) 等于 \(n\) 出现的次数。给定素数集合 \(\mathcal P\) 和实数 \(z\ge2\)，令
+\begin{equation}\label{n2:eq:sieve-data}
+ P(z)\coloneqq\prod_{\substack{p\in\mathcal P\\p<z}}p,\qquad
+ A_d\coloneqq\sum_{d\mid n}a_n,\qquad
+ S(\mathcal A,z)\coloneqq\sum_{(n,P(z))=1}a_n .
+\end{equation}
+这里 \(d\) 为正整数，各和均对正整数 \(n\) 求和。把 \(\mathcal P\) 中的素数称为筛素数，称 \(z\) 为\term[shaixian]{筛限}[sifting limit]。在 \(z=2\) 时乘积为空，\(S(\mathcal A,2)=A_1\)。一个素数恰好等于 \(z\) 时也尚未参与筛选。
+\symidx{\(P(z)\)：小于筛限的筛素数之积}
+\symidx{\(S(\mathcal A,z)\)：筛后留下的总权}
+
+若 \(d\mid P(z)\)，则 \(d\) 无平方，记 \(\omega(d)\) 为其不同素因子数。令
+\[
+ T_k=\sum_{\substack{d\mid P(z)\\\omega(d)=k}} A_d,\qquad
+ B_j=\sum_{k=0}^j(-1)^k T_k\quad(j\ge0).
+\]
+\(T_0=A_1\)，而 \(T_k\) 是所有 \(k\) 个不同整除条件的交集权重之和。一个整数若满足其中 \(t\) 个条件，便在 \(T_k\) 中出现 \(\binom tk\) 次。把这个整数在截断和 \(B_j\) 中的系数算出来，就能得到\term[Bonferronibudengshi]{Bonferroni 不等式}[Bonferroni inequalities]\footnote{卡洛·埃米利奥·邦费罗尼（Carlo Emilio Bonferroni，1892--1960），意大利数学家，研究了事件并的概率估计和金融数学。}。
+
+\begin{proposition}[Bonferroni 不等式]\label{n2:prop:sieve-bonferroni}
+ 对式~\eqref{n2:eq:sieve-data} 的非负数列和每个整数 \(j\ge0\)，有
+ \[
+    B_{2j+1}\le S(\mathcal A,z)\le B_{2j},\qquad
+    S(\mathcal A,z)=\sum_{d\mid P(z)}\mu(d)A_d .
+ \]
+\end{proposition}
+\begin{proof}
+ 固定 \(n\)，取 \(t=\omega((n,P(z)))\)。若 \(t=0\)，所有截断给出的系数都是 \(1\)。若 \(t\ge1\)，在每个 \(\binom tk\) 中代入 \(\binom{t-1}k+\binom{t-1}{k-1}\)，约定 \(\binom{t-1}{-1}=0\)。当 \(k\ge1\) 时，后一项乘上 \((-1)^k\)，恰好抵消前一层的 \((-1)^{k-1}\binom{t-1}{k-1}\)。最后只留下第 \(j\) 层的一项，得到
+ \[
+ \sum_{k=0}^j(-1)^k\binom tk=(-1)^j\binom{t-1}j .
+ \]
+ 这里超过上标的二项系数取零。因此偶数层的系数非负，奇数层的系数非正，完整展开的系数为零。乘以 \(a_n\ge0\) 并求和得到两侧估计。收齐各层时，\(A_d\) 的系数正是 \((-1)^{\omega(d)}=\mu(d)\)，从而得到等式。
+\end{proof}
+
+\begin{example}\label{n2:exm:sieve-thirty}
+ 从 \(1,\ldots,30\) 中筛去 \(2,3,5\) 各自的倍数。\cref{n2:tab:sieve-thirty}将每层的交集大小与截断后的数值并列。第二层补回两两交集后得到上界 \(9\)。其中 \(30\) 的系数是 \(1-3+3=1\)，所以还须再减去一次。留下的八个整数是 \(1,7,11,13,17,19,23,29\)。
+\end{example}
+
+\begin{table}[H]
+ \centering
+ \caption{在一个模 \(30\) 的完整周期内截断容斥}\label{n2:tab:sieve-thirty}
+ \begin{tabular}{clcc}
+ \toprule
+ 层数 \(k\)& 交集模数 \(d\)& 交集总数 \(T_k\)& 截断和 \(B_k\)\\
+ \midrule
+ \(0\)& \(1\)& \(30\)& \(30\)\\
+ \(1\)& \(2,3,5\)& \(15+10+6=31\)& \(-1\)\\
+ \(2\)& \(6,10,15\)& \(5+3+2=10\)& \(9\)\\
+ \(3\)& \(30\)& \(1\)& \(8\)\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+若一组实系数 \(\rho_d\) 使 \(\sum_{d\mid(n,P(z))}\rho_d\) 对每个 \(n\) 都给出 \(\mathbf1_{(n,P(z))=1}\) 的上界或都给出下界，就称它们为一组\term[shaiquan]{筛权}[sieve weights]。若 \(D\ge1\)，且 \(d>D\) 时 \(\rho_d=0\)，就称 \(D\) 为这组权的\term[shaiji]{筛级}[sieve level]。乘上 \(a_n\) 再求和时，只需用到 \(d\le D\) 的整除计数 \(A_d\)。实际能取多大的 \(D\)，取决于这些计数的估计精度。
+
+\ProseParagraphBreak
+
+按 \(d\) 的大小截断容斥，能否像按素因子个数截断那样保证不等式的方向？例如用 \(2,3,5,7,11\) 筛选，只保留 \(d\le15\) 的容斥项。在 \(n=30\) 上，三个素数 \(2,3,5\) 及其两两乘积都出现，系数为 \(1-3+3=1\)。在 \(n=77\) 上，\(7,11\) 出现而 \(77\) 缺席，系数为 \(1-2=-1\)。两数的互素示性函数都等于零，所以同一截断在一处给得偏大，在另一处却给得偏小。
+
+\subsection{局部密度与筛维数}
+\label{n2:subsec:1501:02}
+
+为了利用整除数据，把每个 \(A_d\) 写为
+\begin{equation}\label{n2:eq:sieve-multiplicative-model}
+     A_d=Xg(d)+r_d\qquad(d\mid P(z)).
+\end{equation}
+这里 \(X>0\) 是总量的尺度，\(g(1)=1\)，对于 \(P(z)\) 的任意两个互素约数 \(d,e\)，有 \(g(de)=g(d)g(e)\)。\(r_d\) 记录实际计数与主项之差，特别地 \(r_1=A_1-X\)。以下对每个 \(p\mid P(z)\) 假设 \(0\le g(p)<1\)。单按素数 \(p\) 的整除条件筛选时，模型预计留下的权重比例为 \(1-g(p)\)。将这些比例相乘得到正数
+\[
+ V(z)\coloneqq\prod_{p\mid P(z)}(1-g(p)).
+\]
+对式~\eqref{n2:eq:sieve-multiplicative-model} 作完整容斥，恰得
+\[
+ S(\mathcal A,z)=XV(z)+\sum_{d\mid P(z)}\mu(d)r_d .
+\]
+这一步只用了 \(g\) 的乘法性。要从 \(XV(z)\) 得到真实计数的估计，还须控制余项。完整容斥把全部 \(2^{\omega(P(z))}\) 项都带了进来。
+\symidx{\(V(z)\)：筛选后的局部密度乘积}
+
+\begin{proposition}\label{n2:prop:sieve-residue-count}
+ 设 \(I\) 为连续 \(N\ge1\) 个整数。对每个 \(p\mid P(z)\)，给定禁类集 \(E_p\subseteq\mathbb Z/p\mathbb Z\)，记 \(\nu(p)=|E_p|\)。对 \(d\mid P(z)\)，记 \(A_d\) 为在每个 \(p\mid d\) 处都落入 \(E_p\) 的整数 \(n\in I\) 的个数。令 \(\nu(d)=\prod_{p\mid d}\nu(p)\)，则
+ \[
+   A_d=N\,\frac{\nu(d)}d+r_d,\qquad |r_d|\le\nu(d).
+ \]
+ 在模 \(P(z)\) 的一个完整周期内，避开所有禁类的比例恰为 \(\prod_{p\mid P(z)}(1-\nu(p)/p)\)。
+\end{proposition}
+\begin{proof}
+ \(d\) 的素因子互不相同，中国剩余定理将每组局部禁类唯一拼成模 \(d\) 的一个类，恰有 \(\nu(d)\) 种选择。将 \(N\) 除以 \(d\) 作带余除法，各类在 \(I\) 中的项数为 \(\lfloor N/d\rfloor\) 或 \(\lceil N/d\rceil\)，与 \(N/d\) 的差的绝对值小于 \(1\)。对这些类相加便得余项估计。把每个 \(E_p\) 换成其补集，同一双射数出模 \(P(z)\) 的 \(\prod_{p\mid P(z)}(p-\nu(p))\) 个允许类，除以周期长度便得所求比例。
+\end{proof}
+
+若 \(F\) 是整系数多项式，且在 \(I\) 上取正值，筛选 \(F(n)\) 时就在 \(m=F(n)\) 处放入相应重数，取 \(E_p\) 为 \(F\bmod p\) 的根集。这样，上一命题中的 \(A_d\) 正是数列中 \(d\) 的倍数的个数。对一般的禁类也可以把每个 \(n\in I\) 送到 \(\prod_{p\mid P(z),\,n\bmod p\in E_p}p\)，按像的重数定义数列。这样，\(d\) 整除该乘积就等价于 \(n\) 在每个 \(p\mid d\) 处都进入禁类。
+
+\ProseParagraphBreak
+
+如果某个 \(E_p\) 占满模 \(p\) 的全部剩余类，那么一旦 \(p<z\)，区间中的每一项都会被筛去。称每个被考虑的素数都至少留有一个允许类的禁类系统为\term[kerongxu]{可容许的}[admissible]。对一组整系数线性式，若对每个素数 \(p\)，都能找到一个 \(n\) 使各式的值都不被 \(p\) 整除，就称这组线性式可容许。例如 \(n,n+1\) 不可容许，因为 \(n(n+1)\) 模 \(2\) 恒为零。
+
+\begin{definition}\label{n2:def:sieve-dimension}
+ 给定素数集 \(\mathcal P\) 和 \(0\le g(p)<1\)。若有常数 \(\kappa\ge0,\ K\ge1\)，使所有 \(2\le w\le z\) 满足
+ \begin{equation}\label{n2:eq:sieve-dimension}
+   \frac{V(w)}{V(z)}
+   =\prod_{\substack{w\le p<z\\p\in\mathcal P}}(1-g(p))^{-1}
+   \le K\left(\frac{\log z}{\log w}\right)^\kappa ,
+ \end{equation}
+ 就称这些密度满足上界为 \(\kappa\) 的\term[shaiweishu]{筛维数}[sieve dimension]条件。
+\end{definition}
+
+如果式~\eqref{n2:eq:sieve-dimension} 对某个 \(\kappa\) 成立，增大 \(\kappa\) 仍然成立。在下面两例中，还可以求出 \(V(z)\) 的实际衰减阶，从而判断最小可取的指数。
+
+\begin{example}\label{n2:exm:sieve-twin-local}
+ 取全体素数作筛素数。对于 \(F(n)=n\)，有 \(g(p)=1/p\)。对于 \(F(n)=n(n+2)\)，奇素数 \(p\) 处的根是 \(0,-2\bmod p\)，到 \(p=2\) 时二根重合。因此 \(g(2)=1/2\)，而 \(g(p)=2/p\) 对所有奇素数成立。例如，模 \(15\) 的根为 \(0,3,10,13\)，其密度确为 \((2/3)(2/5)\)。
+
+ 对 \(n\) 和 \(n(n+2)\) 分别取 \(b=1,2\)。略去 \(p=2\) 这一个因子后，取对数有 \(-\log(1-b/p)=b/p+O(1/p^2)\)，其中 \(b\) 固定。因 \(\sum_p1/p^2<\infty\)，由\cref{n2:prop:pnt-reciprocal-sum} 得
+ \[
+   \log\frac{V(w)}{V(z)}
+       =b\log\frac{\log z}{\log w}+O(1)\qquad(2\le w\le z).
+ \]
+ 跨过 \(2\) 只改变有界项。故两例的乘积比分别与 \(\log z/\log w\) 及其平方同阶。令 \(w=2\) 可见 \(V(z)\asymp(\log z)^{-b}\)，维数条件中的指数不能小于 \(b\)。
+\end{example}

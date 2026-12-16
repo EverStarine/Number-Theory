@@ -1,0 +1,146 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 15.3 有限层的局部互反定理
+% 纲要位置：数论计划纲要.md，第 779 行。
+
+\section{有限层的局部互反定理}
+\label{n1:sec:1503}
+
+局部 Artin 映射的定义要求已知一个 Galois 群，但计算范数时也常遇到非正规的扩张。例如，对一个可分不可约三次多项式，只添入一个根所得的域，未必包含另外两个根。这个域与分裂域的范数群有怎样的关系？
+
+\ProseParagraphBreak
+
+设 \(K=\mathbb Q_5\)，因 \(X^3-5\) 是 Eisenstein 多项式，添入 \(\sqrt[3]{5}\) 得到一个三次域，再添入本原三次单位根就得到它的正规闭包。由于多项式 \(X^2+X+1\) 模 \(5\) 不可约，后一步还要扩张二次。沿这座域塔取范数，可知六次域的范数群含在三次域的范数群中。六次域的自同构群通过置换三个根同构于 \(S_3\)。它的交换化只有两个元素，因此可以先用局部 Artin 映射求出六次域的范数群，再看六次域中的哪些自同构固定给定的三次域。下面把这个办法用于一般有限可分扩张。
+
+% 纲要位置：数论计划纲要.md，第 781 行。
+\subsection{范数群包含于互反核}
+\label{n1:subsec:1503:01}
+
+本节仍设 \(K\) 为非 Archimedes 局部域。对有限 Galois 扩张 \(L/K\)，记 \(G=\operatorname{Gal}(L/K)\)。按\eqref{n1:eq:finite-artin-definition}，范数在 \(\operatorname{rec}_{L/K}\) 下的像是恒等元。也可以从特征标公式看出范数为何落在核中。给定 \(z\in L^\times\) 及 \(\chi:G\to\mathbb Q/\mathbb Z\)，将 \(\chi\) 拉回 \(G_K\) 后限制到 \(G_L\)，所得特征标为零。由\cref{n1:prop:artin-character-invariant}证明中的投影公式，\((N_{L/K}z)_*\delta\chi=0\)。所以每个 \(\chi\) 都在 \(\operatorname{rec}_{L/K}(N_{L/K}z)\) 处取零，这个群元只能是恒等元。
+
+\ProseParagraphBreak
+
+由于 \(\theta_{L/K}\) 是同构，比较两个元素的互反像，就是比较它们是否属于同一个范数陪集。下面分别计算全体范数与单位范数的指数，再将这些结论写成有限层的互反正合列。
+
+% 纲要位置：数论计划纲要.md，第 782 行。
+\subsection{范数指数的计算}
+\label{n1:subsec:1503:02}
+
+\begin{proposition}\label{n1:prop:local-norm-index-abelianization}
+	设 \(L/K\) 为非 Archimedes 局部域的有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)，\(I\) 为惯性群，\(f=[k_L:k_K]\)。记 \(U_L=\mathcal O_L^\times,\ U_K=\mathcal O_K^\times\)。则
+	\[
+		[K^\times:N_{L/K}(L^\times)]=|G^{\mathrm{ab}}|,\qquad
+		[U_K:N_{L/K}(U_L)]=|I/[G,G]|.
+	\]
+\end{proposition}
+\begin{proof}
+	第一个等式就是\eqref{n1:eq:local-class-formation-norm}的两端取阶。为分离单位的贡献，用 \(v_K(N_{L/K}z)=fv_L(z)\)。由此 \(N_{L/K}(L^\times)\cap U_K=N_{L/K}(U_L)\)，而范数群的赋值像是 \(f\mathbb Z\)。于是取赋值给出正合列
+	\[
+		1\longrightarrow U_K/N_{L/K}(U_L)\longrightarrow
+		K^\times/N_{L/K}(L^\times)\longrightarrow\mathbb Z/f\mathbb Z
+		\longrightarrow0 .
+	\]
+	若代表元 \(a\) 的赋值为 \(jf\)，则 \(a/N_{L/K}(\pi_L)^j\) 是与 \(a\) 同陪集的单位，其中 \(\pi_L\) 是 \(L\) 的统一化元。因此中间的核恰由单位给出。另一方面，\(G/I=\operatorname{Gal}(k_L/k_K)\) 是 \(f\) 阶循环群，故 \([G,G]\subseteq I\)，并且 \(|G^{\mathrm{ab}}|/f=|I/[G,G]|\)。比较上列各项的阶就得到第二个等式。
+\end{proof}
+
+若 \(G\) 交换，两个指数分别是 \([L:K]\) 和 \(e(L/K)\)，与\cref{n1:thm:cyclic-local-norm-index}在循环情形的计算一致。
+
+% 纲要位置：数论计划纲要.md，第 783 行。
+% 纲要条目：互反映射的核与像
+\subsection{互反映射的核与像}
+\label{n1:subsec:1503:03}
+
+\begin{theorem}[有限层的局部互反定理]\label{n1:thm:local-artin-finite}
+	设 \(L/K\) 为非 Archimedes 局部域的有限 Galois 扩张，记 \(G=\operatorname{Gal}(L/K)\)。则局部 Artin 映射给出正合列
+	\[
+		1\longrightarrow N_{L/K}(L^\times)\longrightarrow K^\times
+		\xrightarrow{\operatorname{rec}_{L/K}}G^{\mathrm{ab}}\longrightarrow1.
+	\]
+\end{theorem}
+\begin{proof}
+	对每个 \(g\in G\)，取 \(a\) 代表 \(\theta_{L/K}([g])\)，则 \(\operatorname{rec}_{L/K}(a)=[g]\)，故\(\operatorname{rec}_{L/K}\) 满射。若 \(\operatorname{rec}_{L/K}(a)=1\)，施行 \(\theta_{L/K}\) 得 \([a]=[1]\) 于范数商，所以 \(a\in N_{L/K}(L^\times)\)。这给出核的反向包含。
+\end{proof}
+
+这就是有限 Galois 层上的\term[jubuhufandingli]{局部互反定理}[local reciprocity theorem]。下面用这个核的描述继续计算非正规扩张的范数群。
+
+% 纲要位置：数论计划纲要.md，第 784 行。
+% 纲要条目：范数限制定理
+\subsection{范数限制定理}
+\label{n1:subsec:1503:04}
+
+先设 \(L/K\) 为有限 Galois 扩张，令 \(L_0=L^{[G,G]}\)。则 \(L_0/K\) 是包含在 \(L\) 中的最大交换扩张。从 \(G^{\mathrm{ab}}\) 到 \(\operatorname{Gal}(L_0/K)\) 的自然限制是同构。由\cref{n1:cor:local-artin-quotient}，\(\operatorname{rec}_{L/K}\) 与 \(\operatorname{rec}_{L_0/K}\) 具有相同的核，因而两层的范数群相等。
+
+\ProseParagraphBreak
+
+这一等式对非正规子扩张仍有相应的形式，称为\term[fanshuxianzhidingli]{范数限制定理}[norm limitation theorem]。为证明它，先看互反映射在改变底域时与范数的关系。设 \(M/K\) 为有限 Galois 扩张，\(E\) 是任意中间域，\(G=\operatorname{Gal}(M/K),\ H=\operatorname{Gal}(M/E)\)。记 \(\iota:H\hookrightarrow G\) 为包含，它诱导 \(\iota^{\mathrm{ab}}:H^{\mathrm{ab}}\to G^{\mathrm{ab}}\)，将 \(h\) 在 \(H\) 中的交换化类送到同一个 \(h\) 在 \(G\) 中的交换化类。对 \(b\in E^\times\)，有
+\begin{equation}\label{n1:eq:local-artin-norm-inclusion}
+	\operatorname{rec}_{M/K}(N_{E/K}b)=
+	\iota^{\mathrm{ab}}(\operatorname{rec}_{M/E}(b)).
+\end{equation}
+事实上，对 \(G\) 的任一特征标 \(\chi\)，按\eqref{n1:eq:artin-character-invariant}，左端求值得 \(\operatorname{inv}_K((N_{E/K}b)_*\delta\chi)\)；用投影公式和余限制保持不变量，这就是 \(\operatorname{inv}_E(b_*\delta(\chi|_H))\)，即右端的求值。由于这些特征标分离 \(G^{\mathrm{ab}}\) 中的元素，两端相等。
+
+\begin{theorem}[范数限制定理]\label{n1:thm:local-norm-limitation}
+	设 \(E/K\) 为非 Archimedes 局部域的有限可分扩张，\(E_0\) 为其中在 \(K\) 上 Galois 且群交换的最大子扩张。则
+	\[
+		N_{E/K}(E^\times)=N_{E_0/K}(E_0^\times),\qquad
+		[K^\times:N_{E/K}(E^\times)]=[E_0:K].
+	\]
+\end{theorem}
+\begin{proof}
+	取 \(E/K\) 的有限 Galois 闭包 \(M\)，沿用 \(G,H\) 的记号。\(H[G,G]\) 是 \(H\) 在 \(G^{\mathrm{ab}}\) 中的像的原像，因而是正规子群。它的不动域既在 \(E\) 中，又在 \(K\) 上交换。反过来，对任何这样的子域，其在 \(G\) 中对应的子群都包含 \(H\) 和 \([G,G]\)，故 \(E_0=M^{H[G,G]}\)。
+
+	按\eqref{n1:eq:local-artin-norm-inclusion}及 \(\operatorname{rec}_{M/E}\) 的满射性，\(N_{E/K}(E^\times)\) 在 \(\operatorname{rec}_{M/K}\) 下的像恰为 \(H[G,G]/[G,G]\)。而 \(\operatorname{rec}_{M/K}\) 的核 \(N_{M/K}(M^\times)\) 由范数传递性已包含于 \(N_{E/K}(E^\times)\)，所以后者是这个子群的整个原像。\cref{n1:cor:local-artin-quotient}说明，该原像恰为 \(\operatorname{rec}_{E_0/K}\) 的核。应用\cref{n1:thm:local-artin-finite}便得等式，再取指数即得第二式。
+\end{proof}
+
+\begin{example}\label{n1:exm:local-norm-non-normal-cubic}
+	回到 \(K=\mathbb Q_5\)。\(E=K(\sqrt[3]{5})\) 是 Eisenstein 三次扩张，\(K(\zeta_3)\) 是无分歧二次扩张，因为 \(X^2+X+1\) 模 \(5\) 不可约。其合成 \(M\) 是 \(X^3-5\) 的分裂域，次数为六，群通过置换三根同构于 \(S_3\)。交换子群 \(A_3\) 固定 \(K(\zeta_3)\)。因此 \(M/K\) 的范数群是赋值为偶数的全体非零元素。另一方面，\(E/K\) 不正规且次数为素数，故其唯一在 \(K\) 上交换的子扩张是 \(K\)，于是 \(N_{E/K}(E^\times)=K^\times\)。后一结果也可直接核对：\(N_{E/K}(\sqrt[3]{5})=5\)，且每个 \(5\)-进单位都有立方根，因为立方在 \(\mathbb F_5^\times\) 上是双射，非零剩余类处的导数 \(3X^2\) 可逆。把该立方根看成 \(E\) 中的底域元素，它的范数就是所给单位。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 785 行。
+\subsection{塔式函子性}
+\label{n1:subsec:1503:05}
+
+底域扩大时还有一个方向：把 \(K^\times\) 中的元素直接放进 \(E^\times\)。为描述自同构这边的箭头，取有限群 \(G\) 和子群 \(H\)，给每个右陪集 \(x\in H\backslash G\) 选代表 \(t_x\)。从右边乘以 \(g\) 后，\(t_xg\) 和 \(t_{xg}\) 代表同一个陪集，两者相差一个 \(H\) 中的左因子。将所有这些因子在 \(H\) 的交换化中相乘，定义
+\begin{equation}\label{n1:eq:artin-group-transfer}
+	V_{G,H}(g)=\prod_{x\in H\backslash G}
+		(t_xg\,t_{xg}^{-1})\pmod{[H,H]} .
+\end{equation}
+每个因子都在 \(H\) 中。把 \(t_x\) 换成 \(h_xt_x\) 时多出的 \(h_x\) 与 \(h_{xg}^{-1}\) 在交换商内相消，故乘积与选择无关。再用 \(t_xgg't_{xgg'}^{-1}=(t_xg t_{xg}^{-1})(t_{xg}g't_{xgg'}^{-1})\)，并对第二个因子重新排列陪集，可知这是群同态。它诱导的同态 \(V_{G,H}:G^{\mathrm{ab}}\to H^{\mathrm{ab}}\) 称为\term[qunzhuanyi]{群转移}[group transfer]。
+
+\begin{theorem}\label{n1:thm:local-artin-tower}
+	设 \(M/K\) 为非 Archimedes 局部域的有限 Galois 扩张，\(K\subseteq E\subseteq M\)，\(G=\operatorname{Gal}(M/K)\)，\(H=\operatorname{Gal}(M/E)\)。则
+	\begin{align*}
+		\operatorname{rec}_{M/K}(N_{E/K}b)&=\iota^{\mathrm{ab}}(\operatorname{rec}_{M/E}(b))
+			&& (b\in E^\times),\\
+		\operatorname{rec}_{M/E}(a)&=V_{G,H}(\operatorname{rec}_{M/K}(a))
+			&& (a\in K^\times).
+	\end{align*}
+\end{theorem}
+\begin{proof}
+	第一式见\eqref{n1:eq:local-artin-norm-inclusion}。为证第二式，取 \(\eta:H\to\mathbb Q/\mathbb Z\)。其余限制 \(\operatorname{cor}_H^G\eta\) 就是 \(\eta\circ V_{G,H}\)。事实上，把 \(y\in G\) 写成 \(ht_{Hy}\)，取回缩 \(y\mapsto h\)。用 \(t_x^{-1}\) 作左陪集代表，在齐次顶点 \((1,g)\) 处计算\eqref{n1:eq:homogeneous-transfer}。两顶点经左乘 \(t_x\) 再回缩得到 \(1,t_xg t_{xg}^{-1}\)，故这一项为 \(\eta(t_xg t_{xg}^{-1})\)。对 \(x\) 求和就得到 \(\eta(V_{G,H}(g))\)。沿绝对 Galois 群到 \(G\) 的商映射拉回这些特征标时，\(G_E\) 的右陪集投影为 \(H\) 的右陪集，把每个代表提升到绝对 Galois 群再求和，仍得到该等式。
+
+	记 \(\beta=\eta\circ V_{G,H}\)。连接同态与余限制交换，因为提升一条余链再按陪集求和，所得仍是求和后余链的提升，且微分可逐项施行。由投影公式，当 \(a\in K^\times\) 时，\(\operatorname{cor}_{E/K}(a_*\delta\eta)=a_*\delta\beta\)。因此
+	\[
+		\eta(\operatorname{rec}_{M/E}(a))
+		=\operatorname{inv}_E(a_*\delta\eta)
+		=\operatorname{inv}_K(a_*\delta\beta)
+		=\beta(\operatorname{rec}_{M/K}(a)).
+	\]
+	因为 \(H^{\mathrm{ab}}\) 的特征标分离点，第二式得证。
+\end{proof}
+
+在 \(G\) 已交换时，式\eqref{n1:eq:artin-group-transfer}在 \(G\) 中可以任意重排，消去所有 \(t_x\) 就得到 \(V_{G,H}(g)=g^{[G:H]}\in H\)。例如在无分歧 \(mn\) 次扩张中取 \(m\) 次中间域，则底域统一化元在中间域中仍是统一化元，它的互反像由 \(F\) 变为 \(F^m\)，正是在较大剩余域上取算术 Frobenius。
+
+% 纲要位置：数论计划纲要.md，第 786 行。
+% 纲要条目：合成域上的互反像
+\subsection{合成域上的互反像}
+\label{n1:subsec:1503:06}
+
+若 \(L/K\) 为有限交换扩张，\cref{n1:thm:local-artin-finite}把范数类直接辨认为自同构。已知若干子扩张时，可以从它们各自的范数条件读出合成域上的互反像。具体地，若 \(L=E_1E_2\)，则 \(G=\operatorname{Gal}(L/K)\) 到 \(\operatorname{Gal}(E_1/K)\times\operatorname{Gal}(E_2/K)\) 的限制是单射，因为同时固定 \(E_1,E_2\) 的自同构固定它们所生成的域。由\cref{n1:cor:local-artin-quotient}，\(\operatorname{rec}_{L/K}(a)\) 的两个分量就是 \(a\) 在子扩张上的互反像，两分量同时平凡恰在 \(a\) 为 \(L/K\) 的范数时成立。
+
+\begin{example}\label{n1:exm:local-artin-biquadratic-coordinates}
+	令 \(K=\mathbb Q_3,\ E_1=K(i),\ E_2=K(\sqrt3),\ L=E_1E_2\)。两子扩张分别无分歧和全分歧，故 \(\operatorname{Gal}(L/K)\simeq C_2\times C_2\)。第一分量由 \(v_3(a)\bmod2\) 决定。第二个扩张温和全分歧，其剩余域中的非零平方只有 \(1\)。由\cref{n1:thm:local-unramified-unit-norm}，其单位范数恰为 \(1+3\mathbb Z_3\)，又 \(N_{E_2/K}(\sqrt3)=-3\)，所以其范数群为 \((-3)^{\mathbb Z}(1+3\mathbb Z_3)\)。写 \(a=3^j u,\ u\in\mathbb Z_3^\times\)，则第二个分量平凡当且仅当 \((-1)^j u\equiv1\bmod3\)。因此 \(3\) 在两个子域上都给出非平凡作用，\(-1\) 只在 \(E_2\) 上给出非平凡作用。两个条件的交为
+	\[
+		N_{L/K}(L^\times)=9^{\mathbb Z}(1+3\mathbb Z_3).
+	\]
+	其指数为四，与合成域的次数相等。
+\end{example}

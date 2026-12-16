@@ -1,0 +1,75 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2720 行。
+\section{内窥转移}
+\label{n2:sec:C08}
+
+取 \(0<\theta<\pi\)。旋转 \(R_\theta\) 与 \(R_{-\theta}\) 在 \(\mathrm{SL}_2(\mathbb C)\) 中共轭，在 \(\mathrm{SL}_2(\mathbb R)\) 中则分属两个共轭类，见\secref{n2:sec:3104}。按稳定共轭类计算时，要将两个实类的轨道积分相加。若向范数为一的实环面作转移，这两个实类的权符号相反。下面先用对偶群确定这个实环面，再从两项轨道积分写出具体的转移公式。
+
+\ProseParagraphBreak
+
+先在对偶群一侧描述这种选择。设 \(G\) 为数域的一个完备化 \(F\) 上的分裂半单单连通群，\(\widehat G\) 是它的复对偶群，由交换根与余根所得的根数据确定。此时 \(\widehat G\) 的中心平凡，\(G\) 的 \(L\) 群为 \({}^LG=\widehat G\times W_F\)。一组无扭的\term[neikuishuju]{内窥数据}[endoscopic datum]写成四元组 \((H,\mathcal H,s,\eta)\)。设 \(H\) 为拟分裂群，取半单元 \(s\in\widehat G\)，要求 \(\widehat H\) 可认同为其中心化子的单位连通分支。群 \(\mathcal H\) 还须配备如下分裂正合列
+\[
+ 1\longrightarrow\widehat H\longrightarrow\mathcal H
+    \longrightarrow W_F\longrightarrow1 .
+\]
+连续 \(L\) 嵌入 \(\eta:\mathcal H\hookrightarrow{}^LG\) 在商群 \(W_F\) 上诱导恒等，在 \(\widehat H\) 上是上述包含，且其像与 \(s\) 交换。扩张通过共轭给出 \(W_F\) 对 \(\widehat H\) 的外自同构作用，这个作用须经由有限 Galois 商分解。相应的对偶根数据和 Galois 作用决定拟分裂群 \(H\) 的同构类。一般定义以及中心非平凡时的相容条件见 \cite[第~27~节，式~(27.7)--(27.9)]{Arthur-Introduction-Trace-Formula}。下面直接构造一个扩张，来看同一个复环面怎样容许不同的实结构。
+
+\ProseParagraphBreak
+
+令 \(G=\mathrm{SL}_2\)、\(F=\mathbb R\)，则 \(\widehat G=\mathrm{PGL}_2(\mathbb C)\)。用方括号表示可逆矩阵模标量的类，记
+\[
+ d(a)=[\mathrm{diag}(a,1)],\qquad s=d(-1),\qquad
+ w=\left[\begin{pmatrix}0&1\\1&0\end{pmatrix}\right].
+\]
+这里 \(a\in\mathbb C^\times\)。记 \(D=\{d(a)\}\)。若矩阵的类与 \(s\) 交换，该矩阵必将 \(\mathrm{diag}(-1,1)\) 共轭成它的标量倍。比较特征值知该标量只能是 \(1\) 或 \(-1\)，所以矩阵或者保持两条坐标轴，或者交换它们。反过来，这两种矩阵的类都与 \(s\) 交换。中心化子因而等于 \(D\sqcup Dw\)，其单位连通分支是 \(D\)。其中 \(w^2=1\)，且 \(w d(a)w^{-1}=d(a^{-1})\)。
+
+\ProseParagraphBreak
+
+令 \(\epsilon:W_{\mathbb R}\to\{0,1\}=\mathbb Z/2\mathbb Z\) 为到 \(\operatorname{Gal}(\mathbb C/\mathbb R)\) 的自然满同态，用 \(0\) 表示恒等元。让 \(u\in W_{\mathbb R}\) 在 \(D\) 上按 \(\epsilon(u)\) 为零或一分别作用为恒等或取逆，构成半直积 \(\mathcal H=D\rtimes W_{\mathbb R}\)。令
+\[
+ \eta(d(a),u)=\bigl(d(a)w^{\epsilon(u)},u\bigr).
+\]
+将 \((d(a),u)\) 与 \((d(b),v)\) 的像相乘，用 \(w d(b)w^{-1}=d(b^{-1})\) 移动第二个对角矩阵，就得到半直积中的乘法。这个同态的核平凡，其像也确实固定 \(s\)。
+
+\ProseParagraphBreak
+
+对偶环面的特征格为 \(\mathbb Z\)，复共轭在格上取负。对应的实环面 \(H\) 是从 \(\mathbb C\) 到 \(\mathbb R\) 的范数为一的环面。事实上，其复化可写为 \(\{(z,z^{-1}):z\in\mathbb C^\times\}\)，下降到实数域时交换两个坐标并取复共轭，故实点恰好满足 \(z\bar z=1\)。若把 \(\epsilon\) 换成零同态，仍用同一个 \(s\)，所得作用变为平凡，这时 \(H\) 是分裂环面，实点为 \(\mathbb R^\times\)。仅从 \(D\subset\widehat G\) 看不出这两者的区别。
+
+\ProseParagraphBreak
+
+取范数一的环面，以 \(e^{i\theta}\) 表示它的实点。对应于 \(e^{i\theta}\) 的稳定类可由平面旋转 \(R_\theta\) 表示，这里沿用\secref{n2:sec:3104}的旋转方向，故 \(R_\theta=r_{-\theta}\)，其中 \(r_\theta\) 见\secref{n2:sec:C01}。矩阵 \(R_\theta\) 的第一列是 \((\cos\theta,\sin\theta)^t\)。下列计算把这个稳定类内的全部实轨道找出来。
+
+\begin{proposition}\label{n2:prop:appc:elliptic-orbits}
+ 若 \(0<\theta<\pi\)，则 \(\mathrm{SL}_2(\mathbb R)\) 中迹为 \(2\cos\theta\) 的矩阵恰好分成两个实共轭类，代表元为 \(R_\theta\) 与 \(R_{-\theta}\)。这两个类属于同一个稳定共轭类。
+\end{proposition}
+\begin{proof}
+ 对这样的矩阵 \(g\)，令 \(J=(g-\cos\theta\,I)/\sin\theta\)。由其特征方程得 \(J^2=-I\)。取任意非零实向量 \(v\)，则 \(v,Jv\) 线性无关，否则 \(J\) 会有实特征值。对任一非零 \(v'=av+bJv\)，有
+ \[
+ \det(v',Jv')=(a^2+b^2)\det(v,Jv).
+ \]
+ 因而这个行列式的符号与所选 \(v\) 无关，也在行列式为一的换基下不变。若它为正，同时缩放 \(v,Jv\)，使这组基的行列式等于一。在这组基下 \(J\) 把第一个基向量送到第二个，把第二个送到第一个的相反向量，故 \(g\) 的矩阵是 \(R_\theta\)。若它为负，改用 \(v,-Jv\) 并作同样缩放，得到 \(R_{-\theta}\)。两种符号均可实现，故有且仅有两个实类。在复数域上，用 \(i\,\mathrm{diag}(1,-1)\) 作行列式为一的换基便将二者互换。这两个元都有不同的特征值，因而是正则半单元，中心化子是连通的环面。因此在 \(\mathrm{SL}_2(\mathbb C)\) 中与 \(R_\theta\) 共轭的实点构成一个稳定共轭类。
+\end{proof}
+
+取 \(f\in C_c^\infty(\mathrm{SL}_2(\mathbb R))\)。在 \(G(\mathbb R)\) 上固定 Haar 测度，给两个旋转的共同中心化子 \(K=\mathrm{SO}(2)\) 取概率 Haar 测度。用相应商测度取普通轨道积分
+\[
+ O_{R_{\pm\theta}}(f)=
+ \int_{K\backslash G(\mathbb R)} f(x^{-1}R_{\pm\theta}x)\,\mathrm d\dot x .
+\]
+两项相加就是这个稳定类的稳定轨道积分。对上面范数为一的内窥环面，几何转移则用两者的差。具体地说，在下面的转移因子约定下，有光滑函数 \(f^H\) 定义在整个单位圆上，对 \(\sin\theta\ne0\) 满足
+\begin{equation}\label{n2:eq:appc:elliptic-transfer}
+ f^H(e^{i\theta})=
+     2i\sin\theta\,\bigl(O_{R_\theta}(f)-O_{R_{-\theta}}(f)\bigr).
+\end{equation}
+ Labesse 先将测试函数化为 \(K\) 共轭不变，再证明转移和光滑延拓\cite[2006 年讲义第~11、13、15~页，引理~II.2]{Labesse-Introduction-Endoscopy}。对任意 \(f\)，可先对 \(k\in K=\mathrm{SO}(2)\) 平均 \(f(k^{-1}gk)\)。在轨道积分中以 \(xk\) 代 \(x\)，各正则旋转的轨道积分保持原值。
+
+\ProseParagraphBreak
+
+按原文记号，取 \(f^H(e^{i\theta})=h(r(-\theta))\)。原式的两个轨道代表此时分别是 \(r(-\theta)=R_\theta\) 和 \(r(\theta)=R_{-\theta}\)，转移因子则变为 \(-2i\sin(-\theta)=2i\sin\theta\)。这样所得因子的绝对值是 \(|e^{i\theta}-e^{-i\theta}|\)。改用逆旋转时，因子与括号内的差同时变号。式~\eqref{n2:eq:appc:elliptic-transfer}在 \(\theta=0,\pi\) 处都取光滑延拓，\(\pi\) 附近的情形也可用中心元 \(-I\) 平移到 \(0\) 附近。
+
+\ProseParagraphBreak
+
+例如将 \(f\) 在反射 \(b=\mathrm{diag}(1,-1)\) 的共轭作用下取平均，得 \(f_+(g)=(f(g)+f(bgb^{-1}))/2\)。这个自同构的平方是恒等，所以它保持 Haar 测度；它也保持中心化子上的概率测度。用它在轨道积分中换元，得到 \(O_{R_\theta}(f_+)=O_{R_{-\theta}}(f_+)\)。于是 \(f_+\) 向该环面的转移恒为零。若 \(f\) 非负且在 \(R_\theta\) 的一个邻域严格为正，则 \(f_+\) 在同一邻域内也严格为正，故 \(O_{R_\theta}(f_+)>0\)。因此同一个 \(f_+\) 的稳定轨道积分严格为正。
+
+\ProseParagraphBreak
+
+ 在高秩群中，连通中心化子本身也能分成几个非交换因子。对分裂群 \(\mathrm{SO}_{2n+1}\)，其对偶群是 \(\mathrm{Sp}_{2n}(\mathbb C)\)，中心为 \(\{\pm I\}\)，这里用上面引文中的一般内窥数据。取两个非零辛空间的正交直和，维数分别为 \(2a,2b\)，其中 \(a+b=n\)。令半单元 \(s\) 在第一个空间上为恒等，在第二个上为负恒等。与它交换的辛变换必须保持两个特征空间。反过来，任取两个空间各自的辛变换，直和都与该元交换。因此中心化子是连通的 \(\mathrm{Sp}_{2a}(\mathbb C)\times\mathrm{Sp}_{2b}(\mathbb C)\)。取平凡的 Weil 作用和按两个分块的自然嵌入，嵌入的像与 \(s\) 交换，中心上的相容条件可取平凡余圈。由此得到分裂内窥群 \(\mathrm{SO}_{2a+1}\times\mathrm{SO}_{2b+1}\)。这一计算给出了对偶群之间的嵌入。要比较谱侧的自守表示，还需要另外证明相应的转移结果。

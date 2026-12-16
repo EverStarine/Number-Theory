@@ -1,0 +1,102 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第31章*　Iwasawa 主猜想
+
+\OptionalChapter{Iwasawa 主猜想}{n3:ch:31}
+\BookChapterNumber{n3:ch:31}
+
+\begin{chapterabstract}
+把有限层的 Selmer 类限制到分圆塔顶，得到的类在固定该层的 Galois 自同构下不变。若从这样的不变量出发，能否下降为满足原有局部条件的类？对一类好普通椭圆曲线，放宽坏素数处的条件后，可以用 \(p\) 处的约化点数给下降误差定界。取 Selmer 群的紧对偶后，主猜想用特征理想比较这个 Iwasawa 模与 \(p\) 进 \(L\) 函数。由 Euler 系统产生的上同调类可以用来证明其中一个方向的整除。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 在局部 Tate 配对下求未分歧条件的正交补，并由整体对偶计算放宽条件的影响。
+ \item 从整体限制和局部惯性群的核证明控制定理，在一条给定曲线上检验同构的条件。
+ \item 为特征理想和 \(p\) 进 \(L\) 函数固定相同的系数环、分支与群作用，辨认整除的方向。
+ \item 用循环群的派生算子下降一个上同调类，并从首项的指数读出对偶 Selmer 群的长度界。
+\end{itemize}
+\end{learninggoals}
+
+在椭圆曲线的下降中，我们把整体上同调类送到各个完备域，逐处检查它是否来自局部点。若把底域换成一座分圆塔，有限层的 Selmer 类会限制到塔顶。反过来，塔顶的一个类即使被固定有限层的全部自同构保持，也未必能下降为满足该层局部条件的类。本章先计算这一步可能产生多大的误差。
+
+\ProseParagraphBreak
+
+以 \(E=X_0(11)\) 和三进分圆塔为例。三在塔中完全分歧，所以每层都只有一个素位在三上方，剩余域始终是 \(\mathbb F_3\)。曲线在这个剩余域上的点群只有五个元素，三幂阶子群为零。我们将把三处的下降误差嵌入这个子群。为了单独看清三处的作用，计算时先放宽坏素数十一处的 Selmer 条件。
+
+\ProseParagraphBreak
+
+\secref{n3:sec:3102}从第一卷定理--定义~13.4.6 的膨胀与限制五项正合列出发，先找出塔顶不变类的整体原像，再检验原像的局部限制。\secref{n3:sec:3103}将塔顶 Selmer 群取对偶，得到可用特征理想衡量的模。\secref{n3:sec:3104}把这个理想与\hyperref[n3:ch:30]{上一章}的插值函数放在同一个幂级数环中比较。最后从分圆数的范数算起，说明怎样由一组相容的上同调类得到长度上界。
+
+\input{Part07/Chapter31/Section3101}
+\input{Part07/Chapter31/Section3102}
+\input{Part07/Chapter31/Section3103}
+\input{Part07/Chapter31/Section3104}
+\input{Part07/Chapter31/Section3105}
+
+\begin{chaptersummary}
+对好普通椭圆曲线，若底域没有有理 \(p\) 阶点，放宽坏素数处的条件后，有限层 Selmer 群单射到塔顶的不变量，余核嵌入约化曲线的 \(p\) 幂阶点群。取紧对偶，将不变量变为余不变量，便能在幂级数环上研究这些群。主猜想比较 Selmer 对偶的特征理想和插值幂级数生成的理想，两边要采用相同的有限特征和群作用约定。Kolyvagin 系统的非零首项给出对偶 Selmer 群的长度上界。在所述秩一情形，等号成立恰好要求系统本原。\hyperref[n3:ch:32]{下一章}将从 Heegner 点构造上同调类，利用中心导数来判断点是否有无穷阶。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:selmer-local-kummer-valuations}
+ 取 \(K=\mathbb Q_{19}\)，通过局部 Kummer 同构计算 \(H^1(K,\mu_3)\)。分别求单位类子群与未分歧子群，判定 \(2\) 和 \(19\) 的 Kummer 类是否未分歧。
+\end{exercise}
+\begin{solution}
+ 赋值分解给出 \(K^\times=19^{\mathbb Z}\times\mathbb Z_{19}^\times\)。在主单位群上，立方是自同构，这可由 Hensel 引理逐个提升模十九的根。因此模立方后第二个因子等于 \(\mathbb F_{19}^\times/(\mathbb F_{19}^\times)^3\)，阶为三。赋值因子也给出阶三的循环群，故 \(H^1(K,\mu_3)\simeq(\mathbb Z/3\mathbb Z)^2\)。
+
+ 因 \(2^6\equiv7\bmod19\)，\(2\) 的剩余类不是立方。多项式 \(X^3-2\) 模十九无根，是可分的不可约三次多项式，故添入其一根得到三次未分歧扩张。又因 \(K\) 含三次单位根，\(2\) 的 Kummer 类限制到惯性后为零。它生成单位类子群，而未分歧群 \(\mu_3/(\mathrm{Fr}-1)\mu_3\) 也只有三个元素，两者相等。最后，\(19^{1/3}\) 的赋值为 \(1/3\)，在任何未分歧扩张里都不会出现，因此 \(19\) 的类有分歧。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:selmer-relax-index}
+ 设 \(L\subset L'\) 只在一个位置不同，\(\#(L'_v/L_v)=p^2\)。若对偶 Selmer 群从 \(S^*_{L^\perp}\) 缩到 \(S^*_{(L')^\perp}\) 时其阶除以 \(p\)，求原 Selmer 群扩大的指数。若要实现全部局部增量，对偶群须满足什么条件？
+\end{exercise}
+\begin{solution}
+ 在\cref{n3:prop:selmer-change-local}的正合列中，从 \(L'_v/L_v\) 映到 \((S^*_{L^\perp})^\vee\) 的像，等于限制到较小对偶 Selmer 群时的核。按题设这个核有 \(p\) 个元素，故前一映射的核有 \(p^2/p=p\) 个元素。正合性把这个核与 \(S_{L'}/S_L\) 等同，所求指数为 \(p\)。一般地，全部局部增量都能实现，等价于上述像为零，即两个对偶 Selmer 群相等。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:selmer-ordinary-anomalous}
+ 取 \(E:y^2=x^3+3x+2\) 和 \(p=5\)。证明 \(E(\mathbb Q)[5]=0\)，并计算\cref{n3:thm:imprimitive-ordinary-control}对各层给出的余核阶上界。
+\end{exercise}
+\begin{solution}
+ 此方程的判别式是 \(-16(4\cdot3^3+27\cdot2^2)=-16\cdot216\)，在五与七处都是单位。模五时，依次令 \(x=0,1,2,3,4\)，右边分别为 \(2,1,1,3,3\)。两个 \(1\) 各给两个点，再计入无穷远点，得 \(\#E(\mathbb F_5)=5\)。故 \(a_5=1\)，五处为好普通约化。
+
+ 模七时右边依次为 \(2,6,2,3,1,2,5\)，平方剩余为 \(0,1,2,4\)，故仿射点有八个，连同无穷远点共九个。约化核是 pro-\(7\) 群，有理五阶点若存在，其像在这个九阶群中仍有阶五，矛盾。定理因而适用。其上界为 \(\#E(\mathbb F_5)[5^\infty]=5\)，所以每一层限制映射都是单射，余核的阶可为一或五；仅凭此界尚不能选定其一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:selmer-contragredient-character}
+ 设 \(p\) 为奇素数，在 \(S=\mathbb Q_p/\mathbb Z_p\) 上令 \(\gamma\) 乘以 \(1+p\)。求对偶 \(X\) 的特征理想，并计算 \(S^{\Gamma_n}\) 的阶。
+\end{exercise}
+\begin{solution}
+ 由 \((\mathbb Z/p^a\mathbb Z)^\vee\simeq\mathbb Z/p^a\mathbb Z\) 取逆极限，得 \(X=\mathbb Z_p\)。在对偶上 \(\gamma\) 乘以 \((1+p)^{-1}\)，所以 \(T\) 乘以 \(-p/(1+p)\)。在这个点取值的幂级数同态之核由 \(T+p/(1+p)\) 生成，故特征理想为 \((T+p/(1+p))\)。
+
+ 另一方面，\(S^{\Gamma_n}\) 是乘 \((1+p)^{p^n}-1\) 的核。若 \(v_p(b)=d\ge1\)，展开 \((1+b)^p-1\) 时，首项 \(pb\) 的赋值为 \(d+1\)，中间各项的赋值至少为 \(1+2d\)，末项的赋值为 \(pd>d+1\)。于是每升一层赋值增加一，所求核的阶为 \(p^{n+1}\)。这也等于 \(X/\omega_nX\) 的阶。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:selmer-pseudonull-ideal}
+ 在 \(\Lambda=\mathbb Z_p[[T]]\) 内令 \(I=(p,T)\)。证明 \(I\hookrightarrow\Lambda\) 在每个高度一素理想处都是同构，并计算 \(I/TI\to\Lambda/T\Lambda\) 的核与余核。
+\end{exercise}
+\begin{solution}
+ 一个高度一素理想不能同时含 \(p,T\)，因为它们生成高度二的极大理想。因此局部化后 \(I\) 含单位。令 \(T=0\) 后映射的像为 \(p\mathbb Z_p\)，余核为 \(\mathbb F_p\)。要计算核，注意 \(I\cap T\Lambda=T\Lambda\)，故核为 \(T\Lambda/(pT,T^2)\)。乘 \(T\) 把它与 \(\Lambda/(p,T)\) 等同，所以核也是 \(\mathbb F_p\)。这个计算说明在高度一处看不见的有限余核，取余不变量后还可能产生一个核。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:selmer-main-specialization}
+ 设 \(0\ne f,g\in\mathbb Z_p[[T]]\)，已知 \(f\mid g\)。写 \(f=T^r f_0\)，其中 \(f_0(0)\ne0\)。证明，若 \(g\) 在 \(T^r\) 处的系数与 \(f_0(0)\) 的 \(p\) 进赋值相同，则 \((f)=(g)\)。去掉已知的整除，仅比较常数项的赋值，还能得到同一结论吗？
+\end{exercise}
+\begin{solution}
+ 写 \(g=fh=T^rf_0h\)，则 \(g\) 在 \(T^r\) 处的系数是 \(f_0(0)h(0)\)。赋值相同说明 \(h(0)\) 为单位，所以 \(h\) 在幂级数环中可逆，两个主理想相等。若只知道常数项赋值相同，可取 \(f=T-p,\ g=T+p\)。两者的常数项赋值都是一；在 \(T=p\) 处取值却分别得到 \(0\) 与 \(2p\ne0\)，故二者不可能生成同一理想。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:selmer-ks-frobenius-block}
+ 在 \(R=\mathbb Z/9\mathbb Z\) 上令 \(M=R^2\)，\(F(e_1)=e_1,\ F(e_2)=e_1+e_2\)。取 \(P(X)=\det(1-FX)\) 并写 \(P(X)=(X-1)Q(X)\)。计算 \(Q(F^{-1})\) 从 \(M/(F-1)M\) 到 \(M^{F=1}\) 的作用。能否用恒等映射替代它？
+\end{exercise}
+\begin{solution}
+ 因 \(P(X)=(1-X)^2\)，有 \(Q(X)=X-1\)。算得 \((F-1)M=Re_1\)，而 \(M^{F=1}=Re_1\)。虽然这两条直线恰好相同，所需映射的出发点却是以 \(\bar e_2\) 为基的商模。因 \(F^{-1}(e_2)=e_2-e_1\)，\(Q(F^{-1})\) 把 \(\bar e_2\) 送到 \(-e_1\)，给出两个秩一自由模之间的同构。恒等映射既不消去 \(Re_1\)，也不把 \(e_2\) 送入不动子模，因而不能诱导这个映射。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:selmer-ks-change-generator}
+ 设 \(G\) 为阶 \(m\) 的循环群，生成元为 \(\sigma\)。记 \(D_\sigma=\sum_{i=1}^{m-1}i\sigma^i\)，取与 \(m\) 互素的正整数 \(u\)。证明在 \((\mathbb Z/m\mathbb Z)[G]\) 中有 \(D_{\sigma^u}=u^{-1}D_\sigma\)。说明为什么换生成元不改变派生类是否为零。
+\end{exercise}
+\begin{solution}
+ 对固定的 \(1\le j<m\)，幂 \(\sigma^j\) 在 \(D_{\sigma^u}\) 中的系数是唯一满足 \(ui\equiv j\bmod m\) 的 \(1\le i<m\)，故该系数模 \(m\) 等于 \(u^{-1}j\)。两个和中单位元的系数都是零，逐项比较即得等式。对被 \(m\) 消去的系数模，同一个类经两个算子得到的像相差单位 \(u^{-1}\)。若这些不变类能唯一下降，则底层两类也相差同一单位，因而同时为零或同时非零。
+\end{solution}

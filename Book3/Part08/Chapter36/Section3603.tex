@@ -1,0 +1,134 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 36.3 棱柱上同调
+
+\section{棱柱上同调}
+\label{n3:sec:3603}
+
+给定棱柱 \((A,I)\)，可以直接将 \(A\) 映到 \(A/I\)，也可以先在 \(A\) 上施 Frobenius 再取商。本节给光滑形式概形构造一个 \(A\)-系数复形。沿第一条映射换底后，可用微分形式描述各次上同调层；沿第二条映射换底并完成后，可得到 de Rham 复形。先以仿射图的函数环 \(R\) 为例，说明怎样把 \(R\) 的坐标送到另一个棱柱的商环，同时在取商前保留 Frobenius。
+
+\subsection{相对棱柱景}
+\label{n3:subsec:3603:01}
+
+固定有界棱柱 \((A,I)\)，设 \(X\) 是 \(\operatorname{Spf}(A/I)\) 上的 \(p\) 进形式概形。\(A\) 上取 \((p,I)\) 进拓扑，\(A/I\) 上取 \(p\) 进拓扑。先给出景的对象，这一步也适用于不光滑的 \(X\)。取一个有界棱柱 \((B,J)\)，指定棱柱态射 \((A,I)\to(B,J)\)，再指定一个 \(\operatorname{Spf}(A/I)\) 上的态射
+\[
+              \operatorname{Spf}(B/J)\longrightarrow X.
+\]
+棱柱态射的理想满足 \(J=IB\)。若 \(X=\operatorname{Spf}R\)，上面的几何态射就是一个连续的 \(A/I\)-代数同态 \(R\to B/IB\)。因而可以在 \(B/IB\) 中代入 \(R\) 的函数，同时在 \(B\) 中保留 \(\delta\) 运算。\cite[引理~3.5、定义~4.1]{BhattScholze2022Prisms}
+
+\ProseParagraphBreak
+
+两个这样的对象之间，须用与底棱柱及到 \(X\) 的映射均相容的棱柱态射。采用几何方向，环映射 \(B\to C\) 给出从 \(C\) 所代表的对象到 \(B\) 所代表的对象的箭头。给这个反范畴配上下面的平坦覆盖，便得到 \(X\) 在 \((A,I)\) 上的\term[xiangduilengzhujing]{相对棱柱景}[relative prismatic site]，记为 \((X/A)_\Delta\)。
+
+\ProseParagraphBreak
+
+例如在 \(X=\operatorname{Spf}((A/I)\langle T\rangle)\) 上，括号内是多项式环的 \(p\) 进完备化。给定 \((B,IB)\) 后，只需给 \(T\) 选一个像 \(b\in B/IB\)。两个 \(B\) 中的提升若相差 \(IB\) 中的元素，就确定同一个 \(b\)。所以几何态射指定的是商环中的坐标，计算覆盖上的函数时用的却是整个 \(B\)。
+
+\subsection{平坦下降}
+\label{n3:subsec:3603:02}
+
+写 \(L=(p,IB)\subseteq B\)。若 \(B\to C\) 是上述棱柱之间的环映射，且 \(C\otimes_B^{\mathbf L}B/L\) 集中在零次、在 \(B/L\) 上忠实平坦，就用它作为覆盖。这里零次集中的条件落实了导出约化时高次 \(\operatorname{Tor}\) 的消失。取这些由一个映射组成的覆盖所生成的拓扑。\cite[第~1.2~节、推论~3.12、定义~4.1]{BhattScholze2022Prisms}
+
+\ProseParagraphBreak
+
+在 \(B\) 所代表的对象上分别取环 \(B\) 和 \(B/IB\)，限制映射由环同态给出。由关于 \((p,IB)\) 的忠实平坦下降，所得两个预层都是层，分别记为 \(\mathcal O_\Delta\) 与 \(\overline{\mathcal O}_\Delta\)。例如用对角映射 \(B\to B\times B\) 作覆盖，两张拷贝上的截面构成一对 \((b_1,b_2)\)。在自纤维积的四张拷贝上，两种限制分别取 \(b_i\) 与 \(b_j\)（\(1\le i,j\le2\)），两者处处相等恰好要求 \(b_1=b_2\)。对一般覆盖，推论~3.12 还证明了结构层在每个可表对象上高次上同调消失。\cite[推论~3.12、注~4.3]{BhattScholze2022Prisms}
+
+\ProseParagraphBreak
+
+取结构层的导出整体截面，所得复形及其上同调群记作
+\[
+      C_X\coloneqq\mathrm R\Gamma_\Delta(X/A)\coloneqq\mathrm R\Gamma((X/A)_\Delta,\mathcal O_\Delta),
+      \qquad H^i_\Delta(X/A)\coloneqq H^i(C_X).
+\]
+这称为 \(X\) 相对于 \(A\) 的\term[lengzhushangtongdiao]{棱柱上同调}[prismatic cohomology]。各环 \(B\) 上的 Frobenius 提升与限制映射可交换，在 \(C_X\) 上诱导 \(\varphi_A\)-半线性的 \(\varphi\)，即 \(\varphi(ax)=\varphi_A(a)\varphi(x)\)。
+
+\begin{example}\label{n3:exm:prism-base-point}
+ 取 \(X=\operatorname{Spf}(A/I)\)。到 \(X\) 的映射已经由底棱柱的结构映射决定。每个对象因此都唯一映向 \((A,I)\) 所代表的对象，后者是景的终对象。结构层在它上的截面是 \(A\)，高次上同调由刚才的下降定理消失。所以 \(C_X\simeq A[0]\)，其 Frobenius 就是 \(\varphi_A\)。仅从终对象的存在可以算出整体截面；高次消失用到了结构层的下降性质。
+\end{example}
+
+\subsection{Hodge--Tate 比较}
+\label{n3:subsec:3603:03}
+
+以下比较取 \(X\) 为 \(\operatorname{Spf}(A/I)\) 上拟紧、分离的光滑 \(p\) 进形式概形，涵盖本节的所有算例。所得 \(C_X\) 是导出 \((p,I)\)-完备的 \(A\)-复形。事实上，它由各对象上结构环的导出极限计算；这些环导出 \((p,I)\)-完备。逐个取 \(f\in(p,I)\)，对乘 \(f\) 的塔所作的导出逆极限可以与计算整体截面的导出极限交换，所以得到的复形仍导出完备。\cite[第~4.2~节、构造~4.18]{BhattScholze2022Prisms}
+
+\ProseParagraphBreak
+
+先沿商映射 \(q:A\to A/I\) 取 \(\overline C_X=C_X\otimes_A^{\mathbf L}A/I\)。在 \(I\) 有生成元 \(d\) 的开集上计算，以下各模都限制到这个开集。因 \(d\) 为非零因子，\(A/I\) 有两项自由消解 \(A\xrightarrow{d}A\)。与 \(C_X\) 张量后取上同调长正合列，便有
+\[
+ 0\longrightarrow H^i(C_X)/dH^i(C_X)
+ \longrightarrow H^i(\overline C_X)
+ \longrightarrow H^{i+1}(C_X)[d]\longrightarrow0 .
+\]
+右端是高一次上同调 \(H^{i+1}(C_X)\) 中被 \(d\) 消去的子群。它说明即使已知 \(H^i(C_X)\)，要算出约化后的第 \(i\) 次上同调，仍需查看高一次的扭。
+
+\ProseParagraphBreak
+
+在仿射情形 \(X=\operatorname{Spf}R\)，Hodge--Tate 比较给出更具体的答案。令 \(P=I/I^2\)，这是 \(A/I\) 上的可逆模。对 \(i\ge0\)，记 \(M\{-i\}=M\otimes_{A/I}(P^\vee)^{\otimes i}\)。则
+\[
+             H^i(\overline C_X)\simeq
+                    \widehat{\Omega}^{\,i}_{R/(A/I)}\{-i\}.
+\]
+这里的微分形式取连续微分，即光滑坐标中的 \(p\) 进完备微分模。一般 \(X\) 上，这个等式首先识别平展景上的\emph{上同调层}，各仿射开集上的识别与限制映射相容。要计算整体上同调，还须把这些层的上同调代入超上同调谱序列。\cite[定理~1.8(2)、6.3，注~1.11]{BhattScholze2022Prisms}
+
+\subsection{de Rham 专门化}
+\label{n3:subsec:3603:04}
+
+把 \(q\) 改为复合 \(q\circ\varphi_A:A\to A/I\)。先沿这个映射作导出张量，再对目标环中的 \(p\) 作导出完成。Bhatt 与 Scholze 的 de Rham 比较定理给出自然同构
+\[
+    C_X\widehat{\otimes}^{\mathbf L}_{A,\,q\circ\varphi_A} A/I
+       \ \simeq\
+    \mathrm R\Gamma_{\mathrm{dR}}(X/(A/I)).
+\]
+右端对连续 de Rham 复形
+\(\mathcal O_X\xrightarrow{\mathrm d}\widehat{\Omega}^{\,1}_{X/(A/I)}
+ \xrightarrow{\mathrm d}\widehat{\Omega}^{\,2}_{X/(A/I)}\to\cdots\)
+取超上同调。定理用于任意有界底棱柱；原文定理~6.4 的中间证明另假设 \(W(A/I)\) 无 \(p\)-扭，推论~15.4 去掉了这一附加条件。\cite[定理~1.8(3)、6.4，推论~15.4]{BhattScholze2022Prisms}
+
+\newpage
+\begin{example}\label{n3:exm:prism-integral-disc}
+ 在 Breuil--Kisin 棱柱的特例 \(A=\mathbb Z_p[\![u]\!]\)、\(I=(u-p)\) 中，\(q\) 将 \(u\) 送到 \(p\)，\(\varphi_A(u)=u^p\)。因此 \(q\circ\varphi_A\) 将 \(u\) 送到 \(p^p\)，两种专门化确实使用不同的环同态。取 \(X=\operatorname{Spf}\mathbb Z_p\langle T\rangle\)。它的连续 de Rham 复形只有两项，微分将 \(\sum a_j T^j\) 送到 \(\sum_{j\ge1}j a_j T^{j-1}\,\mathrm dT\)。对任何 \(m\ge1\)，一次形式 \(T^{p^m-1}\,\mathrm dT\) 在 \(H^1_{\mathrm{dR}}\) 中的类恰有阶 \(p^m\)。乘以 \(p^m\) 后所得形式等于 \(\mathrm d(T^{p^m})\)。反过来，若常数 \(c\in\mathbb Z_p\) 乘此形式是某个级数的微分，比较 \(T^{p^m-1}\,\mathrm dT\) 的系数即得 \(c=p^m a_{p^m}\)。这算出了该类的消去理想。沿 \(q\) 所得的一次 Hodge--Tate 上同调则是连续微分模的扭转；选定生成元 \(u-p\) 后，它是秩一自由 \(\mathbb Z_p\langle T\rangle\)-模。
+\end{example}
+
+\subsection{晶体比较与平展比较}
+\label{n3:subsec:3603:05}
+
+若 \(I=(p)\)，底棱柱为晶体棱柱。\(\operatorname{Spec}(A/p)\subset\operatorname{Spf}(A)\) 带有 \(pA\) 上的典范除幂，即 \(\gamma_n(pa)=(pa)^n/n!\)。这个分式有意义，因为 \(p^n/n!\in\mathbb Z_p\)，且 \(p\) 是非零因子。在晶体景上，用带有相容除幂的无穷小增厚计算结构层上同调，并逐层模 \(p^n\) 后取导出逆极限，得到 \(\mathrm R\Gamma_{\mathrm{cris}}(X/A)\)。此时在 \(C_X\) 上沿 \(\varphi_A:A\to A\) 换底，并在目标作导出 \(p\) 进完成，得到与 Frobenius 相容的同构
+\[
+            C_X\widehat{\otimes}^{\mathbf L}_{A,\,\varphi_A}A
+                 \ \simeq\ \mathrm R\Gamma_{\mathrm{cris}}(X/A).
+\]
+这里保留整环 \(A\) 作系数。进一步模去 \(p\) 才回到前面的 de Rham 专门化。\cite[定理~1.8(1)、5.2，注~5.3]{BhattScholze2022Prisms}
+
+\ProseParagraphBreak
+
+平展比较对底环另有要求。设底棱柱完美，即 \(\varphi_A\) 为自同构。此时 \(I\) 是主理想，可取一个生成元 \(d\) 将局部化写成分式。记 \(X_\eta\) 为 \(X\) 在 \(\mathbb Q_p\) 上的解析泛纤维。对每个 \(n\ge1\)，令 \(D_n=(C_X\otimes^{\mathbf L}_{\mathbb Z}\mathbb Z/p^n)[1/d]\)。在模 \(p\) 的环上 \(\varphi_A(d)=d^p\)，故反演 \(d\) 后 \(\varphi_A(d)\) 模 \(p\) 可逆；模 \(p^n\) 时，设 \(b\) 是这个逆元的一个提升，则 \(1-b\varphi_A(d)\) 属于 \((p)\)，其 \(n\) 次幂为零。乘以相应的有限几何和即可修正 \(b\)，得到逆元。这使 \(\varphi\) 延拓到 \(D_n\)。平展比较的结论是
+\[
+    \mathrm R\Gamma_{\mathrm{\acute et}}(X_\eta,\mathbb Z/p^n)
+       \ \simeq\ \operatorname{fib}\bigl(\varphi-1:D_n\to D_n\bigr).
+\]
+右端是导出不动点，按\secref{n3:sec:3601}的移位约定，它是 \(\operatorname{Cone}(\varphi-1)[-1]\)。即使 \(D_n\) 只有零次项，也要在零次取核、一次取余核。换一个生成元只会把 \(d\) 乘以单位，所得局部化相同。\cite[定理~1.8(4)、9.1，关于主理想见引理~3.8(1)]{BhattScholze2022Prisms}
+
+\begin{example}\label{n3:exm:prism-geometric-point}
+ 取 \(F=\mathbb C_p^\flat\)，\(A=W(\mathcal O_F)\)，\(I=\ker\theta=(d)\)，\(X=\operatorname{Spf}\mathcal O_{\mathbb C_p}\)。由\cref{n3:exm:prism-base-point}，\(C_X=A[0]\)。可从 \(\mathbb C_p\) 中取 \(p\) 的相容根列 \(p^\flat\)，并按\secref{n3:sec:2501}选 \(d=[p^\flat]-p\)。因此
+ \[
+       D_1=(A/p)[1/\bar d]=\mathcal O_F[1/p^\flat]=F .
+ \]
+ 最后一个等号用到 \(p^\flat\) 有正赋值：每个分式乘以它的充分高次幂便是整元素。\(F\) 为代数闭域，这也可由\secref{n3:sec:3501}的有限扩张倾斜等价得出。于是 \(x\mapsto x^p-x\) 满射，核为 \(\mathbb F_p\)。右端复形在零次给出 \(\mathbb F_p\)，在正次数均为零，与代数闭域的解析点的平展上同调一致。
+\end{example}
+
+\subsection{有界棱柱的基变换}
+\label{n3:subsec:3603:06}
+
+若把 \(X\) 连同底棱柱一起换底，完成所用的理想也随之改变。设 \((A,I)\to(B,J)\) 是有界棱柱态射，令
+\[
+       Y=X\times_{\operatorname{Spf}(A/I)}\operatorname{Spf}(B/J).
+\]
+对上面所取的光滑 \(X\)，棱柱上同调的基变换定理给出
+\[
+       C_X\widehat{\otimes}^{\mathbf L}_{A} B
+                \ \simeq\ \mathrm R\Gamma_\Delta(Y/B),
+\]
+左端按 \((p,J)\) 导出完成。对于\cref{n3:exm:prism-base-point}中的底空间，左端是 \(B\) 自身的导出完成。棱柱公理说明它已完备，右端也正是 \(B\)。对一般 \(X\)，先在仿射开集和交集上作同一变换，再取整体截面，才得到这个比较。\cite[定理~1.8(5)、推论~4.12]{BhattScholze2022Prisms}
+
+\ProseParagraphBreak
+
+若 \(X\) 还在 \(A/I\) 上固有，则 \(C_X\) 是 \(A\) 上的完美复形，局部可用有限个有限投射模组成的有界复形表示。\cite[定理~1.8 末段]{BhattScholze2022Prisms}对形式仿射直线，\cref{n3:exm:prism-integral-disc}已在 de Rham 专门化中算出任意高阶的扭。这个差别也可以直接验证：在该例中 \(A/I=\mathbb Z_p\)，若 \(C_X\) 是完美复形，换底后的有限投射模复形已经 \(p\) 进完备，每个上同调群在 Noether 环 \(\mathbb Z_p\) 上都有限生成；它的扭子群就有统一的消去指数，与算得的各个 \(p^m\) 矛盾。

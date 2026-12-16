@@ -1,0 +1,194 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 13.4 上同调的函子性与杯积
+% 纲要位置：数论计划纲要.md，第 697 行。
+
+\section{上同调的函子性与杯积}
+\label{n1:sec:1304}
+
+设 \(L/K\) 是有限 Galois 扩张，\(E\) 是一个中间域。记 \(G=\operatorname{Gal}(L/K)\)、\(H=\operatorname{Gal}(L/E)\)。在 \(L^\times\) 中，被 \(G\) 固定的元素组成 \(K^\times\)，被 \(H\) 固定的元素组成 \(E^\times\)。每个 \(a\in K^\times\) 也被 \(H\) 固定，所以把 \(a\) 看成 \(E^\times\) 中的元素，就是零次上同调中的限制。
+
+\ProseParagraphBreak
+
+沿反方向，可以把 \(E^\times\) 中的元素取范数送回 \(K^\times\)。例如 \(a\in K^\times\) 在 \(E/K\) 的每个嵌入下都保持不变，所以先把它看成 \(E^\times\) 中的元素，再取范数，得到 \(a^{[E:K]}\)。在正次数中，余链的值还取决于输入的群元素。我们先把 \(H\) 的余链写成以 \(G\) 中元素为变量的函数，再按陪集求和，构造与零次范数相应的余限制映射。
+
+% 纲要位置：数论计划纲要.md，第 699 行。
+\subsection{限制与余限制的显式公式}
+\label{n1:subsec:1304:01}
+
+本节中的群 \(G\) 可以是有限群，也可以是投射有限群。系数均为带连续左作用的离散交换群，余链取连续映射。若 \(H\subseteq G\) 是闭子群，它也为投射有限群。在非齐次余链中把 \(G^n\) 上的函数限制到 \(H^n\)，便得与微分交换的映射。它在上同调上诱导\term[xianzhi]{限制}[restriction] \(\operatorname{res}_H^G:H^n(G,A)\to H^n(H,A)\)。
+
+\ProseParagraphBreak
+
+反方向的构造需要 \(H\) 开，这时指数 \([G:H]\) 有限。对一个离散 \(H\)-模 \(B\)，记 \(D_H^n(G,B)\) 为从 \(G^{n+1}\) 到 \(B\) 的连续 \(H\)-等变函数群，其中 \(H\) 在各变量上同时左乘。微分是依次删去一个变量所得各项的交错和。若把这里的 \(G^{n+1}\) 改为 \(H^{n+1}\)，得到的 \(D_H^\bullet(H,B)\) 就是 \(H\) 的齐次余链复形，参见\eqref{n1:eq:homogeneous-inhomogeneous}。这两个复形计算同一上同调，理由如下。
+
+\begin{lemma}\label{n1:lem:homogeneous-open-retraction}
+	设 \(H\) 为投射有限群 \(G\) 的开子群，\(B\) 为离散连续 \(H\)-模。将 \(D_H^\bullet(G,B)\) 中的函数限制到 \(H\) 上，在上同调上给出同构。其逆映射可由任一连续的 \(H\)-等变缩回 \(r:G\to H\) 在各变量上的拉回给出。
+\end{lemma}
+\begin{proof}
+	在 \(H\backslash G\) 的各个右陪集 \(Ht\) 中选取代表 \(t\)，其中 \(H\) 的代表取 \(1\)。在陪集 \(Ht\) 上写 \(x=ht\)，令 \(r(x)=h=xt^{-1}\)。每个陪集开闭，且此处 \(r\) 是右乘固定元素，故 \(r\) 连续。由 \(r(h'x)=h'r(x)\) 可知它 \(H\)-等变。记包含映射为 \(j:H\to G\)，则 \(rj=\mathrm{id}_H\)。为了比较 \(jr\) 与 \(\mathrm{id}_G\) 的拉回，设 \(f,g:G\to G\) 为这两个 \(H\)-等变映射。对 \(n\ge1\)、\(F\in D_H^n(G,B)\)，置
+	\[
+		(PF)(x_0,\ldots,x_{n-1})=
+		\sum_{i=0}^{n-1}(-1)^i
+		F(fx_0,\ldots,fx_i,gx_i,\ldots,gx_{n-1}).
+	\]
+	零次取 \(P=0\)。在 \(P(dF)\) 中，删去相接的 \(fx_i,gx_i\) 以外的顶点所得各项分别同 \(d(PF)\) 中的项相消；删去相接两点之一的项在相邻两个 \(i\) 之间相消，只留下全取 \(g\) 的项和全取 \(f\) 的项。因此 \(dP+Pd=g^*-f^*\)。例如在零次有 \((PdF)(x)=F(gx)-F(fx)\)。这些映射保持连续性和 \(H\)-等变性。这就说明限制 \(j^*\) 与拉回 \(r^*\) 互为上同调上的逆，逆映射也与选取哪一个缩回无关。
+\end{proof}
+
+现在令 \(A\) 具有整个 \(G\) 的作用。对 \(F\in D_H^n(G,A)\)，取 \(G/H\) 的一组代表 \(T\)，置
+\begin{equation}\label{n1:eq:homogeneous-transfer}
+	(T_H^G F)(x_0,\ldots,x_n)=
+	\sum_{t\in T} t\,F(t^{-1}x_0,\ldots,t^{-1}x_n).
+\end{equation}
+把 \(t\) 换成 \(th\) 时，函数值中新出现的 \(h^{-1}\) 被系数上的 \(h\) 消去。因此每一项都只依赖左陪集 \(tH\)。若把每个 \(x_i\) 换成 \(g x_i\)，可用 \(gt\) 代表原陪集 \(tH\) 左移后的陪集。换元后各项整体被 \(g\) 作用，因此结果是 \(G\)-等变的。交替删点与求和交换，所以 \(T_H^G\) 是余链映射。把一个 \(H\) 的齐次余圈 \(b\) 先拉回为 \(r^*b\)，再应用\eqref{n1:eq:homogeneous-transfer}，就得到\term[yuxianzhi]{余限制}[corestriction] \(\operatorname{cor}_H^G:H^n(H,A)\to H^n(G,A)\)。若给定 \(H\) 上的非齐次余链，先按\eqref{n1:eq:homogeneous-inhomogeneous}转换为齐次余链，再依次施行 \(r^*\) 和 \(T_H^G\)。最后在所得函数中取顶点 \(1,g_1,g_1g_2,\ldots,g_1\cdots g_n\)，便得到 \(G\) 上的非齐次余链。\cref{n1:lem:homogeneous-open-retraction}保证上同调类也与构造 \(r\) 所用的代表无关。
+
+\begin{proposition}\label{n1:prop:cohomology-transfer}
+	设 \(H\) 为投射有限群 \(G\) 的开子群，\(A\) 为离散连续 \(G\)-模。对所有 \(n\ge0\)，\(H^n(G,A)\) 上的复合 \(\operatorname{cor}_H^G\operatorname{res}_H^G\) 是乘以 \([G:H]\)。
+\end{proposition}
+\begin{proof}
+	取 \(G\)-等变齐次余圈 \(F\)。忘去一部分等变关系，就可以用同一个 \(F\in D_H^n(G,A)\) 代表它的限制。因 \(F\) 原来是 \(G\)-等变的，\eqref{n1:eq:homogeneous-transfer}中每一个加数都等于 \(F(x_0,\ldots,x_n)\)，故得结论。特别地，当 \(G\) 有限时取 \(H=\{1\}\)，平凡群的非齐次余链复形从零次起为 \(A\xrightarrow{0}A\xrightarrow{1}A\xrightarrow{0}A\to\cdots\)，正次数的上同调为零，因而\(|G|\) 消去 \(G\) 的所有正次上同调类。
+\end{proof}
+
+\begin{example}\label{n1:exm:transfer-cyclic-four}
+	取 \(G=\langle s\rangle\) 为四阶循环群，\(H=\langle s^2\rangle\)，令 \(A=\mathbb F_2\) 带平凡作用。在一次上同调中，余圈就是群同态。设 \(\chi:H\to\mathbb F_2\) 取 \(\chi(s^2)=1\)，则相应齐次余圈为 \(b(h_0,h_1)=\chi(h_0^{-1}h_1)\)。两组陪集代表均可取 \(1,s\)，因而 \(r(1)=r(s)=1,\ r(s^{-1})=s^2\)。在顶点 \((1,s)\) 上求和，得到 \(b(1,1)+b(s^2,1)=1\)。所以 \(\operatorname{cor}_H^G\chi\) 是将 \(s\) 送到 \(1\) 的特征标，它限制回 \(H\) 后为零。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 700 行。
+\subsection{Shapiro 引理及诱导模}
+\label{n1:subsec:1304:02}
+
+如果 \(B\) 只有 \(H\) 作用，\eqref{n1:eq:homogeneous-transfer}中的 \(t\) 未必能作用在 \(B\) 上。可以改用一个 \(G\)-模，把 \(B\) 的值连同它所在的陪集一起保存。对开子群 \(H\subseteq G\)，称
+\[
+	\operatorname{Coind}_H^G B=
+	\{f:G\to B\ \text{连续}: f(hx)=h f(x)\ (h\in H,\ x\in G)\}
+\]
+为\term[yuyoudaomo]{余诱导模}[coinduced module]，左作用取 \((g f)(x)=f(xg)\)。一个这样的函数由 \(H\backslash G\) 的有限组代表上的值决定。因 \(f\) 连续而 \(B\) 离散，每个 \(x\in G\) 都有一个形如 \(xN_x\) 的邻域，使 \(f\) 在其上为常值，其中 \(N_x\) 为开正规子群。由紧性，取有限多个这样的陪集就能覆盖 \(G\)。取这些陪集所用的开正规子群之交 \(N\)，则 \(g\in N\) 时恒有 \(f(xg)=f(x)\)，所以 \(f\) 的稳定子开。因此这个模取离散拓扑时作用连续。
+
+\ProseParagraphBreak
+
+诱导模的定义则是 \(\operatorname{Ind}_H^G B=\mathbb Z[G]\otimes_{\mathbb Z[H]}B\)。映射 \(x\otimes b\mapsto f_{x,b}\) 由如下公式给出
+\[
+	f_{x,b}(u)=
+	\begin{cases}
+		(ux)b,&ux\in H,\\
+		0,&ux\notin H .
+	\end{cases}
+\]
+在开闭的右陪集 \(Hx^{-1}\) 上，函数 \(f_{x,b}\) 的连续性来自 \(H\) 在 \(B\) 上的连续作用，其余各陪集上函数恒为零。因为 \(f_{xh,b}=f_{x,hb}\) 且 \(g f_{x,b}=f_{gx,b}\)，它给出 \(G\)-模同态。\(f_{x,b}\) 支撑在 \(Hx^{-1}\)，在点 \(x^{-1}\) 上的值为 \(b\)。令 \(x\) 遍历左陪集 \(xH\) 的一组代表，则 \(Hx^{-1}\) 恰好取遍右陪集。给定余诱导模中的任一函数 \(f\)，就有唯一分解 \(f=\sum_x f_{x,f(x^{-1})}\)。这证明所给同态是同构。这里用到了陪集只有有限多个；一般的代数诱导模只取有限支撑的和。
+
+\begin{theorem}[Shapiro]\label{n1:thm:shapiro-open-subgroup}
+	设 \(H\) 是投射有限群 \(G\) 的开子群，\(B\) 是离散连续 \(H\)-模。对 \(n\ge0\)，先向 \(H\) 限制，再在单位元处对函数求值，给出自然同构
+	\[
+		H^n(G,\operatorname{Coind}_H^G B)\ \simeq\ H^n(H,B).
+	\]
+\end{theorem}
+\begin{proof}
+	在 \(G\)-等变齐次余链 \(F\) 的取值上再求 \(F(\boldsymbol x)(1)\)，得到 \(D_H^n(G,B)\) 中的函数。确实，\(F(h\boldsymbol x)(1)=F(\boldsymbol x)(h)=hF(\boldsymbol x)(1)\)。反过来，给定 \(b\in D_H^n(G,B)\)，定义 \(F(\boldsymbol x)(u)=b(u\boldsymbol x)\)，其中 \(u\) 同时左乘各顶点。这个函数符合余诱导条件，并对 \(\boldsymbol x\) 满足 \(G\)-等变性。检查连续性只须在有限组陪集代表 \(u\) 上检查。两个公式在余链层已互为逆，又都与删去顶点交换。最后应用\cref{n1:lem:homogeneous-open-retraction}把各顶点限制到 \(H\)，即得定理。每一步都与系数同态交换。
+\end{proof}
+
+这个同构称为\term[Shapiroyinli]{Shapiro 引理}[Shapiro's lemma]。\footnote{夏皮罗（Arnold Samuel Shapiro，1921--1962）研究代数拓扑和群上同调。}余诱导模的函数表示及其求值映射亦见\cite[第~VII~章第~5~节习题，第~116--117~页]{Serre-LocalFields}。
+% 人物资料：https://www.ias.edu/sites/default/files/library/page/SM.html；https://www.ams.org/journals/bull/2025-62-01/S0273-0979-2024-01848-5/ 。
+
+\ProseParagraphBreak
+
+例如 \(S_3\) 置换三个字母，对应的置换模 \(\mathbb F_2^3\) 是一个字母的稳定子 \(H\simeq C_2\) 上平凡模 \(\mathbb F_2\) 的诱导模。故 \(H^1(S_3,\mathbb F_2^3)\simeq\operatorname{Hom}(C_2,\mathbb F_2)\simeq\mathbb F_2\)。这里同构在一次余圈上的具体动作，是先只取固定该字母的置换，再读出该字母对应的坐标。
+
+% 纲要位置：数论计划纲要.md，第 701 行。
+\subsection{膨胀—限制与有限层极限}
+\label{n1:subsec:1304:03}
+
+取闭正规子群 \(N\triangleleft G\)，记 \(Q=G/N\)。由\subsecref{n1:subsec:1301:01}，\(N,Q\) 都是投射有限群。由 \(N\) 正规，\(A^N\) 在 \(G\) 的作用下稳定，而 \(N\) 在 \(A^N\) 上作用平凡。因此作用经过 \(Q\)，且因商映射开，\(A^N\) 仍是离散连续 \(Q\)-模。先沿 \(G\to Q\) 提回 \(Q\) 上取值于 \(A^N\) 的余链，再把系数嵌入 \(A\)，就得到\term[pengzhang]{膨胀}[inflation]映射 \(\operatorname{inf}:H^n(Q,A^N)\to H^n(G,A)\)。
+
+\ProseParagraphBreak
+
+让 \(U\) 遍历 \(G\) 的开正规子群。若 \(V\subseteq U\)，膨胀将 \(H^n(G/U,A^U)\) 映入 \(H^n(G/V,A^V)\)。沿这些映射取\term[zhijixian]{直极限}[direct limit]时，来自两层的类代表同一个元素，当且仅当它们在某个共同的更细层上给出相同的上同调类。
+
+\begin{theorem}\label{n1:thm:continuous-cohomology-colimit}
+	设 \(G\) 为投射有限群，\(A\) 为离散连续 \(G\)-模。对 \(n\ge0\)，沿各商映射 \(G\to G/U\) 的膨胀给出自然同构
+	\[
+		\varinjlim_U H^n(G/U,A^U)\ \simeq\ H^n(G,A).
+	\]
+\end{theorem}
+\begin{proof}
+	由\cref{n1:prop:discrete-galois-finite-level}，每个连续 \(n\) 次余链都来自某一有限层 \(C^n(G/U,A^U)\)，零次时用 \(A=\bigcup_U A^U\)。反过来，有限层余链拉回后都连续。商投影满射，故余链的拉回单射，又与微分交换。因此每个连续余圈都已在某一有限层是余圈，得到所示映射的满射性。在 \(n\ge1\) 时，两个有限层余圈拉回到 \(G\) 后若相差一个余边界，就可把实现该余边界的余链也取在有限层。对这三个层的开正规子群取交，两个余圈在所得的共同有限层上就代表同一个上同调类，故此映射也是单射。零次时拉回本身单射即可。
+\end{proof}
+
+由此及\cref{n1:prop:cohomology-transfer}，连续正次上同调中的每一个类都被某个正整数消去，所取整数可以依赖于类。即使在有限层，膨胀也可能使非零类变成零。为了判定哪些二次类膨胀后为零，先考察 \(N\) 上哪些一次类能由 \(G\) 上的类限制得到。对 \(N\) 上的一次余圈 \(z\) 规定共轭作用 \(({}^g z)(x)=g z(g^{-1}xg)\)。这个作用保持余圈，也把 \(da\) 送到 \(d(ga)\)，因而在 \(H^1(N,A)\) 上给出作用。由余圈恒等式，对 \(n,x\in N\) 有 \(({}^nz)(x)=z(xn)-z(n)=z(x)+xz(n)-z(n)\)。由此 \({}^nz-z=d(z(n))\)，故 \(N\) 在 \(H^1(N,A)\) 上作用平凡，\(G\) 的作用经过 \(Q\)。
+
+\begin{theoremdefinition}[膨胀与限制的五项正合列]\label{n1:thm:inflation-restriction-one}
+	设 \(N\) 是投射有限群 \(G\) 的闭正规子群，\(Q=G/N\)，\(A\) 为离散连续 \(G\)-模。取上述共轭作用。对每个 \([z]\in H^1(N,A)^Q\)，可将代表 \(z\) 延拓为 \(G\) 上的连续一次余链 \(b\)，使 \(db\) 下降为 \(Q\) 上的 \(A^N\)-值二次余圈。所得二次类只依赖于 \([z]\)，称此同态 \(\operatorname{trg}\) 为\term[chuandi]{传递}[transgression]同态。下列序列正合至 \(H^2(Q,A^N)\)：
+	\[
+	\begin{aligned}
+		0\longrightarrow H^1(Q,A^N)&\xrightarrow{\operatorname{inf}}H^1(G,A)
+		\xrightarrow{\operatorname{res}}H^1(N,A)^Q\\[-2pt]
+		&\xrightarrow{\operatorname{trg}}H^2(Q,A^N)
+		\xrightarrow{\operatorname{inf}}H^2(G,A).
+	\end{aligned}
+	\]
+\end{theoremdefinition}
+\begin{proof}
+	对 \(G\) 上的一次余圈 \(c\)，比较 \(c(ng)\) 与 \(c(g(g^{-1}ng))\)，得 \({}^g(c|_N)-c|_N=d(c(g))\)。所以限制类由 \(Q\) 固定。若限制类为零，可减去一个余边界使 \(c|_N=0\)。此时 \(c(gn)=c(g)\)，而 \(n c(g)=c(ng)=c(g)\)，故 \(c\) 来自 \(Q\) 上的连续 \(A^N\)-值余圈。反过来，膨胀的余圈在 \(N\) 上为零；若它等于 \(da\)，则 \(na=a\) 对所有 \(n\in N\) 成立，可在 \(A^N\) 内取同一个余边界。这样已经证明前两项的正合性。
+
+	现在从 \(N\) 上任意一个 \(Q\)-不变的一次类出发，取代表余圈 \(z:N\to A\)。我们要将 \(z\) 延拓为 \(G\) 上的余链 \(b\)，使 \(db\) 只依赖两个变量在 \(Q\) 中的像。先设 \(G\) 有限。取 \(G/N\) 的代表 \(t\)，包括 \(1\)。由 \([z]\) 的 \(Q\)-不变性，可以选 \(a_t\in A\) 使 \({}^tz-z=da_t\)，并取 \(a_1=0\)。在 \(G\) 上置 \(b(tn)=a_t+t z(n)\)。由 \(z\) 的余圈恒等式和 \(a_t\) 所满足的关系，分别得到
+	\[
+		b(gn)=b(g)+g z(n),\qquad b(ng)=z(n)+n b(g).
+	\]
+	事实上，写 \(g=tn'\)，则 \(b(gn)=a_t+t z(n'n)=b(g)+g z(n)\)。另一方向先用 \({}^tz-z=da_t\) 得 \(b(nt)=a_t+t z(t^{-1}nt)=z(n)+n a_t\)。再对 \(ntn'\) 用前一式，就得 \(b(ng)=z(n)+n b(g)\)。于是 \(F=db\) 遇到任何一个变量在 \(N\) 中就取零。依次将 \((g,h,n),(g,n,h),(n,g,h)\) 代入 \(dF=0\)，得到
+	\[
+		\begin{aligned}
+			F(g,hn)&=F(g,h),\\
+			F(gn,h)&=F(g,nh)=F(g,h),\\
+			nF(g,h)&=F(ng,h)=F(g,h).
+		\end{aligned}
+	\]
+	第二行的末个等号用到 \(nh=h(h^{-1}nh)\) 和第一行，第三行同样用到 \(ng=g(g^{-1}ng)\) 和第二行。因此 \(F\) 下降为 \(Q\) 上的 \(A^N\)-值二次余圈，其类记为 \(\operatorname{trg}[z]\)。
+
+	先固定代表 \(z\)，来证明所得的类与延拓 \(b\) 的选择无关。对任一满足定理条件的 \(b\)，有 \(b(1)=z(1)=0\)，所以 \(db(1,g)=db(g,1)=0\)。又因 \(db\) 只依赖两个变量在 \(Q\) 中的像，只要任一变量属于 \(N\) 就取零。这意味着 \(b\) 满足上述两式。若两个这样的 \(b\) 之差为 \(u\)，则 \(u(gn)=u(g)\)、\(u(ng)=n u(g)\)。因 \(N\) 正规，\(ng\) 也可写成 \(gn'\)，故 \(n u(g)=u(g)\)。所以 \(u\) 来自 \(Q\) 上的一次 \(A^N\)-值余链，两次所得的二次余圈相差这条余链在 \(Q\) 上的微分。若把 \(z\) 换成 \(z+da\)，可将 \(b\) 换成 \(b+da\)，其微分不变。故所得类与选择无关。对两个 \(z\) 可把相应的 \(b\) 相加，这便给出传递的可加性。
+
+	同一构造对投射有限群仍能给出连续的 \(b\)。将\cref{n1:prop:discrete-galois-finite-level}用于 \(N\)，知 \(z\) 经过 \(N\) 的一个有限商。由 \(N\) 的子空间拓扑，可取 \(G\) 的开正规子群 \(V\)，使 \(N\cap V\) 包含在商映射的核中。再缩小 \(V\) 使它固定 \(z\) 的有限多个值。对 \(v\in V\) 和 \(x\in N\)，\(v^{-1}xv\) 与 \(x\) 模 \(N\cap V\) 相同，所以 \(z(v^{-1}xv)=z(x)\)。又因 \(v\) 固定所有 \(z(x)\)，便有 \({}^v z=z\)。对 \(G/V\) 的有限组代表 \(t\) 选 \(a_t\) 如上，再取开正规子群 \(U\subseteq V\) 固定这些 \(a_t\)。
+
+	由于 \(N\cap U\subseteq N\cap V\)，\(z\) 在模 \(N\cap U\) 相同的元素上取值相同，且所有值都在 \(A^U\) 中。因此由 \(N/(N\cap U)\simeq NU/U\)，\(z\) 下降为有限群 \(G/U\) 的正规子群 \(NU/U\) 上的余圈。其类仍由 \(G/U\) 固定，因为任一 \(g=tv\) 给出 \({}^gz-z=da_t\)，而 \(a_t\in A^U\)。有限群上的构造于是给出 \(b\)，将它拉回 \(G\) 即可。所得 \(F\) 的两个变量只依赖于 \(G/NU\) 中的像，值又被 \(N\) 固定，故也能下降为 \(Q\) 上的 \(A^N\)-值余圈。它在 \(Q^2\) 上连续，因为商映射 \(G^2\to Q^2\) 是开满射。
+
+	最后，若 \(z\) 是 \(G\) 上余圈的限制，就可以取这个余圈为 \(b\)，得到 \(db=0\)。若 \(\operatorname{trg}[z]=0\)，则下降后的 \(F\) 可写成 \(Q\) 上的一次余链 \(a\) 的微分。因 \(a(1)=(da)(1,1)=0\)，膨胀所得余链在 \(N\) 上为零。从 \(b\) 中减去这条膨胀余链，便使 \(db=0\) 且 \(b|_N\) 不变。这样 \(z\) 便延拓为 \(G\) 上的余圈。
+
+	传递所得的二次类膨胀后由 \(db\) 代表，因而为零。反过来，设 \(Q\) 上的二次余圈 \(f\) 满足 \(\operatorname{inf} f=db\)。按\cref{n1:prop:factor-set-extensions}证明中的方法，从 \(f\) 减去一个余边界 \(da\)，使 \(f(1,q)=f(q,1)=0\)。同时从 \(b\) 减去 \(\operatorname{inf} a\)，则等式仍成立。于是 \(z=b|_N\) 为余圈，且 \(b(gn),b(ng)\) 满足上述两式。这两式又给出 \({}^gz-z=d(b(g))\)，故 \([z]\) 是 \(Q\)-不变类，其传递正是 \([f]\)。这证明了余下两处的正合性。
+\end{proof}
+
+\begin{example}\label{n1:exm:inflation-kills-carry}
+	取 \(G=C_4=\langle s\rangle,\ N=\langle s^2\rangle,\ Q=C_2\)，系数为平凡模 \(\mathbb F_2\)。把 \(Q\) 的两个元素写成 \(0,1\)。模 \(2\) 加法的进位 \(f(i,j)=\lfloor(i+j)/2\rfloor\) 是二次余圈，因为三项相加时总进位与加法次序无关。若 \(f=da\)，由 \(f(0,0)=0\) 得 \(a(0)=0\)，继而 \(da(1,1)=2a(1)-a(0)=0\)，与 \(f(1,1)=1\) 矛盾，故它代表非零类。但它膨胀到 \(C_4\) 后等于 \(db\)，其中 \(b(s^i)=\lfloor i/2\rfloor\bmod2\)（\(0\le i<4\)）。把 \(i,j\) 分别写成 \(2r+\epsilon,\ 2t+\eta\)（\(r,t,\epsilon,\eta\in\{0,1\}\)）。相加后再模 \(4\)，高位是 \(r+t+\lfloor(\epsilon+\eta)/2\rfloor\bmod2\)。计算 \(db\) 时减去这个高位，再加 \(r+t\)，就只剩最低位加法的进位。由 \(b(s^2)=1\) 可知，这个二次类就是 \(N\) 的非平凡一次特征标在传递同态下的像。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 702 行。
+\subsection{杯积、范数与投影公式}
+\label{n1:subsec:1304:04}
+
+设 \(A,B,D\) 为离散连续 \(G\)-模，\(\mu:A\times B\to D\) 是与 \(G\) 作用相容的双加性配对。给定 \(A\)-值 \(p\) 次余链 \(a\) 和 \(B\)-值 \(q\) 次余链 \(b\)，先在前 \(p\) 个变量上取 \(a\) 的值，再在后 \(q\) 个变量上取 \(b\) 的值。将 \(g_1\cdots g_p\) 作用到 \(b\) 的值上以后，再用 \(\mu\) 把两者配在一起。这样得到的\term[beiji]{杯积}[cup product]为
+\begin{equation}\label{n1:eq:inhomogeneous-cup}
+	(a\smile b)(g_1,\ldots,g_{p+q})=
+	\mu\bigl(a(g_1,\ldots,g_p),\ (g_1\cdots g_p)b(g_{p+1},\ldots,g_{p+q})\bigr).
+\end{equation}
+\symidx{\(a\smile b\)：上同调的杯积}若 \(p=0\)，群元素的空乘积取 \(1\)。用齐次余链写同一公式，就是在公共顶点 \(x_p\) 处分开两段，分别取值再作配对。于是有
+\[
+	(a\smile b)(x_0,\ldots,x_{p+q})
+	=\mu\bigl(a(x_0,\ldots,x_p),b(x_p,\ldots,x_{p+q})\bigr).
+\]
+由这条公式有 \(d(a\smile b)=da\smile b+(-1)^p a\smile db\)。确实，在 \(da\smile b\) 中删去 \(a\) 的末顶点所得一项，与在 \((-1)^p a\smile db\) 中删去 \(b\) 的首顶点所得一项符号相反，恰好抵消。其余项依原来的顺序，恰是 \(d(a\smile b)\) 中逐一删点的各项。故两个余圈的杯积仍为余圈，若其中一个是余边界而另一个是余圈，则乘积为余边界。由此得到 \(H^p(G,A)\times H^q(G,B)\to H^{p+q}(G,D)\)。限制和膨胀都与杯积交换，这可以逐项从\eqref{n1:eq:inhomogeneous-cup}读出。
+
+\begin{proposition}[投影公式]\label{n1:prop:cup-projection-formula}
+	设 \(H\) 是投射有限群 \(G\) 的开子群，\(A\times B\to D\) 是离散连续 \(G\)-模的 \(G\)-等变双加性配对。取 \(x\in H^p(G,A),\ y\in H^q(H,B)\) 及 \(v\in H^p(H,A),\ w\in H^q(G,B)\)，其中 \(p,q\ge0\)。则 \(H^{p+q}(G,D)\) 中有
+	\[
+		\begin{aligned}
+		\operatorname{cor}(\operatorname{res}x\smile y)&=x\smile\operatorname{cor}y,\\
+		\operatorname{cor}(v\smile\operatorname{res}w)&=\operatorname{cor}v\smile w .
+		\end{aligned}
+	\]
+\end{proposition}
+\begin{proof}
+	在 \(G^{n+1}\) 上取齐次余圈，表示 \(G\) 的类时要求 \(G\)-等变，表示 \(H\) 的类时只要求 \(H\)-等变。这个模型上的杯积限制到 \(H\) 后正是 \(H\) 的杯积。第一式中用 \(a\) 代表 \(x\)、\(b\) 代表 \(y\)。在\eqref{n1:eq:homogeneous-transfer}的第 \(t\) 项中，让 \(t\) 作用于配对的两个因子。因 \(a\) 是 \(G\)-等变的，第一因子总为 \(a(x_0,\ldots,x_p)\)，第二因子为 \(t b(t^{-1}x_p,\ldots,t^{-1}x_{p+q})\)。对第二因子求和就是代表 \(\operatorname{cor}y\) 的余圈。第二式改为将 \(G\)-等变的第二因子提出求和，次序始终保持不变。
+\end{proof}
+
+在零次，\(\operatorname{cor}_H^G:A^H\to A^G\) 给出 \(b\mapsto\sum_{tH}t b\)。对有限可分扩张 \(E/K\)，在 \(K^{\mathrm{sep}}\) 中选定 \(E\)，取 \(G=G_K,\ H=\operatorname{Gal}(K^{\mathrm{sep}}/E)\)，陪集 \(tH\) 与 \(E\) 的各个 \(K\)-嵌入 \(t|_E\) 一一对应。因此对可分闭包的加法群，零次余限制给出迹，对乘法群则给出范数。通过 Kummer 同构，取值于单位根的一次上同调的余限制也可以用范数计算。设正整数 \(m\) 在 \(K\) 中可逆，\(a\in E^\times\)。选 \(x\in K^{\mathrm{sep}}\) 使 \(x^m=a\)。齐次零余链 \(h\mapsto hx\) 的微分在 \(H\) 上取值于 \(\mu_m\)，代表 \(a\) 的 Kummer 类。对其施行 \(r^*\) 和余限制时，可以先在乘法群中对零余链求积，再取微分，因为两步交换。在顶点 \(1\) 处该乘积为
+\[
+	y=\prod_{tH\in G/H}t\bigl(r(t^{-1})x\bigr),\qquad
+	y^m=\prod_{tH\in G/H}t(a)=N_{E/K}(a).
+\]
+这里 \(r(t^{-1})\in H\) 固定 \(a\)，故第二式成立。求积后所得的齐次零余链在 \(g\) 处的值为 \(g(y)\)，其微分对应的非齐次余圈就是 \(g\mapsto g(y)/y\)。这条余圈代表 \(N_{E/K}(a)\) 的 Kummer 类。这个计算允许 \(E/K\) 不正规，也允许 \(\mu_m\) 上带非平凡作用。例如 \(E=\mathbb Q(i),\ K=\mathbb Q,\ m=2\) 时，\(1+i\) 的平方类经余限制变成 \(2\) 的平方类。

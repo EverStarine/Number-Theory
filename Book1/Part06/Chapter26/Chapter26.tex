@@ -1,0 +1,154 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第26章　数域的认证计算
+% 纲要位置：数论计划纲要.md，第 1226 行。
+
+\chapter{数域的认证计算}
+\label{n1:ch:26}
+\BookChapterNumber{n1:ch:26}
+
+\begin{chapterabstract}
+	换一个整生成元，数域的定义多项式和多项式判别式都可能改变。要从定义方程算出整数环，须判断幂序在哪些素数处还能扩大。格基约化可以帮助寻找短向量。求理想类群、单位群和射线类群时，则要核验生成元与关系是否齐全。本章最后从指定的射线类子群构造一个三次方程，再用扩张次数、导子和素理想的 Artin 作用判定它给出的类域。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 手算二维格基的 Gauss 约化，利用势函数说明 LLL 为何终止，并核验它给出的短向量界。
+		\item 从一个三次幂序求整基，判断哪些素数整除幂序的指数，哪些素数在数域中分歧。
+		\item 用主理想等式和范数界核实类群关系，用取幂和指数检验核实一组单位是否生成。
+		\item 从有限单位商计算局部范数与导子，在射线类群的生成理想上检验候选方程的 Artin 核。
+	\end{itemize}
+\end{learninggoals}
+
+\hyperref[n1:ch:25]{上一章}用模素数的分解寻找整系数因子。现在给定数域 \(K\) 和有理素数 \(p\)，要把 \(p\mathcal O_K\) 写成素理想的乘积。能否直接把定义方程模 \(p\) 分解？来看一个三次域。把生成元乘以 \(2\) 不改变它生成的域，却改变了定义方程模 \(2\) 的分解。
+
+\ProseParagraphBreak
+
+取 \(f(T)=T^3+T^2-4T+1\) 的一个根 \(\theta\)，令 \(K=\mathbb Q(\theta)\)。\(f\) 模 \(2\) 约化后是没有根的三次式，所以在 \(\mathbb F_2\) 上不可约，进而在 \(\mathbb Q\) 上也不可约。将生成元改为 \(\beta=2\theta\)，则 \(\theta=\beta/2\)，所以两者生成同一个三次域。在 \(f\) 中代入 \(T/2\) 并乘以 \(8\)，得到 \(\beta\) 满足的等式
+\[
+	g(T)=T^3+2T^2-16T+8=0.
+\]
+新的 \(g\) 模 \(2\) 就成了 \(T^3\)，约化后只有三重根 \(0\)。这个重根是否意味着 \(2\) 在数域中分歧？在基 \(1,\theta,\theta^2\) 下，\(1,\beta,\beta^2\) 的坐标矩阵为 \(\operatorname{diag}(1,2,4)\)，所以 \([\mathbb Z[\theta]:\mathbb Z[\beta]]=8\)。因此 \([\mathcal O_K:\mathbb Z[\beta]]\) 必被 \(2\) 整除，不能直接用 \(g\bmod2\) 判断素理想分解。若要使用 \(f\bmod2\)，则须查清 \(2\) 是否整除 \([\mathcal O_K:\mathbb Z[\theta]]\)。
+
+\ProseParagraphBreak
+
+这个三次域的方程也能从类域论算出。在 \(\mathbb Q\) 上取不含实位置的模 \(13\)，射线类群是 \((\mathbb Z/13\mathbb Z)^\times/\{\pm1\}\)。给定它的三阶商，将商映射的核拉回到 \((\mathbb Z/13\mathbb Z)^\times\)，就得到 \(\mathbb Q(\zeta_{13})\) 的一个自同构群。我们可以选取若干个十三次单位根，使它们的和恰以这个群为稳定子。\secref{n1:sec:2604}将从这个和推导 \(f\)，再用整数环判定 \(2\) 与 \(5\) 的 Frobenius，核验这个方程确实定义了所求类域。为做这些计算，先要知道怎样选择和核验数域中的格基。
+
+\input{Part06/Chapter26/Section2601}
+\input{Part06/Chapter26/Section2602}
+\input{Part06/Chapter26/Section2603}
+\input{Part06/Chapter26/Section2604}
+
+\begin{chaptersummary}
+	把一个整生成元乘以 \(2\)，可以保持数域不变却缩小幂序。整可逆换基则保持生成的格不变，LLL 算法就用这样的换基寻找短向量。对每个 \(i\) 取前 \(i\) 列的 Gram 行列式，每次交换都会使这些行列式的乘积缩小到原先的 \(3/4\) 以下。要计算整数环，还须在可能整除幂序指数的素数处检查是否能添入新的整元素。求类群时，则先用范数界证明给定素理想的类足以生成，再用主理想等式建立关系，最后核对这些关系是否齐全。求单位群时，删一行后的对数行列式非零，表明候选单位与单位根生成满秩子群。若能排除所有可能整除指数的素数，就证明这个子群是整个单位群。
+
+	\ProseParagraphBreak
+
+	局部范数的有限精度来自深层单位都是范数的证明。把各处单位商与普通类群的主理想关系列在同一张关系矩阵中，便能求出射线类群，再由各层单位在给定商上的像确定导子。章首的三次域只有 \(13\) 分歧，\(2\) 是惰性素数。\((2)\) 的算术 Frobenius 在 \(\theta\) 上的作用为 \(2-2\theta-\theta^2\)；它模 \(2\) 正好成为平方映射。\((5)\) 则完全分裂，它的射线类生成三次商的核。这就核实了方程所给的三次域确是指定的类域。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:gauss-lattice-twenty-three}
+	对 \((13,4),(22,5)\) 生成的格作 Gauss 约化，并求出它的全部最短非零向量。
+\end{exercise}
+\begin{solution}
+	先令 \(b_1=(13,4),b_2=(22,5)\)。投影系数 \((b_2,b_1)/\|b_1\|^2=306/185\) 的最近整数是 \(2\)。因此换成 \(b_2-2b_1=(-4,-3)\)，其平方长度为 \(25<185\)，应置于第一列。此时旧的 \(b_1\) 在新首列方向上的系数为 \(-64/25\)，最近整数是 \(-3\)，减去 \(-3\) 倍首列得 \((1,-5)\)。最后两列记为 \(u=(-4,-3),v=(1,-5)\)，有 \((u,v)=11,\ \|v\|^2=26\)。因为 \(2|(u,v)|\le25\le26\)，已经约化。
+
+	在 \(mu+nv\) 中，若 \(|n|\ge2\)，它在 \(u^\perp\) 上的投影长度至少为 \(2|\det(u,v)|/\|u\|=46/5>5\)。若 \(|n|=1\)，投影到 \(u\) 上的系数是 \(m+11n/25\)。因 \(11/25<1/2\)，在所有整数 \(m\) 中唯有 \(m=0\) 给出最短长度 \(\sqrt{26}>5\)。因此长度等于 \(5\) 只能出现在 \(n=0,\ m=\pm1\)，全部最短向量是 \(\pm(4,3)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lll-equality-last-projection}
+	在 \(\mathbb Z^3\) 中取 \(b_1=(2,0,0),\ b_2=(-1,1,1)\)。证明此有序基在参数 \(3/4\) 下是 LLL 约化的，并求它所张格的最短长度。若将\eqref{n1:eq:lll-lovasz-condition}右端的 \(3/4\) 换成任意 \(3/4<\delta<1\)，原基是否仍通过相邻两列的检验？
+\end{exercise}
+\begin{solution}
+	有 \(s_1=4,\ \mu_{21}=-1/2,\ b_2^*=(0,1,1),\ s_2=2\)。于是 \(s_2+\mu_{21}^2s_1=3\)，恰等于 \((3/4)s_1\)。参数一旦增大，右端 \(4\delta>3\)，原基就须交换。为求精确最短长度，写
+	\[
+		\|mb_1+nb_2\|^2=(2m-n)^2+2n^2 .
+	\]
+	当 \(n=0,m\ne0\) 时最小值为 \(4\)；当 \(|n|=1\) 时，第一项至少为 \(1\) 且能够达到；当 \(|n|\ge2\) 时，第二项至少为 \(8\)。故格的最短长度为 \(\sqrt3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lll-rational-metric}
+	设 \(\mathbb Q^m\) 的内积由一个正定对称有理矩阵 \(G\) 给出。证明整数基在这个内积下的 LLL 约化可以只用有理运算完成。比较将 \(G\) 乘一个正整数前后的尺寸约化、交换条件与最短向量近似比。
+\end{exercise}
+\begin{solution}
+	内积是 \(u^{\mathsf T}Gv\)。取正整数 \(D\) 清去 \(G\) 的全部分母，把内积换成 \(DG\)。投影系数是两个内积之比，因而不变；正交化得到的向量不变，平方长 \(s_i\) 同乘 \(D\)。Lovász 不等式的两边也同乘 \(D\)，所以只要舍入及交换规则一致，两次算法逐步得到同一组格基。新内积下前 \(i\) 列的 Gram 行列式对每个 \(i\) 都是正整数，尺寸约化保持它们，违反 Lovász 条件的交换使其乘积严格缩小到原值的 \(3/4\) 以下，故算法终止。所得向量和原格最短向量的长度均乘 \(\sqrt D\)，近似比不变。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cuberoot-two-order-index}
+	令 \(\alpha^3=2,\ K=\mathbb Q(\alpha),\ \beta=2\alpha\)。从 \(\beta\) 的幂序出发，求整基、域判别式和 \([\mathcal O_K:\mathbb Z[\beta]]\)。找出一个其平方整除域判别式、却不整除 \([\mathcal O_K:\mathbb Z[\alpha]]\) 的素数。
+\end{exercise}
+\begin{solution}
+	\(X^3-2\) 在 \(2\) 处 Eisenstein，故 \([K:\mathbb Q]=3\)，且 \(\alpha=\beta/2\) 是可添入幂序的整元素。在 \(1,\alpha,\alpha^2\) 下，\(\beta\) 的幂基的坐标为对角元 \(1,2,4\) 的矩阵，故扩大指数为 \(8\)。新幂基的判别式是 \(-27\cdot2^2=-108\)，只须查 \(2,3\)。在 \(2\) 处，\(\alpha\) 是全分歧三次扩张的统一化元；在 \(3\) 处，\(\pi=\alpha+1\) 满足 Eisenstein 方程 \(\pi^3-3\pi^2+3\pi-3=0\)。在 \(2\) 处取 \(1,\alpha,\alpha^2\)，在 \(3\) 处取 \(1,\pi,\pi^2\)。把扩张域的赋值规范为在统一化元上取 \(1\)，则每组基的线性组合中各个非零项的赋值模 \(3\) 互异，故局部整性等价于三个系数都整。\(\pi\) 与 \(\alpha\) 相差整数，生成同一序。由此 \(\mathcal O_K=\mathbb Z[\alpha]\)，域判别式为 \(-108\)，原序指数为 \(8\)。\(2\) 和 \(3\) 都满足最后所问的条件。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:overorder-leaps-two}
+	设 \(L/\mathbb Q_2\) 为无分歧三次扩张，整数环为 \(B\)，令 \(A=\mathbb Z_2+2B\)。计算 \([B:A]\)，并证明在 \(A\) 和 \(B\) 之间没有严格的中间序。
+\end{exercise}
+\begin{solution}
+	模 \(2B\) 时 \(B\) 的像为 \(\mathbb F_8\)，而 \(A\) 的像恰为 \(\mathbb F_2\)。故加法指数为 \(8/2=4\)。每个中间序都包含 \(2B\)，因而是 \(\mathbb F_8\) 中某个含 \(\mathbb F_2\) 的子环的完整原像。有限整环是域，子域次数整除三，所以只有 \(\mathbb F_2\) 与 \(\mathbb F_8\) 两种可能。若提升任一 \(\bar x\in\mathbb F_8\setminus\mathbb F_2\) 得 \(x\in B\)，则 \(2x\in A,\ x\notin A\)，且 \(A[x]=B\)。这一次添入分母为二的元素，扩大指数为 \(4\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:certified-class-minus-thirty-five}
+	在 \(K=\mathbb Q(\sqrt{-35})\) 中，先列出 Minkowski 界内所需的素理想，再给出普通理想类群的一份完整呈示。
+\end{exercise}
+\begin{solution}
+	令 \(\omega=(1+\sqrt{-35})/2\)，则 \(\mathcal O_K=\mathbb Z[\omega]\)，最小多项式为 \(T^2-T+9\)。Minkowski 界满足 \(3<B_K=2\sqrt{35}/\pi<4\)。模 \(2\) 时多项式不可约，故没有范数为 \(2\) 的素理想。模 \(3\) 时它分解为 \(T(T-1)\)，故仅需 \(\mathfrak p=(3,\omega)\) 与 \(\mathfrak p'=(3,\omega-1)\)。有 \(\mathfrak p\mathfrak p'=(3)\)，二者的类互逆。由于 \(\operatorname N\omega=9\)，且 \(\omega\in\mathfrak p\)、\(\omega\notin\mathfrak p'\)，有 \((\omega)=\mathfrak p^2\)。
+
+	若 \(\mathfrak p\) 是主理想，就有整元素 \(a+b\omega\) 具有范数 \(3\)。然而其范数为 \((a+b/2)^2+35b^2/4\)。当 \(b\ne0\) 时已大于 \(3\)，而 \(b=0\) 时整数平方不等于 \(3\)。故 \(\operatorname{Cl}(\mathcal O_K)\) 由 \([\mathfrak p]\) 生成，唯一所需关系是 \(2[\mathfrak p]=0\)，它的确切阶为二。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:saturation-sign-twist}
+	令 \(K=\mathbb Q(\sqrt3)\)，\(\varepsilon=2+\sqrt3\)，\(u=-\varepsilon^2\)。求 \(\langle-1,u\rangle\) 在整数环的单位群中的指数。说明在 \(2\) 处作饱和检验时，只检查 \(X^2=u\) 会漏掉什么。
+\end{exercise}
+\begin{solution}
+	整数环为 \(\mathbb Z[\sqrt3]\)。负范数单位会给出 \(a^2-3b^2=-1\)，模三无解，所以每个单位的范数为 \(1\)。给定单位，在取 \(\sqrt3>0\) 的实嵌入下可乘以符号及 \(\varepsilon\) 的整数幂，调至 \(1\le y<\varepsilon\)。此时 \(y'=1/y\)。写 \(y=a+b\sqrt3\)，便有 \(0\le2b\sqrt3=y-1/y<\varepsilon-\varepsilon^{-1}=2\sqrt3\)，两端除以 \(2\sqrt3\) 得 \(0\le b<1\)，故整数 \(b\) 为零。这时 \(y=y'=1/y\)，又 \(y>0\)，所以 \(y=1\)。故单位群为 \(\{\pm\varepsilon^n:n\in\mathbb Z\}\)，所给子群的指数为二。因 \(u<0\)，它在 \(K\) 中没有平方根，但乘以单位根 \(-1\) 就得到 \(-u=\varepsilon^2\)。这个平方根正是原子群缺少的单位。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:local-norm-ramified-three}
+	在 \(L=\mathbb Q_3(\sqrt3)\) 中求 \(\operatorname N_{L/\mathbb Q_3}(L^\times)\) 及导子指数。给出 \(3^ku\) 为范数的条件，其中 \(u\in\mathbb Z_3^\times,\ k\in\mathbb Z\)。
+\end{exercise}
+\begin{solution}
+	\(\pi=\sqrt3\) 是统一化元且范数为 \(-3\)。整数环为 \(\mathbb Z_3[\pi]\)，单位 \(a+b\pi\) 必有 \(a\not\equiv0\bmod3\)，故单位范数 \(a^2-3b^2\equiv1\bmod3\)。反之，若 \(u\in1+3\mathbb Z_3\)，则 \(T^2-u\) 在模三的 \(1\) 处有单根。Hensel 引理给出 \(c\in\mathbb Z_3^\times\) 使 \(c^2=u\)，而基域元素 \(c\) 在二次扩张中的范数就是 \(c^2\)。因此范数群恰为 \((-3)^{\mathbb Z}(1+3\mathbb Z_3)\)，导子指数为一。将 \(3^ku\) 除以 \((-3)^k\) 得 \((-1)^ku\)，所以给定元素是范数当且仅当 \(u\equiv(-1)^k\bmod3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:ray-two-primes-above-three}
+	沿用\cref{n1:exm:ramified-ray-four-minus-five}的记号，\(s^2=-5,\ \mathfrak q=(s)\)，\(x=[(2,1+s)]_{\mathfrak q}\) 有阶四。求 \(3\) 上方两个素理想的射线类，并核查其和为何是 \([(3)]_{\mathfrak q}\)。
+\end{exercise}
+\begin{solution}
+	因 \(T^2+5\equiv(T-1)(T+1)\bmod3\)，两素理想为 \(\mathfrak l_\pm=(3,s\mp1)\)。记 \(\mathfrak p=(2,1+s)\)，则 \(1-s\in\mathfrak p\cap\mathfrak l_+\)，\(1+s\in\mathfrak p\cap\mathfrak l_-\)。两个元素的范数都是 \(6\)，由理想范数比较，\((1-s)=\mathfrak p\mathfrak l_+\)、\((1+s)=\mathfrak p\mathfrak l_-\)。两个生成元模 \(\mathfrak q\) 都等于 \(1\)，所以两素理想的射线类均为 \(-x\)。其和是 \(-2x=2x\)。另一方面，\(3\equiv-2\bmod5\)，整体单位 \(-1\) 消去了符号，所以 \([(3)]_{\mathfrak q}=[(2)]_{\mathfrak q}=2x\)，与 \(\mathfrak l_+\mathfrak l_-=(3)\) 一致。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:ray-character-twenty-infinity}
+	对 \(\mathbb Q\) 的模 \(20\infty\)，以 \((\mathbb Z/20\mathbb Z)^\times\) 表示射线类群。令 \(\psi\) 为模 \(5\) 的四次特征，规定 \(\psi(2)=i\)。取剩余类的正奇数代表 \(n\)，置 \(\chi(n)=(-1)^{(n-1)/2}\psi(n)\)。求 \(\ker\chi\)，以及 \(\chi,\chi^2\) 各自的导子（计入实位置）。
+\end{exercise}
+\begin{solution}
+	因为 \(2\) 生成 \((\mathbb Z/5\mathbb Z)^\times\)，\(\psi\) 由题设唯一确定。\(17\equiv1\bmod4,\ 17\equiv2\bmod5\)，故 \(\chi(17)=i\)。八阶射线类群中的核恰有两个元素。又 \(\psi(-1)=\psi(2^2)=-1\)，模 \(4\) 的符号在 \(-1\) 上也为 \(-1\)，故 \(\chi(-1)=1\)。于是核由 \(1,19\bmod20\) 组成，实位置可以删去。
+
+	按中国剩余定理分别改变两个分量：模 \(5\) 的分量上有四阶像，必须保留 \(5\)；保持模 \(5\) 分量为 \(1\) 而取 \(n=11\equiv3\bmod4\)，则 \(\chi(n)=-1\)，所以在 \(2\) 处不能从模 \(4\) 降到模 \(2\)。故 \(\chi\) 的导子为 \(20\)。平方后模 \(4\) 的特征消失，\(\psi^2\) 正是模 \(5\) 的非平凡二次特征，它在 \(-1\) 上取 \(1\)。故 \(\chi^2\) 的导子为 \(5\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:primitive-element-relative-certificate}
+	设 \(K=\mathbb Q(\sqrt2)\)，在 \(A=K[X]/(X^2-3)\) 中记 \(x=X\bmod(X^2-3)\)。计算乘 \(x\) 和乘 \(x+\sqrt2\) 的有理特征多项式，说明哪一个给出相对不可约性的证书。
+\end{exercise}
+\begin{solution}
+	若 \((a+b\sqrt2)^2=3\)，其中 \(a,b\in\mathbb Q\)，则 \(2ab=0\)。两种情形分别要求 \(a^2=3\) 或 \(b^2=3/2\)，都不可能。因此 \(A\) 是四次数域，它的嵌入可独立选取 \(\sqrt2,x=\sqrt3\) 的符号。乘 \(x\) 的特征多项式为 \((T^2-3)^2\)。令 \(y=x+\sqrt2\)，则 \(y^{-1}=x-\sqrt2\)，故 \(x=(y+y^{-1})/2,\ \sqrt2=(y-y^{-1})/2\)。因此 \(y\) 生成四次域。将 \(y-y^{-1}=2\sqrt2\) 平方，得到 \(y^4-10y^2+1=0\)，故这个四次式是不可约的有理特征多项式。它给出\cref{n1:prop:absolute-degree-certificate}中 \(c=1\) 的证书；\(c=0\) 时有理特征多项式有重因子。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:wild-real-cubic-nine}
+	令 \(\zeta\) 为本原九次单位根，\(u=\zeta+\zeta^{-1}\)。从周期求出 \(\mathbb Q(u)\) 的三次方程、唯一分歧素数和导子。写出 \((2)\) 的算术 Frobenius 对 \(u\) 的作用。
+\end{exercise}
+\begin{solution}
+	由 \(u^3-3u=\zeta^3+\zeta^{-3}=-1\)，得到 \(h(T)=T^3-3T+1\)。试 \(\pm1\) 均非根，所以 \(h\) 不可约。\(\mathbb Q(\zeta)\) 的次数为六，复共轭固定 \(u\)，故 \(\mathbb Q(u)\) 是它的实三次子域。多项式判别式为 \(81\)，而 \(h(T-1)=T^3-3T^2+3\) 在 \(3\) 处 Eisenstein，故恰有 \(3\) 分歧且全分歧。该域是 \(\mathbb Q(\zeta)\) 的最大实子域。由分圆域的 Artin 映射，导子整除 \(9\)，不含实位。模 \(3\) 的射线类群 \((\mathbb Z/3\mathbb Z)^\times/\{\pm1\}\) 平凡，不能有三次商，故导子恰为 \(9\)。
+
+	最后，\((2)\) 的算术 Frobenius 在 \(\mathbb Q(\zeta)\) 中将 \(\zeta\) 送到 \(\zeta^2\)。限制到 \(\mathbb Q(u)\) 就把 \(u\) 送到 \(u^2-2\)。\(2^3\equiv-1\bmod9\)，而 \(2,2^2\not\equiv\pm1\bmod9\)，所以此作用有三阶。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:two-cubic-kernels-ninety-one}
+	在 \(\mathbb Q(\zeta_{91})\) 中，用中国剩余定理把自同构写作 \((3^a\bmod7,\,2^b\bmod13)\)。取两个到 \(\mathbb Z/3\mathbb Z\) 的满射 \(\chi_\pm(a,b)=a\pm b\bmod3\)。证明它们的核给出两个不同的实循环三次域，导子都是 \(91\)，并用素数 \(2\) 的分解行为区分它们。
+\end{exercise}
+\begin{solution}
+	由 \(3^2\equiv2,\ 3^3\equiv-1\bmod7\) 得 \(3\bmod7\) 的阶为 \(6\)。\cref{n1:exm:thirteen-period-cubic}已算出 \(2\bmod13\) 的阶为 \(12\)。改选指数代表时，两个指数分别改变 \(6\) 或 \(12\) 的倍数，故它们模三的值不变。固定一个坐标而改变另一个，就能取遍三个像。两核的指数都是三。复共轭的坐标为 \((a,b)=(3,6)\)，落在两核中，故所给域都全实。由分圆域的 Artin 映射，两者的导子都整除 \(91\)。改变模 \(7\) 的单位而保持模 \(13\) 的分量为 \(1\)，两特征都可非平凡；交换两素数仍然如此。因此两处均不可删去，导子都是 \(91\)。
+
+	算术 Frobenius 在 \((2)\) 处的指数为 \((2,1)\)，因为 \(3^2\equiv2\bmod7\)。于是 \(\chi_+(2,1)=0\)，而 \(\chi_-(2,1)=1\)。所以 \(2\) 在前一个三次域中完全分裂，在后一个三次域中惰性。这个理想在两个 Artin 核中的归属不同，因而两个类域不同。
+\end{solution}

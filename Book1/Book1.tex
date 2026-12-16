@@ -1,0 +1,34 @@
+% 纲要标题：# 第一卷　代数数论与局部—整体方法
+% 纲要位置：数论计划纲要.md，第 96 行。
+% 纲要内容开始
+% > 从整数、同余和初等方程出发，经数域、理想、格与单位进入局部域和互反理论，再研究局部—整体结构与认证计算。卷首三章控制在基础理论入口的规模；从第四章起默认基础群、环、域、有限 Galois 理论与线性代数，必要工具在使用处补齐。
+% 纲要内容结束
+
+\documentclass[UTF8,zihao=-4,openany,fontset=fandol]{ctexbook}
+\newcommand{\BookTitle}{代数数论与局部—整体方法}
+\newcommand{\BookVolumeName}{第一卷}
+\newcommand{\BookNumber}{1}
+\newcommand{\BookDraftDate}{2026年11月}
+\newcommand{\BookStatus}{写作稿·全二十六章及三篇附录初稿}
+\input{../Shared/Preamble}
+\hypersetup{pdftitle={数论·\BookVolumeName：\BookTitle},pdfauthor={\BookAuthor},pdfsubject={第一卷写作稿，全二十六章及三篇附录初稿}}
+
+\begin{document}
+\frontmatter
+\input{FrontMatter/FrontMatter}
+
+\mainmatter
+\input{Part01/Part01}
+\input{Part02/Part02}
+\input{Part03/Part03}
+\input{Part04/Part04}
+\input{Part05/Part05}
+\input{Part06/Part06}
+\input{Appendices/Appendices}
+
+\backmatter
+\cleardoublepage
+\pagenumbering{roman}
+\bookmarksetup{startatroot}
+\input{BackMatter/BackMatter}
+\end{document}

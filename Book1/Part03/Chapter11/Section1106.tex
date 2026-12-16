@@ -1,0 +1,120 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 11.6 局部和整体扩张的有限性
+% 纲要位置：数论计划纲要.md，第 624 行。
+
+\section{局部和整体扩张的有限性}
+\label{n1:sec:1106}
+
+\chapref{n1:ch:06}举过一列次数不断增加的数域 \(\mathbb Q(2^{1/2^m})\)。它们都只有 \(2\) 分歧，却彼此不同构。若只允许给定的有限个素数分歧，同时固定数域的次数，情形是否会改变？
+
+\ProseParagraphBreak
+
+由\cref{n1:thm:discriminant-ramification}，只有分歧的素数才能整除域判别式。若还能用次数统一限制各素因子的指数，Hermite–Minkowski 定理就能证明这些数域只有有限多个同构类。下面先证明特征零局部域的固定次数扩张只有有限多个同构类，再用不同指数的计算给出整体判别式所需的上界。最后用 Artin–Schreier 方程说明局部有限性依赖于特征零。
+
+% 纲要位置：数论计划纲要.md，第 626 行。
+\subsection{特征零局部域固定次数扩张的有限性}
+\label{n1:subsec:1106:01}
+
+\begin{theorem}\label{n1:thm:fixed-degree-local-extensions}
+	设 \(K\) 是剩余域有限的特征零完备离散赋值域，\(n\ge1\)。则所有满足 \([L:K]=n\) 的扩张 \(L/K\) 只有有限多个 \(K\)-同构类。
+\end{theorem}
+\begin{proof}
+	把各扩张嵌入固定的代数闭包。设 \([L:K]=n\)，分歧指数和剩余次数分别为 \(e,f\)，则 \(ef=n\)。由\cref{n1:prop:maximal-unramified-subfield}，\(L\) 的最大无分歧子域是次数为 \(f\) 的唯一无分歧扩张 \(U_f/K\)，且 \(L/U_f\) 全分歧。\(f\) 只能取 \(n\) 的正因子，只需固定一个 \(U=U_f\)，证明其次数为 \(e\) 的全分歧扩张只有有限多个同构类。\(e=1\) 时只有 \(U\) 自身，以下设 \(e\ge2\)。
+
+	记 \(\mathfrak m\) 为 \(\mathcal O_U\) 的极大理想。由\cref{n1:thm:eisenstein-uniformizer}，每个这样的扩张由一个统一化元生成，其最小多项式是 \(U\) 上的首一 Eisenstein 多项式。将它写为 \(X^e+a_{e-1}X^{e-1}+\cdots+a_0\)，则系数向量 \((a_{e-1},\ldots,a_0)\) 取遍集合
+	\[
+		\underbrace{\mathfrak m\times\cdots\times\mathfrak m}_{e-1\text{ 个}}
+		\times(\mathfrak m\setminus\mathfrak m^2).
+	\]
+	由\cref{n1:prop:local-field-compactness}，\(\mathcal O_U\) 紧，而 \(\mathfrak m,\mathfrak m^2\) 都是开闭子集，故上述系数集合也紧。每一点对应的 Eisenstein 多项式都不可约，又因特征为零而可分。由\cref{n1:thm:local-polynomial-stability}，可以在每个系数向量周围取一个相对开邻域，使邻域内的多项式定义同一个 \(U\)-扩张同构类。紧性保证只用有限多个这样的邻域就能覆盖全部系数向量，因而只有有限多个 \(U\)-同构类。由于 \(U\)-同构也固定 \(K\)，再对所有可能的 \(f\) 取并即得结论。
+\end{proof}
+
+例如在次数为 \(3\) 时，无分歧情形只给出一个扩张。其余扩张都是全分歧的，可以统一用三次 Eisenstein 多项式描述。紧性保证只需取有限多个这样的多项式。要列出互不同构的域，还须比较这些多项式的根所生成的扩张。上述有限覆盖证明也见\cite[命题~7.64、注~7.65]{Milne-ANT}。
+
+% 纲要位置：数论计划纲要.md，第 627 行。
+\subsection{局部不同与判别式指数的统一界}
+\label{n1:subsec:1106:02}
+
+\begin{proposition}\label{n1:prop:local-different-uniform-bound}
+	设 \(L/K\) 为特征零非 Archimedes 局部域的有限扩张，\(e=e(L/K),\ f=f(L/K)\)。两个域上各取值群为 \(\mathbb Z\) 的赋值，记不同指数为 \(d=v_L(\mathfrak D_{L/K})\)，判别式理想为 \(\mathfrak d_{L/K}\)。则
+	\[
+		e-1\le d\le e-1+e\,v_K(e),\qquad
+		v_K(\mathfrak d_{L/K})=fd\le f(e-1)+ef\,v_K(e).
+	\]
+\end{proposition}
+\begin{proof}
+	取最大无分歧子域 \(U/K\)。由\cref{n1:thm:different-tower,n1:thm:tame-wild-different}，无分歧层的不同指数为 \(0\)，故 \(d=v_L(\mathfrak D_{L/U})\)。由\cref{n1:thm:eisenstein-uniformizer,n1:prop:totally-ramified-power-basis}，\(L\) 的任一统一化元 \(\varpi\) 在 \(U\) 上的最小多项式 \(F=\sum_{j=0}^e a_jX^j\) 为 Eisenstein 多项式，且 \(\mathcal O_L=\mathcal O_U[\varpi]\)。其中 \(a_e=1\)。由\cref{n1:thm:monogenic-different}，
+	\[
+		d=v_L(F'(\varpi)),\qquad
+		v_L(ja_j\varpi^{j-1})=e\,v_U(ja_j)+j-1\quad (ja_j\ne0).
+	\]
+	右端各整数模 \(e\) 分别同余于 \(0,\ldots,e-1\) 中不同的元素，故非零项的最小赋值唯一。于是 \(d\) 等于这些赋值中的最小者。取 \(j=e\) 得到上界 \(e-1+e\,v_U(e)\)，而 \(v_U(e)=v_K(e)\)。对 \(1\le j<e\)，有 \(v_U(a_j)\ge1,\ v_U(j)\ge0\)，故相应非零项的赋值至少为 \(e\)。首项导数的赋值至少为 \(e-1\)，下界随之成立。最后由\cref{n1:thm:discriminant-norm-different}，不同理想取范数后指数乘以 \(f\)。
+\end{proof}
+
+例如 \(F=X^e-\pi_K\) 在 \(K\) 上是 Eisenstein 多项式，根 \(\varpi\) 是扩域的统一化元。因 \(F'(\varpi)=e\varpi^{e-1}\)，不同指数恰为 \(e-1+e\,v_K(e)\)。在剩余特征整除 \(e\) 时，这一族仍能达到上界。
+
+% 纲要位置：数论计划纲要.md，第 628 行。
+\subsection{固定次数、有限分歧集合的数域有限性}
+\label{n1:subsec:1106:03}
+
+\begin{theorem}\label{n1:thm:bounded-ramification-fields}
+	设 \(n\ge1\)，\(S\) 为有限个有理素数组成的集合。次数为 \(n\)、在 \(S\) 以外的有限素数处均无分歧的数域，只有有限多个同构类。
+\end{theorem}
+\begin{proof}
+	设 \([L:\mathbb Q]=n\)，记其相对于 \(\mathbb Q\) 的判别式为 \(d_L\)。固定素数 \(p\)，以 \(w\mid p\) 遍历 \(L\) 中位于 \(p\) 上方的素位，记 \(L_w/\mathbb Q_p\) 的分歧指数、剩余次数和不同指数分别为 \(e_w,f_w,d_w\)。由\cref{n1:prop:discriminant-localization,n1:thm:prime-degree-sum}，
+	\[
+		v_p(d_L)=\sum_{w\mid p}f_wd_w,\qquad
+		\sum_{w\mid p}e_wf_w=n .
+	\]
+	对 \(p\notin S\)，各 \(d_w=0\)。对 \(p\in S\)，由\cref{n1:prop:local-different-uniform-bound}，并利用 \(e_w\le n\) 和 \(p^{v_p(e_w)}\le e_w\)，得到
+	\begin{align*}
+		v_p(d_L)
+		&\le n-\sum_{w\mid p} f_w+\sum_{w\mid p}e_w f_w\,v_p(e_w)\\
+		&\le n-1+n\lfloor\log_p n\rfloor .
+	\end{align*}
+	所以 \(|d_L|\le\prod_{p\in S}p^{\,n-1+n\lfloor\log_p n\rfloor}\)。右端只依赖 \(n,S\)，由\cref{n1:thm:hermite-minkowski}，符合条件的数域只有有限多个同构类。
+\end{proof}
+
+\begin{corollary}\label{n1:cor:relative-bounded-ramification-fields}
+	设 \(K\) 为固定数域，\(S_K\) 为有限个有限素位组成的集合。固定 \(n\ge1\)，则次数为 \(n\)、在 \(S_K\) 以外的有限素位均无分歧的 \(L/K\)，只有有限多个 \(K\)-同构类。
+\end{corollary}
+\begin{proof}
+	取有理素数的有限集合 \(S\)，由 \(S_K\) 中各素位下方的素数及在 \(K/\mathbb Q\) 中分歧的素数组成。若 \(p\notin S\)，对于塔 \(L/K/\mathbb Q\) 中位于 \(p\) 上方的任何素位，两个相邻扩张的分歧指数都是 \(1\)。分歧指数在塔中相乘，故 \(L/\mathbb Q\) 在 \(p\) 处无分歧。其绝对次数为 \(n[K:\mathbb Q]\)，由\cref{n1:thm:bounded-ramification-fields}，只有有限多个数域 \(L\) 的 \(\mathbb Q\)-同构类可供选择。在每一个这样的数域中，\(K\) 的嵌入至多有 \([K:\mathbb Q]\) 个，因为一个本原元的像必须是其最小多项式的根。每个嵌入给出一种 \(K\)-扩张结构，结论成立。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 629 行。
+% 纲要条目：局部判别式界与 Hermite–Minkowski 定理　（用于固定分歧集合的有限性）
+\subsection{局部判别式界与 Hermite–Minkowski 定理}
+\label{n1:subsec:1106:04}
+
+上面的证明只用 \(p^{v_p(e_w)}\le e_w\le n\) 就给每个 \(v_p(e_w)\) 取了共同的上界 \(\lfloor\log_p n\rfloor\)。次数很小时，直接列出 \(n=\sum_{w\mid p}e_wf_w\) 容许的分解，常能得到更小的判别式范围。
+
+\begin{example}\label{n1:exm:cubic-two-prime-discriminant}
+	设三次数域 \(L\) 只可能在 \(2,3\) 处分歧。在 \(p=2\) 处，若某个 \(e_w=2\)，则 \(f_w=1\)，余下一个一次分量无分歧，判别式指数至多为 \(1+2v_2(2)=3\)。若某个 \(e_w=3\)，则 \(f_w=1\) 且分歧温和，指数为 \(2\)。其余情形均无分歧，故 \(v_2(d_L)\le3\)。在 \(p=3\) 处，若 \(e_w=3\)，则 \(f_w=1\)，指数至多为 \(2+3v_3(3)=5\)。若 \(e_w=2\)，则分歧温和，余下分量无分歧，指数仅为 \(1\)。因此 \(|d_L|\le 2^3 3^5=1944\)。对这一具体界应用\cref{n1:thm:hermite-minkowski}，即可把候选域限于有限多个。
+
+	取 \(\theta=\sqrt[3]{6}\)，\(L=\mathbb Q(\theta)\)。多项式 \(X^3-6\) 在 \(2,3\) 处都满足 Eisenstein 判别法，故各有唯一素位，\(e=3,\ f=1\)，且 \(\theta\) 是两处的统一化元。导数 \(3\theta^2\) 的赋值在两处分别为 \(2\) 和 \(3+2=5\)。其余素数均不整除幂基判别式 \(-27\cdot6^2\)，因而不分歧。又 \(L\) 有一对共轭复嵌入，故 \(d_L=-2^2 3^5=-972\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 630 行。
+\subsection{Artin–Schreier 扩张与正特征下的边界}
+\label{n1:subsec:1106:05}
+
+先看正特征下可以怎样构造扩张。设 \(K=\mathbb F_q((T))\)，其中 \(q\) 为素数 \(p\) 的幂，取 \(v(T)=1\)。当 \(v(A)<0\) 时，称 \(-v(A)\) 为 \(A\in K\) 的极点阶数。因特征为 \(p\)，映射 \(\wp(z)=z^p-z\) 可加，\symidx{\(\wp\)：特征 \(p\) 下的映射 \(z\mapsto z^p-z\)}核为 \(\mathbb F_p\)。若 \(A\in K\)，且方程 \(y^p-y=A\) 的一个根 \(y\in\overline K\) 生成一个 \(p\) 次扩张，这个扩张称为\term[ArtinSchreierkuozhang]{Artin–Schreier 扩张}[Artin--Schreier extension]\footnote{阿廷（Emil Artin，1898--1962）和施赖尔（Otto Schreier，1901--1929）都生于维也纳，共同研究了正特征域的循环扩张。}。方程的所有根都是 \(y+c,\ c\in\mathbb F_p\)，所以一个根已经生成分裂域，自同构通过平移作用在这些根上。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Artin/ 及 https://mathshistory.st-andrews.ac.uk/Biographies/Schreier/
+
+\begin{proposition}\label{n1:prop:artin-schreier-infinite-family}
+	令 \(K=\mathbb F_q((T))\) 的特征为 \(p\)。在固定的代数闭包中，对每个满足 \(m\ge1,\ p\nmid m\) 的整数 \(m\) 选取 \(y_m\) 使得 \(y_m^p-y_m=T^{-m}\)。则 \(K(y_m)/K\) 为全分歧的 \(p\) 次循环扩张，并且不同的 \(m\) 给出两两不同构的 \(K\)-扩张。
+\end{proposition}
+\begin{proof}
+	若 \(z\in K\) 且 \(v(z)\ge0\)，则 \(v(\wp(z))\ge0\)。若 \(v(z)<0\)，则 \(pv(z)<v(z)\)，故 \(v(\wp(z))=pv(z)\)。于是 \(\wp(z)\) 的每个正极点阶数都被 \(p\) 整除，而 \(T^{-m}\) 的极点阶数为 \(m\)。所以 \(y_m\notin K\)。多项式 \(X^p-X-T^{-m}\) 的导数为 \(-1\)，所有根又都在 \(K(y_m)\) 内，故 \(K(y_m)/K\) 是非平凡 Galois 扩张。映射 \(\sigma\mapsto \sigma(y_m)-y_m\) 将其 Galois 群嵌入加法群 \(\mathbb F_p\)。这个素数阶群的非平凡子群只有它自身，故扩张为 \(p\) 次循环扩张。
+
+	将 \(v\) 延拓到 \(K(y_m)\)，仍取 \(v(T)=1\)。方程右端赋值为负，故 \(v(y_m)<0\)，且 \(pv(y_m)=-m\)。值群含有 \(-m/p\)，而 \(p\nmid m\)，因此分歧指数被 \(p\) 整除。由\cref{n1:thm:local-fundamental-equality}，分歧指数等于 \(p\)，剩余次数为 \(1\)。
+
+	设 \(m\ne m'\) 而两扩张相同。在共同的 Galois 群中选取 \(\sigma\) 使得 \(\sigma(y_m)=y_m+1\)。它是生成元，在 \(y_{m'}\) 上也必作非平凡平移，设 \(\sigma(y_{m'})=y_{m'}+c,\ c\in\mathbb F_p^\times\)。则 \(z=y_{m'}-c y_m\) 被整个群固定，故 \(z\in K\)。但
+	\[
+		\wp(z)=T^{-m'}-cT^{-m}
+	\]
+	的极点阶数为 \(\max\{m,m'\}\)，仍与 \(p\) 互素，矛盾。故这些子域两两不同。每一个都是正规扩张，其任意 \(K\)-嵌入在 \(\overline K\) 中的像就是自身，故两两不同的子域也两两不同构。
+\end{proof}
+
+回到\eqref{n1:eq:artin-schreier-eisenstein-limit}，其中 \(m=ps-1\)。由 \(y_m^p-y_m=T^{-(ps-1)}\) 可知 \(\beta_s=T^s y_m\) 是 \(F_s\) 的根。用 \(\beta_s\) 作统一化元，并把它在 \(K(\beta_s)\) 中的赋值取为 \(1\)。这个扩张是全分歧 \(p\) 次扩张，故在这一尺度下 \(T\) 的赋值为 \(p\)。由\cref{n1:thm:monogenic-different}，不同指数是 \(F_s'(\beta_s)=-T^{(p-1)s}\) 的赋值，等于 \(p(p-1)s\)。随 \(s\) 增大，这些次数同为 \(p\) 的扩张给出无穷多个同构类，其不同指数也没有统一上界。

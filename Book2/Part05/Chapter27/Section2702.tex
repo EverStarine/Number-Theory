@@ -1,0 +1,152 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2378 至 2384 行。
+
+\section{格的 \texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 级数变换律}
+\label{n2:sec:2702}
+
+设 \(q=e^{2\pi iz}\)。四平方表示数的生成函数是 \((\sum_{m\in\mathbb Z}q^{m^2})^4\)。若把四个坐标合成向量 \(x\in\mathbb Z^4\)，乘积的每一项就是 \(q^{Q(x)}\)，其中 \(Q(x)\) 为四个坐标的平方和。这样便可直接对格上的和求模变换律，同样的计算也适用于其他正定二次型。
+
+\ProseParagraphBreak
+
+平移 \(z\mapsto z+1\) 将每项乘以 \(e^{2\pi iQ(x)}\)。反演 \(z\mapsto-1/z\) 时，用 Poisson 求和可把格上的和改写成对偶格上的和。为了写出这条公式，先按原格在对偶格中的陪集分别定义级数。这样，反演后得到的和就可以用这些级数的线性组合表示。
+
+\subsection{偶格的判别式模}
+\label{n2:subsec:2702:01}
+
+取秩 \(r\ge1\) 的自由交换群 \(L\)，在 \(V=L\otimes_{\mathbb Z}\mathbb R\) 上给定正定对称双线性型 \(B\)。若 \(B(L,L)\subseteq\mathbb Z\)，称 \((L,B)\) 为整格。沿用第一卷第~23.1.1~小节关于二次型与极化型的约定，置 \(Q(x)=B(x,x)/2\)。若 \(Q(L)\subseteq\mathbb Z\)，则称 \(L\) 为偶格。此时 \(B(x,y)=Q(x+y)-Q(x)-Q(y)\) 在 \(L\) 上也取整数值。取 \(L\) 的一组基，记 \(G\) 为 \(B\) 的 Gram 矩阵；在这组坐标下 \(Q(x)=x^{\mathsf T}Gx/2\)。偶性等价于 \(G\) 是对角元全为偶数的整矩阵。
+
+\ProseParagraphBreak
+
+在以下讨论中假设 \(L\) 是偶格。相对于 \(B\) 的对偶格和\term[panbiequn]{判别群}[discriminant group]分别为
+\[
+ L^\vee=\{y\in V:B(y,L)\subseteq\mathbb Z\},\qquad D=L^\vee/L.
+\]
+在所选格基下，\(L^\vee=G^{-1}\mathbb Z^r\)。乘以 \(G\) 把 \(D\) 识别为 \(\mathbb Z^r/G\mathbb Z^r\)，故 \(|D|=\det G\)。对 \(h,\nu\in D\)，取提升 \(x,y\in L^\vee\)，定义
+\[
+ q_D(h)=Q(x)\bmod\mathbb Z,\qquad b_D(h,\nu)=B(x,y)\bmod\mathbb Z .
+\]
+若把 \(x\) 换成 \(x+\ell\)，其中 \(\ell\in L\)，则 \(Q(x+\ell)-Q(x)=B(x,\ell)+Q(\ell)\) 是整数，而 \(B(x+\ell,y)-B(x,y)\) 也是整数。因此两式都与提升无关。\(b_D\) 是 \(q_D\) 的极化。在格基下，\(B(x,G^{-1}v)=x^{\mathsf T}v\)。这个配对对所有整数列 \(v\) 取整数值，当且仅当 \(x\in\mathbb Z^r\)。因此与 \(L^\vee\) 中所有元素配对为整的向量恰在 \(L\) 中，故 \(b_D\) 非退化。在判别群 \(D\) 上配以二次型 \(q_D\)，所得的 \((D,q_D)\) 称为格 \(L\) 的\term[panbieshimo]{判别式模}[discriminant module]。这是一个\term[youxianercimo]{有限二次模}[finite quadratic module]。
+
+\ProseParagraphBreak
+
+对 \(z\in\mathbb H\)，置 \(e(u)=e^{2\pi i u}\)、\(q=e(z)\)。对每个陪集定义 \(\theta\) 级数
+\begin{equation}\label{n2:eq:2702:theta}
+ \Theta_h(z)=\sum_{x\in L+h} e\bigl(zQ(x)\bigr),\qquad h\in D .
+\end{equation}
+\symidx{\(\Theta_h(z)\)：正定偶格的陪集 \(L+h\) 上的 \(\theta\) 级数}
+这里 \(L+h\) 表示 \(h\) 在 \(L^\vee\) 中的原像。正定性给出常数 \(c>0\)，使 \(Q(x)\ge c\lVert x\rVert^2\)。在 \(\operatorname{Im}z\ge y_0>0\) 上，每项的模至多为 \(e^{-2\pi c y_0\lVert x\rVert^2}\)；平移整数格上的这个高斯和收敛，对它乘以任意固定次数的多项式后也收敛。由此可逐项求导，\(\Theta_h\) 在上半平面全纯。将 \(x\) 换成 \(-x\)，还有 \(\Theta_{-h}=\Theta_h\)。例如 \(G=(2)\) 时，\(L^\vee=\frac12\mathbb Z\)，\(D\) 有两个元素。零陪集的指数是整数平方，另一个陪集的指数是 \((n+1/2)^2\)，小数部分恒为 \(1/4\)。
+
+\subsection{格陪集的 Poisson 求和}
+\label{n2:subsec:2702:02}
+
+在 \(V\) 中按 \(B\) 取标准正交坐标，体积元也取这些坐标的 Lebesgue 测度。用格基向量张成的平行多面体作基本域，体积的平方是 Gram 行列式 \(\det G\)，所以 \(L\) 的余体积为 \(\sqrt{\det G}\)。取 Fourier 核 \(e(-B(x,y))\)。对 \(\Re t>0\)，由\cref{n2:lem:fourier-gaussian}的一维公式可得
+\[
+ \widehat{\exp(-\pi t B(x,x))}(y)
+    =t^{-r/2}\exp(-\pi B(y,y)/t).
+\]
+当 \(t>0\) 时可分坐标作一维高斯积分。对 \(\Re t>0\) 的任一紧子集，被积函数及其关于 \(t\) 的导数都受一个可积高斯函数乘多项式控制，故两端对 \(t\) 全纯，由恒等定理得到上式。右半平面内的幂均取在正实轴上为正的分支。
+
+\begin{theorem}\label{n2:thm:2702:theta}
+ 对每个秩 \(r\) 的正定偶格及 \(h\in D\)，有
+ \begin{align}
+ \Theta_h(z+1)&=e\bigl(q_D(h)\bigr)\Theta_h(z),
+       \label{n2:eq:2702:T}\\
+ \Theta_h(-1/z)&=\frac{(-iz)^{r/2}}{\sqrt{|D|}}
+          \sum_{\nu\in D}e\bigl(-b_D(h,\nu)\bigr)\Theta_\nu(z).
+       \label{n2:eq:2702:S}
+ \end{align}
+\end{theorem}
+\begin{proof}
+ 若 \(x\in L+h\)，则 \(Q(x)\bmod\mathbb Z=q_D(h)\)。在式~\eqref{n2:eq:2702:theta} 的每一项中提出 \(e(Q(x))\)，就得到平移公式。对反演公式，取 \(t=i/z\)，则 \(e(-Q(x)/z)=\exp(-\pi t B(x,x))\)。这个 \(t\) 的实部为正，故可在平移格的 Poisson 公式~\eqref{n2:eq:shifted-poisson}中代入刚才的高斯变换。若 \(\tilde h\) 是 \(h\) 的一个提升，有
+ \[
+ \Theta_h(-1/z)=\frac{(-iz)^{r/2}}{\sqrt{\det G}}
+            \sum_{y\in L^\vee} e\bigl(B(\tilde h,y)\bigr)e\bigl(zQ(y)\bigr).
+ \]
+ 在 \(L^\vee\) 的每个模 \(L\) 陪集中，第一个因子恒定；第二个因子在该陪集上的和就是相应的 \(\Theta_\nu(z)\)。最后将指标 \(\nu\) 换为 \(-\nu\)，用 \(\Theta_{-\nu}=\Theta_\nu\) 即得式~\eqref{n2:eq:2702:S} 中的负号。
+\end{proof}
+
+回到 \(G=(2)\) 的例子，写 \(\Theta_0=\sum_n q^{n^2}\)、\(\Theta_{1/2}=\sum_n q^{(n+1/2)^2}\)。平移时两个级数分别乘 \(1,i\)；反演时，去掉公共因子 \((-iz)^{1/2}\) 后，作用在这两个分量上的矩阵是
+\[
+ \frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+特别地，\(\Theta_0(-1/z)=(-iz)^{1/2}(\Theta_0(z)+\Theta_{1/2}(z))/\sqrt2\)。所以要写出零陪集级数的反演式，必须同时引入半整数的平方所对应的级数。
+
+\subsection{偶格的层}
+\label{n2:subsec:2702:03}
+
+当 \(G=(1)\) 时，\(B\) 虽是整数值的，\(Q(n)=n^2/2\) 却不总是整数。此时平移 \(z\mapsto z+1\) 使奇数 \(n\) 的项变号，偶数 \(n\) 的项不变。换回偶格后，每个陪集内的小数部分都相同，式~\eqref{n2:eq:2702:T} 就把所有平移因子记在 \(q_D\) 中。
+
+\ProseParagraphBreak
+
+使 \(Nq_D(h)=0\) 对全部 \(h\in D\) 成立的最小正整数 \(N\)，称为偶格的\term[ougedeceng]{层}[level of an even lattice]。在格基下，任一对偶格向量写为 \(G^{-1}v,\ v\in\mathbb Z^r\)，且 \(NQ(G^{-1}v)=v^{\mathsf T}(NG^{-1})v/2\)。依次取标准基向量及两个基向量之和可知，这在全部整数向量上取整数值，当且仅当 \(NG^{-1}\) 为整矩阵且对角元全为偶数。因此 \(z\mapsto z+N\) 恰好消去全部分量的平移因子。例如 \(G=(2)\) 时，判别群 \(D\) 的指数为二。也就是说，\(2h=0\) 对每个 \(h\in D\) 都成立，且 \(2\) 是有此性质的最小正整数。但 \(q_D(1/2)=1/4\)，故格的层为四。
+
+
+\subsection{向量值 \texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 级数的变换律}
+\label{n2:subsec:2702:04}
+
+写 \(S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)、\(T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\)。在反演公式中，依正实轴的分支有 \((-iz)^{r/2}=e(-r/8)z^{r/2}\)，此处 \(0<\arg z<\pi\)。若 \(r=2k\) 为偶数，则 \((cz+d)^k\) 是整数次幂，按通常的斜杠作用消去这个因子后，只余常数矩阵。若 \(r\) 为奇数，就必须在后续各次变换中跟踪平方根的选择，这一点将在\secref{n2:sec:2704}中用双覆盖说明。
+
+\ProseParagraphBreak
+
+将 \(\Theta_h(z)\) 排成一个列向量 \(\Theta(z)\)。在以 \(D\) 为指标的坐标中设
+\[
+ M_{h,\nu}=\frac{e(-b_D(h,\nu))}{\sqrt{|D|}},
+ \qquad U_{h,\nu}=\begin{cases}
+ e(q_D(h)),&h=\nu,\\0,&h\ne\nu .
+ \end{cases}
+\]
+由\cref{n2:thm:2702:theta}，平移与反演分别将这个向量变为 \(U\Theta(z)\) 与 \((-iz)^{r/2}M\Theta(z)\)。非退化性表明，对于 \(h\ne0\)，\(\nu\mapsto e(b_D(h,\nu))\) 是非平凡特征。因而 \(M\) 的各行标准正交，\(M\) 是酉矩阵。再用一次特征正交关系，
+\[
+ (M^2)_{h,v}=\frac1{|D|}\sum_{\nu\in D} e\bigl(-b_D(h+v,\nu)\bigr)
+   =\begin{cases}1,&v=-h,\\0,&v\ne-h.\end{cases}
+\]
+所以 \(M^2\) 将下标 \(h\) 换成 \(-h\)。因为 \(S,T\) 生成模群，任一换元都可以通过这两种矩阵逐步计算。
+
+\ProseParagraphBreak
+
+对于偶数秩 \(r=2k\)，还有一般的标量变换定理。正定偶格 \(L\) 的零陪集级数属于 \(M_k(\Gamma_0(N),\chi_L)\)，其中 \(N\) 是上面算出的层。在模 \(N\) 的单位类上，取同余的正奇整数 \(d\) 为代表，则 \(\chi_L(d)=\bigl(\frac{(-1)^k\det G}{d}\bigr)\)，右侧是 Jacobi 符号。这一特征描述采用\cite[定理~40.4.4 及第~40.4.5~段]{Voight-Classical-Modular-Forms}。
+
+\ProseParagraphBreak
+
+例如对 \(Q(x,y)=x^2-xy+y^2\)，Gram 矩阵为 \(\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)\)，其行列式为三。逆矩阵的对角元为 \(2/3\)，非对角元为 \(1/3\)。清掉分母至少需乘三，此时对角元正好都是二，故层为三，权为一。模三的单位类 \(-1\) 可取代表 \(5\)，而 \(\bigl(\frac{-3}{5}\bigr)=-1\)，所以这个标量级数具有非平凡特征。
+
+\ProseParagraphBreak
+
+对四平方，则可以直接从式~\eqref{n2:eq:2702:T} 和式~\eqref{n2:eq:2702:S} 得到平凡特征，\hyperref[n2:sec:2703]{下一节}比较 Fourier 系数时就要用到这一点。
+
+\begin{corollary}\label{n2:cor:2702:four}
+ 取 \(Q(x)=x_1^2+x_2^2+x_3^2+x_4^2\)。其 \(\theta\) 级数
+ \(\Theta_0(z)=(\sum_{n\in\mathbb Z}q^{n^2})^4\)
+ 是 \(\Gamma_0(4)\) 上权二、平凡特征的全纯模形式。
+\end{corollary}
+\begin{proof}
+ 此时 \(G=2I_4\)，\(D=(\frac12\mathbb Z/\mathbb Z)^4\)，且 \(4Q(y)\) 对所有 \(y\in L^\vee\) 为整数。又因 \(Q(e_1/2)=1/4\)，格的层恰为四。向量 \(\Theta\) 的每一分量均被 \(T^4\) 固定，零分量还被 \(T\) 固定。对权二取斜杠作用，式~\eqref{n2:eq:2702:S} 说明 \(\Theta_0|_2 S\) 是所有分量的常系数线性组合，所以 \((\Theta_0|_2 S)|_2 T^{-4}=\Theta_0|_2 S\)。右乘 \(S^{-1}\) 可知 \(\Theta_0\) 还被 \(V=ST^{-4}S^{-1}=\left(\begin{smallmatrix}1&0\\4&1\end{smallmatrix}\right)\) 固定。
+
+ 为检验这些换元已经足够，取 \(\Gamma_0(4)\) 的一个矩阵，写其第一列为 \((a,4c)^{\mathsf T}\)。由行列式为一知 \(a\) 为奇数。左乘 \(V^m\) 把 \(c\) 换为 \(c+ma\)。取 \(m\) 为最接近 \(-c/a\) 的整数，所得绝对值至多为 \(|a|/2\)。由于 \(a\) 为奇数而 \(c+ma\) 为整数，实际上严格小于 \(|a|/2\)。把所得的 \(c+ma\) 仍记为 \(c\)。若 \(c\ne0\)，再左乘 \(T^j\) 把 \(a\) 换为 \(a+4jc\)，使新的绝对值至多为 \(2|c|<|a|\)。它仍是非零奇数。如此反复，\(|a|\) 不可能无限递减，故终将得到 \(c=0\)。最后的上三角矩阵只能是 \(\pm T^b\)。这证明 \(T,V,-I\) 生成 \(\Gamma_0(4)\)，而 \(-I\) 的权二作用也是恒等。
+
+ 还有各尖点的全纯性。取 \(\gamma\in\operatorname{SL}_2(\mathbb Z)\) 将 \(\infty\) 送到指定尖点。把 \(\gamma\) 写作 \(S,T\) 的乘积，逐次应用变换公式，\(\Theta_0|_2\gamma\) 仍然是 \(\Theta_h\) 的常系数线性组合。每个分量的指数 \(Q(x)\) 都非负，属于 \(\frac14\mathbb Z\)，因此当 \(\operatorname{Im}z\to\infty\) 时，这个组合一致有界。结合已证的变换律，它在该尖点的局部参数中没有负次幂。
+\end{proof}
+
+\subsection{判别式模的 Gauss 和}
+\label{n2:subsec:2702:05}
+
+将 \(S\) 与 \(T\) 的变换公式合用时，每次 \(ST\) 既带来一个取决于秩的标量，也在各个陪集之间施加一个矩阵。因为 \((ST)^3=-I\) 固定上半平面的每一点，三次变换的总效果必须使原来的级数向量保持不变。由此可以仅凭 \(q_D\) 计算正定格的秩模八的剩余类。下面给出\term[Milgramgongshi]{Milgram 公式}[Milgram's formula]在正定情形的证明。
+
+\begin{proposition}[Milgram 公式]\label{n2:prop:2702:gauss}
+ 对秩 \(r\) 的正定偶格，有
+ \[
+  \frac{1}{\sqrt{|D|}}\sum_{h\in D} e(q_D(h))=e(r/8).
+ \]
+\end{proposition}
+\begin{proof}
+ 将左侧记为 \(g_D\)。计算 \((MU)^2\) 的 \((h,v)\) 元时，和式中的指数含有 \(q_D(x)-b_D(h+v,x)=q_D(x-h-v)-q_D(h+v)\)。令 \(x\) 遍历 \(D\)，平移只会重排求和项，因而
+ \[
+ ((MU)^2)_{h,v}
+   =\frac{g_D}{\sqrt{|D|}} e\bigl(-q_D(h)-b_D(h,v)\bigr).
+ \]
+ 再乘 \(MU\)，用特征正交关系对 \(v\) 求和，只有 \(w=-h\) 时 \(((MU)^3)_{h,w}\) 才非零；在这个位置，因 \(q_D(w)=q_D(h)\)，其值恰为 \(g_D\)。由于 \(\Theta_{-h}=\Theta_h\)，遂有 \((MU)^3\Theta=g_D\Theta\)。
+
+ 另一方面，取 \(A=ST\)，则 \(Az=-1/(z+1)\)，且 \(A^3z=z\)。连续作三次变换时，标量因子是三个 \((-i(A^jz+1))^{r/2}\) 的积，其中 \(j=0,1,2\)。未取幂时三个底数的积为 \(-i\)，因为 \(Az+1=z/(z+1)\)、\(A^2z+1=-1/z\)。它们都在右半平面，三个辐角之和连续且模 \(2\pi\) 恒定。在不动点 \(z=(-1+i\sqrt3)/2\)，每个辐角为 \(-\pi/6\)，所以辐角之和在整个上半平面上都是 \(-\pi/2\)。取幂后的三个因子之积因此是 \(e(-r/8)\)。合入刚才的矩阵计算，得到 \(\Theta=e(-r/8)g_D\Theta\)。在 \(z=i\) 处零分量的所有项都为正，故可从该分量约去 \(\Theta_0(i)\)，得到所要的恒等式。
+\end{proof}
+
+例如 \(G=(2)\) 时，左边是 \((1+i)/\sqrt2=e(1/8)\)，与秩一相符。若正定偶格还满足 \(L^\vee=L\)，则 \(D\) 只有零元，左边等于一，故 \(8\mid r\)。此时变换公式中的矩阵都是 \(1\)，且 \((-i)^{r/2}=1\)，零陪集级数就在全模群上按整数权 \(r/2\) 变换。

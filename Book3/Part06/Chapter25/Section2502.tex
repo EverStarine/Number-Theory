@@ -1,0 +1,163 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 25.2 周期环的构造
+
+\section{周期环的构造}
+\label{n3:sec:2502}
+
+取一列相容的本原单位根作为 \(\mathbb Q_p(1)\) 的基。Galois 元素对这列单位根作乘方，取对数后，指数便成为乘在对数上的标量。因此需要在一个能对这列单位根取对数的系数环中工作。对 Tate 曲线，还要处理从乘法周期的各级根来的挠点。作用在这些根上时，增加的是单位根的幂，取对数便可用减法消去这一项。
+
+\subsection{de Rham 周期域}
+\label{n3:subsec:2502:01}
+
+设 \(K/\mathbb Q_p\) 是有限扩张，\(k\) 是其剩余域，\(K_0=W(k)[1/p]\)，\(C=\widehat{\bar K}\)。沿用\hyperref[n3:sec:2501]{上一节}的 \(A_{\mathrm{inf}}=W(\mathcal O_C^\flat)\) 和满射 \(\theta:A_{\mathrm{inf}}\to\mathcal O_C\)。选取 \(p\) 的一列相容的 \(p\) 次根，记相应的倾斜元素为 \(p^\flat\)，于是 \(\xi=[p^\flat]-p\) 生成 \(\ker\theta\)。逆置 \(p\) 后仍以 \(\theta\) 记到 \(C\) 的满射。定义
+\[
+ B_{\mathrm{dR}}^+=\varprojlim_{n\ge1}
+              A_{\mathrm{inf}}[1/p]/(\xi^n),\qquad
+ B_{\mathrm{dR}}=\operatorname{Frac}(B_{\mathrm{dR}}^+).
+\]
+这个分式域称为\term[deRhamzhouqiyu]{de Rham 周期域}[de Rham period field]。\symidx{\(B_{\mathrm{dR}}\)：de Rham 周期域}环 \(B_{\mathrm{dR}}^+\) 是剩余域为 \(C\) 的完备离散赋值环，\(\xi\) 是统一化元，见\cite[命题~4.4.6]{BrinonConrad2009PadicHodge}。若能找到按分圆特征变换的统一化元，它的各次幂就能直接写出各滤过分次上的 Galois 作用。
+
+\begin{theoremdefinition}\label{n3:prop:period-cyclotomic-parameter}
+ 取本原 \(p^n\) 次单位根 \(\zeta_{p^n}\)，使 \(\zeta_{p^{n+1}}^p=\zeta_{p^n}\)。相应的 \(\varepsilon=(1,\zeta_p,\zeta_{p^2},\ldots)\) 满足 \(\theta([\varepsilon])=1\)。令
+ \[
+   t=\log[\varepsilon]
+     =\sum_{n\ge1}(-1)^{n+1}\frac{([\varepsilon]-1)^n}{n}.
+ \]
+ 则 \(t\) 也是 \(B_{\mathrm{dR}}^+\) 的统一化元，且 \(g(t)=\chi_p(g)t\)，其中 \(\chi_p\) 为 \(p\) 进分圆特征。称 \(t\) 为与这列单位根相应的\term[fenyuanzhouqi]{分圆周期}[cyclotomic period]。
+\end{theoremdefinition}
+\begin{proof}
+ 记 \(\mu=[\varepsilon]-1\)。因 \(\mu\in(\xi)\) 而有理数 \(1/n\) 可逆，对数级数按 \(\xi\) 进拓扑收敛，且 \(t/\mu\) 是模 \(\xi\) 等于一的单位。再记 \(z=\varepsilon^{1/p}\)，则 \(\theta([z])=\zeta_p\)，并有
+ \[
+      \mu=([z]-1)h,\qquad h=1+[z]+\cdots+[z]^{p-1}.
+ \]
+ 第一个因子的像 \(\zeta_p-1\) 在 \(C\) 中非零，所以它在 \(B_{\mathrm{dR}}^+\) 中可逆。由于 \(\theta(h)=0\)，在 \(A_{\mathrm{inf}}\) 中可写 \(h=\xi b\)。模 \(p\) 后，\(h\) 的像是 \((z-1)^{p-1}\)。本原 \(p^{n+1}\) 次单位根彼此在 \(\mathbb Q_p\) 上共轭，故它们与 \(1\) 之差有相同赋值。分圆多项式 \(\Phi_{p^{n+1}}(1)=p\) 是这些差（取作 \(1-\zeta\)）的乘积；共有 \(p^n(p-1)\) 个因子，故每个差的赋值为 \(1/(p^n(p-1))\)。第 \(n\) 个分量用 \(\zeta_{p^{n+1}}-1\) 提升，在倾斜赋值的极限公式中将该赋值乘 \(p^n\)，得 \(v^\flat(z-1)=1/(p-1)\)。故 \(h\bmod p\) 的赋值为一，与 \(\xi\bmod p=p^\flat\) 相同。由此 \(b\bmod p\) 是单位，再用 \(A_{\mathrm{inf}}\) 的 \(p\) 进完备性可知 \(b\) 可逆。于是 \((t)=(\mu)=(h)=(\xi)\) 在 \(B_{\mathrm{dR}}^+\) 中成立。
+
+ 对正整数 \(a\)，对数的乘法公式给出 \(\log[\varepsilon^a]=a t\)。推广到 \(a\in\mathbb Z_p\) 用到连续性：取整数逼近 \(a\)，在 \(A_{\mathrm{inf}}[1/p]/(\xi^j)\) 的自然 \(p\) 进向量空间拓扑中，单位根塔的对数随指数连续，见\cite[第~4.5~节，习题~4.5.3~之后]{BrinonConrad2009PadicHodge}。逐层取极限就得到同一等式。令 \(a=\chi_p(g)\)，由于 \(g(\varepsilon)=\varepsilon^{\chi_p(g)}\)，而 \(g\) 与取对数可交换，便得所求作用公式。
+\end{proof}
+
+现在 \(B_{\mathrm{dR}}=B_{\mathrm{dR}}^+[1/t]\)。对 \(i\in\mathbb Z\) 取递减滤过
+\[
+  \operatorname{Fil}^i B_{\mathrm{dR}}=t^iB_{\mathrm{dR}}^+ .
+\]
+改变单位根塔只会把 \(t\) 乘上一个 \(p\) 进单位，所以这些子空间与选择无关。在相邻两层的商中，系数按 \(\theta\) 约化为 \(C\) 中的元素，而 \(G_K\) 在 \(t^i\) 上按 \(\chi_p^i\) 作用。于是第 \(i\) 个分次商同构于 \(C(i)=C\otimes_{\mathbb Q_p}\mathbb Q_p(i)\)。
+
+\subsection{晶体周期环}
+\label{n3:subsec:2502:02}
+
+Witt 向量上的 Frobenius \(\varphi\) 满足 \(\varphi([a])=[a^p]\)。但 \(\theta(\varphi(\xi))=p^p-p\ne0\)，所以它不保持定义 de Rham 完备化的理想。更具体地，\((\xi/(p^p-p))^n\) 在每个模 \(\xi^j\) 的商中最终为零，而这些元素经 \(\varphi\) 再经 \(\theta\) 的像恒为一。因此不能由这个 Frobenius 连续延拓出整个 \(B_{\mathrm{dR}}^+\) 上的 Frobenius。要保留 \(\varphi\)，可以先在整环中加入特定的分母。
+
+\ProseParagraphBreak
+
+对 \(n\ge1\) 置 \(\gamma_n(\xi)=\xi^n/n!\)。这些元素是 \(\xi\) 的\term[chumi]{除幂}[divided powers]，满足
+\(\gamma_i(\xi)\gamma_j(\xi)=\binom{i+j}{i}\gamma_{i+j}(\xi)\)。在 \(A_{\mathrm{inf}}[1/p]\) 内取
+\[
+ A^0_{\mathrm{cris}}=A_{\mathrm{inf}}\bigl[\gamma_n(\xi):n\ge1\bigr],
+ \qquad A_{\mathrm{cris}}=\varprojlim_{r\ge1}A^0_{\mathrm{cris}}/p^r A^0_{\mathrm{cris}} .
+\]
+这是对核理想作除幂包络后再按 \(p\) 完备化的具体写法。换一个生成元 \(b\xi\)（\(b\) 为单位），相应的第 \(n\) 个除幂只是原来的 \(b^n\) 倍，故所得环不变。由于核理想在 \(G_K\) 作用下稳定，Galois 作用也保持这个环。完备化后的 \(A_{\mathrm{cris}}\) 自然嵌入 \(B_{\mathrm{dR}}^+\)；这一步要比较两种不同的完备化，所用嵌入定理见\cite[第~9.1~节，命题~9.1.1]{BrinonConrad2009PadicHodge}。
+
+\ProseParagraphBreak
+
+写 \(\mu=\xi w\)，其中 \(w\in A_{\mathrm{inf}}\)。在 \(t\) 的对数级数中，第 \(n\) 项除去符号后等于 \((n-1)!w^n\gamma_n(\xi)\)。阶乘 \((n-1)!\) 至少含有 \(\lfloor(n-1)/p\rfloor\) 个因子 \(p\)，所以各项的 \(p\) 进阶数趋于无穷，故同一级数在 \(A_{\mathrm{cris}}\) 中也收敛，其像就是 \(t\)。定义
+\[
+    B_{\mathrm{cris}}^+=A_{\mathrm{cris}}[1/p],\qquad
+    B_{\mathrm{cris}}=B_{\mathrm{cris}}^+[1/t],
+\]
+称 \(B_{\mathrm{cris}}\) 为\term[jingtizhouqihuan]{晶体周期环}[crystalline period ring]。\symidx{\(B_{\mathrm{cris}}\)：晶体周期环}
+
+\begin{proposition}\label{n3:prop:crystalline-frobenius}
+ Witt 向量的 Frobenius 诱导 \(B_{\mathrm{cris}}\) 的单射自同态 \(\varphi\)，它与 \(G_K\) 作用可交换，且 \(\varphi(t)=pt\)。
+\end{proposition}
+\begin{proof}
+ 展开 \(\varphi(\xi)=(\xi+p)^p-p=\xi^p+pa\)，其中 \(a\in A_{\mathrm{inf}}\)。在 \(A^0_{\mathrm{cris}}\) 中，\(\xi^p=p(p-1)!\gamma_p(\xi)\)，故 \(\varphi(\xi)\in pA^0_{\mathrm{cris}}\)。于是
+ \[
+    \varphi(\gamma_n(\xi))
+      =\frac{p^n}{n!}\left(\frac{\varphi(\xi)}p\right)^n
+      \in A^0_{\mathrm{cris}},
+ \]
+ 因为 \(v_p(n!)=\sum_{j\ge1}\lfloor n/p^j\rfloor\le n\)。由此 \(\varphi\) 保持这个子环，且保持各 \(p^r\) 倍理想，因而可延拓到其完备化。对数级数在这里按除幂的写法收敛，把 \(\varphi\) 作用到各项，便是在计算 \(\log([\varepsilon]^p)=p\log[\varepsilon]\)。所以逆置 \(p,t\) 后仍有诱导的自同态。它与 Galois 作用的可交换性来自 Witt 向量上的可交换性。完备化后该自同态仍为单射，用到\cite[定理~9.1.8]{BrinonConrad2009PadicHodge}。
+\end{proof}
+
+\subsection{半稳定周期环}
+\label{n3:subsec:2502:03}
+
+令 \(p_0=p,\ p_{n+1}^p=p_n\) 为 \(p^\flat\) 所用的根。对 \(g\in G_K\)，比值 \(g(p_n)/p_n\) 是 \(p^n\) 次单位根，且第 \(n+1\) 个比值的 \(p\) 次幂就是第 \(n\) 个。因而用选定的单位根写出的指数逐层相容，给出
+\[
+       g(p_n)/p_n=\zeta_{p^n}^{\,c_p(g)\bmod p^n},
+                    \qquad c_p(g)\in\mathbb Z_p .
+\]
+因为 \(g\) 也作用在单位根上，逐层代入 \(gh(p_n)\) 得
+\(c_p(gh)=c_p(g)+\chi_p(g)c_p(h)\)。为了用一个系数消去这个加法项，取多项式环
+\[
+                B_{\mathrm{st}}=B_{\mathrm{cris}}[u],
+       \qquad g(u)=u+c_p(g)t,\qquad \varphi(u)=pu .
+\]
+这就是选定上述根以后，\term[banwendingzhouqihuan]{半稳定周期环}[semistable period ring]的一种表示。\symidx{\(B_{\mathrm{st}}\)：半稳定周期环}所列的余循环等式恰好使 \(g(h(u))=(gh)(u)\)。选择对数分支 \(\log_p(p)=0\)，把 \(u\) 映到 \(B_{\mathrm{dR}}^+\) 中的元素
+\[
+               \log\bigl([p^\flat]/p\bigr).
+\]
+因 \(\theta([p^\flat]/p)=1\)，可以在这里用对数级数。将 \(g(p_n)/p_n\) 的公式逐层写入倾斜环，再取乘法提升，可见 \(g\) 使对数的自变量多出乘积因子 \([\varepsilon^{c_p(g)}]\)。取对数后，这个因子贡献加数 \(c_p(g)t\)。由此也可看出更换相容根的影响。若将 \(p_n\) 换为 \(\zeta_{p^n}^{\,a\bmod p^n}p_n\)，其中 \(a\in\mathbb Z_p\)，则 \(u\) 换为 \(u+at\)，所生成的 \(B_{\mathrm{cris}}\)-代数相同。
+
+\ProseParagraphBreak
+
+这个对数确实超越于 \(B_{\mathrm{cris}}\)。准确地说，\(K_0\) 经剩余域的 Teichmüller 代表和 Witt 向量嵌入 \(B_{\mathrm{cris}}\)，\(K\) 则嵌入 \(B_{\mathrm{dR}}^+\)：有限可分扩张 \(K/K_0\) 的一个本原元可由剩余域 \(C\) 中指定的单根作 Hensel 提升。取定上述对数分支以后，乘法和 \(u\) 的对数像确定一个单射
+\[
+              K\otimes_{K_0}B_{\mathrm{st}}
+                       \lhook\joinrel\longrightarrow B_{\mathrm{dR}} .
+\]
+这是周期环比较定理的一个代数结论，见\cite[引理~4.4.10，定理~9.1.5、9.2.10]{BrinonConrad2009PadicHodge}。它同时识别了 \(K\otimes_{K_0}B_{\mathrm{cris}}\) 在 de Rham 周期域中的像。因而在这些环上使用 de Rham 滤过时，要先把系数从 \(K_0\) 扩到 \(K\)，再与 \(t^iB_{\mathrm{dR}}^+\) 相交。
+
+\subsection{Frobenius 与单值算子}
+\label{n3:subsec:2502:04}
+
+在 \(B_{\mathrm{st}}=B_{\mathrm{cris}}[u]\) 上定义一个 \(B_{\mathrm{cris}}\)-线性导子 \(N=-\mathrm d/\mathrm du\)，称为\term[danzhisuanzi]{单值算子}[monodromy operator]。于是 \(N(u)=-1\)。在特征零的多项式环中，导数为零当且仅当多项式是常数，所以
+\[
+                    B_{\mathrm{st}}^{N=0}=B_{\mathrm{cris}} .
+\]
+更换根时，\(u\) 只改变一个属于 \(B_{\mathrm{cris}}\) 的常数，故这个导子保持不变。Galois 作用在 \(u\) 上也只增加常数，因此 \(N\) 与 \(G_K\) 作用可交换。
+
+\ProseParagraphBreak
+
+两个算子都在晶体系数上有规定：\(N\) 为零，\(\varphi\) 在 \(K_0\) 上为剩余域的 Witt Frobenius。在 \(a u^j\) 上先作 Frobenius 再作 \(N\)，结果为 \(-j p^j\varphi(a)u^{j-1}\)；交换次序只得到 \(-j p^{j-1}\varphi(a)u^{j-1}\)。因此
+\[
+                          N\varphi=p\varphi N .
+\]
+这里 \(a\in B_{\mathrm{cris}}\)，\(j\ge1\)；对常数两边都为零。Frobenius 和 \(N\) 的计算均在半稳定周期环中进行，滤过则使用\hyperref[n3:subsec:2502:03]{上一小节}到 \(B_{\mathrm{dR}}\) 的嵌入。不能把 \(\varphi(u)=pu\) 理解成 Frobenius 已经定义在整个 de Rham 周期域上。
+
+\subsection{Tate 扭曲的周期}
+\label{n3:subsec:2502:05}
+
+对有限维连续 \(\mathbb Q_p\)-表示 \(V\) 及上述三个周期环 \(B\)，在 \(B\otimes_{\mathbb Q_p}V\) 上取对角 Galois 作用，记其不变部分为 \(D_B(V)\)。在三种情形分别写作 \(D_{\mathrm{dR}}(V),D_{\mathrm{cris}}(V),D_{\mathrm{st}}(V)\)。先确定这些不变量的系数域。de Rham 周期域的不动域为 \(K\)，见\cite[定理~4.4.13]{BrinonConrad2009PadicHodge}。若 \(b\in B_{\mathrm{st}}^{G_K}\)，它在 \(B_{\mathrm{dR}}\) 中等于某个 \(c\in K\)。由前述单射，\(1\otimes b=c\otimes1\) 已在 \(K\otimes_{K_0}B_{\mathrm{st}}\) 中成立。将 \(1\) 扩成 \(B_{\mathrm{st}}\) 的一组 \(K_0\)-基，比较基坐标可知 \(b\in K_0\)。反向包含来自 \(G_K\) 固定 \(K_0\)。同理，\(B_{\mathrm{cris}}^{G_K}=K_0\)。
+
+\begin{example}\label{n3:exm:period-tate-twists}
+ 令 \(e_r\) 是 \(\mathbb Q_p(r)\) 的一组基，故 \(g(e_r)=\chi_p(g)^r e_r\)。在每个周期环中，\(d_r=t^{-r}\otimes e_r\) 是一个不变基。任一向量可唯一写为 \(b d_r\)，它不变当且仅当 \(b\in B^{G_K}\)。所以
+ \[
+   D_{\mathrm{dR}}(\mathbb Q_p(r))=K d_r,\qquad
+   D_{\mathrm{cris}}(\mathbb Q_p(r))=
+   D_{\mathrm{st}}(\mathbb Q_p(r))=K_0d_r .
+ \]
+ 在后两个空间上都有 \(\varphi(d_r)=p^{-r}d_r\)。在半稳定空间上还可计算 \(N(d_r)=0\)。在 de Rham 空间中，\(d_r\) 落在第 \(-r\) 层而不在第 \(-r+1\) 层。因此平凡表示的基向量被 Frobenius 固定、滤过在零处跳跃。对 \(\mathbb Q_p(1)\) 则有 \(\varphi(d_1)=p^{-1}d_1\)，唯一非零分次在 \(-1\) 处；这也固定了本书的 Hodge--Tate 权符号。
+\end{example}
+
+\subsection{Tate 曲线的单值算子}
+\label{n3:subsec:2502:06}
+
+\begin{example}\label{n3:exm:tate-period-monodromy}
+ 取 \(K=\mathbb Q_p\)、\(q=p^m\)，其中 \(m\) 为正整数。令 \(V=T_p(E_q)\otimes_{\mathbb Z_p}\mathbb Q_p\) 为分裂 Tate 曲线的协变有理 Tate 模。\cref{n3:prop:tate-torsion-action}对每个正整数阶的几何挠点给出了单位根与周期根的正合列。取阶为 \(p^n\)，采用相容的两列代表 \(\zeta_{p^n},p_n^m\)，再取逆极限。在所得基 \(e_1,e_2\) 上，
+ \[
+          g(e_1)=\chi_p(g)e_1,\qquad
+          g(e_2)=e_2+m c_p(g)e_1 .
+ \]
+ 在 \(B_{\mathrm{st}}\otimes V\) 中略去单位张量号，置
+ \[
+                f_1=t^{-1}e_1,\qquad f_2=e_2-mu f_1 .
+ \]
+ 第一式消去了分圆特征。第二式中，\(g(e_2)-e_2=m c_p(g)t f_1\)，而 \(g(mu f_1)-mu f_1\) 也是这一项，故 \(f_2\) 同样不变。反解得 \(e_1=tf_1,\ e_2=f_2+mu f_1\)，可见 \(f_1,f_2\) 是周期环上的基。在这组基下，向量不变当且仅当两个系数都被 \(G_K\) 固定，因此 \(D_{\mathrm{st}}(V)=\mathbb Q_p f_1\oplus\mathbb Q_p f_2\)。直接在基向量上作运算便有
+ \[
+    \varphi(f_1)=p^{-1}f_1,\qquad \varphi(f_2)=f_2,\qquad
+    N(f_1)=0,\qquad N(f_2)=m f_1 .
+ \]
+ 因 \(B_{\mathrm{st}}^{N=0}=B_{\mathrm{cris}}\)，先逐个系数取 \(N\) 的核，再取 Galois 不变量，即得 \(D_{\mathrm{cris}}(V)=\mathbb Q_p f_1\)。半稳定周期环给出两条独立的不变向量，晶体周期环只能给出其中一条。
+
+ 再算滤过。将 \(a f_1+b f_2\)（\(a,b\in\mathbb Q_p\)）放入 \(B_{\mathrm{dR}}\otimes V\)，其两个坐标依次为 \((a-bmu)/t,\ b\)。在所选对数分支下 \(\theta(u)=0\)，所以这两个坐标都在 \(B_{\mathrm{dR}}^+\) 中当且仅当 \(a=0\)。若还要求两个坐标都在 \(tB_{\mathrm{dR}}^+\) 中，则 \(b=0\)。由于 \(f_1,f_2\) 也是 \(B_{\mathrm{dR}}\) 上的一组基，\(D_{\mathrm{dR}}(V)\) 正由它们在 \(\mathbb Q_p\) 上张成，滤过的第 \(-1,0,1\) 层依次为全空间、\(\mathbb Q_p f_2\)、零。一般周期的对数还含有单位部分；这里取 \(q=p^m\)，使非零单值的系数可以直接从 \(v_p(q)=m\) 读出。可对照\cite[例~9.2.1、9.2.9]{BrinonConrad2009PadicHodge}中的 Tate 一致化算例，该书的单值算子与本章采用的 \(N\) 相差一个负号。
+\end{example}

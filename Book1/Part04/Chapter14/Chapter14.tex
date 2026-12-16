@@ -1,0 +1,160 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第14章　Brauer 群
+% 纲要位置：数论计划纲要.md，第 714 行。
+
+\chapter{Brauer 群}
+\label{n1:ch:14}
+\BookChapterNumber{n1:ch:14}
+
+\begin{chapterabstract}
+	设 \(L/K\) 是 \(n\) 次循环扩张，\(\sigma\) 生成其 Galois 群。给定 \(a\in K^\times\)，向 \(L\) 添入一个满足 \(jz=\sigma(z)j\)（\(z\in L\)）、\(j^n=a\) 的元 \(j\)，就得到一个循环代数。它何时能写成 \(K\) 上的普通矩阵代数，可以由一个范数方程判定。为说明这个判据，先从简单模读出中心单代数的矩阵结构，再用交叉积把 Brauer 类与二次上同调联系起来。对非 Archimedes 局部域，除代数的赋值和剩余域使这些类可以明确计算。每个 Brauer 类由 \(\mathbb Q/\mathbb Z\) 中的一个分数确定，其最简分母就是除代数代表的次数。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 由简单模求中心单代数的矩阵结构，利用中心化子比较两种子域嵌入，并计算约化迹与约化范数。
+		\item 从因子集写出交叉积，解释换截面如何改变乘法系数，用范数判定循环代数何时分裂。
+		\item 由局部除代数的赋值和剩余域找出无分歧极大子域，写出实现算术 Frobenius 的循环生成元。
+		\item 计算 Brauer 不变量，用它判别张量积的除代数代表，确定哪些有限扩张能使代数分裂。
+	\end{itemize}
+\end{learninggoals}
+
+\hyperref[n1:ch:13]{前一章}算出了非 Archimedes 局部域的有限循环扩张 \(L/K\) 的范数群在 \(K^\times\) 中的指数。若要判定某个给定的 \(a\in K^\times\) 是否在这个群里，还可以把范数方程 \(N_{L/K}(z)=a\) 改写成一个代数问题。我们先看二次扩张。把 \(a\) 写进新代数的乘法规则，就能从范数方程的解构造出一对乘积为零的非零元素。
+
+\ProseParagraphBreak
+
+取 \(K=\mathbb Q_3,\ L=K(i)\)，其中 \(i^2=-1\)，用 \(x\mapsto\bar x\) 记非平凡自同构。考虑由 \(x+yj\)（\(x,y\in L\)）组成的四维空间，把系数写在 \(j\) 的左边。规定 \(jx=\bar xj,\ j^2=a\)，其中 \(a\in K^\times\)。这样相乘时，遇到 \(j\) 右边的系数便先取共轭，遇到 \(j^2\) 便换成 \(a\)。取 \(a=1\) 时，两个非零元素 \(1+j\) 和 \(1-j\) 的积是 \(1-j^2=0\)。更一般地，若 \(N_{L/K}(z)=a\)，同样可试用 \(z+j\) 和 \(\bar z-j\)。若把参数改成 \(3\)，本编导读用赋值已经排除了范数方程的解。现在来算算代数中的乘法会发生怎样的变化。
+
+\ProseParagraphBreak
+
+对 \(x,y\in L\)，按乘法关系展开得到
+\[
+	(x+yj)(\bar x-yj)=N_{L/K}(x)-aN_{L/K}(y).
+\]
+展开时，\(x(-yj)\) 与 \(yj\bar x=yxj\) 抵消，而 \(-yjyj=-ay\bar y\)。将两个因子对调也得到同一个标量。由\cref{n1:exm:unramified-gaussian-three}，扩张 \(L/K\) 无分歧，所以 \(N_{L/K}\) 的任一非零值都有偶数赋值。当 \(a=3\) 且 \(x,y\) 均非零时，\(N_{L/K}(x)\) 的赋值是偶数，\(3N_{L/K}(y)\) 的赋值是奇数，因而右边不为零。若 \(x,y\) 中恰有一个非零，右边也非零。将 \(\bar x-yj\) 除以这个标量，就得到 \(x+yj\) 的逆元。
+
+\ProseParagraphBreak
+
+接下来会看到，参数 \(a=1\) 的代数可以用二阶矩阵实现，参数 \(a=3\) 的代数则是四维除代数。一般的中心单代数也都可以写成除代数上的矩阵环。要从一个代数中分辨矩阵的大小和系数除代数，可以先看它在自己的极小非零左理想上怎样作用。
+
+\input{Part04/Chapter14/Section1401}
+\input{Part04/Chapter14/Section1402}
+\input{Part04/Chapter14/Section1403}
+\input{Part04/Chapter14/Section1404}
+
+\begin{chaptersummary}
+	章首用 \(j^2=a\) 造出的代数在底域上或为二阶全矩阵代数，或为四维除代数。对一般的中心单代数 \(A\)，在一个极小非零左理想上考察左乘，可以找出系数除代数及矩阵的大小。保留系数除代数，便得到 Brauer 等价类。这些类以张量积为加法，以反代数为逆元。若已知有限 Galois 分裂域 \(L/K\)，就把 \(A^{\mathrm{op}}\otimes_K L\) 写成矩阵代数，将每个 \(g\in\operatorname{Gal}(L/K)\) 在矩阵代数上的作用提升为列向量空间上的半线性算子 \(T_g\)。由 \(T_gT_h=f(g,h)T_{gh}\) 得到的标量 \(f(g,h)\) 组成一个二次余圈。若群由 \(\sigma\) 生成，\(n=[L:K]\)，只须记录 \(T_\sigma^n\) 所乘的标量 \(a\)。当且仅当 \(a\) 是 \(L/K\) 的范数时，\(A\) 分裂。
+
+	\ProseParagraphBreak
+
+	在非 Archimedes 局部域上，将除代数的剩余域的一个生成元提升到整数环，会生成一个无分歧极大子域。相对于这个子域，用算术 Frobenius 写出循环代数的参数，再将参数的赋值除以子域的次数，所得分数模 \(\mathbb Z\) 的类就是局部不变量。章首 \(a=1\) 的代数有不变量 \(0\)，次数为二，故为 \(M_2(\mathbb Q_3)\)。\(a=3\) 时不变量为 \(1/2+\mathbb Z\)，得到四维除代数。二者在任一二次扩张上都会分裂，因为限制使不变量乘以二。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:two-tensor-centralizers}
+	设 \(V,W\) 为域 \(K\) 上维数分别为 \(r,s\) 的非零有限维向量空间。在 \(\operatorname{End}_K(V\otimes_K W)\) 中求 \(\operatorname{End}_K(V)\otimes1\) 的中心化子。利用矩阵单位直接验证双中心化子和维数公式。
+\end{exercise}
+\begin{solution}
+	取 \(V\) 的基 \(e_i\)，将与 \(\operatorname{End}_K(V)\otimes1\) 交换的算子按分解 \(V\otimes W=\bigoplus_i e_i\otimes W\) 写成分块矩阵 \(T=(T_{ij})\)，其中 \(T_{ij}\in\operatorname{End}_K(W)\)。因 \(T\) 与投影 \(E_{ii}\otimes1\) 交换，它将该投影的像 \(e_i\otimes W\) 映入自身。对每个 \(i\) 都如此，故所有非对角块 \(T_{ij}\) 都是零。再与 \(E_{ij}\otimes1\) 交换，可得所有对角块相同。反过来，这样的矩阵与第一个因子的作用都交换，故中心化子为 \(1\otimes\operatorname{End}_K(W)\)。交换两因子的角色再作一次上述计算，就回到 \(\operatorname{End}_K(V)\otimes1\)。两个子代数的维数之积为 \(r^2s^2=\dim_K\operatorname{End}_K(V\otimes W)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:inseparable-matrix-subfield}
+	设 \(K=\mathbb F_p(t)\)，\(L=K(\theta)\)，其中 \(\theta^p=t\)。在基 \(1,\theta,\ldots,\theta^{p-1}\) 下，以左乘把 \(L\) 嵌入 \(A=M_p(K)\)。求 \(\theta\) 在 \(A\) 中的约化特征多项式、约化迹、约化范数，并直接求出该子域的中心化子。
+\end{exercise}
+\begin{solution}
+	\(X^p-t\) 对 \(\mathbb F_p[t]\) 的素元 \(t\) 为 Eisenstein 多项式，所以所列元素确实成基。左乘 \(\theta\) 把前 \(p-1\) 个基元依次推到下一个，把最后一个送到 \(t\cdot1\)。这就是 \(X^p-t\) 的伴随矩阵。在分裂矩阵代数中，约化特征多项式就是通常的特征多项式，故约化迹为零，约化范数为 \((-1)^p(-t)=t\)（\(p=2\) 时正负号相同）。一个 \(K\)-线性算子 \(T\) 若与乘 \(\theta\) 交换，就与全部 \(L=K[\theta]\) 的乘法交换，因而在 \(x\) 处的值是 \(xT(1)\)。中心化子恰是 \(L\)。这里极大子域的生成元 \(\theta\) 的最小多项式导数为零，但中心化子的维数仍为 \(p\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:reduced-polynomial-quaternion-block}
+	在 \(A=M_2(\mathbb H)\) 中取 \(B=\left(\begin{smallmatrix}i&1\\ j&0\end{smallmatrix}\right)\)，其中 \(\mathbb H\) 为实 Hamilton 四元数代数。求 \(B\) 的约化特征多项式、约化迹和约化范数。
+\end{exercise}
+\begin{solution}
+	在复数域分裂 \(\mathbb H\)，用 \(I_2\) 记二阶单位矩阵，用 \(P,Q\) 分别表示 \(i,j\) 的像。矩阵 \(XI_4-B\) 的四个块依次是 \(XI_2-P,-I_2,-Q,XI_2\)。在 \(\mathbb C(X)\) 中右下块可逆，将第二块行的 \(X^{-1}\) 倍加到第一块行，便消去右上块。此时，行列式为
+	\[
+		X^2\det(XI_2-P-X^{-1}Q)=\det(X^2I_2-XP-Q).
+	\]
+	这是四元数 \(X^2-Xi-j\) 的约化范数。将它与共轭 \(X^2+Xi+j\) 相乘，由 \(ij+ji=0\) 得 \(X^4-(Xi+j)^2=X^4+X^2+1\)。原行列式是多项式，因此所得恒等式也在 \(\mathbb R[X]\) 中成立。其三次项为零，常数项为一，故 \(\operatorname{Trd}(B)=0,\ \operatorname{Nrd}(B)=1\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:rational-split-quaternion-matrices}
+	把 \(i\) 在 \(\mathbb Q(i)\) 上的左乘写为基 \(1,i\) 下的矩阵 \(I\)。求出所有满足 \(JI=-IJ\) 的二阶有理矩阵 \(J\)，并用它们判定循环代数 \((\mathbb Q(i)/\mathbb Q,\sigma,a)\) 何时能在这个平面上实现，其中 \(\sigma\) 为复共轭、\(a\in\mathbb Q^\times\)。对 \(a=2,3\) 分别求解。
+\end{exercise}
+\begin{solution}
+	由于 \(I=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)，将未知矩阵逐项代入 \(JI=-IJ\)，得
+	\[
+		J=\begin{pmatrix}x&y\\ y&-x\end{pmatrix},\qquad
+		J^2=(x^2+y^2)I_2,\qquad x,y\in\mathbb Q .
+	\]
+	因此，这个矩阵模型存在，当且仅当方程 \(x^2+y^2=a\) 在 \(\mathbb Q\) 中可解。这样的 \(J\) 把 \(z\in\mathbb Q(i)\) 送到 \((x+iy)\bar z\)。所得代数同态保持单位元，因而它的核是源代数的真双边理想。源代数是单代数，所以核为零。两端都是四维向量空间，这个单射便是同构。对 \(a=2\) 可取 \(x=y=1\)。对 \(a=3\)，若存在一组有理数解 \(x,y\)，将它们看作 \(\mathbb Q_3\) 中的元素，就有 \(N_{\mathbb Q_3(i)/\mathbb Q_3}(x+iy)=3\)。但无分歧二次扩张的非零范数赋值都是偶数，所以无解。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:biquadratic-tensor-factor-set}
+	设 \(E=\mathbb Q(\sqrt2,\sqrt3)\)，\(s,t\) 分别只改变 \(\sqrt2,\sqrt3\) 的符号。对 \(a,b\in\mathbb Q^\times\)，在
+	\(A=(2,a)_{\mathbb Q}\otimes_{\mathbb Q}(3,b)_{\mathbb Q}\) 中找出 \(E\) 的一份嵌入。记两个四元数因子中平方分别为 \(a,b\) 的标准生成元为 \(u,v\)，按截面 \(s^it^j\mapsto u^iv^j\)（\(i,j\in\{0,1\}\)） 算出 \(\operatorname{Gal}(E/\mathbb Q)\) 的因子集和 \(st\) 的提升的平方。
+\end{exercise}
+\begin{solution}
+	把第一因子的二次子域 \(\mathbb Q(\sqrt2)\) 与第二因子的 \(\mathbb Q(\sqrt3)\) 作张量积。两域的乘法给出从张量积到 \(E\) 的满射，因为像中含有 \(1,\sqrt2,\sqrt3,\sqrt6\)。这两个二次域不同，故 \([E:\mathbb Q]=4\)，与张量积的维数相同，所以上述映射是同构。将 \(u,v\) 视作 \(A\) 中的元素。它们彼此交换，在 \(E\) 上的共轭作用分别为 \(s,t\)。由两个因子的二项分解知 \(1,u,v,uv\) 构成 \(A\) 的左 \(E\)-基。取 \(i,j,k,\ell\in\{0,1\}\)，因为 \(u\) 与 \(v\) 交换，两个代表相乘得到 \(u^{i+k}v^{j+\ell}\)。将两项的指数各自约到 \(0,1\)，每从 \(u\) 的指数中减去 \(2\) 就提出一个 \(a\)，每从 \(v\) 的指数中减去 \(2\) 就提出一个 \(b\)。故
+	\[
+		f(s^it^j,s^kt^\ell)=
+		a^{\lfloor(i+k)/2\rfloor} b^{\lfloor(j+\ell)/2\rfloor}.
+	\]
+	代入 \(i=j=k=\ell=1\) 得 \((uv)^2=ab\)。这就是以双二次分裂域写成的交叉积，两个参数分别记录两个方向上的进位。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:index-base-change-divisibilities}
+	设 \(A\) 是域 \(K\) 上的中心单代数，指标为 \(d\)，\(L/K\) 为次数 \(m\) 的有限扩张。记 \(d'=\operatorname{ind}(A\otimes_K L)\)。证明 \(d'\mid d\) 且 \(d\mid m d'\)，并说明当 \(\gcd(d,m)=1\) 时能得到什么结论。
+\end{exercise}
+\begin{solution}
+	令 \(D\) 为 \(A\) 的除代数代表。\(D\otimes_K L\) 的次数仍为 \(d\)，而其系数除代数的次数为 \(d'\)，故 \(d'\mid d\)。这个 \(L\)-除代数有一个次数为 \(d'\) 的极大子域 \(P/L\)，它分裂 \(A\otimes_K L\)（\cref{n1:cor:csa-maximal-subfield}）。因此 \(P\) 也是 \(A\) 的分裂域，且 \([P:K]=md'\)。由\cref{n1:prop:brauer-index-splitting-degree}，\(d\mid md'\)。当 \(m\) 与 \(d\) 互素时得到 \(d\mid d'\)，从而 \(d'=d\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:local-division-cubic-uniformizer}
+	取 \(K=\mathbb F_2(\!(T)\!)\)，\(E=\mathbb F_8(\!(T)\!)\)。令 \(F\) 固定 \(T\)，在常数域上为平方映射。在 \(D=(E/K,F,T^2)\) 中取标准生成元 \(u\)，即 \(ux=F(x)u\)（\(x\in E\)）、\(u^3=T^2\)。求 \(w(u)\)，找出一个统一化元，并计算它在剩余域上诱导的自同构。这里 \(w(T)=1\)。
+\end{exercise}
+\begin{solution}
+	不变量为 \(2/3+\mathbb Z\)，故指标为三；\(D\) 的次数也是三，所以 \(D\) 是除代数。由 \(u^3=T^2\) 得 \(w(u)=2/3\)。要得到赋值 \(1/3\)，用 \(2\cdot2-3=1\)，取 \(\Pi=u^2/T\)，则 \(\Pi^3=T\)，故 \(w(\Pi)=1/3\)。由\cref{n1:thm:local-division-unramified-subfield}，值群是 \(\frac13\mathbb Z\)，剩余域为 \(\mathbb F_8\)。所以 \(\Pi\) 是统一化元，其共轭作用在 \(E\) 上为 \(F^2\)，在剩余域上为 \(\bar x\mapsto\bar x^4\)。参数分子为 \(2\)，而统一化元的作用指数是它模 \(3\) 的逆元，此处两者恰好相等。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:dyadic-hamilton-unramified-model}
+	在 \(A=(-1,-1)_{\mathbb Q_2}\) 中写 \(i^2=j^2=-1,\ k=ij=-ji\)。置
+	\[
+		\omega=\frac{-1+i+j+k}{2},\qquad v=i-j .
+	\]
+	证明 \(\mathbb Q_2(\omega)\) 是无分歧二次域，求 \(v^2\) 和 \(v\omega v^{-1}\)。用这两个元素写出 \(A\) 的无分歧循环表示并计算它的不变量。
+\end{exercise}
+\begin{solution}
+	令 \(s=i+j+k\)。因 \(i,j,k\) 两两反交换且平方均为 \(-1\)，有 \(s^2=-3\)。所以 \(\omega^2+\omega+1=0\)。多项式 \(X^2+X+1\) 模 \(2\) 不可约且可分，由\cref{n1:thm:unramified-residue-lift}，它定义无分歧二次域 \(E\)，算术 Frobenius 把 \(\omega\) 送到另一根 \(\omega^2\)。再用反交换关系得 \(v^2=i^2+j^2=-2,\ vs+sv=2i^2-2j^2=0\)，所以 \(v\omega v^{-1}=(-1-s)/2=\omega^2\)。特别地 \(v\notin E\)，故 \(1,v\) 在 \(E\) 上左线性无关。\(\dim_{\mathbb Q_2}(E\oplus Ev)=4=\dim_{\mathbb Q_2}A\)，所以 \(A=E\oplus Ev\)。因此 \(A=(E/\mathbb Q_2,F,-2)\)，其不变量是 \(v_2(-2)/2=1/2\bmod\mathbb Z\)，为四维除代数的类。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:same-local-splitting-fields}
+	设 \(K\) 是非 Archimedes 局部域，\(\pi\) 是统一化元。在无分歧五次层上令 \(D_1=C_5(\pi),\ D_2=C_5(\pi^2)\)。比较二者在 \(K\) 上的同构类、反代数及所有有限分裂域。知道一个局部除代数的所有有限分裂域，能否恢复它的同构类？
+\end{exercise}
+\begin{solution}
+	不变量分别为 \(1/5,2/5\bmod\mathbb Z\)，故都是次数五的除代数，且互不同构。反代数的不变量分别为 \(4/5,3/5\bmod\mathbb Z\)，所以 \(D_2\) 也不与 \(D_1^{\mathrm{op}}\) 同构。另一方面，\cref{n1:cor:local-relative-brauer-line}给出完全相同的分裂条件：有限扩张 \(L/K\) 分裂其中任一代数，恰在 \(5\mid[L:K]\) 时成立。所有有限分裂域能读出最简分母（最小分裂次数），但在这个例子中仍有四种可能的分子。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:local-brauer-tensor-twelve}
+	固定非 Archimedes 局部域 \(K\) 的统一化元 \(\pi\)。把 \(C_6(\pi^5)\otimes_K C_4(\pi^3)\) 写成一个除代数上的矩阵代数，并求使张量积分裂的最小无分歧扩张次数。
+\end{exercise}
+\begin{solution}
+	将两个 Brauer 类都改用无分歧十二次层表示时，两个参数在 \(K\) 中的赋值分别由 \(5,3\) 变成 \(10,9\)。相乘后的参数赋值为 \(19\)，故张量积的不变量是 \(19/12=7/12\bmod\mathbb Z\)。\(7\) 与 \(12\) 互素，除代数代表为 \(C_{12}(\pi^7)\)。原张量积次数为 \(6\cdot4=24\)，所以它同构于 \(M_2(C_{12}(\pi^7))\)。任一有限分裂域的次数须被 \(12\) 整除。无分歧十二次层确实分裂它，故所求最小次数是 \(12\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:brauer-ramified-restriction-corestriction}
+	设 \(K=\mathbb Q_5,\ L=K(\sqrt[3]{5})\)。取 \(\beta\in\operatorname{Br}(L)\) 使 \(\operatorname{inv}_L\beta=2/9+\mathbb Z\)。求所有限制为 \(\beta\) 的 \(K\) 上的类的不变量，并分别计算 \(\operatorname{cor}_{L/K}\beta\) 及其再限制到 \(L\) 后的不变量。
+\end{exercise}
+\begin{solution}
+	\(X^3-5\) 是 Eisenstein 多项式，故 \(L/K\) 全分歧、次数三且可分。若 \(\alpha\) 限制为 \(\beta\)，令 \(x=\operatorname{inv}_K\alpha\)，由\cref{n1:thm:local-brauer-res-cor}须解 \(3x=2/9\bmod\mathbb Z\)。恰有三个解
+	\[
+		x=\frac{2}{27},\qquad \frac{11}{27},\qquad \frac{20}{27}\pmod{\mathbb Z}.
+	\]
+	不变量同构保证每个解对应唯一的类。对于三者中的任一个 \(\alpha\)，都有 \(\operatorname{cor}_{L/K}\beta=3\alpha\)，其不变量均为 \(2/9\bmod\mathbb Z\)。再次限制则得 \(3(2/9)=2/3\bmod\mathbb Z\)。这个计算只用扩张次数。事实上 \(L/K\) 并非 Galois 扩张。分裂域还须含本原三次单位根，而 \(X^2+X+1\) 模 \(5\) 无根，故本原三次单位根在 \(\mathbb Q_5\) 上生成二次域，不能含在三次域 \(L\) 中。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:biquadratic-relative-fundamental-class}
+	设 \(K=\mathbb Q_3,\ E=K(i,\sqrt3)\)。证明 \(\operatorname{Gal}(E/K)\) 的每个非平凡元素都有阶二，而 \(\operatorname{Br}(E/K)\) 是四阶循环群。给出相对群中不变量为 \(1/4+\mathbb Z\) 的代表，并求它在 \(E/K\) 的三个二次中间域上的指标。
+\end{exercise}
+\begin{solution}
+	\(K(i)\) 无分歧，\(K(\sqrt3)\) 全分歧，两个不同的二次域之交为 \(K\)，故合成域的群是 \(C_2\times C_2\)。由\cref{n1:cor:local-relative-brauer-line}，限制到 \(E\) 的核对应于 \((\tfrac14\mathbb Z)/\mathbb Z\)，因而是四阶循环群。取无分歧四次层 \(K_4/K\)，除代数 \(C_4(3)\) 的不变量为 \(1/4+\mathbb Z\)。它在原来的双二次扩张 \(E\) 上也分裂，因为 \(4(1/4)\) 为整数。在三个二次域 \(K(i),K(\sqrt3),K(i\sqrt3)\) 上，不变量都变为 \(1/2+\mathbb Z\)，故三个指标均为二。这里用循环扩张 \(K_4/K\) 写出了除代数的乘法，而分裂这个代数的四次扩张 \(E/K\) 可以不是循环扩张。
+\end{solution}

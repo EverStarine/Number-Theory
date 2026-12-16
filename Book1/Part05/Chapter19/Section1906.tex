@@ -1,0 +1,151 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 19.6 类域存在定理
+% 纲要位置：数论计划纲要.md，第 984 行。
+
+\section{类域存在定理}
+\label{n1:sec:1906}
+
+给定数域 \(K\) 的有限交换扩张 \(L/K\)，整体互反律把它的范数群辨认为 \(\operatorname{Art}_{L/K}\) 的核。反过来，任给 \(C_K\) 的一个开有限指数子群 \(U\)，能否找到范数群恰为 \(U\) 的有限交换扩张？
+
+\ProseParagraphBreak
+
+构造时不必一步就得到所求的域。只要先找到一个有限交换扩张，使它的范数群包含在 \(U\) 中，再用 Galois 对应选出合适的子域即可。为了构造这个较大的扩张，我们先找出 \(U\) 包含哪些局部幂和局部单位，再用 Kummer 理论添入一组根式。
+
+% 纲要位置：数论计划纲要.md，第 986 行。
+\subsection{开有限指数子群的有限化}
+\label{n1:subsec:1906:01}
+
+写 \(q_K:\mathbb I_K\to C_K\) 为商映射，\(\widetilde U=q_K^{-1}(U)\)。由于 \(U\) 开，\(\widetilde U\) 包含单位元的一个基本邻域。在某个含全部无限位置的有限集 \(S\) 外，这个邻域的条件就是分量属于 \(\mathcal O_v^\times\)。改变 \(S\) 内的有限处邻域，可以要求分量落在一层主单位群中。实处的正半轴和复处的整个乘法群均连通，连续映射到离散商 \(C_K/U\) 时，它们的像只有单位元。因此存在一个模 \(\mathfrak m\)，使\chapref{n1:ch:17}的 \(U(\mathfrak m)\) 包含于 \(\widetilde U\)，由\cref{n1:thm:idele-ray-quotient}，\(C_K/U\) 是一个有限射线类商。
+
+\ProseParagraphBreak
+
+令 \(n\) 为 \(C_K/U\) 的指数，即满足商中每个元素的 \(n\) 次幂为 \(1\) 的最小正整数。此处的指数指群的幂指数；子群指数写作 \([C_K:U]\)。取 \(S\) 含模的支集、全部无限位置、\(n\) 的所有素因子上方的位置，再加入若干有限位置，使其素理想类生成普通类群。置
+\[
+	I_S=\prod_{v\in S}K_v^\times\times\prod_{v\notin S}\mathcal O_v^\times,\qquad
+	D_{S,n}=\prod_{v\in S}K_v^{\times n}\times\prod_{v\notin S}\mathcal O_v^\times .
+\]
+因为 \(\mathbb I_K^n\subseteq\widetilde U\)，且只在 \(S\) 外任取单位的 idèle 也属于 \(\widetilde U\)，故 \(K^\times D_{S,n}\subseteq\widetilde U\)。另一方面 \(\mathbb I_K=K^\times I_S\)：给任意 idèle 的分式理想乘上仅支撑于 \(S\) 的理想，可使其成为主理想，再除去一个生成元即可消去 \(S\) 外全部赋值。
+
+\begin{lemma}\label{n1:lem:norm-fields-order}
+	固定数域 \(K\) 的一个代数闭包。对其中两个有限交换扩张 \(L_1,L_2\)，记 \(N_i=N_{L_i/K}C_{L_i}\)。则 \(N_1\subseteq N_2\) 当且仅当 \(L_2\subseteq L_1\)。若 \(N_1\subseteq U\subseteq C_K\)，则 \(L_1\) 中有唯一一个子域在 \(K\) 上的范数群等于 \(U\)。
+\end{lemma}
+\begin{proof}
+	在有限交换合成域 \(A=L_1L_2\) 上，记 \(\theta:C_K\to\operatorname{Gal}(A/K)\) 为整体 Artin 映射。由\cref{n1:thm:global-artin-reciprocity}及子域限制相容性，\(N_i\) 是 \(\operatorname{Gal}(A/L_i)\) 的原像。因 \(\theta\) 是满射，两个原像之间有包含关系，当且仅当相应的 Galois 子群之间有同向的包含关系。再取不动域，包含方向便反过来。对于第二个断言，直接在 \(L_1/K\) 的 Galois 群中取 \(U\) 的 Artin 像的不动域。其范数群由同一个核公式恰为 \(U\)，唯一性由第一条得到。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 987 行。
+\subsection{Kummer 辅助域和根式构造}
+\label{n1:subsec:1906:02}
+
+先设 \(K\) 含有全部 \(n\) 次单位根 \(\mu_n\)，且 \(n\ge2\)。令 \(E_S=K^\times\cap I_S\) 为 \(S\)-单位群，\(s=|S|\)，每对共轭复嵌入算作一个位置。取 \(S\)-单位的 \(n\) 次根，可以同时满足两项要求。所得扩张的每个自同构都被 \(n\) 次幂消去，所以在 \(S\) 内局部 \(n\) 次幂的互反像都平凡。在 \(S\) 外，所取根式的参数与 \(n\) 都是单位，方程约化后可分，因而扩张无分歧。
+
+\begin{proposition}\label{n1:prop:s-unit-kummer-norm-field}
+	设 \(n\ge2\)，数域 \(K\) 含有 \(\mu_n\)。设位置的有限集 \(S\) 包含全部无限位置及所有 \(v\mid n\)，且 \(S\) 中有限位置对应的素理想的类生成普通类群。记 \(s=|S|\)。则
+	\[
+		M=K\bigl(\sqrt[n]{a}:a\in E_S\bigr)
+	\]
+	是次数 \(n^s\) 的有限交换扩张。它在 \(S\) 外无分歧，且
+	\begin{equation}\label{n1:eq:s-unit-kummer-norm}
+		N_{M/K}C_M=q_K(D_{S,n}).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	由\cref{n1:cor:s-unit-rank}，\(E_S\) 的自由秩为 \(s-1\)，而其挠子群是含 \(\mu_n\) 的有限循环群。故 \(|E_S/E_S^n|=n^s\)。若 \(b^n\in E_S,\ b\in K^\times\)，则 \(b\) 在 \(S\) 外的赋值也全为零。因此 \(E_S/E_S^n\) 嵌入 \(K^\times/K^{\times n}\)，记其像为 \(B\)。取有限个生成元的 \(n\) 次根就得到 \(M\)。因为 \(\mu_n\subset K\)，每个根的所有共轭元都在 \(M\) 中，\(M/K\) 为 Galois 扩张。设 \(G=\operatorname{Gal}(M/K)\)，配对
+	\[
+		G\times B\longrightarrow\mu_n,\qquad
+		(g,[a])\longmapsto g(\sqrt[n]{a})/\sqrt[n]{a}
+	\]
+	与代表和根的选择无关，两边均为乘法同态（亦见\cref{n1:prop:kummer-connecting-isomorphism}）。若 \(g\) 与整个 \(B\) 配对平凡，它固定所有生成元。若 \([a]\) 与整个 \(G\) 配对平凡，该根属于 \(K\)。因此 \(G\) 嵌入 \(\operatorname{Hom}(B,\mu_n)\)，特别是交换且被 \(n\) 消去；反向又有 \(B\hookrightarrow\operatorname{Hom}(G,\mu_n)\)。有限交换群被 \(n\) 消去时，其到 \(\mu_n\) 的特征数等于群阶，这可逐个循环因子验证。两边阶相等，得到 \([M:K]=n^s\)。
+
+	在 \(v\notin S\) 处，每个所取生成元 \(a\) 及 \(n\) 都是单位，故 \(X^n-a\) 模极大理想可分。在使其约化分裂的有限剩余域扩张上，所有根都可用 Hensel 引理提升至相应的无分歧扩张（\cref{n1:thm:unramified-residue-lift}）。因此 \(M/K\) 在此处无分歧，局部单位全是单位的范数。在 \(v\in S\) 处，局部 Galois 群是 \(G\) 的子群，其中每个元素的阶都整除 \(n\)。由局部互反律，\(K_v^{\times n}\) 包含于局部范数群；在实到复的情形，同一结论由正数均为范数及 \(2\mid n\) 得出。逐处选择原像，在每个 \(v\) 上方只用一个位置，其余分量取 \(1\)，便得 \(D_{S,n}\subseteq N_{M/K}\mathbb I_M\)。
+
+	要证式~\eqref{n1:eq:s-unit-kummer-norm}中的两个子群相等，只需比较它们在 \(C_K\) 中的指数。先算右边的指数。对 \(v\in S\)，以 \(\lVert\cdot\rVert_v\) 表示\chapref{n1:ch:10}的规范化模，则
+	\begin{equation}\label{n1:eq:local-nth-power-index}
+		[K_v^\times:K_v^{\times n}]
+			=\frac{n^2}{\lVert n\rVert_v}.
+	\end{equation}
+	在复处两边为 \(1\)；若 \(v\) 为实处，由 \(\mu_n\subset K\) 及 \(n\ge2\) 得 \(n=2\)，两边均为 \(2\)。
+
+	在有限处，设 \(v(n)=t\)，取整数 \(c>t\)。记 \(V_j=1+\mathfrak p_v^j\)（此处 \(\mathfrak p_v\) 是局部极大理想）。若 \(v(x)\ge c\) 且 \(x\ne0\)，二项展开的首项 \(nx\) 有赋值 \(t+v(x)\)，其余项的赋值至少为 \(2v(x)>t+v(x)\)。故 \(v((1+x)^n-1)=t+v(x)\)。反过来，若 \(b\in V_{c+t}\)，则 \(v(1-b)\ge c+t>2t\)。用\cref{n1:thm:hensel-newton-bound}在 \(1\) 处解 \(X^n=b\)，可取根 \(u\) 满足 \(v(u-1)\ge c\)（\(b=1\) 时取 \(u=1\)）。因此 \(n\) 次幂将 \(V_c\) 同构到 \(V_{c+t}\)，两层间的指数为 \(|\mathcal O_v/\mathfrak p_v|^t=\lVert n\rVert_v^{-1}\)。
+
+	在单位群的商上，\(n\) 次幂给出从 \(\mathcal O_v^\times/V_c\) 到 \(\mathcal O_v^{\times n}/V_{c+t}\) 的满射。若单位 \(u\) 的像平凡，则 \(u^n\in V_{c+t}\)，可取 \(b\in V_c\) 使 \(u^n=b^n\)，故 \(u/b\in\mu_n\)。因 \(K_v\) 含 \(\mu_n\)，且 \(\mu_n\cap V_c=1\)，该满射的核有 \(n\) 个元素。于是
+	\[
+		[\mathcal O_v^\times:\mathcal O_v^{\times n}]
+		=\frac{[\mathcal O_v^\times:V_{c+t}]}
+		 {[\mathcal O_v^\times:V_c]/n}
+		=n\lVert n\rVert_v^{-1}.
+	\]
+	赋值群再贡献指数 \(n\)，证明了式~\eqref{n1:eq:local-nth-power-index}。因 \(S\) 包含所有无限处和所有 \(v\mid n\)，乘积公式（\cref{n1:thm:number-field-product-formula}）给出 \([I_S:D_{S,n}]=n^{2s}\)。
+
+	还要认出 \(E_S\) 在这个局部商中的核。设 \(a\in E_S\) 在全部 \(v\in S\) 上都是 \(n\) 次幂。扩张 \(K(\sqrt[n]{a})/K\) 交换，在 \(S\) 上完全分裂，在其余位置无分歧。于是 \(I_S\) 的每个元素逐处都是范数，并且在 \(S\) 外都可取单位原像，故这些原像组成 idèle。模去主 idèle 后，\(\mathbb I_K=K^\times I_S\) 说明范数群在 \(C_K\) 中的像是整个 \(C_K\)。由\cref{n1:thm:global-artin-reciprocity}，该扩张次数为 \(1\)，故 \(a\in E_S^n\)。这证明 \(E_S\cap D_{S,n}=E_S^n\)。
+
+	因为 \(I_S\to C_K\) 是满射，核为 \(E_S\)，所以 \(q_K(D_{S,n})\) 在 \(I_S\) 中的原像是 \(E_SD_{S,n}\)。于是
+	\[
+		[C_K:q_K(D_{S,n})]
+		=\frac{[I_S:D_{S,n}]}{[E_S:E_S\cap D_{S,n}]}
+		=\frac{n^{2s}}{n^s}=n^s .
+	\]
+	另一方面，整体互反律给出 \([C_K:N_{M/K}C_M]=[M:K]=n^s\)。既已证明包含关系，指数相等便推出式~\eqref{n1:eq:s-unit-kummer-norm}。
+\end{proof}
+
+因为 \(q_K(D_{S,n})\subseteq U\)，由\cref{n1:lem:norm-fields-order}可从 \(M\) 中选出范数群为 \(U\) 的子域。这一计数法可与\cite[第~VII~章命题~6.8、9.2及引理~9.3]{Milne-CFT}对照。该书引理~9.3 处理 \(n\) 为素数的情形。这里在 \(\mu_n\subset K\) 的条件下对一般 \(n\) 证明了上述等式，因而可直接取 \(n=\exp(C_K/U)\)。
+
+% 纲要位置：数论计划纲要.md，第 988 行。
+\subsection{扩张的下降}
+\label{n1:subsec:1906:03}
+
+一般数域 \(K\) 未必含有所需的单位根。将底域扩大到 \(K(\mu_n)\) 后，上一命题可以应用，但在扩大域上构造的方程未必已在 \(K\) 上给出交换扩张。下降时，关键在于目标子群在底域扩张后按范数取原像。
+
+\begin{lemma}\label{n1:lem:cyclic-class-field-descent}
+	设 \(F/K\) 是有限循环扩张，\(U\subseteq C_K\) 为开有限指数子群。若 \(U'=N_{F/K}^{-1}(U)\) 已是某个有限交换扩张 \(A/F\) 的范数群，则 \(U\) 也是 \(K\) 的某个有限交换扩张的范数群。
+\end{lemma}
+\begin{proof}
+	每个 \(\sigma\in\operatorname{Gal}(F/K)\) 都保持 \(U'\)，因为 \(N_{F/K}(\sigma x)=N_{F/K}(x)\)。取 \(\sigma\) 在代数闭包上的任一延拓，则共轭域 \(\sigma A/F\) 的范数群为 \(\sigma U'=U'\)。由\cref{n1:lem:norm-fields-order}的唯一性，\(\sigma A=A\)。因而 \(A/K\) 正规。
+
+	整体 Artin 映射 \(C_F/U'\simeq\operatorname{Gal}(A/F)\) 把 \(\sigma\) 在左边的作用对应到右边由任一提升给出的共轭作用。这可在各局部因子上核对：域同构将局部互反映射运到共轭位置的互反映射，取积时只置换位置。另一方面，范数给出单射 \(C_F/U'\hookrightarrow C_K/U\)，且不改变 \(\sigma x\) 的像。故 \(\sigma\) 在 \(C_F/U'\) 上作用平凡，\(\operatorname{Gal}(A/F)\) 就包含于 \(\operatorname{Gal}(A/K)\) 的中心。
+
+	取 \(\operatorname{Gal}(F/K)\) 的一个生成元并提升到 \(\operatorname{Gal}(A/K)\)。该提升与中心子群 \(\operatorname{Gal}(A/F)\) 共同生成全群，因此 \(A/K\) 交换。再由范数的传递性，
+	\[
+		N_{A/K} C_A=N_{F/K}(U')\subseteq U .
+	\]
+	应用\cref{n1:lem:norm-fields-order}在 \(A\) 内取中间域，就得到范数群恰为 \(U\) 的扩张。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 989 行。
+\subsection{类域的构造}
+\label{n1:subsec:1906:04}
+
+\begin{theoremdefinition}[类域存在定理]\label{n1:thm:global-class-field-existence}
+	固定数域 \(K\) 的代数闭包。对 \(C_K\) 的每个开有限指数子群 \(U\)，有唯一的有限交换扩张 \(L/K\) 满足
+	\[
+		N_{L/K}C_L=U,\qquad
+		C_K/U\xrightarrow{\ \sim\ }\operatorname{Gal}(L/K)
+	\]
+	（同构由整体 Artin 映射诱导）。称 \(L\) 为 \(U\) 的\term[leiyu]{类域}[class field]。
+\end{theoremdefinition}
+\begin{proof}
+	\(U=C_K\) 时取 \(L=K\)。其余情形令 \(n=\exp(C_K/U)\)，取 \(F=K(\mu_n)\)。此扩张的 Galois 群嵌入 \((\mathbb Z/n\mathbb Z)^\times\)，为有限交换群。取其一条循环商列，在域侧得到 \(K=K_0\subset K_1\subset\cdots\subset K_r=F\)，每一层都是循环扩张。令 \(U_i=N_{K_i/K}^{-1}(U)\)。由于范数连续，\(U_i\) 开；范数又使 \(C_{K_i}/U_i\) 嵌入 \(C_K/U\)，所以每个商都有限且被 \(n\) 消去。
+
+	在 \(F\) 上对 \(U_r\) 重新选取本节开头的有限集 \(S\)。即使商 \(C_F/U_r\) 的幂指数小于 \(n\)，也把 \(F\) 中 \(n\) 的全部素因子上方的位置列入 \(S\)。商被 \(n\) 消去就足以保证 \(q_F(D_{S,n})\subseteq U_r\)。由\cref{n1:prop:s-unit-kummer-norm-field,n1:lem:norm-fields-order}，\(U_r\) 已是 \(F\) 的某个有限交换扩张的范数群。又 \(U_{i+1}=N_{K_{i+1}/K_i}^{-1}(U_i)\)，故反复应用\cref{n1:lem:cyclic-class-field-descent}得到 \(U_0=U\) 的类域。唯一性由\cref{n1:lem:norm-fields-order}给出。整体互反律随即给出所述同构及次数 \([L:K]=[C_K:U]\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:kummer-existence-at-two}
+	取 \(K=\mathbb Q,\ n=2,\ S=\{2,\infty\}\)。此时 \(E_S=\{\pm2^j:j\in\mathbb Z\}\)，故同时添入平方根得到 \(M=\mathbb Q(i,\sqrt2)=\mathbb Q(\zeta_8)\)。式~\eqref{n1:eq:local-nth-power-index}在 \(2\) 处给出指数 \(8\)，在实处给出指数 \(2\)。对角 \(S\)-单位的平方类共有 \(4\) 个，所以最后的范数指数为 \(8\cdot2/4=4\)。
+
+	在 \(2\) 处，平方元具有偶数赋值，奇单位部分模 \(8\) 余 \(1\)；在实处，平方元为正。若 \(x\in D_{S,2}\) 且 \(v_2(x_2)=2j\)，则将 \(x\) 除以主 idèle \(2^{2j}\) 就得到 \(U(8\infty)\) 中的元素。反过来，\(1+8\mathbb Z_2\) 的每个元素都是平方，故 \(U(8\infty)\subseteq D_{S,2}\)。所以 \(q_{\mathbb Q}(D_{S,2})=q_{\mathbb Q}(U(8\infty))\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 990 行。
+\subsection{唯一性、包含和合成}
+\label{n1:subsec:1906:05}
+
+记 \(L(U)\) 为 \(U\) 的类域。对两个开有限指数子群 \(U_1,U_2\subseteq C_K\)，\cref{n1:lem:norm-fields-order}给出
+\[
+	U_1\subseteq U_2\quad\Longleftrightarrow\quad L(U_2)\subseteq L(U_1).
+\]
+还有
+\begin{equation}\label{n1:eq:class-field-compositum-intersection}
+	L(U_1\cap U_2)=L(U_1)L(U_2),\qquad
+	L(U_1U_2)=L(U_1)\cap L(U_2).
+\end{equation}
+事实上，合成域上的自同构由它在两个子域上的限制确定，故其 Artin 核为两个核的交。在合成域的有限交换 Galois 群中，\(U_i\) 的像分别固定 \(L(U_i)\)，两个像的乘积由这两个子群生成，其不动域正是两个子域的交。取回 \(C_K\) 中的原像便得第二式。特别地，给定子群后，\([C_K:U]\) 直接给出域次数，而 \(C_K/U\) 的群结构决定该扩张是否为循环扩张。

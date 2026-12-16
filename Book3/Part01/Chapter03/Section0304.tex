@@ -1,0 +1,120 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 3.4 Thue 与 Thue–Mahler 方程
+% 纲要位置：数论计划纲要.md，第 2843 行。
+
+\section{Thue 与 Thue–Mahler 方程}
+\label{n3:sec:0304}
+
+给定一个有限素数集 \(P\)，哪些互素整数 \(x,y\) 能使非零值 \(x^3-2y^3\) 的素因子都在 \(P\) 中？例如取 \(x=2,y=1\)，所得的 \(6\) 只含素数 \(2,3\)。若固定 \(P=\{2,3\}\)，能否有无穷多对互素整数满足要求？
+
+\ProseParagraphBreak
+
+在 \(X^3-2\) 的分裂域中，将三个根记为 \(\alpha_1,\alpha_2,\alpha_3\)。因为 \(X^3-2\) 首一，每个 \(\alpha_i\) 都是代数整数，所以 \(x-\alpha_i y\) 也是代数整数。在不属于 \(P\) 的素数上方，三个因子的赋值都非负，而乘积 \(x^3-2y^3\) 的赋值为零，故每个因子的赋值都为零。这样就得到了三个在指定位置以外为单位的数。另一方面，三个因子只由 \(x,y\) 两个变量决定，因而满足一条线性关系。把线性关系除以其中一项，再把系数所涉及的素理想也列入允许的位置，就可以用\hyperref[n3:sec:0303]{上一节}的二元单位方程限制 \([x:y]\)，再从每个射影方向恢复互素整数坐标。
+
+% 纲要位置：数论计划纲要.md，第 2845 行。
+% 纲要条目：二元不可约型和分裂域
+\subsection{分裂域中的线性因子}
+\label{n3:subsec:0304:01}
+
+设 \(F\in\mathbb Z[X,Y]\) 是次数 \(d\ge3\) 的齐次多项式，在 \(\mathbb Q[X,Y]\) 中不可约，\(m\) 是非零整数。求 \(F(x,y)=m\) 的整数解，称为求解\term[Thuefangcheng]{Thue 方程}[Thue equation]。\footnote{阿克塞尔·图厄（Axel Thue，1863--1922），挪威数学家，证明了次数至少为三的二元不可约型表示给定非零整数时只有有限多组整数解。}现在给定有限素数集 \(P\) 和非零整数 \(b\)，允许右端有可变的素数幂，得到\term[ThueMahlerfangcheng]{Thue--Mahler 方程}[Thue--Mahler equation]\footnote{库尔特·马勒（Kurt Mahler，1903--1988），生于德国，后在英国、澳大利亚工作。他把有限处的逼近方法用于研究二元型取值的素因子。}
+\begin{equation}\label{n3:eq:thue-mahler-form}
+    F(x,y)=b\prod_{p\in P}p^{z_p},\qquad
+    z_p\in\mathbb Z_{\ge0},\quad (x,y)\in\mathbb Z^2,\quad \gcd(x,y)=1 .
+\end{equation}
+这里的互素条件表示只取本原整数对 \((x,y)\)。若只限制非零值 \(\lvert F(x,y)\rvert\) 的素因子属于 \(P\)，取 \(b=1\) 和 \(b=-1\) 即可。
+
+\ProseParagraphBreak
+
+令 \(a=F(1,0)\)。若 \(a=0\)，每个单项式都被 \(Y\) 整除，与不可约性矛盾。因此 \(F(X,1)\) 有次数 \(d\)，且在有理数域上不可约，否则将因子齐次化就会分解 \(F\)。在分裂域 \(L\) 中将其根记为 \(\alpha_1,\ldots,\alpha_d\)。因底域的特征为零，诸根互异。令 \(\beta_i=a\alpha_i\)。在 \(a^{d-1}F(T/a,1)\) 中，最高次项为 \(T^d\)，其余各项的分母都已消去。所以各 \(\beta_i\) 均为代数整数。在整数对 \((x,y)\) 处取值，记 \(\ell_i=ax-\beta_i y\)，便有
+\begin{equation}\label{n3:eq:thue-linear-factors}
+    \prod_{i=1}^d\ell_i=a^{d-1}F(x,y).
+\end{equation}
+于是只要 \(F(x,y)\ne0\)，各 \(\ell_i\) 都是 \(\mathcal O_L\) 中的非零元素。
+
+% 纲要位置：数论计划纲要.md，第 2846 行。
+% 纲要条目：互素因子与有限理想类
+\subsection{线性因子的理想分解}
+\label{n3:subsec:0304:02}
+
+先把 \(L\) 的全部无穷位置列入 \(T\)，再添上 \(ab\prod_{p\in P}p\) 和各根差 \(\beta_i-\beta_j\)（\(i<j\)）的素理想因子所对应的有限位置。这个集合只依赖于方程。把根差的素理想因子也列进去，是因为\hyperref[n3:subsec:0304:03]{下一小节}要用根差作系数。对式~\eqref{n3:eq:thue-mahler-form}的任一解，式~\eqref{n3:eq:thue-linear-factors}的右端在 \(T\) 外赋值为零。左端每个因子都是代数整数，赋值非负，故每个因子的赋值都为零。这说明所有 \(\ell_i\) 都是 \(L\) 的 \(T\)-单位。
+
+\ProseParagraphBreak
+
+还可以更精确地看出两个因子可能有哪些公共素理想。在 \(\mathcal O_L\) 中，理想 \((\ell_i,\ell_j)\) 包含
+\[
+   \ell_i-\ell_j=(\beta_j-\beta_i)y,\qquad
+   \beta_j\ell_i-\beta_i\ell_j=a(\beta_j-\beta_i)x .
+\]
+当 \(\gcd(x,y)=1\) 时，取整数 \(s,t\) 使 \(sx+ty=1\)。用 \(s\) 乘第二式，用 \(at\) 乘第一式，再相加，可知 \((\ell_i,\ell_j)\) 包含 \(a(\beta_j-\beta_i)\)。所以理想 \((\ell_i,\ell_j)\) 整除固定主理想 \((a(\beta_j-\beta_i))\)。在不整除这个常数的素理想处，两个因子至多有一个具有正赋值。
+
+\ProseParagraphBreak
+
+若还想用元素的幂表出 \(\ell_i\)，需先处理其中可能不是主理想的素因子。第一卷定理~6.4.3 保证 \(L\) 的类数 \(h_L\) 有限，因此每个素理想的 \(h_L\) 次幂都是主理想。对 \(T\) 中每个有限位置对应的素理想 \(\mathfrak p\)，选取一个元素 \(\pi_{\mathfrak p}\)，使 \(\mathfrak p^{h_L}=(\pi_{\mathfrak p})\)。将 \(v_{\mathfrak p}(\ell_i)\) 除以 \(h_L\)，把原指数写成 \(h_L q_{\mathfrak p}+r_{\mathfrak p}\)，其中 \(0\le r_{\mathfrak p}<h_L\)。把 \((\ell_i)\) 除以各主理想 \((\pi_{\mathfrak p})^{q_{\mathfrak p}}\) 的乘积后，剩下的理想 \(\prod_{\mathfrak p}\mathfrak p^{r_{\mathfrak p}}\) 仍是主理想。余数各有有限种取法，所以剩下的主理想也只可能有有限多个。为每个可能的剩余主理想固定一个生成元。若当前的生成元为 \(\gamma\)，则 \(\ell_i\) 与 \(\gamma\prod_{\mathfrak p}\pi_{\mathfrak p}^{q_{\mathfrak p}}\) 生成同一个主理想，故
+\[
+   \ell_i=\eta\,\gamma
+       \prod_{\mathfrak p\in T,\,\mathfrak p\nmid\infty}
+                   \pi_{\mathfrak p}^{q_{\mathfrak p}},
+       \qquad \eta\in\mathcal O_L^\times .
+\]
+这个分解把各素理想的指数拆成类数的倍数和有限种余数。下文证明有限性只需用到各 \(\ell_i\) 都是 \(T\)-单位这一性质。
+
+% 纲要位置：数论计划纲要.md，第 2847 行。
+% 纲要条目：转化为单位方程
+\subsection{三个线性因子的单位方程}
+\label{n3:subsec:0304:03}
+
+任选三个不同的根，对应的 \(\beta_i\) 记为 \(\beta_1,\beta_2,\beta_3\)。由它们得到的三个线性形式只含两个自变量，因而有线性关系。把 \(\ell_i=ax-\beta_i y\) 代入下式，就能验出 \(x\) 和 \(y\) 的系数都为零。
+\[
+    (\beta_2-\beta_3)\ell_1+
+    (\beta_3-\beta_1)\ell_2+
+    (\beta_1-\beta_2)\ell_3=0 .
+\]
+由于根互异且 \(F(x,y)\ne0\)，可除以 \((\beta_2-\beta_1)\ell_3\)，令
+\begin{equation}\label{n3:eq:thue-unit-ratios}
+    u=\frac{(\beta_2-\beta_3)\ell_1}{(\beta_2-\beta_1)\ell_3},
+    \qquad
+    v=\frac{(\beta_3-\beta_1)\ell_2}{(\beta_2-\beta_1)\ell_3}.
+\end{equation}
+所有非零根差在 \(T\) 外都是单位，各 \(\ell_i\) 也一样，故 \(u,v\in\mathcal O_{L,T}^\times\)，并且 \(u+v=1\)。这里的两个未知量均非零，自动满足非退化条件。由\cref{n3:thm:s-unit-finite}，数域 \(L\) 中只有有限多个候选对 \((u,v)\)。有理整数解给出的数对必在其中。
+
+% 纲要位置：数论计划纲要.md，第 2848 行。
+% 纲要条目：Thue–Mahler 有限性的假设
+\subsection{Thue--Mahler 有限性的假设}
+\label{n3:subsec:0304:04}
+
+上式需要三个两两不成比例的线性因子。不可约二次型只有两个因子，不能保证同样的有限性。例如对每个 \(k\ge1\)，写 \((3+2\sqrt2)^k=x_k+y_k\sqrt2\)。两边乘各自的共轭式，得到 \(x_k^2-2y_k^2=1\)，所以 \(x_k,y_k\) 互素。幂的实值严格递增，所得本原整数解有无穷多组。另一项限制是事先固定 \(P\)。若只要求 \(\lvert F(m,1)\rvert\) 的素因子属于一个可随 \(m\) 选取的集合 \(P\)，则对每个使 \(F(m,1)\ne0\) 的 \(m\)，取该值的全部素因子即可。于是这样的本原对 \((m,1)\) 有无穷多组。
+
+\begin{example}\label{n3:exm:thue-common-factor}
+    要检验互素条件的作用，可以从一个已知的本原解出发，同时放大两个坐标。对 \(F(X,Y)=X^3-2Y^3\)，已有 \(F(2,1)=6\)，所以当 \(P=\{2,3\}, b=1\) 时，\((2,1)\) 是式~\eqref{n3:eq:thue-mahler-form}的本原解。将两个坐标同乘 \(2^k\)，齐次性给出
+    \[
+       F(2^{k+1},2^k)=2^{3k}F(2,1)=2^{3k+1}3\qquad(k\ge0).
+    \]
+    这些整数对代表同一射影点 \([2:1]\)，也给出相同的 \(u,v\)。只有 \(k=0\) 时两个坐标互素。可见限制线性因子的比值后，还须恢复本原整数坐标。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2849 行。
+% 纲要条目：有限性结论的完整推导
+\subsection{Thue--Mahler 方程的本原解}
+\label{n3:subsec:0304:05}
+
+\begin{theorem}[Thue--Mahler]\label{n3:thm:thue-mahler}
+    设 \(F\in\mathbb Z[X,Y]\) 是次数 \(d\ge3\) 的二元齐次多项式，且在 \(\mathbb Q\) 上不可约。固定非零整数 \(b\) 和有限素数集 \(P\)，则式~\eqref{n3:eq:thue-mahler-form}只有有限多组本原整数坐标和非负整数指数。
+\end{theorem}
+\begin{proof}
+    由式~\eqref{n3:eq:thue-unit-ratios}及二元单位方程的有限性，比值 \(r=\ell_1/\ell_3\) 只有有限多个。对任一这样的 \(r\)，将 \(ax-\beta_1 y=r(ax-\beta_3 y)\) 移项，可得
+    \[
+       a(r-1)x=(r\beta_3-\beta_1)y .
+    \]
+    两个系数不能同时为零，因为 \(r=1\) 时 \(\beta_3-\beta_1\ne0\)。因此该方程在 \(\mathbb P^1(L)\) 中指定唯一一点 \([r\beta_3-\beta_1:a(r-1)]\)，包括 \(r=1\) 对应的 \([1:0]\)。
+
+    其中只须保留属于 \(\mathbb P^1(\mathbb Q)\) 的点。为每个这样的点选取有理坐标，清去分母，再除以最大公因数，得到一组互素整数代表 \((x_0,y_0)\)。其他整数代表都形如 \(\lambda(x_0,y_0)\)，其中 \(\lambda\in\mathbb Q^\times\)。取整数 \(s,t\) 使 \(sx_0+ty_0=1\) 可知，若 \(\lambda x_0,\lambda y_0\) 为整数，则 \(\lambda\) 也是整数。再要求新坐标互素就只有 \(\lambda=\pm1\)。每个射影点因而至多产生两组本原整数坐标。对每一组计算 \(F(x,y)/b\)，它若是仅含 \(P\) 中素因子的正整数，指数便唯一等于各 \(v_p(F(x,y)/b)\)。其余候选不产生解。
+\end{proof}
+
+\begin{corollary}[Thue]\label{n3:cor:thue-finite}
+    对上述 \(F\) 和任意固定的非零整数 \(m\)，方程 \(F(x,y)=m\) 的全部整数解只有有限多个。
+\end{corollary}
+\begin{proof}
+    对每个解取正整数 \(g=\gcd(x,y)\)，写 \((x,y)=g(x',y')\)。由齐次性，\(m=g^dF(x',y')\)，故 \(g^d\mid m\)，可选的 \(g\) 只有有限多个。固定 \(g\) 后，\((x',y')\) 是 \(P=\varnothing\)、\(b=m/g^d\) 时的本原解。由\cref{n3:thm:thue-mahler}，这样的本原解只有有限多个，乘回 \(g\) 即得结论。
+\end{proof}
+
+有限性定理保证坐标有某个上界。要逐一找全这些解，还得求出一个可以用来结束搜索的数值界。\hyperref[n3:sec:0305]{下一节}在有理单位方程中把单位写成素数幂的乘积，再用对数线性形式估计指数。

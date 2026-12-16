@@ -1,0 +1,122 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2616 至 2622 行。
+
+\section{函数族的解析导子与计数测度}
+\label{n2:sec:3301}
+
+固定奇素数 \(q\)，若要逐个计算模 \(q\) 的非主特征的中心值，必须算出 \(q-2\) 个数。模数增大时，除了要算的值变多，近似函数方程中每个值所需的和也会变长。对于模形式，即使层固定，权或谱参数的变化也会影响求和长度。解析导子把有限导子和无穷处的 Gamma 参数合起来，便于比较不同 \(L\) 函数在给定高度所需的求和长度。
+
+\subsection{解析导子的局部参数}
+\label{n2:subsec:3301:01}
+
+设完成函数在酉规范下写成
+\[
+ \Lambda(s)=Q^{s/2}\prod_{j=1}^d\Gamma_{\mathbb R}(s+\mu_j)L(s),
+ \qquad \Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2).
+\]
+这里 \(Q\) 是有限导子；对 \(\mathbb Q\) 上的本原 Dirichlet 特征，它等于特征的导子。复 Gamma 因子可按倍乘公式拆成两个实 Gamma 因子，拆开后的个数 \(d\) 称为次数。沿用式~\eqref{n2:eq:2603:conductor}，在 \(s=1/2+it\) 取
+\begin{equation}\label{n2:eq:3301:conductor}
+ \mathcal C(t)=Q\prod_{j=1}^{d}\bigl(1+|1/2+it+\mu_j|\bigr)
+\end{equation}
+作为解析导子的尺度。每个括号中的 \(1\) 保证即使 \(1/2+it+\mu_j=0\)，该因子也至少为一。若 \(d\) 固定，把各括号中的 \(1\) 换成 \(2\) 只改变相差有界的因子，因为每一项的比都在 \(1\) 与 \(2\) 之间。
+
+\begin{example}\label{n2:exm:3301:primitive}
+ 写 \(\mathcal X_q=\{\chi\bmod q:\chi\ne\chi_0\}\)，其中 \(q\) 是奇素数，\(\chi_0\) 为主特征。由\cref{n2:thm:dirichlet-inducing-primitive}，每个成员都是本原特征，因为导子是 \(q\) 的因子，而从模一诱导的只有 \(\chi_0\)。令 \(\chi(-1)=(-1)^a\)，\(a\in\{0,1\}\)，则 \(d=1,\ Q=q,\ \mu_1=a\)。在中心，偶特征的解析导子为 \(3q/2\)，奇特征的为 \(5q/2\)。二者都与 \(q\) 同阶。在临界线的任意高度，\(\mathcal C_\chi(t)\asymp q(1+|t|)\)，比较常数与奇偶性无关。主特征的本原导子则为一，其级数是 \((1-q^{-s})\zeta(s)\)。
+\end{example}
+
+\subsection{三类函数族的导子变化}
+\label{n2:subsec:3301:02}
+
+先看固定的 \(\zeta(s)\)。令 \(T\le t\le2T,\ T\ge2\)，式~\eqref{n2:eq:3301:conductor} 给出 \(\mathcal C(t)\asymp T\)。此时求平均，是在同一个函数上移动取值点。在 \(\mathcal X_q\) 中则可把取值点固定于 \(1/2\)，改换特征。两次平均都有一个趋于无穷的参数，对 \(\zeta\) 沿高度积分，对 \(\mathcal X_q\) 则逐个特征相加。
+
+ \ProseParagraphBreak
+
+谱参数也会改变导子。取层一、权零的非零 Hecke--Maass 尖点形式 \(u\)，设其关于虚轴反射为偶，Laplace 本征值为 \(1/4+r^2\)，\(r\in\mathbb R\)。在式~\eqref{n2:eq:3103:maass-fourier} 中令 \(x=0\)，第 \(n\) 和第 \(-n\) 项的贡献相等。计算 \(u(iy)\) 的 Mellin 积分时，将它乘以 \(y^{s-1/2}\)，与 Fourier 展开中的 \(\sqrt y\) 合起来恰得 \(y^s\)。每个正频率所需的积分为
+\[
+ \int_0^\infty K_{ir}(2\pi ny)y^{s}\frac{\mathrm dy}{y}
+   =\frac{n^{-s}}4\,
+         \Gamma_{\mathbb R}(s+ir)\Gamma_{\mathbb R}(s-ir)
+ \qquad(\Re s>0).
+\]
+为验证常数，用\secref{n2:sec:3103}的积分定义写
+\(K_{ir}(x)=\tfrac12\int_0^\infty e^{-x(v+v^{-1})/2}v^{ir}\,\mathrm dv/v\)。
+先对 \(y\) 作 Gamma 积分，得到 \(\Gamma(s)(\pi n)^{-s}\) 乘以
+\(\tfrac12\int_0^\infty v^{s+ir}(1+v^2)^{-s}\,\mathrm dv/v\)。
+令 \(w=v^2\)，后一积分成为 \(\tfrac14 B((s+ir)/2,(s-ir)/2)\)。当 \(\Re s>0\) 时，同样的积分取绝对值仍有限，故换序成立。
+
+\ProseParagraphBreak
+
+要对所有频率逐项积分，先估计 Fourier 系数。由\secref{n2:sec:3103}的尖点衰减，\(u\) 在基本域上有界，因而在整个上半平面上有界。取 \(c>0\) 充分大，使 \(K_{ir}(2\pi c)\ne0\)。在高度 \(y=c/n\) 取第 \(n\) 个 Fourier 系数，得
+\[
+ \sqrt{c/n}\,|\rho(n)K_{ir}(2\pi c)|
+    \le \sup_{z\in\mathbb H}|u(z)|,
+ \qquad |\rho(n)|\ll_u\sqrt n .
+\]
+据\subsecref{n2:subsec:3103:05}的 Hecke 关系，\(n>0\) 时有 \(\rho(n)=\rho(1)\lambda(n)\)。若 \(\rho(1)=0\)，由偶性，负频率的系数也全为零，与 \(u\ne0\) 矛盾。
+
+\ProseParagraphBreak
+
+记 \(L(s,u)=\sum_{n\ge1}\lambda(n)n^{-s}\)。由积分表示得 \(|K_{ir}(x)|\le K_0(x)\)。当 \(\Re s>3/2\) 时，各项绝对值的积分之和由常数倍的 \(\sum_{n\ge1}\sqrt n\,n^{-\Re s}\) 控制，故
+\[
+ \int_0^\infty u(iy)y^{s-1/2}\,\frac{\mathrm dy}y
+   =\frac{\rho(1)}2\,
+     \Gamma_{\mathbb R}(s+ir)\Gamma_{\mathbb R}(s-ir)L(s,u).
+\]
+由 \(u(i/y)=u(iy)\) 及尖点衰减，左端在 \(s\) 的每个紧集上一致绝对收敛，定义整函数。换元 \(y\mapsto1/y\) 即知它在 \(s\mapsto1-s\) 下不变。由此读出有限导子为一，两个无穷参数分别为 \(ir,-ir\)，故
+\[
+ \mathcal C_r(t)\asymp(1+|t+r|)(1+|t-r|).
+\]
+例如 \(r\ge2\) 时，在 \(t=0\) 两个因子都与 \(r\) 同阶，导子与 \(r^2\) 同阶。取 \(t=r\) 时，上式右边的第二个因子等于一，导子只与 \(r\) 同阶。若取值高度也在移动，两个 Gamma 因子的参数就要分别保留。
+
+\subsection{中心点的酉归一化}
+\label{n2:subsec:3301:03}
+
+在比较不同权的全纯新形式之前，要把各自的对称中心移到同一个点。设 \(f\) 权为 \(k\ge2\)、原始层为 \(N\)、首项为一，在算术变量 \(v\) 下写
+\(L(f,v)=\sum_{n\ge1}a_f(n)n^{-v}\)。令 \(h=(k-1)/2\)，置
+\[
+ L_{\mathrm u}(f,s)=L(f,s+h)
+       =\sum_{n\ge1}\lambda_f(n)n^{-s},\qquad
+ \lambda_f(n)=a_f(n)n^{-h}.
+\]
+函数方程把 \(f\) 的完成函数在 \(v\) 处的值与对偶形式在 \(k-v\) 处的值联系起来。由于 \(k-(s+h)=1-s+h\)，所以算术中心 \(k/2\) 恰好对应于酉中心 \(1/2\)。平移也改变了 Gamma 因子。由\subsecref{n2:subsec:2603:02}，两个实 Gamma 参数分别是 \(h,h+1\)。因此
+\[
+ \mathcal C_f(t)
+ =N(1+|k/2+it|)(1+|k/2+1+it|)
+ \asymp N(k+|t|)^2 .
+\]
+例如取权十二的模判别式 \(\Delta\)，平均时所用的 \(L_{\mathrm u}(\Delta,1/2)\) 就是 \(L(\Delta,6)\)。若先把系数除以 \(n^{11/2}\)，又把新级数的变量取为 \(6\)，实际算到的会是 \(L(\Delta,23/2)\)。取值点和系数平移应在同一个等式中确定。
+
+\subsection{有限族上的加权平均}
+\label{n2:subsec:3301:04}
+
+给定有限集 \(\mathcal F\)，为每个成员 \(f\) 指定非负权 \(w_f\)，设总权 \(W=\sum_{f\in\mathcal F}w_f>0\)。记
+\[
+ \mathbb E_w A=\frac1W\sum_{f\in\mathcal F} w_f A(f),\qquad
+ \mathbb P_w(S)=\frac1W\sum_{f\in S} w_f\quad(S\subseteq\mathcal F).
+\]
+每个权都取一便是按个数平均。在 \(\mathcal X_q\) 上采用这个选择，总权为 \(q-2\)，简记平均为 \(\mathbb E_q\)。模 \(q\) 的单位群循环，故有一个特征在 \(-1\) 上取 \(-1\)。乘以它就把偶特征和奇特征一一配对。删去偶的主特征后，剩下 \((q-3)/2\) 个偶特征和 \((q-1)/2\) 个奇特征。分组求平均时以各组的成员数为分母。若 \(q=3\)，仅剩一个奇特征。
+
+\begin{example}\label{n2:exm:3301:two-primes}
+ 把模 \(5\) 与模 \(7\) 的两族放在一起。若每个特征计一次，所得 \(3+5=8\) 个特征中恰有 \(1+2=3\) 个偶特征，比例为 \(3/8\)。若先在每个模数内求比例，再给两个模数相同的权，则结果为 \(\tfrac12(1/3+2/5)=11/30\)。两种平均的差异来自给模 \(7\) 的五个成员分配了多少总权。对于由 Petersson 公式产生的范数权，同样须先说明比例是按什么测度计算的。
+\end{example}
+
+若要把加权的结论转成个数，可以直接比较每个成员的权重。假设 \(w_f\le B W/|\mathcal F|\) 对所有 \(f\) 成立。把这个界只在 \(S\) 上相加并除以 \(W\)，便得 \(|S|/|\mathcal F|\ge\mathbb P_w(S)/B\)。因此由谱平均得到个数比例时，这个比较中的 \(B\) 也须随族追踪。
+
+\subsection{固定导子区间内的一致估计}
+\label{n2:subsec:3301:05}
+
+设族中各成员满足 \(H\le\mathcal C_f(t)<2H\)。若每个 \(A_f\) 都用 \(B_f\) 近似，且有共同的误差界，平均以后还能保留这个界。具体说，若 \(|A_f-B_f|\le K H^{-\delta}\) 且 \(K,\delta>0\) 与成员和 \(H\) 无关，则由三角不等式得
+\[
+ \bigl|\mathbb E_w A-\mathbb E_w B\bigr|\le K H^{-\delta}.
+\]
+对于未经归一化的和，右边则是 \(W K H^{-\delta}\)。\hyperref[n2:sec:3302]{下节}将据此估计截断 Dirichlet 级数后再平均所产生的误差。
+
+\ProseParagraphBreak
+
+此外，沿竖线作 Mellin 积分时还要略微移动高度。对任意实数 \(u\) 和复数 \(z\)，有 \(1+|z+iu|\le(1+|z|)(1+|u|)\)。把 \(z\) 换成 \(z+iu\)，再把 \(u\) 换成 \(-u\)，即可得到反向界。对每个 Gamma 参数分别应用两次不等式，便有
+\begin{equation}\label{n2:eq:3301:shift}
+ (1+|u|)^{-d}\mathcal C_f(t)
+ \le \mathcal C_f(t+u)
+ \le (1+|u|)^d\mathcal C_f(t).
+\end{equation}
+其中只出现次数 \(d\)。这一步控制导子的移动；为了移动近似函数方程的积分线，还需要知道 Gamma 因子的极点在哪里，以及 Dirichlet 系数随成员怎样增长。

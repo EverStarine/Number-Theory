@@ -1,0 +1,84 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 5.1 Dirichlet 特征的导子
+% 纲要位置：数论计划纲要.md，第 1470 行。
+
+\section{Dirichlet 特征的导子}
+\label{n2:sec:0501}
+
+设 \(m\) 为正整数，\((r,m)=1\)。要在求和中选出满足 \(n\equiv r\pmod m\) 的项，可以把这个剩余类的示性函数写成若干个 Dirichlet 特征的线性组合。每个特征都是完全乘法函数，因而可以分别对相应的 Dirichlet 级数作 Euler 乘积分解。
+
+\ProseParagraphBreak
+
+章首从模 \(4\) 改到模 \(12\) 时，只要知道某个模 \(12\) 的单位在模 \(4\) 下的剩余类，便能确定它的特征值。给定一个模 \(m\) 的特征，怎样找出确定它在模 \(m\) 的单位上取值所需的最小模数？找到它以后，就能分清哪些 Euler 因子是因扩大模数而删去的。
+
+% 纲要位置：数论计划纲要.md，第 1472 行。
+\subsection{有限单位群的对偶}
+\label{n2:subsec:0501:01}
+
+设 \(m\ge1\) 为整数，记 \(U_m=(\mathbb Z/m\mathbb Z)^\times\)，约定 \(U_1\) 为只有一个元素的群。将群同态 \(\chi:U_m\to\mathbb C^\times\) 作周期延拓，并在与 \(m\) 不互素的整数处取零，所得函数称为模 \(m\) 的\term[Dirichlettezheng]{Dirichlet 特征}[Dirichlet character]。特别地，模 \(1\) 的特征在每个整数上都等于 \(1\)。由有限群的阶可知，单位处的值是单位根，故 \(\bar\chi(u)=\chi(u)^{-1}\)。零延拓保持完全乘法性：若 \(ab\) 与 \(m\) 不互素，至少一个因子与 \(m\) 不互素；其余情况就是群同态的乘法律。反过来，周期为 \(m\)（未必最小）、完全乘法、在 \(1\) 处取 \(1\) 且在非单位处取零的函数，限制到 \(U_m\) 就是一个群特征。确实，若 \(u,v\) 是一对互逆的剩余类，则 \(\chi(u)\chi(v)=\chi(1)=1\)，所以在单位类上的取值均非零。
+
+\ProseParagraphBreak
+
+单位处恒等于 \(1\) 的特征称为模 \(m\) 的\term[zhutezheng]{主特征}[principal character]，记作 \(\chi_{0,m}\)。全体模 \(m\) 特征在单位群上逐点相乘，构成对偶群 \(\widehat U_m\)。由\cref{n2:prop:finite-character-dual}，其阶为 \(\varphi(m)\)。具体地，在一个阶为 \(d\) 的循环直因子上，只需把生成元送到任一 \(d\) 次单位根，再将各因子的取值相乘。这个构造在单位群不循环时同样适用。
+
+% 纲要位置：数论计划纲要.md，第 1473 行。
+\subsection{特征正交和奇偶性}
+\label{n2:subsec:0501:02}
+
+对整数 \(r,b\)，若 \((r,m)=1\)，则
+\begin{equation}\label{n2:eq:dirichlet-class-projector}
+ \mathbf1_{b\equiv r\bmod m}=
+ \frac1{\varphi(m)}\sum_{\chi\in\widehat U_m}\overline{\chi(r)}\,\chi(b).
+\end{equation}
+当 \(b\) 也是单位时，这是式\eqref{n2:eq:finite-character-orthogonality}的第二条在 \(U_m\) 上对 \(b,r\) 的应用；若 \(b\) 是非单位，各项均为零。另一方向的正交关系是
+\[
+ \sum_{b\bmod m}\chi(b)\overline{\psi(b)}
+      =\begin{cases}\varphi(m),&\chi=\psi,\\0,&\chi\ne\psi.\end{cases}
+\]
+事实上，去掉非单位后即在 \(U_m\) 上对 \(\chi\bar\psi\) 求和。若该特征非平凡，取一个特征值不为 \(1\) 的单位重新排列求和，便知总和为零。
+
+\ProseParagraphBreak
+
+由于 \((-1)^2=1\)，\(\chi(-1)=(-1)^a\) 唯一确定一个 \(a\in\{0,1\}\)。当 \(a=0\) 时称 \(\chi\) 为\term[outezheng]{偶特征}[even character]，当 \(a=1\) 时称为\term[jitezheng]{奇特征}[odd character]。若 \(m>2\)，则 \(-1\ne1\) 在 \(U_m\) 中成立，正交关系给出 \(\sum_{\chi}\chi(-1)=0\)，所以两种各占一半。\(m=1,2\) 时只有偶的主特征。
+
+\begin{example}\label{n2:exm:dirichlet-parity-eight}
+	模 \(8\) 的单位群由相互独立的两个二阶元 \(-1,5\) 生成，\(3\equiv-5\pmod8\)。指定 \(\chi(-1)=u,\ \chi(5)=v\)，其中 \(u,v\) 各取 \(1\) 或 \(-1\)。每对符号给出一个特征，这样就得到了全部四个特征。在 \(1,3,5,7\) 上，其值依次为 \(1,uv,v,u\)。例如 \(u=1,\ v=-1\) 时，\(1,7\) 处取正值，\(3,5\) 处取负值；虽然特征是偶的，它仍能区分两个同余于 \(1\bmod4\) 的数 \(1,5\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1474 行。
+\subsection{本原特征与导子}
+\label{n2:subsec:0501:03}
+
+对 \(m\) 的每个正因子 \(d\)，记 \(\rho_{m,d}:U_m\to U_d\) 为自然约化。该映射是满射。给定模 \(d\) 的一个单位，要求代表整数保留这个剩余类，并在每个 \(p\mid m,\ p\nmid d\) 处同余于 \(1\bmod p\)，用中国剩余定理即可得到一个模 \(m\) 的单位。
+
+\ProseParagraphBreak
+
+若 \(\chi|_{U_m}=\psi\circ\rho_{m,d}\)，就称模 \(m\) 的 \(\chi\) 由模 \(d\) 的 \(\psi\) \term[youdaotezheng]{诱导}[induction of a character]。对给定的 \(d\)，满射性保证这样的 \(\psi\) 至多有一个。它存在当且仅当 \(\chi\) 在约化的核上恒为 \(1\)。事实上，两个单位在同一纤维内等价于它们的商在核中，故该条件恰好保证 \(\chi\) 在每个纤维上取同一个值。当 \(m>1\) 时，由\secref{n2:sec:0302}中的本原性判据，\(\chi\) 本原当且仅当对 \(m\) 的每个真因子 \(d\)，\(\chi\) 都不由模 \(d\) 的特征诱导。模 \(1\) 的唯一特征也按此约定视为本原特征。
+
+\begin{theoremdefinition}\label{n2:thm:dirichlet-inducing-primitive}
+	设 \(\chi\) 是模 \(m\) 的 Dirichlet 特征。存在唯一的 \(f\mid m\) 及唯一的模 \(f\) 本原特征 \(\chi^*\) 诱导 \(\chi\)。对每个 \(d\mid m\)，\(\chi\) 来自模 \(d\) 当且仅当 \(f\mid d\)。这个 \(f\) 称为 \(\chi\) 的\term[Dirichlettezhengdaozi]{导子}[conductor of a Dirichlet character]。
+\end{theoremdefinition}
+\begin{proof}
+	写 \(m=\prod_{p\mid m}p^{e_p}\)。由中国剩余定理，\(U_m\) 是各个 \(U_{p^{e_p}}\) 的直积，故 \(\chi\) 唯一地写成各因子上的 \(\chi_p\) 的乘积。对每个 \(p\mid m\)，在 \(0\le j\le e_p\) 中取最小的 \(j_p\)，使 \(\chi_p\) 在 \(U_{p^{e_p}}\to U_{p^j}\) 的核上恒为 \(1\)。最大候选值 \(j=e_p\) 总是可行，\(j=0\) 对应到平凡群的映射。每将 \(j\) 增大 \(1\)，新的核都包含在原来的核中，故可行的正是 \(j_p\le j\le e_p\)。
+
+	令 \(f=\prod_{p\mid m}p^{j_p}\)。对任一 \(d\mid m\)，到 \(U_d\) 的约化核也是上述各局部核的直积，因而 \(\chi\) 通过 \(U_d\) 分解，当且仅当 \(v_p(d)\ge j_p\) 对每个 \(p\mid m\) 成立。这证明了整除判据，且满射性保证模 \(f\) 的特征 \(\chi^*\) 唯一。若它来自 \(f\) 的真因子，则 \(\chi\) 也来自该真因子，与判据矛盾。反之，由任何本原特征诱导时，该特征的模数 \(d\) 必为 \(f\) 的倍数；通过 \(U_f\) 拉回到 \(U_d\) 的特征也诱导 \(\chi\)，由唯一性及本原性得 \(d=f\)。对 \(m=1\)，两处乘积均为空，结论给出 \(f=1\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:dirichlet-conductor-72}
+	取 \(72=8\cdot9\)，以便在两个素数处各试一种降模情形。按上一例取模 \(8\) 的偶特征 \(\alpha\)，使 \(\alpha(5)=-1\)。因为 \(5\equiv1\bmod4\)，且 \(\alpha(5)\ne\alpha(1)\)，所以它不能降到模 \(4\)，导子为 \(8\)。在模 \(9\) 处，取由模 \(3\) 的非主特征诱导的 \(\beta\)。它在 \(1\bmod3\) 的单位上取 \(1\)，在 \(2\bmod3\) 的单位上取 \(-1\)，故导子为 \(3\)。通过 \(U_{72}=U_8\times U_9\) 将这两个特征相乘，所得特征的导子为 \(8\cdot3=24\)。在 \(-1\) 处，\(\alpha\) 取 \(1\)，\(\beta\) 取 \(-1\)，所以乘积是奇特征。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1475 行。
+\subsection{诱导特征的 Euler 因子}
+\label{n2:subsec:0501:04}
+
+若模 \(m\) 的 \(\chi\) 由模 \(f\) 的本原特征 \(\chi^*\) 诱导，整数上的关系是 \(\chi(n)=\chi^*(n)\chi_{0,m}(n)\)。在 \(\Re s>1\) 内定义其\term[DirichletLhanshu]{Dirichlet \(L\) 函数}[Dirichlet \(L\)-function]为 \(L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}\)。\symidx{\(L(s,\chi)\)：Dirichlet 特征的 \(L\) 函数}因 \(|\chi(n)|\le1\)，可以在这里应用\cref{n2:thm:dirichlet-euler}。对 \(p\nmid m\)，两个特征的 Euler 因子相同；对 \(p\mid f\)，两边都取因子 \(1\)；只在 \(p\mid m,\ p\nmid f\) 时需要从本原乘积中删去相应的 Euler 因子。于是
+\begin{equation}\label{n2:eq:induced-l-bad-factors}
+ L(s,\chi)=L(s,\chi^*)\prod_{\substack{p\mid m\\p\nmid f}}
+             \bigl(1-\chi^*(p)p^{-s}\bigr).
+\end{equation}
+素数 \(p\) 在 \(m\) 中出现的次数不影响这个修正。例如，上一例中 \(72\) 与 \(24\) 的素因子相同，两个 \(L\) 函数也就相同。等式所用的本原乘积与有限因子也见\cite[式~(25.15.2)、(25.15.4)]{DLMF-Zeta}。
+
+\ProseParagraphBreak
+
+以模 \(4\) 的奇特征 \(\chi_4\) 为例。在模 \(12\) 的单位处沿用其取值，就要再删去所有 \(3\) 的倍数。因为 \(\chi_4(3)=-1\)，新函数为 \((1+3^{-s})L(s,\chi_4)\)。若再将模数改为 \(36\)，导子仍为 \(4\)，同一个因子只删一次。

@@ -1,0 +1,192 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 2.5 有限域与 Frobenius
+% 纲要位置：数论计划纲要.md，第 184 行。
+
+\section{有限域与 Frobenius}
+\label{n1:sec:0205}
+
+模 \(2\) 的剩余类环是一个域，其中 \(0,1\) 是全部元素。能不能用四个元素组成一个域？模 \(4\) 的剩余类虽然有四个，但 \([2]_4^2=[0]_4\)。如果 \([2]_4\) 有乘法逆元，两边乘以这个逆元，便会得到 \([2]_4=[0]_4\)，矛盾。
+
+\ProseParagraphBreak
+
+另一种构造从 \(\mathbb F_2\) 出发。多项式 \(X^2+X+1\) 在 \(0,1\) 处都不为零，可以添加一个新元素 \(\alpha\) 作为它的根。这样在 \(\mathbb F_2\) 原有的 \(0,1\) 之外，就有了 \(\alpha\) 和 \(1+\alpha\)。相乘时，反复用 \(1+\alpha\) 代替 \(\alpha^2\)，就能把所得的积写成 \(u+v\alpha\) 的形式，其中 \(u,v\in\mathbb F_2\)。下面用多项式的带余除法定义这些新元素，并证明每个非零元素都有逆元。
+
+% 纲要位置：数论计划纲要.md，第 186 行。
+\subsection{不可约多项式与单扩张}
+\label{n1:subsec:0205:01}
+
+若域 \(L\) 含有子域 \(K\)，就称 \(L\) 为 \(K\) 的\term[yukuozhang]{域扩张}[field extension]，记作 \(L/K\)。把 \(L\) 中的加法当作向量加法，只用 \(K\) 中的元素作标量，则 \(L\) 是一个 \(K\) 向量空间。若它有一组有限的基 \(v_1,\ldots,v_m\)，每个元素便能唯一写成 \(c_1v_1+\cdots+c_mv_m\)，其中 \(c_i\in K\)。这时称 \(L/K\) 为有限扩张，维数 \(m=[L:K]\) 称为扩张的\term[kuozhangcishu]{次数}[degree]。例如，若 \(K\) 有 \(q\) 个元素，每个坐标 \(c_i\) 有 \(q\) 种取值，所以 \(L\) 有 \(q^m\) 个元素。\symidx{\([L:K]\)：域扩张的次数}
+
+\ProseParagraphBreak
+
+设 \(K\) 为域。若 \(K[X]\) 中的多项式 \(f\) 次数为正，而且每当 \(f=gh\)（\(g,h\in K[X]\)）时，\(g,h\) 中至少有一个是非零常数，就称 \(f\) 为\term[bukeyueduoxiangshi]{不可约多项式}[irreducible polynomial]。仿照整数的同余关系，若 \(f\) 整除 \(g-h\)，就称 \(g,h\) 模 \(f\) 同余，记作 \(g\equiv h\bmod f\)。把代表元相加、相乘后取模 \(f\) 的剩余类，就定义了剩余类的加法和乘法，因为更换代表元只会使和与积改变 \(f\) 的倍数。所得商环记作 \(K[X]/(f)\)。
+
+\begin{proposition}\label{n1:prop:irreducible-polynomial-quotient}
+	设 \(f\in K[X]\) 是域 \(K\) 上次数为 \(d\) 的不可约多项式。商环 \(L=K[X]/(f)\) 是一个域。常数多项式 \(c\in K\) 对应的剩余类 \([c]\) 组成 \(L\) 的一个子域，按 \(c\mapsto[c]\) 可将它与 \(K\) 等同。令 \(\alpha\) 为 \(X\) 的剩余类，则 \(f(\alpha)=0\)，且 \(1,\alpha,\ldots,\alpha^{d-1}\) 是 \(L\) 在 \(K\) 上的一组基。
+\end{proposition}
+
+\begin{proof}
+	在 \(K[X]\) 中，可以用带余除法求模 \(f\) 的代表元。若当前多项式的次数不小于 \(d=\deg f\)，就用 \(f\) 的首项去除它的首项，得到一个单项式，再减去这个单项式与 \(f\) 的乘积。这样消掉最高次项，反复做便得到零或次数小于 \(d\) 的余数。两个这样的余数若代表同一个类，它们的差就是 \(f\) 的倍数。这个差若非零，次数却小于 \(d\)，所以两个余数必相等。
+
+	现在证明每个非零类都有逆元。设 \(g\) 是一个非零类的次数小于 \(d\) 的代表元。仿照在整数中找 Bézout 等式，从非零的多项式组合 \(ug+vf\)（\(u,v\in K[X]\)）中取次数最小的一个 \(h\)。用 \(h\) 除 \(g\)，所得余数是 \(g\) 减去 \(h\) 的某个倍数，因而仍是这种组合。它的次数比 \(h\) 小，只能为零。用 \(h\) 除 \(f\) 同理，因此 \(h\) 同时整除 \(g,f\)。又因 \(f\) 不可约且 \(\deg h\le\deg g<d\)，\(h\) 是非零常数。把原组合除以这个常数，便得到 \(u_0g+v_0f=1\)。取模 \(f\) 的剩余类，\(u_0\) 的类便是 \(g\) 的类的逆元。
+
+	非零常数的次数小于 \(d\)，因此常数映入 \(L\) 时保持互异。\(f(\alpha)\) 是 \(f(X)\) 的剩余类，故等于零。次数小于 \(d\) 的代表元恰好给出 \(1,\alpha,\ldots,\alpha^{d-1}\) 的唯一线性组合。
+\end{proof}
+
+给定域扩张 \(L/K\) 和元素 \(a\in L\)，记 \(K(a)\) 为 \(L\) 中包含 \(K\) 和 \(a\) 的最小子域，也就是所有含 \(K\) 和 \(a\) 的子域的交。像 \(K(a)/K\) 这样由一个元素生成的扩张称为\term[dankuozhang]{单扩张}[simple extension]。如果 \(a\) 是 \(K\) 上某个非零多项式的根，怎样把 \(K(a)\) 写成前面构造的商环？我们先在所有以 \(a\) 为根的非零多项式中选一个次数最低的。为排除相差一个非零常数倍的情形，要求最高次项的系数为 \(1\)，这样的多项式称为首一多项式。
+
+\begin{theoremdefinition}\label{n1:lem:evaluation-at-algebraic-element}
+	设 \(L/K\) 为域扩张，\(a\in L\)，并有一个非零多项式 \(P\in K[X]\) 使 \(P(a)=0\)。在 \(K[X]\) 中以 \(a\) 为根的首一多项式中，有唯一的次数最小者 \(h\)，称为 \(a\) 在 \(K\) 上的\term[zuixiaoduoxiangshi]{最小多项式}[minimal polynomial]。它在 \(K[X]\) 中不可约，并且整除每个满足 \(g(a)=0\) 的 \(g\in K[X]\)。代入 \(a\) 给出 \(K[X]/(h)\) 到 \(K(a)\) 的域同构，故 \([K(a):K]=\deg h\)。
+\end{theoremdefinition}
+\begin{proof}
+	把 \(P\) 除以首项系数即可得到一个候选者。取次数最小者 \(h\)，其次数为正，因为非零常数在 \(a\) 处不为零。任给 \(g\in K[X]\) 使 \(g(a)=0\)，用 \(h\) 去除 \(g\)，余数也在 \(a\) 处为零；若余数非零，把它化成首一多项式就与最小性矛盾。因此 \(h\mid g\)，特别地，同次数的首一候选者只能是 \(h\)。若 \(h\) 分解为两个正次数因子，在域 \(L\) 中代入 \(a\) 后，至少一个因子为零，同样与最小性矛盾。
+
+	由于 \(h(a)=0\)，同一剩余类的代表元在 \(a\) 处取值相同，而被送到零的恰是 \(h\) 的倍数。因此 \([g]\mapsto g(a)\) 是单射，并且保持加法、乘法及单位元。由\cref{n1:prop:irreducible-polynomial-quotient}，它的定义域是域，像也是子域。这个像含 \(K\) 和 \(a\)，又由多项式在 \(a\) 处的值组成，故恰为 \(K(a)\)。由同一命题，商环 \(K[X]/(h)\) 在 \(K\) 上的维数等于 \(\deg h\)，故 \([K(a):K]=\deg h\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:field-four-elements}
+	多项式 \(X^2+X+1\) 在 \(\mathbb F_2\) 中代入 \(0\) 或 \(1\) 都得到 \(1\)，没有一次因子，因而不可约。令 \(\alpha\) 为 \(X\) 在域 \(\mathbb F_2[X]/(X^2+X+1)\) 中的剩余类。这个域的四个元素是
+	\[
+		0,\quad 1,\quad \alpha,\quad 1+\alpha.
+	\]
+	关系 \(\alpha^2=1+\alpha\) 决定了乘法。例如 \(\alpha(1+\alpha)=\alpha+\alpha^2=1\)，所以 \(\alpha\) 和 \(1+\alpha\) 互为逆元。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 187 行。
+\subsection{有限域的阶与同构分类}
+\label{n1:subsec:0205:02}
+
+设一个域有 \(q\) 个元素。它的乘法群有 \(q-1\) 个元素，所以由\cref{n1:thm:lagrange-finite-group}，非零元素 \(u\) 都满足 \(u^{q-1}=1\)。两边乘以 \(u\)，得到 \(u^q=u\)，这个等式对 \(u=0\) 也成立。因此，域中的每个元素都是 \(X^q-X\) 的根。要构造一个含 \(q\) 个元素的域，可以先把 \(X^q-X\) 的根逐个添到一个扩域中，再证明这些根在该扩域里组成一个子域。
+
+\begin{theorem}[有限域的分类]\label{n1:thm:finite-field-classification}
+	任何有限域的元素个数都是素数幂。对每个素数 \(p\) 和每个正整数 \(n\)，都存在含 \(p^n\) 个元素的域，而且任意两个这样的域之间都有一个固定素域 \(\mathbb F_p\) 的同构。记 \(\mathbb F_{p^n}\) 为一个含 \(p^n\) 个元素的域。
+\end{theorem}
+
+\begin{proof}
+	设 \(L\) 是有限域。在 \(0,1_L,2\cdot1_L,3\cdot1_L,\ldots\) 中必有两项相同，相减便知有正整数 \(c\) 使 \(c\cdot1_L=0\)。这样的 \(c\) 中最小的一个称为域的\term[tezheng]{特征}[characteristic]。它大于 \(1\)，因为 \(1_L\ne0\)。若 \(c=ab\)，其中 \(1<a,b<c\)，则两个非零元素 \(a\cdot1_L\) 和 \(b\cdot1_L\) 的积为零，矛盾。因此 \(c=p\) 是素数。将 \(k\) 除以 \(p\) 取余可知，\(k\cdot1_L=0\) 当且仅当 \(p\mid k\)。于是 \([k]_p\mapsto k\cdot1_L\) 将 \(\mathbb F_p\) 同构到 \(L\) 的一个子域。它含于 \(L\) 的每个子域中，称为 \(L\) 的\term[suyu]{素域}[prime field]。由于 \(L\) 有限，可以逐个选取线性无关的元素，直到它们张成 \(L\)。令 \(n=[L:\mathbb F_p]\)，按基展开可得 \(|L|=p^n\)。
+
+	给定 \(p,n\)，令 \(P(X)=X^{p^n}-X\in\mathbb F_p[X]\)。先在 \(\mathbb F_p\) 上选取 \(P\) 的一个正次数因子 \(f\)，使它的次数最小。\(f\) 不可约，否则再分解就会得到次数更小的正次数因子。若 \(f\) 是一次多项式，它的根已经在当前域中。否则，用\cref{n1:prop:irreducible-polynomial-quotient}构造一个含有 \(f\) 的一个根的扩域。由于 \(f\) 整除当前多项式，也可以从当前多项式中除去与这个根对应的一次因子。再对所得的商重复这一步。每次除去一个一次因子，经过有限次便得到一个扩域 \(E\)，使 \(P\) 在 \(E[X]\) 中可以分解为一次因子的乘积。
+
+	因为 \(E\) 含有 \(\mathbb F_p\)，它的特征是 \(p\)，所以 \(P'(X)=-1\)。若某根 \(a\) 重复出现，则 \((X-a)^2\mid P\)，进而 \(P'(a)=0\)，矛盾。因此 \(P\) 在 \(E\) 中恰有 \(p^n\) 个不同的根。
+
+	在特征 \(p\) 的域中，二项式定理给出 \((u+v)^p=u^p+v^p\)，因为中间各项的二项式系数都被 \(p\) 整除。于是取 \(p\) 次幂保持加法与乘法，取 \(p^n\) 次幂也保持这两种运算。满足 \(u^{p^n}=u\) 的元素含 \(0,1\)，对加、减、乘封闭。若 \(u\ne0\) 也满足这个等式，则 \((u^{-1})^{p^n}=(u^{p^n})^{-1}=u^{-1}\)。所以 \(P\) 的根在 \(E\) 中组成一个含 \(p^n\) 个元素的子域。
+
+	最后证明同构意义下的唯一性。设 \(L,L'\) 都有 \(q=p^n\) 个元素，把各自的素域按 \(k\cdot1_L\mapsto k\cdot1_{L'}\) 对应起来。由\cref{n1:thm:lagrange-finite-group}，每个非零元素的 \(q-1\) 次幂为 \(1\)，所以 \(P=X^q-X\) 在两域中都分解为 \(q\) 个互异的一次因子。由\cref{n1:thm:finite-field-subgroup-cyclic}，可取 \(L^\times\) 的一个生成元 \(\gamma\)。由于每个非零元素都是 \(\gamma\) 的幂，有 \(\mathbb F_p(\gamma)=L\)。
+
+	设 \(h\) 为 \(\gamma\) 在 \(\mathbb F_p\) 上的最小多项式。由\cref{n1:lem:evaluation-at-algebraic-element}，\(h\mid P\)，且 \(\mathbb F_p[X]/(h)\cong L\)。在 \(L'\) 中，\(P/h\) 的次数小于 \(q\)，不能在全部 \(q\) 个元素上为零。取一点 \(\beta\) 使 \((P/h)(\beta)\ne0\)，由 \(P(\beta)=0\) 得 \(h(\beta)=0\)。因 \(h\) 不可约，\(\beta\) 的最小多项式也是 \(h\)。在 \(\beta\) 处代入于是给出 \(\mathbb F_p[X]/(h)\) 到 \(L'\) 的嵌入。这个嵌入的像已有 \(q\) 个元素，故为整个 \(L'\)。两个求值同构合起来便得到所需的 \(L\cong L'\)。
+\end{proof}
+
+\symidx{\(\mathbb F_{p^n}\)：含 \(p^n\) 个元素的有限域}在一个固定的含有 \(X^{p^n}-X\) 全部根的扩域中，这些根组成唯一的 \(p^n\) 元子域。它也是这个多项式在 \(\mathbb F_p\) 上的\term[fenlieyu]{分裂域}[splitting field]，即由全部根和系数域生成的域。两份模型之间可能有多个同构。例如在上述四元素域中，把 \(\alpha\) 送到 \(\alpha\) 或 \(1+\alpha\)，都是把 \(X^2+X+1\) 的一个根送到一个根。由\cref{n1:lem:evaluation-at-algebraic-element}，这两种选择给出两个不同的 \(\mathbb F_2\) 自同构。关于有限域的存在及同阶有限域的分类，亦见\cite[定理~2.2、2.7]{Conrad-FiniteFields}。
+
+% 纲要位置：数论计划纲要.md，第 188 行。
+\subsection{Frobenius 自同构与子域}
+\label{n1:subsec:0205:03}
+
+在特征 \(p\) 的有限域 \(L\) 上，映射 \(\Phi(a)=a^p\) 称为\term[frobeniuszitonggou]{Frobenius 自同构}[Frobenius automorphism]\footnote{弗罗贝尼乌斯（Ferdinand Georg Frobenius，1849--1917），德国数学家，研究了群的表示和特征标。}。它保持加法、乘法及 \(1\)，所以固定由 \(1\) 的整数倍组成的素域 \(\mathbb F_p\)。若 \(\Phi(a)=\Phi(b)\)，则 \((a-b)^p=0\)，从而 \(a=b\)。因为 \(L\) 有限，\(\Phi\) 也是满射。这样的双射把域同构到自身，因此叫作自同构。
+
+\ProseParagraphBreak
+
+给定子域 \(K\subseteq L\)，考虑 \(L\) 的所有逐点固定 \(K\) 的域自同构。两个这样的映射复合后，仍逐点固定 \(K\)。恒等映射与每个这样的自同构的逆映射也逐点固定 \(K\)，所以这些自同构在复合下组成群，记作 \(\operatorname{Gal}(L/K)\)，称为 \(L/K\) 的\term[galoisqun]{Galois 群}[Galois group]\footnote{伽罗瓦（Évariste Galois，1811--1832），法国数学家，用根的置换研究代数方程的可解性。}。
+
+\begin{theorem}\label{n1:thm:finite-field-frobenius-subfields}
+	设 \(p\) 为素数，\(n\) 为正整数。令 \(L=\mathbb F_{p^n}\)，\(\Phi(a)=a^p\)。群 \(\operatorname{Gal}(L/\mathbb F_p)\) 是由 \(\Phi\) 生成的 \(n\) 阶循环群。对每个正因子 \(d\mid n\)，\(L\) 中唯一含 \(p^d\) 个元素的子域是
+	\[
+		K_d=\{a\in L:\Phi^d(a)=a\}.
+	\]
+	这些 \(K_d\) 给出 \(L\) 的全部子域。群 \(\operatorname{Gal}(L/K_d)\) 由 \(\Phi^d\) 生成，阶为 \(n/d\)。
+\end{theorem}
+
+\begin{proof}
+	由\cref{n1:thm:finite-field-classification}的证明，对任意 \(a\in L\) 都有 \(a^{p^n}=a\)，故 \(\Phi^n\) 是恒等映射。若 \(0<i<n\) 且 \(\Phi^i\) 是恒等映射，则次数为 \(p^i\) 的非零多项式 \(X^{p^i}-X\) 有 \(p^n\) 个根，违反\cref{n1:lem:field-root-bound}。所以 \(\Phi\) 的阶是 \(n\)。
+
+	由\cref{n1:thm:finite-field-subgroup-cyclic}，取 \(L^\times\) 的一个生成元 \(\gamma\)。因为 \(L\) 的每个非零元素都是 \(\gamma\) 的幂，固定 \(\mathbb F_p\) 的域自同构由它在 \(\gamma\) 处的值唯一确定。设 \(h\) 是 \(\gamma\) 在 \(\mathbb F_p\) 上的最小多项式。由\cref{n1:lem:evaluation-at-algebraic-element}及 \(\mathbb F_p(\gamma)=L\)，有 \(\deg h=[L:\mathbb F_p]=n\)。自同构只能把 \(\gamma\) 送到 \(h\) 的根，所以这样的自同构至多有 \(n\) 个。上面已得到 \(n\) 个互异的 \(\Phi^i\)，故它们给出整个群。
+
+	设 \(K\subseteq L\) 是子域，令 \(|K|=p^d\)。把 \(L\) 中元素写成 \(K\) 上的基坐标，逐个数坐标的取值，有 \(p^n=(p^d)^{[L:K]}\)，所以 \(d\mid n\)。在 \(K\) 中，每个元素 \(a\) 都满足 \(a^{p^d}=a\)，故 \(K\subseteq K_d\)。次数为 \(p^d\) 的 \(X^{p^d}-X\) 至多有 \(p^d\) 个根，而 \(K\) 已有这么多个元素，所以 \(K=K_d\)。
+
+	反过来，给定 \(d\mid n\)，令 \(Q=X^{p^d}-X\)。模 \(Q\) 有 \(X^{p^d}\equiv X\)。两边再取 \(p^d\) 次幂，可得 \(X^{p^{2d}}\equiv X^{p^d}\equiv X\)，归纳可知 \(X^{p^{jd}}\equiv X\pmod Q\) 对每个整数 \(j\ge1\) 成立。取 \(j=n/d\)，便有 \(X^{p^n}\equiv X\pmod Q\)。因此 \(Q\mid X^{p^n}-X\)。商多项式在 \(L\) 中至多有 \(p^n-p^d\) 个根，而乘积 \(X^{p^n}-X\) 在 \(L\) 的所有 \(p^n\) 个元素上都为零。所以至少 \(p^d\) 个元素必须是 \(Q\) 的根。又因 \(\deg Q=p^d\)，其根集 \(K_d\) 恰有 \(p^d\) 个元素。这些元素都被 \(\Phi^d\) 固定。由于 \(\Phi^d\) 是域自同构，它们的和、差、积以及非零元素的逆也被固定，而且 \(0,1\) 均被固定，所以 \(K_d\) 是子域。
+
+	最后，\(\Phi\) 在 \(K_d\) 上的限制仍是取 \(p\) 次幂。由第一段的阶的计算，这个限制的阶为 \(d\)。所以 \(\Phi^i\) 固定 \(K_d\) 中每个元素当且仅当 \(d\mid i\)，得到所述子群及其阶。
+\end{proof}
+
+若 \(K=K_d\) 有 \(q=p^d\) 个元素，则 \(\Phi^d\) 是映射 \(a\mapsto a^q\)，称为 \(L/K\) 的\term[suanshufrobenius]{算术 Frobenius}[arithmetic Frobenius]。它的逆称为\term[jihefrobenius]{几何 Frobenius}[geometric Frobenius]。这里的 \(q\) 是底域 \(K\) 的元素个数。当 \(d>1\) 时，取 \(p\) 次幂在 \(K\) 上的阶是 \(d\)，因而不逐点固定 \(K\)。
+
+% 纲要位置：数论计划纲要.md，第 189 行。
+\subsection{有限域乘法群的生成元}
+\label{n1:subsec:0205:04}
+
+由\cref{n1:thm:finite-field-subgroup-cyclic}，含 \(q\) 个元素的域 \(K\) 的乘法群 \(K^\times\) 是 \(q-1\) 阶循环群。\(K^\times\) 的生成元的阶恰好为 \(q-1\)。当 \(K=\mathbb F_p=\mathbb Z/p\mathbb Z\) 时，这些生成元正是模 \(p\) 的原根的剩余类。一般地，若 \(\gamma\) 生成 \(K^\times\)，则 \(K\) 中每个非零元素都是 \(\gamma\) 的幂，故含有 \(\gamma\) 的子域只能是 \(K\) 自身。
+
+\ProseParagraphBreak
+
+在\cref{n1:exm:field-four-elements}构造的四元素域中，\(\alpha^2=1+\alpha\)，\(\alpha^3=1\)，所以 \(\alpha\) 生成 \(\mathbb F_4^\times=\{1,\alpha,\alpha^2\}\)。对扩张 \(\mathbb F_4/\mathbb F_2\)，算术 Frobenius \(a\mapsto a^2\) 固定 \(0,1\)，并交换 \(\alpha\) 与 \(1+\alpha\)，因为 \((\alpha^2)^2=\alpha^4=\alpha\)。
+
+% 纲要位置：数论计划纲要.md，第 190 行。
+\subsection{有限域扩张的迹与范数}
+\label{n1:subsec:0205:05}
+
+设 \(K\subseteq L\) 都是有限域，\(K\) 有 \(q\) 个元素，\(m=[L:K]\)，记 \(\sigma(a)=a^q\)。由\cref{n1:thm:finite-field-frobenius-subfields}，\(\sigma\) 的阶为 \(m\)，且其不动元素组成 \(K\)。给定 \(a\in L\)，把 \(\operatorname{Gal}(L/K)\) 中的自同构逐个作用到 \(a\) 上，所得各项之和称为 \(a\) 的\term[ji]{迹}[trace]，所得各项的乘积称为 \(a\) 的\term[fanshu]{范数}[norm]。用 \(\sigma\) 的幂写出这两个运算，有
+\begin{equation}\label{n1:eq:finite-field-trace-norm}
+	\operatorname{Tr}_{L/K}(a)=\sum_{i=0}^{m-1}\sigma^i(a),\qquad
+	\operatorname{N}_{L/K}(a)=\prod_{i=0}^{m-1}\sigma^i(a).
+\end{equation}
+每个自同构在两式中各贡献一项。即使不同的自同构把同一个 \(a\) 送到同一个元素，每一项仍照常计入。因为 \(\sigma\) 循环置换求和项与乘积因子，两个结果均在 \(K\) 中。\symidx{\(\operatorname{Tr}_{L/K}\)：域扩张的迹}\symidx{\(\operatorname{N}_{L/K}\)：域扩张的范数}
+
+\begin{theorem}\label{n1:thm:finite-field-trace-norm}
+	设 \(K\subseteq L\) 都是有限域。迹映射 \(\operatorname{Tr}_{L/K}\colon L\to K\) 是满射的 \(K\) 线性映射，范数限制到非零元素给出满射的群同态 \(\operatorname{N}_{L/K}\colon L^\times\to K^\times\)。此外，\(\operatorname{N}_{L/K}(0)=0\)。
+\end{theorem}
+
+\begin{proof}
+	写 \(q=|K|\)、\(m=[L:K]\)。各个 \(\sigma^i\) 保持加法且固定 \(K\)，所以它们的和是 \(K\) 线性的。迹由多项式
+	\[
+		X+X^q+\cdots+X^{q^{m-1}}
+	\]
+	在 \(L\) 上的取值给出，当 \(m=1\) 时这个多项式为 \(X\)。它非零且次数 \(q^{m-1}<q^m=|L|\)，由\cref{n1:lem:field-root-bound}，有 \(a\in L\) 使 \(\lambda=\operatorname{Tr}_{L/K}(a)\ne0\)。对任意 \(u\in K\)，\(\operatorname{Tr}_{L/K}((u/\lambda)a)=u\)，所以迹满射。
+
+	范数的乘法性来自\eqref{n1:eq:finite-field-trace-norm}中各自同构的乘法性。对 \(a\ne0\) 有
+	\[
+		\operatorname{N}_{L/K}(a)=a^e,\qquad
+		e=1+q+\cdots+q^{m-1}=\frac{q^m-1}{q-1}.
+	\]
+	若 \(\gamma\) 生成 \(L^\times\)，则 \((\gamma^e)^j=1\) 当且仅当 \(q^m-1\mid ej\)，也就是 \(q-1\mid j\)。因此 \(\operatorname{N}_{L/K}(\gamma)\) 在 \(K^\times\) 中的阶为 \(q-1\)，它的全部幂已覆盖 \(K^\times\)。代 \(a=0\) 入\eqref{n1:eq:finite-field-trace-norm}即得 \(\operatorname{N}_{L/K}(0)=0\)。
+\end{proof}
+
+对\cref{n1:exm:field-four-elements}的 \(\mathbb F_4/\mathbb F_2\)，\(\operatorname{Tr}(1)=1+1^2=0\)，而 \(\operatorname{Tr}(\alpha)=\alpha+\alpha^2=1\)，\(\operatorname{N}(\alpha)=\alpha\alpha^2=1\)。一般地，\(\operatorname{Tr}_{L/K}(1)=[L:K]\cdot1_K\)，当特征整除扩张次数时为零。迹的满射性仍由迹多项式的次数界得到。
+
+% 纲要位置：数论计划纲要.md，第 191 行。
+\subsection{Frobenius 轨道与最小多项式}
+\label{n1:subsec:0205:06}
+
+设 \(K\subseteq L\) 都是有限域，取 \(a\in L\)。若 \(h\in K[X]\) 满足 \(h(a)=0\)，把固定 \(K\) 的自同构作用到等式两边，系数保持原样，所以 \(h\) 也在 \(a\) 的每个这样的像处为零。由此可知，求 \(a\) 的最小多项式时，可以先列出 \(a\) 的各个不同的像。
+
+\begin{theorem}\label{n1:thm:finite-field-minimal-polynomial}
+	设 \(K\subseteq L\) 都是有限域，\(q=|K|\)，\(\sigma(x)=x^q\)。对 \(a\in L\)，令 \(r\) 为使 \(\sigma^r(a)=a\) 的最小正整数。则 \(r\mid[L:K]\)，且
+	\[
+		M_{a,K}(X)=\prod_{i=0}^{r-1}\bigl(X-\sigma^i(a)\bigr)
+	\]
+	是 \(K[X]\) 中唯一的、在 \(a\) 处为零且次数最小的首一多项式。它不可约，且 \([K(a):K]=r\)。
+\end{theorem}
+
+\begin{proof}
+	令 \(m=[L:K]\)。由于 \(\sigma^m(a)=a\)，存在这样的 \(r\)。写 \(m=tr+s\)，其中 \(0\le s<r\)，则 \(\sigma^m(a)=\sigma^s(a)=a\)。由 \(r\) 的最小性，\(s=0\)，故 \(r\mid m\)。若 \(\sigma^i(a)=\sigma^j(a)\)，其中 \(0\le i<j<r\)，在等式两边作用 \(\sigma^{-i}\) 就得到 \(a=\sigma^{j-i}(a)\)，与 \(0<j-i<r\) 矛盾。因此这 \(r\) 个像两两不同。由于 \(\sigma\) 循环置换这 \(r\) 个像，\(M_{a,K}\) 的系数都被 \(\sigma\) 固定，因而在 \(K\) 中。
+
+	若非零多项式 \(h\in K[X]\) 满足 \(h(a)=0\)，对等式作用 \(\sigma^i\) 可得 \(h(\sigma^i(a))=0\)，因为 \(\sigma\) 固定 \(h\) 的各个系数。这给出 \(r\) 个互异根，故 \(\deg h\ge r\)。而 \(M_{a,K}\) 是 \(K[X]\) 中以 \(a\) 为根的 \(r\) 次首一多项式，所以它就是 \(a\) 在 \(K\) 上的最小多项式。由\cref{n1:lem:evaluation-at-algebraic-element}，这样的多项式唯一，在 \(K[X]\) 中不可约，且 \([K(a):K]=r\)。
+\end{proof}
+
+由此，\(a\) 在 \(K\) 上的最小多项式的次数，等于它在 \(q\) 次幂映射下的\term[frobeniusguidao]{Frobenius 轨道}[Frobenius orbit]所含的元素个数。对\cref{n1:exm:field-four-elements}中的 \(\alpha\)，轨道为 \(\{\alpha,\alpha+1\}\)，所以
+\[
+	(X-\alpha)(X-(\alpha+1))=X^2+X+1.
+\]
+这个二次多项式的一次项系数是迹的相反数，常数项是范数。在一般的扩张 \(L/K\) 中，轨道长度 \(r\) 可以小于 \(m=[L:K]\)，这时每个轨道元素在\eqref{n1:eq:finite-field-trace-norm}中出现 \(m/r\) 次。
+
+\ProseParagraphBreak
+
+元素 \(a\) 的迹与范数，还可以用 \(K\) 线性映射 \(T_a\colon L\to L\)、\(x\mapsto ax\) 的矩阵计算。为了求这个矩阵，先令 \(E=K(a)\)。前面的定理给出 \([E:K]=r\)，并且 \(1,a,\ldots,a^{r-1}\) 是 \(E\) 在 \(K\) 上的一组基。选取 \(L\) 在 \(E\) 上的一组基 \(v_1,\ldots,v_s\)。任意 \(x\in L\) 都能唯一写成 \(\sum_{j=1}^s y_jv_j\)，其中 \(y_j\in E\)。再把每个 \(y_j\) 按 \(1,a,\ldots,a^{r-1}\) 展开，就得到 \(x\) 在 \(K\) 上的唯一展开。因此所有 \(a^i v_j\)（\(0\le i<r\)，\(1\le j\le s\)）组成 \(L\) 在 \(K\) 上的一组基。它含 \(rs=m\) 个向量，故 \(s=m/r\)。
+
+\ProseParagraphBreak
+
+对每个 \(j\)，\(T_a\) 将 \(y v_j\) 送到 \((ay)v_j\)。因此在上面的基下，\(T_a\) 的矩阵由 \(s\) 个相同的对角块 \(A\) 组成，其中 \(A\) 是 \(E\) 上乘以 \(a\) 的矩阵。在 \(E\) 的幂基下，第 \(k\) 列是 \(a^k\) 的坐标（\(1\le k\le r\)），若 \(M_{a,K}(X)=X^r+\sum_{j=0}^{r-1}c_jX^j\)，则 \(a^r=-\sum_{j=0}^{r-1}c_ja^j\)，这说明末列各项依次为 \(-c_0,\ldots,-c_{r-1}\)。在 \(L\) 中取 \(M_{a,K}\) 的一个根 \(b\)，则行向量 \(w_b=(1,b,\ldots,b^{r-1})\) 将每列送到相应的 \(b^k\)，末列也如此，因为 \(M_{a,K}(b)=0\)。这说明 \(w_bA=bw_b\)，而 \(w_b\ne0\)。因此 \(bI-A\) 不可逆，行列式为零。\(\det(XI-A)\) 为 \(r\) 次首一多项式，有 \(M_{a,K}\) 的全部 \(r\) 个互异根，所以二者相等。记 \(T_a\) 在上述 \(K\) 基下的矩阵为 \(B\)。将各个对角块的行列式相乘，得到
+\[
+	\det(XI-B)=M_{a,K}(X)^{m/r}
+	=\prod_{i=0}^{m-1}\bigl(X-\sigma^i(a)\bigr).
+\]
+展开 \(\det(XI-B)\) 时，\(X^{m-1}\) 的系数是 \(B\) 对角线元素之和的相反数，因为选定 \(m-1\) 个 \(X\) 后，剩的一项只能在尚未取用的对角线位置上取。常数项是 \((-1)^m\det B\)。与上面写成一次因子的乘积比较，得到 \(\operatorname{Tr}_{L/K}(a)\) 是 \(B\) 的矩阵迹，\(\operatorname{N}_{L/K}(a)\) 是 \(B\) 的行列式。不可约多项式的计数和有限域的有效表示见\secref{n1:sec:0901}。

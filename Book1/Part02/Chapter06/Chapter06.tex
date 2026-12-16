@@ -1,0 +1,144 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第6章　数的几何
+% 纲要位置：数论计划纲要.md，第 348 行。
+
+\chapter{数的几何}
+\label{n1:ch:06}
+\BookChapterNumber{n1:ch:06}
+
+\begin{chapterabstract}
+	在 Minkowski 嵌入下，数域整数环的每个非零理想都成为实空间中的格。它的余体积由理想范数和域判别式决定。用凸体的体积找出理想中的小范数元，就能给每个理想类选一个范数有界的整理想，进而证明类数有限。若进一步控制多个线性无关的格向量的长度，还能为数域选取共轭值有界的整生成元，证明绝对判别式有界的数域只有有限多个同构类。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 由整基及子格的关系矩阵求格的余体积、指数与商群。
+		\item 选取适合各个嵌入的凸体，估计理想中非零元素的绝对范数。
+		\item 用逐次极小值估计独立格向量的长度，并将线性形式的估计用于同时逼近。
+		\item 用 Minkowski 界算出小判别式数域的类群，并说明域判别式怎样限制整生成元的方程。
+	\end{itemize}
+\end{learninggoals}
+
+素理想分解可以列出一个非零理想的所有素因子，却不能直接告诉我们这个理想是否由一个元素生成。\chapref{n1:ch:05}将只相差一个非零标量倍数的非零分式理想归为一类。其中，由一个元素生成的理想恰好与整数环同类。本章要问的是，能否把所有理想类都列出来。
+
+\ProseParagraphBreak
+
+在 \(A=\mathbb Z[\sqrt{-5}]\) 中，理想 \(\mathfrak p=(2,1+\sqrt{-5})\) 不能由一个元素生成，而它的平方由 \(2\) 生成，所以 \([\mathfrak p]\) 是一个阶为 \(2\) 的理想类，见\cref{n1:exm:minus-five-nonprincipal-class}。除了 \([A]\) 和 \([\mathfrak p]\)，还有别的理想类吗？如果能找到一个上界，使每个理想类中至少有一个整理想的范数不超过这个上界，就只需在有限范围内寻找代表。
+
+\ProseParagraphBreak
+
+将 \(a+b\sqrt{-5}\) 写成复平面上的点 \((a,\sqrt5\,b)\)。它的范数 \(a^2+5b^2\) 等于这个点到原点的距离的平方。因此，要在给定的理想里找范数较小的非零元素，就可以在以原点为心的圆盘内找属于该理想的非零格点。在一般数域中，则把元素在各个嵌入下的像排成坐标，每对共轭非实嵌入只取一个。\secref{n1:sec:0601}先算出理想格的基本平行多面体有多大，\secref{n1:sec:0602}再说明关于原点对称的凸集体积超过什么界时，一定含有非零格点。\secref{n1:sec:0604}将用这个结果证明，计算 \(\mathbb Q(\sqrt{-5})\) 的类群只需检查范数为 \(1\) 和 \(2\) 的理想。
+
+\input{Part02/Chapter06/Section0601}
+\input{Part02/Chapter06/Section0602}
+\input{Part02/Chapter06/Section0603}
+\input{Part02/Chapter06/Section0604}
+\input{Part02/Chapter06/Section0605}
+
+\begin{chaptersummary}
+	要给一个理想类找小范数代表，先在逆类里选一个非零整理想 \(\mathfrak a\)。每对共轭非实嵌入只取一个时，理想格的余体积为 \(2^{-r_2}\sqrt{\lvert d_K\rvert}\,\mathrm N\mathfrak a\)。用 Minkowski 第一凸体定理及其临界体积情形，可在 \(\mathfrak a\) 中找到非零元 \(\alpha\)，使 \(\lvert\operatorname N_{K/\mathbb Q}(\alpha)\rvert\le B_K\,\mathrm N\mathfrak a\)。取商 \((\alpha)\mathfrak a^{-1}\) 就得到原来类的一个整理想代表，其范数至多为 \(B_K\)。这样的整理想只有有限多个，因而类数有限。对 \(\mathbb Q(\sqrt{-5})\)，只须检查范数为 \(1,2\) 的理想，就能确定 \([(2,1+\sqrt{-5})]\) 是唯一的非平凡理想类。
+
+	\ProseParagraphBreak
+
+	把同一估计用于整数环，因非零整元的范数的绝对值至少为 \(1\)，便有 \(B_K\ge1\)。由此得到的判别式下界随次数趋于无穷，所以绝对判别式有界时，可能的次数只有有限多个。固定次数后，在各嵌入坐标绝对值都不超过 \(1\) 的凸体上，整数环的第一个逐次极小值至少为 \(1\)。Minkowski 第二定理给出了各逐次极小值乘积的上界，因而最后一个极小值也有上界。用相应的短向量构造整基，再选取整基元素的一个整数线性组合，使每个系数都有界，且该元素在各个嵌入下的像两两不同。它生成数域，且共轭值有界，因此可能的首一最小多项式只有有限多个，数域的同构类也只有有限多个。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:lattice-eisenstein-ideal}
+	设 \(\omega=(1+\sqrt{-3})/2\)，\(A=\mathbb Z[\omega]\)，\(I=(1+\omega)A\)。在整基 \(1,\omega\) 下求 \(I\) 的基矩阵及 Smith 不变量。在通常复平面中分别计算 \(A\) 和 \(I\) 的余体积。
+\end{exercise}
+\begin{solution}
+	由 \(\omega^2=\omega-1\)，有 \((1+\omega)\omega=-1+2\omega\)。乘以 \(1+\omega\) 将 \(A\) 的一组基映成 \(I\) 的一组基，坐标矩阵为 \(\left(\begin{smallmatrix}1&-1\\1&2\end{smallmatrix}\right)\)。第二行减去第一行，再将第一列加到第二列，得到对角矩阵 \(\operatorname{diag}(1,3)\)。所以 Smith 不变量为 \(1,3\)，且 \(A/I\simeq\mathbb Z/3\mathbb Z\)。取 \(\operatorname{Im}\omega>0\)，以 \(1,\omega\) 为边的平行四边形底为 \(1\)，高为 \(\sqrt3/2\)，故 \(A\) 的余体积为 \(\sqrt3/2\)。理想格的指数为 \(3\)，其余体积为 \(3\sqrt3/2\)。这也等于 \(A\) 的余体积乘以 \(\lvert 1+\omega\rvert^2=3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:blichfeldt-multiplicity}
+	设 \(\Lambda\subset\mathbb R^n\) 为满格，余体积为 \(d\)，\(m\) 为正整数。若有界可测集 \(S\) 的体积大于 \(md\)，证明其中有 \(m+1\) 个互异的点，它们两两之差都属于 \(\Lambda\)。举例说明等于 \(md\) 时结论可能失效。
+\end{exercise}
+\begin{solution}
+	在半开基本平行多面体 \(P\) 上，令 \(N(x)=\#\{\ell\in\Lambda:x+\ell\in S\}\)。因为 \(S,P\) 有界，只有有限多个 \(P+\ell\) 与 \(S\) 相交。对 \(N(x)=\sum_{\ell\in\Lambda}\mathbf1_S(x+\ell)\) 在 \(P\) 上积分，各项积分等于 \(S\cap(P+\ell)\) 的体积。这些交集互不相交，合起来恰为 \(S\)，故 \(\int_P N(x)\,\mathrm{d}x=\operatorname{vol}(S)>m\operatorname{vol}(P)\)。因此某个 \(x\) 满足 \(N(x)\ge m+1\)。相应的 \(x+\ell\) 都属于 \(S\)，任意两点之差都在 \(\Lambda\) 中。
+
+	在一维取 \(\Lambda=\mathbb Z,\ S=[0,m)\)。每个模 \(\mathbb Z\) 的类恰在 \(S\) 中出现 \(m\) 次，而 \(\operatorname{vol}(S)=m\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:product-body-norm-bound}
+	设 \(K\) 的次数为 \(n=r_1+2r_2\)，\(I\subseteq\mathcal O_K\) 为非零理想。在 Minkowski 嵌入中对每个实、复坐标都要求绝对值至多为 \(t\)。用这个直积凸体证明存在 \(0\ne\alpha\in I\)，使
+	\[
+		\lvert\operatorname N_{K/\mathbb Q}(\alpha)\rvert
+		\le(2/\pi)^{r_2}\sqrt{\lvert d_K\rvert}\,\mathrm NI .
+	\]
+	当 \((r_1,r_2)=(1,1)\) 时，比较所得上界与 \(B_K\,\mathrm N I\) 中乘在 \(\sqrt{|d_K|}\,\mathrm N I\) 前的两个系数，其中 \(B_K\) 由\eqref{n1:eq:minkowski-class-bound}给出。
+\end{exercise}
+\begin{solution}
+	区间的长度为 \(2t\)，圆盘的面积为 \(\pi t^2\)。直积体积是 \(2^{r_1}\pi^{r_2}t^n\)。由\cref{n1:prop:ideal-covolume}，令它等于格余体积的 \(2^n\) 倍，化简即得 \(t^n=(2/\pi)^{r_2}\sqrt{\lvert d_K\rvert}\,\mathrm NI\)。此凸体紧、凸且关于原点对称，临界体积时也含有非零格点。相应整元的绝对范数为实坐标的绝对值与复坐标的模平方的乘积，故至多为 \(t^n\)。
+
+	给定的三次域情形中，本题的系数为 \(2/\pi\)，而\eqref{n1:eq:minkowski-class-bound}给出 \(8/(9\pi)\)。两系数之比为 \((8/(9\pi))/(2/\pi)=4/9\)。因此，限制实坐标绝对值与复坐标绝对值的两倍之和 \(|x|+2|z|\)，所得范数上界是用区间和圆盘直积时的 \(4/9\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:sheared-lattice-minima}
+	设 \(\Lambda\subset\mathbb R^2\) 由 \((2,0),(1,3)\) 生成。分别对闭单位圆盘和正方形 \([-1,1]^2\) 求两个逐次极小值。哪一个凸体使 Minkowski 第二定理的上界取等号？
+\end{exercise}
+\begin{solution}
+	格向量形如 \((2a+b,3b)\)，其中 \(a,b\in\mathbb Z\)。在横轴上，最短非零向量为 \((\pm2,0)\)。离开横轴须有 \(b\ne0\)。若 \(|b|=1\)，横坐标为奇数，其绝对值至少为 \(1\)，而 \((1,3)\) 达到这个界。若 \(|b|\ge2\)，纵坐标的绝对值至少为 \(6\)。所以对圆盘，两个极小值为 \(2,\sqrt{10}\)，对正方形则为 \(2,3\)。格余体积为 \(6\)，第二定理的上界为 \(4\cdot6=24\)。正方形给出 \(4\cdot2\cdot3=24\)，圆盘给出 \(2\pi\sqrt{10}<24\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:weighted-approximation}
+	设 \(\theta_1,\ldots,\theta_s\in\mathbb R\)，且正数 \(w_1,\ldots,w_s\) 之和为 \(1\)。证明对每个实数 \(Q>1\)，都可找到整数 \(q,p_1,\ldots,p_s\)，满足 \(1\le q\le Q\) 且对每个 \(j\) 都有 \(\lvert q\theta_j-p_j\rvert\le Q^{-w_j}\)。再证明若至少一个 \(\theta_j\) 无理，则当 \(Q\) 趋于无穷时，能得到无穷多个不同的 \(q\)。
+\end{exercise}
+\begin{solution}
+	取形如 \((q,q\theta_1-p_1,\ldots,q\theta_s-p_s)\) 的格，参数遍历 \(\mathbb Z^{s+1}\)。其基矩阵为三角矩阵，各对角元的绝对值为 \(1\)，故余体积为 \(1\)。以 \(Q,Q^{-w_1},\ldots,Q^{-w_s}\) 为半边长的闭长方体，体积是 \(2^{s+1}Q^{1-\sum_j w_j}=2^{s+1}\)。临界体积的凸体定理给出非零格点。若 \(q=0\)，因各 \(Q^{-w_j}<1\)，所有 \(p_j\) 都须为零，矛盾。必要时将格点取负便得 \(q>0\)。让 \(Q\) 趋于无穷。如果只有有限多个 \(q\)，某个正整数 \(q_0\) 会沿无界的 \(Q\) 序列反复出现。这时每个 \(q_0\theta_j\) 到整数集的距离均为零，故所有 \(\theta_j\) 都是有理数，矛盾。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:ideals-norm-six-twelve}
+	在 \(A=\mathbb Z[\sqrt{-5}]\) 中列出范数为 \(6\) 和 \(12\) 的全部理想，并判定其中的主理想。
+\end{exercise}
+\begin{solution}
+	写 \(s=\sqrt{-5}\)，\(\mathfrak p=(2,1+s)\)，\(\mathfrak q=(3,1+s)\)，\(\overline{\mathfrak q}=(3,1-s)\)。由\chapref{n1:ch:05}中 \(2,3\) 的分解或\cref{n1:thm:dedekind-kummer}，范数为 \(2\) 的素理想只有 \(\mathfrak p\)，范数为 \(3\) 的素理想只有 \(\mathfrak q,\overline{\mathfrak q}\)，它们穷尽 \(2,3\) 上方的素理想。唯一分解与范数的乘法性说明范数为 \(6\) 的理想为 \(\mathfrak p\mathfrak q,\mathfrak p\overline{\mathfrak q}\)。因 \(1+s\) 同时属于互素的 \(\mathfrak p,\mathfrak q\)，它属于交理想 \(\mathfrak p\cap\mathfrak q=\mathfrak p\mathfrak q\)。主理想 \((1+s)\) 因而包含于 \(\mathfrak p\mathfrak q\)。两个理想的范数都是 \(6\)，所以相等。取共轭即得 \(\mathfrak p\overline{\mathfrak q}=(1-s)\)。范数为 \(12\) 的理想是上述两者再各乘以 \(\mathfrak p\)。两者的类都是非平凡类 \([\mathfrak p]\)，故均非主。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-minus-twentythree-pid}
+	设 \(\theta^3-\theta-1=0\)。证明 \(\mathbb Q(\theta)\) 的整数环是主理想整环。说明计算中怎样确定签名 \((r_1,r_2)\)。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:exm:cubic-disc-minus23}，这个三次域的判别式为 \(-23\)。多项式 \(f(X)=X^3-X-1\) 的两个驻点为 \(\pm1/\sqrt3\)，其中局部极大值 \(f(-1/\sqrt3)=2/(3\sqrt3)-1<0\)，局部极小值也为负。因此实根只有一个，位于 \(1/\sqrt3\) 的右侧。另外两个根互为复共轭，所以 \(r_1=r_2=1\)。于是 \(B_K=8\sqrt{23}/(9\pi)<2\)。由\cref{n1:thm:class-number-finite}，每个非零理想都与单位理想同类，因而为主。零理想由 \(0\) 生成。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:classgroup-minus-twentythree}
+	计算二次域 \(K=\mathbb Q(\sqrt{-23})\) 的类群。取 \(\omega=(1+\sqrt{-23})/2\)，可以利用 \(\omega\) 和 \(\omega-2\) 的主理想分解来求小素理想之间的关系。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:thm:quadratic-integers}，\(A=\mathbb Z[\omega]\) 且 \(d_K=-23\)。此时 \(3<B_K=2\sqrt{23}/\pi<4\)，故只须考察范数为 \(2,3\) 的素理想。由 \(\omega^2-\omega+6=0\)，在这两个素数处，最小多项式都分成互异的一次因子 \(X,X-1\)。置 \(\mathfrak p=(2,\omega),\ \mathfrak q=(3,\omega)\)。余下两个素因子分别是它们的共轭，因为共轭把 \(\omega\) 换成 \(1-\omega\)。由 \((2)=\mathfrak p\overline{\mathfrak p}\)、\((3)=\mathfrak q\overline{\mathfrak q}\)，共轭理想代表逆类。
+
+	\(\omega\) 的范数为 \(6\)，它同时属于 \(\mathfrak p,\mathfrak q\)，故 \((\omega)=\mathfrak p\mathfrak q\)。于是 \([\mathfrak q]=[\mathfrak p]^{-1}\)，四个素理想的类都由 \([\mathfrak p]\) 生成。再看 \(\omega-2\)，其范数为 \((\omega-2)(\bar\omega-2)=6-2+4=8\)。因此 \((\omega-2)\) 的素因子只能在 \(2\) 上方。因 \(\omega-2\) 模 \(\overline{\mathfrak p}\) 的剩余类为 \(1\)，只剩 \(\mathfrak p\) 一个可能的素因子。由 \(\mathrm N\mathfrak p=2\)，得 \((\omega-2)=\mathfrak p^3\)。
+
+	还要排除 \(\mathfrak p\) 为主理想的可能。对 \(a,b\in\mathbb Z\) 有
+	\[
+		\operatorname N_{K/\mathbb Q}(a+b\omega)
+		=(a+b/2)^2+23b^2/4 .
+	\]
+	当 \(b\ne0\) 时右端大于 \(2\)，而 \(b=0\) 时 \(a^2\ne2\)。所以 \(\mathfrak p\) 非主，\([\mathfrak p]\) 恰有阶 \(3\)，类群同构于 \(\mathbb Z/3\mathbb Z\)。这个域与上一题的三次域有相同的判别式，两者的 Minkowski 界和类数均不同。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:short-primitive-biquadratic}
+	设 \(K=\mathbb Q(\sqrt2,\sqrt3)\)，\(t\) 为整数。求哪些 \(t\) 使 \(\alpha_t=\sqrt2+t\sqrt3\) 生成 \(K\)，并在这些情形写出其最小多项式。
+\end{exercise}
+\begin{solution}
+	若 \(\sqrt3=a+b\sqrt2\)，其中 \(a,b\in\mathbb Q\)，平方后比较系数得 \(ab=0\)。但 \(a^2=3\) 和 \(b^2=3/2\) 都没有有理数解，所以 \(K\) 的次数为 \(4\)。它的四个嵌入对应 \(\sqrt2,\sqrt3\) 的四种符号组合。
+
+	若 \(t\ne0\)，四个数 \(\pm\sqrt2\pm t\sqrt3\) 互不相同。只改变一个符号，所改变的那一项非零。若同时改变两个符号而数值相同，则 \(\sqrt2=\pm t\sqrt3\)，即 \(t^2=2/3\)，与 \(t\) 为整数矛盾。故 \(\alpha_t\) 的次数为 \(4\)。由 \((\alpha_t^2-2-3t^2)^2=24t^2\)，其最小多项式为
+	\[
+		X^4-2(2+3t^2)X^2+(2-3t^2)^2 .
+	\]
+	\(t=0\) 时 \(\alpha_t\) 只生成二次子域 \(\mathbb Q(\sqrt2)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:quadratic-ramification-two-three}
+	列出在有理素数 \(2,3\) 以外都无分歧的全部二次数域。其中哪些域恰在 \(2,3\) 两处都分歧？这里只考虑有限素数。
+\end{exercise}
+\begin{solution}
+	如\cref{n1:exm:fields-disc-eight}，写 \(K=\mathbb Q(\sqrt m)\)，其中 \(m\ne0,1\) 且 \(|m|\) 无平方。由\cref{n1:thm:quadratic-integers}，\(d_K\) 等于 \(m\) 或 \(4m\)。每个整除 \(m\) 的奇素数都整除 \(d_K\)，由\cref{n1:thm:discriminant-ramification}必分歧。因此 \(m\) 的素因子只能是 \(2,3\)。反过来，所有满足此条件的 \(m\) 都给出所需的域。按
+	\[
+		m=-6,-3,-2,-1,2,3,6
+	\]
+	的次序，其判别式分别是 \(-24,-3,-8,-4,8,12,24\)。这些判别式彼此不同，故没有重复计数。同时被 \(2,3\) 整除的判别式有三个，对应于 \(m=-6,3,6\)。
+\end{solution}

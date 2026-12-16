@@ -1,0 +1,130 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第二卷第 28.3 节。
+
+\section{球 Hecke 代数与 Satake 参数}
+\label{n2:sec:2803}
+
+在局部域 \(F\) 上，剩余域有 \(q\) 个元素。标准格 \(\mathcal O^2\) 中指数为 \(q\) 的子格对应剩余域平面上的 \(q+1\) 条直线。先选一个这样的子格，再在其中选一个指数为 \(q\) 的子格。若最后得到的格给定，中间的格有几种选法？下面通过这个计数计算双陪集的卷积。
+
+\ProseParagraphBreak
+
+将双陪集 \(KgK\) 分为若干个陪集 \(xK\)。对 \(K\)-不变向量 \(v\)，取每个陪集中的一个代表 \(x\)，把所有 \(\pi(x)v\) 相加，所得向量仍被 \(K\) 固定。若不变空间是一条直线，这个和就是 \(v\) 的一个标量倍。格链的计数将说明，只要求出指数为 \(q\) 的全部子格对应的算子和中心矩阵 \(\varpi I_2\) 的本征值，就能确定其余各个双陪集的本征值。
+
+\subsection{Cartan 分解与双陪集卷积}
+\label{n2:subsec:2803:01}
+
+写 \(a(y)=\operatorname{diag}(y,1)\)、\(z_0=\varpi I_2\)。对 \(g\in G\)，适当乘以 \(\varpi\) 的幂后，矩阵元都在 \(\mathcal O\) 中。在赋值环上用可逆行、列变换化为初等因子标准形，再除去先前的幂，得到本群的\term[Cartanfenjie]{Cartan 分解}[Cartan decomposition]\footnote{埃利·嘉当（Élie Joseph Cartan，1869--1951）是法国数学家，研究了 Lie 群与对称空间的结构。}
+\[
+ G=\coprod_{j\in\mathbb Z,\ m\ge0} K z_0^j a(\varpi^m)K .
+\]
+具体地，两项初等因子的赋值为 \(j,j+m\)；较小者是所有矩阵元赋值的最小值，两者之和是行列式的赋值。因此不同的 \((j,m)\) 确实属于不同的双陪集。
+
+\ProseParagraphBreak
+
+以卷积
+\[
+ (h_1*h_2)(g)=\int_G h_1(x)h_2(x^{-1}g)\,\mathrm dx
+\]
+为乘法，紧支撑、左右 \(K\)-不变的复值函数组成\term[qiuHeckedaishu]{球 Hecke 代数}[spherical Hecke algebra] \(\mathcal H(G,K)\)。\symidx{\(\mathcal H(G,K)\)：局部矩阵群的球 Hecke 代数}仍取 \(\operatorname{vol}(K)=1\)。每个双陪集都是开集，紧支撑只遇到有限多个双陪集，所以刚才列出的双陪集的示性函数构成一组基。记
+\[
+ T_m=\mathbf1_{Ka(\varpi^m)K},\quad T=T_1,\qquad
+ S=\mathbf1_{z_0K}.
+\]
+\(T_0=\mathbf1_K\) 是单位元，卷积 \(S\) 相当于按中心元平移，其逆是 \(\mathbf1_{z_0^{-1}K}\)。全体基元因而是 \(S^jT_m\)，这里两个函数相乘表示卷积。
+
+\ProseParagraphBreak
+
+矩阵 \(g,g'\) 将 \(\mathcal O^2\) 送到同一个格，当且仅当 \(g^{-1}g'\in K\)。因此陪集 \(gK\) 可以用格 \(g\mathcal O^2\) 表示。包含于 \(\mathcal O^2\) 且商同构于 \(\mathcal O/\mathfrak p\) 的格恰是模 \(\mathfrak p\) 归约后的一条直线在 \(\mathcal O^2\) 中的原像。因此 \(Ka(\varpi)K\) 有下列 \(q+1\) 个陪集代表：
+\begin{equation}\label{n2:eq:2803:cosets}
+ \begin{pmatrix}\varpi&u\\0&1\end{pmatrix}
+       \quad(u\in\mathcal O/\mathfrak p),\qquad
+ \begin{pmatrix}1&0\\0&\varpi\end{pmatrix}.
+\end{equation}
+前 \(q\) 个代表按任一组提升取值，对应直线 \((u,1)\)；最后一个对应 \((1,0)\)。
+
+\begin{proposition}\label{n2:prop:2803:convolution}
+ 在上述体积约定下，卷积满足
+ \[
+ T^2=T_2+(q+1)S,\qquad TT_m=T_{m+1}+qST_{m-1}\quad(m\ge2).
+ \]
+\end{proposition}
+\begin{proof}
+ 在卷积积分中，\(T(x)=1\) 要求 \(\Lambda=x\mathcal O^2\) 是 \(\mathcal O^2\) 中指数为 \(q\) 的子格。由初等因子标准形，\(T_m(x^{-1}g)=1\) 当且仅当 \(x^{-1}g\mathcal O^2\subseteq\mathcal O^2\) 且商是长度 \(m\) 的循环模。两格同时左乘 \(x\)，条件就变为 \(g\mathcal O^2\subseteq\Lambda\) 且 \(\Lambda/g\mathcal O^2\) 是长度 \(m\) 的循环模。每个这样的中间格对应一个体积为一的 \(xK\)，给 \(TT_m(g)\) 贡献一。有这样的中间格时，\(g\mathcal O^2\subseteq\mathcal O^2\)，于是可以取商 \(A=\mathcal O^2/g\mathcal O^2\)。因 \(A\) 含指数 \(q\) 的循环子模，它至多要两个生成元且长度为 \(m+1\)。又因 \(\varpi A\) 包含在这个循环子模中，\(\varpi A\) 也是循环模，故 \(A\) 的较短初等因子长度至多为一。这样只剩两种可能。
+
+ 若 \(A\simeq\mathcal O/\mathfrak p^{m+1}\)，指数 \(q\) 的子模只有 \(\varpi A\)，贡献为一。若 \(A\simeq\mathcal O/\mathfrak p^m\oplus\mathcal O/\mathfrak p\)，指数 \(q\) 的子模对应于 \(A/\varpi A\) 中的直线。当 \(m=1\) 时全部 \(q+1\) 条均可。当 \(m\ge2\) 时，一条直线若在第一坐标的投影非零，就可提升为首坐标为单位的元素，其循环子模有长度 \(m\)，正好是这条线的原像。共有 \(q\) 条这样的直线。剩下一条的原像同构于 \(\mathcal O/\mathfrak p^{m-1}\oplus\mathcal O/\mathfrak p\)，并非循环模。第二种初等因子对应 \(z_0a(\varpi^{m-1})\)，代回即得公式。
+\end{proof}
+
+\subsection{球向量空间的维数}
+\label{n2:subsec:2803:02}
+
+对任何平滑表示，球 Hecke 代数都作用在 \(V^K\) 上，公式为 \(\pi(h)v=\int_G h(g)\pi(g)v\,\mathrm dg\)。紧支撑与平滑性使积分化为有限和，\(h\) 的左 \(K\)-不变性保证积分所得向量被 \(K\) 固定。换元可验 \(\pi(h_1*h_2)=\pi(h_1)\pi(h_2)\)。由\cref{n2:prop:2803:convolution}递推，每个 \(T_m\) 都能用 \(T,S\) 表示，而 \(S\) 与一切基元交换，因为它的卷积作用是按中心矩阵 \(z_0\) 平移。因此这个代数由 \(T,S,S^{-1}\) 生成，且是交换代数。
+
+\begin{theoremdefinition}\label{n2:prop:2803:spherical-line}
+ 若 \(V\) 是不可约可容许的复平滑表示，则 \(V^K\) 的维数是零或一。在其维数为一时，称 \(V\) 为球表示或无分歧表示，非零的 \(K\)-不变向量称为\term[qiuxiangliang]{球向量}[spherical vector]。
+\end{theoremdefinition}
+\begin{proof}
+ 若 \(V^K\ne0\)，则交换算子 \(T,S\) 在有限维复空间 \(V^K\) 上有一个共同本征向量 \(v\ne0\)：先取 \(T\) 的一个本征空间，\(S\) 保持它，再在其中取 \(S\) 的本征向量即可。于是 \(\mathcal H(G,K)v=\mathbb Cv\)。由不可约性，所有 \(\pi(g)v\) 张成 \(V\)。将这些向量用 \(P_K\) 平均，就张成 \(V^K\)。但 \(P_K\pi(g)v\) 等于 \(\pi(\mathbf1_{KgK})v/\operatorname{vol}(KgK)\)：确实，把 \(KgK\) 分成 \(xK\)，右侧就是对这些向量 \(\pi(x)v\) 取平均，左侧通过 \(K\) 在这些陪集上的传递作用作了同一个平均。故每个平均后的向量都在 \(\mathbb Cv\) 中。
+\end{proof}
+
+对于规范化主系列 \(I(\chi_1,\chi_2)\)，可直接计算这个空间。由 \(G=BK\)，右 \(K\)-不变的函数由 \(f(1)\) 唯一确定。要使 \(f(1)\ne0\)，诱导特征必须在 \(B\cap K\) 上平凡，也就是两个 \(\chi_i\) 均在 \(\mathcal O^\times\) 上平凡。此时取 \(f^0(1)=1\)，按诱导变换律延拓就得到唯一的归一化球向量。这个计算对可约参数也成立；由\cref{n2:prop:2801:invariants}，当两个诱导特征都无分歧且主系列长度为二时，恰有一个组成因子含球向量。可容许表示若不要求不可约，就可能有多个线性无关的球向量，例如两个平凡表示的直和有二维不变空间。
+
+\subsection{\texorpdfstring{\(\mathrm{GL}_2\)}{\detokenize{GL_2}} 的 Satake 同构}
+\label{n2:subsec:2803:03}
+
+取在单位群上平凡的 \(\chi_1,\chi_2\)，本小节用两个独立变量表示它们在素元处的值，即 \(X=\chi_1(\varpi),\ Y=\chi_2(\varpi)\)。将 \(h\) 作用于\hyperref[n2:subsec:2803:02]{上一小节}的 \(f^0\)，再在 \(1\) 处取值，所得标量记为 \(\mathcal S(h)(X,Y)\)。由式~\eqref{n2:eq:2803:cosets}，前 \(q\) 项的函数值都是 \(q^{-1/2}X\)，最后一项为 \(q^{1/2}Y\)。而中心矩阵 \(z_0\) 的作用是 \(XY\)。因此
+\begin{equation}\label{n2:eq:2803:satake}
+ \mathcal S(T)=q^{1/2}(X+Y),\qquad \mathcal S(S)=XY .
+\end{equation}
+
+\begin{theoremdefinition}[Satake]\label{n2:thm:2803:satake}
+ 当 \(\operatorname{vol}(K)=1\)，并对主系列采用规范化诱导时，球向量上的作用给出代数同构
+ \[
+  \mathcal S:\mathcal H(G,K)\ \xrightarrow{\ \sim\ }\
+       \mathbb C[X^{\pm1},Y^{\pm1}]^{\mathfrak S_2},
+ \]
+ 其中 \(\mathfrak S_2\) 交换两个变量。这个同构称为\term[Sataketonggou]{Satake 同构}[Satake isomorphism]。\footnote{佐武一郎（\OriginalHanName{さたけ いちろう}，Ichirō Satake，1927--2014）用球函数研究了局部域上约化群的无分歧表示。}
+\end{theoremdefinition}
+\begin{proof}
+ 在每个球直线上，卷积对应于标量相乘。无分歧特征可以在 \(\varpi\) 处任取非零复数值，故这是可在一切 \((X,Y)\in(\mathbb C^\times)^2\) 上求值的代数映射。由生成元公式，其值是对称 Laurent 多项式。任一这样的多项式乘以足够高次的 \((XY)^d\) 就成为对称多项式，再由对称多项式基本定理写成 \(X+Y,XY\) 的多项式。结合式~\eqref{n2:eq:2803:satake} 可知映射是满射。
+
+ 要证单射，设 \(h=P(T,S,S^{-1})\) 的像恒为零。给定任何 \(u\in\mathbb C,\ v\in\mathbb C^\times\)，取方程 \(Z^2-uZ+v=0\) 的两个根 \(X,Y\)。因 \(v\ne0\)，它们都是允许的特征值；于是 \(P(q^{1/2}u,v,v^{-1})=0\)。乘以 \(v\) 的适当幂，便得一个在 \(\mathbb C\times\mathbb C^\times\) 上恒为零的普通多项式，所以 \(P\) 在 Laurent 多项式环中就是零，从而 \(h=0\)。
+\end{proof}
+
+若 \(T,S\) 在一个不可约可容许表示的球直线上分别作用为 \(\lambda,\omega\)，则二次方程
+\begin{equation}\label{n2:eq:2803:roots}
+ Z^2-q^{-1/2}\lambda Z+\omega=0
+\end{equation}
+的两个根（计重数）组成它的\term[Satakecanshu]{Satake 参数}[Satake parameters] \(\{\alpha,\beta\}\)。\(S\) 可逆，故这两个根都是非零复数。球向量上的所有卷积本征值由这对无序参数决定。
+
+\subsection{球函数的递推公式}
+\label{n2:subsec:2803:04}
+
+若 \(v\) 张成球直线，用等式 \(P_K\pi(g)v=\Phi(g)v\) 定义归一化球函数。它左右 \(K\)-不变，在单位元处取值一，且 \(\Phi(z_0g)=\omega\Phi(g)\)。由 Cartan 分解，只须计算 \(\Phi_m=\Phi(a(\varpi^m))\)（\(m\ge0\)）。将 \(\pi(T)v=\lambda v\) 先作用以 \(\pi(a(\varpi^m))\)，再取 \(P_K\)，可得
+\begin{equation}\label{n2:eq:2803:spherical-recurrence}
+ \Phi_0=1,\quad (q+1)\Phi_1=\lambda,\qquad
+ q\Phi_{m+1}+\omega\Phi_{m-1}=\lambda\Phi_m\quad(m\ge1).
+\end{equation}
+事实上，在 \(m=0\) 时所有 \(q+1\) 项属于同一双陪集。对 \(m\ge1\)，将 \(a(\varpi^m)\) 乘上式~\eqref{n2:eq:2803:cosets} 的前 \(q\) 个代表，右下元仍为一，行列式的赋值是 \(m+1\)，故它们都属于 \(Ka(\varpi^{m+1})K\)。最后一个乘积是 \(\operatorname{diag}(\varpi^m,\varpi)=z_0a(\varpi^{m-1})\)，遂得递推。
+
+\ProseParagraphBreak
+
+令 \(u_m=q^{m/2}\Phi_m\)，则 \(u_{m+1}=(\alpha+\beta)u_m-\alpha\beta u_{m-1}\)，其中 \(u_0=1,\ u_1=q(\alpha+\beta)/(q+1)\)。若 \(\alpha\ne\beta\)，解出两个初值给出的系数，有
+\[
+ u_m=\frac{q\alpha-\beta}{(q+1)(\alpha-\beta)}\,\alpha^m
+      +\frac{q\beta-\alpha}{(q+1)(\beta-\alpha)}\,\beta^m .
+\]
+若 \(\alpha=\beta\)，则将 \(u_m\) 除以 \(\alpha^m\) 后，相邻项之差为常数。由两个初值得
+ \(\Phi_m=q^{-m/2}\alpha^m(1+m(q-1)/(q+1))\)。例如 \(q=3,\alpha=\beta=1\) 时，有 \(\Phi_1=\sqrt3/2,\ \Phi_2=2/3\)，正好满足 \(3\Phi_2+1=2\sqrt3\,\Phi_1\)。
+
+\ProseParagraphBreak
+
+球函数还能区分不可约球表示。事实上，\(\sum_i c_i\pi(g_i)v\) 为零，当且仅当 \(\sum_i c_i\Phi(hg_i)=0\) 对所有 \(h\in G\) 成立。一个方向来自平均；反过来，若该向量非零，其平移必须张成 \(V\)，平均后就张成非零的球直线。若两个球表示具有同样的参数，递推使其 \(\Phi\) 相同，因而其球向量的平移满足完全相同的线性关系。把这些平移逐个对应就得到两个表示的同构。反过来，任取一对非零复数，都可把它们指定为两个无分歧特征在 \(\varpi\) 处的值。取相应主系列中唯一含球向量的组成因子。由于取 \(K\)-不变向量保持正合，且子表示的嵌入和到商表示的投影都与 \(T,S\) 交换，这个组成因子就有所指定的参数。
+
+\subsection{球表示的中心特征}
+\label{n2:subsec:2803:05}
+
+在一个有球向量的不可约可容许表示中，\(uI\in K\)（\(u\in\mathcal O^\times\)）固定球向量，故中心特征在单位群上平凡；它在 \(\varpi\) 处的值就是 \(\alpha\beta\)。于是对任意 \(z\in F^\times\) 有 \(\omega_\pi(z)=(\alpha\beta)^{v(z)}\)。若只知道 \(T\) 的本征值，就只知道 \(\alpha+\beta\)。例如 \(\{1,-1\}\) 和 \(\{2,-2\}\) 都使 \(T\) 的本征值为零，但素元标量矩阵的本征值分别为 \(-1,-4\)。
+
+\ProseParagraphBreak
+
+特别地，平凡表示上 \(T\) 的本征值是双陪集的体积 \(q+1\)，而 \(S\) 的本征值为一。由式~\eqref{n2:eq:2803:roots}，其参数为 \(\{q^{1/2},q^{-1/2}\}\)，球函数恒为一。\hyperref[n2:sec:2804]{下一节}要在幺幂子群上取非平凡加法特征。届时这个一维表示无法给出相应的系数，尽管它的球向量和 Satake 参数都存在。

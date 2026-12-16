@@ -1,0 +1,158 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 11.4 迹对偶与不同理想
+% 纲要位置：数论计划纲要.md，第 608 行。
+
+\section{迹对偶与不同理想}
+\label{n1:sec:1104}
+
+两个整元相乘，再取到基域的迹，结果仍是整元。若只要求乘积的迹为整元，其中一个因子有时可以带分母。为了知道分母可以有多大，先把与整基的每个向量相乘所得的迹分别算出。
+
+\ProseParagraphBreak
+
+取 \(L=\mathbb Q_2(\pi)\)，其中 \(\pi^2=2\)。由\cref{n1:prop:totally-ramified-power-basis}，\(\mathcal O_L\) 的一组 \(\mathbb Z_2\)-基是 \(1,\pi\)。以 \(z=1/(2\pi)\) 为例，它的共轭是 \(-z\)，所以 \(\operatorname{Tr}(z)=0\)。\(z\pi=1/2\) 的两个共轭值都等于 \(1/2\)，所以 \(\operatorname{Tr}(z\pi)=1\)。因此对任意整元 \(a+b\pi\)，乘以 \(z\) 后的迹为 \(b\)，仍是二进整数。下面将所有满足这个条件的元素组成一个分式理想，先找出其中最小的赋值，再用这个值计算判别式。
+
+% 纲要位置：数论计划纲要.md，第 610 行。
+\subsection{逆不同的格定义}
+\label{n1:subsec:1104:01}
+
+设 \(L/K\) 为非 Archimedes 局部域的有限可分扩张，记 \(A=\mathcal O_K,\ B=\mathcal O_L\)，极大理想为 \(\mathfrak m_K,\mathfrak m_L\)，并把 \(v_K,v_L\) 的值群都取为 \(\mathbb Z\)。由\cref{n1:thm:local-fundamental-equality}，\(B\) 是秩 \(n=[L:K]\) 的自由 \(A\)-模。对 \(L\) 中一个满 \(A\)-格 \(P\)，即由一组 \(K\)-基在 \(A\) 上张成的模，称
+\[
+	P^\vee\coloneqq\{x\in L:\operatorname{Tr}_{L/K}(xy)\in A\ \text{对每个 }y\in P\}
+\]
+为它的\term[jiduiouge]{迹对偶格}[trace-dual lattice]。若 \(b_1,\ldots,b_n\) 是 \(P\) 的 \(A\)-基，迹配对的非退化性（\cref{n1:thm:trace-pairing}）给出唯一的一组 \(K\)-基 \(b_1^*,\ldots,b_n^*\)，满足 \(\operatorname{Tr}_{L/K}(b_i^*b_j)=\delta_{ij}\)。把 \(x\) 写成 \(\sum_i t_i b_i^*\)，则 \(\operatorname{Tr}_{L/K}(xb_j)=t_j\)，所以 \(P^\vee=\sum_i A b_i^*\)。
+
+\begin{definition}[局部扩张的不同理想]\label{n1:def:local-inverse-different}
+	设 \(L/K\) 为非 Archimedes 局部域的有限可分扩张。称整数环 \(\mathcal O_L\) 对 \(\operatorname{Tr}_{L/K}\) 的对偶格为扩张的逆不同理想，记为 \(\mathfrak D_{L/K}^{-1}\)。其逆理想 \(\mathfrak D_{L/K}\) 称为不同理想。使
+	\[
+		\mathfrak D_{L/K}=\mathfrak m_L^{d_{L/K}}
+	\]
+	成立的整数 \(d_{L/K}\) 称为\term[butongzhishu]{不同指数}[different exponent]。\symidx{\(d_{L/K}\)：局部扩张的不同指数}
+\end{definition}
+
+事实上，若 \(x\in B^\vee,\ b\in B\)，则对任意 \(y\in B\)，因为 \(by\in B\)，有 \(\operatorname{Tr}_{L/K}(xby)\in A\)。所以 \(xb\in B^\vee\)，即 \(B^\vee\) 是 \(B\)-模。它作为满 \(A\)-格有有限组生成元，若这些生成元中非零者的最小赋值为 \(c\)，则 \(\pi_L^{-c}B^\vee\subseteq B\)。故 \(B^\vee\) 是 \(B\) 的非零分式理想。每个整元 \(y\in B\) 的乘法矩阵系数都在 \(A\) 中，故 \(\operatorname{Tr}_{L/K}(y)\in A\)。对 \(B\) 中的乘积应用这一点，得 \(B\subseteq B^\vee\)。因 \(B\) 是离散赋值环，\(B^\vee=\mathfrak m_L^{-d_{L/K}}\)，且 \(d_{L/K}\ge0\)。
+
+\begin{proposition}\label{n1:prop:local-trace-of-ideal}
+	设 \(L/K\) 为非 Archimedes 局部域的有限可分扩张，分歧指数为 \(e\)，不同指数为 \(d\)。对任意 \(j\in\mathbb Z\)，有
+	\[
+		\operatorname{Tr}_{L/K}(\mathfrak m_L^j)
+		=\mathfrak m_K^{\lfloor(j+d)/e\rfloor}.
+	\]
+\end{proposition}
+\begin{proof}
+	记 \(I=\mathfrak m_L^j\)，取 \(K\) 的统一化元 \(\varpi\)。迹配对非退化，故与 \(1\) 配对所得的迹映射非零。由于 \(I\) 张成 \(L\)，它的迹是 \(K\) 中一个非零的有限生成 \(A\)-模，因而是分式理想。
+
+	要算出这个理想的指数，可以找最大的 \(k\)，使所有迹都在 \(\mathfrak m_K^k\) 中。除以 \(\varpi^k\)，问题变成 \(\varpi^{-k}I\) 中的元素是否都有整迹。这个理想乘以 \(B\) 的元素后仍含在自身，且 \(1\in B\)，所以其中所有元素有整迹等价于整个理想含在 \(B^\vee\) 中。由 \(\varpi^{-k}I=\mathfrak m_L^{j-ek}\) 和 \(B^\vee=\mathfrak m_L^{-d}\)，所求的最大整数 \(k\) 满足 \(j-ek\ge-d\)，即 \(k=\lfloor(j+d)/e\rfloor\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 611 行。
+\subsection{不同理想的导数公式}
+\label{n1:subsec:1104:02}
+
+若 \(B\) 有幂基 \(1,\theta,\ldots,\theta^{n-1}\)，只须知道 \(\theta\) 的最小多项式就能求出整个迹对偶格。
+
+\begin{theorem}[不同理想的导数公式]\label{n1:thm:monogenic-different}
+	设 \(L/K\) 为非 Archimedes 局部域的有限可分扩张，\(\theta\in B=\mathcal O_L\) 满足 \(B=\mathcal O_K[\theta]\)。若 \(F\in\mathcal O_K[X]\) 是 \(\theta\) 在 \(K\) 上的首一最小多项式，则
+	\[
+		\mathfrak D_{L/K}^{-1}=\frac{1}{F'(\theta)}B,\qquad
+		\mathfrak D_{L/K}=F'(\theta)B .
+	\]
+\end{theorem}
+\begin{proof}
+	由 \(B=\mathcal O_K[\theta]\) 取分式域，得 \(L=K(\theta)\)。记 \(n=[L:K]=\deg F\)。由可分性，\(F\) 在分裂域中的根 \(\theta_1,\ldots,\theta_n\) 互不相同，且 \(F'(\theta_i)\ne0\)。任取 \(\deg G<n\) 的 \(G\in K[X]\)。下面右侧的第 \(i\) 项在各 \(\theta_j\)（\(j\ne i\)）处都为零，在 \(\theta_i\) 处，\(F(X)/(X-\theta_i)\) 的值则是 \(F'(\theta_i)\)。因此右侧在各根处都与 \(G\) 取值相同。两边的次数都小于 \(n\)，所以
+	\[
+		G(X)=\sum_{i=1}^n \frac{G(\theta_i)}{F'(\theta_i)}
+		\frac{F(X)}{X-\theta_i}.
+	\]
+	右侧每个 \(F(X)/(X-\theta_i)\) 都是 \(n-1\) 次首一多项式。比较 \(X^{n-1}\) 项系数，并用迹的嵌入求和式\eqref{n1:eq:field-trace-norm-embeddings}，得到
+	\[
+		\lambda(G(\theta))\coloneqq\operatorname{Tr}_{L/K}\!\left(\frac{G(\theta)}{F'(\theta)}\right)
+		=[X^{n-1}]G(X).
+	\]
+	这里 \([X^{n-1}]G(X)\) 表示相应项的系数。
+
+	取幂基 \(1,\theta,\ldots,\theta^{n-1}\)。矩阵 \(H=(\lambda(\theta^{i+j}))_{0\le i,j<n}\) 的条目属于 \(A=\mathcal O_K\)，因为用首一多项式 \(F\) 除 \(X^{i+j}\) 所得的余式属于 \(A[X]\)。在 \(i+j<n-1\) 时该条目为 \(0\)，在 \(i+j=n-1\) 时为 \(1\)。把列倒排即得对角线上全为 \(1\) 的三角矩阵，故 \(H\) 在 \(A\) 上可逆。对任意 \(x\in L\)，设 \(c\in K^n\) 为 \(F'(\theta)x\) 的幂基坐标。用 \(H\) 乘以 \(c\)，第 \(i\) 个分量为 \(\lambda(\theta^i F'(\theta)x)=\operatorname{Tr}_{L/K}(x\theta^i)\)，这里从 \(i=0\) 起编号。所以 \(x\in B^\vee\) 当且仅当 \(Hc\in A^n\)，也当且仅当 \(c\in A^n\)。这正是 \(F'(\theta)x\in B\)。
+\end{proof}
+
+回到节首的 \(L=\mathbb Q_2(\pi)\)。由于 \(\pi^2=2\)，导数为 \(2\pi=\pi^3\)，故 \(B^\vee=\pi^{-3}B\)。因此，在对每个 \(y\in B\) 都满足 \(\operatorname{Tr}_{L/\mathbb Q_2}(zy)\in\mathbb Z_2\) 的 \(z\) 中，最低的赋值是 \(-3\)，节首的 \(z=1/(2\pi)\) 恰好达到这个值。
+
+\begin{example}[同一局部域的两个生成元]\label{n1:exm:different-two-generators}
+	取 \(U=\mathbb Q_3(i)\)，其中 \(i^2=-1\)。多项式 \(X^2+1\) 模 \(3\) 不可约且可分，故由\subsecref{n1:subsec:1102:01}，\(U/\mathbb Q_3\) 是二次无分歧扩张，\(\mathcal O_U=\mathbb Z_3[i]\)。导数 \(2i\) 是单位，故 \(\mathfrak D_{U/\mathbb Q_3}=\mathcal O_U\)。改取域生成元 \(\eta=3i\)，其最小多项式为 \(X^2+9\)，导数在 \(\eta\) 处取值 \(6i\)。这里 \(\mathbb Z_3[\eta]=\mathbb Z_3+3\mathbb Z_3 i\)，它不含 \(i\)，所以 \(\eta\) 不满足定理对整数环的生成条件。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 612 行。
+\subsection{不同的塔式公式}
+\label{n1:subsec:1104:03}
+
+在塔 \(K\subseteq M\subseteq L\) 中，先把 \(x\) 与 \(L\) 的各个整元相乘，再取到 \(M\) 的迹。若这些迹都落在 \(M/K\) 的逆不同中，再取到 \(K\) 的迹就都是整元。下面用中间层的这个逆不同把总条件拆成两步。
+
+\begin{theorem}[不同理想的塔式公式]\label{n1:thm:different-tower}
+	设 \(K\subseteq M\subseteq L\) 是非 Archimedes 局部域的有限可分扩张塔，则
+	\[
+		\mathfrak D_{L/K}
+		=\mathfrak D_{L/M}(\mathfrak D_{M/K}\mathcal O_L),\qquad
+		d_{L/K}=d_{L/M}+e(L/M)d_{M/K}.
+	\]
+\end{theorem}
+\begin{proof}
+	给定 \(x\in L\)，令 \(J=\operatorname{Tr}_{L/M}(x\mathcal O_L)\)。由迹的 \(M\)-线性，\(J\) 是 \(\mathcal O_M\)-模。由\cref{n1:prop:trace-norm-tower}，\(x\in\mathfrak D_{L/K}^{-1}\) 当且仅当 \(\operatorname{Tr}_{M/K}(J)\subseteq\mathcal O_K\)。由于 \(J\mathcal O_M=J\)，这正是 \(J\subseteq\mathfrak D_{M/K}^{-1}\)。在离散赋值环 \(\mathcal O_M\) 上写 \(\mathfrak D_{M/K}^{-1}=a\mathcal O_M\)，便可把后一条件写成 \(\operatorname{Tr}_{L/M}(a^{-1}x\mathcal O_L)\subseteq\mathcal O_M\)。所以 \(\mathfrak D_{L/K}^{-1}=a\mathfrak D_{L/M}^{-1}\)。取逆理想即得第一式，再用 \(\mathfrak m_M\mathcal O_L=\mathfrak m_L^{e(L/M)}\) 得第二式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 613 行。
+\subsection{判别式作为不同的范数}
+\label{n1:subsec:1104:04}
+
+给定 \(B=\mathcal O_L\) 的一组 \(\mathcal O_K\)-基 \(b_1,\ldots,b_n\)，将 \(\det(\operatorname{Tr}_{L/K}(b_i b_j))\) 在 \(\mathcal O_K\) 中生成的理想记为 \(\mathfrak d_{L/K}\)，称为相对判别式理想。换一组整基时，该行列式只乘以一个单位的平方。不同理想是 \(\mathcal O_L\) 的理想，判别式理想是 \(\mathcal O_K\) 的理想，两种指数之间的换算要用到剩余次数。
+
+\begin{theorem}\label{n1:thm:discriminant-norm-different}
+	设 \(L/K\) 为非 Archimedes 局部域的有限可分扩张，\(f=[k_L:k_K]\) 为剩余次数，\(d=d_{L/K}\) 为不同指数。则
+	\[
+		\mathfrak d_{L/K}=\operatorname N_{L/K}(\mathfrak D_{L/K})
+		=\mathfrak m_K^{fd}.
+	\]
+	这里的理想范数把 \(\mathfrak m_L^j\) 送到 \(\mathfrak m_K^{fj}\)。
+\end{theorem}
+\begin{proof}
+	记 \(A=\mathcal O_K,\ B=\mathcal O_L,\ q=|k_K|\)。用两种方法计算 \(B^\vee/B\) 的元素个数。在 \(B\) 的一组 \(A\)-基下，迹配对矩阵为 \(H\)，则 \(B^\vee\) 的坐标格是 \(H^{-1}A^n\)。用 \(H\) 相乘即得 \(B^\vee/B\simeq A^n/HA^n\)。先用可逆行列变换把 \(H\) 化为对角形。每次把非零条目中赋值最小的一项移到左上角，它整除所有条目，因而可以清掉该行该列上的其余项，再对余下的方阵重复。若对角元为 \(a_1,\ldots,a_n\)，则 \(A^n/HA^n\) 同构于各 \(A/a_iA\) 的直和。依次取 \(\mathfrak m_K\) 的幂给 \(A/a_iA\) 分层，每层是一份 \(k_K\)，共有 \(v_K(a_i)\) 层。故
+	\[
+		|B^\vee/B|=\prod_{i=1}^n q^{v_K(a_i)}=q^{v_K(\det H)}.
+	\]
+
+	另一方面，\(B^\vee/B=\mathfrak m_L^{-d}/B\) 按 \(\mathfrak m_L^{-d},\mathfrak m_L^{-d+1},\ldots,B\) 逐层取商，所得的 \(d\) 个商都同构于 \(k_L\)。每层有 \(q^f\) 个元素，故 \(|B^\vee/B|=q^{fd}\)。比较两个结果即得 \(v_K(\det H)=fd\)。由理想范数在素理想上的定义即得所述等式。
+\end{proof}
+
+\begin{example}\label{n1:exm:different-residue-degree-two}
+	在\cref{n1:exm:different-two-generators}中取 \(K=\mathbb Q_3,\ U=K(i)\)，再令 \(L=U(\pi)\)，其中 \(\pi^2=3\)。因为 \(3\) 也是 \(U\) 的统一化元，\(X^2-3\) 在 \(\mathcal O_U\) 上是 Eisenstein 多项式，故 \(L/U\) 全分歧且 \(\mathcal O_L=\mathcal O_U[\pi]\)。由导数公式，\(\mathfrak D_{L/U}=(2\pi)=\mathfrak m_L\)。在塔式公式中 \(d_{U/K}=0\)，故 \(d_{L/K}=1\)。剩余域仍是 \(k_U=\mathbb F_9\)，所以 \(v_K(\mathfrak d_{L/K})=2\)。也可以直接计算整基 \(1,i,\pi,i\pi\) 的迹矩阵。因为 \(i,\pi\) 的符号可以独立改变而保持乘法关系，任取两个不同的基向量，总有一个 \(K\)-自同构使它们的乘积变号，所以非对角元都为零。四个平方均在 \(K\) 中，取迹后各乘以 \(4\)，故迹矩阵为 \(\operatorname{diag}(4,-4,12,-12)\)，行列式的 \(3\) 进赋值确为 \(2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 614 行。
+\subsection{与整体判别式计算的对应}
+\label{n1:subsec:1104:05}
+
+回到数域扩张 \(F/E\)。在\subsecref{n1:subsec:0506:04}中，整体逆不同由 \(\mathcal O_F\) 的迹对偶定义，而相对判别式 \(\mathfrak d_{F/E}\) 的指数可以用局部整基的迹行列式计算。现在固定 \(\mathcal O_E\) 的一个非零素理想 \(\mathfrak p\)。在这里完备化，可能得到好几个局部域，它们对整体判别式在 \(\mathfrak p\) 处的指数各有一份贡献。
+
+\begin{proposition}\label{n1:prop:discriminant-localization}
+	设 \(F/E\) 为数域扩张，\(\mathfrak p\subset\mathcal O_E\) 为非零素理想。对每个 \(\mathfrak P\mid\mathfrak p\)，记 \(f_{\mathfrak P}=[k_{\mathfrak P}:k_{\mathfrak p}]\)，\(d_{\mathfrak P}=d_{F_{\mathfrak P}/E_{\mathfrak p}}\)。则
+	\[
+		\mathfrak D_{F/E}\mathcal O_{F_{\mathfrak P}}
+		=\mathfrak D_{F_{\mathfrak P}/E_{\mathfrak p}},\qquad
+		v_{\mathfrak p}(\mathfrak d_{F/E})
+		=\sum_{\mathfrak P\mid\mathfrak p}f_{\mathfrak P}d_{\mathfrak P}.
+	\]
+	特别地，整体理想也满足 \(\mathfrak d_{F/E}=\operatorname N_{F/E}(\mathfrak D_{F/E})\)。这里的相对理想范数由 \(\mathfrak P\mapsto\mathfrak p^{f_{\mathfrak P}}\) 按乘法延拓而得。
+\end{proposition}
+\begin{proof}
+	令 \(R=(\mathcal O_E)_{\mathfrak p}\)，\(\widehat R=\mathcal O_{E_{\mathfrak p}}\)，并将 \(\mathcal O_F\) 在 \(\mathcal O_E\setminus\mathfrak p\) 处局部化为 \(S\)。先说明 \(S\) 对 \(R\) 的迹对偶正是整体逆不同的局部化。若 \(\operatorname{Tr}_{F/E}(xS)\subseteq R\)，对 \(\mathcal O_F\) 的有限组 \(\mathcal O_E\)-模生成元，可取同一个 \(\mathcal O_E\setminus\mathfrak p\) 中的分母 \(s\) 清去这些迹的分母。于是 \(sx\in\mathfrak D_{F/E}^{-1}\)。反向包含由迹的线性立即得到。
+
+	令 \(n=[F:E]\)。取自由 \(R\)-模 \(S\) 的一组基，记迹矩阵为 \(H\)。迹是乘法矩阵的迹，扩张系数后 \(H\) 仍是同一组基的迹矩阵。因此对偶格从 \(H^{-1}R^n\) 变成 \(H^{-1}\widehat R^n\)，判别式仍由 \(\det H\) 生成。由\cref{n1:thm:completion-tensor-product}及其证明，完备化给出
+	\[
+		S\otimes_R\widehat R\simeq
+		\prod_{\mathfrak P\mid\mathfrak p}\mathcal O_{F_{\mathfrak P}} .
+	\]
+	直积中的乘法矩阵按各因子分块，故其迹是各局部迹之和。在一个分量任取整元，其余分量都取零，可知对偶格中的每个分量都属于相应的局部逆不同。反过来，各分量都满足局部的整迹条件，迹的和当然也在 \(\widehat R\) 中。因此直积的迹对偶恰为各局部逆不同的直积。投影到 \(\mathfrak P\) 分量，就有 \(\mathfrak D_{F/E}^{-1}\mathcal O_{F_{\mathfrak P}}=\mathfrak D_{F_{\mathfrak P}/E_{\mathfrak p}}^{-1}\)。取逆理想得第一式。若在各因子中分别选取 \(\widehat R\)-基，合在一起便是直积的基，其迹矩阵也分块对角。因此判别式为各局部判别式的乘积。应用\cref{n1:thm:discriminant-norm-different}即得第二式。最后把所有 \(\mathfrak p\) 处的指数合在一起，由理想的唯一分解便得整体范数公式。
+\end{proof}
+
+\begin{example}\label{n1:exm:different-pure-cubic}
+	令 \(F=\mathbb Q(\alpha)\)，其中 \(\alpha^3=2\)。幂基 \(1,\alpha,\alpha^2\) 的判别式为 \(-108\)（\eqref{n1:eq:depressed-cubic-discriminant}），故由\cref{n1:thm:order-index-discriminant}，只有 \(2,3\) 可能整除 \(F\) 的判别式。多项式 \(X^3-2\) 在 \(2\) 处是 Eisenstein 多项式，故 \(F\otimes_{\mathbb Q}\mathbb Q_2\) 是全分歧三次域，\(\alpha\) 为统一化元并生成局部整数环。导数给出不同指数 \(v_L(3\alpha^2)=2\)，其中 \(L=\mathbb Q_2(\alpha)\)。
+
+	在 \(3\) 处，由 \(X^3-2\equiv(X+1)^3\pmod3\)，改取 \(\beta=\alpha+1\)。它满足 \(Y^3-3Y^2+3Y-3=0\)，这个多项式在 \(3\) 处是 Eisenstein 多项式。因此 \(F\otimes_{\mathbb Q}\mathbb Q_3\) 也是全分歧三次域，\(\beta\) 生成其整数环。导数在 \(\beta\) 处为 \(3(\beta-1)^2=3\alpha^2\)。由于 \(\alpha^3=2\) 是 \(3\) 进单位，此处的不同指数为 \(v_{\mathbb Q_3(\beta)}(3)=3\)。两处的剩余次数皆为 \(1\)，故域判别式的绝对值为 \(2^2 3^3=108\)。幂基判别式等于域判别式乘以指数的平方，故域判别式为 \(-108\)，且 \([\mathcal O_F:\mathbb Z[\alpha]]=1\)。
+\end{example}

@@ -1,0 +1,164 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2249 至 2255 行。
+
+\section{Eisenstein 级数的构造}
+\label{n2:sec:2404}
+
+现在把章首的格点和推广到格 \(\mathbb Zz+\mathbb Z\)。对各非零格点的倒数取 \(k\) 次幂，所得级数之所以可能满足权 \(k\) 的变换律，是因为换基重排了格点，而缩放给每项带来同一个 \(k\) 次幂因子。要真正按新的次序求和，需要先证明绝对收敛。计算尖点的 Fourier 展开时，再把一个格点坐标固定，先求另一个坐标的和。
+
+\subsection{格点求和的绝对收敛}
+\label{n2:subsec:2404:01}
+
+设 \(z=x+iy\) 属于上半平面 \(\mathbb H\)。对偶数 \(k\ge4\)，定义权为 \(k\) 的\term[Eisensteinjishu]{Eisenstein 级数}[Eisenstein series]\footnote{艾森斯坦（Ferdinand Gotthold Max Eisenstein，1823--1852），德国数学家，研究了高次互反律，并用格点级数研究椭圆函数。}
+\[
+ G_k(z)=\sum_{(m,n)\in\mathbb Z^2\setminus\{(0,0)\}}\frac{1}{(mz+n)^k}.
+\]
+\symidx{\(G_k\)：对非零格点求和的权 \(k\) Eisenstein 级数}
+先检验收敛。固定一个非空紧集 \(K\subset\mathbb H\)，将整数对按 \(\max(|m|,|n|)=h\) 分层。对 \(z\in K\) 和 \(\max(|u|,|v|)=1\) 的实数对，\(|uz+v|\) 有统一的正下界 \(c_K\)。因为这些 \((z,u,v)\) 组成紧集，而 \(uz+v=0\) 会先由虚部推出 \(u=0\)，再推出 \(v=0\)。令 \(u=m/h,\ v=n/h\)，便得本层的 \(|mz+n|\ge c_K h\)。方框上共有 \((2h+1)^2-(2h-1)^2=8h\) 个整数对，因此绝对值和由 \(8c_K^{-k}\sum_{h\ge1}h^{1-k}\) 控制。当 \(k>2\) 时，这个上界有限，所以 \(G_k\) 在紧集上一致收敛，并且在上半平面全纯。
+
+\ProseParagraphBreak
+
+若取奇数 \(k>2\)，绝对收敛仍然成立，但 \((m,n)\) 和 \((-m,-n)\) 的贡献恰好抵消。若取 \(k=2\)，在同一方框边界上又有 \(|mz+n|\le (|z|+1)h\)。该层绝对值之和至少为 \(8/[(|z|+1)^2h]\)，对 \(h\) 求和便发散。这个情形需要指定求和次序。
+
+\subsection{格点和的模变换律}
+\label{n2:subsec:2404:02}
+
+取 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\operatorname{SL}_2(\mathbb Z)\)。为了比较两个格的和，先在变换后的格中逐项通分：
+\[
+ m(\gamma z)+n=\frac{(ma+nc)z+(mb+nd)}{cz+d}.
+\]
+由于 \(\gamma^{-1}\) 也是整矩阵，行向量 \((m,n)\mapsto(m,n)\gamma\) 恰好把所有非零整数对排列一次。对偶数 \(k\ge4\)，绝对收敛允许按这个次序重新求和，从而得到
+\[
+ G_k(\gamma z)=(cz+d)^k G_k(z).
+\]
+在平移 \(z\mapsto z+1\) 下，重新编号只是把 \(n\) 换成 \(n+m\)。在反演 \(z\mapsto -1/z\) 下，换元是 \((m,n)\mapsto(n,-m)\)。对于权二级数，这两个动作会有不同的结果。
+
+\subsection{Fourier 系数的约数和公式}
+\label{n2:subsec:2404:03}
+
+固定 \(m>0\) 后，先求 \(\sum_n(mz+n)^{-k}\)。令 \(w=mz\)，就只须计算变量 \(w\) 的周期级数。下面先把它展开成 \(e^{2\pi i w}\) 的正幂。代回 \(w=mz\) 时，频率为 \(r\) 的一项便成为 \(q^{mr}\)，这将使求和可以按 \(mr\) 的值归并。
+
+\begin{lemma}\label{n2:lem:2404:row}
+ 设 \(w\in\mathbb H\)，\(k\ge2\) 为整数。则
+ \[
+ \sum_{n\in\mathbb Z}(w+n)^{-k}
+  =\frac{(-2\pi i)^k}{(k-1)!}
+         \sum_{r\ge1}r^{k-1}e^{2\pi i r w}.
+ \]
+\end{lemma}
+\begin{proof}
+ 先取 \(k=2\)。在整数以外考察 \(\sum_n(w+n)^{-2}\) 与 \(\pi^2/\sin^2(\pi w)\) 的差。在避开整数的任一紧集上，当 \(|n|>2\max|w|\) 时有 \(|w+n|\ge |n|/2\)，所以级数在该紧集上一致绝对收敛。在整数 \(a\) 附近，格点和的主部只有 \((w-a)^{-2}\) 一项，它来自 \(n=-a\)。同处的正弦展开是 \(\sin(\pi w)=(-1)^a\bigl(\pi(w-a)+O((w-a)^3)\bigr)\)，所以 \(\pi^2/\sin^2(\pi w)\) 的主部也只有 \((w-a)^{-2}\)。两项相减后所得函数可延拓为周期为一的整函数。写 \(w=u+iv\)，在 \(|u|\le1/2,\ |v|\ge1\) 内，前者的绝对值至多为
+ \[
+ \frac{1}{v^2}+2\sum_{n\ge1}\frac{1}{v^2+(n-1/2)^2}\ll\frac1{|v|}.
+ \]
+ 最后一步可将 \(n-1/2\) 换成 \(n/2\)，再用积分估计这一递减正项和。后者由正弦的指数表达式在 \(|v|\to\infty\) 时也一致趋于零。在周期带剩下的紧矩形上，差函数连续有界。由 Liouville 定理，差函数恒为常数，再令 \(v\to+\infty\) 知常数为零。
+
+ 当 \(w\in\mathbb H\) 时，置 \(t=e^{2\pi i w}\)，则 \(|t|<1\)。由几何级数可得
+ \[
+ \frac{\pi^2}{\sin^2(\pi w)}
+      =-4\pi^2\frac{t}{(1-t)^2}
+      =-4\pi^2\sum_{r\ge1}r\,t^r .
+ \]
+ 两端级数都在上半平面的紧集上一致收敛，因而可逐项求导。求 \(k-2\) 阶导数后，左侧的 \((w+n)^{-2}\) 变为 \((-1)^{k-2}(k-1)!(w+n)^{-k}\)，右侧第 \(r\) 项多出因子 \((2\pi ir)^{k-2}\)。整理即得结论。
+\end{proof}
+
+现在令 \(q=e^{2\pi i z}\)。在 \(G_k\) 中，\(m=0\) 的那一行等于 \(2\zeta(k)\)。对 \(m\ge1\)，在引理中取 \(w=mz\)。因 \(k\) 为偶数，第 \(-m\) 行的总和等于第 \(m\) 行的总和。各正频率项可以按 \(N=mr\) 归并，因为
+\[
+ \sum_{m,r\ge1}r^{k-1}|q|^{mr}
+ \le \frac{1}{1-|q|}\sum_{r\ge1}r^{k-1}|q|^r<\infty .
+\]
+固定 \(N\)，每个正约数 \(r\mid N\) 恰与一行 \(m=N/r\) 对应。记 \(\sigma_j(N)=\sum_{r\mid N}r^j\)，便得到
+\begin{equation}\label{n2:eq:2404:unscaled}
+ G_k(z)=2\zeta(k)+\frac{2(2\pi i)^k}{(k-1)!}
+                  \sum_{N\ge1}\sigma_{k-1}(N)q^N .
+\end{equation}
+这个幂级数在 \(|q|<1\) 内收敛，故在 \(q=0\) 全纯，且其值为 \(2\zeta(k)\)。全模群只有一个尖点轨道，结合变换律，\(G_k\) 就是权 \(k\) 的全纯模形式。
+
+\subsection{归一化 Eisenstein 级数}
+\label{n2:subsec:2404:04}
+
+为在不同权之间比较系数，把各级数的常数项都化为 \(1\)，定义 \(E_k=G_k/(2\zeta(k))\)。等价地，把每个非零整数对写成一个本原整数对的正整数倍。依次对这些倍数求和会得到因子 \(\zeta(k)\)，于是
+\[
+ E_k(z)=\frac12\sum_{\substack{(m,n)\in\mathbb Z^2\\\gcd(m,n)=1}}
+                        (mz+n)^{-k}.
+\]
+这里的 \(1/2\) 正好合并了每一对互为相反数的本原向量。\symidx{\(E_k\)：常数项为一的归一化 Eisenstein 级数}
+
+\begin{proposition}\label{n2:prop:2404:normalized}
+ 对偶数 \(k\ge4\)，全模群的归一化 Eisenstein 级数有展开
+ \begin{equation}\label{n2:eq:2404:fourier}
+ E_k(z)=1-\frac{2k}{B_k}\sum_{n\ge1}\sigma_{k-1}(n)q^n,
+ \qquad q=e^{2\pi iz},
+ \end{equation}
+ 其中 \(B_k\) 是 \(t/(e^t-1)\) 所定义的第 \(k\) 个 Bernoulli 数。
+\end{proposition}
+\begin{proof}
+ 由式~\eqref{n2:eq:zeta-even-values}，\(\zeta(k)=-(2\pi i)^k B_k/(2k!)\)。将式~\eqref{n2:eq:2404:unscaled} 除以 \(2\zeta(k)\)，第 \(n\) 项中的常数因子便是
+ \((2\pi i)^k/[(k-1)!\zeta(k)]=-2k/B_k\)。
+\end{proof}
+式~\eqref{n2:eq:2404:unscaled} 亦见\cite[第~56--57~页命题~4.20]{Milne-Modular-Functions-MF}。原文以权的一半作下标，\(G_j\) 对应这里的 \(G_{2j}\)。
+
+\begin{example}\label{n2:exm:2404:weights}
+ 取 \(B_4=-1/30,\ B_6=1/42\)。常数因子依次为 \(240,-504\)。由于 \(2\) 的正约数只有 \(1,2\)，有 \(\sigma_3(2)=9,\ \sigma_5(2)=33\)。因此
+ \begin{equation}\label{n2:eq:2404:low-weights}
+ \begin{aligned}
+ E_4&=1+240q+2160q^2+6720q^3+O(q^4),\\
+ E_6&=1-504q-16632q^2-122976q^3+O(q^4).
+ \end{aligned}
+ \end{equation}
+ 三次项分别用到了 \(\sigma_3(3)=1+27\) 和 \(\sigma_5(3)=1+243\)。
+\end{example}
+
+\subsection{权二 Eisenstein 级数}
+\label{n2:subsec:2404:05}
+
+对于 \(k=2\)，先固定 \(m\)，把整行的 \(n\) 求和，再把各行的结果相加。在 \(m=0\) 的行中略去 \(n=0\)，用撇号标明这一约定。由\cref{n2:lem:2404:row}，这样求和得到
+\[
+ G_2(z)=\lim_{L\to\infty}\sum_{|m|\le L}\sum_{n\in\mathbb Z}'(mz+n)^{-2}
+       =2\zeta(2)-8\pi^2\sum_{n\ge1}\sigma_1(n)q^n .
+\]
+右端在 \(|q|<1\) 内收敛，故 \(E_2=G_2/(2\zeta(2))=1-24\sum_{n\ge1}\sigma_1(n)q^n\) 是全纯的周期函数。反演 \(z\mapsto-1/z\) 后，换元 \((m,n)\mapsto(n,-m)\) 使每项多出因子 \(z^2\)，同时把对行数的限制变成对列数的限制。由于格点和不绝对收敛，这两种截断取极限后未必得到同一个值。
+
+\begin{proposition}\label{n2:prop:2404:e2}
+ 对 \(z=x+iy\in\mathbb H\) 和 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\operatorname{SL}_2(\mathbb Z)\)，有
+ \begin{equation}\label{n2:eq:2404:e2-transform}
+ E_2(\gamma z)=(cz+d)^2 E_2(z)+\frac{6}{\pi i}\,c(cz+d).
+ \end{equation}
+ 函数 \(E_2^*(z)=E_2(z)-3/(\pi y)\) 满足权二变换律。
+\end{proposition}
+\begin{proof}
+先算反演。记 \(A_L\) 为保留 \(|m|\le L\)、每一行仍对全部 \(n\) 求和所得的和，\(B_L\) 则保留 \(|n|\le L\)、每一列仍对全部 \(m\) 求和。两者都略去原点。由 \(-m/z+n=(nz-m)/z\)，反演后的每项可写为 \(z^2(nz-m)^{-2}\)。将指标换成 \((n,-m)\)，则旧行号 \(m\) 的限制 \(|m|\le L\) 变成新列号的限制。因此反演后的截断行和就是 \(z^2B_L\)，取极限给出 \(\lim_{L\to\infty}B_L=z^{-2}G_2(-1/z)\)。去掉两和都包含的正方形 \(|m|,|n|\le L\)，行和剩下 \(|m|\le L<|n|\)，列和剩下 \(|n|\le L<|m|\)。
+
+ 先在虚轴上取 \(z=iy,\ y>0\)。置 \(u=m/L,\ v=n/L\)，每项可写成 \(L^{-2}(iyu+v)^{-2}\)。当 \(L\to\infty\) 时，两块尾部的和分别趋于以下积分：
+ \[
+ \begin{aligned}
+ I_{\text{行}}&=\int_{-1}^{1}\int_{|v|>1}
+              \frac{\mathrm dv\,\mathrm du}{(iyu+v)^2},&
+ I_{\text{列}}&=\int_{-1}^{1}\int_{|u|>1}
+              \frac{\mathrm du\,\mathrm dv}{(iyu+v)^2}.
+ \end{aligned}
+ \]
+先把尾部中无界的变量截在 \([-R,R]\) 内，其中 \(R\ge2\)。两块有界区域都避开了原点，缩放后的网格求和是通常的 Riemann 和。第一块截掉部分的格点绝对值和至多为 \((2L+1)\sum_{|n|>RL}n^{-2}\ll1/R\)，因为 \(|iym+n|\ge |n|\)。第二块改用 \(|iym+n|\ge y|m|\)，得到 \(O_y(1/R)\)。相同的比较也控制了积分的尾部。故可先令 \(L\to\infty\)，再令 \(R\to\infty\)，得到所写的两个积分。
+
+ 先分别对无界变量积分，得到
+ \[
+ \begin{aligned}
+ I_{\text{行}}
+    &=\int_{-1}^1\left(\frac1{1+iyu}+\frac1{1-iyu}\right)\mathrm du
+      =\frac4y\arctan y,\\
+ I_{\text{列}}
+    &=\frac1{iy}\int_{-1}^1\left(\frac1{v+iy}-\frac1{v-iy}\right)\mathrm dv
+      =-\frac4y\arctan(1/y).
+ \end{aligned}
+ \]
+ 取列减行，利用 \(\arctan y+\arctan(1/y)=\pi/2\)，差为 \(-2\pi/y\)。也就是说，当 \(z=iy\) 时，\(z^{-2}G_2(-1/z)-G_2(z)=-2\pi i/z\)。等式两边都在 \(\mathbb H\) 上全纯，由恒等定理，等式在整个上半平面成立。再乘以 \(z^2/(2\zeta(2))\)，得到 \(E_2(-1/z)=z^2E_2(z)+6z/(\pi i)\)。
+
+ 现在减去 \(3/(\pi y)\)。平移使 \(y\) 保持不变，而反演后虚部变为 \(y/|z|^2\)。由 \(z^2-|z|^2=2iyz\)，反演式中的附加项恰好消去，故 \(E_2^*(-1/z)=z^2E_2^*(z)\)。平移和反演生成全模群，所以 \(E_2^*\) 对任一 \(\gamma\) 都满足权二变换律。最后把 \(\Im(\gamma z)=y/|cz+d|^2\) 代入该变换律，移回修正项，所得附加项为
+ \[
+ \frac{3}{\pi y}\bigl(|cz+d|^2-(cz+d)^2\bigr)
+     =\frac{6}{\pi i}\,c(cz+d),
+ \]
+ 这就证明了式~\eqref{n2:eq:2404:e2-transform}。
+\end{proof}
+
+例如 \(i\) 在反演下不动，代入反演式得 \(E_2(i)=-E_2(i)+6/\pi\)，所以 \(E_2(i)=3/\pi\)，而 \(E_2^*(i)=0\)。把式~\eqref{n2:eq:2404:e2-transform} 除以 \((cz+d)^2\)，可见 \((E_2|_2\gamma)(z)\) 比 \(E_2(z)\) 多出 \((6/\pi i)c/(cz+d)\)。这个全纯函数 \(E_2\) 是权二的\term[nimoxingshi]{拟模形式}[quasimodular form]。补上依赖虚部的项后，\(E_2^*\) 满足模变换律，却失去了全纯性。

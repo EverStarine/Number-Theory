@@ -1,0 +1,49 @@
+% !TeX root = ../Book1.tex
+% 纲要标题：# 第六编　局部—整体原理与认证计算
+% 纲要位置：数论计划纲要.md，第 1077 行。
+
+\BookPart{局部—整体原理与认证计算}{n1:part:06}
+\BookPartGuide
+\label{n1:guide:06}
+
+若一个整系数方程在某个模 \(p^n\) 的剩余类环中无解，它就没有整数解，因为任何整数解都可以逐坐标约化。反过来，若模每个素数幂都有解，是否一定存在整数解？两个整二次型即使在每个 \(\mathbb Z_p\) 上都能通过可逆换元互相化成，也可能在整数上表示不同的数。
+
+\ProseParagraphBreak
+
+考虑两个整二次型
+\[
+	q_1(x,y)=x^2+xy+6y^2,\qquad q_2(x,y)=2x^2+xy+3y^2 .
+\]
+把 \((x-3y)/2,(x+y)/2\) 代入 \(q_1\)，展开恰得 \(q_2\)。换元矩阵的行列式为 \(1\)，所以它在 \(\mathbb Q\) 上可逆。对奇素数 \(p\)，分母 \(2\) 在 \(\mathbb Z_p\) 中可逆，矩阵也就能在 \(\mathbb Z_p\) 上求逆。在 \(2\) 处，改把 \(x-y,(x+2y)/3\) 代入 \(q_1\)，仍得 \(q_2\)，换元矩阵的行列式也为 \(1\)。模任一素数幂约化相应的换元，便得到两个同余方程 \(q_i(x,y)\equiv1\pmod{p^k}\) 的解集之间的双射。
+
+\ProseParagraphBreak
+
+由于 \(q_1(1,0)=1\)，方程 \(q_2(x,y)=1\) 模每个素数幂都有解。可是 \(q_2=2(x+y/4)^2+23y^2/8\)。若整数 \(y\ne0\)，第二项已大于 \(2\)。若 \(y=0\)，则 \(q_2=2x^2\)。两种情形都得不到整数解，因此两型之间不存在整可逆换元。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:22}先研究数域上的等距问题。\secref{n1:sec:2201}说明怎样在各个完备化上比较两个非退化二次型，\secref{n1:sec:2203}再证明，若两型在每处都等距，则它们在数域上等距。对范数方程，各处可解能否推出整体可解，还要看扩张的 Galois 群。在有限循环扩张中，处处是局部范数便是整体范数。在双二次扩张 \(L=\mathbb Q(\sqrt{13},\sqrt{17})\) 中，\(25\) 处处都是局部范数，但 \(N_{L/\mathbb Q}(z)=25\) 没有整体解。\secref{n1:sec:2204}用一个四元数代数检验这些局部解。不论怎样选解，对应的局部不变量之和都非零，因而无法来自一个整体解。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:23}从数域上的等距转向整格的分类。\cref{n1:exm:minus23-genus-spinor-classes}将说明，开头的两个型虽然在整数上不等距，却属于同一个旋量属。\chapref{n1:ch:24}则用整体 Brauer 正合列研究有限 Galois 模。\secref{n1:sec:2403}把一族几乎处处未分歧的局部一次上同调类与对偶模的每个整体一次类逐处配对，再对各处的不变量求和，由此判断给定的局部类是否来自一个整体类。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n1:ch:22}{域上的局部—整体原理}\arrow[r]\arrow[dr] & \BookGuideChapter*{n1:ch:23}{整二次格} \\
+	 & \BookGuideChapter*{n1:ch:24}{有限模的对偶}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\chapref{n1:ch:25}、\chapref{n1:ch:26}处理计算结果的核验。等式 \(2^{32}+1=641\cdot6700417\) 可以用乘法核对，但要认定这已经是完整的素因数分解，还须证明两个因子都是素数。\cref{n1:ex:fermat-five-complete-certificate}给出了两项素性证明。分解多项式时也要区分找到候选因子和验证因子。Hensel 提升得到的是模素数幂的因子，一个有理因子可能对应其中几个因子的乘积。\secref{n1:sec:2503}先用系数界确定需要提升到哪个素数幂，再用整系数除法逐个检验候选。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:26}把同样的核验要求用于数域。设 \(\theta^3=10\)。\(1,\theta,\theta^2\) 是 \(\mathbb Q(\theta)\) 的一组 \(\mathbb Q\)-基，但代数整数 \((1+\theta+\theta^2)/3\) 不能写成它们的整数线性组合。\secref{n1:sec:2602}先求出一组整基，再分解主理想 \((2)\) 和 \((3)\)。这个数域的 Minkowski 界小于 \(5\)，所以只须检查范数小于 \(5\) 的素理想是否全是主理想，就能判定类数是否为一。求类域时，\secref{n1:sec:2604}再用指定的射线类群子群限制 Frobenius 的作用，核验找出的三次方程是否定义了所求的扩张。
+
+\input{Part06/Chapter22/Chapter22}
+\input{Part06/Chapter23/Chapter23}
+\input{Part06/Chapter24/Chapter24}
+\input{Part06/Chapter25/Chapter25}
+\input{Part06/Chapter26/Chapter26}

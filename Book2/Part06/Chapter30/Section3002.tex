@@ -1,0 +1,182 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2513 至 2518 行。
+
+\section{Rankin--Selberg 积分的局部分解}
+\label{n2:sec:3002}
+
+\hyperref[n2:sec:3001]{上一节}得到的是两个尖点形式在同一下标处的系数乘积。若两者都是归一化 Hecke 本征形式，乘法性可将这些乘积按素数拆开。在素数 \(p\) 处，先将两份形式在下标 \(p^r\) 的系数配对，再对 \(r\ge0\) 求和。
+
+\ProseParagraphBreak
+
+在一个无分歧的有限位置，取标准球向量和测试函数。将相应的局部积分写成级数后，除了按两个对角元的赋值之差 \(r\) 配对，还要对标量矩阵的赋值求和。两个对角元同乘一次素元，行列式的赋值就增加 \(2\)。因此后一重求和给出几何级数，公比为 \(q^{-2s}\) 乘上两个中心特征在素元处的值之比。第二份表示的中心特征出现在分母中，因为计算时取的是它的对偶。将这两份级数相乘，便得到四次 Euler 因子。它的四个参数就是用第一份表示的两个 Satake 参数分别除以第二份表示的两个 Satake 参数所得的四个商。
+
+\subsection{整体积分的 Euler 分解}
+\label{n2:subsec:3002:01}
+
+设 \(F\) 为数域，\(\mathbb A=\mathbb A_F\)，\(G=\mathrm{GL}_2\)，\(Z\) 为中心，\(N\) 为上三角幺幂群，其 adèle 点为 \(N(\mathbb A)=\{n(x):x\in\mathbb A\}\)。取两个酉尖点自守表示 \(\pi,\sigma\)，其中心特征分别为 \(\omega_\pi,\omega_\sigma\)。取光滑向量 \(\varphi\in\pi^\infty\) 与 \(\varphi'\in(\widetilde{\sigma})^\infty\)，将它们看作尖点函数。因 \(\sigma\) 是酉表示，可以从 \(\sigma\) 中取一个函数，再取复共轭作为 \(\varphi'\)。于是 \(\varphi\varphi'\) 在标量矩阵 \(tI_2\) 下按 \(\eta(t)=\omega_\pi(t)\omega_\sigma(t)^{-1}\) 变换。以下令 \(B\) 为上三角子群，\(P\) 为末行等于 \(e_2=(0,1)\) 的可逆矩阵群。
+
+\ProseParagraphBreak
+
+取 \(\mathbb A^2\) 上的 Schwartz--Bruhat 函数 \(\Phi\)。为了将两个尖点形式的乘积放在模中心的商上积分，先在行向量 \(e_2g\) 的所有标量倍数上取 Mellin 积分。对 \(\Re s\) 充分大，定义
+\begin{equation}\label{n2:eq:3002:eisen}
+ \begin{aligned}
+ f_\Phi(g,s)&=|\det g|_{\mathbb A}^{s}
+      \int_{\mathbb A^\times}\Phi(t e_2g)\eta(t)|t|_{\mathbb A}^{2s}\,\mathrm d^\times t,\\
+ E(g,\Phi,s)&=\sum_{\gamma\in B(F)\backslash G(F)} f_\Phi(\gamma g,s).
+ \end{aligned}
+\end{equation}
+若在 \(G(\mathbb A)\) 中左乘 \(b=\left(\begin{smallmatrix}a&b_{12}\\0&d\end{smallmatrix}\right)\)，末行乘以 \(d\)，而行列式乘以 \(ad\)。在积分中将 \(td\) 换回 \(t\)，便得 \(f_\Phi(bg,s)=|a/d|_{\mathbb A}^{s}\eta(d)^{-1}f_\Phi(g,s)\)。对 \(b\in B(F)\)，乘积公式及 \(\eta|_{F^\times}=1\) 使这两个因子均为一；对 \(b=tI_2\)，留下 \(\eta(t)^{-1}\)。因而级数中的项与陪集代表无关，\(\varphi\varphi' E\) 则在 \(Z(\mathbb A)G(F)\backslash G(\mathbb A)\) 上有定义。
+
+ \ProseParagraphBreak
+
+ 记 \(I(s;\varphi,\varphi',\Phi)\) 为 \(\varphi(g)\varphi'(g)E(g,\Phi,s)\) 在这个商上的积分。在 \(G(\mathbb A)\) 上取局部 Haar 测度的乘积，在中心用式~\eqref{n2:eq:3002:eisen} 中的同一个乘法 Haar 测度，逐次取商。固定\secref{n2:sec:2904}的加法特征 \(\psi\)。对 \(N(\mathbb A)\simeq\mathbb A\) 采用相对于各 \(\psi_v\) 的自对偶测度的乘积；由\cref{n2:prop:adelic-selfdual-volume}，\(F\backslash\mathbb A\) 在诱导的商测度下体积为一。分别对 \(\varphi,\varphi'\) 取关于 \(\psi,\psi^{-1}\) 的 Whittaker 系数，记为 \(W,W'\)。两个系数在左乘 \(n(x)\) 时的乘子相消，因此 \(WW'\) 可以降到 \(N(\mathbb A)\backslash G(\mathbb A)\)。在充分靠右的半平面上有
+\begin{equation}\label{n2:eq:3002:unfold}
+ I(s;\varphi,\varphi',\Phi)=
+ \int_{N(\mathbb A)\backslash G(\mathbb A)}
+   W(g)W'(g)\Phi(e_2g)|\det g|_{\mathbb A}^{s}\,\mathrm dg .
+\end{equation}
+
+先说明为什么能逐项积分。取非负的 Schwartz--Bruhat 函数 \(\Phi_0\ge|\Phi|\)。具体地，有限分量可限制在一个紧开集内，取这个集合的示性函数。在无穷分量上，取覆盖全空间、等宽且重叠次数有界的球壳，并取从属于这族球壳且各阶导数一致有界的光滑单位分解。在每一片上取 \(|\Phi|\) 对所有分量的上界，乘以单位分解中的相应函数再相加。各片的上界随半径比任意负幂下降得都快，所得函数与上述示性函数的乘积就是所需的 \(\Phi_0\)。
+
+\ProseParagraphBreak
+
+将 \(\Phi,\eta,s\) 分别换为 \(\Phi_0,1,\Re s\)，得到的正项级数在 \(\Re s\) 充分大时收敛，并在 Siegel 集上适度增长\cite[第~2.3~节，命题~2.1]{Cogdell-GLn-PCMI}。光滑尖点向量在这些集合上快速下降\cite[推论~9.6.2，第~233~页]{Getz-Hahn-Automorphic}，必要时先按\secref{n2:sec:2902}作不改变绝对值的酉扭曲。因此把正项级数分别乘以 \(|\varphi|^2,|\varphi'|^2\) 后，两个积分都有限。由 \(2|\varphi\varphi'|\le|\varphi|^2+|\varphi'|^2\)，混合乘积也绝对可积。
+
+\ProseParagraphBreak
+
+展开式~\eqref{n2:eq:3002:eisen} 中的陪集和，原来的左商变为模 \(Z(\mathbb A)B(F)\) 的左商。因为 \(B(F)=Z(F)P(F)\)，且 \(P(F)\) 与 \(Z(\mathbb A)\) 交于单位元，可以将 \(f_\Phi\) 中的中心积分并回群积分。具体地，令 \(h=tI_2 g\)，则 \(\varphi(h)\varphi'(h)=\eta(t)\varphi(g)\varphi'(g)\)，而 \(|\det h|_{\mathbb A}^s=|t|_{\mathbb A}^{2s}|\det g|_{\mathbb A}^s\)。所得积分为
+\[
+ \int_{P(F)\backslash G(\mathbb A)}
+  \varphi(h)\varphi'(h)\Phi(e_2h)|\det h|_{\mathbb A}^{s}\,\mathrm dh .
+\]
+接着沿 \(N(F)\backslash N(\mathbb A)\) 作平均。记 \(A(F)=\{a(b)=\operatorname{diag}(b,1):b\in F^\times\}\)，则 \(P(F)=A(F)N(F)\)。共轭作用 \(x\mapsto bx\) 保持 \(F\backslash\mathbb A\) 的测度，故可先取此平均，再在 \(A(F)N(\mathbb A)\backslash G(\mathbb A)\) 上积分。左乘 \(n(x)\) 不改变 \(e_2h\) 和 \(\det h\)。由\secref{n2:sec:2904}的 Fourier 展开和 Parseval 等式，
+\[
+ \int_{F\backslash\mathbb A}\varphi(n(x)h)\varphi'(n(x)h)\,\mathrm dx
+    =\sum_{b\in F^\times}W(a(b)h)W'(a(b)h).
+\]
+两份展开分别用 \(\psi\) 与 \(\psi^{-1}\)，所以同一下标的两个乘子恰好相消。
+
+\ProseParagraphBreak
+
+令 \(M_\varphi(h)=\int_{F\backslash\mathbb A}|\varphi(n(x)h)|^2\,\mathrm dx\)，对 \(\varphi'\) 同样定义。由 Cauchy--Schwarz 不等式及 Parseval 等式，
+\[
+ \begin{aligned}
+ \sum_{b\in F^\times}|W(a(b)h)W'(a(b)h)|
+ &\le
+ M_\varphi(h)^{1/2}M_{\varphi'}(h)^{1/2}
+ \\
+ & \le \tfrac12\bigl(M_\varphi(h)+M_{\varphi'}(h)\bigr).
+ \end{aligned}
+\]
+乘上 \(\Phi_0(e_2h)|\det h|_{\mathbb A}^{\Re s}\) 再对 \(h\) 积分，右端的积分正好是第一步两个有限积分的算术平均。因此可以逐项换元 \(g=a(b)h\)。这些 \(a(b)\) 走遍 \(N(\mathbb A)\backslash A(F)N(\mathbb A)\) 的代表，且 \(|b|_{\mathbb A}=1\)，合并各项便得到式~\eqref{n2:eq:3002:unfold}。一般的等秩展开见\cite[第~2.3~节，第~25--26~页，定理~2.2]{Cogdell-GLn-PCMI}。
+
+ \ProseParagraphBreak
+
+ 现在令两个尖点形式均来自纯张量，并取 \(\Phi=\bigotimes_v\Phi_v\)。由\cref{n2:prop:2904:factor}，把两个非零整体 Whittaker 泛函的定标常数各吸收到一个局部泛函后，就有 \(W=\prod_vW_v,\ W'=\prod_vW'_v\)。在每个有限位置把 \(G(F_v)\) 的最大紧子群的体积取为一。在加法特征的导子为 \(\mathcal O_v\) 的位置，自对偶测度使 \(\mathcal O_v\) 的体积也为一。以这些 \(G(F_v)\) 与 \(N(F_v)\) 上的测度按逐次积分公式确定局部商测度，整体商测度便是其乘积。于是式~\eqref{n2:eq:3002:unfold} 分解为下列\term[jubuRankinSelbergjifen]{局部 Rankin--Selberg 积分}[local Rankin--Selberg integral]的乘积：
+\begin{equation}\label{n2:eq:3002:local}
+ \Psi_v(s,W_v,W'_v,\Phi_v)=
+ \int_{N(F_v)\backslash G(F_v)}
+ W_v(g)W'_v(g)\Phi_v(e_2g)|\det g|_v^s\,\mathrm dg .
+\end{equation}
+取有限位置集与全部无穷位置的并 \(S\)，使 \(S\) 外的加法特征导子均为 \(\mathcal O_v\)，两份 Whittaker 函数均为在单位元处取值 \(1\) 的球函数，且 \(\Phi_v=\mathbf1_{\mathcal O_v^2}\)。吸收定标常数的位置也放入 \(S\)。在 \(S\) 外先将 \(g_v\) 限制在最大紧子群的像上，那里被积函数恒为一，体积也为一。这样只需作有限次乘积积分。逐步扩大 \(S\)，由式~\eqref{n2:eq:3002:unfold} 的绝对收敛就可取极限。下面还将直接估计各个球积分的余项。
+
+\subsection{球向量的无分歧积分}
+\label{n2:subsec:3002:02}
+
+固定一个有限位置，暂略下标 \(v\)。记当地整数环为 \(\mathcal O\)，素元为 \(\varpi\)，剩余域大小为 \(q\)。设 \(\pi,\sigma\) 都有球向量，Satake 参数分别为 \(\alpha_1,\alpha_2\) 和 \(\beta_1,\beta_2\)。在第二份 Whittaker 模型中用的是 \(\widetilde{\sigma}\)，其参数为 \(\beta_j^\vee=\beta_j^{-1}\)。设 \(\psi\) 的导子为 \(\mathcal O\)。在两份模型中都取 \(W(1)=W'(1)=1\) 的右 \(K=\mathrm{GL}_2(\mathcal O)\) 不变函数，令 \(\Phi=\mathbf1_{\mathcal O^2}\)，并记 \(\delta=\alpha_1\alpha_2\beta_1^\vee\beta_2^\vee=\eta(\varpi)\)。
+
+\begin{proposition}\label{n2:prop:3002:spherical}
+ 在上述条件下，取 \(\operatorname{vol}(\mathcal O^\times)=\operatorname{vol}(K)=1\)，并以 \(\operatorname{vol}(\mathcal O)=1\) 的加法测度除去 \(N\)。置 \(X=q^{-s}\)，则在 \(\Re s\) 充分大时
+ \begin{equation}\label{n2:eq:3002:spherical}
+   \Psi_v(s,W,W',\mathbf1_{\mathcal O^2})
+     =\prod_{i,j=1}^2(1-\alpha_i\beta_j^\vee X)^{-1}.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+由 Iwasawa 分解，\(g=n(x)tI_2\,a(y)k\)，其中 \(a(y)=\operatorname{diag}(y,1)\)，\(t,y\in F_v^\times,\ k\in K\)。因 \(a(y)n(x)a(y)^{-1}=n(yx)\)，上三角群的左 Haar 测度可取为 \(|y|_v^{-1}\mathrm dx\,\mathrm d^\times y\,\mathrm d^\times t\)。在 \(K\) 上再取右平均，就得到 \(G(F_v)\) 的 Haar 积分，至多相差一个常数。事实上，右 \(K\) 不变函数的积分由 \(G(F_v)/K\) 上的测度决定，上三角群在这个商上传递地作用。取 \(K\) 的示性函数时，\(x\in\mathcal O\) 且 \(t,y\) 均为单位，积分为一。这就确定了常数，除去 \(\mathrm dx\) 后的商测度写成 \(|y|_v^{-1}\mathrm d^\times y\,\mathrm d^\times t\,\mathrm dk\)。
+
+ 行向量 \(e_2k\) 是本原整向量，所以 \(\Phi(te_2k)=1\) 恰好要求 \(v(t)=\ell\ge0\)。中心给出乘子 \(\delta^\ell\)，行列式的模为 \(|t|_v^2|y|_v\)，故对 \(\ell\) 求和得到 \((1-\delta X^2)^{-1}\)。再令 \(r=v(y)\)。按\secref{n2:sec:2804}中球 Whittaker 函数的递推，\(r<0\) 时函数值为零，在 \(r\ge0\) 时有
+ \[
+ W(a(\varpi^r))=q^{-r/2}h_r(\alpha_1,\alpha_2),
+ \qquad h_r(u,v)=\sum_{j=0}^{r}u^{r-j}v^j .
+ \]
+ \(W'\) 的公式只需换成参数 \(\beta_1^\vee,\beta_2^\vee\)，因为 \(\psi^{-1}\) 与 \(\psi\) 有相同的导子。两个 Whittaker 因子各带 \(q^{-r/2}\)，乘起来恰与商测度中的 \(|y|_v^{-1}=q^r\) 抵消。余下 \(X^r=q^{-rs}\) 来自行列式的模。于是只须计算
+ \[
+ D(X)=\sum_{r\ge0}h_r(\alpha_1,\alpha_2)h_r(\beta_1^\vee,\beta_2^\vee)X^r .
+ \]
+ 若 \(\alpha_1\ne\alpha_2\)，用
+ \(h_r(\alpha_1,\alpha_2)=(\alpha_1^{r+1}-\alpha_2^{r+1})/(\alpha_1-\alpha_2)\) 及
+ \(\sum_{r\ge0}h_r(\beta_1^\vee,\beta_2^\vee)T^r=[(1-\beta_1^\vee T)(1-\beta_2^\vee T)]^{-1}\)，得到
+ \[
+ D(X)=\frac1{\alpha_1-\alpha_2}
+ \left(
+ \frac{\alpha_1}{(1-\alpha_1\beta_1^\vee X)(1-\alpha_1\beta_2^\vee X)}
+ -
+ \frac{\alpha_2}{(1-\alpha_2\beta_1^\vee X)(1-\alpha_2\beta_2^\vee X)}
+ \right).
+ \]
+ 通分后一次项抵消，分子化为 \((\alpha_1-\alpha_2)(1-\delta X^2)\)。所得幂级数恒等式在每一阶上都是参数的多项式恒等式，因而也适用于 \(\alpha_1=\alpha_2\)。最后乘回中心积分 \((1-\delta X^2)^{-1}\)，即得所求。右边也给出这个积分作为 \(X\) 的有理函数的延拓。
+\end{proof}
+
+例如局部两份表示都取 \(I(1,1)\)。四个参数均为一，逐项配对得到 \(\sum_{r\ge0}(r+1)^2X^r=(1+X)/(1-X)^3\)。二次项系数为 \(9\)，而 \((1-X)^{-4}\) 的二次项系数为 \(10\)。多出来的一项来自 \(\ell=1,r=0\)。这时\(tI_2 a(y)\) 的两个对角元的赋值都是一，行列式的赋值为 \(2\)，因此给 \(X^2\) 的系数多添了 \(1\)。
+
+ \ProseParagraphBreak
+
+ 还可以直接估计所有无分歧位置的球积分。写 \(u=\Re s\)。由\secref{n2:sec:2904}的酉球参数粗界，所有参数的模都至多为 \(3q^{1/2}\)，且 \(|\delta|=1\)。把 Whittaker 函数的乘积取绝对值，第 \(r\) 层连同测度和模幂至多贡献 \((r+1)^2(9q^{1-u})^r\)，中心的第 \(\ell\) 层则给出 \(q^{-2u\ell}\)。先取 \(u\ge6\)，使 \(9q^{1-u}\le9/32\)。除 \((\ell,r)=(0,0)\) 外各层的贡献总和为 \(O(q^{1-u}+q^{-2u})\)，隐常数对有限位置一致。每个有理素数之上的位置数不超过 \([F:\mathbb Q]\)，这个余项因而可以对 \(v\) 求和。再把 \(u\) 取得足够大，使有限多个例外位置的局部积分也绝对收敛。
+
+\subsection{局部 \texorpdfstring{\(L\)}{L} 因子的确定}
+\label{n2:subsec:3002:03}
+
+若 \(v\) 处有分歧，换一份局部测试函数可能使整个积分消失。例如，若 \(\eta_v\) 在单位群上非平凡，取单位 \(u\) 使 \(\eta_v(u)\ne1\)。在式~\eqref{n2:eq:3002:local} 中令 \(g\mapsto uI_2g\)。取 \(\Phi_v=\mathbf1_{\mathcal O_v^2}\) 时，其值未变，行列式的模也未变，而两个 Whittaker 函数的乘积乘以 \(\eta_v(u)\)。于是此积分恒为零，对 \(W_v,W'_v\) 的任何选择都是如此。为了读出表示本身的 \(L\) 因子，必须允许这三项数据一同变化。
+
+\begin{theoremdefinition}\label{n2:thm:3002:local-factor}
+ 设 \(v\) 为有限位置，置 \(X=q_v^{-s}\)。设 \(\pi_v,\widetilde{\sigma}_v\) 是两份不可约、可容许且有 Whittaker 模型的表示。式~\eqref{n2:eq:3002:local} 的积分起初在充分靠右的半平面绝对收敛，继而延拓成 \(X\) 的有理函数，且有公分母。让两个 Whittaker 函数与测试函数遍历各自空间，这些积分的复线性张成空间是 \(\mathbb C[X,X^{-1}]\) 的一个分式理想，并且包含常数 \(1\)。它具有唯一形如 \(P_v(X)^{-1}\) 的生成元，其中 \(P_v\) 为常数项等于 \(1\) 的多项式。称这个生成元为这两份表示的\term[jubuRankinSelbergLyinzi]{局部 Rankin--Selberg \(L\) 因子}[local Rankin--Selberg L-factor]，记为 \(L(s,\pi_v\times\widetilde{\sigma}_v)\)。
+\end{theoremdefinition}
+
+ 关于绝对收敛、有理性和分式理想的断言，采用 Jacquet、Piatetskii-Shapiro 与 Shalika 的局部积分定理\cite[第~390--391~页，定理~2.7；第~393~页，等秩情形的证明]{JPSS-Rankin-Selberg}。本章两份尖点表示的局部分量满足这些假设，Whittaker 泛函见\secref{n2:sec:2904}。归一化的唯一性可直接看出。Laurent 多项式环是主理想整环，可把生成元写成两个互素多项式的商。由于 \(1\) 属于分式理想，分子在 Laurent 多项式环中必须是单位。将分母里的 \(X\) 的幂也移入单位，再令分母的常数项为 \(1\)，便得到唯一的 \(P_v(X)^{-1}\)。在无分歧情形，球数据实现这个生成元，见\cite[第~3.1.3~节，定理~3.3]{Cogdell-GLn-PCMI}；式~\eqref{n2:eq:3002:spherical} 写出了分母的四个一次因子。
+
+\ProseParagraphBreak
+
+任给复数 \(s_0\)，每个比值 \(\Psi_v/L_v\) 都在 \(s_0\) 有限。这些比值中至少有一个在 \(s_0\) 非零。事实上，由生成元属于积分的线性张成空间，可写 \(L_v=\sum_i c_i\Psi_{v,i}\)，其中 \(c_i\in\mathbb C\)；除以 \(L_v\) 后，各项在 \(s_0\) 的值不可能同时为零。这个论证在 \(L_v\) 自身有极点时也能使用，因为此处求值的是 Laurent 多项式 \(\Psi_v/L_v\)。
+
+\ProseParagraphBreak
+
+在实处与复处，先将两份表示的局部 Weil 群参数作张量积，再取相应的 Gamma 因子作为 \(L_v\)\cite[第~3.2~节，第~37~页]{Cogdell-GLn-PCMI}。对这里的酉表示，光滑 Whittaker 向量与 Schwartz 函数给出的局部积分在 \(\Re s>1\) 绝对收敛。比值 \(\Psi_v/L_v\) 延拓为整函数，并且对每个指定的 \(s_0\)，可以选择数据使该商在 \(s_0\) 非零\cite[第~3.2~节，命题~3.7、定理~3.5 及命题~3.8]{Cogdell-GLn-PCMI}。因此，在无穷处也可以在 \(s_0\) 附近除去测试数据带来的因子。
+
+\subsection{不完全 Euler 乘积}
+\label{n2:subsec:3002:04}
+
+取有限集 \(S\)，包含无穷位置、两份表示的分歧位置，以及加法特征、测度或测试数据未按球计算选取的位置。定义
+\[
+ L^S(s,\pi\times\widetilde{\sigma})
+   =\prod_{v\notin S}L(s,\pi_v\times\widetilde{\sigma}_v).
+\]
+把所有有限位置的因子组成的乘积记为 \(L(s,\pi\times\widetilde{\sigma})\)，再乘上所有无穷位置的因子，记为 \(\Lambda(s,\pi\times\widetilde{\sigma})\)。取 \(e_v(s)=\Psi_v(s,W_v,W'_v,\Phi_v)/L(s,\pi_v\times\widetilde{\sigma}_v)\)。由前面的展开与计算，在充分靠右的半平面上有
+\begin{equation}\label{n2:eq:3002:partial}
+ \begin{aligned}
+ I(s;\varphi,\varphi',\Phi)
+   &=L^S(s,\pi\times\widetilde{\sigma})\prod_{v\in S}\Psi_v(s,W_v,W'_v,\Phi_v)\\
+   &=\Lambda(s,\pi\times\widetilde{\sigma})\prod_{v\in S}e_v(s).
+ \end{aligned}
+\end{equation}
+若要判定某个 \(s_0\) 处零点或极点的阶数，可在 \(S\) 中各处独立选择数据，使每个 \(e_v(s_0)\ne0\)。有限处的选择可以与无穷处的选择取张量积，\(S\) 外仍用球向量。按\secref{n2:sec:2903}，这样得到的确是一份整体表示中的向量；两个整体 Whittaker 函数的定标只会再乘以非零常数。于是，只要把这份 \(I\) 延拓到 \(s_0\) 附近，便可除以有限个在那里非零的整函数，由 \(I\) 在此处的零点或极点阶数确定 \(\Lambda\) 的相应阶数。
+
+\ProseParagraphBreak
+
+回到有理数域。设 \(f,g\) 是层一、同权 \(k\)、首项归一化的全纯 Hecke 本征尖点形式，\(\pi_f,\pi_g\) 在 \(p\) 处的参数分别记为 \(\alpha_i,\beta_j\)。由\secref{n2:sec:2905}中的提升公式和\secref{n2:sec:2803}中的球算子本征值，
+\[
+ p^{1-k/2}a_f(p)=p^{1/2}(\alpha_1+\alpha_2),
+ \qquad \lambda_f(p)=\alpha_1+\alpha_2 .
+\]
+两份中心特征平凡，故 \(\alpha_1\alpha_2=\beta_1\beta_2=1\)。又因 \(\pi_g\) 酉，其共轭与对偶同构，故 \(\{\overline{\beta_j}\}=\{\beta_j^\vee\}\)。由 Hecke 递推，
+\[
+ \lambda_f(p^r)=h_r(\alpha_1,\alpha_2),\qquad
+ \overline{\lambda_g(p^r)}=h_r(\beta_1^\vee,\beta_2^\vee).
+\]
+这正是局部级数 \(D(X)\) 所配对的两份系数。取 \(\Re s\) 充分大，乘上各处的中心积分，再用互素下标的乘法性，得到
+\begin{equation}\label{n2:eq:3002:classical}
+ L(s,\pi_f\times\widetilde{\pi}_g)
+   =\zeta(2s)\sum_{n\ge1}\frac{\lambda_f(n)\overline{\lambda_g(n)}}{n^s}.
+\end{equation}
+这里的 \(\zeta(2s)\) 来自各素数处公比为 \(p^{-2s}\) 的中心求和。由\cref{n2:prop:3001:mellin}，右边在 \(\Re s>1\) 绝对收敛，因而在这个半平面也给出左边的全纯延拓。无穷处的 Gamma 因子尚未计入。
+

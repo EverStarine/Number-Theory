@@ -1,0 +1,131 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2543 至 2548 行。
+
+\section{Poincaré 级数与 Fourier 系数}
+\label{n2:sec:3101}
+
+若只想求尖点形式的第 \(m\) 个 Fourier 系数，可先将它与频率 \(m\) 的指数函数配对，再在长度为一的水平线段上用正交关系消去其他频率。指数函数 \(e^{2\pi i m z}\) 在整数平移下不变，因此可在宽一的条带上作这个计算。要把积分改写成模曲面上的 Petersson 内积，就须将指数函数按各个陪集变换后相加，使所得函数满足整个同余子群的权 \(k\) 变换律。
+
+\subsection{全纯 Poincaré 级数}
+\label{n2:subsec:3101:01}
+
+固定正整数 \(N,m\) 和偶整数 \(k\ge4\)，取 \(\Gamma=\Gamma_0(N)\)，特征平凡。记 \(e(w)=\exp(2\pi i w)\)，写 \(z=x+iy\in\mathbb H\)。对矩阵 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\mathbb Z)\)，以 \(j(\gamma,z)=cz+d\) 表示斜杠作用中的因子。群 \(\Gamma\) 中无穷远点的稳定子是
+\[
+ \Gamma_\infty=\left\{\pm\begin{pmatrix}1&\ell\\0&1\end{pmatrix}:\ell\in\mathbb Z\right\}.
+\]
+由于 \(m\) 是整数而 \(k\) 为偶数，\(e(mz)\) 在 \(\Gamma_\infty\) 的权 \(k\) 斜杠作用下不变。
+
+\begin{theoremdefinition}\label{n2:prop:3101:cusp}
+ 设 \(N,m\) 为正整数，\(k\ge4\) 为偶整数，\(\Gamma=\Gamma_0(N)\)。级数
+ \begin{equation}\label{n2:eq:3101:poincare}
+  P_m(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
+                  j(\gamma,z)^{-k}e(m\gamma z)
+ \end{equation}
+ 在上半平面的紧子集上绝对一致收敛，其和为 \(S_k(\Gamma_0(N))\) 中的一个尖点形式，称为\term[Poincarejishu]{Poincaré 级数}[Poincaré series]。\footnote{亨利·庞加莱（Henri Poincaré，1854--1912），法国数学家，研究了离散群在上半平面上的作用及相应的自守函数。}
+ \symidx{\(P_m\)：以第 \(m\) 个正频率构造的全纯 Poincaré 级数}
+\end{theoremdefinition}
+\begin{proof}
+ 对每个底行 \((c,d)\) 必有 \(\gcd(c,d)=1,\ N\mid c\)。反过来，符合这两个条件的整数对都能补成 \(\Gamma\) 的一个矩阵，因为 Bézout 恒等式给出 \(ad-bc=1\) 的解。具有同一底行的两个矩阵的顶行相差底行的一个整数倍，故它们只差左乘一个整数平移矩阵。模去整体变号后，每个陪集由唯一的底行表示，可取 \((0,1)\) 或 \(c>0\)。级数因子满足 \(|e(m\gamma z)|=e^{-2\pi m\Im(\gamma z)}\le1\)。
+
+ 为控制其余各项，注意对 \(t>0\)、实数 \(u\) 有
+ \[
+ \sum_{d\in\mathbb Z}\bigl((u+d)^2+t^2\bigr)^{-k/2}
+ \ll_k t^{-k}+t^{1-k}.
+ \]
+ 先取出 \(|u+d|\) 最小的一项或两项，对余下的两列递减项用积分估计。将积分变量除以 \(t\)，便得到第二项。在此取 \(u=cx,\ t=cy\)。当 \(y\ge y_0>0\) 时，所得上界之和由 \(\sum_{c\ge1}(c^{-k}y_0^{-k}+c^{1-k}y_0^{1-k})\) 控制，因 \(k>2\) 而有限。对固定的 \(c\)，在给定紧集上 \(|cx|\) 有界，故 \(|d|\) 充分大时 \(|cz+d|\ge |d|/2\)，对 \(d\) 的求和也在此紧集上一致绝对收敛。故式~\eqref{n2:eq:3101:poincare} 在每个紧集上绝对一致收敛，各项全纯，所得函数也全纯。对 \(\delta\in\Gamma\) 作斜杠作用，只将 \(\Gamma_\infty\gamma\) 换成 \(\Gamma_\infty\gamma\delta\)，所以 \(P_m|_k\delta=P_m\)。
+
+ 还要检查每个尖点。取 \(\sigma\in\mathrm{SL}_2(\mathbb Z)\) 使 \(\sigma\infty\) 为所考察的尖点。由斜杠作用的乘法律，\(P_m|_k\sigma\) 的各项由 \(\gamma\sigma\) 给出。由于 \(\sigma^{-1}\) 也是整矩阵，右乘后所得的底行 \((c',d')\) 仍本原，且这些底行在不计整体符号时两两不同。若 \(c'<0\)，就将矩阵整体变号，使 \(c'>0\)。若 \(c'=0\)，至多有一项，此矩阵属于 \(\Gamma_\infty\)，该项为 \(e(mz)\)。其余项的绝对值总和由上一个估计控制，只须将所有 \(c'\ge1\) 都收入求和。因此当 \(y\ge1\) 时，
+ \[
+ |(P_m|_k\sigma)(x+iy)|\ll_k e^{-2\pi my}+y^{1-k}.
+ \]
+ 这个界关于 \(x\) 一致且趋于零。设尖点宽度为 \(h\)，则 \(P_m|_k\sigma\) 以 \(h\) 为周期，在坐标 \(e(z/h)\) 的穿孔圆盘上全纯。所得界使原点成为可去奇点，补入的值为零。这就验证了全部尖点条件。
+\end{proof}
+
+\subsection{Fourier 展开中的 Kloosterman 和}
+\label{n2:subsec:3101:02}
+
+写 \(P_m(z)=\sum_{n\ge1}a_{P_m}(n)e(nz)\)。固定正整数 \(n\) 和高度 \(y>0\)。要取第 \(n\) 项，先将 \(P_m(x+iy)\) 乘以 \(e(-n(x+iy))\)，再对 \(0\le x\le1\) 积分，就得到 \(a_{P_m}(n)\)。由\cref{n2:prop:3101:cusp}，在这条线段上可以逐项积分。底行 \((0,1)\) 留下 Kronecker 符号 \(\delta_{mn}\)。当 \(c>0\) 时，行列式为一给出
+\[
+ \gamma z=\frac ac-\frac1{c(cz+d)},\qquad ad\equiv1\pmod c .
+\]
+将 \(d\) 写成 \(d_0+c\ell\)，其中 \(d_0\) 遍历模 \(c\) 的可逆类，\(\ell\in\mathbb Z\)。记 \(w=z+d/c\)。此时 \(cz+d=cw\)，而 \(e(-nz)=e(nd/c)e(-nw)\)。因此留下的相位 \(e((ma+nd)/c)\) 只依赖 \(d_0\)。
+
+\ProseParagraphBreak
+
+对固定的 \(d_0\)，当 \(\ell\) 遍历整数时，\(w\) 所走的水平线段首尾相接，恰好覆盖从 \(-\infty+iy\) 到 \(+\infty+iy\) 的整条直线。所有 \(d_0\) 给出的直线积分相同，再对它们求和，相位的和为
+\[
+ \sum_{d_0\bmod c}^{*}e\bigl((m\bar d_0+nd_0)/c\bigr)=S(m,n;c).
+\]
+最后一步用逆元 \(\bar d_0\) 替换 \(d_0\)，就得到\cref{n2:def:kloosterman-sum}中的次序；\(c=1\) 时这份和等于一。于是
+\begin{equation}\label{n2:eq:3101:horizontal}
+ a_{P_m}(n)=\delta_{mn}
+  +\sum_{\substack{c>0\\N\mid c}}\frac{S(m,n;c)}{c^k}
+     \int_{\mathbb R+iy} w^{-k} e\!\left(-nw-\frac{m}{c^2w}\right)\,\mathrm dw .
+\end{equation}
+例如在层 \(N=3\) 取 \(m=1,n=2\)。最小模数 \(c=3\) 时，单位 \(1,2\) 都等于各自的逆元，它们的相位均为一，故 \(S(1,2;3)=2\)。若仍取 \(c=3\) 而把 \(n\) 改为 \(1\)，相位变成 \(e(2/3),e(1/3)\)，两项相加为 \(-1\)。这两次计算的模数与求和范围相同。改动 \(n\) 后，两个单位类在相加时从同相变成部分抵消。
+
+\subsection{Fourier 系数的 Bessel 公式}
+\label{n2:subsec:3101:03}
+
+式~\eqref{n2:eq:3101:horizontal} 的积分同时含有 \(w\) 和 \(1/w\)。为了与\secref{n2:sec:0305}中整数阶 Bessel 函数的幂级数比较，先展开 \(e(-m/(c^2w))\)。沿 \(\Im w=y\) 有 \(|w|\ge y\)，故各项的绝对值之和乘上 \(|w^{-k}e(-nw)|\) 后至多为
+\[
+ e^{2\pi ny+2\pi m/(c^2y)} |w|^{-k},
+\]
+这是可积的。对于每个整数 \(r\ge2\)，其余的积分为
+\[
+ \int_{\mathbb R+iy}w^{-r}e(-nw)\,\mathrm dw
+      =\frac{(-2\pi i)^r n^{r-1}}{(r-1)!}.
+\]
+事实上，用以 \(iy\) 为圆心的下半圆闭合路径。在圆弧上 \(|e(-nw)|\le e^{2\pi ny}\)，而 \(|w|\) 至少是圆半径减去 \(y\)，所以圆弧积分趋于零。圆弧从右回到左，整条围道沿顺时针方向，故直线积分等于 \(-2\pi i\) 乘以原点处的留数。由 \(e(-nw)\) 的 Taylor 级数取出 \(w^{r-1}\) 的系数，就得到所写的等式。
+
+\ProseParagraphBreak
+
+展开 \(e(-m/(c^2w))\) 后，第 \(\ell\) 项的积分含 \(w^{-k-\ell}\)。以 \(r=k+\ell\) 代入上式，再对 \(\ell\ge0\) 求和，则模数 \(c\) 的积分连同 \(c^{-k}\) 等于
+\[
+ \frac{(-2\pi i)^k n^{k-1}}{c^k}
+ \sum_{\ell\ge0}\frac{(-1)^\ell(4\pi^2mn/c^2)^\ell}{\ell!\,(k+\ell-1)!}.
+\]
+在 \(J_{k-1}(t)=\sum_{\ell\ge0}(-1)^\ell(t/2)^{2\ell+k-1}/(\ell!(k+\ell-1)!)\) 中取 \(t=4\pi\sqrt{mn}/c\)，逐次幂比较，便得到 Fourier 系数公式
+\begin{equation}\label{n2:eq:3101:coeff}
+ a_{P_m}(n)=\delta_{mn}
+ +2\pi i^{-k}\left(\frac nm\right)^{(k-1)/2}
+       \sum_{\substack{c>0\\N\mid c}}\frac{S(m,n;c)}{c}
+                 J_{k-1}\!\left(\frac{4\pi\sqrt{mn}}{c}\right).
+\end{equation}
+在式~\eqref{n2:eq:3101:horizontal} 中令 \(w=\sqrt{m/n}\,v/c\)，指数就变为 \(-2\pi i(\sqrt{mn}/c)(v+1/v)\)，这给出\cite[第~8~页，式~(3)]{Rudnick-Petersson}中的水平积分形式。这里 \(N\) 只限制模数取 \(N\) 的正倍数。固定 \(m,n,k\) 让 \(c\to\infty\) 时，幂级数给出 \(J_{k-1}(4\pi\sqrt{mn}/c)=O_{m,n,k}(c^{1-k})\)。即使用直接估计 \(|S(m,n;c)|\le c\)，大模数部分仍然绝对收敛。
+
+\subsection{由 Petersson 内积提取系数}
+\label{n2:subsec:3101:04}
+
+取 \(f(z)=\sum_{n\ge1}a_f(n)e(nz)\in S_k(\Gamma)\)。沿用式~\eqref{n2:eq:2503:petersson} 的 Petersson 内积，它对第一个变量线性，所用双曲面积元为 \(\mathrm d\mu=\mathrm dx\,\mathrm dy/y^2\)。我们将从积分中取出 \(a_f(m)\)，所以把 \(f\) 放在第一个变量。
+
+\begin{proposition}\label{n2:prop:3101:pair}
+ 在上述权与层下，有
+ \begin{equation}\label{n2:eq:3101:pair}
+  \langle f,P_m\rangle_\Gamma
+     =\frac{\Gamma(k-1)}{(4\pi m)^{k-1}}\,a_f(m).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 函数 \(y^{k/2}|f(z)|\) 在 \(\Gamma\) 下不变。截去各尖点邻域后它在紧集上有界。在每个尖点坐标中，相应的斜杠变换只有正频率的 Fourier 项，故这个不变函数随高度指数下降，所以它在整个上半平面有界。因此在条带 \(0\le x<1,\ y>0\) 上，有
+ \[
+ \int_0^\infty\!\!\int_0^1 |f(z)e(mz)|\,y^{k-2}\,\mathrm dx\,\mathrm dy
+ \ll_f \int_0^\infty y^{k/2-2}e^{-2\pi my}\,\mathrm dy<\infty .
+ \]
+ 这里 \(y=0\) 一端的收敛正用到 \(k>2\)。
+
+ 将 \(P_m\) 的每一项放入内积。令 \(w=\gamma z\)，用 \(f(w)=j(\gamma,z)^k f(z)\) 和 \(\Im w=y/|j(\gamma,z)|^2\)，便可将该项的被积函数写成 \(f(w)\overline{e(mw)}(\Im w)^k\,\mathrm d\mu(w)\)。各 \(\gamma\) 所对应的积分域合成 \(\Gamma_\infty\) 的一个基本域。先对各项取绝对值，换元以后它们的积分总和就是前面已证有限的条带积分，故对原积分也可以换序。于是
+ \[
+ \langle f,P_m\rangle_\Gamma
+   =\int_0^\infty\!\!\int_0^1 f(x+iy)\,e(-mx)e^{-2\pi my}
+                  \,y^{k-2}\,\mathrm dx\,\mathrm dy .
+ \]
+ 在每个固定的 \(y>0\) 上先作 \(x\) 积分，由 Fourier 正交性只剩 \(a_f(m)e^{-4\pi my}\)。最后令 \(t=4\pi my\)，由 Gamma 积分得到式~\eqref{n2:eq:3101:pair}。层一情形可对照\cite[第~5--6~页，定理~2.2]{Rudnick-Petersson}。
+\end{proof}
+
+取层一、权十二，令 \(\Delta(z)=e(z)-24e(2z)+\cdots\)。由\cref{n2:thm:2405:dimensions}，这一权的尖点空间由 \(\Delta\) 张成。配对公式给出
+\[
+ \langle\Delta,P_1\rangle=\frac{10!}{(4\pi)^{11}},\qquad
+ \langle\Delta,P_2\rangle=-\frac{24}{2^{11}}\langle\Delta,P_1\rangle .
+\]
+因为比例系数是实数，在第二个变量取共轭时它保持不变。两式因此确定了两个级数本身的关系 \(P_2=-3P_1/256\)。一般地，若一个尖点形式与所有 \(P_m\) 都正交，它的全部 Fourier 系数都为零，故这个形式恒为零。由于尖点空间有限维，\(P_m\) 的线性组合就张成全部空间。\hyperref[n2:sec:3102]{下一节}将在这个空间中取正交基，计算式~\eqref{n2:eq:3101:coeff} 左边的同一个系数。

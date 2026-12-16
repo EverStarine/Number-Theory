@@ -1,0 +1,146 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 19.3 Vinogradov 三素数定理
+% 纲要位置：数论计划纲要.md，第 2055 行。
+
+\section{Vinogradov 三素数定理}
+\label{n2:sec:1903}
+
+要从主弧积分中算出奇数 \(N\) 的表示数，先找出主项怎样依赖 \(N\) 的余数。\hyperref[n2:sec:1902]{上一节}求得，在以 \(a/q\) 为中心的主弧上，素数指数和近似为 \(V(\beta)\) 乘以一个只依赖于 \(q\) 的系数，其中 \(\beta=\alpha-a/q\)。取指数和的立方在频率 \(N\) 处的 Fourier 系数时还要乘 \(e(-N\alpha)=e(-Na/q)e(-N\beta)\)。对于同一分母 \(q\)，各条弧的 \(\beta\) 积分相同，只有 \(e(-Na/q)\) 随分子 \(a\) 改变。将这些相位对模 \(q\) 的互素分子相加，得到下面的 Ramanujan 和。
+
+\subsection{奇异级数的局部因子}
+\label{n2:subsec:1903:01}
+
+固定正整数 \(q\) 和整数 \(n\)。把模 \(q\) 的所有可逆剩余类相应的指数函数值相加，所得
+\[
+ c_q(n)\coloneqq\sum_{\substack{a\bmod q\\(a,q)=1}} e(an/q)
+\]
+称为\term[Ramanujanhe]{Ramanujan 和}[Ramanujan sum]。\footnote{斯里尼瓦瑟·拉马努金（Srinivasa Ramanujan，1887--1920），印度数学家，研究了算术函数和整数分拆。}
+\symidx{\(c_q(n)\)：模 \(q\) 的 Ramanujan 和}
+这里 \(c_1(n)=1\)。\cref{n2:prop:ternary-prime-major}证明末尾的计算说明，当 \((a,q)=1\) 时，\(c_q(a)=\mu(q)\)。用 \(-a\) 替换 \(a\)，得 \(c_q(-n)=c_q(n)\)，又因这两个值互为复共轭，故 \(c_q(n)\) 为实数。分母为 \(q\) 的主弧上，素数指数和主项的立方带有 \((\mu(q)/\varphi(q))^3\)。把同分母各弧的 \(e(-Na/q)\) 相加，再用 \(\mu(q)^3=\mu(q)\)，就得到以下奇异级数在 \(q\) 处的项。
+
+\begin{theoremdefinition}\label{n2:prop:prime-three-series}
+ 对每个整数 \(N\)，下式右端绝对收敛，其和称为三素数问题的奇异级数\termidx[qiyijishu]{奇异级数}\foreignidx{singular series}。
+ \begin{equation}\label{n2:eq:prime-three-series}
+   \mathfrak S(N)\coloneqq\sum_{q=1}^{\infty}
+        \frac{\mu(q)c_q(N)}{\varphi(q)^3}.
+ \end{equation}
+ 对 \(Q\ge1\)，\(q>Q\) 的尾和关于 \(N\) 一致为 \(O(Q^{-1/2})\)。级数的 Euler 乘积为
+ \begin{equation}\label{n2:eq:prime-three-product}
+ \mathfrak S(N)=
+    \prod_{p\mid N}\left(1-\frac{1}{(p-1)^2}\right)
+    \prod_{p\nmid N}\left(1+\frac{1}{(p-1)^3}\right).
+ \end{equation}
+\end{theoremdefinition}
+\symidx{\(\mathfrak S(N)\)：三素数问题的奇异级数}
+\begin{proof}
+ 直接估计 \(c_q(N)\) 得 \(|c_q(N)|\le\varphi(q)\)。为估计尾项，注意到对 \(p\ge5,\ j\ge1\)，有
+ \[
+  \frac{\varphi(p^j)}{p^{3j/4}}=p^{j/4}(1-1/p)\ge5^{1/4}(1-1/5)>1 .
+ \]
+ 对 \(p=2,3\)，同一比值随 \(j\ge1\) 增大，所以分别有一个正的最小值。乘起所有素数因子时，这两个素数的下界各至多用一次，其余素数的比值都不小于 \(1\)。故 \(\varphi(q)\gg q^{3/4}\)，级数各项的绝对值至多为 \(1/\varphi(q)^2\)，从而其尾项由 \(\sum_{q>Q}q^{-3/2}\ll Q^{-1/2}\) 控制。
+
+ 在 \(c_q(N)\) 中把互素条件写成 \(\sum_{d\mid(a,q)}\mu(d)\)，再令 \(a=db\)。内层的 \(b\) 取遍模 \(q/d\) 的剩余类，由加法特征的正交关系，内和在 \(q/d\mid N\) 时等于 \(q/d\)，否则为零。因此
+ \[
+      c_q(N)=\sum_{h\mid(q,N)}h\mu(q/h).
+ \]
+ 当 \(q_1,q_2\) 互素时，\((q_1q_2,N)\) 的每个约数唯一分解为 \((q_1,N)\) 和 \((q_2,N)\) 的约数之积。这就把上式分成两个和的乘积，故 \(q\mapsto c_q(N)\) 是乘法函数。再用 \(\mu,\varphi\) 的乘法性，便可将级数写成 Euler 乘积。因 \(\mu(p^j)=0\) 对 \(j\ge2\) 成立，绝对收敛级数在素数 \(p\) 处的因子为 \(1-c_p(N)/(p-1)^3\)。若 \(p\mid N\)，则 \(c_p(N)=p-1\)；若 \(p\nmid N\)，则 \(c_p(N)=-1\)。代入即得式~\eqref{n2:eq:prime-three-product}。
+\end{proof}
+
+每个局部因子都可以用模 \(p\) 的解数来解释。记 \(M_p(N)\) 为三个非零剩余类组成的有序三元组中，和为 \(N\bmod p\) 的个数。用加法特征筛选这个同余条件，得到
+\[
+ pM_p(N)=\sum_{t\bmod p} e(-tN/p)
+       \left(\sum_{x=1}^{p-1}e(tx/p)\right)^3
+       =(p-1)^3-c_p(N).
+\]
+等式右边的第一项来自 \(t=0\)，而其余每个 \(t\) 的内和都等于 \(-1\)。因此局部因子是 \(M_p(N)\) 与模 \(p\) 各目标剩余类的平均解数 \((p-1)^3/p\) 之比。
+
+\ProseParagraphBreak
+
+对每个整数 \(h\ge1\)，计算模 \(p^h\) 的单位解数时，可以从模 \(p\) 的一组解出发，把前两个坐标分别提升到模 \(p^h\)，每个有 \(p^{h-1}\) 种选择。目标和 \(N\) 唯一确定第三个坐标，而它模 \(p\) 仍等于原解的第三项，所以也是单位。因而解数是 \(p^{2(h-1)}M_p(N)\)。另一方面，模 \(p^h\) 的 \(\varphi(p^h)^3\) 个单位三元组分到 \(p^h\) 个目标类中，平均为 \(\varphi(p^h)^3/p^h\)，也是模 \(p\) 时平均数的 \(p^{2(h-1)}\) 倍。实际解数与平均解数相除后，这个倍数恰好约去。
+
+\subsection{奇异级数的一致正下界}
+\label{n2:subsec:1903:02}
+
+素数 \(2\) 的局部因子在 \(N\) 为偶数时等于 \(0\)，在 \(N\) 为奇数时等于 \(2\)。对奇素数 \(p\)，不论 \(p\) 是否整除 \(N\)，其因子都至少是 \(1-(p-1)^{-2}\)。这样，在所有奇整数上同时有
+\begin{equation}\label{n2:eq:prime-three-positive}
+ \mathfrak S(N)\ge c_0,\qquad
+ c_0=2\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)>0 .
+\end{equation}
+要说明乘积是正数，只需注意 \(p>2\) 时 \(0<(p-1)^{-2}\le1/4\)。由
+\(0\le-\log(1-u)\le2u\)（\(0\le u\le1/2\)），各因子的对数绝对值之和由 \(2\sum_{m\ge2}m^{-2}\) 控制。另一方面，\cref{n2:prop:prime-three-series}的绝对收敛估计已给出与 \(N\) 无关的上界。
+
+\begin{example}\label{n2:exm:prime-three-mod-three}
+ 模 \(3\) 的单位是 \(1,-1\)。三个单位的和等于 \(15\bmod3\) 时，只能三项全为 \(1\) 或全为 \(-1\)，共两组。若把目标换成 \(17\bmod3\)，则必须有一项为 \(1\)、两项为 \(-1\)，共有三种排列。因此，\(N=15,17\) 在 \(p=3\) 处的因子分别是 \(2/(8/3)=3/4\) 和 \(3/(8/3)=9/8\)。同样是奇数，模 \(3\) 的解数可以低于平均，也可以高于平均。
+\end{example}
+
+\subsection{次弧积分的上界}
+\label{n2:subsec:1903:03}
+
+给定所需的对数节省，先将次弧积分中的被积函数取绝对值 \(|S(\alpha)|^3\)。对其中一个 \(|S|\) 用次弧上的逐点界，另外两个因子合成 \(|S|^2\)，它在全圆上的积分可用正交关系算出
+\[
+ \int_0^1 |S(\alpha)|^2\,\mathrm d\alpha
+    =\sum_{n\le N}\Lambda(n)^2
+    \le (\log N)\sum_{n\le N}\Lambda(n)\ll NL ,
+\]
+末步使用\cref{n2:thm:pnt-chebyshev-bounds}，这里 \(L=\log(2N)\)。给定 \(A>0\)，在\cref{n2:thm:ternary-prime-minor}中把所需的对数节省指数取为 \(A+1\)，选取 \(B=2(A+1)+12\)，使 \(Q=L^B\) 对应的次弧 \(\mathfrak m\) 上有 \(\sup_{\mathfrak m}|S|\ll_A NL^{-A-1}\)。于是
+\begin{equation}\label{n2:eq:prime-three-minor-integral}
+ \left|\int_{\mathfrak m} S(\alpha)^3e(-N\alpha)\,\mathrm d\alpha\right|
+   \le \sup_{\mathfrak m}|S|\int_0^1 |S(\alpha)|^2\,\mathrm d\alpha
+   \ll_A N^2L^{-A}.
+\end{equation}
+
+\subsection{加权表示数的渐近公式}
+\label{n2:subsec:1903:04}
+
+\begin{theorem}\label{n2:thm:prime-three-weighted}
+ 对正整数 \(N\ge3\)，记 \(R_\Lambda(N)\) 为 \(n_1+n_2+n_3=N\) 的有序正整数解按 \(\Lambda(n_1)\Lambda(n_2)\Lambda(n_3)\) 加权所得的和。对每个固定的 \(A>0\)，当 \(N\to\infty\) 时有
+ \[
+      R_\Lambda(N)=\tfrac12\mathfrak S(N)N^2+O_A(N^2L^{-A}).
+ \]
+ 特别地，对一切充分大的奇数 \(N\)，有 \(R_\Lambda(N)\ge c_0N^2/4\)，其中 \(c_0\) 见式~\eqref{n2:eq:prime-three-positive}。
+\end{theorem}
+\begin{proof}
+ 在式~\eqref{n2:eq:ternary-prime-integral}中分开主弧和次弧。取 \(B=2(A+1)+12\)，使次弧满足式~\eqref{n2:eq:prime-three-minor-integral}的估计。这个 \(B\) 也大于 \(2A+2\)，可供后面估计奇异级数的尾项。令 \(H=A+3B+2\)。在以既约分数 \(a/q\) 为中心的主弧上，写 \(\alpha\equiv a/q+\beta\bmod1\)，其中 \(|\beta|\le Q/N\)。由\cref{n2:prop:ternary-prime-major}，
+ \[
+   S(a/q+\beta)=\frac{\mu(q)}{\varphi(q)}V(\beta)
+                    +O_{B,H}(NL^{-H}),\qquad
+   V(\beta)=\sum_{1\le n\le N}e(\beta n).
+ \]
+ 由 \(\sum_{n\le N}\Lambda(n)\ll N\) 和 \(|V|\le N\)，\(S(a/q+\beta)\) 与 \(\mu(q)V(\beta)/\varphi(q)\) 的模均为 \(O(N)\)。利用 \(u^3-v^3=(u-v)(u^2+uv+v^2)\)，立方后的误差为 \(O_{B,H}(N^3L^{-H})\)。主弧不重叠，共有至多 \(\sum_{q\le Q}\varphi(q)\ll Q^2\) 条，每条长 \(2Q/N\)，故积分中的总误差为 \(O_{B,H}(N^2Q^3L^{-H})\)。对同一分母的各条弧，先把不同分子对应的相位相加，剩下的主项为
+ \[
+   \left(\sum_{q\le Q}\frac{\mu(q)c_q(N)}{\varphi(q)^3}\right)
+       \int_{-Q/N}^{Q/N} V(\beta)^3 e(-N\beta)\,\mathrm d\beta .
+ \]
+
+ 在 \([-Q/N,Q/N]\) 上的积分可以补到整个圆周。在 \(0<|\beta|\le1/2\) 上，求等比级数并用 \(|\sin(\pi\beta)|\ge2|\beta|\)，得 \(|V(\beta)|\le(2|\beta|)^{-1}\)。补入两端的误差因而是 \(O(\int_{Q/N}^{1/2}\beta^{-3}\,\mathrm d\beta)=O(N^2/Q^2)\)。在全圆上展开 \(V^3\) 后，正交关系留下总和为 \(N\) 的有序正整数三元组。将 \(N\) 个记号排成一行，在 \(N-1\) 个空隙中选两处切开，三段的长度就是这三个正整数。于是
+ \[
+    \int_{-1/2}^{1/2}V(\beta)^3 e(-N\beta)\,\mathrm d\beta
+          =\binom{N-1}{2}=\tfrac12N^2+O(N).
+ \]
+ 由\cref{n2:prop:prime-three-series}，截断级数一致有界，补入 \(q>Q\) 的项只产生 \(O(Q^{-1/2})\) 的级数误差。两处补项使乘积改变了 \(O(N^2/Q^2+N^2/Q^{1/2})\)。连同主弧近似的误差和式~\eqref{n2:eq:prime-three-minor-integral} 的次弧积分，按 \(B,H\) 的选择，即得所述估计。最后取 \(A=1\)，再取 \(N\) 充分大，使误差的绝对值小于 \(c_0N^2/4\)。由式~\eqref{n2:eq:prime-three-positive} 即得奇数上的下界。
+\end{proof}
+
+\subsection{充分大奇数的三素数表示}
+\label{n2:subsec:1903:05}
+
+记 \(r_3(N)\) 为 \(p_1+p_2+p_3=N\) 的有序素数三元组个数，允许素数重复。先从加权和中扣除高次素数幂的贡献，再把对数权去掉，就能由加权渐近式推出\term[Vinogradovsansushudingli]{Vinogradov 三素数定理}[Vinogradov's three primes theorem]。
+
+\begin{theorem}[Vinogradov 三素数定理]\label{n2:thm:vinogradov-three-primes}
+ 每个充分大的奇数 \(N\) 都是三个奇素数之和。当 \(N\) 沿奇整数趋于无穷时，
+ \[
+            r_3(N)\sim\frac{\mathfrak S(N)N^2}{2(\log N)^3}.
+ \]
+\end{theorem}
+\begin{proof}
+ 给定 \(A>0\)，由\cref{n2:lem:ternary-prime-powers}，扣除高次素数幂所减去的总权为 \(O(N^{3/2}L^2)\)。因 \(N^{3/2}L^2=o(N^2L^{-A})\)，从\cref{n2:thm:prime-three-weighted}得
+ \[
+       R_P(N)=\tfrac12\mathfrak S(N)N^2+O_A(N^2L^{-A}).
+ \]
+ 特别地，奇数上的加权主项至少为 \(c_0N^2/2\)。若奇数 \(N>6\) 的表示用到了 \(2\)，则必有两个坐标等于 \(2\)，第三个只能是 \(N-4\)。这样的有序表示至多三组，合计的对数权为 \(O(\log N)\)。从 \(R_P(N)\) 中减去这部分后，充分大的奇数仍有正的加权表示数，故至少存在一组全由奇素数组成的表示。
+
+ 为了从加权和求出表示数，希望将每个 \(\log p_i\) 都近似为 \(\log N\)。当有素数很小时，这个近似误差可能较大，先把含有这类小素数的表示另行估计。令 \(Y=N/L^6\)。若某个坐标至多为 \(Y\)，选这个位置有三种方式，选该位置的值至多有 \(Y\) 种。再选余下两个位置中排在前面的值（至多 \(N\) 种），最后一个坐标就确定了。因此这类表示至多有 \(3YN=O(N^2L^{-6})\) 组，每组权至多为 \(L^3\)，合计权重为 \(O(N^2L^{-3})\)。对余下的三元组，每个 \(p_i\) 都满足
+ \[
+     \log N-6\log L<\log p_i\le\log N .
+ \]
+ 因此当三个素数都超过 \(Y\) 时，每组表示的权除以 \((\log N)^3\) 都等于 \(1+O(\log L/L)\)，这里的误差对整个三元组一致。取 \(A=1\)，去掉含有小素数的表示后，加权和仍与 \(\mathfrak S(N)N^2/2\) 渐近等价，因为 \(\mathfrak S(N)\ge c_0\)。于是将这部分的总权除以 \((\log N)^3\)，便得到余下三元组个数的渐近式。被去掉的三元组只有 \(O(N^2L^{-6})\) 组，添回后仍是同一个渐近式。
+\end{proof}

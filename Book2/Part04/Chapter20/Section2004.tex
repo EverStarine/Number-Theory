@@ -1,0 +1,140 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2098 至 2103 行。
+
+\section{Waring 问题中的均值方法}
+\label{n2:sec:2004}
+
+设 \(k\ge2,\ P=N^{1/k}\)。\chapref{n2:ch:18}的 Waring 积分只用最高次幂的频率 \(\alpha\)，所用指数和为 \(f(\alpha)=F_k((0,\ldots,0,\alpha);P)\)。它的 \(2K\) 次矩只要求两组变量的 \(k\) 次幂和相等，因而还会计入较低次幂和不相等的数组对。按前 \(k-1\) 个幂和之差把这些解分组，每组的解数都是 \(|F_k|^{2K}\) 的一个 Fourier 系数的值。用同一个上界控制各组，再乘上可能的差向量个数，就得到次弧上所需的单频矩估计。
+
+\subsection{单项式指数和的均值与点态界}
+\label{n2:subsec:2004:01}
+
+\begin{lemma}\label{n2:lem:vmvt-monomial-moment}
+ 设 \(k\ge2,\ K=k(k+1)/2,\ P\ge2\)。对每个 \(\varepsilon>0\)，有
+ \[
+      \int_0^1 \left|\sum_{1\le n\le P}e(\alpha n^k)\right|^{2K}
+              \,\mathrm d\alpha
+       \ll_{k,\varepsilon} P^{2K-k+\varepsilon}.
+ \]
+\end{lemma}
+\begin{proof}
+ 展开积分。每一组留下的整数解 \((\mathbf x,\mathbf y)\) 在两侧各有 \(K\) 个坐标，且 \(k\) 次幂和相等。对 \(1\le j<k\)，令 \(h_j=\sum_{i=1}^K(x_i^j-y_i^j)\)。因 \(|h_j|\le KP^j\)，差向量至多有 \(O_k(P^{1+\cdots+(k-1)})=O_k(P^{K-k})\) 种取值。
+
+ 固定 \(\mathbf h=(h_1,\ldots,h_{k-1},0)\)。由正交关系，相应的解数是
+ \[
+   \int_{[0,1)^k}|F_k(\boldsymbol\beta;P)|^{2K}
+                 e(-\boldsymbol\beta\cdot\mathbf h)\,\mathrm d\boldsymbol\beta .
+ \]
+ 指数因子 \(e(-\boldsymbol\beta\cdot\mathbf h)\) 的模恒为 \(1\)，故取绝对值后，此积分至多为 \(J_{K,k}(P)\)。对全部差向量求和，再由\cref{n2:thm:vmvt-main}在 \(s=K\) 处的估计 \(J_{K,k}(P)\ll_{k,\varepsilon}P^{K+\varepsilon}\)，得到结论。
+\end{proof}
+
+还要估计某个给定频率上的和。次数 \(k-1\) 的均值之所以出现在这里，可以从平移看出：把多项式相位 \(\phi(n)=\sum_{j=1}^k\alpha_j n^j\) 换成 \(\phi(n+h)\)，差 \(\phi(n+h)-\phi(n)\) 的次数至多为 \(k-1\)，其 \(n^{k-1}\) 项的系数是 \(kh\alpha_k\)。在许多不同的平移上求平均时，既要控制这些较低次的系数，又要利用 \(\alpha_k\) 的有理逼近。下面使用这一平移法的定量估计。
+
+\begin{proposition}\label{n2:prop:vmvt-weyl}
+ 设 \(k\ge2,\ P\ge2\)，\(\boldsymbol\alpha\in\mathbb R^k\)。若整数 \(a,q\) 满足 \((a,q)=1,\ 1\le q\le P^k\) 且 \(|\alpha_k-a/q|\le q^{-2}\)，则对每个 \(\varepsilon>0\)，有
+ \[
+  |F_k(\boldsymbol\alpha;P)|\ll_{k,\varepsilon}
+   P^{1+\varepsilon}\bigl(q^{-1}+P^{-1}+qP^{-k}\bigr)^{\sigma_k},
+   \qquad
+   \sigma_k=\max\left\{2^{1-k},\frac1{k(k-1)}\right\}.
+ \]
+\end{proposition}
+\begin{proof}
+ 记 \(D=k(k-1)/2\) 和 \(U=q^{-1}+P^{-1}+qP^{-k}\)。在上述逼近条件下，Vaughan 的估计对任意正整数 \(t\) 给出
+ \[
+ |F_k(\boldsymbol\alpha;P)|
+    \ll_{k,t} \log(2P)
+        \bigl(P^D J_{t,k-1}(2P)\, U\bigr)^{1/(2t)}.
+ \]
+ 这里引用 Wooley 在原刊第~1608~页证明定理~1.5 时所列的首个不等式\cite[第~8~节]{Wooley-Efficient-Congruencing-2012}，其中取被逼近的系数指标 \(j=k\)。令 \(t=D\)。由\cref{n2:thm:vmvt-main}在次数 \(k-1\) 的临界估计，\(J_{D,k-1}(2P)\ll_{k,\eta}P^{D+\eta}\)。代入后取 \(2D\) 次根，再取足够小的 \(\eta>0\)，即可将对数和 \(P^{\eta/(2D)}\) 一并吸收到 \(P^\varepsilon\) 中，得到指数 \(1/(2D)\)。
+
+ 若 \(\alpha_k\ne0\)，在\cref{n2:thm:weyl-polynomial-bound}中取长度 \(\lfloor P\rfloor\ge P/2\)，还可得到指数 \(2^{1-k}\)。若 \(\alpha_k=0\)，逼近条件给出 \(|a|q\le1\)，再由 \((a,q)=1\) 知 \(q=1\)，此时 \(|F_k|\le P\) 已足够。两个估计都成立，故可选用其中带较大指数的一个。
+\end{proof}
+例如，若相位的次数为七，逐次差分给出指数 \(1/64\)。改用次数为六的幂和系统的临界矩，可取指数 \(1/42\)。括号内的 \(q^{-1}+P^{-1}+qP^{-7}\) 小于 \(1\) 时，较大的指数给出更小的上界。
+
+\subsection{Waring 次弧的参数选择}
+\label{n2:subsec:2004:02}
+
+令 \(P=N^{1/k}\)，\(Q=P^\theta\)，其中 \(0<\theta<1/5\)。沿用\secref{n2:sec:1802}的划弧办法，以 \([0,1)\) 内分母 \(q\le Q\) 的既约分数为中点，取半宽 \(QP^{-k}\)，记这些弧的并为 \(\mathfrak M\)，其补集为 \(\mathfrak m\)。当 \(P\) 足够大时，\(2Q^3<P^k\)，故主弧互不相交。对次弧上的 \(\alpha\)，该节的 Dirichlet 逼近给出 \((a,q)=1,\ Q<q\le P^k/Q,\ |\alpha-a/q|\le q^{-2}\)，其中在圆上按需选取 \(\alpha\) 的实代表元。此时 \(q^{-1}+P^{-1}+qP^{-k}\le3/Q\)。在\cref{n2:prop:vmvt-weyl}中令其余系数为零，即得
+\[
+         \sup_{\mathfrak m}|f(\alpha)|\ll_{k,\eta}P^{1+\eta}Q^{-\sigma_k}.
+\]
+
+设整数 \(s=2K+r,\ r\ge1\)。在次弧上对 \(r\) 个因子取上界，其余 \(2K\) 个因子用\cref{n2:lem:vmvt-monomial-moment}积分。对每个 \(\eta>0\) 有
+\[
+  \int_{\mathfrak m}|f(\alpha)|^s\,\mathrm d\alpha
+    \ll_{k,s,\eta}P^{s-k+(r+1)\eta}Q^{-r\sigma_k}.
+\]
+例如取 \(\eta=\theta r\sigma_k/(2(r+1))\)，便从 \(P^{s-k}\) 中节省 \(P^{\theta r\sigma_k/2}\) 这一因子。增大 \(\theta\) 可以加大此次节省，却会加大主弧近似的误差。事实上，在\cref{n2:prop:waring-major}的证明中，把式~\eqref{n2:eq:waring-arc-approx}中的误差 \(O(Q^2)\) 乘以 \(O(P^{s-1})\) 及弧的总长度 \(O(Q^3P^{-k})\)，除以 \(P^{s-k}\) 后得到误差 \(O(P^{-1+5\theta})\)。要选择 \(\theta\)，还需算出撤去主弧截断时的误差。
+
+\subsection{Waring 渐近公式的变量数界}
+\label{n2:subsec:2004:03}
+
+\chapref{n2:ch:18}用反复差分估计模 \(q\) 的完全和，所得奇异级数的尾项界用到了 \(s>2^k\)。为使较小的 \(s\) 也能应用主弧公式，这里利用单项式的形状，直接在素数幂模数下求和。
+\begin{lemma}\label{n2:lem:vmvt-complete-powers}
+ 设 \(k\ge2\) 和 \(q\ge1\) 为整数，\(a\in\mathbb Z\) 且 \((a,q)=1\)。令 \(S(q,a)=\sum_{x\bmod q}e(ax^k/q)\)。对每个 \(\varepsilon>0\) 有
+ \[
+       |S(q,a)|/q\ll_{k,\varepsilon}q^{-1/k+\varepsilon}.
+ \]
+\end{lemma}
+\begin{proof}
+ 当 \(q=1\) 时 \(S(1,a)=1\)。先看素数幂 \(q=p^l\)（\(l\ge1\)），记 \(b=v_p(k)\)。坐标 \(x\) 被 \(p^{\lceil l/k\rceil}\) 整除的部分相位为 \(1\)，在除以 \(p^l\) 的和中贡献 \(p^{-\lceil l/k\rceil}\)。其余坐标按 \(j=v_p(x)<l/k\) 分组，将 \(x=p^ju\) 代入，置 \(h=l-kj\ge1\)。相位只依赖于单位 \(u\bmod p^h\)，每个这样的剩余类在模 \(p^{l-j}\) 下重复 \(p^{l-j-h}\) 次。因此这一组的归一化贡献是
+ \[
+   p^{-j}U_h,\qquad
+   U_h=p^{-h}\sum_{\substack{u\bmod p^h\\p\nmid u}} e(au^k/p^h).
+ \]
+
+ 若 \(h\ge2b+2\)，则 \(U_h=0\)。事实上，在单位剩余类的求和中作平移 \(u\mapsto u+t p^{h-b-1}\)，其中 \(0\le t<p\)。每个固定的 \(t\) 都使这些单位类重新排列，故可将 \(p\) 个平移后的和取平均。将相位按二项式展开，由 \(2(h-b-1)\ge h\) 可知二次及以上的项都被 \(p^h\) 整除，一次项给出乘子 \(e\bigl(a(k/p^b)u^{k-1}t/p\bigr)\)。对每个固定的 \(u\)，这个乘子在 \(t\bmod p\) 上的和为零，所以平均后的总和为零。
+
+ 对 \(p\nmid k\)，尚须估计的只有 \(h=1\)。令 \(d=\gcd(k,p-1)\)。在循环群 \(\mathbb F_p^\times\) 中，\(k\) 次幂组成一个指数为 \(d\) 的子群。在这个子群上恒为 \(1\) 的特征恰是满足 \(\chi^d=1\) 的 \(d\) 个特征。故 \(u^k=y\) 的解数等于 \(\sum_{\chi^d=1}\chi(y)\)：若 \(y\) 是 \(k\) 次幂，和中 \(d\) 项都等于 \(1\)；否则它们组成和为零的若干整周期。按 \(y=u^k\) 收集各项，就有
+ \[
+ pU_1=\sum_{\chi^d=1}\ \sum_{y\in\mathbb F_p^\times}\chi(y)e(ay/p).
+ \]
+ 平凡特征的内和为 \(-1\)，其余 \(d-1\) 个 Gauss 和的模由\cref{n2:prop:finite-gauss-norm}知为 \(\sqrt p\)。于是 \(|U_1|\le[1+(d-1)\sqrt p]/p\le k p^{-1/2}\)。这一组出现时 \(j=(l-1)/k\)，故它的归一化贡献至多为 \(k p^{-l/k+1/k-1/2}\le k p^{-l/k}\)。加上相位为 \(1\) 的部分，得到上界 \((k+1)p^{-l/k}\)。
+
+ 对 \(p\mid k\)，可能留下的各组都满足 \(l-kj\le2b+1\)。它们连同相位为 \(1\) 的部分，全在 \(p^{\max(0,\lceil(l-2b-1)/k\rceil)}\mid x\) 的范围内。直接计数可知归一化贡献的模至多为 \(p^{(2b+1)/k}p^{-l/k}\)。因 \(p\mid k\) 只有有限多种，两种情形合起来都得到 \(C_k p^{-l/k}\) 的上界。
+
+ 将 \(q\) 分解为两两互素的素数幂 \(q_i\)。取 \(d_i(q/q_i)\equiv1\bmod q_i\)，由中国剩余定理有 \(e(ax^k/q)=\prod_i e(ad_i x_i^k/q_i)\)，其中 \(x_i=x\bmod q_i\)。让各 \(x_i\) 独立地遍历模 \(q_i\) 的剩余类并求和，归一化的总和就是各素数幂归一化和的乘积。每遇到一个素因子会多出一个 \(C_k\)；对 \(p\ge C_k^{1/\varepsilon}\) 用 \(C_k\le p^\varepsilon\)，较小的素数只有有限多个，它们合起来给出只依赖于 \(k,\varepsilon\) 的常数。由此得到所述上界。
+\end{proof}
+
+\begin{theorem}\label{n2:thm:vmvt-waring}
+ 设 \(k\ge2,\ s>k(k+1)\) 为整数。记 \(R_{s,k}(N)\) 为正整数方程 \(x_1^k+\cdots+x_s^k=N\) 的有序解数，\(P=N^{1/k}\)。存在 \(\delta=\delta(k,s)>0\)，使得当 \(N\) 趋于无穷时
+ \[
+  R_{s,k}(N)=\frac{\Gamma(1+1/k)^s}{\Gamma(s/k)}
+     \mathfrak S_{k,s}(N)P^{s-k}+O_{k,s}(P^{s-k-\delta}),
+ \]
+ 其中 \(\mathfrak S_{k,s}(N)\) 定义如\secref{n2:sec:1802}。在这些参数下，它对所有 \(N\) 有一致的正下界。
+\end{theorem}
+\begin{proof}
+ 在式~\eqref{n2:eq:waring-A} 中代入\cref{n2:lem:vmvt-complete-powers}。分子 \(a\) 至多有 \(q\) 种，故对 \(\gamma=(s/k-2)/2>0\)，取引理中的 \(\varepsilon=\gamma/s\)，即得
+ \[
+    |A(q;N)|\ll_{k,s} q^{1-s/k+\gamma}=q^{-1-\gamma}.
+ \]
+ 因而级数在 \(q>Q\) 上的尾项一致为 \(O_{k,s}(Q^{-\gamma})\)。由\cref{n2:lem:waring-local-count}，在 \(q=p^l\) 处相加可得密度极限 \(\sigma_p(N)=1+\sum_{l\ge1}A(p^l;N)=1+O_{k,s}(p^{-1-\gamma})\)。各项关于模数的乘法性和总级数的绝对收敛给出 \(\mathfrak S_{k,s}(N)=\prod_p\sigma_p(N)\)。
+
+ 主弧的连续积分尾项由式~\eqref{n2:eq:waring-singular-integral-tail}估计为 \(O_{k,s}(Q^{1-s/k})\)，其全积分由\cref{n2:prop:waring-real-density}给出。因级数与积分均绝对收敛，且各自的截断值一致有界，撤去两个截断时，相对 \(P^{s-k}\) 的误差为 \(O_{k,s}(Q^{-\gamma}+Q^{1-s/k})\)。令 \(r=s-2K\)，并取
+ \[
+  \rho=\min\{\gamma,\,s/k-1,\,r\sigma_k/2\},\qquad
+  \theta=\frac1{5+\rho},\qquad \delta=\frac{\rho}{5+\rho}.
+ \]
+ 此时 \(0<\theta<1/5\)。由\hyperref[n2:subsec:2004:02]{上一小节}，主弧近似、两项截尾及次弧积分中最小的节省指数为 \(\min(1-5\theta,\rho\theta)\)。第一项随 \(\theta\) 递减，第二项递增；上面的选择使两者相等。合并主次弧即得公式。
+
+ 还要在有限多个小素数处取得与 \(N\) 无关的正下界。当 \(k=2\) 时，\(s>6\) 已经满足\cref{n2:prop:waring-uniform-local}的变量数要求，可以直接用该命题的结论。以下设 \(k\ge3\)，并记 \(b=v_p(k)\)。此时 \(s\) 未必大于 \(2^k\)，须重新核对构造中用到的坐标数。沿用该命题证明中的方法，先构造模 \(p^{2b+1}\) 的解，并保证第一坐标是单位。若 \(p\nmid k\)，先取第一坐标为 \(1\)，再用 \(k\) 个坐标的 \(k\) 次幂拼出 \(N-1\bmod p\)，其余坐标取零。若 \(p\mid k\) 且 \(p\) 为奇数，起初在模 \(p^{b+1}\) 下取若干个 \(1\) 和其余的 \(0\)，使 \(1\) 的个数正且与 \(N\) 同余。若 \(p=2\mid k\)，则起初在模 \(2^{b+2}\) 下同样构造。所需的坐标数分别至多为 \(k+1,\ p^{b+1},\ 2^{b+2}\)。其中 \(p^{b+1}\le k^2\)，而 \(2\mid k\) 时 \(k\ge4\)，故 \(2^{b+2}\le4k\le k(k+1)\)。在 \(p\mid k\) 的两种情形，按该命题证明中的二项式展开逐位调整第一坐标，便可取到模 \(p^{2b+1}\) 的解，且第一坐标仍是单位。
+
+ 现在固定 \(h\ge2b+1\)，在其余 \(s-1\) 个坐标上保留已构造出的模 \(p^{2b+1}\) 的剩余类。每个坐标在模 \(p^h\) 下有 \(p^{h-2b-1}\) 种选法。对每一种这样的取值，第一坐标处的导数赋值仍为 \(b\)，可以逐位调整该坐标，补成一个模 \(p^h\) 的解，具体用\cref{n2:lem:waring-strong-lift}证明中的一元提升步骤。不同的 \(s-1\) 元组给出不同的解。因此 \(M(p^h;N)\ge p^{(h-2b-1)(s-1)}\)。除以 \(p^{h(s-1)}\) 并取本节已经证明存在的极限，得到 \(\sigma_p(N)\ge p^{-(2b+1)(s-1)}\)。
+
+ 对足够大的 \(p\)，\(\sigma_p(N)=1+O_{k,s}(p^{-1-\gamma})\) 给出与 \(N\) 无关的下界 \(1-C_{k,s}p^{-1-\gamma}>1/2\)。这些下界的对数绝对可和，故相乘后仍有一致的正下界。再乘入剩余有限个素数的下界，便得到结论。
+\end{proof}
+
+\begin{example}\label{n2:exm:vmvt-fifth-powers}
+ 五次幂取 \(K=15\)，单频矩的阶数是 \(30\)。若取 \(s=31\)，还剩一个因子可以在次弧上逐点估计。此时 \(\sigma_5=1/16,\ \gamma=21/10,\ \rho=1/32\)，故可取 \(\theta=32/161,\ \delta=1/161\)。这就证明每个充分大的整数都有恰用三十一个正五次幂的表示，并给出其表示数的渐近式。\chapref{n2:ch:18}的条件 \(s>2^5\) 从三十三项开始。一般地，两种证明都可利用，故 \(s>\min\{2^k,k(k+1)\}\) 即足够；从 \(k=5\) 起，后一个门槛较低。
+\end{example}
+
+\subsection{推广到多项式组的条件}
+\label{n2:subsec:2004:04}
+
+若将 \(t,t^2,\ldots,t^k\) 换成另一列整数多项式，须检查相位中有多少个独立的频率。以 \(t,t^2,2t^2\) 为例，第三个幂和方程只是第二个方程的两倍。固定第三个频率 \(\alpha_3\)，在第二个频率上作平移 \(\alpha_2\mapsto\alpha_2+2\alpha_3\)，圆周积分不变，于是这个三维均值恰等于二次系统的 \(J_{s,2}(P)\)。例如在整数 \(s>5\) 时，照三个次数之和 \(1+2+2=5\) 套用均值定理的形式，会预言 \(O_{s,\varepsilon}(P^{2s-5+\varepsilon})\) 的上界。但二次系统的计数下界给出 \(J_{s,2}(P)\gg_s P^{2s-3}\)，取 \(0<\varepsilon<2\) 即见矛盾。次数各异时也要另作检查，例如 \((t,t^3)\) 在平移后会产生原系统没有的 \(t^2\) 项。因此，若想照搬本章的同余分组，须先检查平移后出现的各项能否由已有方程控制。若想沿用本章的解耦方法，则须核对相应的导数独立性条件。
+
+\ProseParagraphBreak
+
+均值上界可用于估计次弧。要判断主项系数是否为正，还须研究方程的解。例如 \(x_1^2+\cdots+x_s^2=0\) 在正变量盒中没有实解，不论 \(s\) 有多大，正整数解数总是零。对同次齐次方程组，满足\cref{n2:thm:birch-homogeneous}的余维和盒子条件时，定理已给出渐近公式。若还能在实数盒的内部和每个 \(\mathbb Q_p\) 上分别找到 Jacobian 矩阵满行秩的公共零点，主项系数便严格为正。

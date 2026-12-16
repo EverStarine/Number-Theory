@@ -1,0 +1,117 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 21.3 复乘主定理
+
+\section{复乘主定理}
+\label{n3:sec:2103}
+
+\hyperref[n3:sec:2102]{上节}证明了 Galois 自同构会置换类多项式的根。要确定一个根被送到哪个根，可以先比较模素理想后的值。记复乘所在的虚二次域为 \(K\)。取在 \(K\) 中分裂的有理素数 \(p\)，用它上方的两个素理想各作一条理想同源。在选定的位置约化时，若其中一条相当于对曲线的系数取 \(p\) 次幂，商曲线的 \(j\) 值也就是 \(j_I^p\) 的约化。下面从两条同源在原点的微分中辨认这一条。
+
+\subsection{奇异模值生成的环类域}
+\label{n3:subsec:2103:01}
+
+固定虚二次域 \(K\subset\mathbb C\)、正整数 \(f\) 和序 \(\mathcal O_f=\mathbb Z+f\mathcal O_K\)。对可逆分式 \(\mathcal O_f\)-理想 \(I\)，记 \(E_I=\mathbb C/I\)，\(j_I=j(E_I)\)。这里只记椭圆曲线的 \(j\) 值，不标记挠点。设 \(\mathfrak b\) 为与 \(f\) 互素的整 \(\mathcal O_K\)-理想，写 \(\mathfrak b_f=\mathfrak b\cap\mathcal O_f\)。对素于 \(f\) 的分式理想，以两个均与 \(f\) 互素的整理想之商作同样的定义。稍后将证明，这就在此类理想群上定义了到 \(\operatorname{Pic}(\mathcal O_f)\) 的满同态。
+
+\ProseParagraphBreak
+
+在\subsecref{n3:subsec:2103:05}中，我们将把 \(\operatorname{Pic}(\mathcal O_f)\) 写成模 \(f\mathcal O_K\) 的射线类群的商。按第一卷定理--定义~19.7.3，这个商对应于射线类域的一个中间域 \(H_f\)。从第一卷定理--定义~19.6.4 的类域存在定理来看，所用的开有限指数子群就是从 idèle 类群映到这个商的核。称 \(H_f\) 为 \(\mathcal O_f\) 的\term[huanleiyu]{环类域}[ring class field]，记 Artin 同构为 \(\operatorname{Art}_f:\operatorname{Pic}(\mathcal O_f)\to\operatorname{Gal}(H_f/K)\)。依第一卷推论~19.5.2 的约定，未分歧素理想的 Artin 像是算术 Frobenius，在剩余域上作 \(x\mapsto x^{\mathrm N\mathfrak p}\)。
+
+\begin{theorem}[复乘主定理]\label{n3:thm:cm-ring-reciprocity}
+ 设 \(K\subset\mathbb C\) 是虚二次域，\(f\ge1\)，\(I\) 是 \(\mathcal O_f=\mathbb Z+f\mathcal O_K\) 的可逆分式理想。则 \(K(j_I)=H_f\)。对任一可逆分式 \(\mathcal O_f\)-理想 \(\mathfrak a\)，有
+ \[
+       \operatorname{Art}_f([\mathfrak a])(j_I)=j_{\mathfrak a^{-1}I}.
+ \]
+\end{theorem}
+
+\(\mathfrak a^{-1}\) 的位置可以从商映射认出。当 \(\mathfrak a\) 是整理想时，从 \(E_I\) 出发，商去同时被 \(\mathfrak a\) 中所有乘数消去的挠点所成的子群，所得复格包含 \(I\)，是 \(\mathfrak a^{-1}I\)。要证明定理，还须查明在分裂素数上方的两个素理想中，哪一个给出对系数取 \(p\) 次幂的那条同源。
+
+\subsection{理想同源的良好约化}
+\label{n3:subsec:2103:02}
+
+由\cref{n3:prop:cm-class-polynomial-integers}，所有 \(j_I\) 都是代数整数，跑遍理想类时得到有限个互不相同的数。在 \(\overline{\mathbb Q}\subset\mathbb C\) 上为每个 \(j_I\) 选一条 Weierstrass 曲线，与 \(E_I\) 作复同构，取得 \(\mathcal O_f\) 的作用。在\hyperref[n3:sec:2102]{上一节}证明自同态可在 \(\overline{\mathbb Q}\) 上写出时，先商去有限挠子群，再比较短 Weierstrass 方程的系数来确定余下的同构。把靶换成另一个已选的模型，这两步仍然适用，故不同代表之间的复同源也都在 \(\overline{\mathbb Q}\) 上有定义。
+
+\ProseParagraphBreak
+
+各取一个格代表后，只用一个数域就能写下这些曲线之间的全部同态。事实上，从 \(E_I\) 到 \(E_J\) 的同态由满足 \(zI\subset J\) 的复数 \(z\) 给出。取 \(I\) 中一个非零元 \(u\)，所有这样的 \(z\) 都落在格 \(u^{-1}J\) 中，因而它们组成的加法子群有限生成。对有限多对代表各取一组生成元，把写出这些同态所用的有理式的系数和各曲线的方程系数添入有理数域，再取它与 \(H_f\) 的合成域在 \(K\) 上的 Galois 闭包，记为 \(L\)。去掉有限多个素理想以后，这些曲线在 \(L\) 上都有好约化。由\secref{n3:sec:1304}的 Néron 映射性质，每个同态都唯一地延拓到相应的光滑固有群模型。在选定的嵌入下，\([\alpha]\) 在 \(E_I\) 的原点切空间上就是乘 \(\alpha\)，因为在复格上它由 \(z\mapsto\alpha z\) 诱导。取同构运输群结构或更换一维切空间的基，都不改变这个标量。
+
+\begin{lemma}\label{n3:lem:cm-good-degree}
+ 设数域上的两条椭圆曲线在同一有限位置有好约化。它们之间的同源若在该数域上有定义，延拓到好模型后，在特殊纤维上仍为同源，且次数不变。
+\end{lemma}
+\begin{proof}
+ 设延拓为 \(\varphi\)，源、靶的好模型都在同一个离散赋值环上。两边都可取光滑的射影 Weierstrass 模型，由\secref{n3:sec:1304}，它们就是各自的 Néron 模型。将靶的零截面所对应的线丛沿 \(\varphi\) 拉回。这个线丛在源上局部自由，且源在底上平坦。由\cref{n3:prop:hilbert-locally-constant}，它在两个纤维上的 Hilbert 多项式相同。令自变量为零，便得到相等的 Euler 特征。在亏格一曲线上，Riemann--Roch 定理把这一特征算成线丛的次数。在泛纤维上它就是原同源的正次数。若特殊纤维上的映射为常值，线丛的拉回将是平凡线丛，次数为零。故约化映射是非常值群同态，且它的次数正等于上述线丛的次数。
+\end{proof}
+
+\subsection{分裂素数处的 Frobenius}
+\label{n3:subsec:2103:03}
+
+从现在起，取 \(K\) 的素理想 \(\mathfrak p\)，假设它的绝对范数为有理素数 \(p\)，且 \(p\nmid f d_K\)。再要求各代表曲线在 \(\mathfrak p\) 上方都有好约化。于是 \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\)，两个因子不同。令 \(\mathfrak a=\mathfrak p\cap\mathcal O_f\)。因 \(p\nmid f\)，两序在 \(p\) 处相同，故 \(\mathfrak a\) 可逆，且 \(\mathcal O_f/\mathfrak a\simeq\mathbb F_p\)。在 \(\mathfrak p\) 上方选 \(L\) 的一个素理想 \(\mathfrak P\)。在复数上，由格的包含得到同源 \(\phi:E_I\to E_{\mathfrak a^{-1}I}\)，将靶换成已选的同构类代表。因 \(I\) 可逆，局部平凡化它可得 \([\mathfrak a^{-1}I:I]=[\mathcal O_f:\mathfrak a]=p\)。所以 \(\deg\phi=p\)。
+
+\begin{lemma}\label{n3:lem:cm-prime-frobenius}
+ 在上述位置，将剩余域扩张到代数闭包。则 \(\phi\) 的约化为相对 Frobenius 后接一个同构。特别地，
+ \[
+                 j_{\mathfrak a^{-1}I}\equiv j_I^p\pmod{\mathfrak P}.
+ \]
+\end{lemma}
+\begin{proof}
+ 因 \(p\nmid f\)，在 \(p\) 处局部化以后，\(\mathcal O_f\) 和 \(\mathcal O_K\) 相同。中国剩余定理允许我们取 \(\alpha\in\mathcal O_f\)，使 \(\alpha\) 在 \(\mathfrak p\) 处的赋值为一，在 \(\bar{\mathfrak p}\) 处为单位。具体说，模 \(\mathfrak p^2\) 取一个属于 \(\mathfrak p\setminus\mathfrak p^2\) 的剩余类，模 \(\bar{\mathfrak p}\) 取一，再模 \(f\mathcal O_K\) 取零，即可在 \(\mathcal O_K\) 中同时满足这些条件。这样选得的元素属于 \(\mathcal O_f\)。于是 \(p\) 在正整数 \(\mathrm N_{K/\mathbb Q}(\alpha)\) 中恰出现一次。
+
+ 这样选取的 \(\alpha\) 属于 \(\mathfrak a\)，故 \(\alpha\mathfrak a^{-1}I\subset I\)，所以在复格上，乘 \(\alpha\) 的自同源分解为 \(\psi\circ\phi\)，其中 \(\psi\) 先用选定同构的逆回到 \(\mathbb C/\mathfrak a^{-1}I\)，再乘 \(\alpha\) 映回 \(E_I\)。乘 \(\alpha\) 使格的面积乘上 \(\lvert\alpha\rvert^2=\mathrm N_{K/\mathbb Q}(\alpha)\)，这就是自同源 \([\alpha]\) 的次数。因此 \(\deg\psi=\mathrm N_{K/\mathbb Q}(\alpha)/p\)，与 \(p\) 互素。由前一引理，约化后这两条同源的次数不变，故 \(\bar\psi\) 可分，在原点处的微分非零。另一方面，\([\alpha]\) 的微分由 \(\alpha\) 给出，在 \(\mathfrak P\) 处化为零。对 \([\alpha]=\psi\circ\phi\) 取微分，便得 \(d\bar\phi=0\)。
+
+ 由平移可知 \(\bar\phi\) 的微分处处为零，次数又是 \(p\)，故它纯不可分。若 \(k\) 是代数闭剩余域，\(F\) 是源曲线的函数域，记靶函数域在 \(F\) 中的像为 \(F'\)。纯不可分扩张 \(F/F'\) 的次数为 \(p\)，故每个 \(a\in F\) 都满足 \(a^p\in F'\)，即 \(F^p\subseteq F'\)。而 \([F:F^p]=p\)：取一个分离超越元 \(t\)，取 \(p\) 次幂把 \(F/k(t)\) 变成同构的扩张 \(F^p/k(t^p)\)。因此在 \(F/k(t^p)\) 的两种塔式分解中约去相等的次数，得到 \([F:F^p]=[k(t):k(t^p)]=p\)。靶函数域的像因而恰是 \(F^p\)，也是相对 Frobenius 的拉回像。光滑射影曲线由函数域唯一确定，两条同源的靶便相差一个同构。相对 Frobenius 的靶是将曲线的系数各取 \(p\) 次幂所得的曲线，取 \(j\) 不变量即得同余式。
+\end{proof}
+
+\begin{example}
+ 在 \(K=\mathbb Q(i)\) 中，\(5=(2+i)(2-i)\)。取 \(E:y^2=x^3-x\)，乘 \(i\) 的自同构为 \((x,y)\mapsto(-x,iy)\)；对 \(\mathrm dx/(2y)\) 作拉回，标量是 \(i\)。在 \(\mathfrak p=(2+i)\) 处有 \(i\equiv-2\)。两个五次同源 \([2+i]\) 与 \([2-i]\) 的微分分别约化为 \(0\) 与 \(4\)，因此前一个纯不可分，后一个可分。两条同源的靶原本就是同一条曲线，单看靶的 \(j=1728\) 还分不出这两种约化。
+\end{example}
+
+\subsection{算术 Frobenius 对奇异模值的作用}
+\label{n3:subsec:2103:04}
+
+在 \(K\) 的素理想中再去掉两类位置：一类在 \(L/K\) 中分歧，另一类位于某两个不同根之差的素因子之下。连同各模型的坏位置和整除 \(f d_K\) 的位置，所去掉的集合仍有限。对留下的绝对次数一的 \(\mathfrak p\)，令 \(\sigma_{\mathfrak P}\in\operatorname{Gal}(L/K)\) 为 \(\mathfrak P\) 处的算术 Frobenius。它使 \(\sigma_{\mathfrak P}(j_I)\equiv j_I^p\bmod\mathfrak P\)。另一方面，前一引理将右边认作 \(j_{\mathfrak a^{-1}I}\) 的约化。由于类多项式有整数系数，\(\sigma_{\mathfrak P}(j_I)\) 也是它的根，而不同根在此处约化后仍然不同，故在特征零中已经有
+\begin{equation}\label{n3:eq:cm-prime-reciprocity}
+               \sigma_{\mathfrak P}(j_I)=j_{\mathfrak a^{-1}I},
+            \qquad \mathfrak a=\mathfrak p\cap\mathcal O_f .
+\end{equation}
+这对每一个类 \([I]\) 同时成立。此时 \(L/K\) 可以是非交换扩张，选择 \(\mathfrak P\) 才指定了其中一个 Frobenius 元素。
+
+\subsection{环类群的射线类表示}
+\label{n3:subsec:2103:05}
+
+为查清式~\eqref{n3:eq:cm-prime-reciprocity}右边依赖于哪个理想类，记 \(I_K(f)\) 为与 \(f\mathcal O_K\) 互素的分式 \(\mathcal O_K\)-理想群，令 \(R=\mathcal O_f\)。先看两序中与 \(f\) 互素的整理想。若有理素数 \(\ell\nmid f\)，两序张量 \(\mathbb Z_\ell\) 后相同。若 \(\ell\mid f\)，互素条件说明两边的理想在这里都是单位理想。因此在每个 \(\ell\) 处，扩张与收缩互为逆且保持乘法。两个格若处处有相同的局部化便相等，所以这两种运算在上述整理想之间互逆，并按乘法延拓到分式理想。
+
+\ProseParagraphBreak
+
+收缩得到的 \(R\)-理想 \(J\) 在每个极大理想处都是主理想。它的逆可以取为 \((R:J)=\{z\in K:zJ\subseteq R\}\)。事实上，只须在 \(J\) 的有限组生成元上检验这个包含关系，故取 \((R:J)\) 与局部化相容。于是 \(J(R:J)\) 在每处局部化后都是单位理想，从而 \(J(R:J)=R\)。
+
+\ProseParagraphBreak
+
+下面说明每个可逆分式 \(\mathcal O_f\)-理想类都有与导子互素的代表。当 \(f>1\) 时，对导子上方的每个极大理想 \(\mathfrak m\)，用中国剩余定理在 \(I\) 中取 \(u\)，使它在每个一维剩余向量空间 \(I/\mathfrak m I\) 中的像非零。由 Nakayama 引理，\(u\) 在这些局部环上都是生成元，故 \(u^{-1}I\) 在导子处等于单位理想。有限群 \((u^{-1}I+R)/R\) 的阶因而与 \(f\) 互素，乘以这个阶便清去了其余位置的分母。若 \(f=1\)，无须作任何局部调整，直接用 \(I\) 即可。这就证明了从 \(I_K(f)\) 到 \(\operatorname{Pic}(\mathcal O_f)\) 的映射是满射。
+
+\ProseParagraphBreak
+
+若 \(I_K(f)\) 中的分式理想收缩后的类平凡，将主分式 \(R\)-理想再扩张回去，原理想也必为主理想。对主理想 \(\alpha\mathcal O_K\in I_K(f)\)，要使它的收缩等于 \(\alpha R\)，在 \(\ell\nmid f\) 处没有附加条件，而在每个 \(\ell\mid f\) 处，条件恰为 \(\alpha\) 属于 \((R\otimes\mathbb Z_\ell)^\times\)。对 \(\ell^e\mid f\)、\(\ell^{e+1}\nmid f\)，局部序等于 \(\mathbb Z_\ell+\ell^e(\mathcal O_K\otimes\mathbb Z_\ell)\)。其中的单位就是模 \(\ell^e\) 属于 \((\mathbb Z/\ell^e\mathbb Z)^\times\) 的元素。事实上，这样的元素在局部最大序中是单位，且其逆模 \(\ell^e\) 也属于这个子群。把各素数幂条件合并，得到
+\[
+ \operatorname{Pic}(\mathcal O_f)\simeq I_K(f)/P_{K,\mathbb Z}(f),
+\]
+这里，主理想属于 \(P_{K,\mathbb Z}(f)\) 的充要条件是它有一个生成元模 \(f\mathcal O_K\) 同余于某个与 \(f\) 互素的整数。若生成元在远离 \(f\) 的位置有分母，可先用一个与 \(f\) 互素的整数清去分母，再将所得的剩余类除以这个整数的剩余类。若换一个生成元，两者相差一个 \(\mathcal O_K^\times\) 中的单位。因此用剩余类计算这个商时，还须计入全局单位的像。\(f=1\) 时取所有主理想。
+
+\ProseParagraphBreak
+
+射线主理想可选到模 \(f\mathcal O_K\) 同余于一的生成元，所以 \(\operatorname{Pic}(\mathcal O_f)\) 确是射线类群的商。为区别于环类域 \(H_f\)，把第一卷定理--定义~19.7.3 中的射线类域 \(H_{\mathfrak m}\) 记作 \(K_{\mathfrak m}\)。于是 \(H_f\subseteq K_{f\mathcal O_K}\)，扩张 \(H_f/K\) 的导子整除 \(f\mathcal O_K\)。
+
+\subsection{互反公式的推广}
+\label{n3:subsec:2103:06}
+
+现在对任意 \(\sigma\in\operatorname{Gal}(L/K)\)，要比较它在 \(H_f\) 上的限制与它在所有 \(j_I\) 上的作用。由第一卷定理~21.2.4，以 \(\sigma\) 的共轭类为 Frobenius 共轭类的素理想有正 Dirichlet 密度。其中可以选到绝对次数一的素理想，并避开先前删去的有限集。事实上，绝对次数大于一的素理想在密度级数中总共至多贡献 \(2\sum_p p^{-2s}\)，当实数 \(s\downarrow1\) 时保持有界，故其 Dirichlet 密度为零。选定这样的 \(\mathfrak p\) 后，它上方各素理想的 Frobenius 遍历整个共轭类，因而可选 \(\mathfrak P\) 使 \(\sigma_{\mathfrak P}=\sigma\)。
+
+\ProseParagraphBreak
+
+令 \(\mathfrak a=\mathfrak p\cap\mathcal O_f\)。由算术 Artin 映射对中间域的相容性及 \(H_f\) 的定义，\(\sigma|_{H_f}=\operatorname{Art}_f([\mathfrak a])\)。式~\eqref{n3:eq:cm-prime-reciprocity}同时给出 \(\sigma(j_I)=j_{\mathfrak a^{-1}I}\)。因此 \(\sigma\) 在所有这些根上的作用由 \(\sigma|_{H_f}\) 唯一确定。反过来，每个 \(\mathcal O_f\)-理想类都给出 \(H_f/K\) 的一个自同构，它可延拓为 \(L/K\) 的自同构，上述公式也就适用于这个类。
+
+\subsection{奇异模值的稳定子}
+\label{n3:subsec:2103:07}
+
+\begin{proof}[\cref{n3:thm:cm-ring-reciprocity}的证明]
+ 固定一个根 \(j_I\)，取 \(\sigma\in\operatorname{Gal}(L/K)\)，并令 \([\mathfrak a]\) 对应于 \(\sigma|_{H_f}\)。由上一步，\(\sigma(j_I)=j_I\) 当且仅当 \(E_{\mathfrak a^{-1}I}\) 与 \(E_I\) 同构。格分类说明这等价于 \([\mathfrak a]^{-1}[I]=[I]\)，约去 \([I]\) 就得到 \([\mathfrak a]=1\)。所以 \(j_I\) 的稳定子恰是 \(\operatorname{Gal}(L/H_f)\)，取不动域便得 \(K(j_I)=H_f\)。把已证公式限制到此域，即得定理中的 Artin 作用。
+\end{proof}
+
+特别地，类多项式的全部根现在都是 \(j_I\) 在 \(K\) 上的共轭，次数为 \(\#\operatorname{Pic}(\mathcal O_f)\)。\hyperref[n3:sec:2102]{上一节}借助整性确定了系数，这里由互反作用的传递性得到它在 \(K\) 上不可约，因而在 \(\mathbb Q\) 上也不可约。有关用分裂素理想辨认理想类作用的另一种证明，见\cite[第~21.2~节，定理~21.1 及推论~21.2]{Sutherland2023RingClassFields}。

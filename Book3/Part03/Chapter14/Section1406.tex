@@ -1,0 +1,179 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 14.6* Cassels–Tate 配对的构造
+% 纲要位置：数论计划纲要.md，第 3422 行。
+
+\OptionalSection{Cassels--Tate 配对的构造}{n3:sec:1406}
+
+\chapref{n3:ch:08}的二下降可能留下一条处处有局部点的亏格一覆盖 \(C\)。若要排除 \(C\) 上的有理点，可以像\secref{n3:sec:1404}那样在 \(C\) 上找一个 Brauer 类。这样的类从哪里来？另一个处处局部平凡的挠子类可以映到 \(C\) 的几何 Picard 群的一次上同调群。由低阶正合列，所得的类在 \(C\) 上确定一个模常数的 Brauer 类。它在各处的不变量之和，就是两个 Tate--Shafarevich 类的 Cassels--Tate 配对值。
+
+\ProseParagraphBreak
+
+下面给出两种构造，一种在挠子上求值，另一种直接用二下降中的余圈计算。随后说明如何消去局部选点和整体代表的影响，并用一对由二元四次式给出的二覆盖算出非零的配对值。
+
+\subsection{亏格一挠子上的 Brauer 类}
+\label{n3:subsec:1406:01}
+
+设 \(K\) 是数域，\(E/K\) 是椭圆曲线。暂时区别 \(E\) 和对偶曲线 \(E^\vee\)。在
+\[
+        a\in\operatorname{Sha}(E/K),\qquad
+        b\in\operatorname{Sha}(E^\vee/K)
+\]
+中固定两个类，取代表 \(a\) 的 \(E\)-挠子 \(C\)。它是一条光滑射影几何整曲线，且每个 \(C(K_v)\) 都非空。取一个几何点 \(P\in C(\bar K)\)，映射 \(T\mapsto P+T\) 使 \(C_{\bar K}\) 与 \(E_{\bar K}\) 同构。换一个基点只会多作一次平移；平移在 \(\operatorname{Pic}^0\) 上作用平凡。因此
+\(\operatorname{Pic}^0(C_{\bar K})=E^\vee(\bar K)\) 的识别与基点无关，并与 Galois 作用相容。
+
+\ProseParagraphBreak
+
+把 \(b\) 的系数由 \(\operatorname{Pic}^0(C_{\bar K})\) 映入 \(\operatorname{Pic}(C_{\bar K})\)。数域满足 \(H^3(K,\bar K^\times)=0\)，由\secref{n3:sec:1402}的低阶正合列，这个像唯一确定了一个陪集
+\begin{equation}\label{n3:eq:ct-brauer-torsor}
+      \mathcal B_{C,b}\in \operatorname{Br}_1(C)/\operatorname{Br}_0(C).
+\end{equation}
+下面在余链上写出这个对应，同时固定其符号。令 \(\bar C=C_{\bar K}\)。对这条光滑射影曲线，可以把 \(\operatorname{Br}(C)=\operatorname{Br}_1(C)\) 写成
+\[
+    \ker\bigl(H^2(K,\bar K(C)^\times)
+           \xrightarrow{\operatorname{div}}H^2(K,\operatorname{Div}(\bar C))\bigr),
+\]
+这里 \(\bar K(C)\) 表示 \(\bar C\) 的函数域。这个描述及它与低阶正合列的关系见 \cite[第~4~节，式~(7)、(9)--(12)]{Fisher2022BinaryQuartics}。
+
+\ProseParagraphBreak
+
+取代表 \(b\) 的连续一余圈。因为 \(G_K\) 紧而取值群离散，余圈只有有限多个值。将这些值逐个提成 \(\bar C\) 上的零次除子，得到一余链 \(D_\sigma\)。由余圈条件，\(D_\sigma+\sigma D_\tau-D_{\sigma\tau}\) 是主除子。为每个这样的主除子选一个函数，得到二余链 \(f\)，满足
+\[
+      D_\sigma+\sigma D_\tau-D_{\sigma\tau}
+                       =\operatorname{div}(f_{\sigma,\tau}).
+\]
+所选的有限多个除子和函数都在某个有限 Galois 扩张上有定义，因此可以让上述余链都经同一个有限商分解。
+
+\ProseParagraphBreak
+
+因为 \(d^2D=0\)，\(df\) 的每个值都是除子为零的函数，因而属于 \(\bar K^\times\)。它是三余圈，由 \(H^3(K,\bar K^\times)=0\)，存在连续二余链 \(c\) 取值于 \(\bar K^\times\)，使 \(dc=df\)。于是 \(f/c\) 是函数值二余圈，而 \(\operatorname{div}(f/c)=dD\) 是余边界。按上面的核描述，\([f/c]\) 给出 \(C\) 上的 Brauer 类。我们取低阶正合列中从 \(\operatorname{Br}_1(C)\) 到 \(H^1(K,\operatorname{Pic}(\bar C))\) 的映射，使这个类映到由 \([D_\sigma]\) 表示的类。这样 \([f/c]\) 模去常数类后就给出式~\eqref{n3:eq:ct-brauer-torsor} 的陪集。
+
+\subsection{局部平凡化与杯积}
+\label{n3:subsec:1406:02}
+
+选 \(\mathcal B\in\operatorname{Br}_1(C)\) 代表上述陪集。在每个位置取 \(P_v\in C(K_v)\)，用 \(T\mapsto P_v+T\) 将挠子局部平凡化。定义
+\begin{equation}\label{n3:eq:ct-brauer-evaluation}
+         \langle a,b\rangle_{\mathrm{CT}}
+         =\sum_v\operatorname{inv}_v\bigl(\mathcal B(P_v)\bigr)
+         \quad\text{于 }\mathbb Q/\mathbb Z .
+\end{equation}
+曲线固有，故所选局部点组成 adèle 点。\secref{n3:sec:1403}的有限支集结论说明只有有限项可能非零。这是挠子上的 Cassels--Tate 配对，亦见 \cite[第~3.1~节]{PoonenStoll1999CasselsTate}。
+
+\ProseParagraphBreak
+
+二下降通常先给出取值于二挠点的余圈。设 \(2a=2b=0\)，由 Kummer 正合列，分别选取映到 \(a,b\) 的一次余圈 \(u,w\)，取值于 \(E[2]\) 和 \(E^\vee[2]\)。为了记录 \(u\) 能否提到四挠层，先对每个取值 \(u(\sigma)\) 任选一个四挠点 \(t(\sigma)\) 使 \(2t(\sigma)=u(\sigma)\)。这些选择组成余链 \(t\)。由于 \(du=0\)，有 \(2dt=0\)，故 \(dt\) 取值于 \(E[2]\)。这时可以用\cref{n3:prop:abelian-weil-duality}中的 \(e_2\) 将 \(dt\) 和 \(w\) 作杯积，得到三余圈 \(dt\smile w\)。具体地，对取值于 \(E[2]\) 的一余链 \(s\)，有
+\[
+   \begin{aligned}
+       (s\smile w)(\sigma,\tau)&=e_2(s_\sigma,\sigma w_\tau),\\
+       (dt\smile w)(\sigma,\tau,\upsilon)
+          &=e_2\bigl(dt(\sigma,\tau),(\sigma\tau)w_\upsilon\bigr).
+   \end{aligned}
+\]
+把杯积的值嵌入 \(\bar K^\times\)。以下对取值于此群的余链暂按加法书写，微分 \(d\) 提高一次。将前面的公式代入余链微分，便得 \(d(s\smile w)=ds\smile w-s\smile dw\)，这里 \(dw=0\)。取 \(\bar K^\times\) 值二余链 \(\epsilon\) 使 \(d\epsilon=dt\smile w\)，它的存在仍由 \(H^3(K,\bar K^\times)=0\) 保证。
+
+\ProseParagraphBreak
+
+对每个 \(v\)，用下标 \(v\) 表示把余链限制到分解群。因为 \(a_v=0\)，可取 \(R_v\in E(\overline{K_v})\) 使 \(dR_v=u_v\)，即 \(\sigma R_v-R_v=u_v(\sigma)\)。再取 \(2Q_v=R_v\)。于是 \(2dQ_v=dR_v=u_v\)。因 \(u_v\) 取值于 \(E[2]\)，\(dQ_v\) 取值于 \(E[4]\)。它与 \(t_v\) 乘二后的值相同，故 \(t_v-dQ_v\) 取值于 \(E[2]\)，可以与 \(w_v\) 作杯积。置
+\[
+          \gamma_v=(t_v-dQ_v)\smile w_v-\epsilon_v .
+\]
+由 \(dw_v=0\) 及 \(d^2Q_v=0\)，对右端取微分得到 \(dt_v\smile w_v-d\epsilon_v=0\)。故 \(\gamma_v\) 是二余圈，\([\gamma_v]\in\operatorname{Br}(K_v)\)。两种构造的比较定理给出
+\[
+          \langle a,b\rangle_{\mathrm{CT}}
+          =\sum_v\operatorname{inv}_v[\gamma_v].
+\]
+这里采用 \cite[第~12.2--12.3~节，特别是命题~32--34]{PoonenStoll1999CasselsTate} 的比较；在二挠层 \(e_2\) 的值是 \(1,-1\)，取逆也得到同一值。此式中减去 \(\epsilon_v\) 的一步，使未必能提为四挠点值余圈的二挠点数据也能参与计算。
+
+\subsection{配对的良定义性}
+\label{n3:subsec:1406:03}
+
+局部点 \(P_v\) 可以任选。在 \(K_v\) 上，\(b_v=0\)，故 \(\mathcal B|_{C_{K_v}}\) 在低阶正合列中的像为零，来自一个常数类 \(B_v\in\operatorname{Br}(K_v)\)。用任一 \(K_v\)-点拉回都得到 \(B_v\)。换一个整体代表 \(\mathcal B'\) 则有 \(\mathcal B'-\mathcal B=B|_C\)，其中 \(B\in\operatorname{Br}(K)\)。于是式~\eqref{n3:eq:ct-brauer-evaluation} 改变的量恰为 \(\sum_v\operatorname{inv}_v(B|_{K_v})=0\)。换除子或函数代表所得到的仍是式~\eqref{n3:eq:ct-brauer-torsor} 的同一陪集。若将 \(C\) 换成同构的挠子，拉回再求值与先将点送过去求值相等。可见总和只由 \(a,b\) 决定。
+
+\ProseParagraphBreak
+
+杯积公式中的两项也会一同变化。若把 \(t\) 改为 \(t+s\)，其中 \(s\) 取值于 \(E[2]\)，则可把 \(\epsilon\) 改为 \(\epsilon+s\smile w\)，因为 \(d(s\smile w)=ds\smile w\)。代入后两处新增的 \(s_v\smile w_v\) 正好消去。固定 \(t\) 而另选 \(\epsilon\) 时，二者之差是一个整体 Brauer 类的余圈，再次由互反律消去其总贡献。借前述比较，局部平凡化或 Kummer 提升的其余选择也不会改变所得的总和。
+
+\subsection{椭圆曲线配对的双加性与交替性}
+\label{n3:subsec:1406:04}
+
+右变量的加法来自上同调及求值的加法。为看清左变量的加法，取代表 \(a_1,a_2\) 的挠子 \(C_1,C_2\)。在代数闭包上把两者平凡化，逐点相加；Galois 作用中的平移量也随之相加，故此态射下降为
+\(s:C_1\times C_2\to C_{a_1+a_2}\)。
+对偶曲线上的一个点表示代数等价于零的线丛，它沿加法的拉回是两个投影拉回的张量积（\secref{n3:sec:1202}）。分别在 \(C_{a_1+a_2}\)、\(C_1\)、\(C_2\) 上选取与 \(b\) 对应的 Brauer 类代表 \(\mathcal B,\mathcal B_1,\mathcal B_2\)。于是 \(s^*\mathcal B\) 与 \(\operatorname{pr}_1^*\mathcal B_1+\operatorname{pr}_2^*\mathcal B_2\) 在几何 Picard 群的一次上同调中对应同一类。由式~\eqref{n3:eq:brauer-hs}，差只能来自 \(\operatorname{Br}(K)\)。在各对局部点上求值、求和即得左变量的加法。对同态 \(h:E\to E'\) 同样把代表 \(a\) 的挠子映到沿 \(h\) 推出的挠子；在 \(\operatorname{Pic}^0\) 上拉回的正是 \(h^\vee\)。因而当 \(b'\in\operatorname{Sha}((E')^\vee/K)\) 时，
+\[
+        \langle h_*a,b'\rangle_{\mathrm{CT}}
+           =\langle a,(h^\vee)_* b'\rangle_{\mathrm{CT}} .
+\]
+
+取原点除子的主极化 \(\lambda:E\to E^\vee\)，记 \(\langle a,a'\rangle_\lambda=\langle a,\lambda_*a'\rangle_{\mathrm{CT}}\)。这是\cref{n3:thm:cassels-tate-elliptic}中写作 \(\langle a,a'\rangle_{\mathrm{CT}}\) 的椭圆曲线自配对。为何 \(\langle a,a\rangle_\lambda=0\)？在次数正合列
+\[
+ 0\longrightarrow\operatorname{Pic}^0(\bar C)\longrightarrow\operatorname{Pic}(\bar C)
+    \xrightarrow{\deg}\mathbb Z\longrightarrow0
+\]
+中，取几何点 \(P\) 的除子提升 \(1\in\mathbb Z\)。连接像由 \(\sigma\mapsto[(\sigma P)-(P)]\) 表示。若用 \(T\mapsto[(P+T)-(P)]\) 识别 \(E\) 与 \(\operatorname{Pic}^0(C_{\bar K})\)，它对应于 \(a\)；按\secref{n3:sec:1202}对平移取拉回的主极化，此识别相差负号。因此 \(1\) 的连接像是 \(-\lambda_*a\)，故映到 \(H^1(K,\operatorname{Pic}(C_{\bar K}))\) 为零。式~\eqref{n3:eq:ct-brauer-torsor} 此时是零陪集，所求配对为零。展开 \(\langle a+a',a+a'\rangle_\lambda\)，便知互换两个变量时配对值变号。
+
+\subsection{配对的核与有限挠层}
+\label{n3:subsec:1406:05}
+
+记 \(X=\operatorname{Sha}(E/K)\)。由\secref{n3:sec:0805}，\(X\) 是挠群。若 \(y\) 的阶为 \(m\)，则可写成 \(mx'\) 的元素 \(x\) 与它配对为零，因为 \(\langle mx',y\rangle_\lambda=\langle x',my\rangle_\lambda\)。于是最大可除子群包含在核中。整体对偶定理断言，\(A/K\) 为数域上的 Abel 簇时，\(\operatorname{Sha}(A/K)\) 与 \(\operatorname{Sha}(A^\vee/K)\) 的配对在两侧的核恰为各自的最大可除子群。这里对每个素数的主分量应用 \cite[第~I~章定理~6.13(a)]{Milne-ADT}，不同素数的主分量互相正交，因为配对值的阶同时整除两个自变量的阶。椭圆曲线的 \(X/X_{\mathrm{div}}\) 因而具有非退化交替配对。
+
+\ProseParagraphBreak
+
+只取 \(X[m]\) 中的测试类时，应使用式~\eqref{n3:eq:ct-finite-layer-radical}。\chapref{n3:ch:08}已从每个 \(p\)-主分量模可除子群的有限性证明
+\(\operatorname{rad}(X[m])=mX[m^2]\)。因而一条处处局部可解的二覆盖与所有处处局部可解的二覆盖配对为零，恰好说明它的 \(2\)-Selmer 类能提到 \(4\)-Selmer 群；这由式~\eqref{n3:eq:selmer-higher-lift} 将障碍类的可除性换成 Selmer 类的提升条件。与另一个二覆盖配出非零值，则两个覆盖都不能有有理点。
+
+\subsection{有限情形的平方阶}
+\label{n3:subsec:1406:06}
+
+若 \(X\) 有限，配对给出 \(X\simeq\operatorname{Hom}(X,\mathbb Q/\mathbb Z)\)。事实上此时可除子群为零，而有限交换群的特征群与原群同阶。若 \(X=0\)，其阶为一。以下设 \(X\ne0\)，取其中阶最大的元素 \(u\)，设其阶为 \(m>1\)。特征 \(\langle u,-\rangle_\lambda\) 也有阶 \(m\)，故可取 \(v\) 使 \(\langle u,v\rangle_\lambda\) 有阶 \(m\)。于是 \(v\) 也有阶 \(m\)。对关系 \(iu+jv=0\) 分别与 \(u,v\) 配对，便得 \(m\mid i,j\)。于是 \(\langle u,v\rangle\) 作为子群同构于 \((\mathbb Z/m\mathbb Z)^2\)，限制在它上面的配对仍完美。任意 \(x\in X\) 在此子群上给出的特征都由子群中唯一的元素 \(h\) 表示，故 \(x-h\) 属于它的正交补。这样从 \(X\) 分出一个阶为 \(m^2\) 的直和因子，并在正交补上继续，便证得 \(\#X\) 为平方数。这一结论以整个 \(X\) 有限为前提。
+
+\subsection{一对二覆盖的非零配对}
+\label{n3:subsec:1406:07}
+
+\begin{example}\label{n3:ex:ct-571-quartics}
+ 考察 \(E/\mathbb Q:\ y^2+y=x^3-x^2-929x-10595\)。按 \cite[引理~2.1、定理~3.1、例~3.4]{Fisher2022BinaryQuartics} 的二下降结果，它的 \(2\)-Selmer 群为 \((\mathbb Z/2\mathbb Z)^2\)，一组基由曲线 \(C_i:Y^2=g_i(x,z)\) 给出，其中 \((x,z)\ne(0,0)\)，且 \((x,z,Y)\) 与 \((ux,uz,u^2Y)\)（\(u\ne0\)）表示同一点。这里的二元四次式为
+ \[
+ \begin{aligned}
+ g_1(x,z)&=-11x^4+68x^3z-52x^2z^2-164xz^3-64z^4,\\
+ g_2(x,z)&=-4x^4-60x^3z-232x^2z^2-52xz^3-3z^4 .
+ \end{aligned}
+ \]
+ 每条 \(C_i\) 有两个不同的映射。投到 \([x:z]\) 给出到 \(\mathbb P^1\) 的二重覆盖。取投影在 \([1:0]\) 上的纤维除子 \(D_i\)。在几何点上，\(P\mapsto[2(P)-D_i]\) 给出到 Jacobi 簇的映射，因 \(D_i\) 在 \(\mathbb Q\) 上有定义，这个映射也在 \(\mathbb Q\) 上有定义。按二下降数据把 Jacobi 簇识别为 \(E\)。在代数闭包上选一个分歧点 \(R\)，则 \(D_i\sim2(R)\)，因为投影的各纤维线性等价。于是以 \(R\) 为原点时，后一映射正是乘二。这是\subsecref{n3:subsec:0805:01}意义下的二覆盖 \(C_i\to E\)，它的次数为四。
+
+ 按 Fisher 的公式，只需在 \(C_1\) 上逐处选取局部点 \((x_v,z_v,Y_v)\)，再计算 Hilbert 符号的乘积。第一参数是 \(g_2(1,0)=-4\)，第二参数是 \(\tfrac49 F(x_v,z_v)\)，其中 \(F(x,z)=5x^2-16xz-12z^2\)。选点时要求 \(F(x_v,z_v)\ne0\)。去掉平方因子后，只须计算 \((-1,F(x_v,z_v))_v\)。缩放坐标只使第二参数乘上一个平方。
+
+ 对于 \(p=3,5,7,11,571\)，依次取下列模 \(p\) 的坐标：
+ \[
+ \begin{array}{c|rrrrr}
+     p&3&5&7&11&571\\ \hline
+     (x,z,Y)&(1,0,1)&(0,1,1)&(1,1,1)&(3,1,3)&(2,1,195)\\
+     F(x,z)\bmod p&2&3&5&7&547
+ \end{array}
+ \]
+ 代入可得 \(Y^2\equiv g_1(x,z)\pmod p\)，且 \(2Y\not\equiv0\pmod p\)。固定表中的 \(x,z\)，由 Hensel 引理提升 \(Y\)，故 \(F(x,z)\) 在这五处都是单位。
+
+ 在其余奇素数处，\(p\ge13\)，由 \(g_1(x,1)\) 与其导数的结式可得普通多项式判别式 \(-2^8\cdot571\)。Fisher 的归一化判别式 \(\Delta\) 是它的十六倍。此时判别式和首项系数都是单位，二重覆盖的约化仍是光滑亏格一曲线。为找一个 \(\mathbb F_p\)-点，任选约化曲线的几何点 \(P\)。亏格一曲线是其 Jacobi 簇的挠子，故可将该簇的点加到 \(P\) 上。记其 Jacobi 簇上的 \(p\) 次 Frobenius 为 \(\pi\)。同态 \(\pi-1\) 的微分是 \(-1\)，故它是满射。在 Jacobi 簇的几何点中解 \((\pi-1)T=P-\pi(P)\)，便有 \(\pi(P+T)=\pi(P)+\pi(T)=P+T\)，所以 \(P+T\) 是有理点；这里 \(\pi(P)\) 表示曲线上的 Frobenius 像。取此点为原点，由\secref{n3:sec:0505}的 Hasse 界，约化曲线至少有 \(p+1-2\sqrt p>4\) 个点。齐次二次式 \(F\) 的系数互素，模 \(p\) 后仍是非零二次式，在射影直线上至多有两个根，每个根的上方至多有两个点，故还可取 \(F\) 非零的光滑点并提升。在每个奇素数处，两个单位的 Hilbert 符号都等于 \(1\)。
+
+ 在 \(\mathbb Q_2\) 中，取 \(x=-1,z=1\)。此时 \(g_1=-31\equiv1\pmod 8\) 是平方，而 \(F=9\) 已是平方，故该处符号为 \(1\)。在实位置，取 \(x=15,z=4\)。此时 \(g_1=101>0\)，而 \(F=-27<0\)，故实符号为 \(-1\)。符号 \(1,-1\) 对应的加法不变量分别为 \(0,\tfrac12\)，所以这对覆盖的 Cassels--Tate 配对为 \(\tfrac12\)。
+
+ 由交替性，这组基上的配对矩阵对角为零，两项非对角元均为 \(\tfrac12\)，根基为零。有理点的 Kummer 像一定在根基内，故 \(E(\mathbb Q)/2E(\mathbb Q)=0\)。由 Mordell--Weil 定理，\(E(\mathbb Q)\) 的秩为零，并由二下降正合列得到 \(\operatorname{Sha}(E/\mathbb Q)[2]\simeq(\mathbb Z/2\mathbb Z)^2\)。
+\end{example}
+
+\subsection{主极化下的交替性}
+\label{n3:subsec:1406:08}
+
+对数域 \(K\) 上一般的主极化 Abel 簇 \((A,\lambda)\)，令
+\[
+   \operatorname{NS}(A_{\bar K})=
+   \operatorname{Pic}(A_{\bar K})/\operatorname{Pic}^0(A_{\bar K}).
+\]
+这是按代数等价取商得到的几何 \term[NeronSeveriqun]{Néron--Severi 群}[Néron--Severi group]。\footnote{弗朗切斯科·塞韦里（Francesco Severi，1879--1961），意大利数学家，研究代数曲面和曲线的几何。}两条线丛给出同一个 \(\phi_L\)，当且仅当它们的商代数等价于零，见\subsecref{n3:subsec:1302:05}。由于 \(\lambda\) 定义在 \(K\) 上，给出它的线丛确定一个 \(G_K\)-不变的 Néron--Severi 类。将这个类在
+\[
+ 0\longrightarrow A^\vee(\bar K)\longrightarrow\operatorname{Pic}(A_{\bar K})
+       \longrightarrow\operatorname{NS}(A_{\bar K})\longrightarrow0
+\]
+的连接映射下的像记为 \(c_\lambda\)。这个类为零恰好说明该极化类有一个 \(G_K\)-不变的线丛类作代表。因为 \(A\) 有 \(K\)-有理原点，式~\eqref{n3:eq:brauer-hs} 中的 \(\operatorname{Br}(K)\to\operatorname{Br}(A)\) 是单射，所以这个不变类又可由 \(K\) 上的线丛表示。根据 Poonen 与 Stoll 的配对定理（\cite[第~4~节、定理~5]{PoonenStoll1999CasselsTate}），有 \(c_\lambda\in\operatorname{Sha}(A^\vee/K)[2]\)，且对每个 \(x\in\operatorname{Sha}(A/K)\) 有
+\[
+        \langle x,\lambda_*x\rangle_{\mathrm{CT}}
+             =\langle x,c_\lambda\rangle_{\mathrm{CT}}
+       .
+\]
+于是交替性等价于 \(c_\lambda\) 属于右核，特别地，极化来自 \(K\)-有理除子时 \(c_\lambda=0\)，椭圆曲线的原点除子就属于这种情形。当 \(\operatorname{Sha}(A/K)\) 有限时，用 \(\lambda\) 把 \(c_\lambda\) 识别为该群中的元素 \(c\)。若 \(\langle c,\lambda_*c\rangle_{\mathrm{CT}}=0\)，群阶为平方；若此值为 \(\tfrac12\)，群阶为平方的两倍（\cite[推论~7、9]{PoonenStoll1999CasselsTate}）。此处判断群阶所用的自配对和判断交替性所用的类 \(c_\lambda\)，在有限群上也须分别检验。

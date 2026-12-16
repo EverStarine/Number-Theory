@@ -1,0 +1,181 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 14.3 局部除代数的赋值结构
+% 纲要位置：数论计划纲要.md，第 737 行。
+
+\section{局部除代数的赋值结构}
+\label{n1:sec:1403}
+
+回到章首的除代数 \(D=(L/K,\sigma,3)\)，其中 \(K=\mathbb Q_3\)、\(L=K(i)\)。如果 \(v_3\) 能延拓到 \(D\)，那么由 \(j^2=3\) 可以立即算出 \(j\) 的赋值为 \(1/2\)。另一方面，\(L/K\) 无分歧，\(L^\times\) 中元素的赋值都是整数。所以在 \(x+yj\) 的两项都非零时，\(x\) 的赋值是整数，\(yj\) 的赋值则是整数加 \(1/2\)，两项之和的赋值必等于较小者。
+
+\ProseParagraphBreak
+
+这个计算用到了已知的系数域 \(L\) 和生成元 \(j\)。给定一个尚未写成循环代数的局部除代数，能否反过来用赋值找出相应的子域和生成元？下面先通过约化范数将底域的赋值延拓到整个除代数。再取剩余域，由其生成元的提升找出无分歧极大子域。
+
+% 纲要位置：数论计划纲要.md，第 739 行。
+\subsection{赋值与整数环的构造}
+\label{n1:subsec:1403:01}
+
+以下 \(K\) 是非 Archimedes 局部域，\(v_K(K^\times)=\mathbb Z\)，剩余域记为 \(k=\mathbb F_q\)。设 \(D\) 是中心为 \(K\) 的有限维除代数，\([D:K]=d^2\)。约化范数给出群同态 \(D^\times\to K^\times\)。在标量 \(c\) 上，约化范数是 \(c^d\)，故取完赋值还须除以 \(d\)，才能在底域上得到原来的 \(v_K\)。
+
+\begin{theorem}\label{n1:thm:division-valuation}
+	设 \(D\) 是非 Archimedes 局部域 \(K\) 上次数为 \(d\) 的中心除代数。底域的规范化赋值在 \(D\) 上有唯一的实值延拓，由
+	\begin{equation}\label{n1:eq:division-reduced-valuation}
+		w(x)=\frac{1}{d}v_K\bigl(\operatorname{Nrd}_{D/K}(x)\bigr)
+		\quad(x\ne0),\qquad w(0)=+\infty
+	\end{equation}
+	给出。它满足 \(w(xy)=w(x)+w(y)\) 及 \(w(x+y)\ge\min\{w(x),w(y)\}\)。其值群为 \(\frac1e\mathbb Z\)，其中 \(e\mid d\)。在 \(w\) 给出的拓扑下，\(D\) 完备。
+\end{theorem}
+\begin{proof}
+	约化范数可乘，且在标量 \(c\) 上取值 \(c^d\)，故公式保持乘法并延拓 \(v_K\)。先考察任一非零 \(z\) 所生成的交换子域 \(E=K[z]\)。它确是域，因为它是有限维的交换整环。记 \(m=[E:K]\)。由\cref{n1:prop:csa-subfield-norm}，\(m\mid d\)，且 \(\operatorname{Nrd}_{D/K}(z)=N_{E/K}(z)^{d/m}\)，这里允许 \(E/K\) 不可分。于是
+	\[
+		w(z)=\frac1m v_K(N_{E/K}(z)).
+	\]
+	由\cref{n1:thm:complete-valued-extension}，右端正是 \(v_K\) 在 \(E\) 上的唯一延拓在 \(z\) 处的值。对 \(x\in E^\times\)，同样的计算先用 \(K[x]\) 的范数。\(v_K\) 在 \(E\) 上的延拓限制到 \(K[x]\) 仍是原赋值的延拓，由唯一性可知它在 \(x\) 上也等于 \(w(x)\)。因此 \(w|_E\) 是域赋值。此论证也说明任何赋值延拓在每个 \(z\) 处只能取上述值。
+
+	若 \(x\ne0\)，置 \(z=x^{-1}y\)。因 \(1,z\) 同属交换子域 \(K[z]\)，有 \(w(1+z)\ge\min\{0,w(z)\}\)。将 \(x+y\) 写成 \(x(1+z)\)，即得强三角不等式；\(x=0\) 时结论直接成立。由\eqref{n1:eq:division-reduced-valuation}，值群包含 \(\mathbb Z\) 且含于 \(\frac1d\mathbb Z\)，故具有所述形式。最后，\(q^{-w(x)}\)（在零处取零）是有限维 \(K\)-空间 \(D\) 上的非 Archimedes 范数。由\cref{n1:thm:complete-valued-extension}证明中的有限维范数比较，它给出坐标拓扑，因而完备。
+\end{proof}
+
+定义 \(D\) 的\term[chudaishuzhengshuhuan]{整数环}[ring of integers of a division algebra]及其极大理想为
+\[
+	\mathcal O_D=\{x:w(x)\ge0\},\qquad \mathfrak P_D=\{x:w(x)>0\}.
+\]
+\symidx{\(\mathcal O_D\)：局部除代数的整数环}由赋值的乘法公式和加法不等式可知，\(\mathcal O_D\) 是环，\(\mathfrak P_D\) 是其中的双边理想。\(\mathcal O_D\setminus\mathfrak P_D\) 中的元素可逆，因为 \(w(x^{-1})=-w(x)=0\)，逆元仍在这个环中。于是 \(\mathfrak P_D\) 是唯一极大左理想，也是唯一极大右理想。若 \(\Pi_0\) 的值为 \(1/e\)，则每个 \(w(x)\ge j/e\) 的元素既可写成 \(\Pi_0^j b\)，又可写成 \(c\Pi_0^j\)，其中 \(b,c\in\mathcal O_D\)。因此对 \(j\ge0\) 都有
+\begin{equation}\label{n1:eq:division-ideal-filtration}
+	\mathfrak P_D^j=\Pi_0^j\mathcal O_D=\mathcal O_D\Pi_0^j
+	=\{x:w(x)\ge j/e\}.
+\end{equation}
+称这样的 \(\Pi_0\) 为 \(D\) 的统一化元。底域统一化元 \(\pi\) 具有值 \(1\)，故 \(\mathfrak P_D^e=\pi\mathcal O_D\)。
+
+% 纲要位置：数论计划纲要.md，第 740 行。
+\subsection{剩余除代数}
+\label{n1:subsec:1403:02}
+
+取商环 \(\mathcal O_D/\mathfrak P_D\)，得到\term[shengyuchudaishu]{剩余除代数}[residue division algebra] \(\overline D\)。每个非零剩余类都可由单位代表，因此有逆。为了确定它的乘法是否交换，先算出它的大小。
+
+\begin{proposition}\label{n1:prop:division-fundamental-equality}
+	设 \(D/K\) 是非 Archimedes 局部域上的中心除代数，\([D:K]=d^2\)。令 \(w\) 延拓 \(v_K\)，\(e=[w(D^\times):\mathbb Z]\)。则 \(\mathcal O_D\) 是秩 \(d^2\) 的自由 \(\mathcal O_K\)-模。剩余除代数 \(\overline D\) 在 \(k\) 上有限维，且 \(e[\overline D:k]=d^2\)。
+\end{proposition}
+\begin{proof}
+	取 \(D\) 的一组 \(K\)-基，记它张成的 \(\mathcal O_K\)-模为 \(M\)。由有限维范数比较，存在整数 \(h\ge0\)，使 \(\pi^h M\subseteq\mathcal O_D\subseteq\pi^{-h}M\)。因 \(\mathcal O_K\) 是主理想整环，右边的有限秩自由模的子模 \(\mathcal O_D\) 也自由，左边的包含关系保证其秩为 \(d^2\)。因此 \(\mathcal O_D/\pi\mathcal O_D\) 在 \(k\) 上的维数是 \(d^2\)，它的商 \(\overline D\) 有限。
+
+	用\eqref{n1:eq:division-ideal-filtration}将 \(\mathcal O_D/\pi\mathcal O_D\) 按 \(\mathfrak P_D\) 的幂分成 \(e\) 层。对 \(0\le j<e\)，左乘 \(\Pi_0^j\) 诱导 \(k\)-线性同构
+	\[
+		\mathcal O_D/\mathfrak P_D
+		\longrightarrow \mathfrak P_D^j/\mathfrak P_D^{j+1}.
+	\]
+	左乘将赋值恰提高 \(j/e\)，所以对 \(b\in\mathcal O_D\)，有 \(\Pi_0^j b\in\mathfrak P_D^{j+1}\) 当且仅当 \(b\in\mathfrak P_D\)，这给出单射。右端每个类的代表都可写成 \(\Pi_0^j b\)（\(b\in\mathcal O_D\)），所以也是满射。将各层维数相加便得结论。
+\end{proof}
+
+\begin{theorem}[Wedderburn 小定理]\label{n1:thm:wedderburn-finite-division-ring}
+	每个有限除环都是域。
+\end{theorem}
+\begin{proof}
+	设有限除环 \(B\) 的中心有 \(Q\) 个元素，\(B\) 在中心上的维数是 \(s\)。若 \(s>1\)，对任一非中心元 \(x\in B^\times\)，其中心化子是维数 \(b_x<s\) 的除子环。因 \(B\) 又是此子环上的向量空间，\(b_x\mid s\)。在乘法群 \(B^\times\) 的共轭作用下，\(x\) 的稳定子是中心化子的乘法群，有 \(Q^{b_x}-1\) 个元素。按共轭类计数，
+	\[
+		Q^s-1=(Q-1)+\sum_x\frac{Q^s-1}{Q^{b_x}-1},
+	\]
+	其中 \(x\) 遍历各非中心共轭类的一组代表。由 \(X^s-1=\prod_{t\mid s}\Phi_t(X)\)，每个商和左边的整数都被 \(\Phi_s(Q)\) 整除。故 \(\Phi_s(Q)\mid Q-1\)。但任一本原 \(s\) 次复单位根 \(\zeta\) 都不等于 \(1\)，于是 \(\lvert Q-\zeta\rvert>Q-1\)。取遍这些根并将绝对值相乘，得到 \(\Phi_s(Q)>Q-1\)，矛盾。所以 \(s=1\)。
+\end{proof}
+
+这个结果称为\term[Wedderburnxiaodingli]{Wedderburn 小定理}[Wedderburn's little theorem]。将它用于 \(\overline D\)，便知 \(\overline D\) 是有限域。以下记 \(f=[\overline D:k]\)，故 \(\overline D\) 有 \(q^f\) 个元素。
+
+% 纲要位置：数论计划纲要.md，第 741 行。
+\subsection{无分歧极大子域}
+\label{n1:subsec:1403:03}
+
+给定剩余除代数中的一个域生成元 \(\bar a\)，先取一个提升 \(a\in\mathcal O_D\)。由单个元素 \(a\) 与标量生成的 \(K[a]\) 是交换域。它的剩余域至少包含 \(\bar a\) 生成的域，所以剩余域次数给出 \([K[a]:K]\) 的下界。另一方面，\(a\) 的约化特征多项式给出上界。再由 \(e f=\dim_K D\) 即可证明 \(K[a]/K\) 无分歧，且次数达到上界。
+
+\begin{theorem}\label{n1:thm:local-division-unramified-subfield}
+	设 \(D\) 是非 Archimedes 局部域 \(K\) 上次数为 \(d\) 的中心除代数。则 \(w(D^\times)=\frac1d\mathbb Z\)，且 \([\overline D:k]=d\)。若 \(\bar a\) 在 \(k\) 上生成 \(\overline D\)，\(a\in\mathcal O_D\) 为任一提升，则 \(L=K[a]\) 是 \(d\) 次无分歧扩张，\(C_D(L)=L\)，且 \(L\) 分裂 \(D\)。所有这样的子域在 \(D^\times\) 共轭下互相对应。
+\end{theorem}
+\begin{proof}
+	给 \(L=K[a]\) 取 \(w\) 的限制为赋值，则 \(\mathcal O_L=\mathcal O_D\cap L\)、\(\mathfrak m_L=\mathfrak P_D\cap L\)，所以 \(L\) 的剩余域自然嵌入 \(\overline D\)，并含有 \(k(\bar a)=\overline D\)，故两者相等。由\cref{n1:thm:local-fundamental-equality}，\([L:K]\ge f\)。另一方面，\(a\) 满足它的 \(d\) 次约化特征多项式（\cref{n1:thm:csa-reduced-charpoly}），故 \([L:K]\le d\)。这给出了 \(f\le d\)。又由\cref{n1:thm:division-valuation}知 \(e\le d\)，而\cref{n1:prop:division-fundamental-equality}给出 \(ef=d^2\)。于是 \(e=f=[L:K]=d\)。
+
+	因为 \([k_L:k]=[L:K]\)，该域扩张的分歧指数为一。剩余域扩张可分，故 \(L/K\) 无分歧。由\cref{n1:thm:csa-double-centralizer}，中心化子的 \(K\)-维数是 \(d^2/[L:K]=d\)，又含有 \(L\)，所以 \(C_D(L)=L\)。这说明 \(L\) 是极大交换子域，由\cref{n1:cor:csa-maximal-subfield}即得 \(D\otimes_K L\simeq M_d(L)\)。最后，任意两个 \(d\) 次无分歧扩张由\cref{n1:thm:unramified-residue-lift}在 \(K\) 上同构，所取嵌入由\cref{n1:thm:csa-skolem-noether}在 \(D\) 中内共轭。
+\end{proof}
+
+这里 \(e=f=d\) 说的是除代数相对于其中心的值群指数与剩余域次数。对 \(D\) 内刚构造的域扩张 \(L/K\)，相应的两个数是 \(1,d\)。任一无分歧子域的剩余域嵌入 \(\overline D\)，故其次数整除 \(d\)。它与 \(L\) 中同次数的子域 \(K\)-同构，再用内共轭即可将它送入 \(L\)。这一局部结构也可与\cite[第~IV~章第~4~节，第~139--140~页]{Milne-CFT}对读。
+
+% 纲要位置：数论计划纲要.md，第 742 行。
+\subsection{算术 Frobenius 下的循环表示}
+\label{n1:subsec:1403:04}
+
+在 \(D\) 中固定上述无分歧子域 \(L\)。记 \(F\in\operatorname{Gal}(L/K)\) 为算术 Frobenius，即它在 \(\overline D=k_L\) 上诱导 \(z\mapsto z^q\)。要把 \(D\) 写成循环代数，需要找一个在 \(L\) 上以共轭实现 \(F\) 的元素，还需要确定这个元素的赋值。
+
+\begin{theorem}\label{n1:thm:local-division-cyclic-presentation}
+	设 \(D\) 为非 Archimedes 局部域 \(K\) 上次数 \(d>1\) 的中心除代数，\(L\subset D\) 为 \(d\) 次无分歧子域。记 \(F\) 为 \(L/K\) 的算术 Frobenius，\(\pi\) 为 \(K\) 的统一化元。存在 \(u\in D^\times\) 和整数 \(0<r<d\)，使得 \(\gcd(r,d)=1\)，并且
+	\begin{equation}\label{n1:eq:division-arithmetic-presentation}
+		D=\bigoplus_{j=0}^{d-1}Lu^j,\qquad
+		uc=F(c)u\ (c\in L),\qquad u^d=\pi^r .
+	\end{equation}
+	任一以共轭在 \(L\) 上实现 \(F\) 的元素，其赋值模 \(\mathbb Z\) 均为 \(r/d\)。
+\end{theorem}
+\begin{proof}
+	共轭保持 \(w\)，故 \(D^\times\) 作用在 \(\overline D\) 上。若 \(w(x)=0\)，这个作用是由 \(\bar x\) 给出的内共轭，因 \(\overline D\) 为域而平凡。中心 \(K^\times\) 的共轭也平凡。由此得到群同态
+	\begin{equation}\label{n1:eq:division-residue-action}
+		\theta:w(D^\times)/\mathbb Z\longrightarrow
+		\operatorname{Gal}(\overline D/k),\qquad
+		[w(x)]\longmapsto(\bar b\mapsto\overline{xbx^{-1}}).
+	\end{equation}
+	确实，赋值相差整数的两个元素可先乘以中心元素使其赋值相同，所得两个元素之比便是单位，因而二者在剩余域上诱导同一个自同构。由\cref{n1:thm:csa-skolem-noether}，任意 \(\tau\in\operatorname{Gal}(L/K)\) 都由 \(D^\times\) 中某元的共轭作用实现。因 \(k_L=\overline D\)，约化后的作用给出目标群的每个元，故 \(\theta\) 满射。源和目标都有 \(d\) 个元素，所以 \(\theta\) 是同构。
+
+	取 \(u\) 实现 \(F\)。则 \([w(u)]\) 生成 \(\frac1d\mathbb Z/\mathbb Z\)，并且由 \(\theta\) 唯一确定。乘以 \(\pi\) 的适当幂后，可设 \(w(u)=r/d\)，其中 \(0<r<d,\ \gcd(r,d)=1\)。因 \(F^d=1\)，\(u^d\) 属于 \(C_D(L)=L\)。它又与 \(u\) 交换，故被 \(F\) 固定，从而 \(u^d=\pi^r\epsilon\)，其中 \(\epsilon\in\mathcal O_K^\times\)。由\cref{n1:thm:local-unramified-unit-norm}，可取 \(c\in\mathcal O_L^\times\) 使 \(N_{L/K}(c)=\epsilon^{-1}\)。用 \(cu\) 代替 \(u\)，它在 \(L\) 上的共轭作用和自身的赋值都不变，而
+	\[
+		(cu)^d=cF(c)\cdots F^{d-1}(c)u^d=\pi^r.
+	\]
+	最后，\(w(L^\times)=\mathbb Z\)。非零项 \(b_j u^j\)（\(b_j\in L\)）的赋值模 \(\mathbb Z\) 为 \(jr/d\)，当 \(0\le j<d\) 时这些类互异。因此这样的项若有非零者，赋值最小的项唯一，和也非零。这证明 \(1,u,\ldots,u^{d-1}\) 在 \(L\) 上左线性无关。其数目等于 \(\dim_L D=d\)，故给出所求分解。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 743 行。
+% 纲要条目：统一化元给出的循环表示　（此处的结构结论独立于局部互反律）
+\subsection{统一化元给出的循环表示}
+\label{n1:subsec:1403:05}
+
+式\eqref{n1:eq:division-arithmetic-presentation}中的 \(u\) 实现算术 Frobenius，而统一化元的值要取最小正值 \(1/d\)。这两种要求在 \(r=1\) 时可由同一元素满足。一般地，取整数 \(s,t\) 使 \(rs+dt=1\)，令 \(\Pi=u^s\pi^t\)。由 \(u^d=\pi^r\) 得
+\begin{equation}\label{n1:eq:division-uniformizer-frobenius}
+	w(\Pi)=1/d,\qquad \Pi^d=\pi,\qquad
+	\Pi c\Pi^{-1}=F^s(c)\quad(c\in L).
+\end{equation}
+可以在 \(s\) 的模 \(d\) 剩余类中选正整数，并相应调整 \(t\)。由 \(\Pi\) 给出的共轭在剩余域上将 \(z\) 送到 \(z^{q^s}\)。\eqref{n1:eq:division-residue-action}表明每一个统一化元都在剩余域上给出同一自同构。
+
+\ProseParagraphBreak
+
+因为 \(j/d\)（\(0\le j<d\)）在 \(\mathbb R/\mathbb Z\) 中的类两两不同，\(1,\Pi,\ldots,\Pi^{d-1}\) 仍给出一组左 \(L\)-基。对 \(x=\sum_{j=0}^{d-1}b_j\Pi^j\ne0\)，有
+\begin{equation}\label{n1:eq:division-weight-minimum}
+	w(x)=\min_{b_j\ne0}\left(v_L(b_j)+\frac{j}{d}\right),
+	\qquad
+	\mathcal O_D=\bigoplus_{j=0}^{d-1}\mathcal O_L\Pi^j .
+\end{equation}
+零系数不影响第二式。对 \(b_j\ne0\)，因 \(v_L(b_j)\) 为整数， \(v_L(b_j)+j/d\ge0\) 等价于 \(v_L(b_j)\ge0\)。此外，\(\Pi\) 的最小多项式是 Eisenstein 多项式 \(X^d-\pi\)，它已达到约化特征多项式的次数，故 \(\operatorname{Nrd}_{D/K}(\Pi)=(-1)^{d-1}\pi\)。这里用的是 \(X^d-\pi\) 的常数项，无须假设它可分。若底域特征为 \(p\) 且 \(p\mid d\)，\(X^d-\pi\) 的导数为零，\(K(\Pi)/K\) 不可分，公式仍然成立。
+
+\begin{example}\label{n1:exm:division-quaternion-valuation}
+	回到节首 \(K=\mathbb Q_3\) 上的循环代数。章首已经算出每个非零元素的逆元。现在 \(j^2=3\)，所以 \(w(j)=1/2\)，\(j\) 就是一个统一化元。对任意不全为零的 \(x,y\in L\)，由\eqref{n1:eq:division-weight-minimum}得
+	\[
+		w(x+yj)=\min\{v_L(x),\,v_L(y)+1/2\}.
+	\]
+	于是 \(\mathcal O_D=\mathbb Z_3[i]\oplus\mathbb Z_3[i]j\)，将整元 \(x+yj\) 模 \(\mathfrak P_D\) 约化 只留下 \(x\bmod 3\)，剩余域为 \(\mathbb F_9\)。由 \(j\) 给出的共轭把 \(\bar i\) 送到 \(-\bar i=\bar i^3\)，且约化范数 \(\operatorname{Nrd}_{D/K}(j)=-3\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 744 行。
+% 纲要条目：局部除代数的分类　（分类证明不调用局部互反律）
+\subsection{局部除代数的分类}
+\label{n1:subsec:1403:06}
+
+给定 \(d\) 和同 \(d\) 互素的 \(r\)，也可以反过来从\eqref{n1:eq:division-arithmetic-presentation}定义循环代数。要使所得对象成为除代数，须说明两个非零元素相乘时，它们的最低项仍然保留下来。
+
+\begin{theorem}[局部中心除代数的分类]\label{n1:thm:local-division-classification}
+	固定非 Archimedes 局部域 \(K\) 的统一化元 \(\pi\)。对 \(d>1\)，令 \(K_d/K\) 为 \(d\) 次无分歧扩张，\(F\) 为其算术 Frobenius。次数为 \(d\) 的中心除 \(K\)-代数的全部同构类恰由下列代数各代表一次：
+	\[
+		(K_d/K,F,\pi^r),\qquad 0<r<d,\quad \gcd(r,d)=1 .
+	\]
+	次数为一时只有 \(K\) 本身。
+\end{theorem}
+\begin{proof}
+	按任一 \(K\)-同构将\cref{n1:thm:local-division-cyclic-presentation}中的 \(L\) 换为 \(K_d\)，即可得到所列关系，因为该同构在剩余域上保持算术 Frobenius。反过来，记由这些关系定义的循环代数为 \(A=\bigoplus_{j=0}^{d-1}K_du^j\)。给单项 \(bu^j\)（\(b\ne0\)）赋以权 \(v_{K_d}(b)+jr/d\)。一个非零和的各项具有不同的小数部分，因此最低权项唯一。两单项相乘时，\(F^i\) 保持系数的赋值；若 \(i+j\ge d\)，将 \(u^{i+j}\) 中的 \(u^d\) 换成 \(\pi^r\) 也保持权的总和。因此乘积的权等于两个单项权之和。
+
+	现在把两个和相乘。两个最低权项相乘所得的权严格低于其余各项乘积的权。将同一 \(u^j\) 的系数合并时，较高权项不能抵消这一项，所以积非零。有限维代数中，一个非零元的左右乘法此时都单射，按维数即满射；它因而有逆。这证明 \(A\) 为除代数。再者，任一 \(K\)-代数同构都保持唯一延拓的 \(w\)，并诱导剩余域的 \(k\)-同构。后者与 \(z\mapsto z^q\) 交换，故由\eqref{n1:eq:division-residue-action}，算术 Frobenius 的原像 \([r/d]\) 由除代数的同构类确定。范围 \(0<r<d\) 内不同的参数不能给出同构代数。
+\end{proof}
+
+\begin{example}\label{n1:exm:division-frobenius-inverse-exponent}
+	取 \(K=\mathbb F_2(\!(T)\!)\)，\(K_5=\mathbb F_{32}(\!(T)\!)\)，让 \(F\) 在常数上平方并固定 \(T\)。在 \(D=(K_5/K,F,T^2)\) 中，\(u^5=T^2\)，所以 \(w(u)=2/5\)。因 \(2\cdot3-5=1\)，可取统一化元 \(\Pi=u^3/T\)。于是 \(\Pi^5=T\)，其共轭在剩余域上施以 \(F^3\)，即将常数送到八次幂。若将循环参数改为 \(T^3\)，实现同一个 \(F\) 的元的赋值模 \(\mathbb Z\) 就成为 \(3/5\)。两个除代数虽然具有同样的值群与剩余域，却不可能在 \(K\) 上同构。
+\end{example}

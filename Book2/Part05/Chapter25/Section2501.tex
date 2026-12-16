@@ -1,0 +1,127 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2271 至 2276 行。
+
+\section{Hecke 算子的双陪集表示}
+\label{n2:sec:2501}
+
+怎样找出章首的三个子格？给格选一组基，用整数坐标 \((u,v)\) 表示格点。指数为二的子格恰是满同态 \(\mathbb Z^2\to\mathbb Z/2\mathbb Z\) 的核，因为商群只有两个元素。这样的同态分别给出 \(u,v,u+v\) 的奇偶性，三个核各不相同。换基会置换这些子格。要把相应的模形式变换加起来，可以用矩阵的两行记录子格的一组基，再经行变换把矩阵化为上三角矩阵。指数换成任意正整数时仍可如此计算，只是在层 \(N\) 上还要限制所取的矩阵和允许的换基。
+
+\subsection{双陪集的三角代表元}
+\label{n2:subsec:2501:01}
+
+固定层 \(N\ge1\)，记 \(H=\Gamma_0(N)\)。整数矩阵的两行若张成指数为 \(n\) 的子格，并按正向排列，就有行列式 \(n\)。相对于复格的基 \((z,1)\)，子格基 \((Az+B,Cz+D)\) 的矩阵正好把比值 \(z\) 变成 \((Az+B)/(Cz+D)\)。左乘一个行列式为一的整矩阵只改变子格的基。在层 \(N\) 上，只允许用 \(H\) 中的矩阵换基。对 \(n\ge1\) 置
+\[
+ \mathcal D_N(n)=
+ \left\{\begin{pmatrix}A&B\\ C&D\end{pmatrix}\in M_2(\mathbb Z):
+            AD-BC=n,\ N\mid C,\ \gcd(A,N)=1\right\}.
+\]
+其中矩阵模 \(N\) 都是上三角的。若用 \(H\) 的元素从左或从右相乘，左上元模 \(N\) 只会乘上一个单位，故 \(\mathcal D_N(n)\) 在这两种乘法下都保持不变。给定 \(\alpha\in\mathcal D_N(n)\)，将所有 \(\gamma_1\alpha\gamma_2\)（\(\gamma_1,\gamma_2\in H\)）收在一起，所得集合 \(H\alpha H\) 称为\term[shuangpeiji]{双陪集}[double coset]。把每个双陪集按左乘作用分成形如 \(H\beta\) 的轨道。下面的引理从每条轨道中选出一个三角矩阵作为代表。
+
+\begin{lemma}\label{n2:lem:2501:representatives}
+ 对任意正整数 \(n\)，\(H\backslash\mathcal D_N(n)\) 的一组互不重复的代表元是
+ \[
+ M_{a,b,d}=\begin{pmatrix}a&b\\0&d\end{pmatrix},
+ \quad a,d>0,\quad ad=n,\quad (a,N)=1,\quad 0\le b<d .
+ \]
+\end{lemma}
+\begin{proof}
+ 给定第一列为 \((A,C)^{\mathsf t}\) 的矩阵，令 \(a=\gcd(A,C)>0\)，选 \(u,v\in\mathbb Z\) 使 \(uA+vC=a\)。左乘
+ \(\left(\begin{smallmatrix}u&v\\-C/a&A/a\end{smallmatrix}\right)\)，第一列就变成 \((a,0)^{\mathsf t}\)。所乘矩阵的行列式为一。因 \(a\mid A\) 而 \((A,N)=1\)，有 \((a,N)=1\)。由 \(N\mid C=a(C/a)\) 可得 \(N\mid C/a\)，所以所用矩阵属于 \(H\)。此时右下元是 \(d=n/a>0\)。把第二行的整数倍加到第一行，可将右上元取在 \(0\le b<d\) 中。
+
+ 若 \(\gamma\in H\) 把一个这样的代表变为另一个，比较第一列可见，\(\gamma\) 的左下元为零，左上元为正。由于对角元都是整数且乘积为一，两者只能都是一。因此 \(\gamma\) 只把右上元改变 \(d\) 的整数倍。由 \(0\le b<d\)，两个代表必定相同。
+\end{proof}
+
+若 \(n=p\) 是素数，这些代表都在 \(H\left(\begin{smallmatrix}1&0\\0&p\end{smallmatrix}\right)H\) 中。事实上，\(\left(\begin{smallmatrix}1&b\\0&p\end{smallmatrix}\right)\) 由右乘平移矩阵 \(T^b\) 得到，\(Tz=z+1\)。当 \(p\mid N\) 时，这已列出全部代表；当 \(p\nmid N\) 时，还要得到 \(\left(\begin{smallmatrix}p&0\\0&1\end{smallmatrix}\right)\)。取第一列为 \((p,N)^{\mathsf t}\) 的 \(\gamma\in H\)，这两项互素，故可补成行列式为一的矩阵。将 \(\left(\begin{smallmatrix}1&0\\0&p\end{smallmatrix}\right)\gamma\) 作引理中的约化，第一列的公因数为 \(p\)，右下元为 \(1\)，正好得到所需代表。在一般 \(n\) 的算子中要取有关双陪集的并。例如层一、\(n=4\) 时，\(2I\) 和 \(\left(\begin{smallmatrix}1&0\\0&4\end{smallmatrix}\right)\) 分属两个双陪集，因为左右作可逆整行列变换都保持全部矩阵元的公因数。
+
+\subsection{Hecke 算子的定义}
+\label{n2:subsec:2501:02}
+
+设 \(k\ge2\) 为整数。对行列式为正的实矩阵 \(\alpha=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\)，将\secref{n2:sec:2403}的斜杠作用延伸为
+\begin{equation}\label{n2:eq:2501:hecke-slash}
+ (f|_k\alpha)(z)=(\det\alpha)^{k/2}(Cz+D)^{-k}
+       f\!\left(\frac{Az+B}{Cz+D}\right).
+\end{equation}
+由行列式的乘法和分母的乘法律，仍有 \((f|_k\alpha)|_k\beta=f|_k(\alpha\beta)\)。若将 \(\alpha\) 乘以正实数，分式变换不变，行列式幂和分母幂中引入的因子也恰好抵消。
+
+\ProseParagraphBreak
+
+取模 \(N\) 的 Dirichlet 特征 \(\chi\)，在与 \(N\) 不互素的整数上补零。若 \(f\in M_k(H,\chi)\) 且 \(\gamma\in H\)，则 \(f|_k\gamma=\chi(\gamma_{22})f\)。把代表 \(\alpha\) 换成 \(\gamma\alpha\) 后，\(f|_k\alpha\) 会多出因子 \(\chi(\gamma_{22})\)。由于 \(\gamma_{11}\gamma_{22}\equiv1\bmod N\)，可以用左上元构造一个权重来抵消这个因子。
+
+\begin{theoremdefinition}\label{n2:def:2501:hecke}
+ 设 \(N,n\ge1\) 和 \(k\ge2\) 为整数，\(H=\Gamma_0(N)\)，\(\chi\) 是模 \(N\) 的 Dirichlet 特征。置 \(w(\alpha)=\chi(\alpha_{11})\)。对 \(f\in M_k(H,\chi)\)，令
+ \[
+ T_nf=n^{k/2-1}\!
+      \sum_{\alpha\in H\backslash\mathcal D_N(n)}
+          w(\alpha)\,f|_k\alpha ,
+ \]
+ 其中每个左乘轨道取一个代表。此和与代表的选取无关，给出 \(M_k(H,\chi)\) 上保持尖点空间的线性算子，称为按算术规范取的第 \(n\) 个\term[Heckesuanzi]{Hecke 算子}[Hecke operator]。
+\end{theoremdefinition}
+\symidx{\(T_n\)：作用于模形式的第 \(n\) 个 Hecke 算子}
+\begin{proof}
+ 对 \(\gamma\in H\)，由矩阵模 \(N\) 为上三角矩阵可得 \(w(\gamma\alpha)=\chi(\gamma_{11})w(\alpha)\)。用 \(\gamma\alpha\) 代替 \(\alpha\) 时，权重和斜杠作用带来的两个因子的乘积恰为 \(\chi(\gamma_{11}\gamma_{22})=1\)。
+
+ 右乘 \(\gamma\) 置换左乘轨道。由 \(w(\alpha\gamma)=w(\alpha)\chi(\gamma_{11})\)，把 \(\alpha\gamma\) 作为新的求和指标，得到
+ \[
+   (T_nf)|_k\gamma=\chi(\gamma_{11})^{-1}T_nf=\chi(\gamma_{22})T_nf.
+ \]
+
+ 还须检查每个尖点。取 \(A\in\operatorname{SL}_2(\mathbb Z)\) 使指定尖点为 \(A\infty\)。对每个 \(\alpha\)，选 \(B\in\operatorname{SL}_2(\mathbb Z)\)，使 \(B\infty=\alpha A\infty\)。则 \(B^{-1}\alpha A\) 是上三角矩阵，必要时换 \(B\) 为 \(-B\)，使两个对角元都为正。将 \(f|_k(\alpha A)\) 写成 \((f|_kB)|_k(B^{-1}\alpha A)\)，后一个变换只把自变量换成 \(sz+t\)（\(s>0,\ t\in\mathbb R\)），再乘以一个常数。
+
+ 由式~\eqref{n2:eq:2403:cusp-series}，当虚部趋于无穷时，\(f|_k B\) 关于实部一致有界，若 \(f\) 是尖点形式则一致趋于零。因 \(\operatorname{Im}(sz+t)=s\operatorname{Im}z\)，伸缩和平移后仍有同样的估计。对有限多项求和，再用已证的变换律和式~\eqref{n2:eq:2403:fourier-inversion}，便知 \(T_nf\) 在该尖点全纯，且在 \(f\) 为尖点形式时消失。
+\end{proof}
+
+\subsection{钻石算子的特征空间}
+\label{n2:subsec:2501:03}
+
+在 \(\Gamma_1(N)\) 上，可以同时处理模 \(N\) 的所有特征。将 \(\gamma\in H\) 送到 \(\gamma_{22}\bmod N\)，得到从 \(H\) 到 \((\mathbb Z/N\mathbb Z)^\times\) 的群同态，核为 \(\Gamma_1(N)\)。给定一个单位类的代表 \(u\)，用 \((N,u)\) 作底行，按 Bézout 等式补出顶行，就得到 \(u\) 在 \(H\) 中的一个提升。因此该同态是满射。
+
+\begin{theoremdefinition}\label{n2:thm:2501:diamond}
+ 设 \(N\ge1\)、\(k\ge2\) 为整数。给定 \(u\in(\mathbb Z/N\mathbb Z)^\times\)，取 \(\gamma\in\Gamma_0(N)\) 使 \(\gamma_{22}\equiv u\bmod N\)。映射
+ \[
+   \langle u\rangle f=f|_k\gamma\qquad\bigl(f\in M_k(\Gamma_1(N))\bigr)
+ \]
+ 与提升的选取无关，是 \(M_k(\Gamma_1(N))\) 上保持尖点空间的线性算子，称为\term[zuanshisuanzi]{钻石算子}[diamond operator]。它们满足 \(\langle u\rangle\langle v\rangle=\langle uv\rangle\)。
+\end{theoremdefinition}
+\begin{proof}
+ 两个提升只相差左乘一个 \(\Gamma_1(N)\) 中的矩阵，所以斜杠作用的结果相同。又因 \(\Gamma_1(N)\) 是 \(H\) 的正规子群，对任意 \(\eta\in\Gamma_1(N)\)，有
+ \[
+   (f|_k\gamma)|_k\eta=(f|_k(\gamma\eta\gamma^{-1}))|_k\gamma=f|_k\gamma.
+ \]
+ 矩阵 \(\gamma\) 置换各尖点，故保持尖点处的全纯性和消失性。先作用 \(\langle v\rangle\)，再作用 \(\langle u\rangle\)，相应的两个提升相乘后是 \(vu=uv\) 的提升，乘法公式随即成立。
+\end{proof}
+
+要从一个模形式中取出特征为 \(\chi\) 的分量，令
+\[
+ P_\chi f=\frac{1}{\varphi(N)}
+     \sum_{u\in(\mathbb Z/N\mathbb Z)^\times}
+                  \overline{\chi(u)}\,\langle u\rangle f .
+\]
+对和式乘一个钻石算子并换指标，可得 \(\langle v\rangle P_\chi f=\chi(v)P_\chi f\)。对所有 \(\chi\) 相加，由特征的正交关系得 \(\sum_\chi P_\chi f=f\)；在已具有特征 \(\chi'\) 的函数上，\(P_\chi\) 仅在 \(\chi=\chi'\) 时为恒等，其余皆为零。因此
+\[
+ M_k(\Gamma_1(N))=\bigoplus_{\chi\bmod N}M_k(H,\chi).
+\]
+尖点空间有同样的分解。取 \(u=-1\) 时可选 \(-I\) 作提升，所以只可能出现 \(\chi(-1)=(-1)^k\) 的非零分量。按分量定义 \(T_n\) 后，它与每个钻石算子交换。对\cref{n2:lem:2501:representatives}中的三角代表，权重是 \(\chi(a)\)。若在整个 \(\Gamma_1(N)\) 空间上计算，可以先取 \(\langle a\rangle f\)，再对它施加相应三角矩阵的斜杠作用。
+
+\subsection{Hecke 算子的系数公式}
+\label{n2:subsec:2501:04}
+
+现在固定 \(\chi\)，记 \(q=e^{2\pi iz}\)，在 \(\infty\) 写 \(f(z)=\sum_{m\ge0}a_m(f)q^m\)。平移 \(T\) 属于 \(H\) 且 \(\chi(1)=1\)，故这里只出现整数幂。将 \(M_{a,b,d}\) 代入定义，行列式幂与算术规范的因子相乘为 \(n^{k-1}\)，于是
+\begin{equation}\label{n2:eq:2501:triangular}
+ (T_n f)(z)=n^{k-1}\!\!
+ \sum_{\substack{ad=n\\a,d>0\\(a,N)=1}}
+   \frac{\chi(a)}{d^k}\sum_{b=0}^{d-1} f\!\left(\frac{az+b}{d}\right).
+\end{equation}
+展开内部的函数，第 \(m\) 项带有因子 \(e^{2\pi i m b/d}\)。对 \(b\) 求和，若 \(d\nmid m\)，几何级数相消；若 \(m=dj\)，则和为 \(d\)，剩下的幂为 \(q^{aj}\)。因 \(n^{k-1}d^{1-k}=a^{k-1}\)，得到以下公式。
+\begin{proposition}\label{n2:prop:2501:coefficients}
+ 对 \(f\in M_k(\Gamma_0(N),\chi)\)、\(n\ge1\) 和 \(r\ge0\)，有
+ \begin{equation}\label{n2:eq:2501:coefficients}
+ a_r(T_n f)=\sum_{a\mid\gcd(n,r)}
+             \chi(a)a^{k-1}\,a_{nr/a^2}(f).
+ \end{equation}
+\end{proposition}
+事实上，\(q^r\) 只可能来自 \(a\mid r\) 的项，此时 \(j=r/a\)，原下标就是 \(dj=nr/a^2\)。若 \(a\) 与 \(N\) 不互素，补零后的特征使其贡献为零。该推导对常数项也成立，约定 \(\gcd(n,0)=n\)。特别地，\(a_1(T_n f)=a_n(f)\)，这正是选择算术规范的一个理由。全模群的三角代表与 Fourier 系数公式也见\cite[第~72--74~页引理~5.13、命题~5.16]{Milne-Modular-Functions-MF}，该书将权写为 \(2k\)。
+
+\ProseParagraphBreak
+
+例如 \(n=p\) 为素数时，只有 \(a=1\) 和可能的 \(a=p\) 两项。若 \(p\nmid N\) 且 \(p\mid r\)，则
+\(a_r(T_p f)=a_{pr}(f)+\chi(p)p^{k-1}a_{r/p}(f)\)。若 \(p\nmid r\)，第二项不出现。若 \(p\mid N\)，只余下 \(a_{pr}(f)\)，因而这个算子从展开中依次取出下标为 \(p\) 的倍数的系数。取 \(N=1,k=12,f=\Delta\)，利用 \(\Delta=q-24q^2+252q^3-1472q^4+O(q^5)\)，可见 \(T_2\Delta\) 的一次项系数是 \(-24\)，二次项系数是 \(-1472+2^{11}=576\)。由\cref{n2:thm:2405:dimensions}，\(S_{12}\) 是一维空间，所以一次项系数已确定 \(T_2\Delta=-24\Delta\)，二次项系数也确实等于 \((-24)(-24)\)。

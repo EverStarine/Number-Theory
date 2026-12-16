@@ -1,0 +1,83 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 7.4 Kummer 连接映射
+% 纲要位置：数论计划纲要.md，第 3064 行。
+
+\section{Kummer 连接映射}
+\label{n3:sec:0704}
+
+设 \(E\) 是数域 \(K\) 上的椭圆曲线，\(m\ge2\) 是整数。给定 \(P\in E(K)\)，怎样判断 \(mQ=P\) 在 \(K\) 上有无解？乘 \(m\) 的映射在几何点上是满射，可以先在代数闭包中选一个解 \(Q\)。因为 \(P\) 有理，\(Q\) 的每个 Galois 共轭仍是解，且与 \(Q\) 的差是一个 \(m\) 挠点。把这些差记录下来后，就可以问能否将 \(Q\) 加上同一个 \(m\) 挠点，使新点被每个 Galois 元素固定。若能做到，新点就是原域上的一个解。
+
+% 纲要位置：数论计划纲要.md，第 3066 行。
+% 纲要条目：有限 Galois 模与除点的选择
+\subsection{乘点映射的纤维}
+\label{n3:subsec:0704:01}
+
+固定代数闭包 \(\bar K\)，记 \(G_K=\operatorname{Gal}(\bar K/K)\)。由\cref{n3:cor:multiplication-degree,n3:prop:prime-to-char-torsion}，乘点映射 \([m]\) 是次数为 \(m^2\) 的可分同源，其几何核
+\[
+     M=E[m](\bar K)=\{T\in E(\bar K):mT=O\}
+         \simeq(\mathbb Z/m\mathbb Z)^2
+\]
+有 \(m^2\) 个元素。这里把 \(M\) 看作带 \(G_K\) 作用的有限群：共轭保持加法，且 \(m\sigma T=\sigma(mT)\)。有限多个挠点的坐标都落在某个有限 Galois 扩张里，因此作用在 \(M\) 的离散拓扑下连续。
+
+\ProseParagraphBreak
+
+由\cref{n3:prop:isogeny-fibre}，任取 \(P\in E(K)\)，均可选到 \(Q\in E(\bar K)\) 使 \(mQ=P\)，并且全部这样的点恰为 \(Q+M\)。对 \(\sigma\in G_K\)，等式 \(m(\sigma Q-Q)=\sigma P-P=O\) 表明 \(\sigma Q-Q\in M\)。一旦知道这些差和 \(G_K\) 在 \(M\) 上的作用，就能写出每个除点的共轭，因为 \(\sigma(Q+T)=Q+(\sigma Q-Q)+\sigma T\)。
+
+% 纲要位置：数论计划纲要.md，第 3067 行。
+% 纲要条目：余圈、等价和选择无关性
+\subsection{一次余圈与余边界}
+\label{n3:subsec:0704:02}
+
+记 \(c_Q(\sigma)=\sigma Q-Q\)。把 \(\sigma\tau Q-Q\) 在 \(\sigma Q\) 处分成两段，得到
+\begin{equation}\label{n3:eq:kummer-cocycle}
+ c_Q(\sigma\tau)=c_Q(\sigma)+\sigma c_Q(\tau).
+\end{equation}
+设 \(H_Q\) 是固定 \(Q\) 的子群。若 \(h\in H_Q\)，则 \(\sigma hQ=\sigma Q\)，所以 \(c_Q\) 在陪集 \(\sigma H_Q\) 上为常数。由于 \(Q\) 的坐标生成一个有限扩张，\(H_Q\) 是开子群。陪集都是开集，因此 \(c_Q\) 在离散系数群 \(M\) 上取值时是连续的。
+
+\ProseParagraphBreak
+
+依第一卷第~13.2.1~小节的约定，凡连续映射 \(c:G_K\to M\) 满足式~\eqref{n3:eq:kummer-cocycle}，都称为\term[yiciyuquan]{一次余圈}[one-cocycle]。取 \(T\in M\) 所得的映射 \((dT)(\sigma)=\sigma T-T\) 称为\term[yiciyubianjie]{一次余边界}[one-coboundary]。余圈按取值逐点相加组成交换群，余边界构成它的子群。两群的商记为 \(H^1(K,M)\)，即 \(G_K\) 以 \(M\) 为系数的第一连续上同调群。\symidx{\(H^1(K,M)\)：数域的第一 Galois 上同调群}
+
+\ProseParagraphBreak
+
+把除点从 \(Q\) 换成 \(Q+T\)，则
+\[
+    c_{Q+T}(\sigma)=c_Q(\sigma)+\sigma T-T .
+\]
+因此换一个除点只会使余圈增加一个余边界。特别地，若 \(M\) 上的作用平凡，每个余边界都是零，余圈条件就是群同态条件。
+
+% 纲要位置：数论计划纲要.md，第 3068 行。
+% 纲要条目：连接映射的核及商群嵌入
+\subsection{Kummer 单射}
+\label{n3:subsec:0704:03}
+
+\begin{theoremdefinition}\label{n3:prop:kummer-injection}
+  设 \(E\) 是数域 \(K\) 上的椭圆曲线，\(m\ge2\) 是整数，\(M=E[m](\bar K)\)。对 \(P\in E(K)\)，任选 \(Q\in E(\bar K)\) 使 \(mQ=P\)。余圈 \(c_Q(\sigma)=\sigma Q-Q\) 的类只由 \(P\) 决定。所得映射
+  \[
+      \delta_{m,K}:E(K)\longrightarrow H^1(K,M),\qquad P\longmapsto[c_Q]
+  \]
+  称为\term[Kummerlianjieyingshe]{Kummer 连接映射}[Kummer connecting map]\footnote{库默尔（Ernst Eduard Kummer，1810--1893），德国数学家，以理想数研究分圆数域的算术。}。这是一个群同态，其核为 \(mE(K)\)，因而诱导单射
+  \[
+      E(K)/mE(K)\ \hookrightarrow\ H^1(K,E[m](\bar K)).
+  \]
+\end{theoremdefinition}
+\begin{proof}
+  两次选取的除点之差属于 \(M\)，由前面的计算，所得余圈代表同一个类。给 \(P_1,P_2\) 分别选除点 \(Q_1,Q_2\)，则 \(Q_1+Q_2\) 是 \(P_1+P_2\) 的除点，且 \(c_{Q_1+Q_2}=c_{Q_1}+c_{Q_2}\)。故 \(\delta_{m,K}\) 保持加法。若 \(P=mR\)，其中 \(R\in E(K)\)，取 \(Q=R\) 就得到零余圈。反过来，若 \([c_Q]=0\)，则存在同一个 \(T\in M\)，对所有 \(\sigma\in G_K\) 都有 \(\sigma Q-Q=\sigma T-T\)。于是 \(\sigma(Q-T)=Q-T\)。这个点的坐标在 \(K\) 中，且 \(m(Q-T)=P\)，故 \(P\in mE(K)\)。
+\end{proof}
+
+若 \(L/K\) 是有限扩张并且 \(K\subseteq L\subseteq\bar K\)，则 \(G_L\) 是 \(G_K\) 的子群。在原余圈上只取 \(\sigma\in G_L\)，所得类就是同一个 \(P\) 在 \(L\) 上的 Kummer 类，因为所选的 \(Q\) 仍满足 \(mQ=P\)。\hyperref[n3:sec:0705]{下一节}将在挠点全部有理的扩张上利用这个相容性。
+
+% 纲要位置：数论计划纲要.md，第 3069 行。
+% 纲要条目：乘法下降与同源下降的比较
+\subsection{同源下降}
+\label{n3:subsec:0704:04}
+
+对于定义在 \(K\) 上的同源 \(\varphi:E\to E'\)，也可以从目标上的点 \(P'\in E'(K)\) 出发。在 \(\bar K\) 上取 \(\varphi(Q)=P'\)，记 \(E[\varphi]=\ker\bigl(\varphi:E(\bar K)\to E'(\bar K)\bigr)\)。记 \(E'\) 的原点为 \(O'\)。由于 \(\varphi(\sigma Q-Q)=O'\)，同样用 \(\sigma Q-Q\) 构成余圈。改变 \(Q\) 所添的余边界取值在 \(E[\varphi]\) 中；该类为零当且仅当存在 \(T\in E[\varphi]\) 使 \(Q-T\) 在 \(K\) 上有理。因此有单射
+\[
+     E'(K)/\varphi E(K)\ \hookrightarrow\ H^1(K,E[\varphi]).
+\]
+这称为\term[tongyuanxiajiang]{同源下降}[isogeny descent]。若 \(\deg\varphi=d\)，其对偶同源满足 \(\widehat\varphi\varphi=[d]\)（\cref{n3:thm:dual-isogeny}）。例如，给定 \(P\in E(K)\)，若先找到 \(P'\in E'(K)\) 使 \(\widehat\varphi(P')=P\)，再找到 \(R\in E(K)\) 使 \(\varphi(R)=P'\)，则 \(dR=P\)。反过来，从一个 \(K\)-有理的 \(d\) 除点 \(R\) 即可取 \(P'=\varphi(R)\)。第一步可能有好几个有理原像，第二步须判断其中是否至少有一个属于 \(\varphi E(K)\)。
+
+\begin{example}\label{n3:exm:isogeny-quadratic-fibre}
+  在\cref{n3:prop:explicit-two-isogeny}中取 \(K=\mathbb Q,\ a=0,\ b=1\)。曲线 \(E:y^2=x^3+x\) 上的点经二次同源 \(\varphi\) 映到 \(E':Y^2=X^3-4X\)，横坐标为 \(X=x+1/x\)。点 \(P'=(-2,0)\) 有有理原像吗？因核中的两点均映到无穷远点，任何原像的横坐标都满足 \(x+1/x=-2\)，即 \((x+1)^2=0\)。代入原曲线便得 \(y^2=-2\)。此时 \(Y=y(1-1/x^2)=0\)，故两个原像正是 \(Q=(-1,\sqrt{-2})\) 和 \((-1,-\sqrt{-2})\)，后者等于 \(Q+(0,0)\)，因为加 \((0,0)\) 把 \(y\) 变成 \(-y/x^2\)。故 \(\mathbb Q(\sqrt{-2})/\mathbb Q\) 的非平凡共轭对应的余圈值是 \((0,0)\)。核 \(\{O,(0,0)\}\) 上的作用平凡，非零余圈代表非零类；这与方程 \(y^2=-2\) 没有有理解一致。
+\end{example}

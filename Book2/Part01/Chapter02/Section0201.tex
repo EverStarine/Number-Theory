@@ -1,0 +1,208 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 2.1 竖直线积分与 \(\Gamma\) 函数
+% 纲要位置：数论计划纲要.md，第 1347 行。
+
+\section{竖直线积分与 \texorpdfstring{\(\Gamma\)}{\NumberTheoryPdfGamma{}} 函数}
+\label{n2:sec:0201}
+
+在章首的平方数问题里，反演积分会把 \(\zeta(2s)\) 乘以 \(x^s/s\)，其中 \(x\) 是计数的上限。若 \(x>1\)，把积分线从 \(\Re s=b\) 移到 \(\Re s=a<b\)，因子 \(x^s\) 的模就从 \(x^b\) 降到 \(x^a\)。因此，只要被积函数的其他因子增长得够慢，新积分就有可能比原积分小。
+
+\ProseParagraphBreak
+
+在有限高度，两条竖直线段要靠水平线段接成矩形。两条竖边的积分之差包含矩形内各极点的留数，也包含水平边的积分。我们先确定四条边的方向，再研究光滑权反演中出现的 \(\Gamma(s)\)。在固定的竖直带上，它的模随虚部的绝对值增大而指数衰减，第~\ref{n2:sec:0205}~节将用这一点估计水平边。
+
+% 纲要位置：数论计划纲要.md，第 1349 行。
+\subsection{矩形围道的移线公式}
+\label{n2:subsec:0201:01}
+
+以下用 \(\int_{(c)}\) 表示沿直线 \(\Re s=c\) 自下而上的积分。对称截断指先从 \(c-iT\) 积到 \(c+iT\)，再令 \(T\to\infty\)。积分绝对收敛时，上下两端的截断高度也可以各自趋于无穷。
+\symidx{\(\int_{(c)}\)：沿直线 \(\Re s=c\) 向上积分}
+
+\begin{proposition}\label{n2:prop:rectangle-shift}
+	设 \(a<b,\ T>0\)，函数 \(G\) 在矩形 \(a\le\Re s\le b,\ |\Im s|\le T\) 的邻域亚纯，边界上没有极点。记
+	\[
+		I_c(T)=\frac{1}{2\pi i}\int_{c-iT}^{c+iT}G(s)\,\mathrm ds,\qquad
+		H_\pm(T)=\frac{1}{2\pi i}\int_{a\pm iT}^{b\pm iT}G(s)\,\mathrm ds .
+	\]
+	则
+	\begin{equation}\label{n2:eq:rectangle-shift}
+		I_b(T)-I_a(T)=\sum_{\rho}\operatorname*{Res}_{s=\rho}G(s)
+			+H_+(T)-H_-(T),
+	\end{equation}
+	其中 \(\rho\) 遍历矩形内部的极点，每个极点取一次留数。
+\end{proposition}
+\begin{proof}
+	以各极点为圆心，在矩形内挖去互不相交的小圆盘。余下区域没有极点，沿其正向边界的积分之和为零。每条小圆周在该区域的边界上沿顺时针方向。把小圆周的积分移到等号另一边，便相当于沿逆时针方向积分，所得各项都是 \(2\pi i\) 乘相应极点的留数。矩形外边界沿逆时针方向，依次经过向右的底边、向上的右边、向左的顶边、向下的左边。除以 \(2\pi i\) 后，外边界的积分为 \(H_-+I_b-H_+-I_a\)。令这个和等于留数之和，再移项即得公式。
+\end{proof}
+
+若 \(G\) 在闭条带 \(a\le\Re s\le b\) 的邻域亚纯，条带内只有有限个极点，两条边界线上都没有极点，则充分高的矩形便包含条带内的全部极点。再假设两条竖直积分绝对收敛，并且沿某列 \(T_j\to\infty\) 有 \(\max_{a\le u\le b}|G(u\pm iT_j)|\to0\)。两条水平边的长度固定为 \(b-a\)，故沿这列高度，它们的积分都趋于零。在\eqref{n2:eq:rectangle-shift}中令 \(j\to\infty\)，便得
+\[
+	\frac1{2\pi i}\int_{(b)}G(s)\,\mathrm ds
+	=\frac1{2\pi i}\int_{(a)}G(s)\,\mathrm ds+
+	\sum_{a<\Re\rho<b}\operatorname*{Res}_{s=\rho}G(s).
+\]
+
+\begin{example}\label{n2:exm:two-pole-kernel}
+	取 \(G(s)=x^s/[s(s+1)]\)，其中 \(x>0\)，且 \(x^s=\exp(s\log x)\)。分母的两个因子在高度 \(\pm T\) 处的模都至少为 \(T\)，故固定两条竖边后，\(|G(u\pm iT)|\le\max(x^a,x^b)/T^2\)（\(a\le u\le b\)），水平边的积分趋于零。这两条竖线只要不经过极点，积分也都绝对收敛。
+
+	当 \(x\ge1\) 时，向左移可使分子不增大。把 \(\Re s=1\) 移到 \(\Re s=-m-\tfrac12\)，其中 \(m\ge1\) 为整数，跨过的两个极点 \(0,-1\) 的留数分别为 \(1,-x^{-1}\)。新线上两个分母因子的模都至少为 \(\sqrt{(m-\tfrac12)^2+t^2}\)。利用 \(\int_{\mathbb R}\mathrm dt/(A^2+t^2)=\pi/A\)（\(A>0\)）可知，新积分的模至多为 \(x^{-m-1/2}/[2(m-\tfrac12)]\)，令 \(m\to\infty\) 即趋于零。
+
+	若 \(0<x<1\)，向右移到整数 \(m>1\) 才能减小分子。其间没有极点，同样估计可知新积分的模至多为 \(x^m/(2m)\)。因此
+	\[
+		\frac{1}{2\pi i}\int_{(1)}\frac{x^s}{s(s+1)}\,\mathrm ds
+		=\begin{cases}1-x^{-1},&x>1,\\0,&0<x\le1.\end{cases}
+	\]
+	在 \(x=1\) 处，两个留数正好相消。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1350 行。
+\subsection{\texorpdfstring{\(\Gamma\)}{\NumberTheoryPdfGamma{}} 函数的延拓与反射公式}
+\label{n2:subsec:0201:02}
+
+上一例的分母只有两个线性因子。下面研究的 \(\Gamma\) 函数在正整数处与阶乘相联系，用它的递推式把定义域往左扩展时，每移动一步就要再除以一个线性因子。我们可以用这些因子确定极点的位置和留数。
+
+\begin{definition}\label{n2:def:gamma-integral}
+	对 \(s=\sigma+it,\ \sigma>0\)，用实数对数规定 \(u^{s-1}=\exp((s-1)\log u)\)（\(u>0\)）。由积分
+	\[
+		\Gamma(s)\coloneqq\int_0^\infty e^{-u}u^{s-1}\,\mathrm du
+	\]
+	定义的函数称为\term[Gamma hanshu]{\(\Gamma\) 函数}[gamma function]。
+	\symidx{\(\Gamma(s)\)：\(\Gamma\) 函数}
+\end{definition}
+
+在固定的闭竖直带 \(0<\alpha\le\sigma\le\beta\) 上，被积函数的模在 \(0<u\le1\) 时至多为 \(u^{\alpha-1}\)，在 \(u\ge1\) 时至多为 \(e^{-u}u^{\beta-1}\)。关于 \(s\) 求导会多出 \(\log u\) 的幂。上述上界乘任意固定次幂的 \(|\log u|\) 仍可积，所以可以在积分号下求导，\(\Gamma\) 在右半平面全纯。对 \(\Gamma(s+1)\) 分部积分，端点项 \(e^{-u}u^s\) 在 \(u\to0\) 和 \(u\to\infty\) 时都趋于零，因此 \(\Gamma(s+1)=s\Gamma(s)\)。直接积分得 \(\Gamma(1)=1\)，反复使用递推式便有 \(\Gamma(n+1)=n!\)。
+
+\begin{theorem}[\(\Gamma\) 函数的反射公式]\label{n2:thm:gamma-reflection}
+	\(\Gamma\) 函数唯一地亚纯延拓到 \(\mathbb C\)，其极点恰为 \(s=-m\)（\(m=0,1,\ldots\)），都是单极点，留数为 \((-1)^m/m!\)。在 \(s\notin\mathbb Z\) 时有
+	\begin{equation}\label{n2:eq:gamma-reflection}
+		\Gamma(s)\Gamma(1-s)=\frac{\pi}{\sin(\pi s)} .
+	\end{equation}
+	在一切正则点，\(\Gamma(s)\ne0\)。
+\end{theorem}
+\begin{proof}
+	在 \(\Re s>-k\) 上把 \(\Gamma(s)\) 写成 \(\Gamma(s+k)/[s(s+1)\cdots(s+k-1)]\)，其中 \(k\) 为正整数。递推式保证这些商在交集上一致，唯一性来自恒等定理。在 \(s=-m\) 处取 \(k=m+1\)，分子等于 \(1\)，分母除去 \(s+m\) 后等于 \((-1)^m m!\)，得到所述留数。
+
+	先设 \(0<\sigma<1\)，使 \(\Gamma(s)\) 与 \(\Gamma(1-s)\) 的定义积分都绝对收敛。将两积分相乘，原变量记为 \(u,v\)。指数因子只依赖于和 \(r=u+v\)，幂次因子则等于 \((u/v)^{s-1}/v\)，因此另取 \(y=u/v\)。换元后 \(v=r/(1+y)\)，而 \(\mathrm du\,\mathrm dv=r(1+y)^{-2}\,\mathrm dr\,\mathrm dy\)。乘上 \(1/v\) 后，只须对 \(r\) 积分 \(\int_0^\infty e^{-r}\,\mathrm dr=1\)，于是
+	\[
+		\Gamma(s)\Gamma(1-s)=\int_0^\infty\frac{y^{s-1}}{1+y}\,\mathrm dy .
+	\]
+	在沿正实轴割开的平面取 \(0<\arg z<2\pi\)。对 \(z^{s-1}/(1+z)\) 沿割口两岸及半径 \(\varepsilon,R\) 的两段圆周作正向积分，其中 \(0<\varepsilon<1<R\)。令 \(\varepsilon\to0,\ R\to\infty\)，两圆周的积分分别为 \(O_s(\varepsilon^\sigma)\) 和 \(O_s(R^{\sigma-1})\)，均趋于零。上岸的辐角趋于 \(0\)，方向从 \(\varepsilon\) 到 \(R\)；下岸的辐角趋于 \(2\pi\)，方向相反。因此下岸的函数值多出因子 \(e^{2\pi i(s-1)}=e^{2\pi i s}\)，而两条直线积分相减。所围唯一极点 \(-1\) 的留数为 \(e^{\pi i(s-1)}\)，故
+	\[
+		(1-e^{2\pi i s})\int_0^\infty\frac{y^{s-1}}{1+y}\,\mathrm dy
+		=2\pi i e^{\pi i(s-1)} .
+	\]
+	化简即得\eqref{n2:eq:gamma-reflection}，两端亚纯延拓后在 \(\mathbb C\setminus\mathbb Z\) 上仍相等。该处右端非零，两个因子都不是极点，故 \(\Gamma(s)\ne0\)。正整数处的函数值为阶乘，也非零。
+\end{proof}
+
+\termidx[Gamma fanshegongshi]{\(\Gamma\) 函数的反射公式}\foreignidx{reflection formula for the gamma function}递推式与反射公式也见\cite[式~(5.5.1)、(5.5.3)]{DLMF-Gamma}。
+
+\begin{example}\label{n2:exm:gamma-half-line}
+	要用反射公式计算 \(\Gamma(s)\) 的模长，可以挑一条使两个因子互为共轭的直线。当 \(\Re s>0\) 时，在定义 \(\Gamma(s)\) 的积分中取共轭，有 \(\Gamma(\overline{s})=\overline{\Gamma(s)}\)。故取 \(s=\tfrac12+it\)，此时 \(1-s=\overline{s}\)，又有 \(\sin(\pi s)=\cosh(\pi t)\)。反射公式变为
+	\begin{equation}\label{n2:eq:gamma-half-line}
+		\big|\Gamma(\tfrac12+it)\big|^2=\frac{\pi}{\cosh(\pi t)}
+		\qquad(t\in\mathbb R).
+	\end{equation}
+	取 \(t=0\)，定义积分为正，所以 \(\Gamma(\tfrac12)=\sqrt\pi\)。当 \(|t|\to\infty\) 时，\(\cosh(\pi t)\sim e^{\pi|t|}/2\)，因此模长的首项为 \(\sqrt{2\pi}\,e^{-\pi|t|/2}\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1351 行。
+\subsection{竖直带上的 Stirling 公式}
+\label{n2:subsec:0201:03}
+
+反射公式能直接算出 \(\Re s=\tfrac12\) 上的模长。移线时，水平线段横跨两个实部之间的所有点，需要一个在闭竖直带上一致成立的估计。\term[Stirlinggongshi]{Stirling 公式}[Stirling's formula]\footnote{詹姆斯·斯特林（James Stirling，1692--1770），苏格兰数学家，研究了级数求和、插值及阶乘的渐近估计。}表明，虚部增大时仍有同样的指数衰减，实部则决定附加的幂次。
+
+\begin{theorem}[Stirling 公式]\label{n2:thm:vertical-stirling}
+	固定实数 \(a\le b\)。设 \(s=\sigma+it,\ a\le\sigma\le b\)，取主值 \(\operatorname{Log}s=\log|s|+i\arg s,\ -\pi<\arg s<\pi\)。当 \(|t|\to\infty\) 时，带中一致地有
+	\[
+		\Gamma(s)=\sqrt{2\pi}\,\exp\big((s-\tfrac12)\operatorname{Log}s-s\big)
+		\big(1+O_{a,b}(|t|^{-1})\big).
+	\]
+	特别地，
+	\begin{equation}\label{n2:eq:gamma-vertical-abs}
+		|\Gamma(\sigma+it)|=\sqrt{2\pi}\,|t|^{\sigma-1/2}e^{-\pi|t|/2}
+		\big(1+O_{a,b}(|t|^{-1})\big).
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	先在 \(\sigma>0\) 求一个便于估计余项的乘积表达式。用 \((1-u/N)^N\) 在 \(0\le u\le N\) 上近似 \(e^{-u}\)，因为对这个多项式求一次导数就能把次数降一。令 \(I_N(s)=\int_0^1 v^{s-1}(1-v)^N\,\mathrm dv\)。当整数 \(N\ge1\) 时，分部积分得 \(I_N(s)=(N/s)I_{N-1}(s+1)\)，而 \(I_0(s)=1/s\)。换元 \(u=Nv\)，再反复使用这个递推式，得到
+	\[
+		\int_0^N u^{s-1}(1-u/N)^N\,\mathrm du
+		=N^s I_N(s)=\frac{N^s N!}{s(s+1)\cdots(s+N)} .
+	\]
+	在 \(0<u<N\) 有 \((1-u/N)^N\le e^{-u}\)。把被积函数在 \(u>N\) 处延为零，用可积上界 \(u^{\sigma-1}e^{-u}\) 取极限，右端便趋于 \(\Gamma(s)\)。
+
+	记 \(L_N(s)=s\log N+\log(N!)-\sum_{j=0}^N\operatorname{Log}(s+j)\)，则上一分式等于 \(e^{L_N(s)}\)。把对数和换成积分时须保留端点，并估计梯形公式的误差。设 \(q(u)=\{u\}(1-\{u\})/2\)，其中 \(\{u\}=u-\lfloor u\rfloor\)。在每个 \([j,j+1]\) 上，\(q\) 在两端取零，内侧的导数分别为 \(1/2,-1/2\)，且区间内部 \(q''=-1\)。对二次连续可微的 \(f\)，将 \(qf''\) 分部积分两次，得到
+	\[
+		\int_j^{j+1}q(u)f''(u)\,\mathrm du
+		=\frac{f(j)+f(j+1)}2-\int_j^{j+1}f(u)\,\mathrm du .
+	\]
+	取 \(f(u)=\operatorname{Log}(s+u)\)，此时 \(f''(u)=-(s+u)^{-2}\)。从 \(j=0\) 加到 \(N-1\)，并用原函数 \((s+u)\operatorname{Log}(s+u)-(s+u)\) 计算积分。若置 \(C_N=\log(N!)-(N+\tfrac12)\log N+N\)，便得到
+	\[
+		\begin{aligned}
+			L_N(s)={}&C_N+(s-\tfrac12)\operatorname{Log}s\\
+			&-(N+s+\tfrac12)\operatorname{Log}(1+s/N)
+			+\int_0^N\frac{q(u)}{(s+u)^2}\,\mathrm du .
+		\end{aligned}
+	\]
+	固定 \(s\) 时，由 \(\operatorname{Log}(1+s/N)=s/N+O_s(N^{-2})\)，第二行的对数项趋于 \(-s\)。积分绝对收敛到 \(R(s)=\int_0^\infty q(u)(s+u)^{-2}\,\mathrm du\)。先取 \(s=1\)，此时 \(L_N(1)=\log(N/(N+1))\to0\)，等号右边除 \(C_N\) 以外的项也各有极限，故 \(C_N\) 有极限 \(C\)。再让一般的 \(s\) 固定，取极限后取指数，得到
+	\begin{equation}\label{n2:eq:gamma-trapezoid}
+		\Gamma(s)=\exp\big((s-\tfrac12)\operatorname{Log}s-s+C+R(s)\big).
+	\end{equation}
+	因 \(0\le q\le1/8\)，在 \(\sigma>0,\ t\ne0\) 时有
+	\[
+		|R(s)|\le\frac18\int_0^\infty\frac{\mathrm du}{u^2+t^2}
+		=\frac{\pi}{16|t|}.
+	\]
+
+	为确定常数，取 \(s=\tfrac12+it,\ t\to+\infty\)。由 \(\arg s=\pi/2-1/(2t)+O(t^{-3})\)，\eqref{n2:eq:gamma-trapezoid}的指数实部为 \(C+\Re R(s)-t\arg s-\tfrac12\)。其中 \(-t\arg s=-\pi t/2+\tfrac12+O(t^{-2})\)，常数 \(\tfrac12\) 与 \(-\Re s=-\tfrac12\) 抵消。又因 \(R(s)\to0\)，有 \(|\Gamma(s)|e^{\pi t/2}\to e^C\)。而\eqref{n2:eq:gamma-half-line}给出同一极限为 \(\sqrt{2\pi}\)，故 \(e^C=\sqrt{2\pi}\)。这就得到右半平面的第一式。
+
+	一般地，取固定非负整数 \(k\) 使 \(a+k>0\)，并用递推把 \(s+k\) 移回 \(s\)。当 \(|t|\) 足够大时，\(\operatorname{Log}(s+k)-\operatorname{Log}s=k/s+O_k(|s|^{-2})\)，而 \(\prod_{j=0}^{k-1}(s+j)=s^k(1+O_k(|s|^{-1}))\)。记 \(\Phi(s)=(s-\tfrac12)\operatorname{Log}s-s\)。指数的变化量为
+	\[
+		\Phi(s+k)-\Phi(s)
+		=k\operatorname{Log}s+(s+k-\tfrac12)
+		\bigl(\operatorname{Log}(s+k)-\operatorname{Log}s\bigr)-k .
+	\]
+	由上面的展开，中间的乘积等于 \(k+O_k(|s|^{-1})\)，与最后的 \(-k\) 抵消到所需精度。取指数得到主项的比值 \(s^k(1+O_k(|s|^{-1}))\)，恰与递推的分母抵消，得到整条带上的第一式。最后用
+	\[
+		\log|s|=\log|t|+O_{a,b}(|t|^{-2}),\qquad
+		t\arg s=\tfrac{\pi}{2}|t|-\sigma+O_{a,b}(|t|^{-2})
+	\]
+	计算主项的绝对值，即得\eqref{n2:eq:gamma-vertical-abs}。
+\end{proof}
+
+这里的余项只取到首项所需的精度。含高阶项的展开见\cite[式~(5.11.1)]{DLMF-Gamma}。
+
+% 纲要位置：数论计划纲要.md，第 1352 行。
+\subsection{复幂分支和指数衰减}
+\label{n2:subsec:0201:04}
+
+在 \(x>0\) 时，\(x^s\) 的模与 \(t=\Im s\) 无关。若把底数换成复数，所选辐角就会给模长带来一个指数因子。具体说，在一个选定连续辐角的区域内写 \(w=r e^{i\theta}\)，令 \(w^{-s}=\exp[-s(\log r+i\theta)]\)，则 \(|w^{-s}|=r^{-\sigma}e^{t\theta}\)。若把辐角增加 \(2\pi\)，所得复幂还要乘 \(e^{-2\pi i s}\)。
+
+\ProseParagraphBreak
+
+以下用 \(A\ll B\) 或 \(B\gg A\) 表示 \(|A|\le C B\)，其中 \(B\ge0\)，\(C>0\) 为常数。与 \(O\) 记号一样，下标列出隐含常数可依赖的参数。
+
+\begin{proposition}\label{n2:prop:gamma-complex-scale}
+	设 \(\Re s>0,\ \Re w>0\)，以 \(-\pi/2<\arg w<\pi/2\) 规定复幂。则
+	\begin{equation}\label{n2:eq:gamma-complex-scale}
+		\int_0^\infty e^{-wu}u^{s-1}\,\mathrm du=\Gamma(s)w^{-s}.
+	\end{equation}
+	估计右端的乘积时，实部可以不限于正数。固定竖直带 \(a\le \sigma\le b\) 和 \(0<\delta<\pi/2\)。当 \(a\le\sigma\le b,\ |t|\ge1,\ |\arg w|\le\pi/2-\delta\) 且 \(w\ne0\) 时，乘积 \(\Gamma(s)w^{-s}\) 满足
+	\[
+		|\Gamma(s)w^{-s}|\ll_{a,b}
+		|w|^{-\sigma}|t|^{\sigma-1/2}e^{-\delta|t|}.
+	\]
+\end{proposition}
+\begin{proof}
+	对实数 \(w>0\)，换元 \(v=wu\) 即得\eqref{n2:eq:gamma-complex-scale}。固定 \(\Re s>0\)，在右半平面的每个紧子集上都有 \(\Re w\ge\eta>0\)，被积函数和它对 \(w\) 的导数分别由 \(e^{-\eta u}u^{\sigma-1}\) 和 \(e^{-\eta u}u^\sigma\) 控制。两端关于 \(w\) 全纯，由恒等定理可将正实轴上的等式延至右半平面。对估计式，将\eqref{n2:eq:gamma-vertical-abs}乘以 \(|w|^{-\sigma}e^{t\arg w}\)，并用 \(t\arg w\le|t|(\pi/2-\delta)\)。在 \(1\le|t|\) 的任一有界闭区间上，由紧性放大常数即可。
+\end{proof}
+
+\begin{example}\label{n2:exm:gamma-sector-edge}
+	上面的估计要求辐角与 \(\pm\pi/2\) 保持正距离。试把 \(w\) 取为边界上的 \(i\)，并选取已经知道模长的 \(s=\tfrac12+it\)。以 \(\arg i=\pi/2\) 计算复幂，由\eqref{n2:eq:gamma-half-line}可得
+	\[
+		\big|\Gamma(\tfrac12+it)i^{-1/2-it}\big|^2
+		=\frac{\pi e^{\pi t}}{\cosh(\pi t)}
+		=\frac{2\pi}{1+e^{-2\pi t}} .
+	\]
+	右端在 \(t\to-\infty\) 时趋于零，在 \(t\to+\infty\) 时趋于 \(2\pi\)。在扇形边缘，复幂 \(i^{-s}\) 的模恰好抵消了 \(\Gamma(s)\) 在正高度方向的指数衰减。
+\end{example}

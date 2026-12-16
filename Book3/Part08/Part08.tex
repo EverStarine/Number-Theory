@@ -1,0 +1,27 @@
+% !TeX root = ../Book3.tex
+% 纲要标题：# 第八编　函数域算术与整系数比较
+% 纲要位置：数论计划纲要.md，第 4203 行。
+% 纲要内容开始
+% > 第 34 章接续第一卷的函数域互反律，从 Carlitz 模的扭点构造扩张，再用 shtuka 说明整体 Langlands 对应的几何背景。第 35、36 章从第六编的非 Archimedes 几何读起，先比较完美胚域与其倾斜的有限扩张，再用棱柱上同调比较整系数的上同调理论，并在 Fargues–Fontaine 曲线上考察向量丛的修改。
+% 纲要内容结束
+
+\BookPart{函数域算术与整系数比较}{n3:part:08}
+\BookPartGuide
+
+在分圆域里，未分歧素数的 Frobenius 可以用它模导子的剩余类计算。把整数环换成有限域上的多项式环，还能不能用同样的办法？\chapref{n3:ch:34}先构造由多项式模数决定的一批根，再用这些根上的作用核对函数域的互反律。若关心混合特征的 \(p\) 进扩张，可以直接从\chapref{n3:ch:35}读起。那里要解决的问题是，怎样借助一个特征 \(p\) 的域计算原来的有限扩张。
+
+\ProseParagraphBreak
+
+Carlitz 模让 \(\mathbb F_q[T]\) 中的 \(T\) 按 \(x\mapsto Tx+x^q\) 作用。在 \(\mathbb F_3[T]\) 中取模数 \(T^2\)，\(1+T\) 的立方是 \(1+T^3\)，所以它模 \(T^2\) 恰有阶三。\secref{n3:sec:3402}将这一剩余类识别为素多项式 \(T+1\) 在扭点扩张中的算术 Frobenius，因而该素处的剩余次数为三。算术互反的方向见第一卷定理~20.4.3。往高秩推广时，\secref{n3:sec:3403}改用向量丛的两次修改来表示 Frobenius，\secref{n3:sec:3404}再说明球 Hecke 算子怎样给出与未分歧 Galois 表示相同的局部多项式。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q_p\) 上添入所有 \(p\) 幂次单位根并完备化，所得域的赋值不再离散，其整数环模 \(p\) 后的 Frobenius 仍是满射。\secref{n3:sec:3501}据此沿 Frobenius 取逆极限，构造原域的倾斜，再比较两边的有限扩张。\secref{n3:sec:3502}把同样的构造用于圆盘，先为圆盘坐标添入所有 \(p\) 幂次根，再研究有限平展覆盖。
+
+\ProseParagraphBreak
+
+\chapref{n3:ch:36}先用分圆塔的倾斜计算 Fontaine 映射的核，再问整系数比较能保留哪些挠信息。在 \(\mathbb Z_p\) 上的闭单位圆盘中，\(\mathrm d(T^p)=pT^{p-1}\mathrm dT\)，而 \(T^{p-1}\mathrm dT\) 没有整系数的原函数。\cref{n3:exm:prism-integral-disc}用两种换底，对照一阶 de Rham 上同调里的这个挠类与另一侧自由的扭转微分模。
+
+\input{Part08/Chapter34/Chapter34}
+\input{Part08/Chapter35/Chapter35}
+\input{Part08/Chapter36/Chapter36}

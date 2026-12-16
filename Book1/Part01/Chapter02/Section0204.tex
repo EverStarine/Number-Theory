@@ -1,0 +1,115 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 2.4 多项式同余与根的提升初步
+% 纲要位置：数论计划纲要.md，第 176 行。
+
+\section{多项式同余与根的提升初步}
+\label{n1:sec:0204}
+
+要找一个整数，使它的平方与 \(7\) 的差能被 \(27\) 整除，可以先要求这个差被 \(3\) 整除，再依次加强到被 \(9\) 和 \(27\) 整除。因为 \(7\) 除以 \(3\) 余 \(1\)，\(x=1\) 已满足第一个条件。
+
+\ProseParagraphBreak
+
+在 \(0,\ldots,8\) 中，与 \(1\) 模 \(3\) 同余的只有 \(1,4,7\)。把它们写成 \(1+3t\)（\(t=0,1,2\)），展开得 \((1+3t)^2-7=-6+6t+9t^2\)。最后一项总能被 \(9\) 整除，所以只要检查 \(9\mid6(t-1)\)，这就选出了 \(t=1\)，即 \(x=4\)。要从这个根继续求模 \(27\) 的根，就要确定给 \(4\) 加上几倍的 \(9\)。本节将说明，为什么对任意整系数多项式，每次将模数从 \(p^a\) 提高到 \(p^{a+1}\) 时，都只需为每个已有的根解一个线性同余，以及它在什么条件下有唯一解、多个解或无解。
+
+% 纲要位置：数论计划纲要.md，第 178 行。
+\subsection{多项式的根数与零因子}
+\label{n1:subsec:0204:01}
+
+在域 \(K\) 上，先从多项式 \(f\) 中除去一个根 \(a\) 对应的因子 \(X-a\)，写成 \(f=(X-a)g\)。若 \(b\ne a\) 也是 \(f\) 的根，则 \((b-a)g(b)=0\)。因为 \(b-a\) 可逆，所得商 \(g\) 仍以 \(b\) 为根。\cref{n1:lem:field-root-bound}正是逐次除去这样的因子，用次数限制根数。对于整系数多项式，模素数 \(p\) 时应当用系数约化后所得多项式的次数。若所有系数都被 \(p\) 整除，则约化所得为零多项式，每个剩余类都是根。
+
+\begin{example}\label{n1:exm:roots-mod-eight}
+模 \(8\) 考察 \(f(X)=X^2-1\)。四个奇数类 \(1,3,5,7\) 的平方都等于 \(1\)，偶数的平方为偶数，所以恰有四个根。代入 \(3\) 时，两个非零类 \(3-1=2\) 与 \(3+1=4\) 的乘积等于零。在一个环中，能同某个非零元素相乘而得零的非零元素称为\term[lingyinzi]{零因子}[zero divisor]。有零因子时，由乘积等于零推断其中一个因子为零这一步就可能失效。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 179 行。
+\subsection{互素模数下根的合成}
+\label{n1:subsec:0204:02}
+
+对 \(f\in\mathbb Z[X]\) 和整数 \(m\ge2\)，将 \(f\) 的系数都约化到模 \(m\)，记 \(S_m(f)\coloneqq\{x\in R_m:f(x)=0\}\)。\symidx{\(S_m(f)\)：多项式 \(f\) 模 \(m\) 的根集}设 \(m\) 的素因子分解为 \(m=\prod_i p_i^{a_i}\)，其中各素数 \(p_i\) 互不相同。由\cref{n1:thm:integer-crt}及多项式取值与约化的相容性，约化给出双射
+\[
+ S_m(f)\longrightarrow\prod_i S_{p_i^{a_i}}(f).
+\]
+右端只要有一个分量没有根，原同余就无解。若各分量都非空，就从每个分量各取一根，用\cref{n1:thm:integer-crt}中的幂等元合成；遍历这些选择便得到所有根。
+
+\begin{example}\label{n1:exm:square-roots-unity-45}
+求 \(X^2-1\) 在 \(R_{45}\) 中的根。对奇素数 \(p\)，\(x-1,x+1\) 相差 \(2\)，所以 \(p\) 不能同时整除两者。若 \(p^a\mid(x-1)(x+1)\)，全部 \(p\) 因子就落在同一项中，故 \(x\equiv1\) 或 \(-1\pmod{p^a}\)；反向代入立即成立。模 \(9\) 和模 \(5\) 各有这两个根。按\cref{n1:exm:crt-forty-five}，取两个符号 \(\epsilon,\delta\in\{1,-1\}\)，所得解为 \(10\epsilon+36\delta\pmod{45}\)。四种取法给出 \(1,19,26,44\) 四个类。例如 \(19^2-1=360=8\cdot45\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 180 行。
+\subsection{素数幂模数下的单根提升}
+\label{n1:subsec:0204:03}
+
+设 \(f(X)=\sum_{j=0}^d c_jX^j\in\mathbb Z[X]\)，它的\term[xingshidaoshu]{形式导数}[formal derivative]为 \(f'(X)\coloneqq\sum_{j=1}^d jc_jX^{j-1}\)。对整数 \(r,h\)，用二项式定理展开 \(f(r+h)\)。不含 \(h\) 的项相加得 \(f(r)\)，只含一次 \(h\) 的项相加得 \(hf'(r)\)。其余各项都含 \(h^2\)，所以存在整数 \(B\) 使 \(f(r+h)=f(r)+hf'(r)+h^2B\)。设 \(p\) 为素数，\(a\ge1\) 为整数。从模 \(p^a\) 提升到模 \(p^{a+1}\) 时，取 \(h=p^at\)，其中 \(t\) 是整数。由于 \(2a\ge a+1\)，最后一项被 \(p^{a+1}\) 整除，得到
+\begin{equation}\label{n1:eq:one-digit-taylor}
+ f(r+p^at)\equiv f(r)+p^at f'(r)\pmod{p^{a+1}} .
+\end{equation}
+
+记 \(\bar f\) 为系数模 \(p\) 约化所得的多项式。若 \(\bar f\ne0\) 且 \(\bar r\) 是它的一个根，写 \(\bar f(X)=(X-\bar r)g(X)\)。把 \(X\) 换成 \(\bar r+Y\)，右侧是 \(Yg(\bar r+Y)\)，其中 \(Y\) 的一次项系数是 \(g(\bar r)\)。在左侧，这个系数是 \(\bar f'(\bar r)\)，故两者相等。若 \(\bar f'(\bar r)\ne0\)，则 \(g(\bar r)\ne0\)，一次因子 \(X-\bar r\) 恰出现一次，称 \(\bar r\) 为\term[dangen]{单根}[simple root]。若 \(\bar f'(\bar r)=0\)，则 \(g\) 也被 \(X-\bar r\) 整除，故 \((X-\bar r)^2\mid\bar f(X)\)，称 \(\bar r\) 为\term[chonggen]{重根}[multiple root]。
+
+\begin{theorem}\label{n1:thm:simple-root-lift}
+设 \(p\) 是素数，\(a\ge1\)，\(f\in\mathbb Z[X]\)，且整数 \(r\) 满足 \(p^a\mid f(r)\) 和 \(p\nmid f'(r)\)。在模 \(p^{a+1}\) 下，恰有一个 \(f\) 的根约化为 \([r]_{p^a}\)。它由 \(r+p^at\) 表示，其中
+\begin{equation}\label{n1:eq:simple-root-digit}
+ t\equiv-\frac{f(r)}{p^a}\,\bigl(f'(r)\bigr)^{-1}\pmod p .
+\end{equation}
+这里先在整数中求商 \(f(r)/p^a\)，再在 \(\mathbb F_p\) 中取导数的逆元。
+\end{theorem}
+\begin{proof}
+模 \(p^{a+1}\) 的剩余类中，约化为 \([r]_{p^a}\) 的恰好可以写成 \([r+p^at]_{p^{a+1}}\)，其中 \(0\le t<p\)。两个不同的 \(t\) 所得整数之差不被 \(p^{a+1}\) 整除，所以它们代表不同的类。由\eqref{n1:eq:one-digit-taylor}，候选类是根当且仅当 \(p^{a+1}\mid f(r)+p^atf'(r)\)。将整除关系两边同时除以 \(p^a\)，得
+\[
+ f(r)/p^a + t f'(r)\equiv0\pmod p.
+\]
+导数在 \(\mathbb F_p\) 中可逆，故此式有唯一解\eqref{n1:eq:simple-root-digit}。所得根的模 \(p\) 剩余类仍是 \([r]_p\)，因而它的导数仍不被 \(p\) 整除，可继续使用同一公式。若先把代表元换成 \(r'=r+p^a u\)，则同一个候选类用数字 \(t'\equiv t-u\pmod p\) 表示；所以唯一确定的是提升后的剩余类。
+\end{proof}
+
+\begin{example}\label{n1:exm:lift-square-seven}
+取 \(f(X)=X^2-7\)，从模 \(3\) 的根 \(r=1\) 出发，每一步都取 \(t\in\{0,1,2\}\)。因 \(f(1)/3=-2\)、\(f'(1)=2\)，下一位满足 \(-2+2t\equiv0\pmod3\)，即 \(t=1\)，得到节首算出的根 \(4\)。再用 \(f(4)/9=1\)、\(f'(4)=8\)，解 \(1+8t\equiv0\pmod3\)。由于 \(8\equiv-1\pmod3\)，又得 \(t=1\)。模 \(27\) 的根因此为 \(4+9=13\)，直接核验 \(13^2-7=6\cdot27\)。因 \(f(-13)=f(13)\) 且 \(-13\equiv-1\pmod3\)，从模 \(3\) 的另一根 \(-1\) 出发，唯一的提升就是 \(-13\pmod{27}\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 181 行。
+\subsection{重根的提升与分支}
+\label{n1:subsec:0204:04}
+
+若 \(r\) 是模 \(p^a\) 的根，且 \(f'(r)\equiv0\pmod p\)，则\eqref{n1:eq:one-digit-taylor}中含 \(t\) 的一项被 \(p^{a+1}\) 整除。无论怎样选下一位，函数值都与 \(f(r)\) 模 \(p^{a+1}\) 同余。因此要看 \(f(r)\) 本身是否被 \(p^{a+1}\) 整除，才能判断这个根有 \(p\) 个提升，还是一个提升也没有。即使 \(\bar f\) 是零多项式，这个判据也适用。
+
+\begin{proposition}\label{n1:prop:singular-root-lift}
+设 \(p\) 是素数，\(a\ge1\) 是整数，\(f\in\mathbb Z[X]\)。设整数 \(r\) 满足 \(p^a\mid f(r)\) 及 \(p\mid f'(r)\)。若 \(p^{a+1}\mid f(r)\)，则在模 \(p^{a+1}\) 下，约化为 \([r]_{p^a}\) 的 \(p\) 个类全是根；若 \(p^{a+1}\nmid f(r)\)，则这些类中没有根。
+\end{proposition}
+\begin{proof}
+由\eqref{n1:eq:one-digit-taylor}，此时对所有 \(t\) 都有 \(f(r+p^at)\equiv f(r)\pmod{p^{a+1}}\)。所以候选类是否为根只由 \(p^{a+1}\mid f(r)\) 决定，这个判据也与代表元的选取无关。
+\end{proof}
+
+\begin{example}\label{n1:exm:branching-square-nine}
+取 \(f(X)=X^2-9\)。模 \(3\) 时，只有 \(0\) 的平方等于 \(0\)。模 \(9\) 时，\(r^2\equiv0\pmod9\) 等价于 \(3\mid r\)，所以有 \(0,3,6\) 三个根，约化到模 \(3\) 都等于 \(0\)。现在要知道这三个根各能否提升到模 \(27\)。在 \(r=0,3,6\) 处，导数 \(f'(r)=2r\) 都被 \(3\) 整除。由\cref{n1:prop:singular-root-lift}，只需分别检验 \(f(r)\) 是否被 \(27\) 整除。\cref{n1:tab:singular-lifts-27}列出了每个模 \(9\) 的根的全部提升。
+\end{example}
+
+\begin{table}[htbp]
+	\centering
+	\caption{多项式 \(X^2-9\) 的根从模 \(9\) 到模 \(27\) 的提升}
+	\label{n1:tab:singular-lifts-27}
+	\begin{tabular}{ccc}
+		\toprule
+		模 \(9\) 的根 \(r\) & \(r^2-9\) & 模 \(27\) 的提升 \\
+		\midrule
+		\(0\) & \(-9\) & 无 \\
+		\(3\) & \(0\)  & \(3,12,21\) \\
+		\(6\) & \(27\) & \(6,15,24\) \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% 纲要位置：数论计划纲要.md，第 182 行。
+\subsection{相容的根序列}
+\label{n1:subsec:0204:05}
+
+在每个模数 \(p^a\) 下各选一个根 \(r_a\in S_{p^a}(f)\)。如果对每个 \(a\ge1\)，将 \(r_{a+1}\) 约化到模 \(p^a\) 都得到 \(r_a\)，就称 \((r_a)_{a\ge1}\) 为相容的根序列。指定一个模 \(p\) 的单根后，用\cref{n1:thm:simple-root-lift}可以依次确定各个 \(r_a\)。从重根出发时，某次选到的解可能无法再提高精度。例如，对 \cref{n1:exm:branching-square-nine} 的多项式，不能把模 \(9\) 的零类延伸成一个模 \(27\) 的根。
+
+\begin{proposition}\label{n1:prop:compatible-roots}
+设 \(p\) 是素数，\(f\in\mathbb Z[X]\)。若对每个 \(a\ge1\) 都有 \(S_{p^a}(f)\ne\varnothing\)，则存在一列相容的根。
+\end{proposition}
+\begin{proof}
+将模 \(p^b\) 的根约化到模 \(p\)，必得到一个模 \(p\) 的根。假设对于每个模 \(p\) 的根 \(r\)，能够约化到 \(r\) 的那些根所用的指数 \(b\) 都有上界。因为模 \(p\) 的根只有有限多个，可以取这些上界中的最大值。超过这个指数的模数下就没有根，与假设矛盾。因此至少有一个模 \(p\) 的根 \(r_1\)，能由指数任意大的模 \(p^b\) 的根约化得到。
+
+假设已经选了 \(r_a\)，而且能从指数任意大的模 \(p^b\) 的根约化得到 \(r_a\)。这些根约化到模 \(p^{a+1}\) 后，所得的类还须约化到 \(r_a\)，所以至多有 \(p\) 种。由于 \(b\) 没有上界，这些类中至少有一个仍能从指数任意大的模 \(p^b\) 的根约化得到。若有多个这样的类，选最小非负代表元最小的一类作为 \(r_{a+1}\)。这样逐层选下去，所得序列便相容。
+\end{proof}
+
+对每个 \(a\ge1\) 在整个 \(R_{p^a}\) 中选一类，要求相邻两层在约化下相容。所有这样的列按坐标相加、相乘，构成 \(p\) 进整数环 \(\mathbb Z_p\)，详见\secref{n1:sec:1001}。例如\cref{n1:exm:lift-square-seven}给出平方为 \(7\) 的一个 \(3\) 进整数。普通整数中没有这样的数，因为 \(2^2<7<3^2\)。这里每多求出一个三进制数字，就确定了同一根在更高一层的剩余类。

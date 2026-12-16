@@ -1,0 +1,177 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 3.2 二次互反律
+% 纲要位置：数论计划纲要.md，第 206 行。
+
+\section{二次互反律}
+\label{n1:sec:0302}
+
+要判断 \(7\) 是不是模 \(13\) 的平方，可以用\hyperref[n1:sec:0301]{上一节}的 Euler 判别法计算 \(7^6\) 除以 \(13\) 的余数。若交换两个素数，问题就变成了判断 \(13\) 是不是模 \(7\) 的平方。这个问题已有答案，因为 \(13\) 除以 \(7\) 余 \(6\)，而模 \(7\) 的非零平方只有 \(1,2,4\)。能否从这个结果推回原来问题的答案？
+
+\ProseParagraphBreak
+
+二次互反律说明，对于两个不同的奇素数，交换 Legendre 符号的分子和分母后，符号在什么条件下相同、在什么条件下相反。证明从\term[Gaussyinli]{Gauss 引理}[Gauss's lemma]\footnote{高斯（Carl Friedrich Gauss，1777--1855），德国数学家，对二次互反律给出了多种证明。}出发。计算 Legendre 符号时，可以改为数一组特定的剩余中有多少个负数。我们将证明，这个数与矩形中一条直线下方的格点数同奇偶。交换两个素数后，只要改数直线上方的格点即可。
+
+% 纲要位置：数论计划纲要.md，第 208 行。
+\subsection{带符号最小剩余系与 Gauss 引理}
+\label{n1:subsec:0302:01}
+
+设 \(p\) 为奇素数，记 \(m=(p-1)/2\)。每个模 \(p\) 的非零类都有唯一代表元落在
+\[
+	-m,\ldots,-1,\;1,\ldots,m
+\]
+之中，称为它的带符号最小剩余。求这个代表元时，先取 \(0\) 到 \(p-1\) 之间的余数。若它大于 \(m\)，就减去 \(p\)，得到一个负数。下面对 \(a,2a,\ldots,ma\) 分别这样做，其中 \(a\) 与 \(p\) 互素。
+
+\begin{lemma}[Gauss]\label{n1:lem:gauss-quadratic}
+	设 \(p\) 为奇素数，\(a\) 为与 \(p\) 互素的整数，\(m=(p-1)/2\)。在 \(a,2a,\ldots,ma\) 模 \(p\) 的带符号最小剩余中，设负数共有 \(\nu\) 个。则
+	\[
+		\left(\frac{a}{p}\right)=(-1)^\nu.
+	\]
+\end{lemma}
+
+\begin{proof}
+	记 \(ja\) 的带符号最小剩余为 \(s_j\)。若 \(\lvert s_i\rvert=\lvert s_j\rvert\)，则 \(ai\equiv aj\) 或 \(ai\equiv-aj\pmod p\)。约去 \(a\) 后，第二种情形要求 \(p\mid i+j\)，但 \(2\le i+j\le p-1\)。第一种情形则要求 \(p\mid i-j\)，因而 \(i=j\)。所以 \(\lvert s_1\rvert,\ldots,\lvert s_m\rvert\) 两两不同，正好是 \(1,\ldots,m\) 的一个排列。对这些带符号的剩余求积，得到
+	\[
+		a^m m!\equiv\prod_{j=1}^m s_j=(-1)^\nu m!\pmod p.
+	\]
+	因为 \(p\nmid m!\)，可约去 \(m!\)，得到 \(a^m\equiv(-1)^\nu\pmod p\)。由\cref{n1:thm:euler-quadratic-criterion}，左边同余于 Legendre 符号。模 \(p\) 的 \(1\) 与 \(-1\) 不同，故符号就是 \((-1)^\nu\)。
+\end{proof}
+
+例如将 \(1,\ldots,6\) 乘 \(2\)，在模 \(13\) 下的带符号最小剩余依次为 \(2,4,6,-5,-3,-1\)。负数有三个，所以 \(\left(\dfrac{2}{13}\right)=-1\)。
+
+% 纲要位置：数论计划纲要.md，第 209 行。
+\subsection{取整和与矩形中的格点}
+\label{n1:subsec:0302:02}
+
+设 \(p,q\) 为不同的奇素数，记 \(m=(p-1)/2,\ n=(q-1)/2\)。要用 Gauss 引理计算 \(\left(\dfrac{q}{p}\right)\)，只须知道负剩余的个数是奇数还是偶数。对 \(j=1,\ldots,m\) 写 \(qj=p h_j+r_j\)，其中 \(h_j=\lfloor qj/p\rfloor\)。由于 \(p\nmid qj\)，有 \(1\le r_j\le p-1\)。若 \(r_j\le m\)，带符号最小剩余的绝对值就是 \(r_j\)。若 \(r_j>m\)，带符号最小剩余为负，其绝对值为 \(p-r_j\)，与 \(r_j\) 的奇偶性相反。由 Gauss 引理证明中所得的排列，这些绝对值之和为 \(1+\cdots+m\)。因此，若一共出现 \(\nu\) 个负剩余，则
+\[
+	\sum_{j=1}^m r_j\equiv\sum_{j=1}^m j+\nu\pmod2.
+\]
+将 \(qj=ph_j+r_j\) 对 \(j=1,\ldots,m\) 求和。由于 \(p,q\) 都是奇数，模 \(2\) 化简后有
+\[
+	\sum_j j\equiv\sum_j h_j+\sum_j r_j
+	\equiv\sum_j h_j+\sum_j j+\nu\pmod2.
+\]
+消去两边的 \(\sum_j j\)，可知 \(\sum_j h_j\) 与 \(\nu\) 同奇偶。由 Gauss 引理得到
+\begin{equation}\label{n1:eq:eisenstein-floor-parity}
+	\left(\frac{q}{p}\right)=(-1)^{\sum_{j=1}^m\lfloor qj/p\rfloor}.
+\end{equation}
+
+可以用一个矩形同时解释两个取整和。把 \(j\) 当作横坐标、\(k\) 当作纵坐标，在 \(1\le j\le m,\ 1\le k\le n\) 的格点间画直线 \(pk=qj\)。因 \(p\nmid qj\)，没有格点落在直线上。固定一列 \(j\)，直线下方的点满足 \(k<qj/p\)，共有 \(\lfloor qj/p\rfloor\) 个。这个数不超过 \(n\)，因为 \(qj/p<q/2\)。固定一行 \(k\)，直线上方的点满足 \(j<pk/q\)，共有 \(\lfloor pk/q\rfloor\) 个。每个格点恰属于其中一侧，因此
+\begin{equation}\label{n1:eq:reciprocity-lattice-count}
+	\sum_{j=1}^m\left\lfloor\frac{qj}{p}\right\rfloor+
+	\sum_{k=1}^n\left\lfloor\frac{pk}{q}\right\rfloor=mn.
+\end{equation}
+在\cref{n1:fig:reciprocity-lattice}中，取 \(p=7,\ q=13\)。按列数直线下方的点，各列分别有 \(1,3,5\) 个；按行数上方的点，各行分别有 \(0,1,1,2,2,3\) 个。两侧各有 \(9\) 个点，合起来恰好填满这个有 \(3\) 列、\(6\) 行的矩形。
+
+\begin{figure}[htbp]
+	\centering
+	\input{Figures/Chapter03-ReciprocityLattice}
+	\caption[二次互反律中的格点计数]{二次互反律中的格点计数（\(p=7,\ q=13\)）。实心点满足 \(7k<13j\)，空心点满足 \(7k>13j\)。}
+	\label{n1:fig:reciprocity-lattice}
+\end{figure}
+
+% 纲要位置：数论计划纲要.md，第 210 行。
+\subsection{二次互反律与两个补充公式}
+\label{n1:subsec:0302:03}
+
+在\hyperref[n1:subsec:0302:02]{上一小节}的矩形中，直线下方的格点个数给出 \(\left(\dfrac{q}{p}\right)\) 中 \(-1\) 的指数，直线上方的格点个数则给出 \(\left(\dfrac{p}{q}\right)\) 中 \(-1\) 的指数。相乘时，这两个指数相加，恰好是整个矩形的格点个数。这便是\term[ercihufanlv]{二次互反律}[quadratic reciprocity law]。
+
+\begin{theorem}[二次互反律]\label{n1:thm:quadratic-reciprocity}
+	对不同的奇素数 \(p,q\)，有
+	\begin{equation}\label{n1:eq:quadratic-reciprocity}
+		\left(\frac{q}{p}\right)\left(\frac{p}{q}\right)=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	对 \((q,p)\) 和 \((p,q)\) 分别使用\eqref{n1:eq:eisenstein-floor-parity}。相乘后，\(-1\) 的指数由\eqref{n1:eq:reciprocity-lattice-count}等于 \((p-1)(q-1)/4\)。
+\end{proof}
+
+在\eqref{n1:eq:quadratic-reciprocity}中，只有 \(p,q\) 都模 \(4\) 余 \(3\) 时，交换两者才须变号。例如 \(13\equiv-1\pmod7\) 为非平方，而 \(13\equiv1\pmod4\)，故交换后 \(7\) 模 \(13\) 也为非平方。这也可由\cref{n1:fig:reciprocity-lattice}读出，两部分的点数都是奇数。
+
+\ProseParagraphBreak
+
+再用 Gauss 引理证明\eqref{n1:eq:legendre-supplements}。当 \(a=-1\) 时，\(m\) 个带符号最小剩余都是负数，所以符号为 \((-1)^m\)。当 \(a=2\) 时，\(2,4,\ldots,2m\) 都小于 \(p\)，其中 \(2j>p/2\) 的项正好需要改用负的代表元。其数目为
+\[
+	m-\left\lfloor\frac p4\right\rfloor .
+\]
+将 \(p\) 依次写成 \(8b+1,8b+3,8b+5,8b+7\)，所得数目分别为 \(2b,2b+1,2b+1,2b+2\)，与 \((p^2-1)/8\) 同奇偶。Gauss 引理即给出第二个补充公式。
+
+% 纲要位置：数论计划纲要.md，第 211 行。
+\subsection{Jacobi 符号的互反律与算法}
+\label{n1:subsec:0302:04}
+
+用 Jacobi 符号表示时，互反律对互素的奇正整数 \(m,n\) 成立，补充公式对每个奇正整数 \(n\) 成立：
+\begin{align}
+	\left(\frac{m}{n}\right)\left(\frac{n}{m}\right)&=(-1)^{\frac{m-1}{2}\frac{n-1}{2}},\label{n1:eq:jacobi-reciprocity}\\
+	\left(\frac{-1}{n}\right)&=(-1)^{(n-1)/2},\qquad
+	\left(\frac{2}{n}\right)=(-1)^{(n^2-1)/8}.\label{n1:eq:jacobi-supplements}
+\end{align}
+为验证这些公式，对奇数 \(u\) 记 \(e(u)=(u-1)/2,\ h(u)=(u^2-1)/8\)。对奇正整数 \(u,v\)，
+\[
+	e(uv)=e(u)+u e(v),\qquad h(uv)=h(u)+u^2 h(v).
+\]
+故两函数在乘积上的值，都模 \(2\) 等于各因子上的值之和。把 \(m,n\) 按重数分解为素数，互素条件保证两边没有公共素因子。对每一对分属 \(m,n\) 的素因子 \(p,q\) 用互反律，再取乘积。总指数 \(\sum_{p,q}e(p)e(q)\) 与 \(e(m)e(n)\) 同奇偶，得\eqref{n1:eq:jacobi-reciprocity}。在 \(n\) 的各个素因子上乘起\eqref{n1:eq:legendre-supplements}，同理得到\eqref{n1:eq:jacobi-supplements}。
+
+\ProseParagraphBreak
+
+计算 \(\left(\dfrac{a}{n}\right)\) 时，若 \(n=1\)，符号为 \(1\)。若 \(\gcd(a,n)>1\)，符号为 \(0\)。其余情形下，\(a\) 除以 \(n\) 的余数必为正。用这个余数替换分子，再除去其中所有的因子 \(2\)，就可以对留下的奇数和分母使用互反律。每次除去因子 \(2\) 或交换分子分母时，都可能改变符号。\cref{n1:alg:jacobi-symbol}用 \(s\) 记录这些符号因子的乘积。
+
+\begin{algorithm}[htbp]
+	\caption{计算 Jacobi 符号}
+	\label{n1:alg:jacobi-symbol}
+	\begin{algorithmsteps}{整数 \(a\)，奇正整数 \(n\)}{Jacobi 符号 \(\left(\frac{a}{n}\right)\)}
+		\State 若 \(n=1\)，返回 \(1\)。若 \(\gcd(a,n)>1\)，返回 \(0\)。
+		\State 置 \(s=1\)，以 \(a\bmod n\) 替换 \(a\)。
+		\State 写 \(a=2^t b\)，其中 \(b\) 是正奇数。以 \(s(-1)^{t(n^2-1)/8}\) 替换 \(s\)。
+		\State 若 \(b=1\)，返回 \(s\)。
+		\State 以 \(s(-1)^{(b-1)(n-1)/4}\) 替换 \(s\)，令 \((a,n)=(n\bmod b,b)\)，回到第 3 步。
+	\end{algorithmsteps}
+\end{algorithm}
+
+进入第 3 步时，原来要求的值等于 \(s\left(\dfrac{a}{n}\right)\)。取出 \(2^t\) 后，\eqref{n1:eq:jacobi-supplements}给出的因子计入 \(s\)，分子变为 \(b\)。若 \(b>1\)，再由\eqref{n1:eq:jacobi-reciprocity}交换 \(b,n\)，并将 \(n\) 模 \(b\) 取余，所求的值仍不变。此时新分母 \(b\) 满足 \(1<b<n\)，新分子与它仍互素。分母不能无限下降，故必到达 \(b=1\) 而终止。
+
+\begin{example}\label{n1:exm:jacobi-algorithm}
+	求 \(\left(\dfrac{43}{77}\right)\)。因 \(77\equiv1\pmod4\)，第一次交换不变号。取余后 \(77-43=34=2\cdot17\)，而 \(43\equiv3\pmod8\)，所以提出因子 \(2\) 时要变号。再因 \(17\equiv1\pmod4\)，第二次交换不变号。由 \(43=2\cdot17+9\) 及 \(9=3^2\)，得到
+	\[
+		\left(\frac{43}{77}\right)=\left(\frac{34}{43}\right)
+		=-\left(\frac{17}{43}\right)=-\left(\frac{9}{17}\right)=-1.
+	\]
+	用 \(77=7\cdot11\) 独立核验，\(43\equiv1\pmod7\)，而 \(43\equiv-1\pmod{11}\) 且 \(11\equiv3\pmod4\)，两个符号的乘积也是 \(-1\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 212 行。
+\subsection{剩余符号与二次域中的素数分裂}
+\label{n1:subsec:0302:05}
+
+设 \(i^2=-1\)。形如 \(a+bi\)（\(a,b\in\mathbb Z\)）的复数称为\term[gausszhengshu]{Gauss 整数}[Gaussian integer]，它们在加、减、乘法下封闭，组成环 \(\mathbb Z[i]\)。仿照\chapref{n1:ch:02}的多项式取余，先取商环 \(\mathbb F_{13}[T]/(T^2+1)\)，记 \(t=[T]\)。把两个系数模 \(13\) 约化，并把 \(i\) 换成 \(t\)，就给出从 \(\mathbb Z[i]\) 到这个商环的映射。因 \(t^2=-1\)，这个映射保持加法和乘法。
+
+\ProseParagraphBreak
+
+用 \(T^2+1\) 除任意多项式，余式唯一地写成 \(a+bT\)，其中 \(a,b\in\mathbb F_{13}\)。因此商环中每个元素恰有一种表示 \(a+bt\)。因为 \(5,-5\) 都是 \(T^2+1\) 在 \(\mathbb F_{13}\) 中的根，同一个剩余类的不同代表元在这两处的取值都一致。因此可以分别代入 \(t=5\) 和 \(t=-5\)，得到保持加法和乘法的映射
+\[
+	a+bt\longmapsto (a+5b,a-5b)\in\mathbb F_{13}\times\mathbb F_{13}.
+\]
+已知两坐标，相加、相减后分别除以 \(2,10\) 便恢复 \(a,b\)，故此映射为双射。将系数约化和这两种代入分别接起来，便得两个从 \(\mathbb Z[i]\) 到 \(\mathbb F_{13}\) 的满射。各自映到零的元素组成相应映射的核。
+
+\ProseParagraphBreak
+
+在含幺交换环中，一个非空子集若对减法封闭，且其中元素乘以任意环元素后仍在其中，就称为\term[lixiang]{理想}[ideal]。一个不含 \(1\) 的理想 \(I\)，若在 \(zw\in I\) 时必有 \(z\in I\) 或 \(w\in I\)，就称为\term[sulixiang]{素理想}[prime ideal]。上述两个核都是理想，因为每个映射都保持减法与乘法。它们都是素理想，因为 \(1\) 的像为 \(1\)，且两个元素的像在域中相乘为零时至少有一个像为零。这两个核确实不同。\(3+2i\) 在第一种代入下为零，在第二种代入下非零，\(3-2i\) 恰好相反；两者的积正是 \(13\)。
+
+\ProseParagraphBreak
+
+这两个核还可以用 \(13\) 的两个 Gauss 因子来描述。先看代入 \(i=5\) 得到的核。如果 \(a+5b\equiv0\pmod{13}\)，则 \(a\equiv-5b\pmod{13}\)。代入后有 \(3a+2b\equiv-13b\) 和 \(3b-2a\equiv13b\)，所以两者都被 \(13\) 整除。因此
+\[
+	\frac{a+bi}{3+2i}
+	=\frac{3a+2b+(3b-2a)i}{13}
+	\in\mathbb Z[i].
+\]
+反过来，\(3+2i\) 的每个倍数在代入 \(i=5\) 时都化为零，所以第一个核就是 \(3+2i\) 的所有倍数。取共轭可知，第二个核是 \(3-2i\) 的所有倍数。
+
+\ProseParagraphBreak
+
+若改取 \(p=7\)，则 \(\left(\dfrac{-1}{7}\right)=-1\)，\(T^2+1\) 在 \(\mathbb F_7\) 上不可约。将两个系数模 \(7\) 约化，所得的 \(\mathbb F_7[T]/(T^2+1)\) 是一个域。约化的核正是 \(7\mathbb Z[i]\)，即 Gauss 整数中 \(7\) 的所有倍数。由同样的乘积判据，\(7\mathbb Z[i]\) 是素理想。
+
+\ProseParagraphBreak
+
+一般地，设 \(d\ne0,1\) 为整数，\(|d|\) 无平方，\(p\) 是不整除 \(2d\) 的素数。如果 \(\left(\dfrac{d}{p}\right)=1\)，则 \(T^2-d\) 模 \(p\) 分解为两个不同的一次因子。如果符号为 \(-1\)，则它在 \(\mathbb F_p\) 上不可约。\secref{n1:sec:0505}与\subsecref{n1:subsec:0801:05}将说明，怎样用这两种分解情形判定 \(p\) 在 \(\mathbb Q(\sqrt d)\) 的整数环中的素理想分解。

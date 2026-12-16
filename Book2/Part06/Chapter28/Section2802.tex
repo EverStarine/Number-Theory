@@ -1,0 +1,160 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2423 至 2429 行。
+
+\section{主系列与特殊表示}
+\label{n2:sec:2802}
+
+要构造 \(\mathrm{GL}_2(F)\) 的表示，可以先处理上三角子群。上三角矩阵相乘时，两个对角元分别相乘，因此可以对每个位置选一个 \(F^\times\) 的特征。在全群上取函数，并用这两个特征规定它们在左乘上三角矩阵时如何变换。右平移保持这个条件，于是这些函数组成全群的一个表示。
+
+\ProseParagraphBreak
+
+若交换两个坐标，对角元上的特征会互换，上三角矩阵也会变成下三角矩阵。为了回到同一个上三角子群，下面在交换坐标后再沿幺幂子群积分。这个积分有时给出两个诱导表示的同构，也可用来找出一个表示可约时的子表示和商。
+
+\subsection{主系列的规范化诱导}
+\label{n2:subsec:2802:01}
+
+仍设 \(F\) 是非 Archimedes 局部域，\(\mathcal O\) 是整数环，\(\varpi\) 是素元，剩余域有 \(q\) 个元素。记 \(\nu(x)=|x|\)，故 \(\nu(\varpi)=q^{-1}\)。取 \(G=\mathrm{GL}_2(F)\)、\(K=\mathrm{GL}_2(\mathcal O)\)，用 \(B\) 表示上三角子群，\(n(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)\)。上三角矩阵 \(b=\left(\begin{smallmatrix}a&u\\0&d\end{smallmatrix}\right)\) 把 \(n(x)\) 共轭成 \(n(ax/d)\)，使加法测度乘以 \(|a/d|\)。这个伸缩倍数记为 \(\delta_B(b)=|a/d|\)，称为 \(B\) 的模特征。
+
+\ProseParagraphBreak
+
+取两个平滑特征 \(\chi_1,\chi_2:F^\times\to\mathbb C^\times\)。在 \(G\) 上取局部常值函数 \(f\)，要求
+\begin{equation}\label{n2:eq:2802:induction}
+ f(bg)=|a/d|^{1/2}\chi_1(a)\chi_2(d)f(g).
+\end{equation}
+在这些函数上定义 \((\pi(g_0)f)(g)=f(gg_0)\)。所得表示称为\term[guifanhuaqunyoudao]{规范化诱导}[normalized induction]，记作 \(I(\chi_1,\chi_2)\)。\symidx{\(I(\chi_1,\chi_2)\)：两个特征的规范化主系列}这族从 \(B\) 诱导的表示称为\term[zhuxilie]{主系列}[principal series]。当 \(b=zI_2\) 为标量矩阵时，模特征取一，故中心按 \(\chi_1(z)\chi_2(z)\) 作用。
+
+\ProseParagraphBreak
+
+矩阵 \(g\) 的底行确定射影直线上的一点，两个矩阵的底行相差一个非零倍数恰好意味着它们属于同一个 \(B\) 的左乘轨道 \(Bg\)。把底行同乘一个常数，使两个坐标都属于 \(\mathcal O\) 且至少一个是单位，就可将这行补成 \(K\) 中的矩阵。因此 \(G=BK\)，\(B\backslash G\) 可用紧空间 \(\mathbb P^1(F)\) 表示。按左变换律，\(f\) 完全由它在 \(K\) 上的限制决定。反过来，\(K\) 上满足 \(B\cap K\) 左变换条件的局部常值函数均能用式~\eqref{n2:eq:2802:induction} 延拓到 \(G\)。事实上，若 \(bk=b'k'\)，则 \(b'^{-1}b=k'k^{-1}\in B\cap K\)，所以两种分解给出相同的函数值。
+
+\ProseParagraphBreak
+
+由 \(K\) 的紧性和 \(f|_K\) 的局部常值性，可取 \(m\) 使 \(f|_K\) 在每个 \(kK(m)\) 上为常数。诱导公式表明 \(K(m)\) 的右平移也固定 \(G\) 上的 \(f\)，故主系列是平滑表示。又因 \(K(m)\)-不变向量由在有限集 \(K/K(m)\) 上的取值确定，主系列还是可容许的。若两个特征都无分歧，即都在 \(\mathcal O^\times\) 上平凡，则取 \(f|_K=1\)，便得到以 \(f(1)=1\) 归一化的 \(K\)-不变向量。若有一个特征在单位群上不平凡，\(K\)-不变向量在 \(K\) 上必须为常数，而左变换条件迫使这个常数为零。
+
+\subsection{交织积分及其延拓}
+\label{n2:subsec:2802:02}
+
+令 \(w=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)。用 \(w\) 共轭能交换对角元，却将上三角换为下三角。为得到交换参数后的诱导函数，可对 \(f(wn(x)g)\) 沿 \(x\) 作积分。这样，在 \(g\) 左边乘一个上三角幺幂矩阵时，便只需平移积分变量。令
+\begin{equation}\label{n2:eq:2802:intertwiner}
+ (Mf)(g)=\int_F f(wn(x)g)\,\mathrm dx,\qquad \operatorname{vol}(\mathcal O)=1 .
+\end{equation}
+积分绝对收敛时，\(g\) 换为 \(n(y)g\) 只相当于把 \(x\) 换为 \(x+y\)。再令 \(t=\operatorname{diag}(a,d)\)，则 \(wn(x)t=\operatorname{diag}(d,a)wn(xd/a)\)。作代换 \(u=xd/a\) 时，测度贡献 \(|a/d|\)，与函数中的 \(|d/a|^{1/2}\) 合并为 \(|a/d|^{1/2}\)。因此 \(Mf\) 满足 \(I(\chi_2,\chi_1)\) 的左变换律。把 \(\pi(g_0)f\) 代入积分就得到 \((Mf)(gg_0)\)，所以 \(M\) 与右平移交换。特别地，右平移固定 \(f\) 的开子群也固定 \(Mf\)，这保证了 \(Mf\) 局部常值。于是 \(M\) 是这两个表示之间的\term[jiaozhisuanzijubu]{交织算子}[intertwining operator]。
+
+\ProseParagraphBreak
+
+为确定收敛范围，置 \(\eta=\chi_1/\chi_2\)，\(X=\eta(\varpi)\)。当 \(|x|>1\) 时用分解
+\begin{equation}\label{n2:eq:2802:tail}
+ wn(x)=
+ \begin{pmatrix}x^{-1}&-1\\0&x\end{pmatrix}
+ \begin{pmatrix}1&0\\x^{-1}&1\end{pmatrix}.
+\end{equation}
+第二个矩阵在 \(|x|\to\infty\) 时趋于单位元。固定 \(f,g\)，在充分大的各个圆壳 \(|x|=q^m\) 上，因局部常值，第二个矩阵乘上 \(g\) 后的函数值都等于 \(f(g)\)。第一个矩阵贡献 \(|x|^{-1}\eta(x)^{-1}\)。写 \(x=\varpi^{-m}u\)，其中 \(u\in\mathcal O^\times\)。测度的伸缩与 \(|x|^{-1}\) 抵消，整个圆壳的积分就等于
+\[
+ X^m f(g)\int_{\mathcal O^\times}\eta(u)^{-1}\,\mathrm du .
+\]
+若 \(\eta\) 在单位群上不平凡，以一个 \(\eta\) 值不为一的单位乘 \(u\) 即知最后的积分为零；若它平凡，积分为 \(1-q^{-1}\)。取绝对值求和时，平滑特征在紧单位群上有有限像，因而当 \(|X|<1\) 时积分绝对收敛。
+
+\ProseParagraphBreak
+
+固定两个特征在单位群上的限制，固定 \(\chi_2(\varpi)\)，让 \(X\) 变化。也固定 \(f|_K\)，再用诱导公式延拓，所得函数记为 \(f_X\)。在 \(x\) 的任一紧球上，积分是 \(X\) 的 Laurent 多项式。事实上，可先选择使 \(f_X\) 右不变的同一个紧开子群，再将紧球分成有限多块；每一块的函数值由式~\eqref{n2:eq:2802:induction} 给出，其中只有 \(\chi_1(\varpi)\) 的整数次幂随参数变化。对固定的 \(g\)，式~\eqref{n2:eq:2802:tail} 中第二个矩阵经 \(g^{-1}\) 共轭后仍趋于单位元，故在某个与 \(X\) 无关的紧球之外，它的共轭都属于上述子群。于是球外各壳的积分或者全为零，或者形成公比为 \(X\) 的几何级数。这样，式~\eqref{n2:eq:2802:intertwiner} 对每个 \(g\) 都延拓为 \(X\) 的有理函数，可能的非零有限极点只有 \(X=1\)。交织恒等式在收敛域内成立，故延拓后在各正则参数处仍成立。
+
+\begin{example}\label{n2:exm:2802:sphere}
+ 设 \(\chi_1,\chi_2\) 均无分歧，令 \(f^0\) 与 \(f^0_{\mathrm{op}}\) 分别为原次序和交换次序的归一球向量。由于 \(M\) 与右平移可交换，算出 \((Mf^0)(1)\) 就能确定 \(Mf^0\)。在 \(\mathcal O\) 上 \(wn(x)\in K\)，贡献为一；在 \(|x|=q^m,\ m\ge1\) 上，式~\eqref{n2:eq:2802:tail} 的第二个矩阵属于 \(K\)，故每个圆壳都可用上述公式。于是
+ \begin{equation}\label{n2:eq:2802:sphere}
+ Mf^0=\left(1+(1-q^{-1})\sum_{m\ge1}X^m\right)f^0_{\mathrm{op}}
+     =\frac{1-q^{-1}X}{1-X}\,f^0_{\mathrm{op}} .
+ \end{equation}
+ 求和时先取 \(|X|<1\)，最后一个有理式则在 \(X\ne1\) 时都有意义。
+\end{example}
+
+\subsection{主系列的可约性}
+\label{n2:subsec:2802:03}
+
+在上例的无分歧主系列中，交织标量的有理延拓在 \(X=q\) 时为零。这时球向量属于交织算子的核。怎样找出所有可约的参数？现在允许 \(\chi_1,\chi_2\) 是任意平滑特征，考察诱导函数在射影直线的一个仿射开集上的取值。
+
+\ProseParagraphBreak
+
+令 \(V=I(\chi_1,\chi_2)\)，\(V_0=\{f\in V:f(1)=0\}\)。在 \(B\backslash G\) 中，\(B\) 这一点的补集由 \(Bwn(x)\) 参数化，所取代表的底行是 \((1,x)\)。令 \(\phi(x)=f(wn(x))\)，便将 \(V_0\) 识别为 \(C_c^\infty(F)\)，即 \(F\) 上的局部常值紧支函数。由式~\eqref{n2:eq:2802:tail}，\(|x|\) 足够大时，\(f(wn(x))\) 是 \(f(1)\) 的非零倍数，所以 \(f(1)=0\) 恰好使开集上的函数有紧支撑。反过来任一紧支 \(\phi\) 都可沿 \(B\) 用诱导公式延拓，再在所去点附近取零。求值映射 \(f\mapsto f(1)\) 是满射。在 \(K\) 中取主同余子群 \(H\) 小到使左变换因子在 \(B\cap H\) 上平凡，令 \(f|_H=1\)，按左变换律延拓到 \((B\cap K)H\)，其余处取零。因此 \(V_0\) 的余维为一。令
+\[
+ V_{00}=\{\phi\in C_c^\infty(F):\ \int_F\phi(x)\,\mathrm dx=0\},
+\]
+它在 \(V\) 中的余维为二。
+
+\begin{lemma}\label{n2:lem:2802:affine}
+ 设 \(\chi_1,\chi_2\) 是 \(F^\times\) 的平滑特征。规范化诱导 \(I(\chi_1,\chi_2)\) 的任一非零真 \(G\)-不变子空间或者为一维，或者余维为一。
+\end{lemma}
+\begin{proof}
+ 在开集坐标中，右乘 \(n(y)\) 使 \(\phi(x)\) 变为 \(\phi(x+y)\)，右乘 \(\operatorname{diag}(a,d)\) 使它变为一个非零常数乘以 \(\phi(xd/a)\)。先说明 \(V_{00}\) 在这些平移与伸缩下已不可约。按\secref{n2:sec:0601} 选加法特征 \(\psi\)，使 \(\mathcal O\) 的湮灭子为 \(\mathcal O\)。取核 \(\psi(-x\xi)\) 的 Fourier 变换将 \(V_{00}\) 识别为 \(C_c^\infty(F^\times)\)：积分为零等价于变换在零点取零，而局部常值性使它在零的某个邻域都取零。
+
+ 在频率坐标 \(\xi\) 中，原来的两种作用是乘以 \(\psi(y\xi)\) 和伸缩自变量（相差一个非零常数）。将乘法算子 \(\psi(y(\xi-\xi_0))\) 对 \(y\in\varpi^{-r}\mathcal O\) 作概率平均，所得算子正是乘以球 \(\xi_0+\varpi^r\mathcal O\) 的示性函数；这是紧群上的特征正交关系。作用于一个紧支局部常值函数时，频率在该函数的紧支撑上有界，因而可选一个共同的开子群，使被积向量在每个陪集上相同。这个平均是有限和，仍留在原不变子空间中。给定不变子空间中的一个非零函数，选一个不含零且该函数取固定非零值的小球。用上述投影限制到这个球，再除以该值，便得到这个球的示性函数。再作伸缩，可将球心送到 \(F^\times\) 中任一点；再用投影可以任意缩小球。每个紧支局部常值函数都能按这些小球划分成有限个常值块。因此这个子空间已是整个 \(C_c^\infty(F^\times)\)。
+
+ 设 \(W\) 是 \(V\) 中的无限维 \(G\)-不变子空间。因 \(V_{00}\) 余维为二，\(W\cap V_{00}\ne0\)，由刚证的不可约性即知 \(V_{00}\subset W\)。取 \(\phi=\mathbf1_{\mathcal O}-\mathbf1_{\varpi^{-1}+\mathcal O}\)，则 \(\phi\in V_{00}\)，且对应的 \(f\) 满足 \((\pi(w)f)(1)=\phi(0)=1\)。故 \(W\) 还含有一个不属于 \(V_0\) 的向量；若 \(W\ne V\)，其余维只能为一。
+
+ 若 \(W\) 有限维，取一组基，各基向量稳定子的交含有 \(K\) 的某个主同余子群。所以作用的核包含 \(n(\varpi^r\mathcal O)\)；在 \(G\) 中用对角矩阵共轭即可得到全部 \(n(F)\)，再用 \(w\) 共轭得到下三角初等矩阵。这两类矩阵通过行消元生成 \(\mathrm{SL}_2(F)\)，故 \(W\) 的每个函数都右 \(\mathrm{SL}_2(F)\)-不变。将 \(g\) 写成 \(\operatorname{diag}(\det g,1)\) 与一个行列式为一的矩阵的积，由诱导公式可知每个这样的函数都由 \(f(1)\) 唯一确定。因此 \(\dim W\le1\)。
+\end{proof}
+
+\begin{theorem}\label{n2:thm:2802:reducible}
+ 对非 Archimedes 局部域上的两个平滑复特征，\(I(\chi_1,\chi_2)\) 可约当且仅当 \(\chi_1/\chi_2=\nu\) 或 \(\nu^{-1}\)。在前一情形，唯一的非零真子表示余维为一；在后一情形，它为一维。
+\end{theorem}
+\begin{proof}
+ 一维平滑表示在 \(\mathrm{SL}_2(F)\) 上平凡，这与引理末段的共轭、消元论证相同，因而它的作用写为 \(\chi\circ\det\)。若它是一个子表示，则相应的函数必为 \(f(g)=f(1)\chi(\det g)\)。把它代入式~\eqref{n2:eq:2802:induction}，依次令 \(d=1\) 和 \(a=1\)，得
+ \(\chi_1=\chi\nu^{-1/2},\ \chi_2=\chi\nu^{1/2}\)。反之，这时上述函数的确张成一条不变直线，且这是唯一的一条。
+
+ 若有商映射 \(\ell:V\to\chi\circ\det\)，它在 \(V_0=C_c^\infty(F)\) 上必平移不变。平移不变的线性泛函都是积分的常数倍：半径相同的小球彼此为平移，因而泛函在它们的示性函数上取同一值；一个球分为 \(q\) 个下一级的小球，又确定了各半径间的比例。这里的比例常数非零，因为 \(V_0\) 的所有右 \(G\)-平移生成 \(V\)。事实上，取 \(\phi(0)=1\)，则 \((\pi(w)f)(1)=1\)，所以 \(\pi(w)f\) 已不在这个余维一子空间内。右乘 \(\operatorname{diag}(a,d)\) 再对 \(\phi\) 积分，变量代换所得的倍数是 \(\chi_1(d)\chi_2(a)|a/d|^{1/2}\)。与 \(\chi(ad)\) 对照可知
+ \(\chi_1=\chi\nu^{1/2},\ \chi_2=\chi\nu^{-1/2}\)。由于 \(V_0\) 的右 \(G\)-平移生成全空间，商映射也只差一个非零常数。
+
+ 在这后一组参数下，将函数除以 \(\chi(\det g)\)，就归结为 \(\chi=1\)。此时 \(\ell(f)=(Mf)(1)\) 绝对收敛，因为 \(X=q^{-1}\)。它在 \(V_0\) 上为积分，所以非零；上述代换已说明它在 \(B\) 下不变。还须验证右乘 \(w\) 不改变它。对 \(x\ne0\)，有
+ \[
+ wn(x)w=
+ \begin{pmatrix}x^{-1}&-1\\0&x\end{pmatrix}wn(-1/x).
+ \]
+ 此处诱导因子为 \(|x|^{-2}\)，恰为 \(x\mapsto-1/x\) 的测度伸缩因子，故换元后积分不变。由于 \(G=B\sqcup BwB\)，这就得到了所需的商映射。两种特征比值 \(\nu,\nu^{-1}\) 不同。由\cref{n2:lem:2802:affine}，上述直线或商映射的核分别是各自情形唯一的非零真子表示，其余参数下表示不可约。
+\end{proof}
+
+\subsection{Steinberg 表示及扭曲}
+\label{n2:subsec:2802:04}
+
+先取 \((\chi_1,\chi_2)=(\nu^{-1/2},\nu^{1/2})\)，记相应主系列为 \(I_-\)，将交换次序后的主系列记为 \(I_+\)。在 \(I_-\) 中，式~\eqref{n2:eq:2802:induction} 左变换时的因子恒为一，故 \(I_-=C^\infty(\mathbb P^1(F))\)，其中上标表示局部常值。将这个空间模去常值函数构成的直线，所得不可约表示称为\term[Steinbergbianshi]{Steinberg 表示}[Steinberg representation]，记为 \(\mathrm{St}\)。\footnote{罗伯特·斯坦伯格（Robert Steinberg，1922--2014）研究代数群和有限群的表示，构造了有限域上相应的不可约表示。}
+
+\ProseParagraphBreak
+
+要比较两个相反次序的诱导，先取支撑在 \(Bwn(\mathcal O)\) 上、开集坐标为 \(\mathbf1_{\mathcal O}\) 的函数。因为 \(wn(\mathcal O)\subset K\)，只改变两个特征在 \(\varpi\) 上的值时，这个函数在 \(K\) 上的限制固定。此时交织积分在单位元处等于 \(\int_{\mathcal O}\mathrm dx=1\)，延拓后仍取同一值。因此，在可约参数之外，若 \(M\) 正则，便给出两个不可约主系列之间的非零映射，因而是同构。若 \(M\) 有极点，尾项的计算表明 \(\eta\) 必须在单位群上平凡且 \(X=1\)，这时 \(\chi_1=\chi_2\)，交换次序后的表示本来就相同。
+
+\ProseParagraphBreak
+
+对于从 \(I_-\) 到 \(I_+\) 的交织算子，\(X=q\) 是正则点。由式~\eqref{n2:eq:2802:sphere}，\(M\) 将常值函数送到零，刚才开集坐标为 \(\mathbf1_{\mathcal O}\) 的向量则表明它的像非零。由不可约性，\(M\) 将 \(\mathrm{St}\) 单射到 \(I_+\)。像含于\hyperref[n2:subsec:2802:03]{上一小节}的 \(\ker\ell\)，因为 \(\ell M\) 若非零就会给出 \(I_-\) 的一维商；由 \(\ker\ell\) 不可约，这个像恰为 \(\ker\ell\)。
+
+\ProseParagraphBreak
+
+若以 \(\chi\circ\det\) 扭曲，即让每个 \(\pi(g)\) 再乘 \(\chi(\det g)\)，所得两个主系列分别记为
+\(I_\pm(\chi)=I(\chi\nu^{\pm1/2},\chi\nu^{\mp1/2})\)，并记 \(\mathrm{St}_\chi=\mathrm{St}\otimes(\chi\circ\det)\)。刚才的构造给出两列短正合列
+\begin{equation}\label{n2:eq:2802:series}
+ \begin{aligned}
+ 0&\longrightarrow \chi\circ\det\longrightarrow I_-(\chi)
+       \longrightarrow\mathrm{St}_\chi\longrightarrow0,\\
+ 0&\longrightarrow \mathrm{St}_\chi\longrightarrow I_+(\chi)
+       \longrightarrow\chi\circ\det\longrightarrow0 .
+ \end{aligned}
+\end{equation}
+两列都不分裂，因为分裂会给中项增加第二个非零真子表示。习惯上称这些 \(\mathrm{St}_\chi\) 为\term[teshubiaoshi]{特殊表示}[special representations]。这里子表示和商表示的次序也可对照 Schmidt 的作者稿\cite[第~1.2~节第~6~页及第~2.1~节第~10~页]{Schmidt-Local-Newforms}。
+
+\subsection{Iwahori 不变向量}
+\label{n2:subsec:2802:05}
+
+\(\mathrm{St}\) 中有没有 \(K\)-不变向量？在 \(I_+\) 中，\(K\)-不变直线由归一球向量 \(f^0\) 张成。取 \(X=q^{-1}\)，式~\eqref{n2:eq:2802:sphere} 给出 \(\ell(f^0)=1+q^{-1}\ne0\)，所以这条直线与 \(\mathrm{St}=\ker\ell\) 的交为零。现在放宽不变性要求，令
+\[
+ J=\{k\in K:k\bmod\varpi\text{ 为上三角矩阵}\}.
+\]
+它称为\term[Iwahoriziqun]{Iwahori 子群}[Iwahori subgroup]。\footnote{岩堀長慶（\OriginalHanName{いわほり ながよし}，Nagayoshi Iwahori，1926--2011）研究局部域上群的此类开紧子群以及相应的 Hecke 代数。}
+
+\ProseParagraphBreak
+
+一旦要求右 \(J\)-不变，\(I_+\) 中的函数由 \(A=f(1),\,D=f(w)\) 决定，且这两个数都可任取。为看出这一点，把 \(kJ\) 送到 \(k\) 的第一列模 \(\mathfrak p\) 后张成的直线。因 \(J\) 正是第一条坐标轴的稳定子，且 \(\mathrm{GL}_2(\mathbb F_q)\) 在各直线上传递作用，这就将 \(K/J\) 识别为 \(\mathbb P^1(\mathbb F_q)\)。上三角群固定第一条坐标轴，在其余 \(q\) 条直线上通过平移传递作用。因此 \((B\cap K)\backslash K/J\) 只有 \(1,w\) 两个代表；在紧上三角子群上，诱导公式的左变换因子恒为一。
+
+\ProseParagraphBreak
+
+求 \(\ell(f)\) 时，\(x\in\mathcal O\) 有 \(n(x)\in J\)，故这部分积分为 \(D\)。当 \(|x|=q^m,\ m\ge1\) 时，式~\eqref{n2:eq:2802:tail} 中右端的下三角矩阵属于 \(J\)，各壳贡献 \((1-q^{-1})q^{-m}A\)。总和为
+\[
+ \ell(f)=D+q^{-1}A.
+\]
+故 \(\mathrm{St}^J\) 恰有一维，可以取 \((A,D)=(q,-1)\)。例如 \(F=\mathbb Q_3\) 时，对 \(K/J\) 的四个陪集取值为 \(3,-1,-1,-1\)，其平均为零，正好与在全部陪集上取值为一的球向量区分开来。这也给出了式~\eqref{n2:eq:2802:series} 的一个有限计算，可参看\cite[作者稿第~10--11~页，式~(25)--(26)]{Schmidt-Local-Newforms}。

@@ -1,0 +1,142 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2072 行。
+
+\OptionalChapter{Vinogradov 均值定理}{n2:ch:20}
+\BookChapterNumber{n2:ch:20}
+
+\begin{chapterabstract}
+ 每组从 \(1,\ldots,\lfloor X\rfloor\) 中取 \(s\) 个整数，允许重复。共有多少对有序数组的一次和、平方和直到 \(k\) 次幂和都分别相等？给每个幂次配一个圆周变量，解数就等于多项式指数和的一个偶次矩。将同一组整数重新排列能给出一类解，按所有可能的幂和值把数组分组又给出另一种计数下界。本章直接证明同时比较一次和与平方和时的临界矩估计。次数更高时，分别引用嵌套有效同余定理和矩曲线解耦不等式，说明如何从其中任何一条推出所需的上界。用于 Waring 问题时，按较低次幂和之差分组，就能把多频率的均值界用于单频积分。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 用 Fourier 正交关系数出各次幂和同时相等的有序解，并求出对角解和幂和值范围给出的两种下界。
+ \item 从三元组的一次和与平方和构造一个正定二元二次型，用其表示数证明二次临界均值估计。
+ \item 用同一个 Vandermonde 行列式公式验证模素数的非奇异解有唯一提升，并判断矩曲线在不同点的切向量是否线性无关。
+ \item 从临界矩推出其他阶的均值界，再将单项式指数和的矩与次弧上的逐点估计配合，算出 Waring 渐近公式的一组充分条件。
+ \end{itemize}
+\end{learninggoals}
+
+在\chapref{n2:ch:18}的次弧估计中，指数和的偶次矩计数两组整数有相同 \(k\) 次幂和的情形。本章同时比较几种幂和，看看每多加一个等式，会怎样改变解数。
+
+\ProseParagraphBreak
+
+先让每组只取两个数。\((1,4)\) 和 \((2,3)\) 的一次和都是 \(5\)，而平方和分别是 \(17\) 和 \(13\)，所以要求平方和也相等时，这一对就要排除。若与 \((1,4)\) 配对的是 \((4,1)\)，由于只是交换了两个坐标，任意正整数次幂的和都相同。每边改用三个数时，即使一次和与平方和均相同，也可能无法通过重排第一组得到第二组。解数因此同时取决于每组有几个变量，以及要求多少种幂和相等。
+
+\ProseParagraphBreak
+
+式~\eqref{n2:eq:hua-frequency-count}用一个圆周积分筛出一个幂和等式。这里给每个幂次各配一个圆周变量，逐个积分便能检查全部等式。两种计数下界随每边的变量数 \(s\) 而变，在 \(s=1+\cdots+k\) 时恰有相同的幂次。只要在这一点估出 \(2s\) 次矩，就能推出其余各阶的上界。最高次数为二时，可以消去一个变量，转而估计一个二元二次型的表示数。次数更高时，\secref{n2:sec:2003}说明怎样从有效同余和矩曲线解耦定理分别得到所需的上界。
+
+\input{Part04/Chapter20/Section2001}
+\input{Part04/Chapter20/Section2002}
+\input{Part04/Chapter20/Section2003}
+\input{Part04/Chapter20/Section2004}
+
+\begin{chaptersummary}
+ 设 \(s,k\) 为正整数，每个变量取 \(1,\ldots,\lfloor X\rfloor\) 中的值。比较左右两组 \(s\) 个变量的前 \(k\) 个幂和时，只计两边逐项相同的解，就得到 \(X^s\) 量级的下界。再按幂和的值把所有数组分成至多 \(O_{s,k}(X^K)\) 组，其中 \(K=1+\cdots+k\)。对同组内的有序数组对计数，用 Cauchy--Schwarz 不等式就得到 \(X^{2s-K}\) 量级的另一条下界。两种幂次在 \(s=K\) 时相等。此时对每个 \(\varepsilon>0\)，都有 \(J_{K,k}(X)\ll_{k,\varepsilon}X^{K+\varepsilon}\)。较低次矩用总测度为 \(1\) 的环面上的 Hölder 不等式处理，较高次矩只须逐点估计多出的因子。
+
+ \ProseParagraphBreak
+
+ 在 Waring 问题的次弧估计中，单频指数和的 \(2K\) 次矩只要求两组各 \(K\) 个数的 \(k\) 次幂和相等。先固定较低次幂和的各个差，再用完整方程组的均值估计控制每一种取值，最后将这些上界相加。若用 \(s\) 个正整数的 \(k\) 次幂之和表示 \(N\)，将这个矩估计与次弧上的逐点界配合，就能在 \(s>k(k+1)\) 时得到表示数的渐近公式。当 \(k\ge5\) 时，这一条件比\chapref{n2:ch:18}用华氏引理得到的 \(s>2^k\) 更宽。
+ 
+ \ProseParagraphBreak
+ 
+ 若幂和方程组中只保留一次方程，并取每边两个加数，所数的就是满足 \(a+b=c+d\) 的有序四元组。\hyperref[n2:ch:21]{下一章}将用这一计数研究有限集合与它的和集。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:vmvt-two-point}
+ 只允许每个坐标取 \(1\) 或 \(2\)。证明对所有整数 \(s,k\ge1\)，有 \(J_{s,k}(2)=\binom{2s}{s}\)。若将这两个数换成任意两个不同的整数，解数如何变化？
+\end{exercise}
+\begin{solution}
+ 设左边有 \(r\) 个位置取 \(2\)，那么一次和为 \(s+r\)。右边要有同样的一次和，就也须恰有 \(r\) 个 \(2\)，这样所有次幂和都相同。分别选择两边的位置，解数为 \(\sum_{r=0}^s\binom{s}{r}^2\)。从两组各 \(s\) 个元素中共选 \(s\) 个，按从第一组所选的数目分类，就得这个和等于 \(\binom{2s}{s}\)。若两数是 \(a\ne b\)，一次和为 \(sa+r(b-a)\)，仍能唯一确定 \(r\)，所以解数相同。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:vmvt-frequency-box}
+ 直接从积分证明 \(J_{s,k}(X)\gg_{s,k}X^{2s-K}\)。在原点附近取一个长方体，使指数和中各项的实部都至少为 \(1/2\)，并计算它的体积。
+\end{exercise}
+\begin{solution}
+ 对 \(1\le j\le k\) 取 \(0\le\alpha_j\le(6kX^j)^{-1}\)。当 \(1\le n\le X\) 时，\(0\le\sum_j\alpha_j n^j\le1/6\)，于是每项 \(e(\sum_j\alpha_j n^j)\) 的实部至少为 \(\cos(\pi/3)=1/2\)。所以在这个长方体内有 \(|F_k|\ge\lfloor X\rfloor/2\)。长方体体积为 \((6k)^{-k}X^{-K}\)，在这一区域上积分已得到所需下界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:vmvt-arithmetic-progression}
+ 把式~\eqref{n2:eq:vmvt-system} 中各变量的取值集合换成 \(\{b+d,b+2d,\ldots,b+Md\}\)，其中 \(M\) 为正整数，\(b,d\) 为整数且 \(d\ne0\)。证明有序解数等于 \(J_{s,k}(M)\)。如果只保留二次方程，平移还一定保持解数吗？
+\end{exercise}
+\begin{solution}
+ 写 \(x_i=b+du_i,\ y_i=b+dv_i\)，令 \(h_j=\sum_i(u_i^j-v_i^j)\)。展开二项式后，新的第 \(j\) 个幂和之差为 \(\sum_{r=1}^j\binom{j}{r}b^{j-r}d^r h_r\)，两边的常数项恰好相消。若 \(h_1,\ldots,h_k\) 全为零，新的幂和也相等。反过来，从 \(j=1\) 起依次使用新方程，前 \(j-1\) 个差都为零后，只剩 \(d^jh_j=0\)，而 \(d\ne0\)，故 \(h_j=0\)。这就建立了新旧系统解之间的一一对应。
+
+ 若每组有两个数、只保留平方和方程，则在 \(\{1,\ldots,7\}\) 中有非对角解 \(1^2+7^2=5^2+5^2\)。将区间整体平移 \(100\) 后，新平方和相等要求 \(200h_1+h_2=0\)。原区间内 \(|h_2|\le96\)，所以整数 \(h_1\) 只能为零，随之 \(h_2=0\)。两数的和与平方和确定两数的积，也就确定这两个数（计入重数）。因此平移后只剩对角解，解数严格减少。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:vmvt-small-characteristic}
+ 在域 \(F\) 中取两个有序 \(s\) 元组。若它们的前 \(s\) 个幂和相同，试在特征为零或特征大于 \(s\) 时证明它们只差一个排列。在特征 \(p>0\) 且 \(s=p\) 时，构造一个使所有正次幂和都相等的非对角解。
+\end{exercise}
+\begin{solution}
+ 在 \(F\) 中沿用\cref{n2:prop:vmvt-diagonal}的系数递推。对 \(1\le r\le s\)，假设保证 \(r\) 在 \(F\) 中可逆，故同样的幂和唯一确定同样的首一多项式。分解为一次因子，得到相同的根及其重数。若 \(s=p\)，左边取 \(p\) 个 \(0\)，右边取 \(p\) 个 \(1\)，则对所有 \(j\ge1\)，两边的幂和在 \(F\) 中都等于 \(0\)，而两组数没有共同元素。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:vmvt-singular-fibre}
+ 对 \(v=2\) 和 \(v=0\)，分别求下列同余组在模 \(9\) 下的有序解数：
+ \[
+ x+y\equiv0\bmod3,\qquad x^2+y^2\equiv v\bmod9 .
+ \]
+ 为什么非奇异剩余类的上界 \(2!\cdot3=6\) 不能用于所有解？
+\end{exercise}
+\begin{solution}
+ 若 \(v=2\)，模 \(3\) 时两个坐标的平方都为 \(1\)，且两坐标互为相反数，故有 \((1,2),(2,1)\) 两个非奇异解。把第一个同余的目标补到模 \(9\)，可取 \(0,3,6\) 三个值。第二个目标始终取 \(2\)。由\cref{n2:lem:vmvt-nonsingular-lift}，每一对目标对每个模 \(3\) 解都恰给出一个提升，故共有六解。若 \(v=0\)，两个平方模 \(3\) 都必须为零。写 \(x=3u,\ y=3w\)，此时两个同余式都自动满足，\(u,w\bmod3\) 可独立任选，共有九解。它们全在奇异类 \((0,0)\bmod3\) 内，平方和的下一位已恒为零，不能再用它来确定一个未知数字。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:vmvt-three-tangents}
+ 对 \(\gamma(t)=(t,t^2,t^3)\)，求以 \(\gamma'(a),\gamma'(a+h),\gamma'(a+2h)\) 为列的行列式。当三个参数的间隔 \(h>0\) 时，三条切线方向互异。为何不能对这个行列式的绝对值取与 \(h\) 无关的正下界？
+\end{exercise}
+\begin{solution}
+ \(\gamma'(t)=(1,2t,3t^2)\)。从第二、三行提出 \(2,3\) 后，剩下的行列式是三点的 Vandermonde 行列式。分别用后两列减第一列，再沿第一行展开，得到
+ \[
+ 6\det\begin{pmatrix}
+ h&2h\\
+ 2ah+h^2&4ah+4h^2
+ \end{pmatrix}=12h^3 .
+ \]
+ 对每个固定的 \(h>0\)，行列式等于 \(12h^3\)，与位置 \(a\) 无关。但当 \(h\to0\) 时，三个参数之差 \(h,2h,h\) 同时趋于零，故不存在与 \(h\) 无关的正下界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:vmvt-large-values}
+ 设 \(k=3,\ X\ge2\)。估计集合
+ \[
+ \{\boldsymbol\alpha\in[0,1)^3:
+           |F_3(\boldsymbol\alpha;X)|\ge X^{3/4}\}
+ \]
+ 的测度。分别试用十次矩、十二次矩、十四次矩，比较得到的三个幂次。
+\end{exercise}
+\begin{solution}
+ 记该集合的测度为 \(m\)。在集合上有 \(|F_3|^{2s}\ge X^{3s/2}\)，故 \(m\le X^{-3s/2}J_{s,3}(X)\)。这里 \(K=6\)，在\cref{n2:thm:vmvt-main}中依次代入 \(s=5,6,7\)，所得均值上界的幂次分别是 \(5+\varepsilon,\ 6+\varepsilon,\ 8+\varepsilon\)。减去 \(3s/2\)，得到
+ \(m\ll_\varepsilon X^{-5/2+\varepsilon},\ X^{-3+\varepsilon},\ X^{-5/2+\varepsilon}\) 三个上界。十二次矩给出的上界中 \(X\) 的幂次最小。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:vmvt-waring-degrees}
+ 设 \(F_k(\boldsymbol\alpha;X)\) 中的最高次系数 \(\alpha_k\) 有既约逼近 \(a/q\)，误差至多 \(q^{-2}\)，并且 \(X/2\le q\le X\)。对 \(k=5,6\)，分别比较经典 Weyl 界的指数 \(2^{1-k}\) 与均值法的指数 \(1/(k(k-1))\)。再比较\chapref{n2:ch:18}和本章给 Waring 渐近公式的变量数充分条件。
+\end{exercise}
+\begin{solution}
+ 在这个分母范围，\(q^{-1}+X^{-1}+qX^{-k}\asymp X^{-1}\)，故当 \(X\) 充分大时，括号的指数越大，上界中 \(X\) 的幂次越小。五次时两指数为 \(1/16,1/20\)，经典界较强；六次时两指数为 \(1/32,1/30\)，均值法较强。对 Waring 积分，\chapref{n2:ch:18}使用的条件是 \(s>2^k\)，本章可用 \(s>k(k+1)\)。五次时两个条件分别从 \(33,31\) 个变量开始，六次时分别从 \(65,43\) 个变量开始。五次和在逐点估计上仍可取经典界，积分中节省的两个变量来自所用的均值估计。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:vmvt-quadratic-logarithm}
+ 证明二次临界均值满足 \(J_{3,2}(X)\gg X^3\log X\)（\(X\) 充分大）。为寻找不同的解，可令两组三元组的坐标差为 \(d(a,b,-a-b)\)，其中 \(a,b,d\) 为整数，\(1\le b\le a,\ (a,b)=1,\ d>0\)。
+\end{optionalexercise}
+\begin{solution}
+ 写 \(z=y_3\)。若 \(\mathbf x-\mathbf y=d(a,b,-a-b)\)，则一次和已经相等。将平方和相等的条件展开并除以 \(2d\)，就只须解
+ \[
+ a(y_1-z)+b(y_2-z)=-d(a^2+ab+b^2).
+ \]
+ 从右边的分解 \(-da(a+b)-db^2\) 可取一个特解 \(y_1-z=-d(a+b),\ y_2-z=-db\)。再将 \(y_1,y_2\) 分别增加 \(bt,-at\)，等式左边的变化量为零。于是可取
+ \[
+ \mathbf y=(z-d(a+b)+bt,\ z-db-at,\ z),\qquad
+ \mathbf x=\mathbf y+d(a,b,-a-b).
+ \]
+ 取正整数 \(a,b\) 满足 \(1\le b\le a\le X/100,\ (a,b)=1\)，再取整数 \(1\le d,t\le X/(20a)\) 和 \(X/3\le z\le2X/3\)。由于 \(da,db,at,bt\le X/20\)，每个坐标与 \(z\) 相差至多 \(3X/20\)，所以都在 \([1,X]\) 内。
+
+ 由解可以恢复全部参数。\(x_1-y_1=da\) 与 \(x_2-y_2=db\) 的最大公因数就是 \(d\)，从而可以恢复 \(a,b\)。\(y_3\) 决定 \(z\)，而 \(z-db-y_2=at\) 决定 \(t\)。不同参数给出的有序解因此互异。
+ 
+ 对每个 \(a\)，可取的 \(b\) 有 \(\varphi(a)\) 个，\(d,t\) 各有 \(\gg X/a\) 种选择，\(z\) 有 \(\gg X\) 种。故解数至少为常数倍的 \(X^3\sum_{a\le X/100}\varphi(a)/a^2\)。为估计最后的和，在\cref{n2:thm:primitive-box}中取维数二。把正整数正方形中的互素点按较大坐标计数，得 \(2\sum_{a\le Y}\varphi(a)-1=Y^2/\zeta(2)+O(Y\log(2Y))\)。减去 \(1\) 是因为只有 \((1,1)\) 这个互素点在对角线上，被数了两次。因此在每个充分大的区间 \(Y<a\le2Y\) 上，\(\sum\varphi(a)\gg Y^2\)，除以 \((2Y)^2\) 可知该段对加权和贡献至少一个正常数。在 \(X/100\) 以下可取 \(\gg\log X\) 个互不相交的倍增区间，相加即得所证下界。特别地，临界估计中的 \(X^\varepsilon\) 不能统一换成常数。
+\end{solution}

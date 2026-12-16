@@ -1,0 +1,169 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 8.4 理想类与 Gauss 合成
+% 纲要位置：数论计划纲要.md，第 467 行。
+
+\section{理想类与 Gauss 合成}
+\label{n1:sec:0804}
+
+\hyperref[n1:sec:0803]{上一节}的方法可以列出一个负判别式下的所有本原正定型类。给定其中两个类，分别取它们所表示的整数。这两个整数的乘积，能由哪个型类表示？
+
+\ProseParagraphBreak
+
+例如判别式为 \(-23\) 的两个型 \([2,1,3]\) 和 \([2,-1,3]\) 都表示 \(2\)。它们各自与二次序中的一个理想对应，这两个理想互为共轭，乘起来是主理想。将乘积写回二次型，得到 \([1,1,6]\)，而它确实表示 \(2\cdot2=4\)。下文将证明，更换原来两个型的代表只会把对应的理想乘以非零标量，所以所得的型类由原来的两个类确定。
+
+% 纲要位置：数论计划纲要.md，第 469 行。
+\subsection{型到适当可逆理想的构造}
+\label{n1:subsec:0804:01}
+
+先取负整数 \(D\equiv0,1\pmod4\)，在 \(K=\mathbb Q(\sqrt D)\subset\mathbb C\) 中选 \(\operatorname{Im}\sqrt D>0\)。令 \(e\in\{0,1\}\) 满足 \(e\equiv D\pmod2\)，置
+\[
+	\omega=(e+\sqrt D)/2,\qquad R=\mathcal O_D=\mathbb Z+\mathbb Z\omega .
+\]
+由 \(\omega^2-e\omega+(e^2-D)/4=0\)，\(R\) 是二次序，基 \(1,\omega\) 的判别式为 \(D\)。\symidx{\(\mathcal O_D\)：判别式为 \(D\) 的二次序}给定判别式为 \(D\) 的正定型 \(Q=[a,b,c]\)，置
+\begin{equation}\label{n1:eq:ideal-of-form}
+	\theta=(b+\sqrt D)/2,\qquad I_Q=\mathbb Za+\mathbb Z\theta .
+\end{equation}
+因 \(b\equiv e\pmod2\)，\(\theta\) 与 \(\omega\) 相差一个整数，故 \(R=\mathbb Z[\theta]\)。乘以 \(\theta\) 把 \(a\) 送到 \(a\theta\)，把 \(\theta\) 送到 \(\theta^2=b\theta-ac\)，二者都在 \(I_Q\) 内。所以这个格是 \(R\) 的理想。它的基 \(a,\theta\) 在 \(1,\omega\) 下的坐标行列式为 \(a\)，因而 \([R:I_Q]=a\)。直接展开范数，有
+\begin{equation}\label{n1:eq:ideal-norm-form}
+	\frac{\operatorname N_{K/\mathbb Q}(ax+\theta y)}{a}
+	=ax^2+bxy+cy^2 .
+\end{equation}
+这里除以指数 \(a\) 后，范数型的首系数恢复为 \(a\)，中间项则由 \(\theta+\bar\theta=b\) 给出。
+
+\ProseParagraphBreak
+
+对 \(R\) 的非零分式理想 \(I\)，所有将 \(I\) 乘入自身的标量组成一个环，称为它的\term[chengzihuan]{乘子环}[multiplier ring]，记为 \((I:I)=\{z\in K:zI\subseteq I\}\)。若这个环恰为 \(R\)，则称 \(I\) 为 \(R\) 的\term[shidanglixiang]{适当理想}[proper ideal]。如果存在分式理想 \(J\) 使 \(IJ=R\)，就称 \(I\) 可逆。此时若 \(zI\subseteq I\)，两边乘以 \(J\) 得 \(zR\subseteq R\)，取 \(1\in R\) 便知 \(z\in R\)。所以可逆理想都是适当理想。
+
+\begin{proposition}\label{n1:prop:form-invertible-ideal}
+	设 \(Q=[a,b,c]\) 是判别式为 \(D<0\) 的正定型，\(I_Q,\theta\) 如\eqref{n1:eq:ideal-of-form}。\(Q\) 本原、\(I_Q\) 适当、\(I_Q\) 可逆三个条件等价。本原时 \(I_Q^{-1}=a^{-1}\overline{I_Q}\)。
+\end{proposition}
+\begin{proof}
+	因 \(\theta\bar\theta=ac\)，理想 \(a^{-1}I_Q\overline{I_Q}\) 作为 \(\mathbb Z\)-模由 \(a,\theta,\bar\theta,c\) 生成。它包含整数 \(b=\theta+\bar\theta\)。若 \(\gcd(a,b,c)=1\)，它便包含 \(1\)，且全部生成元均在 \(R\) 内，故它等于 \(R\)。这给出了所述逆理想，也推出适当性。
+
+	反过来，若 \(g=\gcd(a,b,c)>1\)，数 \(\theta/g\) 不在 \(R=\mathbb Z+\mathbb Z\theta\) 中。但以它乘 \(I_Q\) 的两个基向量，所得 \((a/g)\theta\) 及 \((b/g)\theta-(c/g)a\) 都在 \(I_Q\) 内，故 \(I_Q\) 不适当。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 470 行。
+% 纲要条目：理想的定向基与范数型
+\subsection{理想的定向基与范数型}
+\label{n1:subsec:0804:02}
+
+取 \(R\) 的非零分式理想 \(I\)。选正整数 \(h\) 使 \(hI\subseteq R\)，再取 \(0\ne\alpha\in hI\)。由 \(\alpha R\subseteq hI\subseteq R\) 可知，\(I\) 是秩为 \(2\) 的格。以 \(1,\omega\) 为 \(K\) 的正向有理基。若 \(I\) 的格基 \(u,v\) 在 \(1,\omega\) 下的坐标矩阵行列式为正，就称 \(u,v\) 为正向基。同一理想的任意两组正向基之间的换基矩阵都在 \(\operatorname{SL}_2(\mathbb Z)\) 中，所以这个正行列式与正向基的选择无关，记作 \(m(I)\)。它是 \(I\) 与 \(R\) 的格余体积之比。若 \(I\subseteq R\)，则 \(m(I)=[R:I]\)。由于乘法映射的行列式是域范数，对 \(\lambda\in K^\times\) 有 \(m(\lambda I)=|\operatorname N_{K/\mathbb Q}(\lambda)|m(I)\)。
+
+\begin{theorem}[型与理想类的对应]\label{n1:thm:form-ideal-correspondence}
+	设 \(D<0,\ D\equiv0,1\pmod4\)，\(R=\mathcal O_D\)。映射 \(Q\mapsto I_Q\) 在判别式为 \(D\) 的本原正定型的适当等价类与 \(R\) 的可逆分式理想类之间给出双射。此处 \(I,J\) 同类指 \(J=\lambda I\) 对某个 \(\lambda\in K^\times\) 成立。逆映射由 \(I\) 的任一正向基 \(u,v\) 给出
+	\begin{equation}\label{n1:eq:form-of-ideal}
+		Q_I(x,y)=\frac{\operatorname N_{K/\mathbb Q}(ux+vy)}{m(I)} .
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	先证明除以 \(m(I)\) 后的范数确实给出整系数型。乘以正整数清去分母后，可设 \(I\subseteq R\)，因为这样缩放会同时改变范数与 \(m(I)\)，比值不变。因 \(I\) 满秩，可写 \(I\cap\mathbb Z=A\mathbb Z,\ A>0\)，而其元素的 \(\omega\) 系数组成 \(k\mathbb Z,\ k>0\)。选 \(r+k\omega\in I\)。从任一元素减去 \(r+k\omega\) 的适当整数倍，就会落入 \(I\cap\mathbb Z\)，故 \(A,r+k\omega\) 是正向基。由 \(A\omega\in I\) 得 \(k\mid A\)。又 \(\omega(r+k\omega)\in I\)，它的 \(\omega\) 系数是 \(r+ke\)，因而 \(k\mid r\)。除以 \(k\) 后，得到与 \(I\) 同类的理想
+	\[
+		J=\mathbb Za+\mathbb Z\theta,\qquad
+		a=A/k>0,\qquad \theta=r/k+\omega .
+	\]
+	令 \(b=\theta+\bar\theta\)。由 \(\theta^2-b\theta=-\theta\bar\theta\in J\cap\mathbb Z=a\mathbb Z\)，可取整数 \(c=\theta\bar\theta/a\)。于是 \(b^2-4ac=(\theta-\bar\theta)^2=D\)，而 \(J=I_{[a,b,c]}\)。\cref{n1:prop:form-invertible-ideal}说明 \(J\) 可逆时这个型本原；也说明在此二次序中，每个适当分式理想均可逆，因为将理想乘以非零标量不改变乘子环。
+
+	在 \(J\) 的上述基下，\eqref{n1:eq:form-of-ideal}就是\eqref{n1:eq:ideal-norm-form}。更换正向基只会适当换元。乘以任一 \(\lambda\in K^\times\) 时，分子与分母同乘 \(\lambda\bar\lambda>0\)，而基的定向也保留，故所得型类与理想类代表无关。这已证明理想给出一个本原正定型类，且 \(I_Q\) 给回 \(Q\)。
+
+	为核对另一方向，取 \(I\) 的任一正向基 \(u,v\)，写 \(m=m(I)\)，令 \([a,b,c]\) 为它给出的型。展开范数得 \(a=u\bar u/m,\ b=(\bar u v+u\bar v)/m\)。在基 \(1,\omega\) 下展开行列式又得 \(\bar u v-u\bar v=m(\omega-\bar\omega)=m\sqrt D\)。因此
+	\[
+		a=(\bar u/m)u,\qquad (b+\sqrt D)/2=(\bar u/m)v ,
+	\]
+	即 \(I_{[a,b,c]}=(\bar u/m)I\)。特别地，对 \(I_Q\) 作任何正向换基所得的新型，其理想与 \(I_Q\) 同类。这同时证明正向映射在型类上良定，且两映射互逆。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 471 行。
+\subsection{非极大序的导子与可逆性}
+\label{n1:subsec:0804:03}
+
+由\cref{n1:thm:quadratic-integers}可写 \(\mathcal O_K=\mathbb Z+\mathbb Z\omega_K\)。二次域中任一序所含元素的 \(\omega_K\) 系数组成某个 \(f\mathbb Z\)，其中 \(f\ge1\)。从系数为 \(f\) 的元素减去整数即得 \(f\omega_K\)，故这个序为 \(R=\mathbb Z+f\mathcal O_K\)。其基 \(1,f\omega_K\) 给出 \(D=f^2d_K\)，其中 \(d_K\) 是域判别式。此时导子理想为 \(f\mathcal O_K\)。确实，若 \(z=m+fn\omega_K\in R\)，则 \(z\mathcal O_K\subseteq R\) 等价于 \(z\omega_K\in R\)。由 \(\omega_K^2=\operatorname{Tr}(\omega_K)\omega_K-\operatorname{N}(\omega_K)\)，后一个条件恰是 \(f\mid m\)。这个正整数 \(f\) 也称为二次序的导子。
+
+\begin{proposition}\label{n1:prop:form-ideal-away-conductor}
+	在虚二次序 \(R=\mathbb Z+f\mathcal O_K\) 中，若非零整理想 \(I\) 满足 \(I+f\mathcal O_K=R\)，则 \(I\) 可逆。
+\end{proposition}
+\begin{proof}
+	由上面的型与理想的对应，只要检验乘子环是 \(R\)。若 \(zI\subseteq I\)，则 \(z\) 的乘法在 \(I\) 的整数基下有整数矩阵。它的首一特征多项式消去这个乘法映射，作用到任意非零的 \(I\) 中元素可知，它也消去 \(z\)，故 \(z\in\mathcal O_K\)。由互素条件，写 \(1=i+h\)，其中 \(i\in I,\ h\in f\mathcal O_K\)。因 \(zi\in I\) 且 \(zh\in f\mathcal O_K\)，有 \(z=zi+zh\in R\)。反向包含由 \(I\) 为 \(R\)-理想即得。
+\end{proof}
+
+在 \(R=\mathbb Z[2i]\) 中，与导子 \(F=2\mathbb Z[i]\) 不互素的理想有的可逆，有的不可逆。例如 \(iF=F\) 而 \(i\notin R\)，故 \(F\) 本身不适当，也不可逆。因 \([R:F]=2\)，其基 \(2,2i\) 给出的型为 \((4x^2+4y^2)/2\)，即 \([2,0,2]\)，确实不本原。另一方面，主理想 \(2R\) 包含于 \(F\)，却有逆理想 \(\tfrac12 R\)。
+
+% 纲要位置：数论计划纲要.md，第 472 行。
+% 纲要条目：用互素首系数计算合成
+\subsection{用互素首系数计算合成}
+\label{n1:subsec:0804:04}
+
+固定判别式 \(D<0\)，通过\cref{n1:thm:form-ideal-correspondence}，将两个本原正定型类对应的可逆理想类相乘，再把结果对应回型类。这项运算称为\term[Gausshecheng]{Gauss 合成}[Gauss composition]。若把理想代表 \(I,J\) 分别换成 \(\lambda I,\mu J\)，积理想只相差一个非零标量 \(\lambda\mu\)，所以结果属于同一型类。要计算合成，可以先选首系数互素的两个代表，再把其中间系数调到同一个整数。下面先证明能选到这样的代表。
+
+\begin{lemma}\label{n1:lem:form-leading-coprime}
+	设 \(Q\) 为本原正定整系数二元二次型，\(m\) 为正整数。\(Q\) 适当等价于一个首系数与 \(m\) 互素的型。
+\end{lemma}
+\begin{proof}
+	当 \(m=1\) 时可用 \(Q\) 本身。对每个素数 \(p\mid m\)，从 \((1,0),(0,1),(1,1)\) 中选一对 \((u_p,v_p)\)，使 \(Q(u_p,v_p)\not\equiv0\pmod p\)。这样的选择存在，因为三个型值分别为 \(a,c,a+b+c\)，不能同时被 \(p\) 整除。用中国剩余定理选非零整数 \(v\)，使 \(v\equiv v_p\pmod p\) 对各 \(p\mid m\) 成立。再选 \(u\equiv u_p\pmod p\)，并对每个整除 \(v\) 但不整除 \(m\) 的素数 \(q\) 加上 \(u\equiv1\pmod q\)。这些同余条件的模数两两互素，故有解。若 \(p\mid v\) 且 \(p\mid m\)，则 \(v_p\equiv0\pmod p\)。若还有 \(u_p\equiv0\pmod p\)，就会有 \(Q(u_p,v_p)\equiv0\pmod p\)，与选择矛盾。因此，整除 \(v\) 的素数，无论是否整除 \(m\)，都不整除 \(u\)，即 \(\gcd(u,v)=1\)。又对每个 \(p\mid m\) 均有 \(Q(u,v)\equiv Q(u_p,v_p)\not\equiv0\pmod p\)，故 \(Q(u,v)\) 与 \(m\) 互素。由\cref{n1:prop:primitive-form-representation}，它可作新首系数。
+\end{proof}
+
+给定判别式同为 \(D\) 的两个本原正定型，对第二个型应用引理，其中 \(m\) 取第一个型的首系数。所得两型写作 \([a,b,c],[a',b',c']\)，其中 \(\gcd(a,a')=1\)。为把两型的中间系数调成同一个 \(B\)，需要
+\begin{equation}\label{n1:eq:form-composition-crt}
+	B\equiv b\pmod{2a},\qquad B\equiv b'\pmod{2a'} .
+\end{equation}
+写 \(B=b+2ak\)。因为 \(b,b'\) 同奇偶，第二式化为 \(ak\equiv(b'-b)/2\pmod{a'}\)，故 \(k\) 在模 \(a'\) 的意义下唯一，\(B\) 也就唯一到模 \(2aa'\)。用\eqref{n1:eq:form-shear}把两型的中间系数均调成 \(B\)。它们的判别式仍是 \(D\)，所以 \(B^2-D\) 同时被 \(4a\) 和 \(4a'\) 整除，进而被 \(4aa'\) 整除。记所得整数为 \(C=(B^2-D)/(4aa')\)。
+
+\begin{theorem}[Gauss 合成]\label{n1:thm:form-composition}
+	给定判别式同为 \(D<0\) 的两个本原正定型，经适当换元选取代表 \([a,b,c]\) 和 \([a',b',c']\)，使 \(\gcd(a,a')=1\)。以 \(B\) 表示\eqref{n1:eq:form-composition-crt}的一个解。两个型类经 Gauss 合成后所得型类的一个本原正定代表为
+	\[
+		[aa',B,(B^2-D)/(4aa')] .
+	\]
+\end{theorem}
+\begin{proof}
+	写 \(\theta=(B+\sqrt D)/2\)。两理想分别以 \(a,\theta\) 和 \(a',\theta\) 为基，乘积由 \(aa',a\theta,a'\theta,\theta^2\) 在 \(\mathbb Z\) 上生成。由 \(\gcd(a,a')=1\)，中间两项的整数线性组合给出 \(\theta\)，又有 \(\theta^2=B\theta-aa'C\)，故乘积恰为 \(\mathbb Zaa'+\mathbb Z\theta\)。这是公式右端型的理想，且作为两个可逆理想之积仍可逆。按\cref{n1:prop:form-invertible-ideal}，所得型本原；其首系数为正且判别式为 \(D<0\)，故正定。
+\end{proof}
+
+适当换元保持型所表示的整数不变，因此可先将两个型的中间系数都调成 \(B\)。把相应的 \(ax+\theta y\) 与 \(a'x'+\theta y'\) 相乘，在积理想的基 \(aa',\theta\) 下所得坐标为
+\[
+	xx'-Cyy',\qquad ax y'+a'x'y+Byy' .
+\]
+取范数再除以 \(aa'\)，便把原来两个型值的乘积写成合成型的一个值。
+
+% 纲要位置：数论计划纲要.md，第 473 行。
+\subsection{群结构与代表元无关性}
+\label{n1:subsec:0804:05}
+
+计算时，若把 \(B\) 换成另一个同余解，中间系数就改变 \(2aa'\) 的整数倍。这恰好是在合成型上作一次\eqref{n1:eq:form-shear}的换元。由理想类乘法的结合律及交换律，本原正定型类组成交换群，与 \(\operatorname{Pic}(\mathcal O_D)\)（可逆分式理想模主分式理想）同构。\symidx{\(\operatorname{Pic}(R)\)：序 \(R\) 的可逆理想类群}单位元由 \(R\) 的范数型
+\[
+	[1,e,(e^2-D)/4]
+\]
+给出，称为\term[zhuxing]{主型}[principal form]。由 \(I_Q\bar I_Q=aR\)，逆类用 \(\bar I_Q\) 表示。为得到正向基，将 \(a,\bar\theta\) 中的第二项取负，得到的逆型为 \([a,-b,c]\)。
+
+\begin{example}\label{n1:exm:compose-minus-twentythree}
+	求判别式 \(-23\) 的型 \(F=[2,1,3]\) 的类的平方。同一个型的两个首系数都为 \(2\)，可先把第二个代表换为 \([3,-1,2]\)。此时取 \(B=5\)，它满足 \(B\equiv1\pmod4,\ B\equiv-1\pmod6\)。积的代表是 \([6,5,2]\)，交换后得 \([2,-5,6]\)，再取 \(k=1\) 平移，得约化型 \([2,-1,3]\)。所以 \([F]^2=[F]^{-1}\)。\cref{n1:exm:forms-minus-twentythree}的枚举证明这三类互异，故类群是由 \([F]\) 生成的三阶循环群。用理想范数从另一条路计算同一个类群的过程见\cref{n1:ex:classgroup-minus-twentythree}。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 474 行。
+% 纲要条目：不定型与窄理想类群
+\subsection{不定型与窄理想类群}
+\label{n1:subsec:0804:06}
+
+设 \(D>0\) 非平方且 \(D\equiv0,1\pmod4\)，令 \(K=\mathbb Q(\sqrt D)\)。在指定实嵌入下取 \(\sqrt D>0\)，取 \(e\in\{0,1\}\) 使 \(e\equiv D\pmod2\)，仍以 \(1,(e+\sqrt D)/2\) 为正向基。此时非零元素在两个实嵌入下的像可能异号，因而范数为负。乘以这样的元素会反转有理基的定向。
+
+\ProseParagraphBreak
+
+令 \(R=\mathcal O_D=\mathbb Z[(e+\sqrt D)/2]\)。若 \(R\) 的两个可逆分式理想满足 \(J=\lambda I\)，且 \(\lambda\in K^\times\) 在两个实嵌入下都为正，就称 \(I,J\) 属于同一窄类。所得群称为\term[zhaoleiqun]{窄理想类群}[narrow ideal class group]，记作 \(\operatorname{Pic}^{+}(R)\)。\symidx{\(\operatorname{Pic}^{+}(R)\)：实二次序的窄理想类群}若 \(\lambda\) 的两个嵌入值都为负，则 \(-\lambda\) 的两个嵌入值都为正，且 \((-\lambda)I=\lambda I\)。因此这里也可只要求 \(\operatorname N_{K/\mathbb Q}(\lambda)>0\)。
+
+\begin{proposition}\label{n1:prop:indefinite-form-narrow-classes}
+	设 \(D>0\) 非平方，\(D\equiv0,1\pmod4\)。判别式为 \(D\) 的本原不定二元二次型的适当等价类与 \(\operatorname{Pic}^{+}(\mathcal O_D)\) 一一对应。可先在型类中取 \(a>0\) 的代表，再按\eqref{n1:eq:ideal-of-form}构造理想。
+\end{proposition}
+\begin{proof}
+	判别式为正的型在实平面上兼取正负值。正值区域是非空开集，其中有有理向量。清除分母，再除去两坐标的最大公因数，即得一个使型值为正的本原整数向量。由\cref{n1:prop:primitive-form-representation}可将它选为第一列，故能取 \(a>0\)。
+
+	对这样的代表，\(\theta^2=b\theta-ac\) 及\cref{n1:prop:form-invertible-ideal}的乘积和乘子环计算仍成立。反过来，把理想乘以正有理数、化到基 \(a,\theta\) 的步骤只用到整除关系，所得型仍有判别式 \(D\)，且可逆性仍等价于型的本原性。在任一正向基下，\eqref{n1:eq:form-of-ideal}给出的型适当等价于这个型。乘以正范数标量时定向不变，分子和分母同乘其范数，故在窄类上良定。若基 \(u,v\) 给出的首系数为正，则 \(\operatorname N(u)=a\,m(I)>0\)。和负判别式时一样，由 \(\bar u v-u\bar v=m(I)\sqrt D\) 得恢复的理想为 \((\bar u/m(I))I\)，所用标量的范数为正。这就证明了两映射在所述等价关系下互逆。
+\end{proof}
+
+例如 \(R=\mathbb Z[\sqrt3]\) 的判别式为 \(12\)，主理想 \(I=\sqrt3R\) 有正向基 \(3,\sqrt3\)，指数为 \(3\)，给出的型是 \(3x^2-y^2\)。它若与主型 \(x^2-3y^2\) 适当等价，就应表示 \(1\)，但模 \(3\) 时这要求 \(y^2\equiv-1\pmod3\)。在理想一侧，同一障碍表现为 \(I\) 的任一生成元均是 \(\sqrt3\) 乘以单位，而 \(\mathbb Z[\sqrt3]\) 的单位范数均为 \(1\)，故所有生成元的范数都是负的。
+
+\ProseParagraphBreak
+
+在一般实二次序中，若存在负范数单位，就可用它调整任一比例因子 \(\lambda\) 的范数符号而保持理想不变。因此普通与窄两种等价关系相同。若没有负范数单位，则 \((\sqrt D)\) 的每个生成元都具有负范数，它代表非平凡窄类。任意两个负范数生成元之比具有正范数，故这一类恰含所有由负范数元素生成的主理想。由正范数元素生成的主理想则属于平凡窄类。
+
+\ProseParagraphBreak
+
+不定型的自同构也会出现新的现象。由 \(\sqrt3=[1;\overline{1,2}]\) 及\cref{n1:thm:pell-fundamental-solution}，大于 \(1\) 的最小范数一单位为 \(2+\sqrt3\)。它在基 \(1,\sqrt3\) 下的乘法矩阵为 \(\left(\begin{smallmatrix}2&3\\1&2\end{smallmatrix}\right)\)，故这个换元保持主型 \(x^2-3y^2\)。它的各个整数次幂互不相同，给出无穷多个适当自同构。正定约化型的界 \(3a^2\le |D|\) 来自 \(a>0\) 和 \(|b|\le a\le c\)。这两个条件会迫使 \(D=b^2-4ac<0\)，因而不能用于这里的不定型。

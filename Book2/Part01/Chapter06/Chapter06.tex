@@ -1,0 +1,238 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第6章　Tate 的局部与整体 \(\zeta\) 积分
+% 纲要位置：数论计划纲要.md，第 1515 行。
+% 纲要内容开始
+% > 本章与第7章可作为从类域论进入 \(L\) 函数的独立路线；初读素数分布可直接转入第二编。
+% 纲要内容结束
+
+\chapter[Tate 的局部与整体 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 积分]{\mbox{Tate 的局部}\allowbreak\mbox{与整体 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 积分}}
+\label{n2:ch:06}
+\BookChapterNumber{n2:ch:06}
+
+\begin{chapterabstract}
+	数域的 Hecke \(L\) 函数由各素理想处的 Euler 因子组成。Tate 把这些因子与实、复位置的 \(\Gamma\) 因子统一写成局部积分，再把局部积分合为一个整体积分。借助 adèle 上的 Poisson 求和，可把 idèle 的模小于 \(1\) 的那段积分换到模大于 \(1\) 的一侧。两段积分中的非零格点和都随模增大而迅速衰减。整体积分的极点只可能来自两个零项，并且要求特征在模一 idèle 类群上平凡。计算模一 idèle 类群的体积，就能由这些零项推得解析类数公式。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 从加法特征的导子理想确定自对偶测度，计算平移球和单位壳层的 Fourier 变换。
+		\item 为未分歧与分歧的乘法特征选取测试函数，用有限 Gauss 和求出局部根数。
+		\item 证明 adèle 上的 Poisson 公式，将 idèle 积分展开为 Euler 乘积，并说明两个零项如何给出整体积分的留数。
+		\item 用模一 idèle 类群的体积计算 Dedekind \(\zeta\) 函数在 \(1\) 与 \(0\) 处的首项。
+	\end{itemize}
+\end{learninggoals}
+
+Riemann \(\zeta\) 函数按正整数求和，数域的 Dedekind \(\zeta\) 函数则按非零整理想求和。若要估计范数不超过 \(X\) 的非零整理想有多少，可以先看 \(K=\mathbb Q(i)\)。在这个域中，元素 \(a+bi\) 的范数是 \(a^2+b^2\)，正好是复平面上该点到原点的距离的平方。
+
+\ProseParagraphBreak
+
+Gauss 整数环可按范数作带余除法，因此每个非零理想都是主理想。将一个生成元乘以四个单位 \(\pm1,\pm i\)，恰好得到这个理想的全部生成元。于是可以先数圆盘 \(a^2+b^2\le X\) 内的非零整格点，再除以 \(4\)，就得到理想数。若把原点也计入，给每个格点配一个单位正方形，那么只有靠近圆周的一圈正方形会给面积估计带来误差，故理想数为 \(\pi X/4+O(\sqrt X+1)\)。第一卷第~18.2.4~小节说明怎样由理想计数的主项得到留数，所以 \(\zeta_{\mathbb Q(i)}(s)\) 在 \(1\) 处的留数是 \(\pi/4\)。若改从各个位置上的局部积分求留数，\(\pi\) 和四个单位会分别出现在哪里？
+
+\ProseParagraphBreak
+
+Tate 的做法\footnote{约翰·泰特（John Torrence Tate，1925--2019），美国数学家，在博士论文中用 adèle 上的 Fourier 分析研究了 Hecke \(L\) 函数的解析延拓和函数方程。}是给每个位置选一个测试函数，再在局部乘法群上作 Mellin 积分。取平凡特征时，在有限位置用单位球的示性函数，赋值为 \(j\ge0\) 的每一层元素给出 Euler 因子的一项。实、复位置用高斯函数，积分给出 \(\Gamma\) 因子。
+
+\ProseParagraphBreak
+
+将各处测试函数相乘，得到 adèle 环上的函数 \(\Phi\)。在 idèle 群上作 Mellin 积分时，将同一 idèle 类中的元素写成 \(a\alpha\)（\(\alpha\in K^\times\)），就会遇到 \(\sum_{\alpha\in K^\times}\Phi(a\alpha)\)。补上 \(\alpha=0\) 这一项，便可对加法群 \(K\) 上的和作 Poisson 变换。\secref{n2:sec:0604}将证明在整个对角域上恒取 \(1\) 的频率恰由 \(K\) 中的元素给出。因此两边都在 \(K\) 上求和，最后可从两边的零项算出极点与留数。
+
+\input{Part01/Chapter06/Section0601}
+\input{Part01/Chapter06/Section0602}
+\input{Part01/Chapter06/Section0603}
+\input{Part01/Chapter06/Section0604}
+\input{Part01/Chapter06/Section0605}
+\input{Part01/Chapter06/Section0606}
+
+\begin{chaptersummary}
+	章首数 Gauss 整数时用了圆盘的面积和四个单位。改用整体积分重算，模一 idèle 类群的体积是 \(2/4\)，分子 \(2\) 来自复位置取 \(y=\log\|z\|_{\mathbb C}=2\log|z|\) 后的角积分，分母 \(4\) 来自单位根。有限处标准球的加法体积之积为 \(1/\sqrt{4}\)。这两个体积的乘积给出整体积分的留数 \(1/4\)；除去无穷处在 \(1\) 的因子 \(1/\pi\)，就得到理想计数中同一个 \(\pi/4\)。
+
+	\ProseParagraphBreak
+
+	对一般数域，用 Poisson 公式把小模一侧的格点和换到大模一侧，再分出两个零项。\(\widehat\Phi(0)\) 与 \(\Phi(0)\) 分别决定平凡特征的整体积分在 \(1,0\) 处的留数。若 Hecke 特征在模一类群上非平凡，这两项在积分中都被消去。各处测试函数的变换还保留了分歧导子、实处的奇偶性、复处的角参数和各处的相位，它们共同决定完成函数的函数方程。\hyperref[n2:ch:07]{下一章}在有限像表示上构造 Artin 局部因子，并用互反律把一维情形的因子与相应有限阶 Hecke 特征的因子联系起来。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:tate-affine-measure}
+	设 \(F\) 是非 Archimedes 局部域，\(\pi\) 为统一化元，\(q\) 为剩余域的阶。用 \((a,b)\) 表示仿射变换 \(x\mapsto ax+b\)，其中 \(a\ne0\)。取 \(\mathrm dx,\mathrm d^\times x\) 如\secref{n2:sec:0601}。分别求这个群的一组左、右 Haar 测度，并算出把一个可测集右乘 \((\pi,0)\) 后，其左 Haar 体积变为原来的几倍。
+\end{exercise}
+\begin{solution}
+	复合两个仿射变换，得到群的乘法 \((a,b)(c,d)=(ac,b+ad)\)。固定 \((c,d)\) 作左乘时，\((a,b)\) 变为 \((ca,d+cb)\)。乘法坐标的测度 \(\mathrm d^\times a\) 不变，加法坐标的测度 \(\mathrm db\) 乘以 \(\|c\|_F\)，而新乘法坐标的模也乘了 \(\|c\|_F\)。所以将测度除以 \(\|a\|_F\) 后，两个因子相消，\(\mathrm d^\times a\,\mathrm db/\|a\|_F\) 左不变。
+
+	右乘 \((c,d)\) 将参数变为 \((ac,b+ad)\)。固定 \(a\) 时，加法坐标只是平移；改变乘法坐标时，\(\mathrm d^\times a\) 也不变。先对 \(b\) 积分，再对 \(a\) 积分，便知 \(\mathrm d^\times a\,\mathrm db\) 右不变。特别是右乘 \((\pi,0)\) 时，这个乘积测度不变，但左 Haar 测度的密度从 \(1/\|a\|_F\) 变成 \(1/\|a\pi\|_F\)。故可测集的左 Haar 体积乘以 \(\|\pi\|_F^{-1}=q\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-ramified-two-ball}
+	在 \(F=\mathbb Q_2(i)\) 上取迹特征，置 \(\pi=1+i\)。求 \(\mathcal O_F\) 的自对偶体积，以及 \(B=\pi+\pi^3\mathcal O_F\) 的示性函数的 Fourier 变换。若改用特征 \(x\mapsto\psi_F(\pi x)\)，变换的支撑和振幅各怎样改变？
+\end{exercise}
+\begin{solution}
+	为确定单位球的自对偶体积，先求迹特征的导子。因为 \(\pi\) 的 Eisenstein 多项式是 \(X^2-2X+2\)，扩张 \(F/\mathbb Q_2\) 全分歧，有 \(\mathcal O_F=\mathbb Z_2[\pi]\)，剩余域阶为 \(2\)。由第一卷第~11.4.2~小节的导数公式，不同理想由 \(2\pi-2=2i=\pi^2\) 生成。于是迹特征的导子理想是 \(\pi^{-2}\mathcal O_F\)，自对偶体积为 \(\operatorname{vol}(\mathcal O_F)=2^{-1}\)。写 \(\mathcal O=\mathcal O_F\)，将球的中心 \(\pi\) 和平移子群 \(\pi^3\mathcal O\) 代入式\eqref{n2:eq:tate-ball-fourier}，得
+	\[
+	  \widehat{\mathbf1_B}(y)=2^{-4}\overline{\psi_F(\pi y)}\,
+	                       \mathbf1_{\pi^{-5}\mathcal O}(y).
+	\]
+	改用 \(\psi_F(\pi\,\cdot)\) 后，导子指数从 \(-2\) 变为 \(-3\)，\(\mathcal O\) 的自对偶体积为 \(2^{-3/2}\)。所以变换的支撑扩大为 \(\pi^{-6}\mathcal O\)，支撑上的振幅变为 \(2^{-3/2-3}=2^{-9/2}\)，相位也相应变为 \(\overline{\psi_F(\pi^2 y)}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-shell-plancherel}
+	在非 Archimedes 局部域 \(F\) 上取导子理想为 \(\mathcal O\) 的加法特征及自对偶测度。求 \(\mathbf1_{\mathcal O^\times}\) 的 Fourier 变换，并对这个函数直接验证变换前后的模平方积分相等。
+\end{exercise}
+\begin{solution}
+	由 \(\mathbf1_{\mathcal O^\times}=\mathbf1_{\mathcal O}-\mathbf1_{\pi\mathcal O}\) 及球的变换公式，有
+	\[
+	  \widehat{\mathbf1_{\mathcal O^\times}}
+	       =\mathbf1_{\mathcal O}-q^{-1}\mathbf1_{\pi^{-1}\mathcal O}.
+	\]
+	它在 \(\mathcal O\) 上等于 \(1-q^{-1}\)，在 \(\pi^{-1}\mathcal O\setminus\mathcal O\) 上等于 \(-q^{-1}\)，在其余处为零。两块的加法体积分别为 \(1,q-1\)，故模平方积分为 \((1-q^{-1})^2+(q-1)q^{-2}=1-q^{-1}\)。原函数模平方的积分也是 \(\mathcal O^\times\) 的加法体积 \(1-q^{-1}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-unit-coset-conductor}
+	在非 Archimedes 局部域 \(F\) 中，取非平凡加法特征 \(\psi\)，使 \(\mathcal O^\perp=\mathfrak p^{-d}\)，并取相应的自对偶加法测度。设 \(\chi\) 为导子指数 \(n\) 的酉特征。对于整数 \(r\ge1\)，令 \(\phi_r=\mathbf1_{1+\mathfrak p^r}\)。计算 \(Z(\phi_r,\chi,s)\) 及 \(\widehat\phi_r\)。对哪些 \(r\)，这个积分非零？仅凭这些积分能否确定 \(\chi\) 的导子指数？
+\end{exercise}
+\begin{solution}
+	支撑上的元素绝对值为 \(1\)，因而积分是 \(\chi\) 在紧群 \(U_r\) 上的积分。当 \(r<n\) 时，平移一个特征值不为 \(1\) 的元素即知积分为零。当 \(r\ge n\) 时，积分等于 \(U_r\) 的乘法体积。单位群模 \(U_r\) 的商同构于 \((\mathcal O/\mathfrak p^r)^\times\)，其阶为 \((q-1)q^{r-1}\)，故这时积分等于 \(1/((q-1)q^{r-1})\)，与 \(s\) 无关。另一方面，\(1+\mathfrak p^r\) 是加法球的平移，因而
+	\[
+	 \widehat\phi_r(y)
+	    =q^{-r-d/2}\overline{\psi(y)}\,
+	        \mathbf1_{\mathfrak p^{-r-d}}(y).
+	\]
+	若已知 \(\chi\) 分歧，第一个得到非零乘法积分的 \(r\) 正好是导子指数 \(n\)。若事先不知道 \(\chi\) 是否分歧，困难在于 \(n=0\) 与 \(n=1\) 会给出同样的积分。当 \(q>2\) 时，剩余域乘法群有非平凡特征，因而这两种情况都能出现，无法区分。当 \(q=2\) 时，\(U_1=U_0\)，不可能有 \(n=1\)，从而可以确定 \(n\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-dyadic-epsilon}
+	在 \(\mathbb Q_2^\times\) 上取 \(\chi(2)=-1\)，对奇单位按模 \(4\) 的 \(1,3\) 两类分别取 \(1,-1\)。取 \(\psi(x)=e^{-2\pi i\{x\}_2}\)。求 \(\varepsilon(s,\chi,\psi)\)，再将加法特征改为 \(\psi'(x)=\psi(2x)\)，从导子和有限和直接计算新的 \(\varepsilon\) 因子，与换元公式比较。
+\end{exercise}
+\begin{solution}
+	\(\chi\) 在 \(U_1=\mathbb Z_2^\times\) 上非平凡，在 \(U_2\) 上平凡，故 \(n=2\)。标准加法特征有 \(d=0\)，在 \(c_\chi=4\) 时的有限和为 \(e^{2\pi i/4}-e^{6\pi i/4}=2i\)。因 \(\chi(4)=1\)，式\eqref{n2:eq:local-tate-epsilon-finite}给出 \(i\,4^{1/2-s}\)。现在 \(\ker\psi'=2^{-1}\mathbb Z_2\)，故 \(d=1\)，取 \(c_\chi=8\)。有限和中的加法因子 \(\overline{\psi'(u/8)}=\overline{\psi(u/4)}\) 没有改变，而 \(\chi(8)=-1\)，新因子为 \(-i\,8^{1/2-s}\)。两因子之比是 \(-2^{1/2-s}=\chi(2)\|2\|_2^{s-1/2}\)，与式\eqref{n2:eq:local-tate-additive-change}相符。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-complex-radial-derivative}
+	在复位置使用标准迹特征及自对偶测度。取 \(\chi(z)=z/|z|\)，令 \(\phi(z)=\bar z\,|z|^2 e^{-2\pi|z|^2}\)。从带参数的高斯函数求出 \(\widehat\phi\)，再直接对两边作径向积分，核验归一化的局部函数方程。
+\end{exercise}
+\begin{solution}
+	对 \(t>0\)，标准迹特征及自对偶测度给出
+	\[
+	 \widehat{\bar z\,e^{-2\pi t|z|^2}}(w)
+	     =-iw t^{-2} e^{-2\pi|w|^2/t}.
+	\]
+	这是标准高斯在两个实方向上的伸缩，再对频率求一次导的结果。两边对 \(t\) 求导后乘 \(-1/(2\pi)\)，在 \(t=1\) 处便有 \(\widehat\phi(w)=-iw(1/\pi-|w|^2)e^{-2\pi|w|^2}\)。在 \(1/2\le t\le2\) 上，高斯乘固定多项式的一致控制允许在 Fourier 积分中求导。
+
+	在 \(0<\Re s<1\) 内，径向积分给出
+	\[
+	    Z(\phi,\chi,s)=4\int_0^\infty e^{-2\pi r^2}r^{2s+3}\,\frac{\mathrm dr}{r}
+	         =\Gamma_{\mathbb C}(s+3/2).
+	\]
+	将其除以 \(L(s,\chi)=\Gamma_{\mathbb C}(s+1/2)\)，得到 \((s+1/2)/(2\pi)\)。在对偶侧令 \(v=3/2-s\)，则 \(L(1-s,\chi^{-1})=\Gamma_{\mathbb C}(v)\)。由上面的变换式，归一化积分为
+	\[
+	  -i\left(\frac1\pi-\frac{\Gamma_{\mathbb C}(v+1)}{\Gamma_{\mathbb C}(v)}\right)
+	    =-i\,\frac{s+1/2}{2\pi}.
+	\]
+	这里用到了 \(\Gamma_{\mathbb C}(v+1)=v\Gamma_{\mathbb C}(v)/(2\pi)\)。两端正好相差复位置角参数 \(m=1\) 的因子 \(-i\)。所得恒等式延拓到全平面。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:adelic-mod-five-theta}
+	在 \(\mathbb A_{\mathbb Q}\) 上，取实处分量 \(e^{-\pi t x^2}\)（\(t>0\)），在 \(5\) 处取 \(\mathbb Z_5\) 上的模 \(5\) 二次特征 \(\chi(x\bmod5)\) 并在其外取零，其余处取 \(\mathbf1_{\mathbb Z_p}\)。计算此纯张量的 Fourier 变换，并证明
+	\[
+	   H(t)=\sum_{n\in\mathbb Z}\chi(n)e^{-\pi t n^2}
+	       =(5t)^{-1/2}H(1/(25t)).
+	\]
+	说明这个式子两侧为何都没有零频贡献。
+\end{exercise}
+\begin{solution}
+	在 \(5\) 处将函数写成 \(\sum_{a=1}^4\chi(a)\mathbf1_{a+5\mathbb Z_5}\)。对偶支撑包含在 \(5^{-1}\mathbb Z_5\) 内。在此取 \(y=b/5\)、\(b\in\mathbb Z_5\)，以同一符号 \(b\) 表示其模 \(5\) 的剩余类。球的变换给出
+	\[
+	 \widehat\Phi_5(b/5)=\frac15\sum_{a=1}^4\chi(a)e^{2\pi i ab/5}
+	                     =\frac{\chi(b)}{\sqrt5}.
+	\]
+	指数中的正号来自所取有限位置特征的共轭。最后一步用模 \(5\) 的二次 Gauss 和等于 \(\sqrt5\)，以及在 \(b=0\bmod5\) 时特征之和为零。实处变换为 \(t^{-1/2}e^{-\pi y^2/t}\)，其余局部因子保持不变。因而原侧只取整数 \(n\)，对偶侧只需取 \(y=n/5\)，代入\cref{n2:thm:adelic-poisson}得所求等式。有限因子在原点取 \(\chi(0)=0\)，其变换在原点也因一个周期内的抵消而取零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:adelic-rational-field-dual-balls}
+	在 \(K=\mathbb F_q(T)\) 上用微分 \(\omega=\mathrm dT\) 定义整体留数特征。对任意整数 \(m\)，令 \(U_m\) 在有限处取 \(\mathcal O_v\)，在无穷处取 \(t^{-m}\mathcal O_\infty\)，其中 \(t=1/T\)。求 \(\widehat{\mathbf1}_{U_m}\)，并用多项式计数验证对所有整数 \(m\) 都成立的 Poisson 公式。
+\end{exercise}
+\begin{solution}
+	在对应于首一不可约多项式 \(P\) 的有限位置，\(P(T)\) 是统一化元，且 \(P'(T)\) 是单位，因为有限域上的不可约多项式可分。由 \(\mathrm dP=P'(T)\mathrm dT\) 可知 \(\mathrm dT\) 的阶为零。无穷处 \(\mathrm dT=-t^{-2}\mathrm dt\)，阶为 \(-2\)。因此 \(U_m^\perp=U_{-2-m}\)，且有限处的赋值环的体积均为 \(1\)，无穷处 \(\operatorname{vol}(\mathcal O_\infty)=q\)。由球的变换得
+	\[
+	 \widehat{\mathbf1}_{U_m}=q^{m+1}\mathbf1_{U_{-2-m}} .
+	\]
+	在所有有限位置都整的有理函数是多项式。对非零多项式 \(f\)，有 \(\operatorname{ord}_\infty(f)=-\deg f\)。故 \(\#(K\cap U_m)=q^{\max(0,m+1)}\)：当 \(m<0\) 时只有零函数，当 \(m\ge0\) 时可自由选取 \(1,T,\ldots,T^m\) 的系数。这给出
+	\[
+	 q^{\max(0,m+1)}
+	     =q^{m+1}q^{\max(0,-m-1)} .
+	\]
+	特别在 \(m=-1\) 时，\(U_{-1}\) 自对偶，商体积的归一化使两侧均为 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-dual-root-numbers}
+  设 \(\chi\) 是局部域 \(F\) 的乘法群 \(F^\times\) 的酉特征，\(\psi\) 是固定的非平凡加法特征。连续使用两次局部函数方程，确定
+  \(\varepsilon(s,\chi,\psi)\varepsilon(1-s,\chi^{-1},\psi)\)。
+  对数域的 idèle 类群上的连续酉特征 \(\chi\)，由此证明 \(W_{\chi^{-1}}=\overline{W_\chi}\)，并用模 \(3\) 的奇特征检查局部与整体的等式。
+\end{exercise}
+\begin{solution}
+  选取使 \(Z(h,\chi,s)=L(s,\chi)\) 的测试函数。第一次取 Fourier 变换得到乘数 \(\varepsilon(s,\chi,\psi)\)，第二次使用同一个 \(\psi\)，故所得乘数之积等于 \(Z(h(-\,\cdot),\chi,s)/L(s,\chi)\)。令 \(x\mapsto-x\)，分子是 \(\chi(-1)Z(h,\chi,s)\)，所以所求为 \(\chi(-1)\)。此计算可先在 \(0<\Re s<1\) 进行，再按整函数恒等定理延拓。
+
+  取 \(s=1/2\) 并对所有位置相乘。整体特征在主 idèle \(-1\) 上平凡，因此 \(W_\chi W_{\chi^{-1}}=\prod_v\chi_v(-1)=1\)。因每个根数的模均为 \(1\)，得到共轭关系。对模 \(3\) 的奇特征，\cref{n2:exm:tate-three-epsilon}给出的 \(3\) 处与实处根数分别为 \(i,-i\)。它们各自的平方都是该处的 \(\chi_v(-1)=-1\)，而整体根数为 \(i(-i)=1\)，其平方也为 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-omit-prime}
+	固定有理素数 \(p\)。在 \(\mathbb A_{\mathbb Q}\) 上取平凡乘法特征、实处高斯 \(e^{-\pi x^2}\)、\(p\) 处的 \(\mathbf1_{\mathbb Z_p^\times}\) 及其他有限处的 \(\mathbf1_{\mathbb Z_\ell}\)，所得测试函数记为 \(\Phi\)。计算 \(Z(\Phi,1,s)\)，求它在 \(s=0,1\) 的留数及在 \(s=0\) 处的函数值。
+\end{exercise}
+\begin{solution}
+	在 \(p\) 处只有 \(\|x\|_p=1\) 的壳层有贡献，其乘法体积为 \(1\)。与\cref{n2:exm:tate-rational-zeta}相比，整个 Euler 乘积恰好删去了 \(p\) 处的几何级数。因此
+	\[
+	  Z(\Phi,1,s)=(1-p^{-s})\Lambda(s),\qquad
+	  \Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s).
+	\]
+	由式\eqref{n2:eq:completed-zeta-split}，\(\Lambda\) 在 \(1\) 处的留数为 \(1\)，在 \(0\) 处的留数为 \(-1\)。故 \(Z\) 在 \(1\) 处的留数为 \(1-p^{-1}\)。在 \(0\) 处，\(1-p^{-s}=s\log p+O(s^2)\)，消去单极点，所以留数为 \(0\)，函数值为 \(-\log p\)。也可用整体函数方程中算出的零项复核两个留数。这里 \(\kappa_{\mathbb Q}=2/2=1\)，原函数有 \(\Phi(0)=0\)，而 \(\widehat\Phi(0)=\int\Phi=1-p^{-1}\)，因为 \(\mathbb Z_p^\times\) 的加法体积是 \(1-p^{-1}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-two-dilations}
+	设 \(K\) 是数域，\(b\in\mathbb I_K\) 的模为 \(B=\|b\|_{\mathbb A}>1\)，记 \(D_b\Phi(x)=\Phi(bx)\)。求与 \(\Phi\) 无关的常数 \(u,v\)，使任意 \(\Phi\in\mathcal S(\mathbb A_K)\) 给出的 \(\Psi=\Phi+uD_b\Phi+vD_b^2\Phi\) 都满足 \(\Psi(0)=\widehat\Psi(0)=0\)。把 \(Z(\Psi,1,s)\) 表为 \(Z(\Phi,1,s)\) 的倍数，并给出在整个复平面收敛的积分表示。
+\end{exercise}
+\begin{solution}
+	伸缩保持原点，且 \(\int D_b\Phi=B^{-1}\int\Phi\)。故两个系数条件为 \(1+u+v=0\)、\(1+u/B+v/B^2=0\)。取 \(\Phi=h_1\)，则 \(h_1(0)=1\) 且 \(\widehat h_1(0)=|d_K|^{-1/2}\ne0\)，可见这两条也是必要条件。由 \(B>1\) 解得 \(u=-(1+B),\ v=B\)，即 \(\Psi=(1-D_b)(1-BD_b)\Phi\)。在 \(\Re s>1\) 对 idèle 积分换元，\(D_b\) 给出因子 \(B^{-s}\)，所以
+	\[
+	  Z(\Psi,1,s)=(1-B^{-s})(1-B^{1-s})Z(\Phi,1,s).
+	\]
+	两个零项都已消去。对任意 \(s\in\mathbb C\)，左边的延拓可以写为
+	\[
+	 \int_{C_K}\Theta_\Psi^\times(c)\|c\|_{\mathbb A}^s\,\mathrm d^\times c .
+	\]
+	事实上，在 \(t=\|c\|_{\mathbb A}\ge1\) 时，\cref{n2:prop:idele-theta-rapid}给出 \(\Theta_\Psi^\times(c)=O_N(t^{-N})\)。在 \(0<t\le1\) 时，式\eqref{n2:eq:adelic-theta-zero-terms}只剩 \(t^{-1}\Theta_{\widehat\Psi}^\times(c^{-1})\)，对 \(\widehat\Psi\) 用指数为 \(N+1\) 的估计得 \(O_N(t^N)\)，其中两处的 \(N>0\) 均可任取。模一类群体积有限，模方向的测度是 \(\mathrm dt/t\)，故积分对 \(s\) 在紧集上一致绝对收敛；求导带来的 \((\log t)^j\) 也可用同样的幂界控制。积分因而定义整函数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-real-quadratic-five}
+	在 \(K=\mathbb Q(\sqrt5)\) 中，用理想类与单位的计算求 \(\kappa_K=\operatorname{vol}(C_K^1)\)、\(\operatorname*{Res}_{s=1}\zeta_K(s)\) 及 \(\zeta_K'(0)\)。取本章的乘法测度，模方向使用 \(\mathrm dt/t\)。
+\end{exercise}
+\begin{solution}
+	置 \(\varepsilon=(1+\sqrt5)/2\)。由第一卷第~4.6.1~小节的二次域整基公式，\(\mathcal O_K=\mathbb Z[\varepsilon]\)，判别式为 \(5\)。在第一卷第~6.4.1~小节的理想类 Minkowski 界中，取次数 \(2\)、复位置数 \(0\)，得到 \(2!\sqrt5/2^2=\sqrt5/2<2\)。因此每个理想类都有范数为 \(1\) 的整理想作代表。这只能是 \(\mathcal O_K\)，所以 \(h_K=1\)。
+
+	取 \(\sqrt5>0\) 的嵌入，\(\varepsilon>1\) 且 \(\mathrm N\varepsilon=-1\)。若有单位 \(1<y<\varepsilon\)，其共轭为 \(1/y\) 或 \(-1/y\)。在前一情形 \(2<\operatorname{Tr} y=y+1/y<\varepsilon+1/\varepsilon=\sqrt5<3\)；在后一情形 \(0<\operatorname{Tr} y=y-1/y<\varepsilon-1/\varepsilon=1\)。两者均与迹为整数矛盾。任一单位乘以适当的符号和 \(\varepsilon\) 的整数次幂后都落到 \([1,\varepsilon)\)，故全体单位为 \(\{\pm\varepsilon^j:j\in\mathbb Z\}\)。于是 \(w_K=2,\ R_K=\log\varepsilon\)。
+
+	这里有两个实位置。代入\subsecref{n2:subsec:0606:04}的体积与留数公式得
+	\[
+	  \kappa_K=\frac{2^2h_KR_K}{w_K}=2\log\varepsilon,\qquad
+	  \operatorname*{Res}_{s=1}\zeta_K(s)=\frac{2\log\varepsilon}{\sqrt5}.
+	\]
+	完成函数 \(\Lambda_K(s)=5^{s/2}\bigl(\pi^{-s/2}\Gamma(s/2)\bigr)^2\zeta_K(s)\) 在 \(1\) 处的留数是 \(\sqrt5\,\operatorname*{Res}_{s=1}\zeta_K(s)=\kappa_K\)。平凡特征在各处的根数都为 \(1\)，故函数方程 \(\Lambda_K(s)=\Lambda_K(1-s)\) 使它在 \(0\) 处的留数为 \(-\kappa_K\)。另一方面，乘在 \(\zeta_K(s)\) 上的因子在 \(0\) 处为 \(4s^{-2}+O(s^{-1})\)。把 \(\Lambda_K(s)=-\kappa_K/s+O(1)\) 除以这个因子，得到 \(\zeta_K(s)=-\kappa_Ks/4+O(s^2)\)。故 \(\zeta_K(0)=0\)，且 \(\zeta_K'(0)=-\kappa_K/4=-(\log\varepsilon)/2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:tate-function-field-global-factor}
+	在 \(K=\mathbb F_q(T)\) 上取平凡乘法特征，并在包括无穷位置在内的每个位置取 \(\mathbf1_{\mathcal O_v}\)。将所得整体积分写成 \(u=q^{-s}\) 的有理函数，验证 \(q^{-s}\zeta_K(s)\) 在 \(s\leftrightarrow1-s\) 下的函数方程，并求 \(\zeta_K(s)\) 与 \(q^{-s}\zeta_K(s)\) 在 \(s=1\) 处的留数。
+\end{exercise}
+\begin{solution}
+	若 \(v\) 的次数为 \(d_v\)，则 \(\|\pi_v\|_v=q^{-d_v}\)。当 \(\Re s>1\) 时，每个 \(v\) 的局部积分等于 \(\sum_{m\ge0}u^{md_v}=(1-u^{d_v})^{-1}\)。有限位置对应首一不可约多项式，由唯一分解及次数 \(n\) 的首一多项式恰有 \(q^n\) 个，
+	\[
+	  \prod_{v\ne\infty}(1-u^{d_v})^{-1}
+	      =\sum_{n\ge0}q^nu^n=(1-qu)^{-1}.
+	\]
+	在 \(|u|<q^{-1}\) 处上述展开绝对收敛：对 \(|u|\) 展开各有限部分乘积时，所得项正是全部首一多项式中的一部分。先取含无穷处的有限集 \(S\)，在 \(S\) 以外把 idèle 分量限制为单位。让 \(S\) 递增而穷尽各处，先对绝对值用单调收敛定理，知整体积分绝对收敛，再对原积分用支配收敛定理，即得乘积公式。无穷位置次数为 \(1\)，添上这一因子得
+	\[
+	  Z(\Phi,1,s)=\zeta_K(s)=\frac1{(1-u)(1-qu)} .
+	\]
+	将 \(s\) 换成 \(1-s\) 相当于将 \(u\) 换成 \(1/(qu)\)。直接代入可知 \(\zeta_K(1-s)=qu^2\zeta_K(s)\)，从而 \(q^{-(1-s)}\zeta_K(1-s)=q^{-s}\zeta_K(s)\)。当 \(s\to1\) 时，\(1-qu=1-e^{-(s-1)\log q}=(s-1)\log q+O((s-1)^2)\)，另一个因子趋于 \(1-q^{-1}\)。因此
+	\[
+	  \operatorname*{Res}_{s=1}\zeta_K(s)=\frac{q}{(q-1)\log q},\qquad
+	  \operatorname*{Res}_{s=1}q^{-s}\zeta_K(s)=\frac1{(q-1)\log q}.
+	\]
+\end{solution}

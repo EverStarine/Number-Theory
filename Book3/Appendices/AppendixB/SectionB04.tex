@@ -1,0 +1,41 @@
+% !TeX root = ../../Book3.tex
+
+\section{约化和局部吸引}
+\label{n3:sec:B04}
+
+有限域上的射影直线只有有限多个点，所以约化后的轨道总会出现重复。若要用剩余周期限制原轨道的周期，首先得知道这条剩余轨道确实可以用约化后的映射逐步算出。为此考察什么条件下先取像再约化与先约化再取像所得的点相同。
+
+\ProseParagraphBreak
+
+设 \(K\) 是数域在一个有限位置的完备化，\(R\) 是其赋值环，\(\mathfrak m=(\pi)\) 是极大理想，\(k=R/\mathfrak m\)。对 \(P=[a:b]\in\mathbb P^1(K)\)，把坐标同时缩放，使 \(a,b\in R\) 且至少一个是单位，再取 \(\bar P=[\bar a:\bar b]\)。任意两组这样的坐标相差一个单位倍，故确定同一个剩余点。
+
+\ProseParagraphBreak
+
+固定射影坐标，用两个 \(d\) 次齐次式 \(F,G\) 表示态射 \(f=[F:G]\)，并把系数同时缩放到 \(R\) 中，使至少一个系数是单位。若 \(\bar F,\bar G\) 在 \(\mathbb P^1(\bar k)\) 上无公共零点，就称这个动力系统在给定坐标下有\term[haoyuehua]{好约化}[good reduction of a dynamical system]。此时 \(\bar f=[\bar F:\bar G]\) 是剩余域上同次数的态射。把上述 \(a,b\) 代入 \(F,G\)，所得两个值的剩余不同时为零，故它们已经是 \(f(P)\) 的一对整坐标，其中至少一个是单位。因此对每个 \(n\ge0\)，
+\[
+  \overline{f^n(P)}=\bar f^{\,n}(\bar P).
+\]
+这里先在 \(n=1\) 时直接取模，再逐次代入。若 \(P\) 的最小周期为 \(N\)，则 \(\bar f^{\,N}(\bar P)=\bar P\)。将 \(N\) 除以 \(\bar P\) 的最小周期 \(m\)，余数也使 \(\bar P\) 回到自身，由最小性知余数为零，故 \(m\mid N\)。
+
+\ProseParagraphBreak
+
+取模以后，一个剩余点往往代表许多具有不同轨道的 \(K\)-点。对于整系数多项式，有时还能说明同一个剩余类中的点怎样逐步靠近。
+
+\begin{proposition}\label{n3:prop:appb-attracting-lift}
+ 设 \(K\) 是非 Archimedes 局部域，\(R\) 是赋值环，\(\pi\) 是素元。设 \(f\in R[x]\)，剩余点 \(\bar a\in R/(\pi)\) 在 \(\bar f\) 下的最小周期为 \(m\)。令 \(g=f^m\)。若 \(\bar g'(\bar a)=0\)，则剩余类 \(\bar a\) 中恰有一个 \(g\) 的不动点 \(\alpha\)。它在 \(f\) 下的最小周期为 \(m\)，并且对该剩余类中任一 \(x\)，都有 \(f^{mn}(x)\to\alpha\)。
+\end{proposition}
+\begin{proof}
+ 任取 \(\bar a\) 的整提升 \(a\)，令 \(D=a+\pi R\)。由 \(\bar g(\bar a)=\bar a\) 知 \(g(D)\subset D\)。多项式 \(g(X)-g(Y)\) 可以写成 \((X-Y)H(X,Y)\)，其中 \(H\in R[X,Y]\) 且 \(H(X,X)=g'(X)\)。若 \(x,y\in D\)，则 \(H(x,y)\) 的剩余是 \(\bar g'(\bar a)=0\)，从而
+ \[
+  |g(x)-g(y)|\le |\pi|\,|x-y|.
+ \]
+ 固定 \(x\in D\)。逐次应用上式，得到 \(|g^{n+1}(x)-g^n(x)|\le |\pi|^n|g(x)-x|\)。对 \(j>i\)，把 \(g^j(x)-g^i(x)\) 写成相邻项之差的和。由非 Archimedes 三角不等式，其绝对值至多为 \(|\pi|^i|g(x)-x|\)。当 \(i\to\infty\) 时，此界趋于零，故迭代列收敛到闭集 \(D\) 中的某个 \(\alpha\)。多项式连续，故 \(g(\alpha)=\alpha\)。若 \(D\) 中还有一个不动点 \(\beta\)，则 \(|\alpha-\beta|\le|\pi|\,|\alpha-\beta|\)，必有 \(\alpha=\beta\)。最后，\(\alpha\) 在 \(f\) 下的最小周期整除 \(m\)，而它的约化点 \(\bar a\) 的最小周期是 \(m\)，所以原周期又是 \(m\) 的倍数，故恰为 \(m\)。
+\end{proof}
+
+\begin{example}\label{n3:exm:appb-two-adic-cycle}
+ 取 \(f(x)=x^2-1\)。在 \(\mathbb F_2\) 上，\(0\) 和 \(1\) 构成一个二周期。在 \(\mathbb Z_2\) 上，二次迭代为 \(g(x)=x^2(x^2-2)\)。若 \(x\ne0\) 是二进偶数，则 \(x^2-2\equiv2\bmod4\)，故
+ \[
+    v_2(g(x))=2v_2(x)+1.
+ \]
+ 因而从偶数出发，偶数次迭代趋于 \(0\)，奇数次迭代趋于 \(f(0)=-1\)。从 \(x=2\) 出发时，这列有理数在通常绝对值下却有另一种行为。它的前几项为 \(2,3,8,63\)，而对每个整数 \(u\ge2\) 都有 \(u^2-1>u\)，所以整条轨道严格递增。二进收敛到一个周期的相应各点，并不要求迭代在某一步恰好到达这些点。
+\end{example}

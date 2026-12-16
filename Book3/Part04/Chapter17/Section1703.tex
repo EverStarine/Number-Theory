@@ -1,0 +1,116 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 17.3 Coleman 有效点数界
+
+\section{Coleman 有效点数界}
+\label{n3:sec:1703}
+
+\hyperref[n3:sec:1702]{上一节}证明了积分函数的零点总数有限。要从有限性得到具体上界，先将非零的湮灭微分乘上适当的标量，使它模 \(p\) 后仍非零。在约化微分不消失的剩余点处，积分的一次项系数容易确定。若约化微分在该处消失，就要找到第一个系数为单位的微分项，再比较逐项积分后哪些系数可能达到同样的绝对值。
+
+\subsection{湮灭微分的整化}
+\label{n3:subsec:1703:01}
+
+设 \(C/\mathbb Q\) 是亏格 \(g\ge2\) 的光滑射影几何整曲线，\(J\) 是它的 Jacobi 簇，\(p\) 是好约化素数。取 \(C_{\mathbb Q_p}\) 的光滑固有模型 \(\mathcal C/\mathbb Z_p\)，记特殊纤维为 \(\bar C\)。先设 \(\operatorname{rank}J(\mathbb Q)<g\)，且已知一个基点 \(P_0\in C(\mathbb Q)\)。按\hyperref[n3:sec:1702]{上一节}的办法，取非零湮灭微分 \(\omega=j_{P_0}^*\eta\)。用不变微分 \(\eta\) 在 \([(P)-(P_0)]\) 的 Jacobi 对数上求值得到 \(F_\omega(P)\)，这个函数在所有有理点处都为零，且在每个剩余圆盘上的微分均为 \(\omega\)。
+
+\ProseParagraphBreak
+
+为了观察 \(\omega\) 在哪里有零点，先使它能模 \(p\) 约化。令 \(L=H^0(\mathcal C,\Omega^1_{\mathcal C/\mathbb Z_p})\)。由\subsecref{n3:subsec:1003:05}中固有情形的上同调有限性，\(L\) 有限生成。相对微分层是一条线丛，且 \(\mathcal C\) 在 \(\mathbb Z_p\) 上平坦，故乘 \(p\) 在这条线丛上是单射，在 \(L\) 上也是单射。将 \(p\) 变成可逆元后，取整体截面与这一平坦基变换相容，得到泛纤维上维数为 \(g\) 的微分空间。因此 \(L\) 是秩 \(g\) 的自由模。再对由乘 \(p\) 及约化得到的短正合列取整体截面，得到从 \(L/pL\) 到特殊纤维正则微分空间的单射。对结构层应用同一小节的有限自由复形结论，泛纤维和特殊纤维的 Euler 特征都等于复形各项秩的交错和。两条曲线都光滑且几何整，故特殊纤维的亏格也是 \(g\)。这样，单射两边的维数相同，它就是同构。
+
+\ProseParagraphBreak
+
+在 \(L\) 的一组基下，取 \(\omega\) 的各个非零系数的最小赋值 \(a\)。以 \(p^{-a}\omega\) 代替 \(\omega\)，各系数便都为整，且至少一个是单位。这样得到非零的约化微分 \(\bar\omega\)。积分函数也只乘了同一非零常数，仍在原来的点处为零。
+
+\subsection{约化微分的消失阶}
+\label{n3:subsec:1703:02}
+
+固定 \(\bar P\in\bar C(\mathbb F_p)\)，由光滑性将它提升为 \(Q\in\mathcal C(\mathbb Z_p)\)。由\secref{n3:sec:1701}，可在 \(Q\) 处选参数 \(t\)，使 \(t(Q)=0\)，整条剩余圆盘上的点与 \(t\in p\mathbb Z_p\) 一一对应。微分在完备局部环中写成
+\[
+                 \omega=\left(\sum_{j\ge0}a_jt^j\right)\mathrm dt,
+                 \qquad a_j\in\mathbb Z_p .
+\]
+令 \(m=\operatorname{ord}_{\bar P}\bar\omega\)。把上式模 \(p\) 约化后，首次出现的非零项是 \(\bar a_m\bar t^m\,\mathrm d\bar t\)，所以 \(a_m\) 为单位，\(a_0,\ldots,a_{m-1}\) 都被 \(p\) 整除。这里 \(m\) 总是有限的，因为非零的正则微分在光滑整曲线的任一点都有有限的阶。改变提升点和参数，会改变 \(a_j\)，而 \(m\) 是特殊纤维上微分本身在 \(\bar P\) 的阶。
+
+\subsection{积分系数的赋值}
+\label{n3:subsec:1703:03}
+
+令 \(z=t/p\)，则 \(z\) 取遍 \(\mathbb Z_p\)。把 \(\omega\) 逐项积分时，\(t^k\) 换成 \(p^kz^k\) 会使系数的赋值增加 \(k\)，除以 \(k\) 则使赋值减少 \(v_p(k)\)。记 \(v_p(p)=1\)、\(v_p(0)=+\infty\)，得到
+\begin{equation}\label{n3:eq:coleman-integral-coefficients}
+    F_\omega(P)=F_\omega(Q)+\sum_{k\ge1}b_kz^k,\qquad
+    b_k=\frac{a_{k-1}p^k}{k},\qquad v_p(b_k)\ge k-v_p(k).
+\end{equation}
+由于 \(v_p(k)\le\log_p k\)，这些系数趋于零，级数在整个闭单位圆盘上一致收敛。第 \(m+1\) 项的赋值恰为 \(m+1-v_p(m+1)\)。
+
+\ProseParagraphBreak
+
+假若 \(m<p-2\)，则 \(1\le m+1\le p-2\)，所以 \(v_p(b_{m+1})=m+1\)。对 \(k>m+1\)，若 \(p\nmid k\)，已有 \(k-v_p(k)=k>m+1\)。若 \(h=v_p(k)\ge1\)，则 \(k-h\ge p^h-h\)。在 \(h\ge1\) 时 \(p^h-h\) 的最小值为 \(p-1\)，因为相邻两项之差为 \(p^h(p-1)-1\ge0\)。故此时也有 \(k-v_p(k)\ge p-1>m+1\)。也就是说，第 \(m+1\) 项之后的每个系数，绝对值都严格小于 \(\lvert b_{m+1}\rvert_p\)。前面的系数和积分常数无需作同样的比较。
+
+\subsection{Strassmann 零点定理}
+\label{n3:subsec:1703:04}
+
+怎样把系数的比较换成根数的估计？一个多项式约去一次因子，次数就减少一。对闭单位圆盘上收敛的幂级数，绝对值最大的系数中位置最靠后的那一项起着类似的作用。这就是\term[Strassmanndingli]{Strassmann 定理}[Strassmann's theorem]\nobreak\footnote{莱因霍尔德·施特拉斯曼（Reinhold Straßmann，1893--1944），德国数学家，研究了 \(p\) 进域上的幂级数。}的证明思路。
+
+\begin{lemma}[Strassmann]\label{n3:lem:strassmann-restricted}
+ 设 \(G(z)=\sum_{k\ge0} b_kz^k\) 为非零幂级数，\(b_k\in\mathbb Q_p\)，且 \(b_k\to0\)。令 \(N\) 为满足 \(\lvert b_N\rvert_p=\max_k\lvert b_k\rvert_p\) 的最大下标。则 \(G\) 在 \(\mathbb Z_p\) 内的零点数按重数计至多为 \(N\)。
+\end{lemma}
+\begin{proof}
+ 系数趋于零，故这个最大下标存在。乘以适当的 \(p\) 的幂，可使所有系数为整且最大绝对值为一。此时只有有限多个系数模 \(p\) 非零，所得约化多项式 \(\bar G\) 的次数正是 \(N\)。若 \(G(\alpha)=0\) 且 \(\alpha\in\mathbb Z_p\)，令
+ \[
+              c_j=\sum_{k\ge j+1} b_k\alpha^{\,k-1-j},\qquad
+              H(z)=\sum_{j\ge0}c_jz^j .
+ \]
+ 每个 \(c_j\) 为整，且 \(\lvert c_j\rvert_p\le\max_{k>j}\lvert b_k\rvert_p\to0\)。比较系数得 \(G=(z-\alpha)H\)。正幂项由 \(c_{j-1}-\alpha c_j=b_j\) 得到，常数项则用 \(G(\alpha)=0\)。模 \(p\) 约化后，\(\bar G=(z-\bar\alpha)\bar H\)。由于 \(\bar G\ne0\)，\(\bar H\) 必非零，且它的次数恰为 \(N-1\)。如果 \(H\) 在 \(\mathbb Z_p\) 内仍有根，就对 \(H\) 重复这一步；同一个根每被约去一次，就计一重。约化多项式的次数每次减一。降到零次以后，所有整 \(z\) 上的值模 \(p\) 都是同一个非零常数，因而最多能约去 \(N\) 次。
+\end{proof}
+
+\begin{corollary}\label{n3:lem:coleman-disk-bound}
+ 设 \(C/\mathbb Q\) 为光滑射影几何整曲线，在 \(p\) 处有光滑固有模型 \(\mathcal C\)。设 \(\mathcal C\) 上的相对正则微分 \(\omega\) 在特殊纤维上的约化非零，且 \(\bar\omega\) 在一个 \(\mathbb F_p\)-有理点处的阶为 \(m<p-2\)。在该剩余圆盘上，由 \(\omega\) 逐项积分得到的原函数，无论取什么积分常数，零点按重数计至多有 \(m+1\) 个。
+\end{corollary}
+\begin{proof}
+ 在式~\eqref{n3:eq:coleman-integral-coefficients} 中，\(b_{m+1}\ne0\)，且以后各系数的绝对值都严格小于 \(\lvert b_{m+1}\rvert_p\)。因此绝对值达到全体最大值的最后一个下标至多为 \(m+1\)。应用\cref{n3:lem:strassmann-restricted}即得所需估计。
+\end{proof}
+
+\subsection{典范除子的次数}
+\label{n3:subsec:1703:05}
+
+对于满足 \(m<p-2\) 的圆盘，零点数的上界是 \(1+m\)。若能控制各个 \(m\) 的和，就能把这些局部估计合成对整条曲线的估计。由于 \(\bar\omega\) 在 \(\bar C\) 上处处正则且不恒为零，它的零除子就是一个有效典范除子。由\cref{n3:thm:curve-rr}的典范除子次数公式，
+\[
+   \sum_{T\text{ 为 }\bar C\text{ 的闭点}}
+        [\kappa(T):\mathbb F_p]\operatorname{ord}_T\bar\omega=2g-2.
+\]
+所有加数非负。用于数 \(\mathbb Q\)-点的剩余圆盘只对应于次数一的闭点。故只取 \(\mathbb F_p\)-有理点求和时，这些点的消失阶总和至多为 \(2g-2\)。若有一部分零点落在非有理闭点上，这个和就严格小于 \(2g-2\)。
+
+\subsection{Coleman 点数界}
+\label{n3:subsec:1703:06}
+
+将上述各盘的估计相加就得到\term[Colemandianshujie]{Coleman 点数界}[Coleman's bound]\nobreak\footnote{罗伯特·弗雷德里克·科尔曼（Robert Frederick Coleman，1954--2014），美国数学家，发展了曲线上的 \(p\) 进积分，并用它估计有理点数。}。同一结论的圆盘形式和全局形式见\cite[定理~5.3]{McCallumPoonen2012Chabauty}。
+
+\begin{theorem}[Coleman 点数界]\label{n3:thm:coleman-good-reduction}
+ 设 \(C/\mathbb Q\) 为光滑射影几何整曲线，亏格 \(g\ge2\)，其 Jacobi 簇满足 \(\operatorname{rank}J(\mathbb Q)<g\)。若 \(p>2g\) 是 \(C\) 的好约化素数，\(\bar C\) 为其光滑固有模型的特殊纤维，则
+ \[
+                     \#C(\mathbb Q)\le\#\bar C(\mathbb F_p)+2g-2 .
+ \]
+\end{theorem}
+\begin{proof}
+ 若 \(C(\mathbb Q)\) 为空，结论已成立。否则选定有理基点，按本节开头的办法选择 \(\omega\)，使 \(F_\omega\) 在有理点处为零且 \(\bar\omega\ne0\)。由于 \(p>2g\)，每个有理剩余点处的消失阶均满足 \(m\le2g-2<p-2\)。由\cref{n3:lem:coleman-disk-bound}，约化到此点的有理点至多有 \(1+m\) 个。固有性使每个有理点都有约化，故数过 \(\bar C(\mathbb F_p)\) 中所有点时便遍历了全部可能的剩余圆盘。每盘计入的一项 \(1\) 合起来是 \(\#\bar C(\mathbb F_p)\)，而所有 \(m\) 之和至多为 \(2g-2\)，两项相加即得所证。
+\end{proof}
+
+\begin{example}\label{n3:ex:coleman-sharp-seven}
+ 求曲线 \(y^2=x(x-1)(x-2)(x-5)(x-6)\) 的光滑射影模型上全部有理点。五个有限分歧值与无穷远点各给出一个单分歧，故曲线的亏格为二，唯一的无穷远点记为 \(\infty\)。Gordon 与 Grant 对这条曲线作了二下降，证明它的 Jacobi 簇在 \(\mathbb Q\) 上的秩为一\cite[第~4~节，定理~2，第~821--822~页]{GordonGrant1993MordellWeil}。以下用这个已知的秩计算点数。
+
+ 模七时，五个有限分歧值仍互异。在无穷远处取 \(u=1/x,\ v=y/x^3\)，则 \(v^2=u(1-u)(1-2u)(1-5u)(1-6u)\)，在 \(u=0\) 处右端只有一个单根。因此这两张图在模七后仍然光滑，\(7\) 是好约化素数。剩余类中除去五个根，还剩 \(x=3,4\)。方程右端在这两处的值分别为 \(36\equiv1\) 和 \(48\equiv6\pmod7\)，其中只有一是平方。连同无穷远点，得 \(\#\bar C(\mathbb F_7)=5+2+1=8\)。由\cref{n3:thm:coleman-good-reduction}，有理点至多有十个。
+
+ 五个有理根和无穷远点已给出六个点。在 \(x=3\) 和 \(x=10\) 处，右端分别为 \(36=6^2\) 和 \(14400=120^2\)，故另有 \((3,\pm6),(10,\pm120)\) 四个点。这十个点互异，已经达到上界，因而就是全部有理点。
+\end{example}
+
+\subsection{其他素数处的局部点数界}
+\label{n3:subsec:1703:07}
+
+对一个较小的好素数，若某个剩余圆盘满足 \(m<p-2\)，仍可照用局部估计。在其余圆盘中，分母 \(k\) 可能使较高次项也达到最大绝对值。不过，式~\eqref{n3:eq:coleman-integral-coefficients} 仍给出有限上界。令
+\[
+             B_p(m)=\max\{k\ge1:k-v_p(k)\le m+1-v_p(m+1)\}.
+\]
+集合含 \(m+1\)，且 \(k-v_p(k)\to+\infty\)，故最大值存在。比 \(B_p(m)\) 更靠后的每一项，赋值都严格大于 \(v_p(b_{m+1})\)。由\cref{n3:lem:strassmann-restricted}，此盘的零点按重数计至多有 \(B_p(m)\) 个。如果知道微分实际的系数，还可以逐项比较来改进这个估计。
+
+\begin{example}\label{n3:ex:coleman-small-prime}
+ 在 \(3\mathbb Z_3\) 上取函数 \(F(t)=t(t-3)(t-9)/3\)。其微分为 \((t^2-8t+9)\,\mathrm dt\)，约化后为 \((t^2+t)\,\mathrm dt\)，在 \(t=0\) 处的消失阶是 \(m=1\)。若用 \(m+1\) 估计，只容许两个零点，但 \(0,3,9\) 是同一剩余圆盘中的三个不同零点。写 \(t=3z\) 后，二次项的系数为 \(-36\)，三次项的系数为 \(9\)，二者的三进赋值都是二。此时 \(m=p-2\)，严格不等式恰在三次项失效。
+\end{example}
+
+若 \(p\) 是坏约化素数，则还要检查模型本身。在有多个分支的特殊纤维上，一支微分的约化可能沿整个分支消失，不能直接在该分支的每一点使用上面的有限阶 \(m\)。在最小正则模型上，可按特殊纤维的各重数一分支分别缩放微分，在光滑剩余点的圆盘中计数，再用模型上相对典范除子的交数限制总和；这一推广的具体假设和点数界见\cite[附录~A，引理~A.4、定理~A.5]{McCallumPoonen2012Chabauty}。

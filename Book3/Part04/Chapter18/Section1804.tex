@@ -1,0 +1,161 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 18.4 Manin 猜想与 Peyre 常数
+
+\section{Manin 猜想与 Peyre 常数}
+\label{n3:sec:1804}
+
+射影直线与分裂二次曲面的反典范高度，分别是标准射影高度与 Segre 高度的平方。因此把前面的高度上界换成 \(\sqrt B\) 后，两种计数的主项分别是常数乘 \(B\) 和常数乘 \(B\log B\)。这个区别与曲面上有两族独立的纤维有关。下面先看伪有效锥怎样从纤维的除子类读出对数的次数，再算相应的体积，看能否得到前面已经算出的系数。
+
+\subsection{Fano 簇的反典范高度}
+\label{n3:subsec:1804:01}
+
+设 \(X/\mathbb Q\) 是正维光滑射影几何整簇，维数为 \(n\)。其典范线丛是最高次微分构成的线丛 \(\omega_X=\bigwedge^n\Omega^1_X\)，用 \(K_X\) 表示相应的除子类。若反典范线丛 \(\omega_X^{-1}=\det(T_X)\) 充足，就称 \(X\) 为\term[Fanocu]{Fano 簇}[Fano variety]\nobreak\footnote{吉诺·法诺（Gino Fano，1871--1952），意大利数学家，研究代数曲面与三维代数簇。}。给反典范线丛选定\secref{n3:sec:1301}中的 adèle 度量，就得到一个反典范高度 \(H_{-K_X}\)。具体地，对 \(x\in X(\mathbb Q)\)，在纤维 \(\det(T_xX)\) 中取任意非零有理向量 \(e\)，令 \(H_{-K_X}(x)=\prod_v\lVert e\rVert_v^{-1}\)。在几乎所有素数处 \(e\) 都是整模型纤维的一个基，范数为一。换成 \(ae\) 时，乘积中多出的因子由有理数 \(a\ne0\) 的乘积公式相消。
+
+\ProseParagraphBreak
+
+在 \(\mathbb P^1\) 的两张标准坐标图中，有 \(\mathrm d(1/t)=-t^{-2}\mathrm dt\)。因而它的典范线丛为 \(\mathcal O(-2)\)，标准反典范高度为通常射影高度 \(H\) 的平方。在 \(X=\mathbb P^1\times\mathbb P^1\) 上，沿两个因子各取一次微分，它们的外积在换坐标时乘上两个过渡函数之积。因此 \(-K_X=\mathcal O(2,2)\)，相应的乘积高度为 \(H(P)^2H(Q)^2\)。对这两个簇改用反典范高度以后，先前的两个主项分别成为常数乘 \(B\) 和常数乘 \(B\log B\)。
+
+\subsection{Manin 猜想的计数指数}
+\label{n3:subsec:1804:02}
+
+按\secref{n3:sec:1301}的约定，线丛的数值类记录它在代数闭包上各条整曲线上的次数。在 \(X\) 上，把定义在 \(\mathbb Q\) 上的 Cartier 除子按数值等价取商，再扩张系数到 \(\mathbb R\)，所得空间记为 \(N^1(X)_{\mathbb R}\)。有效除子类的非负线性组合的闭包称为\term[weiyouxiaozhui]{伪有效锥}[pseudo-effective cone]，记为 \(\mathcal E\)。以下设 \(L\) 充足，并先考虑 \(\mathcal E\) 由有限多个有效类生成的情形。记
+\[
+     a(X,L)=\min\{s\in\mathbb R:K_X+s[L]\in\mathcal E\}.
+\]
+这个最小值存在。取很充足除子 \(A\)。当 \(s\) 为绝对值充分大的负数时，\(K_X+s[L]\) 与 \(A^{n-1}\) 的交数为负，而有效除子与 \(A^{n-1}\) 的交数非负。当整数 \(m\) 充分大时，\(K_X+m[L]\) 很充足，因而属于 \(\mathcal E\)。由于锥是闭的，沿直线 \(K_X+s[L]\) 增大 \(s\)，在 \(s=a(X,L)\) 处就第一次遇到这个锥。
+
+\ProseParagraphBreak
+
+取含有这一点的最小面，将其在 \(N^1(X)_{\mathbb R}\) 中的余维数记为 \(b(\mathbb Q,X,L)\)。\symidx{\(a(X,L),\,b(\mathbb Q,X,L)\)：高度计数的几何指数}若用一组线性不等式给出这个多面锥，只须找出在首次接触点处取等号的那些不等式。锥中使它们同时取等号的点恰好组成上述最小面。两个指数的定义见\cite[定义~4.1、4.10、4.11]{LehmannSenguptaTanimoto2022Manin}。
+
+\ProseParagraphBreak
+
+若 \(X\) 为 Fano 簇且 \(L=-K_X\)，则 \(K_X+s[L]=(s-1)[L]\)。当 \(s<1\) 时，它与 \(A^{n-1}\) 的交数为负。所以 \(a=1\)，首次接触点为原点。由于每个非零有效生成元与 \(A^{n-1}\) 的交数都严格为正，原点本身是锥的一个面。于是 \(b=\dim N^1(X)_{\mathbb R}\)。
+
+\ProseParagraphBreak
+
+在 Fano 情形，这个维数恰是有理 Picard 群的秩 \(\rho=\operatorname{rank}\operatorname{Pic}(X)\)。为说明这一点，记 \(\bar X=X_{\overline{\mathbb Q}}\)。由 \cite[例~3.2]{Peyre2003Hauteur}，\(H^1(\bar X,\mathcal O_{\bar X})=0\)，且几何 Picard 群 \(\operatorname{Pic}(\bar X)\) 无挠。由 \cite[定理~4.8、推论~5.14]{KleimanPicardScheme}，参数化线丛类的 Picard 概形光滑且维数为零。因而线丛类在连通族中不变，代数等价于零的线丛只能是平凡线丛。另一方面，对代数闭域上的射影簇，任一数值平凡线丛的某个正次张量幂都代数等价于零（\cite[定义~6.1、定理~6.3]{KleimanPicardScheme}）。由无挠性，它本身已平凡。
+
+\ProseParagraphBreak
+
+式~\eqref{n3:eq:brauer-hs}给出单射 \(\operatorname{Pic}(X)\hookrightarrow\operatorname{Pic}(\bar X)\)。所以在 \(X\) 上按数值等价取商也不再消去任何非零线丛类，得到 \(b=\rho\)。扩域后，互为共轭的除子可能分别有定义，因而这个秩可能增大。
+
+\begin{example}\label{n3:ex:manin-product-exponents}
+ 在 \(X=\mathbb P^1\times\mathbb P^1\) 上，两族纤维的类构成 Picard 群的一组基。事实上，去掉两个因子的无穷远纤维，余下的是仿射平面。它的坐标环是唯一分解整环，因而任意除子限制到这里都是主除子。在整个曲面上减去同一个有理函数的主除子，就只剩两条无穷远纤维的整系数线性组合。再把相应的线丛分别限制到两族纤维上，所得次数就能读出这两个系数，故两类线性无关。这个论证在扩域后仍然成立。
+
+ 类 \(\mathcal O(u,v)\) 有非零截面当且仅当 \(u,v\ge0\)。若有一个次数为负，限制到相应的每条几何纤维上，截面都只能为零。若两者非负，则可取双次数为 \((u,v)\) 的单项式。因此 \(\mathcal E\) 是第一象限。对 \(L=\mathcal O(d,e)\)，其中 \(d,e>0\)，要使 \((-2+sd,-2+se)\) 落在此象限，最小的 \(s\) 是 \(\max(2/d,2/e)\)。若 \(d=e\)，第一次接触原点，得到 \(b=2\)；若 \(d\ne e\)，第一次接触一条坐标轴的内部，得到 \(b=1\)。这正好分别解释了\cref{n3:thm:split-quadric-count,n3:prop:unequal-product-height}中对数因子的出现和消失。
+\end{example}
+
+\subsection{Manin 猜想的薄集形式}
+\label{n3:subsec:1804:03}
+
+把整条曲线放进较高维的簇，曲线可能单凭自己的有理点就超过预期的点数。例如在光滑三次曲面
+\[
+        X:\quad x_0^3+x_1^3+x_2^3+x_3^3=0
+                  \quad\subseteq\mathbb P^3_{\mathbb Q}
+\]
+上，四个偏导数在射影空间中没有公共零点。若在代数闭包上方程能分解为两个非常数齐次式的乘积，则它们的零点集在射影三维空间中相交，交点必为奇点。故曲面光滑且几何整。三次方程给出的余法线丛是 \(\mathcal O_X(-3)\)。由正合列
+\[
+ 0\longrightarrow \mathcal O_X(-3)\longrightarrow
+       \Omega^1_{\mathbb P^3}|_X\longrightarrow\Omega^1_X\longrightarrow0
+\]
+取行列式，得到
+\(\omega_X=(\omega_{\mathbb P^3}\otimes\mathcal O(3))|_X=\mathcal O_X(-1)\)。
+这里 \(\omega_{\mathbb P^3}=\mathcal O(-4)\)，例如从一张图的坐标 \((u,v,w)\) 换到 \((1/u,v/u,w/u)\) 时，Jacobian 行列式为 \(-u^{-4}\)，其余换图只差坐标排列及相应的符号。故标准射影高度就是一个反典范高度。直线 \([s:-s:t:-t]\) 上的高度恰为 \([s:t]\) 的高度，因而单在这条直线上就有约 \(2B^2/\zeta(2)\) 个点。对任何固定的 \(\rho\)，这都比 \(B(\log B)^{\rho-1}\) 增长得快。这样的直线是计数时必须考虑的积聚子簇。
+
+\ProseParagraphBreak
+
+删去有限多个真闭子簇，就是取一个开集来数点。另有一些例外点来自高次覆盖，其像甚至可能 Zariski 稠密。\secref{n3:sec:1501}已说明，这两种来源都包含在薄集的定义中。在覆盖与闭子簇的像中究竟要剔除哪些点，取决于所数的簇和高度。下面叙述\term[Manincaixiang]{Manin 猜想}[Manin conjecture]在 Fano 簇上的薄集形式。称簇在几何上有理连通，是指在代数闭包上能用有理曲线连接两个一般点。
+
+\begin{conjecture}[Manin]\label{n3:conj:manin-anticanonical}
+ 设 \(X/\mathbb Q\) 是正维光滑射影几何整、在几何上有理连通的 Fano 簇，\(X(\mathbb Q)\) 不是薄集。固定反典范线丛的 adèle 度量，记所得乘法高度为 \(H\)，并令 \(\rho=\operatorname{rank}\operatorname{Pic}(X)\)。预期存在薄集 \(Z\subset X(\mathbb Q)\) 和与此高度相配的正常数 \(c_{X,H}\)，使得
+ \[
+     \#\{x\in X(\mathbb Q)\setminus Z:H(x)\le B\}
+            \sim c_{X,H}\,B(\log B)^{\rho-1}\qquad(B\longrightarrow\infty).
+ \]
+\end{conjecture}
+
+在同样的几何与有理点假设下，改用充足线丛的 adèle 高度时，预测的主项是常数乘 \(B^{a(X,L)}(\log B)^{b(\mathbb Q,X,L)-1}\)，见\cite[猜想~1.2、注~5.4]{LehmannSenguptaTanimoto2022Manin}。这里须选取合适的薄集。例如改用非反典范高度时，删去部分纤维可能改变主项常数。\hyperref[n3:sec:1803]{上一节}的\cref{n3:prop:unequal-product-height}给出了可直接比较各条纤维贡献的情形。
+
+\subsection{Peyre 常数的三个因子}
+\label{n3:subsec:1804:04}
+
+对于反典范高度，Peyre\nobreak\footnote{埃马纽埃尔·佩尔（Emmanuel Peyre），法国数学家，1995 年提出用 adèle 测度解释反典范高度计数的主项常数。}把预期的系数写成三个因子。一个由有效锥算出，一个由 Picard 群的 Galois 作用给出，第三个用所选高度度量来测量 Brauer--Manin 集。以下在有理数域上给出归一化。设 \(X\) 仍是光滑射影几何整 Fano 簇，且 \(X(\mathbb Q)\) Zariski 稠密。
+
+\ProseParagraphBreak
+
+设其几何 Picard 群 \(M=\operatorname{Pic}(X_{\overline{\mathbb Q}})\) 为有限生成自由交换群，几何 Brauer 群为零，\(H^1(X,\mathcal O_X)=H^2(X,\mathcal O_X)=0\)，且 \(\mathcal E\) 由有限多个有效除子类生成。与此相应的假设及构造见\cite[假设~3.27、构造~3.29]{Peyre2021BeyondHeights}。这些假设足以定义常数。上文的计数预测还要求有理点集不薄。
+
+\ProseParagraphBreak
+
+由于 \(X\) 有有理点，\(\operatorname{Br}(\mathbb Q)\to\operatorname{Br}(X)\) 是单射，式~\eqref{n3:eq:brauer-hs}便给出 \(\operatorname{Pic}(X)=M^{G_{\mathbb Q}}\)。因此 \(\rho\) 是不变子群的秩。令 \(\mathcal E^\vee\) 为在 \(\mathcal E\) 上取非负值的线性函数所成的对偶锥。用 \(\operatorname{Pic}(X)\) 的对偶格确定 Lebesgue 测度，使基本平行体体积为一。两个与度量无关的因子为
+\[
+ \begin{aligned}
+  \alpha(X)&=\rho\operatorname{vol}
+       \{y\in\mathcal E^\vee:\langle y,-K_X\rangle\le1\},\\
+  \beta(X)&=\#H^1\bigl(\mathbb Q,M\bigr).
+ \end{aligned}
+\]
+Peyre 原文用指数衰减权计算第一个因子。先看截断值为一时的体积 \(V\) 为什么有限。充足类 \(-K_X\) 在锥的内部，因为对一组除子类基中的每个 \(D\)，当 \(m\) 充分大时，\(-mK_X\pm D\) 都很充足。因而对偶锥中每个非零的 \(y\) 在 \(-K_X\) 上都取正值。在对偶锥中取单位球面上的部分，由紧性可知这些值有正的下界，所以截断区域有界。把截断值换成 \(t\ge0\) 后，体积按比例变为 \(t^\rho V\)。于是 \(\langle y,-K_X\rangle\) 在 \(t\) 附近的体积密度为 \(\rho t^{\rho-1}V\)，代入便可核对两种写法
+\[
+ \frac{1}{(\rho-1)!}\int_{\mathcal E^\vee}e^{-\langle y,-K_X\rangle}\,\mathrm dy
+       =\frac{\rho V}{(\rho-1)!}\int_0^\infty t^{\rho-1}e^{-t}\,\mathrm dt
+       =\rho V .
+\]
+对第二个因子，在上述假设下，由\secref{n3:sec:1402}的 Hochschild--Serre 正合列和数域的三次乘法群上同调消失，有
+\(H^1(\mathbb Q,M)\simeq\operatorname{Br}(X)/\operatorname{Br}_0(X)\)。
+这个群是有限的。取 \(M\) 的一组基，各基向量的稳定子都是开子群，所以作用经某个有限群 \(G\) 分解。连续余圈限制到作用核上是同态，其像既有限又无挠，只能为零，故余圈也经 \(G\) 分解。此时余圈群是有限生成交换群 \(M^{\#G}\) 的子群。对余圈等式 \(c(gh)=c(g)+gc(h)\) 关于 \(h\in G\) 求和，得到 \((\#G)c(g)=(1-g)\sum_h c(h)\)，即把余圈乘以群的阶，所得的就是余边界。因此 \(H^1(\mathbb Q,M)\) 有限生成且被 \(\#G\) 消去。若作用平凡，可取 \(G=1\)，故 \(\beta=1\)。
+
+\ProseParagraphBreak
+
+第三个因子要用到所选度量。取局部坐标 \(t_1,\ldots,t_n\)，以 \(\mathbb Z_p\) 的 Haar 体积为一，在实处取通常的 Lebesgue 测度。反典范度量在 \(X(\mathbb Q_v)\) 上给出局部测度
+\[
+  \mathrm d\omega_v=
+     \left\|\frac{\partial}{\partial t_1}\wedge\cdots\wedge
+                       \frac{\partial}{\partial t_n}\right\|_v
+                      \lvert\mathrm dt_1\cdots\mathrm dt_n\rvert_v .
+\]
+变换坐标时，切向量外积的范数乘以坐标变换 Jacobian 的逆行列式绝对值，体积元乘以正向行列式的绝对值，两者抵消，故各张图上的测度相容。在光滑射影整模型 \(\mathcal X\) 给出所选度量的素数 \(p\) 处，这一测度的总质量等于 \(\#\mathcal X(\mathbb F_p)/p^n\)，因为每个光滑剩余点上方的圆盘体积均为 \(p^{-n}\)。这些质量的乘积一般还需要收敛因子。
+
+\ProseParagraphBreak
+
+令有限素数集 \(S\) 包含坏约化、模型度量的例外素数以及 \(M\) 的 Galois 作用发生分歧的素数。对 \(p\notin S\)，用算术 Frobenius 在 \(M\otimes\mathbb C\) 上的作用定义局部因子及其 Euler 乘积
+\[
+ L_p(s,M)=\det(1-p^{-s}\operatorname{Frob}_p\mid M\otimes\mathbb C)^{-1},
+ \qquad L^S(s,M)=\prod_{p\notin S}L_p(s,M).
+\]
+算术 Frobenius 的作用是有限阶的，本征值的绝对值均为一。因此 \(L_p(s,M)\) 在 \(\operatorname{Re}s>0\) 时有定义，而 \(L^S(s,M)\) 的 Euler 乘积在 \(\operatorname{Re}s>1\) 时绝对收敛。令 \(\lambda_p=L_p(1,M)^{-1}\) 对 \(p\notin S\) 成立，在 \(S\) 内令 \(\lambda_p=1\)。adèle 测度及\term[Peyrechangshu]{Peyre 常数}[Peyre's constant]的 Brauer--Manin 形式为
+\begin{equation}\label{n3:eq:peyre-constant}
+ \begin{aligned}
+ \omega_H&=\left(\lim_{s\to1^+}(s-1)^\rho L^S(s,M)\right)
+                    \omega_\infty\prod_p\lambda_p\omega_p,\\
+ c_{X,H}&=\alpha(X)\beta(X)\,
+                 \omega_H\bigl(X(\mathbb A_{\mathbb Q})^{\operatorname{Br}}\bigr).
+ \end{aligned}
+\end{equation}
+这里用到 \cite[构造~3.29，式~(3)]{Peyre2021BeyondHeights} 中关于测度乘积收敛的结论。把一个好素数 \(p\) 移入 \(S\)，\(L^S(s,M)\) 除以 \(L_p(s,M)\)。另一方面，原本乘在 \(\omega_p\) 上的 \(L_p(1,M)^{-1}\) 被改为一。两处的变化互相抵消，故 \(\omega_H\) 与 \(S\) 的选取无关。积分域由\chapref{n3:ch:14}的 Brauer--Manin 配对确定。Peyre 较早的表述则对有理点在 adèle 空间中的闭包取体积\cite[定义~4.6、4.8]{Peyre2003Hauteur}。这个闭包含在 Brauer--Manin 集中；若 Brauer--Manin 障碍解释了弱逼近的全部障碍，两种积分域就相同。
+
+\subsection{射影直线与分裂二次曲面的常数}
+\label{n3:subsec:1804:05}
+
+下面的两个簇都含有稠密开集，分别同构于仿射直线和仿射平面，因而有理点稠密，且几何 Brauer 群为零（\cite[推论~6.9.11]{Poonen2017RationalPoints}）。它们都是 Fano 簇，所需的一次和二次结构层上同调消失见 \cite[例~3.2]{Peyre2003Hauteur}。
+
+\begin{example}\label{n3:ex:peyre-projective-line}
+ 在 \(\mathbb P^1\) 上选标准高度 \(H^2\)。超平面类生成 Picard 群，且反典范类为其二倍，故 \(\mathcal E^\vee\) 中截得的区间是 \([0,1/2]\)，即 \(\alpha=1/2\)。Galois 作用平凡，故 \(\beta=1\)。在仿射坐标 \(t\) 上，\(\partial/\partial t\) 对应于 \(\mathcal O(2)\) 的标准平凡化，由坐标的最大范数度量得
+ \[
+      \mathrm d\omega_v=\frac{\lvert\mathrm dt\rvert_v}{\max(1,\lvert t\rvert_v)^2}.
+ \]
+ 无穷远点的质量为零。实处在 \([-1,1]\) 上积分得到 \(2\)，在两条外侧半直线上再得到 \(2\)，总质量为 \(4\)。有限处在 \(\mathbb Z_p\) 内的质量为一；每个壳层 \(\lvert t\rvert_p=p^k\)、\(k\ge1\) 的质量为 \((1-p^{-1})p^{-k}\)，合计 \(p^{-1}\)。取 \(S=\varnothing\)，此时 \(L^S(s,M)=\zeta(s)\) 在 \(s=1\) 处的留数为一，而 \(\lambda_p=1-p^{-1}\)。由\cref{n3:exm:brauer-projective-line}，射影直线的 Brauer 群只有常数类，所有 adèle 点都满足正交条件，故
+ \[
+      c_{\mathbb P^1,H^2}
+        =\frac12\cdot4\prod_p(1-p^{-1})(1+p^{-1})
+        =\frac{2}{\zeta(2)} .
+ \]
+ 用\secref{n3:sec:1801}的本原向量计数，将高度上界换成 \(\sqrt B\)，也得到主项 \(2B/\zeta(2)\)。这里的常数因而既能从局部测度算出，也已由整数格点计数证明。
+\end{example}
+
+在分裂二次曲面 \(X=\mathbb P^1\times\mathbb P^1\) 上，对偶锥中截得三角形 \(u,v\ge0,\ 2u+2v\le1\)，故 \(\alpha=2\cdot(1/8)=1/4\)。两条纤维类都定义在 \(\mathbb Q\) 上，\(\beta=1\)，Artin 因子为 \(\zeta(s)^2\)。乘积度量使局部测度成为两份射影直线测度的乘积。要在有限多个位置逼近射影点，可先在各目标点的给定邻域内选取落在仿射图上的点，再用第一卷定理~10.5.4 同时逼近这些坐标。对两个射影直线因子分别这样做，就得到曲面上的弱逼近。由于曲面固有，adèle 拓扑就是各地局部点集上的乘积拓扑。因此弱逼近说明有理点在整个 adèle 空间中稠密，Brauer--Manin 积分域也是整个空间。式~\eqref{n3:eq:peyre-constant}便给出常数 \((1/4)(4/\zeta(2))^2=(2/\zeta(2))^2\)。它恰是\cref{n3:thm:split-quadric-count}中把 Segre 高度平方后得到的 \(B\log B\) 的系数。
+
+\ProseParagraphBreak
+
+对分裂二次曲面，利用两组射影直线参数就能直接数点。对一般 Fano 簇，即使求出了预期常数，\cref{n3:conj:manin-anticanonical}中的渐近式仍须另作论证。

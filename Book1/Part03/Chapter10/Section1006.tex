@@ -1,0 +1,84 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 10.6 局部方程的判定与局限
+% 纲要位置：数论计划纲要.md，第 575 行。
+
+\section{局部方程的判定与局限}
+\label{n1:sec:1006}
+
+要判断 \(x^2+y^2=3\) 在 \(\mathbb Q_3\) 中有没有解，可以试着把方程模 \(3\) 约化。但是 \(x,y\) 可能有负赋值，不能直接取模 \(3\) 的剩余类。可以先提出两项共同含有的 \(3\) 的幂，再约化剩下的整坐标。
+
+\ProseParagraphBreak
+
+若 \(x,y\) 不同时为零，令 \(m=\min(v_3(x),v_3(y))\)，并写 \(x=3^mX,\ y=3^mY\)。这样 \(X,Y\) 都是三进整数，至少有一个是单位。模 \(3\) 的非零平方只有 \(1\)，所以 \(X^2+Y^2\) 模 \(3\) 等于 \(1\) 或 \(2\)。因此 \(x^2+y^2=3^{2m}(X^2+Y^2)\) 的赋值为偶数 \(2m\)，不可能等于 \(3\) 的赋值 \(1\)。要得到完整判据，还须说明赋值为偶数的右端是否都可以这样表示。
+
+% 纲要位置：数论计划纲要.md，第 577 行。
+% 纲要条目：平方类与二次范数方程
+\subsection{平方类与二次范数方程}
+\label{n1:subsec:1006:01}
+
+先考虑只有一个未知数的方程 \(X^2=a\)。把非零的 \(a\) 写成 \(p^r u\)，其中 \(r\in\mathbb Z\)，\(u\in\mathbb Z_p^\times\)。若 \(a\) 为平方，则 \(r\) 必为偶数。此时除去 \(p^r\) 就只需判断单位 \(u\)。
+
+\begin{proposition}\label{n1:prop:padic-square-criterion}
+	设 \(p\) 为素数，\(a=p^r u\in\mathbb Q_p^\times\)，其中 \(r=v_p(a)\)。若 \(p\) 为奇数，则 \(a\) 为平方当且仅当 \(r\) 为偶数且 \(\bar u\) 为 \(\mathbb F_p^\times\) 中的平方。若 \(p=2\)，则 \(a\) 为平方当且仅当 \(r\) 为偶数且 \(u\equiv1\pmod{8\mathbb Z_2}\)。
+\end{proposition}
+\begin{proof}
+	若 \(a=b^2\)，则 \(r=2v_p(b)\) 为偶数。反过来，若 \(r\) 为偶数，除去 \((p^{r/2})^2\) 就只须判断 \(u\) 是否为平方。若 \(u=b^2\)，则 \(b\) 为单位。对奇素数约化得到 \(\bar u=\bar b^2\)；对 \(2\) 则利用模 \(8\) 的四个奇数类的平方全为 \(1\)。反过来，当 \(p\) 为奇数且 \(\bar b^2=\bar u\ne0\) 时，\(X^2-u\) 在 \(\bar b\) 处的导数 \(2\bar b\) 非零，由\cref{n1:thm:hensel-simple-root}即得平方根。当 \(p=2\) 且 \(u\equiv1\bmod8\) 时，取 \(f=X^2-u\)、\(b=1\)。若 \(u=1\) 结论直接成立，否则
+	\[
+		v_2(f(1))\ge3>2v_2(f'(1))=2 .
+	\]
+	\cref{n1:thm:hensel-newton-bound}给出一个平方根。最后乘以 \(p^{r/2}\) 即得 \(a\) 的平方根，其中 \(r\) 也可以为负。
+\end{proof}
+
+称 \(\mathbb Q_p^\times/(\mathbb Q_p^\times)^2\) 中的元素为\term[pingfanglei]{平方类}[square class]。对奇素数 \(p\)，取一个单位 \(\epsilon\)，使 \(\bar\epsilon\) 为非平方剩余。按赋值的奇偶和剩余单位是否为平方，共得四个代表 \(1,\epsilon,p,p\epsilon\)。对 \(p=2\)，取 \(2^j u\)，其中 \(j=0,1\)，\(u=1,3,5,7\)，共八个。确实，两个奇单位的商是平方恰好等价于它们模 \(8\) 同余。
+
+\ProseParagraphBreak
+
+再考虑 \(x^2-dy^2=a\)，其中 \(a,d\in\mathbb Q_p^\times\)。若 \(d\) 为非平方，左端等于二次域 \(\mathbb Q_p(\sqrt d)\) 中 \(x+y\sqrt d\) 的范数。取奇素数 \(p\)。当 \(d\) 是一个单位且其模 \(p\) 的剩余类为非平方时，提出两坐标共有的 \(p\) 的幂后，可以靠取模判断两平方项会不会相消。当 \(d=p\) 时，直接比较两项的赋值即可，因为两项都非零时，\(2v_p(x)\) 与 \(1+2v_p(y)\) 一偶一奇。
+
+\begin{proposition}\label{n1:prop:local-quadratic-norms}
+	设 \(p\) 为奇素数，\(a=p^r u\in\mathbb Q_p^\times\)，\(u\in\mathbb Z_p^\times\)。下列判据针对 \(\mathbb Q_p\) 中的解 \(x,y\)。
+	\begin{enumerate}
+		\item 若 \(d\in\mathbb Z_p^\times\) 的剩余类为非平方，则 \(x^2-dy^2=a\) 有解当且仅当 \(r\) 为偶数。
+		\item 若 \(d=p\)，则 \(x^2-py^2=a\) 有解当且仅当 \((-1)^r\bar u\) 为 \(\mathbb F_p^\times\) 中的平方。
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	第一种情形下，设 \(m=\min(v_p(x),v_p(y))\)，并约定 \(v_p(0)=+\infty\)。令 \(x=p^m X,y=p^m Y\)。两个整坐标 \(X,Y\) 至少有一个为单位。假设 \(X^2-dY^2\equiv0\pmod p\)。若 \(\bar Y\ne0\)，除以 \(\bar Y^2\) 便得 \(\bar d=(\bar X/\bar Y)^2\)，与 \(\bar d\) 不是平方矛盾。若 \(\bar Y=0\)，则 \(\bar X^2=0\)，与两坐标中至少有一个单位矛盾。因此 \(v_p(x^2-dy^2)=2m\)。
+
+	反过来，由\cref{n1:thm:finite-field-trace-norm}，扩张 \(\mathbb F_p(\sqrt{\bar d})/\mathbb F_p\) 的范数在单位群上满射。故可取 \(\bar X,\bar Y\) 使 \(\bar X^2-\bar d\bar Y^2=\bar u\ne0\)。两个偏导数 \(2\bar X,-2\bar d\bar Y\) 至少有一个非零。把另一个坐标固定为任一整提升，对所选坐标应用单根提升，便得 \(X^2-dY^2=u\)。若 \(r\) 为偶数，将两坐标乘以 \(p^{r/2}\) 即可。
+
+	在第二种情形，\(\sqrt p\) 的范数为 \(-p\)，所以 \(a\) 是范数当且仅当单位 \(w=a/(-p)^r=(-1)^r u\) 是范数。若 \(x^2-py^2=w\)，两项非零时的赋值 \(2v_p(x),1+2v_p(y)\) 一偶一奇，不能相等。其最小值须为 \(0\)，故 \(x\in\mathbb Z_p^\times\) 且 \(y\in\mathbb Z_p\)。若 \(y=0\)，此结论显然成立。若 \(x=0\)，左边的赋值为奇数或 \(+\infty\)，不可能等于 \(0\)。约化得 \(\bar w=\bar x^2\)。反过来，若 \(\bar w\) 是平方，\cref{n1:prop:padic-square-criterion}给出 \(w=b^2\)。于是 \(b(\sqrt p)^r\) 的范数是 \(a\)，正负 \(r\) 均适用。
+\end{proof}
+
+例如在 \(\mathbb Q_3\) 中取 \(d=-1\)。模 \(3\) 的非零平方只有 \(1\)，故 \(x^2+y^2=a\) 的非零右端恰为赋值是偶数的那些数。这回答了节首的问题。换成 \(d=3\)，赋值相同的两个数 \(3,6\) 会给出不同答案。对 \(3\) 须检验的类是 \(-1\bmod3\)，对 \(6\) 则是 \(-2\bmod3\)。前者无解，后者确有 \(3^2-3\cdot1^2=6\)。
+
+\begin{example}[二进域中的二平方和]\label{n1:exm:dyadic-sum-two-squares}
+	设 \(a=2^r u\in\mathbb Q_2^\times\)，其中 \(r=v_2(a)\)，\(u\in\mathbb Z_2^\times\)。则 \(x^2+y^2=a\) 在 \(\mathbb Q_2\) 中有解当且仅当 \(u\equiv1\bmod4\)。事实上，\(-1\equiv7\bmod8\) 不是平方，故可在二次域 \(\mathbb Q_2(i)\) 中计算范数。因 \(1+i\) 的范数是 \(2\)，将 \(x+iy\) 除以 \((1+i)^r\) 就把范数问题归结为单位 \(u\)。
+
+	若 \(u=x^2+y^2\)，取 \(m=\min(v_2(x),v_2(y))\)，从两坐标中提出 \(2^m\)，使剩下的整坐标至少一个为奇数。两者都奇时，其平方和模 \(8\) 为 \(2\)，原式的赋值为 \(2m+1\)，不能为零。恰有一个为奇数时，原式的赋值为 \(2m\)，故 \(m=0\)，且 \(u\equiv1\bmod4\)。反过来，\(u\equiv1\bmod4\) 时，它模 \(8\) 为 \(1\) 或 \(5\)。第一种情形 \(u\) 自身为平方；第二种情形 \(u-4\) 为平方，再加上 \(2^2\) 即得所求表示。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 578 行。
+% 纲要条目：同余解与局部—整体可解性
+\subsection{同余解与局部—整体可解性}
+\label{n1:subsec:1006:02}
+
+给定整系数多项式 \(F\)，方程 \(F(\boldsymbol x)=0\) 的一个 \(\mathbb Z_p\) 值解 在各层给出相容的模 \(p^n\) 解。反过来，相容列确定每个坐标，代入多项式后，其值属于所有 \(p^n\mathbb Z_p\)，只可能是零。即使起初只知道每一层都有解，因剩余域和变量个数都是有限的，\cref{n1:prop:compatible-local-solutions}也保证可重新选出相容列。这里所得坐标属于 \(\mathbb Z_p\)。允许坐标带有 \(p\) 的分母时，可解性可能不同。例如 \(pX=1\) 在 \(\mathbb Q_p\) 中有解，却在第一层模 \(p\) 就没有整解。
+
+\ProseParagraphBreak
+
+对角嵌入使一个有理点在每个完备化上给出局部点。在有些方程中，这个必要条件也充分。例如 \(a\in\mathbb Q^\times\) 若在所有 \(\mathbb Q_p\) 及 \(\mathbb R\) 中都是平方，则所有 \(v_p(a)\) 都为偶数，且 \(a>0\)。将分子分母作素因子分解便有
+\[
+	a=\left(\prod_p p^{\,v_p(a)/2}\right)^2 .
+\]
+右端只有有限多个非平凡因子，确实给出有理平方根。若允许几个方程择一成立，各处所选的方程却可能不同。
+
+\begin{example}[处处有根的六次多项式]\label{n1:exm:local-roots-no-rational-root}
+	多项式
+	\[
+		F(X)=(X^2-17)(X^2-89)(X^2-1513),\qquad 1513=17\cdot89 ,
+	\]
+	在每个 \(\mathbb Z_p\) 和 \(\mathbb R\) 中都有根，在 \(\mathbb Q\) 中却没有根。为验证第一项结论，取奇素数 \(p\nmid17\cdot89\)。若 \(17,89\) 中有一个是模 \(p\) 的平方，相应因子即有 \(\mathbb Z_p\) 中的根；若两者都为非平方，由 Legendre 符号的乘法性，它们的积是平方。三者在模 \(p\) 时均为单位，故平方判据适用。对剩下的奇素数，\(89\equiv2^2\pmod{17}\)，\(27^2=8\cdot89+17\)，仍有一个因子给出单根。对 \(p=2\)，用 \(17\equiv1\bmod8\)；在实数域中可取 \(\sqrt{17}\)。
+
+	另一方面，\(17,89\) 是不同的素数，三个数的分解中各有至少一个素因子的指数为奇数，全都不是有理平方。在 \(\mathbb Q\) 中一个乘积为零就有一个因子为零，故 \(F\) 无有理根。对任一正整数 \(M\)，将各 \(p\mid M\) 处求出的 \(\mathbb Z_p\) 中的根模 \(p^{v_p(M)}\) 约化，再用\cref{n1:thm:integer-crt}合并，甚至得到 \(F(X)\equiv0\pmod M\) 的整数解。这里随模数选得的整数可以改变；任何一个固定整数都不可能使 \(F\) 的值等于零。
+\end{example}

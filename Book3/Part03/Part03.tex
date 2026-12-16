@@ -1,0 +1,47 @@
+% !TeX root = ../Book3.tex
+% 纲要标题：# 第三编　算术几何基础
+% 纲要位置：数论计划纲要.md，第 3152 行。
+
+\BookPart{算术几何基础}{n3:part:03}
+\BookPartGuide
+\label{n3:guide:03}
+
+给定一个有理系数多项式方程，清去分母后，就可以把所得的整系数方程逐个素数取模。以 \(t^2=2\) 为例。模二时，两根重合，因为方程变成 \(t^2=0\)。模奇素数时，两根不会重合，却可能要扩域才能找到。比如模七有 \(3^2\equiv2\)，两根是 \(3,-3\)；模三的平方只有 \(0,1\)，两根要到九元域才出现。两种情形的区别也能从坐标环看出。模三得到域 \(\mathbb F_9\)，模二的环中则有一个非零元 \(t\) 满足 \(t^2=0\)。
+
+\ProseParagraphBreak
+
+\chapref{n3:ch:09}把这些方程看作同一个整模型的不同纤维。模三和模二的纤维各有一个闭点，为什么两个坐标环在各自的底域上都是二维的？模三时，这个点的剩余域次数为二；模二时，重根使该点的局部环长度为二。在整数环上，对有限平坦模型，把各点的局部长度乘以相应的剩余域次数再相加，所得的和在各个纤维上相同。
+
+\ProseParagraphBreak
+
+\chapref{n3:ch:10}转而比较整族上的线丛截面与各纤维上的截面。在 \(k[t]\) 上，乘 \(t\) 的核为零。取 \(t=0\) 后，这条映射变成 \(k\to k\) 的零映射，核成了一维。因此用核来计算截面时，先求核再取纤维可能漏掉截面。\subsecref{n3:subsec:1003:07}给出何时可以交换这两步的判据。
+
+\ProseParagraphBreak
+
+模三的方程在九元域上有根，但 Frobenius 交换两根，因此它们都不来自 \(\mathbb F_3\)。\chapref{n3:ch:11}从这类问题出发，用下降判定扩张上的解能否在原域定义，并用群对解集的作用研究开根和范数方程。对光滑射影几何整曲线，\chapref{n3:ch:12}构造它的 Jacobi 簇。扩到代数闭包后，簇上的点就是曲线的零次除子类，群律就是除子类的加法。\chapref{n3:ch:13}把椭圆曲线的高度下降推广到数域上的 Abel 簇，证明其有理点群有限生成。例如，在一条高亏格曲线上固定一个有理点后，就能把曲线的有理点嵌入其 Jacobi 簇的有理点群。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n3:ch:09}{概形与整模型}\arrow[r]\arrow[dr] & \BookGuideChapter{n3:ch:10}{凝聚上同调}\arrow[r] & \BookGuideChapter{n3:ch:12}{Abel 簇与极化}\arrow[r] & \BookGuideChapter{n3:ch:13}{Abel 簇的算术} \\
+	 & \BookGuideChapter{n3:ch:11}{下降与挠子}\arrow[ur]\arrow[r] & \BookGuideChapter{n3:ch:14}{Brauer 障碍}\arrow[r] & \BookGuideChapter{n3:ch:15}{Hilbert 不可约性}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\subsecref{n3:subsec:1203:04}用 Galois 下降将 Jacobi 簇定义在原域上，\secref{n3:sec:1401}用平展下降研究 Brauer 群。
+
+\ProseParagraphBreak
+
+如果方程在有理数域的每个完备化上都有解，它在有理数域上也有解吗？\chapref{n3:ch:14}考察曲面 \(y^2+z^2=(x^2-2)(3-x^2)\) 的一个光滑固有模型。它在每个完备化上都有点。若这些局部点来自同一个有理点，则用任一 Brauer 类在它们上面求值，所得局部不变量之和都应为零。可是\secref{n3:sec:1404}构造了一个 Brauer 类，无论怎样选取局部点，这个和在 \(\mathbb Q/\mathbb Z\) 中都等于 \(\tfrac12\)。所以曲面没有有理点。
+
+\ProseParagraphBreak
+
+若要寻找满足指定局部条件的有理点，\chapref{n3:ch:15}的一种做法是先在底空间选参数，再到相应纤维上求点。例如，设 \(U\) 是 \(\mathbb A^1_{\mathbb Q}\) 的非空开集，给定连通有限平展覆盖 \(Y\to U\)。由 Hilbert 不可约性定理，可以在 \(U(\mathbb Q)\) 中选取在有限多个位置分别落入所给非空开集的参数，使覆盖在该处的纤维仍不可约。要在原方程的相应纤维上找到有理点，还须另外判断它的可解性。这两步各需要什么假设，可以对照\secref{n3:sec:1502}与\secref{n3:sec:1504}。
+
+\input{Part03/Chapter09/Chapter09}
+\input{Part03/Chapter10/Chapter10}
+\input{Part03/Chapter11/Chapter11}
+\input{Part03/Chapter12/Chapter12}
+\input{Part03/Chapter13/Chapter13}
+\input{Part03/Chapter14/Chapter14}
+\input{Part03/Chapter15/Chapter15}

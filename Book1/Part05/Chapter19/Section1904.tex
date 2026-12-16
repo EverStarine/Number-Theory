@@ -1,0 +1,191 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 19.4 整体互反律
+% 纲要位置：数论计划纲要.md，第 965 行。
+
+\section{整体互反律}
+\label{n1:sec:1904}
+
+若把所有局部互反像相乘，要使结果只依赖于 idèle 类，就必须证明主 idèle 对乘积没有影响。先在 \(\mathbb Q(i)/\mathbb Q\) 中用主 idèle \(-1\) 检查。这个数在所有有限位置都是单位，因此非平凡的作用只能出现在 \(2\) 和实位置。
+
+\ProseParagraphBreak
+
+在实位置，\(-1\) 的负号给出复共轭。在 \(2\) 处，\(-1\) 模 \(4\) 余 \(3\)，由\cref{n1:exm:dyadic-sum-two-squares}，它不在 \(\mathbb Q_2(i)/\mathbb Q_2\) 的范数群中。这个二次扩张只有一个非恒等自同构，所以局部互反像也是复共轭。两个共轭作用相乘，便得到恒等自同构。对一般的有限交换扩张，先将各局部互反像看作同一个 Galois 群中的元素，再用加法特征标取值，乘积就变为 \(\mathbb Q/\mathbb Z\) 中的和。这个和由一个循环代数的局部不变量给出。下面先证明分圆扩张中的乘积公式，再用一个辅助分圆扩张重新表示该循环代数。
+
+% 纲要位置：数论计划纲要.md，第 967 行。
+\subsection{局部 Artin 映射的有限支集乘积}
+\label{n1:subsec:1904:01}
+
+对有限交换数域扩张 \(L/K\)，记 \(G=\operatorname{Gal}(L/K)\)，沿用式~\eqref{n1:eq:idelic-artin-product}的 \(\Theta_{L/K}:\mathbb I_K\to G\)。它把各局部互反像 \(r_v(x_v)\) 在 \(G\) 中相乘；在无分歧的有限位置，单位的像为 \(1\)。由\cref{n1:prop:idelic-artin-product}，它连续，且消去 idèle 范数。还需证明 \(\Theta_{L/K}(a)=1\) 对每个主 idèle \(a\) 成立。
+
+\ProseParagraphBreak
+
+先记录一个以后要反复使用的等式。设 \(K'/K\) 为任意有限数域扩张。限制自同构给出单射 \(\iota:\operatorname{Gal}(LK'/K')\hookrightarrow G\)。对 \(x\in\mathbb I_{K'}\) 有
+\begin{equation}\label{n1:eq:global-artin-base-change}
+	\iota\bigl(\Theta_{LK'/K'}(x)\bigr)
+	=\Theta_{L/K}\bigl(N_{K'/K}x\bigr).
+\end{equation}
+对每个有限位置 \(v\)，选 \(K'\) 的位置 \(w'\mid v\)，在 \(LK'\) 中取其上方的一个位置，再将该位置限制到 \(L\)，记为 \(u\mid v\)。通过相应的嵌入，\(LK'\) 在这个位置的完备化就是 \(L_uK'_{w'}\)。把这些局部域都嵌入 \(K_v\) 的一个有限 Galois 扩张，应用\cref{n1:thm:local-artin-tower}的范数相容性，再按\cref{n1:cor:local-artin-quotient}限制到所需的子扩张，得到
+\[
+	\operatorname{rec}_{L_uK'_{w'}/K'_{w'}}(x_{w'})|_{L_u}
+	=\operatorname{rec}_{L_u/K_v}
+		\bigl(N_{K'_{w'}/K_v}x_{w'}\bigr).
+\]
+无限处也有此式：当 \(K'_{w'}=\mathbb C\) 且 \(K_v=\mathbb R\) 时，左侧的局部扩张平凡，右侧的范数为正，因而两侧恒等；如果 \(K'_{w'}\) 与 \(K_v\) 相同，局部范数就是恒等映射，相容式也直接成立。将局部 Galois 群通过分解群嵌入 \(G\) 后，右边的同态与 \(u\) 的选择无关，因为 \(G\) 交换。先对所有 \(w'\mid v\) 相乘，右端成为 \(r_v((N_{K'/K}x)_v)\)，其中范数分量如式~\eqref{n1:eq:idele-norm-by-place}。再遍历 \(v\) 取积，得到式~\eqref{n1:eq:global-artin-base-change}。逐处限制自同构还说明，对 \(L/K\) 的每个中间域 \(P\)，都有 \(\Theta_{L/K}(y)|_P=\Theta_{P/K}(y)\quad (y\in\mathbb I_K)\)。
+
+% 纲要位置：数论计划纲要.md，第 968 行。
+\subsection{分圆扩张的互反乘积公式}
+\label{n1:subsec:1904:02}
+
+固定整数 \(m\ge2\)。\chapref{n1:ch:17}已从射线类的 idèle 表示求出候选公式 \(B_m:\mathbb I_{\mathbb Q}\to(\mathbb Z/m\mathbb Z)^\times\)，见式~\eqref{n1:eq:rational-idelic-cyclotomic}。用幂指数将它看成 \(\mathbb Q(\zeta_m)\) 的自同构，仍记为 \(B_m\)。公式直接给出 \(B_m(b)=1\) 对 \(b\in\mathbb Q^\times\) 成立。\chapref{n1:ch:17}曾用扭点上的显式互反公式核对 \(B_m\) 与各局部互反像的乘积。这里给出另一种证明，所需的局部结论只有有限层互反律及其相容性。先判断取范数得到的 idèle 的 \(B_m\) 值何时固定一个给定子域。
+
+\begin{lemma}\label{n1:lem:cyclotomic-ray-norm-compatibility}
+	设 \(P\subseteq\mathbb Q(\zeta_m)\) 为任一子域，\(y\in\mathbb I_P\)。则 \(B_m(N_{P/\mathbb Q}y)|_P=1\)。
+\end{lemma}
+\begin{proof}
+	记 \(N=N_{P/\mathbb Q}\)。用弱逼近选同一个 \(b\in P^\times\)，使 \(z=y/b\) 在每个 \(p\mid m\) 上方的分量都足够接近 \(1\)，从而 \((Nz)_p\equiv1\bmod p^{v_p(m)}\)。这是开条件，因为各个局部范数连续。对全部实位置同时要求 \(z\) 的分量为正，使 \((Nz)_\infty>0\)。因为 \(Nb\in\mathbb Q^\times\)，\(Ny\) 和 \(Nz\) 有相同的 \(B_m\) 值。此时式~\eqref{n1:eq:rational-idelic-cyclotomic}化为
+	\[
+		B_m(Nz)\equiv\prod_{\ell\nmid m}
+			\ell^{\sum_{w\mid\ell}f(w/\ell)v_w(z_w)}\pmod m .
+	\]
+	这里使用了局部范数赋值公式~\eqref{n1:eq:idele-local-norm-valuation}。\(\ell\) 在 \(P\) 中无分歧，幂指数 \(\ell\) 在 \(P\) 上作用为算术 Frobenius，阶是 \(f(w/\ell)\)。故乘积中每个 \(w\) 的贡献都固定 \(P\)。
+\end{proof}
+
+\begin{proposition}\label{n1:prop:cyclotomic-principal-product}
+	对 \(m\ge2\)，\(\Theta_{\mathbb Q(\zeta_m)/\mathbb Q}=B_m\)。特别地，若数域 \(K\) 的有限扩张 \(P\) 包含在某个 \(K(\zeta_m)\) 中，则 \(\Theta_{P/K}(a)=1\) 对一切 \(a\in K^\times\) 成立。
+\end{proposition}
+\begin{proof}
+	先考察单处 idèle。记 \(j_p(x)\) 为仅在 \(p\) 处放入 \(x\in\mathbb Q_p^\times\)、其余分量全为 \(1\) 的 idèle。设 \(v_p(x)=1\)。我们将用上引理把剩余类公式给出的像写成局部互反像的一个幂。为了确定幂指数，还要添入一组单位根，使 \(p\) 在这组根上给出的 Frobenius 的阶是 \(\varphi(m)\) 的倍数。
+
+	取 \(k\ge2\) 为 \(\varphi(m)\) 的倍数，令 \(d=p^k-1,\ M=\operatorname{lcm}(m,d)\)。在 \(\mathbb Q(\zeta_M)\) 的 Galois 群中记 \(g=r_p(x)\)，并取子域 \(P=\mathbb Q(\zeta_M)^{\langle g\rangle}\)。因 \(g|_P=1\)，由互反映射对取子域的相容性及局部互反定理，\(x\) 是 \(P\) 中一个 \(p\) 上方完备化的范数。在该处取一个范数原像，其余位置放入 \(1\)，便将 \(j_p(x)\) 写成 \(P/\mathbb Q\) 的 idèle 范数。上引理说明 \(B_M(j_p(x))\in\langle g\rangle\)，写作 \(g^j\)。
+
+	因 \(p\nmid d\) 且 \(v_p(x)=1\)，\(g\) 在 \(\mathbb Q(\zeta_d)\) 上作算术 Frobenius。另一方面，式~\eqref{n1:eq:rational-idelic-cyclotomic}中的 \(a(j_p(x))=p\)，且 \(j_p(x)\) 在每个整除 \(d\) 的素数处的分量都为 \(1\)，故 \(B_M(j_p(x))\) 的幂指数也为 \(p\bmod d\)。这里选用 \(d=p^k-1\)，正是为了使这一个作用的阶恰为 \(k\)：\(p^k\equiv1\bmod d\)，而 \(1\le i<k\) 时 \(0<p^i-1<d\)。故 \(j\equiv1\bmod k\)。
+
+	现在限制到 \(\mathbb Q(\zeta_m)\)，其群的阶整除 \(k\)，所以 \(g^j|_{\mathbb Q(\zeta_m)}=g|_{\mathbb Q(\zeta_m)}\)。剩余类公式对 \(m\mid M\) 相容，局部互反对取子域相容，这就给出 \(v_p(x)=1\) 时的等式。任一单位 \(u\) 可写为 \((pu)/p\)，再由乘法性即得全部 \(x\) 的等式。实位置的两个映射均按符号作用。两边在模外有限单位的整个直积上都平凡，故逐处相等给出 idèle 上的等式。
+
+	对 \(a\in K^\times\)，式~\eqref{n1:eq:global-artin-base-change}将其在 \(K(\zeta_m)/K\) 的乘积限制为 \(B_m(N_{K/\mathbb Q}a)=1\)。限制映射为单射，再取中间域 \(P\)，便得第二个断言。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 969 行。
+\subsection{辅助分圆扩张}
+\label{n1:subsec:1904:03}
+
+对一般循环扩张，需要找到一个辅助分圆域，它在指定位置具有足够大的局部次数。若一个不变量的阶为 \(m_v\)，在局部次数被 \(m_v\) 整除的扩域中它便成为零。这一观察把选域的问题化为下面的整数条件。
+
+\begin{lemma}\label{n1:lem:auxiliary-cyclic-cyclotomic-extension}
+	设 \(K\) 为数域，\(S\) 为有限多个有限位置的集合，\(m\ge1\)。存在没有实嵌入的循环扩张 \(E/K\)，使 \(E\) 包含在某个 \(K(\zeta_N)\) 中，且 \(m\mid [E_W:K_v]\) 对每个 \(v\in S,\ W\mid v\) 成立。
+\end{lemma}
+\begin{proof}
+	先在 \(\mathbb Q\) 上构造。给定有限个有理素数 \(p\) 和目标正整数 \(D\)，要使辅助域在各 \(p\) 的局部次数都被 \(D\) 整除。对每个奇素数 \(\ell\mid D\)，在 \(\mathbb Q(\zeta_{\ell^r})\) 中取次数为 \(\ell^{r-1}\) 的循环子域 \(F_{\ell,r}\)，即令模 \(\ell^r\) 单位群的 \(\ell-1\) 阶子群固定它。此群为循环群，见\cref{n1:thm:primitive-root-classification}。若 \(p=\ell\)，因分圆扩张全分歧，\(F_{\ell,r}\) 的局部次数为 \(\ell^{r-1}\)。若 \(p\ne\ell\)，完整分圆域中的局部次数为 \(p\bmod\ell^r\) 的阶。由逐级约化，前一级的阶整除后一级的阶。这些阶没有共同上界，否则可取一个正整数 \(c\) 为所有这些阶的公倍数，使非零整数 \(p^c-1\) 被 \(\ell\) 的任意高次幂整除，矛盾。投影到 \(\ell\) 群时，像的阶至少为原来阶的 \(1/(\ell-1)\)。因此子域中的局部次数是 \(\ell\) 的幂，且随 \(r\) 趋于无穷。
+
+	无论 \(D\) 奇偶，再取一个没有实嵌入的二次幂次数循环域。对 \(r\ge3\)，模 \(2^r\) 的单位群是 \(\langle-1\rangle\times\langle5\rangle\)，\(5\) 的阶为 \(2^{r-2}\)（\subsecref{n1:subsec:0203:03}）。取 \(\xi\) 为本原 \(2^{r-2}\) 次单位根，以特征 \(5\mapsto\xi,\ -1\mapsto-1\) 的核为固定子群，得到 \(F_{2,r}\)。它是循环扩张，复共轭作用非平凡，所以没有实嵌入。该特征的核只有两个元素；对奇素数 \(p\)，同样由逐级约化知 \(p\bmod 2^r\) 的阶单调趋于无穷。投影后的 Frobenius 阶至少为模 \(2^r\) 原阶的一半，故局部次数同样趋于无穷。在 \(p=2\) 处，局部次数就是全次数。
+
+	对每个 \(\ell\) 将 \(r\) 取得充分大，以同时满足有限多个 \(p\) 所需的整除条件，即各处的局部次数都被 \(\ell^{v_\ell(D)}\) 整除。这些循环域的次数两两互素，故其合成 \(F/\mathbb Q\) 的 Galois 群是各循环群的直积，仍是循环群。对每个指定的 \(p\)，合成域的局部次数是各子域相应局部次数的公倍数，因而被 \(D\) 整除；\(F\) 含 \(F_{2,r}\)，也没有实嵌入。
+
+	回到 \(K\)。将所给 \(v\) 下方的有理素数全部列入上面的集合，取 \(D=m\cdot\operatorname{lcm}_{v\in S}[K_v:\mathbb Q_p]\)（空集的公倍数取 \(1\)），置 \(E=KF\)。\(E/K\) 的群嵌入 \(\operatorname{Gal}(F/\mathbb Q)\)，故循环。若 \(W\mid v\mid p\)，则 \(E_W\) 包含相应的 \(F\) 在 \(p\) 处的完备化，故 \(D\mid[E_W:\mathbb Q_p]\)。除以 \([K_v:\mathbb Q_p]\) 得到 \(m\mid[E_W:K_v]\)。合成域仍无实嵌入。这一构造可与\cite[第~VII~章引理~7.3]{Milne-CFT}对读；二次幂部分所选的特征同时控制实位置和有限位置。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 970 行。
+% 纲要条目：主 idèle 的互反乘积公式
+\subsection{主 idèle 的互反乘积公式}
+\label{n1:subsec:1904:04}
+
+记 \(\chi:G\to\mathbb Q/\mathbb Z\) 为加法特征标。对 \(a\in K^\times\)，采用\cref{n1:prop:artin-character-invariant}的记号 \(A(\chi,a)=a_*\delta\chi\in\operatorname{Br}(K)\)。若 \(\chi\) 的像有阶 \(n>1\)，\(T=L^{\ker\chi}\)，在 \(\operatorname{Gal}(T/K)\) 中唯一满足 \(\chi(\sigma)=1/n+\mathbb Z\) 的元素 \(\sigma\) 生成该群。此时 \(A(\chi,a)\) 就是循环代数 \((T/K,\sigma,a)\) 的类。事实上，以 \(i/n\) 提升 \(\chi(\sigma^i)\)（\(0\le i<n\)），所得二次余圈在 \(i+j\ge n\) 时取 \(a\)，其余时取 \(1\)，恰是此循环代数的因子集。平凡特征标给出零类。这个表示也表明，将 \(A(\chi,a)\) 限制到 \(K\) 的有限扩张或完备化，就是以限制后的特征标和同一个 \(a\) 作此构造。这里可把 \(\chi\) 看成绝对 Galois 群上通过有限商分解的特征标。
+
+\ProseParagraphBreak
+
+在有限位置由\cref{n1:prop:artin-character-invariant}计算这个类的不变量，再计入无限位置，得到
+\begin{equation}\label{n1:eq:global-artin-character-local-sum}
+	\chi(\Theta_{L/K}(a))=\sum_v\operatorname{inv}_v A(\chi,a)_v .
+\end{equation}
+复处和 \(L\) 中仍为实处的位置上，分解群平凡，两边的局部贡献均为零。在实变复处，如果 \(\chi\) 在二阶分解群上的限制平凡，两边同样为零。如果限制非平凡，它将复共轭送到 \(1/2+\mathbb Z\)。此时 \(a>0\) 给出分裂的实循环代数，\(a<0\) 给出 Hamilton 四元数代数，不变量相应为 \(0\) 和 \(1/2+\mathbb Z\)，与互反的符号规则一致。在几乎所有有限处，扩张无分歧且 \(a\) 是单位，所以和式只有有限多个非零项。
+
+\begin{theorem}\label{n1:thm:principal-idele-reciprocity}
+	设 \(L/K\) 是数域的有限交换扩张。对每个 \(a\in K^\times\)，均有 \(\prod_v r_v(a)=1\)。
+\end{theorem}
+\begin{proof}
+	固定一个非平凡 \(\chi\)，记 \(A=A(\chi,a)\)，取有限集 \(S\) 包含所有满足 \(A_v\ne0\) 的有限位置。每个局部类的阶都整除 \(n=|\operatorname{im}\chi|\)，因为 \(n\delta\chi=0\)。取\cref{n1:lem:auxiliary-cyclic-cyclotomic-extension}中相应于 \(S,n\) 的 \(E/K\)。对 \(W\mid v\)，在有限处扩张标量使局部不变量乘以 \([E_W:K_v]\)，所以 \(A_E\) 在每个有限处均分裂。无限处都是复位置，也分裂。
+
+	现在 \(A_E=A(\chi|_{G_E},a)\) 仍由循环扩张 \(TE/E\) 表示，其中 \(G_E\) 为 \(E\) 的绝对 Galois 群。若此扩张平凡则 \(A_E=0\)。否则限制后的特征对 \(\operatorname{Gal}(TE/E)\) 忠实，对其各分解群也忠实。逐个完备化用\cref{n1:thm:cyclic-algebra-norm}，循环代数在该处的分裂等价于 \(a\) 为 \(TE/E\) 在该处的局部范数。由\cref{n1:cor:cyclic-hasse-norm}，\(a\) 是 \(TE/E\) 的整体范数，再用一次循环代数的范数判据，即得 \(A_E=0\)。
+
+	循环 Hasse 范数定理在这里把每处的分裂合成了整体分裂。于是 \(A\in\operatorname{Br}(E/K)\)。因 \(E/K\) 循环，按\cref{n1:thm:cyclic-algebra-norm}，可将同一个 \(A\) 写成 \(A(\psi,b)\)，其中 \(\psi\) 为 \(\operatorname{Gal}(E/K)\) 的一个忠实特征，\(b\in K^\times\)；若 \(E=K\)，则 \(A\) 已为零。对新表示用式~\eqref{n1:eq:global-artin-character-local-sum}。因 \(E/K\) 是某个 \(K(\zeta_N)/K\) 的子扩张，\cref{n1:prop:cyclotomic-principal-product}给出
+	\[
+		\sum_v\operatorname{inv}_v A_v
+		=\psi\bigl(\Theta_{E/K}(b)\bigr)=0 .
+	\]
+	对原表示，此和等于 \(\chi(\Theta_{L/K}(a))\)。对每个 \(\chi\) 这样计算，得到的值都为零；有限交换群的循环因子可逐个嵌入 \(\mathbb Q/\mathbb Z\)，故它们的特征标分离点。于是 \(\Theta_{L/K}(a)=1\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 971 行。
+\subsection{下降为 idèle 类群同态}
+\label{n1:subsec:1904:05}
+
+同一个类 \([x]\in C_K\) 的两个代表只差主 idèle。由\cref{n1:thm:principal-idele-reciprocity}，\(\Theta_{L/K}\) 在这两个代表上取相同的值，因此给出\term[zhengtiartinyingshe]{整体 Artin 映射}[global Artin map]
+\begin{equation}\label{n1:eq:global-artin-map}
+	\operatorname{Art}_{L/K}:C_K\longrightarrow\operatorname{Gal}(L/K),
+	\qquad [x]\longmapsto\prod_v r_v(x_v).
+\end{equation}
+\symidx{\(\operatorname{Art}_{L/K}\)：数域有限交换扩张的整体 Artin 映射}因为 \(C_K\) 取商拓扑，\(\Theta_{L/K}\) 的连续性保证诱导映射连续。又因局部互反消去局部范数，它的核含有 \(N_{L/K}C_L\)。
+
+% 纲要位置：数论计划纲要.md，第 972 行。
+\subsection{范数核和商群同构}
+\label{n1:subsec:1904:06}
+
+\begin{theorem}[有限层的整体互反律]\label{n1:thm:global-artin-reciprocity}
+	设 \(L/K\) 是有限交换数域扩张。则式~\eqref{n1:eq:global-artin-map}诱导拓扑群同构
+	\[
+		C_K/N_{L/K}C_L\xrightarrow{\ \sim\ }\operatorname{Gal}(L/K).
+	\]
+	特别地，\(C_K\) 中一个类为范数类，当且仅当各局部互反像的乘积为恒等元。
+\end{theorem}
+\begin{proof}
+	记像为 \(J\subseteq G\)，固定域为 \(P=L^J\)。在 \(L/K\) 的任一无分歧有限位置 \(v\)，单独放入一个统一化元，像为 \(\operatorname{Frob}_v(L/K)\)。故这个 Frobenius 固定 \(P\)，于是除有限多个素理想外，\(K\) 的所有素理想都在 \(P/K\) 完全分裂。根据\cref{n1:thm:completely-split-prime-density}，其密度既是 \(1\)，又是 \(1/[P:K]\)，故 \(P=K\)，映射满射。
+
+	上述满射通过 \(C_K/N_{L/K}C_L\) 分解。\cref{n1:thm:analytic-idele-norm-upper-bound}说明源群的阶至多为 \([L:K]\)，而目标群恰有 \([L:K]\) 个元素。比较阶数得到单射性及所述范数核。范数群开，因此两端都带有限离散拓扑。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 973 行。
+\subsection{规范化、唯一性及扩张相容}
+\label{n1:subsec:1904:07}
+
+固定算术 Frobenius 的方向后，在几乎所有有限位置给出统一化元的像，便唯一确定整体 Artin 映射。事实上，若两个连续同态 \(C_K\to G\) 在这些单处 idèle 上相等，因 \(G\) 交换，它们的商仍是同态。其开核拉回 \(\mathbb I_K\)，包含一个模的局部子群 \(U(\mathfrak m)\)：取包含例外位置和受限位置的有限集，在有限处取充分深的主单位群，在实处取正半轴，在复处取全群。无限处的选择可行，因为连通群到有限离散群的连续像平凡。由\cref{n1:thm:idele-ray-quotient}，同态之商通过射线类群分解，而模外素理想的类生成这个群。这些类可用单处统一化元代表，其像全为 \(1\)，故两个同态相同。
+
+\ProseParagraphBreak
+
+对中间域取限制，以及对底域扩大时取 idèle 范数，分别给出
+\[
+	\operatorname{Art}_{L/K}(c)|_P=\operatorname{Art}_{P/K}(c),\qquad
+	\operatorname{Art}_{LK'/K'}(c')|_L
+	=\operatorname{Art}_{L/K}(N_{K'/K}c').
+\]
+第一式中 \(K\subseteq P\subseteq L\)、\(c\in C_K\)；第二式中 \(K'/K\) 有限、\(c'\in C_{K'}\)。两式都可对代表应用本节开始的相容性而得，因为 idèle 范数把主 idèle 送到主 idèle。
+
+% 纲要位置：数论计划纲要.md，第 974 行。
+% 纲要条目：同一四元数代数的两个分圆分裂域　（主 idèle 消失所用的辅助扩张引理独立建立，不调用后置的 Chebotarev 定理或整体 Brauer 正合列）
+\subsection{同一四元数代数的两个分圆分裂域}
+\label{n1:subsec:1904:08}
+
+\begin{example}\label{n1:exm:hamilton-two-cyclic-presentations}
+	取有理 Hamilton 四元数代数 \(A\)，写 \(i^2=j^2=-1,\ ij=k=-ji\)。以 \(\mathbb Q(i)\) 为分裂域时，\(A\) 是参数为 \(-1\) 的循环代数。实处 \(-1\) 不是复范数，得不变量 \(1/2\)。在 \(2\) 处它也不是范数：若 \(x^2+y^2=-1\) 在 \(\mathbb Q_2\) 有解，清去公分母并约去共同的 \(2\) 次幂，便得到 \(X^2+Y^2+Z^2=0\)，其中至少一个坐标为奇数；三个平方模 \(4\) 的和为零要求它们全偶，矛盾。其余各处或分裂，或为无分歧扩张且参数为单位。故局部和恰为 \(1/2+1/2=0\)（在 \(\mathbb Q/\mathbb Z\) 中）。
+
+	这个代数也可用另一个循环域描述。令 \(u=i+j+k,\ v=i-j\)，直接相乘得 \(u^2=-3,\ v^2=-2,\ vu=-uv\)。于是 \(\mathbb Q(u)\simeq\mathbb Q(\sqrt{-3})\)，\(v\) 在它上实现非平凡自同构。由这些关系得到从参数为 \(-2\) 的新循环代数到 \(A\) 的含单位同态，因源为单代数且两边维数均为四，故为同构。新域在 \(2\) 处无分歧且惰性（\(X^2+X+1\) 模 \(2\) 不可约），在实处则成为复数域，两个局部次数都为二。在新表示中，\(v_2(-2)=1\)，故 \(2\) 处的互反像是非平凡的算术 Frobenius。实处参数为负，互反像仍是复共轭。新的分歧素数 \(3\) 也可直接检验。因为 \(-2\equiv1\pmod3\)，它是 \(\mathbb Q_3\) 中的平方，因而是这个二次局部扩张的范数。一般证明中，辅助扩张引理保证能安排这些局部次数，循环 Hasse 范数定理保证所得辅助域确实分裂所考察的代数。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 975 行。
+% 纲要条目：合成域上的互反像
+\subsection{合成域上的互反像}
+\label{n1:subsec:1904:09}
+
+有限交换扩张可以同时用多个循环层来检验。若 \(L=L_1L_2\)，其中 \(L_1,L_2\) 都是 \(K\) 的有限交换扩张，则
+\begin{equation}\label{n1:eq:compositum-norm-intersection}
+	N_{L/K} C_L=N_{L_1/K}C_{L_1}\cap N_{L_2/K}C_{L_2}.
+\end{equation}
+在\secref{n1:sec:1903}中，范数群的交由指数和素理想密度确定。互反映射还告诉我们，每个陪集在两个子扩张上分别给出哪个自同构。由限制相容性，\(\operatorname{Art}_{L/K}(c)\) 在这两个子域上的作用为
+\[
+	c\longmapsto\bigl(\operatorname{Art}_{L_1/K}(c),\operatorname{Art}_{L_2/K}(c)\bigr),
+	\qquad c\in C_K .
+\]
+一个自同构固定 \(L\) 当且仅当它在 \(L_1,L_2\) 上都为恒等，故这个映射的核既是 \(L/K\) 的范数群，也是两个子扩张的范数群之交。
+
+\ProseParagraphBreak
+
+若 \(P=L_1\cap L_2\)，可取到的恰是在 \(P\) 上一致的自同构对。这样的对共有 \([L_1:K][L_2:P]\) 个，因为先选第一分量，再选其在 \(P\) 上的限制到 \(L_2\) 的延拓。另一方面，\(\operatorname{Gal}(L/L_1)\) 限制到 \(L_2\) 后的固定域为 \(P\)，故 \([L:L_1]=[L_2:P]\)；由整体 Artin 映射的满射性，这些对全部取到。例如两个不同二次域合成时，两个二次互反像都可独立指定，两个范数群的交的指数恰为 \(4\)。给定 \(C_K\) 中的开有限指数子群，是否存在有限交换扩张以它为范数群？\secref{n1:sec:1906}将回答这个问题。

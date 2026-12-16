@@ -1,0 +1,216 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2133 至 2140 行。
+
+\section{高阶一致性与稀疏转移}
+\label{n2:sec:2104}
+
+在奇数阶有限交换群中，若三项等差数列的三个权函数都满足模不超过 \(1\)，并且其中一个函数的 Fourier 系数都很小，整个乘积的平均值也很小。事实上，在式~\eqref{n2:eq:2102:triple} 中把这个函数的系数用其模的最大值估计，再对另外两个因子用 Cauchy--Schwarz 不等式与 Parseval 等式即可，因为 \(\xi\mapsto-2\xi\) 是置换。把三项换成四项，这个结论还成立吗？
+
+\ProseParagraphBreak
+
+例如，取素数 \(p>3\)，沿 \(\mathbb F_p\) 中同一条等差数列取二次多项式 \(x^2\) 的四个值。依次乘以 \(1,-3,3,-1\) 后相加，所得是三阶差分的相反数，始终为零。若把每个带系数的值 \(u\) 换成 \(e_p(u)=\exp(2\pi i u/p)\)，四个指数函数值的乘积就始终为 \(1\)，对首项和公差取平均也还是 \(1\)。这些权函数的线性 Fourier 系数随 \(p\) 增大而变小，四项乘积里的二次相位却始终完全相消。下面用按差分次数定义的范数区分这两种现象。
+
+\subsection{Gowers 范数}
+\label{n2:subsec:2104:01}
+
+设 \(G\) 是有限交换群，所有变量分别取群上的均匀平均。对复值函数 \(f\) 及 \(h\in G\)，记 \(\Delta_h f(x)=f(x+h)\overline{f(x)}\)。若 \(f(x)=e(P(x))\)，其中 \(P\) 取值于 \(\mathbb R/\mathbb Z\)，则 \(\Delta_h f(x)=e(P(x+h)-P(x))\)。因此，对相位求一次普通差分，就相当于对函数作一次乘法差分。
+
+\ProseParagraphBreak
+
+先取半范数 \(\|f\|_{U^1(G)}=|\mathbb E_x f(x)|\)。例如任一非平凡特征的 \(U^1\) 都为零。从这一步出发，当 \(s\ge2\) 时，按下式递归定义 \(f\) 的 \(s\) 阶\term[gaojieyizhixingfanshu]{Gowers 一致性范数}[Gowers uniformity norm]。书写时若已指明群，就省去 \(G\)。
+\begin{equation}\label{n2:eq:2104:derivative}
+ \|f\|_{U^s}^{2^s}
+     =\mathbb E_h\|\Delta_h f\|_{U^{s-1}}^{2^{s-1}} .
+\end{equation}
+\symidx{\(\lVert f\rVert_{U^s}\)：Gowers 一致性范数}
+由于 \(x\) 和 \(x+h\) 独立均匀，\(\mathbb E_{x,h}\Delta_h g(x)=|\mathbb E_x g(x)|^2\)。用这个等式展开最内层的 \(U^1\)，就得到
+\[
+ \|f\|_{U^s}^{2^s}
+   =\mathbb E_{x,h_1,\ldots,h_s}\Delta_{h_s}\cdots\Delta_{h_1} f(x).
+\]
+这里的乘积取遍 \(x+\sum_{i\in S}h_i\) 这 \(2^s\) 个位置，\(S\subseteq\{1,\ldots,s\}\)。各位置按子集编号，即使群元素重合，也分别计入。每作一次差分，原来的乘积取共轭，平移后的乘积保持原样。
+
+\ProseParagraphBreak
+
+当 \(s=2\) 时，把 \(f(x+h)\) 与 \(\overline{f(x)}\) 分别作 Fourier 展开，相乘后对 \(x\) 取平均。由特征的正交关系，只有两个相同特征配对的项留下，故
+\[
+ \mathbb E_x\Delta_h f(x)=\sum_{\chi\in\widehat G}|\widehat f(\chi)|^2\chi(h),
+ \qquad
+ \|f\|_{U^2}^4=\sum_{\chi\in\widehat G}|\widehat f(\chi)|^4 .
+\]
+第二个等号来自对 \(h\) 的 Parseval 等式。因此 \(\|f\|_{U^2}=0\) 蕴涵 \(f=0\)。对 \(s>2\)，若 \(\|f\|_{U^s}=0\)，只看递推式中 \(h=0\) 的一项，便有 \(\||f|^2\|_{U^{s-1}}=0\)。归纳可知仍有 \(f=0\)。
+
+\ProseParagraphBreak
+
+再来验证三角不等式。把上述 \(2^s\) 个位置写成 \(x+\omega\cdot\mathbf h\)，其中 \(\omega\in\{0,1\}^s\)，每个位置允许用不同的函数 \(f_\omega\)。记 \(\mathcal C\) 为复共轭，\(|\omega|=\sum_i\omega_i\)，令
+\[
+ T((f_\omega))=\mathbb E_{x,\mathbf h}
+ \prod_{\omega\in\{0,1\}^s}\mathcal C^{s-|\omega|}f_\omega(x+\omega\cdot\mathbf h).
+\]
+若所有函数都为 \(f\)，则 \(T=\|f\|_{U^s}^{2^s}\)。固定方向 \(i\) 和其余步长 \(h_j\)（\(j\ne i\)），让 \(x,h_i\) 独立均匀地变化。由于 \(x\) 和 \(x+h_i\) 独立均匀，对这两个变量的平均等于两个平均值的乘积。一个只用 \(\omega_i=0\) 这一面的函数，另一个只用 \(\omega_i=1\) 这一面的函数。
+
+\ProseParagraphBreak
+
+对其余 \(h_j\) 的平均用 Cauchy--Schwarz 不等式，就要分别对这两个平均值取模平方再求平均。将模平方展开，相当于把所选一面的函数复制到另一面，因为把 \(\omega_i\) 从 \(0\) 换成 \(1\) 恰好改变共轭与否。于是 \(|T|\) 至多为复制两面各自所得的两个平均值的几何平均。依次对 \(i=1,\ldots,s\) 这样做，最后每一项都只用一个 \(f_\omega\)，得
+\[
+ |T((f_\omega))|
+ \le\prod_{\omega}\bigl(\|f_\omega\|_{U^s}^{2^s}\bigr)^{1/2^s}
+ =\prod_{\omega}\|f_\omega\|_{U^s}.
+\]
+在所有位置取 \(f+g\)，逐项展开后用此界，便有
+\(\|f+g\|_{U^s}^{2^s}\le(\|f\|_{U^s}+\|g\|_{U^s})^{2^s}\)。绝对齐次性由定义即得，故 \(s\ge2\) 时确实得到范数。
+
+\begin{example}\label{n2:exm:2104:quadratic}
+ 设 \(p\) 为奇素数，在 \(\mathbb F_p\) 上取 \(f(x)=e_p(cx^2)\)，其中 \(c\in\mathbb F_p^\times\)。有 \(\Delta_h f(x)=e_p(2chx+ch^2)\)。对 \(x\) 取平均，\(h=0\) 时结果为 \(1\)，而 \(h\ne0\) 时结果为零。因此 \(\|f\|_{U^2}^4=1/p\)，每个 Fourier 系数的模都不超过 \(p^{-1/4}\)。这也解释了节首四个权函数的 Fourier 系数为何一致趋于零。再作一次差分，得到与 \(x\) 无关的 \(e_p(2chh')\)，第三次差分恒为 \(1\)。所以 \(\|f\|_{U^3}=1\)。
+\end{example}
+
+\subsection{广义 von Neumann 不等式}
+\label{n2:subsec:2104:02}
+
+各位置写作 \(x+a_jd\)。固定一个位置再对外层平均用 Cauchy--Schwarz 不等式，就能消去该处的有界因子。余下的差分平均仍是同一形式。依次消去其余因子，就用指定因子的 \(U^{k-1}\) 范数控制原平均，得到\term[guangyifengnuoyiman]{广义 von Neumann 不等式}[generalized von Neumann inequality]。\footnote{约翰·冯·诺伊曼（John von Neumann，1903--1957），匈牙利裔美国数学家，证明了平均遍历定理。}
+
+\begin{proposition}[广义 von Neumann 不等式]\label{n2:prop:2104:gvn}
+ 设 \(p\) 为素数，\(n\ge1\)，\(V=\mathbb F_p^n\)，\(2\le k\le p\)。取两两不同的 \(a_1,\ldots,a_k\in\mathbb F_p\) 及满足 \(|f_j|\le1\) 的函数 \(f_j:V\to\mathbb C\)。则
+ \[
+   \left|\mathbb E_{x,d\in V}\prod_{j=1}^k f_j(x+a_jd)\right|
+            \le \min_{1\le j\le k}\|f_j\|_{U^{k-1}(V)} .
+ \]
+\end{proposition}
+\begin{proof}
+ 指定一个要保留的因子，调整编号，让它成为 \(f_k\)。当 \(k=2\) 时，从 \((x,d)\) 到 \((x+a_1d,x+a_2d)\) 的变换可逆，因为 \(a_2-a_1\ne0\)。于是平均值等于 \((\mathbb E f_1)(\mathbb E f_2)\)，其绝对值至多为 \(\|f_2\|_{U^1}\)。
+
+ 设命题对 \(k-1\) 个因子已经成立。取第一个位置为新坐标 \(u=x+a_1d\)，记 \(b_j=a_j-a_1\)。在求平均时，一旦固定了 \(u\)，\(f_1(u)\) 就不随 \(d\) 变化。记原平均为 \(T\)，先对 \(d\) 求平均，再对 \(u\) 用 Cauchy--Schwarz 不等式。由于 \(|f_1(u)|\le1\)，有
+ \[
+ |T|^2\le
+  \mathbb E_u\left|\mathbb E_d\prod_{j=2}^k f_j(u+b_jd)\right|^2
+   =\mathbb E_{h}\mathbb E_{u,d}
+        \prod_{j=2}^k\Delta_{b_jh}f_j(u+b_jd).
+ \]
+ 等号中把平方展开后的两份公差写成 \(d\) 与 \(d+h\)。对于固定的 \(h\)，各差分函数的绝对值仍至多为 \(1\)，斜率 \(b_2,\ldots,b_k\) 也仍两两不同。可用归纳假设估计内层平均的绝对值。先用三角不等式把绝对值移到对 \(h\) 的平均之内，再逐个代入内层的界，得到
+ \[
+ |T|^2\le\mathbb E_h\|\Delta_{b_kh} f_k\|_{U^{k-2}}
+ \le\left(\mathbb E_h\|\Delta_{b_kh} f_k\|_{U^{k-2}}^{2^{k-2}}\right)^{1/2^{k-2}}
+ =\|f_k\|_{U^{k-1}}^2 .
+ \]
+ 中间一步比较同一个非负函数的一次均值与 \(2^{k-2}\) 次幂均值。因 \(b_k\ne0\)，当 \(h\) 遍历 \(V\) 时，\(b_kh\) 也遍历 \(V\)，最后的等号便是式~\eqref{n2:eq:2104:derivative}。所保留的因子可以任选，命题得证。
+\end{proof}
+
+例如，取 \(a_j=j-1\)。若 \(0\le f,g\le1\)，可在 \(k\) 项乘积中把 \(f\) 逐个换成 \(g\)。每一步的差恰含一个 \(f-g\)，其余因子的绝对值至多为 \(1\)。由命题，等差数列上这两种权的乘积平均相差至多 \(k\|f-g\|_{U^{k-1}}\)。
+
+\subsection{高特征有限域上的 Gowers 逆定理}
+\label{n2:subsec:2104:03}
+
+设 \(|f|\le1\)。若 \(\|f\|_{U^2}\ge\eta>0\)，则
+\[
+ \eta^4\le\sum_\chi|\widehat f(\chi)|^4
+ \le \max_\chi|\widehat f(\chi)|^2\,\mathbb E_x|f(x)|^2 .
+\]
+所以至少有一个特征满足 \(|\mathbb E_x f(x)\overline{\chi(x)}|\ge\eta^2\)。对于 \(U^3\)，可以拿二次相位来试。比如\cref{n2:exm:2104:quadratic}中的 \(f\)，与它自己配对有 \(\mathbb E_x f(x)\overline{f(x)}=1\)，而与任一线性特征配对所得的绝对值都至多为 \(\|f\|_{U^2}\)。一般地，给定阶数 \(s\)，当底域的特征 \(p\ge s\) 时，可以用次数至多为 \(s-1\) 的多项式相位来检测大的 \(U^s\) 范数。这就是高特征情形的\term[Gowersnidingli]{Gowers 逆定理}[inverse theorem for the Gowers norms]。
+
+\begin{theorem}[Gowers 逆定理]\label{n2:thm:2104:inverse}
+ 固定素数 \(p\)、整数 \(2\le s\le p\) 及 \(0<\eta\le1\)。存在 \(c=c(p,s,\eta)>0\)，使得对任意 \(n\ge1\) 及 \(|f|\le1\) 的函数 \(f:\mathbb F_p^n\to\mathbb C\)，只要 \(\|f\|_{U^s}\ge\eta\)，就有一个总次数至多为 \(s-1\) 的多项式 \(P\in\mathbb F_p[X_1,\ldots,X_n]\) 满足
+ \[
+     \big|\mathbb E_x f(x)e_p(-P(x))\big|\ge c .
+ \]
+\end{theorem}
+这里引用\cite[引理~1.2、定理~1.9]{Tao-Ziegler-Inverse-2010}。当 \(p\ge s\) 时，原文结论中的相位函数可以写成模为 \(1\) 的常数乘 \(e_p(P)\)。取相关量的绝对值后，常数因子便消去。
+
+\ProseParagraphBreak
+
+若已知 \(f\) 与某个低次多项式相位相关，也可以从这个相关量反推 \(U^s\) 范数的下界。为此，先证明任意复值函数 \(g\) 都有 \(|\mathbb E g|\le\|g\|_{U^s}\)。当 \(s=1\) 时这就是定义。由 \(\mathbb E_{x,h}\Delta_h g(x)=|\mathbb E g|^2\)，先对每个 \(\Delta_h g\) 的均值使用归纳假设，再把范数对 \(h\) 的一次平均用 \(2^{s-1}\) 次幂平均估计，得到
+\[
+ |\mathbb E g|^2
+ \le\mathbb E_h|\mathbb E_x\Delta_h g(x)|
+ \le\left(\mathbb E_h\|\Delta_h g\|_{U^{s-1}}^{2^{s-1}}\right)^{1/2^{s-1}}
+ =\|g\|_{U^s}^2 .
+\]
+令 \(g=f e_p(-P)\)。对 \(P\) 作 \(s\) 次加法差分后恒为零，故 \(e_p(-P)\) 的 \(s\) 次乘法差分恒为 \(1\)。于是 \(\|g\|_{U^s}=\|f\|_{U^s}\)，上式就给出了所求的相关上界。
+
+\subsection{Szemerédi 定理与 Green–Tao 定理}
+\label{n2:subsec:2104:04}
+
+对 \(A\subseteq[N]\)，\secref{n2:sec:2103}已经证明，只要 \(|A|/N\) 有一个固定的正下界，充分大的 \(N\) 就能保证 \(A\) 含有非退化的三项等差数列。把三项换成任意固定的 \(k\) 项，得到\term[saimeileididingli]{Szemerédi 定理}[Szemerédi's theorem]。以下分别列出整数和素数中的结论。
+
+\begin{theorem}[Szemerédi]\label{n2:thm:2104:szemeredi}
+ 对每个整数 \(k\ge3\) 及 \(0<\delta\le1\)，存在 \(N_0(k,\delta)\)，使得当 \(N\ge N_0(k,\delta)\) 且 \(A\subseteq[N]\)、\(|A|\ge\delta N\) 时，总有整数 \(a,d\)，其中 \(d\ge1\)，使得 \(a,a+d,\ldots,a+(k-1)d\) 全属于 \(A\)。
+\end{theorem}
+原文令 \(r_k(N)\) 为 \([N]\) 中不含上述数列的集合的最大基数，并证明 \(r_k(N)/N\to0\)\cite[第~1~节，印页~199--200、末尾推论，印页~244]{Szemeredi-Progressions-1975}。给定 \(\delta\)，取 \(N\) 足够大使 \(r_k(N)<\delta N\)，即得上述陈述。
+
+\ProseParagraphBreak
+
+若用这个定理寻找素数等差数列，就会遇到一个困难。由素数定理，素数在 \([N]\) 中的比例约为 \(1/\log N\)，随 \(N\) 增大趋于零。若只在素数中抽取子集，合适的分母是 \(\pi(N)\)。
+
+\begin{theorem}[Green--Tao]\label{n2:thm:2104:green-tao}
+ 设 \(A\) 是素数的子集，且 \(\limsup_{N\to\infty}|A\cap[N]|/\pi(N)>0\)。对每个固定的整数 \(k\ge3\)，\(A\) 中有无穷多组公差为正的 \(k\) 项等差数列。
+\end{theorem}
+这是\term[gelintao]{Green--Tao 定理}[Green--Tao theorem]\cite[第~482~页定理~1.2]{Green-Tao-Primes-2008}。\footnote{本·约瑟夫·格林（Ben Joseph Green，1977 年生），英国数学家，与陶哲轩合作研究素数中的线性方程组。}即使只用存在一条数列的表述，删去任意有限多个素数也不改变相对上密度，因而可以反复应用定理。例如，除 \(3\) 以外的素数都在模 \(3\) 的两个非零剩余类里，其中至少一类的素数相对上密度不小于 \(1/2\)。在这一类中应用定理，所得等差数列的公差被 \(3\) 整除。
+
+\subsection{稀疏转移的线性形式条件}
+\label{n2:subsec:2104:05}
+
+先说明在 Green--Tao 定理中怎样使平均权有固定的正下界。取 \(0<\delta<\limsup_{X\to\infty}|A\cap[X]|/\pi(X)\)，令 \(X\) 沿满足 \(|A\cap[X]|\ge\delta\pi(X)\) 的一列正整数趋于无穷。取 \(c=\delta/4\)，由素数定理，\(A\) 在 \((cX,X]\) 中仍有 \(\gg_\delta X/\log X\) 个素数，故这些素数的对数权和 \(\gg_\delta X\)。令 \(W=\prod_{\ell\le w,\,\ell\text{ 为素数}}\ell\)，其中 \(w\) 随 \(X\) 充分缓慢地趋于无穷，使 \(W=X^{o(1)}\)。当 \(X\) 充分大时，这些素数都与 \(W\) 互素。按模 \(W\) 的剩余类分组，就能选到一类 \(b\bmod W\)，使其中的对数权和 \(\gg_\delta X/\varphi(W)\)。这里 \(1\le b<W,\ (b,W)=1\)。这种按平均值选类的办法见原文第~11~节\cite[第~539~页]{Green-Tao-Primes-2008}。
+
+\ProseParagraphBreak
+
+对满足 \(cX<Wn+b\le X\) 的整数 \(n\)，在 \(Wn+b\in A\) 时取权 \(\varphi(W)\log(Wn+b)/W\)，其余位置取零。权的总和 \(\gg_\delta X/W\)。这些 \(n\) 位于 \([cX/(2W),X/W]\) 中，用只依赖于 \(\delta\) 的有限个区间 \([Y,3Y/2]\) 就能覆盖，例如让每个区间的右端点成为下一个的左端点。至少有一段的权重和仍然 \(\gg_\delta X/W\)。
+
+\ProseParagraphBreak
+
+为了说明这段怎样放进原文使用的循环群，固定要求的项数 \(k\ge3\)，在 Green 与陶哲轩的命题~9.1 中取参数 \(m=k+1\)，把该命题的区间写成 \([\varepsilon_m p,2\varepsilon_m p]\)，其中 \(0<\varepsilon_m<1/2\) 只依赖于 \(m\)。由素数定理，可以选素数 \(p\) 使 \(4Y/5\le\varepsilon_m p\le9Y/10\)。于是 \([Y,3Y/2]\) 落在这个区间里，且 \(p\asymp_{k,\delta}X/W\)。因此 \(p=X^{1+o(1)}\)，开始时取 \(w=o(\log\log X)\) 就能保证 \(w=o(\log\log p)\)。将所选段上的权乘以命题中的正常数 \(m^{-1}2^{-m-5}\)，在 \(\mathbb F_p\) 的其余位置补零，得到 \(f_p\)。它的平均值仍有只依赖于 \(k,\delta\) 的正下界，最大值为 \(O(\log p)\)。
+
+\ProseParagraphBreak
+
+这里要用到 Green 与陶哲轩构造的非负筛权 \(\nu_p\)。原文以 \(Wn+1\) 为例，并在命题前说明可以改用与 \(W\) 互素的 \(b\)。该权在指定区间上逐点控制缩小后的素数权，因而 \(f_p\le\nu_p\)。此外，\(\nu_p\) 在若干线性形式上的乘积平均也有估计\cite[第~523~页命题~9.1、第~526~页命题~9.8]{Green-Tao-Primes-2008}。下面用 Conlon、Fox 与 Zhao 的表述说明，哪些乘积平均就足以把稠密集合中的计数结论用于这里的 \(f_p\)。
+
+\ProseParagraphBreak
+
+固定 \(k\ge3\)，令 \(p>k\) 沿素数趋于无穷，取非负函数 \(\nu_p:\mathbb F_p\to\mathbb R\)。用同一组 \(x_1,\ldots,x_k\) 构造各个位置 \(\sum_i(i-j)x_i\)，从一个位置到下一个固定减去 \(\sum_i x_i\)，所以这些位置组成一条等差数列。为了检验涉及多份变量的乘积，给每个 \(x_i\) 取两份独立均匀的变量 \(x_i^{(0)},x_i^{(1)}\)。第 \(j\) 个位置的 \(x_j\) 系数为零，只需在 \(i\ne j\) 时各选一个上标 \(\omega_i\in\{0,1\}\)，记
+\[
+       L_{j,\omega}=\sum_{i\ne j}(i-j)x_i^{(\omega_i)}.
+\]
+一共有 \(k2^{k-1}\) 个带指标的形式。若对这些指标的每个子集 \(S\) 都有
+\begin{equation}\label{n2:eq:2104:linear-forms}
+     \mathbb E_{\mathbf x^{(0)},\mathbf x^{(1)}}
+       \prod_{(j,\omega)\in S}\nu_p(L_{j,\omega})=1+o(1)
+           \qquad(p\to\infty),
+\end{equation}
+便称这族权满足 \(k\) 项\term[xianxingxingshitiaojian]{线性形式条件}[linear forms condition]。取一个因子，因相应的线性形式取值均匀，得到 \(\mathbb E\nu_p=1+o(1)\)。多个因子的平均还受形式之间的关系影响。例如 \(k=3\)，将上标全取为 \(0\)，省略上标后得到 \(x_2+2x_3,\,-x_1+x_3,\,-2x_1-x_2\)。前后两式之和等于中间一式的两倍，且前两式独立均匀。随着 \(x_1,x_2,x_3\) 变化，所得三项等差数列的首项与公差也是独立均匀的。取权 \(\nu_p=p\mathbf1_{\{0\}}\) 时，单个因子的均值为 \(1\)，三个因子的乘积却以概率 \(p^{-2}\) 取到 \(p^3\)，其余情况都是零，故平均值是 \(p\)。
+
+\begin{theorem}[相对 Szemerédi 定理]\label{n2:thm:2104:relative}
+ 固定 \(k\ge3\) 和 \(0<\delta\le1\)。设 \((\nu_p)\) 满足式~\eqref{n2:eq:2104:linear-forms}，且对于每个 \(p\)，函数 \(f_p\) 满足 \(0\le f_p\le\nu_p\) 和 \(\mathbb E f_p\ge\delta\)。存在仅依赖于 \(k,\delta\) 的 \(c>0\)，使得当 \(p\) 充分大时，
+ \[
+    \mathbb E_{x,d\in\mathbb F_p}\prod_{j=0}^{k-1}f_p(x+jd)\ge c .
+ \]
+\end{theorem}
+这里引用\cite[作者稿定义~2.2、定理~2.4]{Conlon-Fox-Zhao-Relative-2015}在素数模下的版本。常数 \(c\) 可统一选取，所需的素数下限还取决于式~\eqref{n2:eq:2104:linear-forms}中误差趋于零的速度。
+
+\ProseParagraphBreak
+
+回到素数权。这里取 \(m=k+1\)，是为了让原文命题~9.8 覆盖式~\eqref{n2:eq:2104:linear-forms}。该命题允许至多 \(m2^{m-1}\) 个非零且两两不成比例的形式，变量数至多为 \(3m-4\)，整数系数的绝对值至多为 \(m\)。这里共有 \(k2^{k-1}\) 个形式、\(2k\le3m-4\) 个变量，系数的绝对值至多为 \(k-1\)。从一个形式中缺少哪一对变量可以读出 \(j\)，再由其余变量的上标读出 \(\omega\)，所以不同的形式使用的变量集合不同，不可能成比例。让所选的素数 \(p\) 随 \(X\) 趋于无穷，把相对 Szemerédi 定理中的密度参数取为前面对 \(\mathbb E f_p\) 求得的固定正下界。于是 \(k\) 项等差数列的加权平均至少是某个与 \(p\) 无关的正常数。
+
+\ProseParagraphBreak
+
+计数中 \(d=0\) 的贡献为 \(p^{-1}\mathbb E f_p^k\)，至多为 \(O_k(p^{-1}(\log p)^k)=o(1)\)，扣除后仍有正贡献。因此存在一条公差非零、各项都在 \(f_p\) 的支集中的等差数列。由于支集在长度小于 \(p/2\) 的区间内，把各项写成该区间里的整数代表元后，相邻两项之差都在 \((-p/2,p/2)\) 内，又都模 \(p\) 同余于 \(d\)，所以这些整数差全相同。必要时倒转次序，就得到公差 \(h>0\) 的整数等差数列。将各项 \(n\) 换回 \(Wn+b\)，便在 \(A\cap(cX,X]\) 中得到公差为 \(Wh\) 的素数等差数列。随 \(X\) 趋于无穷，这些数列的首项也趋于无穷。
+
+\subsection{四平方表示数的三项相关}
+\label{n2:subsec:2104:06}
+
+把等差数列上的示性函数换成表示数，每条数列的权重就有了具体的计数意义。例如，对 \(\operatorname{Im}z>0\) 取 \(q=e^{2\pi i z}\) 及 \(\theta(z)=\sum_{m\in\mathbb Z}q^{m^2}\)。由于 \(|q|<1\)，可以把四份级数相乘，并按指数归并。于是
+\[
+   \theta(z)^4=\sum_{n\ge0}r_4(n)q^n,\qquad
+   r_4(n)=\#\{(m_1,m_2,m_3,m_4)\in\mathbb Z^4:\ \textstyle\sum_{i=1}^4m_i^2=n\}.
+\]
+例如，指数 \(2\) 只能由两个 \(1\) 和两个 \(0\) 相加得到。两个非零坐标的位置有六种选法，各自的正负号独立，所以 \(r_4(2)=24\)。
+
+\ProseParagraphBreak
+
+对正整数 \(a,d\)，积 \(r_4(a)r_4(a+d)r_4(a+2d)\) 数的是三组有序整数四元组，它们的平方和依次为 \(a,a+d,a+2d\)。对 \(a+2d\le N\) 求和，便得到这些等差三元组的加权计数。\secref{n2:sec:2703}将利用 \(\theta^4\) 的模形式性质计算单个 Fourier 系数 \(r_4(n)\)。
+
+\ProseParagraphBreak
+
+怎样把这个和写成有限域上的平均？取素数 \(p>2N\)，令 \(M=\max_{1\le n\le N}r_4(n)\)，将 \(f(n)=r_4(n)/M\) 从 \([N]\) 延拓到 \(\mathbb F_p\)，在其余位置取零。由\cref{n2:prop:2102:interval}证明中的估计，模 \(p\) 的等差条件与整数中的等差条件相同。扣除公差为零的贡献，再把两个方向合计的结果除以 \(2\)，得到
+\[
+ \sum_{\substack{a,d\ge1\\a+2d\le N}}r_4(a)r_4(a+d)r_4(a+2d)
+ =\frac12\left(M^3p^2\Lambda(f,f,f)-\sum_{n=1}^N r_4(n)^3\right).
+\]
+现在 \(0\le f\le1\)，可对 \(\Lambda(f,f,f)\) 应用\cref{n2:prop:2104:gvn}。若改用相对定理来求下界，还须选取平均值有固定正下界的权，找到满足线性形式条件的逐点上界，并控制常值三元组的贡献。

@@ -1,0 +1,69 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1290 行。
+
+\section{差集的特征和判据}
+\label{n1:sec:B09}
+
+给定一个集合 \(D\)，要判定它是不是差集，须比较所有非零差的出现次数。直接检查要枚举 \(D\) 中互异元素组成的全部有序对。也可以利用每种差的出现次数与集合的特征和之间的关系，把计数换成有限个和式。
+
+\ProseParagraphBreak
+
+例如模 \(11\) 的非零平方元有五个，若它们构成差集，二十个有序差就必须平均分给十个非零类，每类两次。要验证这件事，可以把每个差的出现次数看作加法群上的函数，再求其 Fourier 系数。因为每个有序差都从两个集合元素相减而来，所得系数恰为集合上的特征和的模平方。对平方元集合，这个特征和可用二次 Gauss 和计算。
+
+\ProseParagraphBreak
+
+设 \(G\) 是 \(v\) 阶有限交换群，写成加法群。它的复特征是同态 \(\psi:G\to\mathbb C^\times\)，所有这样的特征组成群 \(\widehat G\)。特征值都是单位根，故 \(\overline{\psi(x)}=\psi(-x)\)。在 \(G\) 上用计数测度，对函数 \(f:G\to\mathbb C\) 取
+\[
+	\widehat f(\psi)=\sum_{x\in G} f(x)\overline{\psi(x)} .
+\]
+将 \(G\) 写为循环群的直积。每个阶为 \(m\) 的循环因子，其生成元在特征下的像可以是任意一个 \(m\) 次单位根。各因子独立选择，共得 \(v\) 个特征。若 \(a\ne0\)，选一个使 \(a\) 的相应坐标非零的循环因子。若这个因子的阶为 \(m\)，就在其生成元上取本原 \(m\) 次单位根，在其余因子的生成元上都取 \(1\)，就得到满足 \(\psi_0(a)\ne1\) 的特征 \(\psi_0\)。把每个 \(\psi\) 换成 \(\psi_0\psi\) 只置换求和项。因此 \(\sum_{\psi\in\widehat G}\psi(a)\) 等于它自身乘以 \(\psi_0(a)\)，只能为零；当 \(a=0\) 时，该和等于 \(v\)。把 \(\widehat f\) 的定义代入并交换两个有限和，得到反演式
+\begin{equation}\label{n1:eq:appB-fourier-inversion}
+	f(a)=\frac1v\sum_{\psi\in\widehat G}\widehat f(\psi)\psi(a).
+\end{equation}
+同理，若 \(\psi\) 非平凡，平移 \(x\) 便得 \(\sum_{x\in G}\psi(x)=0\)。
+
+\begin{proposition}\label{n1:prop:appB-fourier-difference}
+	设 \(G\) 是 \(v\) 阶有限交换群，\(v\ge2\)，\(D\subset G\) 有 \(k\) 个元素，整数 \(\lambda\ge0\) 满足 \(k(k-1)=\lambda(v-1)\)。则 \(D\) 是 \((v,k,\lambda)\) 差集，当且仅当每个非平凡特征 \(\psi\) 都满足
+	\[
+		\left|\sum_{x\in D}\psi(x)\right|^2=k-\lambda .
+	\]
+\end{proposition}
+\begin{proof}
+	令 \(A(a)=\#\{(x,y)\in D^2:x-y=a\}\)。逐个有序对展开，有
+	\[
+		\widehat A(\psi)=\sum_{x,y\in D}\overline{\psi(x-y)}
+		=\left|\sum_{x\in D}\psi(x)\right|^2 .
+	\]
+	若 \(D\) 为差集，则 \(A(0)=k\)，其余 \(A(a)=\lambda\)。对非平凡特征，\(\sum_{a\ne0}\overline{\psi(a)}=-1\)，即得所述等式。反过来，设这些等式成立。令 \(B(0)=k\)，其余 \(B(a)=\lambda\)。在非平凡特征处已经得到 \(\widehat A=\widehat B\)；在平凡特征处也有 \(k^2=k+(v-1)\lambda\)。由\eqref{n1:eq:appB-fourier-inversion}得 \(A=B\)，从而每个非零元素恰有 \(\lambda\) 个有序差表示。
+\end{proof}
+
+\begin{theoremdefinition}[Paley 差集]\label{n1:thm:appB-squares-design}
+	设 \(q\ge7\) 是模 \(4\) 余 \(3\) 的素数幂。令 \(D=\{u^2:u\in\mathbb F_q^\times\}\)，则 \(D\) 在加法群 \((\mathbb F_q,+)\) 中是参数为
+	\[
+		\left(q,\frac{q-1}{2},\frac{q-3}{4}\right)
+	\]
+	的差集，称这里由非零平方元得到的差集为\term[Paleychaji]{Paley 差集}[Paley difference set]。
+\end{theoremdefinition}
+\begin{proof}
+	在 \(\mathbb F_q^\times\) 上令二次特征 \(\eta\) 在平方元上取 \(1\)，在非平方元上取 \(-1\)，另置 \(\eta(0)=0\)。由\cref{n1:thm:finite-field-subgroup-cyclic}，平方元组成指数二子群，且 \(\eta(-1)=-1\)，因为 \((q-1)/2\) 为奇数。于是 \(k=|D|=(q-1)/2\)，而 \(\sum_x\eta(x)=0\)。
+
+	固定任一非平凡加法特征 \(\psi\)，写 \(T=\sum_x\eta(x)\psi(x)\)。共轭后以 \(-x\) 换元，得 \(\bar T=\eta(-1)T=-T\)。为求其模长，在 \(T\bar T\) 的和中舍去 \(y=0\) 的零项，令 \(x=uy\)。此时 \(\eta(uy)\eta(y)=\eta(u)\)，且 \(\psi(uy)\overline{\psi(y)}=\psi((u-1)y)\)，所以
+	\[
+		T\bar T=\sum_{u\in\mathbb F_q}\eta(u)
+		\sum_{y\in\mathbb F_q^\times}\psi((u-1)y)=q.
+	\]
+	事实上，\(u=1\) 时内和为 \(q-1\)；其余情形下，乘以 \(u-1\) 置换非零元，内和均为 \(-1\)。再用 \(\sum_{u\ne1}\eta(u)=-1\) 即得等式。这也把\cref{n1:lem:quadratic-gauss-resolvent}中对素域的模长计算推广到了 \(\mathbb F_q\)。
+
+	对 \(x\ne0\)，集合 \(D\) 的示性函数为 \((1+\eta(x))/2\)。所以
+	\[
+		\sum_{x\in D}\psi(x)=\frac{-1+T}{2},\qquad
+		\left|\sum_{x\in D}\psi(x)\right|^2=\frac{q+1}{4} .
+	\]
+	在取模平方时，\(T+\bar T=0\) 消去了交叉项，\(|T|^2=q\) 给出余下的 \(q\)。取 \(\lambda=(q-3)/4\)，则 \(k-\lambda=(q+1)/4\) 且 \(k(k-1)=\lambda(q-1)\)。由\cref{n1:prop:appB-fourier-difference}得证。
+\end{proof}
+
+\begin{example}\label{n1:exm:appB-eleven-translates}
+	模 \(11\) 的十个非零类由 \(\pm1,\ldots,\pm5\) 代表。相反数的平方相同，故只须计算 \(1,2,3,4,5\) 的平方，依次得到 \(1,4,9,5,3\)。因此非零平方元构成 \(D=\{1,3,4,5,9\}\)。差 \(1\) 由 \((4,3),(5,4)\) 给出。定理保证每个非零差都恰好出现两次，故两个不同的平移 \(a+D,b+D\) 恰有两个公共元素。把十一个平移的示性向量写成长度 \(11\) 的二元字，每个字有五个 \(1\)，任意两个字的距离都是 \(5+5-2\cdot2=6\)。这就构造了一个含十一个字、可唯一纠正两处错误的码。它没有零字，因而是非线性码。
+\end{example}
+
+当 \(q=7\) 时，非零平方元为 \(\{1,2,4\}\)，恰与\secref{n1:sec:B07}用八元域的迹得到的指数集合相同。一种做法用 \(\mathbb F_8^\times\) 编号射影点，另一种在 \(\mathbb F_7\) 的加法群中数平方剩余的差；两种运算最终给出同样七个三点集。

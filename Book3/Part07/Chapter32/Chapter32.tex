@@ -1,0 +1,130 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第32章*　Heegner 点与 BSD 猜想
+
+\OptionalChapter{Heegner 点与 BSD 猜想}{n3:ch:32}
+\BookChapterNumber{n3:ch:32}
+
+\begin{chapterabstract}
+一条椭圆曲线的中心值若因函数方程而为零，怎样判断这个零点是不是简单的？先在模曲线上构造环类域有理的复乘点，再用模参数化把它送到椭圆曲线上，取共轭点的和，得到虚二次底域上的点。Gross--Zagier 公式把底域扩张后的中心导数写成这个迹点的高度。在导数非零时，Kolyvagin 定理证明 \(E(K)\) 的秩为一，且 \(\operatorname{Sha}(E/K)\) 有限。本章据此讨论有理数域上解析秩为零或一的情形，并对导子 \(37\) 的曲线分别计算中心导数和有理点群的生成元。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 由自由点群的指数、实分支数和局部分支群计算 BSD 首项中相应的因子。
+ \item 用虚二次序的理想构造模曲线上的 Heegner 点，确定其定义域并计算迹。
+ \item 在固定的高度与周期约定下使用 Gross--Zagier 公式，结合 Kolyvagin 定理推出秩与有限性结论。
+ \item 以截断误差判定一个中心导数非零，以高度界检验一个有理点是否为整基。
+\end{itemize}
+\end{learninggoals}
+
+在曲线 \(y^2+y=x^3-x\) 上，令 \(x=0\) 就能找到有理点 \(P=(0,0)\)。我们希望知道，从原点开始反复加上或减去 \(P\)，能否得到曲线的全部有理点。为此先要证明 \(P\) 有无穷阶，排除与它独立的点，最后确定 \(P\) 在自由点群中生成的子群指数。
+
+\ProseParagraphBreak
+
+这条曲线的导子是 \(37\)，中心值由函数方程强制为零。若能证明一阶导数非零，Gross--Zagier 公式和 Kolyvagin 定理可以用来判定秩。至于子群指数，若 \(P=mQ\) 且 \(m\ge2\)，点 \(Q\) 的典范高度只有 \(P\) 的 \(1/m^2\)。因此只要经高度界找到可能的 \(Q\)，就能逐个检验。
+
+\ProseParagraphBreak
+
+先在\secref{n3:sec:3201}确立首项公式中周期和高度的约定。构造 Heegner 点时，会用到\secref{n3:sec:2005}中从模曲线通往椭圆曲线的参数化，以及\secref{n3:sec:2104}中环类域上的复乘作用。\secref{n3:sec:3203}由点的范数关系说明怎样构造 Kolyvagin 类，\secref{n3:sec:3204}再用带余项界的 Mellin 积分和倍点计算处理导子 \(37\) 的例子。
+
+\input{Part07/Chapter32/Section3201}
+\input{Part07/Chapter32/Section3202}
+\input{Part07/Chapter32/Section3203}
+\input{Part07/Chapter32/Section3204}
+
+\begin{chaptersummary}
+先在复乘椭圆曲线上选定一个 \(N\) 阶循环核，得到 \(X_0(N)\) 上的环类域点。将模参数化所得的像点对类群取迹，便得到虚二次域上的 \(P_K\)。Gross--Zagier 公式把 \(P_K\) 的高度与中心导数联系起来；导数非零时，Kolyvagin 定理证明代数秩为一，且 Tate--Shafarevich 群有限。要把迹点的高度换算为调节子，还须除以它在自由点群中的指数的平方。导子 \(37\) 的例子中，级数尾界用来确定解析消失阶，倍点高度界则用来证明一个给定有理点生成整个点群。\hyperref[n3:ch:33]{下一章}将由微分积分得到周期，并比较高度配对与单位对数给出的调节子。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:bsd-real-components}
+ 设 \(E:y^2=(x-e_1)(x-e_2)(x-e_3)\)，\(e_1<e_2<e_3\) 都是实数，取 \(\omega=\mathrm dx/(2y)\)。用点 \(T=(e_1,0)\) 的平移证明，两个实分支贡献相同的周期。把 \(\int_{E(\mathbb R)}|\omega|\) 写成 \(x\ge e_3\) 上的一个积分。
+\end{exercise}
+\begin{solution}
+ 无界仿射分支与无穷远点组成恒等分支。对其中 \(x>e_3\) 的点 \(P\)，经过 \(P,T\) 的直线斜率为 \(y/(x-e_1)\)。将它代入弦切公式，得到
+ \[
+   x(P+T)=e_1+\frac{(e_1-e_2)(e_1-e_3)}{x-e_1}.
+ \]
+ 随 \(x\) 从 \(e_3\) 增至无穷，右端从 \(e_2\) 降至 \(e_1\)。平移是自己的逆，所以它交换两个分支，又保持不变微分。设 \(f(x)=\prod_i(x-e_i)\)。恒等分支的上下两弧上分别取 \(y=\pm\sqrt{f(x)}\)，按绝对值相加得到 \(\int_{e_3}^{\infty}\mathrm dx/\sqrt{f(x)}\)。全部实周期是这个积分的两倍。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:bsd-sha-two-descents}
+ 某条曲线的有理点群秩为一，有理挠子群 \(T\) 满足 \(\#T[3]=\#T[9]=3\)。设两次下降分别得到 \(\#\operatorname{Sel}_3=3^4\)、\(\#\operatorname{Sel}_9=3^5\)。证明 \(\operatorname{Sha}[3^\infty]\simeq(\mathbb Z/3\mathbb Z)^2\)。
+\end{exercise}
+\begin{solution}
+ 由乘法 Selmer 正合列，两次下降给出
+ \[
+   \#\operatorname{Sha}[3]=\frac{3^4}{3\cdot3}=9,\qquad
+   \#\operatorname{Sha}[9]=\frac{3^5}{9\cdot3}=9 .
+ \]
+ 前一子群包含在后一子群内，所以二者相等。若群中有阶 \(3^k\) 的元素，其中 \(k\ge2\)，用 \(3^{k-2}\) 乘它就得到一个阶九的元素，与上式矛盾。因此整个三主部分已经被三消去，且作为 \(\mathbb F_3\) 向量空间有九个元素，故其维数为二。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:heegner-fifteen-cm}
+ 取 \(K=\mathbb Q(\sqrt{-11})\)，\(\tau=(1+\sqrt{-11})/2\)。对源曲线 \(\mathbb C/\mathcal O_K\)，写出四个不同的 \(\mathcal O_K\) 稳定的循环十五阶核，并证明它们所给的 \(X_0(15)\) 上的点都在 \(K\) 上有定义。
+\end{exercise}
+\begin{solution}
+ \(\mathcal O_K=\mathbb Z[\tau]\)，且 \(\tau^2-\tau+3=0\)。于是 \(3=\tau\bar\tau\)，\(5=(1+\tau)(1+\bar\tau)\)。三与五均不整除判别式，故每一对给出两个不同的素理想。从每对各选一个相乘，得到四个不同的整理想 \(\mathfrak n\)，范数都是十五。所求核为 \(\mathfrak n^{-1}/\mathcal O_K\)。这个商有十五个元素，因十五无平方因子，它作为加法群是循环群。四个核的零化理想分别为相应的 \(\mathfrak n\)，故两两不同。曲线的保原点自同构只有 \(\pm1\)，两者都固定每个核，所以在模曲线上也得到四个不同的点。
+
+ 每个理想类中有范数不超过 \(2\sqrt{11}/\pi<3\) 的整理想。二在 \(K\) 中惰性，因为 \(\tau\) 的方程模二为不可约多项式 \(X^2+X+1\)，所以没有范数为二的理想。每个类只能选到范数为一的理想，从而类数为一。由\cref{n3:prop:heegner-artin-action}，这四个点均定义在 Hilbert 类域上，而此处该域就是 \(K\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:heegner-split-trace}
+ 沿用\secref{n3:sec:3202}在导子一处的约定，设 \(D_K<-4\)，\(\ell\nmid ND_K\) 在 \(K\) 中分裂为 \(\lambda\bar\lambda\)。写 \(H=H_1\)，并令 \(\sigma_\lambda\in\operatorname{Gal}(H/K)\) 为 \(\lambda\) 的算术 Artin 元。证明
+ \[
+   \operatorname{Tr}_{H_\ell/H}P_\ell
+       =(a_\ell-\sigma_\lambda-\sigma_\lambda^{-1})P_1 .
+ \]
+\end{exercise}
+\begin{solution}
+ 在源格的 \(\ell\) 阶挠点中，\(\mathcal O_K/\ell\mathcal O_K\simeq\mathbb F_\ell\times\mathbb F_\ell\) 按两个坐标作用。共 \(\ell+1\) 条直线中，两条坐标轴是稳定子群，商同源分别把格变为 \(\lambda^{-1}\) 和 \(\bar\lambda^{-1}\)。同源传递的 \(N\) 级结构保持原来选定的方向。由 Artin 作用公式，这两个点在椭圆商上的像分别为 \(\sigma_\lambda P_1\) 和 \(\sigma_\lambda^{-1}P_1\)，因为 \(\lambda\bar\lambda=(\ell)\) 是主理想。
+
+ 其余直线的两个坐标均非零。\((\mathbb F_\ell^\times)^2\) 经两个坐标之比作用在这些直线上，对角子群作平凡作用，商群遂简单传递地作用。由环类群向理想类群的正合列，这个商群正是 \(\operatorname{Gal}(H_\ell/H)\)，这里 \(\mathcal O_K^\times=\{\pm1\}\) 的像已在对角子群内。代表直线可取由单位元生成的直线，对应的上格为 \(\ell^{-1}(\mathbb Z+\ell\mathcal O_K)\)，故所得点为 \(x_\ell\)。于是这些点在椭圆商上的像之和就是题中的迹。另一方面，所有 \(\ell+1\) 项之和由 Hecke 对应给出 \(a_\ell P_1\)。减去两条坐标轴的贡献即得公式。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:heegner-isogeny-normalization}
+ 设 \(\phi:X_0(N)\to E\) 是把无穷尖点送到原点的模参数化，\(\psi:E\to E'\) 是在 \(\mathbb Q\) 上定义的 \(d\) 次同源。取不变微分使 \(\psi^*\omega_{E'}=b\omega_E\)，并以 \(\phi^*\omega_E=c_\phi\,2\pi i f(z)\mathrm dz\) 定义 \(c_\phi\)。写 \(A(E)=(i/2)\int_{E(\mathbb C)}\omega_E\wedge\bar\omega_E\)。证明，同时把 \(\phi,y\) 换为 \(\psi\circ\phi,\psi(y)\) 后，\(A(E)\widehat h_E(y)/|c_\phi|^2\) 不变。
+\end{exercise}
+\begin{solution}
+ 复同源是 \(d\) 层覆盖，故 \(dA(E')=|b|^2A(E)\)，而微分的复合拉回给出 \(c_{\psi\circ\phi}=bc_\phi\)。还要比较高度。由于 \(x_{E'}\circ\psi\) 在 \(P\mapsto-P\) 下不变，它经 \(x_E\) 分解为一个有理函数。\(x_E\) 和 \(x_{E'}\) 的次数都为二，比较复合次数得该有理函数的次数为 \(d\)。由\chapref{n3:ch:01}射影直线上的高度公式，
+ \[
+      h_{x,E'}(\psi(Q))=d\,h_{x,E}(Q)+O(1),
+ \]
+ 其中界与 \(Q\) 无关。取 \(Q=2^n y\)，两边同除以 \(2\cdot4^n\) 再取极限，得到 \(\widehat h_{E'}(\psi(y))=d\widehat h_E(y)\)。把三项合并，\(d\) 与 \(|b|^2\) 各自约去，所得商保持不变。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:bsd-index-primepart}
+ 设 \(E/\mathbb Q\) 的解析秩和代数秩均为一，且已知 BSD 首项公式的 \(p\) 部分成立。记其非挠有理点 \(Q\) 在自由点群中生成的子群指数为 \(d\)。假定 \(v_p(d)=2\)，有理挠子群的阶及所有 Tamagawa 数均与 \(p\) 互素，且 \(L'(E,1)/(2\Omega_E\widehat h(Q))\) 为非零有理数，\(p\) 进赋值等于 \(-2\)。求 \(\#\operatorname{Sha}(E/\mathbb Q)[p^\infty]\)。
+\end{exercise}
+\begin{solution}
+ 令 \(G\) 为自由点群的整基，写 \(\bar Q=\pm d\bar G\)。二次性给出 \(2\widehat h(Q)=d^2 R_E\)。所以
+ \[
+  v_p\!\left(\frac{L'(E,1)}{\Omega_E R_E}\right)
+       =-2+2v_p(d)=2 .
+ \]
+ 对式~\eqref{n3:eq:bsd-normalized-leading-term}取 \(p\) 部分，右边的局部因子和挠点分母都不影响赋值。剩下的正是所求群阶的赋值，故其阶为 \(p^2\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:bsd-completed-next-derivative}
+ 设 \(r=\operatorname{ord}_{s=1}L(E,s)\)，写 \(C(s)=N^{s/2}(2\pi)^{-s}\Gamma(s)\)。利用函数方程，将 \(L^{(r+1)}(E,1)\) 用 \(L^{(r)}(E,1)\) 与 \(C\) 的对数导数表示。
+\end{exercise}
+\begin{solution}
+ 写 \(L(E,1+t)=a_rt^r+a_{r+1}t^{r+1}+O(t^{r+2})\)。完成函数具有与 \(r\) 相同的奇偶性，所以 \(C(1+t)L(E,1+t)\) 的 \(t^{r+1}\) 项为零。比较系数得 \(C(1)a_{r+1}+C'(1)a_r=0\)。因 \(a_j=L^{(j)}(E,1)/j!\)，
+ \[
+    L^{(r+1)}(E,1)=-(r+1)\frac{C'(1)}{C(1)}L^{(r)}(E,1),
+    \qquad \frac{C'(1)}{C(1)}=\tfrac12\log N-\log(2\pi)+\Gamma'(1).
+ \]
+ 这里用了 \(\Gamma(1)=1\)。强制消失的是完成函数的这一项，原 \(L\) 函数同次导数通常会留下所算的修正。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:bsd-certified-zero}
+ 设一条根数为 \(+1\) 的曲线已由模符号给出独立的分母界 \(50L(E,1)/\Omega_E\in\mathbb Z\)。带严格误差的计算又给出
+ \[
+      -1/800\le L(E,1)/\Omega_E\le 1/600 .
+ \]
+ 由此能断定消失阶至少为多少？若另有一个不含零的闭区间包含 \(L''(E,1)\)，还可以得出什么？
+\end{exercise}
+\begin{solution}
+ 将区间乘以五十得 \([-1/16,1/12]\)，其中唯一的整数是零。因此 \(L(E,1)=0\)。完成函数关于中心为偶函数，一阶导数也为零。除以中心非零的完成因子可知，原 \(L\) 函数的消失阶至少为二。若已严格验证 \(L''(E,1)\ne0\)，其二次 Taylor 系数就是非零的 \(L''(E,1)/2\)，解析秩遂恰为二。上述推理只用了解析系数的离散取值和误差区间；要确定有理点群的秩，还需独立的算术论证。
+\end{solution}

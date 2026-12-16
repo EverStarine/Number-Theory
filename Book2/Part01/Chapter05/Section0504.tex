@@ -1,0 +1,147 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 5.4 \(L\) 函数的特殊值
+% 纲要位置：数论计划纲要.md，第 1492 行。
+
+\section{\texorpdfstring{\(L\)}{L} 函数的特殊值}
+\label{n2:sec:0504}
+
+\hyperref[n2:ch:04]{上一章}用 Bernoulli 数算出了 \(\zeta(-1)\)。如果把 \(\zeta\) 的系数换成前面用过的模 \(4\) 的奇特征，计算 \(L(-1,\chi_4)\) 时，还能用同一个展开吗？一般地，对模 \(q\) 的特征，先把 \(\sum_{n\ge1}\chi(n)e^{-nu}\)（\(u>0\)）按剩余类分组。各组求和后的分子不同，但分母都是 \(1-e^{-qu}\)。这共同的分母使各组仍可用 Bernoulli 多项式展开。
+
+\ProseParagraphBreak
+
+在 \(s=1\) 处，还可以用一个周期的数据直接求本原非主特征的 \(L\) 值。把特征写成有限 Fourier 和，原来的倒数和便可拆成若干个对数。若特征来自二次域的判别式，所得 \(L(1,\chi)\) 又与理想类数有关。下面将它用于判别式 \(-23\) 和 \(8\)，分别核对类数和基本单位。
+
+% 纲要位置：数论计划纲要.md，第 1494 行。
+\subsection{非正整数处的 \texorpdfstring{\(L\)}{L} 值}
+\label{n2:subsec:0504:01}
+
+当 \(\Re s>1\) 时，对函数 \(u\mapsto e^{-nu}\)（\(u>0\)）作 Mellin 积分得到 \(\Gamma(s)n^{-s}\)。因此要计算 \(\Gamma(s)L(s,\chi)\)，可以先求带权指数和 \(\sum_{n\ge1}\chi(n)e^{-nu}\)，再作 Mellin 积分。把指数和按一个周期的剩余类拆开，每类是一个几何级数，求和后得到形如 \(e^{-au}/(1-e^{-qu})\) 的项。Bernoulli 多项式的生成函数中，取变量 \(-qu\)、多项式的自变量 \(a/q\)，就会出现这里的指数之商。
+
+\begin{definition}\label{n2:def:dirichlet-bernoulli}
+    设 \(\chi\) 是模 \(q\ge1\) 的 Dirichlet 特征。对整数 \(m\ge0\)，称
+    \[
+        B_{m,\chi}=q^{m-1}\sum_{a=1}^{q}\chi(a)B_m(a/q)
+    \]
+    为属于 \(\chi\) 的\term[guangyiBernoullishu]{广义 Bernoulli 数}[generalized Bernoulli number]，其中 \(B_m(x)\) 采用\cref{n2:def:bernoulli-recursion}的约定。
+\end{definition}
+\symidx{\(B_{m,\chi}\)：Dirichlet 特征的广义 Bernoulli 数}
+
+\(B_m(x)\) 的系数都是有理数，故 \(B_{m,\chi}\) 属于由 \(\chi\) 在单位群上的值生成的数域。由式\eqref{n2:eq:bernoulli-generating-function}，当 \(|z|<2\pi/q\) 时有
+\begin{equation}\label{n2:eq:dirichlet-bernoulli-series}
+    F_\chi(z)\coloneqq\sum_{a=1}^{q}\chi(a)\frac{ze^{az}}{e^{qz}-1}
+       =\sum_{m=0}^{\infty} B_{m,\chi}\frac{z^m}{m!}.
+\end{equation}
+在 \(z=0\) 处取极限。于是 \(B_{0,\chi}=q^{-1}\sum_a\chi(a)\)。若 \(\chi\) 非主，则一个周期的和为零，代入 \(B_1(x)=x-1/2\) 得 \(B_{1,\chi}=q^{-1}\sum_a a\chi(a)\)。模 \(1\) 的特征 \(\mathbf1\) 在每个整数上取 \(1\)。此时定义中只有端点 \(a/q=1\)，所以 \(B_{m,\mathbf1}=B_m(1)\)，特别是 \(B_{1,\mathbf1}=1/2\)。
+
+\begin{theorem}\label{n2:thm:dirichlet-bernoulli-values}
+    设 \(\chi\) 为模 \(q\ge1\) 的 Dirichlet 特征。对每个整数 \(m\ge1\)，有
+    \begin{equation}\label{n2:eq:dirichlet-nonpositive-values}
+       L(1-m,\chi)=-\frac{B_{m,\chi}}{m}.
+    \end{equation}
+    若 \(q>1\) 且 \(\chi(-1)\ne(-1)^m\)，则 \(B_{m,\chi}=0\)。当 \(q=1\) 时，这条奇偶消失律对 \(m\ge2\) 成立。
+\end{theorem}
+\begin{proof}
+    对 \(u>0\)，令 \(W_\chi(u)=\sum_{n\ge1}\chi(n)e^{-nu}\)。逐剩余类求和得到
+    \[
+        W_\chi(u)=\sum_{a=1}^{q}\frac{\chi(a)e^{-au}}{1-e^{-qu}}
+                 =\frac{F_\chi(-u)}{u}.
+    \]
+    当 \(\sigma=\Re s>1\) 时，绝对积分之和不超过 \(\Gamma(\sigma)\zeta(\sigma)\)，故逐项作 Mellin 变换得 \(\int_0^\infty W_\chi(u)u^{s-1}\,\mathrm du=\Gamma(s)L(s,\chi)\)。取 \(0<b<2\pi/q\)。由于 \(W_\chi(u)\) 在无穷远处指数衰减，\([b,\infty)\) 上的积分给出整函数。
+
+    对 \(0<u<b\)，由式\eqref{n2:eq:dirichlet-bernoulli-series}得
+    \[
+        W_\chi(u)=\sum_{j=0}^m\frac{(-1)^j B_{j,\chi}}{j!}u^{j-1}+O_{q,m}(u^m).
+    \]
+    余项在 \((0,b)\) 上的 Mellin 积分在 \(\Re s>-m\) 全纯。对于 \(u^{j-1}\)，相应的积分为 \(b^{s+j-1}/(s+j-1)\)，在 \(s=1-j\) 处的留数为 \(1\)。因此在 \(s=1-m\) 处只有第 \(m\) 项可能贡献留数，
+    \[
+      \lim_{s\to1-m}(s+m-1)\Gamma(s)L(s,\chi)
+          =\frac{(-1)^m B_{m,\chi}}{m!}.
+    \]
+    另一方面，\(L(s,\chi)\) 在 \(s=1-m\) 处全纯，\(\Gamma(s)\) 在同一点的留数为 \((-1)^{m-1}/(m-1)!\)，两式相除便得式\eqref{n2:eq:dirichlet-nonpositive-values}。
+
+    若 \(q>1\)，则 \(\chi(q)=0\)。在其余各项中将 \(a\) 换成 \(q-a\)。由于 \(\chi(q-a)=\chi(-1)\chi(a)\)，而 \(B_m(1-x)=(-1)^m B_m(x)\)，有 \(B_{m,\chi}=\chi(-1)(-1)^m B_{m,\chi}\)。若 \(\chi(-1)\ne(-1)^m\)，等式两边互为相反数，故 \(B_{m,\chi}=0\)。模 \(1\) 时，若 \(m\ge3\) 为奇数，则 \(B_m(1)=B_m(0)=0\)；若 \(m=1\)，端点值给出 \(L(0,\mathbf1)=-1/2\)。
+\end{proof}
+
+回到节首，\(\chi_4\) 是奇特征，取 \(m=2\) 即得 \(L(-1,\chi_4)=0\)。本原特征的生成函数和特殊值也见\cite[定义~4.2.4、命题~4.2.13]{Sharifi-Iwasawa}。当特征由较小模数诱导时，除奇偶性外，删去的 Euler 因子也可能产生零点。
+
+\begin{example}\label{n2:exm:dirichlet-zero-lift-twenty}
+    仍取模 \(4\) 的奇特征 \(\psi\)。它在 \(1,3\) 上分别取 \(1,-1\)，故 \(B_{1,\psi}=(1-3)/4=-1/2\)，\(L(0,\psi)=1/2\)。因 \(5\equiv1\bmod4\)，\(\psi(5)=1\)，所以将 \(\psi\) 诱导到模 \(20\)，新特征 \(\chi\) 满足 \(L(s,\chi)=(1-5^{-s})L(s,\psi)\)。前一个因子在 \(s=0\) 有单零点，后一个因子在那里非零，故 \(s=0\) 是 \(L(s,\chi)\) 的单零点。在模 \(20\) 的一个周期中，特征值为 \(1\) 的类代表为 \(1,9,13,17\)，特征值为 \(-1\) 的为 \(3,7,11,19\)。两组代表之和同为 \(40\)，由定义也得到 \(B_{1,\chi}=0\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1495 行。
+\subsection{二次域的解析类数公式}
+\label{n2:subsec:0504:02}
+
+设 \(K\) 是判别式为 \(D\) 的二次域，给正整数 \(n\) 赋值 \(\chi_D(n)=(D/n)\)，其中取\term[Kroneckerfuhao]{Kronecker 符号}[Kronecker symbol]\footnote{克罗内克（Leopold Kronecker，1823--1891），德国数学家，研究了代数数和椭圆函数。}。对奇素数 \(p\) 取 Legendre 符号；若 \(p=2\)，偶数 \(D\) 给出 \(0\)，奇数 \(D\equiv\pm1\bmod8\) 给出 \(1\)，奇数 \(D\equiv\pm3\bmod8\) 给出 \(-1\)。由分母的完全乘法性即可求出任意正分母的值。
+
+\ProseParagraphBreak
+
+要确定 \(\chi_D\) 的导子，先按第一卷第~18.3.3~小节分解判别式 \(D\)。奇素数 \(p\mid D\) 各给出 \(p^*=(-1)^{(p-1)/2}p\)，偶素判别式至多出现一个，取 \(-4,8,-8\) 之一。由二次互反律及其补充公式，\(p^*\) 所对应的特征是 \(n\mapsto(n/p)\)，导子为 \(p\)。\(-4\) 对应的特征在模 \(4\) 的 \(1,3\) 两类上取值相反，二者却同余模 \(2\)。在模 \(8\) 的 \(1,3,5,7\) 上，\(8\) 和 \(-8\) 对应的特征值依次为 \(1,-1,-1,1\) 和 \(1,1,-1,-1\)。这两个特征都能区分同余模 \(4\) 的 \(1,5\)。因此这三个偶素判别式分别给出导子 \(4,8,8\)。各局部导子两两互素，把这些特征相乘，便将 \(\chi_D\) 按周期延拓到全体整数。由\cref{n2:thm:dirichlet-inducing-primitive}可知所得特征是导子为 \(|D|\) 的本原二次特征。各分量在 \(-1\) 处的值就是相应素判别式的符号，相乘便有 \(\chi_D(-1)=\operatorname{sgn}(D)\)。
+\symidx{\(\chi_D\)：二次域的判别式特征}
+
+\begin{theorem}\label{n2:thm:quadratic-dirichlet-class-number}
+    设 \(K\) 是判别式为 \(D\) 的二次域，\(\chi_D=(D/\,\cdot\,)\)。其 Dedekind \(\zeta\) 函数在 \(\Re s>1\) 满足
+    \(\zeta_K(s)=\zeta(s)L(s,\chi_D)\)，右边给出左边的亚纯延拓。若 \(h_K\) 是普通理想类数，\(w_K\) 是 \(K\) 中单位根的个数，则
+    \begin{equation}\label{n2:eq:dirichlet-quadratic-class-values}
+        L(1,\chi_D)=
+        \begin{cases}
+          2\pi h_K/(w_K\sqrt{|D|}), & D<0,\\[2pt]
+          2h_K\log\varepsilon_K/\sqrt D, & D>0.
+        \end{cases}
+    \end{equation}
+    在实二次情形，先选一个实嵌入，再取该嵌入下大于 \(1\) 的基本单位 \(\varepsilon_K\)，使全单位群由 \(-1,\varepsilon_K\) 生成。
+\end{theorem}
+\begin{proof}
+    写 \(X=p^{-s}\)，用第一卷第~8.1.5~小节的二次域素数分解判据，分别计算 \(p\) 上方的 Euler 因子。当 \(\chi_D(p)=1\) 时，\(p\) 分裂为两个范数为 \(p\) 的素理想，局部因子为 \((1-X)^{-2}\)。当 \(\chi_D(p)=-1\) 时，惰性素理想的范数为 \(p^2\)，因子为 \((1-X^2)^{-1}\)。当 \(\chi_D(p)=0\) 时，只有一个范数为 \(p\) 的分歧素理想，因子为 \((1-X)^{-1}\)。包括 \(p=2\) 在内，三式都等于 \((1-X)^{-1}(1-\chi_D(p)X)^{-1}\)。在绝对收敛域内对 \(p\) 相乘，即得分解。
+
+    特征 \(\chi_D\) 非主，故 \(L(s,\chi_D)\) 在 \(1\) 全纯。由 \(\zeta\) 的留数为 \(1\)，有 \(L(1,\chi_D)=\operatorname*{Res}_{s=1}\zeta_K(s)\)。第一卷第~18.3.1~小节的解析类数公式由各理想类的格点计数求得此留数为
+    \[
+      \frac{2^{r_1}(2\pi)^{r_2}h_K R_K}{w_K\sqrt{|D|}},
+    \]
+    其中 \((r_1,r_2)\) 为签名，\(R_K\) 为调节子。虚二次域的签名为 \((0,1)\)，单位秩为零，故 \(R_K=1\)。实二次域的签名为 \((2,0)\)，且 \(w_K=2\)，单位对数格删去一个实坐标后由 \(\log\varepsilon_K\) 生成。代入便得两式。
+\end{proof}
+
+为用一个周期的数据独立算出 \(L(1,\chi)\)，设 \(\chi\) 是模 \(q>1\) 的本原特征，记 \(e_q(a)=\exp(2\pi ia/q)\)。取 \(0<r<1\)，先在式\eqref{n2:eq:primitive-gauss-all-frequencies}中将特征取为 \(\bar\chi\)，频率取为 \(n\)，得到 \(\tau(\bar\chi)\chi(n)=\sum_{a=1}^{q-1}\bar\chi(a)e_q(an)\)。两边乘 \(r^n/n\) 再对 \(n\ge1\) 求和。由 \(r<1\)，可以交换有限和与绝对收敛的无穷和，得到
+\[
+ \sum_{n\ge1}\frac{\chi(n)r^n}{n}
+   =-\frac1{\tau(\bar\chi)}
+         \sum_{a=1}^{q-1}\bar\chi(a)\log(1-r e_q(a)).
+\]
+这里取在正实轴上为实数的主支对数。由于 \(\Re(1-r e_q(a))>0\)，幂级数求和与这个选择相符。令 \(r\uparrow1\)。记 \(S_N=\sum_{n\le N}\chi(n)/n\)，则 \(S_N\to L(1,\chi)\)。左侧等于 \((1-r)\sum_{N\ge1}S_N r^N\)。减去 \(rL(1,\chi)\) 后，和中的 \(S_N\) 变为 \(S_N-L(1,\chi)\)。给定 \(N_0\)，前 \(N_0-1\) 项的贡献趋于零，其余部分的模不超过 \(\sup_{N\ge N_0}|S_N-L(1,\chi)|\)。再令 \(N_0\to\infty\)，便知左侧趋于 \(L(1,\chi)\)。
+
+\ProseParagraphBreak
+
+对右侧，因 \(1-e_q(a)=2\sin(\pi a/q)e^{i\pi(a/q-1/2)}\)，有
+\(\log(1-e_q(a))=\log(2\sin(\pi a/q))+i\pi(a/q-1/2)\)。将 \(a\) 与 \(q-a\) 配对，得到
+\begin{equation}\label{n2:eq:finite-log-dirichlet-one}
+ L(1,\chi)=-\frac1{\tau(\bar\chi)}
+ \begin{cases}
+   \displaystyle\sum_{a=1}^{q-1}\bar\chi(a)\log(2\sin(\pi a/q)),&\chi(-1)=1,\\[5pt]
+   \displaystyle\frac{i\pi}{q}\sum_{a=1}^{q-1}a\bar\chi(a),&\chi(-1)=-1.
+ \end{cases}
+\end{equation}
+在偶特征一行，对数的虚部在配对时相消；在奇特征一行，对数的实部相消，虚部中的常数项也消失，因为 \(\sum_a\bar\chi(a)=0\)。
+
+\begin{example}\label{n2:exm:dirichlet-minus-twenty-three}
+    \(\chi_{-23}\) 是模 \(23\) 的 Legendre 特征。将 \(1,\ldots,11\) 的平方化到 \(1,\ldots,22\)，得到
+    \[
+       1,2,3,4,6,8,9,12,13,16,18
+    \]
+    这十一个二次剩余（按大小排列），其和为 \(92\)。故 \(\sum_{a=1}^{22}a\chi_{-23}(a)=2\cdot92-253=-69\)，于是 \(L(0,\chi_{-23})=3\)。由\cref{n2:thm:quadratic-gauss-sign}，\(\tau(\chi_{-23})=i\sqrt{23}\)。在式\eqref{n2:eq:finite-log-dirichlet-one}取奇特征一行，就有 \(L(1,\chi_{-23})=3\pi/\sqrt{23}\)。
+
+    还可以先独立求出类数，再用类数公式核对该值。按第一卷第~8.4.2~小节的型与理想类对应定理，普通理想类数等于本原正定型的适当等价类数。第一卷第~8.3.4~小节在判别式 \(-23\) 下由约化条件得 \(a\le\sqrt{23/3}\)，从 \(a=1,2\) 枚举出 \([1,1,6],[2,1,3],[2,-1,3]\) 三个约化型，故 \(h_K=3\)。主型是整数环上的范数 \(x^2+xy+6y^2=(x+y/2)^2+23y^2/4\)，只在 \(y=0,\ x=\pm1\) 时取值 \(1\)，故 \(w_K=2\)。两数代入式\eqref{n2:eq:dirichlet-quadratic-class-values}，得到相同的 \(L(1,\chi_{-23})\)。
+\end{example}
+
+\begin{example}\label{n2:exm:dirichlet-real-eight}
+    \(K=\mathbb Q(\sqrt2)\) 的整数环是 \(\mathbb Z[\sqrt2]\)。偶特征 \(\chi_8\) 在 \(1,3,5,7\) 上依次取 \(1,-1,-1,1\)，故 \(\tau(\chi_8)=2\cos(\pi/4)-2\cos(3\pi/4)=\sqrt8\)。由式\eqref{n2:eq:finite-log-dirichlet-one}，
+    \[
+       L(1,\chi_8)=\frac{2}{\sqrt8}
+           \log\frac{\sin(3\pi/8)}{\sin(\pi/8)}
+           =\frac{2}{\sqrt8}\log(1+\sqrt2),
+    \]
+    最后一步用 \(\sin(3\pi/8)/\sin(\pi/8)=\cot(\pi/8)\) 及半角公式。
+
+    用第一卷第~6.4.1~小节的理想类 Minkowski 界，得到每个类都有范数至多 \(\sqrt8/2<2\) 的整理想代表。范数为正整数，所以只能取 \(1\)，从而每个理想类都是主类，\(h_K=1\)。
+
+    再核对基本单位。取 \(\sqrt2\) 的正根。令 \(\varepsilon=1+\sqrt2\)，它的范数为 \(-1\)。若另有单位 \(\eta=u+v\sqrt2\) 满足 \(1<\eta<\varepsilon\)，其共轭为 \(\eta'=\pm1/\eta\)。由于 \(x+1/x\) 在 \(x>1\) 上递增，有 \(0<2v\sqrt2=\eta-\eta'\le\eta+1/\eta<\varepsilon+1/\varepsilon=2\sqrt2\)。这与 \(v\in\mathbb Z\) 矛盾，所以 \(\varepsilon\) 是大于 \(1\) 的最小单位。任一正单位都可除以 \(\varepsilon\) 的某个整数次幂而落在 \([1,\varepsilon)\)，所以必为 \(\varepsilon\) 的整数次幂。代入类数公式，再次得到 \(2\log(1+\sqrt2)/\sqrt8\)。
+\end{example}

@@ -1,0 +1,161 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第15章　局部类域论的基本定理
+% 纲要位置：数论计划纲要.md，第 758 行。
+
+\chapter{局部类域论的基本定理}
+\label{n1:ch:15}
+\BookChapterNumber{n1:ch:15}
+
+\begin{chapterabstract}
+	局部类域论把范数条件和自同构对应起来。给定非 Archimedes 局部域的有限 Galois 扩张，先用局部 Brauer 不变量选出基本类，再以它作杯积，把 Galois 群的交换化送到范数商。取逆后，底域中的每个非零元素都通过它的范数陪集确定一个自同构的交换化类。反过来，给定底域乘法群的一个开有限指数子群，也能构造以它为范数群的有限交换扩张。对这样的扩张，单位滤过的互反像给出各个非负上标分歧群，进而得到 Hasse–Arf 定理。Hilbert 符号则用一个单位根记录根式扩张中的范数条件。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 用局部基本类构造有限层的互反同构，确定统一化元在无分歧扩张上的作用。
+		\item 沿域塔比较范数、限制和群转移，由有限可分扩张的最大交换子扩张确定范数群。
+		\item 由开有限指数子群构造有限交换扩张，用子群的交与积计算域的合成与交。
+		\item 从主单位群读出上标跳跃和一维导子，用互反像计算根式扩张的 Hilbert 符号。
+	\end{itemize}
+\end{learninggoals}
+
+如果一个非零二进数既能写成 \(x^2+y^2\)，又能写成 \(z^2-2w^2\)，它是否一定是四次扩张 \(\mathbb Q_2(i,\sqrt2)/\mathbb Q_2\) 的范数？这里 \(x,y,z,w\) 都取二进数。两个式子分别是 \(\mathbb Q_2(i)\) 和 \(\mathbb Q_2(\sqrt2)\) 中元素的范数。\chapref{n1:ch:10}、\chapref{n1:ch:11}已把它们的单位范数条件化为模 \(4\) 和模 \(8\) 的同余，因而可以先算出哪些二进数同时满足两条条件。
+
+\ProseParagraphBreak
+
+记 \(K=\mathbb Q_2\)，令 \(L=K(i,\sqrt2)\) 为两个二次域的合成域。这两个二次域不同。例如 \(5\) 是第一个域中 \(1+2i\) 的范数，而它模 \(8\) 余 \(5\)，由\cref{n1:exm:unit-norm-sqrt-two}知它不是第二个域中元素的范数。故 \([L:K]=4\)。若 \(a=N_{L/K}(x)\)，可先取 \(x\) 到 \(K(i)\) 的范数，再从 \(K(i)\) 取范数到 \(K\)，所得仍是 \(a\)。经过 \(K(\sqrt2)\) 也一样。
+
+\ProseParagraphBreak
+
+要计算这两条必要条件，写 \(a=2^j u\)，其中 \(u\in\mathbb Z_2^\times\)。由于 \(N_{K(i)/K}(1+i)=2\) 且 \(N_{K(\sqrt2)/K}(2+\sqrt2)=2\)，在这两个扩张中都只需判断 \(u\) 是否为范数。由\cref{n1:exm:dyadic-sum-two-squares}，\(K(i)\) 的单位范数模 \(4\) 余 \(1\)，换成模 \(8\) 就是 \(1,5\) 两类。由\cref{n1:exm:unit-norm-sqrt-two}，\(K(\sqrt2)\) 对应的类是 \(1,7\)。两边共有的只剩 \(u\equiv1\pmod8\)。
+
+\ProseParagraphBreak
+
+两个二次范数群的交是 \(2^{\mathbb Z}(1+8\mathbb Z_2)\)。它在 \(K^\times\) 中的指数为 \(4\)，因为四个模 \(8\) 的单位类分别代表四个陪集。我们已知道 \(N_{L/K}(L^\times)\) 包含在这个交里。若能从 \(L/K\) 的四个自同构推出它的范数群也有指数 \(4\)，就能证明 \(u\equiv1\pmod8\) 已经充分。
+
+\ProseParagraphBreak
+
+对 \(n\) 次循环扩张，固定 Galois 群的一个生成元。在循环代数中用 \(v\) 的共轭作用实现这个生成元，由\cref{n1:thm:cyclic-algebra-norm}，参数 \(v^n\) 所在的范数陪集决定了代数是否分裂。现在的四次域由两个不同的二次域生成，自同构只需分别指定两根的符号，所以没有四阶生成元。本章将用一般交叉积的因子集记录自同构的乘法，并用\hyperref[n1:ch:14]{上一章}的局部 Brauer 不变量挑出一个二次上同调类。这个类在换底域时有确定的限制，因而可以用来比较合成域与各个子域的范数条件。
+
+\input{Part04/Chapter15/Section1501}
+\input{Part04/Chapter15/Section1502}
+\input{Part04/Chapter15/Section1503}
+\input{Part04/Chapter15/Section1504}
+\input{Part04/Chapter15/Section1505}
+\input{Part04/Chapter15/Section1506}
+
+\begin{chaptersummary}
+	要把范数群与自同构联系起来，本章先为非 Archimedes 局部域的有限 Galois 扩张 \(L/K\) 选一个局部基本类，用不变量 \(1/[L:K]+\mathbb Z\) 确定归一化。以它作杯积得到的同构，在负二次把群元素的交换化类送到范数陪集。从 \(K^\times\) 先投影到范数商，再施行这个同构的逆，就得到有限层的互反映射。在无分歧扩张中，它将底域的统一化元送到算术 Frobenius。对一般有限可分扩张，最大交换子扩张的范数群就是原扩张的范数群。
+
+	\ProseParagraphBreak
+
+	章首的两个二次域彼此不同，合成域的 Galois 群是两个二阶群的直积。由\cref{n1:cor:local-class-field-lattice}，合成域的范数群恰是两个二次范数群的交。记 \(L=\mathbb Q_2(i,\sqrt2)\)，写 \(a=2^j u\)，其中 \(u\in\mathbb Z_2^\times\)。于是 \(a\) 为 \(L/\mathbb Q_2\) 的范数当且仅当 \(u\equiv1\pmod8\)。还可以辨认具体的自同构：\(5\) 的互反像固定 \(i\)，把 \(\sqrt2\) 送到 \(-\sqrt2\)；\(7\) 的互反像固定 \(\sqrt2\)，把 \(i\) 送到 \(-i\)。
+
+	\ProseParagraphBreak
+
+	\(K^\times\) 的所有开有限指数子群都可由有限交换扩张实现。对有限层的互反同构取逆极限，就得到 \(K^\times\) 按这些子群的完备化与最大交换扩张的 Galois 群之间的同构。为了读出有限交换扩张的分歧群，先在由多项式迭代构造的全分歧扩张中计算统一化元的位移。给定有限交换扩张 \(L/K\)，选取一个这样的全分歧扩张与适当的无分歧扩张合成，就能得到包含 \(L\) 的扩张。其非负上标群由全分歧部分确定，再由 Herbrand 商群定理限制到 \(L\)。因此，对任意 \(u\ge0\)，上标群 \(G^u\) 正是 \(U_K^{\lceil u\rceil}\) 的互反像，其中 \(U_K^0\) 为全体单位。分歧的一维特征标在第 \(c\) 层首次平凡时，其最后一个上标跳跃就是 \(c-1\)。若 \(m\) 在 \(K\) 中可逆且 \(\mu_m\subset K\)，在添入非零元的 \(m\) 次方根所得的扩张中，Hilbert 符号把互反像对一个根的作用写成具体的单位根。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:reciprocity-normalization-six}
+	设 \(L/K\) 为六次无分歧扩张，\(F\) 为算术 Frobenius，\(\pi\) 为 \(K\) 的统一化元。把局部基本类 \(u\) 换成 \(ku\)，其中 \(k\in\mathbb Z\)。求负二次的杯积映射的核与像，并在 \(k=2,5\) 时说明它能否给出本章规范化的互反同构。
+\end{exercise}
+\begin{solution}
+	用赋值模 \(6\) 识别范数商，用 \(F\) 识别六阶循环群。与 \(u\) 的杯积把 \(F\) 送到 \([\pi]\)。即使 \(ku\) 不是生成元，仍可以用两个连接映射来计算杯积。若 \(f\) 代表 \(u\)，就用 \(f^k\) 代表 \(ku\)，于是\eqref{n1:eq:fundamental-transfer-product}的乘积变为原来的 \(k\) 次幂，\(F^j\) 被送到 \([\pi^{kj}]\)。设 \(d=\gcd(6,k)\)，则核为 \(\langle F^{6/d}\rangle\)，像为 \(\langle[\pi^d]\rangle\)，分别有 \(d\) 和 \(6/d\) 个元素。当 \(k=2\) 时，\(F^3\) 落入核。当 \(k=5\) 时映射是同构，但 \(5^{-1}\equiv5\pmod6\)，所以逆同构把 \([\pi]\) 送到 \(F^5\)。要使它送到 \(F\)，须有 \(k\equiv1\pmod6\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:reciprocity-factor-set-change}
+	设 \(L/K\) 为有限 Galois 扩张，群为 \(G\)，\(f:G^2\to L^\times\) 为二次余圈。令 \(P(g)=\prod_{s\in G}f(s,g)\)。直接证明 \(P(g)\in K^\times\)，\(g\mapsto[P(g)]\) 是到范数商的同态，并证明换取同一上同调类的另一个余圈不会改变这个同态。
+\end{exercise}
+\begin{solution}
+	余圈恒等式给出
+	\[
+		t f(s,g)=\frac{f(t,s)f(ts,g)}{f(t,sg)}.
+	\]
+	对 \(s\) 取积，因 \(s\mapsto sg\) 和 \(s\mapsto ts\) 都是置换，得到 \(tP(g)=P(g)\)。再把恒等式写成 \(f(s,g)f(sg,h)=(s f(g,h))f(s,gh)\) 并对 \(s\) 取积，便得 \(P(g)P(h)=N_{L/K}(f(g,h))P(gh)\)。最后将 \(f\) 乘以一次余链 \(z\) 的余边界，新增的因子为 \(z(s)\,s z(g)/z(sg)\)。它们的乘积是 \(N_{L/K}(z(g))\)，故每个 \(P(g)\) 的范数陪集均保持不变。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:local-class-restrict-inflate}
+	设 \(M/K\) 为十二次无分歧扩张，\(E/K\) 为其中的三次子扩张。用不变量分别计算 \(u_{M/K}\) 到 \(M/E\) 的限制，以及 \(u_{E/K}\) 到 \(M/K\) 的膨胀。说明这两种操作怎样改变基本类的阶。
+\end{exercise}
+\begin{solution}
+	限制使底域从 \(K\) 变为 \(E\)，局部不变量须乘以 \([E:K]=3\)。故 \(1/12+\mathbb Z\) 变为 \(1/4+\mathbb Z\)，所得正是 \(u_{M/E}\)，阶由 \(12\) 降至 \(4\)。膨胀保持底域 \(K\)，只把分裂域从 \(E\) 扩大到 \(M\)，所以同一个 Brauer 类的不变量仍为 \(1/3+\mathbb Z\)。在以 \(u_{M/K}\) 为生成元的十二阶群中，它等于 \(4u_{M/K}\)，阶仍为 \(3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:dihedral-quartic-norms}
+	取 \(K=\mathbb Q_3,\ \alpha^4=3,\ i^2=-1\)，置 \(L=K(\alpha),\ M=L(i)\)。求 \(L\) 中在 \(K\) 上交换的最大子扩张，并将 \(N_{L/K}(L^\times)\) 写成统一化元和单位子群生成的群。
+\end{exercise}
+\begin{solution}
+	\(K(i)/K\) 无分歧且次数为二，\(X^4-3\) 在 \(K(i)\) 上仍为 Eisenstein 多项式。故 \([M:K]=8\)，且 \(M\) 含有全部四个根，是分裂域。由于 \([M:K(i)]=4,\ [M:L]=2\)，可以分别在这两个子域上选取如下自同构。\(M/K\) 的群由 \(\sigma,\tau\) 生成，其中 \(\sigma\) 固定 \(i\) 并把 \(\alpha\) 送到 \(i\alpha\)，\(\tau\) 固定 \(\alpha\) 并把 \(i\) 送到 \(-i\)。这两个自同构的乘积 \(\sigma^a\tau^b\)（\(0\le a<4,\ 0\le b<2\)）在 \(\alpha,i\) 上给出八种不同的作用。由 \(\sigma^4=\tau^2=1,\ \tau\sigma\tau^{-1}=\sigma^{-1}\)，得 \(\tau\sigma\tau^{-1}\sigma^{-1}=\sigma^2\)，且模去 \(\langle\sigma^2\rangle\) 后群交换。因此交换子群为 \(\langle\sigma^2\rangle\)。包含 \(\operatorname{Gal}(M/L)=\langle\tau\rangle\) 并且商群交换的最小正规子群是 \(\langle\tau,\sigma^2\rangle\)。它的固定域为 \(D=K(\alpha^2)=K(\sqrt3)\)。
+
+	由范数限制定理，\(L/K\) 与 \(D/K\) 的范数群相等。在 \(D\) 中，\(\sqrt3\) 是统一化元，范数为 \(-3\)。单位范数的剩余类是一个平方，在 \(\mathbb F_3^\times\) 中只能为 \(1\)。反过来，每个 \(u\in1+3\mathbb Z_3\) 由 Hensel 引理在 \(K\) 中有平方根，故已经是 \(D/K\) 的范数。因此所求群为 \(\langle-3\rangle(1+3\mathbb Z_3)\)，指数是 \(2\)。直接计算也有 \(N_{L/K}(\alpha)=-3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:biquadratic-transfer-trivial}
+	设 \(L/K\) 为双二次局部域扩张，\(E\) 是其中任一二次子域。证明嵌入 \(K^\times\hookrightarrow E^\times\) 的像包含在 \(N_{L/E}(L^\times)\) 中。在 \(K=\mathbb Q_2,\ E=K(i),\ L=E(\sqrt2)\) 中，比较 \(5\) 对 \(L/E\) 与 \(L/K\) 的范数性质。
+\end{exercise}
+\begin{solution}
+	记 \(G=\operatorname{Gal}(L/K)\)，\(H=\operatorname{Gal}(L/E)\)。因 \(G\) 交换，任一 \(g\in G\) 对 \(H\) 的转移为 \(g^{[G:H]}=g^2\)。这是因为 \(g\) 右乘只重新排列陪集，将各个转移因子相乘时，分子、分母中的陪集代表相消。双二次群的每个元素的阶都整除 \(2\)，故转移恒为 \(1\)。互反同态把底域元素的嵌入对应到这个转移，因而每个非零底域元素都是 \(L/E\) 的范数。在给定例子中 \(5\) 是 \(L/E\) 的范数；它在 \(\mathbb Q_2(\sqrt2)/\mathbb Q_2\) 中不是范数，因为 \(5\not\equiv\pm1\pmod8\)。由范数的传递性，\(5\) 也不是 \(L/K\) 的范数。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:two-quartic-norm-subgroups}
+	在 \(K=\mathbb Q_5\) 中令 \(U^1=1+5\mathbb Z_5\)，考虑两个开子群 \(H_0=\langle5\rangle U^1,\ H_1=\langle10\rangle U^1\)。求对应的交换扩张 \(L_0,L_1\) 各自的次数及交域 \(L_0\cap L_1\)，再求合成域 \(L_0L_1\) 对 \(K\) 的分歧指数与剩余次数。
+\end{exercise}
+\begin{solution}
+	在 \(K^\times/U^1\simeq\mathbb Z\times\mathbb F_5^\times\) 中，两子群的像分别由 \((1,1),(1,2)\) 生成。在 \(K^\times/H_i\) 中，每个陪集均可由 \((0,\bar u)\) 唯一代表，因而两个商群的阶均为 \(4\)。单位映满两个 Galois 群，故 \(L_0,L_1\) 都是全分歧四次扩张。\(\bar2\) 生成 \(\mathbb F_5^\times\)，于是 \(H_0H_1=K^\times\)，从而 \(L_0\cap L_1=K\)。而 \(H_0\cap H_1=\langle5^4\rangle U^1\)，因为两子群中同一赋值 \(j\) 的单位坐标相等当且仅当 \(2^j\equiv1\pmod5\)。合成域对应这一交，群的阶为 \(16\)。单位像有 \(4\) 个元素，故分歧指数为 \(4\)，剩余次数也为 \(4\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:positive-characteristic-unit-layers}
+	取 \(K=\mathbb F_4(\!(T)\!)\)，以 \(T\) 为统一化元，取\cref{n1:thm:finite-unit-test-fields}的第三层 \(E_3/K\)。逐段求下标分歧群的阶，用 Herbrand 函数求出上标跳跃，并确定 \(U_K^2\) 在互反映射下的像有多少个元素。
+\end{exercise}
+\begin{solution}
+	写 \(G=\operatorname{Gal}(E_3/K)\)，则 \(|G|=(4-1)4^2=48\)。把自同构写成 \(\sigma_a\)，其中 \(a\) 是模 \(T^3\) 的单位。对非恒等元，统一化元之差的赋值为 \(4^{v_K(a-1)}\)，可能值是 \(1,4,16\)。下标为 \(j\) 的群要求差的赋值至少为 \(j+1\)，所以 \(G_0\) 有 \(48\) 个元素，\(G_1,\ldots,G_3\) 各有 \(16\) 个元素，\(G_4,\ldots,G_{15}\) 各有 \(4\) 个元素，\(G_{16}=1\)。其中两个非平凡真子群依次由模 \(T,T^2\) 余 \(1\) 的单位给出。因此 \(\varphi(3)=3\cdot16/48=1\)，\(\varphi(15)=1+12\cdot4/48=2\)，上标跳跃是 \(0,1,2\)。在端点 \(2\) 仍取下降前的群，所以 \(\operatorname{rec}_{E_3/K}(U_K^2)=G^2\) 有 \(4\) 个元素。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:deep-norm-equal-characteristic}
+	取 \(K=\mathbb F_5(\!(T)\!)\)，\(L=K(y)\)，其中 \(y^5-y=T^{-2}\)。求 \(N_{L/K}(U_L^j)\) 对所有 \(j\ge3\) 的值。确定首次使范数像包含在 \(U_K^4\) 中的 \(j\)，并说明前一层到 \(U_K^3/U_K^4\) 的映射是否满射。
+\end{exercise}
+\begin{solution}
+	极点阶数 \(2\) 与 \(5\) 互素。由\cref{n1:exm:artin-schreier-lower-break}，这是全分歧五次循环扩张，唯一的下标跳跃是 \(b=2\)。Hilbert 不同公式给出 \(\delta=(2+1)(5-1)=12\)。于是对 \(j\ge3\)，\cref{n1:prop:exact-deep-unit-norms}给出
+	\[
+		N_{L/K}(U_L^j)=U_K^{\lfloor(j+12)/5\rfloor}.
+	\]
+	从 \(j=3\) 到 \(7\) 像都是 \(U_K^3\)，\(j=8\) 时才成为 \(U_K^4\)。更小的 \(j\) 的范数像包含 \(N(U_L^3)=U_K^3\)，也不能包含在 \(U_K^4\) 中。因此答案是 \(8\)，而 \(U_L^7/U_L^8\to U_K^3/U_K^4\) 满射。两边各是剩余域 \(\mathbb F_5\) 的加法群，故它还是同构。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:uniformizer-two-sections}
+	设 \(\pi\) 为 \(K\) 的统一化元，\(\zeta\in U_K\) 的阶为 \(m\)。在 \(\operatorname{Gal}(K^{\mathrm{ab}}/K)\) 中，求由 \(\operatorname{rec}_K(\pi)\) 和由 \(\operatorname{rec}_K(\pi\zeta)\) 分别生成的两个闭子群，以及它们的交。
+\end{exercise}
+\begin{solution}
+	采用式~\eqref{n1:eq:local-abelian-profinite-product}中由 \(\pi\) 确定的坐标，两个生成元分别为 \((1,1)\) 和 \((1,\zeta)\)。第一个生成的闭子群是 \(\widehat{{}\mathbb Z}\times\{1\}\)。对 \(t\in\widehat{{}\mathbb Z}\)，记 \(t_m\) 为它模 \(m\) 的坐标。映射 \(t\mapsto(t,\zeta^{t_m})\) 连续，其像因紧性而闭；整数在定义域中稠密，故它的像正是第二个闭子群。一个点同时属于两者，当且仅当 \(\zeta^{t_m}=1\)，即 \(t_m=0\)。此时对每个正整数 \(n\)，把 \(t_{mn}\) 的整数代表除以 \(m\)，所得模 \(n\) 的类与代表的选取无关，并且彼此相容，故 \(t\in m\widehat{{}\mathbb Z}\)。反过来，\(m\widehat{{}\mathbb Z}\) 中的元素显然满足 \(t_m=0\)。所以交为 \(m\widehat{{}\mathbb Z}\times\{1\}\)。当 \(m>1\) 时，这两个对无分歧商的截面不同，都与惯性群只有平凡的交。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:nonabelian-two-thirds-break}
+	设 \(K=\mathbb F_7(\!(T)\!)\)，取 \(s^3=T,\ y^7-y=s^{-2}\)，令 \(L=K(s,y)\)。证明 \(L/K\) 为非交换 Galois 扩张，求其正上标跳跃，并求最大交换子扩张的正上标跳跃。
+\end{exercise}
+\begin{solution}
+	\(E=K(s)\) 是全分歧三次扩张，\(\mathbb F_7\) 中的 \(2\) 是三次单位根。由\cref{n1:exm:artin-schreier-lower-break}，\(L/E\) 全分歧且次数为七，下标跳跃为 \(2\)，其群 \(H\) 由平移 \(\tau(y)=y+1\) 生成。令 \(\sigma(s)=2s,\ \sigma(y)=2y\)。因为 \(2^{-2}=2\) 在 \(\mathbb F_7\) 中成立，两条定义关系均保持，且 \(\sigma\) 的阶为三。由 \(2^{-1}=4\) 得 \(\sigma\tau\sigma^{-1}(y)=\sigma(4(y+1))=4(2y+1)=y+4\)，故 \(\sigma\tau\sigma^{-1}=\tau^4\)。因 \(\tau\) 固定 \(s\)，而 \(\sigma\) 在 \(s\) 上有三种不同的作用，\(\tau^a\sigma^b\)（\(0\le a<7,\ 0\le b<3\)）给出 \(21\) 个不同的自同构，已达到 \([L:K]\)，所以 \(L/K\) 是 Galois 扩张，群 \(G\) 为非交换半直积。
+
+	扩张全分歧，\(G_0=G\)。野惯性群是 \(G_0\) 的正规 \(7\)-Sylow 子群，故 \(G_1=H\)。下标群对取子群相容，而 \(L/E\) 的下标群到 \(2\) 为止仍为 \(H\)，因此 \(G_2=H,\ G_3=1\)。唯一的正上标跳跃为 \(\varphi(2)=2\cdot7/21=2/3\)。由交换关系可见交换子群含 \(\tau^3\)，故含整个 \(H\)，而 \(G/H\) 已交换。因此最大交换子扩张是 \(E/K\)，它为温和分歧扩张，没有正上标跳跃。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:quartic-hilbert-unramified-five}
+	在 \(K=\mathbb Q_5\) 中，记 \(i\) 为满足 \(i^2=-1,\ i\equiv2\pmod5\) 的单位根。取 \(\alpha^4=2\)。从剩余域上的 Frobenius 作用证明 \(K(\alpha)/K\) 无分歧且次数为四，求 \((2,b)_{K,4}\) 对所有 \(b\in K^\times\) 的值，并求 \((5,2)_{K,4}\)。
+\end{exercise}
+\begin{solution}
+	在剩余域的代数闭包中取 \(r^4=2\)，则 \(r^5=2r\)。因为 \(2\) 在 \(\mathbb F_5^\times\) 中的阶为四，\(r\) 在 Frobenius 下有四个不同的共轭元，恰为 \(X^4-2\) 的全部根。因此约化不可约可分，提升给出无分歧四次扩张。算术 Frobenius \(F\) 在 \(\alpha\) 上的比值 \(F(\alpha)/\alpha\) 是四次单位根，其约化为 \(r^5/r=2\)。Hensel 引理保证唯一这样的提升为 \(i\)。单位在 \(K(\alpha)/K\) 上的互反像平凡，从而
+	\[
+		(2,b)_{K,4}=i^{v_5(b)}.
+	\]
+	相应范数群由赋值被四整除的元素构成。换位公式给出 \((5,2)_{K,4}=i^{-1}=-i\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:unit-characters-different-five}
+	设 \(K=\mathbb Q_5\)，\(E_2/K\) 为以 \(\pi=5\) 构造的第二层全分歧扩张，记 \(G=\operatorname{Gal}(E_2/K)\)。按 Artin 导子指数列出 \(G\) 的复一维特征标的数目，求全部导子指数之和，再用下标分歧群独立计算不同指数并比较。
+\end{exercise}
+\begin{solution}
+	群 \(G\) 是 \(U_K/U_K^2\) 的同构像，阶为 \(4\cdot5=20\)。因 \(G\) 全为惯性群，只有平凡特征标的导子指数为 \(0\)。在 \(U_K^1\) 上平凡的特征标来自四阶商 \(U_K/U_K^1\)，共有四个。除去平凡特征标，指数为 \(1\) 的有三个。其余十六个在 \(U_K^1\) 上非平凡，在 \(U_K^2\) 上已平凡，由\cref{n1:thm:hasse-arf-local-proof}，其导子指数均为 \(2\)。总和为 \(0+3+2\cdot16=35\)。
+
+	从统一化元之差另算，非恒等元的差的赋值只取 \(1,5\)。故 \(|G_0|=20\)，\(G_1,\ldots,G_4\) 是同一个五阶群，而 \(G_5=1\)。Hilbert 不同公式给出 \(\delta=(20-1)+4(5-1)=35\)，恰等于刚才逐个特征标算出的总和。
+\end{solution}

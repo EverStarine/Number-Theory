@@ -1,0 +1,192 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 30.4 模形式的 \(p\) 进 \(L\) 函数
+
+\section{模形式的 \texorpdfstring{\(p\)}{\detokenize{p}} 进 \texorpdfstring{\(L\)}{\detokenize{L}} 函数}
+\label{n3:sec:3004}
+
+在第二卷第~26.6.4~小节，沿虚轴的积分给出新形式的临界值。现在把积分的终点移到尖点 \(a/p^n\)，便有了与剩余类 \(a+p^n\mathbb Z_p\) 对应的一项积分。要以这些积分构造测度，首先用适当的周期把积分变成代数数，然后检查细分关系。若 \(U_p\) 的本征值是单位，乘以它的负 \(n\) 次幂可以抵消细分时出现的本征值，同时使各层的球值保持有界。
+
+\subsection{模符号与剩余类}
+\label{n3:subsec:3004:01}
+
+设 \(f(z)=\sum_{m\ge1}a_m e^{2\pi i mz}\) 是 \(\Gamma_0(N)\) 上偶权 \(k\ge2\)、平凡特征的归一化新形式。用 \(F\subset\mathbb C\) 表示它的 Hecke 系数域，固定 \(\overline{\mathbb Q}\hookrightarrow\overline{\mathbb Q}_p\)，以后一个代数数的 \(p\) 进赋值都按这个嵌入计算。先设 \(p\nmid N\) 且 \(a_p\) 是 \(p\) 进单位。写
+\[
+ X^2-a_pX+p^{k-1}=(X-\alpha)(X-\beta),\qquad v_p(\alpha)=0 .
+\]
+两根之积的赋值为 \(k-1>0\)，和的赋值为零，所以这样的 \(\alpha\) 唯一。在层 \(Np\) 上取 \(g(z)=f(z)-\beta f(pz)\)。因为 \(U_p f=a_pf-p^{k-1}f(pz)\)，且 \(U_p(f(pz))=f(z)\)，所以 \(U_pg=\alpha g\)。这里 \(U_p\) 取系数约定 \(a_m(U_pg)=a_{pm}(g)\)，与\secref{n3:sec:2802}相同。
+
+\ProseParagraphBreak
+
+对任意尖点 \(r\in\mathbb Q\) 及次数至多 \(k-2\) 的多项式 \(P\)，记
+\[
+ I_f(r;P)=2\pi i\int_{i\infty}^{r}P(z)f(z)\,\mathrm dz .
+\]
+取从无穷远到 \(r\) 的方向。尖点形式在两端的尖点坐标下都指数衰减，故沿竖线的积分收敛。权二时 \(P\) 是常数，积分只用到第二卷第~26.4.1~小节的\term[mofuhao]{模符号}[modular symbol]。权 \(k\) 时令 \(P\) 遍历所有 \(1,z,\ldots,z^{k-2}\) 的线性组合，就得到\secref{n3:sec:2004}中的对称幂系数。将上式中的 \(f\) 换成 \(g\)，定义 \(I_g\)。
+
+\subsection{模符号的周期}
+\label{n3:subsec:3004:02}
+
+复模曲线上的反射 \(z\mapsto-\bar z\) 把尖点 \(r\) 送到 \(-r\)。在多项式上同时以 \(-z\) 代入 \(z\)，得到模符号上的线性对合 \(J\)，即 \((JI_f)(r;P)=I_f(-r;P(-z))\)。在平凡特征下，好处的 Hecke 算子自伴，故其本征值 \(a_\ell\) 实。逐系数取复共轭仍是归一化新形式，且好处的本征值相同，由第二卷定理~30.4.1 的强重数一知它仍等于 \(f\)。因此当 \(P\) 有实系数时，沿反射后的路径换元可得 \((JI_f)(r;P)=\overline{I_f(r;P)}\)。以后对稳定化形式取 \(J\) 时，只反射路径并置换多项式的自变量，系数 \(\beta\) 保持原值。
+
+\ProseParagraphBreak
+
+对 \(\epsilon\in\{+1,-1\}\)，各选一个非零复周期 \(\Omega_f^\epsilon\)，使
+\[
+ \Phi_f^\epsilon(r;P)
+ =\frac{I_f(r;P)+\epsilon I_f(-r;P(-z))}{2\Omega_f^\epsilon}
+ \quad\text{对所有 }P\in\mathbb Q[z]_{\le k-2}\text{ 取值于 }F .
+\]
+\symidx{\(\Omega_f^\epsilon\)：归一化带符号模符号的周期}这里用到模符号的周期定理。模符号中与 \(f\) 同一组 Hecke 本征值的子空间，在正号和负号部分各是一条定义在系数域上的直线，在每条直线上选一个定义在 \(F\) 上的基，积分符号在该基下的系数就是所需的周期。对同一新形式，这两个周期各自确定到 \(F^\times\) 中的一个因子。相应的本征直线、周期和整生成元可参见\cite[第~28~页第~6.3~节]{PollackStevens2011Symbols}。
+
+\ProseParagraphBreak
+
+为什么所有尖点可以共用一个分母？把从 \(\infty\) 到 \(r\) 的路径沿连分数的渐近分数拆成 Manin 边。群 \(\Gamma_0(N)\) 在 \(\mathrm{SL}_2(\mathbb Z)\) 中指数有限，故边只有有限多个轨道。整矩阵换元对多项式的作用来自次数 \(k-2\) 的齐次多项式中的整数代换，仍保持整系数。因此，任意整系数 \(P\) 上的符号值都是有限组代表边在幂基上的值的整数线性组合。对这组数一并清去 \(p\) 处分母，就可使符号的值属于 \(F\) 在所选素位的局部整数环。下文允许任取上述周期，所有这些值仍有统一的 \(p\) 进界。
+
+\ProseParagraphBreak
+
+用同样的周期定义 \(\Phi_g^\epsilon\)。在 \(f(pz)\) 的路径积分中作代换 \(w=pz\)，得
+\[
+ \Phi_g^\epsilon(r;P)
+   =\Phi_f^\epsilon(r;P)
+        -\frac{\beta}{p}\,\Phi_f^\epsilon(pr;P(z/p)).
+\]
+因此稳定化后的符号也取代数值。对单项式 \(z^j\)，第二项中的乘数为 \(\beta/p^{j+1}\)，其赋值为 \(k-2-j\ge0\)。若原来的符号已经取整值，稳定化以后仍取整值。以下把这些数看作 \(F(\alpha)\) 在所选 \(p\) 进位置的完备化中的元素。
+
+\subsection{模符号测度}
+\label{n3:subsec:3004:03}
+
+\begin{proposition}\label{n3:prop:ordinary-symbol-measure}
+ 设 \(g\) 和 \(\Phi_g^\epsilon\) 如上。对 \(n\ge0\)、\(a\in\mathbb Z\)，规定
+ \[
+ \mu_g^\epsilon(a+p^n\mathbb Z_p)
+       =\alpha^{-n}\Phi_g^\epsilon(a/p^n;1).
+ \]
+ 这些值唯一地确定 \(\mathbb Z_p\) 上的有界测度。更一般地，对次数至多 \(k-2\) 的 \(Q\in\mathbb Q[x]\)，有
+ \begin{equation}\label{n3:eq:modular-symbol-moments}
+ \int_{a+p^n\mathbb Z_p} Q(x)\,\mathrm d\mu_g^\epsilon(x)
+   =\alpha^{-n}\Phi_g^\epsilon\bigl(a/p^n;Q(a-p^n z)\bigr).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 暂记右边为 \(M_{n,a}(Q)\)。将 \(a\) 改为 \(a+p^n h\)，同时把积分变量平移 \(h\)，因 \(g(z+h)=g(z)\)，右边不变。对下一层的代表 \(a+bp^n\)，在未反射的路径上令 \(z=(w+b)/p\)。代入后
+ \[
+    a+bp^n-p^{n+1}\frac{w+b}{p}=a-p^nw,
+ \]
+ 而微分带来因子 \(1/p\)。对 \(b=0,\ldots,p-1\) 求和时出现
+ \[
+   \frac1p\sum_{b=0}^{p-1}g((w+b)/p)=(U_pg)(w)=\alpha g(w).
+ \]
+ 对反射后的路径取 \(z=(w-b)/p\)，多项式的自变量 \(a+bp^n+p^{n+1}z\) 变为 \(a+p^nw\)。因为 \(g\) 以一为周期，对 \(-b\) 的剩余类求和仍是同一个平均。将两项按符号投影合并，便得
+ \[
+           \sum_{b=0}^{p-1}M_{n+1,a+bp^n}(Q)=M_{n,a}(Q).
+ \]
+ 取 \(Q=1\)，这些球的质量就满足细分关系。由于 \(|\alpha|_p=1\) 且符号值有统一的界，\secref{n3:sec:3001}的测度构造可用于这些球值。
+
+ 为证明多项式矩的公式，对第 \(h\) 层的球 \(u+p^h\mathbb Z_p\) 取 \(Q(x)=(x-u)^t\)。代入后仅余 \((-p^hz)^t\)，故 \(|M_{h,u}((x-u)^t)|_p\le C p^{-ht}\)，其中 \(0\le t\le k-2\) 可共用一个常数 \(C\)。一般 \(Q\) 在整数 \(u\) 处展开，所有展开系数有与 \(u\) 无关的界。这说明
+ \[
+  |M_{h,u}(Q)-Q(u)M_{h,u}(1)|_p\le C_Qp^{-h}.
+ \]
+ 把原球细分到第 \(h\) 层，相容性给出 \(M_{n,a}(Q)\) 为各子球相应值之和。用 \(Q(u)M_{h,u}(1)\) 替换每项后得到积分的 Riemann 和。由超度量不等式，替换造成的总误差仍至多为 \(C_Qp^{-h}\)。令 \(h\to\infty\) 即得所求。
+\end{proof}
+
+将两个符号的测度相加，再限制到 \(\mathbb Z_p^\times\)，记为 \(\mu_{f,\alpha}\)。它的 Mellin 变换
+\[
+ L_p(f,\alpha;\kappa)=\int_{\mathbb Z_p^\times}\kappa(x)\,\mathrm d\mu_{f,\alpha}(x)
+\]
+称为普通根 \(\alpha\) 对应的\term[moxingshipjinLhanshu]{模形式的 \(p\) 进 \(L\) 函数}[\(p\)-adic \(L\)-function of a modular form]，其中 \(\kappa\) 是连续 \(p\) 进特征。要计算平凡特征处的值，须从全空间的质量中减去 \(p\mathbb Z_p\) 的质量。由球值公式，\(p\mathbb Z_p\) 的质量是全空间质量的 \(\alpha^{-1}\) 倍，除去此球引入因子 \(1-\alpha^{-1}\)。而在 \(r=0,\ P=1\) 处稳定化另给出因子 \(1-\beta/p\)。权二时 \(\alpha\beta=p\)，这两个因子相同，故
+\[
+ L_p(f,\alpha;1)=(1-\alpha^{-1})^2\,L(f,1)/\Omega_f^+ .
+\]
+这里 \(I_f(0;1)=L(f,1)\) 取的是前述路径方向，等式两边的代数值按固定嵌入比较。
+
+\begin{example}\label{n3:exm:ordinary-level-eleven}
+ 第二卷式~(26.22) 的层十一、权二新形式有展开 \(q-2q^2-q^3+\cdots\)，其中 \(q=e^{2\pi iz}\)。第二卷式~(26.23) 给出的一个非零实闭路周期为 \(5L(f,1)\)，取它为 \(\Omega_f^+\)。在 \(p=3\) 处，本征多项式为 \(X^2+X+3\)，其单位根模三等于二，模九仍等于二，因为 \(2^2+2+3=9\)，且导数在二处是单位。因此 \(\alpha^{-1}\equiv5\bmod9\)，平凡特征的值为 \((1-\alpha^{-1})^2/5\equiv5\bmod9\)。
+\end{example}
+
+\subsection{临界值的插值公式}
+\label{n3:subsec:3004:04}
+
+将有限阶特征同时视作复代数值和 \(p\) 进代数值的特征。若 \(\chi\) 为导子 \(q=p^n>1\) 的本原特征，约定在非单位剩余类上取零，并取正号的 Gauss 和
+\[
+  \tau(\chi)=\sum_{a\bmod q}\chi(a)e^{2\pi i a/q}.
+\]
+写 \(L(f,\chi^{-1},s)=\sum_{m\ge1}a_m\chi^{-1}(m)m^{-s}\) 表示相应扭曲的 \(L\) 函数，等式先在绝对收敛的右半平面成立。
+
+\begin{theorem}\label{n3:thm:ordinary-critical-interpolation}
+ 对上述好普通新形式和整数 \(0\le j\le k-2\)，记 \(\epsilon=(-1)^j\chi(-1)\)。若 \(\chi\) 的导子为 \(q=p^n>1\)，则
+ \begin{equation}\label{n3:eq:ordinary-character-interpolation}
+  L_p(f,\alpha;\chi x^j)=
+  \alpha^{-n}q^j\tau(\chi)\,
+     \frac{j!}{(2\pi i)^j}\,
+     \frac{L(f,\chi^{-1},j+1)}{\Omega_f^\epsilon}.
+ \end{equation}
+ 这里 \(\chi x^j\) 表示 \(x\mapsto\chi(x)x^j\)。对导子为一的平凡特征，则有
+ \begin{equation}\label{n3:eq:ordinary-unramified-interpolation}
+ L_p(f,\alpha;x^j)=
+   (1-p^j/\alpha)(1-\beta/p^{j+1})\,
+   \frac{j!}{(2\pi i)^j}\,
+   \frac{L(f,j+1)}{\Omega_f^{(-1)^j}} .
+ \end{equation}
+ 右边的复数表达式先按所选周期化为代数数，再取其 \(p\) 进像。
+\end{theorem}
+\begin{proof}
+ 在式~\eqref{n3:eq:modular-symbol-moments}中取 \(Q(x)=x^j\)，乘以 \(\chi(a)\) 对 \(a\bmod q\) 求和。对于反射后的积分，把代表 \(a\) 换为 \(-a\)。特征增添 \(\chi(-1)\)，多项式增添 \((-1)^j\)，所以对 \(a\) 求和并重新编号后，带符号的反射和等于未反射的和乘以 \(\epsilon(-1)^j\chi(-1)\)。当该数为 \(-1\) 时两项相消，为 \(1\) 时两项相加恰好消去分母二。
+
+ 在未反射的积分中写 \(z=a/q+iy\)。路径从 \(y=\infty\) 到零，\(a-qz=-iqy\)。包括 \(2\pi i\,\mathrm dz\) 及方向在内，每项转为 \(2\pi(-iq)^j\int_0^\infty y^j g(a/q+iy)\,\mathrm dy\)。由本原性，第 \(m\) 个 Fourier 系数的加性扭曲之和为
+ \[
+ \sum_{a\bmod q}\chi(a)e^{2\pi ima/q}=\chi^{-1}(m)\tau(\chi).
+ \]
+ \(p\mid m\) 的项因而消失，所以 \(g=f-\beta f(pz)\) 与 \(f\) 给出同一个扭曲。对 \(y^{s-1}\) 作 Mellin 积分，先在绝对收敛的右半平面逐项积分，得到 \(\Gamma(s)(2\pi)^{-s}\tau(\chi)L(f,\chi^{-1},s)\)。每个尖点处的指数衰减使相应的积分延拓到 \(s=j+1\)，所用的 Mellin 延拓见第二卷定理~26.1.2。此处 \(\Gamma(j+1)=j!\)，再乘回 \(2\pi(-iq)^j\) 就得到式~\eqref{n3:eq:ordinary-character-interpolation}。
+
+ 对平凡特征，先在整个 \(\mathbb Z_p\) 上积分，再减去 \(p\mathbb Z_p\) 上的积分。用式~\eqref{n3:eq:modular-symbol-moments}分别取 \((n,a)=(0,0),(1,0)\)，后一个值恰是前一个的 \(p^j/\alpha\) 倍。在全空间的积分中，稳定化使 Mellin 变换乘以 \(1-\beta p^{-(j+1)}\)，因为在 \(f(pz)\) 项要以 \(py\) 换 \(y\)。两个因子相乘即得式~\eqref{n3:eq:ordinary-unramified-interpolation}。
+\end{proof}
+
+多项式 \(Q\) 的次数界来自系数模的次数 \(k-2\)。因此上式联系到的复整数点恰为 \(1,\ldots,k-1\)。测度还能对其他连续特征积分，但在这些点之外，模符号中的多项式已经不能给出同一个临界值公式。分布形式的构造可比较\cite[第~27--28~页第~6.2~节式~(2)]{PollackStevens2011Symbols}。
+
+\subsection{例外零点}
+\label{n3:subsec:3004:05}
+
+若 \(p\) 整除原始层，\(U_p\) 已在这一层作用，无需升层构造稳定化形式。这里只看其本征值为单位的一种情形。设 \(E/\mathbb Q\) 是在 \(p\) 处分裂乘法约化的模椭圆曲线，取它的权二新形式 \(f\)。此时 \(p\) 在其导子中恰好出现一次，且 \(a_p=1\)。在测度构造中直接取 \(g=f,\ \alpha=a_p\)，前面关于相容性与有界性的证明仍然成立。在平凡特征处仅有删去 \(p\mathbb Z_p\) 带来的因子 \(1-a_p^{-1}\)，其值为零。这样由插值因子造成的零点称为\term[liwailingdian]{例外零点}[exceptional zero]。
+
+\ProseParagraphBreak
+
+取 \(p\ge5\)，写 \(\langle x\rangle=x/\omega(x)\) 表示单位的主单位部分。以
+\[
+ L_p(E,s)=\int_{\mathbb Z_p^\times}\langle x\rangle^{s-1}\,\mathrm d\mu_{f,1}(x)
+\]
+为变量 \(s\) 的约定，正周期取 \(\Omega_f^+=\Omega_E\)，其中 \(\Omega_E\) 是\secref{n3:sec:0806}中用 Néron 微分在全体实点上的绝对值积分定义的实周期。按\secref{n3:sec:2005}，模参数化把 Néron 微分拉回为 \(2\pi i f(z)\,\mathrm dz\) 的非零有理倍。设 \(\varphi\) 为模参数化，\(d\) 为其次数。把 \(E\) 视为自身的 Jacobi 簇，除子类的推前与拉回满足 \(\varphi_*\varphi^*=[d]\)。因此在两边 Jacobi 簇的周期格上，推前的像包含 \(E\) 的周期格的 \(d\) 倍，故有有限指数。取一个积分非零的正号闭路。由拉回关系，这个积分是 \(E\) 的实周期的有理倍；而由模符号的周期定理，它也是原先所选正周期的有理倍。曲线全体实点上的积分是恒等分支周期的一倍或两倍，故可取上述 \(\Omega_E\)。
+
+\ProseParagraphBreak
+
+以第一卷定理--定义~10.4.3 的对数为基础，按主单位分解取单位的对数，并规定 \(\log_p(p)=0\)。由\secref{n3:sec:0605}的 Tate 曲线表示，\(E\) 有参数 \(q_E\in p\mathbb Z_p\setminus\{0\}\)。称
+\[
+  \mathcal L_p(E)=\frac{\log_p(q_E)}{\operatorname{ord}_p(q_E)}
+\]
+为这条分裂乘法椭圆曲线的 \term[Lbubianliang]{\(\mathcal L\) 不变量}[\(\mathcal L\)-invariant]，其中 \(\operatorname{ord}_p(p)=1\)。\symidx{\(\mathcal L_p(E)\)：分裂乘法约化椭圆曲线的 \(\mathcal L\) 不变量}
+
+\begin{theorem}[Greenberg--Stevens]\label{n3:thm:ordinary-exceptional-zero}
+ 若 \(p\ge5\)，\(E/\mathbb Q\) 为在 \(p\) 处分裂乘法约化的模椭圆曲线，则
+ \[
+             L_p'(E,1)=\mathcal L_p(E)\,\frac{L(E,1)}{\Omega_E}.
+ \]
+\end{theorem}
+这个导数定理引自 Greenberg 与 Stevens\footnote{格伦·史蒂文斯（Glenn Stevens，1953 年生）研究了模符号的 \(p\) 进变化及模形式的特殊值。}\cite[式~(0.2)、定理~(0.3) 及例~(5.18)]{GreenbergStevens1993Periods}。
+% 人物资料：https://www.bu.edu/math/profile/glenn-stevens/ ；https://math.bu.edu/people/ghs/GHS_Vita.pdf
+从测度的积分式逐项求导，只能把导数写成 \(\int\log_p\langle x\rangle\,\mathrm d\mu_{f,1}\)。将这一积分和曲线的 Tate 参数联系起来，才得到定理右侧。特别地，当且仅当右侧非零时，插值得到的零点是一阶的。若实周期改乘非零有理数，测度及 \(L(E,1)/\Omega_E\) 均乘以该数的倒数，所以同一导数公式仍成立。
+
+\begin{example}\label{n3:exm:level-eleven-exceptional-zero}
+ 同一个层十一的新形式在 \(p=11\) 处对应 \(X_0(11)\) 的分裂乘法约化，且 \(a_{11}=1\)（\cite[第~408~页]{GreenbergStevens1993Periods}）。仍取\cref{n3:exm:ordinary-level-eleven}的正周期。此时 \(L(f,1)/\Omega_f^+=1/5\)，但 \(L_p(f,1;1)=(1-1)/5=0\)。按此周期计算的导数为 \(\mathcal L_{11}(X_0(11))/5\)。
+\end{example}
+
+\subsection{插值的归一化}
+\label{n3:subsec:3004:06}
+
+将 \(\Omega_f^\epsilon\) 改为 \(u_\epsilon\Omega_f^\epsilon\)，其中 \(u_\epsilon\in F^\times\)。由球值定义，相应符号的测度和使用它的插值值都乘以 \(u_\epsilon^{-1}\)。因此例中的 \(1/5\) 只有与所选的实周期一起才有意义。若改用特征 \(\psi=\chi^{-1}\) 标记复扭曲，则式~\eqref{n3:eq:ordinary-character-interpolation}左端须写成 \(L_p(f,\alpha;\psi^{-1}x^j)\)，右端的 Gauss 和相应为 \(\tau(\psi^{-1})\)。对于实二次特征两种标记相等，高阶特征则要区分。
+
+\ProseParagraphBreak
+
+在例外零点处还要区分两个导数。不妨令 \(\gamma=1+p\)，以 \(T=\kappa(\gamma)-1\) 作平凡有限分支上的坐标。若测度在此分支的幂级数为 \(H(T)\)，则 \(L_p(E,s)=H(\gamma^{s-1}-1)\)。代入 \(s=1\) 并用链式法则，得
+\[
+          L_p'(E,1)=\log_p(\gamma)\, H'(0).
+\]
+换拓扑生成元会改变 \(H'(0)\)，也改变前面的对数。两因子的乘积仍是上述导数定理中的数。

@@ -1,0 +1,66 @@
+% !TeX root = ../Book1.tex
+% 纲要标题：# 第二编　数域算术
+% 纲要位置：数论计划纲要.md，第 240 行。
+
+\BookPart{数域算术}{n1:part:02}
+\BookPartGuide
+\label{n1:guide:02}
+
+哪些正整数 \(n\) 能写成 \(x^2+5y^2\)，其中 \(x,y\) 是整数？仿照二平方和的做法，把方程写成 \((x+y\sqrt{-5})(x-y\sqrt{-5})=n\)。在 \(\mathbb Z[\sqrt{-5}]\) 中分解 \(n\) 后，就可以尝试把所得因子分成两组，使两组的乘积互为共轭。\hyperref[n1:part:01]{第一编}证明了正整数的素因子分解是唯一的。到了 \(\mathbb Z[\sqrt{-5}]\)，分解成不可约因子后还有这种唯一性吗？
+
+\ProseParagraphBreak
+
+在 \(\mathbb Z[\sqrt{-5}]\) 中，同一个数 \(6\) 有两种分解，
+\[
+	6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}).
+\]
+要检查两边的因子还能不能继续分解，可以计算范数。元素 \(z=a+b\sqrt{-5}\)（\(a,b\in\mathbb Z\)）与它的共轭相乘，得到 \(N(z)=a^2+5b^2\)。由于共轭保持乘法，\(N(zw)=N(z)N(w)\)。若 \(z\) 是单位，它与逆元的范数是两个乘积为 \(1\) 的正整数，所以 \(N(z)=1\)。当 \(b\ne0\) 时，范数至少为 \(5\)。当 \(b=0\) 时，范数为 \(a^2\)。所以单位只有 \(1,-1\)，也没有元素的范数是 \(2\) 或 \(3\)。
+
+\ProseParagraphBreak
+
+式中 \(2,3,1+\sqrt{-5},1-\sqrt{-5}\) 的范数依次是 \(4,9,6,6\)。若一个因子还能分解成两个非单位，取范数就会把 \(4,9\) 或 \(6\) 写成两个大于 \(1\) 的整数的乘积。\(4=2\cdot2\)、\(9=3\cdot3\)、\(6=2\cdot3\) 都需要范数 \(2\) 或 \(3\)，所以这四个元素已经不可约。左边两个因子的范数与右边两个因子的范数不同，乘上单位也不会改变范数，因而这是两种实质不同的分解。把等式改写成这些元素所生成的理想的乘积，就可以继续分解，两边会得到同一组素理想。
+
+\ProseParagraphBreak
+
+要在别的数域中分解理想，先要知道该在哪个环中计算。\chapref{n1:ch:04}会说明怎样求二次数域的整数环。对 \(\mathbb Q(\sqrt{-5})\)，整数环就是 \(\mathbb Z[\sqrt{-5}]\)。对 \(\mathbb Q(\sqrt5)\)，只取 \(1,\sqrt5\) 的整数线性组合会漏掉 \((1+\sqrt5)/2\)。\chapref{n1:ch:05}再证明，数域的整数环中每个非零理想都能唯一写成非零素理想的乘积，并说明怎样计算各个指数。
+
+\ProseParagraphBreak
+
+回到 \(\mathbb Z[\sqrt{-5}]\)。在这个环中，\((2)=\mathfrak p^2\)，其中 \(\mathfrak p=(2,1+\sqrt{-5})\) 是由 \(2\) 和 \(1+\sqrt{-5}\) 共同生成的素理想。若 \(\mathfrak p=(\alpha)\)，则 \((\alpha^2)=(2)\)。于是 \(\alpha^2\) 和 \(2\) 互为对方的倍数，只相差一个单位因子。取范数得 \(N(\alpha)^2=N(2)=4\)，所以 \(N(\alpha)=2\)。前面已经排除了这种可能。可见理想 \((2)\) 的分解用到了非主理想，不能直接把它写成元素 \(2\) 的分解。
+
+\ProseParagraphBreak
+
+若两个非零理想 \(I,J\) 满足 \(J=\lambda I\)，其中 \(\lambda\) 是数域中的非零元素，就把它们归为一类。在 \(\mathbb Q(\sqrt{-5})\) 中，已经有主理想的一类和 \(\mathfrak p\) 所在的另一类。怎样判断是否还有别的类？对这个域，\chapref{n1:ch:06}会把每个非零理想看成复平面上的一个格，再利用凸体定理，在每个类中找出一个理想，使它在整数环中的加法指数至多为 \(4\sqrt5/\pi\)。这个指数叫作理想的范数。因为上界小于 \(3\)，只需检查范数为 \(1\) 和 \(2\) 的理想。\cref{n1:exm:class-number-minus-twenty}由此得到上述两个理想类。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:08}还会从平方和问题算出这两个类。元素 \(a+b\sqrt{-5}\) 与整数 \(a-b\) 相差 \(b(1+\sqrt{-5})\in\mathfrak p\)。由于 \(2\in\mathfrak p\) 而 \(1\notin\mathfrak p\)，属于 \(\mathfrak p\) 的整数恰为偶数。因此模 \(\mathfrak p\) 只有 \(0,1\) 两个剩余类，\(\mathfrak p\) 的范数是 \(2\)。若 \(a+b\sqrt{-5}\in\mathfrak p\)，令 \(x=(a-b)/2,\ y=b\)，则 \(x,y\) 都是整数。将这个元素写成 \(2x+(1+\sqrt{-5})y\)，取范数后再除以 \(2\)，便得到二次型
+\[
+	\frac{(2x+y)^2+5y^2}{2}=2x^2+2xy+3y^2 .
+\]
+这个型和开头的 \(x^2+5y^2\) 都是判别式为 \(-20\) 的正定整系数二元二次型。把能通过行列式为 \(1\) 的整系数线性换元互相转化的型归为一类，还能找到别的类吗？\secref{n1:sec:0803}的约化不等式把每类的约化代表中 \(x^2\) 的系数限制为 \(1\) 或 \(2\)。逐一检验，恰好得到主理想类对应的 \(x^2+5y^2\) 和 \(\mathfrak p\) 对应的 \(2x^2+2xy+3y^2\)。\secref{n1:sec:0804}继续用这个对应说明，怎样通过理想相乘来计算二次型的 Gauss 合成。
+
+\ProseParagraphBreak
+
+知道某个非零理想是主理想以后，若要求出它的全部生成元，可以先找出一个生成元，再把它分别乘以环中的各个单位。在 \(\mathbb Q(\sqrt3)\) 中，\(2+\sqrt3\) 的范数等于 \(1\)，它的正整数次幂给出无穷多个单位。写成 \(x+y\sqrt3\) 后，这些单位的系数 \(x,y\) 都是 \(x^2-3y^2=1\) 的正整数解。\chapref{n1:ch:07}用连分数求 Pell 方程的最小正解，再在\cref{n1:thm:pell-all-solutions}中证明如何由最小正解得到其余各组解。\secref{n1:sec:0705}转向一般数域，用\chapref{n1:ch:06}的凸体定理同时限制一个元素在各个嵌入下的绝对值，以研究单位群。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n1:ch:04}{数域与整基}\arrow[r] & \BookGuideChapter{n1:ch:05}{理想分解}\arrow[r] & \BookGuideChapter{n1:ch:06}{格与类数}\arrow[d]\arrow[dl] \\
+	\BookGuideChapter{n1:ch:09}{分圆域与复乘初步} & \BookGuideChapter{n1:ch:08}{平方和与二次型}\arrow[l] & \BookGuideChapter{n1:ch:07}{单位群}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\secref{n1:sec:0503}用整基和整数环的整闭性来验证理想唯一分解所需的条件。\secref{n1:sec:0604}与\secref{n1:sec:0705}都用凸体定理：前者在每个理想类中找范数有界的代表，后者估计在不同嵌入下能取得怎样大小的单位。\secref{n1:sec:0903}讨论复乘时，要用\chapref{n1:ch:08}建立的二元二次型与理想类的对应。
+
+\ProseParagraphBreak
+
+再看二十一次分圆域 \(\mathbb Q(\zeta_{21})\) 的整数环中，理想 \((2)\) 怎样分解。由\secref{n1:sec:0505}和\cref{n1:thm:cyclotomic-prime-decomposition}，可以先把二十一次分圆多项式模 \(2\) 分解。因为 \(2\nmid21\)，它在 \(\mathbb F_2\) 的代数闭包中有 \(\varphi(21)=\varphi(3)\varphi(7)=12\) 个不同的根，都是本原二十一次单位根。从其中的一个根 \(\alpha\) 出发，反复平方，直到 \(\alpha^{2^k}=\alpha\)。由于 \(\alpha\) 的阶是 \(21\)，这等价于 \(2^k\equiv1\pmod{21}\)。从 \(2^1\) 起，各次幂除以 \(21\) 的余数依次是 \(2,4,8,16,11,1\)，所以最小的正整数 \(k\) 是 \(6\)。这十二个根便分成两条长为 \(6\) 的 Frobenius 轨道。按\secref{n1:sec:0205}的最小多项式公式，每条轨道对应一个六次不可约因子。因此 \((2)\) 是两个不同素理想的乘积，每个素理想的剩余域都有 \(2^6\) 个元素。
+
+\input{Part02/Chapter04/Chapter04}
+\input{Part02/Chapter05/Chapter05}
+\input{Part02/Chapter06/Chapter06}
+\input{Part02/Chapter07/Chapter07}
+\input{Part02/Chapter08/Chapter08}
+\input{Part02/Chapter09/Chapter09}

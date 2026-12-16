@@ -1,0 +1,127 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 18.1 Dedekind \(\zeta\) 函数的基本性质
+% 纲要位置：数论计划纲要.md，第 890 行。
+
+\section{Dedekind \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的基本性质}
+\label{n1:sec:1801}
+
+可以先用一个级数把各个范数的整理想数记下来。具体地，若范数为 \(n\) 的整理想有 \(a_n\) 个，就给每个这样的理想配上 \(n^{-s}\)，相加后得到 \(a_n n^{-s}\)。要找出素数对应的系数，只须看它在整数环中如何分解。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Z[i]\) 中，\(5=(2+i)(2-i)\)，所以有两个范数为 \(5\) 的素理想，\(5^{-s}\) 的系数为 \(2\)。另一方面，\(3\) 上方唯一的素理想是范数为 \(9\) 的 \((3)\)，因此 \(3^{-s}\) 的系数为零。一般地，将理想的唯一分解代入级数，可以把它写成逐个素理想的乘积。若已知范数上界内的理想数，也可以用部分求和回过头来研究这个级数。
+
+% 纲要位置：数论计划纲要.md，第 892 行。
+\subsection{Euler 乘积}
+\label{n1:subsec:1801:01}
+
+\begin{definition}\label{n1:def:dedekind-zeta}
+	设 \(K\) 是数域，\(\mathcal O_K\) 是整数环，\(s=\sigma+it\) 是复变量。对正整数 \(k\)，取 \(k^{-s}=\exp(-s\log k)\)，其中 \(\log k\) 是实对数。对每个非零整理想 \(\mathfrak a\) 取绝对范数 \(\mathrm N\mathfrak a=|\mathcal O_K/\mathfrak a|\)。在 \(\sigma>1\) 上定义 \(K\) 的\term[dedekindzetahanshu]{Dedekind \(\zeta\) 函数}[Dedekind zeta function] 为
+	\[
+		\zeta_K(s)=\sum_{0\ne\mathfrak a\subseteq\mathcal O_K}
+			(\mathrm N\mathfrak a)^{-s}.
+	\]
+	这里和式包括单位理想，其贡献为 \(1\)。在 \(K=\mathbb Q\) 时，非零整理想与正整数一一对应，得到 Riemann \(\zeta\) 函数 \(\zeta(s)=\sum_{k\ge1}k^{-s}\)。\symidx{\(\zeta_K(s)\)：数域的 Dedekind \(\zeta\) 函数}
+\end{definition}
+
+下文用到复分析中的两个基本事实。若一个级数的各项在开集内全纯，且级数在每个紧子集上一致收敛，则和函数仍全纯，且可逐项求导。一个函数若在圆盘内全纯，它在圆心处的 Taylor 级数就收敛到该圆盘内的原函数。
+
+\begin{proposition}\label{n1:prop:dedekind-euler-product}
+	在 \(\operatorname{Re}s>1\) 上，\(\zeta_K(s)\) 的级数绝对收敛，并在紧子集上一致收敛。它在此半平面全纯且没有零点，并有 Euler 乘积
+	\[
+		\zeta_K(s)=\prod_{\mathfrak p}(1-(\mathrm N\mathfrak p)^{-s})^{-1},
+	\]
+	其中 \(\mathfrak p\) 遍历 \(\mathcal O_K\) 的非零素理想。
+\end{proposition}
+\begin{proof}
+	写 \(n=[K:\mathbb Q]\)。每个有理素数 \(p\) 上方至多有 \(n\) 个素理想，其范数均为 \(p\) 的正整数次幂。先取实参数 \(\sigma>1\)。对任一有限组素理想展开几何级数，由理想唯一分解和范数的乘法性（\cref{n1:prop:ideal-norm-multiplicative}），恰好得到只含这些素因子的整理想所对应的全部项。各有限乘积都不超过 \(\prod_p(1-p^{-\sigma})^{-n}=\zeta(\sigma)^n\)。这里的等式由正整数的素因数分解得到，且 \(\sum_k k^{-\sigma}\) 收敛。扩大素理想的有限集，便知原级数在 \(\operatorname{Re}s=\sigma\) 上绝对收敛，所以对复数 \(s\) 也能按素理想分解重排，得到 Euler 乘积。对 \(\sigma\ge1+\varepsilon\) 可统一用 \(\zeta_K(1+\varepsilon)\) 的级数控制，故和函数全纯。
+
+	用 \(-\log(1-z)=\sum_{j\ge1}z^j/j\) 逐因子展开。因为 \(\sum_{\mathfrak p}(\mathrm N\mathfrak p)^{-\sigma}<\infty\)，且 \((\mathrm N\mathfrak p)^{-\sigma}\le2^{-\sigma}\)，得到绝对且局部一致收敛的解析函数
+	\begin{equation}\label{n1:eq:dedekind-log-euler}
+		\sum_{\mathfrak p}\sum_{j\ge1}\frac{(\mathrm N\mathfrak p)^{-js}}{j}.
+	\end{equation}
+	对这个和取指数所得正是 Euler 乘积，所以 \(\zeta_K\) 在此处没有零点。下文将式~\eqref{n1:eq:dedekind-log-euler}的和记为 \(\log\zeta_K(s)\)，它在实轴 \(s>1\) 上取实值。
+\end{proof}
+
+\begin{example}\label{n1:exm:gaussian-euler-factors}
+	令 \(K=\mathbb Q(i)\)，写 \(T=p^{-s}\)。在 \(p=5\) 处，Euler 因子是 \((1-T)^{-2}=1+2T+3T^2+\cdots\)。三个范数为 \(25\) 的理想分别是两个上方素理想的平方与它们的积。在 \(p=3\) 处，因子是 \((1-T^2)^{-1}\)，只有偶数次幂出现。在 \(p=2\) 处，唯一的上方素理想为 \((1+i)\)，剩余次数为 \(1\)，故因子为 \((1-T)^{-1}\)。\(T\) 的幂反映剩余次数，分歧指数已经计入 \(p\) 在整数环中的分解。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 893 行。
+\subsection{部分求和与非负系数级数}
+\label{n1:subsec:1801:02}
+
+把相同范数的项合并，可将理想级数写作 \(F(s)=\sum_{k\ge1}a_k k^{-s}\)。这类级数称为\term[dirichletjishu]{Dirichlet 级数}[Dirichlet series]。令 \(A(x)=\sum_{k\le x}a_k\)。对 \(X\ge1\)，把 \(k^{-s}=X^{-s}+s\int_k^X t^{-s-1}\,\mathrm{d}t\) 代入有限和，得到
+\begin{equation}\label{n1:eq:dirichlet-partial-summation}
+	\sum_{k\le X} a_k k^{-s}=A(X)X^{-s}
+		+s\int_1^X A(t)t^{-s-1}\,\mathrm{d}t.
+\end{equation}
+这里的 \(a_k\) 可为复数。非负系数另有一个重要性质：把实轴上的收敛区间与发散区间分开的点，必是和函数的奇点。
+
+\begin{lemma}[Landau]\label{n1:lem:landau-positive-series}
+	设 \(a_k\ge0\)，级数 \(F(s)=\sum_{k\ge1}a_k k^{-s}\) 有有限的实收敛横坐标 \(\beta\)，即 \(\beta\) 是使 \(\sum_k a_k k^{-\sigma}<\infty\) 的实数 \(\sigma\) 的下确界。则 \(F\) 不能全纯延拓到点 \(\beta\) 的邻域。
+\end{lemma}
+\begin{proof}
+	若能在 \(|s-\beta|<r\) 全纯延拓，取 \(\sigma_0=\beta+r/4\)。以 \(\sigma_0\) 为中心的 Taylor 级数至少在半径 \(r/2\) 内收敛，因为该圆盘落在原延拓圆盘内。取 \(r/4<h<r/2\)。在 \(\sigma_0\) 处逐项求导合法：对于每个固定的导数阶数 \(j\)，因子 \((\log k)^j\) 可由任意正次幂 \(k^\varepsilon\) 乘一个常数控制，取 \(0<\varepsilon<(\sigma_0-\beta)/2\)，则在 \(|s-\sigma_0|<\varepsilon\) 中，导数级数由 \(\sum_k a_k k^{-(\sigma_0-2\varepsilon)}\) 的常数倍控制。将导数代入 Taylor 公式，得到
+	\[
+		F(\sigma_0-h)
+		=\sum_{j\ge0}\frac{h^j}{j!}\sum_{k\ge1}a_k k^{-\sigma_0}(\log k)^j
+		=\sum_{k\ge1}a_k k^{-(\sigma_0-h)} .
+	\]
+	换序成立是因为各项均非负。左边有限，右边却在 \(\sigma_0-h<\beta\) 处收敛，与 \(\beta\) 的定义矛盾。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 894 行。
+\subsection{\texorpdfstring{\(s=1\)}{s=1} 附近的解析延拓}
+\label{n1:subsec:1801:03}
+
+\begin{lemma}\label{n1:lem:counting-dirichlet-continuation}
+	设 \(F(s)=\sum_{k\ge1}a_k k^{-s}\) 在 \(\operatorname{Re}s>1\) 绝对收敛。若 \(A(x)=c x+O(x^\theta)\)，其中 \(0\le\theta<1\)，则 \(F(s)-c/(s-1)\) 全纯延拓至 \(\operatorname{Re}s>\theta\)。当 \(c\ne0\) 时，\(F\) 在 \(1\) 处有一阶极点，留数为 \(c\)。
+\end{lemma}
+\begin{proof}
+	令 \(E(x)=A(x)-cx\)。对 \(\operatorname{Re}s>1\) 有 \(A(X)X^{-s}=O(X^{1-\operatorname{Re}s})\to0\)。在式~\eqref{n1:eq:dirichlet-partial-summation}中令 \(X\to\infty\)，得到
+	\[
+		F(s)=\frac{cs}{s-1}+s\int_1^\infty E(t)t^{-s-1}\,\mathrm{d}t .
+	\]
+	对 \(\operatorname{Re}s>\theta\) 的每个紧子集，取 \(\eta>0\) 使其实部至少为 \(\theta+\eta\)。积分尾部的绝对值由常数倍的 \(\int_X^\infty t^{-1-\eta}\,\mathrm{d}t\) 控制。截断积分关于 \(s\) 全纯，局部一致极限也全纯，而 \(cs/(s-1)=c+c/(s-1)\)。这就给出所求延拓。
+\end{proof}
+
+例如在 \(K=\mathbb Q\) 上，\(A(x)=\lfloor x\rfloor=x+O(1)\)，所以 \(\zeta(s)\) 在 \(1\) 处的留数是 \(1\)。若计数分成若干类，且各类的计数均为 \(cx+O(x^\theta)\)，其中 \(c\) 相同且 \(0\le\theta<1\)，则任意两个相应级数的差在 \(1\) 处全纯。\secref{n1:sec:1802}将给出理想类计数所需的误差界。
+
+\ProseParagraphBreak
+
+还要用到极点对实对数的影响。若 \(F(s)\) 在 \(1\) 有一阶极点，留数 \(c>0\)，且 \(F(\sigma)>0\) 对实数 \(\sigma>1\) 成立，则 \((\sigma-1)F(\sigma)\to c\)，故
+\begin{equation}\label{n1:eq:pole-log-near-one}
+	\log F(\sigma)=\log\frac1{\sigma-1}+\log c+o(1)
+	\qquad(\sigma\downarrow1).
+\end{equation}
+若 \(L\) 在 \(\operatorname{Re}s>1\) 上已有 Euler 乘积给出的全纯对数，\(L\) 还可全纯延拓至 \(1\) 的邻域且 \(L(1)\ne0\)，则在以 \(1\) 为中心的一个小圆盘内可写成 \(L(1)(1+u(s))\)，其中 \(|u(s)|<1/2\)。选定 \(\log L(1)\) 后，\(\log(1+u)\) 的幂级数便给出一个有界的局部对数。它与右半平面上由 Euler 乘积给出的对数在相交的小半圆盘上相差一个固定的 \(2\pi i\) 的整数倍。因此，当 \(s\) 沿实轴从右趋于 \(1\) 时，由 Euler 乘积确定的对数也有界。
+
+% 纲要位置：数论计划纲要.md，第 895 行。
+\subsection{极点与密度的初步联系}
+\label{n1:subsec:1801:04}
+
+若在式~\eqref{n1:eq:dedekind-log-euler}中令实参数 \(\sigma\downarrow1\)，所有素理想的二次及更高次幂加在一起只贡献有界项。事实上，
+\[
+	\sum_{\mathfrak p}\sum_{j\ge2}
+		\frac{1}{j(\mathrm N\mathfrak p)^{j\sigma}}
+	\le 2\sum_{\mathfrak p}(\mathrm N\mathfrak p)^{-2}<\infty
+	\qquad(\sigma>1).
+\]
+最后的和由 \(\zeta_K(2)\) 控制。于是只要知道 \(\zeta_K\) 在 \(1\) 处有正留数的一阶极点，式~\eqref{n1:eq:pole-log-near-one} 就给出
+\begin{equation}\label{n1:eq:sum-prime-reciprocals}
+	\sum_{\mathfrak p}(\mathrm N\mathfrak p)^{-\sigma}
+	=\log\frac1{\sigma-1}+O(1).
+\end{equation}
+例如在有理数域上，这已经由 \(\lfloor x\rfloor=x+O(1)\) 得到。\(\sum_p p^{-\sigma}\) 的发散主项与 \(\zeta(s)\) 的极点由此联系起来。
+
+\begin{definition}\label{n1:def:prime-dirichlet-density}
+	设 \(S\) 是数域 \(K\) 的一个非零素理想集合。若极限存在，称
+	\[
+		\delta_K(S)=\lim_{\sigma\downarrow1}
+		\frac{\sum_{\mathfrak p\in S}(\mathrm N\mathfrak p)^{-\sigma}}
+		     {\log(1/(\sigma-1))}
+	\]
+	为 \(S\) 的\term[dirichletmidu]{Dirichlet 密度}[Dirichlet density]。
+\end{definition}
+增删有限个素理想只使分子改变一个有界量，因而不影响密度。下一步是证明各数域确有式~\eqref{n1:eq:sum-prime-reciprocals}所需的极点，并算出其留数。

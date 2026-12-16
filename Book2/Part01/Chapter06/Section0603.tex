@@ -1,0 +1,189 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 6.3 局部 \(\zeta\) 积分
+% 纲要位置：数论计划纲要.md，第 1534 行。
+
+\section{局部 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 积分}
+\label{n2:sec:0603}
+
+Riemann \(\zeta\) 的 Euler 因子 \((1-p^{-s})^{-1}\) 把 \(1,p,p^2,\ldots\) 的贡献相加。在 \(\mathbb Q_p\) 中，\(p^j\) 和所有 \(p^j u\)（\(u\in\mathbb Z_p^\times\)）的绝对值都等于 \(p^{-j}\)。因此可以用整个赋值为 \(j\) 的集合来代表 Euler 因子展开式中的 \(p^{-js}\) 这一项（\(j\ge0\)）。
+
+\ProseParagraphBreak
+
+单位球去掉原点后，恰好由 \(p^j\mathbb Z_p^\times\)（\(j\ge0\)）这些壳层组成，每层的乘法体积都是 \(1\)。因此，当 \(\Re s>0\) 时，在这些壳层的并集上对 \(|x|_p^s\) 作乘法积分就能得到上述 Euler 因子。若再乘上一个在单位上非平凡的特征，每层内的特征平均都是零。为了让积分保留这个特征的信息，可以换用一个在单位上取共轭特征值的测试函数。原积分中这两个特征值相乘为 \(1\)，但求 Fourier 变换之后会出现有限 Gauss 和。
+
+% 纲要位置：数论计划纲要.md，第 1536 行。
+\subsection{局部 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 积分的收敛}
+\label{n2:subsec:0603:01}
+
+令 \(F\) 为非 Archimedes 局部域、\(\mathbb R\) 或 \(\mathbb C\)，用 \(\|x\|_F\) 表示乘以 \(x\) 对加法测度的伸缩率。特别地，对复数 \(z\)，\(\|z\|_{\mathbb C}=|z|^2\)，右端取通常的复模。\(F^\times\) 上取值于 \(\mathbb C^\times\) 的连续群同态称为\term[zhuntezheng]{准特征}[quasicharacter]。在非 Archimedes 情形，\(F^\times=\pi^{\mathbb Z}\times\mathcal O^\times\)；在实、复情形，\(F^\times\) 是正实乘法群与符号群或单位圆的直积。准特征在紧因子上的模恒为 \(1\)，因为 \(\mathbb R_{>0}\) 的紧子群只有 \(\{1\}\)。在 \(\pi^{\mathbb Z}\) 上，它的模由 \(\pi\) 处的值 \(q^{-b}\) 决定；在正实半轴上，取对数便知它的模是 \(\|x\|_F\) 的某个实幂。于是任一准特征都可写作 \(\chi(x)\|x\|_F^b\)，其中 \(b\in\mathbb R\)，\(\chi\) 是模恒为 \(1\) 的特征，即酉特征。以下把 \(b\) 并入复变量 \(s\)。
+
+\ProseParagraphBreak
+
+对 \(\phi\in\mathcal S(F)\) 及酉特征 \(\chi\)，定义\term[jubuzetajifen]{局部 \(\zeta\) 积分}[local zeta integral]
+\begin{equation}\label{n2:eq:local-tate-integral}
+ Z(\phi,\chi,s)=\int_{F^\times}\phi(x)\chi(x)\|x\|_F^s\,\mathrm d^\times x
+ \qquad(\Re s>0).
+\end{equation}
+\symidx{\(Z(\phi,\chi,s)\)：局部 \(\zeta\) 积分}有限位置将 \(\mathcal O^\times\) 的乘法体积取为 \(1\)；实位置用 \(\mathrm dx/|x|\)，复位置用 \(2\,\mathrm dx\,\mathrm dy/(\pi|z|^2)\)，其中 \(z=x+iy\)。
+
+\ProseParagraphBreak
+
+在有限位置，写 \(\mathcal O\) 为整数环，\(\mathfrak p=\pi\mathcal O\) 为极大理想，\(q=|\mathcal O/\mathfrak p|\)。按赋值分层，每层的乘法体积都是 \(1\)。支撑紧致给出整数 \(j_0\)，使 \(v(x)<j_0\) 时 \(\phi(x)=0\)。于是绝对积分由 \(\|\phi\|_\infty\sum_{j\ge j_0}q^{-j\Re s}\) 控制。实、复位置在原点附近分别用 \(\int_0^1r^{\Re s-1}\,\mathrm dr\) 和 \(\int_0^1r^{2\Re s-1}\,\mathrm dr\) 控制，无穷远处则由 Schwartz 衰减保证收敛。这些控制在 \(\Re s>0\) 的紧集上仍容许加入任意固定次的对数幂，故式\eqref{n2:eq:local-tate-integral}在此半平面全纯。
+
+% 纲要位置：数论计划纲要.md，第 1537 行。
+\subsection{有限位置的 Euler 因子}
+\label{n2:subsec:0603:02}
+
+在有限位置，若 \(\chi\) 在 \(\mathcal O^\times\) 上恒为 \(1\)，称其为\term[weifenqichengfatezheng]{未分歧乘法特征}[unramified multiplicative character]。此时 \(\chi\) 由 \(\alpha=\chi(\pi)\) 唯一确定，且 \(\alpha\) 与统一化元的选择无关。取 \(\phi_0=\mathbf1_{\mathcal O}\)，每个非负壳层给出 \((\alpha q^{-s})^j\)，从而
+\begin{equation}\label{n2:eq:local-tate-unramified}
+ Z(\mathbf1_{\mathcal O},\chi,s)
+   =(1-\alpha q^{-s})^{-1}=:L(s,\chi).
+\end{equation}
+这个有理式给出了该局部 \(L\) 因子的亚纯延拓。若 \(\chi\) 在单位群上非平凡，则称其为分歧特征，约定 \(L(s,\chi)=1\)。
+
+\ProseParagraphBreak
+
+对一般 \(\phi\)，取 \(J\) 使它在 \(\pi^J\mathcal O\) 上恒等于 \(\phi(0)\)。当 \(\chi\) 未分歧时，\(j\ge J\) 的贡献为 \(\phi(0)(\alpha q^{-s})^J L(s,\chi)\)；当 \(\chi\) 分歧时，这些壳层的贡献全为零，因为单位群上的非平凡特征积分为零。其余只有有限多个壳层，各给出常数乘 \(q^{-js}\)。因此在有限位置，\(Z(\phi,\chi,s)/L(s,\chi)\) 总是 \(q^{-s}\) 的 Laurent 多项式。
+
+% 纲要位置：数论计划纲要.md，第 1538 行。
+\subsection{分歧导子与测试函数}
+\label{n2:subsec:0603:03}
+
+记 \(U_0=\mathcal O^\times,\ U_n=1+\mathfrak p^n\)（\(n\ge1\)）。由连续性，某个 \(U_n\) 的像落在单位圆中 \(1\) 的充分小的开弧内。因为这个开弧不含非平凡子群，\(\chi\) 在该 \(U_n\) 上平凡。使 \(\chi|_{U_n}=1\) 的最小非负整数 \(n\) 称为 \(\chi\) 的\term[chengfatezhengdaozizhishu]{导子指数}[conductor exponent]。设 \(n>0\)，将 \(\overline{\chi}\) 限制到单位群并在其外取零，得到局部常值紧支函数
+\[
+ \phi_\chi(x)=\overline{\chi(x)}\,\mathbf1_{\mathcal O^\times}(x)
+ \quad(x\ne0),\qquad \phi_\chi(0)=0 .
+\]
+在单位群上，\(\overline{\chi(x)}\chi(x)=1\) 且 \(\|x\|_F^s=1\)，所以积分就是单位群的乘法体积 \(1\)。
+
+\ProseParagraphBreak
+
+取非平凡加法特征 \(\psi\)，写 \(\mathcal O^\perp=\mathfrak p^{-d}\)，即取 \(d=-c\)，其中 \(c\) 是\secref{n2:sec:0601}中的加法导子指数。一般的 \(d\) 可以为负。Fourier 核取 \(\overline{\psi(xy)}\)，式\eqref{n2:eq:tate-selfdual-ball-volume}给出 \(\operatorname{vol}(\mathcal O)=q^{-d/2}\)。置 \(c_\chi=\pi^{n+d}\)，记
+\[
+ G(\chi,\psi;c_\chi)=
+ \sum_{u\in(\mathcal O/\mathfrak p^n)^\times}
+       \overline{\chi(u)}\,\overline{\psi(u/c_\chi)} .
+\]
+把单位代表 \(u\) 换成 \(u'\equiv u\bmod\mathfrak p^n\) 时，\(u'/u\in U_n\)，且 \((u'-u)/c_\chi\in\mathfrak p^{-d}\)，故两种特征的取值都不变。下面证明
+\begin{equation}\label{n2:eq:local-tate-gauss-transform}
+ \widehat{\phi_\chi}(v/c_\chi)
+     =q^{-n-d/2}\chi(v)G(\chi,\psi;c_\chi)
+         \quad(v\in\mathcal O^\times),\qquad
+ \operatorname{supp}\widehat{\phi_\chi}=c_\chi^{-1}\mathcal O^\times .
+\end{equation}
+事实上，\(\phi_\chi\) 在每个模 \(\mathfrak p^n\) 的加法陪集上恒定；若 \(v_F(y)<-n-d\)，对每个陪集积分都因加法特征非平凡而消失。若 \(y=0\) 或 \(v_F(y)>-n-d\)，取 \(h\in U_{n-1}\) 使 \(\chi(h)\ne1\)。在单位群上，\((h-1)xy\) 的赋值至少为 \((n-1)+v_F(y)\ge-d\)（\(y=0\) 时差为零），故将 \(x\) 换成 \(hx\) 不改变 \(\psi(xy)\)，却使乘法特征多出非平凡因子，积分只能为零。余下 \(y=v/c_\chi\) 所在壳层，对每个单位类积分贡献其体积 \(q^{-n-d/2}\) 乘以被积函数值，用 \(u\mapsto vu\) 换元即得所列变换值。
+
+\ProseParagraphBreak
+
+要算出这个壳层上变换值的模长，可以在有限加法群 \(\mathcal O/\mathfrak p^n\) 上用 Parseval 等式。配对 \((u,v)\mapsto\psi(uv/c_\chi)\) 非退化，因为使所有 \(u\in\mathcal O\) 都给出 \(1\) 的 \(v\) 正好属于 \(c_\chi\mathfrak p^{-d}=\mathfrak p^n\)。在这个有限环上取单位处等于 \(\bar\chi\)、非单位处等于零的函数。由上一段的计算，变换在非单位频率处为零，在每个单位频率处的模都等于 \(|G|\)。若 \(M=|(\mathcal O/\mathfrak p^n)^\times|\)，原函数的模平方和为 \(M\)，变换的模平方和为 \(M|G|^2\)。两者相差群阶 \(q^n\)，于是 \(M|G|^2=q^nM\)，故 \(|G|=q^{n/2}\)。这也说明 \(\widehat{\phi_\chi}\) 在整个 \(c_\chi^{-1}\mathcal O^\times\) 上非零，从而得到式\eqref{n2:eq:local-tate-gauss-transform}中的支撑等式。
+
+% 纲要位置：数论计划纲要.md，第 1539 行。
+\subsection{局部函数方程}
+\label{n2:subsec:0603:04}
+
+实、复位置也可选出使 \(Z\) 直接给出局部 \(L\) 因子的测试函数。实位置写 \(\chi(x)=\operatorname{sgn}(x)^a|x|^{it}\)，其中 \(a=0,1\)；复位置写 \(\chi(z)=(z/|z|)^m \|z\|_{\mathbb C}^{it}\)，其中 \(m\in\mathbb Z\)，两处的 \(t\) 均为实数。这已列尽所有酉特征。实数的符号群只有两个特征，正实半轴的酉特征在对数坐标上是指数函数。单位圆的特征沿 \(\theta\mapsto e^{i\theta}\) 拉回后形如 \(e^{ib\theta}\)，由 \(2\pi\) 周期性知 \(b\in\mathbb Z\)。置
+\[
+ \Gamma_{\mathbb R}(w)=\pi^{-w/2}\Gamma(w/2),\qquad
+ \Gamma_{\mathbb C}(w)=2(2\pi)^{-w}\Gamma(w).
+\]
+实处选 \(h(x)=x^a e^{-\pi x^2}\)。复处令 \(l=|m|\)，若 \(m\ge0\) 则 \(P_m(z)=\bar z^l\)，若 \(m<0\) 则 \(P_m(z)=z^l\)，取 \(h(z)=P_m(z)e^{-2\pi|z|^2}\)。实处把正负半轴相加、令 \(u=\pi x^2\)，复处积分掉角度并令 \(u=2\pi r^2\)，便有
+\begin{equation}\label{n2:eq:local-tate-archimedean}
+ Z(h,\chi,s)=L(s,\chi)=
+ \begin{cases}
+  \Gamma_{\mathbb R}(s+it+a),&F=\mathbb R,\\
+  \Gamma_{\mathbb C}(s+it+l/2),&F=\mathbb C.
+ \end{cases}
+\end{equation}
+复处角度消去后，积分为 \(4\int_0^\infty e^{-2\pi r^2}r^{2(s+it)+l}\,\mathrm dr/r\)，这也解释了复 \(\Gamma\) 因子前的常数 \(2\)。
+
+\ProseParagraphBreak
+
+取 \(\psi_{\mathbb R}(x)=e^{2\pi i x}\) 与 \(\psi_{\mathbb C}(z)=e^{2\pi i\operatorname{Tr}_{\mathbb C/\mathbb R}(z)}\)。由高斯变换，实处的 \(\widehat h=(-i)^a h\)；复处的 \(\widehat h(w)=(-i)^l P_{-m}(w)e^{-2\pi|w|^2}\)。后一式可从负号核 \(e^{-4\pi i(xu-yv)}\) 直接导出，其中 \(z=x+iy,\ w=u+iv\)。测度是 \(2\,\mathrm dx\,\mathrm dy\)，高斯变换成自身。乘以 \(\bar z\) 在变换后等于作用算子 \(-(\partial_u+i\partial_v)/(4\pi i)\)，它作用在高斯因子上相当于乘以 \(-iw\)。因 \((\partial_u+i\partial_v)w=0\)，再作用时无需对已产生的 \(w\) 的幂求导，故每次仍只多出因子 \(-iw\)。乘以 \(z\) 的计算将这里的 \(w\) 换成 \(\bar w\)。
+
+\begin{theoremdefinition}[Tate 局部函数方程]\label{n2:thm:local-tate-functional}
+ 设 \(F\) 为局部域，\(\psi\) 为 \(F\) 的非平凡连续加法特征，\(\chi\) 为 \(F^\times\) 的连续酉特征。Fourier 核取 \(\overline{\psi(xy)}\)，加法测度取相应的自对偶测度。对每个 \(\phi\in\mathcal S(F)\)，\(Z(\phi,\chi,s)/L(s,\chi)\) 延拓为整函数。存在唯一一个与 \(\phi\) 无关的处处非零整函数 \(\varepsilon(s,\chi,\psi)\)，使
+ \begin{equation}\label{n2:eq:local-tate-functional}
+ \frac{Z(\widehat\phi,\chi^{-1},1-s)}{L(1-s,\chi^{-1})}
+   =\varepsilon(s,\chi,\psi)\,
+       \frac{Z(\phi,\chi,s)}{L(s,\chi)} .
+ \end{equation}
+ 对上述标准实、复特征，它分别为 \((-i)^a,(-i)^{|m|}\)。在有限位置，
+ \begin{equation}\label{n2:eq:local-tate-epsilon-finite}
+ \begin{aligned}
+ \varepsilon(s,\chi,\psi)&=W(\chi,\psi)\,q^{(n+d)(1/2-s)},\\
+ W(\chi,\psi)&=
+ \begin{cases}
+ \chi(\pi)^d,&n=0,\\
+ \chi(\pi^{n+d})\,q^{-n/2}G(\chi,\psi;\pi^{n+d}),&n>0 ,
+ \end{cases}
+ \end{aligned}
+ \end{equation}
+ 其中 \(n\) 为乘法导子指数，\(\mathcal O^\perp=\mathfrak p^{-d}\)，且 \(|W(\chi,\psi)|=1\)。
+ 函数 \(\varepsilon(s,\chi,\psi)\) 称为\term[jubuepsilon]{局部 \(\varepsilon\) 因子}[local epsilon factor]。\symidx{\(\varepsilon(s,\chi,\psi)\)：局部函数方程的因子}
+\end{theoremdefinition}
+\begin{proof}
+ 先在 \(0<\Re s<1\) 内选上述特定测试函数 \(h\)，使 \(Z(h,\chi,s)=L(s,\chi)\)。无穷位置先用标准加法特征。\(\chi^{-1}\) 的参数在实处为 \((a,-t)\)，在复处为 \((-m,-t)\)，所以上面的变换式给出的正是对偶特征的测试函数乘以 \((-i)^a\) 或 \((-i)^{|m|}\)。
+
+  有限位置若 \(n=0\)，有 \(\widehat{\mathbf1_{\mathcal O}}=q^{-d/2}\mathbf1_{\pi^{-d}\mathcal O}\)，将 \(x=\pi^{-d}u\) 代入对偶积分，得到 \(\chi(\pi)^d q^{d(1/2-s)} L(1-s,\chi^{-1})\)。若 \(n>0\)，取 \(h=\phi_\chi\)，式\eqref{n2:eq:local-tate-gauss-transform}将对偶积分限制在 \(x=v/c_\chi\)。变换中的 \(\chi(v)\) 与 \(\chi^{-1}(x)\) 的单位部分抵消，余下
+ \[
+   q^{-n-d/2}G(\chi,\psi;c_\chi)\,\chi(c_\chi)\,q^{(n+d)(1-s)} ,
+ \]
+ 这就是式\eqref{n2:eq:local-tate-epsilon-finite}。三种位置的特定测试函数都满足式\eqref{n2:eq:local-tate-functional}。
+
+ 接下来要证明，用别的测试函数也会得到同一个因子。比较 \(Z(\phi,\chi,s)Z(\widehat h,\chi^{-1},1-s)\) 与交换 \(\phi,h\) 后的乘积。先展开前一个乘积，令第一个积分变量 \(x=uy\)，其中 \(y\) 是第二个积分变量。于是 \(\chi(x)\chi^{-1}(y)=\chi(u)\)，而 \(\|x\|_F^s\|y\|_F^{1-s}=\|u\|_F^s\|y\|_F\)。把 \(\|y\|_F\mathrm d^\times y\) 换成 \(\mathrm dy\) 的常数倍，原乘积就等于该常数乘
+ \[
+ \int_{F^\times}\chi(u)\|u\|_F^s
+       \left(\int_F\phi(uy)\widehat h(y)\,\mathrm dy\right)\mathrm d^\times u.
+ \]
+ 原乘积的绝对积分有限，故此换元及分层积分成立。对固定 \(u\)，由 Fourier 核的对称性，内积分可写为
+ \[
+ \|u\|_F^{-1}\int_F\widehat\phi(z/u)h(z)\,\mathrm dz
+    =\int_F\widehat\phi(y)h(uy)\,\mathrm dy.
+ \]
+ 先展开 \(\widehat h(y)\)，由 \(\phi(u\,\cdot)\) 与 \(h\) 可积，可以换序。对固定的 \(z\)，令 \(x=uy\) 就得到 \(\|u\|_F^{-1}\widehat\phi(z/u)\)；接着令 \(z=uy\) 恢复成右端。这正好交换了 \(h,\phi\) 的地位。还原乘积便得
+ \[
+ Z(\phi,\chi,s)Z(\widehat h,\chi^{-1},1-s)
+   =Z(h,\chi,s)Z(\widehat\phi,\chi^{-1},1-s).
+ \]
+ 代入特定 \(h\) 的结果，即得开带上的函数方程。这个 \(h\) 的归一化积分为 \(1\)，因此也确定了乘数。
+
+ 在 \(\Re s>0\) 上，\(Z(\phi,\chi,s)/L(s,\chi)\) 全纯，因为分母在此有限且非零。在 \(\Re s<1\) 上，对偶积分除以 \(L(1-s,\chi^{-1})\) 同样全纯。再除以上面算得的处处非零的 \(\varepsilon(s,\chi,\psi)\)，就与前一半平面在开带上相合。这两个半平面覆盖全平面，故得到所述整延拓和函数方程。无穷位置其他加法特征的情形由下面的换元式\eqref{n2:eq:local-tate-additive-change}归结到标准特征。
+\end{proof}
+
+若直接比较未除去局部 \(L\) 因子的两个 \(\zeta\) 积分，它们之间的乘数为
+\[
+ \gamma(s,\chi,\psi)=\varepsilon(s,\chi,\psi)
+       \frac{L(1-s,\chi^{-1})}{L(s,\chi)} .
+\]
+局部函数方程及上面所用的双积分恒等式还可参看\cite[定理~4.18、引理~4.22]{Poonen-Tate}。
+
+% 纲要位置：数论计划纲要.md，第 1540 行。
+\subsection{局部 \texorpdfstring{\(\varepsilon\)}{\NumberTheoryPdfEpsilon{}} 因子的归一化}
+\label{n2:subsec:0603:05}
+
+取 \(b\in F^\times\)，置 \(\psi_b(x)=\psi(bx)\)。设 \(\mathrm dx\) 是 \(\psi\) 的自对偶测度。若对 \(\psi_b\) 先用测度 \(c\,\mathrm dx\)（\(c>0\)），则变换为 \(T_b\phi(y)=c\,\widehat\phi_\psi(by)\)。再变换一次并令 \(z=by\)，得
+\[
+ T_b^2\phi(x)
+   =c^2\|b\|_F^{-1}\int_F\widehat\phi_\psi(z)
+                  \overline{\psi(xz)}\,\mathrm dz
+   =c^2\|b\|_F^{-1}\phi(-x).
+\]
+因此 \(\psi_b\) 的自对偶测度为 \(\|b\|_F^{1/2}\mathrm dx\)，变换为 \(\widehat\phi_{\psi_b}(y)=\|b\|_F^{1/2}\widehat\phi_\psi(by)\)。在对偶 \(\zeta\) 积分中令 \(z=by\)，有
+\begin{equation}\label{n2:eq:local-tate-additive-change}
+ \varepsilon(s,\chi,\psi_b)
+   =\chi(b)\|b\|_F^{s-1/2}\varepsilon(s,\chi,\psi).
+\end{equation}
+这也给出实、复位置任意非平凡加法特征的局部因子，因为每个非平凡连续加法特征都唯一地由标准特征这样得到。在有限位置，\(\mathcal O\) 的消去子群由 \(\mathfrak p^{-d}\) 变为 \(b^{-1}\mathfrak p^{-d}=\mathfrak p^{-d-v_F(b)}\)，故参数 \(d\) 变为 \(d+v_F(b)\)，与式\eqref{n2:eq:local-tate-epsilon-finite}中的幂次一致。
+
+\ProseParagraphBreak
+
+单独把 Fourier 积分的加法测度乘以 \(A>0\)，同时保持 \(\psi\) 不变，则变换本身及其在函数方程左端的积分都乘以 \(A\)，故等式中的乘数也变为原来的 \(A\) 倍。若 \(A\ne1\)，此时的加法测度已不再自对偶。单独把乘法测度乘以 \(B>0\)，两端的 \(\zeta\) 积分同乘 \(B\)，其比值不变。
+
+\begin{example}\label{n2:exm:tate-three-epsilon}
+ 取 \(F=\mathbb Q_3\)，取标准特征 \(\psi(x)=e^{-2\pi i\{x\}_3}\)，其中 \(\{x\}_3\) 是 \(3\) 进小数部分。令 \(\chi(3)=1\)，在单位群取模 \(3\) 的非主二次特征。此时 \(n=1,d=0\)，且
+ \[
+ G(\chi,\psi;3)=e^{2\pi i/3}-e^{4\pi i/3}=i\sqrt3,\qquad
+ \varepsilon(s,\chi,\psi)=i\,3^{1/2-s}.
+ \]
+  实位置的符号特征在标准核下给出 \(-i\)。两处都用标准特征时，两个相位相乘为 \(i(-i)=1\)，与模 \(3\) 奇二次特征的整体根数相合。若单独把 \(3\) 处的加法特征改为 \(\psi(-x)\)，因 \(\chi(-1)=-1\)，该处的相位就从 \(i\) 变为 \(-i\)。
+\end{example}

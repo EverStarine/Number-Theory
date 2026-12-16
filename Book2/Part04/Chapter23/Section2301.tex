@@ -1,0 +1,98 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2182 至 2187 行。
+
+\section{有理逼近集的测度}
+\label{n2:sec:2301}
+
+固定分母 \(q\)，相邻的 \(a/q\) 相距 \(1/q\)。规定允许的误差之后，每个分数附近就有一个区间，区间内的点都能用这个分数逼近。让 \(q\) 依次取 \(1,2,3,\ldots\)，就得到一层又一层的区间。一个点能用无穷多个不同的分母达到所要求的精度，意思是无论舍去前面多少层，余下的区间仍能覆盖这个点。
+
+\subsection{有理邻域的上极限集}
+\label{n2:subsec:2301:01}
+
+以 \([0,1)\) 表示圆周 \(\mathbb R/\mathbb Z\)，用 \(\lambda\) 表示总长为一的 Lebesgue 测度。本章分母都取正整数。说一个性质对几乎每个点成立，是说例外点组成 Lebesgue 零测集；一个集合在单位区间内有满测度，是说它的测度为 \(1\)。记 \(\|u\|=\min_{m\in\mathbb Z}|u-m|\)。给定函数 \(\psi:\mathbb N\to[0,\infty)\)，设
+\[
+ A_q(\psi)=\{x\in[0,1):\|qx\|<\psi(q)\}.
+\]
+如果某个整数 \(a\) 满足 \(|qx-a|<\psi(q)\)，将不等式除以 \(q\)，就得到 \(|x-a/q|<\psi(q)/q\)。所以分母 \(q\) 所对应的邻域半径是 \(\psi(q)/q\)。在圆周上只需让 \(a\) 遍历模 \(q\) 的剩余类，不要求 \(a,q\) 互素。例如章首的误差 \(q^{-3}\) 对应于 \(\psi(q)=q^{-2}\)。
+
+\ProseParagraphBreak
+
+属于无穷多个 \(A_q(\psi)\) 的点组成这些集合的\term[shangjixianji]{上极限集}[limit superior of sets]，记为
+\begin{equation}\label{n2:eq:2301:limsup}
+ W(\psi)\coloneqq\limsup_{q\to\infty}A_q(\psi)
+       =\bigcap_{m=1}^{\infty}\ \bigcup_{q\ge m} A_q(\psi).
+\end{equation}
+\symidx{\(W(\psi)\)：有理逼近的上极限集}
+右端表示无论从哪个 \(m\) 起算，都还有一个 \(q\ge m\) 可用。比如 \(\psi(q)>0\) 对一切 \(q\) 成立时，每个有理数 \(a/b\in[0,1)\)（\(b>0\)）都属于 \(W(\psi)\)，因为分母可以依次取为 \(b,2b,3b,\ldots\)。这些分母表示的是同一个有理数。\secref{n2:sec:2303}将要求每个逼近分数本身既约。
+
+\ProseParagraphBreak
+
+当 \(0\le\psi(q)\le1/2\) 时，同一层中相邻中心相距 \(1/q\)，各条开弧互不重叠，总长度为 \(q\cdot2\psi(q)/q=2\psi(q)\)。在 \(\psi(q)=1/2\) 时只漏掉 \((2a+1)/(2q)\)（\(0\le a<q\)）这 \(q\) 个中点；若 \(\psi(q)>1/2\)，整圆都被覆盖。因此在全部情形下都有 \(\lambda(A_q(\psi))=\min(1,2\psi(q))\)。
+
+\subsection{Borel–Cantelli 引理的收敛方向}
+\label{n2:subsec:2301:02}
+
+若所有层的长度加起来有限，越往后的层所能覆盖的总长度就越小。下面是\term[BorelCantelliyinli]{Borel--Cantelli 引理}[Borel--Cantelli lemma]的收敛部分。\footnote{埃米尔·博雷尔（Émile Borel，1871--1956），法国数学家，研究了实数的数字展开和测度。弗朗切斯科·保罗·坎泰利（Francesco Paolo Cantelli，1875--1966），意大利数学家，研究了随机变量的收敛。}
+
+\begin{lemma}[Borel--Cantelli]\label{n2:lem:2301:bc}
+ 设 \(E_j\subseteq[0,1)\) 可测。若 \(\sum_{j\ge1}\lambda(E_j)<\infty\)，则 \(\lambda(\limsup_j E_j)=0\)。
+\end{lemma}
+\begin{proof}
+ 对每个 \(m\)，上极限集都包含在 \(\bigcup_{j\ge m}E_j\) 中。因此它的测度至多为 \(\sum_{j\ge m}\lambda(E_j)\)。这个非负项级数收敛，其尾和趋于零，结论随之成立。
+\end{proof}
+
+取 \(E_q=A_q(\psi)\)，由 \(\lambda(E_q)\le2\psi(q)\) 可知，当 \(\sum_q\psi(q)\) 收敛时，\(\lambda(W(\psi))=0\)。这个估计只把各层的长度相加，允许区间任意重叠。若长度之和发散，重叠情形就会影响结论。例如 \(E_j=(0,1/j)\) 的长度组成调和级数，但每个正数都只在有限个 \(E_j\) 中，零也不在这些开区间里，因此上极限集为空。要从总长度的发散推出正测度，需要再估计各层之间的交集。
+
+\subsection{覆盖的二阶矩估计}
+\label{n2:subsec:2301:03}
+
+取 \(\psi(2)=\psi(4)=1/8\)。这两层的长度均为 \(1/4\)。模 \(1\) 计，公共中心是 \(0,1/2\)，分母 \(4\) 的另外两个中心离分母 \(2\) 的网格都有 \(1/4\)，超过两层的半径之和。因而交集只有公共中心处的两条小弧，每条半径为 \(1/32\)，总长为 \(1/8\)。若直接乘两层的长度，只得 \(1/16\)，可见重现的中心会改变估计。
+
+\ProseParagraphBreak
+
+一般地，给分母 \(m,n\) 的每个中心分别取半径 \(r=\psi(m)/m,\ s=\psi(n)/n\)。设 \(g=(m,n)\)。若两条弧相交，中心之差 \(a/m-b/n\) 模 \(1\) 到零的距离就不超过 \(r+s\)。这些差正好遍历间距 \(g/(mn)\) 的网格，每个差出现 \(g\) 次。事实上，从 \(\mathbb Z/m\mathbb Z\times\mathbb Z/n\mathbb Z\) 到 \(\mathbb Z/(mn)\mathbb Z\) 的同态 \((a,b)\mapsto an-bm\) 的像由 \(m,n\) 生成，即由 \(g\) 的所有倍数构成。因为像有 \(mn/g\) 个元素，而定义域按核的陪集分组，每个差恰有 \(g\) 个原像。
+
+\ProseParagraphBreak
+
+当 \(r+s<1/2\) 时，到零的距离不超过 \(r+s\) 的差落在一段长 \(2(r+s)\) 的弧上，至多包含 \(2(r+s)mn/g+1\) 个网格点。当 \(r+s\ge1/2\) 时，即使计入整个网格，其个数也不超过这个界。每对相交弧的交集长至多为 \(2\min(r,s)\)，用 \((r+s)\min(r,s)\le2rs\)，得到
+\[
+ \lambda(A_m(\psi)\cap A_n(\psi))
+ \le 8mnrs+2g\min(r,s).
+\]
+当 \(r\le1/(2m)\) 且 \(s\le1/(2n)\) 时，第一项正好是两层长度乘积的两倍。第二项保留了分母有公因子时同一中心可以重现的影响。\hyperref[n2:sec:2302]{下一节}会在每一批分母中先选取彼此分离的中心，以便在一个小区间里同时控制许多交集。
+
+\begin{lemma}\label{n2:lem:2301:second}
+ 设 \(E_m,\ldots,E_n\) 是可测集，且它们的测度之和为正。则
+ \[
+ \lambda\left(\bigcup_{j=m}^n E_j\right)
+ \ge \frac{\bigl(\sum_{j=m}^n\lambda(E_j)\bigr)^2}
+          {\sum_{i,j=m}^n \lambda(E_i\cap E_j)} .
+ \]
+\end{lemma}
+\begin{proof}
+ 令 \(S=\sum_{j=m}^n\mathbf1_{E_j}\)，并记这些集合的并为 \(U\)。则 \(\int S=\sum_j\lambda(E_j)\)，展开平方有 \(\int S^2=\sum_{i,j}\lambda(E_i\cap E_j)\)。在 \(\int S=\int\mathbf1_U S\) 上用 Cauchy--Schwarz 不等式并平方，得到 \((\int S)^2\le\lambda(U)\int S^2\)，即为所证。
+\end{proof}
+
+若对每个充分大的 \(m\)，都能选一个 \(n\ge m\) 使上式的右边至少为固定的 \(c>0\)，则 \(\bigcup_{j\ge m}E_j\) 的测度也至少为 \(c\)。这些并集随 \(m\) 增大而递减，且总测度至多为 \(1\)，取交后仍至少有 \(c\) 的测度。若上极限集在每个区间中所占的比例都有同一个正下界，下面的引理就把这个局部结论提高为满测度。
+
+\begin{lemma}\label{n2:lem:2301:local-full}
+ 设 \(E\subseteq(0,1)\) 可测，若存在与区间无关的常数 \(c>0\)，使每个开区间 \(I\subseteq(0,1)\) 都满足 \(\lambda(E\cap I)\ge c\lambda(I)\)，则 \(\lambda(E)=1\)。
+\end{lemma}
+\begin{proof}
+ 设补集 \(D=(0,1)\setminus E\) 有正测度。由 Lebesgue 测度的外正则性，可以用开集 \(O\subseteq(0,1)\) 包住 \(D\)，使 \(\lambda(O\setminus D)<c\lambda(D)\)。把 \(O\) 分解成至多可数个互不相交的开区间，在各区间上使用假设再相加，得到 \(\lambda(E\cap O)\ge c\lambda(O)\ge c\lambda(D)\)。但 \(E\cap O=O\setminus D\)，矛盾。
+\end{proof}
+
+\subsection{Liouville 数的有理逼近}
+\label{n2:subsec:2301:04}
+
+取 \(\psi(q)=q^{-2}\)。由前面的收敛结论，对几乎所有 \(x\)，只有有限多个正整数 \(q\) 能使某个分数 \(a/q\) 与 \(x\) 的距离小于 \(q^{-3}\)。若一个无理数 \(x\) 对每个整数 \(m\ge1\) 都能找到无穷多个正整数 \(q\)，各有相应整数 \(a\) 使 \(|x-a/q|<q^{-m}\)，就称 \(x\) 为\term[Liouvilleshu]{Liouville 数}[Liouville number]。这里也可以要求分数既约。若分母从 \(q\) 约成 \(d\)，误差上界 \(d^{-m}\) 至少和 \(q^{-m}\) 一样大。若约分后分母有界，则在 \(x\) 附近只能有有限多个有理中心，无法让它们与无理数 \(x\) 的距离趋于零。
+
+\ProseParagraphBreak
+
+下面用十进制小数逐项构造这样的数。令
+\[
+ \xi=\sum_{j=1}^{\infty}10^{-j!},\qquad
+ q_k=10^{k!},\qquad \frac{a_k}{q_k}=\sum_{j=1}^k10^{-j!}.
+\]
+因为自第 \(k+1\) 项起各指数至少逐次增加一，所以
+\(0<\xi-a_k/q_k<2\cdot10^{-(k+1)!}=2q_k^{-(k+1)}\)。若 \(\xi=a/b\) 为有理数，两个不同有理数之差至少为 \(1/(bq_k)\)，与这个上界对充分大的 \(k\) 矛盾。因此 \(\xi\) 无理。对每个固定的整数 \(m\ge1\)，只要 \(k\) 足够大，就有 \(|\xi-a_k/q_k|<q_k^{-m}\)，所以 \(\xi\) 是 Liouville 数。测度判据能估计具有某种逼近性质的点在整个区间中占多少，却不能据此排除一个指定实数具有这种性质。

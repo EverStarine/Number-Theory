@@ -1,0 +1,96 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 8.3 Mordell–Weil 群的算术不变量
+% 纲要位置：数论计划纲要.md，第 3113 行。
+
+\section{Mordell--Weil 群的算术不变量}
+\label{n3:sec:0803}
+
+\hyperref[n3:sec:0802]{上一节}已经算出 \(y^2=x^3-25x\) 的有理点群秩为一，并在求秩时用到了四个二挠点。曲线还会不会有别的有限阶点？在好素数处，阶与该素数互素的挠点在约化后仍各不相同，因此有限域上的点数可以限制有理挠点的个数。本节用这个办法找全挠点。
+
+\ProseParagraphBreak
+
+还要判断 \(P=(-4,6)\) 在自由部分中生成的子群有多大。比如，若 \(P\) 模挠点后只是某个生成元的三倍，用 \(P\) 算出的高度就是那个生成元高度的九倍。秩为 \(r>1\) 时，取 \(r\) 个模挠线性无关的点，将它们的高度和相互配对写成一个矩阵。它们在自由商中生成的子群的指数，也以平方的形式出现在行列式中。
+
+% 纲要位置：数论计划纲要.md，第 3115 行。
+% 纲要条目：约化对有理挠点的限制
+\subsection{约化对有理挠点的限制}
+\label{n3:subsec:0803:01}
+
+设 \(E\) 是数域 \(K\) 上的椭圆曲线，\(v\) 是剩余特征为 \(p\) 的好约化位置，剩余域记为 \(k_v\)。由\cref{n3:prop:good-prime-to-p-specialization}，约化在阶与 \(p\) 互素的挠点子群上是单射。因此对任一素数 \(\ell\ne p\)，\(E(K)\) 中 \(\ell\) 幂阶点组成的子群的阶，必整除 \(\#\widetilde E(k_v)\)。若还要限制 \(p\) 幂阶点，可以选另一个剩余特征不同的好约化位置。
+
+\begin{example}\label{n3:exm:five-torsion}
+  对 \(E:y^2=x^3-25x\)，判别式为 \(64\cdot25^3\)，所以 \(3,7\) 都是好素数。模三时 \(x^3-x\) 对每个 \(x\) 都为零，因此有三个纵坐标为零的点，连同 \(O\) 共四点。模七时，将 \(x=0,1,\ldots,6\) 代入 \(x^3-4x\)，得到
+  \(0,4,0,1,6,0,3\)。其中使右端为零的三个横坐标各给出一个点，\(4,1\) 各有两个平方根，其余值没有平方根。计入 \(O\)，共有八个点。模七的约化在三幂阶挠点上是单射，而八不被三整除，因此有理挠子群没有三幂阶的非零点。于是整个有理挠子群都能单射到模三的四点群。原来的方程上已经有四个二挠点，故
+  \[
+     E(\mathbb Q)_{\mathrm{tors}}=E(\mathbb Q)[2]
+           =\{O,(0,0),(5,0),(-5,0)\}.
+  \]
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3116 行。
+% 纲要条目：线性无关的高度判据
+\subsection{线性无关的高度判据}
+\label{n3:subsec:0803:02}
+
+给定 \(P_1,\ldots,P_s\in E(K)\)，在式~\eqref{n3:eq:elliptic-height-pairing}的归一化下，令 \(H=(\langle P_i,P_j\rangle)_{i,j}\)，其中 \(\langle P,P\rangle=\widehat h(P)\)。对整数列向量 \(a\)，展开配对可得
+\[
+       a^{\mathsf t}Ha=\widehat h\Bigl(\sum_i a_iP_i\Bigr).
+\]
+若某个非零整数向量 \(a\) 使 \(\sum_i a_iP_i\) 为挠点，该组合与每个 \(P_j\) 的配对都为零，因而 \(Ha=0\)。反过来，若这些点模挠线性无关，\subsecref{n3:subsec:0702:03}已利用 Northcott 有限性证明 \(H\) 在实数域上正定。因此只要能证明 \(\det H>0\)，就得到了秩的下界 \(s\)。
+
+\ProseParagraphBreak
+
+实际计算时，可用式~\eqref{n3:eq:canonical-height-truncation}分别估计 \(P_i\) 和 \(P_i+P_j\) 的高度，再把所得区间代入极化公式，界定每个矩阵元。按行列式的展开式进行区间加法和乘法，如果得到的下界严格大于零，就证明了线性无关。如果所得区间含零，这一次估计还不足以作出判断。对于单个点，这个判据只要求典范高度为正。例如，\(P=(-4,6)\) 不在\cref{n3:exm:five-torsion}列举的挠子群中，故 \(\widehat h(P)>0\)。
+
+% 纲要位置：数论计划纲要.md，第 3117 行。
+% 纲要条目：秩上下界的拼接
+\subsection{秩的上下界}
+\label{n3:subsec:0803:03}
+
+\begin{proposition}\label{n3:prop:selmer-rank-bound}
+ 对数域 \(K\) 上的椭圆曲线 \(E\) 和素数 \(\ell\)，记 \(r=\operatorname{rank}E(K)\)。则
+ \[
+ \dim_{\mathbb F_\ell}\operatorname{Sel}^{\ell}(E/K)
+   = r+\dim_{\mathbb F_\ell}E(K)[\ell]
+       +\dim_{\mathbb F_\ell}\operatorname{Sha}(E/K)[\ell].
+ \]
+\end{proposition}
+\begin{proof}
+ 在式~\eqref{n3:eq:selmer-multiplication-exact}中取 \(m=\ell\)。短正合列的三项都被 \(\ell\) 消去，因而是 \(\mathbb F_\ell\) 上的向量空间，中间一项的维数等于两端的维数之和。由有限生成性，自由部分模 \(\ell\) 的维数为 \(r\)。在有限挠子群上，乘 \(\ell\) 的核与余核同阶，并且都被 \(\ell\) 消去，故二者有相同的 \(\mathbb F_\ell\)-维数，这就得到公式。
+\end{proof}
+从 Selmer 群的维数中扣去有理 \(\ell\) 挠点的维数，就得到秩的上界。若 \(s\) 个独立点已经达到这个界，则秩等于 \(s\)，并可断定 \(\operatorname{Sha}(E/K)[\ell]=0\)。在\hyperref[n3:sec:0802]{上一节}的曲线上，两个二次同源已把模二商的阶确定为八，并证明 \(\operatorname{Sha}(E/\mathbb Q)[2]=0\)。于是二 Selmer 群的维数为三。三个非零二阶点构成二维空间中的三个非零向量，扣去维数二，剩下的一维由 \(P\) 的类生成，因为\cref{n3:thm:five-congruent-descent}的证明已验证 \(P\) 的类不在挠点的像中。
+
+% 纲要位置：数论计划纲要.md，第 3118 行。
+% 纲要条目：调节子与基变换
+\subsection{调节子与子群指数}
+\label{n3:subsec:0803:04}
+
+在秩为一的情形，生成元换成它的相反点，典范高度不变。秩更高时，怎样从一组基的高度配对矩阵中取出一个与选基无关的数？
+\begin{theoremdefinition}\label{n3:thm:mw-regulator}
+ 设 \(E\) 是数域 \(K\) 上的椭圆曲线，\(T=E(K)_{\mathrm{tors}}\)。在 \(E(K)/T\) 中取一组整数基，任选代表元 \(B_1,\ldots,B_r\in E(K)\)。行列式
+\[
+    R_{\widehat h}(E/K)=\det\bigl(\langle B_i,B_j\rangle\bigr)_{i,j}
+\]
+ 与所取的基及代表元无关，称为 \(E/K\) 在本书高度归一化下的\term[tiaojiezi]{调节子}[regulator]。秩为零时，空行列式取 \(1\)。
+\end{theoremdefinition}
+\begin{proof}
+ 代表元加上挠点不影响配对。记 \(H=(\langle B_i,B_j\rangle)_{i,j}\)。若按一个 \(r\times r\) 整数矩阵 \(A\) 的各列取这些点的线性组合，由双线性，新的配对矩阵为 \(A^{\mathsf t}HA\)，其行列式为 \((\det A)^2\det H\)。换另一组整数基时 \(\det A=\pm1\)，所以调节子与基无关。
+\end{proof}
+更一般地，若上述 \(r\) 个整系数组合的类在自由商中生成指数为 \(I\) 的子群，Smith 标准形给出 \(|\det A|=I\)，故新行列式为 \(I^2 R_{\widehat h}(E/K)\)。因此用 \(r\) 个模挠线性无关的点计算调节子，还须把高度行列式除以所生成子群的指数的平方。
+
+\ProseParagraphBreak
+
+配对的归一化也影响数值。若用 \(\widehat h(P+Q)-\widehat h(P)-\widehat h(Q)\) 作配对，则每个矩阵元都是上述矩阵元的两倍，行列式变为 \(2^rR_{\widehat h}(E/K)\)。在比较特殊值公式时，必须同时指定所用的配对。
+
+% 纲要位置：数论计划纲要.md，第 3119 行。
+% 纲要条目：一般挠点分类的外部定理范围
+\subsection{Mazur 挠点定理}
+\label{n3:subsec:0803:05}
+
+在 \(\mathbb Q\) 上，\term[Mazurnaodiandingli]{Mazur 挠点定理}[Mazur's torsion theorem]给出所有可能的有理挠子群。\footnote{巴里·马祖尔（Barry Mazur，1937 年生），美国数学家，运用模曲线与 Eisenstein 理想研究有理挠点。}具体地，若 \(E/\mathbb Q\) 为椭圆曲线，则 \(E(\mathbb Q)_{\mathrm{tors}}\) 同构于下列群之一：
+\[
+ \mathbb Z/n\mathbb Z\quad(1\le n\le10\ \text{或}\ n=12),
+ \qquad
+ \mathbb Z/2\mathbb Z\oplus\mathbb Z/(2j)\mathbb Z\quad(1\le j\le4).
+\]
+这里使用 Mazur 的分类定理 \cite[第~35~页，定理~(8)]{Mazur1977EisensteinIdeal}。它限制可能的群结构；要在给定曲线上辨认具体是哪一群，仍可用约化计数和显式点。\cref{n3:exm:five-torsion}便是这样确定了一种结构。扩张底域以后，原来不在底域上有理的挠点可能变为有理点，例如\cref{n3:exm:halves-gaussian}在 \(\mathbb Q(i)\) 上得到了原曲线的四阶点。Mazur 定理的上述分类只适用于有理数域。

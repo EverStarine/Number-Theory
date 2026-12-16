@@ -1,0 +1,148 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 22.1 \(\ell\) 进平展上同调
+
+\section{\texorpdfstring{\(\ell\)}{\NumberTheoryPdfEll{}} 进平展上同调}
+\label{n3:sec:2201}
+
+\chapref{n3:ch:05}将各层 \(\ell^n\) 挠点用乘 \(\ell\) 的映射连起来，得到椭圆曲线的 Tate 模。对域上的一般簇，取不同于域的特征的素数 \(\ell\)，先用有限系数 \(\mathbb Z/\ell^n\mathbb Z\) 计算每一次的平展上同调，再用系数约化联系相邻层。有时某一层的类无法继续提升。即使如此，只要从高层映下来的像最终稳定，就能直接对上同调群取逆极限。下面先证明这个判据，再看几何上同调怎样给出有限维 \(\mathbb Q_\ell\) 向量空间。
+
+\subsection{有限层系数}
+\label{n3:subsec:2201:01}
+
+设 \(X\) 是域 \(k\) 上的有限型分离概形，\(\ell\) 为在 \(k\) 中可逆的素数，\(n\ge1\)。小平展拓扑的对象是平展态射 \(U\to X\)，覆盖由像合起来盖住 \(U\) 的平展态射族组成，见\secref{n3:sec:1104}。例如在乘法群上取 \(t=z^{\ell^n}\)，就有一张有限平展覆盖。因为 \(z\) 可逆，多项式 \(z^{\ell^n}-t\) 的导数也是单位。两个局部根之比属于 \(\mu_{\ell^n}\)，由此得到单位根层的一个挠子。
+
+\ProseParagraphBreak
+
+在这个拓扑上取交换群层 \(\mathcal F_n\)，用其整体截面函子的右导出函子定义 \(H^i_{\mathrm{\acute et}}(X,\mathcal F_n)\)。本章主要用常层 \(\Lambda_n=\mathbb Z/\ell^n\mathbb Z\) 和单位根层 \(\mu_{\ell^n}\)。前一列从第 \(n+1\) 层到第 \(n\) 层取模约化，后一列把单位根升到 \(\ell\) 次方。在每个几何点上，后一列第 \(n\) 项也是秩一自由 \(\Lambda_n\)-模，在代数闭包上为各层选取相容的本原单位根，就能在几何纤维上将两列层等同。底域的 Galois 群通常会移动选定的单位根，因而这个识别一般不保持 Galois 作用。
+
+\ProseParagraphBreak
+
+取包含可分闭包 \(k^{\mathrm{sep}}\) 的代数闭包 \(\bar k\)，写 \(\bar X=X\times_k\bar k\)。先把 \(X\) 上的层拉回到 \(\bar X\)，再取上同调，所得的群带有 \(G_k=\operatorname{Gal}(k^{\mathrm{sep}}/k)\) 的自然作用，称为\term[jihepingzhanshangtongdiao]{几何平展上同调}[geometric étale cohomology]。与此相对，直接在 \(X\) 上取上同调时，底域自身也有贡献。例如取 \(X=\operatorname{Spec}\mathbb F_q\)，则 \(\bar X\) 的正次平展上同调为零。由\secref{n3:sec:1104}中域上的计算，
+\[
+ H^1_{\mathrm{\acute et}}(X,\Lambda_n)
+    =\operatorname{Hom}_{\mathrm{cont}}(\widehat{{}\mathbb Z},\Lambda_n)
+    \simeq\Lambda_n .
+\]
+这里在算术 Frobenius 处取值就给出同构：任一目标元素决定一个同态，它经有限循环群分解，因而连续。
+
+\subsection{连续上同调}
+\label{n3:subsec:2201:02}
+
+取一个带过渡映射 \(\mathcal F_{n+1}\to\mathcal F_n\) 的系数塔。逐项取逆极限未必保持正合性，因此直接对计算上同调的复形取逆极限，结果可能依赖消解的选取。对各层分别取内射消解，再取整体截面，得到上链复形 \(C_n^\bullet\)。按\secref{n3:sec:1002}中比较消解的办法，将相邻层的过渡映射延拓到消解上，便得到上链映射 \(u_n:C_{n+1}^\bullet\to C_n^\bullet\)。令 \(P^\bullet=\prod_n C_n^\bullet\)。一列元素相容，恰好是说它属于下列差映射的核。
+\[
+       D:\prod_{n\ge1}C_n^\bullet\longrightarrow\prod_{n\ge1}C_n^\bullet,
+       \qquad D((x_n)_n)=(x_n-u_n x_{n+1})_n .
+\]
+导出逆极限还要记录 \(D\) 未必满射这一点。对以正整数编号的塔，它可用移位后的映射锥 \(\operatorname{Cone}(D)[-1]\) 计算，见\cite[引理~15.88.1、15.88.9，Tag~07KW、07KX]{StacksProject}。具体地，写出复形
+\[
+  B^i=P^i\oplus P^{i-1},\qquad
+  \partial(x,y)=(\mathrm dx,Dx-\mathrm dy).
+\]
+因 \(D\) 与微分交换，\(\partial^2=0\)。一个余圈 \((x,y)\) 给出各层的余圈 \(x_n\)，它们在相邻层之间的差可以不为零，但必须恰为 \(\mathrm dy_n\)。称 \(H^i(B^\bullet)\) 为这列系数的\term[lianxupingzhanshangtongdiao]{连续平展上同调}[continuous étale cohomology]，记为 \(H^i_{\mathrm{cont}}(X,(\mathcal F_n))\)。
+
+\begin{proposition}\label{n3:prop:etale-continuous-limit}
+ 设 \(A_n^j=H^j_{\mathrm{\acute et}}(X,\mathcal F_n)\)。对每个 \(i\ge0\) 有自然短正合列
+ \[
+      0\longrightarrow\varprojlim\nolimits^1_n A_n^{i-1}
+       \longrightarrow H^i_{\mathrm{cont}}(X,(\mathcal F_n))
+       \longrightarrow\varprojlim_n A_n^i\longrightarrow0 ,
+ \]
+ 其中负次上同调为零。若对于每个 \(n\)，当 \(m\) 充分大时 \(A_m^{i-1}\to A_n^{i-1}\) 的像不再变化，则左端的导出极限为零。特别地，只要各 \(A_n^{i-1}\) 都有限，此结论就成立。
+\end{proposition}
+\begin{proof}
+ 将 \(y\) 映到 \((0,y)\)，再将 \((x,y)\) 投影到 \(x\)，得到短正合列
+ \[
+      0\longrightarrow P^\bullet[-1]\longrightarrow B^\bullet
+       \longrightarrow P^\bullet\longrightarrow0 ,
+ \]
+ 其中 \(P^\bullet[-1]\) 的第 \(i\) 项为 \(P^{i-1}\)，微分是 \(-\mathrm d\)。把余圈 \(x\) 提升为 \((x,0)\)，取微分得到 \((0,Dx)\)，故连接同态由 \(D\) 诱导。交换群的乘积保持短正合列，所以 \(H^j(P^\bullet)=\prod_n A_n^j\)。在群塔的乘积上，差映射的核是逆极限，余核是 \(\varprojlim^1\)。在长正合列中取第 \(i-1\) 次差映射的余核与第 \(i\) 次差映射的核，便得到所列短正合列。
+
+ 记 \(A_n=A_n^{i-1}\)。命题中的像稳定性称为\term[MittagLefflertiaojian]{Mittag--Leffler 条件}[Mittag--Leffler condition]\nobreak\footnote{米塔格-莱夫勒（Magnus Gösta Mittag-Leffler，1846--1927），瑞典数学家，研究了亚纯函数的构造和解析延拓。}。对满足此条件的塔，记 \(B_n\subseteq A_n\) 为从充分高层映来的稳定像。取一个同时在第 \(n,n+1\) 层达到稳定的高层，可知 \(B_{n+1}\to B_n\) 是满射。在 \(\prod B_n\) 上解 \(x_n-u_n x_{n+1}=y_n\) 时，可先任取 \(x_1\)，再逐次将 \(x_n-y_n\) 提升为 \(x_{n+1}\)。故 \(D\) 在 \(\prod B_n\) 上满射。
+
+ 再看 \(Q_n=A_n/B_n\)。对每个 \(n\)，从足够高层到 \(Q_n\) 的映射恒为零；写 \(u_{n,m}:Q_m\to Q_n\) 为复合映射，且 \(u_{n,n}=1\)。给定 \(y_n\in Q_n\)，令 \(x_n=\sum_{m\ge n}u_{n,m}y_m\)。对每个固定的 \(n\)，映射 \(u_{n,m}\) 在 \(m\) 足够大时恒为零，因此 \(x_n\) 是有限和，相邻两和相减得 \(x_n-u_n x_{n+1}=y_n\)，所以 \(D\) 在 \(\prod Q_n\) 上也满射。对 \(\prod A_n\) 中的右端，先在商群中求解再提升，所余误差属于 \(\prod B_n\)，还可用第一步消去。这便证明 \(D\) 的余核为零。若 \(A_n\) 有限，其子群的任何下降列都会稳定，故满足所需条件。
+\end{proof}
+
+例如对 \(\mathbb Z\xleftarrow{\ell}\mathbb Z\xleftarrow{\ell}\cdots\)，差映射 \(D\) 不是满射。取 \(y_1,y_2,\ldots=1,0,1,0,\ldots\)。若有整数组成的解，则反复代入 \(x_n=y_n+\ell x_{n+1}\)，在 \(\mathbb Z_\ell\) 中有 \(x_1=1+\ell^2+\ell^4+\cdots=(1-\ell^2)^{-1}\)。这个有理数不是整数，因而 \((y_n)_n\) 在余核中给出非零类。
+
+\subsection{几何上同调的有限性}
+\label{n3:subsec:2201:03}
+
+现在设 \(X/k\) 光滑、固有且几何连通，维数为 \(d\)。对 \(\ell\ne\operatorname{char}k\)，几何上同调的有限性定理断言：每个 \(H^i_{\mathrm{\acute et}}(\bar X,\Lambda_n)\) 是有限群，\(i>2d\) 时为零，而这些群的逆极限是有限生成的 \(\mathbb Z_\ell\)-模。这里采用有限性定理与上同调维数定理，见\cite[定理~15.1、19.1、19.2]{Milne2013EtaleCohomology}。取 \(\mathcal F_n=\Lambda_n\)，由\cref{n3:prop:etale-continuous-limit}，可写成
+\[
+ \begin{aligned}
+ H^i_{\mathrm{\acute et}}(\bar X,\mathbb Z_\ell)
+    &=\varprojlim_n H^i_{\mathrm{\acute et}}(\bar X,\Lambda_n),\\
+ H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)
+    &=H^i_{\mathrm{\acute et}}(\bar X,\mathbb Z_\ell)
+         \otimes_{\mathbb Z_\ell}\mathbb Q_\ell .
+ \end{aligned}
+\]
+\symidx{\(H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)\)：几何平展上同调}第一行同时计算常系数塔的连续上同调。有限生成性保证第二行是有限维向量空间。\(G_k\) 在每个有限层上连续作用，因而在整系数群上对逆极限拓扑连续。给整系数模选 \(h\) 个生成元，便有从 \(\mathbb Z_\ell^h\) 到这个模的连续满射。源紧致、靶为 Hausdorff 空间，所以这是商映射。故逆极限拓扑就是通常的 \(\ell\) 进拓扑。张量 \(\mathbb Q_\ell\) 后也就得到连续线性表示。
+
+\ProseParagraphBreak
+
+系数先模 \(\ell^n\) 再取上同调，和先取 \(\mathbb Z_\ell\) 上同调再模 \(\ell^n\)，两种计算何时相同？记 \(M^i=H^i_{\mathrm{\acute et}}(\bar X,\mathbb Z_\ell)\)。为了比较这两种计算，对常系数短正合列
+\(0\to\Lambda_m\xrightarrow{\ell^n}\Lambda_{m+n}\to\Lambda_n\to0\)
+取上同调，再对 \(m\) 取逆极限。前两列随 \(m\) 约化，第三列的过渡映射为恒等。各层有限群的像与核也有限，故这些塔满足像稳定条件，逆极限保持所得序列的正合性。取出相邻两次乘 \(\ell^n\) 之间的一段，得到
+\[
+       0\longrightarrow M^i/\ell^nM^i
+        \longrightarrow H^i_{\mathrm{\acute et}}(\bar X,\Lambda_n)
+        \longrightarrow M^{i+1}[\ell^n]\longrightarrow0 .
+\]
+只有右端为零时，才可以把中间项直接认作 \(M^i\) 的模 \(\ell^n\) 约化。
+
+\subsection{Poincaré 对偶}
+\label{n3:subsec:2201:04}
+
+用 \(\mathbb Z_\ell(1)=\varprojlim_n\mu_{\ell^n}(\bar k)\) 记单位根塔，并令 \(\mathbb Q_\ell(1)=\mathbb Z_\ell(1)\otimes\mathbb Q_\ell\)。对整数 \(r\)，以 \(r\) 次张量幂定义 \(\mathbb Q_\ell(r)\)，负次幂取对偶，\(V(r)=V\otimes\mathbb Q_\ell(r)\) 称为 \(V\) 的\term[Tateniuzhuan]{Tate 扭曲}[Tate twist]。在几何纤维上，\(\mu_{\ell^n}\) 是 \(\Lambda_n\otimes_{\Lambda_n}\mu_{\ell^n}(\bar k)\) 所给的常层。第二因子自由且秩为一，故可提到上同调之外，得到
+\[
+ H^i_{\mathrm{\acute et}}(\bar X,\mu_{\ell^n})
+ \simeq H^i_{\mathrm{\acute et}}(\bar X,\Lambda_n)
+                \otimes_{\Lambda_n}\mu_{\ell^n}(\bar k).
+\]
+这个同构与 \(G_k\) 作用相容。取逆极限再张量 \(\mathbb Q_\ell\)，右边就是 \(H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)(1)\)。在几何上同调中，系数的杯积在次数 \(i,j\) 上给出到次数 \(i+j\) 的乘法；若两项分别扭曲 \(a,b\)，乘积便带有扭曲 \(a+b\)。
+
+\ProseParagraphBreak
+
+对上述 \(X/k\)，几何 Poincaré 对偶定理给出 \(G_k\)-等变的迹同构
+\[
+    H^{2d}_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell(d))
+                \xrightarrow{\ \operatorname{Tr}_{\bar X}\ }\mathbb Q_\ell .
+\]
+它把任一几何闭点的圈类送到一。杯积后取迹，在 \(H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)\) 与 \(H^{2d-i}_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell(d))\) 之间给出完美配对。这里使用的是光滑的几何纤维；一般光滑簇的对偶将有紧支撑的上同调同普通上同调配对，固有性使两种上同调相同。有限系数的迹和对偶见\cite[定理~24.1]{Milne2013EtaleCohomology}。
+
+\ProseParagraphBreak
+
+这里要注意，整系数上同调未必能映满每个有限层。记 \(j=2d-i\)，在 \(\bar k\) 中选定相容的本原单位根，暂时略去扭曲。各层的杯积与迹同约化相容，因而在 \(M^i\) 与 \(M^j\) 之间给出取值于 \(\mathbb Z_\ell\) 的配对。若有理化后左边有非零向量与右边正交，将它乘以适当的 \(\ell\) 幂，可取一个代表 \(x\in M^i\)，它不是挠元，且与 \(M^j\) 正交。
+
+\ProseParagraphBreak
+
+由于 \(M^{j+1}\) 有限生成，可取固定的 \(\ell^a\) 消去其中的全部挠元。由上一小节的短正合列，第 \(n\) 层的任意 \(j\) 次上同调类乘以 \(\ell^a\) 后都来自 \(M^j\)。因此 \(\ell^a x\) 在这一层的像与所有 \(j\) 次类配对为零。有限系数的完美性使这个像为零。对所有 \(n\) 都如此，故 \(\ell^a x=0\)，矛盾。交换两边也一样，故所得的有理配对完美。恢复扭曲，即得
+\begin{equation}\label{n3:eq:etale-poincare-twist}
+ H^{2d-i}_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)
+       \simeq H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)^\vee(-d).
+\end{equation}
+例如取 \(i=0\)，几何连通性使零次群由常函数一生成，故顶次群为 \(\mathbb Q_\ell(-d)\)。若 \(k=\mathbb F_q\)，算术 Frobenius 把单位根升到 \(q\) 次方，在 \(\mathbb Q_\ell(1)\) 上乘以 \(q\)。其逆即几何 Frobenius，在 \(\mathbb Q_\ell(-d)\) 上乘以 \(q^d\)。
+
+\begin{example}\label{n3:exm:etale-hone-elliptic}
+ 对椭圆曲线 \(E/k\)，\secref{n3:sec:1105}的 Kummer 正合列将 \(H^1_{\mathrm{\acute et}}(\bar E,\mu_{\ell^n})\) 与 \(\operatorname{Pic}(\bar E)[\ell^n]\) 等同，因为 \(\bar E\) 上的整体单位都是 \(\bar k^\times\) 中的常数，都有 \(\ell^n\) 次根。挠线丛的次数为零，以原点 \(O\) 作基点，映射 \(P\mapsto[(P)-(O)]\) 把这个群认作 \(E[\ell^n](\bar k)\)。从 \(\mu_{\ell^{n+1}}\) 升到 \(\ell\) 次幂，对应将挠线丛取 \(\ell\) 次张量幂，所以两边的过渡映射相合。取逆极限、再张量 \(\mathbb Q_\ell\)，得到等变同构
+ \[
+       H^1_{\mathrm{\acute et}}(\bar E,\mathbb Q_\ell)(1)
+              \simeq V_\ell E,\qquad V_\ell E=T_\ell E\otimes\mathbb Q_\ell .
+ \]
+ 由 Weil 配对，\(V_\ell E\) 的线性对偶为 \(V_\ell E(-1)\)。因此去掉左边的扭曲后，一次几何上同调正是协变 Tate 模的有理线性对偶。
+\end{example}
+
+\subsection{特征 \texorpdfstring{\(p\)}{p} 下的 \texorpdfstring{\(p\)}{p} 幂阶系数}
+\label{n3:subsec:2201:05}
+
+当 \(k\) 的特征为 \(p>0\) 时，若把 \(\ell\) 换成 \(p\)，上述两种有限系数的表现已经不同。在单位根的方程里 \(T^{p^n}-1=(T-1)^{p^n}\)，所以 \(\mu_{p^n}(\bar k)\) 只有单位元，取几何点后无法从中得到秩一的 Tate 扭曲。群概形本身的长度仍为 \(p^n\)。这正是\secref{n3:sec:1105}在剩余特征处使用 fppf 拓扑处理 Kummer 序列的原因。
+
+\ProseParagraphBreak
+
+常层 \(\mathbb F_p\) 仍然可以用来算平展上同调，其结果也与素于 \(p\) 的系数相差很远。取 \(X=\mathbb A^1_{\bar k}\)。由\secref{n3:sec:1105}的 Artin--Schreier 正合列及\cref{n3:lem:affine-additive-torsors}，
+\[
+ H^1_{\mathrm{\acute et}}(X,\mathbb F_p)
+   \simeq \bar k[t]\big/\{h^p-h:h\in\bar k[t]\},
+\]
+这里取加法群的商。所有满足 \(m>0,\ p\nmid m\) 的单项式 \(t^m\) 在商中线性无关（系数取 \(\mathbb F_p\)）。事实上，它们任一非零有限线性组合的最高次数都不被 \(p\) 整除，而非常数 \(h\) 的 \(h^p-h\) 次数一定是 \(p\) 的倍数。因此这个一次群已经无限维。前面有限性定理用于光滑固有簇；此处的仿射直线表明，若还要处理开簇，使用哪种系数会改变最基本的有限性结论。

@@ -1,0 +1,133 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2576 至 2606 行。
+
+\OptionalChapter[一般线性群的 Langlands 对应]{\mbox{一般线性群的}\allowbreak\mbox{Langlands 对应}}{n2:ch:32}
+\BookChapterNumber{n2:ch:32}
+
+\begin{chapterabstract}
+ 对非 Archimedes 局部域上的 \(\mathrm{GL}_2\)，无分歧不可约主系列的标准 Euler 因子有二次分母，Steinberg 表示的无分歧扭曲只有一次分母，超尖表示的因子则等于一。怎样从二维参数读出这三种次数？先取惯性不变量，再限制到单值算子的核，所得空间的维数就是分母的次数。要计算导子，还要看野惯性怎样作用。对权至少二的全纯新形式，各处的局部参数还可与同一个整体 Galois 表示比较。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 根据 Frobenius 与单值算子的共轭关系，找出参与 Euler 因子的子空间，并计算导子中来自单值的部分。
+ \item 在算术和几何两种互反约定间换算，利用一维参数求 Hecke 特征的局部因子。
+ \item 从二维参数辨认主系列、Steinberg 扭曲和超尖表示，说明哪些情形还需用扭曲的局部常数来区分。
+ \item 从新形式的好素数多项式计算酉归一化的参数，比较二次基变换与对称平方在同一个素数处的迹。
+ \end{itemize}
+\end{learninggoals}
+
+\secref{n2:sec:2804}用两个 Satake 参数确定好素数处的二次 Euler 因子。现在取一对特殊的无分歧特征 \(|\cdot|^{1/2},|\cdot|^{-1/2}\)。它们的比等于绝对值，因此按\secref{n2:sec:2802}的可约性判据，由这两个特征诱导的表示有两个不可约组成因子，分别是平凡表示和 Steinberg 表示。
+
+\ProseParagraphBreak
+
+两个组成因子的二维参数有相同的 Frobenius 本征值，惯性作用也都平凡。平凡表示的标准 Euler 因子分母是二次式，Steinberg 表示的却只有一次。为了说明少掉的线性因子来自哪里，需要知道参数中还有一个幂零算子，称为单值算子。计算 Euler 因子时，要在单值算子的核中取惯性不变量。这里惯性作用平凡，所以只须比较两个核。
+
+\ProseParagraphBreak
+
+对乘法特征，先用第一卷命题~15.5.1 的算术互反约定确定统一化元在无分歧商上的像，再用一个四阶特征核对换成几何 Frobenius 时的求逆。随后比较主系列、Steinberg 表示和超尖表示的二维参数。最后从全纯新形式的好素数多项式出发，看各处参数怎样与同一个整体 Galois 表示相配。
+
+\input{Part06/Chapter32/Section3201}
+\input{Part06/Chapter32/Section3202}
+\input{Part06/Chapter32/Section3203}
+\input{Part06/Chapter32/Section3204}
+
+\begin{chaptersummary}
+ 单值算子会改变局部 Euler 因子的次数，也会改变导子。对二维参数，如果惯性平凡而单值算子非零，Euler 因子只保留单值核上的一个 Frobenius 本征值，另外一维由导子指数的增加记录下来。若二维 Weil 表示不可约，则没有惯性不变量，标准 Euler 因子等于一。对全纯新形式，把算术 Frobenius 换为几何 Frobenius 并取对偶，再按权数扭曲，便能把好素数处的 Galois 多项式换算为酉归一化的 Hecke 多项式。\hyperref[n2:part:07]{下一编}研究一族 \(L\) 函数时，有限处的导子和无穷处的参数将共同决定平均的尺度。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:3201:dual-quotient}
+ 给定复 Weil--Deligne 参数 \((r,N)\)，令 \(r^\vee(w)=r(w^{-1})^{\mathsf t}\)，\(M=-N^{\mathsf t}\) 作用于对偶空间 \(V^\vee\)。证明用算术 Frobenius \(F\) 在 \((V^\vee/MV^\vee)^{I_K}\) 上计算的多项式 \(\det(1-T\,r^\vee(F))\)，等于式~\eqref{n2:eq:3201:euler}用几何 Frobenius \(\Phi\) 计算的多项式。在 \(q=5\)、惯性平凡、\(r(\Phi)=\mathrm{diag}(2,10)\)、\(Ne_2=e_1,\ Ne_1=0\) 的例子中，如果在对偶空间上改取 \(\ker M\)，结果如何？
+\end{exercise}
+\begin{solution}
+ 将线性函数限制到 \(\ker N\)，得到满射 \(V^\vee\to(\ker N)^\vee\)，因为子空间上的线性函数可以延拓到全空间。其核包含 \(\operatorname{im}N^{\mathsf t}\)，而核的维数和 \(\operatorname{rank}N^{\mathsf t}\) 都等于 \(\dim V-\dim\ker N\)，故该核恰是 \(MV^\vee\)。限制映射与对偶作用可交换，因而它诱导 \(V^\vee/MV^\vee\simeq(\ker N)^\vee\)。对惯性有限像取平均，所得投影把 \(\ker N\) 投到 \((\ker N)^{I_K}\)。由于 \(I_K\) 在 \(W_K\) 中正规，Frobenius 共轭只将平均中的各项重新排列，故投影与 Frobenius 作用交换。每个惯性不变线性函数都通过此投影分解，反过来，投影也将不变子空间上的任一线性函数延拓为惯性不变线性函数。因此取惯性不变量后，商空间自然同构于 \(((\ker N)^{I_K})^\vee\)。这里 \(r^\vee(F)\) 的矩阵是 \(r(\Phi)|_{(\ker N)^{I_K}}\) 的转置，两者给出相同的行列式。
+
+ 在题设例子中，\(2/10=5^{-1}\)，单值关系成立。原空间的核由 \(e_1\) 张成，故多项式是 \(1-2T\)。在对偶基中 \(M e_1^\vee=-e_2^\vee,\ M e_2^\vee=0\)。余核由 \(e_1^\vee\) 的类张成，给出的仍是 \(1-2T\)；若在对偶上改取 \(\ker M=\mathbb C e_2^\vee\)，算术 Frobenius 在该直线上的值是 \(10\)，所以会得到 \(1-10T\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3201:tame-adjoint}
+ 在 \(K=\mathbb Q_3\) 的温和 Weil 群中把惯性群模去一个子群，使其像为八阶循环群 \(\langle\tau\rangle\)。在所得商群中，算术 Frobenius 满足 \(F\tau F^{-1}=\tau^3\)。取本原八次单位根 \(\zeta\)，在 \(\mathbb C^2\) 上令 \(r(\tau)=\mathrm{diag}(\zeta,\zeta^3)\)，\(r(F)\) 交换两个基向量，并取 \(N=0\)。证明 \(r\) 不可约。分别求 \(r\) 及它在迹零矩阵空间上的共轭表示的局部因子与导子指数。
+\end{exercise}
+\begin{solution}
+ 由于 \(3^2\equiv1\pmod8\)，交换基向量正好将 \(r(\tau)\) 变为 \(r(\tau)^3\)，所给矩阵定义了表示。两条惯性本征线的特征值不同，任一不变直线必须是其中之一，但 \(F\) 会把它移走。因此 \(r\) 不可约。惯性在 \(r\) 中没有不变向量，且野惯性平凡，故 \(L(s,r)=1,\ a(r)=2\)。
+
+ 对迹零矩阵的共轭作用，在 \(H=E_{11}-E_{22}\)、\(E_{12}\)、\(E_{21}\) 上的惯性特征值分别为 \(1,\zeta^{-2},\zeta^2\)。只有 \(\mathbb C H\) 留下，而 \(r(\Phi)=r(F)^{-1}\) 交换基向量，故将 \(H\) 变为 \(-H\)。于是共轭表示的局部因子是 \((1+3^{-s})^{-1}\)。野惯性依旧平凡，导子指数是惯性不变空间的余维 \(3-1=2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3202:unramified-gluing}
+ 在 \(\mathbb Q\) 上，对每个素数 \(p\) 指定一个无分歧准特征，令其在 \(p\) 处的值为 \(u_p\in\mathbb C^\times\)。无穷处允许取 \(\operatorname{sgn}(x)^e|x|^z\)，其中 \(e\in\{0,1\}\)、\(z\in\mathbb C\)。写出这些局部准特征能拼成 Hecke 特征的充要条件。若规定 \(u_2=-1,\ u_3=1\)，其余 \(u_p\) 可自由选择，能否做到？
+\end{exercise}
+\begin{solution}
+ 先在主 idèle \(-1\) 上计算乘积。各有限处对单位取值为一，故必须有 \((-1)^e=1\)，即 \(e=0\)。再在正素数 \(p\) 上计算，有限处只有 \(p\) 处取值可能异于一，因此必须有 \(u_pp^z=1\)。反过来，若 \(e=0\) 且每个 \(u_p=p^{-z}\)，则对任一非零有理数 \(a=\pm\prod_p p^{v_p(a)}\)，局部值的乘积为
+ \[
+ |a|^z\prod_p u_p^{v_p(a)}
+   =\prod_p (p^z u_p)^{v_p(a)}=1.
+ \]
+ 据\cref{n2:prop:3202:gluing}可拼成 Hecke 特征。
+
+ 若 \(3^{-z}=1\)，则 \(z=2\pi i m/\log3\) 对某个整数 \(m\) 成立。又 \(2^{-z}=-1\) 要求 \(2m\log2=(2n+1)\log3\) 对某个整数 \(n\) 成立。两边取指数，会得到 \(2^{2m}=3^{2n+1}\)。比较有理数两边在 \(3\) 处的赋值就有 \(0=2n+1\)，不可能。因此其余素数处怎样补选都无法拼合。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3203:steinberg-endomorphisms}
+ 设 \(K\) 为非 Archimedes 局部域，剩余域有 \(q\) 个元素，\(\chi\) 为 \(K^\times\) 的平滑准特征。记 \(\mathrm{St}\otimes(\chi\circ\det)\) 的参数为 \(D=(r,N)\)，参数空间为 \(V\)。在 \(\operatorname{End}(V)\) 上，\(W_K\) 按共轭作用，单值算子为 \(X\mapsto NX-XN\)。求迹零部分的局部因子与导子指数，再求整个 \(\operatorname{End}(V)\) 的局部因子。允许 \(\chi\) 分歧。
+\end{exercise}
+\begin{solution}
+ 取\secref{n2:sec:3203}的基，使 \(N=E_{12}\)。共轭时 \(r(w)\) 的标量因子 \(\chi^W(w)\) 与逆矩阵上的对应因子相消。因此惯性在整个矩阵空间上平凡。令 \(H=E_{11}-E_{22}\)。直接相乘得
+ \[
+ [N,E_{21}]=H,\qquad [N,H]=-2E_{12},\qquad [N,E_{12}]=0 .
+ \]
+ 所以迹零部分的单值核只有 \(\mathbb C E_{12}\)。在此直线上，共轭作用乘以 \(r(w)\) 两个对角元的比 \(|w|\)。代入 \(|\Phi|=q^{-1}\)，得到
+ \[
+ L(s,\operatorname{End}^0(V))=(1-q^{-s-1})^{-1},\qquad
+ a(\operatorname{End}^0(V))=3-1=2 .
+ \]
+ 全矩阵空间是迹零部分与标量矩阵直线的直和。在后一直线上共轭作用平凡，交换子为零，故整个局部因子还要乘 \((1-q^{-s})^{-1}\)。计算中 \(\chi\) 在惯性上的取值已经相消，所以分歧扭曲同样给出这个答案。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3204:collision}
+ 设底域的剩余域有 \(q\) 个元素。无分歧二维参数的几何 Frobenius 本征值为 \(\alpha,\beta\)，且 \(N=0\)。限制到无分歧二次扩张后再取对称平方。按照 \(\alpha/\beta\) 分类，所得三个本征值何时互异、何时恰有两个相等、何时全相等？取 \(\alpha=1,\ \beta=i\) 算出扩域上的局部因子。
+\end{exercise}
+\begin{solution}
+ 扩域的剩余域有 \(q^2\) 个元素，其几何 Frobenius 可取 \(\Phi^2\)。限制后的两个本征值为 \(\alpha^2,\beta^2\)，故对称平方的三个值为 \(\alpha^4,\alpha^2\beta^2,\beta^4\)。除以共同的非零因子 \(\beta^4\)，写 \(u=\alpha/\beta\)，就只需比较 \(u^4,u^2,1\)。若 \(u^2=1\)，三者相等。若 \(u^2=-1\)，首尾等于一而中项等于负一。其余情形下，任意一对相等都将迫使 \(u^2=1\) 或 \(u^4=1\)，故三个值互异。
+
+ 题设数值在底域给出的对称平方本征值为 \(1,i,-1\)。扩域后则为 \(1,-1,1\)。令 \(T=(q^2)^{-s}\)，所求局部因子为 \(\bigl((1-T)^2(1+T)\bigr)^{-1}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3204:delta-power}
+ 对权十二的模判别式 \(\Delta=\sum_{n\ge1}\tau(n)e(nz)\)，取辅助素数 \(\ell\ne2\)。已知 \(\tau(2)=-24\)，对应的 \(\ell\) 进表示在 \(2\) 处无分歧。设 \(A\) 是其算术 Frobenius 矩阵，求 \(\operatorname{tr}(A^3)\) 及 \(\tau(8)\)。再求酉归一化局部参数的几何 Frobenius 三次幂的迹。
+\end{exercise}
+\begin{solution}
+ 记 \(a=-24,\ b=2^{11}\)。由新形式的好素数相容性，\(A\) 的特征多项式为 \(X^2-aX+b\)。设两根为 \(\alpha,\beta\)，则
+ \[
+ \operatorname{tr}(A^3)=\alpha^3+\beta^3=a^3-3ab=133632 .
+ \]
+ 另一方面，\(\tau(8)\) 是 \((1-aT+bT^2)^{-1}\) 的三次项系数。将 \((1-\alpha T)^{-1}\) 与 \((1-\beta T)^{-1}\) 相乘，除了两端的立方，还要计入 \(\alpha^2\beta+\alpha\beta^2=ab\)。故 \(\tau(8)=a^3-2ab=84480\)。在酉归一化的参数中，先取对偶把算术 \(F\) 的本征值移到几何 \(\Phi\)，再将二者同乘 \(2^{-11/2}\)。因此三次幂的迹为 \(133632\, 2^{-33/2}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3204:degree-character}
+ 取 \(K=\mathbb F_q(t)\)。对 \(z\in\mathbb C^\times\)，令 \(\chi_z(x)=z^{\deg x}\)，其中 idèle 的次数为 \(\deg x=\sum_v [k_v:\mathbb F_q]\,v(x_v)\)。证明 \(\chi_z\) 是 Hecke 特征，判定它何时为有限阶，并在 \(T=q^{-s}\) 的形式幂级数环中求它的全部位置的 Euler 乘积。
+\end{exercise}
+\begin{solution}
+ idèle 只有有限多个分量的赋值非零，次数是连续的整数值同态。主 idèle 的次数为零，因为一个有理函数在有限点的零极点次数之差，恰由无穷远处的赋值补足。于是 \(\chi_z\) 可下降为 idèle 类群上的特征。在一个一次点放入统一化元，其余位置取 \(1\)，所得 idèle 的次数为一。因此像恰为 \(z\) 生成的循环群，特征为有限阶当且仅当 \(z\) 是单位根。
+
+ 在次数 \(d\) 的一点，特征无分歧，且在统一化元处的值为 \(z^d\)。故局部因子为 \((1-(zT)^d)^{-1}\)。写 \(U=zT\)。有限点与 \(\mathbb F_q[t]\) 的首一不可约多项式对应，按唯一分解展开它们的乘积，就得到对所有首一多项式的和。次数为 \(m\) 的首一多项式有 \(q^m\) 个，因而有限点的贡献为 \(\sum_{m\ge0}q^mU^m=(1-qU)^{-1}\)。无穷远点的次数为一，再乘其因子 \((1-U)^{-1}\)，所得乘积为 \(\bigl((1-zT)(1-qzT)\bigr)^{-1}\)。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:3204:picard-translation}
+ 在 \(\mathbb F_5\) 上取光滑椭圆曲线 \(E:y^2=x^3+1\)，记无穷远点为 \(O\)。使用同构 \(E(\mathbb F_5)\simeq\operatorname{Pic}^0(E)(\mathbb F_5)\)，它将 \(x\) 送到 \(\mathcal O_E(x-O)\)。验证 \(P=(2,2)\) 生成六阶群 \(E(\mathbb F_5)\)。取本原三次单位根 \(\omega\)，令群特征 \(\xi\) 满足 \(\xi(P)=\omega\)。对任一有理点 \(x\)，在所有次数的有理线丛同构类所成的集合上，定义函数的平移算子
+ \[
+ (T_x f)(\mathcal L)=f(\mathcal L(x)).
+ \]
+ 构造一个公共本征函数，使 \(T_O\) 的本征值为一，\(T_P\) 的本征值为 \(\omega\)，并求 \(T_{(0,4)}\) 与 \(T_{(4,0)}\) 的本征值。
+\end{optionalexercise}
+\begin{solution}
+ 将 \(x=0,1,2,3,4\) 代入方程，右侧分别为 \(1,2,4,3,0\)。在 \(\mathbb F_5\) 中非零平方为 \(1,4\)，故仿射点有五个，加上 \(O\) 共六个。用切线加法计算 \(2P\)，斜率为 \(3\cdot2^2/(2\cdot2)=3\)，故 \(2P=(0,4)\)。连接 \(P\) 与 \(2P\) 的直线斜率为 \(-1\)，再用加法公式得 \(3P=(4,0)\)。于是 \(2P\ne O,\ 3P\ne O\)，而点的阶整除六，故 \(P\) 的阶恰为六，所给特征确实存在。
+
+ 对次数为 \(d\) 的线丛，规定
+ \[
+ f(\mathcal L)=\xi\bigl([\mathcal L(-dO)]\bigr),
+ \]
+ 其中用题设同构辨认次数零的线丛类。由于 \(\mathcal L(x)\) 的次数为 \(d+1\)，在零次 Picard 群中，它经同样的调整后比原来的类多出 \([\mathcal O_E(x-O)]\)。由 \(\xi\) 的乘法性，\((T_xf)(\mathcal L)=\xi(x)f(\mathcal L)\)。对 \(O,P,2P,3P\) 分别代入，四个本征值依次为 \(1,\omega,\omega^2,1\)。这里在每次平移后减去了相应次数的 \(O\)，所以不同次数分量上的函数值可以直接比较。
+\end{solution}

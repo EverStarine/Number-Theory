@@ -1,0 +1,130 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 3.5 Kloosterman 和
+% 纲要位置：数论计划纲要.md，第 1426 行。
+
+\section{Kloosterman 和}
+\label{n2:sec:0305}
+
+\hyperref[n2:sec:0304]{上一节}在有限域上估计了含 \(Ax+B/x\) 的特征和。现在取整数 \(c\ge2\)，把底域换成模 \(c\) 的剩余类环。沿同余方程 \(xy\equiv1\pmod c\) 的解求和时，复数权 \(e_c(ax+by)\) 能抵消多少？给定模 \(c\) 的单位 \(x\)，方程唯一确定 \(y=x^{-1}\)，所以这两个变量须一起处理。
+
+\ProseParagraphBreak
+
+沿这条同余双曲线求得的和称为 Kloosterman 和。若把模数写成两个互素因子的乘积，中国剩余定理就把解集分解为两个解集的直积。复数权能否随之分解，取决于怎样用这两个模数表示原来的单位根。求得乘积公式后，只须估计模素数幂的和。模素数时可用上一节的结果。对于高次素数幂，先固定 \(x\) 模较低次幂的剩余类，再对这个类的所有提升求和，看哪些类的贡献会完全抵消。
+
+% 纲要位置：数论计划纲要.md，第 1428 行。
+\subsection{互素模数上的乘法性}
+\label{n2:subsec:0305:01}
+
+\begin{definition}\label{n2:def:kloosterman-sum}
+	设 \(a,b\in\mathbb Z\)，\(c\) 为不小于 \(2\) 的整数。对于每个模 \(c\) 的单位 \(x\)，记 \(\bar x\) 为其逆元。称
+	\[
+	 S(a,b;c)=\sum_{x\bmod c}^{*} e_c(ax+b\bar x)
+	\]
+	为\term[Kloostermanhe]{Kloosterman 和}[Kloosterman sum]\footnote{亨德里克·道韦·克洛斯特曼（Hendrik Douwe Kloosterman，1900--1968），荷兰数学家，在研究四元二次型的整数表示时引入了这类指数和。}。星号表示只取可逆类，另约定 \(S(a,b;1)=1\)。
+	\symidx{\(S(a,b;c)\)：模 \(c\) 的 Kloosterman 和}
+\end{definition}
+
+用 \(x\mapsto\bar x\) 得 \(S(a,b;c)=S(b,a;c)\)。用 \(x\mapsto-x\) 得到其复共轭仍等于自身，故该和总是实数。若 \(u\) 是模 \(c\) 的单位，换元 \(x=uy\) 还给出 \(S(a,b;c)=S(au,b\bar u;c)\)。特别地，若 \(a\) 可逆，取 \(u=\bar a\) 便有 \(S(a,b;c)=S(1,ab;c)\)。
+
+\begin{proposition}\label{n2:prop:kloosterman-crt}
+	设整数 \(c,d\ge2\) 互素，取 \(d'\) 为 \(d\) 模 \(c\) 的逆，\(c'\) 为 \(c\) 模 \(d\) 的逆，则
+	\begin{equation}\label{n2:eq:kloosterman-crt}
+	 S(a,b;cd)=S(d'a,d'b;c)\,S(c'a,c'b;d).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	按 \(d',c'\) 的定义，\(dd'+cc'\) 模 \(c\) 与模 \(d\) 都同余于 \(1\)，故模 \(cd\) 也同余于 \(1\)。因此对任意整数 \(t\)，有 \(e_{cd}(t)=e_c(d't)e_d(c't)\)。中国剩余定理将模 \(cd\) 的每个单位 \(x\) 对应到一对单位 \(x_c,x_d\)，而 \(\bar x\) 分别投影到 \(x_c,x_d\) 的逆元。代入 \(t=ax+b\bar x\) 后，两个指数因子分别只依赖 \(x_c,x_d\)。对这两个变量独立求和，得到右边的乘积。
+\end{proof}
+
+\begin{example}\label{n2:exm:kloosterman-five}
+	乘积公式中的逆元因子会同时改变两个系数。模 \(5\) 时，可以直接比较系数为 \((1,1)\) 和 \((2,2)\) 得到的两个和。单位 \(1,2,3,4\) 的逆依次为 \(1,3,2,4\)，因此 \(x+\bar x\) 模 \(5\) 的剩余类依次为 \(2,0,0,3\)。在 \(S(1,1;5)\) 中，\(e_5(2)\) 与 \(e_5(3)=e_5(-2)\) 互为共轭，合计为 \(2\cos(4\pi/5)\)，另外两项各是 \(1\)，故总和为 \(2+2\cos(4\pi/5)\)。将两个系数同乘 \(2\) 后，所得 \(S(2,2;5)=2+2\cos(8\pi/5)\) 与原值不同。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1429 行。
+\subsection{素数幂模数上的驻点}
+\label{n2:subsec:0305:02}
+
+设模数为 \(p^k\)，其中 \(p\) 是素数，\(k\) 是正整数。若 \(p^h\) 同时整除 \(a,b\)，其中 \(0\le h<k\)，就可以从指数的分子、分母同时约去 \(p^h\)。约分后，指数只依赖 \(x\) 及其逆模 \(p^{k-h}\) 的剩余类。每个模 \(p^{k-h}\) 的单位恰有 \(p^h\) 个模 \(p^k\) 的提升，因此
+\begin{equation}\label{n2:eq:kloosterman-content}
+ S(a,b;p^k)=p^hS(a/p^h,b/p^h;p^{k-h}).
+\end{equation}
+若 \(p^k\mid a,b\)，所有相位都是 \(1\)，原和为 \(\varphi(p^k)\)。下面先考虑 \(a,b\) 中至少一个是单位的情形。
+
+\begin{lemma}\label{n2:lem:kloosterman-stationary}
+	设 \(p\) 为素数，\(k\) 为不小于 \(2\) 的整数，且 \(p\nmid\gcd(a,b)\)。令 \(F(u)=au+bu^{-1}\)，\(F'(u)=a-bu^{-2}\)，其中单位的逆按所需的素数幂计算。取 \(j=\lfloor k/2\rfloor\)。为模 \(p^j\) 的每个单位类取一个整数代表 \(u\)，只有满足 \(au^2\equiv b\pmod{p^j}\) 的类可对 \(S(a,b;p^k)\) 有贡献。若 \(k=2j\)，有
+	\begin{equation}\label{n2:eq:kloosterman-even-power}
+	 S(a,b;p^{2j})=p^j\!\sum_{\substack{u\bmod p^j\\p\nmid u,\ au^2\equiv b\ (p^j)}}e_{p^{2j}}(F(u)).
+	\end{equation}
+	若 \(k=2j+1\)，每个这样的类所贡献的绝对值在奇素数情形为 \(p^{j+1/2}\)，在 \(p=2\) 时至多为 \(2^{j+1}\)。
+\end{lemma}
+\begin{proof}
+	先设 \(k=2j\)。固定一个模 \(p^j\) 的单位类，选代表 \(u\)。模 \(p^{2j}\) 的各个提升写成 \(x=u+p^jv\)，其中 \(v\) 遍历模 \(p^j\) 的剩余类。将逆元写成 \(u^{-1}(1+p^jv/u)^{-1}\)。令 \(z=p^jv/u\)，由 \((1+z)(1-z)=1-z^2\equiv1\pmod{p^{2j}}\)，得到
+	\(F(x)\equiv F(u)+p^jv F'(u)\pmod{p^{2j}}\)。提出共同相位 \(e_{p^{2j}}(F(u))\)，剩下 \(\sum_v e_{p^j}(v F'(u))\)。由正交关系，和只在 \(p^j\mid F'(u)\) 时取 \(p^j\)，否则为零。因为 \(u\) 可逆，保留下来的条件等价于 \(au^2\equiv b\pmod{p^j}\)。在这个条件下，换用同一类的另一个代表，\(F(u)\bmod p^{2j}\) 也不变。
+
+	若 \(k=2j+1\)，先写 \(x=w+p^{j+1}z\)，其中 \(w\) 遍历模 \(p^{j+1}\) 的单位，\(z\) 遍历模 \(p^j\) 的剩余类。逆元的一次展开给出 \(F(x)\equiv F(w)+p^{j+1}z F'(w)\pmod{p^{2j+1}}\)，因为二次项已含 \(p^{2j+2}\)。因此对 \(z\) 求和得到 \(p^j e_{p^{2j+1}}(F(w))\mathbf1_{p^j\mid F'(w)}\)。若 \(w\equiv u\pmod{p^j}\)，则 \(F'(w)=a-bw^{-2}\equiv F'(u)\pmod{p^j}\)，所以只须对满足驻点条件的 \(u\bmod p^j\) 考察它的 \(p\) 个提升。选定 \(u\) 的整数代表，令 \(w=u+p^jv\)，\(v\bmod p\)。这次要保留逆元展开的二次项。因 \(3j\ge 2j+1\)，三次及更高次项都可舍去，得到
+	\[
+	 F(w)\equiv F(u)+p^j v F'(u)+p^{2j} b u^{-3}v^2\pmod{p^{2j+1}} .
+	\]
+	故该类的贡献是
+	\[
+	 p^j e_{p^{2j+1}}(F(u))\sum_{v\bmod p}e_p\bigl((F'(u)/p^j)v+bu^{-3}v^2\bigr).
+	\]
+	在这里可将 \(F'(u)\) 先模 \(p^{j+1}\) 计算再除以 \(p^j\)。在驻点有 \(a u^2\equiv b\pmod p\)。由于 \(u\) 是单位，\(p\mid a\) 与 \(p\mid b\) 等价；又因 \(p\nmid\gcd(a,b)\)，故 \(a,b\) 都是模 \(p\) 的单位。当 \(p\) 为奇数时，令 \(D=bu^{-3}\ne0\)、\(\ell=F'(u)/p^j\)，都看作 \(\mathbb F_p\) 的元素。配方后，内和为
+	\[
+	  e_p(-\ell^2/(4D))\sum_{v\bmod p}e_p(Dv^2)
+	  =e_p(-\ell^2/(4D))\eta(D)g_p .
+	\]
+	这里 \(\eta\) 是二次特征，故内和的模为 \(\sqrt p\)。当 \(p=2\) 时，内和只有两项，直接取界 \(2\) 即可。
+\end{proof}
+
+\begin{example}\label{n2:exm:kloosterman-square}
+	用模 \(25\) 的两个和比较驻点存在与否的结果。取 \(a=b=1\)，模 \(5\) 的驻点方程为 \(u^2=1\)，解是 \(\pm1\)。选 \(1,-1\) 为代表，两者在模 \(25\) 下都是自己的逆，因此 \(F(u)=u+u^{-1}\) 分别是 \(2,-2\)。代入式\eqref{n2:eq:kloosterman-even-power}，得 \(S(1,1;25)=5(e_{25}(2)+e_{25}(-2))=10\cos(4\pi/25)\)。将 \(b\) 改为 \(2\) 后，驻点方程变为 \(u^2\equiv2\pmod5\)，它没有解，所以 \(S(1,2;25)=0\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1430 行。
+\subsection{一般模数的 Weil 界}
+\label{n2:subsec:0305:03}
+
+在素数模上无法再按提升分组。当 \(p\nmid ab\) 时，将\cref{n2:cor:two-pole-bound}应用于 \(\mathbb F_p^\times\) 上的 \(ax+b/x\)，取平凡乘法特征，得到 \(|S(a,b;p)|\le2\sqrt p\)。这一步调用了\secref{n2:sec:0304}给出的外部特征和估计。当 \(a,b\) 中恰有一个模 \(p\) 为零时，可利用对称性设 \(b\equiv0\pmod p\)。从全域上的和 \(\sum_x e_p(ax)=0\) 中扣去 \(x=0\) 处的 \(1\)，得到 \(S(a,b;p)=-1\)。
+
+\begin{theorem}[Kloosterman 和的 Weil 界]\label{n2:thm:kloosterman-weil}
+	设 \(a,b\) 为整数，\(c\) 为正整数，\(\tau(c)\) 为 \(c\) 的正约数个数。则
+	\[
+	  |S(a,b;c)|\le \tau(c)\sqrt{c\,\gcd(a,b,c)} .
+	\]
+\end{theorem}
+\begin{proof}
+	先证对 \(p^k\) 且 \(p\nmid\gcd(a,b)\) 的估计 \((k+1)p^{k/2}\)。\(k=1\) 的情形已证。若 \(k\ge2\)，取 \(j=\lfloor k/2\rfloor\)。当只有一个系数为单位时，\(au^2\equiv b\pmod{p^j}\) 没有单位解，此时原和为零。以下设两个系数均为单位；若有驻点 \(u_0\)，则所有驻点均为 \(u_0z\)，其中 \(z^2\equiv1\pmod{p^j}\)。对奇素数 \(p\)，因 \(z-1,z+1\) 不可能同时被 \(p\) 整除，只有 \(z\equiv\pm1\) 两种可能。\cref{n2:lem:kloosterman-stationary}遂给出 \(2p^{k/2}\) 的界。
+
+	对 \(p=2\)，\(j=1,2\) 时分别至多有 \(1,2\) 个根。若 \(j\ge3\)，\(z\) 为奇数，\(z-1,z+1\) 中有一个恰含一个因子 \(2\)，故另一个须被 \(2^{j-1}\) 整除。于是 \(z\equiv\pm1\pmod {2^{j-1}}\)，提升到模 \(2^j\) 至多有四个根。设这三个情形的根数上界分别为 \(r_j=1,2,4\)。当 \(k=2j\) 时引理给出 \(r_j2^{k/2}\)；当 \(k=2j+1\) 时给出 \(\sqrt2\,r_j2^{k/2}\)。逐一代入 \(j=1,2\)，两类系数都不超过 \(k+1\)；\(j\ge3\) 时 \(4\sqrt2<7\le k+1\)。故 \(2\) 的幂也满足所需的界。
+
+	现在允许 \(a,b\) 有公因子。令 \(p^h=\gcd(a,b,p^k)\)。若 \(h<k\)，从两个系数及模数中约去 \(p^h\) 后，至少一个新系数为单位，因此用式\eqref{n2:eq:kloosterman-content}和上面已证的估计，得到局部界
+	\(p^h(k-h+1)p^{(k-h)/2}\le(k+1)\sqrt{p^k p^h}\)。
+	若 \(h=k\)，直接用 \(\varphi(p^k)\le p^k\)。最后将 \(c\) 分解成互素的素数幂。式\eqref{n2:eq:kloosterman-crt}用局部逆元同时乘两个系数，这些逆元都与各自的模数互素，所以各个 \(p^h\) 保持不变。把局部界相乘，再用 \(\prod_{p^k\parallel c}(k+1)=\tau(c)\)，即得所述公式。\(c=1\) 时两边均为 \(1\)。
+\end{proof}
+
+若 \(a=b=0\)，原和等于 \(\varphi(c)\)，取 \(c=p\) 为充分大的素数，就有 \(p-1>2\sqrt p\)。所以不能删去 \(\sqrt{\gcd(a,b,c)}\) 这个因子。固定非零 \(a,b\) 时，式中公因子则至多为 \(\gcd(a,b)\)。
+
+% 纲要位置：数论计划纲要.md，第 1431 行。
+\subsection{Petersson 公式中的 Kloosterman 和}
+\label{n2:subsec:0305:04}
+
+为什么这种和会出现在模形式的 Fourier 系数中？给定正整数 \(m,n\)，固定矩阵 \(\left(\begin{smallmatrix}\alpha&\beta\\c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\mathbb Z)\) 的左下角 \(c>0\)，由行列式为 \(1\) 可得 \(\alpha d\equiv1\pmod c\)。反之，对模 \(c\) 的任一可逆类，取整数代表 \(d\)，选整数 \(\alpha\) 代表它的逆元，再取 \(\beta=(\alpha d-1)/c\)，便得到这样的矩阵。对这些剩余类合计相位 \(e_c(m\alpha+nd)\)，出现的正是 \(S(n,m;c)=S(m,n;c)\)。当 \(c=1\) 时只有一个剩余类，相位为 \(1\)，与约定一致。这给出了迹公式中来自整数矩阵的因子。
+
+\ProseParagraphBreak
+
+在这个公式里，固定整数 \(c\) 后还要对实变量作积分，这部分会出现 Bessel 函数。对非负整数 \(j\)，用
+\[
+ J_j(t)=\sum_{\nu=0}^\infty
+ \frac{(-1)^\nu(t/2)^{2\nu+j}}{\nu!(\nu+j)!}
+\]
+表示 \(j\) 阶第一类\term[Besselhanshu]{Bessel 函数}[Bessel function]\footnote{弗里德里希·威廉·贝塞尔（Friedrich Wilhelm Bessel，1784--1846），德国天文学家、数学家，在研究行星运动时使用了这一族函数。}。它也是 \(e^{it\sin\theta}\) 的第 \(j\) 个 Fourier 系数。事实上，固定 \(t\)，令 \(z=e^{i\theta}\)，在 \(|z|=1\) 上将 \(\exp(tz/2)\exp(-t/(2z))\) 的两个绝对一致收敛的幂级数相乘，\(z^j\) 的系数恰为上式。因而对固定 \(j\)，当 \(t\to0\) 时有 \(J_j(t)=(t/2)^j/j!+O_j(|t|^{j+2})\)。
+
+\ProseParagraphBreak
+
+对固定正整数 \(m,n\) 和偶权 \(k>2\)，全模群的 Petersson 公式\footnote{汉斯·彼得松（Hans Petersson，1902--1984），德国数学家，研究了模形式的内积和 Fourier 系数。}的非对角项含有级数
+\begin{equation}\label{n2:eq:kloosterman-bessel}
+ \sum_{c\ge1}\frac{S(m,n;c)}{c}\,
+ J_{k-1}\left(\frac{4\pi\sqrt{mn}}{c}\right).
+\end{equation}
+这里的“非对角项”指由 \(c>0\) 给出的部分，即 \(2\pi i^{-k}\) 乘以上述级数。它对 \(m=n\) 也可有贡献；\(c=0\) 给出的另一个项是 \(\mathbf1_{m=n}\)。其系数规范及谱一侧的展开见\secref{n2:sec:3102}；两类因子的上述归一化亦可对照\cite[定理~3.1、3.2，第~7--9~页]{Rudnick-Petersson}。本章的结果已经足以验证式\eqref{n2:eq:kloosterman-bessel}绝对收敛：当 \(c\to\infty\)，即便只用 \(|S(m,n;c)|\le c\)，通项也为 \(O_{m,n,k}(c^{1-k})\)。若同时改变 \(m,n\)，自变量 \(4\pi\sqrt{mn}/c\) 未必小，此时还要分析 Bessel 函数在振荡区间的行为。

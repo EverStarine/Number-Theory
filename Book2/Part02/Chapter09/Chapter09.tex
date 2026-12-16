@@ -1,0 +1,275 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第9章　Riemann \(\zeta\) 函数的零点与素数计数
+% 纲要位置：数论计划纲要.md，第 1656 行。
+
+\chapter[Riemann \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的零点与素数计数]{\mbox{Riemann \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的零点}\allowbreak\mbox{与素数计数}}
+\label{n2:ch:09}
+\BookChapterNumber{n2:ch:09}
+
+\begin{chapterabstract}
+	给每个不超过 \(x\) 的素数幂 \(p^k\) 计权 \(\log p\)，所得的权之和记为 \(\psi(x)\)。素数定理给出主项 \(x\)。为了估计 \(\psi(x)-x\)，本章把跳跃处取半权的和写成 Perron 积分，再向左移动积分线。越过 \(1\) 处的极点时，留数恰为 \(x\)。每越过 \(\zeta\) 的一个非平凡零点，便多出一个留数项，其中 \(x\) 的幂次由零点的实部决定。我们先用零点计数选取截断高度，推导显式公式，再用经典无零区域给出有效误差界。反过来，还可以从误差的大小限制零点的位置。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+  \item 用完成函数的对称性计算围道上的辐角变化，估计虚部在 \((0,T]\) 中的非平凡零点数，计入重数。
+  \item 从 Perron 积分逐项求留数，处理素数幂处的半权，并比较截断公式与平滑公式。
+  \item 从局部对数导数和非负三角多项式证明无零区域，选择积分高度估计素数定理的余项。
+  \item 证明 Riemann 假设与素数计数误差的等价性，说明已验证的有限高度能控制哪些计数区间。
+ \end{itemize}
+\end{learninggoals}
+
+\hyperref[n2:ch:08]{上一章}证明了 \(\psi(x)=x+o(x)\)，再由此求出素数个数的渐近式。要看清 \(\psi(x)\) 怎样偏离 \(x\)，不妨先看它在一段短区间内怎样变化。
+
+\ProseParagraphBreak
+
+从 \(48\) 数到 \(50\)，没有遇到新的素数，\(\pi(48)=\pi(49)=\pi(50)=15\)。若按 \(\psi(x)=\sum_{n\le x}\Lambda(n)\) 计数，\(49=7^2\) 却添上了 \(\log7\)。若用 Perron 积分求这串系数的部分和，上下两端对称地趋于无穷时，积分在 \(49\) 处给出的是跳跃后的值，还是跳跃前后的平均值？
+
+\ProseParagraphBreak
+
+在 \(\Re s>1\) 上，\(-\zeta'(s)/\zeta(s)\) 的 Dirichlet 级数正以 \(\Lambda(n)\) 为系数。将 Perron 积分的竖线截在高度 \(\pm U\)，再移到临界带左侧，途中每越过 \(\zeta\) 的一个零点，就要计算被积函数 \(-(\zeta'/\zeta)(s)x^s/s\) 在那里的留数。移线时，上下两端还各要补一条水平边。若水平边太靠近零点，边上的对数导数就可能很大。给定一段高度，其中有多少个零点，又能从哪里画一条与它们隔得足够远的水平线？
+
+\input{Part02/Chapter09/Section0901}
+\input{Part02/Chapter09/Section0902}
+\input{Part02/Chapter09/Section0903}
+\input{Part02/Chapter09/Section0904}
+
+\begin{chaptersummary}
+	对称截断的 Perron 积分在 \(x=49\) 处的极限是跳跃前后的平均值，即 \(\psi_0(49)=\psi(48)+\tfrac12\log7\)。把式\eqref{n2:eq:explicit-symmetric-psi}右端的零点和截到任一固定高度，所得表达式是 \(x\) 的连续函数。因此在包含 \(49\) 的一个邻域中，这些截断式无法一致收敛到有跳跃的 \(\psi_0\)。如果改用正半轴上固定的光滑紧支权，则与权重相应的 Mellin 变换在竖直方向上迅速衰减，公式中的零点和也绝对收敛。
+
+ \ProseParagraphBreak
+
+  要得到有效的素数计数余项，可把截断的 Perron 积分向左移动。经典无零区域决定竖边能移到哪里，局部的对数导数估计则控制新竖边和两条水平边。取截断高度 \(T=\exp(\sqrt{\log x})\)，使截断误差和新竖边积分除以 \(x\) 后都随 \(\sqrt{\log x}\) 指数衰减，得到 \(\psi(x)-x=O(xe^{-c\sqrt{\log x}})\)。
+
+ \ProseParagraphBreak
+
+  如果 Riemann 假设成立，截断显式公式中每个 \(|x^\rho|\) 都等于 \(\sqrt x\)。取 \(T=\sqrt x\)，利用 \(\sum_{|\Im\rho|\le T}1/|\rho|\ll\log^2(2T)\) 估计零点和，再计入截断误差，得到 \(O(\sqrt x\log^2 x)\) 的误差。反过来，只要 \(\psi(x)-x=O_\varepsilon(x^{1/2+\varepsilon})\) 对每个 \(\varepsilon>0\) 都成立，误差的 Mellin 积分便在 \(\Re s>1/2\) 收敛。把积分乘以 \(s\)，再加回 \(s/(s-1)\)，就能延拓 \(-\zeta'/\zeta\)，并看出它在该半平面内只有 \(1\) 处的极点。这排除了实部大于 \(1/2\) 的零点，再用零点对称性便得到 Riemann 假设。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:zeta-scaled-count}
+ 固定 \(0<a<b\)。求 \(aT<\gamma\le bT\) 内的非平凡零点数，保留 \(T\log T\) 项与 \(T\) 项，给出余项的阶。再证明对充分大的 \(T\)，把 \(T<\gamma\le2T\) 中的纵标按重数从小到大排列，必有两个相邻纵标之差不超过 \((2\pi+o(1))/\log T\)。
+\end{exercise}
+\begin{solution}
+ 把\cref{n2:thm:zeta-riemann-von-mangoldt}用于 \(bT,aT\)，将两个主项展开后相减，得
+ \[
+ \begin{aligned}
+  N(bT)-N(aT)
+   ={}&\frac{b-a}{2\pi}T\log T\\
+      &+\frac{T}{2\pi}\bigl(b\log b-a\log a-(b-a)\log(2\pi e)\bigr)
+        +O_{a,b}(\log(T+2)).
+ \end{aligned}
+ \]
+ 这里使用右连续的 \(N\)，所以 \(aT\) 处的零点被减去，而 \(bT\) 处的零点保留。取 \(a=1,b=2\)，所得零点数 \(k\) 与 \(T\log T/(2\pi)\) 渐近相等。对充分大的 \(T\) 有 \(k\ge2\)，这 \(k\) 个纵标的 \(k-1\) 个相邻间距之和至多为 \(T\)，故其中最小者至多为 \(T/(k-1)=(2\pi+o(1))/\log T\)。若有纵标重合，按题意相应间距取零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-critical-sign-count}
+ 取\secref{n2:sec:0901}中连续选择的 \(\vartheta(t)\)，令
+ \[
+   Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it),\qquad t\ge0.
+ \]
+ 证明 \(Z(t)\) 是实值函数，且它在 \(t_*>0\) 变号当且仅当 \(\tfrac12+it_*\) 是奇重零点。设 \(0<A=t_0<t_1<\cdots<t_k=B\)，各 \(Z(t_j)\ne0\)，\(A,B\) 都不是零点纵标。若数列 \(Z(t_0),\dots,Z(t_k)\) 的相邻异号次数恰为 \(N(B)-N(A)\)，证明这段高度中的每个非平凡零点都在临界线上且均为单零点。
+\end{exercise}
+\begin{solution}
+ 在 \(s=\tfrac12+it\) 处有 \(s=1-\bar s\)，因此 \(\xi(s)=\overline{\xi(s)}\) 为实数。由完成因子的表达式，
+ \[
+   \xi(\tfrac12+it)=
+   -\tfrac12(t^2+\tfrac14)\pi^{-1/4}
+             \big|\Gamma(\tfrac14+\tfrac{it}2)\big|\,Z(t).
+ \]
+ 乘在 \(Z(t)\) 上的因子始终是负实数，所以 \(Z(t)\) 也为实数。同一个 \(Z(t)\) 见\cite[式~(25.10.1)、(25.10.2)]{DLMF-Zeta}。复指数里 \(\Gamma\) 函数的辐角改用主值时只会相差 \(2\pi\) 的整数倍，因此 \(Z(t)\) 本身不变。若 \(\tfrac12+it_*\) 是 \(m\) 重零点，把 \(\xi(\tfrac12+it)\) 除以 \((t-t_*)^m\)，所得实函数在 \(t_*\) 连续延拓且非零。因此 \(m\) 为奇数时 \(Z\) 在该处变号，\(m\) 为偶数时两侧同号。若该点非零，由连续性，\(Z\) 在其邻域内同号。
+
+ 对每个满足 \(Z(t_j)Z(t_{j+1})<0\) 的区间，连续性保证其内部至少有一个临界线上的零点。各区间的内部互不相交，因此这样找到的零点互不相同。若异号区间的个数已经等于按重数统计的总数，则每个异号区间恰有一个单零点，而所考虑的高度内的零点已全部找到。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-common-good-ordinate}
+ 给定 \(T\ge2\)、正整数 \(k\) 及任意实数 \(h_1,\ldots,h_k\in[0,T]\)。证明可选同一个 \(u\in[T,T+1]\)，使 \(u+h_j\) 到每一个非平凡零点纵标的距离都至少为 \(c/(k\log(T+2))\)，其中 \(c>0\) 是与 \(T,k,h_j\) 无关的常数。
+\end{exercise}
+\begin{solution}
+ 固定 \(j\)。当 \(T\le u\le T+1\) 时，距离 \(u+h_j\) 小于 \(1\) 的纵标 \(\gamma\) 只能落在 \([T+h_j-1,T+h_j+2]\) 中。用两个长度为 \(2\) 的区间覆盖这个区间，再用\cref{n2:cor:zeta-local-zero-count}和 \(T+h_j\le2T\)，可知其中至多有 \(C\log(T+2)\) 个纵标，\(C\) 是绝对常数。要使 \(|u+h_j-\gamma|\ge\delta\)，只须从 \([T,T+1]\) 中删去以 \(\gamma-h_j\) 为中心、半径为 \(\delta=c/(k\log(T+2))\) 的开区间。将 \(j=1,\ldots,k\) 对应的区间都删去，所删长度至多为 \(2cC\)。取 \(0<c<\min(1,1/(2C))\)，则 \(\delta<1\)，且删去的区间总长小于 \(1\)。任取余下的一点便同时满足所有距离要求。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:explicit-short-interval}
+ 对实数 \(1<a<b\)，令 \(J(a,b)=\psi_0(b)-\psi_0(a)\)。写出 \(J(a,b)\) 的对称零点公式，给出端点素数幂的权重，并用区间 \([7,9]\) 核对算术一侧。
+\end{exercise}
+\begin{solution}
+ 对 \(b,a\) 分别应用式\eqref{n2:eq:explicit-symmetric-psi}。因两个极限都存在，可以在同一高度截断后相减，得到
+ \[
+  J(a,b)=b-a-\lim_{T\to\infty}
+      \sum_{|\Im\rho|\le T}\frac{b^\rho-a^\rho}{\rho}
+    -\frac12\log\frac{1-b^{-2}}{1-a^{-2}} .
+ \]
+ 常数 \(-\log(2\pi)\) 抵消。若 \(a\) 为整数，它在 \(\psi_0(b)\) 中取全权，在 \(\psi_0(a)\) 中取半权，差中留下半权。若 \(b\) 为整数，它在 \(\psi_0(b)\) 中取半权。区间内部的每个素数幂取全权，其余点无贡献。在 \([7,9]\) 上，三个贡献分别来自 \(7,2^3,3^2\)，故 \(J(7,9)=\tfrac12\log7+\log2+\tfrac12\log3=\log(2\sqrt{21})\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:explicit-log-tent}
+ 固定 \(h>0\)，令 \(w_h(u)=\max\{h-|\log u|,0\}\)（\(u>0\)）。求其 Mellin 变换 \(W_h(s)\)。证明当 \(x>e^h\) 时有
+ \[
+  \sum_{n\ge1}\Lambda(n)w_h(n/x)
+    =xW_h(1)-\sum_\rho x^\rho W_h(\rho)
+                    -\sum_{j\ge1}x^{-2j}W_h(-2j).
+ \]
+ 估计在 \(|\Im\rho|\le T\) 处截断的误差，其中 \(T\ge2\)。
+\end{exercise}
+\begin{solution}
+ 令 \(v=\log u\)，则 \(W_h(s)=\int_{-h}^h(h-|v|)e^{sv}\,\mathrm{d}v\)。在 \([-h,0]\)、\([0,h]\) 分别积分，得
+ \[
+ W_h(s)=\frac{e^{hs}+e^{-hs}-2}{s^2}\quad(s\ne0),\qquad W_h(0)=h^2 .
+ \]
+ 这个函数在任意固定竖带上均按 \(O((1+|t|)^{-2})\) 衰减。虽然 \(w_h\) 在三个折点不可微，仍可沿用\cref{n2:thm:schwartz-inversion}证明中的高斯积分。事实上，对固定的 \(c>1\)，函数 \(f(v)=e^{cv}w_h(e^v)\) 连续、有界且可积，\(\widehat f(\xi)=W_h(c-2\pi i\xi)\) 也可积。给反演积分乘上 \(e^{-\pi\varepsilon\xi^2}\) 后即可换序，再由支配收敛令 \(\varepsilon\downarrow0\)，得到逐点的 Fourier 反演。换回原变量即得 \(w_h\) 的 Mellin 反演。在 \(\Re s=c\) 上逐项反演 \(D(s)\) 时，绝对值积分之和有限。
+
+ 按\cref{n2:lem:zeta-good-ordinate}选取上边的高度 \(U\)，在 \(\pm U\) 之间把积分线从 \(c=2\) 移到负奇整数 \(-A\)。固定 \(A\) 时，两条水平边上的积分均由 \(O_{h,A,x}(U^{-2}\log^2(2U))\) 控制，趋于零。零点和绝对收敛。在新竖线上用 \(|W_h(-A+it)|\ll e^{Ah}/(A^2+t^2)\) 及式\eqref{n2:eq:explicit-left-logder}，将 \(t=Av\) 代入，得到积分的模至多为
+ \[
+  O\!\left((e^h/x)^A
+      \int_{\mathbb R}\frac{\log(2+A+|t|)}{A^2+t^2}\,\mathrm{d}t\right)
+     =O\!\left((e^h/x)^A\frac{\log(2+A)}{A}\right).
+ \]
+ 因 \(x>e^h\)，令 \(A\to\infty\) 后只留下题中留数，各平凡零点项的绝对值之和也收敛。对非平凡零点，\(|x^\rho|\le x\)，且 \(|W_h(\rho)|\ll_h(1+|\Im\rho|)^{-2}\)。由\cref{n2:cor:zeta-local-zero-count}逐个单位高度区间求和，\(|\Im\rho|>T\) 的尾部为 \(O_h(x\log(2T)/T)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:explicit-prime-power-inversion}
+ 令 \(\Pi_0(x)=\sum_{p^k\le x}^{*}1/k\) 及 \(\pi_0(x)=\sum_{p\le x}^{*}1\)，其中 \(k\ge1\)，星号表示等于 \(x\) 的项取半权。对 \(x\ge2\)，证明
+ \[
+ \Pi_0(x)=\frac{\psi_0(x)}{\log x}
+       +\int_2^x\frac{\psi(t)}{t(\log t)^2}\,\mathrm{d}t,\qquad
+ \pi_0(x)=\sum_{m\le\log x/\log2}\frac{\mu(m)}{m}\,\Pi_0(x^{1/m}).
+ \]
+ 在 \(x=9\) 处检验第二式。
+\end{exercise}
+\begin{solution}
+ 对闭区间部分和使用 Abel 求和。每个 \(p^k\) 处的权由 \(\log p\) 除以 \(\log(p^k)\) 后恰为 \(1/k\)，而 \(\psi(2^-)=0\)。所得端点项为 \(\psi(x)/\log x\)，积分项如题。若 \(x=p^k\)，把闭区间和改为半权和，左右两边的端点项都减少 \(1/(2k)\)。若 \(x\) 不是素数幂，则无须调整端点。
+
+ 根据定义，有 \(\Pi_0(x)=\sum_{k\ge1}\pi_0(x^{1/k})/k\)，超过 \(\log x/\log2\) 的项均为零。把此式代入题给第二式的右边，交换有限和。对每个 \(r=mk\)，\(\pi_0(x^{1/r})\) 的系数为 \(r^{-1}\sum_{m\mid r}\mu(m)\)，仅在 \(r=1\) 时为 \(1\)，其余皆为零。开方保留了 \(p^r=x\) 与 \(p=x^{1/r}\) 之间的对应，半权也随之保留。
+
+ 对 \(x=9\)，有 \(\Pi_0(9)=4+\tfrac12+\tfrac13+\tfrac14=\tfrac{61}{12}\)，最后一项来自 \(3^2=9\)。另有 \(\Pi_0(3)=1+\tfrac12\) 与 \(\Pi_0(9^{1/3})=1\)。反演得到 \(\tfrac{61}{12}-\tfrac34-\tfrac13=4\)，恰为 \(2,3,5,7\) 四个素数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-good-height-derivatives}
+ 设 \(T\ge20\)，\(T_*\in[T,T+1]\) 与每个非平凡零点纵标的距离至少为 \(b/\log(T+3)\)，其中 \(b>0\) 固定。证明对每个整数 \(k\ge0\)，一致地对 \(-1/2\le\sigma\le3/2\) 有
+ \[
+    \left|\left(\frac{\mathrm d}{\mathrm ds}\right)^k
+         \frac{\zeta'}{\zeta}(\sigma+iT_*)\right|
+           \ll_{k,b} \bigl(\log(T+3)\bigr)^{k+2}.
+ \]
+\end{exercise}
+\begin{solution}
+ 记 \(L=\log(T+3)\)，取 \(r=\min(1,b)/(4L)\)。以 \(s_0=\sigma+iT_*\) 为心、\(r\) 为半径的闭圆盘仍在 \(-1\le\Re s\le2,\ \Im s\ge10\) 内，且盘中任意点的虚部与每个零点纵标的距离至少为 \(b/L-r\ge b/(2L)\)。因此 \(\zeta'/\zeta\) 在圆盘上全纯。在式\eqref{n2:eq:zeta-local-logder}中，每个分式的模至多为 \(2L/b\)，项数由\cref{n2:cor:zeta-local-zero-count}知为 \(O(L)\)。故盘内有 \(|\zeta'/\zeta|\ll_b L^2\)。在盘心用 Cauchy 导数估计，至多再乘以 \(k!r^{-k}\ll_{k,b}L^k\)，即得所求。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-zero-free-exponent}
+ 假设有 \(a,\nu>0\)，使每个非平凡零点 \(\beta+i\gamma\) 都满足
+ \[
+      \beta\le1-\frac{a}{(\log(|\gamma|+3))^\nu}.
+ \]
+ 只用这条无零区估计以及局部零点计数、截断显式公式，证明存在 \(d=d(a,\nu)>0\)，使
+ \[
+     \psi(x)=x+O_{a,\nu}\!\left(
+               x\exp\bigl(-d(\log x)^{1/(1+\nu)}\bigr)\right).
+ \]
+\end{exercise}
+\begin{solution}
+ 由式\eqref{n2:eq:rh-zero-reciprocals}，对 \(T\ge2\) 有 \(\sum_{|\gamma|\le T}1/|\rho|\ll\log^2(T+3)\)。该估计只用到局部零点计数。
+ 对半整数 \(x\ge5/2\) 取 \(2\le T\le x\)。零点若满足 \(|\gamma|\le T\)，则
+ \[
+    |x^\rho|\le x\exp\left(-\frac{a\log x}{(\log(T+3))^\nu}\right).
+ \]
+ 把这两个界代入\cref{n2:thm:zeta-explicit-truncated}，得到
+ \[
+   |\psi(x)-x|\ll x\log^2(T+3)
+   \exp\left(-\frac{a\log x}{(\log(T+3))^\nu}\right)
+   +\frac{x\log^2(2xT)}{T}.
+ \]
+ 令 \(\log T=(\log x)^{1/(1+\nu)}\)，两个误差中的衰减指数就同阶。对充分大的 \(x\)，有 \(\log(T+3)\le2\log T\)，取 \(d=\tfrac12\min(1,a/2^\nu)\) 就可吸收对数因子。有界区间通过增大隐含常数补入。最后在 \(y=\lfloor x\rfloor+1/2\) 处应用半整数结论，利用 \(\psi(x)=\psi(y)\) 和 \(|x-y|\le1/2\)，便得到所有实数 \(x\ge2\) 的估计。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-inverse-log-expansion}
+ 对每个固定的整数 \(m\ge1\)，证明
+ \[
+     \pi(x)=x\sum_{j=1}^{m}\frac{(j-1)!}{(\log x)^j}
+                   +O_m\left(\frac{x}{(\log x)^{m+1}}\right)
+                   \qquad (x\to\infty).
+ \]
+ 若 \(x>e\) 固定，让 \(m\) 趋于无穷，右端的主项之和是否收敛？
+\end{exercise}
+\begin{solution}
+ 记 \(I_j(x)=\int_2^x(\log t)^{-j}\,\mathrm dt\)。分部积分得
+ \[
+   I_j(x)=\frac{x}{(\log x)^j}-\frac2{(\log2)^j}+jI_{j+1}(x).
+ \]
+ 从 \(\operatorname{Li}(x)=I_1(x)\) 出发迭代 \(m\) 次，依次得到所列的 \(m\) 项，余下的是 \(m!I_{m+1}(x)\) 与一个只依赖 \(m\) 的常数。当 \(x\ge4\) 时，将最后的积分从 \(\sqrt x\) 处分开，前段是 \(O_m(\sqrt x)\)，后段由 \(\log t\ge\tfrac12\log x\) 得 \(O_m(x/(\log x)^{m+1})\)。式\eqref{n2:eq:zeta-classical-pi-error}中的误差也被后一个界吸收，因为 \(e^{-c\sqrt{\log x}}(\log x)^{m+1}\to0\)。对固定的 \(x\)，相邻两个主项的比值为 \(j/\log x\)，当 \(j\) 足够大时超过 \(2\)，级数的项甚至不趋于零。若让 \(m\) 随 \(x\) 增长，还须另行控制余项常数对 \(m\) 的依赖。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:rh-primes-short-intervals}
+ 在 Riemann 假设下，设 \(0<h=h(x)\le x\)，且 \(h/(\sqrt x\log^2 x)\to\infty\)。证明
+ \[
+   \pi(x+h)-\pi(x)\sim\frac{h}{\log x}.
+ \]
+ 若 \(p_n\) 是第 \(n\) 个素数，再证明 \(p_{n+1}-p_n=O(\sqrt{p_n}\log^2p_n)\)。
+\end{exercise}
+\begin{solution}
+ 由式\eqref{n2:eq:rh-pi-li}，所求计数为
+ \[
+  \int_x^{x+h}\frac{\mathrm dt}{\log t}+O(\sqrt x\log x).
+ \]
+ 在 \(x\le t\le2x\) 上，\(\log t=\log x+O(1)\)，故积分等于 \((h/\log x)(1+O(1/\log x))\)。所给增长条件保证误差上界与 \(h/\log x\) 之比趋于零。
+
+ 若 \(h\) 只是 \(\sqrt x\log^2x\) 的固定倍数，前一问的渐近式便不能直接用。取常数 \(C>0\) 使上式端点合并后的误差绝对值至多为 \(C\sqrt x\log x\)。要保证区间中至少有一个素数，只需让积分大于误差上界。取 \(h=4(C+1)\sqrt x\log^2x\)，则 \(x\) 充分大时 \(h\le x\)，而积分至少为 \(h/\log(2x)>2(C+1)\sqrt x\log x\)。于是区间 \((x,x+h]\) 至少有一个素数。代入 \(x=p_n\) 就得到相邻素数之差的界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:rh-weighted-mangoldt}
+ 证明 Riemann 假设与下式等价：
+ \[
+  \sum_{n\le x}\frac{\Lambda(n)}{\sqrt n}
+      =2\sqrt x+O\bigl(\log^3(2x)\bigr)\qquad(x\ge1).
+ \]
+\end{exercise}
+\begin{solution}
+ 记左边为 \(B(x)\)。由部分求和，
+ \[
+ B(x)=\frac{\psi(x)}{\sqrt x}+\frac12\int_1^x\frac{\psi(t)}{t^{3/2}}\,\mathrm dt .
+ \]
+ 在 Riemann 假设下代入 \(\psi(t)=t+O(\sqrt t\log^2(2t))\)，主项是 \(2\sqrt x-1\)，端点误差为 \(O(\log^2(2x))\)。积分误差由 \(\int_1^x\log^2(2t)\,\mathrm dt/t=O(\log^3(2x))\) 控制。
+
+ 反过来，对 \(B\) 以 \(\sqrt t\) 为权部分求和，有
+ \[
+ \psi(x)=\sqrt x\,B(x)-\frac12\int_1^x\frac{B(t)}{\sqrt t}\,\mathrm dt .
+ \]
+ 代入题设得到 \(\psi(x)=x+1+O(\sqrt x\log^3(2x))\)，其中积分误差用了 \(\int_1^x t^{-1/2}\,\mathrm dt\le2\sqrt x\)。这一估计满足\cref{n2:thm:rh-error-criterion}的第二项，故推出 Riemann 假设。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-error-exponent}
+ 令 \(\Theta=\sup_\rho\Re\rho\)，其中 \(\rho\) 取遍 \(\zeta\) 的非平凡零点。证明
+ \[
+  \limsup_{x\to\infty}
+  \frac{\log\bigl(2+|\psi(x)-x|\bigr)}{\log x}
+      =\Theta .
+ \]
+\end{exercise}
+\begin{solution}
+ 由\cref{n2:thm:zeta-riemann-von-mangoldt,n2:thm:zeta-zero-symmetries}，非平凡零点存在并关于临界线对称，所以 \(1/2\le\Theta\le1\)。对半整数 \(y\ge5/2\)，在式\eqref{n2:eq:explicit-truncated-psi}中取 \(T=y\)。由 \(|y^\rho|\le y^\Theta\) 及式\eqref{n2:eq:rh-zero-reciprocals}，有 \(|\psi(y)-y|\ll y^\Theta\log^2(2y)\)。取 \(y=\lfloor x\rfloor+1/2\) 推到一般 \(x\)，得到题中上极限至多为 \(\Theta\)。
+
+ 若上极限严格小于 \(\Theta\)，可在二者之间选一个实数 \(\alpha\)。于是对充分大的 \(x\) 有 \(|\psi(x)-x|\le x^\alpha\)。由上确界的定义，存在零点 \(\rho_0\) 满足 \(\Re\rho_0>\alpha\)。但在式\eqref{n2:eq:rh-mellin-reverse}中，误差的积分已在 \(\Re s>\alpha\) 局部一致绝对收敛，于是负对数导数在 \(\rho_0\) 处全纯，与其在该处有极点矛盾。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:rh-tested-counts}
+ 对紧支于 \((0,\infty)\) 的实值光滑函数 \(w\)，令
+ \(W(s)=\int_0^\infty w(u)u^{s-1}\,\mathrm du\) 及
+ \(S_w(x)=\sum_{n\ge1}\Lambda(n)w(n/x)\)。证明 Riemann 假设与下述条件等价：对每个这样的 \(w\ge0\)，
+ \[
+  S_w(x)=xW(1)+O_w(\sqrt x)\qquad(x\to\infty).
+ \]
+\end{exercise}
+\begin{solution}
+ 在 Riemann 假设下，\cref{n2:thm:zeta-explicit-smooth}中每个非平凡零点满足 \(|x^\rho|=\sqrt x\)，且 \(\sum_\rho|W(\rho)|<\infty\)。剩余积分为 \(O_w(x^{-1})\)，从而得到所求界。与阶跃权对应的式\eqref{n2:eq:rh-psi-theta}相比，这里的零点和可以直接取绝对值，不必按 \(x\) 选截断高度。
+
+ 假设题给条件成立。对 \(\Re s>1\)，以 \(u=n/x\) 作代换，得到
+ \[
+ \int_0^\infty S_w(x)x^{-s-1}\,\mathrm dx
+        =W(s)\sum_{n\ge1}\frac{\Lambda(n)}{n^s}
+        =-W(s)\frac{\zeta'}{\zeta}(s).
+ \]
+ 绝对收敛来自 \(\sum_n\Lambda(n)n^{-\Re s}<\infty\) 和 \(w\) 的紧支性。若 \(\operatorname{supp}(w)\subset[a,b]\subset(0,\infty)\)，则 \(x<1/b\) 时 \(S_w(x)=0\)，所以从 \(0\) 到 \(1\) 的积分关于 \(s\) 是整函数。在从 \(1\) 到无穷的积分中减去 \(xW(1)\)，由题设得到 \(\Re s>1/2\) 上的全纯函数。所减部分的积分为 \(W(1)/(s-1)\)。因此 \(-W(s)\zeta'(s)/\zeta(s)\) 在这个开半平面内至多在 \(1\) 有极点。
+
+ 若有非平凡零点 \(\rho=\beta+i\gamma\) 满足 \(\beta>1/2\)，取足够小的 \(h>0\) 使 \(|\gamma|h<\pi/3\)。可取非负、非恒零的光滑函数 \(w\) 紧支于 \((1,e^h)\)。在其支集上 \(\Re(u^{\rho-1})=u^{\beta-1}\cos(\gamma\log u)>0\)，故 \(\Re W(\rho)>0\)。这个 \(W\) 无法消去负对数导数在 \(\rho\) 处的极点，产生矛盾。利用零点对称性即得 Riemann 假设。
+\end{solution}

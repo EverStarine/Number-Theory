@@ -1,0 +1,141 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 5.3 Dirichlet \(L\) 函数的函数方程
+% 纲要位置：数论计划纲要.md，第 1484 行。
+
+\section{Dirichlet \texorpdfstring{\(L\)}{L} 函数的函数方程}
+\label{n2:sec:0503}
+
+\chapref{n2:ch:04}对整数格上的高斯函数作 Poisson 求和，得到 \(\zeta\) 的函数方程。若 \(\chi\) 是模 \(q>1\) 的本原特征，在每个格点 \(n\) 处给高斯函数乘上 \(\chi(n)\)，尺度 \(u\) 换成 \(1/u\) 后，各个频率上会出现什么权？
+
+\ProseParagraphBreak
+
+先把整数格按模 \(q\) 的剩余类分开，使 \(\chi(n)\) 在每组内固定为 \(\chi(r)\)。对平移格 \(r+q\mathbb Z\) 用 Poisson 求和，频率 \(m/q\) 对应的平移因子为 \(e^{2\pi i mr/q}\)。乘回 \(\chi(r)\) 再对 \(r\) 求和，就得到\chapref{n2:ch:03}算过的 Gauss 和，其中依赖 \(m\) 的部分是共轭特征。这就是函数方程另一边出现 \(\bar\chi\) 的原因。
+
+% 纲要位置：数论计划纲要.md，第 1486 行。
+\subsection{本原 Gauss 和的模长}
+\label{n2:subsec:0503:01}
+
+设 \(\chi\) 是模 \(q>1\) 的本原特征，记 \(a\in\{0,1\}\) 为满足 \(\chi(-1)=(-1)^a\) 的整数。写 \(e_q(u)=\exp(2\pi i u/q)\)，取正号的 Gauss 和
+\[
+ \tau(\chi)=\sum_{r\bmod q}\chi(r)e_q(r).
+\]
+由\cref{n2:prop:primitive-gauss-transform}，对每个整数 \(m\)，\(\sum_{r\bmod q}\chi(r)e_q(mr)=\bar\chi(m)\tau(\chi)\)。在非单位频率处，这个等式的两端都为零，本原性正是用在这里。将各频率的模平方相加，得到 \(\varphi(q)|\tau(\chi)|^2=q\varphi(q)\)，故 \(|\tau(\chi)|=\sqrt q\)。另一方面，逐项取共轭，再以 \(-r\) 代替 \(r\)，可得
+\[
+ \overline{\tau(\chi)}=(-1)^a\tau(\bar\chi),\qquad
+ \tau(\chi)\tau(\bar\chi)=(-1)^a q .
+\]
+因而 \(\tau(\chi)/\sqrt q\) 的模为 \(1\)。下面处理奇特征时会用到函数 \(x e^{-\pi ux^2/q}\)，其 Fourier 变换还会多出一个 \(1/i\)。
+
+% 纲要位置：数论计划纲要.md，第 1487 行。
+\subsection{带特征的 \texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 变换}
+\label{n2:subsec:0503:02}
+
+若直接用 \(\sum_n\chi(n)e^{-\pi n^2u/q}\)，奇特征的 \(n,-n\) 两项会相消。为了使两项相加，对奇特征再乘一个 \(n\)。统一记
+\[
+ \Theta_\chi(u)=\sum_{n\in\mathbb Z}n^a\chi(n)e^{-\pi n^2u/q},
+ \qquad u>0 .
+\]
+这里 \(a=0\) 时 \(n^0=1\)，\(q>1\) 时 \(\chi(0)=0\)。对每个 \(u>0\) 级数绝对收敛。定义
+\begin{equation}\label{n2:eq:dirichlet-root-number}
+ \varepsilon_\chi=\frac{\tau(\chi)}{i^a\sqrt q},
+ \qquad |\varepsilon_\chi|=1,\qquad
+ \varepsilon_{\bar\chi}=\overline{\varepsilon_\chi}.
+\end{equation}
+后两个等式来自刚才的 Gauss 和公式。数 \(\varepsilon_\chi\) 称为 \(\chi\) 的\term[genshu]{根数}[root number]。
+\symidx{\(\varepsilon_\chi\)：本原 Dirichlet 特征的根数}
+
+\begin{proposition}\label{n2:prop:theta-primitive-character}
+ 设 \(\chi\) 是模 \(q>1\) 的本原特征，\(\chi(-1)=(-1)^a\)，\(a\in\{0,1\}\)。则对 \(u>0\) 有
+ \begin{equation}\label{n2:eq:dirichlet-theta-inversion}
+   \Theta_\chi(u)=\varepsilon_\chi u^{-1/2-a}\Theta_{\bar\chi}(1/u).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 取 Fourier 核 \(e^{-2\pi i x\xi}\)，置 \(h(x)=x^a e^{-\pi ux^2/q}\)。由\cref{n2:lem:fourier-gaussian}及对 \(\xi\) 求导的公式，
+ \[
+  \widehat h(\xi)=(q/u)^{1/2}
+          \left(\frac{q\xi}{iu}\right)^a e^{-\pi q\xi^2/u}.
+ \]
+ 在 \(a=1\) 时，这是因为 \(\widehat{xg}(\xi)=-\widehat g'(\xi)/(2\pi i)\)，高斯函数的衰减允许在积分下求导。在平移格 \(r+q\mathbb Z\) 上用式\eqref{n2:eq:shifted-poisson}，得
+ \[
+  \sum_{n\equiv r\bmod q}h(n)
+    =\frac1q\sum_{m\in\mathbb Z}e_q(mr)\widehat h(m/q).
+ \]
+ 乘以 \(\chi(r)\) 再对 \(r\bmod q\) 求和。对每个 \(m\)，有限和为 \(\bar\chi(m)\tau(\chi)\)，而 \(\widehat h(m/q)\) 的幂因子是 \(m^a/(iu)^a\)。提出与 \(m\) 无关的 \(\tau(\chi)/(i^a\sqrt q)\) 和 \(u^{-1/2-a}\)，余下的和含 \(m^a\bar\chi(m)e^{-\pi m^2/(qu)}\)，就是 \(\Theta_{\bar\chi}(1/u)\)。两端的级数都因高斯衰减而绝对收敛，故可以这样换序。
+\end{proof}
+
+\begin{example}\label{n2:exm:quartic-root-five}
+ 仍取\cref{n2:exm:quartic-jacobi-five}中模 \(5\) 的四阶特征 \(\chi\)，使 \(\chi(2)=i\)。模数为素数，非主特征必为本原特征。又 \(\chi(-1)=\chi(2)^2=-1\)，故它是奇特征。把 \(1,4\) 和 \(2,3\) 分别配对，得到 \(e_5(1)-e_5(-1)\) 和 \(i(e_5(2)-e_5(-2))\)。因此
+ \[
+ \tau(\chi)=2i\sin(2\pi/5)-2\sin(4\pi/5),\qquad
+ \varepsilon_\chi=\frac{2}{\sqrt5}
+           \bigl(\sin(2\pi/5)+i\sin(4\pi/5)\bigr).
+ \]
+ 根数的实部与虚部均为正。对共轭特征作同样的计算，\(\tau(\bar\chi)\) 中实部的符号改变，而 \(\varepsilon_{\bar\chi}\) 中虚部的符号改变，符合式\eqref{n2:eq:dirichlet-root-number}。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1488 行。
+\subsection{奇偶性与 \texorpdfstring{\(\Gamma\)}{\NumberTheoryPdfGamma{}} 因子}
+\label{n2:subsec:0503:03}
+
+取 \(\Theta_\chi\) 的 Mellin 积分时，要使正整数 \(n\) 对应的项最后带有 \(n^{-s}\)。由于高斯函数中出现的是 \(n^2u\)，而格点权中还有 \(n^a\)，Mellin 指数应取 \((s+a)/2\)。又因 \(n^a\chi(n)=(-n)^a\chi(-n)\)，正负两项相等。对 \(\Re s>1\)，令
+\begin{equation}\label{n2:eq:dirichlet-completion}
+ \Lambda(s,\chi)=\left(\frac q\pi\right)^{(s+a)/2}
+       \Gamma\!\left(\frac{s+a}{2}\right)L(s,\chi)
+   =\frac12\int_0^\infty \Theta_\chi(u)u^{(s+a)/2}\,\frac{\mathrm du}{u}.
+\end{equation}
+称 \(\Lambda(s,\chi)\) 为\term[wanchengDirichletLhanshu]{完成 Dirichlet \(L\) 函数}[completed Dirichlet \(L\)-function]。\symidx{\(\Lambda(s,\chi)\)：本原特征的完成 Dirichlet \(L\) 函数}
+
+\ProseParagraphBreak
+
+为证积分等式，把 \(n\ge1\) 的各项分别作换元 \(v=\pi n^2u/q\)。积分贡献 \(n^{-(s+a)}\)，乘回来自 \(\theta\) 级数的 \(n^a\) 恰好给出 \(n^{-s}\)。在 \(\sigma=\Re s>1\) 时，各项绝对积分之和由 \((q/\pi)^{(\sigma+a)/2}\Gamma((\sigma+a)/2)\sum_{n\ge1}n^{-\sigma}\) 控制，故可逐项积分。可见，偶特征对应的 \(\Gamma\) 因子为 \(\Gamma(s/2)\)，奇特征对应的则为 \(\Gamma((s+1)/2)\)。换元还给出尺度因子 \((q/\pi)^{(s+a)/2}\)。
+
+% 纲要位置：数论计划纲要.md，第 1489 行。
+\subsection{本原特征的函数方程}
+\label{n2:subsec:0503:04}
+
+完成函数已有 Mellin 积分表示。和 \(\zeta\) 的情形一样，可以在尺度 \(1\) 处分割积分，再用 \(\theta\) 变换把两段放到同一个积分区间。此处零频率的项已经消失，所得表达式没有完成 \(\zeta\) 函数在 \(0,1\) 处的两个极点。
+
+\begin{theorem}\label{n2:thm:primitive-dirichlet-functional}
+ 设 \(\chi\) 是导子 \(q>1\) 的本原特征，\(\chi(-1)=(-1)^a\)，\(a\in\{0,1\}\)。式\eqref{n2:eq:dirichlet-completion}中的 \(\Lambda(s,\chi)\) 延拓为整函数，满足
+ \begin{equation}\label{n2:eq:primitive-dirichlet-functional}
+ \Lambda(s,\chi)=\varepsilon_\chi\,\Lambda(1-s,\bar\chi),
+ \qquad \varepsilon_\chi=i^{-a}\tau(\chi)/\sqrt q .
+ \end{equation}
+ 导子 \(1\) 的本原特征给出完成 \(\zeta\) 函数，其函数方程是根数为 \(1\) 的同一亚纯恒等式。
+\end{theorem}
+\begin{proof}
+ 对 \(q>1\)，令
+ \[
+ J_\chi(s)=\frac12\int_1^\infty\Theta_\chi(u)u^{(s+a)/2}\,\frac{\mathrm du}{u}.
+ \]
+ 对 \(u\ge1\) 及 \(|n|\ge1\)，有 \(n^2u\ge (u+n^2)/2\)，故 \(\Theta_\chi(u)=O_q(e^{-\pi u/(2q)})\)。在每个紧集上，该衰减控制任意次 \(s\) 导数带来的对数幂，所以 \(J_\chi\) 为整函数。先取 \(\Re s>1\)，在式\eqref{n2:eq:dirichlet-completion}的小尺度积分中代入式\eqref{n2:eq:dirichlet-theta-inversion}，\(u\) 的幂次由 \((s+a)/2\) 变成 \((s-1-a)/2\)。令 \(v=1/u\)，原来的 \(0<u<1\) 就移到 \(1<v<\infty\)，指数变成 \((1-s+a)/2\)，便得到
+ \[
+ \Lambda(s,\chi)=J_\chi(s)+\varepsilon_\chi J_{\bar\chi}(1-s).
+ \]
+ 右端给出全平面上的整函数延拓。交换 \(\chi,\bar\chi\) 以及 \(s,1-s\)，利用 \(\varepsilon_\chi\varepsilon_{\bar\chi}=1\) 即得函数方程。导子 \(1\) 时，作 \(\theta\) 变换时要保留格点 \(0\) 的贡献，作 Mellin 积分时则要从 \(\theta\) 级数中减去这一项。\cref{n2:thm:zeta-functional-equation}已给出其亚纯函数方程。
+\end{proof}
+
+在绝对收敛域内逐项取共轭，得到 \(\overline{L(\bar s,\chi)}=L(s,\bar\chi)\)，解析延拓后仍成立。\(\Gamma\) 函数有同样的共轭性质，故可将函数方程写成
+\[
+ \Lambda(s,\chi)=\varepsilon_\chi\,\overline{\Lambda(1-\bar s,\chi)} .
+\]
+这样看同一个特征 \(\chi\) 时，对称点是 \(1-\bar s\)。例如在临界线上取 \(\varepsilon_\chi=e^{i\omega}\)，则 \(e^{-i\omega/2}\Lambda(1/2+it,\chi)\) 对实数 \(t\) 总是实数。当 \(q>1\) 时，用正号 Gauss 和写出的另一种函数方程见\cite[式~(25.15.5)、(25.15.6)]{DLMF-Zeta}。
+
+% 纲要位置：数论计划纲要.md，第 1490 行。
+\subsection{函数方程的适用范围与平凡零点}
+\label{n2:subsec:0503:05}
+
+模 \(1\) 的情形同时解释了极点的来源。用 \(\Theta_{\mathbb Z}(u)-1\) 作 Mellin 积分后，在 \(0<u<1\) 上单独积分 \(u^{-1/2}-1\) 的贡献，得到 \(1/(s(s-1))\)（式\eqref{n2:eq:completed-zeta-split}），所以 \(\Lambda(s,\mathbf1)\) 在 \(0,1\) 的留数分别为 \(-1,1\)。当 \(\chi\) 是导子 \(q>1\) 的本原特征时，变换前后格点 \(0\) 处的权都为零，完成函数两端的积分都没有这项。
+
+\ProseParagraphBreak
+
+另一方面，\(\Gamma((s+a)/2)\) 在 \(s=-a-2j\)（\(j\ge0\) 为整数）有单极点。若 \(\chi\) 是模 \(q>1\) 的本原特征，则完成函数在这些点全纯。乘积中 \(\Gamma\) 因子的极点须由 \(L(s,\chi)\) 的零点抵消。如果 \(s_0=-a-2j<0\)，则 \(1-s_0>1\)，由 Euler 乘积，\(\Lambda(1-s_0,\bar\chi)\ne0\)。函数方程于是给出 \(\Lambda(s_0,\chi)\ne0\)，所以 \(L(s,\chi)\) 在该点恰有单零点。同样，在 \(\Re s<0\) 的其余点处，完成因子有限非零，故 \(L(s,\chi)\ne0\)。若 \(\chi\) 为偶特征，\(s=0\) 对应的点 \(1\) 已不在 Euler 乘积绝对收敛的半平面内。\secref{n2:sec:0802}将证明 \(L(1,\bar\chi)\ne0\)，届时同样可知 \(s=0\) 是 \(L(s,\chi)\) 的单零点。
+
+\begin{example}\label{n2:exm:imprimitive-completion-fifteen}
+ 再看\cref{n2:exm:l-three-nine-fifteen}中模 \(15\) 的特征。若误把模数 \(15\) 当成式\eqref{n2:eq:dirichlet-completion}中完成因子里的导子，再乘以模 \(15\) 的 \(L\) 函数，就会得到 \(D(s)\Lambda(s,\chi_3)\)，其中
+ \[
+ D(s)=5^{(s+1)/2}(1+5^{-s}).
+ \]
+ 由于 \(\tau(\chi_3)=e_3(1)-e_3(2)=i\sqrt3\)，\(\chi_3\) 的根数为 \(1\)。但 \(D(0)=2\sqrt5,\ D(1)=6\)，二者模长不同，而 \(\Lambda(0,\chi_3)=\Lambda(1,\chi_3)\ne0\) 由前面的函数方程和 \(L(1,\chi_3)\) 的计算得到。故这样构造的函数无法用一个模长为 \(1\) 的常数联系 \(s\) 和 \(1-s\)。计算时应对导子 \(3\) 的本原函数使用函数方程，再按式\eqref{n2:eq:induced-l-bad-factors}乘回删去局部因子所产生的有限乘积。
+\end{example}

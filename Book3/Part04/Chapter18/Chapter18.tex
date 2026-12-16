@@ -1,0 +1,150 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第18章　有理点的高度计数
+
+\chapter{有理点的高度计数}
+\label{n3:ch:18}
+\BookChapterNumber{n3:ch:18}
+
+\begin{chapterabstract}
+本章在给定的高度上界内数有理点。射影空间的计数来自实区域的体积和逐个素数检验的本原条件。在分裂二次曲面上，每点由两组射影坐标给出；把它们的高度相乘，点数主项就多出一个对数因子。若把两组坐标的高度分别取不同的幂，一条原先只贡献低阶项的直线也可能改变主项常数。Manin 猜想预言，剔除合适的薄集后，主项的幂次可以从除子类算出。对于反典范高度，Peyre 给出了用 adèle 测度计算预期系数的公式。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从本原整数坐标推出射影空间的点数公式，并估计取整和截断各带来多大误差。
+ \item 为实区域和素数幂同余条件选取相容的密度，判断何时可以将局部因子相乘。
+ \item 利用分裂二次曲面的两组参数计算乘积高度下的主项，比较曲面与边界上的点数。
+ \item 从线丛和有效锥计算典型例子的预期增长指数，并检验反典范高度所用的常数。
+\end{itemize}
+\end{learninggoals}
+
+前几章在有理点有限的曲线上求出了完整的点表。射影直线却已经包含全部有理数，要数点，须先指定范围。只限制分母会留下全部整数，因此连分子也要限制。把有理数写成分数 \(a/b\)，其中 \(b>0\)，再要求 \(\max(|a|,b)\le B\)，就可以在有界的矩形内数整数对。
+
+\ProseParagraphBreak
+
+矩形内的 \((1,2)\) 与 \((2,4)\) 表示同一个分数。只保留互素数对，每个分数便只算一次。怎样估计矩形中有多少这样的数对？可以先按素数逐个考察哪些数对要删去，再证明因大素数而删去的数对合起来只占很小的比例。这样也能算出添加同余条件后的点数，例如只数分子和分母都为奇数的分数。
+
+\ProseParagraphBreak
+
+同一套计数还能用在分裂二次曲面上。曲面上的点由两组射影坐标给出，高度取两组高度的乘积。第一组的高度为 \(m\le B\) 时，留给第二组的上界便是 \(B/m\)。第二组的点数与 \((B/m)^2\) 同阶。第一组中高度恰为 \(m\) 的点有多少个，随 \(m\) 的素因子而变，但高度不超过 \(u\) 的点数有一个简单的主项 \(cu^2\)。用部分求和把逐层点数换成累积点数，就会出现积分 \(\int_1^B\mathrm du/u=\log B\)。
+
+\input{Part04/Chapter18/Section1801}
+\input{Part04/Chapter18/Section1802}
+\input{Part04/Chapter18/Section1803}
+\input{Part04/Chapter18/Section1804}
+
+\begin{chaptersummary}
+在分裂二次曲面上，标准反典范高度下的点数主项是 \(c^2B\log B\)，其中 \(c=2/\zeta(2)\)。逐层求和算出了这个系数，Peyre 的体积公式也得到同一个值。若将两组高度各取一个正整数次幂再相乘，且两个幂次不同，则主项中不再有对数因子。此时主项系数由收敛级数给出，删去一条固定纤维就可能改变它。因此在使用 Manin 猜想时，需要同时指定高度和计数时删去的点。\hyperref[n3:ch:19]{下一章}再从算术曲面上的交数出发，计算点的高度。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:height-distribution-projective}
+ 设 \(n\ge1,\ B\ge1\)，在标准高度至多为 \(B\) 的 \(\mathbb P^n(\mathbb Q)\) 点中等可能地取一点 \(P\)。对 \(0\le t\le1\)，求 \(H(P)/B\le t\) 的概率在 \(B\to\infty\) 时的极限，并求归一化高度 \(H(P)/B\) 的平均值的极限。
+\end{exercise}
+\begin{solution}
+ 记点数为 \(N_n(B)\)。对固定 \(0<t\le1\)，由\cref{n3:thm:projective-count-height}，比值 \(N_n(tB)/N_n(B)\) 趋于 \(t^{n+1}\)。当 \(t=0\) 时，高度恒为正，所求概率为零。对每个 \(P\)，区间 \(\{t\in[0,1]:t<H(P)/B\}\) 的长度正是 \(H(P)/B\)。把这一等式对样本中的点取平均，得
+ \[
+      \frac{\sum_{H(P)\le B} H(P)}{B N_n(B)}
+           =\int_0^1\left(1-\frac{N_n(tB)}{N_n(B)}\right)\,\mathrm dt .
+ \]
+ 被积函数介于零与一之间，故可用有界收敛定理取极限，结果为
+ \(\int_0^1(1-t^{n+1})\,\mathrm dt=(n+1)/(n+2)\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:height-singular-local-density}
+ 设 \(p\) 为素数，\(k\ge1\) 为整数。记满足 \(xy\equiv0\pmod{p^k}\) 的模 \(p^k\) 有序剩余类对 \((x,y)\) 的个数为 \(M_k\)。求 \(p^{-k}M_k\)，并计算仅保留模 \(p\) 光滑点的那些剩余类时的密度。
+\end{exercise}
+\begin{solution}
+ 若 \(x=0\bmod p^k\)，可任意取 \(y\)，共有 \(p^k\) 对。若 \(v_p(x)=j<k\)，则这样的 \(x\) 有 \((p-1)p^{k-j-1}\) 个，\(y\) 须为 \(p^{k-j}\) 的倍数，有 \(p^j\) 个选择。因此每个 \(0\le j<k\) 都贡献 \((p-1)p^{k-1}\) 对，而
+ \[
+          p^{-k}M_k=1+k(1-p^{-1}).
+ \]
+ 这个归一化序列趋于正无穷。模 \(p\) 的解中除原点外均光滑，因为梯度 \((y,x)\) 不为零。两个坐标轴各有 \(p-1\) 个非零点，每点由\cref{n3:prop:smooth-congruence-density}贡献 \(1/p\)，合计 \(2(1-p^{-1})\)。随精度增长而无界的那部分来自唯一的奇异剩余点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:height-pythagorean-conic}
+ 在圆锥曲线 \(X^2+Y^2=Z^2\) 上，用本原齐次坐标定义标准射影高度。证明高度至多为 \(B\) 的有理点数等于
+ \[
+                  \frac{4}{\pi}B+O(\sqrt B\log(2B)).
+ \]
+\end{exercise}
+\begin{solution}
+ 取本原整数对 \((m,n)\)，按同时换号认同，令
+ \[
+     [X:Y:Z]=[m^2-n^2:2mn:m^2+n^2].
+ \]
+ 若 \(Z+X\ne0\)，取 \([m:n]=[Z+X:Y]\)。由 \(Y^2=(Z+X)(Z-X)\)，直接用右边这组代表代入，所得的三个坐标恰为 \(2(Z+X)(X,Y,Z)\)。反过来，从参数式取出 \([Z+X:Y]\) 就恢复了 \([m:n]\)。唯一遗漏的 \([-1:0:1]\) 对应 \([0:1]\)，所以参数与射影点一一对应。
+
+ 现在使 \(m,n\) 互素，考察参数式给出的三个整数坐标。若奇素数同时整除第一、三项，就整除 \(2m^2,2n^2\)，与本原性矛盾。异奇偶时最后一项为奇数，公因子为一；两数同为奇数时最后一项模四为二，三项的最大公因子恰为二。因此异奇偶的参数落在 \(m^2+n^2\le B\) 内，同奇的参数落在 \(m^2+n^2\le2B\) 内。
+
+ 对任一个非零模二向量类，在半径 \(R\) 的圆盘内数本原点。半径 \(r\ge1\) 的圆盘在指定模二类中的全部格点数为 \(\pi r^2/4+O(r+1)\)：以该格的点为中心铺设边长二的正方形，可能计错的正方形全在圆周两侧固定宽度的环带内。对奇数 \(d\le R\) 用 Möbius 反演，除以 \(d\) 保持所选的模二类。补齐主项的级数带来 \(O(R)\) 误差，边界误差总计为 \(O(R\log(2R))\)。于是每个非零模二类的本原点数是
+ \[
+      \frac{\pi R^2}{4}\prod_{p>2}(1-p^{-2})
+              +O(R\log(2R))
+       =\frac{\pi R^2}{3\zeta(2)}+O(R\log(2R)).
+ \]
+ 在半径 \(\sqrt B\) 的圆盘取两个异奇偶类，在半径 \(\sqrt{2B}\) 的圆盘取一个同奇类，然后除以二消去总符号。所得主项是 \(2\pi B/(3\zeta(2))=4B/\pi\)，总误差如题。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:projective-line-height-zeta}
+ 对实数 \(s>2\) 令 \(Z_1(s)=\sum_{P\in\mathbb P^1(\mathbb Q)}H(P)^{-s}\)。证明 \(Z_1(s)=4\zeta(s-1)/\zeta(s)\)。再设 \(X=\mathbb P^1\times\mathbb P^1\)，取标准反典范高度 \(H_{2,2}\)，求 \(\lim_{s\downarrow1}(s-1)^2\sum_{R\in X(\mathbb Q)}H_{2,2}(R)^{-s}\)。
+\end{exercise}
+\begin{solution}
+ 对 \(m\ge2\)，本原向量在正方形 \([-m,m]^2\) 的每条边上各有 \(2\varphi(m)\) 个。由于 \(m\ge2\)，四个角点的两坐标都有公因子 \(m\)，不计入任何一条边的本原向量数。将四条边合计并把同时换号的向量两两合并，恰有 \(4\varphi(m)\) 个高度为 \(m\) 的点。高度一的射影点有四个，因 \(\varphi(1)=1\)，同一公式仍成立。由 \(\sum_{d\mid k}\varphi(d)=k\)，在 \(s>2\) 的绝对收敛范围内可将两级数相乘，得 \(\zeta(s)\sum_m\varphi(m)m^{-s}=\zeta(s-1)\)。乘以四即得第一式。
+
+ 积上的反典范高度是 \(H(P)^2H(Q)^2\)，所以其级数等于 \(Z_1(2s)^2\)。由 \(\lim_{u\downarrow1}(u-1)\zeta(u)=1\)，得到 \(\lim_{s\downarrow1}(s-1)Z_1(2s)=2/\zeta(2)\)。所求极限为 \(4/\zeta(2)^2\)，恰与正文中 \(B\log B\) 的系数相等。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:split-quadric-second-term}
+ 记 \(A(u)=N_1(u)=cu^2+E(u)\)，其中 \(c=2/\zeta(2)\)。在分裂二次曲面上用 Segre 高度。证明存在常数 \(d\)，使其点数为
+ \[
+         2c^2 B^2\log B+dB^2+O(B^{3/2}\log(2B)).
+ \]
+ 用 \(E\) 的一个收敛积分表示 \(d\)。
+\end{exercise}
+\begin{solution}
+ 令 \(a_m=A(m)-A(m-1)\)，\(Y=\sqrt B\)。乘积高度不超过 \(B\)，至少有一个因子的高度不超过 \(Y\)。若两个因子的高度都不超过 \(Y\)，则所有配对都合格，故容斥给出
+ \[
+                 2\sum_{m\le Y}a_m A(B/m)-A(Y)^2 .
+ \]
+ 利用 \(a_m\le4m\) 和 \(E(u)=O(u\log(2u))\)，将和中的 \(A(B/m)\) 换为 \(c(B/m)^2\)，总误差为 \(O(BY\log(2B))\)。注意到 \(A(Y)^2=c^2B^2+O(B^{3/2}\log(2B))\)。为算出次项系数，在部分求和时保留端点项，得到
+ \[
+ \begin{aligned}
+   \sum_{m\le Y}a_m m^{-2}
+      &=2c\log Y+k+O\bigl(Y^{-1}\log(2Y)\bigr),\\
+   k&=c+2\int_1^\infty E(u)u^{-3}\,\mathrm du .
+ \end{aligned}
+ \]
+ 的确，端点 \(A(Y)/Y^2=c+O(Y^{-1}\log(2Y))\)，而误差积分从 \(Y\) 到无穷的尾项也满足同阶估计。代回容斥公式并用 \(2\log Y=\log B\)，可得 \(d=2ck-c^2\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:height-thin-positive-proportion}
+ 在 \(X=\mathbb P^1\times\mathbb P^1\) 上取高度 \(H_{1,2}(P,Q)=H(P)H(Q)^2\)。令 \(S\) 为映射 \((P,t)\mapsto(P,t^2)\) 的有理点像，平方映射在 \(0,\infty\) 处也按射影坐标定义。证明 \(S\) 是薄集，且在这个高度下有严格介于零与一之间的渐近比例。
+\end{exercise}
+\begin{solution}
+ 平方映射在函数域上给出二次扩张，故上述积映射占优、一般有限且次数为二，没有有理截面。按\chapref{n3:ch:15}的定义，它的有理点像是第二类薄集。沿用\cref{n3:ex:projective-line-height-zeta}中的高度级数 \(Z_1(s)=\sum_Q H(Q)^{-s}\)。按\cref{n3:prop:unequal-product-height}的证明，若只在给定子集内对第二因子求和，仍可用收敛级数 \(\sum_Q H(Q)^{-4}\) 控制尾项。于是 \(S\) 中的点数除以 \(B^2\) 的极限为 \(c\sum_{Q=t^2}H(Q)^{-4}\)，其中每个不同的 \(Q\) 只取一次。
+
+ 因 \(H(t^2)=H(t)^2\)，对全部 \(t\) 求和给出 \(Z_1(8)\)。除了各有唯一原像的 \(0,\infty\) 外，其余每个像恰被 \(t,-t\) 数了两次，故所求比例为 \((1+Z_1(8)/2)/Z_1(4)\)。分子为正，又因 \(Q=-1\) 没有有理平方根，少算了一个正的权重，所得比例严格小于一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:exceptional-curve-anticanonical-count}
+ 在有理数域上的 \(\mathbb P^2_{[x:y:z]}\times\mathbb P^1_{[u:v]}\) 中令 \(X\) 为 \(xv=yu\) 定义的曲面，并令 \(E\) 为第一投影在 \([0:0:1]\) 上方的纤维。证明 \(X\) 光滑且其反典范线丛为 \(\mathcal O(2,1)|_X\)。用相应的标准乘积高度计数，证明单是 \(E\) 上的有理点就超过任何 \(B(\log B)^k\) 阶的上界，其中 \(k\ge0\) 固定。
+\end{exercise}
+\begin{solution}
+ 在 \(u\ne0\) 的图上写 \(w=v/u\)，方程化为 \(y=xw\)。该图以 \(([x:z],w)\) 为坐标，同构于 \(\mathbb P^1\times\mathbb A^1\)。在 \(v\ne0\) 的图上可用 \(([y:z],u/v)\) 作同样的参数化，所以 \(X\) 光滑。设 \(M=\mathbb P^2\times\mathbb P^1\)，则 \(\omega_M=\mathcal O(-3,-2)\)。方程的双次数为 \((1,1)\)，它使余法线丛等于 \(\mathcal O(-1,-1)|_X\)。对余切层的正合列取行列式，可得
+ \[
+       \omega_X=\omega_M|_X\otimes\mathcal O(1,1)|_X
+           =\mathcal O(-2,-1)|_X .
+ \]
+ 将第一因子用所有二次单项式嵌入 \(\mathbb P^5\)，再与第二因子作 Segre 嵌入，所得超平面线丛正是 \(\mathcal O(2,1)\)。所以 \(\omega_X^{-1}\) 很充足，\(X\) 是 Fano 曲面。在 \(E\) 上，第一坐标固定且高度为一，第二坐标任取。于是 \(E\) 上的点数恰为 \(A(B)\sim cB^2\)。对固定的 \(k\)，\(B^2/(B(\log B)^k)\to\infty\)，给出所求结论。在 \([0:0:1]\) 以外，第一投影的逆映射由 \([u:v]=[x:y]\) 确定。在 \(z=1\) 上，两张图的投影分别是 \((x,w)\mapsto(x,xw)\) 和 \((s,y)\mapsto(sy,y)\)，其中 \(s=u/v\)。这正是平面在原点的吹起，\(E\) 就是例外曲线。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:nonsplit-quadric-picard-rank}
+ 设 \(Q/\mathbb Q\) 为曲面 \(z_0z_3=z_1^2+z_2^2\)。证明它有有理点，且其有理 Picard 群的秩为一。在反典范高度下，求 Manin 猜想预期的对数指数，并与分裂二次曲面比较。
+\end{exercise}
+\begin{solution}
+ \([1:0:0:0]\) 是曲面上的有理点。四个偏导数在射影空间中没有公共零点，故 \(Q\) 光滑。在 \(\mathbb Q(i)\) 上取 \(U=z_1+iz_2,\ V=z_1-iz_2\)，得到方程 \(z_0z_3=UV\)。这正是\secref{n3:sec:1803}中的 Segre 曲面，在代数闭包上，两族直线的类构成几何 Picard 群的一组基，见\cref{n3:ex:manin-product-exponents}。复共轭交换 \(U,V\)，即把 Segre 坐标排成的矩阵转置，因而交换两族直线。故不变子群由 \((1,1)\) 生成。由式~\eqref{n3:eq:brauer-hs}，有理 Picard 群嵌入这个不变子群，而原嵌入的超平面截面恰给出类 \((1,1)\)，故有理秩为一。
+
+ 在 \(z_0\ne0\) 的图上可取 \(z_0=1\)，从 \(z_1,z_2\) 便能算出 \(z_3\)，所以这张图同构于仿射平面。在代数闭包上，图里的两点可用一条直线相连，这条直线的参数化由固有性延拓到射影直线，故 \(Q\) 几何有理连通。由\secref{n3:sec:1501}，薄性可以在一个非空开集上检验；\(\mathbb A^2(\mathbb Q)\) 不薄\cite[定理~3.4.1]{Serre2007TopicsGalois}，故 \(Q(\mathbb Q)\) 也不薄。光滑二次曲面的反典范线丛是超平面线丛的二次幂，因而充足。反典范预测中的对数指数为 \(1-1=0\)，而分裂曲面的秩为二，已证的主项含一次 \(\log B\)。
+\end{solution}

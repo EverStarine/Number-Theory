@@ -1,0 +1,163 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 19.3 范数指数的两个基本不等式
+% 纲要位置：数论计划纲要.md，第 954 行。
+
+\section{范数指数的两个基本不等式}
+\label{n1:sec:1903}
+
+数域有限扩张 \(L/K\) 的 idèle 类范数指数满足 \([C_K:N_{L/K}C_L]\le[L:K]\)（\cref{n1:thm:analytic-idele-norm-upper-bound}）。什么时候能取等号？
+
+\ProseParagraphBreak
+
+对非正规的三次扩张 \(\mathbb Q(\sqrt[3]{2})/\mathbb Q\)，idèle 类范数已经是满射，指数只有 \(1\)（\cref{n1:ex:cubic-idelic-norm-surjective}）。下面把扩张限制为循环扩张，以便用 Tate 上同调计算指数。对循环扩张，范数商是 idèle 类的零次 Tate 群。把 \(S\) 取得充分大，将 idèle 类群写成 \(S_L\)-idèle 群对 \(S_L\)-单位群的商后，两边的 Herbrand 商中都出现各位置的局部次数，相除便留下整体次数。同一个计算还给出循环 Hasse 范数定理所需的上同调消失。
+
+% 纲要位置：数论计划纲要.md，第 956 行。
+\subsection{循环扩张和需控制的商群}
+\label{n1:subsec:1903:01}
+
+设 \(L/K\) 为 \(n\) 次循环数域扩张，\(G=\operatorname{Gal}(L/K)=\langle\sigma\rangle\)。在 \(C_L\) 上写 \(N(c)=\prod_{g\in G}gc\)。由\cref{n1:prop:s-ideles-to-classes}，\(C_L^G=C_K\)，且 \(N\) 在此辨认下就是 \(N_{L/K}\)。因而零次和负一次 Tate 群分别是
+\[
+	\widehat H^0(G,C_L)=C_K/N_{L/K}C_L,\qquad
+	\widehat H^{-1}(G,C_L)=\ker N/\{\sigma(c)c^{-1}:c\in C_L\}.
+\]
+由周期性，第二个群也计算 \(H^1(G,C_L)\)。Hilbert 第 90 定理的乘法形式给出的 \(H^1(G,L^\times)=0\) 说的是整体元素的乘法群。idèle 类群是 idèle 群对主 idèle 群的商，故仍须另行确定 \(H^1(G,C_L)\)。
+
+% 纲要位置：数论计划纲要.md，第 957 行。
+\subsection{单位模的 Herbrand 商}
+\label{n1:subsec:1903:02}
+
+\begin{lemma}\label{n1:lem:s-unit-herbrand}
+	设 \(L/K\) 为 \(n\) 次循环数域扩张，\(S\) 为包含全部无限位置的有限集合，\(n_v=[L_w:K_v]\)（\(w\mid v\)）。则
+	\begin{equation}\label{n1:eq:s-unit-herbrand}
+		h_G(E_{L,S})=\frac{1}{n}\prod_{v\in S}n_v .
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	先说明可以用 \(X_S\) 替换 \(E_{L,S}\)。有限生成交换群作为有限循环群的模时，其零次和负一次 Tate 群是有限生成群的子商，又都被 \(n\) 消去，故有限。有限模的 Herbrand 商为 \(1\)（\cref{n1:prop:herbrand-quotient-multiplicative}），所以除去有限挠子群或换成有限指数子模都不改变商。\cref{n1:lem:s-unit-log-representation}中的有理同构在 \(E_{L,S}/\mu(L)\) 和 \(X_S\) 的整基下有有理矩阵。乘以各矩阵元的一个公分母，便得到从 \(E_{L,S}/\mu(L)\) 到 \(X_S\) 的单射。它的像与 \(X_S\) 同秩，故余核有限。因此 \(h_G(E_{L,S})=h_G(X_S)\)。
+
+	将 \(Y_S\) 按下方位置写成置换模之和 \(\bigoplus_{v\in S}\mathbb Z[G/D_w]\)。由 Shapiro 同构，每个置换模的商等于 \(h_{D_w}(\mathbb Z)=|D_w|\)：在平凡作用的整数群上范数是乘 \(|D_w|\)，其核为零。同理 \(h_G(\mathbb Z)=n\)。在正合列
+	\[
+		0\longrightarrow X_S\longrightarrow Y_S
+		\xrightarrow{\ \sum\ }\mathbb Z\longrightarrow0
+	\]
+	中应用 Herbrand 商的可乘性，即得式~\eqref{n1:eq:s-unit-herbrand}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 958 行。
+\subsection{代数侧指数界的推导}
+\label{n1:subsec:1903:03}
+
+\begin{proposition}\label{n1:prop:global-norm-algebraic-lower}
+	对 \(n\) 次循环数域扩张 \(L/K\)，两个 Tate 群 \(\widehat H^0(G,C_L)\)、\(\widehat H^{-1}(G,C_L)\) 都有限，且
+	\[
+		[C_K:N_{L/K}C_L]=n\,|\widehat H^{-1}(G,C_L)|\ \ge n .
+	\]
+\end{proposition}
+\begin{proof}
+	选取 \(S\) 使它包含全部无限位置和分歧位置，并使 \(\operatorname{Cl}_{S_L}(L)=1\)。由\cref{n1:prop:s-idele-herbrand,n1:lem:s-unit-herbrand}，\(\mathbb I_{L,S}\) 和 \(E_{L,S}\) 的有关 Tate 群均有限。式~\eqref{n1:eq:s-idele-class-sequence}的循环六项正合列随即给出 \(C_L\) 的两个群也有限，而且
+	\[
+		h_G(C_L)=\frac{h_G(\mathbb I_{L,S})}{h_G(E_{L,S})}
+		=\frac{\prod_{v\in S} n_v}{n^{-1}\prod_{v\in S}n_v}=n.
+	\]
+	将 Herbrand 商的分子和分母还原，便得所述等式。这个商的计算也见\cite[第~VII~章命题~3.1、定理~4.3]{Milne-CFT}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 959 行。
+\subsection{生成指定循环子群的 Frobenius 密度}
+\label{n1:subsec:1903:04}
+
+对数域的有限 Galois 扩张 \(M/K\)，\(\zeta_M\) 在 \(1\) 处的极点决定完全分裂素理想的 Dirichlet 密度 \(1/[M:K]\)（\cref{n1:thm:completely-split-prime-density}）。若 \(M/K\) 交换，一个在 \(M\) 中无分歧的素理想在某个中间域中完全分裂，就表示它的 Frobenius 属于对应的 Galois 子群。分别计算各子群的分裂密度，再按子群的阶作 Möbius 反演，就可以取出恰好生成一个给定循环子群的那些 Frobenius。
+
+\begin{proposition}\label{n1:prop:frobenius-generates-cyclic-subgroup}
+	设 \(M/K\) 为有限交换数域扩张，\(A=\operatorname{Gal}(M/K)\)，\(T\subseteq A\) 为循环子群。满足 \(\langle\operatorname{Frob}_v\rangle=T\) 的无分歧有限位置的 Dirichlet 密度为 \(\varphi(|T|)/|A|\)。
+\end{proposition}
+\begin{proof}
+	写 \(m=|T|\)。对 \(d\mid m\)，令 \(T_d\) 为 \(T\) 中唯一的 \(d\) 阶子群。在 \(M/K\) 无分歧的位置 \(v\)，有 \(\operatorname{Frob}_v\in T_d\) 当且仅当 \(v\) 在 \(M^{T_d}/K\) 中完全分裂，因为商群中的 Frobenius 就是原 Frobenius 的像。此集合的密度为 \(d/|A|\)。若 \(v\) 的 Frobenius 落在 \(T\) 中且阶为 \(e\)，则它对 \(\sum_{d\mid m}\mu(m/d)\mathbf1_{\operatorname{Frob}_v\in T_d}\) 的贡献是 \(\sum_{e\mid d\mid m}\mu(m/d)\)，恰在 \(e=m\) 时为 \(1\)，否则为零。在 \(T\) 外各项皆零。对有限和取密度便得 \(\sum_{d\mid m}\mu(m/d)d/|A|=\varphi(m)/|A|\)。
+\end{proof}
+
+特别地，删去任意有限多个位置，每个循环子群仍有生成元是某个无分歧有限位置的 Frobenius，所以余下的 Frobenius 仍生成 \(A\)。命题确定的是生成同一子群的全部元素合起来的密度；对单个给定元素的密度将在\chapref{n1:ch:21}讨论。
+
+% 纲要位置：数论计划纲要.md，第 960 行。
+\subsection{范数指数的解析上界}
+\label{n1:subsec:1903:05}
+
+对数域的有限扩张 \(L/K\)，记 \(U=N_{L/K}C_L\)。按\cref{n1:thm:analytic-idele-norm-upper-bound}的证明，\(U\) 包含某个射线模的局部开子群在 \(C_K\) 中的像。确实，无分歧有限位置的所有单位都是局部范数，在有限个分歧位置选充分深的主单位群，在实位置选正半轴即可。因而 \(C_K/U\) 是有限射线类商，记其阶为 \(h\)。由\cref{n1:prop:ray-coset-prime-density}，在该商中代表单位类的模外素理想密度为 \(1/h\)。
+
+\ProseParagraphBreak
+
+若有限位置 \(v\) 在 \(L/K\) 中完全分裂，则在某个 \(w\mid v\) 处 \(L_w=K_v\)。在 \(w\) 处放一个统一化元、其他位置放 \(1\)，其 idèle 范数正是在 \(v\) 处放同一统一化元的 idèle。故每个这样的模外素理想都属于上述单位类。现取 \(L/K\) 循环，则两集合的包含关系给出
+\[
+	\frac{1}{[L:K]}\le\frac{1}{[C_K:N_{L/K}C_L]} .
+\]
+左边来自扩域的 \(\zeta\) 函数，右边来自底域射线特征在 \(1\) 处的非零性。
+
+% 纲要位置：数论计划纲要.md，第 961 行。
+\subsection{循环扩张的范数指数}
+\label{n1:subsec:1903:06}
+
+\begin{theorem}\label{n1:thm:cyclic-global-norm-index}
+	对任意有限循环数域扩张 \(L/K\)，若 \(G=\operatorname{Gal}(L/K)\)，则
+	\[
+		[C_K:N_{L/K}C_L]=[L:K],\qquad H^1(G,C_L)=0 .
+	\]
+\end{theorem}
+\begin{proof}
+	解析上界和\cref{n1:prop:global-norm-algebraic-lower}中的下界相等。该命题的等式随即给出 \(|\widehat H^{-1}(G,C_L)|=1\)。循环群的二周期性把这个群辨认为 \(H^1(G,C_L)\)，故后者为零。
+\end{proof}
+
+\begin{corollary}[循环扩张的 Hasse 范数定理]\label{n1:cor:cyclic-hasse-norm}
+	设 \(L/K\) 是有限循环数域扩张，\(a\in K^\times\)。则 \(a\in N_{L/K}(L^\times)\) 当且仅当在 \(K\) 的每个位置 \(v\) 都有 \(a\in N_{L_w/K_v}(L_w^\times)\)，其中每处任选一个 \(w\mid v\)。
+\end{corollary}
+\begin{proof}
+	由于 \(L/K\) 为 Galois 扩张，同一 \(v\) 上方的局部范数群相同。若 \(a\) 为整体范数，则其在 \(v\) 处的像是局部范数之积，仍在这个共同的群内。反过来，局部条件说明对角 idèle \(a\) 是 idèle 范数：每处取一个局部原像，在同一 \(v\) 的其余上方位置取 \(1\)。几乎处处 \(a\) 是单位，且扩张无分歧，故可取单位原像。
+
+	用完整正合列 \(1\to L^\times\to\mathbb I_L\to C_L\to1\) 取 Tate 长正合列，其中含有
+	\[
+		\widehat H^{-1}(G,C_L)\longrightarrow
+		K^\times/N_{L/K}L^\times\longrightarrow
+		\mathbb I_K/N_{L/K}\mathbb I_L .
+	\]
+	上定理和二周期性使左项为零，故第二个箭头单射。idèle 范数条件遂给出 \(a\in N_{L/K}L^\times\)。
+\end{proof}
+
+例如 \(3\) 不是 \(\mathbb Q(i)\) 的范数：在 \(3\) 处无分歧二次扩张的范数赋值为偶数，而 \(v_3(3)=1\)。对 \(13\) 则有 \(13=(2+3i)(2-3i)\)，各局部条件同时成立。推论还说明，对循环扩张中更难直接找到的范数原像，只要通过所有局部检验，就能断定整体原像存在。
+
+% 纲要位置：数论计划纲要.md，第 962 行。
+% 纲要条目：交换扩张的范数指数
+\subsection{交换扩张的范数指数}
+\label{n1:subsec:1903:07}
+
+\begin{theorem}\label{n1:thm:abelian-global-norm-index}
+	设 \(L/K\) 为有限交换数域扩张。若 \(L\) 是循环子扩张 \(E_1,\ldots,E_r\) 的合成，则
+	\[
+		N_{L/K} C_L=\bigcap_{i=1}^r N_{E_i/K}C_{E_i},
+		\qquad [C_K:N_{L/K}C_L]=[L:K].
+	\]
+	每个有限交换扩张都可以写成这样的合成。
+\end{theorem}
+\begin{proof}
+	由有限交换群的循环因子分解，可取若干循环商，其商映射的核之交为平凡群；核的不动域即给出所需的子扩张。现在对任意满足条件的 \(E_i\) 写 \(U_i=N_{E_i/K}C_{E_i}\)，\(U=\bigcap_i U_i\)。各 \(U_i\) 都包含某个射线模的局部子群像，有限多个模取公倍模后，\(C_K/U\) 仍为有限射线类商。只考虑模外且在 \(L\) 中无分歧的有限位置。下面说一个素理想落在 \(U_i\) 中，是指只在该处放一个统一化元的 idèle 所代表的类在 \(U_i\) 中。因为模外单位的像已在 \(U_i\) 中，这与统一化元的选择无关。
+
+	在 \(E_i\) 中完全分裂的素理想集合包含于落在 \(U_i\) 中的素理想集合。完全分裂的密度是 \(1/[E_i:K]\)。射线类公式给出落在 \(U_i\) 中的密度 \(1/[C_K:U_i]\)，而循环扩张的指数公式（\cref{n1:thm:cyclic-global-norm-index}）说明这两个密度相等。因此后一个集合去掉前一个后只余 Dirichlet 密度零的集合。对有限多个 \(i\) 同时取交时，这些例外的并仍有密度零，因为其加权和不超过各个例外集的加权和之和。一个素理想在所有 \(E_i\) 中完全分裂，当且仅当其 Frobenius 在每个 \(E_i\) 上限制平凡，即它在 \(L\) 中完全分裂。所以落在 \(U\) 中的素理想密度为 \(1/[L:K]\)。另一方面，将\cref{n1:prop:ray-coset-prime-density}用于 \(C_K/U\) 的单位类，得到同一密度等于 \(1/[C_K:U]\)。
+
+	由范数传递性有 \(N_{L/K}C_L\subseteq U\)。已证 \([C_K:U]=[L:K]\)，而\cref{n1:thm:analytic-idele-norm-upper-bound}又给出 \([C_K:N_{L/K}C_L]\le[L:K]\)。两个子群因而相等。
+\end{proof}
+
+\begin{example}\label{n1:exm:biquadratic-norm-intersection}
+	在 \(L=\mathbb Q(\sqrt2,\sqrt3)\) 中，同时属于 \(\mathbb Q(\sqrt2)\) 与 \(\mathbb Q(\sqrt3)\) 的 idèle 类范数群，已足以保证属于 \(N_{L/\mathbb Q}C_L\)。所得交在 \(C_{\mathbb Q}\) 中的指数为 \(4\)。由\cref{n1:exm:biquadratic-split-density}，模 \(24\) 余 \(1,23\) 的素数同时在两个二次子域中分裂，密度也恰为 \(1/4\)。这里所取的交在 idèle 类群中；关于单个有理数是否为域范数的判据，还需要区别循环与非循环扩张。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 963 行。
+\subsection{从范数指数到主 idèle 的局部像}
+\label{n1:subsec:1903:08}
+
+范数指数告诉我们商群的阶数，尚需给商中的每个类确定一个自同构。在循环情形，\cref{n1:thm:cyclic-global-norm-index}还给出 \(H^1(G,C_L)=0\)。这一消失在可解 Galois 塔中也会传递。事实上，若 \(H\triangleleft G\)，记 \(E=L^H\)，由\cref{n1:thm:inflation-restriction-one,n1:prop:s-ideles-to-classes}有正合片段
+\[
+	0\longrightarrow H^1(G/H,C_E)\longrightarrow H^1(G,C_L)
+		\longrightarrow H^1(H,C_L).
+\]
+若 \(G\) 非平凡且可解，则其交换化非平凡，有素数阶循环商。取 \(H\) 为该商映射的核，左项因 \(G/H\) 循环而为零，右项由对群阶的归纳假设为零，故中项也为零。
+
+\ProseParagraphBreak
+
+对数域的有限交换扩张 \(L/K\)，\hyperref[n1:sec:1904]{下节}将证明主 idèle \(a\in K^\times\) 的局部互反像的乘积为恒等自同构。一旦有此结论，式~\eqref{n1:eq:idelic-artin-product}就下降为 \(C_K\to G\)。它在任何无分歧有限位置把局部统一化元送到算术 Frobenius，由\cref{n1:prop:frobenius-generates-cyclic-subgroup}这些元素生成 \(G\)。局部范数已在其核中，\cref{n1:thm:abelian-global-norm-index}再给出核恰为 \(N_{L/K}C_L\)。这里所用的两种密度在\chapref{n1:ch:18}中分别由 Dedekind \(\zeta\) 函数和射线特征的 \(L\) 函数求得。还须证明的是主 idèle 的乘积等式。

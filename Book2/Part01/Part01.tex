@@ -1,0 +1,38 @@
+% !TeX root = ../Book2.tex
+% 纲要标题：# 第一编　算术求和与 \(L\) 函数
+% 纲要位置：数论计划纲要.md，第 1309 行。
+
+\BookPart{算术求和与 \texorpdfstring{\(L\)}{L} 函数}{n2:part:01}
+\BookPartGuide
+
+分解 \(12=2^2\cdot3\)，便知它有六个正约数。把从 \(1\) 到 \(12\) 的各个整数的正约数个数加起来，结果是多少？把每个约数 \(a\mid n\) 与它的商 \(b=n/a\) 配成格点，所求的总数就是 \(ab\le12\) 的正整数点数。因为 \(4^2>12\)，每个这样的点至少有一个坐标不超过 \(3\)。固定 \(a=1,2,3\) 时，各有 \(12,6,4\) 个可以选的 \(b\)，固定 \(b=1,2,3\) 也得到同样的数目。两坐标都不超过 \(3\) 的九个点各算了两次，所以总数为 \(2(12+6+4)-9=35\)。若上限为一般的 \(x\)，只需数到 \(\lfloor\sqrt x\rfloor\) 行和列。每行的点数须向下取整，要找出总数随 \(x\) 增长的规律，就得估计这些取整误差加起来有多大。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:01}用这个分法求出除数函数部分和的前两项。同一批格点也可以用 Dirichlet 级数记录。在 \(\Re s>1\) 时，将 \(\zeta(s)=\sum_{a\ge1}a^{-s}\) 与 \(\sum_{b\ge1}b^{-s}\) 相乘，每一对 \((a,b)\) 贡献 \((ab)^{-s}\)。由绝对收敛性可以按乘积归类，故 \(\zeta(s)^2\) 中 \(n^{-s}\) 的系数就是 \(n\) 的正约数个数。\chapref{n2:ch:02}用竖线积分取回这些系数的部分和。\chapref{n2:ch:04}证明 \(\zeta(s)\) 在 \(s=1\) 有一阶极点，留数为 \(1\)。求 \(\zeta(s)^2 x^s/s\) 在这个二阶极点的留数时，\(x^s\) 在 \(s=1\) 处的导数就给出 \(x\log x\) 项。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:03}用加法特征的正交关系挑出任一指定的剩余类，再计算本原 Dirichlet 特征的 Fourier 变换，用 Gauss 和表示其中的常数。\chapref{n2:ch:05}将这一有限变换与整数格上的 Poisson 求和结合，得到 Dirichlet \(L\) 函数的函数方程。若把模数从导子换成它的倍数，只需删去那些整除新模数却不整除导子的素数所对应的 Euler 因子。这些函数将在\hyperref[n2:part:02]{下一编}用于按剩余类计数素数。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n2:ch:01}{算术函数}\arrow[r] & \BookGuideChapter{n2:ch:02}{积分反演}\arrow[r]\arrow[d] & \BookGuideChapter{n2:ch:04}{Riemann \(\zeta\)}\arrow[r] & \BookGuideChapter{n2:ch:05}{Dirichlet \(L\) 函数} \\
+	 & \BookGuideChapter{n2:ch:06}{Tate 的整体积分}\arrow[r] & \BookGuideChapter*{n2:ch:07}{Artin \(L\) 函数} & \BookGuideChapter{n2:ch:03}{有限 Fourier}\arrow[u]
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+在整数上，\secref{n2:sec:0501}用特征正交选出各个可逆剩余类，\secref{n2:sec:0502}用 \(\zeta\) 函数处理主特征。换到数域上，\secref{n2:sec:0601}先选自对偶测度，\secref{n2:sec:0703}再用各处的 \(L\) 因子比较一维 Artin 特征与 Hecke 特征。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:06}把整数格上的求和推广到数域在 adèle 环中的对角嵌入。在有限位置，若局部乘法特征在单位群上平凡，对当地整数环的示性函数作局部积分，就得到 Euler 因子。在无穷位置改用相应的测试函数，则得到 \(\Gamma\) 因子。整体函数方程由 Poisson 求和推出。有关数域嵌入可查第一卷第~4.1.1~小节，赋值环与剩余域可查第一卷第~10.2.2~小节。继续读\chapref{n2:ch:07}时，可以比较素理想的分解与 Frobenius 在惯性群不变子空间上的作用，再由这些作用写出局部 \(L\) 因子。
+
+\input{Part01/Chapter01/Chapter01}
+\input{Part01/Chapter02/Chapter02}
+\input{Part01/Chapter03/Chapter03}
+\input{Part01/Chapter04/Chapter04}
+\input{Part01/Chapter05/Chapter05}
+\input{Part01/Chapter06/Chapter06}
+\input{Part01/Chapter07/Chapter07}

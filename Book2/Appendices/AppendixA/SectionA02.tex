@@ -1,0 +1,107 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2693 行。
+
+\section{Selberg 对称公式}
+\label{n2:sec:A02}
+
+\hyperref[n2:sec:A01]{上一节}考虑的两个和，一个按素数幂求和，另一个按素数幂的有序对求和。\term[Selbergduichenggongshi]{Selberg 对称公式}[Selberg's symmetry formula]给出两者之和的主项。由式~\eqref{n2:eq:appa:finite-symmetry}，只需估计 \(\sum_{m\le x/d}(\log m)^2\) 对 \(d\) 的加权和。把内和换成积分后，外层的系数都是 \(\mu(d)/d\)，另有三种权，分别是 \(1,\log(x/d),(\log(x/d))^2\)。其中前两种只影响余项。要算出最后一种的贡献，先从阶乘求出 \(\sum_{n\le x}\Lambda(n)/n\) 的主项。
+
+\begin{lemma}\label{n2:lem:appa:chebyshev}
+ 对所有实数 \(x\ge2\)，有 \(\psi(x)\ll x\)，且
+ \begin{equation}\label{n2:eq:appa:mertens}
+   \sum_{n\le x}\frac{\Lambda(n)}{n}=\log x+O(1).
+ \end{equation}
+ 两个估计中的常数都是绝对常数。
+\end{lemma}
+\begin{proof}
+ \cref{n2:prop:weighted-prime-power-sum}已从阶乘证明了更具体的常数界。这里先用二项式系数控制 \(\psi(x)\)，再用这个界估计阶乘恒等式中的取整误差。对实数 \(y\ge1\)，由 \(\sum_{d\mid n}\Lambda(d)=\log n\) 换序得到
+ \[
+  \sum_{n\le y}\log n=\sum_{d\le y}\Lambda(d)\lfloor y/d\rfloor .
+ \]
+ 对整数 \(m\ge1\)，取 \(y=2m\) 的和减去两倍 \(y=m\) 的和，就得到 \(\log\binom{2m}{m}\)。每个 \(\Lambda(d)\) 的系数为 \(\lfloor 2m/d\rfloor-2\lfloor m/d\rfloor\)，它只取零或一，且在 \(m<d\le2m\) 时总取一。因此
+ \[
+  \psi(2m)-\psi(m)\le\log\binom{2m}{m}\le 2m\log2 .
+ \]
+ 后一不等式来自 \((1+1)^{2m}\) 的二项展开。分别取 \(m=2^j\)，对 \(0\le j<k\) 相加，得到 \(\psi(2^k)\le 2(2^k-1)\log2\)。选取 \(2^{k-1}<x\le2^k\)，用 \(\psi\) 的单调性便有 \(\psi(x)\le4x\log2\)。
+
+ 在阶乘恒等式中，把 \(\lfloor x/d\rfloor\) 换成 \(x/d\)，每项误差至多是 \(\Lambda(d)\)，总误差便由 \(\psi(x)\) 控制。另一方面，\(\log t\) 递增，故 \(\sum_{n\le x}\log n\) 与 \(\int_1^x\log t\,\mathrm dt\) 相差 \(O(\log(2x))\)。比较两边可得
+ \[
+ x\sum_{d\le x}\frac{\Lambda(d)}{d}
+       =x\log x-x+O\bigl(\psi(x)+\log(2x)\bigr).
+ \]
+ 除以 \(x\) 并代入刚证的上界，即得式~\eqref{n2:eq:appa:mertens}。
+\end{proof}
+
+下面用积分估计调和级数的部分和，再给第 \(m\) 项乘上 \(\log m\)，作同样的估计。存在绝对常数 \(\gamma,c\)，使得对所有实数 \(y\ge1\) 都有
+\begin{equation}\label{n2:eq:appa:harmonic}
+ \begin{aligned}
+ \sum_{m\le y}\frac{1}{m}
+       &=\log y+\gamma+O(1/y),\\
+ \sum_{m\le y}\frac{\log m}{m}
+       &=\tfrac12(\log y)^2+c+O\bigl(\log(2y)/y\bigr).
+ \end{aligned}
+\end{equation}
+为看清余项的阶，分别取 \(f(t)=1/t\) 和 \(f(t)=(\log t)/t\)。在每个区间 \([m,m+1]\) 上，用微积分基本定理得
+\[
+ \left|f(m)-\int_m^{m+1}f(t)\,\mathrm dt\right|
+ \le\int_m^{m+1}|f'(t)|\,\mathrm dt .
+\]
+两个函数的导数都在 \([1,\infty)\) 上绝对可积，所以上述差从 \(m=1\) 起的无穷和各给出一个常数。在 \(N=\lfloor y\rfloor\) 处截断，从 \(N+1\) 起的误差至多是 \(\int_{N+1}^\infty|f'(t)|\,\mathrm dt\)。再把积分上限从 \(N+1\) 移回 \(y\)，至多增加 \(\sup_{y\le t\le N+1}|f(t)|\) 的误差。对第一个函数，两项合为 \(O(1/y)\)；对第二个函数，利用 \(|f'(t)|\le(1+\log t)t^{-2}\)，合为 \(O(\log(2y)/y)\)。将各自的积分算到 \(y\)，即得式~\eqref{n2:eq:appa:harmonic}。
+
+\ProseParagraphBreak
+
+接下来几个余项都用到同一个初等界。对 \(j=0,1,2\)，实数 \(x\ge1\)，有
+\begin{equation}\label{n2:eq:appa:dyadic-errors}
+ \sum_{d\le x}\bigl(\log(2x/d)\bigr)^j\ll_j x .
+\end{equation}
+在 \(x/2^{k+1}<d\le x/2^k\) 中至多有 \(x/2^k\) 个正整数，且 \(\log(2x/d)\le(k+2)\log2\)。把各段相加，再用 \(\sum_{k\ge0}(k+2)^j2^{-k}<\infty\) 即可。
+
+\ProseParagraphBreak
+
+现在固定 \(x\ge2\)。写 \(T_0=\sum_{d\le x}\mu(d)/d\)，并对 \(j=1,2\) 写
+\[
+ T_j=\sum_{d\le x}\frac{\mu(d)}{d}\bigl(\log(x/d)\bigr)^j .
+\]
+先求常数权。由于 \(\mu*\mathbf1\) 仅在 \(1\) 处取一，把这个卷积求和至 \(x\) 就有 \(\sum_{d\le x}\mu(d)\lfloor x/d\rfloor=1\)。将取整去掉，误差至多为 \(\sum_{d\le x}|\mu(d)|\le x\)，因此 \(T_0=O(1)\)。
+
+\ProseParagraphBreak
+
+再估计一次对数权对应的 \(T_1\)。将同一个卷积按 \(1/n\) 加权求和，得到
+\[
+ 1=\sum_{d\le x}\frac{\mu(d)}{d}\sum_{m\le x/d}\frac1m
+   =T_1+\gamma T_0+O(1).
+\]
+事实上，式~\eqref{n2:eq:appa:harmonic} 第一行中每项的误差乘以 \(1/d\) 后都是 \(O(1/x)\)，故 \(T_1=O(1)\)。
+
+\ProseParagraphBreak
+
+最后，对 \(\mu*\log=\Lambda\) 同样按 \(1/n\) 求和，再用式~\eqref{n2:eq:appa:harmonic} 第二行，得到
+\[
+ \sum_{n\le x}\frac{\Lambda(n)}n
+ =\sum_{d\le x}\frac{\mu(d)}d\sum_{m\le x/d}\frac{\log m}{m}
+ =\tfrac12 T_2+cT_0+O(1).
+\]
+ 这次余项的绝对值之和至多是常数乘以 \(x^{-1}\sum_{d\le x}\log(2x/d)\)，由式~\eqref{n2:eq:appa:dyadic-errors} 仍为 \(O(1)\)。结合 \(T_0=O(1)\) 和式~\eqref{n2:eq:appa:mertens}，便得 \(T_2=2\log x+O(1)\)。这里必须分出常数 \(c\)。它在卷积和中乘的是带符号的 \(T_0\)，而若把它吸收到逐项取绝对值的误差里，就会多出 \(\sum_{d\le x}1/d\) 的损失。
+
+\begin{theorem}[Selberg 对称公式]\label{n2:thm:appa:symmetry}
+ 对所有实数 \(x\ge2\)，有
+ \begin{equation}\label{n2:eq:appa:symmetry}
+ \sum_{n\le x}\Lambda(n)\log n
+    +\sum_{ab\le x}\Lambda(a)\Lambda(b)=2x\log x+O(x).
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ \((\log t)^2\) 在 \(t\ge1\) 上递增，因而其部分和与从 \(1\) 到 \(y\) 的积分之差为 \(O(\log^2(2y))\)。两次分部积分给出
+ \[
+  \sum_{m\le y}(\log m)^2
+  =y\bigl((\log y)^2-2\log y+2\bigr)+O\bigl(\log^2(2y)\bigr)
+  \qquad(y\ge1).
+ \]
+ 把 \(y=x/d\) 代入式~\eqref{n2:eq:appa:finite-symmetry} 右边的内和，再用式~\eqref{n2:eq:appa:dyadic-errors} 估计余项，这一边就等于
+ \[
+ x(T_2-2T_1+2T_0)+O(x)=2x\log x+O(x).
+ \]
+ 在同一等式的左边将 \(\psi(x/a)\) 展开，便得到所要估计的两个和。
+\end{proof}
+
+第一个和遍及单个素数幂，第二个和遍及一对素数幂。若只想保留素数，就要估计 \(p^2,p^3,\ldots\) 在两个和中各贡献多少。\hyperref[n2:sec:A03]{下一节}先给出这个估计，再回到含 \(\Lambda\) 的公式推导误差递推式。

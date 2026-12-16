@@ -1,0 +1,99 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2586 至 2590 行。
+
+\section{\texorpdfstring{\(\mathrm{GL}_1\)}{GL₁} 的 Langlands 对应}
+\label{n2:sec:3202}
+
+无分歧乘法特征在单位群上取值为一，因而只须知道它在统一化元上的值。另一方面，无分歧的一维 Weil 参数由一个 Frobenius 提升的取值决定。局部类域论把这两个群联系起来。为使 Euler 因子仍使用原来在统一化元处的特征值，若把算术 Frobenius 换成它的逆，就要相应地把 Weil 特征取逆。下面用一个在统一化元处取值为 \(i\) 的四阶特征验算。取二阶特征时，求逆前后值相同，无法检验互反映射的方向。
+
+\subsection{一维局部对应}
+\label{n2:subsec:3202:01}
+
+设 \(K\) 为非 Archimedes 局部域，\(\varpi\) 是统一化元，剩余域有 \(q\) 个元素。记 \(W_K^{\mathrm{ab}}\) 为 Weil 群除以换位子群闭包所得的拓扑群。一维局部类域论给出拓扑同构
+\[
+ \operatorname{rec}_{\mathrm{ar}}\colon K^\times\longrightarrow W_K^{\mathrm{ab}}.
+\]
+这里沿用第一卷命题~15.5.1 的算术约定。在无分歧商上，\(\varpi\) 对应于 \(x\mapsto x^q\)。对每个有限交换扩张 \(L/K\)，映射到 \(\operatorname{Gal}(L/K)\) 的核为 \(N_{L/K}(L^\times)\)。为什么换成 Weil 群的交换化后，互反映射就满射了？
+
+\ProseParagraphBreak
+
+由于 \(W_K\) 在 \(G_K\) 中稠密，且换位子映射连续，两个群的换位子群在 \(G_K\) 中有相同的闭包。它们都包含在 \(I_K\) 中，而 \(I_K\) 在两个群中的拓扑相同且都是闭子群，故在 \(W_K\) 中取换位子群闭包也得到同一子群。于是 \(W_K^{\mathrm{ab}}\) 可辨认为 \(G_K^{\mathrm{ab}}\) 中无分歧指数为整数的元素所成的群。按第一卷式~(15.16)，取定 \(\varpi\) 后，
+\[
+ G_K^{\mathrm{ab}}\simeq\widehat{{}\mathbb Z}\times\mathcal O_K^\times,
+ \qquad \operatorname{rec}_{\mathrm{ar}}(\varpi^j u)\longleftrightarrow (j,u).
+\]
+在 \(W_K^{\mathrm{ab}}\) 中，惯性的像是紧开子群，商 \(\mathbb Z\) 取离散拓扑。因此这里得到 \(\mathbb Z\times\mathcal O_K^\times\) 的直积拓扑，恰好与 \(K^\times\) 的拓扑相同。
+
+\ProseParagraphBreak
+
+若置 \(\operatorname{rec}_{\mathrm{geom}}(x)=\operatorname{rec}_{\mathrm{ar}}(x)^{-1}\)，统一化元在无分歧商上便对应于几何 Frobenius \(\Phi\)。Tate 所用的是后一约定\cite[第~1.1、1.4.1~节]{Tate-Number-Theoretic-Background}。
+
+\begin{proposition}\label{n2:prop:3202:rank-one}
+ 设 \(\chi\colon K^\times\to\mathbb C^\times\) 是连续准特征。用 \(\bar w\) 表示 \(w\in W_K\) 在交换化中的像，置
+ \begin{equation}\label{n2:eq:3202:character}
+ \chi^W(w)=\chi\!\left(\operatorname{rec}_{\mathrm{geom}}^{-1}(\bar w)\right)
+          =\chi\!\left(\operatorname{rec}_{\mathrm{ar}}^{-1}(\bar w)\right)^{-1}.
+ \end{equation}
+ 则 \(\chi\mapsto(\chi^W,0)\) 是 \(K^\times\) 的连续准特征与一维复 Weil--Deligne 参数之间的双射。在这个对应下，双方的导子指数及局部 \(L\) 因子相等。
+\end{proposition}
+\begin{proof}
+ 一维空间上的幂零算子必为零。一维连续表示消去所有换位子，也消去它们的闭包，因为目标群是 Hausdorff 群。于是它通过 \(W_K^{\mathrm{ab}}\) 分解，沿 \(\operatorname{rec}_{\mathrm{geom}}\) 拉回即得 \(\chi\)。反过来，\(\mathcal O_K^\times\) 是有限群的逆极限。复数乘法群在 \(1\) 附近有不包含非平凡子群的邻域，故连续性保证 \(\chi\) 在某个开单位子群上平凡。该开子群指数有限，所以相应的惯性像有限，确实得到一个 Weil--Deligne 参数。
+
+ 记 \(U^0=\mathcal O_K^\times\)，\(U^i=1+\mathfrak p^i\)（\(i\ge1\)），令 \(j\) 为使 \(\chi|_{U^j}=1\) 的最小非负整数。将 \(\chi(\varpi)\) 改为一而保持单位上的值，就得到有限阶特征，两者在惯性上的作用相同。在相应的有限交换扩张上，由第一卷定理~15.6.4，上编号群 \(G^u\) 对 \(u\ge0\) 是 \(U^{\lceil u\rceil}\) 的互反像，换成几何互反映射也不改变这个子群。若 \(j>0\)，惯性不变空间为零，正深度中作用非平凡的范围是 \(0<u\le j-1\)，所以 Swan 导子为 \(j-1\)，Artin 导子指数为 \(1+(j-1)=j\)。若 \(j=0\)，惯性作用平凡，导子指数为零。
+ 若 \(j>0\)，则不变空间为零，两边的 \(L\) 因子都等于一。若 \(j=0\)，算术互反像 \(\operatorname{rec}_{\mathrm{ar}}(\varpi)\) 与 \(\Phi^{-1}\) 模惯性相同，故 \(\chi^W(\Phi)=\chi(\varpi)\)。代入参数的行列式，便得到式~\eqref{n2:eq:local-tate-unramified}中的因子 \((1-\chi(\varpi)q^{-s})^{-1}\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:3202:quartic}
+ 在 \(\mathbb Q(\zeta_5)\) 的 Galois 群中，取四次特征 \(\eta\)，使它在 \(\zeta_5\mapsto\zeta_5^2\) 上取值 \(i\)。在 \(2\) 处，\cref{n2:exm:artin-cyclotomic-orientation}按算术 Frobenius 算得 \(\eta(F)=i\)。乘法特征 \(\chi=\eta\circ\operatorname{rec}_{\mathrm{ar}}\) 因此满足 \(\chi(2)=i\)。由式~\eqref{n2:eq:3202:character}，同一乘法特征的 Weil 参数为 \(\eta^{-1}\)。在 \(\Phi=F^{-1}\) 上求值便有 \(\eta^{-1}(\Phi)=i\)，所求因子仍为 \((1-i2^{-s})^{-1}\)。若只换 Frobenius 而保留原来的表示，反会得到 \(-i\)。
+\end{example}
+
+ 对一般准特征，还可直接检验扭曲的方向。若把 \(\chi\) 乘以 \(|\cdot|_K^z\)，则新参数与旧参数的商是无分歧特征 \(|\cdot|^z\)，它在 \(\Phi\) 处取值 \(q^{-z}\)。因此计算新 Euler 因子时，可把原来的 \(s\) 改为 \(s+z\)。若想在每个位置同时作这种扭曲，还须检查各局部特征的乘积能否下降到 idèle 类群。
+
+\subsection{Hecke 特征的局部刻画}
+\label{n2:subsec:3202:02}
+
+现在设 \(K\) 为数域，\(C_K=\mathbb A_K^\times/K^\times\)。若 \(\chi\) 是 \(C_K\) 上的连续准特征，把 \(K_v^\times\) 作为仅在 \(v\) 处取给定分量的子群嵌入 idèle 群，便得到各处的 \(\chi_v\)。给定一族局部特征，怎样判定它们能这样合在一起？
+
+\begin{proposition}\label{n2:prop:3202:gluing}
+ 各处的连续准特征 \((\chi_v)_v\) 来自一个 Hecke 特征，当且仅当几乎所有有限处的 \(\chi_v\) 在 \(\mathcal O_v^\times\) 上平凡，且对每个 \(a\in K^\times\) 均有 \(\prod_v\chi_v(a)=1\)。此时相应的 Hecke 特征唯一。
+\end{proposition}
+\begin{proof}
+ 给定 \(\chi\)，先把它拉回到 idèle 群。取 \(\mathbb C^\times\) 中不含非平凡子群的单位元邻域，由受限直积拓扑，某个有限集合以外的整个紧群 \(\prod_{v\notin S}\mathcal O_v^\times\) 映入该邻域。故 \(\chi\) 在这个群上平凡。任一 idèle \(x=(x_v)\) 在几乎所有有限处都是单位，于是 \(\chi(x)=\prod_v\chi_v(x_v)\)，且只有有限项异于一。特别取主 idèle \(a\)，商群的定义就给出所需的乘积条件。
+
+ 反过来，先按这个有限乘积在 idèle 群上定义函数。它是群同态，在受限直积的每个开子群 \(\prod_{v\in S}K_v^\times\prod_{v\notin S}\mathcal O_v^\times\) 上（\(S\) 含无穷处和所有分歧处）都是有限个连续函数的乘积，故在全群连续。由第二个条件，它在 \(K^\times\) 上平凡，可以下降为商群上的准特征。乘积表达式同时证明唯一性。
+\end{proof}
+
+例如，只在某个素数 \(p\) 处取 \(|\cdot|_p\) 而在其余位置都取平凡特征，对主 idèle \(p\) 的乘积便为 \(p^{-1}\)，无法下降到 \(C_{\mathbb Q}\)。若在所有位置都取标准绝对值，乘积公式使所得的 idèle 模 \(|\cdot|_{\mathbb A}\) 在主 idèle 上恒为一。因而对任意 \(z\in\mathbb C\)，\(\chi|\cdot|_{\mathbb A}^{z}\) 仍是 Hecke 特征。
+
+\ProseParagraphBreak
+
+若 \(\chi\) 只有有限阶，\(\ker\chi\) 就是 \(C_K\) 的开有限指数子群。由第一卷定理--定义~19.6.4（类域存在定理），存在唯一的有限交换扩张 \(E/K\) 使 \(N_{E/K}C_E=\ker\chi\)。整体 Artin 映射给出 \(C_K/N_{E/K}C_E\simeq\operatorname{Gal}(E/K)\)，于是 \(\chi=\eta\circ\operatorname{Art}_{E/K}\)，其中 \(\eta\) 是 \(\operatorname{Gal}(E/K)\) 的特征。由整体 Artin 映射与局部互反的相容性，将 \(\eta\) 限制到对应的分解群并拉回局部 Weil 群后，按式~\eqref{n2:eq:3202:character} 取其逆特征，即得到各有限处的参数。对一般的无限阶 Hecke 特征，上述 idèle 乘积仍有意义。例如 \(|\cdot|_{\mathbb A}^{z}\) 在正实模方向上便可有无限像。
+
+\subsection{Hecke \texorpdfstring{\(L\)}{L} 函数}
+\label{n2:subsec:3202:03}
+
+ 先取酉 Hecke 特征 \(\chi\)。无分歧处的 \(|\chi_v(\varpi_v)|\) 都等于一，因此在 \(\Re s>1\) 可用 Dedekind \(\zeta\) 函数的绝对收敛乘积控制这些几何级数的乘积。再用\cref{n2:prop:3202:rank-one}逐处比较，得到
+\begin{equation}\label{n2:eq:3202:finite-product}
+ \prod_{v\nmid\infty}L(s,\chi_v^W)
+ =\prod_{v\nmid\infty}L(s,\chi_v)
+ =\sum_{(\mathfrak a,\mathfrak f_\chi)=1}
+             \frac{\chi(\mathfrak a)}{(\mathrm N\mathfrak a)^s}.
+\end{equation}
+这里 \(\mathfrak a\) 取非零整理想，\(\mathfrak f_\chi\) 是局部导子理想的乘积。按\secref{n2:sec:0605}，当 \(\mathfrak p_v\nmid\mathfrak f_\chi\) 时，规定 \(\chi(\mathfrak p_v)=\chi_v(\varpi_v)\)，再按完全乘法性延拓。由\subsecref{n2:subsec:0603:04}，实处的酉特征可写为 \(\operatorname{sgn}^a|\cdot|^{it}\)，复处的酉特征可写为 \((z/|z|)^m|z|^{2it}\)。按式~\eqref{n2:eq:local-tate-archimedean} 补上 \(\Gamma_{\mathbb R}(s+it+a)\) 或 \(\Gamma_{\mathbb C}(s+it+|m|/2)\)，再乘 \((|d_K|\mathrm N\mathfrak f_\chi)^{s/2}\)，就得到\cref{n2:thm:tate-completed-Hecke}中的完成函数。对 \(\chi|\cdot|_{\mathbb A}^{z}\)，每个局部 \(\zeta\) 积分的自变量从 \(s\) 变为 \(s+z\)，这也解释了模特征的复幂如何进入乘积。
+
+\begin{example}\label{n2:exm:3202:quadratic-three}
+ 取模三的非平凡 Dirichlet 特征 \(\eta\)。它在 \(1,2\bmod 3\) 上分别为 \(1,-1\)。按\cref{n2:exm:tate-dirichlet-idele}，相应的 Hecke 特征在 \(3\) 处满足 \(\chi_3(3)=1\)，在单位上等于 \(\eta^{-1}=\eta\)，在实处则为符号特征。因此 \(L_3=1\)，实因子为 \(\Gamma_{\mathbb R}(s+1)\)。在其余素数 \(p\) 处，几何 Frobenius 在参数直线上乘以 \(\eta(p)\)。
+
+ 取\secref{n2:sec:0604}的整体加法特征和自对偶测度。在 \(3\) 处，Fourier 核为 \(\overline{\psi_3(xy)}\)，当 \(xy=u/3\)、\(u\in\mathbb Z\) 时等于 \(e^{2\pi i u/3}\)。乘法导子指数为一，加法导子参数为零。故式~\eqref{n2:eq:local-tate-epsilon-finite} 中的归一化 Gauss 和为
+ \[
+ 3^{-1/2}\bigl(e^{2\pi i/3}-e^{4\pi i/3}\bigr)=i.
+ \]
+ 有限处的根数除这个 \(i\) 以外都等于一，而实处的奇高斯函数给出 \(-i\)。相乘得到整体根数 \(1\)。于是
+ \[
+ \Lambda(s,\eta)=3^{s/2}\Gamma_{\mathbb R}(s+1)L(s,\eta),
+ \qquad \Lambda(s,\eta)=\Lambda(1-s,\eta).
+ \]
+ 在分歧素数 \(3\) 处，Euler 因子等于一，但该处仍决定了完成函数中的导子幂，并参与了根数的计算。
+\end{example}
+
+一维时，局部类域论已经给出了所需的全部 Weil 参数。到了二维，即使两条 Weil 特征已经确定，它们之间仍可能有非零的单值算子。此外，Weil 群本身也有不可约的二维表示。

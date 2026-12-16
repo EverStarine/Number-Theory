@@ -1,0 +1,210 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第5章　Dirichlet \(L\) 函数
+% 纲要位置：数论计划纲要.md，第 1467 行。
+
+\chapter{Dirichlet \texorpdfstring{\(L\)}{L} 函数}
+\label{n2:ch:05}
+\BookChapterNumber{n2:ch:05}
+
+\begin{chapterabstract}
+	在 \(\zeta\) 的级数中把系数 \(1\) 换成一个 Dirichlet 特征，哪些性质还可以保留？完全乘法性仍给出 Euler 乘积。特征在一个周期内的和决定 \(s=1\) 是否有极点，周期内的加权和则能算出非正整数处的值。证明函数方程时，先找出诱导该特征的本原特征，用它给高斯函数加权，再作 Poisson 求和。从函数方程还可以估计临界带内的增长，并将临界线上的函数值化为两段可截断的加权和。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 根据单位群约化的核求出本原导子，列出改变模数时须删去的 Euler 因子。
+		\item 从周期和判断 \(L(s,\chi)\) 在 \(s=1\) 是否有极点，用有限 Gauss 和确定函数方程中的相位和共轭特征。
+		\item 用一个周期上的有限和计算非正整数处的 \(L\) 值，并用判别式特征在 \(1\) 处的值核验二次域的类数公式。
+		\item 追踪凸性估计中 \(q\) 和 \(t\) 的幂次，选择平滑近似函数方程的截断长度并估计误差。
+	\end{itemize}
+\end{learninggoals}
+
+在不超过 \(x\) 的素数中，模 \(4\) 余 \(1\) 的比余 \(3\) 的多多少？给前一类素数记 \(+1\)，后一类记 \(-1\)，再给 \(2\) 记 \(0\)，将这些数相加就得到所求的差。若将同样的规则用于全体整数，就能利用乘法来研究这个和。譬如两个模 \(4\) 余 \(3\) 的数相乘，积模 \(4\) 余 \(1\)，正好对应于 \((-1)(-1)=1\)。先看这条规则怎样帮助我们从级数中删去一个素数的所有倍数。
+
+\ProseParagraphBreak
+
+令 \(\chi_4(n)\) 在 \(1\bmod 4\) 上取 \(1\)，在 \(3\bmod 4\) 上取 \(-1\)，在偶数上取 \(0\)。用它给 \(1/n\) 加权，得到 \(1-\tfrac13+\tfrac15-\tfrac17+\cdots\)。若只保留分母为 \(3\) 的倍数的项，会得到什么？乘以 \(3\) 交换两个奇数类，所以 \(\chi_4(3n)=-\chi_4(n)\)。记 \(S_N=\sum_{n\le N}\chi_4(n)/n\)，在 \(S_N\) 中保留的项之和就是 \(-S_{\lfloor N/3\rfloor}/3\)。令 \(N\to\infty\)，便知删去这些项后，所得的和是原和的 \(4/3\)。新系数在偶数和 \(3\) 的倍数处都为零，其余地方的正负由模 \(4\) 的剩余类决定，因而每十二项重复一次。
+
+\ProseParagraphBreak
+
+把分母 \(n\) 换成 \(n^s\)。当 \(\Re s>1\) 时，删去 \(3\) 的倍数就相当于给原级数乘以 \(1+3^{-s}\)。单看模 \(12\) 的新系数，怎样找回模 \(4\) 的规则？\secref{n2:sec:0501}用单位群的约化映射回答这个问题。处理函数方程时，先对导子为 \(4\) 的本原特征做 Fourier 变换，再把有限因子乘回去。到\cref{n2:exm:beta-center-afe}，我们将用 \(\chi_4\) 的函数方程计算 \(L(1/2,\chi_4)\)，估计只保留 \(n=1,3\) 两项时的误差。
+
+\input{Part01/Chapter05/Section0501}
+\input{Part01/Chapter05/Section0502}
+\input{Part01/Chapter05/Section0503}
+\input{Part01/Chapter05/Section0504}
+\input{Part01/Chapter05/Section0505}
+\input{Part01/Chapter05/Section0506}
+
+\begin{chaptersummary}
+	怎样算出章首的交错级数的和？把 \(\sum_{j=0}^{N}(-x^2)^j=(1-(-x^2)^{N+1})/(1+x^2)\) 在 \([0,1]\) 上积分，左边给出前 \(N+1\) 个非零项之和。它与 \(\int_0^1(1+x^2)^{-1}\,\mathrm dx\) 之差的绝对值至多为 \(\int_0^1x^{2N+2}\,\mathrm dx=1/(2N+3)\)，所以 \(L(1,\chi_4)=\arctan(1)=\pi/4\)。删去 \(3\) 的倍数后，值变为 \((1+1/3)\pi/4=\pi/3\)。在中心点 \(s=1/2\)，同一有限因子取 \(1+1/\sqrt3\)，而本原部分的计算仍使用导子 \(4\) 及奇特征的 \(\Gamma\) 因子。
+
+	\ProseParagraphBreak
+
+	有限 Gauss 和给出函数方程中的共轭特征和相位。计算非正整数处的值时，广义 Bernoulli 数把一个周期的加权数据写成了有限和。用平滑近似函数方程计算本原特征在临界线上的函数值时，导子与 \(\Gamma\) 因子一起决定了两段平滑和的长度。\chapref{n2:ch:06}将从局部域上的 Fourier 变换出发，重新求得函数方程中的各处因子。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:dirichlet-sixteen-projector}
+	比较模 \(16\) 的两个单位类 \(1,9\)。将它们的示性函数之差写成模 \(16\) 的特征的线性组合，并确定哪些特征的系数非零。
+\end{exercise}
+\begin{solution}
+	对剩余类 \(1\) 和 \(9\) 分别用式\eqref{n2:eq:dirichlet-class-projector}，再相减。由于 \(\varphi(16)=8\) 且 \(\chi(1)=1\)，所得差为 \(\tfrac18\sum_\chi(1-\overline{\chi(9)})\chi(n)\)。模 \(16\) 的单位 \(9\) 的阶为 \(2\)，所以 \(\chi(9)=1\) 的项消失，\(\chi(9)=-1\) 的项各有系数 \(1/4\)。从 \(U_{16}\) 到 \(U_8\) 的核是 \(\{1,9\}\)，而 \(16\) 的每个真因子都整除 \(8\)。因此 \(\chi(9)=1\) 恰好表示特征可以降到较小的模数。由模 \(8\) 的特征诱导出的特征恰有 \(\varphi(8)=4\) 个，故留下的四个恰好都是本原特征。在非单位上，等式两端都为零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:primitive-character-count}
+	记 \(P(m)\) 为导子恰为 \(m\) 的本原特征数。证明 \(P\) 是乘法函数，算出每个素数幂处的值，并列出模 \(72\) 的特征中可能出现的导子及其出现次数。
+\end{exercise}
+\begin{solution}
+	每个模 \(m\) 的特征恰由一个导子整除 \(m\) 的本原特征诱导，且每个这样的本原特征给出一个不同的模 \(m\) 特征。因此 \(\varphi(m)=\sum_{d\mid m}P(d)\)。由 Möbius 反演，\(P=\mu*\varphi\)，故 \(P\) 是乘法函数且 \(P(1)=1\)。对素数 \(p\)，有 \(P(p)=p-2\)。对 \(e\ge2\)，有
+	\[
+	 P(p^e)=\varphi(p^e)-\varphi(p^{e-1})
+	         =p^{e-2}(p-1)^2 .
+	\]
+	\(72=8\cdot9\) 的 \(2\) 部分可贡献导子 \(1,4,8\)，相应的特征个数依次为 \(1,1,2\)；\(3\) 部分可贡献 \(1,3,9\)，相应的特征个数为 \(1,1,4\)。任选一对相乘即得全部九种导子。按 \(1,3,9;\ 4,12,36;\ 8,24,72\) 的顺序，特征个数依次为 \(1,1,4;\ 1,1,4;\ 2,2,8\)，合计 \(24=\varphi(72)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:quadratic-five-block-tail}
+	设 \(\chi(n)=(n/5)\) 是模 \(5\) 的二次特征。取正整数 \(K\)，令 \(N=5K\)。证明
+	\[
+	 L(1,\chi)-\sum_{n\le N}\frac{\chi(n)}n
+	   =\frac{2}{5N^2}+O(N^{-3}).
+	\]
+	说明在完整周期的端点截断怎样改善了误差。
+\end{exercise}
+\begin{solution}
+	在 \(r=1,2,3,4\) 上依次有 \(\chi(r)=1,-1,-1,1\)，故 \(\sum_r\chi(r)=\sum_r r\chi(r)=0\)，而 \(\sum_r r^2\chi(r)=4\)。逐个周期写 \(n=5\ell+r\)。对于 \(\ell\ge1\)，有
+	\[
+	    \frac1{5\ell+r}
+	     =\frac1{5\ell}-\frac r{(5\ell)^2}+\frac{r^2}{(5\ell)^3}+O(\ell^{-4}),
+	\]
+	其中 \(1\le r\le4\)，故余项对 \(r\) 一致。将各式乘以 \(\chi(r)\) 再相加，前两项消去，得到
+	\[
+	  \sum_{r=1}^4\frac{\chi(r)}{5\ell+r}=\frac4{(5\ell)^3}+O(\ell^{-4}).
+	\]
+	由积分比较，\(\sum_{\ell\ge K}\ell^{-3}=1/(2K^2)+O(K^{-3})\)，而 \(\sum_{\ell\ge K}\ell^{-4}=O(K^{-3})\)。相加得到 \(2/(125K^2)+O(K^{-3})\)，即题中的式子。可见在整周期末截断，误差只有 \(N^{-2}\) 量级。若再多取一项 \(1/(5K+1)\)，它本身就有 \(N^{-1}\) 量级，反而使误差变大。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:coprime-character-root-number}
+	设 \(\chi,\psi\) 分别是互素模 \(m,n>1\) 的本原特征，奇偶指标为 \(a,b\in\{0,1\}\)。用中国剩余定理计算乘积特征模 \(mn\) 的根数。将结果用于模 \(3,4\) 的两个非主实特征。
+\end{exercise}
+\begin{solution}
+	模 \(mn\) 的单位群是模 \(m,n\) 的单位群的直积。若乘积特征通过某个真因子 \(d\mid mn\) 分解，将它限制在任一单位群因子上可知 \(\chi,\psi\) 分别通过 \(\gcd(d,m),\gcd(d,n)\) 分解，其中至少一者小于原模数。这与本原性矛盾。选整数 \(u,v\) 使 \(nu\equiv1\bmod m,\ mv\equiv1\bmod n\)。模 \(mn\) 的任一剩余类可唯一写成 \(nur+mvw\)，其中 \(r\bmod m,\ w\bmod n\)。于是
+	\[
+	 \tau(\chi\psi)=\sum_{r\bmod m}\chi(r)e_m(ur)
+	                    \sum_{w\bmod n}\psi(w)e_n(vw)
+	      =\chi(n)\psi(m)\tau(\chi)\tau(\psi).
+	\]
+	这里用到了 \(\bar\chi(u)=\chi(n)\) 和 \(\bar\psi(v)=\psi(m)\)。乘积特征的奇偶指标是 \(c=a+b-2ab\)。将两边除以 \(i^c\sqrt{mn}\)，得到
+	\[
+	 \varepsilon_{\chi\psi}=(-1)^{ab}\chi(n)\psi(m)\,
+	                \varepsilon_\chi\varepsilon_\psi.
+	\]
+	模 \(3,4\) 的两个非主实特征都是奇特征，其 Gauss 和依次为 \(i\sqrt3\) 与 \(2i\)，故各自根数为 \(1\)。模 \(3\) 特征在 \(4\) 取 \(1\)，模 \(4\) 特征在 \(3\) 取 \(-1\)，与奇偶指标给出的负号相消，所以乘积特征模 \(12\) 的根数仍为 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:dirichlet-central-slope}
+	令 \(\psi\) 为模 \(4\) 的非主特征。证明 \(L(1/2,\psi)>0\)，并用 \(\Gamma'(3/4)/\Gamma(3/4)\) 表示 \(L'(1/2,\psi)/L(1/2,\psi)\)。
+\end{exercise}
+\begin{solution}
+	由\cref{n2:prop:dirichlet-nonprincipal-tail}，原级数在 \(s=1/2\) 收敛。沿完整周期截断，每个周期贡献 \((4k+1)^{-1/2}-(4k+3)^{-1/2}>0\)，故极限至少为第一周期的贡献 \(1-1/\sqrt3>0\)。\(\psi\) 是实奇特征，根数 \(\tau(\psi)/(2i)=1\)，所以 \(\Lambda(s,\psi)=\Lambda(1-s,\psi)\)。在 \(s=1/2\) 求导，两端互为相反数，故 \(\Lambda'(1/2,\psi)=0\)。中心点的完成因子与 \(L\) 值均非零，因而可以把 \(\Lambda'/\Lambda=0\) 拆成两项。由式\eqref{n2:eq:dirichlet-completion}得
+	\[
+	  \frac{L'(1/2,\psi)}{L(1/2,\psi)}
+	      =-\tfrac12\log(4/\pi)-\tfrac12\,\frac{\Gamma'(3/4)}{\Gamma(3/4)} .
+	\]
+\end{solution}
+
+\begin{exercise}\label{n2:ex:quartic-negative-two}
+    取模 \(5\) 的四阶特征 \(\chi\)，约定 \(\chi(2)=i\)。求 \(L(-1,\chi)\)、\(L(-2,\chi)\)，再将 \(\chi\) 诱导到模 \(15\)，求新特征在 \(-2\) 处的 \(L\) 值。
+\end{exercise}
+\begin{solution}
+    单位 \(1,2,3,4\) 上的特征值依次为 \(1,i,-i,-1\)，所以 \(\chi\) 为奇特征。由式\eqref{n2:eq:dirichlet-nonpositive-values}的奇偶消失律，\(L(-1,\chi)=0\)。用 \(B_3(x)=x^3-\tfrac32x^2+\tfrac12x\) 得 \(B_3(1/5)=6/125,\ B_3(2/5)=3/125\)。余下两项由 \(B_3(1-x)=-B_3(x)\) 配对，于是
+    \[
+      B_{3,\chi}=2\cdot5^2\,\frac{6+3i}{125}=\frac{12+6i}{5},
+      \qquad L(-2,\chi)=-\frac{4+2i}{5}.
+    \]
+    放大模数只删去 \(3\) 处的 Euler 因子。因 \(\chi(3)=-i\)，在 \(s=-2\) 应再乘 \(1+9i\)，故新值为 \((14-38i)/5\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:quadratic-ideal-coefficients}
+    设 \(K\) 是判别式为 \(D\) 的二次域。对正整数 \(n\)，记 \(a_K(n)\) 为范数等于 \(n\) 的非零整理想数。用 \(\chi_D\) 表示 \(a_K(n)\)，并给出它为零的充要条件。对 \(D=-23\) 求 \(a_K(2^3 5^e 23^2)\)，其中 \(e\) 为非负整数。
+\end{exercise}
+\begin{solution}
+    在 \(\Re s>1\)，\(\zeta(s)L(s,\chi_D)\) 的绝对收敛乘积在 \(n^{-s}\) 处的系数为 \(\sum_{d\mid n}\chi_D(d)\)。由\cref{n2:thm:quadratic-dirichlet-class-number}中的 \(\zeta_K\) 分解及 Dirichlet 级数系数的唯一性可知这就是 \(a_K(n)\)。它是乘法函数。素数幂 \(p^k\) 处的值等于 \(\sum_{j=0}^k\chi_D(p)^j\)，其中常数项为 \(1\)。分裂时得 \(k+1\)，分歧时得 \(1\)，惰性时则对偶数 \(k\) 得 \(1\)、对奇数 \(k\) 得 \(0\)。因此 \(a_K(n)=0\) 当且仅当至少有一个惰性素数在 \(n\) 中的指数为奇数。由\cref{n2:exm:dirichlet-minus-twenty-three}所列的二次剩余，模 \(23\) 的非零平方类包含 \(2\)，而 \(5\) 是非平方，\(23\) 本身分歧。故所求数在 \(e\) 为偶数时是 \(4\)，在 \(e\) 为奇数时是 \(0\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:real-eight-double-zero}
+    设 \(\chi_8=(8/\,\cdot\,)\)，将它诱导至模 \(56\) 得到 \(\psi\)。从本原函数方程算出 \(L'(0,\chi_8)\)，再确定 \(L(s,\psi)\) 在 \(s=0\) 的零点阶数和首个非零 Taylor 系数。
+\end{exercise}
+\begin{solution}
+    \(\chi_8\) 为偶实特征，且 \(\tau(\chi_8)=\sqrt8\)，故\cref{n2:thm:primitive-dirichlet-functional}中的根数为 \(1\)。奇偶消失律给出 \(L(0,\chi_8)=0\)。在 \(s=0\) 附近，用 \(\Gamma(s/2)=2/s+O(1)\) 得 \(\Lambda(0,\chi_8)=2L'(0,\chi_8)\)。另一端的值为 \(\Lambda(1,\chi_8)=\sqrt8 L(1,\chi_8)\)。由\cref{n2:exm:dirichlet-real-eight}，两端相等给出 \(L'(0,\chi_8)=\log(1+\sqrt2)>0\)。
+
+    因为 \(\chi_8(7)=1\)，有 \(L(s,\psi)=(1-7^{-s})L(s,\chi_8)\)，前一因子为 \(s\log7+O(s^2)\)。所以原点是二阶零点，\(s^2\) 的系数为 \(\log7\,\log(1+\sqrt2)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:dirichlet-log-bound-one}
+	设 \(\chi\) 是模 \(m\) 的非主特征。证明对所有实数 \(t\) 有 \(|L(1+it,\chi)|\ll\log(2m(1+|t|))\)，隐含常数与模数无关。
+\end{exercise}
+\begin{solution}
+	在\cref{n2:prop:dirichlet-nonprincipal-tail}中取 \(\sigma=1\)，前 \(N\) 项之和的模不超过 \(\sum_{n\le N}1/n\le1+\log N\)，尾和的模至多为 \(m(1+|1+it|)/N\)。取 \(N=\lceil m(2+|t|)\rceil\)，尾和有绝对常数界，而 \(1+\log N\ll\log(2m(1+|t|))\)。这里允许 \(t=0\)，因为非主特征的整周期和为零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:imprimitive-central-convexity}
+	模 \(m\) 的特征 \(\chi\) 由导子为 \(f\) 的本原特征诱导。证明任何 \(\varepsilon>0\) 都给出临界线上的估计
+	\[
+	  |L(1/2+it,\chi)|\ll_\varepsilon
+	     (m/f)^\varepsilon\bigl(f(1+|t|)\bigr)^{1/4+\varepsilon}.
+	\]
+\end{exercise}
+\begin{solution}
+	对每个 \(p\mid m,\ p\nmid f\)，有限修正因子的模至多为 \(1+p^{-1/2}\)。当 \(p\) 充分大时 \(1+p^{-1/2}\le p^\varepsilon\)，其余有限多个素数各至多出现一次，给出只依赖 \(\varepsilon\) 的常数。这些互异素数的乘积整除 \(m/f\)，所以式\eqref{n2:eq:induced-l-bad-factors}中的乘积为 \(O_\varepsilon((m/f)^\varepsilon)\)。再对本原函数用\cref{n2:thm:dirichlet-hybrid-convexity}即得。当 \(f=1,\ |t|\le2\) 时，\(\zeta\) 在临界线的这个紧区间上全纯有界，补入同一估计即可。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:afe-cancel-polar-terms}
+	设 \(s=1/2+it\)。在 \(\zeta(s)\) 的平滑近似函数方程中，找一个形如 \(G_s(w)=P_s(w)e^{w^2}\) 的偶辅助函数，使 \(G_s(0)=1\)，并且对所有 \(x>0\) 两个附加极点的留数都消失。证明换用这个权后，\cref{n2:cor:dirichlet-afe-cut}的截断界仍对全部实数 \(t\) 一致。
+\end{exercise}
+\begin{solution}
+	使辅助函数在 \(w=-s,1-s\) 各有一个零点即可。为保持偶性，再补上这两点关于原点的对称点，可取
+	\[
+	  G_s(w)=e^{w^2}\left(1-\frac{w^2}{s^2}\right)
+	                    \left(1-\frac{w^2}{(1-s)^2}\right).
+	\]
+	因为 \(s\) 与 \(1-s\) 均非零，\(G_s(0)=1\)。当 \(t=0\) 时，两因子相同，\(w=\pm1/2\) 都是二阶零点。移线时，完成 \(\zeta\) 在 \(w=-s,1-s\) 的单极点均被消去。又因 \(G_{1-s}=G_s\)，左右两条线仍使用同一偶函数。将式\eqref{n2:eq:dirichlet-afe-weight}中的 \(G\) 换成 \(G_s\) 后，已得的双和公式因而成立，式\eqref{n2:eq:zeta-afe-polar-correction}中的 \(P(s,x)\) 为零。
+
+	在临界线上 \(|s|=|1-s|\ge1/2\)，故所乘多项式的模至多为 \((1+4|w|^2)^2\)。沿任一固定竖线，这个四次多项式因子仍被 \(e^{-(\Im w)^2}\) 吸收。权的两端估计中各常数因而可独立于 \(t\)，逐项估计尾和就得到同一截断界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:afe-quartic-center-phase}
+	令 \(\chi\) 为模 \(5\) 满足 \(\chi(2)=i\) 的特征。求其根数 \(\varepsilon_\chi=e^{i\varphi}\)（取 \(0<\varphi<\pi/2\)）。在 \(s=1/2\) 取 \(G=1,\ x=1\)，把 \(e^{-i\varphi/2}L(1/2,\chi)\) 写成一个实级数，给出模 \(5\) 各剩余类上的系数。
+\end{exercise}
+\begin{solution}
+	\(2\) 生成模 \(5\) 的单位群，故 \(\chi(1),\chi(2),\chi(3),\chi(4)\) 依次为 \(1,i,-i,-1\)。它是奇本原特征。将 Gauss 和中的 \(1,4\) 与 \(2,3\) 分别配对，有
+	\[
+	  \tau(\chi)=2i\sin(2\pi/5)-2\sin(4\pi/5),\qquad
+	  \varepsilon_\chi=\frac{2}{\sqrt5}
+	      \bigl(\sin(2\pi/5)+i\sin(4\pi/5)\bigr).
+	\]
+	因为 \(|\tau(\chi)|=\sqrt5\)，根数的模为 \(1\)，且实部、虚部均为正，因此所指定的相位唯一。令 \(W_n=Q(3/4,\pi n^2/5)\)，这些权全是实数。记 \(S=\sum_{n\ge1}\chi(n)W_n/\sqrt n\)，则两段和给出 \(L(1/2,\chi)=S+e^{i\varphi}\overline S\)。乘以 \(e^{-i\varphi/2}\)，所求的实级数就是
+	\[
+	  2\sum_{n\ge1} c_n\,\frac{W_n}{\sqrt n},\qquad
+	      c_n=\Re(e^{-i\varphi/2}\chi(n)).
+	\]
+	写 \(b=\varphi/2\)，模 \(5\) 的类 \(0,1,2,3,4\) 上 \(c_n\) 依次为 \(0,\cos b,\sin b,-\sin b,-\cos b\)。权的指数衰减保证按这些类分组后仍然绝对收敛。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:dirichlet-family-second-moment}
+	给定模数 \(m\ge2\)、正整数 \(N\) 和一列复数 \(c_1,\ldots,c_N\)。把
+	\[
+	 \frac1{\varphi(m)}\sum_{\chi\in\widehat U_m}
+	    \left|\sum_{n=1}^N c_n\chi(n)\right|^2
+	\]
+	写成按可逆剩余类求和的式子。若 \(N\le m\)，它如何简化？取 \(m=5,N=6\)，各 \(c_n=1\)，检验长度超过模数时的结果。
+\end{exercise}
+\begin{solution}
+	展开平方，将两个求和指标记为 \(n,k\)。若其中一个与 \(m\) 不互素，特征乘积为零。其余情形由式\eqref{n2:eq:dirichlet-class-projector}，平均值只在 \(n\equiv k\bmod m\) 时为 \(1\)。于是所求为
+	\[
+	   \sum_{r\in U_m}\left|\sum_{\substack{1\le n\le N\\n\equiv r\bmod m}}c_n\right|^2.
+	\]
+	当 \(N\le m\) 时每个内和至多含一项，故为 \(\sum_{n\le N,\,(n,m)=1}|c_n|^2\)。题中的模 \(5\) 例在类 \(1\) 内合并了 \(1,6\)，其余三个单位类各只有一项，答案为 \(2^2+1+1+1=7\)。
+\end{solution}

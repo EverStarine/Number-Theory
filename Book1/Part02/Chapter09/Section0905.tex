@@ -1,0 +1,125 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 9.5* Stickelberger 消灭定理
+% 纲要位置：数论计划纲要.md，第 521 行。
+
+\OptionalSection{Stickelberger 消灭定理}{n1:sec:0905}
+
+若已知某个理想类的阶为 \(3\)，将其代表理想取三次幂，就能得到主理想。在分圆域里，还可以先用不同的 Galois 自同构把一个非零分式理想送到它的各个共轭理想，再将它们分别取幂并相乘。哪些指数可以事先选定，使这样的乘积对每个非零分式理想都是主理想？
+
+\ProseParagraphBreak
+
+\hyperref[n1:ch:08]{上一章}在 \(\mathbb Q(\sqrt{-23})\) 中算出了一个三阶理想类。这个域是 \(\mathbb Q(\zeta_{23})\) 的二次子域，取 \(2\) 上方一个素理想代表这个类，将它延拓为分圆域中的理想 \(J\) 后，\(J^3\) 仍是主理想。下面的例子将用 Stickelberger 定理从单位根的阶 \(23\) 直接算出一组指数。这组指数给出的共轭理想乘积是 \(J^4\bar J^7\)，可用 \(J\bar J=(2)\) 和 \(\bar J^3\) 为主理想直接核验。
+
+% 纲要位置：数论计划纲要.md，第 523 行。
+\subsection{群环对分圆理想类群的作用}
+\label{n1:subsec:0905:01}
+
+取整数 \(m\ge3\)，令 \(K=\mathbb Q(\zeta_m)\)，\(G=\operatorname{Gal}(K/\mathbb Q)\)。群环 \(R=\mathbb Z[G]\) 的元素是形式和 \(u=\sum_{\sigma\in G}n_\sigma\sigma\)，其中 \(n_\sigma\in\mathbb Z\)，乘法由群的复合按分配律延拓。对非零分式理想 \(I\)，置
+\[
+	I^u=\prod_{\sigma\in G}\sigma(I)^{n_\sigma}.
+\]
+指数为负时取理想的逆。于是 \(I^{u+v}=I^uI^v\)，且 \(G\) 交换保证 \((I^u)^v=I^{uv}\)。若 \(I=(x)\) 为主理想，则 \(I^u=(\prod_\sigma \sigma(x)^{n_\sigma})\) 仍是主理想。因此这个作用降到理想类群。使每个 \(I^u\) 都为主理想的 \(u\) 称为类群的\term[xiaomiezi]{消灭子}[annihilator]；它们组成 \(R\) 的一个理想。
+
+\ProseParagraphBreak
+
+先看给每个自同构都配系数 \(1\) 的情形，记 \(N_G=\sum_{\sigma\in G}\sigma\)。在\cref{n1:lem:galois-ideal-norm-extension}中取扩张 \(K/\mathbb Q\)，得到 \(I^{N_G}=\prod_{\sigma\in G}\sigma(I)=(\mathrm NI)\)，其中 \(\mathrm NI\) 是分式理想的绝对范数。因而 \(N_G\) 是类群的一个消灭子。下面再找一些消灭子，使不同的共轭理想可以带有不同的指数。
+
+% 纲要位置：数论计划纲要.md，第 524 行。
+\subsection{Stickelberger 元及其有理系数}
+\label{n1:subsec:0905:02}
+
+令 \(\sigma_a(\zeta_m)=\zeta_m^a\)，其中 \(\gcd(a,m)=1\)。在有理群环 \(\mathbb Q[G]\) 中，称
+\begin{equation}\label{n1:eq:stickelberger-element}
+	\theta_m\coloneqq \frac1m
+	\sum_{\substack{1\le a<m\\(a,m)=1}}a\,\sigma_a^{-1}
+\end{equation}
+为\term[Stickelbergeryuan]{Stickelberger 元}[Stickelberger element]\footnote{斯蒂克尔贝格尔（Ludwig Stickelberger，1850--1936），生于瑞士，曾任弗赖堡大学数学教授，研究代数数论。}。\symidx{\(\theta_m\)：第 \(m\) 个分圆域的 Stickelberger 元}式中取从 \(1\) 到 \(m-1\) 的剩余类代表，自同构取逆。这一约定决定了后面每个整系数对应哪一个共轭理想。
+% 人物资料：https://uni-freiburg.de/math-en/history-of-the-institute/
+
+\ProseParagraphBreak
+
+例如 \(m=5\) 时，\(\sigma_2^{-1}=\sigma_3,\ \sigma_3^{-1}=\sigma_2\)，所以 \(5\theta_5=1+2\sigma_3+3\sigma_2+4\sigma_4\)。这里乘以 \(5\) 就能把 \(\theta_5\) 的系数变成整数，从而用作理想的指数。下面还要看哪些群环元素也能消去分母。
+
+\ProseParagraphBreak
+
+左乘复共轭 \(c=\sigma_{-1}\) 时，\(\sigma_a^{-1}\) 的系数由 \(a/m\) 变为 \((m-a)/m\)。将 \(\theta_m\) 与 \(c\theta_m\) 相加，每个自同构的系数都等于 \(1\)，所以
+\[
+	(1+c)\theta_m=N_G .
+\]
+因此 \(\theta_m\) 的正部 \((1+c)\theta_m/2\) 已由 \(N_G\) 确定。若要区分各个共轭理想的指数，还要看负部 \((1-c)\theta_m/2\)。
+
+% 纲要位置：数论计划纲要.md，第 525 行。
+% 纲要条目：Stickelberger 理想与类群消灭定理
+\subsection{Stickelberger 理想与类群消灭定理}
+\label{n1:subsec:0905:03}
+
+用 \(\langle h\rangle_m\) 表示与 \(m\) 互素的整数 \(h\) 在 \(1,\ldots,m-1\) 中的代表。对任意与 \(m\) 互素的整数 \(b\)，有 \(\sigma_b\sigma_t^{-1}=\sigma_a^{-1}\) 当且仅当 \(t\equiv ab\pmod m\)。所以在 \(\sigma_b\theta_m\) 中，\(\sigma_a^{-1}\) 的系数是 \(\langle ab\rangle_m/m\)。故
+\begin{equation}\label{n1:eq:stickelberger-floor}
+	(b-\sigma_b)\theta_m
+	=\sum_{\substack{1\le a<m\\(a,m)=1}}
+	\left\lfloor\frac{ab}{m}\right\rfloor \sigma_a^{-1}
+	\ \in R .
+\end{equation}
+这里的整数 \(b\) 在群环中表示 \(b\) 倍单位元。将 \(b\) 换成 \(b+m\)，所得元素相差 \(m\theta_m\)。考虑所有能写成 \(v\theta_m\)（\(v\in R\)）且系数都是整数的元素，它们组成 \(R\) 的一个理想，称为\term[Stickelbergerlixiang]{Stickelberger 理想}[Stickelberger ideal]，记作
+\[
+	\mathcal S_m=R\cap R\theta_m .
+\]
+
+\begin{proposition}\label{n1:prop:stickelberger-integral}
+	设 \(K=\mathbb Q(\zeta_m)\)，\(m\ge3\)，\(R=\mathbb Z[\operatorname{Gal}(K/\mathbb Q)]\)。则 \(\mathcal S_m\) 由 \((b-\sigma_b)\theta_m\)（\(b\in\mathbb Z,\ (b,m)=1\)）在 \(R\) 上生成。
+\end{proposition}
+\begin{proof}
+	这些元素由\eqref{n1:eq:stickelberger-floor}都在交集中。反过来，写 \(v=\sum_b n_b\sigma_b\in R\)，其中 \(b\) 遍历 \(1,\ldots,m-1\) 中与 \(m\) 互素的整数。若 \(v\theta_m\in R\)，则单位元 \(\sigma_1\) 处的系数 \(\sum_b n_bb/m\) 为整数，故 \(s=\sum_b n_bb\) 被 \(m\) 整除。于是
+	\[
+		v=\sum_b n_b(\sigma_b-b)+s .
+	\]
+	最后一项是 \(m\) 的整数倍，而 \(m=(m+1)-\sigma_{m+1}\)。这把 \(v\) 写成所列乘数的整系数组合，再乘以 \(\theta_m\) 即得结论。由于 \(R\) 交换，此交集中的元素乘以任意 \(R\) 中的元素仍属于交集。
+\end{proof}
+
+\begin{theorem}[Stickelberger 消灭定理]\label{n1:thm:stickelberger-annihilation}
+	设 \(K=\mathbb Q(\zeta_m)\)，\(m\ge3\)。对每个 \(u\in\mathcal S_m\) 及 \(\mathcal O_K\) 的每个非零分式理想 \(I\)，\(I^u\) 是主理想。等价地，将类群写成加法群时，\(\mathcal S_m\operatorname{Cl}(\mathcal O_K)=0\)。
+\end{theorem}
+
+这里引用完整分圆域的 Stickelberger 定理，见\cite[定义~4.5.1、定理~4.5.6]{Sharifi-Iwasawa}。该证明先选代表给定类的素理想，使它下方的有理素数在分圆域中完全分裂。然后利用有限域上 Gauss 和生成的主理想的素因子分解，得到所需的共轭理想关系。\cref{n1:prop:stickelberger-integral}已将可用的指数写成整数群环中的元素，这个定理说明它们的确给出主理想。
+
+% 纲要位置：数论计划纲要.md，第 526 行。
+% 纲要条目：二十三次分圆域中的三阶理想类
+\subsection{二十三次分圆域中的三阶理想类}
+\label{n1:subsec:0905:04}
+
+\begin{example}\label{n1:exm:stickelberger-twentythree}
+	取 \(K=\mathbb Q(\zeta_{23})\)，\(k=\mathbb Q(\sqrt{-23})\)。由\cref{n1:lem:quadratic-gauss-resolvent}，\(k\subset K\)，\(\sigma_a\) 在 \(k\) 上的限制由 \((a/23)\) 决定。写 \(\omega=(1+\sqrt{-23})/2,\ \mathfrak p=(2,\omega)\)，并取 \(J=\mathfrak p\mathcal O_K\)。因 \(X^2-X+6\) 模 \(2\) 分解为 \(X(X-1)\)，有 \((2)=\mathfrak p\overline{\mathfrak p}\)，其中 \(\overline{\mathfrak p}=(2,\omega-1)\)。元素 \(\omega-2\) 的范数为 \(8\)，在 \(\mathfrak p\) 处约化为零，在另一个素理想处约化为 \(1\)，所以 \(\mathfrak p^3=(\omega-2)\)。另一方面，整元 \(a+b\omega\) 的范数为 \((a+b/2)^2+23b^2/4\)。若 \(b\ne0\)，它大于 \(2\)；若 \(b=0\)，它是整数的平方。因此范数为 \(2\) 的理想 \(\mathfrak p\) 非主，\([\mathfrak p]\) 恰有三阶，亦见\cref{n1:ex:classgroup-minus-twentythree}。
+
+	扩张到 \(K\) 后，\(J^3\) 仍为主理想。为判断 \(J\) 本身，取相对理想范数。由\cref{n1:lem:galois-ideal-norm-extension}及 \([K:k]=11\)， \(\mathrm N_{K/k}(J)=\mathfrak p^{11}\)。若 \(J\) 为主理想，\(\mathfrak p^{11}\) 也应为主理想，这与 \([\mathfrak p]\) 的阶为 \(3\) 矛盾。
+
+	现在算 \(u=(2-\sigma_2)\theta_{23}\)。由\eqref{n1:eq:stickelberger-floor}，恰在 \(a=12,\ldots,22\) 时系数为 \(1\)，其余系数为 \(0\)。将 \(1,\ldots,11\) 的平方模 \(23\) 化简，可知这十一个指标中为平方剩余的是 \(12,13,16,18\)。因 \((a^{-1}/23)=(a/23)\)，取逆不改变 \(\sigma_a\) 在二次子域上的作用。因此 \(u\) 中四项保持 \(J\)，七项把它送到 \(\bar J=\overline{\mathfrak p}\mathcal O_K\)。直接计算有
+	\[
+		J^u=J^4\bar J^{\,7}=(J\bar J)^4\bar J^{\,3}
+		=\bigl(2^4(\bar\omega-2)\bigr)\mathcal O_K .
+	\]
+	这里 \(J\bar J=(2)\)，因为 \(2\) 在 \(k\) 中分裂。这样既算出了群环系数，也给出了所得主理想的生成元。在由 \([J]\) 生成的循环群上，\(u\) 的作用就是乘以 \(4-7=-3\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 527 行。
+% 纲要条目：分圆单位指数与 Iwasawa 主猜想　（区分类群消灭、分圆单位指数与主猜想）
+\subsection{分圆单位指数与 Iwasawa 主猜想}
+\label{n1:subsec:0905:05}
+
+一个消灭子描述群环中的某个元素对每个类的作用。例如整数 \(3\) 消灭一个有限交换群时，这个群可以是 \(\mathbb Z/3\mathbb Z\)，也可以是多个这样的群的直积，阶并不由这个关系决定。实子域的类数可以用分圆单位的指数求出。设 \(m=p^r\) 是奇素数幂，取 \(K=\mathbb Q(\zeta_m)\) 及其最大实子域 \(F=K^+\)。记 \(E^+=\mathcal O_F^\times\)，\(C^+=C_m^+\) 为\cref{n1:def:cyclotomic-unit-group}中的实分圆单位群。相应的单位指数公式为
+\[
+	[E^+:C^+]=|\operatorname{Cl}(\mathcal O_F)|.
+\]
+这是实子域的普通类数，指数取在包括单位根 \(\{\pm1\}\) 的单位群中。该素数幂版本及其证明见\cite[定理~4.3.3]{Sharifi-Iwasawa}。\subsecref{n1:subsec:1804:05}将在 \(r=1\) 时用实子域的调节子证明这个公式。
+
+\ProseParagraphBreak
+
+若把素数 \(p\) 固定，让幂次逐层增加，还能同时考察各层的类群。取\subsecref{n1:subsec:0904:06}中的全分圆域 \(L_r=\mathbb Q(\zeta_{p^{r+1}})\)，沿理想范数映射取逆极限
+\[
+	X=\varprojlim_r\operatorname{Cl}(L_r)[p^\infty].
+\]
+一列相容的 Galois 自同构可以逐层作用在 \(X\) 上，因为这些作用与范数相容。把各层的群环作用合起来，就得到完备群环上的模。
+
+\ProseParagraphBreak
+
+分圆 Iwasawa 主猜想把这个模的特征理想与 \(p\) 进 \(L\) 函数联系起来。\footnote{岩泽健吉（Kenkichi Iwasawa，1917--1998），日本数学家，研究数域塔中类群的增长。}第三卷讨论的情形是 \(p\ge5\)。对模 \(p\) 的每个非平凡偶特征 \(\chi\)，相应的 \(p\) 进 \(L\) 函数写成幂级数后，生成 \(X\) 的一个奇特征分量的特征理想。这个分圆情形已成为定理，参见\cite[导言]{Sharifi-Iwasawa}。第三卷第~30.3.2~小节给出 \(L\) 函数的插值公式，第~31.4.1~小节说明如何从 \(\chi\) 确定上述奇特征以及所用的群环作用。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Iwasawa/

@@ -1,0 +1,157 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 7.4 Artin \(L\) 函数的亚纯延拓与整性猜想
+% 纲要位置：数论计划纲要.md，第 1594 行。
+
+\section{Artin \texorpdfstring{\(L\)}{L} 函数的亚纯延拓与整性猜想}
+\label{n2:sec:0704}
+
+章首的三次域 \(M=\mathbb Q(\sqrt[3]{2})\) 满足 \(L_{\mathbb Q}(s,V)=\zeta_M(s)/\zeta(s)\)，其中 \(V\) 是 \(S_3\) 的二维标准表示。这个式子给出亚纯延拓，但若 \(\zeta\) 在某点为零，就还得知道 \(\zeta_M\) 在同一点消失了几阶。
+
+\ProseParagraphBreak
+
+同一个 \(V\) 还有另一种写法。从三阶子群的一个非平凡特征诱导，可以直接得到 \(V\)。这时 \(L_{\mathbb Q}(s,V)\) 等于一个已经知道是整函数的 Hecke \(L\) 函数，零点的相消也随之确定。一般地，从有限群的各个子群取一维特征，诱导到全群。Brauer 定理表明，任一表示的特征标都是这些诱导表示的特征标的整数线性组合。若有负系数，\(L\) 函数的表达式里就会重新出现分母。本节先用这一分解做延拓，再问在哪些点可以确定零极点的阶数。
+
+% 纲要位置：数论计划纲要.md，第 1596 行。
+\subsection{表示环与虚特征标}
+\label{n2:subsec:0704:01}
+
+设 \(G\) 为有限群。把不可约复表示的同构类作为一组基，所得自由交换群记作 \(R(G)\)。由\secref{n2:sec:0701}中用迹求重数的公式，可把它的元素看成不可约特征标的整数线性组合，称为\term[xutezhengbiao]{虚特征标}[virtual character]。实际表示给出的特征标恰是各重数均非负的元素。对两个虚特征标逐点相乘，对应于把张量积对加减法延拓；所得的环 \(R(G)\) 称为 \(G\) 的复表示环。\symidx{\(R(G)\)：有限群的复表示环}
+
+\ProseParagraphBreak
+
+若 \(G=\operatorname{Gal}(E/K)\)，\(V_+,V_-\) 是 \(G\) 的表示，对 \(\theta=\chi_{V_+}-\chi_{V_-}\) 置
+\[
+ L_K(s,\theta)=\frac{L_K(s,V_+)}{L_K(s,V_-)}\qquad(\Re s>1).
+\]
+由\cref{n2:prop:artin-absolute-convergence}，分母在此半平面非零。若另一个差 \(U_+-U_-\) 有相同特征标，则 \(V_+\oplus U_-\) 与 \(U_+\oplus V_-\) 有相同的不可约重数，因而同构。由式\eqref{n2:eq:artin-direct-sum}交叉相乘即知商的定义与写法无关。同一论证适用于每个局部因子。诱导对直和可加，故式\eqref{n2:eq:artin-induction}也适用于虚特征标。
+
+% 纲要位置：数论计划纲要.md，第 1597 行。
+% 纲要条目：Brauer 诱导定理
+% 编写要求：注明所用的 Brauer 诱导定理版本。
+\subsection{Brauer 诱导定理}
+\label{n2:subsec:0704:02}
+
+本节使用下列有限群定理。其整数系数使我们能对亚纯函数作通常的整数次幂；若只知道某个正整数倍的特征标有这种分解，取根时还会遇到零点阶数和单值性的问题。
+
+\begin{theorem}[Brauer 诱导定理]\label{n2:thm:artin-brauer-input}
+  对有限群 \(G\) 的每个虚特征标 \(\theta\)，存在有限多个子群 \(H_j\le G\)、一维复特征 \(\xi_j:H_j\to\mathbb C^\times\) 和整数 \(b_j\)，使得在 \(R(G)\) 中有
+  \begin{equation}\label{n2:eq:artin-brauer-expansion}
+   \theta=\sum_j b_j\,\operatorname{Ind}_{H_j}^G\xi_j .
+  \end{equation}
+\end{theorem}
+这是\term[Braueryoudaodingli]{Brauer 诱导定理}[Brauer's induction theorem]\footnote{理查德·布劳尔（Richard Dagobert Brauer，1901--1977），生于德国，研究有限群的特征标与模表示。}的一维诱导形式。第一卷第~12.3.4~小节曾用同一定理证明导子的整数性。Serre 给出了实际特征标的整数分解，并指出证明见 Brauer 与 Tate 的论文《On the Characters of Finite Groups》，见\cite[第~VI~章第~1~节，第~99~页]{Serre-LocalFields}。对两个实际表示分别作分解，再相减，就得到虚特征标的版本。不同项可以使用不同的子群 \(H_j\)，而其固定域可以是底域的非 Galois 扩张。
+
+\begin{example}\label{n2:exm:artin-s3-two-descriptions}
+  设 \(G=S_3\)，\(V\) 为二维标准表示。取 \(H=A_3=\langle r\rangle\)，其中 \(r=(123)\)，并令 \(\xi(r)=e^{2\pi i/3}\)。取换位 \(t\)，用 \(1,t\) 作 \(G/H\) 的代表。元素 \(r\) 在诱导表示的两条坐标直线上分别作用为 \(\xi(r)\) 和 \(\xi(r)^{-1}\)，而换位交换这两条直线。因此在恒等元、换位、三循环处的迹依次为 \(2,0,-1\)，正是 \(V\) 的特征标。另一方面，若 \(J\) 是一个字母的稳定子，则 \(\operatorname{Ind}_J^G\mathbf1=\mathbf1\oplus V\)。这样，\(\chi_V\) 既可写成两个置换特征标之差，也可直接由 \(A_3\) 的一个非平凡特征诱导出来。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1598 行。
+\subsection{亚纯延拓与函数方程}
+\label{n2:subsec:0704:03}
+
+\begin{theorem}\label{n2:thm:artin-meromorphic}
+  设 \(E/K\) 是有限 Galois 数域扩张，群为 \(G\)。对 \(G\) 的每个虚特征标 \(\theta\)，全体有限位置定义的 \(L_K(s,\theta)\) 可单值亚纯延拓到 \(\mathbb C\)。若 \(\theta\) 的分解如式\eqref{n2:eq:artin-brauer-expansion}，记 \(M_j=E^{H_j}\)，\(\eta_j\) 为 \(\xi_j\) 对应的 \(M_j\) 的有限阶 Hecke 特征，则在全平面上有
+  \begin{equation}\label{n2:eq:artin-brauer-product}
+    L_K(s,\theta)=\prod_j L_{M_j}(s,\eta_j)^{b_j}.
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  在 \(\Re s>1\) 内，先用直和的乘法性及整数次幂重写左端，再用\cref{n2:thm:artin-induction}把每个诱导因子移到 \(M_j\)。虽然 \(M_j/K\) 可能不正规，扩张 \(E/M_j\) 总是 Galois，群为 \(H_j\)。取 \(\ker\xi_j\) 的固定域，就可将\cref{n2:thm:artin-hecke-one-dim}用于 \(M_j\) 的一个循环扩张，得到右端在全部有限位置的因子。由\subsecref{n2:subsec:0703:02}，非平凡有限阶特征的 \(L\) 函数为整函数；平凡特征给出 Dedekind \(\zeta\) 函数。各因子都在原收敛半平面无零点，因而都不恒为零。它们及其倒数都是全平面上的亚纯函数，有限相乘即得单值延拓。另取一组 Brauer 分解所得函数在 \(\Re s>1\) 与它相等，故由亚纯函数的恒等定理在整个平面相等。
+\end{proof}
+
+完成因子也能随诱导从一个域移到另一个域。设 \(V\) 是 \(G\) 的实际表示，\(d=\dim V\)。分别以 \(S_{\mathbb R},S_{\mathbb C}\) 记 \(K\) 的实、复位置集。在实位置 \(v\) 选一个延拓到 \(E\) 的嵌入，记相应的复共轭为 \(c_v\)，记 \(d_v^+,d_v^-\) 为其在 \(V\) 上的 \(+1,-1\) 特征空间维数。以 \(\mathfrak f_K(V)\) 表示式\eqref{n2:eq:artin-local-conductor}中的导子，置
+\begin{equation}\label{n2:eq:artin-completion}
+\begin{aligned}
+ A_K(V)&=|d_K|^d\,\mathrm N_{K/\mathbb Q}\mathfrak f_K(V),\\
+ \Lambda_K(s,V)&=A_K(V)^{s/2} L_K(s,V)
+  \prod_{v\in S_{\mathbb R}}\Gamma_{\mathbb R}(s)^{d_v^+}\Gamma_{\mathbb R}(s+1)^{d_v^-}
+  \prod_{v\in S_{\mathbb C}}\Gamma_{\mathbb C}(s)^d .
+\end{aligned}
+\end{equation}
+\symidx{\(A_K(V)\)：含底域判别式的 Artin 完成因子底数}各项对直和都有乘法性，故 \(\Lambda_K\) 也按取商延拓到虚特征标。
+
+\begin{corollary}\label{n2:cor:artin-functional}
+  设 \(E/K\) 是数域的有限 Galois 扩张，\(V\) 是 \(\operatorname{Gal}(E/K)\) 的有限维复表示。则存在绝对值为 \(1\) 的常数 \(W(V)\)，使完成函数满足
+  \[
+   \Lambda_K(s,V)=W(V)\,\Lambda_K(1-s,V^\vee).
+  \]
+  这里 \(V^\vee\) 表示对偶表示。
+\end{corollary}
+\begin{proof}
+  先看从 \(M=E^H\) 到 \(K\) 的一次诱导，设 \(W\) 是 \(H\) 的 \(m\) 维表示。固定有限位置 \(v\)，按\cref{n2:thm:artin-induction}证明中的分解群轨道分块。每个块对应 \(M\) 的一个 \(u\mid v\)。在该证明的记号下，嵌入 \(g|_M\) 将 \(M_u\) 嵌入 \(E_w\)，其像的逐点稳定子为 \(J=D_w\cap gHg^{-1}\)。故 \(E_w^J=g(M_u)\)，这个块正是从 \(J\) 诱导 \(W_g\) 得到的。对它使用第一卷第~12.3.3~小节的局部导子诱导公式，得到 \(f(u/v)(a_u(W)+m\,v_u(\mathfrak D_{M_u/K_v}))\)，其中 \(\mathfrak D\) 是不同理想。对所有 \(u\mid v\) 相加，就得到 \(v\) 处的指数。再对有限 \(v\) 取乘积，即得
+  \[
+  \mathfrak f_K(\operatorname{Ind}_H^G W)
+     =\mathfrak d_{M/K}^{\,m}\,N_{M/K}\mathfrak f_M(W).
+  \]
+  这里 \(\mathfrak d_{M/K}\) 是相对判别式，取不同理想的范数时正好乘上剩余次数 \(f(u/v)\)。用判别式的塔公式 \(|d_M|=|d_K|^{[M:K]}\mathrm N_{K/\mathbb Q}\mathfrak d_{M/K}\)，即得 \(A_K(\operatorname{Ind}W)=A_M(W)\)。
+
+  在 \(K\) 的实位置 \(v\)，复共轭 \(c_v\) 置换延拓 \(v\) 的各个嵌入 \(M\hookrightarrow\mathbb C\)。不动的嵌入给出 \(M\) 的实位置。若它对应于陪集 \(gH\)，则 \(c_v\) 在 \(g\otimes W\) 上按 \(g^{-1}c_vg\in H\) 作用，这正是该实位置的复共轭。两个被复共轭交换的嵌入合成 \(M\) 的一个复位置。记复共轭的作用为 \(c\)，在这一对嵌入对应的两份 \(m\) 维空间中，先取第一份的基 \(e_1,\dots,e_m\)，则 \(ce_1,\dots,ce_m\) 是第二份的基。因 \(c^2=1\)，向量 \(e_j+ce_j\) 与 \(e_j-ce_j\) 分别构成特征值 \(1\) 与 \(-1\) 的空间的基。由 \(\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)=\Gamma_{\mathbb C}(s)\)，这个块恰给 \(\Gamma_{\mathbb C}(s)^m\)。\(K\) 的每个复位置在 \(M\) 中有 \([M:K]\) 个复位置，维数也正好相加。因此无穷因子同样与诱导相容。
+  
+  于是完成函数是式\eqref{n2:eq:artin-brauer-product}中各个完成 Hecke 函数的相同整数幂乘积。对偶表示的特征标是原特征标的复共轭，而诱导特征标的公式是在固定陪集上取迹再相加，故取对偶与诱导相容。用\cref{n2:thm:tate-completed-Hecke}于每个因子，所求常数便是 \(\prod_j W_{\eta_j}^{\,b_j}\)，其模为 \(1\)。等式两边的完成函数都不恒为零，故此常数也与分解无关。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1599 行。
+\subsection{\texorpdfstring{\(s=1\)}{s=1} 处的零极点阶数}
+\label{n2:subsec:0704:04}
+
+对非零亚纯函数 \(F\)，记 \(\operatorname{ord}_{s_0}F\) 为其在 \(s_0\) 的阶，零点取正、极点取负。式\eqref{n2:eq:artin-brauer-product}给出
+\[
+ \operatorname{ord}_{s_0}L_K(s,\theta)
+   =\sum_j b_j\,\operatorname{ord}_{s_0}L_{M_j}(s,\eta_j).
+\]
+一个负指数把相应因子的零点变成商中可能的极点。要判断乘积是否仍全纯，须比较所有因子在同一点的阶。在 \(s_0=1\)，前面的类数公式恰好提供这些信息。
+
+\begin{proposition}\label{n2:prop:artin-order-at-one}
+  设 \(E/K\) 是数域的有限 Galois 扩张，\(V\) 是 \(G=\operatorname{Gal}(E/K)\) 的有限维复表示。则
+  \[
+     \operatorname{ord}_{s=1}L_K(s,V)=-\dim V^G .
+  \]
+  特别地，非平凡不可约表示的 \(L\) 函数在 \(1\) 处全纯且非零。
+\end{proposition}
+\begin{proof}
+  先对 \(\chi_V\) 取式\eqref{n2:eq:artin-brauer-expansion}中的分解。将式\eqref{n2:eq:abelian-artin-residue-ratio}用于 \(E^{\ker\xi_j}/M_j\)，可知非平凡的 \(\eta_j\) 在 \(1\) 处的 \(L\) 值非零；平凡的 \(\eta_j\) 则给出单极点。因而所求阶数是 \(-\sum_{\xi_j=1} b_j\)。再计算表示一侧。诱导表示的 \(G\)-不变向量由它在单位陪集那一份空间内的分量决定，其他分量由平移确定。任取一个 \(H_j\)-不变分量，这样指定的向量与陪集代表的选择无关。故 \((\operatorname{Ind}_{H_j}^G\xi_j)^G\) 在 \(\xi_j=1\) 时是一维，在其余情形为零。取平凡表示的重数对特征标可加，式\eqref{n2:eq:artin-brauer-expansion}遂给出 \(\dim V^G=\sum_{\xi_j=1}b_j\)。
+\end{proof}
+
+以\cref{n2:exm:artin-s3-two-descriptions}为例，设 \(E/K\) 是数域的有限 Galois 扩张，群为 \(S_3\)。令 \(M=E^J,\ F=E^{A_3}\)。上面的两种表示给出同一恒等式
+\[
+   \frac{\zeta_M(s)}{\zeta_K(s)}
+        =L_K(s,V)=L_F(s,\eta_\xi).
+\]
+这里 \(E/F\) 是群为 \(A_3\) 的循环三次扩张，\(\eta_\xi\) 是把其非平凡三阶特征 \(\xi\) 拉回到 \(F\) 的 idèle 类群所得的 Hecke 特征。因此右端在全平面全纯，\(\zeta_K\) 的每个零点在 \(\zeta_M\) 中至少以相同的重数出现。在 \(s=1\)，两个单极点之比给出非零值。
+
+% 纲要位置：数论计划纲要.md，第 1600 行。
+% 纲要条目：Artin 整性猜想
+% 编写要求：区分已证情形与一般整性猜想，说明它们同自守性的联系。
+\subsection{Artin 整性猜想}
+\label{n2:subsec:0704:05}
+
+数域上非平凡不可约的连续有限像复 Galois 表示的有限 \(L\) 函数在全平面全纯，这一预期称为\term[Artinzhengxingcaixiang]{Artin 整性猜想}[Artin holomorphy conjecture]。对可约表示，把平凡直和项分出来即可分别考察各个不可约项。由\cref{n2:prop:artin-order-at-one}，在 \(s=1\) 处已经知道精确的阶数；对于一般 \(s_0\)，Brauer 分解本身给出的仍是带符号的阶数之和。
+
+\ProseParagraphBreak
+
+一个不可约表示若同构于某个子群的一维特征的诱导，称为\term[danxiangbiaoshi]{单项表示}[monomial representation]。对任意非平凡不可约单项表示 \(V=\operatorname{Ind}_H^G\xi\)，必有 \(\xi\ne1\)：若 \(\xi=1\)，常向量就给出平凡直和项。于是 \(L_K(s,V)=L_{E^H}(s,\eta_\xi)\) 为整函数。\cref{n2:exm:artin-s3-two-descriptions}中的二维表示就是一个非交换的例子。
+
+\ProseParagraphBreak
+
+另一个已证情形从模形式得到。设 \(K=\mathbb Q\)，\(\rho:G_{\mathbb Q}\to\operatorname{GL}_2(\mathbb C)\) 连续、有限像且不可约。若复共轭 \(c\) 满足 \(\det\rho(c)=-1\)，就称 \(\rho\) 为奇表示。这样的 \(\rho\) 来自权一尖点新形式 \(f(z)=\sum_{n\ge1}a_n e^{2\pi i nz}\)；此处引用的模性定理是\cite[推论~10.2(ii)]{Khare-Wintenberger-Serre-I}。将 \(f\) 归一化为 \(a_1=1\)，用 \(V=\mathbb C^2\) 表示 \(\rho\) 的表示空间。对每个不整除导子的素数 \(p\)，对应关系给出
+\[
+ P_p(V,T)=1-a_p T+\det\rho(F_p)\,T^2 .
+\]
+Deligne 与 Serre 证明了所有素数处的对应，包括各个分歧素数。新形式的层 \(N\) 等于 \(\rho\) 的导子，且在 \(\Re s>1\) 有 \(L_{\mathbb Q}(s,V)=\sum_{n\ge1}a_n n^{-s}\)，见\cite[定理~4.6、推论~4.8]{DeligneSerre1974WeightOne}。在无穷处，复共轭的特征值为 \(1,-1\)，给出 \(\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)=\Gamma_{\mathbb C}(s)\)，与权一形式 Mellin 变换中的 \((2\pi)^{-s}\Gamma(s)\) 只差常数 \(2\)。
+
+\ProseParagraphBreak
+
+下面借助尖点处的衰减说明整性。所用的尖点展开见\subsecref{n2:subsec:2403:02}，\secref{n2:sec:2601}将对权 \(k\ge2\) 的形式使用同一方法。\(f\) 在尖点 \(\infty\) 的展开没有常数项，故 \(y\to\infty\) 时 \(f(iy)=O(e^{-cy})\)。在尖点 \(0\) 用 \(z\mapsto-1/z\) 将 \(\infty\) 送到 \(0\)，令
+\[
+   g(z)=z^{-1}f(-1/z).
+\]
+\(g\) 在 \(\infty\) 的展开也没有常数项。代入 \(z=i/y\)，得 \(y\downarrow0\) 时 \(f(iy)=O(y^{-1}e^{-c'/y})\)，其中 \(c,c'>0\)。这两端的估计保证下式左端在整个复平面定义整函数。在 \(\Re s=\sigma>1\) 时，由 Artin 乘积的绝对收敛知 \(\sum_{n\ge1}|a_n|n^{-\sigma}<\infty\)，故可逐项积分，得到
+\[
+   \int_0^\infty f(iy)y^{s-1}\,dy
+      =(2\pi)^{-s}\Gamma(s)L_{\mathbb Q}(s,V).
+\]
+乘以整函数 \((2\pi)^s/\Gamma(s)\)，就得到 \(L_{\mathbb Q}(s,V)\) 的整延拓。
+
+\ProseParagraphBreak
+
+对任意数域 \(K\)，强 Artin 猜想预期，任一维数 \(d>1\) 的不可约连续有限像复 Galois 表示都对应于 \(\operatorname{GL}_d(\mathbb A_K)\) 的一个尖点自守表示，两者在各处的标准 \(L\) 因子相合。若有这种对应，整性就可由尖点自守 \(L\) 函数的解析性质推出。上面的权一结果证明了 \(K=\mathbb Q,\ d=2\) 且复共轭行列式为 \(-1\) 的情形。一般数域上的整性仍是猜想。

@@ -1,0 +1,238 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 14.1 中心单代数的结构
+% 纲要位置：数论计划纲要.md，第 717 行。
+
+\section{中心单代数的结构}
+\label{n1:sec:1401}
+
+章首的两个四维代数由同样的换序关系定义，区别在于 \(j^2\) 的取值。为了看清这样的代数何时同构于底域上的二阶全矩阵代数，先在实平面上把熟悉的复数乘法和复共轭写成矩阵。
+
+\ProseParagraphBreak
+
+把复数 \(z=x+yi\) 看成实平面上的乘法算子，在基 \(1,i\) 下就得到矩阵
+\[
+	M_z=\begin{pmatrix}x&-y\\ y&x\end{pmatrix}.
+\]
+复共轭对应于 \(J=\operatorname{diag}(1,-1)\)，且 \(JM_z=M_{\bar z}J\)。任一实线性映射 \(f:\mathbb C\to\mathbb C\) 都可写成 \(w\mapsto zw+t\bar w\)：从 \(f(1)=z+t\) 和 \(f(i)=i(z-t)\) 就能解出 \(z,t\)。因此复数乘法和复共轭生成整个 \(M_2(\mathbb R)\)。若所求的是满足同一交换关系、但平方为 \(-I_2\) 的算子，就要问还有没有别的矩阵能代替复共轭。本节末会用四元数代数说明，这样的关系需要更大的实向量空间。为比较代数在不同维数的空间上的作用，先考察作用空间中最小的非零不变子空间。
+
+% 纲要位置：数论计划纲要.md，第 719 行。
+\subsection{简单模、完全可约性与矩阵作用}
+\label{n1:subsec:1401:01}
+
+本章的 \(K\)-代数均有单位元，乘法结合，\(K\) 作用为中心标量；代数同态保持单位元。非零 \(K\)-代数 \(A\) 若只有 \(0,A\) 两个双边理想，就称为\term[dandaishu]{单代数}[simple algebra]。若其中心 \(Z(A)\) 还等于 \(K\cdot1\)，就称它为\term[zhongxindandaishu]{中心单代数}[central simple algebra]。除特别说明外，本章讨论有限维代数。考察双边理想可判断 \(A\) 本身的结构，而它的左理想给出 \(A\) 的作用空间。
+
+\ProseParagraphBreak
+
+非零左 \(A\)-模只含零和自身两个子模时称为\term[jiandanmo]{简单模}[simple module]。若一个模可写为简单子模的直和，便称它\term[wanquankeyue]{完全可约}[completely reducible]。例如，设 \(D\) 是\term[chudaishu]{除代数}[division algebra]，即 \(D\ne0\) 且 \(D\) 中每个非零元素都有乘法逆元。在右 \(D\)-空间 \(D^r\) 上，让 \(M_r(D)\) 中的矩阵左乘列向量。若 \(v\) 的第 \(j\) 个坐标 \(v_j\ne0\)，给定列向量 \(w\)，取一个矩阵，使第 \(j\) 列为 \(wv_j^{-1}\)，其余列全为零。这个矩阵将 \(v\) 送到 \(w\)。因此列模是简单的。让 \(M_r(D)\) 以左乘作用在自身上，所得的左模称为正则左模。左乘不会混合不同的列，所以正则左模是 \(r\) 个这样的简单模之直和。
+
+\ProseParagraphBreak
+
+矩阵单位 \(E_{ij}\) 在第 \(i\) 行第 \(j\) 列的元素为 \(1\)，其余元素为零。若 \(M_r(D)\) 的一个双边理想含有矩阵 \(X\)，且 \(x_{ij}\ne0\)，则对任意 \(k,l\)，这个理想都含有 \(E_{ki}XE_{jl}=x_{ij}E_{kl}\)。左乘标量矩阵 \(x_{ij}^{-1}I_r\)，可见它包含所有矩阵单位，因而包含单位元。这证明了 \(M_r(D)\) 是单代数。
+
+\begin{lemma}\label{n1:lem:csa-simple-summands}
+	两个简单左模之间的非零模同态都是同构。若有限维左模 \(V\) 是若干简单子模之和，则可从中选出一些子模，其直和恰为 \(V\)。
+\end{lemma}
+\begin{proof}
+	非零同态的核是真子模，像是非零子模，故核为零，像是整个目标。对于第二个断言，已取到一个直和 \(W\) 而 \(W\ne V\) 时，总有一个所给的简单子模 \(S\) 不包含于 \(W\)。由于 \(W\cap S\) 是 \(S\) 的真子模，故它等于零，可以把 \(S\) 加入直和。每一步维数严格增加，有限步后即得 \(V\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 720 行。
+\subsection{Artin–Wedderburn 结构的模论证明}
+\label{n1:subsec:1401:02}
+
+给定一个有限维单代数，先选一个维数最小的非零左理想。它已是简单模；要从这个模恢复整个代数，就要知道它在正则模中重复出现了多少次。这给出\term[ArtinWedderburnjiegoudingli]{Artin–Wedderburn 结构定理}[Artin--Wedderburn theorem]的单代数情形。\footnote{韦德伯恩（Joseph Henry Maclagan Wedderburn，1882--1948），生于苏格兰，长期任教于普林斯顿，研究有限维结合代数的结构。}
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Obituaries/Wedderburn_RSE_Obituary/
+
+\begin{theorem}[Artin–Wedderburn]\label{n1:thm:csa-artin-wedderburn}
+	设 \(A\) 是域 \(K\) 上的有限维单代数。存在一个有限维除 \(K\)-代数 \(D\) 和正整数 \(r\)，使 \(A\simeq M_r(D)\)。其中 \(D\) 的 \(K\)-同构类和 \(r\) 都由 \(A\) 唯一决定。左 \(A\)-模在同构意义下只有一种简单模，每个有限维左 \(A\)-模都是有限个这种简单模的直和。特别地，\(A\) 是中心单代数当且仅当 \(Z(D)=K\)。
+\end{theorem}
+\begin{proof}
+	取极小非零左理想 \(S\)。对每个 \(a\in A\)，右乘 \(a\) 将 \(S\) 映到左理想 \(Sa\)，这个像为零或与 \(S\) 同构。所有 \(Sa\) 的和含有 \(S\)，且在左右乘法下均封闭。这个和是 \(A\) 的非零双边理想。因 \(A\) 是单代数，该理想就是 \(A\)。由\cref{n1:lem:csa-simple-summands}，正则左模 \(A\simeq S^r\)。任一有限维左模都是有限个正则模直和的商（选一组生成元），故也由若干个 \(S\) 的像生成，去掉零像，再应用同一引理便得所述分解。每个简单模都由其中一个非零元生成，故是 \(A\) 的商模，因而有限维，只能同构于 \(S\)。
+
+	在一个代数的底层向量空间上把乘法次序颠倒，所得代数称为原代数的\term[fandaishu]{反代数}[opposite algebra]，用上标 \(\mathrm{op}\) 表示。令 \(D=\operatorname{End}_A(S)^{\mathrm{op}}\)。由\cref{n1:lem:csa-simple-summands}，\(D\) 是除代数。正则模的自同态由 \(1\) 的像决定，恰为右乘某个元素；将两个右乘算子复合时，乘数的次序颠倒。于是
+	\[
+		A^{\mathrm{op}}\simeq\operatorname{End}_A(A)
+		\simeq M_r(\operatorname{End}_A(S)).
+	\]
+	两边取反代数并转置矩阵，即得 \(A\simeq M_r(D)\)。简单模 \(S\) 的同构类唯一，故 \(D\) 确定；再用 \(\dim_K A=r\dim_K S\) 确定 \(r\)。最后，矩阵若与所有矩阵单位交换，必为同一标量组成的对角矩阵；要与 \(D\) 中各元素作系数的矩阵也交换，该标量恰须属于 \(Z(D)\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 721 行。
+\subsection{中心化子与作用的分解}
+\label{n1:subsec:1401:03}
+
+设 \(B\) 是 \(A\) 的含幺子代数。所有同 \(B\) 中每个元素交换的元素组成子代数
+\[
+	C_A(B)\coloneqq\{x\in A:xb=bx\ \text{对所有 }b\in B\},
+\]
+称为 \(B\) 在 \(A\) 中的\term[zhongxinhuazi]{中心化子}[centralizer]。\symidx{\(C_A(B)\)：子代数 \(B\) 在 \(A\) 中的中心化子}在 \(A=\operatorname{End}_K(V)\) 中，\(C_A(B)=\operatorname{End}_B(V)\)。若 \(A=\operatorname{End}_D(V)\)，其中 \(V\) 是右 \(D\)-空间，则 \(A\) 中的算子已经与右 \(D\)-乘法交换。此时可以用一个张量积同时记录左边的 \(B\)-作用和右边的 \(D\)-作用。两个 \(K\)-代数的张量积上，规定 \((a\otimes b)(a'\otimes b')=aa'\otimes bb'\)，再按双线性延拓。为了应用上一个定理，须先检验这个张量积仍是单代数。
+
+\begin{lemma}\label{n1:lem:csa-tensor-simple}
+	若 \(P\) 是中心单 \(K\)-代数，\(B\) 是有单位的单 \(K\)-代数，则 \(P\otimes_K B\) 是单代数，中心为 \(1\otimes Z(B)\)。这里允许 \(B\) 无限维，例如 \(B\) 可为 \(K\) 的任意扩域。
+\end{lemma}
+\begin{proof}
+	在一个非零双边理想 \(I\) 中，取所需纯张量项数最少的非零元素 \(\sum_{j=1}^m p_j\otimes b_j\)。由最少性，\(b_j\) 在 \(K\) 上线性无关，且 \(p_1\ne0\)。因为 \(Pp_1P\) 张成整个 \(P\)，可取 \(u_i,v_i\in P\) 使 \(\sum_i u_ip_1v_i=1\)。把原元素左乘 \(u_i\otimes1\)、右乘 \(v_i\otimes1\) 再求和，就得到 \(I\) 中形如 \(z=1\otimes b_1+\sum_{j=2}^m p'_j\otimes b_j\) 的非零元素。对 \(p\in P\)，\(z(p\otimes1)-(p\otimes1)z\) 至多有 \(m-1\) 项，故为零。由 \(b_j\) 无关，各个 \(p'_j\) 均在 \(Z(P)=K\) 中。因此 \(I\) 含一个非零元素 \(1\otimes b\)。再用 \(B\) 的单性，便得 \(1\otimes1\in I\)。对中心中的任何元素按线性无关的 \(b_j\) 展开，同样的交换计算说明它属于 \(1\otimes B\)。在此处再与 \(1\otimes B\) 交换，恰得到 \(1\otimes Z(B)\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 722 行。
+\subsection{双中心化子定理}
+\label{n1:subsec:1401:04}
+
+\begin{theorem}[双中心化子定理]\label{n1:thm:csa-double-centralizer}
+	设 \(A\) 为中心单 \(K\)-代数，\(B\subseteq A\) 为含幺单 \(K\)-子代数，\(C=C_A(B)\)。则 \(C\) 也是单代数，并且
+	\[
+		C_A(C)=B,\qquad Z(C)=Z(B),\qquad
+		\dim_K B\,\dim_K C=\dim_K A .
+	\]
+	若 \(Z(B)=K\)，乘法给出 \(K\)-代数同构 \(B\otimes_K C\longrightarrow A\)。
+\end{theorem}
+\begin{proof}
+	由\cref{n1:thm:csa-artin-wedderburn}写 \(A=\operatorname{End}_D(V)\)，其中 \(D\) 是中心为 \(K\) 的除代数，\(V\) 为有限维右 \(D\)-空间。令 \(R=B\otimes_K D^{\mathrm{op}}\) 通过 \((b\otimes d)v=b(v)d\) 左作用在 \(V\) 上。两个这样的算子复合时，右乘的因子按相反顺序相乘，所以第二个张量因子取 \(D^{\mathrm{op}}\)。由\cref{n1:lem:csa-tensor-simple}，\(R\) 单。它写成 \(M_m(\Delta)\) 时，设 \(\delta=\dim_K\Delta\)；其简单列模 \(W\) 的 \(K\)-维数为 \(m\delta\)。写 \(V\simeq W^s\)。与 \(R\) 的作用交换等价于既与 \(B\) 交换又保持右 \(D\)-线性，所以
+	\[
+		C=\operatorname{End}_R(V)\simeq M_s(\Delta^{\mathrm{op}}).
+	\]
+	列模的自同态必须与所有矩阵单位交换，所以在各坐标上按同一个映射作用。再与左乘 \(\Delta\) 中标量的矩阵交换，就知道这个映射是右乘某个标量。因此 \(C\) 是单代数。将两个维数相乘，得到
+	\[
+		(\dim_K R)(\dim_K C)
+		=(m^2\delta)(s^2\delta)=(\dim_K V)^2 .
+	\]
+	因为 \(\dim_K R=(\dim_K B)(\dim_K D)\)，且 \((\dim_K V)^2=(\dim_K A)(\dim_K D)\)，约去公因子即得维数公式。
+
+	把已证的维数公式用于单子代数 \(C\)，得到 \(\dim_K C_A(C)=\dim_K B\)。按 \(C\) 的定义，\(B\) 中的元素与 \(C\) 的每个元素交换，故 \(B\subseteq C_A(C)\)。两边维数相同，于是 \(B=C_A(C)\)。由此 \(Z(C)=C\cap B=Z(B)\)。若 \(Z(B)=K\)，则 \(B\otimes_K C\) 是单代数。由于两因子中的元素彼此交换，乘法诱导一个到 \(A\) 的含幺代数同态。它的核是真双边理想，只能为零。再比较两端的维数，可知它也是满射。
+\end{proof}
+
+\begin{example}\label{n1:exm:complex-real-centralizer}
+	将 \(\mathbb C\) 以标量乘法嵌入 \(A=\operatorname{End}_{\mathbb R}(\mathbb C^2)\)。与复标量交换的实线性映射恰为复线性映射，故中心化子为 \(M_2(\mathbb C)\)，实维数为 \(8\)。再与其中的矩阵单位和复标量交换，得到复标量本身。这里 \(2\cdot8=16=\dim_{\mathbb R} A\)。但两因子中的 \(\mathbb C\) 是同一个子代数，故乘法映射将非零张量 \(i\otimes1-1\otimes i\) 送到零。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 723 行。
+\subsection{将嵌入问题转成模同构}
+\label{n1:subsec:1401:05}
+
+仍设 \(A=\operatorname{End}_D(V)\)。一个嵌入 \(\iota:B\to A\) 给 \(V\) 增添了与右 \(D\)-乘法交换的左 \(B\)-作用。记所得 \(B\otimes_K D^{\mathrm{op}}\)-模为 \(V_\iota\)。给定另一嵌入 \(\kappa\)，若 \(u:V_\iota\to V_\kappa\) 是模同构，那么 \(u\) 首先与右 \(D\)-乘法交换，故 \(u\in A^\times\)。它的 \(B\)-线性正好是
+\[
+	u\,\iota(b)=\kappa(b)\,u\qquad(b\in B).
+\]
+反过来，每个满足这一条件的 \(u\in A^\times\) 都给出模同构。因此，要判断两种嵌入能否由同一个 \(u\) 逐元素共轭，只须检验这两个模是否同构。
+
+\begin{example}\label{n1:exm:two-idempotent-embeddings}
+	把 \(K\times K\) 嵌入 \(M_3(K)\)，可以令 \((a,b)\) 作用为 \(\operatorname{diag}(a,b,b)\)，也可以令它作用为 \(\operatorname{diag}(a,a,b)\)。若一个换基矩阵能把第一种嵌入变成第二种，它就要把幂等元 \((1,0)\) 的一维像送到二维像，因而不存在。此例中两份模虽有相同的总维数，两种简单模出现的次数却不同。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 724 行。
+\subsection{Skolem–Noether 的内共轭结论}
+\label{n1:subsec:1401:06}
+
+\begin{theorem}[Skolem–Noether]\label{n1:thm:csa-skolem-noether}
+	设 \(B\) 为有限维单 \(K\)-代数，\(A\) 为中心单 \(K\)-代数。对任意两个含幺 \(K\)-代数嵌入 \(\iota,\kappa:B\to A\)，存在 \(u\in A^\times\) 使 \(\kappa(b)=u\iota(b)u^{-1}\) 对所有 \(b\in B\) 成立。特别地，\(A\) 的每个 \(K\)-代数自同构都是内自同构。
+\end{theorem}
+\begin{proof}
+	写 \(A=\operatorname{End}_D(V)\)。由\cref{n1:lem:csa-tensor-simple}，\(R=B\otimes_K D^{\mathrm{op}}\) 是单代数。因此 \(V_\iota\) 与 \(V_\kappa\) 都是同一种简单 \(R\)-模的直和。两者的底层 \(K\)-空间都是 \(V\)，从其维数除以简单模的维数，得到相同的重数。取一个 \(R\)-模同构，由\hyperref[n1:subsec:1401:05]{上一小节}的等式便得所需 \(u\)。最后取 \(B=A\)，把给定自同构与恒等嵌入比较即可。
+\end{proof}
+
+这个结论称为\term[SkolemNoetherdingli]{Skolem–Noether 定理}[Skolem--Noether theorem]。\footnote{斯科伦（Thoralf Albert Skolem，1887--1963），挪威数学家，研究非交换代数、数理逻辑和丢番图方程。}若 \(u_0\) 已实现给定的共轭，则所有可用的元素恰为 \(u_0 C_A(\iota(B))^\times\)，因为两个这样的 \(u\) 的比 \(u_0^{-1}u\) 与 \(\iota(B)\) 交换。关于单代数的矩阵结构、嵌入与中心化子，亦见\cite[第~IV~章定理~1.17、2.10、3.1]{Milne-CFT}。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Skolem/
+
+% 纲要位置：数论计划纲要.md，第 725 行。
+\subsection{分裂域与扩张标量}
+\label{n1:subsec:1401:07}
+
+矩阵系数来自除代数 \(D\) 时，在一个更大的交换域上有时能用普通矩阵实现同一乘法表。若 \(A\) 是中心单 \(K\)-代数，扩域 \(E/K\) 使 \(A_E\coloneqq A\otimes_K E\) 同构于某个 \(M_n(E)\)，就称 \(E\) 是 \(A\) 的\term[fenlieyuCSAlgebra]{分裂域}[splitting field of a central simple algebra]。若 \(A\simeq M_n(K)\)，称 \(A\) 在 \(K\) 上分裂。
+
+\begin{theoremdefinition}\label{n1:thm:csa-separable-splitting}
+	设 \(A\) 是任意域 \(K\) 上的中心单代数。对每个扩域 \(E/K\)，\(A_E\) 仍是中心单 \(E\)-代数。存在正整数 \(n\) 及有限 Galois 扩张 \(L/K\)，使 \(\dim_K A=n^2\) 且 \(A_L\simeq M_n(L)\)。称 \(n\) 为 \(A\) 的\term[zhongxindandaishucishu]{次数}[degree of a central simple algebra]，记为 \(\deg A\)。
+\end{theoremdefinition}
+\begin{proof}
+	第一条由\cref{n1:lem:csa-tensor-simple}取 \(B=E\) 得到。取 \(K\) 的代数闭包 \(\Omega\)。由\cref{n1:thm:csa-artin-wedderburn}，\(A_\Omega\) 是 \(\Omega\) 上某个除代数的矩阵代数。在这个有限维除代数中，对任意元素 \(x\)，幂 \(1,x,x^2,\ldots\) 线性相关，所以 \(x\) 满足一个非零多项式，而这个多项式在 \(\Omega\) 上完全分解。除代数无零因子，必有一个一次因子在此元素处为零，故每个元素均为标量。于是前面的矩阵结构化为 \(A_\Omega\simeq M_n(\Omega)\)，从而 \(\dim_K A=n^2\)。
+
+	为了把分裂同构取在可分扩张上，令 \(F=K^{\mathrm{sep}}\subseteq\Omega\)。取 \(A\) 的一组 \(K\)-基，把它在上述同构下的像记为 \(X_1,\ldots,X_{n^2}\)。矩阵 \(\sum_i t_iX_i\) 的特征多项式的判别式是关于 \(t_i\) 的 \(\Omega\)-系数多项式，且非零：这些矩阵构成 \(M_n(\Omega)\) 的基，故可在 \(\Omega\) 中选择 \(t_i\) 得到对角元互异的对角矩阵。\(F\) 是无限域（有限域都有非平凡有限可分扩张），一个非零的多元多项式不可能在 \(F^{n^2}\) 上恒为零。这可按变量个数归纳，因为非零一元多项式只有有限多个根。于是有 \(x\in A_F\) 在 \(\Omega\) 上对应于具有 \(n\) 个互异特征值的矩阵。
+
+	依次考察 \(1,x,\ldots,x^m\)。在一组 \(F\)-基下，这些元素的坐标矩阵扩域到 \(\Omega\) 后秩不变，所以第一次出现线性关系的次数也不变。因此 \(x\) 在 \(F\) 上的最小多项式到了 \(\Omega\) 上仍是最小多项式。它恰有 \(n\) 个互异根，因而在可分闭域 \(F\) 上已分解。选其中一根 \(\lambda\)，用插值多项式取出对应的幂等元
+	\[
+		e=\prod_{\mu\ne\lambda}\frac{x-\mu}{\lambda-\mu}\ \in A_F ,
+	\]
+	其中 \(\mu\) 遍历其余各根。在 \(M_n(\Omega)\) 中，\(e\) 投影到一条特征直线，所以乘积 \(Me\) 由 \(M\) 在这条特征直线上的作用完全确定，其值可取任一个向量。于是左理想 \(M_n(\Omega)e\) 的维数为 \(n\)。在 \(A_F\) 上考虑右乘 \(e\) 的线性映射 \(a\mapsto ae\)，其像为 \(A_F e\)。扩张标量到 \(\Omega\) 后，它就是 \(A_\Omega\) 上的右乘 \(e\)，像为 \(A_\Omega e\)。由于线性映射的秩在扩张标量时不变，\(A_F e\) 的 \(F\)-维数也是 \(n\)。左乘给出含幺同态 \(A_F\to\operatorname{End}_F(A_F e)\)；由单性它是单射，两边的维数均为 \(n^2\)，故为同构。
+
+	选定这一同构，将 \(A\) 的有限个基元都写成矩阵，其系数落在 \(F/K\) 的某个有限可分子扩张中。这些矩阵保持原来的乘法表，且线性无关，因此已在该子扩张上给出分裂同构。再取其在 \(F\) 中的正规闭包，便得所需的有限 Galois 分裂域。
+\end{proof}
+
+\begin{corollary}\label{n1:cor:csa-maximal-subfield}
+	设 \(D\) 是次数为 \(d\) 的中心除 \(K\)-代数。每个极大交换子域 \(E\)（要求 \(K\subseteq E\)）都有 \([E:K]=d\)，且分裂 \(D\)。此外可取这样的 \(E/K\) 为可分扩张。
+\end{corollary}
+\begin{proof}
+	若 \(z\in C_D(E)\)，则 \(E[z]\) 是有限维交换无零因子 \(E\)-代数，因而是域；极大性给出 \(z\in E\)。由\cref{n1:thm:csa-double-centralizer}，\([E:K]^2=\dim_K D=d^2\)。现在把 \(D\) 看成右 \(E\)-空间，维数为 \(d\)。通过 \((a\otimes e)y=aye\)，得到 \(D\otimes_K E\to\operatorname{End}_E(D)\) 的含幺同态。左边单，且两边在 \(E\) 上均为 \(d^2\) 维，故 \(E\) 分裂 \(D\)。
+
+	若 \(K\) 无限，可将上一定理证明中选取判别式非零的过程直接用于 \(K\) 上的 \(D\)，得到 \(x\in D\)，其最小多项式可分且次数为 \(d\)。于是 \(K[x]\) 是所求的域，它已达到极大子域的次数。极大子域总是存在，因为交换子域的维数有界；若 \(K\) 有限，\(K\) 是完美域，任一极大子域即为可分扩张。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 726 行。
+\subsection{约化特征多项式}
+\label{n1:subsec:1401:08}
+
+取 \(A\) 的一个分裂域 \(E\)，用同构 \(A\otimes_K E\simeq M_n(E)\) 把 \(x\in A\) 表示为一个矩阵。换一个同构，矩阵会随之共轭，特征多项式保持不变。对有限 Galois 分裂域，还可以用同一理由证明，这个多项式的各个系数都属于 \(K\)。
+
+\begin{theoremdefinition}\label{n1:thm:csa-reduced-charpoly}
+	设 \(A\) 是次数为 \(n\) 的中心单 \(K\)-代数，\(x\in A\)。存在唯一首一多项式 \(P_x(T)\in K[T]\)，称为 \(x\) 的\term[yuehuatezhengduoxiangshi]{约化特征多项式}[reduced characteristic polynomial]，使对每个分裂同构 \(\phi:A_E\simeq M_n(E)\) 都有
+	\[
+		P_x(T)=\det(TI_n-\phi(x\otimes1))\quad\text{于 }E[T].
+	\]
+	这个多项式满足 \(P_x(x)=0\)，且把 \(A,x\) 同时扩张标量到任意扩域 \(E/K\) 后，所得多项式是 \(P_x\) 的系数像。
+\end{theoremdefinition}
+\begin{proof}
+	先取\cref{n1:thm:csa-separable-splitting}给出的有限 Galois 分裂域 \(L/K\)。两个 \(L\)-分裂同构相差一个 \(M_n(L)\) 的 \(L\)-代数自同构，由\cref{n1:thm:csa-skolem-noether}，相应矩阵共轭。固定一个同构 \(\phi\)。对 \(g\in\operatorname{Gal}(L/K)\)，逐项施行 \(g\)，并在定义域的标量上预合成 \(g^{-1}\)，则 \(g\circ\phi\circ(1\otimes g^{-1})\) 又是 \(L\)-代数同构。它在 \(x\otimes1\) 上的矩阵等于 \(g\) 逐项作用于原矩阵。因此原特征多项式的系数全被 \(g\) 固定，属于 \(K\)。
+
+	对任意扩域 \(E/K\)，将 \(L\) 嵌入 \(E\) 的代数闭包中，取其像与 \(E\) 的合成域。在该域上可用刚才的矩阵计算，结果就是 \(P_x\) 的系数像。若 \(E\) 已分裂 \(A\)，给定的分裂矩阵扩张到合成域后与上述矩阵共轭，故在 \(E[T]\) 中也有相同的特征多项式。这同时证明了唯一性和一般的标量扩张相容性。矩阵满足自身的特征多项式，且 \(A\hookrightarrow A_L\)，故 \(P_x(x)=0\)。
+\end{proof}
+
+\(P_x\) 的 \(T^{n-1}\) 项系数的相反数称为\term[yuehuaji]{约化迹}[reduced trace]，常数项乘以 \((-1)^n\) 称为\term[yuehuafanshu]{约化范数}[reduced norm]，分别记为 \(\operatorname{Trd}_{A/K}(x),\operatorname{Nrd}_{A/K}(x)\)。\symidx{\(\operatorname{Trd}_{A/K}\)：中心单代数的约化迹}\symidx{\(\operatorname{Nrd}_{A/K}\)：中心单代数的约化范数}在分裂域上计算矩阵的迹和行列式，可知前者 \(K\)-线性，后者保持乘法。范数非零恰好意味着 \(x\) 可逆：此时 \(P_x(x)=0\) 且常数项非零，从中可写出 \(x\) 的逆；反之用乘法性即可。
+
+\begin{proposition}\label{n1:prop:csa-subfield-norm}
+	设 \(A\) 为次数 \(n\) 的中心单 \(K\)-代数，\(x\in A\) 生成子域 \(E=K[x]\)，在 \(K\) 上的最小多项式为 \(f\)，\(m=[E:K]\)。则 \(m\mid n\)，且
+	\[
+		P_x=f^{n/m},\qquad
+		\operatorname{Nrd}_{A/K}(x)=N_{E/K}(x)^{n/m},\qquad
+		\operatorname{Trd}_{A/K}(x)=(n/m)\operatorname{Tr}_{E/K}(x).
+	\]
+\end{proposition}
+\begin{proof}
+	在代数闭包上，\(x\) 的矩阵满足 \(f\)，故它的每个特征值都是 \(f\) 的根。因 \(P_x\in K[T]\)，它的每个首一不可约因子都与 \(f\) 有公共根，只能等于 \(f\)。比较次数即得第一式。另一方面，\(1,x,\ldots,x^{m-1}\) 是 \(E\) 的基，以 \(x\) 乘的矩阵为 \(f\) 的伴随矩阵。故域迹是 \(f\) 的 \(T^{m-1}\) 项系数的相反数，域范数是 \((-1)^m f(0)\)。对 \(f^{n/m}\) 取相应系数就得余下两式；这里也允许 \(E/K\) 不可分。
+\end{proof}
+
+\begin{example}\label{n1:exm:csa-regular-versus-reduced}
+	设 \(A=M_2(\mathbb Q)\)，\(x=\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)\)。约化特征多项式就是 \((T-1)(T-2)\)，故约化迹为 \(3\)、约化范数为 \(2\)。若在四维空间 \(A\) 上考察左乘 \(x\)，则 \(x\) 在两列上各作用一次，所以左乘的迹为 \(6\)、行列式为 \(4\)。同理，对次数为 \(n\) 的任意中心单代数，在分裂域上按列考察左乘，可知其特征多项式为 \(P_x^n\)。即使底域的特征整除 \(n\)，约化迹依然由 \(P_x\) 的系数定义。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 727 行。
+\subsection{四元数模型和分裂条件}
+\label{n1:subsec:1401:09}
+
+从一个可分二次扩张 \(E/K\) 和它的非平凡自同构 \(z\mapsto\bar z\) 出发。也允许 \(E=K\times K\)，此时横线交换两个分量。给定 \(b\in K^\times\)，在 \(E\oplus Ej\) 上规定 \(jz=\bar z j,\ j^2=b\)。由这两个关系可逐项写出 \(x+yj\) 与 \(x'+y'j\) 的乘积。把所得四维空间连同这个乘法记为 \(Q(E,b)\)。下面验证乘法的结合性和分裂条件，特征二也包括在内。
+
+\begin{proposition}\label{n1:prop:quaternion-split-norm}
+	设 \(E/K\) 是可分二次扩张，或 \(E=K\times K\)。记 \(z\mapsto\bar z\) 为非平凡对合。给定 \(b\in K^\times\)，以 \(jz=\bar z j,\ j^2=b\) 定义的 \(Q(E,b)=E\oplus Ej\) 是次数二的中心单 \(K\)-代数。对 \(x,y\in E\)，它的约化迹和约化范数为
+	\[
+		\operatorname{Trd}(x+yj)=x+\bar x,\qquad
+		\operatorname{Nrd}(x+yj)=N_{E/K}(x)-bN_{E/K}(y),
+	\]
+	其中 \(N_{E/K}(z)=z\bar z\)。代数 \(Q(E,b)\) 分裂当且仅当 \(b\in N_{E/K}(E^\times)\)；若 \(b\) 不在范数群中，\(Q(E,b)\) 是除代数。
+\end{proposition}
+\begin{proof}
+	在 \(M_2(E)\) 中，用 \(\operatorname{diag}(z,\bar z)\) 和 \(J=\left(\begin{smallmatrix}0&b\\1&0\end{smallmatrix}\right)\) 表示 \(z\) 和 \(j\)。这些矩阵满足所给关系，且 \(x+yj\) 的矩阵
+	\[
+		\begin{pmatrix}x&by\\ \bar y&\bar x\end{pmatrix}
+	\]
+	唯一确定 \(x,y\)，故给出结合的乘法。取 \(E\to\Omega\) 的一个 \(K\)-代数同态，\(\Omega\) 为 \(K\) 的代数闭包。在 \(\Omega\) 上，\(E\otimes_K\Omega\simeq\Omega\times\Omega\)；若选定的同态为 \(\tau\)，两坐标就分别由 \(z\mapsto\tau(z)\) 和 \(z\mapsto\tau(\bar z)\) 给出。于是上述对角矩阵张成全部对角矩阵，再右乘 \(J\) 得到全部反对角矩阵，故 \(Q(E,b)_\Omega\simeq M_2(\Omega)\)。非零双边理想扩张后是整个矩阵环，再比维数知它原来就等于 \(Q(E,b)\)。原代数中心的一组 \(K\)-线性无关元素在扩域后仍线性无关，又全都成为标量矩阵，故中心只有一维，恰为 \(K\)。矩阵的迹和行列式给出两个公式。
+
+	若 \(E\) 是域，则非零元素 \(x+yj\) 的范数为零时必有 \(y\ne0\)，从而 \(b=N_{E/K}(x/y)\)。反过来，若 \(b=N_{E/K}(c)\)，元素 \(c+j\) 非零且范数为零。次数二的中心单代数由\cref{n1:thm:csa-artin-wedderburn}只能是除代数或 \(M_2(K)\)，故上面恰是分裂的判据。若 \(E=K\times K\)，取第一坐标代入矩阵已在 \(K\) 上实现分裂，而范数 \((u,v)\mapsto uv\) 的像含所有 \(K^\times\)。
+\end{proof}
+
+次数二的中心单代数称为\term[siyuanshudaishu]{四元数代数}[quaternion algebra]。上述模型能给出全部四元数代数。分裂者可取 \(E=K\times K\)；若 \(D\) 是次数二的除代数，取\cref{n1:cor:csa-maximal-subfield}给出的可分二次子域 \(E\)。由\cref{n1:thm:csa-skolem-noether}，共轭 \(z\mapsto\bar z\) 在 \(D\) 内由某个 \(j\) 实现。\(j^2\) 与 \(E\) 交换，属于 \(C_D(E)=E\)，又被 \(j\) 的共轭作用固定，故 \(j^2=b\in K^\times\)。由于 \(j\notin E\)，\(E+Ej\) 的 \(K\)-维数为四，即为 \(D\)。若 \(\operatorname{char}K\ne2\)，取 \(E=K[t]/(t^2-a)\)，\(a\in K^\times\)。以 \(i\) 记 \(t\) 的剩余类，则 \(i\) 满足 \(i^2=a,\ ji=-ij\)，上述代数常记为 \((a,b)_K\)。在特征二时，可分二次域由 \(i^2+i=a\) 给出，此时相应关系为 \(ji=(i+1)j\)（\cref{n1:prop:artin-schreier-classes}）。
+
+% 人物资料：https://www.tcd.ie/hamilton/about/william-rowan-hamilton/
+\begin{example}\label{n1:exm:quaternion-norm-real}
+	取 \(K=\mathbb R, E=\mathbb C\)。若 \(b=1\)，让 \(z\in E\) 在实平面 \(\mathbb C\) 上按乘法作用，让 \(j\) 按复共轭作用，便得到节首的 \(M_2(\mathbb R)\)。若 \(b=-1\)，则 \(\operatorname{Nrd}(x+yj)=|x|^2+|y|^2\)，每个非零四元数的范数都严格为正。故 \((-1,-1)_{\mathbb R}\) 是除代数，称为\term[Hamiltonsiyuanshudaishu]{实 Hamilton 四元数代数}[Hamilton quaternion algebra]，记作 \(\mathbb H\)。\footnote{哈密顿（William Rowan Hamilton，1805--1865），爱尔兰数学家，1843 年引入四元数。}\symidx{\(\mathbb H\)：实 Hamilton 四元数代数}其四元数共轭为 \(x+yj\mapsto\bar x-yj\)。它的非零左模在实数域上的维数至少为四，从而不可能在同一个实平面上实现所求作用。
+\end{example}
+
+\begin{example}\label{n1:exm:quaternion-characteristic-two}
+	令 \(K=\mathbb F_2(\!(t)\!),\ E=\mathbb F_4(\!(t)\!)\)，在 \(Q(E,t)\) 中写 \(j^2=t\)。\(E/K\) 是无分歧二次扩张，\(v_K(N_{E/K}(z))=2v_E(z)\)，故 \(t\) 不是范数，\(Q(E,t)\) 是除代数。它含有可分二次子域 \(E\)，也含有纯不可分二次子域 \(K(j)\)：\(v_K(t)=1\) 说明 \(t\) 在 \(K\) 中没有平方根，而 \(X^2-t\) 在代数闭包中有重根。约化特征多项式仍为 \(P_j(T)=T^2-t\)，与\cref{n1:prop:csa-subfield-norm}一致。
+\end{example}

@@ -1,0 +1,176 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 5.4 分式理想、可逆性与类群
+% 纲要位置：数论计划纲要.md，第 320 行。
+
+\section{分式理想、可逆性与类群}
+\label{n1:sec:0504}
+
+\hyperref[n1:guide:02]{第二编导读}中的理想 \(P=(2,1+\sqrt{-5})\) 无法用 \(\mathbb Z[\sqrt{-5}]\) 中的一个元素生成。若允许一些新分母，这两个生成元中有没有一个可以省掉？要回答这个问题，可以分别尝试用 \(2\) 和 \(3\) 作分母。
+
+\ProseParagraphBreak
+
+允许以 \(2\) 为分母后，\(2\) 成为单位，扩张后的理想含 \(1=(1/2)\cdot2\)，所以等于整个环。允许以 \(3\) 为分母后，\(2=(1+\sqrt{-5})(1-\sqrt{-5})/3\)，所以扩张后的理想只需 \(1+\sqrt{-5}\) 这一个生成元。因为 \(3-2=1\)，任一素理想都不能同时包含 \(2\) 与 \(3\)。在这个素理想处局部化时，至少可以用二者之一作分母，因此前面的两个计算已经涵盖所有非零素理想。本节要说明，怎样从各个素理想处的计算恢复原来的理想。
+
+% 纲要位置：数论计划纲要.md，第 322 行。
+\subsection{有限生成理想的局部主性}
+\label{n1:subsec:0504:01}
+
+设 \(A\) 是 Dedekind 整环，\(F=\operatorname{Frac}(A)\)。沿用\cref{n1:def:fractional-invertible-ideal}的乘法约定，对一般的整环取公分母 \(d\in A\setminus\{0\}\)。具体地，分式理想 \(I\) 是 \(F\) 的非零 \(A\)-子模，满足 \(dI\subseteq A\)。在数域的整数环中，\(d\) 的首一最小多项式的非零常数项属于 \(dA\)，所以也能取非零有理整数作公分母。若 \(I\subseteq A\)，就称它为整理想。因 \(A\) 为 Noether 环，\(dI\) 有限生成，除去 \(d\) 即得 \(I\) 的一组生成元。
+
+\ProseParagraphBreak
+
+给定非零素理想 \(\mathfrak p\)，记 \(I_{\mathfrak p}=A_{\mathfrak p}I\subseteq F\)。由\cref{n1:thm:dedekind-local-criterion}，\(A_{\mathfrak p}\) 是离散赋值环。和数域整数环的情形一样，记它在 \(F\) 上给出的规范化赋值为 \(v_{\mathfrak p}\)。若 \(I\) 由非零元素 \(a_1,\ldots,a_r\) 生成，选 \(a_j\) 使 \(v_{\mathfrak p}(a_j)\) 最小。则每个比值 \(a_i/a_j\) 的赋值非负，所以都在 \(A_{\mathfrak p}\) 中。也就是说，局部化后原来的每个生成元都是 \(a_j\) 的倍数，而 \(a_j\) 本身就在 \(I_{\mathfrak p}\) 中。因此
+\begin{equation}\label{n1:eq:fractional-ideal-local-order}
+	I_{\mathfrak p}=a_j A_{\mathfrak p}
+	=(\mathfrak p A_{\mathfrak p})^{v_{\mathfrak p}(I)},\qquad
+	v_{\mathfrak p}(I)=\min_i v_{\mathfrak p}(a_i).
+\end{equation}
+此处局部的负次幂指 \(\pi^{-n}A_{\mathfrak p}\)（指数为 \(-n\)，\(\pi\) 为统一化元）。由\cref{n1:prop:dvr-ideals}，指数仅由 \(I_{\mathfrak p}\) 决定。它称为 \(I\) 在 \(\mathfrak p\) 处的阶。\symidx{\(v_{\mathfrak p}(I)\)：分式理想在素理想处的阶}
+
+% 纲要位置：数论计划纲要.md，第 323 行。
+\subsection{有限个局部生成数据的统一}
+\label{n1:subsec:0504:02}
+
+把 \(a_j\) 选作 \(I_{\mathfrak p}\) 的生成元后，每个 \(a_i/a_j\) 都能写成分母在 \(\mathfrak p\) 外的分式。将有限多个分母相乘，得 \(s\notin\mathfrak p\)。记 \(A_s=A[1/s]\)，则所有这些比值已属于 \(A_s\)，故 \(I A_s=a_j A_s\)。对于每个满足 \(s\notin\mathfrak q\) 的素理想 \(\mathfrak q\)，这个 \(a_j\) 都生成 \(I_{\mathfrak q}\)。
+
+\ProseParagraphBreak
+
+现在对每个极大理想 \(\mathfrak p\) 选取一个这样的 \(s_{\mathfrak p}\)。这些元素生成单位理想。否则它们全都落在某个极大理想 \(\mathfrak m\) 中，特别是 \(s_{\mathfrak m}\in\mathfrak m\)，与选择矛盾。将 \(1\) 写成这些元素的线性组合时，只需有限个 \(s_1,\ldots,s_h\)，因此有 \(\sum_i c_i s_i=1\)。对每个素理想 \(\mathfrak p\)，至少有一个 \(s_i\notin\mathfrak p\)，所以只用这有限次局部化，就能在每个素理想处找到生成元。设 \(I A_{s_i}=a_i' A_{s_i}\)。在同时允许 \(s_i,s_j\) 作分母的环 \(A_{s_i s_j}\) 中，\(a_i'\) 和 \(a_j'\) 都生成 \(I A_{s_i s_j}\)，故两者之比是这个环的单位。
+
+\begin{example}\label{n1:exm:minus-five-local-generators}
+	取 \(w=\sqrt{-5}\)。由\cref{n1:thm:quadratic-integers}，\(A=\mathbb Z[w]\) 是 \(\mathbb Q(w)\) 的整数环。理想 \(P=(2,1+w)\) 的剩余环为 \(\mathbb F_2\)，因为先模 \(2\) 再令 \(w=-1\)，关系 \(w^2+5=0\) 正好满足，故 \(P\) 极大。在 \(A[1/2]\) 中 \(2\) 是单位，\(P A[1/2]=A[1/2]\)。在 \(A[1/3]\) 中，由
+	\[
+		2=(1+w)(1-w)/3
+	\]
+	得到 \(P A[1/3]=(1+w)A[1/3]\)。因 \(3-2=1\)，对每个素理想 \(\mathfrak p\)，\(2,3\) 中至少有一个不属于 \(\mathfrak p\)，上述计算就给出了各处的生成元。特别地，\(3\notin P\)，故 \(P A_P=(1+w)A_P\)，所以 \(1+w\) 是 \(A_P\) 的统一化元。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 324 行。
+\subsection{由局部主性证明理想可逆}
+\label{n1:subsec:0504:03}
+
+若要找一个分式理想 \(J\) 使 \(IJ=A\)，那么每个 \(x\in J\) 至少要满足 \(xI\subseteq A\)。因此可以先把所有满足 \(xI\subseteq A\) 的 \(x\in F\) 收集起来，再检验这个集合与 \(I\) 的乘积是否等于 \(A\)。
+
+\begin{proposition}\label{n1:prop:dedekind-ideal-invertible}
+	设 \(I\) 是 Dedekind 整环 \(A\) 的非零分式理想，\(F=\operatorname{Frac}(A)\)。则 \(I\) 可逆，且
+	\[
+		I^{-1}=(A:I)\coloneqq\{x\in F:xI\subseteq A\}.
+	\]
+\end{proposition}
+\begin{proof}
+	记 \(J=(A:I)\)。使 \(dI\subseteq A\) 的公分母 \(d\ne0\) 属于 \(J\)。又可取 \(0\ne a\in I\cap A\)，例如将 \(I\) 的一个非零元乘以 \(d\)，于是 \(aJ\subseteq A\)。所以 \(J\) 是非零分式理想，且 \(IJ\subseteq A\)。
+
+	固定极大理想 \(\mathfrak p\)，先证明 \(J_{\mathfrak p}=(A_{\mathfrak p}:I_{\mathfrak p})\)。由 \(JI\subseteq A\)，局部化后有从左到右的包含。反过来，若 \(x I_{\mathfrak p}\subseteq A_{\mathfrak p}\)，对 \(I\) 的每个生成元 \(a_i\) 都有 \(xa_i\in A_{\mathfrak p}\)。因生成元有限，可以一次取一个不属于 \(\mathfrak p\) 的公分母 \(s\)，使所有 \(sxa_i\) 属于 \(A\)。这样 \(sxI\subseteq A\)，也就是 \(sx\in J\)，所以 \(x\in J_{\mathfrak p}\)。
+
+	由局部主性，写 \(I_{\mathfrak p}=b A_{\mathfrak p}\)。此时 \(x I_{\mathfrak p}\subseteq A_{\mathfrak p}\) 就是 \(xb\in A_{\mathfrak p}\)，故 \(J_{\mathfrak p}=b^{-1}A_{\mathfrak p}\)。将理想乘积中的有限和逐项局部化可得 \((IJ)_{\mathfrak p}=I_{\mathfrak p}J_{\mathfrak p}=A_{\mathfrak p}\)。由\cref{n1:lem:local-global-modules}，\(IJ=A\)。若另有 \(J'\) 满足 \(IJ'=A\)，则 \(J'=J'(IJ)=(J'I)J=J\)，所以逆元唯一。
+\end{proof}
+
+在\cref{n1:exm:minus-five-local-generators}中，\(P^2\) 由 \(4,2(1+w),(1+w)^2\) 生成，三者都属于 \(2A\)。又 \(1-w=2-(1+w)\in P\)，故 \(6=(1+w)(1-w)\in P^2\)。于是 \(2=6-4\in P^2\)，所以 \(P^2=2A\) 且 \(P^{-1}=\tfrac12P\)。
+
+% 纲要位置：数论计划纲要.md，第 325 行。
+\subsection{素理想指数与分解存在性}
+\label{n1:subsec:0504:04}
+
+由\eqref{n1:eq:fractional-ideal-local-order}，每个素理想 \(\mathfrak p\ne0\) 都给出一个整数 \(v_{\mathfrak p}(I)\)。要把各处的幂相乘，先要说明只有有限多个非零指数。
+
+\begin{lemma}\label{n1:lem:finite-ideal-support}
+	在 Dedekind 整环 \(A\) 中，每个非零整理想只包含在有限多个素理想中。对任一非零分式理想 \(I\)，只有有限多个非零素理想 \(\mathfrak p\) 满足 \(v_{\mathfrak p}(I)\ne0\)。
+\end{lemma}
+\begin{proof}
+	对非零真整理想 \(J\)，由\cref{n1:lem:prime-product-contained}取素理想的乘积 \(\mathfrak p_1\cdots\mathfrak p_s\subseteq J\)，其中每个 \(\mathfrak p_i\) 包含 \(J\) 因而非零。任一包含 \(J\) 的素理想 \(\mathfrak p\) 都包含某个 \(\mathfrak p_i\)，否则从每个 \(\mathfrak p_i\) 中选一个在 \(\mathfrak p\) 外的元素，相乘即得矛盾。由非零素理想极大可知 \(\mathfrak p=\mathfrak p_i\)。单位理想不包含于任何素理想，这就证明了第一句。现在写 \(I=d^{-1}J\)，其中 \(d\in A\setminus\{0\}\)、\(J\subseteq A\)。除包含 \(J\) 或 \((d)\) 的有限多个素理想外，\(J_{\mathfrak p}=A_{\mathfrak p}\) 且 \(d\) 在 \(A_{\mathfrak p}\) 中可逆，所以 \(I_{\mathfrak p}=A_{\mathfrak p}\)。
+\end{proof}
+
+\begin{theorem}[理想的素因子分解]\label{n1:thm:dedekind-ideal-factorization}
+	设 \(A\) 是 Dedekind 整环。每个非零分式理想 \(I\) 唯一写成
+	\begin{equation}\label{n1:eq:factor-fractional-ideal}
+		I=\prod_{\mathfrak p\ne0}\mathfrak p^{\,v_{\mathfrak p}(I)},
+	\end{equation}
+	其中 \(\mathfrak p\) 遍历非零素理想，除有限项外指数均为零。若 \(I\subseteq A\)，各指数均非负。
+\end{theorem}
+\begin{proof}
+	由\cref{n1:lem:finite-ideal-support}，把上述有限多个素理想的幂相乘得到分式理想 \(J\)，其中负次幂使用\cref{n1:prop:dedekind-ideal-invertible}中的逆理想。固定一个非零素理想 \(\mathfrak q\)。任何异于 \(\mathfrak q\) 的非零素理想在 \(A_{\mathfrak q}\) 中均生成单位理想，因为它含有 \(\mathfrak q\) 外的元素。局部化与乘积、求逆相容，于是
+	\[
+		J_{\mathfrak q}=(\mathfrak q A_{\mathfrak q})^{v_{\mathfrak q}(I)}
+		=I_{\mathfrak q}.
+	\]
+	对每个极大理想局部化后相等，故由\cref{n1:lem:local-global-modules}得 \(J=I\)。对任一这样的分解在 \(\mathfrak q\) 处局部化，\cref{n1:prop:dvr-ideals}又说明 \(\mathfrak q\) 的指数只能取 \(v_{\mathfrak q}(I)\)，所以分解唯一。若 \(I\subseteq A\)，则 \(I_{\mathfrak q}\subseteq A_{\mathfrak q}\)，故相应指数非负。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 326 行。
+\subsection{分解唯一性及包含关系}
+\label{n1:subsec:0504:05}
+
+唯一性使理想运算化为逐处的整数运算。对任意两个非零分式理想 \(I,J\)，在统一化元 \(\pi\) 的整数次幂之间，有 \(\pi^r A_{\mathfrak p}\subseteq\pi^s A_{\mathfrak p}\) 当且仅当 \(r\ge s\)。因而
+\begin{equation}\label{n1:eq:ideal-inclusion-valuations}
+	I\subseteq J
+	\quad\Longleftrightarrow\quad
+	v_{\mathfrak p}(I)\ge v_{\mathfrak p}(J)
+	\quad\text{对每个非零素理想 \(\mathfrak p\) 成立}.
+\end{equation}
+这里从右到左可以把 \(I,J\) 看作 \(F\) 的两个子模，应用\cref{n1:lem:local-global-modules}。乘积对应各处指数相加。求和时，局部化后两个理想必有一个包含另一个，所以取两个指数中的较小值。若逐处取较大值，按\eqref{n1:eq:ideal-inclusion-valuations}得到的是同时包含于 \(I,J\) 的最大分式理想，恰好是 \(I\cap J\)。特别地，\(I\) 是整理想恰好要求所有指数均非负。对非零整理想 \(I,J\)，若存在整理想 \(H\) 使 \(J=IH\)，就称 \(I\) 整除 \(J\)。此时 \(J\subseteq I\)。反过来，若 \(J\subseteq I\)，则 \(H=I^{-1}J\subseteq I^{-1}I=A\)，且 \(IH=J\)。
+
+\ProseParagraphBreak
+
+例如 \(P^2=2A\) 给出 \(2A\subsetneq P\)。严格性也可由元素 \(1+\sqrt{-5}\in P\) 看出，它在基 \(1,\sqrt{-5}\) 下的两个坐标都是奇数。这里 \(P\) 在 \(2A\) 的分解中出现两次，其余非零素理想的指数都为零。
+
+% 纲要位置：数论计划纲要.md，第 327 行。
+\subsection{分式理想的范数与乘法}
+\label{n1:subsec:0504:06}
+
+取数域 \(K\) 的整数环 \(A=\mathcal O_K\)。非零整理想 \(I\) 的\term[lixiangjueduifanshu]{理想绝对范数}[absolute ideal norm]定义为 \(\mathrm N I=\#(A/I)\)。\symidx{\(\mathrm N I\)：数域中非零理想的绝对范数}为见此数有限，取 \(0\ne a\in I\)，其最小多项式的非零整数常数项 \(c\) 属于 \(I\)。于是 \(A/I\) 是有限环 \(A/cA\) 的商。
+
+\begin{proposition}\label{n1:prop:ideal-norm-multiplicative}
+	设 \(K\) 是数域，\(A=\mathcal O_K\)。每个非零整理想 \(I\) 满足
+	\[
+		\mathrm N I=\prod_{\mathfrak p\ne0}
+		(\#(A/\mathfrak p))^{v_{\mathfrak p}(I)} .
+	\]
+	右端对非零分式理想定义一个取正有理数值的乘法函数。对 \(x\in K^\times\)，有 \(\mathrm N(xA)=\lvert\operatorname{N}_{K/\mathbb Q}(x)\rvert\)。
+\end{proposition}
+\begin{proof}
+	设 \(\mathfrak p\ne0\) 为素理想，\(k=A/\mathfrak p\)。对每个 \(j\ge0\)，\(\mathfrak p^j/\mathfrak p^{j+1}\) 是 \(k\)-向量空间。因为不属于 \(\mathfrak p\) 的元素在 \(k\) 中都可逆，在 \(\mathfrak p\) 处局部化不改变这个商。由正合性，它同构于 \(\pi^j A_{\mathfrak p}/\pi^{j+1} A_{\mathfrak p}\)。乘以统一化元的幂 \(\pi^j\) 使 \(A_{\mathfrak p}/\pi A_{\mathfrak p}\) 与这个商同构，故每一层都有 \(\#k\) 个元素。
+
+	自然映射 \(A/\mathfrak p^{j+1}\to A/\mathfrak p^j\) 的每个纤维都有 \(\#k\) 个元素，因为它的核正是上述的商。逐层相乘，得 \(\#(A/\mathfrak p^r)=(\#k)^r\)。不同极大理想的正次幂互素，对\eqref{n1:eq:factor-fractional-ideal}应用中国剩余定理，便得到范数的乘积公式。对分式理想，右端也只有有限个非平凡因子，且理想相乘时各处的指数相加，故范数相乘。
+
+	若 \(0\ne x\in A\)，在整基下乘以 \(x\) 的矩阵为非奇异整数矩阵，其像格对应 \(xA\)。由\cref{n1:thm:order-index-discriminant}证明中的格指数计算，\([A:xA]\) 等于该矩阵行列式的绝对值。这正是域范数的绝对值。最后将 \(x\in K^\times\) 写成 \(a/b\)（\(a,b\in A\setminus\{0\}\)），将两个整理想的范数相除即得一般公式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 328 行。
+\subsection{类群与秩一投射模的结构解释}
+\label{n1:subsec:0504:07}
+
+仍设 \(A\) 是 Dedekind 整环，\(F=\operatorname{Frac}(A)\)。非零分式理想在乘法下构成交换群，其中主分式理想 \(xA\)（\(x\in F^\times\)）构成子群。它们的商群称为 \(A\) 的\term[lixiangleiqun]{理想类群}[ideal class group]，记作 \(\operatorname{Cl}(A)\)。\symidx{\(\operatorname{Cl}(A)\)：Dedekind 整环的理想类群}在 \(A=\mathcal O_K\) 时也记作 \(\operatorname{Cl}(K)\)。两个分式理想属于同一类，当且仅当其中一个是另一个的非零标量倍数。将一个分式理想乘以公分母即可见，每个类都含有整理想。
+
+\begin{example}\label{n1:exm:minus-five-nonprincipal-class}
+	在\cref{n1:exm:minus-five-local-generators}中有 \(\mathrm N P=2\)。若 \(P=xA\)，因 \(P\subseteq A\)，必有 \(x=a+b\sqrt{-5}\)，其中 \(a,b\in\mathbb Z\)。由主理想的范数公式，\(a^2+5b^2=2\)。若 \(b\ne0\)，左端至少为 \(5\)，而 \(b=0\) 时 \(a^2=2\) 无整数解。所以 \(P\) 非主。因 \(P^2=2A\) 是主理想，\(P\) 的类在 \(\operatorname{Cl}(A)\) 中的阶恰为 \(2\)。
+\end{example}
+
+若两个分式理想满足 \(J=xI\)，其中 \(x\in F^\times\)，则 \(a\mapsto xa\) 是一个从 \(I\) 到 \(J\) 的 \(A\)-线性同构。反过来，哪些 \(A\)-模同构于一个分式理想？若存在 \(A\)-模 \(N\) 和非负整数 \(r\) 使 \(M\oplus N\simeq A^r\)，就称 \(M\) 为有限生成\term[toushemo]{投射模}[projective module]。这就是说，\(M\) 同构于有限秩自由模的一个直和因子。
+
+\ProseParagraphBreak
+
+为了计算模的秩和描述理想相乘，还要用到两个 \(A\)-模 \(M,N\) 的\term[zhangliangji]{张量积}[tensor product] \(M\otimes_A N\)。它由符号 \(x\otimes y\)（\(x\in M,\ y\in N\)）作为 \(A\)-模生成，只规定对两个变量分别可加，并规定 \((ax)\otimes y=x\otimes(ay)=a(x\otimes y)\)（\(a\in A\)）。因此给出一个 \(A\)-双线性映射 \(b:M\times N\to P\)，就能由 \(x\otimes y\mapsto b(x,y)\) 唯一确定一个 \(A\)-线性映射 \(M\otimes_A N\to P\)。
+
+\ProseParagraphBreak
+
+令 \(F\) 中的元素乘在张量的第一个因子上，\(F\otimes_A M\) 就成为 \(F\)-向量空间，它的维数称为 \(M\) 的秩。这里的 \(F\otimes_A M\) 就是把 \(A\) 中的所有非零元素用作分母的局部化。具体地，分数 \(m/s\) 对应 \((1/s)\otimes m\)，而简单张量 \((a/s)\otimes m\) 对应 \(am/s\)。前一个对应与分数的代表无关，因为若 \(u(tm-sn)=0\)，就有 \((1/s)\otimes m-(1/t)\otimes n=(1/(ust))\otimes u(tm-sn)=0\)。后一个对应满足张量积的加法和标量关系。两种对应复合后分别在分数及简单张量上给出恒等映射。
+
+\begin{proposition}\label{n1:prop:classgroup-rank-one}
+	设 \(A\) 为 Dedekind 整环，\(F=\operatorname{Frac}(A)\)。将分式理想看作 \(A\)-模给出 \(\operatorname{Cl}(A)\) 到秩一有限生成投射 \(A\)-模同构类的双射。此对应把理想类的乘法变为模的张量积。
+\end{proposition}
+\begin{proof}
+	给定非零分式理想 \(I\)，由 \(II^{-1}=A\) 可写 \(1=\sum_{i=1}^r a_i b_i\)，其中 \(a_i\in I,\ b_i\in I^{-1}\)。令 \(f:A^r\to I\) 把第 \(i\) 个标准基向量送到 \(a_i\)，令 \(g:I\to A^r\) 把 \(x\) 送到 \((b_1x,\ldots,b_rx)\)。每个 \(b_ix\) 都属于 \(A\)，且 \(f(g(x))=\sum_i a_i(b_ix)=x\)。因此 \(A^r=g(I)\oplus\ker f\)。事实上，每个 \(v\in A^r\) 都可写成 \(g(f(v))+(v-g(f(v)))\)，第二项在 \(\ker f\) 中，而 \(f\) 在 \(g(I)\) 上单射。于是 \(I\simeq g(I)\) 是有限生成投射模。将 \(A\) 的所有非零元素用作分母后，\(I\) 中任一非零元都生成整个 \(F\)，故秩为一。
+
+	反过来，若 \(M\) 是秩一有限生成投射模，它同构于自由模 \(A^r\) 的一个直和因子。在 \(A^r\) 中，非零标量只能消去零向量，故 \(M\) 也有这个性质，称为无挠性。由\eqref{n1:eq:localization-zero}，\(m/1\) 为零当且仅当某个非零标量消去 \(m\)，所以 \(M\to F\otimes_A M\) 单射。选一个 \(F\)-线性同构 \(F\otimes_A M\simeq F\)，将 \(M\) 看成 \(F\) 的非零有限生成 \(A\)-子模 \(I\)。给有限个生成元取公共分母，即知 \(I\) 是分式理想。
+
+	最后，若 \(I,J\) 是两个同构的分式理想，将 \(A\) 的所有非零元素用作分母，给定的 \(A\)-模同构就延拓为 \(F\) 到自身的 \(F\)-线性同构。这样的同构一定是乘以某个非零标量，即 \(1\) 的像。限制回原来的理想，便知 \(I,J\) 属于同一个理想类。这就证明了双射。
+
+	对分式理想 \(I,J\)，乘法给出 \(I\otimes_A J\to IJ\)。要逐处检验它是同构，先把 \((I\otimes_A J)_{\mathfrak p}\) 与 \(I_{\mathfrak p}\otimes_{A_{\mathfrak p}}J_{\mathfrak p}\) 对应起来。两个方向的映射分别由
+	\[
+		\frac{a\otimes b}{s}\longmapsto\frac{a}{s}\otimes\frac b1,\qquad
+		\frac a s\otimes\frac b t\longmapsto\frac{a\otimes b}{st}
+	\]
+	给出。第一式把双线性映射 \((a,b)\mapsto(a/1)\otimes(b/1)\) 诱导的映射延拓到局部化。第二式中，改变分数代表元后通分，分子之差由张量积的标量关系化为零。它对两个变量都是 \(A_{\mathfrak p}\)-线性的，故也给出张量积上的映射。因 \(1/t\) 可在两个因子之间移动，两式互逆。
+
+	在每个极大理想 \(\mathfrak p\) 处，\(I_{\mathfrak p},J_{\mathfrak p}\) 分别有一个非零生成元。局部化后的乘法映射将这两个生成元的张量送到它们的积，即把一个秩一自由模的基送到另一个秩一自由模的基。由\cref{n1:lem:local-global-modules}，原乘法映射也是同构。
+\end{proof}

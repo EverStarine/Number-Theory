@@ -1,0 +1,83 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 31.3 Selmer 对偶与 \(p\) 进 \(L\) 函数
+
+\section{Selmer 对偶与 \texorpdfstring{\(p\)}{\detokenize{p}} 进 \texorpdfstring{\(L\)}{\detokenize{L}} 函数}
+\label{n3:sec:3103}
+
+Selmer 类沿限制映射从有限层送往高层，取 Pontryagin 对偶以后，映射方向就转为从高层到低层。这样得到的紧模可以和类群的范数逆极限一样，用幂级数环上的初等因子来研究。为了比较这个模的特征理想与 \(p\) 进 \(L\) 函数，我们还要把定义 \(L\) 函数的测度按同一个生成元和同一个特征分量写成幂级数。
+
+\subsection{Pontryagin 对偶}
+\label{n3:subsec:3103:01}
+
+设 \(\Gamma\simeq\mathbb Z_p\)，\(\mathcal O\) 为有限扩张 \(F/\mathbb Q_p\) 的整数环，\(\varpi\) 为统一化元。取拓扑生成元 \(\gamma\)，写 \(\Lambda=\mathcal O[[\Gamma]]=\mathcal O[[T]]\)，其中 \(1+T=\gamma\)。设 \(S_\infty\) 为带连续 \(\Gamma\) 作用的离散 \(p\) 主挠 \(\mathcal O\) 模，例如\hyperref[n3:sec:3102]{上一节}的无限层 Selmer 群。\term[Pontryaginduiou]{Pontryagin 对偶}[Pontryagin dual]在这里取为
+\[
+ X=S_\infty^\vee
+   =\operatorname{Hom}_{\rm cont}(S_\infty,\mathbb Q_p/\mathbb Z_p),
+ \qquad (\gamma\phi)(s)=\phi(\gamma^{-1}s).
+\]
+\footnote{列夫·谢苗诺维奇·庞特里亚金（Lev Semyonovich Pontryagin，1908--1988）建立了局部紧交换群的对偶理论。}
+对 \(a\in\mathcal O\)，令 \((a\phi)(s)=\phi(as)\)。离散挠群是其有限子群的并。对偶地，\(X\) 是这些有限子群的特征群的逆极限，取相应的紧拓扑。给定一个有限子群，要求特征在其上的取值固定，就给出这一拓扑中的基本开集。由此得到连续的 \(\Lambda\) 作用。
+
+\begin{proposition}\label{n3:prop:selmer-invariants-dual}
+ 记 \(\Gamma_n=\Gamma^{p^n}\)，\(\omega_n=(1+T)^{p^n}-1\)。则自然有
+ \[
+    (S_\infty^{\Gamma_n})^\vee=X/\omega_n X,\qquad
+    (S_\infty[\varpi]^\Gamma)^\vee=X/(\varpi,T)X.
+ \]
+\end{proposition}
+\begin{proof}
+ \(\Gamma_n\) 的不变量是 \(S_\infty\) 上 \(\gamma^{p^n}-1\) 的核。对偶后得到余核，因对偶函子正合。依上述作用，转置是 \(\gamma^{-p^n}-1=-\gamma^{-p^n}\omega_n\)，与 \(\omega_n\) 的像相同。像 \(\omega_n X\) 是紧群在连续映射下的像，因而是闭子群。对第二式，把 \(S_\infty[\varpi]^\Gamma\) 写成 \(s\mapsto(\varpi s,(\gamma-1)s)\) 的核，则转置的像为 \(\varpi X+TX\)。
+\end{proof}
+
+\subsection{有限生成性与扭性}
+\label{n3:subsec:3103:02}
+
+记 \(\mathfrak m=(\varpi,T)\)。若 \(S_\infty[\varpi]^\Gamma\) 有限，上式说明 \(X/\mathfrak m X\) 在剩余域上有限维。取它的一组基，选取提升 \(x_1,\ldots,x_d\)，则 \(Y=\sum\Lambda x_i\) 是紧集 \(\Lambda^d\) 的连续像，故在 \(X\) 内闭合。若 \(Q=X/Y\ne0\)，它有一个非零有限连续 \(\Lambda\) 商。事实上，在其离散对偶中取一个非零元，该元阶有限，在紧群 \(\Gamma\) 下的轨道也有限。这些轨道元生成的 \(\mathcal O\) 模有限，取对偶即得所求商。可是 \(Q=\mathfrak m Q\) 在每个有限商上仍成立，与有限模的 Nakayama 引理矛盾。所以 \(X=Y\)，已经证明 \(X\) 有限生成。
+
+\begin{proposition}\label{n3:prop:selmer-augmentation-torsion}
+ 设 \(X\) 在 \(\Lambda\) 上有限生成。若某一层 \(X/\omega_n X\) 为有限群，则 \(X\) 是 \(\Lambda\) 扭模。
+\end{proposition}
+\begin{proof}
+ 因 \(T\mid\omega_n\)，\(X/TX\) 也是有限群。在高度一素理想 \((T)\) 处局部化，\(\varpi\) 成为单位，故 \((X/TX)_{(T)}=0\)。对有限生成的 \(X_{(T)}\) 使用 Nakayama 引理，得到 \(X_{(T)}=0\)。再张量 \(\Lambda\) 的分式域仍得零，这正是扭性的判据。
+\end{proof}
+例如，若有限层控制映射的核与余核有限，且基域上的 Selmer 群有限，则无限层的 \(\Gamma\) 不变量有限。前一段先给出有限生成性，命题再给出扭性。反过来，扭模 \(\Lambda/(T)\) 的每个 \(X/\omega_nX\) 都同构于 \(\mathcal O\)。所以从扭性本身推不出各层有限。
+
+\subsection{特征理想与有限误差}
+\label{n3:subsec:3103:03}
+
+对有限生成扭模 \(X\)，在每个高度一素理想 \(\mathfrak q\) 处取长度 \(e_{\mathfrak q}=\operatorname{length}_{\Lambda_{\mathfrak q}}X_{\mathfrak q}\)。只有有限多个长度非零。按\secref{n3:sec:2903}的约定，
+\[
+      \operatorname{char}_\Lambda X=\prod_{\operatorname{ht}\mathfrak q=1}
+                                      \mathfrak q^{\,e_{\mathfrak q}} .
+\]
+\symidx{\(\operatorname{char}_\Lambda X\)：Selmer 对偶模的特征理想}若两模间一个映射的核与余核都是有限群，则两模的特征理想相同。事实上，有限 \(\Lambda\) 模的一列合成因子都同构于 \(\Lambda/\mathfrak m\)。在任何高度一素理想处，总有 \(\mathfrak m\) 中的某个元素成为单位，这些因子便全部消失。将核与余核局部化，原映射就变为同构。
+
+\begin{example}\label{n3:exm:selmer-char-finite-error}
+ 在 \(\mathbb Z_p[[T]]\) 上取
+ \[
+ X=\Lambda/(p^2)\oplus\Lambda/((T-p)^2)\oplus\Lambda/(p,T).
+ \]
+ 在 \((p)\) 处只有第一项保留，长度为二；在 \((T-p)\) 处只有第二项保留，长度也是二。因此特征理想为 \((p^2(T-p)^2)\)。最后一项仍会改变有限层的群。例如取 \(\Gamma\) 的余不变量就是令 \(T=0\)，相应的三个直和项依次为 \(\mathbb Z/p^2\mathbb Z,\mathbb Z/p^2\mathbb Z,\mathbb F_p\)。若丢掉最后一项，余不变量的阶就小了 \(p\) 倍。
+\end{example}
+
+\subsection{\texorpdfstring{\(p\)}{\detokenize{p}} 进 \texorpdfstring{\(L\)}{\detokenize{L}} 函数的系数环}
+\label{n3:subsec:3103:04}
+
+为使特征理想能与一个解析对象比较，要把后者也写进 \(\Lambda\)。以普通模符号测度为例，先按\secref{n3:sec:3004}固定周期、格与普通单位根。若 \(\mathcal O\) 值测度在 \(\Delta\times\Gamma\) 上，其中有限交换群 \(\Delta\) 的阶与 \(p\) 互素，则选定一个 \(\mathcal O^\times\) 值特征 \(\eta\) 后可投影到一个分量。在有限层，把点质量 \([(\delta,g)]\) 送到 \(\eta(\delta)[g]\)。这些映射与层间投影相容，故得到 \(\mathcal L_\eta\in\mathcal O[[\Gamma]]\)。给定 \(\Gamma\) 的连续 \(p\) 进特征 \(\psi\)，有 \(\psi(\gamma)^{p^n}\to1\)，故 \(\psi(\gamma)-1\) 在开单位圆盘内。在 \(T=\psi(\gamma)-1\) 处代入，相当于用 \(\eta\psi\) 对原测度积分。
+
+\ProseParagraphBreak
+
+若只知道测度的值有统一分母，就只能先断言 \(\mathcal L_\eta\in F\otimes_{\mathcal O}\Lambda\)。当 \(\mathcal L_\eta\ne0\) 时，将它乘以 \(\varpi\) 会使它在高度一素理想 \((\varpi)\) 处的阶数增加一。因而在分式系数上写出的等式，未必已经包含整系数主猜想在 \((\varpi)\) 处的断言。若使用的分支有极点，则还须先交代所用的分母。\secref{n3:sec:3104}在分圆域的例子中选取非平凡偶特征，从而可直接使用整幂级数。
+
+\subsection{周期与生成元的选择}
+\label{n3:subsec:3103:05}
+
+假设插值公式含有 \(L(E,\psi,1)/\Omega\)。比较另一个周期 \(\Omega'\) 时，设 \(\Omega'/\Omega\) 是非零代数数，在插值公式选定的 \(p\) 进嵌入下记其像为 \(a\in F^\times\)。若 \(a\in\mathcal O^\times\)，则所有相应的插值同时乘以 \(a^{-1}\)。有限阶特征区分有界测度（在每个有限层使用特征正交关系），故新元素为 \(a^{-1}\mathcal L_\eta\)，生成同一个理想。若 \(a\) 的赋值非零，新元素仍是 \(a^{-1}\mathcal L_\eta\)，但它在 \((\varpi)\) 处的赋值要减去 \(v_\varpi(a)\)，因此会改变整系数的比较。
+
+\ProseParagraphBreak
+
+选取另一生成元 \(\gamma'=\gamma^u\)，\(u\in\mathbb Z_p^\times\)，只是把同一群代数用 \(T'=(1+T)^u-1\) 表示。当改动的是作用约定时，例如把特征 \(\psi\) 改成 \(\psi^{-1}\)，就要在群代数上施行对合
+\[
+                \iota(T)=(1+T)^{-1}-1.
+\]
+在新约定下比较主猜想，须对等式两侧同时作此代换。例如 \(\iota(T-p)=-(1+p)(T+p/(1+p))/(1+T)\)，它与 \(T+p/(1+p)\) 相伴。原来的零点 \(p\) 在此坐标下移到了 \(-p/(1+p)\)。

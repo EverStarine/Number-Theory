@@ -1,0 +1,219 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2559 至 2565 行。
+
+\section{Maass 谱与 Kuznetsov 公式}
+\label{n2:sec:3103}
+
+Petersson 公式中的求和只涉及有限维的全纯尖点空间。在层一模曲面上考察双曲 Laplace 算子时，情形有所不同。即使除去常数函数，平方可积函数也未必能按尖点本征函数展开。谱分解中还有一族随实参数连续变化的 Eisenstein 级数。要比较两个正频率的系数，便要同时计算离散谱的和与连续谱的积分。Kuznetsov 公式把它们的总和写成一个对角项和一个含 Kloosterman 和的级数。
+
+\subsection{Maass 尖点形式的 Fourier 展开}
+\label{n2:subsec:3103:01}
+
+本节取 \(\Gamma=\mathrm{SL}_2(\mathbb Z)\)，\(X=\Gamma\backslash\mathbb H\)。写 \(z=x+iy\)，仍以 \(\mathrm d\mu=\mathrm dx\,\mathrm dy/y^2\) 为面积元。以下用 \(\Delta\) 表示非负的双曲 Laplace 算子
+\[
+ \Delta=-y^2(\partial_x^2+\partial_y^2).
+\]
+设 \(u\) 是 \(X\) 上光滑、平方可积的本征函数，\(\Delta u=(\tfrac14+t^2)u\)。由于本征值是非负实数，可以取 \(t\ge0\) 或 \(t=i\nu\)，其中 \(0<\nu\le1/2\)。平移 \(z\mapsto z+1\) 属于 \(\Gamma\)，所以可以沿 \(x\) 展开。记 \(e(v)=e^{2\pi i v}\)，令 \(a_n(y)=\int_0^1u(x+iy)e(-nx)\,\mathrm dx\)。若 \(a_0(y)\) 对所有 \(y>0\) 均为零，就称 \(u\) 为权零的\term[Maassjiandianxingshi]{Maass 尖点形式}[Maass cusp form]。\footnote{汉斯·马斯（Hans Maaß，1911--1992），德国数学家，研究了双曲 Laplace 算子的自守本征函数。}
+
+\ProseParagraphBreak
+
+对本征方程取第 \(n\) 个 Fourier 系数。在 \(x\) 方向分部积分两次，两个端点的贡献因周期性抵消，得到
+\[
+ -y^2a_n''(y)+(2\pi n)^2y^2a_n(y)=(\tfrac14+t^2)a_n(y).
+\]
+在尖点区域，Cauchy--Schwarz 不等式给出
+\[
+ |a_n(y)|^2\le\int_0^1 |u(x+iy)|^2\,\mathrm dx.
+\]
+故每个 \(a_n(y)\) 在 \(y\ge1\) 上都对 \(\mathrm dy/y^2\) 平方可积。当 \(n=0\) 且 \(t\ne0\) 时，解是 \(y^{1/2+it}\) 与 \(y^{1/2-it}\) 的线性组合。当 \(t=0\) 时，两个解改为 \(y^{1/2}\) 与 \(y^{1/2}\log y\)。对实数 \(t\ne0\)，令 \(v=\log y\)。若两个系数不全为零，常数项的平方积分在尖点处就含有
+\(\int^\infty|A e^{itv}+B e^{-itv}|^2\,\mathrm dv\)，被积函数的周期平均为 \(|A|^2+|B|^2>0\)。在 \(t=0\) 时，相应的积分是 \(\int^\infty|A+Bv|^2\,\mathrm dv\)，也只有在 \(A=B=0\) 时才收敛。若 \(t=i\nu\)，\(0<\nu\le1/2\)，则 \(y^{1/2-\nu}\) 的平方可积，而 \(y^{1/2+\nu}\) 的平方不可积。
+
+\ProseParagraphBreak
+
+当 \(n\ne0\) 时，令 \(v=2\pi |n|y\)，代入 \(a_n(y)=\sqrt y\,w(v)\)。求导并约去 \(y^{1/2}\)，得
+\[
+ v^2w''+vw'-(v^2+(it)^2)w=0 .
+\]
+这是修正 Bessel 方程。取 \(\alpha=it\)，令
+\[
+ K_\alpha(v)=\int_0^\infty e^{-v\cosh b}\cosh(\alpha b)\,\mathrm db .
+\]
+这个积分在 \(v>0\) 上可逐次求导，因为 \(v\) 取遍任一紧子区间时，\(e^{-v\cosh b}\) 在无穷远比 \(b\) 的任意指数函数下降得都快。由
+\[
+ \bigl((v\partial_v)^2-v^2\bigr)e^{-v\cosh b}
+     =\partial_b^2 e^{-v\cosh b},
+\]
+对 \(b\) 分部积分两次，边界项在无穷远由衰减消失，在零点因两个偶函数的一阶导数为零而消失。于是左边的算子作用在 \(K_\alpha\) 上给出 \(\alpha^2 K_\alpha\)，即 \(K_\alpha\) 满足所需的方程。
+
+\ProseParagraphBreak
+
+固定 \(\alpha\)，令 \(b=r/\sqrt v\)。提出 \(e^{-v}v^{-1/2}\) 后，被积函数逐点趋于 \(e^{-r^2/2}\)。由 \(\cosh b\ge 1+b^2/2\) 和 \(|\cosh(\alpha b)|\le e^{|\alpha|b}\)，当 \(v\ge1\) 时可用 \(e^{-r^2/2+|\alpha|r}\) 支配。于是高斯积分给出 \(K_\alpha(v)\sim\sqrt{\pi/(2v)}e^{-v}\)。对积分求一次导数只多出 \(-\cosh b\)，在上面的支配函数中再乘 \(e^r\) 即可。因此 \(K'_\alpha(v)\sim-\sqrt{\pi/(2v)}e^{-v}\)。在 \(v\) 足够大时用降阶法求另一个解，得到
+\(K_\alpha(v)\int^v [rK_\alpha(r)^2]^{-1}\mathrm dr\)。由于被积函数与 \(2e^{2r}/\pi\) 等价，第二个解按 \(e^v/\sqrt v\) 的量级增长，故 \(a_n(y)\) 的平方可积性排除了这个解。用 \(u_j,t_j\) 分别表示尖点本征函数及其参数，得到 Fourier 展开
+\begin{equation}\label{n2:eq:3103:maass-fourier}
+ u_j(z)=\sqrt y\sum_{n\ne0}\rho_j(n)K_{it_j}(2\pi|n|y)e(nx).
+\end{equation}
+这里把 \(2\pi |n|\) 放在 Bessel 函数的宗量中，外面的系数 \(\rho_j(n)\) 中没有另行提出 \(\sqrt{|n|}\)。
+
+\ProseParagraphBreak
+
+分部积分时还需要 \(u_j\) 及其一阶导数在尖点处一致衰减。固定 \(j\)，选 \(Y_0\) 充分大，使 \(2\pi|n|Y_0\) 对所有 \(n\ne0\) 都落在上述渐近估计适用的范围内。同一条水平线上的系数 \(|a_n(Y_0)|\) 有共同上界，所以
+\[
+ |\rho_j(n)|\ll_{u_j,Y_0}\sqrt{|n|}\,e^{2\pi|n|Y_0}.
+\]
+再用 \(K_{it_j}\) 及其导数的估计，知 \(y\ge Y_0+1\) 时，原级数与两个一阶导数级数的绝对值之和都由常数乘
+\[
+ \sum_{n\ne0}(1+|n|)e^{-2\pi|n|(y-Y_0)}
+     \ll e^{-2\pi(y-Y_0)}
+\]
+控制。这就证明了所需的衰减，也说明在这段尖点上可以逐项求导。
+
+\subsection{模曲面的谱分解}
+\label{n2:subsec:3103:02}
+
+在 \(L^2(X)\) 的尖点子空间中取一组标准正交基 \(u_j\)，由同时为 Hecke 算子本征函数的 Maass 尖点形式组成。连续谱用\secref{n2:sec:3001}中常数项首项为 \(y^s\) 的 \(E(z,s)\) 归一化。记 \(E_t(z)=E(z,\tfrac12+it)\)，内积对第一项线性。模曲面的谱分解定理说，对光滑紧支撑函数 \(F\)，在 \(L^2(X)\) 中有
+\begin{equation}\label{n2:eq:3103:spectral}
+ F=\frac3\pi\int_X F\,\mathrm d\mu
+   +\sum_j\langle F,u_j\rangle u_j
+   +\frac1{4\pi}\int_{\mathbb R}\langle F,E_t\rangle E_t\,\mathrm dt .
+\end{equation}
+ 这条谱分解公式见\cite[第~316~页，式~(2.12)--(2.13)]{Zagier-Eisenstein-Selberg-I}。第一项是向常数函数的正交投影，第二项对尖点本征函数求和，第三项沿实轴积分。\(E_t\) 的常数项在 \(t\ne0\) 时含有 \(y^{1/2+it}\) 和 \(y^{1/2-it}\)，故按前面判定常数项平方可积性的方法，此时它不在 \(L^2(X)\) 中。由于 \(F\) 紧支撑，\(\langle F,E_t\rangle\) 仍是普通积分。
+
+\ProseParagraphBreak
+
+要算连续谱的权重，令
+\[
+ \zeta^*(w)=\pi^{-w/2}\Gamma(w/2)\zeta(w),\qquad
+ \tau_\alpha(n)=\sum_{\substack{a,b\ge1\\ab=n}}(a/b)^\alpha
+ \quad(n\ge1).
+\]
+交换 \(a,b\) 可见 \(\tau_\alpha(n)=\tau_{-\alpha}(n)\)，特别地，\(\tau_{it}(n)\) 对实数 \(t\) 取实值。对于 \(\Re s>1\)，式~\eqref{n2:eq:3001:eisenstein} 中的本原整数对补上所有正整数倍后，先取 \(c=0\)，再把 \(c\) 与 \(-c\) 两部分合并，得
+\[
+ \zeta(2s)E(z,s)=\zeta(2s)y^s+
+ \sum_{c\ge1}\sum_{d\in\mathbb Z}
+ \frac{y^s}{((d+cx)^2+c^2y^2)^s}.
+\]
+ 先固定 \(c\)，把分母的负幂写成 Gamma 积分，再对每个积分参数 \(v>0\)，在移位的整数格上对 \(d\) 应用高斯函数的 Poisson 求和。对偶格上的整数 \(\ell\) 因移位 \(cx\) 而带相位 \(e(c\ell x)\)。原来的和因此变为
+\[
+ \sum_{\ell\in\mathbb Z}\frac{\sqrt\pi\,y^s}{\Gamma(s)}
+   e(c\ell x)\int_0^\infty
+   v^{s-3/2}\exp(-c^2y^2v-\pi^2\ell^2/v)\,\mathrm dv .
+\]
+ 固定 \(c\) 时，在 \(v\) 接近零处有 \(\sum_{\ell\in\mathbb Z}e^{-\pi^2\ell^2/v}=O(1)\)，在 \(v\) 较大时这个和是 \(O(1+\sqrt v)\)。因 \(\Re s>1\)，这些估计和 \(e^{-c^2y^2v}\) 的衰减保证了交换 \(\ell\) 求和与 \(v\) 积分。也可以同时对 \(c\) 求和。事实上，\(\sum_{c\ge1} e^{-c^2y^2v}\ll_y v^{-1/2}\) 在零点附近成立，而在 \(v\ge1\) 时这份和指数下降。因此零点附近只需积分 \(v^{\Re s-2}\)，恰好用到 \(\Re s>1\)。
+
+ \ProseParagraphBreak
+
+ 当 \(\ell=0\) 时，令 \(w=c^2y^2v\) 并对 \(c\) 求和，得到 \(\sqrt{\pi}\,\Gamma(s-\tfrac12)\zeta(2s-1)y^{1-s}/\Gamma(s)\)。当 \(c\ell=n\ne0\) 时，令 \(v=(\pi|\ell|/(cy))e^b\)，将 \(b\) 与 \(-b\) 两段积分合并，便得到 \(2(\pi|\ell|/(cy))^{s-1/2}K_{s-1/2}(2\pi|n|y)\)。给定 \(n\)，正整数 \(c\) 遍历 \(|n|\) 的因子，而 \(|\ell|=|n|/c\)。乘上 \(\pi^{-s}\Gamma(s)\) 并提出 \(2\sqrt y K_{s-1/2}(2\pi|n|y)\) 后，相同频率的算术因子相加得到 \(\sum_{c\mid |n|}(|n|/c^2)^{s-1/2}=\tau_{s-1/2}(|n|)\)，所以
+\begin{equation}\label{n2:eq:3103:eis-fourier}
+\begin{aligned}
+ \zeta^*(2s) E(z,s)={}&\zeta^*(2s)y^s+\zeta^*(2s-1)y^{1-s}\\
+ &+2\sqrt y\sum_{n\ne0}\tau_{s-1/2}(|n|)
+ K_{s-1/2}(2\pi|n|y)e(nx).
+\end{aligned}
+\end{equation}
+ 以上计算在 \(\Re s>1\) 绝对收敛。固定 \(y>0\)，由积分表示中的高斯上界，\(K_{s-1/2}(2\pi|n|y)\) 在 \(s\) 的紧集上随 \(|n|\) 一致地指数下降，\(\tau_{s-1/2}(|n|)\) 则在 \(s\) 的紧集上至多按幂增长，故非零频率的和在这些紧集上一致收敛。这就允许用亚纯延拓把等式移到临界线，亦见\cite[第~314~页，式~(2.6)--(2.7)]{Zagier-Eisenstein-Selberg-I}。按式~\eqref{n2:eq:3103:maass-fourier} 的约定，\(E_t\) 的第 \(n\ne0\) 个系数是 \(2\tau_{it}(|n|)/\zeta^*(1+2it)\)。当 \(t\ne0\) 时，\cref{n2:prop:pnt-zeta-right-line}保证 \(\zeta(1+2it)\ne0\)，而 Gamma 因子也有限且非零。在 \(t=0\) 时应先将常数项的两项合并。由式~\eqref{n2:eq:3003:theta-split}，\(E^*(z,s)=\zeta^*(2s)E(z,s)\) 在 \(s=1/2\) 正则，而 \(\zeta^*(2s)\) 在该点有单极点，故 \(E_0(z)=0\)。
+
+\subsection{Kuznetsov 公式的 Bessel 变换}
+\label{n2:subsec:3103:03}
+
+取偶函数 \(h\)，设它在某条带 \(|\Im t|<d\) 内全纯，\(d>1/2\)，且在那里一致满足
+\(|h(t)|\ll(1+|t|)^{-2-\epsilon}\)，其中 \(\epsilon>0\)。两个正指标对应的积分变换为
+\begin{equation}\label{n2:eq:3103:bessel}
+ \mathcal J_h(x)=\frac{2i}{\pi}\int_{\mathbb R}
+       J_{2it}(x)\frac{t h(t)}{\cosh(\pi t)}\,\mathrm dt,\qquad x>0.
+\end{equation}
+这里 \(J_\alpha\) 是第一类 Bessel 函数。对正实数 \(x\)，按实对数取幂，有
+\[
+ J_\alpha(x)=\sum_{\ell\ge0}
+  \frac{(-1)^\ell(x/2)^{2\ell+\alpha}}{\ell!\,\Gamma(1+\ell+\alpha)} .
+\]
+对实 \(t\) 有 \(\prod_{j=1}^\ell|j+2it|\ge\ell!\)，故把级数逐项取绝对值后，
+\[
+ |J_{2it}(x)|\le \frac{1}{|\Gamma(1+2it)|}
+       \sum_{\ell\ge0}\frac{(x/2)^{2\ell}}{(\ell!)^2}.
+\]
+固定 \(x>0\) 时，除以 \(\cosh(\pi t)\)，由 Stirling 公式得到 \(O_x((1+|t|)^{-1/2})\) 的上界。再乘 \(t h(t)\)，可知式~\eqref{n2:eq:3103:bessel} 的积分绝对收敛。
+
+\ProseParagraphBreak
+
+例如取 \(h(t)=e^{-t^2/T^2}\)，其中 \(T>0\)。在上述任一固定条带内，
+\(|h(u+iv)|=e^{(v^2-u^2)/T^2}\)，因而满足衰减条件。若 \(h\) 在实轴上取实值，把式~\eqref{n2:eq:3103:bessel} 的正、负两段配对，便有
+\[
+ \mathcal J_h(x)=-\frac4\pi\int_0^\infty
+      \Im J_{2it}(x)\frac{t h(t)}{\cosh(\pi t)}\,\mathrm dt .
+\]
+可见变换仍为实数。
+
+\ProseParagraphBreak
+
+后面要把 \(x=4\pi\sqrt{mn}/c\) 代入，因而需要知道小 \(x\) 时的衰减。固定 \(1/4<\eta<1/2\)，将积分线移到 \(t=u-i\eta\)。移动时没有越过 \(1/\cosh(\pi t)\) 的极点。在新积分线上，Bessel 级数中的首项含有 \((x/2)^{2\eta}\)，又有 \(\prod_{k=1}^\ell|k+2\eta+2iu|\ge\ell!\)。由 Stirling 公式，在 \(0<x\le1\) 时，
+\[
+ \frac{|J_{2it}(x)|}{|\cosh(\pi t)|}
+ \ll_\eta x^{2\eta}(1+|u|)^{-1/2-2\eta}.
+\]
+对 \(-\eta\le\Im t\le0\) 的各条水平线作同样的估计，连同 \(h\) 的衰减可知矩形两侧的积分趋于零。因此 \(\mathcal J_h(x)\ll_{h,\eta}x^{2\eta}\)。这个指数稍大于 \(1/2\)，足以与 Kloosterman 和的平方根估计配合。
+
+\subsection{不超过 \texorpdfstring{\(1/4\)}{1/4} 的离散谱}
+\label{n2:subsec:3103:04}
+
+在 \(\Re s>1/2\) 内，\(\zeta(2s)\) 的 Euler 乘积绝对收敛且不为零。由式~\eqref{n2:eq:3003:theta-split}，\(E(z,s)\) 在这个半平面中只有 \(s=1\) 这一个极点。其留数 \(3/\pi\) 与 \(z\) 无关，见式~\eqref{n2:eq:3003:eisen-residue}。留数张成的平方可积本征空间称为\term[shengyupu]{剩余谱}[residual spectrum]。标准基本域 \(\mathcal F=\{z:|x|\le1/2,\ |z|\ge1\}\) 的面积为
+\[
+ \int_{-1/2}^{1/2}\frac{\mathrm dx}{\sqrt{1-x^2}}=\frac\pi3 .
+\]
+故常数函数归一化为 \(u_0=\sqrt{3/\pi}\)，\(F\) 在其上的正交投影正是式~\eqref{n2:eq:3103:spectral} 的第一项。常数函数在每个非零频率的 Fourier 系数都等于零，所以随后比较两个正频率时，这个投影没有贡献。即使 \(h(i/2)\ne0\)，结论也一样。
+
+\ProseParagraphBreak
+
+若尖点本征值为正且小于 \(1/4\)，则 \(\tfrac14+t^2\) 中的参数须取 \(t=i\nu\)，其中 \(0<\nu<1/2\)。对一般的群，求和时也应计入这样的本征函数。对本节的模群，一个初等估计即可排除这样的尖点本征值。记 \(a=\sqrt3/2\)，令 \(\mathcal S=\{z:|x|\le1/2,\ y\ge a\}\)，则 \(\mathcal F\subset\mathcal S\)。几乎每个 \(z=x+iy\in\mathcal F\) 在 \(\mathcal S\) 中至多有四个等价点。事实上，若 \(\gamma z\in\mathcal S\)，\(\gamma\) 的底行为 \((c,d)\)，就有 \(|cz+d|^2\le y/a\)，故 \(c^2\le1/(ay)\le4/3\)。除去整体符号，只需考虑 \(c=0,1\)。当 \(c=0\) 时只有平移。当 \(c=1\) 时，
+\((x+d)^2\le y/a-y^2\le1/(4a^2)=1/3\)，故 \(d\) 只可能取 \(-1,0,1\)。每一种底行所对应的像只相差整数平移，其中至多一个在条带内部。
+
+ \ProseParagraphBreak
+
+ 自守函数的 Dirichlet 能量 \(|\nabla u|^2\,\mathrm dx\,\mathrm dy\) 在保角变换 \(\gamma\) 下保持不变，因此它在 \(\mathcal S\) 上的积分至多为在 \(\mathcal F\) 上的四倍。另一方面，尖点形式的常数项为零。固定 \(y\) 按 \(x\) 作 Fourier 展开，每个频率 \(n\ne0\) 在 \(\partial_x u\) 中乘以 \(2\pi i n\)。Parseval 等式遂给出 \(\int_0^1|u_x|^2\,\mathrm dx\ge4\pi^2\int_0^1|u|^2\,\mathrm dx\)。再利用 \(y\ge a\) 得
+\[
+ \|u\|_2^2\le\int_{\mathcal S}|u|^2\,\mathrm d\mu
+ \le\frac{1}{4\pi^2a^2}\int_{\mathcal S}|u_x|^2\,\mathrm dx\,\mathrm dy
+ \le\frac{1}{\pi^2a^2}\int_{\mathcal F}|\nabla u|^2\,\mathrm dx\,\mathrm dy .
+\]
+最后的积分等于 \(\langle\Delta u,u\rangle\)。这是因为基本域的配对边在分部积分时相消，在 \(y=Y\) 处截断所得的上边界项由 \(\sup_x|u(x+iY)u_y(x+iY)|\) 控制，按\subsecref{n2:subsec:3103:01}的估计随 \(Y\to\infty\) 趋于零。因此每个尖点本征值至少为 \(\pi^2a^2=3\pi^2/4>1/4\)，下文可取 \(t_j>0\)。
+
+\subsection{同号 Kuznetsov 公式}
+\label{n2:subsec:3103:05}
+
+对正整数 \(m,n,c\)，沿用
+\[
+ S(m,n;c)=\sum_{d\bmod c}^{*}e\bigl((md+n\bar d)/c\bigr),
+ \qquad d\bar d\equiv1\pmod c,\qquad S(m,n;1)=1.
+\]
+星号表示只取可逆剩余类。在层一、权零、平凡特征及正指标的条件下，引用如下的 \term[Kuznetsovgongshi]{Kuznetsov 公式}[Kuznetsov formula]。\footnote{尼古拉·瓦西里耶维奇·库兹涅佐夫（Nikolai Vasil'evich Kuznetsov，1939--2010），研究了模曲面的本征函数与 Kloosterman 和的关系。}
+
+\begin{theorem}[Kuznetsov]\label{n2:thm:3103:kuznetsov}
+设 \(m,n\ge1\)，\(h\) 满足\subsecref{n2:subsec:3103:03}的解析与衰减条件，\(\delta_{m,n}\) 在 \(m=n\) 时为一，在 \(m\ne n\) 时为零。按式~\eqref{n2:eq:3103:maass-fourier} 归一化 Fourier 系数，则
+\begin{equation}\label{n2:eq:3103:kuznetsov}
+\begin{aligned}
+ &\sum_j\frac{\overline{\rho_j(m)}\,\rho_j(n)}{\cosh(\pi t_j)}h(t_j)
+  +\frac1\pi\int_{\mathbb R}
+     \frac{\tau_{it}(m)\tau_{it}(n)}{|\zeta(1+2it)|^2}h(t)\,\mathrm dt\\
+ &\qquad=\frac{\delta_{m,n}}{\pi^2}
+       \int_{\mathbb R}t\tanh(\pi t)\,h(t)\,\mathrm dt
+       +\sum_{c\ge1}\frac{S(m,n;c)}{c}
+              \mathcal J_h\!\left(\frac{4\pi\sqrt{mn}}{c}\right).
+\end{aligned}
+\end{equation}
+求和包括关于反射 \(z\mapsto-\bar z\) 的偶、奇两类尖点形式。
+\end{theorem}
+
+ 这里采用\cite[第~611--612、621~页，第~2.3~节，式~(2.18)--(2.19)]{Balkanova-Frolenkov-Maass}，只用该文的测试函数条件 (C1)--(C3)，无须假设 \(h(\pm i/2)=0\)。该文用 Hecke 本征值 \(\lambda_j(n)\) 书写离散项。对 \(n>0\)，\(\rho_j(n)=\rho_j(1)\lambda_j(n)\)，而层一的 Hecke 本征值为实数，故文中的 \(|\rho_j(1)|^2\lambda_j(m)\lambda_j(n)\) 就是 \(\overline{\rho_j(m)}\rho_j(n)\)。核对连续项时，先用 Gamma 反射公式 \(|\Gamma(1/2+it)|^2=\pi/\cosh(\pi t)\) 得到
+\[
+ |\zeta^*(1+2it)|^2=\frac{|\zeta(1+2it)|^2}{\cosh(\pi t)} .
+\]
+将式~\eqref{n2:eq:3103:eis-fourier} 中两个非零频率的系数共轭相乘，除以 \(\cosh(\pi t)\)，再乘谱测度 \(\mathrm dt/(4\pi)\)，就得到式~\eqref{n2:eq:3103:kuznetsov} 中的 \(\mathrm dt/\pi\) 以及分母 \(|\zeta(1+2it)|^2\)。在 \(t=0\) 处，\(\zeta\) 的单极点使它的模平方的倒数趋于零。右端对模数的求和绝对收敛。事实上，由\cref{n2:thm:kloosterman-weil}，对固定 \(m,n\) 有 \(|S(m,n;c)|\ll_{m,n,\varepsilon}c^{1/2+\varepsilon}\)。结合小宗量估计，通项为 \(O(c^{-1/2-2\eta+\varepsilon})\)，取 \(0<\varepsilon<2\eta-1/2\) 即可求和。
+
+\ProseParagraphBreak
+
+谱一侧也绝对收敛。为看出这一点，取 \(A>d\)，令 \(h_0(t)=(A^2+t^2)^{-1-\epsilon/2}\)，按在正实数上取实值的对数分支定义复幂。在 \(|\Im t|<d\) 内，\(\Re(A^2+t^2)>0\)，且 \(h_0\) 满足上述条件。在实轴上它为正且 \(|h|\ll h_0\)。对 \(h_0\) 分别在 \((m,m)\)、\((n,n)\) 处应用公式，离散和与连续积分的各项都非负，右端则已证有限。由 Cauchy--Schwarz 不等式就得到 \((m,n)\) 处的绝对收敛。
+
+\begin{example}\label{n2:exm:3103:prime}
+取 \(m=1,n=p\)，其中 \(p\) 是素数。因为 \(p\) 只有 \(1,p\) 两个正因子，\(\tau_{it}(1)=1\)，\(\tau_{it}(p)=p^{it}+p^{-it}=2\cos(t\log p)\)。此时对角项消失，连续积分却仍含有这个余弦因子。若改取 \(m=n=1\)，对角项出现。取 \(h(t)=e^{-t^2/T^2}\) 时，左端的离散项和连续项都非负，而右端的每个 Kloosterman 和无需分别为正。
+\end{example}
+
+若把 \(n\) 换成负指标，反射偶型的尖点形式在谱和中的项不变，奇型的相应项则变号，几何一侧也要换用修正 Bessel 核。升到一般的同余子群后，还须按奇异尖点分别计算 Eisenstein 级数的系数。\hyperref[n2:sec:3104]{下一节}回到全纯尖点形式，讨论怎样从一族形式的系数平均中估计指定的一个形式。

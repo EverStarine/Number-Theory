@@ -1,0 +1,128 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 10.3 Hensel 提升
+% 纲要位置：数论计划纲要.md，第 551 行。
+
+\section{Hensel 提升}
+\label{n1:sec:1003}
+
+\chapref{n1:ch:02}从 \(x^2\equiv7\pmod3\) 的根 \(1\) 出发，写成 \(x=1+3t\) 来求模 \(9\) 的根。展开并将误差除以 \(3\)，剩下的条件是 \(2t\equiv2\pmod3\)，所以只能选 \(t\equiv1\)，得到 \(4\bmod9\)。每次补一位时，未知数字的系数都是当前根处的导数模 \(3\) 的值。因为根始终与 \(1\) 同余，导数 \(2x\) 在模 \(3\) 下始终可逆。
+
+\ProseParagraphBreak
+
+章首的 \(x^2=17\) 则不同。此时导数 \(2x\) 在模 \(2\) 下为零，若把模 \(2^n\) 的根 \(x\) 改成 \(x+2^nt\)，展开式中的一次项 \(2x\cdot2^nt\) 在模 \(2^{n+1}\) 下就消失了。因此当前根可能有两个后继，也可能两个都没有。下面先证明导数可逆时的一般提升公式，再说明导数不可逆时，从怎样的初始误差出发仍可求得精确的根。
+
+% 纲要位置：数论计划纲要.md，第 553 行。
+\subsection{单根的逐位构造及唯一邻域}
+\label{n1:subsec:1003:01}
+
+设 \(K\) 是完备离散赋值域，赋值环为 \(\mathcal O\)，统一化元为 \(\pi\)，剩余域为 \(k=\mathcal O/\pi\mathcal O\)。取 \(v(\pi)=1,\ v(0)=+\infty\)。横线表示模 \(\pi\) 约化。对 \(f\in\mathcal O[X]\) 和 \(a,h\in\mathcal O\)，按 \(h\) 的次数展开各个单项式，得到
+\begin{equation}\label{n1:eq:discrete-taylor-remainder}
+	f(a+h)=f(a)+hf'(a)+h^2R,\qquad
+	f'(a+h)-f'(a)\in h\mathcal O ,
+\end{equation}
+其中 \(R\in\mathcal O\)。两个关系都只用到整系数二项式展开，在正特征下也成立。
+
+\begin{theorem}[Hensel 引理的单根形式]\label{n1:thm:hensel-simple-root}
+	设 \(\mathcal O\) 是以 \(\pi\) 为统一化元的完备离散赋值环，剩余域为 \(k\)。若 \(f\in\mathcal O[X]\)，\(\bar a\in k\) 满足 \(\bar f(\bar a)=0\) 及 \(\bar f'(\bar a)\ne0\)，则有唯一的 \(\alpha\in\mathcal O\) 满足 \(f(\alpha)=0\) 且 \(\alpha\bmod\pi=\bar a\)。对每个 \(n\ge1\)，它模 \(\pi^n\) 的像也是该剩余类中唯一的模 \(\pi^n\) 根。
+\end{theorem}
+\begin{proof}
+	任选 \(\bar a\) 的代表 \(a_1\)。已知 \(a_n\equiv a_1\pmod\pi\) 且 \(f(a_n)\in\pi^n\mathcal O\) 时，每个提升都形如 \(a_n+\pi^nt\)，其中下一位 \(\bar t\) 取遍 \(k\)。由\eqref{n1:eq:discrete-taylor-remainder}，它在模 \(\pi^{n+1}\) 下为根当且仅当
+	\[
+		\overline{f(a_n)/\pi^n}+\bar f'(\bar a)\bar t=0 .
+	\]
+	导数非零使这个方程有唯一解。任选该解的代表 \(t\)，置 \(a_{n+1}=a_n+\pi^nt\)。归纳可知每层只有一个符合条件的类，且各层相容。因 \(a_{n+j}-a_n\in\pi^n\mathcal O\)，它们收敛到 \(\alpha\in\mathcal O\)。多项式连续且 \(f(a_n)\to0\)，所以 \(f(\alpha)=0\)。任何同余于 \(\bar a\) 的根在各层都须取刚求出的类，因此它与 \(\alpha\) 的差属于所有 \(\pi^n\mathcal O\)，这个差只能为零。
+\end{proof}
+
+这个逐位构造是\cref{n1:thm:simple-root-lift}在完备离散赋值环中的形式，称为\term[Henselyinli]{Hensel 引理}[Hensel's lemma]。在节首的例子中，\(13^2-7=162=2\cdot81\)，所以从模 \(27\) 到模 \(81\) 的下一位恰为零。再求模 \(243\) 的根，须解 \(2+26t\equiv0\pmod3\)，即 \(t\equiv2\)。于是与 \(1\bmod3\) 相容的平方根满足 \(\alpha\equiv13+2\cdot81=175\pmod{243}\)。
+
+% 纲要位置：数论计划纲要.md，第 554 行。
+% 纲要条目：Newton 迭代的收敛条件与误差
+\subsection{Newton 迭代的收敛条件与误差}
+\label{n1:subsec:1003:02}
+
+逐位提升每次只让 \(f(a)+hf'(a)\) 在下一层同余于零。若 \(f'(a)\ne0\)，也可以直接解等式 \(f(a)+hf'(a)=0\)，得到修正量 \(h=-f(a)/f'(a)\)。反复作这样的修正称为\term[Newtondiedai]{Newton 迭代}[Newton iteration]。\footnote{牛顿（Isaac Newton，1643--1727，新历），英国数学家、物理学家，研究微积分与方程近似解。}当 \(f(a)\ne0\) 时，\(v(h)=v(f(a))-v(f'(a))\)。若 \(v(f(a))>2v(f'(a))\)，则 \(h\) 是整元，且 \(2v(h)>v(f(a))\)。因为 \(f(a+h)\) 只剩下含 \(h^2\) 的余项，新误差的赋值就会比原来更大。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Newton/
+
+\begin{theorem}[带导数估计的 Hensel 引理]\label{n1:thm:hensel-newton-bound}
+	设 \(\mathcal O\) 是以 \(\pi\) 为统一化元的完备离散赋值环，取 \(v(\pi)=1\)，令 \(f\in\mathcal O[X]\)。取 \(a_0\in\mathcal O\)，使 \(t=v(f'(a_0))<\infty\) 且 \(v(f(a_0))>2t\)。则 \(a_0+\pi^{t+1}\mathcal O\) 中有唯一根 \(\alpha\)。从 \(a_0\) 出发作
+	\[
+		a_{j+1}=a_j-\frac{f(a_j)}{f'(a_j)}
+	\]
+	即收敛到 \(\alpha\)。若 \(f(a_j)\ne0\)，记 \(s_j=v(f(a_j))\)，则 \(v(\alpha-a_j)=s_j-t\)，且 \(v(f(a_{j+1}))-2t\ge2(s_j-2t)\)。若迭代中得到根，就停在该根。
+\end{theorem}
+\begin{proof}
+	若 \(a_j\) 已经是根，迭代停止。否则，从 \(v(f'(a_j))=t,\ s_j>2t\) 开始。修正量 \(h_j=-f(a_j)/f'(a_j)\) 满足 \(v(h_j)=s_j-t>t\)。由\eqref{n1:eq:discrete-taylor-remainder}，导数的变化具有大于 \(t\) 的赋值，故新导数的赋值仍为 \(t\)。常数项与一次项恰好相消，给出 \(v(f(a_{j+1}))\ge2v(h_j)=2(s_j-t)\)，即所述不等式。
+
+	若始终没有停下，\(s_j-2t\ge2^j(s_0-2t)\) 趋于无穷。各修正量趋于零，由强三角不等式，迭代点构成 Cauchy 列。极限 \(\alpha\) 满足 \(f(\alpha)=0\)，且位于 \(a_0+\pi^{t+1}\mathcal O\)。从第 \(j\) 步起，各修正量的赋值严格递增。因此除 \(h_j\) 外，所有后续项都在 \(\pi^{v(h_j)+1}\mathcal O\) 中，它们的和也在这个闭理想中。所以在 \(\alpha-a_j=h_j+\sum_{k>j}h_k\) 中，首项决定赋值，即 \(v(\alpha-a_j)=v(h_j)\)。有限步停下时，改用有限和即可。
+
+	在所述球中，每个 \(x\) 都满足 \(v(f'(x))=t\)。若 \(x,y\) 是球中两点且 \(x\ne y\)，则 \(v(y-x)>t\)。由同一个展开，差商 \((f(y)-f(x))/(y-x)\) 与 \(f'(x)\) 的差属于 \((y-x)\mathcal O\)，因而差商的赋值恰为 \(t\)。特别地，两点不可能同时为根。这也包含 \(a_0\) 本身已经是根的情形。
+\end{proof}
+
+\begin{example}\label{n1:exm:newton-square-seventeen}
+	在 \(\mathbb Z_2\) 中求 \(17\) 的平方根。取 \(f=X^2-17,\ a_0=1\)，则 \(v_2(f(1))=4,\ t=v_2(2)=1\)。定理给出唯一满足 \(\alpha\equiv1\pmod4\) 的根。两次迭代给出
+	\[
+		a_1=9,\qquad a_2=9-\frac{64}{18}=\frac{49}{9},
+		\qquad f(a_1)=2^6,\quad f(a_2)=\frac{2^{10}}{81}.
+	\]
+	所以 \(v_2(\alpha-a_0),v_2(\alpha-a_1),v_2(\alpha-a_2)\) 依次为 \(3,5,9\)。另一个根 \(-\alpha\) 属于 \(3+4\mathbb Z_2\)，这个球与 \(1+4\mathbb Z_2\) 不相交。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 555 行。
+\subsection{互素因子提升的递归方程}
+\label{n1:subsec:1003:03}
+
+单根提升把模 \(\pi\) 的一次因子提升到 \(\mathcal O[X]\)。对首一多项式 \(f\)，即使 \(\bar f\) 没有一次因子，只要它能分成两个互素的首一因子，也可将这两个因子同时提升。此时下一位的未知量是两个多项式各自的一层系数，要求它们改正乘积的误差。
+
+\begin{theorem}[Hensel 引理的因子形式]\label{n1:thm:hensel-coprime-factors}
+	设 \(\mathcal O\) 为完备离散赋值环，统一化元为 \(\pi\)，剩余域为 \(k\)。设 \(F\in\mathcal O[X]\) 首一，且 \(\bar F=gh\)，其中 \(g,h\in k[X]\) 首一且互素。则存在唯一一对首一多项式 \(G,H\in\mathcal O[X]\)，使 \(F=GH,\ \bar G=g,\ \bar H=h\)。
+\end{theorem}
+\begin{proof}
+	记 \(r=\deg g,\ s=\deg h\)，分别选取次数为 \(r,s\) 的首一提升 \(G_1,H_1\)。设 \(F-G_nH_n\) 的每个系数都属于 \(\pi^n\mathcal O\)，将差除以 \(\pi^n\) 再模 \(\pi\) 得 \(E\in k[X]\)。由于首项相消，\(\deg E<r+s\)（含零多项式）。为使下一步乘积正确，须求
+	\begin{equation}\label{n1:eq:hensel-factor-correction}
+		Uh+Vg=E,\qquad \deg U<r,\quad\deg V<s .
+	\end{equation}
+	令 \((U,V)\mapsto Uh+Vg\)。在式中的次数限制下，定义域的维数为 \(r+s\)，目标空间由次数小于 \(r+s\) 的多项式组成，维数也是 \(r+s\)。若 \(Uh+Vg=0\)，则 \(g\mid Uh\)。因 \(g,h\) 互素，有 \(g\mid U\)，而 \(\deg U<\deg g\)，故 \(U=0\)。代回原式即得 \(V=0\)。这个线性映射的核为零，两个空间又同维，因此对任意 \(E\) 都有唯一的修正项 \((U,V)\)。计算时可在模 \(g\) 下将 \(E\) 乘以 \(h\) 的逆，取余得 \(U\)，然后令 \(V=(E-Uh)/g\)；若有一个因子为常数 \(1\)，分解可直接读出。
+
+	将 \(U,V\) 的系数提升为 \(\mathcal O\) 中的元素而保持次数上界。令 \(G_{n+1}=G_n+\pi^n\widetilde U,\ H_{n+1}=H_n+\pi^n\widetilde V\)。展开乘积，\(\pi^{2n}\widetilde U\widetilde V\) 在模 \(\pi^{n+1}\) 下消失，由\eqref{n1:eq:hensel-factor-correction}即得下一层同余。系数逐个收敛到首一多项式 \(G,H\) 的系数；乘积与 \(F\) 在每一层都相同，故 \(GH=F\)。任何具有给定约化的首一分解都要经过上述唯一的逐层修正，故两因子唯一。
+\end{proof}
+
+互素因子提升也见\cite[定理~7.33]{Milne-ANT}。例如在 \(\mathbb Z_3[X]\) 中取 \(F=X^4+X^3+6X^2+X+2\)。其模 \(3\) 的因子 \(g=X^2+1,\ h=X^2+X+2\) 都在 \(\mathbb F_3\) 中无根，是两个不同的不可约二次式。以同系数多项式作首一提升，则 \(F-G_1H_1=3X^2\)。在\eqref{n1:eq:hensel-factor-correction}中，\(E=X^2\)。模 \(g\) 有 \(X^2\equiv-1,\ h\equiv X+1\)，而 \((X+1)(X+2)\equiv1\)，所以 \(U\equiv-(X+2)\pmod g\)。取 \(U=2X+1\)，再算出 \(V=(X^2-Uh)/g=X+1\)。故
+\[
+	F\equiv(X^2+6X+4)(X^2+4X+5)\pmod9 .
+\]
+右侧各次系数从高到低为 \(1,10,33,46,20\)，分别模 \(9\) 化简即可核对。这两个二次因子还能逐层唯一提升到 \(\mathbb Z_3[X]\)。
+
+% 纲要位置：数论计划纲要.md，第 556 行。
+\subsection{重根分支与精度损失}
+\label{n1:subsec:1003:04}
+
+设 \(a\) 是模 \(\pi^n\) 的根，\(n\ge1\)，且 \(f'(a)\in\pi\mathcal O\)。由单根证明中的线性同余，改变下一位已经不影响 \(f(a+\pi^nt)\bmod\pi^{n+1}\)。如果 \(f(a)\in\pi^{n+1}\mathcal O\)，所有 \(\bar t\in k\) 都给出提升；否则这一层根没有后继。这把\cref{n1:prop:singular-root-lift}的判定推广到了任意剩余域。
+
+\ProseParagraphBreak
+
+导数的赋值也解释了计算根时会损失多少位。在\cref{n1:thm:hensel-newton-bound}的球内，证明中的差商给出 \(v(f(x))=v(x-\alpha)+t\)（\(x\ne\alpha\)）。当 \(N\ge2t+1\) 时，若只知道球中的 \(x\) 满足 \(f(x)\equiv0\pmod{\pi^N}\)，由此确定的是 \(x\equiv\alpha\pmod{\pi^{N-t}}\)。例如在\cref{n1:exm:newton-square-seventeen}的球 \(1+4\mathbb Z_2\) 内，对 \(N\ge3\)，模 \(2^N\) 的平方根恰为 \(\alpha\) 与 \(\alpha+2^{N-1}\) 的两个剩余类。它们确定同一个模 \(2^{N-1}\) 的类，其中只有 \(\alpha\bmod 2^N\) 能继续提升到模 \(2^{N+1}\)，因为升一层要求与 \(\alpha\) 的差被 \(2^N\) 整除。
+
+\ProseParagraphBreak
+
+回到章首的 \(41\)。由 \(v_2(\alpha-a_2)=9\) 和 \(a_2=49/9\)，有 \(\alpha\equiv105\pmod{128}\)，因为 \(9\cdot105-49=7\cdot128\)。而 \(41=105-64\)，只与 \(\alpha\) 的最低六位相同。它的平方与 \(17\) 相差 \(13\cdot128\)，所以 \(41\bmod128\) 没有模 \(256\) 的后继。章首的三次计算确定了根 \(\alpha\) 的三个相容的剩余类，即 \(1\bmod8,\ 9\bmod32,\ 41\bmod64\)。
+
+\ProseParagraphBreak
+
+若初始残差的赋值只等于导数赋值的两倍，根甚至可能不存在。例如 \(f=X^2-5\) 在 \(a=1\) 处有 \(v_2(f(a))=2,\ v_2(f'(a))=1\)，而奇数的平方模 \(8\) 一律为 \(1\)，故 \(5\) 在 \(\mathbb Z_2\) 中没有平方根。
+
+% 纲要位置：数论计划纲要.md，第 557 行。
+\subsection{从相容解到完备环中的解}
+\label{n1:subsec:1003:05}
+
+对几个多项式同时求零点时，也可以从各层的解集恢复完备环中的解。此时要分别考察一列解是否相容，以及能否从各个非空解集中选出这样的一列。
+
+\begin{proposition}\label{n1:prop:compatible-local-solutions}
+	设 \(\mathcal O\) 是完备离散赋值环，统一化元为 \(\pi\)。给定有限多个 \(d\) 元多项式 \(f_i\in\mathcal O[X_1,\ldots,X_d]\)，以 \(S_n\) 表示它们在 \((\mathcal O/\pi^n\mathcal O)^d\) 中的公共零点集。则 \(\mathcal O^d\) 中的公共零点与 \(\varprojlim_n S_n\) 一一对应。若剩余域有限，则存在公共零点当且仅当每个 \(S_n\) 都非空。
+\end{proposition}
+\begin{proof}
+	整点逐层约化即得相容列。反过来，将相容列各项任意提升到 \(\mathcal O^d\)。在每一坐标上，第 \(n\) 项与所有以后各项模 \(\pi^n\) 一致，故极限存在，且由所给列唯一确定。各 \(f_i\) 在极限点的值对每个 \(n\) 都属于 \(\pi^n\mathcal O\)，必为零。
+
+	若剩余域有限，\(\mathcal O\) 的分式域是局部域。事实上，任一 Cauchy 列的赋值有共同下界，乘上同一个 \(\pi\) 的幂就得到 \(\mathcal O\) 中的 Cauchy 列，故分式域也完备。由\cref{n1:prop:local-field-compactness}，\(\mathcal O\) 紧，因此 \(\mathcal O^d\) 也紧。把 \(S_n\) 拉回到 \(\mathcal O^d\)，所得集合是有限多个模 \(\pi^n\) 剩余类的并，是闭集。若各 \(S_n\) 都非空，这些非空闭集逐层递减，故有公共点。该点在每一层都满足方程，从而给出整点。反向只须将整点作约化。
+\end{proof}
+
+即使每一层都有根，也要逐个判断哪些根能继续提升。\cref{n1:exm:branching-square-nine}中，\(0\bmod9\) 是 \(X^2-9\) 的根，却没有模 \(27\) 的后继。两个三进根 \(3,-3\) 模 \(9\) 分别为 \(3,6\)。例如 \(3\bmod9\) 有 \(3,12,21\bmod27\) 三个后继，而 \(12^2-9=5\cdot27\)，所以 \(12\bmod27\) 无法再升到模 \(81\)。

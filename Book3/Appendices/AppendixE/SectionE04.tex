@@ -1,0 +1,61 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：特征元素的行列式与求值
+
+\section{特征元素的行列式与求值}
+\label{n3:sec:E04}
+
+\hyperref[n3:sec:E03]{上一节}用局部化矩阵的类定义特征元素。在单变量情形下，这些矩阵可以取普通行列式。先验证由此得到的分式怎样生成原来的特征理想，随后再用群的表示把非交换矩阵转成可以取行列式的矩阵。
+
+\ProseParagraphBreak
+
+取 \(H=\{1\}\)、\(G=\Gamma\simeq\mathbb Z_p\)，选择拓扑生成元 \(\gamma\)，以 \(T=\gamma-1\) 为坐标。此时 \(R=\mathbb Z_p[[T]]\)，而 \(S^*=R\setminus\{0\}\)。事实上，取一个非零级数，把整除所有系数的最高 \(p\) 幂 \(p^m\) 提出。按\secref{n3:sec:2902}的 Weierstrass 准备定理，余下的级数等于一个单位乘以一个 Weierstrass 多项式。模去该多项式后，每个级数都能用次数低于它的多项式代表，所以所得商模在 \(\mathbb Z_p\) 上有限生成。这说明原级数属于 \(p^m S\)。因此 \(R_{S^*}\) 是分式域 \(Q\)，而 \(\mathfrak M_H(G)\) 由所有有限生成扭 \(R\)-模组成。
+
+\begin{proposition}\label{n3:prop:appe-commutative-char}
+ 设 \(R=\mathbb Z_p[[T]]\)，\(Q=\operatorname{Frac}(R)\)，\(M\) 是有限生成扭 \(R\)-模。行列式把 \(M\) 的特征元素所在的陪集对应到 \(Q^\times/R^\times\) 的一个元素。这个元素的任一代表都生成 \(\operatorname{char}_R(M)\)。
+\end{proposition}
+\begin{proof}
+ 域上的可逆矩阵经消元可化为对角阵；由初等矩阵消去非对角元不改变行列式。需要交换两行时，可以使用行列式为一的变换 \((x,y)\mapsto(y,-x)\)。对角阵在 \(K_1(Q)\) 中的类等于各个对角元的类之积，所以等于行列式作为一阶矩阵的类。这样 \(K_1(Q)\simeq Q^\times\)。每个 \(R\) 上的可逆矩阵及其逆的行列式都在 \(R\) 中，故其行列式是 \(R\) 的单位。反之每个单位本身就是一阶可逆矩阵，因而 \(K_1(R)\) 在 \(Q^\times\) 中的像恰是 \(R^\times\)。
+
+ 对任意非零 \(f\in R\)，右乘 \(f\) 是单射，故 \(\partial_G(f)=[R/(f)]\)。\secref{n3:sec:2903}的结构定理将一般有限生成扭模与若干这样的循环模比较，其中会出现有限核和有限余核。先看剩余域 \(k=R/(p,T)\) 在 Grothendieck 群中的类。在扭模 \(R/(T)\simeq\mathbb Z_p\) 上，乘 \(p\) 是单射，余核为 \(k\)，从而
+ \[
+       [k]=[R/(T)]-[R/(T)]=0 .
+ \]
+ 每个有限 \(R\)-模都有有限合成列，且 \(R\) 是局部环，各个简单商都同构于 \(k\)。于是有限模在 \(K_0(\mathfrak M_H(G))\) 中的类也为零。
+
+ 由\cref{n3:thm:iwasawa-torsion-structure}，\(M\) 与某个形如 \(\bigoplus_j R/(f_j)\) 的初等模伪同构，其间的同态有有限核与有限余核。用这个同态的像写出两个短正合列；有限核与有限余核的类为零，所以 \(M\) 和初等模的类都等于像的类。因此 \([M]=\partial_G(\prod_j f_j)\)。在每个高度一素理想 \(\mathfrak q\) 处，\(R_{\mathfrak q}\) 是离散赋值环，\(R_{\mathfrak q}/(f_j)\) 的长度是 \(v_{\mathfrak q}(f_j)\)，其中 \(v_{\mathfrak q}\) 在统一化元上取一。有限核和有限余核都由 \((p,T)\) 的某次幂消去，在这里局部化后成为零模。把各循环因子的长度相加，就有
+ \[
+ v_{\mathfrak q}\Bigl(\prod_j f_j\Bigr)
+           =\operatorname{length}_{R_{\mathfrak q}} M_{\mathfrak q}.
+ \]
+ 右边正是 \(\operatorname{char}_R(M)\) 在 \(\mathfrak q\) 处的指数。由 \(R\) 的唯一分解性，\(\prod_j f_j\) 生成该理想；其他特征元素只差一个 \(R\) 的单位。
+\end{proof}
+
+再由 \(G\) 的表示观察一个非交换特征元素。设 \(L/\mathbb Q_p\) 有限，\(\mathcal O\) 是其整数环，\(\rho:G\to\operatorname{GL}_d(\mathcal O)\) 是连续表示。若已把 \(s\in S^*\) 取逆，想在某处代入群元素，首先要使 \(s\) 的像仍可逆。只把 \(g\in G\) 送到 \(\rho(g)\) 可能做不到这一点。例如在上面的交换例中，平凡表示把 \(T=\gamma-1\) 送到零，但 \(T\) 在 \(Q\) 中可逆。
+
+\ProseParagraphBreak
+
+为保留这个变量，记 \(\bar g\) 为 \(g\) 在 \(\Gamma=G/H\) 中的像。先作代换 \(g\mapsto\rho(g)\bar g\)，把 \(R\) 映到 \(M_d(\mathcal O[[\Gamma]])\)。由 \cite[引理~3.3、式~(22)]{CoatesEtAl2005GL2Main}，每个 \(s\in S^*\) 的像在分式域 \(\operatorname{Frac}(\mathcal O[[\Gamma]])\) 上都有非零行列式，故此代换可以延到 \(R_{S^*}\)。将 \(K_1(R_{S^*})\) 的可逆矩阵代表逐项代入，把所得分块矩阵视作分式域上的普通矩阵，再取行列式，就得到一个非零分式。行列式保持乘法，故在稳定矩阵群的每个交换子上都取值一；给原矩阵补上单位块也不改变所得的行列式。若改变特征元素的选择，所乘因子来自 \(K_1(R)\)，代入后矩阵及其逆均有整系数，所以分式只差 \(\mathcal O[[\Gamma]]\) 的一个单位。
+
+\ProseParagraphBreak
+
+最后才令 \(\gamma=1\)，即令 \(T=0\)。分式在 \(T=0\) 正则时，可以用分母在零点非零的表达式直接求值，所得数属于 \(L\)，并且可能为零。若有极点，就没有有限值。例如对 \(\Gamma\) 的平凡表示，特征元素 \(T-p\) 求值得 \(-p\)，而 \(T\) 求值得零。这里作为分式的 \(1/T\) 也属于 \(K_1(Q)\)，但它在零点有极点。若一个特征元素有非零有限值，改变代表仅会给这个值乘以 \(\mathcal O^\times\) 的一个元素。
+
+\begin{example}\label{n3:exm:appe-specialize-pseudonull}
+ 仍取 \(R=\mathbb Z_p[[T]]\)。在 \(T=0\) 处比较 \(M=R/(T-p)\) 与 \(M'=M\oplus k\)。由上面的证明，两者的特征理想都是 \((T-p)\)。但直接取模 \(T\) 的商时，\(M/TM\simeq\mathbb F_p\)，\(M'/TM'\simeq\mathbb F_p^2\)。
+
+ 若还记下乘 \(T\) 的核，这个差别就可以准确计算。对任意 \(R\)-模 \(N\)，把 \(R/(T)\) 的自由分解 \(0\to R\xrightarrow{T}R\to R/(T)\to0\) 与 \(N\) 张量，得到一次同调 \(N[T]\) 和零次同调 \(N/TN\)。在 \(M\simeq\mathbb Z_p\) 上，\(T\) 按 \(p\) 作用，核为零；在附加的 \(k\) 上，\(T\) 按零作用，核和余核各为一个 \(k\)。因此对 \(M\) 与 \(M'\)，零次同调的 \(\mathbb Z_p\)-长度减去一次同调的长度分别是 \(1-0\) 和 \(2-1\)，都等于 \(v_p(-p)=1\)。只计算普通商会多算一个来自伪零模的长度。
+\end{example}
+
+这种求值在椭圆曲线的数域塔中有一个算术用途。设 \(E/\mathbb Q\) 无复乘，在素数 \(p\ge5\) 处有好普通约化，令 \(F_\infty=\mathbb Q(E[p^\infty])\) 是添入所有 \(p\) 幂阶挠点的坐标所得的域。Weil 配对使这个域含有全部 \(p\) 幂次单位根，故也含有分圆 \(\mathbb Z_p\) 扩张 \(\mathbb Q_{\mathrm{cyc}}\)。令 \(G=\operatorname{Gal}(F_\infty/\mathbb Q)\)、\(H=\operatorname{Gal}(F_\infty/\mathbb Q_{\mathrm{cyc}})\)，则 \(G/H\simeq\mathbb Z_p\)。群 \(G\) 在秩二的 Tate 模上忠实作用，因而没有 \(p\) 阶元素。事实上，若一个二阶矩阵有阶 \(p\)，它在特征零下可对角化于代数闭包，且至少有一个本原 \(p\) 次单位根为特征值。这种根在 \(\mathbb Q_p\) 上的次数为 \(p-1>2\)，不可能满足二次特征方程。
+
+\ProseParagraphBreak
+
+在塔中的每个有限层，对 \(E[p^\infty]\) 取经典 Selmer 群，即要求各有限处的限制都属于局部 Kummer 映射的像。沿限制映射取正向极限，再取 Pontryagin 对偶，记所得紧模为 \(X(E/F_\infty)\)，见 \cite[第~198~页]{CoatesEtAl2005GL2Main}。
+
+\ProseParagraphBreak
+
+关于这座挠点塔，Coates 等先猜想 \(X(E/F_\infty)\) 属于 \(\mathfrak M_H(G)\)，此时由边界的满射性便可取它的特征元素。为表述插值猜想，原文先假定有限像表示扭曲的复 \(L\) 函数可以解析延拓到 \(s=1\)，并且中心值除以按复共轭作用选定的周期乘积后是代数数，见 \cite[第~202--203~页，式~(103)]{CoatesEtAl2005GL2Main}。选定 \(\overline{\mathbb Q}\) 到 \(\mathbb C\) 和 \(\overline{\mathbb Q}_p\) 的嵌入后，就能把归一化的值放进 \(p\) 进插值公式。
+
+\ProseParagraphBreak
+
+插值猜想要求，在适当扩充系数后有一个解析元素，它在每个有限像表示处都取有限值。求这些值时，先去掉 \(p\) 及 \(j(E)\) 具有负赋值的素数处的 Euler 因子，再按式~(107) 用周期及 \(p\) 处的局部因子修正。主猜想将这个解析元素与对偶 Selmer 模的特征元素比较。在扩充系数后的局部化 \(K_1\) 群中，两者模去未局部化 \(K_1\) 的像后应当相等。见 \cite[猜想~5.1、5.7、5.8]{CoatesEtAl2005GL2Main}。

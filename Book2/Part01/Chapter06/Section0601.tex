@@ -1,0 +1,123 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 6.1 局部域的特征与 Haar 测度
+% 纲要位置：数论计划纲要.md，第 1519 行。
+
+\section{局部域的特征与 Haar 测度}
+\label{n2:sec:0601}
+
+在 \(\mathbb Z_p\) 中，给定模 \(p^m\)（\(m\ge1\)）的一个剩余类，就是给定一个形如 \(b+p^m\mathbb Z_p\) 的球。下一位 \(p\) 进数字有 \(p\) 种取法，对应于把这个球分成 \(p\) 个小球。由于它们互为平移，若测度在平移下不变，每个小球的体积就是原球的 \(1/p\)。
+
+\ProseParagraphBreak
+
+因此只要定下单位球的体积，其他球的体积就随之确定。选哪个体积合适？我们希望连续作两次 Fourier 变换后，所得函数在 \(x\) 处的值等于原函数在 \(-x\) 处的值。先将这个要求用于单位球的示性函数，就能算出所需的体积，并看清它与加法特征的关系。
+
+% 纲要位置：数论计划纲要.md，第 1521 行。
+\subsection{加法 Haar 测度}
+\label{n2:subsec:0601:01}
+
+设 \(F\) 是非 Archimedes 局部域，\(\mathcal O\) 为赋值环，\(\mathfrak p=\pi\mathcal O\) 为极大理想，剩余域 \(k=\mathcal O/\mathfrak p\) 有 \(q\) 个元素。取 \(v(\pi)=1\)，置 \(\|x\|_F=q^{-v(x)}\)（\(x\ne0\)），并令 \(\|0\|_F=0\)。第一卷第~10.2.3~小节说明了赋值球 \(b+\pi^m\mathcal O\)（\(m\in\mathbb Z\)）都是紧开集，而且构成拓扑的一组基。
+
+\begin{theoremdefinition}\label{n2:prop:tate-ball-measure}
+	给定 \(V>0\)，\(F\) 上有唯一的平移不变正 Borel 测度 \(\mathrm dx\)，使 \(\mathcal O\) 的体积为 \(V\)。每个球的体积为
+	\[
+	   \operatorname{vol}(b+\pi^m\mathcal O)=Vq^{-m}.
+	\]
+	这个测度在紧集上有限，在每个非空开集上严格为正。
+ 这种平移不变的局部有限测度称为加法群的\term[Haarcedu]{Haar 测度}[Haar measure]\footnote{哈尔（Alfréd Haar，1885--1933），匈牙利数学家，建立了局部紧群上不变测度的理论。}。
+\end{theoremdefinition}
+\begin{proof}
+	由 \(\#(\pi^m\mathcal O/\pi^{m+1}\mathcal O)=q\)，半径为 \(q^{-m}\) 的球分成 \(q\) 个半径为 \(q^{-m-1}\) 的小球。平移不改变体积，所以每个小球占原球体积的 \(1/q\)。从单位球开始逐层细分或合并，就得到所有球的体积。接下来用这些体积给紧开集定测度。先用包含在集合中的球覆盖它，再由紧性选有限个球，细分到同一半径后去掉重复的球。这样就将集合写成有限个不交球的并，其体积取为各球体积之和。若有两种分法，可再细分到两种分法共同使用的半径。每次细分都保留总和，所以测度与分法无关。
+
+	若一列不交的紧开集的并仍为紧开集，紧性保证其中仅有限个非空。因此这个有限可加的函数在紧开集环上是预测度。这里的球基可数，因为从 \(\pi^{-N}\mathcal O\)（\(N\ge0\)）出发，每个大球在任一更细尺度上都只有有限个子球。因此紧开集生成 Borel \(\sigma\) 代数。由测度扩张定理，预测度延拓到这个 \(\sigma\) 代数上。由于 \(F=\bigcup_{N\ge0}\pi^{-N}\mathcal O\) 是可数个有限测度球之并，延拓唯一。平移保留球体积，故保留延拓的测度。紧集可由有限个球覆盖，非空开集包含一个球，这就证明了最后两个断言。
+\end{proof}
+
+在 \(\mathbb R\) 上，Lebesgue 测度给区间赋予长度；在 \(\mathbb C\) 上，平面面积的任一正倍数都给出加法 Haar 测度。
+
+% 纲要位置：数论计划纲要.md，第 1522 行。
+\subsection{乘法 Haar 测度}
+\label{n2:subsec:0601:02}
+
+乘以 \(a\in F^\times\) 把 \(\pi^m\mathcal O\) 送到 \(\pi^{m+v(a)}\mathcal O\)，因而对 Borel 集 \(E\) 有 \(\operatorname{vol}(aE)=\|a\|_F\operatorname{vol}(E)\)。两边是测度，在球上已经相等。在实直线上，乘以 \(a\) 使长度乘以 \(|a|\)；在复平面上，它使面积乘以 \(|a|^2\)。为此统一写 \(\|a\|_{\mathbb R}=|a|\)、\(\|a\|_{\mathbb C}=a\bar a\)。从 \(F^\times\) 到 \(\mathbb R_{>0}\) 的这个齐性因子称为乘法作用在加法测度上的\term[zuoyongdemohanshu]{模函数}[modulus of the action]。交换群 \(F^\times\) 自身的左右 Haar 测度相同，其群的模函数恒为 \(1\)。
+
+\ProseParagraphBreak
+
+给 \(\mathrm dx\) 除以 \(\|x\|_F\)，乘法换元时两个尺度因子相消。在有限位置取单位群体积为 \(1\)，所得乘法 Haar 测度为
+\begin{equation}\label{n2:eq:tate-local-multiplicative-measure}
+ \mathrm d^\times x=
+ \frac{1}{(1-q^{-1})V}\frac{\mathrm dx}{\|x\|_F}
+ \qquad (x\in F^\times).
+\end{equation}
+确实，\(\mathcal O^\times=\mathcal O\setminus\pi\mathcal O\) 的加法体积为 \((1-q^{-1})V\)。每一层 \(\pi^m\mathcal O^\times\) 都是它的乘法平移，故乘法体积为 \(1\)。在 \(\mathbb R^\times\) 取 \(\mathrm d^\times x=\mathrm dx/|x|\)，在 \(\mathbb C^\times\) 写 \(z=u+iv\)，取 \(\mathrm d^\times z=(2/\pi)\,\mathrm du\,\mathrm dv/(u^2+v^2)\)。这两个常数将在式\eqref{n2:eq:tate-arch-gaussian-mellin}中给出相应的 \(\Gamma\) 因子。
+
+\begin{example}\label{n2:exm:tate-shells}
+	在 \(\mathbb Q_3\) 上暂取 \(V=1\)。赋值为 \(2\) 的元素组成 \(9\mathbb Z_3^\times\)，即模 \(27\) 的 \(9,18\) 两类。它们合起来的加法体积为 \(2/27\)。这一层的 \(\|x\|_3=1/9\)，故其乘法体积为 \((3/2)\cdot9\cdot(2/27)=1\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1523 行。
+\subsection{迹特征的导子与不同理想}
+\label{n2:subsec:0601:03}
+
+加法特征是从加法群 \(F\) 到单位圆的连续同态。设 \(F\) 非 Archimedes，\(\psi\) 是非平凡加法特征。单位圆中 \(1\) 的充分小的开弧不含非平凡子群。由连续性，某个球 \(\pi^m\mathcal O\) 的像落在该开弧内，因此整个球落在 \(\ker\psi\) 中。若所有更大的同心球也在核内，它们的并就是 \(F\)，这与 \(\psi\) 非平凡矛盾。
+
+\ProseParagraphBreak
+
+这样，\(\ker\psi\) 中有唯一的最大分式理想，称为 \(\psi\) 的\term[jiafatezhengdaozilixiang]{导子理想}[conductor ideal of an additive character]，记为 \(\mathfrak c_\psi=\pi^c\mathcal O\)。\symidx{\(\mathfrak c_\psi\)：局部加法特征的导子理想}这个整数 \(c\) 可以为负。对任意非零 \(y\)，\(\psi(yx)=1\) 对每个 \(x\in\pi^m\mathcal O\) 成立，当且仅当 \(y\pi^m\mathcal O\subseteq\mathfrak c_\psi\)。
+
+\ProseParagraphBreak
+
+先在 \(\mathbb Q_p\) 中写 \(x=\sum_{j\ge j_0}a_jp^j\)，\(0\le a_j<p\)。将负次幂之和记为 \(\{x\}_p\in[0,1)\)，无负次幂时取零。它是 \(x\) 模 \(\mathbb Z_p\) 在 \(\mathbb Z[1/p]\cap[0,1)\) 中的代表。由 \(\mathbb Z[1/p]\cap\mathbb Z_p=\mathbb Z\) 可知 \(\{x+y\}_p-\{x\}_p-\{y\}_p\in\mathbb Z\)。若 \(F/\mathbb Q_p\) 有限，取
+\begin{equation}\label{n2:eq:tate-trace-character}
+ \psi_p(x)=\exp(-2\pi i\{x\}_p),\qquad
+ \psi_F(z)=\psi_p\bigl(\operatorname{Tr}_{F/\mathbb Q_p}z\bigr).
+\end{equation}
+有限处取负号，与实处的 \(\psi_{\mathbb R}(x)=\exp(2\pi i x)\) 配合，稍后相乘时会在对角有理数上相消。
+
+\ProseParagraphBreak
+
+因为 \(F/\mathbb Q_p\) 可分，迹映射非零且为满射，所以 \(\psi_F\) 非平凡。又因 \(\ker\psi_p=\mathbb Z_p\)，\(\psi_F\) 在整个 \(y\mathcal O\) 上取 \(1\)，当且仅当 \(\operatorname{Tr}(y\mathcal O)\subseteq\mathbb Z_p\)。这样的 \(y\) 组成的正是第一卷第~11.4.1~小节定义的逆不同 \(\mathfrak D_{F/\mathbb Q_p}^{-1}\)。于是导子理想为 \(\mathfrak c_{\psi_F}=\mathfrak D^{-1}\)。若 \(\mathfrak D=\pi^d\mathcal O\)，导子指数就是 \(c=-d\)。在复位置，同样对迹使用实处的特征，取 \(\psi_{\mathbb C}(z)=\exp(2\pi i\operatorname{Tr}_{\mathbb C/\mathbb R}z)\)。
+
+% 纲要位置：数论计划纲要.md，第 1524 行。
+\subsection{正特征局部域的留数特征}
+\label{n2:subsec:0601:04}
+
+在正特征下，可先读取某个 Laurent 系数，再取它在素域中的迹。按第一卷第~20.1.4~小节选取 Laurent 展开，写 \(F=k((T))\)，其中 \(k=\mathbb F_q\)，\(q\) 是素数 \(p\) 的幂。取非零微分 \(\omega=h(T)\,\mathrm dT\)，把 \(b(T)\,\mathrm dT\) 的留数定义为 \(b(T)\) 中 \(T^{-1}\) 的系数。第一卷第~20.2.3~小节证明该留数与局部参数无关。由此定义
+\begin{equation}\label{n2:eq:tate-residue-character}
+ \psi_\omega(x)=\exp\!\left(\frac{2\pi i}{p}
+     \operatorname{Tr}_{k/\mathbb F_p}\operatorname{res}(x\omega)\right).
+\end{equation}
+指数中 \(\mathbb F_p\) 的元素取任一整数代表。加法性来自迹与取系数的线性。当 \(xh\in k[\![T]\!]\) 时留数为零，故 \(\psi_\omega\) 在 \(h^{-1}\mathcal O\) 上平凡。有限域迹满射，可以选择 \(b\in k\) 使 \(\operatorname{Tr}(b)=1\)。于是 \(x=bT^{-1}/h\) 属于 \(T^{-1}h^{-1}\mathcal O\)，但 \(\psi_\omega(x)=\exp(2\pi i/p)\ne1\)。所以 \(\mathfrak c_{\psi_\omega}=h^{-1}\mathcal O\)，且连续性来自核包含开球。
+
+\begin{example}\label{n2:exm:tate-residue-four}
+	导子理想要求整个球都在核里。为了看清这一点，取 \(k=\mathbb F_4=\mathbb F_2(\alpha)\)，其中 \(\alpha^2+\alpha+1=0\)，再置 \(\omega=T\,\mathrm dT\)。若 \(x=\sum a_jT^j\)，乘上 \(T\) 后，原来的 \(a_{-2}\) 就是留数，故 \(\psi_\omega(x)=(-1)^{\operatorname{Tr}(a_{-2})}\)。由于 \(\operatorname{Tr}(1)=0\)，\(x=T^{-2}\) 在核里；由于 \(\operatorname{Tr}(\alpha)=1\)，同一赋值的 \(\alpha T^{-2}\) 给出特征值 \(-1\)。因此整个 \(T^{-2}\mathcal O\) 不能纳入核中，最大的可纳入球是 \(T^{-1}\mathcal O\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1525 行。
+\subsection{自对偶测度}
+\label{n2:subsec:0601:05}
+
+固定非平凡加法特征 \(\psi\)。对可积函数 \(\phi\) 取负号的 Fourier 核，
+\[
+ \widehat\phi(y)=\int_F\phi(x)\overline{\psi(xy)}\,\mathrm dx .
+\]
+若再用同一个 \(\mathrm dx\) 变换一次就对所有测试函数得到 \(x\mapsto\phi(-x)\)，称 \(\mathrm dx\) 为相对于 \(\psi\) 的\term[ziduioucedu]{自对偶测度}[self-dual measure]。
+
+\ProseParagraphBreak
+
+在非 Archimedes 处先对 \(\mathbf1_{\mathcal O}\) 算一次。当 \(y\in\mathfrak c_\psi\) 时，积分为 \(V\)；否则取 \(b\in\mathcal O\) 使 \(\psi(by)\ne1\)，将积分变量平移 \(b\)，原积分乘上一个不等于 \(1\) 的数而保持其值，故为零。这就算出了第一次变换。再变换时，消去整个 \(\pi^c\mathcal O\) 的频率恰为 \(\mathcal O\)，而球 \(\pi^c\mathcal O\) 的体积为 \(Vq^{-c}\)。于是
+\[
+   \widehat{\mathbf1_{\mathcal O}}=V\mathbf1_{\pi^c\mathcal O},\qquad
+   \widehat{\widehat{\mathbf1_{\mathcal O}}}=V^2q^{-c}\mathbf1_{\mathcal O}.
+\]
+要恢复 \(\mathbf1_{\mathcal O}\)，必须有 \(V^2q^{-c}=1\)，即
+\begin{equation}\label{n2:eq:tate-selfdual-ball-volume}
+ \operatorname{vol}_\psi(\mathcal O)=q^{c/2}.
+\end{equation}
+\cref{n2:thm:tate-local-fourier-inversion}将用平移球的变换证明，这个条件已足以使反演对全部测试函数成立。对数域的标准迹特征，\(V=q^{-d/2}\)，其中 \(d=v(\mathfrak D)\)。若把 \(\psi\) 改为 \(\psi_b(x)=\psi(bx)\)，\(b\in F^\times\)，导子理想变为 \(b^{-1}\mathfrak c_\psi\)，故新测度为 \(\|b\|_F^{1/2}\mathrm dx\)。
+
+\ProseParagraphBreak
+
+对上面选定的标准迹特征，在 \(\mathbb R\) 上由\cref{n2:thm:schwartz-inversion}可知自对偶测度为 Lebesgue 测度。在 \(\mathbb C\) 上写 \(x=u+iv,\ y=r+it\)，则 \(\operatorname{Tr}(xy)=2ur-2vt\)。频率坐标 \((r,t)\mapsto(2r,-2t)\) 的 Jacobian 行列式绝对值为 \(4\)。若加法测度为 \(V\,\mathrm du\,\mathrm dv\)，作两次变换时，二维 Fourier 反演给出的额外因子是 \(V^2/4\)。所以复位置必须取 \(2\,\mathrm du\,\mathrm dv\)。这里配对中出现的是 \(xy\)，因此虚部坐标带负号。
+
+\ProseParagraphBreak
+
+这三种标准迹特征的自对偶测度也见\cite[定义~4.7、命题~4.8]{Poonen-Tate}。Poonen 在同一讲义第 4.3 节选取的数域各处标准迹特征与本书的互为共轭。他在变换中直接使用该特征，本书则对所选特征取共轭，故两种标准 Fourier 核相同。

@@ -1,0 +1,119 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 14.1 概形的 Brauer 群
+% 纲要位置：数论计划纲要.md，第 3381 行。
+
+\section{概形的 Brauer 群}
+\label{n3:sec:1401}
+
+实数域上的四元数代数可以随一个参数变化。设 \(t\) 是非零实数，取关系 \(i^2=-1,\ j^2=t,\ ij=-ji\)。在 \(t=1\) 时得到二阶矩阵代数，在 \(t=-1\) 时得到 Hamilton 四元数除代数。只改变了关系中的一个参数，所得 Brauer 类却不同。
+
+\ProseParagraphBreak
+
+先不代入 \(t\)，而把它看作 \(\operatorname{Spec}\mathbb R[t,t^{-1}]\) 上的函数，这些关系便写出一个代数族。本节要给这族代数定义一个 Brauer 类，使得把它拉回任意非零实数所对应的点时，恰好得到上述代入所得的类。
+
+% 纲要位置：数论计划纲要.md，第 3383 行。
+\subsection{Azumaya 代数的 Morita 等价}
+\label{n3:subsec:1401:01}
+
+设 \(X\) 是连通概形，\(n\ge1\)。一个有单位的拟凝聚 \(\mathcal O_X\)-代数 \(\mathcal A\) 若在某个平展覆盖上同构于 \(M_n(\mathcal O)\)，就称为次数 \(n\) 的\term[Azumayadaishu]{Azumaya 代数}[Azumaya algebra]。\footnote{\OriginalHanName{東屋五郎}（\OriginalHanName{あづまや ごろう}，Goro Azumaya，1920--2010），日本数学家，研究局部环上的代数与模。}由局部自由模的忠实平坦下降，\(\mathcal A\) 作为模局部自由，秩为 \(n^2\)。每个点的纤维都是其剩余域上的中心单代数。用平展覆盖允许在点上作有限可分扩域，所以这个条件容许不分裂的纤维。若 \(E\) 是正秩向量丛，则 \(\mathcal E\!\mathit{nd}(E)\) 在 \(E\) 有局部基的每一片上就是矩阵代数，称这样的代数为分裂的 Azumaya 代数。
+
+\ProseParagraphBreak
+
+对 \(X\) 上的两个 Azumaya 代数 \(\mathcal A,\mathcal B\)，若存在正秩向量丛 \(E,F\) 使
+\[
+ \mathcal A\otimes\mathcal E\!\mathit{nd}(E)\ \simeq\
+ \mathcal B\otimes\mathcal E\!\mathit{nd}(F),
+\]
+就称 \(\mathcal A,\mathcal B\) \term[MoritaDengjia]{Morita 等价}[Morita equivalent]。\footnote{\OriginalHanName{森田紀一}（\OriginalHanName{もりた きいち}，Kiiti Morita，1915--1995），日本数学家，研究环的模范畴和一般拓扑。}由于 \(\mathcal E\!\mathit{nd}(E)\otimes\mathcal E\!\mathit{nd}(F)\simeq\mathcal E\!\mathit{nd}(E\otimes F)\)，连续作两次这样的比较可以合成一次，从而有传递性。给等式两边同乘一个 Azumaya 代数也保持等价，故张量积在等价类上诱导交换的乘法，所有 \(\mathcal E\!\mathit{nd}(E)\) 代表单位元。
+
+\ProseParagraphBreak
+
+反代数 \(\mathcal A^{\mathrm{op}}\) 代表 \(\mathcal A\) 的逆元。事实上，左右乘法把 \(\mathcal A\otimes\mathcal A^{\mathrm{op}}\) 映到 \(\mathcal E\!\mathit{nd}(\mathcal A)\)。分裂后，取矩阵单位 \(e_{ij}\)，算子 \(x\mapsto e_{ij}xe_{kl}\) 将 \(e_{jk}\) 送到 \(e_{il}\)，在其余矩阵单位上为零。这些算子恰好是自同态代数的全部矩阵单位，所以该映射在覆盖上、从而在 \(X\) 上都是同构。所得群记为 \(\operatorname{Br}_{\rm Az}(X)\)，以后用加法写其运算。\symidx{\(\operatorname{Br}_{\rm Az}(X)\)：Azumaya 代数的 Morita 等价类群}
+
+% 纲要位置：数论计划纲要.md，第 3384 行。
+\subsection{上同调 Brauer 群}
+\label{n3:subsec:1401:02}
+
+\chapref{n3:ch:11}用取值于单位群层 \(\mathbb G_m\) 的一次余圈描述了线丛。对矩阵代数，过渡同构在局部可由可逆矩阵的共轭作用实现。三个过渡同构相容，实现它们的矩阵却只在相差一个标量的意义下相容。下面将看到，这些标量满足二次余圈关系，因而要考察单位群层的二次上同调。定义
+\[
+       \operatorname{Br}(X)
+       =H^2_{\mathrm{\acute et}}(X,\mathbb G_m)_{\mathrm{tors}},
+\]
+称为 \(X\) 的\term[shangtongdiaoBrauerqun]{上同调 Brauer 群}[cohomological Brauer group]。\footnote{理查德·布劳尔（Richard Dagobert Brauer，1901--1977），生于德国，研究中心单代数及有限群表示。}\symidx{\(\operatorname{Br}(X)\)：概形的上同调 Brauer 群}
+
+\ProseParagraphBreak
+
+这里取有限阶元素。对正则整的 Noether 概形，\(H^2_{\mathrm{\acute et}}(X,\mathbb G_m)\) 已经是挠群，可由它到函数域上同调的单射看出（\cite[命题~6.6.7]{Poonen2017RationalPoints}）。
+
+\ProseParagraphBreak
+
+设正整数 \(m\) 在 \(X\) 上可逆。沿\secref{n3:sec:1105}的平展 Kummer 正合列再往后取一项，就有
+\begin{equation}\label{n3:eq:brauer-kummer-quotient}
+ 0\longrightarrow \operatorname{Pic}(X)/m\operatorname{Pic}(X)
+ \longrightarrow H^2_{\mathrm{\acute et}}(X,\mu_m)
+ \longrightarrow \operatorname{Br}(X)[m]\longrightarrow0 .
+\end{equation}
+左端出现线丛，是因为 \(\mathbb G_m\) 的一次上同调正是 Picard 群。右端是乘 \(m\) 的核，故由 \(H^2(X,\mu_m)\) 计算 \(m\)-挠 Brauer 类时，要把来自线丛的类商掉。
+
+% 纲要位置：数论计划纲要.md，第 3385 行。
+\subsection{矩阵代数的下降余圈}
+\label{n3:subsec:1401:03}
+
+把底缩到足够小的开集后，矩阵代数的自同构可写成一个可逆矩阵的共轭作用。具体地，自同构把标准矩阵单位变成另一组矩阵单位 \(f_{ij}\)。幂等元 \(f_{ii}\) 的像给出自由模的直和分解，\(f_{ij}\) 在第 \(j\) 和第 \(i\) 个直和项间诱导同构，故各项都是线丛。将第一条线丛局部平凡化，取基 \(v_1\)，则 \(v_i=f_{i1}v_1\) 构成整组基，相应换基矩阵的共轭把 \(e_{ij}\) 变成 \(f_{ij}\)。能与所有 \(e_{ij}\) 交换的矩阵只有标量。因此矩阵代数的过渡同构取值于 \(\mathrm{PGL}_n\)，要把它们提升到矩阵，须考察平展群层的中心扩张
+\[
+ 1\longrightarrow\mathbb G_m\longrightarrow\mathrm{GL}_n
+ \longrightarrow\mathrm{PGL}_n\longrightarrow1 .
+\]
+
+这里要固定从代数到上同调的符号。按第一卷定理~14.2.5的证明，为使因子集 \(f\) 给出的交叉积 \(X_f\) 对应于 \([f]\)，对 \(\mathcal A\) 取的是反代数 \(\mathcal A^{\mathrm{op}}\) 的分裂图。若直接用 \(\mathcal A\) 的分裂图作同样的计算，所得的类就相差一个负号。
+
+\begin{proposition}\label{n3:prop:azumaya-boundary}
+ 对连通概形 \(X\)，由上述中心扩张得到单同态 \(\operatorname{Br}_{\rm Az}(X)\hookrightarrow\operatorname{Br}(X)\)。次数为 \(n\) 的代表所确定的类被 \(n\) 消去。
+\end{proposition}
+\begin{proof}
+ 对上述中心扩张，平展上同调给出从 \(H^1(X,\mathrm{PGL}_n)\) 到 \(H^2(X,\mathbb G_m)\) 的连接映射。这里引用 \cite[式~(6.6.16)、定理~6.6.17(i)]{Poonen2017RationalPoints} 的结论，这一构造在 Morita 等价类上给出到 \(H^2(X,\mathbb G_m)\) 的单同态。按本书约定先取反代数，即先在 \(\operatorname{Br}_{\rm Az}(X)\) 中取负，仍为单同态。下面写出局部公式，再证明每个像都是有限阶元素。
+
+ 选取 \(\mathcal A^{\mathrm{op}}\) 的平展分裂图，在第 \(i\) 张图上记分裂同构为 \(\varphi_i:M_n(\mathcal O)\to\mathcal A^{\mathrm{op}}\)。在两图的交叠处，将 \(\varphi_i^{-1}\varphi_j\) 局部写成由 \(g_{ij}\) 共轭。这里的提升未必在整个交叠处存在，以下各式都在能同时选取所需矩阵的细分上计算。三个过渡同构相容，故有唯一单位 \(c_{ijk}\) 使 \(g_{ij}g_{jk}=c_{ijk}g_{ik}\)。在四张图的交叠上，用两种次序乘 \(g_{ij}g_{jk}g_{kl}\)，得到
+ \[
+         c_{ijk}c_{ikl}=c_{jkl}c_{ijl}.
+ \]
+ 换提升 \(g_{ij}\mapsto b_{ij}g_{ij}\) 只使 \(c_{ijk}\) 多出因子 \(b_{ij}b_{jk}/b_{ik}\)。各图换基则只在等式两端作相应的换基，标量不变。这就是连接类的局部余圈公式。
+
+ 作张量积时，提升矩阵可取张量积，两份标量因而相乘。对 \(\mathcal E\!\mathit{nd}(E)\)，其反代数为 \(\mathcal E\!\mathit{nd}(E^\vee)\)，可直接用 \(E^\vee\) 的过渡矩阵，所有标量都等于一。这就从局部公式看出了同态与 Morita 等价的相容性。
+
+ 最后，令 \(h_{ij}=g_{ij}^{\otimes n}/\det(g_{ij})\)。把 \(g_{ij}\) 乘以任一单位，分子和分母都乘上该单位的 \(n\) 次幂，所以 \(h_{ij}\) 在整张交叠上有定义，且 \(h_{ij}h_{jk}=h_{ik}\)。它们黏出一个向量丛，其自同态代数正是 \((\mathcal A^{\mathrm{op}})^{\otimes n}\)。因此 \(n\) 消去 \(\mathcal A\) 的类，像确实落在挠部分中。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3386 行。
+\subsection{Gabber 比较定理}
+\label{n3:subsec:1401:04}
+
+当 \(X\) 是 Noether 概形时，它只有有限多个连通分支，各自既开又闭。允许 Azumaya 代数在不同分支上有不同的次数，逐个分支应用上面的命题，仍得到 \(\operatorname{Br}_{\rm Az}(X)\to\operatorname{Br}(X)\) 的单射。
+
+\ProseParagraphBreak
+
+哪些有限阶上同调类有 Azumaya 代表？这里用到 \term[Gabberbijiaodingli]{Gabber 比较定理}[Gabber's comparison theorem]\footnote{奥费尔·加伯（Ofer Gabber，1958 年生），以色列数学家，研究平展上同调和代数几何中的纯性。}。若 \(X\) 为 Noether 概形且有一条充足线丛，则自然映射
+\[
+                 \operatorname{Br}_{\rm Az}(X)\ \xrightarrow{\ \sim\ }\ \operatorname{Br}(X)
+\]
+是同构。满射性见 \cite[定理~6.6.17(iii)]{Poonen2017RationalPoints}。域上的拟射影概形满足所需条件，仿射 Noether 概形也满足，因为其结构层充足。因此后文对光滑拟射影簇可以先求未分歧的上同调类，再选取 Azumaya 代表来讨论求值。若底概形有奇点，即使有充足线丛，也须保留定义中的挠部分；正规奇异曲面已有整个二次上同调不为挠群的例子，见同书警示~6.6.18(i)。
+
+% 纲要位置：数论计划纲要.md，第 3387 行。
+\subsection{Brauer 类在点上的求值}
+\label{n3:subsec:1401:05}
+
+取 \(X=\operatorname{Spec}K\)，则 Azumaya 代数就是有限维中心单 \(K\)-代数，而向量丛的自同态代数就是矩阵代数。由第一卷式~(14.2)，域上的 Brauer 群可写成 \(H^2(G_K,(K^{\rm sep})^\times)\)，其中 \(G_K=\operatorname{Gal}(K^{\rm sep}/K)\)。这个公式来自对有限 Galois 扩张的相对 Brauer 群取直极限。由\cref{n3:thm:etale-field-galois}，这也是 \(\operatorname{Spec}K\) 的平展上同调。
+
+\ProseParagraphBreak
+
+对 \(k\)-概形 \(X\) 和扩域 \(K/k\)，点 \(P\in X(K)\) 是一条态射 \(\operatorname{Spec}K\to X\)，于是可将 \(\alpha\in\operatorname{Br}(X)\) 拉回为 \(P^*\alpha\in\operatorname{Br}(K)\)。这就是 \(\alpha\) 在 \(P\) 处的值 \(\alpha(P)\)。若 \(\alpha\) 有 Azumaya 代表，这一步就是取代数在 \(P\) 处的纤维。
+
+\begin{example}\label{n3:exm:real-quaternion-family}
+ 令 \(X=\operatorname{Spec}\mathbb R[t,t^{-1}]\)。在 \(\mathcal O_X\) 上以 \(1,i,j,ij\) 为基，取节首的乘法关系。添入复数 \(\mathrm i\) 后，将 \(i,j\) 分别映到
+ \[
+ \begin{pmatrix}\mathrm i&0\\0&-\mathrm i\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&t\\1&0\end{pmatrix}.
+ \]
+ 两个矩阵满足所需关系。因为 \(t\) 可逆，\(1,i\) 张成全部对角矩阵，\(j,ij\) 张成全部反对角矩阵，所以代数在平展覆盖 \(X_{\mathbb C}\) 上成为矩阵代数。在 \(t=a\in\mathbb R^\times\) 处取纤维。由第一卷定理~14.2.8的循环代数范数判据，纤维分裂当且仅当 \(a\) 是非零复数的范数，也就是 \(a>0\)。因此这个 Brauer 类在正半轴上取零值，在负半轴上取 Hamilton 四元数类。
+\end{example}

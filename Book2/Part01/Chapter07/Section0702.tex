@@ -1,0 +1,141 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 7.2 Artin \(L\) 函数的表示论公式
+% 纲要位置：数论计划纲要.md，第 1578 行。
+
+\section{Artin \texorpdfstring{\(L\)}{L} 函数的表示论公式}
+\label{n2:sec:0702}
+
+\hyperref[n2:sec:0701]{上一节}将二次扩张的 \(\zeta_E\) 分成底域的 \(\zeta_K\) 与一个一维 \(L\) 函数。如果中间域的次数较大，一个底域素理想上方可能有多个不同剩余次数的素理想。怎样用底域上的同一个行列式记录它们各自的因子？
+
+\ProseParagraphBreak
+
+设 \(E/K\) 是数域的有限 Galois 扩张，\(G=\operatorname{Gal}(E/K)\)。取中间域 \(M=E^H\)，其中 \(H=\operatorname{Gal}(E/M)\)。对 \(H\) 的平凡表示，\(K\) 的有限位置 \(v\) 上方每个 \(u\) 都贡献因子 \((1-q_u^{-s})^{-1}\)。为了将它们合并，把 \(M\) 到 \(E\) 的各个 \(K\)-嵌入列出来。每个嵌入都能延拓到 \(G\) 中的元素，两个元素在 \(M\) 上相同恰好意味着它们属于同一左陪集，所以 \(gH\mapsto g|_M\) 给出陪集与嵌入的对应。取 \(E\) 中的 \(w\mid v\)，分解群 \(D_w\) 把这些陪集分成轨道，每个轨道对应一个 \(u\mid v\)。对 \(H\) 的一般表示，可在每个陪集上放一份表示空间，再把陪集的置换与这些空间上的作用合起来，得到诱导表示。
+
+% 纲要位置：数论计划纲要.md，第 1580 行。
+\subsection{直和的乘积公式}
+\label{n2:subsec:0702:01}
+
+若 \(V_1,V_2\) 是 \(G\) 的有限维复表示，在有限位置 \(v\) 取 \(w\mid v\)，记 \(I_w\) 为惯性群。直和中一个向量 \((x_1,x_2)\) 被 \(I_w\) 固定，当且仅当每个分量都被 \(I_w\) 固定。因此
+\((V_1\oplus V_2)^{I_w}=V_1^{I_w}\oplus V_2^{I_w}\)。算术 Frobenius 在右边保持两个直和项，它的矩阵分块对角，故
+\begin{equation}\label{n2:eq:artin-direct-sum}
+ \begin{aligned}
+ P_v(V_1\oplus V_2,T)&=P_v(V_1,T)P_v(V_2,T),\\
+ L_K(s,V_1\oplus V_2)&=L_K(s,V_1)L_K(s,V_2)\qquad(\Re s>1).
+ \end{aligned}
+\end{equation}
+第二式是第一式在 \(T=q_v^{-s}\) 处取倒数，再对所有有限位置相乘的结果。绝对收敛允许这样归组。特别地，某个不可约直和项出现 \(m\) 次，它的 \(L\) 函数就出现 \(m\) 次。
+
+% 纲要位置：数论计划纲要.md，第 1581 行。
+\subsection{诱导表示的惯性不变量}
+\label{n2:subsec:0702:02}
+
+写 \(H=\operatorname{Gal}(E/M)\)，给定 \(H\) 的有限维复表示 \(W\)。它的\term[youdaobiaoshi]{诱导表示}[induced representation]是
+\[
+ \operatorname{Ind}_H^G W=\mathbb C[G]\otimes_{\mathbb C[H]}W,
+ \qquad gh\otimes b=g\otimes hb .
+\]
+这里 \(g\in G,\ h\in H,\ b\in W\)，\(G\) 乘在张量的左端。选定左陪集代表后，这个向量空间就是各份 \(g\otimes W\) 的直和，每个陪集一份。换掉陪集代表时，关系 \(gh\otimes b=g\otimes hb\) 给出对应的坐标变化。具体说，若 \(y\in G,\ yg=g'h\)，其中 \(g'\) 是所选的代表而 \(h\in H\)，则 \(y\) 将 \(g\otimes b\) 送到 \(g'\otimes hb\)。
+
+\ProseParagraphBreak
+
+固定 \(v\) 及 \(E\) 中的 \(w\mid v\)，简记 \(D=D_w,\ I=I_w\)。\(D\) 在 \(G/H\) 上的轨道由双陪集 \(D\backslash G/H\) 标记；\(gH\) 所在的轨道对应于 \(M\) 中的位置 \(u=(g^{-1}w)|_M\)。事实上，左乘 \(D\) 保持 \(w\)，右乘 \(H\) 在限制到 \(M\) 后不改变位置。若 \(g^{-1}w\) 与 \(g'^{-1}w\) 在 \(M\) 上给出同一个 \(u\)，则因 \(E/M\) 是 Galois 扩张，\(H\) 在 \(u\) 的所有延拓上传递，可取 \(h\in H\)，使 \(g'^{-1}w=hg^{-1}w\)。于是 \(g'hg^{-1}\) 固定 \(w\)，即 \(g'\in DgH\)。反过来，每个 \(u\mid v\) 都能延拓到 \(E\)，又因 \(G\) 在 \(v\) 的延拓上传递，这个对应是双射。
+
+\ProseParagraphBreak
+
+在 \(gH\) 处的稳定子为 \(J=D\cap gHg^{-1}\)。用 \(j\cdot b=(g^{-1}jg)b\) 使 \(W\) 成为 \(J\) 的表示，记作 \(W_g\)。该轨道的直和项作为 \(D\) 的表示是 \(\operatorname{Ind}_J^D W_g\)：映射 \(d\otimes b\mapsto dg\otimes b\) 保持张量关系，并且在两端由 \(D/J\) 标记的各份空间上一一对应。这样只须计算一个轨道上的惯性不变量。以下引理把这一步归结到循环群 \(D/I\)。
+
+\begin{lemma}\label{n2:lem:artin-induced-invariants}
+  设 \(D\) 是有限群，\(I\) 是其正规子群，\(J\le D\)，\(U\) 是 \(J\) 的有限维复表示。置 \(\bar D=D/I,\ \bar J=JI/I\)。则作为 \(\bar D\) 的表示有
+  \[
+   (\operatorname{Ind}_J^D U)^I
+       \simeq \operatorname{Ind}_{\bar J}^{\bar D}(U^{J\cap I}).
+  \]
+  右端的 \(\bar J\) 通过 \(J/(J\cap I)\) 作用。
+\end{lemma}
+\begin{proof}
+  对 \(D\) 的任一复表示 \(Y\)，把所有 \(iy-y\)（\(i\in I,\ y\in Y\)）张成的子空间除掉，所得商记为 \(Y_I\)。对 \(I\) 取平均，令 \(P(y)=|I|^{-1}\sum_{i\in I}iy\)。左乘任何 \(i_0\in I\) 只会置换求和项，故 \(P(y)\in Y^I\)；同样由右乘置换可知 \(P(i_0y)=P(y)\)，所以 \(P\) 能在商上定义。各个 \(iy\) 在商中都与 \(y\) 同类，因而 \(P(y)\) 也与 \(y\) 同类。又因 \(P\) 在 \(Y^I\) 上为恒等，它在商上诱导的映射与自然映射 \(Y^I\to Y_I\) 互逆。由于 \(I\) 正规，这个同构与 \(D/I\) 的作用相容。
+
+  取 \(Y=\mathbb C[D]\otimes_{\mathbb C[J]}U\)。在 \(Y_I\) 中，张量 \(d\otimes b\) 的首项只依赖于 \(\bar d\in\bar D\)。若 \(j\in J\cap I\)，则 \(d\otimes jb=dj\otimes b=(djd^{-1})d\otimes b\) 与 \(d\otimes b\) 在商中相等，故第二项只依赖于 \(b\) 在 \(U_{J\cap I}\) 中的类。具体地，将 \(d\otimes b\) 送到 \(\bar d\otimes\bar b\)，得到从 \(Y_I\) 到 \(\mathbb C[\bar D]\otimes_{\mathbb C[\bar J]}U_{J\cap I}\) 的映射。反过来，任取 \(\bar d,\bar b\) 的提升 \(d,b\)，所得类由刚才的两条关系保证与提升无关；余下的张量关系正是 \(dj\otimes b=d\otimes jb\)。这两个映射互逆。最后对 \(J\cap I\) 同样作平均，得 \(U_{J\cap I}\simeq U^{J\cap I}\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1582 行。
+\subsection{Artin \texorpdfstring{\(L\)}{L} 函数的诱导公式}
+\label{n2:subsec:0702:03}
+
+\begin{theorem}\label{n2:thm:artin-induction}
+  设 \(E/K\) 是数域的有限 Galois 扩张，群为 \(G\)。对 \(H\le G\)，置 \(M=E^H\)，令 \(W\) 为 \(H\) 的有限维复表示。对 \(K\) 的每个有限位置 \(v\)，有多项式恒等式
+  \begin{equation}\label{n2:eq:artin-induced-polynomial}
+     P_v(\operatorname{Ind}_H^G W,T)
+        =\prod_{u\mid v}P_u(W,T^{f(u/v)}),
+     \qquad f(u/v)=[k_u:k_v].
+  \end{equation}
+  乘积遍历 \(M\) 中 \(v\) 上方的所有位置。因此
+  \begin{equation}\label{n2:eq:artin-induction}
+    L_K(s,\operatorname{Ind}_H^G W)=L_M(s,W)\qquad(\Re s>1).
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  固定 \(u\mid v\)，用\hyperref[n2:subsec:0702:02]{上一小节}的 \(g,J,W_g\) 描述对应的轨道。经 \(g^{-1}\) 共轭后，\(J\) 与 \(J\cap I\) 分别成为 \(E/M\) 在 \(g^{-1}w\) 处的分解群和惯性群。由第一卷第~5.6.2~小节的分解群正合列，\(\bar D\) 同构于 \(\operatorname{Gal}(k_w/k_v)\)，而 \(\bar J\) 对应于固定 \(g(k_u)\) 的子群 \(\operatorname{Gal}(k_w/g(k_u))\)。因此 \(\bar J\) 的指数正是剩余次数 \(f=[k_u:k_v]\)。若 \(t\) 是 \(\bar D\) 中的算术 Frobenius，则 \(t^f\) 生成 \(\bar J\)，在 \(k_w\) 上作 \(q_v^f=q_u\) 次幂。在 \(J\) 中取 \(t^f\) 的任一提升，用 \(g^{-1}\) 共轭，就得到 \(u\) 处算术 Frobenius 的一个提升。
+
+  由\cref{n2:lem:artin-induced-invariants}，该轨道的惯性不变量是从 \(\bar J\) 到 \(\bar D=\langle t\rangle\) 诱导 \(U=W_g^{J\cap I}\) 所得的空间。取陪集代表 \(1,t,\ldots,t^{f-1}\)。乘 \(t\) 依次将 \(t^j\otimes U\) 送到下一项，最后将 \(t^{f-1}\otimes b\) 送回 \(1\otimes t^f b\)。令 \(A=t^f|_U\)。它有有限阶，故有一组特征向量。对特征值为 \(\lambda\) 的基向量 \(b\)，向量 \(1\otimes b,t\otimes b,\ldots,t^{f-1}\otimes b\) 张成一个循环块。它们线性无关，而 \(t^f\otimes b=\lambda(1\otimes b)\)，故在此块上 \(t\) 的最小多项式为 \(X^f-\lambda\)。它的次数等于块的维数，因而也是特征多项式。所以该块对 \(\det(1-Tt)\) 的贡献为 \(1-\lambda T^f\)。遍历 \(U\) 的一组特征基，所得乘积为 \(\det(1-T^f A\mid U)=P_u(W,T^f)\)，\(U=0\) 时为 \(1\)。
+
+  将各个双陪集的行列式相乘得到式\eqref{n2:eq:artin-induced-polynomial}。代入 \(T=q_v^{-s}\) 时 \(T^f=q_u^{-s}\)，故取倒数并按 \(v\) 遍历所有有限处即得式\eqref{n2:eq:artin-induction}。其中惯性群可以非平凡，等式也包括分歧位置。
+\end{proof}
+
+\begin{example}\label{n2:exm:artin-twisted-cycle}
+  设某个无分歧局部塔的分解群由算术 Frobenius \(t\) 生成，阶为 \(6\)，中间域对应子群 \(\langle t^2\rangle\)。在该子群上取一维特征，将 \(t^2\) 送到 \(\omega=e^{2\pi i/3}\)。在诱导空间的一组基 \(b,tb\) 上，\(t\) 将两者分别送到 \(tb,\omega b\)，故局部多项式为 \(1-\omega T^2\)。这里二次幂来自中间剩余次数，系数 \(\omega\) 则保留了中间域自己的 Frobenius 作用。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1583 行。
+\subsection{置换表示与中间域的 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数}
+\label{n2:subsec:0702:04}
+
+对 \(H\) 的平凡表示 \(\mathbf1_H\)，诱导表示在各陪集上取一维空间，\(G\) 只置换其基，故 \(\operatorname{Ind}_H^G\mathbf1_H=\mathbb C[G/H]\)。对于分歧处，惯性不变量由 \(I\) 的各轨道的基向量之和张成；在这些和上，Frobenius 的每个循环对应于一个 \(u\mid v\)，循环长度为 \(f(u/v)\)。因此 \(P_v(\mathbb C[G/H],T)=\prod_{u\mid v}(1-T^{f(u/v)})\)。
+
+\begin{corollary}\label{n2:cor:artin-permutation-zeta}
+  设 \(E/K\) 是 Galois 群为 \(G\) 的有限 Galois 数域扩张，\(H\le G\)，\(M=E^H\)。则在 \(\Re s>1\) 有
+  \[
+   L_K(s,\mathbb C[G/H])=\zeta_M(s).
+  \]
+  以 \(\operatorname{Irr}(G)\) 表示不可约复表示的同构类集，则
+  \begin{equation}\label{n2:eq:artin-regular-zeta}
+    \zeta_E(s)=\prod_{\rho\in\operatorname{Irr}(G)}L_K(s,\rho)^{\dim\rho}.
+  \end{equation}
+\end{corollary}
+\begin{proof}
+  平凡表示在 \(M\) 的每个有限位置都给出因子 \((1-q_u^{-s})^{-1}\)，由\cref{n2:thm:artin-induction}即得第一式。当 \(H=\{1\}\) 时，陪集表示成为左正则表示 \(\mathbb C[G]\)。不可约表示 \(\rho\) 在其中的重数为 \(\dim\rho\)。事实上，\(G\)-线性映射 \(\mathbb C[G]\to\rho\) 由单位元的像唯一决定，该像可以是任意向量，因此映射空间维数为 \(\dim\rho\)。另一方面，把 \(\mathbb C[G]\) 分解为不可约表示的直和。由\secref{n2:sec:0701}，从任一直和项到 \(\rho\) 的同态空间仅在该项同构于 \(\rho\) 时非零，此时维数为 \(1\)。所以总维数恰好等于 \(\rho\) 的重数。对正则表示的分解用式\eqref{n2:eq:artin-direct-sum}即得第二式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1584 行。
+\subsection{非 Galois 三次域的 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 分解}
+\label{n2:subsec:0702:05}
+
+令 \(\alpha=\sqrt[3]{2}\)，\(M=\mathbb Q(\alpha)\)，\(E=\mathbb Q(\alpha,\zeta_3)\)，其中 \(\zeta_3=e^{2\pi i/3}\)。多项式 \(X^3-2\) 在 \(2\) 处是 Eisenstein 多项式，因此 \(M\) 是三次域；又因 \(M\) 在这一个嵌入下包含于 \(\mathbb R\)，添入 \(\zeta_3\) 后次数增为 \(6\)。于是 \(E\) 是分裂域，Galois 群在三个根上忠实作用，必为 \(S_3\)。记 \(\epsilon\) 为符号表示，\(F=E^{A_3}=\mathbb Q(\sqrt{-3})\)。最后一个等号可由根差的乘积得到：这个乘积在换位下变号，平方为判别式 \(-108\)。
+
+\ProseParagraphBreak
+
+在三个根的置换表示中，常向量张成平凡直线，补空间
+\[
+ V=\{(x_1,x_2,x_3)\in\mathbb C^3:x_1+x_2+x_3=0\}
+\]
+称为 \(S_3\) 的标准表示。三循环在 \(V\) 上的两个特征值为 \(\zeta_3,\zeta_3^2\)；换位将三循环共轭成其逆，因此交换两条特征直线。所以 \(V\) 不存在不变直线，是二维不可约表示。平凡表示、\(\epsilon\) 和 \(V\) 的维数平方和为 \(6\)，由正则表示的重数公式已列尽所有不可约表示。根 \(\alpha\) 的稳定子是 \(\operatorname{Gal}(E/M)\)，它的三个陪集对应三个根，给出置换表示 \(\mathbf1\oplus V\)。\(A_3\) 的两个陪集给出 \(\mathbf1\oplus\epsilon\)，因为两个基向量之差在换位下变号。再用 \(S_3\) 自身的正则表示，就得到
+\begin{equation}\label{n2:eq:artin-s3-zeta}
+ \begin{aligned}
+ \zeta_M(s)&=\zeta(s)L_{\mathbb Q}(s,V),&
+ \zeta_F(s)&=\zeta(s)L_{\mathbb Q}(s,\epsilon),\\
+ \zeta_E(s)&=\zeta(s)L_{\mathbb Q}(s,\epsilon)L_{\mathbb Q}(s,V)^2 .
+ \end{aligned}
+\end{equation}
+这里 \(M/\mathbb Q\) 虽非 Galois，根的置换表示仍给出了它的全部 Euler 因子。
+
+\begin{example}\label{n2:exm:artin-cuberoot-splitting}
+  要比较三次式的三种分解型，从章首的模 \(5\)、模 \(7\) 例子出发，再找一个三根全都落在底域中的素数。取 \(p\nmid6\) 时，三个根模 \(p\) 互异且惯性群平凡，Frobenius 的循环长度由模 \(p\) 的不可约因子次数给出，见第一卷第~21.1.1~小节。模 \(5\) 的唯一根是 \(3\)，故因子次数为 \(1,2\)；模 \(7\) 没有根，故只有一个三次因子。由 \(4^3-2=2\cdot31\) 可取 \(p=31\)；又因 \(5^3\equiv1\pmod{31}\)，将根 \(4\) 依次乘以 \(1,5,5^2\)，就得到三个不同的根 \(4,20,7\)。在三维置换空间上，每个长为 \(d\) 的循环给出 \(1-T^d\)。除去常向量的 \(1-T\)，就得到
+  \[
+   P_5(V,T)=1-T^2,\qquad
+   P_7(V,T)=1+T+T^2,\qquad
+   P_{31}(V,T)=(1-T)^2 .
+  \]
+  例如在 \(p=7\) 处，\((1-T)(1+T+T^2)=1-T^3\)，正好对应 \(M\) 中 \(7\) 上方的唯一素理想，其剩余次数为 \(3\)。
+
+  在 \(p=2\) 处，\(\mathbb Q_2(\alpha)/\mathbb Q_2\) 是 Eisenstein 多项式给出的全分歧三次扩张，\(\mathbb Q_2(\zeta_3)\) 则由模 \(2\) 不可约的 \(X^2+X+1\) 给出无分歧二次扩张。局部合成域的分歧指数被 \(3\) 整除，剩余次数被 \(2\) 整除，次数又至多为 \(6\)，故 \(e=3,\ f=2,\ D=S_3,\ I=A_3\)。三循环在 \(V\) 上没有特征值 \(1\)，故 \(V^I=0\)，而 \(\epsilon\) 在 \(I\) 上平凡，Frobenius 在其上取 \(-1\)。式\eqref{n2:eq:artin-s3-zeta}第三式右边在此处的因子为 \((1-T)^{-1}(1+T)^{-1}=(1-T^2)^{-1}\)，与 \(E\) 中唯一的剩余次数为 \(2\) 的素理想相合。
+\end{example}

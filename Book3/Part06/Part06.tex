@@ -1,0 +1,44 @@
+% !TeX root = ../Book3.tex
+% 纲要标题：# 第六编　\(p\) 进算术几何
+% 纲要位置：数论计划纲要.md，第 3789 行。
+
+\BookPart{\texorpdfstring{\(p\)}{\detokenize{p}} 进算术几何}{n3:part:06}
+\BookPartGuide
+
+给定 \(q\in\mathbb Q_5^\times\)，设 \(n=v_5(q)>0\)。由 Tate 统一化，\(E_q(\mathbb Q_5)\) 中的点可用非零五进数 \(z\) 表示，\(z\) 和 \(qz\) 代表同一点。乘以 \(q\) 使赋值增加 \(n\)，所以有理点的赋值只给出模 \(n\) 的整数标号。若要把这些标号连成一个圆，须在解析乘法群上把每个正实数半径对应的 Gauss 点也考虑进来。这些点的赋值坐标遍历整条实直线，按平移 \(n\) 取商，便得到周长为 \(n\) 的圆。
+
+\ProseParagraphBreak
+
+这个圆能否确定原来的椭圆曲线？把 \(q=25\) 换成 \(q=50\)，周长还是二，但 \(j\) 展开中首项 \(1/q\) 的差为 \(1/50\)，赋值为 \(-2\)，而余项之差的赋值至少为二。所以两条曲线的 \(j\) 值不同。
+
+\ProseParagraphBreak
+
+\chapref{n3:ch:24}把半稳定形式模型的几何特殊纤维的各个不可约分量记作顶点，再沿结点上方圆环的半径变化，把顶点连接起来。\cref{n3:exm:tate-equal-length-distinct-j}中的两条曲线正可用来检验这张图保留了什么。\chapref{n3:ch:25}沿用\chapref{n3:ch:06}的 Tate 统一化，在 \(\mathbb Q_p\) 上取 \(q=p^m\)（\(m\) 为正整数），利用相容的 \(p^r\) 次单位根和 \(q\) 的 \(p^r\) 次方根，写出协变 Tate 模上的 Galois 作用。扩张系数到半稳定周期环后，可以找到两个独立的不变向量，单值算子把其中一个送到另一个的 \(m\) 倍。这就解释了为什么这条曲线给出半稳定而非晶体的表示。
+
+\ProseParagraphBreak
+
+一个二维剩余表示已知来自模形式。怎样判断它的某个特征零提升也来自模形式？\chapref{n3:ch:26}固定行列式和各处分歧条件，用形变环记录允许的形变，用 Hecke 代数记录模形式的本征值。\secref{n3:sec:2605}在最小形变定理的假设下，引入辅助素数，比对各层的模，再回到原层证明两个环同构。
+
+\ProseParagraphBreak
+
+关心 Fermat 方程的读者可以先读\chapref{n3:ch:27}。假设对某个素数 \(p\ge5\)，方程 \(x^p+y^p=z^p\) 有一组使 \(xyz\ne0\) 的整数解。将它化为本原解后，便能构造一条半稳定的 Frey 曲线。半稳定模性定理先给出权二新形式，Ribet 降层定理则说明同一个模 \(p\) 表示还须来自层二的权二尖点形式。可是这个空间为零。回读\chapref{n3:ch:26}时，可以据此区分模性提升与降层在证明里各解决的一个问题。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n3:ch:23}{模形式的 Galois 表示}\arrow[r] & \BookGuideChapter*{n3:ch:26}{Taylor--Wiles 方法}\arrow[r] & \BookGuideChapter*{n3:ch:27}{Fermat 方程的模方法} \\
+	\BookGuideChapter*{n3:ch:24}{形式模型与解析空间}\arrow[r] & \BookGuideChapter*{n3:ch:28}{\(p\) 进模形式} & \BookGuideChapter*{n3:ch:25}{\(p\) 进 Hodge 理论}\arrow[u]
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\secref{n3:sec:2701}用形变环与 Hecke 代数的同构，\secref{n3:sec:2702}还要用单位 Kummer 类的有限平坦模型。若要定义过收敛形式，可先回看\secref{n3:sec:2402}的 Tate 代数。
+
+\ProseParagraphBreak
+
+\chapref{n3:ch:28}考察模形式的权怎样在 \(p\) 进意义下变化。层十一、平凡特征的权二归一化新形式在素数五处有 Hecke 多项式 \(X^2-X+5\)，选取其中为五进单位的根，便得到普通稳定化，见\cref{n3:exm:ordinary-stabilization-eleven}。Hida 家族研究普通本征值随权的变化。追踪正斜率时，先在较大的解析邻域上定义过收敛形式，再用 Fredholm 级数找出有限斜率。
+
+\input{Part06/Chapter24/Chapter24}
+\input{Part06/Chapter25/Chapter25}
+\input{Part06/Chapter26/Chapter26}
+\input{Part06/Chapter27/Chapter27}
+\input{Part06/Chapter28/Chapter28}

@@ -1,0 +1,111 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 34.2 Drinfeld 模的扭点
+
+\section{Drinfeld 模的扭点}
+\label{n3:sec:3402}
+
+\hyperref[n3:sec:3401]{上一节}在无穷处用 Carlitz 指数写出了扭点。若要算一个有限素处的 Frobenius 怎样置换这些点，可以先把扭点方程约化。只要不同的根约化后仍不同，比较在剩余域里的根就足以辨认原来的扭点。我们先按系数环的素理想幂组织扭点，再找出使方程约化后仍可分的条件。
+
+\subsection{素理想幂扭点}
+\label{n3:subsec:3402:01}
+
+沿用\hyperref[n3:sec:3401]{上一节}的系数环 \(A\)，设 \(\phi\) 是 \(A\)-域 \(L\) 上秩为 \(r\) 的 Drinfeld 模，结构映射为 \(\gamma\)，\(\mathfrak p=\ker\gamma\)。在代数闭包 \(\bar L\) 中，对非零理想 \(J\subset A\) 记
+\[
+ \phi[J](\bar L)\coloneqq
+    \{x\in\bar L:\phi_a(x)=0\ \text{对每个}\ a\in J\}.
+\]
+这些点构成一个 \(A/J\)-模，因为所有 \(\phi_b\) 都与 \(\phi_a\) 交换。若 \(J=(a)\) 是主理想，只需解一个方程 \(\phi_a(x)=0\)。方程所定义的有限群概形与它的几何点集应加以区分。例如在特征理想 \((T)\) 处，Carlitz 模的 \(\bar C_T(X)=X^q\)，其核由 \(\operatorname{Spec}L[X]/(X^q)\) 表示，群概形的秩为 \(q\)，几何点却只有零点。
+
+\begin{proposition}\label{n3:prop:drinfeld-prime-power-torsion}
+ 设 \(\mathfrak l\) 是 \(A\) 中不同于 \(\mathfrak p\) 的非零素理想，\(e\ge1\)。则全部 \(\mathfrak l^e\)-扭点都定义在可分闭包 \(L^{\rm sep}\) 中，并且
+ \[
+          \phi[\mathfrak l^e](L^{\rm sep})
+                   \simeq (A/\mathfrak l^e)^r
+ \]
+ 为 \(A\)-模同构。
+\end{proposition}
+\begin{proof}
+ 给 \(D=\bar L\) 的加法群配上 \(\phi\) 的作用。对每个 \(0\ne a\in A\)，方程 \(\phi_a(y)=x\) 在 \(\bar L\) 中总有解，所以 \(D\) 可除。取全部被某个 \(\mathfrak l\) 幂消去的点组成 \(D_{\mathfrak l}\)。对这样的点，每个 \(\mathfrak l\) 外的元素 \(b\) 都可逆地作用，因为可模一个消去该点的 \(\mathfrak l\) 幂求出 \(b\) 的逆元。因此 \(D_{\mathfrak l}\) 带有局部环 \(A_{\mathfrak l}^{\rm loc}\) 的作用，这里暂用上标 \({\rm loc}\) 表示局部化。
+
+ 取 \(u\in\mathfrak l\setminus\mathfrak l^2\)，它生成该局部环的极大理想。给定 \(x\in D[\mathfrak l^e]\)，在 \(D\) 中解出 \(\phi_u(y)=x\)。理想 \((u)\mathfrak l^e\) 消去 \(y\)。将此理想分解，按中国剩余定理把 \(y\) 分成 \(\mathfrak l\) 幂扭点和其余素理想幂扭点。由于 \(x\) 只有 \(\mathfrak l\) 分量，取 \(y\) 的 \(\mathfrak l\) 分量仍映到 \(x\)，而它被 \(\mathfrak l^{e+1}\) 消去。因此乘以 \(u\) 从第 \(e+1\) 层满射到第 \(e\) 层，其核恰是第一层。
+
+ 记第一层在 \(A/\mathfrak l\) 上的维数为 \(s\)。这个维数有限，因为它的点都满足任一非零 \(a\in\mathfrak l\) 所给的多项式方程。将第一层的一组基逐层提升至第 \(e\) 层，得到 \(x_1,\ldots,x_s\)，使得 \(u^{e-1}x_i\) 构成第一层的基，这里乘法指 \(\phi\) 作用。若有模 \(\mathfrak l^e\) 的非平凡关系，先把各系数提出最小的公共幂 \(u^j\)，其中 \(0\le j<e\)，再把原关系乘以 \(u^{e-1-j}\)。所得关系只涉及第一层的一组基，且除以 \(u^j\) 后至少有一个系数在 \(A/\mathfrak l\) 中非零，矛盾。由前述满射及其核，第 \(e\) 层的基数恰为 \(\#(A/\mathfrak l)^{es}\)，故这些点生成全层。
+
+ 最后确定 \(s\)。由第一卷第~20.3.2~小节中次数零除子类群的有限性，去掉一个闭点得到的 \(A\) 的理想类群有限：次数零类群有限，次数方向再模去该点的次数后也有限。因此有 \(h\ge1\) 使 \(\mathfrak l^h=(a)\)。因 \(\mathfrak l\ne\mathfrak p\)，有 \(\gamma(a)\ne0\)。方程 \(\phi_a(X)=0\) 的导数为 \(\gamma(a)\)，普通次数为 \(\#(A/(a))^r\)，所以第 \(h\) 层的点数也是 \(\#(A/\mathfrak l)^{hr}\)。比较得 \(s=r\)。对任意 \(e\) 可取 \(kh\ge e\)，第 \(e\) 层都在可分多项式 \(\phi_{a^k}\) 的根中，遂已定义在 \(L^{\rm sep}\) 上。这一论证也适用于 \(\mathfrak l\) 本身非主的情形。\cite[引理~3.12、命题~3.13]{Poonen2022Drinfeld}
+\end{proof}
+
+\subsection{Tate 模}
+\label{n3:subsec:3402:02}
+
+仍取 \(\mathfrak l\ne\mathfrak p\)。记 \(A_{\mathfrak l}\coloneqq\varprojlim_e A/\mathfrak l^e\) 为完备化，\(K_{\mathfrak l}=\operatorname{Frac}A_{\mathfrak l}\)。把所有层放在一起，得到协变的\term[DrinfeldTatemo]{Drinfeld 模的 Tate 模}[Tate module of a Drinfeld module]
+\[
+ T_{\mathfrak l}(\phi)\coloneqq
+ \operatorname{Hom}_A(K_{\mathfrak l}/A_{\mathfrak l},\phi(L^{\rm sep})),
+\]
+其中 \(\phi(L^{\rm sep})\) 表示带 \(\phi\) 作用的加法群。固定上面的局部参数 \(u\)，把同态依次作用在 \(u^{-e}+A_{\mathfrak l}\) 上，得到扭点列 \((x_e)\)，满足 \(\phi_u(x_{e+1})=x_e\)。反过来，用 \(x_e\) 作 \(u^{-e}+A_{\mathfrak l}\) 的像就能恢复同态，因为 \(u^{-e}A_{\mathfrak l}/A_{\mathfrak l}\simeq A/\mathfrak l^e\)，而这些循环模的并是整个商。由前一证明逐层提升一组基，即得 \(T_{\mathfrak l}(\phi)\simeq A_{\mathfrak l}^r\)。改取局部参数会改写这一列的坐标，同态模本身已由上式确定。\cite[第~3.8~节]{Poonen2022Drinfeld}
+\symidx{\(T_{\mathfrak l}(\phi)\)：Drinfeld 模的协变 Tate 模}
+
+\ProseParagraphBreak
+
+因为每个 \(\phi_a\) 的系数属于 \(L\)，绝对 Galois 群 \(G_L\) 的作用与层间映射交换。选一组基后，便有表示 \(\rho_{\phi,\mathfrak l}:G_L\to\operatorname{GL}_r(A_{\mathfrak l})\)。第 \(e\) 层只有有限多个可分点，添入其坐标所得扩张是有限 Galois 扩张。固定该层的子群因而是开子群。目标群的单位元可取各个模 \(\mathfrak l^e\) 的同余子群为邻域基，这就证明了表示的连续性。
+
+\subsection{好约化处的 Frobenius}
+\label{n3:subsec:3402:03}
+
+先取 \(A=\mathbb F_q[T]\)。设 \(L\) 为完备离散赋值域，赋值环为 \(R\)，剩余域为有限域 \(k\)，且 \(\gamma(T)\in R\)。若经过一个定义在 \(L\) 上的坐标变换 \(x\mapsto bx\) 后，\(\phi_T\) 的所有系数都在 \(R\) 中，最高项的系数为单位，就称 \(\phi\) 在此处有\term[Drinfeldhaoyuehua]{好约化}[good reduction of a Drinfeld module]。选定这样的模型，模极大理想便得到同秩的 \(\bar\phi/k\)。剩余结构映射 \(A\to k\) 的核记为 \(\mathfrak q\)，它和 \(L\) 自身的特征理想可以不同。\cite[第~4.1--4.2~节]{Poonen2022Drinfeld}
+
+\begin{proposition}\label{n3:prop:drinfeld-unramified-tate}
+ 在上述好约化模型中，取首一不可约 \(P\) 满足 \((P)\ne\mathfrak q\)。对每个 \(e\ge1\)，约化诱导同构
+ \[
+       \phi[P^e](L^{\rm sep})\ \longrightarrow\
+                     \bar\phi[P^e](\bar k).
+ \]
+ 惯性群在 \(T_{(P)}(\phi)\) 上作用平凡。算术 Frobenius 在每一层通过约化对应于 \(z\mapsto z^{\#k}\)。
+\end{proposition}
+\begin{proof}
+ \(\phi_{P^e}\) 的系数均在 \(R\) 中，其最高系数和导数 \(\gamma(P)^e\) 都是单位。除以最高系数得到首一多项式，故所有根都整。约化多项式仍有原来的次数且根互异。把含全部剩余根的有限剩余域扩张提升为 \(L\) 的有限未分歧扩张，Hensel 引理将每个剩余根唯一提升为原多项式的根。两侧的 \(A\) 作用与约化相容，这就证明了同构。上述提升都在未分歧扩张中，惯性群固定它们；任一算术 Frobenius 的提升与 \(\#k\) 次幂在剩余域上一致，唯一性确定了它对扭点的作用。逐层取逆极限即得结论。
+\end{proof}
+
+\newpage
+\begin{example}\label{n3:exm:drinfeld-quadratic-frobenius}
+ 取 \(q=3\)，在 \(\mathbb F_3(T)\) 上令 \(\phi_T=T+\tau^2\)。在素处 \((T)\) 约化后，\(\bar\phi_T=\tau^2\)，算术 Frobenius 作用为 \(\Pi=\tau\)。对 \(P=T+1\)，第一层扭点满足 \(x^9+x=0\)，所以 \(\Pi^2=-1\) 在这一层成立。在二维 \(\mathbb F_3\) 空间上，\(Z^2+1\) 没有一次因子，故它就是 \(\Pi\) 的特征多项式，且 \(\Pi\) 的阶恰为四。更高层仍有 \(\Pi^2=\bar\phi_T\)，右端是系数环中的 \(T\) 通过 Drinfeld 模给出的作用，尽管剩余结构映射把 \(T\) 送到零。在 \(A_{(T+1)}\) 上，\(Z^2-T\) 的约化正是 \(Z^2+1\)，所以它在分式域上不可约。由二维性，整个有理 Tate 模上 \(\Pi\) 的特征多项式为 \(Z^2-T\)。
+\end{example}
+
+\subsection{Carlitz 扩张的互反律}
+\label{n3:subsec:3402:04}
+
+回到 \(K=\mathbb F_q(T)\) 上的 Carlitz 模 \(C\)。取非常数的首一 \(M\in A\)，记 \(K_M=K(C[M])\) 为添入全部 \(M\)-扭点的域。第一卷定理~20.5.3 已在 \(M\) 为素多项式时从 Eisenstein 判别法算出扩张次数。对一般模数，可以直接让模 \(M\) 的每个可逆剩余类都出现在 Galois 群的像中。
+
+\begin{theorem}[Carlitz 扩张的互反律]\label{n3:thm:drinfeld-carlitz-reciprocity}
+ \(K_M/K\) 是有限交换扩张。在同构
+ \[
+       \operatorname{Gal}(K_M/K)\simeq (A/(M))^\times
+ \]
+ 下，\(b\bmod M\) 对每个扭点 \(x\) 的作用是 \(C_b(x)\)。对首一不可约 \(Q\nmid M\)，该处未分歧，其算术 Frobenius 对应 \(Q\bmod M\)。
+\end{theorem}
+\begin{proof}
+ 由\cref{n3:prop:drinfeld-prime-power-torsion}和中国剩余定理，\(C[M]\) 在 \(A/(M)\) 上自由秩一。\(C_M\) 可分，所以 \(K_M/K\) 是有限 Galois 扩张。Galois 群的作用与 \(A\) 交换，而且固定全部根的自同构就是恒等。这样便得到到 \((A/(M))^\times\) 的单射，特别地该群交换。
+
+ Carlitz 模在每个有限素处都有好约化。若 \(Q\nmid M\)，约化后导数 \(M\) 非零，如同上一命题，全部 \(M\)-扭点的约化互异，该处未分歧。第一卷定理~20.5.3 的证明给出 \(C_Q(X)\equiv X^{q^{\deg Q}}\pmod Q\)。故 \(C_Q(x)\) 与算术 Frobenius 作用在 \(x\) 上有相同约化。二者都是 \(M\)-扭点，因而相等。
+
+ 现给一个可逆剩余类 \(b\bmod M\)。取它的次数小于 \(\deg M\) 的代表元 \(b_0\)，则 \(M+b_0\) 是首一多项式且与 \(M\) 互素。把它分解为首一不可约因子的乘积，将这些素处的 Frobenius 按重数相乘，所得自同构的像是这些首一因子在 \(A/(M)\) 中按重数的乘积，即 \(M+b_0\equiv b\bmod M\)。这证明了满射性。\cite[定理~5.2、第~9~节]{Conrad-Carlitz}
+\end{proof}
+
+具体地，与 \(M\) 互素的有限分式理想都有唯一的首一有理函数生成元 \(a/b\)，这里首一指分子分母最高系数的比为一。按第一卷定理~20.4.3 的算术 Artin 约定，相应的群元在 \(C[M]\) 上按 \(a b^{-1}\bmod M\) 作 Carlitz 作用，其中 \(b^{-1}\) 在 \(A/(M)\) 中取。选首一生成元固定了无穷处的首项系数；核由首一且模 \(M\) 同余于一的分式生成元给出。若改用几何 Frobenius，则在同一扭点模上得到逆剩余类。
+
+\begin{example}\label{n3:exm:carlitz-nontrivial-inverse}
+ 取 \(q=3,\ M=T^2,\ Q=T+1\)。群 \((A/(T^2))^\times\) 有 \(9-3=6\) 个元素，其中 \(1+T\) 的三次方为一，一次方与二次方都不为一。故 \(Q\) 上方有两个素处，各自的剩余次数为三。若 \(\lambda\) 生成 \(C[T^2]\)，算术 Frobenius 将它变为 \(\lambda+C_T(\lambda)\)，几何 Frobenius 将它变为 \(\lambda-C_T(\lambda)\)，因为 \((1+T)^{-1}\equiv1-T\pmod{T^2}\)。第一层中 \(T\equiv0\)，这两个作用都已变成恒等。
+\end{example}
+
+\subsection{特征处的几何扭点}
+\label{n3:subsec:3402:05}
+
+\cref{n3:prop:prime-to-char-torsion}中，椭圆曲线在 \(\ell\) 不等于底域特征时有两维的 \(\ell\)-扭点；对 Drinfeld 模，要避开的是系数环的特征理想，余下的每个素理想上的维数则等于模的秩。例如上面的秩二模与秩一 Carlitz 模都是在特征三的域上定义的，可是对于系数素理想 \((T+1)\)，两者的 Tate 模分别有秩二与秩一。
+
+\ProseParagraphBreak
+
+更一般地，取 \(A=\mathbb F_q[T]\)，设结构映射的核由首一不可约 \(P\) 生成，\(d=\deg P\)。将 \(\phi_P\) 的最低非零项写为 \(c_k\tau^k\)。由于常数系数 \(\gamma(P)=0\)，有 \(1\le k\le rd\)。在 \(\phi_P\phi_a=\phi_a\phi_P\) 中比较 \(\tau^k\) 的系数，得 \(c_k\gamma(a)^{q^k}=\gamma(a)c_k\)。当 \(a\) 遍历 \(A\) 时，\(\gamma(a)\) 遍历 \(\mathbb F_{q^d}\)，因而 \(d\mid k\)。整数 \(h=k/d\) 称为此模在特征理想处的\term[Drinfeldgaodu]{高度}[height of a Drinfeld module]。
+
+\ProseParagraphBreak
+
+对 \(\phi_P\) 作 \(e\) 次复合，最低与最高的 \(\tau\) 指数分别为 \(ek\) 与 \(erd\)，因为两端系数在复合时都保持非零。在代数闭包中对系数取 \(q^{ek}\) 次根，可将 \(\phi_{P^e}(X)\) 写为某个可分加法多项式的 \(q^{ek}\) 次幂：括号内的一次项来自原来的最低项，系数非零。因此几何根恰有 \(q^{ed(r-h)}\) 个，每根的重数为 \(q^{edh}\)。取 \(r=2,\ P=T\) 时，\(\phi_T=\tau+\tau^2\) 的高度为一，而 \(\phi_T=\tau^2\) 的高度为二。二者第一层的差别见\cref{n3:exm:drinfeld-char-rank}；现在还可算出它们在第 \(e\) 层分别有 \(q^e\) 个点和一个点。椭圆曲线在特征 \(p\) 处也须区分普通与超奇异情形的几何 \(p\)-扭点。对 Drinfeld 模，扭多项式最低项的指数直接量出了这种点数损失。\cite[命题~3.13、推论~3.14]{Poonen2022Drinfeld}

@@ -1,0 +1,140 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 2.2 Hermite 型辅助函数
+% 纲要位置：数论计划纲要.md，第 2793 行。
+
+\section{Hermite 型辅助函数}
+\label{n3:sec:0202}
+
+要证明 \(e=\exp(1)\) 超越，就要排除形如 \(a_0+a_1e+\cdots+a_ne^n=0\) 的非平凡整系数关系。若分别用分数逼近各个 \(e^k\)，误差即使很小，乘上公分母后也可能变得很大。下面证明 Hermite 关于 \(e\) 的超越性定理。\footnote{埃尔米特（Charles Hermite，1822--1901），法国数学家，研究二次型，于 1873 年证明了 \(e\) 的超越性。}关键是用同一个辅助多项式 \(f\) 处理所有的 \(e^k\)。对第 \(k\) 项，把 \(e^{k-t}f(t)\) 从 \(0\) 积到 \(k\)。选好 \(f\)，就能找到一组整数 \(M_0,\ldots,M_n\)，使每个差 \(M_0e^k-M_k\) 都等于对应的积分。
+
+% 纲要位置：数论计划纲要.md，第 2795 行。
+% 纲要条目：对假定代数关系选择积分核
+\subsection{指数积分的端点公式}
+\label{n3:subsec:0202:01}
+
+假设 \(e\) 满足一个非零有理系数多项式方程。先把系数的分母清去。若最低非零项的次数是 \(r>0\)，再把等式除以 \(e^r\)。只有一项的关系不能成立，因为 \(e\ne0\)。因此可固定整数 \(n\ge1\) 及整数 \(a_0,\ldots,a_n\)，使得
+\begin{equation}\label{n3:eq:hermite-putative-relation}
+   \sum_{k=0}^n a_k e^k=0,\qquad a_0a_n\ne0 .
+\end{equation}
+将各个差 \(M_0e^k-M_k\) 乘以 \(a_k\) 再相加，含 \(e^k\) 的部分恰好消失，只剩下整数 \(-\sum_{k=0}^n a_kM_k\)。只要用积分证明它的绝对值小于一，再用整除性证明它非零，就得到矛盾。
+
+\ProseParagraphBreak
+
+因子 \(e^{k-t}\) 在 \(t=0\) 处为 \(e^k\)，在 \(t=k\) 处为 \(1\)，正好给出所需的端点系数。将它与多项式相乘后积分，反复分部积分会不断对多项式求导，同时保留同一个指数因子。多项式的导数到一定阶便为零，所以可以用有限个导数的和写出端点项。给定次数为 \(m\) 的非零实多项式 \(f\)，令 \(f^{(0)}=f\)，并记
+\[
+ F(x)=\sum_{j=0}^m f^{(j)}(x),\qquad
+ I_f(k)=\int_0^k e^{k-t}f(t)\,\mathrm dt
+ \quad(0\le k\le n).
+\]
+因为 \(f^{(m+1)}=0\)，相减得 \(F-F'=f\)。于是
+\(\frac{\mathrm d}{\mathrm dt}(e^{-t}F(t))=-e^{-t}f(t)\)。
+从 \(0\) 到 \(k\) 积分并乘以 \(e^k\)，得到
+\begin{equation}\label{n3:eq:hermite-endpoints}
+   I_f(k)=e^k F(0)-F(k).
+\end{equation}
+可见只须使各个 \(F(k)\) 都是整数，就能取 \(M_k=F(k)\)。将式~\eqref{n3:eq:hermite-endpoints}乘以 \(a_k\) 再对 \(k\) 求和，由式~\eqref{n3:eq:hermite-putative-relation}得到
+\begin{equation}\label{n3:eq:hermite-weighted-endpoints}
+ \sum_{k=0}^n a_k F(k)=-\sum_{k=1}^n a_k I_f(k).
+\end{equation}
+右边从 \(1\) 开始，因为 \(I_f(0)=0\)。接下来要选取 \(f\)，让左边成为非零整数，同时让右边的绝对值足够小。
+
+% 纲要位置：数论计划纲要.md，第 2796 行。
+% 纲要条目：高阶零点和整数导数
+\subsection{辅助多项式的零点重数}
+\label{n3:subsec:0202:02}
+
+假设已使各个 \(F(k)\) 都是整数，怎样防止它们在加权相加时彼此抵消？因为 \(a_0\ne0\)，可以取素数 \(p>n\) 使 \(p\nmid a_0\)。我们希望模 \(p\) 后只有 \(a_0 F(0)\) 这一项非零。
+
+\ProseParagraphBreak
+
+先取一个整系数多项式。在整数端点 \(k\) 处，它的第 \(j\) 阶导数值就是按 \(X-k\) 展开时第 \(j\) 次项的系数乘以 \(j!\)。若 \(j\ge p\)，即使把整个多项式除以 \((p-1)!\)，这个导数值仍是 \(p\) 的整数倍。要控制低阶导数，可以规定零点的重数。在 \(1,\ldots,n\) 处各取 \(p\) 重零点，便可消去所有低于 \(p\) 阶的导数。在 \(0\) 处只取 \(p-1\) 重零点，留下第 \(p-1\) 阶导数。为此取\term[fuzhuduoxiangshi]{辅助多项式}[auxiliary polynomial]
+\[
+   g_p(X)=X^{p-1}\prod_{k=1}^n(X-k)^p,\qquad
+   m=(n+1)p-1 .
+\]
+这里 \(m\) 是多项式的次数。对任意整数 \(k\)，在该点附近展开
+\(g_p(k+T)=\sum_{j=0}^m b_{k,j}T^j\)。平移使用整数 \(k\)，故各 \(b_{k,j}\) 均为整数，且 \(g_p^{(j)}(k)=j!b_{k,j}\)。
+
+\ProseParagraphBreak
+
+对 \(1\le k\le n\)，因式 \((X-k)^p\) 使 \(j<p\) 时的系数全为零。在 \(0\) 处只有 \(p-1\) 重零点。\(b_{0,j}=0\) 对 \(j<p-1\) 成立，而除去 \(X^{p-1}\) 后令 \(X=0\) 可得
+\[
+ b_{0,p-1}=\prod_{k=1}^n(-k)^p=\bigl((-1)^n n!\bigr)^p.
+\]
+这样一来，在所有端点处，阶数小于 \(p\) 的导数中只有 \(g_p^{(p-1)}(0)\) 非零。
+
+% 纲要位置：数论计划纲要.md，第 2797 行。
+% 纲要条目：阶乘归一化及分母控制
+\subsection{端点导数的整性}
+\label{n3:subsec:0202:03}
+
+在式~\eqref{n3:eq:hermite-endpoints}中取
+\[
+ f_p(X)=\frac{g_p(X)}{(p-1)!},\qquad
+ F_p(X)=\sum_{j=0}^m f_p^{(j)}(X).
+\]
+\(f_p\) 的系数可以有分母，各端点的导数却都是整数。事实上，对于 \(0\le k\le n\)，高阶导数满足
+\[
+   f_p^{(j)}(k)=\frac{j!}{(p-1)!}\,b_{k,j}
+        =p(p+1)\cdots j\,b_{k,j}\in p\mathbb Z
+        \qquad(p\le j\le m).
+\]
+对 \(j<p\)，\hyperref[n3:subsec:0202:02]{前一小节}算过的各项都是零，只有端点 \(0\) 处的 \(p-1\) 阶导数例外。这个导数正好等于 \(b_{0,p-1}\)。将各阶导数相加，便得
+\begin{equation}\label{n3:eq:hermite-endpoint-residues}
+ F_p(0)\equiv\bigl((-1)^n n!\bigr)^p\pmod p,\qquad
+ F_p(k)\equiv0\pmod p\quad(1\le k\le n).
+\end{equation}
+
+\begin{example}\label{n3:exm:hermite-32-87}
+ 用两个端点 \(0,1\) 验算这个构造，即取 \(n=1\)。选 \(p=3\)，则两个零点的重数分别为二和三。此时 \(2f_3(X)=X^2(X-1)^3\)。在 \(0\) 处展开得 \(-X^2+3X^3-3X^4+X^5\)。在 \(1\) 处令 \(X=1+T\)，展开得 \(T^3+2T^4+T^5\)。将两个展开式的第 \(j\) 次项系数分别乘以 \(j!/2\)，并对各 \(j\) 求和，得到
+ \[
+ F_3(0)=-1+9-36+60=32,\qquad F_3(1)=3+24+60=87.
+ \]
+ 两个整数模 \(3\) 分别余 \(2\) 和 \(0\)，符合式~\eqref{n3:eq:hermite-endpoint-residues}。由于 \(f_3(t)<0\) 对 \(0<t<1\) 成立，式~\eqref{n3:eq:hermite-endpoints}给出 \(32e-87=I_{f_3}(1)<0\)，从而 \(87/32\) 是 \(e\) 的一个有理上界。为估计 \(87/32-e\)，将 \(-I_{f_3}(1)\) 除以 \(32\)，在被积函数中用 \(e\) 作 \(e^{1-t}\) 的上界，再将 \(t^2(1-t)^3\) 展开逐项积分，得到
+ \[
+    0<\frac{87}{32}-e
+      < \frac{e}{64}\int_0^1t^2(1-t)^3\,\mathrm dt
+      = \frac{e}{3840}.
+ \]
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2798 行。
+% 纲要条目：算术非零性的同余论证
+\subsection{加权端点和的非零性}
+\label{n3:subsec:0202:04}
+
+回到式~\eqref{n3:eq:hermite-putative-relation}的系数。取素数 \(p>\max(n,|a_0|)\)，则 \(p\) 既不整除 \(n!\)，也不整除非零整数 \(a_0\)。由式~\eqref{n3:eq:hermite-endpoint-residues}，整数
+\[
+  S_p=\sum_{k=0}^n a_k F_p(k)
+\]
+ 满足 \(S_p\equiv a_0((-1)^n n!)^p\not\equiv0\pmod p\)。因此对每个这样的素数都有 \(|S_p|\ge1\)。求得这个下界以后，再用同一个 \(S_p\) 的积分表达式估计它的绝对值。
+
+% 纲要位置：数论计划纲要.md，第 2799 行。
+% 纲要条目：解析上界与极限矛盾
+\subsection{积分余项的阶乘估计}
+\label{n3:subsec:0202:05}
+
+在每个积分区间 \(0\le t\le k\le n\) 上，\(t\) 以及各差 \(t-j\)（\(1\le j\le n\)）的绝对值都不超过 \(n\)。因此 \(|g_p(t)|\le n^{(n+1)p-1}\)。又因 \(e^{k-t}\le e^n\)，每个积分的长度都不超过 \(n\)，故
+\[
+ |I_{f_p}(k)|\le e^n\,\frac{n^{(n+1)p}}{(p-1)!}
+       \qquad(1\le k\le n).
+\]
+把式~\eqref{n3:eq:hermite-weighted-endpoints}用于 \(f_p\)，可以取 \(A=e^n\sum_{k=1}^n|a_k|\)、\(B=n^{n+1}\)，得到
+\begin{equation}\label{n3:eq:hermite-small-remainder}
+      |S_p|\le A\,\frac{B^p}{(p-1)!}.
+\end{equation}
+ \(A,B\) 只依赖于固定的多项式关系。先考察正整数 \(s\) 上的数列 \(B^s/(s-1)!\)。相邻两项 \(B^{s+1}/s!\) 与 \(B^s/(s-1)!\) 的比是 \(B/s\)。从 \(s\ge2B\) 起，该比值至多为 \(1/2\)，所以 \(B^s/(s-1)!\) 趋于零。沿素数 \(p\) 取值时，式~\eqref{n3:eq:hermite-small-remainder}的右端也趋于零。
+
+% 纲要位置：数论计划纲要.md，第 2800 行。
+% 纲要条目：e 的超越性证明收束
+\subsection{\texorpdfstring{\(e\)}{e} 的超越性}
+\label{n3:subsec:0202:06}
+
+\begin{theorem}[Hermite]\label{n3:thm:transcendence-e}
+ 自然对数的底 \(e\) 是超越数。
+\end{theorem}
+\begin{proof}
+ 若 \(e\) 是代数数，就有式~\eqref{n3:eq:hermite-putative-relation}所列形式的整系数关系。由于素数有无穷多个，可以选取 \(p>\max(n,|a_0|)\)，并且大到使式~\eqref{n3:eq:hermite-small-remainder}的右端小于 \(1\)。这时整数 \(S_p\) 按端点的同余计算非零，绝对值却小于 \(1\)，矛盾。
+\end{proof}
+
+ 上述\term[Hermitedingli]{Hermite 定理}[Hermite's theorem on the transcendence of e]及其辅助积分证明可参阅 \cite[第~4.1~节，第~45--48~页，定理~4.1 及其证明]{Evertse2015Transcendence}。由此还能直接处理非零有理指数。若 \(r=a/b\)，其中 \(a\in\mathbb Z\setminus\{0\}\)，\(b\) 是正整数，且 \(e^r\) 是代数数，则 \(e^a=(e^r)^b\) 也是代数数。必要时取倒数可知 \(e^{|a|}\) 是代数数，于是 \(e\) 满足代数系数方程 \(X^{|a|}-e^{|a|}=0\)，也必为代数数，与定理矛盾。\hyperref[n3:sec:0203]{下一节}讨论把指数从非零有理数推广到非零代数数时可用的定理。

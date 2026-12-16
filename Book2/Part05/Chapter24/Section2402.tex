@@ -1,0 +1,134 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2234 至 2240 行。
+
+\section{模曲线的尖点与紧化}
+\label{n2:sec:2402}
+
+从虚轴沿 \(iy\) 向上走到 \(\infty\) 时，施加 \(S\) 得到 \(i/y\)，沿虚轴趋到 \(0\)。由于这两条路径上的对应点在模群下等价，补进边界以后，两端要视为同一个点。一般地，把分式线性作用延拓到有理边界点和 \(\infty\)。当 \(c\ne0\) 时，\(\gamma\infty=a/c\)，\(\gamma(-d/c)=\infty\)；当 \(c=0\) 时，\(\gamma\) 固定 \(\infty\)。若只用左下项为偶数的矩阵，就不能把 \(\infty\) 和 \(0\) 视为同一点。把 \(\infty\) 送到 \(0\) 要求 \(a=0\)，从行列式等于一就有 \(-bc=1\)，故 \(c=\pm1\)。换成较小的群以后，原来同一条轨道的点可能分到几条轨道上。先看上半平面内的普通点会分成几份，再看边界点和椭圆点附近的商坐标如何改变。
+
+\subsection{同余子群的指数}
+\label{n2:subsec:2402:01}
+
+仍记 \(\Gamma=\operatorname{SL}_2(\mathbb Z)\)。给定正整数 \(N\)，把矩阵的各项模 \(N\) 归约。归约同态的核称为\term[zhutongyuziqun]{主同余子群}[principal congruence subgroup]，记为 \(\Gamma(N)\)。若 \(\Gamma\) 的子群包含某个 \(\Gamma(N)\)，就称它为\term[tongyuziqun]{同余子群}[congruence subgroup]。与主同余子群一起常用的还有
+\[
+ \begin{aligned}
+  \Gamma_1(N)&=\left\{ \begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma:
+                     a\equiv d\equiv1,\ c\equiv0\pmod N\right\},\\
+  \Gamma_0(N)&=\left\{ \begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma:
+                     c\equiv0\pmod N\right\}.
+ \end{aligned}
+\]
+\symidx{\(\Gamma_0(N),\Gamma_1(N),\Gamma(N)\)：模群的同余子群}
+于是 \(\Gamma(N)\subseteq\Gamma_1(N)\subseteq\Gamma_0(N)\subseteq\Gamma\)。当 \(N=1\) 时，四个群相同。
+
+\begin{proposition}\label{n2:prop:2402:indices}
+ 对正整数 \(N\)，三个子群在 \(\Gamma\) 中的指数分别为
+ \[
+ \begin{aligned}
+ [\Gamma:\Gamma(N)]&=N^3\prod_{p\mid N}(1-p^{-2}),\\
+ [\Gamma:\Gamma_1(N)]&=N^2\prod_{p\mid N}(1-p^{-2}),\\
+ [\Gamma:\Gamma_0(N)]&=N\prod_{p\mid N}(1+p^{-1}).
+ \end{aligned}
+ \]
+\end{proposition}
+\begin{proof}
+ 只需考虑 \(N>1\)。令 \(R=\mathbb Z/N\mathbb Z\)。一个行列式为 \(1\) 的矩阵，其底行 \((c,d)\in R^2\) 必满足 \(\gcd(c,d,N)=1\)。反过来，给定这样的底行，先取一个非零整数 \(C\equiv c\pmod N\)，再找一个与 \(C\) 互素的代表 \(D=d+Nt\)，其中右边的 \(d\) 取整数代表。对每个整除 \(C\) 且整除 \(N\) 的素数 \(p\)，已有 \(p\nmid d\)。对其余整除 \(C\) 的素数，只需为 \(t\bmod p\) 避开一个剩余类即可。由中国剩余定理可以同时选定这样的 \(t\)。用 Bézout 等式把 \((C,D)\) 补成一个行列式为 \(1\) 的整数矩阵。
+
+ 设这次补出的顶行模 \(N\) 为 \(v\)，底行为 \(w=(c,d)\)。由于两行构成 \(R^2\) 的一组基，任一顶行都能唯一写成 \(uv+tw\)，它与 \(w\) 拼成的行列式为 \(u\)。所以恰有 \(N\) 种顶行给出行列式 \(1\)，都是 \(v+tw\)。在整数矩阵的顶行加上底行的整数倍，便可实现其中任何一种。这同时证明了 \(\Gamma\to\operatorname{SL}_2(R)\) 是满射。
+
+ 按 \(p^\alpha\Vert N\) 分别计数，底行的 \(p^{2\alpha}\) 种选法中有 \(p^{2\alpha-2}\) 种两项都被 \(p\) 整除。利用中国剩余定理相乘，再乘上顶行的 \(N\) 种选择，就得到第一个指数。模 \(N\) 后，\(\Gamma_1(N)\) 的像由对角元为 \(1\) 的上三角矩阵组成，有 \(N\) 个元素。\(\Gamma_0(N)\) 的像还允许右下角取任意单位 \(d\)，而左上角必须是 \(d^{-1}\)，故有 \(N\varphi(N)\) 个元素。分别除以这两个数，得到其余两式。
+\end{proof}
+
+要数 \(z\) 的一条 \(\Gamma\) 轨道会分成几条 \(H\) 轨道，先把作用相同的矩阵 \(\gamma\) 和 \(-\gamma\) 计在一起。设 \(H\subseteq\Gamma\) 为有限指数子群，记 \(H^{\pm}=H\cup(-H)\)，置 \(\mu=[\Gamma:H^{\pm}]\)。\(H\) 和 \(H^{\pm}\) 的轨道相同。若 \(z\) 在 \(\Gamma\) 中的有效稳定子平凡，\(\gamma_1 z\) 与 \(\gamma_2 z\) 落在同一条 \(H\) 轨道，恰好是说存在 \(\eta\in H\) 使 \(\eta\gamma_1 z=\gamma_2z\)。于是 \(\gamma_2^{-1}\eta\gamma_1=\pm I\)，也就是 \(H^{\pm}\gamma_1=H^{\pm}\gamma_2\)。因此恰有 \(\mu\) 条 \(H\) 轨道。若 \(-I\in H\)，这就是原来的指数 \([\Gamma:H]\)。若 \(-I\notin H\)，每个 \(H^{\pm}\) 的陪集由两个 \(H\) 的陪集组成，故 \(\mu=[\Gamma:H]/2\)。
+
+\subsection{尖点的陪集刻画}
+\label{n2:subsec:2402:02}
+
+在线性分式变换下，\(\mathbb P^1(\mathbb Q)=\mathbb Q\cup\{\infty\}\) 中的点组成一个 \(\Gamma\) 轨道。事实上，将既约分数 \(a/c\) 写成 \(A\infty\)，只需取 \(A\) 的第一列为 \((a,c)^{\mathsf t}\)，再由 Bézout 等式补足第二列。全模群中固定 \(\infty\) 的矩阵只能是 \(\pm T^j\)，其中 \(Tz=z+1\)。把 \(\mathbb P^1(\mathbb Q)\) 中 \(H\) 等价的点视为一点，所得轨道称为 \(H\) 的\term[jiandian]{尖点}[cusp]。设 \(A,B\in\Gamma\)。条件 \(\eta A\infty=B\infty\) 等价于 \((\eta A)^{-1}B\) 固定 \(\infty\)。让 \(\eta\) 遍历 \(H\)，便知两个代表 \(A\infty,B\infty\) 表示同一尖点，当且仅当存在 \(j\in\mathbb Z\) 使 \(H^{\pm}B=H^{\pm}AT^j\)。
+
+\ProseParagraphBreak
+
+因此可以在有限集合 \(H^{\pm}\backslash\Gamma\) 上考察右乘 \(T\) 的置换。一个尖点对应一个循环。沿含有 \(H^{\pm}A\) 的循环走 \(h\) 步回到出发处，恰意味着 \(H^{\pm}AT^h=H^{\pm}A\)，也就是 \(AT^hA^{-1}\in H^{\pm}\)。最小的正整数 \(h\) 称为该\term[jiandiankuandu]{尖点的宽度}[cusp width]。在同一循环中换起点不会改变长度。各循环恰好分完了陪集，所以所有尖点的宽度之和为 \(\mu\)。
+
+\ProseParagraphBreak
+
+例如，对 \(H=\Gamma_0(N)\) 和 \(A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\)，直接相乘有
+\begin{equation}\label{n2:eq:2402:cusp-width}
+ AT^h A^{-1}
+ =\begin{pmatrix}1-ach&a^2h\\-c^2h&1+ach\end{pmatrix},
+ \qquad h_{a/c}=\frac{N}{\gcd(c^2,N)} .
+\end{equation}
+这里 \(-I\in H\)，只要令左下项为 \(N\) 的倍数即可。取 \(\infty=1/0\) 得 \(h_\infty=1\)，取 \(0=0/1\) 得 \(h_0=N\)。
+
+\begin{example}\label{n2:exm:2402:signed-width}
+ 对 \(H=\Gamma_1(4)\)，取 \(A=\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)\)，则 \(A\infty=1/2\)。在上式中置 \(h=1\)，得到的矩阵对角元为 \(-1,3\)，左下项为 \(-4\)。它的负矩阵属于 \(H\)，故此尖点的宽度为 \(1\)。若要求 \(AT^h A^{-1}\) 本身属于 \(H\)，两项对角元都须模 \(4\) 余 \(1\)，这时最小的正整数为 \(2\)。在讨论奇数权的变换律时，需要记住是哪一个符号属于 \(H\)。
+\end{example}
+
+\subsection{尖点处的局部参数}
+\label{n2:subsec:2402:03}
+
+记 \(Y(H)=H\backslash\mathbb H\)。给定尖点 \(A\infty\)，用 \(w=A^{-1}z\) 将它移到 \(\infty\)。取 \(Y>1\)，考察区域 \(\operatorname{Im}w>Y\)。若 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma\) 满足 \(c\ne0\)，则
+\[
+ \operatorname{Im}(\gamma w)
+ =\frac{\operatorname{Im}w}{|cw+d|^2}
+ \le\frac{1}{c^2\operatorname{Im}w}<\frac1Y .
+\]
+因而在 \(w\) 坐标中，能把这片区域中的两点识别起来的变换必有 \(c=0\)，只可能是整数平移。属于 \(A^{-1}HA\) 的这些变换，实际的平移量是宽度 \(h\) 的整数倍。若另一个尖点为 \(B\infty\)，同时从两片区域取得一点并由 \(\gamma\in H\) 识别，在移回 \(\infty\) 的坐标里就是由 \(B^{-1}\gamma A\) 识别两点。上面的估计迫使这个矩阵固定 \(\infty\)，于是 \(B\infty=\gamma A\infty\)。因此不同尖点的这类邻域互不相交。
+
+\ProseParagraphBreak
+
+取商后，用下列坐标将这一邻域映到穿孔圆盘：
+\begin{equation}\label{n2:eq:2402:cusp-parameter}
+ q_A(z)=\exp\!\left(\frac{2\pi i\,A^{-1}z}{h}\right),\qquad
+       0<|q_A(z)|<e^{-2\pi Y/h}.
+\end{equation}
+两个 \(w\) 的指数相等恰好意味着它们相差 \(h\) 的整数倍，取局部对数便得到全纯逆坐标。在每个穿孔圆盘内补上原点，称 \(q_A\) 为该尖点的\term[jiandianjubucanshu]{局部参数}[local parameter at a cusp]。把 \(A\) 换为 \(\eta A(\pm T^j)\)（\(\eta\in H^{\pm}\)），并依此更换 \(z\) 的代表，参数只乘以 \(e^{-2\pi i j/h}\)，因而补点后的复结构与代表的选取无关。
+
+\ProseParagraphBreak
+
+记补点所得曲面为 \(X(H)=H\backslash(\mathbb H\cup\mathbb P^1(\mathbb Q))\)，称为紧化的\term[moquxian]{模曲线}[modular curve]。在椭圆点附近，取 \(H\) 中有效稳定子的阶 \(e\)，沿用\hyperref[n2:sec:2401]{上一节}的圆盘商坐标 \(u^e\)，尖点则用刚补好的圆盘。新圆盘去掉中心后与原曲面已有的坐标相容。尖点彼此可用不相交的圆盘分开。若 \(z\) 在上半平面内的一个紧圆盘中，则所有 \(\gamma z\) 的虚部有共同上界：底行的 \(c=0\) 时虚部不变，\(c\ne0\) 时虚部至多为 \(1/\operatorname{Im}z\)。对尖点 \(A\infty\) 用 \(A^{-1}\gamma\) 作这个估计，说明取够高的尖点邻域也能与任一内部点分开。因此补点后仍是黎曼曲面。
+
+\ProseParagraphBreak
+
+为验证紧致性，取 \(H^{\pm}\backslash\Gamma\) 的 \(\mu\) 个陪集代表 \(A_j\)。各 \(A_j\mathcal F\) 的像覆盖 \(Y(H)\)。在 \(\mathcal F\) 内截去 \(\operatorname{Im}z>Y\) 后，剩余的闭有界部分是紧集，各 \(A_j\) 作用后再取商也都是紧集。截去的部分则落在以 \(A_j\infty\) 为中心的尖点邻域中。选取起始高度略低于 \(Y\) 的坐标盘，\(\operatorname{Im}(A_j^{-1}z)\ge Y\) 的整个区域取商后连同新补入的尖点，在该坐标中构成闭圆盘。有限个截断像和闭圆盘覆盖 \(X(H)\)，所以 \(X(H)\) 紧致。上半平面的连续像 \(Y(H)\) 连通，而每个新补入的尖点都在 \(Y(H)\) 的闭包中，故 \(X(H)\) 也连通。对于 \(H=\Gamma,\Gamma_0(N),\Gamma(N)\)，分别简记为 \(X(1),X_0(N),X(N)\)。
+
+\subsection{模曲线的亏格公式}
+\label{n2:subsec:2402:04}
+
+把一个 \(H\) 轨道送到包含它的 \(\Gamma\) 轨道，得到映射 \(\pi:X(H)\to X(1)\)。\(X(1)\) 上每个普通点有 \(\mu\) 个原像，投影在这些原像附近都是双全纯的。一般地，在原像点附近，若适当选取局部坐标后映射写成 \(u\mapsto u^r\)，就称 \(r\) 为该点的分歧指数。在尖点附近，\(X(1)\) 的参数拉回后等于 \(q_A^h\)，故该处的分歧指数为 \(h\)。在上半平面一点，若它的有效稳定子在 \(\Gamma\) 与 \(H\) 中的阶数分别为 \(m\) 和 \(d\)，则两边的局部坐标分别是同一圆盘坐标 \(u\) 的 \(m\) 次幂和 \(d\) 次幂。因为 \(u^m=(u^d)^{m/d}\)，这一点的分歧指数为 \(m/d\)。因此 \(\pi\) 是次数为 \(\mu\) 的全纯映射。由\hyperref[n2:sec:2401]{上一节}对稳定子的计算，除了尖点，只有 \(i\) 和 \(\rho=e^{2\pi i/3}\) 的像上方可能出现分歧。
+
+\begin{theorem}\label{n2:thm:2402:genus}
+ 设 \(H\) 是 \(\Gamma=\operatorname{SL}_2(\mathbb Z)\) 的有限指数子群，\(\mu=[\Gamma:H^{\pm}]\)。用 \(e_2,e_3\) 分别表示 \(H\) 的有效稳定子阶数为 \(2,3\) 的椭圆点轨道数，用 \(t\) 表示尖点数。则
+ \[
+   g(X(H))=1+\frac{\mu}{12}-\frac{e_2}{4}-\frac{e_3}{3}-\frac{t}{2}.
+ \]
+\end{theorem}
+\begin{proof}
+ 对紧连通定向曲面，Euler 示性数等于顶点数减边数再加面数，也等于 \(2-2g\)，其中 \(g\) 是亏格。将全模群的闭基本域两侧配对，并在上端补入尖点。配对后，顶点只有 \(i,\rho,\infty\) 三类，竖边合为一条边，单位圆上从 \(\rho\) 到 \(i\)、从 \(i\) 到 \(\rho+1\) 的两段也合为一条边。连同一个面，算得 \(X(1)\) 的 Euler 示性数为 \(3-2+1=2\)，所以亏格为零。
+
+ 在 \(X(1)\) 上取一个把三个可能的分歧值都作为顶点的三角剖分。每条开边和每个开面都避开分歧值，且单连通，所以它们上方的覆盖都分成互不相交的 \(\mu\) 份。在一个顶点上方，各原像点 \(P\) 的分歧指数 \(r_P\) 之和为 \(\mu\)，因为在它附近取一个普通值，每个 \(P\) 附近恰有 \(r_P\) 个原像。故提升剖分时，这个顶点比 \(\mu\) 份少了 \(\sum_P(r_P-1)\) 个顶点。代入 Euler 示性数便得
+ \[
+       2-2g(X(H))=2\mu-\sum_{P\in X(H)}(r_P-1).
+ \]
+
+ 在 \(i\) 上方，\(e_2\) 个点的稳定子仍有阶 \(2\)，每个只用去一份；其余点的分歧指数为 \(2\)，共 \((\mu-e_2)/2\) 个。这一纤维对和式的贡献为 \((\mu-e_2)/2\)。在 \(\rho\) 上方，\(e_3\) 个点不分歧，其余 \((\mu-e_3)/3\) 个点的分歧指数为 \(3\)，贡献为 \(2(\mu-e_3)/3\)。尖点处的贡献是各宽度减一之和，即 \(\mu-t\)。相加后解出 \(g(X(H))\)，即得公式。
+\end{proof}
+这一公式也见\cite[第~37--38~页定理~2.22]{Milne-Modular-Functions-MF}。其中的椭圆点计数指的是上方曲面中仍有非平凡有效稳定子的点；例如在 \(i\) 上方，这些点的局部参数已经取过平方，所以到 \(X(1)\) 的映射反而不分歧。
+
+\subsection{\texorpdfstring{\(X_0(2)\)}{\detokenize{X_0(2)}} 的亏格计算}
+\label{n2:subsec:2402:05}
+
+\begin{example}\label{n2:exm:2402:x02}
+ 求 \(X_0(2)\) 的尖点、椭圆点数与亏格。由于 \(-I\in\Gamma_0(2)\)，\cref{n2:prop:2402:indices} 中的指数 \(3\) 也是商映射的次数。为了看清这三份怎样粘合，把每个陪集 \(\Gamma_0(2)A\) 写成 \(A\) 模 \(2\) 的底行。左乘 \(\Gamma_0(2)\) 中的矩阵保持这条底行；反过来，两条底行相同便有 \(AB^{-1}\in\Gamma_0(2)\)，其中 \(A,B\) 是相应的矩阵。三条可能的底行记为 \(u=(0,1),v=(1,0),w=(1,1)\)。直接相乘可列出右作用的循环：
+ \[
+ \begin{array}{c|ccc}
+       &T&S&ST\\ \hline
+ \text{底行的循环}&(u)(v\,w)&(u\,v)(w)&(u\,w\,v).
+ \end{array}
+ \]
+ 例如 \((c,d)T=(c,c+d)\)，所以 \(u\) 固定，而 \(v,w\) 互换。两个 \(T\) 循环由 \(I,S\) 分别代表，对应尖点 \(\infty,0\)，宽度为 \(1,2\)。在 \(i\) 上方，陪集 \(\Gamma_0(2)A\) 被 \(S\) 固定当且仅当 \(ASA^{-1}\in\Gamma_0(2)\)。这个矩阵固定 \(Ai\)，并在有效群中生成 \(Ai\) 的二阶稳定子。因此 \(e_2=1\)。同理，\(ST\) 没有固定陪集，故 \(e_3=0\)。把这些数代入亏格公式，得到
+ \[
+       g(X_0(2))=1+\frac{3}{12}-\frac14-\frac22=0 .
+ \]
+ 这也具体说明了尖点 \(0\) 的局部参数为何不同于 \(\infty\) 的局部参数：把 \(0\) 用 \(S^{-1}\) 送到 \(\infty\) 后，平移两个单位才回到同一份，因此要取 \(e^{\pi i S^{-1}z}=e^{-\pi i/z}\)。
+\end{example}

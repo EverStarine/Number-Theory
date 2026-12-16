@@ -1,0 +1,153 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 8.5 Wiener–Ikehara 定理
+% 编写要求：给出所用 Tauber 定理的完整论证。
+% 纲要位置：数论计划纲要.md，第 1639 行。
+
+\section{Wiener--Ikehara 定理}
+\label{n2:sec:0805}
+
+\hyperref[n2:sec:0804]{上一节}证明，\(-\zeta'/\zeta\) 在减去 \(1/(s-1)\) 后，可以延拓越过直线 \(\Re s=1\)。接下来要从这个解析性质推出 \(\psi(x)=x+o(x)\)。为什么极点在 \(s=1\) 就预示着部分和有一次主项，而留数正好给出它的系数？先把部分和换到对数坐标下，便能看清这层关系。
+
+\ProseParagraphBreak
+
+\cref{n2:exm:dyadic-tauber}说明了为什么要掌握整条边界。该例取 \(a_{2^j}=2^j\)（\(j\ge0\)），其余 \(a_n=0\)。系数都非负，但相应的 Dirichlet 级数除了实点 \(1\)，边界上还有其他极点。将部分和 \(A(x)\) 除以 \(x\)，沿 \(x=2^j\) 得到极限 \(2\)，沿 \(x=2^{j+1}-1\) 却得到 \(1\)。下面设从级数中减去 \(R/(s-1)\) 后，余项在整条边界上连续。先用这些边界值，求出 \(A(x)/x\) 在对数尺度上的局部平均。再用 \(A(x)\) 的单调性把平均值转化为原比值的上、下界。
+
+% 纲要位置：数论计划纲要.md，第 1641 行。
+% 纲要条目：非负系数部分和的 Laplace 变换
+% 编写要求：写明正性、边界解析条件及待证求和式。
+\subsection{非负系数部分和的 Laplace 变换}
+\label{n2:subsec:0805:01}
+
+设 \(a_n\ge0\)，且 \(F(s)=\sum_{n\ge1}a_n n^{-s}\) 在 \(\Re s>1\) 收敛。给定常数 \(R\ge0\)，假设 \(H(s)=F(s)-R/(s-1)\) 在 \(\Re s=1\) 的每一点都能从右侧连续延拓到边界。也就是说，\(H\) 在闭半平面的每个有界闭矩形上连续。若 \(H\) 在每个边界点的邻域全纯，这个条件自然成立。
+
+\ProseParagraphBreak
+
+记 \(A(x)=\sum_{n\le x}a_n\)。令 \(h(u)=e^{-u}A(e^u)\)（\(u\ge0\)），并在 \(u<0\) 时取 \(h(u)=0\)。因此只须证明 \(h(u)\to R\)，再令 \(x=e^u\) 就得到 \(A(x)=Rx+o(x)\)。对 \(\Re z>0\)，把 \(A(e^u)\) 展成部分和，每个 \(a_n\) 恰在 \(u\ge\log n\) 时出现，故
+\[
+ \int_0^\infty h(u)e^{-zu}\,\mathrm du
+ =\sum_{n\ge1}a_n\int_{\log n}^\infty e^{-(1+z)u}\,\mathrm du
+ =\frac{F(1+z)}{1+z}.
+\]
+绝对值积分之和是 \(F(1+\Re z)/(1+\Re z)<\infty\)，其中 \(n=1\) 的贡献也已计入。减去常数 \(R\) 的变换得到
+\begin{equation}\label{n2:eq:pnt-tauber-laplace}
+ B(z):=\int_0^\infty (h(u)-R)e^{-zu}\,\mathrm du
+ =\frac{F(1+z)}{1+z}-\frac Rz
+ =\frac{H(1+z)-R}{1+z}.
+\end{equation}
+因而 \(B\) 在虚轴上有连续边界值。由连续函数在紧矩形上的一致连续性，在每个固定的有界频率区间上，\(B(\varepsilon+it)\) 随 \(\varepsilon\downarrow0\) 一致趋于 \(B(it)\)。
+
+\ProseParagraphBreak
+
+下面要在积分中令指数衰减因子趋于 \(1\)。为此先估计 \(h(u)\) 的增长速度。对 \(u\ge1\) 和 \(n\le e^u\)，有 \(n^{1+1/u}\le e^{u+1}\)。因此 \(a_n\le e^{u+1}a_n n^{-1-1/u}\)，求和并除以 \(e^u\) 得
+\[
+ 0\le h(u)\le e F(1+1/u)=e(Ru+H(1+1/u))\ll 1+u .
+\]
+在 \(0\le u\le1\) 上，\(A(e^u)\) 是有限和，也有界。
+
+% 纲要位置：数论计划纲要.md，第 1642 行。
+\subsection{有限频带上的平滑极限}
+\label{n2:subsec:0805:02}
+
+为了从平均值反推 \(h\) 的上、下界，平均所用的核要非负。为了能用到刚才的一致收敛，还希望它的 Fourier 变换只占有限的频带。下面从频率一侧构造这样的核。沿用\cref{n2:thm:schwartz-inversion}的记号 \(e(t)=\exp(2\pi it)\)。取实的非负偶函数 \(b\in C_c^\infty(\mathbb R)\)，支集包含于 \([-1,1]\)，且 \(\int b>0\)。例如可在 \(|t|<1\) 内取 \(b(t)=\exp(-1/(1-t^2))\)，在其余点取零。令
+\[
+ \phi(y)=\int_{\mathbb R} b(t)e(ty)\,\mathrm dt,\qquad
+ c=\int_{\mathbb R}|\phi(y)|^2\,\mathrm dy,\qquad K(y)=|\phi(y)|^2/c .
+\]
+分部积分说明 \(\phi\) 及各阶导数均快速衰减，而 \(\phi(0)>0\)，故 \(0<c<\infty\)。这样得到的 \(K\) 是非负偶 Schwartz 函数，\(K(0)>0\)，\(\int_{\mathbb R}K=1\)。由于 \(b\) 实且偶，\(\phi\) 也实且偶。将 \(\phi(y)^2\) 写成二重积分，其中的指数因子为 \(e((t+r)y)\)。令 \(u=t+r\)，固定 \(u\) 时留下的内积分就是 \((b*b)(u)=\int_{\mathbb R}b(t)b(u-t)\,\mathrm dt\)。由 Fourier 反演，\(\widehat K=(b*b)/c\) 的支集包含于 \([-2,2]\)。因而用 \(K\) 求平均时，只需 \(B\) 在虚轴的一条有界线段上的值。
+
+\begin{lemma}\label{n2:lem:pnt-bandlimited-limit}
+	设 \(a_n\ge0\)，\(F(s)=\sum_{n\ge1}a_n n^{-s}\) 在 \(\Re s>1\) 收敛，且 \(F(s)-R/(s-1)\) 对某个 \(R\ge0\) 在整条直线 \(\Re s=1\) 上有从右侧连续延拓所得的边界值。令 \(h(v)=e^{-v}\sum_{n\le e^v}a_n\)（\(v\ge0\)）。对任意 Fourier 变换有紧支集的 Schwartz 函数 \(k\)，当 \(u\to\infty\) 时有
+	\begin{equation}\label{n2:eq:pnt-smooth-limit}
+	 \int_0^\infty h(v)k(u-v)\,\mathrm dv
+	 \longrightarrow R\int_{\mathbb R} k(y)\,\mathrm dy .
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	先从 \(h(v)\) 中减去常数 \(R\)，再给被积函数乘上 \(e^{-\varepsilon v}\)，其中 \(\varepsilon>0\)。对 \(k(u-v)\) 使用 Fourier 反演，再用式\eqref{n2:eq:pnt-tauber-laplace}，得到
+	\[
+	 \int_0^\infty (h(v)-R)e^{-\varepsilon v}k(u-v)\,\mathrm dv
+	 =\int_{\mathbb R}\widehat k(t)B(\varepsilon+2\pi it)e(ut)\,\mathrm dt .
+	\]
+	由于 \(h(v)\ll1+v\)，且 \(\int_{\mathbb R}|\widehat k(t)|\,\mathrm dt<\infty\)，保留 \(e^{-\varepsilon v}\) 时，两重积分可绝对换序。现在固定 \(u\)，令 \(\varepsilon\downarrow0\)。左边的被积函数由可积函数 \(C(1+v)|k(u-v)|\) 控制。右边在 \(\widehat k\) 的紧支集上可以对 \(B\) 取一致极限。这样，去掉左边的指数因子后，所得积分等于 \(\widehat k(t)B(2\pi it)\) 的逆 Fourier 积分。
+
+	给定 \(\eta>0\)，因 \(\widehat k(t)B(2\pi it)\) 连续且有紧支集，可将包含支集的区间分得足够细，用阶梯函数逼近它，使两者之差的绝对值积分小于 \(\eta\)。误差对逆 Fourier 积分的贡献也小于 \(\eta\)。固定这个阶梯函数，再令 \(u\to\infty\)，每个小区间上 \(e(ut)\) 的积分都是 \(O(1/u)\)，故有限个区间的贡献之和趋于零。由 \(\eta\) 的任意性，原来的逆 Fourier 积分也趋于零。最后加回常数项，利用 \(\int_0^\infty k(u-v)\,\mathrm dv=\int_{-\infty}^{u}k(y)\,\mathrm dy\)，即得式\eqref{n2:eq:pnt-smooth-limit}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1643 行。
+\subsection{去平滑的单侧估计}
+\label{n2:subsec:0805:03}
+
+函数 \(h\) 本身可以下降。不过 \(e^u h(u)=A(e^u)\) 在 \(u\ge0\) 时单调不减，所以 \(h(u+y)\ge e^{-y}h(u)\) 对 \(u,y\ge0\) 成立。在下式左边只保留 \(u\le v\le u+1\) 的积分，令 \(v=u+y\)。利用这个不等式和 \(K\) 的偶性可得
+\[
+ \int_0^\infty h(v)K(u-v)\,\mathrm dv
+ \ge e^{-1}h(u)\int_0^1 K(y)\,\mathrm dy\qquad(u\ge0).
+\]
+右边积分严格为正，左边由\cref{n2:lem:pnt-bandlimited-limit}趋于 \(R\)。所以 \(h\) 在充分大的 \(u\) 上有界；结合有界区间上的有限和，可固定 \(M\) 使 \(0\le h(u)\le M\) 对一切 \(u\in\mathbb R\) 成立。这个界将用来控制平均中落在区间外的部分。
+
+\ProseParagraphBreak
+
+固定 \(\delta>0\)，取 \(u\ge\delta\)。若 \(0\le y\le\delta\)，则 \(A(e^{u+y})\ge A(e^u)\)，故 \(h(u+y)\ge e^{-y}h(u)\)。若 \(-\delta\le y\le0\)，则反向比较得到 \(h(u+y)\le e^{-y}h(u)\)。因此可以用 \(u\) 右侧的平均反推 \(h(u)\) 的上界，用左侧的平均反推下界。为了让平均分别集中在右侧和左侧，取 \(T>0\)，令 \(K_T(y)=TK(Ty)\)，再将它平移到 \([0,\delta]\) 和 \([-\delta,0]\) 的中点。两种平均写为
+\[
+ I_\pm(u)=\int_{\mathbb R}h(u+y)K_T(y\mp\delta/2)\,\mathrm dy,\qquad
+ m=m(T,\delta)=\int_{-\delta/2}^{\delta/2}K_T(y)\,\mathrm dy .
+\]
+平移和伸缩后的核，以及它们的反射，仍是 Fourier 变换有紧支集的 Schwartz 函数，其积分均为 \(1\)。令 \(v=u+y\)，利用 \(K_T\) 的偶性，便可将 \(I_\pm(u)\) 写成式\eqref{n2:eq:pnt-smooth-limit}左端的形式，其中 \(k_\pm(z)=K_T(z\pm\delta/2)\)。因此对每个固定的 \(\delta,T\)，两种平均都趋于 \(R\)。回到变量 \(y\)，\(K_T(y-\delta/2)\) 在 \([0,\delta]\) 上的积分和 \(K_T(y+\delta/2)\) 在 \([-\delta,0]\) 上的积分都等于 \(m\)。由 \(K(0)>0\) 知 \(m>0\)，而 \(m=\int_{-T\delta/2}^{T\delta/2}K(y)\,\mathrm dy\)，故固定 \(\delta\) 令 \(T\to\infty\) 时 \(m\to1\)。
+
+\ProseParagraphBreak
+
+当 \(u\ge\delta\) 时，\(0\le y\le\delta\) 给出 \(h(u+y)\ge e^{-\delta}h(u)\)，而 \(-\delta\le y\le0\) 给出 \(h(u+y)\le e^\delta h(u)\)。在 \(I_+(u)\) 中，只对 \(0\le y\le\delta\) 积分就得到下界。在 \(I_-(u)\) 中，对 \(-\delta\le y\le0\) 使用刚得的不等式，在其余部分用 \(h\le M\)。核在其余部分的积分为 \(1-m\)，故
+\begin{equation}\label{n2:eq:pnt-one-sided-averages}
+ e^{-\delta}m h(u)\le I_+(u),\qquad
+ I_-(u)\le e^\delta m h(u)+M(1-m).
+\end{equation}
+
+% 纲要位置：数论计划纲要.md，第 1644 行。
+\subsection{连续边界值与部分和渐近式}
+\label{n2:subsec:0805:04}
+
+上面的单侧平均给出 \term[WienerIkeharadingli]{Wiener--Ikehara 定理}[Wiener--Ikehara theorem]\footnote{诺伯特·维纳（Norbert Wiener，1894--1964），美国数学家，研究调和分析与 Tauber 型定理。池原止戈夫（いけはら しかお，Shikao Ikehara，1904--1984），日本数学家，用 Tauber 方法研究 Dirichlet 级数的边界行为与素数定理。}的 Dirichlet 级数形式。连续参数的表述以及从变换中扣除极点的公式见\cite[定理~5.1、式~(5.4)]{Korevaar-Wiener-Ikehara}。
+
+\begin{theorem}[Wiener--Ikehara]\label{n2:thm:pnt-tauber-boundary}
+	设 \(a_n\ge0\)，且 \(F(s)=\sum_{n\ge1}a_n n^{-s}\) 在 \(\Re s>1\) 收敛。若对某个 \(R\ge0\)，函数 \(F(s)-R/(s-1)\) 在 \(\Re s=1\) 的每一点都从右侧连续延拓到边界，则
+	\[
+	  \sum_{n\le x}a_n=Rx+o(x)\qquad(x\to\infty).
+	\]
+\end{theorem}
+\begin{proof}
+	取 \(h(u)=e^{-u}A(e^u)\)（\(u\ge0\)），并沿用式\eqref{n2:eq:pnt-one-sided-averages}中的 \(M,\delta,T,m\)。固定 \(\delta,T\)，令 \(u\to\infty\)。由于 \(I_\pm(u)\to R\)，该式给出
+	\[
+	 \limsup_{u\to\infty} h(u)\le\frac{e^\delta R}{m},\qquad
+	 \liminf_{u\to\infty} h(u)\ge\frac{R-M(1-m)}{e^\delta m}.
+	\]
+	这里已经对 \(h(u)\) 取了上、下极限，且 \(M\) 与 \(T\) 无关。固定 \(\delta\) 再令 \(T\to\infty\)，区间外的质量 \(1-m\) 趋于零。最后令 \(\delta\downarrow0\)，上、下界都趋于 \(R\)，便得到 \(h(u)\to R\)。取 \(u=\log x\) 即得结论，其中 \(R=0\) 时给出 \(A(x)=o(x)\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:pnt-divisor-reciprocals}
+	记 \(a_n=\sum_{d\mid n}1/d\)。对 \(\Re s>1\) 写 \(n=dm\)，绝对收敛给出 \(F(s)=\zeta(s)\zeta(s+1)\)。第二个因子在 \(\Re s>0\) 全纯，第一个因子由式\eqref{n2:eq:zeta-floor-continuation}在 \(\Re s>0\) 仅有 \(s=1\) 处留数为 \(1\) 的简单极点。因此 \(F\) 在 \(1\) 处的留数是 \(\zeta(2)\)，减去 \(\zeta(2)/(s-1)\) 后在每个边界点的邻域全纯。由\cref{n2:thm:pnt-tauber-boundary}，\(a_n\) 在 \(n\le x\) 的正整数上的总和为 \(\zeta(2)x+o(x)\)。直接交换求和次序也能求出这个系数：
+	\[
+	 \sum_{n\le x}a_n=\sum_{d\le x}\frac1d\left\lfloor\frac xd\right\rfloor
+	 =x\sum_{d\le x}d^{-2}+O(\log(2x))
+	 =\zeta(2)x+O(\log(2x)).
+	\]
+	最后一步用了 \(\sum_{d>x}d^{-2}=O(1/x)\)。此处更小的误差来自取整误差的直接估计。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1645 行。
+\subsection{Laplace--Stieltjes 变换的 Tauber 定理}
+\label{n2:subsec:0805:05}
+
+同一个证明也适用于实变量的计数函数，哪怕这个函数有跳跃。设 \(S(v)\) 非负、单调不减且右连续，在负半轴取零。允许它在 \(0\) 处有跳跃。由其增量定义的正测度 \(\mathrm dS\) 在 \(0\) 处有质量 \(S(0)\)，因而 \(\int_{[0,v]}\mathrm dS=S(v)\) 对所有 \(v\ge0\) 成立。设
+\[
+ F(s)=\int_{[0,\infty)} e^{-sv}\,\mathrm dS(v)\qquad(\Re s>1)
+\]
+绝对收敛。若减去 \(R/(s-1)\)（\(R\ge0\)）后仍满足\cref{n2:thm:pnt-tauber-boundary}的边界条件，则 \(S(v)=Re^v+o(e^v)\)。事实上，对 \(v\ge1\)，在 \(0\le w\le v\) 上有 \(e^{(1+1/v)w}\le e^{v+1}\)，故 \(e^{-v}S(v)\le eF(1+1/v)\ll 1+v\)。又将 \(S(v)=\int_{[0,v]}\mathrm dS(w)\) 代入后换序，可得
+\[
+ \int_0^\infty S(v)e^{-sv}\,\mathrm dv
+ =\int_{[0,\infty)}\int_w^\infty e^{-sv}\,\mathrm dv\,\mathrm dS(w)
+ =F(s)/s .
+\]
+绝对值的二重积分等于 \(F(\Re s)/\Re s\)。故 \(h(v)=e^{-v}S(v)\) 具有同一变换式\eqref{n2:eq:pnt-tauber-laplace}和同样的单侧不等式，平滑与夹逼的证明逐步适用。离散部分和对应于在 \(v=\log n\) 放置质量 \(a_n\) 的情形。
+
+\ProseParagraphBreak
+
+在这两种表述中，所需的边界控制都只在每个固定频率区间上一致。具体说，\(\widehat K_T(t)=\widehat K(t/T)\) 的支集包含在 \([-2T,2T]\) 中，平移核也不改变这个支集。频率 \(t\) 对应的边界值是 \(B(2\pi it)\)，故给定 \(T\) 时，掌握 \(|\operatorname{Im}z|\le4\pi T\) 内的虚轴边界值就够了。要令 \(T\to\infty\) 消去平滑，才需要任意长的有限区间。证明先固定 \(T\) 求极限，未估计达到给定精度所需的 \(u\) 如何依赖于 \(T\)，由此得到的余项是 \(o(x)\)。若要给出显式误差，还须对随高度增长的频率区间作定量估计。

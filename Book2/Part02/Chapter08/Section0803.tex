@@ -1,0 +1,119 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 8.3 等差数列中素数的 Dirichlet 密度
+% 纲要位置：数论计划纲要.md，第 1624 行。
+
+\section{等差数列中素数的 Dirichlet 密度}
+\label{n2:sec:0803}
+
+固定整数 \(q\ge1\)，设 \(a\) 是模 \(q\) 的一个互素剩余类。给每个素数 \(p\) 记上 \(p^{-\sigma}\) 的权重，其中 \(\sigma>1\)。我们想知道，随着 \(\sigma\) 向 \(1\) 降低，落在 \(a\) 中的素数占全部权重的比例会趋于多少。为此，先要在对所有素数的求和中挑出 \(p\equiv a\pmod q\) 的各项。
+
+\ProseParagraphBreak
+
+对 \(L(s,\chi)\) 的 Euler 乘积取对数，每个素数给出首项 \(\chi(p)p^{-s}\)，其余各项来自 \(p\) 的高次幂。把各个特征的首项乘以 \(\overline{\chi(a)}/\varphi(q)\) 再相加，就只留下 \(a\) 类中的素数。高次幂所给的余项在 \(s=1\) 附近仍绝对收敛。上一节又证明了非主特征的 \(L\) 函数在 \(1\) 处非零。因此令 \(\sigma\downarrow1\) 时，只有主特征的 \(L\) 函数的对数会发散。
+
+% 纲要位置：数论计划纲要.md，第 1626 行。
+\subsection{对数 Euler 乘积的素数项}
+\label{n2:subsec:0803:01}
+
+设 \(\chi\) 是模 \(q\) 的特征。在 \(\Re s>1\) 用绝对收敛的级数
+\[
+ \ell_\chi(s)=\sum_p\sum_{k\ge1}\frac{\chi(p)^k}{k p^{ks}}
+\]
+取 \(L(s,\chi)\) 的对数。由 Euler 乘积有 \(\exp(\ell_\chi(s))=L(s,\chi)\)，而且沿正实轴趋向正无穷时 \(\ell_\chi(\sigma)\to0\)，这就确定了对数的分支。分出 \(k=1\) 的项，可得
+\begin{equation}\label{n2:eq:prime-power-log-remainder}
+ \sum_p\frac{\chi(p)}{p^s}=\ell_\chi(s)-R_\chi(s),
+ \qquad R_\chi(s)=\sum_p\sum_{k\ge2}\frac{\chi(p)^k}{k p^{ks}} .
+\end{equation}
+对每个固定的 \(\sigma_0>1/2\)，当 \(\Re s\ge\sigma_0\) 时，余项级数的绝对值之和至多为
+\[
+ \sum_p\frac{p^{-2\sigma_0}}{1-p^{-\sigma_0}}
+ \le \frac{1}{1-2^{-\sigma_0}}\sum_{n\ge2}n^{-2\sigma_0}<\infty .
+\]
+这个估计与 \(\chi,q\) 无关。故 \(R_\chi\) 在 \(\Re s>1/2\) 全纯，在 \(1\) 处有有限值。
+
+% 纲要位置：数论计划纲要.md，第 1627 行。
+\subsection{剩余类的特征投影}
+\label{n2:subsec:0803:02}
+
+固定 \(q\ge1\) 和满足 \((a,q)=1\) 的整数 \(a\)。置 \(h=\varphi(q)\)，并记
+\[
+ P_{q,a}(s)=\sum_{p\equiv a\bmod q}p^{-s}\qquad(\Re s>1).
+\]
+把式\eqref{n2:eq:prime-power-log-remainder}乘以 \(\overline{\chi(a)}/h\) 再对 \(\chi\) 求和，由式\eqref{n2:eq:dirichlet-class-projector}得
+\begin{equation}\label{n2:eq:prime-class-euler-log}
+ P_{q,a}(s)=\frac1h\sum_{\chi\in\widehat U_q}
+                 \overline{\chi(a)}\bigl(\ell_\chi(s)-R_\chi(s)\bigr).
+\end{equation}
+若 \(p\mid q\)，所有 \(\chi(p)\) 均为零，这样的 \(p\) 也不在 \(a\) 所在的类中。
+
+\ProseParagraphBreak
+
+对非主特征 \(\chi\)，由\cref{n2:thm:dirichlet-nonvanishing-one}，可在 \(1\) 的一个小圆盘内取 \(L(s,\chi)\) 的全纯对数。这个对数与 \(\ell_\chi\) 在圆盘和 \(\Re s>1\) 的交集内相差 \(2\pi i\) 的某个固定整数倍，调整这一常数即可将 \(\ell_\chi\) 延拓到 \(1\)。对主特征，式\eqref{n2:eq:principal-l-residue}给出
+\[
+  (s-1)L(s,\chi_{0,q})\longrightarrow h/q
+       \qquad(s\longrightarrow1).
+\]
+左端在 \(1\) 处全纯且取正值，因而可在其邻域取全纯对数，在 \(1\) 处取值 \(\log(h/q)\)。故对实数 \(\sigma\downarrow1\)，\(L(\sigma,\chi_{0,q})\) 的实对数满足
+\[
+ \ell_{\chi_{0,q}}(\sigma)
+   =\log\frac1{\sigma-1}+\log(h/q)+O_q(\sigma-1).
+\]
+把这些式子代回\eqref{n2:eq:prime-class-euler-log}。从 \(L(\sigma,\chi_{0,q})\) 的对数中分出 \(-\log(\sigma-1)\) 后，剩余各项都在 \(1\) 的邻域全纯，由它们在 \(1\) 处的值合成一个常数 \(C_{q,a}\)，于是
+\begin{equation}\label{n2:eq:prime-class-log-asymptotic}
+ P_{q,a}(\sigma)=\frac1{\varphi(q)}\log\frac1{\sigma-1}
+                +C_{q,a}+O_q(\sigma-1)
+ \qquad(\sigma\downarrow1).
+\end{equation}
+因为左端与对数主项都为实数，\(C_{q,a}\) 也为实数。对固定的 \(q\)，互素剩余类只有有限多个，故误差常数可以对所有这样的 \(a\) 同时选取。
+
+% 纲要位置：数论计划纲要.md，第 1628 行。
+\subsection{Dirichlet 等差数列定理}
+\label{n2:subsec:0803:03}
+
+\begin{theorem}[Dirichlet 等差数列定理]\label{n2:thm:dirichlet-primes-progression}
+ 设 \(q\ge1\)，\(a\in\mathbb Z\)，\((a,q)=1\)。满足 \(p\equiv a\pmod q\) 的素数有无穷多个，且这些素数的倒数之和发散。
+\end{theorem}
+\begin{proof}
+ 在式\eqref{n2:eq:prime-class-log-asymptotic}中令 \(\sigma\downarrow1\)，右端趋于正无穷。左端各项非负且单调增至 \(1/p\)，故由单调收敛，\(\sum_{p\equiv a\bmod q}1/p=+\infty\)。有限个素数的倒数之和有限，随即得到素数无穷性。
+\end{proof}
+
+这个无穷性结论称为\term[dirichletdingli]{Dirichlet 等差数列定理}[Dirichlet's theorem on primes in arithmetic progressions]。例如，等差数列 \(7,19,31,43,\ldots\) 的前四项都是素数。因首项 \(7\) 与公差 \(12\) 互素，即使删去数列的任意有限段，其余各项中仍有无穷多个素数，而且这些素数的倒数之和发散。
+
+% 纲要位置：数论计划纲要.md，第 1629 行。
+\subsection{Dirichlet 密度公式}
+\label{n2:subsec:0803:04}
+
+\begin{definition}\label{n2:def:dirichlet-density-rational-primes}
+ 设 \(S\) 为有理素数组成的集合。若极限
+ \[
+   \delta(S)=\lim_{\sigma\downarrow1}
+          \frac{\sum_{p\in S}p^{-\sigma}}{\log(1/(\sigma-1))}
+ \]
+ 存在，称它为 \(S\) 的\term[dirichletmidu]{Dirichlet 密度}[Dirichlet density]。
+\end{definition}
+
+\begin{theorem}\label{n2:thm:dirichlet-density-progression}
+ 设 \(q\ge1\)，\(A\) 是模 \(q\) 的单位群 \(U_q\) 的一个子集。模 \(q\) 的剩余类属于 \(A\) 的素数所成的集合具有 Dirichlet 密度 \(|A|/\varphi(q)\)。特别地，每个互素剩余类中的素数都具有密度 \(1/\varphi(q)\)。
+\end{theorem}
+\begin{proof}
+ 将式\eqref{n2:eq:prime-class-log-asymptotic}对 \(a\in A\) 相加。不同剩余类互不相交，所得素数和的主项是 \((|A|/\varphi(q))\log(1/(\sigma-1))\)，其余项有界。除以对数主项中的 \(\log(1/(\sigma-1))\) 并取极限即得。对 \(q=1\) 应用同一公式可知，全体素数的加权和 \(\sum_p p^{-\sigma}\) 与 \(\log(1/(\sigma-1))\) 等价。因此把定义中的分母换成全体素数的加权和，得到相同的密度。
+\end{proof}
+
+\begin{example}\label{n2:exm:prime-density-square-minus-two}
+ 要找出使 \(x^2\equiv-2\pmod p\) 可解的奇素数 \(p\)，可以把 Legendre 符号 \(\bigl(\frac{-2}{p}\bigr)\) 写成 \(\bigl(\frac{-1}{p}\bigr)\bigl(\frac{2}{p}\bigr)\)。用第一卷第~3.1.2~小节的式~(3.1) 分别计算两个因子，得到
+ \[
+ \left(\frac{-2}{p}\right)
+ =(-1)^{(p-1)/2+(p^2-1)/8}.
+ \]
+ 指数的奇偶性只取决于 \(p\) 模 \(8\) 的余数。对 \(p\equiv1,3,5,7\pmod8\)，所得符号依次为 \(1,1,-1,-1\)。因此同余式可解的奇素数恰好落在模 \(8\) 的 \(1,3\) 两类中，Dirichlet 密度为 \(2/4=1/2\)。模 \(2\) 时，\(x=0\) 也满足该式。计入素数 \(2\) 后，密度公式的分子只增加一项 \(2^{-\sigma}\)，这一项除以趋于无穷的分母后趋于零，故密度不变。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1630 行。
+\subsection{非互素剩余类中的素数}
+\label{n2:subsec:0803:05}
+
+若 \(d=(a,q)>1\)，而素数 \(p\equiv a\pmod q\)，则 \(d\mid p\)，只能有 \(p=d\)。因此该类有素数当且仅当 \(d\) 本身是素数且 \(d\equiv a\pmod q\)，即使有也只有这一个。例如模 \(12\) 的 \(2\) 类中只有素数 \(2\)，而 \(10\) 类中没有素数，尽管两类代表都与 \(12\) 有公因子 \(2\)。每个非互素类中的素数集合都具有密度零。
+
+\ProseParagraphBreak
+
+记 \(\pi(x;q,a)\) 为不超过 \(x\) 且同余于 \(a\bmod q\) 的素数个数。式\eqref{n2:eq:prime-class-log-asymptotic}给出的密度来自对所有素数取权 \(p^{-\sigma}\)，而 \(\pi(x;q,a)\) 只计 \(x\) 以内的素数。要得到后一个计数的渐近式，还须从 Dirichlet 级数恢复截到 \(x\) 的部分和。\secref{n2:sec:0806}将对固定模数完成这一步。

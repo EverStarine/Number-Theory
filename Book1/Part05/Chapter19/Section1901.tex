@@ -1,0 +1,113 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 19.1 局部基本类与 idèle 上同调
+% 纲要位置：数论计划纲要.md，第 940 行。
+
+\section{局部基本类与 idèle 上同调}
+\label{n1:sec:1901}
+
+计算数域的有限 Galois 扩张的 idèle 上同调时，先固定底域的一个位置。扩张的自同构可能将该位置上方的两个完备化互换，也可能固定某个完备化、只改变其中的元素。可以在 \(\mathbb Q(i)\) 中分别选一个分裂素数和一个惰性素数，比较这两种作用。
+
+\ProseParagraphBreak
+
+在 \(L=\mathbb Q(i)\) 中，\(5\) 上方有两个完备化，复共轭交换它们。\(3\) 上方只有一个完备化，复共轭在这个二次局部域内部作用。计算 idèle 的上同调时，先把同一底域位置上方的分量合在一起。选定一个完备化，知道保持该位置不动的分解群怎样作用于它的乘法群，就能描述整个 Galois 群怎样作用于这些分量的直积。
+
+% 纲要位置：数论计划纲要.md，第 942 行。
+\subsection{按位置分解的诱导模}
+\label{n1:subsec:1901:01}
+
+设 \(L/K\) 是数域的有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)。固定 \(K\) 的一个位置 \(v\)，选 \(L\) 的一个位置 \(w\mid v\)，记分解群为 \(D_w\simeq\operatorname{Gal}(L_w/K_v)\)，局部次数为 \(n_v=|D_w|\)。每个 \(g\in G\) 给出完备域同构 \(L_w\to L_{gw}\)，将 \(z\) 送到 \(gz\)。在
+\[
+	M_v=\prod_{w'\mid v}L_{w'}^\times
+\]
+上，群作用因而是 \((gx)_{w'}=g(x_{g^{-1}w'})\)。对非 Archimedes 位置还记 \(U_v=\prod_{w'\mid v}\mathcal O_{w'}^\times\)。
+
+\begin{lemma}\label{n1:lem:idele-induced-place}
+	上述 \(G\)-模 \(M_v\) 与从 \(D_w\)-模 \(L_w^\times\) 余诱导所得的模同构。在有限位置，这一同构将 \(U_v\) 对应于从 \(\mathcal O_w^\times\) 余诱导所得的模。
+\end{lemma}
+\begin{proof}
+	按\secref{n1:sec:1304}的约定，余诱导模由满足 \(f(dg)=d f(g)\)（\(d\in D_w\)）的函数 \(f:G\to L_w^\times\) 组成，\(G\) 在自变量上右平移。对 \(x\in M_v\) 置
+	\[
+		f_x(g)=g(x_{g^{-1}w}).
+	\]
+	由于 \(d^{-1}w=w\)，有 \(f_x(dg)=d f_x(g)\)，且 \(f_{hx}(g)=f_x(gh)\)。反过来，将 \(w'=g^{-1}w\) 处的分量定义为 \(g^{-1}f(g)\)。因为 \((dg)^{-1}f(dg)=g^{-1}f(g)\)，换成 \(dg\) 得到同一个分量，而上方各位置构成一个 \(G\)-轨道，故恢复了整个 \(x\)。每个完备域同构保持单位群，第二个结论随之成立。这里 \(D_w\) 的指数有限，按陪集取直积与取有限直和相同，所以也可用诱导模表示。
+\end{proof}
+
+在 \(v=5,\ L=\mathbb Q(i)\) 的例子中，\(D_w=1\)，两个分量合成从平凡子群余诱导的模。在 \(v=3\) 处则 \(D_w=G\)，只剩一个分量，作用就是 \(L_w/\mathbb Q_3\) 的 Galois 作用。
+
+% 纲要位置：数论计划纲要.md，第 943 行。
+\subsection{限制直积与上同调的有限支集}
+\label{n1:subsec:1901:02}
+
+从 \(K\) 的所有位置中选一个有限集 \(S\)，使它包含全部无限位置以及在 \(L\) 中分歧的各有限位置。记
+\begin{equation}\label{n1:eq:idele-truncated-product}
+	\mathbb I_{L,S}=\prod_{v\in S}M_v\times\prod_{v\notin S}U_v .
+\end{equation}
+增大 \(S\) 时这些群递增，并集是 \(\mathbb I_L\)。在 \(S\) 外仍有无限多个单位坐标。为什么它们在上同调中可以全部略去？
+
+\begin{lemma}\label{n1:lem:unramified-units-tate-zero}
+	若 \(B/A\) 是非 Archimedes 局部域的有限无分歧扩张，群为 \(D\)，则对一切整数 \(j\) 都有
+	\(\widehat H^j(D,\mathcal O_B^\times)=0\)。
+\end{lemma}
+\begin{proof}
+	\(D\) 是循环群。由\cref{n1:thm:local-unramified-unit-norm}，单位的范数满射，故零次 Tate 群为零。对范数为 \(1\) 的单位 \(u\)，令 \(\sigma\) 生成 \(D\)。由 Hilbert 第 90 定理的乘法形式~\eqref{n1:eq:cyclic-hilbert-ninety}，可写 \(u=\sigma(b)/b\)，其中 \(b\in B^\times\)。取 \(A\) 的统一化元 \(\pi\)。由于 \(B/A\) 无分歧，\(v_B(\pi)=1\)，可把 \(b\) 换为同一商的单位代表 \(b\pi^{-v_B(b)}\)。所以负一次 Tate 群也为零。应用\cref{n1:thm:cyclic-tate-periodicity}即得各次消失。
+\end{proof}
+
+\begin{proposition}\label{n1:prop:idele-cohomology-local-sum}
+	对有限 Galois 数域扩张 \(L/K\)、\(G=\operatorname{Gal}(L/K)\) 以及每个整数 \(j\)，选取每个 \(v\) 上方的一个 \(w\)，有自然同构
+	\[
+		\widehat H^j(G,\mathbb I_L)
+		\simeq\bigoplus_v\widehat H^j(D_w,L_w^\times).
+	\]
+	对固定的 \(\mathbb I_{L,S}\)，右端只取 \(v\in S\)。正次数可去掉 Tate 记号上的帽子。
+\end{proposition}
+\begin{proof}
+	先固定 \(S\)。用\cref{n1:thm:tate-complete-long-exact}之前构造的每一项都有限秩自由的完全消解计算，取值于直积的余链复形是各坐标复形的直积。微分逐坐标作用，其核和像也都逐坐标求得。由\cref{n1:lem:idele-induced-place}和 Shapiro 引理，每个因子的上同调化为 \(D_w\) 的上同调。
+
+	说明一下 Shapiro 同构为何也适用于完全消解。按陪集 \(D_w g\) 分组，便知 \(\mathbb Z[G]\) 是自由的左 \(\mathbb Z[D_w]\)-模。因此把 \(G\) 的完全消解限制到 \(D_w\) 后，各项仍是自由模。限制所用群的作用并不改变底层交换群或边界映射，所以增广的正半边和对偶的负半边仍然正合。逐项使用余诱导的伴随同构，即得到两个余链复形的同构。结合\cref{n1:lem:unramified-units-tate-zero}，\(S\) 外所有因子的上同调均为零。
+
+	最后对 \(S\) 取并。消解在每次只有有限多个自由生成元，所以任意 \(\mathbb I_L\)-值余链在该次就已取值于某个 \(\mathbb I_{L,S}\)。若一个余圈成为余边界，实现它的余链同样出现于某个有限阶段。这就允许把上同调与递增并交换。扩大 \(S\) 时，每个新坐标从零群映入相应局部上同调群；故所得并恰是所示直和。非负次 Tate 上同调的这一直和分解也见\cite[第~VII~章命题~2.2、2.3、2.5]{Milne-CFT}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 944 行。
+\subsection{Shapiro 及局部不变量}
+\label{n1:subsec:1901:03}
+
+在上命题的正次数中，同构的 \(v\) 分量可以直接取出：先将余圈限制到 \(D_w\)，再投影到第 \(w\) 个坐标。在余诱导模的函数表示中，\(f_x(1)=x_w\)，所以这恰是\cref{n1:thm:shapiro-open-subgroup}所用的求值映射。换一个 \(w\) 就用完备域的共轭同构输送所得的类。对所有有限和无限位置的 \(L_w/K_v\) 用 Hilbert 第 90 定理的乘法形式，均有 \(H^1(D_w,L_w^\times)=0\)。于是
+\begin{equation}\label{n1:eq:idele-hilbert-ninety}
+	H^1(G,\mathbb I_L)=0.
+\end{equation}
+在二次上同调中，由\cref{n1:cor:local-relative-brauer-line}，有限位置的局部类被不变量辨认为 \((n_v^{-1}\mathbb Z)/\mathbb Z\)。在实位置延拓为复位置时，\(H^2(\operatorname{Gal}(\mathbb C/\mathbb R),\mathbb C^\times)=\mathbb R^\times/\mathbb R_{>0}\)，给负数的类赋不变量 \(1/2+\mathbb Z\) 就有同样的描述。其余无限位置 \(n_v=1\)，群为零。于是可定义\term[jubububianliangzhihe]{局部不变量之和}[sum of local invariants]
+\begin{equation}\label{n1:eq:idele-local-invariant-sum}
+	s_{L/K}:H^2(G,\mathbb I_L)\longrightarrow\mathbb Q/\mathbb Z,
+	\qquad z\longmapsto\sum_v\operatorname{inv}_{K_v}(z_v).
+\end{equation}
+和式只有有限个非零项。每项的分母整除 \(n_v\)，故其和的分母整除 \([L:K]\)。
+
+\begin{example}\label{n1:exm:idele-pair-invariants}
+	取 \(L=\mathbb Q(i)\)，在 \(3\) 和实位置各选唯一的非零局部二次上同调类，其余位置均取零。由上面的直和分解，这给出一个非零 idèle 上同调类。其不变量之和为 \(1/2+1/2=0\pmod{\mathbb Z}\)。若只保留 \(3\) 处的类，总和就为 \(1/2\)。全体局部分量比它们的和保留了更多信息。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 945 行。
+\subsection{基本类的相容拼接}
+\label{n1:subsec:1901:04}
+
+在 \(w\mid v\) 处，将不变量为 \(1/n_v+\mathbb Z\) 的类记为 \(u_{w/v}\)，扩张平凡时取零。这是式~\eqref{n1:eq:local-fundamental-class}的局部基本类，在实变复处使用上述 \(1/2\) 的约定。在有限多个位置 \(v\in T\) 处取 \(b_v u_{w/v}\)（\(b_v\in\mathbb Z\)），其余位置取零。所得 idèle 二次上同调类的总不变量为 \(\sum_{v\in T}b_v/n_v+\mathbb Z\)。任意 idèle 二次上同调类都这样得到，系数只须在模 \(n_v\) 下指定。若一族基本类在无限多个位置非零，则该族不属于上面的直和。
+
+\begin{proposition}\label{n1:prop:idele-invariant-tower}
+	在数域的有限 Galois 扩张 \(L/K\) 中取中间域 \(E\)，令 \(H=\operatorname{Gal}(L/E)\)。对 \(z\in H^2(G,\mathbb I_L)\)，有
+	\[
+		s_{L/E}(\operatorname{res}^G_H z)=[E:K]\,s_{L/K}(z).
+	\]
+	若底域固定，将 \(L\) 扩大为有限 Galois 扩张 \(M/K\)，则 \(z\) 的膨胀（同时将系数嵌入 \(\mathbb I_M\)）保持不变量之和。
+\end{proposition}
+\begin{proof}
+	对 \(E\) 的位置 \(u\mid v\) 选 \(L\) 的延拓 \(w'\)。在 \(w'\) 坐标上投影时，限制到 \(H\) 再限制到 \(H\cap D_{w'}\)，等于从 \(G\) 直接限制到这个交群。因此所得局部分量是原 \(z_v\) 经共轭再从 \(K_v\) 限制到 \(E_u\) 的类。按\cref{n1:thm:local-brauer-res-cor}，局部不变量乘 \([E_u:K_v]\)。在实变复处这也成立，因为 \(2\cdot(1/2)=0\) 于 \(\mathbb Q/\mathbb Z\)。对同一 \(v\) 求和，用 \(\sum_{u\mid v}[E_u:K_v]=[E:K]\)，再遍历 \(v\) 即得第一式。特别地，单个局部基本类限制到每个上方分量，所得不变量为 \([E_u:K_v]/[L_{w'}:K_v]=1/[L_{w'}:E_u]\)，恰是该分量的基本类。
+
+	对膨胀，在 \(M\) 的一个 \(W\mid w\) 处投影等于局部膨胀。原交叉积类仍表示同一个底域 Brauer 类，故其不变量不变。换成新基本类作单位时，旧的 \(u_{w/v}\) 变为 \([M_W:L_w]\,u_{W/v}\)，与式~\eqref{n1:eq:local-fundamental-inflation-restriction}一致。
+\end{proof}
+
+这种拼接已可描述局部互反像的乘积。设 \(L/K\) 交换，\(\chi:G\to\mathbb Q/\mathbb Z\) 为特征，\(\delta\chi\in H^2(G,\mathbb Z)\) 为 \(0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0\) 的连接像。对 \(x\in\mathbb I_K\)，将它自然嵌入 \(\mathbb I_L\) 后，所得元素由 \(G\) 固定，故 \(j\mapsto x^j\) 是从平凡模 \(\mathbb Z\) 到 \(\mathbb I_L\) 的 \(G\)-模同态。用它变换系数，得到 \(x_*\delta\chi\in H^2(G,\mathbb I_L)\)。由式~\eqref{n1:eq:artin-character-invariant}逐处相加，有
+\begin{equation}\label{n1:eq:idele-character-invariant-sum}
+	s_{L/K}(x_*\delta\chi)=\chi\!\left(\prod_v r_v(x_v)\right).
+\end{equation}
+在实变复处，先把 \(\chi\) 限制到二阶分解群 \(D_w\)。若限制平凡，局部二次上同调类和 \(\chi(r_v(x_v))\) 都为零。若限制非平凡，复共轭映为 \(1/2+\mathbb Z\)，而 \(x_v<0\) 恰给出非平凡范数类。两种情况下，局部不变量都等于 \(\chi(r_v(x_v))\)。取 \(x=a\in K^\times\) 时，系数映射经过 \(L^\times\)，故 \(x_*\delta\chi\) 是整体类 \(a_*\delta\chi\in H^2(G,L^\times)\) 在 \(H^2(G,\mathbb I_L)\) 中的像。要证明这个像的总不变量对所有 \(a\) 都是零，还须用\secref{n1:sec:1904}中的整体论证。

@@ -1,0 +1,184 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第21章　Chebotarev 密度定理
+% 纲要位置：数论计划纲要.md，第 1051 行。
+
+\chapter{Chebotarev 密度定理}
+\label{n1:ch:21}
+\BookChapterNumber{n1:ch:21}
+
+\begin{chapterabstract}
+	首一可分整系数多项式在不整除判别式的素数处约化后，各不可约因子的次数就是 Frobenius 在根集上的循环长度。为求某种分解型出现的频率，本章计算数域和整体函数域中 Frobenius 属于指定共轭类的素位置的 Dirichlet 密度。证明先在一个循环子群的不动域上用互反律和特征正交关系计数，再求每个底域位置对这次计数的贡献。所得公式也能给出几种分裂条件同时成立的密度，以及两个有限像表示的 Frobenius 迹不同的密度。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 从好素数处不可约因子的次数读出 Frobenius 的循环型，并判断同一循环型能否区分给定群中的共轭类。
+		\item 在循环子群的不动域中，数出剩余次数为一且 Frobenius 为指定生成元的位置，推导单个共轭类的密度。
+		\item 在合成域、置换表示和有限像线性表示中，把素数条件化为有限群中的计数。
+		\item 用具体的模素数分解确定 Galois 群，并说明要给出满足指定分解型的最小素数的上界，还需哪些估计。
+	\end{itemize}
+\end{learninggoals}
+
+在\cref{n1:exm:hilbert-minus-twentythree-cubic}中，我们用 \(f(X)=X^3-X-1\) 模素数的分解，判断虚二次域 \(\mathbb Q(\sqrt{-23})\) 中的素理想在 Hilbert 类域里怎样分解。现在固定 \(f\)，让有理素数 \(p\) 变化。\(f\) 的判别式为 \(-23\)，所以只要 \(p\ne23\)，约化就没有重根。约化可以是一个不可约三次式，可以分成一个一次因子和一个不可约二次因子，也可以分成三个一次因子。这三种情况各占多大比例？
+
+\ProseParagraphBreak
+
+三种情况在这个例子里都会出现。模 \(2\) 时，\(f(0)\) 和 \(f(1)\) 都等于 \(-1\)，所以约化没有根。三次多项式一旦可约就有一次因子，因此 \(f\) 模 \(2\) 不可约。模 \(5\) 时，\(f(2)=5\)，除去找到的一次因子可得
+\[
+	f(X)\equiv (X-2)(X^2+2X+3)\pmod 5.
+\]
+二次因子的判别式模 \(5\) 为 \(2\)，它在 \(\mathbb F_5\) 中没有平方根，所以 \(2\) 是整个三次多项式的唯一根。完全分裂的例子可沿用\chapref{n1:ch:19}找到的素数 \(59\)。把 \(4,13,42\) 分别代入，所得的 \(59,2183,74045\) 都是 \(59\) 的倍数，因而给出三个不同的根。
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:19}已经算出，\(f\) 的分裂域 \(M\) 的 Galois 群在三个根上是 \(S_3\)。Frobenius 为三循环时，三个根在同一个循环里，对应一个不可约三次因子。换位留下一个不动点，对应一个一次因子和一个不可约二次因子。恒等元固定全部三个根，对应完全分裂。\(S_3\) 的六个元素中，三循环有两个，换位有三个，恒等元只有一个。Chebotarev 定理把这些比例转化为素数的 Dirichlet 密度，依次是 \(1/3,1/2,1/6\)。
+
+\ProseParagraphBreak
+
+在 \(M/\mathbb Q\) 中，\(2\) 上方的两个位置给出互为逆的三循环 \(g,g^{-1}\)。要数出 Frobenius 属于这个共轭类的有理素数，可以先到 \(E=M^{\langle g\rangle}\) 中，数一数在扩张 \(M/E\) 中 Frobenius 等于 \(g\) 的位置。由于 \(M/E\) 是循环扩张，固定 \(E\) 的一个无分歧位置后，换一个上方位置不会改变 Frobenius 元，因而可以用类域论中的特征标筛选 \(g\)。最后还要算清，每个有理素数 \(p\) 上方有几个范数为 \(p\) 的位置能入选。
+
+\input{Part05/Chapter21/Section2101}
+\input{Part05/Chapter21/Section2102}
+\input{Part05/Chapter21/Section2103}
+
+\begin{chaptersummary}
+	记 \(G=\operatorname{Gal}(L/K)\)，\(H=\langle g\rangle\)。在 \(L^H\) 上，互反律和特征正交关系给出 Frobenius 等于 \(g\) 的位置的 Dirichlet 密度 \(1/|H|\)。若 \(K\) 的无分歧位置 \(v\) 的 Frobenius 与 \(g\) 共轭，则 \(L^H\) 中在 \(v\) 上方恰有 \(|Z_G(g)|/|H|\) 个位置既与 \(v\) 同范数，又在 \(L/L^H\) 中给出 Frobenius 元 \(g\)。较高剩余次数的位置在加权和中的总贡献在 \(s=1\) 附近有界。因此把中间域的密度除以这个重数，便得到底域中一个共轭类的密度 \(1/|Z_G(g)|\)。
+
+	\ProseParagraphBreak
+
+	对章首的 \(X^3-X-1\)，在 \(p\ne23\) 的素数中，没有根、恰有一个根、完全分裂的三种情况分别具有 Dirichlet 密度 \(1/3,1/2,1/6\)。这个例子里，一种分解型恰好对应 \(S_3\) 的一个共轭类。对 \(\Phi_5\)，模 \(2\) 和模 \(3\) 的约化都不可约。两个 Frobenius 元在 \((\mathbb Z/5\mathbb Z)^\times\) 中分别是 \(2\) 和 \(3=2^{-1}\)。取把生成元 \(2\) 送到 \(i\) 的四阶特征标，它在这两个元素上的值分别为 \(i\) 和 \(-i\)，就能把它们区分开。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:biquadratic-quartic-types}
+	令 \(\theta=\sqrt5+\sqrt{13}\)。求其在 \(\mathbb Q\) 上的最小多项式。略去判别式的素因子后，求模素数 \(p\) 的分解型为 \((1,1,1,1)\)、\((2,2)\)、\((4)\) 的三组素数各自的 Dirichlet 密度。
+\end{exercise}
+\begin{solution}
+	由 \((\sqrt{13}-\sqrt5)\theta=8\)，可知 \(\theta+8/\theta=2\sqrt{13}\)、\(\theta-8/\theta=2\sqrt5\)。因此 \(\mathbb Q(\theta)=\mathbb Q(\sqrt5,\sqrt{13})\)。这两个二次域不同，因为 \(13/5\) 不是有理数的平方，故合成域的次数为四。将 \(\theta^2-18=2\sqrt{65}\) 两边平方，所得首一四次式 \(X^4-36X^2+64\) 就是 \(\theta\) 的最小多项式。
+
+	合成域的 Galois 群可以独立改变两个平方根的符号。因为 \(\theta\) 以及它的每个共轭元都生成整个合成域，所以没有非平凡元素固定其中任何一个。每个非平凡元素的阶为二，因此在四个共轭上恰好交换两对根。恒等元给出四个一次因子，三个非平凡元素各给出两个不可约二次因子，没有群元素给出不可约四次式。由\cref{n1:thm:chebotarev-dirichlet}，三个密度依次为 \(1/4,3/4,0\)。若进一步检查 \(X^2-5\) 与 \(X^2-13\) 的分裂，还能分别读出两个平方根上的符号，区分给出同一种四次分解型的三个元素。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:hilbert-primes-represented-minus23}
+	求能写成 \(p=a^2+ab+6b^2\)（\(a,b\in\mathbb Z\)）的有理素数的 Dirichlet 密度。在 \(\mathbb Q(\sqrt{-23})\) 分裂的有理素数中，它们所占的相对 Dirichlet 密度是多少？
+\end{exercise}
+\begin{solution}
+	令 \(K=\mathbb Q(\sqrt{-23})\)，\(\omega=(1+\sqrt{-23})/2\)。由于 \(\mathcal O_K=\mathbb Z[\omega]\)，题中的二次型 \(N_{K/\mathbb Q}(a+b\omega)\) 取遍了 \(K\) 中所有代数整数的范数。计算密度时可略去分歧素数 \(23\)。若 \(N_{K/\mathbb Q}(a+b\omega)=p\)，则主理想 \((a+b\omega)\) 的范数为 \(p\)，它是 \(p\) 上方剩余次数为一的素理想，所以无分歧的 \(p\) 在 \(K\) 中分裂。反过来，若一个分裂素数上方的素理想由 \(a+b\omega\) 生成，理想范数给出 \(|N_{K/\mathbb Q}(a+b\omega)|=p\)。虚二次域中非零元素的范数为正，故这个生成元的范数就是 \(p\)。共轭保持主理想性，因此检查两个上方素理想中的任一个即可。
+
+	按\cref{n1:exm:hilbert-minus-twentythree-cubic}，\(f=X^3-X-1\) 的分裂域 \(M\) 是 \(K\) 的 Hilbert 类域。互反同构把主类送到恒等元，故上述条件等价于 \(p\) 在 \(M/\mathbb Q\) 中完全分裂。所求密度为 \(1/[M:\mathbb Q]=1/6\)。在 \(K\) 中分裂的集合密度为 \(1/2\)，用前者的加权和除以后者的加权和，极限为 \((1/6)/(1/2)=1/3\)。例如 \(59=5^2+5\cdot2+6\cdot2^2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cyclotomic-compatible-frobenius}
+	取 \(\zeta_{24}=e^{2\pi i/24}\)，令 \(\zeta_8=\zeta_{24}^3\)、\(\zeta_{12}=\zeta_{24}^2\)。对素数 \(p\nmid 6\)，要求它在合成域 \(\mathbb Q(\zeta_8,\zeta_{12})\) 中的算术 Frobenius 将 \(\zeta_8\) 送到 \(\zeta_8^3\)。在此条件下，再分别要求它将 \(\zeta_{12}\) 送到 \(\zeta_{12}^5\) 或 \(\zeta_{12}^7\)。求两组同时满足条件的素数的 Dirichlet 密度，并解释为何不能将两个单独的密度相乘。
+\end{exercise}
+\begin{solution}
+	第一项条件是 \(p\equiv3\pmod8\)，所以 \(p\equiv3\pmod4\)。若要求 \(p\equiv5\pmod{12}\)，则又必须有 \(p\equiv1\pmod4\)，两项无法同时成立。再看 \(p\equiv7\pmod{12}\) 的情形。满足第一项条件的整数模 \(24\) 余 \(3,11,19\) 之一。余 \(3\) 不合 \(p\nmid6\)，余 \(11\) 不满足第二项条件，只有余 \(19\) 时两项都成立。由 \(\zeta_8/\zeta_{12}=\zeta_{24}\) 可知合成域为 \(\mathbb Q(\zeta_{24})\)，其群为 \((\mathbb Z/24\mathbb Z)^\times\)，阶为八。第一组条件的密度为 \(0\)，第二组为 \(1/8\)。
+
+	由题设有 \(i=\zeta_8^2=\zeta_{12}^3\)。两个指定作用必须在 \(i\) 上一致。事实上两个分圆域各为四次，合成域次数为八，由 Galois 次数公式知交域次数为二，恰为 \(\mathbb Q(i)\)。每个单独条件的密度虽都是 \(1/4\)，交域上的限制却使这两个条件相关。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-intermediate-weight}
+	设 \(M/\mathbb Q\) 是群为 \(S_3\) 的有限 Galois 扩张，取一个换位 \(\tau\)，令 \(E=M^{\langle\tau\rangle}\)。只计在 \(M\) 中无分歧的有理素数。求在 \(M/E\) 中完全分裂的 \(E\) 的素理想的 Dirichlet 密度，并将这些素理想按下方有理素数的三种共轭类分别计数。
+\end{exercise}
+\begin{solution}
+	先按有理素数的 Frobenius 在三个陪集 \(S_3/\langle\tau\rangle\) 上的轨道分类。恒等元有三个长为一的轨道，故 \(E\) 中有三个范数为 \(p\) 的素理想，且它们都在 \(M/E\) 中分裂。换位的两个轨道长度为 \(1,2\)。在长度为一的轨道上，相对 Frobenius 是 \(\langle\tau\rangle\) 中的非平凡元 \(\tau\)，所以对应的素理想惰性。长度为二的轨道给出的相对 Frobenius 与换位的平方共轭，为恒等元，所以对应的二次素理想分裂。三循环只有一个长度为三的轨道，也因三循环的立方为恒等元而给出一个分裂的三次素理想。
+
+	把对应恒等元、换位、三循环的有理素数集依次记为 \(P_1,P_2,P_3\)。它们对分裂素理想加权和的贡献依次为
+	\[
+		3\sum_{p\in P_1}p^{-s},\qquad
+		\sum_{p\in P_2}p^{-2s},\qquad
+		\sum_{p\in P_3}p^{-3s}.
+	\]
+	后两项在实数 \(s\downarrow1\) 时有界。第一项除以 \(\log(1/(s-1))\) 后趋于 \(3/6=1/2\)，这就是相对于 \(E\) 的全部素理想计算的密度，与 \([M:E]=2\) 相符。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:a4-inverse-frobenius}
+	设 \(L/K\) 是有限 Galois 数域扩张，已将 \(\operatorname{Gal}(L/K)\) 与 \(A_4\) 等同，记 \(g=(123)\)。在四个字母上的自然作用中，求 Frobenius 的循环型为 \((3,1)\) 的无分歧素理想的 Dirichlet 密度。若分别要求 Frobenius 在 \(A_4\) 中与 \(g\) 或与 \(g^{-1}\) 共轭，密度各是多少？取 \(H=\langle g\rangle\)，说明怎样利用中间域 \(L^H\) 中相对剩余次数为一的位置区分后两个条件。
+\end{exercise}
+\begin{solution}
+	与 \(g\) 交换的置换必须固定 \(4\)，其在 \(\{1,2,3\}\) 上的作用由 \(1\) 的像决定，所以中心化子就是 \(H\)。\(g\) 的 \(A_4\) 共轭类有 \(12/3=4\) 个元素。换位 \((12)\) 把 \(g\) 共轭为 \(g^{-1}\)，而其他作同样共轭的元素与它相差 \(H\) 中的元素，故全都是奇置换。两个类在 \(A_4\) 中不交，合计八个元素，穷尽三循环。所求三个密度为 \(2/3,1/3,1/3\)。
+
+	在四个字母的作用中，\(H\) 正是 \(4\) 的稳定子，所以 \(A_4/H\) 与这四个字母一一对应。三循环只有一个不动字母。由\cref{n1:lem:cyclic-transfer-primes}，在 \(E=L^H\) 中，任一类的三循环都恰好给出一个相对剩余次数为一的位置。这个位置在 \(L/E\) 中的 Frobenius 既属于 \(H\)，又与底域的 Frobenius 共轭。\(H=\{1,g,g^{-1}\}\)，而 \(g\) 与 \(g^{-1}\) 分属两类，因此这个上方位置的 Frobenius 分别为 \(g\) 或 \(g^{-1}\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:s4-pair-partitions}
+	设 \(M/\mathbb Q\) 为一个首一四次不可约多项式的分裂域，群在四个根上为 \(S_4\)。把四个根分成两组、每组两个，不计组的次序。固定这样一个划分，取其稳定子的固定域 \(E\)。求 \(E/\mathbb Q\) 的次数，并求好素数在 \(E\) 中三种分解型的密度。
+\end{exercise}
+\begin{solution}
+	将四根编号为 \(1,2,3,4\)。用竖线分隔划分中的两组，共有 \(12|34,13|24,14|23\) 三个划分，\(S_4\) 在其上传递，故稳定子指数为三，\([E:\mathbb Q]=3\)。置换 \((12)\) 固定第一个划分并交换后两个，\((123)\) 则循环置换全部三个。因此 \(S_4\) 在这三个划分上的像含换位和三循环，等于 \(S_3\)。核有四个元素，恒等元和三个双换位都在核中，这就列出了整个核。
+
+	在分裂域中无分歧的素数处，\cref{n1:lem:cyclic-transfer-primes}的证明中，分解群在陪集上的轨道长度等于剩余次数，这一步不要求子群是循环的，因而也适用于这里的稳定子。它说明，Frobenius 在三个划分上的循环长度，就是 \(E\) 中各素理想的剩余次数。因为 \(S_4\to S_3\) 的每个纤维含四个元素，将 \(S_3\) 的恒等元、三个换位、两个三循环分别拉回，再用密度公式，便得 \((1,1,1),(1,2),(3)\) 型的密度依次为 \(1/6,1/2,1/3\)。例如四循环在三个划分上的像是换位，因为其平方是位于核中的双换位，它本身却不在核里。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:derangement-prime-bound}
+	设 \(f\in\mathbb Z[X]\) 首一、不可约，次数为 \(n>1\)。证明使 \(f\bmod p\) 没有一次因子的好素数构成的集合具有 Dirichlet 密度，且该密度至少为 \(1/n\)。可以从群同时作用在一对根上的轨道数入手。
+\end{exercise}
+\begin{solution}
+	记 \(G\) 为分裂域的 Galois 群，\(\Omega\) 为根集，\(u(g)\) 为 \(g\) 固定的根数。用 \(\mathbb E\) 表示在有限群 \(G\) 上取算术平均。先对任一有限 \(G\)-集 \(Y\)，用两种次序数满足 \(gy=y\) 的有序对 \((g,y)\)。按 \(g\) 分组，所得是各元素的不动点数之和。按 \(y\) 分组，每个 \(y\) 贡献其稳定子的阶，而一个轨道中的点数等于稳定子的指数，故每个轨道共贡献 \(|G|\) 对。两边除以 \(|G|\)，便得平均不动点数等于轨道数。\(f\) 不可约，所以 \(G\) 在 \(\Omega\) 上传递，\(\mathbb E u=1\)。再看 \(G\) 在 \(\Omega^2\) 上的作用。一个有序对被 \(g\) 固定，恰好要两个坐标都被固定，故不动点数为 \(u(g)^2\)。记轨道数为 \(r\)，便有 \(\mathbb E u^2=r\)。对角线和它的补集都是非空不变子集，所以 \(r\ge2\)。
+
+	对每个 \(1\le u\le n\)，有 \((u-1)(u-n)\le0\)，而 \(u=0\) 时左边等于 \(n\)。于是
+	\[
+		n\,\frac{\#\{g:u(g)=0\}}{|G|}
+		\ \ge\ \mathbb E\bigl((u-1)(u-n)\bigr)=r-1\ge1.
+	\]
+	好素数处的一次因子数就是 Frobenius 的不动点数。由\cref{n1:thm:chebotarev-dirichlet}，所求密度为 \(\#\{g:u(g)=0\}/|G|\)，将上式除以 \(n\) 即得下界。二次不可约多项式的 Galois 群只有恒等元和一个换位，恰有一半元素没有不动点，故达到下界。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:recover-galois-from-split-set}
+	设 \(L_1,L_2\) 是同一整体域 \(K\) 在指定可分闭包中的两个有限 Galois 扩张，\(P_i\) 是在 \(L_i\) 中完全分裂的底域非 Archimedes 位置集。求 \(P_1\setminus P_2\) 的 Dirichlet 密度，并证明该密度为零当且仅当 \(L_2\subseteq L_1\)。若两个完全分裂集的对称差密度为零，可推出什么？
+\end{exercise}
+\begin{solution}
+	删去在合成域 \(M=L_1L_2\) 中分歧的有限个位置。在剩下的位置上，一个 Frobenius 同时在两域上作用平凡，当且仅当它固定由两域生成的 \(M\)。所以 \(P_1\cap P_2\) 的密度是 \(1/[M:K]\)。从 \(P_1\) 的密度中扣去这一项得
+	\[
+		\delta_K(P_1\setminus P_2)=\frac1{[L_1:K]}-\frac1{[M:K]}.
+	\]
+	它为零等价于 \([M:L_1]=1\)，即 \(L_2\subseteq L_1\)。若对称差密度为零，两个方向的差集都具有密度零，故两域在选定的可分闭包中相等。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:constant-and-geometric-frob}
+	取 \(K=\mathbb F_5(T)\) 和 \(L=\mathbb F_{25}(T,\sqrt T)\)。对一个首一不可约多项式 \(h\in\mathbb F_5[T]\)、\(h\ne T\)，用 \(\deg h\) 和 \(h(0)\) 描述其在两个二次子域 \(\mathbb F_{25}(T)\) 和 \(K(\sqrt T)\) 上的 Frobenius。求所得各对作用的 Dirichlet 密度。
+\end{exercise}
+\begin{solution}
+	写 \(d=\deg h\)，令 \(\alpha=T\bmod h\in\mathbb F_{5^d}^\times\)。常数扩张处处无分歧，\(X^2-T\) 的判别式 \(4T\) 在 \(h\ne T\) 处也是单位，故 \(h\) 在 \(L\) 中无分歧。在常数域上，算术 Frobenius 作 \(c\mapsto c^{5^d}\)，故 \(d\) 偶时它是恒等元，\(d\) 奇时是非平凡元。在 \(K(\sqrt T)\) 中，模 \(h\) 上方的素位置约化后，\(\sqrt T\) 的像与它本身之比为 \((\sqrt T)^{5^d-1}=\alpha^{(5^d-1)/2}\)。利用 \(\alpha\) 的最小多项式和有限域范数公式，得到
+	\[
+		N_{\mathbb F_{5^d}/\mathbb F_5}(\alpha)=\alpha^{(5^d-1)/4}=(-1)^d h(0),
+		\qquad
+		\alpha^{(5^d-1)/2}
+		=\bigl(N_{\mathbb F_{5^d}/\mathbb F_5}(\alpha)\bigr)^2,
+	\]
+	故该符号对 \(h(0)=1,4\) 是 \(+1\)，对 \(h(0)=2,3\) 是 \(-1\)。
+
+	\(T\) 在位置 \(T=0\) 的赋值为一，开平方使这个位置分歧，常数扩张在这里无分歧。故两二次域不同，合成域的群是两个二阶群的直积。去掉 \(T=0\) 和无穷位置后，四个群元素各给出密度 \(1/4\)。固定 \(d\) 的奇偶性时，常数域上的那项作用已完全确定。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:trace-density-separation}
+	设 \(\rho_1,\rho_2\) 是同一整体域的绝对 Galois 群的两个连续、有限像、同维而不同构的复表示，维数为 \(n\ge1\)。证明两者的 Frobenius 迹不同的无分歧非 Archimedes 位置组成的集合具有 Dirichlet 密度，且密度至少是 \(1/(2n^2)\)。在一维情形举出达到下界的例子。
+\end{exercise}
+\begin{solution}
+	取公共有限商 \(G\)，记两特征标之差为 \(\psi\)。复表示完全可约，故 \(\psi=\sum_j a_j\chi_j\)，其中 \(\chi_j\) 为两两不同的不可约特征标，系数 \(a_j\) 是整数。两表示不同构，故并非所有 \(a_j\) 为零。等维条件给出 \(\sum_j a_j\chi_j(1)=0\)。因为各 \(\chi_j(1)>0\)，非零系数中既有正数，又有负数。将\cref{n1:prop:frobenius-trace-detection}证明中的重数公式用于两个不可约表示，便得 \(\chi_j\) 与 \(\chi_k\) 的内积在 \(j=k\) 时为 \(1\)，否则为 \(0\)。因此
+	\[
+		\frac1{|G|}\sum_{g\in G}|\psi(g)|^2=\sum_j a_j^2\ge2.
+	\]
+	有限阶复矩阵的特征值模长都是一，故 \(|\psi(g)|\le2n\)。于是 \(2\le4n^2\,\#\{g:\psi(g)\ne0\}/|G|\)。由\cref{n1:prop:frobenius-trace-detection}，这个比例就是所求密度。取 \(\mathbb Q(i)/\mathbb Q\) 的平凡特征和非平凡特征，它们的值恰在非平凡群元上不同，密度为 \(1/2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:continuous-traces-finite-quotients}
+	设 \(K\) 为数域，\(\ell\) 为素数，\(\rho_1,\rho_2:G_K\to\operatorname{GL}_n(\mathbb Z_\ell)\) 为连续表示，在同一有限集以外的非 Archimedes 位置均无分歧，即相应的惯性群在两个表示下都作用平凡。此时 Frobenius 迹是算术 Frobenius 任一提升的迹。若在一个 Dirichlet 密度为一的无分歧位置集上，两表示的 Frobenius 迹相等，证明 \(\operatorname{tr}\rho_1(g)=\operatorname{tr}\rho_2(g)\) 对每个 \(g\in G_K\) 成立。
+\end{exercise}
+\begin{solution}
+	如果某个 \(g\) 的两个迹不同，该迹差在 \(\mathbb Z_\ell\) 中的赋值就有限。取 \(m\) 大于这个赋值，则迹差模 \(\ell^m\) 仍非零。将两个表示模 \(\ell^m\) 约化，记为 \(\bar\rho_1,\bar\rho_2\)。同态 \(h\mapsto(\bar\rho_1(h),\bar\rho_2(h))\) 的像是有限群 \(G_m\)，其核是开正规子群，对应于 \(K\) 的有限 Galois 扩张。在 \(G_m\) 中，\(g\) 的像所在共轭类中的每个元素都有相同的模 \(\ell^m\) 迹差，因为取迹与共轭相容。
+
+	由密度定理，Frobenius 属于这个类的位置集有正 Dirichlet 密度。删去题设的有限例外后，在每个这样的位置，算术 Frobenius 的提升在 \(G_m\) 中的像就是相应的有限层 Frobenius 元。其两个迹之差是原迹差模 \(\ell^m\) 的约化，故两个迹在 \(\mathbb Z_\ell\) 中也不同。这就使一个正密度的位置集落在题设密度为一的集合的补集中，矛盾。这里每次只需考察一个由 \(g\) 和迹差确定的有限商。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:least-split-prime-minus23}
+	求使 \(X^3-X-1\) 模 \(p\) 分解成三个互异一次因子的最小有理素数 \(p\)。利用\cref{n1:ex:hilbert-primes-represented-minus23}的二次型给出能排尽所有较小素数的证明。
+\end{exercise}
+\begin{solution}
+	章首已验证 \(59\) 满足条件，故只需检查 \(p\le59\)。当 \(p=23\) 时多项式有重根，可以排除。其余素数完全分裂当且仅当 \(p=a^2+ab+6b^2\)。配方得
+	\[
+		p=(a+b/2)^2+23b^2/4 .
+	\]
+	由 \(23b^2/4\le p\le59\) 得 \(|b|\le3\)。若 \(b=0\)，则 \(p=a^2\)，不可能是素数。若 \(b\) 为奇数，模 \(2\) 有 \(a^2+ab\equiv a(a+1)\equiv0\)，而配方又给出 \(p\ge23/4>2\)，所以也无法得到素数。只剩 \(b=\pm2\)，这时 \(p=u^2+23\)，其中 \(u=a\pm1\)。由 \(p\le59\) 得 \(|u|\le6\)。奇数 \(u\) 给出大于 \(2\) 的偶数。取 \(|u|=0,2,4,6\)，依次得到 \(23,27,39,59\)，剔除分歧素数 \(23\) 后，只有 \(59\) 是素数。故 \(59\) 是所求的最小素数。
+\end{solution}

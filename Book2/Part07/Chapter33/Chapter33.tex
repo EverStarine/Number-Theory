@@ -1,0 +1,192 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2613 至 2649 行。
+
+\OptionalChapter[\texorpdfstring{\(L\)}{\detokenize{L}} 函数族的中心值与低位零点]{\mbox{\(L\) 函数族的中心值}\allowbreak\mbox{与低位零点}}{n2:ch:33}
+\BookChapterNumber{n2:ch:33}
+
+\begin{chapterabstract}
+ 设 \(q\) 为奇素数。将 \(L(1/2,\chi)\) 对模 \(q\) 的全部非主 Dirichlet 特征取平均。随着 \(q\) 增大，中心值本身的平均趋于 \(1\)，中心值的模平方的平均则与 \(\log q\) 渐近相等。由这两个平均值和 Cauchy--Schwarz 不等式可以估计至少有多少个中心值非零。再给每个中心值乘上适当的权，借助 Khan 和 Ngo 的矩估计，可以证明非零比例的下极限至少为 \(3/8\)。本章还用显式公式计算中心附近零点的一层密度，并与酉矩阵的本征角作比较。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 按有限导子和无穷处参数比较族中各成员的解析导子，说明取平均时每个成员占多少权重。
+ \item 从近似函数方程的两个权函数估计截断长度，并给出整个族都适用的误差界。
+ \item 用 Hurwitz \(\zeta\) 函数按剩余类展开 Dirichlet 中心值，计算一阶矩和绝对二阶矩，并由带权矩推导非零比例的下界。
+ \item 按平均间距换算零点高度，利用特征正交关系计算一层密度，并用严格余项界验证具体中心值非零。
+ \end{itemize}
+\end{learninggoals}
+
+怎样证明一个 Dirichlet \(L\) 函数的中心值 \(L(1/2,\chi)\) 非零？先看模 \(5\) 的一个例子。模 \(5\) 的可逆剩余类都是 \(2\) 的幂，因此给定 \(\chi(2)=i\)，就确定了一个四次特征。它在 \(1,2,3,4,0\bmod5\) 上依次取 \(1,i,-i,-1,0\)。
+
+\ProseParagraphBreak
+
+由\cref{n2:prop:dirichlet-nonprincipal-tail}，级数 \(\sum_{n\ge1}\chi(n)/\sqrt n\) 收敛到 \(L(1/2,\chi)\)。每五项合成一组，取实部便得
+\[
+ \Re L(1/2,\chi)=\sum_{j\ge0}
+   \left(\frac1{\sqrt{5j+1}}-\frac1{\sqrt{5j+4}}\right).
+\]
+第一组贡献 \(1/2\)，以后每一组的贡献也都为正，所以 \(\Re L(1/2,\chi)>1/2\)。另一个四次特征是 \(\bar\chi\)，它的中心值是 \(L(1/2,\chi)\) 的复共轭，因而也非零。若遇到各组实部有正有负的特征，还可以只算前若干项，再给出余项的上界。\cref{n2:exm:3304:quartic-certificate}将用同一个例子说明这种办法。
+
+\ProseParagraphBreak
+
+模 \(5\) 的三个非主特征中，至少有两个的中心值非零。换成任意奇素数 \(q\)，模 \(q\) 的非主特征就有 \(q-2\) 个。能否不逐个求值，直接估计其中至少有多少个中心值非零？若这些值的总和不为零，至少就有一个非零。要得到更好的下界，还得估计每一项的模平方之和。设有 \(r\) 个非零项，只对这 \(r\) 项用 Cauchy--Schwarz 不等式，便得
+\[
+  \left|\sum_{\chi\ne\chi_0} L(1/2,\chi)\right|^2
+       \le r\sum_{\chi\ne\chi_0}|L(1/2,\chi)|^2 ,
+\]
+其中 \(\chi_0\) 表示主特征。只要有左端的下界和右端模平方和的正上界，就可以估计 \(r\) 的下界。
+
+\ProseParagraphBreak
+
+若逐个求值，\chapref{n2:ch:05}的近似函数方程可以缩短计算所需的和。比较\chapref{n2:ch:26}与\chapref{n2:ch:31}中的模形式时，权或谱参数也会影响截断长度。若只求上面两个和，则可以用特征正交关系先对 \(\chi\) 求和。本章最后考察靠近中心点的零点。为了比较不同模数下的零点分布，先用各自的平均间距作单位。
+
+\input{Part07/Chapter33/Section3301}
+\input{Part07/Chapter33/Section3302}
+\input{Part07/Chapter33/Section3303}
+\input{Part07/Chapter33/Section3304}
+
+\begin{chaptersummary}
+ 对奇素数 \(q\)，模 \(q\) 的非主特征共有 \(q-2\) 个。要逐个计算中心值，可以把平滑近似函数方程的两段和截到同一长度，给出全族通用的误差界。要计算中心值的矩，则可以按剩余类写成 Hurwitz \(\zeta\) 值的有限和。暂时计入主特征，特征正交关系在一阶矩中只保留剩余类 \(1\) 的系数，在绝对二阶矩中则留下每个可逆剩余类的系数的模平方。扣去主特征后，两个平均分别是 \(1+O(q^{-1/2})\) 和 \(\log q+O(1)\)。
+
+ \ProseParagraphBreak
+
+ 将这两个矩代入 Cauchy--Schwarz 不等式，就能证明当 \(q\) 充分大时，非零中心值至少有常数倍的 \(q/\log q\) 个。用 Möbius 系数和根数构造调节多项式后，Khan 和 Ngo 的带权矩估计给出更强的结论，非零比例的下极限至少为 \(3/8\)。
+
+ \ProseParagraphBreak
+
+ 对每个非平凡零点 \(\rho=\tfrac12+i\gamma\)，在 \(\gamma\log q/(2\pi)\) 处取测试函数 \(\phi\) 的值。若 \(\phi\) 是实值偶 Schwartz 函数，且 \(\operatorname{supp}\widehat\phi\subset(-1,1)\)，则零点和的族平均趋于 \(\int_{\mathbb R}\phi(x)\,\mathrm dx\)。用 \(\phi\) 的整延拓取值时，这个结论无条件成立。在广义 Riemann 假设下，\(\gamma\) 是实数，上式给出按平均间距换算的零点高度的一层密度。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:3301:odd-maass}
+ 设 \(u\) 是层一、权零的 Hecke--Maass 尖点形式，谱参数为 \(r\in\mathbb R\)，且 \(u(-x+iy)=-u(x+iy)\)。采用式~\eqref{n2:eq:3103:maass-fourier}的 Fourier 展开，写 \(\rho(n)=\rho(1)\lambda(n)\)（\(n>0\)），其中 \(\rho(1)\ne0\)，\(\lambda(n)\) 至多按 \(n\) 的固定幂增长。虚轴上有 \(u(iy)=0\)。改取 \(F(y)=(\partial_xu)(iy)\)，计算其 Mellin 积分，求出 \(L(s,u)=\sum_{n\ge1}\lambda(n)n^{-s}\) 的两个无穷因子和根数。
+\end{exercise}
+\begin{solution}
+ 奇偶性给出 \(\rho(-n)=-\rho(n)\)。在 \(x=0\) 对 Fourier 级数求导，因 \(e(nx)\) 的导数为 \(2\pi in e(nx)\)，正负频率的贡献相等，故
+ \[
+ F(y)=4\pi i\rho(1)\sqrt y\sum_{n\ge1}n\lambda(n)K_{ir}(2\pi ny).
+ \]
+ 对每个 \(y>0\)，\(K_{ir}(2\pi ny)\) 的指数衰减允许逐项求导。变换 \(z\mapsto-1/z\) 保持 \(u\) 不变。在 \(z=iy\) 处，像点的实部关于 \(x\) 的导数为 \(-1/y^2\)，虚部关于 \(x\) 的导数为零。因此 \(F(y)=-y^{-2}F(1/y)\)。置 \(H(y)=yF(y)\)，则 \(H(1/y)=-H(y)\)。上式的 Fourier 级数在 \(y\to\infty\) 时指数衰减，用这个反演关系也能控制 \(y\to0\) 的一端。所以
+ \[
+ J(s)=\int_0^\infty H(y)y^{s-1/2}\,\frac{\mathrm dy}{y}
+ \]
+ 在每个紧集上一致绝对收敛，定义整函数，且代换 \(y\mapsto1/y\) 后有 \(J(s)=-J(1-s)\)。
+
+ 在 \(\Re s\) 充分大时逐项积分。确实，由 \(K\) 的积分表示，\(|K_{ir}(x)|\le K_0(x)\)，将每一项换成绝对值后，其积分之和至多为常数乘以 \(\sum_{n\ge1}|\lambda(n)|n^{-\Re s}\)。把\secref{n2:sec:3301}中的 Bessel 积分公式用于 \(s+1\)，得到
+ \[
+ J(s)=i\pi\rho(1)\,
+ \Gamma_{\mathbb R}(s+1+ir)\Gamma_{\mathbb R}(s+1-ir)L(s,u).
+ \]
+ 除以 \(i\pi\rho(1)\) 即得完成函数的整延拓。它关于中心 \(1/2\) 满足符号为负的函数方程，根数为 \(-1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3301:count-weight}
+ 在有限非空集合上取等权平均 \(\mathbb E\)。设 \(w\ge0\)，\(\mathbb Ew=1\)，\(\mathbb E(w-1)^2=v\)。对一个子集 \(S\)，设 \(p=\mathbb E\mathbf{1}_S\)，\(a=\mathbb E(w\mathbf{1}_S)\)。求证
+ \[
+ |a-p|\le\sqrt{vp(1-p)},\qquad p\ge\frac{a^2}{1+v}.
+ \]
+ 举出一个子集及权重，使第一式取等号而 \(a\ne p\)。
+\end{exercise}
+\begin{solution}
+ 由于 \(\mathbb E(w-1)=0\)，有 \(a-p=\mathbb E((w-1)(\mathbf{1}_S-p))\)。指示函数的方差是 \(p(1-p)\)，对右边用 Cauchy--Schwarz 不等式即得第一式。第二次把不等式用于 \(a=\mathbb E(w\mathbf{1}_S)\)，得到 \(a^2\le(\mathbb Ew^2)p\)，其中 \(\mathbb Ew^2=1+v\)。例如取两个点，令 \(S\) 只含第一点，权重依次为 \(2,0\)。此时 \(p=1/2,\ a=1,\ v=1\)，第一式的两边都是 \(1/2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3302:integer-cut}
+ 给定 \(A>0\)。对每个奇素数 \(q\)，写出一个整数 \(M=M(q,A)\)，使模 \(q\) 的每个非主特征都可在中心用两段各取 \(n\le M\) 的不完全 Gamma 加权和计算，且截断误差严格小于 \(q^{-A}\)。证明固定 \(A\) 时可取 \(M=O_A(\sqrt{q\log q})\)。
+\end{exercise}
+\begin{solution}
+ 取
+ \[
+ M=\left\lceil\sqrt{\frac{q}{\pi}\big((A+1)\log q+1\big)}\right\rceil .
+ \]
+ 因 \(q\ge3\)，故 \(M\ge1\) 且 \(M\ge\sqrt{q/\pi}\)，可用式~\eqref{n2:eq:3302:central-tail}。向上取整使得 \(e^{-\pi M^2/q}\le e^{-1}q^{-A-1}\)。代入两段余项的共同上界，得到 \(|R|\le 3q^{-A}/(4\pi M^{3/2})<q^{-A}\)。固定 \(A\) 后，根号内为 \(O_A(q\log q)\)，取整至多增加一。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3303:twisted-first}
+ 设 \(q\) 是奇素数，\(b\) 是满足 \(1\le b\le q-1\) 的整数。用 Hurwitz \(\zeta\) 函数写出
+ \[
+ \frac{1}{q-2}\sum_{\chi\in\mathcal X_q}\overline{\chi(b)}L(1/2,\chi)
+ \]
+ 的精确值，并证明它等于 \(b^{-1/2}+O(q^{-1/2})\)，其中隐含常数与 \(b\) 无关。
+\end{exercise}
+\begin{solution}
+ 当 \(\Re s>1\) 时，先按模 \(q\) 剩余类拆开 \(L(s,\chi)\)，再将 \(\overline{\chi(b)}\chi(a)\) 对全部特征求和。正交关系只留下 \(a=b\)，其系数为 \(q-1\)。由亚纯延拓，
+ \[
+ \sum_{\chi\bmod q}\overline{\chi(b)}L(s,\chi)
+       =(q-1)q^{-s}\zeta(s,b/q).
+ \]
+ 在 \(s=1/2\) 右边正则。主特征在 \(b\) 处的值为一，扣除其贡献，所求平均恰为
+ \[
+ \frac{(q-1)q^{-1/2}\zeta(1/2,b/q)
+             -(1-q^{-1/2})\zeta(1/2)}{q-2}.
+ \]
+ 对 \(0<x\le1\)，有 \(\zeta(1/2,x)=x^{-1/2}+\zeta(1/2,1+x)\)。后一项在 \(1\le1+x\le2\) 上有界。取 \(x=b/q\)，第一项给出的贡献为 \((q-1)b^{-1/2}/(q-2)\)，与 \(b^{-1/2}\) 相差 \(O(q^{-1})\)。有界余项和已扣除的主特征项合计为 \(O(q^{-1/2})\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3303:parity-moments}
+ 设 \(q\ge5\) 为素数，将 \(\mathcal X_q\) 分成奇、偶两组，分别以组内成员个数为分母求 \(|L(1/2,\chi)|^2\) 的平均。证明这两个平均之差为 \(O(1)\)，并求出它们各自的对数主项。
+\end{exercise}
+\begin{solution}
+ 先计入主特征。写 \(Z_a=\zeta(1/2,a/q)\)，这是实数。把 \(L(1/2,\chi)=q^{-1/2}\sum_{a=1}^{q-1}\chi(a)Z_a\) 代入绝对值平方。乘以 \(\chi(-1)\) 后再对全部特征求和，此时正交关系要求 \(-a\equiv b\bmod q\)，从而
+ \[
+ D=\frac{1}{q-1}\sum_{\chi\bmod q}\chi(-1)|L(1/2,\chi)|^2
+      =\frac1q\sum_{a=1}^{q-1}Z_a Z_{q-a}.
+ \]
+ 由上一题的平移公式，\(|Z_a|\ll (a/q)^{-1/2}\)。当 \(a\le q/2\) 时，\(|Z_{q-a}|\ll1\)，所以这一半对 \(|D|\) 的贡献至多为常数乘以 \(q^{-1/2}\sum_{a\le q/2}a^{-1/2}=O(1)\)。代换 \(a\mapsto q-a\) 后，另一半满足同一估计。
+
+ 记全部特征的等权二阶矩为 \(B\)。由\secref{n2:sec:3303}的二阶矩估计以及 \(L(1/2,\chi_0)=(1-q^{-1/2})\zeta(1/2)=O(1)\)，有 \(B=\log q+O(1)\)。全部特征中奇、偶各有 \((q-1)/2\) 个，以各组大小为分母，两组平均分别为 \(B-D,B+D\)。奇组无需改动。偶组去掉主特征后，平均变为
+ \[
+ B+D+\frac{2}{q-3}\big(B+D-|L(1/2,\chi_0)|^2\big).
+ \]
+ 新增项为 \(O((\log q)/q)\)，故两组的组内平均都等于 \(\log q+O(1)\)，其差为 \(O(1)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3303:threshold}
+ 在有限概率空间上，设 \(Z_\chi=M_\chi L(1/2,\chi)\)，其中 \(M_\chi\) 是复权。计算得到近似值 \(\widetilde Z_\chi\)，满足每项 \(|Z_\chi-\widetilde Z_\chi|\le e\)。已知 \(|\mathbb E\widetilde Z|\ge1\)，\((\mathbb E|\widetilde Z|^2)^{1/2}\le2\)，且 \(e\le1/20\)。证明 \(|Z_\chi|>1/4\) 的成员所占概率至少为 \((14/41)^2\)，并据此给出中心值非零的概率下界。
+\end{exercise}
+\begin{solution}
+ 对 \(\delta\ge0\) 设 \(S=\{\chi:|Z_\chi|>\delta\}\)。在补集上 \(|Z|\le\delta\)。分开两部分，对 \(S\) 上的部分应用 Cauchy--Schwarz 不等式，得
+ \[
+ |\mathbb E Z|\le \delta+(\mathbb E|Z|^2)^{1/2}\mathbb P(S)^{1/2}.
+ \]
+ 由绝对误差界，\(|\mathbb E Z|\ge1-e\)，而二次平均范数的三角不等式给出 \((\mathbb E|Z|^2)^{1/2}\le2+e\)。取 \(\delta=1/4\)，移项得 \((2+e)\sqrt{\mathbb P(S)}\ge3/4-e\ge14/20\)。因 \(2+e\le41/20\)，平方即得所列下界。对 \(S\) 中的每个成员，乘积 \(M_\chi L(1/2,\chi)\) 非零，因此中心值非零的概率也至少为 \((14/41)^2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3304:central-derivatives}
+ 设自对偶完成函数 \(\Lambda(s)=D(s)L(s)\) 关于 \(s=1/2\) 的根数为 \(\varepsilon\in\{-1,1\}\)。设 \(D,L\) 在中心附近全纯，\(D(1/2)\ne0\)，\(L\) 不恒等于零。当 \(\varepsilon=-1\) 时，求 \(L''(1/2)\) 与 \(L'(1/2)\) 的关系，并判定 \(L'(1/2)=0\) 时中心零点的最小可能重数。当 \(\varepsilon=1\) 且 \(L(1/2)=0\) 时，重数有何限制？
+\end{exercise}
+\begin{solution}
+ 令 \(h=s-1/2\)。函数方程写成 \(\Lambda(1/2+h)=\varepsilon\Lambda(1/2-h)\)。比较 Taylor 系数，\(\varepsilon=-1\) 时偶次项全为零，所以中心处 \(\Lambda=\Lambda''=0\)。先由 \(D(1/2)\ne0\) 得 \(L(1/2)=0\)，再对 \(DL\) 求两次导数，有
+ \[
+ L''(1/2)=-2\frac{D'(1/2)}{D(1/2)}\,L'(1/2).
+ \]
+ 若一阶导数也为零，\(L\) 在中心至少有三重零点。由于 \(D\) 在中心非零，\(L\) 和 \(\Lambda\) 的消失阶数相同，只能为奇数。仅就题设条件而言，取 \(D(s)=1,\ L(s)=(s-1/2)^3\) 即可达到三重。在根数为 \(1\) 时，\(\Lambda\) 的奇次项全为零，因此一旦中心值为零，消失阶数就是至少为二的偶数。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:3304:central-multiplicities}
+ 设奇素数模非主特征族的各成员都满足广义 Riemann 假设，且按重数计零点时有如下一层密度极限。对每个实偶 Schwartz 函数 \(\phi\)，若其 Fourier 变换支撑在 \((-1,1)\) 内，则
+ \[
+ \lim_{q\to\infty}\frac1{q-2}\sum_{\chi\in\mathcal X_q}
+ \sum_{\rho_\chi=1/2+i\gamma_\chi}
+ \phi\!\left(\frac{\gamma_\chi\log q}{2\pi}\right)
+ =\int_{\mathbb R}\phi(x)\,\mathrm dx .
+ \]
+ 这里 \(q\) 沿素数趋于无穷，内和遍及非平凡零点。若 \(m_\chi\) 是中心零点重数（中心值非零时取零），证明平均重数的上极限至多为一，并对每个整数 \(r\ge1\) 估计 \(m_\chi\ge r\) 的成员所占比例。
+\end{optionalexercise}
+\begin{solution}
+ 固定 \(0<\sigma<1\)，取实偶函数 \(g\in C_c^\infty(-\sigma/2,\sigma/2)\)，满足 \(\int_{\mathbb R}g\ne0\)。作逆 Fourier 变换
+ \[
+ H(x)=\int_{\mathbb R}g(u)e^{2\pi iux}\,\mathrm du,\qquad
+ \phi(x)=\frac{|H(x)|^2}{|\int_{\mathbb R} g|^2}.
+ \]
+ 则 \(\phi\) 是非负的实偶 Schwartz 函数，且 \(\phi(0)=1\)。乘积的 Fourier 变换是两个变换的卷积，这两个变换的支撑都紧含于 \((-\sigma/2,\sigma/2)\)，故 \(\widehat\phi\) 的支撑紧含于 \((-\sigma,\sigma)\)。在广义 Riemann 假设下，各 \(\gamma_\chi\) 都是实数，中心的 \(m_\chi\) 项各贡献一，其余项均非负。用题设的极限和 Plancherel 等式，得
+ \[
+ \limsup_{q\to\infty}\frac1{q-2}\sum_{\chi\in\mathcal X_q}m_\chi
+      \le\int_{\mathbb R}\phi(x)\,\mathrm dx
+      =\frac{\int_{\mathbb R}|g(u)|^2\,\mathrm du}
+                   {|\int_{\mathbb R}g(u)\,\mathrm du|^2}.
+ \]
+ 对固定 \(\sigma\)，在该区间内部取一列实偶光滑截断 \(0\le g_j\le1\)，使其在 \([-\sigma/2+1/j,\sigma/2-1/j]\) 上等于一，支撑紧含于原区间。它们逐点几乎处处趋于区间的指示函数。由控制收敛，分子趋于 \(\sigma\)，分母趋于 \(\sigma^2\)，所以上极限至多为 \(1/\sigma\)。再令 \(\sigma\uparrow1\)，即得上界一。最后，由 \(r\mathbf{1}_{m_\chi\ge r}\le m_\chi\)，所求比例的上极限至多为 \(1/r\)。
+\end{solution}

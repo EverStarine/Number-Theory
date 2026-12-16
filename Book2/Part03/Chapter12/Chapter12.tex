@@ -1,0 +1,242 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第12章　均匀分布与指数和
+% 纲要位置：数论计划纲要.md，第 1774 行。
+
+\chapter{均匀分布与指数和}
+\label{n2:ch:12}
+\BookChapterNumber{n2:ch:12}
+
+\begin{chapterabstract}
+ 怎样从指数和判断一列数的小数部分在各区间中出现的频率？本章先证明环面上的 Weyl 判别法，再用几何级数分析旋转轨道及其能同时逼近的目标。若多项式有无理的非常数项系数，可用逐次差分证明序列均匀分布。结合首项系数的有理逼近，还能估计给定长度的指数和。对一般光滑相位，一阶和二阶导数检验给出和的上界。给和加上光滑权后，Poisson 求和与驻相法还能计算主项。每个整数频率 \(m\) 对应相位 \(f(t)-mt\)，它的非退化驻点满足 \(f'(t)=m,\ f''(t)\ne0\)。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+  \item 用整数关系求出环面旋转的轨道闭包，判断给定目标能否同时逼近。
+  \item 把多项式指数和降到一次相位，从有理逼近的分母读出 Weyl 界的节省量。
+  \item 按导数与整数的距离分段，在二阶导数的绝对值趋于零时选取适当的区间尺度。
+  \item 对光滑权作 Poisson 求和，计算非退化驻点的相位与振幅，并用指数和估计格点数。
+ \end{itemize}
+\end{learninggoals}
+
+从单位圆上的 \(1\) 出发，每次转过五分之一圈，走五步就会访问五个等距的点。把这些点看成复数，相加得到零。现在改为第 \(n\) 步到达从 \(1\) 转过 \(n^2/5\) 圈的位置。前五步还能走遍原来的五个点吗？总和还会为零吗？
+
+\ProseParagraphBreak
+
+记 \(e(t)=\exp(2\pi i t)\)。前五步对应的复数之和为
+\[
+ \sum_{n=1}^{5} e(n^2/5)=1+2e(1/5)+2e(-1/5)
+      =1+4\cos(2\pi/5)>0 .
+\]
+一次相位中，模 \(5\) 的每个剩余类各出现一次。换成平方后，余数 \(0\) 出现一次，\(1\) 和 \(4\) 各出现两次，因此五项不能完全抵消。
+
+\ProseParagraphBreak
+
+将有理系数 \(1/5\) 换成无理数 \(\alpha\) 后，\(\alpha n^2\) 的小数部分不再周期重复。把整圆的长度记作 \(1\)，前 \(N\) 项落在任意给定圆弧内的比例会趋于弧长吗？可以先用两个积分相差很小的连续函数从上下夹住圆弧的示性函数，再用三角多项式逼近这两个连续函数。这样，只须逐个考察整数频率的指数平均。若还想估计前 \(N\) 项具体抵消了多少，则要比较 \(\alpha\) 与分母适中的有理数有多接近。对更一般的光滑相位，也可以直接用导数估计相邻整数之间的相位差，从而找出哪些项容易同向累加。
+
+\input{Part03/Chapter12/Section1201}
+\input{Part03/Chapter12/Section1202}
+\input{Part03/Chapter12/Section1203}
+\input{Part03/Chapter12/Section1204}
+
+\begin{chaptersummary}
+ 对 \(d\) 维环面上从原点出发的轨道 \(n\alpha\)，频率 \(h\in\mathbb Z^d\) 的指数平均趋于零，当且仅当 \(h\cdot\alpha\) 不是整数。所有满足 \(h\cdot\alpha\in\mathbb Z\) 的 \(h\) 共同给出轨道闭包的方程 \(h\cdot y\in\mathbb Z\)。若只有 \(h=0\) 满足 \(h\cdot\alpha\in\mathbb Z\)，轨道就在整个环面上均匀分布。对实多项式序列，只要某个非常数项的系数无理，均匀分布仍然成立。对次数至少为二的多项式，要估计给定长度的指数和，先反复差分得到一批一次相位，再用首项系数的有理逼近分母控制它们的频率有多接近整数。
+
+ \ProseParagraphBreak
+
+ 对一般实相位 \(f\)，若 \(f'\) 单调且与整数的距离有正下界，一阶检验给出的上界就与区间长度无关。若 \(f'\) 穿过整数 \(m\)，附近有多少项能同向累积，取决于 \(|f''|\) 的大小。对带光滑权 \(w\) 的和，Poisson 求和把频率 \(m\) 对应的项写成积分。若 \(t_0\) 是相位 \(f(t)-mt\) 的非退化驻点，驻相主项中就出现因子 \(w(t_0)/\sqrt{|f''(t_0)|}\)。差分和带驻点的对偶求和还分别引出指数对的 \(A\)、\(B\) 变换。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:rotation-leading-digits}
+ 在十进制中，求 \(2^n\) 的首位数字为 \(a\)、同时 \(3^n\) 的首位数字为 \(b\) 的正整数 \(n\) 的自然密度，其中 \(1\le a,b\le9\)。
+\end{exercise}
+\begin{solution}
+ 对正实数 \(s\ge1\)，写 \(s=10^{\lfloor\log_{10}s\rfloor}10^{\{\log_{10}s\}}\)。第二个因子在 \([1,10)\) 中，因此 \(s\) 的首位数字是 \(a\)，恰好要求这个因子落在 \([a,a+1)\)。取常用对数，就得到 \(\{\log_{10}s\}\in[\log_{10}a,\log_{10}(a+1))\)。
+
+ 现在代入 \(s=2^n,3^n\)，两个小数部分组成一个步长为 \((\log_{10}2,\log_{10}3)\) 的环面旋转。若有整数关系 \(u+v\log_{10}2+w\log_{10}3=0\)，取以 \(10\) 为底的指数得 \(10^u2^v3^w=1\)。比较 \(5,2,3\) 的赋值，依次得 \(u=v=w=0\)。由\cref{n2:thm:kronecker-orbit-closure}，轨道在 \(\mathbb T^2\) 上均匀分布，所求密度等于两个首位区间长度的乘积
+ \[
+   \log_{10}(1+1/a)\,\log_{10}(1+1/b).
+ \]
+\end{solution}
+
+\begin{exercise}\label{n2:ex:kronecker-finite-components}
+ 令 \(\alpha=(\sqrt2,\,2\sqrt2+1/2,\,3\sqrt2+1/3)\)。求 \(n\alpha\bmod1\) 的轨道闭包。若要逼近目标 \(y=(1/5,9/10,14/15)\)，充分精细的逼近要求 \(n\) 属于模 \(6\) 的哪一类？证明这一类确能给出任意精度。
+\end{exercise}
+\begin{solution}
+ \((r,s,t)\cdot\alpha\) 为整数首先要求 \(r+2s+3t=0\)，余下条件是 \(3s+2t\equiv0\bmod6\)。分别模 \(2,3\) 化简得 \(2\mid s,\ 3\mid t\)，且两条整除条件已足够。故关系格由 \((-4,2,0),(-9,0,3)\) 生成。闭包由 \(2(x_2-2x_1)=0\) 和 \(3(x_3-3x_1)=0\) 两个模 \(1\) 方程刻画，共有六条圆周。在指定目标处，两个差分别是 \(1/2\) 和 \(1/3\)；在轨道点处，它们则是 \(n/2,n/3\bmod1\)。若三个坐标与目标的模 \(1\) 距离都小于 \(1/24\)，两个差的误差就分别小于 \(3/24\) 和 \(4/24\)。这些误差分别是 \(1/2\) 和 \(1/3\) 的整数倍，所以都为零。这要求 \(n\equiv1\bmod2,\ n\equiv1\bmod3\)，即 \(n\equiv1\bmod6\)。沿 \(n=6k+1\)，第一坐标的步长为无理数 \(6\sqrt2\)，因而能任意逼近 \(1/5\)。两个差已经固定。给定 \(\delta>0\)，只需让第一坐标的误差小于 \(\delta/3\)，后两坐标与 \(9/10,14/15\) 的误差就都小于 \(\delta\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:weyl-small-perturbations}
+ 设实数列 \((x_n)\) 模 \(1\) 均匀分布，实数列 \((y_n)\) 满足 \(N^{-1}\sum_{n\le N}\lVert x_n-y_n\rVert\to0\)。证明 \((y_n)\) 模 \(1\) 也均匀分布。应用于下列数列：在完全平方数处令 \(y_n=0\)，其余处令 \(y_n=n\sqrt2+1/\log(n+2)\)。
+\end{exercise}
+\begin{solution}
+ 固定非零整数 \(h\)。取与 \(x_n-y_n\) 最接近的整数 \(m\)，用 \(|e(t)-1|\le2\pi |t|\) 得到
+ \[
+  |e(hx_n)-e(hy_n)|=|e(h(x_n-y_n-m))-1|
+      \le 2\pi|h|\lVert x_n-y_n\rVert .
+ \]
+ 所以两串指数的平均之差趋于零。由\cref{n2:thm:weyl-criterion-torus}，每个非零频率下 \(x_n\) 的指数平均都趋于零，对 \(y_n\) 亦然。应用中取 \(x_n=n\sqrt2\)。平方数处的距离至多为 \(1/2\)，至 \(N\) 共 \(\lfloor\sqrt N\rfloor\) 个。其余项距离至多为 \(1/\log(n+2)\)，这串数趋于零，其算术平均也趋于零。两部分都满足题设。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:weyl-three-quadratic-shifts}
+ 固定无理数 \(\alpha\)。观察三元序列
+ \[
+   \bigl(\alpha n^2,\,\alpha(n+1)^2,\,\alpha(n+2)^2\bigr)\bmod1 .
+ \]
+ 证明任取两个坐标，所得序列都在 \(\mathbb T^2\) 上均匀分布。求三元序列在 \(\mathbb T^3\) 中的闭包。
+\end{exercise}
+\begin{solution}
+ 取 \(0\le i<j\le2\)，在整数频率 \((r,s)\ne(0,0)\) 上，多项式相位为 \(\alpha(r(n+i)^2+s(n+j)^2)\)。若 \(r+s\ne0\)，它的二次项系数无理。若 \(r+s=0\)，一次项系数 \(2\alpha r(i-j)\) 无理。两种情形均由\cref{n2:thm:weyl-polynomial-distribution}及\cref{n2:thm:weyl-criterion-torus}得到指数平均趋于零，故两坐标联合均匀分布。另一方面，三坐标恒满足 \(x_1-2x_2+x_3=2\alpha\bmod1\)。这个方程的解集是连续映射 \((u,v)\mapsto(u,v,2\alpha-u+2v)\) 的像。因前两个坐标联合均匀分布，每个正面积的小矩形都被访问，故前两个坐标组成的点在 \(\mathbb T^2\) 中稠密。由连续性，轨道在上述像中稠密。由于 \(\mathbb T^2\) 是紧空间，这个连续映射的像也是紧集，因而在 \(\mathbb T^3\) 中是闭集。结合稠密性，它就是所求的轨道闭包。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:weyl-rational-quadratic}
+ 设 \(a\in\mathbb Z\)，\(q\ge3\) 为奇整数，\((a,q)=1\)。不求复辐角，证明 \(G(a,q)=\sum_{r\bmod q}e(ar^2/q)\) 的模为 \(\sqrt q\)。在正整数 \(N\) 为 \(q\) 的倍数时求 \(\left|\sum_{n=1}^Ne(an^2/q)\right|\)，并说明这对 Weyl 界中分母的作用给出什么信息。
+\end{exercise}
+\begin{solution}
+ 展开模平方，得 \(\sum_{r,s\bmod q}e(a(r-s)(r+s)/q)\)。因 \(2\) 在模 \(q\) 下可逆，换元 \((u,v)=(r-s,r+s)\) 是双射，故
+ \[
+    |G(a,q)|^2=\sum_{u\bmod q}\sum_{v\bmod q}e(auv/q)=q .
+ \]
+ 内和只在 \(q\mid au\) 时为 \(q\)，互素性使 \(u=0\bmod q\) 成为唯一有贡献的项。每个完整周期之和均为 \(G(a,q)\)，所以所求模是 \(N/\sqrt q\)。尤其固定 \(q\) 令 \(N\) 增长时，和的模是 \(N\) 的固定正比例。二次情形中，式\eqref{n2:eq:weyl-quantitative-bound}中的 \(q^{-1}\) 开平方后就是 \(q^{-1/2}\)，其指数与这个整周期算例吻合。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:weyl-algebraic-approximation}
+ 令 \(\alpha=\sqrt[5]{2}\)。先利用 \(|a^5-2q^5|\) 估计 \(\alpha\) 与有理数 \(a/q\)（\(a,q\in\mathbb Z,\ q\ge1\)）的距离。由此证明，对任意实数 \(\beta\)、整数 \(M\) 和整数 \(N\ge2\)，有
+ \[
+    \left|\sum_{M<n\le M+N}e(\alpha n^2+\beta n)\right|
+       \ll_\varepsilon N^{4/5+\varepsilon}\qquad(\varepsilon>0).
+ \]
+\end{exercise}
+\begin{solution}
+ 若 \(q\ge1,\ |a/q-\alpha|\le1\)，由于 \(a^5=2q^5\) 不可能成立（非零时两边的 \(2\) 进赋值模 \(5\) 不同），有 \(|(a/q)^5-2|\ge q^{-5}\)。函数 \(s^5\) 在 \([\alpha-1,\alpha+1]\) 上导数有界，故 \(|a/q-\alpha|\ge c q^{-5}\)，其中 \(c>0\) 为常数。按\subsecref{n2:subsec:1202:03}的抽屉论证，给定正整数 \(Q\)，可得既约分数 \(a/q\) 使 \(q\le Q,\ |\alpha-a/q|\le1/(qQ)\)。将上下界合并得 \(q\gg Q^{1/4}\)。于是 Weyl 界中的 \(1/q\) 和 \(q/N^2\) 分别至多为常数乘 \(Q^{-1/4}\) 和 \(Q/N^2\)。为使这两个上界同阶，取 \(Q=\lfloor N^{8/5}\rfloor\)，便有
+ \[
+     q^{-1}+N^{-1}+q/N^2\ll N^{-2/5}.
+ \]
+ 在 Weyl 不等式中取次数 \(2\)，开平方后即得所求界，且低次系数 \(\beta\) 与平移 \(M\) 都不影响常数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:weyl-inverse-approximation}
+ 固定整数 \(d\ge2\)，置 \(K=2^{d-1}\)，取 \(0<K\delta<\theta<1\)。设 \(P\) 是首项系数为 \(\alpha\) 的 \(d\) 次实多项式。若
+ \(\big|\sum_{M<n\le M+N}e(P(n))\big|\ge N^{1-\delta}\)，证明当整数 \(N\) 充分大时存在互素整数 \(a,q\) 使
+ \[
+     1\le q\le N^\theta,\qquad |q\alpha-a|\le 2N^{-d+\theta}.
+ \]
+ 起始的 \(N\) 可依赖于 \(d,\delta,\theta\)，\(M\) 为任意整数。
+\end{exercise}
+\begin{solution}
+ 以 \(Q=\lfloor N^{d-\theta}\rfloor\) 作有理逼近，得到 \(q\le Q,\ |q\alpha-a|\le1/Q\)，且可令 \(a,q\) 互素。因 \(q\le Q\)，还满足 \(|\alpha-a/q|\le1/(qQ)\le q^{-2}\)，可以应用 Weyl 不等式。所需的距离界来自 \(1/Q\le2N^{-d+\theta}\)。若 \(q>N^\theta\)，则 \(q^{-1},N^{-1},q/N^d\) 均不超过 \(N^{-\theta}\)。在式\eqref{n2:eq:weyl-quantitative-bound}中取 \(\varepsilon=(\theta/K-\delta)/2>0\)，得到
+ \[
+   \left|\sum_{M<n\le M+N}e(P(n))\right|
+        \ll_{d,\delta,\theta} N^{1+\varepsilon-\theta/K}
+        =N^{1-\delta-\varepsilon}.
+ \]
+ 对充分大的 \(N\)，这与下界矛盾，所以抽屉原理提供的这个分母一定满足 \(q\le N^\theta\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:weyl-quadratic-major-arc}
+ 对整数 \(q,N\ge1,\ a\in\mathbb Z\) 和实数 \(\gamma\)，记 \(G(a,q)=\sum_{r\bmod q}e(ar^2/q)\)。证明
+ \[
+ \sum_{n=1}^N e\!\left(\frac{an^2}{q}+\gamma\frac{n^2}{N^2}\right)
+   =\frac{N G(a,q)}q\int_0^1 e(\gamma u^2)\,\mathrm du
+          +O\bigl(q(1+|\gamma|)\bigr),
+ \]
+ 其中隐常数是绝对常数。公式不要求 \(q\) 为奇数，也不要求 \(N\) 是 \(q\) 的倍数。
+\end{exercise}
+\begin{solution}
+ 记 \(A(t)=\sum_{1\le n\le t}e(an^2/q)\)。每个完整的 \(q\) 项周期贡献 \(G(a,q)\)，最后不满一周期的和的模至多为 \(q\)。因 \(|G(a,q)|\le q\)，有 \(A(t)=tG(a,q)/q+O(q)\)，对所有 \(t\ge0\) 一致。取 \(w(t)=e(\gamma t^2/N^2)\)，将 \(A\) 代入部分求和式 \(A(N)w(N)-\int_0^N A(t)w'(t)\,\mathrm dt\)。其中线性部分再次分部积分后是 \((G(a,q)/q)\int_0^N w(t)\,\mathrm dt\)。余项至多为常数乘
+ \[
+     q\left(1+\int_0^N |w'(t)|\,\mathrm dt\right)
+        =q(1+2\pi|\gamma|).
+ \]
+ 在主积分中换元 \(t=Nu\) 即得公式。这样，有理相位上每周期的抵消由 \(G(a,q)\) 给出，小扰动累积的效应则由实积分给出。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:exceptional-quadratic-slopes}
+ 设 \(M\in\mathbb Z,\ H\ge1\) 为整数，\(\beta\in\mathbb R\)。令 \(\alpha\) 在 \(\mathbb R/\mathbb Z\) 上变化。求使
+ \(\lVert\alpha+2\beta t\rVert<\delta\) 对某个 \(t\in[M,M+H]\) 成立的 \(\alpha\) 的集合长度，其中 \(0<\delta\le1/2\)。若 \(|\beta|\le H^{-3/2}\)，证明除去长度为 \(O(H^{-1/2})\) 的一组 \(\alpha\) 后，一致有
+ \[
+   \left|\sum_{M<n\le M+H}e(\alpha n+\beta n^2)\right|\ll\sqrt H .
+ \]
+\end{exercise}
+\begin{solution}
+ 当 \(t\) 遍历 \([M,M+H]\) 时，\(-2\beta t\) 的值域是一条长度为 \(2|\beta|H\) 的线段。题设条件要求 \(\alpha\) 与这条线段上某一点的模 \(1\) 距离小于 \(\delta\)。因此，所求集合就是该线段的开 \(\delta\) 邻域在圆周上的像。邻域的长度为 \(2|\beta|H+2\delta\)。若长度小于一个周期，投影即使跨过 \(0\)，长度也不变。若达到或超过一个周期，圆周上至多漏掉一个端点。因此所求长度为 \(\min(1,2|\beta|H+2\delta)\)。
+
+ 对于 \(H\ge4\)，取 \(\delta=H^{-1/2}\)。由 \(|\beta|\le H^{-3/2}\)，被删去的集合长度至多为 \(4H^{-1/2}\)。对其余 \(\alpha\)，相位导数 \(\alpha+2\beta t\) 单调，且到整数的距离至少为 \(\delta\)，\cref{n2:lem:kusmin-landau}便给出所求上界。\(H<4\) 时逐项取绝对值即可。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:square-root-frequency-ranges}
+ 对实数 \(X\ge2,\ T>0\) 及任一子区间 \(I\subset[X,2X]\)，证明
+ \[
+  \left|\sum_{n\in I\cap\mathbb Z}e(T\sqrt n)\right|
+     \ll T^{1/2}X^{1/4}+T^{-1/2}X^{3/4}+1 .
+ \]
+ 当 \(0<T\le\sqrt X\) 时，另证上界 \(O(\sqrt X/T)\)。给出一个 \(T\asymp X^{-1/2}\) 的选择，使 \(I=(X,2X]\) 上和的模与 \(X\) 同阶。
+\end{exercise}
+\begin{solution}
+ 令 \(f(t)=T\sqrt t\)，则 \(f'(t)=T/(2\sqrt t)\)，\(|f''(t)|=T/(4t^{3/2})\)。在题给区间上，\(|f''|\) 的下界可取 \(\lambda=T/(4(2X)^{3/2})\)，上界是 \(2^{3/2}\lambda\)。将区间长度以 \(X\) 控制，代入\cref{n2:thm:second-derivative-sum}即得第一式。若 \(T\le\sqrt X\)，导数单调递减，并且
+ \[
+     \frac{T}{2\sqrt{2X}}\le f'(t)\le\frac12 .
+ \]
+ 因而 \(f'(t)\) 到最近整数的距离至少是左端的数，\cref{n2:lem:kusmin-landau}给出第二个界。例如 \(T=\sqrt X\) 时，这一界已与 \(X\) 无关。在另一端，取 \(T=1/(12\sqrt X)\)，则所有相位都在 \([1/12,\sqrt2/12]\subset[0,1/6]\) 内。每项的实部至少为 \(1/2\)，而 \(X<n\le2X\) 中有 \(X+O(1)\) 个整数，所以和的模确与 \(X\) 同阶。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:square-root-dirichlet}
+ 证明 Dirichlet 级数 \(\sum_{n\ge1}e(\sqrt n)n^{-s}\) 在 \(\Re s>1/2\) 的每个紧子集上一致收敛，并且在实点 \(s=1/2\) 发散。
+\end{exercise}
+\begin{solution}
+ 设 \(\sigma=\Re s>1/2\)。在\cref{n2:ex:square-root-frequency-ranges}中取 \(T=1\)，得 \([X,2X]\) 的任一子区间上的无权和均为 \(O(\sqrt X)\)。若 \(n\in[X,2X]\)，由 \((t^{-s})'=-s t^{-s-1}\)，权重 \(n^{-s}\) 的端点值的模至多为 \(X^{-\sigma}\)，相邻权重之差的绝对值之和至多为 \(|s|\int_X^{2X}t^{-\sigma-1}\,\mathrm dt\)。由\cref{n2:prop:derivative-weighted}，该段任一子区间的加权和为 \(O((1+|s|)X^{1/2-\sigma})\)。在给定紧集上取 \(\sigma\ge1/2+\varepsilon,\ |s|\le C\)。将 \(n\ge N\) 按 \([2^jN,2^{j+1}N)\) 分段，任一有限尾和的绝对值至多为常数乘 \((1+C)N^{-\varepsilon}\sum_{j\ge0}2^{-j\varepsilon}\)，故一致满足 Cauchy 条件。
+
+ 在 \(s=1/2\) 处，考察 \(m^2\le n\le m^2+\lfloor m/3\rfloor\)。写 \(n=m^2+j\)，则 \(0\le\sqrt n-m=j/(\sqrt n+m)\le1/6\)，故 \(\Re e(\sqrt n)\ge1/2\)。这些 \(n\) 都小于 \((m+1)^2\)，相应区间和的实部至少为 \((\lfloor m/3\rfloor+1)/(2(m+1))\)。这个下界随 \(m\to\infty\) 趋于 \(1/6\)，所以这些区间和不趋于零，级数发散。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:twisted-progression-frequency}
+ 设 \(w\in C_c^\infty(\mathbb R)\)，\(a,b\in\mathbb Z,\ q\ge1\) 为整数，\(X\ge q\)。令 \(Y=X/q\)。对满足 \(|\tau|\le Y/2\) 的实数 \(\tau\)，证明
+ \[
+  \sum_{\substack{n\in\mathbb Z\\n\equiv a\bmod q}}
+     w(n/X)e\!\left(\left(\frac bq+\frac{\tau}{X}\right)n\right)
+     = Y e(ab/q)\widehat w(-\tau)+O_{w,A}(Y^{1-A})
+ \]
+ 对每个整数 \(A\ge2\) 成立，误差对 \(a,b,q,X,\tau\) 一致。
+\end{exercise}
+\begin{solution}
+ 在所取剩余类上 \(e(bn/q)=e(ab/q)\)。令 \(g(u)=w(u/X)e(\tau u/X)\)，其 Fourier 变换为 \(\widehat g(\xi)=X\widehat w(X\xi-\tau)\)。对平移格 \(a+q\mathbb Z\) 用式\eqref{n2:eq:shifted-poisson}，得原和等于
+ \[
+   Y e(ab/q)\sum_{k\in\mathbb Z}e(ak/q)\widehat w(kY-\tau).
+ \]
+ 取出 \(k=0\) 即得题中的主项。对于 \(k\ne0\)，有 \(|kY-\tau|\ge (|k|-1/2)Y\)。对 \(\widehat w\) 的积分分部积分 \(A\) 次，可得 \(|\widehat w(t)|\ll_{w,A}(1+|t|)^{-A}\)。于是余项的模至多为常数乘 \(Y^{1-A}\sum_{k\ne0}(|k|-1/2)^{-A}\)。这给出了所要求的一致性，包括两个频率等距的端点 \(|\tau|=Y/2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:two-negative-stationary-frequencies}
+ 取 \(w\in C_c^\infty((1,2))\) 使 \(w(4/3)=w(5/3)=1\)。对正整数 \(N\)，置
+ \[
+  S_N=\sum_{n\in\mathbb Z}w(n/N)e\!\left(-\frac{3n^2}{2N}\right).
+ \]
+ 找出两个有非零主项的对偶频率，并求 \(|S_N|\) 在 \(N\) 取偶数和奇数时的渐近行为。
+\end{exercise}
+\begin{solution}
+ 对相位 \(\phi(u)=-3u^2/2\) 取 \(X=T=N\)，则 \(Y=1\)，导数值域是 \([-6,-3]\)。对偶频率 \(m\) 的驻点是 \(u_m=-m/3\)。端点频率 \(-6,-3\) 的驻点落在振幅支撑之外；\(-4,-5\) 的驻点分别是 \(4/3,5/3\)。在这两点，\(\phi(u_m)-mu_m=m^2/6\)，二阶导数为 \(-3\)。由式\eqref{n2:eq:smooth-b-dual}，
+ \[
+  S_N=\sqrt{\frac N3}\,e(-1/8)
+          \bigl(e(16N/6)+e(25N/6)\bigr)+O_w(N^{-1/2}).
+ \]
+ 负的二阶导数给出相位因子 \(e(-1/8)\)。第二个主项与第一个的比为 \(e(3N/2)=(-1)^N\)。所以对偶数 \(N\)，\(|S_N|=2\sqrt{N/3}+O_w(N^{-1/2})\)；对奇数 \(N\)，两个首项抵消，故 \(|S_N|=O_w(N^{-1/2})\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:exponent-pair-envelope}
+ 对长度尺度 \(X>1\)、斜率尺度 \(Y=X^\theta\)（\(\theta\ge0\)）的指数和，设相位满足下列各指数对所需的导数条件。由 \((0,1)\) 出发依次作 \(B,A,A\) 三次变换。求所得三个指数对，并连同平凡界 \(O(X)\) 一起比较 \(X\to\infty\) 时的幂次，指出随 \(\theta\) 增大所选上界何时改变。
+\end{exercise}
+\begin{solution}
+ 式\eqref{n2:eq:exponent-pair-transforms}依次给出
+ \[
+   (1/2,1/2),\qquad (1/6,2/3),\qquad (1/14,11/14).
+ \]
+ 对 \((k,\ell)\) 提供的 \(Y^kX^\ell\) 界，代入 \(Y=X^\theta\) 后是 \(X^{k\theta+\ell}\)。因此要比较四个指数
+ \[
+   \tfrac12+\tfrac{\theta}{2},\qquad
+   \tfrac23+\tfrac{\theta}{6},\qquad
+   \tfrac{11}{14}+\tfrac{\theta}{14},\qquad 1 .
+ \]
+ 相邻两式依次在 \(\theta=1/2,\ 5/4,\ 3\) 时相等。它们的斜率严格递减，交点依次向右，故在 \(0\le\theta\le1/2,\ 1/2\le\theta\le5/4,\ 5/4\le\theta\le3,\ \theta\ge3\) 四段上，最小指数依次由第一、第二、第三和第四式给出，分点上相邻两式同阶。因此在 \(5/4<\theta<3\) 的范围内，再作一次 \(A\) 变换确实改善了前两个指数对及平凡界。
+\end{solution}

@@ -1,0 +1,169 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 6.4 adèle Poisson 求和
+% 纲要位置：数论计划纲要.md，第 1542 行。
+
+\section{adèle Poisson 求和}
+\label{n2:sec:0604}
+
+在有理数的 adèle 环上，先在实位置取高斯函数，在每个有限位置取整数环的示性函数。把同一个有理数代入所有分量，有限处的乘积只有在该有理数对每个素数 \(p\) 都是 \(p\) 进整数时才为 \(1\)。这样留下的正是整数，求和便回到\chapref{n2:ch:04}的 \(\theta\) 级数。
+
+\ProseParagraphBreak
+
+若在 \(2\) 处改取 \(1+2\mathbb Z_2\) 的示性函数，原来的格点和就只剩奇数。怎样从各处的 Fourier 变换看出对偶和的间距与符号？先把各处的加法特征合为一个整体特征，再确定哪些频率在对角域上恒取 \(1\)。这些频率正好可用来展开对角求和所得的周期函数。
+
+% 纲要位置：数论计划纲要.md，第 1544 行。
+\subsection{adèle Schwartz--Bruhat 空间}
+\label{n2:subsec:0604:01}
+
+设 \(K\) 是数域，\(\mathbb A_K\) 和 \(\mathbb I_K\) 分别为第一卷第~17.1.1~小节定义的 adèle 环与 idèle 群。写 \(K_\infty=\prod_{v\mid\infty}K_v\)，以 \(\mathbb A_{K,f}\) 表示有限 adèle 环。要把局部测试函数相乘，先在有限处固定标准函数 \(\mathbf1_{\mathcal O_v}\)，只容许有限多个位置改用别的因子。在 \(\mathbb A_K\) 上取下列函数及其有限线性组合
+\begin{equation}\label{n2:eq:adelic-schwartz-tensor}
+ \Phi(x)=\Phi_\infty(x_\infty)\prod_{v\nmid\infty}\Phi_v(x_v),\qquad
+ \Phi_v=\mathbf1_{\mathcal O_v}\ \text{对几乎所有 }v.
+\end{equation}
+其中 \(\Phi_\infty\) 是实向量空间 \(K_\infty\) 上的 Schwartz 函数，各 \(\Phi_v\) 是 \(K_v\) 上的局部常值紧支函数。这个空间称为\term[adele SchwartzBruhat kongjian]{adèle Schwartz--Bruhat 空间}[adelic Schwartz--Bruhat space]，记作 \(\mathcal S(\mathbb A_K)\)。有限位置的构造称为相对于 \(\mathbf1_{\mathcal O_v}\) 的\term[xianzhizhangliangji]{限制张量积}[restricted tensor product]。无穷位置可以共同出现于一个 Schwartz 函数中，例如一个同时含有两个实坐标交叉项的正定高斯权。
+
+\ProseParagraphBreak
+
+有限部分也可直接描述为 \(\mathbb A_{K,f}\) 上的局部常值紧支函数。事实上，对这样一个函数，可用有限多个基本紧开集覆盖其支集，使它在每个集合上为常数。取相应平移子群的交，再在其中取基本紧开子群 \(U=\prod_{v\nmid\infty}\mathfrak p_v^{m_v}\)（几乎所有 \(m_v=0\)）。函数便是有限多个 \(U\) 的陪集的示性函数的线性组合，而每个这样的示性函数都是局部示性函数之积。反过来，式\eqref{n2:eq:adelic-schwartz-tensor}的有限部分显然有这两条性质。若 \(K\) 是整体函数域，全部位置都是非 Archimedes 位置，沿用同一定义并省去 \(\Phi_\infty\)。
+
+% 纲要位置：数论计划纲要.md，第 1545 行。
+\subsection{对角域的消去子群}
+\label{n2:subsec:0604:02}
+
+先取 \(K=\mathbb Q\)。记 \(\{u\}_p\) 为 \(u\in\mathbb Q_p\) 的 \(p\) 进展开中所有负次幂之和，于是 \(u-\{u\}_p\in\mathbb Z_p\)。在 \(\mathbb A_{\mathbb Q}\) 上用特征
+\[
+ \psi_{\mathbb Q}(x)=\exp\!\left(2\pi i\Bigl(x_\infty-\sum_p\{x_p\}_p\Bigr)\right).
+\]
+因为 \(x_p\in\mathbb Z_p\) 对几乎所有 \(p\) 成立，和中只有有限多个非零项。对 \(r\in\mathbb Q\)，\(r-\{r\}_p\in\mathbb Z_p\)，而 \(\ell\ne p\) 时 \(\{r\}_\ell\) 的分母是 \(\ell\) 的幂，故它也在 \(\mathbb Z_p\) 中。于是 \(r-\sum_p\{r\}_p\) 是整数；所以 \(\psi_{\mathbb Q}(r)=1\)。在数域 \(K\) 上取 \(\psi_K=\psi_{\mathbb Q}\circ\operatorname{Tr}_{\mathbb A_K/\mathbb A_{\mathbb Q}}\)，其中各有理位置上的迹是其上方各个局部迹之和。它在对角 \(K\) 上恒取 \(1\)。
+
+\begin{proposition}\label{n2:prop:adelic-additive-annihilator}
+	在数域的 adèle 环上，连续加法特征恰为 \(x\mapsto\psi_K(xy)\)，其中 \(y\in\mathbb A_K\) 唯一。该特征在整个对角域 \(K\) 上恒为 \(1\)，当且仅当 \(y\in K\)。因此 \(\mathbb A_K/K\) 的特征由 \(K\) 中的元素标记。
+\end{proposition}
+\begin{proof}
+	先取 \(K=\mathbb Q\)。将一个连续特征限制到各分量，由\cref{n2:prop:tate-local-additive-duality}可唯一写为局部的 \(x_v\mapsto\psi_v(x_v y_v)\)。取单位圆中不含任何非平凡子群的单位元小弧。由连续性，存在由有限多个素数组成的集合 \(S\)，使 \(\prod_{p\notin S}\mathbb Z_p\) 被映入这个小弧，故特征在该因子上平凡。因此这些位置上 \(\psi_p(y_p x_p)=1\) 对每个 \(x_p\in\mathbb Z_p\) 成立。由于标准特征的导子理想是 \(\mathbb Z_p\)，\(y_p\) 几乎处处整，正好组成一个 adèle。局部乘积与原特征在有限支集元组上一致；这些元组稠密，故处处相等。
+
+	设 \(y\in\mathbb A_{\mathbb Q}\) 消去对角 \(\mathbb Q\)。从 \(y\) 减去对角有理数 \(\sum_p\{y_p\}_p\)，就可假设各 \(y_p\) 均整：在 \(p\) 处减去的是它自己的小数部分，其他素数的小数部分在这里原已整。令对角有理数取 \(1\)，每个有限处的特征值都是 \(1\)，故无穷处的特征值也是 \(1\)，即 \(y_\infty\in\mathbb Z\)。再减去这个对角整数，使 \(y_\infty=0\)。固定 \(p\)，令对角有理数取 \(p^{-j}\)（\(j\ge1\)），只有 \(p\) 处的特征值还需检验。因此 \(p^{-j}y_p\in\mathbb Z_p\) 对每个 \(j\ge1\) 都成立，即 \(y_p\in\bigcap_{j\ge1}p^j\mathbb Z_p=\{0\}\)。将刚才减去的有理数加回，得原来的 \(y\in\mathbb Q\)。
+
+	一般数域中，要把配对拆到有理数的各个坐标上。取 \(K/\mathbb Q\) 的一组基 \(e_1,\ldots,e_d\) 及其迹对偶基 \(e_1^*,\ldots,e_d^*\)。按第一卷第~17.1.3~小节的 adèle 基坐标同构，写 \(x=\sum_i x_i e_i,\ y=\sum_i y_i e_i^*\)，其中 \(x_i,y_i\in\mathbb A_{\mathbb Q}\)。迹配对的交叉项消失，所以 \(\psi_K(xy)=\prod_i\psi_{\mathbb Q}(x_i y_i)\)。每个坐标上的特征已在有理数情形求出，取其乘积就得到全部特征。若 \(\psi_K(xy)=1\) 对所有 \(x\in K\) 成立，分别取 \(x=re_i\)，让 \(r\) 遍历 \(\mathbb Q\)，可知每个 \(y_i\in\mathbb Q\)，因而 \(y\in K\)。反过来，若 \(x,y\in K\)，则 \(xy\in K\)，而 \(\psi_K\) 在 \(K\) 上恒为 \(1\)。
+\end{proof}
+
+这个对应也保持拓扑。在有限 adèle 环中，取 \(U=\prod_v\mathfrak p_v^{m_v}\)，其中 \(m_v\in\mathbb Z\) 且几乎处处为零。由于局部逆不同理想几乎处处等于 \(\mathcal O_v\)，\(U\) 的消去子仍是这样的紧开子群，再取消去子即得 \(U\)。这些子群覆盖有限 adèle 环，其中任意有限多个都包含在另一个这样的子群中，只需在每个位置取各指数的最小值。因此任一紧集都包含在某个 \(U\) 内。在特征群的紧开拓扑中，\(U\) 的消去子构成单位元的邻域基：在整个 \(U\) 上落入单位元小弧的特征必在 \(U\) 上平凡。与无穷分量的通常实向量空间对偶合并，便得到整体的拓扑同构。
+
+\ProseParagraphBreak
+
+设 \(K\) 是全常数域为 \(k=\mathbb F_q\) 的函数域，\(\omega\) 是一支非零整体微分，\(\psi_k\) 是 \(k\) 的一个非平凡加法特征。这里取
+\[
+ \psi_K(x)=\psi_k\!\left(\sum_v\operatorname{Tr}_{k_v/k}
+                                  \operatorname{res}_v(x_v\omega)\right),
+\]
+其中 \(k_v\) 是剩余域。由于 \(x_v\) 和 \(\omega\) 在几乎所有位置都整，只有有限多个留数可能非零。固定一个位置 \(v\)，取统一化元 \(T\)，写 \(\omega=h_v(T)\,\mathrm dT\)。对于任意 \(b\in k_v\)，取 \(x_v=bT^{-1}/h_v(T)\) 就有 \(\operatorname{res}_v(x_v\omega)=b\)。由于有限域迹满射，\(\psi_k\) 非平凡，所得局部特征也非平凡。由\cref{n2:prop:tate-local-additive-duality}，每个局部特征都由相应的 \(y_v\) 表示，且各处的消去条件与\secref{n2:sec:0601}的留数特征计算相同。整体连续特征几乎处处消去 \(\mathcal O_v\)，而 \(\operatorname{ord}_v(\omega)=0\) 几乎处处成立。因此几乎所有 \(y_v\) 均整，如数域情形一样，局部表示合成唯一的 adèle 表示。
+
+\ProseParagraphBreak
+
+第一卷第~20.2.3~小节的整体留数和公式表明 \(\psi_K\) 在对角域 \(K\) 上恒为 \(1\)。反过来，设 \(\psi_K(xy)=1\) 对所有 \(x\in K\) 成立。若某个 \(x\) 给出非零的留数和 \(b\in k\)，将 \(x\) 换成 \(cx\)，所得留数和 \(cb\) 随 \(c\in k\) 遍历 \(k\)。由于 \(\psi_k\) 非平凡，这与 \(\psi_K(cxy)\) 恒为 \(1\) 矛盾。因此 \(y\) 与所有 \(x\in K\) 的留数配对都等于零。由第一卷第~20.2.4~小节的对角域正交补引理，\(y\in K\)。
+
+% 纲要位置：数论计划纲要.md，第 1546 行。
+\subsection{对角域的余体积}
+\label{n2:subsec:0604:03}
+
+以下 Fourier 核统一取 \(\overline{\psi_K(xy)}\)。各处取相应的自对偶加法测度 \(\mathrm dx_v\)，用它们的乘积作 \(\mathbb A_K\) 的测度 \(\mathrm dx\)。记 \(q_v=|k_v|\)。在数域的有限位置上，\(\mathcal O_v\) 的消去子是局部逆不同理想 \(\mathfrak D_v^{-1}\)，若 \(\mathfrak D_v=\mathfrak p_v^{d_v}\)，记 \(\mathrm N\mathfrak D_v=q_v^{d_v}\)。于是
+\[
+ \operatorname{vol}(\mathcal O_v)=(\mathrm N\mathfrak D_v)^{-1/2}.
+\]
+在几乎所有位置，这个体积等于 \(1\)，且 \(\widehat{\mathbf1}_{\mathcal O_v}=\mathbf1_{\mathcal O_v}\)。函数域情形也一样，因为 \(\operatorname{ord}_v(\omega)\) 几乎处处为零。取位置的有限集 \(S\)，使它包含上述例外位置及所有实、复位置。在 \(S\) 外把各分量限制在 \(\mathcal O_v\)，就可用通常的乘积测度。扩大 \(S\) 时，新增位置的单位球体积都是 \(1\)，所以这些测度在原区域上相合，合起来给出整个 adèle 环上的测度。
+
+\ProseParagraphBreak
+
+对式\eqref{n2:eq:adelic-schwartz-tensor}中的函数，整体变换可以逐处进行，变换后几乎所有有限因子仍是标准函数。由局部反演、绝对积分与线性可知，\(\widehat\Phi\in\mathcal S(\mathbb A_K)\) 且 \(\widehat{\widehat\Phi}(x)=\Phi(-x)\)。这里的无穷分量合起来按实向量空间作一次变换。
+
+\begin{proposition}\label{n2:prop:adelic-selfdual-volume}
+	对上述数域迹特征或函数域留数特征，\(\mathbb A_K/K\) 在自对偶乘积测度下的体积为 \(1\)。这里在离散子群 \(K\) 上用计数测度。
+\end{proposition}
+\begin{proof}
+	数域情形记 \(\widehat{\mathcal O}=\prod_{v\nmid\infty}\mathcal O_v\)。由第一卷第~17.1.4~小节的加法强逼近，每个有限 adèle 都可减去一个 \(K\) 中的元素而落入 \(\widehat{\mathcal O}\)。这样的两个元素之差处处整，属于 \(\mathcal O_K\)。因此还可减去一个代数整数，使无穷分量落在整基张成的半开基本平行多面体 \(P\) 内。所得基本域为 \(P\times\widehat{\mathcal O}\)。按第一卷第~6.1.4~小节的理想格余体积公式，\(P\) 在通常 Lebesgue 测度下的体积为 \(2^{-r_2}\sqrt{|d_K|}\)，其中 \(r_2\) 为复位置数，\(d_K\) 为判别式。每个复位置的自对偶测度是普通面积的两倍，所以无穷部分的体积是 \(\sqrt{|d_K|}\)。再由第一卷第~11.4.5~小节的局部不同与整体判别式公式，有限部分的体积为 \(\prod_{v\nmid\infty}(\mathrm N\mathfrak D_v)^{-1/2}=|d_K|^{-1/2}\)。两部分的体积相乘为 \(1\)。
+
+	在函数域上，记 \(W=(\omega)\)，\(q_v=|k_v|\)。由留数配对，\(\mathcal O_v\) 的消去子为 \(\mathfrak p_v^{-\operatorname{ord}_v\omega}\)，故局部体积为 \(q_v^{-\operatorname{ord}_v(\omega)/2}\)。给定除子 \(D=\sum_v n_v v\)，令 \(U(D)=\prod_v\mathfrak p_v^{-n_v}\)。各处的体积 \(q_v^{n_v-\operatorname{ord}_v(\omega)/2}\) 相乘，再用 \(\deg W=2g-2\)，得到 \(\operatorname{vol}(U(D))=q^{\deg D+1-g}\)，其中 \(g\) 为亏格。为了让 \(U(D)\) 映满商群，取 \(\deg D>2g-2\)。由第一卷第~20.2.6~小节中 Riemann--Roch 定理的推论，这时 \(H(D)=\mathbb A_K/(K+U(D))=0\)，即每个 adèle 都可减去一个整体函数而落入 \(U(D)\)。映射 \(U(D)\to\mathbb A_K/K\) 的核是 \(L(D)=K\cap U(D)\)，其维数为 \(\deg D+1-g\)。用 \(U(D)\) 的体积除以核的阶 \(q^{\deg D+1-g}\)，就得到商的体积 \(1\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1547 行。
+\subsection{商群上的 Fourier 展开}
+\label{n2:subsec:0604:04}
+
+将 \(\Phi\) 在 \(K\) 的平移上求和，所得周期函数可以在紧商 \(\mathbb A_K/K\) 上展开。商群的特征恰由对角域中的元素标记，因此 Fourier 展开两侧的求和集合相同。格点级数的收敛与未平移的求和公式亦见\cite[引理~5.6、定理~5.7]{Poonen-Tate}。
+
+\begin{theorem}[adèle Poisson 求和]\label{n2:thm:adelic-poisson}
+	设 \(K\) 是上述整体域，\(\Phi\in\mathcal S(\mathbb A_K)\)，并对 \(\psi_K\) 使用自对偶测度。则对每个 \(x\in\mathbb A_K\) 有
+	\begin{equation}\label{n2:eq:adelic-poisson-translated}
+	  \sum_{\alpha\in K}\Phi(x+\alpha)
+	     =\sum_{\beta\in K}\widehat\Phi(\beta)\psi_K(x\beta).
+	\end{equation}
+	左端在 \(x\) 的紧集上绝对一致收敛；右端在整个 adèle 环上绝对一致收敛。
+\end{theorem}
+\begin{proof}
+	在数域中记 \(d=[K:\mathbb Q]\)，先取式\eqref{n2:eq:adelic-schwartz-tensor}的一个函数。若 \(x\) 遍历紧集，可能满足有限处支撑条件的 \(\alpha\) 都落在一个固定分式理想内。事实上，有限部分的支撑与 \(x_f\) 的投影都是紧的，两者之差包含在某个 \(\prod_{v\nmid\infty}\mathfrak p_v^{-m_v}\) 中，其中 \(m_v\ge0\) 且几乎处处为零。所得分式理想在 \(d\) 维实空间 \(K_\infty\) 中成满格。此格在半径 \(R\ge1\) 内的点数是 \(O(R^d)\)，因为各格点周围可以放置相同半径的两两不交小球。由于 \(x_\infty\) 有界，平移后的 Schwartz 衰减估计可对 \(x\) 一致选取。取衰减次数大于 \(d\)，按半径加倍的环带求和，便得到紧集上的绝对一致收敛。对 \(\widehat\Phi\) 取 \(x=0\) 可知 \(\sum_{\beta\in K}|\widehat\Phi(\beta)|<\infty\)。一般 \(\Phi\) 由有限相加处理。在函数域中，紧集与紧支撑之差是紧集，而 \(K\) 离散闭，故同样的和只有有限多项。
+
+	记左边的连续周期函数为 \(P_\Phi\)。取一个基本域 \(F\)，在商群上计算对应于 \(\beta\in K\) 的 Fourier 系数。商体积为 \(1\)，而 \(\psi_K(\alpha\beta)=1\) 对 \(\alpha\in K\) 成立，故逐项令 \(y=x+\alpha\)，利用各 \(F+\alpha\) 拼成整个 adèle 环，得到
+	\[
+	 \int_F P_\Phi(x)\overline{\psi_K(x\beta)}\,\mathrm dx
+	   =\int_{\mathbb A_K}\Phi(y)\overline{\psi_K(y\beta)}\,\mathrm dy
+	   =\widehat\Phi(\beta).
+	\]
+	换序由 \(\int_{\mathbb A_K}|\Phi|<\infty\) 保证。紧群上非平凡特征的积分为零，因为可取一个平移，使该积分乘以一个不为 \(1\) 的数而保持原值。把这条正交关系用于右边绝对一致收敛的级数，便知其和与 \(P_\Phi\) 有相同的系数。为证明系数相同的两个连续函数相等，设两侧之差为 \(H\)，令 \(G=\mathbb A_K/K\)。对任意 \(u\in G\) 及任意特征的有限线性组合 \(P\)，都有 \(\int_G H(u-y)P(y)\,\mathrm dy=0\)。
+
+	取 \(0\) 的一个足够小的开邻域 \(V\)，商群的特征分离 \(0\) 与 \(G\setminus V\) 中的每一点，因为对角域是自己的消去子。由 \(G\setminus V\) 的紧性，可选有限多个特征 \(\chi_j\)，使每个 \(y\in G\setminus V\) 至少有一个 \(\chi_j(y)\ne1\)。令 \(P_0(y)=\prod_j\bigl((1+\Re\chi_j(y))/2\bigr)\)。由 \(2\Re\chi_j=\chi_j+\chi_j^{-1}\) 可知，\(P_0\) 是有限多个特征的线性组合。它处处非负，且 \(P_0(0)=1\)，而在 \(G\setminus V\) 上的最大值 \(b<1\)。取 \(b<c<1\)，集合 \(P_0>c\) 是有正测度的开集。于是 \(P_0^m/\int_G P_0^m\) 在 \(V\) 外的积分为 \(O((b/c)^m)\)。在上式中用这个归一化后的函数作 \(P\)，积分恒为零。从 \(H(u)\) 减去这个积分，分 \(V\) 内外估计，得
+	\[
+	   |H(u)|\le\sup_{y\in V}|H(u)-H(u-y)|
+	                 +2\|H\|_\infty O\bigl((b/c)^m\bigr).
+	\]
+	由连续性可先取 \(V\) 使第一项任意小，固定 \(V\) 后再令 \(m\to\infty\)，便得 \(H(u)=0\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:adelic-half-lattice}
+	取 \(K=\mathbb Q\)，在实处用 \(e^{-\pi t x^2}\)（\(t>0\)），在 \(2\) 处用 \(\mathbf1_{1+2\mathbb Z_2}\)，其余有限处用 \(\mathbf1_{\mathbb Z_p}\)。原和只留下奇整数。由球的 Fourier 变换，有限对偶支撑只许频率 \(\beta=k/2\)（\(k\in\mathbb Z\)）；在 \(2\) 处平移 \(1\) 给出 \((-1)^k\)，体积给出 \(1/2\)。无穷处作高斯变换，于是 \(x=0\) 的公式是
+	\[
+	   \sum_{m\in\mathbb Z} e^{-\pi t(2m+1)^2}
+	    =\frac1{2\sqrt t}\sum_{k\in\mathbb Z}(-1)^k e^{-\pi k^2/(4t)}.
+	\]
+	同一个模 \(2\) 条件在原和中选出一个陪集，在对偶和中变成半整数间距及交错的符号。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1548 行。
+\subsection{adèle \texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 和的渐近式}
+\label{n2:subsec:0604:05}
+
+对 idèle \(a=(a_v)\) 记 \(\|a\|_{\mathbb A}=\prod_v\|a_v\|_v\)，并定义
+\[
+ \Theta_\Phi(a)=\sum_{\alpha\in K}\Phi(a\alpha),\qquad
+ \Theta_\Phi^\times(a)=\sum_{\alpha\in K^\times}\Phi(a\alpha).
+\]
+两者在主 idèle 的平移下不变。由于 \(x\mapsto\Phi(ax)\) 的变换为 \(y\mapsto \|a\|_{\mathbb A}^{-1}\widehat\Phi(a^{-1}y)\)，将\cref{n2:thm:adelic-poisson}用于原点就得
+\begin{equation}\label{n2:eq:adelic-theta-scale}
+ \Theta_\Phi(a)=\|a\|_{\mathbb A}^{-1}\Theta_{\widehat\Phi}(a^{-1}).
+\end{equation}
+把两边对应于 \(0\in K\) 的项分别写出，得到
+\begin{equation}\label{n2:eq:adelic-theta-zero-terms}
+ \Theta_\Phi^\times(a)=\|a\|_{\mathbb A}^{-1}\Theta_{\widehat\Phi}^\times(a^{-1})
+              +\|a\|_{\mathbb A}^{-1}\widehat\Phi(0)-\Phi(0).
+\end{equation}
+这里 \(\widehat\Phi(0)=\int_{\mathbb A_K}\Phi(x)\,\mathrm dx\)。为了把这条公式用于数域上的 Mellin 积分，还要估计余下的非零格点和。
+
+\begin{proposition}\label{n2:prop:idele-theta-rapid}
+	设 \(K\) 为数域，\(\Phi\in\mathcal S(\mathbb A_K)\)。对任意 \(B>0\)，一致地对 \(\|a\|_{\mathbb A}\ge1\) 有
+	\[
+	  \sum_{\alpha\in K^\times}|\Phi(a\alpha)|
+	            \ll_{\Phi,K,B}\|a\|_{\mathbb A}^{-B}.
+	\]
+\end{proposition}
+\begin{proof}
+	先把控制衰减的模参数与其余分量分开。置 \(d=[K:\mathbb Q]\)，对 \(t>0\) 令 \(h(t)\) 在各无穷处取正实数 \(t^{1/d}\)，在有限处取 \(1\)。复绝对值用模平方归一化，故 \(\|h(t)\|_{\mathbb A}=t\)。由第一卷第~17.2.2~小节，模一 idèle 类群 \(C_K^1\) 紧。在模一 idèle 群中，取一个相对紧的开邻域，用它的平移在商群中的像覆盖 \(C_K^1\)。选有限子覆盖，将相应平移的闭包合并成紧集 \(E\)。令 \(t=\|a\|_{\mathbb A}\)，则 \(h(t)^{-1}a\) 的类来自 \(E\)，所以 \(a=h(t)b\gamma\)，其中 \(b\in E\)、\(\gamma\in K^\times\)。求和时 \(\gamma\alpha\) 仍遍历 \(K^\times\)，故只须估计 \(a=h(t)b\) 的情形。
+
+	先取式\eqref{n2:eq:adelic-schwartz-tensor}中的一个函数。\(E\) 的有限分量的逆与测试函数有限部分的支撑相乘仍是紧集，故起作用的 \(\alpha\) 都在一个固定的分式理想 \(I\) 内。\(b_\infty\) 及其逆在紧集内，故 \(\|b_\infty\alpha\|\ge c\|\alpha\|\)，可取一致的 \(c>0\)，其中使用 \(K_\infty\) 上的欧氏范数。对 \(t\ge1\)，任取 \(M>\max(d,dB)\)，用有限部分的有界性及无穷处的 Schwartz 衰减得到
+	\[
+	 \sum_{\alpha\in K^\times}|\Phi(a\alpha)|
+	   \ll_{\Phi,E,M} t^{-M/d}
+	        \sum_{0\ne\alpha\in I}\|\alpha\|^{-M}.
+	\]
+	后一个格和收敛，因为原点已去掉且 \(M>d\)。对有限个这样的函数相加，便得结论。
+\end{proof}
+
+当 \(t=\|a\|_{\mathbb A}\downarrow0\) 时，把最后的估计用于 \(\widehat\Phi,a^{-1}\)，取衰减指数 \(B+1\) 以抵消公式中的 \(t^{-1}\)，式\eqref{n2:eq:adelic-theta-zero-terms}给出 \(\Theta_\Phi^\times(a)=t^{-1}\widehat\Phi(0)-\Phi(0)+O_{\Phi,K,B}(t^B)\)，其中可取任意 \(B>0\)。在下一步的整体积分中，只有显式写出的两项可能在小模一端产生极点。

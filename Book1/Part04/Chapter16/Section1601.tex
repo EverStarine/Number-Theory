@@ -1,0 +1,110 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 16.1 形式群律与递推构造
+% 纲要位置：数论计划纲要.md，第 816 行。
+
+\section{形式群律与递推构造}
+\label{n1:sec:1601}
+
+要在单位根上具体计算互反作用，可以先把靠近 \(1\) 的单位改用靠近 \(0\) 的坐标来写。这种换法使单位的乘法和取逆都可用幂级数表示，也便于把类似的运算推广到其他局部域。
+
+\ProseParagraphBreak
+
+把主单位 \(1+x\) 用坐标 \(x\) 表示。两主单位 \(1+x\) 与 \(1+y\) 的乘积减去 \(1\)，得到 \(x+y+xy\)。若求 \(1+x\) 的逆，再减去 \(1\)，就得到 \((1+x)^{-1}-1=-x+x^2-x^3+\cdots\)。因此即使乘法只含有限项，讨论逆元也需要处理一般的形式级数。下面先在形式幂级数环中建立运算的恒等式，再说明这些恒等式怎样变成极大理想上实际可算的运算。
+
+% 纲要位置：数论计划纲要.md，第 818 行。
+\subsection{一维形式群律与同态}
+\label{n1:subsec:1601:01}
+
+设 \(R\) 是含幺交换环。若所代入的级数都没有常数项，复合级数的每个固定次数只涉及有限项，所以代换在形式幂级数环内有意义。下列定义中的恒等式都按这个意义理解。
+
+\begin{definition}\label{n1:def:one-dimensional-formal-group-law}
+	设 \(F(X,Y)\in R[[X,Y]]\) 满足
+	\[
+		F(X,0)=X,\qquad F(0,Y)=Y,\qquad
+		F(F(X,Y),Z)=F(X,F(Y,Z)).
+	\]
+	称 \(F\) 为 \(R\) 上的\term[yiweixingshiqunlv]{一维形式群律}[one-dimensional formal group law]。若又有 \(F(X,Y)=F(Y,X)\)，则称它为交换形式群律。设 \(F,G\) 是 \(R\) 上的一维形式群律。若 \(h(X)\in XR[[X]]\) 满足
+	\[
+		h(F(X,Y))=G(h(X),h(Y)),
+	\]
+	则称 \(h\) 为从 \(F\) 到 \(G\) 的\term[xingshiquntongtai]{形式群同态}[homomorphism of formal groups]。
+\end{definition}
+
+从单位元的两个等式可得 \(F(X,Y)=X+Y+XY\,C(X,Y)\)，其中 \(C\in R[[X,Y]]\)。因此它的一次项已经确定。对于形式同态 \(h(X)=aX+\cdots\)，我们把一次系数记作 \(h'(0)=a\)。若再施行同态 \(k\)，则 \((k\circ h)'(0)=k'(0)h'(0)\)。
+
+\begin{example}\label{n1:exm:additive-multiplicative-laws}
+	在任意 \(R\) 上，\(F_{\mathrm a}(X,Y)=X+Y\) 是\term[jiafaxingshiqunlv]{加法形式群律}[additive formal group law]，\(F_{\mathrm m}(X,Y)=X+Y+XY\) 是\term[chengfaxingshiqunlv]{乘法形式群律}[multiplicative formal group law]。后者满足
+	\[
+		1+F_{\mathrm m}(X,Y)=(1+X)(1+Y),
+	\]
+	由环中乘法的结合律、交换律即得两个形式恒等式。一次系数一般不足以确定同态。例如在 \(R=\mathbb F_p\) 上，\(X^p\) 和零级数都是 \(F_{\mathrm a}\) 的自同态，因为 \((X+Y)^p=X^p+Y^p\)。二者的一次系数相同，作为级数却不相等。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 819 行。
+\subsection{次数滤过下的递归求解}
+\label{n1:subsec:1601:02}
+
+在 \(R[[X_1,\ldots,X_s]]\) 中记 \(J=(X_1,\ldots,X_s)\)。两个级数模 \(J^{d+1}\) 相等，恰指它们在总次数不超过 \(d\) 的每个单项式上的系数相同。要构造全部系数，可以先解模 \(J^2\) 的方程，再依次确定每一层 \(J^d/J^{d+1}\) 的齐次项。每一步只改当前次数的系数，已经确定的低次项保持原值。形式群中的负元就是一个例子。
+
+\begin{proposition}\label{n1:prop:formal-group-negative}
+	对 \(R\) 上的每个一维形式群律 \(F\)，有唯一的级数 \(\iota_F(X)\in XR[[X]]\) 满足 \(F(X,\iota_F(X))=0\)。其一次项为 \(-X\)，且 \(F(\iota_F(X),X)=0\)。
+\end{proposition}
+\begin{proof}
+	在 \(F=X+Y+XYC\) 中先代入 \(Y=-X\)，一次项抵消。设 \(j(X)\) 的次数小于 \(d\)，且已使 \(F(X,j(X))\equiv0\pmod{X^d}\)，其中 \(d\ge2\)。将 \(j\) 改为 \(j+bX^d\)，线性项 \(Y\) 增加 \(bX^d\)，含 \(XY\) 的部分只从 \(d+1\) 次起改变。因此取 \(b\) 为 \(F(X,j(X))\) 的 \(X^d\) 项系数的相反数，就唯一决定了下一项。各次截断所得的低次系数彼此一致，合在一起就是唯一满足 \(F(X,\iota_F(X))=0\) 的级数 \(\iota_F\)，即右负元。改在第一个变量中逐次求系数，同样可构造唯一的左负元 \(j_{\mathrm l}(X)\)。由结合律，
+	\[
+		j_{\mathrm l}=F(j_{\mathrm l},F(X,\iota_F))
+		=F(F(j_{\mathrm l},X),\iota_F)=\iota_F .
+	\]
+\end{proof}
+
+例如，若 \(F=X+Y+cXY\)，则直接解出 \(\iota_F(X)=-X/(1+cX)\)。将分母的倒数展开为几何级数，得到 \(-X+cX^2-c^2X^3+\cdots\)。这里的分母常数项为 \(1\)，其倒数在 \(R[[X]]\) 中存在，无须除以 \(R\) 中的任何整数。
+
+% 纲要位置：数论计划纲要.md，第 820 行。
+\subsection{形式结合律和交换律}
+\label{n1:subsec:1601:03}
+
+要核对候选群律是否满足结合律，可以展开两种加括号所得的级数，比较同次项的系数。只要在某个次数上发现差异，便可排除这个候选式。例如 \(P(X,Y)=X+Y+X^2Y^2\) 在 \(\mathbb Z\) 上对称，也有单位元。考察结合律两边之差，其四次齐次项为
+\[
+	X^2Y^2+(X+Y)^2Z^2-Y^2Z^2-X^2(Y+Z)^2
+	=2XYZ(Z-X).
+\]
+因此 \(P\) 不满足结合律。例如 \(XYZ^2\) 的系数在两边就相差 \(2\)。
+
+\ProseParagraphBreak
+
+\hyperref[n1:sec:1602]{下一节}将用某个方程的唯一解来构造加法。只要验证两种加括号的结果有相同的一次项，而且都满足同一个方程，就能由唯一性一次确定所有高次项。写 \(\boldsymbol X=(X_1,\ldots,X_s)\)，并记 \(f(\boldsymbol X)=(f(X_1),\ldots,f(X_s))\)。
+
+\begin{lemma}\label{n1:lem:formal-law-from-uniqueness}
+	设 \(f\in XR[[X]]\)。假定对 \(s=1,2,3\) 和每个 \(R\)-系数线性形式 \(\ell(\boldsymbol X)\)，都有唯一的零常数项级数 \(H\) 满足
+	\[
+		H\equiv\ell\pmod{J^2},\qquad f(H)=H(f(\boldsymbol X)).
+	\]
+	取 \(\ell=X+Y\) 所得的解 \(F(X,Y)\) 是一个交换形式群律，且 \(f\) 是它的自同态。
+\end{lemma}
+\begin{proof}
+	取 \(Y=0\)。因 \(f(0)=0\)，级数 \(F(X,0)\) 与 \(X\) 都是一次项为 \(X\) 的一变量解，故相等。同理 \(F(0,Y)=Y\)。交换自变量后，\(F(Y,X)\) 仍是一次项为 \(X+Y\) 的二变量解，故 \(F(Y,X)=F(X,Y)\)。最后
+	\[
+		f(F(F(X,Y),Z))=F(F(f(X),f(Y)),f(Z)).
+	\]
+	因此 \(F(F(X,Y),Z)\) 是一次项为 \(X+Y+Z\) 的三变量解。另一种加括号的级数 \(F(X,F(Y,Z))\) 由同一代换也是解，唯一性给出结合律。原来的二变量方程正是 \(f\) 的同态恒等式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 821 行。
+\subsection{形式群在极大理想上的求值}
+\label{n1:subsec:1601:04}
+
+现在取非 Archimedes 局部域 \(K\)，令 \(R=\mathcal O_K\)。对 \(K\) 的有限扩张 \(E\)，正赋值元素构成整数环 \(\mathcal O_E\) 的极大理想 \(\mathfrak m_E\)。取规范化赋值 \(v_E\)。将 \(x_i\in\mathfrak m_E\) 代入一个整系数级数时，总次数 \(d\) 的每一项的赋值至少为 \(d\)，而每个次数只含有限多个单项式。总次数至少为 \(N\) 的项都落在 \(\mathfrak m_E^N\) 中，故按总次数截断所得的序列是 Cauchy 列，在完备域 \(E\) 中收敛。
+
+\begin{proposition}\label{n1:prop:formal-points-local}
+	设 \(F\) 是 \(\mathcal O_K\) 上的一维交换形式群律，\(E/K\) 有限。以 \(x+_F y=F(x,y)\) 为加法，\(\mathfrak m_E\) 成为交换群，记为 \(F(\mathfrak m_E)\)。其负元是 \(\iota_F(x)\)。对每个 \(r\ge1\)，\(\mathfrak m_E^r\) 给出一个子群，取通常的剩余类诱导同构
+	\[
+		F(\mathfrak m_E^r)/F(\mathfrak m_E^{r+1})
+		\simeq(\mathfrak m_E^r/\mathfrak m_E^{r+1},+).
+	\]
+	系数在 \(\mathcal O_K\) 中的形式群同态在这些点上给出群同态，并与固定 \(K\) 的域嵌入相容。
+\end{proposition}
+\begin{proof}
+	模 \(\mathfrak m_E^N\) 求值时，只需总次数小于 \(N\) 的截断。若代入的级数常数项为零，求值后仍在 \(\mathfrak m_E\) 中，故先作形式代换与先求值再代入给出同一个剩余类。由 \(E\) 完备，可令 \(N\) 趋于无穷，所有形式群恒等式都成为点上的恒等式。对于 \(x,y\in\mathfrak m_E^r\)，差 \(F(x,y)-x-y\) 属于 \(\mathfrak m_E^{2r}\)，且 \(\iota_F(x)\in\mathfrak m_E^r\)。因 \(2r\ge r+1\)，取通常剩余类便是满群同态，其核为下一层。形式同态的断言同样来自截断。域嵌入固定全部系数，且保持从 \(K\) 延拓的绝对值，因而与极限交换。
+\end{proof}
+
+对乘法形式群，上述群在 \(x\mapsto1+x\) 下恰为 \(1+\mathfrak m_E\)，其第 \(r\) 层就是主单位群 \(U_E^r\)。对一般形式群，点的底层集合仍是同一极大理想，群运算则须用各自的形式加法计算。

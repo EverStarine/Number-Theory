@@ -1,0 +1,177 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2439 至 2445 行。
+
+\section{Whittaker 模型与局部积分}
+\label{n2:sec:2804}
+
+\hyperref[n2:sec:2803]{上一节}用球向量求出了无分歧表示的两个 Satake 参数。要将它们与整体模形式的 Fourier 展开联系起来，可以先看 Fourier 系数怎样随平移变化。对经典模形式，平移 \(z\mapsto z+x\) 使频率为 \(n\) 的项乘以 \(e^{2\pi i n x}\)。在局部矩阵群中，对应的平移由上三角幺幂矩阵给出。选定一个非平凡加法特征，就能用它规定局部系数在这些矩阵下怎样变化。
+
+\ProseParagraphBreak
+
+把这个系数应用于同一向量的各个平移，便得到定义在全群上的 Whittaker 函数。以下研究无限维不可约可容许表示。若表示无分歧，将归一化的球 Whittaker 函数限制到对角矩阵再积分，在本节的特征与测度约定下，恰好得到由两个 Satake 参数组成的 Euler 因子。若表示分歧，仍可以对模型中的各个函数作同一种积分，由这些积分共同确定局部 \(L\) 因子。
+
+\subsection{Whittaker 泛函}
+\label{n2:subsec:2804:01}
+
+仍取 \(G=\mathrm{GL}_2(F)\)，写
+\[
+ n(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix},\qquad
+ a(y)=\begin{pmatrix}y&0\\0&1\end{pmatrix},\qquad
+ w=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+这个 \(w\) 是将\secref{n2:sec:2802} 的 Weyl 代表乘以中心元 \(-I_2\) 所得的矩阵。若 \(\pi\) 的中心特征为 \(\omega_\pi\)，两个代表在 \(\pi\) 上的作用相差因子 \(\omega_\pi(-1)\)。本节取上式的代表，以便局部函数方程直接采用 Jacquet--Langlands 的规范。
+
+\ProseParagraphBreak
+
+固定非平凡连续加法特征 \(\psi:F\to\mathbb C^\times\)，取它的导子理想为 \(\mathcal O\)。由\secref{n2:sec:0601}，相应的自对偶加法测度满足 \(\operatorname{vol}(\mathcal O)=1\)。以 \(N=\{n(x):x\in F\}\) 记上三角幺幂子群。对 \(G\) 的平滑表示 \((\pi,V)\)，若非零线性泛函 \(\ell:V\to\mathbb C\) 满足
+\[
+ \ell(\pi(n(x))v)=\psi(x)\ell(v)\qquad(x\in F,\ v\in V),
+\]
+则称它为关于 \(\psi\) 的\term[Whittakerfanhan]{Whittaker 泛函}[Whittaker functional]。\footnote{埃德蒙·泰勒·惠特克（Edmund Taylor Whittaker，1873--1956）是英国数学家，研究过合流超几何方程及其解。}
+所有满足此等式的泛函组成 \(\operatorname{Hom}_N(V,\psi)\)，这里也包括零泛函。
+
+\ProseParagraphBreak
+
+给定 \(\ell\)，对每个 \(v\) 定义 \(W_v(g)=\ell(\pi(g)v)\)。于是
+\[
+ W_v(n(x)g)=\psi(x)W_v(g),\qquad W_{\pi(h)v}(g)=W_v(gh).
+\]
+第二式说明 \(v\mapsto W_v\) 把原来的作用变成函数的右平移。如果 \(\pi\) 不可约，这个映射是单射，因为其核是 \(G\) 的不变子空间，而 \(W_v(1)=\ell(v)\) 对某个 \(v\) 非零。在这个不可约情形，所得函数空间称为 \(\pi\) 的\term[Whittakermoxing]{Whittaker 模型}[Whittaker model]，记作 \(\mathcal W(\pi,\psi)\)。\symidx{\(\mathcal W(\pi,\psi)\)：关于加法特征 \(\psi\) 的 Whittaker 模型}例如一维表示 \(\chi\circ\det\) 在 \(N\) 上处处取恒等作用；取一个 \(\psi(x)\ne1\) 的 \(x\)，便知它没有非零 Whittaker 泛函。
+
+\subsection{Jacquet 积分的构造}
+\label{n2:subsec:2804:02}
+
+在规范化主系列 \(I(\chi_1,\chi_2)\) 中，右乘 \(n(t)\) 把 \(f(wn(x))\) 换成 \(f(wn(x+t))\)。要取得上述等变性，自然应当把这个函数乘以 \(\psi(-x)\) 再积分。具体地，定义
+\begin{equation}\label{n2:eq:2804:jacquet}
+ \ell_\psi(f)=\lim_{m\to\infty}
+   \int_{\varpi^{-m}\mathcal O} f(wn(x))\psi(-x)\,\mathrm dx .
+\end{equation}
+这里积分的值从某个 \(m\) 开始就不再改变，这一点对分歧的诱导特征也成立。事实上，\(x\ne0\) 时有分解
+\[
+ wn(x)=
+ \begin{pmatrix}-x^{-1}&1\\0&-x\end{pmatrix}
+ \begin{pmatrix}1&0\\x^{-1}&1\end{pmatrix}.
+\]
+当 \(|x|\) 足够大时，最右边的矩阵属于 \(f\) 的右稳定子，由诱导变换律得到
+\[
+ f(wn(x))=\chi_1(-x^{-1})\chi_2(-x)|x|^{-1}f(1).
+\]
+为使远处的积分抵消，固定 \(c\in F\) 使 \(\psi(c)\ne1\)。在充分远的壳层 \(|x|=q^j\) 上，\(x+c\) 仍在同一壳层，且 \((x+c)/x=1+c/x\) 同时属于两个特征的核。故 \(f(wn(x+c))=f(wn(x))\)，而振荡因子多出 \(\psi(-c)\)。平移不改变壳层积分，所以该积分为零。这就证明了极限稳定。再对固定的 \(t\) 取含 \(t\) 的充分大积分球，将 \(x\) 换为 \(x+t\)，便得 \(\ell_\psi(\pi(n(t))f)=\psi(t)\ell_\psi(f)\)。
+
+\ProseParagraphBreak
+
+为证明 \(\ell_\psi\) 是非零泛函，只须找一个诱导函数，使积分等于一个非零的有限球体积。在商 \(B\backslash G\) 中，底行成比例的矩阵代表同一点。底行的第一项为零时，得到点 \(B\)；否则把底行按比例写成 \((-1,-x)\)，就得到唯一的点 \(Bwn(x)\)。这些点构成一个以 \(x\in F\) 为坐标的开集。在开集上指定 \(f(wn(x))=\mathbf1_{\mathcal O}(x)\)，按诱导律延拓到各陪集，在闭陪集 \(B\) 上令 \(f=0\)。因所给函数的支撑紧，它在无穷远处已经消失，延拓得到平滑向量。代入式~\eqref{n2:eq:2804:jacquet} 就得 \(\ell_\psi(f)=1\)。
+
+\begin{example}\label{n2:exm:2804:spherical-functional}
+ 若 \(\chi_1,\chi_2\) 均无分歧，写 \(\alpha=\chi_1(\varpi),\ \beta=\chi_2(\varpi)\)，令 \(f_0|_K=1\)。当 \(x\in\mathcal O\) 时 \(wn(x)\in K\)，这部分积分为一。在 \(|x|=q^j,\ j>0\) 上，刚才的矩阵分解给出 \(f_0(wn(x))=q^{-j}(\alpha/\beta)^j\)。当 \(j=1\) 时，\(\psi(-x)\) 在 \(\varpi^{-1}\mathcal O\) 上积分为零，在 \(\mathcal O\) 上积分为一，所以 \(\psi(-x)\) 在该壳层上的积分等于 \(-1\)，这一壳层对 \(\ell_\psi(f_0)\) 的贡献为 \(-q^{-1}\alpha/\beta\)。当 \(j>1\) 时，\(\psi(-x)\) 在构成壳层的两球上的积分都是零。相加得到
+ \[
+  \ell_\psi(f_0)=1-q^{-1}\alpha/\beta .
+ \]
+ 若主系列不可约，\(\alpha/\beta\ne q^{\pm1}\)，故此时可将球 Whittaker 函数归一化为 \(W^\circ(1)=1\)。
+\end{example}
+
+\subsection{Whittaker 模型的唯一性}
+\label{n2:subsec:2804:03}
+
+Jacquet 积分给出了一个非零的等变泛函。若另一个等变泛函在所有满足 \(f(1)=0\) 的向量上都与它相同，两者的差就只依赖 \(f(1)\)。但右乘幺幂矩阵使 \(f(1)\) 保持不变，等变泛函却要乘以 \(\psi\) 的值，所以这个差只能为零。问题便归结为，怎样确定等变泛函在上述子空间上的取值？
+
+\begin{proposition}\label{n2:prop:2804:unique}
+ 设 \(F\) 为非 Archimedes 局部域，\(\chi_1,\chi_2\) 为 \(F^\times\) 的平滑复特征，\(\psi\) 为 \(F\) 的非平凡连续加法特征。则
+ \(\dim\operatorname{Hom}_N(I(\chi_1,\chi_2),\psi)=1\)。
+\end{proposition}
+\begin{proof}
+ 记 \(I=I(\chi_1,\chi_2)\)。先限制到 \(I^\circ=\{f\in I:f(1)=0\}\)。平滑性保证这些向量在闭陪集附近为零，故 \(f\mapsto [x\mapsto f(wn(x))]\) 将 \(I^\circ\) 识别为 \(F\) 上紧支撑局部常值函数空间 \(C_c^\infty(F)\)，右乘 \(n(t)\) 对应于平移 \(x\mapsto x+t\)。反过来，每个这样的函数都可以按\hyperref[n2:subsec:2804:02]{上一小节}的方法延拓。
+
+ 在 \(I\) 中商去所有差 \(\pi(n(t))v-\psi(t)v\) 的线性张成空间，所得商称为关于 \(\psi\) 的\term[niuquJacquetmo]{扭曲 Jacquet 模}[twisted Jacquet module]。它的代数对偶正是待求的等变泛函空间。先看 \(C_c^\infty(F)\) 上的这种泛函 \(\lambda\)。置 \(H_j=\varpi^j\mathcal O\)，取 \(j\) 足够大使 \(\psi|_{H_j}=1\)。由平移关系，
+ \(\lambda(\mathbf1_{b+H_j})=\psi(-b)\lambda(\mathbf1_{H_j})\)。
+ 将 \(H_j\) 分为 \(q\) 个 \(H_{j+1}\) 的陪集，得到 \(\lambda(\mathbf1_{H_j})=q\lambda(\mathbf1_{H_{j+1}})\)。所以比值 \(\lambda(\mathbf1_{H_j})/\operatorname{vol}(H_j)\) 与充分大的 \(j\) 无关。每个紧支撑局部常值函数都是同一级陪集示性函数的有限线性组合，故 \(\lambda\) 必为 \(\phi\mapsto\int_F\phi(x)\psi(-x)\,\mathrm dx\) 的常数倍。
+
+ 最后，\(I/I^\circ\) 由 \(f(1)\) 决定。因 \(f(n(t))=f(1)\)，\(N\) 在商上作用平凡，而 \(\psi\) 非平凡，从这个商到 \(\psi\) 的等变泛函只有零。故 \(I\) 上两个泛函若在 \(I^\circ\) 上相等，它们便处处相等。式~\eqref{n2:eq:2804:jacquet} 的壳层稳定性证明只用到 \(\psi\) 非平凡且连续。对一般的 \(\psi\)，取 \(j\) 使 \(\psi|_{H_j}=1\)，将开集上的 \(\phi=\mathbf1_{H_j}\) 按诱导律延拓为 \(f\in I^\circ\)，就有 \(\ell_\psi(f)=\operatorname{vol}(H_j)>0\)。因此维数恰为一。
+\end{proof}
+
+对于任意无限维不可约可容许平滑复表示 \(\pi\)，\(\operatorname{Hom}_N(\pi,\psi)\) 也都恰有一维。这里采用 Jacquet--Langlands 的局部定理\cite[第一章，定理~2.13、引理~2.13.2 及定理~2.14]{Jacquet-Langlands-GL2}。其证明把 \(v\) 表为 \(F^\times\) 上的函数，再从 \(y=1\) 处取值得到泛函。主系列可以直接利用 \(B\backslash G\) 的仿射开集和所余的一点来证明。所引定理还保证了超尖表示的 Whittaker 泛函存在且在非零常数倍的意义下唯一。若将 \(\ell\) 乘以非零常数，所有 \(W_v\) 同乘这个数，因此得到的函数空间相同。
+
+\subsection{局部 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 积分及函数方程}
+\label{n2:subsec:2804:04}
+
+取无限维不可约可容许平滑复表示 \(\pi\) 和 \(W\in\mathcal W(\pi,\psi)\)，固定乘法 Haar 测度 \(\operatorname{vol}(\mathcal O^\times)=1\)。先在 \(\Re s\) 充分大时定义
+\begin{equation}\label{n2:eq:2804:zeta}
+ Z(s,W)=\int_{F^\times} W(a(y))|y|^{s-1/2}\,\mathrm d^\times y .
+\end{equation}
+先取无分歧不可约主系列的球 Whittaker 函数 \(W^\circ\)，令 \(W^\circ(1)=1\)，看看指数中的 \(1/2\) 如何与 Hecke 本征值里的 \(q^{1/2}\) 配合。令 \(W_j=W^\circ(a(\varpi^j))\)。若 \(j<0\)，右乘 \(n(u)\in K\) 不改变函数值；把该矩阵移到 \(a(\varpi^j)\) 左侧，又得到因子 \(\psi(\varpi^ju)\)。可以取 \(u\in\mathcal O\) 使此因子不等于一，故 \(W_j=0\)。
+
+\ProseParagraphBreak
+
+当 \(j\ge0\) 时，按\secref{n2:sec:2803} 将 \(Ka(\varpi)K\) 分为 \(q+1\) 个形如 \(hK\) 的陪集。在 \(n(u)a(\varpi)\) 的 \(q\) 项中，\(u\) 遍历 \(\mathcal O/\varpi\mathcal O\) 的代表。左乘 \(a(\varpi^j)\) 后每项都有 \(\psi(\varpi^j u)=1\)，故这 \(q\) 项合计 \(q W_{j+1}\)。最后一个代表 \(\operatorname{diag}(1,\varpi)=\varpi I_2\,a(\varpi^{-1})\) 贡献 \(\alpha\beta W_{j-1}\)。比较 Hecke 本征值可得
+\[
+ q^{1/2}(\alpha+\beta)W_j=qW_{j+1}+\alpha\beta W_{j-1}.
+\]
+写 \(h_j=q^{j/2}W_j\)，则 \(h_{-1}=0,\ h_0=1\)，且
+\(h_{j+1}=(\alpha+\beta)h_j-\alpha\beta h_{j-1}\)。因此
+\[
+ \sum_{j\ge0}h_jX^j=\frac1{(1-\alpha X)(1-\beta X)},\qquad
+ W_j=q^{-j/2}\sum_{i=0}^j\alpha^{j-i}\beta^i\quad(j\ge0).
+\]
+特别地，\(\alpha=\beta\) 时上式仍然成立，此时内和为 \((j+1)\alpha^j\)。右 \(K\) 不变性使 \(W^\circ(a(y))\) 在每个乘法壳层上为常数，而各壳层的乘法体积均为一。于是 \(\max(|\alpha|,|\beta|)q^{-\Re s}<1\) 时可逐壳层积分，并得
+\begin{equation}\label{n2:eq:2804:euler}
+ Z(s,W^\circ)=\sum_{j\ge0}q^{-j(s-1/2)}W_j
+       =\frac1{(1-\alpha q^{-s})(1-\beta q^{-s})}.
+\end{equation}
+
+在这个无分歧不可约主系列中，若将 \(W^\circ\) 换成别的 Whittaker 函数，积分会怎样变化？置 \(X=q^{-s}\)，\(R=\mathbb C[X,X^{-1}]\)。下面证明所有这些积分都属于 \(Z(s,W^\circ)R\)。因表示不可约，\(W^\circ\) 的右平移张成全空间。由 \(G=BK\) 和 \(W^\circ\) 的右 \(K\)-不变性，只须考察 \(g\mapsto W^\circ(g n(t)a(b)zI_2)\) 在式~\eqref{n2:eq:2804:zeta} 中的积分，其中 \(t\in F\)，\(b,z\in F^\times\)。
+
+\ProseParagraphBreak
+
+在被积函数中提出中心特征 \(\omega_\pi(z)\)，余下 \(W^\circ(a(by))\psi(yt)\)。若暂时略去 \(\psi(yt)\)，将 \(by\) 换为积分变量，便得到 \(|b|^{1/2-s}Z(s,W^\circ)\)。重新放入 \(\psi(yt)\) 只改变有限个壳层。当 \(v(y)\) 足够大时该因子为一，当 \(v(by)<0\) 时 \(W^\circ(a(by))=0\)。这些壳层上的修正积分合成 \(X\) 的 Laurent 多项式。由式~\eqref{n2:eq:2804:euler}，\(Z(s,W^\circ)\) 是一个多项式的倒数，故 \(R\subseteq Z(s,W^\circ)R\)。又有 \(|b|^{1/2-s}=|b|^{1/2}X^{-v(b)}\)，因此所有积分生成的 \(R\)-分式理想恰为 \(Z(s,W^\circ)R\)。
+
+\ProseParagraphBreak
+
+一般的无限维不可约可容许表示 \(\pi\) 未必有球向量。这时怎样从所有的积分中选出一个规范化的生成元？记 \(\widetilde\pi\) 为平滑对偶，\(\omega_\pi\) 为中心特征。在函数方程的另一侧取积分
+\[
+ Z^\vee(1-s,W)=\int_{F^\times}
+   W(a(y)w)\,\omega_\pi(y)^{-1}|y|^{1/2-s}\,\mathrm d^\times y .
+\]
+这里右乘的是本节开头的矩阵 \(w\)。由 Jacquet--Langlands 的局部定理\cite[第一章，定理~2.18；主系列见命题~3.5]{Jacquet-Langlands-GL2}，\(Z(s,W)\) 与 \(Z^\vee(1-s,W)\) 分别在 \(\Re s\) 和 \(\Re(1-s)\) 充分大时绝对收敛。存在唯一的 Euler 因子 \(L(s,\pi)=1/P(q^{-s})\)，其中 \(P\in\mathbb C[X]\)、\(P(0)=1\)，使每个商 \(Z(s,W)/L(s,\pi)\) 都延拓为整函数，且对某个 \(W_*\) 这个商等于 \(a^s\)（\(a>0\)）。对偶侧的相应商也延拓为整函数，且有局部函数方程
+\begin{equation}\label{n2:eq:2804:fe}
+ \frac{Z^\vee(1-s,W)}{L(1-s,\widetilde\pi)}
+    =\varepsilon(s,\pi,\psi)\,\frac{Z(s,W)}{L(s,\pi)} .
+\end{equation}
+其中 \(\varepsilon(s,\pi,\psi)\) 是 \(s\) 的指数函数。定理还给出同构 \(\widetilde\pi\simeq(\omega_\pi^{-1}\circ\det)\otimes\pi\)。所以对偶表示的 Whittaker 函数可以取为 \(g\mapsto W(g)\omega_\pi(\det g)^{-1}\)。在 \(a(y)w\) 处取值时，\(\det w=1\)，这就解释了积分中的因子 \(\omega_\pi(y)^{-1}\)。
+
+\ProseParagraphBreak
+
+要从这个定理得到分式理想的描述，先看 \(X=0\) 附近。任给 \(W\)，取 \(m\ge1\) 使它右 \(K(m)\)-不变。对 \(u\in\mathfrak p^m\)，有
+\[
+ W(a(y))=W(a(y)n(u))=\psi(yu)W(a(y)).
+\]
+当 \(v(y)<-m\) 时，可以选 \(u\) 使 \(\psi(yu)\ne1\)，故 \(W(a(y))=0\)。于是逐壳积分所得的 Laurent 级数只有有限个负次项，且在零点的某个去心邻域内收敛。乘上 \(P(X)\) 后，右侧的商 \(Z(s,W)/L(s,\pi)\) 在 \(X=0\) 至多有极点。它关于 \(s\) 的周期 \(2\pi i/\log q\) 由解析延拓保持，因而给出 \(\mathbb C^\times\) 上的全纯函数。
+
+\ProseParagraphBreak
+
+对偶侧的商同理是 \(q^{-(1-s)}=q^{-1}X^{-1}\) 在 \(\mathbb C^\times\) 上的全纯函数，在 \(X=\infty\) 至多有极点。取上面的 \(W_*\)，由周期性知 \(\exp(2\pi i\log a/\log q)=1\)，故 \(a^s=X^j\)，其中 \(j\in\mathbb Z\)。将这个处处非零的商代入式~\eqref{n2:eq:2804:fe}，可见指数函数 \(\varepsilon(s,\pi,\psi)\) 也有同一周期，因而可写成 \(CX^r\)，其中 \(C\ne0,\ r\in\mathbb Z\)。
+
+\ProseParagraphBreak
+
+对任意 \(W\)，将函数方程两边同除以 \(CX^r\)，便知 \(Z(s,W)/L(s,\pi)\) 在 \(X=\infty\) 也至多有极点。这个商在 \(\mathbb C^\times\) 上全纯，在零点和无穷远点都至多有极点，故其 Laurent 展开只有有限项。于是所有商都属于 \(R\)，且其中的 \(X^j\) 是 \(R\) 的单位。所以各个 \(Z(s,W)\) 都是 \(X\) 的有理函数，且生成的分式理想恰为 \(L(s,\pi)R\)。
+
+\ProseParagraphBreak
+
+两个生成元相差 \(R\) 的一个单位，即非零常数乘以 \(X\) 的整数次幂。要求在 \(X=0\) 取值一，就唯一确定了生成元。特别地，对无分歧不可约主系列，式~\eqref{n2:eq:2804:euler} 的分母常数项为一，所以 \(Z(s,W^\circ)=L(s,\pi)\)。又因 \(w\in K\)，右乘 \(w\) 保持 \(W^\circ\)。将第 \(j\) 个壳层上的函数值乘以 \(\omega_\pi(\varpi)^{-j}=(\alpha\beta)^{-j}\)，恰好把参数换为 \(\beta^{-1},\alpha^{-1}\)。因此 \(Z^\vee(1-s,W^\circ)=L(1-s,\widetilde\pi)\)，在当前导子理想为 \(\mathcal O\) 的约定下，\(\varepsilon(s,\pi,\psi)=1\)。
+
+\subsection{改变加法特征与 Haar 测度}
+\label{n2:subsec:2804:05}
+
+若以 \(\psi_b(x)=\psi(bx)\) 代替 \(\psi\)，其中 \(b\in F^\times\)，则与 \(W\) 对应的函数可以取为 \(W^{(b)}(g)=W(a(b)g)\)。由 \(a(b)n(x)=n(bx)a(b)\) 可知它满足 \(\psi_b\) 的等变关系，换回 \(b^{-1}\) 即得逆映射。由于 \(\mathrm d^\times y\) 在乘法平移下不变，在两份积分中分别将 \(by\) 换为新变量便得
+\[
+ \begin{aligned}
+ Z(s,W^{(b)})&=|b|^{1/2-s}Z(s,W),\\
+ Z^\vee(1-s,W^{(b)})&=\omega_\pi(b)|b|^{s-1/2}Z^\vee(1-s,W).
+ \end{aligned}
+\]
+前一因子作为 \(X\) 的函数只是非零常数乘以一个整数次幂，因此生成的分式理想及其规范化的 \(L\) 因子均不变。将这两式代入函数方程，得到
+\begin{equation}\label{n2:eq:2804:scale}
+ \varepsilon(s,\pi,\psi_b)
+     =\omega_\pi(b)|b|^{2s-1}\varepsilon(s,\pi,\psi).
+\end{equation}
+
+还有两种测度需要区分。在同一个 \(\psi\) 下，将式~\eqref{n2:eq:2804:jacquet} 的加法测度乘以正数 \(c\)，便将由它得到的每个 \(W_v\) 乘以 \(c\)；若换成 \(\psi_b\) 并仍要求自对偶，则按\secref{n2:sec:0601} 应取 \(|b|^{1/2}\mathrm dx\)。乘法测度则出现在式~\eqref{n2:eq:2804:zeta} 及其对偶侧。若把它乘以 \(d>0\)，两个积分都乘以 \(d\)，式~\eqref{n2:eq:2804:fe} 中的 \(\varepsilon\) 保持原值。例如继续取 \(W^\circ(1)=1\)，但把单位群体积改为 \(d\)，式~\eqref{n2:eq:2804:euler} 的左边就等于 \(dL(s,\pi)\)。

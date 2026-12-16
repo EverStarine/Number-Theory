@@ -1,0 +1,185 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 9.3 经典无零区域
+% 纲要位置：数论计划纲要.md，第 1675 行。
+
+\section{经典无零区域}
+\label{n2:sec:0903}
+
+为了给出素数定理的误差界，可以先在高度 \(\pm T\) 截断 Perron 积分，再把竖线移到 \(\Re s=1\) 左边，同时让它留在所有满足 \(|\gamma|\le T\) 的非平凡零点的右边。\cref{n2:prop:pnt-zeta-right-line}已经排除了直线 \(\Re s=1\) 上的零点，现在还要估计在不同高度上能向左移动多少。
+
+\ProseParagraphBreak
+
+设有一个非平凡零点 \(\rho=\beta+i\gamma\)。在同一高度 \(t=\gamma\) 计算 \(\zeta'/\zeta\)，这个零点贡献的 \(1/(s-\rho)\) 就变成 \(1/(\sigma-\beta)\)。如果 \(\rho\) 靠近直线 \(\Re s=1\)，取 \(\sigma\) 略大于 \(1\)，这一项就会很大。下面把 \(\zeta'/\zeta\) 写成附近零点的贡献与一个 \(O(\log(|t|+3))\) 的余项之和，再利用这些贡献的符号和式\eqref{n2:eq:pnt-trig-log}，算出零点离直线 \(\Re s=1\) 至少有多远。
+
+% 纲要位置：数论计划纲要.md，第 1677 行。
+\subsection{对数导数的局部零点展开}
+\label{n2:subsec:0903:01}
+
+按重数列出 \(\zeta\) 的非平凡零点 \(\rho=\beta+i\gamma\)。在 \(m\) 重零点 \(\rho\) 附近，\(\zeta'/\zeta\) 的主部是 \(m/(s-\rho)\)，即每计入一次 \(\rho\) 就贡献一项 \(1/(s-\rho)\)。下面的估计说明，在给定高度的水平线段 \(-1\le\Re s\le2\) 上，只要减掉纵标相近的零点项，其余部分便可用高度的对数来控制。
+
+\begin{lemma}\label{n2:lem:zeta-local-logder}
+ 设 \(s=\sigma+it\)，其中 \(-1\le\sigma\le2\)、\(|t|\ge10\)，并且 \(\zeta(s)\ne0\)。则一致地有
+ \begin{equation}\label{n2:eq:zeta-local-logder}
+   \frac{\zeta'}{\zeta}(s)
+   =\sum_{|\gamma-t|\le1}\frac{1}{s-\rho}
+       +O\bigl(\log(|t|+3)\bigr).
+ \end{equation}
+ 和中零点按重数计，隐含常数为绝对常数。
+\end{lemma}
+\begin{proof}
+ 在中心 \(s_0=2+it\) 附近写 \(f(z)=\zeta(s_0+z)\)。它在 \(|z|\le5\) 全纯，因为这个圆盘不含实点 \(1\)。由式\eqref{n2:eq:zeta-euler-maclaurin}及\eqref{n2:eq:zeta-em-bound}，取 \(N=1,m=3\)，有
+ \[
+     \max_{|z|\le5}|f(z)|\le M=C(|t|+3)^6.
+ \]
+ 事实上盘中 \(\Re(s_0+z)\ge-3\)，余项的分母 \(\Re(s_0+z)+5\) 至少为 \(2\)，分子只有六次多项式增长。另一方面，由倒数的绝对收敛级数，\(|1/f(0)|\le\zeta(2)\)。
+
+ 因为闭圆盘内的零点有限，可取 \(4<R<9/2\)，使 \(|z|=R\) 上没有零点。在 \(|z|<R\) 内 \(f\) 的零点记作 \(a\)，按重数重复。它们全都是非平凡零点的平移，纵标落在长度 \(9\) 的区间内，用五段长度 \(2\) 的区间覆盖，由\cref{n2:cor:zeta-local-zero-count}知个数为 \(O(\log(|t|+3))\)。对每个 \(a\) 取圆盘因子
+ \[
+     b_a(z)=\frac{R(z-a)}{R^2-\bar a z},\qquad
+     g(z)=f(z)\prod_a b_a(z)^{-1}.
+ \]
+ 在每个零点 \(a\) 处，\(\prod_a b_a\) 与 \(f\) 的零点重数相同，所以 \(g\) 补值后在盘内全纯且无零点。在 \(|z|=R\) 上有 \(|b_a(z)|=1\)，故 \(|g|\le M\)；最大模原理把此界推广到整个闭圆盘。在盘心 \(|b_a(0)|=|a|/R<1\)，所以 \(|g(0)|\ge|f(0)|\ge1/\zeta(2)\)。
+
+ 圆盘单连通，故可取全纯对数 \(H=\log(g/g(0))\) 使 \(H(0)=0\)。于是 \(\Re H\le A:=1+\log(M\zeta(2))\)，其中 \(C\) 选到使 \(A>0\)。令 \(W=H/(2A-H)\)。分母的实部至少为 \(A>0\)，且 \(|2A-H|^2-|H|^2=4A(A-\Re H)\ge0\)，故 \(|W|\le1\) 且 \(W(0)=0\)。在 \(|z|=r<R\) 上有 \(|W(z)/z|\le1/r\)，且 \(W(z)/z\) 在 \(0\) 处可去。由最大模原理，令 \(r\uparrow R\)，得 \(|W(z)|\le|z|/R\)。再由 \(H=2AW/(1+W)\)，在 \(|z|\le7/2\) 上有 \(|W|\le7/8\)，从而 \(|H|\le14A\)。再用半径 \(1/2\) 的 Cauchy 导数估计，在 \(|z|\le3\) 上即有 \(|g'/g|=|H'|\le28A\)。
+
+ 对 \(f=g\prod_a b_a\) 取对数导数。每个因子贡献
+ \[
+     \frac{b_a'}{b_a}(z)=\frac1{z-a}+
+                   \frac{\bar a}{R^2-\bar a z}.
+ \]
+ 对 \(|z|\le3\)，第二项的模至多为 \(1/(R-3)\le1\)。现在令 \(z=\sigma-2\)。每个满足 \(|\gamma-t|\le1\) 的非平凡零点都在所取圆盘中，因为 \(|\rho-s_0|\le\sqrt5<R\)。其余盘内零点的 \(|s-\rho|>1\)，每个被舍去的第一项也至多贡献 \(1\)。将这些误差与 \(g'/g\) 的界相加，得到式\eqref{n2:eq:zeta-local-logder}。
+\end{proof}
+
+例如，若 \(T\ge10\)，按\cref{n2:lem:zeta-good-ordinate}选 \(T_*\in[T,T+1]\)，使它离每个零点纵标至少 \(b/\log(T+3)\)，其中 \(b>0\) 是绝对常数。在线段 \(s=\sigma+iT_*,\ -1\le\sigma\le2\) 上，式\eqref{n2:eq:zeta-local-logder}中每项的模至多为 \(\log(T+3)/b\)，而项数只有 \(O(\log(T+3))\)。这就给出了\secref{n2:sec:0902}移动水平边时所用的 \(O(\log^2(T+3))\) 界。
+
+% 纲要位置：数论计划纲要.md，第 1678 行。
+\subsection{de la Vallée Poussin 不等式}
+\label{n2:subsec:0903:02}
+
+在 \(\sigma>1\) 处，每个非平凡零点的贡献都有确定的符号，
+\[
+ \Re\frac1{\sigma+it-\rho}
+    =\frac{\sigma-\beta}{(\sigma-\beta)^2+(t-\gamma)^2}>0 .
+\]
+令 \(D=-\zeta'/\zeta\)。上式在 \(\Re D\) 的展开中带负号，所以求上界时可舍去任意几个零点项。若 \(t=\gamma\)，保留 \(\rho\) 这一项尤其有利，因为它恰好等于 \(-1/(\sigma-\beta)\)。
+
+\begin{proposition}\label{n2:prop:zeta-positive-zero-inequality}
+ 设 \(\beta+i\gamma\) 是非平凡零点，\(|\gamma|\ge10\)。存在绝对常数 \(K\ge1\)，使对 \(0<\eta\le1/2\) 有
+ \begin{equation}\label{n2:eq:zeta-positive-zero-inequality}
+       \frac4{1+\eta-\beta}\le\frac3\eta+K\log(|\gamma|+3).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 令 \(\sigma=1+\eta\)。在式\eqref{n2:eq:zeta-local-logder}中，对高度 \(\gamma\) 保留给定零点的一次贡献，对高度 \(2\gamma\) 舍去所有零点项，得到
+ \[
+   \Re D(\sigma+i\gamma)\le-\frac1{\sigma-\beta}
+                 +O(\log(|\gamma|+3)),\qquad
+   \Re D(\sigma+2i\gamma)\le C_1\log(|\gamma|+3).
+ \]
+ 由 \(\zeta\) 在 \(1\) 处的单极点，\(D(1+\eta)=1/\eta+O(1)\)，其中误差在 \(0<\eta\le1/2\) 一致有界。将三式代入式\eqref{n2:eq:pnt-trig-log}的
+ \(0\le 3D(\sigma)+4\Re D(\sigma+i\gamma)+\Re D(\sigma+2i\gamma)\)，移项即得结论。
+\end{proof}
+
+式\eqref{n2:eq:zeta-positive-zero-inequality}是这里采用的 \term[delavalleepoussinbudengshi]{de la Vallée Poussin 不等式}[de la Vallée Poussin inequality]\footnote{德拉瓦莱·普桑（Charles-Jean de la Vallée Poussin，1866--1962），比利时数学家，证明了素数定理，并用 \(\zeta\) 函数的无零区域估计素数计数的余项。}。靠近 \(1+i\gamma\) 的零点会使左边增大，右边则把总贡献限制在实轴极点和对数误差所允许的范围内。
+
+% 纲要位置：数论计划纲要.md，第 1679 行。
+\subsection{对数无零区域的宽度}
+\label{n2:subsec:0903:03}
+
+\begin{theorem}\label{n2:thm:zeta-classical-zero-free}
+ 存在可有效计算的绝对常数 \(c_0>0\)，使得在区域
+ \begin{equation}\label{n2:eq:zeta-classical-zero-free}
+     s=\sigma+it,\qquad \sigma\ge 1-\frac{c_0}{\log(|t|+3)} .
+ \end{equation}
+ 内，\(\zeta(s)\) 除 \(s=1\) 处有一个单极点外，处处全纯且非零。
+\end{theorem}
+\begin{proof}
+ 设 \(\rho=\beta+i\gamma\) 是满足 \(|\gamma|\ge10\) 的非平凡零点。记 \(L=\log(|\gamma|+3)\)，并将式\eqref{n2:eq:zeta-positive-zero-inequality}中的 \(K\) 取为至少 \(1\)。令 \(a=1/(2K)\)、\(\eta=a/L\)，于是 \(0<\eta\le1/2\)。不等式右边等于 \((3+Ka)L/a\)。两边取倒数，再减去 \(\eta\)，得到
+ \[
+      1-\beta\ \ge\ \frac1L\left(\frac{4a}{3+Ka}-a\right)
+                   =\frac{a}{7L}.
+ \]
+ 取 \(c_0\le a/14\)，便连区域的边界也排除了。
+
+ 当 \(|t|\le10\) 时，考察 \(G(s)=(s-1)\zeta(s)\)，在 \(1\) 取值 \(1\)。由\cref{n2:prop:pnt-zeta-right-line}，\(G\) 在紧线段 \(\{1+it:|t|\le10\}\) 上非零，故此线段有某个宽度 \(\delta_0>0\) 的无零邻域。再取 \(c_0\le\delta_0\log3/2\)，式\eqref{n2:eq:zeta-classical-zero-free}在这些高度只需向左移动不超过 \(\delta_0/2\)。右半平面 \(\sigma>1\) 早已由 Euler 乘积排除零点。还可取 \(c_0\le(\log3)/4\)，使整个区域都落在 \(\sigma\ge3/4\) 内。各步常数的有效取法见本节末。
+\end{proof}
+
+式\eqref{n2:eq:zeta-classical-zero-free}所给的区域通常称为 \(\zeta\) 函数的\term[jingdianwulingquyu]{经典无零区域}[classical zero-free region]。高度为 \(T\) 时，可向左移 \(c_0/\log(T+3)\)；高度为 \(T^2\) 时，宽度与前者之比是 \(\log(T+3)/\log(T^2+3)\)，当 \(T\to\infty\) 时趋于 \(1/2\)。在一整段 \(|t|\le T\) 上作矩形围道，须按最高点选择统一的宽度。
+
+% 纲要位置：数论计划纲要.md，第 1680 行。
+\subsection{素数定理的经典余项}
+\label{n2:subsec:0903:04}
+
+对 \(x\ge2\)，取\term[duishujifen]{对数积分}[logarithmic integral]的归一化 \(\operatorname{Li}(x)=\int_2^x\mathrm du/\log u\)。它与 \(x/\log x\) 有相同首项，但对素数计数作更精细的比较时，应保留这个积分。
+
+\begin{theorem}\label{n2:thm:zeta-classical-pnt-error}
+ 存在可有效计算的绝对常数 \(c>0\)，使对实数 \(x\ge2\) 有
+ \begin{align}
+   \psi(x)&=x+O\bigl(xe^{-c\sqrt{\log x}}\bigr),&
+   \theta(x)&=x+O\bigl(xe^{-c\sqrt{\log x}}\bigr),\label{n2:eq:zeta-classical-psi-error}\\
+   \pi(x)&=\operatorname{Li}(x)+O\bigl(xe^{-c\sqrt{\log x}}\bigr).
+     \label{n2:eq:zeta-classical-pi-error}
+ \end{align}
+ 其中的隐含常数也可有效计算。
+\end{theorem}
+\begin{proof}
+ 先令 \(x\ge 11\) 为半整数，\(\kappa=1+1/\log x\)。取 \(10\le T\le x\)，记
+ \[
+    L=\log(T+4),\qquad \delta=\frac{c_0}{2L},\qquad b=1-\delta .
+ \]
+ 在截断 Perron 积分中，将竖边从 \(\kappa\) 左移至 \(b\)。这里按高度 \(T+1\) 把无零区域的宽度 \(c_0/L\) 对半分。这样就为局部展开中的每个零点留出了至少 \(\delta\) 的水平距离，连 \(T<|\gamma|\le T+1\) 的零点也不例外。这一步只越过 \(D(s)x^s/s\) 在 \(1\) 处的极点。
+
+ 先估计高度满足 \(10\le|t|\le T\) 的边段。对局部展开中出现的零点，有 \(|t-\gamma|\le1\)。此时 \(|\gamma|+3\le T+4\)，由式\eqref{n2:eq:zeta-classical-zero-free}得 \(\beta<1-c_0/L=b-\delta\)。因此对于 \(\sigma\in[b,\kappa]\)，局部展开中每个 \(1/(s-\rho)\) 的模都不超过 \(1/\delta\)。在 \(10\le|t|\le T\) 时，\cref{n2:cor:zeta-local-zero-count,n2:lem:zeta-local-logder}给出 \(|D(\sigma+it)|\ll L^2\)。
+
+ 余下的是新竖边 \(\sigma=b\) 上满足 \(|t|\le10\) 的一段。令 \(G(s)=(s-1)\zeta(s)\)，则 \(D(s)=1/(s-1)-G'(s)/G(s)\)。固定矩形 \(1-c_0/(2\log14)\le\sigma\le2,\ |t|\le10\) 落在无零区域内，且 \(G(1)=1\)，所以 \(|G|\) 在矩形上有正下界，而 \(|G'|\) 有上界。因此 \(|G'/G|\ll1\)。又因新竖边与 \(1\) 相距至少 \(\delta\)，该段的 \(|D|\) 至多为 \(O(1/\delta)\)。与较高处的估计合并，三条新边上的 \(|D|\) 都是 \(O(L^2)\)。
+
+ 由\cref{n2:lem:explicit-half-perron}，原积分与 \(\psi(x)\) 之差是 \(O(x\log^2(2x)/T)\)。在围道内部，\(D(s)x^s/s\) 在 \(1\) 的留数为 \(x\)。在新竖边上有 \(|x^s|=x^b\)，且 \(\int_{-T}^T |b+it|^{-1}\,\mathrm dt\ll L\)。每条水平边的积分模至多为常数乘
+ \[
+     \frac{L^2}T\int_b^\kappa x^\sigma\,\mathrm d\sigma
+         \le \frac{e x L^2}{T\log x}.
+ \]
+ 因 \(T\le x\)，合并各项得到
+ \begin{equation}\label{n2:eq:zeta-contour-balance}
+     |\psi(x)-x|\ll x\exp\!\left(-\frac{c_0\log x}{2L}\right)L^3
+                         +\frac{x\log^2(2x)}T .
+ \end{equation}
+ 提高 \(T\) 会减小截断误差，同时使新竖边的 \(x^b\) 增大。要让两个指数 \((\log x)/L\) 和 \(\log T\) 同阶，可取 \(T=\exp(\sqrt{\log x})\)。对充分大的 \(x\)，有 \(10\le T\le x\) 且 \(L\le2\sqrt{\log x}\)。两个衰减因子分别不超过 \(e^{-(c_0/4)\sqrt{\log x}}\) 和 \(e^{-\sqrt{\log x}}\)，取 \(0<c<\min(c_0/4,1)\) 就能吸收它们前面的对数幂。
+
+ 对任意实数 \(x\ge2\)，令 \(y=\lfloor x\rfloor+1/2\)，则 \(\psi(y)=\psi(x)\) 且 \(|y-x|\le1/2\)，所以半整数处的估计给出同样的渐近估计。有界的 \(x\ge2\) 可通过增大隐含常数包括在内。\(\psi(x)-\theta(x)\ll\sqrt x\) 已由式\eqref{n2:eq:pnt-prime-power-gap}证明，这给出 \(\theta\) 的结论。最后写 \(E(t)=\theta(t)-t\)。由式\eqref{n2:eq:pnt-remove-log}及对 \(\operatorname{Li}(x)\) 分部积分，
+ \begin{equation}\label{n2:eq:zeta-pi-li-from-theta}
+   \pi(x)-\operatorname{Li}(x)=\frac2{\log2}+
+        \frac{E(x)}{\log x}+\int_2^x\frac{E(t)}{t(\log t)^2}\,\mathrm dt .
+ \end{equation}
+ 对 \(x\ge4\)，将积分从 \(\sqrt x\) 处分成两段。前段用 \(E(t)\ll t\) 得 \(O(\sqrt x)\)；后段的指数因子至多为 \(\exp(-c\sqrt{\log x/2})\)。缩小 \(c\) 并把有界区间 \([2,4]\) 计入后，便得到式\eqref{n2:eq:zeta-classical-pi-error}。
+\end{proof}
+
+\begin{example}\label{n2:exm:zeta-logarithmic-interval}
+ 固定 \(B>0\)，令 \(h=x/(\log x)^B\)。区间 \((x,x+h]\) 中有多少素数？由式\eqref{n2:eq:zeta-classical-pi-error}，其个数为
+ \[
+     \int_x^{x+h}\frac{\mathrm dt}{\log t}
+           +O\bigl(xe^{-c\sqrt{\log x}}\bigr)
+        \sim\frac{h}{\log x}.
+ \]
+ 的确，因 \(h\le x\) 对充分大的 \(x\) 成立，区间中一致有 \(\log t/\log x\to1\)。两端点的误差与 \(h/\log x\) 之比至多为常数乘 \((\log x)^{B+1}e^{-c\sqrt{\log x}}\)，它趋于零。即使 \(h/x\to0\)，有了上述定量余项，仍能在这样的短区间中求出素数个数的渐近式。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1681 行。
+% 纲要条目：余项常数的有效性
+% 编写要求：注明误差常数的有效性。
+\subsection{余项常数的有效性}
+\label{n2:subsec:0903:05}
+
+上述证明中的常数称为可有效计算，是指有一种算法能在有限步内给出满足定理的数值界。式\eqref{n2:eq:zeta-em-bound}的 Bernoulli 多项式和余项界可以逐项计算。局部展开中甚至可以直接用这条界控制圆盘内的零点个数。当 \(|t|\ge10\) 时，在半径 \(19/4<r<5\) 的无零点圆周上对 \(f(z)=\zeta(2+it+z)\) 应用\cref{n2:lem:jensen-disk}，每个 \(|a|\le9/2\) 的零点至少贡献 \(\log(19/18)\)。零点个数因而至多为
+\[
+     \frac{\log M-\log|f(0)|}{\log(19/18)}
+        \le\frac{\log(M\zeta(2))}{\log(19/18)}.
+\]
+右端与选了哪一条圆周无关。由此可算出式\eqref{n2:eq:zeta-local-logder}在大高度的误差常数；实轴极点的有界部分则由式\eqref{n2:eq:zeta-laurent-one}附近的全纯因子控制。于是式\eqref{n2:eq:zeta-positive-zero-inequality}中的 \(K\) 和大高度处可取的 \(c_0\) 都有可计算的界。
+
+\ProseParagraphBreak
+
+小高度处也可以求出无零邻域的宽度。仍记 \(G(s)=(s-1)\zeta(s)\)。在比 \(1/2\le\sigma\le3/2,\ |t|\le11\) 略大的矩形上，用式\eqref{n2:eq:zeta-euler-maclaurin}估计 \(|G|\)，再由 Cauchy 公式求出原矩形上 \(|G'|\) 的一个上界 \(M_1\ge1\)。这里 \(G(1)=1\)，乘上 \(s-1\) 后，求和公式的唯一分母奇点已经消去。在线段 \(1+it,\ |t|\le10\) 上布置包含两端点、间距至多 \(h\) 的网格，用同一公式增大截断参数 \(N\)，将每个网点的值算到绝对误差不超过 \(h\)。若各近似值的模中的最小值是 \(m_h\)，则整条线段上有
+\[
+       |G(1+it)|\ge m_h-(1+M_1)h .
+\]
+逐次把 \(h\) 对半分。线段上 \(|G|\) 有正最小值，故经有限步就能使右端为正。记所得的正下界为 \(m\)。取 \(\delta_0=\min(1/4,m/(2M_1))\)，在同一高度上向左右移动至多 \(\delta_0\)，仍有 \(|G|\ge m/2\)。在其他已知 \(G\) 非零的固定紧矩形上，同一网格估计也给出 \(|G'/G|\) 的可计算上界。这就补足了小高度和实轴上各段的常数，Perron 误差、围道的长度估计以及式\eqref{n2:eq:zeta-contour-balance}中的参数选择都只剩下显式的不等式。

@@ -1,0 +1,147 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第二卷第 29.1 节。
+
+\section{经典模形式的 adèle 化}
+\label{n2:sec:2901}
+
+经典模形式 \(f(z)\) 的自变量 \(z\) 在上半平面上，素数处的层条件则包含在 \(\Gamma_0(N)\) 的同余条件里。为了单独改变某个素数处的变量，改用 adèle 矩阵作为自变量。在有理数域上，给定这样一组局部矩阵，可以先用一个有理矩阵左乘，同时调整有限部分，使它落在所需的同余子群中。同时还可使实分量的行列式为正。用这个实矩阵作用在 \(i\) 上，就能回到原来求 \(f\) 值的上半平面。
+
+\ProseParagraphBreak
+
+同一个 adèle 矩阵可能有多种这样的写法。下面先刻画有限部分何时能够同时调整，再从经典变换律推出有限部分应当乘上的特征因子，使所得函数与所用的写法无关。
+
+\subsection{模中心的自守商}
+\label{n2:subsec:2901:01}
+
+设 \(F\) 是数域，\(\mathbb A=\mathbb A_F\) 为 adèle 环，\(\mathbb A_f\) 为有限 adèle 环，置 \(G=\mathrm{GL}_2\)。沿用第一卷定义~17.1.1 的限制直积约定，\(G(\mathbb A)\) 的元素是矩阵族 \(g=(g_v)_v\)，每个 \(g_v\in G(F_v)\)，且在几乎所有有限位置都有 \(g_v\in K_v=G(\mathcal O_v)\)。这里 \(\mathcal O_v\) 是当地赋值环。后一个条件同时要求矩阵及其逆的各项在当地为整数。因而 \(\det g=(\det g_v)_v\) 是 idèle。沿用\secref{n2:sec:0603}的测度伸缩率，以下简记为 \(|\cdot|_v\)。在实位置取通常绝对值，在复位置取通常模的平方，在有限位置取 \(|\varpi_v|_v=q_v^{-1}\)。把 \(\det g\) 在所有位置的模相乘，得到行列式模
+\[
+ D(g)=|\det g|_{\mathbb A}=\prod_v|\det g_v|_v .
+\]
+对角嵌入的 \(G(F)\) 是离散子群，离散性来自 \(F\) 在加法 adèle 环中的离散性。乘积公式说明 \(D\) 在 \(G(F)\) 上等于一，因此在左商 \(G(F)\backslash G(\mathbb A)\) 上仍有定义。
+
+\ProseParagraphBreak
+
+设 \(Z\) 为标量矩阵组成的中心。取一个酉 Hecke 特征 \(\omega:F^\times\backslash\mathbb A^\times\to\mathbb C^\times\) 作为\term[zhongxinHecketezheng]{酉中心特征}[unitary central character]。我们考察满足
+\begin{equation}\label{n2:eq:2901:central}
+ \Phi(\gamma g)=\Phi(g),\qquad \Phi((tI_2)g)=\omega(t)\Phi(g)
+ \quad(\gamma\in G(F),\ t\in\mathbb A^\times)
+\end{equation}
+的函数。其绝对值在 \(Z(\mathbb A)G(F)\backslash G(\mathbb A)\) 上是单值函数。因此计算函数大小的积分时，可以把相差一个标量矩阵的各点识别起来。事实上 \(D((tI_2)g)=|t|_{\mathbb A}^2D(g)\)，改变一个无穷分量就能使 \(|t|_{\mathbb A}\) 取到任意正值。每个中心轨道因此都有一个代表落在 \(G(\mathbb A)^1=\ker D\) 中；两个这样的代表若相差中心元，该中心元的 idèle 模必为一。因此限制 \(D(g)=1\) 后，还要模去 idèle 模为一的中心元，才得到原来的模中心商。
+
+\subsection{有限 adèle 双陪集}
+\label{n2:subsec:2901:02}
+
+\begin{proposition}[\(\mathrm{SL}_2\) 的有限 adèle 强逼近]\label{n2:prop:2901:strong}
+ 对每个数域 \(F\)，\(\mathrm{SL}_2(F)\) 的对角像在 \(\mathrm{SL}_2(\mathbb A_f)\) 中稠密。
+\end{proposition}
+\begin{proof}
+ 令 \(n(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)\)、\(\bar n(x)=\left(\begin{smallmatrix}1&0\\x&1\end{smallmatrix}\right)\)。在任一域上，这两类矩阵生成 \(\mathrm{SL}_2\)。确实，若左上元 \(a\ne0\)，左乘下三角初等矩阵可消掉左下元，再右乘上三角初等矩阵可消掉右上元。余下的对角矩阵满足
+ \[
+ w(a)=n(a)\bar n(-a^{-1})n(a)
+     =\begin{pmatrix}0&a\\-a^{-1}&0\end{pmatrix},
+ \qquad \operatorname{diag}(a,a^{-1})=w(a)w(-1).
+ \]
+ 若左上元为零，先左乘 \(w(1)\) 交换两行并改变一行的符号，就能作同样的消元。
+
+ 给定 \(g\in\mathrm{SL}_2(\mathbb A_f)\) 及其一个基本邻域，把指定局部精度的位置和 \(g_v\) 不整的位置一同收入有限集 \(S\)。在每个 \(v\in S\)，把要逼近的矩阵写成刚才两种初等矩阵的乘积。把各处的初等矩阵依次排在同一个乘积中。在第 \(v\) 处所需的每个因子，其参数只在 \(v\) 处取所需之值，在其他位置全取零。因此该因子在其他位置都是单位矩阵。如此得到一列类型已定的初等矩阵，其参数是有限 adèle，在 \(S\) 外都取零。矩阵乘法连续，参数在 \(S\) 内逼近得充分好，乘积就落入原来指定的局部邻域。在第一卷定理~17.1.8（加法强逼近）中取所删去的位置为一个无穷位置，再投影到有限 adèle。这样可为每个参数选取一个 \(F\) 中的近似值，同时要求它在 \(S\) 外所有有限位置都是整数。代入这一列矩阵，所得乘积属于 \(\mathrm{SL}_2(F)\)，在 \(S\) 内符合精度要求，在 \(S\) 外仍属于 \(\mathrm{SL}_2(\mathcal O_v)\)。
+\end{proof}
+
+对 \(G=\mathrm{GL}_2\)，还须考虑行列式。取有限处的紧开子群 \(U\subset G(\mathbb A_f)\)。行列式诱导双射
+\begin{equation}\label{n2:eq:2901:det-classes}
+ G(F)\backslash G(\mathbb A_f)/U
+   \ \longrightarrow\ F^\times\backslash\mathbb A_f^\times/\det U .
+\end{equation}
+满射性来自对角矩阵 \(\operatorname{diag}(t,1)\)。若 \(g,h\) 的行列式在右边同类，可先用 \(F^\times\) 中的元素构成\(F\) 上的对角矩阵左乘 \(g\)，再右乘 \(U\) 中的元素，使 \(\det g=\det h\)。此时开集 \(gUh^{-1}\) 与 \(\mathrm{SL}_2(\mathbb A_f)\) 的交含有 \(gh^{-1}\)。由\cref{n2:prop:2901:strong}，这个交含有一个 \(\gamma\in\mathrm{SL}_2(F)\)。即 \(\gamma=gu h^{-1}\) 对某个 \(u\in U\) 成立，从而 \(g=\gamma h u^{-1}\)。这正说明 \(g,h\) 给出同一个双陪集。
+
+\ProseParagraphBreak
+
+当 \(U=\prod_{v\nmid\infty}K_v\) 时，\(\det U=\prod_v\mathcal O_v^\times\)，其中乘积只取有限位置。把 idèle \(t\) 送到分式理想 \(\prod_v\mathfrak p_v^{v(t_v)}\)，右边就识别为通常的理想类群。这里尚未除以中心；若再允许有限中心元作用，行列式的理想类会乘以理想类的平方。例如在 \(F=\mathbb Q(\sqrt{-5})\) 中，素理想 \((2,1+\sqrt{-5})\) 的范数为二，却非主理想，因为整数环 \(\mathbb Z[\sqrt{-5}]\) 中没有元素满足 \(a^2+5b^2=2\)。取一个有限 adèle 对角矩阵，使其行列式在这个素理想处为素元，其余各处为一，这个矩阵的行列式对应非主理想，单位矩阵则对应主理想。因此二者在式~\eqref{n2:eq:2901:det-classes} 左边属于不同的类。
+
+\subsection{经典形式的提升公式}
+\label{n2:subsec:2901:03}
+
+以下具体取 \(F=\mathbb Q\)，并写 \(\widehat{{}\mathbb Z}=\prod_p\mathbb Z_p\)。给定正整数 \(N\)，置
+\[
+ K_0(N)=\left\{u=\begin{pmatrix}a&b\\c&d\end{pmatrix}
+       \in G(\widehat{{}\mathbb Z}):c\in N\widehat{{}\mathbb Z}\right\}.
+\]
+所有 \(\operatorname{diag}(t,1)\)（\(t\in\widehat{{}\mathbb Z}^{\times}\)）都属于这个群，故它的行列式像为整个 \(\widehat{{}\mathbb Z}^{\times}\)。我们需要实分量具有正行列式的分解
+\begin{equation}\label{n2:eq:2901:decomposition}
+ G(\mathbb A_{\mathbb Q})=
+ G(\mathbb Q)\bigl(G(\mathbb R)^+\times K_0(N)\bigr).
+\end{equation}
+为此，给定 \(g=(g_\infty,g_f)\)，取有理数 \(r\)，使它在每个有限处的赋值等于 \(v_p(\det g_p)\)，符号等于 \(\det g_\infty\) 的符号。这只须给有限乘积 \(\prod_p p^{v_p(\det g_p)}\) 选定正负号。左乘 \(\operatorname{diag}(r^{-1},1)\) 后，实分量的行列式为正，有限处的行列式都是单位。再用 \(K_0(N)\) 中的对角矩阵消去有限行列式，并按式~\eqref{n2:eq:2901:det-classes} 的证明取行列式为一的有理矩阵，就得到分解。两个分解间可能出现的有理矩阵恰为
+\[
+  G(\mathbb Q)\cap\bigl(G(\mathbb R)^+\times K_0(N)\bigr)=\Gamma_0(N).
+\]
+这是因为矩阵及其逆的有理系数在各素数处都整，故行列式是整数单位，而正号迫使行列式为一。
+
+\ProseParagraphBreak
+
+取整数权 \(k\ge2\)、模 \(N\) 的 Dirichlet 特征 \(\chi\)，并设 \(\chi(-1)=(-1)^k\)。沿用前文的经典变换律 \(f|_k\delta=\chi(d_\delta)f\)（\(\delta\in\Gamma_0(N)\)），其中 \(d_\delta\) 为右下元。对 \(h=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in G(\mathbb R)^+\)，斜杠作用为
+\[
+ (f|_k h)(z)=\det(h)^{k/2}(cz+d)^{-k}f(hz).
+\]
+对 \(u\in K_0(N)\)，以 \(d_u\) 记右下元模 \(N\) 的剩余类。模 \(N\) 的矩阵上三角且可逆，所以 \(d_u\) 是单位类，乘法也有 \(d_{u_1u_2}=d_{u_1}d_{u_2}\)。当 \(N=1\) 时相应特征恒为一。
+
+\begin{theoremdefinition}\label{n2:prop:2901:lift}
+ 设 \(N\ge1\)，\(k\ge2\)，\(\chi\) 是模 \(N\) 的 Dirichlet 特征，\(\chi(-1)=(-1)^k\)，且 \(f\in M_k(\Gamma_0(N),\chi)\)。按式~\eqref{n2:eq:2901:decomposition} 将 \(g\) 写成 \(\gamma(h,u)\)。公式
+ \begin{equation}\label{n2:eq:2901:lift}
+     \Phi_f\bigl(\gamma(h,u)\bigr)
+        =(f|_k h)(i)\,\chi(d_u)^{-1}
+ \end{equation}
+ 定义左 \(G(\mathbb Q)\)-不变的函数。它对有限部分的右平移 \(u_0\in K_0(N)\) 按 \(\chi(d_{u_0})^{-1}\) 变换。这个构造称为经典模形式的\term[adele hua]{adèle 化}[adelization]。
+\end{theoremdefinition}
+\begin{proof}
+ 若把一个分解换成另一个，有 \(\delta\in\Gamma_0(N)\)，实、有限两部分分别换为 \(\delta h,\delta u\)，左边的有理因子则换为 \(\gamma\delta^{-1}\)。斜杠作用的乘法律给出 \((f|_k\delta h)(i)=\chi(d_\delta)(f|_kh)(i)\)。有限部分多出 \(\chi(d_\delta)^{-1}\)，两者相消，故式~\eqref{n2:eq:2901:lift} 与分解无关。左乘有理矩阵只改变 \(\gamma\)，右乘 \(u_0\) 则只把 \(d_u\) 乘上 \(d_{u_0}\)，于是得到两条变换律。
+\end{proof}
+关于中心特征写入提升公式的约定，可参见\cite[第~5.1~节，定义~5.1]{Trotabas-Modular-Representations}。取与\secref{n2:sec:2805}相同的旋转矩阵 \(r_\theta=\left(\begin{smallmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{smallmatrix}\right)\)，它固定 \(i\)，且在 \(i\) 的分母为 \(e^{-i\theta}\)，所以 \(\Phi_f(gr_\theta)=e^{ik\theta}\Phi_f(g)\)。正实标量的行列式因子与分母相消，故在无穷处右乘正实标量保持函数值。
+
+\subsection{提升的中心特征}
+\label{n2:subsec:2901:04}
+
+现在给中心上的变换律写出完整公式。将一个 idèle \(t=(t_\infty,t_f)\in\mathbb A_{\mathbb Q}^\times\) 的有限部分唯一写成 \(t_f=b\,u\)，其中 \(b=\prod_p p^{v_p(t_p)}>0\) 为有理数，\(u\in\widehat{{}\mathbb Z}^\times\)。因为 \(bI_2\) 是有理矩阵，中心元 \(tI_2\) 的作用等于实标量 \(t_\infty/b\) 和有限单位标量 \(u\) 的作用。实标量 \(x\ne0\) 在权 \(k\) 的斜杠作用下给出 \(\operatorname{sgn}(x)^k\)，所以
+\begin{equation}\label{n2:eq:2901:central-character}
+ \omega_\chi(t)=\operatorname{sgn}(t_\infty)^k\,\chi(u\bmod N)^{-1},
+ \qquad \Phi_f((tI_2)g)=\omega_\chi(t)\Phi_f(g).
+\end{equation}
+这是 idèle 群上的酉特征。取有理数 \(t\ne0\) 对角嵌入时 \(b=|t|\)，因 \(\chi(-1)=(-1)^k\)，公式给出 \(\omega_\chi(t)=1\)。若 \(p\nmid N\)，在 \(p\) 处取 \(p\)，其他各处取 \(1\)，则 \(b=p\)，而 \(u\bmod N=p^{-1}\bmod N\)。因此 \(\omega_{\chi,p}(p)=\chi(p)\)，正好是好素数处算术 Hecke 多项式中所用的特征值。
+
+\ProseParagraphBreak
+
+例如，取模 \(5\) 的四阶特征 \(\chi(2)=i\) 与奇权 \(k\)。在 \(5\) 处右乘单位标量 \(2I_2\)，其余分量不动，提升函数乘以 \(-i\)。单在 \(2\) 处右乘素元标量 \(2I_2\)，函数却乘以 \(i\)。这两个因子相乘是一，符合有理标量 \(2I_2\) 的左不变性，因为其余单位分量以及正的实分量都作用平凡。再看一个非中心矩阵。\(\delta=\left(\begin{smallmatrix}3&1\\5&2\end{smallmatrix}\right)\) 属于 \(\Gamma_0(5)\)，在经典变量上按 \(\chi(2)=i\) 作用；在有限变量上右乘 \(\delta_f\) 则按其逆作用。对 \(u\in K_0(N)\) 再要求 \(d_u=1\bmod N\)，就得到 \(K_1(N)\)，它固定提升向量。这个底行条件正是\secref{n2:sec:2805}各有限处定义局部新向量所用的条件。
+
+\subsection{从 adèle 函数恢复经典形式}
+\label{n2:subsec:2901:05}
+
+给定 \(z=x+iy\in\mathbb H\)，取
+\[
+ h_z=\begin{pmatrix}\sqrt y&x/\sqrt y\\0&1/\sqrt y\end{pmatrix},
+ \qquad h_zi=z .
+\]
+在式~\eqref{n2:eq:2901:lift} 中代入 \((h_z,1)\)，得到 \(\Phi_f(h_z,1)=y^{k/2}f(z)\)。这样既读出了函数值，也确定了下列逆构造的归一化。
+
+\ProseParagraphBreak
+
+设 \(\Phi\) 是 \(G(\mathbb A_{\mathbb Q})\) 上左 \(G(\mathbb Q)\)-不变的函数，在实位置光滑，右乘正实标量时不变，右乘 \(r_\theta\)、\(u\in K_0(N)\) 时分别乘以 \(e^{ik\theta}\)、\(\chi(d_u)^{-1}\)。令
+\begin{equation}\label{n2:eq:2901:recover}
+ f_\Phi(z)=y^{-k/2}\Phi(h_z,1).
+\end{equation}
+每个 \(h\in G(\mathbb R)^+\) 都可写成 \(h=h_z\,tI_2\,r_\theta\)，其中 \(z=hi,\ t>0\)：除去行列式的正平方根后，\(h_z^{-1}h/t\) 行列式为一且固定 \(i\)，故是一旋转。由此分解及实处的两条变换律，
+ \(\Phi(h,1)=(f_\Phi|_k h)(i)\)。
+对 \(\delta\in\Gamma_0(N)\)，有
+\[
+ \Phi(\delta h,1)=\Phi(h,\delta_f^{-1})
+                  =\chi(d_\delta)\Phi(h,1).
+\]
+在上式取 \(h=h_z\)，再除去 \(y^{k/2}\)，就得到 \(f_\Phi|_k\delta=\chi(d_\delta)f_\Phi\)。用式~\eqref{n2:eq:2901:decomposition} 延拓，这个 \(f_\Phi\) 的提升在每个 \(g\) 处都与 \(\Phi\) 相同。
+
+\ProseParagraphBreak
+
+权与层的变换律确定以后，还要判别全纯性和尖点性。实处的全纯条件可以直接在式~\eqref{n2:eq:2901:recover} 上检验，即要求
+ \(\partial_{\bar z}\bigl(y^{-k/2}\Phi(h_z,1)\bigr)=0\)。
+对 \(\sigma\in\mathrm{SL}_2(\mathbb Z)\)，由有理左不变性同样有
+\[
+ (f_\Phi|_k\sigma)(z)=y^{-k/2}\Phi(h_z,\sigma_f^{-1}).
+\]
+在满足上述全纯条件时，令 \(\sigma\infty\) 遍历 \(\Gamma_0(N)\) 的尖点代表。左端以 \(N\) 为一个周期，因为 \(\sigma\left(\begin{smallmatrix}1&N\\0&1\end{smallmatrix}\right)\sigma^{-1}\) 模 \(N\) 为单位矩阵。若左端在 \(0\le x\le N,\ y\to\infty\) 时至多按 \(y\) 的某个幂增长，则 \(f_\Phi\) 在该尖点全纯。事实上，在参数 \(e^{2\pi iz/N}\) 中作 Laurent 展开，负下标 \(-m\) 的系数可在高度 \(y\) 的一条周期线上积分求得，其绝对值至多是该线上函数的最大模乘 \(e^{-2\pi my/N}\)，令 \(y\to\infty\) 即知该系数为零。反过来，无负次幂的展开在尖点附近有界。在每个尖点还要求 \(f_\Phi|_k\sigma\)随 \(y\to\infty\) 一致趋于零，就恰好再去掉了常数项，得到经典尖点形式。\hyperref[n2:sec:2902]{下一节}将这个条件写成可在各个位置平移的积分。

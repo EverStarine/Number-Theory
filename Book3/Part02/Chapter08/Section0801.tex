@@ -1,0 +1,156 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 8.1 Selmer 群
+% 纲要位置：数论计划纲要.md，第 3097 行。
+
+\section{Selmer 群}
+\label{n3:sec:0801}
+
+设 \(E\) 是数域 \(K\) 上的椭圆曲线，\(m\ge2\) 是整数。\chapref{n3:ch:07}把 \(E(K)/mE(K)\) 嵌入了 \(H^1(K,E[m])\)。用这个商群求秩时需要知道这个像有多大，却未必能预先列出足够多的 \(K\)-有理点。可以先检验必要条件：如果一个 Kummer 类由 \(K\) 上的点 \(P\) 得到，那么将类限制到完备化 \(K_v\) 后，用同一个 \(P\) 也能在 \(K_v\) 上算出它。只要有一处的限制类无法由当地的点得到，就能排除这个整体类。
+
+\ProseParagraphBreak
+
+所有通过检验的类组成 Selmer 群。这个群包含所有来自整体有理点的类。本节证明它有限，并说明模去这些类后得到什么群。为便于\hyperref[n3:sec:0802]{下一节}把乘二拆成两个二次同源，下面从一般同源的 Kummer 映射讲起。
+
+% 纲要位置：数论计划纲要.md，第 3099 行。
+% 纲要条目：有限位置的局部像
+\subsection{局部 Kummer 像}
+\label{n3:subsec:0801:01}
+
+设 \(\varphi:E\to E'\) 是数域 \(K\) 上的同源，记它的几何核为 \(M=E[\varphi](\bar K)\)。取 \(F=K\) 或 \(F=K_v\)，记 \(H^1(F,E)=H^1(G_F,E(\bar F))\)，其中点群取离散拓扑。
+
+\ProseParagraphBreak
+
+要把一个 \(M\)-值余圈 \(c\) 限制到位置 \(v\)，取延拓 \(K\hookrightarrow K_v\) 的嵌入 \(i:\bar K\hookrightarrow\overline{K_v}\)。它把 \(M\) 与 \(E[\varphi](\overline{K_v})\) 认同。给定 \(\sigma\in G_{K_v}\)，由 \(\sigma i=ig\) 确定 \(g\in G_K\)，则局部余圈在 \(\sigma\) 处取值 \(i(c(g))\)。若改用 \(i\tau\)（\(\tau\in G_K\)），则 \(g\) 换为 \(\tau^{-1}g\tau\)。由余圈等式，新值为
+\[
+ i\bigl(\tau c(\tau^{-1}g\tau)\bigr)
+ =i(c(g))+\sigma i(c(\tau))-i(c(\tau)).
+\]
+所以换嵌入只会加上一个余边界，局部上同调类不变。
+
+\ProseParagraphBreak
+
+由\cref{n3:prop:kummer-injection}的除点论证和\subsecref{n3:subsec:0704:04}的同源情形，在 \(K_v\) 上也有单射
+\[
+ \delta_{\varphi,v}:E'(K_v)/\varphi E(K_v)\hookrightarrow H^1(K_v,M).
+\]
+称 \(\delta_{\varphi,v}\) 的像为位置 \(v\) 的\term[jubuKummertiaojian]{局部 Kummer 条件}[local Kummer condition]。取 \(\varphi=[m]\) 时，将这条映射简写为 \(\delta_{m,v}\)。在复位置，Galois 群平凡，像只含零类。在实位置，余圈由它在复共轭上的取值确定，局部条件要求这个余圈类来自某个实点。
+
+\begin{proposition}\label{n3:prop:unramified-kummer-image}
+ 设 \(v\) 是一个有限位置，\(F=K_v\) 的剩余域 \(k\) 的特征为 \(p\)。若 \(E/F\) 有好约化，\(m\ge2\) 且 \(p\nmid m\)，则 \(\delta_{m,v}\) 的像恰为
+ \[
+ H^1_{\mathrm{ur}}(F,E[m])=
+ \ker\bigl(H^1(F,E[m])\longrightarrow H^1(I_v,E[m])\bigr),
+ \]
+ 其中 \(I_v\) 为惯性群，\(E[m]\) 表示几何 \(m\)-挠点。
+\end{proposition}
+\begin{proof}
+ 由\cref{n3:prop:unramified-division-fibre}，可在无分歧扩张中选取任一 \(F\)-有理点的除点。于是它的 Kummer 余圈在 \(I_v\) 上为零。
+
+ 反过来，惯性在 \(M_m=E[m]\) 上作用平凡，所以惯性上的余边界都是零。一个无分歧类的代表在惯性上为零，因而降为 \(G_k=G_F/I_v\) 上的余圈。设 \(s\) 是算术 Frobenius，它的整数次幂在 \(G_k\) 中稠密，所以连续余圈由 \(c(s)\in M_m\) 确定。下面验证每个值都能取到。若 \(s\) 在 \(M_m\) 上的作用阶为 \(e\)，任给 \(a\in M_m\)，先令 \(c(s)=a\)，再按余圈关系逐次定义 \(c(s^j)\)。因为 \(c(s^{em})=m\sum_{i=0}^{e-1}s^ia=0\)，而 \(s^{em}\) 在 \(M_m\) 上作用平凡，这就定义了阶为 \(em\) 的循环商上的余圈。将它拉回到 \(G_k\) 即得所需的连续余圈。给余圈加上一个余边界会使 \(a\) 改变 \((s-1)M_m\) 中的元素，故
+ \[
+    H^1_{\mathrm{ur}}(F,M_m)\simeq M_m/(s-1)M_m .
+ \]
+ 它的阶等于有限群自同态 \(s-1\) 的核的阶。好约化时素于 \(p\) 的挠点约化同构与 Frobenius 作用相容（\cref{n3:prop:good-prime-to-p-specialization}），所以这个核有 \(\#\widetilde E(k)[m]\) 个元素。
+
+ 再计算 Kummer 像的阶。由光滑提升，约化映射从 \(E(F)\) 满射到 \(\widetilde E(k)\)，而乘 \(m\) 在约化核上可逆。若 \(\widetilde P=m\widetilde Q\)，先将 \(\widetilde Q\) 提升为 \(Q\in E(F)\)。此时 \(P-mQ\) 在约化核中，可写为 \(mR\)，其中 \(R\) 也在约化核中，于是 \(P=m(Q+R)\)。因此约化诱导
+ \(E(F)/mE(F)\simeq\widetilde E(k)/m\widetilde E(k)\)。这个有限商的阶也等于 \(\#\widetilde E(k)[m]\)。已知局部像包含在无分歧群中，两者的阶又相等，故所求两群相同。
+\end{proof}
+\begin{example}
+ 在 \(E:y^2=x^3-x\) 上取 \(m=2,\ v=3\)。判别式 \(64\) 是三进单位，三个非零二挠点约化后仍然不同，故局部 Kummer 像有四个元素。\cref{n3:exm:halves-gaussian}算出的 \((0,0)\) 的除点生成 \(\mathbb Q(i)\)。因为 \(X^2+1\) 模三不可约且可分，扩到 \(\mathbb Q_3(i)\) 是二次无分歧扩张；原来的点在 \(\mathbb Q_3\) 中没有二等分点。它的局部 Kummer 类是这四个类之一，且非零。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3100 行。
+% 纲要条目：Selmer 的有限群构造
+\subsection{Selmer 群的有限性}
+\label{n3:subsec:0801:02}
+
+对每个位置 \(v\)，记 \(\operatorname{res}_v\) 为限制到 \(K_v\) 的同态。满足所有局部条件的类组成 \(\varphi\) 的\term[Selmerqun]{Selmer 群}[Selmer group]，即
+\begin{equation}\label{n3:eq:selmer-local-conditions}
+ \operatorname{Sel}^{\varphi}(E/K)
+   =\{c\in H^1(K,M):\operatorname{res}_v c\in
+                  \operatorname{im}\delta_{\varphi,v}\ \text{对每个位置 }v\}.
+\end{equation}
+\symidx{\(\operatorname{Sel}^{\varphi}(E/K)\)：同源的 Selmer 群}%
+\(\varphi=[m]\) 时写作 \(\operatorname{Sel}^{m}(E/K)\)。\footnote{恩斯特·塞尔默（Ernst Sejersted Selmer，1920--2006），挪威数学家，研究三次丢番图方程与亏格一曲线的有理点。}
+
+\begin{theorem}\label{n3:thm:selmer-finite}
+ 数域上椭圆曲线的任一同源 \(\varphi:E\to E'\) 的 Selmer 群是有限群。
+\end{theorem}
+\begin{proof}
+ 令 \(d=\deg\varphi\)。次数为一时核平凡，以下设 \(d\ge2\)。取一个有限集 \(S\)，包含无穷位置、\(E,E'\) 的坏约化位置及 \(d\) 的素因子上方的所有位置。在 \(v\notin S\) 处，惯性固定 \(E[d]\)，也就固定其子群 \(M\)。给定 \(P'\in E'(K_v)\)，先在有限无分歧扩张中取 \(dR'=P'\)。因 \(\varphi\widehat\varphi=[d]\)，点 \(\widehat\varphi(R')\) 是 \(P'\) 的一个 \(\varphi\)-原像，亦定义在同一无分歧扩张上。故 \(\delta_{\varphi,v}(P')\) 在惯性上的限制为零。
+
+ 现在取一个 Selmer 类的余圈代表 \(c\)。在 \(M\) 上的 Galois 作用记为 \(\rho\)。余圈等式说明
+ \[
+ G_K\longrightarrow M\rtimes\operatorname{Aut}(M),\qquad
+              \sigma\longmapsto(c(\sigma),\rho(\sigma))
+ \]
+ 是到有限半直积的连续群同态，其中第二个分量按自然方式作用在第一个分量上。在 \(S\) 外，惯性作用平凡，余边界在惯性上的值也恒为零，所以 \(c\) 自身在这些惯性群上为零。上述同态的核便对应一个在 \(S\) 外无分歧、次数至多为 \(|M|\,|\operatorname{Aut}(M)|\) 的 Galois 扩张。由\subsecref{n3:subsec:0705:05}的判别式界和 Hermite--Minkowski 定理，固定代数闭包中只有有限多个这样的扩张。对每个扩张，所得有限商群到 \(M\) 的映射只有有限多个，故所有符合条件的余圈及其类也只有有限多个。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3101 行。
+% 纲要条目：局部化核与 Sha
+\subsection{Tate–Shafarevich 群}
+\label{n3:subsec:0801:03}
+
+取代表 Selmer 类的 \(M\)-值余圈 \(c\)。在每个 \(K_v\) 上，局部 Kummer 条件说明 \(c\) 的限制与某个余圈 \(\sigma\mapsto\sigma Q_v-Q_v\) 相差一个 \(M\)-值余边界 \(\sigma T_v-T_v\)。把 \(Q_v\) 换成 \(Q_v+T_v\)，就能将限制本身写成 \(\sigma Q_v-Q_v\)。这里 \(Q_v\in E(\overline{K_v})\)，未必属于 \(M\)。因此把系数从 \(M\) 扩大到整个点群之后，这个局部余圈就是余边界。换言之，\([c]\) 在 \(H^1(K,E)\) 中的像属于
+\[
+ \operatorname{Sha}(E/K)=
+ \ker\!\left(H^1(K,E)\longrightarrow\prod_v H^1(K_v,E)\right).
+\]
+上式的核称为 \(E/K\) 的\term[TateShafarevichqun]{Tate--Shafarevich 群}[Tate--Shafarevich group]。\symidx{\(\operatorname{Sha}(E/K)\)：椭圆曲线的局部化核}其中的非零类在每个完备化上都能写成余边界，在数域上却不能。在余圈的每个取值上施行 \(\varphi\) 仍保持局部平凡性，故诱导同态 \(\varphi_*:\operatorname{Sha}(E/K)\to\operatorname{Sha}(E'/K)\)。由于 \(c\) 取值于 \(M=\ker\varphi\)，\([c]\) 在这个局部化核中的像还被 \(\varphi_*\) 消去。
+
+% 纲要位置：数论计划纲要.md，第 3102 行。
+% 纲要条目：基本正合列的证明
+\subsection{下降的基本正合列}
+\label{n3:subsec:0801:04}
+
+记 \(\operatorname{Sha}(E/K)[\varphi]\) 为 \(\varphi_*\) 的核。除点的选择与改变能给出如下正合列。
+\begin{theorem}\label{n3:thm:selmer-exact}
+ 对数域 \(K\) 上的同源 \(\varphi:E\to E'\)，有自然正合列
+ \begin{equation}\label{n3:eq:selmer-isogeny-exact}
+ 0\longrightarrow E'(K)/\varphi E(K)
+ \xrightarrow{\delta_{\varphi,K}}\operatorname{Sel}^{\varphi}(E/K)
+ \longrightarrow\operatorname{Sha}(E/K)[\varphi]\longrightarrow0 .
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ 令 \(F=K\) 或 \(K_v\)。若一个 \(M\)-值余圈在 \(H^1(F,E)\) 中表示零类，就有 \(Q\in E(\bar F)\)，使这个余圈等于 \(\sigma Q-Q\)。由于 \(\varphi(\sigma Q-Q)=0\)，点 \(\varphi(Q)\) 被 \(G_F\) 固定，因而在 \(F\) 上有理。用 \(Q\) 作原像算出的 Kummer 类就是原来的类。反过来，任何 Kummer 类在 \(H^1(F,E)\) 中都由这样的余边界表示。取 \(F=K\)，便得到从 \(H^1(K,M)\) 到 \(H^1(K,E)\) 的核。来自 \(K\)-有理点的 Kummer 类限制到 \(K_v\) 后，仍是同一点的 Kummer 类，因此这个核也包含在 Selmer 群中。
+
+ 给定右端的类，选 \(E(\bar K)\)-值余圈 \(a\) 表示它。因为 \(\varphi_*[a]=0\)，存在 \(R'\in E'(\bar K)\)，使 \(\varphi(a(\sigma))=\sigma R'-R'\)。取 \(\varphi(R)=R'\)，则 \(a(\sigma)-(\sigma R-R)\) 取值在 \(M\) 中，且在 \(H^1(K,E)\) 中仍表示给定的类。给定的整体 \(E\)-值类在每个 \(H^1(K_v,E)\) 中为零。将上一段的判别用于 \(F=K_v\)，便知这个 \(M\)-值余圈的类在各处满足局部 Kummer 条件。它就是一个所求的原像。
+\end{proof}
+
+取 \(\varphi=[m]\)，得到
+\begin{equation}\label{n3:eq:selmer-multiplication-exact}
+ 0\longrightarrow E(K)/mE(K)\longrightarrow\operatorname{Sel}^m(E/K)
+ \longrightarrow\operatorname{Sha}(E/K)[m]\longrightarrow0 .
+\end{equation}
+特别地，每个 \(\operatorname{Sha}(E/K)[m]\) 都有限。在\secref{n3:sec:0803}，我们将由这个正合列算出秩的上界，并用独立点检验它是否已经取到。
+
+% 纲要位置：数论计划纲要.md，第 3103 行。
+% 纲要条目：不同下降映射及对偶的比较
+\subsection{同源与对偶同源的下降}
+\label{n3:subsec:0801:05}
+
+对次数 \(d\ge2\) 的同源及其对偶，\(\widehat\varphi\varphi=[d]\) 将两次下降与一次 \(d\)-下降联系起来。几何核之间有短正合列
+\[
+ 0\longrightarrow E[\varphi]\longrightarrow E[d]
+ \xrightarrow{\varphi} E'[\widehat\varphi]\longrightarrow0 .
+\]
+满射性可直接核对：给 \(T'\in E'[\widehat\varphi]\) 选一个 \(\varphi T=T'\)，则 \(dT=\widehat\varphi T'=O\)。将对偶核点送到它的 \(\varphi\)-Kummer 类，再用包含映射及 \(\varphi\) 比较三种 Selmer 群，得到正合列
+\begin{equation}\label{n3:eq:isogeny-selmer-comparison}
+\begin{aligned}
+0\longrightarrow E'(K)[\widehat\varphi]/\varphi(E(K)[d])
+ &\xrightarrow{\delta_{\varphi,K}}\operatorname{Sel}^{\varphi}(E/K)
+ \longrightarrow\operatorname{Sel}^{d}(E/K)\\[-2pt]
+ &\longrightarrow\operatorname{Sel}^{\widehat\varphi}(E'/K).
+\end{aligned}
+\end{equation}
+正合性只到 \(\operatorname{Sel}^{d}(E/K)\) 这一项，未断言最后一个映射满射。先看后两个映射怎样作用在局部 Kummer 类上。包含映射把 \(P'\) 的局部 \(\varphi\)-Kummer 类送到 \(\widehat\varphi P'\) 的 \(d\)-Kummer 类；\(\varphi\) 又把 \(P\) 的 \(d\)-Kummer 类送到 \(P\) 的 \(\widehat\varphi\)-Kummer 类。所以两映射都保持局部条件。
+
+\ProseParagraphBreak
+
+若 \(E[\varphi]\)-值余圈成为 \(E[d]\) 的余边界 \(\sigma T-T\)，则 \(\varphi T\) 是 \(K\)-有理的对偶核点，原类就是 \(\delta_{\varphi,K}(\varphi T)\)。两个对偶核点给出同一个类，恰在它们的差属于 \(\varphi(E(K)[d])\) 时成立。反过来，对偶核中的有理点又都能用几何上的 \(d\) 挠点作原像，所以其 Kummer 类在 \(d\)-Selmer 群中为零。这就证明了前两处的正合性。
+
+\ProseParagraphBreak
+
+再取一个 \(d\)-Selmer 类，若经 \(\varphi\) 映为零，选余圈代表 \(a\)，写 \(\varphi a(\sigma)=\sigma T'-T'\)，其中 \(T'\in E'[\widehat\varphi]\)。按上面的满射取 \(\varphi T=T'\)，从 \(a\) 减去 \(\sigma T-T\)，即得到 \(E[\varphi]\)-值余圈。它在所有 \(H^1(K_v,E)\) 中的像都为零，因为把它视作 \(E\)-值余圈后，它与原来的 \(a\) 只相差一个余边界，而 \(a\) 在各处都来自局部点。用正合列证明中的局部判别，这个原像属于 \(\operatorname{Sel}^{\varphi}(E/K)\)，从而得到了中间的正合性。

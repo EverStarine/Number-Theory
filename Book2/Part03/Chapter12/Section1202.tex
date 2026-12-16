@@ -1,0 +1,184 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 12.2 多项式指数和的差分估计
+% 纲要位置：数论计划纲要.md，第 1782 行。
+
+\section{多项式指数和的差分估计}
+\label{n2:sec:1202}
+
+\hyperref[n2:sec:1201]{上一节}能直接计算 \(\sum e(n\alpha)\)，因为各项组成等比数列。若改求 \(\sum e(\alpha n^2)\)，相邻项之比为 \(e((2n+1)\alpha)\)，除非 \(2\alpha\) 是整数，否则它会随 \(n\) 变化。可以先把原和与它的共轭相乘：模平方中的一项是 \(e(P(n+h))\overline{e(P(n))}\)，其中 \(P(n)=\alpha n^2\)。合并指数后，相位变为 \(P(n+h)-P(n)=2\alpha hn+\alpha h^2\)。固定步长 \(h\) 再对 \(n\) 求和，就又得到等比和。下面将相距相同的各项归在一起，用它们的和估计原和。
+
+% 纲要位置：数论计划纲要.md，第 1784 行。
+% 纲要条目：van der Corput 差分不等式
+% 编写要求：用计数法证明该不等式。
+\subsection{van der Corput 差分不等式}
+\label{n2:subsec:1202:01}
+
+下面的不等式把 \(\sum_{n\in I}z_n\) 的模平方与移位乘积 \(z_{n+h}\overline{z_n}\) 的和联系起来，称为\term[vanderCorputchafenbudengshi]{van der Corput 差分不等式}[van der Corput's inequality]\footnote{约翰内斯·范德科普特（Johannes Gualtherus van der Corput，1890--1975），荷兰数学家，研究了指数和与格点计数。}。
+
+\begin{lemma}[van der Corput 差分不等式]\label{n2:lem:vdc-shift-inequality}
+ 设 \(M\) 为整数，\(I=\{M+1,\ldots,M+N\}\)，\(N\ge1\)。将复数列 \((z_n)_{n\in I}\) 在 \(I\) 外延拓为零。对整数 \(h\) 令 \(C_h=\sum_{n\in\mathbb Z}z_{n+h}\overline{z_n}\)。对每个满足 \(1\le H\le N\) 的整数 \(H\)，有
+ \begin{equation}\label{n2:eq:vdc-shift-weights}
+ H^2\left|\sum_{n\in I}z_n\right|^2
+ \le (N+H-1)\left(H C_0+2\sum_{h=1}^{H-1}(H-h)\Re C_h\right).
+ \end{equation}
+\end{lemma}
+\begin{proof}
+ 在 \(\sum_{m\in\mathbb Z}\sum_{j=0}^{H-1}z_{m-j}\) 中，每个 \(z_n\) 出现 \(H\) 次。内和只可能在 \(M+1\le m\le M+N+H-1\) 上非零。由 Cauchy--Schwarz 不等式，左端至多为 \((N+H-1)\sum_m|\sum_{j=0}^{H-1}z_{m-j}|^2\)。展开平方后，对固定的 \(j,k\) 取 \(n=m-k\)，于是 \(z_{m-j}\overline{z_{m-k}}=z_{n+k-j}\overline{z_n}\)。当 \(j=k\) 时有 \(H\) 对，各贡献 \(C_0\)。对 \(h>0\)，满足 \(k-j=h\) 的有 \(H-h\) 对，每对贡献 \(C_h\)。交换 \(j,k\) 得到其共轭项。合并便得式\eqref{n2:eq:vdc-shift-weights}。
+\end{proof}
+
+取 \(I=\{1,\ldots,N\}\)，并设 \(|z_n|\le1\)。若每个固定的 \(h\ge1\) 都满足
+ \[
+    \frac1N\sum_{n=1}^{N-h}z_{n+h}\overline{z_n}\longrightarrow0
+      \qquad(N\to\infty),
+ \]
+则 \(N^{-1}\sum_{n=1}^N z_n\to0\)。事实上，先固定 \(H\)，将式\eqref{n2:eq:vdc-shift-weights}除以 \(H^2N^2\)。因 \(C_0\le N\)，右边对 \(N\) 的上极限至多为 \(1/H\)。再令 \(H\to\infty\)，便得到结论。这个次序只要求对每个固定的移位分别证明抵消。
+
+% 纲要位置：数论计划纲要.md，第 1785 行。
+\subsection{多项式序列的均匀分布}
+\label{n2:subsec:1202:02}
+
+对实多项式 \(P\) 定义 \(\Delta_h P(n)=P(n+h)-P(n)\)。若 \(P\) 的次数为 \(d\ge2\)，首项为 \(\alpha n^d\)，则 \(\Delta_h P\) 在 \(h\ne0\) 时的首项是 \(dh\alpha n^{d-1}\)。因此，当 \(\alpha\) 无理时，对固定整数 \(h\ne0\) 作一次差分既降低次数，也保留了首项系数的无理性。
+
+\begin{theorem}[Weyl 多项式均匀分布定理]\label{n2:thm:weyl-polynomial-distribution}
+ 设 \(P(x)=\sum_{j=0}^d a_jx^j\) 为实多项式。序列 \(P(1),P(2),\ldots\) 模 \(1\) 均匀分布，当且仅当某个 \(a_j\)（\(j\ge1\)）无理。
+\end{theorem}
+\begin{proof}
+ 无理系数情形见 Weyl 的原文\cite[定理~9、12，第~326、334~页]{Weyl-Equidistribution-1916}。先设多项式的次数至少为一，首项系数无理。根据\cref{n2:thm:weyl-criterion-torus}的一维情形，须对每个非零整数 \(\ell\) 证明 \(\sum_{n\le N}e(\ell P(n))=o(N)\)，其中 \(n\) 从 \(1\) 起。对次数作归纳。次数为一时，相邻项之比为 \(e(\ell a_1)\ne1\)，等比和的模至多为 \(2/|1-e(\ell a_1)|\)。设对次数 \(d-1\) 已证结论，令 \(z_n=e(\ell P(n))\)。每个固定的 \(h\ge1\) 都给出
+ \[
+    z_{n+h}\overline{z_n}=e\bigl(\ell\Delta_hP(n)\bigr).
+ \]
+ 相位 \(\ell\Delta_hP(n)\) 的首项系数为 \(\ell dh a_d\)，仍无理。因此可对这个 \(d-1\) 次多项式使用归纳假设，得到 \(\sum_{n=1}^{N-h}e(\ell\Delta_h P(n))=o(N)\)。再用\hyperref[n2:subsec:1202:01]{上一小节}的移位判据，即得原和为 \(o(N)\)。
+
+ 现在取使 \(a_j\) 无理的最大指标 \(j\ge1\)。取正整数 \(D\)，使所有 \(k>j\) 的 \(Da_k\) 都是整数，记 \(R(x)=\sum_{k>j}a_kx^k\)。固定 \(b\in\{0,\ldots,D-1\}\)。对每个 \(k>j\)，二项式展开中 \((Dm+b)^k-b^k\) 的各项都被 \(D\) 整除，而 \(Da_k\in\mathbb Z\)。乘上 \(a_k\) 再对 \(k\) 求和，可知 \(R(Dm+b)-R(b)\) 在整数 \(m\) 处取整数值。因此在剩余类 \(n=Dm+b\) 上，原相位模 \(1\) 等于
+ \[
+    R(b)+\sum_{k=0}^{j}a_k(Dm+b)^k .
+ \]
+ 这是关于 \(m\) 的 \(j\) 次多项式，首项系数 \(D^j a_j\) 无理。在 \(1\le n\le N\) 内，每类有 \(N/D+O(1)\) 项，\(m\) 在 \(b=0\) 时从 \(1\) 起，在其余类中从 \(0\) 起。后一种情形只多一个有界项，故对固定的非零整数 \(\ell\)，每类上的指数和都是 \(o(N)\)。将固定的 \(D\) 个和相加，再用 Weyl 判别法即得均匀分布。
+
+ 若所有非常数项的系数都为有理数，取正整数 \(D\) 同时消去这些系数的分母。则 \(P(n+D)-P(n)\in\mathbb Z\)，整个序列在圆周上只取有限个点。有正长度的区间避开所有这些点，故序列不能均匀分布。这个论证也包含常数多项式。
+\end{proof}
+
+\begin{example}\label{n2:exm:weyl-rational-cubic}
+ 取 \(P(n)=n^3/5+\sqrt2\,n^2\)。在 \(n=5m+2\) 上，\(n^3/5\equiv 3/5\bmod1\)，而 \(\sqrt2\,n^2=25\sqrt2\,m^2+20\sqrt2\,m+4\sqrt2\)。对 \(m\) 取非零整数步长 \(h\) 作差分后，一次项系数为 \(50h\sqrt2\)。乘上任意非零整数 \(\ell\) 仍然无理，所以上述剩余类内的序列均匀分布。特别地，满足 \(n\equiv2\bmod5\) 且 \(\{P(n)\}\in[1/6,2/3)\) 的正整数在全体中的密度为 \(\tfrac15(\tfrac23-\tfrac16)=1/10\)。其余四类各自也贡献 \(1/10\)，故去掉同余限制后密度为 \(1/2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1786 行。
+\subsection{有理逼近与线性相位和}
+\label{n2:subsec:1202:03}
+
+若只做定性判断，可以在固定步长下先令求和长度趋于无穷。要对给定长度作定量估计，则需同时处理原区间允许的许多步长。反复差分降到一次相位后，可以求等比和，但相邻项之比可能很接近 \(1\)。对实数 \(t\) 记 \(\lVert t\rVert=\min_{j\in\mathbb Z}|t-j|\)。若 \(J\) 为至多含 \(N\) 个连续整数的区间，则
+ \begin{equation}\label{n2:eq:weyl-linear-sum}
+   \left|\sum_{n\in J}e(nt)\right|
+      \le \min\{N,(2\lVert t\rVert)^{-1}\}.
+ \end{equation}
+ 当 \(t\) 为整数时约定右端取 \(N\)。其余情形下等比和的分母的模为 \(|1-e(t)|=2|\sin(\pi t)|\ge4\lVert t\rVert\)，分子的模至多为 \(2\)。
+
+\ProseParagraphBreak
+
+设 \(\alpha\in\mathbb R\)，\(Q\ge1\) 为整数。把 \([0,1)\) 等分为 \(Q\) 段，必有两个下标 \(0\le i<j\le Q\)，使 \(\{i\alpha\}\) 与 \(\{j\alpha\}\) 落入同一段。取 \(q=j-i\) 和 \(a=\lfloor j\alpha\rfloor-\lfloor i\alpha\rfloor\)，便有 \(|q\alpha-a|\le1/Q\)。分子分母约分后仍有
+ \[
+       (a,q)=1,\qquad 1\le q\le Q,\qquad
+       |\alpha-a/q|\le (qQ)^{-1}\le q^{-2}.
+ \]
+下一个引理用 \(a/q\) 来估计各个 \(m\alpha\) 到整数的距离。若两个不同指标的正差 \(r\) 不超过 \(q/2\)，那么 \(ra/q\) 到整数至少有 \(1/q\)。把 \(a/q\) 换为 \(\alpha\) 后，这段距离至多缩短 \(r/q^2\le1/(2q)\)。因此在长度约为 \(q/2\) 的指标区间中，所得各个频率在圆周上仍相隔至少 \(1/(2q)\)。
+
+\begin{lemma}\label{n2:lem:weyl-spacing}
+ 设 \(\alpha\in\mathbb R\)，整数 \(a,q\) 满足 \((a,q)=1,\ q\ge1\)，且 \(|\alpha-a/q|\le q^{-2}\)。则对实数 \(X,Y\ge1\)，有
+ \begin{equation}\label{n2:eq:weyl-spacing-sum}
+   \sum_{1\le m\le X}\min\{Y,(2\lVert m\alpha\rVert)^{-1}\}
+     \ll (X/q+1)\bigl(Y+q\log(2q)\bigr).
+ \end{equation}
+ 隐常数为绝对常数，整数频率处的求和项取 \(Y\)。
+\end{lemma}
+\begin{proof}
+ \(q=1\) 时每项至多为 \(Y\)，故只考虑 \(q\ge2\)。将 \(1\le m\le X\) 分成每块含至多 \(\lfloor q/2\rfloor+1\) 个连续整数的区间，尽量取满，块数为 \(O(1+X/q)\)。同一块中不同两数的差的绝对值 \(r\) 满足 \(1\le r\le q/2<q\)。由互素性，
+ \[
+    \lVert r\alpha\rVert
+    \ge\lVert ra/q\rVert-r|\alpha-a/q|
+    \ge\frac1q-\frac{r}{q^2}\ge\frac1{2q}.
+ \]
+ 因此一块中满足 \(j/(2q)\le\lVert m\alpha\rVert<(j+1)/(2q)\) 的 \(m\) 只有 \(O(1)\) 个：圆周上符合条件的点位于两段长至多 \(1/(2q)\) 的弧内，且点间距至少为 \(1/(2q)\)。最靠近整数的一层贡献 \(O(Y)\)，在 \(1\le j\le q\) 的各层用 \(O(q/j)\) 求和，每块共得 \(O(Y+q\log(2q))\)。乘以块数即得结论。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1787 行。
+% 纲要条目：多次差分的重数估计
+% 编写要求：说明差分次数及因数分解的重数对估计的影响。
+\subsection{多次差分的重数估计}
+\label{n2:subsec:1202:04}
+
+设 \(I=\{M+1,\ldots,M+N\}\)，\(P\) 为 \(d\) 次实多项式，首项系数为 \(\alpha\)。给定 \(r\) 个整数步长 \(\boldsymbol h=(h_1,\ldots,h_r)\)，记 \(I_{\boldsymbol h}\) 为使所有
+ \[
+      n+\sum_{j\in A}h_j\in I\qquad(A\subseteq\{1,\ldots,r\})
+ \]
+ 同时成立的整数 \(n\) 的集合。它是若干个平移区间的交，故仍是连续整数区间，也可能为空。以 \(S_{\boldsymbol h}\) 表示在 \(I_{\boldsymbol h}\) 上对 \(e(\Delta_{h_r}\cdots\Delta_{h_1}P(n))\) 求和，空步长列对应原和 \(S\)。将平方按两指标之差 \(u\) 展开，有 \(|S_{\boldsymbol h}|^2=\sum_{|u|<N}S_{(\boldsymbol h,u)}\)。这是因为有贡献的两个指标 \(n,n+u\) 必须同时落在 \(I_{\boldsymbol h}\) 中。
+
+\ProseParagraphBreak
+
+由这个恒等式可归纳得到，对每个 \(r\ge1\)，
+ \begin{equation}\label{n2:eq:weyl-iterated-differencing}
+   |S|^{2^r}\ll_r
+    N^{2^r-r-1}\sum_{|h_1|,\ldots,|h_r|<N}|S_{\boldsymbol h}|.
+ \end{equation}
+ 取 \(r=1\) 时只须对恒等式右端取绝对值。设结论对 \(r\) 成立。再平方时，步长组数至多为 \((2N)^r\)，由 Cauchy--Schwarz 不等式，
+ \[
+  \left(\sum_{\boldsymbol h}|S_{\boldsymbol h}|\right)^2
+   \le (2N)^r\sum_{\boldsymbol h}|S_{\boldsymbol h}|^2 .
+ \]
+ 对每组再用上面的恒等式展开平方，便多出一个步长 \(u\)，取绝对值后就是新一层的和。外面的 \(N\) 的幂变为 \(2(2^r-r-1)+r=2^{r+1}-(r+1)-1\)，完成归纳。
+
+\ProseParagraphBreak
+
+现在取 \(r=d-1\)，其中 \(d\ge2\)。含零步长的组至多有 \(r(2N)^{r-1}\) 个，每个内和的模至多为 \(N\)。其余组中，差分后的相位是一次多项式，一次项系数为 \(d!\alpha h_1\cdots h_r\)。低次项只影响常数相位，绝对值与之无关。按 \(m=d!|h_1\cdots h_r|\) 收集式\eqref{n2:eq:weyl-linear-sum}所得的界时，不同步长可以给出同一个 \(m\)。
+
+\ProseParagraphBreak
+
+对正整数 \(v\)，记 \(\tau_r(v)\) 为将 \(v\) 写成 \(r\) 个有序正整数之积的方式数。对每个 \(\eta>0\) 都有 \(\tau_r(v)\ll_{r,\eta}v^\eta\)。为证此界，先考察 \(v=p^j\)。把指数 \(j\) 拆成 \(r\) 个非负整数之和。若把 \(j\) 个 \(p\) 逐个编号后分给 \(r\) 个因子，同一种拆法可能重复得到，故
+\[
+ \tau_r(p^j)=\binom{j+r-1}{r-1}\le r^j\le p^{\eta j}\qquad(p^\eta\ge r).
+\]
+对其余有限个 \(p\)，该二项式关于 \(j\) 的增长至多为 \(r-1\) 次多项式，故 \(\sup_{j\ge0}\tau_r(p^j)p^{-\eta j}<\infty\)。不同素因子的指数可独立分配，故 \(\tau_r\) 是乘法函数，逐素数相乘即得所需上界。于是固定 \(d\)，每个合格的 \(m\) 所给的步长组至多有 \(2^r\tau_r(m/d!)\ll_{d,\eta}N^{r\eta}\) 个。
+
+% 纲要位置：数论计划纲要.md，第 1788 行。
+% 纲要条目：Weyl 不等式
+% 编写要求：给出 Weyl 不等式的完整推导。
+\subsection{Weyl 不等式}
+\label{n2:subsec:1202:05}
+
+将给出同一个 \(m\) 的步长组数的上界与式\eqref{n2:eq:weyl-spacing-sum}合并，就得到\term[Weylbudengshi]{Weyl 不等式}[Weyl's inequality]。有理逼近只对最高次项提出条件。
+
+\begin{theorem}[Weyl 不等式]\label{n2:thm:weyl-polynomial-bound}
+ 设 \(P\) 是 \(d\ge2\) 次实多项式，首项系数为 \(\alpha\)。若整数 \(a,q\) 满足 \(q\ge1,\ (a,q)=1,\ |\alpha-a/q|\le q^{-2}\)，则对每个 \(\varepsilon>0\)、整数 \(N\ge2\) 和任意整数 \(M\)，有
+ \begin{equation}\label{n2:eq:weyl-quantitative-bound}
+   \left|\sum_{M<n\le M+N}e(P(n))\right|
+   \ll_{d,\varepsilon} N^{1+\varepsilon}
+     \left(\frac1q+\frac1N+\frac q{N^d}\right)^{1/2^{d-1}}.
+ \end{equation}
+ 隐常数与 \(M,N,\alpha,a,q\) 及 \(P\) 的其余系数无关。
+\end{theorem}
+\begin{proof}
+ 记待估的和为 \(S\)。若 \(q>N^d\)，括号内大于 \(1\)，直接用原和的模至多为 \(N\) 即可。设 \(q\le N^d\)，写 \(r=d-1,\ K=2^r\)。用式\eqref{n2:eq:weyl-iterated-differencing}并除以 \(N^K\)，外面的因子变为 \(N^{-r-1}\)。含零步长的组至多有 \(O_d(N^{r-1})\) 个，内和的模至多为 \(N\)，所以合计贡献 \(O_d(1/N)\)。其余组按 \(m\) 合并。用式\eqref{n2:eq:weyl-linear-sum}，并将 \(m\) 的范围扩大到所有 \(1\le m\le d!N^r\)，得到
+ \[
+ \frac{|S|^K}{N^K}
+ \ll_{d,\eta}\frac1N+
+ \frac{N^{r\eta}}{N^{r+1}}
+  \sum_{1\le m\le d!N^r}\min\{N,(2\lVert m\alpha\rVert)^{-1}\}.
+ \]
+ 由\cref{n2:lem:weyl-spacing}，和至多为常数乘 \((1+d!N^r/q)(N+q\log(2q))\)。乘开再除以 \(N^{r+1}\)，利用 \(r\ge1\) 和 \(\log(2q)\ll_d\log(2N)\)，得到
+ \[
+   \frac{|S|^K}{N^K}\ll_{d,\eta}
+    N^{r\eta}\log(2N)
+    \left(\frac1q+\frac1N+\frac q{N^d}\right).
+ \]
+ 取 \(\eta=K\varepsilon/(2r)\)，并用 \(\log(2N)\ll_{d,\varepsilon}N^{K\varepsilon/2}\)，开 \(K\) 次方即得式\eqref{n2:eq:weyl-quantitative-bound}。
+\end{proof}
+
+例如，固定 \(0<\delta<1\)。若可取 \(N^\delta\le q\le N^{d-\delta}\)，则括号内至多为 \(3N^{-\delta}\)。选 \(0<\varepsilon<\delta/2^{d-1}\) 就得到相对于 \(N\) 的幂次节省。固定的小分母或接近 \(N^d\) 的分母都不能单凭此式给出同样的节省。
+
+\begin{example}\label{n2:exm:weyl-sqrt-two-cubic}
+ 令 \(P(n)=\sqrt2\,n^3+\beta n^2+\gamma n\)，其中 \(\beta,\gamma\) 为任意实数。对整数 \(N\ge2\)，以 \(Q=N\) 选择既约分数 \(a/q\)，使 \(q\le N\) 且 \(|q\sqrt2-a|\le1/N\)。整数 \(2q^2-a^2\) 非零，故
+ \[
+    1\le |2q^2-a^2|
+      \le \frac{2\sqrt2\,q+1/N}{N}.
+ \]
+ 于是 \(q\ge (N-1/N)/(2\sqrt2)\ge N/4\)。因此 \(1/q+1/N+q/N^3\ll 1/N\)。例如在 \(N=100\) 时，对 \(1\le q\le100\) 逐一取最接近 \(q\sqrt2\) 的整数 \(a\)，便能找到 \(99/70\)，因为 \(99^2-2\cdot70^2=1\)，从而 \(|70\sqrt2-99|=1/(70\sqrt2+99)<1/100\)。一般地，式\eqref{n2:eq:weyl-quantitative-bound}在 \(d=3\) 时的根指数为 \(1/4\)，故对所有整数 \(M\)，原和的模都是 \(O_\varepsilon(N^{3/4+\varepsilon})\)，而且该界对两个低次系数一致。
+\end{example}

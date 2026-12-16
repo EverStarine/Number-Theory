@@ -1,0 +1,193 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 19.4 高度与算术 Riemann–Roch
+
+\section{高度与算术 Riemann--Roch}
+\label{n3:sec:1904}
+
+\chapref{n3:ch:13}用各处线丛纤维上的范数计算点的高度。把一个泛纤维上的有理点延拓到整数环后，所得截面拉回的线丛对应于整数环上的秩一投射模。在各有限位置，它给出一个秩一整格。有限处可比较有理基和局部整基，无穷处则取有理基的范数。把这些贡献加在一起，便可用整格的算术次数重算高度。
+
+\ProseParagraphBreak
+
+要把同样的计算用到整条曲线上，可以用最高外幂把整体截面的格化成秩一，再将一次上同调的行列式按对偶计入。本节从算术 Riemann--Roch 推出一个差分公式。它用曲面上的交数计算这条行列式线的次数与平凡线丛所给次数之差。其无穷处的度量既用到上同调的调和代表，也用到 Dolbeault 拉普拉斯算子的非零谱。\footnote{多尔博（Pierre Dolbeault，1924--2015），法国数学家，用微分形式的 \(\bar\partial\) 上同调计算复流形上的全纯层上同调。}
+
+\subsection{点高度的算术次数公式}
+\label{n3:subsec:1904:01}
+
+设 \(K\) 是数域，\(X\) 是 \(\mathcal O_K\) 上的射影算术曲面，\(\overline L\) 是其上的 Hermitian 线丛。在有限扩张 \(F/K\) 上取泛纤维的一点 \(P\in X_K(F)\)。由固有性的赋值判据，\(P\) 在每个非零素理想 \(\mathfrak q\) 处的局部环 \(\mathcal O_{F,\mathfrak q}\) 上唯一延拓。在每个闭点附近取包含其像的仿射图，局部延拓由有限多个坐标值给出。倒置这些坐标值的分母后，延拓便定义在该闭点的一个开邻域上。各延拓在泛点相同，由分离性可拼成态射 \(s_P:\operatorname{Spec}\mathcal O_F\to X\)。令 \(M=s_P^*L\)。在它的一维 \(F\) 纤维里任取非零向量 \(e\)。拉回线丛的\term[suanshucishu]{算术次数}[arithmetic degree]和点的高度分别定义为
+\begin{equation}\label{n3:eq:horizontal-arithmetic-height}
+ \begin{aligned}
+  \widehat{\deg}(s_P^*\overline L)
+    &=\sum_{\mathfrak q}\operatorname{ord}_{\mathfrak q}(e)
+               \log\#\kappa(\mathfrak q)
+        -\sum_{\tau:F\hookrightarrow\mathbb C}\log\|e\|_\tau,\\
+  h_{\overline L}(P)&=\frac{1}{[F:\mathbb Q]}\widehat{\deg}(s_P^*\overline L).
+ \end{aligned}
+\end{equation}
+\symidx{\(\widehat{\deg}\)：带度量的秩一格的算术次数}这里 \(\operatorname{ord}_{\mathfrak q}(e)\) 是将 \(e\) 写成局部整基的倍数时，该系数的赋值。第二个和遍历 \(F\) 到 \(\mathbb C\) 的全部嵌入，包括像在 \(\mathbb R\) 中的嵌入。对 \(a\in F^\times\)，把 \(e\) 换成 \(ae\)，第一项增加 \(\log|\mathrm N_{F/\mathbb Q}a|\)，第二项恰好减去同一数。再取 \(F\) 的一个 \(d\) 次扩张，每个有限处的贡献按各延拓处的分歧指数和剩余次数之积求和，所得为原贡献的 \(d\) 倍。每个到 \(\mathbb C\) 的嵌入也恰有 \(d\) 个延拓，故归一化以后的高度保持不变。
+
+\ProseParagraphBreak
+
+当 \(F=K(P)\) 时，\(s_P\) 来自水平闭包的正规化。若 \(L=\mathcal O(D)\)，且这个水平闭包不是 \(D\) 的分支，取 \(e=s_D(P)\)，其中 \(s_D\) 是除子为 \(D\) 的有理截面。按\cref{n3:lem:intersection-on-branches}，有限位置的各项相加便得到 \(D\) 与水平闭包的有限交数。无穷位置的贡献则等于 Green 函数 \(-\log\|s_D\|^2\) 在全部嵌入对应的点的值之和的一半。这就是带度量的除子沿水平曲线的算术次数。若还给水平闭包配上 Green 函数，计算两个算术除子的交数，按式~\eqref{n3:eq:arithmetic-intersection}还要加上相应的曲率积分项。
+
+\ProseParagraphBreak
+
+在 \(\mathfrak q\) 所对应的位置 \(w\mid p\)，设分歧指数、剩余次数为 \(e_w,f_w\)。模型度量使局部整基的范数为一，而素元的绝对值为 \(p^{-1/e_w}\)。因此
+\[
+ -[F_w:\mathbb Q_p]\log\|e\|_w
+   =f_w\operatorname{ord}_{\mathfrak q}(e)\log p
+   =\operatorname{ord}_{\mathfrak q}(e)\log\#\kappa(\mathfrak q).
+\]
+对无穷位置，实嵌入计一次，非实嵌入成对计入，权重也与局部次数相同。因而式~\eqref{n3:eq:horizontal-arithmetic-height}与\secref{n3:sec:1301}的 adèle 高度相合。
+
+\begin{example}\label{n3:ex:fs-point-height}
+ 在 \(X=\mathbb P^1_{\mathbb Z}\) 上给 \(L=\mathcal O(1)\) 取 Fubini--Study 度量。若 \(\gcd(a,b)=1\)，截面 \([a:b]\) 对应于满射 \(\mathbb Z^2\to\mathbb Z\)，其两个基向量分别映到 \(a,b\)。所以拉回的商线以 \(1\) 为整基。若 \(a\ne0\)，第一坐标截面在该点的值为 \(a\)，范数为 \(|a|/\sqrt{a^2+b^2}\)。除以 \(|a|\)，得到整基的范数 \(1/\sqrt{a^2+b^2}\)。当 \(a=0\) 时改用第二坐标，仍得同一式子。有限处的赋值全为零，故高度为 \(\tfrac12\log(a^2+b^2)\)。点 \([3:4]\) 的高度是 \(\log5\)，而在实处用最大值定义的高度是 \(\log4\)。
+\end{example}
+
+\subsection{上同调的行列式线}
+\label{n3:subsec:1904:02}
+
+在 \(r\) 维实内积空间中，向量 \(v_1,\ldots,v_r\) 张成的平行体的体积是 Gram 矩阵行列式的平方根。这也正是 \(v_1\wedge\cdots\wedge v_r\) 在最高外幂上的范数。为保留整格及其体积，对秩为 \(r\) 的有限投射 \(\mathcal O_K\)-模 \(P\)，取 \(\det P=\bigwedge^r P\)，这是秩一投射模。约定 \(\det 0=\mathcal O_K\)。
+
+\ProseParagraphBreak
+
+上同调模还可能有挠元。对任一有限生成 \(\mathcal O_K\)-模 \(M\)，取有限投射分解
+\(0\to P_1\to P_0\to M\to0\)，令 \(\det M=\det P_0\otimes(\det P_1)^{-1}\)，其中负一次幂表示对偶线。这样的分解总存在，因为从有限自由模满射到 \(M\) 的核无挠，在 Dedekind 环上是投射模。若另取分解 \(0\to P'_1\to P'_0\to M\to0\)，纤维积 \(P_0\times_M P'_0\) 投到两个因子都是满射，核分别为 \(P'_1,P_1\)。对这两个短正合列取行列式，得到
+\[
+   \det P'_1\otimes\det P_0\simeq\det P_1\otimes\det P'_0 ,
+\]
+因而两种分解给出同构的行列式线。这里用到的同构在局部可直接写出。子模和商模都是投射模，故可在局部分别取基。先放子模的基，再放商模的基的任一组提升，所得最高外积与所选的提升无关。
+
+\ProseParagraphBreak
+
+设 \(S=\operatorname{Spec}\mathcal O_K\)，\(f:X\to S\) 是上面的算术曲面。由\secref{n3:sec:1003}的有限性定理，\(H^q(X,L)\) 是有限生成模，且由\subsecref{n3:subsec:1004:04}所引的上同调消失结论，只有零次和一次可能非零。定义 \(L\) 的\symidx{\(\lambda(L)\)：线丛的上同调行列式线}\term[shangtongtiaohanglieshixian]{上同调行列式线}[determinant of cohomology]为
+\[
+   \lambda(L)=\det R\Gamma(X,L)
+       =\det H^0(X,L)\otimes(\det H^1(X,L))^{-1}.
+\]
+也可以用一个有界有限投射模复形 \(C^\bullet\) 计算上同调。此时 \(\lambda(L)\) 同构于 \(\bigotimes_j(\det C^j)^{(-1)^j}\)。事实上，各次的余圈模和余边界模都是投射模。用它们的商表示各次上同调，再用从 \(C^j\) 到下一次余边界模的满射取行列式，相邻两项中同一个余边界模的行列式恰好相消。
+
+\ProseParagraphBreak
+
+为什么不能先除去挠元再取最高外幂？例如把 \(\mathbb Z/m\mathbb Z\) 放在零次，以次数 \(-1,0\) 的复形 \(\mathbb Z\xrightarrow{m}\mathbb Z\) 表示，其中 \(m\ge1\)。扩张到 \(\mathbb Q\) 后，微分将前一个基向量送到后一个的 \(m\) 倍。记两个基向量为 \(e_{-1},e_0\)。正合复形的平凡化把 \(e_{-1}^{-1}\otimes (m e_0)\) 送到 \(1\)，所以行列式的整基 \(e_{-1}^{-1}\otimes e_0\) 对应于 \(1/m\)。若把 \(\mathbb Q\) 上这一平凡化中的 \(1\) 取为单位长度，算术次数就增加 \(\log m\)。提前去掉挠部分会漏掉这一项。
+
+\subsection{算术 Riemann--Roch 的差分公式}
+\label{n3:subsec:1904:03}
+
+在每个复纤维 \(X_\sigma\) 上固定一个 Kähler 度量，并使各嵌入处的度量与复共轭相容。若 \(z\) 为局部全纯坐标，切向量 \(\partial/\partial z\) 的长度平方为 \(h_{z\bar z}\)，记 Kähler 形式为 \(\omega_\sigma=i h_{z\bar z}\,\mathrm dz\wedge\mathrm d\bar z\)。用 \(\omega_\sigma/(2\pi)\) 作积分的体积元。由平坦基变换及复射影曲线上代数与解析上同调的比较，\(\lambda(L)_\sigma\) 可用全纯线丛 \(L_\sigma\) 的上同调行列式计算。对 \(q=0,1\)，将上同调 \(H^q(X_\sigma,L_\sigma)\) 的每个类用取值于 \(L_\sigma\) 的调和 \((0,q)\) 型微分形式表示。零次时就是全纯截面。用上述体积元和点态内积积分，便在各上同调空间上得到 \(L^2\) 内积，进而在 \(\lambda(L)_\sigma\) 上得到 \(L^2\) 范数。这里采用的调和代表及度量约定见\cite[作者稿第~7--8~页]{FreixasArithmeticRR}。
+
+\ProseParagraphBreak
+
+令 \(\Delta_q=\bar\partial\bar\partial^*+\bar\partial^*\bar\partial\) 作用在 \(X_\sigma\) 上取值于 \(L\) 的 \((0,q)\) 型微分形式上。对全部正特征值 \(\nu\) 连同重数求和，得谱函数 \(\zeta_q(s)=\sum_{\nu>0}\nu^{-s}\)。在紧复曲线上，此级数于 \(\operatorname{Re}s>1\) 绝对收敛，其亚纯延拓在 \(s=0\) 处正则，见\cite[作者稿第~8~页]{FreixasArithmeticRR}。若只取有限多个特征值，所得和式在 \(s=0\) 处的导数取负号，恰是这些特征值乘积的对数。无穷乘积发散，便用 \(-\zeta_q'(0)\) 定义正则化行列式的对数。
+
+\ProseParagraphBreak
+
+按照\cite[作者稿第~2.2~节，第~5~页]{Hajli2013SingularLaplacian}的符号，取\term[fenxinaolv]{解析挠率}[analytic torsion]的对数形式，并用它给行列式线赋予\term[Quillenduliang]{Quillen 度量}[Quillen metric]\footnote{奎伦（Daniel Gray Quillen，1940--2011），美国数学家。他用椭圆算子的正则化行列式给曲线族的上同调行列式线赋予度量。}，令
+\[
+ T_\sigma(L)=\sum_{q=0}^1(-1)^{q+1}q\,\zeta_q'(0)=\zeta_1'(0),
+ \qquad
+ \|e\|_{Q,\sigma}^2=\|e\|_{L^2,\sigma}^2\exp T_\sigma(L).
+\]
+零特征值对应的调和形式已经用来构造 \(L^2\) 范数。因此上式对范数平方所作的修正，恰好是除以 \(\Delta_1\) 的正则化行列式。以下用 \(\lambda(\overline L)_Q\) 表示具有这些范数的整行列式线。
+
+\ProseParagraphBreak
+
+下面给出曲线族的\term[suanshuRiemannRoch]{算术 Riemann--Roch 定理}[arithmetic Riemann--Roch theorem]的差分形式。相减时取同一组切丛度量。
+
+\begin{theorem}[算术 Riemann--Roch 定理]\label{n3:thm:arithmetic-rr-line-difference}
+ 设 \(f:X\to S=\operatorname{Spec}\mathcal O_K\) 为光滑射影算术曲面，几何纤维连通，\(\overline L\) 为具有光滑度量的线丛。固定各无穷位置的 Kähler 度量，给相对典范线丛 \(\omega_{X/S}=\Omega^1_{X/S}\) 取切丛的对偶度量，记为 \(\overline\omega\)。给 \(\mathcal O_X\) 的截面 \(1\) 取恒为一的范数。则有
+ \begin{equation}\label{n3:eq:arithmetic-rr-line-difference}
+  \widehat{\deg}\lambda(\overline L)_Q-
+    \widehat{\deg}\lambda(\overline{\mathcal O}_X)_Q
+     =\tfrac12\bigl(\overline L\cdot\overline L
+                               -\overline L\cdot\overline\omega\bigr).
+ \end{equation}
+\end{theorem}
+
+\begin{proof}
+ 先把 \(X\) 看作 \(\operatorname{Spec}\mathbb Z\) 上的曲面。它正则、平坦、射影，复纤维是各个 \(C_\sigma\) 的不交并。记在 \(\mathbb Z\) 上取上同调行列式并配 Quillen 度量所得的次数为 \(d_{\mathbb Z}(\overline L)\)，在 \(\mathcal O_K\) 上所得的次数为 \(d_K(\overline L)\)。这里采用\cite[作者稿第~10~页，定理~2.2]{FreixasArithmeticRR}所引的算术曲面公式。它适用于任意 Hermitian 线丛，包括一次上同调不为零的情形。将它分别用于 \(\overline L\) 和 \(\overline{\mathcal O}_X\)，相减时只依赖曲面和切丛度量的项相消，交数项的系数为 \(6/12\)，得到
+ \[
+ d_{\mathbb Z}(\overline L)-d_{\mathbb Z}(\overline{\mathcal O}_X)
+    =\tfrac12\bigl(\overline L\cdot\overline L
+               -\overline L\cdot\overline\omega_{X/\mathbb Z}\bigr).
+ \]
+ 这里 \(\omega_{X/\mathbb Z}\) 是相对于 \(\mathbb Z\) 的对偶化层。在每个复分支上仍取相同的切丛对偶度量。交数的定义也未改变，因为 \([\kappa(x):k_{\mathfrak p}]\log q_{\mathfrak p}=\log\#\kappa(x)\)，而复纤维上的积分按各个嵌入相加。
+
+ 先比较左边。记 \(D_K\) 为 \(K\) 的判别式。把秩为 \(r\) 的有限投射 \(\mathcal O_K\)-模看成 \(\mathbb Z\)-模，并在复化后对各嵌入的分量取正交直和度量。此时行列式的算术次数比原来少 \(\tfrac r2\log|D_K|\)。事实上，自由模的情形只须把 \(\mathcal O_K\) 的一组整基 \(\alpha_j\) 乘到每个基向量上。改写到按嵌入分解的坐标中，行列式的范数便多出 \(\lvert\det(\sigma(\alpha_j))_{\sigma,j}\rvert^r=|D_K|^{r/2}\)。一般情形可取有限指数的自由子模。换到子模时，两边的行列式次数都减少了该指数的对数，因为在每个有限处，余模的长度就是相应行列式的赋值。
+
+ 对各上同调模取投射分解。在每个嵌入处取分裂，给核与商的直和配正交直和度量，其中商取上文所用的 \(L^2\) 度量。取行列式时，给核任选的度量随核的行列式相消。对各项的次数交错求和，秩的交错和为 \(\chi(L_K)\)。非零谱也按各个复分支合并，故解析挠率的对数相加，不产生新的差项。于是
+ \[
+      d_{\mathbb Z}(\overline L)=d_K(\overline L)
+                   -\tfrac12\chi(L_K)\log|D_K|.
+ \]
+ 由泛纤维的 Riemann--Roch 定理，\(\chi(L_K)-\chi(\mathcal O_{X_K})=\deg L_K\)，所以左边从 \(\mathcal O_K\) 换到 \(\mathbb Z\) 时减少了 \(\tfrac12(\deg L_K)\log|D_K|\)。
+
+ 再比较右边。按第一卷第~5.6.4~小节，迹配对把 \(\operatorname{Hom}_{\mathbb Z}(\mathcal O_K,\mathbb Z)\) 认同于逆不同 \(\mathfrak D^{-1}\)。它包含 \(\mathcal O_K\)，后者在其中的指数为 \(|D_K|\)，因为包含映射在整基与对偶基下的矩阵正是迹配对矩阵。我们有
+ \[
+      \omega_{X/\mathbb Z}\simeq
+           \omega_{X/S}\otimes f^*\mathfrak D^{-1}.
+ \]
+ 事实上，对拟凝聚层 \(\mathcal F\)，令 \(N=H^1(X,\mathcal F)\)。有自然同构
+ \[
+   \operatorname{Hom}_{\mathbb Z}(N,\mathbb Z)
+       \simeq\operatorname{Hom}_{\mathcal O_K}(N,\mathfrak D^{-1}),
+ \]
+ 它把 \(\ell\) 送到 \(n\mapsto(a\mapsto\ell(an))\)，逆映射则是在 \(a=1\) 处取值。令 \(J=\mathfrak D^{-1}\)。
+ 对 \(\mathcal F\otimes f^*J^\vee\) 应用式~\eqref{n3:eq:relative-curve-trace}。因 \(J^\vee\) 是有限自由模的直和项，与它作张量积可同取上同调交换，故
+ \[
+   \begin{aligned}
+   \operatorname{Hom}_X(\mathcal F,\omega_{X/S}\otimes f^*J)
+     &\simeq \operatorname{Hom}_{\mathcal O_K}(N\otimes J^\vee,\mathcal O_K)\\
+     &\simeq \operatorname{Hom}_{\mathcal O_K}(N,J).
+   \end{aligned}
+ \]
+ 另一方面，\(\operatorname{Hom}_{\mathbb Z}(N,\mathbb Z)\) 由 \(\omega_{X/\mathbb Z}\) 表示，这就证明了所需的同构。
+
+ 这里对 \(X\to\operatorname{Spec}\mathbb Z\) 用的是\cite[定义~109.19.2 后的公式，Tag~0E6N]{StacksProject}。该公式要求纤维纯一维且满足 Cohen--Macaulay 条件。\footnote{科恩（Irvin Sol Cohen，1917--1955），美国数学家，研究完备局部环的结构。麦考莱（Francis Sowerby Macaulay，1862--1937），英国数学家，研究多项式理想与代数几何。}泛纤维光滑，自然满足。素数 \(p\) 上方的纤维可能非约化，但仍是纯一维的。对这样的曲线，只须验证每个闭点的局部环的极大理想都含有非零因子，见\cite[第~10.104~节，Tag~00N7]{StacksProject}。取曲面在该点的二维正则局部环 \(A\)，设 \(p\) 在 \(A\) 中的不同素因子为 \(a_1,\ldots,a_s\)。每个 \((a_i)\) 都严格小于极大理想，故可在极大理想中取 \(b_i\notin(a_i)\)。于是 \(\sum_i b_i\prod_{j\ne i}a_j\) 属于极大理想，却不被任何 \(a_i\) 整除。它在 \(A/(p)\) 中就是非零因子。
+
+ 复化后，域迹就是对所有嵌入分量求和。因而上述同构在每个分量上用 \(1\) 平凡化逆不同，在这个基下取单位范数恰与两边的度量相容。这个截面在有限处给出的除子拉回到 \(X\) 后是各整纤维的线性组合。按\subsecref{n3:subsec:1902:05}的计算，整纤维与水平除子的交数就是该除子在泛纤维上的次数，与垂直除子的交数为零。故每条整纤维与 \(\overline L\) 的交数在乘上对数权以前都等于 \(\deg L_K\)。又因 \(J/\mathcal O_K\) 有 \(|D_K|\) 个元素，各纤维系数乘以相应的对数权后相加得 \(\log|D_K|\)。因此
+ \[
+    \overline L\cdot f^*\overline{\mathfrak D^{-1}}
+        =(\deg L_K)\log|D_K|.
+ \]
+ 右边也减少了 \(\tfrac12(\deg L_K)\log|D_K|\)，两边相消便得所求公式。
+\end{proof}
+
+一般算术 Riemann--Roch 公式见\cite[定义~3.1、定理~3.2]{GilletRoesslerSoule2008ArithmeticRR}。用该文的记号也可核对差分公式中两个交数的系数。用 \(x,k\) 分别表示 \(\overline L,\overline\omega\) 的一次算术 Chern 类，即它们所给的算术除子类。曲面上的二次项推前后才在底上给出一次类。\(\overline L\) 与平凡线丛的 Chern 特征之差为 \(e^x-1\)，相对切丛的 Todd 类以 \(1-k/2\) 起始，相乘所得二次项正是 \((x^2-xk)/2\)。\footnote{陈省身（1911--2004）创立了复向量丛的陈类理论。托德（John Arthur Todd，1908--1994），英国数学家，研究代数簇的算术亏格。}一般公式里的 \(R\) 类从一次曲率形式起始，在复曲线上积分时只能乘以 Chern 特征的常数项。两条线丛的秩都是一，所以这项修正也在相减时消去。
+
+\subsection{Quillen 度量的缩放公式}
+\label{n3:subsec:1904:04}
+
+在一个复纤维上，两个 Dolbeault 拉普拉斯算子的非零谱有简单的对应。若 \(\Delta_0u=\nu u\) 且 \(\nu>0\)，则 \(\|\bar\partial u\|^2=\nu\|u\|^2\)，故 \(\bar\partial u\ne0\)，并且 \(\Delta_1\bar\partial u=\nu\bar\partial u\)。反过来，对 \(\Delta_1 v=\nu v\) 取 \(u=\bar\partial^*v/\nu\)。因曲线上没有 \((0,2)\) 型微分形式，有 \(\bar\partial u=v\)，并且 \(\Delta_0u=\bar\partial^*v=\nu u\)。所以两个正谱连同重数相同，计算曲线的解析挠率也可以从截面上的算子 \(\Delta_0\) 入手。各调和空间仍须分别保留，它们的维数之差就是出现在经典 Riemann--Roch 定理中的 Euler 特征。
+
+\ProseParagraphBreak
+
+在式~\eqref{n3:eq:arithmetic-rr-line-difference}中，将 \(\overline L\) 的所有无穷位置范数同时乘以 \(e^{-t}\)，而切丛度量固定。由于算子 \(\bar\partial\) 两侧的内积都乘上 \(e^{-2t}\)，伴随算子和非零谱都不变。各 \(H^q\) 的行列式范数则乘以 \(e^{-t\dim H^q}\)。于是左边增加 \([K:\mathbb Q]t\chi(L_K)\)。右边与 \(\overline L\) 对应的算术除子类增加纯无穷除子类 \((0,2t)\)，它的自交为零，与 \(\overline L\) 的交数为 \([K:\mathbb Q]t\deg L_K\)。这是因为常数的曲率为零，而每个复纤维上 \(c_1(L)\) 的积分是 \(\deg L_K\)。同理，与 \(\overline\omega\) 相交时把次数换成 \(2g-2\)。右边因此增加 \([K:\mathbb Q]t(\deg L_K+1-g)\)，正与亏格为 \(g\) 的泛纤维上的 Riemann--Roch 公式相符。
+
+\subsection{射影直线上的行列式次数}
+\label{n3:subsec:1904:05}
+
+取 \(X=\mathbb P^1_{\mathbb Z}\)，记 \(H=\overline{\mathcal O}(1)\) 带 Fubini--Study 度量。选择切丛度量，使仿射图中 \(\|\partial/\partial z\|^2=(1+|z|^2)^{-2}\)。由 \(w=1/z\) 时切向量的换基公式，带度量的切丛正是 \(H^{\otimes2}\)。故 \(\overline\omega=H^{\otimes(-2)}\)，且 \(\omega_\infty/(2\pi)\) 为总质量一的 Fubini--Study 体积。由\cref{n3:ex:fs-section-intersection}，\(H\cdot H=1/2\)。对 \(m\ge0\)，把 \(L=\mathcal O(m)\) 及相应张量幂度量代入式~\eqref{n3:eq:arithmetic-rr-line-difference}，得到
+\[
+  \widehat{\deg}\lambda(H^{\otimes m})_Q
+    -\widehat{\deg}\lambda(\overline{\mathcal O}_X)_Q
+       =\frac{m(m+2)}{4}.
+\]
+
+\ProseParagraphBreak
+
+现在从行列式一侧核对。标准仿射图的 Čech 计算给出 \(H^1(X,\mathcal O(m))=0\)，因为用 \(z\) 图的标架写，两个图的截面在交集上分别属于 \(\mathbb Z[z]\) 和 \(z^m\mathbb Z[z^{-1}]\)。当 \(m\ge0\) 时，每个 Laurent 单项式至少出现在其中一个模里。整体截面的整基在 \(z\) 图上为 \(1,z,\ldots,z^m\) 乘以同一个局部标架；记这组截面的外积为 \(e_m\)。积分时先取辐角，各不同次幂两两正交。再写 \(u=|z|^2\)，用 \(\mathrm B(j+1,m-j+1)\) 的积分公式得到
+\[
+ \|z^j\|_{L^2}^2=\int_0^\infty\frac{u^j}{(1+u)^{m+2}}\,\mathrm du
+                 =\frac{j!(m-j)!}{(m+1)!},\qquad 0\le j\le m .
+\]
+例如 \(m=1\) 时，两个截面的长度平方都是 \(1/2\)，所以 \(\|e_1\|_{L^2}^2=1/4\)。这个数尚未计入非零谱的贡献。
+
+\ProseParagraphBreak
+
+同一光滑度量下，Hajli 从平凡线丛的解析挠率出发，利用超平面嵌入的 Quillen 度量公式递推，列出了
+\[
+ -\log\|e_m\|_Q^2=\frac{m^2}{2}+m+\frac12-4\zeta'(-1),
+ \qquad m\ge0 ,
+\]
+见\cite[作者稿第~11~页，式~(3)~后的光滑度量公式]{Hajli2013SingularLaplacian}。这里的 \(\zeta\) 为 Riemann \(\zeta\) 函数。由于 \(e_m\) 是整基，各有限位置的贡献为零，算术次数等于所列数值的一半。减去 \(m=0\) 的值，便又得到 \(m(m+2)/4\)。特别地，\(m=1\) 的次数差为 \(3/4\)，其中仅用 \(L^2\) 行列式得到的是 \(\log2\)。这两个数的差正是改用 Quillen 度量时非零谱对次数差的修正。
+

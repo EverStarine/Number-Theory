@@ -1,0 +1,71 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：Siegel 周期矩阵
+
+\section{Siegel 周期矩阵}
+\label{n3:sec:D02}
+
+复椭圆曲线的周期格可写成 \(\mathbb Z+\tau\mathbb Z\)，其中 \(\operatorname{Im}\tau>0\)。到了 \(g\) 维，若能把 \(2g\) 个周期中的 \(g\) 个选为复坐标基，其余周期就能排成一个矩阵。主极化在周期格上给出完美的整交替形式。我们将用它来选取这两组周期，并从极化的条件推出矩阵的对称性和正定性。
+
+\ProseParagraphBreak
+
+设 \(g\ge1\)，用 \(M_g(\mathbb C)\) 表示 \(g\) 阶复方阵的空间。\term[Siegelshangbankongjian]{Siegel 上半空间}[Siegel upper half-space]是复对称矩阵空间中的开集
+\[
+  \mathfrak H_g=\{Z=X+iY\in M_g(\mathbb C):
+           Z^{\mathsf t}=Z,\ X,Y\text{ 为实矩阵},\ Y>0\}
+\]
+其中 \(Y>0\) 表示实对称矩阵 \(Y\) 正定。因而 \(\mathfrak H_1=\mathfrak H\)，一般情形的复维数为 \(g(g+1)/2\)。
+
+\begin{theoremdefinition}\label{n3:prop:appd-period-matrix}
+ 给定 \(Z\in\mathfrak H_g\)，令 \(\Lambda_Z=\mathbb Z^g+Z\mathbb Z^g\)，其中向量都写成列。则 \(\mathbb C^g/\Lambda_Z\) 带有一个主极化。反过来，每个带主极化的 \(g\) 维复 Abel 簇，在周期格上选定一组辛基后，都可将第一组周期化为单位矩阵，且第二组周期所成的矩阵 \(Z\in\mathfrak H_g\) 唯一。称 \(Z\) 为所选辛基下的\term[guifanhuaqijuzhen]{规范化周期矩阵}[normalized period matrix]。
+\end{theoremdefinition}
+\begin{proof}
+ 对 \(Z=X+iY\)，实线性映射 \((m,n)\mapsto m+Zn\) 是同构，因为虚部 \(Yn\) 唯一确定 \(n\)，实部再确定 \(m\)。故 \(\Lambda_Z\) 是格。在 \(\mathbb C^g\) 上取 Hermitian 形式 \(H(u,v)=\bar u^{\mathsf t}Y^{-1}v\)，其虚部 \(E\) 是实交替形式。在格上展开可得
+ \[
+  E(m+Zn,m'+Zn')=m^{\mathsf t}n'-n^{\mathsf t}m'.
+ \]
+ 展开时含 \(X\) 的两项因 \(X^{\mathsf t}=X\) 相消。这个形式在格上整且完美，又满足 \(E(iu,iv)=E(u,v)\) 与 \(E(u,iu)=H(u,u)>0\)（\(u\ne0\)）。复环面上的 Riemann 形式判据因而给出一个极化，其在格上诱导的映射 \(\Lambda_Z\to\Lambda_Z^\vee\) 是同构，故极化是主极化。此处使用的复环面代数化与极化对应见 \cite[定理~6.7 及第~6~节关于极化复 Abel 簇的模解释]{Milne2017ShimuraVarieties}。
+
+ 反过来，将带主极化的复 Abel 簇写为 \(V/\Lambda\)，以 \(E\) 记其 Riemann 形式。先取本原向量 \(a_1\)。由 \(E\) 的完美性，泛函 \(E(a_1,-)\) 也是本原的，故可取 \(b_1\) 使 \(E(a_1,b_1)=1\)。对任一格向量 \(v\)，从中减去 \(E(v,b_1)a_1+E(a_1,v)b_1\)，所得向量与 \(a_1,b_1\) 都正交。于是分出第一对基向量后，可以在正交余项上重复这个过程，得到辛基 \(a_1,\ldots,a_g,b_1,\ldots,b_g\)。其配对满足 \(E(a_i,b_j)=\delta_{ij}\)，同一组内的配对全为零。
+
+ 设 \(W\) 是各 \(a_i\) 的实线性包。若 \(u,iu\in W\)，由同组内的配对全为零可得 \(E(u,iu)=0\)，由极化的正性遂有 \(u=0\)。因此 \(W\cap iW=0\)，而两者的实维数之和等于 \(V\) 的实维数，故 \(V=W\oplus iW\)。这说明 \(a_1,\ldots,a_g\) 是 \(V\) 的一组复基。以这组基为坐标，把各 \(b_j\) 的坐标排成矩阵 \(Z=X+iY\) 的各列。
+
+ 取虚部为 \(E\) 的正定 Hermitian 形式 \(H(u,v)=E(u,iv)+iE(u,v)\)。在上述复基中，其矩阵 \(S\) 为实对称正定矩阵，因为 \(E(a_i,a_j)=0\)。依次使用 \(E(a_i,b_j)=\delta_{ij}\) 和 \(E(b_i,b_j)=0\)，得到
+ \[
+   SY=I_g,\qquad X^{\mathsf t}SY-Y^{\mathsf t}SX=0 .
+ \]
+ 故 \(Y=S^{-1}>0\) 且 \(X^{\mathsf t}=X\)。所选复基及各 \(b_j\) 在基下的坐标已经确定，故 \(Z\) 唯一。
+\end{proof}
+
+忘掉辛基以后，哪些矩阵表示同一个带极化的簇？令
+\[
+ J=\begin{pmatrix}0&I_g\\-I_g&0\end{pmatrix},\qquad
+ \operatorname{Sp}_{2g}(\mathbb R)=\{\gamma\in\operatorname{GL}_{2g}(\mathbb R):
+                                  \gamma^{\mathsf t}J\gamma=J\}.
+\]
+将 \(\gamma\) 按 \(g\) 阶方块写为 \(\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\)，其作用是
+\begin{equation}\label{n3:eq:appd-siegel-action}
+       \gamma Z=(AZ+B)(CZ+D)^{-1}.
+\end{equation}
+为验证分母可逆，在 \(\mathbb C^{2g}\) 内取子空间 \(L_Z=\{(Zu,u):u\in\mathbb C^g\}\)。因 \(Z\) 对称，\(v^{\mathsf t}Jw\) 在 \(L_Z\) 上恒为零。若 \(w=(Zu,u)\ne0\)，则又有
+\[
+        \tfrac{i}{2}\bar w^{\mathsf t}Jw=\bar u^{\mathsf t}Yu>0 .
+\]
+实辛矩阵保持这两条关系，而下半部为零的向量满足 \(\bar w^{\mathsf t}Jw=0\)。因此 \(\gamma w\) 的下半部 \((CZ+D)u\) 对 \(u\ne0\) 不会为零。以这一下半部作新参数，就有 \(\gamma L_Z=L_{\gamma Z}\)。由这两个配对在新子空间上的取值可知 \(\gamma Z\) 仍对称且虚部正定；而矩阵相乘作用在子空间上，故式~\eqref{n3:eq:appd-siegel-action}也满足群作用律。
+
+\ProseParagraphBreak
+
+若 \(\gamma\) 的系数为整数，写 \(Z'=\gamma Z,\ U=CZ+D\)。对 \(Z'U=AZ+B\) 取转置，利用 \(Z,Z'\) 的对称性，得 \(U^{\mathsf t}Z'=ZA^{\mathsf t}+B^{\mathsf t}\)。于是 \(U^{\mathsf t}\) 把 \(m+Z'n\) 送到 \(D^{\mathsf t}m+B^{\mathsf t}n+Z(C^{\mathsf t}m+A^{\mathsf t}n)\)。这仍是 \(\Lambda_Z\) 中的向量，系数列 \((m,n)\) 的变换矩阵为
+\[
+       \begin{pmatrix}D^{\mathsf t}&B^{\mathsf t}\\
+                       C^{\mathsf t}&A^{\mathsf t}\end{pmatrix}.
+\]
+这是用对角矩阵 \(\operatorname{diag}(I_g,-I_g)\) 共轭 \(\gamma^{-1}\) 所得的整辛矩阵，故保持格与极化。随 \(\gamma\) 变化，此式遍历全部整辛基变换。结合上面的规范化，得到带主极化的复 Abel 簇的同构类集合
+\(\operatorname{Sp}_{2g}(\mathbb Z)\backslash\mathfrak H_g\)。
+
+\begin{example}\label{n3:exm:appd-product-period}
+ 在 \(g=2\) 时，取 \(Z=\operatorname{diag}(i,2i)\)。两坐标的格分别是 \(\mathbb Z+i\mathbb Z\) 和 \(\mathbb Z+2i\mathbb Z\)，交替形式也分成两项，故所得曲面是两条椭圆曲线带各自主极化的积。取 \(P=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\)，以整辛矩阵 \(\operatorname{diag}(P,(P^{\mathsf t})^{-1})\) 换基，周期矩阵变为
+ \[
+       PZP^{\mathsf t}=i\begin{pmatrix}3&2\\2&2\end{pmatrix}.
+ \]
+ 在这组基下出现了非零的非对角元，这仍是原来那个带有积主极化的 Abel 曲面。
+\end{example}

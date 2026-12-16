@@ -1,0 +1,121 @@
+﻿% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2314 至 2363 行。
+
+\chapter[模形式的 \texorpdfstring{\(L\)}{L} 函数与模符号]{\mbox{模形式的 \(L\) 函数}\allowbreak\mbox{与模符号}}
+\label{n2:ch:26}
+\BookChapterNumber{n2:ch:26}
+
+\begin{chapterabstract}
+ 把尖点形式的 Fourier 系数组成 Dirichlet 级数，这个级数在一个右半平面内绝对收敛。沿虚轴对原形式作 Mellin 积分，并用 Fricke 变换处理靠近零的一端，就能把 \(L\) 函数延拓到全平面。对新形式，Hecke 递推给出 Euler 乘积，函数方程则把中心附近的求值问题化为两段加权级数的求和。在临界整数处，Mellin 积分也可看成尖点之间的路径积分。层十一的例子用有限个模符号算出一条开路的积分与闭路周期的关系。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 从尖点处的衰减推出系数的均方界，给出 Mellin 积分可逐项展开的一个半平面，并用 Fricke 变换证明函数方程。
+ \item 换算算术中心与酉中心，写出好、坏素数处的 Euler 因子，并在扭曲特征的导子与原始层互素时计算扭曲的导子和根数。
+ \item 从完成因子写出近似函数方程的两段平滑和的权函数，估计给定高度和截断点的误差。
+ \item 用 Manin 关系化简尖点间的路径，计算边界、Hecke 矩阵和周期之比，并由周期多项式导出临界值之间的等式。
+ \end{itemize}
+\end{learninggoals}
+
+\hyperref[n2:ch:25]{上一章}把 \(\Delta\) 的 Fourier 系数 \(\tau(n)\) 写成各素数幂处系数的乘积。因此把同一批系数放进 Dirichlet 级数 \(\sum_{n\ge1}\tau(n)n^{-s}\) 时，可以将级数分解成 Euler 乘积。这一步在 \(s\) 的实部足够大时成立。本章的系数估计能保证级数在 \(\Re s>13/2\) 绝对收敛，中心点 \(s=6\) 却在这个半平面之外。要计算中心值，怎样把函数延拓到这里？
+
+\ProseParagraphBreak
+
+在虚轴上写 \(z=iy\)，各个 Fourier 项含有 \(e^{-2\pi n y}\)。乘上 \(y^{s-1}\) 再积分，就能从每项取出 \(n^{-s}\) 和一个公共的 Gamma 因子。对层一的 \(\Delta\)，用 \(\Delta(i/y)=y^{12}\Delta(iy)\) 将靠近 \(y=0\) 的那段积分换到 \(y\ge1\) 上。两段都能用快速衰减的 Fourier 展开，因而也能在 \(s=6\) 处求值。
+
+\ProseParagraphBreak
+
+若 \(f\) 是层 \(N\)、平凡特征的权二尖点形式，在 \(s=1\) 处积分中 \(y\) 的幂次为零。由于 \(f(z)\,\mathrm dz\) 是 \(X_0(N)\) 上的全纯微分，沿虚轴的积分便与曲线上从 \(0\) 到 \(\infty\) 的路径积分只差一个常数因子。层十一的例子将用 Hecke 算子把这一条开路的积分化成闭路周期的倍数。
+
+\input{Part05/Chapter26/Section2601}
+\input{Part05/Chapter26/Section2602}
+\input{Part05/Chapter26/Section2603}
+\input{Part05/Chapter26/Section2604}
+\input{Part05/Chapter26/Section2605}
+\input{Part05/Chapter26/Section2606}
+
+\begin{chaptersummary}
+ 在高度 \(1/\sqrt N\) 分割 Mellin 积分后，Fricke 变换把靠近零的一段换到虚轴高处，同时把 \(s\) 换成 \(k-s\)。两个被积函数都在无穷远处迅速衰减，因而既给出解析延拓，也给出函数方程。求值时，可以把函数方程写成两段加权级数，每段的有效长度随导子、权和求值高度而变，具体的截断点还取决于系数界和所需精度。在临界整数处，也可以给尖点之间的路径积分加多项式权。对层十一的权二新形式，沿开路 \(D=\{0,\infty\}\) 的积分为 \(-L(f,1)\)。把 \(T_2D=3D+A\) 与 \(T_2f=-2f\) 代入配对公式，得到闭路 \(A\) 的积分 \(I_f(A)=5L(f,1)\)。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:2601:scaling}
+ 设 \(g\) 是原始层 \(M\) 的权 \(k\) 新形式，取正整数 \(d\) 并置 \(F(z)=g(dz)\)。在层 \(N=dM\) 计算 \(\Lambda_N(F,s)\)。再将同一函数 \(F\) 视为层 \(d^2M\) 的形式，完成函数如何改变？
+\end{exercise}
+\begin{solution}
+ \(F\) 的展开只在 \(d\mid n\) 时才可能有非零系数，此时 \(a_n(F)=a_{n/d}(g)\)。故在绝对收敛半平面内 \(L(F,s)=d^{-s}L(g,s)\)，等式经延拓在全平面成立。在层 \(dM\)，完成因子比层 \(M\) 多出 \(d^{s/2}\)，故 \(\Lambda_{dM}(F,s)=d^{-s/2}\Lambda_M(g,s)\)。换用层 \(d^2M\)，完成因子再乘 \(d^{s/2}\)，恰好得到 \(\Lambda_{d^2M}(F,s)=\Lambda_M(g,s)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2601:derivative}
+ 对权 \(k\ge2\)、原始层 \(N\) 的归一化新形式 \(f\)，证明 \(L(f,s)\) 在 \(s=0\) 的零点是单零点，并用 \(L(f^c,k)\) 表示 \(L'(f,0)\)。
+\end{exercise}
+\begin{solution}
+ 由整函数延拓和 \(\lim_{s\to0}s\Gamma(s)=1\)，有 \(L(f,0)=0\) 且 \(L'(f,0)=\Lambda_N(f,0)\)。在函数方程中代入 \(s=0\)，得
+ \[
+ L'(f,0)=\varepsilon_f\left(\frac{\sqrt N}{2\pi}\right)^k(k-1)!\,L(f^c,k).
+ \]
+ 因为 \(k>(k+1)/2\)，最后的值在 Euler 乘积的绝对收敛域内。具体地，各局部幂级数收敛并与对应分母相乘为一，故每个因子非零。各因子与一之差的绝对值之和又被 \(\sum_{n\ge2}|a_n(f^c)|n^{-k}\) 控制，乘积因此非零。于是导数非零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2602:quartic}
+ 取模 \(5\) 的特征 \(\psi(2)=i\)。求 \(\Delta_\psi\) 的原始层，在 \(2\) 和 \(5\) 处写出算术规范的 Euler 因子，并判断中心值是否被根数强制为零。
+\end{exercise}
+\begin{solution}
+ \(\psi\) 是导子 \(5\) 的本原特征，且 \(\psi^2(2)=-1\)。由\cref{n2:prop:2602:twist}，原始层为 \(25\)。在 \(2\) 处 \(a_2=-24i\)，所以因子为 \((1+24iX-2^{11}X^2)^{-1}\)，其中 \(X=2^{-s}\)。由于 \(5\mid n\) 时第 \(n\) 个系数为零，\(5\) 处的因子为一。令 \(\zeta=e^{2\pi i/5}\)，则
+ \[
+ \tau(\psi)=\zeta+i\zeta^2-i\zeta^3-\zeta^4
+           =-2\sin(4\pi/5)+2i\sin(2\pi/5).
+ \]
+ 因为 \(\varepsilon_\Delta=i^{12}=1\)，扭曲后的根数为 \(\varepsilon=\tau(\psi)^2/5\)。由上式，\(\tau(\psi)\) 的实部和虚部都非零，故 \(\varepsilon\) 有非零虚部。写 \(Z=\Lambda_{25}(\Delta_\psi,6)\)，函数方程是 \(Z=\varepsilon\bar Z\)。若 \(\varepsilon=e^{i\theta}\)，它要求 \(e^{-i\theta/2}Z\) 为实数，允许 \(Z\ne0\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2603:truncation}
+ 设中心线上一族 \(L\) 函数满足\cref{n2:thm:2603:afe}和\cref{n2:lem:2603:weight}的条件，次数和 \(\delta\) 固定，两侧系数均以 \(Kn^{1/2}\) 为界，\(K\) 对全族固定。记解析导子为 \(C\ge1\)。若取 \(x=C^{1/4}\)，两段各有多长？改取 \(x=1\) 并将两段截在 \(\lceil C^{3/4}\rceil\)，求一个足以保证尾和为 \(O(C^{-2})\) 的衰减幂次。
+\end{exercise}
+\begin{solution}
+ 两段长度分别为 \(x\sqrt C=C^{3/4}\) 和 \(\sqrt C/x=C^{1/4}\)。改回 \(x=1\) 后，两段都长 \(\sqrt C\)。在式~\eqref{n2:eq:2603:cut}中取 \(\theta=1/2\)，每段尾和为 \(O(K C^{B/2}M^{1-B})\)。当 \(B>1\) 且 \(M\ge C^{3/4}\) 时，这个界至多是常数乘以 \(C^{3/4-B/4}\)。取 \(B=11\) 即得所求误差。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2604:two}
+ 用 Manin 关系求 \(X_0(2)\) 上权二、系数在 \(\mathbb Q\) 中的相对模符号空间。写出边界矩阵，并求紧曲面的亏格。
+\end{exercise}
+\begin{solution}
+ 模 \(2\) 的射影行有 \((0:1),(1:0),(1:1)\) 三个，对应的 Manin 符号依次记作 \(e_\infty,e_0,e_1\)。右乘 \(S\) 的置换是 \((\infty,0)(1)\)，所以 \(e_0=-e_\infty\)、\(2e_1=0\)，在有理数上 \(e_1=0\)。右乘 \(R\) 得一个三循环，其关系 \(e_\infty+e_0+e_1=0\) 已经满足。故相对空间由 \(e_\infty=\{0,\infty\}\) 自由张成。在射影行上，平移 \(T\) 固定 \(\infty\) 指标，交换两个有限指标，所以有两个尖点。在边界像的基 \([\infty]-[0]\) 下，边界矩阵为 \((1)\)，其核为零。因此 \(H_1(X_0(2);\mathbb Q)=0\)，亏格为零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2605:four}
+ 取层十一的基 \(D,A,B\) 和权二新形式 \(f\)。求 \(T_4\) 在相对模符号空间上的矩阵，并由它读出一条开路与闭路积分的关系。
+\end{exercise}
+\begin{solution}
+ 对路径连续作用两次 \(T_2\)，就要复合 \(z/2,(z+1)/2,2z\) 三种变换。前两种彼此复合得到四项 \((z+b)/4\)；恰用一次 \(2z\) 得到 \(z,z,z+1,z+1/2\)；两次取 \(2z\) 得到 \(4z\)。平移 \(z+1\) 与 \(z\) 投影为同一路径。三次恒等作用中扣去两次，剩下的一次连同 \(z+1/2\) 正好对应于 \(a=d=2\) 的两项。再加上 \((z+b)/4\) 和 \(4z\) 给出的五项，便得 \(T_4\) 的全部七个三角代表。因此用式~\eqref{n2:eq:2605:t2}算得
+ \[
+ [T_4]_{D,A,B}=[T_2]_{D,A,B}^2-2I=\begin{pmatrix}7&0&0\\1&2&0\\0&0&2\end{pmatrix}.
+ \]
+ 由\secref{n2:sec:2605}的展开，\(a_4(f)=2\)，故 \(T_4f=2f\)。将配对公式用于第一列，得 \(7I_f(D)+I_f(A)=2I_f(D)\)，从而 \(I_f(A)=-5I_f(D)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2606:symmetric}
+ 设 \(F=\Delta E_6\)，\(I_j=\int_0^{i\infty}F(z)z^j\,\mathrm dz\)。只用层一变换 \(z\mapsto-1/z\)，证明 \(I_8=0\) 和 \(I_7=I_9\)，并把后一结论写为 \(L(F,8)\) 与 \(L(F,10)\) 的等式。
+\end{exercise}
+\begin{solution}
+ \(F\) 的权为十八。置 \(z=-1/u\)，用 \(F(-1/u)=u^{18}F(u)\)、\(\mathrm dz=u^{-2}\mathrm du\)，再把路径方向倒转，得 \(I_j=(-1)^{j+1}I_{16-j}\)。取 \(j=8\) 得 \(I_8=-I_8\)，取 \(j=7\) 得 \(I_7=I_9\)。沿虚轴写 \(z=iy\) 并用 Mellin 公式，有 \(I_j=i^{j+1}j!(2\pi)^{-j-1}L(F,j+1)\)。因 \(i^8=1,\ i^{10}=-1\)，约去公因子即得 \(L(F,10)=-(2\pi)^2L(F,8)/72\)。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2606:twisted-path}
+ 仍取层十一的权二新形式 \(f\) 和模 \(3\) 的非平凡特征 \(\psi\)。只用闭路 \(A,B\) 的积分表示 \(L(f_\psi,1)\)，并说明所得表达式为何是实数。
+\end{optionalexercise}
+\begin{solution}
+ \(\tau(\psi)=i\sqrt3\)，且 \(\bar\psi=\psi\)。在式~\eqref{n2:eq:2602:translate} 中沿 \(D\) 积分。由周期性把第二个平移 \(2/3\) 换成 \(-1/3\)，再用 \(2\pi i\int_D f_\psi\,\mathrm dz=-L(f_\psi,1)\)，得
+ \[
+ -i\sqrt3\,L(f_\psi,1)
+   =I_f(\{1/3,\infty\})-I_f(\{-1/3,\infty\}).
+ \]
+ 经 \(0\) 分段，公共的 \(D\) 相消。边 \(\{0,1/3\}\) 的代表是
+ \(\left(\begin{smallmatrix}1&0\\3&1\end{smallmatrix}\right)\)，底行 \((3:1)=(1:4)\) 对应于 \(B-A\)。另一条边 \(\{-1/3,0\}=B\)，故右侧等于 \(I_f(A)-2I_f(B)\)，从而
+ \[
+ L(f_\psi,1)=\frac{2I_f(B)-I_f(A)}{i\sqrt3}.
+ \]
+ 反射 \(z\mapsto-\bar z\) 交换原来的两条竖线。因 \(a_n(f)\) 都是实数，反射也将带因子 \(2\pi i\) 的积分变为原积分的复共轭，所以两者之差为纯虚数。除以 \(-i\sqrt3\) 后确实是实数。
+\end{solution}

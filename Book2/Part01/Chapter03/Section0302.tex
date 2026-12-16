@@ -1,0 +1,222 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 3.2 Gauss 和与 Jacobi 和
+% 纲要位置：数论计划纲要.md，第 1400 行。
+
+\section{Gauss 和与 Jacobi 和}
+\label{n2:sec:0302}
+
+\hyperref[n2:sec:0301]{上一节}用加法特征表示等式成立的条件。对有限域上的方程 \(x^2+y^2=t\)，也可以先数每个域元素的平方根。在奇特征下，非零元组成的乘法群上，平方映射的核为 \(\{1,-1\}\)，所以非零平方组成指数为 \(2\) 的子群。在这个子群上取 \(1\)，在另一个陪集上取 \(-1\)，就得到二次特征 \(\eta\)。再令 \(\eta(0)=0\)，则每个 \(u\) 都有 \(1+\eta(u)\) 个平方根，包括只有一个平方根的 \(0\)。
+
+\ProseParagraphBreak
+
+例如在 \(\mathbb F_5\) 中，这个特征在 \(1,4\) 上取 \(1\)，在 \(2,3\) 上取 \(-1\)，在 \(0\) 处取 \(0\)。按加法群作 Fourier 变换时，两正两负相消，所以零频率的系数为零。怎样求其余四个频率上的系数？模 \(5\) 的非零频率都可逆，换元后可以归到一个 Gauss 和。正交关系可以算出这个和的模长，确定它的辐角时还要指定所用的复单位根。
+
+% 纲要位置：数论计划纲要.md，第 1402 行。
+\subsection{正交关系与 Gauss 和的模长}
+\label{n2:subsec:0302:01}
+
+设 \(q=p^f\) 为素数幂，\(\psi\) 是 \(\mathbb F_q\) 上的非平凡加法特征。例如可取\cref{n2:prop:trace-characters}中的标准迹特征 \(\psi_1\)。本节将 \(\mathbb F_q^\times\) 上的每个乘法特征在 \(0\) 处的值规定为 \(0\)，包括平凡乘法特征 \(\varepsilon\)。在非零元上，\(\bar\chi(x)=\chi(x)^{-1}\)。
+
+\begin{definition}\label{n2:def:finite-gauss-sum}
+	给定上述 \(\psi\) 及乘法特征 \(\chi\)，称
+	\[
+	 G_\psi(\chi)=\sum_{x\in\mathbb F_q}\chi(x)\psi(x)
+	\]
+	为\term[Gausshe]{Gauss 和}[Gauss sum]\footnote{高斯（Carl Friedrich Gauss，1777--1855），德国数学家，研究了二次互反律与二次指数和。}。对于频率 \(a\in\mathbb F_q\)，记 \(G_\psi(\chi;a)=\sum_x\chi(x)\psi(ax)\)。这里取正号；若 Fourier 系数用 \(\overline{\psi(ax)}\) 作核，相应的和是 \(G_\psi(\chi;-a)\)。
+\end{definition}
+\symidx{\(G_\psi(\chi)\)：有限域上乘法特征的 Gauss 和}
+
+\begin{proposition}\label{n2:prop:finite-gauss-norm}
+	设 \(\psi\) 是 \(\mathbb F_q\) 的非平凡加法特征。对 \(a\ne0\)，有 \(G_\psi(\chi;a)=\bar\chi(a)G_\psi(\chi)\)。若 \(\chi\ne\varepsilon\)，则
+	\[
+	 G_\psi(\chi;0)=0,\qquad |G_\psi(\chi)|=\sqrt q,\qquad
+	 G_\psi(\chi)G_\psi(\bar\chi)=\chi(-1)q .
+	\]
+	若 \(\chi=\varepsilon\)，则 \(G_\psi(\varepsilon;0)=q-1\)，而 \(G_\psi(\varepsilon)=-1\)。
+\end{proposition}
+\begin{proof}
+	当 \(a\ne0\) 时，令 \(u=ax\)，则 \(\chi(x)=\bar\chi(a)\chi(u)\)。当 \(a=0\) 时，加法权恒为 \(1\)，所以只须对乘法群上的 \(\chi\) 求和。为求非平凡 \(\chi\) 的 Gauss 和的模长，先展开模平方。因为在 \(x=0\) 或 \(y=0\) 处乘法权为零，可以用 \(u=x/y\) 合并每一对 \(x,y\) 的乘法特征，得到
+	\[
+	 |G_\psi(\chi)|^2
+	  =\sum_{u\ne0}\chi(u)\sum_{y\ne0}\psi((u-1)y).
+	\]
+	\(u=1\) 时内和为 \(q-1\)。当 \(u\ne1\) 时，乘以 \(u-1\) 置换非零元，内和是 \(\sum_{y\ne0}\psi(y)=-1\)。又因 \(\sum_{u\ne0}\chi(u)=0\)，\(u\ne0,1\) 的各项合计为 \(-\sum_{u\ne0,1}\chi(u)=1\)，所以模平方为 \(q\)。取共轭再将 \(x\) 换为 \(-x\)，得 \(\overline{G_\psi(\chi)}=\bar\chi(-1)G_\psi(\bar\chi)\)。因 \(\chi(-1)=\pm1\)，便得乘积公式。若 \(\chi=\varepsilon\)，从 \(\sum_x\psi(x)=0\) 扣去 \(x=0\) 的一项即得 \(G_\psi(\varepsilon)=-1\)。
+\end{proof}
+
+若把素域中的计算移到模合数的剩余类环，频率 \(a\) 即使非零，乘以 \(a\) 也未必能用来换元。下面要问的是，在哪些条件下这些非单位频率上的和会消失。记 \(e_m(u)=\exp(2\pi i u/m)\)。模 \(m\ge2\) 的 Dirichlet 特征是单位群上的特征，在非单位处取零。若对 \(m\) 的每个满足 \(1\le d<m\) 的正因子 \(d\)，都能找到两个模 \(m\) 的单位，它们模 \(d\) 同余却有不同的特征值，就称这个特征为\term[benyuanDirichlettezheng]{本原 Dirichlet 特征}[primitive Dirichlet character]。
+
+\begin{proposition}\label{n2:prop:primitive-gauss-transform}
+	设 \(\chi\) 是模 \(m\ge2\) 的本原 Dirichlet 特征，记 \(\tau(\chi)=\sum_{x\bmod m}\chi(x)e_m(x)\)。对一切整数 \(a\)，有
+	\begin{equation}\label{n2:eq:primitive-gauss-all-frequencies}
+	 \sum_{x\bmod m}\chi(x)e_m(ax)=\bar\chi(a)\tau(\chi),
+	 \qquad |\tau(\chi)|=\sqrt m .
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	记左侧的和为 \(T(a)=\widehat\chi(-a)\)。若 \(a\) 是模 \(m\) 的单位，以 \(ax\) 作新变量即可。若 \(h=\gcd(a,m)>1\)，令 \(d=m/h\)。由本原性，可取两个模 \(m\) 的单位 \(u,v\)，使得 \(u\equiv v\pmod d\) 而 \(\chi(u)\ne\chi(v)\)。令 \(b=uv^{-1}\bmod m\)，则 \(b\equiv1\pmod d\)，\(\chi(b)\ne1\)。因 \(h\mid a\)，有 \(m=hd\mid a(b-1)\)，所以把 \(x\) 换成 \(bx\) 不改变指数因子，却把特征值乘以 \(\chi(b)\)。因此 \(T(a)=\chi(b)T(a)\)，只能有 \(T(a)=0\)。这个论证也包括 \(a=0\)，此时 \(d=1\)。
+
+	对所有 \(a\bmod m\) 合计 \(|T(a)|^2\)。展开后对 \(a\) 求和，正交关系只留下 \(x=y\) 的项，得到 \(m\sum_x|\chi(x)|^2=m\varphi(m)\)。另一方面，刚证明的公式给出 \(\sum_a|T(a)|^2=|\tau(\chi)|^2\varphi(m)\)。比较两式，约去 \(\varphi(m)\) 即得模长。
+\end{proof}
+
+例如模 \(4\) 的非平凡特征在 \(1,3\) 处的值为 \(1,-1\)。这两个单位模 \(1\) 和模 \(2\) 都同余，所以该特征本原，且 \(\tau(\chi)=i-(-i)=2i\)。偶数频率处两项相消。这正是把带特征的周期权带入 Poisson 求和时需要的消失，见\secref{n2:sec:0503}。有限域的模长及模整数的本原性条件也见\cite[定理~2.2、引理~3.10、定理~3.12]{Conrad-Gauss-Jacobi}。
+
+% 纲要位置：数论计划纲要.md，第 1403 行。
+\subsection{Jacobi 和的缩放公式}
+\label{n2:subsec:0302:02}
+
+回到奇特征下的方程 \(x^2+y^2=t\)。固定 \(u=x^2\)，则满足 \(y^2=t-u\) 的 \(y\) 有 \(1+\eta(t-u)\) 个。把这个数乘以 \(1+\eta(u)\) 再对 \(u\) 求和，就要算 \(\sum_u\eta(u)\eta(t-u)\)。设 \(\chi,\lambda\) 为 \(\mathbb F_q^\times\) 的乘法特征，仍在零处取零。称
+\[
+ J(\chi,\lambda)=\sum_{x\in\mathbb F_q}\chi(x)\lambda(1-x)
+\]
+为\term[Jacobihe]{Jacobi 和}[Jacobi sum]\footnote{雅可比（Carl Gustav Jacob Jacobi，1804--1851），德国数学家，研究椭圆函数及分圆问题中的特征和。}。
+\symidx{\(J(\chi,\lambda)\)：两个乘法特征的 Jacobi 和}
+记 \(J_t(\chi,\lambda)=\sum_x\chi(x)\lambda(t-x)\)。取 \(y=t-x\) 可交换两个特征。\(t\ne0\) 时令 \(x=tu\)，\(t=0\) 时直接将 \(\lambda(-x)\) 拆开，分别得到
+\begin{equation}\label{n2:eq:jacobi-fibers}
+ \begin{aligned}
+ J_t(\chi,\lambda)&=(\chi\lambda)(t)J(\chi,\lambda) &&(t\ne0),\\
+ J_0(\chi,\lambda)&=\lambda(-1)\sum_{x\ne0}(\chi\lambda)(x).
+ \end{aligned}
+\end{equation}
+第二行在 \(\chi\lambda\ne\varepsilon\) 时消失，在 \(\chi\lambda=\varepsilon\) 时等于 \((q-1)\lambda(-1)\)。
+
+\begin{example}\label{n2:exm:quartic-jacobi-five}
+	在 \(\mathbb F_5^\times\) 中，\(2^0,2^1,2^2,2^3\) 依次为 \(1,2,4,3\)，因此规定 \(\chi(2)=i\) 就确定了一个四阶特征。在 \(1,2,3,4\) 上，其值依次为 \(1,i,-i,-1\)。取这个特征是为了看一个 \(\chi^2\) 仍非平凡的例子。求 \(J(\chi,\chi)\) 时，\(x=0,1\) 的项为零。\(x=2,3,4\) 时，\(1-x\) 分别等于 \(4,3,2\)，因此特征的乘积依次为 \(-i,-1,-i\)。相加得到 \(J(\chi,\chi)=-1-2i\)，模为 \(\sqrt5\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1404 行。
+\subsection{Gauss—Jacobi 乘积公式}
+\label{n2:subsec:0302:03}
+
+将两个 Gauss 和相乘时，加法特征的两个因子合成 \(\psi(x+y)\)。若先对固定 \(x+y=t\) 的点求和，剩下的乘法权正好组成\hyperref[n2:subsec:0302:02]{上一小节}的 \(J_t\)。
+
+\begin{proposition}[Gauss--Jacobi 乘积公式]\label{n2:prop:gauss-jacobi-product}
+	设 \(\psi\) 是 \(\mathbb F_q\) 的非平凡加法特征。若乘法特征 \(\chi,\lambda\) 的乘积非平凡，则
+	\[
+	 G_\psi(\chi)G_\psi(\lambda)=J(\chi,\lambda)G_\psi(\chi\lambda).
+	\]
+	若 \(\chi,\lambda,\chi\lambda\) 均非平凡，则 \(|J(\chi,\lambda)|=\sqrt q\)。
+\end{proposition}
+\begin{proof}
+	展开左边，得到各对 \((x,y)\) 的贡献 \(\chi(x)\lambda(y)\psi(x+y)\)。按 \(t=x+y\) 分组后，总和等于 \(\sum_t J_t(\chi,\lambda)\psi(t)\)。由式\eqref{n2:eq:jacobi-fibers}，零纤维没有贡献，其余 \(t\) 的和恰为右端。若三个特征都非平凡，三个 Gauss 和的模均为 \(\sqrt q\)。对等式两边取绝对值并除以 \(\sqrt q\)，即得最后的断言。
+\end{proof}
+
+例如在\cref{n2:exm:quartic-jacobi-five}中 \(\chi^2\) 是二次特征，故 \(G_\psi(\chi)^2=(-1-2i)G_\psi(\chi^2)\)。乘积公式中出现的相位保留了仅从 \(|G_\psi(\chi)|\) 看不到的信息。
+
+% 纲要位置：数论计划纲要.md，第 1405 行。
+\subsection{Jacobi 和的退化情形}
+\label{n2:subsec:0302:04}
+
+若 \(\chi\lambda=\varepsilon\)，式\eqref{n2:eq:jacobi-fibers}中的零纤维给出额外的一项。下面列出所有含平凡特征或乘积平凡的值。对任意非平凡 \(\chi\)，有
+\begin{equation}\label{n2:eq:degenerate-jacobi}
+ J(\varepsilon,\varepsilon)=q-2,\qquad
+ J(\chi,\varepsilon)=J(\varepsilon,\chi)=-1,\qquad
+ J(\chi,\bar\chi)=-\chi(-1).
+\end{equation}
+第一式数出 \(x\ne0,1\) 的元素。第二式是非平凡特征在乘法群上的和扣去 \(\chi(1)=1\)。为证第三式，在 \(x\ne1\) 时令 \(u=x/(1-x)\)，得到从 \(\mathbb F_q\setminus\{1\}\) 到 \(\mathbb F_q\setminus\{-1\}\) 的双射，逆变换为 \(x=u/(1+u)\)。于是 \(J(\chi,\bar\chi)=\sum_{u\ne-1}\chi(u)=-\chi(-1)\)。这里 \(x=0\) 及 \(u=0\) 两侧贡献均为零。
+
+\ProseParagraphBreak
+
+这些等式采用与\cite[定理~2.4、2.6]{Conrad-Gauss-Jacobi}相同的零处约定。例如当 \(\lambda=\bar\chi\) 且 \(\chi\ne\varepsilon\) 时，直接将 \(J(\chi,\bar\chi)G_\psi(\varepsilon)\) 与零纤维 \((q-1)\chi(-1)\) 相加，正好得到 \(\chi(-1)q\)，与\cref{n2:prop:finite-gauss-norm}一致。
+
+% 纲要位置：数论计划纲要.md，第 1406 行。
+\subsection{二次 Gauss 和的平方}
+\label{n2:subsec:0302:05}
+
+要算出节首二次特征的全部 Fourier 系数，只需求出一个 Gauss 和。设 \(p\) 为奇素数，取复单位根 \(\zeta=\exp(2\pi i/p)\)。记 \(\eta\) 为 \(\mathbb F_p^\times\) 的二次特征，故 \(\eta(x)\) 在非零平方上为 \(1\)，在非平方上为 \(-1\)。令
+\[
+ g_p=\sum_{x\in\mathbb F_p}\eta(x)\zeta^x .
+\]
+这里指数取正号，所以 \(g_p=\widehat\eta(-1)\)。对 \(\sum_x\zeta^{x^2}\) 按 \(u=x^2\) 分组，每个 \(u\) 的系数为 \(1+\eta(u)\)，在 \(u=0\) 时也成立。由于 \(\sum_u\zeta^u=0\)，留下的和就是 \(g_p\)。在\cref{n2:prop:finite-gauss-norm}中取 \(\chi=\eta=\bar\eta\)，得 \(g_p^2=\eta(-1)p\)。\(\mathbb F_p^\times\) 为循环群，故 \(\eta(-1)=(-1)^{(p-1)/2}\)。第一卷第~9.3.4~小节用这个平方式证明 \(g_p\) 生成 \(p\) 次分圆域的二次子域。这里已经选定了复单位根 \(\zeta\)，接下来还要辨明 \(g_p\) 是两个平方根中的哪一个。
+
+\ProseParagraphBreak
+
+换取另一个本原 \(p\) 次单位根 \(\zeta^b\)（\(p\nmid b\)），所得值为 \(\eta(b)g_p\)。特别地，若 Fourier 核选作 \(\zeta^{-x}\)，就要额外乘 \(\eta(-1)\)。在 \(p=3\) 时，直接算得 \(g_3=\zeta-\zeta^2=i\sqrt3\)，把指数的符号反过来则为 \(-i\sqrt3\)。
+
+% 纲要位置：数论计划纲要.md，第 1407 行。
+\subsection{二次 Gauss 和的精确求值}
+\label{n2:subsec:0302:06}
+
+\begin{theorem}\label{n2:thm:quadratic-gauss-sign}
+	设 \(p\) 是奇素数，\(\zeta=\exp(2\pi i/p)\)。在正实平方根 \(\sqrt p\) 的约定下，
+	\[
+	 \sum_{x=0}^{p-1}\zeta^{x^2}=
+	 \begin{cases}\sqrt p,& p\equiv1\pmod4,\\
+	 i\sqrt p,& p\equiv3\pmod4.\end{cases}
+	\]
+\end{theorem}
+\begin{proof}
+	取矩阵 \(U=p^{-1/2}(\zeta^{jk})_{0\le j,k<p}\)，它的迹为 \(g_p/\sqrt p\)。正交关系给出 \(U^*U=I\)，且 \(U^2\) 将坐标 \(x_j\) 换成 \(x_{-j}\)（下标模 \(p\)）。因此 \(U\) 是可对角化的酉矩阵，且 \(U^4=I\)。在偶子空间 \(x_{-j}=x_j\) 上，\(U^2=I\)，所以 \(U\) 的特征值只可能是 \(1,-1\)。在奇子空间 \(x_{-j}=-x_j\) 上，\(U^2=-I\)，所以 \(U\) 的特征值只可能是 \(i,-i\)。下标 \(0\) 固定，其余下标两两配对，故这两组特征值的总重数分别为 \((p+1)/2\) 和 \((p-1)/2\)。
+
+	迹的平方已经求出。每选定一个迹的符号，就能根据偶、奇子空间的维数确定四种特征值的重数，进而算出它们的乘积。因此只须独立算出行列式，就能辨认正确的符号。按幂次行列式的乘积公式，
+	\[
+	 \det U=p^{-p/2}\prod_{0\le j<k<p}(\zeta^k-\zeta^j),\qquad
+	 \zeta^k-\zeta^j=2i\,e^{\pi i(j+k)/p}\sin\frac{\pi(k-j)}p .
+	\]
+	每个正弦均为正。每个下标在 \(p-1\) 对中出现，所以 \(\sum_{j<k}(j+k)=p(p-1)^2/2\)。由于 \((p-1)^2/2\) 是偶数，指数因子 \(e^{\pi i(j+k)/p}\) 的总积为 \(1\)。再用 \(|\det U|=1\)，得到
+	\[
+	 \det U=i^{p(p-1)/2}.
+	\]
+	这个行列式计算也见\cite[作者稿第~2、3~节，引理~3.1]{Murty-Quadratic-Reciprocity-Linear}，该文的矩阵是 \(\sqrt p\,U\)。
+
+	若 \(p=4m+1\)，迹为 \(1\) 或 \(-1\)，故 \(i,-i\) 各有 \(m\) 个，乘积为 \(1\)。设 \(-1\) 的重数为 \(b\)，则 \(1\) 的重数为 \(2m+1-b\)。欲使迹为 \(\pm1\)，须有 \(b=m\) 或 \(m+1\)。行列式是 \((-1)^b=i^{p(p-1)/2}=(-1)^m\)，故 \(b=m\)，迹为 \(1\)。
+
+	若 \(p=4m+3\)，迹为 \(i\) 或 \(-i\)，故 \(1,-1\) 各有 \(m+1\) 个，乘积为 \((-1)^{m+1}\)。余下 \(2m+1\) 个特征值中，\(i,-i\) 的重数差为 \(1\) 或 \(-1\)。把成对的 \(i,-i\) 删去，每对的乘积为 \(1\)，剩下的一个既等于这部分的乘积，也等于迹。因 \(i^{p(p-1)/2}=(-1)^{m+1}i\)，比较行列式得到迹为 \(i\)。两种情形分别乘回 \(\sqrt p\)，即得结论。
+\end{proof}
+
+若把素域换成 \(\mathbb F_{p^f}\)，标准加法特征要通过迹来定义。对平方值取迹便得到一个二次型。选用迹配对的一组正交基后，求和可以分成 \(f\) 个素域上的二次 Gauss 和。它们的模长已经知道，符号由迹配对的判别式决定。
+
+\begin{corollary}\label{n2:cor:quadratic-gauss-trace-lift}
+	设 \(q=p^f\)，其中 \(p\) 为奇素数。取 \(\psi(x)=\exp(2\pi i\operatorname{Tr}_{\mathbb F_q/\mathbb F_p}(x)/p)\) 及 \(\mathbb F_q^\times\) 的二次特征 \(\eta_q\)。则
+	\[
+	 G_\psi(\eta_q)=(-1)^{f-1}g_p^{\,f}.
+	\]
+\end{corollary}
+\begin{proof}
+	和素域的情形一样，按平方值分组得 \(G_\psi(\eta_q)=\sum_x\psi(x^2)\)。在 \(\mathbb F_q\) 上考虑对称双线性型 \(B(x,y)=\operatorname{Tr}(xy)\)，这里把 \(\mathbb F_q\) 看作 \(\mathbb F_p\) 上的 \(f\) 维空间。迹映射非零，而乘非零 \(x\) 是双射，所以 \(B\) 非退化。可取一组正交基 \(b_1,\ldots,b_f\)：只要空间非零，其中必有 \(B(v,v)\ne0\) 的向量，否则由 \(2B(v,w)=B(v+w,v+w)-B(v,v)-B(w,w)\) 将得到 \(B=0\)。分出 \(\mathbb F_p v\) 后在非退化的正交补中继续即可。
+
+	置 \(\delta_j=B(b_j,b_j)\)，并用 \(\eta_p\) 表示素域的二次特征。若 \(x=\sum_j u_j b_j\)，则 \(\operatorname{Tr}(x^2)=\sum_j\delta_j u_j^2\)。按各坐标独立求和，得
+	\[
+	 \sum_x\psi(x^2)
+	  =\prod_{j=1}^f\sum_{u\in\mathbb F_p}\zeta^{\delta_j u^2}
+	  =\eta_p\Bigl(\prod_j\delta_j\Bigr)g_p^{\,f}.
+	\]
+	第二个等号用了非零频率下的换元公式。为求剩下的符号，令 \(C=(b_j^{p^i})_{0\le i<f,\,1\le j\le f}\)。矩阵 \(C^{\mathsf T}C\) 的 \((j,k)\) 元是 \(\sum_i(b_jb_k)^{p^i}=\operatorname{Tr}(b_jb_k)\)。由于所取的是正交基，这正是对角矩阵 \(\operatorname{diag}(\delta_1,\ldots,\delta_f)\)。故 \(D=\det C\ne0\)，且 \(D^2=\prod_j\delta_j\in\mathbb F_p^\times\)。对矩阵元素取 \(p\) 次幂会把各行循环移一位，从而 \(D^p=(-1)^{f-1}D\)。因此 \(\eta_p(D^2)=(D^2)^{(p-1)/2}=(-1)^{f-1}\)，这里把 \(\mathbb F_p\) 中的两个符号视为复数 \(\pm1\)。
+\end{proof}
+
+例如在 \(\mathbb F_{25}\) 上用标准迹特征得到 \(-g_5^2=-5\)。虽有 \(25\equiv1\bmod4\)，扩域的相位仍须计入迹配对带来的符号。
+
+% 纲要位置：数论计划纲要.md，第 1408 行。
+\subsection{对角方程的点数}
+\label{n2:subsec:0302:07}
+
+回到章首的方程 \(x^2+y^2=t\)。若把两个平方项分别乘上非零系数 \(a,b\)，解数怎样改变？先固定 \(u=ax^2\)，再分别数 \(ax^2=u\) 和 \(by^2=t-u\) 的解。将两个根数相乘再对 \(u\) 求和，便遇到 \(J_t\)。
+
+\begin{proposition}\label{n2:prop:diagonal-binary-count}
+	设 \(q\) 为奇素数幂，\(\eta\) 是 \(\mathbb F_q^\times\) 的二次特征，\(a,b\in\mathbb F_q^\times\)。记 \(N(t)\) 为 \(ax^2+by^2=t\) 在 \(\mathbb F_q^2\) 中的解数。则
+	\[
+	 N(t)=\begin{cases}
+	  q-\eta(-ab),&t\ne0,\\
+	  q+(q-1)\eta(-ab),&t=0 .
+	 \end{cases}
+	\]
+\end{proposition}
+\begin{proof}
+	固定 \(u=ax^2\)，相应的 \(x,y\) 个数分别为 \(1+\eta(u/a)\) 与 \(1+\eta((t-u)/b)\)。对 \(u\) 求和，常数项给 \(q\)，两个只含一个特征的和均消失，剩下 \(\eta(ab)J_t(\eta,\eta)\)。当 \(t\ne0\) 时，由式\eqref{n2:eq:jacobi-fibers}与\eqref{n2:eq:degenerate-jacobi}，这项等于 \(-\eta(ab)\eta(-1)\)。当 \(t=0\) 时，零纤维的贡献为 \((q-1)\eta(ab)\eta(-1)\)，即得两式。
+\end{proof}
+
+\begin{example}\label{n2:exm:diagonal-five}
+	仍在章首的 \(\mathbb F_5\) 上，把 \(y^2\) 的系数改成 \(2\)，使 \(-ab=-2\) 为非平方。命题给出 \(N(1)=6,\ N(0)=1\)。逐项核对 \(x^2+2y^2=1\) 时，\(y=0\) 给出 \(x=\pm1\)，\(y=\pm1\) 各给出 \(x=\pm2\)，而 \(y=\pm2\) 要求 \(x^2=3\)，没有解。对右端 \(0\)，若 \(y\ne0\)，则 \((x/y)^2=-2\) 无解。若 \(y=0\)，则 \(x=0\)。因此只有原点满足方程。
+\end{example}
+
+对正整数 \(d\)，记 \(X_d=\{\chi:\chi^d=\varepsilon\}\)，其中 \(\chi\) 遍历 \(\mathbb F_q^\times\) 的乘法特征。幂映射 \(z\mapsto z^d\) 在每个 \(u\in\mathbb F_q\) 上的原像数为
+\[
+ 1+\sum_{\substack{\chi\in X_d\\\chi\ne\varepsilon}}\chi(u).
+\]
+在 \(u=0\) 处两边均为 \(1\)。对 \(u\ne0\)，在循环群 \(\mathbb F_q^\times\) 中取生成元 \(g\)，写 \(u=g^j\)。令 \(h=\gcd(d,q-1)\)。当 \(\chi\) 遍历 \(X_d\) 时，\(\chi(g)\) 遍历所有同时为 \(d\) 次和 \(q-1\) 次单位根的复数，即全部 \(h\) 次单位根。因此右端成为 \(\sum_{k=0}^{h-1}\exp(2\pi i kj/h)\)，恰在 \(h\mid j\) 时等于 \(h\)，其余为零。这也正是线性同余 \(d\ell\equiv j\bmod(q-1)\) 的解数。对任意正整数 \(r\)，数 \(ax^d+by^r=t\) 的解时同样可以先固定 \(u=ax^d\)。两个原像数的乘积求和后得到
+\[
+ q+\sum_{\substack{\chi\in X_d,\ \chi\ne\varepsilon\\
+                     \lambda\in X_r,\ \lambda\ne\varepsilon}}
+       \bar\chi(a)\bar\lambda(b)J_t(\chi,\lambda)
+ \qquad(a,b\ne0).
+\]
+当 \(t=0\) 时，由式\eqref{n2:eq:jacobi-fibers}，上式的特征和中只有 \(\chi\lambda=\varepsilon\) 的项可能非零。若 \(t\ne0\)，\(J_t\) 与 \(J\) 只差一个模为 \(1\) 的因子。在所求和的非平凡特征对中，若 \(\chi\lambda\ne\varepsilon\)，则 \(|J_t|=\sqrt q\)；若 \(\lambda=\bar\chi\)，将式\eqref{n2:eq:degenerate-jacobi}代入即可算出 \(J_t\)。

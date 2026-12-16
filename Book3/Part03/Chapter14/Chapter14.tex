@@ -1,0 +1,119 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第14章　Brauer 群与局部—整体障碍
+
+\chapter[Brauer 群与局部—整体障碍]{\mbox{Brauer 群}\allowbreak\mbox{与局部—整体障碍}}
+\label{n3:ch:14}
+\BookChapterNumber{n3:ch:14}
+
+\begin{chapterabstract}
+有的方程在实数域和每个 \(p\) 进域上都有解，在有理数域上却没有解。要判断各处选出的解能否来自同一个有理点，可以在簇上取一个 Brauer 类。在每个局部点处取它的值，再把所得中心单代数的局部不变量相加。对有理点的对角像，整体互反律要求这个和为零。本章在一张圆锥曲线丛上逐处计算，证明无论怎样选取局部点，这个和都非零，因而曲面上没有有理点。随后用挠子下降检验更多条件，最后在选读节用局部求和构造椭圆曲线的 Cassels--Tate 配对。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从矩阵代数的黏合数据写出 Brauer 类，并由余维一处的剩余判断一个四元数类能否延拓。
+ \item 说明局部求值为何只在有限多个位置有贡献，利用整体互反律证明有理点的正交性。
+ \item 在一张具体曲面上分别求局部点和局部不变量，判断是否存在有理点。
+ \item 用挠子的扭曲比较下降条件，并在选读节中用二元四次式给出的两条二覆盖计算 Cassels--Tate 配对。
+\end{itemize}
+\end{learninggoals}
+
+固定 \(c\in\mathbb Q\)，若 \(y^2+z^2=c\) 在每个完备化上都有解，它就有有理数解。当 \(c=0\) 时直接取零解。当 \(c\ne0\) 时，对非退化二次型 \(Y^2+Z^2-cW^2\) 用第一卷定理~22.3.3，便得到一个非平凡有理零点。这个点必有 \(W\ne0\)，除以 \(W^2\) 即得结论。若右端还含有一个未知数 \(x\)，各处可以各选一个 \(x\) 来求解。但要找有理点，就得使同一个有理数 \(x\) 在所有位置都通过检验。
+
+\ProseParagraphBreak
+
+本章考察 \(y^2+z^2=(x^2-2)(3-x^2)\)。在实数域上，让 \(x^2\) 取到二与三之间，就能使乘积为正。例如 \(x=3/2\) 时两因子分别是 \(1/4,3/4\)，右端为 \(3/16\)。在二进域上，取 \(x=0\) 将右端化成 \(-6\)，再令 \(y=1\)，只须给 \(-7\) 开平方。\(-7\) 模八余一，确实是二进平方。这两个解用的 \(x\) 不同。能否重新选取局部解，使所有位置的 \(x\) 都来自同一个有理数？
+
+\ProseParagraphBreak
+
+设在局部域 \(F\) 上求得一个解，且乘积非零。右端是二次代数 \(F[T]/(T^2+1)\) 中 \(y+iz\) 的范数，其中 \(i\) 是 \(T\) 的像。单个因子却未必是范数。可以对单个因子构造一个四元数代数，用它是否分裂来检验。两个因子的和为一，因此一个因子消失时，另一个一定可以用来求值。本章先把域上的 Brauer 类推广到簇上，说明两种写法为何代表同一个类。随后将这个类在各处的局部不变量相加，检查所得和是否满足有理点必须满足的整体互反律。\hyperref[n3:sec:1406]{最后一节}用同样的求和计算\chapref{n3:ch:08}引入的 Cassels--Tate 配对。
+
+\input{Part03/Chapter14/Section1401}
+\input{Part03/Chapter14/Section1402}
+\input{Part03/Chapter14/Section1403}
+\input{Part03/Chapter14/Section1404}
+\input{Part03/Chapter14/Section1405}
+\input{Part03/Chapter14/Section1406}
+
+\begin{chaptersummary}
+要把一个函数域的代数用于检验局部点，先须保证在每个这样的点都能求值。对数域上的光滑整簇，可以查各素除子处的剩余来判断其 Brauer 类是否延拓。延拓后，若原来写下的参数在某个点有零点或极点，可用当地的另一个代表求值。对同一个有理点，各处的值都是数域上同一个类的限制，不变量之和为零。Châtelet 曲面上的算例在两个二次因子间换用代表，证明在任意一族局部点上求得的不变量之和都为 \(1/2\)，因此不可能有有理点。
+
+\ProseParagraphBreak
+
+给定一个挠子，每个有理点都能提升到适当的整体扭曲上。若用的是有限挠子，还可要求提升与扭曲自身的 Brauer 类正交。选读节中，给定椭圆曲线 \(E\) 的一个处处局部平凡的挠子 \(C\)，再取对偶曲线 \(E^\vee\) 的一个处处局部平凡的挠子。后者在 \(C\) 上确定一个 Brauer 类，模常数类唯一。选取代表，把它在局部点上的不变量相加，就得到 Cassels--Tate 配对。\hyperref[n3:ch:15]{下一章}将研究覆盖在有理参数处何时仍然不可约。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:real-conic-constant-kernel}
+设 \(C/\mathbb R\) 为射影圆锥曲线 \(x^2+y^2+z^2=0\)。求 \(\operatorname{Pic}(C)\) 在 \(\operatorname{Pic}(C_{\mathbb C})\simeq\mathbb Z\) 中的像，再求 \(\operatorname{Br}(C)\) 及 \(\operatorname{Br}(\mathbb R)\to\operatorname{Br}(C)\) 的核。
+\end{exercise}
+\begin{solution}
+在 \(\mathbb C\) 上 \(C\) 是射影直线，用次数识别其 Picard 群时，复共轭作用平凡。\(C\) 没有实点，故每个闭点的剩余域都是 \(\mathbb C\)，作为实曲线上的除子有次数二。一条实线丛在泛点处选取非零有理截面，其除子的次数必为偶数。反过来，超平面截线丛的次数为二，取其整数次幂便得到所有偶数。像恰为 \(2\mathbb Z\)。
+
+由式~\eqref{n3:eq:brauer-hs}，\(\mathbb Z/2\mathbb Z\) 正是结构态射的拉回 \(\operatorname{Br}(\mathbb R)\to\operatorname{Br}(C)\) 的核。由于 \(\operatorname{Br}(\mathbb R)\) 本身只有两个元素，它的像为零。再者，\(\operatorname{Br}(C_{\mathbb C})=\operatorname{Br}(\mathbb P^1_{\mathbb C})=0\)，且 \(H^1(\operatorname{Gal}(\mathbb C/\mathbb R),\mathbb Z)=0\)，因为从一个有限群到 \(\mathbb Z\) 的群同态只能为零。再用同一正合列便得 \(\operatorname{Br}(C)=0\)。这也具体辨认出被消去的类是 Hamilton 四元数类。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:quadratic-residue-pullback}
+在 \(\mathbb Q(t)\) 中取四元数类 \(\alpha=(5,t^2-1)\)。求它在 \(\mathbb P^1_{\mathbb Q}\) 各闭点处的剩余。再作代换 \(t=(s+s^{-1})/2\)，求拉回到 \(\mathbb Q(s)\) 的类。
+\end{exercise}
+\begin{solution}
+以 \(t-1,t+1\) 为统一化元的两处，第二个参数各有一阶零点，第一个参数为单位，故剩余都是 \(5\) 的平方类，在 \(\mathbb Q^\times/\mathbb Q^{\times2}\) 中非平凡。在无穷远处 \(t^2-1\) 有二阶极点，剩余为 \(5^{-2}\) 的平方类，因而平凡。其余闭点处两个参数都是单位，剩余也平凡。上述代换使
+\[
+       t^2-1=\left(\frac{s-s^{-1}}{2}\right)^2 .
+\]
+拉回以后第二个参数本身为平方，所以代数分裂。特别地，\(t=1,-1\) 两个纤维分别在 \(s=1,-1\) 处分歧，原先的一阶零点都变成了二阶零点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:nonuniform-adelic-support}
+在 \(\mathbb G_{m,\mathbb Q}\) 上取 \(\alpha=(-1,t)\)。对每个 \(q\equiv3\bmod4\) 的素数，构造一个 adèle 点，使 \(\alpha\) 的局部不变量恰在 \(q\) 处非零。能否对所有 adèle 点同时选定一个有限支集？
+\end{exercise}
+\begin{solution}
+取 \(t_q=q\)，在其余位置均取 \(1\)。除 \(q\) 外，每个有限位置的分量都是单位，因而确为 adèle 点。第二个参数为 \(1\) 的地方类全为零。在 \(q\) 处，\(\mathbb Q_q(i)/\mathbb Q_q\) 是无分歧二次扩张，其范数的赋值必为偶数，故 \(q\) 不是范数，所得四元数类的不变量为 \(1/2\)。这样的素数有无穷多个：若其全为 \(q_1,\ldots,q_r\)，则 \(4q_1\cdots q_r-1\) 至少有一个模四余三的素因子，却不被任何 \(q_i\) 整除。因此没有适用于全体 adèle 点的有限支集。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:conic-family-single-fibre}
+在\secref{n3:sec:1404}的圆锥曲线丛中固定 \(x=3/2\)。确定所得射影圆锥曲线在哪些完备化上无点。
+\end{exercise}
+\begin{solution}
+两个因子的值是 \(1/4,3/4\)。将 \(Y,Z\) 都乘以四作为新坐标后，纤维同构于 \(Y^2+Z^2=3W^2\)。在 \(-1\) 为非平方的位置，\(W=0\) 不可能给出点，因此可在仿射图中检验 \(3\) 是否为范数。在 \(3\) 处，\(\mathbb Q_3(i)/\mathbb Q_3\) 无分歧，而 \(v_3(3)=1\)，故无点。在 \(2\) 处，若有点，就可取一组至少有一个单位的整坐标。若 \(W\) 偶，则模四逼得 \(Y,Z\) 也偶；若 \(W\) 奇，两个平方之和模四不能等于三。因此在 \(2\) 处也无点。
+
+实数域上可取 \(Y=\sqrt3,\ Z=0,\ W=1\)。在其余奇素数处，若 \(-1\) 为平方，则在 \(W=0\) 处已有点；若 \(-1\) 不是平方，则无分歧二次扩张的范数取遍单位，特别能取到 \(3\)。故无点的位置恰为 \(2,3\)。整张曲面在两处都有点，选定的这个有理参数却使同一条纤维在两处都失去局部点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:shift-brauer-class}
+对\secref{n3:sec:1404}中曲面上的类 \(\alpha=(-1,x^2-2)\)，将函数 \(x^2-2\) 改成 \(2-x^2\)。新类能否延拓到整张曲面？它的不变量在哪些位置非零？比较两次计算所得的总和。
+\end{exercise}
+\begin{solution}
+由四元数符号对第二个参数的乘法公式，新类等于 \(\alpha+(-1,-1)\)。常数类可从 \(\operatorname{Spec}\mathbb Q\) 拉回到整张曲面，因此新类也能延拓。常数项在实位置不分裂。在奇素数处，\(-1\) 若为平方就分裂；若为非平方，则它作为单位是无分歧二次扩张的范数，也分裂。由整体互反律，仅余的 \(2\) 进位置的不变量须为 \(1/2\)。原类恰在 \(2\) 处取 \(1/2\)，故新类在 \(2\) 处取零，恰在实处取 \(1/2\)。两次计算的不变量之和相同。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:strong-units-outside-two}
+证明 \(\mathbb G_m/\mathbb Q\) 有弱逼近性质，但在 \(S=\{\infty,2\}\) 之外没有强逼近性质。可在 \(17\) 处指定一个单位剩余类。
+\end{exercise}
+\begin{solution}
+给定有限多个 \(\mathbb Q_v^\times\) 中的目标及开邻域，可以在每个邻域内取一个不含零的加法开球。域的弱逼近定理给出落在这些开球中的有理数，它自动非零。现在要求 \(17\) 处的值模 \(17\) 等于 \(3\)，并要求其余所有奇素数处的值都是单位。这是 \(S\) 外非空的 adèle 开集，例如在 \(17\) 处取 \(3\)，在其余奇素数处取 \(1\)。若一个有理数满足这些条件，它在所有奇素数处的赋值都为零，因此形如 \(\pm2^n\)，\(n\in\mathbb Z\)。模 \(17\) 有 \(2=6^2\)、\(-1=4^2\)，故任何这样的数模 \(17\) 都是平方；但 \(3^8\equiv-1\bmod17\)，所以 \(3\) 不是平方。这个开集没有有理点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:projective-line-finite-descent}
+设 \(K\) 为数域。证明 \(\mathbb P^1_K\) 的每个有限平展覆盖都形如 \(\mathbb P^1_K\times_K T\)，其中 \(T\) 为有限平展 \(K\)-概形。由此求出 \(\mathbb P^1_K\) 的平展 Brauer--Manin 集合。
+\end{exercise}
+\begin{solution}
+先扩域到 \(\bar K\)。在覆盖的每个连通分支 \(D\) 上，记 \(D\to\mathbb P^1_{\bar K}\) 的次数为 \(d\)。\(D\) 是光滑射影曲线，覆盖无分歧，故\cref{n3:thm:curve-hurwitz}给出 \(2g(D)-2=-2d\)。左边至少为 \(-2\)，而有限平展覆盖的每个非空分支都满射，所以 \(d=1\)。次数一的有限平展态射是同构。因此几何覆盖是若干份射影直线的不交并。其在基底上的自同构只能置换各份；在每份上，与投影交换的同构已被投影唯一确定。Galois 作用由此只在分支集合上留下一个有限的置换作用。这个有限 Galois 集对应于有限平展概形 \(T/K\)，下降后即得所求乘积。
+
+若原覆盖还是有限群概形 \(G\) 的挠子，则在 \(\bar K\) 上每个群元素只能置换各份射影直线，且该置换作用与 Galois 作用相容，所以群作用下降到 \(T\) 上。取任一 \(K\)-有理底点的纤维可知 \(T\) 本身为 \(G\)-挠子。用 \(T\) 扭曲后，恒等同构 \(\mathrm{id}_T\) 给出一个定义在整个底簇上的截面 \(s\)。由\cref{n3:exm:brauer-projective-line}，射影直线上的 Brauer 类全部为常数，所以任一 adèle 点 \(P\) 都与该群正交。对扭曲上的任意类 \(\beta\)，在 \(s(P)\) 上的求值等于 \(s^*\beta\) 在 \(P\) 上的求值，因而总和为零。对每个有限挠子都能这样提升 \(P\)，故平展 Brauer--Manin 集合就是 \(\mathbb P^1(\mathbb A_K)\) 全体。
+\end{solution}
+
+\begin{optionalexercise}\label{n3:ex:ct-layer-order-four}
+设有限群 \(M=(\mathbb Z/4\mathbb Z)^2\oplus(\mathbb Z/2\mathbb Z)^2\)，将其元素写成 \((a,b,c,d)\)。取 \(\mathbb Q/\mathbb Z\) 值配对
+\[
+ [(a,b,c,d),(a',b',c',d')]
+  =\frac{ab'-ba'}4+\frac{cd'-dc'}2 .
+\]
+证明它完美且交替，求它限制在 \(M[2]\times M[2]\) 时的根基。若这是一个有限 Tate--Shafarevich 群上的配对，哪些二挠类能在群中二等分？
+\end{optionalexercise}
+\begin{solution}
+更改各坐标的整数代表只改变右端一个整数。互换两个变量时变号，两个变量取同一个元素时两个分子都为零，故它交替。若某元素与四个标准基元都配成零，依次得到 \(b/4,a/4,d/2,c/2\) 均为整数，因此该元素为零。有限群与其特征群同阶，所诱导的单射就是同构。
+
+在 \(M[2]\) 中 \(a,b\) 都是偶数，所以第一项恒为整数。第二项在最后两个坐标上仍完美，根基因而恰为 \(\{(2i,2j,0,0):i,j\in\{0,1\}\}\)。这些类各有一个二分点 \((i,j,0,0)\)，其余二挠类至少有一个末坐标非零，而乘二总使末两坐标同时为零。故有限挠层上根基的四个元素恰是能二等分的那些类。
+\end{solution}

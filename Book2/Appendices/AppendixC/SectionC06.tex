@@ -1,0 +1,44 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2718 行。
+\section{Bernstein 块的类型}
+\label{n2:sec:C06}
+
+\hyperref[n2:sec:C05]{上一节}中，平凡表示和 Steinberg 表示属同一个惯性块。两者中只有平凡表示含有非零的 \(K\) 不变向量。换成 Iwahori 子群后，两个表示都有不变向量。这个例子提示我们，选定一个紧开子群和它的一个不可约表示，就有可能判断给定的不可约表示是否属于某个 Bernstein 块。
+
+\ProseParagraphBreak
+
+对于 \(G=\mathrm{GL}_n(F)\) 的一个 Bernstein 块 \(\mathfrak s\)，取紧开子群 \(J'\subset G\) 和 \(J'\) 的不可约平滑复表示 \(\lambda\)。若对 \(G\) 的每个不可约平滑复表示 \(\pi\)，都有
+\begin{equation}\label{n2:eq:appc:type-test}
+ \operatorname{Hom}_{J'}(\lambda,\pi|_{J'})\ne0
+ \quad\Longleftrightarrow\quad
+ \pi\text{ 的惯性支撑为 }\mathfrak s ,
+\end{equation}
+ 则称 \((J',\lambda)\) 是 \(\mathfrak s\) 的一个\term[fenkuaideleixing]{类型}[type]。左端的同态若非零，由 \(\lambda\) 的不可约性，它的像便是限制表示中一份同构于 \(\lambda\) 的子表示。当 \(\lambda=1\) 时，将同态在 \(1\in\mathbb C\) 处求值，就把这个空间辨认为 \(\pi^{J'}\)。定义及下文的 Iwahori 类型见\cite[第~3.2~节，定义~3.4 及其后的例]{Fintzen-Reduction}。
+
+\ProseParagraphBreak
+
+在 \(F^\times\) 中，\((\mathcal O^\times,\theta)\) 就是\cref{n2:prop:appc:unit-blocks}中由 \(\theta\) 指定的块的类型。事实上，复特征 \(\chi\) 含有 \(\theta\)，当且仅当 \(\chi|_{\mathcal O^\times}=\theta\)，而这个条件让 \(\chi(\varpi)\) 可以任取非零复数。例如取 \(F=\mathbb Q_5\)，令 \(\theta\) 为 \(\mathbb F_5^\times\) 上的非平凡二次特征在 \(\mathbb Z_5^\times\) 上的提升。若 \(\chi\) 延拓 \(\theta\)，则 \(\chi(2)=-1\)，所以没有非零向量被整个单位群固定；但 \(\operatorname{Hom}_{\mathbb Z_5^\times}(\theta,\chi)\) 有一维。把子群缩到 \(1+5\mathbb Z_5\)，无论取这个 \(\chi\) 还是取平凡特征，整条表示直线都被固定。缩小子群后，两个不同的块在这次检验中给出了相同的答案。
+
+\ProseParagraphBreak
+
+ 回到 \(G=\mathrm{GL}_2(F)\)。Iwahori 类型定理说，\secref{n2:sec:C04}中的 \((J,1)\) 是 \(\mathfrak s=[T,1]_G\) 的类型，\(T\) 为对角子群。为什么这个块里的每个不可约表示都含有非零的 \(J\) 不变向量？按超尖支撑的定义，每个这样的表示都嵌入某个无分歧主系列。主系列不可约时，紧模型中的常值函数已是 \(K\) 不变向量。若它可约，由\cref{n2:thm:2802:reducible}及式~\eqref{n2:eq:2802:series}，其组成因子为同一无分歧行列式特征扭曲下的平凡表示和 \(\mathrm{St}\)。这个扭曲在 \(K\) 及 \(J\) 上均平凡。
+
+\ProseParagraphBreak
+
+现在用\secref{n2:sec:C04}的算子 \(H\) 比较这两个组成因子。在平凡表示的 \(J\) 不变直线上，\(H\) 的本征值是 \(JwJ\) 的体积 \(q\)。\(\mathrm{St}^J\) 是\secref{n2:sec:2802}算出的一条直线，因 \(\mathrm{St}^K=0\)，由\cref{n2:prop:appc:iwahori-quadratic}，\(H\) 在这条直线上作用为 \(-1\)。两者虽都有 \(J\) 不变直线，\(H\) 的本征值已经把它们分开。若用 \((K,1)\) 作检验，便会遗漏同一块中的 \(\mathrm{St}\)。
+
+\ProseParagraphBreak
+
+回到 \(G=\mathrm{GL}_n(F)\) 的一般情形。固定一个 Bernstein 块 \(\mathfrak s\) 及其类型 \((J',\lambda)\)。要从类型恢复块中表示之间的同态，还须保留 Hecke 算子的作用。令 \(P\) 为从 \(J'\) 到 \(G\) 的紧诱导表示 \(\mathrm{c\text{-}Ind}_{J'}^G\lambda\)。其中的函数 \(f\) 取值于 \(\lambda\) 的表示空间，局部常值，满足 \(f(jg)=\lambda(j)f(g)\)，且支撑含于有限个陪集 \(J'g\) 的并。群按右平移作用。令 \(A=\operatorname{End}_G(P)\)，以映射的复合作乘法。紧诱导的互反性将 \(\operatorname{Hom}_{J'}(\lambda,\pi|_{J'})\) 辨认为 \(\operatorname{Hom}_G(P,\pi)\)。
+
+\ProseParagraphBreak
+
+设 \(\ell:\lambda\to\pi|_{J'}\) 是一个 \(J'\) 同态。对支撑在 \(J'g\) 上的函数 \(f\)，若 \(f(g)=v\)，就把它送到 \(\pi(g^{-1})\ell(v)\)。改用代表 \(jg\) 时，函数值变为 \(\lambda(j)v\)。因 \(\ell(\lambda(j)v)=\pi(j)\ell(v)\)，新的像仍为 \(\pi(g^{-1})\ell(v)\)。右平移 \(h\) 把支撑移到 \(J'gh^{-1}\)，所以新像是原来的像再作用 \(\pi(h)\) 的结果。对各个陪集线性延拓，就得到所需的 \(G\) 同态。
+
+\ProseParagraphBreak
+
+反过来，给定 \(L\in\operatorname{Hom}_G(P,\pi)\)，令 \(f_v\) 在 \(J'\) 以外为零，在 \(J'\) 上取值 \(f_v(j)=\lambda(j)v\)。按 \(j_0\in J'\) 右平移就把 \(f_v\) 变成 \(f_{\lambda(j_0)v}\)。因此 \(v\mapsto L(f_v)\) 是 \(J'\) 同态。将 \(f_v\) 按 \(g^{-1}\) 右平移，就得到支撑在 \(J'g\) 上且在 \(g\) 处取值为 \(v\) 的函数。这些平移张成 \(P\)，故两个构造互逆。
+
+\ProseParagraphBreak
+
+在 \(\operatorname{Hom}_G(P,\pi)\) 上，\(a\in A\) 以预复合 \(L\mapsto L\circ a\) 从右边作用。类型定理进一步断言，这个函子使整个块等价于含幺右 \(A\) 模范畴\cite[第~3.3~节，事实~3.6、定理~3.7]{Fintzen-Reduction}。因此对同一块中的两个表示，即使两份 \(\operatorname{Hom}_{J'}\) 空间维数相同，仍可通过比较其上的 \(A\) 作用来判断原表示是否同构。

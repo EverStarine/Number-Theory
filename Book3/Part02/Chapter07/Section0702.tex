@@ -1,0 +1,130 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 7.2 高度配对与局部高度
+% 纲要位置：数论计划纲要.md，第 3053 行。
+
+\section{高度配对与局部高度}
+\label{n3:sec:0702}
+
+\hyperref[n3:sec:0701]{上一节}的平行四边形恒等式给出了 \(\widehat h(P+Q)+\widehat h(P-Q)\)。若只求 \(\widehat h(P+Q)\)，还须知道它与 \(\widehat h(P)+\widehat h(Q)\) 相差多少。将这个差除以二，就得到高度配对。本节先证明配对对点群的加法是双线性的，再说明高度为零的点恰是挠点。为看出各位置的贡献，在迭代倍点公式时保留未约分的齐次坐标，并逐处估计这组坐标的范数。
+
+% 纲要位置：数论计划纲要.md，第 3055 行。
+% 纲要条目：双线性化、Northcott 及挠点核
+\subsection{高度配对与挠点}
+\label{n3:subsec:0702:01}
+
+为简化极化公式，暂记 \(q(P)=\widehat h(P)\)。对 \(P,Q\in E(\bar K)\)，定义它们的\term[NeronTategaodupeidui]{Néron--Tate 高度配对}[Néron--Tate height pairing]为
+\begin{equation}\label{n3:eq:elliptic-height-pairing}
+ \langle P,Q\rangle=\tfrac12\bigl(q(P+Q)-q(P)-q(Q)\bigr).
+\end{equation}
+这样取系数，便有 \(\langle P,P\rangle=q(P)\)。
+
+\begin{theorem}\label{n3:thm:height-pairing}
+ 上述配对对称，且对于椭圆曲线的群加法在两个变量上分别可加。设 \(E\) 定义在数域 \(K\) 上。对任意实数 \(H\)，\(E(K)\) 中满足 \(q(P)\le H\) 的点只有有限多个。对任一代数点 \(P\)，有 \(q(P)=0\) 当且仅当 \(P\) 是挠点。配对的核也恰为挠点子群。
+\end{theorem}
+\begin{proof}
+ 对称性可从定义直接读出。固定 \(Q\)，记 \(b(P)=\langle P,Q\rangle\)。分别把平行四边形恒等式用于 \(P+Q,R\) 和 \(P,R\)，相减并代回式~\eqref{n3:eq:elliptic-height-pairing}，得
+ \[
+ b(P+R)+b(P-R)=2b(P).
+ \]
+ 取 \(P=O\)，由 \(b(O)=0\) 得 \(b(-R)=-b(R)\)。再把上式中的 \(P,R\) 交换，将所得两式相加，便有 \(2b(P+R)=2b(P)+2b(R)\)。另一变量的可加性由对称性随即得到。
+
+ 当 \(q(P)\le H\) 时，由式~\eqref{n3:eq:canonical-height-truncation}在 \(j=0\) 处的估计，\(h_x(P)\le 2H+C/3\)。对 \(P\in E(K)\)，横坐标的次数至多为 \([K:\mathbb Q]\)。由\cref{n3:thm:northcott}，可能的横坐标只有有限多个，每个横坐标之上至多有两个点，另外只有一个原点。这就证明了有界高度点的有限性。
+
+ 若 \(mP=O\) 且 \(m\ge1\)，则 \(m^2 q(P)=0\)。反过来，若 \(q(P)=0\)，可以把 \(P\) 的坐标添入 \(K\) 得到一个数域 \(L\)。所有 \(jP\) 都在 \(E(L)\) 中，而且高度为零。由刚证的有限性，必有两个不同的非负整数 \(i,j\) 满足 \(iP=jP\)，故 \(P\) 是挠点。这样的点与任意 \(Q\) 的配对都为零，因为 \(m\langle P,Q\rangle=\langle mP,Q\rangle=0\)。若 \(P\) 与所有点的配对都为零，取 \(Q=P\) 就得 \(q(P)=0\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3056 行。
+% 纲要条目：局部高度与坏位置贡献
+\subsection{典范高度的局部分解}
+\label{n3:subsec:0702:02}
+
+对数域 \(K\) 的位置 \(v\)，沿用\secref{n3:sec:0101}的绝对值和局部次数 \(n_v\)。把式~\eqref{n3:eq:quartic-duplication-lift}中的两个四次式合写为 \(\Phi=(F,G)\)，用 \(\Phi^j\) 表示它与自身复合 \(j\) 次，\(\Phi^0\) 为恒等映射。若迭代时保留齐次坐标，就能在各个有限位置看出约分的影响。记 \(\|(X,Z)\|_v=\max(|X|_v,|Z|_v)\)，取非零向量 \(z=(X,Z)\in K_v^2\)，令
+\[
+ \epsilon_v([z])=\log\|\Phi(z)\|_v-4\log\|z\|_v .
+\]
+四次齐次性说明右端只依赖射影点。\(\Phi\) 没有公共射影零点，故 \(\epsilon_v\) 在紧空间 \(\mathbb P^1(K_v)\) 上连续且有界。取 \(c_v=\sup|\epsilon_v|\)。当 \(v\) 是有限位置、\(A,B\) 在 \(v\) 处为整且 \(\Delta\) 为单位时，可以取 \(c_v=0\)。事实上，此时剩余特征异于二，且 \(f\) 约化后没有重根。取 \(\|z\|_v=1\) 的代表元，\hyperref[n3:sec:0701]{上节}对四次式公共零点的检验在剩余域中仍成立，故 \(\|\Phi(z)\|_v=1\)。除有限多个位置外都满足这些条件。
+
+\begin{theoremdefinition}\label{n3:prop:canonical-height-local-sum}
+ 对 \(P\in E(K_v)\setminus\{O\}\)，定义相对于原点的\term[jubudianfangaodu]{局部典范高度}[canonical local height]
+ \begin{equation}\label{n3:eq:elliptic-local-height-normalized}
+ \lambda_v(P)=\tfrac12\,g_v((x(P),1))-\tfrac1{12}\log|\Delta|_v,
+ \qquad
+ g_v(z)=\lim_{j\to\infty}4^{-j}\log\|\Phi^j(z)\|_v .
+ \end{equation}
+ 这个极限存在。对 \(P\in E(K)\setminus\{O\}\)，有
+ \[
+ \widehat h(P)=\sum_v\frac{n_v}{[K:\mathbb Q]}\lambda_v(P).
+ \]
+ 若 \(v\) 是有限位置，且上述短方程系数在 \(v\) 处为整、判别式为单位，则 \(\lambda_v(P)=\tfrac12\log\max(1,|x(P)|_v)\)。
+\end{theoremdefinition}
+\begin{proof}
+ 逐项相减得
+ \[
+ 4^{-(j+1)}\log\|\Phi^{j+1}(z)\|_v-4^{-j}\log\|\Phi^j(z)\|_v
+ =4^{-(j+1)}\epsilon_v([\Phi^j(z)]) .
+ \]
+ 右端绝对值至多为 \(4^{-(j+1)}c_v\)，所以相邻两项之差的级数绝对收敛，用第 \(j\) 次迭代近似 \(g_v\) 的误差至多为 \(c_v/(3\cdot4^j)\)。若 \(c_v=0\)，则 \(g_v(z)=\log\|z\|_v\)。当短方程的系数在有限位置 \(v\) 为整、判别式为单位时，\(c_v=0\) 且 \(\log|\Delta|_v=0\)，故得所述局部公式。
+
+ 对整体点取 \(z=(x(P),1)\)。\(\Phi^j(z)\) 是 \(\pi(2^jP)\) 的齐次坐标，即使某个 \(2^jP\) 为 \(O\)，这组坐标仍有定义。先排除无穷位置、\(c_v\ne0\) 的位置以及 \(x(P)\) 有分母的位置，其并集是一个与 \(j\) 无关的有限集。在其余有限位置，\(x(P)\) 整，所以 \(\|z\|_v=1\)。又因 \(c_v=0\)，有 \(\log\|\Phi(w)\|_v=4\log\|w\|_v\)，故每一次迭代后的范数仍为一。按绝对射影高度的定义，只在上述有限集内求和即可算出 \(h_x(2^jP)\)，因此可以逐项取极限，得到 \(g_v(z)\) 的加权和的一半就是 \(\widehat h(P)\)。
+ 
+ 再将式~\eqref{n3:eq:elliptic-local-height-normalized}中的判别式项并入局部高度。判别式只在有限多个位置有非零的对数绝对值，而且由乘积公式，\(\sum_v n_v\log|\Delta|_v=0\)，所以加权总和不变。
+\end{proof}
+
+判别式项还能消去局部坐标选取带来的常数。两个短方程之间的坐标替换为 \(x=u^2x'\)、\(y=u^3y'\)，故 \(A=u^4A'\)、\(B=u^6B'\)、\(\Delta=u^{12}\Delta'\)。记 \(U(X,Z)=(u^2X,Z)\)，以 \(\Phi'\) 表示新方程的四次式。逐项代入得 \(\Phi(Uz)=u^6 U\Phi'(z)\)，再迭代一次时，四次齐次性先把原有指数乘四，然后加六。因此迭代 \(j\) 次时标量为 \(u^{6(4^j-1)/3}\)。由于 \(\log\|Uw\|_v-\log\|w\|_v\) 一致有界，除以 \(4^j\) 再取极限，得 \(g_v(Uz)=g'_v(z)+2\log|u|_v\)。于是式~\eqref{n3:eq:elliptic-local-height-normalized}的两项中各有一个 \(\log|u|_v\)，相减后恰好抵消。
+
+\begin{example}\label{n3:exm:local-height-two-torsion}
+ 要查看局部高度怎样相消，可以选整体高度已知为零的挠点。取 \(E:y^2=x^3-x\) 上的二阶点 \(T=(1,0)\)，曲线的判别式为 \(64\)。横坐标的齐次坐标是 \((1,1)\)，代入四次式得 \(\Phi(1,1)=(4,0)\)。以后的每次迭代都将第一坐标取四次幂，第二坐标仍为零。故 \(g_v((1,1))=\tfrac14\log|4|_v\)。代入局部高度公式，得到
+ \[
+ \lambda_2(T)=\tfrac14\log 2,\qquad
+ \lambda_\infty(T)=-\tfrac14\log 2 .
+ \]
+ 各奇素数处的局部高度均为零。这个挠点的整体高度为零，计算中恰是坏素数 \(2\) 与实位置的贡献相消。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3057 行。
+% 纲要条目：正定性、归一化和数值误差
+\subsection{正定性与高度近似}
+\label{n3:subsec:0702:03}
+
+高度配对在除去挠点后还有更强的正定性。设 \(P_1,\ldots,P_r\in E(K)\) 模挠点线性无关，意即它们的任何非零整数线性组合都不是挠点。取矩阵 \(M=(\langle P_i,P_j\rangle)_{i,j}\)。我们要证明 \(M\) 在 \(\mathbb R^r\) 上正定。由双可加性，对整数列向量 \(m\) 有
+\[
+ m^{\mathsf T}Mm=q\Bigl(\sum_i m_iP_i\Bigr)\ge0 .
+\]
+对有理向量清去分母，再由连续性移到实向量，可知 \(M\) 半正定。假设有非零向量 \(w\) 满足 \(w^{\mathsf T}Mw=0\)。把 \(w+tu\) 代入二次型，对任意实数 \(t\) 得非负值。一次项 \(2t\,u^{\mathsf T}Mw\) 只能恒为零，否则取绝对值足够小且符号适当的 \(t\) 就会得到负值。故 \(Mw=0\)。
+
+\ProseParagraphBreak
+
+对每个正整数 \(j\)，将 \(jw\) 的每个坐标舍入到最近的整数，得到向量 \(m_j\)。差 \(m_j-jw\) 落在固定的有界盒子中，而
+\[
+ m_j^{\mathsf T}M m_j=(m_j-jw)^{\mathsf T}M(m_j-jw)
+\]
+有统一上界。由于 \(w\ne0\)，\(m_j\) 中有无穷多个不同的向量，由各点模挠线性无关，它们对应无穷多个不同的 \(K\)-点。这与\cref{n3:thm:height-pairing}的有限性矛盾。对任意两个点 \(P,Q\)，即便它们线性相关，同样从整数系数出发也可知二元式 \(q(P)s^2+2\langle P,Q\rangle st+q(Q)t^2\) 在实数上非负。考察其判别式，再用极化公式，即得
+\[
+ |\langle P,Q\rangle|\le\sqrt{q(P)q(Q)},\qquad
+ \sqrt{q(P+Q)}\le\sqrt{q(P)}+\sqrt{q(Q)} .
+\]
+当 \(q(P)\) 或 \(q(Q)\) 为零时，相应的点是挠点，这两个不等式仍然成立。
+
+\ProseParagraphBreak
+
+计算高度时，若采用式~\eqref{n3:eq:elliptic-local-height-normalized}中各位置的第 \(j\) 次迭代，则 \(\lambda_v\) 的截断误差至多是 \(c_v/(6\cdot4^j)\)。有时点的横坐标有理，可以在整数中直接估计约分量，得到比逐处估计更方便的整体误差界。
+
+\begin{example}\label{n3:exm:quadratic-field-height-interval}
+ 在 \(\mathbb Q(\sqrt6)\) 上的曲线 \(E:y^2=x^3-x\) 上取 \(P=(2,\sqrt6)\)。若用本原整数对 \((a,b)\) 表示一个点的射影横坐标（包括 \([1:0]\)），则其倍点的射影横坐标为
+ \[
+ \bigl[(a^2+b^2)^2:4ab(a^2-b^2)\bigr].
+ \]
+ 两项没有奇素公因子。事实上，若奇素数同时整除两项，它不能整除 \(a\) 或 \(b\)，只能整除 \(a^2-b^2\) 与 \(a^2+b^2\)，因而整除 \(2a^2,2b^2\)，与互素性矛盾。若 \(a,b\) 奇偶性不同，第一项为奇数。若二者均奇，则 \(a^2+b^2\equiv2\pmod8\)，两项的最大公因数恰为 \(4\)。
+
+ 令 \(M_0=\max(|a|,|b|)\)。未约分时，第一项在 \(M_0^4\) 与 \(4M_0^4\) 之间，第二项的绝对值也至多为 \(4M_0^4\)。约去的公因子至多为 \(4\)，所以对这条曲线上射影横坐标属于 \(\mathbb P^1(\mathbb Q)\) 的点，都可在式~\eqref{n3:eq:naive-duplication}中取 \(C=\log4\)。由倍点公式依次得到
+ \[
+ x(2P)=\frac{25}{24},\qquad
+ x(4P)=\frac{(25^2+24^2)^2}{4\cdot25\cdot24(25^2-24^2)}
+      =\frac{1442401}{117600}.
+ \]
+ 每次迭代得到的射影横坐标仍在 \(\mathbb P^1(\mathbb Q)\) 中，因此由式~\eqref{n3:eq:canonical-height-truncation}，
+ \[
+ \left|\widehat h(P)-\frac{\log1442401}{32}\right|\le\frac{\log4}{96}.
+ \]
+ 区间的下端为正，故 \(P\) 的阶无穷。这里高度采用绝对归一化，坐标域 \(\mathbb Q(\sqrt6)\) 的次数已计入各位置的权重。
+\end{example}

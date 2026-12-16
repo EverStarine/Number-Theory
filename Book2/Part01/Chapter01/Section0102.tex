@@ -1,0 +1,98 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 1.2 部分求和与渐近估计
+% 纲要位置：数论计划纲要.md，第 1323 行。
+
+\section{部分求和与渐近估计}
+\label{n2:sec:0102}
+
+记 \(\pi(t)\) 为不超过 \(t\) 的素数个数。在这个计数中，每个素数的权都是 \(1\)。能否只用 \(\pi(t)\) 就把素数 \(p\) 的权换成 \(1/p\)，算出素数倒数的和？
+
+\ProseParagraphBreak
+
+固定 \(x\ge2\)，对每个素数 \(p\le x\) 写 \(1/p=1/x+\int_p^x t^{-2}\,\mathrm{d}t\)。相加时，第一项给出 \(\pi(x)/x\)。在积分中，给定 \(t\in[2,x]\)，恰有 \(p\le t\) 的那些项贡献 \(t^{-2}\)。所以交换求和与积分后，被积函数就是 \(\pi(t)t^{-2}\)。同样的做法也适用于一般的权函数。
+
+% 纲要位置：数论计划纲要.md，第 1325 行。
+\subsection{Abel 部分求和公式}
+\label{n2:subsec:0102:01}
+
+\begin{proposition}[Abel 部分求和公式]\label{n2:prop:abel-summation}
+	设 \(a_n\in\mathbb C\)，对 \(t\ge0\) 记 \(A(t)=\sum_{1\le n\le t}a_n\)。设 \(0\le u<v\)，权函数 \(w:[u,v]\to\mathbb C\) 连续且分段连续可微。则
+	\begin{equation}\label{n2:eq:abel-endpoints}
+		\sum_{u<n\le v}a_n w(n)
+		=A(v)w(v)-A(u)w(u)-\int_u^v A(t)w'(t)\,\mathrm{d}t .
+	\end{equation}
+	若左端改为闭区间求和，且 \(u\) 是正整数，还须在右端加上 \(a_u w(u)\)。
+\end{proposition}
+\begin{proof}
+	对 \(u<n\le v\)，写 \(w(n)=w(v)-\int_n^v w'(t)\,\mathrm{d}t\)。乘以 \(a_n\) 后求和，再交换有限和与积分。在每个 \(t\in[u,v]\) 处，恰有 \(u<n\le t\) 的项参与求和。因此得到
+	\[
+		w(v)\bigl(A(v)-A(u)\bigr)
+		-\int_u^v\bigl(A(t)-A(u)\bigr)w'(t)\,\mathrm{d}t .
+	\]
+	因 \(\int_u^v w'(t)\,\mathrm{d}t=w(v)-w(u)\)，合并两处的 \(A(u)\) 即得原式。区间左端能否再添一项，取决于它是不是求和所遍历的正整数。
+\end{proof}
+
+\termidx[Abelbufenqiuhe]{Abel 部分求和公式}\foreignidx{Abel's summation formula}Abel 部分求和公式\footnote{尼尔斯·亨里克·阿贝尔（Niels Henrik Abel，1802--1829），挪威数学家，研究级数的收敛与椭圆函数。}还有离散形式。若只给整数点上的 \(w_n\)，对整数 \(N\ge1\) 把 \(a_n=A(n)-A(n-1)\) 代入并移动第二项的下标，便得到
+\[
+	\sum_{n=1}^{N}a_n w_n=A(N)w_N+
+	\sum_{n=1}^{N-1} A(n)(w_n-w_{n+1}).
+\]
+
+\begin{example}\label{n2:exm:weighted-prime-endpoints}
+	回到节首的素数倒数和。取 \(w(t)=1/t\)，则对 \(x\ge2\) 有
+	\[
+		\sum_{p\le x}\frac1p=\frac{\pi(x)}x+\int_2^x\frac{\pi(t)}{t^2}\,\mathrm{d}t .
+	\]
+	这里 \(p\) 遍历素数。对 \(x>2\)，在 \((2,x]\) 上应用\eqref{n2:eq:abel-endpoints}会出现下端项 \(-\pi(2)/2=-1/2\)，加回素数 \(2\) 的贡献后它恰好消去。对 \(x=2\)，积分为空，右边也给出 \(1/2\)。
+\end{example}
+
+若手中只有 \(A(t)\) 的估计，还需追踪换权以后误差有多大。设 \(A(t)=M(t)+E(t)\)，其中 \(M\) 连续且分段连续可微。用分部积分把 \(M\) 对应的两个端点项与积分合并为 \(\int_u^v M'(t)w(t)\,\mathrm{d}t\)，便得
+\begin{equation}\label{n2:eq:partial-sum-error}
+	\left|\sum_{u<n\le v}a_nw(n)-\int_u^v M'(t)w(t)\,\mathrm{d}t\right|
+	\le |E(v)w(v)|+|E(u)w(u)|+\int_u^v |E(t)w'(t)|\,\mathrm{d}t .
+\end{equation}
+例如已知 \(|E(t)|\le B\)，而 \(w\) 是非负单调递减的实函数，最后的积分至多为 \(B(w(u)-w(v))\)。总误差于是至多为 \(2Bw(u)\)，这个界不含区间长度。若权函数来回振荡，则仍须计入 \(\int_u^v|w'|\)。
+
+\ProseParagraphBreak
+
+若想说明误差是否比预期的主项小，常用一个较简单的函数来估计它。给定正函数 \(G(x)\)，写 \(F(x)=O(G(x))\)，意指存在常数 \(C>0\) 和 \(x_0\)，使 \(x\ge x_0\) 时 \(|F(x)|\le C G(x)\)。若另有参数 \(q\)，写 \(O_q\) 表示 \(C,x_0\) 可以依赖 \(q\)；要在给定的 \(q\) 范围内得到\term[yizhiguji]{一致估计}[uniform estimate]，就要在这个范围内取同一对 \(C,x_0\)。写 \(F(x)=o(G(x))\) 表示 \(F(x)/G(x)\to0\)，而 \(F(x)\sim G(x)\) 表示比值趋于 \(1\)，即二者\term[jinjindengjia]{渐近等价}[asymptotically equivalent]。\symidx{\(O(G),\,o(G)\)：绝对值由 \(G\) 控制的量、与 \(G\) 之比趋于零的量}
+
+\begin{theoremdefinition}\label{n2:lem:harmonic-remainder}
+	对整数 \(N\ge1\)，令 \(H_N=\sum_{j=1}^N1/j\)。存在常数 \(\gamma\)，使
+	\[
+		0\le H_N-\log N-\gamma\le \frac1N .
+	\]
+	这个极限 \(\gamma=\lim_{N\to\infty}(H_N-\log N)\) 称为\term[Eulerchangshu]{Euler 常数}[Euler's constant]。
+	\symidx{\(\gamma\)：调和和减去自然对数所得的极限}
+\end{theoremdefinition}
+\begin{proof}
+	区间 \([j,j+1]\) 上有 \(1/(j+1)\le1/t\le1/j\)。因此差
+	\[
+		d_j=\frac1j-\int_j^{j+1}\frac{\mathrm{d}t}{t}
+	\]
+	满足 \(0\le d_j\le1/j-1/(j+1)\)。右端级数逐项相消，故 \(\sum_{j\ge1}d_j\) 收敛，记和为 \(\gamma\)。由 \(H_N-\log N=1/N+\sum_{j<N}d_j\)，减去 \(\gamma\) 得 \(1/N-\sum_{j\ge N}d_j\)。尾和介于 \(0\) 和 \(1/N\) 之间，结论随之成立。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1326 行。
+\subsection{平均阶与正常阶}
+\label{n2:subsec:0102:02}
+
+若只知道 \(\sum_{n\le x}f(n)\) 接近 \(x\)，能否说大多数 \(f(n)\) 接近 \(1\)？令 \(f\) 在奇数上取 \(0\)，在偶数上取 \(2\)。这时部分和是 \(2\lfloor x/2\rfloor\)，与 \(x\) 相差不足 \(2\)，却没有一项与 \(1\) 的距离小于 \(1\)。因此，描述部分和与描述大多数项的大小，需要两个不同的概念。
+
+\begin{definition}\label{n2:def:average-normal-order}
+	设 \(f(n)\) 为非负算术函数，\(g(n)>0\) 为比较函数，且 \(\sum_{n\le x}g(n)\to\infty\)。若
+	\(\sum_{n\le x}f(n)\sim\sum_{n\le x}g(n)\)，称 \(g\) 是 \(f\) 的一个\term[pingjunjie]{平均阶}[average order]。对正整数的集合 \(S\)，若 \(\#\{n\le x:n\in S\}/x\) 有极限，就称这个极限为 \(S\) 的\term[ziranmidu]{自然密度}[natural density]。若对每个 \(\varepsilon>0\)，满足 \(|f(n)/g(n)-1|>\varepsilon\) 的正整数集合都有自然密度零，则称 \(g\) 是 \(f\) 的一个\term[zhengchangjie]{正常阶}[normal order]。
+\end{definition}
+
+\begin{example}\label{n2:exm:sparse-spikes}
+	对每个正整数 \(k\)，令 \(f(k^2)=1+k\)，其余整数上令 \(f(n)=1\)。设 \(x\ge1\)，\(m=\lfloor\sqrt{x}\rfloor\)。在不超过 \(x\) 的正整数中，平方数所占的比例为 \(m/\lfloor x\rfloor\)，趋于零，故 \(1\) 是正常阶。但每个 \(k^2\) 比通常的 \(1\) 多贡献 \(k\)。由 \(m=\sqrt x+O(1)\) 得
+	\[
+		\sum_{n\le x}f(n)=\lfloor x\rfloor+\frac{m(m+1)}2
+		=\frac32x+O(\sqrt{x}),
+	\]
+	所以常数 \(3/2\) 是平均阶。在 \(1\le n\le x\) 上，最大值又是 \(1+m\)。在这里，偏离正常阶的下标只占趋于零的比例，但这些项多出的部分足以改变平均阶。
+\end{example}
+
+\begin{example}\label{n2:exm:uniform-multiples}
+	对整数 \(q\ge1\)，\(1\) 到 \(x\) 中 \(q\) 的倍数恰有 \(\lfloor x/q\rfloor\) 个。因此主项 \(x/q\) 的绝对误差小于 \(1\)，对一切 \(q\) 一致。要由此得到渐近等价，需将绝对误差除以 \(x/q\)。例如对任意趋于无穷的 \(h(x)>0\)，在 \(1\le q\le x/h(x)\) 内，相对误差至多 \(1/h(x)\)，一致趋于零。若取 \(x=3m,\ q=2m\)，实际个数恒为 \(1\)，与主项 \(3/2\) 的比值恒为 \(2/3\)。同一个绝对误差界能否给出渐近式，取决于允许主项变得多小。
+\end{example}

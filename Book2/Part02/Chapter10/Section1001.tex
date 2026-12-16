@@ -1,0 +1,147 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 10.1 Dirichlet \(L\) 函数的无零区域与例外零点
+% 纲要位置：数论计划纲要.md，第 1695 行。
+
+\section{Dirichlet \texorpdfstring{\(L\)}{L} 函数的无零区域与例外零点}
+\label{n2:sec:1001}
+
+对任意给定的模数，\cref{n2:thm:pnt-dirichlet-line}已经排除了直线 \(\Re s=1\) 上的零点。若同时考虑许多模数，在这条直线的左边还能留出多宽的无零区域？我们仍用 \(3+4\cos u+\cos(2u)\) 把三个不同高度的对数导数合起来。对非主实特征 \(\chi\)，第三项涉及主特征 \(\chi^2\)，相应的 \(L\) 函数在 \(1\) 处有极点。当 \(t\) 靠近零时，高度 \(2t\) 的这一项可能抵消第二项中零点的贡献。下面把这些贡献分别估计，并跟踪界对本原特征导子的依赖。
+
+% 纲要位置：数论计划纲要.md，第 1697 行。
+\subsection{对数导数的一致局部展开}
+\label{n2:subsec:1001:01}
+
+设 \(\chi\) 是导子为 \(q\) 的本原 Dirichlet 特征。以下把
+\[
+   \ell_q(t)=\log\bigl(q(|t|+3)\bigr)
+\]
+作为衡量导子和高度的共同尺度。由式\eqref{n2:eq:dirichlet-analytic-conductor}，它与 \(\log(2+C(\chi,t))\) 相差一个有界量。下面的局部展开把零点个数与对数导数的误差都控制在这一尺度上。
+
+\begin{lemma}\label{n2:lem:dirichlet-conductor-local}
+ 设 \(\chi\) 是导子 \(q\) 的本原特征，记 \(L(s)=L(s,\chi)\)。对导子 \(1\) 的主特征取 \(L=\zeta\)、\(e=1\)，其余取 \(e=0\)。设 \(t\in\mathbb R\)，\(s_0=2+it\)，\(\mathcal Z_t\) 为 \(|\rho-s_0|\le3/2\) 内的零点，按重数计。则 \(\#\mathcal Z_t\ll\ell_q(t)\)。对 \(s=\sigma+it\)、\(3/4\le\sigma\le5/4\)，在 \(L\) 的零点和极点以外有
+ \begin{equation}\label{n2:eq:dirichlet-conductor-local}
+   \frac{L'}{L}(s)=
+     \sum_{\rho\in\mathcal Z_t}\frac1{s-\rho}
+       -\frac{e}{s-1}+O(\ell_q(t)).
+ \end{equation}
+ 当 \(e=0\) 时略去极点项。这里及下文局部展开中的绝对常数均可有效计算。
+\end{lemma}
+\begin{proof}
+ 写 \(F(w)=(w-1)^eL(w)\)，在 \(w=1\) 处按解析延拓取值。若 \(\chi\) 非主，则 \(\chi(n)\) 在每个完整周期上的和为零，故部分和 \(A(u)=\sum_{n\le u}\chi(n)\) 满足 \(|A(u)|\le q\)。由部分求和，
+ \[
+   L(w)=w\int_1^\infty A(u)u^{-w-1}\,\mathrm du,\qquad \Re w>0 .
+ \]
+ 对主特征，在 \(\Re w>0\) 且 \(w\ne1\) 时，用 \(\lfloor u\rfloor=u-\{u\}\) 得
+ \(\zeta(w)=w/(w-1)-w\int_1^\infty\{u\}u^{-w-1}\,\mathrm du\)。
+ 在 \(|w-s_0|\le7/4\) 上，\(\Re w\ge1/4\)，故两种情形都有 \(|F(w)|\le M=Cq(|t|+3)^2\)。反过来，绝对收敛的倒数级数给出 \(|1/L(s_0)|\le\zeta(2)\)，且 \(|s_0-1|\ge1\)，故 \(|F(s_0)|\ge1/\zeta(2)\)。
+
+ 以 \(s_0\) 为中心，在 \(17/10\) 和 \(7/4\) 之间选一个半径，使圆周上没有零点。在这个圆盘上用 Jensen 公式。半径 \(8/5\) 内的每个零点至少贡献 \(\log(17/16)\)，故这些零点的总数至多为 \(\log(M\zeta(2))/\log(17/16)\)。另取 \(3/2<R<8/5\)，使边界无零点。在 \(|z|<R\) 内为 \(F(s_0+z)\) 的每个零点 \(a\) 除去因子
+ \[
+       b_a(z)=\frac{R(z-a)}{R^2-\bar a z}.
+ \]
+ 所得 \(g(z)\) 无零点，且 \(|g|\le M\)、\(|g(0)|\ge1/\zeta(2)\)，因为各因子在边界上的模为 \(1\)，在盘心的模小于 \(1\)。在盘内取全纯对数 \(H=\log(g/g(0))\)，使 \(H(0)=0\)。于是 \(\Re H\le A=1+\log(M\zeta(2))\)。如在\cref{n2:lem:zeta-local-logder}的证明中，对 \(H/(2A-H)\) 用 Schwarz 引理，在 \(|z|\le11/8\) 上得到 \(|H|\ll A\)；再用半径 \(1/8\) 的圆作 Cauchy 估计，在 \(|z|\le5/4\) 上有 \(|g'/g|\ll A\)。
+
+ 每个 \(b_a'/b_a\) 除 \(1/(z-a)\) 外只剩 \(\bar a/(R^2-\bar a z)=O(1)\)。若 \(3/2<|a|<R\)，则 \(|z-a|\ge1/4\)，也可以把这一项计入误差。将各项相加，误差总计为 \(O(\ell_q(t))\)。由 \(F'/F=L'/L+e/(s-1)\)（\(e=0\) 时略去末项），即得所述展开。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1698 行。
+% 纲要条目：实特征的例外零点
+\subsection{实特征的例外零点}
+\label{n2:subsec:1001:02}
+
+记 \(D_\chi(s)=-L'(s,\chi)/L(s,\chi)\)、\(D(s)=-\zeta'(s)/\zeta(s)\)。设模 \(m\) 的特征 \(\xi\) 由本原特征 \(\xi^*\) 诱导。由式\eqref{n2:eq:induced-l-bad-factors}，两者的负对数导数只在 \(p\mid m\) 的素数幂处可能有不同的系数。在 \(\Re s>1\) 时，对每个这样的 \(p\) 将 \((\log p)p^{-j\Re s}\) 从 \(j=1\) 加到无穷，得到
+\begin{equation}\label{n2:eq:exceptional-bad-local}
+  |D_\xi(s)-D_{\xi^*}(s)|
+   \le\sum_{p\mid m}\frac{\log p}{p^{\Re s}-1}\le\log m .
+\end{equation}
+最后一步用了 \(p^{\Re s}-1\ge1\) 和 \(\prod_{p\mid m}p\le m\)。这样，即使 \(\chi^2\) 失去本原性，仍可对诱导它的本原特征使用局部展开。
+
+\begin{theoremdefinition}\label{n2:thm:dirichlet-conductor-region}
+ 存在有效绝对常数 \(c>0\)，使对每个导子 \(q>1\) 的本原特征 \(\chi\)，\(L(s,\chi)\) 在区域
+ \[
+    \sigma\ge1-\frac{c}{\ell_q(t)},\qquad s=\sigma+it
+ \]
+ 内至多有一个零点。若有，则 \(\chi\) 为实特征，且该零点是小于 \(1\) 的单实零点。
+ 在这个区域内可能出现的单实零点称为\term[liwailingdian]{例外零点}[exceptional zero]。
+\end{theoremdefinition}
+\begin{proof}
+ 设 \(\rho=\beta+i\gamma\) 是 \(L(s,\chi)\) 在所考察区域内的零点，记 \(\ell=\ell_q(\gamma)\)，取 \(\eta=a/\ell\)、\(\sigma=1+\eta\)。以下先要求 \(0<a\le1/10\)、\(0<c\le a/32\)，最后选定 \(a\)。对 \(p\nmid q\) 的素数幂用式\eqref{n2:eq:pnt-twisted-trig}中的非负三角多项式。若 \(p\mid q\)，两项特征权都为零，只剩 \(3D(\sigma)\) 中的正项。合起来得到
+ \[
+    0\le 3D(\sigma)+4\Re D_\chi(\sigma+i\gamma)
+                          +\Re D_{\chi^2}(\sigma+2i\gamma).
+ \]
+ 在 \(\sigma>1\) 有 \(\Re(1/(s-\rho'))>0\)，因为每个零点的实部都小于 \(1\)。零点 \(\rho\) 与 \(2+i\gamma\) 相距 \(2-\beta\le1+c/\ell<3/2\)。由于 \(D_\chi\) 带负号，求上界时可以从局部展开中略去部分零点项。在第二项中保留 \(\rho\)，在第三项中只保留可能的极点。若 \(\chi^2\) 是主特征，令 \(e_2=1\)，否则令 \(e_2=0\)。由\cref{n2:lem:dirichlet-conductor-local}及式\eqref{n2:eq:exceptional-bad-local}，存在有效绝对常数 \(K\)，使
+ \[
+  \frac4{\sigma-\beta}\le \frac3\eta+
+     e_2\frac{\eta}{\eta^2+4\gamma^2}+K\ell .
+ \]
+ 这里 \(\chi^2\) 的导子至多为 \(q\)，\(\ell_q(2\gamma)\le\ell+\log2\)。因为 \(\chi^2\) 为主特征当且仅当 \(\chi\) 在单位群上的值都属于 \(\{1,-1\}\)，所以对非实特征，中间的极点项为零。对实特征且 \(|\gamma|\ge\eta/2\)，该项至多为 \(1/(2\eta)\)。两种情形中两边乘以 \(\eta\)，左边至少为 \(4/(1+1/32)\)，右边至多为 \(7/2+Ka\)。取 \(Ka\le1/10\) 即得矛盾。
+
+ 余下的零点只能来自实特征。令 \(\ell_0=\log(3q)\)、\(\eta_0=a/\ell_0\)。因 \(\ell\ge\ell_0\)，这些零点都落在矩形
+ \[
+        0\le1-\beta\le\eta_0/32,\qquad |\gamma|<\eta_0/2 .
+ \]
+ 在实点 \(\sigma_0=1+\eta_0\)，有 \(D(\sigma_0)+D_\chi(\sigma_0)\ge0\)，因为其系数是 \(\Lambda(n)(1+\chi(n))\)。矩形包含在 \(|\rho-2|\le3/2\) 内。其中每个零点给出
+ \[
+     \Re\frac1{\sigma_0-\rho}\ge
+       \frac{1}{\eta_0\big((33/32)^2+1/4\big)}
+       >\frac{7}{10\eta_0}.
+ \]
+ 而它们的贡献总和至多为 \(1/\eta_0+K'\ell_0\)，这是在局部展开中舍去其余零点的结果。再要求 \(K'a\le1/10\)，矩形内按重数至多有一个零点。实特征的非实零点成共轭对，矩形又关于实轴对称，故留下的只能是单实零点。\cref{n2:thm:dirichlet-nonvanishing-one}已排除端点 \(1\)。取上述 \(a\) 与 \(c=a/32\) 即可。
+\end{proof}
+
+因此，若 \(\chi\) 非实，上述区域内 \(L(s,\chi)\) 必无零点。
+
+% 纲要位置：数论计划纲要.md，第 1699 行。
+\subsection{有界导子族的例外零点}
+\label{n2:subsec:1001:03}
+
+现在允许导子改变。设 \(\chi_1,\chi_2\) 为不同的本原非主实特征，导子分别为 \(q_1,q_2\)。把 \(\chi_1\chi_2\) 看作模 \(\operatorname{lcm}(q_1,q_2)\) 的特征。它仍然非主，否则两者提升到该模数后在单位群上相同，而一个给定的特征只能由一个本原特征诱导，这便给出 \(\chi_1=\chi_2\)。定义
+\begin{equation}\label{n2:eq:siegel-four-product}
+ F(s)=\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2).
+\end{equation}
+在 \(\Re s>1\)，\(-F'(s)/F(s)\) 的 Dirichlet 系数是
+\(\Lambda(n)(1+\chi_1(n))(1+\chi_2(n))\ge0\)，所以在实轴 \(\sigma>1\) 上有 \(-F'(\sigma)/F(\sigma)\ge0\)。在 \(s=1\) 处，三个 \(L\) 函数都非零，只有 \(\zeta\) 有一个单极点。若这两个特征的 \(L\) 函数各有一个很靠近 \(1\) 的实零点，它们合起来的负贡献就会超过这个单极点带来的正贡献。
+
+\begin{theorem}[Landau--Page]\label{n2:thm:landau-page}
+ 存在有效绝对常数 \(c_1>0\)，使对每个 \(Q\ge3\)，所有导子 \(q\le Q\) 的本原非主特征 \(\chi\) 的 \(L(s,\chi)\) 在区域 \(\sigma\ge1-c_1/\log(Q(|t|+3))\) 内合计至多有一个零点。若有这样的零点，则它是单实零点，且相应的特征为实特征。
+\end{theorem}
+\begin{proof}
+ 先取 \(c_1\le c\)，则本定理的区域包含在\cref{n2:thm:dirichlet-conductor-region}为每个 \(q\le Q\) 给出的区域内。若两个不同特征的 \(L\) 函数在本定理的区域内各有一个零点 \(\beta_1,\beta_2\)，则它们都是实零点，且 \(1-\beta_j\le c_1/\log(3Q)\)。取这两个特征构成的四因子乘积 \(F\)，在 \(\sigma=1+\eta\)、\(0<\eta\le1/4\) 处将 \(-F'(\sigma)/F(\sigma)\) 的四项展开。保留两个零点的贡献，用式\eqref{n2:eq:exceptional-bad-local}处理乘积特征；因其模数不超过 \(Q^2\)，便有
+ \[
+   \frac1{\sigma-\beta_1}+\frac1{\sigma-\beta_2}
+              \le\frac1\eta+K''\log(3Q).
+ \]
+ 取 \(\eta=b/\log(3Q)\)，其中 \(0<b\le1/10\)、\(K''b\le1/4\)，并要求 \(c_1\le b/4\)。两边乘以 \(\eta\)，左边至少是 \(2/(1+1/4)=8/5\)，右边至多是 \(5/4\)，矛盾。
+\end{proof}
+
+上面的不等式还说明，一个实零点靠近 \(1\) 时，对另一实零点的限制怎样变强。取两个不同的本原非主实特征，导子均不超过 \(Q\)，并设它们的 \(L\) 函数在 \([1/2,1)\) 中分别有实零点 \(\beta_1,\beta_2\)。记 \(d_j=1-\beta_j\)，取 \(A=K''\log(3Q)\)，必要时增大 \(K''\) 使 \(A\ge1\)。两个零点离盘心 \(2\) 的距离都不超过 \(3/2\)，故证明中的双倒数不等式对它们仍成立。把第一项移到右边，便得到
+\[
+   \frac{1}{\eta+d_2}
+       \le A+\frac{d_1}{\eta(\eta+d_1)}
+       \le A+\frac{d_1}{\eta^2},\qquad 0<\eta\le1/4 .
+\]
+若 \(u=(Ad_1)^{1/3}\le1/4\)，取 \(\eta=u/A\)，则 \(d_1/\eta^2=Au\)。取倒数并减去 \(\eta\) 得
+\[
+    d_2\ge\frac1A\left(\frac1{1+u}-u\right)
+        \ge\frac{1-2u}{A}.
+\]
+例如 \(d_1\le1/(64A)\) 时，必有 \(d_2\ge1/(2A)\)。在固定的导子范围内，第一零点越靠近 \(1\)，所得第二零点的距离下界越接近 \(1/A\)。这一计算比较的是两个不同本原实特征的实零点；它没有给出任意高度的非实零点随 \(d_1\) 移动的界。增大 \(Q\) 时，受检的特征变多，\(A\) 也随之增大。
+
+% 纲要位置：数论计划纲要.md，第 1700 行。
+\subsection{诱导特征的 Euler 因子}
+\label{n2:subsec:1001:04}
+
+设模 \(m\) 的特征 \(\xi\) 由导子 \(q\mid m\) 的本原特征 \(\chi\) 诱导。从 \(L(s,\chi)\) 中删去 \(p\mid m,\ p\nmid q\) 处的 Euler 因子，相当于乘上 \(1-\chi(p)p^{-s}\)。这个乘子若为零，必有 \(p^{-\Re s}=1\)，所以两函数在 \(\Re s>0\) 的零点及重数相同。式\eqref{n2:eq:exceptional-bad-local}给出了这些乘子对对数导数的影响。对计数而言也可直接比较系数。令 \(\psi(x,\xi)=\sum_{n\le x}\xi(n)\Lambda(n)\)，则对 \(x\ge2\) 有
+\[
+ |\psi(x,\xi)-\psi(x,\chi)|
+ \le\sum_{\substack{p\mid m\\p\nmid q}}
+          \left\lfloor\frac{\log x}{\log p}\right\rfloor\log p
+ \le\omega(m)\log x,
+\]
+其中 \(\omega(m)\) 为不同素因子数；右边每一项只计算同一素数的幂。
+
+\begin{example}\label{n2:exm:exceptional-lift-four}
+ 模 \(4\) 的本原奇特征 \(\chi\) 满足 \(\chi(3)=-1\)。把它提升到模 \(12\)，得到 \(\xi\)，则
+ \(L(s,\xi)=L(s,\chi)(1+3^{-s})\)。额外零点为 \(s=(2k+1)\pi i/\log3\)，其中 \(k\in\mathbb Z\)。在 \(x=30\) 处，受影响的素数幂恰为 \(3,9,27\)，其原权重之和是 \(({-1}+1-1)\log3=-\log3\)，故 \(\psi(30,\xi)-\psi(30,\chi)=\log3\)。这两个 \(L\) 函数在 \(\Re s>0\) 的零点都来自本原因子 \(L(s,\chi)\)。统计例外零点时按本原特征计数，便不会因诱导而重复计入同一零点。
+\end{example}

@@ -1,0 +1,209 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第3章　有限 Fourier 分析与特征和
+% 纲要位置：数论计划纲要.md，第 1388 行。
+% 纲要内容开始
+% > 第3.1—3.2节提供随后函数方程所需的有限 Fourier 工具；其余各节是代数特征和的深入模块。
+% 纲要内容结束
+
+\chapter[有限 Fourier 分析与特征和]{\mbox{有限 Fourier 分析}\allowbreak\mbox{与特征和}}
+\label{n2:ch:03}
+\BookChapterNumber{n2:ch:03}
+
+\begin{chapterabstract}
+	同一个方程的右端取不同的剩余类时，解数会怎样偏离平均值？有限交换群上特征的正交关系能把这项偏差写成特征和。本章先用有限 Fourier 反演计算部分特征和，包括本原 Dirichlet 特征的变换和二次 Gauss 和的精确值。再以曲线点数控制一类二次特征和，并考察有理函数的零、极点怎样影响混合特征和的估计。估计 Kloosterman 和时，先将模数分解为素数幂。模素数时可用有理函数的特征和界，高次素数幂的情形则要考察提升时哪些项会相互抵消。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 用有限交换群上的正交关系数同余解，将区间上的短和写成完全指数和，并核对变换中的群阶因子。
+		\item 求本原特征在单位与非单位频率上的变换，区分 Jacobi 和的非退化乘积与零纤维的贡献，确定二次 Gauss 和的相位。
+		\item 在曲线 \(Y^2=f(X)\) 上比较辅助函数的未知数、消失条件和零点重数，由点数估计推出二次特征和界。
+		\item 检查混合特征和的幂退化与极点阶数，按素数幂分解 Kloosterman 和并估计各因子。
+	\end{itemize}
+\end{learninggoals}
+
+给定模 \(m\) 的剩余类 \(t\)，同余式 \(x^2+y^2\equiv t\pmod m\) 有多少对解？这里 \(x,y\) 都取模 \(m\) 的剩余类，按有序对计数。先取 \(m=5\)。这时平方只有 \(0,1,4\) 三种，其中两个非零平方互为相反数。我们来比较 \(t=1\) 和 \(t=0\) 时的解数。
+
+\ProseParagraphBreak
+
+在模 \(5\) 下，两个平方相加要等于 \(1\)，只能有一个平方为 \(1\)，另一个为 \(0\)，得到 \((\pm1,0)\) 与 \((0,\pm1)\) 共四个解。若右端改为 \(0\)，因 \(2^2\equiv-1\pmod5\)，左边可分解成 \((x-2y)(x+2y)\)。这两条直线各有五个点，只在原点相交，所以共有九个解。若让右端 \(t\) 遍历五个剩余类，每个有序对 \((x,y)\) 恰被数一次，平均每个右端有 \(25/5=5\) 个解。怎样写出一个公式，既显示这个平均值，也算出每个右端偏离平均的大小？
+
+\ProseParagraphBreak
+
+可以给每个有序对乘一个因子，在同余式成立时取 \(1\)，其余情形取 \(0\)。记 \(\psi(u)=\exp(2\pi i u/m)\)。下一节将看到，这个因子就是
+\[
+ \frac1m\sum_{a\bmod m}\psi\bigl(a(x^2+y^2-t)\bigr)
+ =\frac1m\sum_{a\bmod m}\psi(-at)\psi(ax^2)\psi(ay^2).
+\]
+右边可以分开对 \(x,y\) 求和。对 \(m^2\) 个有序对求和后，\(a=0\) 一项恰给出平均解数 \(m\)。
+
+\ProseParagraphBreak
+
+\secref{n2:sec:0301}、\secref{n2:sec:0302}从这种计算出发建立有限 Fourier 反演和 Gauss 和的公式。本章后三节讨论怎样估计难以直接求值的和，例如同时含 \(x\) 与 \(x^{-1}\) 的 Kloosterman 和。\secref{n2:sec:0503}还会用本章的本原特征变换证明 Dirichlet \(L\) 函数的函数方程。
+
+\input{Part01/Chapter03/Section0301}
+\input{Part01/Chapter03/Section0302}
+\input{Part01/Chapter03/Section0303}
+\input{Part01/Chapter03/Section0304}
+\input{Part01/Chapter03/Section0305}
+
+\begin{chaptersummary}
+	把同余计数写成特征和后，平凡加法特征给出平均解数，其他频率的和就是偏差。章首的例子于是归结为\cref{n2:prop:diagonal-binary-count}。在 \(\mathbb F_5\) 中，\(-1\) 是平方，所以 \(t\ne0\) 时有 \(5-1=4\) 个解，\(t=0\) 时有 \(5+4=9\) 个解。模 \(m\) 的本原 Dirichlet 特征在非单位频率上的变换值为零，在单位频率上的变换值等模。用 Parseval 等式求出这个共同的模为 \(\sqrt m\)。要求二次 Gauss 和的精确值，还可以用有限 Fourier 矩阵的行列式确定两个平方根中哪一个对应所选的复单位根。
+
+	\ProseParagraphBreak
+
+	在奇素域上，为估计二次特征和，可以用同一个点数上界分别控制 \(Y^2=f(X)\) 与 \(Y^2=\nu f(X)\)，其中 \(\nu\) 为非平方元。对有理函数的混合和，估计时还须计入被排除的零点与极点。估计模 \(p^k\) 的 Kloosterman 和时，除去参数与模数的公因子后，若模数为素数且两个参数都不被它整除，就用两个单极点的估计。若模数仍是高次素数幂，则按提升分组，只保留满足驻点同余式的类。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:coset-annihilator}
+	设 \(H\) 是有限交换群 \(G\) 的子群，\(v\in G\)，令 \(H^\perp=\{\chi\in\widehat G:\chi|_H=1\}\)。求陪集 \(v+H\) 的示性函数的 Fourier 变换，并求 \(|H^\perp|\)。再取 \(G=(\mathbb Z/4\mathbb Z)^2\)、\(H=\{(u,2u):u\in\mathbb Z/4\mathbb Z\}\)、\(v=(0,1)\)，列出各个变换值非零的频率及其变换值。
+\end{exercise}
+\begin{solution}
+	求频率 \(\chi\) 处的变换值时，在陪集上令 \(x=v+h\)。提出 \(\overline{\chi(v)}\) 后，剩下 \(\sum_{h\in H}\overline{\chi(h)}\)。由 \(H\) 上的正交关系，所得变换只在 \(H^\perp\) 上非零，值为 \(|H|\overline{\chi(v)}\)。属于 \(H^\perp\) 的特征在同一个 \(H\)-陪集上取值相同，所以唯一确定 \(G/H\) 的一个特征。反过来，\(G/H\) 的每个特征都可与商映射复合，得到 \(H^\perp\) 的一个元素。于是 \(|H^\perp|=|G/H|\)。
+
+	在给定例子中写 \(\chi_{r,s}(x,y)=e_4(rx+sy)\)。因为 \(\chi_{r,s}(u,2u)=e_4((r+2s)u)\)，条件为 \(r+2s\equiv0\pmod4\)。故非零变换的四个频率是 \((0,0),(2,1),(0,2),(2,3)\)，对应值 \(4e_4(-s)\) 依次为 \(4,-4i,-4,4i\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:interval-fourth-moment}
+	在 \(\mathbb Z/7\mathbb Z\) 上取 \(I=\{1,2,3\}\)。不求单个三角函数值，计算 \(\sum_{h\bmod7}|\widehat{\mathbf1_I}(h)|^4\)。这个数与 \(a+b=c+d\) 在 \(I^4\) 内的解数有什么关系？
+\end{exercise}
+\begin{solution}
+	自相关 \(C(u)\) 数的是满足 \(y-x=u\) 的 \(I\) 中有序对。差为 \(0\) 的有三个，差为 \(\pm1\) 的各两个，差为 \(\pm2\) 的各一个，余者为零。故 \(\sum_u C(u)^2=9+2\cdot4+2=19\)。因 \(a-c=d-b\) 与 \(a+b=c+d\) 等价，解数正是 \(19\)。由\secref{n2:sec:0301}中自相关和的 Parseval 等式，\(\sum_h|\widehat{\mathbf1_I}(h)|^4=7\sum_u C(u)^2=7\cdot19=133\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:two-trace-equations}
+	设 \(k=\mathbb F_{p^r}\)，\(a,b\in k\)，\(a\ne0\)，\(s,t\in\mathbb F_p\)。求同时满足 \(\operatorname{Tr}(ax)=s\)、\(\operatorname{Tr}(bx)=t\) 的 \(x\in k\) 的个数。用\cref{n2:exm:trace-four}中的 \(\alpha\) 求解 \(\operatorname{Tr}(x)=0,\ \operatorname{Tr}(\alpha x)=1\)。
+\end{exercise}
+\begin{solution}
+	当 \(b=\lambda a\) 且 \(\lambda\in\mathbb F_p\) 时，第二个迹等于第一个迹乘 \(\lambda\)，所以 \(t\ne\lambda s\) 时无解。若 \(t=\lambda s\)，只须求第一个方程，而 \(a\ne0\) 使线性泛函 \(x\mapsto\operatorname{Tr}(ax)\) 为满射，故每个 \(s\) 都有 \(p^{r-1}\) 个原像。若 \(a,b\) 在 \(\mathbb F_p\) 上线性无关，设 \(u,v\in\mathbb F_p\) 是两个泛函的线性关系的系数。则 \(\operatorname{Tr}((ua+vb)x)=0\) 对所有 \(x\) 成立，由\cref{n2:prop:trace-characters}得 \(ua+vb=0\)，因而 \(u=v=0\)。所以两个迹组成的映射秩为 \(2\)，每对右端均有 \(p^{r-2}\) 个原像。在 \(\mathbb F_4\) 的例子中，\(\operatorname{Tr}(x)=0\) 留下 \(0,1\)，其中只有 \(x=1\) 满足 \(\operatorname{Tr}(\alpha x)=1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:jacobi-fiber-energy}
+	设 \(\chi,\lambda\) 是 \(\mathbb F_q^\times\) 上的非平凡乘法特征，记 \(J_t=\sum_x\chi(x)\lambda(t-x)\)，特征在零处取零。分别对 \(\chi\lambda=\varepsilon\) 和 \(\chi\lambda\ne\varepsilon\) 求 \(\sum_t|J_t|^2\)，并求零纤维在总和中所占的比例。
+\end{exercise}
+\begin{solution}
+	若 \(\chi\lambda\ne\varepsilon\)，式\eqref{n2:eq:jacobi-fibers}给出 \(J_0=0\)，每个 \(t\ne0\) 处由\cref{n2:prop:gauss-jacobi-product}得 \(|J_t|^2=q\)。故总和为 \(q(q-1)\)，零纤维的比例为 \(0\)。若 \(\lambda=\bar\chi\)，那么 \(|J_0|^2=(q-1)^2\)，每个非零 \(t\) 处则由式\eqref{n2:eq:degenerate-jacobi}得到 \(|J_t|^2=1\)。此时总和仍为 \((q-1)^2+(q-1)=q(q-1)\)，但零纤维贡献了其中的 \((q-1)/q\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:imprimitive-gauss-twelve}
+	将模 \(3\) 的非平凡特征提升到模 \(12\) 的单位群，再在非单位处取零，记所得特征为 \(\chi\)。计算每个频率 \(k\bmod12\) 处的 \(T(k)=\sum_{x\bmod12}\chi(x)e_{12}(kx)\)，判定哪些频率上的和非零，并计算 \(\tau(\chi)=T(1)\)。
+\end{exercise}
+\begin{solution}
+	单位 \(1,5,7,11\) 上的特征值依次为 \(1,-1,1,-1\)。将 \(1,7\) 及 \(5,11\) 分别配对，得到
+	\[
+	 T(k)=(1+(-1)^k)\bigl(e_{12}(k)-e_{12}(5k)\bigr).
+	\]
+	奇数频率全部消失，特别地 \(\tau(\chi)=0\)。若 \(k=2r\)，则 \(T(2r)=2(e_6(r)-e_6(-r))=4i\sin(\pi r/3)\)。因此 \(k=2,4\) 时取 \(2\sqrt3\,i\)，\(k=8,10\) 时取 \(-2\sqrt3\,i\)，在其余剩余类上都为零。非零值恰好出现在若干非单位上，这说明本原特征变换公式\eqref{n2:eq:primitive-gauss-all-frequencies}中本原性假设的作用。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ternary-diagonal-count}
+	设 \(q\) 为奇素数幂，\(a,b,c\in\mathbb F_q^\times\)。利用二元二次方程的计数，求 \(ax^2+by^2+cz^2=t\) 在 \(\mathbb F_q^3\) 中的解数，对 \(t=0\) 也给出精确值。取 \(q=3,\ a=b=c=1\) 检验。
+\end{exercise}
+\begin{solution}
+	记 \(\eta\) 为二次特征。对每个 \(z\) 应用\cref{n2:prop:diagonal-binary-count}，右端 \(u=t-cz^2\) 非零时有 \(q-\eta(-ab)\) 个解。\(u=0\) 时须在这个数上再加 \(q\eta(-ab)\)。方程 \(cz^2=t\) 的解数为 \(1+\eta(t/c)\)，故总数是
+	\[
+	 q\bigl(q-\eta(-ab)\bigr)+q\eta(-ab)\bigl(1+\eta(t/c)\bigr)
+	  =q^2+q\eta(-abct).
+	\]
+	在 \(t=0\) 处得到 \(q^2\)。模 \(3\) 的非零平方都等于 \(1\)，因此三个平方之和由非零坐标数决定。恰有一个或两个非零坐标时，解数分别为 \(3\cdot2=6\) 与 \(3\cdot 2^2=12\)，分别对应 \(t=1,2\)；全零或三个皆非零给出 \(1+2^3=9\) 个 \(t=0\) 的解，与公式相符。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:stepanov-even-root}
+	设 \(p\) 为奇素数，\(f\in\mathbb F_p[X]\) 是次数为偶数 \(d\ge2\) 的无平方多项式，首项系数为 \(c\)，且 \(f(a)=0\)（\(a\in\mathbb F_p\)）。记 \(\chi\) 为二次特征，\(\chi(0)=0,\ S(f)=\sum_x\chi(f(x))\)，其中 \(x\) 遍历 \(\mathbb F_p\)。用 \(x=a+1/t\) 将 \(S(f)\) 化为一个奇数次多项式的特征和，给出二者的精确差值，并对 \(\mathbb F_7\) 上的 \(f=X(X-1)(X-2)(X-3)\) 验算。
+\end{exercise}
+\begin{solution}
+	令 \(g(T)=T^d f(a+1/T)\)。展开可知 \(g(0)=c\)，且 \(T^{d-1}\) 的系数是 \(f'(a)\ne0\)，\(T^d\) 的系数是 \(f(a)=0\)，故 \(\deg g=d-1\)。有限域上的不可约多项式可分，故无平方的 \(f\) 在代数闭包内有 \(d\) 个不同的根。每个根 \(b\ne a\) 唯一对应于 \(g\) 的根 \(1/(b-a)\)，共有 \(d-1\) 个不同的根。因此 \(g\) 仍无平方。对 \(t\ne0\)，\(t^d\) 为非零平方，且 \(t\mapsto a+1/t\) 的像恰为 \(\mathbb F_p\setminus\{a\}\)。于是 \(S(f)=S(g)-\chi(c)\)。由\cref{n2:thm:stepanov-quadratic}，\(|S(f)+\chi(c)|\le(4(d-1)+3)\sqrt p\)。当 \(d=2\) 时 \(g\) 为一次式，更有 \(S(f)=-\chi(c)\)。
+
+	在给定的模 \(7\) 例中取 \(a=0\)。原式有四个根，余下 \(x=4,5,6\) 三处的值依次为 \(3,1,3\)，故 \(S(f)=-1\)。此时 \(g(T)=(1-T)(1-2T)(1-3T)\)，在 \(t=0,\ldots,6\) 的特征值依次为 \(1,0,-1,1,0,0,-1\)，和为 \(0\)。二者之差确为 \(-\chi(1)=-1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:stepanov-strip-squares}
+	在 \(\mathbb F_{11}\) 上取 \(f=2(X-1)^2(X+1)^3(X^2+1)\)。算出二次特征和 \(S(f)\)。再设一般奇素域上的多项式写成 \(f=cg^2h\)，其中 \(c\ne0\)，\(h\) 为首一无平方多项式，次数为奇数 \(d\)。若 \(g\) 在 \(\mathbb F_p\) 中有 \(r\) 个不同的根不是 \(h\) 的根，给出 \(|S(f)|\) 的一个依赖 \(p,d,r\) 的上界。
+\end{exercise}
+\begin{solution}
+	先把可以成对取出的因子归入 \(g\)，得到 \(g=(X-1)(X+1)\)、\(h=(X+1)(X^2+1)\)。模 \(11\) 的非零平方为 \(1,3,4,5,9\)，故 \(\chi(2)=-1\)。按 \(x=0,\ldots,10\) 的次序，\(\chi(h(x))\) 的值为
+	\[
+		1,1,1,-1,-1,-1,-1,1,-1,-1,0,
+	\]
+	所以 \(S(h)=-2\)。在 \(g\) 的两个根中，\(-1\) 也是 \(h\) 的根，而 \(h(1)=4\) 的特征值为 \(1\)。须从 \(S(h)\) 中扣去的只有 \(1\)，再乘 \(\chi(2)\)，得到 \(S(f)=(-1)(-2-1)=3\)。
+
+	一般地，\(g(x)h(x)\ne0\) 时 \(\chi(f(x))=\chi(c)\chi(h(x))\)，\(h(x)=0\) 时两边均为零。只在 \(g(x)=0,\ h(x)\ne0\) 的 \(r\) 个点需要校正，每个校正项的模是 \(1\)。所以 \(|S(f)|\le |S(h)|+r\le(4d+3)\sqrt p+r\)，最后一步用了\cref{n2:thm:stepanov-quadratic}。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:stepanov-optimize-weight}
+	设 \(p=257\)，\(f\in\mathbb F_p[X]\) 为无平方三次式。在式\eqref{n2:eq:stepanov-aux}中取 \(A=256,\ M=16\)。使用每个权空间的实际维数，求最小的正整数 \(B\)，使未知数个数超过式\eqref{n2:eq:stepanov-constraints}各目标空间的维数之和。再由所得辅助函数估计 \(|S(f)|\)。
+\end{exercise}
+\begin{solution}
+	三次情形的基向量以 \(2i\) 与 \(2j+3\) 为权，缺少的非负权只有 \(1\)。所以对 \(H\ge1\) 有 \(\dim V_H=H\)。未知数有 \(256B\) 个。每求一次导数，权至多增加 \(d-2=1\)，故十六个目标空间的维数之和为
+	\[
+	 \sum_{k=0}^{15}(256+B+k)=4216+16B .
+	\]
+	不等式化为 \(240B>4216\)，给出最小的 \(B=18\)。此时 \(A<p\)，辅助函数的各基项权互异，只要系数不全为零，\(\Phi\) 在坐标环中就非零。其权至多为 \(256+257\cdot18=4882\)，由\cref{n2:lem:stepanov-multiplicity}得 \(N^\times(f)\le\lfloor4882/16\rfloor=305\)。加回纵坐标为零的点得到 \(N(f)\le308\)。该上界同样适用于任一非平方常数倍 \(\nu f\)，所以 \(257\pm S(f)\le308\)，即 \(|S(f)|\le51\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:frobenius-phase-sums}
+	设 \(k=\mathbb F_{p^r}\)，\(r,j\ge1\)。对 \(b\in k\) 定义
+	\[
+	  S(b)=\sum_{x\in k}e_p\bigl(\operatorname{Tr}_{k/\mathbb F_p}(b(x^{p^j}-x))\bigr).
+	\]
+	求 \(S(b)\) 的一切可能值，并计算分别有多少个 \(b\) 取到这些值。
+\end{exercise}
+\begin{solution}
+	设 \(F:k\to k\) 为 \(x\mapsto x^p\)。绝对迹在 \(F\) 下不变，故
+	\(\operatorname{Tr}(bF^j(x))=\operatorname{Tr}(F^{-j}(b)x)\)。
+	当 \(F^{-j}(b)=b\) 时各项都为 \(1\)，从而 \(S(b)=p^r\)。否则 \(F^{-j}(b)-b\ne0\)，相位是非平凡的线性迹特征，正交性给出 \(S(b)=0\)。
+
+	一个元素被 \(F^{-j}\) 固定，当且仅当它被 \(F^j\) 固定。令 \(d=\gcd(j,r)\)，由 Bézout 等式可取整数 \(u,v\) 使 \(d=uj+vr\)。若 \(F^j(x)=x\)，由 \(F^r=1\) 得 \(F^d(x)=(F^j)^u(F^r)^v(x)=x\)；反过来，由 \(d\mid j\)，被 \(F^d\) 固定的元也被 \(F^j\) 固定。这些不动元正是 \(X^{p^d}-X\) 在 \(k\) 中的根。此多项式的导数为 \(-1\)，所以在代数闭包中有 \(p^d\) 个不同的根，且 \(d\mid r\) 使它们全满足 \(x^{p^r}=x\)，故均在 \(k\) 中。因此 \(p^d\) 个参数给出 \(p^r\)，其余 \(p^r-p^d\) 个给出零。当 \(r\mid j\) 时只有第一种取值。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:lost-kloosterman-term}
+	设 \(k=\mathbb F_q\)，\(\psi\) 是非平凡加法特征，\(\chi\) 是阶为 \(m\) 的乘法特征，取 \(\chi(0)=0\)。取 \(a,c,A,B\in k\)，其中 \(a\ne c\) 且 \(B\ne0\)，令
+	\[
+	  S(A)=\sum_{x\in k\setminus\{c\}}\chi\big((x-a)^m\big)\,
+	          \psi\big(Ax+B/(x-c)\big).
+	\]
+	当 \(A\ne0\) 时将 \(S(A)\) 写成一个两单极点的纯加法和减去一项，证明 \(|S(A)|\le2\sqrt q+1\)。再求 \(S(0)\) 的精确值。
+\end{exercise}
+\begin{solution}
+	对 \(x\ne a\)，乘法权等于 \(1\)，在 \(x=a\) 处等于零。先作平移 \(u=x-c\)，再把 \(x=a\) 那一项扣掉，得到
+	\[
+	  S(A)=\psi(Ac)\sum_{u\in k^\times}\psi(Au+B/u)
+	       -\psi\big(Aa+B/(a-c)\big).
+	\]
+	若 \(A\ne0\)，\cref{n2:cor:two-pole-bound}对平凡乘法特征给出第一个和的界 \(2\sqrt q\)。扣去项的模是 \(1\)，由三角不等式即得结论。当 \(A=0\) 时，\(u\mapsto B/u\) 置换 \(k^\times\)，其上的加法特征和等于 \(-1\)，故 \(S(0)=-1-\psi(B/(a-c))\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:kloosterman-fifteen}
+	精确计算 \(S(1,1;15)\)，并判断它是否等于 \(S(1,1;3)S(1,1;5)\)。
+\end{exercise}
+\begin{solution}
+	\(5\) 模 \(3\) 的逆与 \(3\) 模 \(5\) 的逆都为 \(2\)，故式\eqref{n2:eq:kloosterman-crt}给出 \(S(2,2;3)S(2,2;5)\)。模 \(3\) 的两个单位给出 \(e_3(1)+e_3(2)=-1\)，而模 \(5\) 的和已在\cref{n2:exm:kloosterman-five}中算出。因此答案是 \(-2-2\cos(8\pi/5)\)。直接相乘则得到 \(-2-2\cos(4\pi/5)\)，因为 \(S(1,1;3)=-1\)。第一个余弦为正，第二个为负，故两者确实不等。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:kloosterman-moments}
+	固定整数 \(a\) 与模数 \(c\ge2\)。让 \(b\) 遍历模 \(c\) 的所有剩余类，计算 \(S(a,b;c)\) 的一次和及绝对值的二次和。再取 \(c=7,\ 7\nmid a\)，只对 \(b\ne0\bmod7\) 求和，结果各为多少？
+\end{exercise}
+\begin{solution}
+	在一次和里先对 \(b\) 求和。因为 \(\bar x\) 是单位，\(b\mapsto b\bar x\) 置换模 \(c\) 的全部剩余类，故 \(\sum_b e_c(b\bar x)=0\)。所以一次和为零。将模平方展开成对单位 \(x,y\) 的二重和，内层 \(\sum_b e_c(b(\bar x-\bar y))\) 在 \(\bar x=\bar y\) 时为 \(c\)，其余情形为零。逆元相同即 \(x=y\)，此时 \(e_c(a(x-y))=1\)，故二次和为 \(c\varphi(c)\)。当 \(c=7\) 且 \(7\nmid a\) 时，\(S(a,0;7)=-1\)，模平方为 \(1\)。从两个总和里分别扣去这一项，得到 \(1\) 和 \(7\cdot6-1=41\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:prime-cube-sum}
+	用驻点展开求 \(S(1,1;27)\)。另外直接计算 \(S(1,1;8)\)，比较两个奇数次素数幂的内层和。
+\end{exercise}
+\begin{solution}
+	在模 \(3^3\) 的情形取 \(j=1\)。两个驻点可取为 \(u=\pm1\)，此时 \(F(\pm1)=\pm2\)，\(F'(u)=0\)，二次项系数 \(u^{-3}\equiv\pm1\bmod3\)。\cref{n2:lem:kloosterman-stationary}中两个内和分别是 \(1+2e_3(1)=i\sqrt3\) 与 \(1+2e_3(-1)=-i\sqrt3\)，故总和为
+	\[
+	   3i\sqrt3\bigl(e_{27}(2)-e_{27}(-2)\bigr)
+	      =-6\sqrt3\sin(4\pi/27).
+	\]
+	模 \(8\) 的四个单位都等于自己的逆，故总和为 \(e_8(2)+e_8(6)+e_8(10)+e_8(14)=0\)。相应的驻点模 \(2\) 只有 \(u=1\)，内和是 \(1+e_2(1)=0\)。奇素数情形中二次和模长为 \(\sqrt p\) 的结论在这里确实不适用。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bessel-modulus-tail}
+	固定正整数 \(m,n\) 及偶数 \(k\ge4\)。证明式\eqref{n2:eq:kloosterman-bessel}中 \(c>X\) 部分的绝对值之和为 \(O_{m,n,k}(X^{3/2-k}\log(2X))\)，其中 \(X\ge1\)。
+\end{exercise}
+\begin{solution}
+	先设 \(X\ge 4\pi\sqrt{mn}\)。Bessel 函数的幂级数在 \(0\le t\le1\) 上给出 \(J_{k-1}(t)=O_k(t^{k-1})\)。又 \(\gcd(m,n,c)\le\gcd(m,n)\)，故由\cref{n2:thm:kloosterman-weil}，每个通项的模至多为常数倍的 \(\tau(c)c^{1/2-k}\)。对 \(Y\ge1\) 有 \(\sum_{c\le2Y}\tau(c)=\sum_{d\le2Y}\lfloor2Y/d\rfloor\le2Y(1+\log(2Y))\)。于是 \(Y<c\le2Y\) 的总贡献为 \(O_{m,n,k}(Y^{3/2-k}\log(2Y))\)。置 \(Y=2^jX\) 并对 \(j\ge0\) 求和，因 \(k\ge4\)，几何衰减连同附加因子 \(j+1\) 仍可求和。对于 \(1\le X<4\pi\sqrt{mn}\)，增加隐含常数即可包含这段有界范围。
+\end{solution}

@@ -1,0 +1,49 @@
+% !TeX root = ../../Book3.tex
+
+\section{二次族的临界点高度}
+\label{n3:sec:B05}
+
+在二次族 \(f_c(x)=x^2+c\) 中，怎样求出使同一起点进入循环的有理参数 \(c\)？这里选 \(0\) 作起点，因为在特征零下，导数 \(2x\) 的唯一零点就是 \(0\)。因此每个 \(f_c\) 都有同一个有限临界点，可用它来比较各个参数下的轨道。
+
+\ProseParagraphBreak
+
+先把 \(c\) 看成不定元 \(T\)，记第 \(n\) 步所得的多项式为 \(A_n(T)\)。于是 \(A_0(T)=0\)，\(A_{n+1}(T)=A_n(T)^2+T\)。从 \(A_1(T)=T\) 起，每次递推都把次数加倍且保持首一，所以 \(A_n\) 是次数 \(2^{n-1}\) 的首一整系数多项式。对于固定的 \(0\le m<n\)，第 \(m\) 步与第 \(n\) 步相遇的有理参数恰是 \(A_n(T)-A_m(T)\) 的有理根。两项次数不同，或 \(m=0\) 时第二项为零，故这个差是非零多项式，只能有有限多个有理根。若要把所有可能的 \(m,n\) 一起考虑，可以改用典范高度的零点判别，并把对轨道的限制转化为 \(c\) 的高度界。
+
+\begin{proposition}\label{n3:prop:appb-critical-height}
+ 对任意有理参数 \(c\)，设 \(h\) 是 \(\mathbb P^1(\mathbb Q)\) 上的绝对对数高度，\(\widehat h_{f_c}\) 是 \(f_c(x)=x^2+c\) 的典范高度。则
+ \[
+    \left|\widehat h_{f_c}(0)-\tfrac12h(c)\right|
+       \le \tfrac12\log 2 .
+ \]
+\end{proposition}
+\begin{proof}
+ 把 \(c=a/b\) 写成既约分数，取 \(b>0\)，并记 \(x_n=f_c^n(0)\)。先求 \(x_n\) 的分母。若素数 \(p\mid b\)，则 \(v_p(x_1)=v_p(c)<0\)。只要 \(v_p(x_n)\le v_p(c)\)，就有 \(2v_p(x_n)<v_p(c)\)，从而在 \(x_{n+1}=x_n^2+c\) 中取赋值得 \(v_p(x_{n+1})=2v_p(x_n)\)。若 \(p\nmid b\)，递推的每一步都保持 \(p\)-整性。故对 \(n\ge1\)，\(x_n\) 的既约分母恰为 \(b^{2^{n-1}}\)，并且
+ \[
+     h(x_n)=2^{n-1}\log b+\log\max(1,|x_n|).
+ \]
+ 以下的绝对值取通常实绝对值。令 \(M=\max(1,|c|)\)，\(S_n=\max(M,|x_n|)\)。由 \(S_1=M\) 和 \(S_{n+1}\le 2S_n^2\)，逐次代入得
+ \(S_n\le 2^{\,2^{n-1}-1}M^{2^{n-1}}\)。
+ 若 \(|c|\ge2\) 且 \(|x_n|\ge |c|\)，则
+ \[
+   |x_{n+1}|\ge |x_n|^2-|c|
+      \ge |x_n|^2/2\ge |x_n|.
+ \]
+ 从 \(x_1=c\) 开始归纳，得到 \(|x_n|\ge 2^{\,1-2^{n-1}}M^{2^{n-1}}\)。若 \(|c|<2\)，则 \(\log M\le\log 2\)，仅用 \(\log\max(1,|x_n|)\ge0\) 即可。合并这两种下界与上界，得到
+ \[
+   \left|2^{1-n}\log\max(1,|x_n|)-\log M\right|\le\log 2.
+ \]
+ 由于 \(h(c)=\log b+\log M\)，将 \(h(x_n)\) 的等式除以 \(2^n\)，再取极限即得结论。
+\end{proof}
+
+\begin{example}\label{n3:exm:appb-rational-critical-parameters}
+ 哪些有理参数使 \(0\) 成为预周期点？若 \(c\) 的既约分母 \(b>1\)，上面求得的分母随 \(n\) 严格增大，轨道不会重复。因而只需考察整数 \(c\)。预周期点的典范高度为零，由\cref{n3:prop:appb-critical-height}知 \(h(c)\le\log2\)，所以只剩 \(0,\pm1,\pm2\)。当 \(c=1,2\) 时，迭代从 \(0\) 起是严格递增的非负整数列。其余三个参数的轨道分别为
+ \[
+ \begin{array}{c|l}
+  c& 0\text{ 的轨道}\\ \hline
+  0  &0\longmapsto0\\
+  -1 &0\longmapsto-1\longmapsto0\\
+  -2 &0\longmapsto-2\longmapsto2\longmapsto2
+ \end{array}
+ \]
+ 故全部有理参数恰为 \(0,-1,-2\)。最后一行中 \(h(-2)=\log2\)，而 \(\widehat h_{f_{-2}}(0)=0\)，说明命题中的常数确实能够取到。
+\end{example}

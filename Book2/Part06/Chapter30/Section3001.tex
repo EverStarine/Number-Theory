@@ -1,0 +1,155 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2505 至 2511 行。
+
+\section{Rankin--Selberg 积分的展开}
+\label{n2:sec:3001}
+
+取两个同权 \(k\) 的层一全纯尖点形式 \(f,g\)。在 \(f(x+iy)\overline{g(x+iy)}\) 中，来自下标 \(m,n\) 的一项随 \(x\) 按 \(e^{2\pi i(m-n)x}\) 变化。因此沿 \(0\le x\le1\) 积分时，只有 \(m=n\) 的项留下。为了将这种系数乘积与 Petersson 内积联系起来，要把条带上的积分改写成模群基本域上的积分。
+
+\ProseParagraphBreak
+
+条带可由基本域的像拼成。把其中一块换回原基本域时，\(y^k f(z)\overline{g(z)}\) 和双曲面积元都保持不变，只有从 Mellin 积分带来的高度权发生变化。将这些高度权加起来，就得到本节的 Eisenstein 级数。
+
+\subsection{上半平面上的 Eisenstein 级数}
+\label{n2:subsec:3001:01}
+
+记 \(\Gamma=\mathrm{SL}_2(\mathbb Z)\)，\(z=x+iy\in\mathbb H\)。实群 \(\mathrm{SL}_2(\mathbb R)\) 在上半平面上传递地作用，\(i\) 的稳定子是旋转群 \(\mathrm{SO}(2)\)，故上半平面可写成对称空间 \(\mathrm{SL}_2(\mathbb R)/\mathrm{SO}(2)\)。在 \(\Gamma\) 中，无穷远尖点的稳定子为
+\[
+ \Gamma_\infty=\left\{\pm
+   \begin{pmatrix}1&m\\0&1\end{pmatrix}: m\in\mathbb Z\right\}.
+\]
+高度函数 \(z\mapsto y\) 在 \(\Gamma_\infty\) 下不变，在整个 \(\Gamma\) 下则会改变。沿 \(\Gamma_\infty\backslash\Gamma\) 的代表对高度的幂求和，定义权零的\term[shijiexiEisensteinjishu]{实解析 Eisenstein 级数}[real-analytic Eisenstein series]
+\begin{equation}\label{n2:eq:3001:eisenstein}
+ E(z,s)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
+              \operatorname{Im}(\gamma z)^s
+       =\frac12\sum_{\substack{(c,d)\in\mathbb Z^2\\(c,d)=1}}
+              \frac{y^s}{|cz+d|^{2s}},
+ \qquad \Re s>1 .
+\end{equation}
+\symidx{\(E(z,s)\)：层一的权零实解析 Eisenstein 级数}
+式中的复幂按正实数的实对数定义。为按底行重写陪集和，先注意每对互素整数 \(c,d\) 都能补成一个行列式为一的矩阵的底行。同一底行的两个矩阵，其顶行相差底行的整数倍，故只差左乘一个平移。稳定子又含 \(-I\)，底行整体变号仍代表同一陪集，这就解释了系数 \(1/2\)。现在用 \(\delta z\) 代替 \(z\)，右乘 \(\delta\in\Gamma\) 只将陪集重新排列；只要级数绝对收敛，就有 \(E(\delta z,s)=E(z,s)\)。当 \(s\) 为实数且 \(s>1\) 时，每个求和项都为正。
+
+\subsection{Eisenstein 级数的绝对收敛域}
+\label{n2:subsec:3001:02}
+
+写 \(\sigma=\Re s\)。固定 \(z\) 时，\(|cz+d|^2=(cx+d)^2+c^2y^2\) 是 \(c,d\) 的正定二次型。在 \(\mathbb H\) 的任一紧集上，它至少等于 \(c^2+d^2\) 的一个固定正倍数。对整数 \(j\ge1\)，满足 \(\max(|c|,|d|)=j\) 的格点共有 \(8j\) 个，故绝对值之和可以用常数乘 \(\sum_{j\ge1} j^{1-2\sigma}\) 控制。由此得到在 \(\sigma>1\) 上关于 \(z,s\) 的局部一致绝对收敛，且 \(E(z,s)\) 关于 \(s\) 全纯。这个半平面的边界也是绝对收敛的边界。事实上，取 \(c=p\) 为素数，\(1\le d<p\)，则在固定 \(z\) 处有 \(|pz+d|\le p(|z|+1)\)。当 \(\sigma=1\) 时，仅这些项对每个 \(p\) 的贡献便至少是 \((p-1)/p^2\) 的固定正倍数，对素数求和发散。又因 \(\operatorname{Im}(\gamma z)=y/|pz+d|^2\le (p^2 y)^{-1}\)，当 \(p\) 充分大时，把 \(\sigma\) 减小只会增大这些项的绝对值。
+
+\ProseParagraphBreak
+
+稍后要对整个基本域积分，还须知道 \(y\) 很大时级数的增长。先留下 \(c=0\) 的项 \(y^s\)，其余项用正的 \(c\) 作代表。对 \(y\ge1\)，令 \(A=cy\)。我们有一致于实数 \(h\) 的估计
+\[
+ \sum_{d\in\mathbb Z}\bigl(A^2+(d+h)^2\bigr)^{-\sigma}
+ \ll_\sigma A^{-2\sigma}
+        +\int_0^\infty (A^2+t^2)^{-\sigma}\,\mathrm dt
+ \ll_\sigma A^{1-2\sigma}.
+\]
+第一个不等式可在离 \(-h\) 最近的整数两侧，逐项与单调函数的积分比较；第二个不等式用 \(A\ge1\) 并令 \(t=Au\)。取 \(h=cx\)，对 \(c\ge1\) 求和，便得
+\begin{equation}\label{n2:eq:3001:cusp-bound}
+ |E(z,s)-y^s|
+ \ll_\sigma y^{1-\sigma}\sum_{c\ge1}c^{1-2\sigma}
+ \ll_\sigma y^{1-\sigma}\qquad(y\ge1,\ \sigma>1).
+\end{equation}
+估计绝对值时，略去底行互素的限制只会使上界增大。计算常数项的精确系数时，仍须计入这个限制。
+
+\subsection{条带上的积分展开}
+\label{n2:subsec:3001:03}
+
+取同一整数权 \(k\ge2\) 的两个层一全纯尖点形式 \(f,g\)，记
+\[
+ H_{f,g}(z)=y^k f(z)\overline{g(z)},\qquad
+ \mathrm d\mu(z)=\frac{\mathrm dx\,\mathrm dy}{y^2}.
+\]
+按式~\eqref{n2:eq:2503:petersson}，\(H_{f,g}\) 与 \(\mathrm d\mu\) 均在 \(\Gamma\) 下不变，其乘积在一个基本域上的积分就是 \(\langle f,g\rangle\)。若在积分中再乘上 \(E(z,s)\)，便得到\term[RankinSelbergjifen]{Rankin--Selberg 积分}[Rankin--Selberg integral]。\footnote{罗伯特·亚历山大·兰金（Robert Alexander Rankin，1915--2001），英国数学家，研究了 Ramanujan 的 \(\tau\) 函数与模形式 Fourier 系数的均方。}记此积分为 \(I_{f,g}(s)\)。
+
+\begin{proposition}\label{n2:prop:3001:unfold}
+ 设 \(f,g\in S_k(\mathrm{SL}_2(\mathbb Z))\)，\(k\ge2\)。对 \(\Re s>1\)，有绝对收敛的积分等式
+ \begin{equation}\label{n2:eq:3001:unfold}
+ \begin{aligned}
+ I_{f,g}(s)
+ &=\int_{\Gamma\backslash\mathbb H}H_{f,g}(z)E(z,s)\,\mathrm d\mu(z)\\
+ &=\int_0^\infty y^{s-2}
+           \int_0^1 H_{f,g}(x+iy)\,\mathrm dx\,\mathrm dy .
+ \end{aligned}
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 取\cref{n2:thm:2401:domain}的标准基本域 \(\mathcal F\)。两个形式在无穷远尖点的 \(q\) 展开均从正次幂开始，其中 \(q=e^{2\pi iz}\)。将 \(f/q\)、\(g/q\) 看作圆盘内的全纯函数，在闭圆盘 \(|q|\le e^{-2\pi}\) 上取界，得到 \(y\ge1\) 时 \(H_{f,g}(z)=O_{f,g}(y^ke^{-4\pi y})\)。在 \(\mathcal F\) 的其余部分，连续函数 \(H_{f,g}\) 有界。结合式~\eqref{n2:eq:3001:cusp-bound}，可知
+ \[
+ \int_{\mathcal F}|H_{f,g}(z)|E(z,\sigma)\,\mathrm d\mu(z)<\infty.
+ \]
+ 左边正是对式~\eqref{n2:eq:3001:eisenstein} 各项逐项取绝对值后，与 \(|H_{f,g}|\) 相乘的积分。因此可以将原积分逐项展开。
+
+ 在 \(\gamma\) 所对应的一项中令 \(w=\gamma z\)。因为 \(H_{f,g}\) 与测度都在模群作用下不变，这次换元给出
+ \[
+ \int_{\mathcal F}H_{f,g}(z)\operatorname{Im}(\gamma z)^s\,\mathrm d\mu(z)
+   =\int_{\gamma\mathcal F}H_{f,g}(w)\operatorname{Im}(w)^s\,\mathrm d\mu(w).
+ \]
+ 各个 \(\gamma\mathcal F\) 合起来是 \(\Gamma_\infty\) 的一个基本域，边界上的重合部分面积为零。事实上，\(\Gamma\) 的每个元素都能写成 \(\gamma_\infty\gamma\)，其中 \(\gamma_\infty\in\Gamma_\infty\)，所选陪集代表 \(\gamma\) 唯一。对 \(\Gamma_\infty\) 取商只须模去整数平移，故可将这个并集换成 \(0\le\operatorname{Re} w<1\) 的条带，得到第二个等号。这一变换也称为\term[zhankaifa]{展开法}[unfolding method]。相同的积分规范见\cite[第~415~页，式~(2)--(3)]{Zagier-Rankin-Selberg}。
+\end{proof}
+
+\subsection{水平平均}
+\label{n2:subsec:3001:04}
+
+在固定高度 \(y\) 沿 \(x\) 从零到一取平均，只留下周期函数的常数项。先将这项运算用于 \(E\) 本身。底行 \(c=0\) 仍贡献 \(y^s\)。当 \(c>0\) 时，将 \(d\) 写成 \(r+c\ell\)，其中 \(r\bmod c\) 与 \(c\) 互素。固定 \(r\)，对所有整数 \(\ell\) 求和，再对 \(0\le x<1\) 积分，相当于让 \(t=x+r/c+\ell\) 走遍一条实轴。每个这样的 \(r\) 都给出相同的积分，且共有 \(\varphi(c)\) 个。因此
+\[
+ \int_0^1 E(x+iy,s)\,\mathrm dx
+  =y^s+
+     y^{1-s}\sum_{c\ge1}\frac{\varphi(c)}{c^{2s}}
+                        \int_{\mathbb R}(1+u^2)^{-s}\,\mathrm du .
+\]
+最后一步令 \(t=yu\)。在 \(\Re s>1\) 时，\hyperref[n2:subsec:3001:02]{上面的收敛估计}保证级数在这段水平线上一致绝对收敛，因而可以逐项积分。令 \(v=u^2\)，实积分等于 Euler 的 Beta 积分
+\(B(1/2,s-1/2)=\sqrt{\pi}\,\Gamma(s-1/2)/\Gamma(s)\)。
+另一方面，将 \(\sum_{d\mid n}\varphi(d)=n\) 乘以 \(n^{-2s}\) 后对 \(n\) 求和，得到
+\(\zeta(2s)\sum_{c\ge1}\varphi(c)c^{-2s}=\zeta(2s-1)\)。
+合并两项，得
+\begin{equation}\label{n2:eq:3001:constant}
+ \int_0^1 E(x+iy,s)\,\mathrm dx
+ =y^s+\varphi_E(s)y^{1-s},\qquad
+ \varphi_E(s)=
+ \frac{\sqrt\pi\,\Gamma(s-\tfrac12)\zeta(2s-1)}
+      {\Gamma(s)\zeta(2s)}.
+\end{equation}
+例如 \(s=2\) 时，第二项是 \(\pi\zeta(3)/(2\zeta(4)y)\)，它与式~\eqref{n2:eq:3001:cusp-bound} 对余项的估计同阶。
+
+\ProseParagraphBreak
+
+式~\eqref{n2:eq:3001:unfold} 中被取平均的是 \(H_{f,g}\)。写 \(f(z)=\sum_{n\ge1}a_f(n)e^{2\pi i n z}\)，对 \(g\) 采用相同记号。在每一条固定高度的水平线上，两级数都绝对一致收敛。展开乘积，频率之差为 \(m-n\) 的一项在 \(m\ne n\) 时积分为零，故
+\begin{equation}\label{n2:eq:3001:diagonal}
+ \int_0^1 H_{f,g}(x+iy)\,\mathrm dx
+ =y^k\sum_{n\ge1}a_f(n)\overline{a_g(n)}e^{-4\pi n y}.
+\end{equation}
+这就把一个双重求和化成了同下标系数的配对。接下来还要沿 \(y\) 的整个正半轴积分；每条水平线上的一致收敛尚不足以保证这次换序。
+
+\subsection{Fourier 系数乘积的 Mellin 积分}
+\label{n2:subsec:3001:05}
+
+将两个形式的系数均按酉参数定标，即置 \(\lambda_f(n)=a_f(n)n^{-(k-1)/2}\)，对 \(g\) 同样定义。在这一步，两者都无需是 Hecke 本征形式。
+
+\begin{proposition}\label{n2:prop:3001:mellin}
+ 对同权的 \(f,g\in S_k(\mathrm{SL}_2(\mathbb Z))\)，\(k\ge2\)，级数
+ \(D_{f,g}(s)=\sum_{n\ge1}\lambda_f(n)\overline{\lambda_g(n)}n^{-s}\)
+ 在 \(\Re s>1\) 绝对收敛。在这个半平面中，
+ \begin{equation}\label{n2:eq:3001:mellin}
+ I_{f,g}(s)
+    =\frac{\Gamma(s+k-1)}{(4\pi)^{s+k-1}}\,D_{f,g}(s).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 先取 \(g=f\) 和实数 \(\sigma>1\)。式~\eqref{n2:eq:3001:diagonal} 右边的各项非负，其部分和单调增加，由单调收敛定理可以逐项积分。每一项中令 \(t=4\pi n y\)，便有
+ \[
+ \int_0^\infty y^{\sigma+k-2} e^{-4\pi n y}\,\mathrm dy
+   =(4\pi n)^{-(\sigma+k-1)}\Gamma(\sigma+k-1).
+ \]
+ 由式~\eqref{n2:eq:3001:unfold}，积分的总和 \(I_{f,f}(\sigma)\) 有限，因而
+ \(\sum_{n\ge1}|\lambda_f(n)|^2 n^{-\sigma}<\infty\)；对 \(g\) 也有同一估计。于是
+ \[
+ \sum_{n\ge1}\frac{|\lambda_f(n)\lambda_g(n)|}{n^\sigma}
+ \le
+ \left(\sum_{n\ge1}\frac{|\lambda_f(n)|^2}{n^\sigma}\right)^{1/2}
+ \left(\sum_{n\ge1}\frac{|\lambda_g(n)|^2}{n^\sigma}\right)^{1/2}.
+ \]
+ 当 \(\Re s=\sigma\) 时，式~\eqref{n2:eq:3001:diagonal} 的每一项乘 \(y^{s-2}\) 后，其绝对值积分之和恰是左边乘 \(\Gamma(\sigma+k-1)/(4\pi)^{\sigma+k-1}\)。因此可以对混合乘积逐项使用同一个变量替换，把 Gamma 积分中的参数恢复为 \(s+k-1\)，便得式~\eqref{n2:eq:3001:mellin}。
+\end{proof}
+
+ 以 \(f=g=\Delta\) 为例，权为十二，故 \(\lambda_\Delta(n)=\tau(n)n^{-11/2}\)。由 \(\tau(1)=1,\ \tau(2)=-24\)，算得 \(D_{\Delta,\Delta}(s)\) 在 \(n=1,2\) 的系数分别为 \(1,9/32\)。其中 \(9/32=|-24|^2/2^{11}\)。若直接用系数 \(\tau(n)^2\)，相应的 Dirichlet 级数就是 \(\sum_{n\ge1}\tau(n)^2 n^{-u}\)，其中 \(u=s+11\)。这正是\cite[第~416--417~页，式~(9)--(10) 及其后的级数]{Zagier-Rankin-Selberg}中 \(F(z)=y^{12}|\Delta(z)|^2\) 的例子，文中的 \(R(F,u-11)\) 即这里的 \(I_{\Delta,\Delta}(s)\)。若 \(f,g\) 都是归一化 Hecke 本征形式，\hyperref[n2:sec:3002]{下一节}将用各素数处的递推关系，计算这份级数与 Rankin--Selberg Euler 乘积相差的因子。
+

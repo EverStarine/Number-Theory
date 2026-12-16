@@ -1,0 +1,149 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 13.3 连续上同调的构造
+% 纲要位置：数论计划纲要.md，第 690 行。
+
+\section{连续上同调的构造}
+\label{n1:sec:1303}
+
+先看模 \(3\) 加法中的进位。给 \(\mathbb Z/3\mathbb Z\) 的三个剩余类分别选取代表 \(0,1,2\)。两个类 \(\bar 1,\bar 2\) 的和是 \(\bar 0\)，其代表是 \(0\)，但整数代表相加得到 \(1+2=3\)。两者相差 \(3\)，除以 \(3\) 便得到进位 \(1\)。
+
+\ProseParagraphBreak
+
+把整数相加换成群中的乘法，同样可以比较先取代表和先相乘的结果。设有群扩张 \(1\to A\to E\to G\to1\)，其中核 \(A\) 是交换群。给 \(G\) 的每个元素选一个在 \(E\) 中的代表。将 \(g,h\) 的代表相乘，与 \(gh\) 的代表相比，所得差异由一个 \(A\) 中的因子记下。对三个代表的乘积，先乘前两个或先乘后两个，结果应该相同。这就给出了这些因子必须满足的等式。接下来用二次余链记录这些因子，再用二次余边界描述改选代表造成的变化。
+
+% 纲要位置：数论计划纲要.md，第 692 行。
+\subsection{连续余链复形}
+\label{n1:subsec:1303:01}
+
+设 \(G\) 为投射有限群，\(A\) 是带连续左 \(G\)-作用的离散交换群，用加法记 \(A\) 的运算。\(r\ge1\) 时，所有连续映射 \(G^r\to A\) 在逐点相加之下组成\term[feiqiciyulian]{非齐次余链}[inhomogeneous cochain]群 \(C^r(G,A)\)。置 \(C^0(G,A)=A\)。对有限群取离散拓扑时，所有映射都连续。对 \(c\in C^r(G,A)\)，约定
+\begin{equation}\label{n1:eq:cochain-differential}
+	\begin{aligned}
+		(dc)(g_1,\ldots,g_{r+1})
+		={}&g_1c(g_2,\ldots,g_{r+1})\\
+		&+\sum_{j=1}^{r}(-1)^j
+		  c(g_1,\ldots,g_jg_{j+1},\ldots,g_{r+1})\\
+		&+(-1)^{r+1}c(g_1,\ldots,g_r).
+	\end{aligned}
+\end{equation}
+在零次有 \((da)(g)=ga-a\)，在一次有 \((dc)(g,h)=gc(h)-c(gh)+c(g)\)。令第二式为零，就是\hyperref[n1:sec:1302]{上一节}的一次余圈关系。
+
+\begin{theoremdefinition}\label{n1:prop:continuous-cochain-complex}
+	对任一投射有限群 \(G\) 和离散连续 \(G\)-模 \(A\)，式\eqref{n1:eq:cochain-differential}对 \(r\ge0\) 给出群同态 \(d^r:C^r(G,A)\to C^{r+1}(G,A)\)，且 \(d^{r+1}d^r=0\)。置 \(Z^r(G,A)=\ker d^r\)，\(B^r(G,A)=\operatorname{im}d^{r-1}\)（约定 \(B^0=0\)），分别称为 \(r\) 次\term[yuquan]{余圈}[cocycle]群和\term[yubianjie]{余边界}[coboundary]群。商群
+	\[
+		H^r(G,A)=Z^r(G,A)/B^r(G,A)
+	\]
+	称为 \(G\) 取值于 \(A\) 的 \(r\) 次\term[lianxuqunshangtongdiao]{连续群上同调}[continuous group cohomology]。\symidx{\(H^r(G,A)\)：离散连续模的群上同调}
+\end{theoremdefinition}
+\begin{proof}
+	加法、群的乘法与作用均连续，所以 \(dc\) 连续，且关于 \(c\) 可加。要看出 \(d^{r+1}d^r\) 的各项如何抵消，可以把输入的群元素看成相邻两点间的增量。这样，\(r\) 个增量对应于 \(r+1\) 个点，余链 \(c\) 也就改写成 \(r+1\) 个变量的齐次余链 \(F\)。换算公式为
+	\begin{equation}\label{n1:eq:homogeneous-inhomogeneous}
+		\begin{aligned}
+			F(x_0,\ldots,x_r)
+			&=x_0 c(x_0^{-1}x_1,\ldots,x_{r-1}^{-1}x_r),\\
+			c(g_1,\ldots,g_r)&=F(1,g_1,g_1g_2,\ldots,g_1\cdots g_r).
+		\end{aligned}
+	\end{equation}
+	第一式给出 \(F(gx_0,\ldots,gx_r)=gF(x_0,\ldots,x_r)\)。任一满足此等变条件的连续 \(F\) 都可用第二式还原，两式互逆。在齐次写法中，微分是依次删去一个顶点后所得各项的交错和。顶点取 \(1,g_1,g_1g_2,\ldots\) 时，删去第一个顶点后，首顶点为 \(g_1\)，要用等变性提取 \(g_1\) 的作用。删去内部顶点会把该点前后的两个增量合成 \(g_jg_{j+1}\)，删去末顶点则省去最后一个增量。代回便得到\eqref{n1:eq:cochain-differential}。作两次微分时，设要删去原序号为 \(i<j\) 的两个顶点。若先删 \(i\)，则 \(j\) 的序号减为 \(j-1\)，符号为 \((-1)^{i+j-1}\)。若先删 \(j\)，则 \(i\) 的序号不变，符号为 \((-1)^{i+j}\)。两项相消，故 \(d^{r+1}d^r=0\)。
+\end{proof}
+
+零次微分是 \(a\mapsto(g\mapsto ga-a)\)，故零次上同调正是由 \(G\) 固定的元素组成的群 \(A^G\)。以下用 \(H^r(K,A)\) 简记绝对 Galois 群 \(G_K\) 的连续上同调，只有在 \(A\) 已带给定的 \(G_K\)-作用时才使用这一记号。齐次与非齐次写法的对照亦见\cite[第~VII~章第~3~节，第~112--113~页]{Serre-LocalFields}。
+
+% 纲要位置：数论计划纲要.md，第 693 行。
+\subsection{bar 消解}
+\label{n1:subsec:1303:02}
+
+对有限群 \(G\)，给定 \(G^{r+1}\) 上的齐次余链后，可以把它按整数系数线性延拓到以这些元组为基的自由交换群上。余链的等变性恰好保证延拓后的映射在群环 \(R=\mathbb Z[G]\) 上线性。这样，删去顶点的运算就可以直接在自由模上进行。
+
+\ProseParagraphBreak
+
+考虑左 \(R\)-模组成的正合列
+\[
+	\cdots\xrightarrow{\partial_3}P_2\xrightarrow{\partial_2}P_1
+	\xrightarrow{\partial_1}P_0\xrightarrow{\varepsilon}\mathbb Z\to0,
+\]
+其中 \(G\) 在 \(\mathbb Z\) 上的作用平凡。若各 \(P_r\) 都是自由模，就称这条正合列为 \(\mathbb Z\) 的\term[ziyouxiaojie]{自由消解}[free resolution]。若各 \(P_r\) 都是投射模，便称为\term[toushexiaojie]{投射消解}[projective resolution]。记 \(\partial_0=\varepsilon\)，则闭链组成的子模 \(\ker\partial_r\) 正好是 \(\partial_{r+1}\) 的像。
+
+\ProseParagraphBreak
+
+在\subsecref{n1:subsec:0504:07}中，有限生成投射模是有限秩自由模的直和因子。去掉有限生成的限制，投射模仍指自由模的直和因子。它的一个等价条件是从该模出发的同态沿任一满同态都能提升。事实上，对自由模可以逐个提升基向量的像。对其直和因子，先把同态在另一个因子上补为零，提升后再限制回来。反过来，取一个到所给模的自由模满射，沿此满射提升恒等映射就得到一个右逆，故所给模同构于这个自由模的直和因子。
+
+\begin{theoremdefinition}\label{n1:thm:bar-resolution-comparison}
+	设 \(G\) 为有限群，\(R=\mathbb Z[G]\) 为其整群环。在 \(P_r=\mathbb Z[G^{r+1}]\) 上令 \(G\) 同时左乘全部坐标；对 \(r\ge1\)，边界 \(\partial_r\) 是依次删去一个坐标所得各项的交错和，增广 \(\varepsilon:P_0\to\mathbb Z\) 把每个基元送到 \(1\)。这给出平凡 \(R\)-模 \(\mathbb Z\) 的自由消解，称为 \term[barxiaojie]{bar 消解}[bar resolution]。对任意左 \(R\)-模 \(A\)，\(\operatorname{Hom}_R(P_\bullet,A)\) 就是齐次余链复形。若将 \(P_\bullet\) 换成 \(\mathbb Z\) 的任一投射 \(R\)-模消解，所得上同调与原来的上同调自然同构。
+\end{theoremdefinition}
+\begin{proof}
+	每个 \(G\)-轨道恰含一个首坐标为 \(1\) 的元组，且非恒等群元不固定任何元组。故首坐标为 \(1\) 的元组组成 \(P_r\) 的一组 \(R\)-基。忘掉 \(G\)-作用，将元组 \((x_0,\ldots,x_r)\) 送到 \((1,x_0,\ldots,x_r)\)，记作 \(s_r\)，并置 \(s_{-1}(1)=(1)\)。把插入的 \(1\) 删去得到原元组，其余各项同 \(s_{r-1}\partial_r\) 的对应项抵消，故 \(\partial_{r+1}s_r+s_{r-1}\partial_r=1\)，这里 \(\partial_0=\varepsilon\)。特别地，若 \(\partial_r x=0\)，则 \(x=\partial_{r+1}s_r(x)\)，故增广复形正合。\(s_r\) 只用来检验正合性。从 \(P_r\) 到 \(A\) 的 \(R\)-线性映射与元组上的 \(G\)-等变函数一一对应。将映射与 \(\partial\) 预合成，就相当于对函数作齐次微分。
+
+	再设 \(Q_\bullet\to\mathbb Z\) 是另一投射消解。要把 \(\mathbb Z\) 的恒等映射提升为链映射 \(f:P_\bullet\to Q_\bullet\)，先将 \(P_0\to\mathbb Z\) 沿 \(Q_0\to\mathbb Z\) 提升。已构造到次数 \(r-1\) 时，\(f_{r-1}\partial_r\) 的像落在 \(Q_{r-1}\) 的闭链所成的子模中。由正合性，边界映射 \(\partial_r^Q\) 的像恰是这个子模。因 \(P_r\) 是投射模，沿 \(\partial_r^Q\) 提升 \(f_{r-1}\partial_r\)，就得到 \(f_r:P_r\to Q_r\)，满足 \(\partial_r^Q f_r=f_{r-1}\partial_r\)。
+
+	两次选择所得的 \(f,f'\) 链同伦。具体地，置 \(h_{-1}=0\)。在零次，\(f_0-f'_0\) 的像落在增广映射的核中，因为 \(f,f'\) 提升同一个映射。一般地，若已构造到 \(h_{r-1}\)（\(r\ge1\)），则 \(f_r-f'_r-h_{r-1}\partial_r\) 的像落在 \(Q_r\) 的闭链所成的子模中，这是把 \(\partial_r^Q\) 作用于它并用前一级同伦等式得到的。因此在每一步都可再提升一次，得到 \(h_r:P_r\to Q_{r+1}\)，使 \(f-f'=\partial^Qh+h\partial\)。同样可构造反向的链映射。两次复合和各自的恒等映射都是同一增广恒等映射的提升，故分别同伦。
+
+	取 \(\operatorname{Hom}_R(-,A)\) 后，同伦的链映射在上同调上诱导相同的映射。事实上，对余圈 \(\alpha:Q_r\to A\)，有 \(\alpha\partial^Q_{r+1}=0\)，所以
+	\[
+		\alpha f_r-\alpha f'_r=(\alpha h_{r-1})\partial_r.
+	\]
+	右端是余边界，在 \(r=0\) 时为零。于是两个方向的链映射在上同调上给出互逆的同构。对系数模的同态只须在值上作复合，所以这些同构对 \(A\) 自然。
+\end{proof}
+
+在投射有限群上，\hyperref[n1:subsec:1303:01]{前一小节}的余链带有连续性条件。\cref{n1:thm:continuous-cohomology-colimit}将从有限商的余链恢复连续上同调，因而有限层上的消解比较也可以用于计算。
+
+% 纲要位置：数论计划纲要.md，第 694 行。
+\subsection{挠子与群扩张}
+\label{n1:subsec:1303:03}
+
+先考虑只给定平移、还没有指定原点的集合。设 \(X\) 是加法群 \(A\) 的\term[naozi]{挠子}[torsor]，即 \(A\) 在非空集 \(X\) 上自由且传递地作用，写作 \(x+a\)。给 \(X\) 取离散拓扑，令 \(G\) 连续作用在 \(X\) 上，要求 \(g(x+a)=gx+ga\)。选 \(x\in X\) 作原点，以 \(gx=x+c(g)\) 定义 \(c\)。先用 \(hx=x+c(h)\)，再用 \(g(x+c(h))=gx+g c(h)\)，就得到余圈关系 \(c(gh)=c(g)+gc(h)\)。若改用 \(x+a\) 作原点，位移从 \(c(g)\) 变为 \(c(g)+ga-a\)，即余圈改为 \(c+da\)。
+
+\ProseParagraphBreak
+
+反过来，由任一连续余圈在 \(A\) 上定义 \(g*x=c(g)+gx\)，就得到这样的挠子。相容同构必须保持 \(A\) 的平移作用，故只能是形如 \(x\mapsto x+a\) 的平移。它把 \(c\) 给出的作用变为 \(c'\) 给出的作用，恰好要求 \(c(g)+gx+a=c'(g)+gx+ga\)，即 \(c-c'=da\)。原来的作用连续时，位移 \(c\) 连续。反过来，由连续 \(c\) 构造的作用也是连续的。因此 \(H^1(G,A)\) 分类这些带相容 \(G\)-作用的挠子的同构类。零类对应有 \(G\)-不动点的情形。
+
+\begin{example}\label{n1:exm:reflection-integral-torsor}
+	设 \(G=\{1,\sigma\}\) 在 \(\mathbb Z\) 上由 \(\sigma a=-a\) 作用。取整数 \(t\)，在整点直线上令 \(\sigma*x=t-x\)。这是相容的挠子作用，所给余圈在 \(\sigma\) 处取值 \(t\)。每个整数都可如此出现，而换原点使 \(t\) 改变一个偶数，所以 \(H^1(G,\mathbb Z)=\mathbb Z/2\mathbb Z\)（此处系数带上述符号作用）。不动点方程为 \(2x=t\)，正好在零类上有整点解。
+\end{example}
+
+\begin{proposition}\label{n1:prop:factor-set-extensions}
+	设 \(G\) 为有限群，\(A\) 为左 \(G\)-模。则 \(H^2(G,A)\) 与使共轭作用等于给定作用的扩张 \(1\to A\to E\to G\to1\) 的等价类一一对应。这里的等价要求在核 \(A\) 和商 \(G\) 上均诱导恒等映射。零类对应有群同态截面的扩张。
+\end{proposition}
+\begin{proof}
+	选集合截面 \(s:G\to E\)，令 \(s(1)=1\)。将 \(A\) 认作核。因 \(A\) 交换，同一陪集的两个代表在 \(A\) 上诱导相同的共轭作用。将 \(A\) 内部的运算写成加法，在 \(E\) 中写 \(s(g)s(h)=f(g,h)s(gh)\)。系数 \(f\) 称为\term[yinziji]{因子集}[factor set]。结合律给出
+	\[
+		f(g,h)+f(gh,k)=g f(h,k)+f(g,hk).
+	\]
+	这正是 \(df=0\)。截面改为 \(s'(g)=t(g)s(g)\) 时，由 \(s(g)t(h)s(g)^{-1}=g t(h)\)，新因子集的值为 \(f(g,h)+t(g)+g t(h)-t(gh)\)，即 \(f+dt\)。等价的扩张可以沿同构传递截面，故给出同一个类。
+
+	反过来，任一二次余圈都可规范为 \(f(1,g)=f(g,1)=0\)。事实上，余圈关系给出 \(f(1,g)=f(1,1)\) 和 \(f(g,1)=g f(1,1)\)，减去常值一次余链 \(t(g)=f(1,1)\) 的微分即可。现在在 \(A\times G\) 上定义
+	\[
+		(a,g)(b,h)=(a+gb+f(g,h),gh).
+	\]
+	余圈关系保证结合律，规范化保证 \((0,1)\) 是单位元。每个 \((a,g)\) 有右逆，其第二坐标取 \(g^{-1}\)，第一坐标取 \(-g^{-1}(a+f(g,g^{-1}))\)。在有单位元的结合运算下，若每个元素都有右逆，则右逆也是左逆。事实上，若 \(xy=1\)，再给 \(y\) 取一个右逆 \(z\)，就有 \(x=x(yz)=(xy)z=z\)，故 \(yx=1\)。因此这是群，且 \((a,1)\) 构成核，由 \((0,g)(a,1)=(ga,1)(0,g)\) 可知共轭给出原来的作用。截面 \(g\mapsto(0,g)\) 恢复 \(f\)。反过来，对原扩张，\((a,g)\mapsto as(g)\) 是这一模型到 \(E\) 的同构。相差余边界对应改变截面，故两种构造互逆。恰在类为零时可把因子集选为零，此时截面是群同态。
+\end{proof}
+
+在乘法群 \(A=L^\times\) 上，上面的加法换成乘法。这样得到的因子集控制\subsecref{n1:subsec:1402:03}中交叉积的乘法；结合律所要求的仍是同一个余圈条件。
+
+% 纲要位置：数论计划纲要.md，第 695 行。
+\subsection{连续上同调的长正合列}
+\label{n1:subsec:1303:04}
+
+设 \(A\) 是 \(G\)-模 \(B\) 的子模，商模 \(C=B/A\) 中有一个 \(G\)-不变的元素 \(c\)。任选一个提升 \(b\in B\)，各个差 \(gb-b\) 都落在 \(A\) 里。改换 \(b\) 时，这些差改变一个 \(A\)-值余边界，所以它们给出一个确定的一次上同调类。这个类为零，恰好意味着可以调整 \(b\) 得到不变提升。以下把同样的做法用到任意次数的余圈上。
+
+\begin{theorem}\label{n1:thm:cohomology-long-exact}
+	设 \(G\) 为投射有限群，\(0\to A\xrightarrow{\iota}B\xrightarrow{q}C\to0\) 为离散连续 \(G\)-模的短正合列。则有自然的长正合列
+	\[
+		0\longrightarrow A^G\longrightarrow B^G\longrightarrow C^G
+		\xrightarrow{\delta} H^1(G,A)\longrightarrow H^1(G,B)\longrightarrow\cdots .
+	\]
+	一般地，\(H^r(G,C)\xrightarrow{\delta}H^{r+1}(G,A)\) 把 \([c]\) 送到 \([\iota^{-1}(d\widetilde c)]\)，其中 \(\widetilde c\) 是 \(c\) 的任一连续余链提升。
+\end{theorem}
+\begin{proof}
+	在余链层，核可逐值辨认。对 \(C\)-值余链也可逐值提升：其像有限，因为 \(G^r\) 紧而 \(C\) 离散；给每个值选一个原像，并在相应的纤维上恒取这个原像，便得到连续的 \(B\)-值余链。这个提升无需与 \(G\) 的作用相容，因为采用的是非齐次余链。若 \(dc=0\)，则 \(q(d\widetilde c)=0\)，而 \(d(d\widetilde c)=0\)，故上式给出 \(A\)-值余圈。改变提升会给它加上一个余边界；在 \(r\ge1\) 时，若把 \(c\) 改成 \(c+dz\)，则可以把提升改成 \(\widetilde c+d\widetilde z\)，所得高一次的类不变。两个提升的和可作余圈之和的提升，这也给出可加性。
+
+	在 \(H^r(G,C)\) 处，\(\delta[c]=0\) 恰好意味着 \(d\widetilde c=\iota(da)\)。此时 \(\widetilde c-\iota(a)\) 是提升 \(c\) 的余圈。在 \(H^{r+1}(G,A)\) 处，一个类 \([u]\) 映到零恰好意味着 \(\iota(u)=dv\)；于是 \(qv\) 是余圈且 \(\delta[qv]=[u]\)。在 \(H^r(G,B)\) 处（\(r\ge1\)），若余圈 \(v\) 的像为 \(dz\)，则 \(v-d\widetilde z\) 取值于 \(A\)，从而 \([v]\) 来自 \(H^r(G,A)\)。各处反向包含由构造可见。在次数零，直接取不变量便给出起始处的单射与核。最后，给定两个短正合列之间的交换图，系数同态把原列中的提升送到新列中相应余圈的提升，并与微分交换。这就是连接映射的自然性。
+\end{proof}
+
+\begin{example}\label{n1:exm:cyclic-carry-connecting}
+	取 \(G=\mathbb Z/m\mathbb Z\)，\(m\ge2\)，在短正合列 \(0\to\mathbb Z\xrightarrow{\,m\,}\mathbb Z\to\mathbb Z/m\mathbb Z\to0\) 中各系数的作用均平凡。恒等同态 \(G\to\mathbb Z/m\mathbb Z\) 是一次余圈。把每个剩余类提升为 \(0,\ldots,m-1\) 中的代表，微分就是两个代表之和减去和的代表。除以 \(m\) 后得到整数值因子集
+	\[
+		f(\bar i,\bar j)=\left\lfloor\frac{i+j}{m}\right\rfloor
+		\qquad(0\le i,j<m).
+	\]
+	它在加法需要进位时取值 \(1\)。若这个二次上同调类为零，由正合性，恒等同态就能提升为 \(G\to\mathbb Z\) 的同态。但有限群到 \(\mathbb Z\) 的同态只能是零，故此类非零。在群扩张模型中，通过 \((a,\bar i)\mapsto ma+i\) 可把中间群认作 \(\mathbb Z\)，核的嵌入就是乘以 \(m\)。
+\end{example}

@@ -1,0 +1,66 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 29.1 \(\mathbb Z_p\) 扩张
+
+\section{\texorpdfstring{\(\mathbb Z_p\)}{\detokenize{Z_p}} 扩张}
+\label{n3:sec:2901}
+
+要看一座 \(\mathbb Z_p\) 扩张有哪些有限层，最容易从有理数域的分圆域算起。先在 \(p\) 幂次分圆域中取出次数为 \(p^n\) 的循环子扩张，再在各层观察同一个素数的 Frobenius。它的阶决定剩余次数，也决定上层素理想取范数时出现的指数。
+
+\subsection{分圆塔的有限层}
+\label{n3:subsec:2901:01}
+
+设 \(K\) 为数域。若无限 Galois 扩张 \(K_\infty/K\) 的 Galois 群 \(\Gamma\) 在 Krull 拓扑下同构于加法群 \(\mathbb Z_p\)，就称它是一个 \term[Zpkuozhang]{\(\mathbb Z_p\) 扩张}[\(\mathbb Z_p\)-extension]。把 \(\Gamma\) 写成乘法群，记 \(\Gamma_n=\Gamma^{p^n}\) 及 \(K_n=K_\infty^{\Gamma_n}\)。在上述同构下，\(\Gamma_n\) 对应于 \(p^n\mathbb Z_p\)。事实上，\(\mathbb Z_p\) 的每个非零闭子群都是这样的子群：取其中赋值最小的元素 \(p^nu\)，其整数倍的闭包为 \(p^n\mathbb Z_p\)，而子群的每个元素又都属于 \(p^n\mathbb Z_p\)。由 Galois 对应，\(K_n/K\) 是次数 \(p^n\) 的唯一子扩张，且 \(K_\infty=\bigcup_n K_n\)。
+
+\ProseParagraphBreak
+
+先从有理数域的分圆扩张构造这座塔，再与任意底域 \(K\) 取合成。分圆多项式的不可约性见第一卷第~9.2.1~小节。通过在各阶单位根上的作用，把所有 \(p\) 幂次分圆域的并的 Galois 群认作 \(\mathbb Z_p^\times\)。当 \(p\) 为奇素数时，每个单位都唯一地分解为一个 \((p-1)\) 次单位根与一个主单位的乘积（第一卷第~10.4.1~小节的单位分解）。记有限因子为 \(\Delta\)，取其不动域 \(C_\infty\)。在 \(\mathbb Q(\zeta_{p^{n+1}})\) 中，\(\Delta\) 的不动域 \(C_n\) 次数为 \(p^n\)。当 \(p=2\) 时，取
+\[
+  \mathbb Z_2^\times=\{1,-1\}\times(1+4\mathbb Z_2),\qquad
+  C_n=\mathbb Q(\zeta_{2^{n+2}})^+ ,
+\]
+其中加号表示复共轭的不动域。此时 \(C_0=\mathbb Q\)，\(C_1=\mathbb Q(\sqrt2)\)，因为 \(\zeta_8+\zeta_8^{-1}=\sqrt2\)。在两种情形中，\(p\) 进对数都将主单位因子同构到 \(\mathbb Z_p\) 的一个非零开子群，因此这些有限层组成了 \(\mathbb Q\) 的\term[fenyuankuozhang]{分圆 \(\mathbb Z_p\) 扩张}[cyclotomic \(\mathbb Z_p\)-extension]。
+
+\ProseParagraphBreak
+
+一般地，取 \(K_\infty=KC_\infty\)。交域 \(K\cap C_\infty\) 的次数有限，故等于某个 \(C_s\)。限制自同构将 \(\operatorname{Gal}(KC_{s+n}/K)\) 嵌入 \(\operatorname{Gal}(C_{s+n}/C_s)\)，其像的不动域正是 \(K\cap C_{s+n}=C_s\)。有限 Galois 对应表明这个嵌入是满射。取逆极限便知 \(K_\infty/K\) 仍是 \(\mathbb Z_p\) 扩张，它的第 \(n\) 层是 \(KC_{s+n}\)。
+
+\subsection{拓扑生成元与素数分解}
+\label{n3:subsec:2901:02}
+
+若 \(\gamma\) 的整数次幂在 \(\Gamma\) 中稠密，便称 \(\gamma\) 为\term[tuopushengchengyuan]{拓扑生成元}[topological generator]。在 \(\Gamma\simeq\mathbb Z_p\) 中，这等价于 \(\gamma\) 对应于一个 \(p\) 进单位，因为非零 \(p\) 进整数生成的闭加法子群由它的赋值决定。选定 \(\gamma\) 后，每个群元素都唯一地写作 \(\gamma^a\)（\(a\in\mathbb Z_p\)），在第 \(n\) 层只需知道 \(a\bmod p^n\)。对 \(\mathbb Q\) 的分圆塔，奇素数时可取 \(\gamma=1+p\)，在 \(p=2\) 时可取 \(\gamma=5\)。两者的对数赋值分别为一和二，它们的整数倍分别稠密于 \(p\mathbb Z_p\) 和 \(4\mathbb Z_2\)。一般地，若 \(K\cap C_\infty=C_s\)，则 \(\operatorname{Gal}(KC_\infty/K)\) 对应于指数为 \(p^s\) 的开子群，可取该生成元的 \(p^s\) 次幂。
+
+\ProseParagraphBreak
+
+先看 \(C_n/\mathbb Q\) 的素数分解。对 \(\ell\ne p\)，分圆域在 \(\ell\) 处不分歧，算术 Frobenius 把单位根 \(\zeta\) 送到 \(\zeta^\ell\)。将单位 \(\ell\in\mathbb Z_p^\times\) 投影到主单位因子，写作 \(\gamma^a\)。若 \(a\ne0\)，令 \(t=v_p(a)\)。在阶 \(p^n\) 的商群中，\(\gamma^a\) 的阶等于 \(p^{\max(n-t,0)}\)，因为它的 \(d\) 次幂为一恰好等价于 \(p^n\mid da\)。这就是 \(\ell\) 在 \(C_n\) 中的剩余次数。扩张次数 \(p^n\) 除以剩余次数，得 \(\ell\) 上方的素理想个数为 \(p^{\min(n,t)}\)。若投影为一，各层均完全分裂。
+
+\begin{example}\label{n3:exm:cyclotomic-frobenius-layers}
+ 取 \(p=3\)。在 \(\mathbb Z_3^\times\) 中，主单位模三等于一。\(2\) 模三等于负一，所以它的主单位部分是 \(-2\)；\(19\) 已经模三等于一，主单位部分就是 \(19\)。对 \(u\in1+3\mathbb Z_3\)，有 \(v_3(\log u)=v_3(u-1)\)（\(u\ne1\)）。由于 \(v_3(\log4)=1\)，两者写成 \(4^a\) 时的指数赋值分别为 \(v_3(-3)-1=0\) 和 \(v_3(18)-1=1\)。因此 \(2\) 在每个有限层都保持为素理想。\(19\) 在次数三的一层完全分裂，在此后的每一层都恰有三个素理想，各自的剩余次数从一开始逐层乘三。
+\end{example}
+
+\subsection{理想类的范数与延拓}
+\label{n3:subsec:2901:03}
+
+写 \(A_n=\operatorname{Cl}(K_n)[p^\infty]\)，即普通理想类群中阶为 \(p\) 的幂的元素所成的子群，群运算用加法。对 \(L=K_r\supseteq F=K_n\)，范数 \(N_{L/F}\) 把 \(L\) 的素理想 \(\mathfrak P\) 送到 \(\mathfrak p^{f(\mathfrak P/\mathfrak p)}\)，其中 \(\mathfrak p=\mathfrak P\cap\mathcal O_F\)。向上延拓 \(j_{L/F}\) 则把 \(\mathfrak p\) 送到 \(\prod_{\mathfrak P\mid\mathfrak p}\mathfrak P^{e(\mathfrak P/\mathfrak p)}\)。二者都保持主理想，故诱导类群间的同态，也保持由 \(p\) 幂阶元素组成的子群。设 \(G=\operatorname{Gal}(L/F)\)，则
+\[
+     N_{L/F}j_{L/F}=[L:F],\qquad j_{L/F}N_{L/F}=\sum_{\sigma\in G}\sigma .
+\]
+第一式来自 \(\sum_{\mathfrak P\mid\mathfrak p}ef=[L:F]\)。为证第二式，从一个 \(\mathfrak P\) 出发取全部共轭，它的每个共轭素理想恰出现 \(ef\) 次，这是分解群的阶。乘起来便得到先取范数再延拓的理想。特别地，在上层成为主理想的类，其阶整除扩张次数。
+
+\ProseParagraphBreak
+
+范数可逐层复合，且与 \(\Gamma\) 的作用可交换。我们可以同时记录所有序列 \((c_n)_{n\ge0}\)，其中 \(c_n\in A_n\) 且 \(N_{K_{n+1}/K_n}(c_{n+1})=c_n\)。这些序列逐项相加，构成逆极限 \(X=\varprojlim_n A_n\)。在类域论中也能看出为何向下取范数。设 \(H_F/F\) 是对应于普通类群的 \(p\) 幂阶子群的 Hilbert \(p\) 类域，即最大的交换 \(p\) 扩张，其中有限素位均不分歧，实位均完全分裂。则 \(LH_F/L\) 仍满足这些条件，因而包含在 \(H_L\) 中。对 \(\mathfrak P\mid\mathfrak p\)，在剩余域上取 \(\#(\mathcal O_L/\mathfrak P)\) 次幂，相当于取 \(\#(\mathcal O_F/\mathfrak p)\) 次幂 \(f(\mathfrak P/\mathfrak p)\) 次。所以在 Artin 同构下，将上层的自同构限制到 \(H_F\)，恰好对应理想范数（第一卷定理--定义~19.7.1 的 Hilbert 类域 Artin 同构）。
+
+\begin{example}\label{n3:exm:cyclotomic-tower-trivial-class}
+ 在 \(\mathbb Q\) 的分圆 \(\mathbb Z_p\) 扩张中，所有 \(A_n\) 都为零。为验证这件事，先注意 \(p\) 在每个 \(p\) 幂次分圆域中完全分歧：\(\Phi_{p^r}(1+S)\) 是 Eisenstein 多项式，它的常数项为 \(p\)，模 \(p\) 的约化是 \(S^{\varphi(p^r)}\)。故 \(p\) 在子域 \(C_n\) 中也完全分歧，其余有限素数均不分歧。
+
+ 令 \(H_n\) 为 \(C_n\) 的 Hilbert \(p\) 类域。域 \(C_n\) 的每个共轭自同构都保持这一定义，故 \(H_n/\mathbb Q\) 是 Galois 扩张，其群 \(G\) 的阶为 \(p\) 的幂。由于 \(H_n/C_n\) 不分歧，\(G\) 中 \(p\) 上方一个素位的惯性群 \(I\) 同构地映到 \(\operatorname{Gal}(C_n/\mathbb Q)\)。若 \(I\) 是真子群，取包含它的一个极大子群 \(J\)。有限 \(p\) 群的极大子群正规且指数为 \(p\)，故 \(J\) 包含 \(I\) 的全部共轭。不动域 \(H_n^J/\mathbb Q\) 便是处处不分歧的循环 \(p\) 次扩张，且实位完全分裂。由 \(\mathbb Q\) 的类数为一和 Hilbert 类域定理，这样的扩张不存在。因此 \(I=G\)，从而 \(H_n=C_n\)，所求的 \(p\) 类群平凡。
+\end{example}
+
+\subsection{多变量扩张中的单变量方向}
+\label{n3:subsec:2901:04}
+
+若一座 Galois 扩张的群同构于 \(\mathbb Z_p^2\)，怎样从中选出一座单变量塔？选定群坐标后，对每个 \(a\in\mathbb Z_p\) 取连续满同态 \((x,y)\mapsto x+ay\)。其核由 \((-a,1)\) 拓扑生成，核的不动域给出一个 \(\mathbb Z_p\) 扩张。第 \(n\) 层对应的开子群由条件 \(x+ay\equiv0\bmod p^n\) 决定。两个斜率 \(a,b\) 在模 \(p^n\) 下相等时，这两个有限层相同。反过来，若有限层相同，把 \((-a,1)\) 代入第二个条件即得 \(a\equiv b\bmod p^n\)。所以不同的方向可以共有若干个起始层，随后分开。
+
+\ProseParagraphBreak
+
+也可同时保留两个坐标模 \(p^n\) 的信息。所得商群为 \((\mathbb Z/p^n\mathbb Z)^2\)，相应扩张的次数是 \(p^{2n}\)。下文研究类数增长时将固定一个单变量方向，每一次范数都沿这座塔取。

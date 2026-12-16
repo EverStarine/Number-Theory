@@ -1,0 +1,53 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：Iwasawa 模的特征元素
+
+\section{Iwasawa 模的特征元素}
+\label{n3:sec:E03}
+
+在交换环上，若一个扭模是方形关系矩阵的余核，就可以取这个方阵的行列式。改变源或目标的基，只会给行列式乘上一个单位。在\hyperref[n3:sec:E02]{上一节}的非交换环中，有些关系矩阵也会在局部化后变得可逆。为了记录这些矩阵而仍能处理换基，先把不同大小的可逆矩阵放进同一个群，再把矩阵之间的交换子变成单位元。
+
+\ProseParagraphBreak
+
+设 \(A\) 是含幺环。把 \(B\in\operatorname{GL}_n(A)\) 嵌入下一级矩阵群时取 \(\operatorname{diag}(B,1)\)，由此得到稳定一般线性群 \(\operatorname{GL}(A)\)。将该群除以交换子群，所得的交换群称为环的\term[diyidaishuKqun]{第一代数 \(K\) 群}[first algebraic K-group]，记为 \(K_1(A)\)。写 \([B]\) 表示矩阵的类，便有 \([BC]=[B][C]\)。一块可逆矩阵与单位块交换位置是共轭变换，在交换群中不改变元素。于是把 \(\operatorname{diag}(B,C)\) 写成 \(\operatorname{diag}(B,I)\operatorname{diag}(I,C)\)，便知它的类等于 \([B][C]\)。
+
+\ProseParagraphBreak
+
+给第 \(i\) 行加上第 \(j\) 行的左倍数 \(a\)，等于左乘 \(I+a e_{ij}\)，其中 \(e_{ij}\) 是矩阵单位。补上单位块后，可取一个不同于 \(i,j\) 的指标 \(k\)。令 \(U=I+a e_{ik}\)、\(V=I+e_{kj}\)，两者的逆分别把加号改成减号。展开 \(UVU^{-1}V^{-1}\)，由 \(e_{ik}e_{kj}=e_{ij}\) 而 \(e_{kj}e_{ik}=0\)，得到 \(I+a e_{ij}\)。所以这种初等变换的矩阵是交换子，其在 \(K_1(A)\) 中的类为一。
+
+\ProseParagraphBreak
+
+沿用\secref{n3:sec:E02}中的紧 \(p\) 进李群 \(G\)、闭正规子群 \(H\)、商群 \(\Gamma\simeq\mathbb Z_p\) 和分母集 \(S^*\)，写 \(R=\mathbb Z_p[[G]]\)。再设 \(G\) 中没有阶为 \(p\) 的元素。若有限生成左 \(R\)-模 \(M\) 在 \(S^*\) 处局部化后成为零模，就把它列入范畴 \(\mathfrak M_H(G)\)。用 \(M(p)=\bigcup_{n\ge1}M[p^n]\) 记由被某个 \(p\) 幂消去的元素组成的子模。局部化前也可以检验这个条件：\(M\) 属于 \(\mathfrak M_H(G)\) 当且仅当 \(M/M(p)\) 在 \(\mathbb Z_p[[H]]\) 上有限生成，见 \cite[命题~2.3、第~3~节开头]{CoatesEtAl2005GL2Main}。在这个范畴的\term[Grothendieckqun]{Grothendieck 群}[Grothendieck group] \(K_0(\mathfrak M_H(G))\) 中，每个模的同构类给出一个生成元 \([M]\)，每个短正合列 \(0\to M'\to M\to M''\to0\) 给出关系 \([M]=[M']+[M'']\)。
+
+\ProseParagraphBreak
+
+由于 \(G\) 没有 \(p\) 阶元素，\(R\) 有有限整体维数，因而这些模可以用有限生成投射模作有限分解。对此处的分母集，局部化定理和边界映射的满射性给出正合列
+
+\begin{equation}\label{n3:eq:appe-localization-boundary}
+ K_1(R)\ \longrightarrow\ K_1(R_{S^*})
+ \ \xrightarrow{\ \partial_G\ }\ K_0(\mathfrak M_H(G))
+ \ \longrightarrow\ 0 .
+\end{equation}
+所用的两个结论分别见 \cite[第~3~节，式~(23)--(24)、命题~3.4]{CoatesEtAl2005GL2Main}。把左自由模的元素写作行向量，由右乘矩阵给出左线性映射。设 \(B\) 在 \(R\) 上给出单射 \(R^n\to R^n\)，且局部化后可逆。原映射还可能有余核：它恰是把源放在次数一、目标放在次数零时所得两项复形的零次同调。取边界为这个复形同调的交错和，符号约定便是
+\[
+        \partial_G([B])=[\operatorname{coker} B].
+\]
+特别地，若 \(s\in S^*\)，右乘 \(s\) 的像是左理想 \(Rs\)，故 \(\partial_G([s])=[R/Rs]\)。
+
+\ProseParagraphBreak
+
+若 \(M\in\mathfrak M_H(G)\)，任取满足 \(\partial_G(\xi_M)=[M]\) 的 \(\xi_M\in K_1(R_{S^*})\)，称为 \(M\) 的一个\term[tezhengyuansu]{特征元素}[characteristic element]，见 \cite[式~(33)]{CoatesEtAl2005GL2Main}。由式~\eqref{n3:eq:appe-localization-boundary}可知，每个这样的 \(M\) 都有特征元素。若 \(\xi,\eta\) 都代表 \(M\)，则 \(\partial_G(\xi\eta^{-1})=0\)，所以 \(\xi\eta^{-1}\) 来自 \(K_1(R)\)。反过来，乘以 \(K_1(R)\) 的任一像，边界保持不变。因此由 \(M\) 确定的是 \(K_1(R_{S^*})\) 中模去这个像的陪集。在短正合列中把 \(M'\) 和 \(M''\) 的特征元素相乘，便得到 \(M\) 的一个特征元素，因为乘积的边界是两端边界之和。
+
+\begin{example}\label{n3:exm:appe-triangular-class}
+ 任取 \(s,t\in S^*\) 和 \(b\in R\)。令 \(M\) 为右乘矩阵 \(B=\left(\begin{smallmatrix}s&b\\0&t\end{smallmatrix}\right)\) 的余核。映射将 \((x,y)\) 送到 \((xs,xb+yt)\)。因为两个分母都是非零因子，若像为零，先由 \(xs=0\) 得 \(x=0\)，再由 \(yt=0\) 得 \(y=0\)。在局部化环上有分解
+ \[
+ B=
+ \begin{pmatrix}s&0\\0&t\end{pmatrix}
+ \begin{pmatrix}1&s^{-1}b\\0&1\end{pmatrix}.
+ \]
+ 右边的第二个因子是初等矩阵，所以 \([B]=[s][t]\)。这里 \(s^{-1}b\) 的次序由矩阵乘法确定。也可在原环上核对边界：取第一坐标模去 \(Rs\)，得到满射 \(M\to R/Rs\)。若第一坐标为 \(xs\)，减去 \((xs,xb)\) 后可用 \((0,y')\) 代表同一类。两个这样的代表之差来自 \(B\) 时，第一坐标为零迫使原像形如 \((0,y)\)，故第二坐标之差恰属于 \(Rt\)。由此得到
+ \[
+       0\longrightarrow R/Rt\longrightarrow M
+         \longrightarrow R/Rs\longrightarrow0.
+ \]
+ 矩阵中的 \(b\) 可以改变这个扩张，但对其类总有 \([M]=[R/Rt]+[R/Rs]\)。
+\end{example}

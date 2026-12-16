@@ -1,0 +1,82 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 3.1 Roth 定理
+% 纲要位置：数论计划纲要.md，第 2820 行。
+
+\section{Roth 定理}
+\label{n3:sec:0301}
+
+用分数 \(p/q\) 逼近 \(\sqrt[3]{2}\) 时，把分数代入它的最小多项式 \(X^3-2\)，可知误差至少是 \(q^{-3}\) 的一个固定倍数。另一方面，\chapref{n3:ch:01}证明了每个无理数都有无穷多个误差小于 \(q^{-2}\) 的近似。若固定 \(0<\varepsilon<1\)，把误差上限改为 \(q^{-2-\varepsilon}\)，还能找到无穷多个这样的分数吗？上面的两个估计都回答不了这个问题。Roth 定理对这个三次根和任何实代数无理数都给出了答案。
+
+% 纲要位置：数论计划纲要.md，第 2822 行。
+% 纲要条目：Roth 定理的两种表述
+\subsection{Roth 定理的两种表述}
+\label{n3:subsec:0301:01}
+
+给定无理实数 \(\alpha\)，固定 \(\kappa>0\)，考察不等式
+\[
+  0<\left|\alpha-\frac pq\right|<q^{-\kappa}
+\]
+的既约分数解 \(p/q\)，这里总取 \(q>0\)。使这个不等式有无穷多个解的所有 \(\kappa\) 的上确界称为 \(\alpha\) 的\term[youlibijinzhishu]{有理逼近指数}[irrationality exponent]，记为 \(\mu(\alpha)\)，允许取 \(+\infty\)。\symidx{\(\mu(\alpha)\)：无理实数的有理逼近指数}
+
+\ProseParagraphBreak
+
+对任意无理实数都有 \(\mu(\alpha)\ge2\)。事实上，取正整数 \(Q\)，把 \(0,\alpha,\ldots,Q\alpha\) 的小数部分放入 \([0,1)\) 的 \(Q\) 个等长半开区间。落在同一区间的两项相减，得到整数 \(p,q\)，其中 \(1\le q\le Q\)，且 \(0<|q\alpha-p|<1/Q\)。因而
+\[
+  0<|\alpha-p/q|<1/(qQ)\le 1/q^2.
+\]
+约分不会增大分母，所以误差仍小于既约分母平方的倒数。让 \(Q\) 趋向无穷，这些分数与 \(\alpha\) 的距离小于 \(1/Q\)，所以任何有限个分数都不足以包含它们。
+
+\ProseParagraphBreak
+
+若 \(\alpha\) 还是代数数，误差界的指数只要比 \(2\) 大一点，就会把近似的数目限制为有限。这是\term[Rothdingli]{Roth 定理}[Roth's theorem]\footnote{克劳斯·弗里德里希·罗特（Klaus Friedrich Roth，1925--2015），英国数学家，研究了代数数的有理逼近、数列的分布偏差和等差数列。}的内容，见 Roth 原文\cite[第~2~页的主定理]{Roth1955Rational}。
+\begin{theorem}[Roth]\label{n3:thm:roth}
+ 设 \(\alpha\) 是实代数无理数。对每个给定的 \(\varepsilon>0\)，不等式
+ \begin{equation}\label{n3:eq:roth-denominator}
+   \left|\alpha-\frac pq\right|<q^{-2-\varepsilon}
+ \end{equation}
+ 只有有限多个既约分数解 \(p/q\)，其中 \(q>0\)。因而 \(\mu(\alpha)=2\)。
+\end{theorem}
+
+在式~\eqref{n3:eq:roth-denominator}中控制的是分母。\chapref{n3:ch:01}的绝对高度还要计入分子，对既约分数 \(r=p/q\) 有
+\[
+ H(r)=q\max(1,|r|),\qquad q^{-\kappa}=\max(1,|r|)^\kappa H(r)^{-\kappa}.
+\]
+当 \(|r-\alpha|<1\) 时，令 \(C=1+|\alpha|\)，便有 \(q\le H(r)\le Cq\)。于是对于每个 \(\varepsilon>0\)，不等式
+\begin{equation}\label{n3:eq:roth-height}
+ |\alpha-r|<H(r)^{-2-\varepsilon},\qquad r\in\mathbb Q,
+\end{equation}
+也只有有限多个解，因为它的每个解都满足式~\eqref{n3:eq:roth-denominator}。反过来，假定对每个正的指数增量都已知式~\eqref{n3:eq:roth-height}只有有限多个解。满足式~\eqref{n3:eq:roth-denominator}的解与 \(\alpha\) 相距小于一，故
+\[
+ q^{-2-\varepsilon}
+ \le C^{2+\varepsilon}H(r)^{-2-\varepsilon}
+ \le H(r)^{-2-\varepsilon/2}
+ \quad\text{只要 } H(r)^{\varepsilon/2}\ge C^{2+\varepsilon}.
+\]
+这些大高度解包含在指数增量为 \(\varepsilon/2\) 的高度不等式的有限解集中。其余分数的分子和分母都有界，也只有有限多个。这就证明了两种陈述的等价性。
+
+% 纲要位置：数论计划纲要.md，第 2823 行。
+% 纲要条目：Roth 与 Liouville 的差别及有效性界限
+\subsection{逼近下界的有效性}
+\label{n3:subsec:0301:02}
+
+若实代数无理数 \(\alpha\) 的次数为 \(d\)，则由\cref{n3:thm:liouville-lower}，可从最小多项式的系数算出一个正数 \(M\)，使所有分数 \(p/q\) 的逼近误差都至少为 \(1/(Mq^d)\)。当 \(d=2\) 时，式~\eqref{n3:eq:roth-denominator}的解必满足 \(q^\varepsilon<M\)。若已给出 \(\varepsilon\) 的正下界，就能据此算出分母的上界，逐个检查范围内的分母。到了三次，按同样办法得到的指数仍是三。
+
+\begin{example}\label{n3:exm:roth-cube-root}
+ 取 \(\alpha=\sqrt[3]{2}\)，并设 \(1<p/q<2\)。整数 \(p^3-2q^3\) 非零，而 \(X^3\) 在 \([1,2]\) 上的导数至多为 \(12\)。于是
+ \[
+  q^{-3}\le\big|(p/q)^3-2\big|\le 12\,|p/q-\alpha|.
+ \]
+ 例如希望找出误差小于 \(q^{-5/2}\) 的既约分数。对所有正整数 \(q\)，上面的下界 \(1/(12q^3)\) 都小于 \(q^{-5/2}\)，所以把这两个界放在一起，仍不能排除任何一个大分母。取 \(\varepsilon=1/2\) 用\cref{n3:thm:roth}，则可知符合这个要求的既约分数只有有限多个。
+\end{example}
+
+也可把 Roth 定理写成对每一个分数都成立的下界。固定实代数无理数 \(\alpha\) 和 \(\varepsilon>0\)，把满足式~\eqref{n3:eq:roth-denominator}且分母为正的既约分数组成的有限集记为 \(E\)。令
+\[
+ c(\alpha,\varepsilon)=
+ \min\bigl(\{1\}\cup
+ \{q^{2+\varepsilon}|\alpha-p/q|: p/q\in E\}\bigr).
+\]
+由于 \(\alpha\) 无理，所取最小值严格为正。对 \(E\) 中的分数，直接用最小值的定义。对 \(E\) 外的既约分数，用 \(|\alpha-p/q|\ge q^{-2-\varepsilon}\)。两者合起来便有
+\[
+ \left|\alpha-\frac pq\right|\ge c(\alpha,\varepsilon)q^{-2-\varepsilon}.
+\]
+约分不会增大分母，所以上式也适用于尚未约分的分数。若已知全部例外分数，就能按上面的公式求出 \(c(\alpha,\varepsilon)\)。Roth 的有限性证明没有给出最后一个例外分母的上界，因此逐个检查到某个 \(q\) 时，还无法据此判断是否该停止搜索。

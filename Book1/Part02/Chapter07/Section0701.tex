@@ -1,0 +1,198 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 7.1 连分数与最佳逼近
+% 纲要位置：数论计划纲要.md，第 392 行。
+
+\section{连分数与最佳逼近}
+\label{n1:sec:0701}
+
+用分数 \(p/q\) 逼近无理数 \(\alpha\) 时，可以直接比较 \(\lvert\alpha-p/q\rvert\)，也可以先乘以正分母，比较 \(\lvert q\alpha-p\rvert\)。后一个量衡量 \(q\alpha\) 离整数 \(p\) 有多远。在 Pell 方程里，取 \(\alpha=\sqrt D\)，它正是 \(\lvert p^2-Dq^2\rvert=\lvert p-q\sqrt D\rvert\,\lvert p+q\sqrt D\rvert\) 中的第一个因子。
+
+\ProseParagraphBreak
+
+例如要在 \(1\le q\le10\) 的范围内使 \(\lvert q\sqrt3-p\rvert\) 最小，可以对每个 \(q\) 取最接近 \(q\sqrt3\) 的整数 \(p\)，再比较十个误差。还可以沿用\subsecref{n1:subsec:0305:02}的连分数算法。这个算法给出两个相邻渐近分数 \(7/4,19/11\)，恰好有 \(4\le10<11\)。由于 \(7\cdot11-19\cdot4=1\)，向量 \((7,4),(19,11)\) 构成 \(\mathbb Z^2\) 的一组基。把其他候选 \((p,q)\) 写成它们的整数线性组合，就能证明 \((7,4)\) 给出的误差最小。
+
+% 纲要位置：数论计划纲要.md，第 394 行。
+\subsection{有限展开的终止与双重末项表示}
+\label{n1:subsec:0701:01}
+
+给定实数 \(\alpha\)，从 \(\alpha_0=\alpha\) 开始，依次取 \(a_n=\lfloor\alpha_n\rfloor\)。若 \(\alpha_n=a_n\)，计算终止。否则令 \(\alpha_{n+1}=1/(\alpha_n-a_n)\)，于是 \(\alpha_n=a_n+1/\alpha_{n+1}\)。各 \(a_n\) 称为\term[bufenshang]{部分商}[partial quotient]，而 \(\alpha_n\) 称为第 \(n\) 个\term[wanquanshang]{完全商}[complete quotient]。初项 \(a_0\) 可以是任意整数，此后每个完全商都大于 \(1\)，故 \(a_n\ge1\)（\(n\ge1\)）。在第 \(m\) 步停止时，逐层回代得到有限简单连分数 \(\alpha=[a_0;a_1,\ldots,a_m]\)。记号中分号后的第一项位于第一个分母上，例如 \([a_0;a_1,a_2]=a_0+1/(a_1+1/a_2)\)。
+
+\begin{proposition}\label{n1:prop:cf-rational-termination}
+	对实数 \(\alpha\)，上述算法恰在 \(\alpha\in\mathbb Q\) 时终止。每个有理数有唯一一种末项至少为 \(2\) 或只含整数初项的有限简单连分数展开。若允许末项为 \(1\)，它恰有两种表示。
+\end{proposition}
+\begin{proof}
+	若 \(\alpha_n=u/v\)，其中 \(u,v\) 互素、\(v>0\)，带余除法给出 \(u=a_nv+r,\ 0\le r<v\)。若 \(r>0\)，下一完全商是已约分的 \(v/r\)，其正分母严格变小。这一过程必定停止。反过来，任何有限展开逐层回代所得的值都是有理数。
+
+	若 \(m\ge1\)，最后的完全商既是整数又大于 \(1\)，故 \(a_m\ge2\)。反过来，对末项满足此条件的有限展开，各个非初始的后缀都大于 \(1\)，所以在每一步取整都能恢复首项，再取小数部分的倒数就恢复下一后缀。这证明了唯一性。对任意整数 \(b\) 有 \(b=(b-1)+1/1\)。因此可以把末项 \(b\) 换成 \(b-1,1\)，对单项整数 \(b\) 则写成 \([b-1;1]\)。任何末项为 \(1\) 的多项展开都能通过一次合并还原为上述唯一展开，故也只有这一种额外表示。
+\end{proof}
+
+例如 \(43=2\cdot19+5,\ 19=3\cdot5+4,\ 5=1\cdot4+1\)。最后一个完全商是 \(4\)，故 \(43/19=[2;3,1,4]=[2;3,1,3,1]\)。
+
+% 纲要位置：数论计划纲要.md，第 395 行。
+\subsection{无限展开、递推及行列式恒等式}
+\label{n1:subsec:0701:02}
+
+从部分商 \(a_0,\ldots,a_n\) 可以直接算出第 \(n\) 个渐近分数 \(p_n/q_n=[a_0;a_1,\ldots,a_n]\)。为使初项也服从同一递推，置
+\[
+	p_{-2}=0,\quad p_{-1}=1,\qquad q_{-2}=1,\quad q_{-1}=0 .
+\]
+为同时算出渐近分数的分子和分母，记每一步的矩阵为 \(M(a)=\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)\)。它把列向量 \((t,1)^{\mathsf T}\) 变为 \((at+1,t)^{\mathsf T}\)，当 \(t\ne0\) 时，两坐标之比给出分式线性变换 \(t\mapsto a+1/t\)。
+
+\begin{proposition}\label{n1:prop:cf-convergents}
+	设 \(\alpha=[a_0;a_1,\ldots]\) 为取整算法给出的有限或无限简单连分数。对展开中的每个 \(n\ge0\)，有
+	\begin{align}
+		p_n&=a_np_{n-1}+p_{n-2},&
+		q_n&=a_nq_{n-1}+q_{n-2},\label{n1:eq:cf-recurrence}\\
+		p_nq_{n-1}-p_{n-1}q_n&=(-1)^{n+1}.\label{n1:eq:cf-determinant}
+	\end{align}
+	特别地，\(p_n/q_n\) 是既约分数。如果展开还没有在第 \(n\) 步终止，则
+	\begin{equation}\label{n1:eq:cf-complete-quotient}
+		\alpha=\frac{p_n\alpha_{n+1}+p_{n-1}}
+		                 {q_n\alpha_{n+1}+q_{n-1}} .
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	从单位矩阵起，依次在右边乘以 \(M(a_0),\ldots,M(a_n)\)。右乘 \(M(a_j)\) 时，原来的第一列移到第二列，原来的两列按系数 \(a_j,1\) 相加，成为新的第一列。因此若按\eqref{n1:eq:cf-recurrence}计算 \(p_j,q_j\)，便有
+	\[
+		M(a_0)\cdots M(a_n)=
+		\begin{pmatrix}p_n&p_{n-1}\\q_n&q_{n-1}\end{pmatrix},
+	\]
+	其中 \(q_0=1\)，递推给出所有 \(q_n>0\)（\(n\ge0\)）。取 \(t>0\)，将乘积矩阵作用于 \((t,1)^{\mathsf T}\)，两坐标之比为 \((p_nt+p_{n-1})/(q_nt+q_{n-1})\)。逐个因子从右向左作用时，这个比值就是把 \(t\) 依次代入变换 \(z\mapsto a_j+1/z\)（\(j=n,\ldots,0\)）的结果。令 \(t\to+\infty\)，最内层的 \(a_n+1/t\) 趋于 \(a_n\)，故 \(p_n/q_n=[a_0;a_1,\ldots,a_n]\)。若取 \(t=\alpha_{n+1}\)，则得到\eqref{n1:eq:cf-complete-quotient}。每个因子的行列式为 \(-1\)，取乘积的行列式给出\eqref{n1:eq:cf-determinant}，也说明 \(p_n,q_n\) 互素。
+\end{proof}
+
+以下考察无限展开。分母满足 \(q_0=1,\ q_1=a_1\)，故前两项可能相等。从 \(q_1\) 起，分母严格递增，且 \(q_{n+2}\ge q_{n+1}+q_n\)，故 \(q_n\to\infty\)。相邻两个渐近分数的距离为 \(1/(q_nq_{n+1})\)，而 \(p_{n+2}/q_{n+2}\) 是 \(p_n/q_n\) 和 \(p_{n+1}/q_{n+1}\) 以正权 \(q_n,a_{n+2}q_{n+1}\) 取的加权平均。因此相邻两项围出的闭区间逐次嵌套，长度趋于零。
+
+\ProseParagraphBreak
+
+这些嵌套区间还能从部分商反过来确定实数。任给无限整数列 \(a_0,a_1,\ldots\)，其中 \(a_j\ge1\)（\(j\ge1\)），上述区间有唯一公共点 \(x\)。若 \(x=u/v\) 为有理数，取 \(v>0\)。只要 \(p_n/q_n\ne x\)，它与 \(x\) 的距离就至少为 \(1/(vq_n)\)，因为差的分子 \(u q_n-v p_n\) 是非零整数。当 \(q_{n+1}>v\) 时，这个下界超过了相邻渐近分数围成的区间长度 \(1/(q_nq_{n+1})\)。由于 \(x\) 与 \(p_n/q_n\) 同在该区间，此后各 \(p_n/q_n\) 都须等于 \(x\)，与\eqref{n1:eq:cf-determinant}矛盾。
+
+\ProseParagraphBreak
+
+对每个后缀 \(a_j,a_{j+1},\ldots\) 作同样的构造，所得无理数记为 \(x_j\)。后缀 \(a_{j+1},a_{j+2},\ldots\) 的前两个渐近分数为 \(a_{j+1}\) 和 \(a_{j+1}+1/a_{j+2}\)，二者都至少为 \(1\)。所以 \(x_{j+1}\ge1\)，又因无理而严格大于 \(1\)。对有限截断中的关系取极限，得到 \(x_j=a_j+1/x_{j+1}\)，从而 \(\lfloor x_j\rfloor=a_j\)。从 \(x=x_0\) 出发的算法便逐项恢复所给序列。反过来，若部分商是从无理数 \(\alpha\) 开始取整得到的，在\eqref{n1:eq:cf-complete-quotient}中让 \(\alpha_{n+1}\) 从 \(a_{n+1}\) 增至无穷，分式的值单调地从 \(p_{n+1}/q_{n+1}\) 趋于 \(p_n/q_n\)。实际的 \(\alpha_{n+1}>a_{n+1}\)，故 \(\alpha\) 在每个这样的区间中，正是它们的公共点。
+
+% 纲要位置：数论计划纲要.md，第 396 行。
+\subsection{误差公式与中间分数}
+\label{n1:subsec:0701:03}
+
+设 \(\alpha\) 无理，对 \(n\ge-1\) 记 \(e_n=q_n\alpha-p_n\)，其中 \(e_{-1}=-1\)。对 \(n\ge0\)，从\eqref{n1:eq:cf-complete-quotient}中减去 \(p_n/q_n\)，用\eqref{n1:eq:cf-determinant}消去交叉项，得到
+\begin{equation}\label{n1:eq:cf-error}
+	e_n=\frac{(-1)^n}{q_n\alpha_{n+1}+q_{n-1}},\qquad
+	\frac1{q_{n+1}+q_n}<|e_n|<\frac1{q_{n+1}} .
+\end{equation}
+这里的两个界由 \(a_{n+1}<\alpha_{n+1}<a_{n+1}+1\) 得到。于是偶数项从下方、奇数项从上方逼近 \(\alpha\)。对 \(n\ge0\)，将\eqref{n1:eq:cf-complete-quotient}通分整理得 \(e_{n-1}=-\alpha_{n+1}e_n\)。因为 \(\alpha_{n+1}>1\)，从 \(e_{-1}\) 起，\(\lvert e_n\rvert\) 严格递减。\symidx{\(p_n/q_n\)：简单连分数的第 \(n\) 个渐近分数}
+
+\ProseParagraphBreak
+
+求下一项时，把乘数 \(a_{n+1}\) 暂时换成较小的正整数 \(k\)，所得到的既约分数
+\[
+	R_k=\frac{kp_n+p_{n-1}}{kq_n+q_{n-1}},\qquad 1\le k<a_{n+1},
+\]
+称为这一步的\term[zhongjianfenshu]{中间分数}[intermediate convergent]。它与 \(p_n/q_n\) 的分子分母组成的行列式绝对值是 \(1\)，故确已约分。\(k=a_{n+1}\) 时得到下一渐近分数。若记上式的分子、分母为 \(P_k,Q_k\)，则
+\[
+	Q_k\alpha-P_k=k e_n+e_{n-1}=(k-\alpha_{n+1})e_n .
+\]
+所以这些中间分数与下一渐近分数位于 \(\alpha\) 的同侧。随着 \(k\) 增大，\(\lvert Q_k\alpha-P_k\rvert\) 逐步减小。
+
+\ProseParagraphBreak
+
+以 \(\sqrt3\) 为例。减去整数部分 \(1\) 再取倒数，得到 \((\sqrt3+1)/2\)。再减去 \(1\) 取倒数，便得到 \(\sqrt3+1\)。它的整数部分是 \(2\)，下一步又回到 \((\sqrt3+1)/2\)。因此前四个部分商为 \(1,1,2,1\)，对应的渐近分数为 \(1,2,5/3,7/4\)。从 \(2\) 算到 \(5/3\) 时，把乘数 \(2\) 暂取为 \(1\) 得 \(3/2\)，而 \(3/2\) 与 \(5/3\) 都小于 \(\sqrt3\)。
+
+% 纲要位置：数论计划纲要.md，第 397 行。
+% 纲要条目：第二类最佳逼近
+\subsection{第二类最佳逼近}
+\label{n1:subsec:0701:04}
+
+给定正整数 \(B\)，在所有满足 \(1\le b\le B\) 的整数对 \((a,b)\) 中寻找使 \(\lvert b\alpha-a\rvert\) 最小的一对。相应的分数 \(a/b\) 称为这个分母范围内 \(\alpha\) 的\term[dierleizuijiabijin]{第二类最佳逼近}[best approximation of the second kind]。对每个 \(B\)，都可以从渐近分数中直接找出答案。
+
+\begin{theorem}\label{n1:thm:cf-best-second}
+	设 \(\alpha\) 为无理数，\(p_n/q_n\) 为其第 \(n\) 个渐近分数。若 \(n\ge0\) 且 \(q_n<q_{n+1}\)，则对任意 \(a,b\in\mathbb Z\)，当 \(1\le b<q_{n+1}\) 且 \((a,b)\ne(p_n,q_n)\) 时，有 \(\lvert b\alpha-a\rvert>\lvert q_n\alpha-p_n\rvert\)。
+\end{theorem}
+\begin{proof}
+	记 \(v_i=(p_i,q_i)\)。由\eqref{n1:eq:cf-determinant}，以 \(v_n,v_{n+1}\) 为列的矩阵的行列式是 \(\pm1\)，其逆矩阵仍为整数矩阵。故 \((a,b)\) 可唯一地写成 \(u v_n+v v_{n+1}\)，其中 \(u,v\) 为整数。若 \(v=0\)，则 \(b>0\) 给出 \(u\ge1\)。除去 \(u=1\) 的指定解，其余倍数的误差为 \(u|e_n|>|e_n|\)。
+
+	若 \(v>0\)，则 \(vq_{n+1}\ge q_{n+1}\)，要使 \(b=uq_n+vq_{n+1}<q_{n+1}\)，必须有 \(u<0\)。若 \(v<0\)，由 \(b>0\) 得 \(u>0\)。另一方面，\eqref{n1:eq:cf-error}说明 \(e_n,e_{n+1}\) 异号。因此 \(u e_n,v e_{n+1}\) 同号，且都非零。于是
+	\[
+		|b\alpha-a|=|u e_n+v e_{n+1}|
+		=|u|\,|e_n|+|v|\,|e_{n+1}|>|e_n| .
+	\]
+\end{proof}
+
+对任意 \(B\ge1\)，取满足 \(q_n\le B\) 的最大下标 \(n\)，便有 \(q_n\le B<q_{n+1}\)。因此 \(p_n/q_n\) 是这一范围内唯一的最优解。若 \(q_0=q_1=1\)，这一约定在 \(B=1\) 时选中 \(n=1\)。例如 \(\sqrt3\) 的两个初始分母相同，\(2\) 比 \(1\) 更接近 \(\sqrt3\)。由上面的计算，\(a_4=2\)，故 \(7/4\) 之后的渐近分数为 \((2\cdot7+5)/(2\cdot4+3)=19/11\)。对 \(4\le B\le10\)，定理给出的答案都是 \((7,4)\)。
+
+% 纲要位置：数论计划纲要.md，第 398 行。
+\subsection{Legendre 判据与 Hurwitz 逼近定理}
+\label{n1:subsec:0701:05}
+
+若已从方程中得到一个既约分数 \(p/q\)，能否只根据误差的大小，判断它是否是渐近分数？取分母不超过 \(q\) 的最后一个渐近分数 \(p_n/q_n\)。按\hyperref[n1:subsec:0701:04]{上一小节}的定理，它的误差 \(\lvert q_n\alpha-p_n\rvert\) 不会大于 \(\lvert q\alpha-p\rvert\)。而两个不同分数至少相差 \(1/(qq_n)\)。比较这两个估计，就得到\term[Legendrepanju]{Legendre 判据}[Legendre's criterion]。
+
+\begin{theorem}[Legendre 判据]\label{n1:thm:cf-legendre}
+	设 \(\alpha\) 为无理数，\(p/q\) 为既约分数且 \(q>0\)。若 \(\lvert\alpha-p/q\rvert<1/(2q^2)\)，则 \(p/q\) 是 \(\alpha\) 的渐近分数。
+\end{theorem}
+\begin{proof}
+	取满足 \(q_n\le q\) 的最大下标 \(n\)，故 \(q<q_{n+1}\)。若 \(p/q\ne p_n/q_n\)，由\cref{n1:thm:cf-best-second}知 \(|q_n\alpha-p_n|\le |q\alpha-p|\)。在 \(p q_n-q p_n\) 中添入并减去 \(q q_n\alpha\)，则
+	\[
+		1\le|p q_n-q p_n|
+		\le q_n |p-q\alpha|+q|q_n\alpha-p_n|
+		\le 2q|q\alpha-p| .
+	\]
+	这与给定的严格上界矛盾。
+\end{proof}
+
+Legendre 判据中的常数 \(1/2\) 不能增大。取 \(1/3<\alpha<1/2\) 为无理数，前两个部分商是 \(0,2\)。唯一的分母为 \(1\) 的渐近分数是 \(0/1\)，而 \(1/1\) 到 \(\alpha\) 的距离可以从上方任意接近 \(1/2\)。因此若把判据中的 \(1/2\) 换成任何更大的常数，分数 \(1/1\) 也可能满足判据中的不等式。
+
+\ProseParagraphBreak
+
+由\eqref{n1:eq:cf-error}，每个渐近分数都满足 \(q_n^2|\alpha-p_n/q_n|<1\)。要让右端的常数进一步变小，可以在连续三个渐近分数中比较它们的误差。由此得到\term[Hurwitzbijindingli]{Hurwitz 逼近定理}[Hurwitz's approximation theorem]\footnote{赫尔维茨（Adolf Hurwitz，1859--1919），德国数学家，曾任教于瑞士苏黎世，研究数论中的有理逼近以及复函数。}。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Hurwitz/
+
+\begin{theorem}[Hurwitz 逼近定理]\label{n1:thm:cf-hurwitz}
+	对每个无理数 \(\alpha\)，存在无穷多个既约分数 \(p/q\)（\(q>0\)）使
+	\[
+		\left|\alpha-\frac pq\right|<\frac1{\sqrt5\,q^2}.
+	\]
+	在对一切无理数均成立的这一断言中，常数 \(1/\sqrt5\) 不能减小。
+\end{theorem}
+\begin{proof}
+	令 \(\theta_n=q_n^2|\alpha-p_n/q_n|\)，\(r_n=q_{n+1}/q_n\)。相邻渐近分数在 \(\alpha\) 两侧，因此它们的距离等于两项误差之和。将这个等式乘以 \(q_nq_{n+1}\)，得
+	\[
+		1=r_n\theta_n+r_n^{-1}\theta_{n+1}.
+	\]
+	若 \(\theta_n,\theta_{n+1}\) 均至少为 \(1/\sqrt5\)，则 \(r_n+1/r_n\le\sqrt5\)。由于 \(r_n\ge1\)，解此二次不等式得 \(r_n\le\varphi=(1+\sqrt5)/2\)。又 \(r_n\) 是有理数，故 \(r_n<\varphi\)。递推给出 \(r_{n+1}=a_{n+2}+1/r_n>1+1/\varphi=\varphi\)。于是 \(\theta_{n+1},\theta_{n+2}\) 不可能也同时达到 \(1/\sqrt5\) 或更大。每连续三项中总有一项严格小于这个界，因而有无穷多个所求的渐近分数。
+
+	为证最优性，取 \(\alpha=\varphi\)，另一共轭根为 \(\varphi'=(1-\sqrt5)/2\)。任给 \(0<c<1/\sqrt5\)。若有无穷多个既约分数满足 \(|\varphi-p/q|<c/q^2\)，它们都落在有界区间内，而其中分母有界的分数只有有限多个。故可取分母趋于无穷的子序列，此时 \(p/q\to\varphi\)。然而
+	\[
+		q^2|\varphi-p/q|\,|p/q-\varphi'|
+		=|p^2-pq-q^2|\ge1,
+	\]
+	因为整数 \(p^2-pq-q^2\) 非零。左端小于 \(c|p/q-\varphi'|\)，而此上界趋于 \(c\sqrt5<1\)，矛盾。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 399 行。
+\subsection{Farey 分数的相邻判据与中介分数}
+\label{n1:subsec:0701:06}
+
+上面的证明一再用到行列式为 \(\pm1\) 的分数对。把所有 \(0\le a/b\le1\) 的既约分数按从小到大排列，并要求 \(1\le b\le N\)，所得有限序列称为 \(N\) 阶\term[Fareyxulie]{Farey 序列}[Farey sequence]\footnote{费里（John Farey，1766--1826），英格兰地质学家，曾在 1816 年发表短文讨论按分母限制排列的分数。}，记为 \(\mathcal F_N\)，其中 \(N\ge1\) 为整数。两端的分数记作 \(0/1\) 和 \(1/1\)。给定 \(a/b<c/d\) 且 \(b,d>0\)，分数 \((a+c)/(b+d)\) 位于两者之间，称为它们的\term[zhongjiefenshu]{中介分数}[mediant]。
+% 人物资料：https://www.taylorfrancis.com/chapters/edit/10.4324/9781003555841-6/john-farey-1766-1826-unrecognised-polymath-hugh-torrens
+
+\begin{theorem}[Farey 相邻判据]\label{n1:thm:farey-neighbors}
+	设 \(a/b<c/d\) 是 \(\mathcal F_N\) 中的两个分数。它们相邻当且仅当 \(bc-ad=1\) 且 \(b+d>N\)。若 \(bc-ad=1\)，则在两者之间的所有既约分数中，唯一分母最小的分数是 \((a+c)/(b+d)\)，其分母为 \(b+d\)。
+\end{theorem}
+\begin{proof}
+	先设 \(bc-ad=1\)。若 \(a/b<u/v<c/d\)，其中 \(u,v\in\mathbb Z,\ v>0\)，则 \(m=cv-du,\ n=bu-av\) 都是正整数。将 \(cv-du\) 和 \(bu-av\) 分别代入 \(ma+nc\) 与 \(mb+nd\)，可得 \((bc-ad)u\) 与 \((bc-ad)v\)。因 \(bc-ad=1\)，故
+	\[
+		(u,v)=m(a,b)+n(c,d).
+	\]
+	因此 \(v=mb+nd\ge b+d\)，等号恰在 \(m=n=1\) 时成立。中介分数确已约分，因为 \(b(a+c)-a(b+d)=1\)。这证明了最小分母的断言，也证明了当 \(b+d>N\) 时两分数在 \(\mathcal F_N\) 中相邻。
+
+	为证必要性，按 \(N\) 归纳说明每对相邻分数都满足 \(bc-ad=1\)。在 \(\mathcal F_1=(0/1,1/1)\) 中结论成立。设在 \(\mathcal F_N\) 中已成立，则每对相邻分数的 \(b+d\) 必大于 \(N\)，否则它们的中介分数已在其间。若 \(b+d>N+1\)，这对分数在下一阶仍相邻。若 \(b+d=N+1\)，二者之间恰好添入中介分数，新增的两对分数各自满足
+	\[
+		b(a+c)-a(b+d)=1,\qquad (b+d)c-(a+c)d=1.
+	\]
+	每个新添的分数都在原序列的某一对相邻项之间，故这些情况穷尽了 \(\mathcal F_{N+1}\) 的全部相邻对。
+\end{proof}
+
+例如 \(2/5,3/7\) 满足 \(5\cdot3-2\cdot7=1\)。它们在 \(\mathcal F_{11}\) 中仍相邻，在 \(\mathcal F_{12}\) 中首次被 \(5/12\) 隔开。
+
+\ProseParagraphBreak
+
+对 \([0,1]\) 中任意两个不同的有理端点 \(L<R\)，也可以求出开区间 \((L,R)\) 中分母最小的分数。从 \(0/1,1/1\) 开始，每次计算当前两端的中介分数。若它不大于 \(L\)，就用它代替左端。若它不小于 \(R\)，就用它代替右端。否则它已在 \((L,R)\) 内，按\cref{n1:thm:farey-neighbors}便是唯一的答案，因为当前区间包含整个目标开区间，且当前两端始终保持行列式条件。这个过程必停。事实上，预先任选 \(u/v\in(L,R)\)，例如将两端的平均数约分。两端分母之和在每次更换时严格增加，而 \(u/v\) 始终在两端之间，故这个和不会超过 \(v\)。例如在 \(3/10\) 与 \(5/12\) 之间寻找时，第一步遇到 \(1/2\)，将它取作右端。下一步得到 \(1/3\)，这就是所求分数。

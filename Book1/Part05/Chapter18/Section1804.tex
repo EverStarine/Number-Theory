@@ -1,0 +1,192 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 18.4* 分圆类数公式与正则素数判据
+% 纲要位置：数论计划纲要.md，第 912 行。
+
+\OptionalSection{分圆类数公式与正则素数判据}{n1:sec:1804}
+
+\chapref{n1:ch:09}把分圆域的相对类数写成全域的类数除以最大实子域的类数。若分别用解析类数公式表示这两个类数，就要比较两个 \(\zeta\) 函数在 \(1\) 处的留数。分圆域的 Galois 群是交换群，可以把这两个函数按特征分解，再看哪些因子在取商时抵消。
+
+\ProseParagraphBreak
+
+在由本原五次单位根生成的分圆域中，复共轭的不动域是 \(\mathbb Q(\sqrt5)\)。在 Galois 群的特征中，恰好是偶特征在复共轭上取值 \(1\)，因而能从实子域的 Galois 群拉回（\subsecref{n1:subsec:0904:05}）。当分圆域与实子域的 \(\zeta\) 函数各自按特征分解后，取商就只留下奇特征的 \(L\) 函数。比较 \(s=1\) 处的留数，便可从这些特殊值算出相对类数。回到实子域，非平凡偶特征的特殊值也会出现在实分圆单位的对数行列式中。
+
+% 纲要位置：数论计划纲要.md，第 914 行。
+\subsection{分圆 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的 Dirichlet 特征分解}
+\label{n1:subsec:1804:01}
+
+固定奇素数 \(p\)，置 \(\zeta=e^{2\pi i/p}\)，记 \(K=\mathbb Q(\zeta)\)、\(F=\mathbb Q(\zeta+\zeta^{-1})\) 和 \(d=(p-1)/2\)。以 \(G=(\mathbb Z/p\mathbb Z)^\times\) 表示 \(\operatorname{Gal}(K/\mathbb Q)\)，元素 \(a\) 对应 \(\zeta\mapsto\zeta^a\)。记 \(G\) 的复特征 \(\chi:G\to\mathbb C^\times\) 组成的群为 \(\widehat G\)。按 \(\chi(-1)=1,-1\) 分别称 \(\chi\) 为偶特征、奇特征。对非平凡的 \(\chi\)，把它在 \(p\) 的倍数处延拓为零，置
+\[
+	L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}\qquad(\operatorname{Re}s>1).
+\]
+约定下面分解式中平凡特征的因子 \(L(s,\mathbf1)\) 为导子 \(1\) 的本原函数 \(\zeta(s)\)。若把平凡特征也在 \(p\) 的倍数处置零，则它的级数应为 \((1-p^{-s})\zeta(s)\)。
+
+\begin{proposition}\label{n1:prop:cyclotomic-zeta-characters}
+	在 \(\operatorname{Re}s>1\)，奇素数 \(p\) 的分圆域及其最大实子域满足
+	\[
+		\zeta_K(s)=\prod_{\chi\in\widehat G}L(s,\chi),\qquad
+		\zeta_F(s)=\prod_{\chi(-1)=1}L(s,\chi).
+	\]
+\end{proposition}
+\begin{proof}
+	对素数 \(\ell\ne p\)，设 \(\ell\bmod p\) 在 \(G\) 中的阶为 \(f\)。由\cref{n1:thm:cyclotomic-prime-decomposition}，\(\zeta_K\) 在 \(\ell\) 的因子是 \((1-\ell^{-fs})^{-(p-1)/f}\)。固定 \(G\) 的生成元 \(g\)，写 \(\ell\equiv g^a\bmod p\)。当 \(\chi\) 遍历特征群时，\(\chi(g)\) 遍历全部 \(p-1\) 次单位根。取 \(a\) 次幂后，\(\chi(\ell)\) 便遍历全部 \(f\) 次单位根，每个值出现 \(\gcd(a,p-1)=(p-1)/f\) 次。用 \(\prod_{\xi^f=1}(1-\xi X)=1-X^f\)，得到右边同一 Euler 因子。对 \(F\) 用商群 \(G/\langle-1\rangle\)，其所有特征拉回后恰为偶特征。此时 \(\ell\) 的 Frobenius 是原来 Frobenius 的限制，剩余次数为它在商群中的阶，故乘积仍逐素数相等。在 \(K\) 中 \(p\) 全分歧，在子域 \(F\) 中也只有一个剩余次数为 \(1\) 的素理想。两边都保留一次 \((1-p^{-s})^{-1}\)，右边这一项全由 \(\zeta(s)\) 提供。绝对收敛保证可以相乘。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 915 行。
+\subsection{实子域、相对类数与奇特征的特殊值}
+\label{n1:subsec:1804:02}
+
+要在 \(s=1\) 比较两个留数，先求单位与判别式的比值。记数域 \(M\) 的判别式为 \(D_M\)，全单位群为 \(E_M\)，单位根群为 \(\mu_M\)，调节子为 \(R_M\)。
+
+\begin{lemma}\label{n1:lem:prime-cyclotomic-class-constants}
+	对 \(K=\mathbb Q(\zeta_p)\) 及其最大实子域 \(F\)，有
+	\[
+		|\mu_K|=2p,\quad E_K=\mu_KE_F,\quad R_K=2^{d-1}R_F,\qquad
+		|D_K|=p^{2d-1},\quad D_F=p^{d-1}.
+	\]
+\end{lemma}
+\begin{proof}
+	若 \(K\) 含一个 \(m\) 次本原单位根，置 \(N=\operatorname{lcm}(m,p)\)。则 \(\mathbb Q(\zeta_N)=K\)，故 \(\varphi(N)=p-1\)。因 \(p\mid N\)，Euler 函数公式给出 \(N=p\) 或 \(2p\)。反过来 \(-\zeta\) 的阶是 \(2p\)。
+
+	对 \(u\in E_K\)，\(u/\bar u\) 是单位，且在每个嵌入下的绝对值都是 \(1\)，由\cref{n1:lem:unit-log-kernel}知它是单位根。模唯一位于 \(p\) 上方的素理想 \((1-\zeta)\)，复共轭在剩余域上平凡，故 \(u/\bar u\equiv1\)。在 \(\{\pm\zeta^j\}\) 中，恰好 \(\zeta^j\) 的剩余类为 \(1\)。因为 \(p\) 是奇数，可写 \(u/\bar u=\nu^2\)，其中 \(\nu\in\mu_p\)。于是 \(u/\nu\) 被共轭固定，是 \(E_F\) 中的单位。这证明 \(E_K=\mu_K E_F\)。又因 \(\mu_K\cap E_F=\{\pm1\}\)，两域可共用一组自由部分的基本单位。对 \(F\) 的每个实嵌入，\(K\) 有一对共轭复嵌入，故 \(K\) 的对数坐标恰为 \(F\) 的两倍。调节子是 \(d-1\) 阶行列式，遂有 \(R_K=2^{d-1}R_F\)。
+
+	\cref{n1:thm:cyclotomic-integers-disc}给出 \(\mathcal O_K=\mathbb Z[\zeta]\) 及 \(|D_K|=p^{2d-1}\)。由于 \(\zeta^2-(\zeta+\zeta^{-1})\zeta+1=0\)，\(\{1,\zeta\}\) 还是 \(\mathcal O_K\) 的一组 \(\mathcal O_F\)-基，其相对判别式由 \((\zeta-\zeta^{-1})^2\) 生成。取 \(F\) 的一组整基，其各元素与 \(1,\zeta\) 分别相乘，即得 \(K\) 的整基。设 \(A\) 为 \(F\) 的整基嵌入矩阵。按 \(F\) 的嵌入分组，每对共轭行的前 \(d\) 项都等于 \(A\) 中的同一行，后 \(d\) 项则分别将这一行乘以 \(\zeta\) 的两个共轭像。将每对中的第二行减去第一行，重排行后便得到分块上三角矩阵。第一个对角块是 \(A\)，第二个对角块则是将 \(A\) 的每一行乘上相应的两个根之差。由 \(|\det A|^2=D_F\)，嵌入行列式的绝对值便是 \(D_F\prod_{\sigma:F\hookrightarrow\mathbb R}|\widetilde\sigma(\zeta-\zeta^{-1})|\)，其中 \(\widetilde\sigma\) 是 \(\sigma\) 的任一延拓。平方后得 \(|D_K|=D_F^2|\mathrm N_{K/\mathbb Q}(\zeta-\zeta^{-1})|\)。而 \(\zeta-\zeta^{-1}\) 与 \(1-\zeta^2\) 相差一个单位根，其范数的绝对值为 \(\Phi_p(1)=p\)。代入即得 \(D_F=p^{d-1}\)。
+\end{proof}
+
+沿用\subsecref{n1:subsec:0904:03}的相对类数 \(h^-=h_K/h_F\)。每个非平凡特征在一个完整周期上的和为零，故其部分和有界，由部分求和，\(L(s,\chi)\) 在 \(\operatorname{Re}s>0\) 全纯。在\cref{n1:prop:cyclotomic-zeta-characters}的两式中取商，再令实变量 \(s\downarrow1\)。用\secref{n1:sec:1803}的解析类数公式，并代入上引理以及 \(|\mu_F|=2\)，得
+\begin{equation}\label{n1:eq:cyclotomic-relative-L-one}
+	\prod_{\chi(-1)=-1} L(1,\chi)
+	=\frac{(2\pi)^d h_K R_K}{2p\sqrt{|D_K|}}
+	 \frac{2\sqrt{D_F}}{2^d h_F R_F}
+	=\frac{2^{d-1}}{p}\left(\frac{\pi}{\sqrt p}\right)^d h^- .
+\end{equation}
+右端严格为正，故每个奇特征的值都非零。类似地，由 \(\zeta_F\) 与 \(\zeta\) 的留数之比，非平凡偶特征的 \(L(1,\chi)\) 的乘积也是正数。
+
+% 纲要位置：数论计划纲要.md，第 916 行。
+\subsection{广义 Bernoulli 数及规范化的对应}
+\label{n1:subsec:1804:03}
+
+设 \(\chi\) 是模 \(p\) 的非平凡特征。依照\chapref{n1:ch:09} \(B_1=-1/2\) 的约定，以
+\[
+	\sum_{a=1}^{p-1}\chi(a)\frac{T e^{aT}}{e^{pT}-1}
+	=\sum_{j\ge0}B_{j,\chi}\frac{T^j}{j!}
+\]
+定义\term[guangyiBernoullishu]{广义 Bernoulli 数}[generalized Bernoulli number]。因 \(\sum_a\chi(a)=0\)，常数项为零，一次项为
+\begin{equation}\label{n1:eq:bernoulli-odd-character}
+	B_{1,\chi}=\sum_{a=1}^{p-1}\chi(a)(a/p-1/2)
+	=\frac1p\sum_{a=1}^{p-1}a\chi(a).
+\end{equation}
+\symidx{\(B_{j,\chi}\)：Dirichlet 特征 \(\chi\) 的广义 Bernoulli 数}
+若特征为偶特征，将 \(a\) 同 \(p-a\) 配对，便有 \(B_{1,\chi}=0\)。这些一次系数还有一个解析解释。对 \(t>0\)，令
+\[
+	A(t)=\sum_{n\ge1}\chi(n)e^{-nt}
+	   =\frac{\sum_{a=1}^{p-1}\chi(a)e^{-at}}{1-e^{-pt}} .
+\]
+将生成函数中的 \(T\) 换为 \(-t\)，左边成为 \(tA(t)\)，可得 \(A(t)=-B_{1,\chi}+O(t)\)。对 \(\operatorname{Re}s>0\)，记 \(\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}\,\mathrm{d}t\)。分部积分给出 \(\Gamma(1+s)=s\Gamma(s)\)。当 \(\operatorname{Re}s>1\) 时，对 \(A(t)\) 中的每项作代换 \(u=nt\)，并用绝对收敛交换和与积分，得到
+\[
+	\Gamma(s)L(s,\chi)=\int_0^\infty A(t)t^{s-1}\,\mathrm{d}t .
+\]
+在 \((0,1)\) 上减去 \(A(t)\) 的常数项，在 \([1,\infty)\) 上用指数衰减，右端便写成 \(-B_{1,\chi}/s\) 加上 \(\operatorname{Re}s>-1\) 内的全纯函数。由解析延拓的唯一性，上式在 \(\operatorname{Re}s>0\) 上仍成立。两边乘以 \(s\)，左边变为 \(\Gamma(1+s)L(s,\chi)\)。因为 \(\Gamma(1)=1\)，在 \(s=0\) 附近可除以 \(\Gamma(1+s)\)，从而把 \(L(s,\chi)\) 全纯延拓到这里，且 \(L(0,\chi)=-B_{1,\chi}\)。
+
+\begin{theorem}[素分圆域的相对类数公式]\label{n1:thm:relative-bernoulli-class-number}
+	若 \(p\) 是奇素数，则 \(K=\mathbb Q(\zeta_p)\) 与最大实子域 \(F\) 的类数之比为
+	\[
+		\frac{h_K}{h_F}
+		=2p\prod_{\chi(-1)=-1}\frac{-B_{1,\chi}}{2}.
+	\]
+\end{theorem}
+\begin{proof}
+	对非平凡特征 \(\chi\)，置 \(\tau(\chi)=\sum_{a=1}^{p-1}\chi(a)\zeta^a\)。若 \(p\nmid n\)，把 \(a\) 换为 \(an^{-1}\) 可得
+	\(\sum_a\chi(a)\zeta^{an}=\bar\chi(n)\tau(\chi)\)，在 \(p\mid n\) 时两边均为零。对 \(n\bmod p\) 求该式绝对值的平方和，利用 \(\sum_{n\bmod p}\zeta^{(a-b)n}=p\,\mathbf1_{a=b}\)，得到 \((p-1)|\tau(\chi)|^2=p(p-1)\)，即 \(|\tau(\chi)|=\sqrt p\)。
+
+	现在设 \(\chi\) 为奇特征。为求 \(L(1,\chi)\)，先在和式中乘上收敛因子 \(r^n\)，其中 \(0<r<1\)。令 \(S_N=\sum_{n=1}^N\chi(n)/n\)，部分求和给出
+	\[
+		\sum_{n\ge1}\chi(n)\frac{r^n}{n}
+		=(1-r)\sum_{N\ge1}S_N r^N\longrightarrow L(1,\chi)
+		\qquad(r\uparrow1).
+	\]
+	确实，\(S_N\to L(1,\chi)\)，有限个首项的权重趋于零，其余权重之和趋于 \(1\)。另一方面，在左边代入有限 Fourier 展开 \(\chi(n)=\tau(\bar\chi)^{-1}\sum_a\bar\chi(a)\zeta^{an}\)，由 \(\bar\chi(p-a)=-\bar\chi(a)\) 可知余弦项相消。为求正弦项的极限，注意在 \(0<x<1\) 时，\(1-r e^{2\pi i x}\) 位于右半平面。由
+	\[
+		1-e^{2\pi i x}=-2i e^{\pi i x}\sin(\pi x)
+	\]
+	及 \(\sin(\pi x)>0\)，其辐角趋于 \(\pi x-\pi/2\)。因此 \(-\log(1-r e^{2\pi i x})=\sum_{n\ge1}r^ne^{2\pi i nx}/n\) 的虚部趋于 \(\pi(1/2-x)\)。代入 \(x=a/p\)，用式~\eqref{n1:eq:bernoulli-odd-character}即得
+	\begin{equation}\label{n1:eq:odd-dirichlet-L-one}
+		L(1,\chi)=-\frac{\pi i}{\tau(\bar\chi)}B_{1,\bar\chi}.
+	\end{equation}
+	取绝对值相乘，再用式~\eqref{n1:eq:cyclotomic-relative-L-one}，得到定理右边的绝对值。
+
+	为确定符号，非实奇特征同其共轭结对，贡献正因子。唯一可能为实的奇特征是 \(p\equiv3\bmod4\) 时的二次特征 \(\lambda=(\cdot/p)\)。其 Euler 因子在实数 \(s>1\) 时都为正，且由式~\eqref{n1:eq:cyclotomic-relative-L-one}，\(L(1,\lambda)\ne0\)，所以 \(L(1,\lambda)>0\)。剩下要确定 \(\tau(\lambda)\) 的符号。
+
+	写 \(p=4k+3\)，取矩阵 \(U=(\zeta^{ab}/\sqrt p)_{0\le a,b<p}\)。正交关系给出 \(U^2 e_a=e_{-a}\)。所以 \(U^2\) 在由 \(x_{-a}=x_a\) 确定的偶向量空间上为 \(1\)，在由 \(x_{-a}=-x_a\) 确定的奇向量空间上为 \(-1\)，而这两个空间的维数分别是 \(2k+2,2k+1\)。因为 \(U\) 与 \(U^2\) 交换，\(U\) 保持这两个子空间。在它们上面 \(U\) 分别满足 \(X^2-1\) 和 \(X^2+1\)，两式都没有重根。因此 \(U\) 的两个限制均可对角化，其特征值在偶空间上只能取 \(1,-1\)，在奇空间上只能取 \(i,-i\)。又 \(\operatorname{tr} U=p^{-1/2}\sum_a\zeta^{a^2}=\tau(\lambda)/\sqrt p\)，这里用到每个 \(b\) 有 \(1+\lambda(b)\) 个平方根。在 \(\overline{\tau(\lambda)}\) 中将 \(a\) 换为 \(-a\)，由 \(\lambda(-1)=-1\) 得 \(\overline{\tau(\lambda)}=-\tau(\lambda)\)。又因 \(|\tau(\lambda)|=\sqrt p\)，此迹是 \(i\) 或 \(-i\)。因此偶空间的两个重数同为 \(k+1\)，而 \(-i\) 的重数 \(m\) 是 \(k\) 或 \(k+1\)。
+
+	另一方面，Vandermonde 行列式给出 \(\det U=i^{p(p-1)/2}\)。确实，每个差 \(\zeta^b-\zeta^a\)（\(0\le a<b<p\)）的辐角因子为 \(i e^{\pi i(a+b)/p}\)，因为 \(\sin(\pi(b-a)/p)>0\)。所有指数 \((a+b)/p\) 的和是 \((p-1)^2/2\)，为偶整数，而 \(U\) 是酉矩阵，行列式模长为 \(1\)。按重数相乘，偶空间贡献 \((-1)^{k+1}\)，奇空间贡献 \(i^{2k+1-m}(-i)^m\)，两者之积为 \(-i(-1)^m\)。代入 \(p=4k+3\)，前式等于 \(-i(-1)^k\)，故 \(m=k\)，\(\operatorname{tr}U=i\)。这就确定 \(\tau(\lambda)=i\sqrt p\)。式~\eqref{n1:eq:odd-dirichlet-L-one}随即给出 \(B_{1,\lambda}<0\)，从而定理中所有共轭对和单独的实因子相乘为正。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 917 行。
+% 纲要条目：正则素数的 Bernoulli 判据　（交代判据所用的经典输入及推出的结论）
+\subsection{正则素数的 Bernoulli 判据}
+\label{n1:subsec:1804:04}
+
+上面证明了用广义 Bernoulli 数表示相对类数的乘积公式。要改用普通 Bernoulli 数检验正则性，还须用到\cref{n1:thm:kummer-regular-criterion}证明中引用的两个经典结论。先设 \(p\ge5\)。由\cite[定理~2、命题~3、4]{Ribet-Bernoulli-Ideal-Classes}，\(p\mid h^-\) 当且仅当 \(p\) 整除 \(B_2,B_4,\ldots,B_{p-3}\) 中某个数的既约分子。又有 \(p\mid h_K\) 当且仅当 \(p\mid h^-\)。后一条保证即使 \(p\) 整除实子域的类数 \(h_F\)，它也必整除 \(h^-\)。合并两条等价关系，得到
+\[
+	p\nmid h_K\quad\Longleftrightarrow\quad
+	p\nmid\operatorname{num}(B_j)\quad
+	\text{对所有偶数 }2\le j\le p-3 .
+\]
+这里 \(\operatorname{num}\) 表示既约分子。在此范围内，\cref{n1:thm:von-staudt-clausen}保证这些数的分母均与 \(p\) 互素。当 \(p=3\) 时，待检指标集为空，且 \(\mathbb Q(\sqrt{-3})\) 的类数为 \(1\)，故判据仍成立。
+
+\begin{example}\label{n1:exm:cyclotomic-fiftynine-irregular}
+	取 \(p=59\)。为了检验 \(j=44\)，可由 \(B_0=1\) 在 \(\mathbb F_{59}\) 中逐步求 \(B_j\)。式~\eqref{n1:eq:bernoulli-binomial-recursion}给出
+	\[
+		B_j\equiv-\frac1{j+1}\sum_{k=0}^{j-1}\binom{j+1}{k}B_k\pmod{59}.
+	\]
+	每一步 \(j+1\le45\) 均可逆。对 \(j=34,36,38,40,42,44\) 依次得到 \(50,45,17,6,57,0\)。因 \(44\le56\)，Kummer 判据给出 \(59\mid h^-\)，并进而给出 \(59\mid h_K\)。这项计算没有确定 \(h_F\) 的 \(59\) 部分。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 918 行。
+% 纲要条目：实分圆单位的调节子与指数　（标明所用的分圆单位指数公式及证明范围）
+\subsection{实分圆单位的调节子与指数}
+\label{n1:subsec:1804:05}
+
+\begin{theorem}[Hasse 分圆单位指数公式]\label{n1:thm:prime-real-cyclotomic-unit-index}
+	设 \(p\) 是奇素数，\(F=\mathbb Q(\zeta_p+\zeta_p^{-1})\)。按\cref{n1:def:cyclotomic-unit-group}记实分圆单位群为 \(C_p^+\)，则
+	\[
+		[E_F:C_p^+]=h_F .
+	\]
+\end{theorem}
+\begin{proof}
+	置 \(H=G/\langle-1\rangle\)。为每个 \(a\in H\) 选一个正奇数代表，单位类选 \(1\)，取\cref{n1:prop:cyclotomic-real-units}中的实单位 \(\eta_{a,p}\)。\(C_p^+\) 由 \(-1\) 和 \(a\ne1\) 的这些单位生成。事实上，当 \(p\nmid j\) 时，\(1-\zeta^j\) 在 \(p\) 上方的素理想处赋值都是 \(1\)，而一个乘积为单位要求指数总和为零。因此可将它写成若干 \((1-\zeta^j)/(1-\zeta)\) 的整数幂之积，乘以一个单位根。换成实单位 \(\eta_{a,p}\) 只改变单位根因子，将 \(j\) 换成 \(-j\) 亦然。若所得乘积属于 \(F\)，剩余的单位根只能是 \(1\) 或 \(-1\)。
+
+	在 \(H\) 上置 \(\ell(t)=\log|1-\zeta^t|\)，它与代表的符号无关。第 \(a\) 个单位在嵌入 \(t\) 下的对数为 \(\ell(ta)-\ell(t)\)。为计算删去 \(t=1\) 行后的行列式，考虑 \(\mathbb C^H\) 上的线性算子 \(T\)，矩阵为 \((\ell(ta^{-1}))_{t,a\in H}\)。每列和相等，故坐标和为零的子空间 \(V\) 在 \(T\) 下不变。对基 \(e_a-e_1\)（\(a\ne1\)），其像的 \(t\) 坐标为 \(\ell(ta^{-1})-\ell(t)\)。在这个基中读取坐标只须删去 \(t=1\) 一行。故 \(|\det(T|_V)|\) 恰为上述对数行列式的绝对值，列标取逆至多改变符号。
+
+	每个非平凡的 \(H\) 特征 \(\chi\) 给出 \(V\) 的一个特征向量 \((\bar\chi(t))_t\)，其特征值为 \(S_\chi=\sum_{t\in H}\chi(t)\ell(t)\)。的确，将 \(\sum_{a\in H}\ell(ta^{-1})\bar\chi(a)\) 中的变量换为 \(b=ta^{-1}\)，就得到 \(\bar\chi(t) S_\chi\)。这些向量由特征正交关系组成 \(V\) 的一组基。将 \(\chi\) 拉回为 \(G\) 的偶特征，则
+	\[
+		2S_\chi=\sum_{a=1}^{p-1}\chi(a)\log|1-\zeta^a|
+		       =-\tau(\chi)L(1,\bar\chi).
+	\]
+	最后一式可在 \(-\log|1-r\zeta^a|=\sum_{n\ge1} r^n\cos(2\pi an/p)/n\) 中先乘以 \(\chi(a)\) 并对 \(a=1,\ldots,p-1\) 求和，再令 \(r\uparrow1\)。因 \(\chi\) 为偶特征，指数为 \(an,-an\) 的两个和相等，均给出 \(\bar\chi(n)\tau(\chi)\)。由留数比知这些 \(L\) 值非零，故所取 \(d-1\) 个单位的对数线性无关。其生成格的调节子为
+	\[
+		R(C_p^+)=\left(\frac{\sqrt p}{2}\right)^{d-1}
+		              \prod_{\substack{\chi(-1)=1\\\chi\ne\mathbf1}}|L(1,\chi)|.
+	\]
+	另一方面，这些非平凡偶特征的 \(L\) 值之积等于 \(\zeta_F\) 在 \(1\) 处的留数，是一个正实数。代入 \(F\) 的解析类数公式，得到
+	\[
+		R(C_p^+)=\left(\frac{\sqrt p}{2}\right)^{d-1}
+		         \frac{2^{d-1}h_FR_F}{p^{(d-1)/2}}=h_FR_F .
+	\]
+	两个单位群都含 \(\{\pm1\}\)，指数就是两个对数格的余体积之比，遂得结论。\(d=1\) 时，空行列式与空乘积均取 \(1\)。
+\end{proof}
+
+这里的指数取在实子域的全单位群中，对应普通理想类数。若将导子改成奇素数幂 \(p^r\)，\cref{n1:def:cyclotomic-unit-group}列出的因子还包括低层的单位根之差。用 \(1-\xi^p=\prod_{\omega^p=1}(1-\xi\omega)\) 可把它们逐层改写成顶层因子的乘积。素数幂层的单位群及指数公式见\cite[定义~4.3.1、定理~4.3.3及其证明]{Sharifi-Iwasawa}；上面的证明只使用素导子层的生成元与 Euler 因子。
+
+% 纲要位置：数论计划纲要.md，第 919 行。
+\subsection{五次分圆域的类数}
+\label{n1:subsec:1804:06}
+
+\begin{example}\label{n1:exm:cyclotomic-five-cross-check}
+	在 \(K=\mathbb Q(\zeta_5)\) 中，令 \(\chi(2)=i\)。因 \(2\) 模 \(5\) 的阶是 \(4\)，两个奇特征恰是 \(\chi,\bar\chi\)。在 \(1,2,3,4\) 处 \(\chi\) 的值依次为 \(1,i,-i,-1\)，故
+	\[
+		B_{1,\chi}=\frac{1+2i-3i-4}{5}=\frac{-3-i}{5},
+		\qquad B_{1,\bar\chi}=\overline{B_{1,\chi}}.
+	\]
+	代入相对类数公式得到 \(h^-=10\cdot(9+1)/(4\cdot25)=1\)。实子域为 \(\mathbb Q(\sqrt5)\)，由 \(\eta_{3,5}=\zeta^{-1}(1+\zeta+\zeta^2)=1+2\cos(2\pi/5)=(1+\sqrt5)/2\) 可知它是该域的基本单位（\cref{n1:exm:fundamental-unit-five}及\secref{n1:sec:0903}），故 \([E_F:C_5^+]=1\)。另一方面，实二次域的 Minkowski 界为 \(\sqrt5/2<2\)，从而 \(h_F=1\)，与单位指数相符。两者合起来给出 \(h_K=1\)。在正则性判据中只须考察 \(B_2=1/6\)，它的分子也确认 \(5\nmid h_K\)。
+\end{example}

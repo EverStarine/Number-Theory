@@ -1,0 +1,60 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1282 行。
+
+\section{生成矩阵和校验矩阵}
+\label{n1:sec:B01}
+
+附录开头用三个校验方程挑出了合法的七位字。要把四位消息发出去，还必须说明每组消息该选哪个合法字，以及接收方怎样算出校验值。
+
+\ProseParagraphBreak
+
+先留出三个位置，使对应的三个校验列线性无关。其余四位原样填入消息后，三个校验方程就能唯一确定留出的三位。发送方可以用一次矩阵乘法完成编码，接收方则把收到的七个符号代入方程。下面先定义用于这两项计算的矩阵，再说明怎样选出可直接保留消息的坐标。
+
+\begin{definition}\label{n1:def:appB-linear-code}
+	设 \(q\) 是素数幂，\(n\ge1\)。\(\mathbb F_q^n\) 中的向量称为字，一个非空子集 \(C\subseteq\mathbb F_q^n\) 称为码，\(C\) 中的元素称为\term[mazi]{码字}[codeword]。若 \(C\) 是一个 \(k\) 维线性子空间，就称它为长度为 \(n\)、维数为 \(k\) 的\term[xianxingma]{线性码}[linear code]，记其参数为 \([n,k]_q\)。把 \(C\) 的一组基写成行所得的 \(k\times n\) 矩阵 \(G\)，称为 \(C\) 的\term[shengchengjuzhen]{生成矩阵}[generator matrix]。
+\end{definition}
+
+下文把信息向量和码字都写成行向量，长度为 \(n\) 的字的坐标依次编号为 \(0,\ldots,n-1\)。对线性码 \(C\) 和信息向量 \(u\in\mathbb F_q^k\)，乘积 \(uG\) 是以 \(u\) 的坐标为系数的基向量线性组合，故每个码字都有唯一的信息向量，\(\lvert C\rvert=q^k\)。改换 \(C\) 的基会改变这个对应，但所有可能的码字仍是同一个子空间。
+
+\ProseParagraphBreak
+
+在 \(\mathbb F_q^n\) 上取点积 \(xy^{\mathsf T}=\sum_{j=0}^{n-1}x_jy_j\)。与所有码字正交的向量构成 \(C\) 的\term[duiouma]{对偶码}[dual code] \(C^\perp\)。一个有 \(n\) 列的满行秩矩阵 \(H\)，若满足
+\[
+	C=\{c\in\mathbb F_q^n:Hc^{\mathsf T}=0\},
+\]
+就称为 \(C\) 的\term[jiaoyanjuzhen]{校验矩阵}[parity-check matrix]。其每一行给出一个所有码字都满足的齐次方程。
+
+\begin{proposition}\label{n1:prop:appB-generator-check}
+	设 \(C\) 是 \([n,k]_q\) 线性码，\(G\) 是它的生成矩阵。一个 \((n-k)\times n\) 矩阵 \(H\) 是 \(C\) 的校验矩阵，当且仅当 \(H\) 的秩为 \(n-k\) 且 \(GH^{\mathsf T}=0\)。把 \(C^\perp\) 的任一组有序基写成行就得到一个校验矩阵，所有校验矩阵都可这样得到。
+\end{proposition}
+\begin{proof}
+	若 \(H\) 是校验矩阵，则其行线性无关，且 \(G\) 的每一行都满足校验方程，故 \(GH^{\mathsf T}=0\)。反之，正交关系使 \(C\) 包含在 \(H\) 的解空间内，而该解空间的维数是 \(n-(n-k)=k\)，所以二者相等。又因 \(C^\perp=\{z:Gz^{\mathsf T}=0\}\)，其维数是 \(n-k\)。于是 \(H\) 的行线性无关且属于 \(C^\perp\)，恰好构成一组基；反过来，取这个空间的任一组基作行便满足上述两个条件。
+\end{proof}
+
+从 \(G\) 中选取 \(k\) 个线性无关的列，暂将对应坐标排在最前，再对行作可逆变换，可把生成矩阵写成 \((I_k\mid P)\)。此时一个校验矩阵为 \((-P^{\mathsf T}\mid I_{n-k})\)。编码后的字为 \((u,uP)\)，选定的 \(k\) 个坐标逐一保留信息符号，这种写法称为\term[xitongbianma]{系统编码}[systematic encoding]。若要保留原来的坐标编号，只须在两个矩阵中一起恢复列的次序。
+
+\begin{example}[七位 Hamming 码]\label{n1:exm:appB-seven-matrices}
+	在 \(\mathbb F_2\) 上，取三个校验方程，令其系数矩阵为
+	\begin{equation}\label{n1:eq:appB-seven-check}
+		H=
+		\begin{pmatrix}
+			1&0&0&1&0&1&1\\
+			0&1&0&1&1&1&0\\
+			0&0&1&0&1&1&1
+		\end{pmatrix}
+		=(I_3\mid A).
+	\end{equation}
+	它的列恰好取遍 \(\mathbb F_2^3\) 中的七个非零向量。前三列组成单位阵，故可任选最后四个符号 \(u\)，再解出前三个符号 \(uA^{\mathsf T}\)。这里用到了特征为 \(2\)，减号与加号相同。因此生成矩阵可以取为
+	\[
+		G=(A^{\mathsf T}\mid I_4)=
+		\begin{pmatrix}
+			1&1&0&1&0&0&0\\
+			0&1&1&0&1&0&0\\
+			1&1&1&0&0&1&0\\
+			1&0&1&0&0&0&1
+		\end{pmatrix}.
+	\]
+	信息 \((1,0,1,0)\) 编为矩阵第一行与第三行之和 \(c=(0,0,1,1,0,1,0)\)。取 \(H\) 的列 \(2,3,5\) 相加得到零列，正好验证了 \(Hc^{\mathsf T}=0\)。
+\end{example}
+
+对任一接收字 \(r\)，向量 \(s(r)\coloneqq Hr^{\mathsf T}\) 称为它关于 \(H\) 的\term[bansuishi]{伴随式}[syndrome]。若发送 \(c\in C\)，传输中各坐标的改变量组成行向量 \(e\)，则接收到的 \(r=c+e\) 满足 \(s(r)=He^{\mathsf T}\)。例如在\cref{n1:exm:appB-seven-matrices}的二元码中，若只有坐标 \(j\) 被翻转，误差向量只在该处取 \(1\)，伴随式就是 \(H\) 的第 \(j\) 列。这个例子之所以能指出一处错误的位置，在于各列非零且互异。一般地，\(s(r)=s(r')\) 当且仅当 \(r-r'\in C\)，所以一个伴随式确定 \(C\) 的一个陪集。若已知错误至多发生在一个位置，就只需在这个陪集中找至多有一个非零坐标的向量。

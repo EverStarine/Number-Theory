@@ -1,0 +1,119 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 31.2 Selmer 群的控制
+
+\section{Selmer 群的控制}
+\label{n3:sec:3102}
+
+塔顶一个被 \(\Gamma_n\) 固定的 Selmer 类若要下降，首先要在第 \(n\) 层的整体上同调中有原像。即使找到了原像，仍要检查它在每个位置是否满足本层的局部条件。
+
+\ProseParagraphBreak
+
+本节在分圆塔上考虑好普通椭圆曲线，在坏素数处允许任意局部类，因而只须逐层比较 \(p\) 处的普通条件。我们会把局部化后仍妨碍下降的类，与特殊纤维上定义在 \(\mathbb F_p\) 中的 \(p\) 幂阶点联系起来。
+
+\subsection{有限层与无限层的 Selmer 群}
+\label{n3:subsec:3102:01}
+
+设 \(p\) 为奇素数，\(K_\infty/\mathbb Q\) 为\secref{n3:sec:2901}的分圆 \(\mathbb Z_p\) 扩张，\(K_n\) 为次数 \(p^n\) 的子域。写 \(\Gamma=\operatorname{Gal}(K_\infty/\mathbb Q)\)，\(\Gamma_n=\operatorname{Gal}(K_\infty/K_n)\)。设椭圆曲线 \(E/\mathbb Q\) 在 \(p\) 处有好普通约化，写 \(A=E[p^\infty](\overline{\mathbb Q})\)。令 \(\Sigma\) 为 \(E\) 的坏素数集合，\(S=\Sigma\cup\{p,\infty\}\)，并记 \(\mathbb Q_S\) 为 \(S\) 外未分歧的最大代数扩张。在 \(S\) 外，\(E\) 有好约化，剩余特征又与 \(p\) 互素，故 \(A\) 在这些地方未分歧。分圆域在 \(p\) 外未分歧，故 \(\mathbb Q_S\) 包含 \(K_\infty\)。对 \(F=K_n\) 或 \(K_\infty\)，写
+\[
+ H(F)=H^1(\operatorname{Gal}(\mathbb Q_S/F),A).
+\]
+
+\ProseParagraphBreak
+
+固定 \(p\) 处的嵌入。因为 \(p\) 在塔中完全分歧，每层只有一个地方 \(w\) 在 \(p\) 上方。无限层的局部分解群指 \(\operatorname{Gal}(\overline{\mathbb Q}_p/\bigcup_n K_{n,w})\)。记各层的局部分解群和惯性群为 \(G_{F,w}\) 和 \(I_{F,w}\)。设 \(\widetilde E/\mathbb F_p\) 是 \(E\) 的约化。普通约化的约化映射在 \(p\) 幂阶挠点上给出满射
+\[
+ A\longrightarrow D=\widetilde E(\overline{\mathbb F}_p)[p^\infty]
+       \simeq\mathbb Q_p/\mathbb Z_p .
+\]
+这里可在 \(E[p^r]\) 上先取连通--平展正合列。普通特殊纤维的平展部分有 \(p^r\) 个几何点，有限平展商的这些点均提升到最大未分歧扩张，泛纤维到该商在几何点上是满射。对 \(r\) 取并便得上式，且惯性群在 \(D\) 上作用平凡。剩余域的算术 Frobenius 仍作用在这个商上。关于普通约化的这条正合列，见\cite[第~2~节，命题~2.2 之前]{Greenberg1999IwasawaElliptic}。
+
+\ProseParagraphBreak
+
+将局部类投影到 \(D\) 的上同调，再限制到惯性群。令 \(J(F)\) 为下列映射的像：
+\[
+ H^1(G_{F,w},A)\longrightarrow H^1(I_{F,w},D).
+\]
+映至零就是 \(p\) 处的普通局部条件。在每个 \(\ell\in\Sigma\) 之上允许全部局部上同调类，在 \(S\) 外则由 \(H(F)\) 的定义保留未分歧条件。实位的分解群阶至多为二，因 \(p\) 为奇数，它的一次上同调为零。这样得到在 \(\Sigma\) 处放宽条件的\term[feibenyuanselmerqun]{非本原 Selmer 群}[imprimitive Selmer group]
+\[
+ \mathcal S(F)=\ker\bigl(H(F)\longrightarrow J(F)\bigr).
+\]
+在坏素数处也施加局部条件，便得到 \(\mathcal S(F)\) 的一个子群，二者未必相等。
+
+\subsection{限制映射与余不变量}
+\label{n3:subsec:3102:02}
+
+局部化、投影和限制都与继续扩大底域相容。因此 \(\mathcal S(K_n)\) 在上层的像满足同样的条件。有限层的类限制到 \(K_\infty\) 后在 \(\Gamma_n\) 作用下不变，于是有比较映射
+\begin{equation}\label{n3:eq:selmer-control-restriction}
+ s_n:\mathcal S(K_n)\longrightarrow\mathcal S(K_\infty)^{\Gamma_n}.
+\end{equation}
+事实上 \(\mathcal S(K_\infty)=\varinjlim_m\mathcal S(K_m)\)，过渡映射为限制。为说明这一点，对整体群和惯性群分别用连续上同调的限制公式 \(H^1(\bigcap_m G_m,M)=\varinjlim_m H^1(G_m,M)\)，其中 \(G_m\) 是逐层递减的开子群，\(M\) 是离散系数。为验证这个公式，记交群为 \(G_\infty\)，先取其上的一个连续一次余链。它的值域离散，且 \(G_\infty\) 紧，所以存在 \(G_0\) 的开正规子群 \(U\)，使余链在 \(G_\infty/(U\cap G_\infty)\) 的各类上为常值。把余链从这个有限商延拓到 \(G_0/U\)，便得到 \(G_0\) 上的连续余链。延拓余链满足余圈恒等式的点对组成 \(G_0^2\) 中的开闭子集，因为系数离散、等式两边都连续。该子集含有交群的平方 \(G_\infty^2\)。递减的紧集 \(G_m^2\) 因此从某一层起全落在其中，于是限制到这一层已是余圈。若两个余圈在 \(G_\infty\) 上相差一个余边界，同样用这个等式在 \(G_0\) 中的开闭有效集，便知它在某个有限层已经成立。最后对映射 \(H(K_m)\to H^1(I_{K_m,w},D)\) 的核取正向极限即得结论。
+
+\ProseParagraphBreak
+
+取紧对偶 \(X=\mathcal S(K_\infty)^\vee\)，其中 \({}^\vee=\operatorname{Hom}_{\mathrm{cont}}(-,\mathbb Q_p/\mathbb Z_p)\)，并取逆变作用 \((\gamma f)(c)=f(\gamma^{-1}c)\)。选定 \(\Gamma\) 的拓扑生成元 \(\gamma\)，令 \(\omega_n=\gamma^{p^n}-1\)。不变量是离散群上 \(\omega_n\) 的核，取对偶后便得到余不变量 \(X/\omega_n X\)。的确，对偶算子是 \(\gamma^{-p^n}-1=-\gamma^{-p^n}\omega_n\)，它的像就是 \(\omega_n X\)，且紧性保证这个像是闭的。所以对偶比较映射的方向为
+\[
+ s_n^\vee:X/\omega_n X\longrightarrow\mathcal S(K_n)^\vee .
+\]
+若 \(s_n\) 是单射而余核有限，则 \(s_n^\vee\) 是满射，其核为该有限余核的对偶。
+
+\subsection{整体限制与局部误差}
+\label{n3:subsec:3102:03}
+
+用 \(h_n:H(K_n)\to H(K_\infty)^{\Gamma_n}\) 表示整体限制，用 \(j_n:J(K_n)\to J(K_\infty)^{\Gamma_n}\) 表示局部限制。设 \(B=A^{\operatorname{Gal}(\mathbb Q_S/K_\infty)}=E(K_\infty)[p^\infty]\)。将第一卷定理--定义~13.4.6 的膨胀与限制五项正合列用于闭正规子群 \(\operatorname{Gal}(\mathbb Q_S/K_\infty)\)，得到
+\[
+ 0\longrightarrow H^1(\Gamma_n,B)\longrightarrow H(K_n)
+ \xrightarrow{h_n}H(K_\infty)^{\Gamma_n}
+ \longrightarrow H^2(\Gamma_n,B).
+\]
+特别地，\(B=0\) 时 \(h_n\) 是同构。此时若 \(c\in\mathcal S(K_\infty)^{\Gamma_n}\)，它有唯一的整体原像 \(b\in H(K_n)\)。将 \(b\) 局部化所得的元素属于 \(\ker j_n\)，因为上层的 \(c\) 满足普通局部条件。给 \(c\) 加上一个有限层 Selmer 类的限制，相当于给其原像加上这个类；由于该类满足有限层的局部条件，所得局部元素不变。反过来，若这个局部元素为零，\(b\) 就属于 \(\mathcal S(K_n)\)。于是
+\begin{equation}\label{n3:eq:selmer-local-control-obstruction}
+ \ker s_n=0,\qquad
+ \operatorname{coker}s_n\hookrightarrow\ker j_n\qquad (B=0).
+\end{equation}
+局部核中的元素能否妨碍下降，还要看它是否是某个整体类的局部化。
+
+\ProseParagraphBreak
+
+怎样在底层检验 \(B=0\)？假定 \(E(\mathbb Q)[p]=0\)。若 \(B\ne0\)，取一个非零点并乘以适当的 \(p\) 幂，就知道 \(V=E(K_\infty)[p]\ne0\)。有限 \(\mathbb F_p\) 向量空间 \(V\) 上的 \(\Gamma\) 作用经有限 \(p\) 群分解。非单点轨道的大小都是 \(p\) 的倍数，而 \(\#V\) 也被 \(p\) 整除。所以不动点数是 \(p\) 的倍数，其中已有零点，必另有非零不动点。这与 \(V^\Gamma=E(\mathbb Q)[p]=0\) 矛盾。
+
+\subsection{普通素数处的惯性群}
+\label{n3:subsec:3102:04}
+
+分别用 \(I_n\) 和 \(I_\infty\) 表示第 \(n\) 层与无限层在 \(w\) 处的惯性群。由于局部塔完全分歧，\(I_n\) 到塔的相对 Galois 群 \(\Gamma_n\) 的自然映射是满射，其核为 \(I_\infty\)。因 \(I_n\) 在 \(D\) 上的作用平凡，\(H^1(I_n,D)\) 就是从 \(I_n\) 到 \(D\) 的连续同态群。因此，若 \(u\in J(K_n)\) 限制到 \(I_\infty\) 后为零，它就经过 \(I_n/I_\infty\) 分解，确定一个同态 \(\Gamma_n\to D\)。
+
+\ProseParagraphBreak
+
+这个同态的取值还受到 Frobenius 的限制。由于 \(u\) 来自分解群上的类，\(G_{K_n,w}\) 在 \(H^1(I_n,D)\) 上的共轭作用保持 \(u\) 不变。具体地，若 \(z\) 是分解群上一个取值于 \(D\) 的余圈，则对 \(g\in G_{K_n,w}\)、\(i\in I_n\)，由余圈恒等式及惯性在 \(D\) 上作用平凡可得
+\[
+ z(gig^{-1})=g z(i).
+\]
+另一方面，\(i\) 和 \(gig^{-1}\) 在交换商群 \(\Gamma_n\) 中的像相同。取 \(g\) 为算术 Frobenius 的提升，便见 \(u(i)\) 在 Frobenius 下不变。各层的剩余域都是 \(\mathbb F_p\)，故在 \(\Gamma_n\) 的拓扑生成元处取值给出单射
+\begin{equation}\label{n3:eq:ordinary-local-control-bound}
+ \ker j_n\hookrightarrow D^{\operatorname{Frob}_p=1}
+       =\widetilde E(\mathbb F_p)[p^\infty].
+\end{equation}
+右端是有限群，其阶为 \(\#\widetilde E(\mathbb F_p)\) 的 \(p\) 部分，与层数无关。
+
+\ProseParagraphBreak
+
+在这座塔上，还可以直接检验普通条件的两种写法。投影后的类若在惯性上为零，就来自剩余域上的未分歧上同调 \(D/(\operatorname{Frob}_p-1)D\)。\secref{n3:sec:3101}的计算仍适用，因为 \(D\) 是各个有限 \(\operatorname{Frob}_p\) 稳定子模 \(D[p^r]\) 的并，而连续余圈在紧群上的像有限。在 \(D\simeq\mathbb Q_p/\mathbb Z_p\) 上，\(\operatorname{Frob}_p-1\) 是乘以某个 \(p\) 进整数。其核是有限群 \(\widetilde E(\mathbb F_p)[p^\infty]\)，所以这个整数非零，乘法因而是满射。由此可见，投影后的类在惯性群上为零，当且仅当它在分解群的上同调中就已为零。普通性使我们有了一条同构于 \(\mathbb Q_p/\mathbb Z_p\) 的未分歧商。超奇异约化时，特殊纤维的几何 \(p\) 阶挠点只有单位元，约化映射在这里给不出定义普通局部条件的秩一未分歧商。
+
+\subsection{非本原 Selmer 群的控制定理}
+\label{n3:subsec:3102:05}
+
+\begin{theorem}\label{n3:thm:imprimitive-ordinary-control}
+ 设 \(p\) 为奇素数，\(E/\mathbb Q\) 在 \(p\) 处有好普通约化，且 \(E(\mathbb Q)[p]=0\)。在有理数域的分圆 \(\mathbb Z_p\) 扩张中，放宽 \(E\) 的全部坏素数处的局部条件。则每个 \(s_n\) 都是单射，且
+ \[
+   \#\operatorname{coker}s_n\le \#\widetilde E(\mathbb F_p)[p^\infty].
+ \]
+ 特别地，若 \(p\nmid\#\widetilde E(\mathbb F_p)\)，则对所有 \(n\ge0\)，\(s_n\) 和 \(s_n^\vee\) 都是同构。
+\end{theorem}
+\begin{proof}
+ 由底层没有有理 \(p\) 阶点，对 \(E(K_\infty)[p]\) 的轨道计数说明 \(E(K_\infty)[p^\infty]=0\)。将\cref{n3:eq:selmer-local-control-obstruction}与\cref{n3:eq:ordinary-local-control-bound}中的单射复合，就得到所述上界。若 \(p\) 与约化点数互素，右端群为零。这时 \(s_n\) 既单又满，取紧对偶即得另一同构。
+\end{proof}
+
+\begin{example}\label{n3:exm:ordinary-control-eleven}
+ 取 \(E=X_0(11)\)，\(p=3\)。该曲线只有坏素数 \(11\)，且\cref{n3:exm:ordinary-level-eleven}的模形式系数给出 \(a_2=-2\)、\(a_3=-1\)。因此 \(\#E(\mathbb F_2)=2+1-(-2)=5\)，\(\#E(\mathbb F_3)=3+1-(-1)=5\)。在好素数 \(2\) 处，约化核是形式群的一个 pro-\(2\) 群，所以约化在有理 \(3\) 阶挠点上是单射。由第一个点数得 \(E(\mathbb Q)[3]=0\)。又因 \(3\nmid a_3\)，曲线在 \(3\) 处有好普通约化，由第二个点数得 \(\widetilde E(\mathbb F_3)[3^\infty]=0\)。故放宽 \(11\) 处的条件后，每层的 Selmer 群都同构于塔顶的 \(\Gamma_n\) 不变量。
+\end{example}
+
+若在坏素数处也施加 Kummer 条件，下降时还须估计这些地方的局部核，并比较 \(p\) 处的 Kummer 像与普通条件。对由 Kummer 条件定义的经典 \(p\) 幂 Selmer 群，\term[Mazurkongzhidingli]{Mazur 控制定理}[Mazur's control theorem]在分圆塔及 \(p\) 上各处好普通约化的假设下给出一致有界的有限核与有限余核，见\cite[定理~1.2、第~2--3~节]{Greenberg1999IwasawaElliptic}。上面放宽坏处条件所得的显式上界仅涉及 \(p\) 处的约化点。

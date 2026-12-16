@@ -1,0 +1,188 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第7章*　Artin \(L\) 函数
+% 纲要位置：数论计划纲要.md，第 1567 行。
+
+\OptionalChapter[Artin \texorpdfstring{\(L\)}{L} 函数]{Artin \(L\) 函数}{n2:ch:07}
+\BookChapterNumber{n2:ch:07}
+
+\begin{chapterabstract}
+	给定数域的有限 Galois 扩张和它的 Galois 群的有限维复表示，在每个有限位置先取惯性不变量，再用算术 Frobenius 的特征值构造 Artin \(L\) 函数的局部因子。本章证明诱导表示的因子如何由中间域上的因子相乘得到，并用整体互反律把一维情形归入 Hecke 理论。Brauer 诱导由此给出一般的亚纯延拓和函数方程。对非 Galois 三次域 \(M=\mathbb Q(\sqrt[3]{2})\)，用两种方式写出同一个二维表示，还可证明商 \(\zeta_M/\zeta\) 是整函数。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 从惯性不变量和算术 Frobenius 算出有限位置的 Euler 因子，辨认导子中来自野分歧的部分。
+		\item 用陪集上的群作用证明诱导公式，按中间域恢复 Dedekind \(\zeta\) 函数的因子分解。
+		\item 将有限阶 Galois 特征对应到 Hecke 特征，计算留数之比，并由循环子群求一个 Frobenius 共轭类的 Dirichlet 密度。
+		\item 用 Brauer 诱导证明亚纯延拓和函数方程，区分 \(s=1\) 处的精确阶数与一般的整性问题。
+	\end{itemize}
+\end{learninggoals}
+
+给定一个整系数多项式，换一个素数取模，因式分解可能完全不同。要把这种差别记到 Euler 因子里，可以先看 Frobenius 怎样置换多项式的根。以 \(X^3-2\) 为例，先看它在模 \(5\) 和模 \(7\) 时各有几个根。
+
+\ProseParagraphBreak
+
+因为 \(\gcd(3,4)=1\)，立方映射在 \(\mathbb F_5^\times\) 上是双射，且 \(3^3\equiv2\pmod5\)，所以模 \(5\) 只有一个根 \(3\)。在 \(\mathbb F_7^\times\) 上，每个立方的平方都是 \(1\)，因而 \(2\) 不是立方。两个素数都不整除多项式的判别式 \(-108\)，所以约化后没有重根。模 \(5\) 的因子次数为 \(1,2\)，模 \(7\) 的多项式则是不可约三次式。由第一卷第~21.1.1~小节，Frobenius 在三个根上的循环长度就是这些因子的次数。在三维置换表示中，迹等于不动的根数，所以在 \(5\) 处为 \(1\)，在 \(7\) 处为 \(0\)。
+
+\ProseParagraphBreak
+
+三个坐标都相等的向量张成一条直线，每个置换都逐点固定它。取坐标和为零的平面作为补空间，所得二维表示在 \(5,7\) 处的迹分别为 \(1-1=0\) 和 \(0-1=-1\)。\secref{n2:sec:0702}将把每处的行列式分成平凡部分和二维部分，得到二维表示的 \(L\) 函数 \(\zeta_M(s)/\zeta(s)\)，其中 \(M=\mathbb Q(\sqrt[3]{2})\)。分歧的 \(2,3\) 两处也有相应的分解。这个商在 \(\zeta\) 的零点处是否仍然全纯？换句话说，\(\zeta\) 的每个零点在 \(\zeta_M\) 中是否至少以同样的重数出现？
+
+\ProseParagraphBreak
+
+计算局部因子时用到第一卷第~5.6.2~小节的分解群正合列，计算导子时用到第一卷第~12.3.2~小节的分歧群公式，一维情形的延拓用到\cref{n2:thm:tate-completed-Hecke}。初读素数分布，可以由\chapref{n2:ch:05}直接进入\hyperref[n2:part:02]{第二编}。
+
+\input{Part01/Chapter07/Section0701}
+\input{Part01/Chapter07/Section0702}
+\input{Part01/Chapter07/Section0703}
+\input{Part01/Chapter07/Section0704}
+
+\begin{chaptersummary}
+	章首的 \(X^3-2\) 在模 \(5\) 下分成一次与二次因子，在模 \(7\) 下不可约。在二维标准表示上，这两种 Frobenius 置换分别给出多项式 \(1-T^2\) 和 \(1+T+T^2\)。在 \(2\) 处，三阶惯性群已使不变子空间为零。在 \(3\) 处，惯性群为整个 \(S_3\)，不变子空间同样为零。因而这两处的局部因子都是 \(1\)，但导子指数分别为 \(2,3\)。\cref{n2:ex:artin-cubic-wild-prime}通过局部判别式得到这两个指数。
+
+	\ProseParagraphBreak
+
+	设 \(M=\mathbb Q(\sqrt[3]{2})\)，\(E\) 为 \(X^3-2\) 的分裂域。\(E\) 有二次子域 \(F=\mathbb Q(\sqrt{-3})\)，同一个二维表示也可从 \(\operatorname{Gal}(E/F)\) 的一个非平凡三阶特征诱导出来。因此 \(\zeta_M/\zeta\) 等于该特征的 Hecke \(L\) 函数，在整个复平面全纯。一般情形可用 Brauer 定理把特征标写成由子群的一维特征诱导得到的特征标的整数线性组合。负系数会在所得乘积中引入分母。各因子在 \(s=1\) 处的阶数可以直接算出，在其他点则要进一步确定分子和分母的零点是否相消。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:artin-inertia-tensor}
+	令 \(E\) 为 \(X^4-3\) 在 \(\mathbb Q\) 上的分裂域。取 \(w\mid3\)，在 \(E_w\) 中记一根为 \(\alpha\)，另取 \(i^2=-1\)。证明 \(D_w\) 可由两元 \(r,f\) 生成，其中 \(r(\alpha)=i\alpha,\ r(i)=i,\ f(\alpha)=\alpha,\ f(i)=-i\)，且 \(I_w=\langle r\rangle\)。在二维复空间 \(V\) 的基 \(e_1,e_2\) 中，让 \(r\) 以特征值 \(i,-i\) 对角作用，让 \(f\) 交换两个基向量。求 \(P_3(V,T)\) 与 \(P_3(V\otimes V,T)\)。
+\end{exercise}
+\begin{solution}
+	\(X^2+1\) 模 \(3\) 可分且不可约，故 \(\mathbb Q_3(i)\) 是无分歧二次扩张。\(X^4-3\) 在此域上仍为 Eisenstein 多项式，添入 \(\alpha\) 得全分歧四次扩张。四个根都在 \(\mathbb Q_3(i,\alpha)\) 内，故这就是 \(E_w\)。固定 \(i\) 的自同构由 \(r\) 生成。又 \(\mathbb Q_3(\alpha)\) 的次数为 \(4\)，在它上方的二次扩张容许固定 \(\alpha\) 而将 \(i\) 送到 \(-i\)。因 \(r\) 固定 \(\mathbb Q_3(i)\)，它在剩余域 \(\mathbb F_9\) 上作用平凡，而分歧指数为 \(4\)，故 \(I_w=\langle r\rangle\)。由 \(f(i)=-i=i^3\) 知 \(f\) 提升算术 Frobenius。它与 \(r\) 一起生成 \(D_w\)，且 \(frf^{-1}=r^{-1}\)。全局分裂域也由 \(\alpha,i\) 生成，次数至多为 \(8\)，故这里 \(D_w\) 就是全局 Galois 群。
+
+	题中的矩阵满足 \(r^4=f^2=1,\ frf^{-1}=r^{-1}\)。由这些关系，每个群元素都可写成 \(r^j f^k\)（\(0\le j<4,\ 0\le k<2\)），而 \(|D_w|=8\)，故无须更多关系，这两个矩阵确实给出一个表示。\(r\) 在 \(V\) 上没有特征值 \(1\)，所以 \(P_3(V,T)=1\)。但在张量积上，\(e_1\otimes e_2,e_2\otimes e_1\) 的特征值都是 \(1\)，另两个基张量的特征值均为 \(-1\)。由此得到的二维惯性不变量空间上，\(f\) 交换两个基向量，其特征值为 \(1,-1\)。故 \(P_3(V\otimes V,T)=(1-T)(1+T)=1-T^2\)。这个计算也说明，分别取惯性不变量后再张量，可能丢掉张量积里的不变向量。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-ninth-cyclotomic-conductors}
+	在第九分圆域 \(\mathbb Q(\zeta_9)\) 中，以 \(\sigma_a(\zeta_9)=\zeta_9^a\) 记自同构。取 \(\eta(\sigma_2)=-1,\ \theta(\sigma_2)=e^{2\pi i/3}\) 的两个一维特征。求它们在 \(3\) 处的局部多项式及 Artin 导子指数，说明局部多项式所能检测的分歧信息。
+\end{exercise}
+\begin{solution}
+	\(2\) 在 \((\mathbb Z/9\mathbb Z)^\times\) 中的阶为 \(6\)。令 \(\pi=\zeta_9-1\)，其最小多项式为 \((1+X)^6+(1+X)^3+1\)，在 \(3\) 处为 Eisenstein 多项式。故局部扩张全分歧，\(\pi\) 为统一化元，\(v_w(3)=6\)。两特征都在惯性群上非平凡，皆有 \(P_3(T)=1\)。
+
+	对 \(a\ne1\bmod 9\)，差 \(\sigma_a(\pi)-\pi=\zeta_9(\zeta_9^{a-1}-1)\)。当 \(3\nmid a-1\) 时，\(\zeta_9^{a-1}\) 仍是本原九次单位根，故此差赋值为 \(1\)。当 \(a=4,7\bmod9\) 时，\(\zeta_9^{a-1}\) 是本原三次单位根。两数 \(1-\zeta_3\) 与 \(1-\zeta_3^2\) 共轭，乘积是 \(3\)，故各有赋值 \(3\)。此处全分歧，故 \(\sigma_a\in D_{w,j}\) 当且仅当 \(v_w(\sigma_a(\pi)-\pi)\ge j+1\)。所以 \(D_{w,0}\) 阶为 \(6\)，\(D_{w,1}=D_{w,2}=\langle\sigma_4\rangle\) 阶为 \(3\)，其后平凡。因为 \(\sigma_4=\sigma_2^2\)，\(\eta\) 在这两层上平凡，而 \(\theta\) 在其上非平凡。式\eqref{n2:eq:artin-local-conductor}给出 \(a_3(\eta)=1,\ a_3(\theta)=1+2(3/6)=2\)。两者的局部多项式都表明没有非零惯性不变量，导子指数还记录了野惯性群的作用。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-coefficient-majorant}
+	设 \(V\) 为数域 \(K\) 的 \(d\) 维连续有限像复 Galois 表示，\(d\ge1\)。把 \(L_K(s,V)\) 展开为按非零整理想求和的 Dirichlet 级数，系数记为 \(\lambda_V(\mathfrak a)\)。证明 \(\lvert\lambda_V(\mathfrak a)\rvert\le \tau_d(\mathfrak a)\)，其中 \(\tau_d(\mathfrak a)\) 是将 \(\mathfrak a\) 写为 \(d\) 个非零整理想的有序乘积的方式数。举一个使等号对所有 \(\mathfrak a\) 同时成立的表示。
+\end{exercise}
+\begin{solution}
+	对有限位置 \(v\)，设惯性不变量上 Frobenius 有 \(r\) 个特征值 \(\alpha_1,\dots,\alpha_r\)，按重数计。局部 Euler 因子在 \(T=q_v^{-s}\) 的幂级数中，\(T^k\) 的系数为
+	\[
+	   \sum_{j_1+\cdots+j_r=k,\ j_i\ge0}
+	         \alpha_1^{j_1}\cdots\alpha_r^{j_r}.
+	\]
+	若 \(r=0\)，常数项为 \(1\)，其余系数为零。若 \(1\le r\le d\)，各项的模为 \(1\)；将每个指标元组末尾补零，可把这些项的指标嵌入长度为 \(d\)、和为 \(k\) 的非负整数元组集合。后者大小为 \(\binom{k+d-1}{d-1}=\tau_d(\mathfrak p_v^k)\)。对 \(\mathfrak a\) 的各素理想幂分别取系数、再相乘，唯一分解表明所得上界正是 \(\tau_d(\mathfrak a)\)。在 \(\Re s=\sigma>1\) 时，上界级数之和为 \(\zeta_K(\sigma)^d<\infty\)，因此确实可把乘积展开成绝对收敛的 Dirichlet 级数。取 \(d\) 条平凡直线的直和，各处均有 \(r=d,\ \alpha_j=1\)，每个系数都等于 \(\tau_d(\mathfrak a)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-cycle-reconstruction}
+  设 \(E/K\) 为有限 Galois 数域扩张，\(G=\operatorname{Gal}(E/K)\)，\(H\le G\)。设 \(M=E^H\) 在 \(K\) 上的次数为 \(8\)，有限位置 \(v\) 在 \(E\) 中无分歧。算术 Frobenius \(t\) 在 \(G/H\) 上作用，已知 \(t,t^2,t^3,t^4\) 的不动点数依次为 \(2,4,2,8\)。求 \(M\) 中 \(v\) 上方的剩余次数和 \(\zeta_M\) 在 \(v\) 上方的全部局部因子之积。再写出由任意次幂的不动点数恢复各长度循环数的反演公式。
+\end{exercise}
+\begin{solution}
+  令 \(c_d\) 为长度 \(d\) 的循环数，\(b_r\) 为 \(t^r\) 的不动点数。一个长度 \(d\) 的循环恰在 \(d\mid r\) 时贡献其全部 \(d\) 个点，因此 \(b_r=\sum_{d\mid r}d c_d\)。由 Möbius 反演，
+  \[
+       c_d=\frac{1}{d}\sum_{e\mid d}\mu(d/e)b_e .
+  \]
+  题中 \(c_1=2,\ c_2=(4-2)/2=1,\ c_3=(2-2)/3=0,\ c_4=(8-4)/4=1\)。这些循环已占满八个字母。无分歧处的四个轨道分别给出剩余次数 \(1,1,2,4\)，故写 \(T=q_v^{-s}\)，局部因子之积为
+  \[
+       \bigl((1-T)^2(1-T^2)(1-T^4)\bigr)^{-1}.
+  \]
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-a4-zeta-relation}
+  设 \(E/K\) 是数域的有限 Galois 扩张，群为 \(A_4\)。记 \(N\) 为恒等元与三个双换位组成的四元正规子群，\(H\) 为一个字母的稳定子。令 \(C=E^N,\ B=E^H\)。用这两个中间域的陪集表示证明
+  \[
+      \zeta_E(s)\zeta_K(s)^3=\zeta_C(s)\zeta_B(s)^3
+      \qquad(\Re s>1),
+  \]
+  并在 Frobenius 为三循环的一个无分歧有限位置逐因子检验。
+\end{exercise}
+\begin{solution}
+  在 \(G=A_4\) 的左正则表示上，恒等元的迹为 \(12\)，其余元素的迹为零。对 \(G/N\) 的三个陪集，\(N\) 中元素全都固定三个点，其余元素无不动点。对 \(G/H\) 的四个字母，恒等元固定四个，双换位固定零个，三循环固定一个。因此对所有群元素都有特征标等式
+  \[
+   \chi_{\mathbb C[G]}+3\cdot\mathbf1
+     =\chi_{\mathbb C[G/N]}+3\chi_{\mathbb C[G/H]}.
+  \]
+  两边在恒等元、双换位、三循环处的值依次为 \(15,3,3\)。特征标相等的复表示同构，于是由直和与置换表示的公式得到所求恒等式，包括分歧位置。
+
+  令 \(T=q_v^{-s}\)。一个三循环在正则表示的十二个基向量上有四个长度为 \(3\) 的循环，左边的局部因子分母是 \((1-T^3)^4(1-T)^3\)。在 \(G/N\) 上有一个三循环，在四个字母上有一个不动点和一个三循环；右边分母为 \((1-T^3)\bigl((1-T)(1-T^3)\bigr)^3\)，两者相同。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-cubic-wild-prime}
+  沿用\cref{n2:exm:artin-cuberoot-splitting}中 \(X^3-2\) 的分裂域 \(E\) 与 \(S_3\) 的二维标准表示 \(V\)。求 \(P_3(V,T)\)、\(V\) 在 \(2,3\) 处的 Artin 导子指数及整体导子。可以用第一卷第~12.3.3~小节中置换表示的导子与判别式的等式。
+\end{exercise}
+\begin{solution}
+  置 \(\alpha=\sqrt[3]{2}\)，\(\beta=\alpha+1\)。平移后的方程为 \(\beta^3-3\beta^2+3\beta-3=0\)，它在 \(3\) 处是 Eisenstein 方程，故三次域在 \(3\) 处全分歧。二次子域 \(\mathbb Q(\sqrt{-3})\) 在 \(3\) 处也全分歧，因为 \(X^2+3\) 是 Eisenstein 多项式。于是局部分裂域的分歧指数同时被 \(2,3\) 整除，而其次数至多为 \(6\)，所以分解群与惯性群均为 \(S_3\)。标准表示无非零惯性不变量，得 \(P_3(V,T)=1\)。
+
+  令 \(M=\mathbb Q(\alpha)\)。根的置换表示分解为 \(\mathbf1\oplus V\)，平凡直线的导子指数为零。因此按第一卷第~12.3.3~小节的置换表示导子公式，只须求局部三次域的判别式指数。求不同理想时用第一卷第~11.4.2~小节的导数公式。在 \(3\) 处，\(\beta\) 是生成整数环的统一化元，不同由 \(3(\beta-1)^2=3\alpha^2\) 生成。因 \(\alpha\) 是 \(3\) 进单位且 \(v_{M_3}(3)=3\)，不同指数为 \(3\)。剩余次数为 \(1\)，故取范数后判别式指数仍为 \(3\)。在 \(2\) 处，\(\alpha\) 本身是 Eisenstein 统一化元，导数 \(3\alpha^2\) 的赋值为 \(2\)，剩余次数仍为 \(1\)，所以判别式指数为 \(2\)。在其余素数处，多项式判别式 \(-108\) 为单位，惯性群平凡，导子指数为零。因此 \(V\) 的整体导子为 \((2^2 3^3)=(108)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-eighth-roots-completion}
+  设 \(E=\mathbb Q(\zeta_8)\)。写出其四个一维特征的有限导子、实处的奇偶性及 \(2\) 处的局部因子。用这些数据同时比较完成函数中的判别式幂和无穷因子。
+\end{exercise}
+\begin{solution}
+  群 \((\mathbb Z/8\mathbb Z)^\times=\{1,3,5,7\}\) 的每个元素的平方都是 \(1\)，故其特征群也有四个元素。除平凡特征外，取模 \(4\) 的奇特征 \(\chi_{-4}\)，以及在 \(1,7\) 上取 \(1\)、在 \(3,5\) 上取 \(-1\) 的偶特征 \(\chi_8\)。它们不同且都非平凡，剩下的是乘积 \(\chi_{-8}=\chi_{-4}\chi_8\)。\(\chi_{-4}\) 在 \(1,3\bmod4\) 上取值不同，故其导子为 \(4\)；\(\chi_8,\chi_{-8}\) 在 \(1,5\bmod8\) 上取值不同，均不能降到模 \(4\)，故导子均为 \(8\)。平凡特征的导子为 \(1\)。由\subsecref{n2:subsec:0703:02}的分圆导子计算，这些也是相应的 Artin 导子。
+
+  复共轭对应于 \(-1\bmod8\)。按 \(1,\chi_{-4},\chi_8,\chi_{-8}\) 的顺序，实处的奇偶指标依次为 \(0,1,0,1\)。在 \(2\) 处，只有平凡特征给出 \((1-2^{-s})^{-1}\)，其余三个特征因分歧而都给出因子 \(1\)。四个导子 \(1,4,8,8\) 相乘为 \(256\)，所以完成函数中的导子幂之积为 \(256^{s/2}\)。第一卷第~9.2.3~小节的分圆整基定理表明，最小多项式 \(X^4+1\) 的判别式就是 \(d_E\)。四个根的乘积为 \(1\)，故四个导数值 \(4\zeta^3\) 的乘积为 \(4^4\)。判别式的符号因子为 \((-1)^6=1\)，从而 \(d_E=256\)。无穷处的因子相乘为 \(\Gamma_{\mathbb R}(s)^2\Gamma_{\mathbb R}(s+1)^2=\Gamma_{\mathbb C}(s)^2\)，正好对应 \(E\) 的两个复位置。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-a-four-classes}
+  设 \(E/K\) 为 Galois 群同构于 \(A_4\) 的有限 Galois 数域扩张。记 \(V_4\) 为单位元和三个双换位 \((12)(34),(13)(24),(14)(23)\) 组成的子群，取 \(g=(123)\)。说明三阶特征怎样区分 \(g\) 与 \(g^{-1}\) 的共轭类，求 \(A_4\) 中各 Frobenius 共轭类的 Dirichlet 密度。在中间域 \(E^{V_4}\) 完全分裂的底域素理想中，有多大比例在 \(E\) 也完全分裂？比例按 Dirichlet 密度之比理解。
+\end{exercise}
+\begin{solution}
+  \(V_4\) 因共轭不变而正规，商群为由 \(gV_4\) 生成的三阶循环群。将 \(gV_4\) 送到 \(\omega=e^{2\pi i/3}\)，就得到在 \(g^{-1}\) 上取 \(\bar\omega\) 的三阶特征。故 \(g,g^{-1}\) 不共轭。与 \(g\) 交换的置换必须固定第四个字母，在前三个字母上是 \(g\) 的幂，故 \(g\) 的中心化子阶为 \(3\)。其共轭类大小为 \(4\)，正好是 \(gV_4\)，而逆元的类为 \(g^{-1}V_4\)。余下三个非平凡二阶元由 \(g\) 共轭轮换，组成一个大小为 \(3\) 的类。
+
+  由\cref{n2:prop:artin-cyclic-density}，单位元类、二阶元类、两个三阶元类的密度依次是 \(1/12,1/4,1/3,1/3\)。忽略在 \(E\) 中分歧的有限多个素理想不影响密度。其余底域素理想在 \(E^{V_4}\) 完全分裂，等价于其 Frobenius 在 \(V_4\) 内，故密度为 \(1/12+1/4=1/3\)。在 \(E\) 中完全分裂恰须 Frobenius 为恒等，所以所求比例是 \((1/12)/(1/3)=1/4\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-real-cubic-special-value}
+  令 \(E=\mathbb Q(\zeta_7+\zeta_7^{-1})\)，取模 \(7\) 的一个三阶 Dirichlet 特征 \(\xi\)。用 \(E\) 的调节子 \(R_E\) 表出 \(|L(1,\xi)|^2\)，并确定 \(\zeta_E\) 在 \(7\) 处的 Euler 因子。
+\end{exercise}
+\begin{solution}
+  \(\operatorname{Gal}(E/\mathbb Q)\simeq(\mathbb Z/7\mathbb Z)^\times/\{\pm1\}\) 是三阶循环群。因 \(-1\) 的阶为 \(2\)，三阶特征对它必取 \(1\)；\(\xi,\bar\xi\) 就是该商的两个非平凡特征。两者导子均为 \(7\)，因为非主特征的导子不能是 \(1\)。由\subsecref{n2:subsec:0703:02}的分圆导子计算，这也是它们的 Artin 导子。由式\eqref{n2:eq:artin-abelian-conductor-discriminant}及 \(E\) 全实，\(d_E=7^2\)。三次全实域的 Minkowski 界为 \((3!/3^3)\sqrt{49}=14/9<2\)，故每个理想类都由范数 \(1\) 的理想代表，\(h_E=1\)。全实域的单位根只有 \(\pm1\)，所以 \(w_E=2\)。
+
+  按式\eqref{n2:eq:abelian-artin-residue-ratio}，\(B_{\mathbb Q}=1\)，而 \(B_E=2^3 R_E/(2\cdot7)=4R_E/7\)。先在实轴 \(\sigma>1\) 对绝对收敛的级数取共轭，再由连续性令 \(\sigma\downarrow1\)，得 \(L(1,\bar\xi)=\overline{L(1,\xi)}\)。两式合起来给出 \(|L(1,\xi)|^2=4R_E/7\)。在 \(7\) 处，两个非平凡特征均分歧，只有平凡特征留下因子 \((1-7^{-s})^{-1}\)，也与 \(7\) 在 \(E\) 中全分歧相符。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-integral-coefficients}
+  设 \(G=C_2\times C_2\)，记三个二阶子群为 \(H_1,H_2,H_3\)。证明平凡特征标不能写成从真循环子群的一维特征诱导而得的特征标的整数线性组合。求出 \(2\mathbf1\) 用置换特征标表示的一个公式，并将它译成双二次数域扩张中的 \(\zeta\) 函数恒等式。
+\end{exercise}
+\begin{solution}
+  从任一真循环子群诱导一条直线，所得维数是该子群的指数，为 \(2\) 或 \(4\)。这些维数的整数线性组合为偶数，不能等于平凡表示的维数 \(1\)。另一方面，考虑三个置换表示之和减去正则表示。在恒等元处，它的迹为 \(3\cdot2-4=2\)；在任一非平凡元处，只有包含该元素的一个二阶子群对应的两个陪集都不动，另外两组各无不动点，正则表示的迹也为零。因此在 \(R(G)\) 中有
+  \[
+    2\mathbf1=\sum_{j=1}^3\mathbb C[G/H_j]-\mathbb C[G].
+  \]
+  给定 Galois 群为 \(G\) 的有限 Galois 数域扩张 \(E/K\)，令 \(M_j=E^{H_j}\)。置换表示对应固定域的 \(\zeta\) 函数，故 \(\zeta_K(s)^2\zeta_E(s)=\prod_{j=1}^3\zeta_{M_j}(s)\)，先在 \(\Re s>1\) 内由各处的等式相乘得到，再由亚纯延拓成立于全平面。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-quaternion}
+  设 \(E/K\) 是群为四元数群 \(Q_8=\{\pm1,\pm i,\pm j,\pm k\}\) 的有限 Galois 数域扩张，令 \(H=\langle i\rangle\)。取一维特征 \(\xi:H\to\mathbb C^\times\)，使 \(\xi(i)=\sqrt{-1}\)，并置 \(V=\operatorname{Ind}_H^{Q_8}\xi\)。证明 \(V\) 不可约。在无分歧有限位置 \(v\)，按 Frobenius 的阶列出 \(P_v(V,T)\)。若 \(F\) 为中心的固定域，再证明 \(\zeta_E/\zeta_F\) 是一个整函数的平方。
+\end{exercise}
+\begin{solution}
+  对应于两个陪集的直线上，\(i\) 的特征值分别为 \(\sqrt{-1}\) 和 \(-\sqrt{-1}\)，而 \(j\) 交换这两条直线。因此没有被两者同时保持的一维子空间，\(V\) 不可约。中心的非平凡元 \(-1=i^2\) 在 \(V\) 上作用为负恒等。阶为 \(4\) 的元素若属于 \(H\)，两个特征值互为相反数；若不属于 \(H\)，它交换两条直线，迹为零，且它的平方仍是 \(-1\)。因此在这两种情形其特征值均为 \(\sqrt{-1},-\sqrt{-1}\)。Frobenius 的阶依次为 \(1,2,4\) 时，局部多项式为 \((1-T)^2,(1+T)^2,1+T^2\)。
+
+  因 \(iji^{-1}j^{-1}=-1\)，且模去 \(\{\pm1\}\) 后群交换，故交换化为 \(Q_8/\{\pm1\}\)，给出四个一维特征，合计平方维数为 \(4\)；加上 \(V\) 的平方维数 \(4\) 即为群阶。故正则表示正好含这四条直线各一次、\(V\) 两次。四条直线之和是商群正则表示的拉回；由置换表示公式，其函数是 \(\zeta_F\)。于是 \(\zeta_E/\zeta_F=L_K(s,V)^2\)，而 \(L_K(s,V)=L_{E^H}(s,\eta_\xi)\) 是非平凡有限阶 Hecke 特征的整函数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-order-zero}
+  设 \(V\) 是数域 \(K\) 的绝对 Galois 群 \(G_K\) 的连续有限像复表示。记 \(S_{\mathbb R}\) 为 \(K\) 的实位置集，\(r_2(K)\) 为复位置数。用 \(\dim V^{G_K}\)、\(\dim V\) 与实位置处复共轭的特征值 \(+1\) 的特征空间维数 \(d_v^+\) 表示有限 \(L_K(s,V)\) 在原点 \(s=0\) 处的阶。对 \(X^3-2\) 分裂域的二维标准表示，用相应三次域的 \(\zeta\) 函数再核算一次。
+\end{exercise}
+\begin{solution}
+  由\cref{n2:prop:artin-order-at-one}，\(\Lambda_K(s,V^\vee)\) 在 \(s=1\) 处的阶为 \(-\dim (V^\vee)^{G_K}=-\dim V^{G_K}\)，因为所有无穷因子在 \(1\) 处有限非零，取对偶也保持平凡表示的重数。由函数方程，\(\Lambda_K(s,V)\) 在 \(0\) 处也是这个阶。在式\eqref{n2:eq:artin-completion}中，\(\Gamma_{\mathbb R}(s)\) 和 \(\Gamma_{\mathbb C}(s)\) 在 \(0\) 处各有一个单极点，\(\Gamma_{\mathbb R}(s+1)\) 在此正则非零。因此
+  \[
+    \operatorname{ord}_{s=0}L_K(s,V)
+       =\sum_{v\in S_{\mathbb R}}d_v^+ +r_2(K)\dim V-\dim V^{G_K} .
+  \]
+  题中的 \(K=\mathbb Q\)。复共轭固定实根，交换其余两根，在标准表示上留下一条正特征直线，且 \(V^{G_K}=0\)，故在 \(0\) 处有一阶零点。也可从商 \(\zeta_{\mathbb Q(\sqrt[3]{2})}/\zeta_{\mathbb Q}\) 核算。三次域的签名为 \((1,1)\)，有理数域的签名为 \((1,0)\)。由式\eqref{n2:eq:tate-class-number}，两个 \(\zeta\) 函数在 \(0\) 处的阶分别为 \(1,0\)，相减得同一结果。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:artin-central-parity}
+  设 \(K\) 是数域，\(V\) 为 \(G_K\) 的连续有限维复表示，像有限且 \(V\) 与其对偶同构。证明 \(W(V)\in\{1,-1\}\)，并求完成函数在中心 \(s=1/2\) 处的阶与根数之间的关系。若再假设 \(V\) 为非平凡不可约单项表示，根数为 \(-1\) 时，能断定中心零点的哪些性质？
+\end{exercise}
+\begin{solution}
+  将函数方程 \(\Lambda_K(s,V)=W(V)\Lambda_K(1-s,V)\) 使用两次。因为在原收敛半平面内该函数非零，得到 \(W(V)^2=1\)。写 \(z=s-1/2\)，其在中心的 Laurent 展开首项为 \(a z^m\)，其中 \(a\ne0\)，\(m\in\mathbb Z\)。比较 \(z^m\) 的系数得 \(a=W(V)(-1)^m a\)，所以 \(W(V)=(-1)^m\)。这里的比较也适用于负的 \(m\)。
+
+  非平凡不可约单项表示的完成函数等于某个非平凡有限阶 Hecke 特征的完成函数，后者为整函数。因此在这项附加假设下，根数为 \(-1\) 强迫 \(m\) 为正奇数。各完成因子在 \(1/2\) 处有限非零，故有限 \(L\) 函数也有同阶的中心零点；这个系数比较本身不能断定零点一定为一阶。
+\end{solution}

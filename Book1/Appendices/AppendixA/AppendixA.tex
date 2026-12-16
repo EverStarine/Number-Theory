@@ -1,0 +1,139 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 附录 A　数论实例辨析
+% 纲要位置：数论计划纲要.md，第 1268 行。
+
+\chapter{数论实例辨析}
+\label{n1:app:A}
+\BookChapterNumber{n1:app:A}
+
+\begin{chapterabstract}
+	《几何原本》用辗转相减求最大公度数，《孙子算经》由三次清点所得的余数求物品总数，丢番图的《算术》把一个平方分成两个平方。重算后两题时，除了验算原书的答案，还可以追问怎样列出全部解。对素数 \(p\equiv1\pmod3\)，本附录用下降法和格点法分别证明 \(x^2+xy+y^2=p\) 有整数解，并说明怎样从 \(T^2+T+1\) 模 \(p\) 的一个根出发，用 Euclid 算法求出一组解。最后以二次序的理想和复环面的同源为例，说明怎样根据所选的环、映射或配对理解类群、范数和对偶。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 对照古题的条件和答案，说明改用同余类或有理参数后，哪些结论需要另证。
+		\item 对同一范数方程分别作下降证明和格点证明，说明两种证明怎样得到范数恰好等于该素数的元素。
+		\item 算出一组指定范数的整坐标，并为求全部解的搜索给出停止条件。
+		\item 在二次序、整数环和复环面上辨认理想类、同源的核及其次数，按对象选用相应的范数和对偶。
+	\end{itemize}
+\end{learninggoals}
+
+《孙子算经》有一道计数题。一堆物品每三个一数余二，每五个一数余三，每七个一数余二。书上的答案是 \(23\)。验算这个数符合题意以后，还可以问，物品的总数有没有可能是 \(128\)？
+
+\ProseParagraphBreak
+
+给 \(23\) 加上 \(3\cdot5\cdot7=105\) 就得 \(128\)，三个余数都不变。继续加 \(105\)，还会得到更多的答案。这样能不能列出所有可能的物品数？减去 \(105\) 的整数倍也能保持余数，但物品数只能取正整数。
+
+\ProseParagraphBreak
+
+\secref{n1:sec:A01}、\secref{n1:sec:A02}先对照古书的算法重算三道题。丢番图把 \(16\) 分成了两个正有理数的平方。把他所用的一个整数参数改为有理数，能否找出所有这样的分拆？随后对素数 \(p\equiv1\pmod3\)，用三种方法求解同一方程 \(x^2+xy+y^2=p\)。下降法逐步缩小可表示的倍数 \(mp\) 中的 \(m\)，格点法用面积估计保证能找到范数恰好等于 \(p\) 的格点，在 Eisenstein 整数中辗转相除则能直接求出一组坐标。最后，取 \(\mathbb Z+3i\mathbb Z\) 中的一个理想，考察它扩张到整数环后理想类怎样变化，以及它与原来的序作为两个周期格给出怎样的同源。
+
+\input{Appendices/AppendixA/SectionA01}
+\input{Appendices/AppendixA/SectionA02}
+\input{Appendices/AppendixA/SectionA03}
+\input{Appendices/AppendixA/SectionA04}
+\input{Appendices/AppendixA/SectionA05}
+\input{Appendices/AppendixA/SectionA06}
+\input{Appendices/AppendixA/SectionA07}
+\input{Appendices/AppendixA/SectionA08}
+
+\begin{chaptersummary}
+	《孙子算经》中的答案 \(23\) 代回即可验明。要证明所有答案都与 \(23\) 模 \(105\) 同余，还用到了三个模数两两互素。《算术》的平方分拆题可以用直线与圆求交来解。过 \((0,-4)\) 作斜率为有理数 \(m>1\) 的直线，另一个交点的坐标都是正有理数。反过来，从圆上任一这样的点 \((x,y)\) 都能求回斜率 \(m=(y+4)/x\)，所以所得的解没有遗漏。
+
+	\ProseParagraphBreak
+
+	记 \(Q(x,y)=x^2+xy+y^2\)。素数 \(3=Q(1,1)\)，模 \(3\) 余 \(2\) 的素数不能由 \(Q\) 表示。对模 \(3\) 余 \(1\) 的素数 \(p\)，下降法缩小可表示的倍数 \(mp\) 中的 \(m\)，格点法则在面积足够大的椭圆里找出范数小于 \(2p\) 的非零格点。两种论证都要结合整除性，才能把所得范数确定为 \(p\)。给定模根后，在 Eisenstein 整数环中辗转相除就能读出一对坐标。若要列出全部表示，正定性给出的坐标界还能证明枚举已经结束。
+
+	\ProseParagraphBreak
+
+	在 \(R=\mathbb Z+3i\mathbb Z\) 中，理想 \(I=(2,1+3i)\) 可逆但非主，扩张到 \(\mathbb Z[i]\) 后却由 \(1+i\) 生成。把 \(I\subset R\) 看成两个周期格的包含，便得到同源 \(\mathbb C/I\to\mathbb C/R\)，它的核为 \(R/I\)，次数为 \([R:I]=2\)。对同一个格还可选不同的配对，所得的对偶格也可能不同。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:appendix-measure-bezout}
+	用辗转相减或带余除法求 \(187,119\) 的最大公度数，再把它写成两数的整数线性组合。只给出线性组合，读者还须验什么，才能确认这个数就是最大公因子？
+\end{exercise}
+\begin{solution}
+	依次有 \(187=119+68,\ 119=68+51,\ 68=51+17,\ 51=3\cdot17\)。回代得到 \(17=2\cdot187-3\cdot119\)，所以每个公因子都整除 \(17\)。再验 \(187=11\cdot17,\ 119=7\cdot17\)，便知 \(17\) 本身是正公因子。这两个方向合起来，才确定了最大公因子。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-compatible-remainders}
+	仿照《孙子算经》的余数题，改问一个数除以 \(6\) 余 \(4\)、除以 \(15\) 余 \(1\)。求全部整数解。若第二个余数改为 \(2\) 呢？说明为什么这组模数不能像 \(3,5,7\) 那样为每个余数各配一个独立的系数。
+\end{exercise}
+\begin{solution}
+	写 \(x=4+6k\)，则 \(6k\equiv-3\pmod {15}\)，同时除以 \(3\) 得 \(2k\equiv-1\pmod5\)。因此 \(k=2+5j\)，全部解为 \(x=16+30j\)，其中 \(j\in\mathbb Z\)。代回可见 \(16\) 的两个余数正是 \(4,1\)，而 \(30\) 同时被两个模数整除。把第二个余数改为 \(2\) 后，模 \(3\) 分别要求 \(x\equiv1\) 和 \(x\equiv2\)，故无解。要给第一个余数配独立系数，须有一个整数模 \(6\) 为 \(1\)、模 \(15\) 为 \(0\)；这在模 \(3\) 下也矛盾。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-diophantus-denominator}
+	将 \(16\) 分成两个正有理数的平方，写作 \((a/d)^2+(b/d)^2=16\)，其中 \(a,b,d\) 为正整数，\(\gcd(a,b,d)=1\)。证明 \(d>1\)，且 \(d\) 的每个素因子都模 \(4\) 余 \(1\)。反过来，每个模 \(4\) 余 \(1\) 的素数都能单独作这样的分母吗？
+\end{exercise}
+\begin{solution}
+	若 \(d=1\)，由 \(a^2+b^2=16\) 模 \(4\) 可知 \(a,b\) 都是偶数。除以 \(4\) 后再作一次同样的推理，得 \(a/4,b/4\) 的平方和为 \(1\)，与两者都是正整数矛盾。若 \(2\mid d\)，对 \(a^2+b^2=16d^2\) 模 \(4\) 同样推出 \(a,b\) 都是偶数，与约分条件矛盾。若素数 \(q\equiv3\pmod4\) 整除 \(d\)，从 \(a^2+b^2\equiv0\pmod q\) 和\eqref{n1:eq:legendre-supplements}中 \(-1\) 为非平方可知 \(q\mid a\) 且 \(q\mid b\)。否则可除以一个非零坐标的平方，得到 \(-1\) 的平方根。这也与约分条件矛盾。
+
+	反过来，对素数 \(p\equiv1\pmod4\)，由\cref{n1:thm:two-squares}写 \(p=r^2+s^2\)，取 \(r>s>0\)。两数都非零且不相等，因为 \(p\) 既不是平方数也不是 \(2\)。由
+	\[
+		(r^2-s^2)^2+(2rs)^2=p^2
+	\]
+	可取 \(d=p,\ a=4(r^2-s^2),\ b=8rs\)。因 \(0<r,s<p\) 且 \(p\) 为奇素数，\(p\nmid b\)，所以两坐标的最小公分母确为 \(p\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-inert-descent}
+	设 \(x,y\in\mathbb Z\)，\(Q(x,y)=x^2+xy+y^2\)。证明每个非零值 \(Q(x,y)\) 中素数 \(5\) 的指数为偶数，并由此判定 \(Q(x,y)=55\) 有无整数解。
+\end{exercise}
+\begin{solution}
+	若 \(5\mid Q(x,y)\)，则 \((2x+y)^2\equiv-3y^2\equiv2y^2\pmod5\)。由于 \(2\) 不是模 \(5\) 的平方，必有 \(5\mid y\)，进而 \(5\mid x\)。写 \(x=5u,\ y=5v\)，则 \(Q(x,y)=25Q(u,v)\)。取非零值时，每除一次 \(25\) 都得到更小的正整数，最后必停在一个与 \(5\) 互素的值。因此 \(5\) 的指数是除法次数的两倍。\(55\) 中这个指数为 \(1\)，故方程无解。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-local-count-lift}
+	求 \(Q(x,y)=x^2+xy+y^2\equiv1\pmod{13}\) 的有序解数。再证明每个解恰好提升为 \(13\) 个模 \(169\) 的解。
+\end{exercise}
+\begin{solution}
+	在 \(\mathbb F_{13}\) 中，\(3\) 和 \(9\) 的和为 \(-1\)，积为 \(1\)，故 \(Q=(x-3y)(x-9y)\)。置 \(u=x-3y,\ v=x-9y\)，其坐标变换的行列式为 \(-6\ne0\)，所以是双射。方程 \(uv=1\) 中 \(u\) 可任取非零元，\(v=u^{-1}\) 随之确定，共 \(12\) 组解。
+
+	对其中一组解任选整数代表 \(a,b\)，记 \(c=(Q(a,b)-1)/13\)。全部提升的形式为 \((a+13s,b+13t)\)，其中 \(s,t\) 取模 \(13\)。按 \(13^2\) 展开，原方程等价于
+	\[
+		(2a+b)s+(a+2b)t\equiv-c\pmod{13}.
+	\]
+	把 \((a,b)\) 送到 \((2a+b,a+2b)\) 的线性变换的行列式为 \(4-1=3\)，在模 \(13\) 下可逆。若上式的两个系数同时为零，就有 \(a\equiv b\equiv0\pmod{13}\)，与 \(Q(a,b)\equiv1\pmod{13}\) 矛盾。线性方程有一个自由参数，故每组均有 \(13\) 个提升，模 \(169\) 一共有 \(156\) 组解。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-positive-enumeration}
+	求 \(x^2+xy+y^2=133\) 的全部满足 \(0\le x\le y\) 的整数解。给出搜索的两个端点，并说明没有遗漏。
+\end{exercise}
+\begin{solution}
+	由 \(0\le x\le y\) 得 \(y^2\le133\le3y^2\)，所以只需检验 \(7\le y\le11\)。由\eqref{n1:eq:appendix-positive-norm-search}，相应的 \(4\cdot133-3y^2\) 依次为 \(385,340,289,232,169\)。只有 \(289=17^2\) 与 \(169=13^2\) 是平方。因 \(2x+y>0\)，须取正平方根，得到 \((4,9)\) 和 \((1,11)\)。代回分别为 \(16+36+81=133\) 和 \(1+11+121=133\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-composite-gcd}
+	设整数 \(m\ge2\)，已知整数 \(t\) 满足 \(t^2+t+1\equiv0\pmod m\)。证明\cref{n1:prop:appendix-norm-gcd}的构造对合数 \(m\) 仍能给出 \(Q(x,y)=m\) 的一组解。以 \(m=49,\ t=18\) 验算，并说明这种构造对模根的要求是否为 \(m\) 可表示的必要条件。
+\end{exercise}
+\begin{solution}
+	代入 \(\omega\mapsto t\) 给出 \(\mathbb Z[\omega]\to\mathbb Z/m\mathbb Z\) 的满射，元素 \(u+v\omega\) 在核中当且仅当 \(m\mid u+vt\)。由 \(u+v\omega=(u+vt)-v(t-\omega)\) 可知，核仍为 \((m,t-\omega)\)。核的加法指数为 \(m\)。在 \(\mathbb Z[\omega]\) 中辗转相除取得生成元后，乘法行列式给出其范数恰为 \(m\)。
+
+	这里 \(18^2+18+1=7\cdot49\)，且 \(49/(18-\omega)=(19+\omega)/7\)。将 \(19/7,1/7\) 分别取最近整数，得第一个商 \(3\)，余数为 \(-5+3\omega\)，下一步 \(18-\omega=(-3-\omega)(-5+3\omega)\)。由 \(-5+3\omega\) 读出坐标 \((-5,-3)\)，同时换号便得 \(49=5^2+5\cdot3+3^2\)。模根条件只是充分条件，例如 \(4=Q(2,0)\)，而 \(t^2+t+1\) 对任意整数 \(t\) 总是奇数，在模 \(4\) 下没有根。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-conductor}
+	在 \(K=\mathbb Q(i)\) 中置 \(O=\mathbb Z[i]\)、\(R=\mathbb Z+3i\mathbb Z\)。求导子 \(F=\{a\in O:aO\subseteq R\}\)。证明它在 \(O\) 中是主理想，但作为 \(R\) 的理想不可逆。
+\end{exercise}
+\begin{solution}
+	写 \(a=u+vi\)，其中 \(u,v\in\mathbb Z\)。由于 \(1,i\) 是 \(O\) 的一组整基，\(aO\subseteq R\) 当且仅当 \(a,ai\in R\)。这两条分别给出 \(3\mid v,\ 3\mid u\)，故 \(F=3O\)。若存在分式 \(R\)-理想 \(J\) 满足 \(FJ=R\)，由 \(iF=F\) 便得 \(iR=iFJ=FJ=R\)，于是 \(i=i\cdot1\in R\)，矛盾。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-isogeny-degree}
+	设 \(\Lambda\subset\mathbb C\) 是秩二格，\(n\) 是不小于 \(2\) 的整数。比较复椭圆曲线 \(\mathbb C/\Lambda\) 上的乘 \(n\) 和复乘法群 \(\mathbb C^\times\) 上的 \(z\mapsto z^n\)。求这两个映射的核与次数。
+\end{exercise}
+\begin{solution}
+	在复环面上，\(nz\in\Lambda\) 等价于 \(z\in n^{-1}\Lambda\)，故核为 \(n^{-1}\Lambda/\Lambda\simeq(\mathbb Z/n\mathbb Z)^2\)。任给目标点都有原像，各纤维是核的平移；线性映射的导数 \(n\ne0\)，每个原像重数为一，次数为 \(n^2\)。在乘法群上，核为 \(n\) 次单位根群 \(\mu_n\)。对 \(w\in\mathbb C^\times\)，\(z^n=w\) 有 \(n\) 个不同的根，因为导数 \(nz^{n-1}\) 在根处非零，所以次数为 \(n\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appendix-dual-pairings}
+	在 \(K=\mathbb Q(i)\) 中取 \(R=\mathbb Z+3i\mathbb Z\subset B=\mathbb Z[i]\)，以 \(\operatorname{Tr}_{K/\mathbb Q}(zw)\) 作配对。证明 \(B^\vee\subset R^\vee\)，并用迹构造 \(B/R\) 与 \(R^\vee/B^\vee\) 之间取值于 \(\mathbb Q/\mathbb Z\) 的完美配对。
+\end{exercise}
+\begin{solution}
+	若 \(w\) 与 \(B\) 中所有元素的配对值都是整数，那么它与 \(R\) 中所有元素的配对值也是整数，故 \(B^\vee\subset R^\vee\)。对 \(w=u+iv\) 检验 \(B\) 的基 \(1,i\)，得到 \(2u,-2v\in\mathbb Z\)，故 \(B^\vee=\tfrac12 B\)。由\secref{n1:sec:A07}的计算，\(R^\vee=\tfrac12\mathbb Z+\tfrac i6\mathbb Z\)。因此 \(B/R\) 与 \(R^\vee/B^\vee\) 都是三阶循环群，生成元分别可取 \(i+R\) 和 \(i/6+B^\vee\)。
+
+	对 \(z\in B,\ w\in R^\vee\)，令两类的配对值为 \(\operatorname{Tr}_{K/\mathbb Q}(zw)\bmod\mathbb Z\)。给 \(z\) 加上一个 \(R\) 中的元素，或给 \(w\) 加上一个 \(B^\vee\) 中的元素，所得的新旧两个迹之差都是整数，故配对在 \(\mathbb Q/\mathbb Z\) 中的值与两边代表元的选择无关。两个生成元配对得 \(2\operatorname{Re}(i\cdot i/6)=-1/3\)，其类恰有阶三。于是任一侧的生成元都给出对侧的一个三阶特征，诱导到对侧特征群的映射为同构。
+\end{solution}

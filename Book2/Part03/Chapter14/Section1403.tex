@@ -1,0 +1,109 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 14.3 乘法特征大筛
+% 纲要位置：数论计划纲要.md，第 1863 行。
+
+\section{乘法特征大筛}
+\label{n2:sec:1403}
+
+固定一个连续整数区间 \(I\) 和一列复系数 \(a_n\)。对每个模数 \(1\le q\le Q\)，只取模 \(q\) 的本原 Dirichlet 特征 \(\chi\)。这样，导子不超过 \(Q\) 的每个本原特征恰好出现一次。在这些特征中，有多少个能使 \(\bigl|\sum_{n\in I}a_n\chi(n)\bigr|\) 同时很大？
+
+\ProseParagraphBreak
+
+用同一列系数作成指数多项式 \(F\)。固定 \(q\) 时，借助 Gauss 和，每个本原特征和都能写成 \(F(b/q)\) 的线性组合，其中 \((b,q)=1\)。由特征的正交性，便可用这些 \(|F(b/q)|^2\) 的和来估计各本原特征和的模平方之和。再对 \(q\) 求和，取值点恰好遍历 \([0,1)\) 内分母不超过 \(Q\) 的既约分数，于是就能应用\hyperref[n2:sec:1402]{上一节}的加法大筛。
+
+% 纲要位置：数论计划纲要.md，第 1865 行。
+\subsection{本原特征的 Gauss 和展开}
+\label{n2:subsec:1403:01}
+
+给定整数 \(M\)、正整数 \(N\) 和区间 \(I=(M,M+N]\cap\mathbb Z\) 上的复数 \(a_n\)，置
+\[
+ F(x)=\sum_{n\in I}a_n e(nx),\qquad T(\chi)=\sum_{n\in I}a_n\chi(n),
+ \qquad e(x)=\exp(2\pi i x).
+\]
+设 \(q\ge2\)，记 \(U_q=(\mathbb Z/q\mathbb Z)^\times\)。若 \(\chi\) 是模 \(q\) 的本原特征，则 \(\bar\chi\) 也本原。事实上，对每个 \(d\mid q\)，\(\chi\) 在约化映射 \(U_q\to U_d\) 的核上平凡，当且仅当 \(\bar\chi\) 在这个核上平凡。将\cref{n2:prop:primitive-gauss-transform}用于 \(\bar\chi\)，对所有整数 \(n\) 有
+\[
+ \sum_{b\in U_q}\overline{\chi(b)}\,e(nb/q)
+    =\chi(n)\tau(\bar\chi),\qquad |\tau(\bar\chi)|^2=q .
+\]
+即使 \(n\) 不是模 \(q\) 的单位，第一式仍然成立：两边都为零。乘以 \(a_n\) 并对 \(n\in I\) 求和，便得
+\begin{equation}\label{n2:eq:ls-gauss-sampling}
+ \tau(\bar\chi)\,T(\chi)=\sum_{b\in U_q}\overline{\chi(b)}\,F(b/q).
+\end{equation}
+因为 \(F\) 以 \(1\) 为周期，所以 \(b\) 取任意整数代表元，\(F(b/q)\) 的值都相同。模 \(1\) 时约定唯一的特征在所有整数上恒为 \(1\)，其导子为 \(1\)，对应唯一的取值点 \(0\)；此时 \(T(\chi)=F(0)\)，Gauss 因子为 \(1\)。
+
+% 纲要位置：数论计划纲要.md，第 1866 行。
+\subsection{固定导子的正交投影}
+\label{n2:subsec:1403:02}
+
+先设 \(q\ge2\)。在 \(U_q\) 上以计数测度取内积。模 \(q\) 的全部特征正交，每个的范数是 \(\sqrt{\varphi(q)}\)。写 \(v=(F(b/q))_{b\in U_q}\)，式\eqref{n2:eq:ls-gauss-sampling}的右端就是 \(\langle v,\chi\rangle\)。除以 \(\sqrt{\varphi(q)}\)，才得到沿单位向量 \(\chi/\sqrt{\varphi(q)}\) 的投影系数。以下用 \(\sum_{\chi\bmod q}^{*}\) 表示只对本原特征求和。
+
+\begin{proposition}\label{n2:prop:ls-primitive-projection}
+ 给定 \(q\ge1\) 和有限复数列 \((a_n)_{n\in I}\)，设 \(F(x)=\sum_{n\in I}a_ne(nx)\)，\(T(\chi)=\sum_{n\in I}a_n\chi(n)\)。则有
+ \begin{equation}\label{n2:eq:ls-primitive-projection}
+ \frac q{\varphi(q)}\sum_{\chi\bmod q}^{*}|T(\chi)|^2
+     \le \sum_{\substack{0\le b<q\\(b,q)=1}}|F(b/q)|^2 .
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 当 \(q=1\) 时两侧都是 \(|F(0)|^2\)。当 \(q\ge2\) 时，对式\eqref{n2:eq:ls-gauss-sampling}取模平方，对本原特征求和，再除以 \(\varphi(q)\)。由 \(|\tau(\bar\chi)|^2=q\)，式\eqref{n2:eq:ls-primitive-projection}的左端等于
+ \[
+   \frac1{\varphi(q)}\sum_{\chi\bmod q}^{*}
+       \left|\sum_{b\in U_q}\overline{\chi(b)}\,F(b/q)\right|^2 .
+ \]
+ 把求和扩展到全体模 \(q\) 特征，所得量恰是式\eqref{n2:eq:ls-primitive-projection}的右端。事实上，展开平方后，式\eqref{n2:eq:finite-character-orthogonality}使不同单位 \(b,c\) 对应的交叉项消失，同一个单位的对角项贡献 \(|F(b/q)|^2\)。只取本原特征即给出不等式。
+\end{proof}
+
+权 \(q/\varphi(q)\) 中的 \(q\) 来自 Gauss 和的模平方，分母 \(\varphi(q)\) 是单位群上每个特征的范数平方。若 \(q=p\) 为素数，本原特征恰为所有非主特征。因此，把投影系数的模平方和从本原特征扩展到全体特征时，恰好多计了常数方向的投影系数的模平方。
+
+\begin{example}\label{n2:exm:ls-prime-projection-five}
+ 取 \(p=5\)，在 \(1,2,3\) 上给系数 \(1,1,-1\)。因三个下标模 \(5\) 互异，由加性正交关系，\(\sum_{b=0}^4|F(b/5)|^2=5\cdot3=15\)，而 \(F(0)=1\)，故单位点上的模平方和为 \(14\)。又因 \(1,2,3\) 都不是 \(5\) 的倍数，这三个 \(n\) 都满足 \(\sum_{b=1}^4 e(nb/5)=-1\)，所以 \(\sum_{b=1}^4F(b/5)=-1\)。减去常数方向的投影系数的模平方 \(|-1|^2/4=1/4\) 后，式\eqref{n2:eq:ls-primitive-projection}的左端等于 \(14-1/4=55/4\)。乘以 \(4/5\) 得三个本原特征的 \(|T(\chi)|^2\) 之和为 \(11\)。直接在模 \(5\) 的四个特征上用正交性得 \(4\cdot3=12\)，再减去主特征的 \(1\)，也得到 \(11\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1867 行。
+\subsection{乘法大筛不等式}
+\label{n2:subsec:1403:03}
+
+将式\eqref{n2:eq:ls-primitive-projection}对 \(1\le q\le Q\) 求和，右端的取值点恰为 \([0,1)\) 内分母不超过 \(Q\) 的既约分数。这些点在圆周上至少相距 \(Q^{-2}\)，所以加法大筛给出下面的\term[chengfatezhengdashai]{乘法特征大筛}[multiplicative large sieve]。
+
+\begin{theorem}[乘法特征大筛]\label{n2:thm:multiplicative-large-sieve}
+ 设 \(M\) 为整数，\(Q,N\) 为正整数，\(I=(M,M+N]\cap\mathbb Z\)。对任意复系数 \(a_n\) 有
+ \begin{equation}\label{n2:eq:multiplicative-large-sieve}
+   \sum_{q\le Q}\frac q{\varphi(q)}\sum_{\chi\bmod q}^{*}
+      \left|\sum_{n\in I}a_n\chi(n)\right|^2
+     \le (N-1+Q^2)\sum_{n\in I}|a_n|^2 ,
+ \end{equation}
+ 其中 \(q\) 遍历 \(1\) 到 \(Q\) 的正整数，各模数内只取本原特征，\(q=1\) 时计入唯一的特征。
+\end{theorem}
+\begin{proof}
+ 对每个正整数 \(q\le Q\) 应用\cref{n2:prop:ls-primitive-projection}并求和，得到的上界是 \(F\) 在 \([0,1)\) 内所有分母不超过 \(Q\) 的既约分数上的模平方和。每个频率恰好出现一次，特别是零频率只在导子 \(1\) 处出现。将系数 \(a_n\) 代入式\eqref{n2:eq:ls-farey-bound}即得结论。当 \(Q=1\) 时，此式就是对 \(F(0)\) 的 Cauchy--Schwarz 界。
+\end{proof}
+
+因 \(q/\varphi(q)\ge1\)，删去权与导子 \(1\) 的项后，仍有同一上界。若 \(Q\ge1\) 为实数，可先用整数 \(\lfloor Q\rfloor\) 作上限，再利用 \(\lfloor Q\rfloor^2\le Q^2\)。\chapref{n2:ch:10}为估计零点密度所用的\cref{n2:lem:density-character-mean}给出常数 \(Q^2+4\pi N\)；在其所用的连续正整数区间上，现在可将这个常数换成 \(Q^2+N-1\)。
+
+% 纲要位置：数论计划纲要.md，第 1868 行。
+\subsection{诱导特征的重数}
+\label{n2:subsec:1403:04}
+
+若把每个模数的全体特征都列入，同一个本原特征就会在导子的每个倍数上再诱导出一项。由\cref{n2:thm:dirichlet-inducing-primitive}，对模 \(q\) 的每个特征 \(\chi\)，都有唯一的本原特征 \(\chi^*\) 诱导出 \(\chi\)，其导子 \(f\) 整除 \(q\)。令
+\[
+   R(q,f)=\prod_{\substack{\ell\mid q,\ \ell\nmid f\\\ell\ \text{为素数}}}\ell .
+\]
+由 \(\chi^*\) 改用 \(\chi\) 时，原来非零而现在取零的恰是满足 \((n,f)=1\) 且 \((n,R(q,f))>1\) 的整数 \(n\)。于是有带系数的导子分解
+\begin{equation}\label{n2:eq:ls-induced-coefficients}
+  T(\chi)=\sum_{d\mid R(q,f)}\mu(d)\chi^*(d)
+             \sum_{\substack{m\in\mathbb Z\\M<dm\le M+N}}
+                   a_{dm}\chi^*(m).
+\end{equation}
+事实上，在 \(\chi(n)=\chi^*(n)\mathbf1_{(n,R(q,f))=1}\) 中将示性函数展开为 \(\sum_{d\mid(n,R(q,f))}\mu(d)\)，再换元 \(n=dm\)，即得等式。内和仍在整数区间上，起点为 \(\lfloor M/d\rfloor\)，长度为 \(\lfloor(M+N)/d\rfloor-\lfloor M/d\rfloor\)，系数变为相应的子列。对非主特征取 \(a_n=1\)，便回到\cref{n2:prop:pv-imprimitive-correction}中的区间修正。
+
+\ProseParagraphBreak
+
+在全部模数 \(q\le Q\) 中，导子为 \(f\le Q\) 的每个本原特征恰在 \(q=f,2f,\ldots,\lfloor Q/f\rfloor f\) 上各诱导一个特征。即使这几份诱导特征的取值完全一致，按模数求和时也要分别计入。
+
+\begin{example}\label{n2:exm:ls-repeated-nonprincipal}
+ 令 \(\chi_4\) 为模 \(4\) 的非主特征。对每个 \(j\ge2\)，它诱导的模 \(2^j\) 特征与 \(\chi_4\) 在全体整数上取值相同，因为两个模数的非单位都是偶数。取整数 \(J\ge2\)，令 \(Q=2^J\)，并令 \(N=Q^2,\ M=0,\ a_n=\overline{\chi_4(n)}\)。此时 \(\sum_{n\in I}|a_n|^2=N/2\)。与 \(2\le j\le J\) 对应的 \(J-1\) 个特征各给出 \(T(\chi)=N/2\)，且每次的权 \(2^j/\varphi(2^j)\) 都等于 \(2\)。若在式\eqref{n2:eq:multiplicative-large-sieve}中改取每个模数的全部非主特征，仅这些项就贡献
+ \[
+   2(J-1)(N/2)^2=(J-1)N^2/2 .
+ \]
+ 而原式右端为 \((2N-1)N/2\)。两者之比随 \(J\) 无界，即使容许一个与 \(Q,N\) 无关的常数，重复诱导的影响仍不能忽略。
+\end{example}

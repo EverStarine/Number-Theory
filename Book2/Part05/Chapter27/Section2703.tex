@@ -1,0 +1,187 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第二卷第 27.3 节。
+
+\section{二次格的表示数}
+\label{n2:sec:2703}
+
+第一卷定理~8.2.5（Lagrange 四平方定理）保证每个正整数都能写成四个整数的平方和。若将坐标的位置与符号一同计入，同一个整数有多少种表示？\hyperref[n2:sec:2702]{上一节}已经证明四平方级数属于 \(M_2(\Gamma_0(4))\)。在这个空间中，只要另一个形式的常数项和一次项系数都与它相同，整个级数就相同。因此只须在这个空间中找一个系数容易计算的形式，再核对这两个系数。
+
+\ProseParagraphBreak
+
+如果把平方和换成一般的正定整值二次型，还可以从另一个方向研究表示数。先在各个模 \(p^h\) 下统计同余解，再看这些计数怎样反映整数解的数目。下文还要数另一类同余解。表示一个整数只须找一个向量，计算属的质量却要找出整组基在等距变换下的像。四平方格的例子会说明两种计数有何不同。
+
+\subsection{四平方 \texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 级数的系数}
+\label{n2:subsec:2703:01}
+
+记 \(L=\mathbb Z^4\)，\(Q(x)=x_1^2+x_2^2+x_3^2+x_4^2\)，令 \(r_4(n)\) 为满足 \(Q(x)=n\) 的整数向量数。这里所说的长度平方指 \(Q(x)\)，对应于通常的欧氏内积 \(x\cdot y\)。极化型则是 \(B(x,y)=2x\cdot y\)，故 \(B(x,x)=2Q(x)\)。由正定性，\(r_4(0)=1\)。取 \(q=e^{2\pi iz}\)，\(\Im z>0\)。把四个相同的绝对收敛级数相乘，按 \(q\) 的次数收集各项，得到
+\[
+ \Theta_L(z)=\left(\sum_{a\in\mathbb Z}q^{a^2}\right)^4
+            =\sum_{n\ge0}r_4(n)q^n .
+\]
+例如，长度平方为 \(1\) 的向量只有 \(\pm e_j\)，故 \(r_4(1)=8\)。若长度平方为 \(4\)，或者一个坐标是 \(\pm2\)，其余都是零，或者四个坐标都是 \(\pm1\)。这两种情形分别有 \(8\) 个和 \(16\) 个向量，所以 \(r_4(4)=24\)。要一次算出所有 \(r_4(n)\)，我们来找一个系数已知、与 \(\Theta_L\) 属于同一空间的模形式。
+
+\subsection{四平方级数的系数判定}
+\label{n2:subsec:2703:02}
+
+由\cref{n2:cor:2702:four}，\(\Theta_L\) 属于 \(M_2(\Gamma_0(4))\)，特征平凡。由\cref{n2:prop:2402:indices}，\(\Gamma_0(4)\) 的指数为 \(4(1+1/2)=6\)，权二的系数判等界为 \(2\cdot6/12=1\)。根据\cref{n2:thm:2505:exact}，这个空间里的形式由常数项和一次项系数唯一确定。我们需要的两个系数就是 \(1,8\)。
+
+\ProseParagraphBreak
+
+取 \(D=(2\pi i)^{-1}\mathrm d/\mathrm dz\)。由\secref{n2:sec:2505}中 \(\Delta\) 的乘积公式得
+\[
+ \frac{D\Delta(z)}{\Delta(z)}
+   =1-24\sum_{m\ge1}\frac{mq^m}{1-q^m}
+   =1-24\sum_{n\ge1}\sigma_1(n)q^n=E_2(z),
+ \qquad \sigma_1(n)=\sum_{d\mid n}d .
+\]
+在紧子集上乘积及对数导数级数都一致收敛。单独的 \(E_2\) 在换元时会多出一项。为得到能用于比较的权二模形式，取两个同权模形式之比 \(J(z)=\Delta(4z)/\Delta(z)\)，使权因子约去。由\secref{n2:sec:2504}的升层构造，分子、分母都是 \(\Gamma_0(4)\) 上权十二的模形式。它们在上半平面都无零点，故 \(J\) 在那里全纯且处处非零，并在各尖点亚纯。令
+\[
+ H(z)=\frac{1}{3}\frac{DJ(z)}{J(z)}
+     =\frac{4E_2(4z)-E_2(z)}{3}.
+\]
+对 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma_0(4)\)，有 \(J(\gamma z)=J(z)\)。对这个等式求导时，\(\gamma z\) 的导数是 \((cz+d)^{-2}\)。再除以 \(J(\gamma z)=J(z)\)，可得 \(H(\gamma z)=(cz+d)^2H(z)\)。
+
+\ProseParagraphBreak
+
+还须检查尖点处是否出现负次幂。任取 \(A\in\mathrm{SL}_2(\mathbb Z)\)，设尖点 \(A\infty\) 的宽度为 \(w\)，以 \(q_w=e^{2\pi iz/w}\) 为局部参数。写 \(J(Az)=q_w^\nu U(q_w)\)，其中 \(\nu\in\mathbb Z\)，\(U\) 在原点全纯且 \(U(0)\ne0\)。链式法则给出
+\[
+ (H|_2 A)(z)=\frac{1}{3w}
+        \left(\nu+q_w\frac{U'(q_w)}{U(q_w)}\right).
+\]
+右边在 \(q_w=0\) 全纯，故 \(H\in M_2(\Gamma_0(4))\)。在无穷远尖点，\(E_2(z)=1-24q+O(q^2)\) 而 \(E_2(4z)=1+O(q^4)\)，所以 \(H=1+8q+O(q^2)\)。比较上述两个系数，得到 \(\Theta_L=H\)。
+
+\subsection{Jacobi 四平方表示数公式}
+\label{n2:subsec:2703:03}
+
+\begin{theorem}[Jacobi 四平方表示数公式]\label{n2:thm:2703:jacobi}
+ 对每个正整数 \(n\)，把坐标的位置和符号都计入，四平方表示数为
+ \begin{equation}\label{n2:eq:2703:four}
+       r_4(n)=8\sum_{\substack{d\mid n\\4\nmid d}}d .
+ \end{equation}
+\end{theorem}
+\termidx{Jacobi 四平方表示数公式}\foreignidx{Jacobi four-square theorem}
+\begin{proof}
+ 在刚证明的 \(\Theta_L=(4E_2(4z)-E_2(z))/3\) 中比较 \(q^n\) 的系数，得到
+ \(r_4(n)=8(\sigma_1(n)-4\sigma_1(n/4))\)，其中当 \(4\nmid n\) 时约定 \(\sigma_1(n/4)=0\)。当 \(4\mid n\) 时，\(n\) 的所有被 \(4\) 整除的正因子恰好是 \(4e\)，其中 \(e\mid n/4\)。从 \(\sigma_1(n)\) 中减去这些因子之和即得所求。
+\end{proof}
+
+若 \(n=2^a u\)，\(u\) 为奇数，则 \(a=0\) 时 \(r_4(n)=8\sigma_1(u)\)。若 \(a\ge1\)，式~\eqref{n2:eq:2703:four} 中允许的因子恰为 \(e,2e\)（\(e\mid u\)），故 \(r_4(n)=24\sigma_1(u)\)。例如 \(12=4\cdot3\)，公式给出 \(24(1+3)=96\)。直接枚举时，四个坐标的绝对值只能是 \(3,1,1,1\) 或 \(2,2,2,0\) 的排列。前一种有 \(4\cdot2^4=64\) 种，后一种有 \(4\cdot2^3=32\) 种。
+
+\subsection{属平均的表示数公式}
+\label{n2:subsec:2703:04}
+
+现在设 \(Q\) 是秩 \(d\) 的格 \(L\) 上的正定二次型，且 \(Q(L)\subseteq\mathbb Z\)。这就是说，\(L\) 对 \(Q\) 的极化型是偶格。沿用\hyperref[n2:sec:2702]{上一节}的约定，以 \(B\) 记极化双线性型，以 \(G\) 记它在一组整基下的 Gram 矩阵，故 \(Q(x)=\tfrac12 x^{\mathsf T}Gx\)。
+
+\ProseParagraphBreak
+
+与 \(L\) 在实数域及每个 \(\mathbb Z_p\) 上分别等距的格构成它的属。按第一卷第~23.3.3~小节的约定，从属中每个整等距类各取一格 \(M_i\)，记 \(g_i=|\mathrm O(M_i)|\)，其中 \(\mathrm O(M_i)\) 是全体整等距自同构组成的群，允许行列式为 \(-1\)。由第一卷引理~23.3.7，属中的类数和每个 \(g_i\) 都有限。将各类的 \(1/g_i\) 相加得到\term[shudezhiliang]{属的质量}[mass of a genus]，再以这些数为权平均各类的 \(\theta\) 级数，得到\term[shupingjunthetajishu]{属平均 \(\theta\) 级数}[genus theta series]。于是
+\[
+ \operatorname{mass}(L)=\sum_i\frac1{g_i},\qquad
+ \Theta_{\mathrm{gen}(L)}=\frac1{\operatorname{mass}(L)}\sum_i\frac{\Theta_{M_i}}{g_i}.
+\]
+权 \(1/g_i\) 可以直接从表示向量的轨道看出。令 \(r_{M_i}(n)=\#\{x\in M_i:Q(x)=n\}\)，并把这些向量按 \(\mathrm O(M_i)\) 的作用分轨。在每个轨道中选一个代表 \(v\)，以 \(\mathrm O(M_i)_v\) 记其稳定子。轨道大小等于 \(g_i/|\mathrm O(M_i)_v|\)，故 \(r_{M_i}(n)/g_i=\sum_{[v]}1/|\mathrm O(M_i)_v|\)。取各类的加权和后再除以 \(\operatorname{mass}(L)\)，常数项恰为 \(1\)。
+
+\ProseParagraphBreak
+
+取正整数 \(n\)。实处用格基坐标中单位立方体体积为 \(1\) 的 Lebesgue 测度，有限处用 \(\mathbb Z_p^d\) 体积为 \(1\) 的 Haar 测度。在实处，比较 \(Q(x)\) 落在 \(n\) 附近的向量所占体积与该区间的长度。在有限处，用剩余类 \(n+p^h\mathbb Z_p\) 代替区间，并让 \(h\) 趋于无穷。所用的局部密度为
+\[
+ \begin{aligned}
+ \beta_\infty(n,L)&=\frac{\pi^{d/2}n^{d/2-1}}
+                      {\Gamma(d/2)\sqrt{\det(G/2)}},\\
+ \beta_p(n,L)&=\lim_{h\to\infty}p^{-h(d-1)}
+        \#\{x\in L/p^hL:Q(x)\equiv n\bmod p^h\}.
+ \end{aligned}
+\]
+令 \(y=(G/2)^{1/2}x\)，椭球 \(Q(x)\le t\) 就化为半径 \(\sqrt t\) 的球，体积还须乘以 \(1/\sqrt{\det(G/2)}\)。其体积在 \(t=n\) 处的导数即为实处的式子。有限处先取同余解所占的比例，再除以目标剩余类 \(n+p^h\mathbb Z_p\) 的测度 \(p^{-h}\)，便得到式中的幂次。
+
+\ProseParagraphBreak
+
+对 \(d\ge5\)，Siegel 的表示数公式在这些约定下写为
+\begin{equation}\label{n2:eq:2703:gen-density}
+ \frac{1}{\operatorname{mass}(L)}\sum_i\frac{r_{M_i}(n)}{g_i}
+      =\beta_\infty(n,L)\prod_p\beta_p(n,L).
+\end{equation}
+这个范围及局部测度见 \cite[第 33 页，定理 2.5.1 及式 (2.5)--(2.7)]{Hanke-QuadraticAutomorphic}。式子左边是 \(\Theta_{\mathrm{gen}(L)}\) 的第 \(n\) 个系数。若属中只有一个整等距类，它就是 \(r_L(n)\)。四平方格的秩是四，超出了这里引用的定理范围。它的表示密度公式可查 \cite[例 8.42，第 118--119 页]{SchulzePillot-QuadraticForms}。下面先用质量判明它的属只有一类，再直接检验 \(n=1\) 的表示密度。
+
+\subsection{Siegel 质量公式}
+\label{n2:subsec:2703:05}
+
+计算质量时，要同时指定一组格基中所有向量的像。等距变换保持每个基向量的 \(Q\) 值，也保持两两之间的极化型 \(B\) 的值。我们先在每个素数 \(p\) 处数出满足相应同余条件的有序向量组。
+
+\ProseParagraphBreak
+
+设 \(L_p=L\otimes\mathbb Z_p\)，它对极化型的对偶格记为 \(L_p^\#\)。取充分大的整数 \(h\)，使
+\[
+ p^hL_p^\#\subseteq L_p,\qquad p^h Q(L_p^\#)\subseteq p\mathbb Z_p.
+\]
+固定 \(L_p\) 的一组基，按顺序从 \(L_p/p^hL_p^\#\) 中选取 \(d\) 个元素作为基向量的像，以所选元素的代表为列构成矩阵 \(U\)。用 \(A_{p,h}\) 记满足
+\[
+ Q(Ux)\equiv Q(x)\pmod{p^h}\qquad (x\in L_p)
+\]
+的选法数。若更换代表，\(Ux\) 变为 \(Ux+p^hy\)，其中 \(y\in L_p^\#\)。于是 \(Q(Ux)\) 的改变量为 \(p^hB(Ux,y)+p^{2h}Q(y)\)。这两项都在 \(p^h\mathbb Z_p\) 中，故同余条件与代表无关。约定 \(|p|_p=p^{-1}\)，令
+\[
+ \alpha_p(L)=\frac12\,|2|_p^{-d}\,
+     p^{-h d(d-1)/2}|\det G|_p^{(1-d)/2}\,A_{p,h}.
+\]
+在上述范围内将 \(h\) 增加一，\(A_{p,h}\) 就乘以 \(p^{d(d-1)/2}\)，故 \(\alpha_p(L)\) 不变\cite[第~107~页推论~8.25]{SchulzePillot-QuadraticForms}。对有理数域上满足 \(Q(L)\subseteq\mathbb Z\) 的正定格，若 \(d\ge3\)，则有\term[Siegelzhilianggongshi]{Siegel 质量公式}[Siegel mass formula]
+\begin{equation}\label{n2:eq:2703:mass}
+ \operatorname{mass}(L)=2\,\pi^{-d(d+1)/4}
+       \prod_{j=1}^d\Gamma(j/2)\prod_p\alpha_p(L)^{-1}.
+\end{equation}
+这里采用全正交群计数。若一个类的代表 \(M\) 有行列式为 \(-1\) 的整等距自同构，改用特殊正交群后这个类不分裂，但自同构群的阶减半。若没有这样的自同构，这个类就分成两个特殊正交群下的类，自同构群的阶不变。无论哪种情况，按特殊正交群得到的质量都是本书所取质量的两倍。局部因子和全局常数见\cite[第~108、112--113~页命题~8.28、定理~8.32 及注~8.33(c)]{SchulzePillot-QuadraticForms}。
+
+\begin{example}[四平方格的质量]\label{n2:exm:2703:mass-four}
+ 取 \(Q(x)=\sum_{i=1}^4x_i^2\)，则 \(G=2I_4\)。实处及 Gamma 函数组成的因子为
+ \(2\pi^{-5}\Gamma(1/2)\Gamma(1)\Gamma(3/2)\Gamma(2)=\pi^{-4}\)。
+
+ 先看奇素数 \(p\)。此时 \(L_p^\#=L_p\)，可取 \(h=1\)。要计算 \(A_{p,1}\)，记 \(M_j\) 为 \(\mathbb F_p^j\) 中满足 \(x_1^2+\cdots+x_j^2=1\) 的向量数。置 \(\eta=(\frac{\cdot}{p})\)，\(s=\eta(-1)\)，\(e_p(t)=e^{2\pi it/p}\)，\(g_p=\sum_{t\bmod p}\eta(t)e_p(t)\)。加法特征的正交关系及\secref{n2:sec:0302}的 Gauss 和恒等式给出
+ \[
+ M_j=p^{j-1}+p^{-1}g_p^j\sum_{u\ne0}e_p(-u)\eta(u)^j,
+       \qquad g_p^2=sp .
+ \]
+ 事实上，正交求和中的 \(u=0\) 项为 \(p^{j-1}\)，而 \(u\ne0\) 时每个坐标贡献 \(\sum_t e_p(ut^2)=\eta(u)g_p\)。末尾的和在 \(j\) 为偶数时等于 \(-1\)，在 \(j\) 为奇数时以 \(u\mapsto-u\) 代换便得 \(s g_p\)。依次代入可得
+ \[
+ M_1=2,\qquad M_2=p-s,\qquad M_3=p^2+sp,\qquad M_4=p^3-p .
+ \]
+ 正交群在长度平方为 \(1\) 的向量上传递。事实上，给定这样的 \(x,y\)，若 \(Q(x-y)\ne0\)，沿 \(x-y\) 作反射 \(v\mapsto v-2(v\cdot(x-y))(x-y)/Q(x-y)\) 就把 \(x\) 送到 \(y\)。若 \(Q(x-y)=0\)，则 \(Q(x+y)=4\ne0\)，沿 \(x+y\) 的反射把 \(x\) 送到 \(-y\)，再乘 \(-I\) 即可。因此选定一个基向量的像后，它的正交补与少一维的标准空间等距。逐列选择，得
+ \[
+ A_{p,1}=M_4M_3M_2M_1=2(p^3-p)^2,\qquad
+ \alpha_p(L)=(1-p^{-2})^2 .
+ \]
+
+ 在 \(p=2\) 处，\(L_2^\#=\tfrac12L_2\)，取 \(h=3\)。这次每一列取模 \(4\)，它的长度平方须模 \(8\) 余 \(1\)，两列的通常点积须模 \(4\) 余零，因为极化型是通常点积的两倍。每列的平方和为奇数，所以奇坐标的个数是一个或三个。奇数的平方模 \(8\) 为 \(1\)，偶数的平方则余 \(0\) 或 \(4\)。三个奇坐标会使平方和模 \(8\) 余 \(3\) 或 \(7\)，因此每列恰有一个奇坐标。两列的奇坐标位置也不能相同，否则点积为奇数。这些位置有 \(4!\) 种排列。
+
+ 将奇坐标排到对角线上后，对角元各有 \(1,3\) 两种选择，非对角元写成 \(2b_{ij}\)，\(b_{ij}\in\mathbb F_2\)。点积条件等价于 \(b_{ij}=b_{ji}\)，范数条件等价于每列中非对角元所对应的 \(b_{ij}\) 之和为零。自由选定 \(b_{12},b_{13},b_{23}\) 后，前三列的奇偶条件依次定出 \(b_{14},b_{24},b_{34}\)，第四列的和自动为零。因此
+ \[
+ \begin{aligned}
+ A_{2,3}&=4!\,2^4\,2^3=3072,\\
+ \alpha_2(L)&=\tfrac12\,2^4\,2^{-18}(2^{-4})^{-3/2}\,3072=6 .
+ \end{aligned}
+ \]
+ 代入式~\eqref{n2:eq:2703:mass}，并用
+ \(\prod_{p\ne2}(1-p^{-2})^{-1}=(1-2^{-2})\zeta(2)=\pi^2/8\)，得到
+ \[
+            \operatorname{mass}(L)=\frac{1}{6\pi^4}\left(\frac{\pi^2}{8}\right)^2
+                 =\frac1{384}.
+ \]
+ 另一方面，\(L\) 中长度平方为 \(1\) 的向量只有 \(\pm e_j\)，每个整等距变换都是带符号的坐标置换，且这些置换都保持 \(Q\)。故 \(|\mathrm O(L)|=2^4\,4!=384\)。这一个类的贡献已经等于全属质量，其余每类若存在都将贡献正数。于是四平方格的属只有一个整等距类。
+\end{example}
+
+最后直接计算局部表示密度的乘积来核对 \(r_4(1)=8\)。在奇素数 \(p\) 处，模 \(p\) 有 \(M_4=p^3-p\) 个解。每个解至少有一个单位坐标，在从模 \(p^h\) 提升到模 \(p^{h+1}\) 时，把提升写成 \(x+p^hv\)，则 \(v\bmod p\) 满足
+\[
+  2x\cdot v\equiv\frac{1-Q(x)}{p^h}\pmod p .
+\]
+由于 \(p\) 为奇数，左边是非零线性型，故恰有 \(p^3\) 种选择。因此 \(\beta_p(1,L)=1-p^{-2}\)。
+
+\ProseParagraphBreak
+
+在 \(2\) 处，长度平方模 \(8\) 余 \(1\) 的向量模 \(4\) 共有 \(4\cdot2\cdot4=32\) 个：选出奇坐标及其奇数值后，其余三个偶坐标中取值 \(2\) 的个数为偶数。每个向量再对应 \(2^4\) 个模 \(8\) 的解。设 \(h\ge3\)，对每个模 \(2^h\) 的解，选它的第一个奇坐标 \(x_i\)，把 \(x_i\) 加上 \(2^{h-1}\) 以组成一对。该坐标仍是第一个奇坐标，做两遍恰好回到同一个模 \(2^h\) 的解，所以各对互不相交。平方和随之改变 \(2^h x_i+2^{2h-2}\equiv2^h\pmod{2^{h+1}}\)。
+
+\ProseParagraphBreak
+
+对任一代表 \(x\) 及其提升 \(x+2^h v\)，平方和的变化为 \(2^{h+1}x\cdot v+2^{2h}Q(v)\)，所以模 \(2^{h+1}\) 的平方和只由 \(x\bmod 2^h\) 决定。每对恰有一个解的平方和模 \(2^{h+1}\) 余 \(1\)，它的 \(2^4\) 个提升全满足新同余，另一个的提升则全不满足。每升一级解数乘 \(8\)，从而 \(\beta_2(1,L)=32\cdot2^4/2^9=1\)。实处 \(\beta_\infty(1,L)=\pi^2\)，将各处密度相乘得
+\[
+  \beta_\infty(1,L)\,\beta_2(1,L)\prod_{p\ne2}\beta_p(1,L)
+       =\pi^2\cdot1\cdot\frac{8}{\pi^2}=8 .
+\]
+这里的 \(\beta_2(1,L)=1\) 来自一个向量的提升，质量公式中的 \(\alpha_2(L)=6\) 则来自四个向量同时保持两两内积的条件。

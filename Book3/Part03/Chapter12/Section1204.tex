@@ -1,0 +1,144 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 12.4 Tate 模
+% 纲要位置：数论计划纲要.md，第 3321 行。
+
+\section{Tate 模}
+\label{n3:sec:1204}
+
+设基域 \(k\) 的特征不为三，记 \(k^s\) 为它的一个可分闭包。椭圆曲线的乘三次数为九，所以几何三挠点组成二维 \(\mathbb F_3\)-向量空间。换成 Abel 曲面以后，乘三的次数是 \(3^4\)，因此要选四个点作为三挠点空间的一组基。选出基以后，\(k^s\) 上固定 \(k\) 的自同构仍可把基向量送到其他挠点。若两个簇之间的同态定义在基域上，它在挠点上的作用就必须与两边的 Galois 作用相容。
+
+\ProseParagraphBreak
+
+要同时记录三挠点、九挠点和更高各层的作用，可以用乘三将相邻两层接起来，再取逆极限。所得 Tate 模保留各层之间的相容关系，因此可用一个三进矩阵表示每个这样的自同构。本节最后说明，何时能反过来由这些矩阵识别同源类。
+
+% 纲要位置：数论计划纲要.md，第 3323 行。
+\subsection{素于特征的挠点群}
+\label{n3:subsec:1204:01}
+
+设 \(A\) 是域 \(k\) 上的 \(g\) 维 Abel 簇，\(\ell\) 是在 \(k\) 中可逆的素数，\(k^s\) 是一个可分闭包。由\secref{n3:sec:1201}，\([\ell^r]\) 的核是秩 \(\ell^{2gr}\) 的有限平展群概形。因此它的全部几何点已在 \(k^s\) 上定义，记这些点组成的群为 \(A[\ell^r](k^s)\)。当 \(r=1\) 时，每个元素都被 \(\ell\) 消去，故这个群是一个 \(2g\) 维的 \(\mathbb F_\ell\)-向量空间。
+
+\begin{proposition}\label{n3:prop:abelian-torsion-bases}
+ 对每个 \(r\ge 1\)，群 \(A[\ell^r](k^s)\) 在 \(\mathbb Z/\ell^r\mathbb Z\) 上自由，秩为 \(2g\)。各级的基可以选得与乘 \(\ell\) 相容。
+\end{proposition}
+\begin{proof}
+ 取第一级的一组基。给定第 \(r\) 级的基 \(P_1,\ldots,P_{2g}\)，分别给它们取一个 \(\ell\) 分点 \(Q_i\)。这样的点存在于 \(k^s\)，因为 \([\ell]\) 在 \(P_i\) 上的纤维非空且有限平展。每个 \(Q_i\) 被 \(\ell^{r+1}\) 消去。若 \(\sum_i a_i Q_i=0\)，乘 \(\ell\) 得 \(\sum_i a_iP_i=0\)，故整数 \(a_i\) 都能写成 \(\ell^r b_i\)。又 \(\ell^rQ_i=\ell^{r-1}P_i\) 正是先前选出的第一级的基，所以 \(\ell\mid b_i\) 对每个 \(i\) 成立。这证明了线性无关。由这些点生成的子群已有 \(\ell^{2g(r+1)}\) 个元素，等于整个核的几何点数，因此它们构成下一级的一组基。
+\end{proof}
+将正整数 \(n\) 分解为素数幂，并对有限交换群应用中国剩余定理，可知只要 \(n\) 在 \(k\) 中可逆，就有 \(A[n](k^s)\simeq(\mathbb Z/n\mathbb Z)^{2g}\)。这是选基后的同构；它一般不能把 Galois 作用变为平凡作用。
+
+% 纲要位置：数论计划纲要.md，第 3324 行。
+\subsection{对偶簇上的 Weil 配对}
+\label{n3:subsec:1204:02}
+
+椭圆曲线的 Weil 配对以曲线自身的两个挠点为变量。在高维情形，第二个变量自然是对偶簇上的挠点，也就是一个线丛类。固定在 \(k\) 中可逆的 \(n\ge 2\)，先在 \(\bar k\) 上计算。给定 \(\xi\in A^\vee[n](\bar k)\)，以除子 \(D\) 代表它。由\secref{n3:sec:1202}，\([n]^\vee=[n]\)，即对代数等价于零的线丛取 \([n]^*\) 等于在对偶簇上乘 \(n\)，所以 \([n]^*D\) 为主除子。选有理函数 \(h\) 使 \(\operatorname{div}h=[n]^*D\)。对 \(P\in A[n](\bar k)\) 考虑
+\begin{equation}\label{n3:eq:abelian-weil-translation}
+ e_n(P,\xi)=\frac{h(X+P)}{h(X)} .
+\end{equation}
+这里 \(X\) 是函数的自变量。右边为什么不依赖 \(X\)，又为什么只依赖于除子类 \(\xi\)？
+
+\begin{theoremdefinition}\label{n3:prop:abelian-weil-duality}
+ 式~\eqref{n3:eq:abelian-weil-translation} 给出良定义的、Galois 等变的完美双线性配对
+ \(A[n](k^s)\times A^\vee[n](k^s)\longrightarrow\mu_n(k^s)\)，称为 \(A\) 与 \(A^\vee\) 之间的 Weil 配对。
+\end{theoremdefinition}
+\begin{proof}
+ 由于 \([n](X+P)=[n]X\)，分子、分母有相同的除子，其商是常数。把 \(X\) 连续平移 \(n\) 次便回到起点，所以这个常数属于 \(\mu_n(k^s)\)。更换 \(h\) 的常数因子不改变比值。将 \(D\) 改为 \(D+\operatorname{div}u\) 时，\(h\) 只须乘上 \(u\circ[n]\)，所得比值也相同。
+
+ 两次平移的比值相乘，对应于两点相加。两个函数相乘则对应于两个除子相加。将 \(G_k=\operatorname{Gal}(k^s/k)\) 中的元素延拓到 \(\bar k\)，作用于整个比值，便得到共轭点与共轭线丛的比值，这给出等变性。
+
+ 若对每个 \(P\) 比值都是一，则 \(h\) 在所有核点的平移下不变。映射 \([n]\) 给出次数 \(n^{2g}\) 的可分函数域扩张；不同的核点提供了同样多个不同的自同构。因此不动函数均从底上拉回，可写 \(h=v\circ[n]\)。比较除子，得到 \([n]^*(D-\operatorname{div}v)=0\)。每个素除子上方都有素除子，拉回时相应重数为正，故 \(D=\operatorname{div}v\)。因此第二个变量到第一个群的字符群的映射是单射。对偶簇也有维数 \(g\)，两个有限群均有 \(n^{2g}\) 个元素，而 \(\mathbb Z/n\mathbb Z\) 到 \(\mu_n\) 的字符有 \(n\) 个，故字符群也有 \(n^{2g}\) 个元素。此单射于是为同构，从而两边均无核。
+\end{proof}
+
+比较不同层的配对时，设 \(n=mt\)，其中 \(m\ge2\)，取 \(P\in A[n](k^s)\)、\(\xi\in A^\vee[n](k^s)\)。则
+\begin{equation}\label{n3:eq:abelian-weil-levels}
+            e_{mt}(P,\xi)^t=e_m(tP,t\xi).
+\end{equation}
+事实上，以 \(D\) 代表 \(\xi\)，取 \(h,h_0\) 的除子分别为 \([mt]^*D\)、\([m]^*(tD)\)。于是 \(h^t\) 与 \(h_0\circ[t]\) 的除子相同。分别在 \(X+P\) 和 \(X\) 处取比值，常数因子消去，即得此式。
+
+\ProseParagraphBreak
+
+对 \(k\) 上的极化 \(\lambda:A\to A^\vee\)，写 \(e_n^\lambda(P,Q)=e_n(P,\lambda Q)\)。它是交替的，即 \(e_n^\lambda(P,P)=1\)。先看素数幂层 \(n=\ell^r\)。在代数闭包上，\(\lambda\) 来自一条充足线丛。由线丛配对的交替性（\cite[引理~16.1、16.2(e)]{MilneAbelianVarieties}），这条线丛所给的 Tate 模配对经外平方分解。按下一小节的构造，任一 \(\ell^r\) 挠点均可提升到 Tate 模，将配对取到第 \(r\) 层即得交替性。
+
+\ProseParagraphBreak
+
+对一般的 \(n\)，不同素数的准素分量因阶互素而彼此正交。取 \(m\) 为某个素数在 \(n\) 中的全部幂次，写 \(n=mt\)。若 \(mP=0\)，由式~\eqref{n3:eq:abelian-weil-levels} 得 \(e_n^\lambda(P,P)^t=e_m^\lambda(tP,tP)=1\)。这个配对值的阶又整除 \(m\)，由 \(\gcd(m,t)=1\) 知其为一。
+
+\ProseParagraphBreak
+
+本书取 \cite[第~29~页]{MilneAbelianVarieties} 中函数比值的倒数，使椭圆曲线上的公式与\chapref{n3:ch:05}一致。以 \(R\mapsto [(R)-(O)]\) 辨认椭圆曲线与其对偶时，线丛 \(\mathcal O((O))\) 给出的极化将 \(Q\) 送到 \(-Q\)。由式~\eqref{n3:eq:elliptic-weil-translation}，此时 \(e_n^{\lambda_E}(P,Q)\) 就是\chapref{n3:ch:05}的 \(e_n(-Q,P)=e_n(P,Q)\)。
+
+\ProseParagraphBreak
+
+由完美性，\(e_n^\lambda\) 的右核恰为 \(A[n](k^s)\cap\ker\lambda(k^s)\)。主极化在每一级给出完美配对，\(\deg\lambda\) 与 \(n\) 互素时也如此，因为核还被 \(\deg\lambda\) 消去。例如 \(\lambda=m\lambda_0\)，其中 \(\lambda_0\) 是主极化，则 \(e_n^\lambda=(e_n^{\lambda_0})^m\)。取 \(n=m>1\) 且 \(n\) 在 \(k\) 中可逆时，\(A[n]\) 与 \(A^\vee[n]\) 的几何点之间的配对仍然完美，这个由 \(\lambda\) 诱导的配对却恒为一。
+
+% 纲要位置：数论计划纲要.md，第 3325 行。
+\subsection{Tate 模上的 Galois 作用}
+\label{n3:subsec:1204:03}
+
+各级基可以相容地选取，但 \(G_k\) 的作用未必保持选出的基。为了同时记录所有层的作用，沿乘 \(\ell\) 的映射取逆极限，得到协变 Tate 模及相应的有理 Tate 模
+\[
+   T_\ell A=\varprojlim_r A[\ell^r](k^s),\qquad
+   V_\ell A=T_\ell A\otimes_{\mathbb Z_\ell}\mathbb Q_\ell .
+\]
+\symidx{\(T_\ell A\)：Abel 簇的协变 Tate 模}相容基给出 \(T_\ell A\simeq\mathbb Z_\ell^{2g}\)，且模 \(\ell^r\) 的商由投到第 \(r\) 层识别为 \(A[\ell^r](k^s)\)。绝对 Galois 群 \(G_k\) 逐层作用，从而得到连续表示 \(\rho_{A,\ell}:G_k\to\operatorname{Aut}_{\mathbb Z_\ell}(T_\ell A)\)。在每一层，全部挠点的坐标都落在某个有限 Galois 扩张中，因此作用的核包含一个开子群。逆极限的拓扑由这些有限层决定，所以表示连续。
+
+\ProseParagraphBreak
+
+要把各级配对合成一个配对，对式~\eqref{n3:eq:abelian-weil-levels} 取 \(m=\ell^r,\ t=\ell\)。若 \(P\in A[\ell^{r+1}](k^s)\)、\(Q\in A^\vee[\ell^{r+1}](k^s)\)，则
+\[
+             e_{\ell^{r+1}}(P,Q)^\ell=e_{\ell^r}(\ell P,\ell Q).
+\]
+所以对两列相容的点逐层取配对，就得到完美配对
+\[
+       T_\ell A\times T_\ell A^\vee \longrightarrow
+          \mathbb Z_\ell(1)=\varprojlim_r\mu_{\ell^r}(k^s).
+\]
+右端的过渡映射是取 \(\ell\) 次幂。完美性可由相容基下的矩阵检验，其模 \(\ell\) 行列式为单位，故行列式在 \(\mathbb Z_\ell\) 中也是单位。
+
+\ProseParagraphBreak
+
+若 \(A\) 有一个在 \(k\) 上定义、次数与 \(\ell\) 互素的极化，它在每一层给出完美的交替配对，因而在 \(T_\ell A\) 上也如此。选定 \(\mathbb Z_\ell(1)\) 的一个生成元，把这个配对写成矩阵 \(J\)。记 \(\chi_\ell\) 为 \(G_k\) 在这些单位根上的分圆特征。对 \(\sigma\in G_k\)，若 \(\rho_{A,\ell}(\sigma)\) 的矩阵为 \(M\)，配对的等变性就写成
+\[
+                         M^{\mathsf t}JM=\chi_\ell(\sigma)J .
+\]
+在 \(g=1\) 时，左边正是 \((\det M)J\)，从而恢复\chapref{n3:ch:05}的行列式公式。在更高维，同一等式还同时约束各对基向量之间的配对值。
+
+% 纲要位置：数论计划纲要.md，第 3326 行。
+\subsection{由挠点检测同态}
+\label{n3:subsec:1204:04}
+
+一个 \(k\)-同态 \(f:A\to B\) 把 \(A\) 的相容分点列送到 \(B\) 的相容分点列，得到同方向的 \(G_k\)-等变映射 \(T_\ell f\)。给定 \(r\ge1\)，若 \(f\) 在 \(A[\ell^r](k^s)\) 上为零，能否把同态本身除以 \(\ell^r\)？
+
+\begin{lemma}\label{n3:lem:torsion-tests-divisibility}
+ \(f\) 在 \(A[\ell^r](k^s)\) 上为零，当且仅当存在 \(k\)-同态 \(u:A\to B\) 使 \(f=u\circ[\ell^r]\)。
+\end{lemma}
+\begin{proof}
+ 这样的分解显然消去所有 \(\ell^r\) 挠点。反过来，由于核概形有限平展，在几何点上为零已使 \(f\) 限制到核概形为零。令 \(q=[\ell^r]\)。在 \(A\times_{q,A,q} A\) 上，两个投影之差通过核概形，故 \(f\) 沿两个投影的拉回相等。由\secref{n3:sec:1104}，态射在 fppf 覆盖上满足层条件，而 \(q\) 是这样一个覆盖。因此 \(f\) 唯一地经 \(q\) 分解为一个 \(k\)-态射 \(u\)。在乘积覆盖 \(q\times q\) 上检验加法，就从 \(f\) 保持加法推出 \(u\) 保持加法。
+\end{proof}
+
+这里用一个有限性结果：\(\operatorname{Hom}_k(A,B)\) 是有限秩自由交换群（\cite[定理~12.5]{MilneAbelianVarieties}）。由引理，对每个 \(r\)，它模 \(\ell^r\) 的商单射到两簇第 \(r\) 级挠点群之间的同态群。对有限秩自由交换群，其各级商的逆极限就是与 \(\mathbb Z_\ell\) 的张量积。因此有自然单射
+\begin{equation}\label{n3:eq:abelian-tate-hom}
+ \operatorname{Hom}_k(A,B)\otimes_{\mathbb Z}\mathbb Z_\ell
+       \longrightarrow \operatorname{Hom}_{G_k}(T_\ell A,T_\ell B).
+\end{equation}
+右边取与 Galois 作用交换的 \(\mathbb Z_\ell\)-线性映射。若 \(f\) 是同源，\(T_\ell f\) 的核为零，因为有限群 \(\ker f(\bar k)\) 的 \(\ell\) 主部分被某个 \(\ell^s\) 消去。在核中的相容列里，第 \(r\) 项等于第 \(r+s\) 项的 \(\ell^s\) 倍，故每一项都为零。两边的维数又相等，故 \(V_\ell f\) 是同构。反过来，若 \(V_\ell f\) 是同构，两簇维数相等，且 \(f\) 的像不能是较低维的 Abel 子簇，否则 \(V_\ell f\) 就会通过这个子簇的较低维 Tate 空间。因此 \(f\) 满射、核有限，是同源。例如 \([\ell]\) 在 \(V_\ell A\) 上可逆，在 \(T_\ell A\) 上的余核却有 \(\ell^{2g}\) 个元素。
+
+% 纲要位置：数论计划纲要.md，第 3327 行。
+\subsection{Tate 与 Faltings 同源定理}
+\label{n3:subsec:1204:05}
+
+对于一般域，由 Galois 等变映射找回代数同态是一个新的问题。在两类算术基域上有如下定理。有限域情形使用 Tate 的主定理（\cite[第~134~页主定理]{Tate1966Endomorphisms}），数域情形使用 Faltings 的半单性和同源定理（\cite[第~360~页，定理~3、4]{Faltings1983Endlichkeit}）。
+
+\begin{theorem}[Tate 与 Faltings]\label{n3:thm:tate-faltings-hom}
+ 设 \(k\) 是有限域或数域，\(A,B\) 是 \(k\) 上的 Abel 簇，素数 \(\ell\) 在 \(k\) 中可逆。则式~\eqref{n3:eq:abelian-tate-hom} 是同构，且 \(V_\ell A\) 是半单的 \(G_k\)-表示。
+\end{theorem}
+半单指每个 \(G_k\)-稳定的 \(\mathbb Q_\ell\)-子空间都有稳定的直和补空间。数域情形的原定理对自同态给出上述比较。把它用于 \(A\times B\)，记 \(i_A,i_B\) 为两个因子的嵌入，\(p_A,p_B\) 为相应投影。在 Tate 模上沿用这四个符号。将等变映射 \(h:T_\ell A\to T_\ell B\) 扩成 \(i_Bhp_A\)，就能用乘积上的比较定理。再左乘 \(p_B\)、右乘 \(i_A\)，便得到所需的 \(\operatorname{Hom}_k(A,B)\) 版本。
+
+\ProseParagraphBreak
+
+再看有限域 \(k=\mathbb F_q\)。在协变 Tate 模上，算术 Frobenius \(\sigma_q:x\mapsto x^q\) 的作用等于簇的 \(q\) 次幂 Frobenius 自同态 \(\pi\) 的作用。因为定义在 \(k\) 上的自同态都与 \(\pi\) 交换，所以 \(\pi\) 在半单代数 \(\operatorname{End}^0_k(A)=\operatorname{End}_k(A)\otimes\mathbb Q\) 中属于中心，该中心是数域的直积。因此 \(\pi\) 满足一个无重根的有理多项式，扩张到 \(\overline{\mathbb Q}_\ell\) 后可对角化。在 \(\mathbb Q_\ell\) 上，\(\mathbb Q_\ell[\pi]\) 是域的直积，每个稳定子空间都有 \(\pi\)-稳定的补空间。由于 \(\sigma_q\) 的幂在 \(G_k\) 中稠密，该补空间也在 \(G_k\) 的作用下稳定。参见 \cite[第~140~页，定理~2(a)]{Tate1966Endomorphisms}。这里所用自同态代数的半单性见 \cite[第~12~节，命题~12.1~及其推论]{MilneAbelianVarieties}。
+
+\begin{corollary}\label{n3:cor:isogeny-rational-tate-modules}
+ 在上述基域上，\(A,B\) 在 \(k\) 上同源，当且仅当 \(V_\ell A,V_\ell B\) 同构为 \(G_k\)-表示。
+\end{corollary}
+\begin{proof}
+ 一个同源已经能在有理 Tate 模上诱导同构。反过来，给定一个等变同构，先乘以 \(\ell\) 的适当次幂使它把 \(T_\ell A\) 映入 \(T_\ell B\)。由同源定理，这个映射可写成 \(\sum_i c_i T_\ell f_i\)，其中 \(f_i\) 是 \(\operatorname{Hom}_k(A,B)\) 的整基，\(c_i\in\mathbb Z_\ell\)。取足够接近 \(c_i\) 的整数 \(b_i\)。因为矩阵的行列式连续且原行列式非零，新矩阵的行列式仍非零。于是实际的 \(k\)-同态 \(\sum_i b_i f_i\) 在有理 Tate 模上给出同构，由\hyperref[n3:subsec:1204:04]{前一小节}的判据它就是同源。
+\end{proof}

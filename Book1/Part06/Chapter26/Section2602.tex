@@ -1,0 +1,209 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 26.2 整数环的算术
+% 纲要位置：数论计划纲要.md，第 1238 行。
+
+\section{整数环的算术}
+\label{n1:sec:2602}
+
+给定数域 \(K\) 的一个整生成元，就能用它的最小多项式算出幂序的乘法表。要用这张表把 \(p\mathcal O_K\) 分解为素理想的乘积，须先查清幂序在素数 \(p\) 处是否已经等于整数环。补入新的整元素后，模 \(p\) 所得的环可能不同。
+
+\ProseParagraphBreak
+
+例如 \(\theta=\sqrt[3]{10}\) 的幂序有基 \(1,\theta,\theta^2\)。它的定义多项式 \(X^3-10\) 模 \(3\) 约化为 \((X-1)^3\)，只有一个不可约因子。可是在整个整数环中，\(3\) 上方有两个素理想。要从计算中找出这两个理想，先要用整元素 \((1+\theta+\theta^2)/3\) 替换幂基中的 \(\theta^2\)，重新求乘法表。得到整数环后，怎样利用素理想分解来求类群？求单位群时，怎样知道找到的单位已经足以生成？
+
+% 纲要位置：数论计划纲要.md，第 1240 行。
+\subsection{三次幂序的指标检验}
+\label{n1:subsec:2602:01}
+
+设 \(K=\mathbb Q(\theta)\)，其中 \(\theta\) 的最小多项式 \(f\in\mathbb Z[X]\) 首一且为三次。由\eqref{n1:eq:power-order-index}，每个整除 \([\mathcal O_K:\mathbb Z[\theta]]\) 的素数 \(p\) 都满足 \(p^2\mid\operatorname{disc}(f)\)。固定满足 \(p^2\mid\operatorname{disc}(f)\) 的素数 \(p\)。依\eqref{n1:eq:index-prime-witness}，只需问 \(p^{-1}\mathbb Z[\theta]\) 中是否有尚未收入的整元素。两个相差一个 \(\mathbb Z[\theta]\) 中元素的数同时整或同时不整，故只须对 \(u=a+b\theta+c\theta^2\) 试验 \(u/p\)，其中 \(0\le a,b,c<p\)，且三者不全为零。
+
+\begin{proposition}\label{n1:prop:cubic-index-charpoly}
+	设 \(A\) 为三次数域 \(K\) 的一个序，\(p\) 为素数，\(u\in A\)。以 \(u\) 乘 \(K\) 的线性变换有特征多项式 \(T^3-s_1T^2+s_2T-s_3\)。则 \(u/p\) 为整元素当且仅当
+	\[
+		p\mid s_1,\qquad p^2\mid s_2,\qquad p^3\mid s_3 .
+	\]
+\end{proposition}
+\begin{proof}
+	在 \(A\) 的整坐标中，乘 \(u\) 的矩阵为整数矩阵，因而 \(s_1,s_2,s_3\) 为整数。换成乘 \(u/p\)，三个系数相应地除以 \(p,p^2,p^3\)。若结果均为整数，这个首一多项式以 \(u/p\) 为根，故 \(u/p\) 整。反过来，若 \(u/p\) 整，它的各个共轭也整。特征多项式的根正是所有嵌入下的像，按重数计，因此其系数都是有理的代数整数，必属 \(\mathbb Z\)。
+\end{proof}
+
+对 \(f=X^3-10\)，Eisenstein 判据在 \(2\) 处给出不可约性，而 \(\operatorname{disc}(f)=-27\cdot10^2=-2700\)，所以只须检查 \(2,3,5\) 是否整除幂序的指数。在 \(3\) 处，\(1\) 是 \(f\bmod3\) 的三重根，而 \(f(1)=-9\)。因此可以试把 \(f(\theta)-f(1)=9\) 除以 \(\theta-1\)，得到 \(u=1+\theta+\theta^2\)，再问 \(u/3\) 是否整。置 \(\beta=u/3\)，由 \((\theta-1)u=9\) 得 \(\theta=1+3/\beta\)。代入 \(\theta^3=10\)，乘以 \(\beta^3\) 并整理，得到
+\[
+	\beta^3-\beta^2-3\beta-3=0.
+\]
+故 \(\beta\) 整，而它在幂基下的三个坐标均为 \(1/3\)。由此已经证明 \(3\) 整除 \([\mathcal O_K:\mathbb Z[\theta]]\)。
+
+% 纲要位置：数论计划纲要.md，第 1241 行。
+\subsection{\texorpdfstring{\(p\)}{p}-极大序的计算}
+\label{n1:subsec:2602:02}
+
+在次数 \(n\) 的数域中，试验的方法相同。若 \(p\nmid[\mathcal O_K:A]\)，称数域 \(K\) 中的序 \(A\) 为 \term[pjidaxu]{\(p\)-极大序}[p-maximal order]。给定 \(A\) 的一组基 \(\omega_1,\ldots,\omega_n\)，即可不借助未知的 \(\mathcal O_K\) 来检验这个条件。
+
+\begin{theorem}\label{n1:thm:pmax-integrality-enumeration}
+	设 \(K\) 是 \(n\) 次数域，\(A\subset K\) 为已知乘法表和基 \(\omega_1,\ldots,\omega_n\) 的序。对素数 \(p\)，遍历非零向量 \((a_i)\in\mathbb F_p^n\)，将各分量提升为 \(0,\ldots,p-1\) 中的整数。令 \(x=(\sum_i a_i\omega_i)/p\)，计算乘 \(x\) 的特征多项式。若某个 \(x\) 的特征多项式属于 \(\mathbb Z[T]\)，用 \(A[x]\) 代替 \(A\)，在新基下继续；若没有，则停止。所得序 \(A'\) 在 \(p\) 处极大，而且 \([A':A]\) 是 \(p\) 的幂。
+\end{theorem}
+\begin{proof}
+	\cref{n1:prop:cubic-index-charpoly}中关于特征多项式系数的证明适用于任意次数。因此每个通过检验的 \(x\) 都整，且因 \((a_i)\ne0\)，有 \(x\notin A\)。特征多项式的次数为 \(n\)，由其首一整系数关系可将较高次幂还原，故
+	\[
+		A[x]=A+Ax+\cdots+Ax^{n-1}\subseteq p^{-(n-1)}A .
+	\]
+	由于 \(p^{-(n-1)}A/A\) 是有限 \(p\) 群，其中的非零子群 \(A[x]/A\) 也如此。故 \(A[x]\) 是严格大于 \(A\) 的序，\([A[x]:A]\) 为 \(p^k\)，其中 \(k\ge1\)。清去这 \(n\) 组格生成元的分母，在整数坐标中作 Smith 变换，再把所求格基除以公分母，就得到扩大后的序的一组基。由\eqref{n1:eq:order-index-discriminant}，每次扩大后判别式的 \(p\) 进赋值减少 \(2k\ge2\)，故扩大次数至多为 \(\lfloor v_p(\operatorname{disc} A)/2\rfloor\)，其中 \(A\) 指初始的序。
+
+	如果当前的指数仍被 \(p\) 整除，则有限交换群 \(\mathcal O_K/A\) 中有阶为 \(p\) 的元素。取它的代表 \(y\)，便有 \(py\in A\) 且 \(y\notin A\)。把 \(py\) 的各坐标模 \(p\) 约化到 \(0,\ldots,p-1\)，再除以 \(p\)，恰得到本轮所试的某个 \(x\)，且 \(x-y\in A\)。由于 \(y\) 和 \(A\) 中的元素都整，\(x\) 也整，一定会通过检验。因此遍历后若没有找到新整元素，\(p\) 就不整除当前指数。每一步的扩大指数都是 \(p\) 的幂，故总指数也是 \(p\) 的幂。
+\end{proof}
+
+对初始的序 \(A\)，列出所有满足 \(p^2\mid\operatorname{disc}(A)\) 的素数，依次作上述计算。一次 \(p\) 处的扩大只改变指数的 \(p\) 部分，处理过的素数仍然通过检验。最后若整体指数还有素因子，就会与已得的局部极大性矛盾，故最后得到的序是 \(\mathcal O_K\)。这里加入一个整元素时同时加入它的必要乘积，故每一步的加法指数允许大于 \(p\)。
+
+% 纲要位置：数论计划纲要.md，第 1242 行。
+\subsection{序的乘法表判据}
+\label{n1:subsec:2602:03}
+
+设 \(B=\sum_{i=1}^n\mathbb Z\eta_i\)，其中 \(\eta_i\in K\) 的有理坐标矩阵可逆。要断定 \(B\) 是一个序，先检查 \(1\) 在此基下有整数坐标，再为每一对基元计算
+\[
+	\eta_i\eta_j=\sum_{k=1}^n c_{ij}^k\eta_k .
+\]
+若所有 \(c_{ij}^k\in\mathbb Z\)，则双线性保证 \(B\) 对乘法封闭。对每个 \(x\in B\)，Cayley--Hamilton 定理说明乘 \(x\) 的整数矩阵满足自己的特征多项式，把该等式作用到 \(1\)，得到 \(x\) 的一个首一整系数方程。因此 \(B\subseteq\mathcal O_K\)，且它包含 \(1\)、秩为 \(n\)，确是一个序。逆向的必要性由序的定义立即得到。这些有理等式都可以用最初的最小多项式作带余除法来核验。
+
+\begin{example}\label{n1:exm:cubic-ten-order-table}
+	取 \(\theta=\sqrt[3]{10},\ \beta=(1+\theta+\theta^2)/3\)，\(B=\mathbb Z+\mathbb Z\theta+\mathbb Z\beta\)。在 \(\theta^3=10\) 下直接展开给出
+	\begin{equation}\label{n1:eq:cubic-ten-order-table}
+		\theta^2=3\beta-\theta-1,\qquad
+		\theta\beta=\beta+3,\qquad
+		\beta^2=\beta+\theta+2 .
+	\end{equation}
+	乘法表封闭，且 \(\mathbb Z[\theta]\subset B\)。由 \(\theta^2=3\beta-\theta-1\) 知原幂基在新基下的坐标矩阵是对角元为 \(1,1,3\) 的上三角矩阵，故 \([B:\mathbb Z[\theta]]=3\)，因此 \(\operatorname{disc}(B)=-2700/3^2=-300\)。这里 \(B\) 的三个基元及三条等式足以重建全部乘法。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1243 行。
+\subsection{指标素数与分歧素数}
+\label{n1:subsec:2602:04}
+
+\begin{example}\label{n1:exm:cubic-ten-maximal-order}
+	对\cref{n1:exm:cubic-ten-order-table}中的 \(B\)，证明 \(B=\mathcal O_K\)。判别式 \(-300=-2^2\cdot3\cdot5^2\) 表明若还需扩大，只能在 \(2,5\) 处。取 \(p=2\) 或 \(5\)。多项式 \(X^3-10\) 在 \(\mathbb Q_p\) 上是 Eisenstein 多项式，故 \(K\otimes\mathbb Q_p=\mathbb Q_p(\theta)\) 为域。将 \(p\) 的赋值规范为 \(1\)，从 \(\theta^3=10\) 得 \(v(\theta)=1/3\)。对 \(a_i\in\mathbb Q_p\)，有
+	\[
+		v(a_0+a_1\theta+a_2\theta^2)
+		=\min_{a_i\ne0}\bigl(v_p(a_i)+i/3\bigr)
+	\]
+	（左边的元素非零）。因为非零项的赋值模 \(\mathbb Z\) 互异，最低项唯一。于是该元素整恰好要求每个 \(a_i\in\mathbb Z_p\)，即局部整数环为 \(\mathbb Z_p[\theta]\)。又由于 \(3\) 在 \(\mathbb Z_p\) 中可逆，\(B\) 与原幂序在这两个素数处相同。因此 \(2,5\) 均不整除 \([\mathcal O_K:B]\)，与 \(3\) 处的判别式检验合并，便得 \(\mathcal O_K=B\)。
+\end{example}
+
+在这个例子中，幂序的指数为 \(3\)，而域判别式为 \(-2^2\cdot3\cdot5^2\)。因此多项式判别式中的 \(2^2\) 和 \(5^2\) 在换成整基后仍然保留，它们反映的是扩张在 \(2,5\) 处的分歧。只能从多项式判别式的平方因子读出可能整除幂序指数的素数，是否真整除还须分别检验。
+
+% 纲要位置：数论计划纲要.md，第 1244 行。
+\subsection{最大序的局部核验}
+\label{n1:subsec:2602:05}
+
+为什么逐个素数检验就能判定一组基是否为整基？写 \(A_p=A\otimes_{\mathbb Z}\mathbb Z_p\)、\(\mathcal O_p=\mathcal O_K\otimes_{\mathbb Z}\mathbb Z_p\)。把 \(A\) 的基到整基的坐标矩阵化为 Smith 形，对角元记为 \(d_i>0\)。在 \(\mathbb Z_p\) 上，每个 \(d_i\) 的素于 \(p\) 的因子都是单位，所以
+\[
+	\mathcal O_p/A_p\simeq\bigoplus_i\mathbb Z_p/p^{v_p(d_i)}\mathbb Z_p.
+\]
+故 \(A_p=\mathcal O_p\) 当且仅当 \(p\nmid[\mathcal O_K:A]\)。这个等价关系的证明用到了整基的存在性，实际计算 \(d_i\) 并非验证最大性的前提。
+
+\ProseParagraphBreak
+
+具体核验时，给定 \(A\) 的基、乘法表和判别式的素因数分解。在 \(p^2\mid\operatorname{disc}(A)\) 的各处，可为\(p^{-1}A/A\) 中的每个非零陪集选一个代表，列出其乘法特征多项式的一个非整系数；也可给出局部整数环的基并证明它与 \(A_p\) 相等，如上例中的赋值计算。其余素数由指数平方公式排除。若 \(K\otimes\mathbb Q_p\) 有多个域因子，局部整性要求各分量都整。也可以继续使用同一个特征多项式检验：各分量均整时所有根都整，反过来具有 \(\mathbb Z_p\) 系数的首一多项式使每个分量在所属域中整。
+
+% 纲要位置：数论计划纲要.md，第 1245 行。
+\subsection{由乘法表分解素数}
+\label{n1:subsec:2602:06}
+
+现设 \(A=\mathcal O_K\)。将乘法表模 \(p\) 约化就得到一个有限的 \(\mathbb F_p\)-代数 \(S=A/pA\)。其中每个极大理想 \(\mathfrak m\) 的原像都是 \(p\) 上方的素理想 \(\mathfrak p\)，其剩余次数是域 \(S/\mathfrak m\) 的 \(\mathbb F_p\)-维数。即使没有方便的单生成表示，这也给出有限求法：遍历 \(S\) 的子空间，检查乘以每个基元保持该子空间，再检查商是否为非零域。得到所有 \(\mathfrak p\) 后，\(e(\mathfrak p/p)\) 是满足 \(pA\subseteq\mathfrak p^j\) 的最大整数 \(j\)，这是\cref{n1:thm:dedekind-ideal-factorization}中指数的刻画。由于 \(\mathrm N(\mathfrak p^j)\ge p^j\)，而 \(\mathrm N(pA)=p^{[K:\mathbb Q]}\)，只须试 \(j\le[K:\mathbb Q]\)。两个整理想的积由两组基的两两乘积生成，用乘法表算坐标，便可将幂、包含与最终的乘积等式都化成整数格计算。
+
+\begin{example}\label{n1:exm:cubic-ten-primes}
+	回到 \(\sqrt[3]{10}\) 的整基。模 \(3\) 后，用 \(Y\) 表示 \(\beta\) 的像。由\eqref{n1:eq:cubic-ten-order-table}，\(\bar\theta=Y^2-Y+1\)，且 \((\bar\theta-1)Y=0\)。于是 \(Y^2(Y-1)=0\)。由 \(\bar\theta\) 的表达式知 \(Y\) 生成整个剩余代数，两边维数都是三，故
+	\[
+		A/3A\simeq\mathbb F_3[Y]/(Y^2(Y-1)).
+	\]
+	两个局部因子的维数为 \(2,1\)，剩余域均为 \(\mathbb F_3\)。对应的素理想为 \(\mathfrak p=(3,\beta)\) 和 \(\mathfrak q=(3,\beta-1)\)。若 \(\mathfrak p\) 在 \((3)\) 中的指数为 \(e\)，对应的局部因子 \(A/\mathfrak p^e\) 就有 \(e\) 层相邻理想幂之商。每层都与 \(\mathbb F_3\) 同维，故这个因子的维数恰为 \(e\)。两个因子的维数分别为二和一，所以 \((3)=\mathfrak p^2\mathfrak q\)。\(\theta\) 的最小多项式在模 \(3\) 时却只有因子 \(X-1\)，其三重性无法给出这两个素理想。
+
+	由 \((\theta-1)\beta=3\) 得 \(\mathrm N_{K/\mathbb Q}(\beta)=27/(10-1)=3\)。因 \((\beta)\subseteq\mathfrak p\) 且两个理想的范数都等于 \(3\)，有 \((\beta)=\mathfrak p\)，进而 \(\mathfrak q=(3/\beta^2)\)。又因 \(2\) 不整除幂序的指数，\(X^3-10\equiv X^3\bmod 2\) 表明 \(2\) 上方只有一个素理想，剩余次数为一。由 \(\mathrm N_{K/\mathbb Q}(\theta-2)=10-2^3=2\)，知它等于 \((\theta-2)\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1246 行。
+\subsection{理想类群的关系证书}
+\label{n1:subsec:2602:07}
+
+由\cref{n1:thm:minkowski-class-bound}，每个类含有范数至多 \(B_K\) 的整理想。将这些理想分解，便知范数至多 \(B_K\) 的所有素理想生成类群。称一组用来产生理想类、收集关系的素理想为\term[ideal-factor-base]{理想因子基}[ideal factor base]。在 \(\mathbb Q(\sqrt[3]{10})\) 中，\(B_K=(4/\pi)(6/27)\sqrt{300}<5\)。范数不超过 \(4\) 的素理想只可能在 \(2,3\) 的上方，而这些素理想在\cref{n1:exm:cubic-ten-primes}中都已证为主理想。所以这个三次数域的类数为一。
+
+\begin{proposition}\label{n1:prop:class-relation-certificate}
+	设数域 \(K\) 的理想类群由 \(\mathfrak p_1,\ldots,\mathfrak p_t\) 的类生成。对若干 \(v_j=(v_{ij})\in\mathbb Z^t\)，已核实分式理想等式
+	\[
+		\prod_{i=1}^t\mathfrak p_i^{v_{ij}}=(\alpha_j),\qquad \alpha_j\in K^\times .
+	\]
+	令 \(R\) 为以 \(v_j\) 为列生成的子格，\(C=\mathbb Z^t/R\)。将每个标准基向量的类映到相应的素理想类，可得满射 \(C\to\operatorname{Cl}(\mathcal O_K)\)。若 \(R\) 满秩，写其非零 Smith 对角元为 \(s_i\)，则 \(h_K\mid\prod_i s_i\)。此时满射是同构，当且仅当 \(C\) 的每个非零类所对应的分式理想都不主。
+\end{proposition}
+\begin{proof}
+	将标准基向量送到相应的素理想类，得满射 \(\mathbb Z^t\to\operatorname{Cl}(\mathcal O_K)\)。由已核实的主理想等式，每一列 \(v_j\) 都在核中，故上述映射在商群 \(C\) 上诱导满射。\cref{n1:thm:smith-lattice-index}给出满秩时 \(|C|=\prod_i s_i\)，满射的核阶便是 \((\prod_i s_i)/h_K\)。核中恰是那些使相应理想为主理想的陪集，这也给出最后的判别。
+\end{proof}
+
+\begin{example}\label{n1:exm:class-relations-minus-fourteen}
+	在 \(K=\mathbb Q(\sqrt{-14})\) 中，令 \(w=\sqrt{-14}\)。其整数环为 \(\mathbb Z[w]\)，判别式为 \(-56\)，而 \(B_K=(2/\pi)\sqrt{56}<5\)。素数 \(2\) 分歧，记 \(\mathfrak p=(2,w)\)；\(3\) 分裂为 \(\mathfrak q=(3,w-1)\) 与其共轭。由 \((3)=\mathfrak q\bar{\mathfrak q}\)，只须保留 \(\mathfrak p,\mathfrak q\) 的类。由 \((2)=\mathfrak p^2\)，以及 \(2+w\) 属于 \(\mathfrak p,\mathfrak q\) 却不属于 \(\bar{\mathfrak q}\)，再比较 \(\mathrm N(2+w)=18\)，得 \((2+w)=\mathfrak p\mathfrak q^2\)。这两项关系给出的矩阵为
+	\[
+		\begin{pmatrix}2&1\\0&2\end{pmatrix}.
+	\]
+	其 Smith 对角元为 \(1,4\)，候选群由 \([\mathfrak q]\) 生成，且 \([\mathfrak q]^2=[\mathfrak p]^{-1}\)。若 \(\mathfrak p\) 为主，则有 \(a^2+14b^2=2\) 的整数解，但 \(b=0\) 时 \(a^2\ne2\)，\(b\ne0\) 时左边至少等于 \(14\)。因此 \([\mathfrak q]^2\ne1\)，候选群的四个元素在类群中的像两两不同，类群为 \(\mathbb Z/4\mathbb Z\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1247 行。
+\subsection{单位群的饱和检验}
+\label{n1:subsec:2602:08}
+
+设 \(E=\mathcal O_K^\times,\ r=r_1+r_2-1\)。给定 \(r\) 个整元素 \(\varepsilon_i\)，先核对其范数均为 \(\pm1\)，从而它们都是单位。再按\eqref{n1:eq:unit-log-map}构造加权对数矩阵。若删去一行后的行列式非零，则对数向量线性无关。令 \(U=\mu(K)\langle\varepsilon_1,\ldots,\varepsilon_r\rangle\)，由\cref{n1:prop:unit-regulator-index}，此时行列式的绝对值为 \([E:U]R_K\)。秩为零时 \(U=E=\mu(K)\)，删行行列式取 \(1\)。
+
+\ProseParagraphBreak
+
+要证明行列式非零，可用有理端点的区间估计各个对数，直到算出的行列式区间不含零。怎样对嵌入值作这样的估计？设 \(f\) 为生成元的首一最小多项式，次数为 \(n\)。寻找 \(n\) 个两两不交、半径同为有理数 \(\rho>0\) 的圆盘，每个圆心 \(z\) 的实部和虚部都是有理数，并且 \(|f(z)|<\rho^n\)。这些不等式都可用有理数平方比较来核验。因 \(|f(z)|\) 是 \(z\) 到各个根的距离的乘积，每个圆盘内至少有一个根，故恰有一个。可要求这组圆盘在共轭下不变，这样以实数为中心的圆盘恰好标出实根。根互异，故只要半径足够小、圆心足够接近各根，这些条件就成立。按数据总位长递增试验半径和圆心，便能找到半径小于任何指定正数的这样一组圆盘。将整元素写成生成元的有理系数多项式，就能逐步缩小其嵌入值的误差。对正数 \(x\) 用\subsecref{n1:subsec:0706:04}中 \(t=(x-1)/(x+1)\) 的级数来估计对数，此时 \(|t|<1\)。
+
+\ProseParagraphBreak
+
+若候选单位的对数向量线性相关，行列式的区间就始终含零。怎样避免在这一组单位上无限计算下去？可以从整基出发，第 \(j\) 轮枚举坐标绝对值至多为 \(j\)、范数为 \(\pm1\) 的整元素，对其中的每组 \(r\) 个单位，都将删行行列式的区间长度缩小到 \(1/j\) 以下。由\cref{n1:thm:dirichlet-unit}，终将列出一组对数向量线性无关的单位。继续提高精度，必有一组能通过非零检验。
+
+\begin{theoremdefinition}\label{n1:prop:saturation-power-test}
+	设数域 \(K\) 的签名为 \((r_1,r_2)\)，\(E=\mathcal O_K^\times\)。取 \(r=r_1+r_2-1\) 个对数向量线性无关的单位 \(\varepsilon_i\)，令 \(U=\mu(K)\langle\varepsilon_1,\ldots,\varepsilon_r\rangle\)。对素数 \(\ell\)，\(\ell\mid [E:U]\) 当且仅当存在不全为零的 \(0\le a_i<\ell\) 及 \(\zeta\in\mu(K)\)，使
+	\begin{equation}\label{n1:eq:unit-saturation-power}
+		x^\ell=\zeta\prod_{i=1}^r\varepsilon_i^{a_i}
+	\end{equation}
+	在 \(K\) 中有解。若 \(\ell\nmid[E:U]\)，称 \(U\) 在 \(E\) 中是 \(\ell\)-\term[danweibaohe]{饱和的}[saturated]。
+\end{theoremdefinition}
+\begin{proof}
+	若 \(\ell\mid[E:U]\)，取一个阶为 \(\ell\) 的陪集 \(xU\)。将 \(x^\ell\in U\) 的各指数除以 \(\ell\) 取余，并将 \(x\) 乘以相应单位的逆幂，就得到题设范围内的指数。它们不能全为零，否则调整后的 \(x\) 的 \(\ell\) 次幂是单位根，故 \(x\) 本身也是单位根，原陪集便为平凡陪集。
+
+	反之，方程右端为单位，所以 \(x\) 与 \(x^{-1}\) 都在 \(\mathcal O_K\) 上整，从而 \(x\in E\)。若 \(x\in U\)，取对数并在 \(L(\varepsilon_i)\) 这组基下比较坐标，各 \(a_i\) 应均被 \(\ell\) 整除，矛盾。故 \(xU\) 的阶恰为 \(\ell\)。添入这个单位后，子群的指数除以 \(\ell\)。在原来的对数基下，扩大后的格为 \(\mathbb Z^r+\mathbb Z(a_1,\ldots,a_r)/\ell\)。清去分母后作 Smith 变换，便可求出新基。记录新基向量是由哪些列作整数线性组合得到的，就能用 \(\varepsilon_i\) 与 \(x\) 的相应幂积给出新的单位。这些单位连同 \(\mu(K)\) 生成扩大后的子群。
+\end{proof}
+
+怎样列全须检验的素数？为全部嵌入 \(\sigma:K\hookrightarrow\mathbb C\) 取同一个有理上界 \(C>\prod_i\max(1,|\sigma(\varepsilon_i)|)\)。每个陪集 \(xU\in E/U\) 都有代表 \(y\)，使其在所有嵌入下满足 \(|\sigma(y)|\le C\)。事实上，将 \(L(x)\) 在实基 \(L(\varepsilon_i)\) 下的坐标分别减去整数部分，就把各坐标移入 \([0,1)\)，对应的便是 \(y\)。若 \(\omega_j^\vee\) 为整基的迹对偶基，则 \(y\) 的第 \(j\) 个整数坐标满足
+\[
+	|\operatorname{Tr}_{K/\mathbb Q}(y\omega_j^\vee)|
+	\le C\sum_{\sigma}|\sigma(\omega_j^\vee)|.
+\]
+对这些上界向上取有理估计即可枚举有限个整元素。盒中范数为 \(\pm1\) 的元素个数因而给出 \([E:U]\) 的上界 \(I\)。只须检验 \(\ell\le I\) 的素数。每次扩大 \(U\) 时指数都严格下降，故即使每次扩大后从头逐个检验，也只会重新开始有限次。方程\eqref{n1:eq:unit-saturation-power}的根在每个嵌入下的绝对值由右端确定，用同一坐标估计枚举其整根，再代回方程即可。至于 \(\mu(K)\)，每个单位根在全部嵌入下的绝对值都是 \(1\)。在迹给出的坐标界里取 \(C=1\)，即可列出包含所有单位根的有限表。若表中有 \(N\) 个单位，则 \(|\mu(K)|\le N\)。对表中每个单位，只须精确检查它的前 \(N\) 个正整数次幂中是否有 \(1\)。
+
+\begin{example}\label{n1:exm:unit-saturation-two}
+	在 \(\mathbb Q(\sqrt2)\) 中，\(u=7+5\sqrt2\) 有范数 \(-1\)，而 \(u=(1+\sqrt2)^3\)。因此输入 \(-1,u\) 给出的单位群还可在 \(3\) 处扩大。为核实 \(\varepsilon=1+\sqrt2\) 已是基本单位，用符号和 \(\varepsilon\) 的幂把任一单位调整到实区间 \(1\le y<\varepsilon\)。写 \(y=a+b\sqrt2\)，其中 \(a,b\in\mathbb Z\)，共轭 \(y'=\pm1/y\)。有
+	\[
+		2\sqrt2\,|b|=|y-y'|\le y+1/y<\varepsilon+1/\varepsilon=2\sqrt2 .
+	\]
+	故 \(b=0,\ y=1\)。由此 \(E=\{\pm\varepsilon^j:j\in\mathbb Z\}\)，最初所得单位子群的指数恰为三。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1248 行。
+\subsection{类群与单位群的认证}
+\label{n1:subsec:2602:09}
+
+Minkowski 界给出了无条件的生成证明。在判别式大的域中，可先用较小的素理想收集关系。若假定数域 \(K\) 的理想类特征所对应的 Hecke \(L\) 函数均满足广义 Riemann 假设，其中也包括平凡特征给出的 Dedekind \(\zeta\) 函数，则对 \(K\ne\mathbb Q\)，范数小于 \(12(\log|d_K|)^2\) 的素理想已足以生成类群。这一条件界及它在类群计算中的用法见\cite[第~1185--1186~页，作者稿第~1--2~页]{BDF-SmallGenerators}。即使采用这个界，每项关系仍须给出主理想生成元，完整的关系格还须单独判定。若要将以较小因子基得到的结果转成无条件结论，可对未收入而范数不超过 \(B_K\) 的每个素理想给出其类在候选生成元中的表达式，并以主理想等式验证。
+
+\ProseParagraphBreak
+
+有了满秩单位子群，\cref{n1:prop:class-relation-certificate}中的主理想检验也可无条件地归为有限枚举。给分式理想乘以正整数，化为整理想 \(\mathfrak a\)，记 \(m=\mathrm N\mathfrak a\)。若它为主，则有生成元 \(x\)，满足 \(|\mathrm N_{K/\mathbb Q}(x)|=m\)。将向量 \(\bigl(c_v\log(|x|_v/m^{1/n})\bigr)_{v\mid\infty}\) 移入已知子群 \(U\) 的对数格的基本平行多面体，其中 \(|x|_v\) 为实或复嵌入的通常绝对值，实处 \(c_v=1\)、复处 \(c_v=2\)、\(n=[K:\mathbb Q]\)。它的坐标和为零，故可沿上面的 \(r\) 个单位调整 \(x\)。所得生成元 \(y\) 满足 \(|\sigma(y)|\le m^{1/n}C\)。据此在 \(\mathcal O_K\) 的整基坐标中枚举，只保留落在 \(\mathfrak a\) 且绝对范数为 \(m\) 的元素。每个这样的元素都有 \((y)\subseteq\mathfrak a\) 且两理想范数相同，故恰生成 \(\mathfrak a\)。枚举为空则证明 \(\mathfrak a\) 不主。
+
+\ProseParagraphBreak
+
+这个主理想检验还可以用来找齐类群的全部关系。对因子基中的每个素理想 \(\mathfrak p_i\)，从 \(k=1\) 起依次检查 \(\mathfrak p_i^k\) 是否为主理想。由类群有限性，每个 \(i\) 都会得到一个正整数 \(k_i\) 使 \(\mathfrak p_i^{k_i}\) 为主理想。先取 \(k_i e_i\) 为关系列，其中 \(e_i\) 是标准基向量。每个关系向量模这些列都可化到 \(0\le a_i<k_i\) 的范围。逐一检验 \(\prod_i\mathfrak p_i^{a_i}\) 是否为主理想，把检出的关系列补入，就得到完整的关系格。
+
+\ProseParagraphBreak
+
+也可以把类群和单位群的指数一起检查。设已证明因子基生成整个类群，已核实的关系生成满秩子格 \(R\subseteq\mathbb Z^t\)，令 \(h'=|\mathbb Z^t/R|\)。设 \(U\) 由单位根与 \(r\) 个对数向量线性无关的单位生成，以这 \(r\) 个单位算出的调节子记为 \(R'\)。由上述两个指数公式，
+\[
+	\frac{h'R'}{h_KR_K}=\bigl|\ker\bigl(\mathbb Z^t/R\longrightarrow\operatorname{Cl}(\mathcal O_K)\bigr)\bigr|\,[E:U]
+\]
+为正整数。因此若\cref{n1:thm:analytic-class-number-formula}的留数有带严格误差的估计，并据此验证 \(h'R'<2h_KR_K\)，两个指数就均为一。这里需要的是足以证明严格不等式的上下界；仅把有限 Euler 乘积算到若干位小数，还没有控制未计算部分的贡献。

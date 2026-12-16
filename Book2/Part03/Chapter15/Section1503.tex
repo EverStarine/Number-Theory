@@ -1,0 +1,179 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 15.3 组合筛的基本引理
+% 纲要位置：数论计划纲要.md，第 1895 行。
+
+\section{组合筛的基本引理}
+\label{n2:sec:1503}
+
+Selberg 筛用平方给出了上界。若还需要下界，可以回到\secref{n2:sec:1501}的容斥截断。但保留多少层，要看所用的模数有多大。例如模数上限若为 \(z^{3/2}\)，一个接近 \(z\) 的素数可以和一个小于 \(\sqrt z\) 的素数配成一对，但两个都接近 \(z\) 的素数相乘，就可能超出上限。因此可以按素数的大小分组，对较小的素数多保留几层。
+
+\ProseParagraphBreak
+
+这种分组截断容斥的办法源于 Brun 的\term[zuheshai]{组合筛}[combinatorial sieve]\footnote{维戈·布伦（Viggo Brun，1885--1978），挪威数学家，用组合筛证明了双生素数倒数和收敛。}。对每一组都可以截出上界和下界，但两个负的下界乘起来会变成正数，可能超过筛余示性函数的值。下面先给最后一组求上下界，再逐组往前计算。每次遇到减号，都要交换所用的上下界，以保持不等式的方向。
+
+% 纲要位置：数论计划纲要.md，第 1897 行。
+\subsection{分块筛权的递推}
+\label{n2:subsec:1503:01}
+
+先把 \(P(z)\) 的素因子任意分成互不相交的块 \(\mathcal B_0,\ldots,\mathcal B_{J-1}\)。设 \(k_j\ge2\) 是分给第 \(j\) 块的偶数截断层数。对整数 \(n\ge1\)，令 \(t_j=t_j(n)\) 为该块中整除 \(n\) 的素数个数。从中选出 \(h\) 个就得到一个整除 \(n\) 的无平方数，故第 \(h\) 层有 \(\binom{t_j}{h}\) 个约数。约定 \(h>t_j\) 时此数为零。令
+\[
+ E_j=\sum_{\substack{0\le h\le k_j\\2\mid h}}\binom{t_j}{h},\qquad
+ E'_j=E_j-\binom{t_j}{k_j},\qquad
+ O_j=\sum_{\substack{1\le h<k_j\\2\nmid h}}\binom{t_j}{h}.
+\]
+记 \(I_j=\mathbf1_{t_j=0}\)。截到奇数层 \(k_j-1\) 得下界，截到偶数层 \(k_j\) 得上界，故
+\begin{equation}\label{n2:eq:brun-local-sandwich}
+ E'_j-O_j\le I_j\le E_j-O_j .
+\end{equation}
+若 \(t_j=0\)，三项均为 \(1\)。若 \(t_j\ge1\)，则由\cref{n2:prop:sieve-bonferroni}证明中的相消公式，
+\[
+ \sum_{h=0}^{b}(-1)^h\binom{t_j}{h}=(-1)^b\binom{t_j-1}{b}.
+\]
+取 \(b=k_j-1\) 时右端非正，取 \(b=k_j\) 时右端非负，这就给出了 \(I_j=0\) 两侧的界。
+
+\ProseParagraphBreak
+
+从最后一块向前计算，置 \(U_J=L_J=1\)，并令
+\begin{equation}\label{n2:eq:brun-tail-recursion}
+ \begin{aligned}
+ U_j&=E_jU_{j+1}-O_jL_{j+1},\\
+ L_j&=E'_jL_{j+1}-O_jU_{j+1}
+ \qquad (j=J-1,\ldots,0).
+ \end{aligned}
+\end{equation}
+这些量都随 \(n\) 变化。若后面各块的示性函数之积 \(I=\prod_{i>j}I_i\) 已在 \(L_{j+1},U_{j+1}\) 之间，先用 \(I\ge0\) 将单块不等式乘以 \(I\)。在上界 \(E_jI-O_jI\) 中，把第一项中的 \(I\) 换成 \(U_{j+1}\)，第二项中的 \(I\) 换成 \(L_{j+1}\)，所得上界不会减小。在下界 \(E'_jI-O_jI\) 中反过来选择，所得下界不会增大。这样恰好得到 \(L_j\le I_jI\le U_j\)，递推到首块，得到
+\[
+ L_0(n)\le\mathbf1_{(n,P(z))=1}\le U_0(n).
+\]
+
+\begin{example}\label{n2:exm:brun-two-blocks}
+ 设两块分别为 \(\{5,7\}\) 和 \(\{2,3\}\)，都取 \(k_j=2\)。对 \(n=210\)，每块都有 \(E_j=2,\ E'_j=1,\ O_j=2\)，单块下界均为 \(-1\)。把这两个下界相乘会得到 \(1\)，超过实际的示性函数值 \(0\)。按式\eqref{n2:eq:brun-tail-recursion} 先算末块，得 \(L_1=-1,U_1=0\)。将首块的系数代入同一递推，得 \(L_0=-1,U_0=2\)，实际值 \(0\) 在这两个界之间。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1898 行。
+\subsection{筛权的支集}
+\label{n2:subsec:1503:02}
+
+展开 \(U_0,L_0\) 可写成 \(\sum_{d\mid(n,P(z))}\lambda_d^\pm\)，其中上号对应 \(U_0\)，下号对应 \(L_0\)。对固定的 \(d\)，它在每块中选了哪些素数已经确定。若第 \(j\) 块选了奇数个，就只能来自递推式中含 \(-O_j\) 的项，下一步要从 \(U\) 换到 \(L\) 或从 \(L\) 换到 \(U\)。若选了偶数个，则下一步仍用原来的 \(U\) 或 \(L\)。此时用 \(E_j\) 至多可选 \(k_j\) 个，用 \(E'_j\) 则至多可选 \(k_j-2\) 个。遇到超过该分支允许层数的一块，整项即被删去。其余情形下，\(d\) 对应唯一的展开路径，系数为 \((-1)^{\omega(d)}\)。因此
+\begin{equation}\label{n2:eq:brun-weight-support}
+ \lambda_1^\pm=1,\qquad \lambda_d^\pm\in\{0,\mu(d)\}.
+\end{equation}
+这一步同时说明，非零项从第 \(j\) 块至多取 \(k_j\) 个素数。
+
+\ProseParagraphBreak
+
+给定 \(z>2\)，设 \(z_j=z^{2^{-j}}\)，取使 \(z_J\le2\) 的最小整数 \(J\)。令 \(\mathcal B_j\) 为 \(\mathcal P\) 中满足 \(\max(2,z_{j+1})\le p<z_j\) 的素数所成的集合。各块恰好划分 \(P(z)\) 的全部素因子。取正整数 \(m\)，令 \(k_j=2(m+j)\)。随 \(j\) 增大，\(\log z_j\) 每次减半，而每块允许的层数只增加两层。于是每个非零项的模数均满足
+\begin{equation}\label{n2:eq:brun-support-exponent}
+ \log d\le\sum_{j=0}^{J-1}k_j\log z_j
+ \le \log z\sum_{j\ge0}\frac{2(m+j)}{2^j}
+ =(4m+4)\log z .
+\end{equation}
+所以给定筛级 \(D=z^s\)，只要 \(4m+4\le s\)，截断就只用到 \(d\le D\) 的整除计数。\(z=2\) 时取空分块和 \(\lambda_1^\pm=1\)。
+
+% 纲要位置：数论计划纲要.md，第 1899 行。
+\subsection{筛权主项的乘积模型}
+\label{n2:subsec:1503:03}
+
+要在筛权给出的和中代入 \(A_d=Xg(d)+r_d\)，可以用一个有限的概率模型计算主项。独立地以概率 \(g(p)\) 选中每个 \(p\mid P(z)\)，把此前的条件 \(p\mid n\) 换成 \(p\) 被选中。这样，对每个 \(d\mid P(z)\)，它的所有素因子被选中的概率恰为 \(g(d)\)，所以 \(U_0,L_0\) 的期望分别是 \(\sum_{d\mid P(z)}\lambda_d^\pm g(d)\)。一个素数都未选中的概率是 \(V(z)\)。我们要估计两个期望各自与 \(V(z)\) 相差多少。
+
+\ProseParagraphBreak
+
+以下假设 \(0\le g(p)<1\)，且给定 \(\kappa\ge0,K\ge1\)，对所有 \(2\le w\le v\le z\) 有
+\begin{equation}\label{n2:eq:brun-dimension}
+ \prod_{\substack{w\le p<v\\p\in\mathcal P}}(1-g(p))^{-1}
+ \le K\left(\frac{\log v}{\log w}\right)^\kappa .
+\end{equation}
+每块的上端点与下端点分别取对数后，两者之比至多为 \(2\)。记 \(V_j=\prod_{p\in\mathcal B_j}(1-g(p))\)，置 \(C=K2^\kappa,\ H=\log C\)。则 \(V_j^{-1}\le C\)，且
+\[
+ \sum_{p\in\mathcal B_j}g(p)\le\sum_{p\in\mathcal B_j}-\log(1-g(p))\le H .
+\]
+令 \(b_{j,h}\) 为 \(\binom{t_j}{h}\) 在这个模型中的期望。这里 \(t_j\) 是第 \(j\) 块被选中的素数个数，\(\binom{t_j}h\) 计数的是其中的 \(h\) 元子集。每个给定的 \(h\) 元子集 \(T\subseteq\mathcal B_j\) 被全部选中的概率是 \(\prod_{p\in T}g(p)\)。在 \((\sum_{p\in\mathcal B_j}g(p))^h\) 的展开中，相异素数组成的每个子集贡献 \(h!\) 次，故 \(b_{j,h}\le H^h/h!\)（\(h\ge1\)）。因为 \(\mathbb E I_j=V_j\)，而式\eqref{n2:eq:brun-local-sandwich}两端的差正是第 \(k_j\) 层，因此上下两种截断的期望与 \(V_j\) 之差的绝对值都至多为 \(b_{j,k_j}\)。
+
+% 纲要位置：数论计划纲要.md，第 1900 行。
+\subsection{分块截断的相对误差}
+\label{n2:subsec:1503:04}
+
+记 \(a_j,a'_j,b_j\) 分别为 \(E_j,E'_j,O_j\) 的期望，\(v_j=\prod_{i=j}^{J-1}V_i\)。将尾项期望除以其精确密度，记 \(u_j=\mathbb E U_j/v_j,\ \ell_j=\mathbb E L_j/v_j\)。块间独立性把式\eqref{n2:eq:brun-tail-recursion}化为数值递推
+\[
+ u_j=\frac{a_j u_{j+1}-b_j\ell_{j+1}}{V_j},\qquad
+ \ell_j=\frac{a'_j\ell_{j+1}-b_j u_{j+1}}{V_j},\qquad u_J=\ell_J=1 .
+\]
+逐点上下界保证 \(\ell_j\le1\le u_j\)。令 \(\delta_j=\max(u_j-1,1-\ell_j)\)。在上界递推中，\(u_j-1\) 由两部分组成。一部分是 \((a_j-b_j-V_j)/V_j\)，来自本块的偶层截断。另一部分是 \(\bigl[a_j(u_{j+1}-1)+b_j(1-\ell_{j+1})\bigr]/V_j\)，来自余下各块。下界同理，本块误差为 \((V_j-a'_j+b_j)/V_j\)，其余部分以 \((a'_j+b_j)\delta_{j+1}/V_j\) 控制。两种本块误差都至多为 \(b_{j,k_j}/V_j\)，且 \(a'_j\le a_j\)。将本块从第 \(0\) 层到第 \(k_j\) 层的期望相加，再补入余下各层的非负项，得
+\[
+ a_j+b_j\le\prod_{p\in\mathcal B_j}(1+g(p))
+ \le \exp\!\left(\sum_{p\in\mathcal B_j}g(p)\right)\le C .
+\]
+于是
+\begin{equation}\label{n2:eq:brun-error-recursion}
+ \delta_J=0,\qquad
+ \delta_j\le C\frac{H^{2(m+j)}}{(2m+2j)!}+C^2\delta_{j+1}.
+\end{equation}
+在式~\eqref{n2:eq:brun-error-recursion} 中逐块代入，再将右端延长为无穷级数，得到仅依赖于 \(m,\kappa,K\) 的界
+\[
+ \delta_0\le B(m),\qquad
+ B(m)=C\sum_{j\ge0}\frac{C^{2j}H^{2(m+j)}}{(2m+2j)!}.
+\]
+对 \(s\ge8\)，取 \(m=\lfloor s/4\rfloor-1\)，于是 \(4m+4\le s\)。由于 \(v_0=V(z)\)，两个主项 \(X\sum_{d\mid P(z)}\lambda_d^\pm g(d)\) 分别除以 \(XV(z)\) 后，都在 \(1-B(m)\) 和 \(1+B(m)\) 之间。增大 \(s\) 允许每块保留更多层，接下来估计 \(B(m)\) 的下降速度。
+
+% 纲要位置：数论计划纲要.md，第 1901 行。
+\subsection{固定维数的基本引理}
+\label{n2:subsec:1503:05}
+
+把分块筛权的误差估计用于原数列，就得到下面的\term[shaifajibenyinli]{筛法基本引理}[fundamental lemma of sieve theory]。
+
+\begin{theorem}[筛法基本引理]\label{n2:thm:sieve-fundamental-lemma}
+ 设 \(\mathcal A=(a_n)_{n\ge1}\) 为有限支集的非负数列，\(z\ge2\)，\(P(z)\) 为 \(\mathcal P\) 中小于 \(z\) 的素数之积。对 \(d\mid P(z)\)，设 \(A_d=\sum_{d\mid n}a_n=Xg(d)+r_d\)，其中 \(X>0\)，\(g(1)=1\)，\(g\) 在 \(P(z)\) 的约数上满足乘法性，对每个 \(p\mid P(z)\) 有 \(0\le g(p)<1\)，并且满足式\eqref{n2:eq:brun-dimension}。令 \(D=z^s\)，
+ \[
+   R(D,z)=\sum_{\substack{d\mid P(z)\\d\le D}}|r_d|,
+   \qquad V(z)=\prod_{p\mid P(z)}(1-g(p)).
+ \]
+ 存在仅依赖于 \(\kappa,K\) 的常数 \(s_0\ge8,\ c>0\)，当 \(s\ge s_0\) 时，
+ \begin{equation}\label{n2:eq:brun-fundamental-lemma}
+  \bigl|S(\mathcal A,z)-XV(z)\bigr|
+  \ll_{\kappa,K} XV(z)\exp\bigl(-c s\log(2s)\bigr)+R(D,z).
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ 取 \(m=\lfloor s/4\rfloor-1\)。当 \(H=0\) 时 \(B(m)=0\)。当 \(H>0\) 时，\(B(m)\) 的级数中后一项与前一项之比至多为
+ \(\smash{C^2H^2/((2m+1)(2m+2))}\)。令 \(s_0\) 足够大，此比至多为 \(1/2\)，于是
+ \[
+ B(m)\le 2C\frac{H^{2m}}{(2m)!}
+ \le 2C\left(\frac{eH}{2m}\right)^{2m}.
+ \]
+ 这里用到了 \(k!\ge(k/e)^k\)，它由 \(\log t\) 在 \([1,k]\) 上的积分与右端点和的比较得到。当 \(H>0\) 时，因 \(2m=s/2+O(1)\)，最后一个上界的对数为 \(-\tfrac12s\log s+O_{\kappa,K}(s)\)。故 \(s\) 充分大时 \(B(m)\le\exp(-c s\log(2s))\)。
+
+ 将逐点界 \(L_0(n)\le\mathbf1_{(n,P(z))=1}\le U_0(n)\) 乘以 \(a_n\) 并求和。两端各为
+ \[
+  \sum_{d\mid P(z)}\lambda_d^\pm A_d
+   =X\sum_{d\mid P(z)}\lambda_d^\pm g(d)
+       +\sum_{d\mid P(z)}\lambda_d^\pm r_d .
+ \]
+ 式\eqref{n2:eq:brun-weight-support}、\eqref{n2:eq:brun-support-exponent}表明最后一项的绝对值不超过 \(R(D,z)\)。两个主项分别为 \(XV(z)u_0\)、\(XV(z)\ell_0\)，它们与 \(XV(z)\) 的距离都不超过 \(XV(z)B(m)\)。合并即得结论。
+\end{proof}
+
+Koukoulopoulos 的筛权也满足 \(|\lambda_d^\pm|\le1\)。他的定理假设 \(\kappa>0\)，对充分大的 \(D\) 给出 \(s\) 的显式下限，见\cite[定理~19.1、式~(19.9)--(19.10)]{Koukoulopoulos-Distribution-Primes}。书中公理~2 取素数区间 \((y_1,y_2]\)，维数条件中的乘数为 \(1+C/\log y_1\)，随 \(y_1\) 增大趋于 \(1\)。上面的分块构造使用 \([w,v)\)，只要求式\eqref{n2:eq:brun-dimension}中有一个固定的乘数 \(K\)。
+
+% 纲要位置：数论计划纲要.md，第 1902 行。
+\subsection{算术余项与筛级}
+\label{n2:subsec:1503:06}
+
+固定筛限 \(z\)，增大 \(D\) 会让更多模数的余项进入 \(R(D,z)\)。即使每个 \(|r_d|<1\)，将这些误差相加也只能直接给出 \(R(D,z)\le D\)。看这个界够不够用，要将它与 \(XV(z)\) 比较。例如，在区间 \(1\le n\le x\) 上取 \(a_n=1\)，并取 \(\mathcal P\) 为全体素数，则 \(X=x,\ g(d)=1/d\)，余项为 \(\lfloor x/d\rfloor-x/d\)。由\cref{n2:exm:sieve-twin-local}对 \(F(n)=n\) 的计算，\(V(z)\asymp1/\log z\)，式\eqref{n2:eq:brun-dimension}中可取 \(\kappa=1\)。取 \(D=\sqrt x\)，便有
+\[
+ \frac{R(D,z)}{xV(z)}\ll\frac{\log z}{\sqrt x}.
+\]
+若 \(z=\exp(\sqrt{\log x})\)，则 \(s=\tfrac12\sqrt{\log x}\) 随 \(x\) 趋于无穷。式\eqref{n2:eq:brun-fundamental-lemma}的两个相对误差同时趋于零，给出 \(S(\mathcal A,z)\sim xV(z)\)。若改取 \(z=\sqrt x\)，同一条余项估计仍然成立，此时 \(s=1\)，截断层数已不足以应用这个渐近式。
+
+% 纲要位置：数论计划纲要.md，第 1903 行。
+\subsection{筛限的选择}
+\label{n2:subsec:1503:07}
+
+在筛级 \(D\) 已由算术余项决定时，可按所需结论反选 \(z\)。若要求正下界，固定 \(s_*\ge s_0\) 使得每个 \(s\ge s_*\) 都有 \(B(\lfloor s/4\rfloor-1)\le1/4\)。对 \(2\le z\le D^{1/s_*}\)，只要 \(R(D,z)\le XV(z)/4\)，定理证明中的下界便给出 \(S(\mathcal A,z)\ge XV(z)/2\)。若要求相对误差趋于零，则可让 \(s\to\infty\)，同时保持 \(R(D,z)=o(XV(z))\)。
+
+\ProseParagraphBreak
+
+上界还可以覆盖 \(1\le s<s_*\)。此时 \(z=D^{1/s}\)，取 \(w=\max(2,D^{1/s_*})\le z\)。因为降低筛限不会减少筛后总权，\(S(\mathcal A,z)\le S(\mathcal A,w)\)。若 \(w>2\)，则 \(\log D/\log w=s_*\)，可用已证的上界 \(S(\mathcal A,w)\le \tfrac54 XV(w)+R(D,w)\)。若 \(w=2\)，直接用 \(S(\mathcal A,2)=A_1\le X+|r_1|\)。两种情形都有
+\[
+ \frac{V(w)}{V(z)}\le K\left(\frac{\log z}{\log w}\right)^\kappa
+ \le K(s_*/s)^\kappa,\qquad R(D,w)\le R(D,z).
+\]
+因此整个 \(s\ge1\) 的区间都有 \(S(\mathcal A,z)\ll_{\kappa,K}XV(z)+R(D,z)\)。同一个单调性却给不出下界。即使知道 \(S(\mathcal A,w)>0\)，仍有可能 \(S(\mathcal A,z)=0\)。

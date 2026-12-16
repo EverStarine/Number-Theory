@@ -1,0 +1,84 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 11.3 群概形的挠子
+% 纲要位置：数论计划纲要.md，第 3268 行。
+
+\section{群概形的挠子}
+\label{n3:sec:1103}
+
+设 \(a\) 是环里的一个单位。若 \(u^2=v^2=a\)，那么 \(u,v\) 也是单位，所以 \(v/u\) 有定义且平方为一。反过来，从一个根 \(u\) 出发，乘以任意平方为一的单位，所得的仍是根。这两条计算在带幂零元的环上仍成立，因而可以把根和作用在根上的群都写成概形。底环换掉以后，在新环上用同样的公式即可比较两个根。
+
+\ProseParagraphBreak
+
+如果原环里还没有根，可以先在允许的覆盖上选根。挠子的定义把两件事放在了一起。我们能在某个覆盖上选到局部解，而给定同一张图上的两个解，又恰有一个群元素把第一个解变为第二个。
+
+% 纲要位置：数论计划纲要.md，第 3270 行。
+% 纲要条目：群概形的作用与基变换
+\subsection{群概形的点与作用}
+\label{n3:subsec:1103:01}
+
+设 \(S\) 是概形。给一个 \(S\)-概形 \(G\) 配上乘法 \(G\times_S G\to G\)、单位截面 \(S\to G\) 和取逆映射 \(G\to G\)。如果对每个 \(S\)-概形 \(U\)，它们都使 \(G(U)=\operatorname{Hom}_S(U,G)\) 成为一个群，就称 \(G\) 是 \(S\) 上的\term[qungaixing]{群概形}[group scheme]。这些群运算自动与换 \(U\) 相容。反过来，点函子上的自然运算决定态射：例如在 \(U=G\times_S G\) 上取两个投影的乘积，就得到乘法态射，任意一对 \(U'\)-点的乘积均是它的拉回。因此群公理也可以作为态射的等式来检验。
+
+\ProseParagraphBreak
+
+在 \(S=\operatorname{Spec}A\) 上，\(\mathbb G_a=\operatorname{Spec}A[z]\) 与 \(\mathbb G_m=\operatorname{Spec}A[z,z^{-1}]\) 分别给出\term[jiafaqungaixing]{加法群概形}[additive group scheme]和\term[chengfaqungaixing]{乘法群概形}[multiplicative group scheme]。\symidx{\(\mathbb G_a,\mathbb G_m\)：加法群与乘法群概形}对 \(A\)-代数 \(B\)，它们的 \(B\)-点分别是 \((B,+)\) 和 \(B^\times\)。例如对 \(\mathbb G_m\)，乘法在坐标环上把 \(z\) 送到 \(z\otimes z\)，单位令 \(z=1\)，逆映射把 \(z\) 送到 \(z^{-1}\)。这三条公式在任意基变换后仍定义相同的群运算。对一般底概形，可在各仿射图上使用这些公式并黏合。
+
+\ProseParagraphBreak
+
+一个 \(S\)-概形 \(P\) 上的右作用是一个态射 \(P\times_S G\to P\)。写成点的形式，要求 \(u\cdot1=u\) 且 \((u\cdot g)\cdot h=u\cdot(gh)\)，这两条等式要在每个 \(S\)-概形 \(U\) 的点集上成立。把 \(P,G\) 一起拉回到 \(S'\) 上，纤维积的结合律将原作用拉回成 \(P_{S'}\times_{S'}G_{S'}\to P_{S'}\)，两条等式仍成立。在仿射底 \(S=\operatorname{Spec}A\) 上，以乘法群为例，取 \(n\) 次幂是群同态。将它与单位截面作纤维积，得到核
+\[
+    \mu_n=\operatorname{Spec}A[z]/(z^n-1),\qquad
+    \mu_n(B)=\{\zeta\in B^\times:\zeta^n=1\}\quad(n\ge1).
+\]
+这里 \(z^n=1\) 已使 \(z\) 可逆。这个核的构造也与换底交换。若 \(a\in A^\times\)，则 \(\mu_n\) 在根概形 \(z^n=a\) 上有右作用 \((z,\zeta)\mapsto z\zeta\)。
+
+% 纲要位置：数论计划纲要.md，第 3271 行。
+% 纲要条目：挠子的局部自由传递性
+\subsection{挠子及其平凡化}
+\label{n3:subsec:1103:02}
+
+先指定怎样的基变换可以用来选局部截面。本节用平展覆盖，或用平坦、局部有限呈示且像合起来覆盖全底的族，后一种称为 fppf 覆盖。两种覆盖的层与上同调在\hyperref[n3:sec:1104]{下一节}讨论。对这样的覆盖，若 \(P\) 局部有截面，并且映射
+\begin{equation}\label{n3:eq:torsor-difference}
+    P\times_S G\longrightarrow P\times_S P,\qquad
+         (u,g)\longmapsto(u,u\cdot g)
+\end{equation}
+是同构，就称 \(P\) 是关于该拓扑的右 \(G\)-\term[naozi]{挠子}[torsor]。后一个条件的含义是，任给同一底上的两个点 \(u,v\)，有唯一的 \(g\) 满足 \(u\cdot g=v\)，而且从 \((u,v)\) 求 \(g\) 与换底相容。式~\eqref{n3:eq:torsor-difference}只比较已有的点。例如空概形也满足这个同构条件，所以还须另行要求局部有截面。
+
+\begin{proposition}\label{n3:prop:torsor-section-trivializes}
+ \(G\)-挠子 \(P\) 在 \(S'\to S\) 上有一个截面，当且仅当 \(P_{S'}\) 等变同构于带右乘作用的 \(G_{S'}\)。指定截面 \(s\) 后，要求把群单位送到 \(s\) 的等变同构唯一。
+\end{proposition}
+\begin{proof}
+ 若给定 \(s\)，把 \(g\) 送到 \(s\cdot g\)。将式~\eqref{n3:eq:torsor-difference}基变换到 \(S'\)，再把第一分量固定为 \(s\)，就得到这个同构。其逆把 \(v\) 送到满足 \(s\cdot g=v\) 的唯一元素。右作用的结合律给出等变性，等变映射在单位处的值又决定它在每个 \(g\) 处的值。反过来，任取一个这样的同构，单位的像便是截面。
+\end{proof}
+在一组覆盖上选取截面 \(s_i\)。在双重交上，令 \(s_j=s_i\cdot g_{ij}\)。比较 \(s_k\) 的两种写法，便有 \(g_{ij}g_{jk}=g_{ik}\)。若把 \(s_i\) 换成 \(s_i h_i\)，则 \(g_{ij}\) 换成 \(h_i^{-1}g_{ij}h_j\)。这些公式只用了右作用，因而也适用于不交换的群。挠子及其局部平凡化的定义可对照 \cite[第~39.11~节，Tag~0497]{StacksProject}。
+
+% 纲要位置：数论计划纲要.md，第 3272 行。
+% 纲要条目：有限平展群与非平展群
+\subsection{有限平展群概形}
+\label{n3:subsec:1103:03}
+
+对一个有限抽象群 \(H\)，在底 \(S\) 上取由 \(|H|\) 份 \(S\) 构成的不交并，并按群乘法将两个分支送到相应的分支，便得到\term[changqungaixing]{常群概形}[constant group scheme] \(\underline H_S\)。它有限平展。在任意 \(U\) 上的点是从 \(U\) 到有限离散集 \(H\) 的局部常值函数；当 \(U\) 非空且连通时，给出一个截面就等于选定一个群元素。
+
+\ProseParagraphBreak
+
+域 \(k\) 上的有限平展群概形在可分闭包 \(k^{\mathrm{sep}}\) 上成为这样的常群。事实上，有限维交换代数是 Artin 局部代数的直积；有限平展代数在代数闭包上是有限个域的直积，因为它在各点光滑且相对维数为零，几何纤维的局部环是零维正则局部环，即域。扩张标量保持单射，因此原环没有非零幂零元，每个域因子又必须是可分扩张，否则其中一个元素的最小多项式在代数闭包上有重根，该元素生成的子代数扩域后就含有非零幂零元。有限可分域扩张扩到 \(k^{\mathrm{sep}}\) 上按嵌入分裂，故可将换底后的坐标环写成若干份 \(k^{\mathrm{sep}}\) 的直积。群乘法就是这些分支上的群运算，原来的 \(k\)-结构还记下 Galois 群如何置换它们。例如 \(\mu_3\) 在 \(\mathbb Q\) 上有限平展，非平凡三次单位根 \(\zeta,\zeta^2\) 受复共轭交换，故 \(\mu_3\) 在 \(\mathbb Q\) 上并非常群概形。
+
+\begin{example}\label{n3:exm:three-order-p-group-schemes}
+ 设 \(k\) 是特征 \(p>0\) 的域。比较三个秩为 \(p\) 的有限群概形。常群 \(\underline{\mathbb Z/p\mathbb Z}_k\) 有 \(p\) 个分支。对乘法群，令 \(v=z-1\)，则 \(\mu_p\) 的坐标环是 \(k[v]/(v^p)\)，两个点的乘积用 \(v+w+vw\) 表示。对加法群，保持底域的元素不动，取 \(x\mapsto x^p\) 这一群同态的核 \(\alpha_p\)，其坐标环是 \(k[x]/(x^p)\)，运算却是 \(x+y\)。后两个群概形分别只有一个几何点。它们的微分模分别由 \(\mathrm dv,\mathrm dx\) 自由生成，因为对定义关系求导得到零，故它们在 \(k\) 上都不平展。取 \(B=k[\epsilon]/(\epsilon^2)\)，\(\mu_p(B)\) 中有形如 \(1+a\epsilon\) 的元素，而 \(\alpha_p(B)\) 中有形如 \(a\epsilon\) 的元素，其中 \(a\in k\)；只取域值点会丢掉这些信息。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3273 行。
+% 纲要条目：范数环面和覆盖模型
+\subsection{范数一环面}
+\label{n3:subsec:1103:04}
+
+设 \(k\) 的特征不等于二，\(d\in k^\times\) 不是平方，\(L=k(\sqrt d)\)。对 \(u=x+y\sqrt d\)，乘以 \(u\) 的行列式为 \(N(u)=x^2-dy^2\)。这个公式同样适用于 \(B\otimes_kL\) 中的元素，其中 \(B\) 是任意 \(k\)-代数。行列式的乘法性表明，方程 \(N(u)=1\) 定义一个群概形 \(T\)，乘法由二次代数里的乘法给出，逆元为 \(x-y\sqrt d\)。换到 \(L\) 上，令
+\[
+       z=x+y\sqrt d,\qquad w=x-y\sqrt d .
+\]
+这个线性替换可逆，范数变成 \(zw\)。所以 \(T_L\) 由 \(zw=1\) 定义，经 \(z\) 坐标同构于 \(\mathbb G_{m,L}\)。一个群概形在可分扩域后同构于有限多个乘法群概形的直积时，称为\term[daishuhuanmian]{代数环面}[algebraic torus]；\(T\) 是此二次扩张的\term[fanshuyihuanmian]{范数一环面}[norm-one torus]。
+
+\begin{example}\label{n3:exm:norm-torus-fibre}
+ 对 \(a\in k^\times\)，方程 \(N(u)=a\) 定义的仿射曲线 \(P_a\) 带有 \(T\) 的右乘作用。若 \(u,v\in P_a(B)\)，记 \(\overline u\) 为在二次代数中将 \(\sqrt d\) 换成 \(-\sqrt d\) 所得的共轭。于是 \(u^{-1}=\overline u/a\) 存在，且 \(u^{-1}v\) 的范数为一。从而 \((u,v)\mapsto(u,u^{-1}v)\) 是式~\eqref{n3:eq:torsor-difference}的逆。又因 \(P_{a,L}\) 的方程是 \(zw=a\)，它有 \(L\)-点 \((z,w)=(a,1)\)。可分二次扩张给出满的平展覆盖，故 \(P_a\) 是平展挠子。它在 \(k\) 上有截面，当且仅当 \(a\in N(L^\times)\)。
+
+  取 \(k=\mathbb Q,\ d=-1,\ a=3\)。章首的模三计算已经说明 \(P_3\) 没有有理点。在 \(L=\mathbb Q(i)\) 上，\((x,y)=(2,-i)\) 对应于 \((z,w)=(3,1)\)，它的共轭点 \((2,i)\) 对应于 \((1,3)\)。要把前一个点移到后一个点，须在 \(T_L\) 中乘以 \((1/3,3)\)。这个范数为一的元素记录了两份局部解之间的差别。
+\end{example}

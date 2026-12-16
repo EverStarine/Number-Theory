@@ -1,0 +1,140 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 20.4 Eichler–Shimura 同构
+
+\section{Eichler--Shimura 同构}
+\label{n3:sec:2004}
+
+权二尖点形式乘上 \(\mathrm dz\) 后，可以在模曲线上沿闭路积分，因为坐标变换中 \(\mathrm dz\) 的因子恰好抵消权二的因子。权四时，乘积还多出 \((cz+d)^2\)。为继续使用路径积分，下面把被积式的值改成向量的二次对称幂，使坐标变化时多出的因子计入向量的变换。由此可建立\term[EichlerShimuratonggou]{Eichler--Shimura 同构}[Eichler--Shimura isomorphism]\nobreak\footnote{马丁·艾希勒（Martin Eichler，1912--1992）研究了二次型、四元数代数和模形式。志村五郎（\OriginalHanName{しむら ごろう}，Gorō Shimura，1930--2019）研究了模形式的周期、复乘及其算术应用。}，将尖点形式及其复共轭写成带系数的上同调类。
+
+\subsection{对称幂局部系统}
+\label{n3:subsec:2004:01}
+
+固定 \(N\ge1\)，取 \(\Gamma=\Gamma_0(N)\)，模形式的特征为平凡特征。由于 \(-I\in\Gamma\)，奇权形式为零，以下令 \(k\ge2\) 为偶数，\(m=k-2\)。在实列向量空间 \(V=\mathbb R^2\) 上用矩阵左乘，令 \(V_m=\operatorname{Sym}^m V\)，作复系数计算时写 \(V_{m,\mathbb C}=V_m\otimes_{\mathbb R}\mathbb C\)。若 \(e_1,e_2\) 是标准基，则 \(e_1^j e_2^{m-j}\)（\(0\le j\le m\)）是 \(V_m\) 的一组基。因此 \(m=0\) 时得到一维平凡表示。对 \(v(z)=(z,1)^{\mathsf T}\) 与 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma\)，有
+\[
+        \gamma v(z)=(cz+d)v(\gamma z),\qquad
+        \mathrm d(\gamma z)=(cz+d)^{-2}\mathrm dz .
+\]
+取 \(f\in M_k(\Gamma)\)，用 \(v(z)^m\) 表示对称幂中的纯幂。将上式与 \(f(\gamma z)=(cz+d)^k f(z)\) 合用，正好得到
+\begin{equation}\label{n3:eq:es-holomorphic-differential}
+   \omega_f=f(z)v(z)^m\,\mathrm dz,\qquad
+   \gamma^*\omega_f=\operatorname{Sym}^m(\gamma)\,\omega_f .
+\end{equation}
+
+若群在上半平面 \(\mathfrak H\) 上自由作用，把 \((z,v)\) 与 \((\gamma z,\gamma v)\) 等同，局部常值向量便在商曲线上组成一个\term[jubuxitong]{局部系统}[local system]。这里和以下公式中，矩阵在 \(V_m\) 上的作用均取其 \(m\) 次对称幂。遇到椭圆不动点时，稳定子可能仍在向量上有非平凡作用。可以先用无挠子群取商。为此选 \(N\mid M,\ M\ge5\)，则主同余子群 \(\Gamma(M)\) 是 \(\Gamma_0(N)\) 的有限指数正规子群，并且在上半平面上自由作用：若一个矩阵固定点且作用非平凡，其迹只能为 \(0,\pm1\)，与迹模 \(M\) 等于二矛盾；中心的 \(-I\) 也不属于 \(\Gamma(M)\)。先在 \(\Gamma(M)\backslash\mathfrak H\) 上计算，再对有限群 \(\Gamma_0(N)/\Gamma(M)\) 取不变部分。这个商到原粗模曲线的映射在椭圆点处可能分歧。等价地，可以从一开始就用下面的群上同调描述周期。
+
+\subsection{抛物上同调}
+\label{n3:subsec:2004:02}
+
+若映射 \(b:\Gamma\to V_{m,\mathbb C}\) 满足 \(b(\gamma\delta)=b(\gamma)+\gamma b(\delta)\)，则称 \(b\) 为一次余圈。对任意 \(u\in V_{m,\mathbb C}\)，映射 \(\gamma\mapsto(\gamma-1)u\) 是一个余边界。用所有一次余圈对这些余边界取商，得到 \(H^1(\Gamma,V_{m,\mathbb C})\)。在每个尖点轨道选取一个代表 \(s\in\mathbb P^1(\mathbb Q)\)，记其稳定子为 \(\Gamma_s\)。将一个类分别限制到这些子群，所有限制都为零的类组成\term[paowushangtongdiao]{抛物上同调}[parabolic cohomology]
+\[
+ H^1_{\rm par}(\Gamma,V_{m,\mathbb C})
+     =\ker\!\left(H^1(\Gamma,V_{m,\mathbb C})
+             \longrightarrow\bigoplus_{s} H^1(\Gamma_s,V_{m,\mathbb C})\right).
+\]
+\symidx{\(H^1_{\rm par}\)：模曲线的抛物上同调}把代表改为 \(\delta s\) 只会将稳定子及其系数作用一起共轭，零限制的条件不变。
+
+\ProseParagraphBreak
+
+这个核有一个曲面上的解释。把开模曲线 \(\Gamma(M)\backslash\mathfrak H\) 紧化，从所得的紧曲面中挖掉每个尖点附近的一个开圆盘，得到带边界的紧曲面 \(Y'\)。它与原开模曲线同伦等价，每个边界圆的基本群由相应尖点处的平移生成。由 \(Y'\) 和其边界组成的一对空间有上同调长正合列。它说明，限制到边界为零的类恰是相对上同调 \(H^1(Y',\partial Y';V_{m,\mathbb C})\) 在普通上同调中的像。用微分形式描述，就是在开曲线上能取紧支集代表的那些类。这里的群上同调同曲面上同调相合，因为开模曲线的万有覆盖 \(\mathfrak H\) 可缩。当 \(m=0\) 时，把挖去的圆盘逐一封回去，这个核便是紧化曲面的一次上同调。
+
+\subsection{尖点形式的周期}
+\label{n3:subsec:2004:03}
+
+仍取 \(f\in M_k(\Gamma)\)，并取基点 \(z_0\in\mathfrak H\)。由于 \(\omega_f\) 的各坐标均为全纯微分，在单连通的上半平面中，\(\int_{z_0}^{z_1}\omega_f\) 只依赖两个端点。令
+\[
+                 b_f(\gamma)=\int_{z_0}^{\gamma z_0}\omega_f .
+\]
+从 \(z_0\) 出发，经 \(\gamma z_0\) 走到 \(\gamma\delta z_0\)，第二段的积分按式~\eqref{n3:eq:es-holomorphic-differential}等于 \(\gamma b_f(\delta)\)。所以 \(b_f\) 是余圈。基点从 \(z_0\) 改成 \(z_1\) 时，两余圈之差是 \((\gamma-1)\int_{z_0}^{z_1}\omega_f\)，所得上同调类保持不变。
+
+\ProseParagraphBreak
+
+若 \(f\) 是尖点形式，积分还可以从尖点出发。在宽为 \(h\) 的尖点，换到将该尖点写作无穷远点的坐标。局部参数为 \(q_h=e^{2\pi iz/h}\)，尖点形式的展开从正次项开始。故在固定宽度的竖条上，积分中的各个坐标至多为常数乘 \((1+|z|)^m e^{-2\pi\operatorname{Im}z/h}\)，沿竖线到无穷的积分绝对收敛。在不同竖线间用一条水平线连接，两条路径在上端所差的积分也趋于零。对固定尖点 \(s\)，令 \(u_s=\int_s^{z_0}\omega_f\)。当 \(\gamma\in\Gamma_s\) 时，将积分路径的两端同时作 \(\gamma\) 变换，得 \(b_f(\gamma)=(\gamma-1)u_s\)。故 \([b_f]\) 属于抛物上同调。
+
+\begin{example}\label{n3:ex:eisenstein-boundary-cocycle}
+ 对 \(\mathrm{SL}_2(\mathbb Z)\) 的权四 Eisenstein 级数 \(E_4=1+240q+\cdots\)，仍可在上半平面内定义 \(b_{E_4}\)。取平移 \(T:z\mapsto z+1\)，考察 \(b_{E_4}(T)\) 中 \(e_2^2\) 的系数。它等于 \(\int_{z_0}^{z_0+1}E_4(z)\,\mathrm dz=1\)，因为正次 Fourier 项在一段周期上的积分都为零。可是在任一余边界 \((T-1)u\) 中，\(e_2^2\) 的系数必为零：\(T e_1=e_1,\ T e_2=e_1+e_2\)。因此该类限制到无穷远尖点时仍非零。
+\end{example}
+
+对 \(g\in S_k(\Gamma)\)，把 \(\omega_g\) 的系数和微分元同时作复共轭，得到反全纯闭形式 \(\overline{\omega_g}\)。矩阵系数为实数，所以同一个积分构造给出类 \([\overline{b_g}]\)。记 \(\overline{S_k(\Gamma)}\) 为共轭向量空间，其中 \(a\bar g=\overline{\bar a g}\)。于是 \((f,\bar g)\mapsto[b_f+\overline{b_g}]\) 关于两项都是复线性的。
+
+\subsection{由周期积分构造 Eichler--Shimura 同构}
+\label{n3:subsec:2004:04}
+
+\begin{theorem}[Eichler--Shimura 同构]\label{n3:thm:eichler-shimura-parabolic}
+ 对 \(N\ge1,\ \Gamma=\Gamma_0(N)\) 及偶数 \(k\ge2\)，以上周期积分诱导同构
+ \[
+    S_k(\Gamma)\oplus\overline{S_k(\Gamma)}
+       \ \xrightarrow{\ \sim\ }\ H^1_{\rm par}(\Gamma,V_{k-2,\mathbb C}) .
+ \]
+\end{theorem}
+\begin{proof}
+ 先在主同余子群 \(\Gamma(M)\) 上证明。对称幂系数上有一个不变双线性型 \(B_m\)，在纯幂上由 \(B_m(u^m,v^m)=\det(u,v)^m\) 确定。具体说，把两个 \(m\) 重张量逐因子取行列式，再对第二个张量的各排列取平均，这便在对称幂上定义了该型。对 \(m=0\) 取普通乘法。把系数按 \(B_m\) 配对，微分元取外积，则两个全纯形式的积为零，两个反全纯形式的积也为零。对一对全纯及反全纯形式，因 \(\det(v(z),\overline{v(z)})=2iy\)，其中 \(z=x+iy\)，直接积分得
+ \[
+     \int_{\Gamma(M)\backslash\mathfrak H} B_m(\omega_f\wedge\overline{\omega_g})
+       =-2i(2i)^m\int_{\Gamma(M)\backslash\mathfrak H}
+                    f(z)\overline{g(z)}\,y^k\,\frac{\mathrm dx\,\mathrm dy}{y^2}.
+ \]
+ 右边用的是未除以群指数的 Petersson 内积。先把余圈的条件译成微分形式的条件。对 \(\omega=\omega_f+\overline{\omega_g}\)，记 \(H(z)=\int_{z_0}^z\omega\)。由换元，
+ \[
+       H(\gamma z)-\gamma H(z)=b_f(\gamma)+\overline{b_g(\gamma)} .
+ \]
+ 若右边等于 \((\gamma-1)u\)，则 \(H+u\) 满足等变条件，故下降为开模曲线上的原函数。反过来，两个原函数在上半平面上只差常向量，所以有可下降的原函数就意味着余圈类为零。
+
+ 再看为什么上述积分只依赖于上同调类。在每个尖点邻域，\(\omega_f\) 有从该尖点出发积分所得的原函数，它在向尖点趋近时指数衰减。用靠近尖点时等于一的截断函数乘此原函数，从 \(\omega_f\) 减去乘积的微分，就得到了同一类的紧支集代表。由 Stokes 公式，改取代表所带来的差是截断边界上的积分，而上述衰减使其趋于零。另一个形式也可以这样截断。若其中一项的普通上同调类为零，它的紧支集代表就是某个全局的零次微分形式（系数丛截面）的微分。这个原函数可以没有紧支集，但另一项有紧支集，故两者乘积的边界项仍为零。这样，配对只依赖于两项的普通上同调类。因此，若 \([b_f+\overline{b_g}]=0\)，分别与 \(\overline{\omega_f}\)、\(\omega_g\) 配对，Petersson 内积的正定性便推出 \(f=g=0\)。
+
+ 再算维数。记覆盖的紧化曲面为 \(X'\)，亏格为 \(g'\)，尖点除子为 \(D'\)，其次数为 \(h'\)。当 \(k=2\) 时，\(f(z)\mathrm dz\) 在尖点处全纯恰好要求 \(f\) 的常数项为零，这是由 \(\mathrm dz=h\,\mathrm dq_h/(2\pi i q_h)\) 看出的。所以 \(S_2\) 的维数为 \(g'\)，而紧曲面的第一上同调维数为 \(2g'\)。
+
+ 设 \(k=2l\ge4\)。尖点之外可将 \(f\) 写成微分张量 \(f(z)(\mathrm dz)^l\)；在每个尖点上它至多有 \(l-1\) 阶极点。反过来这样的张量也给出一个尖点形式，故要算的是线丛 \((\Omega^1_{X'})^{\otimes l}((l-1)D')\) 的截面维数。由双曲面积公式 \(2g'-2+h'>0\)，它的 Serre 对偶所用线丛的次数为 \(-(l-1)(2g'-2+h')<0\)。曲线的 Riemann--Roch 定理于是给出
+ \[
+          \dim S_k(\Gamma(M))=(k-1)(g'-1)+(l-1)h' .
+ \]
+
+ 另一方面，\(Y'\) 收缩到有 \(2g'+h'-1\) 个圈的图。系数空间 \(V_{m,\mathbb C}\) 的维数为 \(m+1=k-1\)，且全群不变向量为零。事实上，\(\Gamma(M)\) 包含上下两种非平凡幺幂矩阵；上三角者的不变空间是 \(\mathbb C e_1^m\)，下三角者的是 \(\mathbb C e_2^m\)。这可从齐次多项式在非零平移下不变时必与平移方向的变量无关直接看出。图的余链复形在零次有一个 \(V_{m,\mathbb C}\)，在一次对每个圈有一个 \(V_{m,\mathbb C}\)。零次微分的核是不变向量空间，这里为零，所以在一次项中模去一个 \(V_{m,\mathbb C}\) 的像，得到
+ \(\dim H^1(Y';V_{m,\mathbb C})=(k-1)(2g'-2+h')\)。每个边界圆的 \(H^1\) 是其单值变换 \(U\) 的余不变商 \(V_{m,\mathbb C}/(U-1)V_{m,\mathbb C}\)，维数为一，因为相应的幺幂矩阵恰有一维不变空间。
+
+ 要从上式中扣掉全部 \(h'\) 个边界项，还要证明限制映射满射。由长正合列，只须证明 \(H^2(Y',\partial Y';V_{m,\mathbb C})=0\)。取与边界相容的三角剖分，按曲面的定向给各个三角形定向。二次余链给每个三角形指定一个系数向量。模去支撑在一条内边上的一次余链的余边界时，由于这条边在相邻两面上的取向相反，两面的向量就按局部系统的平行移动相互识别。沿相邻的面走到同一固定的面，所有向量便归到一份系数空间中。任一闭路都可微扰为避开顶点、只横截内边的闭路，故沿闭路移动前后的向量也被识别。这样得到的余不变商的对偶，恰是对偶表示的全群不变空间。因二维标准表示借行列式与其对偶同构，对称幂的对偶也没有非零不变向量。故上述二次上同调为零，抛物部分的维数为
+ \[
+        (k-1)(2g'-2+h')-h'=2\dim S_k(\Gamma(M)).
+ \]
+ 两边同维，前面的单射即为同构。另一种证明用紧化曲线上的层上同调；所用的 Riemann--Roch 和对偶、周期同构及其群上同调解释见\cite[定理~B.7.12、B.7.15、9.4.12，命题~9.5.2、9.5.5 及引理~9.5.6]{Wenwei-Li-Modulform}。
+
+ 最后令 \(G=\Gamma/\Gamma(M)\)。在复数上对有限群作平均，正次数的有限群上同调为零，故由群上同调的限制与膨胀正合列，限制映射给出 \(H^1(\Gamma,V_{m,\mathbb C})\simeq H^1(\Gamma(M),V_{m,\mathbb C})^G\)。对每个尖点的稳定子及其与 \(\Gamma(M)\) 的交也可作同样的限制，因而该同构识别两边的抛物部分。模形式一侧的 \(G\)-不变条件恰是对整个 \(\Gamma\) 满足变换律。积分与这些换元相容，取不变部分即得所述结论，亦见 \cite[引理~9.5.6、定理~9.5.7]{Wenwei-Li-Modulform}。
+\end{proof}
+
+\subsection{Hecke 等变性与实结构}
+\label{n3:subsec:2004:05}
+
+为比较同一个 Hecke 对应在两边的作用，取整矩阵 \(A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\)，其行列式 \(t>0\)。路径经 \(z\mapsto Az\) 变换后，还须把系数送回出发处。取 \(A^\iota=tA^{-1}\)（伴随矩阵），则
+\[
+ \begin{aligned}
+    \operatorname{Sym}^m(A^\iota) A^*\omega_f
+       &=t^{m+1}(cz+d)^{-m-2} f(Az)v(z)^m\,\mathrm dz .
+ \end{aligned}
+\]
+这是因为 \(A^\iota v(Az)=t\,v(z)/(cz+d)\)，而 \(\mathrm d(Az)=t(cz+d)^{-2}\mathrm dz\)。取 \(N\mid c,\ \gcd(a,N)=1\)，把双陪集 \(\Gamma A\Gamma\) 写成右陪集 \(\Gamma A_i\) 的不交并，在各代表上取上述变换再相加。若把 \(A_i\) 换成 \(\delta A_i\)，其中 \(\delta\in\Gamma\)，则 \((\delta A_i)^\iota=A_i^\iota\delta^{-1}\)，而微分拉回多出 \(\delta\) 的系数作用，两者按式~\eqref{n3:eq:es-holomorphic-differential}抵消。
+
+\ProseParagraphBreak
+
+右乘 \(\gamma\in\Gamma\) 会置换这些右陪集。记 \(A_i\gamma=\gamma_i A_{\sigma(i)}\)，其中 \(\gamma_i\in\Gamma\)。由于积分与路径无关，从 \(A_i z_0\) 到 \(A_i\gamma z_0\) 时可改走依次经过 \(z_0,\gamma_i z_0\) 的路径。记 \(u_i=\int_{z_0}^{A_i z_0}\omega_f\)，并省略系数作用中的对称幂记号，三段分别贡献
+\[
+        -A_i^\iota u_i,\qquad A_i^\iota b_f(\gamma_i),
+           \qquad \gamma A_{\sigma(i)}^\iota u_{\sigma(i)} .
+\]
+最后一项用到 \(A_i^\iota\gamma_i=\gamma A_{\sigma(i)}^\iota\)。对 \(i\) 求和后，首尾两项合为余边界 \((\gamma-1)\sum_i A_i^\iota u_i\)，故在上同调中只剩中间的迹和。这正是双陪集在群上同调上的作用\cite[命题~7.22、7.24]{Wiese-Computational-Arithmetic}。对固定行列式 \(t\) 的这些矩阵按双陪集求和，所得标量因子 \(t^{k-1}(cz+d)^{-k}\) 与第二卷定理--定义~25.1.2 中的规范一致，故周期同构与 \(T_t\) 的作用相容。
+
+\ProseParagraphBreak
+
+例如对素数 \(p\nmid N\)，取 \(A=\operatorname{diag}(1,p)\)。第二卷引理~25.1.1 给出的三角代表 \(A_i\) 是 \(\operatorname{diag}(p,1)\) 和 \(\left(\begin{smallmatrix}1&b\\0&p\end{smallmatrix}\right)\)（\(0\le b<p\)）。它们都在 \(\Gamma A\Gamma\) 中。后一组只须将 \(A\) 右乘平移矩阵。对前一个，选整数 \(u,v\) 使 \(pv-Nu=1\)，则
+\[
+    A\begin{pmatrix}p&u\\N&v\end{pmatrix}
+       =\begin{pmatrix}1&u\\N&pv\end{pmatrix}
+          \begin{pmatrix}p&0\\0&1\end{pmatrix},
+\]
+两侧的非对角因子都属于 \(\Gamma\)。故各项的标量系数之和是
+\[
+          p^{k-1}f(pz)+\frac1p\sum_{b=0}^{p-1} f((z+b)/p).
+\]
+这就是第二卷式~(25.2) 在 \(n=p\)、特征平凡时的算子。反全纯形式上的公式取其复共轭即可。在权十二、层一时，\(S_{12}\) 由判别式形式 \(\Delta=q-24q^2+\cdots\) 张成，故此处的对称十次幂系数抛物上同调为二维。按归一化本征形式的一次系数计算，\(T_2\) 在全纯直线上乘以 \(-24\)，在反全纯直线上乘以它的共轭，仍为 \(-24\)。
+
+\ProseParagraphBreak
+
+最后，由于 \(V_m\) 在实数上有定义，对余圈的值逐项作复共轭给出上同调的实结构。按周期积分的公式，这个反线性对合把 \((f,\bar g)\) 送到 \((g,\bar f)\)。因此实系数抛物上同调由 \((f,\bar f)\) 这样的元素表示，相应的实余圈为 \(b_f+\overline{b_f}=2\operatorname{Re}b_f\)。这项比较发生在复模曲线上，使用的是路径积分。在好素数处考察整模型的特殊纤维时，同一个 Hecke 对应还有一个与 Frobenius 有关的同余关系，需要另外研究对应的约化。

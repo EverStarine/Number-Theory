@@ -1,0 +1,142 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 12.3 指数和的导数估计
+% 纲要位置：数论计划纲要.md，第 1790 行。
+
+\section{指数和的导数估计}
+\label{n2:sec:1203}
+
+估计指数和时，光看相位变化得快不够。例如对任意整数 \(m\)，即使 \(m\) 很大，\(e(mn)\) 在每个整数 \(n\) 处仍等于 \(1\)。因为 \(e(t)\) 的周期是 \(1\)，决定相邻两项是否同向的是 \(f(n+1)-f(n)\) 与最近整数的距离。
+
+\ProseParagraphBreak
+
+如果相位来自连续可微函数 \(f\)，相邻整数间的相位差就是 \(f'\) 在 \([n,n+1]\) 上的积分。若导数单调，始终在相邻两个整数之间，且离两端都有一定距离，就能将这个距离转化为和的上界。当导数穿过整数时，则用二阶导数估计 \(f'\) 停留在整数附近的区间有多长。下文对有界区间 \(I\) 记
+\[
+ S(f;I)=\sum_{n\in I\cap\mathbb Z}e(f(n)),\qquad e(t)=\exp(2\pi i t).
+\]
+区间只在所含的整数上参与求和，因此也允许半开区间。
+
+% 纲要位置：数论计划纲要.md，第 1792 行。
+\subsection{一阶导数检验}
+\label{n2:subsec:1203:01}
+
+设 \(f'\) 在一个区间上连续，且它到最近整数的距离 \(\lVert f'(t)\rVert\) 始终不小于 \(\delta>0\)。由连续性，\(f'\) 的全部取值落在同一个 \([m+\delta,m+1-\delta]\) 中。减去线性函数 \(mt\) 不改变整数点上的指数值。若 \(f'\) 还单调，就能把相邻相位之差造成的抵消累加起来。这一估计称为\term[KusminLandauyinli]{Kusmin--Landau 引理}[Kusmin--Landau lemma]\footnote{库兹明（\OriginalName{Родион Осиевич Кузьмин}，Rodion Osievich Kuzmin，1891--1949），苏联数学家，研究了连分数的分布与指数和。}。
+
+\begin{lemma}[Kusmin--Landau]\label{n2:lem:kusmin-landau}
+ 设 \(I\) 是有界区间，实函数 \(f\) 在其闭包上连续可微。若 \(f'\) 单调，且对某个 \(0<\delta\le 1/2\) 及一切 \(t\in I\) 有 \(\lVert f'(t)\rVert\ge\delta\)，则
+ \begin{equation}\label{n2:eq:first-derivative-cot}
+   |S(f;I)|\le\cot(\pi\delta/2)\le \frac{2}{\pi\delta}.
+ \end{equation}
+\end{lemma}
+\begin{proof}
+ 若 \(I\) 至多含一个整数，因 \(\cot(\pi\delta/2)\ge1\)，结论成立。现设 \(I\) 所含整数从 \(A\) 到 \(B\)，其中 \(A<B\)。取上述整数 \(m\)，记 \(z_n=e(f(n))\) 及
+ \[
+  u_n=f(n+1)-f(n)-m=\int_n^{n+1}(f'(t)-m)\,\mathrm dt
+       \qquad(A\le n<B).
+ \]
+ 这些 \(u_n\) 均在 \([\delta,1-\delta]\) 中，且随 \(n\) 单调，因为积分区间只是逐个向右平移。置 \(c(u)=(1-e(u))^{-1}=\tfrac12+\tfrac i2\cot(\pi u)\)，\(c_n=c(u_n)\)。对 \(n=A,\ldots,B-1\) 将 \(z_n=c_n(z_n-z_{n+1})\) 相加，再补上 \(z_B\)。收集各 \(z_n\) 的系数可得
+ \[
+ S(f;I)=c_Az_A+(1-c_{B-1})z_B+
+                \sum_{n=A+1}^{B-1}(c_n-c_{n-1})z_n .
+ \]
+ 因为 \(1-c(u)=\overline{c(u)}\)，两个端点系数的模都至多为 \(1/(2\sin(\pi\delta))\)。中间各差的实部为零，而 \(\cot(\pi u_n)\) 单调，故这些差的模相加等于首尾余切之差的绝对值的一半，至多为 \(\cot(\pi\delta)\)。合并端点项和中间项的上界，由 \((1+\cos v)/\sin v=\cot(v/2)\) 得第一式。第二式来自 \(0<v\le\pi/4\) 时 \(\tan v\ge v\)。差分为单调数列时的同一常数见\cite[引理~2(a)，第~4~页]{Arias-Kuzmin-Landau}。
+\end{proof}
+
+\begin{example}\label{n2:exm:derivative-near-integer}
+ 固定 \(m\in\mathbb Z\)，取正整数 \(N\)。在 \(1\le n\le N\) 上，取斜率为 \(m+1/(4N)\) 的线性相位。相邻项的比为 \(e(1/(4N))\)，几何求和给出
+ \[
+  \left|\sum_{n=1}^N e\!\left(\left(m+\frac1{4N}\right)n\right)\right|
+    =\frac{\sin(\pi/4)}{\sin(\pi/(4N))}
+    \sim\frac{2\sqrt2}{\pi}N .
+ \]
+ 此时 \(\delta^{-1}=4N\)，扣除每步中的整数圈后，整个区间只转过约四分之一圈。若将斜率改为固定的 \(m+1/4\)，每四个连续项的和为零。计算从第一项起的部分和时，去掉这些完整的四项组，至多剩下三个连续项，其和的模至多为 \(\sqrt2\)。两段和的长度同为 \(N\)。斜率距整数为 \(1/4\) 时，部分和的上界与 \(N\) 无关；若距离缩至 \(1/(4N)\)，各项集中在四分之一圆弧内，就不再有这样的常数上界。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1793 行。
+\subsection{二阶导数检验}
+\label{n2:subsec:1203:02}
+
+若 \(f'(t_0)=m\in\mathbb Z\)，则 \(t_0\) 是相位 \(f(t)-mt\) 的驻点。附近的斜率离整数太近，一阶检验给出的界随距离缩小而变大。若 \(|f''|\) 有正下界，\(f'\) 不能在某个整数附近停留太久。这样可以对斜率靠近整数的短段直接计数，在其余各段仍用一阶检验。
+
+\begin{theorem}[二阶导数检验]\label{n2:thm:second-derivative-sum}
+ 设有界区间 \(I\) 的长度为 \(L\)，实函数 \(f\) 在其闭包上二阶连续可微，且对某些 \(\lambda>0,\ A\ge1\)，有 \(\lambda\le |f''(t)|\le A\lambda\)（\(t\in I\)）。则
+ \begin{equation}\label{n2:eq:second-derivative-sum}
+  |S(f;I)|\ll A L\sqrt{\lambda}+\lambda^{-1/2}+1,
+ \end{equation}
+ 其中隐常数是绝对常数。当 \(L\ge1\) 时可略去末项 \(1\)。
+\end{theorem}
+\begin{proof}
+ 若 \(\lambda\ge1/16\)，直接数项所得的 \(L+1\) 已被右边控制。设 \(0<\lambda<1/16\)，取 \(\delta=\sqrt{\lambda}\)。由 \(f''\) 连续且不为零，它在 \(I\) 上同号。于是 \(f'\) 严格单调，且其值域的长度 \(D\) 至多为 \(A\lambda L\)。
+
+ 在斜率轴上，把整数 \(m\) 周围的 \([m-\delta,m+\delta]\) 和夹在相邻两邻域之间的 \((m+\delta,m+1-\delta)\) 分开。将这些区间拉回到原变量 \(t\)，因 \(f'\) 严格单调，所得仍是互不重叠的区间。两类斜率小段在轴上都按步长 \(1\) 排列，各自至多有 \(D+3\) 段与 \(f'(I)\) 相交。对整数邻域的原像，\(|f'(v)-f'(u)|\ge\lambda|v-u|\) 将其长度限制在 \(2\delta/\lambda\) 内，故每段至多有 \(1+2\delta/\lambda\) 个整数。对空隙的原像，包括可能截短的首末段，\cref{n2:lem:kusmin-landau}给出 \(O(1/\delta)\) 的界。因此
+ \[
+  |S(f;I)|\ll (1+A\lambda L)
+      \bigl(1+\delta/\lambda+1/\delta\bigr).
+ \]
+ 代入 \(\delta=\sqrt\lambda\)，即得式\eqref{n2:eq:second-derivative-sum}。当 \(L\ge1\) 时，\(L\sqrt\lambda+\lambda^{-1/2}\ge2\sqrt L\)，足以吸收常数项。
+\end{proof}
+
+二阶导数检验中的 \(\lambda^{-1/2}\) 有时就是原和的量级。取 \(f(t)=(t-M)^2/(2Q)+mt\)，其中 \(M,m\in\mathbb Z\)，\(Q\ge4\) 为整数。此时 \(f'(M)=m\)，而二阶导数恒为 \(1/Q\)。要使减去 \(mn\) 后的相位至多为 \(1/8\)，只须限制 \(0\le n-M\le\sqrt Q/2\)。于是这段的每一项实部都不小于 \(1/\sqrt2\)，而项数与 \(\sqrt Q\) 同阶，故和的模也与 \(\sqrt Q=\lambda^{-1/2}\) 同阶。
+
+% 纲要位置：数论计划纲要.md，第 1794 行。
+\subsection{退化点附近的指数和}
+\label{n2:subsec:1203:03}
+
+若 \(f''\) 在一点消失，就无法在整个区间上给出 \(|f''|\) 的正下界。考虑 \(f(t)=mt+\eta(t-\xi)^r\)，其中 \(m\in\mathbb Z\)，\(r\ge3\) 为整数，\(\xi,\eta\in\mathbb R\) 且 \(\eta\ne0\)。在整数点上，\(mt\) 不改变指数值。从 \(\xi\) 到距离 \(R\) 处，其余相位改变量的绝对值为 \(|\eta|R^r\)。取 \(R=|\eta|^{-1/r}\) 使这个量为 \(1\)。在内侧直接数项，外侧则利用 \(|f''(t)|=r(r-1)|\eta|\,|t-\xi|^{r-2}\)，按到 \(\xi\) 的距离分段作二阶检验。
+
+\begin{proposition}\label{n2:prop:finite-type-subintervals}
+ 设 \(r\ge3\) 为整数，\(0<\rho\le1,\ X\ge1,\ \xi\in\mathbb R\)。实函数 \(f\) 在 \([\xi-X,\xi+X]\) 上二阶连续可微，并且对 \(0<|t-\xi|\le X\) 有
+ \[
+   c\rho|t-\xi|^{r-2}\le |f''(t)|\le C\rho|t-\xi|^{r-2},
+   \qquad 0<c\le C .
+ \]
+ 则该区间的每个子区间 \(I\) 都满足
+ \begin{equation}\label{n2:eq:finite-type-subintervals}
+     |S(f;I)|\ll_{r,c,C}\sqrt\rho\, X^{r/2}+\rho^{-1/r}.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 取 \(R=\rho^{-1/r}\ge1\)，使 \(\rho R^r=1\)。在 \(|t-\xi|\le R\) 上至多有 \(2R+1\) 个整数。若 \(X\le R\)，这一界已足够。否则将左右两侧分别按 \(U<|t-\xi|\le2U\) 分段，其中 \(U=2^jR<X,\ j\ge0\)，每段再与 \(I\) 及原区间相交。留下的各段长至多为 \(U\)，在段内取 \(\lambda=c\rho U^{r-2}\)，则 \(|f''|/\lambda\) 介于 \(1\) 与 \(2^{r-2}C/c\) 之间。\cref{n2:thm:second-derivative-sum}给出
+ \[
+  |S(f;I\cap\{U<\pm(t-\xi)\le2U\})|
+     \ll_{r,c,C}\sqrt{\rho}\,U^{r/2}
+           +\rho^{-1/2}U^{-(r-2)/2}+1 .
+ \]
+ 因 \(U\ge R\)，第一项至少为 \(1\)。沿 \(U=R,2R,\ldots\) 求和，递增的幂按几何级数估计为 \(O_r(\sqrt\rho\,X^{r/2})\)，递减的幂由首项控制，得 \(O_r(\rho^{-1/2}R^{-(r-2)/2})=O_r(R)\)。加上最内段的贡献即得结论。
+\end{proof}
+
+\begin{example}\label{n2:exm:cubic-flat-center}
+ 在 \(0\le t\le N\) 取 \(f(t)=t^3/(12N^2)\)，其中 \(N\ge1\) 为整数。它在 \(0\) 的一阶、二阶导数都为零。将同一个多项式延伸到 \([-N,N]\)，有 \(|f''(t)|=|t|/(2N^2)\)。在\cref{n2:prop:finite-type-subintervals}中取 \(r=3,\ X=N,\ \rho=N^{-2},\ c=C=1/2\)，得到
+ \[
+   \max_{1\le M\le N}\left|\sum_{n=1}^M e\!\left(\frac{n^3}{12N^2}\right)\right|
+        \ll N^{1/2}+N^{2/3}\ll N^{2/3}.
+ \]
+ 取 \(M=\lfloor N^{2/3}\rfloor\) 时，和中相位均在 \([0,1/12]\)，每项的实部至少为 \(\cos(\pi/6)=\sqrt3/2\)。因此这个最大值确有 \(N^{2/3}\) 的量级。在这个例子中，相位在原点附近变化很慢，开头就有这么多项集中在同一段短弧内。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1795 行。
+\subsection{分段与加权求和}
+\label{n2:subsec:1203:04}
+
+在整数点处分区时，可约定每个内部分点归入其左侧区间。若将一个闭区间分成 \(J\) 个闭区间并分别求和，恢复原和须减去被重复计入的内部整数端点，其模之和至多为 \(J-1\)。当 \(J\) 随求和长度增长时，重复计入端点造成的误差以及各段的估计都要加在一起。
+
+\begin{example}\label{n2:exm:derivative-many-turns}
+ 取 \(f(t)=t/2+\cos(\pi t)/(8\pi)\)。虽然处处有 \(3/8\le f'(t)\le5/8\)，但 \(f'(t)=1/2-\sin(\pi t)/8\) 在每个 \(k+1/2\)（\(k\in\mathbb Z\)）处改变单调方向。在数列 \(e(f(n))\) 中，偶数项的值为 \(\exp(i/4)\)，奇数项的值为 \(-\exp(-i/4)\)。于是对正整数 \(K\)，
+ \[
+    \sum_{n=1}^{2K}e(f(n))=2iK\sin(1/4).
+ \]
+ 左边的模随 \(K\) 线性增长，可见仅凭导数与整数保持距离，无法得到与区间长度无关的常数界。实际使用一阶检验时，须在每个单调段上分别估计。此例的段数与 \(K\) 同阶。
+\end{example}
+
+前面的导数检验也能在任意截短的区间上使用。若从同一起点算起的各个部分和的模都有同一个上界，就可通过部分求和估计带权和，只需再控制相邻权重之差与最后一个权重。
+\begin{proposition}\label{n2:prop:derivative-weighted}
+ 设 \(A\le B\) 为整数，\(f(n)\) 为实数，\(w_n\) 为复数（\(A\le n\le B\)）。若每个整数 \(M\in[A,B]\) 都有 \(\bigl|\sum_{n=A}^M e(f(n))\bigr|\le K\)，则
+ \[
+  \left|\sum_{n=A}^B w_n e(f(n))\right|
+       \le K\left(|w_B|+\sum_{n=A}^{B-1}|w_{n+1}-w_n|\right).
+ \]
+\end{proposition}
+\begin{proof}
+ 令 \(P_M=\sum_{n=A}^M e(f(n))\)，补上 \(P_{A-1}=0\)。将左边的和写成 \(\sum_{n=A}^B w_n(P_n-P_{n-1})\)，按 \(P_n\) 收集各项，得 \(w_BP_B+\sum_{n=A}^{B-1}(w_n-w_{n+1})P_n\)。取绝对值即得结论。
+\end{proof}
+
+例如 \(w_n=W((n-a)/H)\)，其中 \(a\in\mathbb R,\ H>0\)，\(W\) 是实轴上紧支撑的连续可微函数。相邻两项之差的模由 \(|W'|\) 在相应小区间上的积分控制，故括号内至多为 \(\|W\|_\infty+\int_{\mathbb R}|W'(u)|\,\mathrm du\)，与 \(a,H\) 均无关。这使我们可以平移或伸缩同一个窗口，并保留导数检验的统一常数。\hyperref[n2:sec:1204]{下一节}对光滑窗口直接作 Poisson 求和，每个整数斜率 \(m\) 会对应一个相位 \(f(t)-mt\) 的积分。

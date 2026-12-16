@@ -1,0 +1,108 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 20.2 模曲线的代数模型
+
+\section{模曲线的代数模型}
+\label{n3:sec:2002}
+
+令 \(X\) 为一条复椭圆曲线的 \(j\) 值。每选一个 \(N\) 阶循环子群，商曲线的 \(j\) 值就给出一个可能的 \(Y\)。以这些商曲线的 \(j\) 值为根，写出关于 \(Y\) 的首一多项式。若能证明其系数都在 \(\mathbb Z[X]\) 中，就可用这个方程在有理数域上构造模曲线。在特殊的 \(X\) 上，两个循环子群可能给出相同的 \(Y\)，还须用正规化分开平面模型上的支。
+
+\subsection{模多项式}
+\label{n3:subsec:2002:01}
+
+设 \(N\ge2\)，\(\tau\) 在上半平面 \(\mathfrak H\) 中，记 \(E_\tau=\mathbb C/(\mathbb Z\tau+\mathbb Z)\)。由 \(1/N\) 生成的子群 \(C\) 有 \(N\) 个元素。将商曲线的格 \(\mathbb Z\tau+\tfrac1N\mathbb Z\) 乘以 \(N\)，就得到 \(\mathbb Z N\tau+\mathbb Z\)，所以 \(j(E_\tau/C)=j(N\tau)\)。其余循环子群也能通过换格基得到。事实上，任一 \(N\) 阶点可写成 \((c\tau+d)/N\)，其中 \(\gcd(c,d,N)=1\)。故模 \(N\) 可把 \((c,d)\) 补成行列式一矩阵的底行。由\subsecref{n3:subsec:2002:03}将给出的提升方法，这个矩阵来自 \(\mathrm{SL}_2(\mathbb Z)\)。
+
+\begin{theoremdefinition}\label{n3:thm:cyclic-modular-polynomial}
+ 对每个整数 \(N\ge2\)，存在唯一一个关于 \(Y\) 首一的\term[moduoxiangshi]{模多项式}[modular polynomial] \(\Phi_N(X,Y)\in\mathbb Z[X,Y]\)。它在 \(X=j(\tau)\) 处满足
+ \[
+   \Phi_N(j(\tau),Y)=\prod_{C\subset E_\tau,\ C\ \text{循环},\ \#C=N}
+                     (Y-j(E_\tau/C)).
+ \]
+ 这里的 \(\tau\) 遍历上半平面。把 \(j(\tau)\) 和 \(j(N\tau)\) 都看成 \(\tau\) 的函数，则 \(\Phi_N(j(\tau),Y)\) 是 \(j(N\tau)\) 在 \(\mathbb C(j)\) 上的最小多项式，关于 \(Y\) 的次数为 \(N\prod_{p\mid N}(1+p^{-1})\)，且紧模曲线的亚纯函数域是
+ \(\mathbb C(X_0(N))=\mathbb C(j(\tau),j(N\tau))\)。
+\end{theoremdefinition}
+\begin{proof}
+ 先求映射 \(X_0(N)\to X(1)\) 的次数。对 \(N=p^e\)，在 \((\mathbb Z/p^e\mathbb Z)^2\) 中，至少有一个单位坐标的向量恰有 \(p^{2e}-p^{2e-2}\) 个。每个 \(p^e\) 阶循环子群有 \(\varphi(p^e)\) 个这样的生成元，故子群数为 \(p^{e-1}(p+1)\)。对不同素数幂，用中国剩余定理分别选择。一般的复椭圆曲线只有自同构 \(\pm1\)，两者均保持每个子群，所以所得乘积就是一般纤维的点数，记为 \(\psi(N)\)。在复数域上，这也是函数域扩张的次数。
+
+ 令 \(A=\left(\begin{smallmatrix}N&0\\0&1\end{smallmatrix}\right)\)，\(\Gamma=\mathrm{SL}_2(\mathbb Z)\)。要使 \(j(A\gamma\tau)=j(A\tau)\) 对所有 \(\tau\) 成立，充要条件是 \(A\gamma A^{-1}\in\Gamma\)。事实上，\(j\) 把 \(X(1)\) 同构地映到射影直线，所以相等意味着对每个 \(\tau\) 存在 \(\delta\in\Gamma\) 使 \(A\gamma\tau=\delta A\tau\)。两个不同的分式线性变换只在有限多个点取相同的值，而 \(\Gamma\) 可数，故必有一个 \(\delta\) 使两个变换恒同。比较行列式，两个矩阵只可能相差符号。计算 \(A\gamma A^{-1}\) 的左下元可知，上述条件恰是 \(\gamma\in\Gamma_0(N)\)。所以沿 \(\Gamma_0(N)\backslash\Gamma\) 的各个右陪集取代表时，\(j(N\gamma\tau)\) 取遍 \(\psi(N)\) 个不同的函数，正是各循环商的 \(j\) 不变量。任何一条系数在 \(\mathbb C(j)\) 中、以 \(j(N\tau)\) 为根的代数方程，在其中把 \(\tau\) 换成 \(\gamma\tau\)，便以这 \(\psi(N)\) 个函数为根。函数域扩张的次数已经等于 \(\psi(N)\)，于是乘积就是最小多项式，且 \(j(N\tau)\) 生成整个扩张。
+
+ 还要确定系数。上述乘积的各系数在 \(\mathfrak H\) 上全纯，在尖点至多有极点，又对 \(\Gamma\) 不变，因而是 \(j\) 的多项式。为了检验这些多项式的系数是否为整数，把各根写成 \(j((a\tau+b)/d)\)，其中
+ \[
+        ad=N,\qquad a,d>0,\qquad 0\le b<d,\qquad \gcd(a,b,d)=1 .
+ \]
+ 这是对 \(A\gamma\) 作行列式为一的整行变换所得的上三角标准形：先把第一列化为 \((a,0)^{\mathsf T}\)，再将右上元约化到模 \(d\) 的指定范围。反过来，把这样的矩阵化成 Smith 标准形\footnote{史密斯（Henry John Stephen Smith，1826--1883）研究了整数矩阵的初等因子和二次型。}，对角元就是 \(1,N\)，故确实出现：Smith 变换的两边若行列式都是 \(-1\)，可在对角矩阵的两侧同时用 \(\operatorname{diag}(-1,1)\)，把两边的行列式都改成一。标准形的唯一性保证每个矩阵只取一次。
+
+ 令 \(q=e^{2\pi i\tau}\)。用 \(j=q^{-1}+744+\cdots\) 的整数展开（见\cite[定理~4.22、6.1]{Milne-Modular-Functions-MF}），各根的 Laurent 展开均在 \(\mathbb Z[\zeta_N]((q^{1/N}))\) 中。把 \(\zeta_N\) 换成 \(\zeta_N^u\)，其中 \(\gcd(u,N)=1\)，只会将上列的 \(b\) 换成 \(ub\bmod d\)。因此乘积的各系数在展开中只有有理整数系数，且由 \(\tau\mapsto\tau+1\) 不变知只含 \(q\) 的整数次幂。如果其中一个系数写成 \(P(j)\)，其最高次项的系数就是其 Laurent 展开中最低次幂的系数。减去相应的整数倍 \(j^{\deg P}\)，逐次降低次数，便得到 \(P\in\mathbb Z[X]\)。
+\end{proof}
+
+\subsection{有理数域上的模曲线}
+\label{n3:subsec:2002:02}
+
+在 \(\mathbb Q\) 上取平面方程 \(\Phi_N(x,y)=0\)。由上一定理，它在 \(\mathbb C(x)\) 上也不可约。取平面曲线的射影闭包，再作正规化，所得就是函数域 \(\mathbb Q(x,y)\) 的光滑射影模型 \(X_0(N)_{\mathbb Q}\)。扩张到 \(\mathbb C\) 后，取 \(x=j(\tau)\)、\(y=j(N\tau)\)，两个函数生成同一函数域，因而确定了光滑射影曲线之间的同构。这里用到的是一维函数域的光滑射影模型在给定函数域同构下的唯一性，见\cite[第~7~节，第~95--96~页]{Milne-Modular-Functions-MF}。这样同时确定了从 \(X_0(N)_{\mathbb Q}\) 到 \(X(1)_{\mathbb Q}=\mathbb P^1_{\mathbb Q}\) 的两个映射，一个取原曲线的 \(j\) 值，一个取商曲线的 \(j\) 值。
+
+\ProseParagraphBreak
+
+为什么只给两条曲线的 \(j\) 值还可能分不清同源？例如取 \(E=\mathbb C/(\mathbb Z+i\mathbb Z)\)，它的自同态 \(2+i\) 和 \(2-i\) 的核都是五阶循环群。若两个核相同，两同源都从同一商曲线同构到 \(E\)，因而只相差 \(E\) 的一个自同构，即高斯整数单位 \(\pm1,\pm i\)。但这两个高斯整数不相伴，故核不同；且各个单位因乘法交换而保持每个核。这样得到 \(X_0(5)\) 上两个不同的点，它们在平面方程上都映到 \((1728,1728)\)。正规化保留了区分这两条同源所需的信息。
+
+\subsection{全级结构的分圆分量}
+\label{n3:subsec:2002:03}
+
+\hyperref[n3:sec:2001]{上一节}已说明，全级结构的有序基 \((P,Q)\) 具有本原的配对值 \(e_N(P,Q)\)，换基时这个值按行列式取幂。现在让配对值随着底概形变化。记 \(\Phi_N^{\mathrm{cyc}}(T)\) 为第 \(N\) 个分圆多项式。在 \(\mathbb Z[1/N]\) 上，有序基的配对值给出到底概形
+\[
+  \operatorname{Spec}\!\left(\mathbb Z[1/N,T]/(\Phi_N^{\mathrm{cyc}}(T))\right)
+       =\operatorname{Spec}\mathbb Z[1/N,\zeta_N]
+\]
+的结构映射。再将底环扩张到 \(\mathbb Z[1/N,\zeta_N]\)，每个本原根 \(\zeta_N^u\) 都能单独指定。事实上，\(T^N-1\) 在这个环上分裂，在每个根处导数都是单位；由导数的乘积表达式可知不同根之差均为单位。中国剩余定理遂把不同配对值分到两两不交的开闭部分。
+
+\ProseParagraphBreak
+
+为什么在复数域上每个部分恰是一个连通分量？具有同一配对值的两组基相差一个行列式为一的换基矩阵。这样的矩阵都能提升为 \(\mathrm{SL}_2(\mathbb Z)\) 中的格基变换：若其第一列为 \((a,c)^{\mathsf T}\)，则对每个 \(p\mid N\) 可选取 \(t\bmod p\) 使 \(a+tc\ne0\bmod p\)。由中国剩余定理，可用同一个整行变换使第一项成为模 \(N\) 的单位 \(v\)。此时用初等行、列变换可清去左下、右上两项，只剩 \(\operatorname{diag}(v,v^{-1})\)。这个对角矩阵仍是初等矩阵的积，因为
+\[
+ \begin{pmatrix}1&v\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-v^{-1}&1\end{pmatrix}
+ \begin{pmatrix}1&v\\0&1\end{pmatrix}
+ \begin{pmatrix}0&-1\\1&0\end{pmatrix}
+       =\begin{pmatrix}v&0\\0&v^{-1}\end{pmatrix}.
+\]
+左边每个因子均可用整系数行列式一矩阵提升，故右边的对角矩阵也可提升。在 \(E_\tau[N]\) 上从 \((\tau/N,1/N)\) 出发，其配对值随 \(\tau\) 连续变化，因而不变。先用一个固定矩阵把它调成指定的本原根。由刚证的满射性，改变格基就可得到同一配对值的所有有序基，保持有序基的条件恰是格基变换模 \(N\) 为恒等。因此固定配对值的开复模曲线由连通上半平面的商 \(\Gamma(N)\backslash\mathfrak H\) 给出，其中 \(\Gamma(N)\) 是模 \(N\) 约化的核。
+
+\ProseParagraphBreak
+
+例如在有理数域上可同时考察三级结构的所有有序基；固定 \(e_3(P,Q)=\zeta_3\) 的那一支则定义在 \(\mathbb Q(\zeta_3)\) 上。复共轭把它送到配对值为 \(\zeta_3^{-1}\) 的另一支。一般地，本原根分量在 \(\mathbb Q(\zeta_N)\) 上的模解释见\cite[定理~8.8]{Milne-Modular-Functions-MF}。这里说的是模空间的几何点。在 \(N\ge3\) 时，由\subsecref{n3:subsec:2001:05}所引的可表示性定理还可得到通用族。忘掉有序基，只保留 \(P\) 张成的循环子群，此操作本身与 Galois 作用相容，因而可以回到 \(\mathbb Q\) 上的循环级结构。
+
+\subsection{广义椭圆曲线与尖点}
+\label{n3:subsec:2002:04}
+
+补入尖点后，通向尖点的一族椭圆曲线可以退化。标准 \(m\) 边形由 \(m\) 条射影直线首尾相接而成，每条的零点与下一条的无穷远点粘合，\(m=1\) 时将同一直线上的这两点粘成结点。它的光滑部分为 \(\mathbb G_m\times\mathbb Z/m\mathbb Z\)，后一个因子记录分支。所谓\term[guangyituoyuanquxian]{广义椭圆曲线}[generalized elliptic curve]，是固有、平坦、有限呈示的曲线族，几何纤维为光滑连通的亏格一曲线或这样的多边形。还要求光滑部分带有交换群结构，其平移作用延拓到全曲线，并在多边形纤维上按循环次序轮转各分支。精确定义及这项平移条件见\cite[定义~2.1.1、2.1.3 及注~2.1.4]{Cesnavicius2017ModularDescription}。在退化纤维上保留级结构时，还须说明子群落在哪些分支上。例如要求一个有限子群作为除子是充足的，在多边形上就是要求它与每条几何分支都相交。
+
+\begin{example}\label{n3:ex:cusp-width-xzero}
+ 在 \(X_0(N)(\mathbb C)\) 的尖点 \(a/c\) 取互素整数 \(a,c\)，并选 \(\gamma\in\mathrm{SL}_2(\mathbb Z)\) 以 \((a,c)^{\mathsf T}\) 为第一列。将平移 \(T^h:\tau\mapsto\tau+h\) 共轭回这个尖点，\(\gamma T^h\gamma^{-1}\) 的左下元为 \(-hc^2\)。所以最小正周期为
+ \[
+               h=\frac{N}{\gcd(N,c^2)}.
+ \]
+ 在写成 \(\gamma\tau\) 的点附近，曲线上的参数为 \(q_h=e^{2\pi i\tau/h}\)。忘掉子群后，\(X(1)\) 尖点的参数 \(q=e^{2\pi i\tau}\) 拉回为 \(q_h^h\)，故该映射在这里的分歧指数为 \(h\)。特别地，\(X_0(p)\) 在 \(\infty\) 和 \(0\) 处的尖点宽度分别为一和 \(p\)。两处紧化都添加一个点，忘却映射的局部次数却不同。
+
+ 还可以由此辨认有理尖点 \(\infty\)。当 \(N\ge2\) 时，记 \(x=j(\tau)\)、\(y=j(N\tau)\)，令 \(g=\gcd(c,N)\)。矩阵 \(\operatorname{diag}(N,1)\gamma\) 第一列的最大公因数是 \(g\)，故化为上三角形后对角元为 \(g,N/g\)。由 \(j\) 展开的首项 \(q^{-1}\)，\(x,y\) 在该尖点的极点阶数分别为 \(h,hg^2/N\)。要使这两个数分别为 \(1,N\)，必须且只须 \(N\mid c\)，此时 \(\gamma\in\Gamma_0(N)\)，所取尖点就是 \(\infty\)。由于 \(x,y\) 都定义在 \(\mathbb Q\) 上，这个唯一的尖点也定义在 \(\mathbb Q\) 上。
+\end{example}
+
+\subsection{坏素数处的整模型}
+\label{n3:subsec:2002:05}
+
+在素数 \(p\mid N\) 处，有限平坦子群概形可能含有连通部分，凭几何点的个数已经数不出其秩。例如特征 \(p\) 下 \(\mu_p\) 的坐标环是 \(k[u]/((u-1)^p)\)，长度为 \(p\)，在代数闭包上却只有一个点。保留方程中的整数系数模 \(p\) 约化，也要分清约化的是哪一个模型。
+
+\begin{example}[Kronecker 同余]\label{n3:ex:kronecker-modular-congruence}
+ 若 \(N=p\) 为素数，前面列出的根是 \(j(p\tau)\) 和 \(j((\tau+b)/p)\)，其中 \(0\le b<p\)。在 \(\mathbb Z[\zeta_p]\) 中模掉 \(1-\zeta_p\)，剩余域为 \(\mathbb F_p\)。用 \(j(q)\) 表示 \(j\) 的 Laurent 级数，则第一项约化为 \(j(q)^p\)，后面 \(p\) 项全都约化为 \(j(q^{1/p})\)。利用特征 \(p\) 的二项式公式，后面 \(p\) 个线性因子的积便是 \(Y^p-j(q)\)。由于 \(j(q)\) 有一阶极点，非零的 \(\mathbb F_p\) 系数多项式代入 \(j(q)\) 不会为零。于是得出 Kronecker 同余式
+ \[
+        \Phi_p(X,Y)\equiv (Y-X^p)(Y^p-X)\pmod p .
+ \]
+ 平面模型上的这两条曲线分别是 Frobenius 的图和它的转置。要知道整模曲线上某个具体点的局部环，还须从平面模型回到正规化的整模型。
+\end{example}
+
+Deligne--Rapoport 的整紧化\nobreak\footnote{皮埃尔·德利涅（Pierre Deligne，1944 年生）研究了代数簇的上同调，证明了 Weil 猜想。米夏埃尔·拉波波特（Michael Rapoport，1948 年生）研究了模曲线和志村簇的整模型。}先在紧化的层一模叠 \(\mathcal X(1)\) 上进行正规化，所取的有限覆盖来自 \(\mathbb Z[1/N]\) 上的光滑椭圆曲线及其循环子群。这里的模叠同时保留各族及其同构，取粗模空间以后才得到概形。用 \(\mathcal X_0(N)\) 表示所得的叠，\(X_0(N)\) 表示其粗模空间。下述整模型定理采用\cite[定理~5.13(a)，第~6.1~节，命题~6.4(a)、(b) 及定理~6.7]{Cesnavicius2017ModularDescription}。对每个 \(N\)，精细化的广义椭圆曲线模问题给出的正是 \(\mathcal X_0(N)\)；它是正则的 Deligne--Mumford 叠\nobreak\footnote{芒福德（David Bryant Mumford，1937 年生）研究了代数曲面的分类与几何不变量理论，并与 Deligne 研究了稳定曲线的模问题。}，因而可用概形作平展图册，在各张图上检验正则性。
+
+\ProseParagraphBreak
+
+在概形一侧，\(X_0(N)\) 到 \(\mathbb P^1_{\mathbb Z}\) 的映射有限局部自由，\(X_0(N)\) 正规、射影且在 \(\mathbb Z[1/N]\) 上光滑。因为它正规且有限，泛纤维又具有上面求得的函数域，它正是 \(\mathbb P^1_{\mathbb Z}\) 在该函数域中的正规化。定理还保证粗模空间在尖点处正则；更一般地，删去坏特征中位于 \(j=0,1728\) 上方的闭点，余下的开集正则。
+
+\ProseParagraphBreak
+
+为什么尖点的模问题需要精细化？取 \(N=p^2\)，在复数域的标准 \(p\) 边形上，以 \((\zeta_{p^2},1)\) 生成循环子群。这个子群遍及所有分支。对每个 \(\xi\in\mu_p\)，映射 \((u,i)\mapsto(\xi^i u,i)\) 与群运算相容，且在每一分支上固定零点与无穷远点，故延拓为整个多边形的自同构。若 \(\xi=\zeta_{p^2}^{pk}\)，它把生成元送到原生成元的 \(1+pk\) 次幂，因而保持该子群。收缩不含单位元的分支以后，这些自同构却都诱导恒等映射。所以仅记录一个处处与分支相交的循环子群，会在此尖点保留额外的自同构。整紧化的模描述还记录在收缩前的多边形上怎样相容地恢复子群，详见\cite[第~1.2--1.4、5.10~节]{Cesnavicius2017ModularDescription}。两种模问题在这里的区别属于叠的层次；它们的粗模空间仍然相同，见该文命题~6.9。

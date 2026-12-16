@@ -1,0 +1,129 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 6.2 复椭圆曲线的统一化
+% 纲要位置：数论计划纲要.md，第 2994 行。
+
+\section{复椭圆曲线的统一化}
+\label{n3:sec:0602}
+
+把 \(\wp(z)\) 和 \(\wp'(z)\) 作为横、纵坐标，就可把复环面的点送到\hyperref[n3:sec:0601]{上一节}的三次曲线上。因为 \(\wp\) 是偶函数，\(z\) 和 \(-z\) 总给出同一个横坐标。如何用纵坐标区分这两个类？又怎样确认曲线上的每一点都能这样得到？下面先证明这个映射是群同构，再沿曲线上的闭路积分，找回给定复椭圆曲线的周期格。
+
+% 纲要位置：数论计划纲要.md，第 2996 行。
+\subsection{格对应的三次曲线}
+\label{n3:subsec:0602:01}
+
+对复格 \(\Lambda\)，以 \(E_\Lambda\) 记方程 \(Y^2=4X^3-g_2X-g_3\) 的射影闭包。\hyperref[n3:sec:0601]{上一节}已证判别式非零，故这是以 \(O=[0:1:0]\) 为原点的椭圆曲线。设 \([z]\) 是复数 \(z\) 在 \(\mathbb C/\Lambda\) 中的像。定义
+\begin{equation}\label{n3:eq:lattice-curve-map}
+ \Phi_\Lambda([z])=
+ \begin{cases}
+       [\wp(z):\wp'(z):1],&z\notin\Lambda,\\
+       O,&z\in\Lambda .
+ \end{cases}
+\end{equation}
+它在 \([0]\) 也全纯。事实上，将三个齐次坐标乘以 \(z^3\)，从级数可见，它们在 \(z=0\) 的值分别是 \(0,-2,0\)。
+
+\begin{proposition}\label{n3:prop:lattice-biholomorphic}
+ 式~\eqref{n3:eq:lattice-curve-map} 是从 \(\mathbb C/\Lambda\) 到 \(E_\Lambda(\mathbb C)\) 的双全纯映射。
+\end{proposition}
+\begin{proof}
+ 对每个 \(x\in\mathbb C\)，函数 \(\wp-x\) 的零点重数之和都是二。它是偶函数，故若 \(x\) 有一个不属于半周期类的原像 \([z]\)，两个原像恰为 \([z],[-z]\)。相应的纵坐标是 \(\pm\wp'(z)\)，这两个数不同，且已取尽 \(y^2=4x^3-g_2x-g_3\) 的两个根。在三个半周期 \([h_j]\) 处，\(\wp-e_j\) 有二重零点，每个 \(e_j\) 于是只有一个原像，对应于 \(y=0\)。最后，无穷远点只来自 \([0]\)。这样便逐点证明了双射。全纯双射的逆也全纯：在局部坐标中，若其首个非常数项的次数大于一，则附近的一般值会有多个原像；故每点处的一次项都不为零。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2997 行。
+\subsection{椭圆函数的加法公式}
+\label{n3:subsec:0602:02}
+
+先取一条非竖直线 \(Y=mX+b\)。在这条线上找三次曲线的交点，等价于找椭圆函数 \(F(z)=\wp'(z)-m\wp(z)-b\) 的零点。它只在 \([0]\) 有一个三阶极点。若三个零点按重数记为 \([u],[v],[w]\)，由\cref{n3:lem:lattice-divisor-sums}，\(u+v+w\in\Lambda\)。在三次曲线上，第三个交点取负即为前两点的和，而将 \(w\) 变为 \(-w\) 恰使纵坐标变号。因此
+\[
+          \Phi_\Lambda([u]+[v])=\Phi_\Lambda([u])+\Phi_\Lambda([v]).
+\]
+两点重合时取切线，零点的重数就是直线的交数，因为 \(\Phi_\Lambda\) 在局部是同构。竖直线的两个有限交点对应于 \([u],[-u]\)，它们的和为原点。这也处理了非零半周期处的竖直切线；有一点是原点时上述等式由定义满足。
+
+\ProseParagraphBreak
+
+当 \(\wp(u)\ne\wp(v)\) 且两点均非格点时，把直线方程代入 \(Y^2=4X^3-g_2X-g_3\)。三个横坐标之和为 \(m^2/4\)，用割线斜率代回便得
+\[
+ \wp(u+v)=-\wp(u)-\wp(v)
+      +\frac14\left(\frac{\wp'(u)-\wp'(v)}{\wp(u)-\wp(v)}\right)^2 .
+\]
+若两个点重合且 \(\wp'(u)\ne0\)，斜率改为 \(\wp''(u)/\wp'(u)\)。当 \(u+v\in\Lambda\) 时，和是无穷远点，在射影曲线上仍由群律确定。
+
+% 纲要位置：数论计划纲要.md，第 2998 行。
+\subsection{微分的周期格}
+\label{n3:subsec:0602:03}
+
+现在给定一条复椭圆曲线，怎样找出与它对应的格？设 \(E/\mathbb C\) 为椭圆曲线。由\cref{n3:thm:elliptic-weierstrass}，配方、平移横坐标及伸缩纵坐标后，可写成 \(y^2=4x^3-a x-b\)。取微分 \(\eta=\mathrm dx/y\)。在 \(y\ne0\) 的有限点，\(x\) 是局部坐标（以该点的坐标值为中心）；在 \(y=0\) 处，三次式的根简单，由 \(2y\,\mathrm dy=(12x^2-a)\,\mathrm dx\)，可改写为 \(\eta=2\,\mathrm dy/(12x^2-a)\)。在原点附近，\(x,y\) 分别有二阶、三阶极点，求导后 \(\mathrm dx\) 的系数恰有三阶极点。因此 \(\eta\) 处处全纯且没有零点。
+
+\ProseParagraphBreak
+
+光滑曲线 \(E(\mathbb C)\) 是紧连通的 Riemann 曲面。紧性来自它是复射影平面的闭子集。为看清连通性，在射影直线上除去三个根和无穷远点，横坐标在这个开集上给出二重覆盖。在一个单根附近，绕根一圈会把平方根的两个值互换。因此二重覆盖的两个局部层在这个开集上属于同一个连通分支。添回分歧点和无穷远点后，曲面仍然连通。沿 \(E(\mathbb C)\) 上以 \(O\) 为起终点的分段光滑闭路积分，得到加法子群
+\[
+        \Lambda_\eta=\left\{\int_\gamma\eta:
+                 \gamma\text{ 是以 }O\text{ 为基点的闭路}\right\}
+           \subset\mathbb C .
+\]
+拼接和反向行走分别对应相加和取负。下面证明这个群确为复格。把一条从 \(O\) 到 \(P\) 的路径换成另一条，积分之差就属于 \(\Lambda_\eta\)。
+
+\begin{theoremdefinition}\label{n3:lem:complex-period-cover}
+ 设 \(E:y^2=4x^3-ax-b\) 为光滑复椭圆曲线，\(\eta=\mathrm dx/y\)。存在满的全纯群同态 \(p:\mathbb C\to E(\mathbb C)\)，满足 \(p^*\eta=\mathrm dz\)。它是覆盖映射，核恰为 \(\Lambda_\eta\)，且该核由两个在 \(\mathbb R\) 上线性无关的复数生成。这个复格 \(\Lambda_\eta\) 称为 \(\eta\) 的\term[zhouqige]{周期格}[period lattice]。
+\end{theoremdefinition}
+\begin{proof}
+ 先说明 \(\eta\) 对平移不变。取原点的一个非零切向量 \(v\)，将它用平移 \(R\mapsto P+R\) 的微分搬到各点 \(P\)，得到处处非零的全纯向量场 \(v_P\)。全纯性来自\cref{n3:prop:elliptic-group-morphism}的加法态射。函数 \(P\mapsto\eta_P(v_P)\) 在紧连通曲面上全纯，是一个非零常数。平移把这组向量逐点相互对应，故也保持 \(\eta\)。若 \(m\) 表示加法，分别计算两个因子方向上的微分便有
+ \(m^*\eta=\operatorname{pr}_1^*\eta+\operatorname{pr}_2^*\eta\)。
+
+ 在 \(O\) 的小坐标圆盘上，积分 \(u(P)=\int_O^P\eta\) 有单值，因为全纯微分局部有原函数。\(\eta_O\ne0\)，故 \(u\) 在 \(O\) 附近有全纯逆 \(h\)，满足 \(h(0)=O\)。对足够小的 \(z,w\)，\(u(h(z)+h(w))-z-w\) 的微分为零，在 \((0,0)\) 处取零，故 \(h(z+w)=h(z)+h(w)\)。缩小以零为心的圆盘，可使这一等式在 \(z,w,z+w\) 都属于该盘时成立。
+
+ 为把局部映射 \(h\) 延拓到整个复平面，先把任意 \(z\) 等分为 \(n\) 段，取 \(n\) 足够大使 \(z/n\) 落入小圆盘。令 \(p(z)=[n]h(z/n)\)。若另一个正整数 \(m\) 也满足条件，可以把两种分割都细化为 \(mn\) 段。从 \(z/(mn)\) 累加到 \(z/n\) 时，每个中间和都在零点与 \(z/n\) 的线段上，故始终可以使用 \(h\) 的局部加法公式。于是 \(h(z/n)=[m]h(z/(mn))\)。同理 \(h(z/m)=[n]h(z/(mn))\)，所以两个定义相同。
+
+ 对 \(z\) 的一个小邻域可以始终使用同一个 \(n\)，故 \(p\) 全纯。给定 \(z,w\) 时，对 \(z,w,z+w\) 取同一个足够大的分母，局部加法公式给出 \(p(z+w)=p(z)+p(w)\)。由于 \(p\) 在零点附近与 \(h\) 相同，其像是开子群。这个子群的各陪集也开，因而像又是闭的。曲面连通，所以像是整个 \(E(\mathbb C)\)。最后，\(p^*\eta=\mathrm dz\) 在零点附近成立，两边又都在平移下不变，因此处处成立。
+
+ 核 \(\Gamma\) 是离散闭子群，且 \(p\) 是局部双全纯映射。若小圆盘 \(D\) 上 \(p\) 单射，则 \(p^{-1}(p(D))\) 是所有 \(\lambda+D\)（\(\lambda\in\Gamma\)）的不交并，每个盘都与 \(p(D)\) 双全纯，故 \(p\) 是覆盖。从零点提升一条以 \(O\) 为基点的闭路，终点 \(\lambda\) 属于 \(\Gamma\)。因 \(p^*\eta=\mathrm dz\)，沿闭路的积分就是 \(\lambda\)。反过来，连接 \(0,\lambda\) 的线段投影成闭路，积分为 \(\lambda\)。这就证明 \(\Gamma=\Lambda_\eta\)。
+
+ 最后 \(\mathbb C/\Gamma\simeq E(\mathbb C)\) 紧。如果 \(\Gamma\) 包含在一条实直线内，沿其垂直方向的投影便给出从商空间到 \(\mathbb R\) 的连续满射，与紧性矛盾。由闭离散性，每个有界圆盘只含有限多个核点，故可取 \(\Gamma\) 中最短的非零向量 \(\omega_1\)，则 \(\Gamma\cap\mathbb R\omega_1=\mathbb Z\omega_1\)。取垂直于 \(\omega_1\) 的坐标 \(z\mapsto\operatorname{Im}(z/\omega_1)\)，则 \(\Gamma\) 在这个投影下的像也是离散的。否则可取非零投影趋于零，再减去 \(\omega_1\) 的适当整数倍，使原向量平行于 \(\omega_1\) 的分量有界，就得到有界集内无穷多个不同的核点，与闭离散性矛盾。这个非零离散实数群由其最小正元生成。取该生成元的原像 \(\omega_2\)，于是 \(\operatorname{Im}(\omega_2/\omega_1)>0\)。每个核点减去 \(\omega_2\) 的适当整数倍就落在 \(\mathbb Z\omega_1\) 中，故 \(\Gamma=\mathbb Z\omega_1+\mathbb Z\omega_2\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2999 行。
+\subsection{复统一化定理}
+\label{n3:subsec:0602:04}
+
+\begin{theorem}[复统一化定理]\label{n3:thm:complex-elliptic-uniformization}
+ 设 \(E:y^2=4x^3-ax-b\) 是光滑复椭圆曲线，\(\Lambda\) 是 \(\mathrm dx/y\) 的周期格。则 \(g_2(\Lambda)=a,\ g_3(\Lambda)=b\)，而 \(\Phi_\Lambda\) 是从 \(\mathbb C/\Lambda\) 到 \(E(\mathbb C)\) 的双全纯群同构。它的逆映射为
+ \[
+           P\longmapsto\int_O^P\frac{\mathrm dx}{y}\pmod{\Lambda}.
+ \]
+\end{theorem}
+\begin{proof}
+ 将一条从 \(O\) 到 \(P\) 的路径提升到 \(\mathbb C\)，指定提升的起点为 \(0\)，其终点就是积分值。故这个积分模格是\cref{n3:lem:complex-period-cover}所得商同构的逆。还要把 \(p\) 的坐标识别为先前的 \(\wp,\wp'\)。设 \(X=x\circ p,\ Y=y\circ p\)，则 \(X,Y\) 以 \(\Lambda\) 为周期，且 \(X'=Y\)，因为 \(p^*(\mathrm dx/y)=\mathrm dz\)。它们分别只在格点有二阶、三阶极点。\(p(-z)=-p(z)\)，故 \(X\) 为偶函数。在零点附近写 \(X=c z^{-2}+d+O(z^2)\)，其中 \(c\ne0\)。代入
+ \((X')^2=4X^3-aX-b\)，比较 \(z^{-6}\) 的系数得 \(c^2=c^3\)，故 \(c=1\)；再比较 \(z^{-4}\) 的系数得 \(12d=0\)。因此 \(X-\wp_\Lambda\) 处处全纯且在零点取零，故恒等于零。于是 \(Y=\wp_\Lambda'\)。将 \(X,Y\) 满足的方程与式~\eqref{n3:eq:wp-differential}相减，因 \(X\) 非常数，必有 \(a=g_2(\Lambda), b=g_3(\Lambda)\)。
+\end{proof}
+
+对一般复椭圆曲线，先化为上述短方程便可应用定理。若把微分换成 \(c\eta\)（\(c\in\mathbb C^\times\)），所有路径积分都同乘 \(c\)，故周期格变为 \(c\Lambda_\eta\)。反过来，对已由格构造的曲线，\(\Phi_\Lambda^*(\mathrm dX/Y)=\mathrm dz\)，因而这些积分恰好恢复原格。这一\term[futongyihua]{复统一化}[complex uniformization]可以对照 \cite[第三章第~3~节，命题~3.7、推论~3.9~及定理~3.10]{Milne2021EllipticCurves}。
+
+% 纲要位置：数论计划纲要.md，第 3000 行。
+\subsection{格之间的同源}
+\label{n3:subsec:0602:05}
+
+设 \(\Lambda,\Lambda'\) 是两个复格。若 \(c\in\mathbb C\) 满足 \(c\Lambda\subseteq\Lambda'\)，则 \(z\mapsto cz\) 诱导保原点的全纯映射 \(\mathbb C/\Lambda\to\mathbb C/\Lambda'\)。反过来，对任意保原点的全纯映射，先与 \(\mathbb C\to\mathbb C/\Lambda\) 复合。由单连通空间的覆盖提升性质，可将复合映射提升为整函数 \(H:\mathbb C\to\mathbb C\)，并取 \(H(0)=0\)。对任何 \(\lambda\in\Lambda\)，差 \(H(z+\lambda)-H(z)\) 取值于离散的 \(\Lambda'\)，故为常数。于是 \(H'\) 是全纯椭圆函数，只能为常数 \(c\)。由 \(H(0)=0\) 得 \(H(z)=cz\)，且 \(c\Lambda\subseteq\Lambda'\)。
+
+\ProseParagraphBreak
+
+当 \(c\ne0\) 时，这个映射满射，各处局部双全纯。核为 \(c^{-1}\Lambda'/\Lambda\)，经乘以 \(c\) 与 \(\Lambda'/c\Lambda\) 同构。两个格都具有秩二，指数有限，故覆盖次数为 \([\Lambda':c\Lambda]\)。次数为一恰好等价于 \(c\Lambda=\Lambda'\)。例如在正方格 \(\Lambda=\mathbb Z+i\mathbb Z\) 上，乘 \(1+i\) 的整数矩阵两列是 \((1,1)\) 和 \((-1,1)\)，故指数为二。其核恰由 \([0]\) 与 \([(1+i)/2]\) 组成，因为 \((1+i)^2/2=i\)。在\cref{n3:exm:square-lattice-periods}的三次曲线上，后一类就是二阶点 \((0,0)\)。
+
+% 纲要位置：数论计划纲要.md，第 3001 行。
+\subsection{解析映射的代数性}
+\label{n3:subsec:0602:06}
+
+最后核实由格的线性映射所得的同源具有代数公式。为此，先看任一关于 \(\Lambda\) 的偶椭圆函数 \(h\)。因 \(\wp\) 的纤维恰由 \(z,-z\) 的类组成，\(h\) 可以写成 \(\wp\) 的一个单值函数。在非分歧处取局部逆即可看出它亚纯。在半周期 \(u\) 处取 \(s=z-u\)，则 \(h(u+s)=h(u-s)\)，故其局部展开只含 \(s\) 的偶次幂；而 \(\wp(u+s)-\wp(u)\) 是 \(s^2\) 的全纯函数，关于 \(s^2\) 的一次项非零。在射影直线的无穷远点取坐标 \(1/X\)，它在 \([0]\) 附近的拉回 \(1/\wp(z)\) 是 \(z^2\) 的全纯函数，首项为 \(z^2\)。因此 \(h\) 下降为射影直线上的亚纯函数。减去各有限极点的主部以后，它是一个在无穷远处至多有极点的整函数，必为多项式，故 \(h\) 是 \(\wp\) 的有理函数。
+
+\ProseParagraphBreak
+
+对任意椭圆函数 \(f\)，它的偶部 \((f(z)+f(-z))/2\) 以及奇部除以 \(\wp'\) 所得的商都是偶椭圆函数。因此全体椭圆函数的域就是 \(\mathbb C(\wp,\wp')\)。当 \(c\ne0,\ c\Lambda\subseteq\Lambda'\) 时，\(\wp_{\Lambda'}(cz)\) 与 \(\wp'_{\Lambda'}(cz)\) 都属于这个域。在曲线坐标中，它们便是两个有理函数，给出上面全纯群同态的代数公式。由\secref{n3:sec:0403}的延拓性质，光滑射影曲线间的有理映射延拓为处处有定义的态射。它和原来的解析映射在坐标公式成立的稠密开集上相同，由连续性在整条曲线上也相同。由此得到一个复数域上的同源，其代数次数等于上面算出的指数，因为一般纤维有这么多个不同的点，且特征为零。
+
+\begin{example}[正方格的四阶自同构]\label{n3:exm:complex-cm-descent}
+ 取 \(c^4=g_2(\mathbb Z+i\mathbb Z)/4\)，则格 \(c(\mathbb Z+i\mathbb Z)\) 满足 \(g_2=4,\ g_3=0\)。它对应的三次方程在 \(x=X,\ y=Y/2\) 下就是 \(E:y^2=x^3-x\)。由 \(\wp(iz)=i^{-2}\wp(z)\)、\(\wp'(iz)=i^{-3}\wp'(z)\)，格上的乘 \(i\) 给出 \((x,y)\mapsto(-x,iy)\)，保持方程和无穷远点。复合两次得到 \((x,-y)\)，故这是一个四阶自同构。它的公式定义在 \(\mathbb Q(i)\) 上。复共轭将它变为 \((x,y)\mapsto(-x,-iy)\)，这两个态射在纵坐标函数上的拉回不同。如果原自同构定义在 \(\mathbb Q\) 上，复共轭就应固定它。因此曲线本身虽有有理系数，这个复解析自同构的定义域却不能从 \(\mathbb Q(i)\) 降到 \(\mathbb Q\)。
+\end{example}
+
+若方程系数是实数，复共轭保持曲线，实点恰是这项作用的固定点。此时 \(\eta=\mathrm dx/y\) 也由实系数给出，沿共轭路径的积分等于原积分的共轭，故 \(\overline{\Lambda_\eta}=\Lambda_\eta\)。在周期坐标中，实点恰对应于满足 \(z-\bar z\in\Lambda_\eta\) 的类。
+
+\begin{example}\label{n3:exm:real-elliptic-forms}
+ 考察实方程 \(E_-:y^2=x^3-x\) 与 \(E_+:y^2=x^3+x\)。在复数域中取 \(u^4=-1\)，则 \((x,y)\mapsto(u^2x,u^3y)\) 将 \(E_-\) 同构到 \(E_+\)。要看清实域上的差别，可直接求出两个右端各自非负的区间。对 \(E_-\)，它们是 \([-1,0]\) 与 \([1,\infty)\)；在每个区间的有限根处，两支平方根相接。第一个区间给出一个闭卵形，第二个区间的两支在无穷远点接合，给出另一个圆周。对 \(E_+\)，只有 \([0,\infty)\)，添上无穷远点便得到一个圆周。一般地，实光滑三次方程 \(y^2=f(x)\) 的右端若为正首项三次式，有三个实根时实点有两个连通分支，只有一个实根时有一个分支。因实同构会诱导实点集的同胚，这两条曲线在实数域上不同构。
+\end{example}

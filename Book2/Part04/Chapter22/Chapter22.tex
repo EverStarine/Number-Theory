@@ -1,0 +1,136 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2144 行。
+
+\chapter[素因子个数的概率分布]{\mbox{素因子个数的}\allowbreak\mbox{概率分布}}
+\label{n2:ch:22}
+\BookChapterNumber{n2:ch:22}
+
+\begin{chapterabstract}
+ 在 \(1\) 到 \(N\) 中等可能地取一个整数，它通常有多少个素因子？分别数出各个素数的倍数，就能求出不同素因子个数的均值。再数两个整除条件同时成立的次数，可以用方差估计偏离均值的整数所占的比例。要确定标准化后的偏差落在一个区间内的比例，本章用小素数的整除条件计算高阶矩，再与独立随机变量的矩比较，证明极限分布是标准正态分布。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 把整除条件写成示性函数，算出指定素数整除或不整除一个随机整数的概率，并估计有限区间端点产生的误差。
+ \item 求素因子个数在不计重数和计重数时的均值与方差的主项，估计重复因子和大素因子的贡献。
+ \item 证明 Turán--Kubilius 不等式，并用它估计偏离 Hardy--Ramanujan 正常阶的整数个数。
+ \item 在各阶矩中找出正态矩的配对项，选择素数截断范围，证明 Erdős--Kac 定理。
+ \end{itemize}
+\end{learninggoals}
+
+若在 \(1,\ldots,N\) 中等可能地选一个整数，它平均有多少个不同的素因子？先取 \(N=30\)。含有三个不同素因子的最小正整数是 \(2\cdot3\cdot5=30\)，所以在这批数中，素因子个数恰好有零、一、二、三这四种可能。
+
+\ProseParagraphBreak
+
+只有 \(1\) 没有素因子，也只有 \(30=2\cdot3\cdot5\) 有三个。恰有一个不同素因子的数是十个素数和六个指数至少为二的素数幂 \(4,8,9,16,25,27\)。剩下的十二个整数各有两个。所以平均每个数有 \((16+2\cdot12+3)/30=43/30\) 个不同的素因子。若把 \(N\) 换成一百万，能否在不逐个分解整数的情况下算出这个平均值？
+
+\ProseParagraphBreak
+
+把要数的对象改成整除关系 \((p,n)\)，其中 \(p\) 为素数，\(1\le n\le N\)，且 \(p\mid n\)。例如 \(N=30\) 时，满足 \(2\mid n\) 的有十五个数，满足 \(3\mid n\) 的有十个，满足 \(5\mid n\) 的有六个。依次按素数统计倍数，仍得到 \(15+10+6+4+2+2+1+1+1+1=43\)。对任意 \(N\)，素数 \(p\) 的贡献除以 \(N\) 后接近 \(1/p\)，可以用\cref{n2:prop:pnt-reciprocal-sum}估计这些倒数的和。要判断单个整数的素因子个数通常离平均值多远，还得数哪些素因子会出现在同一个整数里。
+
+\input{Part04/Chapter22/Section2201}
+\input{Part04/Chapter22/Section2202}
+\input{Part04/Chapter22/Section2203}
+\input{Part04/Chapter22/Section2204}
+
+\begin{chaptersummary}
+ 无论每个素因子只计一次，还是按重数计入，在 \(1\le n\le N\) 上得到的均值与方差都是 \(L_N+O(1)\)，其中 \(L_N=\log\log N\)。Turán--Kubilius 不等式把二阶偏差的估计推广到一般可加函数，用的是各素数幂处函数值的加权平方和。应用到素因子个数后可知，对任意固定的 \(\varepsilon>0\)，满足 \(3\le n\le N\) 且素因子个数与 \(\log\log n\) 相差超过 \(\varepsilon\log\log n\) 的整数在 \([N]\) 中所占的比例趋于零。这就是 \(\log\log n\) 作为正常阶的含义。
+
+ \ProseParagraphBreak
+
+ 将素因子个数减去 \(L_N\)，以 \(\sqrt{L_N}\) 为单位衡量偏差，则可用标准正态分布求出落在任意固定区间里的极限比例。证明中先保留小素数，再把整除指标与独立模型逐项比较。在独立模型中，先将各个变量减去它的均值，再展开它们的和的幂。某个素数若只出现一次，整项的期望就是零。偶数阶矩的主项中，每个参与的素数恰占两个位置。选定的截断使整数计数中的取整误差加起来仍小，也让遗漏的大素因子在标准化后可以补回。重复素因子的平均贡献有界，除以 \(\sqrt{L_N}\) 后依概率趋于零，因此按重数计算也得到同一极限。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:2201:covariance}
+ 设 \(d,e\) 是固定正整数，在 \([N]\) 上令 \(I_d=\mathbf1_{\{d\mid n\}}\)、\(I_e=\mathbf1_{\{e\mid n\}}\)。求协方差 \(\mathbb E_N(I_dI_e)-\mathbb E_N I_d\,\mathbb E_N I_e\) 的极限。取 \(d=6,e=10\) 验证结果，并求出使这两个事件的极限概率相乘等于交集极限概率的充要条件。
+\end{exercise}
+\begin{solution}
+ 交集是 \(\operatorname{lcm}(d,e)\) 整除的事件，故其概率趋于 \(1/\operatorname{lcm}(d,e)\)。两个边缘概率分别趋于 \(1/d,1/e\)。利用 \(de=\gcd(d,e)\operatorname{lcm}(d,e)\)，相减得到极限 \((\gcd(d,e)-1)/(de)\)。在例中，交集由 \(30\) 的倍数组成，所得协方差极限为 \(1/30-1/60=1/60\)。极限协方差为零恰好等价于 \(d,e\) 互素。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2202:valuation}
+ 固定素数 \(p\) 与整数 \(m\ge1\)，在 \(1,\ldots,p^m\) 中均匀取 \(n\)。求 \(v_p(n)\) 的分布。让 \(m\to\infty\)，求其均值和方差的极限。
+\end{exercise}
+\begin{solution}
+ 对 \(0\le a<m\)，\(v_p(n)=a\) 的概率为 \(p^{-a}-p^{-a-1}\)，即在 \(p^a\) 的倍数中删去 \(p^{a+1}\) 的倍数。最后一个值 \(a=m\) 的概率为 \(p^{-m}\)，因为只有 \(n=p^m\) 能取到它。对 \(1\le j\le m\)，有 \(\mathbb P(v_p(n)\ge j)=p^{-j}\)。由 \(a=\sum_{j=1}^a1\) 和 \(a^2=\sum_{j=1}^a(2j-1)\)，两个矩的极限分别为
+ \[
+ \sum_{j\ge1}p^{-j}=\frac1{p-1},\qquad
+ \sum_{j\ge1}(2j-1)p^{-j}=\frac{p+1}{(p-1)^2}.
+ \]
+ 第二式可由几何级数求导得到。减去均值极限的平方，方差趋于 \(p/(p-1)^2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2202:repetitions}
+ 令 \(R(n)=\Omega(n)-\omega(n)\)。求 \(\lim_{N\to\infty}\mathbb E_N R\) 的一个收敛级数表达式，再求 \(\lim_{N\to\infty}\mathbb P_N(R>0)\)。为什么一旦用 \(\sqrt{\log\log N}\) 作除数，同一个差值就依概率趋于零？
+\end{exercise}
+\begin{solution}
+ 若 \(v_p(n)=b\ge2\)，\(p\) 在 \(\Omega(n)\) 中比在 \(\omega(n)\) 中多计 \(b-1\) 次。将这 \(b-1\) 次分别记给 \(p^2,\ldots,p^b\)，就有 \(R(n)=\sum_p\sum_{a\ge2}I_{p^a}(n)\)。对每项取期望，所得介于 \(0\) 与 \(p^{-a}\) 之间，并趋于 \(p^{-a}\)。这些上界可求和，因为 \(\sum_{a\ge2}p^{-a}=1/[p(p-1)]\)。因此可以交换极限与求和，所求均值趋于 \(\sum_p1/[p(p-1)]\)。而 \(R=0\) 恰好表示 \(n\) 无平方，由\cref{n2:thm:squarefree-density}，\(\mathbb P_N(R>0)\to 1-1/\zeta(2)\)。最后，对任意固定的 \(\eta>0\)，由非负性有
+ \(\mathbb P_N(R>\eta\sqrt{\log\log N})\le \mathbb E_NR/(\eta\sqrt{\log\log N})\to0\)。这里考察的阈值随 \(N\) 增长，因而与 \(R>0\) 的正极限概率相容。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2202:weighted-tail}
+ 改变每个素数的权重，令 \(g(n)=\sum_{p\mid n}p^{-1/2}\)，并令 \(g_y(n)\) 只保留 \(p\le y\) 的项。证明对所有 \(N\ge1,\ y\ge2\)，有 \(\mathbb E_N|g-g_y|^2\ll1/y\)，且 \(\mathbb E_Ng\to\sum_p p^{-3/2}\)。
+\end{exercise}
+\begin{solution}
+ 平方展开中，同一个素数的贡献至多为 \(p^{-1}\mathbb P_N(p\mid n)\le p^{-2}\)。两个不同素数的联合概率至多为 \(1/(pq)\)，故
+ \[
+ \mathbb E_N|g-g_y|^2
+ \le\sum_{p>y}p^{-2}+
+              \left(\sum_{p>y}p^{-3/2}\right)^2\ll y^{-1}.
+ \]
+ 最后的两个素数和可分别用所有大于 \(y\) 的整数的相应级数估计。固定 \(y\) 时，\(\mathbb E_Ng_y\to\sum_{p\le y}p^{-3/2}\)；而 Cauchy--Schwarz 不等式给出 \(\mathbb E_N|g-g_y|\ll y^{-1/2}\)。先让 \(N\to\infty\)，再让 \(y\to\infty\)，即得极限。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2203:prime-class}
+ 只数模 \(4\) 余 \(1\) 的不同素因子，将其个数记为 \(\omega_1(n)\)。用固定模数的等差数列素数定理和 Turán--Kubilius 不等式证明，在 \(1\le n\le N\) 中均匀选数时，\(\omega_1(n)/\log\log N\) 依概率趋于 \(1/2\)。
+\end{exercise}
+\begin{solution}
+ 记 \(\pi_1(t)=\#\{p\le t:p\equiv1\bmod4\}\)。由\cref{n2:thm:pnt-ap-fixed}，有 \(\pi_1(t)\sim t/(2\log t)\)。部分求和得
+ \[
+ \sum_{\substack{p\le N\\p\equiv1\bmod4}}\frac1p
+ =\frac{\pi_1(N)}N+\int_2^N\frac{\pi_1(t)}{t^2}\,\mathrm dt
+ =\tfrac12\log\log N+o(\log\log N).
+ \]
+ 最后一步可先固定一个充分大的下端点，使其后的相对误差小于任意预给的正数；固定区间的积分为常数。对强可加函数 \(f=\omega_1\)，\(f(p^a)\) 在 \(p\equiv1\bmod4\) 时等于一，其余为零。将它代入式~\eqref{n2:eq:tk-centre-scale}，在 \(A_f(N)\) 的一次幂部分，权 \((1-1/p)/p\) 与 \(1/p\) 的差的绝对值总和不超过 \(\sum_p p^{-2}\)。在 \(A_f(N)\) 和 \(B_f(N)^2\) 中，高次幂的贡献都不超过 \(\sum_p1/[p(p-1)]\)。因此 \(A_f(N)=(1/2+o(1))\log\log N\)，且 \(B_f(N)^2\ll\log\log N\)。用\cref{n2:thm:turan-kubilius}估计 \(f-A_f(N)\) 的二阶矩，可得 \((f-A_f(N))/\log\log N\) 的均方趋于零。由式~\eqref{n2:eq:2201:chebyshev}，这个商依概率趋于零，而 \(A_f(N)/\log\log N\to1/2\)，故结论成立。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2204:shrinking-window}
+ 设 \(h_N\ge0\) 且 \(h_N/\sqrt{\log\log N}\to0\)。证明 \(|\omega(n)-\log\log N|\le h_N\) 的整数在 \([N]\) 中所占的比例趋于零。如果半宽改成 \(c\sqrt{\log\log N}\)，其中 \(c>0\) 固定，这个比例的极限又是多少？
+\end{exercise}
+\begin{solution}
+ 记 \(L_N=\log\log N\)，\(Z_N=(\omega-L_N)/\sqrt{L_N}\)。给定 \(b>0\)，当 \(N\) 充分大时，第一问的事件包含在 \(-b<Z_N\le b\) 中。由\cref{n2:thm:erdos-kac}，后者的概率趋于 \(\Phi(b)-\Phi(-b)\)。让 \(b\downarrow0\)，上界趋于零。第二问所求是 \(\mathbb P_N(-c\le Z_N\le c)\)。它不小于 \(\mathbb P_N(-c<Z_N\le c)\)，且对任意 \(b>0\) 都不超过 \(\mathbb P_N(-c-b<Z_N\le c)\)。在两个界中先取极限，再由连续性令 \(b\downarrow0\)，得到 \(\Phi(c)-\Phi(-c)=2\Phi(c)-1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2204:conditional}
+ 固定正整数 \(q\)，只在 \([N]\) 中与 \(q\) 互素的整数里均匀取样。证明 \(\omega(n)\) 仍以 \(\log\log N\) 为中心、以 \(\sqrt{\log\log N}\) 为尺度依分布收敛到标准正态分布。
+\end{exercise}
+\begin{solution}
+ 先看固定 \(d\mid q\) 的倍数。写 \(n=dm\)，\(m\) 均匀取自 \([M]\)，其中 \(M=\lfloor N/d\rfloor\)。记 \(L_x=\log\log x\)。因为 \(\omega(m)\le\omega(dm)\le\omega(m)+\omega(d)\)，对 \(t\in\mathbb R\) 和 \(a_N=L_N+t\sqrt{L_N}\)，有
+ \[
+ \mathbb P_M(\omega(m)\le a_N-\omega(d))
+ \le\mathbb P_M(\omega(dm)\le a_N)
+ \le\mathbb P_M(\omega(m)\le a_N).
+ \]
+ 这里 \(L_M=L_N+o(1)\)，且 \(\sqrt{L_N/L_M}\to1\)。两端的阈值减去 \(L_M\) 再除以 \(\sqrt{L_M}\)，都趋于 \(t\)。以 \(t-h,t+h\) 夹住它们，应用\cref{n2:thm:erdos-kac}后令 \(h\downarrow0\)，可知中间的比例也趋于 \(\Phi(t)\)。所以在原来的 \([N]\) 中，同时满足 \(d\mid n\) 与 \(\omega(n)\le a_N\) 的比例趋于 \(\Phi(t)/d\)。
+
+ 用 \(\mathbf1_{\{(n,q)=1\}}=\sum_{d\mid(n,q)}\mu(d)\) 作容斥。所剩整数中满足阈值的个数除以 \(N\)，趋于 \(\Phi(t)\sum_{d\mid q}\mu(d)/d=\Phi(t)\varphi(q)/q\)。所有与 \(q\) 互素的整数所占比例趋于 \(\varphi(q)/q>0\)，两者相除即得条件分布的极限。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2204:log-divisors}
+ 设 \(\tau(n)\) 是正约数的个数。在本章关于 \(\log\tau(n)\) 的正常阶估计之上，求出其正态波动的尺度。证明
+ \[
+      \frac{\log\tau(n)-(\log2)\log\log N}
+           {(\log2)\sqrt{\log\log N}}
+ \]
+ 在 \([N]\) 上依分布收敛到标准正态分布。
+\end{optionalexercise}
+\begin{solution}
+ 每个 \(p^a\parallel n\) 对 \(\log\tau(n)\) 贡献 \(\log(a+1)\)。因为 \(2\le a+1\le2^a\)，这一贡献与 \(\log2\) 之差介于 \(0\) 与 \((a-1)\log2\) 之间。对所有精确整除 \(n\) 的素数幂求和，得到
+ \[
+    0\le\log\tau(n)-(\log2)\omega(n)
+       \le(\log2)(\Omega(n)-\omega(n)).
+ \]
+ 由\cref{n2:lem:2202:repeated}，右端的二阶矩有界。记 \(L_N=\log\log N\)。将 \(\log\tau(n)\) 和 \((\log2)\omega(n)\) 分别减去同一中心 \((\log2)L_N\)，再除以 \((\log2)\sqrt{L_N}\)。两者之差的均方为 \(O(1/L_N)\)，故差值依概率趋于零。后一项化为 \((\omega(n)-L_N)/\sqrt{L_N}\)，由 Erdős--Kac 定理和\cref{n2:lem:2201:perturbation}得到所求。
+\end{solution}

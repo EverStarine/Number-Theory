@@ -1,0 +1,101 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 17.4 Mordell–Weil 筛
+
+\section{Mordell--Weil 筛}
+\label{n3:sec:1704}
+
+若一个七进圆盘中只有一个积分零点，还须判断它是否有有理坐标。假设这个零点来自 \(P\in C(\mathbb Q)\)，固定有理基点 \(b\) 后，\([(P)-(b)]\) 在素数七处与其他好素数处的约化都来自同一个 Jacobi 簇有理点。选取点群的一个有限商，在每个素数处列出允许的类。若这些名单没有共同的类，就能排除该圆盘。
+
+\subsection{约化条件的交集}
+\label{n3:subsec:1704:01}
+
+设 \(C/\mathbb Q\) 为亏格为正的光滑射影几何整曲线，\(J\) 为其 Jacobi 簇。给定一个有理次数一除子 \(D\)，令 \(\iota(P)=[(P)-D]\)，记 \(G=J(\mathbb Q)\)。取有限个好素数构成集合 \(S\)，在这些素数处给曲线取光滑固有模型，给 Jacobi 簇取 Abel 概形作为模型，并假设 \(\iota\) 已延拓到模型间。给定 \(N\ge2\)，由\cref{n3:prop:curve-reduction-cosets}，每个 \(q\in S\) 都给出同态
+\[
+ \rho_q:G/NG\longrightarrow J(\mathbb F_q)/NJ(\mathbb F_q).
+\]
+记 \(I_q\) 为 \(C(\mathbb F_q)\) 经约化后的映射 \(\bar\iota\) 在右侧商群中的像。这些 \(I_q\) 都可在有限集上计算。可保留的整体类构成集合
+\begin{equation}\label{n3:eq:mw-sieve-intersection}
+        A(S,N)=\bigcap_{q\in S}\rho_q^{-1}(I_q)\ \subseteq\ G/NG .
+\end{equation}
+若 \(P\) 有有理坐标，则 \(\iota(P)\bmod NG\) 在每一项中。故交集为空即证 \(C(\mathbb Q)\) 为空。还可以只考察 \(C(\mathbb F_q)\) 的某一部分，例如限制在一个指定的剩余点。这时交集为空排除的是具有这些剩余条件的有理点。这种利用有限群约化同时检验整体类的方法称为\term[MordellWeilshai]{Mordell--Weil 筛}[Mordell--Weil sieve]。有限商的选择以及同局部积分结合的做法见\cite[第~2~节及第~4.4~节]{BruinStoll2010Sieve}。
+
+\subsection{有限指数子群的饱和性}
+\label{n3:subsec:1704:02}
+
+计算时往往已知 \(G\) 的秩，也找到了相同数目的独立点，而只掌握一个有限指数子群 \(H\subseteq G\)。计算解析积分和计算有限商对这个指数的要求不同。若 \(d=[G:H]\)，则 \(dG\subseteq H\)。取对数后可在 \(\mathbb Q_p\) 中除以 \(d\)，所以 \(H\) 的对数与 \(G\) 的对数张成同一空间。模 \(N\) 计算时，乘 \(d\) 未必可逆，直接用 \(H\) 可能会漏掉整体类。
+
+\begin{proposition}\label{n3:prop:sieve-saturation}
+ 设 \(G\) 为有限生成交换群，\(H\) 为有限指数子群。如果 \(\gcd([G:H],N)=1\)，自然映射 \(H/NH\to G/NG\) 是同构。要检验这一互素条件，只须对每个 \(\ell\mid N\) 的素数检验：若 \(Q\in G\) 且 \(\ell Q\in H\)，则 \(Q\in H\)。
+\end{proposition}
+\begin{proof}
+ 乘 \(N\) 在有限群 \(G/H\) 上是自同构。给定 \(Q\in G\)，其类可写成 \(NQ'+H\)，所以 \(Q-NQ'\in H\)，这证明满射。若 \(h=NQ\in H\)，则 \(N(Q+H)=0\)，故 \(Q\in H\)，因而 \(H\cap NG=NH\)，这又证明单射。最后，\(\ell\mid[G:H]\) 当且仅当有限交换群 \(G/H\) 中有一个 \(\ell\) 阶元素。这样的元素恰由 \(Q\notin H,\ \ell Q\in H\) 给出。
+\end{proof}
+
+对每个 \(Q\in G\)，若 \(\ell Q\in H\) 都能推出 \(Q\in H\)，就称 \(H\) 在 \(G\) 中是 \(\ell\)-饱和的。\secref{n3:sec:0804}曾用这一条件检验生成元。这里 \(G\) 含有全部有理挠点，检查时也须把它们计入。例如 \(G=\mathbb Z\)、\(H=2\mathbb Z\)、\(N=2\) 时，两群秩相同，但 \(H\) 在 \(G/2G\) 中只能代表零类。若筛条件恰好保留奇数类，用 \(H\) 作全部代表就会误判为空。若尚不能确定饱和性，可以改用一个已证包含所有可能像的较大集合来排除候选。这样至多多留一些待检验的类。
+
+\subsection{积分零点的约化}
+\label{n3:subsec:1704:03}
+
+固定计算积分的好素数 \(p\)。\secref{n3:sec:1702}、\secref{n3:sec:1703}的积分函数在所有有理点处为零。剔除没有零点的圆盘后，对每个留下的圆盘记录它所对应的剩余点 \(\bar P\)，以及盘内零点数的上界。将 \(p\) 加入 \(S\)，并在式~\eqref{n3:eq:mw-sieve-intersection} 的 \(p\) 项仅保留 \(\bar\iota(\bar P)\) 的类，就能分别检查这个圆盘与其他素数处的数据是否相容。
+
+\ProseParagraphBreak
+
+若同一圆盘中还有几个零点，可再按模 \(p^e\) 的坐标细分。记 \(R_e=\mathbb Z/p^e\mathbb Z\)，用曲线和 Jacobi 簇的整模型 \(\mathcal C,\mathcal J\)，把 \(\rho_p\) 换成
+\[
+       G/NG\longrightarrow\mathcal J(R_e)/N\mathcal J(R_e)
+\]
+并对 \(\mathcal C(R_e)\) 中指定的点检验同一条件。固定 \(N\) 时，细分未必能排除更多候选。例如，若 \(p\nmid N\)，约化 \(\mathcal J(R_e)\to\mathcal J(\mathbb F_p)\) 的核是有限 \(p\)-群，因为相邻两层间的核由形式群律的一次项给出，是 \(\mathbb F_p\) 上的加法向量群。乘 \(N\) 在这个核上可逆，所以同一剩余圆盘内的点在上述商群中仍有相同的像。
+
+\ProseParagraphBreak
+
+有时在 \(J\) 的一个商上就能完成筛选。设 \(\pi:C\to E\) 是定义在 \(\mathbb Q\) 上的非常值态射，\(E\) 为椭圆曲线，\(\pi\) 把基点 \(B\in C(\mathbb Q)\) 送到原点。由\subsecref{n3:subsec:1203:05}的泛性质，有同态 \(f:J\to E\) 使 \(\pi=f\circ j_B\)。在能把 \(\pi\) 延拓到光滑固有模型上的共同好素数处，可直接用 \(E(\mathbb Q)\) 的约化像筛选。
+
+\ProseParagraphBreak
+
+若 \(E(\mathbb Q)\) 只有挠点，取 \(E\) 上的非零不变微分 \(\eta\)。对共同的好素数 \(p\)，有
+\[
+       \log_E\circ f=\mathrm df_0\circ\log_J
+             \qquad\text{在 }J(\mathbb Q_p)\text{ 上}.
+\]
+事实上，两边都是在单位元附近解析的同态，微分同为 \(\mathrm df_0\)，由\cref{n3:lem:good-jacobian-log}证明末尾的唯一性论证即得相等。因此对 \(D\in J(\mathbb Q)\)，有
+\[
+      \langle f^*\eta,\log_J D\rangle
+        =\langle\eta,\log_E(f(D))\rangle=0.
+\]
+于是在曲线上得到湮灭微分 \(j_B^*f^*\eta=\pi^*\eta\)。由于 \(\pi\) 非常值且特征为零，微分的拉回是单射，故 \(\pi^*\eta\ne0\)。从 \(B\) 到 \(P\) 的积分就是 \(\langle\eta,\log_E(\pi(P))\rangle\)。
+
+\subsection{逐盘判定}
+\label{n3:subsec:1704:04}
+
+\begin{proposition}\label{n3:prop:chabauty-sieve-certificate}
+ 设 \(L\subseteq C(\mathbb Q)\) 是一份已将坐标代回方程并去重的有限点表。把 \(C(\mathbb Q_p)\) 分成有限多个互不相交的剩余圆盘或更小的同余类。假设对每一部分都已完成以下两种检验之一：由整体有限商的约化条件排除了该部分，或者证得该部分内有理点数的上界等于 \(L\) 中落在其中的点数。则 \(L=C(\mathbb Q)\)。
+\end{proposition}
+\begin{proof}
+ 任取 \(P\in C(\mathbb Q)\)，它在 \(\mathbb Q_p\) 上落入唯一的一部分。它来自一个整体类，故不可能落在被约化条件排除的部分。在其余每一部分，已验证的点互异且数目达到上界，不能再容纳 \(L\) 之外的有理点。因此 \(P\in L\)。
+\end{proof}
+
+零点数上界可用\hyperref[n3:sec:1703]{上一节}的圆盘估计，也可对细分后的收敛级数应用同一个系数判据。在有限精度下使用判据时，须能确定控制上界的某个系数确实非零，并对其后所有系数给出足够的赋值下界。单纯把级数截断，再数所得多项式的根，不能建立这个上界。还须把有理无穷远点计入各自所在圆盘的已知点数。
+
+\subsection{亏格二曲线的逐盘求点}
+\label{n3:subsec:1704:05}
+
+\begin{example}\label{n3:ex:chabauty-two-prime-certificate}
+ 求下列方程
+ \[
+             y^2=(x^2-9)(x^2-25)(x^2-41)
+ \]
+ 的光滑射影模型 \(C\) 上的全部有理点。六个几何根互异，故亏格为二。已经找到 \((\pm3,0),(\pm5,0)\) 和两个有理无穷远点。为了检验这六点是否齐全，先在 \(p=23\) 处计算，再在 \(q=7\) 处筛选。
+
+ 写 \(X=(x^2-25)/16,\ Y=y/64\)，代入可得 \(E:Y^2=X^3-X\)。这给出映射 \(\pi:C\to E\)。添入 \(x\) 只须开一次平方根，而换号 \(x\mapsto-x\) 保持 \(X,Y\) 不变，故 \(\deg\pi=2\)。两个无穷远点都映到 \(O\)。模 \(23\) 和模 \(7\) 时，\(9,25,41\) 都非零且两两不同，故两处的六次模型都光滑。在无穷远图 \(t=1/x,\ v=yt^3\) 上，\(t=0\) 对应 \(v=\pm1\)。这两处的约化也都光滑。所用映射在两个特征下约化为同一公式。事实上，在无穷远图上把椭圆曲线的像写成齐次坐标 \([4t(1-25t^2):v:64t^3]\)，代入 \(t=0,\ v=\pm1\) 均得原点 \([0:1:0]\)。
+
+ 由\cref{n3:exm:congruent-one-points}，整体群 \(E(\mathbb Q)\) 只有 \(O,(-1,0),(0,0),(1,0)\) 四个点。这四个点在上述两个奇素数处的约化各不相同。模 \(23\) 时，若像是后三点中的一个 \((X,0)\)，则原曲线约化点的坐标满足 \(y=0\) 和 \(x^2=16X+25\)。于是 \(x^2\) 分别等于 \(9,25,41\) 的剩余类。它们的平方根依次是 \(\pm3,\pm5,\pm8\)，共六个仿射圆盘。像落在 \(O\) 的还可能有两个无穷远圆盘。除此以外的圆盘一律排除。
+
+ 对这八个圆盘使用同一个微分
+ \[
+      \omega=\pi^*\frac{\mathrm dX}{2Y}
+                  =\frac{4x\,\mathrm dx}{y}.
+ \]
+ 由于所有整体像都是挠点，以映到 \(O\) 的一个无穷远点为基点所作的积分，在全部有理点处为零。在模 \(23\) 的六个仿射中心，以 \(y\) 作参数。记原方程右端为 \(f\)，则 \(\omega=8x\,\mathrm dy/f'(x)\)，系数在这六点均为单位。在两个无穷远中心有 \(\omega=-4\,\mathrm dt/v\)，系数也为单位。因此由\cref{n3:lem:coleman-disk-bound}，每个保留的圆盘至多有一个积分零点，因而也至多有一个有理点。四个已知仿射点分别约化到横坐标 \(\pm3,\pm5\)，两个无穷远点落在不同的无穷远圆盘，所以已有六个圆盘各找到一个点。
+
+ 余下两盘满足 \(x\equiv\pm8\pmod{23}\)。它们确实各有一个积分零点，因为 \(8^2\equiv41\pmod{23}\)，而 \(2\cdot8\) 是单位，可将这两个根分别提升为 \(x^2=41\) 的 \(23\) 进根，再令 \(y=0\)。这两个提升点都映到二阶点 \((1,0)\)，故积分为零。若盘中有有理点，它的像模 \(23\) 必须为 \((1,0)\)，因为 \(16X+25\equiv41\pmod{23}\) 只有 \(X\equiv1\) 这一解。四个 \(E(\mathbb Q)\) 中的点约化互异，故它的整体像也只能是 \((1,0)\)。然而模七时，\((1,0)\) 的原像要求 \(x^2\equiv41\equiv6\pmod7\)，而模七的平方只有 \(0,1,2,4\)。无穷远点也不映到 \((1,0)\)。故在模七处已经排除了这两个圆盘中出现有理点的可能，原来的六点就是 \(C(\mathbb Q)\) 的全部。
+\end{example}

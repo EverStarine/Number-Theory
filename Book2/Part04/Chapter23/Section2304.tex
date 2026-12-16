@@ -1,0 +1,144 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2204 至 2210 行。
+
+\section{连分数与逼近常数}
+\label{n2:sec:2304}
+
+取一个 \((0,1)\) 内的无理数 \(x\)。它的简单连分数以 \(a_0=0\) 开头，分号后的第一项 \(a_1\) 是 \(1/x\) 的整数部分，因此只须检查 \(x\) 是否在 \((1/2,1)\) 内，就知道第一位是否为 \(1\)。从 \(1/x\) 中减去这个整数部分，就得到去掉第一位以后剩下的数。反复进行同一操作，可以统计有多少位出现 \(1\)。若要找出哪些位对应的渐近分数特别精确，还须用已经读过的部分商来计算分母。
+
+\subsection{Gauss 映射的不变测度}
+\label{n2:subsec:2304:01}
+
+设 \(X=(0,1)\setminus\mathbb Q\)。沿用第一卷第~7.1.2~小节的无限连分数记号，对 \(x\in X\) 写 \(x=[0;a_1,a_2,\ldots]\)，其中 \(a_j\) 都是正整数。本节统计部分商时从 \(a_1\) 起算。把去掉这一项的操作写成函数，就得到\term[Gaussyingshe]{Gauss 映射}[Gauss map]
+\[
+ T(x)=\frac1x-\left\lfloor\frac1x\right\rfloor=[0;a_2,a_3,\ldots].
+\]
+若 \(T(x)=u\)，原来的第一个部分商是 \(k\)，则 \(x=1/(k+u)\)。因此 \(T\) 在每个区间 \((1/(k+1),1/k)\) 的无理点上都有逆分支 \(h_k(u)=1/(k+u)\)，而每个分支都以整个 \(X\) 为定义域。
+
+\ProseParagraphBreak
+
+在 \(X\) 上以 \(\lambda\) 记 Lebesgue 测度。考察变换 \(T\) 下分布怎样改变时，适合使用\term[Gausscedu]{Gauss 测度}[Gauss measure]
+\[
+    \mu(E)=\frac1{\log2}\int_E\frac{\mathrm dx}{1+x}.
+\]
+它是概率测度，且因 \(1/2<1/(1+x)<1\)，它的零测集恰好是 Lebesgue 零测集。若每个可测集与它的原像具有相同的测度，就称这个映射为\term[baocedu]{保测度映射}[measure-preserving map]。为核验 \(T\) 对 \(\mu\) 的这一性质，对任意非负可测函数 \(f\) 分支换元，得
+\[
+ \int_X f(Tx)\,\mathrm d\mu(x)
+ =\frac1{\log2}\int_X f(u)
+           \left(\sum_{k\ge1}\frac1{(k+u)(k+u+1)}\right)\mathrm du.
+\]
+第 \(k\) 个分支的因子来自两部分。逆分支的导数绝对值是 \((k+u)^{-2}\)，在 \(x=h_k(u)\) 处把它乘以密度中的 \(1/(1+x)\)，便得 \(1/[(k+u)(k+u+1)]\)。再拆成 \(1/(k+u)-1/(k+u+1)\)，相邻项抵消后只留下 \(1/(1+u)\)。取 \(f=\mathbf1_E\)，便知 \(\mu(T^{-1}E)=\mu(E)\)。
+
+\subsection{部分商的极限频率}
+\label{n2:subsec:2304:02}
+
+按 Gauss 测度选取起点，迭代一步后的分布仍是 Gauss 测度。现在要沿同一条轨道统计各个部分商出现多少次。假如空间可以分成两块，各有正测度，而几乎每条轨道始终留在出发的那一块，那么从其中一块出发就观察不到另一块。准确地说，在概率空间上，设 \(T\) 是保测度映射。如果凡是满足 \(\mu(E\mathbin{\triangle}T^{-1}E)=0\) 的可测集 \(E\) 都有 \(\mu(E)=0\) 或 \(1\)，就称 \(T\) 具有\term[bianlixing]{遍历性}[ergodicity]；这里 \(\triangle\) 表示对称差。
+
+\begin{proposition}\label{n2:prop:2304:gauss-ergodic}
+ Gauss 映射在概率空间 \((X,\mu)\) 上具有遍历性。
+\end{proposition}
+\begin{proof}
+ 固定前 \(n\) 个部分商 \(a_1,\ldots,a_n\)。具有这段开头的无理数组成一个去掉有理点的区间，称为\term[zhujilianfenshu]{连分数柱集}[continued fraction cylinder]，记为 \(C\)。设 \(p_j/q_j=[0;a_1,\ldots,a_j]\) 是第 \(j\) 个渐近分数，初值取 \(p_{-1}=1,q_{-1}=0,p_0=0,q_0=1\)。设 \(u=T^n x\)，从后往前依次添回这 \(n\) 个部分商，得到从 \(X\) 到 \(C\) 的逆分支
+ \[
+ h(u)=h_{a_1}\circ\cdots\circ h_{a_n}(u)
+     =\frac{p_n+p_{n-1}u}{q_n+q_{n-1}u},\qquad
+ |h'(u)|=\frac1{(q_n+q_{n-1}u)^2}.
+ \]
+ 第一个等式可由递推 \(q_j=a_jq_{j-1}+q_{j-2}\) 及 \(p_j\) 的同式归纳，第二个等式用了相邻渐近分数的行列式等于 \(\pm1\)。因 \(q_{n-1}\le q_n\)，导数绝对值介于 \(1/(4q_n^2)\) 和 \(1/q_n^2\) 之间。因此对每个可测的 \(F\subseteq X\)，有
+ \[
+    \frac{\lambda(h(F))}{\lambda(C)}
+       =\frac{\int_F |h'(u)|\,\mathrm du}{\int_X |h'(u)|\,\mathrm du}
+       \ge \tfrac14\lambda(F).
+ \]
+
+ 设 \(E\) 与 \(T^{-1}E\) 只相差一个零测集，令 \(F=X\setminus E\)。由于 \(T\) 保测度，零测集的原像仍为零测集。反复取原像便知 \(F\) 与 \(T^{-n}F\) 只相差一个零测集。第 \(n\) 层的柱集 \(C\) 上，\(T^n\) 的逆分支是 \(h\)，所以 \(C\cap T^{-n}F=h(F)\)。用刚证得的长度比可知，每个柱集都有至少 \(\lambda(F)/4\) 的比例属于 \(F\)。
+
+ 现在把这个比例下界推广到任意包含 \(E\) 的相对开集 \(O\subseteq X\)。在第 \(n\) 层，取所有完全包含于 \(O\) 的柱集。这些柱集互不相交。细分时，每个已取的柱集会拆成下一层的可数多个柱集，所以所取的并集随 \(n\) 增大而扩大。又由于 \(q_{j+2}\ge q_{j+1}+q_j\)，每个点所在的柱集直径至多为 \(1/q_n^2\) 并趋于零。因而 \(O\) 的每个点最终都会被取到。逐层相加再取极限，得到 \(\lambda(O\cap F)\ge\lambda(O)\lambda(F)/4\)。
+
+ 由 Lebesgue 测度的外正则性，可令 \(\lambda(O\setminus E)\) 任意小。左边恰是这个差集的测度，右边至少为 \(\lambda(E)\lambda(F)/4\)。故 \(\lambda(E)\lambda(F)=0\)。既然 \(\lambda,\mu\) 有相同的零测集，\(E\) 的 Gauss 测度便是 \(0\) 或 \(1\)。
+\end{proof}
+
+\term[Birkhoffzhudian]{Birkhoff 逐点遍历定理}[Birkhoff pointwise ergodic theorem]\footnote{乔治·戴维·伯克霍夫（George David Birkhoff，1884--1944），美国数学家，研究了动力系统与时间平均的收敛性。}断言，若 \(T\) 是概率空间上的保测度遍历变换，则对每个可积函数 \(f\)，轨道平均 \(N^{-1}\sum_{j=0}^{N-1} f(T^jx)\) 对几乎所有起点趋于 \(\int f\,\mathrm d\mu\)。这个一般定理采用\cite[定理~6.2.1]{Durrett-PTE5}。固定正整数 \(k\)，取 \(f\) 为区间 \((1/(k+1),1/k)\) 在 \(X\) 上的示性函数。因为 \(T^{j-1}x=[0;a_j,a_{j+1},\ldots]\)，故 \(f(T^{j-1}x)=1\) 当且仅当 \(a_j(x)=k\)。前一命题已验证遍历性，该示性函数有界，故对几乎所有 \(x\) 都有
+\begin{equation}\label{n2:eq:2304:digits}
+ \lim_{N\to\infty}\frac1N\#\{1\le j\le N:a_j(x)=k\}
+ =\frac1{\log2}\int_{1/(k+1)}^{1/k}\frac{\mathrm du}{1+u}
+ =\frac{\log\!\bigl((k+1)^2/[k(k+2)]\bigr)}{\log2}.
+\end{equation}
+对所有正整数 \(k\) 的例外集取可数并，仍然是零测集，因此这些结论对几乎所有 \(x\) 同时成立。例如部分商 \(1\) 的频率是 \(\log(4/3)/\log2\)。若所有部分商都是 \(1\)，轨道却始终停在同一个点；在这个起点，部分商 \(1\) 的出现频率为 \(1\)。
+
+\subsection{Markov 谱与 Lagrange 谱}
+\label{n2:subsec:2304:03}
+
+对无理数 \(x\)，记 \(\|t\|\) 为 \(t\) 到最近整数的距离。固定正整数 \(q\)，让 \(p\) 取遍整数，归一化误差 \(q^2|x-p/q|=q|qx-p|\) 的最小值是 \(q\|qx\|\)。以
+\[
+ c(x)=\liminf_{q\to\infty}q\|qx\|,\qquad
+ \ell(x)=\limsup_{q\to\infty}\frac1{q\|qx\|}
+\]
+分别记这个归一化误差的下极限及其倒数；约定 \(1/0=+\infty\)。所有无理数 \(x\) 的有限值 \(\ell(x)\) 组成\term[Lagrangepu]{Lagrange 谱}[Lagrange spectrum]\footnote{约瑟夫-路易·拉格朗日（Joseph-Louis Lagrange，1736--1813），研究了连分数、二元二次型和不定方程。}。加上一个整数不改变 \(\|qx\|\)，所以只需考虑 \(x\in X\)。
+
+\ProseParagraphBreak
+
+虽然 \(q_0\) 与 \(q_1\) 可能相等，但从 \(q_1\) 起分母严格递增且趋于无穷。给定 \(q\ge q_1\)，选择 \(n\ge1\) 使 \(q_n\le q<q_{n+1}\)。由第一卷定理~7.1.3（第二类最佳逼近），对每个整数 \(p\) 都有 \(|qx-p|\ge |q_nx-p_n|\)。当 \(q=q_n\) 时，可知 \(p_n\) 是 \(q_nx\) 的一个最近整数。对任意 \(q_n\le q<q_{n+1}\) 先使 \(p\) 取到最小误差，再乘 \(q\ge q_n\)，便有 \(q\|qx\|\ge q_n|q_nx-p_n|\)。所以每段分母范围的最小归一化误差在 \(q_n\) 处取到，计算 \(c(x)\) 和 \(\ell(x)\) 只须用渐近分数。将完全商 \(\alpha_{n+1}=[a_{n+1};a_{n+2},\ldots]\) 代入 \(x=(p_n\alpha_{n+1}+p_{n-1})/(q_n\alpha_{n+1}+q_{n-1})\)，然后用相邻渐近分数的行列式等于 \(\pm1\)，得到
+\begin{equation}\label{n2:eq:2304:perron}
+ \begin{aligned}
+ \frac1{q_n|q_nx-p_n|}
+ &=\alpha_{n+1}+\frac{q_{n-1}}{q_n}\\
+ &=[a_{n+1};a_{n+2},\ldots]+[0;a_n,a_{n-1},\ldots,a_1]\qquad(n\ge1).
+ \end{aligned}
+\end{equation}
+末项用到了 \(q_{n-1}/q_n=1/(a_n+q_{n-2}/q_{n-1})\)，一直递推到 \(q_0/q_1=1/a_1\)。
+
+\ProseParagraphBreak
+
+若把过去的部分商也向左无限延伸，就能沿两个方向移动观察位置。对任意双向正整数列 \(\mathbf b=(b_i)_{i\in\mathbb Z}\)，定义第 \(j\) 个位置的高度
+\[
+ H_j(\mathbf b)=[b_j;b_{j+1},b_{j+2},\ldots]+[0;b_{j-1},b_{j-2},\ldots].
+\]
+取 \(b_i=a_i\) 对 \(i\ge1\) 成立，在左端任意补项。则 \(H_{n+1}\) 与式~\eqref{n2:eq:2304:perron} 的误差趋于零：两个往左读的分数有相同的前 \(n\) 个部分商，有限分数是相应柱集的端点，柱集长度随 \(n\) 趋于零。这一长度估计对任取的部分商都成立，因为各部分商至少为一，分母递推至少按 Fibonacci 数增长。反之，每个双向列的正向部分商都给出一个无理数。由此，Lagrange 谱也就是所有有限的 \(\limsup_{j\to+\infty}H_j(\mathbf b)\) 所成的集合。
+
+\ProseParagraphBreak
+
+若取遍全部位置 \(j\in\mathbb Z\)，收集有限的 \(\sup_j H_j(\mathbf b)\)，就得到\term[Markovpu]{Markov 谱}[Markov spectrum]。这里采用 Perron 的双向连分数表示；它与经典定义中对不定二元二次型取极小值的对应见\cite[第~6--7~页第~2.3~节]{Matheus-Moreira-Spectra}。例如在全为 \(1\) 的双向列中只把 \(b_0\) 改为 \(4\)，则 \(H_0>4\)，而 \(j\ne0\) 时 \(b_j=1\)，故 \(H_j<3\)。于是 \(H_0\) 就是整列的最大值。但在 \(j\) 趋于正无穷时，这一项在反向分数中越来越远，所以高度趋于全为 \(1\) 时的值。一次较大的高度能影响整个轨道的上确界，未必改变远处的上极限。
+
+\subsection{部分商与逼近常数}
+\label{n2:subsec:2304:04}
+
+由第一卷定理~7.2.4（Lagrange 周期性定理），实二次无理数的部分商从某一项起按周期重复。设周期长为 \(s\)，令 \(n\) 只在模 \(s\) 的某个剩余类内增长。式~\eqref{n2:eq:2304:perron} 中，向右读的无限连分数从某处起就固定了；向左读的有限连分数则与反向周期列共有越来越多的开头部分商。由于共同开头越长，对应柱集的长度越小，后者收敛到按反向周期写成的无限连分数。在一个周期的 \(s\) 个位置上各算出这样的极限值，取最大值就是 \(\ell(x)\)。
+
+\begin{example}\label{n2:exm:2304:quadratic}
+ 设 \(m\ge1\) 为整数，取 \(x_m=[0;\overline m]\)。由 \(x_m=1/(m+x_m)\)，正根是 \(x_m=(\sqrt{m^2+4}-m)/2\)。正向完全商恒为 \(m+x_m\)，反向有限分数 \([0;m,\ldots,m]\) 则趋于 \(x_m\)，所以
+ \[
+    \ell(x_m)=m+2x_m=\sqrt{m^2+4},\qquad
+    c(x_m)=\frac1{\sqrt{m^2+4}} .
+ \]
+ 特别地，\((\sqrt5-1)/2\) 和 \(\sqrt2-1\) 的常数 \(c\) 分别为 \(1/\sqrt5\) 和 \(1/\sqrt8\)。对于全为 \(m\) 的双向列，每一位置的高度都等于 \(\sqrt{m^2+4}\)，故这些值也在 Markov 谱中。
+\end{example}
+
+\begin{theoremdefinition}\label{n2:cor:2304:bounded-digits}
+ 对无理数 \(x\in(0,1)\)，存在 \(b>0\) 使每个整数 \(q\ge1\) 都满足 \(q\|qx\|\ge b\)，当且仅当 \(x\) 的部分商有界。满足此条件的数称为\term[huaibijinshu]{坏逼近数}[badly approximable number]。
+\end{theoremdefinition}
+\begin{proof}
+ 式~\eqref{n2:eq:2304:perron} 的右边介于 \(a_{n+1}\) 与 \(a_{n+1}+2\) 之间。因此 \(\ell(x)<\infty\) 当且仅当部分商有界。若 \(\ell(x)<\infty\)，则 \(c(x)>0\)，所有充分大的 \(q\) 都满足 \(q\|qx\|\ge c(x)/2\)。余下有限多个 \(q\) 各给出一个正数，取其中最小值与 \(c(x)/2\) 中较小者即可。反过来，一致下界 \(b>0\) 立即给出 \(\ell(x)\le1/b\)。
+\end{proof}
+由式~\eqref{n2:eq:2304:digits}，几乎每个 \(x\) 的部分商序列中，每个正整数都有正的出现频率，因而序列无界。坏逼近数虽包含所有实二次无理数在 \((0,1)\) 中的代表，却只有零测度。
+
+\subsection{Ruban 的 \texorpdfstring{\(p\)}{p} 进连分数}
+\label{n2:subsec:2304:05}
+
+实连分数用通常的大小顺序取整数部分，使余数在 \([0,1)\) 内。若想把这一步照搬到 \(\mathbb Q_3\)，就得先给它一个与域运算相容的序。可是 \(1\) 是 \(y^2+2\) 模 \(3\) 的单根，由第一卷定理~10.3.1（Hensel 引理的单根形式）可提升为 \(\mathbb Q_3\) 中的根。在有序域中，\(-2<0\)，而非零平方恒为正，所以 \(\mathbb Q_3\) 上无法使用这样的序。下面改用 \(p\) 进展开的数字来规定取整。
+
+\ProseParagraphBreak
+
+计算\term[Rubanlianfenshu]{Ruban 连分数}[Ruban continued fraction]\footnote{阿尔贝特·阿列克谢耶维奇·鲁班（\OriginalName{Альберт Алексеевич Рубан}，Albert Alekseevich Ruban，生卒年未详），研究了 \(p\) 进连分数的度量性质和 \(p\) 进 Perron 算法的遍历性质。}时，按文献\cite[第~3~页定义~2.1 及其后递推式]{Capuano-Veneziano-Zannier-Ruban}的约定，将非零 \(\alpha\in\mathbb Q_p\) 写为 \(\sum_{j\ge j_0}c_jp^j\)，其中 \(c_j\in\{0,\ldots,p-1\}\)。取
+\[
+ s_p(\alpha)=\sum_{j_0\le j\le0}c_jp^j,\qquad s_p(0)=0.
+\]
+空和取零。按这个规则选到的有理数 \(s_p(\alpha)\) 属于 \(\mathbb Z[1/p]\)，在通常实序下落入 \([0,p)\)，且与 \(\alpha\) 之差属于 \(p\mathbb Z_p\)。事实上，这三个条件恰好确定取整结果。两个满足条件的有理数之差属于 \(p\mathbb Z_p\cap\mathbb Z[1/p]=p\mathbb Z\)，而它在实数中的绝对值小于 \(p\)，故差为零。若余量 \(\alpha-s_p(\alpha)\) 为零就停止，否则取其倒数作下一完全商并重复。
+
+\ProseParagraphBreak
+
+以 \(p=3,\ \alpha=-1\) 为例。因为 \(-1=2+2\cdot3+2\cdot3^2+\cdots\) 在 \(\mathbb Q_3\) 中成立，第一次取整得 \(2\)，余量为 \(-3\)，下一完全商为 \(-1/3\)。将同一展开除以 \(3\)，得 \(s_3(-1/3)=2/3+2=8/3\)。现在 \(-1/3-8/3=-3\)，下一完全商又回到 \(-1/3\)。于是 \(-1\) 的展开为 \([2;\overline{8/3}]\)，尽管原数是有理数。
+
+\ProseParagraphBreak
+
+还可以从有限截断直接核实这串数字的极限。从 \(8/3\) 开始，每向左添一项 \(8/3\)，就要作一次变换 \(F(t)=8/3+1/t\)。在 \(|t|_3=3\) 上，\(|F(t)|_3=3\)，且对同一集合中的 \(t,v\) 有 \(|F(t)-F(v)|_3=|t-v|_3/9\)。由 \(F(-1/3)=-1/3\)，从尾项 \(8/3\) 开始迭代便趋于 \(-1/3\)，添回首项后得到 \(2+1/(-1/3)=-1\)。对有理数作实连分数展开时，带余除法使正整数分母严格减小；这里的余量具有小的 \(3\) 进绝对值，同一个非零余量却可以重复出现。

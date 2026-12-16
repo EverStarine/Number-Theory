@@ -1,0 +1,131 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2268 行。
+
+\chapter{Hecke 算子与新形式}
+\label{n2:ch:25}
+\BookChapterNumber{n2:ch:25}
+
+\begin{chapterabstract}
+ 为什么模判别式的 Fourier 系数在互素下标处满足乘法公式，在素数幂处却要用递推公式？本章从子格的求和构造 Hecke 算子，用算子之间的乘法关系解释这两条规律。若素数 \(p\) 不整除当前的层，就称它为好素数。升层会产生若干在所有好素数处都有相同本征值的形式。本章用 Petersson 内积把旧空间和新空间分开，证明在权和特征给定时，这些本征值能唯一确定原始层及其归一化新形式。最后用 Sturm 界确定核验等式或同余需比较多少个系数。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 选出给定行列式的三角代表，计算 Hecke 算子对 Fourier 系数的作用，并写出好素数与坏素数处各自的递推。
+ \item 从尖点处的衰减证明 Petersson 积分收敛，从双陪集的换元求好素数处的伴随。
+ \item 用升层和取迹比较不同层的尖点空间，说明几乎所有素数处的本征值怎样确定原始层的归一化新形式。
+ \item 用精确的 Fourier 展开求 Hecke 矩阵，按权与层算出比较界，并判断原形式的展开须保留到哪一项。
+ \end{itemize}
+\end{learninggoals}
+
+\hyperref[n2:ch:24]{上一章}算出全模群权十二的尖点空间由 \(\Delta\) 张成。写 \(\Delta=\sum_{n\ge1}\tau(n)q^n\)。已知 \(q^2\) 和 \(q^3\) 的系数，能否直接求出 \(q^6\) 的系数？
+
+\ProseParagraphBreak
+
+用式~\eqref{n2:eq:2405:delta} 展开到 \(q^6\)，可得 \(\tau(2)=-24\)、\(\tau(3)=252\)、\(\tau(6)=-6048\)。恰有 \(\tau(6)=\tau(2)\tau(3)\)。那么 \(\tau(4)\) 是否就等于 \(\tau(2)^2\)？实际上，\(\tau(2)^2=576\)，而 \(\tau(4)=-1472=576-2048\)。从 \(6=2\cdot3\) 换到 \(4=2\cdot2\)，两个下标有了公因子，为什么计算系数时就要扣去 \(2048\)？
+
+\ProseParagraphBreak
+
+先看怎样把不同下标的系数联系起来。在一个复格中，指数为二的子格恰有三个。按这三个子格的基分别对 \(\Delta\) 作变换，再按同一比例缩放后求和，所得 \(T_2\Delta\) 仍是全模群上权十二的尖点形式。由于这个空间只有一维，\(T_2\Delta\) 必是 \(\Delta\) 的常数倍。比较 \(q\) 的系数就能求出这个倍数，接着比较 \(q^3\) 和 \(q^2\) 的系数，就能分别解释 \(\tau(6)\) 和 \(\tau(4)\) 的计算。
+
+\input{Part05/Chapter25/Section2501}
+\input{Part05/Chapter25/Section2502}
+\input{Part05/Chapter25/Section2503}
+\input{Part05/Chapter25/Section2504}
+\input{Part05/Chapter25/Section2505}
+
+\begin{chaptersummary}
+ 对固定权 \(k\)、层和特征 \(\chi\) 的归一化共同本征形式 \(f\)，\(T_nf\) 的一次项系数既是 \(a_n(f)\)，也是 \(T_n\) 的本征值。由 Hecke 算子的乘法公式，互素下标的系数可以直接相乘，例如 \(\tau(2)\tau(3)=\tau(6)\)。对好素数 \(p\)，\(T_p^2\) 比 \(T_{p^2}\) 多出恒等算子的 \(\chi(p)p^{k-1}\) 倍。章首计算 \(\tau(4)\) 时扣去的正是 \(2^{11}=2048\)。对整除层的坏素数 \(p\)，\(U_p\) 直接抽取下标为 \(p\) 的倍数的系数，没有这项修正。
+
+ \ProseParagraphBreak
+
+ 在尖点空间上，好素数处的 Hecke 算子两两交换，且相对于 Petersson 内积都是正规算子，故存在一组正交的共同本征向量作为基。低层新形式 \(g(z)\) 的各个升层 \(g(dz)\) 在新层的好素数处有相同的本征值。由强重数一，在固定权和诱导特征下，这组本征值又唯一确定原始层和归一化新形式 \(g\)。在同一模形式空间中核验本征方程时，利用 Sturm 界只须比较有限多个系数。\hyperref[n2:ch:26]{下一章}用归一化本征形式的系数组成 Dirichlet 级数，并从本章的递推读出 Euler 因子。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:2501:level-four}
+ 取 \(N=4,\ k=3\)，\(\chi\) 为模 \(4\) 的非平凡 Dirichlet 特征。列出 \(T_6\) 的三角代表，计算 \(a_1(T_6f)\)、\(a_3(T_6f)\) 和 \(a_6(T_6f)\)，其中 \(f\in M_3(\Gamma_0(4),\chi)\)。
+\end{exercise}
+\begin{solution}
+ 写 \(ad=6\)。由于 \(a\) 必为奇数，只能取 \((a,d)=(1,6),(3,2)\)。前一组是 \(\left(\begin{smallmatrix}1&b\\0&6\end{smallmatrix}\right)\)（\(0\le b<6\)），后一组是 \(\left(\begin{smallmatrix}3&b\\0&2\end{smallmatrix}\right)\)（\(0\le b<2\)）。在下标 \(r\) 的系数中，只有 \(a\mid r\) 的组才有贡献。写 \(a_j=a_j(f)\)，第一组总给出 \(a_{6r}\)；在 \(3\mid r\) 时，第二组还给出 \(\chi(3)3^2a_{6r/9}=-9a_{2r/3}\)。故所求三个系数依次为 \(a_6,\ a_{18}-9a_2,\ a_{36}-9a_4\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2501:diamond-five}
+ 设 \(k\ge2\) 为整数。在 \(M_k(\Gamma_1(5))\) 上令 \(A=\langle2\rangle\)。求 \(A^2\)，并在 \(k\) 为奇数时写出两个特征分量的投影。若 \(f\) 是其中一个分量里的非零归一化尖点本征形式，如何从 \(a_2(f),a_4(f)\) 辨认其分量？
+\end{exercise}
+\begin{solution}
+ 因 \(2^2\equiv-1\bmod5\)，有 \(A^2=\langle-1\rangle=(-1)^k I\)。当 \(k\) 为奇数时，\(A^2=-I\)，故两个可能的本征值是 \(i,-i\)。相应投影为 \((I-iA)/2,\ (I+iA)/2\)：在 \(A\) 的本征值 \(i\) 上，第一式取值一，第二式取值零；在本征值 \(-i\) 上正好相反。由于 \(2\) 生成模 \(5\) 的单位群，\(A\) 的本征值已经确定整个特征。\(2\) 是好素数，递推式给出 \(\chi(2)=(a_2(f)^2-a_4(f))/2^{k-1}\)。结果为 \(i\) 或 \(-i\)，由此选出相应分量。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2502:tau-powers}
+ 只用 \(\tau(2)=-24,\ \tau(3)=252\) 和 Hecke 关系求 \(\tau(4),\tau(6),\tau(8),\tau(12)\)。若改记 \(b_n=\tau(n)/n^{11/2}\)，写出 \(\sum_{j\ge0}b_{p^j}X^j\)。
+\end{exercise}
+\begin{solution}
+ 对全模群权十二本征形式，素数幂递推的修正因子为 \(p^{11}\)。所以
+ \[
+ \tau(4)=(-24)^2-2^{11}=-1472,\qquad
+ \tau(8)=(-24)(-1472)-2^{11}(-24)=84480 .
+ \]
+ 由于 \(3\) 与 \(2,4\) 都互素，得到 \(\tau(6)=(-24)\cdot252=-6048\)，\(\tau(12)=(-1472)\cdot252=-370944\)。将 \(p^j\) 处的递推除以 \(p^{11j/2}\)，对 \(j\ge2\) 有 \(b_{p^j}=b_p b_{p^{j-1}}-b_{p^{j-2}}\)。连同 \(b_1=1\)，可知所求形式幂级数为 \(1/(1-b_pX+X^2)\)。若保留原系数 \(\tau(p^j)\)，分母中的二次项则为 \(p^{11}X^2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2504:stabilize-three}
+ 在层三的权十二尖点空间内取 \(f(z)=\Delta(z),\ g(z)=\Delta(3z)\)。在它们张成的空间中求所有满足一次项系数为一的 \(U_3\) 本征形式，并比较这些形式在好素数处的本征值。
+\end{exercise}
+\begin{solution}
+ \(f\) 和 \(g\) 分别从 \(q\) 和 \(q^3\) 开始，因而线性无关。把层一的 \(T_3\Delta=252\Delta\) 写成展开，得 \(U_3 f=252 f-3^{11}g\)；直接抽取下标为三的倍数的项，又有 \(U_3g=f\)。以坐标列表示像，矩阵为
+ \[
+ \begin{pmatrix}252&1\\-3^{11}&0\end{pmatrix}.
+ \]
+ 令 \(\alpha,\beta\) 为 \(X^2-252X+3^{11}\) 的两根。判别式 \(252^2-4\cdot3^{11}<0\)，所以两根不同。由 \(\alpha+\beta=252,\ \alpha\beta=3^{11}\) 得 \(U_3(f-\beta g)=\alpha(f-\beta g)\)，交换两根便得到另一个本征形式 \(f-\alpha g\)。两个本征值各有一条本征直线，而在每条直线上，一次项系数为一的向量只有上面求出的一个。对于 \(\ell\ne3\) 的素数，\(T_\ell\) 与 \(z\mapsto3z\) 的升层交换，在 \(f,g\) 上都按 \(\tau(\ell)\) 作用。这两个本征形式在好素数处有相同的本征值，在 \(3\) 处的系数则分别等于 \(\alpha,\beta\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2503:trace-pair}
+ 设 \(p\) 是素数，\(f\) 是全模群的权 \(k\) 尖点形式，满足 \(T_pf=\lambda_p f\)，并令 \(g(z)=f(pz)\)。采用式~\eqref{n2:eq:2503:petersson} 的内积，求
+ \(\langle g,f\rangle_{\Gamma_0(p)}\) 与 \(\langle f,f\rangle_{\operatorname{SL}_2(\mathbb Z)}\) 的关系。
+\end{exercise}
+\begin{solution}
+ 对 \(\Gamma_0(p)\backslash\operatorname{SL}_2(\mathbb Z)\) 可用 \(I\) 和 \(ST^j\)（\(0\le j<p\)）作代表。同一陪集中的矩阵左边只差一个 \(\Gamma_0(p)\) 的因子，底行模 \(p\) 只相差一个非零倍数。所列代表的底行模 \(p\) 张成的直线各不相同，分别由 \((0,1)\)、\((1,j)\) 张成，已取满指数 \(p+1\)。把层 \(p\) 的基本域按这些代表分成 \(p+1\) 份，将每份换回全模群的基本域。因为 \(f\) 在全模群下具有权 \(k\) 的变换律，可得
+ \[
+ \langle g,f\rangle_{\Gamma_0(p)}
+ =\left\langle g+\sum_{j=0}^{p-1}g|_k ST^j,\,f
+       \right\rangle_{\operatorname{SL}_2(\mathbb Z)} .
+ \]
+ 先用 \(g|_k S=z^{-k}f(-p/z)=p^{-k}f(z/p)\)，再平移，可把第一变量写成
+ \[
+ f(pz)+p^{-k}\sum_{j=0}^{p-1}f\bigl((z+j)/p\bigr)=p^{1-k}T_pf.
+ \]
+ 因内积对第一变量线性，原式等于 \(p^{1-k}\lambda_p\langle f,f\rangle_{\operatorname{SL}_2(\mathbb Z)}\)。取 \(f=\Delta,\ p=3\)，倍数为 \(252/3^{11}\)，故上一题中两个升层向量本身并不正交。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2505:weight-sixteen}
+ 求层一权十六尖点空间中归一化本征形式的 \(T_2,T_3\) 本征值，再从 \(T_2\) 本征值预测 \(q^4\) 系数并直接核对。
+\end{exercise}
+\begin{solution}
+ 由\cref{n2:eq:2405:cusp}，\(S_{16}=\Delta M_4=\mathbb C\Delta E_4\)，故 \(F=\Delta E_4\) 是唯一的一次项系数为一的形式，且是全部 Hecke 算子的本征向量。用
+ \(E_4=1+240q+2160q^2+6720q^3+O(q^4)\) 乘上 \(\Delta\)，得
+ \[
+ a_2(F)=-24+240=216,\qquad
+ a_3(F)=252-24\cdot240+2160=-3348 .
+ \]
+ 这就是两个所求本征值。由好素数递推，\(a_4(F)=216^2-2^{15}=13888\)。从乘积直接取四次项系数，得 \(-1472+252\cdot240-24\cdot2160+6720=13888\)，与递推相合。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2505:precision}
+ 准备在全模群上检验权三十六尖点形式 \(f\) 的方程 \(T_5f=\lambda f\)。按 Sturm 界，应把两边的系数比到哪一项？若直接用系数公式算出所需的 \(T_5 f\) 展开，输入 \(f\) 的哪几项会被用到？举例说明，一般的权三十六尖点形式只比较前两项还不能判定相等。
+\end{exercise}
+\begin{solution}
+ 指数为一，界为 \(\lfloor 36/12\rfloor=3\)。常数项已知为零；检验 \(r=1,2,3\) 即可。这三个 \(r\) 都与 \(5\) 互素，所以 \(a_r(T_5f)=a_{5r}(f)\)。需将 \(a_5(f),a_{10}(f),a_{15}(f)\) 与 \(\lambda a_1(f),\lambda a_2(f),\lambda a_3(f)\) 分别比较。因此按顺序存储的输入展开保留到 \(q^{15}\) 足够，即余项从 \(O(q^{16})\) 开始。若只比较两个权三十六尖点形式的 \(q,q^2\) 系数，\(\Delta^3=q^3+O(q^4)\) 和零形式会通过比较，尽管它们并不相等。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2505:largest-modulus}
+ 令 \(F=\Delta E_4^4,\ G=\Delta E_4 E_6^2\)。求最大的正整数 \(m\)，使两个 Fourier 展开的对应系数全部模 \(m\) 同余。解释为何只看一次项无法对 \(m\) 施加任何限制。
+\end{optionalexercise}
+\begin{solution}
+ 两个形式都属于 \(S_{28}\)，且首项都是 \(q\)，故一次项模任意 \(m\) 都相等。由模判别式的定义，
+ \[
+ F-G=\Delta E_4(E_4^3-E_6^2)=1728\,\Delta^2 E_4=1728q^2+O(q^3).
+ \]
+ 比较二次项得 \(m\mid1728\)。又因 \(\Delta\) 和 \(E_4\) 的系数都是整数，\(1728\,\Delta^2 E_4\) 的每个系数都被 \(1728\) 整除，故最大模数是 \(1728\)。
+\end{solution}

@@ -1,0 +1,106 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 31.1 Selmer 群的局部条件
+
+\section{Selmer 群的局部条件}
+\label{n3:sec:3101}
+
+一个整体上同调类要属于 Selmer 群，必须在各个位置分别满足给定的局部条件。若只在一个素位多允许一些局部类，哪些增量能由整体类实现？局部 Tate 配对可以把新允许的局部值与原来的对偶 Selmer 类逐个配对。下面的正合列说明，所有这些配对都为零时，才有满足新条件的整体原像。
+
+\subsection{常用的局部条件}
+\label{n3:subsec:3101:01}
+
+设 \(K\) 为数域，\(p\) 为奇素数，\(M\) 为有限 Galois 模，且有某个 \(p^m\) 消去 \(M\)。取包含无穷位置、\(p\) 上方位置以及 \(M\) 的所有分歧位置的有限集 \(S\)。记 \(G_{K,S}\) 为 \(S\) 外最大未分歧扩张的 Galois 群。给每个 \(v\in S\) 选定子群 \(L_v\subset H^1(K_v,M)\)，在 \(S\) 外要求类未分歧。由这些局部条件定义的 Selmer 群为
+\[
+ H^1_L(K,M)=\ker\!\left(H^1(G_{K,S},M)\longrightarrow
+                       \bigoplus_{v\in S}H^1(K_v,M)/L_v\right).
+\]
+这里及以下均取连续上同调。对椭圆曲线 \(E/K\) 及 \(M=E[p^m]\)，\secref{n3:sec:0801}要求局部类属于 \(E(K_v)/p^mE(K_v)\) 的 Kummer 像。由乘 \(p^m\) 的长正合列，这正是映入 \(H^1(K_v,E)\) 后消失的类。
+
+\ProseParagraphBreak
+
+在有限位置 \(v\)，记 \(I_v\) 为惯性群，\(\mathrm{Fr}_v\) 为剩余域的算术 Frobenius。限制到 \(I_v\) 后消失的类组成未分歧子群 \(H^1_{\rm ur}(K_v,M)\)。膨胀限制列把它与 \(H^1(G_{k_v},M^{I_v})\) 等同。把一个连续余圈送到它在 \(\mathrm{Fr}_v\) 处的值，再模掉余边界的取值，便得到 \(M^{I_v}/(\mathrm{Fr}_v-1)M^{I_v}\)。事实上，剩余域 Galois 群由 Frobenius 拓扑生成，余边界在该处的值恰为 \((\mathrm{Fr}_v-1)t\)。对有限系数，给定初值 \(b\) 后，余圈在 \(\mathrm{Fr}_v^r\) 处的值必须为 \(\sum_{j=0}^{r-1}\mathrm{Fr}_v^j b\)。取 \(r\) 为 Frobenius 作用周期的 \(p^m\) 倍，和为零且作用通过相应的有限循环商，故得到连续余圈。
+
+\ProseParagraphBreak
+
+在 \(v\mid p\) 处，若系数模 \(A\) 有一个 \(G_{K_v}\) 稳定的子模 \(A^+\)，且 \(D=A/A^+\) 未分歧，可以要求 \(H^1(K_v,A)\) 中的类先投到 \(D\) 的上同调，再限制到 \(I_v\) 后为零。这称为 \term[Greenbergputongtiaojian]{Greenberg 普通局部条件}[Greenberg ordinary local condition]。也可以要求类在 \(H^1(K_v,D)\) 中已经为零。后一个核包含于前一个核，两者之商嵌入 \(H^1_{\rm ur}(K_v,D)\)，因为前一个核内的类投到 \(D\) 后恰好未分歧。在好普通椭圆曲线的 \(p\) 次幂挠点上，\(A^+\) 由约化到原点的挠点组成，\(D\) 由特殊纤维的几何 \(p\) 次幂挠点组成。
+
+\subsection{格与挠系数的有限条件}
+\label{n3:subsec:3101:02}
+
+设 \(V\) 为有限维 \(\mathbb Q_p\) 表示，\(T\subset V\) 为稳定的格，\(A=V/T\)。在 \(v\mid p\) 处，用\secref{n3:sec:2502}中的晶体周期环 \(B_{\rm cris}\) 定义
+\[
+ H^1_f(K_v,V)=\ker\!\left(H^1(K_v,V)\longrightarrow
+                       H^1(K_v,V\otimes_{\mathbb Q_p}B_{\rm cris})\right).
+\]
+这是 \term[BlochKatoyouxiantiaojian]{Bloch--Kato 有限局部条件}[Bloch--Kato finite local condition]\footnote{斯潘塞·布洛赫（Spencer Bloch，1944 年生）研究代数圈和代数 \(K\) 理论，与加藤和也共同提出了联系特殊值和 Selmer 群的猜想。}。\symidx{\(H^1_f(K_v,V)\)：表示的有限局部条件}对 \(T\) 取它在 \(H^1(K_v,T)\) 中的原像，对 \(A\) 取它在 \(H^1(K_v,A)\) 中的像。因为 \(p\) 在 \(B_{\rm cris}\) 中可逆，而 \(T/p^mT\) 被 \(p^m\) 消去，二者在 \(\mathbb Z_p\) 上的张量积为零。有限系数的条件要从格上的条件取像。\cite[第 12.5.6 节；Abel 簇的情形见第 9.6.7 节]{Nekovar2006Selmer}
+
+\ProseParagraphBreak
+
+例如 \(T=\mathbb Z_p(1)\) 时，扭曲来自单位根上的 Galois 作用。局部 Kummer 同构把 \(H^1(K_v,T)\) 与 \(K_v^\times\) 的 \(p\) 进完备化等同。若只给出有限模 \(\mu_{p^m}\)，在 Kummer 同构下，单位类与任意乘法类是两种不同的选择。由赋值满射 \(K_v^\times\to\mathbb Z\)，二者之商是 \(\mathbb Z/p^m\mathbb Z\)，由一个统一化元的类生成。可见仅知道系数模还不能决定局部条件。
+
+\subsection{局部正交互补}
+\label{n3:subsec:3101:03}
+
+记 \(M^*=\operatorname{Hom}(M,\mu_{p^m})\)，带自然的 Galois 作用。对非 Archimedes 局部域，局部 Tate 对偶把通过杯积和局部不变量得到的配对
+\[
+       H^1(K_v,M)\times H^1(K_v,M^*)\longrightarrow\mathbb Q/\mathbb Z
+\]
+识别为有限群之间的完美配对。对偶局部条件是 \(L_v^\perp\)，即与 \(L_v\) 中每个类配对均为零的类。对 \(E[p^m]\)，Weil 配对识别两个系数模。局部 Abel 簇对偶将对一个 Kummer 类的配对识别为对偶一侧的类在 \(H^1(K_v,E)[p^m]\) 中的像与局部点的配对。因而这个类与所有局部点配对都为零，当且仅当它在 \(H^1(K_v,E)[p^m]\) 中的像为零，也就是原类属于 Kummer 子群。\cite[第一章推论 2.3 及定理 3.2]{Milne-ADT}
+
+\begin{proposition}\label{n3:prop:selmer-unramified-annihilator}
+ 设 \(v\) 是不在 \(p\) 上方的有限素位，且 \(M\) 在 \(v\) 处未分歧，则 \(M\) 与 \(M^*\) 的未分歧条件互为正交补。
+\end{proposition}
+\begin{proof}
+ 由于单位根模在此处也未分歧，可在剩余域上先取两个类的杯积。这个杯积属于 \(H^2(k_v,\mu_{p^m})\)。有限域的 \(p\) 上同调维数为一，所以杯积为零，膨胀后仍为零。又因有限群自同态的核与余核等阶，未分歧子群的阶是 \(\#M^{\mathrm{Fr}_v=1}=\#H^0(K_v,M)\)。对 \(M^*\) 同理。在剩余特征异于 \(p\) 的位置，局部 Euler 示性数公式与局部对偶给出
+ \[
+     \#H^1(K_v,M)=\#H^0(K_v,M)\,\#H^0(K_v,M^*).
+ \]
+ 两个未分歧子群的阶之积等于配对一侧的阶，故已得全部正交补。\cite[第一章定理 2.8]{Milne-ADT}
+\end{proof}
+
+\begin{example}\label{n3:exm:selmer-unramified-eleven}
+ 取 \(M=\mathbb F_5\)，作用平凡，\(M^*=\mu_5\)。在 \(\mathbb Q_{11}\) 中，Frobenius 在 \(\mu_5\) 上取十一次幂，作用也是平凡的。于是 \(H^1(\mathbb Q_{11},M)\) 有 \(25\) 个元素，未分歧子群有 \(5\) 个。改在 \(\mathbb Q_2\) 考察，平方映射在 \(\mu_5\) 中只固定 \(1\)，故 \(H^1(\mathbb Q_2,M)\) 仅有 \(5\) 个元素，全部未分歧。
+\end{example}
+
+\subsection{Selmer 条件的整体对偶}
+\label{n3:subsec:3101:04}
+
+把条件逐处放宽为 \(L_v\subset L'_v\)。整体上有多少新类，取决于局部允许的增量能否与对偶 Selmer 群正交。以下用 \(B^\vee=\operatorname{Hom}(B,\mathbb Q/\mathbb Z)\) 表示有限群的对偶。
+\begin{proposition}\label{n3:prop:selmer-change-local}
+ 写 \(S_L=H^1_L(K,M)\)，\(S^*_{L^\perp}=H^1_{L^\perp}(K,M^*)\)，并对 \(L'\) 采用同样的记号。有正合列
+ \[
+ \begin{aligned}
+ 0\longrightarrow S_L\longrightarrow S_{L'}\longrightarrow
+       \bigoplus_{v\in S}L'_v/L_v
+       &\longrightarrow (S^*_{L^\perp})^\vee\\
+       &\longrightarrow (S^*_{(L')^\perp})^\vee\longrightarrow0 .
+ \end{aligned}
+ \]
+\end{proposition}
+\begin{proof}
+ 在局部群的直和中记整体限制像为 \(J\)，写 \(B=\bigoplus L_v,\ B'=\bigoplus L'_v\)。Poitou--Tate 对偶说明，对偶系数的整体限制像为 \(J^\perp\)，配对取各位置配对值之和。\cite[第一章定理 4.10]{Milne-ADT} 将 \(b\in B'\) 与对偶 Selmer 类的各个局部分量配对，所得特征只依赖 \(b\bmod B\)。它为零当且仅当 \(b\) 消去 \(J^\perp\cap B^\perp\)，即 \(b\in J+B\)。在 \(B'\) 中，这些元素正是 \((J\cap B')+B\)，所以该处的核恰是 \(S_{L'}\) 的像。处在它左边的两个核由限制映射的定义直接读出。
+ 
+ 对偶 Selmer 群中，一个类被所有 \(b\in B'\) 消去，当且仅当其局部分量均落入 \((B')^\perp\)。因此上述特征的像是消去 \(S^*_{(L')^\perp}\) 的全部特征，这里用了有限群的双正交补等式。最后，将有限交换群的特征限制到子群是满射，因为 \(\mathbb Q/\mathbb Z\) 可除。这证明了最右两处的正合性。
+\end{proof}
+
+还可以在上链上指定局部条件。对每个有限位置选一个复形态射 \(i_v:U_v^\bullet\to C^\bullet(K_v,M)\)，使一次上同调的像为 \(L_v\)。奇素数时可略去无穷位置的修正项。整体限制与 \(i_v\) 之差的映射锥作移位 \([-1]\)，称为\term[Selmerfuxing]{Selmer 复形}[Selmer complex]，即
+\[
+ \operatorname{Cone}\!\left(
+ C^\bullet(G_{K,S},M)\oplus\bigoplus_v U_v^\bullet
+ \xrightarrow{\ \mathrm{loc}-i\ }\bigoplus_v C^\bullet(K_v,M)\right)[-1].
+\]
+这里两处直和均取 \(S\) 中的有限位置。映射锥的长正合列把它的一次上同调映到相容的元组 \((c,(u_v))\)，其中 \(\mathrm{loc}_v c=i_v(u_v)\)。这个映射是满射，核为零次上同调上 \(\mathrm{loc}-i\) 的余核。若该余核为零，并且每个 \(H^1(i_v)\) 都是单射，相容元组便由 \(c\) 唯一决定，一次上同调恰为 \(S_L\)。在有限系数上，选取在上链意义下互为正交补的局部条件后，Selmer 复形的整体对偶把次数 \(j\) 与对偶复形的次数 \(3-j\) 配对。这里引用 Nekovář 的对偶定理，以上比较正合列只用到它所依据的整体 Tate 对偶。\cite[第 6.1 节及定理 6.3.4]{Nekovar2006Selmer}
+
+\subsection{例外位置的局部条件}
+\label{n3:subsec:3101:05}
+
+在坏约化素数处，局部点群还记得特殊纤维的连通分支。例如 \(E/\mathbb Q_\ell\) 是参数为 \(q\) 的分裂 Tate 曲线，其中 \(\ell\ne p\)，\(n=v_\ell(q)>0\)。由 \(E(\mathbb Q_\ell)=\mathbb Q_\ell^\times/q^\mathbb Z\)，赋值直接诱导满射 \(E(\mathbb Q_\ell)\to\mathbb Z/n\mathbb Z\)。核为单位群的像，对应于恒等分支。若 \(p\mid n\)，模 \(p\) 的 Kummer 群就有一个来自分支群的阶 \(p\) 商。把局部条件放宽为整个上同调群，或从插值公式中删去这个素数的 Euler 因子，都要记明是在哪些素数处作了改变。
+
+\ProseParagraphBreak
+
+在实位置，复共轭 \(c\) 的阶为二。奇数 \(p\) 时，在有限 \(p\) 群上可除以二取平均，正次上同调及修正的零次上同调均为零。若取 \(p=2\)，整体对偶在实位置使用 Tate 上同调。周期分解的微分交替为 \(c-1\) 与 \(1+c\)，所以
+\[
+ \widehat H^0(\mathbb R,M)=M^{c=1}/(1+c)M,\qquad
+ H^1(\mathbb R,M)=\ker(1+c)/(c-1)M .
+\]
+例如对具有平凡作用的 \(\mathbb Z/4\mathbb Z\)，两群分别为模二的商与二挠子群，各有两个元素。以下分圆塔的控制定理取奇素数，因此无穷位置没有这项贡献。

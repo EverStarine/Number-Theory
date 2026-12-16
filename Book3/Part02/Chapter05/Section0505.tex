@@ -1,0 +1,99 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 5.5 Hasse 界与点数递推
+% 纲要位置：数论计划纲要.md，第 2969 行。
+
+\section{Hasse 界与点数递推}
+\label{n3:sec:0505}
+
+在 \(\mathbb F_5\) 上数 \(y^2=x^3-x\) 的点，可以对五个横坐标分别求平方根。若扩到 \(\mathbb F_{25}\)，同样的做法就要检查二十五个横坐标。\hyperref[n3:sec:0504]{上一节}证明，两次计数分别等于同源 \(1-\pi\) 和 \(1-\pi^2\) 的次数，其中 \(\pi\) 是原域的 Frobenius。下面说明怎样从第一次计数求出 \(\pi\) 在 Tate 模上的迹，再用这个迹递推扩域点数。对 \([m]-[n]\pi\) 考察次数的非负性，还可以给原域点数作估计。
+
+% 纲要位置：数论计划纲要.md，第 2971 行。
+\subsection{次数的极化}
+\label{n3:subsec:0505:01}
+
+设 \(E,E'\) 是同一域上的椭圆曲线。对于群态射 \(u:E\to E'\)，记 \(Q(u)=\deg u\)，并约定 \(Q(0)=0\)。若 \(u\ne0\)，它是有限满态射，故 \(Q(u)>0\)。对两个这样的态射 \(u,v\)，定义次数的\term[cishujihua]{极化}[polarization of the degree form]为
+\[
+ B(u,v)=Q(u+v)-Q(u)-Q(v).
+\]
+知道了 \(Q(u),Q(v)\)，再求出 \(B(u,v)\)，就能算出任意整数线性组合的次数。\cref{n3:prop:degree-parallelogram}给出平行四边形公式，因而 \(B(u,-v)=-B(u,v)\)。
+
+\begin{proposition}\label{n3:prop:degree-binary-form}
+ 对任意整数 \(m,n\) 及同一对椭圆曲线之间的群态射 \(u,v\)，有
+ \[
+       Q(mu+nv)=m^2Q(u)+mnB(u,v)+n^2Q(v).
+ \]
+ 其中 \(mu\) 表示复合 \([m]_{E'}\circ u\)。
+\end{proposition}
+\begin{proof}
+ 固定 \(n\)，把 \(m\) 作为变量。将平行四边形公式用于 \(mu+nv\) 和 \(u\)。序列 \(h(m)=Q(mu+nv)\) 满足
+ \(h(m+1)-2h(m)+h(m-1)=2Q(u)\)。减去 \(m^2Q(u)\) 后，相邻两项之差为常数；向正、负两个方向逐项相加可知，\(h(m)\) 对 \(m\) 至多是二次式。用 \(h(0),h(1)\) 就能确定常数项与一次项。首先 \(Q(nv)=n^2Q(v)\)，因为 \([n]\) 的次数为 \(n^2\)，\(n=0\) 或 \(v=0\) 也符合约定。再以 \(n\) 为变量对 \(Q(u+nv)\) 作同一计算，代入 \(n=0,1\)，便得
+ \[
+ Q(u+nv)=Q(u)+nB(u,v)+n^2Q(v).
+ \]
+ 常数项是 \(Q(nv)=n^2Q(v)\)，一次项的系数是 \(h(1)-h(0)-Q(u)=nB(u,v)\)，所以得到了所列二次式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2972 行。
+\subsection{Frobenius 的迹}
+\label{n3:subsec:0505:02}
+
+设 \(q\) 是素数 \(p\) 的幂，\(E\) 是 \(\mathbb F_q\) 上的椭圆曲线。记 \(1\) 为恒等态射，\(\pi\) 为将点的坐标升至 \(q\) 次幂的 Frobenius 自同态。它的次数为 \(q\)；而 \(1-\pi\) 的微分在原点是恒等映射，故这个同源可分。由\cref{n3:prop:frobenius-fixed-points}，它的次数正是 \(\#E(\mathbb F_q)\)。令 \(t=B(1,\pi)\)。在上述二次式中取 \(u=1,v=\pi\)。先把系数取为 \(1,-1\) 算出 \(t\)，再取任意整数 \(m,-n\)，得到
+\begin{equation}\label{n3:eq:elliptic-trace-count}
+    t=q+1-\#E(\mathbb F_q),\qquad
+    \deg([m]-[n]\pi)=m^2-tmn+qn^2 .
+\end{equation}
+这个整数确是线性代数意义的迹。取素数 \(\ell\ne p\)，以 \(A\) 表示 \(\pi\) 在 \(T_\ell E\) 的一组基下的矩阵。\cref{n3:prop:tate-degree-determinant}给出 \(\det A=q\) 和 \(\det(I-A)=\deg(1-\pi)\)。展开二阶行列式得 \(\det(I-A)=1-\operatorname{tr}A+q\)，故 \(\operatorname{tr}A=t\)，与 \(\ell\) 的选择无关。
+
+% 纲要位置：数论计划纲要.md，第 2973 行。
+\subsection{次数的非负性}
+\label{n3:subsec:0505:03}
+
+式~\eqref{n3:eq:elliptic-trace-count}中的二次式是一个态射的次数，因此对每对整数 \(m,n\) 都非负。取 \(n\ne0\)，将它除以 \(n^2\)，就能把两个整数变量化成一个有理变量 \(m/n\)，得到
+\[
+  (m/n)^2-t(m/n)+q\ge0 .
+\]
+有理数在实数中稠密，而 \(s^2-ts+q\) 连续，因此它在所有实数 \(s\) 处均非负。取 \(s=t/2\)，得到 \(q-t^2/4\ge0\)。这个取值也可以直接由整点 \((m,n)=(t,2)\) 得到，此时群态射的次数为 \(4q-t^2\)。
+
+% 纲要位置：数论计划纲要.md，第 2974 行。
+% 纲要条目：Hasse 不等式的完整证明
+\subsection{Hasse 不等式}
+\label{n3:subsec:0505:04}
+
+\begin{theorem}[Hasse]\label{n3:thm:elliptic-hasse}
+ 对任意有限域 \(\mathbb F_q\) 上的椭圆曲线 \(E\)，有
+ \[
+       \bigl|\#E(\mathbb F_q)-(q+1)\bigr|\le 2\sqrt q .
+ \]
+ 等号成立当且仅当 \(q\) 是完全平方数且 \(q\) 次 Frobenius 是乘 \(\sqrt q\) 或乘 \(-\sqrt q\) 的态射。
+\end{theorem}
+\begin{proof}
+ \hyperref[n3:subsec:0505:03]{上一小节}已证 \(t^2\le4q\)，代入式~\eqref{n3:eq:elliptic-trace-count}即得不等式。若取等号，因 \(t\) 是整数，必有 \(q=r^2\) 及 \(t=\pm 2r\)，其中 \(r\) 是正整数。此时 \(\deg([t/2]-\pi)=0\)，而非零同源皆有正次数，故 \(\pi=[t/2]\)。反之，若 \(\pi=[\pm r]\)，则 \(\#E(\mathbb F_q)=\deg(1-\pi)=(1\mp r)^2\)，与 \(q+1\) 相差 \(2r\)。
+\end{proof}
+这个点数估计称为\term[Hassebudengshi]{Hasse 不等式}[Hasse's inequality]\footnote{赫尔穆特·哈塞（Helmut Hasse，1898--1979），德国数学家，证明了有限域上椭圆曲线的点数估计，也研究了数域的局部与整体理论。}。在素域上的次数证明可参见 \cite[第四章第~9~节，第~150~页，定理~9.4]{Milne2021EllipticCurves}。
+
+\begin{example}\label{n3:exm:hasse-five}
+ 在 \(\mathbb F_5\) 上取 \(E:y^2=x^3-x\)。横坐标依次取 \(0,1,2,3,4\) 时，右边依次为 \(0,0,1,4,0\)。三个零值各给一个点，\(1,4\) 各有两个平方根，各给两个点，再加无穷远点，共得八个点。因此 \(t=5+1-8=-2\)，相应的次数二次式为 \(m^2+2mn+5n^2=(m+n)^2+4n^2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2975 行。
+\subsection{扩域点数与 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数}
+\label{n3:subsec:0505:05}
+
+对 \(r\ge1\)，写 \(N_r=\#E(\mathbb F_{q^r})\)。升到 \(q^r\) 次幂就是连续作用 \(r\) 次 \(\pi\)，故 \(N_r=\deg(1-\pi^r)=\det(I-A^r)\)。设 \(s_r=\operatorname{tr}(A^r)\)，其中 \(s_0=2,\ s_1=t\)。矩阵 \(A\) 的特征多项式是 \(X^2-tX+q\)。由 Cayley--Hamilton 定理，\(A^2-tA+qI=0\)，乘以 \(A^{r-2}\) 并取迹便得
+\begin{equation}\label{n3:eq:elliptic-point-recurrence}
+  s_r=t s_{r-1}-q s_{r-2}\quad(r\ge2),\qquad N_r=q^r+1-s_r .
+\end{equation}
+若 \(\alpha,\beta\) 是该整系数多项式在 \(\mathbb C\) 中按重数计算的两个根，则 \(\alpha^r+\beta^r\) 满足相同的递推与初值，所以 \(s_r=\alpha^r+\beta^r\)。Hasse 不等式给出 \(t^2-4q\le0\)。若严格小于零，两根互为共轭且积为 \(q\)；若等于零，两根同为 \(t/2=\pm\sqrt q\)。两种情形下皆有 \(|\alpha|=|\beta|=\sqrt q\)。
+
+\ProseParagraphBreak
+
+第一卷第~20.3.5~小节将有限域上曲线的 \(\zeta\) 函数和各扩域的点数联系起来。对椭圆曲线，由
+\[
+ T\frac{Z'(E,T)}{Z(E,T)}=\sum_{r\ge1}N_rT^r,\qquad Z(E,0)=1,
+\]
+先消去两边的 \(T\)，再按形式幂级数逐项积分，取指数得 \(Z(E,T)=\exp(\sum_{r\ge1}N_rT^r/r)\)。将 \(N_r=q^r+1-\alpha^r-\beta^r\) 的四项分别代入，用 \(-\log(1-z)=\sum_{r\ge1}z^r/r\) 求和，得到
+\[
+ Z(E,T)=\frac{(1-\alpha T)(1-\beta T)}{(1-T)(1-qT)}
+       =\frac{1-tT+qT^2}{(1-T)(1-qT)} .
+\]
+回到节首的曲线。由\cref{n3:exm:hasse-five}，在 \(\mathbb F_5\) 上有八个点，故 \(t=-2\)。以 \(s_0=2,s_1=-2\) 开始递推，得到 \(s_2=(-2)^2-2\cdot5=-6\)，\(s_3=(-2)(-6)-5(-2)=22\)。从 \(5^2+1\) 和 \(5^3+1\) 分别减去上述两项，得到 \(N_2=32,\ N_3=104\)。在素域上，也可以通过数有效除子推导 \(Z(E,T)\) 的有理式，参见\cite[第四章第~9~节，第~156~页，定理~9.10~与注~9.11]{Milne2021EllipticCurves}。

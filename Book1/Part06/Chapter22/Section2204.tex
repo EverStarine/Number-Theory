@@ -1,0 +1,135 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 22.4 范数方程的局部—整体原理
+% 纲要位置：数论计划纲要.md，第 1107 行。
+
+\section{范数方程的局部—整体原理}
+\label{n1:sec:2204}
+
+\hyperref[n1:sec:2203]{上一节}用二次范数方程处理三元型。设 \(K\) 是特征不为二的整体域，\(d\in K^\times\) 不是平方。判定 \(a\in K^\times\) 是否为 \(K(\sqrt d)/K\) 的范数，等价于求 \(x^2-dy^2=a\) 的解。这个问题可以逐处检验。
+
+\ProseParagraphBreak
+
+更高次的扩张也有范数多项式。设 \(K\) 为任一整体域，\(L/K\) 为有限可分扩张，\(a\in K^\times\)。若 \(N_{L/K}(x)=a\) 在 \(K\) 的每个完备化上都有解，是否一定有一个 \(x\in L^\times\) 满足方程？对循环扩张，求解相当于判定一个循环代数是否分裂，可以用\secref{n1:sec:2202}的整体 Brauer 正合列。双二次扩张 \(\mathbb Q(\sqrt{13},\sqrt{17})\) 却有这样的例子。\(25\) 在每处都是范数，但从这些局部解导出的 Hilbert 符号无法满足整体乘积公式。
+
+% 纲要位置：数论计划纲要.md，第 1109 行。
+\subsection{循环扩张的局部范数}
+\label{n1:subsec:2204:01}
+
+在位置 \(v\) 处，范数方程要在 \(L\otimes_K K_v\) 中求解。由于 \(L/K\) 可分，这个代数分解为 \(\prod_{w\mid v}L_w\)，所以这里的未知元是一族坐标，分别属于各个 \(L_w\)。乘法算子相应分成各分量上的乘法算子，取行列式便知整个范数是各分量范数的乘积。因此 \(a\) 在 \(v\) 处是局部范数的条件为
+\begin{equation}\label{n1:eq:norm-equation-local-product}
+	a\in \prod_{w\mid v}N_{L_w/K_v}(L_w^\times)\ \subseteq K_v^\times .
+\end{equation}
+若 \(L/K\) 为 Galois 扩张，各因子的像相同，只需在一个 \(w\) 上求到原像，其他分量可取 \(1\)。若 \(L/K\) 循环，局部互反映射的核就是这个共同的范数群。对 Galois 扩张的无分歧非 Archimedes 位置，局部单位都是单位的范数，范数的赋值像是 \(f(w/v)\mathbb Z\)。故只须检查剩余次数 \(f(w/v)\) 是否整除 \(v(a)\)。实位置变为复位置时，像为正半轴。对数域中的固定 \(a\)，只剩分歧处、\(v(a)\ne0\) 处和实位置需要单独计算。
+
+\begin{example}\label{n1:exm:two-negative-norm-symbols}
+	在 \(\mathbb Q(i)/\mathbb Q\) 中检查 \(a=3\)。\(3\) 惰性且 \(v_3(3)=1\)，故它在 \(\mathbb Q_3\) 不是范数。在 \(\mathbb Q_2\)，式~\eqref{n1:eq:norm-equation-local-product} 要求 \(x^2+y^2=3\)。若有解，令 \(m=\min(v_2(x),v_2(y))\) 并除去 \(2^m\)。所得两个二进整数中至少有一个奇数。若二者均奇，平方和的赋值为一，不可能有 \(2m+1=0\)。若恰有一个奇数，则 \(m=0\)，平方和模 \(4\) 为 \(1\)，也不可能。其余有限位置都无分歧且 \(3\) 为单位，实处 \(3>0\)。因此恰有两处范数条件失败。两处的局部互反像相乘为恒等元，但各处单独的像都必须为恒等元，方程才可能有整体解。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1110 行。
+\subsection{循环范数方程的 Brauer 判据}
+\label{n1:subsec:2204:02}
+
+数域和整体函数域的循环扩张分别由\cref{n1:cor:cyclic-hasse-norm,n1:lem:function-field-norm-bound}得到了 Hasse 范数定理。\secref{n1:sec:2202}用它证明了整体 Brauer 群局部化的单射性。现在反过来看，如何把这个单射性用于范数方程？
+
+\begin{theorem}[Hasse 范数定理]\label{n1:thm:cyclic-norm-brauer-test}
+	设 \(L/K\) 为整体域的有限循环扩张，\(a\in K^\times\)。则 \(a\in N_{L/K}L^\times\) 当且仅当对每个位置 \(v\)，\(a\) 是 \(L\otimes_KK_v\) 到 \(K_v\) 的范数。
+\end{theorem}
+\begin{proof}
+	整体范数在扩张标量到 \(K_v\) 后就是式~\eqref{n1:eq:norm-equation-local-product} 中的范数。反过来，令 \(\chi:\operatorname{Gal}(L/K)\hookrightarrow\mathbb Q/\mathbb Z\) 为忠实特征标。对 \(a\) 构造循环代数类 \(A(\chi,a)\)。由\cref{n1:thm:cyclic-algebra-norm}，此类为零等价于 \(a\in N_{L/K}L^\times\)。限制到 \(K_v\) 后，该类由分解群上的限制特征标和同一个 \(a\) 给出。限制特征标在 \(\operatorname{Gal}(L_w/K_v)\) 上仍然忠实。若该群平凡，局部类自动为零，否则同一个循环代数判据表明，局部类为零恰好等价于 \(a\) 属于局部范数群。因此处处是范数意味着 \(A(\chi,a)\) 在每一处的限制都为零。由\cref{n1:thm:global-brauer-exact}中的单射，\(A(\chi,a)=0\)，即得整体范数原像。
+\end{proof}
+
+在这个证明中，忠实的一维特征标让同一个循环代数检验整个扩张的范数条件。双二次群 \(G\) 的每个非平凡加法特征标 \(G\to\mathbb Q/\mathbb Z\) 都有一个二阶子群作核，因此这样的循环代数只检验一个二次子扩张的范数条件。即使三个二次子扩张都通过检验，也还要判断 \(a\) 是否来自它们的合成域。
+
+% 纲要位置：数论计划纲要.md，第 1111 行。
+\subsection{非循环扩张的障碍}
+\label{n1:subsec:2204:03}
+
+对有限可分扩张 \(L/K\)，将 \(K^\times\) 对角嵌入 idèle 群 \(\mathbb I_K\)。处处是局部范数的元素对整体范数取商，得到
+\begin{equation}\label{n1:eq:global-norm-obstruction-group}
+	\frac{K^\times\cap N_{L/K}\mathbb I_L}{N_{L/K}L^\times}
+	=\ker\!\left(
+	\frac{K^\times}{N_{L/K}L^\times}
+	\longrightarrow
+	\prod_v\frac{K_v^\times}{N((L\otimes_KK_v)^\times)}
+	\right).
+\end{equation}
+事实上，对右侧核中任一类取代表 \(a\in K^\times\)。在几乎所有位置，扩张无分歧且 \(a\) 为单位，可选单位范数原像，故一族局部原像可选成一个 idèle。等号于是由核的定义得到。循环情形已证明这个群平凡。下面直接找出一个非平凡的类。
+
+\begin{example}\label{n1:exm:biquadratic-norm-twentyfive}
+	令 \(F=\mathbb Q(\sqrt{13})\)，\(L=F(\sqrt{17})\)。\(13,17,13\cdot17\) 都不是有理平方，因此 \(13,17\) 的平方类独立，\(L/\mathbb Q\) 的次数为四。在 \(L/\mathbb Q\) 中，\(25\) 在所有位置都是局部范数，却不是整体范数。这个例子的域和参数见\cite[第~7.2~节习题~1]{Kedlaya-CFT}。
+
+	先看局部次数。除 \(2,13,17\) 外的有限位置，\(13,17\) 都是单位，剩余特征为奇数。一个单位的剩余类若为平方，其平方根可由 Hensel 引理提升。若为非平方，添入平方根得到无分歧二次扩张。因此两个二次子域在这些位置都无分歧，它们的合成域也无分歧。分解群由一个 Frobenius 生成，而 \((\mathbb Z/2\mathbb Z)^2\) 中元素的阶至多为二。
+
+	在 \(2\) 处，因 \(17\equiv1\bmod 8\)，\(17\) 是 \(\mathbb Q_2\) 中的平方。又 \(17\equiv 2^2\bmod 13\)，\(13\equiv8^2\bmod17\)，两处的非零平方根均由 Hensel 引理提升。在 \(2,13,17\) 各处至多只须添入一个平方根。实位置完全分裂。故每个局部域因子的次数都是一或二。在一个一次因子中取 \(25\)，或在一个二次因子中取标量 \(5\)，其余分量取 \(1\)，就得到局部范数 \(25\)。同样的论证表明每个非零有理数的平方都是局部范数。
+
+	若有 \(x\in L^\times\) 的范数为 \(25\)，置 \(y=N_{L/F}(x)\)，记 \(\sigma\) 为 \(F/\mathbb Q\) 的非平凡自同构。于是 \(N_{F/\mathbb Q}(y/5)=1\)。由 Hilbert 第 90 定理的循环形式~\eqref{n1:eq:cyclic-hilbert-ninety}，存在 \(z\in F^\times\) 使
+	\[
+		y=5\,z/\sigma(z).
+	\]
+	在 \(F\) 的每个位置 \(w\)，因为 \(y\) 是从 \(F(\sqrt{17})\) 来的范数，有 \((17,y)_w=1\)。若有理位置 \(v\) 在 \(F\) 中分裂为 \(w,w'\)，将两个完备化都与 \(\mathbb Q_v\) 等同，\(\sigma\) 互换这两个分量。因此 \((17,\sigma(z))_w=(17,z)_{w'}\)。由双乘法性，
+	\[
+		1=(17,y)_w=(17,5)_v(17,z)_w(17,z)_{w'}^{-1}.
+	\]
+	由于各因子的取值是 \(\pm1\)，这给出
+	\[
+		(17,z)_w(17,z)_{w'}=(17,5)_v .
+	\]
+	若 \(v\) 在 \(F\) 中不分裂，\([F_w:\mathbb Q_v]=2\)，而 \(L\) 的局部次数至多为二，故 \(L\) 在该处的完备化已等于 \(F_w\)，特别地 \(\sqrt{17}\in F_w\)，从而 \((17,z)_w=1\)。将 \(F\) 上关于 \(17,z\) 的 Hilbert 乘积公式按有理位置分组，必须有
+	\begin{equation}\label{n1:eq:biquadratic-split-symbol-condition}
+		\prod_{v\ \text{在 }F\text{ 中分裂}}(17,5)_v=1 .
+	\end{equation}
+	现在计算乘积中可能出现的负号。模 \(5\) 时，\(17\) 的剩余类 \(2\) 不是平方，因此由无分歧扩张的范数判据，\((17,5)_5=-1\)。由二次互反律，\((5/17)=(17/5)=-1\)，所以 \(5\) 模 \(17\) 也不是平方，由式~\eqref{n1:eq:odd-local-quadratic-hilbert}得 \((17,5)_{17}=-1\)。在其余奇素数处，两个参数都是单位，符号为 \(1\)。在二进处 \(17\) 是平方，在实处 \(17>0\)，符号也都是 \(1\)。
+
+	式~\eqref{n1:eq:biquadratic-split-symbol-condition}只对在 \(F=\mathbb Q(\sqrt{13})\) 中分裂的位置取积。模 \(5\) 的 \(13\equiv3\) 是非平方，所以 \(5\) 不计入。\(13\equiv8^2\pmod{17}\)，因此 \(17\) 计入。乘积只剩一个负号，与必须等于 \(1\) 矛盾。故 \(25\) 在式~\eqref{n1:eq:global-norm-obstruction-group}中给出非零类。它的平方 \(625=N_{L/\mathbb Q}(5)\) 是整体范数，所以这个类的阶为二。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1112 行。
+% 纲要条目：范数方程的 Brauer–Manin 障碍
+\subsection{范数方程的 Brauer–Manin 障碍}
+\label{n1:subsec:2204:04}
+
+设 \(L/K\) 为 \(n\) 次有限可分扩张，固定 \(L\) 的一组 \(K\)-基。在这组基下，乘以 \(x\) 的矩阵的各项都是 \(x\) 的坐标的线性式，范数便是这些坐标的齐次多项式。对 \(a\in K^\times\)，记方程 \(N_{L/K}(x)=a\) 定义的仿射簇为 \(X_a\)。在扩域 \(E/K\) 上，\(X_a(E)\) 的点就是 \(L\otimes_K E\) 中范数为 \(a\) 的元素。由于乘法矩阵的行列式非零，这些元素都可逆。
+
+\ProseParagraphBreak
+
+范数为一的元素组成群 \(T(E)\)，按乘法作用于 \(X_a(E)\)。在一个包含 \(L\) 的有限 Galois 扩张 \(M/K\) 上，\(L\otimes_K M\simeq M^n\)，范数就是各坐标之积。给定前 \(n-1\) 个非零坐标后，范数为一的条件唯一确定最后一个坐标。因此 \(T\) 在 \(M\) 上同构于 \(n-1\) 个乘法群的直积，称 \(T\) 为 \(L/K\) 的\term[fanshuyi-huanmian]{范数一环面}[norm-one torus]。
+
+\ProseParagraphBreak
+
+若 \(X_a(E)\) 非空，任意两个解的商都在 \(T(E)\) 中，乘以这个商是把第一个解送到第二个解的唯一平移。特别地，\(X_a(M)\) 含有点 \((a,1,\ldots,1)\)。选它作原点，就把 \(X_a\) 与 \(T\) 在 \(M\) 上等同。这说明 \(X_a\) 是 \(T\) 的挠子，在平展拓扑下局部平凡，这里只需作上述有限可分扩张。对 \(b\in L^\times\)，乘法 \(x\mapsto bx\) 在 \(K\) 上给出 \(X_a\) 到 \(X_{aN(b)}\) 的同构。式~\eqref{n1:eq:global-norm-obstruction-group}中的非平凡类就对应于处处有局部点却没有整体点的范数挠子。
+
+\ProseParagraphBreak
+
+以下设 \(K\) 为数域。取 \(X_a\) 上的一个 Brauer 类 \(\mathcal B\)。本节只需考虑一种具体构造。代数的结构常数可随点而变，要求它在平展覆盖上同构于矩阵代数。下面的例子在两个开集上分别写出四元数代数，并在交集上给出同构。代入局部点 \(P_v\in X_a(K_v)\)，就得到 \(\mathcal B(P_v)\in\operatorname{Br}(K_v)\)。若各 \(P_v\) 来自同一个整体点 \(P\)，这些局部类便是同一个 \(\mathcal B(P)\in\operatorname{Br}(K)\) 的限制。由整体 Brauer 正合列，只有有限项非零，且
+\begin{equation}\label{n1:eq:brauer-manin-norm-evaluation}
+	\sum_v\operatorname{inv}_v \mathcal B(P_v)=0 .
+\end{equation}
+若各处的点分别选取，要先说明求和何时有意义。在上述坐标下，若 \(P_v\) 在几乎所有有限位置都有整坐标，便称 \((P_v)_v\) 为 \(X_a\) 的一个\term[adele dian]{adèle 点}[adelic point]。换基矩阵及其逆在几乎所有位置都整，所以这项条件与基的选取无关。对数域上的光滑拟射影簇，第三卷第~14.3.3~小节证明在 adèle 点处求值时只有有限项非零，第~14.3.4~小节定义相应的配对。若这样的簇有 adèle 点，但每个 adèle 点都至少与一个 Brauer 类配出非零值，则称这种对整体点的阻碍为\term[BrauerManinzhangai]{Brauer--Manin 障碍}[Brauer--Manin obstruction]。\footnote{尤里·伊万诺维奇·马宁（\OriginalName{Юрий Иванович Манин}，Yuri Ivanovich Manin，1937--2023）将 Brauer 群用于检验有理点的存在性。}下面在 \(X_{25}\) 上构造的 Brauer 类有一个特殊性质。即使任意选取一族局部点，求值后也只有一个非零分量。
+
+\begin{proposition}\label{n1:prop:norm-twentyfive-brauer-evaluation}
+	取\cref{n1:exm:biquadratic-norm-twentyfive}中的 \(L/\mathbb Q\)。在 \(X_{25}\) 上有一个四元数代数类 \(\mathcal B\)，使得对任意局部点族 \((P_v)_v\)，其不变量在 \(v=17\) 为 \(1/2\)，在每个其他位置均为零。
+\end{proposition}
+\begin{proof}
+	沿二次塔写 \(y=N_{L/F}(x)=u+t\sqrt{13}\)，则 \(u^2-13t^2=25\)。上一例用 \(y=5z/\sigma(z)\) 表示范数为 \(25\) 的中间元素。若想从 \(y\) 直接求出 \(z\)，可取 \(c=5\) 或 \(c=-5\)，试用 \(z=y+c\)。由 \(y\sigma(y)=c^2\) 可得 \(y\sigma(z)=cz\)，所以只要 \(z\) 可逆，就有 \(y=c z/\sigma(z)\)。选择两个符号是为了避开 \(y+c\) 不可逆的情形。
+
+	设 \(b_\pm=N_{F/\mathbb Q}(y\pm5)=50\pm10u\)。因 \(b_++b_-=100\)，\(b_+\ne0\) 和 \(b_-\ne0\) 的开集覆盖 \(X_{25}\)。在各自的开集上取四元数代数 \((17,b_\pm)\)，即 \(i^2=17,\ j_\pm^2=b_\pm,\ j_\pm i=-ij_\pm\)。为说明它们给出 Brauer 类，先验证添入 \(s=\sqrt{17}\) 后两者都是矩阵代数。这个扩张是有限平展的，因为 \(X^2-17\) 在根处的导数 \(2s\) 可逆。在扩张后的坐标环上取
+	\[
+		i=\begin{pmatrix}s&0\\0&-s\end{pmatrix},
+		\qquad
+		j_\pm=\begin{pmatrix}0&b_\pm\\1&0\end{pmatrix}.
+	\]
+	这些矩阵满足定义关系。对角投影由 \(i\) 和单位阵生成，利用 \(b_\pm\) 可逆，再用 \(j_\pm\) 得到两个非对角矩阵单位。因此这两组矩阵各自生成整个矩阵代数。由于两边都是秩四的自由模，所得满射即为同构。在交叠处，
+	\[
+		b_+b_-=-13(10t)^2,\qquad
+		N_{\mathbb Q(\sqrt{17})/\mathbb Q}(2+\sqrt{17})=-13 .
+	\]
+	交叠处 \(b_+,b_-\) 都可逆，由第一式可知 \(t\) 也可逆。在二次代数 \(i^2=17\) 中，令 \(h=10t(2+i)/b_-\)，则 \(h\bar h=b_+/b_-\)，故 \(h\) 可逆。由于 \(j_-h=\bar h j_-\)，有 \((hj_-)^2=h\bar h b_-=b_+\)。所以保持 \(i\) 并将 \(j_+\) 送到 \(hj_-\) 给出代数同构，逆变换将 \(j_-\) 送到 \(h^{-1}j_+\)。两块遂拼成 \(X_{25}\) 上的代数，记其类为 \(\mathcal B\)。
+
+	给定 \(P_v\)，选一个 \(b_\pm(P_v)\ne0\) 的开集，令 \(c=5\) 或 \(-5\) 与所选符号对应，并置 \(z=y+c\)。由于 \(z\sigma(z)=b_\pm(P_v)\ne0\)，\(z\) 在 \(F\otimes_{\mathbb Q}\mathbb Q_v\) 中可逆。由开头的计算可得 \(y=c z/\sigma(z)\)。若 \(v\) 在 \(F\) 中分裂，写 \(z=(z_1,z_2)\)。因 \(y\) 的第一分量是从添入 \(\sqrt{17}\) 的代数来的范数，有 \((17,c z_1/z_2)_v=1\)。故
+	\[
+		(17,b_\pm(P_v))_v=(17,z_1z_2)_v=(17,c)_v=(17,5)_v .
+	\]
+	最后一步用到 \(N_{\mathbb Q(\sqrt{17})/\mathbb Q}(4+\sqrt{17})=-1\)。若 \(v\) 在 \(F\) 中不分裂，由前例的局部次数计算可知 \(\sqrt{17}\in F_w\)。因此 \(17\) 或是 \(\mathbb Q_v\) 中的平方，或其平方根生成二次域 \(F_w=\mathbb Q_v(\sqrt{17})\)。后一种情形 \(b_\pm=N_{F_w/\mathbb Q_v}(z)\) 本身就是所需的范数。两种情形的符号都是 \(1\)。由前例对分裂位置的计算，唯一负号在 \(17\) 处，换成 Brauer 不变量便得到所述结论。
+\end{proof}
+
+这个范数挠子有 adèle 点。事实上，取 \(L\) 的一组整基，在几乎所有有限位置，前例选的范数原像各分量都是单位，所以在整基下坐标都整。对任一 adèle 点，式~\eqref{n1:eq:brauer-manin-norm-evaluation}的左端只有 \(17\) 处的一项非零，故总和为 \(1/2\)。因此 \(X_{25}\) 没有有理点。

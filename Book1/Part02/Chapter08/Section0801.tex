@@ -1,0 +1,154 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 8.1 平方和与二次整数环
+% 纲要位置：数论计划纲要.md，第 443 行。
+
+\section{平方和与二次整数环}
+\label{n1:sec:0801}
+
+\hyperref[n1:part:01]{第一编}曾用同余证明，有些整数不能写成两个平方的和。例如 \(3\) 不能这样表示，因为平方模 \(4\) 只取 \(0,1\)。如果已经找到一种表示，怎样判定是否还有别的表示？
+
+\ProseParagraphBreak
+
+以 \(65\) 为例，\(1^2+8^2\) 和 \(4^2+7^2\) 是两组不同的表示。要判断换号、交换次序以外是否还有其他表示，可将方程写成 \((x+iy)(x-iy)=65\)。因为 \(65=5\cdot13\)，可以先在 \(\mathbb Z[i]\) 中把 \(5\) 和 \(13\) 分解为素元的乘积，再看这些素元在两个共轭的 Gauss 整数中可以怎样分配。
+
+% 纲要位置：数论计划纲要.md，第 445 行。
+\subsection{Gauss 整数的除法及素元分裂}
+\label{n1:subsec:0801:01}
+
+令 \(A=\mathbb Z[i]\)，记 \(N(z)=z\bar z=|z|^2\)。给定 \(\alpha,\beta\in A\) 且 \(\beta\ne0\)，在复平面上将 \(\alpha/\beta\) 的实部和虚部分别取最近的整数，就得到一个 Gauss 整数 \(q\)。每个坐标的误差至多为 \(1/2\)，因此
+\[
+	r=\alpha-q\beta,\qquad N(r)=N(\beta)|\alpha/\beta-q|^2\le \tfrac12 N(\beta)<N(\beta).
+\]
+这就给出了以范数为除法函数的带余除法。以非零理想 \(I\) 中范数最小的非零元 \(\beta\) 作除数。对 \(I\) 中任意 \(\alpha\)，余数 \(\alpha-q\beta\) 仍在 \(I\) 中。若它非零，就与 \(\beta\) 的最小性矛盾。故它等于零，因而 \(I=(\beta)\)。
+
+\ProseParagraphBreak
+
+对 \(z\ne0\)，由 \(z^{-1}=\bar z/N(z)\) 及范数的乘法性，\(z\) 为单位当且仅当 \(N(z)=1\)。故单位恰为 \(\pm1,\pm i\)。每个不可约元 \(\pi\) 生成极大理想，因为若 \((\pi)\subseteq(d)\subseteq A\)，则 \(d\mid\pi\)，从而 \(d\) 是单位或与 \(\pi\) 相伴。因此不可约元都是素元。将非零非单位分解时，两个非单位真因子的范数都比原来的小，故分解终止。由素元的整除性质逐一配对并消去各因子，即得分解除次序和单位因子外唯一。
+
+\begin{proposition}\label{n1:prop:gaussian-prime-splitting}
+	在 \(\mathbb Z[i]\) 中，\(2=-i(1+i)^2\)。奇素数 \(p\equiv3\pmod4\) 仍是素元，奇素数 \(p\equiv1\pmod4\) 可写成 \(p=\pi\bar\pi\)，其中 \(\pi,\bar\pi\) 是不相伴的素元，范数均为 \(p\)。以上列出的素因子连同它们的相伴元给出了全部 Gauss 素元。
+\end{proposition}
+\begin{proof}
+	由 \((1+i)^2=2i\) 得 \(2=-i(1+i)^2\)。因 \(N(1+i)=2\)，\(1+i\) 不可能分成两个非单位。对奇素数 \(p\)，考察商环 \(A/(p)\simeq\mathbb F_p[T]/(T^2+1)\)。由\eqref{n1:eq:legendre-supplements}，当 \(p\equiv3\pmod4\) 时，\(-1\) 不是模 \(p\) 的平方，故右边是域，\((p)\) 是素理想。
+
+	当 \(p\equiv1\pmod4\) 时，取 \(t\in\mathbb Z\) 使 \(t^2\equiv-1\pmod p\)。模 \(p\) 时，\(t,-t\) 是两个不同的根。将 \(i\) 送到 \(t\bmod p\)，得到满射 \(A\to\mathbb F_p\)。由 \(x+yi=y(i-t)+(x+yt)\) 可知，核恰为 \(P=(p,i-t)\)。将 \(i\) 送到 \(-t\bmod p\)，则核为 \(\bar P=(p,i+t)\)。这两个极大理想不同，因为 \(i-t\) 在第二个映射下的像 \(-2t\) 非零。
+
+	选 \(P\) 的生成元 \(\pi\)，由\cref{n1:prop:ideal-norm-multiplicative}，\(N(\pi)=[A:P]=p\)。于是 \(p=\pi\bar\pi\)，\(\pi,\bar\pi\) 生成不同的素理想，故不相伴。若要从给定的 \(t\) 实际求 \(\pi\)，可对 \(p,i-t\) 作带余除法，取最后一个非零余数，因为每一步都保持这两个元素生成的理想。
+
+	最后，任一 Gauss 素元 \(\rho\) 都整除正整数 \(N(\rho)=\rho\bar\rho>1\)。将这个整数在 \(\mathbb Z\) 中分解，\(\rho\) 必整除其中某个有理素数，于是与前面列出的一个因子相伴。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 446 行。
+% 纲要条目：二平方和的存在条件与表示数
+\subsection{二平方和的存在条件与表示数}
+\label{n1:subsec:0801:02}
+
+上面的分解 \(p=\pi\bar\pi\) 给出了\cref{n1:thm:two-squares}的证明中还缺的一步。若 \(p\equiv1\pmod4\)，写 \(\pi=x+iy\) 就有 \(p=x^2+y^2\)。现在进一步计算表示数。每个有序整数对 \((x,y)\) 唯一确定 \(z=x+iy\)，反之亦然。因此只须数出满足 \(z\bar z=n\) 的全部 \(z\)，换号或交换次序后所得的不同整数对都分别计数。
+
+\begin{theorem}\label{n1:thm:two-square-count}
+	对非负整数 \(n\)，记 \(r_2(n)=\#\{(x,y)\in\mathbb Z^2:x^2+y^2=n\}\)。设 \(n>0\) 的素因子分解为
+	\[
+		n=2^a\prod_{p\equiv1\ (4)}p^{e_p}
+		          \prod_{q\equiv3\ (4)}q^{f_q},
+	\]
+	两个乘积遍历相应的奇素因子。若某个 \(f_q\) 为奇数，则 \(r_2(n)=0\)。若每个 \(f_q\) 都为偶数，则
+	\[
+		r_2(n)=4\prod_{p\equiv1\ (4)}(e_p+1).
+	\]
+	空乘积取 \(1\)。此外，\(r_2(0)=1\)。
+\end{theorem}
+\begin{proof}
+	对每个 \(p\equiv1\pmod4\) 固定一个分解 \(p=\pi_p\bar\pi_p\)。若 \(n=z\bar z\)，则实素元 \(q\equiv3\pmod4\) 在 \(z,\bar z\) 中的指数相同，\(f_q\) 必为偶数，且 \(q\) 在 \(z\) 中的指数必是 \(f_q/2\)。素元 \(1+i\) 与它的共轭 \(1-i\) 相伴；因 \(2\) 在该素元处的指数为 \(2\)，\(z\) 中 \(1+i\) 的指数必为 \(a\)。最后，共轭交换 \(\pi_p,\bar\pi_p\)，所以这两个素元在 \(z\) 中的指数之和恰好为 \(e_p\)。
+
+	反过来，若所有 \(f_q\) 都为偶数，任取单位 \(u\in\{1,-1,i,-i\}\) 和整数 \(0\le j_p\le e_p\)，令
+	\[
+		z=u(1+i)^a
+		\prod_{p\equiv1\ (4)}\pi_p^{\,j_p}\bar\pi_p^{\,e_p-j_p}
+		\prod_{q\equiv3\ (4)}q^{f_q/2}.
+	\]
+	直接取范数便得 \(N(z)=n\)。前面的指数比较和唯一分解表明所有表示都在式中出现，且 \(z\ne0\) 时指数与单位的选择唯一。逐项计数即得公式。范数为零时只有 \(z=0\)，对应 \((0,0)\)。
+\end{proof}
+
+把 \(\chi_4(d)\) 在偶数处定义为 \(0\)，在 \(d\equiv1,3\pmod4\) 处分别定义为 \(1,-1\)。它是完全积性函数。对 \(n\ge1\)，将 \(\chi_4(d)\) 对正因子 \(d\mid n\) 求和，每个素幂 \(p^e\) 在乘积中给出因子 \(\sum_{j=0}^e\chi_4(p^j)\)。在 \(2\) 处这一和为 \(1\)，在 \(p\equiv1\pmod4\) 处为 \(e+1\)，在 \(p\equiv3\pmod4\) 处随 \(e\) 为奇数或偶数而分别为 \(0\) 或 \(1\)。因此也有
+\begin{equation}\label{n1:eq:two-square-divisor-count}
+	r_2(n)=4\sum_{d\mid n}\chi_4(d).
+\end{equation}
+
+\begin{example}\label{n1:exm:two-squares-sixty-five}
+	对 \(65=5\cdot13\)，定理给出 \(r_2(65)=16\)。选取范数为 \(5,13\) 的两个因子 \(2+i,3+2i\)。乘积 \((2+i)(3+2i)=4+7i\)，若将第二个因子换成共轭，得 \((2+i)(3-2i)=8-i\)。所以忽略次序和符号后有 \((4,7),(1,8)\) 两组。每组的两个坐标都非零且绝对值不同，各给出八个有序带符号的整数对，已占尽全部十六个表示。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 447 行。
+\subsection{Eisenstein 整数与另一范数型}
+\label{n1:subsec:0801:03}
+
+取 \(\omega=(-1+\sqrt{-3})/2\)，使 \(\omega^2+\omega+1=0\)。由\cref{n1:thm:quadratic-integers}，\(\mathbb Z[\omega]\) 是 \(\mathbb Q(\sqrt{-3})\) 的整数环，其中的元素称为\term[Eisensteinzhengshu]{Eisenstein 整数}[Eisenstein integers]。对 \(z=a+b\omega\) 有
+\[
+	N(z)=(a+b\omega)(a+b\omega^2)=a^2-ab+b^2.
+\]
+若采用整基 \(1,-\omega\)，同一个范数在新坐标下写成 \(a^2+ab+b^2\)。
+
+\ProseParagraphBreak
+
+为了按素因子数出各种表示，先用带余除法证明 Eisenstein 整数也有唯一分解。给定 Eisenstein 整数 \(\alpha,\beta\) 且 \(\beta\ne0\)，在复平面上以 \(1,\omega\) 为实基，将 \(\alpha/\beta\) 的两个坐标分别取最近整数，所得格点记为 \(q\)。商与 \(q\) 之差为 \(s+t\omega\)，其中 \(|s|,|t|\le1/2\)，所以 \(|s+t\omega|^2=s^2-st+t^2\le3/4<1\)。因此余数 \(\alpha-q\beta\) 的范数严格小于除数的范数。沿用 Gauss 整数中选择最小范数元的论证，这里的理想也都是主理想。每个非零非单位都能分解为素元的乘积，分解除次序和单位因子外唯一。
+
+\ProseParagraphBreak
+
+单位是范数为 \(1\) 的元素。由 \(N(a+b\omega)=(a-b/2)^2+3b^2/4\)，只须检验 \(b=0,\pm1\)。代入得到六个单位 \(\pm1,\pm\omega,\pm\omega^2\)。
+
+\begin{proposition}\label{n1:prop:eisenstein-norm-count}
+	正整数 \(n\) 可表示为 \(a^2-ab+b^2\)（\(a,b\in\mathbb Z\)），当且仅当每个 \(q\equiv2\pmod3\) 的素因子在 \(n\) 中的指数均为偶数。满足此条件时，有序整数对 \((a,b)\) 的数目是
+	\[
+		6\prod_{\substack{p\mid n\\p\equiv1\ (3)}}(v_p(n)+1).
+	\]
+\end{proposition}
+\begin{proof}
+	先分解有理素数。在 \(3\) 处有 \((1-\omega)^2=-3\omega\)，且 \(N(1-\omega)=3\)。对 \(p\ne3\)，\(T^2+T+1\) 在 \(\mathbb F_p\) 中的根正是 \(1\) 以外的三次单位根，因为 \((T-1)(T^2+T+1)=T^3-1\) 且 \(1\) 代入二次因子得到 \(3\ne0\)。由\cref{n1:thm:finite-field-subgroup-cyclic}，\(\mathbb F_p^\times\) 为 \(p-1\) 阶循环群，所以当 \(p\equiv2\pmod3\) 时无根，商环 \(\mathbb Z[\omega]/(p)\) 是域。当 \(p\equiv1\pmod3\) 时，有两个互逆而不同的根。代入这两个根的核是两个互为共轭的主素理想，剩余域均为 \(\mathbb F_p\)。由\cref{n1:prop:ideal-norm-multiplicative}，其中一个理想的生成元 \(\pi\) 满足 \(p=N(\pi)=\pi\bar\pi\)，且两因子不相伴。
+
+	若 \(N(z)=n\)，整除 \(z\) 的任何素元均整除 \(n\)，故属于上述某一类。在 \(q\equiv2\pmod3\) 处，\(N(q)=q^2\)，所以 \(v_q(n)\) 必为偶数，整除 \(z\) 的 \(q\) 的指数只能为 \(v_q(n)/2\)。在 \(3\) 处，\(1-\omega\) 的指数只能为 \(v_3(n)\)。在分裂素数 \(p\) 处，\(\pi,\bar\pi\) 的指数可为任意一对和为 \(v_p(n)\) 的非负整数。将这样选取的素元幂相乘，再乘以任一单位，所得元素的范数就是 \(n\)。唯一分解保证各次选择互不重复，六个单位给出公式中的因子 \(6\)。
+\end{proof}
+
+例如要表示 \(7\)，试取 \(b=1\)，则 \(a^2-a+1=7\) 可取 \(a=3\)。于是 \(7=N(3+\omega)\)，由命题共有十二个表示，即 \(3+\omega\) 及其共轭分别乘以六个单位。素数 \(2\) 在这里保持为素元，所以方程 \(a^2-ab+b^2=2\) 无整数解，而 \(x^2+y^2=2\) 有解。
+
+% 纲要位置：数论计划纲要.md，第 448 行。
+% 纲要条目：元素的非唯一分解与理想分解
+\subsection{元素的非唯一分解与理想分解}
+\label{n1:subsec:0801:04}
+
+在 \(A=\mathbb Z[\sqrt{-5}]\) 中，取 \(s=\sqrt{-5}\)，有 \(6=2\cdot3=(1+s)(1-s)\)。元素范数是 \(a^2+5b^2\)，取不到 \(2\) 或 \(3\)。所以范数为 \(4,9,6,6\) 的这四个元素都不可约，因为任何分成两个非单位的分解都要用到范数 \(2\) 或 \(3\)。单位只有 \(\pm1\)，两个分解无法按相伴配对。
+
+\ProseParagraphBreak
+
+改看理想，令 \(P=(2,1+s),\ Q=(3,1+s),\ \bar Q=(3,1-s)\)。多项式 \(T^2+5\) 模 \(2\) 为 \((T+1)^2\)，模 \(3\) 为 \((T+1)(T-1)\)。因 \(A=\mathbb Z[s]\)，\cref{n1:thm:dedekind-kummer}给出
+\[
+	(2)=P^2,\qquad (3)=Q\bar Q,\qquad \mathrm NP=2,\quad \mathrm NQ=\mathrm N\bar Q=3 .
+\]
+元素 \(1+s\) 同时属于 \(P,Q\)，因两者互素，它属于乘积 \(PQ\)。主理想 \((1+s)\) 和 \(PQ\) 的范数都为 \(6\)，包含关系因而是等号。共轭固定 \(P\)，故 \((1-s)=P\bar Q\)。这样，\(6\) 的两种元素分解都把 \((6)\) 分解为 \(P^2Q\bar Q\)，只是将同一组素理想分成了不同的两对。范数为 \(2\) 或 \(3\) 的素理想均非主，否则其生成元会有这个范数。\cref{n1:exm:class-number-minus-twenty}已证明此处类数为 \(2\)。因此每个非零理想的平方均为主理想，而 \(P,Q,\bar Q\) 本身都不能由一个元素生成。这里无法像在前两个环中那样从每个非零素理想选出一个生成它的素元。
+
+% 纲要位置：数论计划纲要.md，第 449 行。
+% 纲要条目：二次域的素数分解判据
+\subsection{二次域的素数分解判据}
+\label{n1:subsec:0801:05}
+
+Gauss 整数环和 Eisenstein 整数环中的素数分解，都可以从一个二次多项式模 \(p\) 的根读出。对任意二次域 \(K\)，当 \(p\) 为奇素数时，同样可用域判别式 \(D=d_K\) 的 Legendre 符号 \(\bigl(\frac Dp\bigr)\) 判断分解类型。要把 \(2\) 也纳入同一判据，对任意整数 \(D\) 约定
+\[
+	\left(\frac D2\right)=
+	\begin{cases}
+		0,&D\ \text{为偶数},\\
+		1,&D\equiv1,7\pmod8,\\
+		-1,&D\equiv3,5\pmod8 .
+	\end{cases}
+\]
+对正整数 \(n=\prod p^{a_p}\) 取 \(\bigl(\frac Dn\bigr)=\prod_{p\mid n}\bigl(\frac Dp\bigr)^{a_p}\)，分母为 \(1\) 时取 \(1\)。这就是正分母的\term[Kroneckerfuhao]{Kronecker 符号}[Kronecker symbol]\footnote{克罗内克（Leopold Kronecker，1823--1891），德国数学家，研究代数数和椭圆函数。}。\symidx{\((D/n)\)：正分母的 Kronecker 符号}对奇正分母它与 Jacobi 符号相同。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Kronecker/
+
+\begin{theorem}\label{n1:thm:kronecker-quadratic-splitting}
+	设 \(K\) 为二次数域，\(D=d_K\)，\(p\) 为有理素数。若 \(\bigl(\frac Dp\bigr)=1\)，则 \(p\mathcal O_K\) 是两个不同的范数 \(p\) 的素理想的乘积；若该符号为 \(-1\)，则 \(p\mathcal O_K\) 本身是范数 \(p^2\) 的素理想；若为 \(0\)，则 \(p\mathcal O_K\) 是一个范数 \(p\) 的素理想的平方。这三种情形依次为分裂、惰性和分歧。
+\end{theorem}
+\begin{proof}
+	写 \(K=\mathbb Q(\sqrt d)\)，其中 \(d\ne0,1\) 且 \(\lvert d\rvert\) 无平方。由\cref{n1:thm:quadratic-integers}，可取整基 \(1,\theta\)，且 \(\theta\) 的首一二次最小多项式 \(F\) 的判别式就是 \(D\)。因 \(\mathcal O_K=\mathbb Z[\theta]\)，可对每个 \(p\) 直接应用\cref{n1:thm:dedekind-kummer}。若 \(p\) 为奇数，在 \(\mathbb F_p\) 中可除以 \(2\)，故 \(F\) 有两个不同的根、不可约、有重根，分别对应 \(D\) 是非零平方、非平方、零。又因 \(D=d\) 或 \(4d\)，有 \(\bigl(\frac Dp\bigr)=\bigl(\frac dp\bigr)\)。一次因子给出范数为 \(p\) 的素理想，二次不可约因子给出范数为 \(p^2\) 的素理想，各因子的重数就是相应的分歧指数。
+
+	若 \(p=2\) 且 \(D\) 为偶数，则 \(\theta=\sqrt d\)，\(F=T^2-d\) 模 \(2\) 是 \(T^2\) 或 \((T+1)^2\)，故分歧。若 \(D\) 为奇数，则 \(D=d\equiv1\pmod4\)，可取 \(\theta=(1+\sqrt d)/2\)。此时 \(F=T^2-T+(1-D)/4\)。当 \(D\equiv1\pmod8\) 时，常数项为偶数，模 \(2\) 有两个不同的根 \(0,1\)。当 \(D\equiv5\pmod8\) 时，模 \(2\) 得不可约多项式 \(T^2+T+1\)。这就解释了为什么要看 \(D\) 模 \(8\) 的剩余类。
+\end{proof}
+
+例如 \(K=\mathbb Q(\sqrt{-5})\) 的域判别式为 \(-20\)，所以 \(2,5\) 都分歧。\(-20\equiv1\pmod3\)，故 \(3\) 分裂；\(-20\equiv6\pmod{13}\)，而 \(6\) 不在模 \(13\) 的非零平方 \(1,3,4,9,10,12\) 中，故 \(13\) 惰性。在 \(\mathbb Q(\sqrt{-3})\) 中，域判别式 \(-3\equiv5\pmod8\)，故 \(2\) 惰性，与前面从 \(T^2+T+1\) 得出的结论一致。

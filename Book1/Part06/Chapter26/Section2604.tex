@@ -1,0 +1,126 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 26.4 类域方程的生成与核验
+% 纲要位置：数论计划纲要.md，第 1257 行。
+
+\section{类域方程的生成与核验}
+\label{n1:sec:2604}
+
+射线类群的每个子群都对应一个类域，子群的指数就是扩张次数。但给出类域时，往往还希望写出生成元的最小多项式，并从这个方程判断相应的 Artin 核是否恰好是指定的子群。
+
+\ProseParagraphBreak
+
+以章首的三次域为例。把 \(\mathbb Q\) 上模 \(13\) 的射线类群映到它的三阶商，在 \((\mathbb Z/13\mathbb Z)^\times\) 中取核的原像。这个子群有三个陪集。按陪集把本原十三次单位根分成三组，分别求和。若三个和互异，它们就是所求生成元的三个共轭。反过来，若只给出一个三次方程，便须先核对候选扩张的次数、交换性及导子，再检验指定子群的生成理想是否都在该域上作用平凡。
+
+% 纲要位置：数论计划纲要.md，第 1259 行。
+\subsection{类域的生成元}
+\label{n1:subsec:2604:01}
+
+设已知数域的有限 Galois 扩张 \(E/K\)，并已在 \(G=\operatorname{Gal}(E/K)\) 中确定了固定所求类域的子群 \(J\)。要写出 \(E^J\) 的方程，可以先找一个稳定子恰为 \(J\) 的元素。对 \(\gamma\in E\)，和 \(\eta=\sum_{\tau\in J}\tau(\gamma)\) 属于 \(E^J\)。若 \(\eta\) 的稳定子恰是 \(J\)，它的互异共轭便由左陪集 \(G/J\) 标记。多项式
+\[
+	\prod_{\sigma J\in G/J}\bigl(T-\sigma(\eta)\bigr)
+\]
+的系数被整个 \(G\) 固定，故属于 \(K\)，而且这正是 \(\eta\) 的最小多项式。因为每个消去 \(\eta\) 的 \(K\) 上非零多项式都要在全部共轭处消失，它的次数至少为 \([G:J]\)。于是 \(K(\eta)=E^J\)。稳定子可以逐个自同构验算，选错 \(\gamma\) 时可能只得到真子域。例如 \(\gamma\in K\) 的和始终在 \(K\) 中。
+
+\begin{example}[导子 \(13\) 的循环三次域]\label{n1:exm:thirteen-period-cubic}
+	令 \(\zeta\) 为本原十三次单位根。\(2\bmod13\) 的阶是 \(12\)，因为 \(2^6\equiv-1\) 且 \(2^4\equiv3\bmod13\)。分圆域自同构按 \(\zeta\mapsto\zeta^a\) 标为 \(a\in(\mathbb Z/13\mathbb Z)^\times\)。取四阶子群 \(C_0=\langle2^3\rangle\)，令 \(C_j=2^jC_0\)（下标模三）。三个陪集为
+	\[
+		C_0=\{1,5,8,12\},\quad C_1=\{2,3,10,11\},\quad C_2=\{4,6,7,9\}.
+	\]
+	相应的\term[gausszhouqi]{Gauss 周期}[Gaussian period]为 \(\eta_j=\sum_{a\in C_j}\zeta^a\)。它们的和为 \(-1\)。三个周期互异，因为 \(\zeta,\ldots,\zeta^{12}\) 在 \(\mathbb Q\) 上线性无关：一个次数至多 \(12\)、常数项为零的有理多项式若被 \(\Phi_{13}=1+T+\cdots+T^{12}\) 整除，就只能是零。因此 \(\eta_0\) 的稳定子恰为 \(C_0\)，且 \(\sigma_2\colon\zeta\mapsto\zeta^2\) 将 \(\eta_j\) 送到 \(\eta_{j+1}\)。因 \(-1\in C_0\)，三个周期均为实数。
+
+	要得到系数，只须在模 \(13\) 的指数上做加法。对 \(\eta_0^2\)，十六个有序和 \(a+b\) 中有四个为零；\(C_1\) 的每个元素出现一次，\(C_2\) 的每个元素出现两次。对 \(\eta_0\eta_1\)，三个陪集的每个元素分别出现一次、两次、一次。例如依次取 \(a=1,5,8,12\) 与 \(C_1\) 相加，得到四行
+	\[
+		(3,4,11,12),\quad(7,8,2,3),\quad
+		(10,11,5,6),\quad(1,2,9,10).
+	\]
+	于是 \(\eta_0^2=4+\eta_1+2\eta_2\)，\(\eta_0\eta_1=\eta_0+2\eta_1+\eta_2\)。代入三者的和，可写成
+	\begin{equation}\label{n1:eq:thirteen-period-action}
+		\eta_1=2-2\eta_0-\eta_0^2,\qquad
+		(\eta_0-1)\eta_1=-1 .
+	\end{equation}
+	消去 \(\eta_1\)，得到
+	\begin{equation}\label{n1:eq:cubic-class-polynomial-thirteen}
+		f(T)=T^3+T^2-4T+1,\qquad f(\eta_0)=0.
+	\end{equation}
+	轨道已有三个元素，故 \(f\) 是最小多项式。对单独给出的候选 \(f\)，也可验 \(f(1)=-1,\ f(-1)=5\)，排除三次首一式的所有有理根。
+\end{example}
+
+若底域是一般数域 \(K\)，怎样核验 \(K[X]\) 中一个候选方程的不可约性？下一个命题把这个问题化为有限次有理多项式分解，每一次都能用\secref{n1:sec:2503}的方法完成。
+
+\begin{proposition}\label{n1:prop:absolute-degree-certificate}
+	设 \(K=\mathbb Q(\omega)\)，\([K:\mathbb Q]=d\)，\(g\in K[X]\) 为 \(n\ge1\) 次首一多项式。记 \(A=K[X]/(g)\)、\(x=X\bmod g\)。则 \(g\) 在 \(K\) 上不可约，当且仅当存在整数 \(c\)，使 \(x+c\omega\) 在 \(A\) 上的乘法作为有理线性变换具有不可约的特征多项式。
+\end{proposition}
+\begin{proof}
+	设 \(y=x+c\omega\)。乘法变换的最小多项式等于 \(y\) 的最小多项式，因为 \(P(y)=0\) 推出乘法变换 \(P(M_y)=0\)，反向只须作用到 \(1\)。若特征多项式不可约，则它已是最小多项式，次数为 \(nd\)。因此 \(\mathbb Q[y]\) 是域且维数等于 \(A\) 的维数，两者相等，故 \(g\) 不可约。
+
+	反之，若 \(g\) 不可约，\(A\) 是数域，有 \(nd\) 个到 \(\mathbb C\) 的嵌入。两个不同的嵌入必在 \(x,\omega\) 之一上取值不同，故至多有一个整数 \(c\) 使它们在 \(x+c\omega\) 上取值相同。这样被排除的整数至多有 \(\binom{nd}{2}\) 个。在 \(0\le c\le\binom{nd}{2}\) 中取一个不被排除的整数，\(y\) 就有 \(nd\) 个不同共轭。其最小多项式次数必为 \(nd\)，等于乘法的特征多项式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1260 行。
+\subsection{由方程核验导子}
+\label{n1:subsec:2604:02}
+
+设 \(g\in\mathcal O_K[T]\) 首一、不可约，根 \(\theta\) 生成有限交换扩张 \(L/K\)。如果 \(\mathfrak p\nmid\operatorname{disc}(g)\)，局部幂基的判别式是单位，故在 \(\mathfrak p\) 处已经给出最大序，扩张在那里无分歧。对判别式的素因子 \(\mathfrak p\)，记其位置为 \(v\)，在 \(\mathcal O_{K_v}\) 上取 \(\prod_{w\mid v}\mathcal O_{L_w}\) 的一组基。令 \(P\) 的各列为幂基 \(1,\theta,\ldots,\theta^{[L:K]-1}\) 在这组整基中的坐标。迹配对的矩阵在换基时左右分别乘以 \(P^{\mathsf T}\) 和 \(P\)，故相对判别式理想在该处由 \(\operatorname{disc}(g)/(\det P)^2\) 生成。有限分歧处确定后，用\cref{n1:thm:global-artin-conductor}核验导子：若 \(w\mid v\)，有限处的指数是使 \(U_v^j\subseteq \operatorname N_{L_w/K_v}(L_w^\times)\) 的最小 \(j\ge0\)。实处则要检查延拓是否变为复位置。判定导子整除指定的模，才使该模的射线类群可以作用在候选域上。
+
+\begin{example}\label{n1:exm:thirteen-cubic-conductor}
+	取\eqref{n1:eq:cubic-class-polynomial-thirteen}中的 \(f\)，写 \(\theta=\eta_0\)，令 \(L=\mathbb Q(\theta)\)。由三次式的判别式公式，\(\operatorname{disc}(f)=169\)。对 \(\pi=\theta-4\)，有
+	\[
+		f(T+4)=T^3+13T^2+52T+65 .
+	\]
+	这是 \(13\) 处的 Eisenstein 多项式，由\cref{n1:thm:eisenstein-uniformizer}，\(13\) 全分歧且 \(v_L(\pi)=1\)，这里 \(v_L(13)=3\)。对 \(a_i\in\mathbb Q_{13}\)，\(a_0+a_1\pi+a_2\pi^2\) 中各非零项的赋值分别属于不同的模三剩余类。所以这个元素在 \(13\) 处整，当且仅当 \(a_0,a_1,a_2\in\mathbb Z_{13}\)。因 \(\pi=\theta-4\)，从 \(1,\pi,\pi^2\) 到 \(1,\theta,\theta^2\) 的换基矩阵是单位上三角整矩阵。因此 \(\theta\) 的幂基在唯一可能的指标素数处也是整基。域判别式为 \(13^2\)。若改用 \(2\theta\)，三个共轭差各乘 \(2\)，新多项式判别式就多出因子 \(2^6\)，域在 \(2\) 处仍无分歧。
+
+	惯性群在 \(13\) 处有三阶，而 \(U_{13}^1=1+13\mathbb Z_{13}\) 的每个有限连续商都是 \(13\) 群。这来自滤过商 \(U_{13}^j/U_{13}^{j+1}\simeq\mathbb F_{13}\)（\(j\ge1\)）。因此投影到这个三次扩张的 Galois 群后，局部互反映射在 \(U_{13}^1\) 上平凡，在 \(U_{13}^0\) 上却不平凡。导子指数恰为一。实位置完全分裂，故导子正是 \(13\)，无实因子。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1261 行。
+\subsection{类域的 Artin 核}
+\label{n1:subsec:2604:03}
+
+\begin{theorem}\label{n1:thm:verify-ray-equation}
+	设 \(K\) 为数域，\(H\) 是 \(R=\operatorname{Cl}_{\mathfrak m}(K)\) 的子群，\(L/K\) 是次数为 \([R:H]\) 的有限交换扩张，其导子整除 \(\mathfrak m\)。取与 \(\mathfrak m\) 的有限部分互素的分式理想 \(\mathfrak a_1,\ldots,\mathfrak a_s\)，使其在 \(R\) 中的类生成 \(H\)。则 \(L\) 是 \(H\) 所对应的类域，当且仅当所有 \(\mathfrak a_i\) 的 Artin 自同构在 \(L\) 上平凡。
+\end{theorem}
+\begin{proof}
+	有限层的整体互反律及导子条件给出满射 \(\varphi:R\to\operatorname{Gal}(L/K)\)。由\cref{n1:cor:ray-artin-norm-kernel}，其核是整体范数子群在射线类群中的像。所有 \(\varphi([\mathfrak a_i]_{\mathfrak m})=1\) 同时成立，等价于 \(H\subseteq\ker\varphi\)。两个子群在 \(R\) 中的指数都是 \([L:K]\)，于是相等。由\cref{n1:thm:global-class-field-existence}的唯一性即得正向判定；反之，所给类域的 Artin 核本来就是 \(H\)。
+\end{proof}
+
+要计算一个生成理想 \(\mathfrak a_i\) 的像，先将它写成模外素理想的幂积。给定其中一个素理想 \(\mathfrak p\)，在候选域中选 \(\mathfrak P\mid\mathfrak p\)。因为导子整除原模，\(\mathfrak p\) 在候选域中无分歧。分解群中恰有一个自同构，在 \(\mathfrak P\) 的剩余域上作 \(z\mapsto z^{\operatorname N\mathfrak p}\)。可在整基上逐项验证这个作用，再把各素理想的自同构按幂积中的指数相乘。扩张交换，故改变 \(\mathfrak P\) 不改变该自同构。
+
+\ProseParagraphBreak
+
+若从方程开始，还须验证候选域确为交换扩张。先验证 \(g\) 不可约。在 \(L=K[T]/(g)\) 中给出 \(g\) 的 \(n=\deg g\) 个不同根，就列出了所有 \(K\)-自同构可能取的生成元像。这证明扩张是 Galois 扩张。最后对这些生成元像作代入，比较两种复合次序的结果，就能验证交换性。
+
+\begin{example}\label{n1:exm:period-artin-kernel}
+	在 \(\mathbb Q\) 上取有限模 \(13\)。由\cref{n1:thm:ray-unit-exact}，射线类群 \(R\) 是模 \(13\) 的单位群除以 \(\{\pm1\}\) 所得的商群。它有六个元素，由 \((2)\) 的类生成。其三次商的核 \(H=C_0/\{\pm1\}\) 由 \((5)\) 的类生成。模 \(5\) 时
+	\[
+		f(T)\equiv (T+1)(T-2)(T+2)\pmod5 .
+	\]
+	三个根互异，且 \(5\nmid\operatorname{disc}(f)\)，所以 \((5)\) 的 Frobenius 平凡。扩张的次数和导子已在\subsecref{n1:subsec:2604:01}、\subsecref{n1:subsec:2604:02}核定，\cref{n1:thm:verify-ray-equation}即认出这个核。
+
+	还可以认出商群上具体的生成元。模 \(2\) 时 \(f\equiv T^3+T^2+1\) 无根，故不可约，\((2)\) 的 Frobenius 有三阶。由\eqref{n1:eq:thirteen-period-action}，自同构 \(\theta\mapsto2-2\theta-\theta^2\) 模 \(2\) 化为 \(\bar\theta\mapsto\bar\theta^2\)。因幂基在 \(2\) 处是整基，\(\bar\theta\) 生成剩余域，这就从方程读出了与 \(\zeta\mapsto\zeta^2\) 同向的算术 Frobenius。对任一素数 \(p\ne13\)，它在三次域中完全分裂当且仅当 \(p\bmod13\in C_0\)；其余两个陪集的作用互逆，剩余次数均为三。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1262 行。
+\subsection{类域方程的搜索}
+\label{n1:subsec:2604:04}
+
+在分圆算例中，已知大域的自同构，取一个轨道和就产生了所需方程。这个构造还有一个适用于任意已知有限 Galois 大域的选择方法。设欲求 \(E^J\)。相对迹 \(E\to E^J\) 是满射，因为在 \(E^J\) 上它等于乘以 \(|J|\)。对 \(E\) 的一组 \(K\)-基取相对迹，得到 \(E^J\) 的一组生成向量 \(u_1,\ldots,u_t\)。令 \(u(c)=\sum_{i=1}^t c^{i-1}u_i\)。对每个 \(\sigma\notin J\)，至少有一个 \(u_i\) 不被 \(\sigma\) 固定，故 \(\sigma u(c)-u(c)\) 是非零多项式。每个多项式至多排除 \(t-1\) 个整数 \(c\)，总共至多排除 \((|G|-|J|)(t-1)\) 个。逐个试 \(c\) 并核对稳定子，必能得到一个生成元。算法的代价包含在整个 \(E\) 中作运算的代价，即使所求子域很小，大域也可能有很高的次数。
+
+\ProseParagraphBreak
+
+若只给 \(K,\mathfrak m,H\)，存在定理仍能说明一种穷举搜索为何终止。先由射线呈示算出 \(n=[R:H]\)，再按整基系数的大小逐层枚举所有 \(n\) 次首一整系数多项式，这里的系数取在 \(\mathcal O_K\)。同时枚举每个候选的次数证书和全部根在候选域中的坐标。可按全部数据编码的总长度递增枚举，这样一个可约多项式不会拖住别的候选。通过\cref{n1:prop:absolute-degree-certificate}的次数检验后，用有理精确运算核对根、复合及交换性。再用整基求出可能分歧的素理想，在有限处依\secref{n1:sec:2603}计算导子，并在实处检查嵌入。最后检验 \(H\) 的生成元。这些检查均可取确定性的实现。例如整数分解可用试除，有限域多项式分解可用\secref{n1:sec:2502}的 Berlekamp 算法。\cref{n1:thm:verify-ray-equation}保证通过者给出要求的域。
+
+\ProseParagraphBreak
+
+例如，算有限位置的导子时，可先求候选域的整数环 \(\mathcal O_L\)。在整基坐标中求底域素理想 \(\mathfrak p\) 上方的素理想 \(\mathfrak P\)，并逐个检验自同构是否保持 \(\mathfrak P\)，由此得到分解群 \(D\)。设 \(w\) 是 \(\mathfrak P\) 对应的位置，令 \(v\) 为 \(\mathfrak p\) 对应的位置，记 \(e\) 为 \(\mathfrak P\) 在 \(\mathfrak p\mathcal O_L\) 中的指数。局部次数就是 \(|D|\)。在\cref{n1:thm:finite-local-norm-test}中取 \(b=1\)，便可用 \(v_{\mathfrak p}(|D|)\) 算出截断指数 \(c\)。模 \(\mathfrak P^{ec}\) 的单位可从 \(\mathcal O_L\) 中取代表。对每个代表，把它在 \(D\) 下的像相乘。这个积在 \(L_w\) 中被 \(D\) 固定，因而是 \(K_v\) 的一个单位，即所求的局部范数。将积模 \(\mathfrak P^{ec}\) 约化，再从 \(\mathcal O_K/\mathfrak p^c\) 在这个有限环中的像读出目标剩余类。这一嵌入是单射，因为 \(\mathfrak P^{ec}\cap\mathcal O_K=\mathfrak p^c\)。
+
+\ProseParagraphBreak
+
+上述枚举会终止，因为类域存在定理给出的 \(L/K\) 有整本原元：取任一本原元，再乘以非零整数清掉分母即可。该整元素的最小多项式、各共轭在幂基中的坐标，以及证明相对次数的有理数据，都能用有限长度编码，因而终会排到。这个论证给出终止性，运行时间仍取决于候选数据的长度。
+
+\ProseParagraphBreak
+
+若想缩小搜索范围，可以利用群 \(R/H\) 的指数 \(d\)。它是满足 \(x^d=1\) 对所有 \(x\in R/H\) 成立的最小正整数。这个指数整除扩张次数 \(n=[R:H]\)，两者未必相等。若 \(K\) 已含本原 \(d\) 次单位根，取由有限多个位置组成的集合 \(S\)，其中包括全部无穷位置、模内素理想及 \(d\) 上方的位置。再添入若干有限位置，使 \(S\) 中素理想的类生成 \(\operatorname{Cl}(\mathcal O_K)/\operatorname{Cl}(\mathcal O_K)^d\)。给 \(K\) 添入所有 \(S\)-单位的 \(d\) 次根，所得 Kummer 扩张包含所求类域。这里的 \(S\)-单位是指在 \(S\) 外各有限位置赋值为零的 \(K^\times\) 中的元素。
+
+\ProseParagraphBreak
+
+若 \(K\) 尚不含这些单位根，可先取 \(K'=K(\zeta_d)\)。在 \(K'\) 上取原射线条件在理想范数下的原像，得到的类域为 \(LK'\)，其中 \(L\) 是原来要找的类域。可列出 \(LK'/K\) 的所有 \(n\) 次子扩张，再按\cref{n1:thm:verify-ray-equation}和前面的次数、交换性及导子检验认出 \(L\)。射线商的预备计算见\cite[第~4~节]{Cohen-Stevenhagen-CFT}，\(S\)-单位生成的扩张见该文第~5~节引理~5.4，添根后的下降见同节 Case~2 及式~(5.7)--(5.9)。

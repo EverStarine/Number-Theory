@@ -1,0 +1,207 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 2.2 Fourier 变换与 Mellin 变换
+% 纲要位置：数论计划纲要.md，第 1354 行。
+
+\section{Fourier 变换与 Mellin 变换}
+\label{n2:sec:0202}
+
+给定 \(X>0\) 和正整数 \(q\)，怎样估计区间 \((X,2X)\) 中模 \(q\) 的一个剩余类的加权计数？取实轴上的光滑函数 \(w\)，使它的支集在 \((1,2)\) 内，令 \(f(u)=w(u/X)\)。把 \(f(y+kq)\) 对所有整数 \(k\) 相加，便得到以 \(q\) 为周期的函数。在整数 \(y=a\) 处求值，得到的恰是剩余类 \(a\bmod q\) 中各整数的权之和。
+
+\ProseParagraphBreak
+
+将这个周期函数展开成 Fourier 级数，常数项就是对各实数 \(y\) 在一个周期上取的平均，其余频率记录选取 \(y=a\) 后偏离平均的部分。我们先用 Fourier 变换求出这些系数。再问权函数怎样随尺度 \(X\) 改变。正实变量取对数后，\(n/X\) 的对数是 \(\log n-\log X\)，所以改变 \(X\) 相当于平移。由此可以用同一反演定理导出适用于伸缩的 Mellin 反演。
+
+% 纲要位置：数论计划纲要.md，第 1356 行。
+\subsection{Schwartz 函数的 Fourier 反演}
+\label{n2:subsec:0202:01}
+
+要由 Fourier 变换恢复函数值，下面先处理函数及其各阶导数在无穷远处都快速衰减的情形。取正整数 \(d\)，在 \(\mathbb R^d\) 上用通常的内积与 Lebesgue 测度，记 \(e(u)\coloneqq\exp(2\pi i u)\)。用 \(\beta\) 表示各坐标的求导次数构成的多重指标（包括不求导的情形），\(\lvert x\rvert\) 表示欧氏长度。若光滑函数 \(f:\mathbb R^d\rightarrow\mathbb C\) 的每个偏导数 \(\partial^\beta f\) 都满足
+\[
+    \sup_{x\in\mathbb R^d}(1+\lvert x\rvert)^N
+    \lvert\partial^\beta f(x)\rvert<\infty\qquad(N=0,1,2,\ldots),
+\]
+就称 \(f\) 为\term[Schwartzhanshu]{Schwartz 函数}[Schwartz function]\footnote{洛朗·施瓦茨（Laurent Schwartz，1915--2002），法国数学家，建立了广义函数的理论。}，全体这样的函数记作 \(\mathcal S(\mathbb R^d)\)。对这样的 \(f\)，定义它的\term[Fourierbianhuan]{Fourier 变换}[Fourier transform]\footnote{约瑟夫·傅里叶（Joseph Fourier，1768--1830），法国数学家，在研究热传导时系统地运用了三角级数。}为
+\[
+    \widehat f(\xi)\coloneqq\int_{\mathbb R^d}f(x)e(-x\cdot\xi)\,\mathrm{d}x .
+\]
+\symidx{\(\widehat f\)：Fourier 变换}
+
+\begin{lemma}\label{n2:lem:fourier-gaussian}
+    对 \(t>0\)，函数 \(g_t(x)=\exp(-\pi t\lvert x\rvert^2)\) 在 \(\mathbb R^d\) 上的 Fourier 变换是 \(t^{-d/2}\exp(-\pi\lvert\xi\rvert^2/t)\)。
+\end{lemma}
+\begin{proof}
+    在一维先取 \(t=1\)。把 \(\int_{\mathbb R}\exp(-\pi u^2)\,\mathrm{d}u\) 的平方化为平面极坐标积分，得到 \(2\pi\int_0^\infty r\exp(-\pi r^2)\,\mathrm{d}r=1\)，故 \(\widehat g_1(0)=1\)。积分号下求导后，用 \(g_1'(u)=-2\pi u g_1(u)\) 分部积分，有
+    \[
+        \widehat g_1'(\xi)=i\int_{\mathbb R}g_1'(u)e(-u\xi)\,\mathrm{d}u
+        =-2\pi\xi\widehat g_1(\xi).
+    \]
+    高斯衰减保证了求导合法且边界项消失。解此初值问题得 \(\widehat g_1(\xi)=\exp(-\pi\xi^2)\)。在每个坐标中令 \(v=\sqrt t\,u\)，再将 \(d\) 个绝对收敛的一维积分相乘，即得所求公式。
+\end{proof}
+
+\begin{theorem}[Fourier 反演]\label{n2:thm:schwartz-inversion}
+    若 \(f\in\mathcal S(\mathbb R^d)\)，则 \(\widehat f\in\mathcal S(\mathbb R^d)\)，且对任意 \(x\in\mathbb R^d\) 有
+    \[
+        f(x)=\int_{\mathbb R^d}\widehat f(\xi)e(x\cdot\xi)\,\mathrm{d}\xi .
+    \]
+\end{theorem}
+\begin{proof}
+    先看 \(\xi^\alpha\partial^\beta\widehat f(\xi)\)，其中 \(x^\beta=\prod_{j=1}^d x_j^{\beta_j}\)，\(\xi^\alpha\) 同理。在积分号下求导，所得被积函数多出因子 \((-2\pi i x)^\beta\)。再将频率因子 \(\xi^\alpha\) 换为指数核对 \(x\) 的偏导并分部积分，得到常数乘以 \(\partial^\alpha(x^\beta f)\) 的 Fourier 变换。这个导数可积，故该变换一致有界。所有步骤中的求导和边界项都由 \(f\) 及其导数的快速衰减控制。这证明了第一条断言，特别地，\(f,\widehat f\) 都可积。
+
+    为了在展开 \(\widehat f\) 后交换两次积分，先给反演积分加上因子 \(\exp(-\pi\varepsilon\lvert\xi\rvert^2)\)，其中 \(\varepsilon>0\)。展开后，被积函数的模由可积函数 \(\lvert f(y)\rvert\exp(-\pi\varepsilon\lvert\xi\rvert^2)\) 控制。交换积分次序，用\cref{n2:lem:fourier-gaussian}计算关于 \(\xi\) 的积分，得到因子 \(\varepsilon^{-d/2}\exp(-\pi|x-y|^2/\varepsilon)\)。再在剩下的积分中令 \(y=x-\sqrt\varepsilon\,v\)，得到
+    \[
+        \int_{\mathbb R^d}f(x-\sqrt\varepsilon\,v)
+        \exp(-\pi\lvert v\rvert^2)\,\mathrm{d}v.
+    \]
+    当 \(\varepsilon\downarrow0\) 时，\(f(x-\sqrt\varepsilon\,v)\) 对每个 \(v\) 趋于 \(f(x)\)。由于 \(f\) 有界，乘上的高斯函数又可积且积分为 \(1\)，所得积分趋于 \(f(x)\)。含 \(\widehat f\) 的积分中，被积函数的模至多为 \(\lvert\widehat f\rvert\)，故令 \(\varepsilon\downarrow0\) 即得到反演公式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1357 行。
+\subsection{格上的 Poisson 求和}
+\label{n2:subsec:0202:02}
+
+设 \(L=B\mathbb Z^d\)，其中 \(B\) 是可逆实方阵。格的基本平行多面体 \(B[0,1)^d\) 的体积称为格的\term[yutiji]{余体积}[covolume]，记为 \(\operatorname{vol}(L)=\lvert\det B\rvert\)。换格基时，\(B\) 右乘行列式为 \(\pm1\) 的整矩阵，余体积不变。要用指数函数 \(e(x\cdot\xi)\) 展开一个 \(L\)-周期函数，指数函数也须以每个 \(\ell\in L\) 为周期。将 \(\ell=Bn\) 代入，条件就是 \(n\cdot B^{\mathsf T}\xi\in\mathbb Z\) 对所有 \(n\in\mathbb Z^d\) 成立。取 \(n\) 为各个标准基向量可知，这等价于 \(B^{\mathsf T}\xi\in\mathbb Z^d\)。这些频率构成\term[duiouge]{对偶格}[dual lattice] \(L^\vee=B^{-\mathsf T}\mathbb Z^d\)，其中 \(B^{-\mathsf T}=(B^{\mathsf T})^{-1}\)。
+
+\begin{theorem}[Poisson 求和公式]\label{n2:thm:lattice-poisson}
+    若 \(L\) 是 \(\mathbb R^d\) 中的满秩格，\(f\in\mathcal S(\mathbb R^d)\)，则对所有 \(y\in\mathbb R^d\) 有
+    \begin{equation}\label{n2:eq:shifted-poisson}
+        \sum_{\ell\in L}f(y+\ell)
+        =\frac1{\operatorname{vol}(L)}
+        \sum_{\xi\in L^\vee}\widehat f(\xi)e(y\cdot\xi).
+    \end{equation}
+    两边绝对收敛，且在 \(y\) 的每个紧集上一致收敛。
+\end{theorem}
+\begin{proof}
+    记左端为 \(P(y)\)。当 \(y\) 在有界集内、\(n\in\mathbb Z^d\) 时，\(B\) 可逆意味着 \(1+\lvert y+Bn\rvert\) 与 \(1+\lvert n\rvert\) 的比值有正的上下界。取 \(N>d\)，定义 \(P\) 的级数及其逐项求导的各阶级数都可用 \((1+\lvert n\rvert)^{-N}\) 的常数倍逐项控制。在 \(2^j\le |n|<2^{j+1}\) 内，各坐标的绝对值都小于 \(2^{j+1}\)，所以只有 \(O_d(2^{jd})\) 个整数点。由 \(\sum_{j\ge0}2^{j(d-N)}<\infty\) 可知上界可求和，\(P\) 光滑，且 \(y\) 平移一个格向量只会改变求和的次序，故 \(P\) 以 \(L\) 为周期。
+
+    对 \(\xi\in L^\vee\)，将 \(P(y)e(-y\cdot\xi)\) 在基本区域上积分，再除以余体积。展开 \(P\)，在格向量 \(\ell\) 对应的一项中令 \(x=y+\ell\)。由于 \(e(\ell\cdot\xi)=1\)，换元后每项都在相应的平移区域上积分同一个函数 \(f(x)e(-x\cdot\xi)\)。这些区域恰好铺满 \(\mathbb R^d\)，因此 Fourier 系数等于 \(\widehat f(\xi)/\operatorname{vol}(L)\)。
+
+    由\cref{n2:thm:schwartz-inversion}，\(\widehat f\) 快速衰减，所以右边级数绝对且一致收敛。逐项积分知它与 \(P\) 有相同的 Fourier 系数。为看出这些系数决定函数，令 \(y=Bu\)，把两者之差写成单位周期的连续函数 \(H(u)\)。把积分区域改为以原点为中心的单位立方体 \(Q=[-1/2,1/2]^d\)，用下列三角多项式给 \(H\) 的平移加权。
+    \[
+        K_M(u)=\prod_{j=1}^d\frac1M
+        \left|\sum_{k=0}^{M-1} e(ku_j)\right|^2\qquad(M=1,2,\ldots).
+    \]
+    计算 \(\int_Q H(u-v)K_M(v)\,\mathrm dv\)。将 \(K_M(v)\) 展开成有限个指数项，再在每项中换元 \(w=u-v\)。由周期性，频率为 \(\xi\in\mathbb Z^d\) 的指数函数 \(e(v\cdot\xi)\) 与 \(H(u-v)\) 的乘积在 \(Q\) 上的积分，就是 \(H\) 的相应 Fourier 系数乘以 \(e(u\cdot\xi)\)。这些系数都为零，故上面的积分恒为零。
+
+    另一方面，\(K_M\) 的每个一维因子非负，展开后只有对角项的积分非零，故每个因子在 \([-1/2,1/2]\) 上的积分都为 \(1\)。给定 \(0<\delta<1/2\)，当 \(\delta\le |v_j|\le1/2\) 时，等比求和给出第 \(j\) 个因子至多为 \(1/(M\sin^2\pi\delta)\)。此时对其余 \(d-1\) 个坐标积分，各得 \(1\)。把 \(d\) 个坐标所得的界相加，可知 \(K_M\) 在 \(Q\setminus(-\delta,\delta)^d\) 上的积分至多为 \(d/(M\sin^2\pi\delta)\)。由 \(H\) 的一致连续性，先取 \(\delta\) 充分小，可使小盒内的 \(|H(u-v)-H(u)|\) 一致地小。再令 \(M\to\infty\)，由 \(H\) 有界，小盒外的贡献趋于零。因此上述积分一致趋于 \(H(u)\)，故 \(H=0\)。
+\end{proof}
+
+\term[Poissonqiuhegongshi]{Poisson 求和公式}[Poisson summation formula]\footnote{西梅翁·德尼·泊松（Siméon Denis Poisson，1781--1840），法国数学家，研究过定积分与 Fourier 级数之间的关系。}把节首的加权计数转为对偶格上的求和。令 \(L=q\mathbb Z\)，则余体积为 \(q\)，相邻对偶格点的距离为 \(1/q\)。
+
+\begin{example}\label{n2:exm:smooth-progression}
+    记 \(C_c^\infty((1,2))\) 为 \((1,2)\) 上有紧支集的光滑函数全体。取其中的 \(w\)，在区间外把它延拓为零。对于整数 \(q\ge1\)、\(a\in\mathbb Z\) 和实数 \(X\ge q\)，在 \(L=q\mathbb Z\)、\(y=a\) 处对 \(f(u)=w(u/X)\) 使用\eqref{n2:eq:shifted-poisson}，得到
+    \[
+        \sum_{\substack{n\in\mathbb Z\\ n\equiv a\bmod q}}w(n/X)
+        =\frac Xq\sum_{k\in\mathbb Z}\widehat w(kX/q)e(ak/q).
+    \]
+    在 \(\widehat f\) 的积分中以 \(u/X\) 为新变量，得到 \(\widehat f(\xi)=X\widehat w(X\xi)\)。因此 \(k=0\) 的一项为 \((X/q)\int_1^2 w(u)\,\mathrm{d}u\)。设 \(N\ge2\) 为整数，由 \(\widehat w\) 的衰减可知，非零频率贡献的绝对值至多为
+    \(C_{w,N}(X/q)^{1-N}\sum_{k\ne0}\lvert k\rvert^{-N}\)。这个估计对 \(a\) 一致。例如 \(q=3,\ X=300\) 时，第一对非零频率已须取 \(\widehat w(100)\) 与 \(\widehat w(-100)\)。随着 \(X/q\) 增大，可借助权函数的光滑性把误差降到 \(q/X\) 的任意固定次幂。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1358 行。
+\subsection{Mellin 反演}
+\label{n2:subsec:0202:03}
+
+在正半轴上作变量替换 \(x=\exp u\)，对 \(b>0\)，伸缩 \(x\mapsto bx\) 就成为平移 \(u\mapsto u+\log b\)，而测度 \(\mathrm{d}x/x\) 成为 \(\mathrm{d}u\)。对函数 \(w:(0,\infty)\rightarrow\mathbb C\)，在绝对收敛的 \(s\) 处定义\term[Mellinbianhuan]{Mellin 变换}[Mellin transform]\footnote{罗伯特·亚尔马尔·梅林（Robert Hjalmar Mellin，1854--1933），芬兰数学家，研究了积分变换及其与 \(\Gamma\) 函数的关系。}为
+\[
+    \mathcal M w(s)\coloneqq\int_0^\infty w(x)x^s\,\frac{\mathrm{d}x}{x},
+    \qquad x^s=\exp(s\log x).
+\]
+\symidx{\(\mathcal M w\)：Mellin 变换}
+
+\begin{theorem}[Mellin 反演]\label{n2:thm:mellin-inversion}
+    设 \(c\in\mathbb R\)，函数 \(u\mapsto \exp(cu)w(\exp u)\) 属于 \(\mathcal S(\mathbb R)\)。对每个 \(x>0\)，有绝对收敛的积分公式
+    \begin{equation}\label{n2:eq:mellin-inversion}
+        w(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}
+        \mathcal M w(s)x^{-s}\,\mathrm{d}s .
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    记 \(g(u)=\exp(cu)w(\exp u)\)。对 \(s=c+it\)，在变换的定义中改用 \(u=\log x\)，得到
+    \(\mathcal M w(c+it)=\widehat g(-t/(2\pi))\)。在 \(\log x\) 处应用\cref{n2:thm:schwartz-inversion}，将频率换为 \(-t/(2\pi)\) 并把积分限改回由小到大，便有
+    \[
+        x^c w(x)=\frac1{2\pi}\int_{\mathbb R}
+        \mathcal M w(c+it)\exp(-it\log x)\,\mathrm{d}t .
+    \]
+    右边的绝对收敛性来自 \(\widehat g\) 的快速衰减。两边除以 \(x^c\)，再用 \(\mathrm{d}s=i\,\mathrm{d}t\) 写回向上的竖线，即得结论。
+\end{proof}
+
+这一积分与\cite[式~(1.14.35)]{DLMF-Integral-Transforms}所用的 Mellin 归一化一致。例如 \(w(x)=\exp(-x)\) 的变换为 \(\Gamma(s)\)，初始积分在 \(\operatorname{Re}s>0\) 绝对收敛。对 \(c>0\)，\(\exp(cu-\exp u)\) 的各阶导数都是它本身乘以 \(\exp u\) 的多项式，在两端都快速衰减。因此可在任意这样的竖线上用\eqref{n2:eq:mellin-inversion}还原指数权。
+
+\ProseParagraphBreak
+
+对光滑的紧支集权，函数 \(u\mapsto e^{cu}w(e^u)\) 对每个实数 \(c\) 都是光滑的紧支集函数，所以 Mellin 反演线可以取任意实部。若把反演线移得很远，变换的增长还可以用来确定逆变换在哪里为零。设 \(0<A<B\)，\(w\in C_c^\infty((0,\infty))\) 的支集含于 \([A,B]\)。积分限于此区间，故可对 \(s\) 在紧集上逐次求导，\(\mathcal M w\) 是整函数。令 \(D=x\,\mathrm{d}/\mathrm{d}x\)。分部积分 \(j\) 次给出
+\[
+    (-s)^j\mathcal M w(s)=\int_A^B(D^j w)(x)x^s\,\frac{\mathrm{d}x}{x}.
+\]
+端点处的各阶导数均为零。对 \(s=\sigma+it\) 将 \(j=0\) 与 \(j\) 阶的估计合并，即得
+\begin{equation}\label{n2:eq:mellin-support-bound}
+    \lvert\mathcal M w(s)\rvert\le C_{w,A,B,j}
+    (1+\lvert s\rvert)^{-j}\max(A^\sigma,B^\sigma)
+    \qquad(j\ge0).
+\end{equation}
+反过来，若一个整函数 \(F\) 满足形如\eqref{n2:eq:mellin-support-bound}的界，取 \(j=2\) 即可看出它的逆变换在 \([A,B]\) 之外为零。事实上，对 \(x>B\)，可把积分线移到 \(\operatorname{Re}s=R>0\)。在两条固定竖线间，\(F(s)x^{-s}\) 随 \(\lvert t\rvert\) 至少按 \((1+\lvert t\rvert)^{-2}\) 衰减，因此横边消失。新积分为 \(O((B/x)^R)\)，其中常数与 \(R\) 无关。令 \(R\to\infty\) 即得零。对 \(0<x<A\) 把积分线移到 \(-R\)，相应的界为 \(O((x/A)^R)\)。
+
+% 纲要位置：数论计划纲要.md，第 1359 行。
+\subsection{平滑权的 Mellin 衰减}
+\label{n2:subsec:0202:04}
+
+对一个固定的权，\eqref{n2:eq:mellin-support-bound}在每条闭竖直带上给出任意阶的衰减。若要估计靠近尺度 \(X\) 的整数之和，可以取一个随区间一起收窄的权。区间越窄，权函数的导数可能越大，所以须算出 Mellin 变换从多高开始衰减，以及这一高度与区间宽度的关系。
+
+\begin{proposition}\label{n2:prop:mellin-decay}
+    固定 \(\phi\in C_c^\infty((-1,1))\)，令 \(X>0\)、\(0<h\le1\)，并取 \(w_{X,h}(x)=\phi(\log(x/X)/h)\)。设 \(\alpha\le\sigma\le\beta\) 是固定闭区间，\(j\ge0\) 是整数。则对一切 \(t\in\mathbb R\)，有
+    \[
+        \lvert\mathcal M w_{X,h}(\sigma+it)\rvert
+        \le C_{\phi,\alpha,\beta,j}\,hX^\sigma(1+h\lvert t\rvert)^{-j}.
+    \]
+\end{proposition}
+\begin{proof}
+    换元 \(v=\log(x/X)/h\)，则 \(x=X\exp(hv)\)，测度变为 \(h\,\mathrm{d}v\)。记 \(s=\sigma+it\)，变换等于
+    \[
+        hX^s\int_{-1}^1\phi(v)\exp(h\sigma v)\exp(ihtv)\,\mathrm{d}v.
+    \]
+    在给定的 \(\sigma\) 区间上，\(\phi(v)\exp(h\sigma v)\) 的前 \(j\) 阶导数都有与 \(h\) 无关的界。若 \(h\lvert t\rvert\le1\)，直接对绝对值积分即可。若 \(h\lvert t\rvert>1\)，对振荡因子连续分部积分 \(j\) 次，每次得到因子 \(-1/(iht)\)，端点项为零。合并两界即得结论。
+\end{proof}
+
+权函数的支集在 \([X\exp(-h),X\exp(h)]\) 内，这个区间在对数坐标中的长度为 \(2h\)。在 \(j>1,\ T\ge0\) 时，对上式在 \(\lvert t\rvert>T\) 积分可得
+\[
+    \int_{\lvert t\rvert>T}\lvert\mathcal M w_{X,h}(\sigma+it)\rvert\,\mathrm{d}t
+    \le C'_{\phi,\alpha,\beta,j}\,X^\sigma(1+hT)^{1-j}.
+\]
+例如 \(h=X^{-1/2}\)、\(X\ge1\) 时，原区间长度与 \(\sqrt X\) 同阶。要利用平滑性压低截断误差，需要使 \(T/\sqrt X\) 足够大。缩短原区间会相应地提高反演积分所需的截断高度。
+
+% 纲要位置：数论计划纲要.md，第 1360 行。
+\subsection{格的 \texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 变换公式}
+\label{n2:subsec:0202:05}
+
+在 Poisson 公式中取高斯函数，右边仍是高斯函数，只是参数从 \(t\) 变成 \(1/t\)。因此，即使 \(t\) 很小、原来的格点和收敛得慢，也可以改算参数为 \(1/t\) 的和。对满秩格 \(L\subset\mathbb R^d\)，这个带高斯权的和称为\term[theta jishu]{\(\theta\) 级数}[theta series]
+\[
+    \Theta_L(t)\coloneqq\sum_{\ell\in L}\exp(-\pi t\lvert\ell\rvert^2)
+    \qquad(t>0).
+\]
+\symidx{\(\Theta_L(t)\)：格的 \(\theta\) 级数}
+取 \(y=0\)，将\cref{n2:lem:fourier-gaussian}代入\eqref{n2:eq:shifted-poisson}，立即得到
+\begin{equation}\label{n2:eq:lattice-theta}
+    \Theta_L(t)=\frac{t^{-d/2}}{\operatorname{vol}(L)}\Theta_{L^\vee}(1/t).
+\end{equation}
+当 \(t\downarrow0\) 时，对偶格上零向量的权始终为 \(1\)，其余各项均趋于零。对 \(0<t\le1\)，每一项都有可求和的上界 \(\exp(-\pi|\xi|^2)\)，故可逐项取极限，得到 \(\Theta_{L^\vee}(1/t)\to1\)。于是 \(\Theta_L(t)\sim t^{-d/2}/\operatorname{vol}(L)\)。
+
+\begin{example}\label{n2:exm:theta-two-squares}
+    用 \(r_2(m)\) 表示满足 \(a^2+b^2=m\) 的有序整数对 \((a,b)\) 的个数，计入符号，且 \(r_2(0)=1\)。取 \(L=\mathbb Z^2=L^\vee\)，按长度的平方分组，有
+    \[
+        \Theta_L(t)=\sum_{m\ge0}r_2(m)\exp(-\pi tm).
+    \]
+    在对偶格中，长度平方为 \(1\) 的向量是 \((\pm1,0),(0,\pm1)\)。当 \(0<t\le1\) 时，其余非零向量的贡献至多为
+    \(\exp(-2\pi/t)\sum_{m\ge2}r_2(m)\exp(-\pi(m-2))\)，末尾的常数因高斯衰减而有限。故\eqref{n2:eq:lattice-theta}给出
+    \[
+        \sum_{m\ge0}r_2(m)\exp(-\pi tm)
+        =\frac1t\bigl(1+4\exp(-\pi/t)+O(\exp(-2\pi/t))\bigr).
+    \]
+    例如取 \(t=1/4\)，除零向量给出的 \(4\) 以外，四个最短非零向量合计贡献 \(16\exp(-4\pi)\)。
+\end{example}
+
+在一维，\(\Theta_{\mathbb Z}(t)-1=2\sum_{n\ge1}\exp(-\pi n^2t)\)。取 \(\operatorname{Re}s=\sigma>1\)，乘 \(t^{s/2}\) 后对 \(\mathrm{d}t/t\) 积分。在第 \(n\) 项中令 \(v=\pi n^2t\)，所得绝对积分的和是 \(2\pi^{-\sigma/2}\Gamma(\sigma/2)\sum_{n\ge1}n^{-\sigma}<\infty\)，故可逐项积分，得到
+\[
+    \int_0^\infty(\Theta_{\mathbb Z}(t)-1)t^{s/2}\,\frac{\mathrm{d}t}{t}
+    =2\pi^{-s/2}\Gamma(s/2)\sum_{n\ge1}n^{-s}.
+\]
+这里先扣去零向量的贡献，积分在无穷远处才会收敛。恒等式\eqref{n2:eq:lattice-theta}又把 \(0<t<1\) 的一段化为大参数下的积分；两端因此可以分别处理。

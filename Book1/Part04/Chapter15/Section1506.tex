@@ -1,0 +1,212 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 15.6 分歧对应与 Hilbert 符号
+% 纲要位置：数论计划纲要.md，第 802 行。
+
+\section{分歧对应与 Hilbert 符号}
+\label{n1:sec:1506}
+
+给定非 Archimedes 局部域的一个有限交换扩张，底域单位的互反像在扩张域上作用。对正整数 \(j\)，若把单位限制为模 \(\pi^j\) 余 \(1\) 的数，其中 \(\pi\) 是底域统一化元，所得自同构就组成一个随 \(j\) 增大而缩小的子群。从哪一层起只剩恒等自同构，可以用范数群来判断。
+
+\ProseParagraphBreak
+
+\(\mathbb Q_2(\sqrt2)/\mathbb Q_2\) 的单位范数恰为模 \(8\) 余 \(1\) 或 \(7\) 的单位。因此 \(5\in U_{\mathbb Q_2}^2\) 的互反像非平凡，而 \(U_{\mathbb Q_2}^3\) 中的元素都作用平凡。这两条计算只判定了主单位在模 \(4\) 和模 \(8\) 两层的作用。要知道分歧群在哪个实上标处从非平凡变为平凡，还要将这些单位层与上标分歧群逐一对应起来。以下先计算给定全分歧扩张的深层主单位范数，然后到\secref{n1:sec:1504}已经构造的有限扩张中，直接用统一化元之差计算整个上标滤过。借助商群定理，就可以求出任一有限交换扩张上各个实上标处的互反像。最后把范数条件用于根式扩张，得到 Hilbert 符号。
+
+% 纲要位置：数论计划纲要.md，第 804 行。
+\subsection{范数与单位滤过的精细关系}
+\label{n1:subsec:1506:01}
+
+设 \(L/K\) 为非 Archimedes 局部域的全分歧有限 Galois 扩张，\(e=[L:K]>1\)，群为 \(G\)。记 \(b\) 为最后一个下标跳跃，\(\delta=v_L(\mathfrak D_{L/K})\) 为不同指数。由\eqref{n1:eq:hilbert-different-sum}和 \(\varphi=\varphi_{L/K}\) 的定义，
+\begin{equation}\label{n1:eq:deep-norm-break}
+	\delta+b+1=\sum_{k=0}^b |G_k|
+	=e+\sum_{k=1}^b |G_k|=e\bigl(1+\varphi(b)\bigr).
+\end{equation}
+当 \(j>b\) 时，深层主单位的范数群只需 \(e,\delta,j\) 三个数就能确定。
+
+\begin{proposition}\label{n1:prop:exact-deep-unit-norms}
+	设 \(L/K\) 是非 Archimedes 局部域的全分歧 Galois 扩张，次数为 \(e>1\)，最后一个下标跳跃为 \(b\)，不同指数为 \(\delta\)。对每个整数 \(j>b\)，有
+	\[
+		N_{L/K}(U_L^j)=U_K^m,\qquad
+		m=\left\lfloor\frac{j+\delta}{e}\right\rfloor.
+	\]
+\end{proposition}
+\begin{proof}
+	取 \(L\) 的统一化元 \(\theta\)，记 \(P\) 为其在 \(K\) 上的最小多项式。扩张全分歧，故 \(P\) 为 \(e\) 次 Eisenstein 多项式，且 \(v_L(P'(\theta))=\delta\)（\cref{n1:thm:monogenic-different}）。取 \(x\in\mathfrak m_L^j\)，展开 \(N(1+x)=\prod_{\sigma\in G}(1+\sigma x)\)。对 \(G\) 的每个非空子集 \(S\)，出现一项 \(x_S=\prod_{\sigma\in S}\sigma x\)。设 \(H\) 为左乘作用下 \(S\) 的稳定子，\(r=|S|\)，\(h=|H|\)，\(F=L^H\)。由于 \(S\) 是若干个 \(H\) 轨道之并，\(h\mid r\)。因 \(L/F\) 全分歧，\(v_L|_F=h v_F\)。又 \(x_S\in F\)，故 \(v_F(x_S)=v_L(x_S)/h\ge rj/h\)。\(S\) 在 \(G\) 下的同一轨道由左陪集 \(G/H\) 枚举：取代表 \(s\)，子集 \(sS\) 对应的项是 \(s(x_S)\)。这正是 \(F\) 到 \(L\) 的各个 \(K\)-嵌入在 \(x_S\) 上的取值。因此这个轨道的各项之和是 \(\operatorname{Tr}_{F/K}(x_S)\)。
+
+	对 \(\sigma\ne1\) 有 \(v_L(\sigma\theta-\theta)\le b+1\)。对全分歧扩张 \(L/F\) 用 Hilbert 不同公式，可得其不同指数 \(\delta_{L/F}\le(h-1)(b+1)\le(r-1)j\)，最后一步用到 \(h\le r\) 和 \(b+1\le j\)。由不同理想的塔式公式（\cref{n1:thm:different-tower}）有 \(\delta_{L/F}+h\delta_{F/K}=\delta\)。又 \(F/K\) 的分歧指数为 \(e/h\)，于是分式理想的迹公式（\cref{n1:prop:local-trace-of-ideal}）给出
+	\[
+		v_K\bigl(\operatorname{Tr}_{F/K}(x_S)\bigr)
+		\ge\left\lfloor\frac{rj+\delta-\delta_{L/F}}{e}\right\rfloor
+		\ge m.
+	\]
+	对各轨道求和后，范数展开式中除常数 \(1\) 外的部分都属于 \(\mathfrak m_K^m\)。因此 \(N(1+x)\in U_K^m\)。
+
+	反过来，由 \(j\ge b+1\) 和\eqref{n1:eq:deep-norm-break}知 \(m\ge1\)。给定 \(u\in U_K^m\)，可仿照\cref{n1:prop:unit-test-norms}的证明，把 \(P\) 的常数项乘以 \(u\)，再找一个足够接近 \(\theta\) 的根。若 \(u=1\)，取原像 \(1\)。其余情形令 \(\Delta=P(0)(u-1)\)，\(d=v_L(\Delta)-\delta\)。因 \(v_K(P(0))=1\) 且 \(j+\delta<e(m+1)\)，故 \(d\ge e(m+1)-\delta\ge j+1>b+1\)。置 \(t=\theta^d\)。由 \(P\) 的根为所有 \(\sigma\theta\)，得
+	\[
+		\frac{P(\theta+tY)+\Delta}{P'(\theta)t}
+		=Y\prod_{\sigma\ne1}
+		\left(1+\frac{tY}{\theta-\sigma\theta}\right)
+		+\frac{\Delta}{P'(\theta)t}.
+	\]
+	各乘积因子模 \(\mathfrak m_L\) 都是 \(1\)，末项是单位。约化所得一次多项式有单根，故 Hensel 引理给出 \(y\in\mathcal O_L\)，使 \(\gamma=\theta+ty\) 为 \(P+\Delta\) 的根。修改后常数项变为 \(uP(0)\)。乘以单位 \(u\) 不改变它的赋值，其余系数仍满足 Eisenstein 条件，故新多项式不可约，正是 \(\gamma\) 的最小多项式。两多项式的常数项之比给出 \(N(\gamma/\theta)=u\)，而 \(\gamma/\theta=1+ty/\theta\in U_L^j\)。
+\end{proof}
+
+例如 \(L=\mathbb Q_2(\sqrt2)\) 是全分歧二次扩张。两个共轭元 \(\sqrt2,-\sqrt2\) 之差的赋值为 \(v_L(2\sqrt2)=3\)，故 \(b=2,\ \delta=3\)。取 \(j=3,4\)，两次都得到 \(N(U_L^j)=U_{\mathbb Q_2}^3\)。到 \(j=5\) 时，像才下降为 \(U_{\mathbb Q_2}^4\)。
+
+% 纲要位置：数论计划纲要.md，第 805 行。
+\subsection{单位滤过的互反像}
+\label{n1:subsec:1506:02}
+
+固定底域 \(K\) 的统一化元 \(\pi\)，设 \(q=|k_K|\)。取\cref{n1:thm:finite-unit-test-fields}的扩张 \(E_n/K\)，并记 \(E_0=K\)。设 \(A=\operatorname{Gal}(E_n/K)\)，对 \(0\le s\le n\) 记 \(B_s=\operatorname{Gal}(E_n/E_s)\)，特别地 \(B_0=A\)，\(B_n=1\)。沿用多项式构造的记号 \(\sigma_a(\lambda_n)=[a](\lambda_n)\)。当 \(s\ge1\) 时，\(\sigma_a\) 限制到 \(E_s\) 为恒等，当且仅当 \(a\equiv1\pmod{\pi^s}\)。这样就能用单位的剩余类列出 \(B_s\) 的元素。
+
+\begin{lemma}\label{n1:lem:test-field-real-ramification}
+	设 \(E_n/K\) 为\cref{n1:thm:finite-unit-test-fields}中第 \(n\ge1\) 层，记 \(A=\operatorname{Gal}(E_n/K)\)，\(B_s=\operatorname{Gal}(E_n/E_s)\)。对任意实数 \(u\ge0\)，置 \(s=\min\{\lceil u\rceil,n\}\)。则
+	\[
+		A^u=B_s=\operatorname{rec}_{E_n/K}(U_K^s).
+	\]
+\end{lemma}
+\begin{proof}
+	由\cref{n1:eq:unit-test-lower-displacement}，非恒等的单位作用 \(\sigma_a\) 在统一化元上的差的赋值为 \(q^{v_K(a-1)}\)。设 \(q^{i-1}-1<t\le q^i-1\)，其中 \(1\le i<n\)。这时 \(q^{i-1}<\lceil t\rceil+1\le q^i\)，所以 \(\sigma_a\) 属于 \(A_t=A_{\lceil t\rceil}\) 的条件 \(q^{v_K(a-1)}\ge\lceil t\rceil+1\) 就是 \(v_K(a-1)\ge i\)。因此
+	\[
+		A_t=B_i\qquad(q^{i-1}-1<t\le q^i-1).
+	\]
+	此外 \(A_0=A\)，\(t>q^{n-1}-1\) 时 \(A_t=1\)。由 \(|A|=(q-1)q^{n-1}\) 和 \(|B_i|=q^{n-i}\)，在上述第 \(i\) 段上 Herbrand 函数的增量为
+	\[
+		(q^i-q^{i-1})\frac{|B_i|}{|A|}=1.
+	\]
+	故区间 \((q^{i-1}-1,q^i-1]\) 恰映为 \((i-1,i]\)，从而 \(A^u=B_s\)，包括 \(u=0\) 和 \(u>n-1\) 的情形。
+
+	在 \(E_s\) 上作用平凡的元素在 \(K^\times\) 中的全体原像是 \(\langle\pi\rangle U_K^s\)（\cref{n1:prop:unit-test-norms}）。当 \(s=0\) 时，这个等式就是 \(K^\times=\langle\pi\rangle U_K^0\)。统一化元 \(\pi\) 在 \(E_n\) 上也作用平凡。由互反映射的满射性和对取子域的相容性，即得 \(B_s=\operatorname{rec}_{E_n/K}(U_K^s)\)。
+\end{proof}
+
+\begin{proposition}\label{n1:prop:integer-reciprocity-ramification}
+	设 \(L/K\) 为非 Archimedes 局部域的有限交换扩张，\(G=\operatorname{Gal}(L/K)\)。对每个整数 \(j\ge0\)，都有 \(\operatorname{rec}_{L/K}(U_K^j)=G^j\)。在 \(K^\times\) 中，\(G^j\) 的原像为 \(U_K^j N_{L/K}(L^\times)\)。
+\end{proposition}
+\begin{proof}
+	因 \(N_{L/K}(L^\times)\) 为开且有限指数的子群，可取 \(n,h\ge1\) 使它包含 \(U_K^n\) 和 \(\pi^h\)。令 \(K_h/K\) 为 \(h\) 次无分歧扩张，\(\Omega=E_n K_h\)。由于 \(E_n/K\) 全分歧而 \(K_h/K\) 无分歧，\(\Omega/K\) 的分歧指数至少为 \([E_n:K]\)，剩余次数至少为 \(h\)，两者之积至多为 \([E_n:K]h\)。所以这两个下界都是等号，限制自同构给出
+	\[
+		D=\operatorname{Gal}(\Omega/K)=A\times\operatorname{Gal}(K_h/K).
+	\]
+	元素在 \(\Omega\) 上作用平凡，当且仅当它在两个子域上都作用平凡。由两个范数核的交得到 \(N_{\Omega/K}(\Omega^\times)=\langle\pi^h\rangle U_K^n\)，据范数子群对应（\cref{n1:cor:local-class-field-lattice}），\(L\subseteq\Omega\)。
+
+	因此 \(\Omega/K_h\) 全分歧，\(\Omega/E_n\) 无分歧。最大无分歧子域为 \(K_h\)，惯性群是 \(A\times1\)。\(E_n\) 的统一化元在 \(\Omega\) 中仍是统一化元。对惯性群 \(A\times1\) 中的元素，用 \(E_n\) 的统一化元计算位移，得到与原来相同的赋值，因为从 \(E_n\) 到 \(\Omega\) 的分歧指数为一。这使得每个非负下标群都是 \(E_n/K\) 中相应下标群与平凡群的直积，两边 Herbrand 函数的被积函数也相同。所以
+	\begin{equation}\label{n1:eq:reciprocity-test-product-real}
+		D^u=A^u\times1\qquad(u\ge0).
+	\end{equation}
+	另一方面，所有单位在 \(K_h\) 上作用平凡。其子群 \(U_K^j\) 在 \(E_n\) 上的像由\cref{n1:lem:test-field-real-ramification}给出，\(j\ge n\) 时像为平凡群。因此 \(\operatorname{rec}_{\Omega/K}(U_K^j)=D^j\)。限制到 \(L\)，Herbrand 商群定理（\cref{n1:thm:herbrand-quotient}）把 \(D^j\) 映满 \(G^j\)。最后，若 \(x\in K^\times\) 的互反像落在 \(G^j\)，可选一个 \(u\in U_K^j\) 具有同样的互反像。于是 \(x/u\) 在核 \(N_{L/K}(L^\times)\) 中。这就得到了 \(G^j\) 的原像。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 806 行。
+% 纲要条目：相邻整数之间的上标分歧群　（分析跳跃时不预先使用整数性）
+\subsection{相邻整数之间的上标分歧群}
+\label{n1:subsec:1506:03}
+
+整数层的互反像已经算出。要找两个整数之间的群，回到证明中的合成域 \(\Omega\)：式\eqref{n1:eq:reciprocity-test-product-real}把它的上标群化为 \(E_n/K\) 中已经逐段求出的群。这样可以确定每个半开区间内取哪一层，再把结果限制到 \(L\)。
+
+\begin{theorem}\label{n1:thm:reciprocity-ramification-filtration}
+	设 \(L/K\) 为非 Archimedes 局部域的有限交换扩张，\(G=\operatorname{Gal}(L/K)\)。对于每个实数 \(u\ge0\)，有
+	\[
+		G^u=\operatorname{rec}_{L/K}(U_K^{\lceil u\rceil}),\qquad
+		\operatorname{rec}_{L/K}^{-1}(G^u)
+		=U_K^{\lceil u\rceil}N_{L/K}(L^\times).
+	\]
+	在 \(-1<u\le0\) 上，\(G^u=G^0\) 为惯性群，在 \(u=-1\) 处为整个 \(G\)。
+\end{theorem}
+\begin{proof}
+	如\cref{n1:prop:integer-reciprocity-ramification}的证明，取包含 \(L\) 的 \(\Omega=E_n K_h\)，仍记 \(D=\operatorname{Gal}(\Omega/K)\)。由\cref{n1:lem:test-field-real-ramification}与式~\eqref{n1:eq:reciprocity-test-product-real}，对每个整数 \(j\ge1\) 和每个 \(j-1<u\le j\) 都有 \(D^u=D^j\)。Herbrand 商群定理在每个实数参数上均成立，故限制到 \(L\) 得 \(G^u=G^j\)。当 \(u>0\) 时，取 \(j=\lceil u\rceil\)，再代入整数层的互反像即得两式。\(u=0\) 正是整数层公式的零次情形。负指标的断言来自\cref{n1:def:herbrand-function}对 \([-1,0]\) 的约定。
+\end{proof}
+
+在上述有限交换扩张中，取一个在惯性群 \(G^0\) 上非平凡的一维复特征标 \(\chi\)。因为充分深的主单位群都包含在互反核中，可取使 \(\chi\circ\operatorname{rec}_{L/K}\) 在 \(U_K^c\) 上平凡的最小非负整数 \(c\)。由 \(\chi\) 在惯性群上非平凡，知 \(c\ge1\)。在 \(u=c-1\) 处，\(\chi(G^{c-1})\ne1\)。而对每个 \(u>c-1\)，已有 \(\lceil u\rceil\ge c\)，故 \(\chi(G^u)=1\)。特别地，
+\begin{equation}\label{n1:eq:ramified-character-last-break}
+	\max\{u\ge0:\chi(G^u)\ne1\}=c-1.
+\end{equation}
+回到节首的 \(\mathbb Q_2(\sqrt2)/\mathbb Q_2\)，这里 \(c=3\)。在 \(u=2\) 处，\(5\) 的互反像仍在 \(G^2\) 中且非平凡。任意 \(2<u\le3\) 则有 \(\lceil u\rceil=3\)，这段内的群均为 \(U_{\mathbb Q_2}^3\) 的像，即平凡群。因而最后一个上标跳跃恰为 \(2\)。
+
+% 纲要位置：数论计划纲要.md，第 807 行。
+% 纲要条目：Hasse–Arf 定理的证明
+\subsection{Hasse–Arf 定理的证明}
+\label{n1:subsec:1506:04}
+% 此处证明第十二章的定理 \cref{n1:thm:hasse-arf}，前提为本节先行建立的互反与分歧对应。
+
+现在可以完成\cref{n1:thm:hasse-arf}的证明，同时识别一维特征标的 Artin 导子。
+
+\begin{theorem}[Hasse–Arf]\label{n1:thm:hasse-arf-local-proof}
+	非 Archimedes 局部域的有限交换扩张 \(L/K\) 的每个上标跳跃都是整数。设 \(\chi\) 为 \(\operatorname{Gal}(L/K)\) 的一维复特征标，则 \(a_K(\chi)\) 等于使 \(\chi\circ\operatorname{rec}_{L/K}\) 在 \(U_K^c\) 上平凡的最小整数 \(c\ge0\)。
+\end{theorem}
+\begin{proof}
+	若 \(u\ge0\) 是跳跃，令 \(G^{u+}\) 为 \(u\) 右方充分近处的群。有限交换群 \(G/G^{u+}\) 的一维特征标能区分其元素，因而可取特征标在 \(G^u/G^{u+}\) 上非平凡。将它拉回为 \(G\) 的特征标 \(\chi\)，则 \(u\) 是 \(\chi(G^v)\ne1\) 的最后一个参数。式~\eqref{n1:eq:ramified-character-last-break}给出 \(u=c-1\in\mathbb Z\)。在负指标处只有 \(-1\) 可能发生跳跃。
+
+	若 \(\chi\) 分歧，由\cref{n1:prop:abelian-break-detection}的一维导子公式，其 Swan 导子为 \(c-1\)，Artin 导子为 \(c\)。若 \(\chi\) 无分歧，它在惯性群上已平凡，单位群的像是惯性群，所以 \(c=0\)，导子定义也给出 \(a_K(\chi)=0\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:two-lower-breaks-congruence}
+	设 \(p\) 为素数，\(L/K\) 是次数为 \(p^2\) 的全分歧循环扩张，群在两个下标 \(b_1<b_2\) 处依次由 \(p^2\) 阶降为 \(p\) 阶、再降为平凡群。Herbrand 函数在第二段的斜率为 \(1/p\)，所以第二个上标跳跃是 \(b_1+(b_2-b_1)/p\)。定理给出下标间的同余限制 \(b_2\equiv b_1\pmod p\)。例如在\cref{n1:exm:upper-cyclotomic-twenty-seven}中，取 \(\mathbb Q_3(\zeta_{27})\) 在其二次子域上的九次循环扩张。下标群对取子群相容，故两次下降仍发生在下标 \(2,8\)，其差被 \(3\) 整除。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 808 行。
+\subsection{Hilbert 符号的配对构造与范数核}
+\label{n1:subsec:1506:05}
+
+设 \(K\) 为非 Archimedes 局部域，\(m\ge2\) 在 \(K\) 中可逆，且 \(K\) 含有全部 \(m\) 次单位根 \(\mu_m\)。给定 \(a,b\in K^\times\)，取 \(\alpha^m=a\)。每个 \(K\)-共轭元都是 \(\xi\alpha\)，其中 \(\xi\in\mu_m\)，故 \(E=K(\alpha)\) 是 Galois 扩张。映射 \(\sigma\mapsto\sigma(\alpha)/\alpha\) 把它的群嵌入 \(\mu_m\)，故 \(E/K\) 循环。
+
+\begin{definition}\label{n1:def:local-hilbert-symbol}
+	设 \(K\) 为含全部 \(m\) 次单位根的非 Archimedes 局部域，其中 \(m\ge2\) 在 \(K\) 中可逆。对 \(a,b\in K^\times\)，取 \(\alpha^m=a\)，记 \(E=K(\alpha)\)。取统一化元在无分歧扩张上诱导算术 Frobenius 的互反映射，定义 \(m\) 次\term[Hilbertfuhao]{Hilbert 符号}[Hilbert symbol]为
+	\[
+		(a,b)_{K,m}=\frac{\operatorname{rec}_{E/K}(b)(\alpha)}{\alpha}\in\mu_m.
+	\]
+	\symidx{\((a,b)_{K,m}\)：以 \(b\) 的互反像作用于 \(a\) 的 \(m\) 次方根的 Hilbert 符号}
+\end{definition}
+
+\begin{theorem}\label{n1:thm:local-hilbert-norm-pairing}
+	设 \(K\) 为非 Archimedes 局部域，整数 \(m\ge2\) 在 \(K\) 中可逆，且 \(\mu_m\subset K\)。则 \(m\) 次 Hilbert 符号诱导有限群 \(M=K^\times/K^{\times m}\) 上取值于 \(\mu_m\) 的完美双乘法配对。对固定的 \(a\)，有
+	\[
+		(a,b)_{K,m}=1\quad\Longleftrightarrow\quad
+		b\in N_{K(\sqrt[m]{a})/K}\bigl(K(\sqrt[m]{a})^\times\bigr).
+	\]
+	并且 \((a,b)_{K,m}=(b,a)_{K,m}^{-1}\)。
+\end{theorem}
+\begin{proof}
+	另一个根为 \(\xi\alpha\)，互反像固定 \(\xi\)，故比值不变。第二变元的乘法性由互反同态给出。对第一变元，取 \(\alpha_1^m=a_1,\alpha_2^m=a_2\)，在两个根式域的合成上用同一个互反像作用于 \(\alpha_1\alpha_2\)，即得 \((a_1a_2,b)_{K,m}=(a_1,b)_{K,m}(a_2,b)_{K,m}\)。值的 \(m\) 次幂均为 \(1\)，故可在两边取 \(M\) 为定义域。比值为 \(1\) 当且仅当互反像固定生成元 \(\alpha\)，而互反映射的核是 \(N_{E/K}(E^\times)\)。
+
+	群 \(M\) 是有限的。事实上，赋值部分模 \(m\) 后有限，单位群模任一主单位群也有限。选取足够大的整数 \(s>2v_K(m)\)，对 \(u\in U_K^s\) 在 \(1\) 处对 \(X^m-u\) 用带导数估计的 Hensel 引理（\cref{n1:thm:hensel-newton-bound}），得到 \(u\in K^{\times m}\)。若 \(a\) 在 \(M\) 中非平凡，扩张 \(E/K\) 非平凡，互反映射满射，故存在 \(b\) 使 \((a,b)_{K,m}\ne1\)。于是 \(M\to\operatorname{Hom}(M,\mu_m)\) 在第一变元上单射。将 \(M\) 分解为循环群，每个循环因子的阶均整除 \(m\)，其到 \(\mu_m\) 的同态数恰等于该阶。因此该单射为同构，且这些同态也能区分第二变元中的元素。
+
+	最后证明换位公式。将 \(X^m-a\) 分解成首一不可约多项式的乘积。因 \(\mu_m\subset K\)，每个因子的任一根 \(\beta\) 都生成 \(E\)。所以该因子的常数项就是 \(N_{E/K}(-\beta)\)。将所有常数项相乘得到 \(-a\)，它也是 \(E/K\) 的范数，故 \((a,-a)_{K,m}=1\)。在 \((ab,-ab)_{K,m}=1\) 中展开两变元，再约去 \((a,-a)_{K,m}\) 与 \((b,-b)_{K,m}\)，便得 \((a,b)_{K,m}(b,a)_{K,m}=1\)。
+\end{proof}
+
+Hilbert 符号的换位和规范化也可对照\cite[第~III~章第~4~节，定理~4.4、注~4.5，第~113--114~页]{Milne-CFT}。
+
+% 纲要位置：数论计划纲要.md，第 809 行。
+\subsection{二次与高次符号的局部算例}
+\label{n1:subsec:1506:06}
+
+\begin{example}\label{n1:exm:dyadic-hilbert-pairing}
+	取 \(K=\mathbb Q_2\)。由\cref{n1:exm:unit-norm-sqrt-two}，对任意奇单位 \(v\) 有
+	\[
+		(2,v)_{K,2}=
+		\begin{cases}
+			1,&v\equiv1,7\pmod8,\\
+			-1,&v\equiv3,5\pmod8 .
+		\end{cases}
+	\]
+	例如 \(1+\sqrt2\) 的范数为 \(-1\)，故 \((2,-1)_{K,2}=1\)，而 \((2,5)_{K,2}=-1\)。若第一变元改为 \(-1\)，相应的域是 \(K(i)\)。它的单位范数恰为模 \(4\) 余 \(1\) 的单位（\cref{n1:exm:dyadic-sum-two-squares}），所以 \((-1,-1)_{K,2}=-1\)。这也给出了对角值可以非平凡的例子。
+\end{example}
+
+仍设 \(\mu_m\subset K\)，记 \(q=|k_K|\)。若 \(m\) 与剩余特征互素，由 Hensel 引理，约化把 \(\mu_m(K)\) 同构映到 \(\mu_m(k_K)\)，因而 \(m\mid(q-1)\)。对 \(\eta\in\mu_m(k_K)\)，记 \([\eta]\) 为它在 \(\mu_m(K)\) 中的唯一提升。此时可以将任意一对元素的符号化为一个剩余域幂。
+
+\begin{proposition}\label{n1:prop:tame-hilbert-residue}
+	设 \(K\) 为剩余域有 \(q\) 个元素的非 Archimedes 局部域。设 \(m\ge2\) 与 \(q\) 互素，且 \(\mu_m\subset K\)。写 \(a=\pi^r u,\ b=\pi^s v\)，其中 \(\pi\) 为统一化元，\(u,v\) 为单位，\(r,s\in\mathbb Z\)。则
+	\[
+		(a,b)_{K,m}
+		=\left[\left((-1)^{rs}\frac{\bar u^{\,s}}{\bar v^{\,r}}\right)^{(q-1)/m}\right].
+	\]
+\end{proposition}
+\begin{proof}
+	给定单位 \(u\)，在某个有限剩余域扩张中取 \(\bar u\) 的一个 \(m\) 次方根。在相应无分歧扩张中，由 Hensel 引理可将此根提升为 \(\alpha^m=u\)，因为约化多项式的根都是单根。故 \(K(\alpha)/K\) 无分歧，任一单位 \(v\) 在其上作用平凡，给出 \((u,v)_{K,m}=1\)。而 \(\pi\) 的互反像在剩余域上取 \(q\) 次幂，所以 \((u,\pi)_{K,m}\) 的约化为 \(\bar\alpha^{q-1}=\bar u^{(q-1)/m}\)。由换位公式得到 \((\pi,v)_{K,m}=(v,\pi)_{K,m}^{-1}\)。最后由 \((\pi,-\pi)_{K,m}=1\) 得到 \((\pi,\pi)_{K,m}=(-1,\pi)_{K,m}\)。将 \((\pi^r,\pi^s)_{K,m}\)、\((u,\pi^s)_{K,m}\)、\((\pi^r,v)_{K,m}\) 与 \((u,v)_{K,m}\) 相乘。约化后，第一项产生 \((-1)^{rs(q-1)/m}\)，第二、三项分别贡献 \(\bar u^{s(q-1)/m}\) 和 \(\bar v^{-r(q-1)/m}\)，第四项为 \(1\)。取唯一的单位根提升便得到公式。
+\end{proof}
+
+\begin{example}\label{n1:exm:cubic-hilbert-seven}
+	取 \(K=\mathbb Q_7,\ m=3\)，用 \(\zeta\) 表示约化为 \(4\in\mathbb F_7\) 的三次单位根。模 \(7\) 非零立方只有 \(1,-1\)，所以 \(X^3-2\) 的约化是不可约可分三次式。若 \(\alpha^3=2\)，则 \(K(\alpha)/K\) 是三次无分歧扩张，算术 Frobenius \(F\) 给出
+	\[
+		\overline{F(\alpha)/\alpha}=\bar\alpha^6=4.
+	\]
+	因此 \((2,7)_{K,3}=\zeta\)，而 \((7,2)_{K,3}=\zeta^{-1}\)。更一般地，对每个 \(b\in K^\times\) 有 \((2,b)_{K,3}=\zeta^{v_7(b)}\)。因此当 \(3\nmid v_7(b)\) 时，交换两个变元会把一个本原三次单位根换成另一个。若 \(3\mid v_7(b)\)，两个符号都为 \(1\)。
+\end{example}

@@ -1,0 +1,112 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1848 至 1853 行。
+
+\section{大筛的取值算子}
+\label{n2:sec:1401}
+
+给定一段连续整数和它们的系数，指数多项式在每个取值点的值都是这些系数的一个线性组合。用一个矩阵记录这些线性组合，第 \(j\) 行计算第 \(j\) 个取值。要比较取值的模平方和与系数的模平方和，只须估计这个矩阵的算子范数。若两行只差一个模为 \(1\) 的因子，那么无论系数怎样取，对应的两个取值的模都一样。对于一般的两行，可以先算它们的内积，看看内积的模怎样随取值点之间的距离变化。
+
+\subsection{指数多项式的取值}
+\label{n2:subsec:1401:01}
+
+设 \(M\in\mathbb Z,\ N\ge1\) 为整数，记 \(I=(M,M+N]\cap\mathbb Z\)。用 \(e(t)=\exp(2\pi i t)\)，将系数向量 \(a=(a_n)_{n\in I}\) 对应到圆周 \(\mathbb T=\mathbb R/\mathbb Z\) 上的指数多项式
+\[
+  S_a(x)=\sum_{n\in I}a_n e(nx).
+\]
+在圆周上积分时取归一化弧长测度，使整个圆周的测度为 \(1\)。在 \(\mathbb C^I\) 上取内积 \(\langle a,b\rangle=\sum_{n\in I}a_n\overline{b_n}\)，对第一个变量线性。由此得到的有限维 Hilbert 空间\footnote{戴维·希尔伯特（David Hilbert，1862--1943），德国数学家，研究了积分方程及其谱理论。}可以等距地实现为圆周上由这些指数函数张成的子空间。由 \(\int_0^1e(kx)\,\mathrm dx=\mathbf1_{k=0}\) 对整数 \(k\) 成立，展开并积分即得
+\[
+   \int_0^1|S_a(x)|^2\,\mathrm dx=\sum_{n\in I}|a_n|^2=\|a\|_2^2 .
+\]
+给定圆周上的点 \(x_1,\ldots,x_R\)，我们要把连续积分换成离散的模平方和。对应的取值算子为
+\[
+ T\colon\mathbb C^I\longrightarrow\mathbb C^R,\qquad
+ (Ta)_j=S_a(x_j).
+\]
+在值域中也采用欧氏范数，即各坐标的模平方和的平方根。若用 \(\Delta\) 表示使 \(\|Ta\|_2^2\le\Delta\|a\|_2^2\) 对所有 \(a\) 成立的最小常数，则 \(\Delta=\|T\|^2\)。逐点用 Cauchy--Schwarz 不等式，得 \(|S_a(x_j)|\le\sqrt N\|a\|_2\)，两边平方再相加只能得到 \(\Delta\le RN\)。这个估计把每个点上的最坏情形分别相加。要找更小的常数，须研究一列系数究竟能在哪些点上同时取得大值。
+
+\begin{example}\label{n2:exm:ls-two-samples}
+ 取 \(I=\{1,2\}\)，在 \(0,1/2\) 两点取值，所得两个和是 \(a_1+a_2\) 和 \(-a_1+a_2\)。模平方相加恰为 \(2(|a_1|^2+|a_2|^2)\)。若两次都在 \(0\) 处取值，则取 \(a_1=a_2=1\) 就使比值达到 \(4\)。两种情形的点数和项数都相同，常数却相差一倍。
+\end{example}
+
+\subsection{圆周上的分离点集}
+\label{n2:subsec:1401:02}
+
+对实数 \(t\)，令 \(\|t\|_{\mathbb T}=\min_{m\in\mathbb Z}|t-m|\)。若任意两个不同编号 \(j,k\) 均满足 \(\|x_j-x_k\|_{\mathbb T}\ge\delta\)，就称这些点在圆周上是 \(\delta\)-分离的，其中 \(0<\delta\le1\)。例如 \(1/20,3/10,19/20\) 在 \([0,1)\) 中依次排列，相邻的两个差是 \(1/4,13/20\)。还须计入从 \(19/20\) 绕回 \(1/20\) 的一段，它长 \(1/10\)，所以三点的最小间距是 \(1/10\)。
+
+\ProseParagraphBreak
+
+若 \(R\ge2\)，把代表元在 \([0,1)\) 中排好，从每个点正向走到下一个点的各条弧都长至少 \(\delta\)，包括绕过 \(0\) 的最后一条。弧长之和是 \(1\)，故 \(R\le\delta^{-1}\)。一个点时这个界也由 \(\delta\le1\) 成立。另一方面，对任一正整数 \(q\)，取 \(\delta=1/q\) 和等距点 \(j/q\)（\(0\le j<q\)）就能使 \(R=q=\delta^{-1}\)。大筛中的 \(\delta^{-1}\) 反映了圆周能容纳的点数。两个点若很近，指数多项式在这两点的模就可能同时很大。下文用区间长度 \(N\) 和点距共同估计这种关联。
+
+\subsection{算子范数的对偶原理}
+\label{n2:subsec:1401:03}
+
+矩阵 \(T\) 的第 \(j\) 行、第 \(n\) 列元素是 \(e(nx_j)\)。它的伴随矩阵 \(T^*\) 把点上的权 \(b=(b_1,\ldots,b_R)\) 送到区间上的向量
+\[
+  (T^*b)_n=\sum_{j=1}^R b_j e(-nx_j).
+\]
+共轭转置产生了这里的负号。在筛法中，从原矩阵的不等式转到伴随矩阵的不等式，所用的是下面的\term[duiouyuanli]{对偶原理}[duality principle]。
+
+\begin{proposition}\label{n2:prop:ls-operator-duality}
+ 给定非空有限整数区间 \(I\)、\(R\ge1\) 个圆周点 \(x_1,\ldots,x_R\) 及实数 \(D\ge0\)。以下两条不等式等价，而且最小的可取常数 \(D\) 相同：
+ \begin{align*}
+  \sum_{j=1}^R\left|\sum_{n\in I}a_n e(nx_j)\right|^2
+    &\le D\sum_{n\in I}|a_n|^2 &&(a\in\mathbb C^I),\\
+  \sum_{n\in I}\left|\sum_{j=1}^R b_j e(-nx_j)\right|^2
+    &\le D\sum_{j=1}^R|b_j|^2 &&(b\in\mathbb C^R).
+ \end{align*}
+\end{proposition}
+\begin{proof}
+ 任一向量 \(v\) 满足 \(\|v\|_2=\sup_{\|u\|_2=1}|\langle u,v\rangle|\)。上界是 Cauchy--Schwarz 不等式；\(v\ne0\) 时取 \(u=v/\|v\|_2\) 得到等号。若第一式成立，利用 \(\langle Ta,b\rangle=\langle a,T^*b\rangle\)，对单位向量 \(a\) 取上确界便得
+ \[
+    \|T^*b\|_2=\sup_{\|a\|_2=1}|\langle Ta,b\rangle|
+                \le\sqrt D\,\|b\|_2 .
+ \]
+ 对 \(T^*\) 重复同一论证，并用 \((T^*)^*=T\)，得到反向蕴含。因此两个不等式所允许的常数完全相同。
+\end{proof}
+
+为了看出取值点的间距怎样进入范数，可将 \(\|T^*b\|_2^2\) 写成 \(\langle TT^*b,b\rangle\)。矩阵 \(TT^*\) 的第 \(j,k\) 个元素是 \(T\) 的第 \(j\) 行与第 \(k\) 行的内积，称 \(TT^*\) 为各行的\term[Gramjuzhen]{Gram 矩阵}[Gram matrix]\footnote{约尔根·佩德森·格拉姆（Jørgen Pedersen Gram，1850--1916），丹麦数学家，研究了最小二乘法与正交展开。}。由于 \(TT^*\) 等于它的共轭转置，可取它的一组单位正交特征向量为基。若 \(b\) 在这组基下的坐标为 \(c_j\)，相应的特征值为 \(\lambda_j\)，那么 \(\langle TT^*b,b\rangle=\sum_j\lambda_j|c_j|^2\)。当 \(b\ne0\) 时，除以 \(\sum_j|c_j|^2\) 后所得的比值至多为最大特征值，取对应的特征向量时达到等号，故 \(\Delta=\max_j\lambda_j\)。
+
+\subsection{区间指数和核}
+\label{n2:subsec:1401:04}
+
+将矩阵相乘，便有 \((TT^*)_{jk}=K_I(x_j-x_k)\)，其中
+\begin{equation}\label{n2:eq:ls-interval-kernel}
+ K_I(t)=\sum_{n\in I}e(nt)=
+ \begin{cases}
+    N,&t\in\mathbb Z,\\[2pt]
+    e\bigl((M+(N+1)/2)t\bigr)
+       \dfrac{\sin(\pi Nt)}{\sin(\pi t)},&t\notin\mathbb Z .
+ \end{cases}
+\end{equation}
+\symidx{\(K_I(t)\)：区间 \(I\) 的指数和核}
+当 \(t\in\mathbb Z\) 时，每一项 \(e(nt)\) 都等于 \(1\)。否则，有限几何级数的和为 \(e((M+1)t)(1-e(Nt))/(1-e(t))\)，将分子、分母写成正弦与指数的乘积便得到第二行。此时由 \(|\sin(\pi t)|\ge2\|t\|_{\mathbb T}\) 以及逐项取模可得
+\[
+   |K_I(t)|\le\min\{N,(2\|t\|_{\mathbb T})^{-1}\}.
+\]
+对角项都等于 \(N\)。若频率区间整体平移整数 \(v\)，并取新系数 \(a'_{n+v}=a_n\)，则第 \(j\) 个取值会乘上 \(e(vx_j)\)。这个因子不改变取值的模，故平移不影响最佳常数 \(\Delta\)。
+
+\begin{example}\label{n2:exm:ls-two-point-kernel}
+ 只取两个不同的点 \(0,t\)。此时 \(TT^*\) 的对角元都是 \(N\)，另外两个元素互为共轭。其特征多项式为 \((\lambda-N)^2-|K_I(t)|^2\)，故最佳常数恰为 \(N+|K_I(t)|\)。例如 \(N=8\) 时，两点相距 \(1/8\) 就使非对角元为零，常数为 \(8\)。将距离缩小到 \(1/16\)，非对角元的模为 \(1/\sin(\pi/16)\)，而当 \(t\to0\) 时，常数趋向 \(16\)。在\cref{n2:fig:ls-two-point-kernel}中可以看到第一个零点以及它左边的变化。
+\end{example}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=18cm,y=2.85cm,font=\small]
+   \draw[->] (0,0)--(.54,0) node[right]{\(t\)};
+   \draw[->] (0,0)--(0,1.12) node[above]{\(\lvert K_I(t)\rvert/8\)};
+   \node[left] at (0,1){\(1\)};
+   \foreach \x/\t in {.0625/{1/16},.125/{1/8},.25/{1/4},.375/{3/8},.5/{1/2}}{
+    \draw (\x,0)--(\x,-.023) node[below]{\(\t\)};
+   }
+   \draw[gray,dashed] (.0625,0)--(.0625,.64073);
+   \draw[thick,blue!55!black] (0,1)
+    \foreach \l/\u in {.0001/.125,.125/.25,.25/.375,.375/.5}{
+     -- plot[domain=\l:\u,samples=51] (\x,{abs(sin(1440*\x)/(8*sin(180*\x)))})
+    };
+   \fill[blue!55!black] (.0625,.64073) circle[radius=1.35pt];
+ \end{tikzpicture}
+ \caption[长度为八的区间核]{两点取值时，曲线的高度等于非对角元的模与对角元之比。点距为 \(1/8\) 的非零整数倍时，两行正交。}
+ \label{n2:fig:ls-two-point-kernel}
+\end{figure}
+
+逐对控制 \(|K_I(x_j-x_k)|\) 能说明何时两行接近正交。点数一多，直接累加这些绝对值会遇到调和和。\hyperref[n2:sec:1402]{下一节}对所有整数取非负权，并使区间内的权至少为 \(1\)，让对偶二次型中的非对角项在求和后同时消失。

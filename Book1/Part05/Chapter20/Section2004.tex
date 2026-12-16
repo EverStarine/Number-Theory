@@ -1,0 +1,232 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 20.4 函数域的类域论
+% 纲要位置：数论计划纲要.md，第 1036 行。
+
+\section{函数域的类域论}
+\label{n1:sec:2004}
+
+\chapref{n1:ch:19}为证明数域的整体互反律，构造了 \(K(\zeta_N)/K\) 的一个循环子扩张，使指定的有限位置的局部次数都是给定整数的倍数。对函数域，扩大常数域就能做到这一点。怎样选择常数域的扩张次数？
+
+\ProseParagraphBreak
+
+把 \(\mathbb F_q(T)\) 的常数扩到 \(\mathbb F_{q^2}\)，一次位置的剩余域从 \(\mathbb F_q\) 变成 \(\mathbb F_{q^2}\)，二次位置则分成两个位置，剩余域保持 \(\mathbb F_{q^2}\)。整个扩张无分歧，但一次位置的局部次数为二，二次位置上方每个完备化的局部次数却为一。可见即使常数扩张的次数固定，局部次数也随原位置的次数而变。
+
+% 纲要位置：数论计划纲要.md，第 1038 行。
+\subsection{局部互反像的乘积}
+\label{n1:subsec:2004:01}
+
+以下设 \(K\) 是全常数域 \(k=\mathbb F_q\) 上的一元函数域，\(p=\operatorname{char}k\)。对有限交换扩张 \(L/K\)，置 \(G=\operatorname{Gal}(L/K)\)。选取 \(w\mid v\)，将局部互反像嵌入分解群 \(D_w\subseteq G\)，记所得映射为 \(r_v:K_v^\times\to G\)。因 \(G\) 交换，换 \(w\) 给出同一映射。局部域 \(K_v\) 仍是剩余域有限的完备离散赋值域，\chapref{n1:ch:14}、\chapref{n1:ch:15}的局部基本类及其不变量均适用：\(u_{w/v}\in H^2(D_w,L_w^\times)\) 的不变量是 \(1/|D_w|+\mathbb Z\)，限制到有限扩域使局部不变量乘以相应的局部次数。由局部互反律，无分歧位置的单位属于核，定义
+\[
+  \Theta_{L/K}(x)=\prod_v r_v(x_v),\qquad x\in\mathbb I_K .
+\]
+扩张只有有限多个分歧位置，每个 idèle 又几乎处处为单位，所以该乘积只有有限项可能非平凡。同一 \(v\) 上方各位置的局部范数都被 \(r_v\) 消去，所以 \(\Theta_{L/K}\) 消去 idèle 范数。要验证连续性，在分歧处取足够深的主单位群，在其余位置取单位群，所得开子群已落在核内。局部互反对取子域和换底域的相容性也逐项传给 \(\Theta_{L/K}\)。
+
+\ProseParagraphBreak
+
+对 \(a\in K^\times\)，要证明 \(\Theta_{L/K}(a)=1\)。固定特征标 \(\chi:G\to\mathbb Q/\mathbb Z\)，以 \(K^\times\) 中的 \(a\) 和 \(\chi\) 构成循环代数类 \(A=A(\chi,a)\)，见\cref{n1:prop:artin-character-invariant}。具体地，若 \(\chi\) 有阶 \(n>1\)，取 \(T=L^{\ker\chi}\) 以及满足 \(\chi(\sigma)=1/n+\mathbb Z\) 的生成元，则 \(A\) 由 \((T/K,\sigma,a)\) 表示。对每个位置应用该命题，得到
+\begin{equation}\label{n1:eq:function-field-invariant-product}
+  \chi(\Theta_{L/K}(a))=\sum_v\operatorname{inv}_{K_v}(A\otimes_K K_v).
+\end{equation}
+平凡特征给出零类。非平凡特征的右端也只有有限项，因为在无分歧处，若 \(a\) 是单位，它就是局部范数。证明这个和为零，需要一类已知满足主 idèle 乘积公式、又能容纳这些局部次数的辅助扩张。
+
+% 纲要位置：数论计划纲要.md，第 1039 行。
+\subsection{次数映射与常数扩张}
+\label{n1:subsec:2004:02}
+
+记 \(K_r=K\mathbb F_{q^r}\)，以 \(\varphi:c\mapsto c^q\) 表示\(\mathbb F_{q^r}/\mathbb F_q\) 的算术 Frobenius 及其固定 \(K\) 的延拓。因 \(k\) 是全常数域，\(K_r/K\) 的 Galois 群为 \(\langle\varphi\rangle\)，阶为 \(r\)。
+
+\begin{proposition}\label{n1:prop:constant-field-artin-degree}
+  设 \(v\) 是 \(K\) 的一个 \(d\) 次位置。在 \(K_r/K\) 中，\(v\) 无分歧，有 \(\gcd(d,r)\) 个延拓，各延拓的剩余次数为 \(r/\gcd(d,r)\)，每个上方位置相对于新常数域的次数为 \(d/\gcd(d,r)\)，其 Frobenius 是 \(\varphi^d\)。因此
+  \[
+    \Theta_{K_r/K}(x)=\varphi^{\deg(x)},\qquad
+    \deg(x)=\sum_v [k_v:k]\,v(x_v).
+  \]
+\end{proposition}
+\begin{proof}
+  取 \(\mathbb F_{q^r}/k\) 的一个生成元，记其最小多项式为 \(f\)。由\cref{n1:prop:function-field-full-constants}的证明，\(f\) 在 \(K\) 上仍不可约。它的 \(r\) 个根对应于 \(\mathbb F_{q^r}\) 到 \(\bar k\) 的 \(r\) 个 \(k\)-嵌入。在 \(k_v=\mathbb F_{q^d}\) 上，\(f\) 的各不可约因子与这些根在 \(q^d\) 次幂作用下的轨道一一对应。每个轨道的长度都是 \(r/\gcd(d,r)\)，故因子共有 \(\gcd(d,r)\) 个。各因子互素，提升到 \(K_v\) 后给出相应的无分歧扩张，其剩余域均为 \(\mathbb F_{q^{\operatorname{lcm}(d,r)}}\)。因此每个上方位置相对于 \(\mathbb F_{q^r}\) 的次数为 \(\operatorname{lcm}(d,r)/r=d/\gcd(d,r)\)。
+
+  算术 Frobenius 在常数上取 \(q^d\) 次幂。局部单位映为 \(1\)，统一化元映为 \(\varphi^d\)，相乘即得所示公式。主 idèle 的次数为零，故常数扩张的乘积公式成立。
+\end{proof}
+
+给定位置的有限集 \(S\) 和正整数 \(n\)。若要使 \(K_r/K\) 在每个 \(v\in S\) 的局部次数都被 \(n\) 整除，取 \(r\) 为各 \(n[k_v:k]\) 的公倍数即可。由上命题，\(r/\gcd(r,[k_v:k])=r/[k_v:k]\) 确为 \(n\) 的倍数。于是式~\eqref{n1:eq:function-field-invariant-product}中每个非零局部类都可用同一个循环常数扩张消去：取 \(S\) 为这些位置，\(n\) 为 \(\chi\) 的阶，对局部类的限制使不变量乘以相应的局部次数。若 \(S\) 为空可直接取 \(r=1\)。要由逐处分裂推出这个循环代数在 \(K_r\) 上分裂，还要证明循环扩张的 Hasse 范数定理。
+
+% 纲要位置：数论计划纲要.md，第 1040 行。
+% 纲要条目：整体互反律与类域存在定理
+\subsection{整体互反律与类域存在定理}
+\label{n1:subsec:2004:03}
+
+先估计范数指数。设 \(\mathfrak m=\sum_v m_v v\) 是非零有效除子，记 \(U(\mathfrak m)\) 为在 \(m_v>0\) 处取 \(1+\mathfrak p_v^{m_v}\)、在其余位置取 \(\mathcal O_v^\times\) 所成的直积。将模外除子群除以所有满足 \(b\equiv1\bmod\mathfrak m\) 的 \(b\in K^\times\) 所给的主除子群，就得到射线类群 \(\operatorname{Pic}_{\mathfrak m}(K)\)。这里的同余要求 \(v(b-1)\ge m_v\) 对每个 \(m_v>0\) 的位置都成立。给定一个 idèle，用弱逼近选取主 idèle 除掉，使各模内分量落入指定的主单位群，再取模外的赋值除子。两次所除的主 idèle 之商在模内都同余于 \(1\)，故所得模外除子代表同一个射线类。每个模外除子都可以用统一化元的幂实现，而射线类平凡时，再除去一个满足同余条件的主 idèle 即可使模外分量全为单位。因此
+\[
+  \mathbb I_K/(K^\times U(\mathfrak m))\simeq\operatorname{Pic}_{\mathfrak m}(K).
+\]
+由全常数域下的一次除子存在定理，先取一个次数一的除子。若其在某个模内位置的系数为 \(n_v\)，就用弱逼近取 \(b\in K^\times\)，在各个模内位置同时满足 \(v(b)=-n_v\)。加上主除子 \((b)\) 后，次数不变，支集却移到了模外。因此射线类群的次数像为 \(\mathbb Z\)。
+
+\ProseParagraphBreak
+
+从射线类中忘去模内同余条件，用上段移去模内支集的办法，得到次数零子群 \(\operatorname{Pic}_{\mathfrak m}^0(K)\) 到 \(\operatorname{Pic}^0(K)\) 的满射，其核由普通除子类为零的那些射线类组成。一个这样的模外除子可写成 \((b)\)，其中 \(b\) 在模内各处都是单位。其射线类由 \(b\) 在这些位置的单位剩余类确定，故核是 \(\prod_{m_v>0}(\mathcal O_v/\mathfrak p_v^{m_v})^\times\) 的商。核与像都有限，射线类群的次数零子群也有限。
+
+\begin{lemma}\label{n1:lem:function-field-norm-bound}
+  设 \(L/K\) 为 \(n\) 次有限 Galois 扩张，则 \([C_K:N_{L/K}C_L]\le n\)。若扩张循环，则等号成立，且在各处均为局部范数的 \(a\in K^\times\) 必为 \(L/K\) 的整体范数。
+\end{lemma}
+\begin{proof}
+  写 \(H=C_K/N_{L/K}C_L\)。无分歧处局部单位均有单位范数原像，在其余有限多个位置局部范数群也开，故可取非零模 \(\mathfrak m\)，其支集包含全部分歧位置，使 \(U(\mathfrak m)\) 中每个 idèle 都是范数。这里可对每个 \(v\) 只在一个 \(w\mid v\) 处放入原像。群 \(H\) 是射线类群的商，且被 \(n\) 消去，因为将底域 idèle 嵌入扩域再取范数是取 \(n\) 次幂。以上对次数零子群和次数方向的描述遂说明 \(h=|H|\) 有限。对可能非交换的局部扩张，范数群开也可直接由范数在 \(1\) 处的微分是非零迹看出：局部扩张可分，故可选迹非零的元素 \(z\)，并乘以底域的一个非零元使 \(z\) 整。于是 \(N(1+tz)=1+t\operatorname{Tr}(z)+\cdots\) 是整系数多项式。若 \(v(1-b)>2v(\operatorname{Tr}(z))\)，在 \(t=0\) 处用 Hensel 引理就能解出 \(N(1+tz)=b\)。
+
+  用除子的次数计数控制 \(h\)。将 \(H\) 的每个复特征 \(\eta\) 拉回到射线类群，令 \(L_{\mathfrak m}(u,\eta)\) 为级数 \(\sum_D\eta(D)u^{\deg D}\)，其中 \(D\) 遍历模外有效除子。它在 \(0<u<q^{-1}\) 有绝对收敛的 Euler 乘积。在任一模外射线类中取 \(d\) 次代表 \(B\)，其中的有效除子恰为 \(B+(b)\)，这里 \(b\in L(B)\) 且 \(b\equiv1\bmod\mathfrak m\)。若 \(d>2g-2+\deg\mathfrak m\)，约化映射
+  \[
+    L(B)\longrightarrow\prod_{m_v>0}\mathcal O_v/\mathfrak p_v^{m_v}
+  \]
+  满射。因为 \(B\) 在模内各位置的系数为零，\(L(B)\) 中的函数在这些位置都整，约化映射有定义。其核为 \(L(B-\mathfrak m)\)，由\cref{n1:thm:function-field-riemann-roch}，两空间的维数之差为 \(\deg\mathfrak m\)，恰等于目标空间的维数。每个有效除子的代表 \(b\) 唯一，因为两个这样的 \(b\) 之商是常数，在模内任一处约化都等于 \(1\)，故只能是 \(1\)。取约化值为 \(1\) 的原像，它们构成 \(L(B-\mathfrak m)\) 的一个陪集，所以每个 \(d\) 次射线类中有效除子的个数均为 \(q^{d+1-g-\deg\mathfrak m}\)。
+
+  对在次数零子群上非平凡的 \(\eta\)，同一次数的射线类组成该子群的一个陪集，在其上对特征值求和得零，故大次数的系数全为零。若 \(\eta\) 只依赖次数，则 \(\eta(D)=z^{\deg D}\)（\(z\) 是单位根），大次数系数是某个固定常数乘 \((qz)^d\)。所以在 \(u=q^{-1}\) 附近，只有平凡特征的级数有极点，且为单极点。
+
+  记 \(\mathcal P_1\) 为模外且在 \(H\) 中代表单位类的位置集合，令 \(T(u)=\log(1/(1-qu))\)。在 \(0<u<q^{-1}\) 时，Euler 乘积绝对收敛且不为零。取其绝对值的对数，得
+  \[
+    \log|L_{\mathfrak m}(u,\eta)|
+      =\operatorname{Re}\sum_{v\notin\operatorname{supp}\mathfrak m}
+              \eta(v)u^{\deg v}+O(1)
+       \qquad(u\uparrow q^{-1}).
+  \]
+  高次幂项的总绝对值有界，因为 \(\sum_v q^{-2\deg v}<\infty\)。对所有特征求和，由正交关系，一次幂项中只有 \([v]_H=1\) 的位置留下，系数为 \(h\)。平凡特征给出 \(T(u)+O(1)\)。其余特征的函数在 \(q^{-1}\) 附近有界，即使在该点为零，其绝对值的对数仍有上界。因此
+  \[
+     h\sum_{v\in\mathcal P_1}
+                u^{\deg v}\ \le\ T(u)+O(1).
+  \]
+  另一方面，设 \(L\) 的全常数域为 \(\mathbb F_{q^c}\)。在 \(Z_L\) 中，位置 \(w\) 的次数相对于 \(\mathbb F_{q^c}\) 计算。若改成相对于 \(k\) 的次数，每个指数要乘以 \(c\)，所以应展开 \(\log Z_L(u^c)\)。由\cref{n1:thm:function-field-zeta-functional}，\(Z_L\) 在 \(q^{-c}\) 处有单极点。又 \(1-q^cu^c=1-(qu)^c\sim c(1-qu)\)，故 \(\log Z_L(u^c)=T(u)+O(1)\)。对于模外无分歧位置，若它在 Galois 扩张 \(L/K\) 中不完全分裂，则其上方所有位置的相对剩余次数至少为 \(2\)，这些项的总贡献可由 \(O(\sum_v q^{-2\deg v})\) 控制。每个完全分裂位置 \(v\) 给出 \(n\) 项 \(u^{\deg v}\)。在模外的这类位置，选一个上方位置放入统一化元，取范数就得到 \(v\) 处的单分量统一化元 idèle。因此
+  \[
+     T(u)+O(1)=n\sum_{v\ \text{完全分裂}}u^{\deg v}
+     \ \le\ n\sum_{v\in\mathcal P_1}
+             u^{\deg v}+O(1).
+  \]
+  合并这两个不等式，再除以趋于无穷的 \(T(u)\)，得到 \(h\le n\)。
+
+  若 \(G=\operatorname{Gal}(L/K)\) 循环，选非空有限集 \(S\)，含分歧位置，并使 \(S\) 上方的集合 \(S_L\) 生成 \(L\) 的整个除子类群。这样的选取可行，因为该类群的次数零部分有限，次数像为 \(\mathbb Z\)。记 \(E_{L,S}\) 为在 \(S_L\) 以外各处均为单位的元素组成的乘法群。赋值把 \(E_{L,S}\) 模常数后嵌入 \(S_L\) 上的次数零除子格，余核嵌入 \(\operatorname{Pic}^0(L)\)，故有限。次数零条件是 \(\sum_{w\in S_L}n_w\deg w=0\)。在有理数上，把每个坐标 \(n_w\) 乘以 \(\deg w\)，就把满足这个条件的子空间同构地映到普通坐标和为零的子空间。由于 Galois 作用保持位置的次数，这个同构与群作用相容。于是在 \(\mathbb Z[S_L]\) 的置换模上应用 Shapiro 同构，如\cref{n1:lem:s-unit-herbrand}的证明，得到
+  \[
+    h_G(E_{L,S})=\frac1n\prod_{v\in S}|D_w|.
+  \]
+  截断 idèle 群 \(\mathbb I_{L,S}\) 的 Herbrand 商为 \(\prod_{v\in S}|D_w|\)，因为 \(S\) 外无分歧单位的 Tate 群消失，而 \(S\) 内用局部范数指数及 Hilbert 第 90 定理计算。所选 \(S_L\) 生成类群，故 \(1\to E_{L,S}\to\mathbb I_{L,S}\to C_L\to1\) 正合。两项 Herbrand 商相除，得到 \(h_G(C_L)=n\)。对 \(1\to L^\times\to\mathbb I_L\to C_L\to1\) 取不变元，并用乘法形式的 Hilbert 第 90 定理，得到 \(C_L^G=C_K\)，从而
+  \[
+    [C_K:N_{L/K}C_L]=n\,|\widehat H^{-1}(G,C_L)|.
+  \]
+  左端的指数已证至多为 \(n\)。两边除以 \(n\) 后可知 \(\widehat H^{-1}(G,C_L)\) 只有一个元素，同时左端指数等于 \(n\)。对 \(1\to L^\times\to\mathbb I_L\to C_L\to1\) 取 Tate 上同调，正合列中 \(K^\times/NL^\times\to\mathbb I_K/N\mathbb I_L\) 的前一项正是这个零群，故该映射是单射。处处有局部范数原像的整体元素，在几乎处处可取单位原像，遂为整体范数。
+\end{proof}
+
+\begin{theorem}[函数域的整体互反律]\label{n1:thm:function-field-global-reciprocity}
+  对有限交换整体函数域扩张 \(L/K\)，局部互反像的乘积消去 \(K^\times\)，且诱导拓扑同构
+  \[
+    \operatorname{Art}_{L/K}:C_K/N_{L/K}C_L
+        \xrightarrow{\ \sim\ }\operatorname{Gal}(L/K).
+  \]
+\end{theorem}
+\begin{proof}
+  回到式~\eqref{n1:eq:function-field-invariant-product}及为 \(A(\chi,a)\) 所选的常数扩张 \(E=K_r\)。\(A\) 限制到 \(E\) 后仍由限制后的特征和同一个参数 \(a\) 给出。若限制特征非平凡，其循环域是 \(TE/E\)，且特征对这个群及其各分解群均忠实。该类已在 \(E\) 的所有完备化中分裂，由\cref{n1:thm:cyclic-algebra-norm}，\(a\) 是 \(TE/E\) 的处处局部范数。上引理说明它是整体范数，所以 \(A_E=0\)。若限制特征平凡，这一结论直接成立。
+
+  因而 \(A\) 属于循环扩张 \(E/K\) 的相对 Brauer 群，可由常数域扩张的特征 \(\psi\) 和某个 \(b\in K^\times\) 表示。对这个表示再用式~\eqref{n1:eq:function-field-invariant-product}，右端等于 \(\psi(\varphi^{\deg(b)})=0\)。各特征分离 \(G\) 的元素，遂得 \(\Theta_{L/K}(a)=1\)。
+
+  设诱导映射的像为 \(J\)。除有限多处外，所有 Frobenius 均在 \(J\) 中，所以这些位置在 \(L^J/K\) 中都完全分裂。用上引理的 \(\zeta\) 展开，对 \(K\) 和 \(L^J\) 作比较，完全分裂位置的加权和相对于 \(T(u)\) 的极限既为 \(1\)，又为 \(1/[L^J:K]\)。故 \(L^J=K\)，映射满射。核已包含范数群，而上引理又给出范数群的指数不超过 \(|G|\)，所以核即范数群。范数群开，故源群和目标群都有有限离散拓扑。
+\end{proof}
+
+\begin{lemma}\label{n1:lem:function-field-as-characters}
+  对 \(a\in K\)，取 \(y\) 满足 \(y^p-y=a\)。在扩张 \(K(y)/K\) 的 Galois 群上用 \(g\mapsto g(y)-y\) 取值于 \(\mathbb F_p\)。把这个特征沿整体 Artin 映射拉回 \(C_K\)，则对 idèle \(x\) 的类有
+  \begin{equation}\label{n1:eq:function-field-as-residue-character}
+    \chi_a([x])=\sum_v\operatorname{Tr}_{k_v/\mathbb F_p}
+       \operatorname{res}_v\!\left(a\,\frac{\mathrm dx_v}{x_v}\right).
+  \end{equation}
+  每个连续同态 \(C_K\to\mathbb F_p\) 都可写成一个这样的 \(\chi_a\)。
+\end{lemma}
+\begin{proof}
+  记 \(x_v=\pi_v^j u_v\)，其中 \(u_v\) 为单位。则
+  \(\mathrm dx_v/x_v=j\,\mathrm d\pi_v/\pi_v+\mathrm du_v/u_v\)，后一项正则。右端因而为有限和，且给出乘法群上的加法特征。它在 \(a\) 的极点以外消去全部单位，在极点处消去充分深的主单位群，故连续。由整体留数和公式，它消去主 idèle。在 \(a\) 正则的位置，方程 \(Y^p-Y=a\) 模 \(v\) 可分，扩张无分歧。设 \(|k_v|=p^s\)，其 Frobenius 在根上的平移量为
+  \[
+     \bar y^{p^s}-\bar y=\sum_{j=0}^{s-1}\bar a^{p^j}
+       =\operatorname{Tr}_{k_v/\mathbb F_p}(\bar a).
+  \]
+  故在这些位置的单处统一化元上，两边相同。二者之差通过某个射线类群分解，模可取成包含 \(a\) 的全部极点。模外位置作为除子生成此群，差便恒为零。这也给出了 Schmid 留数公式在本书算术 Frobenius 方向下的符号，局部形式见\cite[命题~2.2，第~696~页]{Thomas-ASW-Ramification}。\footnote{赫尔曼·路德维希·施密德（Hermann Ludwig Schmid，1908--1956）用微分的留数表达了正特征循环扩张的互反符号。}
+
+  下面计算所有 \(\chi_a\) 的公共核。若 \([x]\) 在其中，则对每个 \(a\in K\)，各处 \(a\,\mathrm dx_v/x_v\) 的留数迹之和在 \(k\) 中已为零：在式~\eqref{n1:eq:function-field-as-residue-character}中用 \(\lambda a\) 代替 \(a\)，遍历 \(\lambda\in k\)，再用有限域迹配对的非退化性即可。取一支非零整体微分 \(\omega_0\)，逐处写 \(\mathrm dx_v/x_v=c_v\omega_0\)。因为对数微分几乎处处正则，\(\omega_0\) 又几乎处处有阶零，\(c=(c_v)_v\) 是一个 adèle。上面的等式说明 \(c\) 与对角域 \(K\) 正交。由\cref{n1:lem:adelic-functions-annihilator}，\(c\in K\)，故 \(\omega=c\omega_0\) 是一个整体微分，逐处等于 \(\mathrm dx_v/x_v\)。
+
+  如何找到 \(b\in K^\times\) 使 \(\omega=\mathrm db/b\)？按\cref{n1:lem:separating-transcendence-element}的证明取分离超越元 \(t\)，写 \(\omega=h\,\mathrm dt\)。由 \([K:K^p]=p\) 及 \(t\notin K^p\)，\(1,t,\ldots,t^{p-1}\) 是 \(K\) 作为 \(K^p\)-向量空间的一组基。对每个 \(v\)，同一组元也是 \(K_v\) 作为 \(K_v^p\)-向量空间的一组基：Laurent 级数按指数模 \(p\) 分类给出 \([K_v:K_v^p]=p\)，而 \(\mathrm dt\ne0\) 在每个完备化中均成立（\subsecref{n1:subsec:2002:03}）。
+
+  于是 \(z\mapsto \mathrm dz/\mathrm dt-hz\) 是一个 \(p\) 维 \(K^p\)-线性算子；扩标至 \(K_v^p\) 后，矩阵就是完备化中同一微分算子的矩阵。其局部核含有非零的 \(x_v\)，故矩阵行列式为零，在 \(K\) 中也有非零解 \(b\)。因 \(\mathrm db/b=\omega=\mathrm dx_v/x_v\)，逐处得到 \(\mathrm d(x_v/b)=0\)。在 Laurent 级数域上，微分为零恰指各非零项的指数均被 \(p\) 整除，系数域又完美，故 \(x_v/b\in K_v^{\times p}\)。几乎处处这些 \(p\) 次根是单位，所以 \([x]\in C_K^p\)。反向包含由特征的取值群即得。
+
+  为从公共核恢复每个连续特征，取一个次数一的 idèle 类。它将 \(C_K\) 分解为次数零紧群与 \(\mathbb Z\) 的直积（\cref{n1:prop:idele-degree-image,n1:prop:function-field-norm-one-compact}），取 \(p\) 次幂在紧因子上的像紧且闭，次数因子则从 \(\mathbb Z\) 降为 \(\mathbb Z/p\mathbb Z\)。所以 \(X=C_K/C_K^p\) 是紧 Hausdorff 群。给定连续特征 \(\lambda:X\to\mathbb F_p\)，若 \(\lambda(z)\ne0\)，则有某个 \(a\in K\) 使 \(\chi_a(z)\ne0\)。开集 \(\{\chi_a\ne0\}\) 因而覆盖紧集 \(X\setminus\ker\lambda\)，取有限子覆盖，得到 \(\bigcap_i\ker\chi_{a_i}\subseteq\ker\lambda\)。于是 \(\lambda\) 通过有限坐标映射 \((\chi_{a_i})_i\) 的像分解。将此像上的线性泛函延拓至整个坐标空间，就有 \(\lambda=\sum_i c_i\chi_{a_i}=\chi_{\sum_i c_i a_i}\)，其中 \(c_i\in\mathbb F_p\)。
+\end{proof}
+
+\begin{theorem}[函数域的存在定理]\label{n1:thm:function-field-class-existence}
+  设 \(K^{\mathrm{sep}}\) 是整体函数域 \(K\) 的一个可分闭包，\(U\subset C_K\) 为开有限指数子群。则在 \(K^{\mathrm{sep}}\) 中存在唯一的有限交换扩张 \(L/K\)，满足 \(N_{L/K}C_L=U\)。
+\end{theorem}
+\begin{proof}
+  因为 \(U\) 开，其在 idèle 群中的原像包含某个 \(U(\mathfrak m)\)，故 \(C_K/U\) 是一个射线类群的商。先设 \(C_K/U\) 的幂指数 \(n\) 与 \(p\) 互素。\(n=1\) 时取 \(K\)。若 \(n>1\) 且 \(\mu_n\subset K\)，取非空有限集 \(S\)，包含 \(U\) 所需射线模的支集，并使其中的位置类生成 \(\operatorname{Pic}(K)\)。置
+  \[
+     I_S=\prod_{v\in S}K_v^\times\prod_{v\notin S}\mathcal O_v^\times,
+     \qquad D=\prod_{v\in S}K_v^{\times n}\prod_{v\notin S}\mathcal O_v^\times .
+  \]
+  所选 \(S\) 给出 \(\mathbb I_K=K^\times I_S\)，而 \(D\) 在 \(C_K\) 中的像包含于 \(U\)。记 \(E_S=K^\times\cap I_S\)，\(s=|S|\)。由上面次数零除子格的计算，\(E_S\) 的秩为 \(s-1\)，挠元恰是含 \(\mu_n\) 的循环群 \(k^\times\)，故 \(|E_S/E_S^n|=n^s\)。若 \(z\in K^\times\) 且 \(z^n\in E_S\)，则 \(z\) 在 \(S\) 外也必是单位，所以这个商嵌入 \(K^\times/K^{\times n}\)。由 Kummer 配对（\cref{n1:prop:s-unit-kummer-norm-field}中配对的证明只用 \(n\) 可逆和 \(\mu_n\subset K\)），
+  \[
+     M=K(\sqrt[n]{a}:a\in E_S)
+  \]
+  是 \(n^s\) 次交换扩张。在 \(S\) 外，\(X^n-a\) 的约化可分，故 \(M/K\) 无分歧；在 \(S\) 内，局部群被 \(n\) 消去。因此 \(D\) 的像包含于 \(N_{M/K}C_M\)。
+
+  每个 \(v\in S\) 有 \([K_v^\times:K_v^{\times n}]=n^2\)：赋值群贡献 \(n\)，剩余单位群含 \(\mu_n\)，也贡献 \(n\)，主单位上取 \(n\) 次幂由 Hensel 引理为同构。若 \(a\in E_S\cap D\)，则 \(K(\sqrt[n]{a})/K\) 在 \(S\) 内完全分裂，在其外无分歧。\(I_S\) 全部是 idèle 范数，因而所有 idèle 类都是范数，由互反律此扩张平凡。于是 \(E_S\cap D=E_S^n\)，\(D\) 的像在 \(C_K\) 中的指数为 \(n^{2s}/n^s=n^s\)。这等于 \([M:K]\)，所以 \(D\) 的像恰为 \(N_{M/K}C_M\)。用整体 Artin 映射取 \(U\) 的像的不动域，即得到范数群为 \(U\) 的子域。
+
+  若 \(\mu_n\not\subset K\)，则 \(F=K(\mu_n)\) 是循环常数扩张。在 \(F\) 上如前构造对应于 \(U'=N_{F/K}^{-1}(U)\) 的类域 \(M\)，这里 \(C_F/U'\) 仍被 \(n\) 消去。对同一底域的两个有限交换扩张，规范化的 Artin 映射在合成域上的限制相容，故范数群相等就使两个域相同。由于 \(U'\) 在 \(\operatorname{Gal}(F/K)\) 下稳定，这一唯一性给出 \(M/K\) 正规。范数使 \(C_F/U'\) 嵌入 \(C_K/U\)，故 \(\operatorname{Gal}(F/K)\) 在 \(C_F/U'\) 上作用平凡。由互反映射对共轭位置的相容性，\(\operatorname{Gal}(M/F)\) 位于 \(\operatorname{Gal}(M/K)\) 的中心；商群循环，提升一个生成元即可看出整群交换。又 \(N_{M/K}C_M=N_{F/K}(U')\subseteq U\)，仍可在 \(M\) 内取所需的不动域。
+
+  再设有限商为 \(p\)-群。将 \(C_K/U\) 的特征标拉回到 \(C_K\)，取值于 \(\mathbb Q/\mathbb Z\)。要实现其中一个 \(p^j\) 阶特征标 \(\lambda\)，就是要找一个通过有限交换商分解的绝对 Galois 群特征标，沿该层的整体 Artin 映射拉回后恰为 \(\lambda\)。对 \(j\ge1\) 归纳，将 \(\mathbb F_p\) 与 \((p^{-1}\mathbb Z)/\mathbb Z\) 以 \(1\mapsto1/p+\mathbb Z\) 识别。\(j=1\) 由上引理成立。若 \(j>1\)，按归纳假设，\(p\lambda\) 由 \(G_K=\operatorname{Gal}(K^{\mathrm{sep}}/K)\) 上的特征标 \(\psi\) 给出。此特征标可提升为取值于 \((p^{-j}\mathbb Z)/\mathbb Z\) 的特征标 \(\widetilde\psi\)，满足 \(p\widetilde\psi=\psi\)。事实上，对平凡 \(G_K\)-模的短正合列
+  \[
+     0\longrightarrow\mathbb F_p\longrightarrow
+       (p^{-j}\mathbb Z)/\mathbb Z\xrightarrow{\ \times p\ }
+       (p^{-(j-1)}\mathbb Z)/\mathbb Z\longrightarrow0
+  \]
+  取上同调，\(\psi\) 作为右端模的一次类，能否提升取决于它在 \(H^2(G_K,\mathbb F_p)\) 中的连接像。而
+  \[
+    0\longrightarrow\mathbb F_p\longrightarrow K^{\mathrm{sep}}
+      \xrightarrow{\,z\mapsto z^p-z\,}K^{\mathrm{sep}}\longrightarrow0
+  \]
+  说明该群为零。右侧的满射性来自每个 \(X^p-X-a\)（\(a\in K^{\mathrm{sep}}\)）都可分，在可分闭域中有根。又 \(K^{\mathrm{sep}}\) 的加法群在正次数的上同调消失：连续余圈可在一个有限 Galois 层计算，在该层取一个迹为 \(1\) 的元素 \(b\)，对齐次余链的首变量按权重 \(\tau(b)\) 求和即得收缩。具体地，令 \(hf(g_0,\ldots,g_{i-1})=\sum_\tau \tau(b)f(\tau,g_0,\ldots,g_{i-1})\)，则 \(hf\) 等变且 \(dh+hd=1\)。
+
+  把 \(\widetilde\psi\) 沿有限层互反映射拉回，记为 \(\lambda'\)。因 \(p\lambda'=p\lambda\)，\(\lambda-\lambda'\) 被 \(p\) 消去，按上引理来自一个 Artin--Schreier 特征标。把该特征标加到 \(\widetilde\psi\) 上，便实现了 \(\lambda\)。
+
+  一般的 \(C_K/U\) 可取一组分离点的素数幂阶特征标。将实现它们的各个循环子域合成，限制相容性说明合成域的范数群恰为这些特征标核的交，即 \(U\)。唯一性由前面在合成域内比较 Artin 核的论证得到。
+\end{proof}
+
+在 \(k_v((\pi))\) 中，\(p\) 次幂 Laurent 级数只含指数为 \(p\) 的倍数的项，所以 \(K_v^{\times p}\) 不含任一整层主单位群。当 \(p\nmid n\) 且 \(\mu_n\subset K_v\) 时所得的局部指数公式 \([K_v^\times:K_v^{\times n}]=n^2\) 因而不能用于 \(n=p\)。式~\eqref{n1:eq:function-field-as-residue-character}用对数微分计算 \(p\) 阶特征，再经逐层提升，正好覆盖这些野分歧商。
+
+% 纲要位置：数论计划纲要.md，第 1041 行。
+\subsection{几何类域与常数类域的分离}
+\label{n1:subsec:2004:04}
+
+用 \(C_K^0\) 表示次数零的 idèle 类群。因为规范化模是 \(q^{-\deg}\)，它就是\cref{n1:prop:function-field-norm-one-compact}中的 \(C_K^1\)。若 \(L/K\) 有限交换，\(L\) 的全常数域为 \(k_L=\mathbb F_{q^c}\)，则 \(Kk_L\) 是 \(L\) 中最大的常数扩张，而 \(L/Kk_L\) 是几何扩张。
+
+\begin{proposition}\label{n1:prop:geometric-artin-image}
+  在上述条件下，
+  \[
+     \operatorname{Art}_{L/K}(C_K^0)=\operatorname{Gal}(L/Kk_L).
+  \]
+  特别地，若 \(L\) 是开有限指数子群 \(U\) 的类域，则 \(\deg U=c\mathbb Z\)。固定次数一的 idèle 类 \(\delta\)，要求 \(\delta\in U\) 就保证 \(L/K\) 几何。
+\end{proposition}
+\begin{proof}
+  对上方位置 \(w\mid v\) 写 \(f_{w/v}=[k_w:k_v]\)。范数把 \(w\) 的局部赋值乘以 \(f_{w/v}\)，而 \(f_{w/v}[k_v:k]=c[k_w:k_L]\)。故 \(\deg_K N_{L/K}(y)=c\deg_L(y)\)，两者都以各自的全常数域规范化。由次数满射性，范数群的次数像恰为 \(c\mathbb Z\)。在 \(C_K/NC_L\) 中，\(C_K^0\) 的像的商因而为 \(\mathbb Z/c\mathbb Z\)。另一方面，在 \(Kk_L\) 上的作用由\cref{n1:prop:constant-field-artin-degree}恰是次数模 \(c\)。限制到常数扩张的核包含 \(C_K^0\) 的像，两者指数同为 \(c\)，故相等。
+\end{proof}
+
+选定 \(\delta\) 以后，对每个非零模 \(\mathfrak m\)，让 \(\delta\) 与 \(U(\mathfrak m)\) 一起作用平凡，就得到一个有限几何射线类域，其群是 \(\operatorname{Pic}_{\mathfrak m}^0(K)\)：射线类群中任一元素乘以 \(\delta\) 的适当次幂后有次数零，且这样的代表唯一。如果 \(\delta\) 由模外一次位置的统一化元给出，这个附加条件就是该位置完全分裂。同一个模可以选取不同的次数一类，由此得到的几何射线类域也可能不同。
+
+\begin{example}\label{n1:exm:quadratic-geometric-twists}
+  在 \(K=\mathbb F_3(t)\) 中，\(K(\sqrt t)\) 和 \(K(\sqrt{-t})\) 都只在 \(0,\infty\) 分歧，且这两处均为温和分歧。分别以 \(\sqrt t\)、\(\sqrt{-t}\) 作参数，可将两个扩张域都写成 \(\mathbb F_3\) 上的有理函数域，所以它们都是几何扩张。在 \(t=1\) 处，第一个方程有两个不同的剩余根，第二个不可约；在 \(t=-1\) 处恰好相反。两域的合成却含有 \(\sqrt{-1}\)，从而含有常数扩张 \(K\mathbb F_9\)。
+
+  取模 \(\mathfrak m=P_0+P_\infty\)。由 \(\operatorname{Pic}^0(K)=0\)，每个模外次数零除子都是主除子。取生成元在 \(0,\infty\) 两处的剩余类，弱逼近允许独立指定这两个非零值，换生成元则同时乘以同一个非零常数。故 \(\operatorname{Pic}_{\mathfrak m}^0(K)\simeq(\mathbb F_3^\times)^2/\mathbb F_3^\times\) 的阶为 \(2\)。两个二次扩张在分歧处都消去第一层主单位群，因为由局部互反映射得到的野惯性群是 \(3\)-群。于是指定 \(t=1\) 处完全分裂，所得类域包含 \(K(\sqrt t)\)，比较次数知两者相等。同理，指定 \(t=-1\) 处完全分裂，所得便是 \(K(\sqrt{-t})\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1042 行。
+\subsection{野分歧与局部导子}
+\label{n1:subsec:2004:05}
+
+对有限交换函数域扩张，在底域的每个位置 \(v\)，惯性群是 \(\mathcal O_v^\times\) 的互反像，野惯性群是 \(1+\mathfrak p_v\) 的像。局部导子指数是使 \(U_v^j\) 落入核的最小 \(j\ge0\)，其中 \(U_v^0=\mathcal O_v^\times\)，\(U_v^j=1+\mathfrak p_v^j\)（\(j\ge1\)）。这由\cref{n1:thm:reciprocity-ramification-filtration}直接给出。无分歧处指数为 \(0\)，分歧指数大于 \(1\) 的温和分歧处的导子指数为 \(1\)。一个扩张虽只在一个位置分歧，该位置的主单位群仍有无限多层。
+
+\begin{example}\label{n1:exm:as-character-local-depth}
+  在 \(K=\mathbb F_p(t)\) 中取 \(M=K(y)\)，其中 \(y^p-y=t^m\)，\(m>0\) 且 \(p\nmid m\)。\(t^m\) 在无穷处的极点阶不被 \(p\) 整除，而 \(b^p-b\) 若在无穷处有极点，其极点阶必是 \(p\) 的倍数，所以 \([M:K]=p\)。它在每个有限位置都无分歧。取无穷处参数 \(\pi=1/t\)，把式~\eqref{n1:eq:function-field-as-residue-character}应用于单处 idèle。对 \(u\in U_\infty^{m+1}\)，\(\mathrm du/u\) 被 \(\pi^m\,\mathrm d\pi\) 整除，故 \(\pi^{-m}\mathrm du/u\) 的留数为零。取 \(u=1+\pi^m\)，则
+  \[
+     \operatorname{res}_\infty
+       \left(\pi^{-m}\frac{\mathrm d(1+\pi^m)}{1+\pi^m}\right)
+     =m\bmod p\ne0 .
+  \]
+  故此处导子指数恰为 \(m+1\)。当 \(m\) 变化时，扩张次数始终为 \(p\)，分歧位置始终只有无穷处，导子却可任意大。
+\end{example}

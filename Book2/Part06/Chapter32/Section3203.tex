@@ -1,0 +1,148 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2592 至 2598 行。
+
+\section{\texorpdfstring{\(\mathrm{GL}_2\)}{GL₂} 的局部 Langlands 对应}
+\label{n2:sec:3203}
+
+在不可约的无分歧主系列中，两份诱导特征各贡献一个 Euler 因子。若改取恰有一个特征分歧的主系列，对应的 Weil 直线便没有惯性不变量，它的因子随之消失。另一种只留下一个线性因子的情形是 Steinberg 表示的无分歧扭曲。此时惯性固定整个二维空间，但单值算子的核只有一维。下面分别算出这两种情形的局部因子和导子。
+
+\subsection{主系列的 Weil 参数}
+\label{n2:subsec:3203:01}
+
+设 \(F\) 是非 Archimedes 局部域，\(\varpi\) 为统一化元，\(q\) 为剩余域的阶。记 \(\Phi\) 为几何 Frobenius 的提升，\(|\Phi|=q^{-1}\)。对 \(F^\times\) 的平滑复准特征 \(\chi\)，以 \(\chi^W\) 表示\hyperref[n2:sec:3202]{上一节}按几何互反换算的 Weil 特征。具体说，若 \(w\) 在 \(W_F^{\mathrm{ab}}\) 中的像是 \(\operatorname{rec}_{\mathrm{ar}}(x)\)，则 \(\chi^W(w)=\chi(x)^{-1}\)。这里 \(\operatorname{rec}_{\mathrm{ar}}\) 将 \(\varpi\) 送到算术 Frobenius 的一个提升在交换化中的像。因此对无分歧的 \(\chi\) 有 \(\chi^W(\Phi)=\chi(\varpi)\)，且 \(F^\times\) 上的绝对值对应于 \(W_F\) 上的模特征 \(w\mapsto|w|\)。
+
+\ProseParagraphBreak
+
+取两个平滑复准特征 \(\chi_1,\chi_2\)。若 \(\chi_1/\chi_2\ne|\cdot|^{\pm1}\)，则规范化主系列 \(I(\chi_1,\chi_2)\) 不可约，见\cref{n2:thm:2802:reducible}。按本节最后的\cref{n2:thm:3203:local}，它的参数为
+\begin{equation}\label{n2:eq:3203:principal}
+ (r,N)=(\chi_1^W\oplus\chi_2^W,0).
+\end{equation}
+交换两条直线即实现参数之间的同构，这与交换诱导特征得到同一个不可约主系列相符。在第 \(i\) 条直线上，惯性群有非零不变量当且仅当 \(\chi_i\) 在单位群上平凡。因而式~\eqref{n2:eq:3201:euler} 在每条无分歧直线上贡献因子 \((1-\chi_i(\varpi)q^{-s})^{-1}\)，而在每条分歧直线上贡献 \(1\)。乘起来就是两个 Tate 因子的乘积。当两条直线都无分歧时，这与球 Whittaker 积分的计算式~\eqref{n2:eq:2804:euler} 一致。对参数取行列式得到 \((\chi_1\chi_2)^W\)，而标量矩阵 \(zI_2\) 在诱导模型中确实按 \(\chi_1(z)\chi_2(z)\) 作用。
+
+\begin{example}\label{n2:exm:3203:mixed}
+ 在 \(F=\mathbb Q_5\) 上，取无分歧特征 \(\chi_1\) 满足 \(\chi_1(5)=-1\)。另取 \(\chi_2(5)=1\)，在单位上令 \(\chi_2\) 等于模五 Legendre 符号。因为 \(\chi_1/\chi_2\) 在单位群上非平凡，它不可能等于绝对值的任何幂，所取主系列不可约。惯性只固定第一条直线，故局部因子为 \((1+5^{-s})^{-1}\)。又因 \(\chi_2\) 在 \(1+5\mathbb Z_5\) 上平凡，野惯性平凡，式~\eqref{n2:eq:3201:conductor} 给出的导子指数为一。这一例中只出现一次因子，原因是第二个特征已经分歧。
+\end{example}
+
+\subsection{Steinberg 表示的参数}
+\label{n2:subsec:3203:02}
+
+现在取 \(\chi_1=\chi|\cdot|^{1/2},\ \chi_2=\chi|\cdot|^{-1/2}\)。由式~\eqref{n2:eq:2802:series}，这个诱导表示的不可约子表示是 \(\mathrm{St}\otimes(\chi\circ\det)\)，相应的商是 \(\chi\circ\det\)。它们的 Weil 表示部分都可写为
+\[
+ r(w)=\chi^W(w)
+ \begin{pmatrix}|w|^{1/2}&0\\0&|w|^{-1/2}\end{pmatrix}.
+\]
+一维的行列式特征对应于 \(N=0\)。Steinberg 扭曲对应于 \(Ne_1=0,\ Ne_2=e_1\)。后一种情形中，\(r(w)Nr(w)^{-1}e_2=|w|e_1\)，故这个算子满足式~\eqref{n2:eq:3201:monodromy} 的共轭关系。这两个 \(\mathrm{GL}_2(F)\) 表示一个是一维的，另一个是无限维的，参数空间却都是二维的。
+
+\ProseParagraphBreak
+
+事实上，任一二维 Frobenius 半单参数只要 \(N\ne0\)，就必有上述形状。此时 \(\ker N=\operatorname{im}N\) 是同一条直线。取这条直线的基向量 \(e_1\)，再取 \(Ne_2=e_1\)。惯性群与 \(N\) 交换，所以其每个矩阵都形如 \(\left(\begin{smallmatrix}a&b\\0&a\end{smallmatrix}\right)\)。这些矩阵有有限阶，在复数域上可对角化，故 \(b=0\)。又因 \(r(\Phi)N=q^{-1}Nr(\Phi)\)，若 \(r(\Phi)\) 在核上的特征值是 \(u\)，它在商线上的特征值就是 \(qu\)。两值不同，所以可在特征值 \(qu\) 的本征线上选 \(e_2\)。这条线不在核中，故可缩放 \(e_2\) 使 \(Ne_2=e_1\)。于是任意 \(w\) 在两条基向量上都按特征作用，两特征的比为 \(|w|\)。令第一条直线的特征乘以 \(|w|^{-1/2}\)，所得特征即为某个 \(\chi^W\)，这就得到了所写的模型。
+
+\ProseParagraphBreak
+
+在 Steinberg 情形，\(\ker N=\mathbb C e_1\)。若 \(\chi\) 无分歧，则 \(r(\Phi)\) 在核上按 \(\chi(\varpi)q^{-1/2}\) 作用，而整个惯性不变空间有两维。代入局部因子和导子公式，得到
+\begin{equation}\label{n2:eq:3203:steinberg}
+ L(s,\mathrm{St}\otimes(\chi\circ\det))
+   =\frac{1}{1-\chi(\varpi)q^{-s-1/2}},
+ \qquad a(r,N)=1 .
+\end{equation}
+若在同一 \(r\) 上取 \(N=0\)，商线上原有的另一个特征值 \(\chi(\varpi)q^{1/2}\) 也会进入局部因子，导子指数回到零。若 \(\chi\) 分歧，则两条直线都没有惯性不变量，Steinberg 扭曲的 \(L\) 因子为一。此时两个无分歧绝对值幂不影响导子，故 \(a(r,N)=2a(\chi)\)。这两种导子与\cref{n2:thm:2805:newvector}所用的新向量层数相符\cite[作者稿第~8~页，导子表]{Schmidt-Local-Newforms}。
+
+\subsection{超尖表示的不可约参数}
+\label{n2:subsec:3203:03}
+
+若 \(N=0\) 而 \(r\) 可约，取 \(W_F\) 稳定的直线 \(L\)。由 Frobenius 半单性，可取一个到 \(L\) 的投影 \(P\)，使它与 \(r(\Phi)\) 交换。令 \(H=r(I_F)\)，再取平均
+\[
+ P_0=\frac1{|H|}\sum_{h\in H}hPh^{-1}.
+\]
+每一项都取值于 \(L\) 且在 \(L\) 上为恒等，故 \(P_0\) 仍是到 \(L\) 的投影。它与 \(H\) 交换，而 \(r(\Phi)\) 的共轭只把各项重新排列，所以 \(\ker P_0\) 是 \(W_F\) 稳定的补直线。这样 \(r\) 就是两个特征的直和，已在前两小节讨论过。
+
+\ProseParagraphBreak
+
+剩下的是 \(r\) 不可约的参数，对应于超尖表示。此时 \(N=0\)，因为非零幂零算子的核会给出 \(r\) 的不变直线。又因为 \(I_F\) 在 \(W_F\) 中正规，\(V^{I_F}\) 也是 \(W_F\) 的不变子空间。若它非零，就须等于 \(V\)，于是 \(r\) 会经过循环群 \(W_F/I_F\) 分解。复矩阵 \(r(\Phi)\) 总有本征向量，因而单个矩阵及其逆不可能在二维复空间上不可约地作用。故 \(V^{I_F}=0\)，每个超尖表示的标准局部 \(L\) 因子都等于一。
+
+\ProseParagraphBreak
+
+一类不可约的 \(r\) 可以从二次扩张直接构造。令 \(E/F\) 为无分歧二次扩张，则 \(W_E\) 是 \(W_F\) 的指数二正规子群。给定 \(E^\times\) 的平滑准特征 \(\theta\)，令
+\[
+ r=\operatorname{Ind}_{W_E}^{W_F}\theta^W,\qquad
+ (\theta^W)^\Phi(h)=\theta^W(\Phi^{-1}h\Phi)\quad(h\in W_E).
+\]
+在两个陪集对应的基向量 \(e,\ r(\Phi)e\) 上，\(W_E\) 分别按 \(\theta^W,(\theta^W)^\Phi\) 作用，而 \(r(\Phi)\) 交换两条直线。若这两个特征不同，选取使它们取值不同的 \(h\in W_E\)，则 \(r(h)\) 仅有这两条本征直线，两者都不能被 \(W_F\) 保持。因此 \(r\) 不可约。反过来，若两个特征相同，\(W_E\) 就按标量作用，而 \(r(\Phi)\) 的任一本征直线均为 \(W_F\) 所保持。因此这一诱导构造恰在 \((\theta^W)^\Phi\ne\theta^W\) 时产生超尖参数。
+
+\begin{example}\label{n2:exm:3203:unramified-quadratic}
+ 取 \(F=\mathbb Q_2\)，则 \(E\) 的剩余域为 \(\mathbb F_4\)。取 \(\mathbb F_4^\times\) 的一个三阶特征，经约化提升到 \(\mathcal O_E^\times\)，再指定 \(\theta(2)=1\)。由于局部互反映射与域自同构相容，\((\theta^W)^\Phi\) 对应于 \(\theta\) 的 Galois 共轭。非平凡的剩余域自同构把元素送到它的平方，故共轭特征是 \(\theta^{-1}\)，与 \(\theta\) 不同。根据刚才的判别，所构造的参数不可约。其在惯性上的两个特征互逆且非平凡，野惯性平凡，因此 \(L(s,r)=1,\ a(r)=2\)。
+
+ 还可算出它的行列式。在 \(W_E\) 上两特征互逆，故行列式恒为一。由于 \(\Phi\) 与 \(\Phi^2\) 交换，两个共轭特征在 \(\Phi^2\) 上取值相同，又彼此互逆。这个值同时是三次单位根，故只能为一。于是 \(r(\Phi)\) 在上述两基向量上作普通的交换，行列式为 \(-1\)。所以对应的中心特征是无分歧二次特征。
+\end{example}
+
+\subsection{局部常数与中心特征}
+\label{n2:subsec:3203:04}
+
+固定 \(F\) 的非平凡连续加法特征 \(\psi\)，取相应的自对偶测度。这里要区分两种 Fourier 核。式~\eqref{n2:eq:2804:fe} 采用 Jacquet--Langlands 的 Weyl 代表与 Whittaker 特征，不可约主系列的局部常数分解为两个一维常数的乘积，一维公式用的是正号核 \(\psi(xy)\)\cite[作者版第~47、52--54~页，命题~3.5]{Jacquet-Langlands-GL2}。Tate 的式~(3.2.1) 也用正号\cite[第~13~页]{Tate-Number-Theoretic-Background}。\secref{n2:sec:0603}则用负号核 \(\overline{\psi(xy)}\)，上一节模三特征的计算也沿用负号。用下标 \(+,-\) 区分两者，由式~\eqref{n2:eq:local-tate-additive-change} 取 \(b=-1\)，就有
+\[
+ \varepsilon_+(s,\chi,\psi)
+ =\varepsilon_-(s,\chi,\psi^{-1})
+ =\chi(-1)\varepsilon_-(s,\chi,\psi).
+\]
+因此，若用负号核算出两个一维常数，改用正号时它们的乘积还要乘上 \((\chi_1\chi_2)(-1)\)。
+
+\ProseParagraphBreak
+
+以下在参数和表示两侧都用正号，省略下标 \(+\)。先设 \(\psi\) 的导子为 \(\mathcal O_F\)，于是 \(\operatorname{vol}(\mathcal O_F)=1\)。当 \(N=0\) 时，采用 Weil 表示的局部常数 \(\varepsilon(s,r,\psi)\)。它对直和取乘积。加入 \(N\) 后，惯性不变量中只有 \((\ker N)^{I_F}\) 参与 \(L\) 因子的计算，其余部分通过商空间上的行列式进入局部常数。具体地，
+\begin{equation}\label{n2:eq:3203:epsilon}
+ \varepsilon(s,(r,N),\psi)=\varepsilon(s,r,\psi)
+ \det\!\left(-q^{-s}r(\Phi)\,\middle|\,V^{I_F}/(\ker N)^{I_F}\right).
+\end{equation}
+参见 \cite[第~4.1~节，式~(4.1.6)]{Tate-Number-Theoretic-Background}，其中把 \(r\) 扭以 \(|\cdot|^s\) 即得到上式的变量 \(s\)。对无分歧的 \(\chi\)，Steinberg 参数的两条 Weil 特征也无分歧，各自的 Tate 局部常数为一。商空间由 \(e_2\) 的像张成，\(r(\Phi)\) 在其上的特征值是 \(\chi(\varpi)q^{1/2}\)。所以
+\[
+ \varepsilon(s,\mathrm{St}\otimes(\chi\circ\det),\psi)
+       =-\chi(\varpi)q^{1/2-s}.
+\]
+例如 \(\chi=1\) 时，在中心 \(s=1/2\) 的符号就是 \(-1\)，而由 \(N=0\) 的相同两条无分歧特征得到的符号为 \(+1\)。
+
+\ProseParagraphBreak
+
+改变加法特征时，\(\varepsilon\) 因子还会反映中心特征。对 \(b\in F^\times\) 取 \(\psi_b(x)=\psi(bx)\)，自对偶测度随之换成 \(|b|^{1/2}\mathrm dx\)。记 \(\delta_r(b)=(\det r)(\operatorname{rec}_{\mathrm{geom}}(b))\)。对二维 Weil 表示，把 \(r\) 扭以 \(|\cdot|^s\)，由\cite[第~15~页，式~(3.4.3)--(3.4.4)]{Tate-Number-Theoretic-Background}，换特征而暂不换测度给出 \(\delta_r(b)|b|^{2s-2}\)，再换自对偶测度给出 \(|b|\)。式~\eqref{n2:eq:3203:epsilon} 的行列式与 \(\psi\) 无关，故
+\[
+ \varepsilon(s,(r,N),\psi_b)=
+   \delta_r(b)|b|^{2s-1}\varepsilon(s,(r,N),\psi).
+\]
+以主系列为例。对每个一维分量换元，所得因子为 \(\chi_i(b)|b|^{s-1/2}\)（\(i=1,2\)）。两者相乘得到 \((\chi_1\chi_2)(b)|b|^{2s-1}\)。
+
+\subsection{局部 Langlands 对应定理}
+\label{n2:subsec:3203:05}
+
+\begin{theoremdefinition}[局部 Langlands 对应]\label{n2:thm:3203:local}
+ 设 \(F\) 为非 Archimedes 局部域。\(G=\mathrm{GL}_2(F)\) 的不可约可容许平滑复表示的同构类，与 \(W_F\) 的二维 Frobenius 半单 Weil--Deligne 参数的同构类之间有一个双射。给定非平凡加法特征 \(\psi\)，这一双射可用所有准特征扭曲的标准局部因子刻画。具体说，若 \(\pi\) 对应于 \(D=(r,N)\)，则对每个 \(F^\times\) 的平滑复准特征 \(\eta\)，有
+ \[
+ \begin{aligned}
+ L(s,\pi\otimes(\eta\circ\det))&=L(s,D\otimes\eta^W),\\
+ \varepsilon(s,\pi\otimes(\eta\circ\det),\psi)
+   &=\varepsilon(s,D\otimes\eta^W,\psi).
+ \end{aligned}
+ \]
+  这里参数的扭曲将 \(r(w)\) 乘以标量 \(\eta^W(w)\)，保留 \(N\)。上述等式在每一个非平凡的 \(\psi\) 下都成立。如此唯一确定的双射称为 \(\mathrm{GL}_2(F)\) 的\term[jubuLanglandsduiying]{局部 Langlands 对应}[local Langlands correspondence]。
+\end{theoremdefinition}
+
+定理见\cite[第~211--212~页，第~33.1--33.2~节，式~(33.1.1)]{Bushnell-Henniart-GL2}，前面各类表示与参数的配对见\cite[第~34--35~页，第~1.1--1.3~节]{Carayol-Modular-Galois}。对无限维的 \(\pi\)，表示侧的标准因子可由式~\eqref{n2:eq:2804:fe} 的 Whittaker 积分计算。对一维的 \(\chi\circ\det\)，定理使用矩阵空间上 Godement--Jacquet 积分的标准因子，这种表示没有非零 Whittaker 泛函。超尖参数在任意特征扭曲后仍不可约，因而所有这些标准 \(L\) 因子都等于一。要在这一类中辨认表示，还须比较不同扭曲的 \(\varepsilon\) 因子。
+
+\ProseParagraphBreak
+
+记从参数到表示的双射为 \(D\mapsto\pi(D)\)。固定准特征 \(\chi\)，考虑
+\[
+ D\longmapsto\pi(D\otimes\chi^W)\otimes(\chi^{-1}\circ\det).
+\]
+对它的任一扭曲 \(\eta\)，在定理中把 \(D\) 换成 \(D\otimes\chi^W\)，把 \(\eta\) 换成 \(\eta\chi^{-1}\)，便得到原来的两条局部因子等式。由唯一性，这个映射仍为 \(D\mapsto\pi(D)\)，所以 \(D\otimes\chi^W\) 对应于 \(\pi(D)\otimes(\chi\circ\det)\)。
+
+\ProseParagraphBreak
+
+写 \(\pi=\pi(D)\)。若 \(\pi\) 无限维，把上面改变加法特征的公式同式~\eqref{n2:eq:2804:scale} 比较，得到 \(\delta_r=\omega_\pi\)，即 \(\det r=(\omega_\pi)^W\)。一维表示时由两条 Weil 特征相乘也得到此式。
+
+\ProseParagraphBreak
+
+对应还保持对偶。参数的对偶定义为 \(D^\vee=(r^\vee,-N^{\mathsf t})\)。二维空间上的外积给出 \(V^\vee\simeq V\otimes(\det V)^\vee\)，而 \(N\) 在 \(\det V\) 上诱导的算子是 \(\operatorname{tr}N=0\)，故 \(D^\vee\simeq D\otimes(\det r)^{-1}\)。在表示一侧，\(\pi^\vee\simeq\pi\otimes(\omega_\pi^{-1}\circ\det)\) 对无限维表示由\secref{n2:sec:2804}给出，对一维表示可直接计算。结合扭曲与行列式的相容性，即知 \(D^\vee\) 对应于 \(\pi^\vee\)。
+
+\ProseParagraphBreak
+
+局部对应在这里为每个指定的 \(F\) 分别成立，包括特征零和正特征的非 Archimedes 局部域。前面的诱导构造直接算出了一族超尖参数，其他超尖表示的对应由同一定理给出。从一个整体自守表示取得各个有限位置的参数后，能否将它们同时实现为一个整体 Galois 表示的局部限制，还要利用整体的算术条件。
+

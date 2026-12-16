@@ -1,0 +1,153 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 35.2 完美胚空间
+
+\section{完美胚空间}
+\label{n3:sec:3502}
+
+在普通的 Tate 代数里，即使模 \(p\) 后每个标量都能开 \(p\) 次根，坐标 \(T\) 仍没有 \(p\) 次根，因为取幂会把多项式的指数都乘以 \(p\)。将 \(T^{1/p^n}\) 对所有 \(n\) 添入，再按 Gauss 范数完备化，就能在函数环上实行\hyperref[n3:sec:3501]{上一节}的倾斜。下面用这个圆盘看有理局部化、有限平展覆盖以及覆盖在交集上的黏合如何随倾斜变化。
+
+\subsection{完美胚代数}
+\label{n3:subsec:3502:01}
+
+设 \(K\) 是剩余特征为 \(p\) 的完美胚域，\(K^\circ\) 是其赋值环。选取 \(\varpi^\flat\in K^\flat\)，使 \(\varpi=(\varpi^\flat)^\sharp\) 满足 \(0<|\varpi|<1\) 及 \(|p|\le|\varpi|\)。在混合特征下，可在原域选赋值介于 \(0\) 与 \(v(p)\) 之间的元素，再利用两侧值群相等选取 \(\varpi^\flat\)。在特征 \(p\) 下，只需取一个非零的正赋值元素。令 \(\varpi_n=((\varpi^\flat)^{1/p^n})^\sharp\)，便有 \(\varpi_0=\varpi\) 和 \(\varpi_{n+1}^p=\varpi_n\)。
+
+\begin{definition}\label{n3:def:perfectoid-affinoid-algebra}
+ 设 \(R\) 是交换的 Banach \(K\)-代数。以 \(R^\circ\) 表示其中幂有界元素组成的子环，即 \(f\in R^\circ\) 当且仅当各次幂的范数 \(\|f^n\|\) 有界。若 \(R^\circ\) 是开且有界的子环，并且 \(p\) 次幂映射 \(R^\circ/\varpi\to R^\circ/\varpi\) 是满射，则称 \(R\) 是\term[wanmeipeidaishu]{完美胚代数}[perfectoid algebra]。这些代数之间取连续的 \(K\)-代数同态。
+\end{definition}
+
+这里 \(p\in\varpi K^\circ\)，所以在商环中取 \(p\) 次幂确实保持加法。还要区分定义空间时选定的积分子环。沿用\subsecref{n3:subsec:2403:03}的约定，取含 \(K^\circ\) 的开子环 \(R^+\subseteq R^\circ\)，要求它在 \(R\) 中整闭。所得 \((R,R^+)\) 称为\term[wanmeipeifangshedui]{完美胚仿射对}[perfectoid affinoid algebra]，它的赋值谱记为 \(X=\operatorname{Spa}(R,R^+)\)。以下圆盘和环面的例子都取 \(R^+=R^\circ\)。\cite[定义~5.1、6.1]{Scholze2012PerfectoidSpaces}
+
+\begin{example}\label{n3:exm:perfectoid-disc-gauss}
+ 在多项式环 \(K[T^{1/p^n}]\) 中令 \(T_n=T^{1/p^n}\)，用 \(T_n=T_{n+1}^p\) 将各层连在一起。对并环取 Gauss 范数的完备化，得到
+ \[
+       R=K\langle T^{1/p^\infty}\rangle.
+ \]
+ 元素有唯一展开 \(\sum_{\alpha}c_\alpha T^\alpha\)，其中 \(\alpha\in\mathbb Z[1/p]_{\ge0}\)，对每个 \(\varepsilon>0\) 只有有限多个 \(|c_\alpha|\ge\varepsilon\)。这是因为有限和的范数为系数绝对值的最大值，完备化恰好容许上述收敛的系数族。对两个非零级数各除以一个绝对值最大的系数，约化后都得到剩余域上非零的有限和。这两个有限和属于同一层的多项式环，乘积非零，故 Gauss 范数满足乘法律。因此 \(R^\circ\) 正是所有系数都在 \(K^\circ\) 中的闭单位球；它也开且有界。
+
+ 约化模 \(\varpi\) 后，绝对值不超过 \(|\varpi|\) 的系数都变为零。绝对值大于 \(|\varpi|\) 的系数只有有限多个，因而
+ \[
+       R^\circ/\varpi=(K^\circ/\varpi)[T^{1/p^\infty}].
+ \]
+ 利用 \(p\in\varpi K^\circ\)，将模 \(p\) 的 Frobenius 满射降到模 \(\varpi\)。对有限和的各个系数在 \(K^\circ/\varpi\) 中取一个 \(p\) 次根，再将各指数除以 \(p\)，所得有限和的 \(p\) 次幂就是原式。这证明 \(R\) 是完美胚代数。普通闭圆盘 \(K\langle T\rangle\) 则没有这个性质。若模 \(\varpi\) 有一个元素的 \(p\) 次幂等于 \(T\)，再模去 \(K^\circ\) 的极大理想，就会在剩余域的多项式环中写出 \(T\) 的 \(p\) 次根，与次数不符。
+\end{example}
+
+\subsection{有理局部化}
+\label{n3:subsec:3502:02}
+
+给定生成单位理想的 \(f_1,\dots,f_m,g\in R\)，沿用\subsecref{n3:subsec:2403:03}的加法赋值记号，
+\[
+ U(f_1,\ldots,f_m;g)=
+       \{x:v_x(g)<\infty,\ v_x(f_i)\ge v_x(g)\ (1\le i\le m)\}.
+\]
+在这个有理开集上，\(f_i/g\) 都应当是幂有界函数。为此，引入变量 \(Y_i\) 表示这些分式，取完备局部化
+\[
+   R_U=R\langle f_1/g,\ldots,f_m/g\rangle
+      =R\langle Y_1,\ldots,Y_m\rangle/
+        \overline{(gY_1-f_1,\ldots,gY_m-f_m)} .
+\]
+上划线表示取闭包。原来的元素生成单位理想，代入 \(f_i=gY_i\) 后就得 \(1\in(g)\)，所以 \(g\) 在这个环中可逆。若从 \(R\) 到完备 Banach \(K\)-代数 \(D\) 的连续 \(K\)-代数同态将 \(g\) 映为单位，且各分式 \(f_i/g\) 在 \(D\) 中幂有界，把 \(Y_i\) 送到相应分式便得到唯一的连续延拓。
+
+\ProseParagraphBreak
+
+对完美胚仿射对，Scholze 的局部化定理保证 \(R_U\) 仍是完美胚代数。这些环在有理开集上构成结构层 \(\mathcal O_X\)，积分子层 \(\mathcal O_X^+\) 的截面则是在各点的赋值都非负的局部函数。给一族有理开集上的函数，只要在两两交集上的限制都相等，便能唯一黏合成并集上的函数。局部同构于这种赋值谱的 adic 空间称为\term[wanmeipeikongjian]{完美胚空间}[perfectoid space]。局部化保持完美胚性以及预层满足层公理，均采用原文的定理。\cite[定理~6.3(ii)、(iii)，定义~6.15]{Scholze2012PerfectoidSpaces}
+
+\begin{example}\label{n3:exm:perfectoid-disc-boundary}
+ 在\cref{n3:exm:perfectoid-disc-gauss}中，令 \(U=U(T;\varpi)\)、\(V=U(\varpi;T)\)。凡 \(v_x(T)\ge v_x(\varpi)\) 的点属于 \(U\)，其余点属于 \(V\)。在交集 \(W\) 上有 \(v_x(T)=v_x(\varpi)\)，所以 \(Z=T/\varpi\) 及其逆在各点的绝对值都等于一。由两次有理局部化的定义，这两个分式都是幂有界元。取 \(Z_n=T_n/\varpi_n\)，则
+ \[
+ \mathcal O_X(U)\simeq K\langle Z^{1/p^\infty}\rangle,\qquad
+ \mathcal O_X(W)\simeq K\langle Z^{\pm1/p^\infty}\rangle .
+ \]
+ 第一式可按生成元验证。将 \(T_n\) 送到 \(\varpi_n Z^{1/p^n}\) 给出从 \(R\) 到右端的连续同态，且 \(T/\varpi\) 的像为幂有界元，故同态经过 \(R_U\)。反向将 \(Z^{1/p^n}\) 送到 \(Z_n\)。因 \(Z_n^{p^n}=Z\)，每个 \(Z_n\) 都幂有界，所有非负分数次幂也都在有界子环 \(R_U^\circ\) 中。故有限和上的代入连续，能延拓到完备化，在稠密的生成子环上与前一映射互逆。在 \(W\) 上 \(Z^{-1}\) 幂有界，所以等式 \((Z_n^{-1})^{p^n}=Z^{-1}\) 也使每个 \(Z_n^{-1}\) 幂有界，同样的证明容许任意 \(\mathbb Z[1/p]\) 指数，得到第二式。于是从 \(U,V\) 各取一个局部函数时，所要比较的是它们在这一个 Laurent 级数环里的两个限制。
+\end{example}
+
+\subsection{有理开集的倾斜}
+\label{n3:subsec:3502:03}
+
+对完美胚 \(K\)-代数 \(R\)，把\hyperref[n3:sec:3501]{上一节}在域上所用的逆极限施于 \(R^\circ\)，令
+\[
+ R^{\flat\circ}=\varprojlim_{z\mapsto z^p} R^\circ/\varpi,\qquad
+ R^\flat=R^{\flat\circ}[1/\varpi^\flat].
+\]
+这里把标量 \(\varpi^\flat\) 经 \(K^{\flat\circ}\to R^{\flat\circ}\) 映入。用 \(\varpi\) 的各个幂控制近似提升，可以像域情形一样把相容剩余类恢复成精确根列，再反演 \(\varpi^\flat\) 得到系数域上的代数。逐项乘法说明在精确根列上取第零项得到的 \(f\mapsto f^\sharp\) 是乘法映射。连续同态 \(R\to S\) 保持幂有界性，在逆极限的每个分量上作用，故诱导同向的 \(R^\flat\to S^\flat\)，并与复合相容。Scholze 的倾斜定理说明，固定 \(K\) 及其倾斜后，这个函子给出两类完美胚代数的等价。若带有积分子环，则取相容根列各项都在 \(R^+\) 中的那些元素组成 \(R^{\flat+}\)。模 \(\varpi^\flat\) 后，\(f\mapsto f^\sharp\bmod\varpi\) 诱导 \(R^{\flat+}/\varpi^\flat\simeq R^+/\varpi\)。\cite[定理~5.2、命题~5.17、引理~6.2]{Scholze2012PerfectoidSpaces}
+
+\ProseParagraphBreak
+
+例如对完美胚圆盘，有 \(R^\flat=K^\flat\langle T^{1/p^\infty}\rangle\)。对应的坐标是根列 \(T^\flat=(T,T_1,T_2,\ldots)\)，其 \(p^n\) 次根由删去前 \(n\) 项得到。将正特征圆盘的坐标和标量送到这些元素，得到两边幂有界子环之间的连续同态。模 \(\varpi^\flat\) 后，两边都是 \((K^\circ/\varpi)[T^{1/p^\infty}]\)，该同态成为恒等映射。两边均无 \(\varpi^\flat\)-挠，且对 \(\varpi^\flat\) 分离完备；逐次提升模 \((\varpi^\flat)^j\) 的解得满射，逐次除去 \(\varpi^\flat\) 得单射。反演 \(\varpi^\flat\) 即得所述圆盘。用 Laurent 单项式作同一计算，也得到环面的倾斜。\cite[命题~5.17、5.20]{Scholze2012PerfectoidSpaces}
+
+\begin{theorem}[完美胚空间的倾斜定理]\label{n3:thm:perfectoid-rational-tilt}
+ 设 \(X=\operatorname{Spa}(R,R^+)\) 是完美胚仿射空间，\(X^\flat=\operatorname{Spa}(R^\flat,R^{\flat+})\)。公式 \(v_{x^\flat}(f)=v_x(f^\sharp)\) 定义自然同胚 \(|X|\to|X^\flat|\)，其中包括任意秩的连续赋值点。此同胚将有理开集对应到有理开集。若 \(U\) 与 \(U^\flat\) 对应，则 \((\mathcal O_X(U),\mathcal O_X^+(U))\) 的倾斜与 \((\mathcal O_{X^\flat}(U^\flat),\mathcal O_{X^\flat}^+(U^\flat))\) 自然同构。
+\end{theorem}
+
+引用 Scholze 定理~6.3(i)、(ii)。可以直接核查正特征一侧的有理开集如何对应。给定分子、分母 \(f_i,g\)，把单位理想关系写成 \(1=\sum a_if_i+bg\)。选足够大的 \(N\)，使 \((\varpi^\flat)^N a_i\) 和 \((\varpi^\flat)^N b\) 都在 \(R^{\flat+}\) 中。在满足 \(|f_i|\le |g|\) 的点上，关系式就给出 \(|(\varpi^\flat)^N|\le |g|\)，因此可将 \((\varpi^\flat)^N\) 添加到分子而保持原开集。现在对每项取 \(\sharp\)，各不等式由点的公式保留，并且新分子中的 \(\varpi^N\) 已在 \(R\) 中可逆。
+
+\ProseParagraphBreak
+
+从原域一侧出发时，可将给定的全部分子和分母逐个用形如 \(h^\sharp\) 的函数近似。先同样由单位理想关系选 \(N\)，使在每个点，分子与分母绝对值的最大值至少为 \(|\varpi^N|\)。对这些函数，Scholze 给出的近似满足
+\[
+   |f(x)-h^\sharp(x)|\le
+     |\varpi_1|\max\bigl(|f(x)|,|\varpi^N|\bigr).
+\]
+因 \(|\varpi_1|<1\)，达到或超过 \(|\varpi^N|\) 的绝对值被保留，小于该界的仍低于该界。因此分母是否达到最大值不变。再列入分子 \((\varpi^\flat)^N\)，即可在倾斜一侧写成对应的有理开集。\cite[引理~6.4、推论~6.7(i)、(iii)]{Scholze2012PerfectoidSpaces}
+
+\ProseParagraphBreak
+
+对\cref{n3:exm:perfectoid-disc-boundary}的 \(U,V\)，分子、分母都是已指定相容根的单项式，故可以直接换成 \(T^\flat,\varpi^\flat\)，两图和交集的局部函数环按上述定理相配。对一般完美胚空间，先在各仿射图上倾斜，再用相交有理子图上的自然同构黏合。三重交上的相容性来自限制映射与倾斜可交换，得到的 \(X^\flat\) 与所取覆盖无关。这给出了完美胚空间的范畴等价；在混合特征情形，同一底层拓扑空间上的两套结构层分别取特征零和特征 \(p\) 的函数。\cite[命题~6.17]{Scholze2012PerfectoidSpaces}
+
+\subsection{有限平展代数的倾斜}
+\label{n3:subsec:3502:04}
+
+有限平展 \(R\)-代数 \(S\) 在 \(R\) 上是有限投射模，且在每个几何点处，纤维代数都是该几何点的域的有限个副本的直积。设底空间为 \(\operatorname{Spa}(R,R^+)\)，取 \(R^+\) 在 \(S\) 中的整闭包 \(S^+\)。相应的有限平展态射为 \(\operatorname{Spa}(S,S^+)\to\operatorname{Spa}(R,R^+)\)。记 \(\operatorname{F\acute Et}(R)\) 为有限平展 \(R\)-代数及其 \(R\)-代数同态所成的范畴。对完美胚 \(K\)-代数 \(R\)，任一这样的 \(S\) 在其有限模拓扑下仍为完美胚代数，且
+\begin{equation}\label{n3:eq:perfectoid-finite-etale}
+        \operatorname{F\acute Et}(R)\ \simeq\
+        \operatorname{F\acute Et}(R^\flat),\qquad S\longmapsto S^\flat .
+\end{equation}
+等价保持有限局部自由秩。给定完美胚代数间的连续映射 \(R\to R'\)，拉回覆盖对应于 \(S\otimes_R R'\)。有限投射模是有限自由模的直和因子，故这一张量积带有限模拓扑已经完备。在仿射空间一侧，这项拉回是纤维积，因而由倾斜等价保留。换成代数，这就是说 \((S\otimes_R R')^\flat\) 与 \(S^\flat\otimes_{R^\flat}R'^\flat\) 自然同构。\cite[定理~5.25、7.9，命题~6.18]{Scholze2012PerfectoidSpaces}
+
+\newpage
+\begin{example}\label{n3:exm:perfectoid-torus-kummer}
+ 取环面 \(A=K\langle T^{\pm1/p^\infty}\rangle\)，取 \(n>1\) 且 \(\gcd(n,p)=1\)。映射 \(T^{1/p^j}\mapsto Y^{n/p^j}\) 使 \(B=K\langle Y^{\pm1/p^\infty}\rangle\) 成为 \(A\)-代数。模 \(n\) 时 \(p\) 可逆，因此每个 \(\beta\in\mathbb Z[1/p]\) 恰有一种表示 \(\beta=n\alpha+i\)，其中 \(\alpha\in\mathbb Z[1/p]\)，\(0\le i<n\)。把收敛级数按这 \(n\) 个指数类拆开，得 \(B=\bigoplus_{i=0}^{n-1}A Y^i\)，且 \(Y^n=T\)。因此 \(B\simeq A[Y]/(Y^n-T)\)，在 \(A\) 上自由秩为 \(n\)。导数 \(nY^{n-1}\) 是单位，由单方程的平展判据可知 \(B/A\) 有限平展。倾斜后，坐标 \(T^\flat\) 的相容根列在每一层仍被送到 \(Y^\flat\) 的相应幂，故在 \(K^\flat\) 上得到同一个 \(n\) 次幂覆盖。
+\end{example}
+
+\subsection{几乎纯性定理}
+\label{n3:subsec:3502:05}
+
+即使 \(R\to S\) 有限平展，回到幂有界子环后，\(S^\circ\) 也可能无法由有限多个元素生成。可以用底域中的小标量检验这时的整性误差。记 \(\mathfrak m_K=\{a\in K:|a|<1\}\)。若 \(K^\circ\)-模 \(M\) 满足 \(\mathfrak m_K M=0\)，就称 \(M\) \term[jiuhuweiling]{几乎为零}[almost zero]。这要求每个正赋值标量都消去 \(M\)。非离散性给出 \(\mathfrak m_K^2=\mathfrak m_K\)：对任一非零 \(a\in\mathfrak m_K\)，选 \(0<v(b)<v(a)\)，便有 \(a=b(a/b)\)，两个因子都在 \(\mathfrak m_K\) 中。因此几乎为零的模对扩张封闭。将这些模视为零所得的商范畴称为几乎模范畴，\(M\) 的像记为 \(M^a\)。一个同态在此范畴中成为同构，当且仅当其核与余核都几乎为零。\cite[定义~4.1、4.3]{Scholze2012PerfectoidSpaces}特别地，在这里取的完美胚仿射对上，当 \(i>0\) 时有 \(\mathfrak m_K H^i(X,\mathcal O_X^+)=0\)。这是积分结构层的上同调消失到几乎零的意义。\cite[定理~6.3(iv)]{Scholze2012PerfectoidSpaces}
+
+\ProseParagraphBreak
+
+在几乎模范畴里，有限表示也可以用普通模来检验。设 \(A_0\) 是 \(K^\circ\)-代数，\(N\) 是 \(A_0\)-模。若对每个 \(0\ne\epsilon\in\mathfrak m_K\)，都存在从某个有限表示的 \(A_0\)-模到 \(N\) 的同态，使核与余核都被 \(\epsilon\) 消去，就称 \(N^a\) 在 \(A_0^a\) 上几乎有限表示。将条件中的有限表示换成有限生成，即得几乎有限生成的判据。\cite[定义与命题~4.7(iii)]{Scholze2012PerfectoidSpaces}
+
+\ProseParagraphBreak
+
+若 \(A\to B\) 是几乎代数的态射，要使它成为有限平展态射，要求 \(B\) 作为 \(A\)-模平坦且几乎有限表示，并且乘法 \(B\otimes_A B\to B\) 有 \(B\otimes_A B\)-线性的截面。最后这个条件是乘法的无分歧性。Scholze 所证的\term[jiuhuchunxing]{几乎纯性定理}[almost purity theorem]断言，若 \(R\) 是完美胚 \(K\)-代数、\(S/R\) 有限平展，则 \((S^\circ)^a\) 在 \((R^\circ)^a\) 上有限平展。这里取的是幂有界子环 \(S^\circ,R^\circ\)，并以底域的整个极大理想度量误差。因此该结论同时适用于完美胚域的有限扩张以及带变量的完美胚代数上的有限平展覆盖。\cite[定义~4.12--4.13、定理~1.10、7.9(iii)]{Scholze2012PerfectoidSpaces}
+
+\begin{example}\label{n3:exm:perfectoid-tame-almost-basis}
+ 令 \(K\) 为各 \(\mathbb F_p((t^{1/p^j}))\) 的并的完备化，规范 \(v(t)=1\)。非零收敛极限与足够靠后的近似元具有相同赋值，故值群为 \(\mathbb Z[1/p]\)。并域中的每个元素可以再到上一层开 \(p\) 次根，完备化也保留取根的性质，所以 \(K\) 是完美胚域。取素数 \(\ell\ne p\)，令 \(u^\ell=t\)，并置 \(L=K(u)\)。在 \(\sum_{i=0}^{\ell-1}a_i u^i\) 的非零项中，赋值 \(v(a_i)+i/\ell\) 两两不同，因为对 \(0<|i-j|<\ell\) 有 \((i-j)/\ell\notin\mathbb Z[1/p]\)。所以该和的赋值等于最小项的赋值，特别地 \(1,u,\ldots,u^{\ell-1}\) 线性无关。多项式 \(Y^\ell-t\) 又是可分的，故 \(L/K\) 有限平展且次数为 \(\ell\)。
+
+ 这个赋值计算还给出整元素的全部系数。写 \(I_i=\{a\in K:v(a)\ge-i/\ell\}\)，则 \(L^\circ=\bigoplus_{i=0}^{\ell-1} I_i u^i\)。当 \(i>0\) 时，下界 \(-i/\ell\) 不属于值群，而该值群稠密，所以 \(I_i\) 的非零元素没有最小赋值。任何有限组候选生成元却都有最小赋值，在 \(K^\circ\) 上作线性组合无法低于它。故这些 \(I_i\) 不是有限生成模；取系数投影可知 \(L^\circ\) 在 \(K^\circ\) 上也不是有限生成模。
+
+ 给定任何 \(0\ne\epsilon\in\mathfrak m_K\)，可选 \(a_i\in I_i\) 满足 \(-i/\ell\le v(a_i)<-i/\ell+v(\epsilon)\)。对 \(z\in I_i\) 有 \(v(\epsilon z)>v(a_i)\) 或 \(\epsilon z=0\)，故
+ \[
+     \epsilon L^\circ
+        \ \subseteq\ \bigoplus_{i=0}^{\ell-1}K^\circ a_i u^i
+        \ \subseteq\ L^\circ .
+ \]
+ 中间的直和是秩 \(\ell\) 的自由 \(K^\circ\)-模，包含映射的余核被 \(\epsilon\) 消去。生成元数目与 \(\epsilon\) 无关，故这里得到的是一致的几乎有限生成性。关于乘法在几乎范畴中的分裂，仍用上面的几乎纯性定理。
+\end{example}
+
+\subsection{有限平展覆盖的黏合}
+\label{n3:subsec:3502:06}
+
+在域上，有限平展代数由有限可分域扩张的直积给出。若底空间是一张圆盘，逐点看纤维会漏掉各张局部覆盖在交集上怎样接合。下面的覆盖在每个几何点上都分成 \(p\) 个点，却没有全局截面。
+
+\begin{example}\label{n3:exm:perfectoid-disc-artin-schreier}
+ 取特征 \(p\) 的完美胚域 \(K\)，仍记 \(R=K\langle T^{1/p^\infty}\rangle\)。代数
+ \[
+               S=R[Y]/(Y^p-Y-T)
+ \]
+ 在 \(R\) 上自由秩为 \(p\)，导数为 \(-1\)，故有限平展。在任何代数闭值域的几何点上取一根 \(y\)，其余各根恰为 \(y+c\)，\(c\in\mathbb F_p\)。若存在全局截面，则会有 \(y\in R\) 满足 \(y^p-y=T\)。当 \(\|y\|>1\) 时，由 Gauss 范数的乘法律得 \(\|y^p-y\|=\|y\|^p>1=\|T\|\)，故必有 \(\|y\|\le1\)。
+
+ 将 \(y\) 的系数模 \(\mathfrak m_K\) 约化，得到有限和 \(g\in k[T^{1/p^N}]\)，其中 \(k=K^\circ/\mathfrak m_K\)，\(N\ge0\)，且 \(g^p-g=T\)。令 \(b=g^{p^N}\in k[T]\)，则 \(b^p-b=T^{p^N}\)。再令 \(h=T+T^p+\cdots+T^{p^{N-1}}\)，\(N=0\) 时令 \(h=0\)。因 \(h^p-h=T^{p^N}-T\)，得到 \((b-h)^p-(b-h)=T\)。若 \(b-h\) 为常数，左端仍为常数；若它的次数为 \(d>0\)，左端次数为 \(pd\)。两者都不可能等于 \(T\)，所以不存在所求的全局截面。
+\end{example}
+
+对一般完美胚空间 \(X\)，将有限平展覆盖先限制到一个仿射开覆盖。在各图上用式~\eqref{n3:eq:perfectoid-finite-etale}倾斜，交集上的原有认同随基变换一起倾斜，三重交上的复合等式也随之保留。用这些交集上的同构黏合，得到 \(X^\flat\) 上的覆盖；作逆向等价就能恢复原来的黏合数据。更一般地，平展景以平展态射为对象，以联合满射的平展族为覆盖。Scholze 证明倾斜给出两个平展景的等价，且它关于 \(X\) 具函子性。\cite[定理~7.12]{Scholze2012PerfectoidSpaces}因此上述无截面的覆盖在任何固定基域的逆倾斜下仍无截面，尽管每个几何纤维都已经分裂。

@@ -1,0 +1,123 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 11.5 分歧与单位范数
+% 纲要位置：数论计划纲要.md，第 616 行。
+
+\section{分歧与单位范数}
+\label{n1:sec:1105}
+
+在全分歧二次扩张 \(\mathbb Q_2(\sqrt2)\) 中，剩余域只有一个非零元素。每个单位约化后都是 \(1\)，每个单位的范数约化后也都是 \(1\)。要知道二进单位中的哪些数可以作为范数，就得考察模 \(4\)、模 \(8\) 等更精细的同余条件。
+
+\ProseParagraphBreak
+
+令 \(L=\mathbb Q_2(\pi)\)，其中 \(\pi=\sqrt2\)。比较 \(1+\pi\) 与 \(1+\pi^3=1+2\pi\)，它们与 \(1\) 的差分别有赋值 \(1,3\)，范数分别为 \(-1,-7\)。按模 \(8\) 看，第一个范数等于 \(7\)，第二个等于 \(1\)。一般地，若将单位限制在 \(1+\mathfrak m_L^r\) 中，哪些底域单位还能作为范数取到？在特征零的局部域中，当 \(r\) 足够大时，可以用对数将范数变成迹，而\hyperref[n1:sec:1104]{上一节}的不同指数决定了这些迹组成哪个理想。
+
+% 纲要位置：数论计划纲要.md，第 618 行。
+\subsection{不同指数与温和分歧}
+\label{n1:subsec:1105:01}
+
+设 \(L/K\) 为非 Archimedes 局部域的有限可分扩张。各域的赋值都按其统一化元取值 \(1\) 来规范化。记 \(e=e(L/K)\)，\(f=[k_L:k_K]\)，\(p=\operatorname{char}k_K\)。剩余域是有限域，故剩余扩张总是可分的。当 \(p\nmid e\) 时，称扩张为\term[wenhefenqi]{温和分歧}[tamely ramified]，这包括无分歧的情形；当 \(p\mid e\) 时称为\term[yefenqi]{野分歧}[wildly ramified]。以下写 \(\mathfrak D_{L/K}=\mathfrak m_L^{\,d_{L/K}}\)。这里的指数在 \(L\) 中计算。
+
+\begin{theorem}\label{n1:thm:tame-wild-different}
+	设 \(L/K\) 是有限可分局部域扩张，分歧指数为 \(e\)，剩余特征为 \(p\)。则 \(d_{L/K}\ge e-1\)。当 \(p\nmid e\) 时有 \(d_{L/K}=e-1\)；当 \(p\mid e\) 时有 \(d_{L/K}\ge e\)。
+\end{theorem}
+\begin{proof}
+	取最大无分歧子扩张 \(U/K\)。其整数环由剩余域生成元的一个单根提升生成，最小多项式的导数在此根处是单位。由\cref{n1:thm:monogenic-different}，\(\mathfrak D_{U/K}=\mathcal O_U\)。再由\cref{n1:thm:different-tower}，只需求 \(\mathfrak D_{L/U}\)。取 \(L\) 的统一化元 \(\pi\)。扩张 \(L/U\) 全分歧且次数为 \(e\)，由\cref{n1:prop:totally-ramified-power-basis}，\(\mathcal O_L=\mathcal O_U[\pi]\)。若 \(e=1\)，所求指数为 \(0\)。以下设 \(e>1\)，把 \(\pi\) 的 Eisenstein 方程写成
+	\[
+		F(X)=X^e+\sum_{i=0}^{e-1}a_iX^i,\qquad a_i\in\mathfrak m_U .
+	\]
+	不同指数等于 \(v_L(F'(\pi))\)。其中每个非零项 \(i a_i\pi^{i-1}\)（\(1\le i<e\)）的赋值至少为 \(e+i-1\)，因为 \(v_L(a_i)\ge e\)。若 \(p\nmid e\)，首项 \(e\pi^{e-1}\) 的赋值恰为 \(e-1\)，其余项都不能抵消它。若 \(p\mid e\)，在等特征 \(p\) 时首项消失，在特征零时 \(e\in\mathfrak m_U\)，故 \(v_L(e)\ge e\)。两种情形下导数的每个非零项的赋值都至少为 \(e\)。由于扩张可分，导数在 \(\pi\) 处非零，结论成立。
+\end{proof}
+
+由此可知 \(\mathfrak D_{L/K}\) 为单位理想当且仅当 \(e=1\)。若要在底域的判别式中读出同一信息，\cref{n1:thm:discriminant-norm-different}给出的指数是 \(f d_{L/K}\)。
+
+% 纲要位置：数论计划纲要.md，第 619 行。
+\subsection{野分歧的额外贡献}
+\label{n1:subsec:1105:02}
+
+在剩余特征为 \(2\) 时，两个全分歧二次扩张可以有相同的 \(e,f\) 和不同的 \(d\)。取 \(\mathbb Q_2(i)\) 和 \(\mathbb Q_2(\sqrt2)\)。在前一域中，\(\pi=i-1\) 的方程是 \(F=X^2+2X+2\)，且 \(F'(\pi)=2i\) 的赋值为 \(2\)。在后一域中，\(\pi=\sqrt2\) 的方程是 \(F=X^2-2\)，而 \(F'(\pi)=2\pi\) 的赋值为 \(3\)。两式都是 Eisenstein 方程，所以算得的正是整数环的不同指数。它们都超过温和分歧时的值 \(e-1=1\)，超过的数量分别为 \(1,2\)。
+
+\ProseParagraphBreak
+
+再看\hyperref[n1:guide:03]{第三编导读}中的 \(\mathbb Q_3(\sqrt3)\)。这里 \(F=X^2-3\) 的导数也是 \(2X\)，但 \(2\) 是单位，所以 \(2\sqrt3\) 的赋值只有 \(1\)。这三个二次例子中，若 \(\sigma\) 为非平凡自同构，最小多项式在 \(\pi\) 处分解求导都给出 \(F'(\pi)=\pi-\sigma(\pi)\)。所以不同指数恰好量出了两个共轭统一化元在多少层上仍有相同的剩余类。\secref{n1:sec:1201}将把这种计算推广到有限 Galois 扩张。
+
+% 纲要位置：数论计划纲要.md，第 620 行。
+\subsection{剩余单位与高阶单位的范数}
+\label{n1:subsec:1105:03}
+
+对局部域 \(M\)，写 \(U_M^0=\mathcal O_M^\times\)，\(U_M^r=1+\mathfrak m_M^r\)（\(r\ge1\)）。把 \(L/K\) 的域范数记为 \(N\)，把剩余域扩张 \(k_L/k_K\) 的范数和迹分别记为 \(\bar N,\overline{\operatorname{Tr}}\)。由\eqref{n1:eq:local-norm-valuation}，每个 \(x\in L^\times\) 都满足 \(v_K(Nx)=f v_L(x)\)，故范数在值群上的像是 \(f\mathbb Z\)。现在来求单位群上的像。
+
+\begin{proposition}\label{n1:prop:local-norm-residue-layer}
+	设 \(L/K\) 是有限可分局部域扩张，分歧指数为 \(e\)。对 \(z\in\mathcal O_L^\times\)，有 \(\overline{N(z)}=\bar N(\bar z)^e\)。取 \(K\) 的统一化元 \(\varpi\)，对每个 \(r\ge1\) 和 \(b\in\mathcal O_L\) 有
+	\[
+		N(1+\varpi^r b)
+		\equiv1+\varpi^r\operatorname{Tr}_{L/K}(b)
+		\pmod{\mathfrak m_K^{r+1}},\qquad
+		\overline{\operatorname{Tr}_{L/K}(b)}
+		=e\,\overline{\operatorname{Tr}}(\bar b).
+	\]
+\end{proposition}
+\begin{proof}
+	在 \(\mathcal O_L\) 的一组 \(\mathcal O_K\)-基上，乘以整元的矩阵系数都整。模 \(\varpi\) 后，该矩阵作用于 \(\mathcal O_L/\mathfrak m_L^e\)。按 \(\mathfrak m_L\) 的幂逐层取商，得到 \(e\) 个一维的 \(k_L\)-空间，每个在 \(k_K\) 上的维数都是 \(f\)。在每层上，乘以 \(b\) 就是乘以 \(\bar b\)。先取最深一层的基，再逐层补上向量得到整个空间的一组 \(k_K\)-基。由于乘法保持每层，所得矩阵呈分块三角形，各对角块就是相邻商上乘法的矩阵。乘以 \(b\) 时，各块的迹为 \(\overline{\operatorname{Tr}}(\bar b)\)；乘以单位 \(z\) 时，各块的行列式为 \(\bar N(\bar z)\)。把迹相加、行列式相乘，即得两条剩余域公式。
+
+	若 \(B\) 是乘以 \(b\) 的整矩阵，\(\det(I+tB)\) 的一次项是 \(t\operatorname{Tr}(B)\)。代入 \(t=\varpi^r\) 时，二次及以上各项都在 \(\mathfrak m_K^{2r}\subseteq\mathfrak m_K^{r+1}\) 中，于是得到提升一层的同余式。
+\end{proof}
+
+因 \(\varpi^r\mathcal O_L=\mathfrak m_L^{er}\)，\(b\) 遍历 \(\mathcal O_L\) 时，\(1+\varpi^r b\) 遍历 \(U_L^{er}\)。当 \(p\mid e\) 时，\(\operatorname{Tr}_{L/K}(b)\) 的剩余类 \(e\,\overline{\operatorname{Tr}}(\bar b)\) 恒为零。此时 \(N(U_L^{er})\subseteq U_K^{r+1}\)，故乘上 \(U_L^{er}\) 中的单位不能改变范数的第 \(r\) 位。
+
+% 纲要位置：数论计划纲要.md，第 621 行。
+% 纲要条目：温和分歧扩张的范数
+\subsection{温和分歧扩张的范数}
+\label{n1:subsec:1105:04}
+
+若 \(L/K\) 无分歧，每校正一位所需解的方程就是有限域上的迹方程。即使剩余特征整除剩余次数，有限域的迹仍是满射，因此这一提升可以一直进行。
+
+\begin{theorem}\label{n1:thm:local-unramified-unit-norm}
+	设 \(L/K\) 为有限可分局部域扩张，范数为 \(N\)，分歧指数为 \(e\)，剩余次数为 \(f\)。若扩张温和分歧，则对 \(r\ge1\) 有 \(N(U_L^{er})=U_K^r\)，且
+	\[
+		N(\mathcal O_L^\times)=\{u\in\mathcal O_K^\times:\bar u\in(k_K^\times)^e\}.
+	\]
+	特别地，若 \(L/K\) 无分歧，单位群上的范数满射，并且
+	\[
+		N(L^\times)=\{x\in K^\times:v_K(x)\in f\mathbb Z\}.
+	\]
+\end{theorem}
+\begin{proof}
+	取 \(K\) 的统一化元 \(\varpi\)。前面的行列式展开给出 \(N(U_L^{er})\subseteq U_K^r\)。反过来，给定 \(u\in U_K^r\)，从 \(z_r=1\) 开始。设已有 \(z_j\)，且 \(u/N(z_j)\in U_K^j\)。将这个误差商模 \(\mathfrak m_K^{j+1}\) 写为 \(1+\varpi^j c\)，其中 \(c\in\mathcal O_K\)。为消去这一层的误差，要找一个因子，使它的范数模 \(\mathfrak m_K^{j+1}\) 也等于 \(1+\varpi^j c\)。由\cref{n1:thm:finite-field-trace-norm}，剩余迹满射；又 \(e\) 在 \(k_K\) 中可逆，故可选 \(b_j\in\mathcal O_L\) 使 \(e\,\overline{\operatorname{Tr}}(\bar b_j)=\bar c\)。置 \(z_{j+1}=z_j(1+\varpi^j b_j)\)。由\cref{n1:prop:local-norm-residue-layer}，新的误差商在 \(U_K^{j+1}\) 中。从第 \(j\) 步起，所有修正因子模 \(\varpi^j\mathcal O_L\) 都等于 \(1\)，所以部分乘积是 Cauchy 列，收敛到 \(z\in U_L^{er}\)。范数是坐标的多项式，取极限得 \(N(z)=u\)。
+
+	单位范数的剩余类必是 \(e\) 次幂。若 \(\bar u=c^e\)，利用有限域范数的满射性选择 \(\bar z\in k_L^\times\) 使 \(\bar N(\bar z)=c\)，再提升为一个单位 \(z\)。则 \(u/N(z)\in U_K^1\)，已由第一段证明是范数。最后，当 \(e=1\) 时每个单位都是范数，且 \(\varpi\) 同时是 \(L\) 的统一化元，\(N(\varpi)=\varpi^f\)。结合\eqref{n1:eq:local-norm-valuation}即得一般非零元素的判据。
+\end{proof}
+
+例如 \(\mathbb Q_3(i)/\mathbb Q_3\) 无分歧且剩余次数为 \(2\)。由定理，对任意 \(a\in\mathbb Q_3^\times\)，方程 \(x^2+y^2=a\) 有解当且仅当 \(v_3(a)\) 为偶数。这就是\cref{n1:prop:local-quadratic-norms}中第一个判据在 \(p=3,\ d=-1\) 时的情形。
+
+% 纲要位置：数论计划纲要.md，第 622 行。
+% 纲要条目：深层单位的范数与二进二次扩张
+\subsection{深层单位的范数与二进二次扩张}
+\label{n1:subsec:1105:05}
+
+在特征零时，\cref{n1:thm:local-log-exp}允许将深层单位写成指数。这样，乘法群的范数转化为加法群的迹，不同指数便出现在范数像的公式中。
+
+\begin{proposition}\label{n1:prop:deep-norm-by-trace}
+	设 \(L/K\) 是特征零局部域的有限扩张，剩余特征为 \(p\)，分歧指数为 \(e\)，不同指数为 \(d\)。若整数 \(r>v_L(p)/(p-1)\)，则
+	\[
+		N_{L/K}(U_L^r)=U_K^{\,\lfloor(r+d)/e\rfloor}.
+	\]
+\end{proposition}
+\begin{proof}
+	置 \(s=\lfloor(r+d)/e\rfloor\)。由 \(d\ge e-1\) 可知 \(s\ge\lceil r/e\rceil>v_K(p)/(p-1)\)，故在 \(\mathfrak m_L^r\) 和 \(\mathfrak m_K^s\) 上均可用指数与对数互相转换。取包含 \(L\) 的有限正规扩张 \(M/K\)。每个 \(K\)-嵌入 \(\sigma:L\hookrightarrow M\) 都保持收敛，并与指数级数的部分和交换。从 \(\sigma L\) 到 \(M\)，规范化赋值和收敛条件中的界限 \(v(p)/(p-1)\) 同时乘以 \(e(M/\sigma L)\)。因此对 \(x\in\mathfrak m_L^r\)，各 \(\sigma x\) 及其和都在 \(M\) 中指数的收敛域内，故
+	\[
+		N_{L/K}(\exp x)
+		=\prod_{\sigma:L\hookrightarrow M}\exp(\sigma x)
+		=\exp\bigl(\operatorname{Tr}_{L/K}x\bigr),
+	\]
+	其中只取固定 \(K\) 的嵌入。由\cref{n1:prop:local-trace-of-ideal}，当 \(x\) 遍历 \(\mathfrak m_L^r\) 时，迹遍历 \(\mathfrak m_K^s\)。因而上式左边遍历 \(N_{L/K}(U_L^r)\)，右边遍历 \(U_K^s\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:unit-norm-sqrt-two}
+	回到 \(L=\mathbb Q_2(\pi),\ \pi^2=2\)，\(K=\mathbb Q_2\)。因为 \(\mathcal O_L=\mathbb Z_2[\pi]\)，一个单位写成 \(a+b\pi\) 时，\(a\) 为奇数，\(b\in\mathbb Z_2\)。其范数 \(a^2-2b^2\) 模 \(8\) 为 \(1\) 或 \(7\)。这两类中的每个单位都能取得。同余于 \(1\bmod8\) 的单位是一个二进单位的平方，因而是范数。同余于 \(7\bmod8\) 的单位取负后为平方，而 \(-1=N(1+\pi)\)。剩余域只有一个非零元素，故 \(U_L^0=U_L^1\)，这已求出了第一层的全部像。
+
+	下一层 \(U_L^2=1+2\mathcal O_L\) 中的元素有范数 \((1+2a)^2-8b^2\equiv1\bmod8\)。反过来，每个同余于 \(1\bmod8\) 的单位都有一个同余于 \(1\bmod4\) 的平方根，因为两个奇平方根的符号可任选。这个根属于 \(1+4\mathcal O_L=U_L^4\)。因此 \(U_L^2,U_L^3,U_L^4\) 的范数像都等于 \(1+8\mathbb Z_2\)。对所有 \(r\ge3\)，上面的命题给出同一个计算规律
+	\[
+		N(U_L^r)=1+2^{\lfloor(r+3)/2\rfloor}\mathbb Z_2 .
+	\]
+	这里 \(d=3,\ e=2\)。特别地，\(U_L^5\) 的像缩为 \(1+16\mathbb Z_2\)。这些层上的跳跃能从迹理想读出，最初的两层则是由原来的二次范数方程直接求出的。
+\end{example}

@@ -1,0 +1,192 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 1.5 Möbius 反演与初等计数
+% 纲要位置：数论计划纲要.md，第 139 行。
+
+\section{Möbius 反演与初等计数}
+\label{n1:sec:0105}
+
+把 \(1/12,2/12,\ldots,12/12\) 都约成最简分数。约分后的分母只能是 \(12\) 的正约数。例如，\(4/12\) 和 \(8/12\) 约成 \(1/3\) 和 \(2/3\)，这两个就是约分后分母为 \(3\) 的分数。若只想数约分后分母仍为 \(12\) 的分数，该怎样从总数 \(12\) 中去掉分母较小的那些分数？
+
+\ProseParagraphBreak
+
+\hyperref[n1:sec:0104]{上一节}证明了 \(n=\sum_{d\mid n}\varphi(d)\)。把 \(1/n,\ldots,n/n\) 按约分后的分母 \(d\) 分组，每组恰有 \(\varphi(d)\) 个分数。要算 \(\varphi(12)\)，可以分别令 \(n=1,2,3,4,6,12\)，写下相应的约数和等式。例如由 \(3=\varphi(1)+\varphi(3)\) 得 \(\varphi(3)=3-1=2\)。依次算出各个较小约数上的函数值后，再从 \(12\) 中减去它们的和，就得到 \(\varphi(12)\)。能否跳过这些中间计算，直接用 \(12\) 和它的约数写出答案？
+
+% 纲要位置：数论计划纲要.md，第 141 行。
+\subsection{因数和的 Möbius 反演}
+\label{n1:subsec:0105:01}
+
+\begin{theorem}[Möbius 反演]\label{n1:thm:mobius-inversion}
+设 \(f,F\) 是复值算术函数，\(\mu\) 是 Möbius 函数。下列两式等价，每一式都要求对所有正整数 \(n\) 成立。
+\begin{equation}\label{n1:eq:divisor-inversion}
+ F(n)=\sum_{d\mid n}f(d)
+ \qquad\Longleftrightarrow\qquad
+ f(n)=\sum_{d\mid n}\mu(d)F(n/d).
+\end{equation}
+\end{theorem}
+\begin{proof}
+第一个等式写成卷积就是 \(F=\mathbf 1*f\)。两边与 \(\mu\) 作卷积，由\eqref{n1:eq:one-conv-mobius}及结合律得 \(\mu*F=f\)，这就是第二个等式。反过来，若 \(f=\mu*F\)，则 \(\mathbf 1*f=(\mathbf 1*\mu)*F=F\)。
+\end{proof}
+
+用\eqref{n1:eq:divisor-inversion}从约数和 \(F\) 求出 \(f\)，称为\term[Mobius fanyan]{Möbius 反演}[Möbius inversion]。将求和中的 \(d\) 换成 \(n/d\)，右边也可以写成 \(\sum_{d\mid n}\mu(n/d)F(d)\)。在\eqref{n1:eq:one-conv-totient}中，约数和是 \(F(n)=n\)，所求的函数是 \(f(n)=\varphi(n)\)。由此得到每个正整数 \(n\) 的公式
+\[
+	\varphi(n)=\sum_{d\mid n}\mu(d)\frac nd
+	=n\prod_{p\mid n}\left(1-\frac1p\right).
+\]
+为验证最后一步，展开右端乘积，把选了 \(-1/p\) 的那些素数相乘，记所得的数为 \(d\)。每个无平方约数 \(d\mid n\) 都恰好出现一次，对应项的符号为 \(\mu(d)\)，大小为 \(n/d\)。其余约数的 Möbius 函数值都是零。当 \(n=1\) 时空乘积给出 \(\varphi(1)=1\)。例如
+\[
+ \varphi(12)=12-6-4+2=4.
+\]
+这里减去的 \(6\) 和 \(4\)，分别是 \(1\) 到 \(12\) 中 \(2\) 的倍数的个数和 \(3\) 的倍数的个数。\(6,12\) 同时被 \(2\) 和 \(3\) 整除，各减了两次，所以要加回 \(2\)。回到章首的问题，由 \(252=2^2\cdot3^2\cdot7\)，得到
+\[
+	\varphi(252)=252\left(1-\frac12\right)\left(1-\frac13\right)\left(1-\frac17\right)=72.
+\]
+因此，在 \(1/252,\ldots,252/252\) 中，有 \(72\) 个已经是既约分数。
+
+\ProseParagraphBreak
+
+因数上的累乘也能反演。设 \(a,b\) 都是取非零复数值的算术函数，则
+\[
+ b(n)=\prod_{d\mid n}a(d)\quad(n\ge1)
+ \qquad\Longleftrightarrow\qquad
+ a(n)=\prod_{d\mid n}b(n/d)^{\mu(d)}\quad(n\ge1).
+\]
+先设左式成立，将它代入右端的每个 \(b(n/d)\)。固定 \(k\mid n\)，来自 \(a(k)\) 的因子恰好出现在 \(k\mid n/d\) 的各项中，也就是 \(d\mid n/k\) 时。合并后 \(a(k)\) 的指数为 \(\sum_{d\mid n/k}\mu(d)\)。由\eqref{n1:eq:one-conv-mobius}，只有 \(k=n\) 时指数为 \(1\)，其余指数为零，所以右端等于 \(a(n)\)。
+
+\ProseParagraphBreak
+
+反过来，若右式成立，就将 \(a(e)=\prod_{d\mid e} b(e/d)^{\mu(d)}\) 代入对 \(e\mid n\) 所作的乘积。固定 \(k\mid n\)，因子 \(b(k)\) 只来自满足 \(e=dk\) 的项。这些 \(d\) 正是 \(n/k\) 的各个正约数，所以 \(b(k)\) 的指数仍是 \(\sum_{d\mid n/k}\mu(d)\)。因此只有 \(b(n)\) 保留下来。这里的指数都是整数，\(a,b\) 取值非零，因而可以取负整数次幂。
+
+\ProseParagraphBreak
+
+有时我们知道的是 \(F\) 的部分和，想求的是 \(f\) 的部分和。对实数 \(x\ge1\)，记 \(A(x)=\sum_{n\le x}f(n)\)、\(B(x)=\sum_{n\le x}F(n)\)，其中 \(n\) 取正整数。若 \(F(n)=\sum_{d\mid n}f(d)\)，将 \(n\) 写成 \(dk\)，固定 \(k\) 后，\(d\) 的取值范围就是 \(1\le d\le x/k\)。于是
+\[
+	B(x)=\sum_{dk\le x}f(d)=\sum_{k\le x}A(x/k).
+\]
+对这样的和也有反演公式，而且 \(A,B\) 可以是更一般的函数。
+\begin{proposition}\label{n1:prop:scaled-inversion}
+设 \(A,B\) 是定义在 \([1,\infty)\) 上的复值函数，\(\mu\) 是 Möbius 函数。下列两个关系等价，其中等式对每个实数 \(x\ge1\) 成立，求和指标为正整数：
+\[
+ B(x)=\sum_{k\le x}A(x/k)
+ \qquad\Longleftrightarrow\qquad
+ A(x)=\sum_{d\le x}\mu(d)B(x/d).
+\]
+\end{proposition}
+\begin{proof}
+若左式成立，在右端用 \(B(x/d)=\sum_{k\le x/d}A(x/(dk))\)。把乘积 \(dk=m\) 相同的项合并，得到
+\[
+ \sum_{dk\le x}\mu(d)A(x/(dk))
+   =\sum_{m\le x} A(x/m)\sum_{d\mid m}\mu(d)=A(x).
+\]
+最后一步用了\eqref{n1:eq:one-conv-mobius}，内层和只有在 \(m=1\) 时为 \(1\)，其余时候为 \(0\)。反过来，将右式代入 \(\sum_{k\le x}A(x/k)\)，同样按 \(dk=m\) 合并，得到 \(\sum_{m\le x}B(x/m)\sum_{d\mid m}\mu(d)=B(x)\)。
+\end{proof}
+回到 \(A,B\) 分别是 \(f,F\) 的部分和的情形，令 \(A(0)=B(0)=0\)。若已知\cref{n1:prop:scaled-inversion}的第一个关系，要恢复单个 \(F(n)\)，只需将相邻两项部分和相减。从 \(\sum_{dk\le n}f(d)\) 中减去 \(\sum_{dk\le n-1}f(d)\)，剩下的项恰好满足 \(dk=n\)，所以 \(F(n)=B(n)-B(n-1)=\sum_{d\mid n}f(d)\)。这两种反演公式也见\cite[式~(27.5.3)、(27.5.6)]{DLMF-Inversion}。
+
+% 纲要位置：数论计划纲要.md，第 142 行。
+\subsection{互素计数、既约分数与周期计数}
+\label{n1:subsec:0105:02}
+
+固定正整数 \(q\)。当 \(x\ge0\) 时，记 \(C_q(x)\) 为满足 \(1\le a\le x\) 且 \(\gcd(a,q)=1\) 的整数个数。\symidx{\(C_q(x)\)：不超过 \(x\) 且与 \(q\) 互素的正整数个数}由\eqref{n1:eq:one-conv-mobius}，当 \(a\) 与 \(q\) 互素时，\(\sum_{d\mid\gcd(a,q)}\mu(d)\) 等于 \(1\)，其余时候等于 \(0\)。将这个和对 \(1\le a\le x\) 相加，就得到 \(C_q(x)\)。先固定 \(d\) 来数时，\(d\) 必须整除 \(q\)，而 \(a\) 可以取不超过 \(x\) 的任何正倍数 \(d,2d,\ldots\)，共有 \(\lfloor x/d\rfloor\) 个。因此
+\begin{equation}\label{n1:eq:coprime-count}
+ C_q(x)=\sum_{d\mid q}\mu(d)\left\lfloor\frac{x}{d}\right\rfloor .
+\end{equation}
+\(a\) 和 \(a+q\) 与 \(q\) 有相同的公因子，因此是否与 \(q\) 互素每隔 \(q\) 个整数就重复一次。将 \(1,\ldots,\lfloor x\rfloor\) 分成 \(k\) 个长度为 \(q\) 的整段和一个长度为 \(r\) 的末段，其中 \(\lfloor x\rfloor=kq+r\)、\(0\le r<q\)。每个整段都贡献 \(\varphi(q)\)，末段平移到 \(1,\ldots,r\) 后贡献 \(C_q(r)\)，所以 \(C_q(x)=k\varphi(q)+C_q(r)\)。
+
+\begin{example}\label{n1:ex:period-twelve}
+取 \(q=12\)。在 \(1,\ldots,12\) 中，与 \(12\) 互素的只有 \(1,5,7,11\)，它们就是节首所求的四个分子。要数 \(1,\ldots,30\) 中与 \(12\) 互素的整数，先数 \(1,\ldots,12\) 和 \(13,\ldots,24\)，每段各有 \(4\) 个。余下 \(25,\ldots,30\) 中，只有 \(25,29\) 与 \(12\) 互素。总数为 \(2\cdot4+2=10\)，与\eqref{n1:eq:coprime-count}所得的 \(30-15-10+5=10\) 一致。
+\end{example}
+
+现在让分母变化。对每个正整数 \(b\)，恰好有 \(\varphi(b)\) 个整数 \(a\) 满足 \(1\le a\le b\) 且 \(\gcd(a,b)=1\)。这些数给出 \((0,1]\) 中最简分母为 \(b\) 的分数。为确认每个分数只被数一次，设两个这样的既约分数相等，即 \(a/b=c/d\)。由 \(ad=bc\) 和 \(\gcd(a,b)=1\)，得 \(b\mid d\)。同理 \(d\mid b\)，故 \(b=d\) 且 \(a=c\)。因此，当 \(N\) 为正整数时，\((0,1]\) 中最简分母不超过 \(N\) 的分数共有 \(\sum_{b=1}^N\varphi(b)\) 个，其中 \(1\) 由 \(1/1\) 计入一次。
+
+% 纲要位置：数论计划纲要.md，第 143 行。
+\subsection{容斥与素因子限制}
+\label{n1:subsec:0105:03}
+
+给定两两不同的素数 \(p_1,\ldots,p_r\) 和实数 \(x\ge0\)。在不超过 \(x\) 的正整数中，删去这些素数的所有倍数，还剩多少个？记 \([p\mid a]\) 在 \(p\mid a\) 时为 \(1\)，否则为 \(0\)。只要某个 \(p_i\) 整除 \(a\)，乘积 \(\prod_{i=1}^r(1-[p_i\mid a])\) 就为零。若 \(a\) 留了下来，各因子都是 \(1\)。展开乘积，把选了负项的下标组成集合 \(S\)。对应的项只有在所有 \(i\in S\) 都满足 \(p_i\mid a\) 时才非零，这时它等于 \((-1)^{|S|}\)。由于这些素数两两互素，\(a\) 满足上述条件恰好等价于它是 \(\prod_{i\in S}p_i\) 的倍数。对 \(1\le a\le x\) 求和，就得到\term[rongchi yuanli]{容斥原理}[inclusion-exclusion principle]在这里的计数公式
+\[
+ \sum_{S\subseteq\{1,\ldots,r\}}(-1)^{|S|}
+ \left\lfloor\frac{x}{\prod_{i\in S}p_i}\right\rfloor .
+\]
+空集对应的乘积为 \(1\)。令 \(q=p_1\cdots p_r\)，每个子集给出唯一的 \(d\mid q\)，其符号正是 \(\mu(d)\)，所以这就是\eqref{n1:eq:coprime-count}。若提高 \(q\) 中某些素因子的指数，新增的约数都含有平方因子，相应的 \(\mu(d)\) 为零。
+
+\begin{example}\label{n1:exm:sieve-two-three-five}
+在 \(1,\ldots,40\) 中删去 \(2,3,5\) 的所有倍数。先减去三类倍数的个数，再加回两两重合的部分，即 \(6,10,15\) 的倍数的个数。这样一来，\(30\) 被减去三次又加回三次，还得再减一次。最后剩下的整数个数为
+\[
+ 40-(20+13+8)+(6+4+2)-1=10.
+\]
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 144 行。
+\subsection{有限和与无穷级数的换序}
+\label{n1:subsec:0105:04}
+
+设 \(N\) 为正整数。对任意两个算术函数 \(f,g\)，把每个 \(n\le N\) 的有序因数对合在一起，恰好得到所有满足 \(ab\le N\) 的正整数对，故
+\begin{equation}\label{n1:eq:finite-convolution-sum}
+ \sum_{n\le N}(f*g)(n)
+ =\sum_{ab\le N}f(a)g(b)
+ =\sum_{a\le N}f(a)\sum_{b\le N/a}g(b).
+\end{equation}
+上式的三个和只含有限项，所以可以直接换序。对于无穷多个复数 \(u_{a,b}\)（\(a,b\ge1\)），先对有限的正方形 \(Q_M=\{(a,b):1\le a,b\le M\}\) 求和。绝对值的部分和 \(A_M=\sum_{(a,b)\in Q_M}|u_{a,b}|\) 随 \(M\) 单调不减。若 \(A_M\) 有有限极限 \(A\)，就说这组数绝对可和。
+
+\ProseParagraphBreak
+
+令 \(S_M=\sum_{(a,b)\in Q_M}u_{a,b}\)。当 \(L\ge M\) 时，
+\[
+	|S_L-S_M|\le A_L-A_M\le A-A_M.
+\]
+右端随 \(M\) 增大而趋于零。因此，只要两个下标都充分大，对应的两个部分和之差的绝对值就能小于任意预先给定的正数。这就是说 \((S_M)\) 是 Cauchy 列。由复数的完备性，它收敛到某个复数 \(S\)，我们把 \(S\) 称为全表的总和。
+
+\ProseParagraphBreak
+
+要比较其他求和方式与 \(S\)，给定 \(\epsilon>0\)，取 \(M\) 使 \(A-A_M<\epsilon\)。对任意包含 \(Q_M\) 的有限指标集 \(E\)，可取足够大的 \(L\) 使 \(E\subseteq Q_L\)。从 \(S_L\) 中减去 \(E\) 上的和，剩下的项都在 \(Q_M\) 外，故
+\[
+	\left|S_L-\sum_{(a,b)\in E}u_{a,b}\right|\le A-A_M.
+\]
+令 \(L\to\infty\)，可知 \(E\) 上的和与 \(S\) 相差小于 \(\epsilon\)。只要 \(N\ge M^2\)，指标集 \(ab\le N\) 就包含 \(Q_M\)，所以沿双曲线截断也收敛到 \(S\)。
+
+\ProseParagraphBreak
+
+固定一行或一列，其中所有项的绝对值之和都以 \(A\) 为上界，因此各行、各列都可以分别求和。先按行求和时，固定 \(m\ge M\)，对前 \(m\) 行的前 \(L\) 列求和。当 \(L\ge M\) 时，这个矩形包含 \(Q_M\)，所以它的和与 \(S\) 相差至多 \(A-A_M\)。令 \(L\to\infty\)，得到前 \(m\) 个行和之和，同一个误差界仍然成立。由于 \(M\) 可以取到使 \(A-A_M\) 任意小，令 \(m\to\infty\)，先按行求和的结果就是 \(S\)。交换行列可知，先按列求和也得到 \(S\)。
+
+\begin{example}\label{n1:ex:double-sum-order}
+对正整数 \(a,b\)，在 \(b=a\) 时置 \(u_{a,b}=1\)，在 \(b=a+1\) 时置 \(u_{a,b}=-1\)，其余置零。每一行的和都是零。第一列的和为 \(1\)，以后的每列各含 \(1,-1\) 两项，列和都是零。因此先按行求和得 \(0\)，先按列求和得 \(1\)。虽然每行、每列都只有有限个非零项，全表的绝对值之和却是无穷大。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 145 行。
+\subsection{双曲线下的格点与约数的平均个数}
+\label{n1:subsec:0105:05}
+
+求一个正整数的约数个数，可以先作素因子分解，再将各素数幂的约数个数 \(\tau(p^e)=e+1\) 相乘。若要求前 \(N\) 个正整数的约数个数之和，能否省去逐个分解的步骤？在\eqref{n1:eq:finite-convolution-sum}中取 \(f=g=\mathbf 1\)，每一对满足 \(ab\le N\) 的正整数便恰好计入一次。于是只须数出双曲线 \(ab=N\) 上及其下方的正整点。
+\begin{proposition}\label{n1:prop:divisor-hyperbola}
+对每个正整数 \(N\)，令 \(h=\lfloor\sqrt N\rfloor\)，则
+\[
+ \sum_{n\le N}\tau(n)
+   =\sum_{a=1}^N\left\lfloor\frac{N}{a}\right\rfloor
+   =2\sum_{a=1}^h\left\lfloor\frac{N}{a}\right\rfloor-h^2 .
+\]
+\end{proposition}
+\begin{proof}
+双曲线 \(ab=N\) 及其下方的正整点按乘积 \(n\) 分类，每个 \(n\) 有 \(\tau(n)\) 个点。固定横坐标 \(a\) 则有 \(\lfloor N/a\rfloor\) 个点，得到第一式。每个点至少有一个坐标不超过 \(h\)，因为 \((h+1)^2>N\)。横坐标不超过 \(h\) 和纵坐标不超过 \(h\) 的两部分由交换坐标一一对应，重合部分由 \(1\le a,b\le h\) 的点组成。它们全部满足 \(ab\le h^2\le N\)，共 \(h^2\) 个，故须减去 \(h^2\)。
+\end{proof}
+
+取 \(N=12\)，\cref{n1:fig:divisor-hyperbola}中的前三列分别有 \(12,6,4\) 个点，前三行亦然。阴影方块中的 \(9\) 个点各被计入两次，故 \(\sum_{n\le12}\tau(n)=2(12+6+4)-9=35\)。
+
+\begin{figure}[htbp]
+	\centering
+	\input{Figures/Chapter01-DivisorHyperbola}
+	\caption{双曲线 \(ab=12\) 上及其下方的正整点}\label{n1:fig:divisor-hyperbola}
+\end{figure}
+
+对于一般的 \(N\)，要估计约数个数的平均值，可以去掉 \(\sum_{a=1}^N\lfloor N/a\rfloor\) 中的取整符号。记 \(H_N=\sum_{a=1}^N1/a\)。由 \(t-1<\lfloor t\rfloor\le t\)，每一项改用 \(N/a\) 后，增加的量小于 \(1\)，所以
+\[
+	NH_N-N<\sum_{n\le N}\tau(n)\le NH_N.
+\]
+接下来将 \(H_N\) 与 \(\log N\) 比较。在\cref{n1:thm:prime-reciprocals-diverge}的证明中，我们用过 \(1+t\le e^t\)。对正整数 \(k\)，分别取 \(t=1/k\) 和 \(t=-1/(k+1)\)，得到 \((k+1)/k\le e^{1/k}\) 和 \(k/(k+1)\le e^{-1/(k+1)}\)。在第二个不等式两边取倒数，再对两个不等式取对数，得到
+\[
+	\frac{1}{k+1}\le \log\frac{k+1}{k}\le \frac1k
+	\qquad(k\ge1).
+\]
+从 \(k=1\) 加到 \(N-1\)，对数之和为 \(\log N\)，因而 \(H_N-1\le\log N\le H_N\)（\(N=1\) 时也成立）。代入上下界，得到
+\[
+ \left|\sum_{n\le N}\tau(n)-N\log N\right|\le N .
+\]
+因此，前 \(N\) 个正整数的正约数个数的平均值，与 \(\log N\) 相差至多 \(1\)。第二卷第~1.3.2~小节仍用这个格点分解，证明该平均值减去 \(\log N\) 后趋于一个常数，并估计它与该常数的差。

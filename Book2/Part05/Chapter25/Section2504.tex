@@ -1,0 +1,223 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2292 至 2303 行。
+
+\section{新形式与旧形式}
+\label{n2:sec:2504}
+
+把层一的 \(\Delta(z)\) 看作层二的尖点形式时，还可以在层二取 \(\Delta(2z)\)。两个展开分别从 \(q\) 和 \(q^2\) 开始，因此它们线性无关。但对每个奇素数 \(\ell\)，\(T_\ell\) 都在两者上按同一个本征值 \(\tau(\ell)\) 作用。怎样从这组本征值辨认最初的形式？我们把由低层升上来的形式所张成的空间称为旧空间，再在它的正交补中寻找新形式。
+
+\subsection{升层映射与迹映射的伴随关系}
+\label{n2:subsec:2504:01}
+
+以下固定整数 \(k\ge2\)、正整数 \(N\) 和模 \(N\) 的 Dirichlet 特征 \(\chi\)，并假设 \(\chi(-1)=(-1)^k\)。记 \(\chi\) 的导子为 \(C\)。若 \(C\mid M\mid N\)，以 \(\chi_M\) 表示同一本原特征在模 \(M\) 所诱导的特征，简记 \(S(M)=S_k(\Gamma_0(M),\chi_M)\)。当 \((a,N)=1\) 时，\(\chi_M(a)=\chi(a)\)。若 \(p\mid N\) 而 \(p\nmid M\)，则 \(\chi(p)=0\)，但 \(\chi_M(p)\ne0\)。
+
+\ProseParagraphBreak
+
+对每个 \(d\mid N/M\) 定义\term[shengcengyingshe]{升层映射}[degeneracy map]
+\[
+ V_d:S(M)\longrightarrow S(N),\qquad (V_dg)(z)=g(dz).
+\]
+事实上，对 \(\gamma=\left(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\right)\in\Gamma_0(N)\)，把 \(\left(\begin{smallmatrix}a&db\\c/d&e\end{smallmatrix}\right)\in\Gamma_0(M)\) 作用于 \(dz\) 就得到 \(d\gamma z\)，两个特征因子都等于 \(\chi_M(e)\)。给定 \(A\in\mathrm{SL}_2(\mathbb Z)\)，取 \(B\in\mathrm{SL}_2(\mathbb Z)\) 使 \(B\infty=\operatorname{diag}(d,1)A\infty\)。则 \(B^{-1}\operatorname{diag}(d,1)A\) 是上三角矩阵，在自变量上只作正比例伸缩及平移。于是 \(g|_k B\) 在高处的指数衰减仍然成立，故 \(V_d g\) 在尖点 \(A\infty\) 消失。
+
+\ProseParagraphBreak
+
+当 \(d=1\) 时，将 \(g\) 直接视为层 \(N\) 的函数。反过来，设 \(H=\Gamma_0(N),\,G=\Gamma_0(M)\)。对 \(f\in S(N)\)，沿 \(H\backslash G\) 的陪集加权求和，可以将它送回层 \(M\)，由此得到\term[jiyingshemo]{迹映射}[trace map]
+\begin{equation}\label{n2:eq:2504:trace}
+ \operatorname{Tr}_{N/M} f
+   =\sum_{\gamma\in H\backslash G}\overline{\chi_M(d_\gamma)}
+                                         \,(f|_k\gamma),
+\end{equation}
+其中 \(d_\gamma\) 是矩阵的右下元。将 \(\gamma\) 换成 \(\eta\gamma\)（\(\eta\in H\)），系数多出的 \(\overline{\chi_M(d_\eta)}\) 与 \(f|_k\eta\) 中的特征因子相消。右乘 \(\delta\in G\) 则重新排列各陪集，且 \(\chi_M(d_{\gamma\delta})=\chi_M(d_\gamma)\chi_M(d_\delta)\)，故迹在 \(\delta\) 下的变换因子为 \(\chi_M(d_\delta)\)。各项在每个尖点都消失，因此迹属于 \(S(M)\)。将 \(H\) 的基本域分为 \(G\) 的基本域的各个像，在式~\eqref{n2:eq:2503:petersson} 中逐份换元，有
+\[
+ \langle f,V_1g\rangle_H=\langle\operatorname{Tr}_{N/M} f,g\rangle_G .
+\]
+两边均按基本域直接积分，所以这里采用求和迹。特别地，\(\operatorname{Tr}_{N/M}V_1g=[G:H]g\)。
+
+\subsection{新空间与旧空间}
+\label{n2:subsec:2504:02}
+
+将真因子层上所有升层像相加，得到\term[jiukongjian]{旧空间}[old subspace]，在 Petersson 内积下取其正交补，得到\term[xinkongjian]{新空间}[new subspace]：
+\[
+ S^{\mathrm{old}}(N)=\sum_{\substack{C\mid M\mid N\\M<N}}\ 
+                  \sum_{d\mid N/M}V_dS(M),\qquad
+ S^{\mathrm{new}}(N)=S^{\mathrm{old}}(N)^\perp .
+\]
+对某些 \(d\)，不同的升层路径会产生同一个函数，因为 \(V_aV_b=V_{ab}\)。定义里的和只用来取张成空间。计算正交补时，只须对满足 \(C\mid N/p\) 的各个素因子 \(p\mid N\)，分别检验 \(V_1 S(N/p)\) 和 \(V_p S(N/p)\)。确实，给定一项 \(V_dS(M)\)，任取素因子 \(p\mid N/M\)。若 \(p\mid d\)，先用 \(V_{d/p}\) 升至层 \(N/p\)，再作 \(V_p\)。若 \(p\nmid d\)，则 \(d\mid(N/p)/M\)，先作 \(V_d\)，最后作 \(V_1\)。按式~\eqref{n2:eq:2504:trace}，与 \(V_1 S(N/p)\) 正交等价于相应的迹为零。
+
+\subsection{新旧空间的 Hecke 不变性}
+\label{n2:subsec:2504:03}
+
+对 \(p\mid N\)，用 \(U_p\) 从展开中抽出下标为 \(p\) 的倍数的系数。若 \(p\mid d\)，可直接消去一个伸缩因子。若 \(p\nmid d\)，先在底层 \(M\) 使用相应的算子。这样对 \(g\in S(M)\) 就有
+\[
+ U_p V_dg=
+ \begin{cases}
+  V_{d/p}g, &p\mid d,\\
+  V_d(U_pg), &p\nmid d,\ p\mid M,\\
+  V_d(T_pg)-\chi_M(p)p^{k-1}V_{pd}g,
+                     &p\nmid d,\ p\nmid M .
+ \end{cases}
+\]
+在第三行，\(p\mid N/M\) 且 \(p\nmid d\)，所以 \(pd\mid N/M\)。要减去的项正是底层好素数公式中多出的那一项。这证明 \(U_p\) 保持旧空间。类似地，若 \(\ell\nmid N\)，将 \(V_dg\) 的系数代入 \(T_\ell\) 的公式，因 \((\ell,d)=1\)，有 \(T_\ell V_dg=V_d T_\ell g\)。
+
+\ProseParagraphBreak
+
+要证明旧空间的正交补也在 \(U_p\) 下不变，需要检查旧空间是否被 \(U_p^*\) 保持。为计算这个伴随，令 \(W_L=\left(\begin{smallmatrix}0&-1\\L&0\end{smallmatrix}\right)\)。以它作共轭，\(\Gamma_0(L)\) 中矩阵的两个对角元交换，右上元与左下元分别变成 \(-c/L\) 和 \(-Lb\)。因此 \(W_L\) 正规化 \(\Gamma_0(L)\) 和 \(\Gamma_1(L)\)。斜杠作用后，原来作用于右下元的特征改为作用于与之互逆的左上元，故 \(\chi_L\) 变为 \(\overline{\chi_L}\)。对 \(e=N/(Md)\)，有
+\[
+ \operatorname{diag}(d,1)W_N=d\,W_M\operatorname{diag}(e,1).
+\]
+正标量不影响斜杠作用。再用 \(V_dg=d^{-k/2}g|_k\operatorname{diag}(d,1)\)，得到
+\[
+ (V_d g)|_k W_N=(e/d)^{k/2}V_e(g|_k W_M).
+\]
+所以 \(W_N\) 及其逆都把旧空间送到共轭特征的旧空间。
+
+\ProseParagraphBreak
+
+为了取 \(U_p\) 的伴随，先在 \(\Gamma_1(N)\) 上识别双陪集。设 \(H_1=\Gamma_1(N)\)，\(A_p=\operatorname{diag}(1,p)\)，其中 \(p\mid N\)。共轭 \(A_p\gamma A_p^{-1}\) 将右上元除以 \(p\)、左下元乘以 \(p\)，故 \(H_1\cap A_p^{-1}H_1 A_p\) 恰由右上元被 \(p\) 整除的矩阵组成。由于 \(H_1\) 模 \(p\) 的像是上三角幺幂群，可取平移 \(z\mapsto z+j\)（\(0\le j<p\)）为这个交群在 \(H_1\) 中的陪集代表。于是 \(H_1 A_p H_1\) 的代表正是 \(\left(\begin{smallmatrix}1&j\\0&p\end{smallmatrix}\right)\)，乘上算术规范中的 \(p^{k/2-1}\) 后，给出的就是 \(U_p\)。
+
+\ProseParagraphBreak
+
+在 \(H_1\) 上，\hyperref[n2:sec:2503]{上一节}两次换元中的特征因子都等于 \(1\)。所以取伴随时只须将 \(A_p\) 换成其伴随矩阵 \(\operatorname{diag}(p,1)\)。它也可由 \(W_N\) 共轭 \(A_p\) 得到，两边的算术规范因子一样。于是 \(U_p^*f=(U_p(f|_kW_N))|_kW_N^{-1}\)，参见\cite[第~190~页引理~6.4.5、命题~6.4.6]{Wenwei-Li-Modulform}。
+
+\ProseParagraphBreak
+
+钻石算子由正规化 \(H_1\) 的矩阵给出。对 Petersson 积分按式~\eqref{n2:eq:2503:change} 换元可知，这些算子是酉的，因此钻石算子的不同特征分量正交。\(T_n\) 保持每个分量，其伴随也就保持每个分量。在同一分量上，按 \(H_1\) 基本域和按 \(\Gamma_0(N)\) 基本域积分只差因子 \([\Gamma_0(N):\{\pm I\}H_1]\)，故限制所得的仍是原内积下的伴随。
+
+\ProseParagraphBreak
+
+现在可以在固定特征的旧空间中计算 \(U_p^*\)。\(W_N\) 先把形式送到共轭特征的旧空间，\(U_p\) 再在这个空间内作用，最后 \(W_N^{-1}\) 将结果送回原旧空间。对于好素数，其伴随是原算子的标量倍，因而也保持旧空间。由各素数算子的乘法关系，旧空间在全部 \(T_n\) 和 \(T_n^*\) 下不变。若 \(f\) 与旧空间正交，对任一旧形式 \(g\)，有 \(\langle T_nf,g\rangle=\langle f,T_n^*g\rangle=0\)，对 \(T_n^*f\) 同理。因此新空间也被两组算子保持。
+
+\subsection{新形式的定义}
+\label{n2:subsec:2504:04}
+
+称 \(S^{\mathrm{new}}(N)\) 中首系数 \(a_1(f)=1\)、对每个素数 \(\ell\nmid N\) 都是 \(T_\ell\) 本征向量的形式为层 \(N\) 的\term[xinxingshi]{新形式}[newform]，也称本原形式。这里暂只要求好素数处的本征性，下文将从中推出坏素数处的本征性。这样的 \(f\) 不能原样来自层 \(N\) 的某个真因子 \(M\) 及相容特征，否则 \(f=V_1 f\) 将同时在旧空间和它的正交补中。反过来，只检验 \(f\) 本身能否降到更低的层仍不足以判定它是不是新形式。例如 \(V_2\Delta\) 属于层 \(2\) 的旧空间，却不属于层 \(1\) 的 \(S_{12}\)，因为后者只由 \(\Delta\) 张成，而两者的首个非零项不同。
+
+\subsection{好素数本征向量的首系数}
+\label{n2:subsec:2504:05}
+
+由\cref{n2:thm:2503:diagonal}，互相交换的好素数算子在新空间上可同时对角化。取非零共同本征向量 \(f\)。利用乘法律和素数幂递推，对每个 \((n,N)=1\)，都有 \(T_nf=\lambda_n f\)，其中 \(\lambda_n\) 由好素数的本征值及 \(\chi\) 决定。抽取等式两侧 \(q\) 的系数，得到
+\begin{equation}\label{n2:eq:2504:good-coeff}
+ a_n(f)=\lambda_n a_1(f)\qquad ((n,N)=1).
+\end{equation}
+若 \(a_1(f)=0\)，这些系数会一并消失，所有剩余项的下标都被 \(N\) 的至少一个素因子整除。比如在素数层 \(p\)，这样的展开只含 \(q^{pm}\)，可以先写成 \(g(pz)\)。要说明 \(g\) 确实具有较小的层，还必须证明它的变换律。若 \(N\) 有几个不同的素因子，还须把 \(f\) 分解成若干个这样的形式之和，并保证每一项在降层后都满足相应的变换律。
+
+\subsection{由 Fourier 支集降层}
+\label{n2:subsec:2504:06}
+
+\begin{lemma}\label{n2:lem:2504:support}
+ 设 \(C\) 是 \(\chi\) 的导子。若 \(f\in S_k(\Gamma_0(N),\chi)\) 对一切满足 \((n,N)=1\) 的 \(n\) 都有 \(a_n(f)=0\)，则对满足 \(C\mid N/p\) 的各个素因子 \(p\mid N\)，可取 \(g_p\in S_k(\Gamma_0(N/p),\chi_{N/p})\)，使
+ \[
+ f(z)=\sum_{\substack{p\mid N\\ C\mid N/p}} g_p(pz).
+ \]
+ 当该和为空时 \(f=0\)。
+\end{lemma}
+\begin{proof}
+ 在层 \(N=1\) 时，假设使所有系数为零。以下设 \(N>1\)，先只用 \(f\) 在 \(\Gamma_1(N)\) 下的不变性。置 \(D=\operatorname{diag}(1/N,1)\)，则 \(F(z)=f(z/N)=N^{k/2}(f|_kD)(z)\)。对模 \(N\) 为下三角幺幂矩阵的任一提升 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\mathbb Z)\)，有
+ \[
+  D\gamma D^{-1}=\left(\begin{smallmatrix}a&b/N\\Nc&d\end{smallmatrix}\right)\in\Gamma_1(N).
+ \]
+ 这里 \(b\equiv0\bmod N\) 保证 \(b/N\) 为整数，\(a,d\equiv1\bmod N\) 且 \(Nc\equiv0\bmod N\) 则给出 \(\Gamma_1(N)\) 的条件。由 \(D\gamma=(D\gamma D^{-1})D\)，可知 \(F|_k\gamma=F\)。像本节开头证明升层时一样，有理伸缩保持各尖点的消失性。因此 \(F\) 属于 \(V=S_k(\Gamma(N))\)，在 \(q_N=e^{2\pi iz/N}\) 展开中的第 \(n\) 项系数为 \(a_n(f)\)。
+
+ 群 \(\mathrm{SL}_2(\mathbb Z/N\mathbb Z)\) 通过斜杠作用于 \(V\)。由\cref{n2:prop:2402:indices}证明中的满射可将矩阵提升到模群，两个提升相差 \(\Gamma(N)\) 中的矩阵。上面的计算表明，在这个有限群中，\(F\) 被所有下三角幺幂矩阵固定。
+
+ 对每个 \(p\mid N\)，令 \(\Pi_p\) 对平移 \(z\mapsto z+jN/p\)（\(0\le j<p\)）取平均。单位根求和保留恰好那些 \(p\mid n\) 的项。因此假设等价于 \(\prod_{p\mid N}(1-\Pi_p)F=0\)。要分解 \(F\)，还须保留下三角幺幂群的不变性；单独取 \(\Pi_p F\) 并不自动具有这个性质。
+
+ 由中国剩余定理，有限群为各 \(G_p=\mathrm{SL}_2(\mathbb Z/p^r\mathbb Z)\) 的直积，其中 \(p^r\Vert N\)。空间 \(V\) 有限维。上一节取商函数的证明也适用于 \(\Gamma(N)\)：在 \(X(N)\) 上只须记录有限多个、阶数受固定分母限制的 Laurent 主部，再加上一个常数即可确定商函数。因此可以在复数域上将 \(V\) 分解成不可约分量。每个分量形如 \(\bigotimes_{p\mid N} E_p\)，其中各 \(E_p\) 为相应 \(G_p\) 的不可约表示。这里用的是有限群表示的完全可约性：先按一个因子的不可约类型分解，其他因子作用在各型的重数空间上，再对其他因子依次作同样分解。
+
+ 记 \(L_p\) 为 \(G_p\) 中的下三角幺幂群。在一个分量中，对各 \(L_p\) 分别取群平均，得到的公共不变空间为 \(\bigotimes_p E_p^{L_p}\)。
+
+ \(\Pi_p\) 只作用在第 \(p\) 个因子上，因为平移量 \(N/p\) 在其他素幂模数上为零。它在这一因子上是对所有右上元属于 \(p^{r-1}\mathbb Z/p^r\mathbb Z\) 的上三角幺幂矩阵取平均。把每个 \(E_p^{L_p}\) 分解为 \(1-\Pi_p\) 在该空间上的核与一个补空间的直和。限制到该补空间后，\(1-\Pi_p\) 是到 \(E_p\) 的单射，故在全由补空间组成的那一个张量分量上，\(\prod(1-\Pi_p)\) 也是单射。所有其他分量至少含一个核因子，都被乘积消去。由 \(\prod_{p\mid N}(1-\Pi_p)F=0\)，\(F\) 在全由补空间组成的分量上的投影必为零。
+
+ 对其余各分量，任选一个出现核因子的素数 \(p\)，把对应的投影归入 \(F_p\)。在所有不可约分量上这样做，再按 \(p\) 合并，便可把 \(F\) 写为 \(\sum_{p\mid N}F_p\)，其中每个 \(F_p\) 仍被全部下三角幺幂群固定，并且 \(\Pi_p F_p=F_p\)。由于群平均的像恰是该群的不变子空间，参与平均的每个平移都固定 \(F_p\)。
+
+ 令 \(R=\mathbb Z/p^r\mathbb Z,\ J=p^{r-1}R\)。记
+ \[
+ L(t)=\begin{pmatrix}1&0\\t&1\end{pmatrix},\qquad
+ U(t)=\begin{pmatrix}1&t\\0&1\end{pmatrix}.
+ \]
+ 现在 \(F_p\) 在第 \(p\) 个因子上既被所有 \(L(t)\)（\(t\in R\)）固定，也被所有 \(U(t)\)（\(t\in J\)）固定。这两类矩阵生成模 \(J\) 为下三角幺幂的整个群。若 \(r=1\)，则 \(J=R\)，模 \(J\) 的条件为空，此群就是 \(\mathrm{SL}_2(\mathbb F_p)\)，对矩阵作初等行变换即知。若 \(r\ge2\)，矩阵的左上元 \(a\equiv1\bmod J\) 是单位。利用下三角和上三角消元，只须再得到 \(\operatorname{diag}(a,a^{-1})\)：在
+ \[
+ U(a-1)L(1)=L(1/a)\operatorname{diag}(a,a^{-1})U((a-1)/a)
+ \]
+ 中，两处上三角参数都在 \(J\)，故该对角矩阵也由上述矩阵生成。
+
+ 令 \(m=N/p\)。合并所有局部条件，\(F_p\) 在所有模 \(m\) 为下三角幺幂的 \(\mathrm{SL}_2(\mathbb Z)\) 矩阵下不变。因此 \(g_p(z)=F_p(mz)\) 属于 \(S_k(\Gamma_1(m))\)：若矩阵属于 \(\Gamma_1(m)\)，将右上元乘以 \(m\)、左下元除以 \(m\)，恰得上述不变群中的矩阵。各尖点的消失性在这样的有理伸缩下保持，理由同本节开头。代入 \(Nz\) 即得 \(f(z)=\sum_{p\mid N}g_p(pz)\)。
+
+ 最后在层 \(N\) 用钻石算子取 \(\chi\) 分量，即对单位 \(u\bmod N\) 将 \(\overline{\chi(u)}\langle u\rangle\) 取平均。钻石作用与 \(V_p\) 相容：可取右下元模 \(N\) 为 \(u\) 的 \(\Gamma_0(N)\) 矩阵作用于 \(g_p(pz)\)，变到层 \(m\) 后其右下元不变。若 \(\chi\) 不通过模 \(m\) 分解，先沿单位群归约的核求和即得零；若通过，则所剩正是 \(g_p\) 的 \(\chi_m\) 分量。左边本来就属于 \(\chi\) 分量。只保留 \(C\mid m\) 的各项，便得到所需等式。
+\end{proof}
+由此可见，只要与层互素的下标处的系数都为零，原形式便属于旧空间。相关结论见\cite[第~192--195~页定理~6.5.1、引理~6.5.2]{Wenwei-Li-Modulform}。
+
+\subsection{固定层的新形式定理}
+\label{n2:subsec:2504:07}
+
+\begin{theorem}\label{n2:thm:2504:newforms}
+ 设 \(k\ge2\)，\(\chi\) 为模 \(N\) 的 Dirichlet 特征，\(\chi(-1)=(-1)^k\)。在 \(S^{\mathrm{new}}(N)\) 中，每个非零好素数共同本征空间都是一条直线。这条直线上有唯一首系数为一的形式，它是全部 \(T_n\) 的本征形式，包括每个 \(p\mid N\) 的 \(U_p\)。所有这样的新形式构成 \(S^{\mathrm{new}}(N)\) 的一组正交基。
+\end{theorem}
+\begin{proof}
+ 在一个好素数共同本征空间上，式~\eqref{n2:eq:2504:good-coeff} 表明，如果 \(a_1(f)=0\)，则与 \(N\) 互素的下标处系数全为零。\cref{n2:lem:2504:support}说明 \(f\) 属于旧空间；它又属于新空间，两者正交，故 \(f=0\)。这样，线性泛函 \(f\mapsto a_1(f)\) 在每个共同本征空间上都是单射，非零的共同本征空间因而是一维的。把其中任意非零向量除以它的首系数，就得到唯一的归一化向量。
+
+ \(T_n\) 和 \(T_n^*\) 都保持新空间。对每个好素数 \(\ell\)，\(T_n\) 与 \(T_\ell\) 交换；取伴随并代入 \(T_\ell^*=\overline{\chi(\ell)}T_\ell\)，可知 \(T_n^*\) 也与 \(T_\ell\) 交换。因此两者都保持这条本征直线。比较一次项系数得 \(T_nf=a_n(f)f\)，再由 \(\langle T_nf,f\rangle=\langle f,T_n^*f\rangle\) 得 \(T_n^*f=\overline{a_n(f)}f\)。好素数算子的同时正交分解表明，各条直线上的归一化向量合起来就是新空间的一组正交基。
+\end{proof}
+
+例如 \(S_{12}(\operatorname{SL}_2(\mathbb Z))=\mathbb C\Delta\)，层 \(1\) 没有更低的真因子层。故 \(\Delta\) 就是层 \(1\)、权十二的归一化新形式。升到层 \(2\) 时，\(\Delta(z)\) 和 \(\Delta(2z)\) 都落入旧空间；这解释了节首两个线性无关的形式为何能在一切奇素数处有相同的本征值。
+
+\subsection{新形式的强重数一}
+\label{n2:subsec:2504:08}
+
+固定层和特征时，刚证的定理已表明：只要两个归一化新形式在每个好素数处有相同的本征值，就必处处相等。现在考虑整个尖点空间。从 \(S(N)=S^{\mathrm{new}}(N)\oplus S^{\mathrm{old}}(N)\) 出发，对旧空间中的每个真因子层重复分解，所到的层严格减小。因此层 \(N\) 的全空间由 \(V_d g\) 张成，其中 \(g\) 遍历层 \(M\) 的归一化新形式，\(C\mid M\mid N,\ d\mid N/M\)。
+
+\ProseParagraphBreak
+
+如果要比较不同层的新形式，不能在公共倍数层直接使用刚证的定理，因为两者升层后可能同时成为旧形式。这里使用经典的跨层比较定理\cite[第~4~页定理~15.11]{Sutherland-Newforms-15}：固定权，设 \(g\) 是层 \(M\) 的归一化新形式，\(h\) 是层 \(M'\) 的归一化尖点形式，且 \(h\) 同时是该层所有 Hecke 算子及其伴随的本征形式。如果存在正整数 \(D\)，使全部 \((n,D)=1\) 的下标处都有 \(a_n(g)=a_n(h)\)，那么 \(M'=M\)，且 \(h=g\)。对两个新形式作比较时，由\cref{n2:thm:2504:newforms}的证明可知，关于伴随的假设也成立。自守表示的强重数一定理及其 Rankin--Selberg 证明将在\chapref{n2:ch:30}讨论。
+
+\ProseParagraphBreak
+
+设层 \(M,M'\) 的两个归一化新形式 \(g,h\) 分别具有特征 \(\chi_M,\chi_{M'}\)，其中 \(C\mid M\mid N,\ C\mid M'\mid N\)。对每个素数 \(\ell\nmid N\)，这两个特征在 \(\ell\) 处的值都等于 \(\chi(\ell)\)。如果 \(g,h\) 在所有这些素数处的本征值相同，由素数幂递推和互素乘法，所有 \((n,N)=1\) 的下标处都有 \(a_n(g)=a_n(h)\)。在跨层比较定理中取 \(D=N\)，便知 \(g=h\) 且 \(M=M'\)。即使再略去有限个素数，这一结论也不变，只须将 \(D\) 再乘以这些素数。
+
+\begin{corollary}\label{n2:cor:2504:decomposition}
+ 用 \(\mathcal B^{\rm new}(M,\chi_M)\) 表示层 \(M\)、特征 \(\chi_M\) 的归一化新形式集合。则
+ \[
+ S(N)=
+ \bigoplus_{C\mid M\mid N}\ 
+ \bigoplus_{g\in\mathcal B^{\rm new}(M,\chi_M)}
+       \operatorname{span}_{\mathbb C}\{V_dg:d\mid N/M\}.
+ \]
+ 固定 \(g\) 的一项具有维数 \(\sum_{d\mid N/M}1\)。
+\end{corollary}
+\begin{proof}
+ 张成性已由降层归纳得到。任取两个不同的归一化新形式，至少有一个好素数算子将两者区分开来，因该算子正规，相应的升层空间互相正交。同一新形式的不同升层 \(V_d g\) 分别以 \(q^d\) 起首，首项系数为一；任一非平凡线性关系中，取系数非零的最小 \(d\)，其 \(q^d\) 项不能被抵消。所以这些升层线性无关。
+\end{proof}
+
+\subsection{新形式的层与特征}
+\label{n2:subsec:2504:09}
+
+设 \(g\) 是一个新形式，已知正整数 \(L\) 是它的原始层的倍数。怎样从 \(g\) 在层 \(L\) 的变换律中找出原始层？把 \(g\) 看作 \(S_k(\Gamma(L))\) 的元素。对 \(p^r\Vert L\)，在 \(\mathrm{SL}_2(\mathbb Z/p^r\mathbb Z)\) 中取子群
+\[
+ K_p(t)=
+ \left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}:
+        a\equiv d\equiv1,\ c\equiv0\pmod{p^t}\right\}
+       \qquad(0\le t\le r).
+\]
+让其他素因子的分量取单位矩阵，借模 \(L\) 归约的满射使 \(K_p(t)\) 作用于 \(g\)。取使它固定 \(g\) 的最小 \(t=t_p\)。这样的 \(t\) 存在，因为 \(g\) 属于 \(S_k(\Gamma_1(L))\)。对于任一 \(B\mid L\)，\(\Gamma_1(B)\) 在模 \(L\) 的像正是各 \(K_p(v_p(B))\) 的直积。这些群随指数增加而变小，故 \(g\) 被 \(\Gamma_1(B)\) 固定，当且仅当每个 \(v_p(B)\ge t_p\)。在 \(L\) 的因子中，最小的 \(\Gamma_1\) 层因而为 \(B_0=\prod_{p\mid L}p^{t_p}\)。
+
+\ProseParagraphBreak
+
+若 \(g\) 的原始层为 \(M\)，上述判据先给出 \(B_0\mid M\)。还须证明 \(\Gamma_1(B_0)\) 固定 \(g\) 蕴含 \(B_0=M\)。任取模 \(M\) 的单位 \(u\equiv1\bmod B_0\)，将对角矩阵 \(\operatorname{diag}(u^{-1},u)\bmod M\) 提升到模群；这个提升属于 \(\Gamma_1(B_0)\cap\Gamma_0(M)\)。分别用两种变换律，得 \(\chi_M(u)g=g\)，而 \(g\ne0\)，故 \(\chi_M\) 已从模 \(B_0\) 诱导而来。记所得特征为 \(\chi_{B_0}\)。又 \(\Gamma_0(B_0)\) 的每个元素都可写成 \(\Gamma_1(B_0)\) 的元素与 \(\Gamma_0(M)\) 的元素的乘积：只须在后一个元素中选取右下元，与给定矩阵的右下元模 \(B_0\) 同余。单位群从模 \(M\) 向模 \(B_0\) 的归约是满射，所以总能作此选取。因此 \(g\in S_k(\Gamma_0(B_0),\chi_{B_0})\)，其中各有理尖点的衰减沿用原有的展开。若 \(B_0<M\)，则 \(g\) 通过 \(V_1\) 从层 \(B_0\) 升到层 \(M\)，与它是层 \(M\) 的新形式矛盾。
+
+\ProseParagraphBreak
+
+原始层确定以后，还可以从钻石算子的本征值读出 \(\chi_M\) 在各素幂上的分量。对 \(p\mid M\) 及模 \(p^{t_p}\) 的单位 \(v\)，取模 \(M\) 的单位 \(u\)，使它在模 \(p^{t_p}\) 下等于 \(v\)，在其余素幂模数下都等于 \(1\)。令 \(\chi_p(v)\) 为 \(\langle u\rangle\) 在 \(g\) 上的本征值。由中国剩余定理，在模 \(M\) 的单位群上有 \(\chi_M=\prod_{p\mid M}\chi_p\)。在与 \(M\) 不互素的整数上仍令 \(\chi_M\) 取零。
+
+\subsection{坏素数系数与特征的导子}
+\label{n2:subsec:2504:10}
+
+设 \(g\) 是原始层 \(M\)、特征 \(\chi_M\) 的归一化新形式，\(p^r\Vert M\)，\(s=v_p(C)\)。前面已证明 \(U_pg=a_p(g)g\)，所以 \(a_{p^j}(g)=a_p(g)^j\)。系数 \(a_p(g)\) 本身还满足如下分类，这是新形式在坏素数处的局部系数定理\cite[第~75~页定理~9.1.10(2)]{Ribet-Stein-Hecke}：
+\[
+ \begin{array}{c|l}
+ \text{导子条件} & \text{坏素数系数}\\ \hline
+ s=r & |a_p(g)|=p^{(k-1)/2}\\
+ s<r,\ r\ge2 & a_p(g)=0\\
+ s=0,\ r=1 & a_p(g)^2=\chi_{M/p}(p)\,p^{k-2}.
+ \end{array}
+\]
+这里 \(s<r\) 等价于 \(\chi_M\) 从模 \(M/p\) 的特征诱导而来。最后一行中 \(p\) 与 \(M/p\) 互素，必须在较小模数上取该特征的值；若直接写模 \(M\) 的扩零值 \(\chi_M(p)=0\)，就会把一个非零的平方误算成零。特别地，平凡特征、权二且 \(p\) 恰整除原始层一次时有 \(a_p(g)=\pm1\)。若平凡特征且 \(p^2\mid M\)，则局部 Euler 因子为 \(1\)，从这个因子看不出 \(p\) 在 \(M\) 中的确切指数。对升到更高层的旧形式，仍应回到\subsecref{n2:subsec:2504:03}的升层公式计算 \(U_p\)；这里的分类针对的是在原始层取到的归一化新形式。

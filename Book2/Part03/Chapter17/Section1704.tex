@@ -1,0 +1,112 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1975 至 1980 行。
+
+\section{连续素数的有界间隔}
+\label{n2:sec:1704}
+
+若要用前面的加权平均证明 \(k\) 个位置中至少有 \(m\) 个同时取到素数，只需使平均值严格超过 \(m-1\)。式~\eqref{n2:eq:maynard-weighted-ratio}中，\(\log R/\log X\) 受素数分布的范围限制，积分商则可以通过调整测试函数来提高。下面先求出这个积分商所需超过的阈值，再用它来选元组和测试函数。
+
+\subsection{素数簇的变分判据}
+\label{n2:subsec:1704:01}
+
+沿用式~\eqref{n2:eq:multisieve-level}的分布假设。也就是说，对每个固定的 \(0<\sigma<\vartheta\)，模数不超过 \(X^\sigma\) 时，各模数上素数计数的误差绝对值之和可节省任意固定的对数幂。
+
+\ProseParagraphBreak
+
+对非零实函数 \(F\in L^2(\Delta_k)\) 记 \(\mathcal Q_k(F)=\sum_{i=1}^kJ_k^{(i)}(F)/I_k(F)\)，其上确界为 \(M_k\)。
+
+\begin{theorem}[Maynard 的变分判据]\label{n2:thm:maynard-cluster}
+ 设 \(0<\vartheta\le1\) 满足上述分布假设，\(\mathcal H=\{0=h_1<h_2<\cdots<h_k\}\) 是固定的可容许元组，其中 \(k\ge2\)。给定整数 \(1\le m\le k\)，若
+ \[
+                    \frac{\vartheta}{2}M_k>m-1,
+ \]
+ 则对每个充分大的 \(X\)，区间 \([X,2X)\) 中都有一个整数 \(n\)，使 \(n+h_1,\ldots,n+h_k\) 中至少 \(m\) 个为素数。
+\end{theorem}
+\begin{proof}
+ 由严格不等式及\secref{n2:sec:1703}的平滑逼近，能固定一个支集为 \(\Delta_k\) 内部紧集的光滑实函数 \(F\)，使 \(I_k(F)>0\) 且 \((\vartheta/2)\mathcal Q_k(F)>m-1\)。把 \(R\) 的指数从 \(\vartheta/2\) 略微减小，即固定充分小的 \(0<\varepsilon<\vartheta/2\)，使
+ \[
+    \eta\coloneqq(\vartheta/2-\varepsilon)\mathcal Q_k(F)-(m-1)>0.
+ \]
+ 再固定 \(\vartheta-2\varepsilon<\sigma<\vartheta\)。现在取 \(R=X^{\vartheta/2-\varepsilon}\)，令 \(X\to\infty\)。由于预筛模数 \(W=X^{o(1)}\)，对充分大的 \(X\) 有 \(WR^2\le X^\sigma\)。因此\cref{n2:thm:multisieve-moments}同时适用于这组参数下的分子、分母。由 \(I_k(F)>0\) 有 \(S_1>0\)，且
+ \[
+       \frac{S_2-(m-1)S_1}{S_1}=\eta+o(1).
+ \]
+ 这里的大 \(X\) 可依赖于已经选定的元组、函数和 \(\varepsilon\)。取 \(X\) 大到误差绝对值至多为 \(\eta/2\)，\cref{n2:lem:prime-cluster-positivity}就给出所求的 \(n\)。
+\end{proof}
+
+若 \(\vartheta M_k/2=m-1\)，即使测试函数的商达到 \(M_k\)，为使本章所用的模数上界 \(WR^2\) 落在分布估计的范围内，还须将 \(R\) 的指数减去 \(\varepsilon\)，于是这个乘积不能严格超过 \(m-1\)。所以应用时要先核实严格不等式。Maynard 的相应判据见\cite[作者稿命题~4.2]{Maynard-SmallGaps}。
+
+\subsection{元组直径与连续素数间距}
+\label{n2:subsec:1704:02}
+
+设判据对某个 \(m\ge2\) 成立，令 \(D=h_k-h_1\)。对每个充分大的整数 \(j\)，以 \(X=2^j\) 应用判据，可在 \([2^j,2^{j+1})\) 内选到一个符合条件的起点 \(n\)。元组中的素数都落在 \([n,n+D]\) 内。把区间内最小的素数记为 \(p_\ell\)，其中 \(\ell\) 是它在全部素数中的序号。区间至少含 \(m\) 个素数，所以其中第 \(m\) 个素数正是 \(p_{\ell+m-1}\)，从而
+\[
+                p_{\ell+m-1}-p_\ell\le D.
+\]
+即使有素数落在所选移位之间，这个不等式也成立。随着 \(j\) 增大，区间的左端趋于无穷，故所得 \(\ell\) 无界。
+
+\ProseParagraphBreak
+
+还有一个关于元组本身的结论。对每个符合条件的起点，记录最先取到素数的 \(m\) 个位置。由于这样的下标集合至多有 \(\binom{k}{m}\) 种，至少有一组下标被记录了无穷多次。对应的 \(m\) 个移位就能在无穷多次平移中同时取到素数。
+
+\begin{example}\label{n2:exm:maynard-consecutive}
+ 区间 \([101,113]\) 内，移位 \(0,6,12\) 给出素数 \(101,107,113\)。按全部素数排列，这三者之间还有 \(103,109\)。从 \(101\) 开始的前三个连续素数是 \(101,103,107\)，其首尾之差为 \(6\)，小于三个移位的直径 \(12\)。
+\end{example}
+
+\subsection{素数间隔的无条件界}
+\label{n2:subsec:1704:03}
+
+对正整数 \(r\)，用
+\[
+   H_r\coloneqq\liminf_{\ell\to\infty}(p_{\ell+r}-p_\ell)
+\]
+记 \(p_\ell\) 与它之后第 \(r\) 个素数之差的下极限。下面证明 Maynard 的有界性结论\cite[作者稿定理~1.1]{Maynard-SmallGaps}。
+
+\begin{theorem}[Maynard]\label{n2:thm:bounded-prime-clusters}
+ 对每个固定的正整数 \(r\)，存在只依赖于 \(r\) 的有限常数 \(D_r\)，使 \(H_r\le D_r\)。
+\end{theorem}
+\begin{proof}
+ 取 \(m=r+1\)。对每个固定的 \(0<\sigma<1/2\) 及任意固定的 \(B>0\)，当 \(X\) 充分大时均有 \(X^\sigma\le\sqrt X/(\log(2X))^B\)。因此\cref{n2:cor:bv-prime-counts}表明可以取分布指数 \(\vartheta=1/2\)。由\cref{n2:thm:maynard-variation}可固定 \(k\ge m\)，使 \(M_k>4r\)。取 \(P=\prod_{p\le k}p\)，用式~\eqref{n2:eq:cluster-admissible-construction}中的可容许元组，直径是 \(D_r=(k-1)P\)。代入 \(\vartheta=1/2\)，有 \(\vartheta M_k/2=M_k/4>r\)，\cref{n2:thm:maynard-cluster}给出含至少 \(r+1\) 个素数的平移。\hyperref[n2:subsec:1704:02]{上一小节}的连续素数估计给出 \(H_r\le D_r\)。
+\end{proof}
+
+特别地，\(H_1<\infty\)。除去含素数 \(2\) 的第一对，每个相邻素数差都是正偶数。已找到无穷多个差落在有限集合 \(\{2,4,\ldots,2\lfloor D_1/2\rfloor\}\) 内，故其中至少有一个固定偶数无穷多次成为相邻素数差。要证明双生素数猜想，还须把这个偶数指定为 \(2\)。
+
+\subsection{Elliott–Halberstam 猜想下的素数间隔上界}
+\label{n2:subsec:1704:04}
+
+下面采用固定端点的素数计数形式表述\term[ElliottHalberstamcaixiang]{Elliott--Halberstam 猜想}[Elliott--Halberstam conjecture]。%
+\footnote{彼得·埃利奥特（Peter D. T. A. Elliott，1941 年生）研究概率数论与乘法函数。海尼·哈尔伯斯塔姆（Heini Halberstam，1926--2014）研究解析数论与筛法。二人共同提出了关于素数在等差数列中平均分布的猜想。}
+它断言，对每个固定的 \(0<\sigma<1\) 和 \(A>0\) 都有
+\begin{equation}\label{n2:eq:maynard-eh}
+ \sum_{q\le x^\sigma}\max_{(a,q)=1}
+   \left|\pi(x;q,a)-\frac{\operatorname{Li}(x)}{\varphi(q)}\right|
+       \ll_{\sigma,A}\frac{x}{(\log x)^A}.
+\end{equation}
+把主项中的 \(\operatorname{Li}(x)\) 换成 \(\pi(x)\) 亦可：素数定理的误差小于 \(x\) 除以任一固定对数幂，而\cref{n2:lem:bv-conductor-weight}给出 \(\sum_{q\le x^\sigma}1/\varphi(q)\ll\log(2x)\)。
+
+\ProseParagraphBreak
+
+应用变分判据时，需要把截断端点也取上确界。固定 \(0<\sigma<1\) 和 \(A>0\)，取 \(\sigma'=(1+\sigma)/2,\ d=\lfloor A\rfloor+4\)，于是 \(\sigma<\sigma'<1,\ d>A+3\)。记 \(L=\log(2x),\ h=x/L^d\)。取网格端点 \(h,2h,\ldots,\lfloor x/h\rfloor h\)，再添上 \(x\)。由于 \(h\) 比 \(x\) 只小一个固定的对数幂，对每个网格端点 \(z\ge h\) 都有 \(z^{\sigma'}\ge x^\sigma\)（\(x\) 充分大）。因而在每个这样的 \(z\) 处，可以用式~\eqref{n2:eq:maynard-eh}的 \(\sigma'\) 版本，控制所需的全部模数。
+
+\ProseParagraphBreak
+
+若 \(2\le y\le h\)，则 \(\pi(y;q,a)\le h/q+1\)。主项为 \(O(h/\varphi(q))\)。对 \(q\le x^\sigma\) 求和，这一段贡献为 \(O(hL+x^\sigma)\)。若 \(h\le y\le x\)，设相邻网格端点为 \(u\le y\le v\)。记 \(D(y;q,a)=\pi(y;q,a)-\operatorname{Li}(y)/\varphi(q)\)。由计数的单调性，
+\[
+   D(u;q,a)-\frac{\operatorname{Li}(y)-\operatorname{Li}(u)}{\varphi(q)}
+   \ \le\ D(y;q,a)\ \le\
+   D(v;q,a)+\frac{\operatorname{Li}(v)-\operatorname{Li}(y)}{\varphi(q)} .
+\]
+两端的 \(\operatorname{Li}\) 增量均为 \(O(h)\)，因为端点间距至多为 \(h\)，且 \(y\ge h\) 时所用的网格左端点也至少为 \(h\)。故对每个模数，所有 \(h\le y\le x\) 的绝对偏差都由网格端点上的最大绝对偏差加 \(O(h/\varphi(q))\) 控制。
+
+\ProseParagraphBreak
+
+用各端点的绝对偏差之和控制最大值。在 \(O(L^d)\) 个 \(z\ge h\) 的端点上，以节省指数 \(A+d+2\) 应用式~\eqref{n2:eq:maynard-eh}，因为 \(\log z\asymp L\)，总贡献为 \(O_{\sigma,A}(x/L^A)\)。网格内的主项变化合计 \(O(hL)\)，小端点处的 \(O(hL+x^\sigma)\) 也在同一个界内。这就证明了式~\eqref{n2:eq:multisieve-level}对所有 \(0<\sigma<1\) 成立，因而判据可取 \(\vartheta=1\)。
+
+\begin{corollary}\label{n2:cor:maynard-eh-twelve}
+ 在 Elliott--Halberstam 猜想下，有无穷多对相邻素数之差至多为 \(12\)。
+\end{corollary}
+\begin{proof}
+ 取 \(\mathcal H=\{0,2,6,8,12\}\)。模 \(2,3,5\) 分别只占 \(\{0\},\{0,2\},\{0,1,2,3\}\)，其余素数均大于 \(5\)，所以元组可容许。由\cref{n2:exm:maynard-five}中的有理数计算，\(M_5\ge1417255/708216>2\)。以 \(\vartheta=1,\ m=2\) 应用\cref{n2:thm:maynard-cluster}，便有无穷多个直径为 \(12\) 的平移区间各含至少两个素数。从每个这样的区间取两个连续素数即可。
+\end{proof}
+
+这一推论用的是普通素数的平均分布猜想。作为数值比较，Polymath 的细化给出无条件的 \(H_1\le246\)，而该文的 \(H_1\le6\) 使用了对卷积序列也作分布假设的广义猜想\cite[作者稿定理~1.4(i)、(xii)]{Polymath-Polymath8b}。这些数值界还涉及针对低维元组和筛权的专门估计。

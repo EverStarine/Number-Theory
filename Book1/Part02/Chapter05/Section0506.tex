@@ -1,0 +1,166 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 5.6 分解群与分歧判据
+% 纲要位置：数论计划纲要.md，第 339 行。
+
+\section{分解群与分歧判据}
+\label{n1:sec:0506}
+
+在 \(\mathbb Q(i)/\mathbb Q\) 中，\(5\) 上方有两个素理想，分别由 \(2+i\) 和 \(2-i\) 生成。复共轭将 \(i\) 送到 \(-i\)，所以把这两个素理想交换了。若换成 \(3\)，上方只有一个素理想 \((3)\)，复共轭必然保持这个理想。此时可以进一步问，复共轭在剩余域 \(\mathbb Z[i]/(3)\) 上如何作用。
+
+\ProseParagraphBreak
+
+在九元素域 \(\mathbb Z[i]/(3)\) 中，复共轭将 \(i\) 的类送到 \(-i\)。由于 \(i^3=-i\)，在生成元 \(i\) 上，这个作用和取三次幂相同。两种映射都固定 \(\mathbb F_3\)，所以复共轭在剩余域上的作用就是算术 Frobenius。对一般的 Galois 扩张，本节先研究自同构怎样置换上方素理想，再研究固定某个素理想的自同构如何作用在剩余域上。
+
+% 纲要位置：数论计划纲要.md，第 341 行。
+\subsection{Galois 作用下的素理想轨道}
+\label{n1:subsec:0506:01}
+
+设 \(L/K\) 是有限 Galois 数域扩张，\(G=\operatorname{Gal}(L/K)\)，\(A=\mathcal O_K,\ B=\mathcal O_L\)。固定 \(A\) 的一个非零素理想 \(\mathfrak p\)。每个 \(\sigma\in G\) 都保持整性，故在 \(B\) 上诱导环自同构。若 \(\mathfrak P\mid\mathfrak p\)，则 \(\sigma\mathfrak P\) 仍在 \(\mathfrak p\) 上方，因为 \(\sigma\) 固定 \(A\)。它还诱导剩余域的 \(k(\mathfrak p)\)-同构
+\[
+	\bar\sigma:k(\mathfrak P)\longrightarrow k(\sigma\mathfrak P),
+	\qquad x\bmod\mathfrak P\longmapsto\sigma(x)\bmod\sigma\mathfrak P .
+\]
+
+\begin{proposition}\label{n1:prop:galois-prime-transitivity}
+	设 \(L/K\) 是有限 Galois 数域扩张，\(\mathfrak p\subset\mathcal O_K\) 为非零素理想。则 \(\operatorname{Gal}(L/K)\) 在 \(\mathfrak p\) 上方的素理想集合上传递地作用。这些素理想具有相同的分歧指数 \(e\) 和相同的剩余次数 \(f\)。若它们共有 \(g\) 个，则 \(efg=[L:K]\)。
+\end{proposition}
+
+\begin{proof}
+	设 \(\mathfrak p\) 上方有两个不同的轨道。由中国剩余定理，可取 \(x\in B\) 使它在第一个轨道中的每个素理想处都余 \(0\)，在第二个轨道中的每个素理想处都余 \(1\)。把所有 \(\sigma(x)\) 相乘，得到 \(a=\prod_{\sigma\in G}\sigma(x)\)。任何自同构都只会重排这些因子，因此 \(a\) 属于 \(B\cap K=A\)。
+
+	对第一个轨道中的 \(\mathfrak P\)，因为 \(\sigma^{-1}\mathfrak P\) 仍在原轨道，\(x\) 在那里余 \(0\)，所以 \(\sigma(x)\) 模 \(\mathfrak P\) 也余 \(0\)。因此 \(a\in A\cap\mathfrak P=\mathfrak p\)。在第二个轨道中作同样的计算，各因子都余 \(1\)，所以 \(a-1\in\mathfrak p\)。这两种余数不可能同时成立，故只有一个轨道。
+
+	由于每个 \(\sigma\) 保持 \(\mathfrak pB\)，素理想分解的唯一性给出 \(e(\sigma\mathfrak P/\mathfrak p)=e(\mathfrak P/\mathfrak p)\)。剩余域间的同构给出相应的剩余次数相等。由传递性，\(e,f\) 都与素因子的选择无关。\eqref{n1:eq:prime-degree-sum}即化为所述等式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 342 行。
+\subsection{惯性群及剩余 Frobenius}
+\label{n1:subsec:0506:02}
+
+取 \(\mathfrak p\) 上方的一个素理想 \(\mathfrak P\)。它在 \(G\) 中的稳定子称为该素理想的\term[fenjiequn]{分解群}[decomposition group]，记作 \(D_{\mathfrak P}=\{\sigma\in G:\sigma\mathfrak P=\mathfrak P\}\)。对 \(\sigma\in D_{\mathfrak P}\)，上面的 \(\bar\sigma\) 是 \(k(\mathfrak P)\) 的 \(k(\mathfrak p)\)-自同构。这样得到的群同态记为 \(\rho_{\mathfrak P}\)。它的核称为\term[guanxingqun]{惯性群}[inertia group]，记作 \(I_{\mathfrak P}\)。具体说，\(\sigma\in I_{\mathfrak P}\) 当且仅当它保持 \(\mathfrak P\) 且 \(\sigma(x)\equiv x\pmod{\mathfrak P}\) 对所有 \(x\in B\) 成立。\symidx{\(D_{\mathfrak P}\)：素理想的分解群}\symidx{\(I_{\mathfrak P}\)：素理想的惯性群}
+
+\begin{theorem}\label{n1:thm:decomposition-inertia}
+	设 \(L/K\) 是有限 Galois 数域扩张，\(\mathfrak P\mid\mathfrak p\) 为一对非零素理想。模 \(\mathfrak P\) 约化给出正合列
+	\begin{equation}\label{n1:eq:decomposition-inertia}
+		1\longrightarrow I_{\mathfrak P}\longrightarrow D_{\mathfrak P}
+		\xrightarrow{\ \rho_{\mathfrak P}\ }
+		\operatorname{Gal}\bigl(k(\mathfrak P)/k(\mathfrak p)\bigr)
+		\longrightarrow1 .
+	\end{equation}
+	若 \(e=e(\mathfrak P/\mathfrak p),\ f=f(\mathfrak P/\mathfrak p)\)，则 \(|I_{\mathfrak P}|=e,\ |D_{\mathfrak P}|=ef\)。商群 \(D_{\mathfrak P}/I_{\mathfrak P}\) 是 \(f\) 阶循环群，对应的生成元为 \(x\mapsto x^{|k(\mathfrak p)|}\)。
+\end{theorem}
+
+\begin{proof}
+	设 \(k=k(\mathfrak p),\ l=k(\mathfrak P)\)。要把 \(l/k\) 的一个自同构提升，先选 \(l^\times\) 的生成元 \(c\)。因为 \(l=k(c)\)，只需让提升后的映射在 \(c\) 处取到规定的值。由中国剩余定理，取 \(y\in B\)，使它模 \(\mathfrak P\) 的类为 \(c\)，在 \(\mathfrak p\) 上方的其他素理想处都余 \(0\)。取多项式
+	\[
+		H(T)=\prod_{\sigma\in G}(T-\sigma(y)).
+	\]
+	多项式 \(H\) 的系数在 \(B\) 中，且每个自同构只会重排因子，故系数属于 \(B\cap K=A\)。将它模 \(\mathfrak p\) 约化，得到一个以 \(c\) 为根的 \(k[T]\) 中的多项式。任取 \(\tau\in\operatorname{Gal}(l/k)\)，因为它固定系数域，\(\tau(c)\) 也是根。在 \(l[T]\) 中，约化后的多项式仍等于这些一次因子的乘积。因此某个 \(\sigma(y)\bmod\mathfrak P\) 必等于 \(\tau(c)\)。
+
+	由于 \(\tau(c)\ne0\)，\(y\) 在 \(\sigma^{-1}\mathfrak P\) 处的像非零，而当初只让 \(y\) 在 \(\mathfrak P\) 处取非零值。于是 \(\sigma^{-1}\mathfrak P=\mathfrak P\)，即 \(\sigma\in D_{\mathfrak P}\)。\(\rho_{\mathfrak P}(\sigma)\) 与 \(\tau\) 在生成元 \(c\) 上一致，因此二者相同，得到了所求提升。核由惯性群的定义给出。
+
+	由\cref{n1:prop:galois-prime-transitivity}，若 \(\mathfrak p\) 上方有 \(g\) 个素理想，则 \(|D_{\mathfrak P}|=|G|/g=ef\)。由\cref{n1:thm:finite-field-frobenius-subfields}，\(\operatorname{Gal}(l/k)\) 由相对于 \(k\) 的算术 Frobenius 生成，其阶为 \(f\)。对\eqref{n1:eq:decomposition-inertia}取阶即得 \(|I_{\mathfrak P}|=e\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:gaussian-decomposition-groups}
+	在 \(\mathbb Q(i)/\mathbb Q\) 中，\(G=\{1,c\}\)，其中 \(c(i)=-i\)。模 \(5\) 时 \(T^2+1=(T-2)(T+2)\)，\(c\) 交换两个素因子，故二者的分解群均平凡。模 \(3\) 时该多项式不可约，所以 \(D_{(3)}=G\)，\(I_{(3)}=1\)。剩余域 \(\mathbb F_9\) 中 \(i^3=-i\)，故 \(c\) 诱导三次幂映射。模 \(2\) 时该多项式等于 \((T+1)^2\)，故唯一上方素理想的分解群和惯性群都等于 \(G\)。此时剩余域为 \(\mathbb F_2\)，\(G\) 中两个元素的剩余作用相同。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 343 行。
+\subsection{Frobenius 共轭类}
+\label{n1:subsec:0506:03}
+
+若 \(\mathfrak p\) 无分歧，则 \(I_{\mathfrak P}=1\)。由\cref{n1:thm:decomposition-inertia}，存在唯一的 \(\operatorname{Frob}_{\mathfrak P}\in D_{\mathfrak P}\)，使
+\[
+	\operatorname{Frob}_{\mathfrak P}(x)\equiv x^{|k(\mathfrak p)|}
+	\pmod{\mathfrak P}\qquad(x\in B).
+\]
+称它为 \(\mathfrak P\) 处的\term[Frobeniusyuansu]{Frobenius 元素}[Frobenius element]，此处采用算术 Frobenius 的约定。\symidx{\(\operatorname{Frob}_{\mathfrak P}\)：无分歧素理想的算术 Frobenius 元素}当 \(\mathfrak p\) 分歧时，右侧的剩余作用只在 \(D_{\mathfrak P}/I_{\mathfrak P}\) 中确定唯一元素；它在 \(D_{\mathfrak P}\) 中的所有提升组成一个惯性群陪集。
+
+\ProseParagraphBreak
+
+若 \(\mathfrak P'=\gamma\mathfrak P\) 且 \(\gamma\in G\)，则由稳定子和约化映射的定义，
+\[
+	D_{\mathfrak P'}=\gamma D_{\mathfrak P}\gamma^{-1},\qquad
+	I_{\mathfrak P'}=\gamma I_{\mathfrak P}\gamma^{-1}.
+\]
+剩余域同构 \(\bar\gamma\) 与取 \(|k(\mathfrak p)|\) 次幂可交换。无分歧时，\(\gamma\operatorname{Frob}_{\mathfrak P}\gamma^{-1}\) 因而在 \(k(\mathfrak P')\) 上诱导同一幂映射。由提升的唯一性，
+\begin{equation}\label{n1:eq:frobenius-conjugacy}
+	\operatorname{Frob}_{\gamma\mathfrak P}
+	=\gamma\operatorname{Frob}_{\mathfrak P}\gamma^{-1}.
+\end{equation}
+当上方素理想遍历所有选择时，这些元素恰好遍历 \(G\) 的一个共轭类。在交换扩张中，每个共轭类只有一个元素，因此只给定底域的无分歧素理想就确定了群元素。
+
+\begin{example}\label{n1:exm:cubic-frobenius-class}
+	设 \(M\) 是 \(F=T^3-T-1\) 在 \(\mathbb Q\) 上的分裂域。因 \(F\) 不可约，\(G=\operatorname{Gal}(M/\mathbb Q)\) 在三个根上传递。根差的乘积的平方为判别式 \(-23\)，故这个乘积不属于 \(\mathbb Q\)。于是 \(G\) 含有改变它符号的奇置换。传递性说明 \(3\mid |G|\)，奇置换说明 \(2\mid |G|\)。三个根生成 \(M\)，所以 \(G\) 忠实地置换三个根，因而 \(G\simeq S_3\)。
+
+	因 \(F(2)=5\)，模 \(5\) 后可用 \(T-2\) 除 \(F\)，得到 \(F=(T-2)(T^2+2T+3)\)。二次因子的判别式为 \(4-12\equiv2\pmod5\)，是非平方元。取 \(\mathcal O_M\) 中 \(5\) 上方任一素理想。三个根都是代数整数，且判别式模 \(5\) 非零，故三根的剩余类两两不同。每个惯性群元素都置换这三个根，又逐个固定它们的剩余类，故只能逐个固定三个根本身。由于三个根生成 \(M\)，惯性群平凡。由\cref{n1:thm:decomposition-inertia}，\(5\) 在 \(M\) 中无分歧。在剩余域中取五次幂，固定一次因子的根而交换二次因子的两根，所以对应的 Frobenius 元素是一个对换。由\eqref{n1:eq:frobenius-conjugacy}，改变上方的素理想，便得到 \(S_3\) 中三个对换的整个共轭类。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 344 行。
+\subsection{分歧的判别式判据}
+\label{n1:subsec:0506:04}
+
+要一次找出可能分歧的素理想，可以考察迹配对。以下仍设 \(L/K\) 是有限数域扩张，允许 \(L/K\) 非正规。写 \(A=\mathcal O_K,\ B=\mathcal O_L,\ n=[L:K]\)。对 \(x,y\in B\)，\(\operatorname{Tr}_{L/K}(xy)\) 在 \(A\) 中，因为它属于 \(K\)，又是代数整数的共轭值之和。令 \(\mathfrak d_{L/K}\) 为所有
+\[
+	\det\bigl(\operatorname{Tr}_{L/K}(x_i x_j)\bigr)_{1\le i,j\le n},
+	\qquad x_1,\ldots,x_n\in B
+\]
+生成的 \(A\)-理想，称为扩张的\term[xiangduipanbieshi]{相对判别式}[relative discriminant]。\symidx{\(\mathfrak d_{L/K}\)：数域扩张的相对判别式}固定非零素理想 \(\mathfrak p\)，记 \(R=A_{\mathfrak p}\)、\(S=(A\setminus\mathfrak p)^{-1}B\)，取 \(S\) 的一组 \(R\)-基。由\cref{n1:prop:disc-change-basis}，任意 \(n\) 个 \(B\) 中元素的迹行列式，都是这组基的迹行列式乘以一个 \(R\) 中的数。反过来，可以给所有基向量乘以同一个不在 \(\mathfrak p\) 中的分母，使它们都落在 \(B\) 中。这样只让迹行列式乘上 \(R\) 中的一个单位。因此这组基的迹行列式生成 \(\mathfrak d_{L/K}R\)。当 \(K=\mathbb Q\) 时，可以在全局直接用一组整基计算，得 \(\mathfrak d_{L/\mathbb Q}=(d_L)\)。
+
+\begin{theorem}\label{n1:thm:discriminant-ramification}
+	设 \(L/K\) 是有限数域扩张，\(\mathfrak p\subset\mathcal O_K\) 是非零素理想。则 \(\mathfrak p\mid\mathfrak d_{L/K}\) 当且仅当 \(\mathfrak p\) 在 \(L\) 中分歧。因此只有有限多个非零素理想在 \(L\) 中分歧。
+\end{theorem}
+
+\begin{proof}
+	令 \(k=k(\mathfrak p)\)，\(E=B/\mathfrak pB\)。对 \(z\in S\)，在上述 \(R\)-基下把乘以 \(z\) 的矩阵模 \(\mathfrak pR\) 约化，就得到 \(E\) 上乘以 \(\bar z\) 的矩阵。故迹配对在 \(k\) 上的约化为 \((u,v)\mapsto\operatorname{tr}(m_{uv}:E\to E)\)。其行列式为零恰好表示 \(\mathfrak p\mid\mathfrak d_{L/K}\)。
+
+	若每个 \(e_i=1\)，则 \(E=\prod_i k(\mathfrak P_i)\)。这个直积中各分量独立相乘，所以迹配对是各个域迹配对的正交直和。有限域扩张都可分，由\cref{n1:thm:trace-pairing}，每个分量上的配对都非退化，因此 \(E\) 上的配对也非退化。
+
+	若某个 \(e_i>1\)，则 \(B/\mathfrak P_i^{e_i}\simeq B_{\mathfrak P_i}/\pi^{e_i}B_{\mathfrak P_i}\)，其中 \(\pi\) 是局部统一化元。因为 \(e_i>1\)，\(\pi\) 的类非零，但它的 \(e_i\) 次幂为零。选 \(u\in E\)，在这个分量上取该幂零元，在其余分量上取 \(0\)。对任意 \(v\in E\)，由于环交换，\(uv\) 仍幂零，因而乘以 \(uv\) 的线性算子也幂零，迹为零。于是这个非零的 \(u\) 与所有 \(v\) 的配对都为零，故迹配对退化。
+
+	最后，\(B\) 含有 \(L\) 的一组 \(K\)-基。因 \(L/K\) 可分，其迹行列式非零。所以 \(\mathfrak d_{L/K}\) 是非零理想，它的素理想分解只含有限多个因子。
+\end{proof}
+
+\cref{n1:exm:cubic-fiber-23}中的三次域判别式为 \(-23\)，所以上述计算已经找到了这个域的全部分歧有理素数。二次域 \(\mathbb Q(\sqrt5)\) 的判别式为 \(5\)，所以在其整数环中 \(2\) 无分歧，这与\cref{n1:exm:index-two-splitting}相合。
+
+\ProseParagraphBreak
+
+还可以在 \(L\) 中保留迹配对的对偶信息。定义\term[nibutong]{逆不同}[codifferent]及其逆理想、即\term[butonglixiang]{不同理想}[different]为
+\[
+	B^\vee=\{x\in L:\operatorname{Tr}_{L/K}(xB)\subseteq A\},
+	\qquad \mathfrak D_{L/K}=(B^\vee)^{-1}.
+\]
+\symidx{\(\mathfrak D_{L/K}\)：数域扩张的不同理想}确实，\(B^\vee\) 对 \(B\) 的乘法稳定且包含 \(B\)。从 \(B\) 中取一组 \(K\)-基 \(b_1,\ldots,b_n\)，其迹对偶基记为 \(b_1^\vee,\ldots,b_n^\vee\)。每个 \(x\in B^\vee\) 在后一组基下的坐标 \(\operatorname{Tr}_{L/K}(xb_i)\) 都在 \(A\) 中。取一个非零整数 \(d\) 同时清去各 \(b_i^\vee\) 的分母，便有 \(d B^\vee\subseteq B\)。这样 \(B^\vee\) 是包含 \(B\) 的分式 \(B\)-理想，故 \(\mathfrak D_{L/K}\subseteq B\)。
+
+\ProseParagraphBreak
+
+在素理想 \(\mathfrak p\) 处，将迹配对写在 \(S\) 的 \(R\)-基下，所得矩阵记作 \(H\)。局部化的 \(B^\vee\) 正是 \(S\) 的迹对偶格：若一个元素与 \(B\) 的有限组 \(A\)-生成元相乘后取迹都在 \(R\) 中，乘以一个共同的 \(\mathfrak p\) 外分母便使这些迹都落入 \(A\)。于是 \(S\) 在这些坐标下为 \(R^n\)，局部迹对偶格为 \(H^{-1}R^n\)。二者相等恰好要求 \(\det H\) 为单位，亦即 \(\mathfrak p\nmid\mathfrak d_{L/K}\)。
+
+\ProseParagraphBreak
+
+若 \(\mathfrak p\) 分歧，怎样判定上方哪些 \(\mathfrak P_i\) 整除不同理想？记 \(S^\vee\) 为 \(S\) 的迹对偶格，\(C=S^\vee/S\)。迹配对将 \(S^\vee\) 识别为 \(\operatorname{Hom}_R(S,R)\)，在这个识别下，包含映射 \(S\hookrightarrow S^\vee\) 写成
+\[
+	S\longrightarrow\operatorname{Hom}_R(S,R),\qquad
+	x\longmapsto\bigl(y\longmapsto\operatorname{Tr}_{L/K}(xy)\bigr).
+\]
+令 \(s\in S\) 通过 \((s\lambda)(y)=\lambda(sy)\) 作用在对偶模上。由于 \(\operatorname{Tr}_{L/K}((sx)y)=\operatorname{Tr}_{L/K}(x(sy))\)，上面的映射是 \(S\)-线性的。它的余核正是 \(C\)。
+
+\ProseParagraphBreak
+
+令 \(E=B/\mathfrak pB\)、\(k=k(\mathfrak p)\)。因为 \(S\) 是有限自由 \(R\)-模，将任一 \(R\)-基及其对偶基分别约化，就可以把 \(S^\vee/\mathfrak p S^\vee\) 与 \(E\) 的 \(k\)-线性对偶 \(E^*\) 等同。包含映射 \(S\hookrightarrow S^\vee\) 约化以后，其像是 \((S+\mathfrak p S^\vee)/\mathfrak p S^\vee\)，因此余核是 \(S^\vee/(S+\mathfrak p S^\vee)=C/\mathfrak p C\)。在 \(E\to E^*\) 的写法下，这个映射把 \(u\) 送到 \(v\mapsto\operatorname{tr}(m_{uv})\)。由于 \(E\) 的各个直积分量分别相乘，这个映射也按分量分块。由\cref{n1:thm:discriminant-ramification}的证明，第 \(i\) 块可逆当且仅当 \(e_i=1\)。
+
+\ProseParagraphBreak
+
+在 \(\mathfrak P_i\) 处局部化时，\(E\to E^*\) 只留下第 \(i\) 块。此块的定义域和值域维数相同，故它的余核为零当且仅当它可逆。由局部化的正合性，
+\[
+	e_i=1
+	\quad\Longleftrightarrow\quad
+	(C/\mathfrak p C)_{\mathfrak P_i}
+	=C_{\mathfrak P_i}/\mathfrak p C_{\mathfrak P_i}=0 .
+\]
+若这个商为零，就有 \(C_{\mathfrak P_i}=\mathfrak p C_{\mathfrak P_i}\)。由 \(\mathfrak pB_{\mathfrak P_i}\subseteq\mathfrak P_i B_{\mathfrak P_i}\)，进一步得到 \(C_{\mathfrak P_i}=\mathfrak P_i C_{\mathfrak P_i}\)。由于 \(S^\vee\) 有一组有限的 \(R\)-基，它的商 \(C\) 作为 \(S\)-模也有限生成，故 \(C_{\mathfrak P_i}\) 是有限生成的 \(B_{\mathfrak P_i}\)-模。由\cref{n1:lem:nakayama-local}，\(C_{\mathfrak P_i}=0\)。反过来，若 \(C_{\mathfrak P_i}=0\)，它的约化也为零。
+
+\ProseParagraphBreak
+
+由此，\(e_i=1\) 当且仅当 \(S^\vee_{\mathfrak P_i}=B_{\mathfrak P_i}\)。取逆理想，这等价于 \(\mathfrak D_{L/K}B_{\mathfrak P_i}=B_{\mathfrak P_i}\)。因此 \(\mathfrak P_i\mid\mathfrak D_{L/K}\) 当且仅当 \(e_i>1\)。\secref{n1:sec:1104}将计算各处的不同指数，并从不同的范数求出判别式。

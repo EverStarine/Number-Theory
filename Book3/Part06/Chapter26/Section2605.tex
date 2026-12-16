@@ -1,0 +1,128 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 26.5 形变环与 Hecke 代数的同构
+
+\section{形变环与 Hecke 代数的同构}
+\label{n3:sec:2605}
+
+选择两组不同的辅助素数，会得到两个 Hecke 代数，一般没有从一个辅助层到另一个辅助层的映射。不过在每一层令辅助惯性特征为平凡，就回到同一个最小层。选择最小层的一组基并提升到各个辅助层后，可以比较形变环的生成元在这些基下的作用矩阵。模极大理想的固定次幂时，矩阵只有有限多种取值。逐次提高精度并保留反复出现的截断，就能构造出一个极限模，用来证明最小层的满射是同构。
+
+\subsection{辅助群的完备群环}
+\label{n3:subsec:2605:01}
+
+固定奇素数 \(p\)。设 \(\mathcal O\) 是 \(\mathbb Q_p\) 的有限扩张的整数环，统一化元为 \(\varpi\)，剩余域为 \(k\)。设每组辅助素数都有 \(r\) 个元素，编号后在每个循环因子上取一个阶为 \(p^n\) 的商。当某个因子的阶较大时，先将它商到所需阶数。取定生成元 \(\gamma_i\)，有
+\[
+ S=\mathcal O[[z_1,\ldots,z_r]],\qquad
+ J_n=\big((1+z_i)^{p^n}-1:1\le i\le r\big),\qquad
+ S/J_n\simeq\mathcal O[(\mathbb Z/p^n\mathbb Z)^r].
+\]
+此处把 \(1+z_i\) 送到 \(\gamma_i\)。两个方向的代入都有意义：在有限群环模 \(\varpi\) 的商中，\((\gamma_i-1)^{p^n}=0\)，故 \(\gamma_i-1\) 在整群环中拓扑幂零。反方向则由 \((1+z_i)^{p^n}=1\) 定义。把所有 \(\gamma_i\) 送到一的映射称为群环的\term[zengguang]{增广}[augmentation]。记 \(\mathfrak a=(z_1,\ldots,z_r)\)，则 \(S/\mathfrak a=\mathcal O\)；在表示上模去 \(\mathfrak a\)，就是令辅助特征取平凡值。
+
+\ProseParagraphBreak
+
+写 \(\mathfrak m_S=(\varpi,z_1,\ldots,z_r)\)。有 \(J_{n+1}\subseteq J_n\)，且对每个固定的 \(b\)，当 \(n\) 足够大时 \(J_n\subseteq\mathfrak m_S^b\)。为证明后一个断言，展开 \((1+z)^{p^n}-1\)。次数至少为 \(b\) 的项已在 \(\mathfrak m_S^b\) 中；对每个固定的 \(1\le j<b\)，从
+\(j\binom{p^n}{j}=p^n\binom{p^n-1}{j-1}\)
+可知系数的 \(p\) 进赋值至少为 \(n-v_p(j)\)，故其 \(\varpi\) 进赋值趋于无穷。特别地 \(\bigcap_n J_n=0\)。每个 \(S/J_n\) 都是 \(\varpi\) 进完备的。若给定一列相容的剩余类，在 \(S\) 中选取代表，则以上包含关系说明这些代表构成 Cauchy 列。由于每个 \(J_n\) 在完备 Noether 局部环中是闭理想，极限在每层取回给定的类。这就证明了 \(S\simeq\varprojlim_n S/J_n\)，即 \(S\) 是 \(\mathbb Z_p^r\) 的完备群环。
+
+\subsection{有限层的补丁}
+\label{n3:subsec:2605:02}
+
+下面固定一套可以直接证明的环论条件。设 \(R\twoheadrightarrow T\) 是剩余域为 \(k\) 的完备 Noether 局部 \(\mathcal O\)-代数之间的满射，\(T\) 在 \(\mathcal O\) 上有限自由且非零。记 \(A=\mathcal O[[x_1,\ldots,x_r]]\)。这里 \(z_i\) 表示辅助群的作用，\(x_j\) 表示形变环的生成元，两组变量的数目相同，却没有预先指定它们之间的关系。以下各环均为剩余域是 \(k\) 的完备 Noether 局部 \(\mathcal O\)-代数，同态均连续且保持局部结构。假设对任意 \(n\ge1\) 都有如下数据：
+\begin{enumerate}
+ \item 有连续的局部同态 \(S\to R_n\) 以及满射 \(A\twoheadrightarrow R_n\twoheadrightarrow T_n\)。由此使得 \(R_n,T_n\) 都是 \(S\)-代数。
+ \item 有满射 \(R_n/\mathfrak a R_n\twoheadrightarrow R\) 及同构 \(T_n/\mathfrak a T_n\simeq T\)，它们与 \(R\to T\) 和 \(R_n\to T_n\) 可交换。
+ \item \(T_n\) 是 \(S/J_n\) 上的有限自由模。其秩为 \(d=\operatorname{rank}_{\mathcal O}T>0\)，因为模去 \(\mathfrak a\) 恰得到 \(T\)。
+\end{enumerate}
+这些条件是\cite[定理~3.41、定理~3.42~证明的最小情形]{DarmonDiamondTaylor1995Fermat}中可用的自由模情形。把 \(T_n\) 看成一个模，以环乘法在自身上作用，就可以直接构造所需的极限。
+
+\ProseParagraphBreak
+
+先在 \(T\) 中选一组 \(\mathcal O\)-基，逐层提升为 \(T_n\) 的基。事实上 \(S/J_n\) 是局部环，模去其极大理想后，这些提升形成 \(T/\varpi T\) 的一组基，故它们在任一原有基下构成的矩阵有可逆行列式。现在 \(x_j\) 在 \(T_n\) 上按矩阵 \(U_{j,n}\in M_d(S/J_n)\) 作用。另从 \(A\) 中选 \(y_{i,n}\in\mathfrak m_A\)，使它在 \(R_n\) 中的像等于 \(z_i\) 的像，并记复合满射 \(A\to R_n\to R_n/\mathfrak aR_n\to R\) 为 \(f_n\)。
+
+\ProseParagraphBreak
+
+固定精度 \(b\)。当 \(J_n\subseteq\mathfrak m_S^b\) 时，可以将全部矩阵模 \(\mathfrak m_S^b\)，同时把 \(y_{i,n}\) 模 \(\mathfrak m_A^b\)，把 \(f_n(x_j)\) 模 \(\mathfrak m_R^b\)。所得环都是有限集：它们有有限个分次商，每个分次商在有限域 \(k\) 上有限维。所以总有一组截断数据在无穷多个 \(n\) 处重复。只保留这些指标，再按精度 \(b+1\) 取截断，并从保留的指标中选出又一个无穷子集，使新截断也固定。因为每次都在上一轮保留的指标里选，精度 \(b+1\) 的固定取值约化后就是精度 \(b\) 的固定取值。从这些逐次缩小的无穷子集中依次取递增指标，便得到在每个固定精度上最终稳定的子列。这种按有限精度选择相容数据并取逆极限的构造称为\term[buding]{补丁}[patching]。它产生
+\[
+     M_\infty=S^d,\qquad U_j\in M_d(S),\qquad
+     y_i\in\mathfrak m_A,\qquad f:A\longrightarrow R .
+\]
+其中 \(f(x_j)\) 是 \(f_n(x_j)\) 的极限。这个 \(f\) 仍是满射：对任意 \(b\)，其到 \(R/\mathfrak m_R^b\) 的映射与子列中足够靠后的 \(f_n\) 相同，因而像稠密；\(A\) 是有限环的逆极限，是紧空间，故它在 \(R\) 中的像也是闭集。此外各层都有 \(f_n(y_{i,n})=0\)，取极限得 \(f(y_i)=0\)。
+
+\ProseParagraphBreak
+
+矩阵 \(U_j\) 两两交换。模 \(\mathfrak m_S\) 后，它们是在有限维局部代数 \(T/\varpi T\) 上乘以极大理想中的元素，故由这些矩阵生成的理想幂零（在它们生成的交换代数中取理想）。于是把 \(x_j\) 代为 \(U_j\) 时，幂级数按 \(\mathfrak m_S\) 进拓扑收敛。这样 \(M_\infty\) 也成为 \(A\)-模。
+
+\ProseParagraphBreak
+
+在每个有限层，\(y_{i,n}\) 的矩阵都是标量 \(z_i\)。在极限和各有限层中，模 \(\mathfrak m_S\) 的作用都由 \(T/\varpi T\) 给出，故可取共同的 \(h\)，使 \(\mathfrak m_A^h M\subseteq\mathfrak m_S M\)，其中 \(M\) 可取任一 \(T_n\) 或 \(M_\infty\)。两环的作用可交换，迭代便得 \(\mathfrak m_A^{hb}M\subseteq\mathfrak m_S^b M\)。因此模 \(\mathfrak m_S^b\) 代入时，只须保留次数小于 \(hb\) 的项；对每个 \(b\) 作这样的有限次代入，取极限便得 \(y_i\) 在 \(M_\infty\) 上仍按 \(z_i\) 作用。最后，模去 \(\mathfrak a\) 后，\(U_j\) 的矩阵就是 \(f(x_j)\) 的像在 \(T\) 上的乘法矩阵，因为选取的各层基都提升同一组基。
+
+\subsection{补丁模的自由性}
+\label{n3:subsec:2605:03}
+
+\begin{proposition}\label{n3:prop:tw-patching-free-levels}
+ 在上述三个有限层条件下，\(R\to T\) 是同构，且 \(T\) 可写成 \(A/(y_1,\ldots,y_r)\)，其中 \(y_1,\ldots,y_r\) 是正则序列。
+\end{proposition}
+\begin{proof}
+ 先把 \(M_\infty\) 看作 \(S\)-模。它自由且非零，所以在其上依次模去 \(z_1,\ldots,z_r,\varpi\) 时，每一步乘以下一个元素都是单射，最后的商是 \(k^d\)。在 \(A\)-模上，\(z_i\) 的作用等于 \(y_i\) 的作用。并且 \(M_\infty\) 在 \(A\) 上仍有限生成：将其 \(S\)-基下的每个系数 \(s(z)\) 改写为 \(s(y)\in A\)，就知道同一组向量也在 \(A\) 上生成。于是 \(y_1,\ldots,y_r,\varpi\) 在 \(M_\infty\) 上构成正则序列。
+
+ 有限模的\term[shendu]{深度}[depth]是极大理想中模正则序列的最大长度。现在 \(\operatorname{depth}_A M_\infty\ge r+1=\dim A\)；对非零有限模，深度至多为环的维数。正则局部环上的非零有限模若有满深度，就是自由模，见\cite[引理~10.106.6，标签~00NT]{StacksProject}。故 \(M_\infty\) 在 \(A\) 上自由，且自由秩为正。特别地，在这个自由模上逐次检验正则性，就能在每个基向量所张的 \(A\) 的副本上检验。可知 \(y_1,\ldots,y_r\) 在 \(A\) 本身上也是正则序列。
+
+ 设 \(B=A/(y_1,\ldots,y_r)\)。将 \(M_\infty\) 模去 \(\mathfrak a\) 正好就是模去 \(y_1,\ldots,y_r\)，故降下来的模在 \(B\) 上自由且非零。它对 \(B\) 的作用因而忠实，即只有零元素作用为零。另一方面，该模已经与 \(T\) 辨认，作用经过满射 \(B\twoheadrightarrow R\twoheadrightarrow T\)。复合映射核中的元素在这个自由模上作用为零，忠实性迫使这些元素为零。因此复合是同构，两次满射也都是同构。
+\end{proof}
+
+在有限平坦 \(\mathcal O\)-代数的情形，若能用 \(r\) 个形式变量及 \(r\) 个构成正则序列的关系作呈示，就称它是相对于 \(\mathcal O\) 的\term[wanquanjiaohuan]{完全交环}[complete intersection ring]。上面的证明表明，决定性的维数相等发生在两个幂级数环上。若形变生成元比辅助群变量多一个，同一条序列只给出比 \(\dim A\) 少一的深度下界，自由性就需要另外的依据。
+
+\subsection{Wiles--Lenstra 数值判据}
+\label{n3:subsec:2605:04}
+
+另一种判断核是否为零的办法，要选择一个特征零的本征系统。设 \(\phi:R\twoheadrightarrow T\) 是完备 Noether 局部 \(\mathcal O\)-代数之间的满射，剩余域均为 \(k\)，并取连续的 \(\mathcal O\)-代数增广 \(\lambda:T\to\mathcal O\)。这次增广是在一个本征系统上求值。置
+\[
+ \mathfrak p_T=\ker\lambda,\qquad \mathfrak p_R=\ker(\lambda\phi),
+ \qquad \Phi_R=\mathfrak p_R/\mathfrak p_R^2,\qquad
+ \eta_T=\lambda\bigl(\operatorname{Ann}_T\mathfrak p_T\bigr).
+\]
+这里 \(\Phi_R\) 是所选整点的余切模，\(\eta_T\subseteq\mathcal O\) 称为\term[tongyulixiang]{同余理想}[congruence ideal]。一个系数模的 \(\mathcal O\)-长度记为 \(\ell_{\mathcal O}\)，无限长度取 \(+\infty\)。
+
+\begin{theorem}[Wiles--Lenstra 数值判据]\label{n3:thm:wiles-lenstra-numerical}
+ 设 \(\phi,\lambda\) 如上，\(T\) 在 \(\mathcal O\) 上有限自由，并且 \(\eta_T\ne0\)。则下列条件等价：
+ \begin{equivalences}
+ \item \(\ell_{\mathcal O}(\Phi_R)\le \ell_{\mathcal O}(\mathcal O/\eta_T)\)。
+ \item 两边的长度相等。
+ \item \(\phi\) 是同构，且 \(R,T\) 都是相对于 \(\mathcal O\) 的完全交环。
+ \end{equivalences}
+\end{theorem}
+这里采用 Lenstra 的数值判据\cite[定理~5.3、注~5.4，第~5.2--5.8~节]{DarmonDiamondTaylor1995Fermat}。\footnote{小亨德里克·威廉·伦斯特拉（Hendrik Willem Lenstra, Jr.，1949 年生），荷兰数学家。他推广了 Wiles 的数值判据。}在上述条件下可以直接检验长度不等式，无须预先证明 Hecke 代数是 Gorenstein 环。
+% 人物资料：https://albumacademicum.uva.nl/id/id001147
+原定理用元素个数表述。有限长度模的每个单因子都是 \(k\)，所以元素个数等于 \((\#k)^{\ell_{\mathcal O}}\)，而非零同余理想保证右端有限。这里的整余切模仍能还原\secref{n3:sec:2602}的一阶信息。设增广核为 \(\mathfrak p_R\)，则 \(\mathfrak m_R=(\varpi)R+\mathfrak p_R\)，且 \(\mathfrak p_R\cap\varpi R=\varpi\mathfrak p_R\)，因为 \(\mathcal O\) 中的 \(\varpi\) 不是零因子。因此
+\[
+ \Phi_R\otimes_{\mathcal O} k
+   =\mathfrak p_R/(\mathfrak p_R^2+\varpi\mathfrak p_R)
+   \simeq \mathfrak m_R/(\mathfrak m_R^2+\varpi R).
+\]
+取模 \(k\) 只给出相对余切空间的维数；保留 \(\Phi_R\) 则还能看出各个挠的循环因子分别被哪一幂的 \(\varpi\) 消去。
+
+\begin{example}\label{n3:exm:tw-congruence-two-branches}
+ 设 \(a\) 是 \(\varpi\mathcal O\) 中的非零元，取 \(T=\mathcal O[X]/(X(X-a))\)，令 \(x\) 为 \(X\) 的像，在 \(x=0\) 处取增广。这个环在 \(\mathcal O\) 上以 \(1,x\) 为基，且模 \(\varpi\) 后是局部环 \(k[x]/(x^2)\)。在 \(0,a\) 两处同时求值，把 \(b+cx\) 送到 \((b,b+ca)\)，故 \(T\) 与 \(\mathcal O^2\) 中两坐标模 \(a\) 同余的有序对组成的环同构。增广理想由 \(x\) 生成，且 \(x^2=ax\)，故 \(\mathfrak p_T/\mathfrak p_T^2\simeq\mathcal O/(a)\)。再由 \((b+cx)x=(b+ca)x\)，其零化子由 \(x-a\) 生成，于是 \(\eta_T=(a)\)。长度两边都等于 \(v_\varpi(a)\)，其中 \(v_\varpi(\varpi)=1\)。若让 \(a=\varpi^s\) 随 \(s\ge1\) 变化，余切模模 \(\varpi\) 的维数始终为一，两次求值却要到模 \(\varpi^{s+1}\) 才能区分。这个算例参照\cite[定理~5.3~后的例~1]{DarmonDiamondTaylor1995Fermat}。
+\end{example}
+
+\subsection{放宽局部条件}
+\label{n3:subsec:2605:05}
+
+回到一个给定的剩余表示。指定行列式和 \(p\) 处的整局部条件后，在其余素数处尽量保持原有的分歧，称为\term[zuixiaoxingbian]{最小形变}[minimal deformation]问题。具体而言，在原来无分歧的地方仍要求无分歧；在已有分歧的地方还要规定惯性作用的类型。\hyperref[n3:sec:2604]{上一节}暂时添入的辅助素数在取增广后全部消失。若目标表示在某个原来无分歧的素数处真的分歧，为容纳它而放宽的局部条件，在最后的形变问题中必须保留。
+
+\ProseParagraphBreak
+
+例如取有限的素数集 \(\Sigma\)，这些素数都异于 \(p\)，且剩余表示在其上无分歧，\(R_\Sigma\) 表示放宽相应条件后的函子，\(R_{\varnothing}\) 表示最小函子。限制提升的集合对应商映射 \(R_\Sigma\twoheadrightarrow R_{\varnothing}\)，在这两级上取同一最小本征形式的增广。已有的最小层等式只计算 \(\Phi_{R_{\varnothing}}\) 的长度。要在新层再次用数值判据，必须控制 \(\Phi_{R_\Sigma}\) 增加了多少，同时估计使这个本征形式与新层其他本征形式同余的理想。算术比较中，以 \(E=\operatorname{Frac}(\mathcal O)\) 记系数域，\(\operatorname{Hom}_{\mathcal O}(\Phi_{R_\Sigma},E/\mathcal O)\) 可识别为带相应局部条件的伴随 Selmer 群。逐一放宽局部条件，可把该群的大小增量与同余理想的变化比较。所需的具体同构和估计见\cite[定理~2.41(c)、推论~3.37、式~(3.5.1)--(3.5.2)]{DarmonDiamondTaylor1995Fermat}。得到新层的长度不等式之后，数值判据才在这一层推出同构。
+
+\subsection{最小层的环同构定理}
+\label{n3:subsec:2605:06}
+
+为把上述代数条件放回一个具体的定理，选取有限平坦的权二情形。设 \(\bar\rho:G_{\mathbb Q}\to\operatorname{GL}_2(k)\) 连续、绝对不可约，已由模形式产生，行列式是模 \(p\) 分圆特征。在 \(p\) 处假设它是有限平坦的，即其底层加法群带 Galois 作用后，能实现为 \(\mathbb Z_p\) 上某个有限平坦群概形的几何泛纤维点。在每个有限处 \(v\ne p\)，假设惯性像的阶整除 \(p\)。这些假设取自\cite[第~2.4、2.7、3.3~节]{DarmonDiamondTaylor1995Fermat}，其中该书用 \(\ell\) 表示这里的 \(p\)。
+
+\ProseParagraphBreak
+
+现在固定提升的行列式为 \(p\) 进分圆特征。在 \(p\) 处，提升模的每个有限离散商都须满足上述有限平坦条件。在有限处 \(v\ne p\)，若原来无分歧，就保持无分歧；若原来分歧，提升在惯性上须可化成对角元均为一的上三角表示。记这些条件的通用形变环为 \(R_{\varnothing}\)。在模形式一侧，取在上述最小条件下提升 \(\bar\rho\) 的权二新形式，菱形算子所对应的 Dirichlet 特征取平凡特征，且新形式的层整除 \(\bar\rho\) 的素于 \(p\) 的 Artin 导子 \(N\)。所取 \(T_{\varnothing}\) 是这些形式的系数环直积中由素数 \(\ell\nmid pN\) 处的 Hecke 算子生成的 \(\mathcal O\)-子代数，见\cite[引理~3.26--3.27]{DarmonDiamondTaylor1995Fermat}。
+
+\begin{theorem}[最小层的 Taylor--Wiles 定理]\label{n3:thm:minimal-taylor-wiles-ring}
+ 设 \(p\) 是奇素数，\(\bar\rho:G_{\mathbb Q}\to\operatorname{GL}_2(k)\) 是一个由模形式产生的绝对不可约连续表示，行列式为模 \(p\) 分圆特征。若它在 \(p\) 处有限平坦，且对所有有限处 \(v\ne p\) 都有 \(\#\bar\rho(I_v)\mid p\)，则在固定分圆行列式、\(p\) 处有限平坦的最小形变问题中，到上述权二 Hecke 代数的自然满射 \(R_{\varnothing}\twoheadrightarrow T_{\varnothing}\) 是同构，且两环都是相对于 \(\mathcal O\) 的完全交环。
+\end{theorem}
+这是\cite[定理~3.42，\(\Sigma=\varnothing\)]{DarmonDiamondTaylor1995Fermat}的一个情形。为了构造补丁，必要时先扩大系数域，使有关的剩余特征值落在 \(k\) 中。该文引理~3.24 说明，这里的剩余表示限制到 \(G_{\mathbb Q(\sqrt{(-1)^{(p-1)/2}p})}\) 后仍绝对不可约，因而满足辅助素数选取定理的假设。按定理~2.49，可以为每个 \(n\) 选出恰好 \(r\) 个辅助素数，并使辅助形变环至多用 \(r\) 个变量生成。生成元不足 \(r\) 个时，可把 \(A\) 中多出的变量送到零。按推论~2.45、3.32，在形变环及 Hecke 代数两侧取增广都回到最小层；Hecke 代数作为辅助群环的有限自由性来自定理~3.31。将各循环因子商到阶 \(p^n\) 后，沿群环的商映射作基变换，原来的自由基仍是新模的基，故\cref{n3:prop:tw-patching-free-levels}的三项条件全部成立。系数扩张是忠实平坦的，满射的核在扩张后为零就已为零。完全交性质的下降见同书引理~3.39。在这个最小问题中，每个满足指定局部条件的整提升因而都经由 Hecke 代数；要把这一事实用于一条给定的椭圆曲线，首先要验证其剩余表示的模性，再认出相应的整局部条件。

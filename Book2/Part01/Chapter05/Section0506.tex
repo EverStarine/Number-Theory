@@ -1,0 +1,182 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 5.6 平滑近似函数方程
+% 纲要位置：数论计划纲要.md，第 1505 行。
+
+\section{平滑近似函数方程}
+\label{n2:sec:0506}
+
+章首的奇特征给出 \(L(1/2,\chi_4)=1-1/\sqrt3+1/\sqrt5-\cdots\)。保留到奇数 \(N\) 对应的一项时，直接用交错级数余项定理，得到 \(1/\sqrt{N+2}\) 的误差上界。要用较少的项达到同样的精度，可以先把这一求值问题改写成带有快速衰减权的级数。
+
+\ProseParagraphBreak
+
+固定 \(0<\Re s<1\)，先考虑导子 \(q>1\) 的本原特征。给完成函数 \(\Lambda(s+w,\chi)\) 乘上在 \(w=0\) 有单极点的积分核，沿 \(\Re w=2\) 积分。把积分线移到 \(\Re w=-2\) 时，留数给出 \(\Lambda(s,\chi)\)。在新线上，定义 \(L(s+w,\chi)\) 的级数已不收敛，但用函数方程换成 \(L(1-s-w,\bar\chi)\) 后，又能在绝对收敛域内展开。两条竖线各给出一段加权和。对导子 \(1\) 的本原特征，还须计入完成 \(\zeta\) 函数的两个极点。
+
+% 纲要位置：数论计划纲要.md，第 1507 行。
+\subsection{近似函数方程的积分核}
+\label{n2:subsec:0506:01}
+
+设 \(\chi\) 是导子为 \(q\) 的本原特征，\(\chi(-1)=(-1)^a,\ a\in\{0,1\}\)。为在移线时保留 \(\Gamma\) 因子，暂记
+\[
+ D(u)=\left(\frac q\pi\right)^{(u+a)/2}\Gamma\!\left(\frac{u+a}{2}\right),
+ \qquad \Lambda(u,\chi)=D(u)L(u,\chi).
+\]
+\(\chi\) 与 \(\bar\chi\) 的 \(q,a\) 相同，故二者共用 \(D\)。本节约定 \(\int_{(d)}\) 沿 \(\Re w=d\) 自下而上积分。取 \(G(w)=e^{w^2}\)。它是偶整函数，\(G(0)=1\)，且 \(\lvert G(d+iv)\rvert=e^{d^2-v^2}\)。固定 \(s\) 满足 \(0<\Re s<1\)，给定 \(x>0\)，考虑
+\begin{equation}\label{n2:eq:dirichlet-afe-contour}
+ I(s,\chi;x)=\frac1{2\pi i}\int_{(2)}
+     \Lambda(s+w,\chi)G(w)x^w\,\frac{\mathrm dw}{w}.
+\end{equation}
+选取 \(1/w\) 是为了在 \(w=0\) 取得留数。由于 \(G(0)=1\) 且 \(x^0=1\)，留数正是 \(\Lambda(s,\chi)\)。若此值为零，则 \(w=0\) 是可去奇点。初始线上 \(\Re(s+w)>1\)，因此可以代入 Dirichlet 级数的绝对收敛展开。将第 \(n\) 项里的 \(\chi(n)n^{-s}D(s)\) 提出积分，剩下的积分以 \(n/x\) 为自变量。记这一平滑权为
+\begin{equation}\label{n2:eq:dirichlet-afe-weight}
+ V_s(y)=\frac1{2\pi i}\int_{(2)}
+       \frac{D(s+w)}{D(s)}\,G(w)y^{-w}\,\frac{\mathrm dw}{w}
+       \qquad(y>0).
+\end{equation}
+这里 \(D(s)\) 有限且非零。由竖带 Stirling 公式，固定 \(s\) 时，积分中的 \(\Gamma\) 因子沿初始线指数衰减。绝对值级数 \(\sum_{n\ge1}n^{-\Re s-2}\) 收敛，所以换序给出
+\[
+ \frac{I(s,\chi;x)}{D(s)}
+    =\sum_{n\ge1}\frac{\chi(n)}{n^s} V_s(n/x).
+\]
+参数 \(x\) 放大时，给定的 \(n\) 对应较小的权函数自变量；这一步将改变第一段和的长度。
+
+% 纲要位置：数论计划纲要.md，第 1508 行。
+\subsection{本原非主特征的对偶和}
+\label{n2:subsec:0506:02}
+
+先设 \(q>1\)。此时 \(\chi\) 非主，\(\Lambda(u,\chi)\) 为整函数。把式\eqref{n2:eq:dirichlet-afe-contour}中的积分线移至 \(\Re w=-2\)，唯一可能经过的极点是 \(w=0\)。为说明水平边积分趋于零，可用\cref{n2:thm:primitive-dirichlet-functional}的证明中在尺度 \(1\) 处分割后的 \(\theta\) 积分表示。实部限于紧区间时，两个从 \(1\) 到无穷的积分都由尺度变量上同一个可积函数控制，与虚部无关。在高度 \(\pm T\) 的水平边上，\(|G(w)|\le e^{4-T^2}\)，故两条水平边的积分都趋于零。
+
+\ProseParagraphBreak
+
+在左边界上代入 \(\Lambda(s+w,\chi)=\varepsilon_\chi\Lambda(1-s-w,\bar\chi)\)。换元 \(w=-v\) 后，\(\mathrm dw/w=\mathrm dv/v\)，但 \(v\) 沿 \(\Re v=2\) 向下走。恢复自下而上的积分方向才引入负号。由于 \(G(-v)=G(v)\)，左边界积分除以 \(2\pi i\) 后等于 \(-\varepsilon_\chi I(1-s,\bar\chi;1/x)\)。由留数定理，
+\[
+ \Lambda(s,\chi)=I(s,\chi;x)+\varepsilon_\chi I(1-s,\bar\chi;1/x).
+\]
+
+\begin{theorem}\label{n2:thm:dirichlet-smooth-afe}
+	设 \(\chi\) 是导子 \(q>1\) 的本原特征，\(0<\Re s<1\)，\(x>0\)。令 \(D\) 为相应的完成因子，\(V_s\) 如式\eqref{n2:eq:dirichlet-afe-weight}。则
+	\begin{equation}\label{n2:eq:dirichlet-smooth-afe}
+	\begin{aligned}
+	 L(s,\chi)
+	 &=\sum_{n\ge1}\frac{\chi(n)}{n^s} V_s(n/x)\\
+	 &\quad+\varepsilon_\chi\frac{D(1-s)}{D(s)}
+	        \sum_{n\ge1}\frac{\bar\chi(n)}{n^{1-s}} V_{1-s}(nx).
+	\end{aligned}
+	\end{equation}
+	两级数都绝对收敛。
+\end{theorem}
+\begin{proof}
+	将上面的留数恒等式除以 \(D(s)\)。对第二个积分用实部为 \(2\) 的竖线展开，此时 \(1-s\) 的实部也在 \((0,1)\) 内。\subsecref{n2:subsec:0506:01}换序时的绝对收敛论证适用于这两条级数，分别得到定理中的两段和。
+\end{proof}
+
+式\eqref{n2:eq:dirichlet-smooth-afe}称为\term[pinghuajinsihanshufangcheng]{平滑近似函数方程}[smoothed approximate functional equation]。保留两个无穷和时等式精确成立，实际求值的误差来自随后截去的尾项。
+
+% 纲要位置：数论计划纲要.md，第 1509 行。
+\subsection{\texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的极点修正}
+\label{n2:subsec:0506:03}
+
+\hyperref[n2:subsec:0506:02]{前一小节}移动积分线时，只须计算 \(w=0\) 处由 \(1/w\) 产生的留数。若换成完成 \(\zeta\) 函数，\(\Lambda(s+w)\) 自身在 \(s+w=0,1\) 处也有极点。于是从两段和恢复 \(\zeta(s)\) 时，要把这两个额外的留数扣掉。
+
+\ProseParagraphBreak
+
+本原主特征的导子为 \(1\)，其 \(L\) 函数为 \(\zeta\)。此时 \(a=0\)，\(D(u)=\pi^{-u/2}\Gamma(u/2)\)。由式\eqref{n2:eq:completed-zeta-split}，\(\Lambda(u)=D(u)\zeta(u)\) 在 \(u=1,0\) 的留数依次为 \(1,-1\)。因 \(0<\Re s<1\)，围道除 \(w=0\) 外还越过 \(1-s,-s\)。在这两点，式\eqref{n2:eq:dirichlet-afe-contour}被积函数的留数之和除以 \(D(s)\) 为
+\begin{equation}\label{n2:eq:zeta-afe-polar-correction}
+ P(s,x)=\frac{1}{D(s)}
+   \left(\frac{G(1-s)x^{1-s}}{1-s}+\frac{G(s)x^{-s}}s\right).
+\end{equation}
+第二项的正号来自留数 \(-1\) 和分母 \(w=-s\)。因而对 \(\zeta\)，应在式\eqref{n2:eq:dirichlet-smooth-afe}的右端减去 \(P(s,x)\)，两段和中的特征和根数均取 \(1\)。在固定竖带上，分割后的 \(\theta\) 积分仍一致有界，另加的有理项在大高度有界，所以同一移线论证适用。
+
+\begin{example}\label{n2:exm:zeta-afe-poles-center}
+	取 \(s=1/2,\ x=1\)。两个留数各贡献 \(2e^{1/4}/D(1/2)\)，两段和也恰好相同，于是
+	\[
+	 \zeta(1/2)=2\sum_{n\ge1}\frac{V_{1/2}(n)}{\sqrt n}
+	             -\frac{4\pi^{1/4}e^{1/4}}{\Gamma(1/4)}.
+	\]
+	若求模 \(m>1\) 的主特征在中心处的值，须再将这个表达式乘以 \(\prod_{p\mid m}(1-p^{-1/2})\)。这样，权中的导子仍是 \(1\)，模数 \(m\) 通过删去的 Euler 因子进入。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1510 行。
+\subsection{两段和的平衡长度}
+\label{n2:subsec:0506:04}
+
+要决定两段和各保留多少项，先问 \(V_s(y)\) 从多大的 \(y\) 开始衰减。令 \(s=1/2+it\)，以 \(C=q(1+|t|)\) 表示与解析导子同阶的量。沿 \(\Re w=d>0\) 积分时，\(y^{-w}\) 的模为 \(y^{-d}\)。下面证明，把完成因子的比乘上 \(G(w)/w\) 后，其绝对积分为 \(O_d(C^{d/2})\)。这就给出 \(V_s(y)\) 的上界 \(O_d((y/\sqrt C)^{-d})\)。对权积分每作用一次 \(y\,\mathrm d/\mathrm dy\)，被积函数多出因子 \(-w\)，高斯衰减仍允许逐次求导。下面的界对本原特征和高度一致。
+
+\begin{lemma}\label{n2:lem:dirichlet-afe-weight-bounds}
+	设 \(s=1/2+it\)，\(C=q(1+|t|)\)，写 \(E=y\,\mathrm d/\mathrm dy\)。对 \(B>0\)、整数 \(j\ge0\)，有
+	\[
+	  |E^j V_s(y)|\ll_{B,j}(y/\sqrt C)^{-B}
+	      \qquad (y\ge\sqrt C).
+	\]
+	对 \(0<\eta<1/2\)，另有
+	\[
+	  |E^j(V_s(y)-1)|\ll_{\eta,j}(y/\sqrt C)^\eta
+	      \qquad (0<y\le\sqrt C).
+	\]
+\end{lemma}
+\begin{proof}
+	沿 \(w=d+iv\) 积分，先取固定的 \(d> -1/2,\ d\ne0\)。令 \(b=(1/2+a+d)/2>0\)，\(b_0=(1/2+a)/2\)。高度大时用式\eqref{n2:eq:gamma-vertical-abs}。由于 \(\Gamma\) 函数在右半平面内连续且无零点，分子和分母的倒数在各自的高度有界时也都有界。合起来，\(\Gamma\) 商满足
+	\[
+	 \left|\frac{\Gamma(b+i(t+v)/2)}{\Gamma(b_0+it/2)}\right|
+	 \ll_d (1+|t|)^{d/2}
+	         (1+|v|)^{|b-1/2|}e^{\pi|v|/4}.
+	\]
+	事实上，分子的幂因子为 \((1+|t+v|)^{b-1/2}\)，分母的为 \((1+|t|)^{b_0-1/2}\)。\(1+|t+v|\) 与 \(1+|t|\) 的比及倒数都至多为 \(1+|v|\)，两个指数因子之比则至多为 \(e^{\pi|v|/4}\)。这样所得的界也包括 \(v\) 接近 \(-t\) 的部分。又 \(1/|w|\le1/|d|\)。乘上 \((q/\pi)^{w/2}\)、\(y^{-w}\) 和 \(G(w)/w\) 后，除比例因子 \(y^{-d}C^{d/2}=(y/\sqrt C)^{-d}\) 外，被积函数的模由一个与 \(q,t,y\) 无关的可积函数控制。乘上 \(w^j\) 也一样，因为 \(G(w)\) 在竖线上的高斯衰减能吸收任意固定的多项式。
+
+	在式\eqref{n2:eq:dirichlet-afe-weight}中将积分线移到 \(d=B\)，不经过极点，得到第一式。改移到 \(d=-\eta\) 时，\(\Re(s+a+w)>0\) 在所经带内成立，所以不经过 \(\Gamma\) 极点。只在 \(j=0\) 时核 \(1/w\) 留下一个留数 \(1\)；在其余情形，对常数求导本来也给出零。对新竖线使用刚证明的界，即得第二式。两次移线的水平边均由 \(G\) 的高斯衰减控制。
+\end{proof}
+
+第一段权 \(V_s(n/x)\) 对应的长度为 \(N_+=x\sqrt C\)，第二段权 \(V_{1-s}(nx)\) 对应 \(N_-=\sqrt C/x\)，因为第二段用 \(1-s=\bar s\)，其高度为 \(-t\)，所得尺度 \(C\) 相同。此处的长度是权开始衰减的尺度，实际截去多少项还要用\hyperref[n2:subsec:0506:05]{下一小节}的误差界。两者满足 \(N_+N_-=C\)，其较大者在 \(x=1\) 时最小，此时二者等于 \(\sqrt C\)。若计算中要延长第一段，可以取 \(x>1\) 并相应缩短第二段。临界线上 \(D(1-s)=\overline{D(s)}\)，根数模长也为 \(1\)，所以第二段前面的系数对误差估计没有损失。
+
+% 纲要位置：数论计划纲要.md，第 1511 行。
+\subsection{截断误差与中心值计算}
+\label{n2:subsec:0506:05}
+
+\hyperref[n2:subsec:0506:04]{上一小节}已经给出权从什么位置开始衰减。真正计算时，还须决定在该位置之后保留多少项。将剩余项的权分别用衰减界控制，再和 \(n^{-1/2}\) 一起求和，便能预先估计截断造成的误差。
+
+\begin{corollary}\label{n2:cor:dirichlet-afe-cut}
+	设 \(s=1/2+it\)，\(\chi\) 为导子 \(q\ge1\) 的本原特征。取 \(x>0\)，置 \(C=q(1+|t|)\)，\(N_+=x\sqrt C,\ N_-=\sqrt C/x\)。给定 \(M_\pm\ge\max(1,N_\pm)\)。将两段和分别截到 \(n\le M_+\)、\(n\le M_-\)，且在 \(q=1\) 时保留式\eqref{n2:eq:zeta-afe-polar-correction}的修正。对任意 \(B>1/2\)，总误差为
+	\begin{equation}\label{n2:eq:afe-truncation-error}
+	 O_B\!\left(N_+^B M_+^{1/2-B}+N_-^B M_-^{1/2-B}\right).
+	\end{equation}
+	特别地，固定 \(\delta,A>0\)，两段各取 \(n\le\lceil C^{1/2+\delta}\rceil\) 且 \(x=1\)，误差为 \(O_{A,\delta}(C^{-A})\)。
+\end{corollary}
+\begin{proof}
+	用 \(|\chi(n)|\le1\) 和\cref{n2:lem:dirichlet-afe-weight-bounds}，第一段舍去的尾和的模至多为常数倍的
+	\[
+	 N_+^B\sum_{n>M_+} n^{-1/2-B}\ll_B N_+^B M_+^{1/2-B}.
+	\]
+	最后一步用积分比较及 \(M_+\ge1\)。第二段同样估计，其前因子的模长为 \(1\)。平衡时式\eqref{n2:eq:afe-truncation-error}的 \(C\) 指数至多为 \(1/4+\delta(1/2-B)\)，取 \(B>1/2+(A+1/4)/\delta\) 即可。
+\end{proof}
+
+在中心点 \(s=1/2\)，还可以给出一种便于计算的权。在围道积分中将 \(G(w)=e^{w^2}\) 改为 \(G(w)=1\)。当 \(q=1\) 时，在修正项中也作相同的改动。固定 \(q\)，式\eqref{n2:eq:dirichlet-l-strip-polynomial}给出 \(L(1/2+w,\chi)\) 在所经竖带内大高度处的多项式界，而 \(\Gamma\) 因子在该带内一致指数衰减，所以水平积分仍趋于零，两条竖线上的积分均绝对收敛。令 \(h=(1/2+a)/2\)，写
+\[
+ Q(h,z)=\frac{1}{\Gamma(h)}\int_z^\infty e^{-u}u^{h-1}\,\mathrm du
+     \qquad (h,z>0).
+\]
+当 \(\Re w>0\) 时，交换 \(u,y\) 的积分后得到
+\[
+ \int_0^\infty Q(h,\pi y^2/q)y^{w-1}\,\mathrm dy
+    =\frac{(q/\pi)^{w/2}\Gamma(h+w/2)}{w\Gamma(h)}.
+\]
+这里内层 \(y\) 的范围为 \(0<y<\sqrt{qu/\pi}\)，绝对收敛由 \(\Re w>0\) 和指数尾保证。Mellin 反演表明，取 \(G=1\) 得到的中心权恰为 \(Q(h,\pi y^2/q)\)。确实，对正的反演线实部 \(d\)，\(e^{dv}Q(h,\pi e^{2v}/q)\) 在 \(v\to-\infty\) 时按 \(e^{dv}\) 衰减，而在另一端超指数衰减。写 \(z=\pi e^{2v}/q\)，则 \(\mathrm dQ(h,z)/\mathrm dv=-2z^he^{-z}/\Gamma(h)\)，继续求导只会给 \(z^he^{-z}\) 乘上 \(z\) 的多项式。因此 \(e^{dv}Q(h,z)\) 的各阶导数也有上述衰减，满足\cref{n2:thm:mellin-inversion}的条件。
+
+\begin{example}\label{n2:exm:beta-center-afe}
+	回到节首的中心值，取模 \(4\) 的非主特征 \(\chi\)，它在 \(1,3\) 上分别取 \(1,-1\)。它是奇本原特征，\(\tau(\chi)=i-(-i)=2i\)，故 \(\varepsilon_\chi=1\)。在 \(s=1/2\) 处取 \(G=1\) 和 \(x=1\)。因为 \(\bar\chi=\chi\) 且 \(1-s=s\)，两段和相同，得到
+	\[
+	  L(1/2,\chi)=2\sum_{m\ge0}\frac{(-1)^m}{\sqrt{2m+1}}\,
+	            Q\!\left(\tfrac34,\frac{\pi(2m+1)^2}{4}\right).
+	\]
+	\(Q(h,z)\) 对 \(z\) 严格递减并趋于零，于是保留 \(n=1,3\) 后，所得近似值
+	\[
+	  2Q(3/4,\pi/4)-\frac{2}{\sqrt3}Q(3/4,9\pi/4)
+	       =0.66769145617\ldots
+	\]
+	小于中心值，两者之差至多为下一项 \(2Q(3/4,25\pi/4)/\sqrt5\)。在 \(u\ge z\) 上有 \(u^{-1/4}\le z^{-1/4}\)，且
+	\(\Gamma(3/4)>\int_0^1(1-u)u^{-1/4}\,\mathrm du=16/21\)。
+	故取 \(z=25\pi/4\)，下一项至多为 \(2z^{-1/4}e^{-z}\cdot21/(16\sqrt5)<2\cdot10^{-9}\)。
+
+	上述两项的小数可由有限和复算。写 \(h=3/4\)，记 \(J(z)=\int_0^z u^{h-1}e^{-u}\,\mathrm du\)。由指数函数的 Taylor 余项，对 \(0<z\le32\) 有
+	\[
+	 \left|J(z)-z^h\sum_{k=0}^{128}\frac{(-z)^k}{k!\,(h+k)}\right|
+	    \le\frac{z^{h+129}}{129!\,(h+129)}<4\cdot10^{-25}.
+	\]
+	又 \(0<\Gamma(h)-J(32)\le32^{-1/4}e^{-32}<6\cdot10^{-15}\)。用上面的有限和分别近似 \(J(z)\) 和 \(J(32)\)，再以后一项代替 \(\Gamma(h)\)。因 \(0<J(z)\le\Gamma(h)\) 且 \(\Gamma(h)>16/21\)，这样算出的 \(Q(h,z)=1-J(z)/\Gamma(h)\) 的误差小于 \(8\cdot10^{-15}\)。取 \(z=\pi/4,9\pi/4\)，可知两项近似值因这些截断而产生的误差小于 \(3\cdot10^{-14}\)。当 \(z=32\) 时，仅 \(k=32\) 对应的项 \(32^{h+32}/(32!\,(h+32))\) 就大于 \(10^{12}\)，而 \(J(32)\) 约为 \(1.23\)。为减少正负项相消造成的精度损失，可先用分数精确求出 \(\sum_{k=0}^{128}(-32)^k/(k!\,(h+k))\)，最后再乘以 \(32^h\)。
+\end{example}

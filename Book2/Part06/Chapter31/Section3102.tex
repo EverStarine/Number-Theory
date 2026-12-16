@@ -1,0 +1,156 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2550 至 2557 行。
+
+\section{Petersson 迹公式}
+\label{n2:sec:3102}
+
+\hyperref[n2:sec:3101]{上一节}按矩阵陪集计算了 \(P_m\) 的第 \(n\) 个 Fourier 系数。现在换用尖点空间的一组正交基。由内积公式，\(P_m\) 在基向量 \(f\) 上的投影系数正比于 \(\overline{a_f(m)}/\|f\|^2\)。再取投影的第 \(n\) 个 Fourier 系数，就会乘上 \(a_f(n)\)。将各个投影的贡献相加，便得到系数乘积的加权和。与上一节的结果比较，就能用 Kloosterman 和及 Bessel 函数组成的级数来计算它。
+
+\subsection{Poincaré 级数的正交展开}
+\label{n2:subsec:3102:01}
+
+仍取正整数 \(N\)、偶数 \(k\ge4\) 和平凡特征。设 \(\mathcal B\) 是有限维空间 \(S_k(\Gamma_0(N))\) 的一组正交基。沿用\hyperref[n2:sec:3101]{上一节}的 Petersson 内积，积分取遍 \(\Gamma_0(N)\backslash\mathbb H\)，面积元为 \(\mathrm dx\,\mathrm dy/y^2\)，没有除以群指数。该内积对第一变量线性。记 \(\|f\|^2=\langle f,f\rangle\)，由正交展开得
+\[
+ P_m=\sum_{f\in\mathcal B}\frac{\langle P_m,f\rangle}{\|f\|^2}f .
+\]
+式~\eqref{n2:eq:3101:pair} 算出的是 \(\langle f,P_m\rangle\)，因而展开系数中出现的是 \(\overline{a_f(m)}\)。取上述有限和的第 \(n\) 个 Fourier 系数，得到
+\begin{equation}\label{n2:eq:3102:spectral}
+ a_{P_m}(n)=\frac{\Gamma(k-1)}{(4\pi m)^{k-1}}
+       \sum_{f\in\mathcal B}\frac{\overline{a_f(m)}\,a_f(n)}{\|f\|^2}.
+\end{equation}
+每个基向量都可独立改乘一个非零复数。若把 \(f\) 换成 \(\lambda f\)，分子和分母都乘以 \(|\lambda|^2\)，商仍然相同。更一般地，换一组正交基也得到同一个 \(a_{P_m}(n)\)。
+
+\subsection{系数平均的归一化}
+\label{n2:subsec:3102:02}
+
+式~\eqref{n2:eq:3102:spectral} 中和式前的系数只依赖于权和下标 \(m\)，而\hyperref[n2:sec:3101]{上节}的 Bessel 项还带有因子 \((n/m)^{(k-1)/2}\)。为了使分母只含 \(\sqrt{mn}\) 而不再单独依赖 \(m\)，将 \(a_{P_m}(n)\) 乘以 \((m/n)^{(k-1)/2}\)，记
+\begin{equation}\label{n2:eq:3102:kernel}
+ \begin{aligned}
+ D_{k,N}(m,n)
+    &:=\left(\frac mn\right)^{(k-1)/2}a_{P_m}(n)\\
+    &=\frac{\Gamma(k-1)}{(4\pi\sqrt{mn})^{k-1}}
+         \sum_{f\in\mathcal B}\frac{\overline{a_f(m)}\,a_f(n)}{\|f\|^2}.
+ \end{aligned}
+\end{equation}
+\symidx{\(D_{k,N}(m,n)\)：全纯尖点形式的 Petersson 系数平均}
+取 \(m=n\) 时，式中的每项都是非负实数。几何一侧，恒等陪集贡献 \(e(mz)\)，只有取第 \(m\) 个系数时才留下 \(1\)。因此它在新公式中的贡献仍为 \(\delta_{mn}\)。其余陪集在 \(m=n\) 时也可能有贡献，故 \(D_{k,N}(m,m)\) 一般还含有一个修正项。
+
+\subsection{迹公式的几何展开}
+\label{n2:subsec:3102:03}
+
+\begin{theorem}[Petersson]\label{n2:thm:3102:petersson}
+ 设 \(N,m,n\) 是正整数，\(k\ge4\) 为偶数。在平凡特征的空间 \(S_k(\Gamma_0(N))\) 上，式~\eqref{n2:eq:3102:kernel} 中的平均满足
+ \begin{equation}\label{n2:eq:3102:petersson}
+ D_{k,N}(m,n)=\delta_{mn}
+       +2\pi i^{-k}\sum_{\substack{c>0\\ N\mid c}}
+           \frac{S(m,n;c)}{c}\,
+           J_{k-1}\!\left(\frac{4\pi\sqrt{mn}}{c}\right).
+ \end{equation}
+ 其中 \(S(m,n;c)\) 为\cref{n2:def:kloosterman-sum}中的经典 Kloosterman 和，\(J_{k-1}\) 为第一类 Bessel 函数。右侧按 \(c\) 求和的级数绝对收敛。
+\end{theorem}
+\begin{proof}
+ 将式~\eqref{n2:eq:3101:coeff} 代入式~\eqref{n2:eq:3102:kernel} 的第一行。非恒等陪集项的两个幂因子恰好相消。恒等项只有在 \(m=n\) 时才非零，这时所乘的因子等于一。两部分相加即得公式。为检查收敛性，固定 \(m,n\)，从 \(J_{k-1}\) 在原点的幂级数得 \(J_{k-1}(x)=O_k(x^{k-1})\)（\(0\le x\le1\)）。对充分大的 \(c\)，再用 \(|S(m,n;c)|\le c\)，可将该项的绝对值控制在 \(O_{k,m,n}(c^{1-k})\) 以内。这些上界之和有限。
+\end{proof}
+
+这条恒等式称为\term[Peterssongongshi]{Petersson 迹公式}[Petersson trace formula]。模数条件 \(N\mid c\) 来自群中矩阵的左下角。对于每个这样的 \(c\)，将定义 \(S(m,n;c)\) 中的单位换成它的逆元，便可交换 \(m,n\)；换成它的负数，则把各个指数项换成共轭项。因此 \(S(m,n;c)\) 是实数，且关于 \(m,n\) 对称。又因 \(i^{-k}=(-1)^{k/2}\)，几何一侧逐项为实数。这也给出了左侧这个系数平均的实对称性。
+
+\subsection{几何余项的统一估计}
+\label{n2:subsec:3102:04}
+
+若要让下标或层随问题变化，刚才依赖于 \(m,n\) 的尾项估计还不够明确。以下估计对 Bessel 函数的所有非负实自变量同时成立。对整数 \(r\ge1\)，有
+\begin{equation}\label{n2:eq:3102:bessel-bound}
+ |J_r(x)|\le\frac{(x/2)^r}{\Gamma(r+1)}\qquad(x\ge0).
+\end{equation}
+事实上，第一类 Bessel 函数有积分表示
+\[
+ J_r(x)=\frac{(x/2)^r}{\sqrt{\pi}\,\Gamma(r+\tfrac12)}
+            \int_{-1}^1 e^{ixt}(1-t^2)^{r-1/2}\,\mathrm dt.
+\]
+为验证等式，把指数函数按 \(t\) 展开。级数在积分区间上一致绝对收敛，奇次项的积分为零。偶次项中令 \(u=t^2\)，就得到
+\[
+ \int_{-1}^1 t^{2j}(1-t^2)^{r-1/2}\,\mathrm dt
+    =\frac{\Gamma(j+\tfrac12)\Gamma(r+\tfrac12)}{\Gamma(j+r+1)}.
+\]
+代入 \(\Gamma(j+\tfrac12)/(2j)!=\sqrt\pi/(4^j j!)\)，所得级数正是 \(J_r(x)\) 的定义级数。取绝对值时可把积分中的 \(|e^{ixt}|\) 换成 \(1\)；再用 \(j=0\) 的积分值，即得式~\eqref{n2:eq:3102:bessel-bound}。
+
+\begin{corollary}\label{n2:cor:3102:error}
+ 设 \(N,m,n\) 都是正整数，\(k\ge4\) 为偶数。几何一侧满足
+ \begin{equation}\label{n2:eq:3102:error}
+ |D_{k,N}(m,n)-\delta_{mn}|
+   \le C_k\left(\frac{\sqrt{mn}}{N}\right)^{k-1},
+ \qquad C_k=\frac{2\pi(2\pi)^{k-1}\zeta(k-1)}{\Gamma(k)}.
+ \end{equation}
+\end{corollary}
+\begin{proof}
+ 写 \(c=N\ell\)。用 \(|S(m,n;c)|\le c\) 和式~\eqref{n2:eq:3102:bessel-bound} 分别估计同一项中的两因子，再对 \(\ell\) 求和，可得上界
+ \[
+ \frac{2\pi}{\Gamma(k)}
+ \left(\frac{2\pi\sqrt{mn}}{N}\right)^{k-1}
+       \sum_{\ell\ge1}\ell^{1-k}.
+ \]
+最后的级数等于 \(\zeta(k-1)\)。若在 Petersson 公式中只保留 \(\ell\le L\) 的非恒等陪集项，其中 \(L\ge1\) 为整数，则把上界中的级数换成 \(\sum_{\ell>L}\ell^{1-k}\le L^{2-k}/(k-2)\)，就得到截断误差的上界。
+\end{proof}
+
+对于有限个 \(m,n\)，现在可以交换下标求和与模数求和。对于无穷多个下标，还须把每项的上界和所给系数一起求和；例如，若 \(b_m,d_n\) 各自满足 \(\sum_{m\ge1}|b_m|m^{(k-1)/2}<\infty\)、\(\sum_{n\ge1}|d_n|n^{(k-1)/2}<\infty\)，这两个级数与 \(\sum_{\ell\ge1}\ell^{1-k}\) 的乘积有限，因而可任意交换相应的三重求和次序。
+
+\subsection{Fourier 系数的调和平均}
+\label{n2:subsec:3102:05}
+
+对 \(f\in\mathcal B\)，写 \(\lambda_f(n)=a_f(n)n^{-(k-1)/2}\)，取权重
+\[
+ w_f=\frac{\Gamma(k-1)}{(4\pi)^{k-1}\|f\|^2}.
+\]
+于是 \(D_{k,N}(m,n)=\sum_fw_f\overline{\lambda_f(m)}\lambda_f(n)\)。在 \(k,m,n\) 固定而 \(N\) 趋于无穷时，式~\eqref{n2:eq:3102:error} 表明这个平均在 \(m=n\) 时趋于 \(1\)，在 \(m\ne n\) 时趋于 \(0\)。这里遍历同一层的全部基向量，并按范数平方的倒数定权，这样得到的加权和称为 Fourier 系数的\term[tiaohepingjun]{调和平均}[harmonic average]。
+
+\begin{example}\label{n2:exm:3102:first-coefficient}
+ 在权 \(4\)、层 \(11\) 取 \(m=n=1\)。能否仅凭系数平均断定存在首项非零的尖点形式？将这些数值代入式~\eqref{n2:eq:3102:error}，得
+ \[
+ |D_{4,11}(1,1)-1|
+ \le \frac{(2\pi)^4\zeta(3)}{6\cdot 11^3}<\frac14 .
+ \]
+ 最后一步可用 \(\pi<22/7\) 以及 \(\zeta(3)\le1+2^{-3}+\int_2^\infty t^{-3}\,\mathrm dt=5/4\) 核算。于是 \(D_{4,11}(1,1)>3/4\)。若每个基向量的首项都为零，则按式~\eqref{n2:eq:3102:kernel} 此平均应等于零，故至少存在一个 \(a_f(1)\ne0\) 的尖点形式。
+\end{example}
+
+\subsection{权二的 Petersson 公式}
+\label{n2:subsec:3102:06}
+
+权为二时，按底行估计 Poincaré 级数会遇到发散级数 \(\sum_{N\mid c,\ c>0}c^{-1}\)。但取 Fourier 系数时，同一模数的各项能合成 Kloosterman 和，借助 Weil 界便能对模数求和。要说明所得系数仍来自全纯尖点形式，先在级数中引入一个使它绝对收敛的参数，最后再令这个参数趋于零。
+
+\ProseParagraphBreak
+
+仍取 \(\Gamma=\Gamma_0(N)\) 和正整数 \(m\)。对 \(\Re s>0\) 定义
+\[
+ P_m(z,s)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
+  (\Im\gamma z)^s j(\gamma,z)^{-2}e(m\gamma z).
+\]
+因 \((\Im\gamma z)^s=y^s|cz+d|^{-2s}\)，这里估计底行和时的指数变为 \(2+2\Re s>2\)。故级数在上半平面的每个紧集上绝对一致收敛。按 Jorgenson 与 O'Sullivan 的记号，令 \(V(z,s)=P_m(z,s)\)，再引入权零级数
+\[
+ U(z,w)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
+            (\Im\gamma z)^w e(m\gamma z),\qquad \Re w>1 .
+\]
+将 \(\partial_z=(\partial_x-i\partial_y)/2\) 作用到 \(U\) 的各项，利用 \(\partial_z(\gamma z)=j(\gamma,z)^{-2}\)，得到
+\[
+ (1+s)V(z,s)=2i\partial_z U(z,1+s)+4\pi m V(z,1+s).
+\]
+在 \(s=0\) 附近，右边第二项的级数仍绝对收敛。第一项在这里有全纯延拓，且当 \(s\to0\) 时在 \(z\) 的紧集上一致收敛。因此 \(V(z,s)\) 在 \(s=0\) 处正则，其值为
+\[
+ P_m(z,0)=2i\partial_z U(z,1)+4\pi m V(z,1).
+\]
+按下引定理，这个极限是权二全纯尖点形式，且对每个 \(f\in S_2(\Gamma)\) 有
+\[
+ \langle f,P_m(\,\cdot\,,0)\rangle=\frac{a_f(m)}{4\pi m}.
+\]
+ 这里的无穷远尖点宽度为一，内积的面积元仍为 \(\mathrm dx\,\mathrm dy/y^2\)。延拓和配对公式采用\cite[第~62--64~页，式~(3.1)、定理~3.1--3.2；第~90--91~页，式~(8.18)--(8.20)]{Jorgenson-OSullivan-WeightTwo}。
+
+\ProseParagraphBreak
+
+下面检验能否在每个模数的 Fourier 积分内取 \(s\downarrow0\) 的极限，并将各模数的极限相加。固定正整数 \(n\) 和高度 \(y>0\)，将 \(P_m(x+iy,s)e(-nx)\) 在 \(0\le x\le1\) 上积分。恒等陪集贡献 \(y^se^{-2\pi my}\delta_{mn}\)。对 \(c>0\) 用\hyperref[n2:sec:3101]{上节}的换元，令 \(w=t+iy\)，得到该模数的贡献
+\[
+ y^s c^{-2-2s}S(m,n;c)
+       \int_{\mathbb R}\frac{e(-nt-m/(c^2w))}{w^2|w|^{2s}}\,\mathrm dt .
+\]
+当 \(0<s\le1/2\) 时，\(\Im(-m/(c^2w))\ge0\)，故分子的模至多为一。被积函数的绝对值由 \(C_y/(1+t^2)\) 控制，其中 \(C_y\) 与 \(c,s\) 无关。由\cref{n2:thm:kloosterman-weil}，\(|S(m,n;c)|\le \tau(c)(m,n,c)^{1/2}c^{1/2}\)，其中 \(\tau(c)\) 为正因子个数。每个模数的贡献在绝对值下遂有共同上界
+\[
+ C'_y (m,n)^{1/2}\tau(c)c^{-3/2}.
+\]
+由于 \(\sum_{c\ge1}\tau(c)c^{-3/2}=\sum_{a,b\ge1}(ab)^{-3/2}=\zeta(3/2)^2\)，由支配收敛定理，可以先在每个积分内取极限，再对各模数的极限求和。左边由紧集上的收敛得到 \(e^{-2\pi ny}a_{P_m(\cdot,0)}(n)\)。右边乘回 \(e^{2\pi ny}\) 后，各积分正是式~\eqref{n2:eq:3101:horizontal} 中取 \(k=2\) 的水平积分；这时 \(|t+iy|^{-2}\) 在实线上仍可积，\hyperref[n2:sec:3101]{上节}将积分展开成 \(J_1\) 的计算照样成立。最后用权二的配对恒等式作正交展开，就证明了式~\eqref{n2:eq:3102:petersson} 在 \(k=2\) 时也成立。在本节的平凡特征条件下，\(-I\) 则使奇数权的模形式恒为零。

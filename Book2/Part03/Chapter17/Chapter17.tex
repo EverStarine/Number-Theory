@@ -1,0 +1,164 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1951 行。
+
+\OptionalChapter{有界素数簇的多维筛法}{n2:ch:17}
+\BookChapterNumber{n2:ch:17}
+
+\begin{chapterabstract}
+ 给定正整数 \(r\)，能否选定一个只依赖于 \(r\) 的长度 \(D\)，使得对无穷多个正整数 \(n\)，区间 \([n,n+D]\) 都含有至少 \(r+1\) 个素数？本章预选区间内的若干位置，每次考察有限多个平移，给它们赋予非负的筛权。若所选位置上素数个数的加权平均超过 \(r\)，就有一次平移使至少 \(r+1\) 个位置取到素数。把约数和的平方用作筛权，展开后在等差数列中数整数，便可估计总权重。再用\hyperref[n2:ch:16]{上一章}的平均分布定理，估计指定位置取素数时的权重之和。由此得到的加权平均渐近式中出现了单纯形上的一个积分商。只要预选的位置足够多，选好测试函数就能使积分商超过所需的阈值。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 检验一组移位的可容许性，求出预筛后允许的剩余类。
+ \item 展开多维约数权，说明指定位置取素数时各同余条件的密度怎样改变。
+ \item 在单纯形上沿坐标方向积分，构造使变分商超过给定阈值的测试函数。
+ \item 由加权平均中的严格不等式推出连续素数的间隔上界，辨认无条件间隔界与依赖分布猜想的间隔界。
+ \end{itemize}
+\end{learninggoals}
+
+双生素数猜想断言有无穷多对相差 \(2\) 的素数。把 \(2\) 换成某个待定的上界，能否证明有无穷多对相邻素数的间距不超过它？换句话说，能否找到一个固定长度，使含有至少两个素数的区间在任意远处出现？如果再要求区间里至少有三个素数，结论还成立吗？
+
+\ProseParagraphBreak
+
+例如，长度为 \(6\) 的区间 \([5,11]\) 含有 \(5,7,11\)，向右平移 \(6\) 得到的 \([11,17]\) 也含有三个素数 \(11,13,17\)。同样长的 \([23,29]\) 却只含有 \(23,29\)。有限范围内找到几个例子以后，怎样才能找到起点任意大、又都含有至少三个素数的等长区间？为此可以把区间取得比 \(6\) 长得多，但长度一经选定，就不能再随起点增大。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:15}曾筛去使 \(p+2\) 含有小素因子的素数 \(p\)，\chapref{n2:ch:16}用模数平均估计证明了有无穷多个素数 \(p\) 使 \(p+2\) 的素因子个数有界。现在以寻找三个素数为例。先在区间里选 \(k\) 个位置，平移时保留这些位置的相对距离，每次只数落在所选位置上的素数。对有限多个平移，分别赋予非负权，且至少有一次权重为正。如果每次平移在所选位置上都至多有两个素数，加权平均也至多为 \(2\)。因此，设计筛权的目标是让加权平均严格超过 \(2\)。哪些位置组合会使每次平移中都至少有一项被同一个小素数整除？
+
+\input{Part03/Chapter17/Section1701}
+\input{Part03/Chapter17/Section1702}
+\input{Part03/Chapter17/Section1703}
+\input{Part03/Chapter17/Section1704}
+
+\begin{chaptersummary}
+ 固定可容许元组，取预筛模数 \(W\)，让所有非零移位差的素因子都整除 \(W\)。用中国剩余定理选定一个起点类，使各位置都与 \(W\) 互素。其余每个素数至多整除同一次平移中的一项。把各位置的约数分别记下，用约数和的平方给平移赋权。展开后每项带有两组约数，各组的乘积都至多为 \(R\)。算上 \(W\)，所用模数至多为 \(WR^2\)。为使这些模数都落在平均分布估计的范围内，本章把 \(R\) 取为 \(X\) 的一个幂，指数略小于分布指数的一半。
+
+ \ProseParagraphBreak
+
+ 求素数个数的加权平均时，分母是所有平移的总权。分子先对每个位置计算该处取到素数的平移总权，再对各位置求和。对充分大的 \(X\)，若第 \(j\) 项是素数，它就大于 \(R\)，这一位置的约数只能取 \(1\)。因此在分子中少对第 \(j\) 个坐标作一次微分，保留了沿这个方向对测试函数的积分。
+
+ \ProseParagraphBreak
+
+ 由 Bombieri--Vinogradov 定理，分布指数可无条件取为 \(1/2\)，即式~\eqref{n2:eq:multisieve-level}对每个固定的 \(0<\sigma<1/2\) 都成立。为了数出至少 \(r+1\) 个素数，可以先增加移位个数，使测试函数的积分商超过 \(4r\)。选定元组以后，把平移推到任意远处，所得区间的长度始终是元组的直径。若假设 Elliott--Halberstam 猜想，分布指数可取 \(1\)，找两个素数所需的积分商便降到严格大于 \(2\)。本章五维多项式的积分商已超过这个阈值，平滑后仍有余量。在上述猜想下，配上直径为 \(12\) 的可容许五元组，便得到无穷多对相差至多 \(12\) 的相邻素数。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:cluster-minimal-triple}
+ 求可容许整数三元组的最小直径。经整体平移把最小移位取为 \(0\)，列出达到这个直径的全部三元组。
+\end{exercise}
+\begin{solution}
+ 三个移位模 \(2\) 只能占一个剩余类。既然最小移位为 \(0\)，另外两个也是偶数。直径小于 \(6\) 时，另外两个只能是 \(2,4\)，但 \(0,2,4\) 占满了模 \(3\) 的三个剩余类。直径取 \(6\) 时，最大移位是 \(6\)，中间只能取 \(2\) 或 \(4\)。所得两组模 \(2\) 都只占一类，模 \(3\) 都只占两类。三个位置又不可能占满模 \(p>3\) 的剩余类。因此最小直径为 \(6\)，达到最小值的有 \(\{0,2,6\}\) 和 \(\{0,4,6\}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-scale-series}
+ 设 \(\mathcal H\) 可容许，\(g\) 为正整数。求奇异级数之比 \(\mathfrak S(g\mathcal H)/\mathfrak S(\mathcal H)\)，并比较 \(\{0,2\}\) 与 \(\{0,6\}\) 的奇异级数。
+\end{exercise}
+\begin{solution}
+ 若 \(p\nmid g\)，乘 \(g\) 是模 \(p\) 的双射，故两组移位占的类数相等。若 \(p\mid g\)，新元组只占 \(0\) 这一类。于是 \(g\mathcal H\) 也可容许，逐个约去相同的因子，得到
+ \[
+ \frac{\mathfrak S(g\mathcal H)}{\mathfrak S(\mathcal H)}
+       =\prod_{p\mid g}\frac{1-1/p}{1-\nu_p(\mathcal H)/p}.
+ \]
+ 在所给例子中只需取 \(g=3\)，原来在模 \(3\) 下有两个不同的移位，故新奇异级数是原来的两倍。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-pre-sieve}
+ 取 \(\mathcal H=\{0,2,6\}\) 和 \(W=210\)。模 \(W\) 有几个类能让同一次平移中的三个数都与 \(W\) 互素？举出一个，并找出这个类中的一个 \(n>0\)，使 \(n+6\) 是合数。
+\end{exercise}
+\begin{solution}
+ 将三个移位取负号，得到禁类 \(0,-2,-6\)。模 \(2,3,5,7\) 时，互不相同的禁类数依次为 \(1,2,3,3\)。由中国剩余定理可知，模 \(210\) 有 \((2-1)(3-2)(5-3)(7-3)=8\) 个允许类。\(n=11\) 时，三个数是 \(11,13,17\)，均与 \(210\) 互素，所以 \(11\bmod 210\) 是其中一类。在这一类中写 \(n=11+210t\)。因为 \(210\equiv1\bmod11\)，要使 \(11\mid n+6\)，只需令 \(6+t\equiv0\bmod11\)。取 \(t=5\)，得 \(n=1061\)，此时 \(n+6=1067=11\cdot97\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-lcm-crt}
+ 取移位 \((0,2)\)、预筛模数 \(W=30\) 和允许类 \(b=11\)。暂不限制约数乘积的大小，只考察平方展开中一项的同余条件。取 \(\mathbf d=(7,11)\)、\(\mathbf e=(13,11)\)。求这项选出的 \(n\) 的剩余类。若改取 \(\mathbf e=(13,7)\)，还有解吗？
+\end{exercise}
+\begin{solution}
+ 第一组要求 \(n\equiv11\bmod30,\ n\equiv0\bmod91,\ n\equiv9\bmod11\)。写 \(n=91u\)。第一式给出 \(u\equiv11\bmod30\)，第三式给出 \(3u\equiv9\bmod11\)，即 \(u\equiv3\bmod11\)。代入 \(u=11+30v\) 得 \(8v\equiv3\bmod11\)，所以 \(v\equiv10\bmod11\)。取 \(u=311\) 得 \(n\equiv28301\bmod30030\)，模数为 \(30\cdot91\cdot11\)。第二组要求 \(7\) 同时整除 \(n\) 与 \(n+2\)，因 \(7\nmid2\) 而无解。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-primitive-at-face}
+ 在 \(\Delta_k\) 内取常数函数 \(F=1\)，向外取零。求式~\eqref{n2:eq:multisieve-square}中 \(G\) 的显式公式。当第 \(j\) 个位置取到大于 \(R\) 的素数时，筛权中有贡献的项都满足 \(d_j=1\)。再求 \(G\) 在 \(t_j=0\) 的限制对其余 \(k-1\) 个变量的混合导数。
+\end{exercise}
+\begin{solution}
+ 当 \(\mathbf t\ge0\) 时，令 \(u_i=t_i+v_i\)。原积分域 \(u_i\ge t_i,\ \sum_i u_i\le1\) 化为 \(v_i\ge0,\ \sum_i v_i\le1-\sum_i t_i\)。右端为负时积分域为空，否则取这个单纯形的体积，得 \(G(\mathbf t)=(1-\sum_i t_i)_+^k/k!\)，其中 \(v_+=\max(v,0)\)。置 \(t_j=0\)，对其余每个坐标求一次偏导。因 \(v_+^k\) 有连续的 \(k-1\) 阶导数，在 \(\sum_{i\ne j}t_i=1\) 处也得到同一公式
+ \[
+  \partial_{[k]\setminus\{j\}}G_j=(-1)^{k-1}\left(1-\sum_{i\ne j}t_i\right)_+ .
+ \]
+ 这里在坐标为零处从非负的一侧求导。所得导数的平方即计算 \(J_k^{(j)}\) 时所用的截线长度的平方。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-modulus-multiplicity}
+ 设预筛和移位如\secref{n2:sec:1702}，\(q/W\) 是由 \(s\) 个不同的大素数组成的乘积，且与 \(W\) 互素。先放开约数大小的限制，求平方展开中使 \(W\prod_i[d_i,e_i]=q\) 且各个最小公倍数两两互素的有序配置数。在指定第 \(j\) 个位置为大素数、并要求 \(d_j=e_j=1\) 时，答案如何变化？
+\end{exercise}
+\begin{solution}
+ \(q/W\) 的每个素数要选一个坐标，并在该坐标上选择只整除 \(d_i\)、只整除 \(e_i\) 或二者都整除。这些约数都是无平方数，所以选定哪些约数被该素数整除后，它在这些约数中各只出现一次，按素数独立选择给出 \((3k)^s\) 种。后一种情形去掉坐标 \(j\)，答案为 \((3(k-1))^s\)。例如 \(k=3,s=2\) 时两个数分别为 \(81,36\)。恢复乘积截断后配置数不会增加，故在估计余项时可用上述数目作上界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-radial-family}
+ 设整数 \(k\ge2\)。对整数 \(a\ge0\)，令 \(F_a(\mathbf t)=(1-\sum_i t_i)^a\) 于 \(\Delta_k\)，向外取零。求 \(\mathcal Q_k(F_a)\)，并证明这一族测试函数总给出小于 \(4\) 的商。能否找到同时趋于无穷的 \(a,k\)，使商趋于 \(4\)？
+\end{exercise}
+\begin{solution}
+ 单纯形矩公式给出 \(I_k(F_a)=(2a)!/(2a+k)!\)。固定其余坐标之和 \(s\)，内层积分是 \((1-s)^{a+1}/(a+1)\)，故
+ \[
+  J_k^{(i)}(F_a)=\frac{(2a+2)!}{(a+1)^2(2a+k+1)!},
+  \qquad
+  \mathcal Q_k(F_a)=\frac{2k(2a+1)}{(a+1)(2a+k+1)} .
+ \]
+ 右端是 \(2(2a+1)/(a+1)\) 与 \(k/(2a+k+1)\) 的乘积，前者小于 \(4\)，后者小于 \(1\)。取 \(a\ge2,\ k=a^2\) 并让 \(a\) 趋于无穷，两因子分别趋于 \(4,1\)。因此这族函数的商可以任意接近 \(4\)，但始终小于 \(4\)。用无条件可取的分布指数 \(1/2\) 时，要用本章判据找到两个素数，所需的商须严格大于 \(4\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-contract}
+ 对支撑于 \(\Delta_k\) 的非零实函数 \(F\in L^2\)，取 \(0<c<1\)，置 \(F_c(\mathbf t)=F(\mathbf t/c)\)，将 \(F\) 在单纯形外视为零。用 \(I_k(F),J_k^{(i)}(F)\) 表示 \(I_k(F_c),J_k^{(i)}(F_c)\)，求新函数的变分商，并说明当一个测试函数略微越过所需的阈值时，怎样在斜面 \(\sum t_i=1\) 前留出空隙。
+\end{exercise}
+\begin{solution}
+ 在 \(k\) 重积分中令 \(\mathbf t=c\mathbf v\)，得 \(I_k(F_c)=c^k I_k(F)\)。在 \(J_k^{(i)}\) 中，内层坐标缩放贡献 \(c\)，平方产生 \(c^2\)，余下坐标贡献 \(c^{k-1}\)，故 \(J_k^{(i)}(F_c)=c^{k+1}J_k^{(i)}(F)\)。商变为 \(c\mathcal Q_k(F)\)。若 \(\mathcal Q_k(F)>T>0\)，可取 \(T/\mathcal Q_k(F)<c<1\)。这时支集满足 \(\sum t_i\le c\)，而商仍大于 \(T\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-positive-margin}
+ 使用五维算例在平滑前所得的商 \(1417255/708216\)。在 \(\vartheta=1\) 时，哪些 \(\varepsilon>0\) 能使 \((1/2-\varepsilon)\mathcal Q_5(F)>1\)？取 \(\varepsilon=10^{-4}\) 时，可否先固定它再平滑？同一个商能否用 \(\vartheta=1/2\) 得到相同结论？
+\end{exercise}
+\begin{solution}
+ 把不等式除以正数 \(\mathcal Q_5(F)\)，可得
+ \[
+      0<\varepsilon<\frac12-\frac{708216}{1417255}
+                     =\frac{823}{2834510}.
+ \]
+ \(10^{-4}\) 在这个开区间内，故在 \(L^2\) 中作充分小的平滑扰动仍可保持严格不等式。改用 \(\vartheta=1/2\) 后，即使把截断指数取到极限 \(1/4\)，也只有 \(1417255/(4\cdot708216)<1\)。这个五维函数在该分布范围内不能给出两个素数的保证。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:cluster-repeated-differences}
+ 固定正整数 \(g\)。证明存在 \(g\) 的一个正整数倍 \(d_g\)，使有无穷多个素数 \(p\) 满足 \(p+d_g\) 也是素数。
+\end{exercise}
+\begin{solution}
+ 取 \(k\) 使 \(M_k>4\)，令 \(P\) 为不超过 \(k\) 的所有素数之积。元组 \(\{0,gP,2gP,\ldots,(k-1)gP\}\) 模每个不超过 \(k\) 的素数都只占一个类，模大于 \(k\) 的素数又至多占 \(k\) 个类，所以它可容许。用无条件判据得到无穷多次平移，每次至少有两个位置取素数。可选的位置对只有有限种，因此有一对固定的下标 \(i<j\)，所对应的两个位置在无穷多次平移中同时取素数。两数之差始终为 \(d_g=(j-i)gP\)，其中较小的素数就是所求的 \(p\)。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:cluster-symmetric-function}
+ 证明求 \(M_k\) 时只考虑非负的、在坐标置换下不变的函数就已足够。提示：对各个置换后函数的平方取平均，再开平方根。
+\end{optionalexercise}
+\begin{solution}
+ 取任一非零实函数 \(F\in L^2(\Delta_k)\)。令 \(F_\rho(\mathbf t)=|F(t_{\rho(1)},\ldots,t_{\rho(k)})|\)，其中 \(\rho\) 遍历所有坐标置换，置 \(U=(\sum_\rho F_\rho^2/k!)^{1/2}\)。单纯形在置换下不变，故 \(U\) 非负、对称且 \(I_k(U)=I_k(F)\)。对几乎每条平行于第 \(i\) 个坐标轴的截线，在向量空间 \(\mathbb R^{k!}\) 内对分量 \(F_\rho/\sqrt{k!}\) 积分，由三角不等式，
+ \[
+       \left(\int U\,\mathrm dt_i\right)^2
+          \ge\frac1{k!}\sum_\rho
+                    \left(\int F_\rho\,\mathrm dt_i\right)^2 .
+ \]
+ 再积分并对 \(i\) 求和。置换只交换这些方向，故右边的总和为 \(\sum_iJ_k^{(i)}(|F|)\)，而逐点取绝对值不会减小各方向积分的绝对值。于是 \(\mathcal Q_k(U)\ge\mathcal Q_k(F)\)。因此将测试函数限制为非负对称函数，所得上确界仍等于 \(M_k\)。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:cluster-many-translates}
+ 沿用\cref{n2:thm:maynard-cluster}中固定的参数。证明对每个 \(\delta>0\)，当 \(X\) 充分大时，至少有 \(X^{1-\delta}\) 个整数 \(n\in[X,2X)\) 使 \(n+h_1,\ldots,n+h_k\) 中至少有 \(m\) 个素数。
+\end{optionalexercise}
+\begin{solution}
+ 由判据证明中的正余量与\cref{n2:lem:prime-cluster-positivity}，当 \(X\) 充分大时，满足 \(K(n)\ge m\) 的平移的总权至少为 \(\eta S_1/(2(k-m+1))\)。由\cref{n2:thm:multisieve-moments}，\(S_1\gg X/(WB_W^k)\)。充分大的 \(X\) 有 \(W,B_W\le\log X\)，故这些平移的总权 \(\gg X/(\log X)^{k+1}\)。
+
+ 对每个 \(\gamma>0\) 有 \(\tau(v)\ll_\gamma v^\gamma\)。事实上，对 \(p^\gamma\ge2\) 及非负整数 \(a\)，有 \(a+1\le2^a\le p^{\gamma a}\)；剩下有限个 \(p\) 各给出有限常数 \(\sup_{a\ge0}(a+1)p^{-\gamma a}\)。逐素数相乘即得该界。因 \(|\lambda_{\mathbf d}|\le\|G\|_\infty\)，式~\eqref{n2:eq:multisieve-square}给出
+ \[
+      w_n\le\|G\|_\infty^2\prod_{i=1}^k\tau(n+h_i)^2
+             \ll_{\gamma,F,\mathcal H} X^{2k\gamma}.
+ \]
+ 取 \(\gamma=\delta/(4k)\)，将总权的下界除以单项权的上界。所得平移数至少为常数倍的 \(X^{1-\delta/2}/(\log X)^{k+1}\)，对充分大的 \(X\) 超过 \(X^{1-\delta}\)。
+\end{solution}

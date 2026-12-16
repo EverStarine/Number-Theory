@@ -1,0 +1,73 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 19.1 算术曲面的正则模型
+
+\section{算术曲面的正则模型}
+\label{n3:sec:1901}
+
+在 \(\mathbb P^1_{\mathbb Z}\) 的仿射图中，\(t=0\) 与 \(t=6\) 两条截面模二约化到同一点，模三也约化到同一点。现在把模二的交点吹起。在 \(t=2u\) 这张图上，去掉交点后再取两条截面的原像闭包，分别得到 \(u=0\) 和 \(u=3\)。这两条新截面模二时已经分开，模三时仍然相交。泛纤维上的两个有理点始终没有改变。可见，要问两个点约化后是否重合，还须说明选用哪个整模型。
+
+\subsection{曲线的正则模型}
+\label{n3:subsec:1901:01}
+
+设 \(K\) 为数域，\(S=\operatorname{Spec}\mathcal O_K\)，\(C/K\) 是光滑射影几何整曲线。本章所用的\term[suanshuqumian]{算术曲面}[arithmetic surface]是一个整的正则概形 \(\mathcal X\)，配有到 \(S\) 的平坦射影态射，纤维均为一维，并指定泛纤维 \(\mathcal X_K\simeq C\)。称它为 \(C\) 的一个正则模型。底概形和纤维各占一维，所以 \(\mathcal X\) 的维数为二。这个定义允许特殊纤维奇异或有重数。对非零素理想 \(\mathfrak p\)，记 \(k_{\mathfrak p}=\mathcal O_K/\mathfrak p\)，其元素数为 \(\mathrm N\mathfrak p\)。
+
+\ProseParagraphBreak
+
+在 \(\mathfrak p\) 处把底环局部化，得到离散赋值环 \(R=\mathcal O_{K,\mathfrak p}\)。设 \(\pi\) 是它的一个素元。平坦性保证局部坐标环中乘 \(\pi\) 是单射，故模掉 \(\pi\) 正好得到作为有效 Cartier 除子的特殊纤维。正则性则是在曲面本身的局部环上检验的。例如在局部方程 \(uv=\pi\) 的点 \(u=v=0\) 处，极大理想由 \(u,v\) 生成，局部环维数为二，所以曲面在此正则。模掉 \(\pi\) 后，两条分支 \(u=0\) 和 \(v=0\) 在该点相交，特殊纤维在那里不光滑。
+
+\subsection{水平除子与垂直除子}
+\label{n3:subsec:1901:02}
+
+曲面上的素除子是余维一的不可约闭子概形，取其约化结构。结构态射固有，因而素除子的像是不可约闭集。像若为 \(S\)，就称为\term[shuipingchuzi]{水平素除子}[horizontal prime divisor]；若像是一个闭点，就称为\term[chuizhichuzi]{垂直素除子}[vertical prime divisor]。相应素除子的整数线性组合分别称为水平除子和垂直除子。由\cite[Tag~0AG0]{StacksProject}，正则局部环是唯一分解整环，所以这里的 Weil 除子也是 Cartier 除子，在每个点的一个邻域内可以用一个有理函数作方程。
+
+\ProseParagraphBreak
+
+泛纤维的闭点 \(P\) 在曲面上的局部环就是 \(\mathcal O_{C,P}\)，维数为一，故其闭包 \(H_P\) 是水平素除子。反过来，水平素除子与泛纤维的交正是 \(C\) 的一个闭点，取闭包便恢复原来的除子。由固有性，\(H_P\) 映满 \(S\)。它是二维整概形的真闭子概形，且不是一个点，故维数为一。每个特殊纤维都是它的真闭子概形，支集只能是零维，又在剩余域上有限型，因而只含有限多个点。泛纤维也只有一点，故 \(H_P\to S\) 拟有限。由固有性和\cite[Tag~02LS]{StacksProject}可知它是有限态射。其坐标环是 \(K(P)\) 内的一个有限无挠 \(\mathcal O_K\)-代数，秩为 \([K(P):K]\)，正规化为 \(\mathcal O_{K(P)}\)。特别地，\(P\) 为 \(K\)-有理点时，闭包就是一个截面。这也可以直接由\cref{n3:thm:scheme-valuative-proper}在每个离散赋值环上唯一延拓而得到。
+
+\begin{example}\label{n3:ex:horizontal-section-six}
+ 在 \(\mathbb P^1_{\mathbb Z}\) 的仿射图 \(\operatorname{Spec}\mathbb Z[t]\) 中，两个截面 \(H_0,H_6\) 分别由 \(t=0,t=6\) 定义。它们的交概形的坐标环为 \(\mathbb Z[t]/(t,t-6)=\mathbb Z/6\mathbb Z\)，在素数 \(2,3\) 上方各有一个闭点，剩余域分别为 \(\mathbb F_2,\mathbb F_3\)。若把六换成十二，交点所在的纤维不变，但二进处的商环变为 \(\mathbb Z_{(2)}/4\mathbb Z_{(2)}\)。由整个商环、理想 \((2)\) 到零给出两级滤过，相继商均为 \(\mathbb F_2\)。这两个截面的二进交重数因此从一变为二。
+\end{example}
+
+\subsection{特殊纤维的交矩阵}
+\label{n3:subsec:1901:03}
+
+在 \(\operatorname{Spec}R\) 上把特殊纤维写成 \(F=\sum_{i=1}^r m_i C_i\)。这里 \(C_i\) 是不同的约化不可约分支，重数 \(m_i\) 是 \(\pi\) 在 \(C_i\) 泛点的离散赋值。分支 \(C_i\) 可能有奇点。在这样的固有整曲线上，线丛 \(L\) 的次数定义为
+\[
+   \deg_{k_{\mathfrak p}} L=\chi(C_i,L)-\chi(C_i,\mathcal O_{C_i}),
+\]
+其中上同调维数在 \(k_{\mathfrak p}\) 上计算。次数对张量积可加。若 \(L\) 有非零整体截面，它给出单射 \(\mathcal O_{C_i}\to L\)，余层在各个零点处的长度正是零概形的局部长度。故 \(\deg_{k_{\mathfrak p}} L\) 是这些长度分别乘以剩余次数后的和，见\cite[第~33.44~节，Tag~0AYQ]{StacksProject}。
+
+\ProseParagraphBreak
+
+令
+\[
+ M_{ij}=\deg_{k_{\mathfrak p}}\!\left(\mathcal O_{\mathcal X}(C_j)|_{C_i}\right).
+\]
+把 \(M=(M_{ij})\) 称为该纤维的\term[jiaojuzhen]{交矩阵}[intersection matrix]。若 \(i\ne j\)，将 \(\mathcal O_{\mathcal X}(C_j)\) 的典范截面限制到 \(C_i\) 上，它的零概形就是 \(C_i\cap C_j\)。次数 \(M_{ij}\) 因而是这个零维概形的次数，非负，且只有在两分支不相交时才为零。交换 \(i,j\) 得到同一个交概形，所以 \(M\) 对称。对角元计算的是限制线丛的次数，即使 \(C_i\) 没有另一条可供移动的代表也有定义。
+
+\begin{proposition}\label{n3:prop:special-fibre-matrix}
+ 设 \(F=\sum_i m_i C_i\) 是上述正则模型在 \(\mathfrak p\) 处的特殊纤维。它的交矩阵 \(M\) 为负半定矩阵，在实数上的核由重数向量 \(m=(m_i)_i\) 张成。
+\end{proposition}
+\begin{proof}
+ 整个纤维是 \(\pi\) 的主除子，故 \(\mathcal O(F)\) 限制到每个 \(C_i\) 都平凡，由次数的可加性知 \(Mm=0\)。泛纤维光滑射影且几何整，故其整体正则函数只有 \(K\)。正则固有模型的纤维连通定理于是保证 \(F\) 连通，见\cite[Tag~0C62]{StacksProject}。连通性意味着，以 \(C_i\) 为顶点，把相交的两分支连边，所得图是连通的。
+
+ 任取实向量 \(a\)，写 \(a_i=m_i u_i\)。由 \(m_iM_{ii}=-\sum_{j\ne i}m_jM_{ij}\) 消去对角项，将 \((i,j)\) 和 \((j,i)\) 合并，得到
+ \[
+       a^{\mathsf T}Ma
+       =-\sum_{i<j}m_i m_j M_{ij}(u_i-u_j)^2 .
+ \]
+ 等号右端非正，且只有在每条边的两个端点上 \(u_i=u_j\) 时才为零。沿连通图逐边比较，所有 \(u_i\) 遂等于同一个数，因此 \(a\) 是 \(m\) 的数乘。反过来，\(Mm=0\) 已经证明。
+\end{proof}
+
+\subsection{闭点处的吹起}
+\label{n3:subsec:1901:04}
+
+在 \(\mathbb P^1_{\mathbb Z}\) 上吹起闭点 \((p,t)\)，得到 \(\pi_Y:Y\to\mathbb P^1_{\mathbb Z}\)。中心仅在素数 \(p\) 的纤维内，故泛纤维上的映射是同构。在中心上方却出现一条新的射影直线 \(E\)。由\cref{n3:exm:vertical-blowup-node}的两张仿射图，一张写成 \(t=pu\)，另一张写成 \(tv=p\)。第二张图模 \(p\) 的方程为 \(tv=0\)，其中 \(t=0\) 给出例外曲线 \(E\)，\(v=0\) 给出原纤维去掉中心后的原像闭包，称为严格变换 \(C'\)，两个分支的重数均为一。它们相交于一个 \(k=\mathbb F_p\) 有理点；在该点模掉 \(t,v\) 后所得环正是 \(k\)，故交数为一。再用 \((C'+E)\cdot C'=(C'+E)\cdot E=0\)，得到按 \(C',E\) 排列的交矩阵
+\[
+                      \begin{pmatrix}-1&1\\1&-1\end{pmatrix}.
+\]
+例如 \(H_0,H_p\) 原先在这个闭点相交，严格变换在第一张图中却分别是 \(u=0,u=1\)，约化后已是 \(E\) 上的两个不同点。反过来，若将这两条严格变换投回原模型，它们与 \(E\) 相交的两个点又映到原先同一闭点。
+
+\ProseParagraphBreak
+
+同样的区别也出现在线丛上。将原模型上的线丛拉回到 \(Y\) 后，再张量 \(\mathcal O_Y(E)\)，泛纤维上的同构类不变，在 \(E\) 上的次数却比张量前少一。更一般地，固定模型后，同一泛纤维线丛的两个延拓相差一个垂直除子的线丛。事实上，取它们之商，用泛纤维上的平凡化作有理截面，其零极点只能落在特殊纤维上。因而在有限位置计算交数或从模型指定高度时，还须知道用了哪个延拓。

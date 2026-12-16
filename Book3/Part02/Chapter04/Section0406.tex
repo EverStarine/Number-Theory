@@ -1,0 +1,176 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 4.6 Riemann–Roch 定理
+% 纲要位置：数论计划纲要.md，第 2917 行。
+
+\section{Riemann--Roch 定理}
+\label{n3:sec:0406}
+
+在有限多个闭点给定主部，在其余各点要求正则，怎样判断这些主部是否来自同一个有理函数？前面已证明一个必要条件。对每支正则微分，将它分别乘到各个主部上，再把所得留数取迹后相加，结果必须为零。本节证明，只要这些和对每支正则微分都为零，给定的主部便可由同一个函数实现。还可以用除子 \(D\) 改变各点要指定的系数。考察增加或减少一个局部条件时，函数空间和微分空间的维数分别怎样变化，就能得到 Riemann--Roch 公式。仍设 \(C\) 是完美域 \(k\) 上的光滑射影几何整曲线，记 \(F=k(C)\)。
+
+% 纲要位置：数论计划纲要.md，第 2919 行。
+% 纲要条目：主部空间与黏合障碍
+\subsection{主部的拼接}
+\label{n3:subsec:0406:01}
+
+给定除子 \(D=\sum_Pn_PP\)，对每个闭点 \(P\) 取 \(a_P\in F_P\)。我们要寻找 \(f\in F\)，使每个 \(f-a_P\) 的阶都至少为 \(-n_P\)。在参数 \(u_P\) 下，这等于指定 \(f\) 在次数小于 \(-n_P\) 的各项系数。局部数据因此属于商空间 \(F_P/u_P^{-n_P}\widehat{\mathcal O}_P\)。当 \(n_P<0\) 时，它还记录若干非负次系数，例如 \(n_P=-1\) 时连常数项也须指定。我们要求只有有限多个闭点的商类非零。把这些商空间作直和，记为
+\[
+   \mathcal P(D)\coloneqq
+     \bigoplus_P F_P/u_P^{-n_P}\widehat{\mathcal O}_P .
+\]
+换一个参数只会把 \(u_P^{-n_P}\) 乘以单位，故各个商都与参数的选择无关。
+
+\ProseParagraphBreak
+
+有理函数 \(f\) 的局部展开在几乎各处正则，故其各处的商类组成 \(\mathcal P(D)\) 中的一个向量，记为 \(\delta_D(f)\)。这个映射的核是 \(L(D)\)。若两组数据之差由一个有理函数给出，实现其中任一组后，加上或减去这个函数便能实现另一组。模去可由有理函数给出的数据，得到商空间
+\[
+               B(D)\coloneqq\mathcal P(D)/\delta_D(F).
+\]
+局部数据 \(a\) 能由同一个有理函数实现，当且仅当它在 \(B(D)\) 中的类 \([a]\) 为零。若已经找到一个解 \(f_0\)，全部解便是 \(f_0+L(D)\)。例如在射影直线上取 \(D=-2\infty\)，并要求在各有限点无极点。无穷处要给定模 \(u^2\) 的数据，其中 \(u=1/t\)。若数据为 \(a+bu\)，所求函数在无穷处也正则，只能是常数。因此必须有 \(b=0\)；反过来，若 \(b=0\)，常数函数 \(a\) 就满足要求。
+
+% 纲要位置：数论计划纲要.md，第 2920 行。
+% 纲要条目：留数配对的良定义和非退化
+\subsection{主部与微分的留数对偶}
+\label{n3:subsec:0406:02}
+
+把在每个闭点 \(P\) 处都满足 \(\operatorname{ord}_P(\eta)\ge n_P\) 的非零有理微分 \(\eta\) 与零微分放在一起，便得到向量空间 \(\Omega(D)\)。固定一支非零有理微分 \(\omega_0\)，令 \(K_C=\operatorname{div}(\omega_0)\)。将 \(\eta\) 写成 \(h\omega_0\)，条件就变成 \(h\in L(K_C-D)\)。这样便把 \(\Omega(D)\) 与有限维空间 \(L(K_C-D)\) 认同。
+
+\begin{theoremdefinition}[主部的留数判据]\label{n3:thm:curve-principal-parts}
+  设 \(k\) 为完美域，\(C/k\) 为光滑射影几何整曲线，\(D\) 为任一除子。以下\term[liushupeidui]{留数配对}[residue pairing]是完美配对：
+  \[
+     B(D)\times\Omega(D)\longrightarrow k,\qquad
+     ([a],\eta)\longmapsto\sum_P
+            \operatorname{Tr}_{\kappa(P)/k}\operatorname{res}_P(a_P\eta).
+  \]
+  特别地，给定的局部数据可以同时实现，当且仅当上式对每个 \(\eta\in\Omega(D)\) 都为零。
+\end{theoremdefinition}
+\begin{proof}
+  若在 \(P\) 处给 \(a_P\) 加上一个阶至少为 \(-n_P\) 的元素，乘以 \(\eta\) 后新增的一项正则，故留数不变。若把同一有理函数加在所有 \(a_P\) 上，各处新增留数的迹之和由\cref{n3:thm:curve-residue-sum}等于零。所写的和因而只依赖 \([a]\)。为证明判据，接下来找出 \(B(D)\) 上的全部 \(k\)-线性泛函。
+
+  \emph{先在一个闭点计算。} 写 \(u=u_P\) 和 \(n=n_P\)。每个局部商类可唯一表示为各次 \(u^j\)（\(j<-n\)）的有限线性组合，系数在 \(\kappa(P)\) 中。给定该商上的一个 \(k\)-线性泛函 \(\lambda\)。对每个 \(j<-n\)，利用有限可分扩张的迹配对，可取唯一的 \(c_{-1-j}\in \kappa(P)\)，使
+  \[
+    \lambda(zu^j)=\operatorname{Tr}_{\kappa(P)/k}(zc_{-1-j})
+                       \qquad(z\in \kappa(P)).
+  \]
+  这些系数恰好构成一支从 \(n\) 次起的局部微分
+  \(\eta_P=(\sum_{i\ge n}c_i u^i)\,\mathrm du\)，且
+  \(\lambda(a_P)=\operatorname{Tr}_{\kappa(P)/k}\operatorname{res}_P(a_P\eta_P)\)。
+  因为 \(\mathcal P(D)\) 是直和，一个泛函就是在各个点各取一个这样的泛函。它能下降到 \(B(D)\) 的条件为
+  \begin{equation}\label{n3:eq:principal-annihilator}
+    \sum_P\operatorname{Tr}_{\kappa(P)/k}\operatorname{res}_P(f\eta_P)=0
+                \quad\text{对所有 } f\in F .
+  \end{equation}
+  这些局部微分几乎处处正则。以下只用这个性质和式~\eqref{n3:eq:principal-annihilator}，证明它们必为同一支有理微分的局部展开。
+
+  \emph{先证 \(F=k(t)\) 的情形。} 写 \(\eta_v=b_v\,\mathrm dt\)，则 \(b_v\) 也几乎处处正则。若 \(b_v\) 在不可约多项式 \(q(t)\) 所定的闭点 \(v\) 有 \(r\) 阶极点，可以用分母为 \(q^r\) 的有理分式消去其主部。事实上 \(q^rb_v\) 模 \(q^r\) 的类可由次数小于 \(r\deg q\) 的多项式代表；以这个多项式作分子，就只在 \(v\) 有极点。将有限多个这样的分式相加，再加一个 \(t\) 的多项式，还能消去 \(b_\infty\) 展开中参数 \(s=1/t\) 的所有非正次项。所得有理函数记为 \(b\)。从各处的 \(\eta_v\) 中减去同一支 \(b\,\mathrm dt\)，由整体留数和公式，条件~\eqref{n3:eq:principal-annihilator}不变。
+
+  把余下的系数仍记作 \(b_v\)。此时它们在各有限处正则，而 \(b_\infty=\sum_{j\ge1}d_js^j\)。用 \(f=t^m\)（\(m\ge0\)）测试式~\eqref{n3:eq:principal-annihilator}，因 \(\mathrm dt=-s^{-2}\,\mathrm ds\)，只有无穷处可能贡献留数，其值为 \(-d_{m+1}\)。所以 \(b_\infty=0\)。若某有限处 \(b_v\ne0\)，写 \(b_v=q^r w,\ r\ge0\)，其中 \(w\) 是单位。改取 \(f=c(t)/q^{r+1}\)，其中 \(c(t)\) 是多项式。无穷处的 \(b_\infty\) 已经为零，其余有限处的 \(f\) 和相应的 \(b_v\) 都正则，所以只有所选的 \(v\) 可能贡献留数。因为 \(\mathrm dt=\mathrm dq/q'(t)\)，其留数为 \(\overline c\,\overline w/\overline{q'}\)。因 \(k\) 完美，\(\overline{q'}\ne0\)。让 \(c\) 遍历模 \(q\) 的各类，总能由迹配对的非退化性选到迹非零的一项，矛盾。恢复刚减去的微分，原来的局部族就是 \(b\,\mathrm dt\) 在各点的展开。
+
+  \emph{再回到 \(F=k(C)\)。} 取分离元 \(t\)，令 \(E=k(t)\)，把每支局部微分写作 \(\eta_P=h_P\,\mathrm dt\)。对 \(E\) 的每个位置 \(v\)，先借助迹将它上方各点的系数 \(h_P\) 化为 \(E_v\) 中的一组坐标。用刚证过的射影直线情形说明每个坐标都来自一个有理函数，再用迹对偶基恢复 \(C\) 上的有理微分。具体地，取 \(F/E\) 的基 \(e_1,\ldots,e_d\) 和迹对偶基 \(e_1^*,\ldots,e_d^*\)，对每个 \(v\) 和 \(i\) 定义
+  \[
+       b_{i,v}=\sum_{P\mid v}\operatorname{Tr}_{F_P/E_v}(e_i h_P).
+  \]
+  由于 \(\mathrm dt\) 几乎处处是正则微分的基，且 \(\eta_P\) 几乎处处正则，\(h_P\) 几乎处处整。每个 \(e_i\) 也只在有限多处有极点，故 \(e_i h_P\) 几乎处处整。整元的迹仍整，所以各 \(b_{i,v}\) 几乎处处整。把 \(f=z e_i\)、\(z\in E\) 代入式~\eqref{n3:eq:principal-annihilator}，再用式~\eqref{n3:eq:local-residue-trace}沿迹相加，便知 \(b_{i,v}\,\mathrm dt\) 在射影直线上满足同一条件。这些微分又几乎处处正则，故由射影直线上的结论，存在 \(b_i\in E\)，使它在每个 \(v\) 的展开都是 \(b_{i,v}\)。令 \(h=\sum_i b_i e_i^*\)。在 \(F\otimes_E E_v=\prod_{P\mid v}F_P\) 中，\(h\) 和 \((h_P)_{P\mid v}\) 与每个 \(e_i\) 配对所得的迹相同。迹对偶基扩标量后仍是对偶基，故两者相等。于是局部微分都由 \(h\,\mathrm dt\) 展开得到，且它在每个点的阶至少为 \(n_P\)。
+
+  这就将 \(B(D)^*\) 认作 \(\Omega(D)\)，表示泛函的微分由第一步的系数计算唯一确定。由于 \(\Omega(D)\) 有限维，\(B(D)\) 也有限维：若能取出更多个线性无关向量，则它们的坐标泛函延拓到全空间便会给出同样多个无关泛函。有限维空间的对偶能分离每一个非零向量，完美性及最后的判据即随之成立。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2921 行。
+% 纲要条目：Euler 差的可加性
+\subsection{除子的 Euler 特征}
+\label{n3:subsec:0406:03}
+
+记 \(i(D)=\dim_k B(D)=\ell(K_C-D)\)，将函数空间维数与空间 \(B(D)\) 维数的差称为除子 \(D\) 的\term[Eulertezhen]{Euler 特征}[Euler characteristic]\footnote{欧拉（Leonhard Euler，1707--1783）研究了凸多面体的顶点数、棱数和面数之间的关系 \(V-E+F=2\)。}，记作 \(\chi(D)=\ell(D)-i(D)\)。若 \(E=\sum_Pm_P P\ge D=\sum_Pn_P P\)，放宽后的局部条件会忘掉一部分系数。被忘掉的部分组成有限维空间
+\[
+     J=\bigoplus_P u_P^{-m_P}\widehat{\mathcal O}_P/
+                         u_P^{-n_P}\widehat{\mathcal O}_P .
+\]
+每点有 \(m_P-n_P\) 个属于 \(\kappa(P)\) 的系数可选，故 \(\dim_k J=\deg(E-D)\)。有如下正合列：
+\begin{equation}\label{n3:eq:divisor-jets-exact}
+  0\longrightarrow L(D)\longrightarrow L(E)\longrightarrow J
+   \longrightarrow B(D)\longrightarrow B(E)\longrightarrow0 .
+\end{equation}
+从 \(L(E)\) 到 \(J\) 取实际的局部系数，因此其核为 \(L(D)\)。把 \(J\) 中的数据看作原条件的主部，便得到下一个映射。若它在 \(B(D)\) 中为零，该数据就由某个 \(f\) 给出，而数据在 \(\mathcal P(E)\) 中为零，说明 \(f\in L(E)\)。最后，若一组主部放宽到 \(E\) 后可由 \(f\) 实现，减掉 \(f\) 的局部展开就只剩 \(J\) 中的数据。任何放宽后的主部均可逐处选代表提升，故最右端的箭头满射。对正合列取维数的交错和，便得到
+\[
+                   \chi(E)-\chi(D)=\deg(E-D).
+\]
+
+% 纲要位置：数论计划纲要.md，第 2922 行。
+% 纲要条目：增加一个闭点后的维数变化
+\subsection{增加一个闭点后的维数变化}
+\label{n3:subsec:0406:04}
+
+若只添一个闭点，即 \(E=D+P\)，则式~\eqref{n3:eq:divisor-jets-exact}中的 \(J\) 是一维 \(\kappa(P)\)-空间。此时比较维数得到
+\[
+      \bigl(\ell(D+P)-\ell(D)\bigr)
+       +\bigl(\dim_k\Omega(D)-\dim_k\Omega(D+P)\bigr)=[\kappa(P):k].
+\]
+从 \(D\) 到 \(D+P\)，函数在 \(P\) 处的阶的下界由 \(-n_P\) 降为 \(-n_P-1\)，微分在这里的阶的下界则由 \(n_P\) 升为 \(n_P+1\)。当 \(P\) 是有理点时，若有函数能取到新增的非零首项，\(\ell\) 就增加一，微分空间的维数不变。若所有函数的这一项都为零，\(\ell\) 就不变，微分空间的维数减一。若 \(P\) 的次数大于一，新增的系数属于 \(\kappa(P)\)，函数空间维数的增量与微分空间维数的减量可以都非零。
+
+\ProseParagraphBreak
+
+例如要让一次放宽能增加两个维数，可以在 \(\mathbb P^1_{\mathbb Q}\) 上选一个二次闭点 \(P=(t^2+1)\)。取 \(D=-\infty\)，原先允许的函数处处正则，还须在无穷处为零，因而 \(L(D)=0\)。放宽到 \(D+P\) 后，允许在 \(P\) 有一阶极点。将任一这样的函数乘以 \(t^2+1\)，所得函数在整个仿射直线上正则，因而是多项式。除回 \(t^2+1\) 后仍须在无穷处为零，所以分子的次数至多为一。由此 \(L(D+P)\) 恰由 \((a+bt)/(t^2+1)\) 组成，\(a,b\in\mathbb Q\)，维数一次增加了二。
+
+% 纲要位置：数论计划纲要.md，第 2923 行。
+% 纲要条目：除子的 Riemann–Roch 公式
+\subsection{除子的 Riemann--Roch 公式}
+\label{n3:subsec:0406:05}
+
+\secref{n3:sec:0401}用线性无关的正则微分的最大数目来区分曲线。按这里的记号，曲线 \(C\) 的\term[kuige]{亏格}[genus]就是这些微分所成空间的维数 \(g=\dim_k\Omega(0)\)。由\cref{n3:thm:curve-principal-parts}，\(g=i(0)\)，故 \(\chi(0)=1-g\)。现在可以写出\term[RiemannRochdingli]{Riemann--Roch 定理}[Riemann--Roch theorem]。
+
+\begin{theorem}[Riemann--Roch]\label{n3:thm:curve-rr}
+  设 \(C\) 为完美域 \(k\) 上的光滑射影几何整曲线，亏格为 \(g\)，\(K_C\) 为任一典范除子。对任一除子 \(D\)，有
+  \[
+        \ell(D)-\ell(K_C-D)=\deg D+1-g .
+  \]
+  特别地，\(\deg K_C=2g-2\)；当 \(\deg D>2g-2\) 时，\(\ell(D)=\deg D+1-g\)。
+\end{theorem}
+\begin{proof}
+  将 \(D\) 写成 \(D^+-D^-\)，其中两项都有效。从 \(0\) 到 \(D^+\) 及从 \(D\) 到 \(D^+\) 分别计算 Euler 特征的增量，相减得 \(\chi(D)=1-g+\deg D\)。代入 \(i(D)=\ell(K_C-D)\) 即得公式。再令 \(D=K_C\)，利用 \(\ell(K_C)=g,\ \ell(0)=1\)，便有 \(g-1=\deg K_C+1-g\)。最后，当 \(\deg D>2g-2\) 时，\(K_C-D\) 次数为负，所以 \(L(K_C-D)=0\)。
+\end{proof}
+
+如果 \(C\) 是任意域 \(k\) 上的光滑射影几何整曲线，仍有同一个 Riemann--Roch 维数公式。光滑性保证正则微分模在局部自由、秩一。取局部生成元 \(\eta\)，将非零微分写成有理函数乘以 \(\eta\)，取这个函数的阶。这样即使闭点的剩余域不可分，也无须假定局部参数的微分是基。下面说明为什么可以从代数闭包上的公式得到 \(k\) 上的公式。
+
+\ProseParagraphBreak
+
+记 \(\bar C=C_{\bar k}\)，以 \(\bar D\) 表示 \(D\) 的拉回。对每个闭点 \(P\)，在 \(\bar C\) 上按重数计算其逆像的次数，就是 \(\kappa(P)\otimes_k\bar k\) 的 \(\bar k\)-维数，等于 \([\kappa(P):k]\)。按加法延拓，有 \(\deg\bar D=\deg D\)。
+
+\ProseParagraphBreak
+
+再看函数空间。在 \(P\) 的一个小邻域上，允许的函数都是 \(u_P^{-n_P}\) 乘以一个正则函数。换局部生成元时只相差一个单位，因此这些局部自由模黏合成一个秩一局部自由层，即除子 \(D\) 的线丛 \(\mathcal O_C(D)\)。其整体截面正是 \(L(D)\) 中的函数。
+
+\ProseParagraphBreak
+
+取有限仿射开覆盖。将各图上的截面限制到两两交集上并作差，这个线性映射的核就是整体截面空间。曲线分离，这些交集仍是仿射的。扩域后各图及其交集上的截面模都与 \(\bar k\) 作张量积，而张量积保持这个差映射的核。因此 \(L(\bar D)=L(D)\otimes_k\bar k\)。同一论证适用于正则微分，因为光滑曲线的微分线丛在扩域后就是 \(\bar C\) 的微分线丛。故亏格不变，典范除子的拉回仍是典范除子，\(\ell(K_C-D)\) 也不变。把代数闭包上的公式逐项换回来，即得所求。
+
+% 纲要位置：数论计划纲要.md，第 2924 行。
+% 纲要条目：线性系、嵌入与亏格算例
+\subsection{完全线性系与射影嵌入}
+\label{n3:subsec:0406:06}
+
+与 \(D\) 线性等价的有效除子组成它的\term[wanquanxianxingxi]{完全线性系}[complete linear system]，记为 \(|D|\)。非零 \(f\in L(D)\) 给出其中的 \(D+\operatorname{div}(f)\)；两个函数给出同一有效除子，当且仅当其商是非零常数。因此 \(|D|\) 在 \(k\) 上的成员与 \(L(D)\) 的一维 \(k\)-子空间一一对应。若 \(L(D)=0\)，则 \(|D|\) 为空。扩域到 \(\bar k\) 后，所有成员相应地由 \(L(D)\otimes_k\bar k\) 的一维 \(\bar k\)-子空间给出。若没有几何点属于扩域后每个成员的支集，就称该系\term[wujidian]{无基点}[base-point free]。
+
+\ProseParagraphBreak
+
+若 \(|D|\) 无基点，取 \(L(D)\) 的一组基 \(f_0,\dots,f_r\)，便可用它们构造到 \(\mathbb P^r_k\) 的态射。在 \(P\) 的局部，用 \(u_P^{n_P}f_0,\ldots,u_P^{n_P}f_r\) 作齐次坐标。这些函数都正则，无基点确保至少一个坐标在 \(P\) 处非零。换参数时各坐标同时乘以同一个局部单位，所得态射因而不变。在 \(D\) 的支集之外，这就是 \(P\mapsto[f_0(P):\cdots:f_r(P)]\)。
+
+\begin{corollary}\label{n3:cor:curve-very-ample}
+  在\cref{n3:thm:curve-rr}的条件下，若 \(\deg D\ge2g\)，则 \(|D|\) 无基点；若 \(\deg D\ge2g+1\)，取 \(L(D)\) 的一组基所定的映射是闭嵌入。
+\end{corollary}
+\begin{proof}
+  由\hyperref[n3:subsec:0406:05]{上一小节}的基变换计算，扩域到 \(\bar k\) 保持亏格、除子次数以及截面空间的维数。由闭嵌入的忠实平坦下降\cite[引理~35.23.21，Tag~02L6]{StacksProject}，若映射在代数闭包上是闭嵌入，它在 \(k\) 上也是闭嵌入。这里将判据用于目标射影空间的基变换 \(\mathbb P^r_{\bar k}\to\mathbb P^r_k\)，它由忠实平坦的域扩张 \(\bar k/k\) 诱导且拟紧。
+
+  在代数闭域上取任意一点 \(P\)。当 \(\deg D\ge2g\) 时，\(\deg(D-P)>2g-2\)，Riemann--Roch 公式给出 \(\ell(D)-\ell(D-P)=1\)。故在 \(P\) 的截面取值可任意指定，\(P\) 不是基点。若 \(\deg D\ge2g+1\)，对任意有效二次除子 \(Z\)，同理有 \(\ell(D)-\ell(D-Z)=2\)。将截面限制到 \(Z\)，其核是 \(L(D-Z)\)，目标有维数二，因而限制映射是满射。取 \(Z=P+Q\)（\(P\ne Q\)）可以分开两点；取 \(Z=2P\) 可分别指定常数项与一次项，故也可分开切向量。光滑曲线上每个长度二的零维子概形都是这两种除子之一，因为点处局部环是离散赋值环。由射影嵌入判据\cite[引理~33.23.2，Tag~0E8T]{StacksProject}，所得映射为闭嵌入。
+\end{proof}
+
+\begin{example}\label{n3:exm:genus-two-poles}
+  在 \(\mathbb Q\) 上取曲线 \(y^2=x^5-1\) 的光滑射影模型。在无穷远处改用 \(u=1/x,\ v=y/x^3\)，方程成为 \(v^2=u-u^6\)。两个仿射图在 \(x\ne0,\ u\ne0\) 处黏合，合起来是射影直线的有限二重覆盖。由于 \(x^5-1\) 无重根，有限处光滑；在 \(u=0\) 上只有 \(O=(0,0)\)，右边对 \(u\) 的导数在此等于一，故 \(v\) 是局部参数，\(\operatorname{ord}_O(u)=2\)。
+
+  来算 \(\omega=\mathrm dx/y\) 的除子。在 \(y\ne0\) 处，对方程求微分可将 \(\mathrm dy\) 写成 \(\mathrm dx\) 的倍数，故 \(\mathrm dx\) 生成正则微分模，除以单位 \(y\) 后仍是基。在 \(y=0\) 处，由 \(2y\,\mathrm dy=5x^4\,\mathrm dx\) 得 \(\omega=2\,\mathrm dy/(5x^4)\)，其中 \(x^4\) 是单位，\(\mathrm dy\) 为基。在 \(O\) 则有
+  \[
+      \omega=-\frac{u\,\mathrm du}{v}
+             =-\frac{2u}{1-6u^5}\,\mathrm dv .
+  \]
+  故 \(K_C=2O\)，由典范次数公式求得 \(g=2\)。又 \(\ell(5O)=4\)，而 \(1,x,x^2,y\) 的极阶分别为 \(0,2,4,5\)，所以它们线性无关且构成一组基。由\cref{n3:cor:curve-very-ample}，这四个函数给出到 \(\mathbb P^3\) 的闭嵌入。
+\end{example}
+
+\hyperref[n3:ch:05]{下一章}将在亏格一曲线上选定有理点 \(O\)。此时 \(\ell(mO)=m\)（\(m\ge1\)），可以依次取 \(x\in L(2O)\setminus L(O)\)、\(y\in L(3O)\setminus L(2O)\)。这两个函数只在 \(O\) 处有极点，极点阶数分别为二和三。将它们作适当的常数倍变换，就得到了 Weierstrass 坐标。

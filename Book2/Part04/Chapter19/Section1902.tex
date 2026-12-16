@@ -1,0 +1,142 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2047 至 2053 行。
+
+\section{素数指数和的分解与估计}
+\label{n2:sec:1902}
+
+怎样估计素数指数和在远离小分母有理数时的大小？若在连续的整数 \(h\) 上求和，\(e(\alpha h)\) 是等比数列，可以用等比和公式。若只让 \(h\) 取素数幂，这些项通常不再成等比数列。用\cref{n2:prop:vaughan-identity}展开 \(\Lambda(n)\) 后，在其中一些和中写 \(n=dh\)，固定 \(d\) 时，内层的 \(h\) 又走过连续的整数。另一些和的两层都还带有算术系数，需要先用 Cauchy--Schwarz 不等式并展开模平方，才能把连续整数上的等比和分离出来。
+
+\subsection{素数指数和的 Vaughan 分解}
+\label{n2:subsec:1902:01}
+
+沿用 \(S(\alpha)=\sum_{n\le N}\Lambda(n)e(\alpha n)\) 和 \(L=\log(2N)\)。取 \(T=N^{1/3}\)，在式~\eqref{n2:eq:vaughan-identity} 中令两个截断点都等于 \(T\)。将等式两边在 \(n\) 处的值乘以 \(e(\alpha n)\)，并对 \(1\le n\le N\) 求和，得到
+\begin{equation}\label{n2:eq:ternary-prime-vaughan}
+\begin{aligned}
+ S(\alpha)={}&\sum_{n\le T}\Lambda(n)e(\alpha n)
+   +\sum_{d\le T}\mu(d)\sum_{h\le N/d}(\log h)e(\alpha dh)\\
+ &-\sum_{k\le T^2}c_k\sum_{h\le N/k}e(\alpha kh)
+   +\sum_{\substack{m>T,\ \ell>T\\m\ell\le N}}
+            b_m\Lambda(\ell)e(\alpha m\ell).
+\end{aligned}
+\end{equation}
+这里 \(c_k=\sum_{dr=k,\,d,r\le T}\mu(d)\Lambda(r)\)，\(b_m=\sum_{d\mid m,\,d>T}\mu(d)\)。\cref{n2:lem:vaughan-coefficients}证明了 \(|c_k|\le\log k\) 及 \(\sum_{m\le X}|b_m|^2\le X(1+\log X)^3\)。第一项的模至多为 \(TL\)。中间两项是 I 型和，内层带对数权或常数权。最后一项是 II 型和，两个变量都超过 \(T\)，两组系数都要保留。
+
+\subsection{I 型和的有理逼近估计}
+\label{n2:subsec:1902:02}
+
+记 \(\lVert t\rVert\) 为 \(t\) 到最近整数的距离。在整数频率处，以下各式中的 \((2\lVert t\rVert)^{-1}\) 按 \(+\infty\) 理解。式~\eqref{n2:eq:weyl-linear-sum} 表明，首项的模为 \(1\)、公比为 \(e(k\alpha)\)、项数至多为 \(N/k\) 的等比和，其模不超过 \(\min\{N/k,(2\lVert k\alpha\rVert)^{-1}\}\)。上界里的两项各有用处。若 \(\alpha=1/q\)，\(k=q\) 时所有项同相，只能用长度估计；当 \(1\le k\le q/2\) 时，倒数项等于 \(q/(2k)\)，将这些上界相加得 \(O(q\log(2q))\)。
+
+\begin{lemma}\label{n2:lem:ternary-prime-type-one}
+ 设 \(\alpha\in\mathbb R\)，\(a,q\) 为整数，\(N\ge2\)，\(1\le X\le N\)，\(1\le q\le N\)，\((a,q)=1\)，\(|\alpha-a/q|\le q^{-2}\)。则
+ \[
+ \sum_{k\le X}\min\{N/k,(2\lVert k\alpha\rVert)^{-1}\}
+       \ll L^2(N/q+X+q).
+ \]
+\end{lemma}
+\begin{proof}
+ \(q=1\) 时直接求和 \(N/k\) 即可。设 \(q\ge2\)。先看 \(1\le k\le\min(X,q/2)\)。对整数 \(1\le r\le q/2\)，有
+ \[
+   \lVert r\alpha\rVert\ge \lVert ra/q\rVert-r/q^2\ge 1/(2q).
+ \]
+取 \(r=k\)，知这一段的频率都离整数至少 \(1/(2q)\)。再对 \(k\ne k'\) 取 \(r=|k-k'|\)，便知任意两个频率在圆上也至少相距 \(1/(2q)\)。把到整数的距离在 \([j/(2q),(j+1)/(2q))\) 内的频率放在一组，\(1\le j\le q\)。在圆上，每组只有靠整数两侧的两段小弧，长度各不超过 \(1/(2q)\)，所以只能容下 \(O(1)\) 个频率。每组用 \(q/j\) 作界，相加得到 \(O(qL)\)。
+
+ 对余下的 \(k\)，依次取 \(D=q/2,q,2q,\ldots\)，对 \(D<k\le\min(2D,X)\) 求和。把长度上界放宽为 \(N/D\)，再按\cref{n2:lem:weyl-spacing}将 \(k\) 的范围放宽到 \(1\le k\le2D\)，每段的和至多为常数乘
+ \[
+ (D/q+1)(N/D+qL)\ll N/q+(D+q)L.
+ \]
+ 这里用到了 \(D\ge q/2\)，所以 \(N/D\le 2N/q\)。只有 \(O(L)\) 段，且非空段均有 \(D<X\)。加上首段即得所述估计。
+\end{proof}
+
+在式~\eqref{n2:eq:ternary-prime-vaughan} 的第二项中，对内层部分求和。若 \(A_d(t)=\sum_{h\le t}e(\alpha dh)\)，\(Y=N/d\)，则内层和为 \(A_d(Y)\log Y-\int_1^Y A_d(t)\,\mathrm{d}t/t\)。对所有 \(t\le Y\)，均可用 \(\min\{Y,(2\lVert d\alpha\rVert)^{-1}\}\) 估计 \(|A_d(t)|\)，故对数权最多引入因子 \(2L\)。第三项的 \(|c_k|\) 已由 \(L\) 控制。分别在引理中取 \(X=T,T^2\)，两项的绝对值之和为
+\[
+        O\bigl(L^3(N/q+T^2+q)\bigr).
+\]
+
+\subsection{II 型和的双线性估计}
+\label{n2:subsec:1902:03}
+
+最后一项中，\(\Lambda(\ell)\) 随 \(\ell\) 变化，不能在这个变量上直接求等比和。先对外变量 \(m\) 用 Cauchy--Schwarz，把 \(b_m\) 的平方和提出来。展开另一个平方和后，固定一对 \(\ell,\ell'\)，就只须在 \(m\) 上求带相位 \(e(\alpha m(\ell-\ell'))\) 的等比和。
+
+\begin{proposition}\label{n2:prop:ternary-prime-rational-bound}
+ 设 \(N\ge2\)，\(L=\log(2N)\)。若整数 \(a,q\) 和实数 \(\alpha\) 满足 \(1\le q\le N\)，\((a,q)=1\)，\(|\alpha-a/q|\le q^{-2}\)，则
+ \begin{equation}\label{n2:eq:ternary-prime-rational-bound}
+ |S(\alpha)|\ll L^5\bigl(N/\sqrt q+N^{5/6}+\sqrt{Nq}\bigr).
+ \end{equation}
+ 隐常数为绝对常数。
+\end{proposition}
+\begin{proof}
+ 将 \(m,\ell\) 分别限制在 \((M,2M]\)、\((K,2K]\)，其中 \(M,K\) 各自取 \(T,2T,4T,\ldots\)。仍保留 \(m\ell\le N\) 的限制。若有一项出现，则 \(P\coloneqq MK<N\)，且 \(M,K\le N/T\)。把这一块的和记作 \(W\)。先对 \(m\) 使用 Cauchy--Schwarz，将 \(b_m\) 的模平方和提出来，再把第二个因子按 \(\ell,\ell'\) 展开，得
+ \[
+ |W|^2\le\biggl(\sum_{M<m\le2M}|b_m|^2\biggr)
+ \sum_{K<\ell,\ell'\le2K}
+ \Lambda(\ell)\Lambda(\ell')
+ \sum_{M<m\le\min(2M,N/\max(\ell,\ell'))}e\bigl(\alpha m(\ell-\ell')\bigr).
+ \]
+右端第二个因子来自内层和的模平方，相加后是非负实数。现在按 \(h=|\ell-\ell'|\) 估计。对角线 \(h=0\) 有 \(O(K)\) 对，每对留下至多 \(M+1\) 个整数。固定 \(h>0\) 也只有 \(O(K)\) 个有序数对。乘积条件同时要求 \(m\ell\le N,\ m\ell'\le N\)，所以只将上端截到 \(N/\max(\ell,\ell')\)，仍留下连续的 \(m\)。因而等比和的模为 \(O(\min\{M,(2\lVert h\alpha\rVert)^{-1}\})\)。代入 \(\Lambda(\ell)\Lambda(\ell')\ll L^2\) 和 \(\sum_{M<m\le2M}|b_m|^2\ll ML^3\)，得到
+ \[
+ |W|^2\ll ML^5 K\left(M+
+            \sum_{1\le h\le K}\min\{M,(2\lVert h\alpha\rVert)^{-1}\}\right).
+ \]
+对括号内关于 \(h\) 的和用\cref{n2:lem:weyl-spacing}，上界为 \(O((K/q+1)(M+qL))\)，也控制了对角项 \(M\)。将 \((K/q+1)(M+qL)\) 展开，再乘 \(ML^5K\)，得到
+ \[
+ \begin{aligned}
+ |W|^2&\ll L^6\bigl(PM+P^2/q+PK+Pq\bigr)\\
+       &\ll L^6\bigl(N^2/T+N^2/q+Nq\bigr).
+ \end{aligned}
+ \]
+ 开平方得到每一块的上界，共有 \(O(L^2)\) 个区间对需要相加。于是 II 型和的模由式~\eqref{n2:eq:ternary-prime-rational-bound} 的右端控制，其中 \(N/\sqrt T=N^{5/6}\)。\subsecref{n2:subsec:1902:01}、\subsecref{n2:subsec:1902:02}分别估计了短项与两个 I 型和。因 \(q\le N\) 而有 \(q\le\sqrt{Nq}\)，又有 \(N/q\le N/\sqrt q\)、\(T^2\le N^{5/6}\)，故这些项也可并入同一上界。
+\end{proof}
+
+\subsection{主弧上的素数指数和}
+\label{n2:subsec:1902:04}
+
+若 \(q\) 固定，式~\eqref{n2:eq:ternary-prime-rational-bound} 中的 \(N/\sqrt q\) 与 \(N\) 同阶。以 \(q=2\) 为例，每个奇素数幂在 \(\alpha=1/2\) 处都带负号，只有 \(2\) 的幂带正号。这时应把各剩余类的贡献算出来。回到 \(\alpha=a/q+\beta\)，各类上的 \(e(an/q)\) 是常数，变化较慢的 \(e(\beta n)\) 可以留给部分求和。
+
+\begin{proposition}\label{n2:prop:ternary-prime-major}
+ 固定 \(B,H>0\)。设 \(N\ge2\)，\(L=\log(2N)\)，\(Q=L^B\)。设整数 \(a,q\) 满足 \(1\le q\le Q\)，\((a,q)=1\)，实数 \(\beta\) 满足 \(|\beta|\le Q/N\)。令 \(V(\beta)=\sum_{n\le N}e(\beta n)\)。在上述范围内一致有
+ \[
+ S(a/q+\beta)=\frac{\mu(q)}{\varphi(q)}V(\beta)+O_{B,H}(NL^{-H}).
+ \]
+\end{proposition}
+\begin{proof}
+ 先固定与 \(q\) 互素的剩余类 \(r\)，对 \(1\le t\le N\) 写
+ \[
+ E_r(t)=\sum_{\substack{n\le t\\n\equiv r\bmod q}}\Lambda(n)
+                   -\frac{\lfloor t\rfloor}{\varphi(q)}.
+ \]
+ 对每个固定 \(D>0\)，均有 \(\max_{1\le t\le N}|E_r(t)|\ll_{B,D}NL^{-D}\)。事实上，若 \(t\le\sqrt N\)，逐项估计即得 \(O(\sqrt N L)\)。若 \(\sqrt N<t\le N\)，则 \(\log t>\tfrac12\log N\)，故对充分大的 \(N\) 有 \(q\le L^B\le(\log t)^{B+1}\)。在式~\eqref{n2:eq:sw-weighted} 中用模数指数 \(B+1\)，得到 \(O_B(Ne^{-c_B\sqrt{\log N}}+1)\)，其中 \(1\) 吸收取整带来的差。两段估计都具有所需的对数节省。
+
+对固定的互素类 \(r\)，先将累计权写成 \(\lfloor t\rfloor/\varphi(q)+E_r(t)\)。第一项相当于给每个整数取权 \(1/\varphi(q)\)，因而乘上 \(e(\beta n)\) 求和后给出 \(V(\beta)/\varphi(q)\)。对第二项作部分求和，余下
+ \[
+ E_r(N)e(\beta N)-2\pi i\beta\int_1^N E_r(t)e(\beta t)\,\mathrm{d}t.
+ \]
+ 其模为 \(O_{B,D}((1+N|\beta|)NL^{-D})\)。乘回每一类的 \(e(ar/q)\)，对互素类求和。取 \(D=H+2B+2\)，便能吸收此处的 \(q(1+N|\beta|)\le Q(1+Q)\)。还须估计 \((n,q)>1\) 的项。若 \(\Lambda(n)\ne0\)，则 \(n\) 必为某个 \(p\mid q\) 的正次幂。每个这样的 \(p\) 贡献的总权为 \(\lfloor\log N/\log p\rfloor\log p\le\log N\)。因 \(2^{\omega(q)}\le q\)，这部分总权为 \(O(L\log(2q))\)，亦可并入余项。
+
+ 最后展开互素条件的示性函数。对 \((a,q)=1\)，有
+ \[
+ \sum_{\substack{1\le r\le q\\(r,q)=1}}e(ar/q)
+  =\sum_{d\mid q}\mu(d)\sum_{1\le s\le q/d}e\bigl(as/(q/d)\bigr)=\mu(q).
+ \]
+ 内层是一个整周期的等比和。因为 \(a\) 与 \(q/d\) 互素，只有 \(q/d=1\) 时它才非零，此时它等于 \(1\)。将该系数乘以 \(V(\beta)/\varphi(q)\)，即得主弧公式。
+\end{proof}
+
+\begin{example}\label{n2:exm:ternary-prime-mod-four}
+ 在 \(\alpha=1/4\) 处，模 \(4\) 的两个互素类分别带相位 \(i\) 和 \(-i\)。两类各有相同的主项，故相加时恰好抵消，对应于 \(\mu(4)=0\)。在 \(\alpha=1/3\) 处，两个互素类的相位之和却是 \(e(1/3)+e(2/3)=-1\)，故 \(S(1/3)=-N/2+O_H(NL^{-H})\)。两处的分母都很小，只有后一处保留了与 \(N\) 同阶的项。
+\end{example}
+
+\subsection{次弧上的素数指数和}
+\label{n2:subsec:1902:05}
+
+式~\eqref{n2:eq:ternary-prime-rational-bound} 中，增大 \(q\) 会使 \(N/\sqrt q\) 变小，却会使 \(\sqrt{Nq}\) 变大。次弧上的有理逼近可取 \(Q<q\le2N/Q\)。用左侧不等式估计第一项，用右侧不等式估计最后一项，就能让两项同时随 \(Q\) 增大而变小。
+
+\begin{theorem}\label{n2:thm:ternary-prime-minor}
+ 设 \(A>0\)，取固定的 \(B\ge2A+12\)，令 \(Q=L^B\)。在式~\eqref{n2:eq:ternary-prime-arcs} 所定义的次弧 \(\mathfrak m\) 上，对充分大的整数 \(N\) 一致有
+ \[
+             \sup_{\alpha\in\mathfrak m}|S(\alpha)|\ll_A NL^{-A}.
+ \]
+\end{theorem}
+\begin{proof}
+ 对每个 \(\alpha\in\mathfrak m\)，\cref{n2:lem:ternary-prime-denominators}给出既约分数 \(a/q\)，使 \(Q<q\le2N/Q\) 且 \(|\alpha-a/q|\le q^{-2}\)，其中 \(\alpha\) 取与该分数相邻的实代表。由于 \(Q\ge2\)，有 \(q\le N\)。分别用下界、上界代入式~\eqref{n2:eq:ternary-prime-rational-bound} 中的 \(N/\sqrt q,\sqrt{Nq}\)，二者均为 \(O(NQ^{-1/2})\)。再乘 \(L^5\)，有 \(L^5Q^{-1/2}\le L^{-A-1}\)；剩下的 \(N^{5/6}L^5\) 对充分大的 \(N\) 也小于 \(NL^{-A}\)。
+\end{proof}
+
+选定 \(A\) 后，可取 \(B=2A+12\) 划弧，再在\cref{n2:prop:ternary-prime-major}中按需要增大 \(H\)。\hyperref[n2:sec:1903]{下一节}在次弧积分中只对一个 \(S(\alpha)\) 使用上界，其余两个因子合为平方均值。这样所需的对数节省便由这个均值的大小决定。

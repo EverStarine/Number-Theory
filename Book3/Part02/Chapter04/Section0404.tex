@@ -1,0 +1,185 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 4.4 曲线上的除子与微分
+% 纲要位置：数论计划纲要.md，第 2900 行。
+
+\section{曲线上的除子与微分}
+\label{n3:sec:0404}
+
+在射影直线上，若要一个函数在 \(t=a\) 处的局部展开有指定的负次项，例如 \(c_2/(t-a)^2+c_1/(t-a)\)，可以直接写下这个分式。若另一个有限有理点 \(t=b\) 处也指定了负次项，就把相应分式加进来。因为每个分式只在各自指定的点有极点，所以它们不会改变别处的负次项。在一般曲线上，给定各处的负次项后，还要判断它们能否由同一个函数实现。为此先用除子登记各点允许的极点阶数，再用微分的留数找出这些局部数据必须满足的条件。以下 \(C\) 是完美域 \(k\) 上的光滑射影几何整曲线，\(F=k(C)\)。
+
+% 纲要位置：数论计划纲要.md，第 2902 行。
+% 纲要条目：除子次数及主除子
+\subsection{除子的次数}
+\label{n3:subsec:0404:01}
+
+对 \(C\) 的闭点取有限形式和 \(D=\sum_P n_PP\)，其中 \(n_P\in\mathbb Z\)。称 \(D\) 为一个\term[chuzi]{除子}[divisor]。当所有 \(n_P\ge0\) 时，称它为\term[youxiaochuzi]{有效除子}[effective divisor]，写作 \(D\ge0\)。所有 \(n_P\ne0\) 的点组成 \(D\) 的\term[zhiji]{支集}[support]，记为 \(\operatorname{supp}D\)。用各闭点的次数作为权，定义除子的次数为
+\[
+  \deg D=\sum_P n_P[\kappa(P):k].
+\]
+例如在 \(\mathbb P^1_{\mathbb Q}\) 上，\(t^2+1\) 确定一个次数二的闭点 \(P\)，在 \(P\) 处正好是一个局部参数。在无穷远点改用参数 \(u=1/t\)，则 \(t^2+1=(1+u^2)/u^2\) 有二阶极点。将零点和极点连同重数记为除子 \(P-2\infty\)，其次数为 \(1\cdot2-2\cdot1=0\)。
+
+\ProseParagraphBreak
+
+一般地，非零函数 \(f\in F^\times\) 所定的\term[zhuchuzi]{主除子}[principal divisor]是 \(\operatorname{div}(f)=\sum_P\operatorname{ord}_P(f)P\)，两个除子相差一个主除子时称为\term[xianxingdengjia]{线性等价}[linear equivalence]。\(D\) 所在的等价类称为\term[chuzilei]{除子类}[divisor class]，记为 \([D]\)。由 \(\operatorname{div}(fg)=\operatorname{div}(f)+\operatorname{div}(g)\)，除子的加法也就确定了除子类的加法。
+
+\ProseParagraphBreak
+
+非零常数的主除子为零。非常数 \(f\) 超越于 \(k\)。在\secref{n3:sec:0403}的模型构造中取 \(z=f\)，所得模型有限地映到射影直线。由模型的唯一性，这个模型就是 \(C\)，因而 \(f\) 给出到射影直线的有限态射。零点和极点分别位于 \(0,\infty\) 的有限纤维中。我们证明这两个纤维按重数计有相同的次数。
+
+\begin{proposition}\label{n3:prop:curve-principal-degree}
+  对每个 \(f\in k(C)^\times\)，都有 \(\deg\operatorname{div}(f)=0\)。
+\end{proposition}
+\begin{proof}
+  设 \(f\) 非常数。在 \(Q=0\) 或 \(\infty\) 取射影直线的局部环 \(A\)，取其在 \(F\) 中的整闭包 \(B\)。有限态射使 \(B\) 成为有限 \(A\)-模；它没有挠元，在离散赋值环 \(A\) 上因而是自由模。张量到 \(k(f)\) 后得到 \(F\)，故其秩为 \(d=[F:k(f)]\)。令 \(u\) 是 \(Q\) 的局部参数，则 \(B/uB\) 作为 \(k=\kappa(Q)\) 上的向量空间维数为 \(d\)。另一方面，\(B/uB\) 按中国剩余定理分解为 \(Q\) 上方各点的局部商环的直积。在 \(P\mid Q\) 的因子中，写 \(u\mathcal O_{C,P}=\mathfrak m_P^{e_P}\)。按 \(\mathfrak m_P\) 的幂逐层取商有 \(e_P\) 层，每层都是一维 \(\kappa(P)\)-空间，故
+  \[
+     d=\sum_{P\mid Q} e_P[\kappa(P):k].
+  \]
+  对 \(Q=0\) 取参数 \(f\)，对 \(Q=\infty\) 取参数 \(1/f\)。上述两种选择分别算出零点除子和极点除子的次数，都是 \(d\)，相减即得结论。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2903 行。
+% 纲要条目：Riemann–Roch 空间
+\subsection{Riemann--Roch 空间}
+\label{n3:subsec:0404:02}
+
+给定 \(D=\sum_Pn_PP\)，把零函数与所有满足 \(\operatorname{div}(f)+D\ge0\) 的 \(f\in F^\times\) 合在一起，得到\term[RiemannRochkongjian]{Riemann--Roch 空间}[Riemann--Roch space]\footnote{黎曼（Bernhard Riemann，1826--1866），德国数学家，研究指定极点的亚纯函数空间。罗赫（Gustav Roch，1839--1866），德国数学家，以微分补全了相应的维数公式。}
+\[
+       L(D)\coloneqq\{f\in F:\operatorname{ord}_P(f)\ge-n_P
+                           \text{ 对每个闭点 }P\},
+       \qquad \ell(D)\coloneqq\dim_k L(D),
+\]
+其中 \(\operatorname{ord}_P(0)=+\infty\)。\symidx{\(L(D),\,\ell(D)\)：除子所定的函数空间及其维数}例如，\(n_P=-2\) 要求函数在 \(P\) 至少有二阶零点。当 \(D'=D+\operatorname{div}(h)\) 时，\(f\mapsto f/h\) 给出 \(L(D)\) 到 \(L(D')\) 的线性同构。若 \(\deg D<0\)，由\cref{n3:prop:curve-principal-degree}，\(\operatorname{div}(f)+D\) 的次数仍负，不可能有效，所以 \(L(D)=0\)。
+
+\ProseParagraphBreak
+
+\hyperref[n3:sec:0403]{上一节}已说明，射影几何整曲线上处处正则的函数都是 \(k\) 中的常数，因为非常数函数必在无穷远点的逆像上有极点。因此 \(L(0)=k\)。现在把某个 \(P\) 处的界放宽一阶。在 \(P\) 取参数 \(u\)，若原系数为 \(n_P\)，将 \(f\in L(D+P)\) 映到 \(u^{n_P+1}f\bmod\mathfrak m_P\)，其核恰为 \(L(D)\)。所以每添一个 \(P\)，维数至多增加 \([\kappa(P):k]\)。取 \(D^+=\sum_P\max(n_P,0)P\)，从 \(0\) 逐点添到 \(D^+\)，得到
+\[
+       \ell(D)\le\ell(D^+)\le 1+\deg D^+ .
+\]
+在射影直线上，\(L(m\infty)\)（\(m\ge0\)）由次数不超过 \(m\) 的多项式组成，添一个无穷远点恰好可添一个新的最高次项。
+
+% 纲要位置：数论计划纲要.md，第 2904 行。
+% 纲要条目：正则微分和典范除子
+\subsection{有理微分与典范除子}
+\label{n3:subsec:0404:03}
+
+在 \(F\) 中取一个超越元 \(t\)，使 \(F/k(t)\) 有限可分。这样的 \(t\) 称为\term[fenlichaoyueyuan]{分离超越元}[separating transcendence element]。我们说明，取任一闭点的局部参数就可以。这样的 \(t\) 在该点的阶为一，因而非常数，故 \(F/k(t)\) 有限。若 \(k\) 特征为零，这个扩张自动可分。
+
+\ProseParagraphBreak
+
+若 \(\operatorname{char}k=p>0\)，记 \(F^p=\{a^p:a\in F\}\)。因 \(k\) 完美，\(k(t)^p=k(t^p)\)。取 \(p\) 次幂给出域同构 \(F\simeq F^p\)，所以
+\[
+    [F^p:k(t^p)]=[F:k(t)],\qquad
+    [F:k(t^p)]=p[F:k(t)] .
+\]
+于是 \([F:F^p]=p\)。由于 \(t\) 的阶为一，\(t\notin F^p\)，故 \(F=F^p k(t)\)。反复取 \(p\) 次幂并添回 \(k(t)\)，得到 \(F=F^{p^r} k(t)\)。对 \(F/k(t)\) 的每个生成元 \(\alpha\)，将其最小多项式写成 \(M(X^{p^a})\)，取使 \(M'\ne0\) 的 \(a\)，则 \(\alpha^{p^a}\) 在 \(k(t)\) 上可分。对有限个生成元取共同的 \(r\ge a\)，其 \(p^r\) 次幂仍都可分，又在 \(k(t)\) 上生成 \(F\)，故 \(F/k(t)\) 可分。
+
+\ProseParagraphBreak
+
+有理微分由符号 \(\mathrm dh\)（\(h\in F\)）生成，满足加法法则、乘积法则及 \(\mathrm dc=0\)（\(c\in k\)）。由这些关系定义的 \(F\)-向量空间记为 \(\Omega_{F/k}\)。取 \(F/k(t)\) 的本原元 \(\theta\)，记其最小多项式为 \(A(X)=\sum_i a_i(t)X^i\)。对 \(A(\theta)=0\) 求微分，得到
+\[
+     A'(\theta)\,\mathrm d\theta
+        =-\sum_i a_i'(t)\theta^i\,\mathrm dt .
+\]
+因 \(A'(\theta)\ne0\)，可以把 \(\mathrm d\theta\) 写成 \(\mathrm dt\) 的倍数。反过来，令 \(t\) 的导数等于一，按上式确定 \(\theta\) 的导数，就能在保持关系 \(A(\theta)=0\) 的条件下将 \(k(t)\) 上的求导延拓到 \(F\)。因此 \(\mathrm dt\ne0\)，即 \(\Omega_{F/k}=F\,\mathrm dt\)。
+
+\ProseParagraphBreak
+
+在 \(R=\mathcal O_{C,P}\) 中对正则函数作同样的构造，得到正则微分模 \(\Omega_{R/k}\)。因 \(C\) 光滑，这是秩一自由 \(R\)-模。又因 \(\kappa(P)/k\) 可分，\(\Omega_{\kappa(P)/k}=0\)。因此由余法序列（见\secref{n3:sec:0905}）得到满射
+\[
+    \mathfrak m_P/\mathfrak m_P^2
+       \longrightarrow \Omega_{R/k}/\mathfrak m_P\Omega_{R/k},
+      \qquad a \bmod\mathfrak m_P^2\longmapsto
+         \mathrm da \bmod\mathfrak m_P\Omega_{R/k} .
+\]
+两边都是一维 \(\kappa(P)\)-空间。若 \(u\) 是局部参数，左边由 \(u\) 的类生成，故 \(\mathrm du\) 在右边的像非零。这说明 \(\mathrm du\) 相对于任一局部基的系数都是单位，因而它本身也是一组基。
+
+\ProseParagraphBreak
+
+把非零有理微分写成 \(\omega=h\,\mathrm du\)，取 \(\operatorname{ord}_P(\omega)=\operatorname{ord}_P(h)\)。换参数时两组基相差一个单位，故此阶数有确定含义。阶数非负表示 \(\omega\) 在该点正则。非零有理微分在某个稠密开集上是正则微分模的基，其余只有有限多个闭点。因此可定义其\term[dianfanchuzi]{典范除子}[canonical divisor]
+\[
+       K_C\coloneqq\operatorname{div}(\omega)=
+                 \sum_P\operatorname{ord}_P(\omega)P.
+\]
+另一支非零微分 \(f\omega\) 的除子为 \(K_C+\operatorname{div}(f)\)。以下说到典范除子时可取上述任一代表。在 \(\mathbb P^1_k\) 上，\(\mathrm dt\) 在仿射直线上处处是基，在无穷远点令 \(u=1/t\) 则 \(\mathrm dt=-u^{-2}\,\mathrm du\)，所以可取 \(K_C=-2\infty\)。
+
+% 纲要位置：数论计划纲要.md，第 2905 行。
+% 纲要条目：局部参数与留数
+\subsection{局部留数}
+\label{n3:subsec:0404:04}
+
+令 \(\widehat{\mathcal O}_P\) 为局部环的完备化，\(F_P\) 为其分式域。可以在 \(\widehat{\mathcal O}_P\) 内唯一地提升剩余域 \(\kappa(P)\) 为一个包含 \(k\) 的系数域。选取 \(\kappa(P)/k\) 的一个本原元，它的可分最小多项式由 Hensel 引理在该剩余类中有唯一的根。由此得到的 \(k\)-嵌入约化后就是恒等映射；它在每个剩余类上的取值同样由其可分最小多项式唯一决定。逐次减去常数项并除以 \(u\)，便有 \(\widehat{\mathcal O}_P=\kappa(P)[\![u]\!]\)、\(F_P=\kappa(P)(\!(u)\!)\)。若
+\[
+       \omega=\left(\sum_{j\ge j_0}a_j u^j\right)\mathrm du,
+       \qquad a_j\in \kappa(P),
+\]
+记 \(\operatorname{res}_P(\omega)=a_{-1}\)，称为该点的\term[liushu]{留数}[residue]。它属于 \(\kappa(P)\)；将不同点的留数相加时，要先取剩余域到 \(k\) 的迹。
+
+\ProseParagraphBreak
+
+换参数及将微分沿有限可分扩张取迹，都服从同一个局部公式。设 \(F_v=\kappa(v)(\!(s)\!)\subset F_P=\kappa(P)(\!(u)\!)\) 是这里出现的有限可分扩张。两个剩余域都是完美域 \(k\) 的有限扩张，故 \(\kappa(P)/\kappa(v)\) 可分；上文的 Hensel 唯一性使两个系数域的嵌入相容。对 \(h\in F_P\)，有
+\begin{equation}\label{n3:eq:local-residue-trace}
+ \operatorname{res}_{v}\bigl(\operatorname{Tr}_{F_P/F_v}(h)\,\mathrm ds\bigr)
+ =
+ \operatorname{Tr}_{\kappa(P)/\kappa(v)}
+       \operatorname{res}_{P}\bigl(h\,\mathrm ds\bigr).
+\end{equation}
+第一卷定理--定义~20.2.1 在剩余域有限时用 Laurent 系数证明了这个公式。我们将同一计算用于任意完美域 \(k\)。先插入中间域 \(\kappa(P)(\!(s)\!)\)。从它到 \(F_v\) 的迹可以逐个系数计算，因为 \(\kappa(P)\) 在 \(\kappa(v)\) 上的一组基也是两个 Laurent 级数域之间的一组基。只需再处理从 \(F_P\) 到中间域的迹。
+
+\ProseParagraphBreak
+
+写 \(s=T(u)\)，设 \(T(X)\) 的首项次数为 \(e\)。模去 \(s\) 等于模去 \(u^e\)，故每个整元都有形如 \(\sum_{j=0}^{e-1}a_j u^j\) 的代表，其中 \(a_j\in\kappa(P)\)。减去这个代表，除以 \(s\)，再重复上述步骤。由完备性，便可将整元写成 \(1,u,\ldots,u^{e-1}\) 在 \(\kappa(P)[\![s]\!]\) 上的线性组合。非零各项的阶模 \(e\) 两两不同，不可能相消，因此这是一组基。
+
+\ProseParagraphBreak
+
+设 \(\Phi(X,s)\) 是 \(u\) 在中间域上的首一最小多项式。由上述幂基，\(\Phi\) 也是乘以 \(u\) 的特征多项式。模 \(s\) 后，乘以 \(u\) 是幂零变换，故 \(\Phi(X,0)=X^e\)。在 \(\kappa(P)[\![X,s]\!]\) 中有
+\[
+   \Phi(X,s)=(T(X)-s)V(X,s),\qquad V(0,0)\ne0.
+\]
+事实上，按 \(T(X)-s\) 作除法，余项是代入 \(s=T(X)\) 得到的 \(\Phi(X,T(X))=0\)。再取 \(s=0\)，得 \(V(X,0)=X^e/T(X)\)，它是单位。比较关于 \(X\) 的对数导数，得
+\[
+   \frac{\Phi_X}{\Phi}=\frac{T'(X)}{T(X)-s}+\frac{V_X}{V}.
+\]
+取 \(0\le j<e\)，两边同乘 \(X^j\)，再比较 \(X^{-1}\) 的系数。
+
+\ProseParagraphBreak
+
+在 \(s\)-进的一个有限完备分裂域中，\(\Phi_X/\Phi\) 等于各根 \(\alpha\) 所对应的 \(1/(X-\alpha)\) 之和。因 \(\Phi\) 模 \(s\) 等于 \(X^e\)，各根的赋值都为正，故可以逐项展开
+\[
+    \frac{1}{X-\alpha}=\sum_{r\ge0}\alpha^r X^{-r-1}.
+\]
+模去分裂域中极大理想的任意固定次幂，右端就只剩有限项。将每个展开式乘以 \(X^j\)，所得 \(X^{-1}\) 项的系数为 \(\alpha^j\)。对各根求和，便得到从 \(F_P\) 到中间域的迹 \(\operatorname{Tr}(u^j)\)。对数导数公式右边的 \(V_X/V\) 没有负次幂，将其余一项中的 \(1/(T(X)-s)\) 按 \(s\) 展开，得到
+\[
+    \operatorname{Tr}(u^j)
+     =\sum_{m\ge0}s^m\operatorname{res}_{u}
+            \left(\frac{u^j T'(u)}{T(u)^{m+1}}\,\mathrm du\right).
+\]
+比较 \(s^m\) 的系数就证明了 \(h=u^j s^{-m-1}\) 时的公式。若 \(h=u^j s^a\)、\(a\ge0\)，两边均无留数，因为 \(u^j s^a\) 及其迹都是整元，而 \(\mathrm ds=T'(u)\,\mathrm du\) 也正则。一般 \(h\) 写成 \(\sum_{j=0}^{e-1}u^j h_j(s)\) 后，只有各 \(h_j(s)\) 的有限个负次项可能贡献留数，所以按上面的计算相加，再沿塔取迹即可。特别地，在同一个局部域中分别用 \(s,u\) 作参数，式~\eqref{n3:eq:local-residue-trace}就说明留数不依赖参数。
+
+% 纲要位置：数论计划纲要.md，第 2906 行。
+% 纲要条目：整体留数关系和主部配对
+\subsection{整体留数和}
+\label{n3:subsec:0404:05}
+
+\begin{theorem}[整体留数定理]\label{n3:thm:curve-residue-sum}
+  设 \(C/k\) 是完美域上的光滑射影几何整曲线。对每支有理微分 \(\omega\)，其各闭点留数的迹满足
+  \[
+       \sum_P\operatorname{Tr}_{\kappa(P)/k}
+             \bigl(\operatorname{res}_P(\omega)\bigr)=0.
+  \]
+\end{theorem}
+\begin{proof}
+  先在 \(\mathbb P^1\) 上算。把微分写成一个既约分式乘以 \(\mathrm dt\)，取一个有限可分常数扩张，使分母的根全在其中。分母每个不可约因子对应的闭点都分成若干个有理点，分别对应于各个剩余域嵌入，原来的参数在每点仍是一阶参数。原留数在各个嵌入下的像的和就是它的迹。作部分分式分解后，多项式乘 \(\mathrm dt\) 在有限处无极点，在无穷处的展开也没有留数。对 \(c(t-a)^{-j}\,\mathrm dt\)，若 \(j\ge2\)，在 \(a\) 和无穷处都没有留数；若 \(j=1\)，两处的留数分别是 \(c\) 和 \(-c\)。逐项相加即得零。
+
+  在一般曲线上取上述分离元 \(t\)，写 \(\omega=h\,\mathrm dt\)。令 \(E=k(t)\)。对每个闭点 \(v\in\mathbb P^1\)，记 \(s\) 为该点的参数，\(E_v\) 为 \(E\) 在 \(v\) 处的完备化。将该点局部环在 \(F\) 中的整闭包模去 \(s^j\)，由中国剩余定理得上方各点相应局部商环的直积。令 \(j\) 趋于无穷，取逆极限，再将 \(s\) 变成可逆元，便有
+  \[
+       F\otimes_E E_v=\prod_{P\mid v}F_P .
+  \]
+  因此 \(\operatorname{Tr}_{F/E}(h)\) 在 \(v\) 处等于这些局部域迹之和。将式~\eqref{n3:eq:local-residue-trace}用于 \(h\,\mathrm dt=(h\,\mathrm dt/\mathrm ds)\,\mathrm ds\)，并把 \(\mathrm dt/\mathrm ds\in E_v\) 提出迹号。于是 \(v\) 上方各点的留数迹之和，等于 \(\operatorname{Tr}_{F/E}(h)\,\mathrm dt\) 在 \(v\) 处的留数迹。再对 \(v\) 求和，就归结到刚算过的射影直线情形。
+\end{proof}
+
+例如 \(\mathbb P^1_{\mathbb Q}\) 上的 \(\mathrm dt/(t^2+1)\) 只有一个闭极点 \(P\)。在 \(u=t^2+1\) 的参数下，微分为 \((2t)^{-1}\,\mathrm du/u\)。在 \(\kappa(P)=\mathbb Q(i)\) 中取 \(t\bmod P=i\)，其留数为 \(1/(2i)\)，非零，但迹为零。
+
+\ProseParagraphBreak
+
+在点 \(P\) 给定一个局部函数 \(a_P\in F_P\) 的负次幂部分，即指定了它的\term[zhubu]{主部}[principal part]。这等于给定 \(a_P\) 模去 \(\widehat{\mathcal O}_P\) 的类。若在有限多个点指定主部，在其余各点要求正则（取 \(a_P=0\)），并且有一个 \(f\in F\) 满足这些条件，那么对每支处处正则的微分 \(\eta\)，乘积 \((a_P-f)\eta\) 在各点都正则，留数均为零。由整体留数和公式，\(\sum_P\operatorname{Tr}_{\kappa(P)/k}\operatorname{res}_P(a_P\eta)=0\)。在\secref{n3:sec:0406}中将证明，所有这样的线性条件合起来也足以保证主部能够实现。

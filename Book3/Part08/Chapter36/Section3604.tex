@@ -1,0 +1,73 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 36.4 Fargues–Fontaine 曲线与局部 Langlands 参数
+
+\section{Fargues–Fontaine 曲线与局部 Langlands 参数}
+\label{n3:sec:3604}
+
+\hyperref[n3:ch:35]{上一章}给出了两个不同的混合特征域，它们的倾斜彼此同构。固定一个代数闭的倾斜域后，每选一个它在 \(\mathbb Q_p\) 上的非倾斜化，就得到 Witt 向量环中一个 Fontaine 同态的核。按 Frobenius 作用取轨道后，这些非倾斜化对应于 Fargues--Fontaine 曲线上的经典点。下面再在一个经典点处更换向量丛的整格，写出局部 Hecke 对应的一次修改。
+
+\subsection{Fargues–Fontaine 曲线}
+\label{n3:subsec:3604:01}
+
+先取系数域 \(E=\mathbb Q_p\)。设 \(F\) 是特征为 \(p\) 的代数闭完备非平凡秩一赋值域，选 \(0<|\varpi|<1\) 的元素 \(\varpi\in F\)。给 \(A=W(\mathcal O_F)\) 赋予 \((p,[\varpi])\)-进拓扑。在赋值谱 \(\operatorname{Spa}(A,A)\) 中，取 \(p\) 和 \([\varpi]\) 都不为零的开子空间 \(Y\)。Witt Frobenius \(\varphi\) 固定 \(p\)，并将 \([\varpi]\) 送到 \([\varpi]^p\)。在秩一点 \(x\) 上比较这两个元素的大小，令
+\[
+ r(x)=\frac{\log|[\varpi](x)|}{\log|p(x)|}.
+\]
+两者的绝对值均在零与一之间，所以 \(r(x)>0\)。在 \(\varphi x\) 上求值，就是将函数先施 \(\varphi\) 再在 \(x\) 上求值。分母不变，分子乘 \(p\)，所以 \(r(\varphi x)=p\,r(x)\)。一般点的半径由其秩一泛化求得，得到整个 \(|Y|\) 上连续的半径函数。于是在每个点附近可取 \(a<r(x)<b\) 且 \(b<pa\) 的开邻域。Frobenius 的非零次幂将区间乘以 \(p\) 的非零整数次幂，所得邻域都与原邻域不相交。按此作用取商，得到解析的\term[farguesfontainequxian]{Fargues–Fontaine 曲线}[Fargues–Fontaine curve] \(X_{F,E}=Y/\varphi^{\mathbb Z}\)。该商存在于 adic 空间范畴。曲线上的经典点是次数一的有效 Cartier 除子，对应于 \(F\) 在 \(E\) 上的非倾斜化模 Frobenius 轨道。\cite[第~I.2、II.1~节，命题~I.2.3、II.1.22]{FarguesScholzeGeometrizationV4}
+
+\ProseParagraphBreak
+
+写 \(X=X_{F,E}\)。对最简分数 \(\lambda=d/h\)，其中 \(h>0\)，曲线上有稳定向量丛 \(\mathcal O_X(\lambda)\)，其秩为 \(h\)，次数为 \(d\)。例如取整数 \(n\) 时，把 \(Y\) 上的平凡线丛沿轨道用 \(p^{-n}\varphi\) 黏合，便得到 \(\mathcal O_X(n)\)。这里下降用的半线性算子有斜率 \(-n\)，所得线丛的次数是 \(n\)。对于在 \(F\) 上的这条曲线，向量丛分类定理断言，每个向量丛都同构于有限个 \(\mathcal O_X(\lambda)\) 的直和，各斜率及其重数唯一。斜率是次数除以秩；一个向量丛半稳定，是指其每个非零子丛的斜率均不超过全丛的斜率。\cite[第~II.2~节第~58~页、定理~II.2.14]{FarguesScholzeGeometrizationV4}
+
+\newpage
+\begin{example}\label{n3:exm:ff-rank-two}
+ 设 \(\mathcal E\) 的秩为二、次数为一。若它半稳定，分类定理中所有直和项都必须有斜率 \(1/2\)。事实上，斜率的加权平均为 \(1/2\)，若不全相等，最大斜率的那一项便会破坏半稳定性。由于 \(\mathcal O_X(1/2)\) 的秩已是二，故 \(\mathcal E\simeq\mathcal O_X(1/2)\)。而 \(\mathcal O_X(1)\oplus\mathcal O_X\) 也有同样的秩与次数，却含有斜率为一的线子丛。要区分两者，需要知道子丛的次数。
+\end{example}
+
+\subsection{钻石的商表示}
+\label{n3:subsec:3604:02}
+
+要让非倾斜化在一族空间上变化，可在所有特征 \(p\) 的完美胚空间上测试它。设 \(\mathrm{Perf}\) 为这些空间构成的范畴。对仿射完美胚空间之间的态射 \(Y\to X\)，若 \(Y\) 可写成一族仿射完美胚空间到 \(X\) 的平展态射的逆极限，指标范畴小且余滤，就称它为仿射 pro-平展。对一般态射，在源空间每点附近允许同时缩小源与目标为开仿射，要求所得态射仿射 pro-平展。一个 pro-平展覆盖由一族 pro-平展态射 \(T_i\to T\) 组成，并要求 \(T\) 的每个拟紧开集都等于有限个 \(T_i\) 中的拟紧开集的像之并。借此可在纤维积上比较局部对象。\cite[定义~7.8、8.1]{ScholzeDiamondsV4}
+
+\ProseParagraphBreak
+
+设 \(U\) 是特征 \(p\) 的完美胚空间，\(R\subset U\times U\) 是可由完美胚空间表示的等价关系，两个投影 \(R\rightrightarrows U\) 都是 pro-平展态射。在 pro-平展层范畴中取商 \(D=U/R\)。能这样表示的层称为\term[zuanshi]{钻石}[diamond]。具体地，在测试空间 \(T\) 上，一个截面可以由覆盖 \(T_i\to T\) 上的映射 \(T_i\to U\) 给出，要求它们在交集上的有序对落在 \(R\) 中。因而商层的截面可以仅在覆盖上具有代表元。底拓扑空间是 \(|U|\) 关于 \(|R|\) 所给关系的商，且商拓扑与表示的选择无关。\(v\)-覆盖保留上面关于拟紧开集的覆盖要求，允许使用一般态射。每个钻石对这种覆盖也满足下降。\cite[定义~8.1、11.1、11.14，命题~11.9、11.13]{ScholzeDiamondsV4}
+
+\begin{example}\label{n3:exm:diamond-descent}
+ 设 \(F_0=\widehat{\bigcup_n\mathbb F_p((t^{1/p^n}))}\)，\(F_1\) 由同样的式子把常数换成 \(\mathbb F_{p^2}\) 得到。取 \(\mathbb F_{p^2}\) 在 \(\mathbb F_p\) 上的一组基。将每个 Laurent 系数在此基上展开，同一幂次的两个分量同时为零恰好等价于原系数为零，因而级数的赋值是两组分量赋值中的最小者。这个分解延拓到完备化，给出 \([F_1:F_0]=2\)，非平凡自同构由常数上的 \(p\) 次幂给出。令 \(U_i=\operatorname{Spa}(F_i,\mathcal O_{F_i})\)。基变换到 \(F_1\) 后，常数生成元的二次最小多项式分裂成两个不同的一次因子，故 \(U_1\times_{U_0}U_1\) 是两份 \(U_1\) 的不交并。这正是该覆盖的等价关系。其商层为 \(U_0\)。在 \(T=U_0\) 上，恒等映射是商层的截面，但它在 \(U_1(T)\) 中没有代表元，否则就有 \(F_0\)-代数映射 \(F_1\to F_0\)。拉回到覆盖 \(U_1\to U_0\) 才能用恒等映射 \(U_1\to U_1\) 来表示它。
+\end{example}
+
+对 \(\mathbb Q_p\) 上的解析 adic 空间 \(Z\)，记其钻石为 \(Z^\diamondsuit\)。在 \(T\in\mathrm{Perf}\) 上，其截面由非倾斜化 \(T^\sharp\)、识别 \((T^\sharp)^\flat\simeq T\) 和一个 \(T^\sharp\to Z\) 的态射给出，并按相容同构认同。以 \(Z=\operatorname{Spa}(\mathbb Q_p,\mathbb Z_p)\) 为例，在 \(T=\operatorname{Spa}(F,\mathcal O_F)\) 上，这正是指定一个在 \(\mathbb Q_p\) 上的非倾斜化。此时还保留了与 \(F\) 的识别，随后取 Frobenius 轨道才得到\hyperref[n3:subsec:3604:01]{前一小节}的曲线点。\cite[引理~15.1、定义~15.5、引理~15.6]{ScholzeDiamondsV4}
+
+\subsection{局部 Langlands 参数}
+\label{n3:subsec:3604:03}
+
+取剩余特征为 \(p\)、剩余域基数为 \(q\) 的非 Archimedes 局部域 \(E\)，固定与 \(p\) 不同的素数 \(\ell\)，并在 \(\overline{\mathbb Q}_\ell\) 中选定 \(\sqrt q\)。以下取 \(G\) 为 \(E\) 上的分裂连通约化群。其对偶群 \(\widehat G\) 由对偶根数据确定。例如 \(G=\operatorname{GL}_n\) 时，对偶群仍为 \(\operatorname{GL}_n\)。记 \(W_E\) 为 Weil 群，\(I_E\) 为惯性群；\(W_E/I_E\simeq\mathbb Z\)。在分裂情形，一个 \(\overline{\mathbb Q}_\ell\) 值的 Weil 参数是连续同态 \(W_E\to\widehat G(\overline{\mathbb Q}_\ell)\)，按 \(\widehat G\) 的共轭认同。允许系数变化并保留每个参数的自同构，就得到参数叠。对 \(\operatorname{GL}_n\)，半单参数对应半单的 \(n\) 维 Weil 表示。\cite[第~I.8~节]{FarguesScholzeGeometrizationV4}
+
+\ProseParagraphBreak
+
+曲线一侧的对象是 \(G\)-丛及其同构。给 \(\overline{\mathbb F}_q\) 上的完美胚空间 \(S\) 配上相对曲线 \(X_{S,E}\) 上 \(G\)-丛的群胚，得到叠 \(\operatorname{Bun}_G\)。一次修改包括相对次数一 Cartier 除子、两个丛及一个在除子外的同构，并要求这个同构和它的逆沿除子亚纯，即允许的极点有有限阶。固定除子后，分别取两个丛给出 Hecke 对应的两端。若也让除子变化，则投向第二个丛时同时记录除子。\cite[定义~I.2.4，第~I.3、I.5~节]{FarguesScholzeGeometrizationV4}
+
+\ProseParagraphBreak
+
+沿该对应作层的拉回与推出，并利用修改腿上的 Weil 群作用，可以构造同\chapref{n3:ch:34}类似的出游算子。每个不可约光滑 \(\overline{\mathbb Q}_\ell\)-表示从平凡 \(G\)-丛对应的子叠作零延拓，得到构造所需的层对象。Fargues 与 Scholze 证明，这些算子在该对象上的标量值唯一确定一个连续半单参数的共轭类。在环面情形，所得参数与局部类域论相容。\cite[第~I.9~节，命题~I.9.1、定理~I.9.6(i)]{FarguesScholzeGeometrizationV4}
+
+\begin{example}\label{n3:exm:local-unramified-parameter}
+ 在 \(G=\mathbb G_m\) 时，给定 \(a\in\overline{\mathbb Q}_\ell^\times\)，令 \(\chi(x)=a^{v_E(x)}\)，其中统一化元的赋值为一。这是 \(E^\times\) 的非分歧光滑特征。取把统一化元送到几何 Frobenius 的互反映射，所得参数在惯性群上平凡，且在几何 Frobenius 上取值 \(a\)。因 \(W_E/I_E\) 由该元生成，全部取值已经确定。固定这个参数后，算术 Frobenius 是几何 Frobenius 的逆，所以它在算术 Frobenius 上取 \(a^{-1}\)。
+\end{example}
+
+\subsection{整格的指数}
+\label{n3:subsec:3604:04}
+
+为了说明格的指数为何需要在整系数上计算，先在 \(\mathbb Z_p\) 上比较两条格，再分别反演 \(p\) 和模 \(p\)。例如设 \(\Lambda=\mathbb Z_p e_1\oplus\mathbb Z_p e_2\)，取 \(m\ge1\) 与
+\(\Lambda_m=\mathbb Z_p e_1\oplus p^m\mathbb Z_p e_2\)。
+包含映射的余核是 \(\mathbb Z/p^m\mathbb Z\)。张量 \(\mathbb Q_p\) 后，该映射变成同构，各个 \(m\) 都给出同一个有理空间。若先模 \(p\)，第二个基向量 \(p^m e_2\) 在 \(\Lambda_m/p\Lambda_m\) 中非零，在 \(\Lambda/p\Lambda\) 中却映为零。这里多出的核恰是对上述余核取 \(\operatorname{Tor}_1^{\mathbb Z_p}(-,\mathbb F_p)\) 所得的一维空间。因而在比较定理中把整系数的导出换底换成有理换底，会丢掉这里算出的指数。
+
+\subsection{向量丛的局部修正}
+\label{n3:subsec:3604:05}
+
+回到 \(E=\mathbb Q_p\) 和\subsecref{n3:subsec:3604:01}的曲线。取一个次数一经典点 \(x\)，设对应的非倾斜化为 \(F^\sharp\)。用这一非倾斜化的 Fontaine 同态 \(W(\mathcal O_F)\to\mathcal O_{F^\sharp}\)，在反演 \(p\) 后沿其核完成，得到离散赋值环 \(B_{\mathrm{dR}}^+\)。它就是 \(x\) 的完成局部环，剩余域为 \(F^\sharp\)，分式域为 \(B_{\mathrm{dR}}\)。这与\secref{n3:sec:2501}从 \(\mathbb C_p\) 出发时的构造相同。取其统一化元 \(\xi\)。对 \(\operatorname{GL}_n\)，在 \(x\) 外固定平凡丛之后，在 \(x\) 处选择另一个 \(B_{\mathrm{dR}}^+\)-格就规定了修正。具体地，要求点外的同构沿除子亚纯，由 Beauville--Laszlo 黏合将该格和点外的平凡丛拼成向量丛。取基时，格的变换由 \(B_{\mathrm{dR}}\) 上的可逆矩阵表示；在两端分别更换整基，恰好对应矩阵的左右整可逆变换。于是 Smith 标准形中的整数就记录了这两个格的相对位置。\cite[第~I.2、I.6、III.3~节（第~97--98~页）]{FarguesScholzeGeometrizationV4}
+
+\ProseParagraphBreak
+
+记 \(D=B_{\mathrm{dR}}^+\)。在秩二的格 \(D^2\) 中，将第一个基向量乘以 \(\xi\)，得到子格 \(L=\xi D e_1\oplus D e_2\)。商 \(D^2/L\) 是剩余域的一份副本。一般地，只规定商的长度为一时，商会被 \(\xi\) 消去，故 \(\xi D^2\subseteq L\)。此时 \(L/\xi D^2\) 是 \((F^\sharp)^2\) 中的一条直线。反过来，任一直线在约化映射 \(D^2\to(F^\sharp)^2\) 下的原像都是这样的格。故固定原格和长度一的下修正，所有选择由 \(\mathbb P^1(F^\sharp)\) 参数化。这样便算出了固定修改点、原格和相对位置时，Hecke 纤维在剩余域上的点。要从各纤维得到局部 Langlands 参数，还需对整个 Hecke 对应构造平展层的上同调，并比较不同修正点合并时的算子；这些步骤由几何 Satake 等价和出游算子的构造完成。\cite[第~I.6--I.9~节]{FarguesScholzeGeometrizationV4}

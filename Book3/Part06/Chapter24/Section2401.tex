@@ -1,0 +1,101 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 24.1 形式谱与完备化
+
+\section{形式谱与完备化}
+\label{n3:sec:2401}
+
+在完备离散赋值环 \(R\) 上取仿射直线 \(\operatorname{Spec}R[T]\)，设 \(\pi\) 是统一化元。整点 \(T=\pi\) 和 \(T=1\) 分别约化为零和一。按 \(\pi\) 的幂完备化，两个点都能继续用于求值。若只保留约化到零的点，可以改按理想 \((\pi,T)\) 的幂完备化，把 \(T\) 的高次幂也当作趋于零。下面从这两种取模规则求出所得的幂级数环。
+
+\subsection{理想进完备化}
+\label{n3:subsec:2401:01}
+
+本章先固定带非平凡离散赋值的完备域 \(K\)，用 \(R\) 表示其赋值环，取统一化元 \(\pi\)，记 \(k=R/\pi R\)。加法赋值取 \(v(\pi)=1\)，乘法绝对值取 \(0<|\pi|<1\)，于是 \(|a|=|\pi|^{v(a)}\)（\(a\ne0\)）。需要讨论几何点时会指明所取的完备扩域。
+
+\ProseParagraphBreak
+
+给定交换环 \(A\) 及理想 \(I\)，以 \(I^n\) 为零的邻域基便得到 \(I\) 进拓扑。按自然商映射取逆极限，定义
+\[
+                 \widehat A_I=\varprojlim_{n\ge1} A/I^n .
+\]
+一个元素就是一列相容的剩余类。环 \(A\) 到这个极限的核为 \(\bigcap_n I^n\)。若自然映射是同构，便称 \(A\) 对该拓扑完备且分离。若存在正整数 \(a,b\) 使 \(I^a\subseteq J\)、\(J^b\subseteq I\)，则 \(I^{an}\subseteq J^n\)、\(J^{bn}\subseteq I^n\) 对每个 \(n\) 都成立。因此，以其中一列理想为零的邻域基时，每个零的邻域都包含另一列的某项。两列定义同一拓扑，所得完备化也相同。
+
+\begin{theoremdefinition}\label{n3:prop:formal-two-completions}
+ 对 \(A=R[T]\)，沿 \((\pi)\) 及沿 \((\pi,T)\) 完备化，分别得到
+ \[
+   R\langle T\rangle=
+    \left\{\sum_{j\ge0}a_jT^j:\ a_j\in R,\ a_j\longrightarrow0\right\},
+       \qquad R[[T]] .
+ \]
+ 称这里的 \(R\langle T\rangle\) 为 \(R\) 上的\term[xianzhimijishuhuan]{限制幂级数环}[restricted power series ring]。
+\end{theoremdefinition}
+\begin{proof}
+ 模 \(\pi^n\) 后的代表元是多项式，各次系数随 \(n\) 相容，逐次取极限得 \(a_j\in R\)。在每个固定的模数 \(\pi^n\) 下只有有限多个非零系数，恰是说 \(a_j\to0\)。反过来，满足这个条件的级数逐层约化为多项式，所得剩余类相容，且加法和乘法都与逐层运算相容。
+
+ 对 \(J=(\pi,T)\)，\(J^n\) 由 \(\pi^n,\pi^{n-1}T,\ldots,T^n\) 生成。模 \(J^n\) 时，次数 \(j<n\) 的系数只须取模 \(\pi^{n-j}\)，其余项全消去。因此固定 \(j\) 并令 \(n\) 增大，仍可恢复一个任意的 \(a_j\in R\)。现在每个模数只察看前 \(n\) 项，全部系数之间不再有趋于零的要求。任何 \(R\) 中的系数列按同样的截断规则都给出逆极限的一个元素。
+\end{proof}
+
+同样，\(R[T_1,\ldots,T_d]\) 的 \(\pi\) 进完备化是多元限制幂级数环 \(R\langle T_1,\ldots,T_d\rangle\)，其系数在总次数趋于无穷时趋于零。这些完备化都是 Noether 环，因为在 Noether 环中沿理想完备化仍得 Noether 环，见\cite[Tag~05GH]{StacksProject}。
+
+\subsection{形式谱的结构层}
+\label{n3:subsec:2401:02}
+
+以下取有限生成理想 \(I\subseteq A\)，设 \(A\) 关于 \(I\) 完备且分离。每个 \(\operatorname{Spec}(A/I^n)\) 的点都对应于包含 \(I\) 的素理想，因为素理想包含 \(I^n\) 当且仅当包含 \(I\)。所以这些空间都以相同的拓扑空间 \(V(I)\) 为底空间。可在这个固定的空间上将它们的结构层取逆极限。所得空间连同这层拓扑环，称为 \(A\) 的\term[xingshipu]{形式谱}[formal spectrum]，记为 \(\operatorname{Spf}A\)。\symidx{\(\operatorname{Spf}A\)：形式谱}局部同构于这类空间的局部拓扑环化空间称为\term[xingshigaixing]{形式概形}[formal scheme]。这些定义见\cite[第~7.2~节，定义~2、3]{Bosch2014FormalRigid}。
+
+\begin{proposition}\label{n3:prop:formal-basic-open}
+ 设 \(I\) 为环 \(A\) 的有限生成理想，\(A\) 对 \(I\) 进拓扑完备且分离。给定 \(f\in A\)，在 \(\operatorname{Spf} A\) 的基本开集 \(D(\bar f)\subseteq\operatorname{Spec}(A/I)\) 上，截面环是 \(A_f\) 的 \(IA_f\) 进完备化。特别地，全局截面环为 \(A\)。
+\end{proposition}
+\begin{proof}
+ 在第 \(n\) 层，同一开集的截面是 \((A/I^n)_f=A_f/I^nA_f\)，层间的限制与商映射相容。相容的局部截面可以逐层黏合。各层黏合的唯一性又使所得截面在相邻层间相容，因此逆极限已是一层，取截面就是取上述环的逆极限。令 \(f=1\)，由 \(A\) 的完备性得到全局截面环为 \(A\)。
+
+ 再看点 \(x\) 处的茎。若一个截面在第一层的像在 \(x\) 处取值非零，就可缩小基本开集，使这个像可逆。由局部化环到第一层的满射，将它的逆提升为截面 \(h\)。原截面乘 \(h\) 得 \(1-u\)，其中 \(u\) 在第一层为零。因此 \(u^n\) 在第 \(n\) 层为零，几何级数 \(\sum_{j\ge0}u^j\) 给出 \(1-u\) 的逆。这样，在 \(x\) 处取值非零的芽都可逆，故茎是局部环。
+\end{proof}
+
+例如在 \(\operatorname{Spf}R\langle T\rangle\) 上，\(D(\bar T)\) 的截面模 \(\pi^n\) 是 Laurent 多项式环 \((R/\pi^nR)[T,T^{-1}]\)。取逆极限得形如 \(\sum_{j\in\mathbb Z}a_jT^j\) 的截面，其中 \(a_j\in R\)，且当 \(|j|\to\infty\) 时 \(a_j\to0\)。正负两端都要趋于零，才能保证每一层只剩有限项。
+
+\subsection{特殊纤维与形式邻域}
+\label{n3:subsec:2401:03}
+
+设 \(A\) 是一个 \(\pi\) 进完备且分离的拓扑有限型 \(R\)-代数，即有限个变量的限制幂级数环 \(R\langle T_1,\ldots,T_d\rangle\) 的商，取商拓扑。其形式谱在 \(k\) 上的特殊纤维是普通概形 \(\operatorname{Spec}(A/\pi A)\)。底空间只能看出这层上的素理想，厚化 \(\operatorname{Spec}(A/\pi^n A)\) 却能区分在模 \(\pi\) 时相同的截面。把连续 \(R\)-代数同态 \(A\to R\) 称为 \(\operatorname{Spf}A\) 的 \(R\)-值点。例如在 \(\operatorname{Spf}R\langle T\rangle\) 上，两个点 \(T=0\) 和 \(T=\pi\) 有相同的约化。在模 \(\pi^2\) 时，两点的坐标已经不同。
+
+\ProseParagraphBreak
+
+若在特殊纤维内指定闭子概形 \(Z\)，取它在 \(A\) 中的定义理想 \(J\supseteq(\pi)\)，则沿 \(Z\) 的\term[xingshilinyu]{形式邻域}[formal neighbourhood]由 \(\operatorname{Spf}\widehat A_J\) 描述，定义拓扑现在是 \(J\) 进拓扑。以仿射直线特殊纤维的原点为例，理想为 \((\pi,T)\)。模掉它的第 \(n\) 次幂仍是\cref{n3:prop:formal-two-completions}中的有限截断，故完备化是 \(R[[T]]\)。其形式谱只有一个底空间点。这里须保留所选拓扑。在这个形式概形上模 \(\pi\)，所得是带 \(T\) 进拓扑的 \(\operatorname{Spf}k[[T]]\)。它的底空间也只有一个点，而截面环中仍有形式变量 \(T\)。
+
+\subsection{开圆盘与闭圆盘}
+\label{n3:subsec:2401:04}
+
+给定完备赋值扩域 \(L/K\)，记 \(L^\circ=\{t:|t|\le1\}\)。把 \(T\) 送到 \(t\in L^\circ\)，任一限制幂级数 \(\sum a_jT^j\) 在 \(t\) 处都能求值，因为 \(|a_jt^j|\le |a_j|\to0\)。非 Archimedes 三角不等式说明任意一段尾和的绝对值至多为其中各项绝对值的最大值，所以级数收敛并给出连续 \(R\)-代数同态 \(R\langle T\rangle\to L^\circ\)。反过来，连续 \(R\)-代数同态由 \(T\) 的像唯一决定，因为多项式稠密。因此这个整模型描述闭单位圆盘。
+
+\ProseParagraphBreak
+
+若源改为带 \((\pi,T)\) 进拓扑的 \(R[[T]]\)，则 \(T^n\) 趋于零。连续性要求 \(t^n\to0\)，即 \(|t|<1\)。这个条件也充分。任意 \(\sum a_jt^j\) 的尾项都趋于零，且 \((\pi,T)^n\) 的像中元素的绝对值至多为 \(\max(|\pi|,|t|)^n\)。所得同态连续，也由 \(t\) 唯一确定。这正是开单位圆盘。一个闭圆盘的点约化到原点，意思是它的坐标在 \(L^\circ\) 的剩余域中为零，也就是 \(|t|<1\)。这样，沿原点的形式完备化在解析一侧选出了约化到该点的整个开圆盘。
+
+\begin{example}\label{n3:exm:formal-geometric-series}
+ 级数 \(\sum_{j\ge0}T^j\) 属于 \(R[[T]]\)，在开单位圆盘上等于 \((1-T)^{-1}\)，因为从 \(j=0\) 加到 \(j=n\) 的部分和乘 \(1-T\) 等于 \(1-T^{n+1}\)。在闭圆盘上的点 \(T=1\)，级数的通项不趋于零，且 \(1-T\) 在那里为零。下一节将用系数趋于零的幂级数描述闭单位圆盘上的解析函数。若有这样的延拓 \(F=\sum b_jT^j\)，将它限制到 \(T=\pi S\) 后比较幂级数系数，便有 \(b_j\pi^j=\pi^j\) 对所有 \(j\) 成立。于是 \(b_j=1\)，与闭圆盘上要求 \(b_j\to0\) 矛盾。
+\end{example}
+
+\subsection{闭圆盘的整模型}
+\label{n3:subsec:2401:05}
+
+若 \(A\) 是拓扑有限型且无 \(\pi\)-挠的 \(R\)-代数，就称 \(\operatorname{Spf}A\) 为\term[yunxufangshexingshimoxing]{允许仿射形式模型}[admissible affine formal model]。限制幂级数环是 Noether 环，故取商所用的理想自动有限生成。这满足了允许代数的有限呈示要求，见\cite[第~7.3~节，定义~3 及第~7.4~节，定义~1、注~2]{Bosch2014FormalRigid}。将 \(\pi\) 逆置，得泛纤维的函数代数 \(A[1/\pi]\)。\hyperref[n3:sec:2402]{下一节}将从这个代数构造解析空间。
+
+\ProseParagraphBreak
+
+为什么要假设拓扑有限型？带 \((\pi,T)\) 进拓扑的 \(R[[T]]\) 不属于这一类，因为 \(T^j\to0\)，却没有一个 \(T^j\) 属于 \(\pi R[[T]]\)。逆置 \(\pi\) 后只得到系数有共同分母的幂级数，而开单位圆盘上的解析函数可以没有这种分母，见\cref{n3:ex:open-disc-unbounded-series}。
+
+\ProseParagraphBreak
+
+取泛纤维时允许除以 \(\pi\) 的幂，所以从泛纤维代数不能直接读出哪些元素原来就在 \(A\) 中。下面的两个整模型在逆置 \(\pi\) 后相同，模 \(\pi\) 却给出不同的环。
+
+\begin{example}\label{n3:exm:formal-model-thick-line}
+ 闭单位圆盘的通常模型是 \(R\langle T\rangle\)。另取
+ \[
+            B=R\langle X,Y\rangle/(Y^2-\pi^2X),\qquad
+            X\longmapsto T^2,\quad Y\longmapsto\pi T .
+ \]
+ 在 \(B\) 中，每个元素都能写成 \(b_0(X)+Yb_1(X)\)，其中 \(b_0,b_1\in R\langle X\rangle\)。对单项式可用 \(Y^{2m}=\pi^{2m}X^m\) 化简。对限制级数也可以逐项化简。事实上，\(Y^{2m}-(\pi^2X)^m\) 除以 \(Y^2-\pi^2X\) 所得的商是整系数多项式，各系数绝对值至多为一。奇次幂再乘一个 \(Y\) 即可。因此把各项化简时所减去的倍数求和，商仍然收敛，所得等式在 \(B\) 中成立。
+
+ 代入 \(T\) 后，两个部分分别只含偶次幂和奇次幂。比较各次系数可知这个表达唯一，且 \(B\to R\langle T\rangle\) 为单射。因此 \(B\) 没有 \(\pi\)-挠。它的像恰由奇次系数都能被 \(\pi\) 整除的级数组成。特别是像包含整个 \(\pi R\langle T\rangle\)。逆置 \(\pi\) 后，两边的代数相同，连同由整格定义的拓扑也相同，因为 \(\pi R\langle T\rangle\subseteq B\subseteq R\langle T\rangle\)。
+
+ 两个模型的特殊纤维分别有坐标环 \(k[t]\) 和 \(k[x,y]/(y^2)\)。后一个环中的 \(y\) 是非零幂零元，所以这两条特殊纤维不同构。\secref{n3:sec:2404}还将考察圆环的整模型。沿含有 \(\pi\) 的幂的理想吹起后，可以逐个坐标图检查泛纤维怎样保持不变。
+\end{example}

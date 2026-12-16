@@ -1,0 +1,135 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2413 至 2453 行。
+
+\chapter[\texorpdfstring{\(\mathrm{GL}_2\)}{\detokenize{GL_2}} 的局部表示论]{\mbox{\(\mathrm{GL}_2\) 的}\allowbreak\mbox{局部表示论}}
+\label{n2:ch:28}
+\BookChapterNumber{n2:ch:28}
+
+\begin{chapterabstract}
+ 经典尖点新形式在好素数处的 Euler 因子有两个参数。在剩余域有 \(q\) 个元素的局部域上，这两个参数可从球向量读出。若标准球 Hecke 算子与素元标量矩阵在球直线上的本征值分别为 \(\lambda,\omega\)，则参数的和为 \(q^{-1/2}\lambda\)，积为 \(\omega\)。对于无限维不可约可容许表示，即使没有球向量，也可以沿上三角幺幂子群构造 Whittaker 函数，用积分求出局部 \(L\) 因子。将固定向量的条件放宽到只要求被 \(K_1(\mathfrak p^m)\) 固定，第一次出现非零不变向量时的 \(m\) 就是局部导子指数。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 用紧子群平均计算不变向量，并说明平滑对偶及幺幂子群的余不变量如何构造。
+ \item 计算主系列球向量上的交织积分，判断诱导表示何时可约，区分两种参数顺序下的子表示与商表示。
+ \item 通过格链计算球 Hecke 代数的卷积，由球函数递推恢复 Satake 参数和中心特征。
+ \item 构造主系列的 Whittaker 泛函，求无分歧局部积分，并计算改变加法特征后函数方程的因子。
+ \item 在一个二进超尖表示中找出新向量，在实位置由旋转作用辨认全纯离散系列的权。
+ \end{itemize}
+\end{learninggoals}
+
+\secref{n2:sec:2501}中，好素数 \(p\) 处的 Hecke 算子有 \(p+1\) 项。这个数来自格的计数。标准格 \(\mathbb Z_p^2\) 的每个指数 \(p\) 子格都包含 \(p\mathbb Z_p^2\)，模 \(p\) 后恰是一条直线。反过来，每条直线的原像都是这样一个子格。因为 \(\mathbb F_p^2\) 的 \(p^2-1\) 个非零向量按每条直线 \(p-1\) 个分组，所以共有 \(p+1\) 条直线。
+
+\ProseParagraphBreak
+
+标准格由 \(K=\mathrm{GL}_2(\mathbb Z_p)\) 保持。设 \(\mathrm{GL}_2(\mathbb Q_p)\) 的一个表示中，\(K\)-不变向量组成一条直线。取这条直线上的非零向量 \(v\)，用矩阵 \(g\) 作用于它，所得向量未必还在直线上。再对 \(K\) 取平均，就回到这条直线上，得到 \(v\) 的一个标量倍。若取 \(K\) 的体积为一，把这个平均值乘以双陪集 \(KgK\) 的体积，就得到相应的 Hecke 算子作用于 \(v\) 的结果。
+
+\ProseParagraphBreak
+
+怎样从同一个表示求出 Euler 因子？经典情形下，沿实轴平移的变换律让我们能用 Fourier 系数研究模形式。在局部群上，平移由上三角幺幂矩阵表示。取一个按非平凡加法特征变换的线性泛函，把它作用在 \(v\) 的各个平移上，就得到 Whittaker 函数。对于无分歧的无限维不可约可容许表示，取导子理想为 \(\mathbb Z_p\) 的加法特征，将球 Whittaker 函数在单位元处的值和 \(\mathbb Z_p^\times\) 的乘法体积都定为一，便能从一个积分算出二次 Euler 因子。
+
+\input{Part06/Chapter28/Section2801}
+\input{Part06/Chapter28/Section2802}
+\input{Part06/Chapter28/Section2803}
+\input{Part06/Chapter28/Section2804}
+\input{Part06/Chapter28/Section2805}
+
+\begin{chaptersummary}
+ 在无分歧情形，标准球 Hecke 算子与素元标量矩阵的本征值 \(\lambda,\omega\) 确定二次方程 \(Z^2-q^{-1/2}\lambda Z+\omega=0\)，它的根就是 Satake 参数。若这个无分歧不可约可容许表示还是无限维的，且加法特征的导子理想为 \(\mathcal O\)，则球 Whittaker 函数在对角参数的赋值为负时取零。从 \(W^\circ(1)=1\) 出发，递推即可求出其余各值。取 \(\mathcal O^\times\) 的乘法体积为一，按赋值分组积分，便得到以这两个参数写成的 Euler 因子。在分歧处没有球向量，局部新向量定理仍能确定最小层的不变直线。\hyperref[n2:ch:29]{下一章}把经典尖点形式提升到 adèle 群上，考察各处的平移如何作用，并说明纯张量的整体 Whittaker 函数怎样分解为局部 Whittaker 函数的乘积。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:2801:principal-level}
+ 对无分歧的 \(\chi_1,\chi_2\) 和 \(m\ge1\)，求 \(I(\chi_1,\chi_2)^{K(m)}\) 的维数，并求 \(\mathrm{St}^{K(m)}\) 的维数。
+\end{exercise}
+\begin{solution}
+ 因 \(G=BK\)，且左变换因子在 \(B\cap K\) 上平凡，诱导表示的不变函数可以在 \((B\cap K)\backslash K/K(m)\) 的每个元素上任意给一个复值。置 \(R=\mathcal O/\mathfrak p^m\)。将 \(\mathrm{GL}_2(R)\) 中的矩阵逐项提升，行列式模 \(\mathfrak p\) 非零，故提升仍可逆。对上三角矩阵还可保持左下元为零。因此 \(K\to\mathrm{GL}_2(R)\) 是满射，且将 \(B\cap K\) 映满可逆上三角群。取矩阵的底行，便将左商识别为至少有一个坐标是单位的行向量，再模去 \(R^\times\) 的标量作用。任一这样的行都能补成可逆矩阵，有同一底行的两矩阵之比是上三角矩阵。单位的作用自由，因此
+ \[
+  \dim I(\chi_1,\chi_2)^{K(m)}
+      =\frac{q^{2m}-q^{2m-2}}{q^m-q^{m-1}}
+      =q^{m-1}(q+1).
+ \]
+ 对式~\eqref{n2:eq:2802:series} 中 \(\chi=1\) 时的第一条短正合列取 \(K(m)\)-不变向量，正合性说明商空间维数比中间项少一，故 \(\dim\mathrm{St}^{K(m)}=q^{m-1}(q+1)-1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2802:intertwiner}
+ 取无分歧主系列和\secref{n2:sec:2802}的 Iwahori 子群 \(J\)。用 \(A=f(1),D=f(w)\) 作 \(J\)-不变空间的坐标，其中 \(w\) 取该节的代表。写出标准交织算子的二阶矩阵，并在 \(X=\chi_1(\varpi)/\chi_2(\varpi)=q^{-1}\) 处求其核。
+\end{exercise}
+\begin{solution}
+ 暂取 \(|X|<1\)。计算 \((Mf)(1)\) 时，\(x\in\mathcal O\) 的积分为 \(D\)，其余壳层由式~\eqref{n2:eq:2802:tail} 总共贡献 \(CA\)，其中 \(C=(1-q^{-1})X/(1-X)\)。计算 \((Mf)(w)\) 时，对于 \(x\in\mathcal O\)，\(wn(x)w\) 属于 \(K\)，其左下元为 \(x\)。当 \(x\in\mathfrak p\) 时，\(f(wn(x)w)=A\)。当 \(x\in\mathcal O^\times\) 时，\(wn(x)w\in (B\cap K)wJ\)，故 \(f(wn(x)w)=D\)。当 \(|x|>1\) 时，式~\eqref{n2:eq:2802:tail} 中的下三角因子乘以 \(w\) 后仍模 \(\mathfrak p\) 等于 \(w\)，所以这些壳层总共贡献 \(CD\)。合起来，所得矩阵及其在 \(X=q^{-1}\) 处的值为
+ \[
+ \begin{pmatrix}C&1\\ q^{-1}&1-q^{-1}+C\end{pmatrix},
+ \qquad
+ \begin{pmatrix}q^{-1}&1\\ q^{-1}&1\end{pmatrix}.
+ \]
+ 第一式由有理延拓适用于 \(X\ne1\)。第二个矩阵的核由 \((q,-1)\) 张成，像由 \((1,1)\) 张成，分别与特殊表示的 \(J\)-不变直线和球直线吻合。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2803:three}
+ 展开 \(T^3\)，并在平凡表示上用双陪集的体积检验各项系数。其中 \(Ka(\varpi^3)K\) 的体积由格的数目直接求出。
+\end{exercise}
+\begin{solution}
+ 连用两次\cref{n2:prop:2803:convolution}，得到
+ \(T^3=T[T_2+(q+1)S]=T_3+(2q+1)ST\)。每个形如 \(gK\) 的陪集体积为一，故 \(Ka(\varpi^3)K\) 的体积等于商为 \(\mathcal O/\mathfrak p^3\) 的子格数。这样的格是满射 \(\mathcal O^2\to\mathcal O/\mathfrak p^3\) 的核。满射由本原行向量确定，两个满射有相同核恰好相差商上的一个单位倍。于是共有 \((q^6-q^4)/(q^3-q^2)=q^2(q+1)\) 个。中心平移保持体积，\(ST\) 所对应的双陪集体积为 \(q+1\)。在平凡表示上右端于是等于 \(q^2(q+1)+(2q+1)(q+1)=(q+1)^3\)，正是 \(T^3\) 的本征值。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2803:delta}
+ 取 \(F=\mathbb Q_2\)。用权十二形式 \(\Delta\) 在 \(2\) 处的算术 Euler 因子指定无分歧参数，令 \(\alpha+\beta=\tau(2)/2^{11/2}\)、\(\alpha\beta=1\)。取导子理想为 \(\mathbb Z_2\) 的加法特征，令 \(W^\circ(1)=1\)。分别计算归一化球函数的 \(\Phi_2\) 及球 Whittaker 函数的 \(W_2=W^\circ(a(4))\)，并用 \(\tau(4)\) 核对后者。
+\end{exercise}
+\begin{solution}
+ \(\tau(2)=-24\)，式~\eqref{n2:eq:2803:roots} 给出 \(T\) 的本征值 \(\lambda=-24/2^5=-3/4\)。由式~\eqref{n2:eq:2803:spherical-recurrence} 有 \(\Phi_1=\lambda/3=-1/4\)，再代入 \(2\Phi_2=\lambda\Phi_1-1\)，得 \(\Phi_2=-13/32\)。Whittaker 函数在负赋值处为零，所以第一个递推初值改为 \(2W_1=\lambda W_0\)。由 \(W_0=1\) 得 \(W_1=-3/8\)，继而 \(W_2=(\lambda W_1-1)/2=-23/64\)。另一方面，算术 Hecke 递推给出 \(\tau(4)=(-24)^2-2^{11}=-1472\)，而逐壳积分所得幂级数中 \(X=2^{-s}\) 的二次项系数为 \(2W_2=-23/32\)，确实等于 \(\tau(4)/2^{11}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2804:gauss}
+ 设 \(q>2\)，\(\chi\) 是 \(F^\times\) 的特征，在 \(\mathcal O^\times\) 上来自剩余域的非平凡乘法特征，且 \(\chi(\varpi)=1\)。取无分歧不可约主系列的球 Whittaker 函数 \(W^\circ\)，令 \(W^\circ(1)=1\)，并取 \(\mathcal O^\times\) 的乘法体积为一。在式~\eqref{n2:eq:2804:zeta} 中加上因子 \(\chi(y)\)。证明所得积分为零，再将测试函数右平移 \(n(\varpi^{-1})\)，算出新的积分及其绝对值。加法特征的导子理想取 \(\mathcal O\)。
+\end{exercise}
+\begin{solution}
+ 原函数在每个壳层上取常值。在绝对收敛的右半平面逐壳积分时，单位群上非平凡特征的平均为零，所以整个积分为零，延拓后亦然。右平移后，等变性使 \(W^\circ(a(y))\) 多出 \(\psi(y/\varpi)\)。当 \(v(y)<0\) 时 \(W^\circ(a(y))=0\)；当 \(v(y)>0\) 时新因子为一，单位平均仍为零。只剩 \(v(y)=0\)，此时 \(W^\circ(a(y))=1\)。把单位群化到剩余域 \(\kappa=\mathcal O/\mathfrak p\)，得到
+ \[
+  \frac1{q-1}\sum_{u\in\kappa^\times}
+          \chi(u)\psi(\tilde u/\varpi),
+ \]
+ 其中用 \(\chi\) 也表示相应的剩余域乘法特征， \(\tilde u\) 为任一单位提升。所得加法特征与提升无关且非平凡，每个单位剩余类所占的乘法体积为 \(1/(q-1)\)。由\secref{n2:sec:0302}的有限域 Gauss 和模长公式，积分的绝对值为 \(\sqrt q/(q-1)\)，与 \(s\) 无关。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2805:central}
+ 设 \(\pi\) 满足局部新向量定理的条件，中心特征为 \(\omega_\pi\)。证明 \(c(\omega_\pi)\le c(\pi)\)。在 \(\mathbb Q_7\) 上分别找一个取等号的分歧主系列和一个不取等号的分歧主系列。
+\end{exercise}
+\begin{solution}
+ 若 \(c(\pi)=0\)，单位标量在 \(K\) 中，故 \(\omega_\pi\) 无分歧。若 \(m=c(\pi)>0\)，每个 \(z\in1+\mathfrak p^m\) 都有 \(zI_2\in K_1(\mathfrak p^m)\)，因而 \(\omega_\pi(z)\) 在非零的新向量上作用为一。两种情形都给出所需上界。把模 \(7\) 的三阶特征拉回到 \(\mathbb Z_7^\times\)，再令 \(\chi(7)=1\)，便得到 \(\mathbb Q_7^\times\) 的特征 \(\chi\)。此时 \(I(\chi,1)\) 和 \(I(\chi,\chi^{-1})\) 的两特征之比分别是 \(\chi,\chi^2\)，均在单位群上非平凡，因此二者都不可约。第一个的中心特征是 \(\chi\)，其导子指数与表示的导子指数同为一。第二个的中心特征平凡，而表示的导子指数是 \(1+1=2\)。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2805:binary-dimension}
+ 对\cref{n2:prop:2805:binary}中的二进超尖表示，求所有 \(m\ge1\) 的 \(\dim V^{K(m)}\)。再与 \(m=2\) 时 \(K_1(4\mathbb Z_2)\) 的不变空间比较。
+\end{optionalexercise}
+\begin{solution}
+ 仍写 \(J=\mathbb Q_2^\times K\)、\(a_t=\operatorname{diag}(2^t,1)\)。由该命题的支撑计算，只有 \(0\le t<m\) 的 \(Ja_tK\) 可能有贡献。对这些 \(t\)，直接共轭矩阵元得 \(a_tK(m)a_t^{-1}\subset K(m-t)\subset K(1)\)。而 \(K(m)\) 在 \(K\) 中正规，故每个左乘 \(J\) 的轨道 \(Ja_tk\) 都在右乘 \(K(m)\) 下保持不变，共轭后作用的左乘因子在 \(\rho\) 下也平凡。支撑在单个 \(Ja_tk\) 上的函数于是贡献一维。
+
+ 在 \(t=0\) 处只有一个陪集。对 \(t\ge1\)，陪集的个数为 \([K:K\cap a_t^{-1}Ja_t]\)。在这个交里，共轭前后的行列式都是单位，\(J\) 中的中心伸缩只能是单位倍。因此 \(k\) 属于此交，当且仅当 \(a_t k a_t^{-1}\in K\)，亦即 \(k\) 的左下元被 \(2^t\) 整除。该子群是 \(K\) 在模 \(2^t\) 的射影直线上对第一条坐标轴的稳定子。\(K\) 传递地置换本原向量张成的直线，由\cref{n2:ex:2801:principal-level}的本原向量计数，共有 \(3\cdot2^{t-1}\) 条。因此
+ \[
+ \dim V^{K(m)}
+   =1+\sum_{t=1}^{m-1}3\cdot2^{t-1}
+   =3\cdot2^{m-1}-2 .
+ \]
+ 在 \(m=2\) 时这个维数为四；取较大的子群 \(K_1(4\mathbb Z_2)\) 时，由导子指数 \(2\) 和新向量定理，维数降为一。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2805:real-norm}
+ 取整数 \(k\ge2\)，用 Beta 积分算出\secref{n2:sec:2805}中讨论平方可积性时出现的二重积分
+ \[
+ I_k=\int_0^\infty\int_{\mathbb R}
+       \frac{y^{k-2}}{(x^2+(1+y)^2)^k}\,\mathrm dx\,\mathrm dy .
+ \]
+ 将全纯函数 \(f(z)=(z+i)^{-k}\) 归一化为在 \(z=i\) 处取值一以后，该积分应乘以多少？
+\end{optionalexercise}
+\begin{solution}
+ 先令 \(x=(1+y)u\)，再在 \(u>0\) 的一半令 \(t=u^2\)，得到
+ \[
+ I_k=B(1/2,k-1/2)\,B(k-1,k)
+     =\frac{\sqrt\pi\,\Gamma(k-1/2)\Gamma(k-1)}{\Gamma(2k-1)} .
+ \]
+ 其中第二个 Beta 积分来自 \(y^{k-2}(1+y)^{1-2k}\)，两个参数都是正数。利用
+ \(\Gamma(k-1/2)=(2k-2)!\sqrt\pi/(4^{k-1}(k-1)!)\)，化简为 \(I_k=\pi/(4^{k-1}(k-1))\)。因 \(f(i)=(2i)^{-k}\)，归一化须将函数乘以 \((2i)^k\)，模平方积分便乘以 \(4^k\)。结果为 \(4\pi/(k-1)\)，这里对旋转变量取总体积一。
+\end{solution}

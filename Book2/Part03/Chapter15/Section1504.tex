@@ -1,0 +1,150 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1905 至 1910 行。
+
+\section{双生素数问题中的筛法}
+\label{n2:sec:1504}
+
+用所有小于 \(7\) 的素数筛选，章首的 \(47,49\) 都能通过。其中 \(47\) 是素数，而 \(49=7^2\) 的素因子正好等于筛限。不过，若一个通过筛选的正整数按重数计有三个素因子，它就至少有 \(7^3\) 那么大。一般地，用全部素数作筛素数时，筛后每个整数的素因子都不小于筛限。只要再给定整数本身的上界，就能限制它的素因子总数。下面先用筛后计数的下界求出许多素因子总数受限的数对，再用上界证明双生素数的倒数和收敛。
+
+\subsection{差为二的几乎素数对}
+\label{n2:subsec:1504:01}
+
+对整数 \(R\ge1\)，若正整数 \(m\) 满足 \(\Omega(m)\le R\)，就称它为一个 \(R\)-\term[jihusushu]{几乎素数}[almost prime]。这里的 \(\Omega\) 按重数计素因子，\(\Omega(1)=0\)。取全部素数作筛素数。若 \(m\le Y\) 且 \((m,P(z))=1\)，则将 \(m\) 分解为素数的乘积时，每个因子都至少为 \(z\)，故
+\begin{equation}\label{n2:eq:sieve-rough-omega}
+ z^{\Omega(m)}\le m\le Y,\qquad
+ \Omega(m)\le\left\lfloor\frac{\log Y}{\log z}\right\rfloor
+ \quad(z\ge2).
+\end{equation}
+为求差为 \(2\) 的几乎素数对，把这条不等式用于乘积 \(n(n+2)\)。先要估计有多少个 \(n\) 能使 \(n(n+2)\) 通过筛选。
+
+\begin{proposition}\label{n2:prop:sieve-almost-prime-pairs}
+ 存在正整数 \(R\) 和常数 \(c>0\)，使充分大的 \(x\) 满足
+ \[
+  \#\{\,2\le n\le x:\Omega(n)+\Omega(n+2)\le R\,\}
+     \ge \frac{cx}{(\log x)^2}.
+ \]
+\end{proposition}
+\begin{proof}
+ 给每个 \(n(n+2)\)（\(1\le n\le x\)）赋权 \(1\)，记所得序列为 \(\mathcal A_x\)，取 \(X=\lfloor x\rfloor\)。由\cref{n2:prop:sieve-residue-count}，若 \(\nu(d)\) 为同余式 \(u(u+2)\equiv0\pmod d\) 的解数，则对无平方的 \(d\) 有
+ \[
+   A_d=Xg(d)+r_d,\qquad g(d)=\frac{\nu(d)}d,\qquad
+   |r_d|\le\nu(d)\le2^{\omega(d)}.
+ \]
+ \cref{n2:exm:sieve-twin-local}已给出这组密度的维数为 \(2\)，且 \(V(z)\asymp(\log z)^{-2}\)。
+
+ 取 \(D=x^{1/2}\)。因为 \(2^{\omega(d)}\le\tau(d)\)，而 \(\sum_{d\le D}\tau(d)\) 等于满足 \(ab\le D\) 的正整数对 \((a,b)\) 的个数，按 \(a\) 求和得
+ \[
+ \sum_{\substack{d\le D\\d\mid P(z)}}|r_d|
+ \le\sum_{a\le D}\left\lfloor D/a\right\rfloor
+ \le D(1+\log D).
+ \]
+ 在\cref{n2:thm:sieve-fundamental-lemma}中固定一个充分大的整数 \(s\)，使截断造成的相对误差小于 \(1/2\)，再取 \(z=D^{1/s}\)。此时 \(XV(z)\asymp_s x/(\log x)^2\)，而刚估得的算术余项是 \(O(\sqrt x(1+\log x))=o(XV(z))\)，故对所有充分大的 \(x\) 有
+ \begin{equation}\label{n2:eq:sieve-rough-twin-count}
+    S(\mathcal A_x,z)\asymp_s x/(\log x)^2.
+ \end{equation}
+ 因 \(\Omega\) 按重数计，即使 \(n\) 与 \(n+2\) 不互素，也有 \(\Omega(n(n+2))=\Omega(n)+\Omega(n+2)\)。若 \(n(n+2)\) 通过筛选，式\eqref{n2:eq:sieve-rough-omega}给出
+ \[
+   \Omega(n)+\Omega(n+2)
+    \le\frac{\log(x(x+2))}{\log z}
+    =4s+\frac{2s\log(1+2/x)}{\log x}<4s+1
+ \]
+ 对充分大的 \(x\) 成立。取 \(R=4s\)，由 \(\Omega\) 为整数即得所求。删去 \(n=1\) 至多减少一对。
+\end{proof}
+
+\begin{example}\label{n2:exm:sieve-rough-twin-sixty}
+ 取 \(1\le n\le60\) 和 \(z=7\)。同时从 \(n,n+2\) 中筛去 \(2,3,5\) 的倍数，留下的 \(n\) 在模 \(30\) 下为 \(11,17,29\)。两个完整周期恰给出 \(6=60V(7)\) 对。其中五对是双生素数，另一对正是 \((47,49)\)。素因子 \(7\) 等于筛限，因而在 \(47\cdot49\) 中虽然出现两次，也不影响筛选。
+\end{example}
+
+\subsection{Brun 定理}
+\label{n2:subsec:1504:02}
+
+用 \(\pi_2(x)\) 记满足 \(p\le x\) 且 \(p,p+2\) 都是素数的整数 \(p\) 的个数。\symidx{\(\pi_2(x)\)：差为二的素数对计数}只要 \(p\ge z\)，这一对就必计入式\eqref{n2:eq:sieve-rough-twin-count}的筛后总数。这个包含关系给出上界，并由此推出\term[Brundingli]{Brun 定理}[Brun's theorem]。
+
+\begin{theorem}[Brun]\label{n2:thm:sieve-brun-reciprocals}
+ 当 \(x\ge3\) 时，\(\pi_2(x)\ll x/(\log x)^2\)。此外，
+ \[
+ \sum_{\substack{p,\ p+2\ \text{均为素数}}}
+       \left(\frac1p+\frac1{p+2}\right)<\infty .
+ \]
+\end{theorem}
+\begin{proof}
+ 先设 \(x\) 充分大，沿用上面固定的 \(s\) 和 \(z=x^{1/(2s)}\)。将 \(p<z\) 的素数对另计，至多增加 \(z\) 对，所以
+ \[
+ \pi_2(x)\le z+S(\mathcal A_x,z)\ll x/(\log x)^2.
+ \]
+ 这里 \(s\) 是绝对常数，且 \(z=o(x/(\log x)^2)\)。增大隐常数即可包括有界的 \(x\)。在 \(2^j\le p<2^{j+1}\) 中，每对贡献至多 \(2/2^j\)，总贡献因而至多为 \(2^{1-j}\pi_2(2^{j+1})\ll(j+1)^{-2}\)（\(j\ge1\)）。对 \(j\) 求和，级数收敛。
+\end{proof}
+
+在这个级数中，\(5\) 既是 \((3,5)\) 的第二个素数，也是 \((5,7)\) 的第一个素数，按对求和便出现两次。若要由筛计数证明双生素数有无穷多对，所需的是素数对本身的下界。式\eqref{n2:eq:sieve-rough-twin-count}的下界还包括有多个素因子的数，怎样从中挑出素数就成了一个新的问题。
+
+\subsection{Liouville 函数的奇偶模型}
+\label{n2:subsec:1504:03}
+
+取 \(\lambda(n)=(-1)^{\Omega(n)}\)，在 \(n\le x\) 上分别赋予非负权 \(1+\lambda(n)\) 和 \(1-\lambda(n)\)。前一组只给素因子总数为偶数的整数正权，后一组只给素因子总数为奇数的整数正权。将权在 \(d\mid n\) 的整数上求和，两组却有相同的主项 \(x/d\)。这就是筛法的\term[qiouzhangai]{奇偶障碍}[parity problem in sieve theory]在一个简单模型中的表现。
+
+\begin{proposition}\label{n2:prop:sieve-parity-model}
+ 设 \(x\ge3\)，令 \(\mathcal A^\pm\) 在 \(1\le n\le x\) 上的权为 \(1\pm\lambda(n)\)，其余处为零。写 \(A_d^\pm=x/d+r_d^\pm\)。对每个固定的 \(0<\delta<1\) 和 \(A>0\)，有
+ \begin{equation}\label{n2:eq:sieve-parity-level}
+   \sum_{d\le x^{1-\delta}}3^{\omega(d)}|r_d^\pm|
+       \ll_{\delta,A}x(\log x)^{-A}.
+ \end{equation}
+ 取全体素数为筛素数，令 \(z=\sqrt x+1\)，则 \(S(\mathcal A^+,z)=2\)，而
+ \[
+ S(\mathcal A^-,z)=2\#\{p:\ z\le p\le x,\ p\ \text{为素数}\}.
+ \]
+\end{proposition}
+\begin{proof}
+ 记 \(L(y)=\sum_{m\le y}\lambda(m)\)。因 \(\lambda\) 是完全乘法函数，
+ \[
+   A_d^\pm=\lfloor x/d\rfloor\pm\lambda(d)L(x/d).
+ \]
+ 为对许多 \(d\) 一同估计余项，需要 \(L(y)\) 的定量界。在 \(\Re u>1\) 内，\(\lambda\) 的 Dirichlet 级数在素数 \(p\) 处的 Euler 因子是
+ \((1+p^{-u})^{-1}=(1-p^{-u})/(1-p^{-2u})\)，故级数等于 \(\zeta(u)^{-1}\zeta(2u)\)。因为 \(|\lambda(n)|=1\)，且 \(\zeta(2u)\) 在 \(\Re u>3/4\) 全纯、模不超过 \(\zeta(3/2)\)，可在\cref{n2:thm:selberg-delange-bounded}中取参数 \(-1\)。每一项都含有因子 \(1/\Gamma(-1-j)=0\)，所以展开到 \(N\) 项时只剩下 \(O_N(y/(\log y)^{N+2})\) 的误差。任给 \(B>0\)，取 \(N+2\ge B\)，就有 \(L(y)\ll_B y/(\log y)^B\)（\(y\ge3\)）。
+
+ 取 \(D=x^{1-\delta}\)。当 \(x\) 充分大且 \(d\le D\) 时，\(x/d\ge x^\delta\ge3\)，并且 \(\log(x/d)\ge\delta\log x\)。令 \(\tau_3(d)\) 为有序分解 \(abc=d\) 的种数。将每一种素因子的全部幂次放进三个因子之一，就得到 \(3^{\omega(d)}\le\tau_3(d)\)。先固定 \(a,b\) 再数 \(c\)，得到
+ \[
+   \sum_{d\le D}\tau_3(d)\le D(1+\log D)^2,\qquad
+   \sum_{d\le D}\frac{\tau_3(d)}d\le(1+\log D)^3 .
+ \]
+ 第二式只须把 \(a,b,c\) 各自的范围放宽到 \(D\)。由上式及 \(|r_d^\pm|\le1+|L(x/d)|\) 可知，式\eqref{n2:eq:sieve-parity-level}左端至多为
+ \(O(D(1+\log D)^2)+O_{\delta,B}(x(\log x)^{3-B})\)。取 \(B>A+3\) 即得所求，有限范围可由常数吸收。
+
+ 每个不超过 \(x\) 的合数都有一个不超过 \(\sqrt x\) 的素因子，筛到 \(\sqrt x+1\) 后只留下 \(1\) 和区间 \([z,x]\) 中的素数。在 \(1\) 处两权分别取 \(2,0\)，在素数处分别取 \(0,2\)，给出所述筛和。
+\end{proof}
+
+两组序列有相同的局部密度 \(g(d)=1/d\)，整除计数的误差又都满足式\eqref{n2:eq:sieve-parity-level}。若只知道各整除计数的共同主项与总余项的上界，就无法区分这两个序列。从这些条件推出的任何统一下界，在 \(z=\sqrt x+1\) 处都至多为 \(2\)。由素数定理，第二个序列的筛和却渐近于 \(2x/\log x\)。这里 \(\log D/\log z\) 趋于 \(2(1-\delta)\)，与基本引理要求的充分大的比值有别。
+
+\subsection{筛法中的素数条件}
+\label{n2:subsec:1504:04}
+
+若筛后只剩素数和两个素数的乘积，可用 \(\Omega(n)\) 的奇偶把它们分开。仍取全体素数作筛素数。设 \(z\ge2\) 且 \(x^{1/3}<z\le\sqrt x\)，在 \(2\le n\le x\) 上赋予权 \(b_n\ge0\)。若 \(n\) 通过筛选，则每个素因子都至少为 \(z\)。因 \(z^3>x\)，这样的 \(n\) 至多有两个素因子。对素数有 \(\lambda(n)=-1\)，对两个素数的乘积（包括平方）有 \(\lambda(n)=1\)。因此有精确恒等式
+\begin{equation}\label{n2:eq:sieve-parity-correlation}
+ 2\sum_{\substack{z\le p\le x\\p\ \text{为素数}}} b_p
+   =\sum_{\substack{2\le n\le x\\(n,P(z))=1}} b_n
+     -\sum_{\substack{2\le n\le x\\(n,P(z))=1}} b_n\lambda(n).
+\end{equation}
+若右端第二个和的绝对值至多为第一个和的 \(1-\eta\) 倍（\(0<\eta\le1\)），两和之差就至少为筛余总权的 \(\eta\) 倍。由左端的系数 \(2\)，素数的总权至少为筛余总权的 \(\eta/2\)。例如在 \(2\le n\le x\) 上取 \(b_n=1+\lambda(n)\)，则每个带正权的筛余项都满足 \(\lambda(n)=1\)，右端两个和相等。要用上式证明筛余中素数的总权为正，除了证明筛余总权为正，还须控制带 Liouville 权的和。
+
+\ProseParagraphBreak
+
+另一个办法是先把一个变量限定为素数，再筛另一个变量。给每个 \(p+2\)（\(p\le x\) 为素数）赋权 \(\log p\)，并取所有奇素数为筛素数。若 \(d\) 为奇无平方数，条件 \(d\mid p+2\) 就是 \(p\equiv-2\bmod d\)，其中 \((-2,d)=1\)。用 \(\theta(x;d,a)\) 记不超过 \(x\) 且与 \(a\) 模 \(d\) 同余的素数的对数权之和，则筛数据为
+\[
+ A_d=\theta(x;d,-2),\qquad
+ g(d)=\frac1{\varphi(d)},\qquad
+ r_d=\theta(x;d,-2)-\frac{x}{\varphi(d)} .
+\]
+在奇素数 \(q\) 处，\(g(q)=1/(q-1)=1/q+O(q^{-2})\)。由\cref{n2:prop:pnt-reciprocal-sum}，像\cref{n2:exm:sieve-twin-local}那样对各因子取对数再相加，可得 \(V(z)\asymp1/\log z\)。两侧估计对所有 \(z\ge2\) 成立。对 \(V(w)\) 用上界，对 \(V(z)\) 用下界，便得 \(V(w)/V(z)\ll\log z/\log w\)，满足基本引理的维数 \(1\) 条件。
+
+\ProseParagraphBreak
+
+具体地，假设在 \(D=x^{1/3}\) 上已知
+\begin{equation}\label{n2:eq:sieve-shifted-prime-input}
+ \sum_{\substack{d\le D\\ d\ \text{为奇数}}}
+    \max_{(a,d)=1}\left|\theta(x;d,a)-\frac{x}{\varphi(d)}\right|
+       =o\!\left(\frac{x}{\log x}\right).
+\end{equation}
+左端支配基本引理中的算术余项。固定充分大的整数 \(s\)，取 \(z=D^{1/s}\)，筛主项 \(xV(z)\asymp_s x/\log x\)，由\cref{n2:thm:sieve-fundamental-lemma}即得筛余对数权 \(\gg_s x/\log x\)。除去 \(p=2\) 的一项只损失 \(\log 2\) 的权重，其余留下的 \(p+2\) 都是奇数。因为已筛尽小于 \(z\) 的奇素因子，这些数的所有素因子都至少为 \(z\)。此时 \(\log(x+2)/\log z=3s+o(1)\)，而 \(s\) 是整数。由式\eqref{n2:eq:sieve-rough-omega}，对充分大的 \(x\) 有 \(\Omega(p+2)\le\lfloor\log(x+2)/\log z\rfloor\le3s\)。每个 \(p\) 的权至多为 \(\log x\)，故满足这个条件的素数 \(p\le x\) 的个数 \(\gg_s x/(\log x)^2\)。
+
+\ProseParagraphBreak
+
+\secref{n2:sec:1604}将用 Bombieri--Vinogradov 定理证明式\eqref{n2:eq:sieve-shifted-prime-input}，从而得到上述第一项为素数、第二项为几乎素数的数对计数下界。

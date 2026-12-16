@@ -1,0 +1,132 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 10.4 单位滤过与 \(p\) 进解析
+% 纲要位置：数论计划纲要.md，第 559 行。
+
+\section{单位滤过与 \texorpdfstring{\(p\)}{\detokenize{p}} 进解析}
+\label{n1:sec:1004}
+
+一个 \(p\) 进单位的剩余类可以有很多提升。若希望把剩余域里的乘法保留下来，能否为每个非零剩余类选一个代表，使两个代表的积就是剩余类之积的代表？
+
+\ProseParagraphBreak
+
+在 \(\mathbb F_5^\times\) 中，\(2\) 的乘法阶是 \(4\)，所以保持乘法的代表也应满足 \(X^4=1\)。因为 \(X^4-1\) 在 \(2\bmod5\) 处有单根，Hensel 引理给出一个唯一的五进提升，记为 \([2]\)。整数 \(2\) 与这个代表同余，因此 \(2/[2]\equiv1\pmod5\)。这样便把 \(2\) 写成单位根与一个接近 \(1\) 的单位的乘积。本节先对一般局部域建立这种分解，再确定后一个因子接近 \(1\) 到什么程度时，可以用对数和指数互相转换。
+
+% 纲要位置：数论计划纲要.md，第 561 行。
+\subsection{Teichmüller 代表及剩余单位}
+\label{n1:subsec:1004:01}
+
+设 \(K\) 为非 Archimedes 局部域，\(\mathcal O\) 为其赋值环，\(\mathfrak m=(\pi)\) 为极大理想，剩余域 \(k=\mathcal O/\mathfrak m\) 有 \(q\) 个元素。在 \(k\) 上，\(X^q-X\) 的根是 \(k\) 的全部元素，且每个根处的导数都是 \(-1\)。由\cref{n1:thm:hensel-simple-root}，每个 \(a\in k\) 有唯一一个提升 \([a]\in\mathcal O\) 满足 \([a]^q=[a]\)。称该元素为 \(a\) 的\term[Teichmullerdaibiao]{Teichmüller 代表}[Teichmüller representative]。\footnote{泰希米勒（Paul Julius Oswald Teichmüller，1913--1943），德国数学家，研究代数与几何函数论。}\symidx{\([a]\)：局部域中剩余域元素的 Teichmüller 代表}
+% 人物资料：https://www.deutsche-biographie.de/gnd119089165.html
+
+\begin{proposition}\label{n1:prop:teichmuller-units}
+	设 \(K\) 为剩余域 \(k\) 有 \(q\) 个元素的非 Archimedes 局部域。记 \(\mu_{q-1}(K)=\{z\in K^\times:z^{q-1}=1\}\)。约化给出 \(\mu_{q-1}(K)\simeq k^\times\)，其逆为 \(a\mapsto[a]\)。乘法给出同构
+	\[
+		\mu_{q-1}(K)\times(1+\mathfrak m)\xrightarrow{\ \sim\ }\mathcal O^\times ,
+	\]
+	其中 \(\mathcal O\) 为赋值环，\(\mathfrak m\) 为其极大理想。
+\end{proposition}
+\begin{proof}
+	\(0,1\) 本身就满足 \(z^q=z\)，由提升的唯一性，\([0]=0,\ [1]=1\)。乘积 \([a][b]\) 满足 \(z^q=z\)，且约化为 \(ab\)。由单根提升的唯一性有 \([a][b]=[ab]\)。若 \(a\ne0\)，\([a]\) 为单位，故 \([a]^{q-1}=1\)。反之，每个满足 \(z^{q-1}=1\) 的元素都有赋值零，又满足 \(z^q=z\)，故 \(z=[\bar z]\)。给定 \(u\in\mathcal O^\times\)，写 \(a=\bar u\)，则 \(u/[a]\in1+\mathfrak m\)。约化先确定 \([a]\)，再由 \(u\) 确定第二个因子，这就给出唯一分解。
+\end{proof}
+
+节首的 \([2]\) 有阶 \(4\)，故 \([2]^2=-1\)。把 \(X^2+1\) 在 \(2\bmod5\) 处的单根逐位提升。先令 \(X=2+5t\)，代入后除以 \(5\)，得 \(1+4t\equiv0\pmod5\)，所以取 \(t=1\)，得到 \(7\)。再令 \(X=7+25s\)，代入后除以 \(25\)，得 \(2+14s\equiv0\pmod5\)，所以取 \(s=2\)，得到 \(57\)。因此 \([2]\) 模 \(25,125\) 的值分别是 \(7,57\)。模 \(25\) 时第二个因子是 \(2/7\equiv11\)，可以直接验算 \(7\cdot11\equiv2\pmod{25}\)。
+
+% 纲要位置：数论计划纲要.md，第 562 行。
+\subsection{高阶单位与加法分次}
+\label{n1:subsec:1004:02}
+
+设 \(U^0=\mathcal O^\times\)，对 \(r\ge1\) 置 \(U^r=1+\mathfrak m^r\)。群 \(U^1\) 称为\term[zhudanweiqun]{主单位群}[group of principal units]。递减的子群列 \(U^0\supseteq U^1\supseteq U^2\supseteq\cdots\) 称为\term[danweilvguo]{单位滤过}[unit filtration]。\symidx{\(U^r\)：局部域的第 \(r\) 层单位群}当 \(r\ge1\) 时，\(U^r\) 中的单位与 \(1\) 的差至少含有 \(\pi^r\) 这个因子。把这个差模 \(\mathfrak m^{r+1}\) 约化，单位的乘法就变成了这些差的加法。
+
+\begin{proposition}\label{n1:prop:higher-unit-quotients}
+	设 \(\mathcal O\) 为离散赋值环，极大理想为 \(\mathfrak m=(\pi)\)，剩余域为 \(k\)。则约化给出 \(U^0/U^1\simeq k^\times\)。对每个 \(r\ge1\)，另有自然的群同构
+	\[
+		U^r/U^{r+1}\longrightarrow\mathfrak m^r/\mathfrak m^{r+1},
+		\qquad (1+x)U^{r+1}\longmapsto x\bmod\mathfrak m^{r+1}.
+	\]
+	右侧取加法。选定 \(\pi\) 后，写 \(x=\pi^r a\)，该商群由 \(x\mapsto\bar a\) 识别为 \((k,+)\)。
+\end{proposition}
+\begin{proof}
+	每个非零剩余类的任一提升都是单位，且约化为 \(1\) 的元素恰为 \(U^1\)，故得第一式。对 \(x,y\in\mathfrak m^r\)，积 \((1+x)(1+y)\) 减去 \(1\) 得 \(x+y+xy\)。因 \(2r\ge r+1\)，最后一项模 \(\mathfrak m^{r+1}\) 消失。因此从 \(U^r\) 到加法商群的映射是同态，它满射且核为 \(U^{r+1}\)。最后，乘以 \(\pi^r\) 诱导 \(\mathcal O/\mathfrak m\simeq\mathfrak m^r/\mathfrak m^{r+1}\)，即得坐标描述。
+\end{proof}
+
+若 \(|k|=q\)，则 \(U^0/U^1\) 有 \(q-1\) 个元素，此后的每个相邻商 \(U^j/U^{j+1}\) 都有 \(q\) 个元素。对 \(r\ge1\)，模 \(\mathfrak m^r\) 的单位类都能由 \(\mathcal O^\times\) 中的元素代表，约化的核为 \(U^r\)。将前 \(r\) 个相邻商的阶相乘，得到 \(\lvert(\mathcal O/\mathfrak m^r)^\times\rvert=(q-1)q^{r-1}\)。例如模 \(125\) 的单位类，其最低位在模 \(5\) 下有四种非零取值，接下来的两位各有五种选择，所以共有 \(4\cdot5^2=100\) 种。
+
+% 纲要位置：数论计划纲要.md，第 563 行。
+\subsection{对数、指数的收敛域及互逆范围}
+\label{n1:subsec:1004:03}
+
+下面取 \(K\) 的特征为零，剩余特征为素数 \(p\)。继续按 \(v(\pi)=1\) 规范化，记 \(e=v(p)\)，故 \(v(n)=e\,v_p(n)\) 对非零有理整数 \(n\) 成立。对数和指数将由它们在 \(\mathbb Q[[X]]\) 中的通常级数定义。要在 \(K\) 中代入一个数，就须判断部分和是否收敛。这里通项趋于零已经足够：一段有限尾和的绝对值至多是其中通项绝对值的最大值，故部分和是 Cauchy 列。反过来，若部分和收敛，相邻两个部分和之差必趋于零。
+
+\begin{theoremdefinition}\label{n1:thm:local-log-exp}
+	设 \(K\) 为特征零、剩余特征 \(p\) 的非 Archimedes 局部域，\(v(\pi)=1,\ e=v(p)\)，并约定 \(v(0)=+\infty\)。\term[pjinduishu]{\(p\) 进对数}[\(p\)-adic logarithm]与\term[pjinzhishu]{\(p\) 进指数}[\(p\)-adic exponential]的级数及其收敛条件为
+	\[
+		\log(1+x)=\sum_{n\ge1}(-1)^{n+1}\frac{x^n}{n}
+		\quad\bigl(v(x)>0\bigr),\qquad
+		\exp(y)=\sum_{n\ge0}\frac{y^n}{n!}
+		\quad\bigl(v(y)>e/(p-1)\bigr).
+	\]
+	这两个条件分别也是相应级数收敛的必要条件。对数在 \(U^1\) 上满足 \(\log(uv)=\log u+\log v\)。对每个整数 \(r>e/(p-1)\)，上述两个映射在 \(U^r\) 与加法群 \(\mathfrak m^r\) 之间互为逆同构，且在这个范围内有
+	\[
+		v(\log(1+x))=v(x),\qquad v(\exp(y)-1)=v(y).
+	\]
+\end{theoremdefinition}
+\begin{proof}
+	零输入时，\(\log(1)=0,\ \exp(0)=1\)，两条赋值等式也成立。以下先取非零输入。对数的第 \(n\) 项具有赋值 \(nv(x)-e\,v_p(n)\)。因 \(v_p(n)\le\log_p n\)，只要 \(v(x)>0\)，该赋值就趋于无穷。若 \(x\ne0,\ v(x)\le0\)，取无穷多个与 \(p\) 互素的 \(n\)，通项便不趋于零。
+
+	为处理指数，对 \(n\ge1\) 记 \(s_p(n)\) 为 \(n\) 的 \(p\) 进制数位和。把 \(n=\sum_j a_jp^j\) 代入\cref{n1:thm:legendre-factorial}中的和式，数位 \(a_j\) 的贡献为 \(a_j(1+p+\cdots+p^{j-1})\)，故
+	\[
+		v_p(n!)=\frac{n-s_p(n)}{p-1},\qquad
+		v\left(\frac{y^n}{n!}\right)
+		=n\left(v(y)-\frac{e}{p-1}\right)+\frac{e\,s_p(n)}{p-1}.
+	\]
+	严格不等式 \(v(y)>e/(p-1)\) 使这一赋值趋于无穷。若 \(y\ne0\) 且 \(v(y)\le e/(p-1)\)，取 \(n=p^j\)，则 \(s_p(n)=1\)，通项不趋于零。又对 \(n\ge1\) 有 \(v_p(n)\le v_p(n!)\le(n-1)/(p-1)\)。若输入的赋值为 \(a>e/(p-1)\)，两级数中每个次数 \(n\ge2\) 的项均有赋值至少 \(a+(n-1)(a-e/(p-1))>a\)。去掉常数项后，一次项具有唯一最小赋值，便得定理末尾的两个等式。
+
+	令 \(L(X)=\log(1+X),\ E(X)=\exp(X)-1\) 表示形式级数。由 \(L'(X)=1/(1+X)\)、\(E'(X)=1+E(X)\) 和常数项为零，逐项求导即得 \(L(E(X))=X\)。常数项为零且线性项为 \(X\) 的形式级数有唯一复合逆（从低次到高次逐项定出系数），故 \(E(L(X))=X\) 也成立。同样，对 \(X,Y\) 分别求偏导并比较常数项可得
+	\[
+		L(X+Y+XY)=L(X)+L(Y).
+	\]
+	在最后一式代入 \(x,y\in\mathfrak m\) 时，设二者非零且 \(a=\min(v(x),v(y))>0\)。左边第 \(n\) 项展开后，每个单项式的赋值至少为 \(na-e\log_p n\)，故在任一固定精度内只有有限多项会有贡献，可以按总次数重新求和。一元为零时等式直接成立。由此得到整个 \(U^1\) 上的乘法公式。
+
+	对于两个复合级数，若输入的赋值 \(a>e/(p-1)\)，外层 \(k\) 次项内选出的 \(k\) 个内层项次数为 \(j_1,\ldots,j_k\ge1\)，总次数为 \(d=\sum_i j_i\)。由前面的分母估计，它们连同外层系数一共损失的赋值至多为
+	\[
+		\frac{e}{p-1}\left(k-1+\sum_{i=1}^k(j_i-1)\right)=\frac{e(d-1)}{p-1}.
+	\]
+	因此总次数为 \(d\) 的各项的赋值至少是 \(da-e(d-1)/(p-1)\)，随 \(d\) 趋于无穷。两条形式复合恒等式也可在此范围代入。结合已证的赋值等式，对数与指数分别把 \(U^r\) 和 \(\mathfrak m^r\) 映入对方，且互为逆映射。
+\end{proof}
+
+例如在 \(\mathbb Q_5\) 中，\(v_5(5)=1>1/4\)。对赋值为 \(1\) 的输入，两个级数的第 \(n\) 次项的赋值都至少是 \(1+3(n-1)/4\)。当 \(n\ge3\) 时，这个下界至少是 \(5/2\)，而赋值取整数，故模 \(125\) 只须保留二次及以下各项。于是
+\[
+	\log(1+5)\equiv5-\frac{25}{2}\equiv55\pmod{125},
+	\qquad \exp(55)\equiv1+55+\frac{55^2}{2}\equiv6\pmod{125}.
+\]
+在 \(1+5\mathbb Z_5\) 与 \(5\mathbb Z_5\) 上，指数是对数的逆群同构，故 \(\exp(y)=\exp(z)\exp(y-z)\)。由于 \(\exp(z)\) 是单位，结合定理中的赋值等式可得 \(v_5(\exp(y)-\exp(z))=v_5(y-z)\)。所以把真实的对数值换成同余的 \(55\bmod125\)，算出的指数仍能给出原单位模 \(125\) 的三位数字。
+
+% 纲要位置：数论计划纲要.md，第 564 行。
+% 纲要条目：二进单位与分歧对收敛范围的影响
+\subsection{二进单位与分歧对收敛范围的影响}
+\label{n1:subsec:1004:04}
+
+在 \(\mathbb Q_2\) 中有 \(p=2,\ e=1\)，所以指数从 \(4\mathbb Z_2\) 起才处处收敛。在输入 \(2\) 处，取 \(n=2^j\) 得 \(v_2(2^n/n!)=1\)，这些项始终没有趋于零。对数却可在 \(1+2\mathbb Z_2\) 上取值；特别地，\(-1=1-2\) 在其范围内。由乘法公式，\(2\log(-1)=\log1=0\)，故 \(\log(-1)=0\)。每个奇单位都唯一写成 \(\varepsilon u\)，其中 \(\varepsilon=\pm1,\ u\in1+4\mathbb Z_2\)，因为模 \(4\) 的奇类只有 \(1,-1\)。由\cref{n1:thm:local-log-exp}，全体奇单位上的对数以 \(\{\pm1\}\) 为核，以 \(4\mathbb Z_2\) 为像。
+
+\ProseParagraphBreak
+
+奇剩余特征也可能出现相同现象。设局部域 \(K\) 的特征为零，剩余特征为奇素数 \(p\)，且 \(K\) 含有一个本原 \(p\) 次单位根 \(\zeta\)。因 \(X^p-1=(X-1)^p\) 在剩余域成立，\(\zeta\bmod\mathfrak m=1\)。由 \(1+X+\cdots+X^{p-1}\) 的根分解，在 \(X=1\) 处得到 \(p=\prod_{i=1}^{p-1}(1-\zeta^i)\)。而 \((1-\zeta^i)/(1-\zeta)\) 约化为 \(i\ne0\)，所以
+\[
+	v(1-\zeta)=\frac{e}{p-1},\qquad \log\zeta=0 .
+\]
+后一式来自 \(p\log\zeta=\log(\zeta^p)=0\)。因此该单位恰好落在严格不等式的边界处。对于更大的 \(e\)，即使 \(\pi\) 的赋值仍然是 \(1\)，能保证对数和指数互逆的第一层也须取到 \(r=\lfloor e/(p-1)\rfloor+1\)。
+
+% 纲要位置：数论计划纲要.md，第 565 行。
+% 纲要条目：特征零的对数与等特征单位滤过　（普通对数与指数在特征零讨论，等特征情形使用适用的单位滤过）
+\subsection{特征零的对数与等特征单位滤过}
+\label{n1:subsec:1004:05}
+
+令 \(K=\mathbb F_q((T))\)，其中 \(q\) 是 \(p\) 的幂。常数域 \(\mathbb F_q\) 的每个元素都满足 \(a^q=a\)。由提升的唯一性，这些常数正是剩余域的 Teichmüller 代表。主单位是常数项为 \(1\) 的幂级数。对 \(r\ge1\)，商群 \(U^r/U^{r+1}\)通过取 \(T^r\) 的系数识别为 \((\mathbb F_q,+)\)。在这个域里，整数 \(p\) 已等于零，通常的对数级数含 \(X^p/p\)，指数级数含 \(X^p/p!\)，这两个系数都不能定义。
+
+\ProseParagraphBreak
+
+在等特征情形还可以用 \(p\) 次幂读出不同层之间的联系。由二项式公式，若 \(r\ge1,\ A(T)\in\mathbb F_q[[T]]\)，则
+\[
+	(1+T^r A(T))^p=1+T^{pr}A(T)^p .
+\]
+所以 \(U^r/U^{r+1}\to U^{pr}/U^{pr+1}\) 上诱导的映射是 \(a\mapsto a^p\)，在有限域上为双射。在整个单位群上，\(p\) 次幂的级数只能含次数被 \(p\) 整除的项。例如 \(1+T^{pr+1}\) 属于 \(U^{pr}\)，却不能是任何单位的 \(p\) 次幂。所以 \(p\) 次幂在上述两个商群之间给出双射，在 \(U^r\to U^{pr}\) 上却不满射。

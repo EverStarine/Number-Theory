@@ -1,0 +1,143 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 26.2 形变的切空间与障碍
+
+\section{形变的切空间与障碍}
+\label{n3:sec:2602}
+
+给剩余表示的每个矩阵加上一个平方为零的改变量，群乘法对这些改变量只提出线性条件。若一个表示已经提升到某个有限系数环，再往上一层时，则要消去所选矩阵代表在相乘时产生的误差。我们先求出双数环上的全部改变量，再说明怎样从乘法误差判断一个给定的提升能否继续。
+
+\subsection{一阶形变}
+\label{n3:subsec:2602:01}
+
+仍取 \secref{n3:sec:2601} 中的 \(G,\mathcal O,k,\bar\rho\)。令 \(G\) 通过 \(gX=\bar\rho(g)X\bar\rho(g)^{-1}\) 作用在 \(M_2(k)\) 上，所得 \(G\)-模称为\term[bansuibiaoshi]{伴随表示}[adjoint representation]，记为 \(\operatorname{ad}\bar\rho\)。其迹零子空间记为 \(M=\operatorname{ad}^0\bar\rho\)。\symidx{\(\operatorname{ad}^0\bar\rho\)：剩余表示的迹零伴随表示}以下群上同调均使用连续上链；例如一次余圈是连续映射 \(c:G\to M\)，满足 \(c(gh)=c(g)+gc(h)\)，一次余边界则形如 \(g\mapsto gX-X\)。记相应的空间为 \(Z^1(G,M)\)、\(B^1(G,M)\)，二者的商为 \(H^1(G,M)\)。
+
+\begin{proposition}\label{n3:prop:deform-first-order}
+ 设 \(p\ne2\)，\(\psi\) 是 \(\det\bar\rho\) 的一个 \(\mathcal O^\times\)-值提升。取双数环 \(k[\varepsilon]/(\varepsilon^2)\) 作系数，固定行列式 \(\psi\) 的框架形变由 \(Z^1(G,M)\) 参数化，严格等价类由 \(H^1(G,M)\) 参数化。允许行列式变化时，把两处的 \(M\) 换为 \(\operatorname{ad}\bar\rho\)。
+\end{proposition}
+\begin{proof}
+ 双数环含有 \(k\)，每个提升都有唯一写法
+ \[
+   \rho_\varepsilon(g)=(1+\varepsilon c(g))\bar\rho(g).
+ \]
+ 将两个这样的矩阵相乘。先用 \(\bar\rho(g)\) 共轭 \(1+\varepsilon c(h)\)，再展开乘积。由于 \(\varepsilon^2=0\)，结果为
+ \[
+   \rho_\varepsilon(g)\rho_\varepsilon(h)
+      =\bigl(1+\varepsilon(c(g)+gc(h))\bigr)\bar\rho(gh).
+ \]
+ 这个矩阵等于 \(\rho_\varepsilon(gh)\)，恰好要求 \(c(gh)=c(g)+gc(h)\)。逐项展开行列式，有
+ \(\det(1+\varepsilon c(g))=1+\varepsilon\operatorname{tr}c(g)\)。
+ 结构映射 \(\mathcal O\to k[\varepsilon]/(\varepsilon^2)\) 经过 \(k\)，故 \(\psi\) 在此环上的像就是 \(\det\bar\rho\)；要固定行列式，恰须 \(c(g)\) 的迹恒为零。
+ 用 \(1+\varepsilon X\) 换基后，\(c(g)\) 变为 \(c(g)+X-gX\)。当限制行列式时，\(X\) 仍可任取矩阵，但减去标量矩阵 \(\tfrac12\operatorname{tr}(X)\,1\) 不改变 \(X-gX\)，余下的矩阵迹为零。因此严格换基恰好商去所述余边界。
+\end{proof}
+
+若 \(R\) 是固定行列式的通用形变环，则 \(H^1(G,M)\) 也是 \(R\) 相对于 \(\mathcal O\) 的切空间。具体地，任何到双数环的局部 \(\mathcal O\)-代数同态都消去 \(\varpi R+\mathfrak m_R^2\)。在商环中，结构映射给出一份系数域 \(k\)，其极大理想的平方为零。因此同态在极大理想上的 \(\varepsilon\) 系数就是任意一个 \(k\)-线性函数。记 \(W=\mathfrak m_R/(\varpi R+\mathfrak m_R^2)\)，便有 \(H^1(G,M)\simeq\operatorname{Hom}_k(W,k)\)。若 \(W\) 的基有 \(d\) 个元素，取其代表 \(x_1,\ldots,x_d\)。由 Nakayama 引理，\(\varpi,x_1,\ldots,x_d\) 生成 \(\mathfrak m_R\)。逐次逼近 \(\mathfrak m_R\) 的各次幂，每个元素都是 \(\mathcal O[[X_1,\ldots,X_d]]\) 中某个级数在 \(X_i=x_i\) 处的值：每一层的误差可用这些生成元的同次单项式与剩余系数的提升消去。故自然得到一个满同态。切空间算出了所需参数的最少数目，参数间是否有高次关系还要另作判断。
+
+\subsection{小扩张的提升障碍}
+\label{n3:subsec:2602:02}
+
+设 \(A'\twoheadrightarrow A\) 是 Artin 系数环之间的满射，其核 \(I\) 被 \(\mathfrak m_{A'}\) 消去。于是 \(I\) 是 \(k\)-空间且 \(I^2=0\)。当 \(\dim_k I=1\) 时称为\term[xiaokuozhang]{小扩张}[small extension]；下面的计算对任意上述 \(I\) 同时成立。给定一个实际的提升 \(\rho_A\)，选一组提升矩阵 \(s(g)\in\operatorname{GL}_2(A')\)，使 \(s(1)=1\)。可以让选择只依赖于 \(\rho_A(g)\)，从而随 \(g\) 连续。若 \(\det\rho_A=\psi_A\)，还可安排 \(\det s(g)=\psi_{A'}(g)\)：将 \(s(g)\) 的第一行乘以 \(\psi_{A'}(g)/\det s(g)\in1+I\) 即可。初次选择只用 \(\rho_A(g)\)，修正再用连续特征 \(\psi_{A'}(g)\)，故所得 \(s\) 仍连续。
+
+\begin{theoremdefinition}\label{n3:prop:deform-obstruction-class}
+ 设 \(\rho_A\) 的行列式已固定为 \(\psi_A\)。存在一个与上述选取无关的\term[xingbianzhangailei]{形变障碍类}[deformation obstruction class]
+ \[
+       o(\rho_A,A')\in H^2(G,M\otimes_k I),
+ \]
+ 它为零当且仅当 \(\rho_A\) 能提升为 \(A'\) 上行列式为 \(\psi_{A'}\) 的表示。若不固定行列式，结论对 \(M=\operatorname{ad}\bar\rho\) 成立。
+\end{theoremdefinition}
+\begin{proof}
+ 写 \(s(g)s(h)=(1+u(g,h))s(gh)\)，则 \(u(g,h)\in M_2(I)\)。在 \(I\) 上乘法误差按加法复合，且 \(s(g)\) 的共轭作用只依赖 \(\bar\rho(g)\)。如果行列式已固定，对等式取行列式得到 \(1+\operatorname{tr}u(g,h)=1\)，所以 \(u\) 取值于 \(M\otimes I\)。按照两种次序计算 \(s(g)s(h)s(j)\) 得
+ \[
+        u(g,h)+u(gh,j)=g u(h,j)+u(g,hj).
+ \]
+ 这就是二次余圈条件。把代表换成 \((1+b(g))s(g)\)，其中 \(b(g)\) 取值于同一系数模，误差增加
+ \(b(g)+gb(h)-b(gh)\)，恰是上链 \(b\) 的余边界。故 \(u\) 的上同调类确定。将误差消去等价于解方程 \(\mathrm db=-u\)，正好等价于此类为零。若不限制行列式，不再要求误差和改变量迹零，其余计算相同。
+\end{proof}
+
+\begin{example}\label{n3:exm:cyclic-p-lifting-obstruction}
+ 取 \(G=\langle s\mid s^p=1\rangle\)，剩余表示平凡，规定行列式为一。令 \(A=k[t]/(t^p)\)，取
+ \(\rho_A(s)=\operatorname{diag}(1+t,(1+t)^{-1})\)。由于 \((1+t)^p=1\) 在 \(A\) 中成立，这确是一个表示。现在把系数环提升为 \(A'=k[t]/(t^{p+1})\)。任何提升 \(B\) 都有 \(B=1+tD+t^2Y\)，其中 \(D=\operatorname{diag}(1,-1)\)。在特征 \(p\) 中，
+ \[
+     B^p=1+(B-1)^p=1+t^pD^p=1+t^pD\ne1 .
+ \]
+ 最后一项的系数只取决于 \(t\) 的一次项，因而改换 \(Y\) 无济于事。这里一阶形变能延续到 \(t^{p-1}\) 的精度，却在下一个小扩张上遇到了非零障碍类。
+\end{example}
+
+\subsection{提升之间的差}
+\label{n3:subsec:2602:03}
+
+一旦有了一个固定行列式的提升 \(\rho'_0:G\to\operatorname{GL}_2(A')\)，还可以问有多少别的提升。仍要求它们约化为同一个 \(\rho_A\)，任何另一个提升都唯一写作 \(\rho'(g)=(1+c(g))\rho'_0(g)\)。从群乘法及行列式逐项比较，得 \(c\in Z^1(G,M\otimes I)\)。反过来，每个这样的 \(c\) 都可代入这个公式。若给提升与 \(\rho_A\) 的约化之间指定了认同，就只允许用在 \(A\) 上成为单位矩阵的 \(1+X\) 换基。此时两次提升的差按 \(X-gX\) 改变。于是加一个余圈给出一个新提升，而新类只由余圈的上同调类决定。这些带认同的提升类在 \(H^1(G,M\otimes I)\) 的加法作用下构成主齐性空间，即任意两个类之间有唯一的平移元。单个提升的这种自同构满足 \(gX=X\)；如果还要求换基矩阵的行列式为一，就须再要求 \(\operatorname{tr}X=0\)。
+
+\ProseParagraphBreak
+
+去掉指定的认同时，还须考虑 \(\rho_A\) 本身的严格自同构。若剩余自同态只有标量，这些自同构也只有标量。事实上，设 \(P\) 与 \(\rho_A\) 可交换，在极大理想的相邻两层之间逐次减去标量矩阵，首个非标量项须与每个 \(\bar\rho(g)\) 可交换，与假设矛盾。标量单位总能提升为 \(A'\) 中的标量单位，且共轭作用平凡。在这个假设下，前述主齐性空间也就描述了不指定认同时形变函子的纤维。
+
+\ProseParagraphBreak
+
+还有一种改变提升的办法。若 \(\eta:G\to1+\mathfrak m_A\) 是连续特征，则 \(\eta\rho_A\) 与 \(\rho_A\) 有同一剩余表示。其行列式乘以了 \(\eta^2\)。平方映射是有限交换 \(p\)-群 \(1+\mathfrak m_A\) 的自同构，因为 \(p\ne2\)。所以若两种指定行列式的比值取值于 \(1+\mathfrak m_A\)，就可取这个比值的唯一平方根特征，把一种行列式的提升扭成另一种。在双数环上，写 \(\eta(g)=1+\varepsilon a(g)\)，相应改变量是标量上链 \(a(g)\,1\)，其迹为 \(2a(g)\)。这正好解释了为什么固定行列式从伴随表示中去掉了标量方向。
+
+\subsection{局部形变条件的切空间}
+\label{n3:subsec:2602:04}
+
+令 \(G=G_{\mathbb Q,S}\)。在每个有限位置 \(v\in S\) 固定\hyperref[n3:sec:2601]{上一节}意义下的局部形变条件，并记其在 \(H^1(G_v,M)\) 中允许的双数形变为 \(L_v\)。这是线性子空间。事实上，在局部框架环上给定条件的闭理想，在相对余切空间中的像是一族线性方程的系数。满足这些方程的余圈构成子空间，且因严格换基不影响条件，它包含全部余边界。商去余边界就得到 \(L_v\)。例如剩余表示无分歧时，双数提升也无分歧当且仅当余圈限制到惯性群 \(I_v\) 为零，因而
+\[
+   L_v^{\mathrm{ur}}
+     =H^1(G_v/I_v,M)
+     \simeq M/(\operatorname{Frob}_v-1)M .
+\]
+等式中第一群经膨胀看作局部上同调的子群，Frobenius 取算术规范。为验证最后的同构，将余圈在 Frobenius 处的值记为 \(a\)，其在正整数次幂处的值依次为 \(\sum_{j=0}^{n-1}\operatorname{Frob}_v^j a\)。若 Frobenius 在 \(M\) 上的作用阶为 \(r\)，这个和在 \(n=pr\) 时为零，因而公式经过一个有限循环商，定义连续余圈。余边界给出的 \(a\) 正是 \((\operatorname{Frob}_v-1)M\)。特别地，\(\dim L_v^{\mathrm{ur}}=\dim M^{G_v}\)。
+
+\ProseParagraphBreak
+
+限制整体的一阶形变，再在局部换基时，限制映射正是余圈的通常限制。所以满足所给局部条件的整体切空间是\term[xingbianSelmerqun]{形变 Selmer 群}[deformation Selmer group]
+\begin{equation}\label{n3:eq:selmer-tangent-of-deformation}
+ H^1_{\mathcal L}(\mathbb Q,M)=
+ \ker\left(H^1(G_{\mathbb Q,S},M)
+    \longrightarrow \bigoplus_{\substack{v\in S\\v<\infty}}
+                   H^1(G_v,M)/L_v\right).
+\end{equation}
+在高阶提升中，首先要检验各个局部问题本身是否可提升。即使它们都可提升且不加局部条件的整体障碍类为零，某一选定的整体提升也可能不满足局部要求。例如当每个位置的允许提升在已选约化上构成 \(L_v\otimes I\) 的陪集时，把一个整体提升调整到各个允许陪集，就是要求那些局部差值模 \(L_v\otimes I\) 落在整体一次上同调的限制像中。这一步需要知道局部化映射的余核。用局部 Tate 对偶配对，能把局部条件的正交补用于描述这一余核。
+
+\subsection{Greenberg--Wiles 维数公式}
+\label{n3:subsec:2602:05}
+
+为写出维数公式，暂让 \(M\) 表示任一有限维 \(k\)-空间，带连续的 \(G_{\mathbb Q,S}\) 作用。置 \(M^\dagger=\operatorname{Hom}_k(M,k)(1)\)，其中 \((1)\) 表示以模 \(p\) 分圆特征扭曲。对有限位置，局部 Tate 对偶把 \(H^1(G_v,M)\) 和 \(H^1(G_v,M^\dagger)\) 作完美配对：先作上链的杯积，再按求值配对与局部不变量映入 \(k\)。更具体地，可把 \(k\)-值配对与域迹 \(k\to\mathbb F_p\) 合成而用有限交换群的局部对偶；域迹配对非退化，故对 \(k\)-子空间求正交补结果相同。记 \(L_v^\perp\) 为 \(L_v\) 的正交补。以 \(M^\dagger,L_v^\perp\) 代替式~\eqref{n3:eq:selmer-tangent-of-deformation} 中的 \(M,L_v\)，就得到\term[duiouSelmerqun]{对偶 Selmer 群}[dual Selmer group]。在实位置，群的阶是二，在 \(k\) 中可逆，故高次上同调为零，取 \(L_\infty=0\)。
+
+\begin{theorem}[Greenberg--Wiles 维数公式]\label{n3:thm:greenberg-wiles-selmer}
+ 设 \(p\) 为奇素数，\(k\) 为特征 \(p\) 的有限域，\(S\) 含 \(p,\infty\) 及有限模 \(M\) 的全部分歧位置。在 \(S\) 内给定上述局部条件，在 \(S\) 外取无分歧条件。以 \(h^0(G,V)=\dim_k V^G\) 记不变空间的维数，则
+ \[
+ \begin{aligned}
+ \dim_k H^1_{\mathcal L}(\mathbb Q,M)
+      -\dim_k H^1_{\mathcal L^\perp}(\mathbb Q,M^\dagger)
+   ={}&h^0(G_{\mathbb Q,S},M)-h^0(G_{\mathbb Q,S},M^\dagger)\\
+      &+\sum_{v\in S}\bigl(\dim_k L_v-h^0(G_v,M)\bigr).
+ \end{aligned}
+ \]
+\end{theorem}
+\begin{proof}
+ 我们采用局部 Tate 对偶、整体对偶的正合列以及整体 Euler 示性数公式，见\cite[定理~2.17、2.18 及其证明]{DarmonDiamondTaylor1995Fermat}。具体地，令 \(S_f\) 为 \(S\) 的有限位置，\(G=G_{\mathbb Q,S}\)，以 \(\vee\) 表示 \(k\)-线性对偶。对偶正合列在有限位置使用 \(L_v\) 及其正交补后，所需的一段为
+ \[
+ \begin{aligned}
+ 0 &\longrightarrow H^0(G,M)\longrightarrow
+       \bigoplus_{v\in S_f}H^0(G_v,M)
+       \longrightarrow H^2(G,M^\dagger)^\vee\\
+   &\longrightarrow H^1_{\mathcal L}(\mathbb Q,M)
+       \longrightarrow\bigoplus_{v\in S_f}L_v
+       \longrightarrow H^1(G,M^\dagger)^\vee\\
+   &\longrightarrow H^1_{\mathcal L^\perp}(\mathbb Q,M^\dagger)^\vee
+       \longrightarrow 0 .
+ \end{aligned}
+ \]
+ 实位置在这段正合列的零次项中须将不变量商去 \(1+c\) 的像，其中 \(c\) 是复共轭；由于 \(2\) 可逆，这个商是零。各项有限维，故可取维数的交错和。还要计算出现的 \(h^2(G,M^\dagger)-h^1(G,M^\dagger)\)，这里 \(h^i\) 表示相应的上同调维数。整体 Euler 示性数公式给出
+ \[
+   h^0(G,M^\dagger)-h^1(G,M^\dagger)+h^2(G,M^\dagger)
+      =h^0(G_\infty,M^\dagger)-\dim_k M^\dagger
+      =-h^0(G_\infty,M).
+ \]
+ 最后一个等号来自复共轭的两个特征子空间，取对偶再作分圆扭曲会交换正负特征值。代入交错和，实位置恰贡献 \(-h^0(G_\infty,M)\)，其余各项整理即得所述公式。
+\end{proof}
+% 人物资料：https://sites.math.washington.edu/~greenber/vita.html
+上述维数公式源于 Greenberg 对局部条件的计数及 Wiles 在形变问题中的应用，见\cite[定理~2.18 前的说明]{DarmonDiamondTaylor1995Fermat}。\footnote{拉尔夫·格林伯格（Ralph Greenberg，1944 年生），美国数学家，研究数域的 Iwasawa 不变量以及带局部条件的 Galois 上同调。}无分歧条件对上式右边的贡献为零。在剩余表示本身分歧的位置，无分歧上同调须以 \(M^{I_v}\) 为系数；前面在 Frobenius 处取值的计算同样给出 \(\dim H^1(G_v/I_v,M^{I_v})=h^0(G_v,M)\)。
+
+\begin{example}\label{n3:exm:odd-balanced-selmer-count}
+ 对奇的二维剩余表示取 \(M=\operatorname{ad}^0\bar\rho\)。在适当的 \(k\)-基下，复共轭为 \(\operatorname{diag}(1,-1)\)，所以可交换的迹零矩阵恰为一维的迹零对角矩阵。在 \(S\) 内，假定除 \(p\) 外每个有限位置满足 \(\dim L_v=h^0(G_v,M)\)，且 \(\dim L_p=h^0(G_p,M)+1\)；后一等式是对所选局部条件的假设。实位置的 \(-1\) 与 \(p\) 处的 \(+1\) 正好抵消。若 \(\bar\rho\) 绝对不可约，则 \(M^G=0\)，因为标量矩阵中只有零矩阵迹为零。若再有 \((M^\dagger)^G=0\)，公式便给出两个 Selmer 群维数相等。这个共同维数仍可能为正；在\secref{n3:sec:2604}中，我们会看到怎样用额外素数处的条件逐次减小对偶 Selmer 群。
+\end{example}

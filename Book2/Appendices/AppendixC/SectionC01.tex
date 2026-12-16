@@ -1,0 +1,77 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2713 行。
+\section{无穷小特征与旋转权}
+\label{n2:sec:C01}
+
+按\secref{n2:sec:2805}的提升公式，一个权为十二的非零全纯尖点形式的提升在右乘角度为 \(\theta\) 的旋转矩阵时乘以 \(e^{12i\theta}\)。那么沿 \(\operatorname{diag}(e^t,e^{-t})\) 改变矩阵变量，在 \(t=0\) 处求得的导数还有确定的旋转权吗？为直接计算，下面将函数写在实平面上，用极坐标分别记录半径和角度的变化。
+
+\ProseParagraphBreak
+
+将\secref{n2:sec:2805}的实表示限制到 \(G=\mathrm{SL}_2(\mathbb R)\)。此时可取极大紧子群 \(K=\mathrm{SO}(2)\)，其元素仍记为
+\[
+ r_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}.
+\]
+ 将一个表示限制到 \(K\)，其中出现的不可约复表示的同构类称为它的\term[Kleixing]{\(K\)-类型}[K-type]。圆群的不可约连续酉表示是 \(r_\theta\mapsto e^{im\theta}\)，其中 \(m\in\mathbb Z\)。说一个非零向量有权 \(m\)，就是指定它的 \(K\)-类型。向量在 \(K\) 作用下张成有限维空间时，称为 \(K\)-有限向量。对圆群，这恰好是有限多个权向量之和。事实上，在有限维轨道张成空间上，把内积对 \(K\) 平均，旋转就成为一族可同时对角化的酉算子。
+
+\ProseParagraphBreak
+
+ 群 \(G\) 的实 Lie 代数是 \(\mathfrak g=\mathfrak{sl}_2(\mathbb R)\)。给定 \(G\) 的光滑表示，对每个 \(X\in\mathfrak g\)，沿 \(t\mapsto\exp(tX)\) 在零处求导便得到 \(X\) 的作用，再复线性延拓到 \(\mathfrak g_{\mathbb C}=\mathfrak{sl}_2(\mathbb C)\)。在同一空间上给出 Lie 代数作用和 \(K\) 作用时，两者须满足以下条件。若 \(X\) 属于 \(K\) 的 Lie 代数，则 \(Xv\) 等于 \(t\mapsto\exp(tX)v\) 在零处的导数。对 \(k\in K\)、\(X\in\mathfrak g_{\mathbb C}\)，还有 \(k(Xv)=(\operatorname{Ad}(k)X)(kv)\)。带有这两种相容作用、每个向量都落在有限维连续 \(K\) 子表示中的复空间称为\term[liejinduiyumo]{\((\mathfrak g,K)\)-模}[(g,K)-module]。一般定义及可容许实表示的 \(K\)-有限向量见\cite[第~7--8~页，定理~3 及随后的定义]{Buzzard-Local-Langlands-Real}。下面在圆上直接算出这两种作用。
+
+\ProseParagraphBreak
+
+ 给定 \(u\in\mathbb C\) 和 \(\epsilon\in\{0,1\}\)，在非零的实二元行向量 \(x=(x_1,x_2)\) 上取光滑复值函数 \(f\)，要求对 \(r>0\) 有 \(f(rx)=r^u f(x)\)，并且 \(f(-x)=(-1)^\epsilon f(x)\)。对 \(g\in G\) 定义 \((\pi(g)f)(x)=f(xg)\)。正半径上的齐次条件使 \(f\) 由单位圆上的值唯一确定。在极坐标中，\(K\)-有限向量张成的空间记作 \(V(u,\epsilon)\)，它的一组基为
+\[
+ e_m(r\cos\phi,r\sin\phi)=r^u e^{im\phi},
+ \qquad m\equiv\epsilon\pmod 2 .
+\]
+事实上，右乘 \(r_\theta\) 把角度 \(\phi\) 变成 \(\phi+\theta\)。于是权为 \(m\) 的函数在单位圆上必为 \(e^{im\phi}\) 的常数倍，取 \(\theta=\pi\) 就得到上述奇偶条件。
+
+\begin{proposition}\label{n2:prop:appc:ladders}
+ 在 \(V(u,\epsilon)\) 中，记 \(T=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\)、
+ \(A=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)\)、
+ \(S=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\)，并令 \(h=-iT\)、\(X_\pm=(A\pm iS)/2\)。则
+ \begin{equation}\label{n2:eq:appc:ladders}
+ he_m=me_m,\qquad X_+e_m=\frac{u-m}{2}e_{m+2},\qquad
+ X_-e_m=\frac{u+m}{2}e_{m-2}.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 因为 \(\exp(tT)=r_t\)，沿 \(T\) 求导就得到 \(ime_m\)。对单位行向量 \(x=(\cos\phi,\sin\phi)\)，曲线 \(x\exp(tA)\) 在 \(t=0\) 的速度为 \(xA=(\cos\phi,-\sin\phi)\)。把它投影到径向 \(x\) 和切向 \((-\sin\phi,\cos\phi)\)，分别得到 \(\cos 2\phi\) 与 \(-\sin 2\phi\)。同理 \(xS=(\sin\phi,\cos\phi)\) 的两个分量是 \(\sin 2\phi\) 与 \(\cos 2\phi\)。在单位圆上对 \(r^ue^{im\phi}\) 分别沿两方向求导，径向贡献系数 \(u\)，切向贡献系数 \(im\)。因而 \(A+iS\) 作用后的值为
+ \[
+ \bigl(u e^{2i\phi}+im\cdot i e^{2i\phi}\bigr)e^{im\phi}
+ =(u-m)e^{i(m+2)\phi}.
+ \]
+ 改取 \(A-iS\) 就得到 \((u+m)e^{i(m-2)\phi}\)。齐次性把单位圆上的等式延拓到所有非零向量。
+\end{proof}
+
+式~\eqref{n2:eq:appc:ladders} 表明 \(V(u,\epsilon)\) 在 Lie 代数的作用下封闭，因而是一个 \((\mathfrak g,K)\)-模。对权 \(m\) 的向量沿伸缩矩阵求导对应于 \(A=X_++X_-\)，所得向量一般有权 \(m+2\) 和 \(m-2\) 两个分量。对开头的权十二全纯尖点形式，\secref{n2:sec:2905}的全纯条件恰好是 \(2X_-\) 消去它的提升。由 \(r_\theta X_+r_\theta^{-1}=e^{2i\theta}X_+\)，导数只留下权十四的分量。这个分量非零，因为由矩阵相乘可得 \([X_+,X_-]=h\)，若 \(X_+\) 也消去该向量，则 \(h\) 作用为零，与权为十二矛盾。
+
+\ProseParagraphBreak
+
+把这些微分算子复合，就得到包络代数 \(U(\mathfrak g_{\mathbb C})\) 的作用。这个结合代数由 Lie 代数生成，满足 \(XY-YX=[X,Y]\)。若其中心的每个元素 \(z\) 都按标量 \(\chi(z)\) 作用，则代数同态 \(z\mapsto\chi(z)\) 称为这个模的\term[wuqiongxiaotezheng]{无穷小特征}[infinitesimal character]。对 \(\mathfrak{sl}_2(\mathbb C)\)，计算一个二次元就足以决定整个中心的作用。
+
+\begin{theoremdefinition}\label{n2:prop:appc:casimir}
+ 在上述基下，\(U(\mathfrak{sl}_2(\mathbb C))\) 的中心由\term[Casimiryuan]{Casimir 元}[Casimir element]
+ \(\Omega\coloneqq h^2+2h+4X_-X_+\) 生成。\footnote{亨德里克·布鲁赫特·赫尔哈德·卡西米尔（Hendrik Brugt Gerhard Casimir，1909--2000），荷兰物理学家，研究了 Lie 群的表示和量子力学中的旋转。} 它在 \(V(u,\epsilon)\) 上按 \(u(u+2)\) 作用。\symidx{\(\Omega\)：\(\mathfrak{sl}_2\) 的 Casimir 元}
+\end{theoremdefinition}
+\begin{proof}
+ 直接相乘得到 \([h,X_\pm]=\pm2X_\pm\)、\([X_+,X_-]=h\)。由 \([h,X_-X_+]=[h,X_-]X_++X_-[h,X_+]=0\) 可见 \(X_-X_+\) 与 \(h\) 交换。对 \(X_+\) 取交换子时，\([h^2+2h,X_+]=4hX_+\)，而 \([4X_-X_+,X_+]=-4hX_+\)。又可写 \(\Omega=h^2-2h+4X_+X_-\)，同样算得 \([\Omega,X_-]=0\)。于是 \(\Omega\) 属于中心。由式~\eqref{n2:eq:appc:ladders}，它在 \(e_m\) 上的作用系数为
+ \[
+ m^2+2m+(u-m)(u+m+2)=u(u+2).
+ \]
+
+  为求整个中心，用交换关系把乘积依次排成 \(X_-^a h^b X_+^c\) 的线性组合。交换相邻两项所添的交换子少一个因子，故可对乘积长度归纳。这些单项式在算子 \(Y\mapsto[h,Y]\) 下的本征值为 \(2(c-a)\)。不同本征值的子空间之和是直和，因此与 \(h\) 可交换的元素只需用 \(c=a\) 的项表示。利用 \(hX_+=X_+(h+2)\) 把 \(h\) 移到右侧，利用 \(4X_-X_+=\Omega-h^2-2h\) 消去最里面的一对 \(X_-,X_+\)。每次消去后，\(\Omega\) 可直接移到右侧，留下的 \(h\) 仍可用同一关系移出。重复这个过程就得到 \(h,\Omega\) 的多项式。
+
+ 现设 \(P(h,\Omega)\) 属于中心，取任意非整数 \(u\) 和任意偶数 \(m\)，在 \(V(u,0)\) 中将它与 \(X_+\) 对调。因 \(X_+e_m\ne0\)，若记 \(c=u(u+2)\)，便有 \(P(m+2,c)=P(m,c)\)。对固定的 \(c\)，这条等式在无穷多个 \(m\) 处成立，故是第一变量的多项式恒等式。有非零周期的复多项式必为常数，这是因为次数为 \(d\ge1\) 的多项式与它的平移之差有次数 \(d-1\)。于是 \(P\) 中各个 \(h\) 的正次幂系数在无穷多个 \(c\) 处都为零，只能是零多项式。这就证明中心由 \(\Omega\) 生成。不同的 \(c\) 还说明 \(\Omega\) 满足不了任何非零的常系数多项式关系。
+\end{proof}
+
+例如取 \(u=-12,\epsilon=0\)。由式~\eqref{n2:eq:appc:ladders}，\(X_-e_{12}=0\)，\(Ae_{12}=X_+e_{12}=-12e_{14}\)。从 \(e_{12}\) 出发反复施行 \(X_+\)，便依次得到权 \(14,16,\ldots\) 的非零向量。这些向量与 \(e_{12}\) 一起张成一个最低权模，每个权上 \(\Omega\) 的本征值都是 \(120\)。从 \(e_{-12}\) 出发所得最高权模的权全为负数，\(\Omega\) 的本征值仍是 \(120\)。这两列权与\secref{n2:sec:2805} 中权十二离散系列在正行列式分量上的分解相符。
+
+\begin{example}\label{n2:exm:appc:laplacian}
+ 群 \(G\) 用分式线性变换作用在上半平面，\(i\) 的稳定子是 \(K\)。将上半平面上的光滑函数 \(f\) 提升为 \(g\mapsto f(g i)\)，便得到右 \(K\)-不变的函数。用 \([A,S]=2T\) 展开上面的二次元可得 \(\Omega=A^2+S^2-T^2\)。沿右旋转求导时 \(T\) 项为零。要在单位元处计算 \(A^2,S^2\)，只须分别沿下列两条曲线求二阶导数。
+ \[
+ \exp(tA)i=e^{2t}i,\qquad
+ \exp(tS)i=\tanh(2t)+\frac{i}{\cosh(2t)} .
+ \]
+ 第一条曲线贡献 \(4f_{yy}+4f_y\)，第二条贡献 \(4f_{xx}-4f_y\)，各偏导数均在 \(i\) 处取值。对于一般的 \(z=x+iy\)，取作用为 \(w\mapsto x+yw\) 的群元素将 \(i\) 移到 \(z\)。对复合函数在 \(i\) 处求二阶偏导数，就等于对 \(f\) 在 \(z\) 处求相应偏导数再乘以 \(y^2\)。将这个群元素右乘 \(k\in K\) 也给出同一个 \(z\)。因 \(\Omega\) 与右旋转可交换，作用后的函数仍右 \(K\) 不变，结果与代表的选取无关。所以权零函数上的 \(-\Omega/4\) 正是\secref{n2:sec:3103} 使用的 \(\Delta=-y^2(\partial_x^2+\partial_y^2)\)。例如，若提升后的非零函数是 \(\Omega\) 的本征函数，本征值为 \(u(u+2)\)，其中 \(u=-1+2it\)，则 \(\Delta f=(1/4+t^2)f\)。
+\end{example}

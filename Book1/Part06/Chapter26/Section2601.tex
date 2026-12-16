@@ -1,0 +1,179 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 26.1 格基约化
+% 纲要位置：数论计划纲要.md，第 1229 行。
+
+\section{格基约化}
+\label{n1:sec:2601}
+
+用两个整数向量描述一个二维格时，短向量也可能要由两根较长的基向量相减才能得到。如果先换一组更短、夹角又合适的基，就可以直接从新基读出最短长度。
+
+\ProseParagraphBreak
+
+\hyperref[n1:ch:25]{上一章}直接用同余条件求过 \(x+2y\equiv0\bmod5\) 的最短非零向量。现在改用两根较长的向量 \(u=(-4,7)\) 和 \(v=(-7,11)\) 描述这个格。两列都满足同余，且 \(\det(u,v)=5\)，与同余格在 \(\mathbb Z^2\) 中的指数相同，所以确实是一组基。第一步可以让 \(v\) 减去 \(u\) 的整数倍，使 \(v\) 沿 \(u\) 的分量尽可能短。如果减完后 \(v\) 比 \(u\) 还短，就交换两列。二维时反复使用这两步便能找到最短向量。更高维时，每列都要考虑它在前面各列张成空间上的投影，最后得到随维数变化的近似界。
+
+% 纲要位置：数论计划纲要.md，第 1231 行。
+\subsection{二维格的 Gauss 约化}
+\label{n1:subsec:2601:01}
+
+设欧氏空间中两根线性无关的向量 \(u,v\) 生成格 \(\Lambda=\mathbb Zu+\mathbb Zv\)。要在 \(v+\mathbb Zu\) 中取最短的代表元，只须将 \(v\) 在 \(u\) 上的投影系数舍入到最近的整数。记 \(\langle x\rangle=\lfloor x+1/2\rfloor\)，半整数也按此式取值。令
+\[
+	q=\left\langle\frac{(v,u)}{\|u\|^2}\right\rangle,\qquad w=v-qu ,
+\]
+其中 \((\, ,\, )\) 为内积。减去 \(qu\) 不改变垂直于 \(u\) 的分量，而使沿 \(u\) 的分量的长度至多为 \(\|u\|/2\)。若 \(\|w\|<\|u\|\)，换用 \((w,u)\) 重做；否则以 \((u,w)\) 结束。这称为二维格基的\term[gaussyuehua]{Gauss 约化}[Gauss reduction]。
+
+\begin{proposition}\label{n1:prop:gauss-shortest-basis}
+	对任意秩二欧氏格的有序基，Gauss 约化有限步后给出同一格的基 \(u,v\)，满足
+	\[
+		2|(u,v)|\le\|u\|^2,\qquad \|u\|\le\|v\|.
+	\]
+	凡满足这两个条件的格基，其第一根向量都是格中的最短非零向量。
+\end{proposition}
+\begin{proof}
+	减去整数倍与交换两列都可在整数上逆转。每次继续迭代时，第一根向量的长度严格下降；格在以初始长度为半径的闭球中只有有限多个点，故算法终止。停止条件与舍入的定义正好给出所述两个不等式。任取整数 \(a,b\) 不全为零，有
+	\[
+		\|au+bv\|^2\ge\bigl(a^2-|ab|+b^2\bigr)\|u\|^2 .
+	\]
+	括号内为 \((|a|-|b|)^2+|ab|\)，是正整数，所以下界至少是 \(\|u\|^2\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:gauss-long-basis-five}
+	对节首的 \(u=(-4,7)\) 和 \(v=(-7,11)\)，投影系数为 \(105/65\)，最近整数是 \(2\)，所以减去 \(2u\) 后得到 \(w=(1,-3)\)。因 \(\|w\|^2=10<65=\|u\|^2\)，交换后以 \(w\) 为首列。此时第二列在它上面的投影系数为 \(-25/10\)，按舍入约定取 \(-2\)，调整后得 \((-2,1)\)，平方长度 \(5<10\)，故再次换列。新的投影系数为 \(-5/5=-1\)，调整后第二列成了 \((-1,-2)\)。此时两列正交、平方长度相同，均为 \(5\)，所以首列已经是最短非零向量。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1232 行。
+\subsection{尺寸约化}
+\label{n1:subsec:2601:02}
+
+给定秩 \(r\) 的格的一组有序基 \(b_1,\ldots,b_r\)，怎样逐列减去前面各列的整数倍，使留下的投影较短？令 \(V_0=\{0\}\)，\(V_j\) 为前 \(j\) 列张成的实子空间。记 \(b_i^*\) 为 \(b_i\) 在 \(V_{i-1}^\perp\) 上的正交投影。逐次计算的公式为
+\begin{equation}\label{n1:eq:lll-orthogonalization}
+	b_i^*=b_i-\sum_{j<i}\mu_{ij}b_j^*,\qquad
+	s_j=\|b_j^*\|^2,\qquad \mu_{ij}=\frac{(b_i,b_j^*)}{s_j}\quad(j<i).
+\end{equation}
+这些数量由\term[gramschmidtzhengjiao]{Gram--Schmidt 正交化}[Gram--Schmidt orthogonalization]给出。\footnote{格拉姆（Jørgen Pedersen Gram，1850--1916），丹麦数学家，研究最小二乘与正交展开。施密特（Erhard Schmidt，1876--1959），德国数学家，研究积分方程与正交系。}\symidx{\(\mu_{ij}\)：格基的 Gram--Schmidt 系数}基线性无关，故 \(s_j>0\)。向量 \(b_j^*\) 只用来测量分量，实际从 \(b_i\) 减去的是格向量 \(q b_j\)。
+
+\begin{lemma}\label{n1:lem:lll-size-reduce}
+	固定 \(i\)。按 \(j=i-1,\ldots,1\) 的次序，将当前 \(b_i\) 换成 \(b_i-\langle\mu_{ij}\rangle b_j\)，每步用当前基的系数。最后对所有 \(j<i\) 都有 \(|\mu_{ij}|\le1/2\)。整个过程保持格以及每个 \(b_k^*\) 不变。
+\end{lemma}
+\begin{proof}
+	写 \(q=\langle\mu_{ij}\rangle\)。\(b_j\) 在正交方向 \(b_j^*\) 上的系数为 \(1\)，在下标大于 \(j\) 的方向上为零。于是 \(\mu_{ij}\) 变成 \(\mu_{ij}-q\)，下标大于 \(j\) 的系数仍满足已经取得的界。对 \(k=i\)，减去的向量属于前 \(i-1\) 列的张成空间，所以 \(b_i^*\) 不变；对 \(k>i\)，前 \(k-1\) 列的张成空间不变，\(b_k\) 本身也不变。加回 \(q b_j\) 就能恢复原列，故格不变。
+\end{proof}
+
+把各列依次照此处理，就得到\term[chicunyuehua]{尺寸约化}[size reduction]的基。不过，尺寸约化只限制平行于前列的分量。例如正交基 \((4,0),(0,1)\) 的所有 \(\mu_{ij}\) 均为零，第一根向量的长度仍是第二根的四倍。还需要一个决定何时交换基向量的条件。
+
+% 纲要位置：数论计划纲要.md，第 1233 行。
+\subsection{LLL 约化的交换准则}
+\label{n1:subsec:2601:03}
+
+将相邻两列 \(b_{k-1},b_k\) 投影到前 \(k-2\) 列的正交补，得到 \(b_{k-1}^*\) 及 \(\mu_{k,k-1}b_{k-1}^*+b_k^*\)。如果后一投影远短于前一投影，交换这两列就可以减小前 \(k-1\) 列张成的平行多面体的体积。以下固定参数 \(3/4\)。
+
+\begin{definition}\label{n1:def:lll-reduced-basis}
+	设 \(b_1,\ldots,b_r\) 是欧氏格的有序基，\(s_i,\mu_{ij}\) 由\eqref{n1:eq:lll-orthogonalization}给出。若所有 \(|\mu_{ij}|\le1/2\)（\(j<i\)），且对 \(2\le k\le r\) 满足\term[lovasztiaojian]{Lovász 条件}[Lovász condition]
+	\begin{equation}\label{n1:eq:lll-lovasz-condition}
+		s_k+\mu_{k,k-1}^2s_{k-1}\ \ge\ \tfrac34 s_{k-1},
+	\end{equation}
+	则称它为参数 \(3/4\) 的 \term[lllyuehuaji]{LLL 约化基}[LLL-reduced basis]。\footnote{LLL 取自阿尔扬·伦斯特拉（Arjen Klaas Lenstra，1956 年生）、亨德里克·伦斯特拉（Hendrik Willem Lenstra, Jr.，1949 年生）和洛瓦斯（László Lovász，1948 年生）的姓氏。三人在研究有理系数多项式分解时给出了多项式时间格基约化算法。}
+\end{definition}
+
+\begin{algorithm}[htbp]
+	\caption{整向量基的 LLL 约化}\label{n1:alg:lll-full-reduction}
+	\begin{algorithmsteps}{线性无关的列 \(b_1,\ldots,b_r\in\mathbb Z^m\)，\(1\le r\le m\)}{同一格的一组 LLL 约化基}
+		\State 按 \(i=2,\ldots,r\) 依次处理各列，对每列按\cref{n1:lem:lll-size-reduce}作尺寸约化。
+		\State 按 \(k=2,\ldots,r\) 检验\eqref{n1:eq:lll-lovasz-condition}。若全部满足，返回当前基。
+		\State 对首个不满足条件的 \(k\) 交换列 \(b_{k-1},b_k\)，重新从第 1 步开始。
+	\end{algorithmsteps}
+\end{algorithm}
+
+为了控制交换次数，对每个 \(i\)，把前 \(i\) 列张成的平行多面体的体积平方记下来，再将这些平方相乘。交换一对不满足 Lovász 条件的相邻列，只改变其中一项，并使乘积下降。令 \(d_0=1\)，对 \(1\le i\le r\) 记
+\[
+	d_i=\det\big((b_h,b_j)\big)_{1\le h,j\le i}=\prod_{j=1}^i s_j,
+	\qquad \Phi=\prod_{i=1}^r d_i .
+\]
+等号来自正交化的单位三角变换。\(\sqrt{d_i}\) 是前 \(i\) 列平行多面体在其张成空间内的体积。\(\Phi\) 称为这里的\term[shihanshu]{势函数}[potential function]。对整数输入，各 \(d_i\) 是正整数。
+
+\begin{lemma}\label{n1:lem:lll-potential-drop}
+	\cref{n1:alg:lll-full-reduction}的尺寸约化保持每个 \(d_i\) 不变。交换一对违反 Lovász 条件的列后，新的 \(\Phi\) 严格小于原值的 \(3/4\)。
+\end{lemma}
+\begin{proof}
+	尺寸约化保持正交化后的向量不变。交换第 \(k-1,k\) 列时，前 \(k-2\) 列不动，而对 \(i\ge k\)，前 \(i\) 列只交换了次序，Gram 行列式不变。唯一改变的是 \(d_{k-1}\)。交换后它等于 \(d_{k-2}\) 乘以 \(b_k\) 在前 \(k-2\) 列正交补上的投影的平方长度。因此新旧势函数之比为
+	\[
+		\frac{s_k+\mu_{k,k-1}^2s_{k-1}}{s_{k-1}}<\frac34 .\qedhere
+	\]
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1234 行。
+% 纲要条目：LLL 算法的位复杂度
+\subsection{LLL 算法的位复杂度}
+\label{n1:subsec:2601:04}
+
+交换次数由势函数控制。要得到位复杂度，还需估计每次有理运算中的分子和分母有多长，尤其要检查尚未约化完的一列，因为它在中间步骤中仍可能变长。
+
+\begin{theorem}\label{n1:thm:lll-bit-complexity}
+	设 \(1\le r\le m\)，\(B\in M_{m,r}(\mathbb Z)\) 为以稠密二进制编码给出的满列秩矩阵。\cref{n1:alg:lll-full-reduction}在输入总位长的多项式时间内返回 \(B\mathbb Z^r\) 的 LLL 约化基。这里使用标准欧氏内积，比较与舍入都用精确有理运算。
+\end{theorem}
+\begin{proof}
+	设 \(H=\max(2,\max_i\|b_i^{\rm in}\|^2)\)，其中 \(b_i^{\rm in}\) 表示输入列。因 \(s_j\le\|b_j\|^2\)，初始 \(d_i\le H^i\)，故初始势函数至多为 \(P=H^{r(r+1)/2}\)。整个计算中 \(1\le d_i\le\Phi\le P\)。每次交换势函数都缩小到先前的 \(3/4\) 以下，所以交换次数至多为 \(\log_{4/3}P\)。这也给出外层轮数的多项式界；最后一轮的两个检验条件保证输出约化，所用列运算保证输出生成原格。
+
+	由 \(s_j=d_j/d_{j-1}\)，所有正交分量都满足 \(1/P\le s_j\le P\)。尺寸约化一列后，其平方长度为 \(s_i+\sum_{j<i}\mu_{ij}^2s_j\le rP\)。令 \(C=\sqrt{rP}\)。每轮开始时，每列长度至多为 \(C\)：初始有 \(H\le P\)，以后每轮从已完成尺寸约化的基交换两列开始。轮中尚未处理的列保持原值，先前已处理的列长度也至多为 \(C\)。
+
+	再固定当前正在处理的第 \(i\) 列。开始时，它在 \(b_j^*\) 方向上的系数的绝对值至多为 \(C/\sqrt{s_j}\le C\sqrt P\)。在某一步，设当前所有系数的绝对值与 \(1\) 都不超过 \(M\)。待减的整数倍 \(q\) 满足 \(|q|\le M+1/2\)。因先前各列已尺寸约化，减去 \(qb_j\) 后，每个下标 \(h<j\) 的系数至多增大 \((M+1/2)/2\)，而第 \(j\) 个系数已减至绝对值至多 \(1/2\)。所以 \(2M\) 是下一步可用的界。一列至多进行 \(r-1\) 步，中间系数的绝对值都不超过 \(2^r C\sqrt P\)。由正交展开，中间列长至多为 \(\sqrt{rP}\,2^r C\sqrt P\)。它的每个整数坐标、所减的整数倍以及整数内积的位长，因而都由 \(m,r,\log H\) 的多项式控制。
+
+	最后说明怎样在这一位长界内求投影系数。令 \(G_j=((b_h,b_l))_{h,l\le j}\)。将 \(b_i\) 正交投影到前 \(j\) 列所张成的空间，按 \(b_1,\ldots,b_j\) 展开的系数向量 \(c\) 满足 \(G_j c=((b_h,b_i))_{h\le j}\)。当 \(i>j\) 时，最后一个系数 \(c_j\) 就是 \(\mu_{ij}\)，因为前 \(j-1\) 列都没有 \(b_j^*\) 分量。它是一个替列行列式与 \(d_j\) 的比，而 \(s_j\) 是相邻两个行列式之比。若整数矩阵条目的绝对值至多为 \(E\ge1\)，其每个 \(h\) 阶子式的绝对值至多为 \(h! E^h\)。可用带主元的有理消元求行列式，每步约分：消去一块可逆主元矩阵 \(A\) 后，余下的每个条目形如 \(z-v^{\mathsf T}A^{-1}u\)，即为给 \(A\) 加上一行一列所得的行列式除以 \(\det A\)。若为取非零主元而交换行，只须按交换后的行次序选取这些子式。若当前列找不到非零主元，行列式就是零。故消元所存的分子、分母仍有多项式位长，每次乘除、相加及约分都只需多项式次位运算。每次消元至多处理 \(r\) 行，调用次数由轮数乘以每轮的多项式次投影、比较所界定。最后，\(m,r,\log H\) 都受输入总位长的多项式控制，结论得证。
+\end{proof}
+
+上述算法为简化证明，在每次交换后重新作尺寸约化，并允许重算投影。原算法只更新受交换影响的系数，其迭代步骤与位长估计见\cite[算法~(1.15)、命题~(1.26)]{LLL-FactoringPolynomials}。核验一份给定输出 \(B'\) 更直接。若同时给出整数矩阵 \(U\)，可先验 \(B'=BU\)、\(|\det U|=1\)，再按\eqref{n1:eq:lll-orthogonalization}核验尺寸与相邻投影的不等式。也可取输入的 \(r\) 个线性无关的行，由这些行解出唯一可能的 \(U\)，再验明 \(U\) 的各项都是整数、\(|\det U|=1\) 以及 \(B'=BU\) 在全部行上成立。
+
+% 纲要位置：数论计划纲要.md，第 1235 行。
+\subsection{LLL 约化的短向量界}
+\label{n1:subsec:2601:05}
+
+\begin{theorem}\label{n1:thm:lll-first-vector}
+	设 \(\Lambda\) 为秩 \(r\ge1\) 的欧氏格，\(\lambda_1(\Lambda)=\min_{0\ne x\in\Lambda}\|x\|\)，\(\operatorname{covol}(\Lambda)\) 为它在实张成空间内的余体积。若 \(b_1,\ldots,b_r\) 已按参数 \(3/4\) 作 LLL 约化，则
+	\[
+		\|b_1\|\le 2^{(r-1)/2}\lambda_1(\Lambda),\qquad
+		\|b_1\|\le 2^{(r-1)/4}\operatorname{covol}(\Lambda)^{1/r}.
+	\]
+\end{theorem}
+\begin{proof}
+	由尺寸约化及\eqref{n1:eq:lll-lovasz-condition}，有 \(s_j\ge s_{j-1}/2\)，故 \(s_j\ge2^{1-j}s_1\)。给定 \(0\ne x=\sum m_i b_i\in\Lambda\)，取满足 \(m_j\ne0\) 的最大下标 \(j\)。它在前 \(j-1\) 列正交补上的投影是 \(m_j b_j^*\)。由于 \(m_j\) 为非零整数，\(\|x\|^2\ge s_j\ge2^{1-r}s_1\)，这就给出第一式。又因 \(\operatorname{covol}(\Lambda)^2=\prod_{j=1}^r s_j\ge 2^{-r(r-1)/2}s_1^r\)，取 \(2r\) 次根得到第二式。
+\end{proof}
+
+\begin{example}\label{n1:exm:lll-three-columns}
+	令三列为 \((2,0,0),(1,1,0),(3,2,1)\)。按上述舍入约定，第一轮尺寸约化给出
+	\[
+		(2,0,0),\quad (-1,1,0),\quad (-1,0,1).
+	\]
+	确实，第二列减去一倍第一列；第三列先减去两倍新的第二列，再减去三倍第一列。此时 \(s_1=4,\ s_2=1,\ \mu_{21}=-1/2\)，第二列在第一次比较中给出 \(1+4/4=2<3\)，须与第一列交换。重新作尺寸约化后，有
+	\[
+		b_1=(-1,1,0),\qquad b_2=(1,1,0),\qquad b_3=(0,-1,1).
+	\]
+	前三个正交方向的平方长为 \(2,2,1\)，且 \(\mu_{21}=0,\ \mu_{31}=\mu_{32}=-1/2\)。两个 Lovász 条件分别为 \(2\ge3/2\) 和 \(1+2/4=3/2\)。后一处取等，故此基通过检验。
+\end{example}
+
+即使在二维，LLL 的第一根向量也可能比最短向量长。例如 \((4,0),(2,3)\) 有 \(s_1=16,s_2=9,\mu_{21}=1/2\)，满足 \(9+4\ge12\)，但第二根向量的平方长度是 \(13<16\)。若要求二维最短向量，可继续作\cref{n1:prop:gauss-shortest-basis}中的长度比较。
+
+% 纲要位置：数论计划纲要.md，第 1236 行。
+\subsection{格基约化的算术应用}
+\label{n1:subsec:2601:06}
+
+设 \(K\) 为全实数域。将 \(K\) 按全部实嵌入放入 \(\mathbb R^{[K:\mathbb Q]}\)。欧氏内积限制到 \(K\) 上就是 \((x,y)=\operatorname{Tr}_{K/\mathbb Q}(xy)=\sum_\sigma\sigma(x)\sigma(y)\)，其中 \(\sigma\) 遍历实嵌入。若 \(a_1,\ldots,a_r\) 是整数环中一个满秩子格的基，则配对矩阵的条目为整数。对这个矩阵作有理运算就能完成尺寸约化和交换。每个 \(d_i\) 都是正整数，故势函数的估计仍能保证算法终止。输出的新元素是旧元素的整数可逆线性组合。因此，新元素都是代数整数，它们生成的子格在整数环中的指数与原来相同。要断定这组基是数域的整基，还须证明这个指数等于 \(1\)。
+
+\begin{example}\label{n1:exm:trace-gram-five}
+	在 \(K=\mathbb Q(\sqrt5)\) 中置 \(\omega=(1+\sqrt5)/2\)。取基 \(1,8+\omega\)，有 \(\operatorname{Tr}(1)=2\)、\(\operatorname{Tr}(\omega)=1\)、\(\operatorname{Tr}(\omega^2)=3\)。第二列对第一列的投影系数是 \(17/2\)，减去 \(9\) 倍第一列后得到 \(\omega-1\)。新基的配对矩阵是 \(\left(\begin{smallmatrix}2&-1\\-1&3\end{smallmatrix}\right)\)。其行列式为 \(5\)，等于这一数域的判别式，故新基的指数为 \(1\)。若起初只取 \(1,8+\sqrt5\)，同样约化只能得到 \(1,\sqrt5\)，判别式为 \(20\)，指数仍是 \(2\)。
+\end{example}
+
+对单位，待找的常是整数指数 \(a_i\)，使若干已知单位 \(\varepsilon_1,\ldots,\varepsilon_h\) 的乘积 \(\prod_i\varepsilon_i^{a_i}\) 等于 \(1\) 或某个单位根。由\cref{n1:lem:unit-log-kernel}，乘积为单位根当且仅当它的全部对数坐标为零。记各个单位的对数列为 \((l_{ji})_j\)，选定正整数 \(S\)，对每个 \(S l_{ji}\) 取误差严格小于 \(1/2\) 的有理近似，再把近似值舍入到最近的整数 \(c_{ji}\)。两步的误差相加，得 \(\lvert c_{ji}-S l_{ji}\rvert<1\)。把整矩阵 \(C=(c_{ji})\) 放在单位矩阵下面作为新格的基，即以 \((e_i,Ce_i)\) 为列，\(e_i\) 是 \(\mathbb Z^h\) 的标准基。这样每个格向量都写成 \((a,Ca)\)。若 \(a\) 给出对数关系，则
+\[
+	|(Ca)_j|=\left|\sum_i(c_{ji}-S l_{ji})a_i\right|\le\sum_i|a_i|.
+\]
+所以当指数较小时，真关系给出的格向量也较短。反过来，短向量只给出一组值得尝试的指数，仍须在 \(K\) 中精确计算乘积。例如，可以用有理端点区间围住 \(S l_{ji}\)，直至区间长度小于 \(1\)，再将区间中点舍入。这样即使 \(S l_{ji}\) 恰是半整数，也能取得所需的误差界。
+
+\begin{example}\label{n1:exm:unit-log-relation-five}
+	仍取 \(\omega=(1+\sqrt5)/2\)，另取单位 \(\eta=2+\sqrt5\)。实二次域中单位的两个对数坐标互为相反数，只用把 \(\sqrt5\) 映成正根的那个嵌入即可。取 \(S=100\)。为求出两个对数的近似值，沿用\subsecref{n1:subsec:0706:04}的计算。对 \(x=\omega,\eta\)，令 \(t=(x-1)/(x+1)\)，分别得到 \(\sqrt5-2\) 和 \((\sqrt5-1)/2\)。取级数前八项，有
+	\[
+	 0<\log x-2\sum_{j=0}^7\frac{t^{2j+1}}{2j+1}
+	   \le\frac{2t^{17}}{17(1-t^2)}.
+	\]
+	平方比较得 \(2.23606<\sqrt5<2.23607\)。将两端代入上面的估计，得到 \(48.11<100\log\omega<48.13\) 和 \(144.35<100\log\eta<144.37\)，故最近整数分别为 \(48,144\)。
+
+	于是格由 \((1,0,48),(0,1,144)\) 生成。第二列减去三倍第一列得到 \((-3,1,0)\)，长度为 \(\sqrt{10}\)。它提示检验 \(\omega^{-3}\eta\)。在 \(K\) 中由 \(\omega^2=\omega+1\) 得 \(\omega^3=2\omega+1=2+\sqrt5\)，故这一次乘积确为 \(1\)。
+\end{example}

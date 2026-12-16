@@ -1,0 +1,97 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 6.4 理想类的有界代表
+% 纲要位置：数论计划纲要.md，第 372 行。
+
+\section{理想类的有界代表}
+\label{n1:sec:0604}
+
+为了列出类群中的所有元素，可以先找一个范数上界，再逐一检查范数不超过上界的整理想。凸体定理直接限制的是一个元素的范数。怎样用这个元素得到代表指定理想类的整理想？
+
+\ProseParagraphBreak
+
+在 \(\mathbb Z[\sqrt{-5}]\) 中，章首的理想 \(\mathfrak p=(2,1+\sqrt{-5})\) 满足 \(\mathfrak p^2=(2)\)。取\cref{n1:exm:minus-five-small-norm}中找到的元素 \(2\)，把主理想 \((2)\) 除以 \(\mathfrak p\)，所得整理想仍是 \(\mathfrak p\)。这里 \([\mathfrak p]\) 恰好是自己的逆元。一般地，只要 \(0\ne\alpha\in\mathfrak a\)，商 \((\alpha)\mathfrak a^{-1}\) 的类就是 \([\mathfrak a]\) 的逆元。因此要找指定类的代表，可以从它的逆类出发。
+
+% 纲要位置：数论计划纲要.md，第 374 行。
+\subsection{每个类中构造小范数理想}
+\label{n1:subsec:0604:01}
+
+设 \(K\) 是次数 \(n=r_1+2r_2\) 的数域，\(d_K\) 是其判别式。\cref{n1:thm:minkowski-small-norm}给出的元素范数上界正比于理想范数。把比例常数记为
+\begin{equation}\label{n1:eq:minkowski-class-bound}
+	B_K=\left(\frac4\pi\right)^{r_2}\frac{n!}{n^n}\sqrt{\lvert d_K\rvert}.
+\end{equation}
+这个数称为数域的\term[Minkowskijie]{Minkowski 界}[Minkowski bound]。\symidx{\(B_K\)：数域的 Minkowski 界}
+
+\begin{theorem}[理想类的 Minkowski 界]\label{n1:thm:minkowski-class-bound}
+	设 \(K\) 为数域，\(A=\mathcal O_K\)。对每个 \(C\in\operatorname{Cl}(A)\)，存在非零整理想 \(\mathfrak b\) 代表 \(C\)，使 \(\mathrm N\mathfrak b\le B_K\)，其中 \(B_K\) 由\eqref{n1:eq:minkowski-class-bound}给出。
+\end{theorem}
+\begin{proof}
+	在逆类 \(C^{-1}\) 中取一个非零整理想 \(\mathfrak a\)。这样的代表总能取到，因为给分式理想乘以一个非零公分母不改变其类。由\cref{n1:thm:minkowski-small-norm}，可在 \(\mathfrak a\) 中取到 \(0\ne\alpha\) 满足
+	\[
+		\lvert\operatorname{N}_{K/\mathbb Q}(\alpha)\rvert
+		\le B_K\,\mathrm N\mathfrak a .
+	\]
+	置 \(\mathfrak b=(\alpha)\mathfrak a^{-1}\)。由 \((\alpha)\subseteq\mathfrak a\) 及理想可逆性，\(\mathfrak b\subseteq A\)。它的类是 \([\mathfrak a]^{-1}=C\)。另一方面，由\cref{n1:prop:ideal-norm-multiplicative}，
+	\[
+		\mathrm N\mathfrak b=
+		\frac{\lvert\operatorname{N}_{K/\mathbb Q}(\alpha)\rvert}
+		     {\mathrm N\mathfrak a}\le B_K .
+	\]
+	分母正好抵消了小范数元估计中依赖 \(\mathfrak a\) 的因子。
+\end{proof}
+
+即使次数和绝对判别式相同，\(B_K\) 还取决于有多少对共轭非实嵌入。例如 \(\mathbb Q(\sqrt2)\) 和 \(\mathbb Q(\sqrt{-2})\) 的绝对判别式都是 \(8\)，前者有两个实嵌入，后者有一对共轭非实嵌入，故后者的界是前者的 \(4/\pi\) 倍。非零整理想的范数是正整数，枚举时只须取到 \(\lfloor B_K\rfloor\)。这一理想类界也见\cite[定理~4.3]{Milne-ANT}。
+
+% 纲要位置：数论计划纲要.md，第 375 行。
+\subsection{有界范数理想的有限性}
+\label{n1:subsec:0604:02}
+
+在固定的数域中，范数等于 \(m\) 的非零整理想会不会有无穷多个？我们可以考察这些理想在同一个有限商环中的像。
+
+\begin{lemma}\label{n1:lem:finitely-many-ideals-of-bounded-norm}
+	设 \(K\) 为数域，\(A=\mathcal O_K\)，\(X\) 为正实数。范数至多为 \(X\) 的非零整理想只有有限多个。
+\end{lemma}
+\begin{proof}
+	若 \(\mathrm N I=m\)，则 \(A/I\) 的加法群有 \(m\) 个元素。每个元素的阶都整除 \(m\)，故 \(m A\subseteq I\)。于是 \(I\) 恰为商环 \(A/mA\) 中的理想 \(I/mA\) 在 \(A\) 中的原像。由整基的存在性，\(A/m A\) 作为加法群同构于 \((\mathbb Z/m\mathbb Z)^n\)，其中 \(n=[K:\mathbb Q]\)。这个有限环只有有限多个子集，因而只有有限多个理想。现在让 \(m\) 遍历 \(1\) 到 \(\lfloor X\rfloor\) 即可。
+\end{proof}
+
+在实际计算中还可以先分解有理素数。例如要找范数为素数 \(p\) 的理想 \(I\)，商环 \(A/I\) 有 \(p\) 个元素，故它就是 \(\mathbb F_p\)。因此 \(I\) 必是 \(pA\) 的一个剩余次数为 \(1\) 的素因子。反过来，每个这样的素因子都有范数 \(p\)。较高的素数幂还可能来自剩余次数大于 \(1\) 的素因子。
+
+% 纲要位置：数论计划纲要.md，第 376 行。
+\subsection{类数有限性与生成集合}
+\label{n1:subsec:0604:03}
+
+数域 \(K\) 的理想类群的阶称为它的\term[leishu]{类数}[class number]，记作 \(h_K\)。\symidx{\(h_K\)：数域的类数}上面的两个结果分别给出代表的大小和候选理想的个数，由此可得类数有限以及一组具体的生成元。
+
+\begin{theorem}\label{n1:thm:class-number-finite}
+	设 \(K\) 为数域。类群 \(\operatorname{Cl}(\mathcal O_K)\) 有限，由满足 \(\mathrm N\mathfrak p\le B_K\) 的非零素理想 \(\mathfrak p\) 的类生成。特别地，若 \(B_K<2\)，则 \(h_K=1\)。
+\end{theorem}
+\begin{proof}
+	由\cref{n1:thm:minkowski-class-bound}和\cref{n1:lem:finitely-many-ideals-of-bounded-norm}，有限多个非零整理想的类已穷尽类群。给定其中一个代表 \(\mathfrak b\)，由\cref{n1:thm:dedekind-ideal-factorization}将它写成素理想乘积。各素因子的范数都是至少为 \(2\) 的整数，且其乘积等于 \(\mathrm N\mathfrak b\)，所以每个素因子的范数都至多为 \(B_K\)。取理想类便得生成性。若 \(B_K<2\)，代表只可能有范数 \(1\)，而商群 \(A/\mathfrak b\) 只有一个元素意味着 \(\mathfrak b=A\)，其中 \(A=\mathcal O_K\)。
+\end{proof}
+
+为列出这组生成元，只须对每个有理素数 \(p\le B_K\) 分解 \(p\mathcal O_K\)，并保留满足 \(p^f\le B_K\) 的素理想因子，其中 \(f\) 是该因子的剩余次数。生成元之间还可能有关系。例如只要算出某个非零元素 \(\alpha\) 的主理想分解 \((\alpha)=\prod_i\mathfrak p_i^{a_i}\)，就得到关系 \(\prod_i[\mathfrak p_i]^{a_i}=1\)。要确定群的阶，还须判定剩下的类是否彼此不同。
+
+% 纲要位置：数论计划纲要.md，第 377 行。
+\subsection{负判别式例子的类群核验}
+\label{n1:subsec:0604:04}
+
+现在可以检验 \(\mathbb Q(\sqrt{-5})\) 中除了章首的两个理想类，是否还有别的类。\cref{n1:thm:quadratic-integers}给出整数环 \(A=\mathbb Z[\sqrt{-5}]\) 和判别式 \(d_K=-20\)。这个域没有实嵌入，只有一对共轭复嵌入。因此
+\[
+	B_K=\frac{2}{\pi}\sqrt{20}=\frac{4\sqrt5}{\pi},\qquad 2<B_K<3 .
+\]
+每个理想类都有范数为 \(1\) 或 \(2\) 的整理想代表。范数为 \(1\) 的理想是 \(A\)。要找范数为 \(2\) 的理想，将 \(T^2+5\) 模 \(2\) 分解为 \((T+1)^2\)。由\cref{n1:thm:dedekind-kummer}，\(2\) 上方只有 \(\mathfrak p=(2,1+\sqrt{-5})\)，且 \(\mathfrak p^2=(2)\)。因此只有 \([A]\) 与 \([\mathfrak p]\) 两个候选。
+
+\begin{example}[判别式为 \(-20\) 的二次域]\label{n1:exm:class-number-minus-twenty}
+	取复嵌入使 \(s=\sqrt{-5}\) 映到 \(i\sqrt5\)。元素 \(a+bs\in A\) 属于 \(\mathfrak p\) 当且仅当 \(a+b\) 为偶数，因为取模 \(\mathfrak p\) 时 \(s\) 映到 \(\mathbb F_2\) 中的 \(1\)。在复平面中，此元素的绝对范数是 \(a^2+5b^2\)。当 \(b\ne0\) 时它至少为 \(5\)。当 \(b=0\) 时，\(\mathfrak p\) 中实坐标最小的正数是 \(2\)。所以 \(\mathfrak p\) 内范数最小的非零元素为 \(\pm2\)，两者的范数都是 \(4\)，如\cref{n1:fig:minus-five-ideal-lattice}所示。取这里的最短元素 \(\alpha=2\)，上述代表构造给出 \((2)\mathfrak p^{-1}=\mathfrak p\)。若 \(\mathfrak p\) 为主理想，其生成元的绝对范数须等于 \(\mathrm N\mathfrak p=2\)，但刚才算出该理想中非零元的最小绝对范数为 \(4\)。因此两个候选类不同，有
+	\[
+		\operatorname{Cl}(A)=\{[A],[\mathfrak p]\}\simeq\mathbb Z/2\mathbb Z .
+	\]
+	\cref{n1:exm:minus-five-nonprincipal-class}已算出 \([\mathfrak p]\) 的阶。这里的范数界进一步排除了其余理想类。
+\end{example}
+
+\begin{figure}[htbp]
+	\centering
+	\input{Figures/Chapter06-IdealLattice}
+	\caption[判别式为 \(-20\) 的整数环与理想格]{在 \(\mathbb Z[\sqrt{-5}]\) 的格点中，实心点组成理想 \((2,1+\sqrt{-5})\)。以原点为心、半径为 \(2\) 的闭圆盘恰含三个实心理想格点。}
+	\label{n1:fig:minus-five-ideal-lattice}
+\end{figure}

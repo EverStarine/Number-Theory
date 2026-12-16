@@ -1,0 +1,107 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 3.2 子空间定理
+% 纲要位置：数论计划纲要.md，第 2825 行。
+
+\section{子空间定理}
+\label{n3:sec:0302}
+
+固定实代数无理数 \(\alpha\) 和素数 \(\ell\)。若分母只允许取 \(\ell\) 的幂，能否利用这项限制改进逼近界？把误差 \(\lvert a/q-\alpha\rvert\) 乘以 \(q\)，得到实处线性形式 \(X-\alpha Y\) 在 \((a,q)\) 处的绝对值。若 \(q=\ell^k\)，则线性形式 \(Y\) 在 \((a,q)\) 处具有 \(\ell\) 进绝对值 \(|q|_\ell=1/q\)。下面把不同位置的线性形式值放入同一个乘积，并用射影高度衡量这个乘积何时足够小。
+
+% 纲要位置：数论计划纲要.md，第 2827 行。
+% 纲要条目：有限位置集合和线性形式
+\subsection{各位置的线性形式}
+\label{n3:subsec:0302:01}
+
+设 \(K\) 是次数为 \(D\) 的数域，\(S\) 是由有限多个位置组成并包含其全部无穷位置的集合。仍按\secref{n3:sec:0101}的约定，若 \(v\) 在有理位置 \(u\) 上方，则 \(|\,\cdot\,|_v\) 延拓 \(|\,\cdot\,|_u\)，局部次数为 \(n_v=[K_v:\mathbb Q_u]\)。以下各乘积所用的权为 \(w_v=n_v/D\)。例如在复位置，计算距离时取通常的复绝对值，权中的 \(n_v=2\) 已经计入一对共轭嵌入的贡献。
+
+\ProseParagraphBreak
+
+固定整数 \(n\ge2\)，对每个 \(v\in S\) 选择 \(n\) 个 \(n\) 元线性形式 \(L_{1,v},\ldots,L_{n,v}\)。可以取 \(K\) 中的系数，也可以把系数放宽到 \(\overline{\mathbb Q}\)。在后一种情形，对每个 \(v\) 固定一个嵌入 \(\iota_v:\overline{\mathbb Q}\hookrightarrow\overline{K_v}\)，它在 \(K\) 上与自然嵌入一致。计算 \(\lvert L_{i,v}(x)\rvert_v\) 时，先用同一个 \(\iota_v\) 嵌入该处所有形式的系数，再用延拓到 \(\overline{K_v}\) 上的绝对值。对同一个向量 \(x\in K^n\)，不同位置也允许选择不同的形式。例如在 \(\mathbb Q\) 上可在实处使用 \(X-\sqrt{2}Y,Y\)，在素数 \(2\) 处使用 \(X,Y\)。这里只须在实处指定 \(\sqrt2\) 取正根。
+
+% 纲要位置：数论计划纲要.md，第 2828 行。
+% 纲要条目：归一化乘积及高度不等式
+\subsection{射影坐标下的乘积}
+\label{n3:subsec:0302:02}
+
+一个分数的分子和分母可以同乘任一非零有理数。怎样让形式值的乘积也不受这种换算的影响？对非零向量 \(x=(x_1,\ldots,x_n)\in K^n\)，记 \(M_v(x)=\max_j|x_j|_v\)。若以 \(\lambda x\)（\(\lambda\in K^\times\)）代替 \(x\)，线性形式的绝对值和 \(M_v(x)\) 同时乘以 \(|\lambda|_v\)，二者之比不变。因此可以对射影点 \([x]\) 计算
+\begin{equation}\label{n3:eq:subspace-product}
+ \mathcal P_S(x)=\prod_{v\in S}\prod_{i=1}^n
+      \left(\frac{|L_{i,v}(x)|_v}{M_v(x)}\right)^{w_v},
+ \qquad H([x])=\prod_v M_v(x)^{w_v}.
+\end{equation}
+右端的高度遵循式~\eqref{n3:eq:absolute-projective-height}，包含 \(S\) 外的所有位置。即使只在 \(S\) 内要求某些形式的值很小，也要用这个整体高度衡量小到了什么程度。
+
+\begin{example}\label{n3:exm:subspace-local-product}
+ 取 \(K=\mathbb Q\)、\(S=\{\infty,2\}\)，在实处取 \(X-Y,Y\)，在 \(2\) 进处取 \(X,Y\)。对本原向量 \(x=(3,4)\)，有 \(M_\infty(x)=4\)，每个有限处的最大值都是 \(1\)。实处两项之积为 \(|3-4|\cdot4/4^2=1/4\)，\(2\) 进处两项之积为 \(|3|_2\cdot|4|_2=1/4\)，所以 \(\mathcal P_S(x)=1/16=H([x])^{-2}\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2829 行。
+% 纲要条目：线性独立与退化情形
+\subsection{线性无关条件}
+\label{n3:subsec:0302:03}
+
+在同一位置 \(v\) 处，把第 \(i\) 个形式的系数排成第 \(i\) 行。子空间定理要求所得的 \(n\) 阶矩阵行列式不为零，即这 \(n\) 个形式线性无关。如果去掉这个条件，就可以重复使用一个取值很小的线性形式。这样得到的小乘积未必还能限制向量的方向。
+
+\ProseParagraphBreak
+
+例如在 \(K=\mathbb Q,\ S=\{\infty\},\ n=2\) 时，把两个形式都取为 \(X-\sqrt2Y\)。由\hyperref[n3:sec:0301]{上一节}，有无穷多个既约分数 \(p/q\) 满足 \(|p/q-\sqrt2|<q^{-2}\)。对于分母充分大的这些分数，\(|p/q|<3\)，所以 \(q\le H([p:q])\le3q\)。记 \(H=H([p:q])\)，则
+\[
+ \mathcal P_S(p,q)=\frac{|p-\sqrt2q|^2}{H^2}
+ <\frac{1}{q^2H^2}\le 9H^{-4}<H^{-3}\qquad(H>9).
+\]
+这些 \([p:q]\) 代表两两不同的射影方向，而 \(\mathbb Q^2\) 的一条过原点的直线只代表一个射影点。因此即使乘积小于 \(H^{-2-1}\)，也无法用有限多条直线包含它们。
+
+% 纲要位置：数论计划纲要.md，第 2830 行。
+% 纲要条目：有限个适当子空间的结论
+\subsection{数域上的子空间定理}
+\label{n3:subsec:0302:04}
+
+对逐处线性无关的形式，\term[zikongjiandingli]{子空间定理}[Subspace Theorem]把小乘积与 \(K\) 上的线性关系联系起来。Schmidt 首先证明了实处的子空间定理，Schlickewei 将它推广到数域的多个位置。\footnote{沃尔夫冈·施密特（Wolfgang M. Schmidt，1933 年生），奥地利数学家，研究了同时丢番图逼近和几何数论。汉斯·彼得·施利克韦（Hans Peter Schlickewei，1947 年生），德国数学家，研究了子空间定理和单位方程。}
+
+\begin{theorem}[子空间定理]\label{n3:thm:subspace-theorem}
+ 固定数域 \(K\)、整数 \(n\ge2\) 和包含全部无穷位置的有限集 \(S\)。在每个 \(v\in S\)，按本节约定固定代数系数及其嵌入，取 \(n\) 个线性无关的形式 \(L_{1,v},\ldots,L_{n,v}\)。对每个给定的 \(\varepsilon>0\)，存在 \(K^n\) 中有限多个真 \(K\)-线性子空间 \(T_1,\ldots,T_t\)，使得凡满足
+ \begin{equation}\label{n3:eq:subspace-inequality}
+    \mathcal P_S(x)\le H([x])^{-n-\varepsilon},
+    \qquad x\in K^n\setminus\{0\},
+ \end{equation}
+ 的向量都属于 \(\bigcup_{j=1}^tT_j\)。
+\end{theorem}
+
+这里引用 Evertse 与 Schlickewei 的数域表述\cite[作者稿第~2~节，定理~B，式~(2.4)--(2.6)]{EvertseSchlickewei1999Absolute}。原文把 \(w_v\) 作为指数计入绝对值，在无穷处以欧氏范数代替坐标最大值，并在不等式右端保留各处行列式的乘积。为对照两个表述，在无穷处记 \(E_v(x)=(\sum_j|x_j|_v^2)^{1/2}\)，在有限处记 \(E_v(x)=M_v(x)\)。因 \(M_v(x)\le E_v(x)\le\sqrt n\,M_v(x)\)，且所有无穷位置的权之和为一，原文的高度 \(H_2=\prod_v E_v(x)^{w_v}\) 满足
+\[
+ H([x])\le H_2\le\sqrt n\,H([x]).
+\]
+在各处分母中改用 \(E_v(x)\) 以后，原文不等式的左端至多为 \(\mathcal P_S(x)\)。记 \(A_v\) 为各形式的系数矩阵，令 \(\Delta=\prod_{v\in S}|\det A_v|_v^{w_v}>0\)，取 \(\delta=\min(1,\varepsilon/2)\)。写 \(H=H([x])\)。只要 \(H^{\varepsilon-\delta}\ge n^{(n+\delta)/2}/\Delta\)，就有
+\[
+ H^{-n-\varepsilon}\le
+ \Delta(\sqrt n\,H)^{-n-\delta}\le \Delta H_2^{-n-\delta}.
+\]
+原文还要求给出两个上界，分别控制各形式的系数向量的高度 \(H_2\) 和各向量的坐标比在 \(K\) 上生成的扩张的次数。这里只有有限多个固定形式，且系数都代数，所以可以分别取两个共同上界。只要再让 \(H\) 超过上述高度上界，向量 \(x\) 的高度 \(H_2\ge H\) 就达到原文的要求，可应用定理~B。剩余的 \(K\) 有理射影点高度有界，由\cref{n3:thm:northcott}知它们只有有限多个。把每个点所代表的一维子空间加入上面的并，就包含了式~\eqref{n3:eq:subspace-inequality}的全部解。
+
+\ProseParagraphBreak
+
+定理所说的真子空间维数严格小于 \(n\)。在 \(n=2\) 时，每个非零真子空间只含一个射影方向。当 \(n\ge3\) 时，一个真子空间里仍可有无穷多个射影点。例如取 \(K=\mathbb Q\)，\(S=\{\infty\}\)，\(n=3\)，在实处取三个坐标形式，每个 \([a:b:0]\) 的乘积都等于零，这些点全在平面 \(X_3=0\) 中。
+
+% 纲要位置：数论计划纲要.md，第 2831 行。
+% 纲要条目：所引用数域版本及量词次序
+\subsection{素数幂分母的逼近}
+\label{n3:subsec:0302:05}
+
+\begin{corollary}\label{n3:cor:prime-power-denominators}
+ 固定实代数无理数 \(\alpha\) 和素数 \(\ell\)。对每个 \(\eta>0\)，在分母 \(q=\ell^k\)（\(k\ge0\)）的既约分数中，只有有限多个 \(a/q\) 满足
+ \[
+ |\alpha-a/q|<q^{-1-\eta}.
+ \]
+\end{corollary}
+\begin{proof}
+ 取 \(K=\mathbb Q,\ S=\{\infty,\ell\}\)。在实处选使 \(\alpha\) 取题给实值的嵌入，使用 \(X-\alpha Y,Y\)，在 \(\ell\) 处选择 \(X,Y\)。两组系数矩阵的行列式都是 \(1\)。对 \(q=\ell^k,\ k>0\)，因 \(\gcd(a,q)=1\)，有 \(|a|_\ell=1,\ |q|_\ell=q^{-1}\)。向量 \(x=(a,q)\) 是本原的，因此 \(H=H([a:q])=\max(|a|,q)\)，且 \(M_\ell(x)=1\)。于是
+ \[
+ \mathcal P_S(a,q)
+ =\frac{|a-\alpha q|q}{H^2}\cdot\frac1q
+ =\frac{q|\alpha-a/q|}{H^2}
+ <q^{-\eta}H^{-2}.
+ \]
+ 因 \(|\alpha-a/q|<1\)，有 \(H\le (1+|\alpha|)q\)。因此 \(q^{-\eta}\le (1+|\alpha|)^\eta H^{-\eta}\)。当 \(H\ge (1+|\alpha|)^2\) 时，上述乘积小于 \(H^{-2-\eta/2}\)。对上述已经固定的两组形式应用\cref{n3:thm:subspace-theorem}，取 \(\varepsilon=\eta/2\)，所有这些 \((a,q)\) 都在同一组有限多条有理直线上。每条直线上至多有一组末坐标为正的本原整数坐标。至于有界高度的分数，分子和分母都只有有限种选取。\(k=0\) 时也只有有限多个整数与 \(\alpha\) 相距小于一。
+\end{proof}
+
+这里先定下 \(\ell,\alpha,\eta\)，再得到包含全部解的有限条直线，所以 \(k\) 可以任意变化。如果容许素数 \(\ell\) 跟着分母一起换，位置集合也会随之改变，定理对不同位置集给出的直线便不必相同。\hyperref[n3:sec:0303]{下一节}中各位置的线性形式也有几种选法，但它们只组成有限多个固定系统，可以分别应用定理后再取并集。

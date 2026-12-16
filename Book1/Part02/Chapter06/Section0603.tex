@@ -1,0 +1,146 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 6.3 逐次极小值与逼近
+% 纲要位置：数论计划纲要.md，第 365 行。
+
+\section{逐次极小值与逼近}
+\label{n1:sec:0603}
+
+在一个平面格中，最靠近原点的非零格点可能全在同一条直线上。要找一个与最短格向量线性无关的向量，圆盘就得再扩大，直到它碰到这条直线以外的格点。
+
+\ProseParagraphBreak
+
+以原点为圆心，在格 \(\mathbb Z(1,0)+\mathbb Z(0,4)\) 中逐渐扩大圆盘。半径达到 \(1\) 时，圆盘先碰到 \((\pm1,0)\)。横轴以外的格点的纵坐标都是 \(4\) 的非零倍数，所以半径达到 \(4\) 时，圆盘才第一次含有与 \((1,0)\) 线性无关的格向量，例如 \((0,4)\)。在高维空间里，给定关于原点对称的凸体 \(C\)，也可以让 \(t\) 从零开始增大，记录 \(tC\) 第一次含有 \(i\) 个线性无关的格向量时的 \(t\) 值。Minkowski 第二定理估计的就是这些数值的乘积。
+
+% 纲要位置：数论计划纲要.md，第 367 行。
+\subsection{逐次极小值的存在与线性独立向量}
+\label{n1:subsec:0603:01}
+
+\begin{definition}\label{n1:def:successive-minima}
+	设 \(\Lambda\) 为 \(\mathbb R^n\) 中的满格，\(C\subset\mathbb R^n\) 为关于原点对称、有非空内部的紧凸集。对 \(1\le i\le n\)，称
+	\[
+		\lambda_i(C,\Lambda)\coloneqq
+		\inf\{\,t>0:\dim_{\mathbb R}\operatorname{span}_{\mathbb R}
+		(\Lambda\cap tC)\ge i\,\}
+	\]
+	为 \(C\) 关于 \(\Lambda\) 的第 \(i\) 个\term[zhucijixiaozhi]{逐次极小值}[successive minimum]。
+	\symidx{\(\lambda_i(C,\Lambda)\)：凸体关于格的第 \(i\) 个逐次极小值}
+\end{definition}
+
+为简记，写 \(\lambda_i=\lambda_i(C,\Lambda)\)。先看给定的非零向量 \(x\) 何时落入 \(tC\)。由于 \(C\) 含一个小球，也含该球关于原点的对称球，从两球各取一点，所得中点都属于 \(C\)。所有这样的中点组成一个以原点为心的小球。因此 \(t\) 充分大时，\(x\in tC\)。
+
+\ProseParagraphBreak
+
+反过来，若 \(C\) 包含在以原点为心、半径为 \(R\) 的球内，则 \(x\in tC\) 要求 \(t\ge\lVert x\rVert/R>0\)。让这样的 \(t\) 趋于它们的下确界，由 \(x/t\in C\) 和 \(C\) 的闭性可知，下确界也能取到。记这个最小值为 \(p_C(x)\)。若 \(T>0\)，则满足 \(p_C(v)\le T\) 的非零格点 \(v\) 都在 \(TC\) 中，故只有有限多个。
+
+\begin{proposition}\label{n1:prop:successive-minima-flag}
+	设 \(C,\Lambda\) 如\cref{n1:def:successive-minima}。有 \(0<\lambda_1\le\cdots\le\lambda_n<\infty\)，且可取线性无关的 \(v_1,\ldots,v_n\in\Lambda\)，使 \(v_i\in\lambda_i C\)。令 \(V_i=\operatorname{span}_{\mathbb R}(v_1,\ldots,v_i)\)、\(V_0=\{0\}\)，还可使
+	\[
+		\Lambda\cap\operatorname{int}(\lambda_iC)\subseteq V_{i-1}
+		\qquad(1\le i\le n).
+	\]
+\end{proposition}
+\begin{proof}
+	从 \(V_0\) 开始，每次在 \(\Lambda\setminus V_{i-1}\) 中选取 \(p_C\) 值最小的向量 \(v_i\)。这样的向量总能选到。事实上，格基中至少有一个向量 \(b\) 在 \(V_{i-1}\) 之外，只需在满足 \(p_C(v)\le p_C(b)\) 的有限多个候选格点中取最小值。记 \(t_i=p_C(v_i)>0\)。随 \(i\) 增加，取最小值的范围 \(\Lambda\setminus V_{i-1}\) 逐次缩小，故 \(t_1\le\cdots\le t_n\)。
+
+	在 \(t_i C\) 中已有 \(v_1,\ldots,v_i\) 这 \(i\) 个线性无关的格点。对任意 \(0<t<t_i\)，\(tC\) 中的格点全在 \(V_{i-1}\) 中。故 \(t_i=\lambda_i\)。再取位于 \(\operatorname{int}(\lambda_i C)\) 中的非零格点 \(x\)。沿从原点到 \(x\) 的射线还可以向外走一小段而留在 \(\lambda_i C\)，因此 \(p_C(x)<\lambda_i\)。若这个格点不在 \(V_{i-1}\) 中，就与所选 \(v_i\) 的极小性矛盾。零向量也在 \(V_{i-1}\) 中，故所述包含关系成立。论证只用了 \(p_C(x)<\lambda_i\)，因而也包括相邻两个极小值相等的情形。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 368 行。
+% 纲要条目：Minkowski 第二定理　（给出所选形式的证明）
+\subsection{Minkowski 第二定理}
+\label{n1:subsec:0603:02}
+
+由上面的命题，\(t\) 增至 \(\lambda_i\) 时，\(tC\) 中第一次有了 \(i\) 个线性无关的格向量。\term[Minkowskidierdingli]{Minkowski 第二定理}[Minkowski's second theorem]用凸体的体积和格的余体积来估计这些 \(\lambda_i\) 的乘积。
+
+\begin{theorem}[Minkowski 第二定理]\label{n1:thm:minkowski-second}
+	设 \(\Lambda\) 为 \(\mathbb R^n\) 中的满格，\(C\) 为关于原点对称、有非空内部的紧凸集，\(\lambda_1,\ldots,\lambda_n\) 为其关于 \(\Lambda\) 的逐次极小值。则
+	\[
+		\frac{2^n}{n!}\operatorname{covol}(\Lambda)
+		\ \le\ \operatorname{vol}(C)\prod_{i=1}^n\lambda_i
+		\ \le\ 2^n\operatorname{covol}(\Lambda).
+	\]
+\end{theorem}
+\begin{proof}
+	取\cref{n1:prop:successive-minima-flag}中的向量 \(v_i\)。先证下界。各点 \(\pm v_i/\lambda_i\) 属于 \(C\)，其凸包也在 \(C\) 中。相对于实基 \(v_1,\ldots,v_n\)，固定各坐标的正负号，凸包在这一部分是一个单形，体积等于
+	\[
+		\frac{\lvert\det(v_1,\ldots,v_n)\rvert}
+		{n!\,\lambda_1\cdots\lambda_n}.
+	\]
+	共有 \(2^n\) 个这样的单形，内部互不相交。在 \(\Lambda\) 的任一格基下，\(v_1,\ldots,v_n\) 的坐标矩阵有非零整数行列式，所以分子至少为 \(\operatorname{covol}(\Lambda)\)。将这些体积相加即得下界。
+
+	为证上界，对格 \(2\Lambda\) 使用 Blichfeldt 引理的逆否命题。只要一个可测集中任意两点的差都不是 \(2\Lambda\) 的非零向量，其体积就至多为 \(\operatorname{covol}(2\Lambda)\)。下面把 \(C\) 略微缩小得到紧集 \(D\)，再将 \(D\) 变成满足上述条件的集合，使其体积恰为 \(\operatorname{vol}(D)\prod_i\lambda_i\)。
+
+	以 \(v_1,\ldots,v_n\) 作坐标基，写 \(x=\sum_i x_i v_i\)。将第 \(i\) 个坐标乘以 \(\lambda_i\)，就能得到所需的体积倍数。为了同时控制两点的差，我们还要调整各点的位置。具体做法是，对每个 \(j\) 选取一个只由 \(x_j,\ldots,x_n\) 决定的 \(C\) 的内点 \(\phi_j(x)\)，再取这些内点的加权和。对不同的两点 \(x,y\)，设 \(k\) 是满足 \(x_k\ne y_k\) 的最大下标。当 \(j>k\) 时两点所选的 \(\phi_j\) 相同，作差后只剩下前 \(k\) 项。只要把前 \(k\) 项的非负权重之和取为 \(\lambda_k\)，两个加权和之差的一半就落在 \(\lambda_k C\) 的内部。截面的选取见\cite[定理~3.3，第~27--28~页]{Green-SmallDoubling}。
+
+	固定 \(0<\varepsilon<1\)，记 \(D=(1-\varepsilon)C\)。它在 \(C\) 的内部。事实上，若 \(x=(1-\varepsilon)y\)，其中 \(y\in C\)，则由凸性，将原点附近在 \(C\) 内的一个小球缩小 \(\varepsilon\) 倍再平移到 \(x\)，所得球仍在 \(C\) 内。
+
+	对 \(x\in D\) 令 \(\phi_1(x)=x\)。对 \(2\le j\le n\)，固定 \(x\) 的后 \(n-j+1\) 个坐标 \(z=(x_j,\ldots,x_n)\)，给所有以 \(z\) 为后部坐标的点选取同一个内点 \(\phi_j(x)\)。为此，对任意 \(a\in\mathbb R^{j-1}\) 令 \(U_a=\{z:(a,z)\in\operatorname{int} C\}\)。这些开集覆盖 \(D\) 在后部坐标上的投影，因为 \(D\subseteq\operatorname{int} C\)。该投影紧，故可取有限子覆盖。将对应的 \(a\) 排好次序，对每个 \(z\) 取第一个使 \(z\in U_a\) 的 \(a\)，令 \(\phi_j(x)=(a,z)\)。给定的 \(a\) 被选中，当且仅当 \(z\) 属于 \(U_a\) 且不属于排在它前面的任何一个开集。因此，这一选择把 \(D\) 分成有限个可测块。
+
+	令 \(\lambda_0=0\)、\(\delta_j=\lambda_j-\lambda_{j-1}\)，并置
+	\[
+		F(x)=\sum_{j=1}^n\delta_j\phi_j(x)\qquad(x\in D).
+	\]
+	固定坐标 \(i\)。当 \(j\le i\) 时，\(\phi_j(x)\) 保留了原来的 \(x_i\)。这些项的系数和为 \(\delta_1+\cdots+\delta_i=\lambda_i\)。其余项的第 \(i\) 个坐标只由 \(x_{i+1},\ldots,x_n\) 决定。因此 \(F(x)\) 的第 \(i\) 个坐标形如 \(\lambda_i x_i+h_i(x_{i+1},\ldots,x_n)\)。最后一个坐标把 \(x_n\) 乘以 \(\lambda_n\)，先由它求出 \(x_n\)，再逐项向前回代，就能唯一恢复 \(x\)。
+
+	把对不同 \(j\) 得到的分块取共同细分。在每一块内，所有选出的前面坐标 \(a\) 都固定，因而各个 \(h_i\) 都是常数。于是这一块先按 \(\lambda_1,\ldots,\lambda_n\) 的比例缩放坐标，再平移。这是可逆的仿射变换，其像仍可测。线性部分的行列式是 \(\prod_i\lambda_i\)，故每块的体积变为原来的 \(\prod_i\lambda_i\) 倍。因 \(F\) 单射，不同块的像不重叠，相加即得 \(\operatorname{vol}(F(D))=(\prod_i\lambda_i)\operatorname{vol}(D)\)。
+
+	若 \(x,y\in D\) 不同，取最大的 \(k\) 使 \(x_k\ne y_k\)。当 \(j>k\) 时所选两点 \(\phi_j(x),\phi_j(y)\) 相同，所以
+	\[
+		w=\frac{F(x)-F(y)}{2}
+		=\sum_{j=1}^k\delta_j\,\frac{\phi_j(x)-\phi_j(y)}{2}.
+	\]
+	每个半差都是 \(\phi_j(x)\) 与 \(-\phi_j(y)\) 的中点。两个点都在 \(\operatorname{int}C\) 中，所以半差也在那里。因各 \(\delta_j\ge0\)，且前 \(k\) 个的和为 \(\lambda_k>0\)，\(w/\lambda_k\) 是这些半差的凸组合，属于 \(\operatorname{int}C\)。另一方面，按 \(F\) 的坐标公式，\(w\) 的第 \(k\) 个坐标为 \(\lambda_k(x_k-y_k)/2\ne0\)，所以 \(w\notin V_{k-1}\)。由\cref{n1:prop:successive-minima-flag}，\(w\notin\Lambda\)。因此 \(F(D)\) 的两点之差都不能是 \(2\Lambda\) 的非零元素。对这个可测集及格 \(2\Lambda\) 应用\cref{n1:lem:blichfeldt}，得到
+	\[
+		(1-\varepsilon)^n\operatorname{vol}(C)\prod_{i=1}^n\lambda_i
+		=\operatorname{vol}(F(D))\le \operatorname{covol}(2\Lambda)
+		=2^n\operatorname{covol}(\Lambda).
+	\]
+	令 \(\varepsilon\) 趋于零就得到上界。
+\end{proof}
+
+\begin{example}\label{n1:exm:successive-minima-extremes}
+	取标准格 \(\mathbb Z^n\)。对立方体 \([-1,1]^n\) 和凸体 \(\{x:\sum_i\lvert x_i\rvert\le1\}\)，全部逐次极小值都为 \(1\)，因为两者都含标准基，而缩小后都只含零格点。立方体的体积是 \(2^n\)，第二个凸体由上述 \(2^n\) 个坐标单形组成，体积是 \(2^n/n!\)。因此\cref{n1:thm:minkowski-second}的两个常数都可以取到。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 369 行。
+\subsection{线性形式和同时逼近}
+\label{n1:subsec:0603:03}
+
+给定 \(n\) 个实线性形式 \(L_i(x)=\sum_{j=1}^n a_{ij}x_j\)，若系数矩阵 \(A=(a_{ij})\) 可逆，就可以用 \(L_i\) 的值作坐标。对于给定的 \(H_i>0\)，不等式 \(\lvert L_i(x)\rvert\le H_i\) 在这些坐标中围出一个长方体。将整数向量送入这个长方体，相当于在格 \(A\mathbb Z^n\) 中寻找短向量。
+
+\begin{proposition}\label{n1:prop:linear-forms-box}
+	设 \(A=(a_{ij})\) 是 \(n\) 阶可逆实矩阵，\(L_i(x)=\sum_j a_{ij}x_j\)，\(H_1,\ldots,H_n>0\)。若 \(\prod_i H_i\ge\lvert\det A\rvert\)，则存在非零 \(x\in\mathbb Z^n\)，使 \(\lvert L_i(x)\rvert\le H_i\) 对每个 \(i\) 成立。
+\end{proposition}
+\begin{proof}
+	格 \(A\mathbb Z^n\) 的余体积为 \(\lvert\det A\rvert\)，闭长方体 \(C=\prod_i[-H_i,H_i]\) 的体积为 \(2^n\prod_i H_i\)。由\cref{n1:thm:minkowski-second}，它们的逐次极小值满足 \(\prod_i\lambda_i\le\lvert\det A\rvert/\prod_i H_i\le1\)，故 \(\lambda_1\le1\)。于是 \(C\) 包含某个非零 \(Ax\)，所对应的 \(x\in\mathbb Z^n\) 满足各不等式。
+\end{proof}
+
+为了同时逼近几个实数，可以用同一个整数 \(q\) 作分母，把每个误差 \(q\alpha_i-p_i\) 看成一个线性形式。这就得到\term[Dirichlettongshibijin]{Dirichlet 同时逼近定理}[Dirichlet simultaneous approximation theorem]。
+
+\begin{corollary}[Dirichlet 同时逼近定理]\label{n1:cor:simultaneous-approximation}
+	设 \(\alpha_1,\ldots,\alpha_m\in\mathbb R\)，\(m\ge1\)。给定整数 \(Q\ge2\)，存在整数 \(p_1,\ldots,p_m,q\)，使
+	\[
+		1\le q\le Q^m,\qquad
+		\lvert q\alpha_i-p_i\rvert\le Q^{-1}\quad(1\le i\le m).
+	\]
+	若至少一个 \(\alpha_i\) 无理，则对无穷多个正整数 \(q\)，都能选取整数 \(p_1,\ldots,p_m\)，使所有误差 \(\lvert \alpha_i-p_i/q\rvert\) 同时不超过 \(q^{-1-1/m}\)。
+\end{corollary}
+\begin{proof}
+	对整向量 \((p_1,\ldots,p_m,q)\) 取线性形式 \(q\alpha_i-p_i\)（\(1\le i\le m\)）以及 \(q\)。系数矩阵的行列式绝对值为 \(1\)，各形式所给界的积为 \((Q^{-1})^m Q^m=1\)。应用\cref{n1:prop:linear-forms-box}得到非零整解。若 \(q=0\)，则所有整数 \(p_i\) 的绝对值至多为 \(Q^{-1}<1\)，与非零性矛盾。将所有未知数同时变号即可取 \(q>0\)。由 \(q\le Q^m\)，有 \(Q^{-1}/q\le q^{-1-1/m}\)。
+
+	取无理的一个 \(\alpha_j\)。若所得正分母只有有限多个，则这些 \(q\alpha_j\) 到最近整数的距离有共同的正下界，与 \(Q^{-1}\) 可任意小矛盾。因此有无穷多个可用的分母。
+\end{proof}
+
+例如取 \(\alpha_1=\sqrt2,\ \alpha_2=\sqrt3,\ Q=3\)。只须逐个试 \(1\) 到 \(9\) 之间的分母 \(q\)，看 \(q\sqrt2,q\sqrt3\) 到各自最近的整数的距离是否都不超过 \(1/3\)。一个可用的分母是 \(7\)。此时 \(7\sqrt2=\sqrt{98}\)，\(7\sqrt3=\sqrt{147}\)，而 \((10-1/3)^2<98<(10+1/3)^2\) 且 \((12-1/3)^2<147<(12+1/3)^2\)，故可取 \(p_1=10,\ p_2=12\)。两个根式由此分别用 \(10/7\) 和 \(12/7\) 逼近，两项误差都小于 \(1/21\)。
+
+% 纲要位置：数论计划纲要.md，第 370 行。
+\subsection{格形状与短向量的不同控制}
+\label{n1:subsec:0603:04}
+
+固定凸体和格的余体积后，\cref{n1:thm:minkowski-second}给出各逐次极小值乘积的上下界。要从乘积的上界估计最后一个极小值，还得知道前面的值能小到什么程度。若已知 \(\lambda_1\ge a>0\)，则 \(\lambda_1\cdots\lambda_{n-1}\ge a^{n-1}\)，从而 \(\lambda_n\le 2^n\operatorname{covol}(\Lambda)/(a^{n-1}\operatorname{vol}(C))\)。
+
+\begin{example}\label{n1:exm:thin-unimodular-lattice}
+	设 \(0<\eta\le1\)，取二维格 \(\Lambda_\eta=\mathbb Z(\eta,0)+\mathbb Z(0,\eta^{-1})\) 和欧氏单位圆盘。每个非零水平格向量的长度至少为 \(\eta\)，而任一非水平格向量的第二坐标绝对值至少为 \(\eta^{-1}\)。两种长度都可由所给生成元达到，故 \(\lambda_1=\eta,\ \lambda_2=\eta^{-1}\)。尽管余体积恒为 \(1\)，当 \(\eta\) 趋于零时，第二个极小值仍趋于无穷。
+\end{example}
+
+极小值给出的 \(n\) 个线性无关格向量也可能只生成真子格。例如在 \(\mathbb R^4\) 中，将 \(u=(1/2,1/2,1/2,1/2)\) 加入标准格，得 \(\Lambda=\mathbb Z^4+\mathbb Zu\)。因 \(2u\in\mathbb Z^4\) 而 \(u\notin\mathbb Z^4\)，额外的格点恰组成陪集 \(u+\mathbb Z^4\)。该陪集的每一点四个坐标的绝对值都至少为 \(1/2\)，所以其欧氏长度至少为 \(1\)。标准格中非零点的长度也至少为 \(1\)，而四个标准基向量的长度都等于 \(1\)。因此对欧氏单位球，四个标准基向量同时实现四个极小值，生成的子格 \(\mathbb Z^4\) 却在 \(\Lambda\) 中有指数 \(2\)。

@@ -1,0 +1,160 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第16章*　Lubin–Tate 理论
+% 纲要位置：数论计划纲要.md，第 813 行。
+
+\OptionalChapter{Lubin–Tate 理论}{n1:ch:16}
+\BookChapterNumber{n1:ch:16}
+
+\begin{chapterabstract}
+	在有限无分歧层上，统一化元的互反像是算术 Frobenius，而单位的互反像都是恒等元。要分辨不同单位，可以观察它们在全分歧扩张中的作用。本章用一维 Lubin–Tate 形式模的原始扭点生成这些扩张。原始 \(\pi^n\)-扭点上的作用由单位模 \(1+\pi^n\mathcal O_K\) 的剩余类确定。比较更换统一化元前后的扭点，就能证明，若 \(x=\pi^j u\) 且 \(u\) 是单位，则 \(x\) 的互反像在扭点上作用为乘以 \(u^{-1}\)。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 由指定的一次项逐次求解形式同态，构造形式加法和整数环的作用，求出同一统一化元所对应的两个形式模之间的严格同构。
+		\item 求原始扭点的最小多项式和扩张次数，从相容的扭点生成元构造秩一 Tate 模。
+		\item 在无分歧层和扭点层分别计算局部互反像，利用两个坐标求中间域的范数群。
+		\item 比较更换统一化元前后的扭点特征，说明它们在惯性群上为何相同。
+	\end{itemize}
+\end{learninggoals}
+
+\chapref{n1:ch:15}说明，非零底域元素在无分歧扩张上的互反像只取决于赋值。以 \(\mathbb Q_5\) 为例，\(5\) 和 \(10\) 的赋值都是 \(1\)，所以它们在无分歧塔上的作用相同。要看清两者的比值 \(2\) 起什么作用，可以转到一个由单位根生成的全分歧扩张，直接计算这两个数的互反像怎样改变单位根。
+
+\ProseParagraphBreak
+
+取一个本原二十五次单位根 \(\zeta\)，并记 \(K=\mathbb Q_5\)。移位后的分圆多项式 \(\Phi_{25}(1+X)\) 首一，常数项为 \(5\)，模 \(5\) 约化为 \(X^{20}\)。所以它是 Eisenstein 多项式，\(\mathbb Q_5(\zeta)/\mathbb Q_5\) 是全分歧的二十次扩张。由 \(N(1-\zeta)=\Phi_{25}(1)=5\)，\(5\) 的互反像固定 \(\zeta\)。于是 \(10\) 在这个域上的互反像只取决于单位 \(2\)。这个域上的自同构由 \(\zeta\) 的像确定，而它的像必为 \(\zeta^a\)，其中 \(a\) 与 \(25\) 互素。底域的单位 \(2\) 对应哪个指数？特别是，在统一化元对应算术 Frobenius 的约定下，指数是 \(2\) 还是它模 \(25\) 的逆元 \(13\)？
+
+\ProseParagraphBreak
+
+将 \(\zeta\) 写成 \(1+t\)。由于模 \(5\) 有 \(X^{25}-1=(X-1)^{25}\)，\(\zeta\) 在剩余域中约化为 \(1\)，故 \(t\) 属于扩张域整数环的极大理想。若另一个二十五次单位根写成 \(1+s\)，则两者的乘积是 \(1+(s+t+st)\)。在这个坐标中，取五次幂就是施行 \(f(t)=(1+t)^5-1\)。一次取幂把二十五次单位根送到五次单位根，再取一次便得到 \(1\)。所以 \(\zeta^{25}=1\) 等价于 \(f(f(t))=0\)。
+
+\ProseParagraphBreak
+
+换成一般的非 Archimedes 局部域 \(K\)，设统一化元为 \(\pi\)，剩余域有 \(q\) 个元素。\cref{n1:thm:finite-unit-test-fields}已用 \(\pi X+X^q\) 的迭代构造全分歧塔，其第 \(n\) 层的范数群是 \(\langle\pi\rangle(1+\pi^n\mathcal O_K)\)（\cref{n1:prop:unit-test-norms}）。为了得到与乘法形式群类似的计算方法，我们先从这个多项式求出相应的形式加法和标量作用，再比较由不同统一化元构造的两座塔。
+
+\input{Part04/Chapter16/Section1601}
+\input{Part04/Chapter16/Section1602}
+\input{Part04/Chapter16/Section1603}
+\input{Part04/Chapter16/Section1604}
+
+\begin{chaptersummary}
+	同一个统一化元可以配多个 Lubin–Tate 级数。给定两个这样的级数，先指定一次项 \(aX\)（\(a\in\mathcal O_K\)），再逐次比较系数，可以构造唯一的形式模同态。取一次项为 \(X\)，所得同态可逆，并把两个模型的原始扭点逐层对应起来。由于同态及其逆都能在点所在的域内求值，对应的扭点生成同一个域。在任一模型中，原始 \(\pi^n\)-扭点的次数是 \((q-1)q^{n-1}\)。每选定一个原始 \(\pi^n\)-扭点，本层全部扭点便组成由它生成的 \(\mathcal O_K/\pi^n\mathcal O_K\)-模。各层按乘 \(\pi\) 相连，逆极限成为秩一的 Tate 模。
+
+	\ProseParagraphBreak
+
+	无分歧塔与扭点塔的合成是 \(K^{\mathrm{ab}}\)。在算术 Frobenius 约定下，写 \(x=\pi^j u\)，互反像在第一座塔上作 \(\Phi^j\)，在第二座塔上作形式乘法 \([u^{-1}]_f\)。换成统一化元 \(v\pi\) 时，\(x\) 的单位部分变为 \(v^{-j}u\)，故新坐标中的扭点乘数为 \(v^j u^{-1}\)。在章首的例子中 \(j=1,\ u=2\)，由 \(2\cdot13\equiv1\pmod{25}\) 得 \(\operatorname{rec}_{\mathbb Q_5}(10)(\zeta)=\zeta^{13}\)。对给定的有限中间域，这两个坐标确定的自同构固定该域，当且仅当原元素是该域的范数。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:lt-scaled-multiplicative}
+	设 \(c\in\mathbb Z_p\)，置 \(F_c(X,Y)=X+Y+cXY\)。证明这是交换形式群律，求它的形式负元和 \(p\) 倍映射。对哪些 \(c\)，这个 \(p\) 倍映射是统一化元 \(p\) 的 Lubin–Tate 级数？
+\end{exercise}
+\begin{solution}
+	两种加括号的方法都得到 \(X+Y+Z+c(XY+YZ+ZX)+c^2XYZ\)，故结合律成立。零是单位元，交换律由对称性可见。从 \(X+(1+cX)Y=0\) 解得形式负元为 \(-X/(1+cX)\)。当 \(c=0\) 时，\(p\) 倍映射为 \(pX\)。若 \(c\ne0\)，由 \(1+cF_c(X,Y)=(1+cX)(1+cY)\) 得 \(1+c[p]_{F_c}(X)=(1+cX)^p\)。展开右边再减去 \(1\)，在整环 \(\mathbb Z_p[[X]]\) 中消去公因子 \(c\)，得到
+	\[
+		[p]_{F_c}(X)=\sum_{j=1}^p\binom pj c^{\,j-1}X^j .
+	\]
+	这一多项式也适用于 \(c=0\)，此时它是 \(pX\)。它的一次项总是 \(pX\)，模 \(p\) 只留下 \(c^{p-1}X^p\)。这与 \(X^p\) 相等当且仅当 \(c\) 是单位，因为 \(\mathbb F_p^\times\) 中各元素的 \(p-1\) 次幂都等于 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-double-series-three}
+	在 \(\mathbb Z_3[[X]]\) 中取 \(f(X)=3X+X^3\)。证明标量作用 \([2]_f(X)\) 是奇级数，并把它算到五次项。
+\end{exercise}
+\begin{solution}
+	记 \(h=[2]_f\)。由于 \(f\) 是奇级数，\(-h(-X)\) 也与 \(f\) 交换，且一次项同为 \(2X\)。由唯一性，\(-h(-X)=h(X)\)。写 \(h=2X+bX^3+cX^5+O(X^7)\)。在 \(h^3\) 中，\(X^5\) 的系数是 \(3\cdot 2^2 b=12b\)，而在 \(f^3\) 中，它是 \(3\cdot3^2=27\)。于是比较 \(3h+h^3=2f+bf^3+cf^5+O(X^7)\) 的三次项和五次项，分别得到
+	\[
+		3b+8=2+27b,\qquad 3c+12b=27b+243c .
+	\]
+	故 \(b=1/4,\ c=-1/64\)。两个系数都在 \(\mathbb Z_3\) 中，所求级数为 \(2X+X^3/4-X^5/64+O(X^7)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-equal-characteristic-series}
+	取 \(K=\mathbb F_q(\!(T)\!)\)，\(f(X)=TX+X^q\)。设 \(a=\sum_{i\ge0}a_iT^i\in\mathbb F_q[[T]]\)。证明 \(F_f(X,Y)=X+Y\)，并在 \(\mathbb F_q[[T,X]]\) 中求出 \([a]_f(X)\) 的迭代级数表示。
+\end{exercise}
+\begin{solution}
+	\(f(X+Y)=f(X)+f(Y)\)，故由形式加法的唯一性得到 \(F_f=X+Y\)。置 \(f^{\circ0}(X)=X\)。若 \(g\in(T,X)^d\) 且 \(d\ge1\)，则 \(Tg+g^q\in(T,X)^{d+1}\)，因而 \(f^{\circ i}(X)\in(T,X)^{i+1}\)。所以
+	\[
+		h(X)=\sum_{i\ge0}a_i f^{\circ i}(X)
+	\]
+	在 \((T,X)\)-进拓扑中收敛。\(f\) 对 \(\mathbb F_q\) 线性，每个部分和都与 \(f\) 交换。右边复合 \(f\) 就是把 \(X\) 换成 \(f(X)\in(T,X)\)，这保持每个理想 \((T,X)^d\)。左边复合 \(f\) 是多项式运算。因此取极限仍有 \(h\circ f=f\circ h\)。第 \(i\) 次迭代的一次项是 \(T^iX\)，故 \(h\) 的一次项为 \(aX\)。由唯一性即有 \(h=[a]_f\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-nonprimitive-point-orbit}
+	设 \(R=\mathcal O_K\)，\(t_n\) 是 \(F_f\) 的原始 \(\pi^n\)-扭点，\(a\in R\)，\(0\le s=v_K(a)<n\)。求 \(x=[a]_f(t_n)\) 生成的域、它在 \(\operatorname{Gal}(K_{\pi,n}/K)\) 中的稳定子，以及它的共轭元数目。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:prop:lt-torsion-module}，\(b\mapsto[b]_f(t_n)\) 的核为 \(\pi^nR\)。写 \(a=\pi^s v\)，其中 \(v\) 是单位。能消去 \(x\) 的标量 \(b\) 恰好满足 \(ba\in\pi^nR\)，故其零化理想为 \(\pi^{n-s}R\)。于是 \(x\) 是原始 \(\pi^{n-s}\)-扭点，\(K(x)=K_{\pi,n-s}\)。对 \(w\in R^\times\)，自同构 \(\sigma_w\) 固定 \(x\)，当且仅当 \((w-1)a\in\pi^nR\)，即 \(w\in U_K^{n-s}\)。因此稳定子是 \(U_K^{n-s}/U_K^n\)，轨道大小为 \((q-1)q^{n-s-1}\)，其中 \(q\) 为剩余域的阶。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-norm-compatible-uniformizers}
+	取多项式 \(f(X)=\pi X+X^q\)，选原始扭点使 \(f(t_{n+1})=t_n\)，并令 \(E_n=K_{\pi,n}\)。证明
+	\[
+		N_{E_1/K}(-t_1)=\pi,\qquad N_{E_{n+1}/E_n}(-t_{n+1})=-t_n\quad(n\ge1).
+	\]
+	由此求 \(N_{E_n/K}(-t_n)\)。
+\end{exercise}
+\begin{solution}
+	\(t_1\) 的最小多项式是 \(X^{q-1}+\pi\)。在更高层，\(t_{n+1}\) 满足 \(X^q+\pi X-t_n=0\)。因为 \(t_n\) 是 \(E_n\) 的统一化元，这个多项式在 \(E_n\) 上为 Eisenstein 多项式，故也是 \(t_{n+1}\) 的最小多项式。在这两次可分扩张中，若 \(z\) 为生成元，\(P\) 为其首一最小多项式，则 \(z\) 的各共轭元的相反数之积正好是 \(P(0)\)，即 \(N(-z)=P(0)\)。分别取两式的常数项，得到题中两个范数。沿塔逐层取范数便有 \(N_{E_n/K}(-t_n)=\pi\)。当 \(q=2\) 时，首层为 \(K\)，\(t_1=-\pi\)，同一计算仍成立。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-different-recursion}
+	沿用\cref{n1:ex:lt-norm-compatible-uniformizers}的塔。记 \(e_n=[E_n:K]\)，\(d_n=v_{E_n}(\mathfrak D_{E_n/K})\)，各赋值都把所在域的统一化元送到 \(1\)。由逐层的最小多项式推出不同指数的递推式并解出 \(d_n\)。
+\end{exercise}
+\begin{solution}
+	全分歧扩张的统一化元生成其整数环。首层的多项式导数在 \(t_1\) 处为 \((q-1)t_1^{q-2}\)，故由\cref{n1:thm:monogenic-different}有 \(d_1=q-2\)。在 \(E_{n+1}/E_n\) 中，导数为 \(\pi+qt_{n+1}^{q-1}\)。第一项的赋值为 \(e_{n+1}\)。等特征时第二项是零；混合特征时 \(v_K(q)\ge1\)，并且 \(v_{E_{n+1}}(t_{n+1})=1\)，故第二项的赋值严格更大。因此相对不同指数是 \(e_{n+1}\)。由\cref{n1:thm:different-tower}，
+	\[
+		d_{n+1}=e_{n+1}+q\,d_n .
+	\]
+	因为 \(e_n=(q-1)q^{n-1}\)，递推式除以 \(e_{n+1}\) 后成为 \(d_{n+1}/e_{n+1}=1+d_n/e_n\)。代入初值即得 \(d_n=ne_n-q^{n-1}\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-two-unit-quotients}
+	分别取 \(K=\mathbb Q_3\) 和 \(K=\mathbb F_3(\!(T)\!)\)，依次取统一化元 \(3\) 和 \(T\)。求两种情形下 \(\operatorname{Gal}(K_{\pi,3}/K_{\pi,1})\) 的群结构。
+\end{exercise}
+\begin{solution}
+	限制自同构对应单位约化，故两个群都同构于本域的 \(U_K^1/U_K^3\)，各有 \(9\) 个元素。在 \(\mathbb Q_3\) 中，\(4^3=64\equiv10\pmod{27}\)，因此 \(4\) 在 \(U_K^1/U_K^3\) 中的类的阶不整除 \(3\)。这个商群的阶是 \(9\)，故这个类的阶为 \(9\)，它生成整个群。在 \(\mathbb F_3(\!(T)\!)\) 中，\((1+Tb)^3=1+T^3b^3\)，当 \(b\in\mathbb F_3[[T]]\) 时，\(T^3b^3\in T^3\mathbb F_3[[T]]\)，因此所有元素在这个商中的阶都整除 \(3\)。其中 \(1+T\) 与 \(1+T^2\) 给出两个独立元素：若二者的 \(i,j\) 次幂之积模 \(T^3\) 等于 \(1\)，先比较一次项得 \(i\equiv0\pmod3\)，再比较二次项得 \(j\equiv0\pmod3\)。因此群同构于 \((\mathbb Z/3\mathbb Z)^2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-tate-module-reduction}
+	设 \(m\ge1\)，\(\operatorname{pr}_m:T_\pi(F_f)\to F_f[\pi^m]\) 取点列的第 \(m\) 项。直接从相容点列出发证明 \(\operatorname{pr}_m\) 满射且核为 \(\pi^mT_\pi(F_f)\)，并检验所得商同构与绝对 Galois 群作用相容。
+\end{exercise}
+\begin{solution}
+	给定第 \(m\) 项，较低各项由逐次施行 \([\pi]_f\) 得到。扭点层间的 \([\pi]_f\) 满射，因而可逐层选择较高各项，得到所需点列。任一点列乘以 \(\pi^m\) 后，其第 \(m\) 项为零。反过来，若 \(x=(x_n)\) 满足 \(x_m=0\)，令 \(y_n=x_{n+m}\)。由于 \([\pi^n]_f(x_{n+m})=x_m=0\)，有 \(y_n\in F_f[\pi^n]\)，且 \([\pi]_f(y_{n+1})=y_n\)。于是 \(y\in T_\pi(F_f)\)，其 \(\pi^m\) 倍恰为 \(x\)。这就给出 \(T_\pi(F_f)/\pi^mT_\pi(F_f)\simeq F_f[\pi^m]\)。绝对 Galois 群逐项作用，故取第 \(m\) 项与这一作用交换。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-cyclotomic-seven-frobenius}
+	令 \(K=\mathbb Q_7\)，\(K_4/K\) 为四次无分歧扩张，\(\zeta_{49}\) 为本原 \(49\) 次单位根。在 \(K_4(\zeta_{49})/K\) 中，求 \(a=3\cdot7^{-2}\) 的互反像，并求使 \(a^d\) 为该扩张范数的最小正整数 \(d\)。
+\end{exercise}
+\begin{solution}
+	以 \(F\) 记 \(K_4/K\) 的算术 Frobenius。由 \(v_7(a)=-2\)，无分歧分量是 \(F^{-2}=F^2\)，其阶为 \(2\)。在乘法形式群坐标 \(t=\zeta_{49}-1\) 中，\(7\)-进单位 \(v\) 的标量作用将 \(\zeta_{49}\) 送到 \(\zeta_{49}^{v\bmod49}\)。按本章的互反规范，\(a\) 在这一层的标量为 \(3^{-1}\)，而 \(3\cdot33\equiv1\pmod{49}\)，故其作用为 \(\zeta_{49}\mapsto\zeta_{49}^{33}\)。两项一起确定合成域上的自同构。
+
+	模 \(7\) 时 \(3\) 的阶为 \(6\)，因为 \(3^3\equiv-1,\ 3^2\not\equiv1\)。模 \(49\) 时 \(3^6\equiv43\equiv1-7\pmod{49}\)，\(3^6\) 的阶恰为 \(7\)，因为 \((1-7)^k\equiv1-7k\pmod{49}\)。所以 \(3\) 和 \(33\) 模 \(49\) 的阶均为 \(42\)。互反像的阶为 \(\operatorname{lcm}(2,42)=42\)，其第 \(d\) 次幂平凡恰好对应 \(a^d\) 为范数，故所求最小值为 \(42\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-binary-unit-action}
+	设 \(K=\mathbb F_2(\!(T)\!)\)，取 \(f(X)=TX+X^2\) 的相容原始扭点 \(t_1,t_2,t_3\)。把 \(\operatorname{rec}_K(1+T)\) 及其平方在 \(t_3\) 上的作用写成这三个点的普通和，并求该自同构在第三层的阶。
+\end{exercise}
+\begin{solution}
+	因为 \((1+T)(1+T+T^2)\equiv1\pmod{T^3}\)，互反像的标量为 \(1+T+T^2\bmod T^3\)。由\cref{n1:ex:lt-equal-characteristic-series}，形式加法就是通常的加法，且 \([T]_f(t_3)=t_2,\ [T^2]_f(t_3)=t_1\)。故互反像把 \(t_3\) 送到 \(t_3+t_2+t_1\)。标量的平方模 \(T^3\) 为 \(1+T^2\)，相应的像是 \(t_3+t_1\)。因 \(t_1\ne0\)，平方非平凡；第四次幂的标量是 \(1\bmod T^3\)，故阶为 \(4\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-three-twelve-intersection}
+	在 \(K=\mathbb Q_3\) 中分别用统一化元 \(3\) 和 \(12\) 构造第三层扭点域 \(E=K_{3,3}\) 和 \(E'=K_{12,3}\)。确定 \(E\cap E'\) 与 \(EE'\)，并求合成域的分歧指数和剩余次数。
+\end{exercise}
+\begin{solution}
+	记 \(U^j=1+3^j\mathbb Z_3\)。两个范数群为 \(H=\langle3\rangle U^3,\ H'=\langle12\rangle U^3\)。因 \(12/3=4\)，由\cref{n1:ex:lt-two-unit-quotients}，\(4\) 的像生成 \(U^1/U^3\)。所以 \(HH'=\langle3\rangle U^1\)，对应第一层 \(K_{3,1}\)。由域和范数群的反向对应，\(E\cap E'=K_{3,1}\)。
+
+	一个赋值为 \(j\) 的公共范数在除以 \(3^j\) 后，其单位部分既须落在 \(U^3\)，又须落在 \(4^j U^3\)。这恰在 \(9\mid j\) 时可能，故 \(H\cap H'=\langle3^9\rangle U^3\)。以 \(K_9/K\) 记九次无分歧扩张，它的范数群为 \(\langle3^9\rangle\mathbb Z_3^\times\)，与 \(H\) 相交也给出 \(\langle3^9\rangle U^3\)。所以 \(EE'=EK_9\)。其中 \(E/K\) 全分歧且次数为 \(18\)，\(K_9/K\) 无分歧，合成域的分歧指数为 \(18\)，剩余次数为 \(9\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:lt-diagonal-fixed-field}
+	设 \(K_m/K\) 为 \(m\) 次无分歧扩张，\(P=K_mK_{\pi,n}\)，其中 \(m,n\ge1\)。令 \(F\) 为 \(K_m/K\) 的算术 Frobenius。固定单位 \(c\in\mathcal O_K^\times\)，以 \(\sigma_c\) 表示在扭点上按 \([c]_f\) 作用的自同构。在 \(\operatorname{Gal}(P/K)\) 的两个分量中取 \((F,\sigma_c)\)，令 \(L\) 为它生成的子群的不动域。求 \(L/K\) 的范数群与次数，并判定 \(L=K_{\pi c^{-1},n}\) 的条件。
+\end{exercise}
+\begin{solution}
+	写 \(A=\mathcal O_K^\times/U_K^n\)，以横线表示单位在 \(A\) 中的像。全分歧与无分歧两部分给出 \(\operatorname{Gal}(P/K)\simeq\langle F\rangle\times A\)。元素 \(a=\pi^j v\) 的互反像是 \((F^j,\bar v^{-1})\)。它属于 \((F,\bar c)\) 生成的群，恰在存在整数 \(k\) 使 \(k\equiv j\pmod m\) 且 \(\bar v^{-1}=\bar c^k\) 时成立。因此所求范数群为
+	\[
+		N_{L/K}(L^\times)=\langle\pi c^{-1},c^m\rangle U_K^n .
+	\]
+	确实，写 \(k=j+m\ell\) 后，条件就是 \(v\in c^{-j}(c^m)^{-\ell}U_K^n\)。记 \(h\) 为 \(\bar c^m\) 在 \(A\) 中的阶。将子群 \(\langle(F,\bar c)\rangle\) 投影到第一坐标，像是 \(\langle F\rangle\)，核由 \((1,\bar c^m)\) 生成，所以子群的阶为 \(mh\)，从而 \([L:K]=|A|/h\)。其范数群包含统一化元 \(\pi c^{-1}\)，故 \(L/K\) 全分歧。以 \(\pi c^{-1}\) 构造的第 \(n\) 层对应于 \(\langle\pi c^{-1}\rangle U_K^n\)，它的单位部分恰为 \(U_K^n\)。两个范数群相等当且仅当 \(c^m\in U_K^n\)，这也正是两域相等的条件。
+\end{solution}

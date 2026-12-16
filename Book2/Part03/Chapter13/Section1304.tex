@@ -1,0 +1,208 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 13.4 短特征和的应用
+% 纲要位置：数论计划纲要.md，第 1835 行。
+
+\section{短特征和的应用}
+\label{n2:sec:1304}
+
+给定一个奇素数 \(p\)，从 \(1\) 开始逐个检查整数，最迟到哪里会遇到第一个二次非剩余？设 \(\chi(n)=(n/p)\)。对 \(1\le H<p\)，若 \(1,\ldots,H\) 全是二次剩余，那么 \(S_\chi(0,H)=H\)。因此，只要\hyperref[n2:sec:1303]{上一节}的界能证明 \(|S_\chi(0,H)|<H\)，在这段里就必定有一个非剩余。再利用特征的乘法性，还可以缩短需要检查的范围。
+
+\ProseParagraphBreak
+
+Burgess 界还可以估计中心值。\chapref{n2:ch:05}的近似函数方程把 \(L(1/2,\chi)\) 写成两个带权特征和。为了利用无权的短区间估计，先把长和分成较短的区段，再用部分求和，将每一段的 \(n^{-1/2}\) 和平滑权化为端点值和导数积分。
+
+% 纲要位置：数论计划纲要.md，第 1837 行。
+\subsection{短区间中的幂次节省}
+\label{n2:subsec:1304:01}
+
+设 \(p\) 是奇素数，\(\chi\) 是模 \(p\) 的非主特征，区间长度 \(H\) 满足 \(1\le H\le p\)。写 \(H=p^\theta\)，其中 \(0\le\theta\le1\)。平凡界的指数是 \(\theta\)，\cref{n2:thm:polya-vinogradov}给出 \(p^{1/2}\log p\)。固定整数 \(r\ge2\)，\cref{n2:thm:burgess-prime}给出的界为 \(O_{r,\eta}(p^{B_r(\theta)+\eta})\)，其中 \(\eta>0\) 可任取，而
+\[
+ B_r(\theta)=\left(1-\frac1r\right)\theta+\frac{r+1}{4r^2}.
+\]
+先略去对数因子和 \(p^\eta\)。解不等式 \(B_r(\theta)<\theta\) 和 \(B_r(\theta)<1/2\)，得到 Burgess 界在幂指数上同时优于另两界的范围
+\begin{equation}\label{n2:eq:burgess-range-comparison}
+  \frac14+\frac1{4r}<\theta<\frac12+\frac1{4r}.
+\end{equation}
+固定此开区间内的 \(\theta\)，再取 \(\eta>0\) 充分小，就能得到严格的幂次节省。端点处相应的幂指数相等。若要在略长于 \(p^{1/4}\) 的区间上证明抵消，就要根据 \(\theta\) 与 \(1/4\) 的差距选择 \(r\)。
+
+\begin{corollary}\label{n2:cor:burgess-interval-saving}
+ 对每个 \(\delta>0\)，存在 \(c_\delta>0\)，使得对所有奇素数 \(p\)、模 \(p\) 的非主特征 \(\chi\) 和整数 \(M,H\)，只要 \(p^{1/4+\delta}\le H\le p\)，就有
+ \[
+    |S_\chi(M,H)|\ll_\delta H p^{-c_\delta}.
+ \]
+\end{corollary}
+\begin{proof}
+ 选整数 \(r\ge2\) 使 \(1/(4r)\le\delta/2\)。用 \(H^{-1/r}\le p^{-(1/4+\delta)/r}\)，将\cref{n2:thm:burgess-prime}的界除以 \(H\)，得
+ \[
+   \frac{|S_\chi(M,H)|}{H}
+    \ll_{r,\eta} p^{-\delta/r+1/(4r^2)+\eta}.
+ \]
+ 取 \(\eta=\delta/(4r)\)，右端的指数至多为 \(-\delta/(4r)\)。此时 \(r,\eta\) 都只依赖于 \(\delta\)。
+\end{proof}
+
+\cref{n2:fig:burgess-exponent-envelope}画出只取 \(r=2,3\) 时能得到的最低指数。三个转折点的横坐标由 \(B_3(\theta)=\theta\)、\(B_3(\theta)=B_2(\theta)\) 和 \(B_2(\theta)=1/2\) 依次解得 \(1/3,11/24,5/8\)。若允许更大的 \(r\)，最左边的转折点还能向 \(1/4\) 靠近。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=16cm,y=10.8cm,font=\small]
+   \draw[->] (0.235,.225)--(.797,.225) node[right]{\(\theta\)};
+   \draw[->] (0.235,.225)--(.235,.57) node[above]{上界指数};
+   \draw[gray!65,dotted] (.235,.5)--(.625,.5);
+   \node[left] at (.235,.5){\(1/2\)};
+   \foreach \a/\b/\c in {.333333/.333333/{1/3},.458333/.416667/{11/24},.625/.5/{5/8}}{
+      \draw[gray!65,dashed] (\a,.225)--(\a,\b);
+      \node[below] at (\a,.225){\(\c\)};
+   }
+   \draw[very thick,blue!55!black] (.25,.25)--(.333333,.333333)--(.458333,.416667)--(.625,.5)--(.775,.5);
+   \foreach \a/\b in {.333333/.333333,.458333/.416667,.625/.5}
+       \fill[blue!55!black] (\a,\b) circle[radius=1.4pt];
+   \node[above left,inner sep=1pt] at (.307,.307){\(\theta\)};
+   \node[above left,inner sep=2pt] at (.405,.38111){\(B_3\)};
+   \node[above left,inner sep=2pt] at (.546,.4605){\(B_2\)};
+   \node[above] at (.704,.5){\(1/2\)};
+ \end{tikzpicture}
+ \caption[四个区间和上界的指数比较]{在 \(H=p^\theta\) 时，折线给出平凡界、\(r=3,2\) 的 Burgess 界和 Pólya--Vinogradov 界四者中最小的幂指数。图中略去对数因子和 \(p^\eta\)。}
+ \label{n2:fig:burgess-exponent-envelope}
+\end{figure}
+
+\begin{example}\label{n2:exm:burgess-exponent-choice}
+ 当 \(H=\lfloor p^{2/5}\rfloor\) 时，平凡界的指数为 \(2/5\)。取 \(r=2,3\)，相应的 Burgess 指数为 \(B_2(2/5)=31/80\) 和 \(B_3(2/5)=17/45\)，后者更小。若改取 \(H=\lfloor\sqrt p\rfloor\)，则 \(B_2(1/2)=7/16<4/9=B_3(1/2)\)。所以在这两个参数中，区间长度约为 \(p^{2/5}\) 时应选 \(r=3\)，约为 \(\sqrt p\) 时应选 \(r=2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1838 行。
+% 纲要条目：最小二次非剩余
+% 编写要求：注明二次非剩余存在界的量词。
+\subsection{最小二次非剩余}
+\label{n2:subsec:1304:02}
+
+模奇素数 \(p\) 的非零剩余类中恰有一半是平方。使 \((n/p)=-1\) 的最小正整数 \(n\) 称为模 \(p\) 的\term[zuixiaoercifeishengyu]{最小二次非剩余}[least quadratic nonresidue]，记作 \(\ell(p)\)。于是 \(1<\ell(p)<p\)。若 \(\ell(p)\) 是合数，则它的每个素因子都小于它且都是二次剩余，这与乘法性矛盾。故 \(\ell(p)\) 总是素数。\cref{n2:cor:burgess-interval-saving}已能保证，对任意固定的 \(0<\delta<3/4\)，在 \(p\) 充分大时，起始的 \(\lceil p^{1/4+\delta}\rceil\) 个正整数中必有二次非剩余。
+
+\ProseParagraphBreak
+
+要缩短区间，可以再次利用乘法性。若所有不超过 \(y\) 的素数都是二次剩余，只由这些素数组成的整数也都是二次剩余。若这类整数在一个稍长的起始区间中所占比例至少为 \(1/2+c\)，其中 \(c>0\) 固定，即使其余各项全取负号，特征和仍至少是区间长度的 \(2c\) 倍。
+\symidx{\(\ell(p)\)：模奇素数 \(p\) 的最小二次非剩余}
+
+\begin{theorem}[最小二次非剩余的 Burgess 界]\label{n2:thm:least-quadratic-nonresidue}
+ 对每个 \(\varepsilon>0\)，存在 \(p_0(\varepsilon)\)，使得所有 \(p\ge p_0(\varepsilon)\) 的奇素数都满足
+ \[
+    \ell(p)\le p^{\,1/(4\sqrt e)+\varepsilon}.
+ \]
+ 因而对全体奇素数有 \(\ell(p)\ll_\varepsilon p^{1/(4\sqrt e)+\varepsilon}\)。
+\end{theorem}
+\begin{proof}
+ 对实数 \(x\ge y\ge2\)，记 \(\Psi(x,y)\) 为不超过 \(x\) 且所有素因子都不超过 \(y\) 的正整数个数，将 \(1\) 也计入。固定 \(1<u<2\)，取 \(x\) 充分大，令 \(y=x^{1/u}\)。因 \(y>\sqrt x\)，每个未计入的数都恰有一个大于 \(y\) 的素因子。按这个素因子 \(q\) 分类，得到
+ \[
+   \Psi(x,y)=\lfloor x\rfloor-
+          \sum_{\substack{y<q\le x\\q\ \text{为素数}}}\left\lfloor\frac{x}{q}\right\rfloor .
+ \]
+ 用\cref{n2:thm:pnt-chebyshev-bounds}可将取整总误差估为 \(O(x/\log x)\)。再用\cref{n2:prop:pnt-reciprocal-sum}，区间中的素数倒数和为 \(\log\log x-\log\log y+O_u(1/\log x)=\log u+O_u(1/\log x)\)。所以
+ \begin{equation}\label{n2:eq:burgess-smooth-proportion}
+    \Psi(x,x^{1/u})=x(1-\log u)+O_u(x/\log x).
+ \end{equation}
+
+ 给定 \(\varepsilon>0\)，先取 \(1<u<\sqrt e\) 充分接近 \(\sqrt e\)，再取 \(1/4<\theta<1\) 充分接近 \(1/4\)，使 \(\theta/u<1/(4\sqrt e)+\varepsilon\)。置 \(x=\lfloor p^\theta\rfloor,\ y=x^{1/u}\)。若 \(\ell(p)>y\)，则所有不超过 \(y\) 的素数都是模 \(p\) 的二次剩余。由乘法性，\(\Psi(x,y)\) 所计的每个整数均有特征值 \(1\)。其余整数的特征值至少为 \(-1\)，故
+ \[
+    S_\chi(0,x)\ge 2\Psi(x,y)-x
+     =x\left(1-2\log u+O_u(1/\log x)\right),
+     \qquad \chi(n)=(n/p).
+ \]
+ 因 \(u<\sqrt e\)，括号的常数项为正。另一方面，令 \(\delta=(\theta-1/4)/2\)，则对充分大的 \(p\) 有 \(x\ge p^{1/4+\delta}\)，\cref{n2:cor:burgess-interval-saving}给出 \(|S_\chi(0,x)|/x\ll_\delta p^{-c_\delta}\)。两界矛盾，故 \(\ell(p)\le y\le p^{\theta/u}\)。将剩下有限个小素数计入隐含常数便得末一断言。
+\end{proof}
+
+这里的 \(\sqrt e\) 来自式\eqref{n2:eq:burgess-smooth-proportion}中 \(1-\log u>1/2\) 的临界值。这一计数法带显式常数的形式见\cite[第~21~页，引理~8 的证明]{Trevino-Burgess-Nonresidue}。
+
+\begin{example}\label{n2:exm:least-nonresidue-seventy-one}
+ 将 \(1,\dots,35\) 的平方模 \(71\) 约化，就能找到 \(12^2\equiv2,\ 28^2\equiv3,\ 17^2\equiv5\)。因此 \(1,2,\ldots,6\) 都是二次剩余。逐次平方给出 \(7^2,7^4,7^8,7^{16},7^{32}\) 依次同余于 \(49,58,27,19,6\)。所以 \(7^{35}\equiv6\cdot49\cdot7\equiv-1\pmod{71}\)。由 Fermat 小定理，模 \(71\) 的每个非零平方 \(a^2\) 都满足 \((a^2)^{35}=a^{70}\equiv1\pmod{71}\)。由此得到 \(\ell(71)=7\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1839 行。
+\subsection{短 Dirichlet 多项式的 Burgess 界}
+\label{n2:subsec:1304:03}
+
+近似函数方程中出现的系数随 \(n\) 缓慢变化。对区间 \((X,X+H]\) 的每个初段都估计特征和，部分求和就能把这些系数移到端点和一个积分中。
+
+\begin{proposition}\label{n2:prop:burgess-short-polynomial}
+ 设 \(p\) 是奇素数，\(\chi\) 是模 \(p\) 的非主特征，整数 \(X,H\) 满足 \(1\le H\le\min(X,p)\)。取 \(s=\sigma+it\)，\(0\le\sigma\le1\)，并设 \(w\) 是 \([0,1]\) 上连续可微的复值函数。对整数 \(r\ge2\) 和 \(\eta>0\)，有
+ \[
+ \begin{aligned}
+ &\left|\sum_{X<n\le X+H}\chi(n)n^{-s}w\bigl((n-X)/H\bigr)\right|\\
+ &\quad\ll_{r,\eta}
+ X^{-\sigma}H^{1-1/r}p^{(r+1)/(4r^2)+\eta}
+ \left[\left(1+\frac{|s|H}{X}\right)\|w\|_\infty+
+                      \int_0^1 |w'(u)|\,\mathrm du\right].
+ \end{aligned}
+ \]
+\end{proposition}
+\begin{proof}
+ 置 \(A(v)=\sum_{X<n\le v}\chi(n)\)。对 \(X\le v\le X+H\)，初段长度 \(\lfloor v\rfloor-X\) 至多为 \(H\)，空初段的和为零。由\cref{n2:thm:burgess-prime}，\(|A(v)|\ll_{r,\eta}H^{1-1/r}p^{(r+1)/(4r^2)+\eta}\)。写 \(a(v)=v^{-s}w((v-X)/H)\)。部分求和给出
+ \[
+   \sum_{X<n\le X+H}\chi(n)a(n)
+    =A(X+H)a(X+H)-\int_X^{X+H}A(v)a'(v)\,\mathrm dv .
+ \]
+ 端点权的绝对值至多为 \(X^{-\sigma}\|w\|_\infty\)。对乘积 \(a(v)\) 求导，来自 \(v^{-s}\) 的一项积分后至多为 \(X^{-\sigma}|s|H\|w\|_\infty/X\)。另一项令 \(u=(v-X)/H\) 后至多为 \(X^{-\sigma}\int_0^1|w'(u)|\,\mathrm du\)。合并即得。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1840 行。
+% 纲要条目：素数导子 Dirichlet \(L\) 函数的中心值估计
+% 编写要求：说明怎样借助近似函数方程得到次凸界。
+\subsection{素数导子 Dirichlet \texorpdfstring{\(L\)}{L} 函数的中心值估计}
+\label{n2:subsec:1304:04}
+
+\cref{n2:thm:dirichlet-hybrid-convexity}在中心给出 \(|L(1/2,\chi)|\ll_\varepsilon p^{1/4+\varepsilon}\)。若把 \(1/4\) 降到一个严格较小的固定指数，就得到导子方面的\term[citujie]{次凸界}[subconvexity bound]。中心处近似函数方程的自然长度约为 \(\sqrt p\)。在这个尺度上，\(r=2\) 的 Burgess 界对无权部分和给出 \(7/16+\varepsilon\) 的幂指数。当 \(n\asymp\sqrt p\) 时，\(n^{-1/2}\asymp p^{-1/4}\)，部分求和可把这个指数再减去 \(1/4\)。以下逐段估计，验证余下较短和较长的区段也服从同一个中心值上界。
+
+\begin{theorem}[素数导子中心值的 Burgess 界]\label{n2:thm:burgess-central-subconvex}
+ 对每个 \(\varepsilon>0\)、奇素数 \(p\) 和模 \(p\) 的非主特征 \(\chi\)，有
+ \[
+    |L(1/2,\chi)|\ll_\varepsilon p^{3/16+\varepsilon}.
+ \]
+\end{theorem}
+\begin{proof}
+ 因 \(p\) 为素数，模 \(p\) 的非主特征都是本原特征。取\cref{n2:thm:dirichlet-smooth-afe}中的 \(s=1/2,\ x=1\)，将式\eqref{n2:eq:dirichlet-afe-weight}的权写作 \(V=V_{1/2}\)。两个完成因子在中心抵消，对偶项的系数为绝对值等于 \(1\) 的根数 \(\varepsilon_\chi\)。为使截断误差达到 \(O(p^{-1})\)，将截断长度从自然尺度 \(\sqrt p\) 增至 \(M=\lceil p^{3/4}\rceil\)。由\cref{n2:cor:dirichlet-afe-cut}取截断参数 \(\delta=1/4,\ A=1\)，有
+ \[
+ \begin{aligned}
+  L(1/2,\chi)&=T(\chi)+\varepsilon_\chi T(\bar\chi)+O(p^{-1}),\\
+  T(\psi)&=\sum_{n\le M}\frac{\psi(n)}{\sqrt n}\,V(n).
+ \end{aligned}
+ \]
+ \(\chi,\bar\chi\) 的奇偶性相同，因而两和使用同一权。由\cref{n2:lem:dirichlet-afe-weight-bounds}分别在 \(y\le\sqrt p\) 和 \(y\ge\sqrt p\) 取 \(j=0,1\)，可知 \(|V(y)|+|yV'(y)|\ll1\) 对所有 \(y>0\) 一致成立。
+
+ 单列 \(n=1\) 的 \(O(1)\) 项。对 \(N=1,2,4,\ldots\) 且 \(N<M\)，取 \(H=\min(N,M-N)\)，在 \([0,1]\) 上令 \(w(u)=V(N+Hu)\)。这样，当 \(N<n\le N+H\) 时，\(w((n-N)/H)=V(n)\)。因 \(p^{3/4}<p\) 且 \(p\) 为整数，有 \(1\le H\le N<M\le p\)，而
+ \[
+   \|w\|_\infty\ll1,\qquad
+   \int_0^1|w'(u)|\,\mathrm du
+      =\int_N^{N+H}|V'(v)|\,\mathrm dv
+      \ll\log(1+H/N)\le\log2 .
+ \]
+ 在\cref{n2:prop:burgess-short-polynomial}中取 \(X=N,\ s=1/2,\ r=2\)。由 \(H\le N\)，每一段都有上界
+ \[
+ \left|\sum_{N<n\le N+H}\frac{\psi(n)V(n)}{\sqrt n}\right|
+    \ll_\eta (H/N)^{1/2}p^{3/16+\eta}
+    \le p^{3/16+\eta}.
+ \]
+ 两和各有 \(O(\log(2p))\) 段。令 \(\eta=\varepsilon/2\)，将对数吸收到 \(p^{\varepsilon/2}\) 中即得结论。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1841 行。
+% 纲要条目：加权特征和的族平均
+% 编写要求：区分个体估计与大筛平均界所控制的量。
+\subsection{加权特征和的族平均}
+\label{n2:subsec:1304:05}
+
+对固定的奇素数 \(p\)，取整数 \(1\le H<p\) 和复数 \(b_1,\ldots,b_H\)，记 \(T_\chi=\sum_{n=1}^H b_n\chi(n)\)。将模平方展开后，在模 \(p\) 的全体特征上求和。因 \(1,\ldots,H\) 是不同的单位类，式\eqref{n2:eq:finite-character-orthogonality}使交叉项全部消去，留下
+\begin{equation}\label{n2:eq:burgess-fixed-prime-mean}
+  \sum_{\chi\bmod p}|T_\chi|^2
+   =(p-1)\sum_{n=1}^H|b_n|^2 .
+\end{equation}
+取 \(b_n=1\)，则 \(|T_\chi|^2\) 的平均值恰为 \(H\)。给定 \(A>0\)，每个满足 \(|T_\chi|\ge A\sqrt H\) 的特征对总和贡献至少 \(A^2H\)，所以这样的特征至多有 \((p-1)/A^2\) 个。若要对一个事先指定的非主特征估计无权区间和，\cref{n2:cor:burgess-interval-saving}在其适用的长度范围内给出一致的幂次节省。
+
+\begin{example}\label{n2:exm:burgess-character-concentration}
+ 取 \(p=17,\ H=4\)，指定模 \(17\) 的一个非主特征 \(\psi\)，令 \(b_n=\overline{\psi(n)}\)。对 \(\chi=\psi\)，四项都等于 \(1\)，故 \(|T_\psi|^2=16\)。而式\eqref{n2:eq:burgess-fixed-prime-mean}给出全部 \(16\) 个特征的模平方和为 \(16\cdot4=64\)。其中一个特征就占总量的四分之一。一般地，同样选取 \(b_n\) 便有 \(|T_\psi|=H\)，而全体 \(|T_\chi|^2\) 的平均值仍为 \(H\)。
+\end{example}
+
+若让导子也变化，取 \(Q\ge2\)，记 \(\mathcal F(Q)\) 为导子满足 \(1<q\le Q\) 的本原特征族。对同一列系数，\cref{n2:lem:density-character-mean}证明了
+\[
+ \sum_{\chi\in\mathcal F(Q)}
+ \left|\sum_{n=1}^H b_n\chi(n)\right|^2
+ \le (Q^2+4\pi H)\sum_{n=1}^H |b_n|^2 .
+\]
+右端同时计入了导子范围与系数长度，允许系数任取；\cref{n2:sec:1403}将给出带导子权的乘法大筛。Burgess 界则利用短区间中的乘法结构，逐个估计模素数的非主特征的区间和。前面的最小非剩余与中心值估计都需要这种对指定特征成立的结论。

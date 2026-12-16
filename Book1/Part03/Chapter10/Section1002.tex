@@ -1,0 +1,131 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 10.2 局部域的结构与精度
+% 纲要位置：数论计划纲要.md，第 544 行。
+
+\section{局部域的结构与精度}
+\label{n1:sec:1002}
+
+在 \(\mathbb Z_3\) 中说两个数的最低四位相同，指它们之差属于 \(3^4\mathbb Z_3\)。将这两个数放进一个扩张域，如果里面有一个元素的平方等于 \(3\)，同一条精度要求会怎样写？
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q_3(\sqrt3)\) 中，令 \(\pi=\sqrt3\)。第一个算例将证明这里可用 \(\pi\) 作统一化元，因而新域按 \(\pi\) 的各次幂记录精度。由于 \(3^4=\pi^8\)，原来的两个数在新域中有相同的最低八位。一般地，统一化元决定逐位约化时取哪个元素的幂，剩余域决定每一位有几种取值。
+
+% 纲要位置：数论计划纲要.md，第 546 行。
+\subsection{非 Archimedes 局部域的两个特征模型}
+\label{n1:subsec:1002:01}
+
+\begin{definition}\label{n1:def:nonarchimedean-local-field}
+	设 \(K\) 有取遍 \(\mathbb Z\) 的离散赋值 \(v:K^\times\to\mathbb Z\)，并约定 \(v(0)=+\infty\)。记其赋值环为 \(\mathcal O_K=\{x:v(x)\ge0\}\)，极大理想为 \(\mathfrak m_K=\{x:v(x)>0\}\)。若 \(K\) 对该赋值完备，且剩余域 \(k=\mathcal O_K/\mathfrak m_K\) 有限，就称 \(K\) 为\term[feiArchimedesjubuyu]{非 Archimedes 局部域}[nonarchimedean local field]。在本节中简称为局部域。
+\end{definition}
+
+取满足 \(v(\pi)=1\) 的统一化元 \(\pi\)，则 \(\mathfrak m_K=\pi\mathcal O_K\)。记 \(q=|k|\)，本节用绝对值 \(\lvert x\rvert=q^{-v(x)}\) 给出其拓扑，并取 \(|0|=0\)。设 \(k\) 的特征为 \(p\)。若 \(K\) 的特征为某素数 \(\ell\)，则 \(1\) 生成的素域在约化下仍嵌入 \(k\)，故 \(\ell=p\)。接下来分别找出 \(K\) 在特征零和特征 \(p\) 时可以采用的模型。
+
+\begin{theorem}\label{n1:thm:local-field-models}
+	设 \(K\) 为非 Archimedes 局部域，剩余域 \(k\) 有 \(q=p^f\) 个元素。
+	\begin{enumerate}
+		\item 若 \(\operatorname{char}K=0\)，则 \(K\) 含有 \(\mathbb Q_p\) 的一个副本，且 \([K:\mathbb Q_p]=ef\)，其中 \(e=v(p)\)。
+		\item 若 \(\operatorname{char}K=p\)，选定一个统一化元 \(\pi\) 后，有保持规范化赋值的域同构 \(k((T))\simeq K\)，它将 \(T\) 送到 \(\pi\)。这里 \(k((T))\) 的元素是 \(\sum_{j\ge j_0}a_jT^j\)（\(a_j\in k,\ j_0\in\mathbb Z\)），非零级数的赋值为其最小非零项的次数。
+	\end{enumerate}
+\end{theorem}
+\begin{proof}
+	当 \(\operatorname{char}K=0\) 时，\(\mathbb Q\subset K\)。整数在剩余域中的像为零当且仅当它被 \(p\) 整除，故 \(e=v(p)>0\)，在 \(\mathbb Q^\times\) 上有 \(v=e v_p\)。为了使 \(\mathbb Q\) 的嵌入是等距的，在 \(K\) 上将 \(q^{-v}\) 换成 \(p^{-v/e}\)。它限制到 \(\mathbb Q\) 后就是 \(|\cdot|_p\)。新旧绝对值互为正实数次幂，给出相同的 Cauchy 列，因而 \(K\) 仍是完备的。由\cref{n1:thm:absolute-value-completion}，此嵌入等距地延拓到 \(\mathbb Q_p\)，所以对 \(x\in\mathbb Q_p^\times\) 仍有 \(v(x)=e\,v_p(x)\)。
+
+	选 \(b_1,\ldots,b_f\in\mathcal O_K\)，使其剩余类为 \(k/\mathbb F_p\) 的一组基。令
+	\[
+		w_{ij}=b_i\pi^j,\qquad 1\le i\le f,\quad 0\le j<e .
+	\]
+	因为 \(p\mathcal O_K=\pi^e\mathcal O_K\)，这些元素模 \(p\mathcal O_K\) 的像是 \(\mathbb F_p\)-基。事实上，给定 \(z\in\mathcal O_K\)，先取 \(c_i\in\{0,\ldots,p-1\}\) 使 \(z\equiv\sum_i c_i b_i\pmod\pi\)，减去这个和再除以 \(\pi\)。重复 \(e\) 次，就在模 \(\pi^e\) 下表示出了 \(z\)。若这些像有非零线性关系，将系数提升为 \(0,\ldots,p-1\)，取有非零系数的最小 \(j\)，除以 \(\pi^j\) 再约化，便会得到 \(\bar b_i\) 的非零线性关系。
+
+	现在按模 \(p\mathcal O_K\) 的这组基表示 \(z\)，减去所得组合再除以 \(p\)，可对商重复同一步骤。乘回一个 \(p\) 就使误差的赋值至少增加 \(e\)，因为 \(p\) 与 \(\pi^e\) 只差一个单位。每个 \(w_{ij}\) 的系数因此逐位给出一个 \(\mathbb Z_p\) 元素 \(c_{ij}\)。到第 \(h\) 步为止，误差在 \(p^h\mathcal O_K\) 中，故 \(z=\sum c_{ij}w_{ij}\)。给定 \(x\in K\)，取 \(h\) 充分大就有 \(p^hx\in\mathcal O_K\)，所以 \(w_{ij}\) 在 \(\mathbb Q_p\) 上张成 \(K\)。若有非零关系，将其乘以 \(p\) 的适当整数次幂，使系数全在 \(\mathbb Z_p\) 且至少一个是单位。模 \(p\mathcal O_K\) 就与已证的线性无关性矛盾。故次数为 \(ef\)。
+
+	当 \(\operatorname{char}K=p\) 时，先在 \(\mathcal O_K\) 中找出 \(k\) 的一份副本。给定 \(a\in k\)，任取一个提升 \(u\)。因 \(u^q-u\in\mathfrak m_K\) 且 \(q\) 次幂保持加法，
+	\[
+		u^{q^{h+1}}-u^{q^h}=(u^q-u)^{q^h}\in\mathfrak m_K^{\,q^h}.
+	\]
+	因此 \(u^{q^h}\) 是 Cauchy 列：从第 \(h\) 项起，每个相邻差都属于 \(\mathfrak m_K^{q^h}\)，有限多个这样的差之和也在该理想中。它收敛到一个仍提升 \(a\) 的元素 \([a]\)，因为每一项模 \(\mathfrak m_K\) 都等于 \(a\)。换提升时第 \(h\) 项之差也在 \(\mathfrak m_K^{q^h}\) 中，极限不变。乘法和加法均与 \(q^h\) 次幂交换，取极限得 \([ab]=[a][b]\)、\([a+b]=[a]+[b]\)，故这些提升组成子域。
+
+	对 \(z\in\mathcal O_K\)，令 \(a_0=\bar z\)，减去 \([a_0]\) 后除以 \(\pi\)，再取剩余类 \(a_1\)。这样得到收敛展开 \(z=\sum_{j\ge0}[a_j]\pi^j\)。若两列数字首次在第 \(j\) 位不同，两和之差的赋值就是 \(j\)，故展开唯一。乘上 \(\pi\) 的整数次幂，便得到 \(K\) 中任意元素的展开。将 \(T\) 送到 \(\pi\)、\(a\) 送到 \([a]\)，在有限和上保持加法与乘法；逐次截断再取极限，对无穷级数仍然如此。这就是所求的域同构。
+\end{proof}
+
+反过来，在 \(k((T))\) 中，Cauchy 列从某项起都有相同的负次项，因此最低次数有共同下界。对任意整数 \(N\)，次数低于 \(N\) 的系数最终也保持不变。用每个次数上稳定下来的系数构成 Laurent 级数，就得到这列元素的极限。所以 \(k((T))\) 完备，其赋值环是 \(k[[T]]\)，剩余域为 \(k\)。
+
+\ProseParagraphBreak
+
+例如 \(\mathbb F_p[[T]]\) 和 \(\mathbb Z_p\) 的每一位都有 \(p\) 种取值，加法却不同。前者的系数在 \(\mathbb F_p\) 中逐项相加，\(p\) 个 \(1\) 的和就是 \(0\)。在 \(\mathbb Z_p\) 中，\(p\) 个 \(1\) 相加则会在 \(p^1\) 位产生一个 \(1\)。
+
+% 纲要位置：数论计划纲要.md，第 547 行。
+\subsection{赋值环、统一化元和有限剩余域}
+\label{n1:subsec:1002:02}
+
+设 \(K\) 为上述任一种局部域。对 \(x\ne0\) 令 \(r=v(x)\)，则 \(x=\pi^r u\)，其中 \(u\in\mathcal O_K^\times\)。由\cref{n1:prop:dvr-ideals}，\(\mathcal O_K\) 的非零理想依次是 \(\pi^n\mathcal O_K\)（\(n\ge0\)）。乘以 \(\pi^j\) 给出加法群的同构
+\[
+	k\ \xrightarrow{\ \sim\ }\ \mathfrak m_K^j/\mathfrak m_K^{j+1},
+	\qquad \bar a\longmapsto\pi^ja\bmod\mathfrak m_K^{j+1}
+	\qquad(j\ge0).
+\]
+改变 \(a\) 的提升只改变一个属于 \(\mathfrak m_K^{j+1}\) 的项，除以 \(\pi^j\) 再约化给出逆映射。因此 \(|\mathcal O_K/\mathfrak m_K^n|=q^n\)。每添一位数字，每个剩余类都分成 \(q\) 个子类。
+
+\ProseParagraphBreak
+
+在任一特征下，从 \(\mathcal O_K\) 中为 \(k\) 的每个元素选定一个代表，并让 \(0\) 代表零。逐次减去代表、除以 \(\pi\)，对任意 \(x\in\mathcal O_K\) 得到唯一展开 \(x=\sum_{j\ge0}d_j\pi^j\)，其中 \(d_j\) 取自这组代表。截断在第 \(n\) 位以前，剩余部分属于 \(\mathfrak m_K^n\)。由同一构造，\(\mathcal O_K\) 同构于 \(\varprojlim_n\mathcal O_K/\mathfrak m_K^n\)，过渡映射为约化。代表的选择改变数字的写法；有限商环和约化映射则由 \(\mathfrak m_K\) 确定。
+
+\begin{example}\label{n1:exm:ramified-quadratic-precision}
+	在 \(L=\mathbb Q_3(\pi)\) 中取 \(\pi^2=3\)。\(3\) 在 \(\mathbb Q_3\) 中不是平方，因为平方的赋值为偶数。每个元素因此唯一写成 \(a+b\pi\)，其中 \(a,b\in\mathbb Q_3\)。其范数是 \(a^2-3b^2\)。当 \(a,b\) 都非零时，\(a^2\) 与 \(3b^2\) 的赋值一偶一奇，不会相消。取范数的三进赋值来定义 \(v_L\)，就有以下公式。若有坐标为零，按 \(v_3(0)=+\infty\) 理解，公式仍然成立。
+	\[
+		v_L(a+b\pi)\coloneqq v_3(a^2-3b^2)=\min\{2v_3(a),1+2v_3(b)\}.
+	\]
+	借助范数的乘法性及右端的最小值公式可知这是赋值。它在 \(\pi\) 处取 \(1\)。由最小值公式，\(L\) 中的 Cauchy 列的两个坐标都是 \(\mathbb Q_3\) 中的 Cauchy 列，而两个坐标分别收敛又给出原列收敛，故 \(L\) 完备。赋值非负恰要求 \(a,b\in\mathbb Z_3\)，此时 \(a+b\pi\in\pi\mathcal O_L\) 当且仅当 \(a\in3\mathbb Z_3\)。故 \(a+b\pi\mapsto a\bmod3\) 给出剩余域与 \(\mathbb F_3\) 的同构。这里 \(e=2,f=1\)，所以模 \(3^4\) 与模 \(\pi^8\) 确实给出同一精度。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 548 行。
+\subsection{局部紧性与紧开子环}
+\label{n1:subsec:1002:03}
+
+按前 \(n\) 位分组，\(\mathcal O_K\) 分成有限个球，每个球的直径至多为 \(q^{-n}\)。这说明有限剩余域的条件如何将完备性加强为局部紧性。
+
+\begin{proposition}\label{n1:prop:local-field-compactness}
+	在非 Archimedes 局部域 \(K\) 中，\(\mathcal O_K\) 是紧开子环，且 \(x+\pi^n\mathcal O_K\)（\(n\in\mathbb Z\)）构成 \(x\) 的紧开邻域基，其中 \(\pi\) 为统一化元。反之，若域 \(K\) 带非平凡的非 Archimedes 绝对值，且其拓扑局部紧，则它完备，赋值可以规范化为取遍 \(\mathbb Z\)，剩余域有限。
+\end{proposition}
+\begin{proof}
+	对 \(\mathcal O_K\) 中任一列，先取模 \(\mathfrak m_K\) 恒定的无穷子列，再从中取模 \(\mathfrak m_K^2\) 恒定的无穷子列，依次继续。所得对角子列是 Cauchy 列，故收敛，极限仍在闭球 \(\mathcal O_K\) 中。度量空间中序列紧等价于紧，所以 \(\mathcal O_K\) 紧。由强三角不等式，每个 \(y\in\mathcal O_K\) 的小开球均包含于 \(\mathcal O_K\)，故它也是开集。乘以 \(\pi^n\) 并平移得上述邻域。
+
+	反过来，记给定绝对值为 \(A\)，令 \(R=\{x:A(x)\le1\}\)、\(\mathfrak m=\{x:A(x)<1\}\)。取 \(0\) 的一个紧邻域 \(C\)，并取非零 \(t\) 满足 \(A(t)<1\)。某个 \(t^nR\) 落在 \(C\) 中，因为它是半径 \(A(t)^n\) 的闭球。它是 \(C\) 的闭子集，因而紧；乘以 \(t^{-n}\) 得 \(R\) 紧。每个 Cauchy 列的一条尾列落在 \(R\) 的某个平移中，故有收敛子列，从而原列收敛。开子群 \(\mathfrak m\) 的其他陪集也是开集，故 \(\mathfrak m\) 在 \(R\) 中也闭。商 \(R/\mathfrak m\) 既紧又离散，所以有限。
+
+	在紧集 \(\mathfrak m\) 上，\(A\) 取得最大值 \(\rho=A(\pi)\)，其中 \(0<\rho<1\)。因此任何元素的绝对值都不落在 \((\rho,1)\) 中。对 \(x\ne0\)，选 \(j\in\mathbb Z\) 使 \(\rho^{j+1}<A(x)\le\rho^j\)。将 \(x\) 除以 \(\pi^j\)，所得绝对值只能为 \(1\)，故 \(A(x)=\rho^j\)。于是 \(v(x)=j\) 就是所需的规范化离散赋值。
+\end{proof}
+
+现在也可验证特征零模型的逆向构造。给定任一有限扩张 \(L/\mathbb Q_p\)，取一组 \(\mathbb Q_p\)-基，用 \(\|x\|=\max_i\lvert x_i\rvert_p\) 度量坐标。要在 \(L\) 上得到一个有乘法性的绝对值，令 \(d=[L:\mathbb Q_p]\)，取 \(B(x)=\lvert\operatorname N_{L/\mathbb Q_p}(x)\rvert_p^{1/d}\)。范数是坐标的多项式，故 \(B\) 连续。集合 \(\|x\|=1\) 是紧集 \(\mathbb Z_p^d\) 的闭子集，其上 \(B(x)>0\)，所以 \(B\) 有正下界和有限上界。对 \(\lambda\in\mathbb Q_p^\times\)，因标量 \(\lambda\) 的范数是 \(\lambda^d\)，有 \(B(\lambda x)=|\lambda|_p B(x)\)。对非零 \(x\)，可取 \(\lambda\) 为 \(p\) 的整数次幂，使 \(\|\lambda x\|=1\)，而比值 \(B(x)/\|x\|\) 不变。因此有 \(c\|x\|\le B(x)\le C\|x\|\)，其中 \(0<c\le C\) 与 \(x\) 无关。\(B\) 具有乘法性。在 \((x+y)^h\) 的二项展开中，按坐标用强三角不等式，得到
+\[
+	B(x+y)^h\le (C/c)\max_{0\le j\le h}B\!\left(\binom hj x^j y^{h-j}\right)
+	\le(C/c)\max\{B(x),B(y)\}^h .
+\]
+取 \(h\) 次根并令 \(h\to\infty\)，得 \(B\) 也是非 Archimedes 绝对值。它在 \(\mathbb Q_p\) 上等于 \(\lvert\,\cdot\,\rvert_p\)，且给出的拓扑与有限维坐标拓扑相同，故局部紧。由刚证的命题，\(L\) 是局部域。\subsecref{n1:subsec:1101:01}将处理一般完备域上的赋值延拓。
+
+% 纲要位置：数论计划纲要.md，第 549 行。
+\subsection{局部域运算的精度}
+\label{n1:subsec:1002:04}
+
+在局部域 \(K\) 中，把 \(x\) 记为 \(a+O(\pi^M)\)，表示已知 \(x\in a+\pi^M\mathcal O_K\)，即 \(v(x-a)\ge M\)。整数 \(M\) 称为这份数据的绝对精度。若 \(a\ne0\) 且 \(M>v(a)\)，强三角不等式给出 \(v(x)=v(a)\)，从而 \(M-v(a)\) 是从首个非零位起已知的位数，称为相对精度。若 \(a\in\pi^M\mathcal O_K\)，数据只给出 \(v(x)\ge M\)，其中也容许 \(x=0\)。
+
+\begin{proposition}\label{n1:prop:local-precision}
+	设 \(x=a+O(\pi^M),\ y=b+O(\pi^N)\) 是同一离散赋值域中的两份数据，\(v(\pi)=1\)。和 \(x+y\) 在模 \(\pi^{\min(M,N)}\) 下等于 \(a+b\)。若 \(a,b\ne0\)，且 \(r=v(a)<M,\ s=v(b)<N\)，则
+	\[
+	\begin{aligned}
+		xy&=ab+O\bigl(\pi^{\min(M+s,N+r)}\bigr),\\
+		x/y&=a/b+O\bigl(\pi^{\min(M-s,N+r-2s)}\bigr).
+	\end{aligned}
+	\]
+	特别地，\(1/y=1/b+O(\pi^{N-2s})\)。
+\end{proposition}
+\begin{proof}
+	置 \(\delta=x-a,\ \epsilon=y-b\)。和的误差为 \(\delta+\epsilon\)，故有第一项估计。积的误差为 \(b\delta+a\epsilon+\delta\epsilon\)，各项赋值至少为 \(s+M,r+N,M+N\)，而 \(M+N\) 大于前两数。再由 \(N>s\) 知 \(v(y)=s\)，且
+	\[
+		\frac{x}{y}-\frac{a}{b}=\frac{b\delta-a\epsilon}{by},
+		\qquad
+		\frac1y-\frac1b=-\frac{\epsilon}{by}.
+	\]
+	分母的赋值恰为 \(2s\)，故得商及倒数的误差界。
+\end{proof}
+
+例如在 \(\mathbb Q_5\) 中给定 \(y=5+O(5^4)\)。倒数的赋值是 \(-1\)，绝对精度为 \(4-2=2\)，也就是 \(1/y=1/5+O(5^2)\)。只用这份数据无法再多确定一位。\(5\) 和 \(630=5+5^4\) 都满足数据，而其倒数之差为 \(-25/126\)（按 \(1/630-1/5\) 取差），赋值恰为 \(2\)。倒数的相对精度仍为 \(2-(-1)=3\)。加法可能出现相消，例如 \(x=1+O(5^4)\)、\(z=-1+O(5^4)\) 给出 \(x+z=O(5^4)\)，四位绝对精度仍在，却无法仅从这些数据确定和的第一位非零数字。

@@ -1,0 +1,163 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2643 至 2649 行。
+
+\section{低位零点的一层密度}
+\label{n2:sec:3304}
+
+\hyperref[n2:sec:3303]{上一节}估计了有多少个成员在中心点没有零点。现在把问题改一改，考察中心附近的零点平均有多少个。比较不同模数 \(q\) 时，多长的区间才算同样靠近中心？下面的显式公式表明，原高度下平均密度的主项为 \(\log q/(2\pi)\)。因此取它的倒数 \(2\pi/\log q\) 为一个高度单位，再用同一个平滑函数给各个零点赋权。
+
+\subsection{Dirichlet \texorpdfstring{\(L\)}{L} 函数族的一层密度}
+\label{n2:subsec:3304:01}
+
+以下让 \(q\) 趋于无穷，且只取奇素数。对模 \(q\) 的全部 \(q-2\) 个非主特征取等权平均。在这个族中每个特征都是本原的。把 \(L(s,\chi)\) 的非平凡零点写成 \(\rho=\tfrac12+i\gamma_\chi\)，每个零点按重数计入。广义 Riemann 假设成立时，\(\gamma_\chi\) 就是实数纵坐标。一般情形中，也可以将 \((\rho-\tfrac12)/i\) 代入整函数作计算。
+
+\ProseParagraphBreak
+
+取实值偶 Schwartz 函数 \(\phi\)，约定
+\[
+ \widehat\phi(u)=\int_{\mathbb R}\phi(x)e^{-2\pi iux}\,\mathrm dx,
+ \qquad \operatorname{supp}\widehat\phi\subset[-\sigma,\sigma],
+ \qquad 0<\sigma<1 .
+\]
+由 Fourier 反演，\(\phi(z)=\int_{-\sigma}^{\sigma}\widehat\phi(u)e^{2\pi iuz}\,\mathrm du\) 延拓为整函数。在每个固定水平带里反复分部积分，可知它沿实轴方向以任意次幂衰减。置 \(R=\log q\)，用 \(\phi\) 加权计算各零点的贡献，
+\begin{equation}\label{n2:eq:3304:scaled}
+ D_\chi(\phi)=\sum_{\rho}\phi\!\left(\frac{R}{2\pi i}
+                  (\rho-\tfrac12)\right).
+\end{equation}
+\symidx{\(D_\chi(\phi)\)：按平均间距缩放的低位零点测试和}先对每个成员的零点作这样的加权求和，再对函数族取平均，所得统计量称为\term[yicengmidu]{一层密度}[one-level density]。若有中心零点，它贡献的就是 \(\phi(0)\) 乘以它的重数。
+
+\begin{proposition}\label{n2:prop:3304:unitary-density}
+ 设 \(q\) 为奇素数，\(\phi\) 为实值偶 Schwartz 函数，且 \(\operatorname{supp}\widehat\phi\subset(-1,1)\)。令 \(D_\chi(\phi)\) 为式~\eqref{n2:eq:3304:scaled} 以 \(R=\log q\) 定义的零点和，平均遍及模 \(q\) 的非主特征。则当 \(q\to\infty\) 时，
+ \[
+ \frac1{q-2}\sum_{\chi\ne\chi_0}D_\chi(\phi)
+       =\widehat\phi(0)+O_\phi\!\left(\frac1{\log q}\right).
+ \]
+ 按式~\eqref{n2:eq:3304:scaled} 在复数上取值时，等式无条件成立。若假设这些函数的非平凡零点都在临界线上，它就给出实纵坐标的一层密度。
+\end{proposition}
+\begin{proof}
+ 令 \(\chi(-1)=(-1)^a\)，并记 \(h(t)=\phi(tR/(2\pi))\)、\(H(s)=h((s-1/2)/i)\)。对每个固定的 \(q\)，\(H\) 在任一固定竖带内沿虚轴方向迅速衰减。结合式~\eqref{n2:eq:chebotarev-hecke-count}的零点计数界，可知 \(\sum_\rho H(\rho)\) 绝对收敛。先用留数定理导出下面的显式公式
+ \begin{equation}\label{n2:eq:3304:explicit}
+ \begin{aligned}
+ D_\chi(\phi)
+   ={}&\frac1{2\pi}\int_{\mathbb R}h(t)
+     \left[\log\frac q\pi+\Re\frac{\Gamma'}{\Gamma}
+        \!\left(\frac{\tfrac12+a+it}{2}\right)\right]\mathrm dt\\
+   &-\frac1R\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+       \bigl(\chi(n)+\overline{\chi(n)}\bigr)
+        \widehat\phi\!\left(\frac{\log n}{R}\right).
+ \end{aligned}
+ \end{equation}
+ 这里 \(\Lambda(n)\) 是 von Mangoldt 函数。素数幂一项可对照 \cite[作者稿第~4--5~页，式~(2.1)--(2.3)]{Hughes-Rudnick-Low-Zeros}。为确定无穷处的系数，以下直接对式~\eqref{n2:eq:dirichlet-completion}中的完成函数 \(\Lambda(s,\chi)\) 取对数导数。
+
+ 取 \(c=3/2\)。沿实部为 \(1-c,c\) 的两条竖线及高度为 \(\pm T'\) 的两条水平线围成的矩形，对 \(H(s)\Lambda'(s,\chi)/\Lambda(s,\chi)\) 作正向积分。\cref{n2:thm:primitive-dirichlet-functional}给出完成函数的整性与函数方程。由 Euler 乘积与\cref{n2:thm:pnt-dirichlet-line}，它在 \(\Re s\ge1\) 无零点。再由函数方程可知其零点全在开带 \(0<\Re s<1\) 内。每个 \(m\) 重零点 \(\rho\) 给出留数 \(mH(\rho)\)。
+
+ 先选取高度 \(T'\) 使水平边的贡献趋于零。固定 \(q\)，由上面的计数界及\subsecref{n2:subsec:0205:03}，可取 \(T'\in[T,T+1]\)，使两条水平边与所有零点的纵向距离至少为常数倍的 \(1/\log T\)。对两条水平边的右半段 \(1/2\le\Re s\le3/2\)，令 \(s_0=3/2+i\Im s\)。沿用\cref{n2:lem:dirichlet-conductor-local}的证明，把圆心改成 \(s_0\)，各半径都缩为原来的 \(4/5\)。外盘半径为 \(7/5\)，故盘内 \(\Re s\ge1/10\)，仍可用部分求和给出多项式上界。又有 \(|L(s_0,\chi)|\ge1/\zeta(3/2)\)，而最后估计对数导数的圆盘半径为一，恰可覆盖所需线段。于是
+ \[
+  \frac{L'}L(s,\chi)=
+       \sum_{|\rho-s_0|\le6/5}\frac1{s-\rho}+O_q(\log T).
+ \]
+ 这里有 \(O_q(\log T)\) 项，由高度的选法，每项为 \(O_q(\log T)\)。由 Stirling 公式，完成因子的对数导数为 \(O_q(\log T)\)。共轭特征的零点与原特征的零点关于实轴对称，同样的估计也适用于共轭特征。再用函数方程反射到左半段，两条水平边上就都有 \(\Lambda'/\Lambda=O_q((\log T)^2)\)，乘以 \(H\) 后积分趋于零。
+
+ 由 \(H(1-s)=H(s)\) 和函数方程，左侧竖边的积分经 \(s\mapsto1-s\) 后成为共轭特征在右侧竖边上由下而上的积分。使 \(T\) 趋于无穷便得
+ \[
+  D_\chi(\phi)=\frac1{2\pi i}\int_{(c)} H(s)
+   \left(\frac{\Lambda'}{\Lambda}(s,\chi)
+         +\frac{\Lambda'}{\Lambda}(s,\bar\chi)\right)\mathrm ds .
+ \]
+ 两个完成因子的对数导数都是
+ \[
+ \frac{\mathrm d}{\mathrm ds}\log\!\left[
+   (q/\pi)^{(s+a)/2}\Gamma\!\left(\frac{s+a}{2}\right)\right]
+ =\frac12\log\frac q\pi
+    +\frac12\frac{\Gamma'}{\Gamma}\!\left(\frac{s+a}{2}\right).
+ \]
+ 将这两项的积分线移到 \(\Re s=1/2\)，途中没有 Gamma 极点。令 \(s=\tfrac12+it\)，利用 \(h\) 的偶性把 \(t\) 与 \(-t\) 两处的值合并，就得到显式公式的第一行。至于 \(L'/L\) 的两项，在 \(\Re s=c\) 上可按 Euler 乘积展开为绝对收敛的级数，其中 \(n^{-s}\) 的系数分别是 \(-\Lambda(n)\chi(n)\) 和 \(-\Lambda(n)\overline{\chi(n)}\)。由于 \(\sum_{n\ge2}\Lambda(n)n^{-c}<\infty\)，且 \(H\) 在这条线上绝对可积，可以逐项积分。随后，将每个 \(H(s)n^{-s}\) 的积分线移到 \(\Re s=1/2\)，提出 \(n^{-1/2}\)，余下的积分为
+ \[
+ \frac1{2\pi}\int_{\mathbb R}h(t)e^{-it\log n}\,\mathrm dt
+       =\frac1R\widehat\phi(\log n/R).
+ \]
+
+ 式~\eqref{n2:eq:3304:explicit} 第一行的 \(\log q\) 部分经换元 \(u=tR/(2\pi)\)，正好等于 \(\int_{\mathbb R}\phi(u)\,\mathrm du\)。其余部分为 \(O_\phi(R^{-1})\)。事实上，Gamma 函数对数导数的宗量实部只有 \(1/4,3/4\) 两种，均远离极点。在有界区间上它有界，在其余部分用 Stirling 公式可得 \(O(\log(2+|t|))\)。换元后用 \(|\phi(u)|\log(2+|u|)\) 的可积性即可得到所需估计，而且对两种奇偶性一致。
+
+ 第二行中，\(\widehat\phi\) 的支撑只允许 \(2\le n\le q^\sigma<q\)。这些 \(n\) 全部是模 \(q\) 的可逆类，且均不同余于一。由特征正交关系，所有特征在 \(n\) 上的值之和为零。扣掉主特征的一项后，有 \(\sum_{\chi\ne\chi_0}\chi(n)=-1\)，共轭项也一样。因此第二行的族平均在绝对值下至多为
+ \[
+ \frac{2\|\widehat\phi\|_\infty}{(q-2)R}
+       \sum_{2\le n\le q^\sigma}\frac{\log n}{\sqrt n}
+       \ll_\phi q^{\sigma/2-1}.
+ \]
+ 合并两行便得结论。若扩大 Fourier 支撑，就可能出现 \(n\equiv1\bmod q\) 的项。此时 \(\chi(n)\) 的平均为一，这部分要另作估计。Hughes 与 Rudnick 的版本把支撑扩展到了 \([-2,2]\)\cite[作者稿定理~3.1]{Hughes-Rudnick-Low-Zeros}。
+\end{proof}
+
+\subsection{根数与强制中心零点}
+\label{n2:subsec:3304:02}
+
+若一族自对偶的完成函数在中心附近全纯，其函数方程可写成 \(\Lambda(\tfrac12+z)=\varepsilon\Lambda(\tfrac12-z)\)，其中 \(\varepsilon=\pm1\)。将两边在 \(z=0\) 展开，若首个非零系数对应 \(z^m\)，则 \(1=\varepsilon(-1)^m\)。所以根数为负的成员在中心至少有一个零点，且消失阶为奇数。根数为正时，消失阶可以为零，也可以是正偶数。若在计算一层密度前只选负根数成员，那么每个成员都已贡献至少一个中心零点。研究其余零点时，可以先逐个扣去由奇性保证的那一项 \(\phi(0)\)。
+
+\ProseParagraphBreak
+
+对于一般复特征 \(\chi\)，函数方程在中心两侧联系的是 \(\chi\) 与 \(\bar\chi\)。若 \(\varepsilon_\chi=e^{i\theta}\)，则 \(e^{-i\theta/2}\Lambda(\tfrac12,\chi)\) 为实数。因此函数方程要求中心值落在直线 \(e^{i\theta/2}\mathbb R\) 上，该直线上仍有非零值。模奇素数 \(q\) 的非主特征中恰有一个非平凡实特征，因为 \(\mathbb F_q^\times\) 为循环群，只有一个二阶特征。其余特征成共轭对。按全族所得的平均与专取二次特征所得的平均，取样的对象因而大不相同。
+
+\subsection{酉矩阵的本征角}
+\label{n2:subsec:3304:03}
+
+为什么把\cref{n2:prop:3304:unitary-density}的极限称为酉型？取服从 Haar 概率测度的酉矩阵 \(U\in\mathrm U(M)\)，把本征值写成 \(e^{i\theta_j}\)，其中 \(\theta_j\) 模 \(2\pi\) 取值。圆周长 \(2\pi\)，按重数共有 \(M\) 个本征角，用 \(2\pi/M\) 作为一个长度单位。为了让零角附近的测试权可沿整个圆周使用，将其周期化为
+ \[
+ H_M(\theta)=\sum_{k\in\mathbb Z}
+       \phi\!\left(\frac{M(\theta+2\pi k)}{2\pi}\right).
+ \]
+ 对任何实数 \(t\)，矩阵 \(e^{it}U\) 与 \(U\) 同分布，全部本征角一同平移 \(t\)。因此 \(\sum_j H_M(\theta_j+t)\) 的期望与 \(t\) 无关。再对 \(t\) 在 \([0,2\pi]\) 上取平均，借助 \(H_M\) 的周期性便得
+ \[
+ \mathbb E\sum_{j=1}^{M}H_M(\theta_j)
+    =\frac{M}{2\pi}\int_0^{2\pi}H_M(\theta)\,\mathrm d\theta
+    =\int_{\mathbb R}\phi(u)\,\mathrm du .
+ \]
+ 最后一步将各个平移区间拼成实线，交换求和与积分由 \(\phi\) 的绝对可积性保证。这个等式对每个 \(M\) 都成立，亦见 \cite[作者稿定理~6.1]{Hughes-Rudnick-Low-Zeros}。数论一侧是在给定 Fourier 支撑并让导子趋于无穷时得到同一极限。要比较相邻零点的间距或同一个成员中两个不同零点之间的相关性，还须计算涉及多个零点的统计量。
+
+\ProseParagraphBreak
+
+对称条件也会在矩阵侧留下固定的本征值。例如实特殊正交群 \(\mathrm{SO}(2m+1)\) 的非实本征值成共轭对，且每一对的乘积为一。行列式为一使本征值 \(-1\) 的重数为偶数，总维数为奇数便使 \(+1\) 至少出现一次。它在本征角零处的贡献可与负根数自对偶族的强制中心零点相比较。对于保持交错形式的酉辛群，本征值也按逆元配对，但各个二维平面上取适当的成对角度 \(\theta,-\theta\) 就能避免零角。区分这些模型还要看强制零点之外的分布，仅按根数分类不决定整个族的零点规律。
+
+\subsection{中心值计算的严格误差界}
+\label{n2:subsec:3304:04}
+
+数值计算若要将某个中心值计为非零，误差须小于近似值的模。对模素数的非主 Dirichlet 特征，周期性本身就可以给出一个容易复算的余项界。记 \(A_\chi(x)=\sum_{n\le x}\chi(n)\)，令 \(B=\max_{0\le j<q}|A_\chi(j)|\)。完整周期的和为零，故 \(|A_\chi(x)|\le B\) 对所有 \(x\) 成立。取 \(M\) 为 \(q\) 的正倍数，使 \(A_\chi(M)=0\)。按\cref{n2:prop:dirichlet-nonprincipal-tail}分部求和，在中心点有
+\begin{equation}\label{n2:eq:3304:period-tail}
+ \left|L(\tfrac12,\chi)-\sum_{n\le M}\frac{\chi(n)}{\sqrt n}\right|
+ =\left|\frac12\int_M^\infty A_\chi(x)x^{-3/2}\,\mathrm dx\right|
+ \le\frac{B}{\sqrt M}.
+\end{equation}
+若有限和的数值还带有经过验证的舍入误差 \(b\)，以所得数值为圆心、以 \(b+B/\sqrt M\) 为半径画闭圆盘。圆盘不含原点即可判定非零。圆盘含原点时，现有精度仍可与零值相容。
+
+\begin{example}\label{n2:exm:3304:quartic-certificate}
+ 再看章首模 \(5\) 的四次特征 \(\chi(2)=i\)。这次只计算前 \(20\) 项的和 \(S_{20}\)，用上式估计余项，不再考察后面各组的实部符号。特征在一个周期上依次取 \(1,i,-i,-1,0\)，相应的部分和是 \(1,1+i,1,0,0\)，故 \(B=\sqrt2\)。取 \(M=20\)，中心值就在以 \(S_{20}\) 为圆心、以 \(1/\sqrt{10}\) 为半径的闭圆盘内。由前四个周期算得
+ \[
+  \Re S_{20}=\frac12+\sum_{j=1}^3
+      \left(\frac1{\sqrt{5j+1}}-\frac1{\sqrt{5j+4}}\right)>\frac12 .
+ \]
+ 圆盘中每个点的实部都大于 \(1/2-1/\sqrt{10}\)。特别地，
+ \[
+ \Re L(\tfrac12,\chi)>\frac12-\frac{1}{\sqrt{10}}>\frac16 .
+ \]
+ 最后一步只用到 \(10>9\)，无需将平方根舍入。这个界比章首直接利用所有周期的符号所得的界弱，但它还同时控制了中心值的虚部与 \(\Im S_{20}\) 之差。对 \(\bar\chi\) 取共轭，便得关于实轴对称的圆盘。
+\end{example}
+
+在权二新形式的计算中，还会遇到沿闭路积分所得的周期。层十一的例子中，式~\eqref{n2:eq:2605:period} 已用模符号证明闭路周期 \(I_f(A)=5L(f,1)\)，这里采用经典归一化，中心点在 \(s=1\)。即使只算出几位小数，整数因子 \(5\) 仍由模符号等式精确确定。一般地，若已从代数计算得知某个实周期比值属于 \(D^{-1}\mathbb Z\)，其中 \(D\) 是已知正整数，那么包住这个比值的闭区间只要长度小于 \(1/D\)，就至多含有一个候选值。此时含有零的区间也能用来证明比值等于零。
+
+ \ProseParagraphBreak
+
+ 对本原非主特征 \(\chi\)，函数方程在临界线上将完成函数联系到它的复共轭。若根数为 \(e^{i\theta}\)，则 \(e^{-i\theta/2}\Lambda(1/2+it,\chi)\) 在实轴上取实值。若能证明它在两个高度处异号，就知道其间至少有一个临界线上的零点。要检查给定高度区间内的零点是否已经找全，可取上下边的高度恰为区间两端、左右边包住临界带的矩形，并验证边界无零点。对整函数 \(\Lambda(s,\chi)\) 用辐角原理可得矩形内零点的总重数。若在给定区间内找到的互不相交的变号区间个数恰好等于这个总重数，便已找全零点，且每个变号区间内恰有一个简单零点。
+
+\subsection{有限样本的误差界}
+\label{n2:subsec:3304:05}
+
+假设一个有限族有 \(H\) 个成员，已经用误差界证明其中 \(u\) 个的中心值非零，用函数方程或其他精确等式证明另有 \(v\) 个为零。则该有限族中的非零比例位于
+\[
+ \frac{u}{H}\ \le\
+ \frac{\#\{f:L(\tfrac12,f)\ne0\}}{H}\
+ \le\ 1-\frac{v}{H}.
+\]
+ 例如模 \(5\) 的三个非主特征中，上一例的两个共轭圆盘已经证明两个中心值非零。仅凭这次计算，所求比例就落在 \([2/3,1]\) 内。两个值互为共轭，模严格相等，因而不能当作两次独立随机观测来估计方差。将尚未判定的成员从分母中删去，同样会改变所求比例。
+
+\ProseParagraphBreak
+
+一层密度还会受选取权重的影响。若对每个成员计算统计值时，所得近似值与真值之差的模至多为 \(\delta_\chi\)，则等权平均的误差至多为 \((q-2)^{-1}\sum_{\chi\ne\chi_0}\delta_\chi\)，这由三角不等式直接得到。少数成员若有很多极低零点，它们的 \(D_\chi(\phi)\) 可以显著大于其余成员，删去这些成员需要另外估计被删项的总贡献。有限样本因此可以检验给定导子、给定精度下的数值；从这些样本走到所有大素数的结论，则需像上面的特征正交估计那样，求出随导子变化的误差。

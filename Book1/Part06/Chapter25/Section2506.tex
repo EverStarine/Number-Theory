@@ -1,0 +1,148 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 25.6* 密码学的算术结构
+% 纲要位置：数论计划纲要.md，第 1215 行。
+
+\OptionalSection{密码学的算术结构}{n1:sec:2506}
+
+设有一个阶为 \(\ell\) 的循环群，生成元为 \(g\)。给定指数 \(a\)，通过反复平方就能计算 \(g^a\)。反过来，若已知 \(g\) 与 \(g^a\)，怎样求出 \(a\bmod\ell\)？
+
+\ProseParagraphBreak
+
+\hyperref[n1:sec:2505]{前一节}也遇到了类似的问题。由两个整数可以直接乘出 \(N\)，只给出合数 \(N\) 时，找一个真因子就要另想办法。下面先核对几种密码构造所用的恒等式，再把反求指数、反求模幂原像等任务表述为计算问题。讨论其困难性时，还要规定输入怎样抽取、用什么计算模型。
+
+% 纲要位置：数论计划纲要.md，第 1217 行。
+\subsection{RSA 置换}
+\label{n1:subsec:2506:01}
+
+设 \(p,q\) 是不同的奇素数，\(N=pq\)。\cref{n1:def:carmichael-function}中的单位群指数在此为 \(\lambda(N)=\operatorname{lcm}(p-1,q-1)\)。取与 \(\lambda(N)\) 互素的正整数 \(e\)。扩展 Euclid 算法给出正整数 \(d\)，使 \(ed\equiv1\pmod{\lambda(N)}\)。\term[RSA]{RSA 置换}[RSA permutation]用 \(x\mapsto x^e\) 作正向映射，用 \(y\mapsto y^d\) 作逆向映射，两个映射都在环 \(\mathbb Z/N\mathbb Z\) 上取值。\footnote{RSA 取名于三位提出者的姓氏首字母。罗纳德·里维斯特（Ronald Linn Rivest，1947 年生）、阿迪·沙米尔（Adi Shamir，1952 年生）和伦纳德·阿德尔曼（Leonard Max Adleman，1945 年生）共同提出了基于合数模幂的公钥构造。}
+
+\begin{proposition}\label{n1:prop:rsa-all-residues}
+	设 \(N=pq\)，其中 \(p,q\) 是不同奇素数。对正整数 \(e,d\)，恒等式 \(x^{ed}=x\) 对所有 \(x\in\mathbb Z/N\mathbb Z\) 成立，当且仅当 \(\operatorname{lcm}(p-1,q-1)\mid ed-1\)。
+\end{proposition}
+\begin{proof}
+	先设所述整除条件成立。在模 \(p\) 的分量上，若 \(x=0\)，因 \(ed>0\) 而有 \(x^{ed}=0\)。若 \(x\ne0\)，则由 \(p-1\mid ed-1\) 和 Fermat 小定理得 \(x^{ed-1}=1\)。所以对每个 \(x\) 都有 \(x^{ed}\equiv x\pmod p\)。模 \(q\) 同理，合用\cref{n1:thm:integer-crt}便得模 \(N\) 的恒等式。
+
+	反过来，将恒等式约化到 \(\mathbb F_p\)。每个模 \(p\) 的剩余类都能从模 \(N\) 的剩余类约化得到，故可取 \(x\bmod p\) 为 \(\mathbb F_p^\times\) 的生成元（\cref{n1:thm:finite-field-subgroup-cyclic}）。由 \(x^{ed-1}=1\) 得 \(p-1\mid ed-1\)。对 \(q\) 的生成元作同样的代入，可得 \(q-1\mid ed-1\)，从而两数的最小公倍数也整除 \(ed-1\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:rsa-nonunit-55}
+	取 \(p=5,q=11\)，则 \(N=55\)，\(\lambda(N)=20\)。令 \(e=3,d=7\)，有 \(ed=21\)。对消息 \(15\)，正向映射给出 \(15^3\equiv20\pmod{55}\)。模 \(5\) 的分量在两次取幂中一直为零。模 \(11\) 有 \(20\equiv9\)，\(9^2\equiv4\)，\(9^4\equiv5\)，故 \(9^7\equiv5\cdot4\cdot9\equiv4\)。模 \(55\) 同时满足模 \(5\) 为零且模 \(11\) 为 \(4\) 的剩余类正是 \(15\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1218 行。
+\subsection{Diffie–Hellman 问题}
+\label{n1:subsec:2506:02}
+
+设 \(G=\langle g\rangle\) 是已知素数阶 \(\ell\) 的循环群，指数取在 \(\mathbb Z/\ell\mathbb Z\)。给定 \(A=g^a\)，求唯一的 \(a\bmod\ell\)，称为\term[lisanduishuwenti]{离散对数问题}[discrete logarithm problem]，简记 DLP。给定 \(A=g^a,B=g^b\)，求群元素 \(g^{ab}\)，称为\term[jisuanxingDiffieHellman]{计算型 Diffie--Hellman 问题}[computational Diffie--Hellman problem]，简记 CDH。其算术根据是
+\[
+ A^b=(g^a)^b=g^{ab}=(g^b)^a=B^a.
+\]
+因此知道 \(a\) 的一方只需 \(B\)，知道 \(b\) 的一方只需 \(A\)，就能得到同一元素。\footnote{惠特菲尔德·迪菲（Whitfield Diffie，1944 年生）与马丁·赫尔曼（Martin Edward Hellman，1945 年生）在公钥密码学的早期工作中提出了这种密钥交换方法。}
+
+\ProseParagraphBreak
+
+若只要求判断第三个元素 \(C\) 是否等于 \(g^{ab}\)，还需说明 \(C\) 怎样给出。密码学中的\term[pandingxingDiffieHellman]{判定型 Diffie--Hellman 问题}[decisional Diffie--Hellman problem]（DDH）通常要求区分两种分布
+\[
+ (g^a,g^b,g^{ab})\qquad\text{与}\qquad (g^a,g^b,g^c),
+\]
+其中 \(a,b,c\) 独立均匀地取自 \(\mathbb Z/\ell\mathbb Z\)。如果能求离散对数，就可先由 \(A=g^a\) 求出 \(a\)，再算 \(B^a=g^{ab}\)，从而解 CDH。如果已有总能答对的 CDH 求解程序，只需将它给出的 \(g^{ab}\) 与第三个元素比较。在第一种分布下比较必相等。在第二种分布下，固定 \(a,b\) 后，随机指数 \(c\) 只有一个值使两者相等，概率为 \(1/\ell\)。
+
+\begin{example}\label{n1:exm:diffie-hellman-23}
+	在 \(\mathbb F_{23}^{\times}\) 中有 \(2^{11}=2048\equiv1\)，而 \(2\ne1\)，故 \(g=2\) 的阶为 \(11\)。取 \(a=3,b=4\)，得 \(A=8,B=16\)。共享元素为 \(2^{12}\equiv2\)。这里 CDH 的答案是 \(\mathbb F_{23}^{\times}\) 中的 \(2\)，而 \(A\) 的离散对数则是模 \(11\) 的类 \(3\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1219 行。
+% 纲要条目：椭圆曲线与格上的计算问题
+\subsection{椭圆曲线与格上的计算问题}
+\label{n1:subsec:2506:03}
+
+设 \(p>3\) 是素数，在 \(\mathbb F_p\) 取 \(E\) 为曲线 \(y^2=x^3+Ax+B\) 的光滑射影模型，其中 \(4A^3+27B^2\ne0\)。它的仿射点连同无穷远点 \(O\) 组成群 \(E(\mathbb F_p)\)。可以从除子类群得到这个群律。
+
+\ProseParagraphBreak
+
+右边三次式无重根，故\cref{n1:exm:rr-elliptic-five}中用微分 \(\mathrm dx/(2y)\) 得到亏格一的计算在这里同样适用。对任一一次除子 \(D\)，典范除子减去 \(D\) 的次数为 \(-1\)，故由\cref{n1:thm:function-field-riemann-roch}，\(L(D)\) 恰为一维。任何与 \(D\) 同类的有效除子都可写成 \(D+(f)\)，其中 \(f\in L(D)\) 非零。由于 \(L(D)\) 一维，这些函数只差非零常数，故这个除子类恰有一个有效代表。一个有效一次除子就是一个有理点。无穷远点 \(O\) 也是有理点，减去或加上 \(O\) 可以在一次与零次除子类之间往返。于是 \(P\mapsto[P-O]\) 是到零次除子类群的双射，类群的加法使这些点构成以 \(O\) 为零元的交换群。
+
+\ProseParagraphBreak
+
+若一条非竖直直线交曲线于有理点 \(P,Q,R\)（按重数计），则它的仿射一次方程在曲线上的除子为 \(P+Q+R-3O\)，因为 \(x,y\) 在 \(O\) 的极点阶分别为二、三。因此三个点在群里的和为 \(O\)。竖直直线给出 \((x,y)\) 与 \((x,-y)\) 互为负元。
+
+\ProseParagraphBreak
+
+设 \(P=(x_1,y_1)\)、\(Q=(x_2,y_2)\)，两点重合时取切线，否则取过两点的割线。若这条直线不竖直，将它的方程 \(y=mx+b\) 代入曲线方程，所得首一三次式 \(x^3+Ax+B-(mx+b)^2\) 的三个根之和为 \(m^2\)。于是 \(P+Q=-R\) 的坐标是
+\[
+ x_3=m^2-x_1-x_2,\qquad y_3=m(x_1-x_3)-y_1 .
+\]
+求倍点时，若 \(y_1\ne0\)，隐式求导得 \(m=(3x_1^2+A)/(2y_1)\)。若 \(y_1=0\)，切线竖直，此时 \([2]P=O\)。
+
+\ProseParagraphBreak
+
+若点 \(P\) 的阶为素数 \(\ell\)，倍点 \([a]P\) 只依赖于 \(a\bmod\ell\)。把前面循环群的乘法记号换成加法记号，群元素 \(g^a\) 变为 \([a]P\)，共享元素变为 \([a]([b]P)=[ab]P\)。实际指定输入时，曲线、基域、基点和子群的阶都属于问题的数据。
+
+\begin{example}\label{n1:exm:curve-group-17}
+	在 \(\mathbb F_{17}\) 上取 \(y^2=x^3+2x+2\)，则 \(4\cdot2^3+27\cdot2^2\equiv4\ne0\)。将 \(1,\ldots,8\) 各自平方，得到全部非零平方 \(1,4,9,16,8,2,15,13\)。再将 \(x=0,\ldots,16\) 代入，右端为非零平方的 \(x\) 恰为 \(0,3,5,6,7,9,10,13,16\)，没有使右端为零的 \(x\)。故共有 \(18\) 个仿射点，加上 \(O\) 得到素数阶 \(19\) 的群。取 \(P=(5,1)\)，切线斜率为 \((3\cdot5^2+2)/2\equiv13\)，从而 \([2]P\) 的横坐标为 \(13^2-2\cdot5\equiv6\)，纵坐标为 \(13(5-6)-1\equiv3\)。因此 \((6,3)\) 相对于 \(P\) 的离散对数是 \(2\bmod19\)。
+\end{example}
+
+对格而言，求解条件还可以涉及向量的长度。设 \(n\ge1\)，\(B\in M_n(\mathbb Z)\) 非奇异，\(\Lambda=B\mathbb Z^n\subset\mathbb R^n\)，取欧氏范数。\term[zuiduanxiangliangwenti]{最短向量问题}[shortest vector problem]要求给出一个非零 \(v\in\Lambda\)，使 \(\lVert v\rVert\) 最小。\term[zuijinxiangliangwenti]{最近向量问题}[closest vector problem]还给定 \(t\in\mathbb Q^n\)，要求给出使 \(\lVert t-v\rVert\) 最小的 \(v\in\Lambda\)。若容许所得长度至多为最优值的 \(\gamma\) 倍，就须把近似因子 \(\gamma\ge1\) 也列入题设。把 \(B\) 换成 \(BU\)，其中 \(U\in\mathrm{GL}_n(\mathbb Z)\)，仍给出同一个格，因为 \(U\) 和 \(U^{-1}\) 都保持 \(\mathbb Z^n\)。
+
+\begin{example}\label{n1:exm:congruence-lattice-5}
+	整数解集 \(\Lambda=\{(u,v):u+2v\equiv0\pmod5\}\) 有基 \((5,0),(-2,1)\)，因为每个解唯一写成 \((5k-2v,v)\)。恒等式
+	\[
+	 (u+2v)^2+(2u-v)^2=5(u^2+v^2)
+	\]
+	的左边两项都能被 \(25\) 整除，因为 \(u+2v\equiv0\pmod5\)，且 \(2u-v\equiv2(u+2v)\equiv0\pmod5\)。故 \(5\mid u^2+v^2\)，每个非零格向量的平方长度至少为 \(5\)。\((-2,1)\) 达到此界。同余条件确定了格，最短向量的判定还用到了欧氏长度。\secref{n1:sec:2601}将给出从任意二维基出发求最短向量的约化方法。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1220 行。
+\subsection{计算归约与困难性假设}
+\label{n1:subsec:2506:04}
+
+比较两个计算问题 \(A,B\) 时，若有一个确定性算法可以调用 \(B\) 的求解程序，把每次调用记作一步，在输入位数的多项式时间内完成 \(A\)，就称 \(A\) 可在多项式时间内\term[duoxiangshishijianguiyue]{归约}[reduction]到 \(B\)。写出每次调用的输入也要计入运行时间，因而这些输入的长度也有多项式界。若 \(B\) 有确定性多项式时间算法，把它代入各次调用后，解 \(A\) 的总时间仍是多项式。因此，用一个问题的困难性推出另一个问题的困难性时，必须核对归约的方向。若求解程序只以一定概率成功，则还须估计调用后的成功率，并说明产生的各个输入服从哪一种分布。
+
+\ProseParagraphBreak
+
+例如，要对给定的 \(N=pq,e\) 求 RSA 幂映射的逆，可以调用一个分解程序。程序给出 \(p,q\) 后，先算 \(\lambda(N)\)，再由扩展 Euclid 算法求 \(d\)，最后以 \(d\) 为指数作模幂。因此 RSA 求逆可归约到整数分解。反过来，已知一个能返回 \(e\) 次根的程序时，这个论证还没有给出怎样从根求出因子。
+
+\ProseParagraphBreak
+
+密码学的困难性假设须指定随参数 \(k\) 增长的一族群或模数、实例产生方法和允许使用的算法。以 DDH 为例，区分算法的优势取为它在两种分布上的接受概率之差的绝对值，概率也包括算法自身的随机选择。称非负函数 \(\epsilon(k)\) 可忽略，如果对每个正整数 \(j\)，充分大的 \(k\) 都有 \(\epsilon(k)<k^{-j}\)。相应的经典 DDH 假设断言，对该群族和指定抽样方式，每个经典概率多项式时间算法的优势都可忽略。计算时间也须约定单位。例如反复平方需要 \(O(\log e)\) 次群运算，计算模 \(N\) 幂的位运算次数还要计入在 \(\lceil\log_2 N\rceil\) 位整数上乘法和取余的成本。
+
+% 纲要位置：数论计划纲要.md，第 1221 行。
+\subsection{Shor 算法}
+\label{n1:subsec:2506:05}
+
+在量子线路模型中，运算在基态的叠加上作可逆变换，测量结果按振幅绝对值的平方取样。设 \(N>1\) 是奇数，\(\gcd(a,N)=1\)，则 \(x\mapsto a^x\bmod N\) 的最小正周期就是 \(a\) 在 \((\mathbb Z/N\mathbb Z)^\times\) 中的阶 \(r\)。Shor 的量子算法\footnote{彼得·秀尔（Peter Williston Shor，1959 年生），美国数学家，研究量子算法与量子纠错。}在叠加态上计算这个函数，再作量子 Fourier 变换。取满足 \(N^2<Q<2N^2\) 的 \(2\) 的幂 \(Q\) 作为变换长度，将测得的频率写成 \(c/Q\)，其中 \(0\le c<Q\)。在一部分测量结果中，某个 \(s/r\) 满足 \(\lvert c/Q-s/r\rvert\le 1/(2Q)\)。
+
+\ProseParagraphBreak
+
+将 \(s/r\) 约成既约分数 \(b/d\)。因 \(d\le r<N\)，有 \(\lvert c/Q-b/d\rvert<1/(2d^2)\)。分母小于 \(N\) 的两个不同既约分数之差的绝对值大于 \(1/N^2\)，因此至多有一个分母小于 \(N\) 的既约分数与 \(c/Q\) 的距离不超过 \(1/(2Q)\)。要找出这个分数，只须逐一检查 \(c/Q\) 的有限连分数给出的渐近分数，见\cite[预印本第~5~节，式~(5.13)及其后]{Shor-QuantumAlgorithms}。
+
+\ProseParagraphBreak
+
+这里用到了\cref{n1:thm:cf-legendre}的有理数情形。令 \(\alpha=c/Q\)，取最后一个分母 \(q_j\le d\) 的渐近分数 \(p_j/q_j\)。若它已是末项，\(\lvert q_j\alpha-p_j\rvert=0\)。否则沿用\cref{n1:thm:cf-best-second}的证明，即使下一项是末项、误差为零，仍有 \(\lvert q_j\alpha-p_j\rvert\le\lvert d\alpha-b\rvert\)。于是
+\[
+ |bq_j-dp_j|\le 2d\,|d\alpha-b|<1 ,
+\]
+故 \(b/d=p_j/q_j\)。若 \(\gcd(s,r)=1\)，所得分母就是 \(r\)。若 \(\gcd(s,r)>1\)，所得分母是 \(r\) 的一个小于 \(r\) 的正约数，可能等于 \(1\)。
+
+\begin{proposition}\label{n1:prop:even-order-factor}
+	设 \(N>1\) 为奇数，\(a\) 与 \(N\) 互素且模 \(N\) 的阶为偶数 \(r\)。若 \(a^{r/2}\not\equiv-1\pmod N\)，则 \(\gcd(a^{r/2}-1,N)\) 与 \(\gcd(a^{r/2}+1,N)\) 都是 \(N\) 的真因子。
+\end{proposition}
+\begin{proof}
+	置 \(X=a^{r/2}\)。有 \(X^2\equiv1\pmod N\)，而 \(X\not\equiv1\pmod N\)，否则正整数 \(r/2\) 就是一个更小的周期。题设又排除了 \(-1\)，故取 \(Y=1\) 应用\cref{n1:prop:factor-square-congruence}即得。
+\end{proof}
+
+Shor 的定理给出量子线路模型下整数分解以及素域乘法群中离散对数的有界错误多项式时间算法。这里时间以输入的二进制长度计，成功概率可通过重复提高。分解中的随机选底、周期恢复成功率以及离散对数所用的二维 Fourier 取样见\cite[预印本第~5、6~节]{Shor-QuantumAlgorithms}。\cref{n1:prop:even-order-factor}只需要一个已经求得的阶，属于经典的整数算术。量子步骤用来获得周期。
+
+% 纲要位置：数论计划纲要.md，第 1222 行。
+\subsection{加密构造的正确性与安全性}
+\label{n1:subsec:2506:06}
+
+设一套加密构造的密钥生成程序给出公开参数 \(P\) 和秘密参数 \(S\)，加密消息 \(m\) 时使用随机数 \(\omega\)。其完全正确性要求对可能生成的密钥、允许的消息及随机数都有
+\[
+ \operatorname{Dec}_S(\operatorname{Enc}_P(m;\omega))=m.
+\]
+安全性还取决于观察者能看到什么、要判定什么。例如，在生成密钥之前先固定两条允许的等长消息 \(m_0,m_1\)。生成密钥后独立均匀地选取 \(b\in\{0,1\}\)，让观察者根据两条消息、公开参数和 \(m_b\) 的密文猜测 \(b\)。一种安全性要求是，对每个概率多项式时间的观察者，都有一个可忽略函数 \(\epsilon(k)\)，使它对任意这样的消息对猜中 \(b\) 的概率至多为 \(1/2+\epsilon(k)\)。概率取自密钥生成、\(b\) 的选取、加密的随机数和观察者自己的随机选择。允许观察者在看到公开参数后再选择两条消息，就得到要求更强的实验。
+
+\ProseParagraphBreak
+
+设允许的消息中有两条不同的等长消息，令加密和解密都为恒等映射。正确性等式处处成立，而只要 \(m_0\ne m_1\)，观察者从输出便可确定 \(b\)，成功概率为 \(1\)。同理，\cref{n1:prop:rsa-all-residues}证明了幂映射具有给定的逆，Diffie--Hellman 恒等式证明了两个群运算给出同一结果。若要从某个困难性假设推出加密构造的安全性，还须规定具体的安全实验，并说明如何利用能在实验中取得显著优势的观察者求解那个困难问题。

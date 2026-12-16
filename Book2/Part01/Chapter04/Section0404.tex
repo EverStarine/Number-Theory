@@ -1,0 +1,164 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 4.4 \(\zeta\) 函数的整数特殊值
+% 纲要位置：数论计划纲要.md，第 1458 行。
+
+\section{\texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的整数特殊值}
+\label{n2:sec:0404}
+
+章首的指数加权和含有常数项 \(-1/12\)。若通过 Mellin 反演计算，这一项来自 \(\zeta(-1)\)。怎样系统地求 \(\zeta\) 在非正整数处的值？可以从同一个指数权出发，先把由几何级数得到的 \(1/(e^t-1)\) 在 \(t=0\) 附近展开。
+
+\ProseParagraphBreak
+
+乘上 \(t\) 后，\(t/(e^t-1)\) 在 \(t=0\) 附近的展开系数恰好是 Bernoulli 数除以相应阶乘。这些系数进入 Mellin 积分后，可以算出非正整数处的 \(\zeta\) 值。正偶整数处的级数本来就收敛，可以换个办法，用 Bernoulli 多项式的 Fourier 展开把它求和。
+
+% 纲要位置：数论计划纲要.md，第 1460 行。
+\subsection{Bernoulli 多项式与幂和公式}
+\label{n2:subsec:0404:01}
+
+记 \(B_m(x)\) 为\cref{n2:def:bernoulli-recursion}中的多项式，\(B_m=B_m(0)\)。先作形式幂级数运算。考虑级数 \(\sum_{m\ge0} B_m(x)t^m/m!\)。由 \(B_m'=mB_{m-1}\)（\(m\ge1\)）可知，逐项对 \(x\) 求导就等于将整个级数乘以 \(t\)。这个关系可以用 \(e^{xt}\) 实现，余下只需由零均值条件确定一个与 \(x\) 无关的因子。
+
+\begin{proposition}\label{n2:prop:bernoulli-power-sums}
+    对 \(x\in\mathbb R\) 和 \(\lvert t\rvert<2\pi\)，有
+    \begin{equation}\label{n2:eq:bernoulli-generating-function}
+        \frac{t e^{xt}}{e^t-1}=\sum_{m=0}^{\infty}B_m(x)\frac{t^m}{m!},
+    \end{equation}
+    其中左边在 \(t=0\) 取极限值 \(1\)。若 \(k\ge0,\ N\ge1\) 为整数，则
+    \begin{equation}\label{n2:eq:bernoulli-power-sum}
+        \sum_{a=0}^{N-1}a^k=\frac{B_{k+1}(N)-B_{k+1}}{k+1}.
+    \end{equation}
+    当 \(k=0\) 时，求和中的常数多项式 \(x^0\) 在 \(a=0\) 也取值 \(1\)。
+\end{proposition}
+\begin{proof}
+    记式\eqref{n2:eq:bernoulli-generating-function}左边为 \(G(x,t)\)。除原点外，\(e^t-1\) 的零点恰为 \(2\pi i\) 的非零整数倍，所以消去 \(t=0\) 的可去奇点后，\(G(x,t)\) 在所给圆盘内可展成幂级数。将 \(e^{xt}\) 与 \(t/(e^t-1)\) 的展开相乘，可见 \(t^m/m!\) 的系数 \(P_m(x)\) 是多项式，且 \(P_0=1\)。从 \(\partial_x G=tG\) 得 \(P'_m=mP_{m-1}\)，从 \(\int_0^1G(x,t)\,\mathrm dx=1\) 得 \(\int_0^1P_m(x)\,\mathrm dx=0\)（\(m\ge1\)）。这里对 \(x\) 求导和积分都可逐项进行，因为在任意 \(|t|\le r<2\pi\)、\(0\le x\le1\) 上，\(e^{xt}\) 的幂级数及其对 \(x\) 的导数级数、\(t/(e^t-1)\) 的幂级数都绝对一致收敛。这两个条件依次唯一确定各阶多项式，故 \(P_m=B_m\)。
+
+    又 \(G(x+1,t)-G(x,t)=te^{xt}\)。比较 \(t^{k+1}/(k+1)!\) 的系数，得到
+    \begin{equation}\label{n2:eq:bernoulli-finite-difference}
+        B_{k+1}(x+1)-B_{k+1}(x)=(k+1)x^k.
+    \end{equation}
+    让 \(x\) 依次取 \(0,\ldots,N-1\)，相加即得式\eqref{n2:eq:bernoulli-power-sum}。
+\end{proof}
+
+在 \(x=0\) 处，差分式对 \(k\ge1\) 给出 \(B_{k+1}(1)=B_{k+1}(0)\)，对 \(k=0\) 却给出 \(B_1(1)-B_1(0)=1\)。下面计算非正整数处的特殊值时，若把 \(\zeta(1-k)\) 统一写成 \(-B_k(1)/k\)，这个端点差正好给出 \(k=1\) 时的值 \(-1/2\)。
+
+\begin{example}\label{n2:exm:bernoulli-square-sum}
+    要算平方和，可以先求 \(B_3(x)\)，再用差分式求和。将 \(G(0,t)\) 乘以 \(e^t-1\) 得到 \(t\)。比较 \(t^{m+1}\) 的系数，对 \(m\ge1\) 得 \(\sum_{j=0}^{m}\binom{m+1}{j}B_j=0\)。从 \(B_0=1\) 出发，依次得到 \(B_1=-1/2,\ B_2=1/6,\ B_3=0,\ B_4=-1/30\)。例如取 \(m=4\)，等式为 \(1-5/2+10/6+5B_4=0\)。用 \(G(x,t)=e^{xt}G(0,t)\) 求出三次项的系数，再用式\eqref{n2:eq:bernoulli-power-sum}，得
+    \[
+        B_3(x)=x^3-\tfrac32x^2+\tfrac12x,\qquad
+        \sum_{a=0}^{N-1}a^2=\frac{N(N-1)(2N-1)}{6}.
+    \]
+    取 \(N=4\)，右边为 \(14=0^2+1^2+2^2+3^2\)。
+\end{example}
+
+Bernoulli 数的生成函数和幂和公式也见\cite[式~(24.2.1)、(24.4.7)]{DLMF-Bernoulli}。
+
+% 纲要位置：数论计划纲要.md，第 1461 行。
+\subsection{非正整数处的值}
+\label{n2:subsec:0404:02}
+
+在 \(\Re s>1\) 时，函数 \(1/(e^t-1)=\sum_{n\ge1}e^{-nt}\) 的 Mellin 变换为 \(\Gamma(s)\zeta(s)\)。将 \(t=0\) 附近的 Laurent 展开的前几项分别积分后，每项 \(t^{j-1}\) 都给出一个分母 \(s+j-1\)，余项则在更靠左的半平面收敛。因此，所求的特殊值可以通过比较乘积 \(\Gamma(s)\zeta(s)\) 和 \(\Gamma(s)\) 在非正整数处的留数来得到。
+
+\begin{theorem}\label{n2:thm:zeta-nonpositive-integer-values}
+    取 \(B_j=B_j(0)\)，其中 \(B_j(x)\) 是第 \(j\) 个 Bernoulli 多项式。对整数 \(n\ge0\)，有
+    \begin{equation}\label{n2:eq:zeta-nonpositive-values}
+        \zeta(-n)=\frac{(-1)^n B_{n+1}}{n+1}=-\frac{B_{n+1}(1)}{n+1}.
+    \end{equation}
+    特别地，\(\zeta(0)=-1/2\)。对于整数 \(m\ge1\)，有 \(\zeta(1-2m)=-B_{2m}/(2m)\) 和 \(\zeta(-2m)=0\)。
+\end{theorem}
+\begin{proof}
+    设 \(\sigma=\Re s>1\)。换元 \(u=nt\) 给出 \(\int_0^\infty e^{-nt}t^{s-1}\,\mathrm dt=n^{-s}\Gamma(s)\)。绝对值积分的和为 \(\Gamma(\sigma)\sum_{n\ge1}n^{-\sigma}<\infty\)，故逐项积分得
+    \[
+        \Gamma(s)\zeta(s)=\int_0^\infty \frac{t^{s-1}}{e^t-1}\,\mathrm dt.
+    \]
+    从 \(1\) 到无穷的积分随着 \(s\) 全纯变化，因为指数衰减控制每个紧集上的被积函数及其 \(s\) 导数。给定整数 \(M\ge1\)，在 \(0<t\le1\) 写成
+    \[
+        \frac1{e^t-1}=\sum_{j=0}^{M}\frac{B_j}{j!}t^{j-1}+R_M(t),
+        \qquad R_M(t)=O_M(t^M).
+    \]
+    余项的 Mellin 积分 \(\int_0^1R_M(t)t^{s-1}\,\mathrm dt\) 在 \(\Re s>-M\) 全纯，因为在任一紧子集上可取 \(\delta>0\) 使 \(\Re s\ge-M+\delta\)，这时被积函数的模为 \(O_M(t^{-1+\delta})\)。其余各项积分之和为 \(\sum_{j=0}^{M} B_j/(j!(s+j-1))\)。将这个有限和、余项积分和从 \(1\) 到无穷的积分相加，就在该半平面给出 \(\Gamma(s)\zeta(s)\) 的亚纯延拓。
+
+    取 \(M\ge n+1\)。在 \(s=-n\) 处，\((s+n)\Gamma(s)\zeta(s)\) 的极限为 \(B_{n+1}/(n+1)!\)，其中 \(B_{n+1}=0\) 时极限也为零。由\cref{n2:thm:gamma-reflection}，\((s+n)\Gamma(s)\) 的极限为 \((-1)^n/n!\)。用第一个极限除以第二个，得 \(\zeta(-n)=(-1)^n B_{n+1}/(n+1)\)。再用 \(B_{n+1}(1)=(-1)^{n+1}B_{n+1}\) 得到端点形式。
+\end{proof}
+
+\begin{example}\label{n2:exm:zeta-negative-special-values}
+    将\cref{n2:exm:bernoulli-square-sum}中的 \(B_1,B_2,B_3,B_4\) 依次代入，得 \(\zeta(0)=-1/2,\ \zeta(-1)=-1/12,\ \zeta(-2)=0,\ \zeta(-3)=1/120\)。例如在 \(s=-3\) 处，\(\Gamma(s)\zeta(s)\) 的留数为 \(B_4/4!=-1/720\)，\(\Gamma(s)\) 的留数为 \(-1/3!=-1/6\)，相除得到 \(\zeta(-3)=1/120\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1462 行。
+\subsection{正偶整数处的值}
+\label{n2:subsec:0404:03}
+
+当 \(k\ge1\) 时，在 \([0,1]\) 上，\(B_k'(x)=kB_{k-1}(x)\)。对非零频率 \(n\)，用分部积分将 \(B_k(x)\) 的 Fourier 系数化为 \(B_{k-1}(x)\) 的系数乘以 \(k/(2\pi i n)\)，还会出现一项端点差。只有最后算到 \(B_1(x)\) 时，端点差 \(B_1(1)-B_1(0)=1\) 才留下来，它决定了整个展开的符号。
+
+\begin{theorem}\label{n2:thm:zeta-even-integer-values}
+    写 \(e(u)=\exp(2\pi i u)\)。对整数 \(k\ge2\) 及 \(0\le x\le1\)，有绝对一致收敛的展开
+    \begin{equation}\label{n2:eq:bernoulli-fourier-expansion}
+        B_k(x)=-\frac{k!}{(2\pi i)^k}
+        \sum_{n\in\mathbb Z\setminus\{0\}}\frac{e(nx)}{n^k}.
+    \end{equation}
+    因此对整数 \(m\ge1\)，
+    \begin{equation}\label{n2:eq:zeta-even-values}
+        \zeta(2m)=(-1)^{m+1}\frac{(2\pi)^{2m}}{2(2m)!}\,B_{2m}.
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    记 \(c_n(k)=\int_0^1 B_k(x)e(-nx)\,\mathrm dx\)。由零均值知 \(c_0(k)=0\)（\(k\ge1\)）。对于 \(n\ne0\)，分部积分得
+    \[
+        c_n(k)=-\frac{B_k(1)-B_k(0)}{2\pi i n}
+                    +\frac{k}{2\pi i n}c_n(k-1).
+    \]
+    \(c_n(0)=0\)，故 \(c_n(1)=-1/(2\pi i n)\)。对 \(k\ge2\)，端点差为零，归纳得 \(c_n(k)=-k!/(2\pi i n)^k\)。
+
+    当 \(k\ge2\) 时，\(\sum_{n\ne0}|n|^{-k}\) 收敛，故式\eqref{n2:eq:bernoulli-fourier-expansion}右边一致收敛到连续周期函数，逐项积分所得正是上述系数。左边因 \(B_k(0)=B_k(1)\) 也可连续地作周期延拓。\cref{n2:thm:lattice-poisson}证明中的周期卷积论证表明，连续周期函数由全部 Fourier 系数唯一确定，故两边处处相等。取 \(k=2m,\ x=0\)，把频率 \(n\) 与 \(-n\) 配对，所得级数为 \(2\zeta(2m)\)。代入 \(i^{2m}=(-1)^m\) 即得式\eqref{n2:eq:zeta-even-values}。
+\end{proof}
+
+对 \(B_1\)，单独考察由系数 \(c_n(1)\) 组成的对称 Fourier 部分和。在整数处 \(e(nx)=1\)，而 \(c_{-n}(1)=-c_n(1)\)、\(c_0(1)=0\)，所以每个对称部分和都为零。周期延拓在整数处的左极限为 \(1/2\)，右极限为 \(-1/2\)，两者的平均值恰为零。计算多项式在区间两端的取值时，用的是 \(B_1(0)=-1/2,\ B_1(1)=1/2\)。
+
+\begin{example}\label{n2:exm:zeta-even-constants}
+    代入 \(B_2=1/6,\ B_4=-1/30\)，有
+    \[
+        \zeta(2)=\frac{(2\pi)^2}{2\cdot2!}\frac16=\frac{\pi^2}{6},
+        \qquad
+        \zeta(4)=\frac{(2\pi)^4}{2\cdot4!}\frac1{30}=\frac{\pi^4}{90}.
+    \]
+    对所有 \(m\ge1\)，正项级数 \(\zeta(2m)>0\) 还给出 \((-1)^{m+1}B_{2m}>0\)。因而式\eqref{n2:eq:zeta-nonpositive-values}中的负奇整数值均非零。
+\end{example}
+
+相应的三角级数及整数处的值可参见\cite[式~(24.8.1)、(24.8.2)]{DLMF-Bernoulli}和\cite[式~(25.6.1) 至 (25.6.4)]{DLMF-Zeta}。
+
+% 纲要位置：数论计划纲要.md，第 1463 行。
+\subsection{特殊值的正规化与插值因子}
+\label{n2:subsec:0404:04}
+
+在非正整数 \(s=1-k\) 处（\(k\ge1\)），统一的端点公式是 \(\zeta(1-k)=-B_k(1)/k\)。若用生成函数 \(t/(e^t-1)\) 所定的数 \(B_k=B_k(0)\)，则 \(k\ge2\) 时可将 \(B_k(1)\) 换成 \(B_k\)，\(k=1\) 时应取 \(B_1(1)=1/2\)。正偶整数处的归一化有所不同，由式\eqref{n2:eq:zeta-even-values}可知 \(\zeta(2m)/(2\pi i)^{2m}=-B_{2m}/(2(2m)!)\) 是有理数。
+
+\ProseParagraphBreak
+
+设 \(p\) 为素数。若想用 \(p\) 进方法比较不同指数上的特殊值，可以先只保留与 \(p\) 互素的整数，因为它们在 \(\mathbb Z_p\) 中是单位。对 \(\Re s>1\) 的级数，扣去 \(p\) 的倍数正好对应从 Euler 乘积中去掉 \(p\) 处的因子，由此定义
+\[
+    \zeta^{(p)}(s)\coloneqq\sum_{\substack{n\ge1\\p\nmid n}}n^{-s}
+       =(1-p^{-s})\zeta(s).
+\]
+右边给出 \(\zeta^{(p)}\) 的亚纯延拓。对每个偶数 \(k\ge2\)，相应的有理插值数据为
+\begin{equation}\label{n2:eq:zeta-depleted-special-values}
+    \zeta^{(p)}(1-k)=-(1-p^{k-1})\frac{B_k}{k}.
+\end{equation}
+若 \(k\ge3\) 为奇数，\(B_k=0\)。当 \(k=1\) 时，修正因子 \(1-p^0\) 本身为零。
+
+\ProseParagraphBreak
+
+现在设 \(p\) 为奇素数。若正整数 \(k,k'\) 在 \(p\) 进意义下接近，单位的两个幂 \(u^k,u^{k'}\) 是否也接近？先将 \(u\in\mathbb Z_p^\times\) 约化为 \(\bar u\in\mathbb F_p^\times\)。要使所有 \(u\) 都满足 \(\bar u^k=\bar u^{k'}\)，取 \(\bar u\) 为循环群 \(\mathbb F_p^\times\) 的生成元就知必须有 \(k\equiv k'\pmod{p-1}\)。反之，这个同余条件也充分，因为 \(\bar u^{p-1}=1\)。在同一类内，若进一步有 \(k'\equiv k\pmod{(p-1)p^r}\)（\(r\ge0\)），则 \(u^{k'}\equiv u^k\bmod p^{r+1}\)。事实上 \(u^{p-1}\in1+p\mathbb Z_p\)，而二项式展开给出 \((1+p^jv)^p\in1+p^{j+1}\mathbb Z_p\)（\(j\ge1,\ v\in\mathbb Z_p\)）。迭代 \(r\) 次得 \(u^{(p-1)p^r}\in1+p^{r+1}\mathbb Z_p\)。再取整数次幂，便知 \(u^{k'-k}\) 仍在这个子群里。对偶数 \(k\ge2\)，式\eqref{n2:eq:zeta-depleted-special-values}给出在各个整数权上要插值的值。
+
+\begin{example}\label{n2:exm:zeta-depleted-five}
+    取 \(p=5\)，比较同属于模 \(4\) 的剩余类 \(2\) 的两个偶数 \(k=2,6\)。这里要用 \(B_2=1/6\) 和 \(B_6\)。在 Bernoulli 递推中取 \(m=6\)，得 \(1-7/2+21/6-35/30+7B_6=0\)，所以 \(B_6=1/42\)。代入式\eqref{n2:eq:zeta-depleted-special-values}，得到
+    \[
+        \zeta^{(5)}(-1)=\frac{1}{3},\qquad
+        \zeta^{(5)}(-5)=\frac{5^5-1}{6\cdot42}=\frac{781}{63}.
+    \]
+    这两个有理数都属于 \(\mathbb Z_5\)，差 \(781/63-1/3=760/63\) 恰含一个因子 \(5\)。它们模 \(5\) 同余，模 \(25\) 已可区分。
+\end{example}
+
+\secref{n2:sec:0504}将把非正整数处的取值公式推广到带 Dirichlet 特征的情形。第三卷第~30.2.4~小节用 Bernoulli 测度的矩证明 Kummer 同余。对奇素数 \(p\) 和正偶数 \(k,k'\)，若 \(p-1\nmid k\) 且 \(k'\equiv k\pmod{(p-1)p^r}\)（\(r\ge0\)），则 \(\zeta^{(p)}(1-k')\) 与 \(\zeta^{(p)}(1-k)\) 都是 \(p\) 进整数，且模 \(p^{r+1}\) 同余。
+
+\ProseParagraphBreak
+
+第三卷第~30.3.2~小节给出 Kubota--Leopoldt 函数的插值公式。对奇素数 \(p\)，记 \(\omega\) 为 Teichmüller 特征，它把每个 \(p\) 进单位映到与它模 \(p\) 同余的 \(p-1\) 次单位根。给定本原 Dirichlet 特征 \(\chi\)，插值公式中的复 \(L\) 值取决于 \(\chi\omega^{-k}\) 所对应的本原特征。按 \(k\) 模 \(p-1\) 的剩余类选取与 \(\omega^k\) 对应的本原特征 \(\chi\)，则 \(\chi\omega^{-k}\) 对应的是导子为 \(1\) 的平凡特征。此时插值公式给出 \(\zeta^{(p)}(1-k)\)。含特征和 Euler 因子的插值公式亦见\cite[命题~5.3.15]{Sharifi-Iwasawa}。

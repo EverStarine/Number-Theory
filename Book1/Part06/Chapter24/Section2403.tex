@@ -1,0 +1,200 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 24.3 Poitou–Tate 对偶
+% 纲要位置：数论计划纲要.md，第 1162 行。
+
+\section{Poitou–Tate 对偶}
+\label{n1:sec:2403}
+
+假设已经给定一族局部一次类，且几乎处处未分歧。如果它来自一个整体类，那么它与任一整体对偶类逐处配对所得的值，就必须满足 Brauer 不变量求和为零的条件。
+
+\ProseParagraphBreak
+
+章首用这一条件排除了指定的平方类族，只需取一个整体检验值 \(5\)，便得到非零的和。对一般有限模，即使所有整体对偶类给出的和都是零，还需证明这样的局部类确有一个整体原像。Poitou--Tate 正合列给出这个逆命题，并把整体原像的不唯一性归结为在所有位置都消失的整体类。
+
+% 纲要位置：数论计划纲要.md，第 1164 行。
+\subsection{Poitou–Tate 正合列}
+\label{n1:subsec:2403:01}
+
+设 \(K\) 为整体域，\(M\) 为有限离散 \(G_K\)-模。在正特征时假设 \(\#M\) 与 \(\operatorname{char}K\) 互素。记 \(M^D=\operatorname{Hom}(M,(K^{\mathrm{sep}})^\times)\)，\(X^\vee\) 表示局部紧交换群 \(X\) 的 Pontryagin 对偶。对 \(i=0,1,2\)，记
+\[
+	\ell_i^M:H^i(K,M)\longrightarrow P^i(K,M)
+\]
+为全体位置的局部化。整体的 \(H^0(K,M)=M^{G_K}\) 是通常的不变子群，在 Archimedes 位置取局部化时才作 Tate 修正。将 \(x=(x_v)_v\in P^i(K,M)\) 与一个整体对偶类 \(y\in H^{2-i}(K,M^D)\) 的局部化配对，得到
+\begin{equation}\label{n1:eq:global-duality-local-test}
+	\lambda_i^M(x)(y)=\sum_v\operatorname{inv}_v
+		\bigl(x_v\smile\operatorname{res}_v y\bigr).
+\end{equation}
+这里的杯积包含对 \(M\otimes M^D\) 的求值，在 Archimedes 位置，\(\operatorname{res}_v\) 对零次类还要取 Tate 商。求和采用式~\eqref{n1:eq:restricted-cup-invariant-sum}的约定。若 \(x=\ell_i^M(a)\)，则每一项都来自同一个整体 Brauer 类 \(a\smile y\)。由\cref{n1:thm:global-brauer-exact}，它们的和为零。
+
+\ProseParagraphBreak
+
+哪些局部类满足上述求和条件，哪些整体类在所有位置都限制为零？这两个问题出现在同一条\term[PoitouTatezhenghelie]{Poitou--Tate 正合列}[Poitou--Tate exact sequence]中。\footnote{乔治·普瓦图（Georges Poitou，1926--1989），法国数学家，研究数域上有限模的 Galois 上同调及其对偶。}
+\begin{theorem}[Poitou--Tate 正合列]\label{n1:thm:poitou-tate-nine}
+	设 \(M\) 为整体域 \(K\) 上的有限 Galois 模，在正特征时其阶与域特征互素。令 \(A^i=H^i(K,M)\)、\(B^i=H^i(K,M^D)\)、\(P^i=P^i(K,M)\)。沿箭头读下图，所得九项序列正合。
+	\[
+	\begin{tikzcd}[column sep=1.4em,row sep=1.45em]
+		0 \arrow[r] & A^0 \arrow[r,"\ell_0^M"] &
+		P^0 \arrow[r,"\lambda_0^M"] & (B^2)^\vee \arrow[d,"\partial_0"] & \\
+		  & (B^1)^\vee \arrow[d,"\partial_1"'] &
+		P^1 \arrow[l,"\lambda_1^M"'] & A^1 \arrow[l,"\ell_1^M"'] & \\
+		  & A^2 \arrow[r,"\ell_2^M"'] & P^2 \arrow[r,"\lambda_2^M"'] &
+		(B^0)^\vee \arrow[r] & 0 .
+	\end{tikzcd}
+	\]
+	整体上同调群取离散拓扑，其对偶取紧拓扑。局部项 \(P^0\) 是紧直积，\(P^1\) 是一次上同调的限制直积，\(P^2\) 是离散直和。
+\end{theorem}
+
+图中的 \(\partial_0,\partial_1\) 将 \(B^2,B^1\) 上的特征分别送到 \(A^1,A^2\) 中在所有位置都消失的类。为了说明这两个箭头，记
+\[
+	\operatorname{Sha}^j(K,M)=\ker\bigl(H^j(K,M)\xrightarrow{\ell_j^M}P^j(K,M)\bigr)
+	\qquad (j=1,2).
+\]
+\symidx{\(\operatorname{Sha}^j(K,M)\)：有限模的整体上同调在所有位置的局部化核}以下引用两个整体对偶结论。第一，在 \(P^i(K,M)\) 中，整体局部化的像恰是对偶模的整体像的正交补，即 \(\operatorname{im}\ell_i^M=\ker\lambda_i^M\)。第二，两种次数的局部化核间有典范完美配对
+\begin{equation}\label{n1:eq:sha-finite-duality}
+	\operatorname{Sha}^1(K,M)\times\operatorname{Sha}^2(K,M^D)
+	\longrightarrow\mathbb Q/\mathbb Z
+\end{equation}
+且两群有限。这两个结论见\cite[第一部分第~4~节，定理~4.10(a)、(b)]{Milne-ADT}，取该定理的位置集为全体位置。下面用它们构造图中的转折箭头，并逐项验证序列的正合性。
+
+\begin{proof}
+	固定 \(i=0,1\)。对偶模的整体像 \(\operatorname{im}\ell_{2-i}^{M^D}\) 在相应局部项中离散。次数二时整个局部项就是离散的。次数一时用\cite[第一部分第~4~节，引理~4.9]{Milne-ADT}，局部化下每个紧集的原像有限。于是整体像在一个紧开子群中只有有限多个元素。缩小这个零邻域，就可以避开其中所有非零元，得到与整体像仅交于零的开子群。
+
+	一个 \(B^{2-i}\) 上的特征能写成 \(\lambda_i^M(x)\)，当且仅当它在 \(\operatorname{Sha}^{2-i}(K,M^D)\) 上为零。必要性可从式~\eqref{n1:eq:global-duality-local-test}看出，因为该核中的类在每处的局部化都为零。反过来，这样的特征下降到局部化的像上。在局部项中取与该像交于零的开子群 \(W\)，将像嵌入离散商 \(P^{2-i}(K,M^D)/W\)。这个商群被 \(\#M\) 消去，故子群上的特征可向全群延拓。具体地，沿用\secref{n1:sec:2401}中利用 \(\mathbb Q/\mathbb Z\) 可除来添入一个生成元的办法。各延拓按定义域扩大且取值相容的关系排序，链上的延拓可取并。由极大原理存在极大延拓，若其定义域未遍及全群，还能再添一个生成元，矛盾。
+
+	将延拓后的特征拉回，就是局部项的连续特征。由\cref{n1:prop:restricted-cohomology-duality}，它由某个 \(x\in P^i(K,M)\) 的局部配对给出。另一方面，局部化核上的每个特征也能延拓到离散群 \(B^{2-i}\)。因此 \(\operatorname{coker}\lambda_i^M=\operatorname{Sha}^{2-i}(K,M^D)^\vee\)。
+
+	从 \((B^{2-i})^\vee\) 出发，先将特征限制到 \(\operatorname{Sha}^{2-i}(K,M^D)\)。当 \(i=0\) 时，由~\eqref{n1:eq:sha-finite-duality}，这个限制对应于 \(\operatorname{Sha}^1(K,M)\) 中的一个元素。当 \(i=1\) 时，在配对中将 \(M\) 换成 \(M^D\)，所得是 \(\operatorname{Sha}^2(K,M)\) 中的元素。最后把它含入 \(A^{i+1}\)，所得即为图中的 \(\partial_i\)。上段证明它的核为 \(\operatorname{im}\lambda_i^M\)，其像为 \(\ker\ell_{i+1}^M\)。
+
+	余下三个局部项处的正合性正是整体像的正交补判据。左端的单射可以在任何一个非 Archimedes 位置 \(v\) 检查，因为 \(M^{G_K}\to M^{G_{K_v}}\) 就是包含。对 \(M^D\) 作同样的检查，\(B^0\) 上的任意特征都可延拓到该处的零次群，再由局部对偶取到 \(H^2(K_v,M)\) 中。令其他分量全为零，即得它在 \(P^2\) 的原像，右端于是满射。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1165 行。
+\subsection{Selmer 群的局部条件}
+\label{n1:subsec:2403:02}
+
+有时给的是取值范围，例如在某处要求局部一次类未分歧。对每个 \(v\)，选一个子群 \(F_v\subseteq H_v^1(M)\)，除有限多个位置外都取 \(H^1_{\mathrm{ur}}(K_v,M)\)。记这族条件为 \(\mathcal F\)。乘积 \(F=\prod_v F_v\) 是 \(P^1(K,M)\) 的紧开子群。把局部化在各处都落入对应 \(F_v\) 的整体一次类收在一起，得到\term[Selmerqun]{Selmer 群}[Selmer group]。\footnote{恩斯特·塞尔默（Ernst Sejersted Selmer，1920--2006），挪威数学家，研究三次丢番图方程及亏格一曲线上的有理点。}也就是说
+\begin{equation}\label{n1:eq:selmer-local-conditions}
+	\operatorname{Sel}_{\mathcal F}(K,M)
+	=\ker\!\left(H^1(K,M)\longrightarrow
+	\bigoplus_v H_v^1(M)/F_v\right).
+\end{equation}
+\symidx{\(\operatorname{Sel}_{\mathcal F}(K,M)\)：由局部条件 \(\mathcal F\) 确定的 Selmer 群}目标取直和是因为各整体类几乎处处未分歧。这个 Selmer 群是紧开子群 \(F\) 在局部化映射下的原像，因而有限。对偶条件 \(\mathcal F^\perp\) 逐处取局部配对下的正交补 \(F_v^\perp\)。由\cref{n1:prop:unramified-local-annihilators}，它在几乎所有位置仍是未分歧子群。设一个局部向量与 \(F\) 正交。固定 \(v\)，让检验向量仅在 \(v\) 处取遍 \(F_v\)，其他分量都取零，就知原向量的第 \(v\) 个分量属于 \(F_v^\perp\)。反过来，各处分量都正交时，局部配对值之和为零。因此 \(F\) 在整个限制直积中的正交补正是 \(\prod_v F_v^\perp\)。
+
+\begin{proposition}\label{n1:prop:selmer-change-conditions}
+	设 \(\mathcal F,\mathcal G\) 是有限模 \(M\) 上的两族局部条件，逐处有 \(F_v\subseteq G_v\)，且二者在几乎所有位置等于未分歧子群。令 \(D=\bigoplus_v G_v/F_v\)。略去底域及模参数，将 \(\operatorname{Sel}_{\mathcal F}(K,M)\) 记为 \(S_{\mathcal F}\)，将 \(\operatorname{Sel}_{\mathcal F^\perp}(K,M^D)\) 记为 \(S_{\mathcal F^\perp}\)，对 \(\mathcal G\) 同样记。则有正合列
+	\[
+		0\longrightarrow S_{\mathcal F}\longrightarrow S_{\mathcal G}
+		\longrightarrow D\xrightarrow{\ \eta\ }S_{\mathcal F^\perp}^{\vee}
+		\longrightarrow S_{\mathcal G^\perp}^{\vee}\longrightarrow0 .
+	\]
+	其中 \(\eta\) 将局部陪集与 \(S_{\mathcal F^\perp}\) 中的整体类逐处配对，再将所得不变量相加。两个对偶群之间的箭头将特征限制到 \(S_{\mathcal G^\perp}\)。
+\end{proposition}
+\begin{proof}
+	令 \(G=\prod_v G_v\)，\(A=\operatorname{im}\ell_1^M\)，\(B=\operatorname{im}\ell_1^{M^D}\)。有 \(D=G/F\)。将 \(S_{\mathcal G}\) 中的类局部化再模去 \(F\)，核正是 \(S_{\mathcal F}\)。因 \(F\) 与 \(\mathcal F^\perp\) 的各局部分量正交，\(\eta\) 与陪集代表无关。它在 \(D\) 中的核由那些与 \(B\cap F^\perp\) 正交的 \(g\in G\) 给出。
+
+	对 \(M^D\) 应用\cref{n1:thm:poitou-tate-nine}，并用 \((M^D)^D=M\)。交换两个一次类的次序只使配对值变号，不改变正交性，故 \(A^\perp=B\)。因此 \(B\cap F^\perp=(A+F)^\perp\)。由于 \(F\) 开，商 \(P^1(K,M)/(A+F)\) 离散。它的每个非零元都能被一个特征检测出来，只需在该元生成的循环子群上取非零值，再延拓到全群。由限制直积的对偶，这就得到 \((B\cap F^\perp)^\perp=A+F\)。这说明 \(G\) 中来自整体类的元素都给出 \(\eta\) 的核元。反过来，若 \(g\in G\) 给出 \(\eta\) 的核元，则 \(g=a+f\)，其中 \(a\in A,f\in F\)。从 \(F\subseteq G\) 得 \(a\in G\)，故其整体原像在 \(S_{\mathcal G}\) 中，所给局部陪集正由它实现。
+
+	最后，\(\eta\) 的对偶是从 \(S_{\mathcal F^\perp}\) 到 \(D^\vee\) 的映射。它的核恰好要求局部化后再与每个 \(G_v\) 正交，即 \(S_{\mathcal G^\perp}\)。对有限群取对偶将核变成余核，因此 \(\operatorname{coker}\eta\simeq S_{\mathcal G^\perp}^\vee\)，这给出末两项的正合性。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1166 行。
+\subsection{局部类的整体实现}
+\label{n1:subsec:2403:03}
+
+给定 \(x\in P^1(K,M)\)，若所有对偶整体类在 \(x\) 上的配对和都为零，则由\cref{n1:thm:poitou-tate-nine}，存在整体类 \(a\) 使 \(\ell_1^M(a)=x\)。若已有一个这样的 \(a\)，所有这样的类恰好组成陪集 \(a+\operatorname{Sha}^1(K,M)\)。若只给定以这个 \(x\) 为代表的局部陪集 \(x+F\)，就要判断它是否与整体局部化的像 \(A\) 相交，即判断 \(x\in A+F\)。上命题证明中的正交补等式说明，此时只须检验 \(\operatorname{Sel}_{\mathcal F^\perp}(K,M^D)\) 的元素。若有一个整体解 \(a\)，全部解便组成陪集 \(a+\operatorname{Sel}_{\mathcal F}(K,M)\)。对偶 Selmer 群中本来就在 \(\operatorname{Sha}^1(K,M^D)\) 的类在各处都为零，不能检出任何局部陪集。
+
+\ProseParagraphBreak
+
+以 \(M=\mu_n\) 检查二次项，设 \(n\ge2\) 且在 \(K\) 中可逆。Kummer 正合列与 Hilbert 第 90 定理给出 \(H^2(K,\mu_n)\simeq\operatorname{Br}(K)[n]\)，局部也有同样的辨认。因 \(M^D=\mathbb Z/n\mathbb Z\)，右端的 \(H^0(K,M^D)^\vee\) 通过在 \(1\) 处取值识别为 \(\tfrac1n\mathbb Z/\mathbb Z\)。于是最末一行化为
+\[
+	0\longrightarrow\operatorname{Br}(K)[n]
+	\longrightarrow\bigoplus_v\operatorname{Br}(K_v)[n]
+	\xrightarrow{\ \sum_v\operatorname{inv}_v\ }
+	\tfrac1n\mathbb Z/\mathbb Z\longrightarrow0 .
+\]
+左端的单射由整体 Brauer 正合列给出。若一族 \(n\) 挠局部类的不变量和为零，它来自某个整体 Brauer 类，且这个整体类的 \(n\) 倍处处为零，再用单射便知其 \(n\) 倍为零。满射可在一个非 Archimedes 位置单独实现。这也直接验证了 \(\operatorname{Sha}^2(K,\mu_n)=0\)。与它对偶的 \(\operatorname{Sha}^1(K,\mathbb Z/n\mathbb Z)\) 也可以直接计算。非平凡的整体特征切出非平凡的循环扩张，由\cref{n1:thm:chebotarev-dirichlet}，总能找到在该特征下取非零值的 Frobenius，故这样的特征不会处处平凡。
+
+% 纲要位置：数论计划纲要.md，第 1167 行。
+\subsection{三次 Kummer 类的 Selmer 群}
+\label{n1:subsec:2403:04}
+
+对偶的一次群在 \(M=\mu_n\) 时特别具体。整体 Kummer 类由 \(K^\times/K^{\times n}\) 描述，对偶侧则是 \(G_K\) 到 \(\mathbb Z/n\mathbb Z\) 的连续特征。在非 Archimedes 位置，由局部互反可把后者的限制看成 \(K_v^\times\) 上的特征。由式~\eqref{n1:eq:local-kummer-character-pairing}，一个特征与所有单位类正交，当且仅当它在局部单位群上恒为零。这正是特征未分歧的条件，即使数域中 \(v\) 的剩余特征整除 \(n\)，这条单位与特征的判据也成立。
+
+\begin{example}\label{n1:exm:cubic-selmer-seven}
+	取 \(K=\mathbb Q,\ M=\mu_3\)，则 \(M^D=\mathbb Z/3\mathbb Z\)。在每个有限位置 \(p\ne7\)，两族条件都取 \(\mathbb Z_p^\times\) 在 \(\mathbb Q_p^\times/\mathbb Q_p^{\times3}\) 中的像。在 \(7\) 处取 \(F_7=0\)，\(G_7=H^1(\mathbb Q_7,\mu_3)\)。实数都有实立方根，实处的一次群为零。
+
+	对 Kummer 类而言，在 \(p\ne7\) 处满足条件就是 \(3\mid v_p(a)\)。由整数的素因数分解，所有这样的有理数，模立方以后都是 \(7^j\)（符号本身是立方）。故 \(S_{\mathcal G}=\langle 7\rangle\simeq\mathbb Z/3\mathbb Z\)。若在 \(7\) 处也是立方，其 \(7\) 进赋值 \(j\) 必为三的倍数，于是 \(S_{\mathcal F}=0\)。
+
+	特别注意 \(p=3\)。单位 \(4\) 不是三进立方，因为模 \(9\) 的单位立方只能是 \(\pm1\)。但 \(\mathbb Q_3(\mu_3)=\mathbb Q_3(\sqrt{-3})\) 是全分歧二次扩张，所以惯性不变子模 \(\mu_3^{I_3}\) 平凡，\(H^1_{\mathrm{ur}}(\mathbb Q_3,\mu_3)=0\)。因此在这个位置，单位类组成的条件子群严格包含未分歧子群。
+
+	在对偶侧，\(S_{\mathcal F^\perp}\) 由在 \(7\) 以外未分歧的三次特征及零特征组成。在 \(7\) 处，主单位群 \(1+7\mathbb Z_7\) 的有限连续商都是 \(7\) 群，三次特征在其上平凡，故导子整除 \(7\)。实处的符号也不能映到三阶群的非零元。由\cref{n1:thm:ray-class-fields}，这些特征来自模 \(7\) 的射线类群。具体地，每个与 \(7\) 互素的分式理想都有唯一正生成元，其模 \(7\) 余数给出窄射线类群 \((\mathbb Z/7\mathbb Z)^\times\)，而忘掉实处正号只须再除以 \(\{\pm1\}\)。后一个商为三阶循环群，故
+	\[
+		S_{\mathcal F^\perp}
+		=\operatorname{Hom}\bigl((\mathbb Z/7\mathbb Z)^\times/\{\pm1\},
+			\mathbb Z/3\mathbb Z\bigr)
+		\simeq\mathbb Z/3\mathbb Z .
+	\]
+	放宽原侧在 \(7\) 处的条件后，对偶侧改要求在 \(7\) 处分解群上的特征为零。这时在每个有限处都未分歧，而 \(\mathbb Q\) 的通常理想类群平凡，故 \(S_{\mathcal G^\perp}=0\)。
+
+	由\cref{n1:exm:cubic-local-duality-seven}，\(7\) 处的赋值类与单位 \(3\) 的类恰好给出中间项的两个方向。此处局部商为
+	\[
+		D=H^1(\mathbb Q_7,\mu_3)
+		=\langle 7\rangle\oplus\langle 3\rangle .
+	\]
+	取 \(S_{\mathcal F^\perp}\) 的生成特征 \(\chi\)，使它在 \(3\) 处的算术 Frobenius 上取 \(1\bmod3\)。这样选是可行的，因为素理想 \((3)\) 在上述三阶射线类群中是生成元。整体元素 \(7\) 在其他有限处都是单位，由整体配对之和为零知 \(\chi_7(\operatorname{rec}_7(7))=0\)。整体元素 \(3\) 在 \(3,7\) 之外的有限位置都是单位，在实处也给出平凡的一次类，所以只需查看 \(3,7\) 两处。在 \(3\) 处它是统一化元，\(\chi_3(\operatorname{rec}_3(3))=1\)，所以 \(\chi_7(\operatorname{rec}_7(3))=-1\bmod3\)。式~\eqref{n1:eq:local-kummer-character-pairing}中把 Kummer 类放在第一因子会带一个负号，因而
+	\[
+		\eta(7^j3^k)(\chi)=k/3\bmod\mathbb Z .
+	\]
+	比较序列的中段由此成为 \(\mathbb F_3\hookrightarrow\mathbb F_3^2\twoheadrightarrow\mathbb F_3\)，整体像和障碍泛函的核都是由 \(7\) 生成的直线。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1168 行。
+\subsection{Selmer 群在下降与域塔中的应用}
+\label{n1:subsec:2403:05}
+
+有限模的局部条件也可以由椭圆曲线上的点给出。这里先介绍第三卷的下降问题。设 \(E\) 是整体域 \(K\) 上的椭圆曲线，\(n\ge2\) 在 \(K\) 中可逆，记几何 \(n\) 挠点组成的有限 Galois 模为 \(E[n]\)。对 \(F=K\) 或 \(F=K_v\)，记 \(H^1(F,E)=H^1(G_F,E(F^{\mathrm{sep}}))\)，点群取离散拓扑。由第三卷第~5.4.1~小节，乘 \(n\) 的每个纤维都是非空的有限平展概形，故每个 \(F^{\mathrm{sep}}\) 上的点都有 \(F^{\mathrm{sep}}\) 上的 \(n\) 除点。对核为 \(E[n]\) 的这个满射取上同调，得到
+\[
+	0\longrightarrow E(F)/nE(F)\xrightarrow{\ \delta_F\ }
+	H^1(F,E[n])\longrightarrow H^1(F,E)[n]\longrightarrow0 .
+\]
+在每个位置取 \(F_v=\operatorname{im}\delta_{K_v}\)，按这些条件选出的整体一次类组成 \(n\)-下降用的 Selmer 群，记为 \(\operatorname{Sel}_n(E/K)\)。记 \(\operatorname{Sha}(E/K)\) 为 \(H^1(K,E)\) 到各处 \(H^1(K_v,E)\) 的局部化核。整体 Kummer 列给出
+\[
+	0\longrightarrow E(K)/nE(K)\longrightarrow
+	\operatorname{Sel}_n(E/K)\longrightarrow
+	\operatorname{Sha}(E/K)[n]\longrightarrow0 .
+\]
+事实上，整体 \(E[n]\)-类在 \(v\) 处来自局部点，当且仅当它在 \(H^1(K_v,E)\) 中的像为零。给定 \(\operatorname{Sha}(E/K)[n]\) 中的元素，由整体 Kummer 列取它的一个提升。该提升在每个 \(H^1(K_v,E)\) 中的像均为零，因而属于 \(\operatorname{Sel}_n(E/K)\)。这给出右端的满射，核则由整体 Kummer 列的正合性确定。
+
+\ProseParagraphBreak
+
+第三卷第~5.4.2~小节的 Weil 配对把 \(E[n]\) 识别为自身的 Cartier 对偶。更一般地，设 \(\phi:E\to E'\) 为同源，其次数 \(d\ge2\) 在 \(K\) 中可逆，\(\widehat\phi:E'\to E\) 为对偶同源。由第三卷第~5.3.3~小节，两个次序的复合都是乘 \(d\)。因此 \(\phi\) 和 \(\widehat\phi\) 分别把 \(E[d]\) 和 \(E'[d]\) 映满 \(\ker\widehat\phi\) 和 \(\ker\phi\)。例如，对 \(Q'\in\ker\widehat\phi\)，取 \(\phi(R)=Q'\)，就有 \(dR=\widehat\phi(Q')=0\)。这里的核都指几何点群。
+
+\ProseParagraphBreak
+
+给定 \(P\in\ker\phi\)，规定它与 \(Q'\) 的配对为 \(e_d(P,R)\)，其中 \(e_d\) 是 \(E[d]\) 上的 Weil 配对。改变 \(R\) 时，差为 \(\ker\phi\) 中的元素，可写成 \(\widehat\phi(T')\)，其中 \(T'\in E'[d]\)。由第三卷第~5.4.3~小节的自然性，\(e_d(P,\widehat\phi(T'))=e'_d(\phi(P),T')=1\)，故配对与选择无关。让 \(Q'\) 取遍 \(\ker\widehat\phi\)，相应的 \(R\) 就可取遍 \(E[d]\)，因此 Weil 配对的非退化性保证左核为零。两边的群阶都为 \(d\)，故配对完美，又与 Galois 作用相容。
+
+\ProseParagraphBreak
+
+两个同源的局部 Kummer 映射分别从 \(E'(K_v)/\phi E(K_v)\) 和 \(E(K_v)/\widehat\phi E'(K_v)\) 出发，取值于相应核的一次上同调群。第三卷第~8.1.1~小节和第~8.1.5~小节讨论数域上的这两种下降。在任一位置，两边的局部 Kummer 像互为正交补，见\cite[命题~B.1]{Cesnavicius2017SelmerGrowth}。该处采用平坦上同调，这里两个核都有限平展，一次上同调可用 Galois 上同调计算。
+
+\ProseParagraphBreak
+
+在两条曲线都有好约化且剩余特征不整除 \(d\) 的位置，两个 Kummer 像都等于未分歧子群。事实上，对 \(P'\in E'(K_v)\)，可在有限无分歧扩张中取 \(dR'=P'\)。先在有限剩余域扩张中为约化后的点取 \(d\) 除点，再把这个除点提升到 \(P'\) 的纤维中。事实上，在好约化模型上，将点平移到原点后，乘 \(d\) 的微分就是乘 \(d\)。因 \(d\) 是单位，Hensel 引理给出所求提升（参看第三卷第~7.5.3~小节的数域情形）。对两条曲线的原点，将约化后的 \(d^2\) 个不同的 \(d\) 挠点逐个提升，就得到各自全部 \(d^2\) 个几何 \(d\) 挠点，故两个同源的核都未分歧。由于 \(\phi(\widehat\phi(R'))=P'\)，用 \(\widehat\phi(R')\) 计算的 Kummer 余圈在惯性群上为零。交换两个同源，便得到另一边的包含。由\cref{n1:prop:unramified-local-annihilators}，两边的未分歧子群也互为正交补，故两个包含都只能是等号。
+
+\ProseParagraphBreak
+
+取同源 \([n]\)。固定在 \(K\) 中可逆的 \(n\ge2\)，除去曲线方程的系数不整、判别式不是单位或剩余特征整除 \(n\) 的有限多个位置，其余非 Archimedes 位置都满足上述条件。由本节的有限性结论，\(\operatorname{Sel}_n(E/K)\) 及其商 \(\operatorname{Sha}(E/K)[n]\) 都有限。判断整个 \(\operatorname{Sha}(E/K)\) 是否有限还需同时控制各个 \(n\) 的挠子群。在特征 \(p>0\) 时，上述论证也没有涉及 \(p\) 主部分。
+
+\ProseParagraphBreak
+
+再设 \(K_0\subset K_1\subset\cdots\) 是由有限可分扩张组成的整体域塔，\(M\) 是固定的有限 \(G_{K_0}\)-模，在各层取其限制。若 \(K_0\) 为正特征，仍要求 \(M\) 的阶与域特征互素。在相邻两层，限制与余限制在局部对偶下互为伴随。在 \(K_j\) 的位置 \(v\) 处任取 \(a_v\in H^1((K_j)_v,M)\)，再对每个 \(w\mid v\) 取 \(b_w\in H^1((K_{j+1})_w,M^D)\)。在非 Archimedes 位置应用投影公式和局部不变量与余限制的相容性。在 Archimedes 位置，局部扩张或者平凡，或者是 \(\mathbb C/\mathbb R\)，后一种情形下 \(b_w=0\)。因此在任一位置都有
+\[
+	\sum_{w\mid v}\langle\operatorname{res}_{w/v}a_v,b_w\rangle_w
+	=\left\langle a_v,\sum_{w\mid v}\operatorname{cor}_{w/v}b_w\right\rangle_v .
+\]
+因此，若限制将 \(K_j\) 的局部条件送入 \(K_{j+1}\) 的相应条件，余限制之和就将 \(K_{j+1}\) 的正交补送回 \(K_j\) 的正交补。若 \(S_j\) 为相容的有限层 Selmer 群，取离散直极限后，它的连续特征恰好是一族彼此相容的有限层特征，故
+\[
+	\bigl(\varinjlim\nolimits_{\mathrm{res}} S_j\bigr)^\vee
+	\simeq\varprojlim\nolimits_{\mathrm{res}^{\vee}} S_j^\vee .
+\]
+这也是拓扑同构。离散群的紧集是有限集，左侧的紧开拓扑即逐点收敛拓扑，而直极限中任意有限多个元素都能在某个共同的有限层中表示。若另外用无限扩域上的上同调定义 Selmer 群，就要先比较有限层与无限层的局部条件，再计算有限层到无限层不变子群的限制映射的核与余核。在分圆塔的例子中，第三卷第~31.2.2~小节写出该限制映射及其对偶，第~31.2.3~小节将核与余核的计算归结为整体限制与局部误差。

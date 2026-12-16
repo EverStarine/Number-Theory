@@ -1,0 +1,124 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第13章　Abel 簇的算术
+% 纲要位置：数论计划纲要.md，第 3331 行。
+
+\chapter{Abel 簇的算术}
+\label{n3:ch:13}
+\BookChapterNumber{n3:ch:13}
+
+\begin{chapterabstract}
+设 \(A\) 是数域 \(K\) 上的 Abel 簇。怎样用有限多个点生成 \(A(K)\)？好约化限制了除点域的分歧，借此可证明对于每个固定的 \(m\ge2\)，有理点模 \(mA(K)\) 只有有限多个类。选出这些类的代表，每一步先减去当前点所在类的代表，再除以 \(m\)。对称充足线丛的典范高度控制这两步，最后只需处理一个固定的有限点集。在局部数域上，考察惯性群怎样作用于阶与剩余特征互素的挠点，还可以反过来判断约化。为此，本章比较惯性固定的挠点与 Néron 模型特殊纤维上的挠点。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从射影坐标或各位置的线丛度量计算 Weil 高度，辨认有界误差来自哪些选择。
+ \item 用倍乘极限构造 Néron--Tate 高度，从除点域的有限性和高度下降推出数域上的 Mordell--Weil 定理。
+ \item 求出常值椭圆曲线在有理函数域上的点，区分 Lang--Néron 定理中常数点的像与随参数变化的点。
+ \item 用 Néron 映射性质比较整模型，再由惯性在 Tate 模上的作用判断好约化、半稳定约化和潜在好约化。
+\end{itemize}
+\end{learninggoals}
+
+\hyperref[n3:ch:12]{上一章}在高亏格曲线上选定有理基点后，把曲线上的点映入 Jacobi 簇。要借助这个群研究有理点，先问数域 \(K\) 上的有理点群能否像椭圆曲线那样由有限多个点生成。下面对任意 Abel 簇 \(A/K\) 考察这个问题，先从曲线情形已经用过的除点开始。
+
+\ProseParagraphBreak
+
+给定 \(P\in A(K)\)，方程 \(2Q=P\) 总能在代数闭包中求解。若用 \(P+2R\) 代替 \(P\)，其中 \(R\in A(K)\)，只须将每个解 \(Q\) 换成 \(Q+R\)，而且 \(K(Q+R)=K(Q)\)。这提示我们按 \(2A(K)\) 的陪集归类。若陪集只有有限多个，就可以先为每类选定代表 \(P_0\)，再把任意 \(P\) 写成 \(P=P_0+2Q\)，其中 \(Q\) 仍在 \(K\) 上有理。要让反复这样做最终进入一个固定的有限点集，需要用一个高度控制每一步。
+
+\ProseParagraphBreak
+
+\hyperref[n3:ch:12]{上一章}证明，对称线丛沿乘二拉回后，恰是原线丛的四次张量幂。因此，用这条线丛定义的高度在倍点处等于原高度的四倍加上一项有界误差。取倍点极限可以消去误差，使倍乘关系精确成立。除点域的有限性还要用到好约化处的挠点性质。这个关系也可以反过来使用：固定一个异于剩余特征的素数 \(\ell\)，将惯性固定的 \(\ell\) 幂阶挠点约化到 Néron 模型的特殊纤维。考察所有层的相容列，便能由固定部分的秩判断恒等分支是否为 Abel 簇。
+
+\input{Part03/Chapter13/Section1301}
+\input{Part03/Chapter13/Section1302}
+\input{Part03/Chapter13/Section1303}
+\input{Part03/Chapter13/Section1304}
+\input{Part03/Chapter13/Section1305}
+
+\begin{chaptersummary}
+设 \(A\) 是数域 \(K\) 上的 Abel 簇，\(m\ge2\) 为整数。Kummer 映射把 \(A(K)/mA(K)\) 嵌入一次上同调群。除有限多个素位外，\(A\) 有好约化且 \(m\) 与剩余特征互素，故所有 \(m\) 分点都在局部的无分歧扩张中有理。结合除点域次数的一致上界和 Hermite--Minkowski 定理，便知可能的 Kummer 类只有有限多个。每一步从当前点减去它所在陪集的代表，再除以 \(m\)。对称充足线丛的典范高度的平方根满足三角不等式，并在除以 \(m\) 时缩为原来的 \(1/m\)，因此若干步后便进入一个固定的有界高度点集。由 Northcott 定理，其中的 \(K\)-点只有有限多个。对于函数域，常数点可以在高度零处就有无穷多个。对于有限生成的正则扩张，Lang--Néron 定理保证模去 Chow 迹的常数点像后所得的商群有限生成。
+
+\ProseParagraphBreak
+
+在局部数域上，固定一个与剩余特征不同的素数 \(\ell\)。惯性固定的 \(\ell^r\) 挠点若能沿乘 \(\ell\) 组成相容列，约化后便都落到 Néron 特殊纤维的恒等分支。该分支中，环面的每一维贡献秩一，Abel 商的每一维贡献秩二，幺幂群部分没有贡献。因此固定部分的秩等于整个 Tate 模的秩时，恒等分支只能是 Abel 簇，此时有好约化。\hyperref[n3:ch:14]{下一章}将考察另一个局部检验：将整体 Brauer 类在各完备化的点上取值，以此限制有理点。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:quadratic-map-naive-height}
+ 在 \(\mathbb P^1_{\mathbb Q}\) 上，用二次截面定义 \(f([u:v])=[u^2+v^2:uv]\)。对每个有理点 \(P\)，求 \(h(f(P))\) 的整坐标公式，并求 \(h(f(P))-2h(P)\) 的最大值和最小值。
+\end{exercise}
+\begin{solution}
+ 两个截面在代数闭包上也没有公共零点：若 \(uv=0\)，则另一个非零坐标的平方不为零。因此 \(f\) 是态射，且拉回 \(\mathcal O(1)\) 为 \(\mathcal O(2)\)。取互素整数 \(a,b\) 表示 \(P\)。若素数整除 \(ab\) 及 \(a^2+b^2\)，它整除其中一个坐标以后必整除另一个，矛盾。故像坐标仍互素，而且 \(a^2+b^2\ge |ab|\)，于是 \(h(f(P))=\log(a^2+b^2)\)。所求差为
+ \[
+             \log\frac{a^2+b^2}{\max(|a|,|b|)^2}.
+ \]
+ 最小值为零，在 \([1:0]\)、\([0:1]\) 取到；最大值为 \(\log2\)，在 \([1:1]\)、\([1:-1]\) 取到。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:height-change-one-prime}
+ 在 \(\mathbb P^1_{\mathbb Q}\) 的标准高度中只改变一个素数 \(p\) 处的度量，把定义纤维范数的分母 \(\max(|a|_p,|b|_p)\) 换成 \(\max(|a|_p,|pb|_p)\)。求新旧高度在全部有理点上的差，并求新高度在 \([0:1]\) 处的值。
+\end{exercise}
+\begin{solution}
+ 两个分母都按齐次坐标的比例缩放，所以它们的比值只依赖于点。由式~\eqref{n3:eq:height-adelic-fibre} 的负号，新高度减旧高度等于新分母与旧分母之比的对数。对互素整数 \(a,b\)，旧分母为一。若 \(p\nmid a\)，新分母也为一；若 \(p\mid a\)，则 \(b\) 为 \(p\)-进单位，有 \(|a|_p\le p^{-1}\)、\(|pb|_p=p^{-1}\)。故差值分别为零和 \(-\log p\)。在 \([0:1]\) 处所得新高度是 \(-\log p\)。在 \(p\) 处，新分母与旧分母之比始终介于 \(p^{-1}\) 和一之间，所以仍满足上述度量的有界性条件。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:canonical-height-difference-lattice}
+ 取椭圆曲线 \(E/K\) 及无穷阶点 \(T\in E(K)\)，其中 \(K\) 为数域。记 \(L_0=\mathcal O_E((O))\)，\(p_1,p_2:E^2\to E\) 为投影，\(d(P,Q)=P-Q\)。对 \(E^2\) 上的线丛 \(L=p_1^*L_0\otimes p_2^*L_0\otimes d^*L_0\)，求 \(\widehat h_L(aT,bT)\) 的 Gram 矩阵，并找出所有取得最小正高度的整数对 \((a,b)\)。
+\end{exercise}
+\begin{solution}
+ 记 \(c=\widehat h_{E}(T)>0\)。因三个映射都是群同态，对典范高度用张量积与拉回等式，得到
+ \[
+   \widehat h_L(aT,bT)=c\bigl(a^2+b^2+(a-b)^2\bigr),\qquad
+       G=c\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+ \]
+ 对非零整数对，\(a^2-ab+b^2\) 是正整数，在 \((1,0)\) 取一。等于一等价于 \((2a-b)^2+3b^2=4\)，因此 \(b=0,1,-1\)。逐个代入得 \(\pm(1,0),\ \pm(0,1),\ \pm(1,1)\)，它们的高度都是 \(2c\)。非对角元从差映射的拉回产生。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:division-points-northcott}
+ 设 \(A/K\) 是数域上的 Abel 簇，\(L\) 对称充足，\(P\in A(K)\) 为无穷阶点。对每个 \(r\ge1\) 任选 \(Q_r\in A(\bar K)\) 使 \(2^rQ_r=P\)。证明 \(\widehat h_L(Q_r)\to0\)，且 \([K(Q_r):K]\to\infty\)。这些分点能否有无穷多个同时落在同一个有限扩域中？
+\end{exercise}
+\begin{solution}
+ 倍乘映射 \([2^r]\) 满射，所以每次选择都存在。由倍乘公式，
+ \(\widehat h_L(Q_r)=4^{-r}\widehat h_L(P)\)，而 \(\widehat h_L(P)>0\)。这些高度严格递减，所选点因而两两不同。固定任意整数 \(D\)，由\cref{n3:prop:abel-height-northcott}，高度不超过 \(\widehat h_L(P)\)、次数不超过 \(D\) 的点只有有限多个；从某一项起，全部 \([K(Q_r):K]\) 都大于 \(D\)。特别地，固定的有限扩域只能包含有限多个这样的点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:local-kummer-at-five}
+ 设 \(E/\mathbb Q_5:y^2=x^3-x\)。求 \(E(\mathbb Q_5)/2E(\mathbb Q_5)\)，并找出代表四个不同局部 Kummer 类的点。可以从模五的点 \((2,1)\) 出发。
+\end{exercise}
+\begin{solution}
+ 方程的判别式为 \(64\)，是五进单位。依次取 \(x=0,1,2,3,4\)，模五的 \(y\) 分别有 \(1,1,2,2,1\) 种选择，加上原点共有八点。令 \(\bar Q=(2,1)\)。倍点切线斜率为 \((3\cdot 2^2-1)/2=3\bmod5\)，所以 \(2\bar Q=(0,0)\)。点 \(\bar Q\) 阶为四；二阶点 \(\bar U=(1,0)\) 与 \((0,0)\) 不同，故不在 \(\langle\bar Q\rangle\) 中。两者生成的群有八个元素，已包含约化曲线的全部 \(\mathbb F_5\)-有理点。因此模倍点的商是 \((\mathbb Z/2\mathbb Z)^2\)。
+
+ 在 \(\mathbb Q_5\) 上取 \(U=(1,0)\) 及 \(Q=(2,s)\)，其中 \(s^2=6,\ s\equiv1\bmod5\)；导数 \(2s\) 为单位，Hensel 引理给出该根。由\secref{n3:sec:1303}的好约化局部计算，约化在模二的商上诱导同构。于是 \(O,U,Q,U+Q\) 就是四个不同类的代表，Kummer 映射将其送到全部无分歧局部类。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:constant-trace-bielliptic}
+ 令 \(C/\mathbb C\) 为 \(y^2=x^6-1\) 的光滑射影模型，\(F=\mathbb C(C)\)，\(E:v^2=u^3-1\)。证明 \(E(F)/E(\mathbb C)\) 中由
+ \[
+                P=(x^2,y),\qquad Q=(x^{-2},iy/x^3)
+ \]
+ 给出的两个类在 \(\mathbb Z\) 上线性无关，并说明这与 Lang--Néron 定理有什么关系。
+\end{exercise}
+\begin{solution}
+ 代入方程，\(P\) 满足 \(y^2=(x^2)^3-1\)，而 \(Q\) 的第二坐标平方为 \(-y^2/x^6=x^{-6}-1\)，故都是 \(F\)-点。它们给出从 \(C\) 到 \(E\) 的两个有理映射，由固有性可延拓为态射。两个态射的第一坐标都非常值。乘以任何非零整数仍是非常值态射：原映射满射，而椭圆曲线的非零倍乘也是满射。
+
+ 设 \(a,b\in\mathbb Z\)。若 \(aP+bQ\) 是常数点，对参数作对合 \((x,y)\mapsto(-x,y)\)。常数点不动，\(P\) 不动而 \(Q\) 变为 \(-Q\)。将两个等式相减得 \(2bQ=O\)，所以 \(b=0\)；此后 \(aP\) 是常数只能有 \(a=0\)。这里 \(E_F\) 是常值簇，Chow 迹的常数点像恰为 \(E(\mathbb C)\)。定理断言此商有限生成；本例给出了商中秩为二的自由子群。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:tate-inertia-cardinality}
+ 在 \(K=\mathbb Q_5\) 上取分裂 Tate 曲线 \(E_q\)，其中 \(q=5^6\)。设 \(m=\ell^r\)，其中 \(\ell\ne5\) 是素数，\(r\ge1\)。计算 \(E_q[m](K^{\mathrm{nr}})\) 的元素个数，并指出只检验 \(m=3\) 将遗漏什么。
+\end{exercise}
+\begin{solution}
+ 在 \(K^{\mathrm{nr}}\) 上可用参数 \(z\bmod q^\mathbb Z\) 表示点：每个点和每个参数都已落在某个有限无分歧扩张中，因而可逐个使用 Tate 统一化定理。若点被 \(m\) 消去，便有 \(z^m=q^a\)；在参数类中调节 \(z\)，可使 \(0\le a<m\)，且这一 \(a\) 唯一。因无分歧扩张不改变值群，这个方程有解必有 \(m\mid6a\)。反之，该条件成立时 \(5^{6a/m}\) 是一个根；乘以全部 \(m\) 次单位根得到全部 \(m\) 个根。它们都在 \(K^{\mathrm{nr}}\) 中，因为 \(m\) 与五互素。对固定的 \(a\)，这些根模去 \(q^\mathbb Z\) 后仍互异，因为它们的比值是单位，而 \(q^\mathbb Z\) 中只有 \(1\) 是单位。
+
+ 模 \(m\) 有 \(\gcd(m,6)\) 个 \(a\) 满足要求，所以固定点数为 \(m\gcd(m,6)\)。取 \(m=3\) 得九个，全部三挠点都在无分歧扩张上有理；取 \(m=9\) 只有 \(27\) 个，小于全部 \(81\) 个九挠点。因而惯性在 \(T_3E_q\) 上并不平凡，这条乘法约化的曲线没有好约化。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:isogeny-and-reduction}
+ 设 \(A,B\) 是局部数域 \(K\) 上的 Abel 簇，且有 \(K\)-同源 \(f:A\to B\)。证明好约化、半稳定约化与潜在好约化都在同源下保持。再证已有半稳定约化的 Abel 簇若有潜在好约化，在 \(K\) 上就已有好约化。
+\end{exercise}
+\begin{solution}
+ 取异于剩余特征的素数 \(\ell\)。\chapref{n3:ch:12}证明 \(V_\ell f\) 是 \(G_K\)-等变同构，故惯性在两个有理 Tate 模上的作用互相共轭。作用是否平凡、是否逐元素幺幂、像是否有限，都在共轭下保持。将\secref{n3:sec:1305}的三个判据依次用于 \(A,B\)，即得前三个断言。即使 \(\ell\) 整除同源次数，有理 Tate 模上的同构仍然成立。
+
+ 最后，设同一个簇既半稳定又有潜在好约化。每个惯性算子 \(U\) 幺幂，又因惯性像有限而有 \(U^n=1\) 对某个 \(n>0\) 成立。其最小多项式一方面整除 \((X-1)^d\)（\(d\) 为表示维数），另一方面整除 \(X^n-1\)。后者在 \(\mathbb Q_\ell\) 上无重根，故 \(U=1\)。惯性作用平凡，再用好约化判据即得结论。
+\end{solution}

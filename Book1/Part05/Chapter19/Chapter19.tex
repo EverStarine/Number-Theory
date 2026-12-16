@@ -1,0 +1,151 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第19章　数域的类域论
+% 纲要位置：数论计划纲要.md，第 937 行。
+
+\chapter{数域的类域论}
+\label{n1:ch:19}
+\BookChapterNumber{n1:ch:19}
+
+\begin{chapterabstract}
+	数域中一个非零元素在各个完备化里可以有不同的互反像，但在同一有限交换扩张的 Galois 群中，这些像的乘积恒为单位元。为了证明这条乘积公式，我们先算出循环扩张的 idèle 类范数指数，再把局部不变量的求和归到分圆扩张。所得整体 Artin 映射把素理想的 Frobenius、局部单位的惯性作用和射线同余条件联系起来。反过来，从 idèle 类群的开有限指数子群出发，Kummer 构造及其下降给出具有指定范数群的交换扩张。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 用局部范数指数、\(S\)-单位的 Herbrand 商和素理想密度给出的上界计算循环扩张的范数指数，并从中推出 Hasse 范数定理。
+		\item 说明主 idèle 的局部互反像为何相消，从有限层的整体互反同构读出素理想的分裂行为。
+		\item 从局部单位群和实处符号求导子，根据给定的开有限指数子群确定对应类域的次数及包含关系。
+		\item 用判别式、理想类和模素理想的分解辨认一个显式类域，检验一组给定的局部循环特征能否同时实现。
+	\end{itemize}
+\end{learninggoals}
+
+\hyperref[n1:ch:18]{上一章}在 \(\mathbb Q(\sqrt{-5})\) 中比较了两个分裂素数 \(3\) 和 \(29\)。\(29\) 上方的两个素理想都是主理想，\(3\) 上方的两个素理想却都属于非主类。能不能再取一个扩张，使主素理想恰好是那些在上层完全分裂的素理想？本章末还会对 \(\mathbb Q(\sqrt{-23})\) 找到这样的扩张，并写出一个生成元的方程。
+
+\ProseParagraphBreak
+
+取 \(f(X)=X^3-X-1\)，其判别式为 \(-23\)。三个根的两两之差相乘，便得到 \(-23\) 的一个平方根，所以 \(f\) 的分裂域含有 \(K=\mathbb Q(\sqrt{-23})\)。因为 \(-23\equiv1\pmod8\) 且 \(-23\equiv6^2\pmod{59}\)，素数 \(2\) 和 \(59\) 在 \(K\) 中都分裂。到了 \(f\) 的分裂域，情形却不同。\(f\) 模 \(2\) 无根，因而不可约，模 \(59\) 则有三个不同的根 \(4,13,42\)。稍后将看到，这两处的 Frobenius 在三个根上分别作三循环和恒等置换。因此 \(2\) 上方的素理想在分裂域中的相对剩余次数为 \(3\)，\(59\) 上方的素理想则完全分裂。\secref{n1:sec:1908}将证明，\(59\) 上方的素理想是主理想，\(2\) 上方的素理想则代表阶为 \(3\) 的类。
+
+\ProseParagraphBreak
+
+对数域的有限交换扩张，要建立这种对应，先取底域的一个 idèle，对它的各个分量分别应用局部互反，再将这些像放到同一个 Galois 群中相乘。问题在于，换一个代表时会乘上一个主 idèle。固定这个主 idèle 所对应的 \(a\in K^\times\)。除有限多个有限位置外，\(a\) 都是单位，扩张也无分歧，故这些位置的局部互反像平凡。剩下的有限多个因子各自可能非平凡，只有它们相乘得到恒等自同构，结果才只依赖 idèle 类。
+
+\ProseParagraphBreak
+
+先用 idèle 与 \(S\)-单位的上同调计算范数指数，推出循环扩张的 Hasse 范数定理。再将主 idèle 的乘积问题化为局部 Brauer 不变量的求和，并借助这个范数定理换到分圆扩张。得到整体 Artin 映射后，可以从局部单位和实符号算出扩张导子，也可以从给定的范数子群构造类域。最后用这些结果辨认章首三次多项式的分裂域。
+
+\input{Part05/Chapter19/Section1901}
+\input{Part05/Chapter19/Section1902}
+\input{Part05/Chapter19/Section1903}
+\input{Part05/Chapter19/Section1904}
+\input{Part05/Chapter19/Section1905}
+\input{Part05/Chapter19/Section1906}
+\input{Part05/Chapter19/Section1907}
+\input{Part05/Chapter19/Section1908}
+
+\begin{chaptersummary}
+	对循环数域扩张 \(L/K\)，取有限集 \(S\) 包含全部无限位置和分歧位置，并使 \(\operatorname{Cl}_{S_L}(L)=1\)。将 \(S_L\)-idèle 群除以 \(S_L\)-单位群，便得到 idèle 类群。两个群的 Herbrand 商都含有各位置局部次数的乘积，单位群的 Herbrand 商还含有整体次数的倒数。求 idèle 类群的 Herbrand 商时，将前两者相除，便只留下扩张次数。与\chapref{n1:ch:18}的解析上界合用，这给出精确的范数指数和循环 Hasse 范数定理。再利用辅助分圆域证明主 idèle 的乘积公式，就得到有限交换扩张的同构 \(C_K/N_{L/K}C_L\simeq\operatorname{Gal}(L/K)\)。在无分歧有限位置，底域统一化元的像是算术 Frobenius；有限位置的导子指数是第一个被互反映射消去的单位滤过指标。
+
+	\ProseParagraphBreak
+
+	存在定理使这个同构可以反过来使用。取普通理想类群得到 Hilbert 类域，取带符号条件的射线类群得到相应的射线类域。在 \(\mathbb Q(\sqrt{-23})\) 的例子中，类数决定所求域的次数，三次方程给出候选生成元，惯性与 Frobenius 的计算把这个候选域同理想类对应起来。\hyperref[n1:ch:20]{下一章}转向正特征的整体函数域，idèle 上由常数域产生的次数映射将在互反律中占据一个单独的位置。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:idele-cohomology-finite-support}
+	设 \(L=\mathbb Q(i)\)，\(G=\operatorname{Gal}(L/\mathbb Q)\)。在每个 \(p\equiv3\bmod4\) 处取 \(H^2(G,L_w^\times)\) 的非零元，其余位置取零。这个族能否来自 \(H^2(G,\mathbb I_L)\)？若只在 \(3,7\) 两处取非零元呢？解释两个答案为何不同。
+\end{exercise}
+\begin{solution}
+	这些 \(p\) 都惰性，分解群是 \(G\)，且 \(L_w/\mathbb Q_p\) 是无分歧二次扩张。循环群的二次上同调是范数商；由单位范数满射及范数的赋值为偶数，商有两个元素，非零类由 \(p\) 代表。一个 idèle 值二次余圈对有限个 \((g,h)\in G^2\) 取值。把这些值中所有不为单位的有限位置合在一起，仍只有有限多个。在其余无分歧位置，单位群的二次上同调为零，故所得类在这些位置为零。由\cref{n1:prop:ray-coset-prime-density}，模 \(4\) 余 \(3\) 的素数有无穷多个，故第一族不能来自 idèle 上同调。
+
+	对第二族，取 idèle \(x\) 在 \(3,7\) 两处分别为 \(3,7\)，其余分量均为 \(1\)。它在 \(G\) 下不变，故通过 \(H^2(G,\mathbb I_L)=\mathbb I_L^G/N_G\mathbb I_L\) 给出所需的类。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:herbrand-real-quadratic-s-units}
+	取 \(L=\mathbb Q(\sqrt2)\)，令 \(S\) 初始只含 \(\mathbb Q\) 的实位置，\(E_{L,S}\) 表示在 \(S\) 上方以外处处为单位的元素群。直接计算循环群 \(G=\operatorname{Gal}(L/\mathbb Q)\) 在 \(E_{L,S}\) 上的 Herbrand 商。分别把 \(3\) 或 \(7\) 加入原来的 \(S\)，这个商怎样改变？
+\end{exercise}
+\begin{solution}
+	初始的单位群为 \(\{\pm1\}\langle\varepsilon\rangle\)，其中 \(\varepsilon=1+\sqrt2\)（\cref{n1:ex:quadratic-l-eight}）。非平凡自同构 \(\sigma\) 把 \(\varepsilon\) 送到 \(-\varepsilon^{-1}\)。因 \(E_{L,S}^G=\{\pm1\}\) 且 \(N\varepsilon=-1\)，零次 Tate 群平凡。范数为 \(1\) 的单位是 \(\{\pm1\}\langle\varepsilon^2\rangle\)，而 \((\sigma-1)E_{L,S}\) 由 \(-\varepsilon^{-2}\) 生成，二者之商有两个元素。故 Herbrand 商为 \(1/2\)。
+
+	计算 \(S\)-单位的 Herbrand 商只要求 \(S\) 包含全部无限位置，无须加入分歧素数 \(2\)。由式~\eqref{n1:eq:s-unit-herbrand}，加入一个有限位置时，\(S\)-单位 Herbrand 商的乘因子为该处的分解群阶。因 \(2\) 模 \(3\) 非平方，而 \(3^2\equiv2\bmod7\)，\(3\) 惰性，\(7\) 分裂。两种新商分别为 \(2\cdot(1/2)=1\) 和 \(1\cdot(1/2)=1/2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:global-biquadratic-two-norm-coordinates}
+	设 \(L=\mathbb Q(\sqrt2,\sqrt3)\)。记 \(c_p\in C_{\mathbb Q}\) 为只在 \(p\) 处取 \(p\)、其余分量取 \(1\) 的类。对 \(L\) 的每个二次子域 \(E\)，判断 \(c_5,c_7,c_5c_7\) 中哪些属于 \(N_{E/\mathbb Q}C_E\)。再判定这三个类在 \(C_{\mathbb Q}/N_{L/\mathbb Q}C_L\) 中的关系。
+\end{exercise}
+\begin{solution}
+	以 \(\sqrt2,\sqrt3\) 上的两个符号表示自同构，\(\sqrt6\) 上的符号为其积。\(5,7\) 均无分歧；模 \(5\) 的非零平方为 \(1,4\)，模 \(7\) 的为 \(1,2,4\)。故两个 Frobenius 分别为 \((-,-)\) 和 \((+,-)\)，其积为 \((-,+)\)。由整体互反律，一个 idèle 类是来自某一二次子域的范数，当且仅当其对应自同构在该子域的根式上取正号。因此 \(c_5\) 只来自 \(\mathbb Q(\sqrt6)\)，\(c_7\) 只来自 \(\mathbb Q(\sqrt2)\)，而 \(c_5c_7\) 只来自 \(\mathbb Q(\sqrt3)\)。两个坐标都为正才来自 \(L\)；题中的三个类恰好代表范数商的三个非平凡元素，各有阶 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cyclotomic-local-invariants-minus-six}
+	令 \(L=\mathbb Q(\zeta_5)\)，\(\sigma(\zeta_5)=\zeta_5^2\)。求循环代数 \((L/\mathbb Q,\sigma,-6)\) 在各位置的不变量，并由局部次数解释 \(L\) 如何同时消去它们。
+\end{exercise}
+\begin{solution}
+	取 \(\chi(\sigma)=1/4+\mathbb Z\)。在 \(2,3\) 处，无分歧公式给出指数 \(2,3\bmod5\)；因为 \(3\equiv2^3\bmod5\)，对应不变量分别为 \(1/4,3/4\)。在 \(5\) 处，\(-6\) 为模 \(5\) 余 \(-1\) 的单位，按式~\eqref{n1:eq:rational-idelic-cyclotomic}取其逆仍为 \(-1\)，即 \(\sigma^2\)。在实位置负号也给出 \(\sigma^2\)。两处的不变量均为 \(1/2\)。其余各处扩张无分歧且参数为单位，贡献零。四个不变量在 \(\mathbb Q/\mathbb Z\) 中的和是 \(2+\mathbb Z=0\)。在 \(2,3\) 处的局部次数为 \(4\)，在 \(5\) 处全分歧、次数为 \(4\)，在实处局部次数为 \(2\)。扩张标量将不变量分别乘以这些次数，所得均为零。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:conductors-cyclotomic-nine}
+	求 \(\mathbb Q(\zeta_9)\) 及其最大实子域的最小模，并指出由模 \(9\) 降到模 \(3\) 会失去哪一种局部作用。
+\end{exercise}
+\begin{solution}
+	全域的 Galois 群是 \((\mathbb Z/9\mathbb Z)^\times\)，实子域的群是此群模去 \(\langle-1\rangle\) 的商。由分圆公式，两域的有限导子均整除 \(9\)，而实处的负号仅在全域上作用非平凡。在 \(3\) 处取单位 \(4=1+3\)，其互反像的幂指数是 \(4^{-1}\equiv7\bmod9\)。它在全域及实子域上都非平凡，因为 \(7\not\equiv\pm1\bmod9\)。模 \(3\) 会消去这个来自第一层主单位群的三阶作用，故两者都必须保留模 \(9\)。最小模依次为 \(9\infty\) 和 \(9\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:real-modulus-fifteen}
+	在 \(\mathbb Q\) 上取有限模 \(15\)，省略实位置。计算射线类群，求相应类域中 \(2\) 的 Artin 符号及其分解型。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:prop:rational-cyclotomic-ray}，射线类群为 \((\mathbb Z/15\mathbb Z)^\times/\langle-1\rangle\)，阶为 \(8/2=4\)。因 \(2^2=4\not\equiv\pm1\bmod15\) 而 \(2^4\equiv1\bmod15\)，\(2\) 的类生成这个商群。类域是 \(\mathbb Q(\zeta_{15}+\zeta_{15}^{-1})\)；它的次数等于 \(4\)，分圆扩张的整体 Artin 映射在此实子域上的限制与模 \(15\) 的射线投影有相同的核。算术 Frobenius 把所给生成元送到 \(\zeta_{15}^{2}+\zeta_{15}^{-2}\)。其阶为 \(4\)，所以 \(2\) 在这个四次域中惰性。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:narrow-hilbert-sqrt-three}
+	设 \(K=\mathbb Q(\sqrt3)\)，记把 \(\sqrt3\) 分别送到正数和负数的实嵌入所定的位置为 \(v_+,v_-\)。已知 \(K\) 的窄 Hilbert 类域是 \(M=K(i)=\mathbb Q(\zeta_{12})\)。分别取模 \(v_+\) 和 \(v_+v_-\)，计算相应的射线类群及素理想 \(\mathfrak p=(\sqrt3)\) 的 Artin 符号。在 \(M\) 中 \(\mathfrak p\) 上方的剩余域上验证第二个符号。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:exm:ray-real-sqrt-three}，\(K\) 的普通类数为 \(1\)。只要求在 \(v_+\) 处为正时，每个分式理想都有符合条件的生成元，因为乘以单位 \(-1\) 能改变这个符号。故射线类群平凡，\(\mathfrak p\) 的 Artin 符号为恒等。
+
+	若两处均要求为正，单位的符号对只有 \((+,+),(-,-)\)。事实上，\(\mathcal O_K=\mathbb Z[\sqrt3]\)，负范数单位将给出 \(x^2-3y^2=-1\)，这在模 \(3\) 时无解。因此射线类群是四个符号对模去这两个同号对所得的二阶群。\(\sqrt3\) 的范数为 \(-3\)，它的任一单位倍在两个位置都异号，故 \(\mathfrak p\) 的像是 \(\operatorname{Gal}(M/K)\) 的非平凡元。具体地，\(\mathcal O_K/\mathfrak p=\mathbb F_3\)，而 \(X^2+1\) 在 \(\mathbb F_3\) 上不可约。因为 \(M/K\) 在 \(\mathfrak p\) 无分歧，算术 Frobenius 将 \(i\) 的约化送到 \(i^3=-i\) 的约化。这两个约化互异，所以它在 \(M\) 中也将 \(i\) 送到 \(-i\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:gaussian-ray-class-field-three}
+	将上题的 \(M\) 改看作 \(\mathbb Q(i)\) 的扩张。证明它是模 \((3)\) 的射线类域，并计算 Gauss 整数环中素理想 \((2+i)\) 的 Frobenius。
+\end{exercise}
+\begin{solution}
+	记 \(K'=\mathbb Q(i)\)。由\cref{n1:exm:narrow-hilbert-sqrt-three}知 \(|d_M|=144\)，又 \(|d_{K'}|=4\)，故相对判别式的绝对范数为 \(144/4^2=9\)。\(3\) 在 \(K'\) 中惰性，\((3)\) 的范数恰为 \(9\)，故相对判别式就是 \((3)\)。这个二次扩张只在此处分歧。分歧指数 \(2\) 与剩余特征 \(3\) 互素，故分歧是温和的。惯性群非平凡而第一层主单位的像平凡，所以导子指数为 \(1\)。因此 \(M\) 包含在模 \((3)\) 的射线类域中。由\cref{n1:exm:ray-mod-three-gaussian}该射线类群的阶为 \(2\)，比较次数即得相等。
+
+	取 \(\zeta_{12}=e^{2\pi i/12}\)。\((2+i)\) 的绝对范数为 \(5\)，故它的算术 Frobenius 在十二次单位根上取五次幂。它固定 \(i\)，因为 \(5\equiv1\bmod4\)；它将 \(\sqrt3=\zeta_{12}+\zeta_{12}^{-1}\) 送到 \(-\sqrt3\)，故给出唯一的非平凡自同构。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:kummer-descent-real-cubic}
+	置 \(E=\mathbb Q(\zeta_3)\)，\(\lambda=3+\zeta_3,\ \alpha=\lambda/\bar\lambda\)，并令 \(t^3=\alpha\)。证明 \(E(t)/E\) 为三次循环扩张，并将它下降为 \(\mathbb Q\) 上的一个三次循环域，写出该域一个生成元的方程。
+\end{exercise}
+\begin{solution}
+	因 \(N_{E/\mathbb Q}\lambda=7\)，且 \(7\) 在 \(E\) 中分裂，\((\lambda),(\bar\lambda)\) 是两个不同的素理想：若两者相等，该素理想也会整除 \(\lambda-\bar\lambda=\zeta_3-\zeta_3^2\)，后者范数为 \(3\)。因此 \(\alpha\) 在 \((\lambda)\) 的赋值为 \(1\)，不是立方。因此 \(X^3-\alpha\) 在 \(E\) 中无根，作为三次多项式即为不可约。域 \(E\) 含三次单位根，故 \(E(t)/E\) 是三次循环扩张。固定 \(E\) 并令 \(\sigma(t)=\zeta_3t\)，所得自同构 \(\sigma\) 生成其 Galois 群。
+
+	因为 \(\bar\alpha=\alpha^{-1}\)，共轭可提升为 \(c(t)=t^{-1}\)，且 \(c^2=1\)。从 \(c\sigma(t)=\zeta_3^{-1}t^{-1}=\sigma c(t)\) 可知两自同构交换。它们给出六个不同自同构，故 \(E(t)/\mathbb Q\) 为 Galois 扩张，\(c\) 的固定域为三次循环域。令 \(y=t+t^{-1}\)，则 \(c(y)=y\)。因 \(t\) 满足 \(T^2-yT+1=0\) 而 \([E(t):E]=3\)，\(y\notin E\)，所以 \(y\) 生成该固定域，且与 \(E\) 合成即得 \(E(t)\)。最后 \(\lambda+\bar\lambda=5,\ \lambda\bar\lambda=7\)，故 \(y^3-3y=\alpha+\alpha^{-1}=(25-14)/7=11/7\)。所求方程是 \(7y^3-21y-11=0\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cyclic-norm-real-seven}
+	令 \(F=\mathbb Q(t)\)，其中 \(t=\zeta_7+\zeta_7^{-1}\)。先用局部条件判定 \(N_{F/\mathbb Q}(z)=377\) 及 \(N_{F/\mathbb Q}(z)=754\) 是否有解，再为有解的方程给出一个具体解。
+\end{exercise}
+\begin{solution}
+	\(F\) 为三次循环域。\(377=13\cdot29\)，这两个素数模 \(7\) 分别与 \(-1,1\) 同余，所以在 \(F\) 中完全分裂，两处范数均可任取。在 \(7\) 处，\(377\equiv-1\bmod7\)。方程 \(X^3=377\) 在 \(-1\bmod7\) 有单根，故有 \(7\) 进解；把该解看作底域元素，其局部范数正是它的三次幂，因为 \(7\) 全分歧、局部次数为三。其余有限处无分歧，单位都是单位的范数；实处完全分裂。因此由\cref{n1:cor:cyclic-hasse-norm}，\(377\) 是整体范数。模去 \(\{\pm1\}\) 后 \(2\bmod7\) 的阶为 \(3\)，故 \(2\) 在 \(F\) 中惰性。该处范数的赋值必须被 \(3\) 整除，但 \(754=2\cdot377\) 在 \(2\) 处的赋值为 \(1\)，第二个方程无解。
+
+	将 \(1+\zeta_7+\cdots+\zeta_7^6=0\) 除以 \(\zeta_7^3\)，再用 \(\zeta_7^2+\zeta_7^{-2}=t^2-2\) 和 \(\zeta_7^3+\zeta_7^{-3}=t^3-3t\)，得 \(t^3+t^2-2t-1=0\)。记左边为 \(f(t)\)；因 \(F\) 的次数是 \(3\)，\(f\) 是最小多项式。为找出范数为 \(13,29\) 的元素，可试算小整数 \(a\) 处的 \(N(a-t)=f(a)\)。取 \(a=\pm3\)，有 \(N(3-t)=f(3)=29\)，\(N(3+t)=-f(-3)=13\)。可取 \(z=(3-t)(3+t)=9-t^2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:wang-minimal-cyclic-degree}
+	设 \(L=\mathbb Q(\zeta_{17})\)，\(F\) 为其中唯一的八次子域。列出使素数 \(p\ne17\) 在 \(L\) 中的剩余次数恰为 \(8\) 的全部模 \(17\) 剩余类，并求这些素数在 \(F\) 中的剩余次数。再考虑 \(\mathbb Q\) 的有限 Galois 扩张，要求它在 \(2\) 处的完备化是 \(\mathbb Q_2\) 的无分歧八次扩张。证明这样的整体扩张的最小次数为 \(16\)。
+\end{exercise}
+\begin{solution}
+	\(\operatorname{Gal}(L/\mathbb Q)=(\mathbb Z/17\mathbb Z)^\times\) 为十六阶循环群，无分歧素数的剩余次数等于 \(p\bmod17\) 的阶。因 \(2^4\equiv-1\bmod17\)，\(2\) 生成唯一的八阶子群。恰有阶 \(8\) 的元素是它的奇数次幂 \(2,2^3,2^5,2^7\)，对应剩余类 \(2,8,15,9\bmod17\)。\(\operatorname{Gal}(L/F)=\{1,-1\}\)，而每个上述元素的四次幂都是 \(-1\)，故它在商群中的阶恰为 \(4\)。于是这些素数在 \(F\) 中的剩余次数均减为 \(4\)。
+
+	特别地，\(L\) 在 \(2\) 处实现了无分歧八次扩张，而 \(F\) 在该处只有次数 \(4\)。任一有限 Galois 扩张若在 \(2\) 处有指定的八次完备化，其整体次数必被分解群阶 \(8\) 整除。若整体次数也是 \(8\)，则群等于这个循环分解群，将其 Frobenius 送到 \(1/8+\mathbb Z\)，再沿整体 Artin 映射拉回，便得到 \(C_{\mathbb Q}\) 上的一个八阶特征，其在 \(2\) 处为 \(x\mapsto v_2(x)/8+\mathbb Z\)。\cref{n1:exm:wang-sixteen}已用主 idèle \(16\) 排除了这个特征。因此最小的可能次数是 \(16\)，由 \(L\) 达到。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:hilbert-minus-twentythree-thirteen}
+	设 \(K=\mathbb Q(\sqrt{-23})\)，\(\omega=(1+\sqrt{-23})/2\)，\(H\) 为其 Hilbert 类域。令 \(g\) 为 \(\mathfrak p_2=(2,\omega)\) 在 \(H/K\) 中的算术 Frobenius。求 \(13\) 在 \(K\) 中的分解，并以 \(g\) 表示两个上方素理想在 \(H/K\) 中的 Frobenius。
+\end{exercise}
+\begin{solution}
+	\(\omega\) 的最小多项式为 \(X^2-X+6\)，判别式 \(-23\equiv3\equiv4^2\pmod{13}\)，故模 \(13\) 的两个根为 \((1\pm4)/2\equiv9,5\pmod{13}\)。因此 \((13)=\mathfrak q_9\mathfrak q_5\)，其中 \(\mathfrak q_b=(13,\omega-b)\)。因 \(N(4+\omega)=4^2+4+6=26\)，且 \(4+\omega\) 同时属于 \(\mathfrak p_2\) 与 \(\mathfrak q_9\)，比较范数得 \((4+\omega)=\mathfrak p_2\mathfrak q_9\)。在普通类群中取类，\([\mathfrak q_9]=[\mathfrak p_2]^{-1}\)，\([\mathfrak q_5]=[\mathfrak p_2]\)。Hilbert 类域的 Artin 同构因而把它们分别送到 \(g^{-1},g\)。由\cref{n1:exm:hilbert-minus-twentythree-cubic}，\(\mathfrak p_2\) 不是主理想，而 \(\mathfrak p_2^3\) 是主理想，故 \(g\) 的阶为 \(3\)。所以这两个像不同，且两个素理想在 \(H/K\) 中均惰性。
+\end{solution}

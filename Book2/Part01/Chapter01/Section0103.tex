@@ -1,0 +1,194 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 1.3 双曲线法与平滑化
+% 纲要位置：数论计划纲要.md，第 1328 行。
+
+\section{双曲线法与平滑化}
+\label{n2:sec:0103}
+
+按列数双曲线 \(ab=x\) 下及曲线上的正整数点，每列要算一次 \(\lfloor x/a\rfloor\)，共要取整 \(\lfloor x\rfloor\) 次。章首只数了 \(a\le\sqrt x\) 的列和 \(b\le\sqrt x\) 的行。若把两处的截断位置分别换成 \(U,V\)，怎样选择它们才能数到每个点？
+
+\ProseParagraphBreak
+
+若选 \(UV=x\)，一个点只要同时越过两条截断线，也就是 \(a>U,b>V\)，它的乘积就会超过 \(x\)，不在要数的范围里。因此 \(a\le U\) 的列和 \(b\le V\) 的行已经覆盖所有要数的点。反过来，两者重叠的矩形中，每个点都满足 \(ab\le UV=x\)。若权重能写成 \(f(a)g(b)\)，在矩形内 \(a,b\) 可独立取值，故总权重就是两个单变量和的乘积。
+
+% 纲要位置：数论计划纲要.md，第 1330 行。
+\subsection{双曲线下格点的分解}
+\label{n2:subsec:0103:01}
+
+用上面的权求和时，所有满足 \(ab=n\) 的点的权重之和就是 \((f*g)(n)\)。沿两条坐标轴分别截断，再扣除同时被数了两次的矩形，这种分拆称为\term[Dirichletshuangquxianfa]{Dirichlet 双曲线法}[Dirichlet's hyperbola method]。
+
+\begin{proposition}\label{n2:prop:dirichlet-hyperbola}
+	设 \(f,g\) 是复值算术函数，\(F(t)=\sum_{a\le t}f(a)\)、\(G(t)=\sum_{b\le t}g(b)\)。取实数 \(U,V\ge1\)，使 \(UV=x\)。则
+	\begin{equation}\label{n2:eq:dirichlet-hyperbola}
+		\sum_{n\le x}(f*g)(n)
+		=\sum_{a\le U}f(a)G(x/a)
+		 +\sum_{b\le V}g(b)F(x/b)-F(U)G(V).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	左边按 \(ab=n\) 展开。若 \(a>U\) 且 \(b>V\)，则 \(ab>x\)，所以每个应计入的点都满足 \(a\le U\) 或 \(b\le V\)。分别固定 \(a\) 或 \(b\) 后求和，就得到右边的前两项。两项的交集是整个矩形 \(a\le U,\ b\le V\)，其中各点都满足 \(ab\le UV=x\)。它的权重为 \(F(U)G(V)\)，扣除一次便得等式。用非严格不等号保留边界，恰落在 \(ab=x\) 上的点也计数一次。
+\end{proof}
+
+\begin{example}\label{n2:exm:hyperbola-twelve}
+	如\cref{n2:fig:hyperbola-twelve}，取 \(x=12,\ U=3,\ V=4\)，各点的权都为 \(1\)。前三列有 \(12+6+4=22\) 个点，前四行有 \(12+6+4+3=25\) 个点。减去矩形内的 \(12\) 个点，得到 \(35\)。点 \((3,4)\) 正落在双曲线上，按行、按列各计一次，再随矩形扣去一次。
+\end{example}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[x=0.56cm,y=0.31cm]
+		\fill[blue!9] (0,0) rectangle (3,4);
+		\draw[->] (0,0) -- (13,0) node[right] {\(a\)};
+		\draw[->] (0,0) -- (0,13) node[above] {\(b\)};
+		\draw[dashed,gray] (3,0) -- (3,4) -- (0,4);
+		\draw[blue!65!black,domain=1:12,samples=65] plot (\x,{12/\x});
+		\foreach \m in {1,...,12} {
+			\pgfmathtruncatemacro{\lastb}{12/\m}
+			\foreach \n in {1,...,\lastb} {
+				\fill (\m,\n) circle[radius=1.05pt];
+			}
+		}
+		\node[below] at (3,0) {\(3\)};
+		\node[left] at (0,4) {\(4\)};
+		\node[above right] at (5.4,2.3) {\(ab=12\)};
+	\end{tikzpicture}
+	\caption{双曲线下的正整数点，着色矩形中的点同时属于前三列和前四行}
+	\label{n2:fig:hyperbola-twelve}
+\end{figure}
+
+% 纲要位置：数论计划纲要.md，第 1331 行。
+\subsection{除数函数的求和公式}
+\label{n2:subsec:0103:02}
+
+由 \(\tau=\mathbf1*\mathbf1\)，每个格点的权都是 \(1\)。取 \(U=V=\sqrt x\)，交换坐标后两段求和相同。它们重叠的正方形含有 \(\lfloor\sqrt x\rfloor^2\) 个点，约为 \(x\) 个。要求出除数函数的部分和中与 \(x\) 成正比的一项，就须计入扣掉这个正方形的影响。
+
+\begin{theorem}\label{n2:thm:divisor-summatory}
+	设 \(D(x)\coloneqq\sum_{n\le x}\tau(n)\)，其中 \(x\ge1\) 为实数。记 \(\gamma=\lim_{k\to\infty}(\sum_{j=1}^k1/j-\log k)\)。则
+	\begin{equation}\label{n2:eq:divisor-summatory}
+		D(x)=x\log x+(2\gamma-1)x+O(\sqrt x),
+	\end{equation}
+	其中隐含常数为绝对常数。
+\end{theorem}
+\begin{proof}
+	在\eqref{n2:eq:dirichlet-hyperbola}中令 \(f=g=\mathbf1\)、\(U=V=\sqrt x\)，记 \(k=\lfloor\sqrt x\rfloor\)，得到
+	\[
+		D(x)=2\sum_{a=1}^k\Big\lfloor\frac{x}{a}\Big\rfloor-k^2
+		=2x\sum_{a=1}^k\frac1a-k^2+O(k).
+	\]
+	取整造成的总误差绝对值至多为 \(2k\)。由\cref{n2:lem:harmonic-remainder}，调和和等于 \(\log k+\gamma+O(1/k)\)，乘以 \(2x\) 后，误差为 \(O(x/k)=O(\sqrt x)\)，因为 \(k\ge\sqrt x/2\)。又有
+	\[
+		0\le\log\sqrt x-\log k\le\frac{\sqrt x-k}{k}\le\frac1k,
+		\qquad 0\le x-k^2<2k+1 .
+	\]
+	因此 \(2x\log k=x\log x+O(\sqrt x)\)，而 \(-k^2=-x+O(\sqrt x)\)。合并各项即得所述公式。
+\end{proof}
+
+这条渐近式也见\cite[式~(27.11.2)]{DLMF-Partial-Sums}。用同一个 \(D(x)\) 作部分求和还可以求带权的约数和，见\cref{n2:ex:weighted-divisor-sum}。
+
+% 纲要位置：数论计划纲要.md，第 1332 行。
+\subsection{双曲线法的截断参数}
+\label{n2:subsec:0103:03}
+
+在除数问题中，按 \(a\le U\) 求和与按 \(b\le V\) 求和的逐项取整分别引入 \(O(U)\) 和 \(O(V)\) 的误差。在约束 \(UV=x\) 下，\(U+V\ge2\sqrt x\)，取 \(U=V=\sqrt x\) 时这个上界中的两项大小相同。若只数 \(ab^2\le x\) 的正整数对，可以在双曲线下只看形如 \((a,b^2)\) 的点。按 \(a\le U\) 和 \(b\le V\) 截断，第二坐标的上限就是 \(V^2\)，故应取 \(UV^2=x\)。这时两段求和分别至多有 \(U,V\) 项。
+
+\begin{example}\label{n2:exm:hyperbola-square-divisors}
+	正整数 \(n\) 的平方因子数为 \(\sum_{b^2\mid n}1\)。记它到 \(x\) 的总和为 \(T(x)\)，即 \(T(x)=\#\{(a,b)\in\mathbb Z_{>0}^2:ab^2\le x\}\)。我们将求出两个主项。为此设
+	\[
+		\zeta(2)\coloneqq\sum_{b=1}^{\infty}\frac1{b^2},\qquad
+		c\coloneqq\lim_{k\to\infty}
+		\left(\sum_{a=1}^k a^{-1/2}-2\sqrt k\right).
+	\]
+	第一个级数由积分比较收敛。第二个极限也存在：记括号内为 \(c_k\)，因 \(t^{-1/2}\) 单调递减，
+	\[
+		0\le c_k-c_{k+1}
+		=\int_k^{k+1}\!\bigl(t^{-1/2}-(k+1)^{-1/2}\bigr)\,\mathrm{d}t
+		\le k^{-1/2}-(k+1)^{-1/2}.
+	\]
+	把不等式从 \(k\) 加到 \(l-1\)，中间各项相消，得到 \(0\le c_k-c_l\le k^{-1/2}-l^{-1/2}\)。所以 \((c_k)\) 收敛，令 \(l\to\infty\) 还可得 \(\lvert c_k-c\rvert\le k^{-1/2}\)。又因 \(c_1=-1\)，有 \(c\le-1\)。对任意实数 \(U,V\ge1\)，由此及积分比较分别得到
+	\[
+		\sum_{a\le U}a^{-1/2}=2\sqrt U+c+O(U^{-1/2}),\qquad
+		\sum_{b>V} b^{-2}=\frac1V+O(V^{-2}).
+	\]
+	第一式中取 \(k=\lfloor U\rfloor\)，有 \(0\le\sqrt U-\sqrt k=(U-k)/(\sqrt U+\sqrt k)\le U^{-1/2}\)；第二式中的尾和夹在 \(1/(\lfloor V\rfloor+1)\) 与 \(1/\lfloor V\rfloor\) 之间。
+
+	现在令 \(UV^2=x\)。先按 \(b\le V\) 数，再按 \(a\le U\) 数，得到
+	\[
+		T(x)=\sum_{b\le V}\Big\lfloor\frac{x}{b^2}\Big\rfloor
+		+\sum_{a\le U}\Big\lfloor\sqrt{\frac{x}{a}}\Big\rfloor
+		-\lfloor U\rfloor\lfloor V\rfloor .
+	\]
+	用实数本身代替两个和中的取整式，再用上面的估计，得到
+	\[
+		\begin{aligned}
+			x\sum_{b\le V}b^{-2}+O(V)
+			&=\zeta(2)x-x/V+O(x/V^2+V),\\
+			\sqrt x\sum_{a\le U}a^{-1/2}+O(U)
+			&=2\sqrt{xU}+c\sqrt x+O(\sqrt{x/U}+U).
+		\end{aligned}
+	\]
+	矩形中的点数为 \(UV+O(U+V)\)。由于 \(x/V=UV=\sqrt{xU}\)，三个含 \(UV\) 的项恰好相消，而 \(x/V^2=U,\ \sqrt{x/U}=V\)。于是
+	\[
+		T(x)=\zeta(2)x+c\sqrt x+O(U+V).
+	\]
+	取 \(V=x^{1/3}\)、\(U=x/V^2=x^{1/3}\)，便将余项控制为 \(O(x^{1/3})\)，比刚求出的第二项还小。这个选择平衡了两段中的取整次数。在原来的双曲线坐标 \((a,b^2)\) 中，截断位置分别为 \(x^{1/3}\) 和 \(x^{2/3}\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1333 行。
+\subsection{平滑截断及其误差}
+\label{n2:subsec:0103:04}
+
+区间 \(n\le x\) 的示性函数在端点跳跃。若要对权函数求导，可以让它从 \(x\) 到 \(x+h\) 逐渐由 \(1\) 降到 \(0\)，并在两个接点保持光滑，这称为\term[pinghuajieduan]{平滑截断}[smooth cutoff]。要由所得的和恢复原来的和，需要知道过渡区间中各项的符号或大小。
+
+\begin{proposition}\label{n2:prop:smooth-cutoff-comparison}
+	取实直线上的非负光滑函数 \(\rho\)，满足 \(\operatorname{supp}\rho\subset[0,1]\) 且 \(\int_0^1\rho(t)\,\mathrm{d}t=1\)。定义 \(W(s)\coloneqq\int_s^\infty\rho(t)\,\mathrm{d}t\)。对复数列 \((a_n)_{n\ge1}\)、实数 \(y\) 及 \(h>0\)，记
+	\[
+		A(y)=\sum_{n\le y}a_n,\qquad
+		S(y,h)=\sum_{n\ge1}a_n W\bigl((n-y)/h\bigr).
+	\]
+	则对 \(x\ge h\) 有 \(S(x,h)=\int_0^1 A(x+ht)\rho(t)\,\mathrm{d}t\)，且
+	\[
+		\lvert S(x,h)-A(x)\rvert\le\sum_{x<n\le x+h}\lvert a_n\rvert .
+	\]
+	若所有 \(a_n\ge0\)，则还有
+	\begin{equation}\label{n2:eq:unsmooth-sandwich}
+		S(x-h,h)\le A(x)\le S(x,h).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	当 \(s\le0\) 时 \(W(s)=1\)，当 \(s\ge1\) 时 \(W(s)=0\)，而其余各点有 \(0\le W(s)\le1\)。除去 \(n\le x\) 的项，剩余项都落在 \(x<n\le x+h\)，三角不等式给出第一个界。将 \(W((n-x)/h)\) 写成 \(\int_0^1\mathbf 1_{\{n\le x+ht\}}\rho(t)\,\mathrm{d}t\)，因 \(n\le x+h\) 只涉及有限多项，可逐项求和得到积分等式。对 \(a_n\ge0\) 的情形，左移 \(h\) 后的权只计入 \(n\le x\)，且每项的权至多为 \(1\)，得到左侧不等式；右侧由原权在 \(n\le x\) 上等于 \(1\) 得出。
+\end{proof}
+
+这样的权可以直接构造。在 \(0<t<1\) 上取 \(\rho(t)\) 正比于 \(\exp(-1/(t(1-t)))\)，在区间外和两端令它为零，再用积分确定比例常数。每阶导数在开区间上都是原指数函数乘以一个只在两端可能有极点的有理函数。指数衰减快于任意幂，两端的所有导数都延拓为零。对 \(j\ge1\)，复合后的权函数的第 \(j\) 阶导数满足
+\[
+	\left|\frac{\mathrm{d}^j}{\mathrm{d}u^j}W\bigl((u-x)/h\bigr)\right|
+	\le h^{-j}\sup_s\lvert W^{(j)}(s)\rvert .
+\]
+缩短过渡区间减少了边界处参与求和的项，却增大了导数上界。
+
+\ProseParagraphBreak
+
+若各项非负，先用左右两个平滑和夹住原计数 \(A(x)\)，再把两个估计的主项都换到同一端点。设 \(a_n\ge0\)，对 \(y=x-h,x\) 都有 \(\lvert S(y,h)-M(y)\rvert\le E\)，其中实值函数 \(M\) 在 \([x-h,x]\) 可微且 \(\lvert M'\rvert\le L\)。由\eqref{n2:eq:unsmooth-sandwich}可得
+\[
+	M(x)-Lh-E\le A(x)\le M(x)+E .
+\]
+所以还原端点时增加的误差至多是 \(Lh\)。若系数可变号，夹逼的证明便失去了单调性，此时可以改用命题中的绝对值和控制边界。
+
+% 纲要位置：数论计划纲要.md，第 1334 行。
+\subsection{除数和的误差估计}
+\label{n2:subsec:0103:05}
+
+要把不同参数下的误差界相加，先看每个界怎样依赖参数。例如要数满足 \(rab\le x,\ r\le R\) 的正整数三元组，固定 \(r\) 后使用的是 \(D(x/r)\)，所以\eqref{n2:eq:divisor-summatory}给出的误差是 \(O(\sqrt{x/r})\)。当 \(1\le R\le x\) 时，所有 \(x/r\ge1\)，同一个绝对常数给出
+\[
+	\sum_{r\le R}D(x/r)
+	=x\sum_{r\le R}\frac{\log(x/r)+2\gamma-1}{r}
+	+O\!\left(\sqrt x\sum_{r\le R}r^{-1/2}\right).
+\]
+由积分比较，\(\sum_{r\le R}r^{-1/2}\le1+\int_1^R t^{-1/2}\,\mathrm{d}t\le2\sqrt R\)，故总误差为 \(O(\sqrt{xR})\)，对上述全部 \(R\) 一致。取 \(R=x^{1/3}\) 时得到 \(O(x^{2/3})\)；逐项都改用最粗的 \(O(\sqrt x)\) 只能得到 \(O(x^{5/6})\)。
+
+\begin{example}\label{n2:exm:short-divisor-interval}
+	取 \(x\ge2,\ 0<h\le x\)，求过渡区间内的总权 \(\sum_{x<n\le x+h}\tau(n)\)。按两个端点相减，\eqref{n2:eq:divisor-summatory}给出的两个误差合计为 \(O(\sqrt x)\)。主项 \(M(t)=t\log t+(2\gamma-1)t\) 的导数为 \(\log t+2\gamma\)，而 \(0\le\log(1+u/x)\le u/x\) 对 \(0\le u\le h\) 成立。积分后得到
+	\[
+		D(x+h)-D(x)
+		=h(\log x+2\gamma)+O\!\left(h^2/x+\sqrt x\right).
+	\]
+	例如取 \(h=x^{2/3}\)，两项误差都是 \(o(h)\)，故能分辨出与 \(h\) 成正比的第二项 \(2\gamma h\)。若 \(h=1\)，按两端分别估计所得的误差上界为常数乘 \(\sqrt x\)，比主项 \(\log x+2\gamma\) 增长得还快。这一估计就不足以给出单个整数的约数个数的渐近式。
+\end{example}

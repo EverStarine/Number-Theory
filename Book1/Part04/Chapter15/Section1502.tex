@@ -1,0 +1,129 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 15.2 局部 Artin 映射的构造
+% 纲要位置：数论计划纲要.md，第 772 行。
+
+\section{局部 Artin 映射的构造}
+\label{n1:sec:1502}
+
+\hyperref[n1:sec:1501]{上一节}的杯积从自同构的交换化类出发，算出对应的范数陪集。若已知的是一个非零底域元素，就先取它的范数陪集，再沿这个同构反向确定自同构的交换化类。这就是本节的局部 Artin 映射。
+
+\ProseParagraphBreak
+
+在无分歧 \(n\) 次扩张 \(K_n/K\) 中，范数类只取决于 \(v_K(a)\bmod n\)。取算术 Frobenius 的 \(v_K(a)\) 次幂，就得到相应的自同构。对全分歧的 \(\mathbb Q_3(\sqrt3)/\mathbb Q_3\)，单位 \(1\) 与 \(2\) 的赋值相同，但模 \(3\) 的单位范数必须为平方，所以 \(1\) 是范数，\(2\) 不是。在这个二次扩张上，\(1\) 的互反像是恒等，\(2\) 的互反像则把 \(\sqrt3\) 送到 \(-\sqrt3\)。
+
+% 纲要位置：数论计划纲要.md，第 774 行。
+\subsection{局部不变量确定相对基本类}
+\label{n1:subsec:1502:01}
+
+本节中 \(K\) 是非 Archimedes 局部域，\(L/K\) 是有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)，\(n=[L:K]\)。按\cref{n1:thm:relative-brauer-crossed-product}把 \(H^2(G,L^\times)\) 认作 \(\operatorname{Br}(L/K)\)。沿用\eqref{n1:eq:local-fundamental-class}的基本类 \(u_{L/K}\)，即唯一满足下式的类
+\[
+	\operatorname{inv}_K(u_{L/K})=\frac1n+\mathbb Z .
+\]
+当 \(n=1\) 时，相对群为零，上式也给出零类。
+
+\ProseParagraphBreak
+
+设 \(E\) 是 \(L/K\) 的中间域，\(H=\operatorname{Gal}(L/E)\)。扩张标量到 \(E\) 时，不变量乘以 \([E:K]\)，所以 \(\operatorname{res}^{G}_{H}u_{L/K}=u_{L/E}\)。若 \(E/K\) 也为 Galois 扩张，把 \(u_{E/K}\) 从 \(G/H\) 膨胀到 \(G\)，对应的是将同一 Brauer 类从一个分裂层写到更大的分裂层（\cref{n1:prop:brauer-factor-set-functoriality}）。其不变量仍为 \(1/[E:K]+\mathbb Z\)。因而
+\begin{equation}\label{n1:eq:local-fundamental-inflation-restriction}
+	\operatorname{res}^{G}_{H}u_{L/K}=u_{L/E},\qquad
+	\operatorname{inf}^{G}_{G/H}u_{E/K}=[L:E]\,u_{L/K}
+	\quad(E/K\text{ 为 Galois 扩张}).
+\end{equation}
+第一式也适用于 \(H\) 不正规的情形。
+
+% 纲要位置：数论计划纲要.md，第 775 行。
+\subsection{有限 Galois 层上的映射}
+\label{n1:subsec:1502:02}
+
+记 \(G^{\mathrm{ab}}=G/[G,G]\)。由\cref{n1:thm:local-tate-nakayama}，在次数 \(-2\) 与 \(u_{L/K}\) 作杯积，得到\eqref{n1:eq:local-class-formation-norm}中的同构，以下记为
+\[
+	\theta_{L/K}:G^{\mathrm{ab}}\xrightarrow{\sim}K^\times/N_{L/K}(L^\times).
+\]
+把 \(K^\times\) 投影到右边的商群，再施行 \(\theta_{L/K}^{-1}\)，就得到\term[jubuArtinyingshe]{局部 Artin 映射}[local Artin map]
+\begin{equation}\label{n1:eq:finite-artin-definition}
+	\operatorname{rec}_{L/K}:K^\times\longrightarrow G^{\mathrm{ab}} .
+\end{equation}
+\symidx{\(\operatorname{rec}_{L/K}\)：局部 Artin 映射，在无分歧扩张中将底域统一化元送到算术 Frobenius}当 \(G\) 交换时，目标就是 \(\operatorname{Gal}(L/K)\)，其元素可直接作用于 \(L\)。对一般 \(G\)，定义只给出自同构的交换化类。
+
+\begin{proposition}\label{n1:prop:local-artin-cyclic-lift}
+	设 \(L/K\) 的群为 \(n\) 阶循环群，\(g\) 是它的生成元。若基本类的循环代数表示为 \((L/K,g,c)\)，则 \(\theta_{L/K}(g)=[c]\)。对 \(a\in K^\times\)，有 \(\operatorname{rec}_{L/K}(a)=g^j\) 当且仅当 \(a/c^j\in N_{L/K}(L^\times)\)。
+\end{proposition}
+\begin{proof}
+	若 \(n=1\)，两端均为平凡群，两个断言都成立。以下设 \(n>1\)。在交叉积中令 \(v\) 实现 \(g\)，\(v^n=c\)。用截面 \(1,v,\ldots,v^{n-1}\) 写因子集 \(f\)。在乘积 \(\prod_{i=0}^{n-1} f(g^i,g)\) 中，只有从 \(v^{n-1}\) 乘到 \(v^n\) 时出现因子 \(c\)，其余各项为一。按\eqref{n1:eq:fundamental-transfer-product}，这正是 \(\theta_{L/K}(g)\) 的代表。由同态性和逆映射的定义得到第二个断言。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 776 行。
+\subsection{无分歧扩张的互反公式}
+\label{n1:subsec:1502:03}
+
+取 \(L=K_n\)，令 \(F\) 在剩余域上作 \(x\mapsto x^{|k_K|}\)。由\eqref{n1:eq:local-brauer-invariant}，对底域的任一统一化元 \(\pi\)，\((K_n/K,F,\pi)\) 的不变量都是 \(1/n+\mathbb Z\)，故它表示基本类。由\cref{n1:prop:local-artin-cyclic-lift}，\(\operatorname{rec}_{K_n/K}(\pi)=F\)。无分歧扩张的单位范数映射是满射（\cref{n1:thm:local-unramified-unit-norm}），因而对所有 \(a\in K^\times\) 有
+\begin{equation}\label{n1:eq:local-artin-unramified-frobenius}
+	\operatorname{rec}_{K_n/K}(a)=F^{v_K(a)} .
+\end{equation}
+写 \(a=\pi^{v_K(a)}\epsilon\) 后，单位 \(\epsilon\) 的像为恒等元，这也解释了为何换一个统一化元仍得到同一 \(F\)。
+
+\begin{example}\label{n1:exm:artin-laurent-constant-layer}
+	设 \(K=\mathbb F_5(\!(T)\!)\)，\(L=\mathbb F_{5^6}(\!(T)\!)\)。令 \(F\) 固定 \(T\)，在常数域上取五次幂。对 \(a=T^{-2}(1+T)\)，式\eqref{n1:eq:local-artin-unramified-frobenius}给出 \(F^{-2}=F^4\)。在无分歧三次子层上，它又等于该层的算术 Frobenius 的一次幂。两层用的都是赋值 \(-2\)，改变的是取幂时所用的模数。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 777 行。
+\subsection{互反映射对 Galois 商的相容性}
+\label{n1:subsec:1502:04}
+
+设 \(E/K\) 是 \(L/K\) 内的 Galois 子扩张。在自同构一侧，可以将 \(L\) 上的作用限制到 \(E\)。在范数商一侧，因为从 \(L\) 到 \(K\) 的范数可以经 \(E\) 分两次取，\(L/K\) 的范数群包含在 \(E/K\) 的范数群中，所以也有从前一个范数商到后一个的自然投影。要检验这两个操作在互反映射下相容，可以用 \(\operatorname{Gal}(E/K)\) 的特征标在两边的结果上求值。这里的特征标指到 \(\mathbb Q/\mathbb Z\) 的群同态，它自动通过交换化分解。
+
+\ProseParagraphBreak
+
+先对 \(G=\operatorname{Gal}(L/K)\) 的特征标 \(\chi:G\to\mathbb Q/\mathbb Z\) 作计算。取 \(0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0\)，各群作用平凡，记连接同态为 \(\delta\)。若 \(\widetilde\chi(g)\in\mathbb Q\) 提升 \(\chi(g)\)，则 \(\delta\chi\) 可由整数值余圈
+\[
+	d\widetilde\chi(g,h)
+	=\widetilde\chi(g)+\widetilde\chi(h)-\widetilde\chi(gh)
+\]
+代表。对 \(a\in K^\times\)，记 \(a_*\delta\chi\) 为 \(\delta\chi\) 在系数同态 \(\mathbb Z\to L^\times,\ j\mapsto a^j\) 诱导的映射下的像；这也是零次不变元 \(a\) 与 \(\delta\chi\) 的杯积。它对应于 \(\operatorname{Br}(L/K)\) 中的类。
+
+\begin{proposition}\label{n1:prop:artin-character-invariant}
+	对非 Archimedes 局部域的有限 Galois 扩张 \(L/K\)，任取 \(\chi:\operatorname{Gal}(L/K)\to\mathbb Q/\mathbb Z\) 和 \(a\in K^\times\)，都有
+	\begin{equation}\label{n1:eq:artin-character-invariant}
+		\chi\bigl(\operatorname{rec}_{L/K}(a)\bigr)
+		=\operatorname{inv}_K(a_*\delta\chi).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	先说明等式右边只依赖 \(a\) 的范数类。给定中间域 \(P\)，固定一个含 \(L\) 的可分闭包。把 \(\chi\) 沿 \(G_K\to G\) 拉回，再限制到 \(G_P\)，所得特征标就是 \(\chi|_{\operatorname{Gal}(L/P)}\) 的拉回。对幂配对 \((j,z)\mapsto z^j\)（\(j\in\mathbb Z,\ z\in(K^{\mathrm{sep}})^\times\)）及 \(b\in P^\times\)，将\cref{n1:prop:cup-projection-formula}用于次数二和零，由\eqref{n1:eq:absolute-brauer-cohomology}得
+	\[
+		(N_{P/K}b)_*\delta\chi
+		=\operatorname{cor}_{P/K}\bigl(b_*\delta(\chi|_{\operatorname{Gal}(L/P)})\bigr).
+	\]
+	这里整数系数的限制与连接同态交换，乘法群在零次的余限制正是范数。取 \(P=L\) 时，限制特征标为零，所以以范数为参数时，右边为零。又因参数相乘时杯积类相加，\(\operatorname{inv}_K(a_*\delta\chi)\) 只依赖于 \(a\) 的范数类。由杯积同构，只须取 \([a]=\theta_{L/K}([g])\) 验证命题。
+
+	固定 \(g\in G\)，令 \(H=\langle g\rangle,\ d=|H|,\ P=L^H\)。以规范化余圈 \(f\) 代表 \(u_{L/K}\)，写 \(b=\prod_{h\in H}f(h,g)\)。由\eqref{n1:eq:local-fundamental-inflation-restriction}，\(f|_{H\times H}\) 代表 \(u_{L/P}\)。在 \(H\) 的交叉积中，提升 \(v_g\) 的 \(d\) 次幂就是 \(b\)，故 \(b\in P^\times\)，且 \((L/P,g,b)\) 表示 \(u_{L/P}\)。对每个左陪集 \(tH\)，余圈恒等式给出
+	\[
+		f(th,g)=t(f(h,g))\,f(t,hg)/f(t,h).
+	\]
+	当 \(h\) 遍历 \(H\) 时，右边分子分母中的截面因子两两消去。再对各陪集求积，由\eqref{n1:eq:fundamental-transfer-product}得到
+	\(
+		\theta_{L/K}([g])=[N_{P/K}b].
+	\)
+
+	设 \(\chi(g)=j/d+\mathbb Z\)。在 \(H\) 上取提升 \(\widetilde\chi(g^i)=ij/d\)（\(0\le i<d\)）。其微分在指数有进位时为 \(j\)，没有进位时为零。因此 \(b_*\delta(\chi|_H)\) 是参数为 \(b^j\) 的循环类，即 \(j u_{L/P}\)。取不变量，得到 \(j/d+\mathbb Z\)。而余限制保持不变量（\cref{n1:thm:local-brauer-res-cor}）。将第一段的公式用于 \(a=N_{P/K}b\)，即得 \(\operatorname{inv}_K(a_*\delta\chi)=\chi(g)\)，这正是所需的等式。
+\end{proof}
+
+\begin{corollary}\label{n1:cor:local-artin-quotient}
+	设 \(K\subseteq E\subseteq L\)，且 \(L/K,E/K\) 均为有限 Galois 扩张。以 \(p:\operatorname{Gal}(L/K)\to\operatorname{Gal}(E/K)\) 表示限制。则
+	\[
+		p^{\mathrm{ab}}\circ\operatorname{rec}_{L/K}=\operatorname{rec}_{E/K}.
+	\]
+	记 \(N_L=N_{L/K}(L^\times),\ N_E=N_{E/K}(E^\times)\)。在左侧取自然商映射，两层的互反同构给出交换方块
+	\[
+		\begin{array}{ccc}
+			K^\times/N_L & \xrightarrow{\ \sim\ } & \operatorname{Gal}(L/K)^{\mathrm{ab}} \\
+			\big\downarrow & & \big\downarrow\rlap{\(\scriptstyle\,p^{\mathrm{ab}}\)} \\
+			K^\times/N_E & \xrightarrow{\ \sim\ } & \operatorname{Gal}(E/K)^{\mathrm{ab}} .
+		\end{array}
+	\]
+\end{corollary}
+\begin{proof}
+	对 \(\operatorname{Gal}(E/K)\) 的特征标 \(\eta\)，先取代表 \(\eta\) 的连接类的余圈，再将其沿 \(p\) 膨胀，就得到代表 \(\eta\circ p\) 的连接类的余圈。两者以 \(j\mapsto a^j\) 改变系数时仍相容，故在 \(\operatorname{Br}(K)\) 中给出同一类。\eqref{n1:eq:artin-character-invariant}说明所比较的群元在每个 \(\eta\) 上取值相等。有限交换群的特征标能分离点：写成循环群直积时，每个循环坐标都可嵌入 \(\mathbb Q/\mathbb Z\)。于是群元相等。由 \(N_{L/K}=N_{E/K}\circ N_{L/E}\) 可知 \(N_L\subseteq N_E\)。因此左侧映射 \(aN_L\mapsto aN_E\) 与代表元的选择无关。
+\end{proof}
+
+局部互反的这一特征标公式及有限层相容性亦见\cite[第~III~章第~3~节，3.3、命题~3.6]{Milne-CFT}。

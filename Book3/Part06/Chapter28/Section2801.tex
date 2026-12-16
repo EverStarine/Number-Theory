@@ -1,0 +1,136 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 28.1 权空间
+\section{权空间}
+\label{n3:sec:2801}
+
+权 \(k\) 的模形式可以看作不变微分线丛的 \(k\) 次张量幂的截面。如果把微分标架乘以单位 \(a\)，为表示同一截面，系数就要乘以 \(a^{-k}\)。因此，要让权作 \(p\) 进变化，可以从单位群上的特征 \(a\mapsto a^k\) 入手。下文将把单位根上的取值和主单位上的取值分开，得到权空间的圆盘坐标。
+
+\subsection{单位群的连续特征}
+\label{n3:subsec:2801:01}
+
+以下一般构造取素数 \(p\ge5\)，模曲线采用固定的 \(\Gamma_1(N)\) 级结构，其中 \(N\ge5\) 且 \(p\nmid N\)；使用其他素数或级时另行说明。以 \(v_p(p)=1\) 归一化赋值，令 \(\mathbb C_p\) 为 \(\overline{\mathbb Q}_p\) 的完备化。第二卷第~24.3.1~小节把权 \(k\) 定为复上半平面变换律中的整数。这里从这个整数在 \(p\) 进单位上定义的特征 \(x\mapsto x^k\) 出发。我们将任意连续群同态 \(\kappa:\mathbb Z_p^\times\to\mathbb C_p^\times\) 称为一个 \(p\) 进权。参数化这些特征的刚性解析空间称为\term[quankongjian]{权空间}[weight space]，记作 \(\mathcal W\)。\symidx{\(\mathcal W\)：\(p\) 进单位群的权空间}
+
+\ProseParagraphBreak
+
+一个有限阶连续特征 \(\varepsilon\) 的核是开子群，因而 \(\varepsilon\) 通过某个 \((\mathbb Z/p^r\mathbb Z)^\times\) 分解。特别地，\(\varepsilon(x)x^k\) 仍是权。称这种权为\term[suanshuquan]{算术权}[arithmetic weight]，下文涉及经典性时会另外规定整数 \(k\) 的范围。固定的 \(\Gamma_1(N)\) 级描述素于 \(p\) 的部分，而 \(\varepsilon\) 的导子可以随权变化。将一个经典形式的代数 Fourier 系数送入 \(\mathbb C_p\) 时，固定嵌入 \(\overline{\mathbb Q}\hookrightarrow\mathbb C_p\)。
+
+\subsection{权空间的圆盘坐标}
+\label{n3:subsec:2801:02}
+
+每个 \(x\in\mathbb Z_p^\times\) 模 \(p\) 的像都是 \(X^{p-1}-1\) 的单根。由 Hensel 引理，这个根唯一提升为 \(\mathbb Z_p\) 中的一个 \((p-1)\) 次单位根，记为 \(\omega(x)\)。由提升的唯一性，\(\omega(xy)=\omega(x)\omega(y)\)。这个映射称为\term[Teichmullertezheng]{Teichmüller 特征}[Teichmüller character]。\footnote{奥斯瓦尔德·泰希米勒（Paul Julius Oswald Teichmüller，1913--1943），德国数学家，研究过赋值域与 Riemann 面。}
+% 人物资料：https://www.deutsche-biographie.de/sfz113511.html 。
+记 \(\Delta=\mu_{p-1}\)、\(\Gamma=1+p\mathbb Z_p\)，就有唯一分解
+\[
+                 x=\omega(x)\langle x\rangle,\qquad
+                 \langle x\rangle\in\Gamma.
+\]
+由第一卷第~10.4.3~小节的对数与指数定理，\(p\) 进对数和指数在 \(\Gamma\) 与 \(p\mathbb Z_p\) 之间互为逆映射。令 \(\gamma=1+p\)。由于 \(\log(1+p)\equiv p\bmod p^2\)，这个对数是 \(p\) 乘以一个单位，因而生成 \(\mathbb Z_p\)-模 \(p\mathbb Z_p\)。因而每个主单位都恰好写成一个 \(\gamma^z\)，其中 \(z=\log\langle x\rangle/\log\gamma\in\mathbb Z_p\)。
+
+\begin{proposition}\label{n3:prop:weight-disk-coordinates}
+ 对每个 \(i\in\mathbb Z/(p-1)\mathbb Z\)，在 \(\Delta\) 上等于 \(\omega^i\) 的权由开单位圆盘的坐标 \(T=\kappa(\gamma)-1\) 参数化。坐标为 \(T\) 的权在 \(\omega(x)\gamma^z\) 上取值
+ \[
+          \omega(x)^i(1+T)^z
+          =\omega(x)^i\sum_{j\ge0}\binom zj T^j .
+ \]
+\end{proposition}
+\begin{proof}
+ 因 \(\gamma^{p^r}\to1\)，连续性给出 \(\kappa(\gamma)^{p^r}\to1\)。于是 \(\lvert\kappa(\gamma)\rvert_p=1\)。当 \(r\) 充分大时，它的剩余类的 \(p^r\) 次方为一。在特征 \(p\) 中 \(X^{p^r}-1=(X-1)^{p^r}\)，故该剩余类等于一，即 \(\lvert T\rvert_p<1\)。有限循环群 \(\Delta\) 上的特征则必为某个唯一的 \(\omega^i\)。
+
+ 反过来，系数 \(\binom zj\) 是 \(z\) 的连续多项式，在非负整数上取整数值，故对所有 \(z\in\mathbb Z_p\) 都在 \(\mathbb Z_p\) 中。由此级数在每个闭子圆盘 \(\lvert T\rvert_p\le r<1\) 上一致收敛，由于每项的系数关于 \(z\) 连续，且这个收敛界与 \(z\) 无关，和式也关于 \(z\) 连续。对非负整数 \(z,w\)，二项式公式给出 \((1+T)^{z+w}=(1+T)^z(1+T)^w\)；由稠密性，该式对所有 \(z,w\in\mathbb Z_p\) 成立。这就构成所求连续特征，其在拓扑生成元 \(\gamma\) 上的值又唯一确定了它在 \(\Gamma\) 上的取值。级数在每个闭子圆盘上解析，所以上述坐标也给出解析的通用特征。
+\end{proof}
+
+\begin{example}
+ 取 \(p=5\)。权四和权八在 \(\Delta\) 上都平凡，其坐标分别为 \(6^4-1\) 与 \(6^8-1\)。因为 \(6^4-1=1295\) 恰被五整除一次，两者的坐标差 \(6^4(6^4-1)\) 的五进赋值也是一。若将权八改为二十四，则坐标差为 \(6^4(6^{20}-1)\)。由 \(v_5(\log 6)=1\) 以及指数在 \(5\mathbb Z_5\) 上保持差的赋值，后一个差的赋值为二。同在一个分量上的整数权，相差的整数含有越高次的 \(p\) 因子，其圆盘坐标就越接近。
+\end{example}
+
+\subsection{完备群代数}
+\label{n3:subsec:2801:03}
+
+为同时保存不同权的取值，取有限扩张 \(K/\mathbb Q_p\) 的整数环 \(\mathcal O\)，设 \(\varpi\) 为其统一化元。把主单位群依次映到阶为 \(p^r\) 的循环商 \(\Gamma/\Gamma^{p^r}\)，在系数上依次模 \(\varpi^m\)，得到\term[wanbeiqundaishu]{完备群代数}[completed group algebra]
+\[
+    \Lambda=\mathcal O[[\Gamma]]
+       \coloneqq\varprojlim_{m,r}
+       (\mathcal O/\varpi^m)[\Gamma/\Gamma^{p^r}].
+\]
+\symidx{\(\Lambda\)：主单位群的完备群代数}
+以 \([u]\) 表示与群元素 \(u\) 相应的群环元素。
+
+\begin{proposition}\label{n3:prop:weight-iwasawa-coordinate}
+ 令 \(T\mapsto[\gamma]-1\)，得到拓扑 \(\mathcal O\)-代数同构
+ \(\mathcal O[[T]]\simeq\Lambda\)。整个单位群的完备群代数则按 \(\Delta\) 的 \(p-1\) 个特征分解为 \(\Lambda\) 的直积。
+\end{proposition}
+\begin{proof}
+ 在第 \((m,r)\) 个商中以 \(1+T\) 表示 \([\gamma]\)。循环群的关系是 \((1+T)^{p^r}=1\)，故该商为 \(\mathcal O[T]/J_{m,r}\)，其中
+ \[
+             J_{m,r}=(\varpi^m,(1+T)^{p^r}-1).
+ \]
+ 在此商中模 \(\varpi\) 有 \(T^{p^r}=0\)，故模 \(\varpi^m\) 有 \(T^{mp^r}=0\)。这样对每个 \(J_{m,r}\)，\((\varpi,T)\) 的充分高次幂都包含在它里面。反过来，给定 \(h\) 并取 \(m\ge h\)。对固定的 \(1\le j<h\)，恒等式
+ \(\binom{p^r}{j}=(p^r/j)\binom{p^r-1}{j-1}\) 说明其 \(p\) 进赋值至少为 \(r-v_p(j)\)（取 \(p^r\ge h\)）。当 \(r\) 足够大时，每个这样的低次系数都属于 \((\varpi^h)\)，而所有次数至少为 \(h\) 的项都属于 \((T^h)\)。因此 \(J_{m,r}\subseteq(\varpi,T)^h\)。两种完备化相同，得出第一个同构。
+
+ 由于 \(\Delta\) 有限，整个群的完备群代数就是 \(\Lambda[\Delta]\)。在其中令
+ \[
+            e_i=\frac1{p-1}\sum_{\delta\in\Delta}\delta^{-i}[\delta] .
+ \]
+ 利用 \((p-1)^{-1}\sum_{\delta\in\Delta}\delta^a\) 在 \(p-1\mid a\) 时为一、其余时为零，逐项相乘便得 \(e_i e_j=0\)（\(i\ne j\)）、\(e_i^2=e_i\) 及 \(\sum_i e_i=1\)。又因 \([\delta]e_i=\delta^i e_i\)，第 \(i\) 个直积因子由 \(e_i\) 在 \(\Lambda\) 上自由生成。
+\end{proof}
+在第 \(i\) 个因子上，将 \(T\) 代成 \(\kappa(\gamma)-1\) 就是按权 \(\kappa\) 专门化。由于其绝对值小于一，每个整系数幂级数在这里都有收敛值。
+
+\subsection{\texorpdfstring{\(q\)}{\detokenize{q}} 展开的一致收敛}
+\label{n3:subsec:2801:04}
+
+固定标准尖点及其参数 \(q\)。在 \(\Gamma_1(N)\) 的无穷远尖点可取宽度一，必要时给系数域添加 \(\zeta_N\)。若 \(f(q)=\sum_{n\ge0}a_nq^n\) 的系数在 \(K\) 中且绝对值有界，令 \(\|f\|=\sup_n|a_n|_p\)。在这个范数下取极限，要求每个给定精度从某一项开始对\emph{全部}系数同时成立。例如 \(q^j\) 的每个固定系数最终都是零，但 \(\|q^j\|=1\)。
+
+\ProseParagraphBreak
+
+整系数展开组成的 \(\mathcal O[[q]]\) 在此范数下完备。确实，任一 Cauchy 列在每个系数上都有极限；若从第 \(j_0\) 项起各项模 \(\varpi^m\) 的展开相同，则极限的每个系数也与第 \(j_0\) 项同余。在这个空间中可以对经典模形式的展开取闭包。应区分固定权或变权的单个形式与不同权形式的有限和：后者的闭包是一个代数，其中的元素一般没有单一的权。Serre 在层一的定义取单一整数权的有理系数模形式列，允许权随列变化。若展开的一致极限非零，他证明权在 \(\mathbb Z/(p-1)\mathbb Z\times\mathbb Z_p\) 中的极限唯一地由所得形式决定，见\cite[第~1.4(b)、(c)~节，定理~2]{Serre1973FormesModulairesPadiques}。
+
+\begin{example}\label{n3:exm:padic-reciprocal-eisenstein}
+ 在 \(p=5\) 处，取层一的经典 Eisenstein 级数
+ \[
+        E_4(q)=1+240\sum_{n\ge1}\Bigl(\sum_{d\mid n}d^3\Bigr)q^n.
+ \]
+ 由 \(E_4\equiv1\bmod5\)，可知 \(E_4^{-1}\in\mathbb Z_5[[q]]\)。若 \(g\equiv1\bmod 5^m\) 且 \(m\ge1\)，展开 \(g^5=(1+(g-1))^5\)，各个非常数项都属于 \(5^{m+1}\mathbb Z_5[[q]]\)。迭代得 \(E_4^{5^r}\equiv1\bmod5^{r+1}\)，再乘以 \(E_4^{-1}\)，便有
+ \[
+                   E_4^{5^r-1}\longrightarrow E_4^{-1}.
+ \]
+ 左边都是经典形式。它们的权 \(4(5^r-1)\) 模四恒为零，在 \(\mathbb Z_5\) 中趋于 \(-4\)。所得形式具有权 \(x\mapsto x^{-4}\)。它也能沿遗忘 \(\Gamma_1(N)\) 结构的映射拉回到本章的级。
+\end{example}
+
+\subsection{普通区域上的 Igusa 塔}
+\label{n3:subsec:2801:05}
+
+要把不同权的截面都写成函数，可在同一个覆盖上为 Hodge 线丛选定标架。先对整模曲线作 \(p\) 进形式完备化，再取特殊纤维上由普通椭圆曲线的约化和尖点组成的形式开子空间。下面把这个形式模型及其泛纤维称为普通区域。在这里，普通椭圆曲线的连通 \(p\)-可除群是高度一的乘法型群；给定有限层后，可在平展覆盖上把它与相应的单位根群认同。
+
+\ProseParagraphBreak
+
+给定普通族 \(E\)，在第 \(r\) 层选一个同构 \(\iota_r:\mu_{p^r}\xrightarrow{\sim}E[p^r]^0\)，其中右边是连通的乘法型部分。改变选择等于将 \(\iota_r\) 与某个 \(a\in(\mathbb Z/p^r\mathbb Z)^\times\) 的幂映射复合。这个群是有限常值群，所以上述同构组成普通基底的有限平展挠子。随 \(r\) 取限制映射，得到\term[Igusata]{Igusa 塔}[Igusa tower]。\footnote{\OriginalHanName{井草準一}（\OriginalHanName{いぐさ じゅんいち}，Jun-ichi Igusa，1924--2013），日本数学家，研究过正特征的模曲线及其函数域。}
+% 人物资料：https://mathematics.jhu.edu/about/in-memoriam/ ；https://www.nippyo.co.jp/blogsusemi/wp-content/uploads/sites/6/2017/05/2013fuhou.pdf 。
+记 \(\iota=(\iota_r)_r\)。这些相容的同构给出从乘法形式群到 \(E\) 的形式群的平凡化。对模 \(\varpi^m\) 的普通基底，可以先取这些有限层上函数环的直极限，再对 \(m\) 取逆极限，得到塔上的整函数。在紧化的普通区域使用尖点处正则的函数。这样的几何 \(p\) 进模形式也可在带有平凡化的普通椭圆曲线上求值；须与同构及基变换相容。用形式群描述的定义和各有限层见\cite[第~5.0--5.1~节]{Katz1976PadicInterpolation}。
+
+\ProseParagraphBreak
+
+在塔上，规定标架 \(\eta_\iota\) 经 \(\iota\) 拉回为乘法群的 \(\mathrm du/u\)。把 \(\iota\) 改为 \(\iota\circ[a]\) 时，因 \([a]^*(\mathrm du/u)=a\,\mathrm du/u\)，新标架等于 \(a^{-1}\eta_\iota\)。若一个经典截面在旧标架下写成 \(F(E,\iota)\eta_\iota^{\otimes k}\)，同一截面在新标架下便有系数 \(a^kF(E,\iota)\)。因此对于一般的权 \(\kappa\)，权条件应写成
+\[
+                 F(E,\iota\circ[a])=\kappa(a)F(E,\iota).
+\]
+这里省略了固定的素于 \(p\) 的级结构，且将取值环扩充到含有权的取值。
+
+\ProseParagraphBreak
+
+在标准尖点处取 Tate 曲线，并用乘法坐标平凡化它的形式群。按 Katz 的算术级结构选 \(\mu_N\hookrightarrow E[N]\)，添入 \(\zeta_N\) 后等价于指定一个 \(N\) 阶点。在这组数据上求值就得到 \(q\) 展开；这个展开映射是单射，而且可从展开的系数判断整性。\footnote{尼古拉斯·迈克尔·卡茨（Nicholas Michael Katz，1943 年生），美国数学家，研究了模形式的 \(p\) 进插值与算术几何中的单值群。}
+% 人物资料：https://web.math.princeton.edu/WebCV/KatzCV.pdf 。
+\(q\) 展开原理与前面的权作用分别见\cite[第~5.2.0--5.2.3~节及式~(5.3.3)]{Katz1976PadicInterpolation}。例如 \(F=\varpi^{-m}G\) 且 \(G\) 是塔上的整形式。若 \(F\) 的所有展开系数都在 \(\mathcal O\) 中，则 \(G\) 的展开模 \(\varpi^m\) 为零；在 \(\mathcal O/\varpi^m\) 上应用同一单射，得 \(G\) 模 \(\varpi^m\) 为零，故 \(F\) 已是整形式。对于把数个互不相交的模曲线分量并在一起的级结构，须在各分量取尖点。只在其中之一展开会看不到支在另一分量上的形式，参见\cref{n3:prop:modular-q-expansion-dvr}。
+
+\subsection{经典权的稠密性}
+\label{n3:subsec:2801:06}
+
+\begin{proposition}\label{n3:prop:algebraic-weights-dense}
+ 在权空间的任一分量上，整数权 \(x\mapsto x^k\)（\(k\ge2\)）在刚性 Zariski 拓扑中稠密。在该分量的 \(\mathbb C_p\) 点集上，它们的圆盘坐标在通常的 \(p\) 进度量下的闭包恰为 \(p\mathbb Z_p\)。
+\end{proposition}
+\begin{proof}
+ 设分量由 \(i\bmod{p-1}\) 标记。其整数权的指数形成一个公差 \(p-1\) 的等差数列，去掉有限个小于二的指数后，这个数列在 \(\mathbb Z_p\) 中仍然稠密，因为 \(p-1\) 在模每个 \(p^r\) 的剩余类环里都可逆。映射 \(z\mapsto\gamma^z-1\) 将 \(\mathbb Z_p\) 同胚映至 \(p\mathbb Z_p\)。后者紧，因而在 \(\mathbb C_p\) 中闭。这就证明了关于度量闭包的断言。
+
+ 取 \(j>0\) 与 \(i\) 模 \(p-1\) 同余。指数 \(k_r=jp^r\) 仍在同一分量中。舍去开头有限项，其坐标互不相同且趋于零。设开圆盘上的一个解析函数在该分量的所有整数权处消失。若它在零点的 Taylor 级数有首个非零项，则可提出相应的 \(T\) 次幂，余下因子在充分小的圆盘上处处非零。这与趋于零的非零根相矛盾。所以 Taylor 系数全为零。解析函数在以零为心的每个闭子圆盘上都由同一组系数确定，故在整个开圆盘上恒为零。等价地，圆盘中任一真闭解析子集的点都是孤立的，不能包含以上序列；这正是所说的 Zariski 稠密性。
+\end{proof}
+例如取本原 \(p\) 次单位根 \(\zeta_p\)，在这一分量上令 \(\kappa(\gamma)=\zeta_p\)。其坐标的赋值为 \(1/(p-1)\)，故在它附近可以取到一个不含上述整数权的小圆盘。另一方面，若两个已知的解析函数在本分量所有整数权处取值相同，由命题可知它们处处相同。从一列经典形式得到解析家族还需要证明系数在权变量上解析；仅指定这些点的取值只解决了唯一性问题。
+

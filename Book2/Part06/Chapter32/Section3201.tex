@@ -1,0 +1,135 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2579 至 2584 行。
+
+\section{Weil--Deligne 参数}
+\label{n2:sec:3201}
+
+\secref{n2:sec:0701}在定义 Artin 局部因子时，先取惯性不变量，再在上面计算 Frobenius 的行列式。对剩余特征不同于 \(\ell\) 的局部域上的 \(\ell\) 进表示，惯性群的像可能是无限的。例如矩阵 \(\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)\) 在 \(t\ne0\) 时仍有两个等于一的本征值，但其不动向量只组成第一条坐标轴。取惯性不变量时，必须保留能够认出这条直线的数据。
+
+\ProseParagraphBreak
+
+要把这些信息保留在复参数中，可以先把剩余域上的作用限制为 Frobenius 的整数次幂，再将惯性作用拆成有限像部分和由幂零算子决定的部分。下面从 Frobenius 如何共轭惯性元，推出这个幂零算子应满足的等式。
+
+\subsection{Weil 群的拓扑}
+\label{n2:subsec:3201:01}
+
+设 \(K\) 是非 Archimedes 局部域，剩余域 \(k\) 有 \(q\) 个元素。固定可分闭包，记绝对 Galois 群为 \(G_K\)，惯性群为 \(I_K\)。将第一卷第~11.2.2~小节中的有限扩张逐层取逆极限，得到剩余域上的正合列
+\[
+ 1\longrightarrow I_K\longrightarrow G_K
+  \longrightarrow \operatorname{Gal}(\bar k/k)
+  \simeq\widehat{{}\mathbb Z}\longrightarrow 0 .
+\]
+这里的同构把算术 Frobenius \(x\mapsto x^q\) 送到 \(1\)。取 \(\mathbb Z\subset\widehat{{}\mathbb Z}\) 在 \(G_K\) 中的原像，称为 \(K\) 的\term[Weilqun]{Weil 群}[Weil group]，记作 \(W_K\)。\symidx{\(W_K\)：非 Archimedes 局部域的 Weil 群}对 \(w\in W_K\)，令 \(d(w)\in\mathbb Z\) 为它在剩余域上作用的算术 Frobenius 幂次。固定算术 Frobenius 的一个提升 \(F\)，记几何 Frobenius 的提升为 \(\Phi=F^{-1}\)。每个 \(w\) 都唯一写成 \(\sigma F^{d(w)}\)，其中 \(\sigma\in I_K\)。
+
+\ProseParagraphBreak
+
+在 \(W_K\) 上规定如下拓扑。令 \(I_K\) 为开子群并保留其原有的紧拓扑，再用平移把它的开集搬到各个 \(I_KF^m\)。由于 \(F\) 共轭作用在 \(I_K\) 上是连续自同构，乘法和取逆都连续。这就得到拓扑群的正合列
+\begin{equation}\label{n2:eq:3201:weil}
+ 1\longrightarrow I_K\longrightarrow W_K
+ \xrightarrow{\ d\ }\mathbb Z\longrightarrow 0 ,
+\end{equation}
+其中 \(\mathbb Z\) 取离散拓扑。自然包含 \(W_K\to G_K\) 连续且像稠密。事实上，像的闭包包含 \(I_K\)，其在紧商 \(G_K/I_K\) 中的像为闭集，又包含稠密子群 \(\mathbb Z\)，从而等于整个商群。
+
+\ProseParagraphBreak
+
+这两种拓扑可以用一列元素区分。由于每个有限 Galois 商群中 \(F\) 的像具有有限阶，\(F^{j!}\) 在 \(G_K\) 中趋于单位元。在 \(W_K\) 中这些元素始终不在单位元的开邻域 \(I_K\) 内。特别地，给定任意 \(a\in\mathbb C^\times\)，公式 \(w\mapsto a^{d(w)}\) 都定义 \(W_K\) 的连续特征。取 \(a=q\) 时像无界，故它不能延拓为紧群 \(G_K\) 的连续复特征。以下用 \(|w|=q^{d(w)}\) 表示这一特征，特别有 \(|F|=q,\ |\Phi|=q^{-1}\)。第一卷命题~15.5.1 所用的互反映射在无分歧商上把统一化元送到算术 Frobenius。\hyperref[n2:sec:3202]{下一节}将用这个约定辨认一维参数。
+
+\subsection{单值算子}
+\label{n2:subsec:3201:02}
+
+\begin{definition}\label{n2:def:3201:wd}
+ 设 \(V\) 为有限维复向量空间。取连续表示 \(r:W_K\to\mathrm{GL}(V)\)，使 \(r(I_K)\) 有限，并取 \(V\) 上的幂零算子 \(N\)。若
+ \begin{equation}\label{n2:eq:3201:monodromy}
+ r(w)Nr(w)^{-1}=|w|N\qquad(w\in W_K),
+ \end{equation}
+ 则称 \((r,N)\) 为一个\term[WeilDelignecanshu]{Weil--Deligne 参数}[Weil--Deligne parameter]\footnote{皮埃尔·德利涅（Pierre Deligne，1944 年生），比利时数学家，证明了有限域上代数簇的 Weil 猜想，并研究了局部常数与单值作用。}，称 \(N\) 为\term[danzhisuanzi]{单值算子}[monodromy operator]。\symidx{\(N\)：Weil--Deligne 参数的单值算子}两个参数同构，是指存在一个线性同构同时交织 \(W_K\) 的作用与两个单值算子。
+\end{definition}
+
+为什么单值关系中出现的是 \(|w|\)？设素数 \(\ell\) 异于剩余特征 \(p\)。选定统一化元 \(\varpi\) 的一族相容的 \(\ell^n\) 次方根 \(\varpi_n\)，并选一族相容的本原 \(\ell^n\) 次单位根 \(\zeta_n\)。对 \(\sigma\in I_K\)，写
+\[
+ \frac{\sigma(\varpi_n)}{\varpi_n}=\zeta_n^{\,t_n(\sigma)},
+ \qquad t_n(\sigma)\in\mathbb Z/\ell^n\mathbb Z .
+\]
+这些单位根的阶与 \(p\) 互素，惯性群在其上作用平凡，故各 \(t_n\) 都是加法群值的同态。相容的指数给出温和惯性特征 \(t_\ell:I_K\to\mathbb Z_\ell\)。换一组相容的本原单位根只会把这个坐标乘以一个 \(\ell\) 进单位。算术 Frobenius 在这些单位根上作 \(q\) 次幂，而 \(F^{-1}(\varpi_n)\) 与 \(\varpi_n\) 只差一个单位根，故
+\(t_\ell(F\sigma F^{-1})=q\,t_\ell(\sigma)\)。一般地，\(t_\ell(w\sigma w^{-1})=|w|t_\ell(\sigma)\)。
+
+\ProseParagraphBreak
+
+设 \(\rho\) 是定义在 \(\mathbb Q_\ell\) 的有限扩张上的连续 \(\ell\) 进 Galois 表示。由 Grothendieck 单值定理，存在幂零算子 \(N\) 和开惯性子群 \(U\)，使 \(\rho(\sigma)=\exp(t_\ell(\sigma)N)\) 对 \(\sigma\in U\) 成立。给定 \(w\in W_K\)，在 \(U\cap w^{-1}Uw\) 中取 \(t_\ell(\sigma)\ne0\) 的元素。这是可能的，因为温和惯性有商 \(\mathbb Z_\ell\)，开子群在此商中的像有有限指数。于是
+\[
+ \rho(w)\exp(t_\ell(\sigma)N)\rho(w)^{-1}
+      =\exp\bigl(|w|t_\ell(\sigma)N\bigr).
+\]
+两边取幺幂矩阵的对数，再消去非零标量 \(t_\ell(\sigma)\)，就有 \(\rho(w)N\rho(w)^{-1}=|w|N\)。特别地，\(F\) 的共轭使 \(N\) 乘以 \(q\)，而 \(\Phi\) 的共轭使它乘以 \(q^{-1}\)\cite[第~21--22~页，定理~(4.2.1) 与推论~(4.2.2)]{Tate-Number-Theoretic-Background}。
+
+\ProseParagraphBreak
+
+要从 \(\rho|_{W_K}\) 中分出这个幺幂作用，固定 \(t_\ell,\Phi\)。按上引 Deligne 定理，将 \(w\) 写成 \(\Phi^j\sigma\)，其中 \(\sigma\in I_K\)，置
+\[
+ r(\Phi^j\sigma)=\rho(\Phi^j\sigma)\exp(-t_\ell(\sigma)N).
+\]
+这样得到的 \(r\) 在 \(U\) 上平凡，因而在惯性上只有有限像。\((r,N)\) 就是相应的 \(\ell\) 进 Weil--Deligne 参数。选取系数域到 \(\mathbb C\) 的域嵌入并延拓标量，便得到复参数。
+
+\ProseParagraphBreak
+
+这个构造也解释了应当怎样求原表示的惯性不变量。因为 \(\exp(tN)-1=tN(1+tN/2!+\cdots)\)，括号内的算子可逆，故 \(t\ne0\) 时 \(\exp(tN)\) 的不动空间恰为 \(\ker N\)。取 \(U\) 中一个 \(t_\ell(\sigma)\ne0\) 的元素可知，\(\rho\) 的一切惯性不变量都在 \(\ker N\) 中。在这个核上，\(\rho\) 与 \(r\) 对全部惯性元的作用相同，所以原表示的惯性不变空间正是 \((\ker N)^{r(I_K)}\)。
+
+\ProseParagraphBreak
+
+在复参数中也可以立即看出这个关系对维数的限制。写 \(A=r(\Phi)\)。若 \(Av=\alpha v\)，则 \(A(Nv)=q^{-1}\alpha Nv\)，所以 \(N\) 把 \(\alpha\) 的本征向量送到 \(q^{-1}\alpha\) 的本征空间。对广义本征向量同样成立，因为
+\((A-q^{-1}\alpha)^jN=q^{-j}N(A-\alpha)^j\)。从一个非零本征值开始连续乘 \(q^{-1}\)，不会重复。矩阵只有有限多个本征值，故上述共轭关系本身也蕴含 \(N\) 幂零。此外 \(|\sigma|=1\) 对 \(\sigma\in I_K\) 恒成立，因而 \(N\) 与惯性作用交换。
+
+\subsection{Frobenius 半单化}
+\label{n2:subsec:3201:03}
+
+若 \(A=r(\Phi)\) 在 \(\mathbb C\) 上可对角化，就称参数是\term[Frobeniusbandan]{Frobenius 半单的}[Frobenius-semisimple]。这一条件与提升的选择无关。对于一般的 \(A\)，也可以去掉其 Jordan 块中的幺幂部分，再与原来的 \(N\) 配对。下面说明怎样做到这一点。
+
+\begin{theoremdefinition}\label{n2:prop:3201:fss}
+ 设 \((r,N)\) 是一个 Weil--Deligne 参数，写 \(A=r(\Phi)=A_sU\)，其中 \(A_s\) 半单，\(U\) 幺幂，两者交换。将 \(r(\Phi)\) 换成 \(A_s\)，并保持 \(r|_{I_K}\) 和 \(N\)，得到一个 Frobenius 半单参数。此构造称为\term[Frobeniusbandanhua]{Frobenius 半单化}[Frobenius semisimplification]，所得参数与 \(\Phi\) 的提升选择无关。
+\end{theoremdefinition}
+\begin{proof}
+ 记 \(H=r(I_K)\)。共轭 \(h\mapsto AhA^{-1}\) 只置换有限群 \(H\) 的元素，所以存在 \(b>0\) 使 \(A^b\) 与 \(H\) 逐元交换。矩阵 \(A^b\) 的幺幂部分为 \(U^b\)，它是 \(A^b\) 的多项式，故亦与 \(H\) 交换。又 \(U=\exp(b^{-1}\log U^b)\)，这里对数和指数都在幂零项处截断，故 \(U\) 与 \(H\) 交换。于是 \(A_s=AU^{-1}\) 在 \(H\) 上的共轭作用与 \(A\) 相同。由式~\eqref{n2:eq:3201:weil}中的分解，把 \(r(\sigma\Phi^m)\) 换成 \(r(\sigma) A_s^m\)，仍给出一个表示。
+
+ 还须验证单值关系。在 \(\operatorname{End}(V)\) 上，按 \(A_s\) 的共轭作用分解为本征空间。在本征值为 \(c\) 的部分，\(A\) 的共轭作用是 \(c\) 乘以 \(U\) 的共轭作用。后一个作用幺幂。事实上，在 \(\operatorname{End}(V)=V\otimes V^\vee\) 上它由 \(U\) 与 \((U^{-1})^{\mathsf t}\) 的张量积给出，这两个矩阵的本征值全为一。因此这里 \(A\) 的共轭作用只有本征值 \(c\)。由式~\eqref{n2:eq:3201:monodromy}，\(N\) 属于 \(c=q^{-1}\) 的部分，且 \(UNU^{-1}=N\)。所以 \(A_sNA_s^{-1}=q^{-1}N\)，原来的 \(N\) 仍满足所需关系。
+
+ 若把 \(\Phi\) 改为 \(\sigma\Phi\)，记 \(h=r(\sigma)\)，新矩阵为 \((hA_s)U\)，两因子交换。由于 \(A_s^b\) 与 \(H\) 交换，将 \((hA_s)^b\) 的所有 \(A_s\) 移至最右边，所得矩阵为 \(h' A_s^b\)，其中 \(h'\in H\)。有限阶矩阵 \(h'\) 与半单矩阵 \(A_s^b\) 可同时对角化，因而这 \(b\) 次幂也可对角化。可逆矩阵的非平凡 Jordan 块取正整数次幂后仍有非平凡的幺幂部分，故 \(hA_s\) 本身半单。因此无论选哪一个提升，去掉的总是同一个 \(U\)。每个 \(w=\sigma\Phi^m\) 所对应的新作用均为 \(r(w)U^{-m}\)，它不依赖于分解中所选的提升。
+\end{proof}
+
+\begin{example}\label{n2:exm:3201:chain}
+ 取惯性作用平凡的三维空间，令 \(Ae_j=q^{-j}e_j\)（\(j=0,1,2\)），并规定 \(Ne_0=e_1,\ Ne_1=e_2,\ Ne_2=0\)。在每个基向量上有 \(AN=q^{-1}NA\)，所以这确为一个参数。矩阵 \(A\) 已经对角化，所以 Frobenius 半单化保持 \(A\) 原样。单值算子仍满足 \(Ne_0=e_1\) 与 \(Ne_1=e_2\)。虽然 \(\mathbb C e_2\) 对 \(A,N\) 都稳定，却没有同时稳定的补空间。事实上，\(A\) 有三个互异本征值，其稳定补空间只能由 \(e_0,e_1\) 张成，而 \(Ne_1=e_2\) 落在该空间之外。
+\end{example}
+
+\subsection{导子与局部 Euler 因子}
+\label{n2:subsec:3201:04}
+
+对参数 \((r,N)\)，先取惯性不变量 \(V^{I_K}\)，再在其中取 \(N\) 的核，便得 \(V_N^{I_K}=(\ker N)^{I_K}\)。由于 \(N\) 与惯性作用交换，\(A\) 又保持 \(\ker N\) 并正规化惯性像，这个空间在 \(A\) 下稳定。若将 \(\Phi\) 改为 \(\sigma\Phi\)，则 \(r(\sigma)\) 在此空间上为恒等。因此可以定义
+\begin{equation}\label{n2:eq:3201:euler}
+ P(T,r,N)=\det(1-Tr(\Phi)\mid V_N^{I_K}),\qquad
+ L(s,r,N)=P(q^{-s},r,N)^{-1}.
+\end{equation}
+零维空间上的行列式取一。这里取几何 Frobenius。若 \(\rho\) 是\secref{n2:sec:0701}中使用算术 Frobenius 的有限像表示，则应对 \(r=\rho^\vee,\ N=0\) 应用本式。事实上，惯性平均投影使 \((V^\vee)^{I_K}\) 自然等同于 \((V^{I_K})^\vee\)，而 \(\rho^\vee(\Phi)=\rho(F)^{\mathsf t}\)。所得特征多项式正等于式~\eqref{n2:eq:artin-local-polynomial}中的多项式。
+
+\ProseParagraphBreak
+
+因为 \(r\) 在惯性上有有限像，可用第一卷命题~12.3.3 的上编号积分公式计算它的 Artin 导子 \(a(r)\)。具体地，若 \(I_K^u\) 表示上编号分歧群，则正深度给出 Swan 部分
+\[
+ \operatorname{Sw}(r)=\int_0^\infty
+       \bigl(\dim V-\dim V^{I_K^u}\bigr)\,\mathrm du .
+\]
+由于 \(\ker(r|_{I_K})\) 在 \(I_K\) 中开，可取 \(G_K\) 的开正规子群 \(H\)，使 \(H\cap I_K\subseteq\ker(r|_{I_K})\)。于是可在同一个有限 Galois 商 \(G_K/H\) 上计算以上各分歧群的像。按上编号的跳跃分段积分，就得到式~\eqref{n2:eq:artin-local-conductor} 的正下标项，故 \(a(r)=\dim V-\dim V^{I_K}+\operatorname{Sw}(r)\)。Weil--Deligne 参数的导子指数定义为
+\begin{equation}\label{n2:eq:3201:conductor}
+ \begin{aligned}
+ a(r,N)&=a(r)+\dim V^{I_K}-\dim V_N^{I_K}\\
+       &=\operatorname{Sw}(r)+\dim V-\dim V_N^{I_K}.
+ \end{aligned}
+\end{equation}
+式~\eqref{n2:eq:3201:euler}和式~\eqref{n2:eq:3201:conductor}的规范见 \cite[第~4.1~节，式~(4.1.6)]{Tate-Number-Theoretic-Background}。修正项等于 \(N|_{V^{I_K}}\) 的秩。因而 \(a(r,N)=0\) 当且仅当 \(r|_{I_K}\) 平凡且 \(N=0\)。这两条公式都不受 Frobenius 半单化的影响。导子只用到了惯性作用和 \(N\)，二者均保留。在 \(V_N^{I_K}\) 上，\(A=A_sU\) 的每个 \(A_s\) 本征空间均为 \(U\) 所保持，乘上幺幂矩阵 \(U\) 不会改变其中的特征值及其重数。
+
+\ProseParagraphBreak
+
+例如取 \(K=\mathbb Q_3\)。在\cref{n2:exm:3201:chain}中，惯性不变量是整个三维空间，而 \(\ker N=\mathbb C e_2\)。几何 Frobenius 在这条直线上的特征值是 \(3^{-2}\)。于是 \(L(s,r,N)=(1-3^{-2}3^{-s})^{-1}\)，导子指数为 \(2\)。若在同一个 \(r\) 上改取 \(N=0\)，则得到
+\[
+ L(s,r,0)=\prod_{j=0}^2(1-3^{-j}3^{-s})^{-1},\qquad a(r,0)=0 .
+\]
+由此可见，即使三个 Frobenius 本征值已全部算出，还须知道单值算子把哪些本征向量连在一起，才能从中选出局部因子所需的本征值。
+

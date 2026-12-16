@@ -1,0 +1,31 @@
+% !TeX root = ../Book2.tex
+% 纲要标题：# 第五编　经典模形式
+% 纲要位置：数论计划纲要.md，第 2221 行。
+
+\BookPart{经典模形式}{n2:part:05}
+\BookPartGuide
+
+把 \(5\) 写成四个整数的平方和，平方只能取 \(0,1,4\)，而四项的和为 \(5\) 时只能是 \(4,1,0,0\) 的排列。给 \(4\) 和 \(1\) 分别选位置，再为两个非零坐标选符号，就得到 \(4\cdot3\cdot2^2=48\) 个有序解。要同时计算每个 \(n\) 的表示数，可以展开 \((\sum_{m\in\mathbb Z}q^{m^2})^4\)。每选定四个整数，就给它们的平方和所对应的幂次贡献一项。因此 \(q^n\) 的系数就是 \(n\) 的表示数。本编要解释的是，这个级数的变换律怎样帮助我们求出全部系数。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:24}先在模群的基本域上计算零点。对全模群上平凡特征的非零全纯模形式，沿基本域边界应用辐角原理，可由权数求出零点的加权总数。若两个这样的同权形式的前几个系数相同，它们之差在尖点的消失阶就很高。这个消失阶如果超过总数，两形式只能相等。\chapref{n2:ch:25}用这一想法得到有限系数判等的界。该章还用 Hecke 算子联系不同下标的系数，并区分来自低层的旧形式和本层的新形式。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:26}把权至少为二的尖点形式的 Fourier 系数组成 Dirichlet 级数。归一化新形式的系数满足乘法关系和素数幂递推，因而可以写出 Euler 乘积。沿虚轴作 Mellin 积分，可将尖点形式的变换律转成 \(L\) 函数的函数方程。在临界整数处，这些积分还可以用模符号来计算。层十一的例子把一条开路上的积分写成闭路周期的倍数。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n2:ch:24}{空间与 Fourier 展开}\arrow[r]\arrow[dr] & \BookGuideChapter{n2:ch:25}{Hecke 算子与新形式}\arrow[r]\arrow[d] & \BookGuideChapter{n2:ch:26}{模形式的 \(L\) 函数}\arrow[dl] \\
+	 & \BookGuideChapter{n2:ch:27}{\(\theta\) 级数与分拆}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\chapref{n2:ch:27}回到开头的四平方问题。先确定四平方级数所属的权和层，再用\cref{n2:thm:2505:exact}比较常数项和一次项，就能求出它的系数公式，在 \(n=5\) 处得到 \(8(1+5)=48\)。\secref{n2:sec:2704}先用 Hecke 算子比较半整权形式在同一平方类中的系数，再借助 Shimura 对应和 Kohnen--Zagier 公式，把层四正子空间中尖点本征形式的某些 Fourier 系数的模平方与相应的二次扭曲 \(L\) 函数的中心值联系起来。对分拆数，则通过模变换估计其生成函数在单位圆附近的增长，从而求出分拆数的渐近式。
+
+\input{Part05/Chapter24/Chapter24}
+\input{Part05/Chapter25/Chapter25}
+\input{Part05/Chapter26/Chapter26}
+\input{Part05/Chapter27/Chapter27}

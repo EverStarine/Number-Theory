@@ -1,0 +1,167 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第9章　分圆域的算术
+% 纲要位置：数论计划纲要.md，第 487 行。
+
+\chapter{分圆域的算术}
+\label{n1:ch:09}
+\BookChapterNumber{n1:ch:09}
+
+\begin{chapterabstract}
+	分圆多项式 \(\Phi_7\) 模 \(2\) 后分成两个不可约三次因子。每个因子的三个根在平方映射下组成一个轨道，每个轨道又对应七次分圆域中 \(2\) 上方的一个素理想。本章从这种对应出发，求出一般分圆域的整数环、判别式及素数分解。设 \(n\ge3\)，取本原 \(n\) 次单位根 \(\zeta_n\)。若 \(a\) 与 \(n\) 互素，商 \((1-\zeta_n^a)/(1-\zeta_n)\) 是单位，乘以适当的单位根后可得到实单位。对类群的奇素数主部分，复共轭给出正负分解。Kummer 判据用 Bernoulli 数的分子判断奇素数 \(p\) 是否整除 \(p\) 次分圆域的类数。选读节通过一个三阶类算出若干共轭理想的乘积，并给出生成元。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 用 Frobenius 轨道计数首一不可约多项式，在给定的幂基下计算元素的最小多项式、迹与范数。
+		\item 求分圆域的判别式，并由单位根的阶和素数的同余类计算分歧指数、剩余次数与素理想个数。
+		\item 计算分圆单位降到较低层的范数，利用复共轭分解理想类群的奇素数部分，并从二次 Gauss 和推出二次互反律。
+		\item 用 Bernoulli 数的递推式和 Kummer 判据检验具体奇素数的正则性。在选读部分，计算整数群环元素对理想类的作用。
+	\end{itemize}
+\end{learninggoals}
+
+若数域 \(K\) 的整数环为 \(\mathbb Z[\theta]\)，求素数 \(p\) 在 \(K\) 中的分解时，可以先将 \(\theta\) 的最小多项式模 \(p\) 分解。以七次分圆域为例，取七次本原单位根 \(\zeta\) 作生成元。它的最小多项式 \(\Phi_7(X)=1+X+\cdots+X^6\) 模 \(2\) 分成两个三次因子，模 \(3\) 却不可约。两个结果都可以从取幂算出。
+
+\ProseParagraphBreak
+
+\(\Phi_7\) 的六个根是 \(\zeta,\zeta^2,\ldots,\zeta^6\)。在 \(2\) 或 \(3\) 上方选一个素理想，记 \(\zeta\) 在剩余域中的像为 \(\bar\zeta\)。因为 \(\zeta^7=1\)，有 \(\bar\zeta^7=1\)。若 \(\bar\zeta=1\)，在剩余域中就会有 \(0=\Phi_7(1)=7\)。所以这两处的 \(\bar\zeta\) 都恰有七阶。现在先看 \(2\) 上方，连续平方使指数模 \(7\) 依次加倍，分成两个轨道：
+\[
+	1\longmapsto 2\longmapsto4\longmapsto1,\qquad
+	3\longmapsto 6\longmapsto5\longmapsto3 .
+\]
+若改在 \(3\) 上方的剩余域中计算，Frobenius 取三次幂。从指数 \(1\) 出发，依次经过 \(3,2,6,4,5\) 才回来，六个指数这次只成一个轨道。在 \(7\) 上方，七次单位根却全都约化为 \(1\)，因为特征 \(7\) 下 \(X^7-1=(X-1)^7\)。这些轨道的长短，以及根是否重合，怎样反映 \(2,3,7\) 在同一个数域中的素理想分解？
+
+\ProseParagraphBreak
+
+\secref{n1:sec:0902}将证明 \(\Phi_7\) 确是 \(\zeta\) 的最小多项式，且 \(1,\zeta,\ldots,\zeta^5\) 构成一组整基。这样便能直接应用\cref{n1:thm:dedekind-kummer}。每个轨道对应一个不可约因子，轨道长度就是相应素理想的剩余次数，因子的重数则是分歧指数。本章还用单位根构造单位，并考察复共轭在理想类群上的作用。最后在选读节中，我们将在二十三次分圆域中找出哪些共轭理想相乘能得到一个主理想，并写出它的生成元。
+
+\input{Part02/Chapter09/Section0901}
+\input{Part02/Chapter09/Section0902}
+\input{Part02/Chapter09/Section0903}
+\input{Part02/Chapter09/Section0904}
+\input{Part02/Chapter09/Section0905}
+
+\begin{chaptersummary}
+	在七次分圆域中，\(\zeta_7\) 的幂给出一组整基，因此可以用 \(\Phi_7\) 的模素数分解来计算素理想分解。模 \(2\) 时，平方映射使每个非平凡七次单位根每三步回到本身，故有两个剩余次数为 \(3\) 的素理想。模 \(3\) 时，连续取三次幂需六步才回到原来的根，所以只有一个剩余次数为 \(6\) 的素理想。模 \(7\) 时，\(\Phi_7\) 变为 \((X-1)^6\)，而 \(1-\zeta_7\) 生成 \(7\) 上方唯一的素理想，这个素理想的六次幂等于理想 \((7)\)。
+
+	\ProseParagraphBreak
+
+	若 \(n\ge3\) 且 \(a\) 与 \(n\) 互素，则 \((1-\zeta_n^a)/(1-\zeta_n)\) 是单位。选取奇数代表 \(a\)，再乘以适当的单位根，便可得到实单位。从 \(K_{n\ell}\) 到 \(K_n\) 取范数时，若 \(\ell\) 为素数且 \(a\) 与 \(n\ell\) 互素，则 \(u_{a,n\ell}\) 的范数在 \(\ell\mid n\) 时为 \(u_{a,n}\)，在 \(\ell\nmid n\) 时为 \(u_{a,n}\) 与它在算术 Frobenius 的逆下的像之商。
+
+	\ProseParagraphBreak
+
+	对于类群的奇素数主部分，复共轭固定的正部由最大实子域延拓得到，负部是理想范数映射的核。对于奇素数 \(p\)，Kummer 判据由 \(B_2,B_4,\ldots,B_{p-3}\) 的既约分子判定 \(K_p\) 的类群负部是否含有 \(p\) 阶元素，由此判定整个类数是否被 \(p\) 整除。选读节将同一个理想的各个 Galois 共轭按指定指数相乘，说明 Stickelberger 定理怎样保证所得理想是主理想。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:ternary-sextics}
+	求 \(\mathbb F_3\) 上六次首一不可约多项式的个数。再从 \(\mathbb F_{3^6}\) 中扣除落在真子域里的元素，独立核对答案。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:thm:finite-irreducible-count}，个数为 \((3^6-3^3-3^2+3)/6=116\)。另一方面，真子域的次数只能是 \(1,2,3\)，所以它们的并就是 \(\mathbb F_9\cup\mathbb F_{27}\)。交域的次数同时整除 \(2,3\)，故交域为 \(\mathbb F_3\)。并集大小为 \(9+27-3=33\)，余下 \(729-33=696\) 个元素的次数都是 \(6\)。每六个共轭元给出同一个首一不可约多项式，故共有 \(696/6=116\) 个。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:ternary-extension-trace}
+	设 \(L=\mathbb F_3[T]/(T^2+1)\)，以 \(t\) 记 \(T\) 的剩余类。求 \(\beta=1+t\) 的乘法阶和最小多项式。用基 \(1,t\) 写出乘以 \(\beta\) 的矩阵，核对迹与范数。把 \(L\) 嵌入 \(\mathbb F_{81}\) 后，\(\beta\) 到 \(\mathbb F_3\) 的迹与范数变成什么？
+\end{exercise}
+\begin{solution}
+	\(T^2+1\) 在 \(\mathbb F_3\) 中无根，故 \(L\) 是域。由 \(t^2=-1\) 得 \(\beta^2=2t\)、\(\beta^4=-1\)、\(\beta^8=1\)，所以阶为 \(8\)。因 \(t^3=-t\)，共轭元是 \(1-t\)。两者和为 \(2\)，积为 \(2\)，最小多项式是 \(X^2+X+2\)。由 \(\beta t=-1+t\) 得矩阵
+	\[
+		\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+	\]
+	其迹与行列式均为 \(2\)。在四次扩张 \(\mathbb F_{81}/\mathbb F_3\) 中，两共轭元各数两次，故迹为 \(2+2=1\)，范数为 \(2^2=1\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:fifteenth-cyclotomic-mod-two}
+	用\cref{n1:exm:finite-fourth-power-basis}中的元素 \(t\) 分解 \(\Phi_{15}(X)\bmod 2\)，并写出 \(2\) 在 \(\mathbb Q(\zeta_{15})\) 中的素理想分解。
+\end{exercise}
+\begin{solution}
+	\(t\) 属于十五阶乘法群。由幂基的线性无关性，\(t^3\ne1\)，且 \(t^5=t^2+t\ne1\)，故其阶为 \(15\)。它的平方轨道对应指数 \(1,2,4,8\bmod15\)，其中没有 \(-1\)。因此 \(t^{-1}\) 属于另一个长度为 \(4\) 的轨道。这两个轨道已经包括全部 \(\varphi(15)=8\) 个本原根。第一个轨道的方程是 \(f=X^4+X+1\)，第二个轨道的方程是其倒数多项式 \(g=X^4f(1/X)=X^4+X^3+1\)。所以 \(\overline{\Phi}_{15}=fg\)。令 \(\zeta=\zeta_{15}\)，则
+	\[
+		(2)=(2,f(\zeta))\,(2,g(\zeta)).
+	\]
+	这里用 \(f,g\) 的系数 \(0,1\) 作整数提升。两个素理想的剩余次数均为 \(4\)，分歧指数均为 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:conductor-twelve-primes}
+	求 \(\mathbb Q(\zeta_{12})\) 的判别式，并求 \(2,3,5,13\) 在其中的分歧指数 \(e\)、剩余次数 \(f\) 和上方素理想个数 \(g\)。再判断 \(2\) 在 \(\mathbb Q(\zeta_{14})\) 中是否分歧。
+\end{exercise}
+\begin{solution}
+	\(\Phi_{12}=X^4-X^2+1\)。由\cref{n1:thm:cyclotomic-integers-disc}，域判别式为 \(12^4/(2^4\,3^2)=144\)。对 \(2\)，取出 \(12\) 中的 \(2\)-幂 \(4\)，得 \(e=\varphi(4)=2\)，而 \(2\bmod3\) 的阶为 \(2\)，故 \(f=2,g=1\)。对 \(3\)，有 \(e=\varphi(3)=2\)，且 \(3\bmod4\) 的阶也是 \(2\)，仍得 \((e,f,g)=(2,2,1)\)。素数 \(5,13\) 均不分歧，它们模 \(12\) 的阶分别为 \(2,1\)，因而对应的三元组为 \((1,2,2)\)、\((1,1,4)\)。在十四次分圆域中，\(2\) 的分歧指数只有 \(\varphi(2)=1\)。也可取相容的复单位根，利用 \(\zeta_{14}=-\zeta_7^4\) 和 \(\zeta_{14}^2=\zeta_7\)，将该域认作七次分圆域。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:eleventh-real-prime}
+	设 \(\zeta=\zeta_{11}\)，\(s=\zeta+\zeta^{-1}\)。求 \(s\) 在 \(\mathbb Q\) 上的最小多项式。比较 \(43\) 在 \(\mathbb Q(\zeta)\) 和 \(\mathbb Q(s)\) 中的素理想分解类型。
+\end{exercise}
+\begin{solution}
+	记 \(v_j=\zeta^j+\zeta^{-j}\)，则 \(v_0=2,v_1=s,v_{j+1}=sv_j-v_{j-1}\)。反复代入得到 \(v_2=s^2-2,\ v_3=s^3-3s,\ v_4=s^4-4s^2+2,\ v_5=s^5-5s^3+5s\)。把 \(1+\zeta+\cdots+\zeta^{10}=0\) 的项共轭配对，得 \(1+v_1+\cdots+v_5=0\)，即
+	\[
+		s^5+s^4-4s^3-3s^2+3s+1=0 .
+	\]
+	由\cref{n1:prop:cyclotomic-real-integers}，\(s\) 生成五次的最大实子域，故所得首一五次式就是最小多项式。因 \(43\nmid11\)，两域中均无分歧。又 \(43\equiv-1\pmod{11}\)，其 Frobenius 在全域中为复共轭，阶为 \(2\)，所以有五个剩余次数为 \(2\) 的素理想。在实子域上该自同构是恒等，故 \(43\) 完全分裂为五个剩余次数为 \(1\) 的素理想。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:norm-cyclotomic-twenty-one}
+	取 \(\zeta=\exp(2\pi i/21)\)，置 \(\zeta_7=\zeta^3,\ \zeta_3=\zeta^7\)。分别求 \(1-\zeta\) 从 \(\mathbb Q(\zeta)\) 到 \(\mathbb Q(\zeta_7)\) 和 \(\mathbb Q(\zeta_3)\) 的范数，并据此判断它是否为单位。
+\end{exercise}
+\begin{solution}
+	在七次分圆域上，应取指数同余于 \(1\bmod7\) 且与 \(21\) 互素的共轭元。先将 \(a=1,8,15\) 的三个因子 \(1-\zeta^a\) 全部相乘，由 \(1-Y^3=\prod_{j=0}^2(1-\zeta_3^jY)\) 得 \(1-\zeta^3\)。其中 \(15\) 与 \(21\) 不互素，应除去这一项，故范数是 \((1-\zeta_7)/(1-\zeta_7^5)\)。在三次分圆域上，七个指数 \(1+3j\)（\(0\le j<7\)）的全部因子之积同理为 \(1-\zeta^7\)。其中恰有 \(a=7\) 须除去，所得范数为 \(1\)。范数的传递性给出 \(1-\zeta\) 到 \(\mathbb Q\) 的范数也是 \(1\)，而它是代数整数，故为单位。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cyclotomic-involutions}
+	在 \(A=(\mathbb Z/9\mathbb Z)^2\) 上令 \(c(x,y)=(y,x)\)，写出投到正负两部分的映射。改取 \(A=\mathbb Z/8\mathbb Z\) 和 \(c(x)=3x\)，算出 \(c\) 的正负两部分、它们的交与和。
+\end{exercise}
+\begin{solution}
+	模 \(9\) 有 \(2^{-1}=5\)。因此正投影 \((1+c)/2\) 把 \((x,y)\) 送到 \((5(x+y),5(x+y))\)，负投影 \((1-c)/2\) 把它送到 \((5(x-y),5(y-x))\)。对角线和反对角线上的点分别是两个投影的像。若 \((x,x)\) 也在反对角线上，则 \(2x=0\)，在模 \(9\) 下只能是 \(x=0\)。两个投影相加等于恒等映射，所以两个像的直和就是 \(A\)。
+
+	模 \(8\) 有 \(3^2\equiv1\)，所以乘以 \(3\) 仍是对合。解 \(3x=x\) 得正部分 \(\{0,4\}\)，解 \(3x=-x\) 得负部分 \(\{0,2,4,6\}\)。由于前者包含在后者中，交为正部分，和为负部分。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:quadratic-subfield-thirteen}
+	识别 \(\mathbb Q(\zeta_{13})\) 的二次子域，并分别判断 \(3,5\) 在二次子域及整个分圆域中的分解类型。
+\end{exercise}
+\begin{solution}
+	模 \(13\) 的单位群是循环群，指数二子群唯一。因 \(13\equiv1\pmod4\)，二次 Gauss 和的平方为 \(13\)，且非平方剩余对应的自同构将该和变号，故所求子域为 \(\mathbb Q(\sqrt{13})\)。两素数均不分歧。模 \(3\) 有 \(13\equiv1\)，故 \(3\) 在二次子域分裂。模 \(5\) 有 \(13\equiv3\)，它是非平方剩余，故 \(5\) 惰性。在全域中，\(3^3\equiv1\pmod{13}\) 且 \(3\not\equiv1\)，故 \(3\) 分成四个剩余次数为 \(3\) 的素理想。又 \(5^2\equiv-1\pmod{13}\)，故 \(5\) 分成三个剩余次数为 \(4\) 的素理想。若把 Frobenius 限制到二次子域，因 \(3\equiv4^2\pmod{13}\)，\(\sigma_3\) 作用平凡。而 \(5\) 在模 \(13\) 的六个非零平方剩余 \(1,3,4,9,10,12\) 之外，\(\sigma_5\) 把 \(\sqrt{13}\) 送到 \(-\sqrt{13}\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:regular-eleven-irregular-691}
+	用 Kummer 判据判断 \(11\) 与 \(691\) 是否正则。为什么检验 \(11\) 时不需要 \(B_{10}\)？检验 \(691\) 时是否必须算到 \(B_{688}\)？
+\end{exercise}
+\begin{solution}
+	对 \(11\) 要检查 \(B_2=1/6,\ B_4=-1/30,\ B_6=1/42,\ B_8=-1/30\)。最简分子都是 \(\pm1\)，所以 \(11\) 正则。\(B_{10}=5/66\) 的指标已达 \(p-1\)，超出了判据的范围，且 \(11\) 出现在分母。对 \(691\)，试除不超过 \(\sqrt{691}<27\) 的各素数可知它是素数。由 Bernoulli 递推式和 \(B_1=-1/2\)，
+	\[
+		13B_{12}=-\sum_{j=0}^{11}\binom{13}{j}B_j=-\frac{691}{210},
+		\qquad B_{12}=-\frac{691}{2730}.
+	\]
+	因 \(691\nmid2730\)，在允许的偶指标 \(12\le688\) 处已经得到一个被 \(691\) 整除的最简分子。由\cref{n1:thm:kummer-regular-criterion}，\(691\) 整除 \(\mathbb Q(\zeta_{691})\) 的类数，故不正则。一项就足以作出这个判断。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:five-cyclotomic-layers}
+	在 \(\mathbb Q\) 的分圆 \(\mathbb Z_5\) 扩张中，指出次数 \(5\) 和 \(25\) 的两层分别是哪个分圆域的什么子域。求素数 \(11\) 在这两层的剩余次数。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:prop:cyclotomic-zp-tower}，在 \(\mathbb Q(\zeta_{25})\)、\(\mathbb Q(\zeta_{125})\) 中分别取 Galois 群里唯一的四阶子群的不动域。全群的阶是 \(20,100\)，故两不动域的次数分别是 \(5,25\)。由于 \(11\) 在两个分圆域中都不分歧，求剩余次数只需求 \(\sigma_{11}\) 在相应商群中的阶。因 \(11\equiv1\pmod5\)，其剩余类属于模 \(25\) 或 \(125\) 约化到模 \(5\) 的核。核为 \(5\)-群，与四阶子群的交平凡，故 \(11\) 的阶在取商后保持。由二项式展开，
+	\[
+		11^5=(1+10)^5\equiv51\pmod{125},\qquad 51^5\equiv1\pmod{125}.
+	\]
+	模 \(25\) 时 \(11\ne1\) 且五次幂为 \(1\)，模 \(125\) 时五次幂仍非 \(1\)。所以相应 Frobenius 的阶分别为 \(5,25\)。它们等于两层的次数，故 \(11\) 在这两层均惰性。
+\end{solution}
+
+\begin{optionalexercise}\label{n1:ex:stickelberger-integrality-test}
+	设 \(m\ge3\)，\(G=\operatorname{Gal}(\mathbb Q(\zeta_m)/\mathbb Q)\)，\(\sigma_b(\zeta_m)=\zeta_m^b\)，其中 \(\gcd(b,m)=1\)。证明环同态 \(\mathbb Z[G]\to\mathbb Z/m\mathbb Z,\ \sigma_b\mapsto b\bmod m\) 的核恰为使 \(u\theta_m\) 具有整数系数的所有 \(u\)。说明此核怎样作用于 \(m\) 次单位根。取 \(m=7,\ u=1+\sigma_2+2\sigma_3\)，求使 \((u+k)\theta_7\) 具有整数系数的最小非负整数 \(k\)。
+\end{optionalexercise}
+\begin{solution}
+	设 \(u=\sum_b n_b\sigma_b\)。由 \(\sigma_b\sigma_d=\sigma_{bd}\)，给定的映射延拓为环同态，且仅取整数就已得到目标环的所有元素。记 \(\langle t\rangle_m\) 为与 \(t\) 模 \(m\) 同余的最小非负整数。按 \(\theta_m\) 的定义，\(u\theta_m\) 中 \(\sigma_a^{-1}\) 的系数为 \(m^{-1}\sum_b n_b\langle ab\rangle_m\)，它与 \(a(\sum_b n_bb)/m\) 相差一个整数。取 \(a=1\) 可见整性要求 \(\sum_b n_bb\equiv0\bmod m\)，这个条件又使每个系数都为整数。因为 \(\zeta_m^u=\zeta_m^{\sum_b n_bb}\)，核中的元素把每个 \(m\) 次单位根都送到 \(1\)。题给 \(u\) 的像为 \(1+2+2\cdot3=9\equiv2\pmod7\)，故最小的 \(k\) 为 \(5\)。
+\end{solution}
+
+\begin{optionalexercise}\label{n1:ex:stickelberger-eleven-generator}
+	在 \(K=\mathbb Q(\zeta_5)\) 中，记 \(\zeta=\zeta_5,\ \mathfrak P=(2+\zeta)\)。证明 \(\mathfrak P\) 是范数为 \(11\) 的素理想。求 \(w=(2-\sigma_2)\theta_5\) 和 \(\mathfrak P^w\) 的一个生成元，并用 \(\zeta\) 模各素理想在 \(\mathbb F_{11}\) 中的像指明乘积中的素理想。
+\end{optionalexercise}
+\begin{solution}
+	生成元的范数为 \(\Phi_5(-2)=11\)，故商环有 \(11\) 个元素，是域。在 \(\mathfrak P\) 的剩余域中 \(\zeta\) 的像是 \(-2=9\in\mathbb F_{11}\)。在 \(w\) 的取整公式中，\(\lfloor2a/5\rfloor\) 对 \(a=1,2\) 为零，对 \(a=3,4\) 为一，所以 \(w=\sigma_3^{-1}+\sigma_4^{-1}=\sigma_2+\sigma_4\)。按理想的群环作用，
+	\[
+		\mathfrak P^w=\bigl((2+\zeta^2)(2+\zeta^4)\bigr)
+		=(2-\zeta-2\zeta^3).
+	\]
+	最后一步用了 \(\zeta^5=1\) 和 \(1+\zeta+\cdots+\zeta^4=0\)。因为 \(\zeta^a\equiv9\pmod{\sigma_a(\mathfrak P)}\)，求 \(\zeta\) 的像要用 \(a\) 模 \(5\) 的逆。模 \(5\) 时 \(2^{-1}=3,\ 4^{-1}=4\)，故在 \(\sigma_2(\mathfrak P)\) 与 \(\sigma_4(\mathfrak P)\) 处，\(\zeta\) 的像分别为 \(\mathbb F_{11}\) 中的 \(9^3=3\) 和 \(9^4=5\)。两个素理想就是 \((11,\zeta-3)\) 与 \((11,\zeta-5)\)，其乘积的范数恰为 \(121\)。
+\end{solution}

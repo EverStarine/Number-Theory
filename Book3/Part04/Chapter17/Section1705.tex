@@ -1,0 +1,165 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 17.5 非交换 Chabauty 方法
+
+\section{非交换 Chabauty 方法}
+\label{n3:sec:1705}
+
+设 \(C/\mathbb Q\) 是亏格 \(g\ge2\) 的光滑射影几何整曲线，取有理基点 \(b\)，记 Jacobi 簇为 \(J\)，并令 \(j(z)=[(z)-(b)]\)。在一个好约化的奇素数 \(p\) 处，如果 \(J(\mathbb Q)\) 的对数已经张成整个切空间，就找不到非零的湮灭微分。此时可以试用 \(p\) 进高度。对有理点构造的这种高度可以分解为各有限素位的局部高度之和。若除 \(p\) 外，只有固定的有限多个素数可能有非零贡献，且每处只取有限多个值，便能把这个等式化为在 \(p\) 处检验的方程。
+
+\subsection{二次高度方程}
+\label{n3:subsec:1705:01}
+
+先看最容易写出高度公式的情形。设 \(J(\mathbb Q)\) 的秩恰为 \(g\)，并且对数诱导同构
+\[
+  J(\mathbb Q)\otimes_{\mathbb Z}\mathbb Q_p
+    \longrightarrow W,\qquad W=H^0(C_{\mathbb Q_p},\Omega^1)^\vee .
+\]
+用主极化将 \(J\) 与其对偶簇等同，取 \(J(\mathbb Q)\) 上的 Nekovář \(p\) 进高度配对 \(h\)，其值属于 \(\mathbb Q_p\)。\footnote{扬·内科瓦日（Jan Nekovář，1963--2022），捷克数学家，研究 \(p\) 进高度配对与 Selmer 复形。}这个配对要求固定一个在 \(p\) 处分歧的非平凡连续加性 idèle 类特征 \(\mathbb A_{\mathbb Q}^{\times}/\mathbb Q^{\times}\to\mathbb Q_p\)，还要选定 Hodge 滤过的一个分裂。\footnote{威廉·瓦伦斯·道格拉斯·霍奇（William Vallance Douglas Hodge，1903--1975），英国数学家，用调和形式研究复代数簇的上同调。}具体地，令 \(D=H^1_{\mathrm{dR}}(C_{\mathbb Q_p}/\mathbb Q_p)^\vee\)，即一次 de Rham 上同调的对偶。\footnote{德拉姆（Georges de Rham，1903--1990），瑞士数学家，研究微分拓扑与代数拓扑，建立了微分形式与拓扑上同调之间的基本比较。}将泛函限制到正则微分上，得到商映射 \(D\to W\)，这里要选的是它的线性右逆。所用的选择见\cite[注~3.1]{BalakrishnanEtAl2023QuadraticChabauty}，上同调和滤过的定义见\subsecref{n3:subsec:2505:01}。
+
+\ProseParagraphBreak
+
+在这些选择下，\(h\) 对两个变量都是加性的。将它双线性地延拓到 \(J(\mathbb Q)\otimes_{\mathbb Z}\mathbb Q_p\) 上，再用对数同构，就得到 \(W\) 上的双线性型 \(B\)。在秩一的椭圆曲线上，这个计算只涉及一个系数。取无穷阶点 \(P\)，以一个非零不变微分写对数 \(\ell\)。对 \(Q\in E(\mathbb Q)\)，模挠点可写 \(nQ=mP\)，其中 \(n\ne0\)。于是
+\[
+      h(Q,Q)=\frac{m^2}{n^2}h(P,P)
+             =\frac{h(P,P)}{\ell(P)^2}\ell(Q)^2 .
+\]
+这里 \(\ell(P)\ne0\)，因为局部对数的核只含挠点。这样，确定一个高度值和一个对数值，就能写出整个秩一群上的二次型。
+
+\ProseParagraphBreak
+
+怎样把这样的配对用于曲线上的点？取 \(J\) 上定义在 \(\mathbb Q\) 上的线丛 \(L\)，要求它不代数等价于零，而 \(\deg(j^*L)=0\)。记 \(Z\) 为它的代数等价类。下面引用\cite[第~2.1--2.3~节，式~(2.2)--(2.5)]{BalakrishnanEtAl2023QuadraticChabauty}中的构造及其局部性质。
+
+\ProseParagraphBreak
+
+令 \(V=T_pJ\otimes_{\mathbb Z_p}\mathbb Q_p\)。给定 \(z\in C(\mathbb Q_p)\)，由 \(Z\) 和从 \(b\) 到 \(z\) 的路径挠子构造一个 Galois 表示 \(M\)。它有稳定子空间 \(M_1\subset M_2\subset M\)，且
+\[
+       M_1\simeq\mathbb Q_p(1),\qquad M_2/M_1\simeq V,\qquad
+       M/M_2\simeq\mathbb Q_p .
+\]
+于是 \(M/M_1\) 有子空间 \(V\)，商为 \(\mathbb Q_p\)。将 \(M_2\) 取对偶再张量 \(\mathbb Q_p(1)\)，由主极化给出的 \(V^\vee(1)\simeq V\) 得到同一类型的扩张。这两个扩张类的局部对数分别给出 \(a_Z(z),b_Z(z)\in W\)。用三层一起计算，还得到局部高度 \(h_{Z,p}(z)\)。
+
+\ProseParagraphBreak
+
+当 \(z\in C(\mathbb Q)\) 时，整体高度既等于 \(B(a_Z(z),b_Z(z))\)，又等于各素位局部高度之和。将 \(p\) 处的一项移到左边，得到
+\[
+  F_Z(z)\coloneqq B(a_Z(z),b_Z(z))-h_{Z,p}(z)
+       =\sum_{\ell\ne p} h_{Z,\ell}(z),\qquad z\in C(\mathbb Q).
+\]
+左边的三项局部数据对 \(z\in C(\mathbb Q_p)\) 都有定义，所得函数在剩余圆盘上解析。右边的加数 \(h_{Z,\ell}(z)\) 在好素数 \(\ell\ne p\) 处为零，在每个坏素数 \(\ell\) 处则只取有限多个值。将各坏素数处的可取值逐处相加，便得到一个有限集合 \(\Upsilon_Z\)。因此每个有理点都满足 \(F_Z(z)\in\Upsilon_Z\)。上述文献在式~(2.5) 后指出，\(F_Z\) 在每个剩余圆盘上都不是常值函数。对每个 \(c\in\Upsilon_Z\)，可将\cref{n3:lem:strassmann-restricted}用于圆盘上 \(F_Z-c\) 的幂级数，故满足条件的局部点也只有有限多个。用这样的局部方程约束有理点，称为\term[erciChabauty]{二次 Chabauty 方法}[quadratic Chabauty]。计算时必须求出 \(\Upsilon_Z\) 或一个包含它的有限集；如果有坏素数的贡献非零，只解 \(F_Z(z)=0\) 就可能漏点。
+
+\subsection{二层 Chabauty 的秩条件}
+\label{n3:subsec:1705:02}
+
+怎样找到这样的 \(Z\)？在\subsecref{n3:subsec:1406:08}定义的几何 Néron--Severi 群中，取定义在 \(\mathbb Q\) 上的线丛给出的类，记所得子群为
+\[
+     \operatorname{NS}_{\mathbb Q}(J)
+       =\operatorname{im}\bigl(\operatorname{Pic}(J)
+                             \to\operatorname{NS}(J_{\overline{\mathbb Q}})\bigr).
+\]
+令 \(\rho=\operatorname{rank}\operatorname{NS}_{\mathbb Q}(J)\)。这些类都在 \(G_{\mathbb Q}\) 作用下不变。反过来，给定一个不变类，可在某个有限 Galois 扩张上取代表除子。把该除子的所有 Galois 共轭按群元素求和，得到定义在 \(\mathbb Q\) 上的除子，其类等于原类乘扩张次数。故上述子群与几何群的 Galois 不变部分同秩。考虑从 \(\operatorname{NS}_{\mathbb Q}(J)\) 到 \(\mathbb Z\) 的同态
+\[
+     [L]\longmapsto\deg(j^*L).
+\]
+因线丛在曲线上的次数只依赖于代数等价类，此同态良定义。将 \(J\) 嵌入射影空间后，超平面截面在曲线上的次数为正，故此同态的像有秩一。于是可供选取的核有秩 \(\rho-1\)。即使曲线的亏格很大，其 Jacobi 簇在 \(\mathbb Q\) 上的 Néron--Severi 秩仍可能为一；此时这个核的秩为零。
+
+\ProseParagraphBreak
+
+从这里起，不再假设有理点群的秩等于亏格，也不要求其对数张成整个切空间。记 \(r=\operatorname{rank}J(\mathbb Q)\)。Balakrishnan 与 Dogra 证明，若 \(r<g+\rho-1\)，则二层 Chabauty--Kim 集有限\cite[定义~2.2、2.4，引理~3.1、3.2]{BalakrishnanDogra2018QuadraticChabauty}。这里采用下文的定义，在第一层把整体类限制到有理点群张量 \(\mathbb Q_p\) 后的 Kummer 像。
+
+\ProseParagraphBreak
+
+若 \(\rho=1\)，上述不等式就是 \(r<g\)，可直接用第一层得到有限性。设 \(\rho\ge2\)。为什么拉回曲线后次数为零的除子类能放宽秩的限制？这里用到\cite[第~2.2~节式~(3)、第~3.1~节引理~3.1、3.2 及其证明]{BalakrishnanDogra2018QuadraticChabauty}中的两个结论。
+
+\ProseParagraphBreak
+
+其一，二层基本群的交换子群是 \(\bigwedge^2 V\) 的商，关系子空间是杯积的对偶映射的像。每个定义在 \(\mathbb Q\) 上的除子类通过其平展上同调类，给出从 \(\bigwedge^2 V\) 到 \(\mathbb Q_p(1)\) 的 Galois 等变线性映射。它在上述关系上的取值由拉回曲线后的次数给出，故次数为零时它能通过交换子群分解。取前述核中的 \(\rho-1\) 个独立类，所得线性映射也独立，合起来便给出二层基本群的一个商。这个商是 \(V\) 的中心扩张，核为 \(\mathbb Q_p(1)^{\rho-1}\)。
+
+\ProseParagraphBreak
+
+其二，对这个商，分类局部晶体挠子的空间维数为 \(g+\rho-1\)，而整体 Selmer 簇的维数至多为 \(r\)。所以当 \(r<g+\rho-1\) 时，整体类在 \(p\) 处的局部化像落在局部空间的一个真闭子集中。下面说明这些空间怎样由路径构造，以及为什么像落在真闭子集中就能限制曲线上的点数。
+
+\subsection{路径挠子的 Selmer 条件}
+\label{n3:subsec:1705:03}
+
+现在说明“二层”记录的是什么。取几何平展基本群 \(\Pi=\pi_1^{\mathrm{\acute et}}(C_{\overline{\mathbb Q}},b)\) 在 \(\mathbb Q_p\) 上的\term[yaomiwanbeihua]{幺幂完备化}[pro-unipotent completion] \(U\)。对 \(\Pi\) 的所有连续有限维幺幂表示，取各自的像的 Zariski 闭包。将有限多份表示取直和便能同时看到它们，\(U\) 是这些代数群的逆极限。因基点 \(b\) 在 \(\mathbb Q\) 上有理，\(U\) 带有绝对 Galois 群的作用。置 \(U^1=U\)，令 \(U^{k+1}\) 为 \(U\) 和 \(U^k\) 的交换子生成的闭子群，并记 \(U_n=U/U^{n+1}\)。一层商 \(U_1\) 是交换群，它对应于前面 \(J\) 的有理 Tate 模 \(V\)。二层商 \(U_2\) 还保留两个路径元素的交换子。这样的交换子落在 \(U^2/U^3\) 中，再同第三个元素取交换子就会落入 \(U^3\)，故 \(U^2/U^3\) 在 \(U_2\) 的中心。
+
+\ProseParagraphBreak
+
+对 \(K=\mathbb Q\) 或其一个完备化，取 \(z\in C(K)\)。从 \(b\) 到 \(z\) 的几何平展路径组成一个右 \(\Pi\)-挠子，作用是在起点先接一条回路。沿同态 \(\Pi\to U_n(\mathbb Q_p)\) 扩张结构群，就得到第 \(n\) 层的路径挠子。具体地，将一条路径 \(q\) 与一个元素 \(u\in U_n(\mathbb Q_p)\) 配成一对，按 \((q\gamma,u)\sim(q,\bar\gamma u)\) 取商，其中 \(\bar\gamma\) 是 \(\gamma\in\Pi\) 的像。右乘作用在第二个分量上。这个挠子带有 \(G_K\) 的作用，记其同构类为 \(j_{n,K}(z)\in H^1(G_K,U_n)\)。取挠子的一个元素 \(s\)，写 \(\sigma(s)=s c_\sigma\)，则
+\[
+      c_{\sigma\tau}=c_\sigma\,\sigma(c_\tau).
+\]
+将 \(s\) 换成 \(s u\)，新余圈变为 \(u^{-1}c_\sigma\sigma(u)\)，所以所得类确实与 \(s\) 的选择无关。高层的系数群是非交换群，这些类组成以平凡挠子为基点的集合。
+
+\ProseParagraphBreak
+
+令 \(T\) 为 \(p\) 和全部坏约化素数组成的有限集，令 \(G_T\) 表示 \(\mathbb Q\) 在 \(T\) 外不分歧的最大扩张的 Galois 群，实处不加限制。对 \(H^1(G_T,U_n)\) 中的类施加三个条件。
+\begin{enumerate}
+ \item 在每个有限素位 \(\ell\ne p\)，局部类来自 \(C(\mathbb Q_\ell)\) 中某个点的路径挠子。
+ \item 在 \(p\) 处，局部类是晶体的，即在\subsecref{n3:subsec:1305:06}的晶体周期环 \(B_{\mathrm{cris}}\) 上有 Galois 不变的平凡化。
+ \item 投影到交换商 \(V\) 后，整体类属于 \(J(\mathbb Q)\otimes_{\mathbb Z}\mathbb Q_p\) 的 Kummer 像。
+\end{enumerate}
+满足这些条件的类构成一个约化有限型仿射概形的 \(\mathbb Q_p\)-点集。这个概形称为\term[Selmercu]{Selmer 簇}[Selmer variety]，记为 \(\operatorname{Sel}(U_n)\)。其可表性、路径挠子在 \(T\) 外的不分歧性和在 \(p\) 处的晶体性，以及各项条件的精确形式，见\cite[第~2.2--2.4~节]{BalakrishnanDogra2018QuadraticChabauty}。最后一个条件使我们可以直接使用有理点群的秩来估计维数。
+
+\subsection{Chabauty--Kim 集}
+\label{n3:subsec:1705:04}
+
+把整体类限制到 \(G_{\mathbb Q_p}\)，得到局部化映射 \(\operatorname{loc}_p\)，其靶为分类晶体挠子的空间 \(H^1_f(G_{\mathbb Q_p},U_n)\)。再用非交换 \(p\) 进比较映射，将局部类送到 de Rham 基本群的商 \(U_n^{\mathrm{dR}}/F^0\)，其中 \(F^0\) 是 Hodge 滤过的零级子群。局部点 \(z\) 的路径挠子在这些坐标下由迭代积分描述。例如固定一个圆盘内的起点 \(a\)，先算 \(I_\omega(t)=\int_a^t\omega\)，再积分 \(\int_a^z I_\omega(t)\eta(t)\)，便得到长度二的积分。交换两条微分时，先积分的那一条也会改变。局部比较和圆盘上的稠密性见 Kim\nobreak\footnote{金民衡（Minhyong Kim，1963 年生），韩国数学家，用幺幂基本群和 Selmer 簇研究曲线的有理点。}的论文\cite[定理~1、第~1~节及第~119--121~页]{Kim2009UnipotentAlbanese}。
+
+\ProseParagraphBreak
+
+对每个 \(z\in C(\mathbb Q_p)\)，检验它的局部路径类 \(j_{n,\mathbb Q_p}(z)\) 是否来自一个整体 Selmer 类。通过检验的点构成\term[ChabautyKimji]{Chabauty--Kim 集}[Chabauty--Kim locus]
+\[
+   C(\mathbb Q_p)_n
+    \coloneqq j_{n,\mathbb Q_p}^{-1}
+       \bigl(\operatorname{loc}_p(\operatorname{Sel}(U_n)(\mathbb Q_p))\bigr).
+\]
+\symidx{\(C(\mathbb Q_p)_n\)：深度 \(n\) 的 Chabauty--Kim 集}对于 \(z\in C(\mathbb Q)\)，先取路径挠子再局部化，与直接在 \(\mathbb Q_p\) 上取挠子得到同一对象。它的交换商对应于有理除子类 \([(z)-(b)]\)，因而也符合第一层的整体条件。所以 \(C(\mathbb Q)\subseteq C(\mathbb Q_p)_n\)。投影 \(U_{n+1}\to U_n\) 与取路径、局部化都相容，故 \(C(\mathbb Q_p)_{n+1}\subseteq C(\mathbb Q_p)_n\)。
+
+\ProseParagraphBreak
+
+设整体 Selmer 簇的维数严格小于 \(U_n^{\mathrm{dR}}/F^0\) 的维数。局部化与比较映射都是代数态射，故复合映射的像的 Zariski 闭包是真闭集。在这个仿射商空间上可取一个非零正则函数，使它在该闭集上消失。Kim 的稠密性定理说明，每个剩余圆盘的路径像在商空间中都 Zariski 稠密。因此这个函数拉回到任一圆盘，都由一个不恒为零的收敛幂级数给出。它在该盘的全部候选点处为零。由\cref{n3:lem:strassmann-restricted}，每个圆盘只有有限多个零点，故 \(C(\mathbb Q_p)_n\) 有限。
+
+\ProseParagraphBreak
+
+在 \(\rho\ge2\) 时，\subsecref{n3:subsec:1705:02}用到了 \(U_2\) 的一个商。对这个商，局部晶体挠子空间与相应的 de Rham 商同构，维数为 \(g+\rho-1\)，见\cite[引理~3.1 的证明]{BalakrishnanDogra2018QuadraticChabauty}。由于 de Rham 基本群取商诱导的映射满射，路径像投影以后仍然稠密。若 \(r<g+\rho-1\)，上述论证便给出这个商的候选集有限。又因为每个二层 Selmer 类都会投影成满足同样条件的类，\(C(\mathbb Q_p)_2\) 包含在这个有限集中。
+
+\ProseParagraphBreak
+
+若 \(\rho=1\) 且 \(r<g\)，第一层的局部 Kummer 映射在 de Rham 坐标中就是 \(j(z)\) 的 Jacobi 对数\cite[第~2.1~节]{BalakrishnanDogra2018QuadraticChabauty}。依 Selmer 条件，第一层整体类来自 \(J(\mathbb Q)\otimes\mathbb Q_p\)。取一个非零湮灭微分，从 \(b\) 积分所得的函数便在 \(C(\mathbb Q_p)_1\) 上恒为零。由\secref{n3:sec:1702}，这样的零点只有有限个。由 \(C(\mathbb Q_p)_2\subseteq C(\mathbb Q_p)_1\)，二层候选集也有限。
+
+\subsection{二层求点与 Kim 猜想}
+\label{n3:subsec:1705:05}
+
+\begin{example}\label{n3:ex:quadratic-chabauty-bielliptic}
+ 考察 \(C:y^2=x^6-2x^4-x^2+1\) 的光滑射影模型。先作两种代换 \((u,v)=(x^2,y)\) 和 \((u,v)=(1/x^2,y/x^3)\)，分别得到
+ \[
+      E_1:\ v^2=u^3-2u^2-u+1,\qquad
+      E_2:\ v^2=u^3-u^2-2u+1.
+ \]
+ 两个三次式的判别式都是 \(49\)。第一个三次式的根均非零，故原六次式有六个单根，\(C\) 的亏格为二。两条映射按光滑射影模型延拓后，将两个椭圆商上的微分 \(\mathrm{d}u/v\) 分别拉回为 \(2x\,\mathrm{d}x/y\) 和 \(-2\,\mathrm{d}x/y\)。取 \(b=(0,1)\)，把两条映射分别平移到将 \(b\) 送至原点。平移不改变不变微分的拉回。两个拉回微分线性无关，故由 Jacobi 簇的泛性质得到的同态 \(J\to E_1\times E_2\) 的微分可逆。其像的维数为二，核有限，所以这个同态是同源。
+
+ 在积簇上，两因子的原点除子拉回后给出两个独立的除子类，限制到两条坐标轴并取次数即可分别读出它们的系数。把这两个类沿同源拉回到 \(J\)，仍然独立。事实上，若同源次数为 \(d\)，再沿\subsecref{n3:subsec:1202:05}给出的反向同源拉回，复合运算就是 \([d]^*\)。由 \(\phi_{[d]^*L}=[d]^\vee\phi_L[d]=d^2\phi_L\) 及\subsecref{n3:subsec:1406:08}的判据，\([d]^*\) 在 Néron--Severi 群上是乘 \(d^2\)。由此得到 \(\rho\ge2\)。
+
+ 两个椭圆商在 \(\mathbb Q\) 上的秩均为一，这里引用 Balakrishnan 与 Dogra 的计算\cite[第~8.3~节]{BalakrishnanDogra2018QuadraticChabauty}。同源保持秩，所以 \(r=g=2\)，二层判据中的不等式为 \(2<2+\rho-1\)，确实成立。可取 \(p=3\)，因为六次式的单根在模三后仍互异。模三时 \(x=0\) 给出 \(y=\pm1\)，\(x=\pm1\) 使右端等于 \(2\)，而首项系数为一又给出两个无穷远点。要检查的是这四个剩余圆盘。在另一个素数处也能先作筛选：若 \(x\) 是二进单位，则 \(x^2\equiv1\pmod8\)，原方程右边模八等于七，不能是平方。
+
+ 直接数点得 \(\#E_1(\mathbb F_3)=3\)、\(\#E_2(\mathbb F_3)=5\)。两个 Frobenius 迹分别为 \(1,-1\)，由\cref{n3:prop:ordinary-trace}，两条椭圆曲线在 \(3\) 处都是好普通约化。Balakrishnan 与 Dogra 用两个椭圆商的秩一高度写出三进方程，再在每个圆盘中求解。这里引用他们在第~8.3.2~节所得的候选表和定理~8.6 证明中的重数计算\cite[作者稿第~36~页]{BalakrishnanDogra2018QuadraticChabauty}。表中求的是二层基本群的一个商给出的候选集，它包含 \(C(\mathbb Q_3)_2\)。
+
+ 在 \((0,\pm1)\) 附近取参数 \(x\)，在两个无穷远点附近取 \(1/x\)。相应方程在这些参数下是偶函数。在这四个已知点处，参数等于零，方程也取零，故每个点的重数都至少为二。原文对每个点分别核算了与它在给定精度下无法区分的所有根，所得总重数恰为二。因此这里的重根都只对应一个点。表中的其余零点都是单根，除去 \(x=\pm3/2\) 给出的有理点，两个无穷远圆盘各有两个候选，它们都满足 \(v_3(x)=-1\)。
+
+ 回到最初未经平移的映射 \((u,v)=(x^2,y)\)。额外候选在 \(E_1\) 上的像满足 \(v_3(u)=-2\)，因而约化到原点。若候选是有理点，这个像也必须在 \(E_1(\mathbb Q)\) 中。由上述文献，\(E_1(\mathbb Q)\) 由 \(P=(0,1)\) 生成。模三的群只有 \(O,(0,\pm1)\)，故约化到 \(O\) 的有理点都是 \(3P\) 的倍点。由弦切法得
+ \[
+          3P=(-8/81,-757/729).
+ \]
+ 形式参数 \(t=-u/v\) 在此点的赋值为二。按\subsecref{n3:subsec:0604:03}，\(t\in9\mathbb Z_3\) 的点组成子群，故 \(3P\) 的各倍点都在其中。在原点圆盘内，除原点外，\(v_3(u)<0\)，由方程得 \(2v_3(v)=3v_3(u)\)，故 \(v_3(u)=-2v_3(t)\le-4\) 对这些非零倍点都成立。这样就排除了额外候选，所得仿射有理点恰为
+ \[
+   (0,\pm1),\qquad (3/2,\pm1/8),\qquad(-3/2,\pm1/8)
+ \]
+ 并有两个有理无穷远点\cite[定理~8.6及其证明]{BalakrishnanDogra2018QuadraticChabauty}。所列各点都可直接代回核验。在 \(x=\pm3/2\) 处，右端乘以 \(64\) 成为 \(729-648-144+64=1\)；无穷远图的坐标 \(y/x^3\) 则取值 \(\pm1\)。重数检验和对额外三进候选的排除保证这八个点已经列全。
+\end{example}
+
+若希望在更高的层数重复这个办法，就须找到限制局部化像的方程。Kim 在原论文中提出，对 \(\mathbb Q\) 上的双曲曲线，应有某个深度使他定义的整体 Selmer 簇维数严格小于相应的 de Rham 商的维数\cite[第~96~页，猜想~1]{Kim2009UnipotentAlbanese}。原文在 \(T\) 外要求不分歧，在 \(p\) 处要求晶体性，没有另加本节在坏约化处的路径条件和第一层的 Kummer 像条件。原文以 \(n=2\) 标记交换层，本节按下中心列把交换层记为 \(n=1\)。
+
+\ProseParagraphBreak
+
+维数不等式推出候选集有限，有限集中尚有可能留下额外的局部点。要断言某一层恰好满足 \(C(\mathbb Q_p)_n=C(\mathbb Q)\)，还须逐一排除这种可能。即使对给定曲线已经证明了所需的不等式，要把有理点写成一张完整清单，还得实际求得局部方程，控制它们展开时的尾项，并辨认每个剩余零点。上一例正是在最后这一步又用到了椭圆商上的算术。

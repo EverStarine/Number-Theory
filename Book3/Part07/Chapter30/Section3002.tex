@@ -1,0 +1,154 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 30.2 Bernoulli 测度
+
+\section{Bernoulli 测度}
+\label{n3:sec:3002}
+
+第二卷定理~4.4.3 用 Bernoulli 数给出了 \(\zeta\) 函数在负奇数处的值。为了从积分得到这些数，我们先设法用 Bernoulli 多项式给每一个剩余类分配质量。多项式的乘法公式保证质量随细分相加，但所得分布的 \(p\) 进绝对值可能无界。下面从两个分布相减，消掉使分母不断增长的部分，再计算修正后测度的矩。
+
+\subsection{Bernoulli 分布}
+\label{n3:subsec:3002:01}
+
+取 \(B_k=B_k(0)\)，其中多项式 \(B_k(X)\) 由形式恒等式
+\[
+ \frac{z e^{Xz}}{e^z-1}=\sum_{k\ge0}B_k(X)\frac{z^k}{k!}
+\]
+确定。\footnote{雅各布·伯努利（Jacob Bernoulli，1655--1705），瑞士数学家，在研究整数幂和时得到了这列数。}特别地，\(B_1(X)=X-\tfrac12\)。对正整数 \(h\)，把 \(X\) 换成 \((X+j)/h\)，将 \(0\le j<h\) 对应的生成函数相加。由于
+\(\sum_{j=0}^{h-1}e^{jz/h}=(e^z-1)/(e^{z/h}-1)\)，所得总和为
+\(h(z/h)e^{Xz/h}/(e^{z/h}-1)\)。比较 \(z^k\) 的系数，得到乘法公式
+\[
+       \sum_{j=0}^{h-1} B_k\bigl((X+j)/h\bigr)=h^{1-k} B_k(X).
+\]
+
+\ProseParagraphBreak
+
+固定素数 \(p\)。对 \(q=p^n\)、\(0\le a<q\)，用 \(U=a+q\mathbb Z_p\) 表示相应的剩余类。对 \(k\ge1\) 置
+\[
+              E_k(U)=q^{k-1}B_k(a/q).
+\]
+这里必须用指定区间里的代表元，因为 \(B_k(X)\) 是多项式。将 \(U\) 分成模 \(pq\) 的 \(p\) 个剩余类，它们的代表元是 \(a+jq\)。在乘法公式中取 \(h=p\) 和 \(X=a/q\)，就得到这些小球的 \(E_k\) 值之和恰等于 \(E_k(U)\)。由此可在所有紧开集上有限可加地定义 \(E_k\)，称为\term[Bernoullifenbu]{Bernoulli 分布}[Bernoulli distribution]。不过对 \(n\ge1\)，\(E_1(1+p^n\mathbb Z_p)=p^{-n}-1/2\) 的 \(p\) 进绝对值随 \(n\) 无界。要对连续函数积分，先要消去这个不断增长的分母。
+
+\subsection{分布的有界修正}
+\label{n3:subsec:3002:02}
+
+取整数 \(c>1\)，使 \(p\nmid c\)。乘 \(c\) 是 \(\mathbb Z_p\) 上的同胚，它对分布的推前记为 \([c]_*E\)，即 \(([c]_*E)(U)=E(c^{-1}U)\)。对上述球 \(U\)，取唯一的 \(0\le b<q\) 使 \(cb\equiv a\bmod q\)。写 \(cb=a+qt\)，其中 \(t\) 是整数。用 \(c\) 乘推前项，使两个分布值中含 \(a/q\) 的部分抵消，得到
+\begin{equation}\label{n3:eq:bernoulli-measure-ball}
+ \mu_c(U)=(E_1-c[c]_*E_1)(U)
+         =\left(\frac aq-\frac12\right)
+           -c\left(\frac bq-\frac12\right)=\frac{c-1}{2}-t .
+\end{equation}
+若 \(p\) 为奇素数，\(2\) 在 \(\mathbb Z_p\) 中可逆；若 \(p=2\)，\(c\) 为奇数。因而右端总在 \(\mathbb Z_p\) 中。\(E_1\) 与 \([c]_*E_1\) 各自满足细分关系，因而作差后等式仍成立，由\hyperref[n3:sec:3001]{上一节}的积分构造，\(\mu_c\) 是 \(\mathbb Z_p\) 值测度。称它为经 \(c\) 修正的\term[Bernoullicedu]{Bernoulli 测度}[Bernoulli measure]。\symidx{\(\mu_c\)：经乘法 \(c\) 修正的一次 Bernoulli 测度}例如 \(p=2,c=3\) 时，模四的四个剩余类按 \(a=0,1,2,3\) 排列，代表元 \(b\) 依次为 \(0,3,2,1\)，故相应的质量为 \(1,-1,0,1\)。总质量是一，奇数的两个剩余类的总质量为零。
+
+\subsection{测度的矩}
+\label{n3:subsec:3002:03}
+
+设 \(U\subseteq\mathbb Z_p\) 是紧开集。计算 \(x^{k-1}\) 在 \(U\) 上的积分时，原本要对不断加细的分割取极限。恰好 \(k\) 次 Bernoulli 多项式给出了每个这样的积分的精确值。
+
+\begin{proposition}\label{n3:prop:regularized-bernoulli-moments}
+ 对上述 \(\mu_c\)、任意整数 \(k\ge1\) 及任意紧开集 \(U\)，有
+ \[
+   \int_U x^{k-1}\,\mathrm d\mu_c(x)
+         =\frac{E_k(U)-c^k E_k(c^{-1}U)}{k}.
+ \]
+ 特别地，全环上的矩等于 \((1-c^k)B_k/k\)，而单位群上的矩为
+ \begin{equation}\label{n3:eq:bernoulli-unit-moment}
+   \int_{\mathbb Z_p^\times} x^{k-1}\,\mathrm d\mu_c(x)
+       =(1-c^k)(1-p^{k-1})\frac{B_k}{k}.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ \(k=1\) 时，第一式就是 \(\mu_c\) 的定义。以下设 \(k\ge2\)。记分子中的分布为 \(D_k=E_k-c^k[c]_*E_k\)。在一个模 \(q=p^n\) 的小球 \(V=a+q\mathbb Z_p\) 上，仍用 \(cb=a+qt\) 表示\hyperref[n3:subsec:3002:02]{前一小节}的等式。展开
+ \[
+    B_k(X)=X^k-\frac{k}{2}X^{k-1}
+              +\sum_{j=0}^{k-2}\binom{k}{j}B_{k-j}X^j .
+ \]
+ 将 \(q^{k-1}B_k(a/q)\) 和 \(c^k q^{k-1}B_k(b/q)\) 相减。次数低于 \(k-1\) 的每一项至少带一个因子 \(q\)。次数 \(k\) 的两项之差为
+ \[
+        \frac{a^k-(a+qt)^k}{q}
+                  =-ka^{k-1}t+qR_1,\qquad R_1\in\mathbb Z_p .
+ \]
+ 次数 \(k-1\) 的贡献为 \(-\tfrac{k}{2}(a^{k-1}-c(a+qt)^{k-1})\)。取出其中的 \(\tfrac{k}{2}(c-1)a^{k-1}\)，余项同样带因子 \(q\)。原多项式的系数只有有限多个，故可取仅依赖 \(k,p\) 的非负整数 \(e\)，使上面涉及的有理系数乘以 \(p^e\) 后全在 \(\mathbb Z_p\) 中。结合式~\eqref{n3:eq:bernoulli-measure-ball} 即得
+ \[
+          D_k(V)-k a^{k-1}\mu_c(V)\in p^{n-e}\mathbb Z_p .
+ \]
+ 取足够大的 \(n\)，使 \(U\) 是若干模 \(p^n\) 剩余类的并。对这些类相加，左侧的 \(D_k\) 值之和仍是 \(D_k(U)\)，总误差仍属于 \(p^{n-e}\mathbb Z_p\)。令 \(n\to\infty\)，其余各项组成的和趋于 \(k\int_U x^{k-1}\,\mathrm d\mu_c\)。
+
+ 在 \(U=\mathbb Z_p\) 上取 \(q=1,a=0\)，便有 \(D_k(U)=(1-c^k)B_k(0)\)。取 \(U=p\mathbb Z_p\) 时，\(c^{-1}U=U\)，而 \(E_k(U)=p^{k-1}B_k(0)\)。将后一个积分从前一个积分中减去，就得到单位群上的公式。
+\end{proof}
+
+非平凡的 Dirichlet 特征还可把各剩余类赋予不同的权。取导子为 \(f=mp^r>1\) 的本原特征 \(\psi\)，其中 \(p\nmid m\)，选定其值域到 \(\overline{\mathbb Q}_p\) 的嵌入，规定它在与 \(f\) 不互素的整数上取零。为同时记住模 \(m\) 和模 \(p^n\) 的剩余类，取
+\[
+      X_m=\varprojlim_n\mathbb Z/(mp^n)\mathbb Z
+           =\mathbb Z/m\mathbb Z\times\mathbb Z_p ,
+\]
+其中的同构来自中国剩余定理，记 \(x_p\) 为第二个坐标。再要求 \(c\) 与 \(m\) 互素。用 \(q=mp^n\) 代替 \(p^n\) 定义 \(E_k,D_k,\mu_c\)，模 \(q\) 的球仍分成 \(p\) 个模 \(pq\) 的球。式~\eqref{n3:eq:bernoulli-measure-ball} 仍成立，上述证明中的 \(qR\) 仍属于 \(p^{n-e}\mathbb Z_p\)。因此同一个证明给出 \(D_k(U)/k=\int_U x_p^{k-1}\,\mathrm d\mu_c\)。
+
+\ProseParagraphBreak
+
+现在把积分限制在单位群 \(X_m^\times=(\mathbb Z/m\mathbb Z)^\times\times\mathbb Z_p^\times\) 上。按照第二卷定义~5.4.1，与 \(\psi\) 对应的广义 Bernoulli 数为
+\[
+             B_{k,\psi}= f^{k-1}\sum_{a=1}^f \psi(a)B_k(a/f).
+\]
+用 \(\psi\) 加权以后，单位群上的矩为
+\begin{equation}\label{n3:eq:bernoulli-character-moment}
+  \int_{X_m^\times}\psi(x)x_p^{k-1}\,\mathrm d\mu_c(x)
+     =(1-\psi(c)c^k)(1-\psi(p)p^{k-1})\frac{B_{k,\psi}}{k}.
+\end{equation}
+先在 \(X_m\) 上积分。特征 \(\psi\) 通过模 \(f\) 的投影取值，所以将模 \(f\) 各球上的 \(D_k\) 值分别乘以 \(\psi(a)\) 后相加。推前项把 \(a\) 换成 \(cb\bmod f\)，于是 \(\psi(a)=\psi(c)\psi(b)\)，提出的修正因子正是 \(1-\psi(c)c^k\)。求和中可以用 \(a=f\) 代替 \(a=0\)，因为 \(\psi\) 在这两处都为零。
+
+\ProseParagraphBreak
+
+再从所得积分扣去 \(pX_m\) 的贡献。对于模 \(m\) 的非单位，\(\psi\) 已经为零。乘 \(p\) 将模 \(q\) 且代表元为 \(a\) 的球同胚地映到模 \(pq\) 且代表元为 \(pa\) 的球，故 \(E_k(pU)=p^{k-1}E_k(U)\)。乘 \(p\) 和乘 \(c\) 可交换，\(D_k\) 也满足这个等式。特征则满足 \(\psi(px)=\psi(p)\psi(x)\)，其中 \(p\mid f\) 时两边均为零。因此 \(pX_m\) 的贡献恰是全体积分的 \(\psi(p)p^{k-1}\) 倍，得到式~\eqref{n3:eq:bernoulli-character-moment}。第二卷定理~5.4.2 的特殊值公式把其中的 \(B_{k,\psi}/k\) 认作 \(-L(1-k,\psi)\)。
+
+\ProseParagraphBreak
+
+对导子一的平凡特征应直接使用式~\eqref{n3:eq:bernoulli-unit-moment}。在 \(k=1\) 时，全环上的积分为 \((c-1)/2\)，这里出现的是 \(B_1(0)=-1/2\)。第二卷定义~5.4.1 的求和约定在导子一时取代表元 \(1\)，相应的数是 \(B_1(1)=1/2\)。单位群上的零次矩因 \(1-p^0=0\) 而消失。上述测度及其矩也见\cite[定义~5.3.4、注~5.3.8--5.3.9]{Sharifi-Iwasawa}，该书将因子 \(1/k\) 放在 \(k\) 次分布的定义中。
+
+\subsection{Kummer 同余}
+\label{n3:subsec:3002:04}
+
+对单位 \(x\)，相差 \(\varphi(p^r)\) 次幂的两个幂函数在模 \(p^r\) 时取值相同。由于 \(\mu_c\) 在每个球上的质量都在 \(\mathbb Z_p\) 中，它们的积分也模 \(p^r\) 相等。这给出 Bernoulli 数在不同指标之间的\term[Kummertongyu]{Kummer 同余}[Kummer congruences]。
+
+\newpage
+\begin{theorem}[Kummer 同余]\label{n3:thm:bernoulli-kummer}
+ 设 \(p\) 为奇素数，\(r\ge1\)，\(k,l\) 为正整数。若
+ \(k\equiv l\bmod (p-1)p^{r-1}\) 且 \(p-1\nmid k\)，则
+ \((1-p^{k-1})B_k/k\) 与 \((1-p^{l-1})B_l/l\) 都是 \(p\) 进整数，并且
+ \[
+        (1-p^{k-1})\frac{B_k}{k}
+            \equiv (1-p^{l-1})\frac{B_l}{l}\pmod {p^r}.
+ \]
+\end{theorem}
+\begin{proof}
+ 取正整数 \(c>1\)，使其模 \(p\) 的像生成 \(\mathbb F_p^\times\)。由 \(p-1\nmid k\)，\(1-c^k\) 与 \(1-c^l\) 都是 \(p\) 进单位。式~\eqref{n3:eq:bernoulli-unit-moment} 左侧是整值函数对整值测度的积分，故除去右侧这两个单位后仍分别得到 \(p\) 进整数。对所有 \(x\in\mathbb Z_p^\times\)，Euler 定理给出 \(x^{k-1}\equiv x^{l-1}\bmod p^r\)。在任一层对两幂函数之差作积分和，每一项都在 \(p^r\mathbb Z_p\) 中。这个理想是闭集，故积分之差也在其中。又因 \(c^k\equiv c^l\bmod p^r\)，两个修正因子的逆也模 \(p^r\) 相同，两式分别乘以相应的逆，即得结论。
+\end{proof}
+
+积分和的论证还能用于多个权的线性组合。对于任何素数 \(p\)，若有限个系数 \(b_j\in\mathbb Q_p\) 与正整数 \(k_j\) 满足
+\(\sum_j b_j x^{k_j-1}\in p^r\mathbb Z_p\) 对每个 \(p\) 进单位 \(x\) 成立，则
+\[
+       \sum_j b_j(1-c^{k_j})(1-p^{k_j-1})\frac{B_{k_j}}{k_j}
+                      \in p^r\mathbb Z_p .
+\]
+这是将上述函数逐球积分，再利用积分的线性所得。这个带修正因子的同余在 \(p=2\) 时也可直接使用。
+
+\begin{example}\label{n3:exm:kummer-five-two-six}
+ 取 \(p=5,\ k=2,\ l=6\)。用 \(B_2=1/6\) 和 \(B_6=1/42\)，两个去掉 \(5\) 处 Euler 因子的数分别为
+ \[
+        (1-5)\frac{B_2}{2}=-\frac13,\qquad
+        (1-5^5)\frac{B_6}{6}=-\frac{781}{63}.
+ \]
+ 后者减去前者是 \(-760/63\)，其 \(5\) 进赋值为一。这里 \(6-2=4=\varphi(5)\)；要由定理保证模二十五相同，两个权还须模二十同余。
+\end{example}
+
+\subsection{Teichmüller 分支的奇偶性}
+\label{n3:subsec:3002:05}
+
+奇素数 \(p\) 的单位有唯一分解 \(x=\omega(x)\langle x\rangle\)，其中 \(\omega(x)\) 为与 \(x\) 模 \(p\) 相同的 \((p-1)\) 次单位根，而 \(\langle x\rangle\in1+p\mathbb Z_p\)（第一卷第~10.4.1~小节）。若 \(p=2\)，令 \(\omega(x)\) 为与 \(x\) 模四相同的符号 \(\pm1\)，则 \(\langle x\rangle\in1+4\mathbb Z_2\)。固定 \(\omega\) 的一个幂次，就固定了特征在有限单位根群上的取值。在这条分支内，整数幂的其余部分为 \(\langle x\rangle^j\)；当整数 \(j\) 在 \(\mathbb Z_p\) 中变化时，二项级数 \(\sum_{h\ge0}\binom jh(\langle x\rangle-1)^h\) 给出连续的取幂运算。
+
+\ProseParagraphBreak
+
+还可以从球的质量直接判断哪些分支的矩为零。在 \(X_m^\times\) 内取模 \(q=mp^n\) 的一个球 \(U\)，其中 \(n\ge1\)。其代表元 \(a\) 和 \(c^{-1}U\) 的代表元 \(b\) 都不为零。负球的相应代表元是 \(q-a,q-b\)，于是 \(t=(cb-a)/q\) 变为 \(c-1-t\)。由式~\eqref{n3:eq:bernoulli-measure-ball} 得 \(\mu_c(-U)=-\mu_c(U)\)。逐球换元，这一等式说明偶函数的积分为零。对 \(x\mapsto\psi(x)x_p^{k-1}\) 而言，仅当 \(\psi(-1)=(-1)^k\) 时才可能有非零的积分。若把特征随权一起改取 \(\psi=\chi\omega^{-k}\)，则被积函数在 \(-x\) 处与在 \(x\) 处的值相差因子 \(-\chi(-1)\)。所以这样插值时，可能给出非零函数的是偶特征 \(\chi\)；在固定偶分支上，扭曲的特征 \(\psi\) 的奇偶性则随 \(k\) 改变。
+
+\begin{example}\label{n3:exm:bernoulli-four-twist}
+ 再取 \(p=2,c=3\)，令 \(\psi\) 为模四的非平凡特征。在 \(1,3\bmod4\) 的两个球上，\(\psi\) 分别为 \(1,-1\)，而 \(\mu_c\) 的质量分别为 \(-1,1\)。故 \(\int_{\mathbb Z_2^\times}\psi\,\mathrm d\mu_c=-2\)。另一方面，\(B_{1,\psi}=B_1(1/4)-B_1(3/4)=-1/2\)，且 \(\psi(3)=-1,\ \psi(2)=0\)。式~\eqref{n3:eq:bernoulli-character-moment} 在 \(k=1\) 时同样给出 \((1+3)(-1/2)=-2\)。
+\end{example}

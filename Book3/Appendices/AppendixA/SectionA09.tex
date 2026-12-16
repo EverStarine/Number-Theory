@@ -1,0 +1,24 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：同一复曲面的有理形式
+
+\section{同一复曲面的有理形式}
+\label{n3:sec:A09}
+
+将齐次坐标乘上适当的复数，可以改变方程里某一项的符号。即使两个方程都有有理系数，作这个变换所用的复数也未必是有理数。下面把一条有理直线沿着这种同构送到另一张曲面上，直接看它的坐标落在哪个域里。
+
+\begin{example}\label{n3:exm:appa-quartic-forms}
+ 考察 \(\mathbb Q\) 上的两个四次曲面
+ \[
+ \begin{aligned}
+  S_+&:\quad X_0^4+X_1^4+X_2^4+X_3^4=0,\\
+  S_-&:\quad X_0^4+X_1^4-X_2^4-X_3^4=0 .
+ \end{aligned}
+ \]
+ 两者都是\cref{n3:exm:appa-quartic-k3}中的光滑 K3 曲面。取 \(\eta^4=-1\)，将 \(S_-\) 上的点送到 \([X_0:X_1:\eta X_2:\eta X_3]\) 就得到 \(S_+\) 上的点。后两个坐标再除以 \(\eta\) 即得逆映射，故两曲面在 \(\mathbb Q(\eta)\) 上已同构。可是在 \(\mathbb R\) 上，\(S_+\) 的方程要求四个非负数之和为零，故所有坐标只能同时为零。因此 \(S_+(\mathbb Q)\) 为空。另一方面，\(S_-\) 含有有理直线 \([s:t:s:t]\)，于是 \(S_-(\mathbb Q)\) 无穷。该直线映到 \(S_+\) 上以后变成 \([s:t:\eta s:\eta t]\)，它不经过 \(\mathbb P^3(\mathbb R)\) 中的任何一点。
+\end{example}
+
+第一个例子在实数域上就能区分两张曲面。再看一对实数域上也同构的曲面。对 \(a=1,3\)，令 \(C_a\subset\mathbb P^2_{\mathbb Q}\) 为圆锥 \(x^2+y^2=az^2\)，并取 \(T_a=C_a\times\mathbb P^1\)。在 \(\mathbb Q(\sqrt3)\) 上，将 \(C_3\) 的最后一个坐标乘以 \(\sqrt3\)，就得到 \(C_3\to C_1\) 的同构。因为这个扩域可嵌入 \(\mathbb R\)，\(T_1,T_3\) 在实数域上已经同构。圆锥 \(C_1\) 有有理点 \([1:0:1]\)，过此点作直线便给出有理参数，所以 \(T_1\) 在 \(\mathbb Q\) 上有理。
+
+\ProseParagraphBreak
+
+但 \(C_3\) 在 \(\mathbb Q_3\) 上没有点。若有，可将三个坐标缩放成 \(\mathbb Z_3\) 中不全属于 \(3\mathbb Z_3\) 的元素。由 \(x^2+y^2\equiv0\bmod 3\)，平方剩余只有 \(0,1\)，故 \(x,y\) 均被三整除。再由 \(3z^2=x^2+y^2\in9\mathbb Z_3\) 得 \(3\mid z\)，矛盾。沿第一投影，\(T_3\) 上的有理点会给出 \(C_3\) 上的有理点，因此 \(T_3(\mathbb Q)=\varnothing\)。这两个曲面的复化都同构于 \(\mathbb P^1_{\mathbb C}\times\mathbb P^1_{\mathbb C}\)；用来区分它们的是同一组有理方程在三进域上的可解性。

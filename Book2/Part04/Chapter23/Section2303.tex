@@ -1,0 +1,105 @@
+﻿% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2197 至 2202 行。
+
+\section{Duffin–Schaeffer 定理}
+\label{n2:sec:2303}
+
+分母 \(6\) 的网格有 \(2/6\)，分母 \(9\) 的网格有 \(3/9\)，它们都等于 \(1/3\)。若两层的半径相同，围绕这两个分数画出的区间完全重合，计算各层长度之和时却要加两次。\cref{n2:fig:2303:reduced}还画出了分母 \(3\) 的网格。沿经过 \(1/3\) 的虚线看，三层都有这个中心，只有分母 \(3\) 那一层的写法既约。改用既约分数后，一个中心只计一次，这也改变了每层应计入的长度。
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=9.2cm,y=.57cm,font=\small]
+  \foreach \pos/\lab in {{1/3}/{1/3},{2/3}/{2/3}}{
+    \draw[dashed,gray] (\pos,-.28)--(\pos,2.35) node[above,text=black]{\(\lab\)};
+  }
+  \foreach \den/\row in {3/2,6/1,9/0}{
+    \draw[gray] (0,\row)--(1,\row);
+    \node[left] at (0,\row){\(q=\den\)};
+    \pgfmathtruncatemacro{\lastnum}{\den-1}
+    \foreach \num in {1,...,\lastnum}{
+      \pgfmathtruncatemacro{\common}{gcd(\num,\den)}
+      \ifnum\common=1
+        \fill ({\num/\den},\row) circle[radius=2pt];
+      \else
+        \draw[fill=white] ({\num/\den},\row) circle[radius=2pt];
+      \fi
+    }
+  }
+ \end{tikzpicture}
+ \caption[各层的既约分数与重复中心]{三行分别列出开区间 \((0,1)\) 中分母为 \(3,6,9\) 的中心。实心点表示既约分数，空心点表示可约分的分数。}
+ \label{n2:fig:2303:reduced}
+\end{figure}
+
+\subsection{既约逼近层的长度}
+\label{n2:subsec:2303:01}
+
+对 \(q\ge1\)，只取满足 \((a,q)=1\) 的剩余类，记
+\[
+ A_q^*(\psi)=\bigcup_{\substack{0\le a<q\\(a,q)=1}}
+     \left\{x\in[0,1):\left\|x-\frac aq\right\|<\frac{\psi(q)}q\right\},
+ \qquad W^*(\psi)=\limsup_{q\to\infty}A_q^*(\psi).
+\]
+给中心 \(a/q\) 加上整数 \(h\)，分子变为 \(a+hq\)，与 \(q\) 的最大公因数不变。因此 \(x\in A_q^*(\psi)\) 等价于存在整数 \(a\)，使 \((a,q)=1\) 且 \(|x-a/q|<\psi(q)/q\)。对固定的 \(x,q\) 只有有限多个这样的 \(a\)，故无穷多个既约逼近分数必有无穷多个不同的分母。
+
+\ProseParagraphBreak
+
+当 \(0\le\psi(q)\le1/2\) 时，同层各弧的内部不相交；而分母 \(q\) 有 \(\varphi(q)\) 个既约中心，于是
+\begin{equation}\label{n2:eq:2303:primitive-length}
+ \lambda(A_q^*(\psi))=\frac{2\varphi(q)}q\psi(q).
+\end{equation}
+对于更大的 \(\psi(q)\)，用右边作上界仍然成立。例如分母 \(12\) 有十二个中心，其中只有 \(1/12,5/12,7/12,11/12\) 四个既约分数。取 \(\psi(12)=1/4\)，每条弧长 \(1/24\)，全层的长度是 \(1/2\)，既约部分的长度是 \(1/6\)。
+
+\subsection{重复覆盖与非单调反例}
+\label{n2:subsec:2303:02}
+
+对任意非负函数 \(\psi\)，若 \(\sum_q\varphi(q)\psi(q)/q\) 收敛，由上面的长度上界和\cref{n2:lem:2301:bc}，\(W^*(\psi)\) 的测度为零。若允许分数以任意分母出现，就能让很多层尽量盖住同一批有理中心。给这些层取同样的半径时，长度累加的结果可以远大于它们并起来的长度。下面用这个办法构造一个非单调反例。
+
+\begin{example}\label{n2:exm:2303:nonmonotone}
+ 存在趋于零的非负函数 \(\psi\)，使 \(\sum_q\psi(q)=\infty\)，但 \(\lambda(W(\psi))=0\)。
+\end{example}
+\begin{proof}
+ 先固定 \(0<\varepsilon<1/2\) 和两个正整数 \(L,M\)。想让不同分母的逼近区间集中在同一层网格上，可以让这些分母都整除 \(LM\)。选出 \(q=Ld\)，其中 \(d\mid M\)，并令 \(\psi(q)=\varepsilon d/M\)，使每个区间的半径都等于 \(\varepsilon/(LM)\)。这样整批区间的并就包含在分母 \(LM\) 的 \(LM\) 个网格点周围的区间内，长度至多为 \(2\varepsilon\)。这一批对级数的贡献却为
+ \[
+ \sum_{d\mid M}\psi(Ld)=\frac{\varepsilon}{M}\sum_{d\mid M}d
+     =\varepsilon\prod_{p\mid M}(1+1/p)\qquad(M\ \text{无平方}).
+ \]
+ 例如取 \(L=1,\ M=30\)。分母 \(1,2,3,5,6,10,15\) 的中心都已在分母 \(30\) 的网格上。逐个分母计算时，\(30\) 的全部正约数都要计入，所得 \(\psi(q)\) 之和为 \(\varepsilon(1+1/2)(1+1/3)(1+1/5)=12\varepsilon/5\)。
+
+ 取 \(\varepsilon_j=2^{-j-2}\)，\(j\ge1\)。由\cref{n2:prop:pnt-reciprocal-sum}，素数倒数和发散，又有 \(\log(1+1/p)\ge1/(2p)\)。因此可选若干不同素数的乘积 \(M_j\)，使 \(\prod_{p\mid M_j}(1+1/p)\ge1/\varepsilon_j\)。递次取 \(L_1=1,\ L_{j+1}>L_jM_j\)，各批分母便互不重复。按前面的公式在每一批上指定 \(\psi\)，其余分母取 \(\psi(q)=0\)。第 \(j\) 批的函数值至多为 \(\varepsilon_j\)，整批对级数却至少贡献 \(1\)，故 \(\psi(q)\to0\) 而级数发散。记第 \(j\) 批所有开弧的并为 \(U_j\)。每批只含有限多个分母，所以 \(W(\psi)\subseteq\limsup_j U_j\)。而 \(\sum_j\lambda(U_j)\) 至多为 \(\sum_j2\varepsilon_j<\infty\)，再用\cref{n2:lem:2301:bc}便知其上极限的测度为零。
+\end{proof}
+
+\subsection{既约逼近的零一判据}
+\label{n2:subsec:2303:03}
+
+改用既约分数以后，不同层的中心已经不会重复，区间仍可能相交。Duffin 与 Schaeffer 由此提出了针对既约分数的级数判据。Koukoulopoulos 和 Maynard 证明了其中的发散方向，所得结论称为\term[DuffinSchaefferdingli]{Duffin--Schaeffer 定理}[Duffin--Schaeffer theorem]。\footnote{理查德·詹姆斯·达芬（Richard James Duffin，1909--1996）和阿尔伯特·查尔斯·谢弗（Albert Charles Schaeffer，1907--1957）是美国数学家。两人在研究非单调逼近时提出了既约分数的测度猜想。}
+
+\begin{theorem}[Duffin--Schaeffer]\label{n2:thm:2303:ds}
+ 设 \(\psi:\mathbb N\to[0,\infty)\)。令 \(W^*(\psi)\) 由具有如下性质的 \(x\in[0,1)\) 组成：存在无穷多个既约分数 \(a/q\) 满足 \(|x-a/q|<\psi(q)/q\)。则其 Lebesgue 测度为
+ \[
+ \lambda(W^*(\psi))=
+ \begin{cases}
+ 0,&\displaystyle\sum_{q\ge1}\frac{\varphi(q)}q\psi(q)<\infty,\\[4pt]
+ 1,&\displaystyle\sum_{q\ge1}\frac{\varphi(q)}q\psi(q)=\infty .
+ \end{cases}
+ \]
+\end{theorem}
+收敛部分已证。发散部分采用 Koukoulopoulos 和 Maynard 的定理\cite[第~253~页定理~1]{Koukoulopoulos-Maynard-DS}，其中允许 \(\psi\) 在无穷多个分母上取零。原文使用闭区间。对固定的 \(q\)，改用开区间至多改变有限多个边界点。所有分母的这些点合在一起仍是可数集，因而两种条件给出相同的测度。
+
+\ProseParagraphBreak
+
+例如，只在 \(q=2^j\) 时取 \(\psi(q)=1/j\)（\(j\ge1\)），其余令为零。在这些分母上 \(\varphi(q)/q=1/2\)，故加权级数为 \(\frac12\sum_{j\ge1}1/j\)，发散。对几乎每个 \(x\)，都有无穷多个 \(j\)，各有奇整数 \(a\) 使 \(|x-a/2^j|<1/(j2^j)\)。这里对分子的限制正是分数既约所需的条件。
+
+\subsection{单调逼近函数的加权判据}
+\label{n2:subsec:2303:04}
+
+若 \(\psi\) 非增，乘上 \(\varphi(q)/q\) 是否会改变级数的敛散性？由 \(\varphi(q)/q=\sum_{d\mid q}\mu(d)/d\) 先求部分和：
+\[
+ \sum_{q\le x}\frac{\varphi(q)}q
+ =\sum_{d\le x}\frac{\mu(d)}d\left\lfloor\frac xd\right\rfloor
+ =\frac{x}{\zeta(2)}+O(\log(2x)).
+\]
+最后一步中，去掉取整的误差不超过 \(\sum_{d\le x}1/d\)，而将 \(\sum_{d\le x}\mu(d)/d^2\) 延到无穷只给主项带来 \(O(1)\) 的误差。因此对充分大的 \(Q\)，有 \(\sum_{Q<q\le2Q}\varphi(q)/q\gg Q\)。在同一区间内 \(\psi(q)\ge\psi(2Q)\)，所以该段对加权和至少贡献常数倍的 \(Q\psi(2Q)\)。另一方面，若 \(\sum_q\psi(q)\) 发散，用每个二进区间左端的值作上界可知 \(\sum_{k\ge1}2^k\psi(2^k)\) 发散；把下标平移一位，\(\sum_k2^k\psi(2^{k+1})\) 也发散。这证明了单调情形下未加权级数发散必使加权级数发散。反方向只需用 \(\varphi(q)/q\le1\)。
+
+\ProseParagraphBreak
+
+这样，在 \(\psi\) 非增时，即使只保留既约分数也有相同的零一结论。\hyperref[n2:sec:2302]{上一节}对 Khintchine 定理的证明还展示了在每个小区间里怎样选取足够多的分离中心；不加单调性时，既约逼近的发散结论由本节所引的 Duffin--Schaeffer 定理保证。

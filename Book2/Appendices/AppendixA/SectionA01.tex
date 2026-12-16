@@ -1,0 +1,44 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2692 行。
+
+\section{von Mangoldt 函数的卷积恒等式}
+\label{n2:sec:A01}
+
+以 \(12=2^2\cdot3\) 为例。要用它的约数写出 \(\log12=2\log2+\log3\)，可以让每个整除 \(12\) 的素数幂贡献一次底数的对数。于是约数 \(2,4\) 各贡献 \(\log2\)，约数 \(3\) 贡献 \(\log3\)。一般地，若 \(p\) 在 \(n\) 的分解中出现 \(v_p(n)\) 次，则 \(p,p^2,\ldots,p^{v_p(n)}\) 各贡献一次 \(\log p\)。因此写 \(\Lambda(p^k)=\log p\)（\(k\ge1\)），并在其余正整数上令 \(\Lambda=0\)，便有
+\[
+ \sum_{d\mid n}\Lambda(d)=\sum_{p\mid n}v_p(n)\log p=\log n .
+\]
+ 对 \(n\le x\) 求和时，\(\Lambda(d)\) 出现 \(\lfloor x/d\rfloor\) 次。\hyperref[n2:sec:A02]{下一节}会估计把 \(\lfloor x/d\rfloor\) 换成 \(x/d\) 的误差，从而求出 \(\sum_{d\le x}\Lambda(d)/d\) 的主项。我们想估计的是 \(\sum_{d\le x}\Lambda(d)\)，其中没有 \(1/d\) 这个因子。先把原来的恒等式两边同乘 \(\log n\)，看看能从中得到哪些与 \(\Lambda\) 有关的新等式。
+
+\ProseParagraphBreak
+
+沿用\secref{n2:sec:0101}的记号，\(\mathbf 1\) 是常值一的算术函数，\(\mu\) 是它的 Dirichlet 卷积逆元。\(\mathbf 1*\Lambda=\log\)，其中右端指 \(n\mapsto\log n\)。给任意算术函数 \(f\) 加上对数权，写成 \((Df)(n)=f(n)\log n\)。对卷积的每一项使用 \(\log(ab)=\log a+\log b\)，得到
+\[
+ D(f*g)=(Df)*g+f*(Dg).
+\]
+对 \(\mathbf 1*\Lambda=\log\) 作这一运算。由于 \(D\mathbf 1=\log=\mathbf 1*\Lambda\)，有
+\[
+ \log^2=(\mathbf 1*\Lambda)*\Lambda+\mathbf 1*(D\Lambda)
+       =\mathbf 1*(\Lambda*\Lambda+D\Lambda).
+\]
+这里 \(\log^2\) 在 \(n\) 处的值是 \((\log n)^2\)。两边再与 \(\mu\) 作卷积，展开后便得逐个整数成立的恒等式
+\begin{equation}\label{n2:eq:appa:pointwise}
+ \Lambda(n)\log n+\sum_{ab=n}\Lambda(a)\Lambda(b)
+   =\sum_{d\mid n}\mu(d)\bigl(\log(n/d)\bigr)^2 .
+\end{equation}
+左边的 \(a,b\) 有次序。若二者不同，调换所得的两项都要计入。
+
+\begin{example}\label{n2:exm:appa:local-weight}
+ 取 \(n=12\)。由于 \(12\) 含两个不同的素因子，第一项为零。卷积中留下 \((3,4)\) 和 \((4,3)\)，各贡献 \(\log 2\log 3\)。反演一侧的非零系数来自 \(d=1,2,3,6\)，故
+ \[
+  (\log12)^2-(\log6)^2-(\log4)^2+(\log2)^2=2\log2\log3 .
+ \]
+ 若改取 \(n=p^k\)，第一项为 \(k(\log p)^2\)，卷积中有 \(k-1\) 种写法 \(p^j p^{k-j}\)（\(1\le j<k\)），两项合为 \((2k-1)(\log p)^2\)。若 \(n\) 至少有三个不同的素因子，则无法把它写成两个素数幂的乘积，左边的两项都为零。
+\end{example}
+
+设 \(x\ge1\)，记 \(\psi(x)=\sum_{n\le x}\Lambda(n)\)。对式~\eqref{n2:eq:appa:pointwise} 从 \(1\) 加到 \(\lfloor x\rfloor\)，在左边按 \(a\) 归并因数对，在右边写 \(n=dm\)，就有
+\begin{equation}\label{n2:eq:appa:finite-symmetry}
+ \sum_{n\le x}\Lambda(n)\log n+\sum_{a\le x}\Lambda(a)\psi(x/a)
+     =\sum_{d\le x}\mu(d)\sum_{m\le x/d}(\log m)^2 .
+\end{equation}
+右边的内和已经不含素数，可以用实积分估计。再对 \(d\) 求和时，哪些项可以直接取绝对值，哪些项还要保留 \(\mu(d)\) 的符号？

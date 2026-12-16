@@ -1,0 +1,94 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 8.4 直线 \(\Re s=1\) 上的无零性
+% 纲要位置：数论计划纲要.md，第 1632 行。
+
+\section{直线 \texorpdfstring{\(\Re s=1\)}{Re(s)=1} 上的无零性}
+\label{n2:sec:0804}
+
+\hyperref[n2:sec:0803]{上一节}让实数 \(\sigma\) 趋于 \(1\)，已经求出各个互素剩余类的 Dirichlet 密度。若要从负对数导数中恢复素数幂的部分和，还须考察它在整条直线 \(\Re s=1\) 上的行为。\(L(s,\chi)\) 在这条直线上每有一个零点，负对数导数就多出一个极点。\cref{n2:lem:zeta-line-one-landau}已由 Landau 定理排除了 \(\zeta\) 的边界零点。这里改用一个非负三角多项式来证明，因为同样的办法也适用于 Dirichlet \(L\) 函数。
+
+% 纲要位置：数论计划纲要.md，第 1634 行。
+\subsection{对数导数的正性不等式}
+\label{n2:subsec:0804:01}
+
+对 \(\Re s>1\)，记 \(D(s)=-\zeta'(s)/\zeta(s)\)。素数 \(p\) 的第 \(k\) 次幂在 Euler 对数中的项是 \(p^{-ks}/k\)，取负导数后成为 \((\log p)p^{-ks}\)。在任一闭半平面 \(\Re s\ge\sigma_0>1\)，导数级数由 \(\sum_{n\ge2}(\log n)n^{-\sigma_0}\) 控制，故
+\[
+ D(s)=\sum_{n\ge1}\frac{\Lambda(n)}{n^s}.
+\]
+这里 \(\Lambda(p^k)=\log p\)（\(k\ge1\)），其余各项为零。怎样把不同高度的三个函数值合成一个非负实数？取恒等式
+\[
+ 3+4\cos u+\cos(2u)=2(1+\cos u)^2.
+\]
+令 \(u=t\log n\)，以非负数 \(\Lambda(n)n^{-\sigma}\) 为权求和，就有
+\begin{equation}\label{n2:eq:pnt-trig-log}
+ 3D(\sigma)+4\Re D(\sigma+it)+\Re D(\sigma+2it)\ge0
+ \qquad(\sigma>1,\ t\in\mathbb R).
+\end{equation}
+当 \(\sigma\) 从右趋于 \(1\) 时，第一项从 \(\zeta\) 的极点取得正贡献。如果 \(1+it\) 是零点，中间一项会取得一个更大的负贡献。下面把两个贡献的大小写出来。
+
+% 纲要位置：数论计划纲要.md，第 1635 行。
+\subsection{\texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数在边界直线上的无零性}
+\label{n2:subsec:0804:02}
+
+设非零亚纯函数 \(G\) 在 \(s_0\) 的阶为 \(k\)，零点的阶为正，极点的阶为负。在局部写成 \(G(s)=(s-s_0)^k g(s)\)，其中 \(g\) 全纯且 \(g(s_0)\ne0\)。于是
+\begin{equation}\label{n2:eq:pnt-order-logderivative}
+ -\frac{G'}G(s_0+h)=-\frac{k}{h}-\frac{g'}g(s_0+h)
+                    =-\frac{k}{h}+O(1)\qquad(h\downarrow0).
+\end{equation}
+
+\begin{proposition}\label{n2:prop:pnt-zeta-right-line}
+ 对每个实数 \(t\ne0\)，有 \(\zeta(1+it)\ne0\)。
+\end{proposition}
+\begin{proof}
+ 固定 \(t\ne0\)。\(\zeta\) 在 \(1\) 有单极点，在 \(1+it,1+2it\) 都全纯。设它在后两点的阶数分别为 \(m,k\ge0\)，非零值对应阶数零。在式\eqref{n2:eq:pnt-trig-log}中取 \(\sigma=1+h\)，乘 \(h>0\) 后令 \(h\downarrow0\)。式\eqref{n2:eq:pnt-order-logderivative}给出
+ \[
+  3-4m-k\ge0 .
+ \]
+ 若 \(m\ge1\)，由 \(k\ge0\) 可知左端至多为 \(-1\)，与不等式矛盾。因此 \(m=0\)，即 \(\zeta(1+it)\ne0\)。
+\end{proof}
+
+
+% 纲要位置：数论计划纲要.md，第 1636 行。
+\subsection{扣除主部后的边界延拓}
+\label{n2:subsec:0804:03}
+
+为了应用\hyperref[n2:sec:0805]{下一节}的定理，需要从 \(D(s)\) 中减去 \(s=1\) 处的主部。在 \(1\) 的邻域写 \(\zeta(s)=g(s)/(s-1)\)，其中 \(g\) 全纯且 \(g(1)=1\)。取负对数导数，得到
+\[
+ D(s)-\frac1{s-1}=-\frac{g'(s)}{g(s)} .
+\]
+右端在 \(1\) 的邻域全纯。在其余边界点，由\cref{n2:prop:pnt-zeta-right-line}，分母 \(\zeta\) 已经非零。于是 \(D(s)-1/(s-1)\) 在直线 \(\Re s=1\) 的每一点都有全纯延拓。稍后对系数 \(\Lambda(n)\) 求和时，正要用到这个性质。
+
+
+% 纲要位置：数论计划纲要.md，第 1637 行。
+\subsection{Dirichlet \texorpdfstring{\(L\)}{L} 函数在边界直线上的无零性}
+\label{n2:subsec:0804:04}
+用同样的办法处理 Dirichlet \(L\) 函数时，在非实的边界点可以直接估计负对数导数的实部。先看这与\secref{n2:sec:0802}中配对共轭特征的做法有什么区别。对模 \(q\) 的特征 \(\chi\)，在 \(\Re s>1\) 的绝对收敛域内逐项取共轭，再用解析延拓，得到
+\[
+ L(\bar s,\bar\chi)=\overline{L(s,\chi)}.
+\]
+因此，\(\rho\) 是 \(L(s,\chi)\) 的 \(m\) 阶零点，当且仅当 \(\bar\rho\) 是 \(L(s,\bar\chi)\) 的 \(m\) 阶零点。若 \(\chi\) 是实特征，两个零点属于同一个函数。记 \(D_\chi=-L'(\,\cdot\,,\chi)/L(\,\cdot\,,\chi)\)。当实数 \(h\downarrow0\) 时，式\eqref{n2:eq:pnt-order-logderivative}表明 \(D_\chi(\rho+h)\) 的主项是实数 \(-m/h\)，取实部后主项不变。因此要检出这个零点，只须考察 \(\Re D_\chi(\rho+h)\)，无须再与另一个零点配对。
+
+\ProseParagraphBreak
+
+给定模 \(q\ge1\) 的 Dirichlet 特征 \(\chi\)，记主特征为 \(\chi_0\)。与 \(\zeta\) 的情形一样，在 \(\Re s\ge\sigma_0>1\) 上，导数级数由 \(\sum_{n\ge2}(\log n)n^{-\sigma_0}\) 控制。故在 \(\Re s>1\) 可对式\eqref{n2:eq:dirichlet-l-euler}逐项取负对数导数，得到
+\begin{equation}\label{n2:eq:pnt-dirichlet-log-series}
+ D_\chi(s)=\sum_{n\ge1}\frac{\chi(n)\Lambda(n)}{n^s}.
+\end{equation}
+当 \((n,q)=1\) 时，写 \(\chi(n)n^{-it}=e^{iu}\)。那么 \(\Re(\chi(n)n^{-it})=\cos u\)，而 \(\Re(\chi^2(n)n^{-2it})=\cos(2u)\)。三个对数导数合在一起，第 \(n\) 项就带有非负因子 \(3+4\cos u+\cos(2u)\)。当 \((n,q)>1\) 时，三个特征在 \(n\) 上都取零。于是对 \(\sigma>1\) 有
+\begin{equation}\label{n2:eq:pnt-twisted-trig}
+ 3D_{\chi_0}(\sigma)+4\Re D_\chi(\sigma+it)
+                      +\Re D_{\chi^2}(\sigma+2it)\ge0 .
+\end{equation}
+
+\begin{theorem}\label{n2:thm:pnt-dirichlet-line}
+ 设 \(\chi\) 为模 \(q\ge1\) 的 Dirichlet 特征。在直线 \(\Re s=1\) 上，若 \(\chi\) 非主，则 \(L(s,\chi)\) 处处全纯且非零。若 \(\chi=\chi_0\)，则 \(s=1\) 是单极点，其余各点均为全纯非零点。
+\end{theorem}
+\begin{proof}
+ 由\cref{n2:thm:dirichlet-l-continuation}及式\eqref{n2:eq:principal-l-residue}，在这条直线上，只有主特征的 \(L\) 函数可能有极点，且它在实点 \(1\) 有单极点。固定 \(t\ne0\)。记 \(m,k\) 分别为 \(L(s,\chi)\) 在 \(1+it\) 以及 \(L(s,\chi^2)\) 在 \(1+2it\) 的阶数。即使 \(\chi^2=\chi_0\)，因 \(2t\ne0\) 也有 \(k\ge0\)。在式\eqref{n2:eq:pnt-twisted-trig}中乘以 \(\sigma-1\) 并令 \(\sigma\downarrow1\)，同样得到 \(3-4m-k\ge0\)，故 \(m=0\)。对 \(t=0\) 的非主特征，\cref{n2:thm:dirichlet-nonvanishing-one}给出 \(L(1,\chi)\ne0\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:pnt-real-trig-at-one}
+ 取模 \(4\) 的非主实特征 \(\chi\)，于是 \(\chi^2=\chi_0\)。在 \(t=0\) 时，式\eqref{n2:eq:pnt-twisted-trig}左边的第 \(n\) 项包含的三角因子，对 \(n\equiv1\pmod4\) 是 \(8\)，对 \(n\equiv3\pmod4\) 是 \(0\)，偶数项也消失。若只用这个不等式检验 \(L(1,\chi)\) 是否可能有单零点，所得条件恰为 \(3-4+1\ge0\)。最后的 \(+1\) 来自 \(L(s,\chi^2)\) 在 \(1\) 处的单极点。这解释了为何证明在实点要调用\secref{n2:sec:0802}的论证。
+\end{example}
+
+固定 \(q\) 与 \(T>0\)，先将主特征的 \(L\) 函数换成 \((s-1)L(s,\chi_0)\) 以消去极点。在紧线段 \(\{1+it:|t|\le T\}\) 上，这样得到的函数与各非主特征的 \(L\) 函数均无零点。每点有一个共同的无零邻域，因为模 \(q\) 的特征只有有限个。取有限子覆盖，其并包含整条线段的一个正宽度邻域。此处的宽度可以依赖 \(q,T\)；要估计它随高度或模数怎样变化，须进一步研究靠近边界的零点。

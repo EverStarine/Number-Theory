@@ -1,0 +1,169 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2484 至 2490 行。
+
+\section{整体 Whittaker 展开}
+\label{n2:sec:2904}
+
+在 \(\Gamma_0(N)\) 上，经典尖点形式在无穷远处的 Fourier 系数，可以在一条长度为一的水平线段上积分求得。这段积分也可以看成在 \(\mathbb Z\backslash\mathbb R\) 上积分。对数域上的 adèle 函数，相应的积分区域是紧加法商 \(F\backslash\mathbb A\)，频率由 \(F\) 中的元素标记。
+
+\ProseParagraphBreak
+
+给定非零频率 \(\alpha\)，将求值点 \(g\) 换成 \(\operatorname{diag}(\alpha,1)g\)，就能用新点处的频率一系数求出原系数。对每个 \(g\) 保留这个频率一系数，得到的就是整体 Whittaker 函数。若原来的尖点形式对应一个纯张量，能否把这个函数写成各处 Whittaker 函数的乘积？
+
+\subsection{沿加法商的 Fourier 展开}
+\label{n2:subsec:2904:01}
+
+设 \(F\) 为数域，\(\mathbb A=\mathbb A_F\)，\(G=\mathrm{GL}_2\)。沿用\secref{n2:sec:0604} 的迹特征 \(\psi=\psi_{\mathbb Q}\circ\operatorname{Tr}_{\mathbb A_F/\mathbb A_{\mathbb Q}}\)。在 \(\mathbb Q\) 的实位置，它是 \(x\mapsto e^{2\pi i x}\)。由\cref{n2:prop:adelic-additive-annihilator}，紧群 \(F\backslash\mathbb A\) 的全部连续特征恰为 \(x\mapsto\psi(\alpha x)\)，其中 \(\alpha\in F\)，且指标唯一。取自对偶加法测度在商上诱导的测度 \(\mathrm dx\)；由\cref{n2:prop:adelic-selfdual-volume}，商的体积为一。以下写 \(n(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)\)、\(a(y)=\operatorname{diag}(y,1)\)。
+
+\ProseParagraphBreak
+
+设 \(\phi\) 是左 \(G(F)\)-不变函数，在无穷处光滑，在有限处被某个紧开子群固定。这里暂不要求它是 \(K_\infty\)-有限的，以便下文对任意右平移使用同一展开。固定 \(g\in G(\mathbb A)\)。因 \(n(\xi)\in G(F)\) 对每个 \(\xi\in F\) 成立，函数 \(x\mapsto\phi(n(x)g)\) 在 \(F\) 的加法平移下不变。其 Fourier 系数为
+\begin{equation}\label{n2:eq:2904:coefficient}
+ c_\alpha(g)=\int_{F\backslash\mathbb A}\phi(n(x)g)\psi(-\alpha x)\,\mathrm dx
+       \qquad(\alpha\in F).
+\end{equation}
+
+这里可以逐点求和，不必只按平方平均的意义理解展开。事实上，若 \(\phi\) 的右稳定子在有限部分含有 \(K_f'\)，则可以取一个紧开加法子群 \(U=\prod_{v\nmid\infty}\mathfrak p_v^{m_v}\)，其中 \(m_v\in\mathbb Z\) 几乎处处为零，使 \(g_f^{-1}n(U)g_f\subseteq K_f'\)。于是给 \(x_f\) 加上 \(U\) 中的元素不改变 \(\phi(n(x)g)\)。由第一卷定理~17.1.8（加法强逼近）投影到有限位置可知 \(\mathbb A_f=F+U\)。因此每个类都可减去一个整体元素，使有限分量落在 \(U\) 中。使两个这样的代表仍等价的整体平移，恰好来自 \(F\cap U\)。所以原商再模去 \(U\) 后变为实环面
+\[
+ F\backslash\mathbb A/U\simeq(F\cap U)\backslash F_\infty,\qquad
+ F_\infty=\prod_{v\mid\infty}F_v .
+\]
+这里 \(F\cap U\) 是一个分式理想，嵌入 \(F_\infty\) 后为满格。若 \(\psi(\alpha U)\) 不恒为一，在式~\eqref{n2:eq:2904:coefficient} 中平移一个适当的 \(u\in U\) 即得 \(c_\alpha(g)=0\)。其余频率构成上述环面的对偶格。
+
+\ProseParagraphBreak
+
+在环面的覆盖空间 \(F_\infty\) 上取欧氏坐标，以 \(\xi_\alpha\) 表示频率对应的实线性函数，使 \(\psi_\infty(\alpha x)=e^{2\pi i\xi_\alpha(x)}\)。对任意正整数 \(r\)，在系数积分中用 \(1-\Delta_x\) 分部积分 \(r\) 次，得到
+\[
+ |c_\alpha(g)|\le
+ \frac{\sup_x |(1-\Delta_x)^r\phi(n(x)g)|}
+      {(1+4\pi^2\|\xi_\alpha\|^2)^r}.
+\]
+分子在这个紧环面上有界。若 \(2r>[F:\mathbb Q]\)，右端在对偶格上可求和，故 Fourier 级数绝对且关于 \(x\) 一致收敛。所得连续函数与 \(\phi(n(x)g)\) 有相同的全部系数；环面上三角多项式稠密，两者遂处处相等。于是
+\[
+ \phi(n(x)g)=\sum_{\alpha\in F}c_\alpha(g)\psi(\alpha x).
+\]
+
+令 \(\alpha=0\)，式~\eqref{n2:eq:2904:coefficient} 恰是\secref{n2:sec:2902} 中沿上三角幺幂子群所取的常数项 \(c_0(g)\)。尖点性要求它对每个 \(g\) 都为零。检验所有 \(g\) 是必要的。例如对经典形式，不同有理尖点需要先换坐标，再在该尖点算常数项；在 adèle 函数上，这些坐标变换已经包含在 \(g\) 的取值中。
+
+\subsection{非零 Fourier 频率的归约}
+\label{n2:subsec:2904:02}
+
+
+ 对 \(\alpha\in F^\times\)，\(F\) 上的对角矩阵 \(a(\alpha)\) 可将第 \(\alpha\) 个系数改写成频率 \(1\) 的系数。使用
+ \(n(x)a(\alpha)=a(\alpha)n(x/\alpha)\)，由左 \(G(F)\)-不变性可知
+\[
+ c_1(a(\alpha)g)
+ =\int_{F\backslash\mathbb A}\phi(n(x/\alpha)g)\psi(-x)\,\mathrm dx
+ =c_\alpha(g).
+\]
+第二个等号将 \(x\) 换为 \(\alpha t\)。乘以 \(\alpha\) 是紧加法商的自同构，保持其概率测度；按局部伸缩率相乘，这也是乘积公式 \(|\alpha|_{\mathbb A}=1\)。
+
+\subsection{整体 Whittaker 函数}
+\label{n2:subsec:2904:03}
+
+把 \(W_\phi(g)=c_1(g)\) 称为 \(\phi\) 的\term[zhengtiWhittakerhanshu]{整体 Whittaker 函数}[global Whittaker function]。在积分中作加法平移就得到
+\[
+ W_\phi(n(u)g)=\psi(u)W_\phi(g),\qquad W_{R(h)\phi}(g)=W_\phi(gh),
+\]
+其中 \(R(h)\phi(g)=\phi(gh)\)。取 \(x=0\) 并代入上面各系数的关系，可得
+\begin{equation}\label{n2:eq:2904:expansion}
+ \phi(g)=c_0(g)+\sum_{\alpha\in F^\times} W_\phi(a(\alpha)g).
+\end{equation}
+式~\eqref{n2:eq:2904:expansion} 称为 \(\phi\) 的\term[Whittakerzhankai]{Whittaker 展开}[Whittaker expansion]。例如 \(F=\mathbb Q\)，设 \(f(z)=\sum_{m\ge1}a_m e^{2\pi imz}\) 是 \(\Gamma_0(N)\) 上权 \(k\)、特征 \(\chi\) 的全纯尖点形式，\(\phi=\Phi_f\) 为\secref{n2:sec:2901} 的提升。取 \(g_f=1,\ g_\infty=a(y)\)，其中 \(y>0\)。因 \(n(\widehat{{}\mathbb Z})\subset K_1(N)\) 固定提升向量，加法商可再模去 \(\widehat{{}\mathbb Z}\)，剩下 \(\mathbb R/\mathbb Z\)。在此商上作 Fourier 展开的函数为 \(y^{k/2}f(x+iy)\)。因此非整数频率的系数为零，整数频率中也只有正数 \(m\) 才可能非零，此时
+\begin{equation}\label{n2:eq:2904:classical}
+ W_{\Phi_f}(a(m)g)=y^{k/2}a_m e^{-2\pi m y}.
+\end{equation}
+这里 \(a(m)\) 是有理矩阵在所有位置的对角嵌入，而 \(g\) 只在实位置有高度 \(y\)。对 \(f=\Delta\)，前两个非零频率分别给出 \(y^6e^{-2\pi y}\) 和 \(-24y^6 e^{-4\pi y}\)。
+
+\subsection{Whittaker 函数的局部分解}
+\label{n2:subsec:2904:04}
+
+固定一个中心特征为酉特征的尖点自守表示 \(\pi\)，取有界等变嵌入 \(\iota\) 将它实现于尖点 Hilbert 空间中。按\secref{n2:sec:2903}把 \(\pi\) 分解成限制 Hilbert 张量积，在几乎所有有限位置选定球向量 \(e_v\)。为使用任意群元的右平移，先取整个表示中有限处平滑、无穷处光滑的向量，记这个空间为 \(\pi^\infty\)。固定有限处的一个紧开子群后，在被它固定的向量上，光滑拓扑由各阶右微分算子作用后的 Hilbert 范数给出。
+
+\ProseParagraphBreak
+
+对 \(\xi\in\pi^\infty\)，怎样给 \(\iota(\xi)\) 逐点取值？在指定的有限层上，\(\iota(\xi)\) 有任意阶右导数，这些导数在平方范数下存在，因为 \(\iota\) 有界且与平移交换。在群上取有限部分足够小的坐标邻域，函数沿有限部分为常数。由\cref{n2:prop:2902:closed}证明中的紧集积分估计，无穷部分的各阶弱导数在局部平方可积。因此 \(\iota(\xi)\) 有唯一的光滑代表。
+
+\ProseParagraphBreak
+
+这里所用的局部 Sobolev 估计可以直接由 Fourier 级数得到。在无穷处取一个 \(d\) 维坐标邻域，乘以支撑在该邻域内、在较小邻域上等于一的光滑截断函数，并将截断后的函数延拓为一个立方体上的周期函数。取 Lie 代数的一组基，对应的右微分算子在每一点给出切空间的一组基，故截断后的各阶弱偏导数也在 \(L^2\) 中。对任一阶偏导数，记其 Fourier 系数为 \(b_m\)。取整数 \(r>d/2\)，由 Cauchy--Schwarz 不等式有
+\[
+ \sum_{m\in\mathbb Z^d}|b_m|
+ \le \left(\sum_m(1+\|m\|^2)^{-r}\right)^{1/2}
+      \left(\sum_m(1+\|m\|^2)^r|b_m|^2\right)^{1/2}.
+\]
+第一项有限，第二项由 Parseval 等式可用有限多个导数的 \(L^2\) 范数控制。故各阶导数都由一致收敛的 Fourier 级数表示，原函数有光滑代表。两个这样的代表若几乎处处相等，由连续性便处处相等。现在可以定义
+\[
+ \Lambda(\xi)=W_{\iota(\xi)}(1).
+\]
+这里的积分在紧加法商上进行。以有限多个上述邻域覆盖积分路径，局部 Sobolev 估计就用有限个导数范数控制了路径上函数绝对值的上确界。因此 \(\Lambda\) 在每个固定的有限层上连续。由式~\eqref{n2:eq:2904:coefficient} 有
+\[
+ \Lambda(\pi(g)\xi)=W_{\iota(\xi)}(g),\qquad
+ \Lambda(\pi(n(u))\xi)=\psi(u)\Lambda(\xi).
+\]
+
+ \ProseParagraphBreak
+
+这个泛函非零。若它在 \(\pi^\infty\) 上恒为零，第一式表明每个 \(W_{\iota(\xi)}\) 在全群上为零。光滑代表满足尖点条件，再用式~\eqref{n2:eq:2904:expansion} 就得 \(\iota(\xi)=0\)，与 \(\iota\) 是嵌入矛盾。
+
+ \ProseParagraphBreak
+
+ 还要在代数限制张量积中找到一个使 \(\Lambda\) 非零的纯张量。在 \(K_\infty\) 上用支撑缩向单位元的概率近似恒等元作平均，可在每个光滑导数半范数下逼近原向量：紧群的作用对这些半范数连续。由 Peter--Weyl 定理\cite[定理~4.3.3(c)，第~99~页]{Getz-Hahn-Automorphic}，可用有限个矩阵系数的线性组合在 \(L^2\) 中逼近每个光滑平均核，因而也能在 \(L^1\) 中逼近。固定向量的每个导数半范数沿 \(K_\infty\) 有统一上界，所以这样替换仍有同样的逼近效果，所得平均向量的所有紧群平移都来自同一个有限维核空间，所以所得向量是 \(K_\infty\)-有限的。于是光滑向量可用 \(K_\infty\)-有限、保持原有限层的向量逼近，而这些向量正是\hyperref[n2:sec:2903]{上一节}的代数限制张量积。因 \(\Lambda\) 在各有限层上连续，它在代数张量积上的限制必非零，因而至少在一个纯张量上非零。
+
+ \ProseParagraphBreak
+
+固定这个纯张量中除第 \(v\) 处外的所有分量，让第 \(v\) 处的分量在有限处的平滑向量空间或无穷处的光滑向量空间中变化。所得局部泛函 \(\ell_v\) 非零，关于 \(\psi_v\) 等变，在无穷处还对光滑拓扑连续。局部表示必为无限维。事实上，随 \(t\in F_v^\times\) 变化，非零泛函 \(\ell_v\circ\pi_v(a(t))\) 对应于互异的 \(N(F_v)\) 特征 \(x\mapsto\psi_v(tx)\)，因而线性无关。
+
+\ProseParagraphBreak
+
+在实、复位置使用局部 Whittaker 唯一性时，连续泛函所产生的函数 \(g_v\mapsto\ell_v(\pi_v(g_v)\xi_v)\) 具有适度增长。具体地，\(\ell_v\) 的连续性允许用有限个导数范数估计其值。把右平移与导数互换时，导数换成经 \(\operatorname{Ad}(g_v^{-1})\) 变换的微分算子。\(\pi_v(g_v)\) 本身保范数，增长便只来自这些微分算子的系数。因共轭用到 \(g_v\) 与 \(g_v^{-1}\)，所得上界在矩阵元及逆矩阵元中至多按多项式增长。特别地，在紧群有限向量上，\(W(a(t))\) 当 \(|t|_v\to\infty\) 时至多有幂次增长。
+
+\ProseParagraphBreak
+
+对给定的无限维不可约可容许局部 Hecke 模，满足此增长条件并实现该模的 Whittaker 函数空间唯一；实位置和复位置分别见\cite[第一章，定理~5.13、6.3]{Jacquet-Langlands-GL2}。对任一非零连续等变泛函，映射 \(\xi_v\mapsto W_{\xi_v}\) 与局部 Hecke 作用交换，且由紧群有限向量的稠密性知它在这些向量上非零。因此它在不可约模上是单射。两个非零泛函所得的实现于是具有相同的像，而不可约可容许模的自同态是标量，所以在紧群有限向量上，这两个泛函成比例。再由稠密性与连续性将比例关系延拓到全部光滑向量。因此这些位置的连续等变泛函空间至多一维；在有限位置，\secref{n2:sec:2804} 给出同样的局部唯一性。
+
+\begin{proposition}\label{n2:prop:2904:factor}
+ 设 \(F\) 为数域，\(\pi\) 是 \(\mathrm{GL}_2(\mathbb A_F)\) 的尖点自守表示，\(\psi\) 为本节的整体迹特征。在 \(\pi^\infty\) 上，满足 \(L(\pi(n(u))\xi)=\psi(u)L(\xi)\) 且在每个固定有限层上连续的线性泛函组成一维空间。对尖点实现 \(\iota\) 给出的泛函 \(\Lambda\)，可以选取局部 Whittaker 泛函 \(\ell_v\) 和常数 \(C\ne0\)，使有限处平滑、无穷处光滑且几乎处处取 \(e_v\) 的每个纯张量 \(\xi=\bigotimes_v\xi_v\) 都满足
+ \begin{equation}\label{n2:eq:2904:factor}
+ W_{\iota(\xi)}(g)=C\prod_v W_{\xi_v}(g_v),\qquad
+ W_{\xi_v}(g_v)=\ell_v(\pi_v(g_v)\xi_v).
+ \end{equation}
+ 几乎所有位置都有 \(\ell_v(e_v)=1\)，因而在固定的 \(g,\xi\) 处只有有限个因子异于一。
+\end{proposition}
+\begin{proof}
+ 在代数限制张量积中选一个纯张量 \(\xi^*=\bigotimes_v\xi_v^*\) 使 \(C=\Lambda(\xi^*)\ne0\)。只改变第 \(v\) 个分量并将 \(\Lambda\) 除以 \(C\)，便得等变泛函 \(\ell_v\)，且 \(\ell_v(\xi_v^*)=1\)。在几乎所有位置，\(\xi_v^*=e_v\)。固定其他分量后，任意满足条件的整体泛函 \(L\) 在第 \(v\) 个分量上都只能是 \(\ell_v\) 的倍数。该倍数可由把这个分量换回 \(\xi_v^*\) 求出。任给由局部光滑向量组成的纯张量 \(\xi\)，只须对它与 \(\xi^*\) 不同的有限多个分量依次这样做，就有
+ \[
+ L(\xi)=L(\xi^*)\prod_v\ell_v(\xi_v).
+ \]
+ 上式对所有这样的纯张量都成立，尤其适用于 \(K_\infty\)-有限的纯张量。它们的有限线性组合在每个固定有限层上按光滑拓扑稠密。由连续性，\(L=L(\xi^*)\Lambda/C\) 在整个 \(\pi^\infty\) 上成立。取 \(L=\Lambda\)，对纯张量 \(\pi(g)\xi\) 使用上式，即得式~\eqref{n2:eq:2904:factor}。这里 \(\pi_v(g_v)\xi_v\) 仍是光滑向量，而且在几乎所有有限位置都有 \(g_v\in K_v\)、\(\xi_v=e_v\)，从而 \(\pi_v(g_v)\xi_v=e_v\)。
+\end{proof}
+改变有限多个局部泛函的尺度时，只需在 \(C\) 中补上相应的倒数。在代数限制张量积中，每个向量都是有限个纯张量的和，其 Whittaker 函数也相应是有限个乘积的和。
+
+\subsection{Whittaker 积分的 Euler 乘积}
+\label{n2:subsec:2904:05}
+
+现在取上一命题的纯张量，在无穷处取紧群有限向量，记 \(\phi=\iota(\xi)\)。在 idèle 上用乘法 Haar 测度 \(\mathrm d^\times y=\prod_v\mathrm d^\times y_v\)，使几乎所有有限位置的单位群体积为一；在 idèle 类群上取相对于离散子群 \(F^\times\) 的计数测度所定的商测度。由左 \(G(F)\)-不变性，\(\phi(a(y))\) 是 idèle 类群上的函数。用它作 Mellin 积分，所得权因子同样在 \(F^\times\) 上平凡。在充分靠右的半平面有
+\begin{equation}\label{n2:eq:2904:euler}
+ \begin{aligned}
+ \int_{F^\times\backslash\mathbb A^\times}
+     \phi(a(y))|y|_{\mathbb A}^{s-1/2}\,\mathrm d^\times y
+ &=\int_{\mathbb A^\times}W_\phi(a(y))
+                    |y|_{\mathbb A}^{s-1/2}\,\mathrm d^\times y\\
+ &=C\prod_v\int_{F_v^\times}W_{\xi_v}(a(y_v))
+                    |y_v|_v^{s-1/2}\,\mathrm d^\times y_v .
+ \end{aligned}
+\end{equation}
+第一个等号在式~\eqref{n2:eq:2904:expansion} 中取 \(g=a(y)\)。尖点性使常数项消失，而 \(\alpha\in F^\times\) 的各个平移把商上的积分展开为 idèle 上的积分。第二个等号才用到纯张量的分解。这里 \(|\cdot|_v\) 是对加法 Haar 测度的伸缩率，复位置取通常复模的平方。
+
+\ProseParagraphBreak
+
+要验证两次换序，须控制各处的绝对积分。将全部无穷位置、分歧位置以及向量、特征或测度与上述无分歧约定不同的位置收入有限集 \(S\)。对 \(v\notin S\)，写 \(q_v=|\mathcal O_v/\mathfrak p_v|\)，令 \(\alpha_v,\beta_v\) 为 Satake 参数。局部泛函由 \(\ell_v(e_v)=1\) 定标，而 \(\pi_v\) 无限维，由\secref{n2:sec:2803}的球表示分类和\secref{n2:sec:2802}的组成系列可知它是无分歧不可约主系列。由式~\eqref{n2:eq:2804:euler}，该处的积分恰为
+\[
+ L(s,\pi_v)=\bigl[(1-\alpha_v q_v^{-s})(1-\beta_v q_v^{-s})\bigr]^{-1}.
+\]
+只须一个粗界即可估计无穷乘积。球 Hecke 算子在单位球向量上的本征值是 \(q_v^{1/2}(\alpha_v+\beta_v)\)，而该算子是 \(q_v+1\) 个保范平移在此向量上的和，所以本征值的绝对值至多为 \(q_v+1\)。又因中心特征是酉特征，\(|\alpha_v\beta_v|=1\)。因此两根的模都至多为 \(3q_v^{1/2}\)：模较小的一根至多为一，再由两根之和估计较大的一根。取 \(\sigma=\Re s\ge5/2\)，球 Whittaker 公式中正赋值各壳层的绝对积分之和不超过
+\[
+ \sum_{j\ge1}(j+1)(3q_v^{1/2-\sigma})^j
+       \ll q_v^{1/2-\sigma}.
+\]
+这里 \(3q_v^{1/2-\sigma}\le3/4\)，故几何级数的估计对所有 \(v\notin S\) 一致。这个上界可以在 \(v\) 上求和，因为每个有理素数 \(p\) 之上的位置至多有 \([F:\mathbb Q]\) 个，且 \(q_v\ge p\)。对 \(S\) 中有限多个位置，只须再把 \(\sigma\) 取得足够大，即可使用局部积分的绝对收敛性\cite[作者版第~182--183~页，式~(11.1.2) 后的积分估计及引理~11.1.3]{Jacquet-Langlands-GL2}。取含 \(S\) 的有限集 \(T\)，先把 idèle 积分限制在 \(T\) 外各分量为单位的部分。此时 \(T\) 外的局部函数值和单位群体积均为一，绝对积分等于 \(|C|\) 乘以 \(T\) 内各处绝对积分的乘积。由上面的估计，这些乘积有共同的有限上界。让 \(T\) 逐步扩大到全部位置，单调收敛定理便给出整体绝对积分有限。这同时证明了乘积积分的绝对收敛性，也允许在商上将展开中的和与积分交换。分歧位置的因子仍是所选向量的局部积分；选取不同的向量会改变这些因子。

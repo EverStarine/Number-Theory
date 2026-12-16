@@ -1,0 +1,175 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 15.2 Selberg 上界筛
+% 纲要位置：数论计划纲要.md，第 1887 行。
+
+\section{Selberg 上界筛}
+\label{n2:sec:1502}
+
+要估计区间中不小于筛限 \(z\) 的素数有多少个，可以先数其中有多少个正整数没有小于 \(z\) 的素因子。完整容斥要用到许多大模数的整除计数。Selberg 的办法是只给 \(P(z)\) 的一批小约数 \(d\) 配上实系数 \(\lambda_d\)，其余系数取零，并规定 \(\lambda_1=1\)。通过筛选的整数 \(n\) 只有约数 \(1\) 带非零系数，故 \(\sum_{d\mid n}\lambda_d=1\)。被筛掉的整数虽然未必使这个和为零，但对每个这样的 \(n\)，和的平方都非负。于是把这些平方在整个区间上相加，就得到了筛后整数个数的上界。接下来要选取系数，尽量压低这个上界的主项。
+
+% 纲要位置：数论计划纲要.md，第 1889 行。
+\subsection{Selberg 筛的二次型}
+\label{n2:subsec:1502:01}
+
+沿用\hyperref[n2:sec:1501]{上一节}的筛数据。固定实数 \(z\ge2,\ \xi\ge1\)，记
+\[
+ \mathcal D=\{d:d\mid P(z),\ d\le\xi\}.
+\]
+取实数 \(\lambda_d\) 使 \(\lambda_1=1\)，并令 \(\mathcal D\) 以外的系数为零。若 \((n,P(z))=1\)，则 \(n\) 在 \(\mathcal D\) 中的约数只有 \(1\)。对每个正整数 \(n\)，由此都有
+\[
+ \mathbf1_{(n,P(z))=1}
+ \le \left(\sum_{d\mid n}\lambda_d\right)^2 .
+\]
+用 \([d,e]\) 表示最小公倍数。展开平方时，条件 \(d\mid n,e\mid n\) 合起来就是 \([d,e]\mid n\)。把所有满足 \([d,e]=m\) 的 \(\lambda_d\lambda_e\) 相加，便得到上一节所说的上界筛权 \(\rho_m\)。现在乘以非负权 \(a_n\)，对 \(n\) 求和，代入 \(A_m=Xg(m)+r_m\) 得
+\begin{equation}\label{n2:eq:selberg-square}
+ \begin{aligned}
+ S(\mathcal A,z)&\le X Q(\lambda)+
+             \sum_{d,e\in\mathcal D}\lambda_d\lambda_e r_{[d,e]},\\
+ Q(\lambda)&=\sum_{d,e\in\mathcal D}\lambda_d\lambda_e\,g([d,e]).
+ \end{aligned}
+\end{equation}
+因为 \([d,e]\le de\le\xi^2\)，右端只用到 \(m\le\xi^2\) 的余项。\term[selbergshangjieshai]{Selberg 上界筛}[Selberg upper-bound sieve]先将主项中的二次型 \(Q\) 减到最小，再估计所得系数对余项的影响。
+
+% 纲要位置：数论计划纲要.md，第 1890 行。
+\subsection{Selberg 筛的最优权}
+\label{n2:subsec:1502:02}
+
+在 \(P(z)\) 的约数上定义乘法函数 \(h\)，取 \(h(1)=1\)，\(h(p)=g(p)/(1-g(p))\)。对 \(t\ge1,\ b\mid P(z)\) 记
+\[
+ G_z(t;b)=\sum_{\substack{m\mid P(z),\,m\le t\\(m,b)=1}}h(m),
+ \qquad G_z(t)=G_z(t;1).
+\]
+\symidx{\(G_z(\xi)\)：Selberg 上界筛的主项分母}
+先设每个 \(p\mid P(z)\) 都满足 \(g(p)>0\)。对 \(d,e\in\mathcal D\)，因二者都无平方，将 \(g(d)g(e)\) 除以 \(g((d,e))\)，就能把公共素因子的贡献从两次减为一次，得到 \(g([d,e])\)。接着把 \(1/g((d,e))\) 展开成对公共约数的和。固定一个公共约数 \(\ell\) 时，\(d,e\) 便可以独立遍历 \(\ell\) 的倍数，两个相同的和相乘就得到一个平方。\(g(p)=0\) 的情形留到证明末尾取极限处理。
+
+\begin{proposition}\label{n2:prop:selberg-optimal-weights}
+ 设 \(0\le g(p)<1\) 对每个 \(p\mid P(z)\) 成立，且 \(g(1)=1\)，\(g\) 在 \(P(z)\) 的约数上满足乘法性。对支集含于 \(\mathcal D\)、满足 \(\lambda_1=1\) 的实系数，式 \eqref{n2:eq:selberg-square} 中 \(Q\) 的最小值为 \(1/G_z(\xi)\)。一组达到最小值的系数为
+ \begin{equation}\label{n2:eq:selberg-weights}
+  \lambda_d=\mu(d)\prod_{p\mid d}\frac1{1-g(p)}
+             \frac{G_z(\xi/d;d)}{G_z(\xi)}
+       \qquad(d\in\mathcal D).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 先设所有 \(g(p)>0\)。因 \(d,e\) 均无平方，
+ \[
+  g([d,e])=\frac{g(d)g(e)}{g((d,e))},\qquad
+  \frac1{g((d,e))}=\sum_{\ell\mid(d,e)}\frac1{h(\ell)}.
+ \]
+ 将等式 \(1+1/h(p)=1/g(p)\) 对所有 \(p\mid(d,e)\) 相乘，就得到第二式。在 \(Q\) 中交换有限和的次序，得到
+ \[
+   y_\ell\coloneqq\sum_{\substack{d\in\mathcal D\\\ell\mid d}}g(d)\lambda_d ,
+   \qquad Q(\lambda)=\sum_{\ell\in\mathcal D}\frac{y_\ell^2}{h(\ell)}.
+ \]
+ 每个 \(d\in\mathcal D\) 的约数仍在 \(\mathcal D\) 中，所以对倍数作 Möbius 反演可以完整地恢复各个 \(g(d)\lambda_d\)。具体地，
+ \[
+    g(d)\lambda_d=\sum_{\substack{\ell\in\mathcal D\\d\mid\ell}}
+                        \mu(\ell/d)y_\ell .
+ \]
+ 事实上，代入 \(y_\ell\) 后，\(g(e)\lambda_e\) 的系数是 \(\sum_{d\mid\ell\mid e}\mu(\ell/d)\)，只在 \(e=d\) 时等于 \(1\)，其余为零。这个有限线性变换有逆，故可直接选择 \(y_\ell\) 再反推出 \(\lambda_d\)。在反演式中取 \(d=1\)，原约束 \(\lambda_1=1\) 就成为 \(\sum_\ell\mu(\ell)y_\ell=1\)。将 \(\mu(\ell)y_\ell\) 写成 \(\mu(\ell)\sqrt{h(\ell)}\) 和 \(y_\ell/\sqrt{h(\ell)}\) 的乘积，由 Cauchy--Schwarz 不等式和 \(\mu(\ell)^2=1\)，
+ \[
+     1\le\left(\sum_{\ell\in\mathcal D}h(\ell)\right)Q(\lambda)
+       =G_z(\xi)Q(\lambda).
+ \]
+ 取 \(y_\ell=\mu(\ell)h(\ell)/G_z(\xi)\) 时约束成立，且上式取等。反演式中写 \(\ell=dm\)，则 \((d,m)=1\)，\(\mu(m)\mu(dm)=\mu(d)\)。分离 \(h(d)\)，并用 \(h(d)/g(d)=\prod_{p\mid d}(1-g(p))^{-1}\)，得到式 \eqref{n2:eq:selberg-weights}。
+
+ 若有 \(g(p)=0\)，暂将这些局部值改为同一个 \(\varepsilon\in(0,1)\)，再令 \(\varepsilon\) 趋于零。对每组固定系数，二次型连续，故其下界 \(1/G_z(\xi)\) 仍然成立。式 \eqref{n2:eq:selberg-weights} 的分母 \(G_z(\xi)\ge1\)，各 \(1-g(p)>0\)，所以最优系数也有极限，并仍达到下界。
+\end{proof}
+
+\begin{example}\label{n2:exm:selberg-two-prime-weights}
+ 取 \(P(z)=6\)，\(g(2)=1/2,\ g(3)=1/3,\ \xi=3\)。可配系数的约数只有 \(1,2,3\)，这里 \(h(2)=1,\ h(3)=1/2\)，故 \(G_z(3)=1+1+1/2=5/2\)。又 \(G_z(3/2;2)=G_z(1;3)=1\)，代入式\eqref{n2:eq:selberg-weights}得最优权 \(\lambda_1=1,\ \lambda_2=-4/5,\ \lambda_3=-3/5\)。在一个模 \(6\) 的完整周期内，两个单位类上约数和的平方都是 \(1\)，另外四个剩余类上约数和的平方分别为 \(1/25,1/25,4/25,4/25\)，依次对应只被 \(2\) 整除的两类、只被 \(3\) 整除的一类和同时被两者整除的一类。例如在 \(0\bmod6\) 的类上，所得平方为 \((1-4/5-3/5)^2=4/25\)。六类的平均值为 \(2/5=1/G_z(3)\)。放入约数 \(6\) 后可取完整的 Möbius 权，此时平均值降到单位所占的 \(1/3\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1891 行。
+\subsection{主项分母的下界}
+\label{n2:subsec:1502:03}
+
+若把 \(G_z(\xi)\) 的限制 \(d\le\xi\) 去掉，乘法性给出
+\[
+ \sum_{d\mid P(z)}h(d)=\prod_{p\mid P(z)}(1+h(p))=\frac1{V(z)} .
+\]
+截短后分母不会增大，因而最优主项 \(X/G_z(\xi)\) 至少为 \(XV(z)\)。给 \(d\mid P(z)\) 赋予质量 \(V(z)h(d)\)，总质量为 \(1\)，于是，\(V(z)G_z(\xi)\) 就是 \(d\le\xi\) 的约数所占的质量。可以先求 \(\log d\) 的平均值，再用它限制落到截断之外的质量。
+
+\begin{proposition}\label{n2:prop:selberg-truncated-product}
+ 设 \(g(1)=1\)，\(g\) 在 \(P(z)\) 的约数上满足乘法性，且每个 \(p\mid P(z)\) 都有 \(0\le g(p)<1\)。对 \(\xi>1\) 有
+ \[
+  1-\frac{\sum_{p\mid P(z)}g(p)\log p}{\log \xi}
+       \le V(z)G_z(\xi)\le1 .
+ \]
+ 若对 \(2\le w\le z\) 有 \(V(w)/V(z)\le K(\log z/\log w)^\kappa\)，其中 \(K\ge1,\ \kappa\ge0\)，则 \(\sum_{p\mid P(z)}g(p)\log p\le(\log K+\kappa)\log z\)。
+\end{proposition}
+\begin{proof}
+ 在完整乘积 \(\prod_{p\mid P(z)}(1+h(p))\) 中，要求 \(d\) 含有 \(p\) 就是把对应于 \(p\) 的因子换成 \(h(p)\)。因此含 \(p\) 的约数所占质量为 \(h(p)/(1+h(p))=g(p)\)。再把 \(\log d\) 写成 \(\sum_{p\mid d}\log p\)，得到
+ \[
+   V(z)\sum_{d\mid P(z)}h(d)\log d
+       =\sum_{p\mid P(z)}g(p)\log p .
+ \]
+ 当 \(d>\xi\) 时，\(\log d/\log\xi>1\)。以上式估计这些约数的质量，就得到两边的界。
+
+ 对 \(0<t\le\log z\) 取 \(w=\max(2,e^t)\)。由 \(g(p)\le-\log(1-g(p))\) 和乘积假设，
+ \[
+  \sum_{\substack{p\mid P(z)\\\log p\ge t}}g(p)
+      \le \log\frac{V(w)}{V(z)}
+      \le \log K+\kappa\log\frac{\log z}{t}.
+ \]
+ 对 \(t\) 从 \(0\) 积到 \(\log z\)，左边每个 \(p\) 贡献 \(g(p)\log p\)。右边用 \(\int_0^1\log(1/u)\,\mathrm du=1\)，即得所求。
+\end{proof}
+
+例如当 \(\log\xi\ge2(\log K+\kappa)\log z\) 且 \(\xi>1\) 时，\(G_z(\xi)\) 至少保留完整乘积的一半，故 \(X/G_z(\xi)\le 2XV(z)\)。取大的 \(\xi\) 有利于主项，却会把式 \eqref{n2:eq:selberg-square} 中的余项带到更大的模数。
+
+% 纲要位置：数论计划纲要.md，第 1892 行。
+\subsection{Selberg 筛的余项估计}
+\label{n2:subsec:1502:04}
+
+估计一个模数 \(m\) 对余项的贡献，需要知道最优系数的大小，以及有多少个有序对 \((d,e)\) 满足 \([d,e]=m\)。
+
+\begin{theorem}[Selberg 上界筛]\label{n2:thm:selberg-upper-sieve}
+ 设 \(\mathcal A=(a_n)_{n\ge1}\) 为有限支集的非负数列，\(z\ge2\)，\(P(z)=\prod_{p\in\mathcal P,\,p<z}p\)，且在其约数上有 \(A_d=Xg(d)+r_d\)，其中 \(X>0\)，\(g(1)=1\)，\(g\) 满足乘法性，且对每个 \(p\mid P(z)\) 有 \(0\le g(p)<1\)。对任意实数 \(\xi\ge1\) 有
+ \begin{equation}\label{n2:eq:selberg-upper-sieve}
+  S(\mathcal A,z)\le
+     \frac{X}{G_z(\xi)}
+    +\sum_{\substack{m\mid P(z)\\m\le\xi^2}}3^{\omega(m)}\lvert r_m\rvert .
+ \end{equation}
+ 其中 \(G_z(\xi)=\sum_{d\mid P(z),\,d\le\xi}h(d)\)，\(h(d)=\prod_{p\mid d}\frac{g(p)}{1-g(p)}\)，\(\omega(m)\) 计不同素因子的个数。
+\end{theorem}
+\begin{proof}
+ 对每个 \(d\in\mathcal D\)，把 \(a\mid d\) 与满足 \(m\mid P(z),\ m\le\xi/d,\ (m,d)=1\) 的 \(m\) 配对。乘积 \(am\) 都在 \(\mathcal D\) 内，且由 \(am\) 可用 \((am,d)=a\) 恢复原来的两项。因而
+ \[
+   \prod_{p\mid d}(1+h(p))G_z(\xi/d;d)\le G_z(\xi).
+ \]
+ 由 \(1+h(p)=(1-g(p))^{-1}\) 和式 \eqref{n2:eq:selberg-weights} 得 \(\lvert\lambda_d\rvert\le1\)。在式 \eqref{n2:eq:selberg-square} 中取这组系数，主项由\cref{n2:prop:selberg-optimal-weights}给出。把余项按 \([d,e]=m\) 分组。每个 \(p\mid m\) 有三个去向，可只整除 \(d\)，只整除 \(e\)，或同时整除二者。去掉 \(d,e\le\xi\) 的限制后恰有 \(3^{\omega(m)}\) 个有序对。回到原来的求和范围，每一组至多有这么多对，且 \(m\le\xi^2\)。对各项取绝对值即得式 \eqref{n2:eq:selberg-upper-sieve}。
+\end{proof}
+
+Kedlaya 取 \(p\le z\) 的筛素数，假设 \(g(p)>0\)，并在筛级 \(y\) 下将权截在 \(d<\sqrt y\)，相应的上界见\cite[定理~13.1、式~(13.2.5) 及习题~13.3.2]{Kedlaya-ANT-Selberg}。若每个有关的 \(\lvert r_m\rvert\le B\)，直接在式 \eqref{n2:eq:selberg-square} 中用 \(\lvert\lambda_d\rvert\le1\)，余项的绝对值至多为 \(B\lfloor\xi\rfloor^2\)。若只有各模数上相差很大的误差界，式 \eqref{n2:eq:selberg-upper-sieve} 可逐项保留这些差别。
+
+% 纲要位置：数论计划纲要.md，第 1893 行。
+\subsection{区间中的素数上界}
+\label{n2:subsec:1502:05}
+
+取整数 \(M\ge0,\ N\ge1\)。在 \((M,M+N]\) 中，模 \(d\) 的每个剩余类所含的整数个数与 \(N/d\) 相差不到 \(1\)。这个误差界与区间起点无关，由此可得对起点一致的素数个数上界。
+
+\begin{corollary}\label{n2:cor:selberg-interval-primes}
+ 对所有整数 \(M\ge0,\ N\ge2\)，有
+ \[
+       \pi(M+N)-\pi(M)\ll\frac{N}{\log(2N)},
+ \]
+ 隐含常数为绝对常数。
+\end{corollary}
+\begin{proof}
+ 在 \((M,M+N]\) 的整数上取单位权，使用全部素数，取 \(X=N,\ g(d)=1/d\)。两端的取整给出 \(A_d=\lfloor(M+N)/d\rfloor-\lfloor M/d\rfloor=N/d+r_d\)，其中 \(\lvert r_d\rvert<1\)。取 \(\xi=N^{1/4}\)，使逐对相加所得的误差上界 \(\xi^2\) 等于 \(\sqrt N\)。再取 \(z=2\xi\)，这样不超过 \(\xi\) 的素数全都参与筛选。这时 \(h(p)=1/(p-1)\)，并且
+ \[
+  G_z(\xi)\ge\sum_{n\le\xi}\frac1n\ge\log \xi .
+ \]
+ 为证第一步，对 \(n\le\xi\) 按不同素因子的乘积 \(d=\prod_{p\mid n}p\) 分组。每个这样的 \(d\) 都整除 \(P(z)\) 且 \(d\le\xi\)。去掉 \(n\le\xi\) 的限制后，这一组的倒数和为
+ \(\prod_{p\mid d}\sum_{k\ge1}p^{-k}=\prod_{p\mid d}(p-1)^{-1}=h(d)\)，\(d=1\) 的组只含 \(1\)。第二步是调和和的积分估计。
+
+ 区间中所有不小于 \(z\) 的素数都留在筛后。用 \(z\) 控制其余素数的个数，再用\hyperref[n2:subsec:1502:04]{上一小节}的逐对余项界，就有
+ \[
+   \pi(M+N)-\pi(M)
+     \le z+\frac{N}{G_z(\xi)}+\xi^2
+     \le 2N^{1/4}+\frac{4N}{\log N}+\sqrt N .
+ \]
+ 由于 \(N\ge2\) 时 \(\log(2N)\le2\log N\)，且 \(\sqrt N\ll N/\log N\)，上式给出了所求估计。
+\end{proof}
+
+这个证明只用了区间长度。把区间平移到远离原点的地方，取整误差界和可取的 \(\xi\) 都相同。若要求素数落在可逆类 \(a\bmod q\)，先写 \(n=a+qk\)，把区间限制换成对整数 \(k\) 的区间限制。\(q\) 的素因子不会整除候选的 \(n\)，其余每个素数 \(p\) 处 \(q\) 可逆，因而仍只禁掉 \(k\bmod p\) 的一个类。\cref{n2:ex:sieve-progression}用这个计数处理相应的 \(G_z(\xi)\)。

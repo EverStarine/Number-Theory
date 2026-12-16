@@ -1,0 +1,80 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 9.1 有限域的有效表示
+% 纲要位置：数论计划纲要.md，第 490 行。
+
+\section{有限域的有效表示}
+\label{n1:sec:0901}
+
+\hyperref[n1:ch:08]{上一章}常通过试根来分解模素数的二次多项式。若多项式的次数较高，即使找不到一次因子，也还可能有二次或三次因子。本节先看根在 Frobenius 下怎样循环，由循环长度判断相应不可约因子的次数。
+
+\ProseParagraphBreak
+
+在 \(\mathbb F_2\) 的代数闭包中，从七次单位根 \(\xi\ne1\) 出发连续平方，依次得到 \(\xi^2,\xi^4,\xi\)。这三个元素合在一起，是 \(\mathbb F_2\) 上某个不可约三次多项式的全部根。六个非平凡的七次单位根因而给出两个三次因子。下面先把这种计数推广，再说明给定一个有限域中的元素时，怎样用多项式带余除法算出它的最小多项式。
+
+% 纲要位置：数论计划纲要.md，第 492 行。
+\subsection{不可约多项式的轨道计数}
+\label{n1:subsec:0901:01}
+
+设 \(q\) 是素数幂。固定 \(\mathbb F_q\) 的代数闭包，并在其中取 \(\mathbb F_{q^n}\)。由\cref{n1:thm:finite-field-frobenius-subfields,n1:thm:finite-field-minimal-polynomial}，一个元素在 \(\mathbb F_q\) 上的次数就是它在 \(u\mapsto u^q\) 下的轨道长度。同一轨道给出同一个首一不可约多项式，它的根恰好是这个轨道的各元素。
+
+\begin{theorem}\label{n1:thm:finite-irreducible-count}
+	\symidx{\(N_q(n)\)：有限域上首一不可约多项式的个数}
+	设 \(q\) 为素数幂，\(N_q(n)\) 为 \(\mathbb F_q[X]\) 中 \(n\) 次首一不可约多项式的个数。对每个正整数 \(n\)，有
+	\[
+		X^{q^n}-X
+		=\prod_{\substack{h\ \text{首一不可约}\\\deg h\mid n}}h(X),
+		\qquad
+		N_q(n)=\frac1n\sum_{d\mid n}\mu(d)q^{\,n/d}.
+	\]
+\end{theorem}
+\begin{proof}
+	\(X^{q^n}-X\) 的根恰是 \(\mathbb F_{q^n}\) 的全体元素。它的导数是 \(-1\)，所有根均为单根。若 \(h\) 是次数 \(e\) 的首一不可约多项式，它的一个根生成含 \(q^e\) 个元素的域。这个域包含于 \(\mathbb F_{q^n}\) 当且仅当 \(e\mid n\)，因而 \(h\) 恰在这种情形下整除左边。这就证明了乘积公式。比较次数得 \(q^n=\sum_{e\mid n} eN_q(e)\)，由\cref{n1:thm:mobius-inversion}即得计数公式。
+\end{proof}
+
+例如公式给出 \(N_2(3)=(8-2)/3=2\)。找这两个多项式时，只须检查首一三次式在 \(0,1\) 的取值。若常数项为零，就有根 \(0\)。常数项为 \(1\) 时，要使 \(1\) 也不是根，\(X^2\) 和 \(X\) 的系数必须一个为 \(0\)、一个为 \(1\)。因此只有 \(X^3+X+1,\ X^3+X^2+1\) 不可约。相乘得到 \(X^6+X^5+\cdots+X+1\)，正是节首两个平方轨道所对应因子的乘积。
+
+\ProseParagraphBreak
+
+乘积公式还给出了检验输入多项式的办法。设 \(h\in\mathbb F_q[X]\) 首一，次数 \(n\ge1\)。先检验 \(X^{q^n}\equiv X\pmod h\)，再对整除 \(n\) 的每个素数 \(\ell\) 检验
+\[
+	\gcd\bigl(h,X^{q^{n/\ell}}-X\bigr)=1 .
+\]
+两类检验全部通过当且仅当 \(h\) 不可约。事实上，第一项保证 \(h\) 没有重因子，且每个不可约因子的次数 \(e\) 都整除 \(n\)。若 \(e<n\)，取整除 \(n/e\) 的素数 \(\ell\)，则 \(e\mid n/\ell\)，这个因子就会出现在相应的最大公因式中。反过来，不可约的 \(n\) 次多项式在每一步都满足要求。计算时从 \(X\) 起连续取 \(q\) 次幂，每次立即模 \(h\) 取余，最多算到第 \(n\) 步。
+
+% 纲要位置：数论计划纲要.md，第 493 行。
+\subsection{基表示与最小多项式}
+\label{n1:subsec:0901:02}
+
+选定一个 \(n\) 次首一不可约多项式 \(h\in\mathbb F_q[T]\)，令 \(L=\mathbb F_q[T]/(h)\)，以 \(t\) 记 \(T\) 的剩余类。带余除法使每个 \(u\in L\) 唯一写成 \(\sum_{j=0}^{n-1}u_jt^j\)，其中 \(u_j\in\mathbb F_q\)。加法在坐标上逐项进行，乘法先把两个多项式相乘，再用 \(h(t)=0\) 降次。若 \(u\ne0\)，它的代表多项式 \(U\) 与 \(h\) 互素。用扩展 Euclid 算法求出 \(VU+Wh=1\)，再取模 \(h\)，可得 \(V(t)u=1\)，所以 \(V(t)\) 是所求的逆。
+
+\ProseParagraphBreak
+
+为求 \(u\) 的最小多项式，可在这组基下依次计算 \(u,u^q,u^{q^2},\ldots\)，首次回到 \(u\) 时停止，设一共得到 \(r\) 个不同的值。由\cref{n1:thm:finite-field-minimal-polynomial}，\(r\mid n\)，把每个值 \(v\) 对应的 \(X-v\) 相乘即得最小多项式。所有运算都可在 \(L[X]\) 中进行。最后的系数应只有常数基向量 \(1\) 的分量，因为它们在 \(q\) 次幂下不变。
+
+\begin{example}\label{n1:exm:finite-fourth-power-basis}
+	取 \(q=2\)，\(h(T)=T^4+T+1\)。因 \(h(0)=h(1)=1\)，它没有一次因子。\(\mathbb F_2\) 上唯一的首一不可约二次式是 \(T^2+T+1\)。模此二次式有 \(T^3\equiv1\)，故 \(h\equiv1\)。四次多项式若可约必有次数至多 \(2\) 的不可约因子，故 \(h\) 不可约。在相应的十六元素域中有 \(t^4=t+1\)。取 \(u=t^2+t\)，算得
+	\[
+		u^2=t^4+t^2=u+1,\qquad u^4=u .
+	\]
+	轨道为 \(u,u+1\)，其最小多项式是 \((X-u)(X-u-1)=X^2+X+1\)。这两项及 \(0,1\) 正好构成 \(L\) 的四元素子域。生成整个域的 \(t\) 与只生成子域的 \(u\)，都可以在同一组四元坐标中计算。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 494 行。
+\subsection{迹范数的矩阵核验}
+\label{n1:subsec:0901:03}
+
+记 \(m_u:L\to L\) 为乘以 \(u\) 的 \(\mathbb F_q\)-线性映射。在幂基下，第 \(j+1\) 列是基向量 \(t^j\) 乘以 \(u\) 后的坐标，也就是 \(ut^j\) 模 \(h\) 的余式系数。这给出了计算迹与范数的另一种办法：取矩阵的迹和行列式，结果应与按扩张次数计重的 Frobenius 求和与求积相符。
+
+\begin{proposition}\label{n1:prop:finite-multiplication-matrix}
+	设 \(L=\mathbb F_{q^n}\)，\(u\in L\) 的首一最小多项式为 \(g(X)\in\mathbb F_q[X]\)，\(r=\deg g\)。乘法矩阵的特征多项式为 \(g^{n/r}\)，矩阵的迹和行列式分别等于 \(\operatorname{Tr}_{L/\mathbb F_q}(u)\) 和 \(\operatorname N_{L/\mathbb F_q}(u)\)。
+\end{proposition}
+\begin{proof}
+	令 \(E=\mathbb F_q(u)\)。在\eqref{n1:eq:multiplication-charpoly}中取底域为 \(\mathbb F_q\)，用 \([E:\mathbb F_q]=r\) 及 \([L:E]=n/r\)，就得到特征多项式 \(g^{n/r}\)。它的根如何给出有限域的迹与范数？\(g\) 的不同根是 \(u,u^q,\ldots,u^{q^{r-1}}\)，每个在特征多项式中出现 \(n/r\) 次。把轨道重复 \(n/r\) 次，就得到\eqref{n1:eq:finite-field-trace-norm}所用的 \(n\) 个共轭值。比较特征多项式中 \(X^{n-1}\) 的系数可知，这些共轭值的和就是矩阵的迹。再比较常数项，两边都含符号 \((-1)^n\)，约去这个符号即得它们的积等于矩阵的行列式。
+\end{proof}
+
+在\cref{n1:exm:finite-fourth-power-basis}中，取 \(u=t+t^2\)。由 \(t^4=t+1\) 得 \(t^5=t^2+t\)，故 \(ut=t^2+t^3\)，\(ut^2=1+t+t^3\)，\(ut^3=t^4+t^5=1+t^2\)。把 \(u,ut,ut^2,ut^3\) 在基 \(1,t,t^2,t^3\) 下的坐标依次排成列，再用上面的命题，得
+\[
+	M_u=\begin{pmatrix}0&0&1&1\\1&0&1&0\\1&1&0&1\\0&1&1&0\end{pmatrix},
+	\qquad \det(XI-M_u)=(X^2+X+1)^2 .
+\]
+直接读出主对角线之和为 \(0\)，行列式在 \(\mathbb F_2\) 中为 \(1\)。在共轭值列表 \(u,u+1,u,u+1\) 中，两对相同的项相加也给出 \(0\)，而乘积是 \((u(u+1))^2=1\)。若只沿不同的共轭元求和，则得到的是四元素子域到 \(\mathbb F_2\) 的迹 \(1\)。

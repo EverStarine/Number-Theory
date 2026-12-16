@@ -1,0 +1,163 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 4.4 整闭包的有限性与整基
+% 纲要位置：数论计划纲要.md，第 268 行。
+
+\section{整闭包的有限性与整基}
+\label{n1:sec:0404}
+
+在 \(\mathbb Q(\sqrt5)\) 中，\(1\) 和 \(\sqrt5\) 是代数整数，但整数环还含有 \((1+\sqrt5)/2\)。在基 \(1,\sqrt5\) 下，它的两个坐标都是 \(1/2\)。如果继续寻找代数整数，会不会遇到约分后分母为 \(3\) 或 \(4\) 的坐标？能不能先找一个正整数，使它是所有这些分母的公倍数？
+
+\ProseParagraphBreak
+
+对一般数域，先取一组由代数整数组成的有理基。把待求的代数整数分别乘以每个基向量，再取迹，就得到关于它的坐标的一组线性方程。等式右边的迹都是整数，等式左边的系数只由所选的基决定。求解时，同一个行列式就能清去所有代数整数的坐标分母。本节将用这一结果证明：可以换用一组新的基，使每个代数整数都有唯一的整数坐标。
+
+% 纲要位置：数论计划纲要.md，第 270 行。
+\subsection{有限模判据与整性的传递}
+\label{n1:subsec:0404:01}
+
+设 \(A\subseteq B\) 是含有同一单位元的交换环。若 \(b\in B\) 满足某个正次数的首一多项式方程 \(b^m+a_{m-1}b^{m-1}+\cdots+a_0=0\)，其中 \(a_i\in A\)，就称 \(b\) 在 \(A\) 上整，或称 \(b\) 是 \(B\) 中在 \(A\) 上的\term[zhengyuansu]{整元素}[integral element]。所有在 \(A\) 上整的元素构成的集合称为 \(A\) 在 \(B\) 中的\term[zhengbibao]{整闭包}[integral closure]。
+
+\ProseParagraphBreak
+
+若 \(B\) 的一个加法子群对乘以 \(A\) 中的元素封闭，就称它为 \(B\) 的一个 \(A\)-子模。如果能从这个子模中选出有限多个元素，使它们的 \(A\)-线性组合取遍整个子模，就称这个子模是有限生成的。首一方程可以把 \(b\) 的高次幂写成低次幂的组合，因此可以借助有限生成来判断 \(b\) 在 \(A\) 上是否整。
+
+\begin{proposition}\label{n1:prop:finite-module-integrality}
+	设 \(A\subseteq B\) 是含有同一单位元的交换环，\(b\in B\)。以下条件等价。
+	\begin{enumerate}
+		\item \(b\) 在 \(A\) 上整。
+		\item 子环 \(A[b]\) 作为 \(A\)-模有限生成。
+		\item \(B\) 中有一个有限生成的 \(A\)-子模 \(M\)，满足 \(1\in M\) 且 \(bM\subseteq M\)。
+	\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+	若 \(b\) 满足 \(m\) 次首一方程，就能将 \(b^m\) 写为 \(1,b,\ldots,b^{m-1}\) 的 \(A\)-线性组合。依次乘以 \(b\)，归纳可知更高次幂也属于这 \(m\) 个元素生成的模，故它们生成 \(A[b]\)。第二个条件取 \(M=A[b]\) 便给出第三个条件。
+
+	反过来，取 \(M\) 的一组有限生成元，并把 \(1\) 添进这组生成元，记为 \(v_1,\ldots,v_s\)。因为 \(bv_i\in M\)，可以对每个 \(i\) 选 \(c_{ij}\in A\)，使 \(bv_i=\sum_j c_{ij}v_j\)。这些系数只须能表示 \(bv_i\)，即使生成元有线性关系也可以选。令 \(C=(c_{ij})\)、\(v=(v_1,\ldots,v_s)^{\mathsf T}\)，便有 \((bI-C)v=0\)。左乘 \(bI-C\) 的伴随矩阵，得到 \(\det(bI-C)v=0\)。由于 \(v\) 的一个分量是 \(1\)，可知 \(\det(bI-C)=0\)。所以首一多项式 \(P(X)=\det(XI-C)\) 的系数都在 \(A\) 中，且 \(P(b)=0\)。
+\end{proof}
+
+若 \(b_1,\ldots,b_r\) 都在 \(A\) 上整，分别选取次数为 \(d_i\) 的首一方程，则 \(A[b_1,\ldots,b_r]\) 由有限多个单项式 \(\prod_i b_i^{e_i}\)（\(0\le e_i<d_i\)）作为 \(A\)-模生成。这个模含 \(1\)，且对其中任一元素的乘法封闭。由\cref{n1:prop:finite-module-integrality}，其中每个元素在 \(A\) 上整。特别地，两个整元素的和、差、积仍整，整闭包是含 \(A\) 的子环。
+
+\begin{corollary}\label{n1:cor:integrality-transitive}
+	设 \(A\subseteq B\subseteq C\) 是含有同一单位元的交换环，\(B\) 的每个元素在 \(A\) 上整。若 \(c\in C\) 在 \(B\) 上整，则 \(c\) 在 \(A\) 上整。
+\end{corollary}
+
+\begin{proof}
+	从 \(c\) 所满足的一条首一方程中取出首项以外的系数 \(b_0,\ldots,b_{m-1}\in B\)。刚才的单项式生成元说明 \(A'=A[b_0,\ldots,b_{m-1}]\) 是有限生成 \(A\)-模。又因该方程的系数都属于 \(A'\)，\(1,c,\ldots,c^{m-1}\) 生成 \(A'\)-模 \(A'[c]\)。将这 \(m\) 个幂分别乘以 \(A'\) 的各个 \(A\)-模生成元，就得到 \(A'[c]\) 的有限组 \(A\)-模生成元。现在取 \(M=A'[c]\) 应用\cref{n1:prop:finite-module-integrality}。
+\end{proof}
+
+在 \(\mathbb Z\) 上整的代数数称为\term[daishuzhengshu]{代数整数}[algebraic integer]。对数域 \(K\)，\(\mathbb Z\) 在 \(K\) 中的整闭包称为 \(K\) 的\term[zhengshuhuan]{整数环}[ring of integers]，记为 \(\mathcal O_K\)。\symidx{\(\mathcal O_K\)：数域 \(K\) 的整数环}由\cref{n1:cor:monic-integral-factors}，有理数 \(q\) 为代数整数当且仅当 \(X-q\in\mathbb Z[X]\)，故 \(\mathcal O_{\mathbb Q}=\mathbb Z\)。
+
+% 纲要位置：数论计划纲要.md，第 271 行。
+\subsection{由域基构造整元素}
+\label{n1:subsec:0404:02}
+
+设 \(K\) 为 \(n\) 次数域。若 \(x\in K\) 满足首一有理系数方程 \(x^m+\sum_{i=0}^{m-1}a_ix^i=0\)，取各 \(a_i\) 的一个正公共分母 \(d\)。将等式乘以 \(d^m\)，得到
+\[
+	(dx)^m+\sum_{i=0}^{m-1}d^{m-i}a_i(dx)^i=0.
+\]
+由于 \(m-i\ge1\)，各 \(d^{m-i}a_i\) 都是整数，故 \(dx\in\mathcal O_K\)。数域中每个 \(x\) 都满足这样的有理系数方程，因而都能写成两个代数整数的商 \((dx)/d\)。所以 \(\mathcal O_K\) 的分式域是 \(K\)。
+
+\ProseParagraphBreak
+
+从 \(K\) 的任意一组 \(\mathbb Q\)-基 \(e_1,\ldots,e_n\) 出发，对每个 \(e_i\) 选这样的 \(d_i\)，就得到由代数整数构成的域基 \(\omega_i=d_i e_i\)。记 \(L=\sum_{i=1}^n\mathbb Z\omega_i\)。在 \(n\) 维有理向量空间中，一组有理基的所有整数线性组合称为一个\term[manzhige]{满秩格}[full lattice]。由整闭包对加法和乘法的封闭性，\(L\subseteq\mathcal O_K\)。不过 \(L\) 可能只包含一部分代数整数，正如 \(\mathbb Z+\mathbb Z\sqrt5\) 不包含 \((1+\sqrt5)/2\) 一样。
+
+% 纲要位置：数论计划纲要.md，第 272 行。
+\subsection{可分迹配对与对偶格}
+\label{n1:subsec:0404:03}
+
+设 \(\omega_1,\ldots,\omega_n\) 是由代数整数组成的域基，令 \(L=\sum_i\mathbb Z\omega_i\)。若 \(x=\sum_j c_j\omega_j\) 是代数整数，将这个等式两边乘以 \(\omega_i\) 再取迹，就得到一条关于 \(c_1,\ldots,c_n\) 的线性方程。各条方程右边都是 \(\operatorname{Tr}_{K/\mathbb Q}(x\omega_i)\)。下面先证明这些值是整数。
+
+\begin{lemma}\label{n1:lem:integral-trace-norm}
+	若 \(x\) 是数域 \(K\) 中的代数整数，则 \(\operatorname{Tr}_{K/\mathbb Q}(x)\) 和 \(\operatorname{N}_{K/\mathbb Q}(x)\) 都属于 \(\mathbb Z\)。
+\end{lemma}
+
+\begin{proof}
+	每个嵌入 \(\sigma:K\hookrightarrow\mathbb C\) 都固定 \(\mathbb Z\)，所以 \(\sigma(x)\) 满足 \(x\) 所满足的同一首一整系数方程。在 \(\mathbb C\) 中，代数整数对和与积封闭，故嵌入值的和与积都是代数整数。由\eqref{n1:eq:field-trace-norm-embeddings}，它们分别等于有理线性算子 \(y\mapsto xy\) 的迹和行列式，因而是有理数。由 \(\mathcal O_{\mathbb Q}=\mathbb Z\) 即得结论。
+\end{proof}
+
+对 \(K\) 中的满秩格 \(L\)，用迹来定义它的\term[jiduiouge]{迹对偶格}[trace dual lattice]
+\[
+	L^\vee=\{x\in K:\operatorname{Tr}_{K/\mathbb Q}(x\ell)\in\mathbb Z
+	                          \text{ 对所有 }\ell\in L\}.
+\]
+\symidx{\(L^\vee\)：数域中格 \(L\) 的迹对偶格}要判断 \(x\) 是否属于 \(L^\vee\)，只需对 \(L\) 的一组格基 \(\omega_1,\ldots,\omega_n\) 检查，因为其余 \(\ell\) 都是基向量的整数线性组合。考虑线性映射
+\[
+	K\longrightarrow\mathbb Q^n,\qquad
+	x\longmapsto\bigl(\operatorname{Tr}_{K/\mathbb Q}(x\omega_i)\bigr)_{i=1}^n .
+\]
+若右边的 \(n\) 个迹全为零，则 \(x\) 与 \(K\) 中所有元素的迹配对都为零。由\cref{n1:thm:trace-pairing}可知 \(x=0\)。两边维数相同，所以这个映射是同构。记第 \(j\) 个标准基向量的原像为 \(\omega_j^\vee\)，则 \(\operatorname{Tr}_{K/\mathbb Q}(\omega_i\omega_j^\vee)=\delta_{ij}\)。将 \(x\) 写成 \(\sum_j t_j\omega_j^\vee\) 后，恰有 \(t_i=\operatorname{Tr}_{K/\mathbb Q}(x\omega_i)\)。因此 \(x\in L^\vee\) 当且仅当各个 \(t_i\) 都是整数，故 \(L^\vee=\sum_j\mathbb Z\omega_j^\vee\) 也是满秩格。
+
+% 纲要位置：数论计划纲要.md，第 273 行。
+\subsection{整元素坐标的公共分母}
+\label{n1:subsec:0404:04}
+
+设 \(\omega_1,\ldots,\omega_n\) 是由代数整数构成的域基，仍令 \(L=\sum_i\mathbb Z\omega_i\)。若 \(\alpha\in\mathcal O_K\)，则每个 \(\alpha\omega_i\) 都是代数整数。对这些乘积取迹，再用\cref{n1:lem:integral-trace-norm}，可知 \(\alpha\in L^\vee\)。
+
+\begin{proposition}\label{n1:prop:trace-denominator}
+	设 \(\omega_1,\ldots,\omega_n\) 是数域 \(K\) 中由代数整数构成的 \(\mathbb Q\)-基，\(L=\sum_i\mathbb Z\omega_i\)。取迹矩阵 \(G=(\operatorname{Tr}_{K/\mathbb Q}(\omega_i\omega_j))_{i,j}\)，记 \(D=\lvert\det G\rvert\)。则 \(D\) 为正整数，且
+	\[
+		L\subseteq\mathcal O_K\subseteq L^\vee\subseteq D^{-1}L.
+	\]
+\end{proposition}
+
+\begin{proof}
+	由\cref{n1:lem:integral-trace-norm}，矩阵 \(G\) 的各项是整数，又由\cref{n1:thm:trace-pairing}，\(G\) 可逆，故 \(D\ge1\)。前两个包含关系分别来自整元素对整数线性组合的封闭性与整元素乘积的迹的整数性。将 \(x\in L^\vee\) 写成 \(\sum_j c_j\omega_j\)，两边乘以 \(\omega_i\) 再取迹，得到
+	\[
+		G(c_j)_{j=1}^n=(\operatorname{Tr}_{K/\mathbb Q}(x\omega_i))_{i=1}^n\in\mathbb Z^n.
+	\]
+	左乘 \(G\) 的伴随矩阵，便知 \((\det G)c_j\in\mathbb Z\) 对每个 \(j\) 成立。这个 \(D\) 只依赖于所选域基，故对全部 \(x\in L^\vee\) 同时有效。
+\end{proof}
+
+\begin{example}\label{n1:exm:trace-dual-sqrt-five}
+	对 \(K=\mathbb Q(\sqrt5)\) 取 \(L=\mathbb Z+\mathbb Z\sqrt5\)，迹矩阵为 \(\operatorname{diag}(2,10)\)，故 \(D=20\)。写 \(x=a+b\sqrt5\)，其中 \(a,b\in\mathbb Q\)。由 \(\operatorname{Tr}_{K/\mathbb Q}(x)=2a\) 和 \(\operatorname{Tr}_{K/\mathbb Q}(x\sqrt5)=10b\) 可知
+	\[
+		x\in L^\vee\quad\Longleftrightarrow\quad 2a,10b\in\mathbb Z,
+		\qquad L^\vee=\tfrac12\mathbb Z+\tfrac1{10}\mathbb Z\sqrt5 .
+	\]
+	因此代数整数的两个坐标约分后，分母分别整除 \(2\) 和 \(10\)。节首问到的 \(3\) 和 \(4\) 都不可能出现。对 \(\alpha=(1+\sqrt5)/2\)，两个迹分别是 \(1\) 和 \(5\)，所以它在对偶基 \(1/2,\sqrt5/10\) 下的坐标为 \((1,5)\)。但 \(1/2\) 也属于 \(L^\vee\)，它的首一最小多项式 \(X-1/2\) 却有非整数系数。可见单凭这两个迹为整数还不能判定整性。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 274 行。
+\subsection{两个满秩格之间的子模}
+\label{n1:subsec:0404:05}
+
+设 \(D\) 是正整数，取满秩格 \(L\) 的一组基 \(\omega_1,\ldots,\omega_n\)。\(D^{-1}L\) 的每个元素都能写成 \(\sum_i k_i\omega_i/D\)，其中 \(k_i\in\mathbb Z\)。两个元素的差属于 \(L\)，当且仅当对应的各个 \(k_i\) 模 \(D\) 同余。因此 \(D^{-1}L/L\cong(\mathbb Z/D\mathbb Z)^n\)，是有限加法群。若 \(L\subseteq M\subseteq D^{-1}L\)，其中 \(M\) 是加法子群，则 \(M/L\) 也有限。给 \(M/L\) 的每个陪集选一个代表，加上 \(L\) 的基，就得到 \(M\) 的一组有限生成元。若还要求每个元素的整数线性表示唯一，就要找一组 \(\mathbb Z\)-基。
+
+\begin{lemma}\label{n1:lem:lattice-subgroup-free}
+	\(\mathbb Z^n\) 的任一加法子群 \(H\) 都有一组至多含 \(n\) 个元素的 \(\mathbb Z\)-基。
+\end{lemma}
+
+\begin{proof}
+	对 \(n\) 归纳，\(n=0\) 时取空基。对 \(n\ge1\)，把 \(H\) 投影到最后一个坐标。其像是 \(\mathbb Z\) 的子群，可写成 \(d\mathbb Z\)（\(d\ge0\)）：非零时取最小正元素 \(d\)，带余除法说明所有元素均为 \(d\) 的倍数。核 \(H_0\) 是 \(\mathbb Z^{n-1}\) 的子群，由归纳假设有至多 \(n-1\) 个基向量。若 \(d=0\)，这组基已生成 \(H\)。若 \(d>0\)，取最后一个坐标为 \(d\) 的 \(h\in H\)。每个 \(x\in H\) 都可唯一写为 \(x_0+ah\)，其中 \(a\in\mathbb Z\) 由最后一个坐标决定，\(x_0\in H_0\)。在 \(H_0\) 的基后加上 \(h\) 即得所需基。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 275 行。
+\subsection{整数环的秩及整基存在}
+\label{n1:subsec:0404:06}
+
+数域 \(K\) 的整数环作为加法群的一组 \(\mathbb Z\)-基称为 \(K\) 的\term[zhengji]{整基}[integral basis]。每个代数整数都能唯一地写成这组基的整数线性组合。要证明整基存在，可以利用 \(\mathcal O_K\subseteq D^{-1}L\)，把\hyperref[n1:subsec:0404:05]{上一小节}的引理应用到 \(\mathcal O_K\) 上。要确定整基的向量数，再利用 \(\mathcal O_K\) 含有 \(L\) 的全部基向量。
+
+\begin{theorem}\label{n1:thm:integral-basis-exists}
+	设 \(K\) 为数域，\([K:\mathbb Q]=n\)。则 \(\mathcal O_K\) 是秩 \(n\) 的自由 \(\mathbb Z\)-模。特别地，\(K\) 有整基，并且每组整基也是 \(K\) 的一组 \(\mathbb Q\)-基。
+\end{theorem}
+
+\begin{proof}
+	对 \(K\) 的任意一组域基清去分母，得到由代数整数构成的域基 \(\omega_1,\ldots,\omega_n\)。由\cref{n1:prop:trace-denominator}，它们生成的格 \(L\) 包含于 \(\mathcal O_K\)，而 \(\mathcal O_K\) 又是 \(D^{-1}L\simeq\mathbb Z^n\) 的子群。由\cref{n1:lem:lattice-subgroup-free}，\(\mathcal O_K\) 有一组 \(r\le n\) 个向量的整数基。它们的有理线性张成空间包含所有 \(\omega_i\)，故为整个 \(K\)，从而 \(r\ge n\)。于是 \(r=n\)。任一整数基都张成 \(K\)，而其有理线性关系清去分母便成为整数线性关系，因此它也是域基。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 276 行。
+\subsection{整闭性、Noether 性和序的比较}
+\label{n1:subsec:0404:07}
+
+设 \(A\) 是整环。若它在自己的分式域中的整闭包等于 \(A\)，就称 \(A\) 是\term[zhengbizhenghuan]{整闭整环}[integrally closed domain]。若交换环的每个理想都有有限组生成元，就称它是 \term[Noetherhuan]{Noether 环}[Noetherian ring]\footnote{诺特（Amalie Emmy Noether，1882--1935），德国数学家，发展了以理想的有限性条件为基础的交换环论。}。整数环同时具有这两种性质，但它们的理由各不相同。
+
+\begin{corollary}\label{n1:cor:integers-integrally-closed-noetherian}
+	设 \(K\) 为数域，则 \(\mathcal O_K\) 是分式域为 \(K\) 的整闭 Noether 整环。
+\end{corollary}
+
+\begin{proof}
+	\(\mathcal O_K\) 是域 \(K\) 的子环，又因 \(K\) 中任意元素乘以适当的非零整数便属于 \(\mathcal O_K\)，它的分式域为 \(K\)。若 \(x\in K\) 在 \(\mathcal O_K\) 上整，则由\cref{n1:cor:integrality-transitive}，\(x\) 在 \(\mathbb Z\) 上整，故 \(x\in\mathcal O_K\)。这就得到整闭性。对任一理想 \(I\subseteq\mathcal O_K\)，由\cref{n1:thm:integral-basis-exists,n1:lem:lattice-subgroup-free}，它作为加法群有有限组生成元。这些元的整数线性组合已经遍历 \(I\)，用 \(\mathcal O_K\) 中的系数来生成仍包含于 \(I\)，所以它们也是理想生成元。
+\end{proof}
+
+相比之下，\(\mathbb Z[\sqrt5]\) 的分式域也等于 \(\mathbb Q(\sqrt5)\)，但它遗漏了整元素 \((1+\sqrt5)/2\)。这个元素满足 \(X^2-X-1=0\)，故在 \(\mathbb Z[\sqrt5]\) 上整，却不能写成 \(a+b\sqrt5\)（\(a,b\in\mathbb Z\)）。\cref{n1:def:order}所定义的序包括 \(\mathbb Z[\sqrt5]\) 这样的子环。\secref{n1:sec:0405}将说明序的整闭包与整数环的关系，并计算它们之间的指数与导子。

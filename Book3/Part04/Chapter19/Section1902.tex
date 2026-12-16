@@ -1,0 +1,129 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 19.2 有限位置的交理论
+
+\section{有限位置的交理论}
+\label{n3:sec:1902}
+
+在整数上的仿射直线中，\(t=0\) 分别与 \(t=3\)、\(t=9\) 在模三时相交。模九时，第一对分开，第二对仍然重合。到模二十七时，第二对也分开了。这两组联立方程在素数 \(3\) 处给出的商环分别是 \(\mathbb Z_{(3)}/(3)\) 和 \(\mathbb Z_{(3)}/(9)\)，长度分别为一和二。一般地，在交点的局部环中同时模去两条曲线的方程，就可用商环长度定义交重数。
+
+\subsection{局部交重数}
+\label{n3:subsec:1902:01}
+
+设 \(X\) 是数域 \(K\) 的整数环上的正则算术曲面，\(C,D\) 是其上两条不同的整曲线。它们的交概形是零维 Noether 概形，因而只有有限多个点。对交点 \(x\)，取二维正则局部环 \(A=\mathcal O_{X,x}\)。在这个环中，\(C,D\) 各由一个方程定义，记为 \(g,f\)。两条曲线没有公共分支，故 \(A/(f,g)\) 的支集只有闭点，具有有限长度。我们称
+\[
+                 i_x(D,C)\coloneqq\operatorname{length}_{A} A/(f,g)
+\]
+为它们在 \(x\) 的\term[jubujiaochongshu]{局部交重数}[local intersection multiplicity]。更换局部方程只会乘上单位，因此交重数与选择无关，交换两条曲线也不改变它的值。若 \(f,g\) 生成极大理想，则商环已经是剩余域，交重数为一。对没有公共分支的一般除子，按各个素除子的系数作双线性延拓。
+
+\ProseParagraphBreak
+
+若 \(C,D\) 是没有公共分支的有效除子，即使分支带有重数，也可直接取商环的长度。仍记两者的局部方程为 \(g,f\)。将 \(f\) 写成两因子的乘积，在 \(B=A/(g)\) 中记这两个因子的像为 \(a,b\)。环 \(A\) 是唯一分解整环，且 \(f,g\) 没有公共素因子，故 \(a,b\) 都是非零因子。于是有短正合列
+\[
+  0\longrightarrow B/(a)\xrightarrow{\ \times b\ } B/(ab)
+   \longrightarrow B/(b)\longrightarrow 0 .
+\]
+取长度就得到对乘积的可加性。先把 \(f\) 分解成素因子，再对 \(g\) 作同样的分解，便得到前面按双线性延拓的交重数。
+
+\ProseParagraphBreak
+
+固定素理想 \(\mathfrak p\)，记 \(k_{\mathfrak p}=\mathcal O_K/\mathfrak p\)、\(q_{\mathfrak p}=\#k_{\mathfrak p}\)。在 \(\mathfrak p\) 上方的闭点 \(x\)，上述商环的每一个组成因子均同构于 \(\kappa(x)\)，有 \(q_{\mathfrak p}^{[\kappa(x):k_{\mathfrak p}]}\) 个元素。因此该位置的交数及其在算术交数中的贡献分别为
+\[
+ (D\cdot C)_{\mathfrak p}
+    \coloneqq\sum_{x\mid\mathfrak p}i_x(D,C)[\kappa(x):k_{\mathfrak p}],
+ \qquad
+ (D\cdot C)_{\mathfrak p}\log q_{\mathfrak p}.
+\]
+和式只计入交点。若 \(C\) 是纤维的一条分支，还可以直接取限制线丛 \(\mathcal O_X(D)|_C\) 在 \(k_{\mathfrak p}\) 上的次数。这与上式相容。当 \(D\) 有效且不含 \(C\) 时，典范截面在 \(C\) 上的零点正由 \(A/(g,f)\) 定义，其次数就是上式的和。对有效除子的差按线性延拓，就得到没有公共分支的一般除子与 \(C\) 的交数。在 \(D=C\) 时，仍可取 \(\deg_{k_{\mathfrak p}}\mathcal O_X(C)|_C\) 定义分支的自交数。
+
+\begin{lemma}\label{n3:lem:intersection-on-branches}
+ 设整曲线 \(C\) 与有效 Cartier 除子 \(D\) 没有公共分支。在 \(x\in C\cap D\) 附近取 \(D\) 的局部方程 \(f\)，令 \(\nu:C^\nu\rightarrow C\) 为正规化。则
+ \[
+       i_x(D,C)=\sum_{w\in\nu^{-1}(x)}
+              [\kappa(w):\kappa(x)]\,\operatorname{ord}_w(f|_C).
+ \]
+\end{lemma}
+\begin{proof}
+ 令 \(B=\mathcal O_{C,x}\)，\(\widetilde B\) 为它在分式域中的整闭包。这些曲线的正规化有限：垂直曲线是有限域上的代数曲线，水平曲线则有限于整数环，其正规化取自有限扩张的整数环。因而 \(T=\widetilde B/B\) 是有限生成挠 \(B\)-模，在这个一维局部环上具有有限长度。在短正合列 \(0\to B\to\widetilde B\to T\to0\) 的每项上乘以 \(f\)。前两项上的乘法是单射，得到正合列
+ \[
+       0\longrightarrow T[f]\longrightarrow B/fB
+        \longrightarrow\widetilde B/f\widetilde B
+        \longrightarrow T/fT\longrightarrow0 ,
+ \]
+ 其中 \(T[f]\) 是被 \(f\) 消去的子模。有限长度模 \(T\) 的自同态 \(t\mapsto ft\) 的核与余核有相同长度，故中间两项的 \(B\)-长度相等。将 \(\widetilde B/f\widetilde B\) 按 \(x\) 上方各个 \(w\) 分解。在每个离散赋值环 \(\mathcal O_{C^\nu,w}\) 中，模去 \(f\) 后有 \(\operatorname{ord}_w(f|_C)\) 个组成因子 \(\kappa(w)\)。将其换算为 \(B\)-长度即得所求公式。
+\end{proof}
+
+\subsection{两个截面的交数}
+\label{n3:subsec:1902:02}
+
+回到 \(\mathbb P^1_{\mathbb Z}\) 的仿射图。若 \(a,b\) 是不同的整数，两个截面 \(t=a,\ t=b\) 都不经过无穷远点。它们在素数 \(p\) 上方相遇当且仅当 \(p\mid a-b\)。在这样的交点令 \(t=a\)，再代入第二个方程，商环就成为 \(\mathbb Z_{(p)}/(a-b)\)。若 \(r=v_p(a-b)\)，从整个商环开始，依次取其中的理想 \((p),(p^2),\ldots,(p^r)=0\)，相邻两级的商均为 \(\mathbb F_p\)，故局部交重数为 \(r\)。当 \(r\ge2\) 时，两个局部方程在极大理想模其平方的空间里有相同的像，给出同一条切线。本节开头将 \(t=0\) 依次与 \(t=3\)、\(t=9\) 相交，所得三进交重数正是一和二。将各素数的贡献相加，得到 \(\sum_pv_p(a-b)\log p=\log|a-b|\)。
+
+\begin{example}\label{n3:exm:intersection-quadratic-residue-point}
+ 剩余域会怎样影响交数？在同一仿射图内取 \(t^2+1=0\) 和 \(t^2+4=0\) 的闭包。两式首一，两条曲线均不经过无穷远点。将两式相减得三，故交点只能在模三纤维。多项式 \(t^2+1\) 在 \(\mathbb F_3\) 上不可约，商环为 \(\mathbb F_3[t]/(t^2+1)\)。这已经是一个有九个元素的域，因而只有一个闭交点，局部交重数为一。相对于 \(\mathbb F_3\) 取次数，该点贡献二，算术交数的有限部分为 \(2\log3\)。
+\end{example}
+
+\subsection{吹起后的交重数}
+\label{n3:subsec:1902:03}
+
+把交点 \(x\) 吹起，记所得态射为 \(\pi:X'\rightarrow X\)，例外曲线为 \(E\)。经过 \(x\) 的曲线 \(C\) 的严格变换 \(C'\) 是 \(\pi^{-1}(C\setminus\{x\})\) 的闭包。若 \(g\) 是 \(C\) 的局部方程，记 \(s\) 为满足 \(g\in\mathfrak m_x^s\) 的最大整数。下式说明，一次吹起能从两条曲线的交重数中分离出多少。
+
+\begin{proposition}\label{n3:prop:blowup-intersection-multiplicity}
+ 在正则算术曲面闭点 \(x\) 处吹起。设过 \(x\) 的两条不同整曲线 \(D,C\) 的局部方程在 \(\mathfrak m_x\) 处的阶分别为 \(r,s\)，其严格变换为 \(D',C'\)。则
+ \[
+       i_x(D,C)=rs+
+           \sum_{y\in D'\cap C',\,\pi(y)=x}
+                [\kappa(y):\kappa(x)]\,i_y(D',C').
+ \]
+\end{proposition}
+\begin{proof}
+ 取正则参数 \(u,v\)。吹起后曲面仍正则，见\cite[Tag~0AGR]{StacksProject}。例外曲线为 \(E=\mathbb P^1_{\kappa(x)}\)，方向坐标记为 \([U:V]\)。在图 \(V/U=z\) 中代入 \(v=uz\)，\(D\) 的局部方程有因子 \(u^r\)。除去它后再模 \(u\)，所得多项式是该方程的 \(r\) 次首项齐次式在 \((1,z)\) 的值。这里用到了正则局部环的分次环 \(\bigoplus_{j\ge0}\mathfrak m_x^j/\mathfrak m_x^{j+1}=\kappa(x)[U,V]\)，见\cite[Tag~00NO]{StacksProject}。在另一张图中除去 \(v^r\) 作同样计算，得到 \(\pi^*D=D'+rE\)。同理，\(C'\) 在 \(E\) 上截出的零点除子由 \(s\) 次非零齐次式定义，故它在 \(\kappa(x)\) 上的次数为 \(s\)。
+
+ 在 \(C^\nu\) 上取 \(x\) 上方的一点 \(w\)。其局部环是离散赋值环。在闭点 \(x\) 的两个参数 \(u,v\) 中，至少一个在这个环里非零。选非零且赋值不大于另一个的参数，以它为分母所得的比属于局部环，便给出到吹起的一张仿射图的提升。泛点上吹起是同构，所以像落在严格变换 \(C'\) 中；由分离性，提升唯一。反过来，\(C'\) 的正规化也给出 \(C\) 的正规化：从严格变换到 \(C\) 的映射固有、双有理，在 \(x\) 上方的交集 \(C'\cap E\) 有限，其余点上方只有一个点，因而是有限态射，两者在同一函数域内的整闭包相同。
+
+ 因此吹起前后可在同一组分支上计算 \(\pi^*D\) 的零点阶数。按提升后分支所过的点 \(y\) 分组，并用\cref{n3:lem:intersection-on-branches}把阶数加回局部交重数，\(D'\) 给出公式中的和，\(rE\) 给出 \(r\deg_{\kappa(x)}(E\cdot C')=rs\)。
+\end{proof}
+
+取整数 \(r\ge1\)，在闭点 \((p,t)\) 吹起。截面 \(t=0\) 和 \(t=p^r\) 在 \(t=pw\) 这张图上分别成为 \(w=0\) 和 \(w=p^{r-1}\)。当 \(r>1\) 时，新交点的交重数为 \(r-1\)。当 \(r=1\) 时，两个截面在 \(E\) 上已分别通过 \(w=0,1\)，两条切线对应的点分开了。在这两个情形中，交重数都恰好减少了一。
+
+\subsection{投影公式}
+\label{n3:subsec:1902:04}
+
+在吹起曲面上，\(\pi^*\mathcal O_X(D)\) 限制到 \(E\) 就是把点 \(x\) 上的一维向量空间拉回到 \(E\)，因此这个线丛平凡，次数为零。另一方面，\(\mathcal O_{X'}(E)|_E\simeq\mathcal O_{\mathbb P^1_{\kappa(x)}}(-1)\)，可从上述两张图上 \(E\) 的局部方程 \(u,v\) 及其比 \(v/u\) 读出，见\cite[Tag~0AGQ]{StacksProject}。若在 \(k_{\mathfrak p}\) 上取次数，便有
+\[
+       (\pi^*D\cdot E)_{\mathfrak p}=0,\qquad
+       (E\cdot E)_{\mathfrak p}=-[\kappa(x):k_{\mathfrak p}].
+\]
+第一式也适用于把一条纤维分支压到一点的其他态射。若分支的像仍是一条曲线，交数则须乘以曲线映射的次数。这两种情形合起来就是垂直曲线的\term[touyinggongshi]{投影公式}[projection formula]。
+
+\begin{proposition}[投影公式]\label{n3:prop:finite-place-projection}
+ 设 \(\pi:X'\rightarrow X\) 是同一整数环上两正则算术曲面之间的固有占优态射，\(D\) 是 \(X\) 上的 Cartier 除子，\(Y\subset X'\) 是 \(\mathfrak p\) 上方的一条整曲线。若 \(\pi(Y)\) 是点，令 \(\pi_*Y=0\)；若其像是曲线 \(C\)，赋予 \(C\) 约化结构，并令 \(\pi_*Y=[k(Y):k(C)]C\)，其中 \(k(Y),k(C)\) 是两条曲线的函数域。则
+ \[
+           (\pi^*D\cdot Y)_{\mathfrak p}=(D\cdot\pi_*Y)_{\mathfrak p}.
+ \]
+\end{proposition}
+\begin{proof}
+ 像为点时，两边均为零，理由与例外曲线相同。设像为 \(C\)，将 \(C,Y\) 正规化后得到有限态射 \(\varphi:Y^\nu\rightarrow C^\nu\)，次数为 \(d=[k(Y):k(C)]\)。正规化不改变线丛的次数。例如对 \(\nu:C^\nu\to C\)，单射 \(\mathcal O_C\to\nu_*\mathcal O_{C^\nu}\) 的余层支集有限，张量线丛后各点的长度不变。又因 \(\nu\) 有限，推前不改变上同调，故计算次数的两个 Euler 特征的差也不变。现在只须对正规曲线证明 \(\deg(\varphi^*L)=d\deg L\)，其中 \(L\) 是 \(\mathcal O_X(D)\) 沿 \(C^\nu\rightarrow C\subset X\) 的拉回。
+
+ 取 \(L\) 的非零有理截面。在一点 \(w\in C^\nu\) 的上方，其零极阶数在 \(v\in Y^\nu\) 处乘以分歧指数 \(e(v/w)\)。将 \(Y^\nu\) 在 \(\mathcal O_{C^\nu,w}\) 上的有限代数视作模，因其无挠，它是秩 \(d\) 的自由模。模去 \(w\) 的局部参数，再按 \(w\) 上方的点分解并取长度，可得
+ \[
+          \sum_{v\mid w} e(v/w)[\kappa(v):\kappa(w)]=d .
+ \]
+ 因此每一点及其全部原像在 \(k_{\mathfrak p}\) 上的次数恰好相差因子 \(d\)。对该截面的零点和极点求和即得等式。曲线上这一拉回次数公式也见\cite[Tag~0AYZ]{StacksProject}。
+\end{proof}
+
+\subsection{垂直修正}
+\label{n3:subsec:1902:05}
+
+设 \(D\) 是泛纤维上次数为零的除子，\(\overline D\) 为逐项取闭包所得的水平除子。在一个可约纤维中，\(\overline D\) 与各分支的交数未必都为零。要让每个交数都消失，可以加上一个支撑在该纤维上的有理系数除子。将纤维记为 \(F_{\mathfrak p}=\sum_i m_i C_i\)。上节已证它的支集连通。令
+\[
+       M_{ij}=(C_i\cdot C_j)_{\mathfrak p},
+       \qquad b_i=(\overline D\cdot C_i)_{\mathfrak p}.
+\]
+若 \(\Phi_{\mathfrak p}(D)=\sum_i a_iC_i\) 使 \(\overline D+\Phi_{\mathfrak p}(D)\) 与每个分支的交数都为零，就称它为 \(D\) 在 \(\mathfrak p\) 处的一个\term[chuizhixiuzheng]{垂直修正}[vertical correction]。它的系数须满足 \(Ma=-b\)。\symidx{\(\Phi_{\mathfrak p}(D)\)：次数零除子在有限处的垂直修正}
+
+\ProseParagraphBreak
+
+为什么这组方程相容？对泛纤维上一闭点 \(P\)，其闭包到基底是固有的，且每条纤维有限，故是有限态射。在 \(\mathfrak p\) 处，其坐标代数是秩 \([K(P):K]\) 的无挠模，因而是自由模。模去局部参数，所得 \(k_{\mathfrak p}\)-空间维数就是该秩。按闭点计算此维数，得到 \((\overline P\cdot F_{\mathfrak p})_{\mathfrak p}=[K(P):K]\)。按 \(D\) 中各点的系数求和，便有 \(\sum_i m_i b_i=\deg D=0\)。由\cref{n3:prop:special-fibre-matrix}，对称矩阵 \(M\) 的核恰是重数向量 \(m=(m_i)\) 所张的直线。它的像就是 \(m^\perp\)，所以在 \(\mathbb Q\) 上存在解，两解之差恰好对应有理倍的整条纤维。若约定 \(\sum_i m_i a_i=0\)，便唯一确定一组系数。与泛纤维上另一个次数零除子的水平闭包配对时，所加的整纤维贡献为零，故结果与这个约定无关。
+
+\begin{example}\label{n3:exm:vertical-correction-two-nodes}
+ 设一个约化纤维恰有两个分支 \(C_1,C_2\)，两者恰在两个 \(k_{\mathfrak p}\)-有理点横截相交。则 \((C_1\cdot C_2)_{\mathfrak p}=2\)，整纤维与两分支的交数为零，故两个自交数均为 \(-2\)。设截面 \(P,Q\) 都经过纤维的光滑点，且分别落在 \(C_1,C_2\) 上，取 \(D=P_K-Q_K\)。每条截面与整纤维的交数为一，故 \(b=(1,-1)^{\mathsf T}\)。第一行方程是 \(-2a_1+2a_2=-1\)，第二行与它等价。取 \(a_1+a_2=0\) 时，修正为 \((C_1-C_2)/4\)。若改取 \(a_2=0\)，所得 \(C_1/2\) 比前者多了 \(F_{\mathfrak p}/4\)，两者修正后的除子与每个纤维分支的交数都为零。
+\end{example}

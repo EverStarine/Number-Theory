@@ -1,0 +1,35 @@
+% !TeX root = ../Book3.tex
+% 纲要标题：# 第五编　模曲线与 Galois 表示
+% 纲要位置：数论计划纲要.md，第 3628 行。
+
+\BookPart{模曲线与 Galois 表示}{n3:part:05}
+\BookPartGuide
+
+在椭圆曲线 \(y^2+y=x^3-x^2-10x-20\) 上，逐个代入模二和模三的横坐标，两次都数得四个仿射点。各添一个无穷远点，再从 \(p+1\) 中减去点数，就得到 \(a_2=-2,a_3=-1\)。这两个数也出现在层十一、平凡特征的权二归一化新形式 \(q-2q^2-q^3+\cdots\) 中。对于其他好素数 \(p\)，为什么也可以从模形式的 \(q^p\) 项系数读出点数？
+
+\ProseParagraphBreak
+
+开头的曲线就是 \(X_0(11)\)：先用 \(Y_0(11)\) 参数化带十一阶循环子群的椭圆曲线的同构类，再补上尖点，得到一条亏格一曲线，见\cref{n3:ex:optimal-modular-curve-eleven}。\chapref{n3:ch:20}从循环同源的出发曲线和目标曲线构造 Hecke 对应。它作用在微分上的本征值可从模形式的展开读出；将同一个对应约化到模 \(p\) 的 Jacobi 簇上，又可以用 Frobenius 计算这个值。对 \(\Gamma_0(N)\) 上平凡特征的权二归一化新形式，若系数域是二次域，相应的 \(J_0(N)\) 的商就有二维。\secref{n3:sec:2302}中层二十三的例子把两个共轭本征值合在同一个四次特征多项式里。
+
+\ProseParagraphBreak
+
+若要知道模曲线上的一个特殊点定义在哪个数域，可以从同源转向复乘。\chapref{n3:ch:21}把虚二次序的可逆理想看成复平面中的格。同一个理想类的两个格相差一个非零复数倍，给出同构的复椭圆曲线。在判别式为 \(-23\) 的例子里有三个理想类，因而有三个不同的 \(j\) 值。由复乘主定理可知，在这个例子中，素理想处的算术 Frobenius 按逆理想类置换这些值。这个三元素的置换把第一卷定理--定义~19.7.1 中的 Hilbert 类域 Artin 同构变成了可以核对的例子，详见\secref{n3:sec:2103}。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n3:ch:20}{模曲线与 Hecke 作用}\arrow[r]\arrow[dr] & \BookGuideChapter{n3:ch:21}{复乘与类域} \\
+	\BookGuideChapter*{n3:ch:22}{平展上同调与 Frobenius}\arrow[r] & \BookGuideChapter{n3:ch:23}{模形式的 Galois 表示}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\secref{n3:sec:2102}用模多项式证明复乘 \(j\) 值的整性。\secref{n3:sec:2302}用 \(J_0(N)\) 的本征商构造权二表示，再借平展上同调解释两种 Frobenius 约定如何换算。
+
+\ProseParagraphBreak
+
+开头只在两个小素数处数了点。若想知道一条曲线在同一有限域的各个扩域上有多少点，\chapref{n3:ch:22}把有限域上各次扩域的点数写成几何 Frobenius 各次幂在紧支撑平展上同调上的交错迹。对椭圆曲线，一次上同调上的几何 Frobenius 与协变 Tate 模上的算术 Frobenius 有相同的特征多项式，比较两个公式时须同时换成对偶空间和相反方向的 Frobenius。初读可先沿权二本征商进入\chapref{n3:ch:23}，在 Tate 模上了解怎样凭几乎所有好素数处的迹辨认特征零半单表示。若想把椭圆曲线的点数计算推广到高维簇，再读\secref{n3:sec:2202}的迹公式和\secref{n3:sec:2203}的权。
+
+\input{Part05/Chapter20/Chapter20}
+\input{Part05/Chapter21/Chapter21}
+\input{Part05/Chapter22/Chapter22}
+\input{Part05/Chapter23/Chapter23}

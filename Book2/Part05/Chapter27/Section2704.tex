@@ -1,0 +1,174 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2394 至 2399 行。
+
+\section{半整权模形式}
+\label{n2:sec:2704}
+
+\hyperref[n2:sec:2703]{上一节}用四个一元 \(\theta\) 级数的乘积得到权二模形式。若只研究一个因子，反演公式中的权因子就含有平方根。如果每次换元都取主值平方根，两次换元所得的因子与先把矩阵相乘再取根所得的因子可能相差一个符号。为写出半整权的变换律，先从一元 \(\theta\) 级数的平移和反演公式求出满足复合律的变换因子。
+
+\ProseParagraphBreak
+
+确定变换因子之后，可以问半整权形式的 Fourier 系数是否也满足 Hecke 递推。这里的算子在一次变换中比较下标 \(n\)、\(p^2n\) 和 \(n/p^2\) 处的系数。Shimura 对应将这种递推与整数权形式在 \(p\) 处的递推联系起来。
+
+\subsection{\texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 乘子}
+\label{n2:subsec:2704:01}
+
+设 \(q=e^{2\pi iz}\)，取
+\[
+ \theta(z)=\sum_{m\in\mathbb Z}q^{m^2},\qquad
+ Tz=z+1,\qquad Wz=-1/(4z).
+\]
+因为 \(m^2\) 是整数，所以 \(\theta(Tz)=\theta(z)\)。要算 \(\theta(Wz)\)，在\secref{n2:sec:2702}中 \(G=(2)\) 的反演公式里用 \(4z\) 代替 \(z\)，得到
+\[
+ \theta(Wz)=\frac{\sqrt{-4iz}}{\sqrt2}
+       \bigl(\Theta_0(4z)+\Theta_{1/2}(4z)\bigr)
+       =\sqrt{-2iz}\,\theta(z).
+\]
+这里 \(\Theta_0(4z)\) 的指数是 \((2m)^2\)，\(\Theta_{1/2}(4z)\) 的指数是 \((2m+1)^2\)，两者合在一起恰是 \(\theta(z)\)。平方根在正虚轴上取正实值。
+
+\ProseParagraphBreak
+
+令 \(V=\left(\begin{smallmatrix}1&0\\4&1\end{smallmatrix}\right)\)。由于 \(Vz=WT^{-1}Wz\)，代入两次反演公式可得
+\[
+ \theta(Vz)=\sqrt{-2i(Wz-1)}\,\sqrt{-2iz}\,\theta(z)
+           =\sqrt{4z+1}\,\theta(z).
+\]
+事实上前两个根号的乘积平方后为 \(4z+1\)。在 \(z=iy,\ y>0\) 处，第一个被开方数为 \(1/(2y)+2i\)，第二个为 \(2y\)，所以乘积等于主值平方根；由全纯性，等式在上半平面处处成立。
+
+\ProseParagraphBreak
+
+由\cref{n2:cor:2702:four}证明中的消元计算，\(T,V,-I\) 生成 \(\Gamma_0(4)\)。又因 \(-I\) 固定上半平面的每一点，其变换因子取 \(1\)。
+
+\ProseParagraphBreak
+
+对 \(\gamma\in\Gamma_0(4)\)，根据上述生成元的变换公式逐次换元，记相乘得到的因子为 \(J(\gamma,z)\)，使得 \(\theta(\gamma z)=J(\gamma,z)\theta(z)\)。每个因子都全纯且处处非零。即使把同一矩阵写成不同的生成元乘积，在 \(\theta(z)\ne0\) 处，两个因子都等于 \(\theta(\gamma z)/\theta(z)\)。因为 \(\theta\) 不恒为零，全纯函数的唯一性使它们处处相等。逆元的因子由 \(\theta(z)=J(\gamma,\gamma^{-1}z)\theta(\gamma^{-1}z)\) 得到。对 \(\theta(\gamma_1(\gamma_2z))\) 连用两次变换律，就得到下列第一式。第二式给出变换因子的平方。
+\begin{equation}\label{n2:eq:2704:mult}
+ J(\gamma_1\gamma_2,z)=J(\gamma_1,\gamma_2z)J(\gamma_2,z),\qquad
+ J(\gamma,z)^2=\chi_{-4}(d)(cz+d).
+\end{equation}
+第二式中 \((c,d)\) 为 \(\gamma\) 的底行，\(\chi_{-4}\) 是模四的非平凡特征。在 \(T,V\) 上，平方后分别得到 \(1,4z+1\)；在 \(-I\) 上得到 \(1=\chi_{-4}(-1)(-1)\)。由于 \(\Gamma_0(4)\) 中两个矩阵之积的右下元模四等于各自右下元之积，且分母 \(cz+d\) 满足第一式那样的复合律，第二式便对整个群成立。这样在所选平方根上补以常数因子，使整个因子满足第一式的做法，就给出了一个\term[chengzixitong]{乘子系统}[multiplier system]。
+
+\ProseParagraphBreak
+
+以下固定整数 \(k\ge2\)。在上半平面全纯、在各尖点全纯且满足
+\[
+ g(\gamma z)=J(\gamma,z)^{2k+1}g(z)\qquad(\gamma\in\Gamma_0(4))
+\]
+的函数，称为采用上述 \(\theta\) 乘子的权 \(k+\tfrac12\) 模形式。这里取平凡的附加特征。
+
+\ProseParagraphBreak
+
+怎样检验尖点处的全纯性？对尖点 \(A\infty\)，取 \(A\in\operatorname{SL}_2(\mathbb Z)\)，底行为 \((c,d)\)，选全纯平方根 \(\phi_A(z)^2=cz+d\)。令
+\[
+ g_A(z)=\phi_A(z)^{-(2k+1)}g(Az).
+\]
+若尖点宽度为 \(u\)，则 \(\gamma=AT^uA^{-1}\in\Gamma_0(4)\)。由 \(AT^u=\gamma A\) 及式~\eqref{n2:eq:2704:mult}，
+\[
+ g_A(z+u)=\left(\frac{J(\gamma,Az)\phi_A(z)}{\phi_A(z+u)}\right)^{2k+1}g_A(z).
+\]
+括号内的商平方后等于 \(\chi_{-4}(d_\gamma)\)，其中 \(d_\gamma\) 是 \(\gamma\) 的右下元。因此 \(g_A(z+u)\) 与 \(g_A(z)\) 之间的乘子是一个四次单位根，写成 \(e^{2\pi i\alpha}\)，其中 \(0\le\alpha<1\)。将 \(g_A(z)\) 乘以 \(e^{-2\pi i\alpha z/u}\) 后便有周期 \(u\)，故
+\[
+ g_A(z)=\sum_{n\in\mathbb Z} b_n e^{2\pi i(n+\alpha)z/u}.
+\]
+尖点处全纯要求 \(n+\alpha<0\) 时 \(b_n=0\)，尖点形式还要求 \(n+\alpha=0\) 时 \(b_n=0\)。改变平方根的选取只使 \(g_A\) 变号，因而不影响这两个条件。
+
+\ProseParagraphBreak
+
+例如在尖点 \(1/2\) 处可取 \(A=\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)\)。此时 \(ATA^{-1}=\left(\begin{smallmatrix}-1&1\\-4&3\end{smallmatrix}\right)\in\Gamma_0(4)\)，故 \(u=1\)。因为 \(\chi_{-4}(3)=-1\)，平移乘子的平方为 \(-1\)，展开中不可能有常数项。
+
+\subsection{亚辛群}
+\label{n2:subsec:2704:02}
+
+在整个模群中，若仅对每个 \(cz+d\) 取主值平方根，这些根未必按矩阵乘法复合。可以把平方根的选择也当作群元素的一部分。令 \(\gamma\in\operatorname{SL}_2(\mathbb R)\)，底行为 \((c,d)\)。将 \(\gamma\) 与一个满足 \(\phi(z)^2=cz+d\) 的全纯函数 \(\phi\) 记成一对 \((\gamma,\phi)\)，规定
+\[
+ (\gamma,\phi)(\gamma',\phi')
+   =\bigl(\gamma\gamma',\,\phi(\gamma'z)\phi'(z)\bigr).
+\]
+分母 \(cz+d\) 的乘法律说明新函数确实平方为乘积矩阵的分母，结合律则由函数代入的结合律得到。单位元是 \((I,1)\)，逆元的第二分量为 \(1/\phi(\gamma^{-1}z)\)。上半平面单连通，且 \(cz+d\) 在其上没有零点，故每一矩阵恰有两个提升。忘掉第二分量的映射以 \((I,\pm1)\) 为核，核在中心。这个双覆盖群称为\term[yaxinqun]{亚辛群}[metaplectic group]，记作 \(\operatorname{Mp}_2(\mathbb R)\)。
+
+\ProseParagraphBreak
+
+用 \(S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\) 可以看出无法为模群的每个元素选定一个提升并使这种选取保持乘法。取 \(\widetilde S=(S,\sqrt z)\)，则 \(\sqrt{-1/z}\sqrt z=i\)：平方为 \(-1\)，在 \(z=i\) 代入就能确定符号。因此 \(\widetilde S^2=(-I,i)\)，\(\widetilde S^4=(I,-1)\)。换另一个提升也有同样的四次幂，而在模群中 \(S^4=I\)。
+
+\ProseParagraphBreak
+
+在双覆盖上作斜杠作用时，让 \((\gamma,\phi)\) 把 \(g(z)\) 换为 \(\phi(z)^{-(2k+1)}g(\gamma z)\)。核元 \((I,-1)\) 将 \(g\) 换成 \(-g\)。在 \(\Gamma_0(4)\) 的原像上，式~\eqref{n2:eq:2704:mult} 表明 \(J(\gamma,z)/\phi(z)\) 的平方是常数 \(\chi_{-4}(d)\)，因而该商也不随 \(z\) 改变。乘法律使这个商成为原像上的特征，且它在 \((I,-1)\) 上取值 \(-1\)。用这个特征的 \(2k+1\) 次幂记录斜杠作用所添的标量，就恢复了上面的 \(\theta\) 变换律。
+
+\subsection{半整权 Hecke 算子的系数公式}
+\label{n2:subsec:2704:03}
+
+后面要与层一的整数权尖点形式作比较。为此取层四权 \(k+\tfrac12\) 的\term[zhengzikongjian]{正子空间}[plus space] \(S^+_{k+1/2}(4)\)：它由\hyperref[n2:subsec:2704:01]{本节开头}所用乘子下的尖点形式 \(g(z)=\sum_{n\ge1}c(n)q^n\) 组成，并要求只有在 \((-1)^kn\equiv0,1\bmod4\) 时 \(c(n)\) 才可非零。以下只在奇素数 \(p\) 处写 Hecke 算子。先在 Fourier 展开上定义 \(T(p^2)\)。按算术规范，\(T(p^2)g\) 在 \(q^n\) 处的系数为
+\begin{equation}\label{n2:eq:2704:hecke}
+ c(p^2n)+p^{k-1}\left(\frac{(-1)^kn}{p}\right)c(n)
+                  +p^{2k-1}c(n/p^2).
+\end{equation}
+当 \(p^2\nmid n\) 时末项取零，\(p\mid n\) 时中间的 Legendre 符号取零。\hyperref[n2:subsec:2704:04]{下小节}将用对应形式的系数关系核实这个算子确实把正子空间送到自身。
+
+\ProseParagraphBreak
+
+可以直接在展开上实现这三项。对 \(g((z+b)/p^2)\) 在 \(b\bmod p^2\) 上取平均，就抽出了下标为 \(p^2n\) 的项。对 \(g(z+b/p)\) 按 \(\left(\frac bp\right)\) 加权求和，再除以模 \(p\) 二次特征的 Gauss 和，依式~\eqref{n2:eq:primitive-gauss-all-frequencies}，第 \(n\) 项便多出 \(\left(\frac np\right)\)。将除过 Gauss 和的结果乘以 \(p^{k-1}\left(\frac{(-1)^k}{p}\right)\)，再添上 \(p^{2k-1}g(p^2z)\)，正好得到式~\eqref{n2:eq:2704:hecke}。这三项的和只在下标 \(n,p^2n,n/p^2\) 之间取系数，因此保持下标的平方类；又因 \(p^2\equiv1\bmod4\)，它们也保持正子空间规定的下标同余条件。
+
+\subsection{Shimura 对应}
+\label{n2:subsec:2704:04}
+
+算子 \(T(p^2)\) 留在同一个平方类内，整数权形式的算子 \(T_p\) 则给出素数幂处的递推。要说明两者为何有相同的本征值，这里采用\term[Shimuraduiying]{Shimura 对应}[Shimura correspondence]在层四正子空间上的版本。对于 \(k\ge2\)，\(S^+_{k+1/2}(4)\) 分解成若干条直线的直和，这些直线与 \(S_{2k}(\mathrm{SL}_2(\mathbb Z))\) 的归一化 Hecke 本征形式一一对应。下面用这个对应给出的系数关系，验证每条直线都是各个 \(T(p^2)\) 的本征直线。若 \(g\) 的直线对应于 \(f=\sum_{n\ge1}a(n)q^n\)，\(a(1)=1\)，则对满足 \((-1)^kD>0\) 的每个基本判别式 \(D\)，有
+\begin{equation}\label{n2:eq:2704:shimura}
+ c(|D|m^2)=c(|D|)\sum_{d\mid m}\mu(d)\chi_D(d)d^{k-1}a(m/d)
+ \qquad(m\ge1).
+\end{equation}
+这里基本判别式指二次数域的判别式，另允许 \(D=1\)。相应的本原二次特征用 Kronecker 符号写作 \(\chi_D(n)=\left(\frac Dn\right)\)，并约定 \(\chi_1=1\)。这个对应及其系数公式取自\cite[第~176--177~页，式~(1)、(2)]{Kohnen-Zagier-Central-Values}。将 \(g\) 乘以非零常数，公式两边就乘上同一个常数。若 \(c(|D|)=0\)，则这一平方类中的系数全部为零。
+
+\ProseParagraphBreak
+
+从这个结论可逐项验证 \(T(p^2)g=a(p)g\)。每个许可的正下标都唯一写成 \(|D|m^2\)：将带号整数 \((-1)^kn\) 写成无平方整数 \(d_0\) 乘以一个平方；若 \(d_0\equiv1\bmod4\) 便取 \(D=d_0\)，否则由下标同余条件可从平方中取出 \(4\)，令 \(D=4d_0\)。
+
+\ProseParagraphBreak
+
+固定奇素数 \(p\)，在式~\eqref{n2:eq:2704:shimura} 的约数和中，\(\mu(d)\chi_D(d)d^{k-1}\) 与 \(a(n)\) 都有互素乘法性。所以写 \(m=p^eu,\ (u,p)=1\) 后，与 \(u\) 有关的因子可以提出，\(p\) 处的因子是
+\[
+ b_0=1,\qquad b_e=a(p^e)-\chi_D(p)p^{k-1}a(p^{e-1})\quad(e\ge1).
+\]
+当 \(e=0\) 时，\(\left(\frac{(-1)^kn}{p}\right)=\chi_D(p)\)，而基本判别式不能被奇素数的平方整除。因此式~\eqref{n2:eq:2704:hecke} 在 \(p\) 处只取 \(b_1+\chi_D(p)p^{k-1}=a(p)\)。当 \(e\ge1\) 时，中间项为零。由整数权 \(2k\) 的递推
+\(a(p^{e+1})=a(p)a(p^e)-p^{2k-1}a(p^{e-1})\)，有 \(b_{e+1}+p^{2k-1}b_{e-1}=a(p)b_e\)；在 \(e=1\) 时直接代入 \(b_0=1\) 也得到同式。添回 \(u\) 处的因子和 \(c(|D|)\) 即得本征方程。因上述直线张成正子空间，式~\eqref{n2:eq:2704:hecke} 也确实保持整个空间。
+
+\ProseParagraphBreak
+
+同一平方类的系数可以由式~\eqref{n2:eq:2704:shimura} 递推；要联系不同基本判别式，还需要中心值定理。以下使用 Waldspurger 型公式在原始层一的精确版本。\footnote{让-卢·瓦尔德斯普格（Jean-Loup Waldspurger，1953 年生）建立了半整权模形式 Fourier 系数与二次扭曲中心值的关系。}
+\begin{theorem}[Kohnen--Zagier]\label{n2:thm:2704:waldspurger}
+ 设 \(k\ge2\)，\(f\) 是全模群上权 \(2k\) 的归一化尖点本征形式，\(0\ne g\in S^+_{k+1/2}(4)\) 在上述对应中属于 \(f\) 的本征直线。令 \(D\) 为满足 \((-1)^kD>0\) 的基本判别式，\(L(f_{\chi_D},s)\) 取\secref{n2:sec:2602}的算术规范。用 \(\|h\|_M^2=\int_{\Gamma_0(M)\backslash\mathbb H}|h(z)|^2y^{\mathrm{wt}(h)}\,\mathrm dx\,\mathrm dy/y^2\) 记未除群指数的 Petersson 范数平方。则
+ \begin{equation}\label{n2:eq:2704:central}
+  \frac{6|c(|D|)|^2}{\|g\|_4^2}
+  =\frac{(k-1)!}{\pi^k}|D|^{k-1/2}
+                 \frac{L(f_{\chi_D},k)}{\|f\|_1^2}.
+ \end{equation}
+\end{theorem}
+该定理引自\cite[第~177~页定理~1]{Kohnen-Zagier-Central-Values}。原文将层四的内积除以指数 \([\mathrm{SL}_2(\mathbb Z):\Gamma_0(4)]=6\)，所以在本书的积分约定下左边要乘 \(6\)。取系数的模平方后，将 \(g\) 乘以任意非零复数，等式仍然成立。
+
+\ProseParagraphBreak
+
+判别式的符号条件也可以从函数方程看出。层一形式的根数为 \(i^{2k}=(-1)^k\)，二次特征的 Gauss 和平方为 \(\chi_D(-1)|D|\)。由\cref{n2:prop:2602:twist}，扭曲的根数是 \((-1)^k\operatorname{sgn}(D)\)。在层一，各 \(T_p\) 都自伴，故 \(f\) 的各项系数都是实数。二次扭曲的系数也都是实数。因此若 \((-1)^kD<0\)，扭曲的函数方程在中心处给出 \(L(f_{\chi_D},k)=0\)。在更高原始层，还须指定层的素因子处的局部条件和相应的因子。
+
+\begin{example}\label{n2:exm:2704:delta}
+ 取 \(f=\Delta\)，则 \(k=6\)。由\secref{n2:sec:2405}知 \(S_{12}=\mathbb C\Delta\)，对应的正子空间也只有一维。为算出其中的系数，令 \(H(z)=E_4(4z)\)，记 \(D_q=q\,\mathrm d/\mathrm dq\)。取
+ \[
+  g=\tfrac12 H D_q\theta-\tfrac1{16}\theta D_qH .
+ \]
+ 这个构造见\cite[第~177~页，定理~1 后的算例]{Kohnen-Zagier-Central-Values}，这里 \(E_4\) 的常数项为一。用 \(D_q=(2\pi i)^{-1}\mathrm d/\mathrm dz\)，先看求导如何改变变换因子。对 \(\gamma\in\operatorname{SL}_2(\mathbb Z)\)，写 \(j=cz+d\)，用 \(j\) 的同一个全纯平方根定义 \(F|_w\gamma=j^{-w}F(\gamma z)\)。对权 \(w=1/2\) 或 \(4\) 求导，链式法则给出
+ \[
+  (D_qF)|_{w+2}\gamma
+     =D_q(F|_w\gamma)+\frac{wc}{2\pi i\,j}(F|_w\gamma).
+ \]
+ 因 \(\tfrac12\cdot\tfrac12=\tfrac1{16}\cdot4\)，代入 \(g\) 后两份附加项相消。也就是说，先对 \(g\) 作权 \(13/2\) 的斜杠作用，等于先分别换元得到 \(H|_4\gamma,\theta|_{1/2}\gamma\)，再取同样的导数组合。在 \(\Gamma_0(4)\) 上，\(H|_4\gamma=H\)，而 \(\theta|_{1/2}\gamma=(J(\gamma,z)/\sqrt j)\theta\)，其中这个商为常数。于是 \(g(\gamma z)=j^6J(\gamma,z)g(z)=J(\gamma,z)^{13}g(z)\)，最后一步用 \(J^4=j^2\)。
+
+ 为检验各尖点，取将 \(\infty\) 送到该尖点的 \(\gamma\)。像检验升层形式时那样，有理伸缩保持高处展开的有界性，故 \(H|_4\gamma\) 的尖点展开没有负频率。对 \(\theta\)，把 \(\gamma\) 写成 \(S,T\) 的乘积，再用\cref{n2:thm:2702:theta}。逐次换元所乘的平方根因子，平方后等于 \(j\) 乘一个常数。这是 \(cz+d\) 的复合公式与反演中的常因子 \(-i\) 共同给出的。故乘积与 \(\sqrt j\) 的比是常数。因此 \(\theta|_{1/2}\gamma\) 是两个陪集级数的常系数线性组合，也没有负频率。对这些展开求导时，常数项消失，只剩正频率。导数组合中每项都有一个导数，故 \(g\) 在每个尖点消失。最后，\(H\) 的下标是四的倍数，\(\theta\) 的下标是平方，因而 \(g\) 只含下标为 \(0,1\bmod4\) 的项。
+
+ 为比较 \(\Delta\) 的两个扭曲中心值，只须取出 \(g\) 在下标 \(1,5\) 处的系数。另取下标 \(9\) 处的系数，可以核对 \(T(9)\) 的本征值。将 \(H=1+240q^4+2160q^8+\cdots\) 和 \(\theta=1+2q+2q^4+2q^9+\cdots\) 代入 \(g\) 的定义，得到 \(c(1)=1,\ c(5)=240-120=120\)，
+ \[
+ c(9)=\tfrac12(18+2160\cdot2)-\tfrac1{16}(2\cdot8\cdot2160)=9 .
+ \]
+ 已有 \(c(1)\ne0\)，故这个 \(g\) 张成了对应于 \(\Delta\) 的本征直线。取 \(p=3\)，式~\eqref{n2:eq:2704:hecke} 的一次项系数为 \(9+3^5=252=\tau(3)\)。最后把式~\eqref{n2:eq:2704:central} 分别用于 \(D=5,1\)。两式相除，两个范数都约去。由 \(c(1)\ne0\) 知 \(L(\Delta,6)>0\)，并得
+ \[
+  \frac{L(\Delta_{\chi_5},6)}{L(\Delta,6)}
+       =\frac{120^2}{5^{11/2}} .
+ \]
+\end{example}

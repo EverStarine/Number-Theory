@@ -1,0 +1,108 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 18.3 解析类数公式
+% 纲要位置：数论计划纲要.md，第 905 行。
+
+\section{解析类数公式}
+\label{n1:sec:1803}
+
+\hyperref[n1:sec:1802]{上一节}算出，每个理想类的部分 \(\zeta\) 函数在 \(1\) 处都有同一个留数。将这些留数相加，就得到普通类数乘以一个常数。在这个常数的公式中，理想格的余体积和单位根的数目已经确定，还要计算的是选取生成元所用区域的体积。
+
+\ProseParagraphBreak
+
+在虚二次域中，只有一个复位置，范数不超过 \(1\) 就意味着复绝对值不超过 \(1\)，所以计数区域 \(\mathcal D\) 的体积是圆盘面积 \(\pi\)。有多个无穷位置时，即使固定绝对范数，各嵌入值的大小仍能变化，允许的组合由单位对数格的基本域决定。把实坐标的符号和复坐标的辐角先积掉，再对绝对范数及各坐标的相对大小积分，就能逐项算出这个常数。
+
+% 纲要位置：数论计划纲要.md，第 907 行。
+\subsection{留数常数的逐项计算}
+\label{n1:subsec:1803:01}
+
+设 \(m=r_1+r_2,\ n=r_1+2r_2\)，继续用式~\eqref{n1:eq:unit-sector-coordinates}中的 \((y_i),\tau,h\)。在实轴两边分别作代换 \(y_i=\log |x_i|\)，合起来有长度元 \(2e^{y_i}\,\mathrm{d}y_i\)。在复平面写 \(z=re^{i\theta}\)，取 \(y_i=2\log r\)。因为
+\[
+	r\,\mathrm{d}r\,\mathrm{d}\theta=\tfrac12 e^{y_i}\,\mathrm{d}y_i\,\mathrm{d}\theta ,
+\]
+角度从 \(0\) 积到 \(2\pi\) 给出 \(\pi e^{y_i}\,\mathrm{d}y_i\)。把所有位置相乘，积分的密度变为 \(2^{r_1}\pi^{r_2}e^\tau\,\mathrm{d}y_1\cdots\mathrm{d}y_m\)。
+
+\ProseParagraphBreak
+
+在 \(H\) 中用前 \(m-1\) 个坐标 \(h_1,\ldots,h_{m-1}\) 表示 \(h\)。从 \((y_1,\ldots,y_m)\) 改到 \((y_1,\ldots,y_{m-1},\tau)\) 的 Jacobian 为 \(1\)，因为 \(\tau=\sum_i y_i\)。再从前 \(m-1\) 个坐标各减去 \(d_i\tau/n\)，行列式仍为 \(1\)。因此在区域 \(\mathcal D\) 上，只需让 \(-\infty<\tau\le0\)，并在删行坐标下对 \(F\) 积分。由调节子的定义式~\eqref{n1:eq:unit-regulator}，后一个积分的体积为 \(R_K\)。于是
+\begin{equation}\label{n1:eq:unit-sector-volume}
+	\operatorname{vol}(\mathcal D)
+	=2^{r_1}\pi^{r_2}\,R_K\int_{-\infty}^0 e^\tau\,\mathrm{d}\tau
+	=2^{r_1}\pi^{r_2}R_K .
+\end{equation}
+
+\begin{theorem}[解析类数公式]\label{n1:thm:analytic-class-number-formula}
+	设 \(K\) 为次数 \(n\)、签名 \((r_1,r_2)\) 的数域，\(d_K,h_K,R_K,w_K\) 依次表示域判别式、普通类数、调节子和单位根个数。Dedekind \(\zeta\) 函数 \(\zeta_K\) 在 \(\operatorname{Re}s>1-1/n\) 有亚纯延拓，其中唯一的极点是 \(s=1\) 处的单极点，且
+	\begin{equation}\label{n1:eq:analytic-class-number-formula}
+		\operatorname*{Res}_{s=1}\zeta_K(s)
+		=\frac{2^{r_1}(2\pi)^{r_2}h_KR_K}{w_K\sqrt{|d_K|}} .
+	\end{equation}
+	\termidx[jiexileishugongshi]{解析类数公式}\foreignidx{analytic class number formula}
+\end{theorem}
+\begin{proof}
+	由\cref{n1:cor:partial-zeta-residue}，对 \(h_K\) 个普通理想类的部分 \(\zeta\) 函数求和，所得函数在所述半平面内只有一个单极点，留数为 \(h_Kc_K\)。在\cref{n1:thm:ideal-class-counting}的 \(c_K\) 中代入式~\eqref{n1:eq:unit-sector-volume}，分母的理想格因子 \(2^{-r_2}\) 与分子 \(\pi^{r_2}\) 合为 \((2\pi)^{r_2}\)，得到公式。相同规范化下的留数也见\cite[第~V~章定理~2.4(a)]{Milne-CFT}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 908 行。
+\subsection{调节子与复位置的归一化}
+\label{n1:subsec:1803:02}
+
+上面把 \(h_m\) 省略，用其余 \(m-1\) 个坐标计算 \(F\) 的体积，所以得到 \(R_K\)。若使用超平面 \(H\) 自身的欧氏面积，补回 \(h_m=-\sum_{i<m}h_i\) 时，面积元变为原来的 \(\sqrt m\) 倍（\cref{n1:prop:unit-regulator-index}）。同时，\((1,\ldots,1)/\sqrt m\) 是 \(H\) 的单位法向量，相邻的 \(\sum_i y_i=\tau\) 与 \(\sum_i y_i=\tau+\mathrm{d}\tau\) 两个超平面只相距 \(\mathrm{d}\tau/\sqrt m\)。面积与厚度相乘，仍然给出 \(R_K\,\mathrm{d}\tau\)。
+
+\ProseParagraphBreak
+
+复位置的权数则可以从测度的另一种选择来核对。若把每个复平面的面积都改成 \(2\,\mathrm{d}(\operatorname{Re}z)\,\mathrm{d}(\operatorname{Im}z)\)，式~\eqref{n1:eq:unit-sector-volume}中的体积与理想格的余体积都变为原来的 \(2^{r_2}\) 倍。因而格点主项保持不变。在\chapref{n1:ch:06}所用的普通面积下，\(\pi\) 来自对单个复平面积分，另外的 \(2\) 来自域判别式与理想格余体积之间的换算。若单位秩为零，基本平行多面体的删行体积按空行列式取 \(1\)。例如对 \(\mathbb Q\)，式~\eqref{n1:eq:analytic-class-number-formula}给出 \(2/2=1\)，恰是 \(\zeta(s)\) 的留数。
+
+% 纲要位置：数论计划纲要.md，第 909 行。
+\subsection{二次域的类数公式}
+\label{n1:subsec:1803:03}
+
+令 \(D\) 为二次域 \(K\) 的判别式。在正整数 \(a\) 上定义 \(\chi_D(a)=\bigl(\frac{D}{a}\bigr)\)，右侧取 Kronecker 符号，若 \(\gcd(a,D)>1\)，则 \(\chi_D(a)=0\)。先证 \(\chi_D\) 在模 \(|D|\) 的单位群上是非平凡乘法特征。对每个奇素数 \(p\mid D\)，置 \(p^*=(-1)^{(p-1)/2}p\)。二次域的判别式公式（\cref{n1:thm:quadratic-integers}）说明，把 \(D\) 除以这些 \(p^*\) 的乘积，剩余因子属于 \(\{1,-4,8,-8\}\)：奇判别式和每个 \(p^*\) 都模 \(4\) 余 \(1\)；偶判别式写成 \(4d\)，其中 \(|d|\) 无平方。依 \(d\) 模 \(4\) 余 \(3\) 或 \(2\) 分别得到 \(-4\) 或 \(\pm8\)。
+
+\ProseParagraphBreak
+
+由\cref{n1:thm:quadratic-reciprocity}及其补充律，\(\bigl(\frac{p^*}{a}\bigr)=\bigl(\frac{a}{p}\bigr)\)；对偶分母也成立，因为在 \(a=2\) 时两边同由 \(p\bmod8\) 决定，再用乘法性即可。对因子 \(-4,8,-8\)，在奇剩余类上取值 \(1\) 的条件依次是 \(a\equiv1\bmod4\)，\(a\equiv1,7\bmod8\)，\(a\equiv1,3\bmod8\)，其余的单位类上取值 \(-1\)。略去等于 \(1\) 的判别式因子，其余因子给出关于互素模数的非平凡特征。由中国剩余定理可以只让其中一个因子取值 \(-1\)，其余取 \(1\)。故 \(\chi_D\) 以 \(|D|\) 为周期，且取到 \(-1\)。用一个取值为 \(-1\) 的单位类置换全体剩余类，可知一个完整周期的特征值之和为零。
+
+\begin{corollary}\label{n1:cor:quadratic-class-number-formula}
+	设二次域 \(K\) 的判别式为 \(D\)。当 \(\operatorname{Re}s>0\) 时，令 \(L(s,\chi_D)=\sum_{a\ge1}\chi_D(a)a^{-s}\)。当 \(\operatorname{Re}s>1\) 时，有 \(\zeta_K(s)=\zeta(s)L(s,\chi_D)\)。在 \(s=1\) 处，
+	\[
+		L(1,\chi_D)=
+		\begin{cases}
+			\displaystyle\frac{2\pi h_K}{w_K\sqrt{|D|}}, & D<0,\\[5pt]
+			\displaystyle\frac{2h_K\log\varepsilon}{\sqrt D}, & D>0,
+		\end{cases}
+	\]
+	其中在实二次情形取一个实嵌入，并取在该嵌入下大于 \(1\) 的基本单位 \(\varepsilon\)。
+\end{corollary}
+\begin{proof}
+	令 \(u=p^{-s}\)。据\cref{n1:thm:kronecker-quadratic-splitting}，当 \(\chi_D(p)=1,-1,0\) 时，\(\zeta_K\) 的 \(p\) 因子依次为 \((1-u)^{-2}\)、\((1-u^2)^{-1}\)、\((1-u)^{-1}\)。三者都等于 \((1-u)^{-1}(1-\chi_D(p)u)^{-1}\)。这也包括 \(p=2\) 和所有分歧素数。在绝对收敛域内逐素数相乘便得分解。
+
+	由于每个完整周期的和为零，\(\sum_{a\le x}\chi_D(a)\) 有界。把这个部分和代入式~\eqref{n1:eq:dirichlet-partial-summation}，在 \(\operatorname{Re}s\ge\eta>0\) 的任一紧集上，端点项和从 \(X\) 起的积分尾项都是 \(O(X^{-\eta})\)。故 \(L(s,\chi_D)\) 的级数在 \(\operatorname{Re}s>0\) 上局部一致收敛，特别是在 \(s=1\) 可直接取级数值。因此由 \(\operatorname*{Res}_{s=1}\zeta(s)=1\)，有 \(L(1,\chi_D)=\operatorname*{Res}_{s=1}\zeta_K(s)\)。虚二次域的单位秩为零，\(R_K=1\)；实二次域的 \(w_K=2,\ R_K=\log\varepsilon\)。分别代入式~\eqref{n1:eq:analytic-class-number-formula}即得两式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 910 行。
+\subsection{二次特征的 \texorpdfstring{\(L(1,\chi)\)}{\detokenize{L(1,}\NumberTheoryPdfChi{}\detokenize{)}} 算例}
+\label{n1:subsec:1803:04}
+
+\begin{example}\label{n1:exm:quadratic-l-one-gaussian}
+	对 \(K=\mathbb Q(i)\)，有 \(D=-4,\ h_K=1,\ w_K=4\)。公式给出 \(L(1,\chi_{-4})=\pi/4\)。直接按奇正整数模 \(4\) 的剩余类交错求和，也有
+	\[
+		L(1,\chi_{-4})=1-\tfrac13+\tfrac15-\tfrac17+\cdots
+		=\int_0^1\frac{\mathrm{d}x}{1+x^2}=\frac{\pi}{4}.
+	\]
+	确实，将 \(1/(1+x^2)\) 展开到 \(x^{2M}\) 后，余项的积分绝对值至多为 \(1/(2M+3)\)。这里四个单位都必须计入；若只按正负辨认生成元，就会使留数多一倍。
+\end{example}
+
+\begin{example}\label{n1:exm:quadratic-l-one-five}
+	对 \(K=\mathbb Q(\sqrt5)\)，域判别式为 \(5\)，Minkowski 界 \(\sqrt5/2<2\) 说明每个类都有范数 \(1\) 的代表，故 \(h_K=1\)。由\cref{n1:exm:fundamental-unit-five}，基本单位是 \(\varepsilon=(1+\sqrt5)/2\)，范数为 \(-1\)。因此 \(L(1,\chi_5)=2\log\varepsilon/\sqrt5\)。
+
+	这个实对数也能直接从级数中算出。模 \(5\) 的四个非零剩余类 \(1,2,3,4\) 的特征值依次为 \(1,-1,-1,1\)。将每五项分为一组，并以 \(1/a=\int_0^1 x^{a-1}\,\mathrm{d}x\) 代入。第一组的被积式为 \(1-x-x^2+x^3=(1-x)(1-x^2)\)。以后每一组多乘一个 \(x^5\)。将前 \(M\) 组相加，几何级数的分母 \(1-x^5\) 与分子约去 \(1-x\)，便得
+	\[
+		\int_0^1(1-x^{5M})
+		  \frac{1-x^2}{x^4+x^3+x^2+x+1}\,\mathrm{d}x .
+	\]
+	上式中的分式在 \([0,1]\) 上有界，含 \(x^{5M}\) 的积分趋于零。写 \(\varepsilon'=(1-\sqrt5)/2\)，分母分解为 \((x^2+\varepsilon x+1)(x^2+\varepsilon' x+1)\)。直接微分可知，此分式的一个原函数为
+	\[
+		\frac{1}{\sqrt5}\log\frac{x^2+\varepsilon x+1}{x^2+\varepsilon' x+1}.
+	\]
+	在 \(0,1\) 处相减，利用 \((2+\varepsilon)/(2+\varepsilon')=\varepsilon^2\)，恰得 \(2\log\varepsilon/\sqrt5\)。此处的调节子按全单位群计算。若改用范数一单位群，其自由部分由 \(\varepsilon^2\) 生成，对数格的基本域会扩大一倍。相应地，每个全单位轨道会在新的基本域中出现两次，计数时也要除以这个额外的重数。
+\end{example}

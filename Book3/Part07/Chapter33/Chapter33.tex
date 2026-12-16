@@ -1,0 +1,122 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第33章*　动机 \(L\) 函数的特殊值
+
+\OptionalChapter{动机 \texorpdfstring{\(L\)}{\detokenize{L}} 函数的特殊值}{n3:ch:33}
+\BookChapterNumber{n3:ch:33}
+
+\begin{chapterabstract}
+为什么有些特殊值除以圆周率的适当幂便是有理数，而有些首项却含有单位的对数或有理点的高度？沿闭链积分可以比较 Betti 与 de Rham 两种上同调的有理结构；在好素数处数点，则可以读出与平展实现有关的 Frobenius 信息。由 Hodge 型和复共轭的作用，可判定哪些整数是临界点。在非零临界值处考察 Deligne 周期；若值为零，则转而研究消失阶和首个非零系数中的调节子。本章用数域和椭圆曲线说明怎样计算这些量，以及要确定首项中的有理因子还需知道哪些整系数数据。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从积分矩阵计算对偶与 Tate 扭曲的比较矩阵，区分纯上同调与混合扩张。
+ \item 根据 Hodge 类型和复共轭的作用判定临界整数，在坏素数处计算带单值的局部因子。
+ \item 用椭圆曲线的实周期计算 Deligne 周期，比较单位格与有理点群换基对调节子的影响。
+ \item 从数域 \(\zeta\) 函数的函数方程求负整数处的消失阶，说明整系数首项中的有限群与局部指数。
+\end{itemize}
+\end{learninggoals}
+
+\hyperref[n3:ch:32]{上一章}算出导子为 \(37\) 的椭圆曲线有 \(L(E,1)=0\) 和 \(L'(E,1)>0\)。要解释这个一阶导数，BSD 首项猜想用到了实周期、生成元的高度和有限的算术因子。换一个例子，实二次域的 Dedekind \(\zeta\) 函数在零处也有简单零点，导数中却出现了基本单位的对数。两种首项都要从算术群里选生成元，这些生成元会怎样影响公式？
+
+\ProseParagraphBreak
+
+取基本单位的平方，单位的对数加倍。取椭圆曲线生成元的二倍点，典范高度则变为四倍。要从这些计算恢复原来的首项，必须知道所选元素在自由群中生成的子群指数。周期另有一种来源：对椭圆曲线沿闭路积分，得到的矩阵用来比较上同调的两种有理结构。本章先从这个积分矩阵算起，再把周期和调节子分别放回复 \(L\) 函数的公式中。
+
+\ProseParagraphBreak
+
+\secref{n3:sec:3301}从椭圆曲线的一次上同调构造周期矩阵，\secref{n3:sec:3302}借助实位置的 \(\Gamma\) 因子找出可以与周期比较的整数。\secref{n3:sec:3303}用第一卷定理--定义~7.5.4 的单位定理与\secref{n3:sec:3201}的高度配对比较两个调节子。\secref{n3:sec:3304}用第二卷定理~6.6.2 在平凡特征下的函数方程计算数域 \(\zeta\) 函数的消失阶，再考察相应的高阶 \(K\) 群。
+
+\input{Part07/Chapter33/Section3301}
+\input{Part07/Chapter33/Section3302}
+\input{Part07/Chapter33/Section3303}
+\input{Part07/Chapter33/Section3304}
+
+\begin{chaptersummary}
+周期先可以用积分实际计算。对椭圆曲线的一次上同调，把微分沿一组闭路分别积分，就得到从 de Rham 到 Betti 的比较矩阵。把反向比较限制到复共轭的特征子空间，再对 Hodge 滤过取商，便能用行列式求 Deligne 周期。换有理基只改变一个非零有理倍数。数域的单位调节子和椭圆曲线的高度调节子则用相应自由群的一组整基计算。对数域在负整数处的首项，函数方程先确定消失阶，高阶调节子再把首项确定到一个非零有理倍数；在已证的整系数公式中，有限 \(K\) 群的阶及局部比较提供这个倍数的赋值。\hyperref[n3:ch:34]{下一章}从正特征函数域的 Carlitz 模出发，用它的挠点构造交换扩张。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:motivic-kummer-splitting}
+ 对 \(z\in\mathbb C\setminus\{0,1\}\)，取相对上同调 \(V_z=H^1(\mathbb C^\times,\{1,z\};\mathbb Q)\)。确定哪些 \(z\) 使其权滤过在有理混合 Hodge 结构中分裂，并分别判断 \(z=-1\) 和 \(z=1+i\)。
+\end{exercise}
+\begin{solution}
+ 取从 \(1\) 到 \(z\) 的路径及绕零点的正向回路。和\cref{n3:exm:motivic-kummer-log-two}一样，对数形式张成 \(F^1\)。沿这两条链积分得到列向量 \((\lambda,2\pi i)^{\mathsf t}\)，其中 \(\exp(\lambda)=z\)。改变路径会把 \(\lambda\) 加上 \(2\pi i\) 的整数倍。权零子空间由 \((1,0)^{\mathsf t}\) 张成。若扩张分裂，权二的有理补空间复化后必是 \(F^1\)，故须有 \(r=\lambda/(2\pi i)\in\mathbb Q\)。反过来，若 \(r\) 有理，\((r,1)^{\mathsf t}\) 张成有理补直线。其复化等于 \(F^1\)，投到权二商时保持 Hodge 滤过，因而给出分裂。写 \(r=a/b\) 即得 \(z^b=1\)；反之若 \(z^b=1\)，则 \(b\lambda\in2\pi i\mathbb Z\)。所以恰在 \(z\) 为单位根时分裂。对 \(-1\) 可取 \(r=1/2\)，而 \(|1+i|=\sqrt2\)，后一扩张不分裂。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:motivic-adjoint-elliptic}
+ 设 \(V=H^1(E)\)，其中 \(E/\mathbb Q\) 是椭圆曲线。将迹为零的自同态空间 \(\operatorname{End}^0 V\) 写成对称平方的一个 Tate 扭曲，求它在好素数处的局部多项式以及它的临界整数。对 \(E:y^2=x^3-x\) 代入 \(p=5\)。
+\end{exercise}
+\begin{solution}
+ 由 \(v\mapsto(w\mapsto v\wedge w)\) 得 \(V^\vee\simeq V\otimes(\bigwedge^2V)^\vee\)，且 \(\bigwedge^2 V\simeq\mathbb Q(-1)\)。在 \(V\otimes V\otimes(\bigwedge^2V)^\vee\) 上取迹，对前两项作交错配对，因而在对称张量上为零，在交错直线上非零。由维数可知
+ \(\operatorname{End}^0 V\simeq(\operatorname{Sym}^2 V)(1)\)。
+ 设 \(p\) 处的两个特征值为 \(\alpha,\beta\)，则 \(\alpha+\beta=a_p,\ \alpha\beta=p\)。所求三个特征值是 \(\alpha/\beta,1,\beta/\alpha\)，所以多项式为
+ \[
+       (1-T)\bigl(1-(a_p^2/p-2)T+T^2\bigr).
+ \]
+ 在题给曲线上 \(a_5=-2\)，故结果为 \((1-T)(1+6T/5+T^2)\)。由\cref{n3:exm:motivic-critical-integers}，未扭曲的对称平方在 \(1,2\) 处临界。扭曲一次使自变量由 \(s\) 变成 \(s+1\)，故迹零自同态的临界整数为 \(0,1\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:motivic-artin-critical-sum}
+ 设 \(A\) 为虚二次域对应的一维二次 Artin 表示。分别求 \(A\) 与 \(\mathbb Q(0)\oplus A\) 的临界整数。
+\end{exercise}
+\begin{solution}
+ \(A\) 的唯一 Hodge 型为 \((0,0)\)，复共轭乘以 \(-1\)，且 \(A^\vee=A\)。故须同时避开 \(\Gamma_{\mathbb R}(m+1)\) 和 \(\Gamma_{\mathbb R}(2-m)\) 的极点。若 \(m\le0\)，第一个因子排除负奇数，留下非正偶数；若 \(m>0\)，第二个因子排除正偶数，留下正奇数。对平凡表示，临界整数是负奇数和正偶数。直和的 Gamma 因子是两者的乘积，各因子没有零点，这两列条件又没有交集，所以直和没有临界整数。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:motivic-imaginary-artin-period}
+ 取正的无平方整数 \(d\)，令 \(A\) 为 \(\mathbb Q(\sqrt{-d})\) 对应的二次 Artin 表示。沿用\cref{n3:exm:deligne-elliptic-real-period}中的基，用 \(c=\int_{\gamma_-}\omega_E\) 算出 \((H^1(E)\otimes A)(1)\) 的正周期，精确到非零有理因子。
+\end{exercise}
+\begin{solution}
+ 在二次域的两个复嵌入上取值，\(\sqrt{-d}\) 对应向量 \((i\sqrt d,-i\sqrt d)\)。迹零部分的 Betti 基取 \((1,-1)\)，故在这组基下，\(A\) 的反向比较乘以 \(1/(i\sqrt d)\)。扭曲一次又乘以 \(2\pi i\)。复共轭在 \(A\) 和 \(\mathbb Q(1)\) 上各作用为 \(-1\)，两者相乘为正，所以要从原曲线的正 Betti 直线出发。投到 de Rham 商空间后，\(P^{-1}\) 第一列的系数为 \(-c/\det P\)。于是
+ \[
+  c^+\bigl((H^1(E)\otimes A)(1)\bigr)
+    \sim_{\mathbb Q}\frac{2\pi i}{i\sqrt d}\frac{-c}{\det P}
+    \sim_{\mathbb Q}\frac{c}{i\sqrt d}.
+ \]
+ 最后一步用到 \(\det P\sim_{\mathbb Q}2\pi i\)。由于 \(\gamma_-\) 在共轭下反号，而 \(\omega_E\) 定义在实数上，\(c\) 为纯虚数。非零性也可从椭圆曲线的周期格看出：积分在实同调上给出到 \(\mathbb C\) 的实线性同构，故非零闭路 \(\gamma_-\) 的周期非零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:motivic-cyclic-units}
+ 令 \(\zeta=\exp(2\pi i/7)\)，\(F=\mathbb Q(\zeta+\zeta^{-1})\)，\(u=\zeta+\zeta^{-1}\)。取 \(\sigma\) 为 \(\zeta\mapsto\zeta^2\) 在 \(F\) 上的限制。证明 \(u,\sigma u\) 为乘法独立的单位，并用它们的对数求所生成子群的调节子。
+\end{exercise}
+\begin{solution}
+ 将 \(1+\zeta+\cdots+\zeta^6=0\) 除以 \(\zeta^3\)，按互逆的幂配对，得到 \(u^3+u^2-2u-1=0\)。此三次多项式没有有理根，故为最小多项式，\(u\) 是范数一的单位。三个实嵌入按 \(1,\sigma,\sigma^2\) 排列；\(\sigma\) 循环置换它们，因为二模七的阶为三。记 \(x=\log|u|,\ y=\log|\sigma u|,\ z=\log|\sigma^2 u|\)，则 \(x+y+z=0\)。删去第三行，对数矩阵的行列式为
+ \[
+        \begin{vmatrix}x&y\\y&z\end{vmatrix}
+             =-(x^2+xy+y^2).
+ \]
+ 因 \(u=2\cos(2\pi/7)>1\)，有 \(x>0\)，而 \(x^2+xy+y^2=(y+x/2)^2+3x^2/4>0\)。故两列实线性无关，两个单位也乘法独立。单位秩为二，因此它们的像在除去挠元的单位群中有有限指数 \(e\)。所得子格的调节子为 \(x^2+xy+y^2=eR_F\)；这个计算本身尚未确定指数 \(e\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:motivic-cubic-ranks}
+ 设 \(F=\mathbb Q(\sqrt[3]{2})\)。求 \(\zeta_F\) 在 \(-2,-3\) 处的消失阶及相应奇次 \(K\) 群的秩。若从本章约定的 Beilinson 调节映射改用其两倍，两个调节子的余体积各乘多少？
+\end{exercise}
+\begin{solution}
+ \(x^3-2\) 在二处满足 Eisenstein 判别法，且恰有一个实根，故 \(r_1=r_2=1\)。函数方程将 \(-2,-3\) 分别反射到 \(3,4\)，在这两点 Euler 乘积绝对收敛且非零。左端的实因子 \(\Gamma_{\mathbb R}(s)\) 在 \(-2\) 有单极点，在 \(-3\) 正则；复因子 \(\Gamma_{\mathbb C}(s)\) 在两点都有单极点。因此有限部分在这两点的消失阶依次为 \(2,1\)。写 \(1-m=-2,-3\)，得 \(m=3,4\)。由 Borel 秩公式，\(K_5(\mathcal O_F)\) 的秩为二，\(K_7(\mathcal O_F)\) 的秩为一。调节矩阵的每一列都加倍，行列式绝对值分别乘以四和二。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:motivic-finite-determinants}
+ 对素数 \(p\)，取两个集中在次数 \(1,2\) 的复形，两项均为 \(\mathbb Z_p^2\)，微分分别为
+ \[
+        A=\begin{pmatrix}p&1\\0&p^2\end{pmatrix},
+        \qquad B=\begin{pmatrix}p&0\\0&p^2\end{pmatrix}.
+ \]
+ 求它们的上同调，并说明整系数行列式的赋值能读出其中哪些信息。
+\end{exercise}
+\begin{solution}
+ 两个行列式均为 \(p^3\)，故张量 \(\mathbb Q_p\) 后微分都是同构。整系数的核也都是零，即一次上同调消失。对 \(A\)，在余核中记两行所对应的目标基为 \(e_1,e_2\)。由两列得 \(pe_1=0,\ e_1=-p^2 e_2\)，消去 \(e_1\) 后只余关系 \(p^3e_2=0\)，所以二次上同调同构于 \(\mathbb Z_p/p^3\mathbb Z_p\)。对 \(B\)，二次上同调是 \(\mathbb Z_p/p\mathbb Z_p\oplus\mathbb Z_p/p^2\mathbb Z_p\)。两个余核的长度都是三，阶都是 \(p^3\)，但只有第一个群含有阶为 \(p^3\) 的元素。微分行列式的赋值记录了长度，余核的同构类型还依赖其余的初等因子。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:motivic-depleted-leading}
+ 从 \(\zeta(s)\) 中删去二、三处的 Euler 因子，求所得函数在零处的消失阶及首项系数，并将该系数用 \(\mathbb Z[1/6]^\times\) 的单位调节子表示。
+\end{exercise}
+\begin{solution}
+ 删去两处后，函数变为 \((1-2^{-s})(1-3^{-s})\zeta(s)\)。对 \(q=2,3\) 有 \(1-q^{-s}=s\log q+O(s^2)\)，而 \(\zeta(0)=-1/2\)。故零点恰为二阶，首项系数为 \(-(\log2)(\log3)/2\)。由整数唯一分解，\(\mathbb Z[1/6]^\times=\{\pm2^a3^b:a,b\in\mathbb Z\}\)。在无穷处取通常绝对值，在有限处取 \(|x|_q=q^{-v_q(x)}\)。按无穷、二、三排列，两个基本单位的对数列向量为
+ \[
+    (\log2,-\log2,0)^{\mathsf t},\qquad
+    (\log3,0,-\log3)^{\mathsf t}.
+ \]
+ 删去无穷处一行所得子式的绝对值为 \(R=(\log2)(\log3)\)，所求首项即 \(-R/2\)。在这个例子中，每删去一个 Euler 因子，都在零点处多产生一个一阶因子。
+\end{solution}

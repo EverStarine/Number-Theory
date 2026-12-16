@@ -1,0 +1,125 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第30章　\(p\) 进 \(L\) 函数
+
+\chapter{\texorpdfstring{\(p\)}{\detokenize{p}} 进 \texorpdfstring{\(L\)}{\detokenize{L}} 函数}
+\label{n3:ch:30}
+\BookChapterNumber{n3:ch:30}
+
+\begin{chapterabstract}
+复 \(L\) 函数在一列整数处的代数值，怎样用一个 \(p\) 进解析函数来记录？对于 Dirichlet 特征，可以从 Bernoulli 数构造测度，固定有限特征并改变主单位上的幂次，再由积分比较不同整数点处的值。对于在 \(p\) 处普通的新形式，可以用尖点间的路径积分构造测度。选取周期和普通根之后，就能算出临界值在插值公式中的归一化及 \(p\) 处的修正因子。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从剩余类上的质量构造积分，并在 Mahler 基下把测度卷积化为幂级数乘法。
+ \item 修正 Bernoulli 分布使其有界，计算它在单位群上的矩，并由矩证明 Kummer 同余。
+ \item 在指定的 Dirichlet 特征分支上计算插值值，确定去掉哪一个 Euler 因子及平凡分支的留数。
+ \item 按模符号的周期和普通根写出临界值插值公式，并辨认分裂乘法约化时消失的因子。
+\end{itemize}
+\end{learninggoals}
+
+要用一个 \(p\) 进函数记录 \(\zeta\) 函数在不同整数处的值，至少要满足一个条件：如果两个整数参数在同一分支上 \(p\) 进接近，赋给它们的值也应接近。可以先用七进单位检验这个条件。由于它们的六次幂模七都等于一，我们选相差六的 \(-1\) 和 \(-7\)，看看与这两个参数对应的值有没有模七同余。
+
+\ProseParagraphBreak
+
+由第二卷定理~4.4.3，\(\zeta(-1)=-1/12\)，\(\zeta(-7)=1/240\)。分别去掉七处的 Euler 因子，得到 \((1-7)\zeta(-1)=1/2\) 和 \((1-7^7)/240\)。因为 \(240\equiv2\bmod 7\)，两个修正值模七相同。下文将把这项同余解释为两个积分的同余：七进单位上的 \(x\) 和 \(x^7\) 模七相同，对同一个整值测度积分后仍然相同。把两个积分写回复 \(\zeta\) 值时，还须分别除以模七同余的单位 \(2^2-1\) 和 \(2^8-1\)。
+
+\ProseParagraphBreak
+
+\secref{n3:sec:3001}先把测度写成幂级数，\secref{n3:sec:3002}与\secref{n3:sec:3003}再用测度的矩插值特殊值。主单位分解见第一卷第~10.4.1~小节，Dirichlet 特殊值公式见第二卷定理~5.4.2。\secref{n3:sec:3004}还将使用第二卷式~(25.3) 中的 Hecke 系数公式，以及\secref{n3:sec:2004}中的周期积分。
+
+\input{Part07/Chapter30/Section3001}
+\input{Part07/Chapter30/Section3002}
+\input{Part07/Chapter30/Section3003}
+\input{Part07/Chapter30/Section3004}
+
+\begin{chaptersummary}
+对二项式多项式逐个积分，Amice 变换把测度的卷积化为幂级数乘法。对单位群上的连续特征积分，Mellin 变换给出了另一种幂级数的取值方式。Bernoulli 测度的矩带有构造测度时引入的辅助因子，除去它以后，还须保留对 \(p\) 处 Euler 因子的修正。对于普通模形式，被积数据来自模符号：\(U_p\) 的本征关系使不同精度的球值相加相容，单位本征值的逆幂使这些球值仍有统一的分母。\hyperref[n3:ch:31]{下一章}将用这些插值函数所生成的理想比较类群或 Selmer 群的特征理想。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:amice-finite-fourier}
+ 令 \(q=p^r\)，在 \(\mathbb C_p\) 中选一个本原 \(q\) 次单位根 \(\zeta\)。证明，从 \(\mathcal A_\mu(\zeta^b-1)\)（\(0\le b<q\)）可以恢复测度 \(\mu\) 在模 \(q\) 各球上的质量。对 \(p=q=3\) 及 \(\mathcal A_\mu(T)=T^3\) 算出这三个质量。
+\end{exercise}
+\begin{solution}
+ 对每个 \(b\)，由于 \(|\zeta^b-1|_p<1\)，变换可在该点求值。函数 \(x\mapsto(1+(\zeta^b-1))^x\) 在稠密的非负整数上等于 \(\zeta^{bx}\)，故对一切 \(x\in a+q\mathbb Z_p\) 都等于 \(\zeta^{ba}\)。于是
+ \[
+   \mathcal A_\mu(\zeta^b-1)=\sum_{d=0}^{q-1}\zeta^{bd}\mu_r(d),\qquad
+   \mu_r(a)=\frac1q\sum_{b=0}^{q-1}\zeta^{-ba}\mathcal A_\mu(\zeta^b-1).
+ \]
+ 第二式由 \(\sum_b\zeta^{b(d-a)}\) 在 \(d=a\bmod q\) 时为 \(q\)、其余时候为零得到。对 \(T^3\)，把 \(T=Y-1\) 代入并按 \(Y^3=1\) 化简，得 \((Y-1)^3=3Y-3Y^2\)。该多项式在 \(Y=\zeta^b\) 处的值已经与所求的有限 Fourier 和相同，故三个质量依次为 \(0,3,-3\)。质量和为零，也等于 \(\mathcal A_\mu(0)\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:amice-c2-bernoulli}
+ 在 \(\mathbb Z_3\) 上取经 \(c=2\) 修正的 Bernoulli 测度。直接从它在剩余类上的质量算出 Amice 变换，并求它在 \(1,x,x^2\) 上的积分。
+\end{exercise}
+\begin{solution}
+ 写 \(q=3^r,\ 0\le a<q\)。若 \(a\) 为偶数，式~\eqref{n3:eq:bernoulli-measure-ball}中的 \(b=a/2,\ t=0\)；若 \(a\) 为奇数，则 \(b=(a+q)/2,\ t=1\)。两种情形合起来，质量为 \((-1)^a/2\)。用各个球的最小非负代表元作有限和，得到
+ \[
+      \frac12\sum_{a=0}^{q-1}(-1)^a(1+T)^a
+             =\frac{1+(1+T)^q}{2(2+T)}.
+ \]
+ 固定 \(j\) 时，左边的 \(T^j\) 系数趋于 \(\int\binom{x}{j}\,\mathrm d\mu_2\)。右边的分子常数项是二，而每个固定正次数 \(i\) 的系数 \(\binom{3^r}{i}\) 都趋于零，因为其赋值至少为 \(r-v_3(i)\)。所以 \(\mathcal A_{\mu_2}(T)=1/(2+T)\)。前三个系数为 \(1/2,-1/4,1/8\)，分别是 \(1,x,\binom{x}{2}\) 的积分。由 \(x^2=2\binom{x}{2}+x\)，所求三个普通矩依次是 \(1/2,-1/4,0\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:analytic-versus-measure-series}
+ 证明级数 \(F(T)=\sum_{h\ge1}p^{-h}T^{p^h}\) 在开单位圆盘上解析。它是否能作为某个有界 \(\mathbb Q_p\) 值测度的 Amice 变换？其部分和各自对应的测度的范数如何变化？
+\end{exercise}
+\begin{solution}
+ 在任一半径 \(\rho<1\) 的闭圆盘上，第 \(h\) 项的绝对值至多为 \(p^h\rho^{p^h}\)，一致趋于零。故幂级数在该闭圆盘上收敛，从而在开单位圆盘上解析。然而 \(T^{p^h}\) 的系数的绝对值是 \(p^h\)，随 \(h\) 无界。若存在所述测度，它在范数为一的函数 \(\binom{x}{p^h}\) 上的积分绝对值就等于 \(p^h\)，与有界性矛盾。截到 \(h=H\) 的多项式系数有界，确实对应一个测度；由变换的等距性，其范数恰为 \(p^H\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:kummer-mod-twenty-five}
+ 用 Kummer 同余预测 \((1-5^{21})B_{22}/22\) 模二十五的值，再用 \(B_{22}=854513/138\) 直接验算。若改取指标四，\((1-5^3)B_4/4\) 是否仍是五进整数？
+\end{exercise}
+\begin{solution}
+ 因 \(22\equiv2\bmod\varphi(25)\) 且 \(4\nmid2\)，\cref{n3:thm:bernoulli-kummer}表明所求值同余于 \((1-5)B_2/2=-1/3\equiv8\bmod25\)。直接计算时，\(854513\equiv13\)，\(138\cdot22\equiv11\bmod25\)，而 \(11^{-1}\equiv16\bmod25\)，故结果为 \(13\cdot16\equiv8\bmod25\)。对指标四，用 \(B_4=-1/30\) 得 \((1-5^3)B_4/4=31/30\)，赋值是 \(-1\)。此时 \(4\mid k\)，每个与五互素的 \(c\) 都满足 \(1-c^k\equiv0\bmod5\)，不能用单位除去测度中的修正因子。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:tame-dirichlet-zero}
+ 设 \(\psi\) 是模三的非平凡特征。对 \(p=5,7\) 分别以 \(\omega_p\) 表示该素数处的 Teichmüller 特征，取 \(\chi_p=\psi\omega_p\)。计算 \(L_p(0,\chi_p)\)，并判定其中的零值来自哪一个因子。
+\end{exercise}
+\begin{solution}
+ 两个特征的导子互素，故其乘积是导子 \(3p\) 的本原特征。取 \(k=1\) 时，\(\chi_p\omega_p^{-1}\) 所诱导的本原特征正是 \(\psi\)。由于 \(\psi(1)=1,\ \psi(2)=-1\)，有
+ \[
+   B_{1,\psi}=B_1(1/3)-B_1(2/3)=-1/3,\qquad L(0,\psi)=1/3 .
+ \]
+ 由\cref{n3:thm:kubota-interpolation}，待求值为 \((1-\psi(p))/3\)。因 \(5\equiv2\bmod3\)，五进值为 \(2/3\)；因 \(7\equiv1\bmod3\)，七进值为零。在后一情形中，复 \(L\) 值仍为 \(1/3\)，消失的是删去七处 Euler 因子时乘上的 \(1-\psi(7)\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:zeta-p-residue-sequence}
+ 对奇素数取 \(k_j=(p-1)p^j\)，对 \(p=2\) 取 \(k_j=2^{j+1}\)，其中 \(j\ge1\)。不用逐个计算高指标 Bernoulli 数，求 \((1-p^{k_j-1})B_{k_j}\) 的 \(p\) 进极限。
+\end{exercise}
+\begin{solution}
+ 所选的 \(k_j\) 都是偶数，且 \(\omega^{k_j}=1\)。因此在平凡分支上，插值公式在 \(s_j=1-k_j\) 处化为 \(\zeta_p(s_j)=-(1-p^{k_j-1})B_{k_j}/k_j\)。实数意义下 \(k_j\) 在增大，但它在 \(\mathbb Z_p\) 中趋于零，故 \(s_j\to1\)。将前式两边乘以 \(s_j-1=-k_j\)，左边成为 \((s_j-1)\zeta_p(s_j)\)，由\cref{n3:prop:kubota-residue}趋于 \(\zeta_p\) 在 \(s=1\) 的留数 \(1-1/p\)。故题给序列的极限正是 \(1-1/p\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:delta-good-euler-eleven}
+ Ramanujan 形式 \(\Delta\) 的权为十二，层为一，第十一个 Fourier 系数为 \(534612\)。证明 \(\Delta\) 在 \(p=11\) 处普通，并求在临界值 \(L(\Delta,1)\) 的平凡特征插值式中，两个 Euler 修正因子的乘积模 \(121\) 的值。它在 \(\mathbb Q_{11}\) 中会等于零吗？
+\end{exercise}
+\begin{solution}
+ Hecke 多项式为 \(X^2-534612X+11^{11}\)。模十一后为 \(X(X-1)\)，单位单根一提升为 \(\alpha\in\mathbb Z_{11}^\times\)，另一根为 \(\beta=11^{11}/\alpha\)。因 \(\alpha+\beta=534612\)，得 \(\alpha\equiv34\bmod121\)，于是 \(\alpha^{-1}\equiv89\bmod121\)。临界值的指标为 \(j=0\)，相应因子的乘积为
+ \[
+                 (1-\alpha^{-1})(1-\beta/11)
+                        \equiv 1-89\equiv33\bmod121 .
+ \]
+ 第二个因子模 \(121\) 等于一，因为 \(v_{11}(\beta/11)=10\)。这个乘积的赋值恰为一，所以虽然它模十一消失，它本身在 \(\mathbb Q_{11}\) 中非零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:exceptional-zero-coordinate}
+ 设 \(p\ge5\)，\(E/\mathbb Q\) 是在 \(p\) 处分裂乘法约化的模椭圆曲线，Tate 参数为 \(q_E\)。在平凡分支上固定实周期 \(\Omega_E\)，写 \(L_p(s)=F(T)\)，其中 \(T=\gamma^{s-1}-1\)，\(\gamma\) 是 \(1+p\mathbb Z_p\) 的拓扑生成元，且 \(F(0)=0\)。若改取 \(\gamma'=\gamma^u\)，其中 \(u\in\mathbb Z_p^\times\)，同一函数在新坐标中的一次项如何变化？把例外零公式中的 \(s\) 导数换算为 \(T\) 导数。若 \(p=5,\ \gamma=6,\ v_5(q_E)=3\) 且 \(5^{-3}q_E\equiv6^2\bmod25\)，求 \(T\) 导数公式中乘在 \(L(E,1)/\Omega_E\) 前的系数模五的值。
+\end{exercise}
+\begin{solution}
+ 新坐标为 \(T'=(1+T)^u-1=uT+O(T^2)\)，因此 \(T=(1/u)T'+O((T')^2)\)。若 \(F(T)=aT+O(T^2)\)，同一函数写成 \(T'\) 的幂级数后，一次项系数就是 \(a/u\)。由于 \(\mathrm dT/\mathrm ds\) 在 \(s=1\) 时为 \(\log_p\gamma\)，故
+ \[
+                   L_p'(1)=a\log_p\gamma
+                           =(a/u)\log_p\gamma'.
+ \]
+ 设 \(q_E\) 为曲线的 Tate 参数，取 \(\log_p(p)=0,\ v_p(p)=1\)。在正文所用的周期 \(\Omega_E\) 下，例外零公式给出
+ \[
+           F'(0)=\frac{\log_p(q_E)}{v_p(q_E)\log_p\gamma}
+                        \frac{L(E,1)}{\Omega_E}.
+ \]
+ 在题给五进条件下，写 \(5^{-3}q_E=6^2(1+25z)\)，其中 \(z\in\mathbb Z_5\)。因为 \(v_5(\log_5 6)=1\) 而 \(\log_5(1+25z)\in25\mathbb Z_5\)，所求因子模五同余于 \(2/3\equiv4\)。
+\end{solution}

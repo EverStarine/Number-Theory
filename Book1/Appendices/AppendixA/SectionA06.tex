@@ -1,0 +1,57 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1275 行。
+
+\section{二次序的理想类群}
+\label{n1:sec:A06}
+
+一个序中的可逆理想未必能由一个元素生成，扩张到整数环后却可能成为主理想。下面用一个二次序的例子，看看改变底环怎样改变理想类。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q(i)\) 中，整数环为 \(B=\mathbb Z[i]\)（\cref{n1:thm:quadratic-integers}）。若只取虚部为 \(3\) 的倍数的元素，就得到 \(R=\mathbb Z+3i\mathbb Z\)。由于 \((3i)^2=-9\)，这组元素对乘法封闭。又因为 \(i=(3i)/3\)，它仍有分式域 \(\mathbb Q(i)\)。加法群同态 \(B\to\mathbb Z/3\mathbb Z,\ a+bi\mapsto b\bmod3\) 是满射，核为 \(R\)。因此加法商群 \(B/R\simeq\mathbb Z/3\mathbb Z\)，有 \([B:R]=3\)。
+
+\begin{example}\label{n1:exm:appendix-order-three-ideal}
+	在 \(R=\mathbb Z+3i\mathbb Z\) 中取理想 \(I=(2,1+3i)\)。记 \(u=1+3i\)。由 \((3i)2=2u-2\)、\((3i)u=u-10\)，可知 \(2\mathbb Z+\mathbb Zu\) 对 \(R\) 中元素的乘法封闭，因而正是 \(I\)。相对于 \(1,3i\)，这两个基向量组成的矩阵行列式为 \(2\)，故 \([R:I]=2\)。由于 \(u^2=2u-10\)，有
+	\[
+		I^2=(4,2u,u^2)\subseteq 2R.
+	\]
+	又有 \(2u-u^2=10\)，故 \(2=10-2\cdot4\in I^2\)。于是 \(I^2=2R\)，从而 \(\tfrac12 I\) 是 \(I\) 的逆理想。
+
+	若 \(I=\alpha R\)，则 \(\alpha\in I\subset R\)，可写 \(\alpha=a+3bi\)，其中 \(a,b\in\mathbb Z\)。乘以 \(\alpha\) 在基 \(1,3i\) 下的矩阵为
+	\[
+		\begin{pmatrix}a&-9b\\ b&a\end{pmatrix}.
+	\]
+	因此 \(2=[R:I]=a^2+9b^2\)。当 \(b\ne0\) 时右边至少为 \(9\)，而 \(b=0\) 时也无整数解。故 \(I\) 在 \(R\) 中非主，其可逆理想类的阶恰为 \(2\)。
+
+	扩张到 \(B\) 后，\(2=(1+i)(1-i)\)、\(u=(1+i)(2+i)\)。在 \(B\) 中，\((2+i)-(1+i)=1\)，且 \(1+i=i(1-i)\)，所以 \(1-i,2+i\) 生成单位理想。由此 \(IB=(1+i)B\)，原来的类在 \(B\) 中成为主理想类。
+\end{example}
+
+数域的理想类群 \(\operatorname{Cl}(K)\) 总以整数环 \(\mathcal O_K\) 为底环。这里每个非零分式理想都可逆，取商时模去主分式理想。对 \(K\) 中的一个序 \(R\)，\(\operatorname{Pic}(R)\) 的元素是可逆分式 \(R\)-理想的类，两个理想相差 \(K^\times\) 中的一个标量倍数时属于同一类。例如 \cref{n1:exm:noninvertible-conductor} 中的导子就不能加入这个群。\cref{n1:thm:form-ideal-correspondence}所述的二次型对应也保留底环，判别式固定了所用的二次序。
+
+\ProseParagraphBreak
+
+算例中的 \(I\) 不能由一个元素在 \(R\) 上生成，但在每个素理想附近，一个生成元就够了。这里的“附近”可以用环的局部化说明。仿射概形 \(X=\operatorname{Spec}R\) 的点是 \(R\) 的素理想。给定 \(f\in R\)，不含 \(f\) 的素理想构成开集 \(D(f)\)，在这个开集上允许以 \(f\) 的幂作分母。
+
+\ProseParagraphBreak
+
+\(X\) 上的一条\term[xiancong]{线丛}[line bundle]可用一个有限局部自由的秩一 \(R\)-模表示。可逆分式理想 \(I\) 就给出这样的模。取它的逆理想 \(J\)，写 \(1=\sum_j a_jb_j\)，其中 \(a_j\in I,\ b_j\in J\)。给定素理想 \(\mathfrak p\)，至少有一个 \(a_jb_j\) 不在 \(\mathfrak p\) 中。在 \(D(a_jb_j)\) 上，每个 \(x\in I\) 都可写成
+\[
+	x=a_j\frac{b_jx}{a_jb_j},\qquad b_jx\in R.
+\]
+所以在该开集上 \(a_j\) 单独生成 \(I\)。这些开集覆盖 \(X\)，两个局部生成元在交集上相差一个单位，正好给出一条线丛的换基关系。
+
+\ProseParagraphBreak
+
+反过来，设 \(M\) 是有限局部自由的秩一 \(R\)-模。它在每个素理想处局部化后都无挠，所以 \(M\) 本身无挠（\cref{n1:lem:local-global-modules}）。因此 \(M\) 嵌入一维 \(K\)-空间 \(M\otimes_R K\)，其中 \(K\) 是 \(R\) 的分式域。选定这个空间的一个基向量，便可把 \(M\) 看成 \(K\) 中的一个分式理想 \(I\)，因为有限多个生成元的分母可以同时清去。
+
+\ProseParagraphBreak
+
+每个 \(R\)-线性泛函 \(M\to R\) 扩张到 \(K\) 后都是标量乘法，所以这些泛函对应于 \(J=\{y\in K:yI\subseteq R\}\)。序 \(R\) 的加法群是有限秩自由 Abel 群，故每个理想都有限生成。这说明 \(R\) 是 Noether 环，因而有限生成模 \(M\) 有限呈示。由\cref{n1:prop:localization-hom}，取对偶与局部化相容。将求值映射 \(M\otimes_R\operatorname{Hom}_R(M,R)\to R\) 在任一素理想处局部化，局部基向量与对偶基向量的张量就映到 \(1\)。所以求值映射在每个素理想处都给出同构。由\cref{n1:lem:local-global-modules}，它本身也是同构，故其像 \(IJ=R\)。
+
+\ProseParagraphBreak
+
+记 \(X\) 上线丛的同构类按张量积组成的群为 \(\operatorname{Pic}(X)\)。改变所选的 \(K\)-基向量，所得的分式理想只相差一个非零标量。反过来，两个理想之间的 \(R\)-模同构扩张到 \(K\) 后也是乘以非零标量。两个可逆理想的张量积通过乘法映到它们的积，在每个局部基下这都是同构。因此线丛的张量积对应理想类的乘法，得到 \(\operatorname{Pic}(X)\simeq\operatorname{Pic}(R)\)。
+
+\ProseParagraphBreak
+
+在\cref{n1:exm:appendix-order-three-ideal}中，\(I\) 不能由一个元素在 \(R\) 上生成，所以相应线丛非平凡。而 \(I^2=2R\)，故该线丛的张量平方平凡。仿射概形上的模与拟凝聚层的对应见第三卷第~10.1.2~小节，线丛的局部生成元与过渡函数见第三卷第~10.1.5~小节。

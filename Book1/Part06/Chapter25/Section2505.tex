@@ -1,0 +1,117 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 25.5 整数分解方法
+% 纲要位置：数论计划纲要.md，第 1207 行。
+
+\section{整数分解方法}
+\label{n1:sec:2505}
+
+找合数 \(N\) 的因子时，可以从另一个整数入手：若 \(N\) 的某个素因子整除这个数，而 \(N\) 本身不整除，取最大公因子就能分出真因子。还没有找到任何素因子时，怎样构造这样的数？
+
+\ProseParagraphBreak
+
+一种做法是构造两个整数 \(x,y\)。如果它们在某个未知素因子 \(p\) 下同余，在模 \(N\) 下却不同余，则 \(x-y\) 被 \(p\) 整除而不被 \(N\) 整除，\(\gcd(x-y,N)\) 就是真因子。本节分别用迭代中重复的余数、模素因子的乘法阶，以及平方同余来构造这样的差。得到真因子 \(d\) 后，可对 \(d,N/d\) 继续分解，用\secref{n1:sec:2504}的判据确认最终因子的素性。若 \(N\) 是偶数，可先直接分出因子 \(2\)。
+
+% 纲要位置：数论计划纲要.md，第 1209 行。
+\subsection{Pollard \texorpdfstring{\(\rho\)}{\NumberTheoryPdfRho{}} 方法}
+\label{n1:subsec:2505:01}
+
+取 \(f\in\mathbb Z[T]\) 和整数 \(x_0\)，递归地取 \(x_{i+1}\equiv f(x_i)\pmod N\)。对 \(N\) 的每个素因子 \(p\)，将整条序列约化到 \(\mathbb F_p\)，得到从同一起点按 \(f\bmod p\) 的迭代。有限集上两个值一旦重合，以后的值便逐项重合。因此轨道先经过一段长度为 \(\mu\ge0\) 的路径，再进入长度为 \(h\ge1\) 的圈。这是\term[Pollardrhofangfa]{Pollard \(\rho\) 方法}[Pollard's rho method]名称中希腊字母的来由。\footnote{约翰·迈克尔·波拉德（John Michael Pollard，1941 年生），英国数学家，提出了利用迭代碰撞及利用 \(p-1\) 的整数分解方法。}
+
+\ProseParagraphBreak
+
+不必把迭代值全记下来。比较第 \(i\) 项 \(x_i\) 和第 \(2i\) 项 \(x_{2i}\) 即可：当 \(i\ge\mu\) 时，两项都已进入模 \(p\) 的圈，若 \(h\mid i\)，从前一项走到后一项恰好绕了整数圈，两项模 \(p\) 相等。满足这些条件的正整数 \(i\) 至迟在 \(\mu+h\) 处出现。因此每轮让一个值迭代一次，另一个迭代两次，再取 \(d_i=\gcd(x_{2i}-x_i,N)\)。若 \(d_i=1\)，继续迭代。若 \(1<d_i<N\)，便找到真因子。若 \(d_i=N\)，两项在模 \(N\) 下已经相等，可以换一个起点或多项式再试。这样，一次尝试至多经过 \(\mu+h\) 轮就会得到 \(d_i>1\)。若须重试，上述论证并不保证重试有限次就一定找到真因子。
+
+\begin{example}\label{n1:exm:rho-143}
+	取 \(N=143\)，\(f(T)=T^2+1\)，\(x_0=2\)。模 \(143\) 的前四次迭代依次为 \(5,26,105,15\)。其中 \(26^2+1=4\cdot143+105\)，\(105^2+1=77\cdot143+15\)。第一次比较得 \(\gcd(26-5,143)=1\)，第二次比较得 \(\gcd(26-15,143)=11\)，于是 \(143=11\cdot13\)。第二次比较的两个值模 \(11\) 都是 \(4\)，模 \(13\) 却分别是 \(0,2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1210 行。
+\subsection{Pollard \texorpdfstring{\(p-1\)}{\detokenize{p-1}} 方法}
+\label{n1:subsec:2505:02}
+
+给定界 \(B\ge2\)，若正整数的全部素因子都不超过 \(B\)，就称它相对于界 \(B\) 是\term[guanghuashu]{光滑数}[smooth number]，也说它是 \(B\) 光滑的。在\term[Pollardpminusone]{Pollard \(p-1\) 方法}[Pollard's \(p-1\) method]中，选择底数 \(1\le a<N\)，先求 \(\gcd(a,N)\)。若这一值大于 \(1\)，它已是真因子。若为 \(1\)，则置
+\[
+ M_B=\operatorname{lcm}(1,2,\ldots,\lfloor B\rfloor)
+     =\prod_{\ell\le B,\ \ell\text{ 为素数}}
+       \ell^{\lfloor\log B/\log\ell\rfloor},
+ \qquad d=\gcd(a^{M_B}-1,N).
+\]
+右式中每个指数是使 \(\ell^k\le B\) 的最大整数 \(k\)，故乘积确为左边的最小公倍数。求 \(d\) 时只需计算 \(a^{M_B}\bmod N\)。
+
+\begin{proposition}\label{n1:prop:pollard-order-divisor}
+	设 \(\gcd(a,N)=1\)，\(p\) 是 \(N\) 的素因子。对任意正整数 \(M\)，有 \(p\mid\gcd(a^M-1,N)\) 当且仅当 \(a\bmod p\) 的乘法阶整除 \(M\)。特别地，若 \(p-1\) 的每个素数幂因子都不超过 \(B\)，则 \(p\mid\gcd(a^{M_B}-1,N)\)。
+\end{proposition}
+\begin{proof}
+	第一个整除条件等价于 \(a^M=1\) 在 \(\mathbb F_p^\times\) 中成立，这等价于阶整除 \(M\)。所给的素数幂条件保证 \(p-1\mid M_B\)，而 \(a\bmod p\) 的阶整除 \(p-1\)，故第二个结论成立。
+\end{proof}
+
+\begin{example}\label{n1:exm:pollard-pminusone-299}
+	取 \(N=299\)，\(a=2\)。界 \(B=3\) 给出 \(M_B=6\)，于是 \(\gcd(2^6-1,299)=1\)。把界增至 \(4\)，得到 \(M_B=12\)，而 \(2^{12}\equiv209\pmod{299}\)，故 \(\gcd(208,299)=13\)。商为 \(23\)。\(13-1=2^2\cdot3\) 虽是 \(3\) 光滑的，\(M_3=6\) 却少一个因子 \(2\)，事实上 \(2^6\equiv-1\pmod{13}\)。如果一个指数使得 \(a^M\equiv1\pmod N\)，所得最大公因数就是 \(N\)，也不能分开因子。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1211 行。
+\subsection{由平方同余提取因子}
+\label{n1:subsec:2505:03}
+
+\begin{proposition}\label{n1:prop:factor-square-congruence}
+	设 \(N>1\) 为奇数，\(\gcd(Y,N)=1\)，且 \(X^2\equiv Y^2\pmod N\)。令 \(d_-=\gcd(X-Y,N)\)，\(d_+=\gcd(X+Y,N)\)。则 \(d_-d_+=N\)，且 \(\gcd(d_-,d_+)=1\)。两者都是真因子的充要条件是 \(X\not\equiv\pm Y\pmod N\)。
+\end{proposition}
+\begin{proof}
+	对每个 \(p^e\parallel N\)，有 \(p^e\mid(X-Y)(X+Y)\)。若 \(p\) 同时整除这两个因子，就有 \(p\mid2Y\)，与 \(N\) 为奇数且 \(Y\) 与 \(N\) 互素矛盾。故 \(p^e\) 整除其中恰好一个。逐个分配 \(N\) 中的素数幂便得乘积及互素性。其中一个最大公因数等于 \(N\) 当且仅当 \(X\equiv Y\) 或 \(X\equiv-Y\pmod N\)，此时另一个等于 \(1\)。
+\end{proof}
+
+要构造平方同余，可以从多个 \(x_i^2\equiv x_i^2-N\pmod N\) 出发。将这些同余式相乘，左边自然是平方。要让右边也是平方，可以只选能分解到同一批素数的值，再找一个组合，使各素数在乘积中的指数全为偶数。称这批素数 \(\ell_1,\ldots,\ell_s\) 为\term[yinziji]{因子基}[factor base]，保留的非零值写成
+\[
+ x_i^2-N=(-1)^{\epsilon_i}\prod_{j=1}^s\ell_j^{e_{ij}},
+ \qquad e_{ij}\ge0,\quad\epsilon_i\in\{0,1\}.
+\]
+把符号和各指数的奇偶性组成向量 \(v_i=(\epsilon_i,e_{i1},\ldots,e_{is})\bmod2\)。一旦向量个数超过 \(s+1\)，它们在 \(\mathbb F_2^{s+1}\) 中必线性相关。对非空关系 \(\sum_{i\in I}v_i=0\)，积 \(\prod_{i\in I}(x_i^2-N)\) 为正，每个素数出现偶数次，故等于整数 \(Y\) 的平方。取 \(X=\prod_{i\in I}x_i\) 即得 \(X^2\equiv Y^2\pmod N\)。先求 \(\gcd(Y,N)\)。若得到真因子，已完成这次分拆。若 \(Y\) 与 \(N\) 互素，便可用\cref{n1:prop:factor-square-congruence}，只有在 \(X\equiv\pm Y\pmod N\) 时才要另找关系。若 \(\gcd(Y,N)=N\)，这一步取最大公因数尚未得到真因子，也可以换一条关系。
+
+\begin{example}\label{n1:exm:sieve-square-221}
+	取 \(N=221\)。有 \(16^2-221=35=5\cdot7\)，\(19^2-221=140=2^2\cdot5\cdot7\)。两行指数模 \(2\) 相同，乘起来得到 \(70^2\)。于是 \(16\cdot19\equiv83\pmod{221}\)，而 \(\gcd(83-70,221)=13\)，\(\gcd(83+70,221)=17\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1212 行。
+\subsection{二次筛与数域筛}
+\label{n1:subsec:2505:04}
+
+\term[ercishai]{二次筛}[quadratic sieve]在 \(\sqrt N\) 附近寻找上述关系。写 \(m=\lceil\sqrt N\rceil\)，则 \(Q(t)=(m+t)^2-N=(m^2-N)+2mt+t^2\)。因 \(0\le m^2-N<2m\)，当 \(\lvert t\rvert\) 有界而 \(N\) 增大时，\(|Q(t)|=O(\sqrt N)\)，远小于 \((m+t)^2\)。若素数 \(\ell\nmid N\) 整除某个 \(Q(t)\)，则 \(N\) 在模 \(\ell\) 下是平方。预先解出 \(r^2\equiv N\pmod\ell\) 后，\(\ell\) 会整除等差数列 \(t\equiv r-m\pmod\ell\) 上的每个 \(Q(t)\)。因此可以一次标记许多候选值，再逐个核对是否完全分解。若把 \(\ell^k\) 也计入，所用的等差数列相应由模 \(\ell^k\) 的根给出。在\cref{n1:exm:sieve-square-221}中，\(16\) 和 \(19\) 模 \(5\) 分别等于 \(1\) 和 \(-1\)，分别是 \(221\) 模 \(5\) 的两个平方根。
+
+\ProseParagraphBreak
+
+\term[shuyushai]{数域筛}[number field sieve]在两个环中同时收集关系。说明其代数构造时，可取次数至少为二的首一不可约多项式 \(f\in\mathbb Z[T]\) 和整数 \(m\)，使 \(N\mid f(m)\)。设 \(\theta\) 是 \(f\) 的根，\(K=\mathbb Q(\theta)\)。常数的自然约化和环同态
+\[
+ \phi:\mathbb Z[\theta]\longrightarrow \mathbb Z/N\mathbb Z,\qquad
+ h(\theta)\longmapsto h(m)\bmod N
+\]
+把整数 \(a+bm\) 和代数整数 \(a+b\theta\) 送到同一个剩余类。若两个多项式在 \(\mathbb Z[\theta]\simeq\mathbb Z[T]/(f)\) 中代表同一元素，其差是 \(f\) 的倍数。因 \(f(m)\equiv0\pmod N\)，代入 \(T=m\) 后两值模 \(N\) 相同，所以 \(\phi\) 与代表元的选取无关。若 \(b\ne0\)，\([K:\mathbb Q]=k\)，则
+\(\operatorname{N}_{K/\mathbb Q}(a+b\theta)=(-b)^k f(-a/b)\)，这是把 \(a+b\theta\) 的各共轭相乘所得的整数。筛选满足 \(b\ne0,\ a+bm\ne0\) 的互素整数对 \((a,b)\) 时，有理数一侧考察 \(a+bm\) 的素因子，数域一侧先借助这个范数筛选小素因子，再辨明整数环 \(\mathcal O_K\) 的主理想 \((a+b\theta)\mathcal O_K\) 中各素理想的指数。
+
+\ProseParagraphBreak
+
+若一组数对使有理数一侧的积等于 \(X^2\)，且数域一侧的积确实等于某个 \(\beta\in\mathbb Z[\theta]\) 的平方，则施行 \(\phi\) 就得到 \(X^2\equiv\phi(\beta)^2\pmod N\)。数域一侧只把范数乘成平方还不够，因为同一有理素数上可以有不同的素理想。即使乘积主理想为 \(\mathfrak a^2\)，\(\mathfrak a\) 也可能不是主理想。即使 \(\mathfrak a=(\gamma)\)，原元素与 \(\gamma^2\) 仍可相差一个单位。此外，\(\phi\) 仅在 \(\mathbb Z[\theta]\) 上定义，若只在 \(\mathcal O_K\) 中找到平方根，还须检查能否代入 \(\phi\)。完整的数域筛须处理这些平方条件并求出可用的平方根。两种筛法的关系收集和平方根计算见\cite[第~1476--1484~页]{Pomerance-TwoSieves}。
+
+\begin{example}\label{n1:exm:nfs-gaussian-65}
+	取 \(f(T)=T^2+1\)，\(m=8\)。因 \(8^2+1=65\)，代入 \(i\mapsto8\) 给出 \(\phi:\mathbb Z[i]\to\mathbb Z/65\mathbb Z\)。先取 \(b=1\)，令 \(a+8\) 依次为 \(1,9\) 两个平方数，得到 \(a=-7,1\)。数域一侧的积为 \((-7+i)(1+i)=-8-6i=(1-3i)^2\)。有理数一侧的积为 \(1\cdot9=3^2\)。两个平方根约化后分别是 \(-23\) 和 \(3\)，从而 \(\gcd(3+23,65)=13\)，\(\gcd(3-23,65)=5\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1213 行。
+\subsection{整数分解的启发式复杂度}
+\label{n1:subsec:2505:05}
+
+在 \(\rho\) 方法中，可用随机映射对多项式模 \(p\) 的轨道作估计，即让每个尚未访问的输入的像独立均匀地取自 \(\mathbb F_p\)。固定起点 \(x_0\)，令 \(T\ge1\) 为第一个使 \(x_T\) 等于先前某项的下标。给定已有的 \(j\) 个互异值，下一个值避开它们的概率为 \(1-j/p\)，故对 \(0\le k\le p\)，有
+\[
+ \Pr(T>k)=\prod_{j=1}^k(1-j/p)
+       \le \exp\!\left(-\frac{k(k+1)}{2p}\right).
+\]
+对 \(k\) 求和并与高斯积分比较，得 \(\mathbb E T=O(\sqrt p)\)。另一方面，在前 \(k\) 步发生碰撞的概率至多为 \(\sum_{j=1}^k j/p\)。当 \(k\le\sqrt p/2\) 且 \(p\ge5\) 时该和小于 \(1/2\)，于是 \(\mathbb E T\) 也有常数倍 \(\sqrt p\) 的下界。这个模型解释了为何以 \(\sqrt p\) 估计碰撞所需的迭代次数。对于给定的 \(f\) 与起点，轨道是确定的，碰撞能否分开 \(N\) 的因子还要看两项模 \(p\) 的高次幂及其他素因子的幂是否也相等。
+
+\ProseParagraphBreak
+
+描述筛法的通常估计时，记\symidx{\(L_N[\alpha,c]\)：整数筛法的亚指数增长尺度}
+\[
+ L_N[\alpha,c]=\exp\!\left((c+o(1))(\log N)^\alpha
+                  (\log\log N)^{1-\alpha}\right)
+ \qquad (0<\alpha<1,\ c>0,\ N\to\infty).
+\]
+增大因子基可提高取得光滑值的机会，也会使待求的线性关系变长。按候选值的大小估算其光滑概率，并假设收集到的关系足够独立，二次筛的工作量估计为 \(L_N[1/2,1]\)，对已经排除完全幂的奇合数，标准的一般数域筛估计为 \(L_N[1/3,(64/9)^{1/3}]\)\cite[第~1477--1483~页]{Pomerance-TwoSieves}。这些关于搜索时间的启发式估计没有给每个输入规定截止步数。一旦给出 \(d\)，检验 \(1<d<N\) 与 \(d\mid N\) 只需比较和一次带余除法，其正确性无须关于光滑性或随机性的假设。

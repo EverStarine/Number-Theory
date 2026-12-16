@@ -1,0 +1,79 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 20.1 椭圆曲线的级结构
+
+\section{椭圆曲线的级结构}
+\label{n3:sec:2001}
+
+\chapref{n3:ch:05}用 \(j\) 不变量区分代数闭域上的椭圆曲线。同一条曲线可以有多个 \(N\) 阶循环子群，所以从 \(j\) 还读不出所选同源的核。现在把核同原曲线一起记下来。若还要区分同一个核的不同生成元，或记下整个 \(N\) 阶挠群的一组基，就要给模点添加更多数据。下面分别列出这三种标记。
+
+\subsection{循环子群与循环同源}
+\label{n3:subsec:2001:01}
+
+设 \(N\ge1\) 在域 \(k\) 中可逆。对椭圆曲线 \(E/k\)，\cref{n3:prop:prime-to-char-torsion}给出 \(E[N](\bar k)\simeq(\mathbb Z/N\mathbb Z)^2\)。因 \(E[N]\) 有限平展，这些点都定义在可分闭包上。若其中的 \(N\) 阶循环子群在绝对 Galois 群作用下稳定，它就定义了 \(E\) 的一个 \(k\)-子群概形 \(C\)。整个子群有定义并不要求某个生成元本身是 \(k\)-有理点。商映射 \(E\to E/C\) 是核为 \(C\) 的可分循环同源。反过来，若 \(\phi:E\to E_1\) 是以 \(C\) 为核的可分同源，由商的泛性质，\(\phi\) 经 \(E/C\) 分解。所余的态射 \(E/C\to E_1\) 次数为一，是使合成等于 \(\phi\) 的唯一同构。次数与核的关系见\secref{n3:sec:0503}。这里用到的商在族上也存在，且与基变换相容，见 \cite[定理~2.2.4、推论~2.2.7]{Cesnavicius2017ModularDescription}。
+
+\ProseParagraphBreak
+
+设 \(S\) 是 \(\mathbb Z[1/N]\) 上的概形。下面的椭圆曲线族 \(E\to S\) 是相对维数一的 Abel 概形，各几何纤维都是带原点的光滑连通亏格一曲线。由\subsecref{n3:subsec:1303:01}中对倍乘的论证，\([N]\) 有限平展，故其核 \(E[N]\) 也是 \(S\) 上的有限平展群概形。
+
+\begin{definition}\label{n3:def:elliptic-level-structures}
+ 在 \(E[N]\) 中指定一个有限平展子群 \(C\)，使它在每个几何纤维中都是 \(N\) 阶循环群，称为 \(\Gamma_0(N)\) \term[jijiegou]{级结构}[level structure]。指定一个截面 \(P\in E[N](S)\)，使其在每个几何纤维中恰有阶 \(N\)，称为 \(\Gamma_1(N)\) 级结构。两组带级结构的曲线之间的同构须保持零截面和所指定的数据。
+\end{definition}
+
+例如在 \(\mathbb C\) 上写 \(E_\tau=\mathbb C/(\mathbb Z\tau+\mathbb Z)\)，其中 \(\operatorname{Im}\tau>0\)。取 \(P_\tau=1/N\) 的剩余类。对 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\operatorname{SL}_2(\mathbb Z)\)，由 \(\gamma\) 给出的同构 \(E_{\gamma\tau}\to E_\tau\) 是乘以 \(c\tau+d\)，于是把 \(P_{\gamma\tau}\) 送到 \((c\tau+d)/N\)。若只要求保持它生成的子群，条件是 \(c\equiv0\pmod N\)，此时 \(d\) 模 \(N\) 自动可逆。若还要求这个同构保持生成元，就须再有 \(d\equiv1\pmod N\)。这两个稳定子正是第二卷第~24.2.1~小节定义的 \(\Gamma_0(N)\) 和 \(\Gamma_1(N)\)。
+
+\subsection{全级结构的 Weil 配对}
+\label{n3:subsec:2001:02}
+
+在同一基底 \(S\) 上，一个有序基就是群概形同构
+\[
+           \alpha:(\mathbb Z/N\mathbb Z)^2_S\xrightarrow{\;\sim\;}E[N].
+\]
+称它为\term[quanjijiegou]{全级结构}[full level structure]。设 \(P,Q\) 是两基向量的像。族上的 Weil 配对 \(E[N]\times_S E[N]\to\mu_{N,S}\) 与基变换相容，见 \cite[第~4~页，定理~2.2~之前]{CaisConrad2006ModularCurves}。由\cref{n3:thm:elliptic-weil-perfect}，Weil 配对 \(e_N(P,Q)\) 在每个几何纤维上都是本原 \(N\) 次单位根。事实上，若它的阶为 \(d<N\)，则 \(dP\) 与 \(P,Q\) 的配对都为一，从而与所有点的配对为一，由非退化性得 \(dP=0\)，矛盾。若按矩阵 \(A\in\operatorname{GL}_2(\mathbb Z/N\mathbb Z)\) 换基，双线性与交错性给出
+\[
+               e_N(P',Q')=e_N(P,Q)^{\det A}.
+\]
+因而在含有指定本原根 \(\zeta_N\) 的基底上，要求 \(e_N(P,Q)=\zeta_N\) 就选定了一种配对值，保留这个配对值的换基矩阵恰是行列式为一的矩阵。若基底不连通，换基矩阵是局部常值的，结论逐点成立。从全级结构只保留 \(P\)，便是 \(\Gamma_1(N)\) 级结构；再只保留它生成的子群，就是 \(\Gamma_0(N)\) 级结构。
+
+\begin{example}\label{n3:ex:cyclic-subgroups-nine}
+ 设 \(k\) 代数闭且特征异于三。在 \(E[9]\) 的 \(81\) 个点中，被三消去的有 \(9\) 个。因此阶恰为九的点有 \(72\) 个。每个九阶循环子群有 \(\varphi(9)=6\) 个生成元，所以共有十二个这样的子群。另一方面，\(E[3]\) 本身也有九个元素，却没有九阶生成元。参数化循环九次同源时，不能把所有九阶子群都计入。
+\end{example}
+
+\subsection{自同构与扭曲}
+\label{n3:subsec:2001:03}
+
+若仅指定一个子群，取负映射 \([-1]\) 总保持该子群。因此，即使在一个没有额外对称性的几何点，模对象仍然有自同构。它对族的影响可以在有理数域上直接看到。
+
+\begin{example}\label{n3:ex:moduli-quadratic-twist}
+ 考察 \(E:y^2=x^3-x+1\) 和 \(E':y^2=x^3-4x+8\)。取 \(u=\sqrt2\)，代换 \((x,y)\mapsto(u^2x,u^3y)\) 将 \(E\) 同构到 \(E'\)，所以两曲线有相同的 \(j\)。在特征零的短 Weierstrass 方程间，保持原点的同构只有这种缩放，见\cref{n3:prop:elliptic-j-classification}的证明。比较一次项和常数项，须有 \(u^4=4,\ u^6=8\)，故 \(u^2=2\)。在 \(\mathbb Q\) 上无解，两曲线并不同构。共轭把所取的同构与 \([-1]\) 复合，正是这一自同构使两种有理形式在扩域后变得相同。
+\end{example}
+
+对任一基概形 \(S\)，把 \(S\) 上的族按 \(S\)-同构取类，再沿态射拉回，可得到取值为集合的函子。假如无级结构椭圆曲线的这个函子由概形 \(Y\) 表示，则上例应给出两个不同的 \(\mathbb Q\)-点，在扩张到 \(\mathbb Q(\sqrt2)\) 后它们又相等。但到概形的两个态射若经忠实平坦扩域后相等，原来已经相等。在代数闭域上，\(j\) 仍能分类；上例表明，仅给定一个 \(j\) 值却不能重建任意底概形上的族。
+
+\subsection{细模空间与粗模空间}
+\label{n3:subsec:2001:04}
+
+若存在基概形 \(Y\) 和其上的一个族，使得对每个 \(S\)，从 \(S\) 到 \(Y\) 的态射与 \(S\) 上模对象的同构类自然一一对应，且对应的族正是该族的拉回，就称 \(Y\) 为这个问题的\term[ximokongjian]{细模空间}[fine moduli space]。\(Y\) 上的这个族称为通用族，它对应于 \(Y\) 的恒等态射。
+
+\ProseParagraphBreak
+
+若把每个 \(S\) 上的族连同它们的同构一起保留下来，还可要求族和同构能沿平展覆盖黏合。这样得到的对象称为\term[modie]{模叠}[moduli stack]。从模叠到概形 \(Y\) 的映射给每个 \(S\) 上的族指定一个 \(S\to Y\)，同构的族给出同一态射，而且指定方式与拉回相容。下面还允许目标是\term[daishukongjian]{代数空间}[algebraic space]，即对角可由概形表示、且能被一个概形平展满射覆盖的平展层。
+
+\ProseParagraphBreak
+
+若这个映射在每个代数闭域的几何点同构类上诱导双射，并且从模叠到任一代数空间的映射都唯一经 \(Y\) 分解，就称 \(Y\) 为\term[cumokongjian]{粗模空间}[coarse moduli space]。例如无级结构椭圆曲线的粗模空间是以 \(j\) 为坐标的仿射直线，见 \cite[命题~3.3.2]{Cesnavicius2017ModularDescription}，复数上的解析描述见 \cite[第~8~节]{Milne-Modular-Functions-MF}。上例的两条曲线给出同一个粗模点。带循环子群的光滑椭圆曲线的粗模曲线记为 \(Y_0(N)\)，添入尖点后记为 \(X_0(N)\)。带指定点时相应地记 \(Y_1(N),X_1(N)\)。记号中的 \(Y\) 和 \(X\) 指参数空间，每个参数所描述的椭圆曲线则是待分类的对象。
+
+\subsection{全级结构的刚性}
+\label{n3:subsec:2001:05}
+
+\begin{lemma}\label{n3:lem:full-level-rigidity}
+ 设 \(E\) 是代数闭域上的椭圆曲线，\(N\ge3\) 且底域特征不整除 \(N\)。固定 \(E[N]\) 的一个有序基以后，逐点保持这个基的椭圆曲线自同构只有恒等映射。
+\end{lemma}
+\begin{proof}
+ 设自同构为 \(u\)，则 \(1-u\) 在整个 \(E[N]\) 上为零。若 \(1-u\ne0\)，它就是同源，核中包含 \(N^2\) 个不同的几何点，故 \(\deg(1-u)\ge N^2\)。另一方面，由\cref{n3:prop:degree-parallelogram}，
+ \[
+            \deg(1-u)+\deg(1+u)=2\deg(1)+2\deg(u)=4 .
+ \]
+ 当 \(N\ge3\) 时这两条不等式不相容。
+\end{proof}
+
+当 \(N=2\) 时，\([-1]\) 在整个二阶挠群上作用平凡。把二阶点全部标出仍不能消去它。对 \(N\ge3\)，上述引理说明了为什么全级结构能够消除几何对象的对称性。参数空间及通用族的存在还要靠构造。具体说，在 \(\mathbb Z[1/N,\zeta_N]\) 上，固定配对值的全级问题有一条光滑的细模曲线 \(Y(N)\)，其紧化 \(X(N)\) 的几何纤维连通。这里采用\cite[定理~2.2、2.3]{CaisConrad2006ModularCurves}的可表示性与尖点定理。\hyperref[n3:sec:2002]{下一节}将把这条曲线与从两个 \(j\) 不变量出发构造的循环同源模曲线联系起来。

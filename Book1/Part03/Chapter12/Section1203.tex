@@ -1,0 +1,162 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 12.3 Artin 与 Swan 导子
+% 纲要位置：数论计划纲要.md，第 652 行。
+
+\section{Artin 与 Swan 导子}
+\label{n1:sec:1203}
+
+给定 Galois 群的一个表示，各层分歧群便会作用在同一个向量空间上。层数增加时，群逐渐变小，被这层群的所有元素固定的向量也可能增多。先用一维表示看什么时候整条直线都被固定，再把这个办法推广到高维。
+
+\ProseParagraphBreak
+
+对全分歧二次 Galois 扩张，令非平凡自同构在复直线上作用为乘以 \(-1\)。只要该自同构还在分歧群中，固定向量就只有零向量。只看非负下标，在 \(\mathbb Q_3(\sqrt3)\) 中它只属于 \(G_0\)，在 \(\mathbb Q_2(i)\) 和 \(\mathbb Q_2(\sqrt2)\) 中则分别留到 \(G_1\) 和 \(G_2\)。换成高维表示时，各层可能固定不同维数的子空间。Artin 导子与 Swan 导子就是将这些子空间的余维按各层的上标长度加权求和。
+
+% 纲要位置：数论计划纲要.md，第 654 行。
+\subsection{惯性不变量的余维}
+\label{n1:subsec:1203:01}
+
+设 \(L/K\) 是非 Archimedes 局部域的有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)，\(G_i\) 为它的下标分歧群。设 \(V\) 为有限维复向量空间。给定 \(G\) 在 \(V\) 上的表示，就是给定群同态 \(\rho\colon G\to\operatorname{GL}(V)\)，使每个 \(s\in G\) 按可逆线性变换 \(\rho(s)\) 作用。对 \(G\) 的子群 \(J\)，记
+\[
+	V^J=\{v\in V:\rho(s)v=v\ \text{对每个 }s\in J\},\qquad
+	c_J(V)=\dim V-\dim V^J .
+\]
+这里 \(V^J\) 是 \(J\) 的不变量空间，\(c_J(V)\) 是它在 \(V\) 中的余维。若 \(J\) 在 \(V\) 上作用平凡，则 \(c_J(V)=0\)。特别地，\(c_{G_0}(V)=0\) 当且仅当表示通过剩余域 Galois 群 \(G/G_0\) 分解，这时称表示无分歧。若 \(G_1\) 作用平凡，则称表示至多温和分歧。函数 \(\chi(s)=\operatorname{Tr}(\rho(s))\) 称为这个表示的\term[biaoshidetezhengbiao]{特征标}[character of a representation]。下面用它来计算 \(c_J(V)\)。
+
+\begin{proposition}\label{n1:prop:invariant-codimension-average}
+	设 \(V\) 为有限群 \(G\) 的有限维复表示，特征标为 \(\chi\)。对每个子群 \(J\subseteq G\)，有
+	\[
+		c_J(V)=\frac1{|J|}\sum_{s\in J}\bigl(\chi(1)-\chi(s)\bigr).
+	\]
+\end{proposition}
+\begin{proof}
+	平均算子 \(P_J=|J|^{-1}\sum_{s\in J}\rho(s)\) 的像包含在 \(V^J\) 中，因为左乘 \(J\) 中一个元素只置换和式的各项。它在 \(V^J\) 上是恒等映射，所以是像为 \(V^J\) 的投影。取迹得 \(\dim V^J=|J|^{-1}\sum_{s\in J}\chi(s)\)，再从 \(\chi(1)=\dim V\) 中减去此式。
+\end{proof}
+
+例如 \(G\) 通过置换作用于有限集 \(X\)，以 \(X\) 为基得到置换表示 \(\mathbb C[X]\)。一个向量被 \(J\) 固定，当且仅当它的系数在每个 \(J\)-轨道上相等。因此 \(c_J(\mathbb C[X])\) 等于 \(|X|\) 减去轨道数。计算 Galois 群在多项式的根上给出的置换表示的导子时，可以直接数轨道。
+
+% 纲要位置：数论计划纲要.md，第 655 行。
+\subsection{温和项与野分歧项}
+\label{n1:subsec:1203:02}
+
+\begin{definition}\label{n1:def:artin-swan-conductors}
+	设 \(L/K\) 为非 Archimedes 局部域的有限 Galois 扩张，\(V\) 为其 Galois 群 \(G\) 的有限维复表示。按各下标分歧群 \(G_i\) 的阶给不变量余维加权，称
+	\begin{equation}\label{n1:eq:lower-artin-swan}
+		a_K(V)=\sum_{i\ge0}\frac{|G_i|}{|G_0|}c_{G_i}(V),\qquad
+		\operatorname{Sw}_K(V)=\sum_{i\ge1}\frac{|G_i|}{|G_0|}c_{G_i}(V)
+	\end{equation}
+	分别为 \(V\) 的\term[Artindaozi]{Artin 导子}[Artin conductor]和\term[Swandaozi]{Swan 导子}[Swan conductor]\footnote{斯旺（Richard Gordon Swan，1933 年生），美国数学家，研究有限群的诱导表示与群环上的投射模。}。这里的导子取指数形式。两者之差 \(c_{G_0}(V)\) 称为温和项；Swan 导子是野分歧项。\symidx{\(a_K(V)\)：表示的 Artin 导子指数}\symidx{\(\operatorname{Sw}_K(V)\)：表示的 Swan 导子}
+\end{definition}
+% 人物资料：https://www.math.uchicago.edu/~swan/bibliography.html （第 9、14 项）；https://www.genealogy.ams.org/id.php?id=6545 。
+
+对 \(i\ge1\)，下标区间 \((i-1,i]\) 经 Herbrand 函数换算后，长度变为 \(|G_i|/|G_0|\)。因此第 \(i\) 项的权重就是这一段的上标长度。若连续几层的群相同，各段的长度都要计入。Artin 导子另有 \(i=0\) 的一项，其权重为 \(1\)，余维在整个惯性群上计算。
+
+\ProseParagraphBreak
+
+充分大的 \(i\) 有 \(G_i=1\)，所以两个和式都只有有限个非零项。因为权重为正，\(a_K(V)=0\) 当且仅当 \(G_0\) 在 \(V\) 上作用平凡，此时它的每个子群也都作用平凡。同理，\(\operatorname{Sw}_K(V)=0\) 恰好要求野惯性 \(G_1\) 作用平凡。
+
+\begin{proposition}\label{n1:prop:conductor-upper-integral}
+	设 \(G=\operatorname{Gal}(L/K)\) 为有限 Galois 局部域扩张的群，\(V\) 为其有限维复表示。以上标群 \(G^u\) 计算，有
+	\[
+		\operatorname{Sw}_K(V)=\int_0^\infty c_{G^u}(V)\,\mathrm{d}u,\qquad
+		a_K(V)=c_{G^0}(V)+\int_0^\infty c_{G^u}(V)\,\mathrm{d}u .
+	\]
+	若 \(N\triangleleft G\) 在 \(V\) 上作用平凡，则由 \(L/K\) 计算与由 \(L^N/K\) 计算所得的两个导子分别相等。
+\end{proposition}
+\begin{proof}
+	在 \(i-1<t<i\)（整数 \(i\ge1\)）上，下标群为 \(G_i\)，Herbrand 函数 \(\varphi_{L/K}\) 的斜率是 \(|G_i|/|G_0|\)。令 \(u=\varphi_{L/K}(t)\)，这一段的上标长度恰是该斜率，而在其内部有 \(G^u=G_i\)。对所有这类区间的积分求和，就得到\eqref{n1:eq:lower-artin-swan}的第二个和式。端点不影响积分。再由 \(G^0=G_0\) 加回温和项，即得 Artin 导子的积分公式。
+
+	取自然商映射 \(q\colon G\rightarrow G/N\)。由\cref{n1:thm:herbrand-quotient}，\(q(G^u)=(G/N)^u\) 对 \(u\ge0\) 成立。由于 \(G\) 在 \(V\) 上的作用通过 \(q\) 分解，两边在 \(V\) 上的不变子空间相同，所以温和项及上式中的被积函数逐项相同。
+\end{proof}
+
+记 \(G_K=\operatorname{Gal}(K^{\mathrm{sep}}/K)\)，其中 \(K^{\mathrm{sep}}\) 是选定的可分闭包。为说明怎样给 \(G_K\) 的表示定义导子，先用\secref{n1:sec:1301}中将要证明的两个事实。当 \(L/K\) 遍历 \(K^{\mathrm{sep}}\) 中的有限 Galois 扩张时，子群 \(\operatorname{Gal}(K^{\mathrm{sep}}/L)\) 构成 \(G_K\) 的单位元邻域基，而且限制映射 \(G_K\to\operatorname{Gal}(L/K)\) 满射。
+
+\ProseParagraphBreak
+
+若 \(G_K\) 的有限维复表示连续且像有限，则其像在 \(\operatorname{GL}(V)\) 中离散，故核是开子群。它包含某个 \(\operatorname{Gal}(K^{\mathrm{sep}}/L)\)，所以可以把表示看作有限群 \(\operatorname{Gal}(L/K)\) 的表示。若有两个这样的扩张，可以先在它们的合成域计算导子，再分别取商。上面的命题保证 \(a_K(V)\) 和 \(\operatorname{Sw}_K(V)\) 只依赖这个表示。
+
+\begin{example}\label{n1:exm:conductor-quadratic-character}
+	设 \(L/K\) 是全分歧二次 Galois 扩张，\(\epsilon\) 是其非平凡的一维复特征标。若 \(b\) 是满足 \(G_b\ne1\) 的最大非负整数，则 \(G_0=\cdots=G_b=G\)，其后均平凡。在这些群为 \(G\) 的层上，固定子空间的余维都是 \(1\)，故 \(a_K(\epsilon)=b+1,\ \operatorname{Sw}_K(\epsilon)=b\)。由\eqref{n1:eq:hilbert-different-sum}，\(d_{L/K}=\sum_{i\ge0}(|G_i|-1)=b+1\)。对 \(\mathbb Q_2(i)\) 与 \(\mathbb Q_2(\sqrt2)\)，\subsecref{n1:subsec:1105:02}算得不同指数分别为 \(2,3\)。它们的一维符号表示有相同的温和项 \(1\)，Swan 导子分别为 \(1,2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 656 行。
+\subsection{诱导、直和与导子计算}
+\label{n1:subsec:1203:03}
+
+在直和中，向量被 \(J\) 固定当且仅当它的各个分量都被 \(J\) 固定，故 \((V_1\oplus V_2)^J=V_1^J\oplus V_2^J\)。由\eqref{n1:eq:lower-artin-swan}，Artin 导子和 Swan 导子都对直和可加。再看从一个中间域向底域诱导表示的情形。设 \(K\subseteq M\subseteq L\)，\(L/K\) 为有限 Galois 扩张，记 \(G=\operatorname{Gal}(L/K),\ H=\operatorname{Gal}(L/M)\)。取 \(H\) 的有限维复表示 \(W\)。将 \(W\) 从 \(H\) 诱导到 \(G\)，所得的\term[youdaobiaoshi]{诱导表示}[induced representation]是
+\[
+	\operatorname{Ind}_H^G W=\mathbb C[G]\otimes_{\mathbb C[H]}W.
+\]
+这里 \(\mathbb C[G]\) 是以 \(G\) 为基、把群的乘法双线性延拓得到的群代数。让 \(H\) 在 \(\mathbb C[G]\) 上右乘，在 \(W\) 上按给定的表示左作用。于是张量积中的关系为 \((th)\otimes w=t\otimes(hw)\)（\(h\in H\)）。每个左陪集 \(tH\) 各取一个代表 \(t\)。因为 \(\mathbb C[G]\) 是各 \(t\mathbb C[H]\) 的直和，诱导表示的空间就是各 \(t\otimes W\) 的直和，维数为 \([G:H]\dim W=[M:K]\dim W\)。群 \(G\) 在第一个因子上左乘。若 \(s\in G\) 且 \(st=t'h\)，其中 \(t'\) 是相应的陪集代表，\(h\in H\)，则 \(s(t\otimes w)=t'\otimes(hw)\)。即使 \(W\) 上的作用平凡，\(G\) 在这些陪集上的置换也可能带来分歧。
+
+\begin{theorem}[导子的诱导公式]\label{n1:thm:artin-conductor-induction}
+	设 \(L/K\) 为非 Archimedes 局部域的有限 Galois 扩张，\(M\) 是中间域，\(G=\operatorname{Gal}(L/K),\ H=\operatorname{Gal}(L/M)\)。对 \(H\) 的每个有限维复表示 \(W\)，有
+	\begin{equation}\label{n1:eq:artin-conductor-induction}
+		a_K(\operatorname{Ind}_H^G W)
+		=f_{M/K}\bigl(a_M(W)+d_{M/K}\dim W\bigr),
+	\end{equation}
+	其中 \(f_{M/K}=[k_M:k_K]\)，\(d_{M/K}=v_M(\mathfrak D_{M/K})\)，赋值规范为 \(v_M(\pi_M)=1\)。
+\end{theorem}
+\begin{proof}
+	先把导子写成对群元素求和的形式。对 \(s\ne1\)，按\eqref{n1:eq:ramification-depth}，\(i_G(s)\) 是 \(s\) 所属的非负下标分歧群的个数。它在惯性群外为零，在惯性群内等于 \(v_L(s\pi_L-\pi_L)\)。因每个 \(G_i\) 都是正规子群，共轭的元素属于相同的各层，因而深度相等。导子公式的分母是 \(|G_0|\)。为了写成取遍整个 \(G\) 的平均值，需要用到 \(|G|/|G_0|=f_{L/K}\)。据此定义在共轭类上为常数的函数
+	\[
+		A_G(s)=-f_{L/K}i_G(s)\quad(s\ne1),\qquad
+		A_G(1)=f_{L/K}\sum_{s\ne1}i_G(s)=f_{L/K}d_{L/K}.
+	\]
+	最后一个等号来自\eqref{n1:eq:hilbert-different-sum}。对 \(G\) 的表示 \(V\)，把\cref{n1:prop:invariant-codimension-average}代入\eqref{n1:eq:lower-artin-swan}，分子中的 \(|G_i|\) 恰好消去每层平均的分母。再交换求和，用 \(|G|=f_{L/K}|G_0|\)，得到
+	\begin{equation}\label{n1:eq:artin-class-sum}
+		a_K(V)=\frac{1}{|G_0|}\sum_{s\ne1}i_G(s)(\chi(1)-\chi(s))
+		=\frac1{|G|}\sum_{s\in G} A_G(s)\chi(s).
+	\end{equation}
+
+	对 \(H\) 用 \(L/M\) 作同样的构造，得到 \(A_H\)。由 \(H_i=H\cap G_i\)，对每个 \(s\in H\setminus\{1\}\) 有 \(i_H(s)=i_G(s)\)。由于 \(f_{L/K}=f_{L/M}f_{M/K}\)，所以 \(A_G(s)=f_{M/K}A_H(s)\)。在单位元处，由\cref{n1:thm:different-tower}，两者的差为
+	\[
+		A_G(1)-f_{M/K}A_H(1)
+		=f_{L/K}e_{L/M}d_{M/K}=|H|f_{M/K}d_{M/K},
+	\]
+	这里用了 \(|H|=e_{L/M}f_{L/M}\)。
+
+	记 \(\eta\) 为 \(W\) 的特征标。诱导表示中，\(s\in G\) 只在被它固定的陪集 \(tH\) 上对迹有贡献，因为其余各份空间都被送到另一份空间，所对应的对角块为零。若 \(stH=tH\)，则 \(st=t(t^{-1}st)\)，这一份对迹的贡献就是 \(\eta(t^{-1}st)\)。因此对任何在共轭类上为常数的 \(A\)，有
+	\[
+		\frac1{|G|}\sum_{s\in G}A(s)\chi_{\operatorname{Ind} W}(s)
+		=\frac1{|G|}\sum_{tH\in G/H}\sum_{h\in H}A(tht^{-1})\eta(h)
+		=\frac1{|H|}\sum_{h\in H}A(h)\eta(h).
+	\]
+	取 \(A=A_G\)。右侧中 \(f_{M/K}A_H\) 的贡献是 \(f_{M/K}a_M(W)\)，单位元处的差额再贡献 \(f_{M/K}d_{M/K}\eta(1)\)。相加即得\eqref{n1:eq:artin-conductor-induction}。
+\end{proof}
+
+取 \(W=\mathbb C\) 为平凡表示，便得到 \(G\) 在左陪集上的置换表示 \(\mathbb C[G/H]\)。陪集 \(tH\) 对应于 \(K\)-嵌入 \(t|_M:M\hookrightarrow L\)，因为两个自同构在 \(M\) 上的限制相同当且仅当它们属于同一个左陪集。由\cref{n1:thm:discriminant-norm-different}与诱导公式，
+\begin{equation}\label{n1:eq:permutation-conductor-discriminant}
+	a_K(\mathbb C[G/H])=f_{M/K}d_{M/K}=v_K(\mathfrak d_{M/K}).
+\end{equation}
+这给出局部导子与判别式的一个直接联系，\(M/K\) 在这里可以不正规。
+
+\begin{example}[\(S_3\) 二维表示的导子]\label{n1:exm:s3-conductor-three}
+	在 \(K=\mathbb Q_3\) 上取 \(F=X^3+3X+3\)，令 \(\alpha\) 为一根，\(M=K(\alpha)\)，\(L\) 为分裂域。\(F\) 是 Eisenstein 多项式，\(\alpha\) 是 \(M\) 的统一化元并给出整基。由不同理想的导数公式，\(d_{M/K}=v_M(3(\alpha^2+1))=3\)。三次式的判别式是 \(\Delta=-4\cdot3^3-27\cdot3^2=-27\cdot13\)，在 \(K\) 中的赋值为 \(3\)。根的两两之差的乘积是 \(\Delta\) 的一个平方根，奇置换改变这个乘积的符号。因 \(\Delta\) 非平方，Galois 群含有奇置换，阶为偶数。又因 \(F\) 不可约，该群传递地置换三个根，阶被 \(3\) 整除，故 \(G=S_3\)。由于 \(M/K\) 为三次扩张，\(M\) 不包含二次域 \(K(\sqrt\Delta)\)。于是 \(M(\sqrt\Delta)/M\) 为二次扩张，由 \([L:M]=2\) 可知 \(L=M(\sqrt\Delta)\)。
+
+	在 \(M\) 中有 \(v_M(\Delta)=9\)。将 \(v_M\) 延拓到 \(L\) 并保持 \(M\) 上的赋值不变时，\(\sqrt{\Delta}\) 的赋值为 \(9/2\)，故 \(e(L/M)=2\)，二次扩张 \(L/M\) 全分歧。其剩余特征为 \(3\)，故分歧温和，不同指数为 \(1\)。塔式公式给出 \(d_{L/K}=1+2\cdot3=7\)。扩张 \(L/K\) 全分歧，\(G_0=S_3\)，由\cref{n1:thm:ramification-graded-quotients}，野惯性群 \(G_1\) 是它的正规 Sylow \(3\)-子群 \(A_3\)。正下标群只能从 \(A_3\) 降至 \(1\)。若最后一个非平凡下标为 \(b\)，则 \(7=(6-1)+b(3-1)\)，故 \(b=1\)。因此最后的上标跳跃为 \(\varphi_{L/K}(1)=1/2\)。
+
+	把根的置换表示写成由 \((1,1,1)\) 张成的不变直线与平面 \(V=\{(x_1,x_2,x_3)\in\mathbb C^3:x_1+x_2+x_3=0\}\) 的直和。三循环固定的向量三个坐标相等，在 \(V\) 内只有零向量，故 \(c_{G_0}(V)=c_{G_1}(V)=2\)。于是
+	\[
+		\operatorname{Sw}_K(V)=\frac{3}{6}\cdot2=1,\qquad a_K(V)=2+1=3 .
+	\]
+	平凡直线的导子为零，故这个结果也由\eqref{n1:eq:permutation-conductor-discriminant}得到。在长度为 \(1/2\) 的正上标区间内，不变量的余维一直为 \(2\)，它对积分的贡献恰为 \(1\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 657 行。
+\subsection{有限像表示的导子整数性}
+\label{n1:subsec:1203:04}
+
+从\eqref{n1:eq:lower-artin-swan}已经知道两个导子是非负有理数，分母都整除 \(|G_0|\)。温和表示的两个导子直接是整数。对置换表示，\eqref{n1:eq:permutation-conductor-discriminant}也已给出整数性，因为每个有限 \(G\)-集都是若干轨道 \(G/H\) 的不交并。一般复表示的整数性还要用到交换扩张上标跳跃的算术性质。
+
+\begin{theoremdefinition}\label{n1:thm:finite-image-conductor-integrality}
+	设 \(K\) 为非 Archimedes 局部域，\(V\) 为 \(G_K\) 的有限维连续复表示，且表示的像有限，则 \(a_K(V)\) 和 \(\operatorname{Sw}_K(V)\) 都是非负整数。称整理想 \(\mathfrak m_K^{a_K(V)}\) 为 \(V\) 的\term[Artindaozilixiang]{Artin 导子理想}[Artin conductor ideal]，其中 \(\mathfrak m_K\) 是 \(\mathcal O_K\) 的极大理想。
+\end{theoremdefinition}
+这个定理的经典表述见\cite[第 VI 章第 2 节，定理~\(1'\) 及命题~2 的推论~\(1'\)]{Serre-LocalFields}。下面给出从 Hasse–Arf 定理到导子整数性的推导。所用的跳跃整数性将在\subsecref{n1:subsec:1204:02}中陈述，其证明安排在\subsecref{n1:subsec:1506:04}。
+\begin{proof}
+	先设 \(V\) 只有一维，对应特征标 \(\eta\)。若惯性作用平凡，则两个导子均为零。否则，把 \(\eta\) 看作某个有限 Galois 群 \(\operatorname{Gal}(L/K)\) 的特征标，令 \(E=L^{\ker\eta}\)，其 Galois 群 \(D\) 同构于 \(\eta\) 的像，是有限循环群，\(\eta\) 在 \(D\) 上忠实。记 \(b\) 为 \(D^u\ne1\) 的最后一个非负上标。对于 \(0\le u\le b\)，不变量为零，对于 \(u>b\)，整条直线都被固定。由\cref{n1:prop:conductor-upper-integral}，\(\operatorname{Sw}_K(\eta)=b,\ a_K(\eta)=1+b\)。由于 \(E/K\) 是交换扩张，Hasse–Arf 定理保证 \(b\) 为整数。这也包括 \(b=0\) 的温和情形。
+
+	对任意维数的 \(V\)，选取实现它的有限 Galois 扩张 \(L/K\)，记群为 \(G\)。这里使用的有限群结果是\term[Braueryoudaodingli]{Brauer 诱导定理}[Brauer's induction theorem]\footnote{布劳尔（Richard Dagobert Brauer，1901--1977），生于德国，研究有限群的特征标和模表示。}。它断言任何有限群复表示的特征标都是子群的一维特征标诱导所得特征标的整系数线性组合（\cite[第 VI 章第 1 节，第 99 页]{Serre-LocalFields}）。因此存在子群 \(H_j\subseteq G\)、一维特征标 \(\eta_j\) 与整数 \(n_j\)，使 \(\chi_V=\sum_j n_j\chi_{\operatorname{Ind}_{H_j}^G\eta_j}\)。令 \(M_j=L^{H_j}\)。将 \(\eta_j\) 与满射 \(G_{M_j}\to\operatorname{Gal}(L/M_j)=H_j\) 复合，就能把它看作 \(G_{M_j}\) 的连续有限像一维特征标。由第一段，\(a_{M_j}(\eta_j)\in\mathbb Z\)。由\cref{n1:thm:artin-conductor-induction}，相应诱导表示的导子也是整数。由于\eqref{n1:eq:artin-class-sum}对特征标线性，\(a_K(V)\) 为这些整数的整系数组合。减去整数 \(c_{G_0}(V)\) 即得 Swan 导子的整数性。两者的非负性由原来的余维求和式给出。
+\end{proof}
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Brauer/ 。
+
+\cref{n1:exm:s3-conductor-three}说明，在一般的非交换扩张中，一个表示的导子为整数，仍容许分歧群在分数上标处发生跳跃。

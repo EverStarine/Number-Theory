@@ -1,0 +1,46 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：Ore 局部化的条件
+
+\section{Ore 局部化的条件}
+\label{n3:sec:E02}
+
+把两个左分式 \(a^{-1}r\) 和 \(s^{-1}b'\) 相乘，中间出现 \(rs^{-1}\)。要将乘积重新写成左分式，先试着在原环中解 \(tr=bs\)，其中 \(t\) 也得是允许的分母。这样，添入逆元后便有 \(rs^{-1}=t^{-1}b\)。在交换环里可取 \(t=s,\ b=r\)。在\secref{n3:sec:E01}的半直积群代数中，下面会算到一个必须换分母的例子。
+
+\ProseParagraphBreak
+
+设 \(R\) 是有单位元的环，\(S\subset R\) 含 \(1\)、不含 \(0\)，对乘法封闭，并设每个分母都是正则元，即在左乘和右乘时都可消去。若对每个 \(r\in R,\ s\in S\)，都存在 \(t\in S,\ b\in R\) 使 \(tr=bs\)，就称 \(S\) 满足\term[Oretiaojian]{左 Ore 条件}[left Ore condition]。\footnote{厄斯泰因·奥尔（Øystein Ore，1899--1968），挪威数学家，研究了非交换多项式环及非交换环的分式构造。}右 Ore 条件要求存在 \(t'\in S,\ b'\in R\) 使 \(rt'=sb'\)。在上述正则元假设下，同时满足这两个条件就可以构造\term[Orejubuhua]{Ore 局部化}[Ore localization] \(R_S\)。原环嵌入 \(R_S\)，其中每个元素既可写成 \(s^{-1}r\)，也可写成 \(r'(s')^{-1}\)。对于任何把 \(S\) 送入单位群的环同态 \(\phi:R\to B\)，其延拓必须把 \(s^{-1}r\) 送到 \(\phi(s)^{-1}\phi(r)\)；Ore 分式的通分关系保证这一规定与代表元无关。
+
+\ProseParagraphBreak
+
+对 Iwasawa 代数，分母的选择还要考虑所研究的模。设 \(G\) 是紧 \(p\) 进李群，\(H\) 是闭正规子群，且 \(\Gamma=G/H\simeq\mathbb Z_p\)。以下取 \(R=\Lambda(G)\)，把模写成左模。对 \(s\in R\)，右乘 \(s\) 得到左 \(R\)-模映射 \(R\to R\)，余核是 \(R/Rs\)。若将它限制为 \(\Lambda(H)\)-模后已有有限多个生成元，就把 \(s\) 选作分母。这样得到的集合为
+
+\begin{equation}\label{n3:eq:appe:canonical-ore}
+       S=\{s\in R:\ R/Rs\text{ 在 }\Lambda(H)\text{ 上有限生成}\}.
+\end{equation}
+这个集合由 \(G\) 和指定的 \(H\) 决定。由典范 Ore 集定理，其中的元素都是正则元，\(S\) 对乘法封闭，且同时满足左右 Ore 条件。一般情形采用 \cite[第~2~节，定理~2.4]{CoatesEtAl2005GL2Main}。
+
+\ProseParagraphBreak
+
+其中的乘法封闭性可以直接核对。给定 \(s,t\in S\)，由于 \(Rst\subset Rt\)，从 \(R/Rst\) 到 \(R/Rt\) 有一个自然满射，核为 \(Rt/Rst\)。右乘 \(t\) 把 \(R\) 映到 \(Rt\)，并将 \(Rs\) 送入 \(Rst\)，因而诱导 \(R/Rs\to Rt/Rst\) 的满射。核是有限生成模 \(R/Rs\) 的商，目标 \(R/Rt\) 也有限生成。提升目标的一组生成元，再加上核的一组生成元，就得到 \(R/Rst\) 在 \(\Lambda(H)\) 上的有限生成系。因此 \(st\in S\)。接下来回到半直积，看看从右边换到左边时需要哪个分母。
+
+\begin{example}\label{n3:exm:appe:ore-powers}
+ 回到\cref{n3:prop:appe:ordered-series}的半直积，记 \(u=[h]=1+X\)。右乘 \(Y\) 将每一项 \(a_j(X)Y^j\) 变为 \(a_j(X)Y^{j+1}\)。因而左理想 \(RY\) 恰由有序展开中常数系数 \(a_0(X)\) 为零的元素组成。取这个系数诱导左 \(\Lambda(H)\)-模同构
+ \[
+                  R/RY\simeq\Lambda(H)=\mathbb Z_p[[X]],
+ \]
+ 所以 \(Y\in S\)。
+
+ 现在只允许使用 \(1,Y,Y^2,\ldots\) 作分母。为使 \(uY^{-1}\) 的分母移到左边，必须能找到 \(j\ge0\) 使 \(Y^j u\in RY\)。在 \(R/RY\) 的上述坐标中，由乘法公式可知，左乘 \(Y\) 把 \(a\) 变为 \(\sigma(a)-a\)。特别地，
+ \[
+      (\sigma-1)(1+X)\equiv pX\pmod{X^2}.
+ \]
+ 因为 \(\sigma(X)\equiv(1+p)X\bmod X^2\)，而 \(\sigma\) 保持理想 \((X^2)\)，再迭代 \(j-1\) 次得 \((\sigma-1)^j(1+X)\equiv p^jX\bmod X^2\)（\(j\ge1\)）。在 \(\mathbb Z_p[[X]]/(X^2)\) 中这个元素非零。取 \(j=0\) 时 \(u\) 的像也非零。所以仅取 \(Y\) 的各次幂不能满足左 Ore 条件。
+
+ 要找到合用的分母，可以从 \(tu=uY\) 解出 \(t=uYu^{-1}\)。还要验证 \(t\in S\)。由于 \(u\) 是单位，\(Rt=RuYu^{-1}=RYu^{-1}\)，所以右乘 \(u^{-1}\) 在两个商左模 \(R/RY\) 和 \(R/Rt\) 之间诱导同构。这就验证了所需的有限生成性，因而 \(uY^{-1}=t^{-1}u\) 在 \(R_S\) 中成立。
+\end{example}
+
+算术应用还需要倒置 \(p\)。在一般的 \(G,H\) 下，投影到 \(\Gamma\) 给出 \(R/Rp\to\mathbb F_p[[\Gamma]]\) 的满射。由于 \(H\) 在目标模上作用平凡，\(\Lambda(H)\) 通过模 \(p\) 的增广映射 \(\Lambda(H)\to\mathbb F_p\) 作用。这个目标模同构于单变量形式幂级数环，作为 \(\mathbb F_p\)-空间是无限维的，故也无法在 \(\Lambda(H)\) 上有限生成。因此 \(p\notin S\)。令
+\[
+               S^*=\bigcup_{n\ge0}p^n S .
+\]
+在每个 \(\mathbb Z_p[G/U]\) 中，乘 \(p\) 都是单射，取逆极限后仍然如此。又因 \(p\) 属于中心，若 \(tr=bs\)，则 \((p^nt)r=b(p^ns)\)，右侧的换边等式同理。故 \(S^*\) 仍是两侧正则 Ore 集，而且 \(R_{S^*}=R_S[1/p]\)。后一等式也可由局部化的泛性质直接验证，见 \cite[第~3~节，式~(11)]{CoatesEtAl2005GL2Main}。

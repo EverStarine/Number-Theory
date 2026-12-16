@@ -1,0 +1,174 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 9.4 分圆类群与正则素数
+% 纲要位置：数论计划纲要.md，第 512 行。
+
+\section{分圆类群与正则素数}
+\label{n1:sec:0904}
+
+给定奇素数 \(p\)，怎样判断 \(\mathbb Q(\zeta_p)\) 的理想类群中有没有阶为 \(p\) 的元素？由有限交换群的结构定理，这等价于问 \(p\) 是否整除该域的类数。对分圆域 \(\mathbb Q(\zeta_p)\)，只做有理数运算就能回答这个问题。
+
+\ProseParagraphBreak
+
+以 \(p=37\) 为例，\(\mathbb Q(\zeta_{37})\) 的次数是 \(36\)。Kummer 判据把类数的整除问题化为检查 \(B_2,B_4,\ldots,B_{34}\) 这十七个 Bernoulli 数的既约分子。只要发现其中一个分子是 \(37\) 的倍数，就能断定类群有阶为 \(37\) 的元素。下面先建立 Bernoulli 数的递推和分母公式，再用 \(B_{32}\) 完成这个检验。
+
+% 纲要位置：数论计划纲要.md，第 514 行。
+\subsection{Bernoulli 数}
+\label{n1:subsec:0904:01}
+
+在形式幂级数环 \(\mathbb Q[[T]]\) 中，\((e^T-1)/T\) 的常数项为 \(1\)，故有唯一的乘法逆元。将它写成
+\begin{equation}\label{n1:eq:bernoulli-generating-series}
+	\frac{T}{e^T-1}=\sum_{n\ge0}B_n\frac{T^n}{n!}.
+\end{equation}
+这些有理数 \(B_n\) 称为\term[Bernoullishu]{Bernoulli 数}[Bernoulli numbers]\footnote{雅各布·伯努利（Jacob Bernoulli，1655--1705），瑞士数学家，研究整数幂和与概率。}。\symidx{\(B_n\)：第 \(n\) 个 Bernoulli 数，本书取 \(B_1=-1/2\)}将两侧乘以 \(e^T-1\)，比较 \(T\) 及 \(T^{n+1}\) 的系数得到
+\begin{equation}\label{n1:eq:bernoulli-binomial-recursion}
+	B_0=1,\qquad \sum_{j=0}^{n}\binom{n+1}{j}B_j=0\quad(n\ge1).
+\end{equation}
+例如 \(1+2B_1=0\)，而 \(1+3B_1+3B_2=0\)，故 \(B_1=-1/2,\ B_2=1/6\)。若记左侧生成函数为 \(F(T)\)，则 \(F(-T)=F(T)+T\)，因而 \(F(T)+T/2\) 为偶级数。所有奇指标 \(n>1\) 都有 \(B_n=0\)。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/
+
+\ProseParagraphBreak
+
+Bernoulli 数也出现在连续整数的幂和里。对正整数 \(M,n\)，置 \(S_n(M)=\sum_{a=0}^{M-1}a^n\)。由有限等比级数公式，\(\sum_{a=0}^{M-1}e^{aT}=F(T)(e^{MT}-1)/T\)。比较 \(T^n/n!\) 的系数，有
+\begin{equation}\label{n1:eq:bernoulli-power-sum}
+	S_n(M)=\sum_{j=0}^{n}\binom{n+1}{j}\frac{B_j}{n+1} M^{n+1-j}.
+\end{equation}
+其中一次项是 \(B_n M\)。取素数 \(\ell\)，将两边除以 \(M\)，再取 \(M=\ell^r\)，则 \(B_n\) 成为常数项，其余各项都含 \(M\) 的正整数次幂。取足够大的 \(r\)，可以约去其余各项分母中的 \(\ell\) 因子。因此，要确定 \(B_n\) 的分母含有多少个 \(\ell\) 因子，可以改看 \(S_n(\ell^r)/\ell^r\) 的分母。由此得到 von Staudt--Clausen 分母公式\footnote{冯·施陶特（Karl Georg Christian von Staudt，1798--1867）研究射影几何和 Bernoulli 数。克劳森（Thomas Clausen，1801--1885）研究数论和天文计算。}。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Von_Staudt/ 及 https://mathshistory.st-andrews.ac.uk/Biographies/Clausen/
+
+\begin{theorem}[von Staudt--Clausen]\label{n1:thm:von-staudt-clausen}
+	对正偶数 \(n\)，有
+	\[
+		B_n+\sum_{\substack{\ell\ \text{素数}\\\ell-1\mid n}}\frac{1}{\ell}
+		\in\mathbb Z .
+	\]
+	因此 \(B_n\) 的既约正分母恰是满足 \(\ell-1\mid n\) 的所有素数 \(\ell\) 的乘积。
+\end{theorem}
+\begin{proof}
+	固定素数 \(\ell\)，以 \(\mathbb Z_{(\ell)}\) 表示既约分母与 \(\ell\) 互素的有理数所成的环。先比较连续两个模数的幂和。将 \(0\le a<\ell^{r+1}\) 唯一写成 \(b+k\ell^r\)，其中 \(0\le b<\ell^r,\ 0\le k<\ell\)。在 \((b+k\ell^r)^n\) 的展开中，含 \(\ell^{2r}\) 的各项都被 \(\ell^{r+1}\) 整除，因为 \(r\ge1\)。一次校正项对 \(k\) 求和后含因子 \(n\ell^r\sum_{k=0}^{\ell-1}k\)。当 \(\ell\) 为奇数时，\(\ell\mid\ell(\ell-1)/2\)；当 \(\ell=2\) 时，\(n\) 是偶数。因此
+	\[
+		S_n(\ell^{r+1})\equiv \ell S_n(\ell^r)\pmod{\ell^{r+1}} .
+	\]
+	两边除以 \(\ell^{r+1}\)，可知 \(S_n(\ell^{r+1})/\ell^{r+1}\) 与 \(S_n(\ell^r)/\ell^r\) 相差一个整数。把各级的差相加，得 \(S_n(\ell^r)/\ell^r-S_n(\ell)/\ell\in\mathbb Z\)。
+
+	由\eqref{n1:eq:bernoulli-power-sum}，\(S_n(\ell^r)/\ell^r-B_n\) 是若干项 \(c_j\ell^{r(n-j)}\)（\(j<n\)）的和，各个有理系数 \(c_j\) 与 \(r\) 无关。取足够大的 \(r\)，\(\ell\) 的幂就能约去每个分母中全部的 \(\ell\) 因子。由此得到 \(B_n-S_n(\ell)/\ell\in\mathbb Z_{(\ell)}\)。
+
+	若 \(\ell-1\mid n\)，则每个非零剩余类的 \(n\) 次幂都是 \(1\)，故 \(S_n(\ell)\equiv-1\pmod\ell\)。若 \(\ell-1\nmid n\)，取 \(\mathbb F_\ell^\times\) 的生成元 \(g\)。以 \(g\) 乘遍所有非零剩余类只是将它们重排，故 \((g^n-1)S_n(\ell)\equiv0\pmod\ell\)。因 \(g^n\ne1\)，得 \(S_n(\ell)\equiv0\pmod\ell\)。于是前一情形 \(B_n+1/\ell\in\mathbb Z_{(\ell)}\)，后一情形 \(B_n\in\mathbb Z_{(\ell)}\)。定理中的和只有有限项，因为 \(\ell\le n+1\)。补入它们以后所得有理数属于每个 \(\mathbb Z_{(\ell)}\)，故为整数。在补入之前，每个须补的素数在既约分母中恰出现一次，便得分母公式。
+\end{proof}
+
+例如对 \(n=12\)，由 \(12\) 的正因子逐个检验 \(\ell-1\)，所需素数恰为 \(2,3,5,7,13\)。它们的乘积为 \(2730\)，而递推给出 \(B_{12}=-691/2730\)。分母的每个素因子都来自上述幂和同余，分子中的 \(691\) 则会在判断正则性时出现。
+
+% 纲要位置：数论计划纲要.md，第 515 行。
+% 纲要条目：正则素数与理想类群
+\subsection{正则素数与理想类群}
+\label{n1:subsec:0904:02}
+
+设 \(p\) 为奇素数，\(\zeta_p\) 是本原 \(p\) 次单位根。以下写 \(K=\mathbb Q(\zeta_p)\)、\(F=\mathbb Q(\zeta_p+\zeta_p^{-1})\)，以 \(c\) 表示复共轭。由\cref{n1:thm:class-number-finite}，理想类群 \(\operatorname{Cl}(K)\) 有限，其阶记为 \(h_K\)。
+
+\begin{definition}\label{n1:def:regular-cyclotomic-prime}
+	若奇素数 \(p\) 不整除 \(\mathbb Q(\zeta_p)\) 的类数，就称 \(p\) 为\term[zhengzesushu]{正则素数}[regular prime]；若 \(p\) 整除这个类数，就称 \(p\) 为\term[feizhengzesushu]{非正则素数}[irregular prime]。
+\end{definition}
+
+令 \(A=\operatorname{Cl}(K)[p^\infty]\)，即其中被某个 \(p\) 的幂消去的类组成的子群。由有限交换群的分解，\(p\) 正则恰好意味着 \(A=0\)。例如 \(p=3\) 时 \(K=\mathbb Q(\sqrt{-3})\)，其整数环已在\subsecref{n1:subsec:0801:03}中证明可作带余除法，故 \(h_K=1\)。定义只检验素因子 \(p\)，容许类数含有其他素因子。
+
+% 纲要位置：数论计划纲要.md，第 516 行。
+% 纲要条目：分圆类群的正部、负部与相对类数
+\subsection{分圆类群的正部、负部与相对类数}
+\label{n1:subsec:0904:03}
+
+复共轭在 \(A\) 上诱导阶整除 \(2\) 的自同构。用加法写类群，记
+\[
+	A^+=\{x\in A:cx=x\},\qquad A^-=\{x\in A:cx=-x\}.
+\]
+由\cref{n1:prop:odd-involution-splitting}，因为 \(p\) 为奇数，\(A\) 中每个类都唯一分解成正部与负部之和。要从类数读出两个部分的阶，还须把正部同实子域的类群联系起来。
+
+\begin{proposition}\label{n1:prop:cyclotomic-plus-class-group}
+	设 \(p\) 为奇素数，\(K=\mathbb Q(\zeta_p)\)，\(F=\mathbb Q(\zeta_p+\zeta_p^{-1})\)。写 \(h_F,h_K\) 为两个域的类数，\(A^\pm\) 为 \(\operatorname{Cl}(K)[p^\infty]\) 在复共轭下的正负部分。则
+	\[
+		|A^+|=p^{v_p(h_F)},\qquad |A^-|=p^{v_p(h_K)-v_p(h_F)} .
+	\]
+	其中 \(A^-\) 是从 \(\operatorname{Cl}(K)[p^\infty]\) 到 \(\operatorname{Cl}(F)[p^\infty]\) 的理想范数同态的核。
+\end{proposition}
+\begin{proof}
+	因 \(K/F\) 为复共轭给出的二次扩张，由\cref{n1:prop:cyclotomic-class-plus}，理想延拓 \(j\) 将 \(\operatorname{Cl}(F)[p^\infty]\) 同构地映到 \(A^+\)。源群的阶是 \(h_F\) 的 \(p\) 部分，由此得第一式。对 \(x\in A\)，有 \(j(Nx)=x+cx\)。延拓在所考察的群上单射，故 \(Nx=0\) 等价于 \(cx=-x\)。最后 \(|A|=p^{v_p(h_K)}=|A^+||A^-|\)，两边除以正部的阶即得第二式。
+\end{proof}
+
+称 \(h^-\coloneqq h_K/h_F\) 为这里的\term[xiangduileishu]{相对类数}[relative class number]。在素分圆域中此商为整数\cite[第~43~页]{Ribet-Bernoulli-Ideal-Classes}。由上面的命题，\(p\mid h^-\) 当且仅当 \(A^-\ne0\)。要由此判断整个 \(A\) 是否非零，还需要把正部与负部的非平凡性联系起来。
+
+% 纲要位置：数论计划纲要.md，第 517 行。
+% 纲要条目：Kummer 正则素数判据
+\subsection{Kummer 正则素数判据}
+\label{n1:subsec:0904:04}
+
+哪些 Bernoulli 数的分子能告诉我们负部是否非零？如果负部为零，正部会不会仍有非零元素？以下用\cite[定理~2、命题~3、4]{Ribet-Bernoulli-Ideal-Classes}中的两个结果回答这两个问题。
+
+\begin{theorem}[Kummer 正则素数判据]\label{n1:thm:kummer-regular-criterion}
+	设 \(p\) 为奇素数，\(B_m\) 按\eqref{n1:eq:bernoulli-generating-series}定义。则 \(p\) 非正则当且仅当至少有一个偶指标 \(m\) 满足 \(2\le m\le p-3\)，使 \(p\) 整除 \(B_m\) 的既约分子。
+\end{theorem}
+\begin{proof}
+	若 \(p=3\)，待检指标集为空，上文已算出 \(h_K=1\)，结论成立。设 \(p\ge5\)。上述文献的命题~4 给出 \(p\mid h^-\) 当且仅当 \(p\) 整除所列某个 \(B_m\)。在这个范围内 \(p-1\nmid m\)，由\cref{n1:thm:von-staudt-clausen}，每个 \(B_m\) 的分母均与 \(p\) 互素，所以这里的整除就是整除分子。同一文献的命题~3 给出 \(p\mid h_K\) 当且仅当 \(p\mid h^-\)。因此只要 \(p\) 整除类数，负部就已非零。合并两条等价关系即得结论。
+\end{proof}
+
+若要实际检验 \(p\)，不必先算出很大的既约分子。对 \(n=1,\ldots,p-3\)，递推式中 \(B_n\) 的系数为 \(n+1\)，它在 \(\mathbb F_p\) 中可逆。因此从 \(B_0=1\) 开始，每一步都能在 \(\mathbb F_p\) 中求出 \(B_n\bmod p\)。
+
+\begin{example}\label{n1:exm:regular-thirteen-irregular-thirtyseven}
+	当 \(p=13\) 时，依次将 \(B_2,B_4,B_6,B_8,B_{10}\) 的值 \(1/6,-1/30,1/42,-1/30,5/66\) 模 \(13\) 化简，得到 \(11,3,9,3,5\)。五个剩余类都非零，故 \(13\) 正则。
+
+	当 \(p=37\) 时，从 \(B_1\equiv18\pmod{37}\) 出发，按\eqref{n1:eq:bernoulli-binomial-recursion}逐项计算，\(B_2,B_4,\ldots,B_{30}\) 的剩余类依次为
+	\[
+		31,\ 16,\ 15,\ 16,\ 4,\ 17,\ 32,\ 22,\ 31,\ 15,\ 15,\ 17,\ 12,\ 29,\ 2 .
+	\]
+	到 \(n=32\) 时，\(\sum_{j=0}^{29}\binom{33}{j}B_j\equiv3\) 且 \(\binom{33}{30}\equiv17\pmod{37}\)。因 \(B_{31}=0\)，有 \(33B_{32}\equiv-3-17\cdot2\equiv0\pmod{37}\)。用有理数做同一递推则得
+	\[
+		B_{32}=-\frac{7709321041217}{510}
+		=-\frac{37\cdot208360028141}{510}.
+	\]
+	由于 \(32\le 37-3\) 且 \(37\nmid510\)，\(37\) 非正则。由相对类数判据及\cref{n1:prop:cyclotomic-plus-class-group}，\(\operatorname{Cl}(\mathbb Q(\zeta_{37}))[37^\infty]\) 的负部非零。
+\end{example}
+
+正则性也不要求类数等于 \(1\)。例如模 \(23\)，用\eqref{n1:eq:bernoulli-binomial-recursion}对 \(m=2,4,\ldots,20\) 依次计算，得到
+\[
+	4,\ 13,\ 17,\ 13,\ 6,\ 10,\ 5,\ 10,\ 9,\ 15.
+\]
+故 \(23\) 正则。另一方面，\cref{n1:lem:quadratic-gauss-resolvent}给出 \(E=\mathbb Q(\sqrt{-23})\subseteq K=\mathbb Q(\zeta_{23})\)，且 \([K:E]=11\)。由\cref{n1:exm:compose-minus-twentythree}，\(E\) 有一个三阶理想类。由于 \(K/E\) 是 Galois 扩张，按\cref{n1:lem:galois-ideal-norm-extension}，将这个类延拓到 \(K\) 后再取范数，就得到原类的十一次幂。三阶类的十一次幂仍非平凡，故其延拓也是三阶类。因此 \(3\mid h_K\)，而 \(23\nmid h_K\)。
+
+% 纲要位置：数论计划纲要.md，第 518 行。
+% 纲要条目：分圆类数公式与 Kummer 判据　（与第 18.4 节的解析类数公式及外部输入配合）
+\subsection{分圆类数公式与 Kummer 判据}
+\label{n1:subsec:0904:05}
+
+为什么判据先考察 \(h^-\)？回到 \(K=\mathbb Q(\zeta_p)\) 和最大实子域 \(F\)，设 \(G=\operatorname{Gal}(K/\mathbb Q)\)。这里的复值特征是群同态 \(\chi:G\to\mathbb C^\times\)。由于 \(c^2=1\)，复共轭 \(c\) 的像只能是 \(+1\) 或 \(-1\)，相应的特征分别称为偶特征和奇特征。偶特征正是从商群 \(G/\langle c\rangle=\operatorname{Gal}(F/\mathbb Q)\) 提升上来的特征。将 \(K,F\) 的 \(\zeta\) 函数按特征分解再相除时，这些偶特征对应的因子相消，留下奇特征的 \(L\) 函数。\secref{n1:sec:1803}给出解析类数公式后，\subsecref{n1:subsec:1804:02}将用这个商计算相对类数。\subsecref{n1:subsec:1804:03}再把奇特征的特殊值与广义 Bernoulli 数联系起来。
+
+\ProseParagraphBreak
+
+由特殊值的乘积回到偶指标的普通 \(B_m\)，还需在素数 \(p\) 处比较相应的整除性。判断整个类群的阶是否被 \(p\) 整除，还需用到 \(p\mid h_F\) 蕴含 \(p\mid h^-\) 的经典结论。这两个结果在\subsecref{n1:subsec:1804:04}随分圆类数公式一同讨论。若所有待检分子都不被 \(p\) 整除，正负两部分都为零。若有一个分子被 \(p\) 整除，负部必含有阶为 \(p\) 的类，正部的阶仍须另行确定。
+
+% 纲要位置：数论计划纲要.md，第 519 行。
+\subsection{分圆 \texorpdfstring{\(\mathbb Z_p\)}{\detokenize{Z_p}}-扩张}
+\label{n1:subsec:0904:06}
+
+固定奇素数 \(p\)，在每一层选单位根使 \(\zeta_{p^{r+2}}^p=\zeta_{p^{r+1}}\)。令 \(L_r=\mathbb Q(\zeta_{p^{r+1}})\)（\(r\ge0\)）。第 \(r\) 层的 Galois 自同构由它对 \(\zeta_{p^{r+1}}\) 所取的幂决定，因而对应模 \(p^{r+1}\) 的单位。从 \(L_{r+1}\) 限制到 \(L_r\)，就是把指数从模 \(p^{r+2}\) 约化到模 \(p^{r+1}\)。各层群的阶有同一个因子 \(p-1\)，还有随 \(r\) 增长的因子 \(p^r\)。下面用不动域去掉前一因子。
+
+\ProseParagraphBreak
+
+以下用 \(\mathbb Z_p\) 表示所有相容剩余类列 \((a_r)_{r\ge1}\) 组成的环。这里 \(a_r\in\mathbb Z/p^r\mathbb Z\)，而 \(a_{r+1}\) 模 \(p^r\) 约化后等于 \(a_r\)，加法和乘法逐项进行。这种构造称为逆极限。\cref{n1:prop:padic-inverse-limit}将说明它与 \(p\) 进整数环的另一种构造相同。
+
+\begin{theoremdefinition}\label{n1:prop:cyclotomic-zp-tower}
+	设 \(p\) 是奇素数，\(L_r=\mathbb Q(\zeta_{p^{r+1}})\)（\(r\ge0\)）。在 \(\operatorname{Gal}(L_r/\mathbb Q)\) 中，取阶为 \(p-1\) 的唯一子群 \(\Delta_r\)，记其不动域为 \(E_r\)。则 \(E_0=\mathbb Q\)，且 \(E_r\subseteq E_{r+1}\)，每个 \(E_r/\mathbb Q\) 都是 \(p^r\) 次循环扩张。记 \(E_\infty=\bigcup_{r\ge0}E_r\)，有拓扑群同构
+	\[
+		\operatorname{Gal}(E_\infty/\mathbb Q)
+		\simeq \varprojlim_r\mathbb Z/p^r\mathbb Z
+		=\mathbb Z_p
+	\]
+	（右边取加法）。这样得到的扩张称为 \(\mathbb Q\) 的\term[fenyuanZpkuozhang]{分圆 \(\mathbb Z_p\)-扩张}[cyclotomic \(\mathbb Z_p\)-extension]。
+\end{theoremdefinition}
+\begin{proof}
+	由\cref{n1:thm:primitive-root-odd-prime-powers}，第 \(r\) 层的群是 \(p^r(p-1)\) 阶循环群，故有唯一的 \(\Delta_r\)。层间限制满射，核的阶为 \(p\)，因而把 \(\Delta_{r+1}\) 同构地映到 \(\Delta_r\)。这给出不动域之间的包含。模 \(p\) 同余于 \(1\) 的单位组成 \(p^r\) 阶子群，和 \(\Delta_r\) 的交为平凡群，故同构于商群 \(\operatorname{Gal}(E_r/\mathbb Q)\)。由\cref{n1:lem:odd-prime-power-lifting}，\(v_p((1+p)^{p^j}-1)=j+1\)，因此 \(1+p\) 在这 \(p^r\) 阶子群中的阶就是 \(p^r\)。在各层都取这个生成元，限制映射就对应于 \(\mathbb Z/p^{r+1}\mathbb Z\to\mathbb Z/p^r\mathbb Z\) 的自然约化。
+
+	并域上的自同构由它在各有限层上的限制确定。反过来，一列相容的自同构逐层定义了并域上的自同构。指定自同构在 \(E_r\) 上的限制，就相当于指定相容列的第 \(r\) 个坐标。两边分别以这样得到的集合为基本开集，故所得同构也保持拓扑。
+\end{proof}
+
+例如 \(p=3\) 时，\(\Delta_r=\{1,-1\}\)。第一层 \(E_1=\mathbb Q(\zeta_9+\zeta_9^{-1})\) 是实三次域。令 \(s=\zeta_9+\zeta_9^{-1}\)，展开可得 \(s^3-3s=\zeta_9^3+\zeta_9^{-3}=-1\)。多项式 \(X^3-3X+1\) 没有有理根，因为仅有的候选 \(\pm1\) 代入均非零，因此它确实是 \(s\) 的最小多项式。对 \(p>3\)，\(\Delta_r\) 严格包含复共轭生成的二阶子群，\(E_r\) 就是最大实子域的真子域。
+
+\ProseParagraphBreak
+
+在塔 \(E_0\subset E_1\subset\cdots\) 中，理想范数将 \(\operatorname{Cl}(E_{r+1})[p^\infty]\) 映入 \(\operatorname{Cl}(E_r)[p^\infty]\)。各层相容的理想类列也组成一个逆极限。第三卷第~29.1.3~小节说明范数与理想延拓在每两个有限层之间的关系。

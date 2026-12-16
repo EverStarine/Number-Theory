@@ -1,0 +1,272 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第4章　Riemann \(\zeta\) 函数
+% 纲要位置：数论计划纲要.md，第 1435 行。
+
+\chapter{Riemann \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数}
+\label{n2:ch:04}
+\BookChapterNumber{n2:ch:04}
+
+\begin{chapterabstract}
+	用 Riemann \(\zeta\) 函数计算算术和时，积分线可能移到原级数的收敛域之外。Euler–Maclaurin 公式可以把尾和改写成在更大范围内收敛的积分，并显示 \(s=1\) 处的极点。对整数格上的高斯函数用 Poisson 求和，又能得到联系 \(s\) 与 \(1-s\) 的函数方程。我们用这个方程研究零点的对称性，估计临界带内的增长，并核对由 Bernoulli 多项式算出的 \(\zeta(-1)\) 和 \(\zeta(2)\)。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 写出 \(\zeta(s)\) 的有限和与积分余项，从余项的收敛范围判断可延拓的半平面。
+		\item 从整数格的 \(\theta\) 函数的变换公式推出函数方程，算出完成函数的留数以及负偶整数零点的阶数。
+		\item 用 Euler 乘积、Landau 定理和函数方程排除 \(\Re s=1\) 与 \(\Re s=0\) 上的零点，再用 \(\Gamma\) 函数之商和条带内插估计临界线上的增长。
+		\item 用 Bernoulli 多项式计算整数幂和、\(\zeta(-n)\) 和 \(\zeta(2m)\)，辨明删去一个 Euler 因子对特殊值的影响。
+	\end{itemize}
+\end{learninggoals}
+
+\cref{n2:exm:shifted-zeta-weight}用反演积分求出了 \(\sum_{n\ge1}e^{-n/x}\) 的主项。写 \(u=1/x\)。若给每一项再乘上系数 \(n\)，当 \(u\downarrow0\) 时，求和结果怎样变化？保留指数权，是因为 \(e^{-nu}\) 随 \(n\) 构成等比数列，而每项多出的因子 \(n\) 可以通过对 \(u\) 求导得到。这样，带权和既能直接算出，也能用来检验反演积分的计算。
+
+\ProseParagraphBreak
+
+对任意 \(\delta>0\)，当 \(u\ge\delta\) 时，\(\sum_{n\ge1}ne^{-nu}\) 的各项由收敛级数 \(\sum_{n\ge1}ne^{-n\delta}\) 的对应项控制。因此在 \(u>0\) 上，逐项对几何级数 \(\sum_{n\ge1}e^{-nu}=1/(e^u-1)\) 求导，再取负号，得到
+\[
+ S(u)=\sum_{n\ge1}n e^{-nu}
+     =\frac{e^{-u}}{(1-e^{-u})^2}
+     =\frac{1}{(2\sinh(u/2))^2}.
+\]
+将 \(2\sinh(u/2)=u+u^3/24+O(u^5)\) 代入并取平方的倒数，得到 \(S(u)=u^{-2}-1/12+O(u^2)\)。如果从复积分求同一个加权和，哪个留数会给出常数 \(-1/12\)？
+
+\ProseParagraphBreak
+
+对 \(\sigma=\Re s>2\)，在 \(S\) 的 Mellin 积分中逐项令 \(v=nu\)。每项原有因子 \(n\)，换元又带来 \(n^{-s}\)。因为
+\[
+ \sum_{n\ge1}n\int_0^\infty e^{-nu}u^{\sigma-1}\,\mathrm du
+ =\Gamma(\sigma)\sum_{n\ge1}n^{1-\sigma}<\infty ,
+\]
+可以交换求和与积分，得到 \(\mathcal M S(s)=\Gamma(s)\zeta(s-1)\)。还可以像前例那样对指数权逐项作 Mellin 反演。选取积分线 \(\Re s=3\)，得到
+\[
+ S(u)=\frac{1}{2\pi i}\int_{3-i\infty}^{3+i\infty}\Gamma(s)\zeta(s-1)u^{-s}\,\mathrm ds.
+\]
+积分线向左移过 \(s=2\) 时，\(\zeta(s-1)\) 的极点给出 \(u^{-2}\)。继续移过 \(s=0\) 时，\(\Gamma(s)\) 有单极点，因而要知道 \(\zeta(-1)\) 才能算出常数项。
+
+\ProseParagraphBreak
+
+本章从求和余项得到 \(\zeta\) 的亚纯延拓，再用高斯权的尺度变换建立 \(\zeta(s)\) 与 \(\zeta(1-s)\) 的关系。到\secref{n2:sec:0404}，同一个 Bernoulli 数 \(B_2\) 将同时给出 \(\zeta(-1)\) 和平方倒数和 \(\zeta(2)\)。
+
+\input{Part01/Chapter04/Section0401}
+\input{Part01/Chapter04/Section0402}
+\input{Part01/Chapter04/Section0403}
+\input{Part01/Chapter04/Section0404}
+
+\begin{chaptersummary}
+	把章首加权和的反演线往左移动，先在 \(s=2\) 遇到 \(\zeta(s-1)\) 的极点，所得留数项为 \(u^{-2}\)。再移过 \(s=0\) 时，\(\Gamma(s)\) 的留数为 \(1\)，因 \(u^{-s}\) 在该点等于 \(1\)，所得常数项为 \(\zeta(-1)=-B_2/2=-1/12\)。相应的余项见\cref{n2:ex:zeta-smoothed-first-moment}。将 Bernoulli 多项式 \(B_2(x)\) 在单位区间上作 Fourier 展开，取 \(x=0\)，由 \(B_2(0)=1/6\) 又得到 \(\zeta(2)=\pi^2/6\)。代回完成函数，得到 \(\Lambda(-1)=\Lambda(2)=\pi/6\)，与函数方程相符。
+
+	\ProseParagraphBreak
+
+	函数方程还解释了为何负偶整数都是单零点。完成函数在那里取非零值，而 \(\Gamma\) 因子有单极点。由 Euler 乘积、边界上的非零性与函数方程，其余零点都在 \(0<\Re s<1\) 内。\hyperref[n2:ch:05]{下一章}在整数格的 \(\theta\) 级数中加入 Dirichlet 特征，\chapref{n2:ch:03}算出的 Gauss 和将出现在尺度变换的因子里。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:zeta-coprime-at-one}
+ 设 \(q\ge2\) 是整数。对 \(\Re s>1\)，令 \(F_q(s)=\sum_{\gcd(n,q)=1}n^{-s}\)，其中 \(n\) 取正整数。求 \(F_q\) 在 \(s=1\) 的留数与 Laurent 展开的常数项，并算出 \(q=6\) 时的结果。
+\end{exercise}
+\begin{solution}
+ 一个正整数与 \(q\) 互素，当且仅当它的素因子都不整除 \(q\)。因此从式\eqref{n2:eq:zeta-series-product}中去掉 \(p\mid q\) 的局部因子，便得到 \(F_q=P_q\zeta\)，其中 \(P_q(s)=\prod_{p\mid q}(1-p^{-s})\)。这个等式也给出 \(F_q\) 在全平面上的亚纯延拓。有限乘积在 \(s=1\) 的值为 \(\prod_{p\mid q}(1-1/p)=\varphi(q)/q\)，所以乘上它会改变留数，但仍保留单极点。为了求常数项，还需知道 \(P_q'(1)\)。逐因子求对数导数，得
+ \[
+ \frac{P_q'(1)}{P_q(1)}=\sum_{p\mid q}\frac{\log p}{p-1}.
+ \]
+ 用式\eqref{n2:eq:zeta-laurent-one}乘以 \(P_q(1)+(s-1)P'_q(1)+O_q(|s-1|^2)\)，可见所求留数为 \(\varphi(q)/q\)，常数项为
+ \[
+ \frac{\varphi(q)}q\left(\gamma+\sum_{p\mid q}\frac{\log p}{p-1}\right).
+ \]
+ 取 \(q=6\)，得留数 \(1/3\)。在常数项的素数和中代入 \(p=2,3\)，便得 \((\gamma+\log2+\tfrac12\log3)/3\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-first-regular-derivative}
+ 设 \(G(s)=\zeta(s)-1/(s-1)\)，在 \(s=1\) 取其全纯延拓的值。将级数中的每项 \(n^{-s}\) 减去 \(\int_n^{n+1}u^{-s}\,\mathrm du\)，利用这些差构成的级数证明极限
+ \[
+ \lim_{N\to\infty}\left(\sum_{n=1}^N\frac{\log n}{n}-\frac{(\log N)^2}{2}\right)
+ \]
+ 存在，并用 \(G'(1)\) 表示它。
+\end{exercise}
+\begin{solution}
+ 在 \(\Re s>1\) 将 \(\int_1^\infty u^{-s}\,\mathrm du=1/(s-1)\) 逐段拆开，得 \(G(s)=\sum_{n\ge1}a_n(s)\)，其中
+ \[
+ a_n(s)=\int_n^{n+1}(n^{-s}-u^{-s})\,\mathrm du
+       =s\int_n^{n+1}\int_n^u v^{-s-1}\,\mathrm dv\,\mathrm du .
+ \]
+ 每个 \(a_n\) 是整函数。在 \(\Re s>0\) 的任意紧集 \(K\) 上，取 \(\delta=\min_{s\in K}\Re s>0\)，则 \(|a_n(s)|\ll_K n^{-1-\delta}\)。级数局部一致收敛，其和全纯，且由恒等定理等于 \(G\)。由局部一致收敛可逐项求导，故
+ \[
+ \begin{aligned}
+ G'(1)&=\lim_{N\to\infty}\sum_{n=1}^N
+ \left(-\frac{\log n}{n}+\int_n^{n+1}\frac{\log u}{u}\,\mathrm du\right)\\
+ &=\lim_{N\to\infty}\left(-\sum_{n=1}^N\frac{\log n}{n}
+                  +\frac{(\log(N+1))^2}{2}\right).
+ \end{aligned}
+ \]
+ 两个平方对数的差为 \(\log(1+1/N)(\log(N+1)+\log N)\)，由 \(\log(1+1/N)\le1/N\) 可知它趋于零。因此题中的极限为 \(-G'(1)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-moving-cut}
+    设 \(A>0\)，记 \(H_A(s)=\tfrac12\int_A^\infty(\theta(u)-1)u^{s/2}\,\mathrm du/u\)。在 \(u=A\) 处分割 Mellin 积分，证明对 \(s\ne0,1\) 有
+    \[
+        \Lambda(s)=H_A(s)+H_{1/A}(1-s)
+                +\frac{A^{(s-1)/2}}{s-1}-\frac{A^{s/2}}{s}.
+    \]
+    再对 \(A\) 求导，直接验证右端与 \(A\) 无关。
+\end{exercise}
+\begin{solution}
+    先设 \(\Re s>1\)。在 \(0<u<A\) 上，把 \(\theta(u)-1\) 写成 \(u^{-1/2}(\theta(1/u)-1)+u^{-1/2}-1\)。第一项用 \(v=1/u\) 换元给出 \(H_{1/A}(1-s)\)，后两项的积分依次为 \(A^{(s-1)/2}/(s-1)\) 和 \(-A^{s/2}/s\)。加上 \(u>A\) 的积分得到所求公式。对固定的 \(A\)，两个 \(H\) 积分的下限均为正，无穷远处的指数衰减保证它们在整个平面全纯，因此亚纯延拓给出所述定义域上的等式。
+
+    对右端关于 \(A\) 求导，第一项与最后一项的导数之和为 \(-\tfrac12 A^{s/2-1}\theta(A)\)。由变下限积分的求导公式，\(H_{1/A}(1-s)\) 的导数为 \(\tfrac12 A^{(s-1)/2-1}(\theta(1/A)-1)\)。所以中间两项的导数之和为 \(\tfrac12 A^{(s-1)/2-1}\theta(1/A)\)。由\eqref{n2:eq:riemann-theta-scale}，两者相消。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:xi-center-integral}
+    由 \(\theta\) 函数的 Mellin 积分写出 \(\xi(\tfrac12+i\tau)\) 的实余弦积分，其中 \(\tau\in\mathbb R\)。证明 \(\xi(\tfrac12)>0\)，并由此判断 \(\zeta(\tfrac12)\) 的符号。
+\end{exercise}
+\begin{solution}
+    取 \(s=\tfrac12+i\tau\)。在\eqref{n2:eq:completed-zeta-split}中有 \(1-s=\bar s\)，于是 \(H(s)+H(1-s)\) 等于两个共轭积分之和。因 \(s(s-1)=-\tfrac14-\tau^2\)，化为
+    \[
+        \xi(\tfrac12+i\tau)
+          =\frac12-\frac{\tfrac14+\tau^2}{2}
+            \int_1^\infty(\theta(u)-1)u^{1/4}
+                   \cos\bigl(\tfrac{\tau}{2}\log u\bigr)\,\frac{\mathrm du}{u}.
+    \]
+    在 \(\tau=0\) 处，\(\xi(1/2)=1/2-H(1/2)/4\)。由\eqref{n2:eq:riemann-theta-tail}及 \(u^{-3/4}\le1\)（\(u\ge1\)），
+    \[
+        0<H(1/2)\le\frac{1}{1-e^{-3\pi}}\int_1^\infty e^{-\pi u}\,\mathrm du
+          =\frac{e^{-\pi}}{\pi(1-e^{-3\pi})}<1 .
+    \]
+    因此 \(\xi(1/2)>1/4\)。又因 \(\xi(1/2)=-\pi^{-1/4}\Gamma(1/4)\zeta(1/2)/8\) 且 \(\Gamma(1/4)>0\)，得到 \(\zeta(1/2)<0\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-reciprocal-rh}
+	在 \(\Re s>1\) 处用 Möbius 函数写出 \(1/\zeta(s)\) 的级数。证明该级数的和可以全纯延拓到 \(\Re s>1/2\) 当且仅当 Riemann 假设成立。若有这样的延拓，它在 \(s=1\) 处的值和一阶导数各是多少？
+\end{exercise}
+\begin{solution}
+	因 \(|\mu(n)|\le1\)，所求级数 \(\sum_{n\ge1}\mu(n)n^{-s}\) 在 \(\Re s>1\) 绝对收敛。各素数的因子为 \(1-p^{-s}\)，故其和是 \(1/\zeta(s)\)。如果 Riemann 假设成立，则 \(\Re s>1/2\) 内没有 \(\zeta\) 的零点。它在 \(s=1\) 有单极点，故倒数在那里可去，补值后在整个半平面全纯。
+
+	反之，设有全纯延拓 \(U\)。由亚纯函数的恒等定理，\(\zeta U=1\) 在 \(\Re s>1/2\) 恒成立。若 \(\zeta\) 在这个半平面有零点，乘积 \(\zeta U\) 在该点就等于零，矛盾。任何实部小于 \(1/2\) 的非平凡零点由\cref{n2:thm:zeta-zero-symmetries}都会给出一个实部大于 \(1/2\) 的零点，因而也被排除了。由式\eqref{n2:eq:zeta-laurent-one}在 \(1\) 附近求倒数得 \(U(s)=(s-1)-\gamma(s-1)^2+O(|s-1|^3)\)，所以 \(U(1)=0,\ U'(1)=1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-log-on-one}
+	在直线 \(\Re s=1\) 上改进凸性界，证明当 \(|t|\ge2\) 时 \(|\zeta(1+it)|\ll\log |t|\)。将级数写成有限和与尾项积分再作延拓时，有限和取多少项合适？
+\end{exercise}
+\begin{solution}
+	取整数 \(N\ge1\)。在 \(\Re s>1\) 对尾和逐项写 \(n^{-s}=s\int_n^\infty u^{-s-1}\,\mathrm du\)。各项绝对积分之和为 \((|s|/\Re s)\sum_{n>N}n^{-\Re s}<\infty\)，故可交换求和与积分，得到
+	\[
+	 \sum_{n>N}n^{-s}
+	     =s\int_N^\infty (\lfloor u\rfloor-N)u^{-s-1}\,\mathrm du
+	     =\frac{N^{1-s}}{s-1}-s\int_N^\infty\{u\}u^{-s-1}\,\mathrm du .
+	\]
+	加上前 \(N\) 项，右端在 \(\Re s>0\) 给出亚纯延拓。在 \(s=1+it\) 处，有限和的模至多为 \(1+\log N\)，两个尾项依次至多为 \(1/|t|\) 和 \(|1+it|/N\)。取 \(N=\lceil|t|\rceil\)，尾项有绝对常数界，即得所求。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-central-derivatives}
+	设 \(j\ge1\) 为整数，\(\varepsilon>0\)。用临界带中的凸性界和 Cauchy 积分公式证明，当 \(T\ge3\) 时，
+	\[
+	 |\zeta^{(j)}(1/2+iT)|\ll_{\varepsilon,j}
+	       T^{1/4+\varepsilon}(\log T)^j.
+	\]
+\end{exercise}
+\begin{solution}
+	要用 Cauchy 公式，须在 \(1/2+iT\) 周围取一个圆。若半径为 \(r\)，凸性界在圆的左侧会多出 \(T^{r/2}\)。取 \(r=1/(4\log T)\) 使这个因子为常数 \(e^{1/8}\)。在 \(T\ge3\) 时，该闭圆盘位于临界带内，各点虚部均大于 \(2\) 且与 \(T\) 同阶。因为圆周上的实部 \(\sigma\ge1/2-r\)，式\eqref{n2:eq:zeta-convexity-bound}给出 \(O_\varepsilon(T^{1/4+r/2+\varepsilon})\) 的界。由 Cauchy 公式，第 \(j\) 阶导数的模至多为圆周最大模的 \(j!r^{-j}\) 倍，于是得到 \((\log T)^j\) 的因子。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bernoulli-multiplication}
+    设 \(d\ge2,\ m\ge0\) 为整数，\(x\in\mathbb R\)。求 \(\sum_{a=0}^{d-1}B_m((x+a)/d)\) 与 \(B_m(x)\) 的关系，再用 \(d=2\) 的结果求 \(B_4(1/2)\)。
+\end{exercise}
+\begin{solution}
+    把这 \(d\) 个多项式的生成函数相加，利用有限等比级数得到
+    \[
+        \sum_{a=0}^{d-1}\frac{te^{(x+a)t/d}}{e^t-1}
+        =\frac{te^{xt/d}}{e^t-1}\frac{e^t-1}{e^{t/d}-1}
+        =d\,\frac{(t/d)e^{x(t/d)}}{e^{t/d}-1}.
+    \]
+    在原点附近比较 \(t^m/m!\) 的系数，可得
+    \(\sum_{a=0}^{d-1}B_m((x+a)/d)=d^{1-m}B_m(x)\)，包括 \(m=0\) 的情形。取 \(d=2,\ x=0\)，得 \(B_m(1/2)=(2^{1-m}-1)B_m\)。现在 \(B_4=-1/30\)，所以 \(B_4(1/2)=(1/8-1)(-1/30)=7/240\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bernoulli-quarter-cube}
+    求 \(B_3(1/4)\)，并由此算出 \(\sum_{j=0}^{\infty}(-1)^j/(2j+1)^3\)。
+\end{exercise}
+\begin{solution}
+    由\cref{n2:exm:bernoulli-square-sum}，\(B_3(1/4)=1/64-3/32+1/8=3/64\)。在式\eqref{n2:eq:bernoulli-fourier-expansion}中取 \(k=3\)，利用绝对收敛将 \(n\) 与 \(-n\) 配对，得
+    \[
+        B_3(x)=\frac{3}{2\pi^3}\sum_{n=1}^{\infty}\frac{\sin(2\pi nx)}{n^3}.
+    \]
+    当 \(x=1/4\) 时，\(\sin(\pi n/2)\) 在偶数处为零，在 \(n=2j+1\) 处为 \((-1)^j\)。故所求级数等于 \((2\pi^3/3)(3/64)=\pi^3/32\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bernoulli-unit-power-sums}
+    设 \(p\) 为素数，\(k\ge2\) 为整数。对每个整数 \(r\ge1\)，令
+    \[
+        A_r=\frac{1}{p^r}\sum_{\substack{0\le a<p^r\\p\nmid a}}a^k.
+    \]
+    求 \(A_r\) 在 \(\mathbb Q_p\) 中的极限，并在 \(p=3,\ k=2\) 时写出数列的通项。
+\end{exercise}
+\begin{solution}
+    记 \(S_k(N)=\sum_{a=0}^{N-1}a^k\)。由式\eqref{n2:eq:bernoulli-power-sum}，
+    \[
+        P_k(X)=\frac{B_{k+1}(X)-B_{k+1}}{(k+1)X}
+    \]
+    是有理系数多项式，在正整数 \(N\) 处等于 \(S_k(N)/N\)。它在 \(X=0\) 的值是 \(B'_{k+1}(0)/(k+1)=B_k\)。把原和中 \(p\) 的倍数写成 \(a=pb\)，得到 \(A_r=P_k(p^r)-p^{k-1}P_k(p^{r-1})\)。由于 \(p^r\) 和 \(p^{r-1}\) 均在 \(\mathbb Q_p\) 中趋于零，多项式的连续性给出 \(\lim_{r\to\infty}A_r=(1-p^{k-1})B_k\)。
+
+    对 \(p=3,\ k=2\)，令 \(N=3^r\)，则 \(P_2(X)=(X-1)(2X-1)/6\)。代入得 \(A_r=P_2(N)-3P_2(N/3)=2\cdot3^{2r-2}-1/3\)。其 \(3\) 进极限为 \(-1/3=(1-3)B_2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-smoothed-squarefree}
+	设 \(w\) 在 \((0,\infty)\) 上光滑且有紧支集。证明对于 \(x\ge1\) 及每个固定的 \(0<\delta<1/2\)，有
+	\[
+	 \sum_{n\ge1}\mu(n)^2 w(n/x)
+	   =\frac{6x}{\pi^2}\int_0^\infty w(u)\,\mathrm du
+	      +O_{w,\delta}(x^{1/2+\delta}).
+	\]
+	说明将反演积分移到 \(\Re s=1/2+\delta\) 的过程中分母为何不会引入极点。
+\end{exercise}
+\begin{solution}
+	无平方整数在每个素数处只能取指数 \(0,1\)。在 \(\Re s>1\) 绝对收敛的范围内有
+	\[
+	 \sum_{n\ge1}\frac{\mu(n)^2}{n^s}=\prod_p(1+p^{-s})
+	   =\frac{\zeta(s)}{\zeta(2s)}.
+	\]
+	在 \(\Re s\ge1/2+\delta\) 上，因 \(\Re(2s)\ge1+2\delta\)，倒数 \(1/\zeta(2s)=\sum_{n\ge1}\mu(n)n^{-2s}\) 由绝对收敛级数给出，并且模至多为 \(\zeta(1+2\delta)\)。所以商在所经条带内的唯一极点是分子在 \(s=1\) 处的单极点。
+
+	记 \(W=\mathcal M w\)，在 \(\Re s=2\) 上应用式\eqref{n2:eq:smooth-dirichlet-inversion}，被积函数为 \(x^sW(s)\zeta(s)/\zeta(2s)\)。在 \(1/2+\delta\le\Re s\le2\)、\(|\Im s|\ge2\) 上，式\eqref{n2:eq:zeta-floor-continuation}给出 \(|\zeta(s)|\ll_\delta1+|\Im s|\)，而式\eqref{n2:eq:mellin-support-bound}保证 \(W\) 的衰减可以快过任意固定次幂。故两条水平边的积分趋于零，新竖边积分为 \(O_{w,\delta}(x^{1/2+\delta})\)。在 \(s=1\) 处的留数为 \(xW(1)/\zeta(2)\)，若 \(W(1)=0\)，这里的奇点可去。代入 \(\zeta(2)=\pi^2/6\) 即得所求公式。
+
+	若直接从\cref{n2:thm:squarefree-density}的计数公式 \(Q(y)=y/\zeta(2)+O(\sqrt y)\) 出发，分部求和还可得到 \(O_w(\sqrt x)\) 的余项。当 \(0<y<1\) 时 \(Q(y)=0\)，上述误差界仍成立。将加权和写为 \(-\int_0^\infty Q(xu)w'(u)\,\mathrm du\)，主项分部积分后为 \(x\int_0^\infty w(u)\,\mathrm du/\zeta(2)\)，误差至多为常数倍的 \(\sqrt x\int_0^\infty \sqrt u\,|w'(u)|\,\mathrm du\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:rectangular-epstein-zeta}
+    设 \(L=\mathbb Z\times2\mathbb Z\)，\(L^\vee=\mathbb Z\times\tfrac12\mathbb Z\)。对 \(M=L,L^\vee\) 和 \(\Re s>1\)，记
+    \[
+        Z_M(s)=\sum_{v\in M\setminus\{0\}} |v|^{-2s},\qquad
+        I_M(s)=\pi^{-s}\Gamma(s)Z_M(s).
+    \]
+    证明 \(I_L(s)\) 亚纯延拓后满足 \(I_L(s)=I_{L^\vee}(1-s)/2\)，并求 \(Z_L\) 在 \(s=1\) 处的留数和在 \(s=0\) 处的值。
+\end{exercise}
+\begin{solution}
+    把 \(M\) 写成 \(\mathbb Z\times a\mathbb Z\)（\(a=2\) 或 \(1/2\)），记 \(V=a\) 为基本矩形的面积。对正整数 \(j\)，满足 \(\max(|m|,|n|)=j\) 的整数对共有 \(8j\) 个，而对应的格向量 \((m,an)\) 的长度至少为 \(\min(1,a)j\)。因此 \(\sigma=\Re s>1\) 时级数由常数倍的 \(\sum_{j\ge1}j^{1-2\sigma}\) 控制。在 \(\Gamma(s)\) 的积分中令 \(u=\pi|v|^2t\)，则 \(\pi^{-s}\Gamma(s)|v|^{-2s}=\int_0^\infty e^{-\pi |v|^2 t}t^{s-1}\,\mathrm dt\)。各项绝对积分之和为 \(\pi^{-\sigma}\Gamma(\sigma)Z_M(\sigma)<\infty\)，故
+    \[
+        I_M(s)=\int_0^\infty(\Theta_M(t)-1)t^s\,\frac{\mathrm dt}{t}.
+    \]
+    记 \(J_M(s)=\int_1^\infty(\Theta_M(t)-1)t^s\,\mathrm dt/t\)。当 \(t\ge1\) 时，若 \(\delta=\min(1,a)\)，从每个非零格点的权中提出 \(e^{-\pi\delta^2(t-1)}\) 后，余下的和至多为 \(\Theta_M(1)-1<\infty\)。于是 \(J_M\) 在紧集上一致收敛并且全纯。在 \(0<t<1\) 上用\eqref{n2:eq:lattice-theta}，并将对偶格非零向量的积分换元 \(u=1/t\)，得到
+    \[
+        I_M(s)=J_M(s)+V^{-1}J_{M^\vee}(1-s)
+                 +\frac{V^{-1}}{s-1}-\frac1s .
+    \]
+    右端给出亚纯延拓。因 \(L,L^\vee\) 的基本矩形面积依次为 \(2,1/2\)，将两格代入上式，逐项比较就得 \(I_L(s)=I_{L^\vee}(1-s)/2\)。\(I_L\) 在 \(1,0\) 两点的留数依次是 \(1/2,-1\)。乘以 \(\pi^s/\Gamma(s)\)，利用 \(\Gamma(1)=1\) 和 \(1/\Gamma(s)=s+O(s^2)\)（\(s\to0\)），便得 \(\operatorname{Res}_{s=1} Z_L(s)=\pi/2\) 和 \(Z_L(0)=-1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:zeta-smoothed-first-moment}
+	对章首的加权和 \(S(u)=\sum_{n\ge1}n e^{-nu}\)，用 Mellin 反演求出 \(u\downarrow0\) 时直至 \(u^2\) 项的展开，并说明为何没有一次项。
+\end{exercise}
+\begin{solution}
+	指数函数 \(w(y)=e^{-y}\) 在 \(\Re s=3\) 上的 Mellin 变换为 \(\Gamma(s)\)。函数 \(v\mapsto e^{3v-e^v}\) 及其各阶导数在两端迅速衰减，可用\cref{n2:thm:mellin-inversion}。因 \(\sum n^{1-3}<\infty\) 且 \(\Gamma(3+it)\) 可积，在各项的反演积分中换序得
+	\[
+	 S(u)=\frac{1}{2\pi i}\int_{3-i\infty}^{3+i\infty}
+	        \Gamma(s)\zeta(s-1)u^{-s}\,\mathrm ds.
+	\]
+	将积分线移至 \(\Re s=-5/2\)。式\eqref{n2:eq:zeta-euler-maclaurin}取 \(N=1,\ m=3\)，将其中的变量换成 \(s-1\)。所经闭带上 \(\Re(s-1)\ge-7/2>1-2m\)，故当 \(|\Im s|\ge2\) 时有 \(\zeta(s-1)=O((1+|\Im s|)^6)\)。由竖带 Stirling 公式，\(\Gamma(s)\) 的指数衰减使水平边积分趋于零，新竖边上 \(u^{-s}\) 的模为 \(u^{5/2}\)，其余因子的乘积在有界闭段上连续、在两端指数衰减，故新竖边的积分为 \(O(u^{5/2})\)。
+
+	\(s=2\) 和 \(s=0\) 的留数分别为 \(u^{-2}\) 与 \(\zeta(-1)\)。在 \(s=-1\)，\(\zeta(-2)=0\) 消去 \(\Gamma(s)\) 的单极点，故无一次项。在 \(s=-2\)，\(\Gamma\) 的留数为 \(1/2\)，给出 \(u^2\zeta(-3)/2\)。由式\eqref{n2:eq:zeta-nonpositive-values}代入两处特殊值，得到
+	\[
+	 S(u)=u^{-2}-\frac1{12}+\frac{u^2}{240}+O(u^{5/2}).
+	\]
+\end{solution}

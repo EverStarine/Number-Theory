@@ -1,0 +1,167 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 1.3 素数无穷性与初步计数
+% 纲要位置：数论计划纲要.md，第 123 行。
+
+\section{素数无穷性与初步计数}
+\label{n1:sec:0103}
+
+\hyperref[n1:sec:0102]{上一节}证明，每个大于 \(1\) 的整数都能分解成素数的乘积。能不能预先列出一张有限的素数表，使每个大于 \(1\) 的整数都能用表中的素数分解？要找一个表里的素数都不能整除的数，可以先取它们的一个正公倍数，再加 \(1\)。所得的数除以表中任一素数都余 \(1\)。
+
+\ProseParagraphBreak
+
+给定一个上限后，仍然可以用筛法列出不超过它的全部素数。随着上限增大，把表中的素数取倒数相加，所得的和会不会有上界？
+
+% 纲要位置：数论计划纲要.md，第 125 行。
+\subsection{素数的无穷性}
+\label{n1:subsec:0103:01}
+
+设 \(a_1,\ldots,a_r\) 是任意给定的整数，其中 \(r\ge 1\)，每个 \(a_i\ge 2\)。令 \(P=a_1\cdots a_r\) 并取 \(M=P+1\)。因为 \(a_i\mid P\)，\(a_i\) 与 \(M\) 的公因子必整除 \(M-P=1\)，所以 \(M\) 与每个 \(a_i\) 都互素。这个构造允许我们避开任意一批给定整数的素因子。
+
+\begin{theorem}\label{n1:thm:infinitude-of-primes}
+	素数有无穷多个。
+\end{theorem}
+\begin{proof}
+	任取一列素数 \(p_1,\ldots,p_r\)，其中 \(r\ge1\)。整数 \(M=p_1\cdots p_r+1\) 大于 \(1\)，由\cref{n1:thm:fundamental-arithmetic}，它至少有一个素因子 \(q\)。因为 \(M\) 与每个 \(p_i\) 互素，所以 \(q\) 不在原来的列表中。任何有限的素数表外都有素数，因此素数有无穷多个。
+\end{proof}
+
+\begin{example}\label{n1:exm:euclid-product-plus-one}
+	把前六个素数相乘再加 \(1\)，所得到的数一定是素数吗？计算得
+	\[
+		2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30031.
+	\]
+	前六个素数都不能整除 \(30031\)。从 \(17\) 起按由小到大的顺序用素数试除。直到 \(53\) 都没有除尽，再试下一个素数 \(59\)，恰好得到 \(30031=59\cdot509\)。因此 \(30031\) 是合数，它的素因子 \(59\) 就是表外的一个素数。\hyperref[n1:subsec:0103:02]{下一小节}将说明怎样核验 \(59\) 的素性。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 126 行。
+\subsection{试除法与 Eratosthenes 筛}
+\label{n1:subsec:0103:02}
+
+\begin{lemma}\label{n1:lem:smallest-prime-factor-bound}
+	若整数 \(n\ge 2\) 是合数，则它的最小素因子 \(q\) 满足 \(q^2\le n\)。
+\end{lemma}
+\begin{proof}
+	设 \(n=qm\)。由 \(n\) 为合数可知 \(m>1\)。\(m\) 的任意素因子也是 \(n\) 的素因子，因而至少为 \(q\)，于是 \(m\ge q\)，得 \(n\ge q^2\)。
+\end{proof}
+
+要判断整数 \(n\ge2\) 是否为素数，可以从 \(d=2\) 起，依次用满足 \(d^2\le n\) 的整数 \(d\) 试除 \(n\)。这就是\term[shichufa]{试除法}[trial division]。一旦除尽，就找到了满足 \(1<d<n\) 的因子，因而 \(n\) 是合数。如果在这个范围内找不到因子，则 \(n\) 是素数，因为由\cref{n1:lem:smallest-prime-factor-bound}，合数总有一个不超过 \(\sqrt n\) 的素因子。若已有一张列至 \(\sqrt n\) 的素数表，只需用表中的素数试除。对 \(n=2,3\)，没有任何 \(d\) 需要检验。
+
+\ProseParagraphBreak
+
+用试除法核验\cref{n1:exm:euclid-product-plus-one}中的 \(59\)。因 \(7^2\le59<8^2\)，只需检查素数 \(2,3,5,7\)，余数分别为 \(1,2,4,3\)，故 \(59\) 确为素数。若把试除范围误写成 \(d^2<n\)，就会漏掉恰好等于 \(\sqrt n\) 的因子。例如 \(49\) 不能被 \(2,3,5\) 整除，直到试到 \(7\) 才除尽。
+
+\ProseParagraphBreak
+
+给定整数 \(N\ge 2\)，若要列出不超过 \(N\) 的全部素数，可以先写下整张数表，再划去小素数的倍数，每次保留该素数本身。这种方法称为\term[eratosthenesshai]{Eratosthenes 筛}[sieve of Eratosthenes]\footnote{埃拉托斯特尼（\OriginalName{Ἐρατοσθένης}，Eratosthenēs，约公元前 276--约公元前 194），古希腊数学家、地理学家。这个筛法以他的名字流传下来。}。其步骤见\cref{n1:alg:eratosthenes}。
+
+\begin{algorithm}[htbp]
+	\caption{Eratosthenes 筛}\label{n1:alg:eratosthenes}
+	\begin{algorithmsteps}{整数 \(N\ge 2\)}{不超过 \(N\) 的全部素数}
+		\State 写出整数 \(2,\ldots,N\)，初始时均未划去。
+		\State 依次考察 \(p=2,\ldots,\lfloor\sqrt N\rfloor\)。若 \(p\) 尚未划去，从 \(p^2\) 开始，以 \(p\) 为步长划去不超过 \(N\) 的各项。
+		\State 扫描完毕，输出表中未划去的整数。
+	\end{algorithmsteps}
+\end{algorithm}
+
+每次划去的数都有因子 \(p\ge2\)，且至少是 \(p^2\)，所以都是合数。要证明合数全被划去了，任取一个合数 \(m\le N\)，记它的最小素因子为 \(q\)。由\cref{n1:lem:smallest-prime-factor-bound}，\(q^2\le m\le N\)。轮到 \(q\) 时，它仍在表中，因为素数不会被划去。此时算法从 \(q^2\) 开始划去 \(q\) 的倍数，必会划去 \(m\)。
+
+\ProseParagraphBreak
+
+之所以可以从 \(p^2\) 开始划，是因为 \(p\) 与 \(p^2\) 之间的每个 \(p\) 的倍数都有更小的素因子。具体说，若 \(m=kp\) 且 \(2\le k<p\)，那么 \(m\) 的最小素因子不超过 \(k\)，因而小于 \(p\)。按照上面的论证，轮到 \(m\) 的最小素因子时，\(m\) 就已被划去了。
+
+\begin{example}\label{n1:ex:sieve-through-thirty}
+	筛查 \(N=30\) 时，先划去 \(4,6,\ldots,30\)。轮到 \(3\) 时新划去 \(9,15,21,27\)，轮到 \(5\) 时新划去 \(25\)。检查到 \(5\) 为止，因为 \(6^2>30\)。余下的是
+	\[
+		2,3,5,7,11,13,17,19,23,29.
+	\]
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 127 行。
+\subsection{素数倒数和的发散性}
+\label{n1:subsec:0103:03}
+
+随着上限 \(N\) 增大，素数倒数和的项数越来越多。项数增加时，和却未必无界。例如，\(2,4,8,\ldots\) 的倒数之和等于 \(1\)。对于素数倒数和，可以利用另一个已经知道怎样估计的和：调和和 \(1+\tfrac12+\cdots+\tfrac1N\)。因为每个正整数都能分解成素数的乘积，每个 \(1/n\) 都能写成若干素数倒数的乘积。把这些乘积放进同一个展开式，就能比较两个和。
+
+\begin{theorem}\label{n1:thm:prime-reciprocals-diverge}
+	当实数 \(x\to\infty\) 时，有
+	\[
+		\sum_{\substack{p\le x\\p\text{ 为素数}}}\frac1p\longrightarrow+\infty.
+	\]
+\end{theorem}
+\begin{proof}
+	固定整数 \(N\ge2\)，取整数 \(m\) 使 \(2^m\le N<2^{m+1}\)。对 \(1\le n\le N\)，它的素因子都不超过 \(N\)。由于 \(p^{m+1}\ge2^{m+1}>N\)，任何素因子的指数都不超过 \(m\)。
+
+	对每个不超过 \(N\) 的素数 \(p\)，取和 \(1+p^{-1}+\cdots+p^{-m}\)，再把所得的和乘起来。给定 \(1\le n\le N\)，从每个 \(p\) 对应的和中取 \(p^{-v_p(n)}\)，合起来就得到乘积 \(1/n\)。例如，若 \(N\ge12\)，从 \(2,3\) 对应的和中分别取 \(2^{-2},3^{-1}\)，从其他和中都取 \(1\)，就得到 \(1/12\)。不同的 \(n\) 至少有一个素因子的指数不同，所以它们对应展开式中的不同项。展开式的各项都为正，因此乘积至少是调和和。再把每个有限和向后补成无穷等比级数，可得
+	\[
+		\sum_{n=1}^{N}\frac1n
+		\le \prod_{p\le N}\left(1+\frac1p+\cdots+\frac1{p^m}\right)
+		\le \prod_{p\le N}\frac1{1-1/p}.
+	\]
+	因为 \(p\ge2\)，有 \(1/(p-1)\le2/p\)。再用指数函数的不等式 \(1+t\le e^t\)（\(t\in\mathbb R\)），得到
+	\[
+		\frac1{1-1/p}=1+\frac1{p-1}\le e^{2/p}.
+	\]
+	对每个 \(j\ge1\)，从 \(2^{j-1}+1\) 到 \(2^j\) 的整数共有 \(2^{j-1}\) 个，各倒数至少为 \(2^{-j}\)，故每组的和至少为 \(1/2\)。调和和包含从 \(j=1\) 到 \(j=m\) 的各组以及首项 \(1\)。结合前面的上界，得到
+	\[
+		1+\frac m2\le \sum_{n=1}^{N}\frac1n
+		\le \exp\left(2\sum_{p\le N}\frac1p\right).
+	\]
+	用 \(\log\) 表示自然对数。两边取对数，得 \(\sum_{p\le N}1/p\ge\tfrac12\log(1+m/2)\)。当 \(N\to\infty\) 时，\(m\to\infty\)，右端趋向无穷。对实数 \(x\ge2\)，不超过 \(x\) 的素数也正是不超过 \(\lfloor x\rfloor\) 的素数，所以对实数上界有同样的结论。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 128 行。
+\subsection{素数计数函数与渐近等价}
+\label{n1:subsec:0103:04}
+
+\begin{definition}\label{n1:def:prime-counting-function}
+	对实数 \(x\ge 0\)，令
+	\[
+		\pi(x)\coloneqq\#\{p: p\text{ 为素数且 }p\le x\}.
+	\]
+	这里 \(\#\) 表示有限集合的元素个数。函数 \(\pi\) 称为\term[sushujishuhanshu]{素数计数函数}[prime-counting function]。
+	\symidx{\(\pi(x)\)：不超过 \(x\) 的素数个数}
+\end{definition}
+
+例如由\cref{n1:ex:sieve-through-thirty}可知 \(\pi(29)=\pi(30)=10\)。素数无穷性保证 \(\pi(x)\to\infty\)。要进一步描述它的增长，可把它与一个较简单的正函数比较。
+
+\ProseParagraphBreak
+
+设 \(f(x)\) 和 \(g(x)\) 对充分大的实数 \(x\) 都为正。若存在与 \(x\) 无关的常数 \(c,C>0\)，使充分大的 \(x\) 都满足
+\[
+	cg(x)\le f(x)\le Cg(x),
+\]
+就说二者具有\term[tongyishuliangji]{同一数量级}[same order of magnitude]，记为 \(f(x)\asymp g(x)\)。若 \(f(x)/g(x)\to1\)，则记为 \(f(x)\sim g(x)\)，称 \(f\) 与 \(g\) \term[jinjindengjia]{渐近等价}[asymptotically equivalent]。
+\symidx{\(\asymp\)：同一数量级}
+\symidx{\(\sim\)：渐近等价}
+例如，当 \(x\to\infty\) 时，\(x/\log x\) 和 \(2x/\log x\) 具有同一数量级。两者之比恒为 \(1/2\)，所以二者并不渐近等价。
+
+% 纲要位置：数论计划纲要.md，第 129 行。
+\subsection{素数分布的估计}
+\label{n1:subsec:0103:05}
+
+用怎样的函数近似 \(\pi(x)\)，相对误差才会随 \(x\) 增大而趋于零？若只看一个区间，对每个整数 \(n\ge2\)，在 \(n\) 和 \(2n\) 之间能不能找到素数？下面列出三个回答这些问题的结果，证明留到第二卷。
+
+\begin{enumerate}
+	\item \term[chebyshevjie]{Chebyshev 界}[Chebyshev's bounds]\footnote{切比雪夫（\OriginalName{Пафнутий Львович Чебышёв}，Pafnuty Lvovich Chebyshev，1821--1894），俄国数学家，证明了素数计数函数的双边估计。}。存在绝对常数 \(c,C>0\)，使所有实数 \(x\ge2\) 都满足
+	\[
+		c\frac{x}{\log x}\le \pi(x)\le C\frac{x}{\log x}.
+	\]
+	因此素数的累计数目具有 \(x/\log x\) 的数量级。由上界还可推出 \(\pi(x)/x\to0\)，即素数在正整数中所占比例趋于零。
+	\item \term[bertranddingli]{Bertrand 定理}[Bertrand's postulate]\footnote{贝特朗（Joseph Louis François Bertrand，1822--1900），法国数学家。他提出了关于 \(n\) 与 \(2n\) 之间存在素数的猜想，Chebyshev 给出了证明。}。对每个整数 \(n\ge2\)，都存在一个素数 \(p\) 满足 \(n<p<2n\)。
+	\item \term[sushudingli]{素数定理}[prime number theorem]。当实数 \(x\to\infty\) 时，
+	\[
+		\pi(x)\sim\frac{x}{\log x},
+		\qquad\text{即}\qquad
+		\lim_{x\to\infty}\frac{\pi(x)\log x}{x}=1.
+	\]
+	这个公式把累计数目的主项常数确定为 \(1\)。
+\end{enumerate}
+
+对实数 \(0\le a<b\)，从不超过 \(b\) 的素数中去掉不超过 \(a\) 的素数，就知道区间 \((a,b]\) 中有 \(\pi(b)-\pi(a)\) 个素数。对于整数 \(n\ge2\)，右端点 \(2n\) 是合数，所以开区间 \((n,2n)\) 中也恰有 \(\pi(2n)-\pi(n)\) 个素数。由素数定理，\(\pi(2n)/(2n/\log(2n))\to1\)。又因 \(\log(2n)=\log n+\log 2\)，有 \((2n/\log(2n))/(n/\log n)\to2\)。所以 \(\pi(2n)/(n/\log n)\to2\)，而 \(\pi(n)/(n/\log n)\to1\)。相减可得
+\[
+	\pi(2n)-\pi(n)\sim\frac{n}{\log n}.
+\]
+因此当 \(n\) 充分大时，区间 \((n,2n)\) 中一定有素数。Bertrand 定理保证从 \(n=2\) 起的每一个这样的区间都有素数。
+
+\ProseParagraphBreak
+
+第二卷第~8.1.1~小节用阶乘与二项式系数证明 Chebyshev 界和 Bertrand 定理。素数定理的解析证明见第二卷第~8.6.2~小节，其中用到第~8.6.1~小节对素数幂加权计数的估计。为得到这个估计，第~8.4~节先证明 Riemann \(\zeta\) 函数在实部为 \(1\) 的直线上没有零点，随后借助第~8.5~节的 Wiener--Ikehara 定理求出加权和的渐近式。第二卷附录~A 第~A.6~节给出另一种证明，用到第~A.2~节至第~A.5~节建立的对称公式和误差估计。

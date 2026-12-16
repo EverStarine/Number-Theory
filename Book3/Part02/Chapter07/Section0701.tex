@@ -1,0 +1,113 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 7.1 倍点与典范高度
+% 纲要位置：数论计划纲要.md，第 3047 行。
+
+\section{倍点与典范高度}
+\label{n3:sec:0701}
+
+先看一条整系数的短 Weierstrass 方程 \(y^2=x^3+Ax+B\)。若仿射有理点 \(P\) 的横坐标是既约分数 \(a/b\)，其中 \(b>0\)，它的对数高度就是 \(\log\max(|a|,b)\)。当 \(P\) 不是二阶点时，将 \((a,b)\) 代入两个四次齐次式，再约去公因子，就能求得 \(2P\) 的横坐标。约分会使高度减少多少？本节证明，对数域上的固定方程，倍点的横坐标高度与原高度的四倍之差有统一的界。由此可以估计 \(4^{-j}h_x(2^jP)\) 的相邻两项之差，证明这个数列收敛。
+
+% 纲要位置：数论计划纲要.md，第 3049 行。
+% 纲要条目：倍点与加法的朴素高度估计
+\subsection{倍点与加法的高度估计}
+\label{n3:subsec:0701:01}
+
+设 \(K\) 是数域，\(E/K\) 是椭圆曲线。由\cref{n3:thm:elliptic-weierstrass}，可以取短 Weierstrass 方程
+\[
+ E:\ y^2=f(x)=x^3+Ax+B,\qquad
+ \Delta=-16(4A^3+27B^2)\ne0 .
+\]
+对 \(P\in E(\overline K)\)，若 \(P\ne O\)，置 \(\pi(P)=[x(P):1]\)，另置 \(\pi(O)=[1:0]\)。我们用\chapref{n3:ch:01}的绝对对数高度度量横坐标，记 \(h_x(P)=h(\pi(P))\)。特别地，\(h_x(O)=0\)，而且 \(P,-P\) 的高度相同。
+
+\begin{proposition}\label{n3:prop:elliptic-naive-height-bounds}
+ 对固定的上述方程，存在常数 \(C,D\ge0\)，使得任意 \(P,Q\in E(\overline K)\) 都满足
+ \begin{align}
+ |h_x(2P)-4h_x(P)|&\le C,\label{n3:eq:naive-duplication}\\
+ |h_x(P+Q)+h_x(P-Q)-2h_x(P)-2h_x(Q)|&\le D .
+ \label{n3:eq:naive-addition}
+ \end{align}
+\end{proposition}
+\begin{proof}
+ 对 \(y(P)\ne0\) 的仿射点 \(P=(x,y)\)，切线斜率为 \(f'(x)/(2y)\)，故 \(x(2P)=f'(x)^2/(4f(x))-2x\)。把分子、分母齐次化，令
+ \begin{equation}\label{n3:eq:quartic-duplication-lift}
+ \begin{aligned}
+ F(X,Z)&=X^4-2AX^2Z^2-8BXZ^3+A^2Z^4,\\
+ G(X,Z)&=4Z(X^3+AXZ^2+BZ^3).
+ \end{aligned}
+ \end{equation}
+ 在 \(Z=0\) 处，\(F(1,0)=1\)。在 \(Z=1\) 处，若 \(G(x,1)=0\)，则 \(f(x)=0\)，而 \(F(x,1)=f'(x)^2-8xf(x)=f'(x)^2\ne0\)，因为 \(f\) 无重根。因此 \([F:G]\) 是四次态射。它把每个二阶点的横坐标和 \(\pi(O)\) 都送到 \([1:0]\)，于是 \(\pi(2P)=[F:G](\pi(P))\) 对所有 \(P\) 成立。\cref{n3:thm:0104-morphism-height}给出式~\eqref{n3:eq:naive-duplication}。
+
+ 为了估计 \(P+Q\) 和 \(P-Q\) 的横坐标，可以先把这两个数看成一个二次方程的根，用它们的和与积代替分别计算。设 \(P=(t,y)\)、\(Q=(u,z)\) 且 \(t\ne u\)，记 \(a=x(P+Q)\)、\(b=x(P-Q)\)。连接 \(P,Q\) 与连接 \(P,-Q\) 的两条直线，斜率分别为 \((y-z)/(t-u)\) 和 \((y+z)/(t-u)\)。从各斜率的平方减去 \(t+u\)，得到具有公共分母 \((t-u)^2\) 的两个分数，分子分别是 \(L-2yz,L+2yz\)，其中 \(L=(tu+A)(t+u)+2B\)。相加时交叉项 \(2yz\) 相消。相乘时，用 \(y^2z^2=f(t)f(u)\) 展开，得
+ \[
+ L^2-4f(t)f(u)=(t-u)^2\bigl((tu-A)^2-4B(t+u)\bigr).
+ \]
+ 所以三个对称坐标可写成
+ \[
+ [ab:a+b:1]=[(tu-A)^2-4B(t+u):2L:(t-u)^2].
+ \]
+ 右端三个多项式在 \(t,u\) 中的次数分别都不超过二。将 \(t,u\) 各写成射影坐标之商，并清去公分母，就得到对每组坐标分别二次齐次的三个式子。逐个位置估计系数，如\cref{n3:thm:0104-morphism-height}的上界证明，得
+ \[
+ h([ab:a+b:1])\le 2h_x(P)+2h_x(Q)+c_E .
+ \]
+ 这里局部常数仅来自这三个固定的多项式，因而与点的定义域无关。
+
+ 再看每个位置 \(v\) 对 \(h(a)+h(b)\) 的贡献。暂略去绝对值的下标 \(v\)，要估计的是 \(\log\max(1,|a|)+\log\max(1,|b|)\)。若两者的绝对值都不超过 \(1\)，两项都为零；若都不小于 \(1\)，两项之和为 \(\log|ab|\)。余下情形可交换 \(a,b\)，使 \(|a|>1\ge|b|\)。在有限位置有 \(|a+b|=|a|\)，在无穷位置有 \(|a|\le|a+b|+1\le2\max(1,|a+b|)\)。按\chapref{n3:ch:01}的局部次数加权取对数和，得到
+ \[
+ h(a)+h(b)\le h([ab:a+b:1])+\log 2 .
+ \]
+ 这就证明了式~\eqref{n3:eq:naive-addition}所需的上界。若有一点是 \(O\)，左端绝对值内的差等于零。若 \(t=u\)，则 \(Q=\pm P\)，此时上界来自式~\eqref{n3:eq:naive-duplication}。取同一个常数 \(D_+\) 包含这三种情形。
+
+ 将刚得的上界用于 \(P+Q,P-Q\)，得
+ \[
+ h_x(2P)+h_x(2Q)\le 2h_x(P+Q)+2h_x(P-Q)+D_+ .
+ \]
+ 左边至少为 \(4h_x(P)+4h_x(Q)-2C\)。移项再除以二，可见式~\eqref{n3:eq:naive-addition}中绝对值内的差不小于 \(-C-D_+/2\)。取 \(D=\max(D_+,C+D_+/2)\) 即可。
+\end{proof}
+若直接相乘，\(ab\) 的分母原先是 \((t-u)^4\)。正是分子中约去的 \((t-u)^2\)，使三个对称坐标都可以写成对两组射影坐标分别二次齐次的多项式。加法估计在有理数域上的写法见 \cite[第~IV~章，引理~4.10--4.11，第~126--127~页]{Milne2021EllipticCurves}。
+
+% 纲要位置：数论计划纲要.md，第 3050 行。
+% 纲要条目：归一化迭代的收敛及有界差
+\subsection{典范高度的极限公式}
+\label{n3:subsec:0701:02}
+
+将 \(h_x(2^jP)\) 除以 \(2\cdot4^j\)，再比较相邻两项。两项的差是 \(h_x(2^{j+1}P)-4h_x(2^jP)\) 除以 \(2\cdot4^{j+1}\)。由于分子的绝对值有统一上界，这些差可以用几何级数控制。
+
+\begin{theoremdefinition}\label{n3:thm:elliptic-canonical-height}
+ 设 \(E\) 是数域上的椭圆曲线。对任一代数点 \(P\)，极限
+ \[
+ \widehat h(P)=\frac12\lim_{j\to\infty}4^{-j}h_x(2^jP)
+ \]
+ 存在。所得函数称为 \(E\) 的\term[NeronTategaodu]{Néron--Tate 高度}[Néron--Tate height]，也称椭圆曲线的典范高度。它非负，满足 \(\widehat h(2P)=4\widehat h(P)\)。若 \(C\) 满足式~\eqref{n3:eq:naive-duplication}，则对 \(j\ge0\) 有
+ \begin{equation}\label{n3:eq:canonical-height-truncation}
+ \left|\widehat h(P)-\frac{h_x(2^jP)}{2\cdot4^j}\right|
+ \le\frac{C}{6\cdot4^j}.
+ \end{equation}
+\end{theoremdefinition}
+\begin{proof}
+ 令 \(s_j=h_x(2^jP)/(2\cdot4^j)\)。在 \(2^jP\) 处使用式~\eqref{n3:eq:naive-duplication}，得 \(|s_{j+1}-s_j|\le C/(2\cdot4^{j+1})\)。从 \(j\) 起求和，几何级数之和为 \(C/(6\cdot4^j)\)。所以 \(s_j\) 收敛，且余项满足式~\eqref{n3:eq:canonical-height-truncation}。各项本来非负。用 \(2P\) 代入极限，将下标平移一位便得倍点等式。
+\end{proof}
+\symidx{\(\widehat h(P)\)：椭圆曲线点的典范高度}横坐标函数的极点除子是 \(2(O)\)。极限前的 \(1/2\) 将高度归一到原点除子 \((O)\)。取 \(j=0\)，可见 \(\widehat h-h_x/2\) 一致有界。这条有界性和倍点等式还唯一确定 \(\widehat h\)。事实上，若两个这样的函数之差为 \(d\)，则 \(d\) 有界，而 \(d(P)=4^{-j}d(2^jP)\) 趋于零。改变 Weierstrass 坐标时，横坐标之间只差形如 \(x\mapsto u^2x+r\) 的一次变换。由\cref{n3:thm:0104-morphism-height}，两个横坐标高度之差一致有界，因而定义同一个 \(\widehat h\)。
+
+% 纲要位置：数论计划纲要.md，第 3051 行。
+% 纲要条目：由极限建立二次性和加法控制
+\subsection{平行四边形恒等式}
+\label{n3:subsec:0701:03}
+
+怎样消去横坐标加法估计中的误差？把两个点都乘以 \(2^j\)，再按典范高度的定义除以 \(2\cdot4^j\)，误差便至多为 \(D/(2\cdot4^j)\)，随 \(j\) 增大趋于零。
+
+\begin{proposition}[平行四边形恒等式]\label{n3:prop:canonical-parallelogram}
+ 对 \(P,Q\in E(\overline K)\) 及 \(m\in\mathbb Z\)，有
+ \begin{align}
+ \widehat h(P+Q)+\widehat h(P-Q)&=2\widehat h(P)+2\widehat h(Q),
+ \label{n3:eq:canonical-parallelogram}\\
+ \widehat h(mP)&=m^2\widehat h(P).
+ \end{align}
+\end{proposition}
+\begin{proof}
+ 把式~\eqref{n3:eq:naive-addition}用于 \(2^jP,2^jQ\)，两端除以 \(2\cdot4^j\)。误差至多为 \(D/(2\cdot4^j)\)，而和、差两点分别为 \(2^j(P+Q),2^j(P-Q)\)。取极限，便得第一式。又因 \(\widehat h(O)=0\)，且横坐标在取负时不变，可知 \(\widehat h(-P)=\widehat h(P)\)。把第一式用于 \(mP,P\)，就得到递推式
+ \[
+ \widehat h((m+1)P)=2\widehat h(mP)-\widehat h((m-1)P)+2\widehat h(P).
+ \]
+ 从 \(m=1\) 起归纳，右端的系数为 \(2m^2-(m-1)^2+2=(m+1)^2\)。这就证明了非负整数的公式，再用偶性处理负整数。
+\end{proof}
+例如，若 \(T\) 是 \(d\) 阶点，则 \(d(P+T)=dP\)。两边取典范高度再除以 \(d^2\)，便得 \(\widehat h(P+T)=\widehat h(P)\)。\hyperref[n3:sec:0702]{下一节}将利用有界高度点的有限性说明，挠点也正是高度为零的点。

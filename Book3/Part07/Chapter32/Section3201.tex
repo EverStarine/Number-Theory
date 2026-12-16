@@ -1,0 +1,96 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 32.1 BSD 首项公式的归一化
+
+\section{BSD 首项公式的归一化}
+\label{n3:sec:3201}
+
+设一条椭圆曲线的有理点群秩为一，且已知一个非挠点 \(Q\)。若 \(Q\) 的像是自由生成元的 \(d\) 倍，那么 \(Q\) 的高度是生成元高度的 \(d^2\) 倍。BSD 首项公式中的调节子取自自由点群的整基，因而在用 \(Q\) 计算时必须补上这个指数。下面同时固定 \(L\) 函数的 Taylor 首项、实周期和局部因子的约定。
+
+\subsection{解析秩与代数秩}
+\label{n3:subsec:3201:01}
+
+取导子为 \(N\) 的椭圆曲线 \(E/\mathbb Q\)，写 \(r=\operatorname{rank}E(\mathbb Q)\)，\(r_{\rm an}=\operatorname{ord}_{s=1}L(E,s)\)。前者是 Mordell--Weil 群除去挠点以后的秩；后者是在 \(L(E,1+t)\) 的 Taylor 展开中，从哪一次幂开始出现非零系数。模性给出式~\eqref{n3:eq:elliptic-completed-l}中的完成函数
+\[
+ \Lambda(E,s)=N^{s/2}(2\pi)^{-s}\Gamma(s)L(E,s),\qquad
+ \Lambda(E,1+t)=w_E\Lambda(E,1-t).
+\]
+在 \(s=1\) 处，添上的因子非零。比较两边最低次项，有 \(w_E=(-1)^{r_{\rm an}}\)。例如在 \(w_E=-1\) 的情形，只有在证明一阶导数非零以后，才能把消失阶从「正奇数」确定为一。
+
+\ProseParagraphBreak
+
+若 \(\chi_D\) 为虚二次域 \(K\) 的二次特征，\(E^D\) 表示对应的二次扭曲，则底域扩张后的算术 \(L\) 函数分解为
+\begin{equation}\label{n3:eq:bsd-quadratic-factorization}
+                 L(E/K,s)=L(E,s)L(E^D,s).
+\end{equation}
+这是二次扩张的 Artin 形式性。逐个有限位置计算 Euler 因子时，选不同于当地剩余特征的辅助素数 \(\ell\)，取 \(V=H^1_{\mathrm{\acute et}}(E_{\overline{\mathbb Q}},\mathbb Q_\ell)\)。将 \(V\) 限制到 \(K\) 再诱导回去，等于 \(V\) 张量两个 \(K\) 嵌入上的置换表示。后者是平凡表示与 \(\chi_D\) 的直和，所以结果是 \(V\oplus(V\otimes\chi_D)\)，第二项就是 \(E^D\) 的上同调表示。按\secref{n3:sec:2204}，局部多项式是在惯性不变量上取几何 Frobenius 的行列式因子。直和给出右边的乘积，而诱导的局部因子等于上方各素位的因子之积。后一步沿用第二卷第~7.2.3~小节的诱导表示局部行列式计算。即使素位分歧，也先取惯性不变量，再在各个剩余域上计算 Frobenius。因此两个有理数域上的消失阶相加，就是左边在 \(s=1\) 处的消失阶。
+
+\subsection{局部因子与调节子}
+\label{n3:subsec:3201:02}
+
+在整体最小 Weierstrass 方程上取 Néron 微分 \(\omega_E\)。实周期 \(\Omega_E=\int_{E(\mathbb R)}|\omega_E|\) 包括所有连通分支。若只从恒等分支积分，须乘以实分支数才能得到这个周期。有限素数 \(\ell\) 处取 \(c_\ell=[E(\mathbb Q_\ell):E_0(\mathbb Q_\ell)]\)，其中 \(E_0\) 由约化到光滑点的局部点组成。好约化时 \(c_\ell=1\)。分裂乘法约化时，用 Tate 参数 \(q\) 表示局部点群，赋值把 \(\mathbb Q_\ell^\times/q^{\mathbb Z}\) 对单位群像的商识别为 \(\mathbb Z/v_\ell(q)\mathbb Z\)。因此 \(c_\ell=v_\ell(q)=v_\ell(\Delta_{\min})\)，最后一步用 Tate 曲线的判别式 \(q\prod_{n\ge1}(1-q^n)^{24}\)。
+
+\ProseParagraphBreak
+
+\secref{n3:sec:0701}取横坐标对数高度倍点极限的一半为 \(\widehat h\)。本书相应的双线性配对满足 \(\langle P,P\rangle=\widehat h(P)\)。在 BSD 首项中采用
+\[
+ B(P,Q)=\widehat h(P+Q)-\widehat h(P)-\widehat h(Q)
+        =2\langle P,Q\rangle .
+\]
+取 \(E(\mathbb Q)/E(\mathbb Q)_{\rm tors}\) 的一组整基，以 \(P_i\) 表示其提升，记 \(R_E=\det(B(P_i,P_j))\)。于是 \(R_E=2^rR_{\widehat h}\)，秩零时约定 \(R_E=1\)。各点加上挠点不改变矩阵，因为有理值或实值的双线性配对必消去挠点。\cite[第 3.4 节，第 71--72 页]{Cremona1997Algorithms}
+
+\begin{proposition}\label{n3:prop:bsd-subgroup-regulator}
+ 设 \(Q_1,\ldots,Q_r\) 在自由点群内生成指数为 \(d\) 的子群，则以同一配对计算的行列式为 \(d^2R_E\)。
+\end{proposition}
+\begin{proof}
+ 将 \(Q_j\) 在整基下的坐标排成矩阵 \(A\) 的第 \(j\) 列。Smith 标准形说明 \(d=|\det A|\)。双线性把新矩阵写成 \(A^{\mathsf t}(B(P_i,P_j))A\)，取行列式即得结论。特别地，秩一时非挠点 \(Q\) 所生成子群的指数若为 \(d\)，则 \(R_E=2\widehat h(Q)/d^2\)。
+\end{proof}
+
+\subsection{有限系数的 Selmer 群}
+\label{n3:subsec:3201:03}
+
+记 \(T=E(\mathbb Q)_{\rm tors}\)。挠点可直接在曲线上相加。另一个有限性问题涉及
+\[
+ \operatorname{Sha}(E/\mathbb Q)
+ =\ker\!\left(H^1(\mathbb Q,E)\longrightarrow\prod_v H^1(\mathbb Q_v,E)\right).
+\]
+其中每个类表示一个在所有完备域上都有点的 \(E\)-挠子。挠子在 \(\mathbb Q\) 上有点，当且仅当相应的类为零。对任意素数 \(p\) 与 \(m\ge1\)，\cref{n3:thm:selmer-exact}给出的乘 \(p^m\) 正合列说明
+\[
+ \#\operatorname{Sel}_{p^m}(E/\mathbb Q)
+   =p^{mr}\,\#T[p^m]\,
+                  \#\operatorname{Sha}(E/\mathbb Q)[p^m].
+\]
+事实上，自由部分模 \(p^m\) 贡献 \(p^{mr}\)；在有限群 \(T\) 上，乘 \(p^m\) 的核与余核等阶。即使已知 \(r\) 和 \(T\)，固定一次下降也只算出被 \(p^m\) 消去的部分。要由此得到整个群的阶，还需控制更高的幂次以及其他素数。
+
+\begin{example}\label{n3:exm:bsd-eleven-torsion}
+ 取\cref{n3:exm:ordinary-main-eleven-three}中的曲线 \(E:y^2+y=x^3-x^2-10x-20\)。点 \(P=(5,5)\) 的切线斜率为 \(5\)，用弦切法得 \(2P=(16,-61)\)。连接 \(P\) 与 \(2P\) 的直线斜率为 \(-6\)，从而 \(3P=(16,60)=-2P\)，所以 \(P\) 有阶五。在好素数二、三处，曲线约化后各有五个点。阶与二互素的挠子群单射到 \(E(\mathbb F_2)\)，而有理二主挠子群单射到 \(E(\mathbb F_3)\)，故 \(T=\langle P\rangle\)。
+
+ 该方程的判别式为 \(-11^5\)，在十一处已经最小，因为换到更小的整模型须使判别式赋值至少减少十二。置 \(Y=2y+1,\ z=x-5\)，在 \(\mathbb F_{11}\) 上方程化为 \(Y^2=z^2(1+4z)\)。节点的两条切线 \(Y=\pm z\) 均有定义，因此十一处分裂乘法约化，\(c_{11}=5\)。这样，首项中的有限局部因子与有理挠点合起来恰为 \(5/5^2=1/5\)。
+\end{example}
+
+\subsection{BSD 猜想的首项公式}
+\label{n3:subsec:3201:04}
+
+记 \(L^*(E,1)=\lim_{t\to0}t^{-r_{\rm an}}L(E,1+t)\)，即首个非零 Taylor 系数。对 \(E/\mathbb Q\)，\cref{n3:conj:bsd-rational}同时预言 \(r_{\rm an}=r\)、\(\operatorname{Sha}\) 有限，并在以上约定下预言
+\begin{equation}\label{n3:eq:bsd-normalized-leading-term}
+ \frac{L^*(E,1)}{\Omega_E R_E}
+       =\frac{\#\operatorname{Sha}(E/\mathbb Q)}
+                    {(\#E(\mathbb Q)_{\rm tors})^2}
+                        \prod_{\ell\mid N}c_\ell .
+\end{equation}
+\symidx{\(L^*(E,1)\)：椭圆曲线在算术中心的首个非零 Taylor 系数}左边所用的是未添 Gamma 因子的 \(L\) 函数，所以当 \(r_{\rm an}=r\) 时，分子就是 \(L^{(r)}(E,1)/r!\)。设解析秩与代数秩均为一，且 \(\operatorname{Sha}\) 有限。取一个非挠点 \(Q\)，则 BSD 首项公式等价于
+\[
+ \frac{L'(E,1)}{2\Omega_E\widehat h(Q)}
+       =\frac{\#\operatorname{Sha}(E/\mathbb Q)\prod_{\ell\mid N}c_\ell}
+               {d^2(\#T)^2},
+ \qquad d=[E(\mathbb Q)/T:\mathbb Z\bar Q],
+\]
+这仍是一个关于首项的断言。左端的高度可以从一个点算出，右端却牵涉该点的指数和局部可解挠子的数目。下文将从虚二次域上的 Heegner 点得到一个已证的导数—高度等式，再辨认它对这几个量各有何种推论。
+
+\subsection{算术规范与酉规范}
+\label{n3:subsec:3201:05}
+
+在权二模形式的算术规范下，\(s=1\) 是函数方程的中心。若把 Dirichlet 系数从 \(a_n\) 改为 \(a_n/\sqrt n\)，在绝对收敛半平面逐项比较便有 \(L_{\rm u}(s)=L(E,s+1/2)\)。由解析延拓全平面仍成立，酉规范的中心因而是 \(1/2\)。取 \(s=1/2+t\)，得到的是同一个展开 \(L(E,1+t)\)，所有 Taylor 系数都不受平移影响。若改用完成函数，则首项多出完成因子在中心的值 \(\sqrt N/(2\pi)\)，因为乘以一个解析且非零的函数，只会把首项乘以该函数的常数项。
+
+\begin{example}\label{n3:exm:bsd-removed-eleven-factor}
+ 再看导子十一的曲线。分裂乘法约化的 Euler 因子是 \((1-11^{-s})^{-1}\)。若只对 \(\ell\ne11\) 作 Euler 乘积，所得函数 \(L^{(11)}(E,s)=(1-11^{-s})L(E,s)\) 在 \(1\) 的消失阶保持原值，首项却变为 \(10L^*(E,1)/11\)。因此将去掉坏素数因子的解析公式换成式~\eqref{n3:eq:bsd-normalized-leading-term}时，必须补回这项比例。
+\end{example}

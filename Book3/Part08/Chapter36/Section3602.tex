@@ -1,0 +1,164 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 36.2 棱柱
+
+\section{棱柱}
+\label{n3:sec:3602}
+
+在\cref{n3:exm:perfectoid-cyclotomic-kernel}中，用一个方程就能从 Witt 向量环切出分圆塔的赋值环。Witt Frobenius 会把这个方程改成另一个方程。如果同时令这两个方程为零，什么时候所得商环中的 \(p\) 也为零？要解释这项棱柱条件，先写出环同态在模 \(p\) 成为 Frobenius 时，怎样逐项偏离取 \(p\) 次幂。
+
+\subsection{\texorpdfstring{\(\delta\)}{\NumberTheoryPdfDelta{}} 环}
+\label{n3:subsec:3602:01}
+
+固定素数 \(p\)。二项式系数 \(\binom pi\) 在 \(0<i<p\) 时是 \(p\) 的倍数，所以
+\[
+ C_p(X,Y)=\frac{X^p+Y^p-(X+Y)^p}{p}
+       =-\sum_{i=1}^{p-1}\frac1p\binom pi X^iY^{p-i}
+\]
+是整系数多项式。在任意交换环中都可以代入 \(x,y\) 计算它。
+
+\begin{definition}\label{n3:def:prism-delta-ring}
+ 设 \(A\) 是含幺交换环，\(\delta:A\to A\) 是一个映射。若 \(\delta(0)=\delta(1)=0\)，且对所有 \(x,y\in A\) 都有
+ \begin{align*}
+     \delta(x+y)&=\delta(x)+\delta(y)+C_p(x,y),\\
+     \delta(xy)&=x^p\delta(y)+y^p\delta(x)+p\delta(x)\delta(y),
+ \end{align*}
+ 就称 \((A,\delta)\) 为一个\term[deltahuan]{\(\delta\) 环}[\(\delta\)-ring]。保持 \(\delta\) 的含幺环同态称为 \(\delta\) 环同态。\cite[定义~2.1]{BhattScholze2022Prisms}
+\end{definition}
+
+令 \(\varphi(x)=x^p+p\delta(x)\)。将加法公式乘以 \(p\)，再加上 \((x+y)^p\)，右端就等于 \(\varphi(x)+\varphi(y)\)。乘法公式给出
+\[
+ (xy)^p+p\delta(xy)
+       =(x^p+p\delta(x))(y^p+p\delta(y)).
+\]
+又有 \(\varphi(1)=1\)，所以 \(\varphi\) 是从 \(A\) 到自身的环同态。它模 \(p\) 后在 \(A/p\) 上诱导绝对 Frobenius。具有这一性质的环自同态称为\term[frobeniustisheng]{Frobenius 提升}[Frobenius lift]。\cite[注~2.2]{BhattScholze2022Prisms}
+
+\subsection{无 \texorpdfstring{\(p\)}{\detokenize{p}} 挠环上的 Frobenius 提升}
+\label{n3:subsec:3602:02}
+
+\begin{proposition}\label{n3:prop:prism-frobenius-lift}
+ 若在含幺交换环 \(A\) 中乘 \(p\) 是单射，则 \(A\) 上的 \(\delta\) 结构与 Frobenius 提升一一对应。
+\end{proposition}
+\begin{proof}
+ 给定提升 \(\varphi\)，对每个 \(x\) 都有 \(\varphi(x)-x^p\in pA\)，故可取 \(\delta(x)\) 使 \(p\delta(x)=\varphi(x)-x^p\)。乘 \(p\) 的单射性保证取法唯一，并且 \(\delta(0)=\delta(1)=0\)。先把 \(x+y\) 代入，利用 \(\varphi\) 的可加性相减，再约去 \(p\)，便得到\cref{n3:def:prism-delta-ring}的加法公式。对乘积，先展开
+ \[
+ \varphi(x)\varphi(y)-(xy)^p
+    =p\bigl(x^p\delta(y)+y^p\delta(x)+p\delta(x)\delta(y)\bigr).
+ \]
+ 用 \(\varphi(xy)=\varphi(x)\varphi(y)\) 再约去 \(p\)，即得乘法公式。从这一 \(\delta\) 重作提升仍为 \(\varphi\)。反向的复合也因商的唯一性而是恒等映射。
+\end{proof}
+
+例如在 \(\mathbb Z_p\) 上可取恒等同态，因为 \(\mathbb F_p\) 上的 Frobenius 是恒等映射。对应的 \(\delta(a)=(a-a^p)/p\) 满足 \(\delta(p)=1-p^{p-1}\)，这是一个单位。在 \(\mathbb Z_p[T]\) 上则至少有两种延拓。让 \(T\) 分别映到 \(T^p\) 或 \(T^p+p\)，所得环同态模 \(p\) 相同，而对应的 \(\delta(T)\) 分别是 \(0\) 和 \(1\)。
+
+\subsection{有 \texorpdfstring{\(p\)}{\detokenize{p}} 挠时的 \texorpdfstring{\(\delta\)}{\NumberTheoryPdfDelta{}} 结构}
+\label{n3:subsec:3602:03}
+
+任意 \(\delta\) 环中都有 \(\delta(n\cdot1)=((n-n^p)/p)\cdot1\)（\(n\ge0\)）。右端先在整数中取商；由 \(\delta(1)=0\) 和加法公式，逐次将 \(1\) 加到 \(n\) 上即得这一等式。特别地，在非零的特征 \(p\) 环上不可能存在 \(\delta\) 结构，否则 \(\delta(0)=\delta(p\cdot1)=1\)。这些环上的 Frobenius 本身却都是模 \(p\) 的 Frobenius 提升。有 \(p\) 挠时，存在性和唯一性都要重新检验。
+
+\begin{example}\label{n3:exm:prism-torsion-deltas}
+ 在 \(P=\mathbb Z_p[X]\) 上，令 \(\varphi_a\) 固定系数并把 \(X\) 送到 \(X^p+paX\)，其中 \(a=0,1\)。由\cref{n3:prop:prism-frobenius-lift}得到 \(\delta_a(X)=aX\)。两种结构都能传到 \(A=P/(pX,X^2)\)。事实上，写 \(J=(pX,X^2)\)，由乘法公式得
+ \[
+    \delta_a(pX)=p\,\delta_a(X)+(1-p^{p-1})X^p,\qquad
+    \delta_a(X^2)=2X^p\delta_a(X)+p\delta_a(X)^2.
+ \]
+ 两式都属于 \(J\)。再用乘法公式可知，理想生成元的任一倍数在 \(\delta_a\) 下仍落在 \(J\)。多项式 \(C_p(x,y)\) 的每项都含 \(y\)，当 \(y\in J\) 时也属于 \(J\)。故这些倍数的和仍被映入 \(J\)，且 \(\delta_a(x+j)\equiv\delta_a(x)\pmod J\) 对 \(j\in J\) 成立，从而在商环上可以按代表元定义 \(\delta_a\)。
+
+ 记 \(x\) 为 \(X\) 在 \(A\) 中的像。作为加法群，\(A=\mathbb Z_p\oplus\mathbb F_p x\)，故 \(x\ne0\)。两种提升在商环中都固定系数并把 \(x\) 送到零，但分别有 \(\delta_0(x)=0\) 和 \(\delta_1(x)=x\)。等式 \(p\delta_a(x)=0\) 在两种情形都成立。
+\end{example}
+
+\subsection{Cartier 理想}
+\label{n3:subsec:3602:04}
+
+要从带 Frobenius 提升的环 \(A\) 得到一个商环，先选理想 \(I\subset A\)。若在 \(\operatorname{Spec}A\) 的每一点附近，\(I\) 都由一个非零因子生成，则 \(I\) 是有效 Cartier 除子的理想，简称 Cartier 理想。设在一张仿射开集上这样的生成元为 \(d\)。乘 \(d\) 将该开集的环同构地映到 \(I\)。若 \(d'\) 是另一个生成元，写 \(d'=ad,\ d=bd'\)，则 \((1-ba)d=0\) 给出 \(ba=1\)，故两种方程只相差单位因子。这正使 \(I\) 成为可逆模，局部的生成元却未必能选成一个全局方程。
+
+\ProseParagraphBreak
+
+棱柱还要同时沿 \(p\) 与 \(I\) 完成。在 \(I=(d)\) 时，这就是\secref{n3:sec:3601}讨论的理想 \((p,d)\) 的导出完成。例如，若 \(p\) 是非零因子且 \(d\bmod p\) 是 \(A/p\) 中的非零因子，则 \(d\) 在每个 \(A/p^m\) 上的乘法也都是单射。事实上，若 \(dx\in p^m A\)，先模 \(p\) 得 \(x=px_1\)，把 \(p\) 约去后继续按同样的办法逐次约去 \(p\)，便得到 \(x\in p^m A\)。再取 \(d\) 的幂，仍得到 \(A/p^m\) 上的单射。因此 \(p^m,d^n\) 的 Koszul 复形给出商环 \(A/(p^m,d^n)\) 的自由消解。这些商环之间的映射是满射，因此在这种情形下，导出完备性只需检验
+\[
+             A\xrightarrow{\ \sim\ }\varprojlim_{m,n} A/(p^m,d^n).
+\]
+这里的商环也可沿 \(m=n\) 取极限，因为对任意 \(m,n\) 都有大于等于二者的整数。
+
+\subsection{棱柱的定义}
+\label{n3:subsec:3602:05}
+
+\begin{definition}\label{n3:def:prism}
+ 设 \(A\) 为 \(\delta\) 环，\(\varphi(x)=x^p+p\delta(x)\)，且 \(I\subset A\) 是 Cartier 理想。若 \(A\) 关于 \((p,I)\) 导出完备，又有
+ \[
+                   p\in I+\varphi(I)A,
+ \]
+ 就称 \((A,I)\) 为\term[lengzhu]{棱柱}[prism]。两棱柱之间的态射是把第一个理想映入第二个理想的 \(\delta\) 环同态。\cite[定义~3.2]{BhattScholze2022Prisms}
+\end{definition}
+
+在 \(I=(d)\) 的情形，将关系 \(p\in(d,\varphi(d))\) 模去 \(d\) 即知，\(\varphi(d)\) 在 \(A/(d)\) 中生成的理想包含 \(p\)。几何上，联立两个方程 \(d=0\) 与 \(\varphi(d)=0\)，所得交概形的坐标环具有 \(p=0\) 的性质。例中常可直接验算：只要 \(\delta(d)\) 是单位，便有
+\[
+                  p=\delta(d)^{-1}\bigl(\varphi(d)-d^p\bigr).
+\]
+反过来，在导出 \((p,d)\)-完备且 \(d\) 为非零因子的情形，棱柱条件也蕴含 \(\delta(d)\) 是单位。这是 Bhatt 与 Scholze 的主理想判据。\cite[引理~2.25、3.1]{BhattScholze2022Prisms}
+
+\begin{example}\label{n3:exm:prism-failed-incidence}
+ 在 \(\mathbb Z_p[[u]]\) 上取固定系数、把 \(u\) 映到 \(u^p\) 的提升。理想 \((u)\) 由非零因子生成。环对 \((p,u)\) 完备，且 \(u\bmod p\) 为非零因子，由\hyperref[n3:subsec:3602:04]{上一小节}的计算可知它也导出完备。然而 \((u,\varphi(u))=(u)\)，在 \(u=0\) 处求值得 \(p\notin(u)\)。因此这两个方程的交仍包含特征零的点。
+\end{example}
+
+\subsection{晶体棱柱与 Breuil--Kisin 棱柱}
+\label{n3:subsec:3602:06}
+
+\begin{example}\label{n3:exm:prism-crystalline}
+ 若 \(A\) 对 \(p\) 完备、无 \(p\) 挠，并带有 Frobenius 提升，则 \((A,(p))\) 是\term[jingtilengzhu]{晶体棱柱}[crystalline prism]。事实上，提升唯一确定 \(\delta\)。元素 \(p\) 是非零因子，且乘 \(p^n\) 的两项 Koszul 复形是 \(A/p^n\) 的自由分解。商环逐级满射，完备性故也在导出意义下成立。最后 \(p\) 本身就在所取理想中。例如对完美域 \(k\)（特征 \(p\)），取 \(A=W(k)\) 和 Witt Frobenius，就得到剩余环为 \(k\) 的晶体棱柱。\cite[例~3.3]{BhattScholze2022Prisms}
+\end{example}
+
+要得到混合特征离散赋值环作为商环，可以在 \(W(k)\) 上添入统一化元的方程。取首一 Eisenstein 多项式 \(E(u)\in W(k)[u]\)，次数为 \(e\)，常数项等于 \(pc\)，其中 \(c\in W(k)^\times\)。取其一根 \(\pi\)，置 \(K=\operatorname{Frac}(W(k))(\pi)\)。由第一卷定理~11.2.4，这个扩张全分歧，\(\pi\) 是统一化元。再由第一卷命题~11.2.5，\(\mathcal O_K=W(k)[\pi]\)。以下把 \(W(k)\) 上的 Witt Frobenius 记为 \(\sigma\)。相应的 Breuil--Kisin 模型使用一个幂级数变量来记录 \(\pi\)。\footnote{克里斯托夫·布勒伊（Christophe Breuil，1968 年生）研究了半稳定 \(p\) 进 Galois 表示的整结构。马克·基辛（Mark Kisin，1971 年生）利用带 Frobenius 的幂级数环上的模研究有限平坦群概形与 \(p\) 进表示。}
+
+\begin{theoremdefinition}\label{n3:prop:prism-breuil-kisin}
+ 设 \(k\) 为特征 \(p\) 的完美域，\(E(u)\in W(k)[u]\) 为首一 Eisenstein 多项式，\(\pi\) 为其一根，\(K=\operatorname{Frac}(W(k))(\pi)\)。令 \(\mathfrak S=W(k)[[u]]\)，在系数上施 Witt Frobenius 并将 \(u\) 送到 \(u^p\)。此提升使 \((\mathfrak S,(E))\) 成为\term[breuilkisinlengzhu]{Breuil--Kisin 棱柱}[Breuil--Kisin prism]，且 \(\mathfrak S/(E)\simeq\mathcal O_K\)。\cite[例~1.3(3)]{BhattScholze2022Prisms}
+\end{theoremdefinition}
+\begin{proof}
+ \(\mathfrak S\) 无 \(p\) 挠，所给同态模 \(p\) 是 Frobenius，故确定 \(\delta\)。幂级数环是整环，\(E\ne0\) 是非零因子。因 \(E\bmod p=u^e\)，有 \((p,E)=(p,u^e)\)。它和 \((p,u)\) 的幂彼此共尾；在形式幂级数中，完备系数环 \(W(k)\) 的前若干个 \(p\) 进数字逐项决定极限，所以 \(\mathfrak S\) 对这一拓扑完备。又因 \(u^e\) 在 \(k[[u]]\) 中是非零因子，由\subsecref{n3:subsec:3602:04}可知 \(\mathfrak S\) 对 \((p,E)\) 导出完备。将 \(\delta(E)=(\varphi(E)-E^p)/p\) 在 \(u=0\) 处求值，其常数项是 \(\sigma(c)-p^{p-1}c^p\)，模 \(p\) 非零。因此 \(\delta(E)\) 是 \(\mathfrak S\) 中的单位，所求棱柱条件成立。
+
+ 在 \(\pi\) 处求值时，幂级数因 \(v(\pi)>0\) 而收敛。为计算核，给定 \(f\in\mathfrak S\)，先模 \(p\) 将它写为 \(q_0u^e+r_0\)，其中 \(q_0\in k[[u]]\)，\(\deg r_0<e\)。提升 \(q_0,r_0\) 后，\(f-q_0E-r_0\) 可被 \(p\) 整除。除去 \(p\)，对商重复这一分拆，取 \(p\) 进极限得到 \(f=qE+r\)，其中 \(r\in W(k)[u]\) 的次数小于 \(e\)。若 \(f(\pi)=0\)，则 \(r(\pi)=0\)，由 \(E\) 是 \(\pi\) 的最小多项式得 \(r=0\)。求值映射的像含 \(W(k)[\pi]\)，因此它诱导所称的同构。
+\end{proof}
+
+\subsection{分圆塔的完美棱柱}
+\label{n3:subsec:3602:07}
+
+若棱柱 \((A,I)\) 的 Frobenius 提升是自同构，就称它为\term[wanmeilengzhu]{完美棱柱}[perfect prism]。在\cref{n3:exm:perfectoid-cyclotomic-kernel}的分圆塔上，取
+\[
+ K=\widehat{\mathbb Q_p(\mu_{p^\infty})},\qquad
+ S=\mathcal O_{K^\flat},\qquad A=W(S).
+\]
+记 \(\varepsilon=(1,\zeta_p,\zeta_{p^2},\ldots)\)，并写 \(t=\varepsilon-1\)。\hyperref[n3:ch:35]{上一章}已经证明 Fontaine 同态 \(\theta:A\to\mathcal O_K\) 满射，且其核由下式的 \(\xi\) 生成：
+\[
+        \xi=\sum_{j=0}^{p-1}[\varepsilon^{1/p}]^j,\qquad
+        \bar\xi=\xi\bmod p=t^{(p-1)/p}\in S.
+\]
+其中 \(v^\flat(\bar\xi)=1\)。我们来逐项验证 \((A,(\xi))\) 是完美棱柱。
+
+\ProseParagraphBreak
+
+由于 \(S\) 完美，每个 Witt 向量唯一写成 \(\sum_{n\ge0}p^n[x_n]\)，且 \(A/p=S\)。因此 \(A\) 无 \(p\) 挠、对 \(p\) 完备，Witt Frobenius 将每个 \([x_n]\) 送到 \([x_n^p]\)，故可逆。若 \(\xi a=0\)，模 \(p\) 后利用 \(\bar\xi\) 在赋值环 \(S\) 中非零得 \(a\in pA\)。约去 \(p\) 后重复可知 \(a\in\bigcap_n p^nA=0\)，故 \(\xi\) 是非零因子。
+
+\ProseParagraphBreak
+
+为检验 \((p,\xi)\) 的完备性，先看 \(A_m=A/p^m\)。在 \(A_1=S\) 上，\(\bar\xi\) 的正赋值使 \((\bar\xi^n)\) 成为赋值拓扑的邻域基，故 \(A_1\) 对 \(\xi\) 完备。\(\xi\) 在各 \(A_m\) 上的乘法都是单射，这可由\subsecref{n3:subsec:3602:04}中逐次约去 \(p\) 的计算得到。当 \(m>1\) 时，用 \(a\bmod p\mapsto p^{m-1}a\bmod p^m\) 将 \(S\) 识别为 \(A_m\to A_{m-1}\) 的核。对这个短正合列的三项同时乘以 \(\xi^n\)。由于右端乘 \(\xi^n\) 的核为零，蛇引理说明模去 \(\xi^n\) 后仍有短正合列。再按 \(n\) 取逆极限，左端 \(S/\bar\xi^n\) 的过渡映射满射，仍保持正合。将取极限后的短正合列同原列比较，左端由 \(S\) 的完备性给出同构，右端由归纳给出同构。因此 \(A_m\) 也对 \(\xi\) 完备。最后按 \(m\) 取极限得到 \(A\)。前述单射性还说明各层的 Koszul 复形消解 \(A/(p^m,\xi^n)\)，这就验证了导出完备性。
+
+\ProseParagraphBreak
+
+还要验证 \(p\in(\xi,\varphi(\xi))\)。令 \(k=S/\mathfrak m_S=\mathbb F_p\)。在约化映射 \(W(S)\to W(k)=\mathbb Z_p\) 下，\([\varepsilon^{1/p}]\) 的像是 \(1\)，\(\xi\) 的像是 \(p\)。此映射与 Witt Frobenius 交换；目标无 \(p\) 挠，故也与 \(\delta\) 交换。于是 \(\delta(\xi)\) 的像为 \(1-p^{p-1}\)，模 \(p\) 后非零。这说明 \(\delta(\xi)\bmod p\) 在局部环 \(S\) 中是单位。利用 \(A\) 的 \(p\) 进完备性提升逆元，即知 \(\delta(\xi)\in A^\times\)。至此棱柱的三个条件都已验证，所得商环是 \(\mathcal O_K\)。一般的完美棱柱与整完美胚环的等价取 \((A,I)\mapsto A/I\)，反向取 Fontaine 同态及其核。\cite[定理~3.10]{BhattScholze2022Prisms}
+
+\subsection{有界棱柱}
+\label{n3:subsec:3602:08}
+
+对棱柱 \((A,I)\)，写 \(R=A/I\)。以 \(R[p^n]\) 表示被 \(p^n\) 消去的元素所成的子群，令 \(R[p^\infty]=\bigcup_{n\ge1}R[p^n]\)。若存在同一个整数 \(N\ge0\) 使 \(p^N R[p^\infty]=0\)，就称 \((A,I)\) 为\term[youjielengzhu]{有界棱柱}[bounded prism]。\cite[定义~1.4、3.2]{BhattScholze2022Prisms}晶体棱柱的商环被 \(p\) 消去，可以取 \(N=1\)。上述 Breuil--Kisin 棱柱和分圆塔棱柱的商环都是混合特征的赋值环，因而无 \(p\) 挠，可取 \(N=0\)。
+
+\begin{example}\label{n3:exm:prism-unbounded-product}
+ 为看清统一指数的要求，对每个 \(n\ge1\) 取 \(A_n=\mathbb Z_p[u]/(u^n)\)，令 Frobenius 提升固定系数并将 \(u\) 送到 \(u^p\)。在 \(A=\prod_{n\ge1}A_n\) 上逐项使用这些提升，取 \(d\in A\) 的第 \(n\) 个分量为 \(u-p\)。环 \(A\) 无 \(p\) 挠，故得到 \(\delta\) 结构。在每个 \(A_n[1/p]\) 中，\(u\) 幂零，\(u-p=-p(1-u/p)\) 可逆。又因 \(A_n\to A_n[1/p]\) 是单射，故 \(d\) 在 \(A\) 中是非零因子。利用整系数多项式的恒等式，有
+ \[
+    \varphi(d)=u^p-p
+      =(u-p)\sum_{j=0}^{p-1}u^{p-1-j}p^j+p(p^{p-1}-1),
+ \]
+ 其中 \(u\) 表示各分量中的同名元素。最后一个括号是单位，故 \(p\in(d,\varphi(d))\)。
+
+ 还需检验导出完备性。对生成元 \(p,d\) 分别取幂 \(p^a,d^b\)，双指标塔中的对角指标共尾，故可先对 \(b\)、再对 \(a\) 取导出逆极限。\cite[引理~3.7(1)的证明]{BhattScholze2022Prisms}在每个 \(A_n\) 中先模去 \(p^a\)，因 \(A_n\) 无 \(p\) 挠，这一步的 Koszul 复形只留下商环 \(A_n/p^a\)。其中 \(u\) 与 \(p\) 都幂零，故 \(d=u-p\) 也幂零。在 \(d^b\) 的两项 Koszul 复形塔中，零次的过渡映射是恒等，负一次的过渡映射是乘 \(d\)。对固定的 \(n,a\)，充分多次负一次过渡映射的复合为零，充分大的 \(b\) 对应的微分也为零，所以这一塔的导出逆极限只留下零次的 \(A_n/p^a\)。再对 \(a\) 取极限，得到 \(A_n\)，因为它是 \(\mathbb Z_p\) 上的有限自由模。最后，\(p^a,d^b\) 的 Koszul 复形只有有限个有限自由项，在乘积环上逐项计算就是各因子上复形的乘积。模的乘积保持正合，逆塔的导出逆极限也与乘积交换，这可从\secref{n3:sec:3601}中的乘积差分公式直接看出。于是 \(A\) 对 \((p,d)\) 导出完备，\((A,(d))\) 是棱柱。
+
+ 在各因子中令 \(u=p\)，得到 \(A_n/(u-p)=\mathbb Z_p/(p^n)\)。乘 \(d\) 的像是各分量的像的乘积，所以 \(A/(d)=\prod_{n\ge1}\mathbb Z_p/(p^n)\)。仅在第 \(n\) 个分量取 \(1\)、其余取零，就得到加法阶恰为 \(p^n\) 的元素。这些元素的阶没有统一上界，故上述棱柱无界。
+\end{example}
+

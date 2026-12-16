@@ -1,0 +1,43 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：循环图的 Jacobi 群
+
+\section{循环图的 Jacobi 群}
+\label{n3:sec:C07}
+
+\hyperref[n3:sec:C06]{上一节}用整数赋值给 Tate 曲线的有理点标号，标号相差一周就代表骨架上的同一个位置。现在保留这些整数刻度作为顶点，把相邻刻度间的弧作为边，得到一张循环图。下面先在图上取相邻顶点之差，再计算图的 Jacobi 群中这些差满足什么关系。由此可以比较图上的加法与 Tate 曲线分支群中的加法。
+
+\ProseParagraphBreak
+
+设 \(G\) 是有限连通图，允许两点之间有多条边，暂不考虑自环。以 \([v]\) 表示顶点 \(v\) 对应的生成元。这些生成元的整系数形式和称为图上的除子，各系数之和称为除子的次数。记零次除子群为 \(\operatorname{Div}^0(G)\)。对顶点上的整数值函数 \(f\)，定义
+\[
+   \Delta f=\sum_{v}\left(\sum_{e=vw}(f(v)-f(w))\right)[v],
+\]
+内层对与 \(v\) 相接的每一条边分别求和。一条边在两端的贡献符号相反，故 \(\Delta f\) 的次数为零。\(\operatorname{Div}^0(G)\) 对这类除子取商所得的群称为\term[tudejacobiqun]{有限图的 Jacobi 群}[Jacobian of a finite graph]，记为 \(\operatorname{Jac}(G)\)。这里取商时，顶点系数和函数值都须是整数。这个定义也见 \cite[作者稿第~1.3~节]{BakerNorine2007Graph}。
+
+\begin{proposition}\label{n3:prop:appc:cycle-jacobian}
+ 设 \(m\ge2\)，把一个圆等分成 \(m\) 条边，顶点按正向依次记为 \(v_0,\ldots,v_{m-1}\)，得到循环图 \(C_m\)。当 \(m=2\) 时，两顶点之间有两条边。映射
+ \[
+    \sum_{i=0}^{m-1}a_i[v_i]\longmapsto
+          \sum_{i=0}^{m-1} i\,a_i\bmod m
+ \]
+ 在零次除子上诱导同构 \(\operatorname{Jac}(C_m)\simeq\mathbb Z/m\mathbb Z\)。
+\end{proposition}
+\begin{proof}
+ 下标按模 \(m\) 取值。在单个顶点 \(v_i\) 取一、在其余顶点取零的函数，其 Laplace 算子值为
+ \(2[v_i]-[v_{i-1}]-[v_{i+1}]\)。这些除子生成全部 \(\Delta f\)，而它们在上式中的像都是零。令 \(D_i=[v_{i+1}]-[v_i]\)。沿圆弧逐项相加可以得到任意两顶点之差，故 \(D_i\) 生成零次除子群。上述 Laplace 关系正是 \(D_{i-1}-D_i=0\)，故各 \(D_i\) 在商群中有同一个类。又因 \(\sum_i D_i=0\)，这个类的阶整除 \(m\)。另一方面，每个 \(D_i\) 都映到 \(1\bmod m\)，包括跨过 \(v_0\) 的最后一条边。因此生成元的阶恰好为 \(m\)，所给映射是同构。
+\end{proof}
+
+若把函数值改为有理数，则对这个循环图，每个整零次除子都属于 \(\Delta(\mathbb Q^{m})\)。事实上，由命题可知 \(mD=\Delta f\) 对某个整数值函数 \(f\) 成立，除以 \(m\) 即得 \(D=\Delta(f/m)\)。因此只检验有理线性方程是否可解，会漏掉整系数时的模 \(m\) 条件。
+
+\ProseParagraphBreak
+
+现在设 \(K/\mathbb Q_p\) 有限，\(v_K(K^\times)=\mathbb Z\)，Tate 参数 \(q\) 满足 \(m=v_K(q)>0\)。在\secref{n3:sec:C06}的骨架 \(\mathbb R/m\mathbb Z\) 上，每个整刻度 \(i\bmod m\) 都是某个 \(K\)-有理点在骨架收缩映射下的像。只须取统一化元 \(\pi\) 的幂 \(\pi^i\) 作该点的乘法参数。由\cref{n3:prop:tate-components}，两个乘法参数的赋值相差 \(m\) 的倍数，当且仅当它们对应的有理点约化到 Néron 模型特殊纤维的同一分支。对 \(m\ge2\)，把顶点 \(v_i\) 标在刻度 \(i\)，上面的图同构便将除子 \([v_i]-[v_0]\) 送到这个分支的标号。对 \(m=1\)，只有零分支，圆上所有整数刻度本来就重合。
+
+\begin{example}\label{n3:exm:appc:ramified-circle}
+ 设有限扩张 \(L/K\) 的分歧指数为 \(e\)。在 \(L\) 中也按统一化元赋值为一来归一化，则 \(v_L|_K=e v_K\)，所以 \(v_L(q)=em\)。一个原来标为 \(i\bmod m\) 的分支在扩域后标为 \(ei\bmod em\)。乘以 \(e\) 诱导单射
+ \[
+    \mathbb Z/m\mathbb Z\longrightarrow\mathbb Z/(em)\mathbb Z,
+       \qquad i\longmapsto ei .
+ \]
+ 对像取商就是按模 \(e\) 取余，余核为 \(\mathbb Z/e\mathbb Z\)。例如 \(m=3,e=2\) 时，旧点只能落在六个分支中的 \(0,2,4\) 上；奇数标号的分支也有 \(L\)-点，可取 \(L\) 的统一化元的相应幂作为参数。若继续使用延长自 \(K\) 的绝对值，圆的对数周长仍为 \(-\log|q|\)，但每对相邻的旧刻度之间多出了 \(e-1\) 个来自 \(L^\times\) 的刻度；当 \(e=2\) 时，新刻度正是中点。
+\end{example}

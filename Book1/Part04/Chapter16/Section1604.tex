@@ -1,0 +1,128 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 16.4 Lubin–Tate 显式互反律
+% 纲要位置：数论计划纲要.md，第 838 行。
+
+\section{Lubin–Tate 显式互反律}
+\label{n1:sec:1604}
+
+\hyperref[n1:sec:1603]{上一节}说明，有限扭点层上的每个自同构都由一个单位剩余类指定。给定非零底域元素 \(x\in K^\times\)，局部互反映射已经确定了它在扭点域上的自同构。现在要算出的是，应该用哪个单位剩余类在扭点上实现这个自同构。
+
+\ProseParagraphBreak
+
+设 \(K\) 为非 Archimedes 局部域，\(R=\mathcal O_K\)，剩余域有 \(q\) 个元素。固定统一化元 \(\pi\) 及其对应的 Lubin–Tate 级数 \(f\)，取 \(n\ge1\)。单位 \(a\in R^\times\) 在第 \(n\) 层定义了自同构 \(\sigma_a\)，它在 \(F_f[\pi^n]\) 上作用为 \([a]_f\)。\chapref{n1:ch:15}的局部互反映射也把 \(a\) 送到 \(K_{\pi,n}\) 上的一个自同构。这两种映射在单位群中的核都是 \(U_K^n\)。这只能说明，当 \(a\) 乘以 \(U_K^n\) 中的元素时，两种映射的值都保持不变。要确定它们在商群中怎样对应，下面把统一化元从 \(\pi\) 换成 \(a\pi\)，比较这两个统一化元所对应的扭点。
+
+% 纲要位置：数论计划纲要.md，第 840 行。
+\subsection{最大交换扩张的分解}
+\label{n1:subsec:1604:01}
+
+记 \(K_m^{\mathrm{nr}}/K\) 为固定可分闭包中 \(m\) 次无分歧扩张，\(\Phi\) 为无分歧塔上的算术 Frobenius。设 \(P_{m,n}=K_m^{\mathrm{nr}}K_{\pi,n}\)，其中 \(m,n\ge1\)。由\cref{n1:thm:lt-torsion-fields}，第二个因子全分歧，所以两域的交为 \(K\)；两个扩张都是 Galois 扩张，故取限制给出
+\begin{equation}\label{n1:eq:lt-finite-product}
+	\operatorname{Gal}(P_{m,n}/K)\simeq
+	\langle\Phi|_{K_m^{\mathrm{nr}}}\rangle
+	\times (R/\pi^n R)^\times .
+\end{equation}
+右边第二个坐标按扭点上的乘数来记。由\cref{n1:thm:lt-change-series}，对同一个 \(\pi\) 可取 \(f(X)=\pi X+X^q\) 计算 \(K_{\pi,n}\)。于是\cref{n1:prop:unit-test-norms}给出它的范数群 \(\langle\pi\rangle U_K^n\)。无分歧层的范数群为 \(\langle\pi^m\rangle R^\times\)，合成域对应两个范数群的交。因此
+\begin{equation}\label{n1:eq:lt-composite-norm}
+	N_{P_{m,n}/K}(P_{m,n}^\times)=\langle\pi^m\rangle U_K^n,
+	\qquad U_K^n=1+\pi^n R .
+\end{equation}
+
+\begin{proposition}\label{n1:prop:lt-generates-abelian}
+	对每个统一化元 \(\pi\)，\(K\) 的最大交换扩张满足
+	\[
+		K^{\mathrm{ab}}=K^{\mathrm{nr}}K_{\pi,\infty}.
+	\]
+	限制到两座塔给出拓扑群同构
+	\(\operatorname{Gal}(K^{\mathrm{ab}}/K)\simeq
+	\widehat{{}\mathbb Z}\times R^\times\)，其第二坐标是扭点特征 \(\chi_\pi\)。
+\end{proposition}
+\begin{proof}
+	有限交换扩张 \(L/K\) 的范数群 \(H\) 开且指数有限。开性保证 \(U_K^n\subseteq H\) 对某个 \(n\) 成立，有限商 \(K^\times/H\) 中 \(\pi\) 的阶又给出 \(m\) 使 \(\pi^m\in H\)。式~\eqref{n1:eq:lt-composite-norm}及\cref{n1:cor:local-class-field-lattice}遂给出 \(L\subseteq P_{m,n}\)。另一方面每个 \(P_{m,n}/K\) 都交换。取并即得域的等式。在式~\eqref{n1:eq:lt-finite-product}的坐标下，从较高层限制到较低层，分别对应于 Frobenius 指数取模和单位取模。当 \(m\) 按整除关系、\(n\) 按大小取逆极限时，右边得到所列乘积，且两边的拓扑均由这些有限商给出。由于 \(R^\times\) 交换，\(\chi_\pi\) 经过 \(G_K^{\mathrm{ab}}\) 分解，按定义就是这里的第二坐标。
+\end{proof}
+
+这里的第二坐标给出自同构在扭点上的乘数，\eqref{n1:eq:local-abelian-profinite-product}的第二坐标则取自底域元素的单位部分。要比较这两个坐标，先看统一化元。在每个 \(K_{\pi,n}\) 上，\(\operatorname{rec}_K(\pi)\) 都为恒等，因为 \(\pi\) 是范数；在 \(K^{\mathrm{nr}}\) 上它是 \(\Phi\)。这样已确定统一化元的两个坐标。下面通过换一个统一化元确定每个单位的坐标。
+
+% 纲要位置：数论计划纲要.md，第 841 行。
+\subsection{扭点上的互反公式}
+\label{n1:subsec:1604:02}
+
+给定 \(u\in R^\times\)，取 \(\pi'=u\pi\)。\(\pi'\) 在每个有限层 \(K_{\pi',n}/K\) 都是范数，故 \(\operatorname{rec}_K(\pi')\) 固定相应的所有扭点。若用级数 \(h\) 把 \(\pi\) 的扭点送到 \(\pi'\) 的扭点，就可以由这个固定条件反求 \(\pi\) 的扭点怎样变化。设 \(f,g\) 分别是两边的级数。若要求通常的换坐标关系 \(g\circ h=h\circ f\)，比较一次项便会得到 \(\pi'c=\pi c\)，其中 \(c\) 是 \(h\) 的可逆一次系数。为容许 \(\pi'\ne\pi\)，下面把系数放在无分歧塔的完备化中，并对右边的 \(h\) 逐系数施行 Frobenius。一次项条件于是成为 \(\varphi(c)=uc\)。
+
+\begin{lemma}\label{n1:lem:lt-frobenius-twist}
+	设 \(f(X)=\pi X+X^q,\ g(X)=\pi' X+X^q,\ \pi'=u\pi\)。令 \(B\) 为 \(K^{\mathrm{nr}}\) 的完备化的整数环，将 \(\Phi\) 在 \(B\) 上的连续延拓记为 \(\varphi\)。存在一次项系数为单位的 \(h\in XB[[X]]\)，满足
+	\begin{equation}\label{n1:eq:lt-frobenius-coordinate}
+		g\circ h=(\varphi h)\circ f,\qquad
+		\varphi h=h\circ [u]_f ,
+	\end{equation}
+	其中 \(\varphi\) 逐系数作用。对每个 \(n\ge1\)，\(h\) 给出单射 \(F_f[\pi^n]\to F_g[(\pi')^n]\)。
+\end{lemma}
+\begin{proof}
+	算术 Frobenius \(\Phi\) 保持赋值，因而有唯一的连续延拓，记为 \(\varphi\)。每个有限无分歧层都有统一化元 \(\pi\)，它们的并仍有值群 \(\mathbb Z\)。逼近完备化中的非零元素时，近似值最终具有与它相同的赋值。对完备化中的整元 \(x\)，取 \(a\in K^{\mathrm{nr}}\) 使 \(v(a-x)>0\)，则 \(a\) 也是整元，且与 \(x\) 有相同的剩余类。所以完备化保持值群和剩余域，\(B\) 是以 \(\pi\) 为统一化元的完备离散赋值环，剩余域为 \(\overline{k_K}\)，\(\varphi\) 在剩余域中作 \(q\) 次幂。
+
+	先求单位 \(c\in B^\times\) 满足 \(\varphi(c)=uc\)。在剩余域中取 \(\bar c^{\,q-1}=\bar u\) 的解并提升为 \(c_1\)。若 \(\varphi(c_r)/(uc_r)=1+\pi^r b\)，令 \(c_{r+1}=c_r(1+\pi^r y)\)。模 \(\pi^{r+1}\)，新的比值为
+	\[
+		1+\pi^r\bigl(b+\varphi(y)-y\bigr).
+	\]
+	剩余域代数闭，方程 \(\bar y^q-\bar y=-\bar b\) 有解。逐次选取提升，所得 \(c_r\) 收敛到所需的单位 \(c\)。
+
+	以 \(cX\) 为一次项求第一式，它的一次项条件正是 \(\pi'c=\pi\varphi(c)\)。设已求得 \(d-1\) 次，\(d\ge2\)。在当前近似中加入 \(zX^d\)，差 \(g\circ h-(\varphi h)\circ f\) 的 \(d\) 次系数增加
+	\[
+		\pi'z-\pi^d\varphi(z).
+	\]
+	原系数在 \(\pi B\) 中，因为模 \(\pi\) 时 \(h(X)^q=(\varphi h)(X^q)\)。除以 \(\pi'\)，需反演加法算子 \(1-S\)，其中 \(S(z)=(\pi^d/\pi')\varphi(z)\)。每用一次 \(S\)，赋值至少增加 \(1\)，所以将 \(1+S+\cdots+S^N\) 作用于任一系数，所得序列在 \(B\) 中收敛。有限和与 \(1-S\) 复合得到 \(1-S^{N+1}\)，取极限可知 \(1+S+S^2+\cdots\) 是 \(1-S\) 的逆。这样每次恰有一个 \(z\) 消去误差。对任一满足一次项条件的 \(c\)，第一式的解因此存在且唯一。
+
+	现在 \(\varphi h\) 与 \(h\circ[u]_f\) 都满足第一式。对前者只需注意 \(f,g\) 的系数在 \(K\) 中。计算后者时，\(g\circ h\circ[u]_f=(\varphi h)\circ f\circ[u]_f\)。因为 \([u]_f\) 与 \(f\) 交换且其系数被 \(\varphi\) 固定，右边等于 \(\varphi(h\circ[u]_f)\circ f\)。两级数的一次项分别是 \(\varphi(c)X\) 和 \(cuX\)。选取 \(c\) 时已经使 \(\varphi(c)=uc\)，所以这两个一次项相等。满足第一式且一次项已定的级数是唯一的，故第二式成立。
+
+	在固定的可分闭包的完备化中求值。若 \(v(x)>0\)，整系数级数代入 \(x\) 后，第 \(d\) 次项的赋值至少为 \(d\,v(x)\)，随 \(d\) 趋于无穷。故级数收敛。对常数项为零的内层级数，代入后赋值仍至少为 \(v(x)\)。于是计算到任一指定精度时，内外两层都只须取有限截断，形式复合与求值仍可交换。由\cref{n1:prop:lt-unit-inverse}，\(c\) 可逆保证 \(h\) 有系数在 \(B\) 中的复合逆，所以 \(h\) 在正赋值点上是单射。
+
+	因 \(\varphi\) 固定 \(f,g\) 的系数，将第一式逐次复合可得 \(g^{\circ n}\circ h=(\varphi^n h)\circ f^{\circ n}\)。若 \(t\in F_f[\pi^n]\)，则 \(g^{\circ n}(h(t))=0\)。多项式 \(g^{\circ n}\) 在 \(K_{\pi',n}\) 中已完全分裂，所以在完备化中算出的 \(h(t)\) 实际是 \(F_g[(\pi')^n]\) 中的点。
+\end{proof}
+
+\begin{theorem}[Lubin–Tate 显式互反律]\label{n1:thm:lt-explicit-reciprocity}
+	设 \(K\) 为非 Archimedes 局部域，\(f\) 为统一化元 \(\pi\) 的 Lubin–Tate 级数。写 \(x=\pi^j u\)，其中 \(j\in\mathbb Z,\ u\in R^\times\)。采用算术 Frobenius 规范时，对每个 \(n\ge1\) 及每个 \(t\in F_f[\pi^n]\)，有
+	\begin{equation}\label{n1:eq:lt-explicit-action}
+		\operatorname{rec}_K(x)|_{K^{\mathrm{nr}}}=\Phi^j,
+		\qquad
+		\operatorname{rec}_K(x)(t)=[u^{-1}]_f(t).
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	第一式由各有限层的公式~\eqref{n1:eq:local-artin-unramified-frobenius}取逆极限得到。先在多项式模型 \(f=\pi X+X^q\) 上证明第二式。仍取 \(\pi'=u\pi\) 及上引理的 \(g,h\)。把 \(\operatorname{rec}_K(\pi')\) 提升为绝对 Galois 群中的 \(\tau\)。绝对 Galois 群的元素保持从 \(K\) 延拓的绝对值，因此 \(\tau\) 可连续延拓到可分闭包的完备化。在 \(K^{\mathrm{nr}}\) 上，\(\tau\) 的限制为 \(\Phi\)，故连续延拓后在整数环 \(B\) 上按 \(\varphi\) 作用。由上引理，\(h(t)\) 落在 \(K_{\pi',n}\) 中。因为 \(\pi'\) 是 \(K_{\pi',n}/K\) 的范数，\(\tau\) 固定这个点。将 \(\tau\) 移入收敛级数，得到
+	\[
+		h(t)=\tau(h(t))=(\varphi h)(\tau t)=h([u]_f(\tau t)).
+	\]
+	因为 \(G_K\) 和单位作用都保持 \(F_f[\pi^n]\)，且 \(h\) 在其上单射，上式给出 \([u]_f(\tau t)=t\)。再施行 \([u^{-1}]_f\)，得到 \(\tau t=[u^{-1}]_f(t)\)。而 \(\operatorname{rec}_K(\pi)\) 固定 \(K_{\pi,n}\)，故 \(\operatorname{rec}_K(u)=\operatorname{rec}_K(\pi')\operatorname{rec}_K(\pi)^{-1}\) 在 \(t\) 上也给出同一作用。乘上 \(\operatorname{rec}_K(\pi)^j\) 不改变这个值。对一般的 \(f\)，由\cref{n1:thm:lt-change-series}，严格同构在 \(K\) 上定义，与 Galois 作用及单位的形式乘法均交换，故公式随坐标变换传递。
+\end{proof}
+
+在式~\eqref{n1:eq:lt-finite-product}的坐标中，\(\pi^j u\) 的互反像为 \((\Phi^j,u^{-1}\bmod\pi^n)\)。这称为\term[LubinTatexianshihufan]{Lubin–Tate 显式互反律}[Lubin--Tate explicit reciprocity law]。若将互反映射整体取逆，使统一化元对应几何 Frobenius \(\Phi^{-1}\)，两坐标便同时变为 \((\Phi^{-j},u\bmod\pi^n)\)。关于换统一化元时的 Frobenius 作用，可参照\cite[第~I~章定理~3.9、命题~3.10~及引理~3.11]{Milne-CFT}。
+
+% 纲要位置：数论计划纲要.md，第 842 行。
+\subsection{统一化元选择的影响}
+\label{n1:subsec:1604:03}
+
+取 \(v\in R^\times\)，若改用统一化元 \(\pi'=v\pi\)，同一 \(x=\pi^j u\) 应写成 \((\pi')^j(v^{-j}u)\)。所以扭点特征在 \(\operatorname{rec}_K(x)\) 处的值由 \(u^{-1}\) 变为 \(v^j u^{-1}\)。更一般地，对 \(\gamma\in G_K\)，以 \(d(\gamma)\in\widehat{{}\mathbb Z}\) 表示其在无分歧塔上的 Frobenius 指数，就有
+\begin{equation}\label{n1:eq:lt-change-uniformizer-character}
+	\chi_{\pi'}(\gamma)=v^{d(\gamma)}\chi_\pi(\gamma).
+\end{equation}
+为定义 \(v^z\)（\(z\in\widehat{{}\mathbb Z}\)），令 \(m_n\) 为 \(v\) 在有限商 \(R^\times/U_K^n\) 中的阶。取 \(z\) 模 \(m_n\) 的坐标为指数，就能在该商群中取幂。因 \(m_n\mid m_{n+1}\)，所得各层的幂相容，故给出 \(R^\times\) 中的一个单位。两端均为通过 \(G_K^{\mathrm{ab}}\) 分解的连续特征；在互反映射的稠密像上，等式就是刚才的计算，因而处处成立。特别地，两特征在惯性群上相等。两座塔的第 \(n\) 层相同，当且仅当 \(v\in U_K^n\)：由范数子群对应，只须比较 \(\langle\pi\rangle U_K^n\) 与 \(\langle v\pi\rangle U_K^n\)，两者中赋值为 \(1\) 的陪集分别是 \(\pi U_K^n\) 与 \(v\pi U_K^n\)。
+
+\begin{example}\label{n1:exm:lt-twist-minus-three}
+	取 \(K=\mathbb Q_3,\ \pi=3,\ \pi'=-3\)，两级数分别为 \(f=3X+X^3,\ g=-3X+X^3\)。在无分歧二次域 \(K(i)\) 中有 \(i^2=-1,\ \Phi(i)=-i\)。此时引理中的换坐标可直接取 \(h(X)=iX\)，因为 \(g(iX)=-i f(X)\)。第一层的非零扭点分别满足 \(t^2=-3\) 及 \(s^2=3\)，乘以 \(i\) 就在两组根之间建立对应。\(\operatorname{rec}_K(-3)\) 固定 \(it\)，又把 \(i\) 送到 \(-i\)，故它将 \(t\) 送到 \(-t\)。这里两个二次扭点域确实不同，它们的合成含有无分歧二次域 \(K(i)\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 843 行。
+% 纲要条目：从扭点作用求有限层的范数群
+\subsection{从扭点作用求有限层的范数群}
+\label{n1:subsec:1604:04}
+
+取中间域 \(K\subseteq L\subseteq P_{m,n}\)，记 \(S=\operatorname{Gal}(P_{m,n}/L)\)。因 \(P_{m,n}/K\) 交换，每个这样的 \(L/K\) 也交换。将有限层局部互反定理用于 \(L/K\)，再用式~\eqref{n1:eq:lt-explicit-action}取限制，就得到
+\begin{equation}\label{n1:eq:lt-subfield-norm-test}
+	\pi^j u\in N_{L/K}(L^\times)
+	\quad\Longleftrightarrow\quad
+	(\Phi^j,u^{-1}\bmod\pi^n)\in S .
+\end{equation}
+当 \(S=1\) 时，两个坐标平凡恰好要求 \(m\mid j,\ u\in U_K^n\)，与式~\eqref{n1:eq:lt-composite-norm}吻合。对其他子群 \(S\)，要同时把两个坐标代入 \(S\) 的定义。例如在下一个算例中，第二个坐标由第一个坐标的指数唯一确定。
+
+\begin{example}\label{n1:exm:lt-five-diagonal-field}
+	在 \(K=\mathbb Q_5\) 上取 \(m=4,n=1,\pi=5\)。两个坐标群都是四阶循环群。在它们的直积中令 \(S=\langle(\Phi,3)\rangle\)，其中 \(3\in\mathbb F_5^\times\)，记 \(L=P_{4,1}^S\)。则 \(5^j u\) 为 \(L/K\) 的范数当且仅当 \(\bar u^{-1}=3^j\)，即 \(\bar u=2^j\)。因此范数群为 \(\langle10\rangle U_K^1\)。以 \(\pi'=10\) 构造的第一层 \(K_{10,1}\) 也有范数群 \(\langle10\rangle U_K^1\)，由范数子群对应的唯一性，\(L=K_{10,1}\)。在多项式模型 \(10X+X^5\) 中，第一层的非零扭点满足 \(X^4=-10\)，故 \(L=K(\sqrt[4]{-10})\)。这也具体确定了\cref{n1:ex:two-quartic-norm-subgroups}中由该范数群分类得到的域。底域元素 \(10\) 在两个四阶坐标上都作用非平凡，限制到固定域 \(L\) 后其作用成为恒等。
+\end{example}

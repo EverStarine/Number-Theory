@@ -1,0 +1,91 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2075 至 2080 行。
+
+\section{幂和方程组的解数}
+\label{n2:sec:2001}
+
+每组取三个数，一次和与平方和相同的两组数未必只差一个排列。例如 \((1,4,4)\) 与 \((2,2,5)\) 的一次和都是 \(9\)，平方和都是 \(33\)。但这两组数的立方和分别为 \(129\) 和 \(141\)，所以加入立方和相等的条件就排除了这一对。一般地，若各个变量取 \(1\) 到 \(X\) 之间的整数，要数出前若干次幂和分别相等的数组对，可以为每个幂次各配一个圆周变量。逐个积分时，每个圆周变量只负责检验一条幂和等式。
+
+\subsection{幂和方程组的均值积分}
+\label{n2:subsec:2001:01}
+
+设 \(k,s\ge1\) 为整数，\(X\ge1\) 为实数，\(M=\lfloor X\rfloor\)。仍记 \(e(t)=\exp(2\pi i t)\)。对 \(\boldsymbol\alpha=(\alpha_1,\ldots,\alpha_k)\in[0,1)^k\)，令
+\[
+ F_k(\boldsymbol\alpha;X)\coloneqq
+ \sum_{1\le n\le X}e(\alpha_1n+\alpha_2n^2+\cdots+\alpha_kn^k).
+\]
+在每个坐标上取总质量为 \(1\) 的归一化弧长测度。称下列 \(2s\) 次矩为\term[Vinogradovjunzhi]{Vinogradov 均值}[Vinogradov mean value]：
+\begin{equation}\label{n2:eq:vmvt-moment}
+ J_{s,k}(X)\coloneqq\int_{[0,1)^k}
+       |F_k(\boldsymbol\alpha;X)|^{2s}\,\mathrm d\boldsymbol\alpha .
+\end{equation}
+\symidx{\(J_{s,k}(X)\)：幂和方程组的有序解数}%
+将被积函数写为 \(F_k^s\overline{F_k}^{\,s}\)。从前 \(s\) 个因子选出 \(x_1,\ldots,x_s\)，从后 \(s\) 个因子选出 \(y_1,\ldots,y_s\)。所得乘积的相位中，\(\alpha_j\) 的系数是 \(\sum_i(x_i^j-y_i^j)\)。因为 \(\int_0^1e(h\alpha)\,\mathrm d\alpha=\mathbf1_{h=0}\) 对每个整数 \(h\) 成立，逐坐标积分后，\(J_{s,k}(X)\) 就等于方程组
+\begin{equation}\label{n2:eq:vmvt-system}
+ \sum_{i=1}^s x_i^j=\sum_{i=1}^s y_i^j
+       \qquad(1\le j\le k)
+\end{equation}
+在 \(1\le x_i,y_i\le M\) 内的有序整数解数。公式中前后两组的位置也有区别，交换两组一般会得到另一个解。
+
+\subsection{对角解和非对角解}
+\label{n2:subsec:2001:02}
+
+若右边的 \(s\) 个数是左边 \(s\) 个数的一个排列，称为\term[duijiaojie]{对角解}[diagonal solution]。这样的两组数在任意正整数次幂下都有相同的幂和。节首的两个三元组在 \(k=2\) 时给出非对角解，在 \(k=3\) 时则不再是解。
+
+\ProseParagraphBreak
+
+记 \(D_s(M)\) 为对角解数。给定等式左边的数组，记 \(m_n\) 为 \(n\) 在其中出现的次数（\(1\le n\le M\)），交换这 \(m_n\) 个相同的数不产生新数组，所以与之匹配的右边恰有 \(s!/\prod_n m_n!\) 种。将有重复和无重复的情形分别计算，对于固定的 \(s\) 有
+\[
+ D_s(M)=s!M^s+O_s(M^{s-1}),\qquad D_s(M)\ge M^s .
+\]
+当 \(s=1\) 时等式显然成立。设 \(s\ge2\)，左边出现重复坐标的数组至多有 \(\binom{s}{2}M^{s-1}\) 个：先选两个相等的位置，再填它们的共同值和其余 \(s-2\) 个位置。其余每个数组都恰有 \(s!\) 种排列。下界只保留 \(y_i=x_i\) 的一种排法就足够了。
+
+\subsection{均值的下界}
+\label{n2:subsec:2001:03}
+
+还可以先把所有数组按幂和的值分组，再数同组的数组对。对整数向量 \(\mathbf h=(h_1,\ldots,h_k)\)，记 \(r(\mathbf h)\) 为在 \(\{1,\ldots,M\}^s\) 中满足 \(\sum_i x_i^j=h_j\)（\(1\le j\le k\)）的有序 \(s\) 元组数。每个数组恰好落在一组，而从同组中分别选方程左边和右边的数组，就是一个解。因此
+\[
+ \sum_{\mathbf h}r(\mathbf h)=M^s,\qquad
+ J_{s,k}(X)=\sum_{\mathbf h}r(\mathbf h)^2 .
+\]
+各 \(h_j\) 介于 \(s\) 和 \(sM^j\) 之间，可取的整数至多有 \(sM^j\) 个。置 \(K\coloneqq1+2+\cdots+k=k(k+1)/2\)。于是满足 \(r(\mathbf h)>0\) 的向量至多有 \(s^kM^K\) 个。在这些向量上用 Cauchy--Schwarz 不等式，
+\[
+ M^{2s}=\left(\sum_{\mathbf h}r(\mathbf h)\right)^2
+       \le s^k M^K J_{s,k}(X).
+\]
+结合对角解的下界，得到
+\begin{equation}\label{n2:eq:vmvt-lower}
+             J_{s,k}(X)\gg_{s,k} X^s+X^{2s-K}\qquad(X\ge1).
+\end{equation}
+这里 \(X/2\le M\le X\)，两个下界中较大的至少是它们之和的一半。两种幂次在 \(s=K\) 时相等，这个 \(s\) 称为临界值，积分中的矩次为 \(2K\)。当 \(s>K\) 时，第二个下界随 \(X\) 增长得比全部对角解更快，必有大量非对角解。当 \(s<K\) 时，对角解给出的下界中 \(X\) 的幂次较大。
+
+\subsection{少变量时的解数}
+\label{n2:subsec:2001:04}
+
+\begin{example}\label{n2:exm:vmvt-two-addends}
+ 先取 \(s=2,k=1\)。在 \(1,\ldots,M\) 中，两数之和从 \(2\) 增至 \(M+1\) 时，有序表示数由 \(1\) 递增至 \(M\)，然后递减至 \(1\)。将各个和的表示数分别平方后相加，得到
+ \[
+ J_{2,1}(X)=M^2+2\sum_{h=1}^{M-1}h^2=\frac{2M^3+M}{3}.
+ \]
+ 若还要求两数的平方和相同，则由 \((x_1+x_2)^2-(x_1^2+x_2^2)=2x_1x_2\)，可知两边的积也相同。因此 \(x_1,x_2\) 和 \(y_1,y_2\) 都是 \(T^2-(x_1+x_2)T+x_1x_2\) 的两个根，重根按重数计。两边只能相差一个排列。当 \(k\ge2\) 时，左边有 \(M(M-1)\) 个坐标互异的有序对，每个可配两种排列。另有 \(M\) 个坐标相等的有序对，每个只配一种。因此 \(J_{2,k}(X)=2M^2-M\)。
+\end{example}
+
+\begin{proposition}\label{n2:prop:vmvt-diagonal}
+ 若 \(s\le k\)，则式~\eqref{n2:eq:vmvt-system} 的解全部是对角解。因此 \(J_{s,k}(X)=D_s(M)\)。
+\end{proposition}
+\begin{proof}
+ 对一组整数 \(\mathbf x\) 记 \(P_j=\sum_i x_i^j\)，并置
+ \[
+ H_{\mathbf x}(t)=\prod_{i=1}^s(1-x_i t)=\sum_{r=0}^s c_r t^r,\qquad c_0=1.
+ \]
+ 对每个因子求对数导数，再把 \((1-x_it)^{-1}\) 在形式幂级数中展开成几何级数，得到
+ \[
+ -t H'_{\mathbf x}(t)=H_{\mathbf x}(t)
+               \sum_{i=1}^s\frac{x_i t}{1-x_i t}
+          = H_{\mathbf x}(t)\sum_{j\ge1}P_jt^j .
+ \]
+ 对 \(1\le r\le s\) 比较 \(t^r\) 的系数，有
+ \(-r c_r=\sum_{j=1}^r P_j c_{r-j}\)。从 \(c_0=1\) 开始，前 \(s\) 个幂和依次确定全部 \(c_r\)。因 \(s\le k\)，方程组保证 \(\mathbf x\) 和 \(\mathbf y\) 的这些幂和相同，故 \(H_{\mathbf x}=H_{\mathbf y}\)。恒等式两边都将 \(t\) 换成 \(1/T\)，再乘 \(T^s\)，便得到 \(\prod_i(T-x_i)=\prod_i(T-y_i)\)。由一次因子分解的唯一性，两组整数只相差一个排列。
+\end{proof}
+
+当 \(k=2,s=3\) 时，前两个幂和确定了首一三次多项式的二次项和一次项系数，常数项仍可能不同，因此会出现节首那样的非对角解。\hyperref[n2:sec:2002]{下一节}先固定一次和与平方和，再用两式消去一个变量。这样可以通过一个二元二次型来估计每一组幂和值对应多少个三元组。

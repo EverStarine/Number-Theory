@@ -1,0 +1,140 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 25.3 有理数域上的多项式分解
+% 纲要位置：数论计划纲要.md，第 1191 行。
+
+\section{有理数域上的多项式分解}
+\label{n1:sec:2503}
+
+\hyperref[n1:sec:2502]{上一节}给出了有限域上分解多项式的方法。对整系数多项式，可以先模一个素数做同样的计算。怎样从模素数的分解找回整系数因子？
+
+\ProseParagraphBreak
+
+以 \(X^2+1\) 为例。因为 \(5^2+1=26\)，\(5,-5\) 模 \(13\) 都是根，给出两个互素的一次因子。由\cref{n1:thm:hensel-coprime-factors}，对每个 \(k\ge1\)，这两个首一因子都能唯一提升为模 \(13^k\) 的一对首一因子。但 \(X^2+1\) 在 \(\mathbb Q\) 中没有根，说明两因子必须合在一起才能对应一个整系数因子。为建立一般算法，下面先用系数界选择提升的指数 \(k\)，再用整系数试除核对各个候选分组。
+
+% 纲要位置：数论计划纲要.md，第 1193 行。
+\subsection{Hensel 提升}
+\label{n1:subsec:2503:01}
+
+给定正次数多项式 \(F\in\mathbb Z[X]\)，先提出容度及首项系数的符号。对其本原部分，在 \(\mathbb Q[X]\) 中除以首项系数使它首一，再以导数和最大公因式分出各重数。在特征零下，每个正重数 \(e\) 都在导数中降为 \(e-1\)，故可沿用\cref{n1:alg:finite-squarefree}的循环，结束时没有须开根的余项。将所得各首一式清去分母，再除去容度并取正首项，便得到各重数对应的本原整系数多项式。由\cref{n1:lem:polynomial-gauss}，这些多项式按原重数相乘恰好恢复首项为正的本原部分。因此只需处理首项系数 \(a>0\) 的本原多项式 \(F\)，且可假设 \(F\) 在 \(\mathbb Q[X]\) 中是无平方多项式。
+
+\ProseParagraphBreak
+
+逐一试素数 \(p\)，要求 \(p\nmid a\)，且 \(\gcd(\bar F,\bar F')=1\)，其中横线表示系数模 \(p\) 的像。这样的素数必能找到。事实上，\(F,F'\) 在 \(\mathbb Q[X]\) 中互素，清去一组 Bézout 系数的分母，得到 \(UF+VF'=c\)，其中 \(U,V\in\mathbb Z[X]\)、\(0\ne c\in\mathbb Z\)。一切不整除 \(ac\) 的素数都满足要求。选定 \(p\) 后，在每个模 \(p^k\) 的系数环中都可取 \(a^{-1}F\) 为首一式。将它的模 \(p\) 分解记为 \(\bar h_1\cdots\bar h_t\)，其中各 \(\bar h_i\) 首一、不可约且互不相同。
+
+\begin{proposition}\label{n1:prop:hensel-factor-precision}
+	设 \(p\nmid a\)，且 \(G,H\) 是整系数首一式，满足 \(GH\equiv a^{-1}F\pmod {p^k}\)、\(\gcd(\bar G,\bar H)=1\)，其中 \(k\ge1\)。若 \(1\le l\le k\)，则存在唯一的一对模 \(p^{k+l}\) 的首一因子，约化模 \(p^k\) 分别为 \(G,H\)，乘积为 \(a^{-1}F\bmod p^{k+l}\)。它们可由一个线性方程组求出。
+\end{proposition}
+\begin{proof}
+	取首一整系数代表 \(F_*\equiv a^{-1}F\pmod {p^{k+l}}\)，次数取为 \(\deg F\)。置 \(g=\deg G,h=\deg H\)。因首项均为 \(1\)，有 \(g+h=\deg F\)，而 \(F_*-GH\) 的各系数都被 \(p^k\) 整除。故 \(E=(F_*-GH)/p^k\) 是次数小于 \(g+h\) 的整系数多项式，其系数只需保留模 \(p^l\) 的值。所求因子写为 \(G+p^kU,H+p^kV\)，其中 \(\deg U<g,\deg V<h\)。由于 \(2k\ge k+l\)，乘积中的 \(p^{2k}UV\) 模 \(p^{k+l}\) 为零，余下的方程为
+	\begin{equation}\label{n1:eq:hensel-block-correction}
+		UH+VG=E\pmod {p^l}.
+	\end{equation}
+	比较两边系数，得到 \(g+h\) 个未知数的 \(g+h\) 个线性方程。若模 \(p\) 有 \(\bar U\bar H+\bar V\bar G=0\)，先将等式模 \(\bar G\) 约化。因 \(\bar H\) 与 \(\bar G\) 互素，便有 \(\bar G\mid\bar U\)。而 \(\deg U<\deg G\)，故 \(\bar U=0\)。代回原等式可得 \(\bar V=0\)。系数矩阵模 \(p\) 的核为零，故其行列式模 \(p\) 非零，在 \(\mathbb Z/p^l\mathbb Z\) 中可逆。由伴随矩阵公式，方程有唯一解。提升的因子仍首一，且它们的乘积具有要求的精度。
+\end{proof}
+
+若有两个以上的模 \(p\) 因子，先将它们分成两组，每组作乘积。两组没有公共不可约因子，因此可以用上面的命题同时提升这两个乘积。然后把每个提升后的乘积当作新的目标，对其中含有多个因子的组继续一分为二。每次分组后组内因子个数减少，最后就得到所有因子的提升。若目标是模 \(p^K\)，可从 \(k=1\) 起，在 \(k<K\) 时令 \(l=\min(k,K-k)\)。这样提升指数通常翻倍，剩下的距离不足一倍时就一步补齐。若 \(K=1\)，用最初的模 \(p\) 分解即可。
+
+% 纲要位置：数论计划纲要.md，第 1194 行。
+\subsection{整系数因子的系数界}
+\label{n1:subsec:2503:02}
+
+模 \(M\) 的整数系数何时能唯一读回？取每类在 \((-M/2,M/2]\) 中的整数作它的\term[duichengdaibiaoyuan]{对称代表元}[symmetric representative]。若事先知道目标系数的绝对值至多为 \(B\)，则 \(M>2B\) 时，对称代表元就是目标整数。下面从输入系数求一个所有因子共同适用的界。
+
+\begin{proposition}\label{n1:prop:integer-factor-bound}
+	设 \(F=aX^n+\sum_{i<n}a_iX^i\in\mathbb Z[X]\)，其中 \(a>0,n\ge1\)。置
+	\[
+		R=1+\max_{0\le i<n}|a_i|/a,\qquad B=\left\lceil a(1+R)^n\right\rceil .
+	\]
+	若 \(G=\sum_{j=0}^k b_jX^j\) 是 \(F\) 的整系数因子，首项系数 \(b=b_k>0\)，则 \(b\mid a\)，且 \(\lvert b_j\rvert\le b\binom{k}{j}R^{k-j}\le B\)。
+\end{proposition}
+\begin{proof}
+	比较 \(F=GH\) 的首项得到 \(b\mid a\)。若 \(\alpha\) 是 \(F\) 的根且 \(r=|\alpha|>R\)，则
+	\[
+		a r^n\le \max_{i<n}|a_i|\sum_{i=0}^{n-1}r^i
+		=\max_{i<n}|a_i|\,\frac{r^n-1}{r-1}<a r^n ,
+	\]
+	矛盾。因此每个根的模至多为 \(R\)。将 \(G\) 写作 \(b\prod_{i=1}^k(X-\alpha_i)\)。展开乘积，\(b_j/b\) 是 \(\binom{k}{j}\) 项之和，每项是 \(k-j\) 个根的带符号乘积，模至多为 \(R^{k-j}\)。由三角不等式得到所述系数界，再用 \(b\le a,\ k\le n\) 及二项式公式即得统一上界。
+\end{proof}
+
+现在可取满足 \(p^K>2B\) 的最小正整数 \(K\)。达到这个精度后，每个真正的整系数因子都能从它的模 \(p^K\) 系数读回。若较低精度已经给出一个候选，只要在 \(\mathbb Z[X]\) 中试除成功，就可提前接受这次分拆。若低精度下所有候选都失败，还要继续提升，因为这时取到的整数代表可能与真正的因子系数不同。
+
+% 纲要位置：数论计划纲要.md，第 1195 行。
+\subsection{整系数因子的重组}
+\label{n1:subsec:2503:03}
+
+固定 \(M=p^K>2B\)，设 \(h_i\in(\mathbb Z/M\mathbb Z)[X]\) 是上面提升的首一因子，\(h_i\bmod p=\bar h_i\)。模 \(M\) 的分解给出的是 \(a^{-1}F\)。因此在把一组 \(h_i\) 的系数取对称代表之前，还须恢复该组可能有的首项系数。
+
+\begin{theorem}\label{n1:thm:lift-recombine}
+	设 \(F\in\mathbb Z[X]\) 是正次数的本原多项式，首项系数 \(a>0\)，且在 \(\mathbb Q[X]\) 中是无平方多项式。取素数 \(p\nmid a\)，使 \(F\bmod p\) 在 \(\mathbb F_p[X]\) 中仍是无平方多项式。取 \(M=p^K>2B\)，其中 \(B\) 是\cref{n1:prop:integer-factor-bound}给出的系数界。设 \(a^{-1}F\equiv\prod_{i=1}^t h_i\bmod M\)，各 \(h_i\) 首一且模 \(p\) 不可约。遍历 \(\{1,\ldots,t\}\) 的所有非空真子集 \(S\) 和 \(a\) 的所有正约数 \(b\)。对每一对 \((S,b)\)，将
+	\[
+		b\prod_{i\in S} h_i\pmod M
+	\]
+	的系数取对称代表，得到 \(G_{S,b}\in\mathbb Z[X]\)。这些候选中能整除 \(F\) 的多项式，恰是 \(F\) 的所有正首项、次数介于 \(1\) 与 \(\deg F-1\) 之间的整系数因子。若没有候选整除，\(F\) 在 \(\mathbb Q[X]\) 中不可约。
+\end{theorem}
+\begin{proof}
+	设 \(F=GH\)，其中 \(G,H\in\mathbb Z[X]\) 都有正次数，\(G\) 的首项系数为 \(b>0\)，令 \(c=a/b\)。二者的首项系数模 \(p\) 均为单位。在 \(\mathbb F_p[X]\) 中，首一式 \(b^{-1}G,c^{-1}H\) 的约化构成 \(\bar h_1,\ldots,\bar h_t\) 的一个分组，因而唯一确定一个非空真子集 \(S\)。在模 \(M\) 的系数环内，两式仍首一且乘积为 \(a^{-1}F\)。由\cref{n1:prop:hensel-factor-precision}的唯一性，\(b^{-1}G\bmod M\) 恰是 \(i\in S\) 的 \(h_i\) 的积。由\cref{n1:prop:integer-factor-bound}，取对称代表就逐个恢复 \(G\) 的整数系数。反之，\(0<b\le a\le B<M/2\)，所以每个候选的首项系数为 \(b\)，次数是所选各因子的次数之和。整除者当然是所说的真因子。最后的不可约性由\cref{n1:lem:polynomial-gauss}得出。
+\end{proof}
+
+试除成功后对两部分分别继续，试除失败且已穷尽候选的部分作为不可约因子输出。每次分拆都使两部分的次数下降，故递归终止。若模 \(p\) 有 \(t\) 个因子，\(a\) 有 \(\tau(a)\) 个正约数，第一层至多作 \((2^t-2)\tau(a)\) 次试除。选到模 \(p\) 因子较少的素数，可以少枚举一些子集。
+
+\begin{example}\label{n1:exm:integer-recombination-thirteen}
+	设 \(F=2X^3+X^2+2X+1\)。取 \(p=13\)，将 \(0,\ldots,12\) 逐一代入，得到三个不同的模 \(13\) 根 \(6,5,8\)。由上界可取 \(R=2,B=54\)，因此 \(13^2=169>108\) 足够。对 \(r\in\{6,5,8\}\)，代入 \(r+13u\)，提升方程为
+	\[
+		F(r)/13+uF'(r)\equiv0\pmod {13}.
+	\]
+	例如 \(F(6)=481=13\cdot37\)，\(F'(6)=230\)，故 \(11+9u\equiv0\bmod13\)，解得 \(u\equiv6\bmod13\)。对 \(5,8\) 同样计算，\((F(r)/13,F'(r))\) 模 \(13\) 分别为 \((9,6),(7,12)\)，得 \(u\equiv5,7\bmod13\)。提升后的根为 \(84,70,99\)。取单元素组 \(\{84\}\) 和首项系数 \(2\)，由 \(2(X-84)\equiv 2X+1\pmod {169}\) 得到候选 \(2X+1\)。另两个根的和为 \(169\)，积为 \(6930=41\cdot169+1\)，故其乘积对应的首一候选为 \(X^2+1\)。在 \(\mathbb Z[X]\) 中确有
+	\[
+		(2X+1)(X^2+1)=2X^3+X^2+2X+1 .
+	\]
+	一次式不可约，\(X^2+1\) 在实数中没有根，故在有理数中也没有根。这两个因子已分解到不可约。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1196 行。
+\subsection{有理重构}
+\label{n1:subsec:2503:04}
+
+整系数重构要求系数落在一个区间内。有时在模 \(M\) 的计算中把因子首一化，得到的系数实际是分母与 \(M\) 互素的有理数。要从一个剩余类恢复这样的系数，必须同时限制分子和分母。
+
+\begin{theoremdefinition}\label{n1:prop:rational-reconstruction}
+	设 \(M\ge2,\ A\ge0,\ D\ge1\) 为整数，且 \(2AD<M\)。给定剩余类 \(r\bmod M\)，至多有一对整数 \(u,v\) 满足
+	\begin{equation}\label{n1:eq:rational-reconstruction-bounds}
+		|u|\le A,\quad 1\le v\le D,\quad
+		\gcd(u,v)=\gcd(v,M)=1,\quad u\equiv rv\pmod M .
+	\end{equation}
+	对 \(M\) 和 \(r\) 的最小非负代表作扩展 Euclid 算法，可以找到这对整数或判定它不存在。这称为\term[youlichonggou]{有理重构}[rational reconstruction]。
+\end{theoremdefinition}
+\begin{proof}
+	若 \(u_1/v_1,u_2/v_2\) 均满足条件，则 \(M\mid u_1v_2-u_2v_1\)，而这个差的绝对值至多为 \(2AD<M\)，故两分数相等。分母为正且分数既约，于是分子、分母分别相等。
+
+	为求出候选，取 \(0\le r<M\)，以 \((r_{-1},t_{-1})=(M,0)\)、\((r_0,t_0)=(r,1)\) 开始。若 \(r_i>A\)，取商 \(q_i=\lfloor r_{i-1}/r_i\rfloor\)，置
+	\[
+		(r_{i+1},t_{i+1})=(r_{i-1},t_{i-1})-q_i(r_i,t_i).
+	\]
+	在第一个 \(r_j\le A\) 处停止。余数在到达零以前严格递减，所以一定会停。始终有 \(r_i\equiv rt_i\bmod M\)。将 \((r_j,t_j)\) 同乘以 \(t_j\) 的符号，使分母为正，然后检查\eqref{n1:eq:rational-reconstruction-bounds}中的全部条件。
+
+	如果满足条件的分数存在，算法为何不会选错余数？把满足同余条件 \(x\equiv ry\pmod M\) 的整数对收为一个格。因为 \((x,y)=((x-ry)/M)(M,0)+y(r,1)\)，初始两对 \((M,0),(r,1)\) 是这个格的一组基。每次带余除法先从第一对中减去第二对的商倍，再将两对交换。这一步的换基行列式为 \(-1\)，所以新两对仍是一组基。又因 \(t_{-1}=0,t_0=1\)，以后 \(t_i\) 依次为负、正、负等：相邻两项异号时，\(t_{i+1}=t_{i-1}-q_it_i\) 与 \(t_{i-1}\) 同号，且不为零。
+
+	若 \(j=0\)，显然 \(|t_j|=1\le v\)。若 \(j\ge1\)，将解写成
+	\[
+		(u,v)=m(r_{j-1},t_{j-1})+n(r_j,t_j),\qquad m,n\in\mathbb Z .
+	\]
+	若 \(n=0\)，因 \(v>0\) 必有 \(m\ne0\)，于是 \(|u|\ge r_{j-1}>A\)，矛盾。故 \(n\ne0\)。若 \(m=0\)，则 \(v\ge|t_j|\)。若 \(m,n\) 同号，则 \(|u|\ge r_{j-1}>A\)，不可能。若它们异号，\(m t_{j-1},n t_j\) 同号，仍有 \(v\ge|t_j|\)。因此
+	\[
+		M\mid r_jv-ut_j,\qquad |r_jv-ut_j|\le 2AD<M .
+	\]
+	于是 \((r_j,t_j)\) 与 \((u,v)\) 成比例。由于 \(\gcd(u,v)=1\)，可取整数 \(c,d\) 使 \(cu+dv=1\)，所以比例系数等于整数 \(cr_j+dt_j\)，且非零，而 \(0<|t_j|\le v\)，这个整数只能是 \(\pm1\)。这就证明了求法和失败判据。
+\end{proof}
+
+\begin{example}\label{n1:exm:rational-reconstruction-fourteen}
+	给定 \(r=14,M=101\)，要求 \(|u|\le4,\ v\le8\)。有 \(2\cdot4\cdot8<101\)，而 \(101=7\cdot14+3\)，所以第一步就得到 \((r_1,t_1)=(3,-7)\)。取正分母得 \(-3/7\)，确有 \(14\cdot7\equiv-3\pmod {101}\)。若放宽精度条件，同一剩余类可能给出两个答案。例如模 \(5\) 时，\(2/1\) 与 \(-1/2\) 同余，两者的分子绝对值和分母都不超过 \(2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1197 行。
+\subsection{分解结果的精确核验}
+\label{n1:subsec:2503:05}
+
+若要直接重构非首一因子的首一形式，设 \(G\) 的首项系数为 \(b>0\)，系数的绝对值至多为 \(B\)。\(G/b\) 的系数约分后，分子绝对值至多为 \(B\)，分母整除 \(b\mid a\)，因而与 \(M=p^K\) 互素。选 \(M>2Ba\)，即可对模因子的每个非空真子集的首一乘积逐系数应用\cref{n1:prop:rational-reconstruction}，其中取 \(A=B,D=a\)。只要一个系数重构失败，就舍弃这一组。若全部成功，再清去分母、除去容度、规范首项符号，便得到供试除的整系数候选。这里多用一些提升精度，省去了枚举 \(a\) 的正约数这一步。
+
+\ProseParagraphBreak
+
+精确试除可以在 \(\mathbb Q[X]\) 中做长除法，核对余数为零并检查商的各系数都是整数，然后将因子与商在 \(\mathbb Z[X]\) 中乘回原式。对有理系数输入，先清去分母，对本原部分执行同样的检验，最后将提取的有理常数和各因子的重数一并乘回。对于最终输出的每个因子，若能找到一个保持次数且约化不可约的素数，则由\cref{n1:lem:polynomial-gauss}可知该因子在 \(\mathbb Q[X]\) 中不可约。另一种证据是\cref{n1:thm:lift-recombine}的充分精度、完整的候选表及各次试除的非零余数或非整商。在\cref{n1:exm:integer-recombination-thirteen}中，模 \(169\) 的一次因子 \(X-70\) 若单独取作整系数候选，代入得 \(F(70)=141\cdot4901\ne0\)。与另一个一次因子合并后得到 \(X^2+1\)，精确试除的余数才为零。

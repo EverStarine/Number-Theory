@@ -1,0 +1,126 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 4.6 二次与三次数域的整基
+% 纲要位置：数论计划纲要.md，第 285 行。
+
+\section{二次与三次数域的整基}
+\label{n1:sec:0406}
+
+在 \(\mathbb Q(\sqrt5)\) 中，章首找到了代数整数 \((1+\sqrt5)/2\)。要证明 \(1\) 和 \((1+\sqrt5)/2\) 构成整基，还须证明任意代数整数都能写成这两个数的整数线性组合。在二次域 \(\mathbb Q(\sqrt d)\) 中，将元素写成 \(a+b\sqrt d\) 后，迹能直接确定 \(2a\)，范数则能用来限制 \(b\) 的分母。
+
+\ProseParagraphBreak
+
+三次数域的生成元 \(\theta\) 的首一最小多项式是三次的。它的二次项系数是 \(\theta\) 的迹的相反数，常数项是范数的相反数，还有一次项系数不能单凭这两个量确定。要计算整数环，可以先选取一个本身是代数整数的生成元 \(\theta\)，再考察由 \(1,\theta,\theta^2\) 的整数线性组合构成的序。计算这组基的判别式，就能确定哪些素数可能整除该序在整数环中的指数。若判别式不被任何素数的平方整除，指数就只能是 \(1\)，这组基已经是整基。
+
+% 纲要位置：数论计划纲要.md，第 287 行。
+\subsection{二次域的整基与判别式分类}
+\label{n1:subsec:0406:01}
+
+\begin{theorem}\label{n1:thm:quadratic-integers}
+	设 \(d\ne 0,1\) 为整数，\(\lvert d\rvert\) 无平方，\(K=\mathbb Q(\sqrt d)\)。记
+	\[
+		\omega=
+		\begin{cases}
+			(1+\sqrt d)/2,& d\equiv1\pmod4,\\
+			\sqrt d,& d\equiv2,3\pmod4 .
+		\end{cases}
+	\]
+	则 \(\mathcal O_K=\mathbb Z+\mathbb Z\omega=\mathbb Z[\omega]\)，且 \(1,\omega\) 构成 \(K\) 的一组整基。相应的域判别式为
+	\[
+		d_K=
+		\begin{cases}
+			d,& d\equiv1\pmod4,\\
+			4d,& d\equiv2,3\pmod4 .
+		\end{cases}
+	\]
+\end{theorem}
+
+\begin{proof}
+	写 \(\alpha=a+b\sqrt d\)，其中 \(a,b\in\mathbb Q\)，其共轭为 \(\alpha'=a-b\sqrt d\)。由\cref{n1:lem:integral-trace-norm}，若 \(\alpha\) 整，则迹 \(t=\alpha+\alpha'=2a\) 和范数 \(N=\alpha\alpha'=a^2-db^2\) 均在 \(\mathbb Z\) 中。反过来，若 \(t,N\in\mathbb Z\)，则 \(\alpha\) 满足首一方程 \(X^2-tX+N=0\)，因而整。
+
+	现设 \(\alpha\) 整。将 \(a=t/2\) 代入 \(N=a^2-db^2\)，得到 \(d(2b)^2=t^2-4N\in\mathbb Z\)。把 \(2b\) 写成既约分数 \(s/r\)（\(r>0\)），可知 \(r^2\mid ds^2\)。由于 \(r,s\) 互素，\(r^2\) 必须整除 \(d\)。而 \(\lvert d\rvert\) 无平方，故 \(r=1\)。因此 \(u=2b\) 与 \(t=2a\) 都是整数。由于 \(t^2-du^2=4N\)，有
+	\begin{equation}\label{n1:eq:quadratic-integral-parity}
+		t^2\equiv du^2\pmod4,\qquad \alpha=(t+u\sqrt d)/2.
+	\end{equation}
+	若 \(u\) 为偶数，\(t\) 也为偶数。若 \(u\) 为奇数，则 \(u^2\equiv1\pmod4\)，上式化为 \(t^2\equiv d\pmod4\)。平方数模 \(4\) 只能是 \(0,1\)，而 \(4\nmid d\)，所以 \(d\equiv1\pmod4\)，\(t\) 也为奇数。当 \(d\equiv2,3\pmod4\) 时，只能有 \(\alpha\in\mathbb Z+\mathbb Z\sqrt d\)。当 \(d\equiv1\pmod4\) 时，\(t,u\) 同奇偶，故
+	\[
+		\alpha=(t-u)/2+u(1+\sqrt d)/2\in\mathbb Z+\mathbb Z\omega .
+	\]
+	反过来，\(\sqrt d\) 满足 \(X^2-d=0\)，而当 \(d\equiv1\pmod4\) 时，\((1+\sqrt d)/2\) 满足 \(X^2-X+(1-d)/4=0\)。所以在两种情形下 \(\omega\) 都整，且它的平方是 \(1,\omega\) 的整数线性组合。结合 \(1,\omega\) 在 \(\mathbb Q\) 上线性无关，便得到所述整数环与整基。
+
+	最后，\(K\) 的两个嵌入在基 \(1,\omega\) 上给出行向量 \((1,\omega)\) 与 \((1,\omega')\)，故基的判别式是 \((\omega-\omega')^2\)。代入 \(\omega\) 的两个取值，分别得到 \(d\) 和 \(4d\)。
+\end{proof}
+
+例如 \(-3\equiv1\pmod4\)，所以 \(\mathbb Q(\sqrt{-3})\) 的整基可取 \(1,(1+\sqrt{-3})/2\)，域判别式为 \(-3\)。而 \(-1\equiv3\pmod4\)，故 \(\mathbb Q(i)\) 的整数环是 \(\mathbb Z[i]\)，域判别式为 \(-4\)。这也说明\cref{n1:exm:gaussian-order-conductor}中较大的那个序就是最大序。
+
+% 纲要位置：数论计划纲要.md，第 288 行。
+\subsection{单生成序、域判别式与指数的关系}
+\label{n1:subsec:0406:02}
+
+设 \(\alpha\) 是代数整数，\(K=\mathbb Q(\alpha)\) 的次数是 \(n\)，\(\alpha\) 的首一最小多项式是 \(f\)。由\cref{n1:cor:monic-integral-factors}知 \(f\in\mathbb Z[X]\)。用 \(f\) 作带余除法，每个 \(\alpha\) 的整系数多项式都可以化为次数小于 \(n\) 的表达式。由于 \(1,\alpha,\ldots,\alpha^{n-1}\) 在 \(\mathbb Q\) 上线性无关，它们构成 \(\mathbb Z[\alpha]\) 的一组 \(\mathbb Z\)-基。这样的序称为\term[danshengchengxu]{单生成序}[monogenic order]。设 \(\alpha_1,\ldots,\alpha_n\) 为 \(\alpha\) 的全部共轭根。将幂基的根差公式\eqref{n1:eq:disc-power-basis}与\cref{n1:prop:polynomial-discriminant}、\cref{n1:thm:order-index-discriminant}合用，得到
+\begin{equation}\label{n1:eq:power-order-index}
+	\operatorname{disc}(f)
+	=\prod_{j<k}(\alpha_j-\alpha_k)^2
+	=\operatorname{disc}(\mathbb Z[\alpha])
+	=[\mathcal O_K:\mathbb Z[\alpha]]^2 d_K .
+\end{equation}
+
+\ProseParagraphBreak
+
+取 \(K=\mathbb Q(\sqrt5)\)、\(\omega=(1+\sqrt5)/2\)。由\cref{n1:thm:quadratic-integers}，\(1,\omega\) 是整基，\(d_K=5\)。若改取生成元 \(\alpha=\sqrt5=2\omega-1\)，则 \(\mathbb Z[\alpha]=\mathbb Z+2\mathbb Z\omega\)，指数为 \(2\)。其最小多项式 \(X^2-5\) 的判别式为 \(20=2^2\cdot5\)。在同一个域中选择不同的整生成元，\eqref{n1:eq:power-order-index}里的域判别式相同，指数却可以改变。
+
+% 纲要位置：数论计划纲要.md，第 289 行。
+\subsection{\texorpdfstring{\(x^3-x-1\)}{\detokenize{x^3-x-1}} 的不可约性与判别式 \texorpdfstring{\(-23\)}{\detokenize{-23}}}
+\label{n1:subsec:0406:03}
+
+\begin{example}\label{n1:exm:cubic-disc-minus23}
+	取 \(f(X)=X^3-X-1\) 的一个根 \(\theta\)，令 \(K=\mathbb Q(\theta)\)。若 \(f\) 在 \(\mathbb Q[X]\) 中有一个一次因子，由\cref{n1:cor:monic-integral-factors}，这个因子可以取为首一整系数因子。相应的根是整数，必须整除常数项 \(-1\)，所以只能是 \(1,-1\)。但 \(f(1)=f(-1)=-1\)。三次多项式若可约，必有一次因子，故 \(f\) 在 \(\mathbb Q\) 上不可约，\([K:\mathbb Q]=3\)。因为 \(f\) 首一且有整数系数，\(\theta\) 整，因此 \(1,\theta,\theta^2\) 是序 \(\mathbb Z[\theta]\) 的基。
+
+	写 \(s_j=\operatorname{Tr}_{K/\mathbb Q}(\theta^j)\)。三根之和为 \(0\)，两两乘积之和为 \(-1\)，所以 \(s_0=3,\ s_1=0,\ s_2=s_1^2-2(-1)=2\)。又由 \(\theta^3=\theta+1\) 与 \(\theta^4=\theta^2+\theta\)，得 \(s_3=3,\ s_4=2\)。于是
+	\[
+		\operatorname{disc}(\mathbb Z[\theta])
+		=\det\begin{pmatrix}
+			3&0&2\\
+			0&2&3\\
+			2&3&2
+		\end{pmatrix}
+		=3(4-9)-8=-23 .
+	\]
+	若 \(m=[\mathcal O_K:\mathbb Z[\theta]]\)，则 \(m^2\mid 23\)。所以 \(m=1\)，\(\mathcal O_K=\mathbb Z[\theta]\)，且 \(d_K=-23\)。由判别式判定这组整基的例子亦见\cite[例~2.36]{Milne-ANT}。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 290 行。
+\subsection{无平方判别式给出的最大性认证}
+\label{n1:subsec:0406:04}
+
+\begin{corollary}\label{n1:cor:squarefree-order-disc}
+	设 \(A\) 是数域 \(K\) 中的一个序。若没有素数 \(p\) 满足 \(p^2\mid\operatorname{disc}(A)\)，则 \(A=\mathcal O_K\)，且 \(d_K=\operatorname{disc}(A)\)。
+\end{corollary}
+
+\begin{proof}
+	若 \(A\subsetneq\mathcal O_K\)，则指数 \(m=[\mathcal O_K:A]\) 大于 \(1\)。取 \(m\) 的任一素因子 \(p\)。由\eqref{n1:eq:order-index-discriminant}，\(p^2\mid\operatorname{disc}(A)\)，与假设矛盾。
+\end{proof}
+
+若 \(p^2\) 整除序 \(A\) 的判别式，\(p\) 是否一定整除 \(A\) 在最大序中的指数？例如，\(\mathbb Z[\sqrt5]\) 的判别式是 \(20=2^2\cdot5\)，这里的 \(2^2\) 是指数 \(2\) 的平方。另一方面，\(\mathbb Z[i]\) 已是最大序，判别式 \(-4\) 中的 \(2^2\) 就来自域判别式。要判断给定的 \(p\) 是否整除指数，可以检验在 \(\tfrac1p A\) 中能否找到不属于 \(A\) 的代数整数。
+
+% 纲要位置：数论计划纲要.md，第 291 行。
+% 纲要条目：三次数域的指标素数与整基认证　（认证算法见本卷第 26 章）
+\subsection{三次数域的指标素数与整基认证}
+\label{n1:subsec:0406:05}
+
+固定数域 \(K\) 的一个整生成元 \(\alpha\)，记 \(A=\mathbb Z[\alpha]\)。称整除 \([\mathcal O_K:A]\) 的素数 \(p\) 为这个生成元的\term[zhibiaosushu]{指标素数}[index prime]。由\eqref{n1:eq:power-order-index}，只须在满足 \(p^2\mid\operatorname{disc}(A)\) 的素数中寻找。下面的判据适用于 \(K\) 中任意一个序 \(A\)。
+\begin{equation}\label{n1:eq:index-prime-witness}
+	p\mid[\mathcal O_K:A]\quad\Longleftrightarrow\quad
+	\text{存在 }a\in A\setminus pA\text{ 使 }a/p\in\mathcal O_K .
+\end{equation}
+为证此式，取 \(A\) 和 \(\mathcal O_K\) 的基，令 \(M\) 为把前一组基写在后一组基下的整数坐标矩阵。\(p\) 整除指数，当且仅当 \(p\mid\det M\)，也就是 \(M\) 模 \(p\) 有非零核向量。将该向量提升成整数列 \(v\)，以它作 \(a\) 在 \(A\) 的基下的坐标。因为 \(v\) 的分量不全被 \(p\) 整除，所以 \(a\notin pA\)。而 \(a\) 在 \(\mathcal O_K\) 的基下坐标为 \(Mv\)，各分量都被 \(p\) 整除，故 \(a/p\in\mathcal O_K\)。反过来，若 \(a\) 满足这两个条件，则它在 \(A\) 的坐标列模 \(p\) 就是 \(M\) 的非零核向量，因而 \(p\mid\det M\)。
+
+\begin{example}\label{n1:exm:cubic-generator-index-eight}
+	在\cref{n1:exm:cubic-disc-minus23}的域中改取 \(\beta=2\theta\)。因 \(\theta=\beta/2\)，仍有 \(\mathbb Q(\beta)=K\)。由 \(\theta^3=\theta+1\) 得 \(\beta^3=4\beta+8\)，故 \(\beta\) 的首一最小多项式是 \(X^3-4X-8\)。在已知的整基 \(1,\theta,\theta^2\) 中，\(1,\beta,\beta^2\) 的坐标矩阵为 \(\operatorname{diag}(1,2,4)\)。因此
+	\[
+		[\mathcal O_K:\mathbb Z[\beta]]=8,\qquad
+		\operatorname{disc}(\mathbb Z[\beta])=8^2(-23)=-1472 .
+	\]
+	在基 \(1,\beta,\beta^2\) 下，\(\beta\) 的坐标为 \((0,1,0)\)，所以 \(\beta\notin2\mathbb Z[\beta]\)。而 \(\beta/2=\theta\) 是代数整数，这就用\eqref{n1:eq:index-prime-witness}直接验证了 \(2\) 是 \(\beta\) 的指标素数。素数 \(23\) 虽整除判别式，却只出现一次，故不整除指数。
+\end{example}
+
+在一般三次数域中，计算开始时往往只知道整生成元的最小多项式。此时\eqref{n1:eq:power-order-index}给出候选素数，\eqref{n1:eq:index-prime-witness}说明每次寻找新整元素时可以检查哪些分母。\subsecref{n1:subsec:2602:01}和\subsecref{n1:subsec:2602:02}讨论如何对每个候选素数检验并扩大已知的序。\subsecref{n1:subsec:2602:03}用乘法表检验一组基是否给出一个序，\subsecref{n1:subsec:2602:04}用三次域的例子区分指标素数和分歧素数，\subsecref{n1:subsec:2602:05}说明怎样逐个素数核验所得的序是否为最大序。

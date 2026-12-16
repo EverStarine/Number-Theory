@@ -1,0 +1,144 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 附录 C　高次剩余符号与显式互反公式
+% 纲要位置：数论计划纲要.md，第 1293 行。
+
+\chapter{高次剩余符号与显式互反公式}
+\label{n1:app:C}
+\BookChapterNumber{n1:app:C}
+
+\begin{chapterabstract}
+	在 \(7\) 上方的两个 Eisenstein 素理想处，同一个整数可以有不同的三次剩余符号。选定素理想后，符号可由剩余域中的乘方算出，也可从 Frobenius 对幂根的作用读出。对两个互素的规范素元，三次互反律允许直接交换分子与分母，四次互反律有时还要添一个负号。用 Frobenius 来解释剩余符号，便能从 \(3\) 或 \(2\) 上方的局部计算中找出这个差别的原因。若局部域含全部 \(m\) 次单位根且剩余特征不整除 \(m\)，赋值和单位的剩余类就能决定 Hilbert 符号。在等特征的 Artin--Schreier 扩张中，局部互反像对根的平移量可由留数求出。最后用椭圆曲线 \(y^2=x^3-x\) 的三扭点构造 \(\mathbb Q(i)\) 上模 \((3)\) 的射线类域，并用四次剩余符号再次算出其中的一个 Frobenius。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 选定素理想，把有限域中算出的幂认回三次或四次单位根，并求出相应根式扩张的剩余次数。
+		\item 在 Eisenstein 整数环和 Gauss 整数环中选取规范生成元，利用互反律交换分子、分母。
+		\item 区分扩大剩余域和对分子取范数时出现的指数，计算局部配对及其范数核。
+		\item 从三扭点方程求出 Weber 函数的值，比较射线类群与剩余符号给出的素理想作用。
+	\end{itemize}
+\end{learninggoals}
+
+\chapref{n1:ch:03}用平方剩余符号区分非零剩余类是不是平方。改问一个数是不是立方时，只记下“是”或“否”便不足以判定两个数的积是不是立方。例如模 \(7\) 时，\(2,3\) 都不是立方。\(2\cdot2=4\) 仍不是立方，而 \(2\cdot3\equiv-1\pmod7\) 却是立方。怎样分别标记 \(2,3\)，使两个标记相乘后就能读出乘积属于哪一类？
+
+\ProseParagraphBreak
+
+模 \(7\) 的乘法群有六个元素，故非零剩余类的平方一定是三次单位根。不妨就用平方作标记。由 \(2^2\equiv4,\ 3^2\equiv2\pmod7\)，两者的标记互为逆元，乘积的标记恰为 \(1\)。要把这个记号用在 Eisenstein 整数上，先取 \(T^2+T+1=0\) 的根 \(\omega=e^{2\pi i/3}\)，再选 \(7\) 上方的一个素理想。若 \(\omega\) 在该处约化为 \(2\)，那么约化值为 \(4\) 的三次单位根是 \(\omega^2\)。若 \(\omega\) 约化为 \(4\)，同一个约化值就来自 \(\omega\)。因此读一个三次符号时，分母所指定的素理想决定了怎样把有限域中的计算结果认回单位根。
+
+\ProseParagraphBreak
+
+若分子和分母都是素元且互素，交换它们会怎样改变结果？\secref{n1:sec:C02}用局部 Hilbert 符号来回答这个问题。三次互反律要算 \(3\) 上方的局部因子，四次互反律则要算 \(2\) 上方的局部因子。\secref{n1:sec:C03}再比较扩大剩余域与取范数时出现的指数。在特征 \(p\) 的局部域中，要构造循环 \(p\) 次扩张，可把 \(y^p=a\) 改为 \(y^p-y=a\)，从一个微分的留数读出互反像对根的平移量。附录最后换一个方向，先指定 \(\mathbb Q(i)\) 上的模 \((3)\)，再用椭圆曲线的三扭点找出相应射线类域的生成元。
+
+\input{Appendices/AppendixC/SectionC01}
+\input{Appendices/AppendixC/SectionC02}
+\input{Appendices/AppendixC/SectionC03}
+\input{Appendices/AppendixC/SectionC04}
+\input{Appendices/AppendixC/SectionC05}
+\input{Appendices/AppendixC/SectionC06}
+
+\begin{chaptersummary}
+	回到立方剩余的例子，给模 \(7\) 乘法群中立方子群的各个陪集标上单位根之后，所得符号还可从 Frobenius 直接读出。一般地，在含 \(\mu_m\) 的数域 \(K\) 中，若 \(\mathfrak p\) 不整除 \(m\) 且 \(a\) 在该处为单位，\(m\) 次幂剩余符号就是算术 Frobenius 作用于 \(\sqrt[m]{a}\) 所得的像除以这个根。将底域从 \(K\) 扩到 \(L\)，若 \(\mathfrak P\mid\mathfrak p\) 的剩余次数为 \(f\)，则同一分子 \(a\) 在 \(\mathfrak P\) 处的符号是原符号的 \(f\) 次幂。若 \(b\in L^\times\) 在 \(\mathfrak p\) 上方各处都是单位，求 \(N_{L/K}b\) 在 \(\mathfrak p\) 处的符号时，则要将 \(b\) 在各处的符号分别取相应分歧指数次幂，再把所得的值相乘。
+
+	\ProseParagraphBreak
+
+	在三次、四次互反律中交换两个互素的规范素元，两侧剩余符号之比由整除 \(m\) 的位置决定。在 \(1-\omega\) 处，规范 Eisenstein 素元之间的三次 Hilbert 符号为 \(1\)。在 \(1+i\) 处，两个规范 Gauss 素元的范数都同余于 \(5\bmod 8\) 时，四次 Hilbert 符号为 \(-1\)，其余情形为 \(1\)。在含有全部 \(m\) 次单位根且剩余特征不整除 \(m\) 的局部域，单位部分的剩余类和赋值已经决定整个配对；对特征 \(p\) 的 Artin--Schreier 方程，留数还能测出互反像在哪一层主单位群上开始平凡。
+
+	\ProseParagraphBreak
+
+	在 \(\mathbb Q(i)\) 上，曲线 \(y^2=x^3-x\) 的非零三扭点给出两个不同的 \(x^2\) 值。它们都生成模 \((3)\) 的射线类域 \(\mathbb Q(i,\sqrt3)\)。素理想 \((2+i)\) 的 Frobenius 交换这两个值，这个置换也可由分子 \(3\) 的四次剩余符号算出。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:appC-composite-denominator}
+	在 \(R=\mathbb Z[\omega]\)、\(\omega^2+\omega+1=0\) 中，分解理想 \((19)\)，并求 \(2\) 在其各个素因子处与在 \((19)\) 处的三次符号。同余方程 \(X^3\equiv2\pmod{19R}\) 有解吗？
+\end{exercise}
+\begin{solution}
+	在 \(\mathbb F_{19}\) 中，\(2^{(19-1)/3}=2^6=7\)。由 \(7^2=11,\ 7^3=1\) 且 \(7\ne1\)，知 \(X^2+X+1\) 有两个不同的根 \(7,11\)。由中国剩余定理，\((19)=\mathfrak p\mathfrak q\)，其中 \(\mathfrak p=(19,\omega-7)\)、\(\mathfrak q=(19,\omega-11)\)。两处的判别指数都是 \(6\)。在 \(\mathfrak p\) 处，\(2^6\) 的约化值 \(7\) 对应 \(\omega\)，在 \(\mathfrak q\) 处是 \(\omega^2\)，因此分母为 \((19)\) 的符号等于 \(\omega^3=1\)。若同余方程有解，模 \(\mathfrak p\) 也会有解，与该处三次符号非平凡矛盾。由此可见，素理想分母的可解性判别不能直接移给乘积符号。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-two-cubic}
+	设 \(p\equiv1\pmod3\) 为有理素数。证明 \(2\) 是模 \(p\) 的立方，当且仅当存在整数 \(x,y\) 使 \(p=x^2+27y^2\)。用这个判据比较 \(p=31\) 和 \(p=37\)。
+\end{exercise}
+\begin{solution}
+	因 \(3\mid p-1\)，\(\mathbb F_p\) 中有本原三次单位根，故 \((p)\) 在 \(\mathbb Z[\omega]\) 中分裂为两个范数为 \(p\) 的素理想。任选一个的规范生成元 \(\pi=a+b\omega\)，则 \(a\equiv1,\ b\equiv0\pmod3\)。素元 \(-2\) 也规范，且其剩余域为 \(\mathbb F_4\)，因为 \(X^2+X+1\) 模 \(2\) 不可约。由 \(-1=(-1)^3\) 及三次互反律，
+	\[
+		(2/\pi)_3=(-2/\pi)_3=(\pi/(-2))_3 .
+	\]
+	右端的判别指数为 \((4-1)/3=1\)，故它等于 \(1\) 当且仅当 \(\pi\equiv1\pmod2\)。在基 \(1,\omega\) 下，这要求 \(a\) 奇、\(b\) 偶。又因 \(N(\pi)=a^2-ab+b^2=p\) 是奇数，\(b\) 为偶数就能保证 \(a\) 为奇数。此时 \(6\mid b\)，取 \(y=b/6,\ x=a-b/2\)，就有
+	\[
+		p=a^2-ab+b^2=(a-b/2)^2+3b^2/4=x^2+27y^2 .
+	\]
+	反过来，若已有这种表示，\(\gamma=x+3y+6y\omega\) 的范数便是 \(p\)，因而它生成 \(p\) 上方的一个素理想。由 \(p\equiv1\pmod3\) 知 \(x\equiv\pm1\pmod3\)。取 \(\gamma\) 或 \(-\gamma\) 即得规范素元，其 \(\omega\) 系数为偶数，所以上述判别给出 \(2\) 是模 \(p\) 的立方。最后，\(31=2^2+27\)，而且 \(4^3\equiv2\pmod{31}\)。对 \(37\)，由 \(27y^2\le37\) 只须试 \(y=0,\pm1\)，\(37,10\) 均非平方，故 \(2\) 不是模 \(37\) 的立方。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-quartic-sign}
+	分别取 Gauss 素理想 \((3+2i)\)、\((5+2i)\) 的规范生成元 \(\pi,\rho\)。直接计算 \((\rho/\pi)_4\)、\((\pi/\rho)_4\)，并用四次互反律核验。
+\end{exercise}
+\begin{solution}
+	规范条件要求虚部为偶数、实部与虚部之和同余于 \(1\bmod4\)，故 \(\pi=3+2i,\ \rho=-5-2i\)。范数分别为素数 \(13,29\)。在模 \(\pi\) 的剩余域中，由 \(3+2i=0\) 得 \(i=-3/2=5\)，故 \(\rho=-15=-2\)，其三次幂为 \(-8=5\)。于是 \((\rho/\pi)_4=i\)。模 \(\rho\) 时 \(i=-5/2=12\)，\(\pi=27=-2\)，而 \((-2)^7=-128\equiv17=-12\pmod{29}\)，故 \((\pi/\rho)_4=-i\)。式\eqref{n1:eq:appC-quartic-reciprocity}的两个指数 \(3,7\) 均为奇数，恰给出负号。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-orbit-degree}
+	设正整数 \(m\mid q-1\)，\(a\in\mathbb F_q^\times\)。记 \(\eta=a^{(q-1)/m}\) 的阶为 \(d\)。求 \(X^m-a\) 在 \(\mathbb F_q\) 上的不可约因子个数及其次数，并将 \(X^4-2\) 在 \(\mathbb F_{17}\) 上分解为不可约因子。
+\end{exercise}
+\begin{solution}
+	对任一根 \(\alpha\)，有 \(\alpha^{q-1}=\eta\)。因 \(\eta\in\mathbb F_q\)，\(q\) 次幂映射的第 \(j\) 次迭代把 \(\alpha\) 送到 \(\eta^j\alpha\)。它的轨道长度恰为 \(d\)。因 \(m\mid q-1\) 且 \(a\ne0\)，多项式与其导数 \(mX^{m-1}\) 互素，故在代数闭包中有 \(m\) 个互异的根，每条轨道给出一个 \(d\) 次不可约因子，故共有 \(m/d\) 个。例中 \(2^4\equiv-1\pmod{17}\)，所以每个因子为二次。由 \(6^2\equiv2\pmod{17}\) 得分解 \((X^2-6)(X^2+6)\)；两者均不可约，也可由 \((\pm6)^8\equiv-1\pmod{17}\) 验证。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-ramified-norm}
+	取 \(K=\mathbb Q(i)\)、\(\mathfrak p=(2+i)\)、\(L=K(\beta)\)，其中 \(\beta^2=2+i\)。以 \(b=2+\beta\) 验证\eqref{n1:eq:appC-norm-projection}，写出两层的四次符号以及它们之间的指数。
+\end{exercise}
+\begin{solution}
+	\(X^2-(2+i)\) 在 \(\mathfrak p\) 处是 Eisenstein 多项式，局部扩张为全分歧二次扩张，唯一的 \(\mathfrak P\mid\mathfrak p\) 满足 \(e=2,\ f=1\)。两层剩余域都是 \(\mathbb F_5\)，\(i\) 约化为 \(3\)，\(\beta\) 约化为零。因为判别指数为 \(1\)，\(b\) 在上层的符号是约化为 \(2\) 的单位根，即 \(-i\)。另一方面 \(N_{L/K}b=4-\beta^2=2-i\)，它在下层约化为 \(4\)，符号是 \(-1\)。这等于 \((-i)^2\)，指数正是分歧指数 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-mixed-orders}
+	在 \(\mathbb F_{13^f}\) 中，正整数 \(f\) 至少多大才能使 \(2\) 成为立方？成为四次幂呢？同时成为立方和四次幂时，它是否必为十二次幂？
+\end{exercise}
+\begin{solution}
+	在 \(\mathbb F_{13}\) 中 \(2^6=-1,\ 2^4=3\ne1\)，所以 \(2\) 的阶为 \(12\)。判断 \(2\) 是不是立方、四次幂、十二次幂，分别要算 \(2^4,2^3,2\)，它们的阶依次为 \(3,4,12\)。在 \(\mathbb F_{13^f}\) 中，每个判别指数都变为原来的 \(1+13+\cdots+13^{f-1}\) 倍。模 \(3,4,12\) 时，这个倍数都与 \(f\) 同余。因此前两个问题的最小次数分别是 \(3\) 和 \(4\)。两个条件同时成立时，\(3\mid f,\ 4\mid f\)，故 \(12\mid f\)，这正是 \(2\) 在扩域中为十二次幂的条件。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-trace-nine}
+	在 \(F=\mathbb F_9((t))\) 中写 \(\mathbb F_9=\mathbb F_3(\iota)\)，其中 \(\iota^2=-1\)。取 \(a=\iota/t\)，求 \([a,1+c t)_F\)（\(c\in\mathbb F_9\)）并确定所得特征的导子指数。再给出一个不属于 \(1+t^2\mathbb F_9[[t]]\) 而平移量为零的主单位。
+\end{exercise}
+\begin{solution}
+	对数导数 \(c/(1+ct)\) 的常数项是 \(c\)，故符号等于 \(\operatorname{Tr}_{\mathbb F_9/\mathbb F_3}(\iota c)\)。写 \(c=u+v\iota\)，其中 \(u,v\in\mathbb F_3\)。于是 \(\iota c=-v+u\iota\)，其共轭为 \(-v-u\iota\)，所以迹是 \(-2v=v\)。取 \(c=\iota\) 得非零平移；任意 \(b\in1+t^2\mathbb F_9[[t]]\) 的 \(b'/b\) 都被 \(t\) 整除，故在这一层上平移恒为零。导子指数因此是 \(2\)。取 \(c=1\) 给出所求的主单位 \(1+t\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-two-parameters}
+	在 \(F=\mathbb F_5((t))\) 中令 \(a=t^{-1}\)，改用参数 \(s=t/(1+t)\)。用 \(s\) 分别计算 \([a,s)_F\) 和 \([a,t)_F\)，并用 \(t\) 验算后一结果。
+\end{exercise}
+\begin{solution}
+	由 \(t=s/(1-s)\) 有 \(a=s^{-1}-1\)。于是 \(a\,\mathrm ds/s\) 的留数为 \(-1\)，故 \([a,s)_F=-1\)。另一方面，
+	\[
+		\frac{\mathrm dt}{t}=\frac{\mathrm ds}{s}+\frac{\mathrm ds}{1-s}.
+	\]
+	乘以 \(s^{-1}-1\) 后，两项分别贡献留数 \(-1,1\)，故 \([a,t)_F=0\)。用原参数直接得到 \(a\,\mathrm dt/t=t^{-2}\,\mathrm dt\)，确实没有留数。两个不同参数作为互反映射的输入可以给出不同的平移；同一个输入用两套参数计算则给出同一答案。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-two-cubic-norms}
+	在 \(K=\mathbb Q_7\) 中分别求 \(K(\sqrt[3]{3})/K\) 与 \(K(\sqrt[3]{7})/K\) 的范数子群，并求它们的交在 \(K^\times\) 中的指数。
+\end{exercise}
+\begin{solution}
+	模 \(7\) 有本原三次单位根，故由 Hensel 引理知 \(\mu_3\subset K\)。取 \(g=3,\ \pi=7\)；由 \(3^2\equiv2,\ 3^3\equiv-1\pmod7\) 知 \(\bar g\) 生成 \(\mathbb F_7^\times\)，令 \(\zeta\) 为约化到 \(\bar g^2=2\) 的三次单位根。写 \(b=7^s v\)，其中 \(s\in\mathbb Z,\ v\in\mathbb Z_7^\times\)，用 \(\bar v=\bar g^j\) 确定 \(j\bmod 6\)。由\eqref{n1:eq:appC-tame-coordinates}，\((3,b)_{K,3}=\zeta^s,\ (7,b)_{K,3}=\zeta^{-j}\)，因为 \((7-1)/2\equiv0\pmod3\)。故第一个范数群由 \(3\mid s\) 描述，对单位无限制；第二个由 \(3\mid j\) 描述，即 \(\bar v\in\{1,-1\}\)，对赋值无限制。映射 \(b\mapsto(s,j)\bmod3\) 的像为整个 \((\mathbb Z/3\mathbb Z)^2\)，因为 \(7,3\) 的像分别为 \((1,0),(0,1)\)，构成一组基。其核为两范数群之交，指数为 \(9\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-ray-frobenius}
+	设 \(\mathfrak p=(z)\) 是 \(\mathbb Z[i]\) 中不整除 \(3\) 的非零素理想。证明它在模 \((3)\) 的射线类群中的类由 \(N\mathfrak p\bmod3\) 决定。判定 \((3+2i)\) 和 \((5+4i)\) 的 Frobenius 分别怎样作用在\eqref{n1:eq:appendix-weber-three-values}的两个值上。
+\end{exercise}
+\begin{solution}
+	在 \(\mathbb F_9=\mathbb Z[i]/(3)\) 中，三次幂作用在 \(i\) 上等于 \(-i\)，故把 \(z\) 的剩余类 \(u\) 送到复共轭 \(\overline z\) 的剩余类。于是 \(u^4\) 是整数 \(z\overline z=N\mathfrak p\) 模 \(3\) 的像。群 \(\mathbb F_9^\times\) 循环且阶为 \(8\)，因此四次幂映射的像有两个元素，恰为 \(\mathbb F_3^\times\)，其核是四个整体单位的像。它因而在射线类群与 \(\mathbb F_3^\times\) 间诱导同构；更换生成元也不改变范数。所给两个素理想的范数为素数 \(13,41\)，前者模 \(3\) 等于 \(1\)，后者等于 \(-1\)。由射线类域的互反同构，第一个 Frobenius 固定两个值，第二个 Frobenius 交换它们。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appC-weber-twists}
+	设 \(K=\mathbb Q(i)\) 且 \(A\in K^\times\)。在曲线 \(E_A:y^2=x^3+Ax\) 上，对每个非零三扭点 \(P\in E_A(\overline K)\) 令 \(z(P)=x(P)^2/A\)。求这些值满足的二次方程，证明任选一个值在 \(K\) 上生成的域都与 \(A\) 无关。
+\end{exercise}
+\begin{solution}
+	在代数闭包中取点的坐标。若仿射点 \(P\) 的纵坐标为零，则 \(P=-P\)，从而 \(2P=O\)。所以非零三扭点的纵坐标不为零。由切线公式，\(x(2P)=x(P)\) 等价于 \((3x^2+A)^2=12x(x^3+Ax)\)，即
+	\[
+		3x^4+6Ax^2-A^2=0 .
+	\]
+	反之，\(x=0\) 和 \(x^2=-A\) 代入左边分别给出 \(-A^2\) 和 \(-4A^2\)，所以对四次方程的每个根 \(x\)，可在代数闭包中取 \(y\) 为 \(x^3+Ax\) 的非零平方根，令 \(P=(x,y)\)。代回切线公式可知 \(P,2P\) 的横坐标相同，故 \(2P=P\) 或 \(2P=-P\)。第一种情形在群中消去 \(P\) 就得到 \(P=O\)，与这里的仿射坐标矛盾，故 \(2P=-P\)。将四次方程两边除以 \(A^2\)，得到 \(3z^2+6z-1=0\)。两个根为 \(-1\pm2\sqrt3/3\)，都由三扭点取到，都生成 \(K(\sqrt3)\)。在 \(A=-1\) 时，\(z=-x^2\) 是正文中 \(w=x^2\) 的相反数，两者在 \(K\) 上生成同一个域。
+\end{solution}

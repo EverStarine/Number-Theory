@@ -1,0 +1,148 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2367 至 2406 行。
+
+\chapter{\texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 级数与分拆函数}
+\label{n2:ch:27}
+\BookChapterNumber{n2:ch:27}
+
+\begin{chapterabstract}
+ 整数分拆只记录每个部件出现的次数，四平方表示则区分各坐标的位置和符号。这两种计数都可以借助模形式来研究。四平方表示数是格的 \(\theta\) 级数的系数。用 Poisson 求和确定这个级数的权、层和特征后，只须找出同一空间中常数项和一次项系数与它相同的模形式，就能算出所有表示数。分拆生成函数则可写成 \(P(e^{2\pi i\tau})=e^{\pi i\tau/12}/\eta(\tau)\)，其中 \(\eta\) 是 Dedekind \(\eta\) 函数。利用它的反演公式估计 \(P(q)\) 在 \(q=1\) 附近的增长，再对圆周积分，就能求出分拆数的渐近主项。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 用分拆的重数展开生成函数，证明五边形数定理，并用所得递推精确计算分拆数。
+ \item 对格的陪集应用 Poisson 求和，辨认 \(\theta\) 变换中的权、对偶格与有限 Gauss 和。
+ \item 证明 Jacobi 四平方公式，分别计算四平方格的质量和它表示 \(1\) 的局部密度。
+ \item 用半整权 Hecke 算子计算同一平方类中的系数，并由层一的中心值公式比较两个二次扭曲。
+ \item 从分拆乘积的反演公式选取积分半径，估计主弧与其余圆弧，算出分拆渐近式的常数。
+ \end{itemize}
+\end{learninggoals}
+
+把一个正整数写成若干正整数之和，若只计加数各出现多少次，就得到它的分拆。例如 \(4\) 有 \(4,\ 3+1,\ 2+2,\ 2+1+1,\ 1+1+1+1\) 五个分拆，\(3+1\) 与 \(1+3\) 算同一种。若问有多少个整数向量的四个坐标平方和为 \(4\)，则要区分每个坐标的位置和符号。例如 \((2,0,0,0)\) 与 \((0,-2,0,0)\) 都满足要求，各算一次。这样数下去，同一个 \(4\) 有多少种四平方表示？
+
+\ProseParagraphBreak
+
+把这两种计数写成幂级数时，分拆生成函数的每个因子记录同一加数可以使用几次，四平方级数的每个因子则记录一个坐标可以取哪些整数。乘积中 \(q^n\) 的系数在两种情形中分别记录总和为 \(n\) 的分拆数和平方和为 \(n\) 的向量数。
+
+\ProseParagraphBreak
+
+对分拆生成函数，先从无穷乘积推导精确递推，再研究 \(n\) 很大时能否直接估计第 \(n\) 个系数。对四平方级数，先用\secref{n2:sec:0202}的 Poisson 求和求出模变换律，再借\secref{n2:sec:2505}的判等定理，从常数项和一次项系数确定整个级数。
+
+\input{Part05/Chapter27/Section2701}
+\input{Part05/Chapter27/Section2702}
+\input{Part05/Chapter27/Section2703}
+\input{Part05/Chapter27/Section2704}
+\input{Part05/Chapter27/Section2705}
+
+\begin{chaptersummary}
+ 四平方级数属于 \(M_2(\Gamma_0(4))\)。在这个空间中，常数项和一次项系数已经足以判等。由 \(\Delta(4z)/\Delta(z)\) 的对数导数构造一个系数已知的形式，比较这两项便得到 Jacobi 的约数和公式。对秩至少为五的正定偶格，Siegel 表示数公式把局部密度的乘积写成属中各类表示数的加权平均。在四平方的例子里，格本身贡献的权重已经等于全属质量，所以这个属只有一个类。
+
+ \ProseParagraphBreak
+
+ 对层四的半整权形式，奇素数处的 Hecke 算子只联系同一平方类中的系数。在正子空间中，Kohnen--Zagier 公式把本征形式在基本判别式绝对值处的系数模平方与相应的二次扭曲中心值联系起来。最后，分拆乘积的反演公式给出取系数积分在主弧上的指数，平方根因子与高斯积分一起给出渐近式的前因子。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:2701:ternary}
+ 给定正整数 \(n\)，证明以下两类分拆一样多。一类只许使用不被 \(3\) 整除的部件，另一类允许每种部件至多出现两次。写出从第一类到第二类的双射，并求十个 \(1\) 和四个 \(2\) 组成的分拆在双射下的像。
+\end{exercise}
+\begin{solution}
+ 对每个不被 \(3\) 整除的部件 \(u\)，把它的重数 \(m\) 展成三进制 \(m=\sum_{j\ge0}a_j3^j\)，其中 \(a_j\in\{0,1,2\}\)。对每个 \(j\)，取 \(a_j\) 个部件 \(3^ju\)，总和仍为 \(mu\)。每个正整数都唯一写成 \(3^ju\) 且 \(3\nmid u\)，所以由不同 \(u\) 产生的部件不会重合。反过来，将每个 \(3^ju\) 拆成 \(3^j\) 个 \(u\)，便恢复原来的重数。本例中 \(10=3^2+1,\ 4=3+1\)，故新分拆为 \(9+6+2+1=18\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2701:log}
+ 用分拆乘积的对数导数证明
+ \(np(n)=\sum_{j=1}^n\sigma_1(j)p(n-j)\)，其中 \(\sigma_1(j)\) 是 \(j\) 的所有正因子的和。用它核对 \(p(8)\)。
+\end{exercise}
+\begin{solution}
+ 在形式幂级数环中对乘积作对数微分，得到
+ \[
+  \frac{qP'(q)}{P(q)}
+     =\sum_{m\ge1}\frac{mq^m}{1-q^m}
+     =\sum_{j\ge1}\Bigl(\sum_{m\mid j}m\Bigr)q^j .
+ \]
+ 要比较到 \(q^n\)，原乘积只须取 \(m\le n\)，所以有限乘积的求导规则已足够。两边乘以 \(P(q)\) 再比较系数，即得等式。从 \(p(0)=1\) 开始，依次在 \(n=1,\ldots,7\) 处用这条递推，得到 \(1,2,3,5,7,11,15\)。在 \(n=8\) 处右边为
+ \(15+3\cdot11+4\cdot7+7\cdot5+6\cdot3+12\cdot2+8+15=176\)，故 \(p(8)=22\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2702:hex}
+ 设 \(L=\mathbb Z^2\)，极化型的 Gram 矩阵为
+ \(\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)\)。在\secref{n2:sec:2702} 中已算出这个格的层为三。求其判别群，用零陪集和一个非零陪集的 \(\theta\) 级数写出 \(z\mapsto-1/z\) 的变换，并核对有限 Gauss 和。
+\end{exercise}
+\begin{solution}
+ Gram 矩阵的行列式为 \(3\)，其逆矩阵第一列是 \(h=(2/3,1/3)\)。故 \(L^\vee/L=\{0,h,-h\}\)，其中用 \(h\) 也表示其陪集。由 \(Q(x,y)=x^2-xy+y^2\) 算得 \(Q(h)=Q(-h)=1/3\)，所以使 \(NQ\) 在对偶格上取整数的最小正整数是 \(N=3\)。记 \(\omega=e^{2\pi i/3}\)，则 \(T\) 变换固定 \(\Theta_0\)，将 \(\Theta_h\) 乘以 \(\omega\)。取负向量给出 \(\Theta_h=\Theta_{-h}\)。因 \(B(h,h)=2/3\)，有限 Fourier 和中两个非零陪集的因子之和为 \(\omega+\omega^2=-1\)。代入 \(\theta\) 级数的反演式，得到
+ \[
+ \binom{\Theta_0(-1/z)}{\Theta_h(-1/z)}
+   =\frac{-iz}{\sqrt3}
+     \begin{pmatrix}1&2\\1&-1\end{pmatrix}
+     \binom{\Theta_0(z)}{\Theta_h(z)} .
+ \]
+ 归一化 Gauss 和为 \((1+2\omega)/\sqrt3=i=e^{2\pi i\cdot2/8}\)，正好对应于正定格的秩 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2703:primitive}
+ 称四个坐标的最大公因数为 \(1\) 的整数向量为本原向量。用 Jacobi 四平方公式求长度平方为 \(36\) 的本原整数向量数。
+\end{exercise}
+\begin{solution}
+ 记所求计数函数为 \(r_4^{\mathrm{prim}}(n)\)。当 \(n>0\) 时，将每个表示向量除以其坐标的正最大公因数 \(d\)，得到唯一的本原表示，所以 \(r_4(n)=\sum_{d^2\mid n}r_4^{\mathrm{prim}}(n/d^2)\)。用 Möbius 反演，得 \(r_4^{\mathrm{prim}}(n)=\sum_{d^2\mid n}\mu(d)r_4(n/d^2)\)：展开右边时，公因数 \(g\) 所带的权是 \(\sum_{d\mid g}\mu(d)\)，只在 \(g=1\) 时为一。取 \(n=36\)，可能的 \(d\) 为 \(1,2,3,6\)。由式~\eqref{n2:eq:2703:four}，所求为 \(312-104-24+8=192\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2703:pairs}
+ 在四平方格中取一对有序向量 \((x,y)\)，要求两者的长度平方均为 \(2\)，且通常内积为零。分出全整正交群作用下的轨道，计算每个轨道的稳定子阶，再核对各稳定子阶的倒数之和。
+\end{exercise}
+\begin{solution}
+ 长度平方为 \(2\) 的向量恰有两个非零坐标，且都是 \(\pm1\)，共有 \(\binom42 2^2=24\) 个。用带符号的坐标置换可将 \(x\) 送到 \(e_1+e_2\)。只与 \(x\) 共用一个非零坐标时内积为 \(\pm1\)。共用两个时只有 \(y=\pm(e_1-e_2)\)，交换前两坐标即可互换这两个选择；共用零个时有 \(y=\pm e_3\pm e_4\)，改变后两坐标的符号可把四种选择互相变换。带符号的坐标置换保持两向量共用的非零坐标个数，故这两类属于不同轨道。因此轨道大小分别是 \(24\cdot2=48\) 和 \(24\cdot4=96\)。由群阶 \(384\) 除以轨道大小，稳定子阶依次为 \(8,4\)。其倒数之和为 \(1/8+1/4=3/8\)，也等于全部 \(144\) 对向量的数目除以群阶。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2704:hecke81}
+ 取\cref{n2:exm:2704:delta}中对应于 \(\Delta\) 且 \(c(1)=1\) 的权 \(13/2\) 形式。先用 \(T(9)\) 在下标 \(9\) 处的作用求 \(c(81)\)，再用 Shimura 系数公式核对。
+\end{exercise}
+\begin{solution}
+ 此处 \(k=6\)，本征值为 \(\tau(3)=252\)。在式~\eqref{n2:eq:2704:hecke} 中取 \(p=3,\ n=9\)。因 \(3\mid n\)，中间的 Legendre 符号为零，故 \(c(81)=252c(9)-3^{11}c(1)=252\cdot9-177147=-174879\)。另算 \(\tau(9)=252^2-3^{11}=-113643\)。在式~\eqref{n2:eq:2704:shimura} 中取 \(D=1,\ m=9\)，约数 \(9\) 的 Möbius 函数为零，因此 \(c(81)=\tau(9)-3^5\tau(3)=-113643-61236=-174879\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2705:minus}
+ 用 \(P(q),P(q^2),P(q^4)\) 表示 \(P(-q)\)。当 \(t\downarrow0\) 时求 \(P(-e^{-t})\) 的渐近等价式，并与正实轴上 \(P(e^{-t})\) 的指数项比较。
+\end{exercise}
+\begin{solution}
+ 在 \(P(-q)\) 中，偶数下标贡献 \(P(q^2)\)。奇数下标的因子可写成 \((1+q^m)^{-1}=(1-q^m)/(1-q^{2m})\)。对奇数 \(m\) 取积，分子的乘积为 \(P(q^2)/P(q)\)，分母的倒数之积为 \(P(q^2)/P(q^4)\)。因此 \(P(-q)=P(q^2)^3/(P(q)P(q^4))\)，其中三个 \(P(q^2)\) 分别来自偶下标、奇下标分子和奇下标分母。由式~\eqref{n2:eq:2705:inversion}，对固定的正整数 \(j\) 有
+ \(P(e^{-jt})\sim\sqrt{jt/(2\pi)}\,e^{A/(jt)}\)，其中 \(A=\pi^2/6\)。代入后，指数中 \(A/t\) 的系数为 \(3/2-1-1/4=1/4\)，各平方根之比为 \(\sqrt{t/\pi}\)。故 \(P(-e^{-t})\sim\sqrt{t/\pi}\,e^{A/(4t)}\)。负实轴一端虽也有指数增长，取对数后的首项仅为正实轴处的四分之一。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2705:distinct}
+ 设 \(b(n)\) 是将 \(n\) 拆成互异正整数之和的分拆数。沿用\secref{n2:sec:2705} 的积分方法，证明
+ \[
+  b(n)\sim\frac{\exp(\pi\sqrt{n/3})}{4\,3^{1/4}n^{3/4}} .
+ \]
+\end{optionalexercise}
+\begin{solution}
+ 生成函数是 \(B(q)=\prod_{m\ge1}(1+q^m)=P(q)/P(q^2)\)。记 \(A'=\pi^2/12,\ N'=n+1/24,\ t=\sqrt{A'/N'}\)。在 \(z=t-i\theta,\ |\theta|\le t^{7/5}\) 上，式~\eqref{n2:eq:2705:inversion} 分别用于 \(z,2z\)，其平方根之比是 \(1/\sqrt2\)。两个变换后的乘积因子均为 \(1+O(e^{-c/t})\)，其中 \(c>0\) 为绝对常数。于是
+ \[
+ B(e^{-z})e^{nz}
+   =2^{-1/2}\exp(A'/z+N'z)\bigl(1+O(e^{-c/t})\bigr).
+ \]
+ 展开指数得 \(2A'/t-A'\theta^2/t^3+O(t^{1/5})\)。令 \(u=\sqrt{A'}\,\theta/t^{3/2}\)，积分上下限为 \(\pm\sqrt{A'}\,t^{-1/10}\)。当 \(t\downarrow0\) 时，换元后的高斯积分趋于 \(\sqrt\pi\)。计入 Cauchy 公式的因子 \(1/(2\pi)\) 和换元时的因子 \(t^{3/2}/\sqrt{A'}\)，主弧的贡献渐近于
+ \[
+   \frac{1}{2\pi\sqrt 2}\,e^{2A'/t}\frac{t^{3/2}}{\sqrt{A'}}\int_{\mathbb R}e^{-u^2}\,\mathrm du
+   =\frac{e^{2A'/t}t^{3/2}}{2\sqrt{2\pi A'}}.
+ \]
+
+ 对其余部分，置 \(r=e^{-t}\)。逐因子取模平方，并用 \(-\log(1-u)\ge u\)（\(0\le u<1\)），得到
+ \[
+ \begin{aligned}
+ \log\frac{B(r)}{|B(re^{i\theta})|}
+ &= -\frac12\sum_{m\ge1}\log\left(1-
+       \frac{2r^m(1-\cos m\theta)}{(1+r^m)^2}\right)\\
+ &\ge\frac14\sum_{m\ge1}r^m(1-\cos m\theta).
+ \end{aligned}
+ \]
+ 由\cref{n2:lem:2705:minor}证明中的几何级数求和，\(t^{7/5}\le|\theta|\le\pi\) 时右边至少为某个正常数乘以 \(t^{-1/5}\)。故其余弧的总贡献在绝对值上为 \(O(e^{2A'/t- c' t^{-1/5}})\)，其中 \(c'>0\)，与主弧之比趋于零。最后 \(2A'/t=2\sqrt{A'N'}=\pi\sqrt{n/3}+O(n^{-1/2})\)，而
+ \[
+ \frac{t^{3/2}}{2\sqrt{2\pi A'}}
+   =\frac{(A')^{1/4}}{2\sqrt{2\pi}\,{N'}^{3/4}}
+   \sim\frac{1}{4\,3^{1/4}n^{3/4}}.
+ \]
+ 两式合起来即得结论。
+\end{solution}

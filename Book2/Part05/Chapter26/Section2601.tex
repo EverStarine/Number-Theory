@@ -1,0 +1,109 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2318 至 2323 行。
+
+\section{Mellin 变换与解析延拓}
+\label{n2:sec:2601}
+
+沿虚轴写出 \(\Delta(iy)=\sum_{n\ge1}\tau(n)e^{-2\pi n y}\)。之所以用 \(y^{s-1}\) 作权，是因为在每一项的积分里令 \(v=2\pi ny\)，就会提出 \((2\pi n)^{-s}\)，余下的积分是 \(\Gamma(s)\)。要从这些逐项计算得到整个函数的积分公式，先估计系数并确定允许交换求和与积分的范围。再用 Fricke 变换处理接近 \(y=0\) 的那一段，使同一个积分公式能用于其他 \(s\)。
+
+\subsection{尖点形式的系数估计}
+\label{n2:subsec:2601:01}
+
+固定整数 \(k\ge2\)、层 \(N\ge1\) 和模 \(N\) 的 Dirichlet 特征 \(\chi\)。设 \(f\in S_k(\Gamma_0(N),\chi)\)，记 \(z=x+iy\)、\(q=e^{2\pi iz}\)，写 \(f(z)=\sum_{n\ge1}a_nq^n\)。函数 \(y^{k/2}|f(z)|\) 在 \(\Gamma_0(N)\) 作用下不变，因为 \(\operatorname{Im}(\gamma z)=y/|cz+d|^2\)，而变换律中的特征因子模长为一。它在上半平面有界。为证明这一点，用有限多个全模群基本域的像覆盖该同余子群的基本域。在每个像集上换回全模群的坐标，所要估计的便是 \(y^{k/2}|(f|_k\gamma)(z)|\)。在基本域中截去尖点附近的部分后，剩下的是紧集，可以用连续性。至于靠近尖点的部分，可用该尖点的 Fourier 展开。由式~\eqref{n2:eq:2403:cusp-series}，展开中所有非零项的频率都是正的，因而在一个水平周期上有一致的指数衰减，乘上 \(y^{k/2}\) 仍然有界。
+
+\begin{lemma}\label{n2:lem:2601:growth}
+ 对上述尖点形式、整数 \(n\ge1\) 和实数 \(X\ge1\)，有
+ \[
+  |a_n|\ll_f n^{k/2},\qquad
+  \sum_{n\le X}|a_n|^2\ll_f X^k,\qquad
+  \sum_{X<n\le2X}|a_n|\ll_f X^{(k+1)/2}.
+ \]
+\end{lemma}
+\begin{proof}
+ 沿高度 \(y\) 的水平线作 Fourier 反演，得到
+ \[
+  a_n e^{-2\pi n y}=\int_0^1 f(x+iy)e^{-2\pi i nx}\,\mathrm dx .
+ \]
+ 取 \(y=1/n\)，利用刚证的全局界便得第一式。若要同时控制许多系数，先用 Parseval 恒等式
+ \[
+  \sum_{n\ge1}|a_n|^2e^{-4\pi n y}=\int_0^1 |f(x+iy)|^2\,\mathrm dx\ll_f y^{-k}.
+ \]
+ 在 \(y=1/X\) 处，\(n\le X\) 的每项权重都至少是 \(e^{-4\pi}\)，故得第二式。对 \(X<n\le2X\) 使用 Cauchy--Schwarz 不等式，由项数至多 \(2X\) 及第二式即得第三式。
+\end{proof}
+
+\subsection{Mellin 积分的 \texorpdfstring{\(\Gamma\)}{\NumberTheoryPdfGamma{}} 因子}
+\label{n2:subsec:2601:02}
+
+在 \(\Re s>(k+1)/2\) 定义\term[jiandianxingshiLhanshu]{尖点形式的 \(L\) 函数}[L-function of a cusp form]及其在层 \(N\) 的完备化
+\begin{equation}\label{n2:eq:2601:completion}
+ L(f,s)=\sum_{n\ge1}\frac{a_n}{n^s},\qquad
+ \Lambda_N(f,s)=\left(\frac{\sqrt N}{2\pi}\right)^s\Gamma(s)L(f,s).
+\end{equation}
+\symidx{\(\Lambda_N(f,s)\)：层 \(N\) 尖点形式的完备 \(L\) 函数}
+除单独的 \(n=1\) 外，将下标按 \(2^j<n\le2^{j+1}\) 分组。由\cref{n2:lem:2601:growth}，第 \(j\) 组的绝对值之和为 \(O_f(2^{j((k+1)/2-\Re s)})\)。这些界构成收敛的几何级数，原级数在该半平面的紧子集上一致收敛。此时令 \(\sigma=\Re s\)，还有
+\[
+ \sum_{n\ge1}|a_n|\int_0^\infty e^{-2\pi n y}y^{\sigma-1}\,\mathrm dy
+   =(2\pi)^{-\sigma}\Gamma(\sigma)\sum_{n\ge1}|a_n|n^{-\sigma}<\infty .
+\]
+因此可逐项积分。每一项的积分都是 \((2\pi n)^{-s}\Gamma(s)\) 乘以 \(a_n\)，故
+\[
+  \int_0^\infty f(iy)y^{s-1}\,\mathrm dy
+   =(2\pi)^{-s}\Gamma(s)L(f,s).
+\]
+再作代换 \(t=y\sqrt N\)，便得到
+\begin{equation}\label{n2:eq:2601:mellin}
+ \Lambda_N(f,s)=\int_0^\infty f(it/\sqrt N)\,t^s\,\frac{\mathrm dt}{t}.
+\end{equation}
+换元时，\(t^{s-1}\,\mathrm dt=N^{s/2}y^{s-1}\,\mathrm dy\)，这就是完成因子中 \(N^{s/2}\) 的来源。\hyperref[n2:subsec:2601:03]{下一小节}会看到，用 \(t\) 代替 \(y\) 后，Fricke 变换在虚轴上恰好对应 \(t\mapsto1/t\)。
+
+\subsection{Fricke 变换下的积分分割}
+\label{n2:subsec:2601:03}
+
+在层 \(N\) 上，\term[Frickebianhuan]{Fricke 变换}[Fricke transformation]把 \(z\) 送到 \(-1/(Nz)\)。\footnote{罗伯特·弗里克（Karl Emanuel Robert Fricke，1861--1930）研究了椭圆模函数与自守函数。}沿用\hyperref[n2:ch:25]{上一章}表示它的矩阵 \(W_N=\left(\begin{smallmatrix}0&-1\\N&0\end{smallmatrix}\right)\)，令 \(g=f|_k W_N\)。由式~\eqref{n2:eq:2501:hecke-slash}，
+\[
+ g(z)=N^{-k/2}z^{-k}f(-1/(Nz)).
+\]
+该矩阵互换 \(0\) 与 \(\infty\)，并且正规化 \(\Gamma_0(N)\)。共轭后每个元素的两个对角元互换，故由\secref{n2:sec:2504}可知 \(g\in S_k(\Gamma_0(N),\bar\chi)\)。在虚轴上代入 \(z=it/\sqrt N\)，得到
+\begin{equation}\label{n2:eq:2601:inversion}
+ f(i/(t\sqrt N))=i^k t^k g(it/\sqrt N).
+\end{equation}
+换回原来的高度，\(y=1/\sqrt N\) 是 \(y\mapsto1/(Ny)\) 的不动点。用变量 \(t\) 写，分割点正是 \(1\)。将式~\eqref{n2:eq:2601:mellin} 在此拆开，在 \(0<t<1\) 的一段以 \(1/t\) 代换 \(t\)，得到
+\begin{equation}\label{n2:eq:2601:split}
+ \Lambda_N(f,s)=\int_1^\infty f(it/\sqrt N)t^s\,\frac{\mathrm dt}{t}
+       +i^k\int_1^\infty g(it/\sqrt N)t^{k-s}\,\frac{\mathrm dt}{t}.
+\end{equation}
+两段都只用到 \(t\ge1\) 时的函数值，因而避开了 \(t=0\) 附近的求和问题。
+
+\subsection{整延拓与竖带衰减}
+\label{n2:subsec:2601:04}
+
+\begin{theorem}\label{n2:thm:2601:mellin}
+ 设 \(f\in S_k(\Gamma_0(N),\chi)\)，\(k\ge2\)。式~\eqref{n2:eq:2601:completion} 中的两个函数均可整函数延拓。在任意固定闭竖带 \(a\le\Re s\le b\) 内，对每个整数 \(j\ge0\)，有
+ \[
+  |\Lambda_N(f,s)|\ll_{f,N,a,b,j}(1+|\Im s|)^{-j}.
+ \]
+\end{theorem}
+\begin{proof}
+ 在式~\eqref{n2:eq:2601:split} 中，两份 Fourier 展开的常数项都为零，其中非零项的次数至少为一，故当 \(t\ge1\) 时，两个尖点形式都是 \(O_{f,N}(e^{-ct})\)，其中 \(c>0\) 可依赖于层。对 \(s\) 任意次求导，只会添上 \(\log t\) 的幂。每个紧子集上的被积函数及各阶导数都有可积上界，于是右侧定义整函数。又因 \(1/\Gamma(s)\) 是整函数，乘上式~\eqref{n2:eq:2601:completion} 中的倒因子即得 \(L(f,s)\) 的整函数延拓。
+
+ 为得到快速衰减，回到未分割的积分，令 \(t=e^v\)、\(s=\sigma+iT\)。由式~\eqref{n2:eq:2601:inversion}，在 \(v\le0\) 时有
+ \[
+ e^{\sigma v}f(ie^v/\sqrt N)
+   =i^k e^{(\sigma-k)v}g(ie^{-v}/\sqrt N).
+ \]
+ 因而当 \(v\to-\infty\) 时，可以利用 \(g\) 在高处的展开。这也说明未分割的积分对所有 \(s\) 都收敛，并给出同一个延拓。于是有
+ \[
+ H_\sigma(v):=e^{\sigma v}f(ie^v/\sqrt N),\qquad
+ \Lambda_N(f,\sigma+iT)=\int_{\mathbb R}H_\sigma(v)e^{iTv}\,\mathrm dv
+ \]
+ 这里的 Fourier 积分对所有实数 \(\sigma\) 都成立。在 \(v\ge0\) 对 Fourier 项求导，每次至多增添 \(ne^v\) 的一个幂，指数因子 \(e^{-2\pi ne^v/\sqrt N}\) 仍足以求和；在 \(v\le0\) 对 \(g(ie^{-v}/\sqrt N)\) 同样估计。故对 \(a\le\sigma\le b\)，\(H_\sigma\) 及其各阶导数都在两端趋于零，且各阶导数的绝对值积分一致有界。对 \(|T|\ge1\) 分部积分 \(j\) 次，边界项消失，所余积分乘有 \(({-iT})^{-j}\)；当 \(|T|\le1\) 时，直接用紧矩形上的全纯函数有界性。
+\end{proof}
+这一分割证明也可对照\cite[第~215--217~页，定义~7.5.1、定理~7.5.4]{Wenwei-Li-Modulform}。该书把 \(i^k\) 吸收到算子的定义中；本章用 \(W_N\) 表示矩阵，积分公式因而保留 \(i^k\)。由于 \(1/\Gamma(s)\) 在 \(s=0,-1,-2,\ldots\) 为零，从延拓公式还可读出 \(L(f,s)\) 在这些整数处的平凡零点。
+
+\ProseParagraphBreak
+
+现在可以回到 \(\Delta\) 的中心值。此时 \(N=1,\ k=12\)，\(W_1\) 属于全模群，故 \(g=f=\Delta\)。在 \(s=6\) 处，式~\eqref{n2:eq:2601:split} 的两段相等，得到
+\[
+  \Lambda_1(\Delta,6)=2\int_1^\infty\Delta(it)t^5\,\mathrm dt>0.
+\]
+正号可直接从 \(\Delta(it)=e^{-2\pi t}\prod_{m\ge1}(1-e^{-2\pi mt})^{24}\) 读出。

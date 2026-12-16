@@ -1,0 +1,245 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第11章　乘法函数的均值与相关
+% 纲要位置：数论计划纲要.md，第 1735 行。
+
+\chapter{乘法函数的均值与相关}
+\label{n2:ch:11}
+\BookChapterNumber{n2:ch:11}
+
+\begin{chapterabstract}
+ 本章先从素数幂上的取值计算一类乘法函数的均值。设 \(|a_z(n)|\le1\)，且 \(\sum_n a_z(n)n^{-s}\) 在 \(\Re s>1\) 上可分解为 \(\zeta(s)^zG_z(s)\)。若 \(|z|\le1\)，且 \(G_z\) 在 \(\Re s>3/4\) 内全纯并对所取的 \(z\) 一致有界，就能用 Selberg--Delange 方法从 \(s=1\) 附近的展开求出部分和的渐近式。对一般的 \(1\)-有界乘法函数，Halász 定理则用素数处的函数值给出部分和的上界。最后考察 Liouville 函数或 Möbius 函数在两个或多个相距固定的整数上的相关，以及它们同动力轨道上的观测值之间的正交性。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+  \item 从素数幂上的取值计算局部平均，判定取值于 \([0,1]\) 的乘法函数何时具有正均值。
+  \item 从 \(\zeta(s)^zG_z(s)\) 在 \(s=1\) 的展开求出部分和的前两项，并检查误差对参数的一致性。
+  \item 计算乘法函数与 \(n^{it}\) 在素数上的距离，用 Halász 均值界判断部分和何时发生抵消。
+  \item 将符号对的频率写成移位相关，把短区间均值的平方平均写成二点相关的加权和，并辨明普通平均与对数平均各自给出的结论。
+ \end{itemize}
+\end{learninggoals}
+
+要知道一类整数在全体正整数中占多大比例，可以给符合条件的整数记 \(1\)，其余的记 \(0\)，再求这些值的平均。还可以按素因子分解给每个正整数赋权。比如，先给每个素数幂 \(p^j\)（\(j\ge1\)）指定一个权重，再把分解式中各个素数幂的权重相乘，便得到一个乘法函数 \(f\)。哪些取值对它的均值影响最大？
+
+\ProseParagraphBreak
+
+例如 \(30,60,120\) 都只有 \(2,3,5\) 三种素因子，而且三者只是 \(2\) 的指数不同。若每出现一个新的素因子就把权重减半，它们都取 \(1/8\)。若从 \(1\) 的正号算起，每乘一个素数便翻转一次符号，那么三个数的素因子按重数计分别有 \(3,4,5\) 个，符号便依次为负、正、负。把前一种权重从 \(1\) 加到 \(x\)，每一项都为正。若换成后一种符号，正、负项就可能相消。
+
+\ProseParagraphBreak
+
+先固定一个素数 \(p\) 和一个非负整数 \(j\)。从 \(p^j\) 的倍数中去掉 \(p^{j+1}\) 的倍数，就知道 \(p\) 恰好出现 \(j\) 次的正整数所占的比例是 \((1-1/p)p^{-j}\)。用这些比例给 \(f(p^j)\) 加权，就得到 \(p\) 处的局部平均。什么时候把各个局部平均相乘就能得到 \(f\) 的均值？如果均值为零，前 \(N\) 项的平均以多快的速度趋于零？最后再回到正、负号的例子。即使知道正、负号各占一半，想知道两个相邻整数同号的频率，还得研究它们的符号乘积。
+
+\input{Part02/Chapter11/Section1101}
+\input{Part02/Chapter11/Section1102}
+\input{Part02/Chapter11/Section1103}
+\input{Part02/Chapter11/Section1104}
+
+\begin{chaptersummary}
+ 每出现一个新素因子就把权重减半，得到的函数是 \(2^{-\omega(n)}\)。每一项都为正，可是由素数倒数和发散，\(\sum_p(1-2^{-1})/p\) 也发散，所以这些权重的平均趋于零。把相应的 Dirichlet 级数分解为 \(\zeta(s)^{1/2}G_{1/2}(s)\) 后，用 Hankel 积分可算出前 \(N\) 项的平均以 \(G_{1/2}(1)/\sqrt{\pi\log N}\) 为主项。
+
+ \ProseParagraphBreak
+
+ 固定实数 \(t\) 时，\(n^{it}\) 的部分和的模与 \(x\) 同阶。当 \(t\ne0\) 时，部分和除以 \(x\) 后的主项 \(x^{it}/(1+it)\) 仍在旋转，因而算术均值不存在。对一般的 \(1\)-有界乘法函数 \(f\)，Halász 定理考察 \(|t|\le T\) 上 \(\mathbb D(f,n^{it};x)^2\) 的最小值。如果选取 \(1\le T\le\log x\) 随 \(x\) 趋于无穷，并且这个最小值也趋于无穷，就得到 \(\sum_{n\le x}f(n)=o(x)\)。
+
+ \ProseParagraphBreak
+
+ Liouville 函数的正、负号各占自然密度 \(1/2\)。对固定的正整数 \(h\)，要知道 \(n\) 和 \(n+h\) 同号的频率，还要估计二点相关。短区间均值的平方平均把不同间隔的相关加权求和。固定间隔时，又可以比较两种平均。普通平均给每个 \(n\) 相同的权重，对数平均给 \(n\) 的权重则正比于 \(1/n\)。由 OpenAI 预印本给出的二点估计\eqref{n2:eq:ordinary-binary-liouville}，对每个固定的 \(h\)，四种 Liouville 符号对各占自然密度 \(1/4\)。本章还证明了 Möbius 函数与两类序列的正交性，一类是周期序列，另一类是沿 \(2\) 进整数上加一映射的轨道对连续函数取值得到的序列。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:mean-two-valuations}
+ 按 \(v_2(n)+v_3(n)\) 除以 \(3\) 的余数，将正整数分成三类。求这三类的自然密度。
+\end{exercise}
+\begin{solution}
+ 由中国剩余定理，\(v_2(n)=a,\ v_3(n)=b\) 的密度为
+ \((1-1/2)2^{-a}(1-1/3)3^{-b}\)。事实上，这两条条件分别只涉及模 \(2^{a+1}\) 和模 \(3^{b+1}\) 的剩余类。若 \(a+b\ge 2J\)，则 \(2^J\mid n\) 或 \(3^J\mid n\)，其合计上密度至多为 \(2^{-J}+3^{-J}\)。因此可以将有限组的密度相加，再取极限。记 \(a+b=k\) 的密度为 \(d_k\)，则 \(d_k=\tfrac13\sum_{a+b=k}2^{-a}3^{-b}\)，其中 \(a,b\ge0\)。对 \(|z|<1\)，将两个几何级数相乘得
+ \[
+  \sum_{k\ge0}d_kz^k=\frac{2}{(2-z)(3-z)}
+    =\frac1{1-z/2}-\frac{2/3}{1-z/3}.
+ \]
+ 故 \(d_k=2^{-k}-(2/3)3^{-k}\)。将 \(k=r,r+3,\ldots\) 的密度相加，得到 \(8/(7\cdot2^r)-9/(13\cdot3^r)\)。按 \(r=0,1,2\) 的次序，答案是 \(41/91,31/91,19/91\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:mean-vanishing-local-factor}
+ 设 \(f\) 是 \(1\)-有界复值乘法函数，且 \(\sum_p|1-f(p)|/p<\infty\)。证明 \(M(f)=0\) 当且仅当对每个 \(j\ge1\) 都有 \(f(2^j)=-1\)。
+\end{exercise}
+\begin{solution}
+ 用式\eqref{n2:eq:mean-local-factor}的记号，有 \(\Re A_p(f)\ge (1-p^{-1})(1-\sum_{j\ge1}p^{-j})=1-2/p\)。故奇素数处的因子均非零。由\cref{n2:prop:mean-near-one}的证明，\(\sum_p|1-A_p(f)|<\infty\)。对充分大的 \(p\)，可取在 \(1\) 处为零的对数分支，且 \(|\log A_p(f)|\le2|1-A_p(f)|\)，因而奇素数处的乘积非零。于是 \(M(f)=0\) 恰好等价于 \(A_2(f)=0\)。该等式要求 \(\sum_{j\ge1}2^{-j}\Re f(2^j)=-1\)。左边是无穷多个不小于 \(-1\) 的数的加权平均，每个权重都严格为正，故每一项的实部都等于 \(-1\)。再用 \(|f(2^j)|\le1\) 得 \(f(2^j)=-1\)。反过来这些取值使 \(A_2(f)=0\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:mean-powerful-count}
+ 设 \(P(x)\) 表示不超过 \(x\) 且每个素因子都至少出现两次的正整数个数。先用均值判据证明 \(P(x)=o(x)\)，再证明 \(P(x)\asymp \sqrt x\)。
+\end{exercise}
+\begin{solution}
+ 该集合的示性函数取值于 \([0,1]\)，是乘法函数且在每个素数处为零。由于 \(\sum_p1/p=\infty\)，\cref{n2:thm:mean-nonnegative}给出零密度。对较精确的估计，将每个符合条件的整数唯一写成 \(a^2b^3\)，其中 \(a,b\) 都是正整数，且 \(b\) 无平方。具体地，每个奇指数至少为 \(3\)，将相应素数放入 \(b\) 并从指数中减去 \(3\)，余下指数均为非负偶数，唯一确定 \(a\)。固定 \(b\) 后至多有 \(\sqrt{x/b^3}\) 种 \(a\)，故 \(P(x)\le\sqrt x\sum_{b\ge1}b^{-3/2}\)。所有正平方数都满足条件，于是 \(P(x)\ge\lfloor\sqrt x\rfloor\)，得到所需阶数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:mean-totient-twisted}
+ 对固定的实数 \(t\) 和 \(x\ge2\)，证明
+ \[
+  \sum_{n\le x}\frac{\varphi(n)}n\,n^{it}
+   =\frac{x^{1+it}}{(1+it)\zeta(2)}+O_t\bigl((\log(2x))^2\bigr).
+ \]
+ 当 \(t\ne0\) 时，左边除以 \(x\) 后的聚点组成什么集合？
+\end{exercise}
+\begin{solution}
+ 由 \(\varphi(n)/n=\prod_{p\mid n}(1-1/p)=\sum_{d\mid n}\mu(d)/d\)，原和等于
+ \(\sum_{d\le x}\mu(d)d^{it-1}\sum_{m\le x/d}m^{it}\)。
+ 用\cref{n2:prop:mean-archimedean-twist}估计内和。当 \(1\le x/d<2\) 时，内和仅含一项，误差仍为 \(O_t(1)\)。于是原和等于
+ \[
+   \frac{x^{1+it}}{1+it}\sum_{d\le x}\frac{\mu(d)}{d^2}
+     +O_t\!\left(\sum_{d\le x}\frac{1+\log(x/d)}d\right).
+ \]
+ 将误差中的 \(\log(x/d)\) 用 \(\log x\) 控制，再对 \(1/d\) 求和，得 \(O_t((\log(2x))^2)\)。主项中的和可补成 \(1/\zeta(2)\)。因为 \(\sum_{d>x}d^{-2}\ll1/x\)，补入的尾项乘以 \(x^{1+it}/(1+it)\) 后仍是 \(O(1)\)。
+
+ 最后除以 \(x\)，误差趋于零，而 \(t\ne0\) 时 \(x^{it}\) 随 \(\log x\) 增大反复走遍单位圆。因此聚点组成以原点为圆心、半径为 \(1/(\zeta(2)\sqrt{1+t^2})\) 的圆周。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sd-fixed-prime-count}
+ 固定正整数 \(k\)。利用 \(z^{\omega(n)}\) 的一致渐近式证明
+ \[
+   \#\{n\le x:\omega(n)=k\}
+     \sim\frac{x}{\log x}\frac{(\log\log x)^{k-1}}{(k-1)!}.
+ \]
+\end{exercise}
+\begin{solution}
+ 记 \(L=\log x,\ \ell=\log L,\ \Phi(z)=G_z(1)/\Gamma(z)\)，其中 \(G_z\) 如式\eqref{n2:eq:sd-omega-factor}。在 \(z=0\) 附近，每个 Euler 因子关于 \(z\) 全纯，且一致为 \(1+O(p^{-2})\)，所以乘积全纯。代入 \(z=0\) 得 \(G_0(1)=1\)，又 \(1/\Gamma(z)=z/\Gamma(1+z)=z+O(z^2)\)。故 \(\Phi(z)=z+O(z^2)\)。
+
+ 在式\eqref{n2:eq:sd-sharp-sum}中取 \(K=\{z:|z|\le1\}\)、\(N=1\)，首项为 \((x/L)e^{\ell z}\Phi(z)\)。左边的部分和是 \(z\) 的多项式，减去首项所得的误差在 \(z=0\) 附近全纯。对充分大的 \(x\)，圆 \(|z|=1/\ell\) 包含在 \(K\) 中，圆上误差一致为 \(O(x/L^2)\)，因为 \(L^{\Re z}\le e\)。由 Cauchy 系数公式，误差对 \(z^k\) 系数的贡献至多为 \(O(x\ell^k/L^2)\)。左边 \(z^k\) 的系数正是所求个数。右边 \(e^{\ell z}\Phi(z)\) 的 \(z^k\) 系数是关于 \(\ell\) 的多项式，其最高项为 \(\ell^{k-1}/(k-1)!\)，这是把 \(\Phi\) 的一次项与指数级数的 \(k-1\) 次项相乘所得。因 \(\ell/L\to0\)，误差相对主项趋于零，\(k=1\) 时也成立。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sd-half-divisor}
+ 在 \(\Re s>1\) 上将 \(\zeta(s)^{1/2}\) 展开为 \(\sum_{n\ge1}d_{1/2}(n)n^{-s}\)，取在实轴上为正的分支。求 \(d_{1/2}(4)\)，判定它是否等于 \(2^{-\omega(4)}\)，并求 \(\sum_{n\le x}d_{1/2}(n)\) 的前两个渐近项。
+\end{exercise}
+\begin{solution}
+ 在每个素数处展开 \((1-u)^{-1/2}\)，得到
+ \(d_{1/2}(p^j)=\binom{2j}{j}/4^j\)。这些系数介于 \(0\) 与 \(1\) 之间，按乘法性延拓便有 \(|d_{1/2}(n)|\le1\)。在 \(4\) 处，两个权重分别是 \(3/8\) 和 \(1/2\)。现取 \(z=1/2,\ G_z=1\)，由式\eqref{n2:eq:sd-first-coefficients}得 \(c_0=1,\ c_1=\gamma/2-1\)。利用 \(\Gamma(-1/2)=-2\sqrt\pi\)，式\eqref{n2:eq:sd-sharp-sum}给出
+ \[
+   \sum_{n\le x}d_{1/2}(n)
+    =\frac{x}{\sqrt{\pi\log x}}
+     +\frac{(1-\gamma/2)x}{2\sqrt\pi\,(\log x)^{3/2}}
+     +O\!\left(\frac{x}{(\log x)^{5/2}}\right).
+ \]
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sd-omega-mod-four}
+ 对 \(r=0,1,2,3\)，证明 \(\omega(n)\equiv r\bmod4\) 的整数各占自然密度 \(1/4\)。进一步求出在 \(x/\log x\) 尺度上随 \(x\) 振荡的修正项。
+\end{exercise}
+\begin{solution}
+ 写 \(S_z(x)=\sum_{n\le x}z^{\omega(n)}\)。四次单位根的正交关系给出计数
+ \(\frac14\sum_{j=0}^3i^{-jr}S_{i^j}(x)\)。其中 \(S_1(x)=\lfloor x\rfloor\)；对 \(z=-1\)，因子 \(1/\Gamma(-1)\) 为零，式\eqref{n2:eq:sd-sharp-sum}取 \(N=1\) 给出 \(S_{-1}(x)=O(x/(\log x)^3)\)。其余两项共轭。令 \(A=G_i(1)/\Gamma(i)\)，其中 \(G_i\) 取式\eqref{n2:eq:sd-omega-factor}的乘积。于是所求计数为
+ \[
+  \frac x4+
+  \frac{x}{2\log x}\Re\!\left(i^{-r}A e^{i\log\log x}\right)
+        +O\!\left(\frac{x}{(\log x)^2}\right).
+ \]
+ 各局部因子非零（\(p-1+i\ne0\)），与 \(1\) 的差又绝对可和，故 \(G_i(1)\ne0\)；\(\Gamma(i)\) 也有限且非零。因此第二项确有振荡。将等式除以 \(x\)，即得四个自然密度。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:halasz-compare-omega}
+ 设 \(f(n)=(2/3)^{\omega(n)}\)。求式\eqref{n2:eq:halasz-frequency-minimum}中的极小值，分别用 Halász 均值定理和 Selberg--Delange 渐近公式估计 \(\sum_{n\le x}f(n)\)。两种估计的精度相差多少？
+\end{exercise}
+\begin{solution}
+ 对每个 \(p\)，有 \(1-\Re(f(p)p^{-it})=1-\tfrac23\cos(t\log p)\ge1/3\)。取 \(t=0\) 时所有素数同时取等号，故 \(M=\tfrac13\sum_{p\le x}1/p=\tfrac13\log\log x+O(1)\)。在式\eqref{n2:eq:halasz-standard-bound}中取 \(T=\log x\)，得到部分和为 \(O(x(1+\log\log x)/(\log x)^{1/3})\)。另一方面，取 \(z=2/3\) 和 \(N=1\)，式\eqref{n2:eq:sd-sharp-sum}给出
+ \[
+  \sum_{n\le x}f(n)
+   =\frac{G_{2/3}(1)}{\Gamma(2/3)}
+     \frac{x}{(\log x)^{1/3}}+O\!\left(\frac{x}{(\log x)^{4/3}}\right).
+ \]
+ 式\eqref{n2:eq:sd-omega-factor}中的局部因子都为正且与 \(1\) 的差绝对可和，故首项常数为正。两种方法得到同一对数幂，Halász 上界多出一个 \(1+\log\log x\) 因子；利用解析分解还能确定首项系数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:halasz-frequency-uniqueness}
+ 设 \(u\ne t\) 为固定实数。证明
+ \[
+   \mathbb D(n^{it},n^{iu};x)^2=\log\log x+O_{t-u}(1).
+ \]
+ 推出对同一个 \(1\)-有界乘法函数 \(f\)，至多有一个固定频率 \(t\) 可使 \(\mathbb D(f,n^{it};x)\) 随 \(x\to\infty\) 保持有界。
+\end{exercise}
+\begin{solution}
+ 置 \(v=t-u\ne0\)。距离的平方等于 \(\sum_{p\le x}1/p-\Re\sum_{p\le x}p^{-1+iv}\)。第一项由\cref{n2:prop:pnt-reciprocal-sum}等于 \(\log\log x+O(1)\)。为估计第二项，记 \(\theta(y)=\sum_{p\le y}\log p=y+E(y)\)。由\cref{n2:thm:zeta-classical-pnt-error}，\(E(y)\ll ye^{-c\sqrt{\log y}}\)。令 \(g(y)=y^{-1+iv}/\log y\)。以 \(\theta(2^-)=0\) 为起点作部分求和，再代入 \(\theta(y)=y+E(y)\)，得
+ \[
+   \sum_{p\le x}p^{-1+iv}
+    =\int_2^x g(y)\,\mathrm dy+2g(2)+E(x)g(x)
+       -\int_2^x E(y)g'(y)\,\mathrm dy .
+ \]
+ 两个端点项都有界。因 \(g'(y)=O_v(1/(y^2\log y))\)，最后一个积分的模为 \(O_v(1)\)，这里用到 \(\int_2^\infty e^{-c\sqrt{\log y}}\,\mathrm dy/(y\log y)<\infty\)。主积分换元 \(w=\log y\) 后为 \(\int_{\log2}^{\log x}e^{ivw}\,\mathrm dw/w\)，对 \(e^{ivw}\) 取原函数再分部积分，即知它对 \(x\) 有界。代回距离公式得第一式。若两个不同频率到 \(f\) 的距离都有界，三角不等式将使它们彼此的距离也有界，与第一式矛盾。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sparse-block-log-density}
+ 对 \(j\ge1\) 令 \(R_j=2^{2^j}\)，将各区间 \([R_j,2R_j)\) 中的正整数合成集合 \(E\)。证明 \(E\) 的对数密度为零，而它的自然密度不存在。
+\end{exercise}
+\begin{solution}
+ 每一块恰有 \(R_j\) 个整数，所贡献的倒数之和至多为 \(R_j/R_j=1\)。截至 \(N\)，只有满足 \(2^j\le\log_2 N\) 的块可能出现。因此当 \(N\to\infty\) 时，
+ \[
+  \frac1{\mathcal H_N}\sum_{\substack{n\le N\\n\in E}}\frac1n
+  \ll \frac{1+\log\log N}{\log N}\longrightarrow0 .
+ \]
+ 要计算自然密度，比较同一块首尾的计数。对 \(j\ge2\)，在 \(R_j-1\) 处，先前所有块的总长度至多为 \((j-1)R_{j-1}\)。由于 \(R_j=R_{j-1}^2\)，此前的计数为 \(o(R_j)\)。到 \(2R_j-1\) 处恰好又添了 \(R_j\) 个整数。因此，计数比例在 \(R_j-1\) 处趋于 \(0\)，在 \(2R_j-1\) 处却趋于 \(1/2\)。两个子序列的极限不同，自然密度不存在。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:logarithmic-window-second-moment}
+ 固定正整数 \(H\)，令 \(B_H(n)=H^{-1}\sum_{j=1}^H\lambda(n+j)\)。用对数二点定理求 \(|B_H(n)|^2\) 的对数平均，并给出 \(|B_H(n)|\ge\eta\) 的起点集合的对数上密度界，其中 \(\eta>0\)。
+\end{exercise}
+\begin{solution}
+ 展开平方，对角项 \(\lambda(n+j)^2=1\) 恰有 \(H\) 个。对每一对 \(1\le i<j\le H\)，在式\eqref{n2:eq:log-two-point-window}中取 \(x=W(x)=N\) 及移位 \(i,j\)。添回 \(n=1\) 的一项，再以 \(\mathcal H_N=\log N+O(1)\) 归一化，仍得到零极限。因 \(H\) 固定，非对角项只有有限个，故
+ \[
+  \lim_{N\to\infty}\frac1{\mathcal H_N}\sum_{n\le N}\frac{|B_H(n)|^2}{n}
+  =\frac{H}{H^2}=\frac1H .
+ \]
+ 在集合 \(E_{H,\eta}=\{n:|B_H(n)|\ge\eta\}\) 上有 \(|B_H(n)|^2\ge\eta^2\)。对示性函数用 Chebyshev 不等式，即按权 \(1/n\) 对 \(\boldsymbol{1}_{E_{H,\eta}}(n)\le |B_H(n)|^2/\eta^2\) 求和，得到
+ \[
+  \limsup_{N\to\infty}\frac1{\mathcal H_N}
+       \sum_{\substack{n\le N\\n\in E_{H,\eta}}}\frac1n
+  \le \min\!\left\{1,\frac1{H\eta^2}\right\}.
+ \]
+ 对固定的 \(\eta\)，这个上界随 \(H\to\infty\) 趋于零。这里先对每个固定的 \(H\) 取了关于 \(N\) 的上极限。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:four-sign-dependence}
+ 构造四个取值于 \(\{-1,1\}\) 的随机变量，使任取至多三个，其联合分布都是均匀分布，而四个变量的乘积恒等于 \(1\)。据此说明仅知道一、二、三阶符号分布时，能否确定四阶相关。
+\end{exercise}
+\begin{solution}
+ 等概率选取 \((u,v,w)\in\{-1,1\}^3\)，取四个变量为 \(u,v,w,uvw\)。它们的乘积为 \(u^2v^2w^2=1\)。八个可能的四元组正好是坐标积为 \(1\) 的全体四元组，每个的概率为 \(1/8\)。任意指定 \(k\) 个坐标的符号，其中 \(1\le k\le3\)，余下坐标中可以任取 \(3-k\) 个，最后一个由乘积确定。因此每种指定的符号模式都有 \(2^{3-k}\) 种补法，概率为 \(2^{-k}\)。若改取四个相互独立的均匀符号，同样得到这些低阶分布，四个变量乘积的期望却是四个零均值之积，即 \(0\)。故低阶分布不能确定四阶相关。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:adjacent-squarefree-signs}
+ 求使 \(n,n+1\) 同时无平方的正整数 \(n\) 的自然密度。在这批整数中，按照 \(\mu(n),\mu(n+1)\) 同号或异号分成两类。利用式\eqref{n2:eq:ordinary-binary-moebius}求各类在全体正整数中的自然密度。
+\end{exercise}
+\begin{solution}
+ 先只筛去 \(p\le y\) 的素数平方，取 \(y\ge2\) 固定。对每个这样的 \(p\)，模 \(p^2\) 恰有两个禁类 \(0,-1\)。由中国剩余定理，在一个长度为 \(\prod_{p\le y}p^2\) 的完整周期内，允许类所占的比例为
+ \[
+  P_y=\prod_{p\le y}\left(1-\frac2{p^2}\right).
+ \]
+ 因此截至 \(N\) 的允许数是 \(NP_y+O_y(1)\)。若其中还有 \(n\) 不合要求，则某个 \(y<p\le\sqrt{N+1}\) 的平方整除 \(n\) 或 \(n+1\)。对于每个 \(p\)，两个禁类中至多各有 \(N/p^2+1\) 个整数。因此这一步还要排除的整数至多有
+ \[
+  2N\sum_{m>y}m^{-2}+2\sqrt{N+1}.
+ \]
+ 先令 \(N\to\infty\)，再令 \(y\to\infty\)，得到同时无平方的密度 \(P=\prod_p(1-2/p^2)\)。该乘积为正，因为每个因子为正，且 \(\sum_p|\log(1-2/p^2)|<\infty\)。
+
+ 记 \(v(n)=\mu(n)\mu(n+1)\)。若两数同时无平方，\(v(n)\) 是表示同号或异号的 \(1\) 或 \(-1\)，其余情形取零。因此同号、异号两集合的示性函数分别为 \((v(n)^2+v(n))/2\) 和 \((v(n)^2-v(n))/2\)。前面已算出平方项的均值为 \(P\)。在式\eqref{n2:eq:ordinary-binary-moebius}中取 \(\varepsilon=1/2\) 并除以 \(N\)，可知 \(v(n)\) 的普通均值为零。两集合所求的密度遂各为 \(P/2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:mobius-liouville-dynamical-equivalence}
+ 证明在\cref{n2:conj:sarnak-orthogonality}中把 \(\mu\) 换成 \(\lambda\) 后，所得命题与原猜想等价。
+\end{exercise}
+\begin{solution}
+ 先验证对任意正整数 \(r\)，\(T^r\) 仍有零拓扑熵。沿用\secref{n2:sec:1104}中分离点数的记号，并用下标注明所取映射。若两个点在 \(T^r\) 的前 \(M\) 步中有一步相距大于 \(\delta\)，对应的 \(T\) 的迭代次数是 \(rj<rM\)。故 \(s_{T^r}(M,\delta)\le s_T(rM,\delta)\)。取对数再除以 \(M\)，右边为 \(r\) 乘以 \(\log s_T(rM,\delta)/(rM)\)，它趋于零。又 \(T^r\) 是同胚，可以对系统 \((Y,T^r)\) 使用题中假设。
+
+ 由\cref{n2:prop:liouville-moebius-means}及 Möbius 反演，有
+ \[
+  \lambda(n)=\sum_{d^2\mid n}\mu(n/d^2),\qquad
+  \mu(n)=\sum_{d^2\mid n}\mu(d)\lambda(n/d^2).
+ \]
+ 为核验第二式，把第一式代入其右端。按 \(r=de\) 合并后得到
+ \(\sum_{r^2\mid n}\mu(n/r^2)\sum_{d\mid r}\mu(d)\)，只有 \(r=1\) 留下，所得正是 \(\mu(n)\)。
+
+ 两个方向可用同一估计。设要推出正交性的函数是 \(v\)，已知正交性的是 \(u\)。由上面两式之一写成 \(v(n)=\sum_{d^2\mid n}c(d)u(n/d^2)\)，其中 \(c(d)=1\) 或 \(c(d)=\mu(d)\)。于是
+ \[
+  \frac1N\sum_{n\le N}v(n)F(T^ny)
+   =\sum_{d\le\sqrt N}\frac{c(d)}N
+      \sum_{m\le N/d^2}u(m)F\bigl((T^{d^2})^m y\bigr).
+ \]
+ 固定 \(d\) 时，内和除以 \(\lfloor N/d^2\rfloor\) 后趋于零，因可将关于 \(u\) 的命题用于 \(T^{d^2}\)。对固定的 \(D\)，外和中 \(d\le D\) 的有限项因此都趋于零。其余各项的绝对值之和至多为 \(\|F\|_\infty\sum_{d>D}d^{-2}\)，与 \(N\) 无关。令 \(D\to\infty\) 即得关于 \(v\) 的命题。两个方向所用的假设都是对全体零拓扑熵系统的正交性。
+\end{solution}

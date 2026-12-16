@@ -1,0 +1,185 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1879 行。
+
+\chapter{筛法的上界与下界}
+\label{n2:ch:15}
+\BookChapterNumber{n2:ch:15}
+
+\begin{chapterabstract}
+ 若 \(n,n+2\) 都是素数且不小于筛限 \(z\)，它们的乘积就没有小于 \(z\) 的素因子。本章从模素数的禁类出发，估计筛后留下多少候选者。Selberg 筛先用一个约数和的平方逐点控制筛余示性函数，再加权求和，使主项中的二次型取到最小。应用于区间中的整数，就得到对区间起点一致的素数计数上界。把筛素数分块并在各块截断容斥，则可同时得到上下界。应用于 \(n(n+2)\)，下界给出大量几乎素数对，上界则足以证明双生素数的倒数和收敛。最后用 Liouville 权说明，整除计数为何难以识别素因子总数的奇偶。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+  \item 从模素数的禁类写出无平方模数的密度和余项，检查一组线性式是否可容许。
+  \item 用约数反演把 Selberg 二次型化为平方和，计算最优权及其所用的模数范围。
+  \item 构造组合筛的上下界权，利用各块的密度乘积选择筛限 \(z\) 与筛级 \(D\)。
+  \item 从筛后的计数导出几乎素数对的下界与双生素数对的上界，用奇偶模型检验推理的适用范围。
+ \end{itemize}
+\end{learninggoals}
+
+\hyperref[n2:guide:03]{第三编导读}用 \(2,3,5\) 筛选相差 \(2\) 的一对整数 \(n,n+2\)。在模 \(30\) 的一个完整周期内，可以逐个检查哪些剩余类还有可能同时给出素数。换成任意区间，怎样估计通过筛选的整数个数？能否由此限制 \(n\) 和 \(n+2\) 的素因子总数？
+
+\ProseParagraphBreak
+
+要使 \(n\) 和 \(n+2\) 都大于 \(5\) 且都是素数，\(n\) 必须是奇数，不能落在模 \(3\) 的 \(0,1\) 两类，也不能落在模 \(5\) 的 \(0,3\) 两类。模 \(30\) 的三十个类中，只剩下 \(11,17,29\) 三个。因此每经过三十个连续整数，只有这三个剩余类可能给出两项都大于 \(5\) 的双生素数。例如 \(17,19\) 都是素数。将 \(17\) 换成 \(17+30=47\)，数对 \(47,49\) 仍能通过这三项检查，然而 \(49=7^2\)。
+
+\ProseParagraphBreak
+
+若再用 \(7\) 筛选，合并这些条件就要考察模 \(210\) 的剩余类。筛选的素数越多，合并后的模数就越大。一旦完整周期比要考察的区间长得多，就很难从一个周期内的比例推断区间内的实际计数。另一方面，区间中满足少数几条整除条件的整数往往比较好数。下面要挑出一批这样的计数，组合起来求通过全部筛选的整数个数的上下界。
+
+\input{Part03/Chapter15/Section1501}
+\input{Part03/Chapter15/Section1502}
+\input{Part03/Chapter15/Section1503}
+\input{Part03/Chapter15/Section1504}
+
+\begin{chaptersummary}
+ 若一个整数同时被几个筛素数整除，直接把每个素数筛掉的整数个数相加，就会重复计数。完整容斥用无平方整数 \(d\) 记录这些交集，主项为 \(XV(z)\)，余项却涉及 \(P(z)\) 的所有约数。对非负权数列，Selberg 筛先将截到 \(d\le\xi\) 的约数和平方，得到筛余量的上界。选取系数使二次型达到最小值后，主项为 \(X/G_z(\xi)\)，只需控制模数不超过 \(\xi^2\) 的余项。组合筛则分块截断容斥，按各项的符号选取后面各块的上界或下界。固定筛维数条件中的 \(\kappa,K\)，当 \(\log D/\log z\) 足够大时，所得上下界的主项都接近 \(XV(z)\)。
+
+ \ProseParagraphBreak
+
+ 对于 \(n(n+2)\)，模 \(2\) 只禁一个类，模每个奇素数禁两个类，筛后的密度乘积与 \((\log z)^{-2}\) 同阶。取 \(z=x^{1/(2s)}\)，其中 \(s\) 是充分大的固定整数。若 \(1\le n\le x\) 且 \(n(n+2)\) 通过筛选，则每个素因子都至少为 \(z\)。由 \(z^{\Omega(n)+\Omega(n+2)}\le x(x+2)\)，当 \(x\) 充分大时，按重数计的素因子总数至多为 \(4s\)。筛余的下界由此给出差为二的几乎素数对，上界则可用来证明双生素数的倒数和收敛。
+
+ \ProseParagraphBreak
+
+ 在 \(1\le n\le x\) 上分别取权 \(1+\lambda(n)\) 与 \(1-\lambda(n)\)。两组权在整除计数中有相同的主项 \(x/d\)，对每个固定的 \(0<\delta<1\)，在 \(d\le x^{1-\delta}\) 的范围内又满足同一个总余项上界。取筛限 \(z=\sqrt x+1\) 后，第一组中只有 \(1\) 带正权，第二组中只有不小于 \(z\) 的素数带正权。单凭共同的主项与总余项上界，无法区分这两种情形。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:sieve-first-moment}
+ 某个有 \(N\) 个元素的集合中，要筛去两个子集，其大小分别为 \(a,b\)。只给定 \(N,a,b\)，求筛后元素个数的最佳上下界。若从 \(1,\ldots,30\) 中筛去所有 \(2\) 的倍数和所有 \(3\) 的倍数，实际还剩多少个整数？
+\end{exercise}
+\begin{solution}
+ 记两个子集的交集大小为 \(t\)。并集至多含 \(N\) 项，故 \(\max(0,a+b-N)\le t\le\min(a,b)\)。筛后恰有 \(N-a-b+t\) 项，范围是
+ \[
+    \max(0,N-a-b)\ \le\ N-a-b+t\ \le\ N-\max(a,b).
+ \]
+ 让较小集合包含于较大集合，得到上端。若 \(a+b\le N\)，取两集合不交即得下端；若 \(a+b>N\)，取其并集为全集，使交集恰有 \(a+b-N\) 项即可。在整数例中 \(a=15,b=10,t=5\)，筛后是 \(30-15-10+5=10\) 项。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-least-prime}
+ 对有限支集的非负权 \(\mathcal A=(a_n)\)，令 \(\mathcal A_p=(a_{pm})_{m\ge1}\)。若 \(2\le w\le z\)，证明
+ \[
+  S(\mathcal A,z)=S(\mathcal A,w)-
+       \sum_{\substack{w\le p<z\\p\in\mathcal P}}S(\mathcal A_p,p).
+ \]
+ 对 \(1\le n\le30\) 的单位权、全体素数和 \(w=3,z=6\) 核算此式。
+\end{exercise}
+\begin{solution}
+ 在通过 \(w\) 处筛选却未通过 \(z\) 处筛选的 \(n\) 中，选出整除 \(n\) 的最小筛素数 \(p\)。它属于 \([w,z)\)，而 \(n=pm\) 中的 \(m\) 满足 \((m,P(p))=1\)。反之每个这样的 \(m\) 给出归在 \(p\) 这一类的 \(n\)，即使 \(p^2\mid n\) 仍然只归类一次。按这个互不相交的划分求和即得所求。例中 \(S(\mathcal A,3)=15\)，归在 \(3\) 的是 \(3,9,15,21,27\)，归在 \(5\) 的是 \(5,25\)，所以 \(S(\mathcal A,6)=15-5-2=8\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-triples}
+ 判断三元组 \((n,n+2,n+4)\) 和 \((n,n+2,n+6)\) 是否对所有素数可容许。求使 \((n(n+2)(n+6),30)=1\) 的全部剩余类 \(n\bmod30\)。
+\end{exercise}
+\begin{solution}
+ 第一组在模 \(3\) 下总有一项为零，因为 \(0,2,4\) 遍历模 \(3\) 的三个类。第二组在模 \(2\) 下只禁 \(0\)，在模 \(3\) 下只禁 \(0,1\)，对 \(p\ge5\) 至多禁三个类，故处处可容许。模 \(5\) 的禁类为 \(0,3,4\)，允许 \(1,2\)。先合并模 \(2,3\) 的条件得到 \(n\equiv5\bmod6\)，再从 \(5,11,17,23,29\) 中保留模 \(5\) 余 \(1,2\) 的数，所得为 \(11,17\bmod30\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-singular-product}
+ 设 \(V_1(z),V_2(z)\) 分别为 \(n\) 和 \(n(n+2)\) 对全体素数的筛密度乘积。证明 \(V_2(z)/V_1(z)^2\) 有正极限，并写成收敛的素数乘积。
+\end{exercise}
+\begin{solution}
+ 对 \(z>2\)，\(p=2\) 的比值为 \((1/2)/(1/2)^2=2\)。在奇素数处，将 \((1-2/p)/(1-1/p)^2\) 通分，得到
+ \[
+ \frac{V_2(z)}{V_1(z)^2}
+    =2\prod_{2<p<z}\left(1-\frac1{(p-1)^2}\right).
+ \]
+ 每个因子为正，且 \(0\le1/(p-1)^2\le1/4\)。在 \(0\le t\le1/4\) 上有 \(|\log(1-t)|\le 2t\)。由 \(\sum_{p>2}(p-1)^{-2}<\infty\)，乘积的对数收敛于实数。因此所求极限即右端取遍奇素数所得的正数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-full-selberg}
+ 在 Selberg 权公式中取 \(\xi\ge P(z)\)。证明对所有 \(d\mid P(z)\)，即使某些 \(g(p)=0\)，公式仍给出 \(\lambda_d=\mu(d)\)。求此时每个 \(n\) 上的平方权。
+\end{exercise}
+\begin{solution}
+ 所有约数都在截断以内。对 \(d\mid P(z)\)，每个与 \(d\) 互素且整除 \(P(z)\) 的 \(m\) 都满足 \(m\le P(z)/d\le\xi/d\)。于是 \(G_z(\xi)=\prod_{p\mid P(z)}(1+h(p))\)，而 \(G_z(\xi/d;d)\) 是删去 \(p\mid d\) 诸因子的乘积。因 \(1+h(p)=1/(1-g(p))\)，\cref{n2:prop:selberg-optimal-weights}给出的乘积恰好约尽，得到 \(\lambda_d=\mu(d)\)。故在 \(n\) 上的平方权为 \(\big(\sum_{d\mid(n,P(z))}\mu(d)\big)^2=\mathbf1_{(n,P(z))=1}\)。推导中无须除以 \(g(p)\)，故某些 \(g(p)=0\) 时结论仍然成立。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-quadratic-marginal}
+ 取 \(P(z)=pq\)，其中 \(p<q\) 是素数，\(q\le\xi<pq\)。令 \(g(p)=a,\ g(q)=b\)，其中 \(0<a,b<1\)。直接对 \(\lambda_p,\lambda_q\) 求极小，证明最优权为
+ \[
+    \lambda_p=-\frac{1-b}{1-ab},\qquad
+    \lambda_q=-\frac{1-a}{1-ab}.
+ \]
+ 当 \(a=0\)、\(0<b<1\) 时，哪些系数仍然唯一确定？
+\end{exercise}
+\begin{solution}
+ 写 \(u=\lambda_p,v=\lambda_q\)，且 \(\lambda_1=1\)。因为 \(\xi<pq\)，带权约数只有 \(1,p,q\)。在二次型中，\(p,q\) 的最小公倍数为 \(pq\)，对应 \(g(pq)=ab\)。将三种约数组成的有序对逐项代入，得到
+ \[
+   1+2au+2bv+au^2+bv^2+2abuv .
+ \]
+ 令对 \(u,v\) 的偏导数都为零，分别除以 \(2a,2b\)，得到 \(1+u+bv=0,\ 1+v+au=0\)。由第二式得 \(v=-1-au\)，代入第一式得到 \(1-b+(1-ab)u=0\)，即得 \(u=-(1-b)/(1-ab)\)。代回第二式，得 \(v=-(1-a)/(1-ab)\)。二次部分的首个主子式为 \(a>0\)，行列式为 \(ab(1-ab)>0\)，所以此驻点是唯一极小点。
+
+ 若 \(a=0\)，二次型化为 \(1-b+b(1+v)^2\)。除了规定的 \(\lambda_1=1\)，只有 \(v=-1\) 仍被极小条件唯一确定，\(u\) 可任取。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-progression}
+ 设 \(M\ge0,\ Y\ge q\ge1\) 为整数，\((a,q)=1\)。证明有绝对隐常数使
+ \[
+   \#\{p\ \text{为素数}:M<p\le M+Y,\ p\equiv a\bmod q\}
+       \ll\frac{Y}{\varphi(q)\log(2Y/q)} .
+ \]
+\end{exercise}
+\begin{solution}
+ 区间内与 \(a\) 模 \(q\) 同余的整数成等差数列，项数 \(N\) 是 \(Y/q\) 的上取整或下取整。略去 \(p\mid q\) 的筛素数，因为该数列每项均与 \(q\) 互素。若 \((d,q)=1\)，公差 \(q\) 在模 \(d\) 下可逆，故每连续 \(d\) 项中恰有一项被 \(d\) 整除，从而 \(A_d=N/d+O(1)\)。取 \(\xi=N^{1/4}, z=2\xi\)。按不同素因子之积对整数分类，如\cref{n2:cor:selberg-interval-primes}的证明，有 \(G_z(\xi)\ge\sum_{n\le\xi,(n,q)=1}1/n\)。
+
+ 把每个 \(m\le\xi\) 唯一写成 \(kn\)，其中 \(k\) 的所有素因子都整除 \(q\)，而 \((n,q)=1\)。将 \(k\) 的范围放宽，得到
+ \[
+  \sum_{m\le\xi}\frac1m
+    \le \prod_{p\mid q}(1-1/p)^{-1}
+          \sum_{\substack{n\le\xi\\(n,q)=1}}\frac1n
+    \le \frac q{\varphi(q)}G_z(\xi).
+ \]
+ 对 \(N\ge2\)，左边至少为 \(\log\xi=\tfrac14\log N\)。所以 \(N/G_z(\xi)\ll Nq/(\varphi(q)\log(2N))\)。Selberg 平方展开中的有序对至多有 \(\lfloor\xi\rfloor^2\) 个，故总余项为 \(O(\sqrt N)\)。另计小于 \(z\) 的素数至多 \(z\) 个。因 \(z\ll\sqrt N\) 且 \(q/\varphi(q)\ge1\)，这两项都由 \(O\big(Nq/(\varphi(q)\log(2N))\big)\) 控制。\(N\asymp Y/q\)，故 \(\log(2N)\asymp\log(2Y/q)\)，得到所求上界。若 \(N=1\)，则 \(1\le Y/q<2\)，且 \(Y/\varphi(q)\ge1\)，直接用上界 \(1\) 即可。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-geometric-blocks}
+ 在式\eqref{n2:eq:brun-dimension}的假设下，将组合筛的分块端点改为 \(z_j=z^{q^{-j}}\)，其中 \(q>1\)，每块最多取 \(k_j=2(m+j)\) 个素因子，\(m\ge1\) 为整数。求模数支集的一个上界，并说明每块容斥截断的相对误差在 \(k_j\) 增大时怎样衰减。
+\end{exercise}
+\begin{solution}
+ 若第 \(j\) 块的素数均小于 \(z_j\)，从中取出的因子对 \(\log d\) 的贡献至多为 \(2(m+j)q^{-j}\log z\)。用几何级数及其导数求和，得到
+ \[
+   d\le z^{\,2mq/(q-1)+2q/(q-1)^2}.
+ \]
+ 末块的左端截在 \(2\)，不增加对数端点之比。因此各块的局部乘积 \(V_j\) 均有 \(V_j^{-1}\le C=Kq^\kappa\)，且 \(\sum_{p\in\mathcal B_j}g(p)\le\log C\)。偶层截断与其前一个奇层截断的期望差是该块所有 \(k_j\) 个相异素数的密度乘积之和。在 \((\sum g(p))^{k_j}\) 中每个这样的乘积出现 \(k_j!\) 次，其余项非负，故除以 \(V_j\) 后误差至多为 \(C(\log C)^{k_j}/k_j!\)。当 \(\log C>0\) 时，\(k_j>\log C\) 后，继续增大 \(k_j\) 就使此界递减并趋于零。若 \(C=1\)，则误差为零。代回 \(q=2\) 就恢复正文的支集 \(d\le z^{4m+4}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-level-choice}
+ 在\cref{n2:thm:sieve-fundamental-lemma}中固定 \(\kappa,K\)，设 \(X\to\infty,\ D=X^\theta\)，\(\theta>0\) 固定。若在所取筛限 \(z\) 上有 \(R(D,z)\le C X/(\log X)^A\)，其中 \(A>\kappa,\ C>0\) 为固定常数，证明固定充分大的 \(s\) 且 \(z=D^{1/s}\) 时有 \(S(\mathcal A,z)\gg XV(z)\)。若改令 \(s\to\infty\) 且 \(z=D^{1/s}\ge2\)，还能得到什么结论？
+\end{exercise}
+\begin{solution}
+ 在式~\eqref{n2:eq:sieve-dimension} 中取 \(w=2\)，得到 \(V(z)\ge K^{-1}(\log 2/\log z)^\kappa\)。在两种情形中，最终都有 \(\log z\le\theta\log X\)，从而
+ \[
+   \frac{R(D,z)}{XV(z)}\ll_{\theta,\kappa,K,C}(\log X)^{\kappa-A}=o(1).
+ \]
+ 若 \(s\) 固定得充分大，可令基本引理中的截断误差不超过 \(XV(z)/4\)。当 \(X\) 足够大，算术余项也不超过 \(XV(z)/4\)，于是 \(S\gg XV(z)\)。若 \(s\to\infty\)，相对截断误差也趋于零，便得 \(S(\mathcal A,z)\sim XV(z)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-finite-parity}
+ 给定 \(k\ge1\) 个不同素数，其乘积为 \(P\)。把 \(P\) 的正约数分成 \(\omega(n)\) 为偶数和为奇数的两组，各项权均为 \(1\)。证明每个真约数 \(d\mid P\) 在两组中的倍数一样多。若筛完这 \(k\) 个素数，两组中各剩多少个数？这与完整容斥公式怎样相容？
+\end{exercise}
+\begin{solution}
+ 对真约数 \(d\)，尚有 \(k-\omega(d)\ge1\) 个素数可以自由决定取舍。选定其中一个，交换其取与不取，便使 \(d\) 的倍数两两配对且奇偶性相反，故每组恰有 \(2^{k-\omega(d)-1}\) 个。所有素数都筛完后只有 \(1\) 留下，它在偶数组，故两组的计数是 \(1,0\)。两套完整容斥和中，只有 \(d=P\) 的数据不同。该处偶数组计数减奇数组计数为 \((-1)^k\)，再乘 \(\mu(P)=(-1)^k\) 恰给出差 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-rough-boundary}
+ 式~\eqref{n2:eq:sieve-parity-correlation} 用到了 \(z>x^{1/3}\)。若取 \(x=q^3,z=q\)，其中 \(q\) 为素数，求该式右端除了素数贡献之外的全部贡献。用 \(q=5\) 和集中在一个整数上的权检验。
+\end{exercise}
+\begin{solution}
+ 筛后每个素因子都不小于 \(q\)，而 \(n\le q^3\)，所以带重数的素因子总数至多为 \(3\)。若恰有三个，三者必须都等于 \(q\)。只有两个素因子的整数仍满足 \(\lambda(n)=1\)，在右端相减时贡献为零。所以除素数外，按重数计只有 \(q^3\) 的素因子个数为奇数。此时 \(\lambda(q^3)=-1\)，因而多出 \((1-\lambda(q^3))b_{q^3}=2b_{q^3}\)。取 \(q=5,\ b_{125}=1\) 且其余权为零，素数权之和为零，原式右端则等于 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sieve-fixed-gap}
+ 给定整数 \(h\ge1\)，令 \(\pi_{2h}(x)\) 表示满足 \(p\le x\) 且 \(p,p+2h\) 都是素数的整数 \(p\) 的个数。证明 \(\pi_{2h}(x)\ll_h x/(\log x)^2\)（\(x\ge3\)），再证明尾和
+ \[
+    \sum_{\substack{p>y\\p,\ p+2h\ \text{均为素数}}}
+       \left(\frac1p+\frac1{p+2h}\right)
+ \]
+ 在 \(y\to\infty\) 时为 \(O_h(1/\log y)\)。
+\end{exercise}
+\begin{solution}
+ 对 \(1\le n\le x\) 筛 \(n(n+2h)\)。当 \(p\mid2h\) 时两个根重合，其余素数处有两个不同的根。与 \(h=1\) 相比，仅有限个局部因子改变，各因子都为正，故维数条件以依赖于 \(h\) 的常数成立，且 \(V(z)\asymp_h(\log z)^{-2}\)。对无平方的 \(d\)，禁类数 \(\nu(d)\le2^{\omega(d)}\)，取 \(D=\sqrt x\)，仍有 \(R(D,z)\ll\sqrt x(1+\log x)\)。固定充分大的 \(s=s(h)\)，令 \(z=D^{1/s}\)。当 \(x\) 充分大时，基本引理给出 \(S\ll_h x/(\log x)^2\)，另计 \(p<z\) 的至多 \(z\) 对即可。增大隐常数，便得到对一切 \(x\ge3\) 成立的上界。
+
+ 对 \(y\ge3\)，在 \((2^j y,2^{j+1}y]\) 中，每对的倒数和至多为 \(2/(2^j y)\)。由第一问，该段全部贡献为 \(O_h((\log y+j\log2)^{-2})\)。对 \(j\ge0\) 求和，以首项加上从零到无穷的积分控制递减级数，得到所求尾和为 \(O_h(1/\log y)\)。
+\end{solution}

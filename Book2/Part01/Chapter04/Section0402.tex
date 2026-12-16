@@ -1,0 +1,159 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 4.2 \(\zeta\) 函数的函数方程
+% 纲要位置：数论计划纲要.md，第 1445 行。
+
+\section{\texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的函数方程}
+\label{n2:sec:0402}
+
+现在，除极点 \(s=1\) 外，\(\zeta\) 在整个复平面上都有了定义。例如，已知 \(\zeta(2)\) 是平方倒数的和，能否从它算出 \(\zeta(-1)\)？实数 \(2\) 与 \(-1\) 关于 \(1/2\) 对称，我们要找的是把一般的 \(s\) 与 \(1-s\) 联系起来的公式。
+
+\ProseParagraphBreak
+
+从高斯函数在整数格上的求和出发，是因为它既能通过 Mellin 积分产生 \(\zeta(s)\)，又能通过 Poisson 求和把高斯权的参数 \(t\) 换成 \(1/t\)。在 \(t=1\) 处分割 Mellin 积分后，可以把 \(0<t<1\) 的积分也写到 \(t>1\) 上。Poisson 求和带来的 \(t^{-1/2}\) 与换元结合，便会使指数中的 \(s\) 变成 \(1-s\)。
+
+% 纲要位置：数论计划纲要.md，第 1447 行。
+\subsection{\texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 函数的变换公式}
+\label{n2:subsec:0402:01}
+
+沿用\subsecref{n2:subsec:0202:05}的记号，把 \(\Theta_{\mathbb Z}(t)\) 简写为
+\[
+    \theta(t)=\sum_{n\in\mathbb Z} e^{-\pi n^2 t}\qquad(t>0).
+\]
+在 Fourier 核 \(e^{-2\pi i x v}\) 下，\(x\mapsto e^{-\pi t x^2}\) 的变换为 \(v\mapsto t^{-1/2}e^{-\pi v^2/t}\)（\cref{n2:lem:fourier-gaussian}）。整数格的对偶格仍为 \(\mathbb Z\)，基本区间长度为 \(1\)，故式\eqref{n2:eq:lattice-theta}化为
+\begin{equation}\label{n2:eq:riemann-theta-scale}
+    \theta(t)=t^{-1/2}\theta(1/t).
+\end{equation}
+在 \(t\ge1\) 时，先扣去 \(n=0\) 的项，再将 \(n\) 与 \(-n\) 配对。对 \(n\ge1\)，有 \(n^2-1=(n-1)(n+1)\ge3(n-1)\)：\(n=1\) 时两边为零，\(n\ge2\) 时 \(n+1\ge3\)。用这个不等式把余下的项与几何级数比较，得到
+\begin{equation}\label{n2:eq:riemann-theta-tail}
+    0<\theta(t)-1=2\sum_{n\ge1}e^{-\pi n^2t}
+      \le \frac{2e^{-\pi t}}{1-e^{-3\pi t}} .
+\end{equation}
+把此式用于 \(1/t\)，就有 \(\theta(t)=t^{-1/2}+O(t^{-1/2}e^{-\pi/t})\)（\(0<t\le1\)），其中常数与 \(t\) 无关。大尺度时零向量贡献 \(1\)，经过尺度变换，它在小尺度时贡献 \(t^{-1/2}\)。
+
+\begin{example}\label{n2:exm:theta-derivative-at-one}
+    以 \(e^{-\pi n^2}\) 为权，\(n^2\) 的加权平均值是多少？由 \(\frac{\mathrm d}{\mathrm dt}e^{-\pi n^2t}=-\pi n^2e^{-\pi n^2t}\)，只要求出 \(-\theta'(1)/\pi\)，就知道了加权和。在 \(1/2\le t\le2\) 上，第 \(n\) 项导数的模至多为 \(\pi n^2e^{-\pi n^2/2}\)，故可逐项求导。取 \(t=1\) 时 \(1/t\) 也等于 \(1\)，所以对式\eqref{n2:eq:riemann-theta-scale}求导后有 \(\theta'(1)=-\theta(1)/2-\theta'(1)\)，即 \(\theta'(1)=-\theta(1)/4\)。因此所求的二次矩为
+    \[
+        \frac{\sum_{n\in\mathbb Z}n^2e^{-\pi n^2}}
+             {\sum_{n\in\mathbb Z}e^{-\pi n^2}}=\frac{1}{4\pi}.
+    \]
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1448 行。
+\subsection{\texorpdfstring{\(\theta\)}{\NumberTheoryPdfTheta} 函数的 Mellin 积分}
+\label{n2:subsec:0402:02}
+
+取 \(s=\sigma+i\tau\)，先设 \(\sigma>1\)。要从 \(\theta\) 级数得到 \(n^{-s}\)，就在积分中用 \(t^{s/2}\) 作权。这样换元 \(u=\pi n^2t\) 后，权里会提出 \((\pi n^2)^{-s/2}\)。从 \(\theta(t)-1=2\sum_{n\ge1}e^{-\pi n^2t}\) 出发，逐项换元得到
+\begin{equation}\label{n2:eq:zeta-theta-mellin}
+    \frac12\int_0^\infty(\theta(t)-1)t^{s/2}\,\frac{\mathrm dt}{t}
+      =\pi^{-s/2}\Gamma(s/2)\zeta(s).
+\end{equation}
+逐项积分的依据是各项绝对积分之和等于 \(\pi^{-\sigma/2}\Gamma(\sigma/2)\sum_{n\ge1}n^{-\sigma}<\infty\)。这里的 \(1/2\) 抵消了两个格点 \(n,-n\) 的重数。扣去零向量保证了 \(t\to\infty\) 时的衰减，\(t\to0\) 时留下的 \(t^{-1/2}\) 则要求 \(\sigma>1\)。
+
+\ProseParagraphBreak
+
+在 \(t=1\) 处分割积分，记
+\[
+    H(s)=\frac12\int_1^\infty(\theta(t)-1)t^{s/2}\,\frac{\mathrm dt}{t}.
+\]
+若 \(s\) 限于紧集且 \(\Re s\le M\)，对 \(s\) 求 \(k\) 阶导后，被积表达式的绝对值相对于 \(\mathrm dt\) 至多为 \(C_k e^{-\pi t}t^{M/2-1}(1+\log t)^k\)。由\eqref{n2:eq:riemann-theta-tail}可取与 \(s,t\) 无关的 \(C_k\)。这个控制函数在 \([1,\infty)\) 上可积，所以 \(H\) 是整函数。
+
+\ProseParagraphBreak
+
+在 \(0<t<1\) 上，先把尺度变换写成
+\[
+    \theta(t)-1=t^{-1/2}\bigl(\theta(1/t)-1\bigr)+t^{-1/2}-1.
+\]
+第一项乘上 \(t^{s/2}\) 后得到 \(t^{(s-1)/2}(\theta(1/t)-1)\)。置 \(u=1/t\)，幂变为 \(u^{(1-s)/2}\)，积分区间也从 \((0,1)\) 转为 \((1,\infty)\)，因此这一部分正是 \(H(1-s)\)。余下两项在 \(\sigma>1\) 时分别可积，且
+\[
+    \frac12\int_0^1\bigl(t^{(s-1)/2}-t^{s/2}\bigr)\,\frac{\mathrm dt}{t}
+      =\frac{1}{s-1}-\frac1s=\frac{1}{s(s-1)} .
+\]
+合并 \(t>1\) 和 \(t<1\) 两部分，得到整函数 \(H(s)+H(1-s)\) 与有理函数 \(1/(s(s-1))\) 的和。因而积分延拓后的两个极点 \(0,1\) 都来自刚才单独积分的 \(t^{-1/2}-1\)。
+
+% 纲要位置：数论计划纲要.md，第 1449 行。
+\subsection{完成 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数}
+\label{n2:subsec:0402:03}
+
+\begin{definition}\label{n2:def:completed-riemann-zeta}
+    在 \(\Re s>1\) 上，称 \(\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\) 为\term[wancheng zeta hanshu]{完成 \(\zeta\) 函数}[completed zeta function]。
+\end{definition}
+\symidx{\(\Lambda(s)\)：完成 Riemann \(\zeta\) 函数}
+
+这里有两个对象共用记号 \(\Lambda\)。在函数方程和零点的讨论中，\(\Lambda\) 表示完成 \(\zeta\) 函数。在 Euler 乘积的对数导数中，Dirichlet 级数的系数 \(\Lambda(n)\) 仍表示 von Mangoldt 函数。
+
+\ProseParagraphBreak
+
+根据\eqref{n2:eq:zeta-theta-mellin}及刚才的分割，
+\begin{equation}\label{n2:eq:completed-zeta-split}
+    \Lambda(s)=H(s)+H(1-s)+\frac{1}{s(s-1)} .
+\end{equation}
+右端在整个复平面给出亚纯函数，定义了 \(\Lambda\) 的延拓。它在 \(s=0\) 和 \(s=1\) 各有一个单极点，留数分别为 \(-1\) 和 \(1\)。除这两点外，右端各项都全纯。将\eqref{n2:eq:completed-zeta-split}乘以 \(\pi^{s/2}/\Gamma(s/2)\)，得到一个在 \(\Re s>1\) 上等于原级数的亚纯函数。由恒等定理，它就是\secref{n2:sec:0401}从 Euler–Maclaurin 公式得到的同一个延拓。
+
+% 纲要位置：数论计划纲要.md，第 1450 行。
+\subsection{Riemann \texorpdfstring{\(\xi\)}{\NumberTheoryPdfXi{}} 函数}
+\label{n2:subsec:0402:04}
+
+\begin{theoremdefinition}[Riemann \(\zeta\) 函数的函数方程]\label{n2:thm:zeta-functional-equation}
+    完成 \(\zeta\) 函数满足亚纯恒等式 \(\Lambda(s)=\Lambda(1-s)\)。函数
+    \begin{equation}\label{n2:eq:xi-zeta-entire}
+        \xi(s)=\tfrac12 s(s-1)\Lambda(s)
+    \end{equation}
+    在 \(s=0,1\) 按极限补上这两点的值，是满足 \(\xi(s)=\xi(1-s)\) 的整函数，并有 \(\xi(0)=\xi(1)=1/2\)。这个整函数称为\term[Riemann xi hanshu]{Riemann \(\xi\) 函数}[Riemann xi function]。\symidx{\(\xi(s)\)：Riemann 整函数}
+\end{theoremdefinition}
+\begin{proof}
+    在\eqref{n2:eq:completed-zeta-split}中，把 \(s\) 换成 \(1-s\) 只会互换两个积分，因 \((1-s)(-s)=s(s-1)\)，有理项也保持不变。这就证明了 \(\Lambda\) 的函数方程。把等式两端乘以 \(s(s-1)/2\)，得到
+    \[
+        \xi(s)=\frac12+\frac{s(s-1)}{2}\bigl(H(s)+H(1-s)\bigr).
+    \]
+    右端处处全纯，在 \(0,1\) 两点都取值 \(1/2\)，且仍关于 \(s\mapsto1-s\) 对称。
+\end{proof}
+
+这个正规化以及函数方程也见\cite[式~(25.4.3)、(25.4.4)]{DLMF-Zeta}。
+
+\ProseParagraphBreak
+
+若要由右半平面的值计算左半平面的 \(\zeta(s)\)，把 \(\Lambda(s)=\Lambda(1-s)\) 中两侧的 \(\Gamma\) 因子展开，便得亚纯恒等式
+\begin{equation}\label{n2:eq:zeta-gamma-ratio}
+    \zeta(s)=\pi^{s-1/2}
+        \frac{\Gamma((1-s)/2)}{\Gamma(s/2)}\,\zeta(1-s).
+\end{equation}
+若右边有因子在所求点出现极点，就要先合并各因子的 Laurent 展开，判断奇点是否可去。例如在 \(s=0\) 处，\(\zeta(1-s)\) 的极点被 \(1/\Gamma(s/2)\) 的零点消去。
+
+% 纲要位置：数论计划纲要.md，第 1451 行。
+\subsection{负偶整数处的平凡零点}
+\label{n2:subsec:0402:05}
+
+设 \(m\) 为正整数。利用函数方程，可以把 \(\Lambda(-2m)\) 写成右半平面上的 \(\Lambda(1+2m)\)。由完成函数还原 \(\zeta\) 时须除以 \(\Gamma(s/2)\)，其在负偶整数处的单极点会产生零点。
+
+\begin{corollary}\label{n2:cor:zeta-trivial-zeros}
+    有 \(\zeta(0)=-1/2\)。对每个整数 \(m\ge1\)，\(s=-2m\) 是 \(\zeta\) 的单零点，并且
+    \begin{equation}\label{n2:eq:zeta-negative-even-derivative}
+        \zeta'(-2m)=\frac{(-1)^m(2m)!}{2(2\pi)^{2m}}\,\zeta(2m+1).
+    \end{equation}
+\end{corollary}
+\begin{proof}
+    当 \(s\to0\) 时，\(\Lambda(s)=-1/s+O(1)\)，\(\Gamma(s/2)=2/s+O(1)\)。对 \(\zeta(s)=\pi^{s/2}\Lambda(s)/\Gamma(s/2)\) 取极限，就得 \(\zeta(0)=-1/2\)。
+
+    若 \(m\ge1\)，由函数方程有
+    \[
+        \Lambda(-2m)=\Lambda(1+2m)
+          =\pi^{-m-1/2}\Gamma(m+1/2)\zeta(2m+1)>0 .
+    \]
+    正性来自 \(\Gamma\) 积分和 \(\zeta\) 级数的各项。由\cref{n2:thm:gamma-reflection}，\(\Gamma(z)\) 在 \(z=-m\) 的留数为 \((-1)^m/m!\)。取 \(z=s/2\) 时，\(z+m=(s+2m)/2\)，故 \(\Gamma(s/2)\) 关于 \(s\) 的留数为 \(2(-1)^m/m!\)。取倒数得
+    \[
+        \frac{1}{\Gamma(s/2)}
+          =\frac{(-1)^m m!}{2}(s+2m)+O_m\bigl((s+2m)^2\bigr).
+    \]
+    因 \(\pi^{s/2}\Lambda(s)\) 在该点全纯且非零，乘积恰有一阶零点。其一次项系数是 \((-1)^m m!\pi^{-m}\Lambda(1+2m)/2\)。从 \(\Gamma(1/2)=\sqrt\pi\)（\cref{n2:exm:gamma-half-line}）迭用递推式得到 \(\Gamma(m+1/2)=(2m)!\sqrt\pi/(4^m m!)\)，代入即得\eqref{n2:eq:zeta-negative-even-derivative}。
+\end{proof}
+
+这些由 \(1/\Gamma(s/2)\) 产生的负偶整数零点称为 \(\zeta\) 的\term[pingfan lingdian]{平凡零点}[trivial zeros]。
+
+\begin{example}\label{n2:exm:zeta-slope-minus-two}
+    在第一个平凡零点 \(s=-2\) 处，\(\Gamma(s/2)\) 关于 \(s\) 的留数为 \(-2\)，而 \(\Lambda(-2)=\Lambda(3)=\zeta(3)/(2\pi)\)。于是
+    \[
+        \zeta(-2+h)=-\frac{\zeta(3)}{4\pi^2}\,h+O(h^2)
+        \qquad(h\to0).
+    \]
+    当实数 \(s\) 从左向右经过 \(-2\) 时，\(\zeta(s)\) 从正值变为负值。
+\end{example}

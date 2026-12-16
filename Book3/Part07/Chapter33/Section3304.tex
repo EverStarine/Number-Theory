@@ -1,0 +1,164 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 33.4 \(L\) 函数的首项公式
+
+\section{\texorpdfstring{\(L\)}{\detokenize{L}} 函数的首项公式}
+\label{n3:sec:3304}
+
+有时可以先用函数方程确定消失阶。若它把所考察的整数送到 Euler 乘积绝对收敛且非零的位置，原来的 \(L\) 函数恰好要有足够多的零来消去 \(\Gamma\) 因子的极点。数域的情形还可以把这个消失阶与高阶 \(K\) 群的秩相比较。Borel 定理用调节子将首项确定到一个非零有理倍数。若要进一步算出有理倍数的分子和分母，则要检查各个素数处的整结构。
+
+\subsection{动机上同调与消失阶}
+\label{n3:subsec:3304:01}
+
+设 \(X/\mathbb Q\) 是光滑射影簇，\(0\le j\le 2\dim X\)。记 \(L(h^j(X),s)\) 为第 \(j\) 次上同调的有限部分 \(L\) 函数，包含坏素数处的因子。取整数 \(n\) 满足 \(j-2n\le-3\)，于是 \(n>1+j/2\)。在通常的 Euler 乘积收敛、解析延拓和函数方程假设下，\(L(h^j(X),n)\) 有限且非零。在各上同调实现中，Poincaré 对偶与强 Lefschetz 定理把 \(h^j(X)^\vee\) 的实现识别为 \(h^j(X)(j)\) 的实现。因此函数方程把 \(n\) 处的值和 \(s_0=j+1-n\) 处的首项联系起来。
+
+\ProseParagraphBreak
+
+与这个首项相应的\term[dongjishangtongdiao]{动机上同调}[motivic cohomology]在有理系数下可由 \(K\) 群描述。令 \(k=2n-j-1\)，在 \(K_k(X)\otimes\mathbb Q\) 中取 Adams 运算 \(\psi^a\) 对每个正整数 \(a\) 都按 \(a^n\) 倍作用的子空间，便得到 \(H^{j+1}_{\mathcal M}(X,\mathbb Q(n))\)。
+
+\ProseParagraphBreak
+
+还要在各个有限素数处考察这些类能否延拓。满足延拓条件的类构成子空间 \(A=H^{j+1}_{\mathcal M}(X,\mathbb Q(n))_{\mathbb Z}\)。若 \(X\) 有正则、固有且平坦的整模型 \(\mathcal X/\mathbb Z\)，就从 \(K_k(\mathcal X)\otimes\mathbb Q\) 的同一特征子空间向泛纤维作限制，取其像。一般情形，取一个固有、满且泛有限的态射 \(Y\to X\)，其中 \(Y\) 有这样的整模型。检验一个类是否属于 \(A\)，只须将它拉回到 \(Y\)，看它是否来自模型上的类。Scholl 证明这个判据与所选的态射及模型无关。下标 \(\mathbb Z\) 表示延拓条件，\(A\) 仍是有理向量空间。\cite[第~1.1.5~节、定理~1.1.6、推论~1.3.4]{Scholl2000Integral}
+
+\ProseParagraphBreak
+
+在无穷处，调节映射取值于\term[shiDeligneshangtongdiao]{实 Deligne 上同调}[real Deligne cohomology]。将这个实向量空间记为 \(D=H^{j+1}_{\mathcal D}(X_{\mathbb R},\mathbb R(n))\)。在上述范围，可以从 Betti 实现和 Hodge 滤过算出 \(D\)。令 \(U=F^nH^j_{\rm dR}(X/\mathbb Q)\)，令 \(W\) 为 \(H^j_B(X(\mathbb C),\mathbb Q)\otimes\mathbb Q(n-1)\) 上复共轭的不变子空间，共轭也作用在 Tate 因子上。把 \(U\) 中的类用积分比较写成复 Betti 类，然后沿 \(\mathbb R(n)\) 投影到 \(\mathbb R(n-1)\) 方向。这个映射是下列实向量空间短正合列中的第一个箭头
+\[
+ 0\longrightarrow U\otimes\mathbb R\longrightarrow W\otimes\mathbb R
+    \longrightarrow D\longrightarrow0 .
+\]
+若一个类的投影为零，它在 \(\mathbb R(n)\) 方向上，系数共轭只使它乘以 \((-1)^n\)。它原本属于 \(F^n\)，因而也属于 \(\overline{F^n}\)。因 \(2n>j\)，权 \(j\) 的 Hodge 分解中没有两个指标同时至少为 \(n\) 的分量，故此类为零。最后的商就是这一范围内的 Deligne 上同调。取最高外幂，便在 \(\det_{\mathbb R}D\) 中得到一条有理直线 \(\mathcal B=\det_{\mathbb Q}W\otimes(\det_{\mathbb Q}U)^\vee\)。下文在这条线上选基来度量 \(s_0\) 处的首项。\cite[第~2.1--2.3、7.1~节]{Nekovar1994Beilinson}
+
+\begin{conjecture}[Beilinson 特殊值猜想]\label{n3:conj:motivic-geometric-leading}
+ 在上述条件下，Beilinson 调节映射 \(r_{\mathcal D}:A\to D\) 延拓为实同构 \(A\otimes\mathbb R\simeq D\)。记 \(L^*(h^j(X),s_0)\) 为 \(L(h^j(X),s)\) 在 \(s_0\) 处第一个非零的 Taylor 系数，则在 \(\det_{\mathbb R}D\) 中有
+ \[
+       (\det r_{\mathcal D})(\det_{\mathbb Q}A)
+          = L^*(h^j(X),s_0)\,\mathcal B .
+ \]
+\end{conjecture}
+
+函数方程把 \(s_0\) 处的完成函数值与 \(n\) 处的非零值相联系，因此消失阶就是实处 \(\Gamma\) 因子的极点总重数。对每一对 Hodge 型 \((a,b),(b,a)\)（\(a<b\)），\(W\) 贡献 \(h^{a,b}\) 维。因 \(2n>j\)，只有 \(b\ge n\) 时 \(F^n\) 才从中扣去这 \(h^{a,b}\) 维。这与 \(\Gamma_{\mathbb C}(s_0-a)=\Gamma_{\mathbb C}(b+1-n)\) 恰在 \(b<n\) 时有一阶极点一致。若有中间型 \((a,a)\)，由于 \(a<n\)，它不进入 \(F^n\)。其 \(\Gamma_{\mathbb R}\) 因子的自变量 \(a+1-n+\delta\) 非正，故有极点恰当 \((-1)^{a+\delta}=(-1)^{n-1}\)，也就是这一特征子空间在扭曲后进入 \(W\) 的条件。因此总重数就是 \(\dim_{\mathbb R}D\)。
+
+\ProseParagraphBreak
+
+\term[Beilinsonteshuzhicaixiang]{Beilinson 特殊值猜想}[Beilinson conjecture on special values]中的同构因而预言这个消失阶等于 \(\dim_{\mathbb Q}A\)。行列式等式还说明，取 \(A\) 的任一有理基，将其像的外积除以 \(\mathcal B\) 的任一有理生成元，所得行列式与首项之比属于 \(\mathbb Q^\times\)。在 \(j-2n=-2\) 时还须计入余维 \(n-1\) 的代数圈模同调等价所得的空间，在 \(j-2n=-1\) 的中心点则出现高度配对。\cite[式~(1.3.1)、第~1.5--1.6~节、猜想~6.1、6.3、6.5]{Nekovar1994Beilinson}
+
+\ProseParagraphBreak
+
+例如对椭圆曲线 \(E/\mathbb Q\) 取 \(j=1,n=2\)，便有 \(s_0=0\)。此时 \(F^2H^1_{\rm dR}=0\)，而 \(H^1_B\) 的负特征子空间是一维的，故 \(\dim_{\mathbb R}D=1\)。由上面的极点计数，\(L(E,s)\) 在零处有简单零点。又因 \(\lim_{s\to0}s\Gamma(s)=1\)，所以 \(\Gamma(s)L(E,s)\) 在零处的极限是 \(L'(E,0)\)。设 \(N\) 为导子，\(\varepsilon_E\) 为根数。代入式~\eqref{n3:eq:elliptic-completed-l}中的完成函数，再用 \(\Lambda(E,0)=\varepsilon_E\Lambda(E,2)\)，得到
+\[
+              L'(E,0)=\varepsilon_E\frac{N}{4\pi^2}L(E,2)\ne0 .
+\]
+在 \(K_2(E)\otimes\mathbb Q\) 的权二部分中，猜想预言能延拓到整模型的类张成一维有理空间。取这个空间的任一非零元，按 \(W\) 的一组有理基写出它的调节坐标，所得数与 \(L'(E,0)\) 之比应属于 \(\mathbb Q^\times\)。
+
+\ProseParagraphBreak
+
+现取 \(X=\operatorname{Spec}F\)，其中 \(F\) 为数域，并取 \(j=0,n=m\ge2\)。这时 \(L(h^0(X),s)=\zeta_F(s)\)，\(s_0=1-m\)，相应的有理整部就是 \(K_{2m-1}(\mathcal O_F)\otimes\mathbb Q\)。Tate 动机 \(\mathbb Q(1-m)\) 在 \(F\) 上的 \(L\) 函数为 \(\zeta_F(s+1-m)\)，它的对偶再作一次 Tate 扭曲即为 \(\mathbb Q(m)\)。以下用 Borel 定理在这个例子中验证猜想。
+
+\ProseParagraphBreak
+
+把\secref{n3:sec:3303}中每个嵌入 \(\sigma:F\hookrightarrow\mathbb C\) 的实调节坐标乘回 \((2\pi i)^{m-1}\)，得到 \(\mathbb R(m-1)=(2\pi i)^{m-1}\mathbb R\) 中的 \(z_\sigma\)。所有嵌入的坐标合成一个映射，记为 \(\operatorname{reg}_{m,F}\)。它与复共轭相容，值落在实向量空间
+\[
+ V_m(F)=\left\{(z_\sigma)_\sigma:
+      z_\sigma\in\mathbb R(m-1),\quad
+      z_{\bar\sigma}=\overline{z_\sigma}\right\}.
+\]
+此时 \(U=0\)，故 \(V_m(F)\) 就是上面的 \(D\)。设 \(r_1,r_2\) 分别为实位置数与复位置数。由各嵌入上已经算出的共轭符号，
+\[
+ d_m=\dim_{\mathbb R}V_m(F)=
+ \begin{cases}
+    r_2,& m\text{ 为偶数},\\
+    r_1+r_2,& m\text{ 为奇数}.
+ \end{cases}
+\]
+
+\begin{proposition}\label{n3:prop:motivic-negative-order}
+ \(\zeta_F(s)\) 在 \(s=1-m\) 处的消失阶为 \(d_m\)。
+\end{proposition}
+\begin{proof}
+ 完成的 Dedekind zeta 函数含有 \(r_1\) 个 \(\Gamma_{\mathbb R}(s)\) 与 \(r_2\) 个 \(\Gamma_{\mathbb C}(s)\)。对第二卷定理~6.6.2 取平凡特征，完成函数在 \(1-m\) 处的值等于它在 \(m\) 处的值。后者非零且有限，因为 \(m>1\)，Euler 乘积绝对收敛并取正值。每个 \(\Gamma_{\mathbb C}(s)\) 在 \(1-m\) 处有一阶极点。每个 \(\Gamma_{\mathbb R}(s)\) 则恰在 \(1-m\) 为负偶数时有一阶极点，即 \(m\) 为奇数时有一阶极点。判别式的幂在此解析且非零，故 \(\zeta_F\) 必恰以 \(d_m\) 阶零点消去这些极点。
+\end{proof}
+
+算术一侧的秩由 Borel 定理给出。\(K_{2m-2}(\mathcal O_F)\) 有限，\(K_{2m-1}(\mathcal O_F)\) 有限生成，其调节映射的核为挠子群，像是 \(V_m(F)\) 中的满格。因此 \(K_{2m-1}(\mathcal O_F)\) 的秩就是上面由函数方程算出的消失阶。\cite[定理~2.1，第~5--6~页]{BurnsDeJeuGanglRahmYasaki2021Regulators}
+
+\subsection{首项与调节子格}
+\label{n3:subsec:3304:02}
+
+在 \(V_m(F)\) 中取各坐标属于 \(\mathbb Z(m-1)=(2\pi i)^{m-1}\mathbb Z\) 的格，规定它的余体积为一。以这个体积单位度量 \(\operatorname{reg}_{m,F}K_{2m-1}(\mathcal O_F)\) 的余体积，记为 \(R_m(F)>0\)。若 \(d_m=0\)，两个格都只有零向量，计算余体积的空行列式等于一，故 \(R_m(F)=1\)。于是 Borel 定理关于首项的结论可写为
+\begin{equation}\label{n3:eq:motivic-zeta-rational-reg}
+ q_{m,F}:=\frac{\zeta_F^*(1-m)}{R_m(F)}\in\mathbb Q^\times,\qquad
+ \zeta_F^*(1-m)=\frac{\zeta_F^{(d_m)}(1-m)}{d_m!}.
+\end{equation}
+\symidx{\(R_m(F)\)：数域高阶 Beilinson 调节子的余体积}
+坐标格的一组整基也给出了 \(\mathcal B\) 的一个有理生成元，故式~\eqref{n3:eq:motivic-zeta-rational-reg}正是\cref{n3:conj:motivic-geometric-leading}的行列式等式。这里的 \(R_m(F)\) 始终用 Beilinson 调节映射计算。\cite[定理~2.1(iv)及注~2.5(i)]{BurnsDeJeuGanglRahmYasaki2021Regulators}
+
+\ProseParagraphBreak
+
+取自由商的一组整基，将各基向量的调节坐标排成矩阵的列。这样可以看出整基的选择怎样影响首项与调节子之比。若改取一组只生成指数 \(a\) 子格的元素，新矩阵是在右边乘一个整数矩阵 \(B\)，且 \(|\det B|=a\)。余体积从 \(R_m(F)\) 变为 \(aR_m(F)\)，用它作分母所得的有理数也从 \(q_{m,F}\) 变为 \(q_{m,F}/a\)。同时，调节映射把每个挠元都送到零。因此只比较实向量空间和有理基，不能读出这个基的整指数，也不能读出挠子群的阶。
+
+\subsection{局部条件的整指数}
+\label{n3:subsec:3304:03}
+
+取奇素数 \(p\)。对上面的 \(\mathbb Q(m)\)，相应的 \(p\) 进表示为 \(V=\mathbb Q_p(m)\)，取格 \(T=\mathbb Z_p(m)\)。更一般地，对带稳定格的 \(p\) 进表示 \(V\)，在有限位置 \(v\) 记惯性群为 \(I_v\)。Bloch--Kato 局部条件在 \(v\nmid p\) 处要求类限制到 \(I_v\) 后消失，在 \(v\mid p\) 处要求类映入 \(H^1(F_v,V\otimes B_{\rm cris})\) 后消失，见\secref{n3:sec:3101}。记相应的核为 \(H_f^1(F_v,V)\)。整体 Selmer 群由各处局部化都满足这些条件的类组成；在实位置，\(p\) 为奇数时没有正次上同调的贡献。
+
+\ProseParagraphBreak
+
+对整格 \(T\)，取 \(H_f^1(F_v,V)\) 在 \(H^1(F_v,T)\) 中的原像。对商 \(V/T\)，取有理有限子空间在 \(H^1(F_v,V/T)\) 中的像。在 \(v\nmid p\) 处，即使一个整类在张量 \(\mathbb Q_p\) 后未分歧，其整系数的惯性限制仍可能是非零挠类。事实上，若限制后取值于 \(V\) 的余圈为某个 \(b\in V\) 的余边界，取 \(n\) 使 \(p^nb\in T\)，原来的惯性限制就被 \(p^n\) 消去。这个有限误差在曲线的乘法约化处可以直接算出来。
+
+\begin{example}\label{n3:exm:motivic-tate-local-index}
+ 取素数 \(\ell\ne p\)，设 \(E/\mathbb Q_\ell\) 是参数为 \(q=\ell^a\) 的分裂 Tate 曲线，\(a>0\)。此例改取 \(T=T_pE\)，\(V=T\otimes\mathbb Q_p\)。由 Tate 一致化，\(p^n\) 阶挠点由 \(p^n\) 次单位根和 \(q^{1/p^n}\) 的像生成。选定相容的根以后，惯性在单位根子线上作用平凡，在另一方向的作用由 \(a\) 倍的 \(p\) 进驯惯性特征给出。因此 \(T^{I_\ell}=\mathbb Z_p(1)\)，其上的算术 Frobenius 乘以 \(\ell\)，见\cref{n3:prop:tate-torsion-action}。由未分歧上同调的余核公式，\(H^1_{\rm ur}(\mathbb Q_\ell,T)\) 的阶是 \(p^{v_p(\ell-1)}\)，而在有理惯性固定线上，\(\ell-1\) 可逆，故 \(H_f^1(\mathbb Q_\ell,V)=0\)。
+
+ 取 \(0\to T\to V\to E[p^\infty]\to0\) 的上同调正合列。因 \(V^{G_{\mathbb Q_\ell}}=0\)，连接映射把 \(E(\mathbb Q_\ell)[p^\infty]\) 同构地映到 \(H^1(\mathbb Q_\ell,T)\to H^1(\mathbb Q_\ell,V)\) 的核。按刚才的计算，这个核就是 \(H_f^1(\mathbb Q_\ell,T)\)。另一方面，
+ \[
+ E(\mathbb Q_\ell)\simeq\mathbb Q_\ell^\times/\ell^{a\mathbb Z}
+       \simeq\mathbb Z_\ell^\times\times\mathbb Z/a\mathbb Z .
+ \]
+ 单位群的 \(p\) 主挠点来自剩余域的乘法群，因为主单位构成 pro-\(\ell\) 群。因此前述整系数有限条件的阶为 \(p^{v_p(\ell-1)+v_p(a)}\)。除以未分歧子群的阶，所得指数就是 \(p^{v_p(a)}\)，恰是本例 Tamagawa 数 \(c_\ell=a\) 的 \(p\) 部分。
+\end{example}
+
+\subsection{Dedekind \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的首项公式}
+\label{n3:subsec:3304:04}
+
+对于 \(h^0(\operatorname{Spec} F)(1-m)\)，\term[BlochKatoTamagawashucaixiang]{Bloch--Kato 的 Tamagawa 数猜想}[Bloch--Kato Tamagawa number conjecture]在奇素数 \(p\) 处预言
+\begin{equation}\label{n3:eq:motivic-odd-valuation}
+ v_p(q_{m,F})=
+ v_p\bigl(\#K_{2m-2}(\mathcal O_F)\bigr)
+    -v_p\bigl(\#K_{2m-1}(\mathcal O_F)_{\rm tors}\bigr).
+\end{equation}
+左边先作式~\eqref{n3:eq:motivic-zeta-rational-reg}的实数除法，所得数已知为非零有理数，因而可以对它取 \(p\) 进赋值。这里的 Dedekind zeta 函数保留所有有限位置的 Euler 因子，相应的 \(K\) 群取在整数环上。这一表述利用了整 Chern 类映射：在奇素数 \(p\) 处，它把 \(K_{2m-j}(\mathcal O_F)\otimes\mathbb Z_p\) 与 \(H^j_{\mathrm{\acute et}}(\mathcal O_F[1/p],\mathbb Z_p(m))\) 相联系，其中 \(j=1,2\)。当 \(F/\mathbb Q\) 为交换扩张时，原文推论~2.6 证明了含全部素数的首项公式。式~\eqref{n3:eq:motivic-odd-valuation}是它在奇素数处的推论；在二处则还要计及实位置与整比较映射的修正。\cite[式~(2.2)、定理~2.3及推论~2.6]{BurnsDeJeuGanglRahmYasaki2021Regulators}
+
+\begin{example}\label{n3:exm:motivic-gaussian-negative-one}
+ 对虚二次域 \(F\) 和 \(m=2\)，上引原文的例~2.7 还计入了二处的因子，所得已证等式是
+ \[
+          \zeta'_F(-1)=-\frac{\#K_2(\mathcal O_F)}{12}\,R_2(F).
+ \]
+ 取 \(F=\mathbb Q(i)\)。其判别式为 \(-4\)，故可取 \(\pi^{-s}\Gamma(s)\zeta_F(s)\) 为完成函数。写 \(s=-1+t\)，因 \(\Gamma(-1+t)=-1/t+O(1)\)，\cref{n3:prop:motivic-negative-order}表明完成函数在 \(-1\) 处等于 \(-\pi\zeta'_F(-1)\)。由函数方程，这也等于它在二处的值 \(\pi^{-2}\zeta_F(2)\)。把 \(\zeta_F(s)\) 分解为 \(\zeta(s)L(s,\chi_{-4})\)，代入 \(\zeta(2)=\pi^2/6\)，得
+ \[
+ \zeta'_F(-1)=-\frac{L(2,\chi_{-4})}{6\pi},\qquad
+ \#K_2(\mathbb Z[i])\,R_2(\mathbb Q(i))
+      =\frac{2}{\pi}\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^2}.
+ \]
+ 实数的符号在这里由 Gamma 因子的留数确定。若只知道 Borel 定理，则能从左式确定调节子的有理倍数类；右式中那个具体的整数群阶用到了整系数公式。
+\end{example}
+
+\subsection{首项的素数部分}
+\label{n3:subsec:3304:05}
+
+仍取 \(m\ge2\)。设已经证明式~\eqref{n3:eq:motivic-odd-valuation}对每个奇素数成立，那么
+\[
+   q_{m,F}\,
+   \frac{\#K_{2m-1}(\mathcal O_F)_{\rm tors}}{\#K_{2m-2}(\mathcal O_F)}
+        \in \{\,\pm2^b:b\in\mathbb Z\,\}.
+\]
+事实上，把这个有理数写成既约分数，分子分母都不能有奇素因子。函数方程可确定首项的实符号；要确定整数 \(b\)，还得计算二处的指数。由此也能看出，仅在一个素数处取赋值，同样会丢掉所有与它互素的有理因子。
+
+\begin{example}\label{n3:exm:motivic-rational-minus-one}
+ 取 \(F=\mathbb Q\)，\(m=2\)。此时 \(d_2=0\)，\(R_2(\mathbb Q)=1\)。用第二卷例~4.4.4 的 \(\zeta(-1)=-1/12\)，代入已证的三进赋值公式，得到
+ \[
+ v_3\bigl(\#K_3(\mathbb Z)_{\rm tors}\bigr)
+       =1+v_3\bigl(\#K_2(\mathbb Z)\bigr).
+ \]
+ 在每个 \(p\ge5\) 处，这两个群阶却有相同的 \(p\) 进赋值。这里解析消失阶与两个群的秩均为零，三在分母中出现一次的信息完全来自有限群。
+\end{example}
+
+换成椭圆曲线 \(E/\mathbb Q\)，进入调节子的群是 \(E(\mathbb Q)\) 的自由商，行列式由高度配对而来。\secref{n3:sec:3203}的秩一情形中，已知一个非挠点还要计算它生成的子群指数；在非挠点生成的子格上计算，高度调节子会多出这个指数的平方。对于半稳定曲线，若解析秩为一，\(p\ge5\) 为好素数且 \(E[p]\) 不可约，式~\eqref{n3:eq:heegner-bsd-p-part}给出首项的 \(p\) 部分。此时进入赋值公式的是 \(\operatorname{Sha}\) 的阶和各处 Tamagawa 数。数域的调节映射、椭圆曲线的高度配对都能把一个首项和算术群联系起来；具体应取什么整格，哪些有限群会留下因子，须由各自的动机和局部条件决定。
+

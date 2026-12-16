@@ -1,0 +1,34 @@
+% !TeX root = ../Book2.tex
+% 纲要标题：# 第四编　加性数论、概率数论与度量逼近
+% 纲要位置：数论计划纲要.md，第 1984 行。
+
+\BookPart{加性数论、概率数论与度量逼近}{n2:part:04}
+\BookPartGuide
+
+三个平方的和能等于 \(7\) 吗？平方模 \(8\) 只余 \(0,1,4\)，从这三个余数中任取三次，允许重复，所得的和模 \(8\) 都不余 \(7\)。因此 \(7,15,23\) 等模 \(8\) 余 \(7\) 的整数都没有三平方表示。换成别的幂，或规定加数都是素数，也可以先检查同余条件。如果各个模数下都有解，能否据此估计原方程的解数？
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:18}用指数函数将解数写成圆周积分。当幂和方程的变量足够多时，在小分母有理数附近按余数分组，主项便分为两个因子，一个来自各素数幂模数下的解数，一个衡量实解附近的体积。其余弧段的积分用\chapref{n2:ch:12}的 Weyl 不等式和\chapref{n2:ch:18}证明的华氏引理估计。\chapref{n2:ch:19}用同一方法计算三素数之和的表示数，但估计次弧上的素数指数和还须用\cref{n2:prop:vaughan-identity}。对充分大的奇数，主项为正且比误差大，因此一定有三素数表示。
+
+\ProseParagraphBreak
+
+Waring 问题还问，用多少项就足以表示每个充分大的整数。\chapref{n2:ch:20}（选读）通过计数几条幂和方程的共同解来改进次弧估计，例如在五次幂情形，\chapref{n2:ch:18}给出的项数上界是三十三，改进后是三十一。\chapref{n2:ch:21}也用正交关系数解，这次从一个整数区间的子集中选三个数，问有多少组满足 \(a+c=2b\)。若数目远低于按密度预期的值，就可找到一个模较大的非零频率 Fourier 系数，并在较短的等差数列上提高密度。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.6em,row sep=.8em]
+	\BookGuideChapter{n2:ch:12}{Weyl 指数和}\arrow[r] & \BookGuideChapter{n2:ch:18}{圆法}\arrow[r]\arrow[dr] & \BookGuideChapter{n2:ch:19}{三素数定理} & \BookGuideChapter{n2:ch:16}{Vaughan 恒等式}\arrow[l] \\
+	\BookGuideChapter{n2:ch:03}{Fourier 反演}\arrow[r] & \BookGuideChapter{n2:ch:21}{加性组合} & \BookGuideChapter*{n2:ch:20}{均值定理} \\
+	\BookGuideChapter{n2:ch:08}{素数倒数和}\arrow[r] & \BookGuideChapter{n2:ch:22}{素因子分布} & \BookGuideChapter{n2:ch:01}{互素计数}\arrow[r] & \BookGuideChapter{n2:ch:23}{度量逼近}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\chapref{n2:ch:22}在 \(1,\ldots,N\) 中等可能地取一个整数。对每个素数 \(p\le N\)，这个整数被 \(p\) 整除的概率为 \(\lfloor N/p\rfloor/N\)，接近 \(1/p\)。把这些概率相加便得到不同素因子个数的平均值。要估计波动，还得数两条整除条件同时成立的次数。\chapref{n2:ch:23}在单位区间内按长度取样。给定正整数 \(q\)，至多有 \(q+1\) 个分数 \(a/q\) 落在单位区间内。满足 \(|x-a/q|<q^{-3}\) 的区间总长为 \(O(q^{-2})\)，对 \(q\) 求和收敛，因而对几乎每个 \(x\)，只有有限多个分母能达到这一精度。放宽到 \(q^{-2}\) 时，Dirichlet 逼近定理保证每个无理数都有无穷多个这样的近似分数。换成一般的误差要求，单凭总长度发散还不能得出几乎处处都有无穷多次逼近的结论，还须考虑不同分母给出的区间怎样重叠。
+
+\input{Part04/Chapter18/Chapter18}
+\input{Part04/Chapter19/Chapter19}
+\input{Part04/Chapter20/Chapter20}
+\input{Part04/Chapter21/Chapter21}
+\input{Part04/Chapter22/Chapter22}
+\input{Part04/Chapter23/Chapter23}

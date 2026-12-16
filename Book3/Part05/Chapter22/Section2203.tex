@@ -1,0 +1,109 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 22.3 Weil 定理
+
+\section{Weil 定理}
+\label{n3:sec:2203}
+
+\hyperref[n3:sec:2202]{上一节}把 \(\zeta\) 函数写成分式，偶次上同调的行列式在分母，奇次的在分子。仅凭这个表示，还无法断定分子和分母是否约去了某些因子。对光滑射影簇，Weil 定理把不同次数的特征值放在半径不同的圆上，约分时就不会丢掉任何根。只要知道根及其重数，就能把半径相同的一组根取出来，还原相应次数的行列式。
+
+\subsection{\texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数的有理性与函数方程}
+\label{n3:subsec:2203:01}
+
+设 \(X/\mathbb F_q\) 光滑、固有、几何连通，维数为 \(d\)。取素数 \(\ell\nmid q\)，写 \(H^i=H^i_{\mathrm{\acute et}}(X_{\overline{\mathbb F}_q},\mathbb Q_\ell)\)，令 \(F_i\) 为几何 Frobenius 在其中的作用，\(b_i=\dim H^i\)。\hyperref[n3:sec:2202]{上一节}已经得到 \(Z(X,T)=\prod_i P_i(T)^{(-1)^{i+1}}\)，其中 \(P_i(T)=\det(1-TF_i)\)。这个有理函数原先只知道定义在 \(\mathbb Q_\ell\) 上。怎样从各次扩域的点数看出它可以写成有理系数多项式的商？
+
+\ProseParagraphBreak
+
+写 \(Z(X,T)=\sum_{n\ge0}a_nT^n\)。由闭点乘积，\(a_n\) 都是整数且 \(a_0=1\)。若在 \(\mathbb Q_\ell\) 上可用常数项为一、次数为 \(m\) 的多项式作分母，使分子次数不超过 \(h\)，那么分母系数满足
+\[
+            a_n+c_1a_{n-1}+\cdots+c_ma_{n-m}=0\qquad(n>h),
+\]
+其中负下标的项约定为零。这是关于 \(m\) 个未知数的有理线性方程组。将常数列也计入，它的所有行都属于 \(\mathbb Q^{m+1}\)，只需保留一组基对应的有限多行。既然在 \(\mathbb Q_\ell\) 中有解，对这几行作有理系数消元就在 \(\mathbb Q\) 中得到一组解。用这组系数组成分母，即得所需的有理表达式。
+
+\begin{proposition}\label{n3:prop:weil-zeta-functional-equation}
+ 对上述 \(X\)，令 \(\chi=\sum_{i=0}^{2d}(-1)^i b_i\)。存在符号 \(\varepsilon_X\in\{1,-1\}\)，使得
+ \[
+             Z\bigl(X,1/(q^dT)\bigr)
+                  =\varepsilon_X q^{d\chi/2}T^\chi Z(X,T).
+ \]
+\end{proposition}
+\begin{proof}
+ Poincaré 对偶给出取值于 \(\mathbb Q_\ell(-d)\) 的完美配对。几何 Frobenius 在该一维空间上乘 \(q^d\)，故 \(F_{2d-i}\) 的矩阵在对偶基下是 \(q^d(F_i^{-1})^{\mathsf T}\)。因此 \(b_{2d-i}=b_i\)，若 \(\alpha\) 遍历 \(F_i\) 的特征值，\(q^d/\alpha\) 就按重数遍历 \(F_{2d-i}\) 的特征值。逐因子提出 \(-\alpha/(q^dT)\)，得
+ \[
+        P_i\bigl(1/(q^dT)\bigr)
+             =\frac{(-1)^{b_i}\det F_i}{(q^dT)^{b_i}}P_{2d-i}(T).
+ \]
+ 按交错指数相乘。由于 \(2d-i\) 与 \(i\) 同奇偶，右边的多项式合成 \(Z(X,T)\)，而 \(T\) 的指数为 \(\chi\)。记其余的常数为 \(C\)，便有 \(Z(X,1/(q^dT))=CT^\chi Z(X,T)\)。因 \(Z(X,T)\) 已知属于 \(\mathbb Q(T)\)，代入任一使等式两边有定义且 \(T^\chi Z(X,T)\ne0\) 的有理数 \(T\)，便见 \(C\) 为非零有理数。再作一次同样的变量替换，左边恢复原函数，右边的常数变成 \(C^2q^{-d\chi}\)。所以 \(C^2=q^{d\chi}\)，这就确定了常数的绝对值，剩余符号由各 \(F_i\) 的行列式决定。即使 \(\chi<0\)，上述各步也仍是有理函数的等式。
+\end{proof}
+
+\subsection{Frobenius 特征值的权}
+\label{n3:subsec:2203:02}
+
+Poincaré 对偶给出了特征值的配对，还不能确定单个特征值的大小。例如二次多项式 \((U-1)(U-q)\) 的两根之积也是 \(q\)，但两根绝对值不同。若一个非零代数数 \(\alpha\) 对每个复嵌入 \(\sigma:\mathbb Q(\alpha)\hookrightarrow\mathbb C\) 都满足
+\[
+                       |\sigma(\alpha)|=q^{w/2},
+\]
+就说 \(\alpha\) 相对于 \(q\) 的\term[quanFrobenius]{权}[weight]为 \(w\)。若一个有限维 Frobenius 表示的全部特征值都具有同一个权 \(w\)，就称它为权 \(w\) 的\term[chunbiaoshi]{纯表示}[pure representation]。对一个 \(\ell\) 进特征值，先要求它在 \(\mathbb Q\) 上代数，才能谈它在各个复嵌入下的值。定义只涉及特征值，无须挑选一组特征向量。由\secref{n3:sec:2202}的扭曲约定，张量 \(\mathbb Q_\ell(m)\) 将特征值乘以 \(q^{-m}\)，因此把权从 \(w\) 改为 \(w-2m\)。
+
+\subsection{Deligne 纯性定理}
+\label{n3:subsec:2203:03}
+
+\begin{theorem}[Deligne 纯性定理]\label{n3:thm:weil-purity-smooth-projective}
+ 设 \(X/\mathbb F_q\) 是维数为 \(d\) 的光滑射影几何连通簇，\(p=\operatorname{char}\mathbb F_q\)。对每个 \(0\le i\le 2d\) 及每个素数 \(\ell\ne p\)，几何 Frobenius 在 \(H^i_{\mathrm{\acute et}}(X_{\overline{\mathbb F}_q},\mathbb Q_\ell)\) 上的特征多项式属于 \(\mathbb Z[U]\)，且与 \(\ell\) 无关。它的每个复根的绝对值都等于 \(q^{i/2}\)。
+\end{theorem}
+
+这里采用\term[Delignechunxingdingli]{Deligne 纯性定理}[Deligne's purity theorem]在光滑射影簇上的常系数版本，见\cite[定理~(1.6)、引理~(1.7)]{Deligne1974WeilI}。下面只用引理所给的特征值绝对值，从 \(Z(X,T)\) 恢复每次上同调的行列式，由此也能核实定理中的整系数及独立于 \(\ell\) 的结论。
+
+\ProseParagraphBreak
+
+假设已知 \(F_i\) 的特征值是代数数，且都具有权 \(i\)。\(P_i(T)\) 的根是这些数的倒数，因而在复平面上都落在半径 \(q^{-i/2}\) 的圆上。不同 \(i\) 所给的圆彼此不交。把 \(Z(X,T)\) 在 \(\mathbb Q(T)\) 中约分，分子、分母的常数项都取一，则奇数次的 \(P_i\) 恰好组成分子，偶数次的恰好组成分母。同一个圆上的全部根及其重数唯一确定常数项为一的 \(P_i\)。每个根的所有代数共轭都在同一个圆上，所以该因子的系数为有理数；用另一素数 \(\ell'\ne p\) 再作分解，从同一个有理函数中仍会取出同一因子。于是 \(b_i=\deg P_i\) 也与 \(\ell\) 无关。这些整数称为 \(X\) 的\term[Bettishu]{Betti 数}[Betti numbers]。\footnote{贝蒂（Enrico Betti，1823--1892），意大利数学家，研究了高维空间的连通性和同调数。}
+
+\ProseParagraphBreak
+
+还可以直接从幂级数读出整性。由于 \(Z(X,T)\) 有整数系数且常数项为一，它的倒数也有整数系数。对任一有理素数 \(v\)，两者都在 \(v\) 进开单位圆盘上收敛，且乘积为一。这里可以在 \(\mathbb Q_v\) 的任一有限扩张中代入 \(|T|_v<1\) 的数，因为整数系数的 \(v\) 进绝对值至多为一。若既约表示为 \(A/B\)，则在那里可将 \(BZ=A\) 逐点求值。\(B\) 若在圆盘内有零点，\(A\) 就有同一个零点，这与互素性矛盾；对 \(1/Z\) 应用同一论证可排除 \(A\) 在圆盘内的零点。因此每个零点或极点的倒数，在其所在数域的所有非阿基米德位置绝对值都不超过一。按第一卷定理~5.4.4 分解每个倒数生成的主分式理想。上述绝对值界说明分解中所有指数非负，故这个主分式理想包含在整数环中，倒数本身是代数整数。将它们组成首一特征多项式，系数既是代数整数又是有理数，故都在 \(\mathbb Z\) 中。
+
+\ProseParagraphBreak
+
+若 \(X\) 是混合特征离散赋值环上某个光滑固有族的特殊纤维，且分式域有给定的复嵌入，还能把这些维数与拓扑上的 Betti 数相比较。选定几何泛点到几何闭点的一个特化，光滑固有基变换先在每个有限系数层上把几何特殊纤维与几何泛纤维的上同调识别起来。把分式域的复嵌入延伸到其代数闭包，再作代数闭域之间的基变换，便得到复纤维上的平展上同调。最后用比较定理把它与复流形的奇异上同调识别。取逆极限再张量 \(\mathbb Q_\ell\)，便知 \(b_i\) 等于相应复流形的第 \(i\) 个 Betti 数。三步的依据分别见\cite[第~128~页定理~20.4 及其后的概形情形说明、推论~17.8(b) 及定理~21.1]{Milne2013EtaleCohomology}。
+
+\subsection{椭圆曲线的 Hasse 界}
+\label{n3:subsec:2203:04}
+
+在椭圆曲线上，次数二次型本身就能确定中间一层的权。设 \(E/\mathbb F_q\) 的 \(q\) 次幂同源为 \(\pi\)，写 \(a=q+1-\#E(\mathbb F_q)\)。由\cref{n3:thm:elliptic-hasse}的次数计算，对任意整数 \(m,n\) 有
+\[
+        \deg([m]-[n]\pi)=m^2-amn+qn^2\ge0.
+\]
+直接取 \(m=a,n=2\)，便有 \(4q-a^2\ge0\)。另一方面，\secref{n3:sec:0505}给出的 \(\zeta\) 函数的分子为 \(1-aT+qT^2\)。因而它的两个倒数根是 \(U^2-aU+q\) 的根。判别式为负时两根互为复共轭、乘积为 \(q\)，所以绝对值都为 \(\sqrt q\)；判别式为零时，两根同为 \(\sqrt q\) 或同为 \(-\sqrt q\)。这从同源次数证明了 \(H^1\) 的权为一。反过来，若从纯性定理出发，两个特征值之和等于 \(a\)，三角不等式又给出 \(|a|\le2\sqrt q\)。
+
+\subsection{有限扩域上的点数估计}
+\label{n3:subsec:2203:05}
+
+对维数 \(d\ge1\) 的光滑射影几何连通簇，几何连通性给出 \(H^0=\mathbb Q_\ell\)，对偶给出 \(H^{2d}=\mathbb Q_\ell(-d)\)。这两端对 \(\#X(\mathbb F_{q^r})\) 的贡献分别为 \(1,q^{dr}\)。其余各层的 \(F_i^r\) 的迹是 \(b_i\) 个特征值的 \(r\) 次幂之和，无须假定 \(F_i\) 可对角化。现在由\cref{n3:thm:weil-purity-smooth-projective}逐项取绝对值，对所有正整数 \(r\) 得到
+\[
+        \left|\#X(\mathbb F_{q^r})-1-q^{dr}\right|
+                  \le \sum_{i=1}^{2d-1} b_i q^{ir/2}.
+\]
+例如对亏格 \(g\) 的光滑射影几何连通曲线，\(b_1=2g\)，故右端就是 \(2gq^{r/2}\)。
+
+\ProseParagraphBreak
+
+若 \(X\) 是两个光滑射影簇 \(Y,Z\) 的乘积，还可直接从两个因子的上同调计算各层的贡献。由\term[Kunnethgongshi]{Künneth 公式}[Künneth formula]\nobreak\footnote{金尼特（Hermann Lorenz Künneth，1892--1975），德国数学家，研究了乘积流形的 Betti 数。}，有与几何 Frobenius 作用相容的同构
+\[
+ H^i(\bar Y\times_{\bar k}\bar Z,\mathbb Q_\ell)
+ \simeq\bigoplus_{a+b=i}H^a(\bar Y,\mathbb Q_\ell)
+                  \otimes_{\mathbb Q_\ell} H^b(\bar Z,\mathbb Q_\ell),
+ \qquad k=\mathbb F_q .
+\]
+从右到左的映射先沿两个投影拉回，再取杯积。整系数公式见\cite[定理~22.4]{Milne2013EtaleCohomology}，其中的 \(\operatorname{Tor}_1\) 项是挠模，张量 \(\mathbb Q_\ell\) 后消失。
+
+\begin{example}\label{n3:exm:weil-elliptic-ruled-surface}
+ 取曲面 \(X=E\times\mathbb P^1\)，其中 \(E/\mathbb F_q\) 是椭圆曲线，\(\alpha,\beta\) 是上面求出的两个权一特征值。乘积的有理点是两因子上的有理点对，所以
+ \[
+ \begin{aligned}
+     \#X(\mathbb F_{q^r})
+       &=(1+q^r-\alpha^r-\beta^r)(1+q^r)\\
+       &=1-(\alpha^r+\beta^r)+2q^r
+                       -\bigl((q\alpha)^r+(q\beta)^r\bigr)+q^{2r}.
+ \end{aligned}
+ \]
+ 将各幂和代入 \(\zeta\) 函数的定义，得到分子 \((1-\alpha T)(1-\beta T)(1-q\alpha T)(1-q\beta T)\)，分母为 \((1-T)(1-qT)^2(1-q^2T)\)。按倒数根的复绝对值分组，这五层的 Betti 数依次为 \(1,2,2,2,1\)。其中两项 \(q\alpha,q\beta\) 的绝对值是 \(q^{3/2}\)，来自椭圆曲线的一次上同调与射影直线的二次上同调。这一例的各个绝对值都已由 Hasse 界和乘积点数求出；对没有这种乘积分解的光滑射影簇，统一的绝对值正是纯性定理所给的结论。
+\end{example}

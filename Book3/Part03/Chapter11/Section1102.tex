@@ -1,0 +1,162 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 11.2 忠实平坦下降
+% 纲要位置：数论计划纲要.md，第 3260 行。
+
+\section{忠实平坦下降}
+\label{n3:sec:1102}
+
+\hyperref[n3:sec:1101]{上一节}用 Galois 自同构比较扩域后的坐标。对有限 Galois 扩张 \(L/K\)，可以把全部比较放在一个环里。取本原元 \(\alpha\)，设它的最小多项式为 \(f\)。因为 \(f\) 在 \(L\) 上的根 \(\sigma(\alpha)\) 两两不同，由中国剩余定理有
+\[
+ L\otimes_K L\simeq L[T]/(f)\simeq
+       \prod_{\sigma\in\operatorname{Gal}(L/K)}L,\qquad
+       a\otimes b\longmapsto(a\sigma(b))_\sigma .
+\]
+在第 \(\sigma\) 个分量上，从第一个因子取一个系数，得到的是原值。从第二个因子取同一系数，得到的就是它的 \(\sigma\)-共轭。
+
+\ProseParagraphBreak
+
+即便一个扩张只有恒等自同构，张量积中的两条映射也可能不同。对环同态 \(A\to B\)，同一个 \(B\)-模可以分别沿 \(b\mapsto b\otimes1\) 和 \(b\mapsto1\otimes b\) 换底。下面说明在 \(A\to B\) 忠实平坦时，给这两份模配上什么样的同构，才能由它们恢复一个 \(A\)-模。
+
+% 纲要位置：数论计划纲要.md，第 3262 行。
+% 纲要条目：双重基变换和相容数据
+\subsection{双重换底与下降数据}
+\label{n3:subsec:1102:01}
+
+若 \(B\) 作为 \(A\)-模平坦，且对每个非零 \(A\)-模 \(M\) 都有 \(B\otimes_A M\ne0\)，就称 \(A\to B\) \term[zhongshipingtan]{忠实平坦}[faithfully flat]。平坦性使核、像和余核都可先取再换底，忠实性则让我们从换底后的零模认出原来的零模。因此，一个模复形若在与 \(B\) 张量后正合，原复形也正合。例如，若 \(B\) 作为 \(A\)-模有一组非空基，则 \(B\otimes_A M\) 是以这组基为指标的若干份 \(M\) 的直和，故 \(A\to B\) 忠实平坦。而 \(\mathbb Z\to\mathbb Q\) 虽然平坦，却对每个素数 \(p\) 都把 \(\mathbb Z/p\mathbb Z\) 变成了零模。
+
+\ProseParagraphBreak
+
+从素谱上也能看出这项条件。设 \(B\) 在 \(A\) 上平坦。若它忠实平坦，那么对每个素理想 \(\mathfrak p\subset A\)，纤维环 \(B\otimes_A\kappa(\mathfrak p)\) 非零，其中任一素理想都给出 \(\operatorname{Spec}B\) 中位于 \(\mathfrak p\) 上方的一点。反过来，若素谱映射满射，对任一非零模 \(M\) 取非零元素 \(m\)，写 \(Am\simeq A/I\)。取包含 \(I\) 的极大理想及其上方的 \(B\) 的素理想，就有 \(IB\ne B\)。平坦性使 \(B/IB\) 单射到 \(B\otimes_A M\)，因此后者非零。这就证明了忠实平坦等价于平坦且素谱映射满射。
+
+\ProseParagraphBreak
+
+以下设 \(A\to B\) 忠实平坦。本节没有写下标的张量积都取在 \(A\) 上。令 \(B_2=B\otimes B\)，记两个自然同态为 \(p_1(b)=b\otimes1,\ p_2(b)=1\otimes b\)。给定 \(B\)-模 \(N\)，沿 \(p_1,p_2\) 换底所得的 \(B_2\)-模分别可以写成 \(N\otimes B\) 和 \(B\otimes N\)，其中 \(B_2\) 的第一个因子总作用在左边的分量上。如果 \(N=B\otimes M\) 来自 \(A\)-模 \(M\)，两份拉回之间有典范同构
+\[
+   (b\otimes m)\otimes c\longmapsto b\otimes(c\otimes m).
+\]
+把两边都写成 \(B\otimes_A B\otimes_A M\) 后，这个同构就是将 \(b\otimes c\otimes m\) 送到它自己。因此要比较的是两份 \(M\) 的标量扩张，两个底环因子的次序始终相同。
+
+\ProseParagraphBreak
+
+反过来，设已给出 \(B_2\)-线性同构
+\(\theta:N\otimes B\to B\otimes N\)。在 \(B_3=B\otimes B\otimes B\) 上，把这个同构沿第 \(i,j\) 两个因子换底所得的同构记作 \(\theta_{ij}\)，它从第 \(i\) 份 \(N\) 映到第 \(j\) 份。若在 \(B_3\) 上有
+\begin{equation}\label{n3:eq:flat-descent-cocycle}
+                  \theta_{23}\theta_{12}=\theta_{13},
+\end{equation}
+则称 \((N,\theta)\) 是相对于 \(B/A\) 的\term[xiajiangshuju]{下降数据}[descent datum]。沿乘法映射 \(B_3\to B\) 换底，即限制到三个因子都相等的对角上，这个等式化为一个可逆映射 \(u\) 满足 \(u^2=u\)，故 \(u=1\)。因而在两个因子相等时，\(\theta\) 也自动成为恒等映射。
+
+\ProseParagraphBreak
+
+在有限 Galois 扩张 \(L/K\) 的情形，这个次序怎样与半线性作用相配？沿第 \(\sigma\) 个投影 \(L\otimes_K L\to L\) 换底。第一份 \(N\) 仍是 \(N\)，第二份变成 \(L\otimes_{\sigma,L}N\)，其中 \(a\otimes bv=a\sigma(b)\otimes v\)。因此这个分量上的同构 \(\theta_\sigma\) 从 \(N\) 映到 \(L\otimes_{\sigma,L}N\)。用它的逆定义
+\[
+      T_\sigma(v)=\theta_\sigma^{-1}(1\otimes v),\qquad
+      \theta_\sigma^{-1}(a\otimes v)=aT_\sigma(v).
+\]
+第一式给出的 \(T_\sigma\) 是 \(\sigma\)-半线性的。再看三重张量积中由 \(a\otimes b\otimes c\mapsto a\sigma(b)(\sigma\tau)(c)\) 指定的分量。从第三份的 \(1\otimes v\) 出发，先用 \(\theta_{23}^{-1}\) 得到第二份的 \(1\otimes T_\tau(v)\)，再用 \(\theta_{12}^{-1}\) 得到 \(T_\sigma(T_\tau(v))\)。直接用 \(\theta_{13}^{-1}\) 则得 \(T_{\sigma\tau}(v)\)。这就解释了为什么式~\eqref{n3:eq:flat-descent-cocycle}的次序与\hyperref[n3:sec:1101]{上一节}一致。
+
+% 纲要位置：数论计划纲要.md，第 3263 行。
+% 纲要条目：模的等化子构造
+\subsection{模的忠实平坦下降}
+\label{n3:subsec:1102:02}
+
+先设 \(N=B\otimes_A M\) 已经由 \(A\)-模 \(M\) 换底得到。若 \(n=1\otimes m\)，沿两条映射拉回到 \(B_2\)，用典范同构识别两份模后，两次都得到 \(1\otimes1\otimes m\)。下面用张量积复形的正合性证明逆向结论：两个拉回相同的 \(n\) 都唯一写成 \(1\otimes m\)。
+
+\begin{lemma}\label{n3:lem:augmented-tensor-descent}
+  若 \(A\to B\) 忠实平坦，则对任意 \(A\)-模 \(M\)，增广复形
+  \[
+    0\longrightarrow M\longrightarrow B\otimes M
+     \xrightarrow{\,d^0\,} B^{\otimes 2}\otimes M
+     \xrightarrow{\,d^1\,} B^{\otimes 3}\otimes M\longrightarrow\cdots
+  \]
+  正合。这里 \(M\to B\otimes M\) 将 \(m\) 送到 \(1\otimes m\)，而 \(d^q\) 在 \(q+1\) 个 \(B\) 因子间从左至右的 \(q+2\) 个位置依次插入 \(1\)，并以 \(+,-,+,\ldots\) 交错相加。
+\end{lemma}
+\begin{proof}
+ 连续插入两次时，每一项以相反符号出现两次，故相邻微分复合为零。先在复形左边再张量一个 \(B\)，把多出的因子写在分号之前。在次数 \(q\ge0\) 定义降一次的映射
+ \[
+   h(b\,;\, b_0\otimes\cdots\otimes b_q\otimes m)
+    =bb_0\,;\,b_1\otimes\cdots\otimes b_q\otimes m .
+ \]
+ 当 \(q=0\) 时，右边只有 \(bb_0\otimes m\)，属于增广项。将 \(h\) 作用到 \(d\) 在最左边插入 \(1\) 的那一项，恰好得到原张量。在其他位置插入的项与先作 \(h\)、再作 \(d\) 的项逐一相消，所以 \(hd+dh=1\)。在增广项也有 \(hd=1\)。换底后的复形于是正合，忠实平坦性又把正合性传回原复形。
+\end{proof}
+
+对一般的下降数据，先令 \(\rho:N\to B\otimes N,\ \rho(n)=\theta(n\otimes1)\)。它满足 \(\rho(bn)=(b\otimes1)\rho(n)\)。比较 \(\rho(n)\) 与 \(1\otimes n\)，便得到一个 \(A\)-子模
+\[
+            M=\{n\in N:\rho(n)=1\otimes n\}.
+\]
+两个映射取相同值的子模称为它们的\term[denghuazi]{等化子}[equalizer]。若 \(N=B\otimes M_0\) 带典范下降数据，则差映射 \(n\mapsto\rho(n)-1\otimes n\) 只是引理中 \(d^0\) 的相反数。由正合性，\(M_0\to M\) 是同构。
+
+下面的\term[mozhongshipingtanxiajiang]{模的忠实平坦下降定理}[faithfully flat descent for modules]说明，一般下降数据也可以用同一个等化子恢复。
+
+\begin{theorem}\label{n3:thm:faithfully-flat-module-descent}
+ 给定忠实平坦的环同态 \(A\to B\)，任意下降数据 \((N,\theta)\) 都来自其等化子 \(M\)。具体地，
+ \[
+       B\otimes M\longrightarrow N,\qquad b\otimes m\longmapsto bm
+ \]
+ 是保持下降数据的同构。两组下降数据之间与 \(\theta\) 相容的 \(B\)-线性映射，恰是各自等化子之间的 \(A\)-线性映射换底所得。
+\end{theorem}
+\begin{proof}
+ 写 \(\rho(n)=\sum_i b_i\otimes n_i\)。把式~\eqref{n3:eq:flat-descent-cocycle} 作用在第一份的 \(n\) 上，可得
+ \[
+      \sum_i b_i\otimes\rho(n_i)=\sum_i b_i\otimes1\otimes n_i .
+ \]
+ 左式先用 \(\theta_{12}\) 再用 \(\theta_{23}\)，右式只用 \(\theta_{13}\)。沿乘法 \(B_2\to B\) 换底时，\(b_i\otimes n_i\) 变成 \(b_i n_i\)。此时 \(\theta\) 是恒等映射，因而 \(\sum_i b_i n_i=n\)。
+
+ 因为 \(B\) 平坦，求等化子时可以先换底，再取差映射的核。因此 \(B\otimes M\) 是 \(B\otimes N\) 中以下两个映射的等化子
+ \[
+   b\otimes n'\longmapsto b\otimes\rho(n'),\qquad
+   b\otimes n'\longmapsto b\otimes1\otimes n'.
+ \]
+ 刚才的三重张量等式说明 \(\rho(n)\) 就落在这个子模里，从而 \(\rho\) 实际给出 \(N\to B\otimes M\)。沿乘法把其值送回 \(N\)，得到 \(\sum_i b_i n_i=n\)。反方向，若 \(m\in M\)，则 \(\rho(bm)=(b\otimes1)\rho(m)=b\otimes m\)。这就写出了定理中同构的逆。
+
+ 还须核对在重叠处的识别。对 \(b,c\in B,\ m\in M\)，有
+ \(\theta(bm\otimes c)=(b\otimes c)\rho(m)=b\otimes cm\)，恰与典范同构在 \((b\otimes m)\otimes c\) 上的值一致。最后，若 \(v:N\to N'\) 与两边的下降同构相容，则 \(\rho'v=(1\otimes v)\rho\)，所以 \(v\) 把 \(M\) 映入 \(M'\)。由于刚证的生成式 \(N=B\cdot M\)，限制到 \(M\) 便唯一确定 \(v\)。反过来，任何 \(M\to M'\) 换底后都与典范下降数据相容，再经上述同构就得到所需的 \(v\)。
+\end{proof}
+因此从 \(A\)-模换底到带下降数据的 \(B\)-模给出范畴等价。也可对照 \cite[命题~35.3.9，Tag~023N]{StacksProject}。
+
+% 纲要位置：数论计划纲要.md，第 3264 行。
+% 纲要条目：代数结构的下降
+\subsection{仿射代数的下降}
+\label{n3:subsec:1102:03}
+
+若 \(N\) 还是交换 \(B\)-代数，并且 \(\theta\) 是 \(B_2\)-代数同构，则 \(\rho\) 保持乘法和单位元。对 \(x,y\in M\)，有 \(\rho(xy)=\rho(x)\rho(y)=1\otimes xy\)，且 \(\rho(1)=1\otimes1\)。因此等化子 \(M\) 自然是 \(A\)-代数。\hyperref[n3:subsec:1102:02]{上一小节}的映射 \(b\otimes m\mapsto bm\) 保持单位与乘法，所以同一个构造也证明了交换代数的下降。若相容的 \(B\)-代数同态给定，限制到等化子仍是代数同态。把这些箭头反向，就得到仿射概形及其态射的下降。
+
+\begin{example}\label{n3:exm:inseparable-algebra-gluing}
+  取 \(k=\mathbb F_2(s)\)，其中 \(s\) 是不定元，令 \(B=k[u]/(u^2-s)\)。\(s\) 在 \(s=0\) 处的赋值为一，故 \(s\) 不是平方，\(B\) 是二次域扩张。置 \(D=B[z]/(z^2)\)。在 \(B_2\) 中令 \(u_1=u\otimes1,\ u_2=1\otimes u\)。两份 \(D\) 的变量分别记为 \(z_1,z_2\)，比较同构取为
+  \[
+      z_1\longmapsto z_2+u_1-u_2 .
+  \]
+  在 \(B_2\simeq B[T]/(T^2-s)\) 中，\(u_2\) 对应于 \(T\)，故 \(u_1-u_2\ne0\)。由于特征为二，\((u_1-u_2)^2=s-s=0\)，右边的平方亦为零；减去同一个差即可反解。在三重张量积中有 \((u_1-u_2)+(u_2-u_3)=u_1-u_3\)，故余圈条件成立。现在 \(w=z-u\) 在两边的值相同，因为 \(z_1-u_1\) 映到 \(z_2-u_2\)。它满足 \(w^2=s\)，且 \(1,w\) 是 \(D\) 的一组 \(B\)-基。于是 \(k[W]/(W^2-s)\to D,\ W\mapsto w\) 在换底后是保持数据的同构，下降所得的代数是一个域。若改取 \(z_1\mapsto z_2\)，同一份 \(D\) 则从 \(k[Z]/(Z^2)\) 换底得到。两个同构在 \(z_1\) 上的取值只相差 \(B_2\) 里的幂零元，所得底域上的代数却不相同。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3265 行。
+% 纲要条目：模性质的忠实平坦检验
+\subsection{模性质的忠实平坦检验}
+\label{n3:subsec:1102:04}
+
+已知 \(B\otimes M\) 是有限生成的 \(B\)-模，怎样在 \(M\) 中找出有限组 \(A\)-模生成元？若还知道换底后的关系可以有限生成，这一性质能否传回 \(M\)？
+
+\begin{proposition}\label{n3:prop:descend-module-finiteness}
+  设 \(A\to B\) 忠实平坦，\(M\) 为 \(A\)-模。\(M\) 有限生成、有限呈示或有限局部自由，分别等价于 \(B\otimes M\) 作为 \(B\)-模具有相应性质。对 \(A\)-线性映射，单射、满射和同构也都可以在 \(B\) 上检验。
+\end{proposition}
+\begin{proof}
+ 有限组生成元、有限呈示和局部基经换底仍给出相应的生成元、呈示和局部基。反向先设 \(B\otimes M\) 由 \(x_1,\ldots,x_r\) 生成。把每个 \(x_i\) 写成有限个纯张量之和，将其中出现的 \(M\) 元素生成的子模记为 \(M_0\)。于是 \(B\otimes(M/M_0)=0\)，由忠实性得 \(M=M_0\)。
+
+ 若 \(B\otimes M\) 有限呈示，先由刚才的结论取满射 \(A^n\to M\)，记其核为 \(K\)。在 \(B\) 上它的核为 \(B\otimes K\)。一般地，若 \(F\to L\) 和 \(F'\to L\) 是两个有限自由模到同一模的满射，核分别为 \(K_1,K_2\)，则纤维积 \(F\times_L F'\) 到 \(F,F'\) 的两个投影都是满射，且因目标自由而分裂。于是 \(K_2\oplus F\simeq K_1\oplus F'\)。只要已知其中一个核有限生成，另一个核作为有限生成模的直和因子也有限生成。应用于 \(B^n\to B\otimes M\) 与一份已知的有限呈示，得 \(B\otimes K\) 有限生成，再用第一步得到 \(K\) 有限生成，故 \(M\) 有限呈示。
+
+ 若 \(B\otimes M\) 在 \(B\) 上平坦，则 \(M\) 在 \(A\) 上也平坦。事实上，任一 \(A\)-模单射 \(U\to V\) 经换底仍为单射，再与平坦的 \(B\)-模 \(B\otimes M\) 在 \(B\) 上张量，仍为单射。其结果正是 \(U\otimes M\to V\otimes M\) 在 \(B\) 上的换底，故原映射的核为零。现在若 \(B\otimes M\) 有限局部自由，它既有限呈示又平坦，这两项性质都能传回 \(M\)。由\cref{n3:prop:flat-fp-locally-free}，\(M\) 有限局部自由。最后，平坦性使任一映射换底后的核与余核就是原核及原余核的换底，而忠实性可以检测它们是否为零。这样就分别得到单射、满射和同构的判据。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3266 行。
+% 纲要条目：有效性与仅有局部对象的区别
+\subsection{下降数据的有效性}
+\label{n3:subsec:1102:05}
+
+从 \(B\) 上的一个模恢复 \(A\) 上的模，要分清两个问题。首先，双重交上选出的同构是否满足三重交上的余圈条件？其次，满足余圈条件的这一组数据能否由底上的对象给出？后一个问题问的是下降数据的有效性。
+
+\ProseParagraphBreak
+
+例如在特征不为二的域 \(k\) 上用同一个点的三份副本作覆盖，其环同态是对角映射 \(k\to k^3\)。在每份上取秩一自由模。如果从第一份到第二份、从第二份到第三份都用恒等映射比较，从第一份直接到第三份却乘 \(-1\)，则三个两两比较都是同构；在三重交上，两步比较把 \(1\) 送到 \(1\)，直接比较将它送到 \(-1\)。这些选定的同构连余圈条件都不满足，无法由底上的模同时诱导。
+
+\ProseParagraphBreak
+
+若同构选得彼此相容，\cref{n3:thm:faithfully-flat-module-descent}解决了模的情形，随后对乘法的核验解决了仿射概形的情形。对一般概形，满足余圈条件的下降数据却未必有效。例如在二次 Galois 扩张上，把两条仿射直线沿去掉原点的开集按相同坐标黏合，得到双原点直线。让非平凡共轭同时交换两张图，特别是交换两个原点。这给出相容的下降数据，但不存在基域上的概形使它换底后带有这份数据，见\cite[例~65.14.2，Tag~03FN]{StacksProject}。

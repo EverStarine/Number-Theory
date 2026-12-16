@@ -1,0 +1,143 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 15.4 局部存在定理
+% 纲要位置：数论计划纲要.md，第 788 行。
+
+\section{局部存在定理}
+\label{n1:sec:1504}
+
+已知扩张可以求它的范数群。把题目倒过来，给一个底域乘法群的子群，什么时候能找到扩张，使这个子群正好成为它的范数群？
+
+\ProseParagraphBreak
+
+例如，想得到一个无分歧部分为四次的 \(\mathbb Q_3\) 上的扩张，并要求它的单位范数恰为模 \(9\) 余 \(1\) 的单位。若还要求 \(3^4\) 本身是范数，就要找一个范数群等于 \(3^{4\mathbb Z}(1+9\mathbb Z_3)\) 的扩张。无分歧四次扩张的范数群已经限制了赋值，且允许所有单位。只要另造一个以 \(3\) 为范数、以 \(1+9\mathbb Z_3\) 为单位范数群的有限交换扩张，就可取两个扩张的合成域，让两条条件同时成立。
+
+% 纲要位置：数论计划纲要.md，第 790 行。
+\subsection{范数群的开性和有限指数}
+\label{n1:subsec:1504:01}
+
+设 \(K\) 为非 Archimedes 局部域，记 \(U_K=\mathcal O_K^\times,\ U_K^n=1+\mathfrak m_K^n\)（\(n\ge1\)），并取 \(U_K^0=U_K\)。对有限扩张 \(L/K\)，在各自的统一化元处将赋值规范为 \(1\)，则对 \(x\in L^\times\) 有 \(v_K(Nx)=f(L/K)v_L(x)\)。特别地，
+\begin{equation}\label{n1:eq:norm-units-valuation-image}
+	N_{L/K}(L^\times)\cap U_K=N_{L/K}(U_L),\qquad
+	v_K(N_{L/K}(L^\times))=f(L/K)\mathbb Z .
+\end{equation}
+
+\begin{proposition}\label{n1:prop:finite-norm-open}
+	设 \(L/K\) 是非 Archimedes 局部域的有限可分扩张。则 \(N_{L/K}(L^\times)\) 是 \(K^\times\) 中的开有限指数子群。
+\end{proposition}
+\begin{proof}
+	由\cref{n1:thm:local-norm-limitation}，范数群的指数有限。单位群 \(U_L\) 紧，范数连续，故 \(N_{L/K}(U_L)\) 是 \(U_K\) 的闭子群。由\eqref{n1:eq:norm-units-valuation-image}，在每个固定赋值的开闭子集内，若该赋值处有一个范数，则该赋值处的其余范数与它的比值都是单位范数。由此每个赋值层中的范数集合或为空，或为这个紧子群的一个陪集。因此整个范数群是闭的。它的补集是有限多个闭陪集的并，故它也是开的。
+\end{proof}
+
+因此每个这样的范数群都包含充分深的 \(U_K^n\)。反过来，要实现任一开有限指数子群，就需要能造出单位范数群恰为指定一层 \(U_K^n\) 的扩张。
+
+% 纲要位置：数论计划纲要.md，第 791 行。
+\subsection{从给定开子群构造有限层}
+\label{n1:subsec:1504:02}
+
+固定统一化元 \(\pi\)，设 \(q=|k_K|\)。无分歧 \(m\) 次扩张的范数群是 \(\pi^{m\mathbb Z}U_K\)。为使单位范数群恰为 \(U_K^n\)，我们从多项式 \(f(X)=\pi X+X^q\) 出发，用 \(f\) 的迭代选取生成元，再用与 \(f\) 交换的幂级数求出它的共轭元。这样得到的第 \(n\) 层扩张以 \(\pi^{\mathbb Z}U_K^n\) 为范数群。对一般 Lubin–Tate 形式模的构造及其相互比较，见\chapref{n1:ch:16}；这里采用的递推也可对照\cite[第~I~章引理~2.11、命题~2.12~及定理~3.6]{Milne-CFT}。
+
+\begin{lemma}\label{n1:lem:unit-polynomial-lifts}
+	设 \(R=\mathcal O_K\)，\(f(X)=\pi X+X^q\)。对每个 \(R\)-系数线性形式 \(\ell(X_1,\ldots,X_s)\)，恰有一个常数项为零、一次项为 \(\ell\) 的形式幂级数 \(H\in R[[X_1,\ldots,X_s]]\) 满足
+	\[
+		f(H)=H(f(X_1),\ldots,f(X_s)).
+	\]
+\end{lemma}
+\begin{proof}
+	从 \(\ell\) 开始按总次数求系数。若等式已成立至 \(j-1\) 次，其中 \(j\ge2\)，将当前近似加上 \(j\) 次齐次式 \(B\)。左边 \(f(H)\) 在 \(j\) 次只多出线性项所给的 \(\pi B\)，右边把 \(B\) 中各变量换成 \(\pi X_i\) 后在 \(j\) 次多出 \(\pi^j B\)。因此两边之差的 \(j\) 次部分增加 \((\pi-\pi^j)B\)。原差的每个系数都在 \(\pi R\) 中，因为模 \(\pi\) 时 \(f(X)=X^q\)，而剩余域上 \(H(\boldsymbol X)^q=H(X_1^q,\ldots,X_s^q)\)。由于 \(1-\pi^{j-1}\) 是单位，存在唯一的整系数 \(B\) 将该次误差消去。依次确定每一次齐次项，即得所求级数。
+\end{proof}
+
+以 \([a](X)\) 记一次项为 \(aX\) 的解，以 \(F(X,Y)\) 记一次项为 \(X+Y\) 的解。与 \(f\) 交换的级数复合后仍与 \(f\) 交换，比较一次项，由唯一性得
+\[
+	[1](X)=X,\quad [0](X)=0,\quad [\pi]=f,\quad
+	[ab]=[a]\circ[b],\quad [a+b](X)=F([a](X),[b](X)).
+\]
+同理 \(F(X,0)=X,\ F(0,Y)=Y\)，故 \(F(X,Y)-X-Y\) 同时被 \(X\) 与 \(Y\) 整除。于是 \(F(X,Y)-X=Y(1+XJ(X,Y))\)，其中 \(J\in R[[X,Y]]\)。在有限扩张的极大理想中代入元素时，这些整系数级数都收敛。因此若 \(x,y\) 都有正赋值，\(F(x,y)-x\) 与 \(y\) 的赋值相同；若 \(a\in R^\times\)，则 \([a](x)\) 与 \(x\) 的赋值相同。
+
+\begin{theorem}\label{n1:thm:finite-unit-test-fields}
+	令 \(\lambda_0=0\)，取 \(f\) 的非零根 \(\lambda_1\)，再递归选取 \(f(\lambda_{n+1})=\lambda_n\)。对每个 \(n\ge1\)，\(E_n=K(\lambda_n)\) 是次数 \(e_n=(q-1)q^{n-1}\) 的全分歧交换扩张，\(\lambda_n\) 是统一化元。它的自同构由
+	\[
+		\sigma_a(\lambda_n)=[a](\lambda_n),\qquad a\in R^\times
+	\]
+	给出，其中 \(\sigma_a\) 只由 \(a\) 模 \(\pi^n\) 的类决定，且 \(a\mapsto\sigma_a\) 诱导 \(R^\times/(1+\pi^nR)\) 到 \(\operatorname{Gal}(E_n/K)\) 的同构。这些同构与各层间的限制相容。若 \(\sigma_a\ne1\)，则 \(s=v_K(a-1)<n\) 与单位代表的选取无关，并且
+	\begin{equation}\label{n1:eq:unit-test-lower-displacement}
+		v_{E_n}(\sigma_a\lambda_n-\lambda_n)=q^s .
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	用 \(f^{\circ j}\) 表示复合 \(j\) 次，\(f^{\circ0}(X)=X\)。元素 \(\lambda_n\) 满足
+	\[
+		P_n(X)=\pi+\bigl(f^{\circ(n-1)}(X)\bigr)^{q-1}=0
+	\]
+	因为 \(f^{\circ(n-1)}(\lambda_n)=\lambda_1\) 且 \(\lambda_1^{q-1}=-\pi\)。这是 \(e_n\) 次首一多项式，常数项为 \(\pi\)，模 \(\pi\) 只剩最高项，故它是 Eisenstein 多项式。这证明了次数和全分歧性，并给出 \(v_{E_n}(\lambda_n)=1\)。对 \(0\le s<n\)，因 \(E_{n-s}\subseteq E_n\)，有 \(v_{E_n}(\lambda_{n-s})=e_n/e_{n-s}=q^s\)。
+
+	给定 \(a\in R^\times\)，\([a](\lambda_n)\) 在 \(E_n\) 中，且经 \(f^{\circ(n-1)}\) 变为非零元 \([a](\lambda_1)\)，再经 \(f\) 则变为零。故它也是 \(P_n\) 的根。对不同单位 \(a,b\)，由 \(a=b+(a-b)\) 有 \([a](\lambda_n)=F([b](\lambda_n),[a-b](\lambda_n))\)。因此两根之差的赋值等于 \([a-b](\lambda_n)\) 的赋值。若 \(s=v_K(a-b)<n\)，写 \(a-b=\pi^sc\)，其中 \(c\) 是单位，则
+	\[
+		v_{E_n}\bigl([a](\lambda_n)-[b](\lambda_n)\bigr)
+		=v_{E_n}\bigl([c](\lambda_{n-s})\bigr)=q^s .
+	\]
+	若 \(a-b\in\pi^nR\)，则 \([a-b](\lambda_n)=0\)，两根相同。这样恰得到 \(|(R/\pi^nR)^\times|=e_n\) 个互异的根，故 \(P_n\) 在 \(E_n\) 中可分且完全分裂。\(E_n\) 的每个 \(K\)-自同构由 \(\lambda_n\) 的像决定，并与整系数级数的收敛求值交换。所以 \(\sigma_a\sigma_b(\lambda_n)=[b]([a](\lambda_n))=[ab](\lambda_n)\)，这就证明了群同构，取 \(b=1\) 得\eqref{n1:eq:unit-test-lower-displacement}。再对 \(\lambda_n\) 的像施行 \(f\) 就是较低层的作用。
+\end{proof}
+
+\begin{proposition}\label{n1:prop:unit-test-norms}
+	对上述 \(E_n/K\)，有 \(N_{E_n/K}(E_n^\times)=\pi^{\mathbb Z}U_K^n\)。
+\end{proposition}
+\begin{proof}
+	置 \(\lambda=\lambda_n,\ e=e_n,\ v=v_{E_n}\)。\(P_n\) 的常数项给出 \(N(-\lambda)=\pi\)。为使范数多出一个因子 \(h\in U_K^n\)，可以尝试将最小多项式的常数项从 \(\pi\) 改为 \(\pi h\)，再在原扩张中寻找新根。记改后的多项式为 \(P_n(X)+\Delta\)，其中 \(\Delta=\pi(h-1)\)。可设 \(h\ne1\)。对复合多项式逐次求导，
+	\[
+		\delta=v(P_n'(\lambda))=(q-2)q^{n-1}+(n-1)e=ne-q^{n-1}.
+	\]
+	公式的第一项来自幂 \(q-1\) 的求导因子 \((q-1)\lambda_1^{q-2}\)，其余 \(n-1\) 项来自依次求导的 \(f'\)。这里 \(q-1\) 是单位，且 \(f'(\lambda_j)=\pi+q\lambda_j^{q-1}\) 的赋值均为 \(e\)：在混合特征时第二项的赋值严格大于 \(e\)，在等特征时第二项为零。由\eqref{n1:eq:unit-test-lower-displacement}，\(\lambda\) 与任一其他共轭根的差的赋值至多是 \(q^{n-1}\)。另一方面 \(v(\Delta)\ge(n+1)e\)，故 \(k=v(\Delta)-\delta>q^{n-1}\)。
+
+	现在把变量写为 \(\lambda+tY\)。要使一次项系数 \(P_n'(\lambda)t\) 与常数项 \(\Delta\) 有相同赋值，就要取 \(v(t)=v(\Delta)-\delta=k\)。令 \(t=\lambda^k\)。利用所有共轭根分解 \(P_n\)，有
+	\[
+		\frac{P_n(\lambda+tY)+\Delta}{P_n'(\lambda)t}
+		=Y\prod_{\sigma\ne1}\left(1+\frac{tY}{\lambda-\sigma\lambda}\right)
+		  +\frac{\Delta}{P_n'(\lambda)t}.
+	\]
+	因为 \(k>q^{n-1}\)，每个分式 \(t/(\lambda-\sigma\lambda)\) 都有正赋值。将末尾的单位记为 \(c\)，则右侧为整系数多项式，约化后只剩 \(Y+\bar c\)。由\cref{n1:thm:hensel-simple-root}，存在 \(Y\in\mathcal O_{E_n}\) 使右侧为零。所得根 \(\gamma=\lambda+tY\) 在 \(E_n\) 中。新多项式仍为 \(e\) 次 Eisenstein 多项式，因此 \(K(\gamma)=E_n\)，且 \(N(-\gamma)=\pi h\)。故 \(h=N(\gamma/\lambda)\)。
+
+	已知 \(\pi^{\mathbb Z}U_K^n\) 包含在范数群中，且在 \(K^\times\) 中的指数为 \(e\)。由有限层互反同构，范数群在 \(K^\times\) 中的指数也是 \([E_n:K]=e\)。因此上述包含是等号。
+\end{proof}
+
+\begin{theorem}[局部存在定理]\label{n1:thm:local-norm-existence}
+	对非 Archimedes 局部域 \(K\)，每个开有限指数子群 \(H\subseteq K^\times\) 都是某个有限交换扩张的范数群。
+\end{theorem}
+\begin{proof}
+	由开性取 \(n\ge1\) 使 \(U_K^n\subseteq H\)。又因商群有限，可以取 \(m\ge1\) 使 \(\pi^m\in H\)。令 \(K_m/K\) 为无分歧 \(m\) 次扩张，取合成域 \(P=E_nK_m\)。它是有限交换扩张。由有限层互反映射在商群上的相容性，一个 \(x\in K^\times\) 的互反像在 \(P\) 上恒等当且仅当它在两个子域上都恒等。因此
+	\[
+		N_{P/K}(P^\times)=
+		(\pi^{\mathbb Z}U_K^n)\cap(\pi^{m\mathbb Z}U_K)
+		=\pi^{m\mathbb Z}U_K^n\subseteq H.
+	\]
+	记 \(\rho=\operatorname{rec}_{P/K}\)，取子群 \(S=\rho(H)\) 的固定域 \(L=P^S\)。若 \(x\in K^\times\)，则 \(\operatorname{rec}_{L/K}(x)=1\) 恰好当 \(\rho(x)\in S\)。由于 \(\ker\rho\subseteq H\)，\(\rho(H)\) 的原像正是 \(H\)。由有限层互反定理的核公式，\(H=N_{L/K}(L^\times)\)。
+\end{proof}
+
+回到节首的问题。在 \(K=\mathbb Q_3\) 中取 \(\pi=3\)，上面的 \(E_2/K\) 具有范数群 \(3^{\mathbb Z}(1+9\mathbb Z_3)\)。把它与无分歧四次扩张 \(K_4\) 合成，范数群就是 \(3^{4\mathbb Z}(1+9\mathbb Z_3)\)。\(E_2/K\) 全分歧且次数为 \(6\)，故合成域的分歧指数至少为 \(6\)。它又包含 \(K_4\)，所以剩余次数至少为 \(4\)。两者之积是合成域的次数，至多为 \(6\cdot4\)，因而两个下界同时取到。
+
+% 纲要位置：数论计划纲要.md，第 792 行。
+\subsection{实现扩张的唯一性}
+\label{n1:subsec:1504:03}
+
+\term[jubucunzai]{局部存在定理}[local existence theorem]给出了实现指定范数群的有限交换扩张。固定可分闭包，在其中比较两个这样的扩张。若有限交换扩张 \(L_1/K,L_2/K\) 都以 \(H\) 为范数群，令 \(P=L_1L_2\)。记 \(\rho=\operatorname{rec}_{P/K}\)。子群 \(\operatorname{Gal}(P/L_i)\) 在 \(\rho\) 下的逆像同为 \(H\)。因 \(\rho\) 是满射，对两个相同的逆像取像，便知两个子群相等。再取不动域，得到 \(L_1=L_2\)。这样，给定范数条件后，实现它的域与证明中选取的 \(n,m\) 或统一化元无关。
+
+% 纲要位置：数论计划纲要.md，第 793 行。
+\subsection{包含、交与合成的反向对应}
+\label{n1:subsec:1504:04}
+
+\begin{corollary}[范数子群对应]\label{n1:cor:local-class-field-lattice}
+	在 \(K\) 的固定可分闭包中，有限交换扩张与 \(K^\times\) 的开有限指数子群通过范数群反序一一对应。若 \(H_i=N_{L_i/K}(L_i^\times)\)，则 \(L_1L_2\) 对应 \(H_1\cap H_2\)，\(L_1\cap L_2\) 对应 \(H_1H_2\)，且 \([L_i:K]=[K^\times:H_i]\)。
+\end{corollary}
+\begin{proof}
+	存在性和唯一性已证。到公共合成域 \(P\) 的互反满射把每个 \(H_i\) 送到 \(\operatorname{Gal}(P/L_i)\)，其核包含在两个 \(H_i\) 中。域的包含对应于子群的反向包含，合成域对应子群之交，域的交对应两个子群生成的群。这里群交换，生成的群就是乘积。将这些关系沿满射取逆像，并用有限层互反同构计算指数，便得各式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 794 行。
+% 纲要条目：范数群的分歧判据
+\subsection{范数群的分歧判据}
+\label{n1:subsec:1504:05}
+
+设 \(H\) 对应 \(L/K\)。由\eqref{n1:eq:norm-units-valuation-image}，\(v_K(H)=f(L/K)\mathbb Z\)。因此 \(L/K\) 全分歧当且仅当 \(v_K(H)=\mathbb Z\)。再取最大无分歧子域 \(K_f\)，无分歧互反公式表明 \(\operatorname{rec}_{L/K}(U_K)\) 落在惯性群中。若一个互反像属于惯性群，则代表元的赋值是 \(f\) 的倍数；由上式，可除去同赋值的范数，使代表元成为单位。因此单位的像恰为惯性群，其阶为 \([U_K:H\cap U_K]\)。扩张无分歧恰在 \(U_K\subseteq H\) 时成立。给定 \(a\in K^\times\)，它在这一扩张上的互反作用为恒等恰在 \(a\in H\) 时成立；取 \(H=K^\times\) 所得的域就是 \(K\)。
+
+\begin{example}\label{n1:exm:negative-uniformizer-norm-subgroup}
+	取 \(K=\mathbb Q_3\)，将 \(\langle-3\rangle(1+3\mathbb Z_3)\) 作为范数条件。它在 \(K^\times\) 中的指数是二，而其赋值像是整个 \(\mathbb Z\)，故对应域是全分歧二次扩张。实际上 \(L=K(\sqrt3)\) 已实现它：统一化元 \(\sqrt3\) 的范数为 \(-3\)，而单位范数恰为模 \(3\) 余 \(1\) 的单位（\cref{n1:thm:local-unramified-unit-norm}）。在这个固定的全分歧域中，\(-3\) 的互反像为恒等，\(3\) 的互反像却非平凡。
+\end{example}

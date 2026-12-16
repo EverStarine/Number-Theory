@@ -1,0 +1,90 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第二卷第 28.1 节。
+
+\section{平滑表示与紧开子群}
+\label{n2:sec:2801}
+
+在\secref{n2:sec:2504}的升层构造中，同一个新形式 \(f\) 能在较高层产生 \(f(z),f(pz)\) 等不同函数。到\hyperref[n2:ch:29]{下一章}，这些函数提升后将成为同一自守表示中的向量。要说明它们在素数 \(p\) 处有何区别，先要问局部表示中哪些向量被指定的矩阵子群固定。
+
+\ProseParagraphBreak
+
+设 \(\mathfrak p\) 是局部整数环的极大理想。先要求向量被所有模 \(\mathfrak p\) 等于单位矩阵的矩阵固定。若把模数换成 \(\mathfrak p^2\)，需要检查的矩阵就少了，原来的不变向量仍满足要求。依次取模 \(\mathfrak p^m\) 的条件，所得不变空间逐级相含。如果每个向量都在某一级出现，便得到下面的平滑性条件。
+
+\subsection{平滑性的判据}
+\label{n2:subsec:2801:01}
+
+本章的有限位置取非 Archimedes 局部域 \(F\)。记赋值环为 \(\mathcal O\)，极大理想为 \(\mathfrak p=\varpi\mathcal O\)，剩余域有 \(q\) 个元素。取 \(v(\varpi)=1\)，简写 \(|x|=q^{-v(x)}\)（\(x\ne0\)）。置
+\[
+ G=\mathrm{GL}_2(F),\qquad K=\mathrm{GL}_2(\mathcal O),\qquad
+ K(m)=1+\varpi^m M_2(\mathcal O)\quad(m\ge1).
+\]
+取 \(K(0)=K\)。矩阵群的拓扑由四个矩阵元的拓扑给出。在紧开集 \(M_2(\mathcal O)\) 内，行列式为单位是既开又闭的条件，故 \(K\) 是紧开子群。各 \(K(m)\) 构成单位矩阵处的一组邻域基。对 \(m\ge1\)，模 \(\mathfrak p^m\) 归约是从 \(K\) 到 \(\mathrm{GL}_2(\mathcal O/\mathfrak p^m)\) 的满射：提升矩阵元后，行列式模 \(\mathfrak p\) 仍非零，故矩阵仍可逆。其核为 \(K(m)\)，所以这些子群在 \(K\) 中正规且开。
+
+\ProseParagraphBreak
+
+设 \(\pi\) 在复向量空间 \(V\) 上给出 \(G\) 的线性作用。若对每个 \(v\in V\)，都有一个紧开子群固定它，就称 \((\pi,V)\) 为\term[pinghuabiaoshi]{平滑表示}[smooth representation]。用 \(V^U\) 表示子群 \(U\) 的不变向量空间。由于任一单位元邻域都包含某个 \(K(m)\)，平滑性等价于 \(V=\bigcup_{m\ge0}V^{K(m)}\)。设紧开子群 \(U\) 固定 \(v\)。映射 \(g\mapsto\pi(g)v\) 在每个陪集 \(gU\) 上为常值，因为对 \(u\in U\) 有 \(\pi(gu)v=\pi(g)v\)。
+
+\ProseParagraphBreak
+
+例如在 \(F^2\) 上取局部常值、紧支撑的函数 \(\phi\)，以 \((\pi(g)\phi)(x)=\phi(g^{-1}x)\) 定义作用。其支撑包含于某个球 \(\varpi^{-b}\mathcal O^2\)。球是紧的，局部常值性允许选定一个共同的 \(a\) 后，将它分成有限个 \(\varpi^a\mathcal O^2\) 的陪集，使 \(\phi\) 在每个陪集上为常数。若 \(m\ge1\) 且 \(m-b\ge a\)，则 \(K(m)\) 保持大球不变，并使其中每一点的改变量都属于 \(\varpi^a\mathcal O^2\)。这就为每个函数找到了一个固定它的紧开子群。
+
+\subsection{可容许表示的固定空间}
+\label{n2:subsec:2801:02}
+
+若平滑表示 \(V\) 对每个紧开子群 \(U\) 都满足 \(\dim_{\mathbb C}V^U<\infty\)，称它为\term[kerongxubiaoshi]{可容许表示}[admissible representation]。只检查 \(K(m)\) 就够了，因为 \(K(m)\subset U\) 时有 \(V^U\subset V^{K(m)}\)。上面的函数表示虽平滑，却不可容许。例如各个壳 \(\varpi^j\mathcal O^2\setminus\varpi^{j+1}\mathcal O^2\) 的示性函数全被 \(K\) 固定，且因支撑互不相交而线性无关。
+
+\ProseParagraphBreak
+
+在 \(G\) 上取使 \(K\) 体积为一的 Haar 测度 \(\mathrm dg\)。以下用矩阵元的测度来验证它的左右不变性。若 \(\mathrm dX\) 是四个矩阵元的加法测度之积，则 \(|\det X|^{-2}\mathrm dX\) 在可逆矩阵上满足两种不变性。事实上，左乘 \(g\) 对两列各伸缩 \(|\det g|\)，右乘时对两行有同样的伸缩，所以两种乘法都使 \(\mathrm dX\) 乘以 \(|\det g|^2\)，恰与分母的变化抵消。再乘一个正常数即得所需规范。对紧开 \(U\)，置
+\begin{equation}\label{n2:eq:2801:average}
+ P_Uv=\frac1{\operatorname{vol}(U)}\int_U\pi(u)v\,\mathrm du .
+\end{equation}
+平滑性使被积向量在 \(U\) 内某个开子群的陪集上为常数，紧性又使陪集数有限，故这个积分只是有限个向量的加权和。左平移不变性表明 \(P_Uv\in V^U\)，而对 \(v\in V^U\) 有 \(P_Uv=v\)。
+\begin{proposition}\label{n2:prop:2801:invariants}
+ 紧开子群 \(U\) 的不变向量函子保持复平滑表示的短正合列。
+\end{proposition}
+\begin{proof}
+ 对短正合列 \(0\to A\to V\to W\to0\)，若 \(V\) 中的 \(U\)-不变向量在 \(W\) 中映为零，它就在 \(A^U\) 中。接下来要证明 \(V^U\to W^U\) 为满射。若 \(\bar v\) 是商表示中的 \(U\)-不变向量，任取一个提升 \(v\)，再取 \(P_Uv\)。投影与有限求和可交换，故这个不变向量仍投到 \(P_U\bar v=\bar v\)。
+\end{proof}
+
+在非零不可约可容许表示中，每个与 \(G\) 作用交换的线性算子 \(A\) 都是标量。取 \(U\) 使 \(V^U\ne0\)，则 \(A\) 保持这个有限维复空间，所以 \(A|_{V^U}\) 有本征值 \(\lambda\)。全空间中 \(\ker(A-\lambda)\) 是非零的不变子空间，不可约性使它等于 \(V\)。特别地，标量矩阵 \(zI\) 的作用是标量 \(\omega_\pi(z)\)。群乘法说明 \(\omega_\pi\) 是 \(F^\times\) 的特征。若非零向量被 \(K(m)\) 固定，\(m\ge1\)，则 \(\omega_\pi\) 的核包含 \(1+\mathfrak p^m\)，因而是开子群。称 \(\omega_\pi\) 为表示的\term[zhongxintezheng]{中心特征}[central character]。
+
+\subsection{酉表示中的紧群有限向量}
+\label{n2:subsec:2801:03}
+
+在复 Hilbert 空间上，若每个 \(\pi(g)\) 都保持内积，且每条轨道 \(g\mapsto\pi(g)v\) 在范数拓扑下连续，就得到一个酉表示。对其中的任一向量，式~\eqref{n2:eq:2801:average} 可按连续向量值函数的积分理解。取 \(U=K(m)\)，则
+\[
+ \|P_{K(m)}v-v\|\le\sup_{u\in K(m)}\|\pi(u)v-v\|\longrightarrow0.
+\]
+平均后的向量都被 \(K(m)\) 固定，因而是平滑向量。令 \(m\to\infty\)，上式说明平滑向量稠密。在给定的平滑表示上，如有正定的 \(G\)-不变 Hermite 内积，则取完备化即可得到酉实现。轨道在稠密的平滑子空间上局部常值，再利用算子保范数，便可推出完备化上每条轨道都连续。
+
+\ProseParagraphBreak
+
+若 \(v\) 的所有 \(K\)-平移张成有限维空间，称 \(v\) 为 \(K\)-有限向量。这里 \(K=\mathrm{GL}_2(\mathcal O)\) 是紧开子群；平滑向量的 \(K\)-轨道甚至是有限集，因为其稳定子在 \(K\) 中指数有限。反过来，在上述酉表示中，若 \(E=\operatorname{span}\pi(K)v\) 有限维，则 \(P_{K(m)}E\subset E\)。这些像是递增的子空间，它们的并在 \(E\) 中稠密，有限维性使它们最终等于 \(E\)。于是 \(v\) 被某个 \(K(m)\) 固定。到了实位置，最大紧子群的单位连通分支是圆群；函数 \(e^{ik\theta}\) 的所有旋转平移张成一维空间，\(k\ne0\) 时它并不被单位元的任何邻域固定。\secref{n2:sec:2805} 将用这些整数权描述实离散系列。
+
+\subsection{平滑表示的基本构造}
+\label{n2:subsec:2801:04}
+
+从子群上的表示构造 \(G\) 的表示时，一种办法是把 \(G\) 上不同陪集作为函数的支撑。设 \(J\subset G\) 是开子群，\(\sigma\) 是 \(J\) 在 \(E\) 上的平滑表示。取所有满足
+ \(f(jg)=\sigma(j)f(g)\) 的局部常值函数 \(f:G\to E\)，要求其支撑在 \(J\backslash G\) 中的像紧。这里商空间离散，因而只允许有限多个 \(Jg\)。以右平移 \((\pi(h)f)(g)=f(gh)\) 作用，所得表示称为\term[jinyoudao]{紧诱导}[compact induction]，记为 \(\mathrm{c\text{-}Ind}_J^G\sigma\)。支撑在 \(J\) 上、在单位元处取值 \(e\) 的函数记为 \(f_e\)。对 \(j\in J\) 有 \(\pi(j)f_e=f_{\sigma(j)e}\)，所以在 \(J\) 中固定 \(e\) 的紧开子群也固定 \(f_e\)。每个函数都是有限个 \(f_e\) 的右平移之和，取相应紧开子群的共轭再取交，便知紧诱导是平滑表示。
+
+\ProseParagraphBreak
+
+对任意平滑表示 \(V\)，将一个 \(G\)-同态限制到这些 \(f_e\) 上，就得到紧诱导的\term[Frobeniushufanlu]{Frobenius 互反律}[Frobenius reciprocity]
+\[
+ \operatorname{Hom}_G(\mathrm{c\text{-}Ind}_J^G\sigma,V)
+      \simeq\operatorname{Hom}_J(E,V).
+\]
+事实上，若 \(T\) 属于左边的空间，则 \(A(e)=T(f_e)\) 满足 \(A(\sigma(j)e)=\pi(j)A(e)\)。反过来，给定右边的 \(A\)，将支撑于 \(Jg\) 的 \(\pi(g^{-1})f_e\) 送到 \(\pi(g^{-1})A(e)\)。换代表 \(g\mapsto jg\) 后，函数在新代表处取值 \(\sigma(j)e\)，而 \(A(\sigma(j)e)=\pi(j)A(e)\)，所以像不变。按支撑相加即得唯一的延拓。
+
+\ProseParagraphBreak
+
+要取对偶，将代数对偶 \(V^*\) 中被某个紧开子群固定的泛函收在一起，记为\term[pinghuaduiou]{平滑对偶}[smooth contragredient] \(V^\vee\)，其中 \((\pi^\vee(g)\ell)(v)=\ell(\pi(g^{-1})v)\)。对紧开子群 \(U\)，有 \((V^\vee)^U\simeq(V^U)^*\)。一边将泛函限制于 \(V^U\)，另一边则把 \(l\in(V^U)^*\) 延拓为 \(l\circ P_U\)；对 \(U\)-不变泛函 \(\ell\) 有 \(\ell(P_Uv)=\ell(v)\)，故两边互逆。当 \(V\) 可容许时，在各层取两次对偶都得到原有限维空间，取并便知自然求值映射 \(V\to(V^\vee)^\vee\) 是同构。
+
+\ProseParagraphBreak
+
+再设 \(B\) 为上三角子群，\(N=\{n(x):x\in F\}\)，其中 \(n(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)\)。若想让 \(N\) 在一个商空间上作用平凡，必须把每个 \(\pi(n)v-v\) 都送到零。把它们的线性张成空间记为 \(V(N)\)，则 \(V_N=V/V(N)\) 是具备该性质的最大商。对角子群正规化 \(N\)，因而可在商上作用。对 \(t=\operatorname{diag}(a,d)\)，将商上原有的作用再乘 \(|a/d|^{-1/2}\)，所得对角群表示称为规范化的\term[Jacquetmo]{Jacquet 模}[Jacquet module]。\footnote{埃尔韦·雅凯（Hervé Jacquet，1939 年生）研究了幺幂子群的余不变量及自守 \(L\) 函数。}这个因子与 \(t n(x)t^{-1}=n(ax/d)\) 对加法测度的伸缩有关，\hyperref[n2:sec:2802]{下一节}会在诱导表示中看到相反的半次幂。
+
+\ProseParagraphBreak
+
+这里取 \(N\)-余不变量也保持短正合列。关键在于 \(v\in V(N)\) 当且仅当它被某个 \(N_j=n(\varpi^{-j}\mathcal O)\) 的归一化平均送到零，其中 \(j\ge0\)。用 \(N_j\) 自身的 Haar 概率测度取平均，平滑性使它仍是有限个向量的加权和。确实，有限个差 \(\pi(n_i)v_i-v_i\) 的和只涉及有限多个 \(n_i\)，取 \(j\) 使其都在 \(N_j\) 内，积分的平移不变性便给出零。反之，若平均为零，\(v\) 就等于 \(v-\operatorname{avg}_{N_j}v\)；将平均写成有限和，可见这个差属于 \(V(N)\)。因此对任一子表示 \(A\subset V\) 有 \(A\cap V(N)=A(N)\)，诱导映射 \(A_N\to V_N\) 仍为单射。再将 \(\pi(n)v-v\) 投影到 \(V/A\)，恰好得到商表示中全部相应的差，便得中间项的正合性及末端的满射。

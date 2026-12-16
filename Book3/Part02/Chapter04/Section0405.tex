@@ -1,0 +1,136 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 4.5 有理函数的 Weil 互反律
+% 纲要位置：数论计划纲要.md，第 2908 行。
+
+\section{有理函数的 Weil 互反律}
+\label{n3:sec:0405}
+
+给定两个非零函数 \(f,g\)，可以在 \(g\) 的零点处乘入 \(f\) 的值，在 \(g\) 的极点处除以 \(f\) 的值。例如 \(a,b,c\) 是三个互异的有理点，\(g\) 只在 \(a\) 处有一个二阶零点，只在 \(b,c\) 两处各有一个一阶极点，就应计算 \(f(a)^2/(f(b)f(c))\)。若这些点都不是 \(f\) 的零点或极点，这个商便有意义。交换 \(f,g\) 以后，两次计算会有什么关系？下面先在射影直线上算一个例子，再考虑一般曲线，以及两个函数的零点或极点重合时该怎样定义乘积。
+
+% 纲要位置：数论计划纲要.md，第 2910 行。
+% 纲要条目：除子上的函数求值与支集条件
+\subsection{函数在除子上的值}
+\label{n3:subsec:0405:01}
+
+设 \(C\) 是完美域 \(k\) 上的光滑射影几何整曲线，\(f\in k(C)^\times\)。若除子 \(D=\sum_P n_P P\) 的支集与 \(\operatorname{div}(f)\) 的支集不相交，则 \(f\) 在每个 \(n_P\ne0\) 的闭点 \(P\) 都是局部环中的单位。其剩余类 \(f(P)\) 属于 \(\kappa(P)^\times\)，其中 \(\kappa(P)\) 是 \(P\) 的剩余域。定义
+\[
+ f(D)\coloneqq \prod_{P\in\operatorname{supp}D}N_{\kappa(P)/k}\bigl(f(P)\bigr)^{n_P}\in k^\times .
+\]
+乘上一个常数 \(c\in k^\times\)，便有 \((cf)(D)=c^{\deg D}f(D)\)，因为 \(N_{\kappa(P)/k}(c)=c^{[\kappa(P):k]}\)。特别地，在次数零的除子上求值，不受函数的非零常数倍影响。
+
+% 纲要位置：数论计划纲要.md，第 2911 行。
+% 纲要条目：\(f(\operatorname{div}g)=g(\operatorname{div}f)\) 的互反关系
+\subsection{主除子上的互反律}
+\label{n3:subsec:0405:02}
+
+在 \(\mathbb P^1_k\) 上取坐标 \(t\)，并取不同的 \(a,b\in k^\times\)。函数 \(f=t\) 的主除子是 \([0]-[\infty]\)，而 \(g=(t-a)/(t-b)\) 的主除子是 \([a]-[b]\)。于是 \(f(\operatorname{div}g)=a/b\)。反过来，\(g(0)=a/b,\ g(\infty)=1\)，故 \(g(\operatorname{div}f)\) 也等于 \(a/b\)。
+
+\ProseParagraphBreak
+
+一般曲线上的\term[Weilhufanlv]{Weil 互反律}[Weil reciprocity law]\footnote{安德烈·韦伊（André Weil，1906--1998），法国数学家，研究了代数曲线、Abel 簇及其算术。}断言，只要 \(f,g\in k(C)^\times\) 的主除子支集不相交，就有
+\begin{equation}\label{n3:eq:curve-weil-evaluation}
+ f(\operatorname{div}g)=g(\operatorname{div}f).
+\end{equation}
+若 \(f,g\) 在同一点都为零，直接求值就会在乘积中引入零。若两个函数在该点都有极点，或一个有零点、另一个有极点，直接求值还会遇到分母为零的问题。怎样提取在这些点仍可相乘的局部因子？
+
+% 纲要位置：数论计划纲要.md，第 2912 行。
+% 纲要条目：局部参数、tame symbol 与支集相交的版本
+\subsection{驯符号}
+\label{n3:subsec:0405:03}
+
+取闭点 \(P\) 处的局部参数 \(u\)。写 \(f=u^m A,\ g=u^n B\)，其中 \(m,n\in\mathbb Z\)，\(A,B\) 都是局部单位，横线表示在 \(\kappa(P)\) 中取剩余类。定义 \(P\) 处的\term[xunfuhao]{驯符号}[tame symbol]
+\[
+ (f,g)_P\coloneqq (-1)^{mn}\frac{\overline A^{\,n}}{\overline B^{\,m}}\in\kappa(P)^\times .
+\]
+若把 \(u\) 换成 \(uV\)，其中 \(V\) 是单位，则 \(A,B\) 分别换成 \(AV^{-m},BV^{-n}\)，两个 \(\overline V\) 的幂在商中相消。这个符号因而与参数无关。它对两个变量分别满足乘法公式。若 \(m=n=0\)，其值等于一；若仅 \(m=0\)，其值是 \(f(P)^n\)，若仅 \(n=0\)，其值是 \(g(P)^{-m}\)。
+
+\begin{theorem}[Weil 互反律]\label{n3:thm:curve-weil-reciprocity}
+ 设 \(C\) 是完美域 \(k\) 上的光滑射影几何整曲线。对任意 \(f,g\in k(C)^\times\)，有
+ \begin{equation}\label{n3:eq:curve-weil-product}
+    \prod_{P\in C\text{ 的闭点}} N_{\kappa(P)/k}\bigl((f,g)_P\bigr)=1 .
+ \end{equation}
+\end{theorem}
+
+只有零点和极点可能贡献不等于一的因子，乘积中实际只需计算有限项。当两个主除子的支集不相交时，按上面 \(m=0\) 或 \(n=0\) 的公式整理各因子，左端正是 \(f(\operatorname{div}g)/g(\operatorname{div}f)\)。
+
+% 纲要位置：数论计划纲要.md，第 2913 行。
+% 纲要条目：通过函数域范数或等价代数方法完成证明
+\subsection{函数域范数的投影公式}
+\label{n3:subsec:0405:04}
+
+\begin{proof}[\cref{n3:thm:curve-weil-reciprocity}的证明]
+ 先设 \(k\) 代数闭。在 \(\mathbb P^1\) 上，每个非零有理函数都能写成常数与若干 \(t-a\) 的整数次幂之积。由驯符号的乘法公式，只需考察这些生成元。两个常数的符号处处为一。常数 \(c\) 与 \(t-a\) 只在 \(a,\infty\) 处分别贡献 \(c,c^{-1}\)，交换次序就把两项取逆。若 \(a\ne b\)，则 \((t-a,t-b)\) 在 \(a,b,\infty\) 处的值依次是 \((a-b)^{-1},\, b-a,\,-1\)。最后一项来自无穷远处的参数 \(1/t\)，两个函数的阶都是 \(-1\)，首项系数都是一。若 \(a=b\)，在 \(a,\infty\) 两处分别得到 \(-1,-1\)。每次乘积都等于一。
+
+ 仍设 \(k\) 代数闭，现在允许 \(C\) 是任意光滑射影整曲线。若 \(f=c\) 是常数，由主除子次数为零，乘积为 \(c^{\deg\operatorname{div}g}=1\)。设 \(f\) 非常数。以 \(t=f\) 确定有限态射 \(\pi:C\rightarrow\mathbb P^1\)，记 \(G=N_{k(C)/k(t)}(g)\)。这个范数是乘以 \(g\) 的线性映射的行列式，即使扩张不可分也有定义。我们逐点证明
+ \begin{equation}\label{n3:eq:tame-norm-projection}
+       \prod_{P\mid Q}(f,g)_P=(t,G)_Q \qquad (Q\in\mathbb P^1(k)).
+ \end{equation}
+ 在 \(Q\) 处完备化，设参数为 \(s\)。有限态射在 \(Q\) 上方的完备半局部环是各个 \(P\mid Q\) 的完备局部环之积。如\secref{n3:sec:0404}证明整体留数定理时所见，模 \(s^j\) 时各点的极大理想幂互素，按点分解后取逆极限即可。因此行列式 \(G\) 在 \(k(\!(s)\!)\) 中等于各个局部范数之积。只需在一支 \(k[\![s]\!]\subset k[\![u]\!]\) 上计算。
+
+ 写 \(s=u^e A(u)\)，其中 \(A(0)=a\ne0\)。模 \(s\) 的商有基 \(1,u,\ldots,u^{e-1}\)。完备局部环作为 \(k[\![s]\!]\)-模有限且无挠，因而自由。提升后的向量相对于任一组基的行列式模 \(s\) 非零，故它们也是全环的一组基。乘以单位 \(B(u)\) 的行列式模 \(s\) 等于 \(B(0)^e\)，因为模 \(u^e\) 的乘法矩阵为三角矩阵。再计算 \(u\) 的范数。设其首一最小多项式为 \(Z^e+\sum_{i<e}c_i(s)Z^i\)。因为 \(1,u,\ldots,u^{e-1}\) 是一组基，同一多项式也是乘以 \(u\) 的特征多项式，模 \(s\) 化为 \(Z^e\)，故每个 \(c_i\) 都被 \(s\) 整除。由 \(u^e+\sum c_i(s)u^i=0\)，两边除以 \(s\) 再模 \(u\)，得到 \(\overline{c_0/s}=-a^{-1}\)。由此
+ \[
+      \overline{N(u)/s}=(-1)^{e-1}a^{-1},
+      \qquad \overline{N(B)}=B(0)^e .
+ \]
+ 这里 \(N\) 是这支的局部范数。下面的符号计算中同时需要这两个首项。
+
+ 在 \(Q\) 写 \(t=s^m H(s)\)，在 \(P\) 写 \(g=u^n B(u)\)，置 \(h=H(0),\, b=B(0)\)。因为 \(N(g)=N(u)^n N(B)\)，这个局部范数在 \(Q\) 的阶为 \(n\)，首项系数为 \((-1)^{(e-1)n}a^{-n}b^e\)。于是
+ \[
+ (t,N(g))_Q
+ =(-1)^{mn}\frac{h^n}{\bigl((-1)^{(e-1)n}a^{-n}b^e\bigr)^m}
+ =(-1)^{emn}\frac{(a^mh)^n}{b^{em}}
+ =(f,g)_P .
+ \]
+ 对 \(P\mid Q\) 相乘即得式~\eqref{n3:eq:tame-norm-projection}。再乘遍 \(Q\)，右端是已经证过的射影直线上的乘积。
+
+ 对原来的完美域 \(k\)，每个 \(\kappa(P)/k\) 都是有限可分扩张。在 \(\bar k\) 上，\(P\) 分裂成由嵌入 \(\sigma:\kappa(P)\hookrightarrow\bar k\) 编号的点。原来的局部参数仍然是每个几何点的参数：模去它以后，剩余代数 \(\kappa(P)\otimes_k\bar k\) 是 \(\bar k\) 的直积，每个因子都是域。于是每个几何点的驯符号都是 \(\sigma((f,g)_P)\)，将它们相乘就得到 \(N_{\kappa(P)/k}((f,g)_P)\)。把 \(C_{\bar k}\) 上的乘积按 \(P\) 分组，式~\eqref{n3:eq:curve-weil-product} 在 \(\bar k\) 中成立，故在子域 \(k\) 中也成立。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2914 行。
+% 纲要条目：闭点的剩余域范数与基域变化
+\subsection{闭点求值的剩余域范数}
+\label{n3:subsec:0405:05}
+
+上面的乘积公式其实也适用于任意域 \(k\) 上的光滑射影几何整曲线。若 \(k\) 不完美，扩域到 \(\bar k\) 以后，一个闭点 \(P\) 可能带有重数。为看清这个重数，令 \(E=\kappa(P)\)，把有限维代数 \(E\otimes_k\bar k\) 分解成局部环的直积。每个因子对应一个嵌入 \(\sigma:E\hookrightarrow\bar k\)，其在 \(\bar k\) 上的维数记为 \(e_\sigma\)。对 \(z\in E^\times\)，乘以 \(z\) 的行列式满足
+\[
+        N_{E/k}(z)=\prod_\sigma\sigma(z)^{e_\sigma}.
+\]
+事实上，把每个因子按极大理想的幂过滤，乘以 \(z\) 在各层上都是标量 \(\sigma(z)\)，而各层的维数之和就是 \(e_\sigma\)。
+
+\ProseParagraphBreak
+
+在对应的几何点 \(P_\sigma\) 处，原参数 \(u\) 的阶也等于 \(e_\sigma\)：光滑曲线的局部环是离散赋值环，模去 \(u\) 后正是上述局部因子，其长度就是 \(u\) 的阶。写 \(u=w^{e_\sigma}U\)，其中 \(w\) 是新参数，\(U\) 是单位。若 \(f=u^mA,\ g=u^nB\)，则两个新阶数为 \(e_\sigma m,e_\sigma n\)，两个首项中来自 \(U\) 的幂在驯符号里相消。又有 \(e_\sigma^2\equiv e_\sigma\pmod2\)，故
+\[
+       (f,g)_{P_\sigma}=\sigma\bigl((f,g)_P\bigr)^{e_\sigma}.
+\]
+于是几何点上的符号乘积仍然给出闭点处的剩余域范数。按闭点分组，便把式~\eqref{n3:eq:curve-weil-product}从 \(\bar k\) 降回 \(k\)。
+
+\begin{example}\label{n3:exm:curve-closed-norm}
+ 为了看清范数怎样计入非有理点，取一个在有理点处有零极点的函数 \(f=(t-1)/(t-2)\)，再取一个在二次闭点处有零极点的函数 \(g=(t^2+1)/(t^2+4)\)。在 \(\mathbb P^1_{\mathbb Q}\) 上，两个不可约二次式 \(t^2+1,t^2+4\) 分别定义闭点 \(P,Q\)，所以 \(\operatorname{div}g=P-Q\)。在 \(\mathbb C\) 中，\(P\) 分裂成 \(i,-i\)，\(Q\) 分裂成 \(2i,-2i\)。求 \(f(\operatorname{div}g)\) 时，先在每对共轭点上分别计算 \(f\) 的值，再求乘积，得到
+ \[
+     f(i)f(-i)=\frac{1^2+1}{2^2+1}=\frac25,\qquad
+     f(2i)f(-2i)=\frac{1^2+4}{2^2+4}=\frac58.
+ \]
+ 因此 \(f(\operatorname{div}g)=16/25\)。反过来，\(\operatorname{div}f=[1]-[2]\)，故 \(g(\operatorname{div}f)=g(1)/g(2)=(2/5)/(5/8)\)。在有理数域上每个二次闭点只写一次，范数已将上方两个几何点的贡献都计入。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2915 行。
+% 纲要条目：挠除子类的配对公式
+\subsection{挠除子类的配对公式}
+\label{n3:subsec:0405:06}
+
+取代数闭域上的椭圆曲线 \(E\)，在它上面取支集不相交的两个次数零除子 \(D_1,D_2\)。设它们的除子类都被正整数 \(n\) 消去，即存在非零有理函数 \(f_i\) 使 \(\operatorname{div}f_i=nD_i\)。比较 \(f_1(D_2)\) 和 \(f_2(D_1)\)，由式~\eqref{n3:eq:curve-weil-evaluation}得到
+\[
+ \left(\frac{f_1(D_2)}{f_2(D_1)}\right)^n
+    =\frac{f_1(\operatorname{div} f_2)}{f_2(\operatorname{div} f_1)}=1.
+\]
+这个比值因而是 \(n\) 次单位根。把 \(f_i\) 乘上非零常数时，因 \(\deg D_1=\deg D_2=0\)，比值保持不变。
+
+\ProseParagraphBreak
+
+还可以把 \(D_1\) 换成与 \(D_2\) 仍不相交的线性等价除子 \(D_1'=D_1+\operatorname{div}h\)。这时可取 \(f_1'=f_1 h^n\)。由两个支集条件，\(h\) 在 \(D_2\) 的支集上处处为单位，故新旧两比值之商等于
+\[
+ \frac{h(D_2)^n}{f_2(\operatorname{div}h)}
+ =\frac{h(\operatorname{div}f_2)}{f_2(\operatorname{div}h)}=1 .
+\]
+同样地，固定 \(D_1\) 而更换 \(D_2\) 的代表元也不改变这个比值。\secref{n3:sec:0504}构造挠点的 Weil 配对时，将说明怎样选到支集不相交的代表元，以及同时更换两组代表元时如何归结到上述计算。当 \(n\) 在基域中可逆时，还将证明配对非退化。

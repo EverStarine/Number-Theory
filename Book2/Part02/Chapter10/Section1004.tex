@@ -1,0 +1,177 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 10.4 零点密度估计
+% 纲要位置：数论计划纲要.md，第 1718 行。
+
+\section{零点密度估计}
+\label{n2:sec:1004}
+
+\hyperref[n2:sec:1003]{上一节}的结论同时适用于所有 \(q\le(\log x)^A\)。如果允许从 \(Q<q\le2Q\) 的素数模中删去比例趋于零的一批模数，能否让 \(q\) 增长到 \(x\) 的一个正幂？对每个素数模 \(q\)，先检查它的非主特征的 \(L\) 函数。若其中一个在选定的矩形内有零点，就删去 \(q\)。因此，矩形内的零点总数可以作为删去的模数个数的上界。
+
+\ProseParagraphBreak
+
+为估计零点总数，下面给每个特征构造一个有限和，当相应的 \(L\) 函数在指定矩形内有零点时，这个有限和在零点处的模至少为 \(1/2\)。将各个有限和在矩形内的最大模平方后相加，如果总和不大，就能限制有多少个 \(L\) 函数在矩形内有零点。再估计每个函数在一小段高度内的零点数，便能把限制落实到零点总数上。
+
+% 纲要位置：数论计划纲要.md，第 1720 行。
+\subsection{零点检测多项式}
+\label{n2:subsec:1004:01}
+
+取实数 \(Q,T\ge2\)。以 \(\mathcal F(Q)\) 表示导子 \(1<q\le Q\) 的全体本原 Dirichlet 特征，每个特征只列一次。设 \(\chi\in\mathcal F(Q)\)，\(\rho=\beta+i\gamma\) 是 \(L(s,\chi)\) 的零点，\(\beta\ge3/4,\ |\gamma|\le T\)。要从零点条件中得到一个非零的量，可以在 \(\Re s>1\) 将 \(L(s,\chi)\) 乘以其倒数的截断
+\[
+ M_X(s,\chi)=\sum_{d\le X}\mu(d)\chi(d)d^{-s}.
+\]
+乘积中常数项为 \(1\)，从 \(2\) 到 \(X\) 的系数由 Möbius 反演全部消去。在零点 \(\rho\) 处有 \(L(\rho,\chi)M_X(\rho,\chi)=0\)，但此时 \(\beta<1\)，不能再按绝对收敛级数展开乘积。要从常数项 \(1\) 推出其余项的和足够大，先用有限和近似 \(L(\rho,\chi)\)，再估计截断误差。为此，取整数
+\begin{equation}\label{n2:eq:density-lengths}
+ X=\lceil Q^2\rceil,\qquad Z=\lceil(100Q(T+2))^4\rceil,\qquad D=XZ .
+\end{equation}
+将 \(M_X\) 与 \(\sum_{m\le Z}\chi(m)m^{-s}\) 相乘，所得 Dirichlet 多项式为
+\[
+ 1+\sum_{X<n\le D}a(n)\chi(n)n^{-s},\qquad
+ a(n)=\sum_{\substack{d\mid n,\ d\le X\\ n/d\le Z}}\mu(d).
+\]
+因 \(Z\ge X\)，\(2\le n\le X\) 各项仍然抵消，且 \(|a(n)|\le\tau(n)\)，其中 \(\tau(n)\) 是正因子数。
+
+\begin{example}\label{n2:exm:density-finite-detector}
+ 取短截断 \(X=3,\ Z=6\)，看两次截断怎样改变 Möbius 反演中的抵消。对 \(n=4\)，可取的因子 \(d=1,2\) 分别贡献 \(1,-1\)，所以 \(a(4)=0\)。对 \(n=5\)，只能取 \(d=1\)，故 \(a(5)=1\)。对 \(n=6\)，只剩 \(d=1,2,3\)，故 \(a(6)=1-1-1=-1\)，原本可抵消的 \(\mu(6)=1\) 被 \(d\le3\) 去掉了。对 \(n=7\)，唯一可能的 \(d=1\) 又因 \(7/d>6\) 被去掉，所以 \(a(7)=0\)。
+\end{example}
+
+回到式\eqref{n2:eq:density-lengths}。由\cref{n2:prop:dirichlet-nonprincipal-tail}，在 \(\rho\) 处截去 \(m>Z\) 的误差至多为 \(qZ^{-\beta}(1+|\rho|/\beta)\)。又有 \(|M_X(\rho,\chi)|\le\sum_{d\le X}d^{-3/4}\le4X^{1/4}\)。因 \(\beta\le1\)，两界的乘积至多为 \(16Q(T+2)X^{1/4}Z^{-3/4}<1/2\)。而 \(L(\rho,\chi)M_X(\rho,\chi)=0\)，故
+\begin{equation}\label{n2:eq:density-detection}
+ \left|\sum_{X<n\le D}a(n)\chi(n)n^{-\rho}\right|\ge\tfrac12 .
+\end{equation}
+式中从 \(X<n\le D\) 求和的 Dirichlet 多项式称为\term[lingdianjiance]{零点检测多项式}[zero-detecting polynomial]。在所考察的矩形内，只要它在某点的模小于 \(1/2\)，该点就不是 \(L(s,\chi)\) 的零点。
+
+% 纲要位置：数论计划纲要.md，第 1721 行。
+\subsection{特征和的平方均值}
+\label{n2:subsec:1004:02}
+
+先把每个特征和的模平方，再对整族特征求和。这样即使个别特征和较大，也能用总和控制同时取大值的特征数。借助 Gauss 和，把特征写成若干指数函数的线性组合，其频率的分母不超过 \(Q\)，便可利用这些相位的间距估计平方和。
+
+\begin{lemma}\label{n2:lem:density-character-mean}
+ 设复数列 \(b_n\) 支持在连续的 \(N\) 个正整数上，\(Q\ge2\)。则
+ \[
+   \sum_{\chi\in\mathcal F(Q)}
+     \left|\sum_n b_n\chi(n)\right|^2
+       \le (Q^2+4\pi N)\sum_n|b_n|^2 .
+ \]
+\end{lemma}
+\begin{proof}
+ 写 \(e(v)=e^{2\pi iv}\)，\(S(v)=\sum_n b_n e(nv)\)。由\cref{n2:prop:primitive-gauss-transform}，本原 \(\chi\) 满足
+ \(\tau(\bar\chi)\sum_n b_n\chi(n)=\sum_{a\bmod q}\bar\chi(a)S(a/q)\)，且 \(|\tau(\bar\chi)|^2=q\)。对固定的 \(q\)，将右端取模平方并对本原特征求和。因各项非负，把求和范围扩大到模 \(q\) 的全部特征就得到上界。单位群上的正交性给出
+ \[
+ \sum_{\substack{\chi\bmod q\\ \chi\text{ 本原}}}
+     \left|\sum_n b_n\chi(n)\right|^2
+ \le\frac{\varphi(q)}q\sum_{\substack{a\bmod q\\(a,q)=1}}|S(a/q)|^2 .
+ \]
+ 不同最简分数 \(a/q\) 在圆周 \(\mathbb R/\mathbb Z\) 上的间距至少为 \(h=Q^{-2}\)，因为两分数相减后再减去最近的整数，所得非零分数仍可写成以两个分母之积为分母的形式。以各点 \(v_j\) 为中心作长 \(h\) 的圆弧 \(I_j\)，弧的内部两两不交。
+
+ 设数列支持在 \(m+1,\ldots,m+N\)，将 \(S(v)\) 乘以 \(e(-mv)\) 得 \(F(v)\)，其模保持不变。对 \(v\in I_j\)，微积分基本定理给出
+ \[
+ |F(v_j)|^2\le |F(v)|^2+2\int_{I_j}|F'(u)F(u)|\,\mathrm du .
+ \]
+ 对 \(v\) 取弧上平均，再将各弧相加。由 Parseval 等式，\(\|F\|_2^2=\sum|b_n|^2\) 且 \(\|F'\|_2\le2\pi N\|F\|_2\)，两处范数均在整个圆周上取。用 Cauchy--Schwarz 不等式估计乘积积分，并用 \(\varphi(q)/q\le1\)，就得到所述常数。
+\end{proof}
+
+接下来要在移动的 \(\beta+i\gamma\) 处应用均值界。对一段 \(Y<n\le\min(2Y,D)\)，记这一段的和为 \(P_\chi(s)=\sum a(n)\chi(n)n^{-s}\)。取 \(3/4\le\sigma\le1\)，\(j\) 为整数，令 \(I=[j,j+1]\)。对连续可微函数 \(f\) 及 \(t,u\in I\)，由 \(f(t)=f(u)+\int_u^t f'(v)\,\mathrm dv\) 和 Cauchy--Schwarz 不等式，\(|f(t)|^2\le2|f(u)|^2+2\int_I|f'(v)|^2\,\mathrm dv\)。对 \(u\) 取平均，可得
+\[
+ \sup_{t\in I}|f(t)|^2
+ \le 2\int_I (|f(t)|^2+|f'(t)|^2)\,\mathrm dt .
+\]
+对 \(\sigma\le v\le1\)，由
+\(P_\chi(v+it)=P_\chi(\sigma+it)+\int_\sigma^v P_\chi'(u+it)\,\mathrm du\)
+和 Cauchy--Schwarz 不等式，有
+\[
+ \lvert P_\chi(v+it)\rvert^2\le2\lvert P_\chi(\sigma+it)\rvert^2
+                 +2\int_\sigma^1\lvert P_\chi'(u+it)\rvert^2\,\mathrm du .
+\]
+右边与 \(v\) 无关。对 \(t\) 取上确界时，可先把积分中的每一项换成它在 \(I\) 上的上确界。再将一维不等式分别用于 \(P_\chi(\sigma+it)\) 和每个 \(P_\chi'(u+it)\)，得到的积分中至多出现二阶导数。
+
+\ProseParagraphBreak
+
+对这些积分逐一应用\cref{n2:lem:density-character-mean}。每次求导给系数增加至多一个 \(\log(2Y)\) 因子，而对 \(u\ge\sigma\) 有 \(|n^{-u-it}|\le Y^{-\sigma}\)。由于 \(\tau(n)^2\le d_4(n)\)，
+\[
+ \sum_{n\le 2Y}\tau(n)^2\le 2Y(1+\log(2Y))^3 .
+\]
+这里 \(d_4(n)\) 数的是乘积为 \(n\) 的有序四元组；素数幂处的不等式是 \((k+1)^2\le\binom{k+3}{3}\)，再用乘法性即可。求和时先固定前三个因子 \(a,b,c\)，第四个至多有 \(2Y/(abc)\) 种选择。对 \(Y\ge X\ge Q^2\)，可取 \(N=\lceil Y\rceil\)，于是平方均值界中的因子 \(Q^2+4\pi N\ll Y\)。结合系数上的 \(Y^{-2\sigma}\) 和上面的求和估计，得到
+\begin{equation}\label{n2:eq:density-block-maximal}
+ \sum_{\chi\in\mathcal F(Q)}
+   \sup_{\substack{\sigma\le v\le1\\t\in I}}
+        |P_\chi(v+it)|^2
+ \ll Y^{2-2\sigma}\log^{7}(2D).
+\end{equation}
+其中 \(\tau(n)\) 的平方和给出三次对数，二阶导数的模平方至多再给出四次对数。隐含常数与 \(j,\sigma\) 均无关。
+
+% 纲要位置：数论计划纲要.md，第 1722 行。
+% 纲要条目：本原特征族的零点密度界
+% 编写要求：完整证明所选的零点密度界。
+\subsection{本原特征族的零点密度界}
+\label{n2:subsec:1004:03}
+
+固定导子上界 \(Q\) 和高度 \(T\)，把直线 \(\Re s=\sigma\) 向右移动，右侧的零点数只会减少或保持不变。下面用矩形的宽度 \(1-\sigma\)、高度参数 \(T\) 和导子上界 \(Q\) 来估计其中的零点总数，这样的估计称为\term[lingdianmiduguji]{零点密度估计}[zero-density estimate]。
+\symidx{\(\mathcal N(\sigma,Q,T)\)：有界导子族在指定矩形内的零点总数}
+
+\begin{theorem}\label{n2:thm:elementary-family-density}
+ 对 \(Q,T\ge2,\ 3/4\le\sigma\le1\)，令 \(\mathcal N(\sigma,Q,T)\) 为 \(\chi\in\mathcal F(Q)\) 的 \(L(s,\chi)\) 在 \(\Re s\ge\sigma,\ |\Im s|\le T\) 中的零点总数，按重数计。取式\eqref{n2:eq:density-lengths}的 \(D\)，则
+ \[
+   \mathcal N(\sigma,Q,T)
+       \ll (T+2)D^{2(1-\sigma)}\log^{10}(2D),
+ \]
+ 其中隐含常数为绝对常数。
+\end{theorem}
+\begin{proof}
+ 先固定 \(\chi\) 和单位区间 \(I=[j,j+1]\)。在盘心 \(s_0=2+i(j+1/2)\)，Euler 乘积给出 \(|L(s_0,\chi)|\ge1/\zeta(2)\)。半径 \(3/2\) 的闭盘上有 \(\Re s\ge1/2\)，故由\cref{n2:prop:dirichlet-nonprincipal-tail}取截断长度 \(1\)，得到 \(|L(s,\chi)|\ll q(|j|+4)\)。圆盘 \(|s-s_0|\le7/5\) 包含 \([3/4,1]+iI\)，因为角点到盘心的最大距离是 \(\sqrt{29}/4<7/5\)。由 Jensen 公式，内盘每个零点按其重数至少贡献 \(\log((3/2)/(7/5))\)，所以矩形内的零点数为 \(O(\log(q(|j|+4)))\)。若外圆过零点，先用较小半径再取极限即可。
+
+ 把 \((X,D]\) 分成 \(K\ll\log(2D)\) 段，各段左端 \(Y=2^kX\)，右端为 \(\min(2Y,D)\)。对任一所数的零点，由式\eqref{n2:eq:density-detection}和 Cauchy--Schwarz 不等式，
+ \[
+  1\le4K\sum_{\text{各段}}|P_\chi(\rho)|^2 .
+ \]
+ 用 \(O(T+2)\) 个单位区间覆盖 \([-T,T]\)。给定一段和一个区间，先对每个 \(\chi\) 取矩形上的上确界，再乘刚证的零点数上界。由式\eqref{n2:eq:density-block-maximal}，对所有 \(\chi\) 求和后，所得至多为 \(O(D^{2(1-\sigma)}\log^8(2D))\)。最后将各区间与各段相加，段数与上式前面的 \(K\) 一起再给出两次对数，得到定理。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1723 行。
+\subsection{几乎所有素数模上的素数分布}
+\label{n2:subsec:1004:04}
+
+选定紧靠直线 \(\Re s=1\) 的一个矩形后，只要素数模 \(q\) 的某个非主特征的 \(L\) 函数在其中有零点，就删去 \(q\)。对每个留下的素数模，各个非主特征的积分线都能向左移一段固定的距离。由此估计按特征加权的和，再用正交关系便能求出各个互素类中的计数。
+
+\begin{corollary}\label{n2:cor:density-prime-moduli}
+ 对 \(Q\to\infty\)，可以从 \(Q<q\le2Q\) 中略去 \(O(Q^{11/16}\log^{10}(2Q))\) 个素数模，使余下的素数模对一切 \((a,q)=1\) 和 \(Q^{128}\le x\le Q^{256}\) 一致地满足
+ \[
+   \psi(x;q,a)=\frac{x}{q-1}(1+o(1)),\qquad
+   \psi(x;q,a)=\sum_{\substack{n\le x\\n\equiv a\bmod q}}\Lambda(n).
+ \]
+\end{corollary}
+\begin{proof}
+ 取 \(T=Q^{1/4},\ \sigma_0=31/32\)。对充分大的 \(Q\)，\cref{n2:thm:elementary-family-density}可用于参数 \(2Q,T\)，此时 \(D\ll Q^7\)。零点总数为 \(O(Q^{1/4+7/16}\log^{10}(2Q))\)。若模 \(q\) 的某个非主特征的 \(L\) 函数在该矩形中有零点，就删去这个素数模。素数模的每个非主特征都本原，因而不同的素数模对应不同的本原特征，删去的模数个数至多等于上述零点总数。在余下的任一素数模 \(q\) 上，所有非主特征的 \(L\) 函数在 \(\Re s\ge31/32,\ |\Im s|\le T\) 内均无零点。
+
+ 记 \(\alpha=1-1/64,\ H=T/2\)。对这样的 \(\chi\)，在 \(\alpha\le v\le2,\ |t|\le H\) 上有
+ \begin{equation}\label{n2:eq:density-good-logder}
+    |L'(v+it,\chi)/L(v+it,\chi)|\ll \log(2Q).
+ \end{equation}
+ 为看清这里用去多少无零宽度，以 \(2+it\) 为心作半径 \(1+3/128\) 的圆盘。其左端严格在 \(31/32\) 的右侧，上下端在 \([-T,T]\) 内（\(Q\) 充分大）。盘心函数值的模至少为 \(1/\zeta(2)\)，全盘最大模由\cref{n2:prop:dirichlet-nonprincipal-tail}至多为 \(O(Q(T+2))\)。在盘内取全纯的 \(h=\log(L(s,\chi)/L(2+it,\chi))\)，使盘心值为零。于是 \(\Re h\le A\)，其中 \(A\ll\log(2Q)\) 可取正值。对 \(h/(2A-h)\) 用 Schwarz 引理，在同心、半径 \(1+5/256\) 的圆盘上便得 \(|h|\ll A\)。再用 Cauchy 导数估计，在半径 \(1+1/64\) 的圆盘上有 \(|h'|\ll A\)，即式\eqref{n2:eq:density-good-logder}。
+
+ 取固定的实光滑函数 \(w\)，在 \([0,\infty)\) 上有紧支撑且在零的邻域为常数。其 Mellin 变换 \(W(s)=\int_0^\infty w(u)u^{s-1}\,\mathrm du\) 在 \(\Re s>0\) 全纯。在 \(\alpha\le\Re s\le2\) 上反复分部积分，得 \(W(s)\ll_{w,k}(1+|\Im s|)^{-k}\)；零端边界项消失，因为 \(\Re s>0\)。置 \(b=1+1/\log x\)，注意 \(v\mapsto e^{bv}w(e^v)\) 在 \(v\) 充分大时恒为零，在 \(v\) 充分小时为常数乘 \(e^{bv}\)，所以是 Schwartz 函数。对它用 Fourier 反演，即得\cref{n2:thm:mellin-inversion}中的反演公式。沿 \(\Re s=b\) 积分，可将 \(\sum_n \Lambda(n)\chi(n)w(n/x)\) 写成 \((-L'/L)(s,\chi)W(s)x^s\) 的积分除以 \(2\pi i\)。这条线上绝对收敛，且 \(|L'/L|\le-\zeta'(b)/\zeta(b)\ll\log x\)。
+
+ 在 \(\pm H\) 处截断后，把中段移到 \(\Re s=\alpha\)。因 \(\log x\asymp\log Q\)，取 \(k=16\)，原竖线两端和两条水平边的贡献之和为 \(O_w(x\log(2Q)H^{-15})\)。新竖边上用式\eqref{n2:eq:density-good-logder}并积分 \(|W|\)。由 \(H=\tfrac12Q^{1/4}\) 与 \(x^{\alpha-1}\le Q^{-2}\)，得到
+ \begin{equation}\label{n2:eq:density-good-smooth}
+   \left|\sum_{n\ge1}\Lambda(n)\chi(n)w(n/x)\right|
+     \ll_w xQ^{-2}\log(2Q).
+ \end{equation}
+
+ 为计算主特征的贡献，先不排除 \(q\) 的倍数。由\cref{n2:thm:zeta-classical-pnt-error}及部分求和，
+ \[
+   \sum_n\Lambda(n)w(n/x)=x\int_0^\infty w(u)\,\mathrm du+o_w(x).
+ \]
+ 事实上，部分求和将左端写成 \(-\int_0^\infty\psi(xu)w'(u)\,\mathrm du\)。导数的支集包含在远离零的紧区间中，故 \(\psi(xu)=xu+o_w(x)\) 在该区间上一致。去掉 \(q\) 的各次幂只改变 \(O_w(\log(2x))\)。在式\eqref{n2:eq:dirichlet-class-projector}中，主特征项除以 \(q-1\)，其余项的总贡献由式\eqref{n2:eq:density-good-smooth}至多为 \(O_w(xQ^{-2}\log(2Q))\)。与 \(x/(q-1)\) 相比，后一误差的比例为 \(O_w(Q^{-1}\log(2Q))\)。
+
+ 最后固定 \(0<\eta<1/2\)，取光滑权 \(0\le w_-\le\mathbf1_{[0,1]}\le w_+\le1\)。可令 \(w_-\) 在 \([0,1-\eta]\) 为 \(1\)、在 \([1,\infty)\) 为零，令 \(w_+\) 在 \([0,1]\) 为 \(1\)、在 \([1+\eta,\infty)\) 为零，两段之间光滑单调过渡。两权积分分别在 \([1-\eta,1]\)、\([1,1+\eta]\) 中。用非负的 \(\Lambda(n)\) 作权，将原计数夹在两条平滑和之间。先令 \(Q\to\infty\)，上下界相对于 \(x/(q-1)\) 的误差至多为 \(\eta+o_\eta(1)\)，再令 \(\eta\downarrow0\) 即得结论。删去哪些模数只取决于零点矩形，和 \(a,x,\eta\) 均无关。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1724 行。
+\subsection{例外模数的比例}
+\label{n2:subsec:1004:05}
+
+素数定理给出 \(Q<q\le2Q\) 中约有 \(Q/\log Q\) 个素数。\cref{n2:cor:density-prime-moduli}允许略去的比例至多为 \(O(Q^{-5/16}\log^{11}(2Q))\)，趋于零。在保留下来的每个模数上，估计同时适用于全部 \(q-1\) 个可逆类。给定一个具体的 \(q\)，上述证明只要有一个非主特征的 \(L\) 函数在检测矩形内有零点，就把整个 \(q\) 略去；仅凭家族中的总数，不能断定这个 \(q\) 是否留下。这里计入的既有实特征也有非实特征，矩形的固定宽度容许的零点比\secref{n2:sec:1001}的近 \(1\) 例外零点更多。
+
+\ProseParagraphBreak
+
+若把素数模换成所有模数，还要考虑同一个本原特征可以诱导出许多特征。设 \(\chi\) 是导子为 \(f\) 的本原特征，而 \(L(s,\chi)\) 在 \(\Re s>0\) 内有一个零点。对 \(f\) 的每个倍数 \(q\)，由 \(\chi\) 诱导的模 \(q\) 特征的 \(L\) 函数都保留这个零点，因为式\eqref{n2:eq:induced-l-bad-factors}新增的有限个因子在此半平面内均非零。这样，按本原特征只计一次的零点就可能同时影响许多合数模。

@@ -1,0 +1,36 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：典范高度
+
+\section{典范高度}
+\label{n3:sec:B03}
+
+\hyperref[n3:sec:B02]{上一节}用一次迭代的高度估计排除了高度过大的起点。现在沿整条轨道计算高度，把第 \(n\) 步所得的高度除以 \(d^n\)。这么做是因为每迭代一步，普通高度约乘以 \(d\)，误差则始终有一个共同的上界。仍设 \(f\) 是数域 \(K\) 上次数 \(d\ge2\) 的射影空间自态射。由\cref{n3:thm:0104-morphism-height}，可取常数 \(C\ge0\)，使
+\[
+    |h(f(Q))-d\,h(Q)|\le C
+    \qquad(Q\in\mathbb P^N(\overline K)).
+\]
+对给定的 \(P\)，令 \(a_j=d^{-j}h(f^j(P))\)。把 \(Q=f^j(P)\) 代入上式并除以 \(d^{j+1}\)，得到 \(|a_{j+1}-a_j|\le C/d^{j+1}\)。因此对 \(m>n\)，把这些差从 \(j=n\) 加到 \(m-1\)，可得 \(|a_m-a_n|\le C/((d-1)d^n)\)。右端随 \(n\) 趋于零，故 \(a_j\) 收敛。再令 \(m\to\infty\)，就得到典范高度及其截断误差
+\begin{equation}\label{n3:eq:appb:height-tail}
+  \widehat h_f(P)=\lim_{j\to\infty}a_j,\qquad
+  \left|\widehat h_f(P)-\frac{h(f^n(P))}{d^n}\right|
+       \le \frac{C}{(d-1)d^n}\qquad(n\ge0).
+\end{equation}
+取 \(n=0\) 可见 \(\widehat h_f-h\) 有界。在极限中把 \(P\) 换成 \(f(P)\)，则下标增加一，得到 \(\widehat h_f(f(P))=d\,\widehat h_f(P)\)。这两条性质还唯一确定了 \(\widehat h_f\)。若另一个实值函数也有这两条性质，它与 \(\widehat h_f\) 之差 \(u\) 有界，且 \(u(P)=d^{-n}u(f^n(P))\)。令 \(n\to\infty\)，右端趋于零，故两函数处处相等。
+
+\ProseParagraphBreak
+
+若 \(P\) 是预周期点，则 \(h(f^j(P))\) 只取有限多个值，除以 \(d^j\) 后便趋于零。反过来，若 \(\widehat h_f(P)=0\)，由函数方程，轨道上各点的典范高度也都是零。在每个 \(f^j(P)\) 处应用式~\eqref{n3:eq:appb:height-tail} 中 \(n=0\) 的估计，得到 \(h(f^j(P))\le C/(d-1)\)。为应用\cref{n3:thm:northcott}，还要限制各点的次数。取包含 \(K\) 和 \(P\) 的齐次坐标比的数域 \(L\)。由于 \(f\) 在 \(K\) 上定义，整条轨道都在 \(\mathbb P^N(L)\) 中，各点的绝对次数至多为 \([L:\mathbb Q]\)。次数和高度都有界，故轨道有限。这就得到了\cref{n3:cor:0104-canonical-height}的零点判别。对固定的 \(f\)，所有预周期点的普通高度都不超过 \(C/(d-1)\)，所以绝对次数至多为 \(D\) 的预周期点也只有有限多个。
+
+\pagebreak[3]
+\begin{example}\label{n3:exm:appb:height-fields}
+ 对 \(f(z)=z^2\)，绝对对数高度满足 \(h(z^2)=2h(z)\)，故在 \(\mathbb P^1(\overline{\mathbb Q})\) 上有 \(\widehat h_f=h\)。除固定点 \(0,\infty\) 外，非零有限点 \(z\) 预周期等价于有 \(0\le i<j\) 使 \(z^{2^i}=z^{2^j}\)，即 \(z^{2^j-2^i}=1\)。反过来，单位根的所有迭代都在它生成的有限乘法群内。于是所有单位根都是预周期点，允许定义域次数变化时便有无穷多点，而每一个这样的点仍只有有限轨道。
+
+ 若把基域换成有理函数域 \(\mathbb Q(t)\)，并用关于 \(t\) 的几何高度，情形又不同。对非零既约函数 \(A(t)/B(t)\) 取高度 \(\max(\deg A,\deg B)\)。平方后分子、分母仍互素，故这个高度也恰好加倍。可是常数 \(2\) 在这个意义下高度为零，它的各次迭代 \(2^{2^n}\) 却两两不同。所有常数都有几何高度零，单在 \(\mathbb Q(t)\) 本身，高度界就已不能推出点的有限性。
+\end{example}
+
+\chapref{n3:ch:07}的椭圆曲线典范高度和这里的归一化也可以直接比较。设 \(E/K\) 是数域上的椭圆曲线，令 \(\pi(P)=[x(P):1]\)，并置 \(\pi(O)=\infty\)。式~\eqref{n3:eq:quartic-duplication-lift} 中的四次态射 \(g\) 满足 \(g(\pi(P))=\pi(2P)\)，故 \(g^n(\pi(P))=\pi(2^nP)\)。按\cref{n3:thm:elliptic-canonical-height}，
+\[
+   \widehat h_g(\pi(P))
+      =\lim_{n\to\infty}4^{-n}h(\pi(2^nP))=2\widehat h(P).
+\]
+因子 \(2\) 来自横坐标函数在原点的二阶极点。这个例子还可以直接看出预周期点的来历。若 \(\pi(2^jP)=\pi(2^iP)\)，其中 \(j>i\ge0\)，则 \(2^jP=\pm2^iP\)，故某个非零整数倍的 \(P\) 是原点。反之，挠点 \(P\) 的所有倍点组成有限群，横坐标的轨道自然有限。

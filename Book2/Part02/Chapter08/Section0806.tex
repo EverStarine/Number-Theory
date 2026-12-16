@@ -1,0 +1,115 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 8.6 固定模数的素数分布
+% 纲要位置：数论计划纲要.md，第 1647 行。
+
+\section{固定模数的素数分布}
+\label{n2:sec:0806}
+
+在章首，我们取上限 \(10\)，算出了模 \(4\) 的两个互素剩余类中素数幂的对数权和。现在让上限 \(x\) 趋于无穷，先求全部素数幂的对数权和的主项。把所有素数幂都计入时，相应的 Dirichlet 级数是 \(-\zeta'/\zeta\)。它在直线 \(\Re s=1\) 上只有 \(1\) 处的一个简单极点，减去 \(1/(s-1)\) 后便可应用 Wiener--Ikehara 定理。
+
+\ProseParagraphBreak
+
+要单独计算某个互素剩余类，先把各个特征 \(L\) 函数的负对数导数按正交公式相加。合成后的级数只保留所选剩余类的 \(\Lambda(n)\)，所以系数非负，仍可以应用同一个定理。最后扣掉高次素数幂，再用部分求和去掉每个素数的 \(\log p\) 权重。
+
+% 纲要位置：数论计划纲要.md，第 1649 行。
+\subsection{Chebyshev 函数的渐近式}
+\label{n2:subsec:0806:01}
+
+\begin{proposition}\label{n2:prop:pnt-chebyshev-asymptotic}
+ 当实数 \(x\to\infty\) 时，有 \(\psi(x)=x+o(x)\) 及 \(\theta(x)=x+o(x)\)。
+\end{proposition}
+\begin{proof}
+ 取 \(a_n=\Lambda(n)\ge0\)。在 \(\Re s>1\) 这些系数的 Dirichlet 级数绝对收敛，和为 \(D(s)=-\zeta'(s)/\zeta(s)\)。因 \(\zeta\) 在 \(1\) 有单极点，\(D(s)-1/(s-1)\) 在此处全纯。在直线 \(\Re s=1\) 上的每个其他点，\cref{n2:prop:pnt-zeta-right-line}保证 \(D(s)\) 本身全纯。因此\cref{n2:thm:pnt-tauber-boundary}适用，留数为 \(1\)，给出 \(\sum_{n\le x}\Lambda(n)=x+o(x)\)。
+
+ 由式\eqref{n2:eq:pnt-prime-power-gap}，高次素数幂的贡献满足
+ \[
+  0\le\psi(x)-\theta(x)\ll\sqrt x.
+ \]
+ 这个差是 \(o(x)\)，故 \(\theta(x)\) 具有相同的主项。
+\end{proof}
+还可以求出 \(\psi(x)-\theta(x)\) 的主项。由刚得到的渐近式，平方项的总权重为 \(\theta(\sqrt x)=\sqrt x+o(\sqrt x)\)。每个指数 \(k\ge3\) 至多贡献 \(\theta(x^{1/3})\ll x^{1/3}\)，可能出现的指数不超过 \(\log x/\log2\)，故这些项合计为 \(O(x^{1/3}\log x)=o(\sqrt x)\)，因而 \(\psi(x)-\theta(x)=\sqrt x+o(\sqrt x)\)。
+
+% 纲要位置：数论计划纲要.md，第 1650 行。
+\subsection{素数计数函数的渐近式}
+\label{n2:subsec:0806:02}
+
+在 \(\theta(x)/\log x\) 中，每个 \(p\le x\) 按 \(\log p/\log x\) 计数。对 \(p<x\)，这个权重小于 \(1\)。用 \(1/\log t\) 作部分求和的权，下面公式中的积分正好补足这些差额。
+
+\begin{theorem}[素数定理]\label{n2:thm:pnt-rational}
+ 当 \(x\to\infty\) 时，\(\displaystyle \pi(x)\sim\frac{x}{\log x}\)。
+\end{theorem}
+\begin{proof}
+ 对 \(x\ge2\)，注意到 \(\theta(2^-)=0\)，由\cref{n2:prop:abel-summation}得到
+ \begin{equation}\label{n2:eq:pnt-remove-log}
+   \pi(x)=\frac{\theta(x)}{\log x}
+        +\int_2^x\frac{\theta(t)}{t(\log t)^2}\,\mathrm dt .
+ \end{equation}
+ 第一项等于 \(x/\log x+o(x/\log x)\)。对第二项用 \(\theta(t)\ll t\)，当 \(x\ge4\) 时，在 \(\sqrt x\) 处分割积分。在前一段 \(1/(\log t)^2\le1/(\log2)^2\)，在后一段 \(1/(\log t)^2\le4/(\log x)^2\)，所以整个积分为 \(O(\sqrt x+x/(\log x)^2)=o(x/\log x)\)。
+\end{proof}
+这就是\term[sushudingli]{素数定理}[prime number theorem]。例如固定 \(\lambda>1\)，对两个端点各用一次定理，并用 \(\log(\lambda x)/\log x\to1\)，得到
+\[
+ \pi(\lambda x)-\pi(x)\sim(\lambda-1)\frac{x}{\log x}.
+\]
+即使 \(\lambda\) 只比 \(1\) 大一个很小的固定量，这个区间里也终将有素数。这里的起始位置依赖 \(\lambda\)。
+
+% 纲要位置：数论计划纲要.md，第 1651 行。
+\subsection{固定模数的等差数列素数定理}
+\label{n2:subsec:0806:03}
+
+对整数 \(q\ge1\) 和满足 \((a,q)=1\) 的整数 \(a\)，定义
+\[
+ \psi(x;q,a)=\sum_{\substack{n\le x\\n\equiv a\bmod q}}\Lambda(n),
+ \qquad
+ \theta(x;q,a)=\sum_{\substack{p\le x\\p\equiv a\bmod q}}\log p .
+\]
+记 \(\pi(x;q,a)\) 为不超过 \(x\) 且同余于 \(a\bmod q\) 的素数个数。\term[dengchashuliesushudingli]{等差数列素数定理}[prime number theorem for arithmetic progressions]给出这三个函数的主项。
+
+\begin{theorem}[等差数列素数定理]\label{n2:thm:pnt-ap-fixed}
+ 固定整数 \(q\ge1\)。当 \(x\to\infty\) 时，对模 \(q\) 的每个互素剩余类 \(a\)，有
+ \[
+  \psi(x;q,a)\sim\frac{x}{\varphi(q)},\qquad
+  \theta(x;q,a)\sim\frac{x}{\varphi(q)},\qquad
+  \pi(x;q,a)\sim\frac{x}{\varphi(q)\log x}.
+ \]
+\end{theorem}
+\begin{proof}
+ 在 \(\Re s>1\)，由式\eqref{n2:eq:dirichlet-class-projector}的特征正交关系与式\eqref{n2:eq:pnt-dirichlet-log-series}，
+ \begin{equation}\label{n2:eq:pnt-ap-projected-series}
+ F_{q,a}(s):=\sum_{\substack{n\ge1\\ n\equiv a\bmod q}}
+                   \frac{\Lambda(n)}{n^s}
+   =\frac1{\varphi(q)}
+     \sum_{\chi\bmod q}\overline{\chi(a)}D_\chi(s).
+ \end{equation}
+ 对非主特征，\cref{n2:thm:pnt-dirichlet-line}表明 \(D_\chi\) 在每个边界点的邻域全纯。对主特征，同样的结论适用于 \(D_{\chi_0}(s)-1/(s-1)\)。又因 \(\chi_0(a)=1\)，且右边是有限和，
+ \[
+  F_{q,a}(s)-\frac1{\varphi(q)(s-1)}
+ \]
+ 在每个边界点都有全纯延拓。式\eqref{n2:eq:pnt-ap-projected-series}左边的所有系数都非负，因此由\cref{n2:thm:pnt-tauber-boundary}得到 \(\psi(x;q,a)=x/\varphi(q)+o_q(x)\)。特征加权的单个级数可能有复系数，先作投影正是为了在这一步得到非负系数。
+
+ 若 \(p^k\equiv a\pmod q\) 且 \(k\ge2\)，素数 \(p\) 本身可以在另一个剩余类。但这类高次幂的总权仍满足
+ \[
+  0\le\psi(x;q,a)-\theta(x;q,a)\le\psi(x)-\theta(x)\ll\sqrt x .
+ \]
+ 这给出第二式。最后，在式\eqref{n2:eq:pnt-remove-log}的推导中把素数限制到 \(a\bmod q\)。用 \(\theta(t;q,a)\le\theta(t)\ll t\) 并在 \(\sqrt x\) 处拆分积分，积分项仍为 \(O(\sqrt x+x/(\log x)^2)\)。端点项为 \(x/(\varphi(q)\log x)+o_q(x/\log x)\)，第三式随之成立。
+\end{proof}
+
+\begin{example}\label{n2:exm:pnt-four-counts}
+ 要把章首的计数做到 \(1000\)，可列出 \(2,\ldots,1000\)，对每个小于 \(32\) 的素数 \(p\) 划去 \(2p,3p,\ldots\)，因为 \(\sqrt{1000}<32\)。在留下的不超过 \(100\) 的素数中，模 \(4\) 余 \(1\) 的有 \(11\) 个，余 \(3\) 的有 \(13\) 个。将上限提高到 \(1000\)，两个数分别是 \(80\) 和 \(87\)。两组的个数之差从 \(2\) 变成 \(7\)，但它们在奇素数中所占比例之差却从 \(2/24\) 降到了 \(7/167\)。由等差数列素数定理，两组的个数均渐近于 \(x/(2\log x)\)。当 \(x\to\infty\) 时，以两组合计的奇素数个数为分母，各组的比例都趋于 \(1/2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1652 行。
+% 纲要条目：有界模数的一致性
+% 编写要求：明确量词次序与模数适用范围。
+\subsection{有界模数的一致性}
+\label{n2:subsec:0806:04}
+
+给定 \(q\) 和 \(\varepsilon>0\)，可以找到 \(X(q,\varepsilon)\)，使 \(x\ge X(q,\varepsilon)\) 时
+\[
+ \max_{(a,q)=1}\left|
+   \frac{\varphi(q)\log x}{x}\,\pi(x;q,a)-1\right|<\varepsilon .
+\]
+最大值取遍互素剩余类。它们只有有限多个，可以取各类阈值的最大者。同理，若预先给定常数 \(Q\ge1\)，就可以在所有 \(q\le Q\) 上取一个共同阈值。证明并未算出这个阈值怎样依赖 \(Q\)。
+
+\ProseParagraphBreak
+
+例如让 \(x\ge2\) 取整数，由\cref{n2:thm:pnt-bertrand}可选素数 \(q\) 满足 \(x<q<2x\)。这时 \(a=1\) 是单位，但不超过 \(x\) 的正整数中只有 \(1\) 同余于 \(1\bmod q\)，从而 \(\pi(x;q,1)=0\)。上式绝对值对这个类恰等于 \(1\)。所以若不限制模数的范围，相对误差就不可能对所有模数一致地趋于零。定量研究要同时指定 \(q\) 的取值范围、误差的尺度，以及估计是对每个模数成立还是只在平均意义下成立。

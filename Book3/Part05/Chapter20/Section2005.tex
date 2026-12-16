@@ -1,0 +1,148 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 20.5 Jacobi 簇与本征商
+
+\section{Jacobi 簇与本征商}
+\label{n3:sec:2005}
+
+权二新形式给出 Jacobi 簇上的不变微分。若 \(\Gamma_0(N)\) 上平凡特征的权二归一化新形式的系数域是二次域，非平凡的域共轭就会把这条微分所在的本征直线换成另一条。要构造在 \(\mathbb Q\) 上定义的商，两条直线都必须计入。下面用在新形式上作用为零的 Hecke 算子来定义这个商，并在层二十三算出它的维数。
+
+\subsection{Jacobi 簇上的 Hecke 对应}
+\label{n3:subsec:2005:01}
+
+令 \(X=X_0(N)_{\mathbb Q}\)，\(J=J_0(N)=\operatorname{Pic}^0(X)\)。由\cref{n3:ex:cusp-width-xzero}，当 \(N\ge2\) 时，尖点 \(\infty\) 定义在 \(\mathbb Q\) 上。\(N=1\) 时它就是 \(j\) 直线的无穷远点。以它为基点作 Abel--Jacobi 映射 \(j_\infty(P)=[(P)-(\infty)]\)。沿 \(j_\infty\) 拉回把 \(J\) 上的不变微分等同于 \(X\) 上的正则微分，见 \cite[命题~2.2]{MilneJacobianVarieties}。在复数域上，可从周期表示直接看出这个等同：\(j_\infty\) 在局部由从基点到动点的积分给出，对积分的上端求微分便恢复被积形式。权二尖点形式 \(g\) 对应的微分为
+\[
+                    \omega_g=2\pi i\,g(z)\,\mathrm dz
+                             =g(q)\frac{\mathrm dq}{q}.
+\]
+在尖点附近，局部参数展开的常数项为零恰使这个微分正则。在椭圆点处，若有效稳定子的阶为 \(e\)，取局部坐标 \(w\) 使其生成元按本原 \(e\) 次单位根旋转。于是任一不变全纯微分都形如 \(w^{e-1}h(w^e)\,\mathrm dw\)，在商坐标 \(w^e\) 中仍然正则。反过来，从曲线上拉回正则微分就得到权二尖点形式，见 \cite[引理~11.10]{Milne-Modular-Functions-MF}。
+
+\ProseParagraphBreak
+
+对正整数 \(n\)，在带标记 \((E,C)\) 的曲线上再选一个 \(n\) 阶子群 \(D\)，要求 \(D\cap C=0\)。取 \(M\ge3\) 使 \(nN\mid M\)。标出 \(E[M]\) 的基后，\((C,D)\) 给出 \((\mathbb Z/M\mathbb Z)^2\) 中的一对子群。对换基群作用下每个可能的轨道选一对代表，用保持这对子群的换基群对全级 \(M\) 的开模曲线取商。这里要取全体配对分量。把各轨道所得的曲线分别作光滑射影紧化，取不交并，便得到一条可能不连通的曲线 \(Y\)。两条映射 \(\alpha,\beta:Y\rightrightarrows X\) 分别取 \((E,C)\) 和 \((E/D,\varphi(C))\)，其中 \(\varphi:E\to E/D\) 是商同源。这些构造与 Galois 作用相容，故曲线与映射都定义在 \(\mathbb Q\) 上。两个映射在每个分支上都非常值，因而有限。对 \(\beta\)，这是因为给定目标以后，对偶同源的核及源上的标记都只有有限多种选择。
+
+\ProseParagraphBreak
+
+在零次除子类上，先沿 \(\alpha\) 拉回，再沿 \(\beta\) 推前，得到 \(T_n=\beta_*\alpha^*:J\to J\)。在 \(\alpha\) 无分歧的开集，一个点拉回为各张局部分支上的点，再把它们经 \(\beta\) 取像并相加。沿这个和拉回不变微分，便等于把各个拉回微分相加，所以 \(T_n^*\omega=\operatorname{Tr}_\alpha(\beta^*\omega)\)。等式两边都给出曲线上的正则微分，故它处处成立。
+
+\ProseParagraphBreak
+
+来核对这个算子的系数。写 \(L=\mathbb Z\tau+\mathbb Z\)、\(E=\mathbb C/L\)，取 \(C=\langle 1/N\rangle\)。每个 \(D\) 对应于一个包含 \(L\) 的格 \(L_D\)，使 \(L_D/L=D\)。格 \(nL_D\subseteq L\) 的指数为 \(n\)，故唯一写成
+\[
+      nL_D=\mathbb Z(a\tau+b)+\mathbb Zd,\qquad
+      ad=n,\quad a,d>0,\quad 0\le b<d.
+\]
+反过来，每个这样的子格都包含 \(nL\)，除以 \(n\) 就得到一个 \(L_D\)。由于 \(L_D\cap\mathbb R=\frac1a\mathbb Z\)，条件 \(D\cap C=0\) 等价于 \(\gcd(a,N)=1\)。乘以 \(a\) 将商格 \(L_D\) 变成 \(\mathbb Z(a\tau+b)/d+\mathbb Z\)，也将 \(C\) 送到标准循环子群。于是这条分支把变量变成 \((a\tau+b)/d\)，拉回微分时出现的因子是 \(a/d=a^2/n\)。这正是第二卷式~(25.2) 在权二、平凡特征下的公式。特别地，\(n=p\) 为整除 \(N\) 的素数时得到 \(U_p\)，而 \(n\) 有平方因子时，允许的 \(D\) 中还可能有非循环子群。
+
+\ProseParagraphBreak
+
+交换 \(\alpha,\beta\) 给出关于 Jacobi 簇典范主极化的对偶对应，因为有限曲线态射的推前与拉回互为对偶。具体地，对每个连通分支，扩域到 \(\mathbb C\) 并在源和目标选相容的基点，记两条 Abel--Jacobi 映射为 \(j_Y,j_X\)。由 \(\alpha_*j_Y=j_X\alpha\)，在零次线丛上有
+\[
+             j_Y^*(\alpha_*)^\vee=\alpha^*j_X^* .
+\]
+这里 \(j_Y^*,j_X^*\) 都是相应典范主极化的逆再取负，见 \cite[引理~6.9]{MilneJacobianVarieties}。两边的负号抵消，便得到所说的对偶关系。对 \(p\nmid N\) 的 \(T_p\)，取对偶同源恰好交换两端；双重取对偶恢复原同源，且复合得到的乘 \(p\) 保持循环 \(N\) 级子群。因此 \(J_0(N)\) 上的 \(T_p\) 等于其对偶。
+
+\subsection{新形式的最优商}
+\label{n3:subsec:2005:02}
+
+以下取平凡特征的权二归一化新形式 \(f=\sum_{n\ge1}a_n(f)q^n\)，其新层恰为 \(N\)。由第二卷第~25.2~节的乘法公式，各 \(T_n\) 在权二尖点形式上交换。拉回将复合次序颠倒，但特征零时 Abel 簇同态由微分决定，故各 \(T_n\) 在 \(J\) 上也交换。记它们生成的交换 \(\mathbb Z\)-代数为 \(\mathbb T\subseteq\operatorname{End}_{\mathbb Q}(J)\)，其中包括层的素因子处的 \(U_p\)。它作用于有限秩整格 \(H_1(J(\mathbb C),\mathbb Z)\)，且这个作用忠实：复环面同态由复线性映射诱导，在周期格上的取值已经决定该映射。故 \(\mathbb T\) 作为交换群有限生成且无挠。设 \(T_nf=\lambda f\)。由第二卷命题~25.1.4 的首系数公式，等式左边的 \(q\) 项系数为 \(a_n(f)\)，右边的系数为 \(\lambda\)，因为 \(a_1(f)=1\)。故 \(\lambda=a_n(f)\)。在本征直线上取标量给出环同态
+\[
+       \lambda_f:\mathbb T\longrightarrow\mathbb C,\qquad
+       T_n\longmapsto a_n(f).
+\]
+令 \(I_f=\ker\lambda_f\)，称为 \(f\) 的\term[benzhenglixiang]{本征理想}[eigenform annihilator ideal]。要使 \(I_f\) 在商簇上作用为零，必须把每个 \(t\in I_f\) 的像 \(t(J)\) 压到原点。取 \(I_f\) 的一组加法生成元 \(t_1,\ldots,t_r\)，其像之和 \(B_f=\sum_i t_i(J)\) 正是态射 \(J^r\to J\)、\((P_i)\mapsto\sum_i t_iP_i\) 的像。因此 \(B_f\) 是定义在 \(\mathbb Q\) 上的连通 Abel 子簇，且只依赖于 \(I_f\)。记
+\[
+                   A_f=J/B_f,\qquad \pi_f:J\longrightarrow A_f .
+\]
+这个商可在 \(\mathbb Q\) 上构造。由 \cite[命题~12.1]{MilneAbelianVarieties}，有 Abel 子簇 \(C'\subset J\)，使 \(B_f\times C'\to J\) 的加法映射是同源。令 \(H=B_f\cap C'\)，则 \(H\) 有限，且因特征为零而平展。它在 \(C'\) 上的平移作用自由，\(C'\) 又射影，故商层 \(C'/H\) 由概形表示，\(C'\to C'/H\) 是 \(H\)-挠子（\cite[Tag~07S7]{StacksProject}）。这个商是光滑、固有、几何连通的群概形，因而是 Abel 簇。在忠实平坦覆盖上把 \(J\) 上的点写成 \(b+c\)，其中 \(b\in B_f,\ c\in C'\)，则 \(c\) 模 \(H\) 的类与分解无关。由同源的忠实平坦性，这就给出 \(J\to C'/H\)，核恰是 \(B_f\)。
+
+\ProseParagraphBreak
+
+\(\pi_f\) 的核连通，故称 \(A_f\) 为对应的\term[zuiyoushang]{最优商}[optimal quotient]。\symidx{\(A_f\)：权二新形式的最优商}若有同态 \(u:J\to A\) 满足 \(u\circ t=0\) 对所有 \(t\in I_f\) 成立，则 \(B_f\subseteq\ker u\)，于是 \(u\) 唯一地经 \(\pi_f\) 分解。
+
+\subsection{最优商的维数}
+\label{n3:subsec:2005:03}
+
+令 \(K_f=\mathbb Q(a_n(f):n\ge1)\)。由于 \(\mathbb T\) 是有限秩整代数，本征值都是代数整数，\(\lambda_f(\mathbb T)\otimes\mathbb Q\) 是有限维整域，因而是域。它由全部 \(a_n(f)\) 生成，故正是 \(K_f\)。
+
+\begin{proposition}\label{n3:prop:newform-quotient-dimension}
+ 设 \(f\) 是新层为 \(N\)、平凡特征的权二归一化新形式。则 \(\dim A_f=[K_f:\mathbb Q]\)。沿 \(\pi_f\) 拉回后，\(A_f\) 上的全纯微分有一组基，由 \(f^\sigma=\sum_n\sigma(a_n(f))q^n\) 所对应的微分组成，其中 \(\sigma\) 遍历 \(K_f\) 的复嵌入。
+\end{proposition}
+\begin{proof}
+ 记 \(S=S_2(\Gamma_0(N))\) 且 \(\mathbb T_{\mathbb C}=\mathbb T\otimes\mathbb C\)。先证明 \((T,g)\mapsto a_1(Tg)\) 是 \(\mathbb T_{\mathbb C}\) 与 \(S\) 之间的完美配对。若 \(g\) 在此配对下恒为零，对 \(T=T_n\) 便得到 \(a_n(g)=0\)，故 \(g=0\)。反之，若 \(a_1(Tg)=0\) 对所有 \(g\) 成立，由交换性，
+ \[
+                  a_n(Tg)=a_1(T_nTg)=a_1(TT_ng)=0 .
+ \]
+ 于是 \(T\) 作用为零。这里将 Hecke 代数扩张到复数以后，微分上的作用仍然忠实：在有理不变微分上这个作用已忠实，因为特征零时若同态的微分为零，则其像只有原点；再对这个有理线性表示扩张标量即可。因此配对两端的核都为零。
+
+ 一条不变微分来自 \(J/B_f\)，当且仅当它在 \(B_f\) 上限制为零。这可在复环面的切空间上看出：商簇的余切空间就是在被除去的切子空间上取零的线性形式。按 \(B_f\) 的构造，此条件等价于被每个 \(t\in I_f\) 的拉回消去。上面的配对满足 \(a_1(T(tg))=a_1((Tt)g)\)，故被 \(I_f\) 消去的空间对应于 \((\mathbb T/I_f)\otimes\mathbb C\) 的线性对偶。而
+ \[
+     (\mathbb T/I_f)\otimes\mathbb C
+        \simeq K_f\otimes_{\mathbb Q}\mathbb C
+        \simeq\prod_{\sigma:K_f\hookrightarrow\mathbb C}\mathbb C .
+ \]
+ 每个坐标投影都是该乘积的一个线性泛函。它在 \(T_n\) 处的值为 \(\sigma(a_n(f))\)，故与它配对的形式恰为 \(f^\sigma\)。这些投影构成对偶空间的一组基，个数等于域次数，从而给出所求维数。
+\end{proof}
+
+\begin{example}\label{n3:ex:newform-level-twenty-three}
+ 在层 \(23\)，\(S_2(\Gamma_0(23))\) 有一组基
+ \[
+    h_1=q-q^3-q^4+O(q^5),\qquad
+    h_2=q^2-2q^3-q^4+O(q^5),
+ \]
+ 见\cite[例~3.29]{Stein-Computational-Modular}。这组基的全部 Fourier 系数均为有理数。由前两项就能读出每个形式在此基下的坐标。对 \(h=\sum b_nq^n\)，\(T_2h\) 的头两个系数为 \(b_2,b_4+2b_1\)，所以 \(T_2h_1=h_2,\ T_2h_2=h_1-h_2\)。其特征多项式 \(x^2+x-1\) 在有理数域上不可约。两条 \(T_2\) 本征直线均在 \(\mathbb Q(\sqrt5)\) 上有定义。每个 \(T_n\) 与 \(T_2\) 可交换，因而保持这两个一维本征空间；第二卷式~(25.3) 的系数公式说明，\(T_n\) 保持这组有理 \(q\) 展开所张成的有理空间。所以它在各本征直线上的标量也属于 \(\mathbb Q(\sqrt5)\)。因层一没有权二尖点形式，这些都是新形式，\(a_2\) 已生成它们的系数域。因此两条直线只给出一个定义在 \(\mathbb Q\) 上的二维最优商。
+\end{example}
+
+\subsection{椭圆商的 Frobenius 迹}
+\label{n3:subsec:2005:04}
+
+若 \(K_f=\mathbb Q\)，上述最优商为一维 Abel 簇，即一条以单位元为有理原点的椭圆曲线。因 \(a_n(f)\) 都是代数整数，这个条件也可写成全部 \(a_n(f)\) 为整数。
+
+\ProseParagraphBreak
+
+现在取素数 \(p\nmid N\)。由\subsecref{n3:subsec:2002:05}，\(X_0(N)\) 在此有好约化。光滑固有曲线族的相对 Jacobi 簇给出 \(J\) 的好约化模型，见 \cite[第~8~节，定理~8.1~及其后的说明]{MilneJacobianVarieties}。记特殊纤维为 \(\widetilde X,\widetilde J\)，记 \(\widetilde X\) 上的 \(p\) 次 Frobenius 为 \(F_X\)。
+
+\ProseParagraphBreak
+
+在普通椭圆曲线上，\(p\) 次同源若纯不可分，就由 Frobenius 给出。若它可分，则其对偶纯不可分，因而沿反方向给出 Frobenius。这里用到的\term[EichlerShimuratongyuguanxi]{Eichler--Shimura 同余关系}[Eichler--Shimura congruence relation]说，\(T_p\) 约化后在 \(\widetilde J\) 上的作用等于 \(F_X\) 的图和转置图所诱导的作用之和，见 \cite[第~105~页及定理~10.3]{Milne-Modular-Functions-MF}。\hyperref[n3:sec:2004]{前一节}的积分比较发生在复曲线上，这里考察的是同一对应的约化。
+
+\ProseParagraphBreak
+
+图的两投影分别是恒等映射与 \(F_X\)。先沿第一投影拉回，再沿第二投影推前，便把 \([(P)-(\infty)]\) 送到 \([(F_X(P))-(\infty)]\)，因为有理尖点 \(\infty\) 约化后仍固定。这就是 \(\widetilde J\) 上协变的 Frobenius \(F\)。转置图交换两投影，诱导与 \(F\) 对偶的 \(V\)，且因 \(F_X\) 的次数为 \(p\)，有 \(FV=VF=[p]\)。所以
+\begin{equation}\label{n3:eq:modular-jacobian-frobenius}
+                        \overline T_p=F+V,\qquad
+                         F^2-\overline T_p F+[p]=0 .
+\end{equation}
+这里的 \(F\) 对几何点的坐标取 \(p\) 次幂；当 \(\ell\ne p\) 时，它在协变的 \(\ell\) 进 Tate 模上的作用与算术 Frobenius 相同。
+
+\ProseParagraphBreak
+
+设此时 \(A_f=E\) 是椭圆曲线。它也有好约化：选取 \(\ell\ne p\)，\(V_\ell E\) 是 \(V_\ell J\) 的商，故惯性群在其上作用平凡，再用\secref{n3:sec:1305}的好约化判据。由好约化模型的 Néron 映射性质，商映射及 Hecke 作用可以约化。好约化时的 Tate 模专门化同构与这些映射相容，故 \(V_\ell\widetilde J\to V_\ell\widetilde E\) 仍是满射。这里 \(a_p(f)\) 是整数，所以 \(T_p-a_p(f)\operatorname{id}\in I_f\)，而 \(I_f\) 在 \(E\) 上作用为零，故 \(T_p\) 在 \(E\) 上化为数乘 \([a_p(f)]\)。仍用 \(F\) 表示 \(\widetilde E\) 的 Frobenius，便在 \(V_\ell\widetilde E\) 上得到 \(F+pF^{-1}=a_p(f)\)。由 Weil 配对，\(F\) 的行列式为 \(p\)，故其二次特征方程给出 \(F+pF^{-1}=\operatorname{tr}(F)\)。这样从 \(f\) 的一个 Fourier 系数即可读出一个素数处的点数：
+\[
+             \#\widetilde E(\mathbb F_p)
+                         =\det(1-F)=p+1-a_p(f).
+\]
+第一式也可由\chapref{n3:ch:05}的点数公式得到，\(1-F\) 的核恰为有理点群，且因 \(F\) 的微分为零，\(1-F\) 是可分同源。
+
+\subsection{模参数化的次数}
+\label{n3:subsec:2005:05}
+
+对上述椭圆商，将 \(j_\infty\) 与 \(\pi_f\) 复合，得到\term[mocanshuhua]{模参数化}[modular parametrization]
+\[
+                  \varphi_f:X_0(N)\longrightarrow E,\qquad
+                  P\longmapsto \pi_f([(P)-(\infty)]).
+\]
+若这个映射为常值，则必恒等于原点。\cref{n3:thm:abel-jacobi-universal}的唯一性随即推出 \(\pi_f=0\)，与 \(\dim E=1\) 矛盾。因此 \(\varphi_f\) 是光滑射影曲线之间的非常值态射，因而有限且满射。记 \(d=\deg\varphi_f\)，称为该最优参数化的\term[modushu]{模次数}[modular degree]。沿 \(\varphi_f\) 拉回 \(E\) 上的非零不变微分落在 \(f(q)\,\mathrm dq/q\) 张成的直线上；比例常数取决于 \(E\) 上所选的微分。
+
+\ProseParagraphBreak
+
+还可在 \(E\) 的自同态环中辨认这个整数。对点 \(Q\) 的除子先作 \(\varphi_f^*\)，在 \(Q\) 的各个原像按分歧重数求和，然后推回 \(E\)，便得 \(d(Q)\)。因而在 \(\operatorname{Pic}^0(E)=E\) 上有 \(\varphi_{f,*}\varphi_f^*=[d]\)。推前 \(\varphi_{f,*}\) 将 \([(P)-(\infty)]\) 送到 \(\varphi_f(P)-\varphi_f(\infty)\)，由 Abel--Jacobi 泛性质它正是 \(\pi_f\)。若再与一条次数为 \(m\) 的有理同源 \(E\to E'\) 复合，所得参数化的次数变为 \(md\)，这是函数域扩张的次数在塔中相乘的结果。
+
+\begin{example}\label{n3:ex:optimal-modular-curve-eleven}
+ 曲线 \(X_0(11)\) 的亏格为一，尖点 \(\infty\) 是有理点，见\cite[第~113--114~页]{Milne-Modular-Functions-MF}。故 \(j_\infty\) 是曲线到其 Jacobi 簇的同构：每个一次除子类按 Riemann--Roch 定理恰有一个有效代表，加上 \((\infty)\) 就将零次除子类归到这种情形。权二尖点形式空间是一维的，且层一没有权二尖点形式可以提升。归一化本征形式因而生成整个微分空间，\(I_f\) 在 \(J\) 上作用为零，最优商就是 \(J\) 本身。相应模次数为一，而 \([2]\circ j_\infty\) 的次数为四。
+
+ 取以尖点为原点的 Weierstrass 模型
+ \[
+                      y^2+y=x^3-x^2-10x-20 .
+ \]
+ 这一模型和 \(a_2(f)=-2,\ a_3(f)=-1\) 可查\cite[第~53~页、例~3.27]{Stein-Computational-Modular}。这个方程的判别式为 \(-11^5\)，在二和三处都可直接约化。模二时，\(x=0,1\) 处右边都为零，每个 \(x\) 有两个 \(y\)。模三时，右边在 \(x=0,1,2\) 处依次为 \(1,0,0\)，而 \(y^2+y\) 的值依次为 \(0,2,0\)。故模三也恰有四个仿射点。各自补上无穷远点，所得两个点数都是五，分别与 \(2+1-(-2)\) 和 \(3+1-(-1)\) 相符。
+\end{example}

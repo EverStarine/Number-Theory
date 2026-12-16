@@ -1,0 +1,150 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 8.1 素数计数的初等估计
+% 纲要位置：数论计划纲要.md，第 1610 行。
+
+\section{素数计数的初等估计}
+\label{n2:sec:0801}
+
+给定整数 \(n\ge2\)，区间 \((n,2n)\) 内一定有素数吗？先看从 \(n+1\) 乘到 \(2n\) 所得的积。区间内的素数都整除这个积，但其中也有许多来自不超过 \(n\) 的素因子。将这个积除以 \(n!\)，可以约掉一部分较小的素因子，同时保留所有大于 \(n\) 的素因子。所得的商正是中央二项式系数 \(\binom{2n}{n}=(2n)!/(n!)^2\)。
+
+\ProseParagraphBreak
+
+这个二项式系数还是 \((1+1)^{2n}\) 展开后最大的项，因此介于 \(4^n/(2n+1)\) 与 \(4^n\) 之间。将这个估计与素因子分解比较，可以先求出不超过 \(x\) 的素数个数的上下界。再回到区间 \((n,2n)\) 的问题，只须证明：不超过 \(n\) 的素因子即使全算进去，也不足以使二项式系数达到它的下界。
+
+% 纲要位置：数论计划纲要.md，第 1612 行。
+\subsection{Chebyshev 界与 Bertrand 定理}
+\label{n2:subsec:0801:01}
+
+对实数 \(x\ge1\)，\term[sushujishuhanshu]{素数计数函数}[prime-counting function]的值为 \(\pi(x)=\#\{p\le x:p\text{ 为素数}\}\)。给每个素数 \(p\) 加上对数权 \(\log p\)，再决定是否计入它的高次幂，便得到两个 Chebyshev 函数
+\[
+	\theta(x)=\sum_{p\le x}\log p,\qquad
+	\psi(x)=\sum_{m\le x}\Lambda(m)=\sum_{p^j\le x,\ j\ge1}\log p .
+\]
+本章用 \(p\) 遍历素数，\(\Lambda\) 见\cref{n2:def:mangoldt-function}。因而 \(\theta(x)\) 是所有 \(p\le x\) 的乘积的对数，而 \(\psi(x)\) 是 \(1,\ldots,\lfloor x\rfloor\) 的最小公倍数的对数。该最小公倍数中 \(p\) 的指数就是满足 \(p^j\le x\) 的正整数 \(j\) 的个数。以下对正函数 \(A,B\) 写 \(A\asymp B\)，表示 \(A\ll B\) 且 \(B\ll A\)。
+\symidx{\(\pi(x)\)：不超过 \(x\) 的素数个数}
+\symidx{\(\theta(x)\)：不超过 \(x\) 的素数的对数权和}
+
+\begin{theorem}[Chebyshev 界]\label{n2:thm:pnt-chebyshev-bounds}
+	对所有实数 \(x\ge2\)，有
+	\[
+		\theta(x)\asymp x,\qquad \psi(x)\asymp x,\qquad
+		\pi(x)\asymp\frac{x}{\log x},
+	\]
+	其中比较常数都是绝对常数。更具体地，\(\theta(x)\le x\log4\)，且
+	\(\displaystyle\liminf_{x\to\infty}\theta(x)/x\ge\log2\)。
+\end{theorem}
+\begin{proof}
+	记 \(B_n=\binom{2n}{n}\)（\(n\ge1\)）。对 \(0\le k<2n\)，相邻两项的比 \(\binom{2n}{k+1}/\binom{2n}{k}=(2n-k)/(k+1)\) 在 \(k<n\) 时大于 \(1\)，在 \(k\ge n\) 时小于 \(1\)，所以 \(B_n\) 是 \((1+1)^{2n}\) 展开后最大的项。用这个展开式的和及项数估计最大项，得到
+	\begin{equation}\label{n2:eq:pnt-central-binomial}
+		\frac{4^n}{2n+1}\le B_n\le 4^n.
+	\end{equation}
+	在 \(1,\ldots,m\) 中，每个 \(p^j\) 的倍数都为 \(m!\) 多贡献一重因子 \(p\)。将各层的倍数个数 \(\lfloor m/p^j\rfloor\) 相加，再用 \((2n)!/(n!)^2\) 中分子和分母的指数相减，得到
+	\begin{equation}\label{n2:eq:pnt-binomial-valuation}
+		v_p(B_n)=\sum_{j\ge1}
+		\left(\left\lfloor\frac{2n}{p^j}\right\rfloor
+		-2\left\lfloor\frac{n}{p^j}\right\rfloor\right).
+	\end{equation}
+	每个括号的值为 \(0\) 或 \(1\)，且在 \(p^j>2n\) 时为零。故 \(v_p(B_n)\) 至多等于满足 \(p^j\le2n\) 的正整数 \(j\) 的个数。于是 \(B_n\) 整除 \(1,\ldots,2n\) 的最小公倍数。由\eqref{n2:eq:pnt-central-binomial}，
+	\[
+		\psi(2n)\ge\log B_n\ge n\log4-\log(2n+1).
+	\]
+	取 \(n=\lfloor x/2\rfloor\)，由 \(\psi\) 单调可知 \(\liminf_{x\to\infty}\psi(x)/x\ge\log2\)。
+
+	为求上界，令 \(P(m)=\prod_{p\le m}p\)。用归纳法证明 \(P(m)\le4^m\)。当 \(m=1,2\) 时可直接验算。每个偶数 \(2k\ge4\) 都是合数，所以 \(P(2k)=P(2k-1)\)。当 \(m=2k+1\)（\(k\ge1\)）时，所有 \(k+1<p\le2k+1\) 都整除 \(\binom{2k+1}{k}\)。又因二项式展开中两个相等的中央项之和至多是 \(2^{2k+1}\)，归纳假设给出
+	\[
+		P(2k+1)\le P(k+1)\binom{2k+1}{k}
+		\le 4^{k+1}2^{2k}=4^{2k+1}.
+	\]
+	这就证明了 \(\theta(x)=\log P(\lfloor x\rfloor)\le x\log4\)。
+
+	按指数 \(j\) 收集素数幂，有
+	\begin{equation}\label{n2:eq:pnt-prime-power-gap}
+		0\le \psi(x)-\theta(x)
+		=\sum_{2\le j\le\log x/\log2}\theta(x^{1/j})
+		=O(\sqrt x).
+	\end{equation}
+	事实上，\(j=2\) 的贡献至多为 \(\sqrt x\log4\)，其余各项至多为 \(x^{1/3}\log4\)，而 \(x^{1/3}\log x=O(\sqrt x)\)。将 \(\psi(x)-\theta(x)\) 从 \(\psi(x)\) 的下界中减去，再除以 \(x\) 取下极限，得 \(\liminf\theta(x)/x\ge\log2\)。将这个差加到 \(\theta\) 的上界上，则得 \(\psi(x)=O(x)\)。
+
+	最后，\(\theta(x)\le\pi(x)\log x\)。反过来，至多 \(\lfloor\sqrt x\rfloor\) 个素数不超过 \(\sqrt x\)，其余每个在 \(\theta(x)\) 中贡献至少 \(\tfrac12\log x\)。故 \(\pi(x)\le\sqrt x+2\theta(x)/\log x\)。这给出了 \(\pi(x)\) 的上下界。对剩余的有界区间 \(2\le x\le x_0\)，三个计数函数均已包含素数 \(2\)，调整比较常数即可。
+\end{proof}
+
+上述双边估计称为\term[chebyshevjie]{Chebyshev 界}[Chebyshev's bounds]\footnote{切比雪夫（\OriginalName{Пафнутий Львович Чебышёв}，Pafnuty Lvovich Chebyshev，1821--1894），俄国数学家，证明了素数计数函数的双边估计。}。若要把素数限制在 \((n,2n)\) 内，须分清较小素数对 \(B_n\) 的贡献。例如，若 \(2n/3<p\le n\) 且 \(p^2>2n\)，则分子有 \(p,2p\) 两个倍数，两个 \(n!\) 各有一个，因子正好抵消。
+
+\begin{theorem}[Bertrand]\label{n2:thm:pnt-bertrand}
+	对每个整数 \(n\ge2\)，存在素数 \(p\) 满足 \(n<p<2n\)。这个结论称为\term[bertranddingli]{Bertrand 定理}[Bertrand's postulate]\footnote{贝特朗（Joseph Louis François Bertrand，1822--1900），法国数学家。他提出了关于 \(n\) 与 \(2n\) 之间存在素数的猜想，Chebyshev 给出了证明。}。
+\end{theorem}
+\begin{proof}
+	先设 \(n\ge512\)。若区间 \((n,2n)\) 中没有素数，则 \(B_n\) 的所有素因子都不超过 \(n\)，因为 \(2n\) 为合数。对 \(p\le\sqrt{2n}\)，式\eqref{n2:eq:pnt-binomial-valuation}中的非零项至多有 \(\lfloor\log(2n)/\log p\rfloor\) 项，故 \(p^{v_p(B_n)}\le2n\)。这样的素数至多有 \(\sqrt{2n}\) 个。若 \(p>\sqrt{2n}\)，式中只可能有 \(j=1\) 的一项，且当 \(2n/3<p\le n\) 时该项恰为 \(2-2=0\)。因此可用不超过 \(2n/3\) 的素数的乘积估计所有大于 \(\sqrt{2n}\) 的素因子。由\cref{n2:thm:pnt-chebyshev-bounds}，
+	\[
+		B_n\le (2n)^{\sqrt{2n}}\prod_{p\le2n/3}p
+		\le (2n)^{\sqrt{2n}}4^{2n/3}.
+	\]
+	与\eqref{n2:eq:pnt-central-binomial}的下界比较，取对数并用 \(2n+1\le(2n)^2\)，得到
+	\[
+		\frac{\log4}{3}\le\frac{\log(2n+1)+\sqrt{2n}\log(2n)}{n}
+		\le \frac{2\log(2n)}{n}+\frac{\sqrt2\log(2n)}{\sqrt n}.
+	\]
+	最后两项在 \(n\ge512\) 时均递减，这由求导及 \(\log(2n)>2\) 可知。在 \(n=512\) 处，它们的和为 \(340\log2/512<(2/3)\log2\)，矛盾。
+
+	对 \(2\le n<512\)，考察素数列
+	\[
+		2,\ 3,\ 5,\ 7,\ 13,\ 23,\ 43,\ 83,\ 163,\ 317,\ 521.
+	\]
+	逐项试除到该项的平方根即可核对素性，最大的一项也只需试小于 \(23\) 的素数，因为 \(\sqrt{521}<23\)。每个后项都小于前项的两倍。取相邻的两项 \(r,s\) 使 \(r\le n<s\)，便有 \(n<s<2r\le2n\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1613 行。
+\subsection{素数的加权计数}
+\label{n2:subsec:0801:02}
+
+取 \(x=10\) 可以直接比较几种计数。这个范围内的素数为 \(2,3,5,7\)，还包含 \(4,8,9\) 三个高次素数幂。若只对素数求和，个数、对数和及倒数和分别为
+\[
+	\pi(10)=4,\qquad \theta(10)=\log210,\qquad
+	\sum_{p\le10}\frac1p=\frac{247}{210}.
+\]
+若把素数幂也计入，\(4,8,9\) 各自多贡献一项，因而 \(\psi(10)=\log210+2\log2+\log3=\log2520\)。由\eqref{n2:eq:pnt-prime-power-gap}，一般情形下这些额外项的总贡献除以 \(x\) 后趋于零。改用倒数权时，大素数的贡献变小，所有 \(p\le x\) 的倒数之和只按 \(\log\log x\) 增长。
+
+\begin{proposition}\label{n2:prop:pnt-reciprocal-sum}
+	存在实常数 \(B_1\)，使实数 \(x\ge2\) 满足
+	\begin{equation}\label{n2:eq:pnt-reciprocal-asymptotic}
+		\sum_{p\le x}\frac1p=\log\log x+B_1+O\left(\frac1{\log x}\right).
+	\end{equation}
+	特别地，所有素数的倒数之和发散。
+\end{proposition}
+\begin{proof}
+ 由\cref{n2:prop:weighted-prime-power-sum}，有 \(\sum_{n\le t}\Lambda(n)/n=\log t+O(1)\)。高次素数幂贡献的总和至多为 \(\sum_p(\log p)/(p(p-1))<\infty\)，所以删去它们后，\(A(t)=\sum_{p\le t}(\log p)/p\) 仍等于 \(\log t+E(t)\)，其中 \(E(t)\) 有界。再以 \(1/\log t\) 为权作部分求和，得到
+ \[
+  \sum_{p\le x}\frac1p=\frac{A(x)}{\log x}+\int_2^x\frac{A(t)}{t(\log t)^2}\,\mathrm dt .
+ \]
+ \(\log t\) 一项的积分给出 \(\log\log x-\log\log2\)，而误差积分的尾部满足
+ \[
+  \int_x^\infty\frac{|E(t)|}{t(\log t)^2}\,\mathrm dt\ll\frac1{\log x}.
+ \]
+ 因此误差积分有有限极限，端点误差 \(E(x)/\log x\) 也为 \(O(1/\log x)\)。把端点主项 \(1\) 计入，取
+ \[
+    B_1=1-\log\log2+\int_2^\infty\frac{E(t)}{t(\log t)^2}\,\mathrm dt
+ \]
+ 即得式\eqref{n2:eq:pnt-reciprocal-asymptotic}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1614 行。
+\subsection{自然密度与相对密度}
+\label{n2:subsec:0801:03}
+
+从 \(\pi(x)\asymp x/\log x\) 可以立即求得素数作为正整数子集的自然密度。的确，因 \(\log x\to\infty\)，素数所占的比例 \(\pi(x)/\lfloor x\rfloor\to0\)。若将分母换作 \(x/\log x\)，Chebyshev 界保证比值介于两个正常数之间。要得到 \(\pi(x)\sim x/\log x\)，还须证明这个比值趋于 \(1\)。若考察素数子集 \(\mathcal P\) 在全部素数中所占的比例，分母就变成了 \(\pi(x)\)。记 \(\pi_{\mathcal P}(x)=\#\{p\le x:p\in\mathcal P\}\)，若 \(x\to\infty\) 时 \(\pi_{\mathcal P}(x)/\pi(x)\) 有极限，就称它为 \(\mathcal P\) 在素数中的相对密度。
+
+\begin{example}\label{n2:exm:pnt-block-density}
+	若一组正整数所占的比例始终被两个正常数夹住，能否推出这个比例有极限？选取一些长度不断增加的区间交替保留与舍弃，使每段的长度足以改变从 \(1\) 开始计数的比例。具体地，令
+	\[
+		D=\bigcup_{k\ge0}\bigl([4^k,2\cdot4^k)\cap\mathbb Z\bigr),
+		\qquad D(x)=\#\{m\in D:m\le x\}.
+	\]
+	第 \(k\) 个区间恰有 \(4^k\) 项，故 \(D(4^j-1)=(4^j-1)/3\)，而 \(D(2\cdot4^j-1)=(4^{j+1}-1)/3\)。在每个选入的区间，\(D(n)/n\) 随 \(n\) 递增，在随后的空档中则随 \(n\) 递减。因此 \(D(x)\asymp x\)，而在这两个端点序列上 \(D(x)/x\) 的极限分别为 \(1/3\) 和 \(2/3\)，自然密度不存在。
+
+	倒数权给出另一种结果。由积分比较，完整的第 \(k\) 个区间贡献 \(\log2+O(4^{-k})\)，这里的各个误差项之和有界。若 \(4^j\le x<4^{j+1}\)，则第 \(j\) 个区间中已计入的部分贡献 \(O(1)\)。又 \(j=\log x/\log4+O(1)\)，从而
+	\[
+		\sum_{\substack{m\le x\\m\in D}}\frac1m
+		=j\log2+O(1)=\tfrac12\log x+O(1).
+	\]
+	除以 \(\sum_{m\le x}1/m=\log x+O(1)\)，所得比值趋于 \(1/2\)。这说明按倒数权取平均可以给出一个确定的比例，即使直接计数的比例仍有振荡。
+\end{example}

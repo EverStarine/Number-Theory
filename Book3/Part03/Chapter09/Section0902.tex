@@ -1,0 +1,132 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 9.2 整模型的纤维
+% 纲要位置：数论计划纲要.md，第 3166 行。
+
+\section{整模型的纤维}
+\label{n3:sec:0902}
+
+计算 \(t^2=2\) 模三的纤维时，要把坐标环里的整数系数换成模三剩余类，并保留取模后的关系 \(t^2=2\)。计算有理数域上的纤维则要倒置非零整数。用张量积换底，就能把这两种操作写成同一个构造。下面先对仿射图说明这个构造，再说明为什么对于整系数的射影方程，也可以直接把方程的系数换到相应的剩余域。
+
+% 纲要位置：数论计划纲要.md，第 3168 行。
+% 纲要条目：泛纤维、特殊纤维和几何纤维
+\subsection{概形态射的纤维}
+\label{n3:subsec:0902:01}
+
+给定态射 \(f:X\to S\)，每一点 \(s\in S\) 都给出自然态射 \(\operatorname{Spec}\kappa(s)\to S\)。在含 \(s\) 的仿射图 \(\operatorname{Spec}A\) 上，它来自环同态 \(A\to\mathcal O_{S,s}\to\kappa(s)\)。称纤维积
+\[
+    X_s=X\times_S\operatorname{Spec}\kappa(s)
+\]
+为 \(f\) 在 \(s\) 处的\term[gaixingxianwei]{概形纤维}[scheme-theoretic fibre]。若在仿射图上 \(S=\operatorname{Spec}A,\ X=\operatorname{Spec}B\)，点 \(s\) 对应于 \(\mathfrak p\)，则纤维的坐标环是
+\[
+ B\otimes_A\kappa(\mathfrak p)
+       =(A\setminus\mathfrak p)^{-1}(B/\mathfrak p B).
+\]
+这里先将 \(\mathfrak p\) 中的元素置零，再把 \(A/\mathfrak p\) 中的非零元倒置。商环和局部化的素理想对应表明，这个环的素理想恰对应于 \(B\) 中收缩到 \(\mathfrak p\) 的素理想。
+
+\ProseParagraphBreak
+
+若一个概形的每张仿射图的坐标环中都没有非零幂零元，就称这个概形\term[yuehua]{约化}[reduced]。非空、不可约且约化的概形称为\term[zhenggaixing]{整概形}[integral scheme]。设 \(S\) 是整概形，\(\operatorname{Spec}A\) 是其中一个非空仿射开集。若 \(a,b\in A\) 都非零，则 \(D(a),D(b)\) 都非空，因为倒置一个非幂零元不会得到零环。由不可约性，\(D(ab)=D(a)\cap D(b)\) 非空，故 \(ab\ne0\)。这就证明了 \(A\) 是整环。
+
+\ProseParagraphBreak
+
+零理想是 \(\operatorname{Spec}A\) 的泛点，属于其中每个非空开集。两张非空仿射图必有交集，故它们的泛点都属于交集，且在交集中都稠密。它们只能是同一点，因为仿射图中不同的素理想有不同的闭包。这就得到了 \(S\) 的泛点 \(\eta\)。它的剩余域是 \(S\) 的函数域，\(X_\eta\) 称为\term[fanxianwei]{泛纤维}[generic fibre]。在整数环的谱上，各闭点处的纤维称为特殊纤维。
+
+\ProseParagraphBreak
+
+对任一点 \(s\)，再把 \(\kappa(s)\) 扩到其代数闭包，所得 \(X_{\bar s}\) 称为\term[jihexianwei]{几何纤维}[geometric fibre]。普通纤维中的一个闭点，扩域后可能分裂成若干个点。是否发生分裂，要看剩余域扩张。要检查几何纤维是否约化，则须检验扩域后的坐标环中是否有非零幂零元。即便扩域前的环是域，也不能省去这一步。
+
+\ProseParagraphBreak
+
+沿用\subsecref{n3:subsec:0402:03}的约定，若 \(R\) 是数域的整数环或它在非零素理想处的局部化，\(K\) 是分式域，\(X/K\) 的整数模型（简称整模型）是一个平坦、有限型的 \(R\)-概形 \(\mathcal X\)，连同一个指定的同构 \(\mathcal X_K\simeq X\)。删去有限多个闭点，或将底环换成一般的离散赋值环，也沿用这个约定。平坦性将在\secref{n3:sec:0904}系统讨论。对本节在离散赋值环上构造的仿射图，只须检查它们的坐标环作为 \(R\)-模无挠。
+
+% 纲要位置：数论计划纲要.md，第 3169 行。
+% 纲要条目：分次环及相对 Proj
+\subsection{相对 Proj}
+\label{n3:subsec:0902:02}
+
+设 \(H=\bigoplus_{n\ge0}H_n\) 是交换分次环，写 \(H_+=\bigoplus_{n>0}H_n\)。取所有不包含整个 \(H_+\) 的齐次素理想，这个集合称为\term[qicisupu]{齐次谱}[homogeneous spectrum]，记作 \(\operatorname{Proj}H\)。\symidx{\(\operatorname{Proj}H\)：分次环的齐次谱}对正次数齐次元 \(f\)，令 \(D_+(f)\) 为其中不包含 \(f\) 的点组成的集合。这些集合覆盖 \(\operatorname{Proj}H\)，且 \(D_+(f)\cap D_+(g)=D_+(fg)\)。取它们作开集基，就给出了齐次谱上的拓扑。构造结构层时，射影坐标只允许使用分子与分母次数相同的分式。因此 \(D_+(f)\) 配上环
+\[
+      H_{(f)}=(H_f)_0
+        =\{a/f^n:\ n\ge0,\ a\in H_{n\deg f}\}.
+\]
+
+说明这个环的谱确实参数化 \(D_+(f)\)。令 \(d=\deg f>0\)，则 \(H_f\) 按整数分次。把不含 \(f\) 的齐次素理想延拓到 \(H_f\)，再取零次部分，就得到 \(H_{(f)}\) 的素理想。反过来，对 \(H_{(f)}\) 的素理想 \(\mathfrak q\)，在 \(H_f\) 中取齐次理想 \(\mathfrak q H_f\) 的根理想 \(J\)。这个根理想仍是齐次的：在分次商环中，一个幂零元的最高次齐次项必幂零，减去它后仍幂零，依次处理即可。又因 \((\mathfrak q H_f)_0=\mathfrak q\)，有 \(J_0=\mathfrak q\)。
+
+\ProseParagraphBreak
+
+要判断次数为 \(e\) 的齐次元 \(h\in H_f\) 是否在 \(J\) 中，可以检测 \(h^d/f^e\)。因为 \(f\) 可逆且 \(J\) 是根理想，这个比值在 \(J\) 中当且仅当 \(h\) 在 \(J\) 中。比值的次数是零，所以只须检验它是否属于 \(\mathfrak q\)。由 \(\mathfrak q\) 的素性，两个不属于 \(J\) 的齐次元之积仍不属于 \(J\)。在商环中比较两个非零元素的最高次项，便知任意两个非零元素之积非零，故 \(J\) 是素理想。上述等价条件也说明 \(J\) 是零次部分为 \(\mathfrak q\) 的唯一齐次素理想。收缩到 \(H\) 就得到了反向对应。
+
+\ProseParagraphBreak
+
+在这个对应下，另一正次数齐次元 \(g\) 在 \(D_+(f)\) 内切出的开集，对应于 \(\operatorname{Spec}H_{(f)}\) 上 \(g^d/f^{\deg g}\ne0\) 的基本开集。反过来，零次环中任一元 \(a/f^n\)（可取 \(n\ge1\)）切出的基本开集对应于 \(D_+(a)\cap D_+(f)\)。这样两边的开集基互相对应。沿 \(D_+(fg)\) 作限制时，在零次环中倒置 \(g^d/f^{\deg g}\)，所得环就是 \(H_{(fg)}\)：在 \(H_f\) 中 \(f\) 已可逆，而倒置 \(g\) 等价于倒置它的 \(d\) 次幂。由此可把各个 \(\operatorname{Spec}H_{(f)}\) 黏合成概形，且由 \(H_0\to H_{(f)}\) 得到它到 \(\operatorname{Spec}H_0\) 的态射。这种结构层的构造也见 \cite[第~27.8~节，Tag~01M3]{StacksProject}。
+
+\ProseParagraphBreak
+
+若底是概形 \(S\)，可在其各个仿射开集上给定与限制相容的分次代数，要求各次部分是拟凝聚的。这里拟凝聚指在仿射开集 \(\operatorname{Spec}A\) 上由一个 \(A\)-模给出，限制到 \(D(u)\) 就将该模局部化到 \(u\)。对这样一个分次 \(\mathcal O_S\)-代数 \(\mathcal H\)，设 \(\mathcal H_0=\mathcal O_S\)。在仿射图上取刚才的齐次谱，缩小底图到 \(D(u)\) 时，局部化的 \(u\in A\) 次数为零，故在各张 \(D_+(f)\) 上都只须把 \(H_{(f)}\) 局部化到 \(u\)。因此各图在交叠处相容，黏合得到 \(S\) 上的\term[xiangduiProj]{相对齐次谱}[relative Proj] \(\operatorname{Proj}_S\mathcal H\)。特别地，对有限多个一次变元生成的多项式环 \(A[T_0,\ldots,T_n]\)，这个构造给出 \(\mathbb P^n_A\)，其 \(T_i\ne0\) 图的坐标为 \(T_j/T_i\)（\(j\ne i\)）。
+
+% 纲要位置：数论计划纲要.md，第 3170 行。
+% 纲要条目：相对 Proj 的基变换
+\subsection{相对 Proj 的基变换}
+\label{n3:subsec:0902:03}
+
+\begin{proposition}\label{n3:prop:projective-model-base-change}
+ 设 \(A\to B\) 是环同态，\(H\) 是非负分次 \(A\)-代数，结构同态将 \(A\) 映到 \(H_0\)。给 \(B\) 赋零次，给 \(H\otimes_A B\) 赋诱导分次，则有自然同构
+ \[
+    (\operatorname{Proj}H)\times_{\operatorname{Spec}A}\operatorname{Spec}B
+                   \simeq\operatorname{Proj}(H\otimes_A B).
+ \]
+\end{proposition}
+\begin{proof}
+ 对次数 \(d>0\) 的齐次元 \(f\)，\(H_{(f)}\) 中分母为 \(f^j\) 的分式来自 \(H_{jd}\)；换成 \(f^{j+1}\) 作分母时，分子乘 \(f\)。因此 \(H_{(f)}\) 是这些模沿乘 \(f\) 的直极限。其中两个分子表示同一元素，当且仅当把它们继续乘到同一级后变得相等。张量积与这样的极限可交换，故
+ \[
+       H_{(f)}\otimes_A B
+         \simeq (H\otimes_A B)_{(f\otimes1)} .
+ \]
+ 这些同构保持分式的乘积。右侧各开集确能覆盖，因为 \(H\otimes_A B\) 的正次部分由所有正次数的 \(f\otimes1\) 作为 \(B\)-模生成。交叠开集上的限制仍是局部化，所得同构在其上相容，黏合便得全局同构。
+\end{proof}
+
+具体地，若 \(H=A[T_0,\ldots,T_n]/I\)，其中 \(I\) 是齐次理想，则 \(\operatorname{Proj}H\) 在 \(\mathbb P^n_A\) 的各张标准图上都由相应非齐次方程定义，给出一个闭子概形。令 \(I_B\) 为各个方程经 \(A\to B\) 后在 \(B[T_0,\ldots,T_n]\) 中生成的理想。张量的右正合性给出 \(H\otimes_A B=B[T_0,\ldots,T_n]/I_B\)。因此在每张图上先取零次分式再换底，与先对齐次方程换系数再取图，得到相同的概形。这个计算也适用于模素理想的剩余映射。
+
+\ProseParagraphBreak
+
+例如，取素数 \(p\)、\(R=\mathbb Z_{(p)}\)，在 \(\mathbb P^2_R\) 中写 \(XY=pZ^2\)。在 \(Z\ne0\) 图上坐标环为 \(R[x,y]/(xy-p)\)。把 \(y\) 映到 \(p/x\)，得到这个环到 \(\mathbb Q[x,x^{-1}]\) 的单射：每个多项式可用 \(xy=p\) 化成非负次 \(x\) 的多项式加上若干正次 \(y\) 项，代入后比较 Laurent 系数可知这样的表达唯一。故此图的环无 \(R\)-挠元。在 \(X\ne0\) 图上，\(Y/X=p(Z/X)^2\) 消去一个坐标，得到 \(R[Z/X]\)；\(Y\ne0\) 图与它对称。这三个图都平坦，齐次方程因此给出泛纤维圆锥曲线的整数模型。约化到 \(\mathbb F_p\) 后，方程变为 \(XY=0\)，所得两条射影直线在 \([0:0:1]\) 相交。
+
+% 纲要位置：数论计划纲要.md，第 3171 行。
+% 纲要条目：零维纤维的长度
+\subsection{零维纤维的长度}
+\label{n3:subsec:0902:04}
+
+零维纤维可以有重数，也可以含剩余域大于底域的点。设 \(C\) 是域 \(k\) 上的有限维交换代数，\(z\) 遍历 \(\operatorname{Spec}C\) 的闭点，\(C_z\) 是相应的局部环。把 \(C_z\) 作为自身的模，其合成列中单因子的个数叫作 \(C_z\) 的长度。\(C\) 作为 \(k\)-向量空间的维数为
+\begin{equation}\label{n3:eq:finite-fibre-length}
+       \dim_k C=\sum_z [\kappa(z):k]\,
+                         \operatorname{length}_{C_z} C_z .
+\end{equation}
+事实上，\(C\) 作为自身的模有有限合成列，因为其子模都是有限维 \(k\)-空间中的子空间。每个单因子形如 \(C/\mathfrak m\)，其中 \(\mathfrak m\) 为极大理想，其 \(k\)-维数为剩余域次数。将合成列局部化到 \(z\) 后，只有对应于 \(z\) 的单因子留存，且每个仍然是单模。事实上，若 \(\mathfrak m\) 不对应于 \(z\)，便有一个属于 \(\mathfrak m\) 而不属于 \(z\) 对应素理想的元素。它在 \(C/\mathfrak m\) 上作用为零，局部化时却要变为单位。因此 \(C\) 的合成列中，\(\kappa(z)\) 作为单因子出现的次数恰为 \(C_z\) 的长度。把合成列中各个单因子的维数相加就得上式。
+
+\begin{example}\label{n3:exm:quadratic-fibres}
+ 令 \(X=\operatorname{Spec}\mathbb Z[t]/(t^2-2)\)。因方程首一，任一元素都唯一写成 \(a+bt\)，所以每个纤维代数在相应底域上的维数都是二。模七时 \(t^2-2=(t-3)(t+3)\)，纤维有两个不同的 \(\mathbb F_7\)-点，各自的局部长度都为一。模三时 \(2\) 非平方，商环是 \(\mathbb F_9\)。这个纤维只有一个闭点，局部长度为一，剩余域次数却为二；扩到 \(\overline{\mathbb F}_3\) 后分裂成两个点。模二时纤维代数为 \(C=\mathbb F_2[t]/(t^2)\)，仍只有一个点，其剩余域是 \(\mathbb F_2\)，而合成列 \(0\subset(t)\subset C\) 的两个因子都为一维。这次维数二全部来自局部长度，扩到代数闭包以后仍是一个二重点。
+\end{example}
+
+若坐标环已有底环的挠元，纤维代数的维数也可能改变。取
+素数 \(p\)，令 \(Y=\operatorname{Spec}\mathbb Z[t]/(pt,t^2)\)。其中每个元素唯一写成 \(a+\bar b t\)，\(a\in\mathbb Z,\ \bar b\in\mathbb F_p\)。泛纤维以及特征不为 \(p\) 的纤维中，\(p\) 可逆，故 \(t=0\)，纤维代数均为一维。在闭点 \((p)\) 处，关系 \(pt=0\) 自动满足，只剩 \(t^2=0\)，维数变为二。各纤维在各自底域上始终只有一个几何点，单看点数看不出这里的变化。
+
+% 纲要位置：数论计划纲要.md，第 3172 行。
+% 纲要条目：有理点的延拓问题
+\subsection{射影坐标的整延拓}
+\label{n3:subsec:0902:05}
+
+设 \(R\) 是离散赋值环，分式域为 \(K\)，统一化元为 \(\pi\)。若 \(X/R\) 为概形，泛纤维的 \(K\)-点给出一个 \(R\)-态射 \(\operatorname{Spec}K\to X\)。所谓延拓，是寻找与它有相同泛点限制的 \(R\)-态射 \(\operatorname{Spec}R\to X\)。在射影坐标中，延拓的存在性和唯一性可以直接验证。
+
+\begin{proposition}\label{n3:prop:projective-dvr-extension}
+ 设 \(X\) 是 \(\mathbb P^n_R\) 中由整系数齐次方程定义的闭子概形。则每个 \(X_K\) 上的 \(K\)-点恰有一个 \(X\) 上的 \(R\)-点延拓。
+\end{proposition}
+\begin{proof}
+ 将点写成 \([a_0:\cdots:a_n]\)，取所有非零坐标赋值的最小值 \(m\)。同乘 \(\pi^{-m}\) 后各坐标在 \(R\) 中，且至少一个坐标是单位。若第 \(i\) 个坐标是单位，所有比值 \(a_j/a_i\) 就定义了第 \(i\) 张图上的 \(R\)-点。齐次方程在 \(K\) 中已经成立，由 \(R\subset K\)，它们对这些整坐标也成立，所以点落在 \(X\) 上。
+
+ 反过来，任何延拓在闭点的像必属于某个 \(T_j\ne0\) 的图。这个图的逆像是含有闭点的开集，因 \(R\) 是局部环，只能是整个 \(\operatorname{Spec}R\)。所以延拓可以用整坐标且第 \(j\) 个坐标为一的向量表示。在 \(K\) 上代表同一点的两组坐标相差一个非零标量；两者的最小赋值都是零，故该标量为 \(R\) 的单位，从而定义同一个 \(R\)-点。
+\end{proof}
+例如 \(1/\pi\) 作为仿射直线上的 \(K\)-点不能延拓，因为坐标 \(t\) 在 \(R\)-点上的值必须属于 \(R\)。在射影直线上，这个点却可以写成 \([1:\pi]\)，它的约化就是无穷远点。
+
+\begin{example}\label{n3:exm:conic-node-specialization}
+ 对模型 \(XY=pZ^2\) 取 \(R=\mathbb Z_{(p)}\)。其特殊纤维的交点 \([0:0:1]\) 是否是某个 \(R\)-点的约化？若是，\(Z\) 必为单位，在仿射图上就有 \(x,y\in pR\) 且 \(xy=p\)。左端属于 \(p^2R\)，与右端矛盾。若将底环换成 \(R'=R[\sqrt p]\)，则 \(T^2-p\) 满足 Eisenstein 判据，故 \(R'\) 是整环。它在 \(R\) 上有限，全部极大理想都包含 \(p\)，因而都包含 \(\sqrt p\)。由于 \(R'/(\sqrt p)=\mathbb F_p\)，其唯一的极大理想就是 \((\sqrt p)\)。因此 \(R'\) 是统一化元为 \(\sqrt p\) 的离散赋值环，分歧指数为二。此时 \(x=y=\sqrt p\) 满足方程，且都约化为零。这里的交点在这个分歧扩张上有了提升，而泛纤维上的有理点在原底环上已经能够延拓。
+\end{example}

@@ -1,0 +1,144 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第7章　椭圆曲线的 Mordell–Weil 定理
+% 纲要位置：数论计划纲要.md，第 3044 行。
+
+\chapter[椭圆曲线的 Mordell--Weil 定理]{\mbox{椭圆曲线的}\allowbreak\space\mbox{Mordell--Weil 定理}}
+\label{n3:ch:07}
+\BookChapterNumber{n3:ch:07}
+
+\begin{chapterabstract}
+设 \(E\) 是数域 \(K\) 上的椭圆曲线。\(E(K)\) 可以有无穷多个点，但这个群仍可由有限多个点生成。先用 Galois 作用把除点问题转成余圈问题，控制除点域的分歧和次数，由此得知模去 \(2E(K)\) 后只剩有限多个类。再选出这些类的代表元，用典范高度证明逐次减去代表元并除以二的过程能降到一个有限的点集。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+  \item 从横坐标的倍点公式构造典范高度，估计有限次近似的误差，并用极化计算点的配对。
+  \item 从假定面积为平方数的整数直角三角形构造斜边更短的同类三角形，据此确定一条同余数曲线的有理点。
+  \item 给一个有理点选除点，算出相应的 Kummer 余圈，解释好约化如何限制除点域的分歧。
+  \item 用有限多个陪集代表元作高度下降，证明数域上椭圆曲线的有理点群有限生成。
+\end{itemize}
+\end{learninggoals}
+
+要用曲线的加法找有理点，可以先找一个整数点。以 \(y^2=x^3-2\) 为例，整数横坐标至少为二，因为 \(x\le1\) 时右端为负。依次试 \(x=2,3\)，右端分别为 \(6,25\)，第二个值是平方，于是得到 \(P=(3,5)\)。在 \(P\) 处作切线，斜率是 \(27/10\)，倍点公式给出 \(x(2P)=(27/10)^2-6=129/100\)。一次加法就从整数点得到了带分母的有理点。
+
+\ProseParagraphBreak
+
+若曲线上有无穷多个有理点，是否仍能挑出有限多个点，让其余点都由它们相加或取负得到？可以试着反过来操作，从任意有理点减去一个选定的点，使所得差能在原数域中除以二。能否预先选好有限多个点，使得无论从哪个有理点出发，每一步都能减去其中一个点再除以二？照此反复，能否在有限步内到达某个固定的有限集？
+
+\ProseParagraphBreak
+
+怎样比较除点前后两个点的大小？从\chapref{n3:ch:01}的射影对数高度出发，将 \(2^jP\) 的横坐标高度除以 \(2\cdot4^j\) 再取极限，就得到典范高度。它满足 \(\widehat h(2P)=4\widehat h(P)\)。若 \(2Q=P-R\)，就有 \(\widehat h(Q)=\widehat h(P-R)/4\)。因此还得估计减去 \(R\) 这一步给高度带来的变化。
+
+\ProseParagraphBreak
+
+本章还将比较两种下降。若存在面积为平方数的整数直角三角形，就能从斜边最短的一组边长出发，构造一个斜边更短且面积仍为平方数的三角形，得出矛盾。在椭圆曲线上，下降量是实数值的典范高度。我们将用\chapref{n3:ch:05}的乘点同源和\chapref{n3:ch:06}的好约化理论控制除点的定义域，再证明高度能在有限步内降到一个与起点无关的界以下。
+
+\input{Part02/Chapter07/Section0701}
+\input{Part02/Chapter07/Section0702}
+\input{Part02/Chapter07/Section0703}
+\input{Part02/Chapter07/Section0704}
+\input{Part02/Chapter07/Section0705}
+\input{Part02/Chapter07/Section0706}
+
+\begin{chaptersummary}
+固定数域 \(K\)、椭圆曲线 \(E/K\) 和整数 \(m\ge2\)。先把全部 \(m\) 挠点添入 \(K\)，再对 \(P\in E(K)\) 添入一个满足 \(mQ=P\) 的点 \(Q\)。所得扩张的次数有统一上界，且可能分歧的有限位置都落在一个与 \(P\) 无关的有限集里。即使 \(P\) 的坐标在某处有分母，只要曲线在那里有好约化且剩余特征不整除 \(m\)，除点仍可在无分歧扩张中取得。由判别式上界和 Hermite--Minkowski 定理，可能的除点域只有有限多个。每个除点域在挠点域上的 Galois 群都有限，故到 \(E[m](\bar K)\) 的同态只有有限多个。再由限制映射的核有限和 Kummer 单射，得到 \(E(K)/mE(K)\) 有限。
+
+\ProseParagraphBreak
+
+选定模 \(2E(K)\) 各类的代表元以后，先减去同类的代表元，再除以二。只要当前点的高度超过固定的界，这一步就使高度下降。逐次估计表明，经过有限步就会进入一个有界高度点集。由 Northcott 定理，这个点集有限。它和各类的代表元一起生成 \(E(K)\)。若能算出 \(H^1(K,E[2](\bar K))\) 中 Kummer 像的大小和 \(K\) 有理二挠点的个数，就能由式~\eqref{n3:eq:mw-finite-quotient-rank}求出秩。\hyperref[n3:ch:08]{下一章}将在各个完备化上检验一个类是否来自当地的点。满足所有局部条件的类组成 Selmer 群，从而给出秩的上界。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:height-quadratic-isogeny}
+ 设 \(K\) 是数域，\(a,b\in K\) 满足 \(b(a^2-4b)\ne0\)。取 \(E:y^2=x^3+ax^2+bx\) 上的两点 \(P,Q\in E(\bar K)\)。在\cref{n3:prop:explicit-two-isogeny}的二次同源 \(\varphi:E\to E'\) 下，证明
+ \(\widehat h_{E'}(\varphi P)=2\widehat h_E(P)\)，并求 \(\langle\varphi P,\varphi Q\rangle_{E'}\)。
+\end{exercise}
+\begin{solution}
+ 该同源在 \(x\ne0\) 处的横坐标为 \(x+a+b/x\)，故在横坐标射影直线上的公式为
+ \[
+     [X:Z]\longmapsto[X^2+aXZ+bZ^2:XZ].
+ \]
+ 分母为零时，分子在 \([1:0]\) 处为 \(1\)，在 \([0:1]\) 处为 \(b\ne0\)。这两个点都映到无穷远，亦与同源在 \(O,(0,0)\) 处的取值相符。由\cref{n3:thm:0104-morphism-height}，像点的横坐标高度与原像点横坐标高度的两倍之差一致有界。将此估计用于 \(2^jP\)，利用 \(\varphi(2^jP)=2^j\varphi(P)\)，除以 \(2\cdot4^j\) 后取极限，得到所求等式。再将它分别用于 \(P+Q,P,Q\)，按极化公式相减并除以二，得到 \(\langle\varphi P,\varphi Q\rangle_{E'}=2\langle P,Q\rangle_E\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:local-height-five-denominators}
+ 在有理数域上的椭圆曲线 \(E:y^2=x^3-2\) 上取 \(P=(3,5)\)。对每个正整数 \(n\)，求 \(nP\) 在素数 \(5\) 处的局部典范高度。
+\end{exercise}
+\begin{solution}
+ 由\cref{n3:exm:mw-3-5-positive-rank}，\(P\) 的阶无穷，所有这些点都异于 \(O\)。所给方程的判别式在 \(5\) 处为单位，故由\cref{n3:prop:canonical-height-local-sum}，只须求 \(x(nP)\) 在 \(5\) 处的分母。点 \(P\) 约化为非零二阶点 \((3,0)\)。若 \(n\) 是奇数，\(nP\) 仍约化到这个仿射点，横坐标是五进整数，故 \(\lambda_5(nP)=0\)。
+
+ 若 \(n=2k\)，则 \(nP\) 在约化核内。由\cref{n3:exm:mordell-minus-two-double}，原点参数 \(t=-x/y\) 在 \(2P\) 的值为 \(1290/383\)，赋值恰为一。这里 \(1>1/(5-1)\)，故由\cref{n3:thm:elliptic-formal-log}，形式对数在 \(5\mathbb Z_5\) 上保持赋值，并把乘 \(k\) 化为加法群中的乘 \(k\)。于是 \(v_5(t(2kP))=1+v_5(k)\)。在原点附近 \(v_5(x)=-2v_5(t)\)，代入局部高度公式便得
+ \[
+      \lambda_5(2kP)=\bigl(1+v_5(k)\bigr)\log 5 .
+ \]
+\end{solution}
+
+\begin{exercise}\label{n3:ex:height-pairing-interval}
+ 设 \(E\) 是数域 \(K\) 上的椭圆曲线，\(P,Q\in E(\bar K)\)。已知 \(\widehat h(P),\widehat h(Q),\widehat h(P+Q)\) 与 \(2,3,7\) 的误差都不超过 \(1/10\)。证明 \(P,Q\) 模挠点线性无关，并为每个非零整数对 \((a,b)\) 给出 \(\widehat h(aP+bQ)\) 的统一正下界。
+\end{exercise}
+\begin{solution}
+ 由极化公式，\(2\langle P,Q\rangle\) 与 \(7-2-3=2\) 之差的绝对值至多为 \(3/10\)，故交叉项的绝对值至多为 \(23|ab|/10\)。再用 \(2|ab|\le a^2+b^2\)，便有
+ \[
+ \begin{aligned}
+  \widehat h(aP+bQ)
+  &\ge \tfrac{19}{10}a^2+\tfrac{29}{10}b^2-\tfrac{23}{10}|ab|\\
+  &\ge \tfrac34a^2+\tfrac74b^2 .
+ \end{aligned}
+ \]
+ 非零整数对使右边至少为 \(3/4\)，而挠点的高度为零。因此只有 \(a=b=0\) 时，\(aP+bQ\) 才能是挠点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:squares-arithmetic-progression}
+ 三个不同的有理数平方可以成等差数列，例如 \(1,25,49\)。证明它们按从小到大排列时，公差不可能也是有理数的平方。
+\end{exercise}
+\begin{solution}
+ 取非负有理数 \(u<v<w\)，使三项为 \(u^2,v^2,w^2\)，公差为 \(d>0\)。于是 \(u^2+w^2=2v^2\)，所以
+ \[
+      (w-u)^2+(w+u)^2=4v^2.
+ \]
+ 这给出两条正直角边 \(w-u,w+u\) 和斜边 \(2v\)。其面积为 \((w^2-u^2)/2=d\)，由\cref{n3:thm:fermat-square-area}可知 \(d\) 不是有理数的平方。题中的三项给出边长 \(6,8,10\)，其面积恰为公差 \(24\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:nontrivial-action-two-torsion}
+ 对 \(E:y^2=x^3+x\) 取 \(M=E[2](\overline{\mathbb Q})\)，\(L=\mathbb Q(i)\)。求 \(H^1(\operatorname{Gal}(L/\mathbb Q),M)\)，并判断 \(H^1(\mathbb Q,M)\to H^1(L,M)\) 的核。
+\end{exercise}
+\begin{solution}
+ 取 \(T=(0,0),U=(i,0)\) 为 \(M\) 的 \(\mathbb F_2\)-基，第三个非零点 \((-i,0)=T+U\)。令 \(s\) 为复共轭，则 \(sT=T,\ sU=U+T\)。一次余圈由 \(c(s)=V\) 决定，关系 \(s^2=1\) 恰要求 \(V+sV=0\)。写 \(V=aT+bU\)，便有 \(V+sV=bT\)。故 \(V\) 只能是 \(0\) 或 \(T\)。另一方面，\(sU-U=T\)，这两个值都来自余边界，所以所求上同调群为零。全部二挠点均在 \(L\) 上有理，由\subsecref{n3:subsec:0705:07}的限制核公式，后一个映射的核也为零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:four-division-congruent-one}
+在 \(E:y^2=x^3-x\) 上求出满足 \(2Q=(1,0)\) 的所有几何点，并求使全部四挠点都有理的最小数域。
+\end{exercise}
+\begin{solution}
+ 若 \(Q=(x,y)\) 满足条件，则 \(y\ne0\)。由\cref{n3:exm:halves-gaussian}的倍点公式，横坐标满足 \((x^2+1)^2=4(x^3-x)\)。移项后左边是 \((x^2-2x-1)^2\)，故 \(x=1\pm\sqrt2\)。再用 \(x^2-1=2x\)，得 \(y^2=x(x^2-1)=2x^2\)。因此每个 \(x\) 上方的 \(y=\pm\sqrt2\,x\) 都给出所求的点，其二倍点有横坐标 \(1\)，只能是 \((1,0)\)。
+
+ 点 \((1,0)\) 的这四个除点生成的坐标域是 \(\mathbb Q(\sqrt2)\)，而\cref{n3:exm:halves-gaussian}表明 \((0,0)\) 的除点生成 \(\mathbb Q(i)\)。任何容纳全部四挠点的域都要包含这两个域。反过来，\((1,0),(0,0)\) 生成 \(E[2]\)，二者各取一个除点，其和便是第三个非零二挠点的除点。将这三个除点分别加上有理二挠点，就取得三个纤维中的所有点。原点上方的纤维本来就是 \(E[2]\)，故所求的域为 \(\mathbb Q(i,\sqrt2)\)，其次数为四。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:quadratic-extension-rank}
+ 设 \(L=K(\sqrt d)\) 是数域 \(K\) 的二次扩张，\(\sigma\) 是非平凡自同构。给定椭圆曲线 \(E/K:y^2=x^3+Ax+B\)，把它的二次扭曲写成 \(E^{(d)}:dy^2=x^3+Ax+B\)（令 \(X=dx,\ Y=d^2y\) 即得\secref{n3:sec:0502}的方程）。证明
+ \[
+   \operatorname{rank}E(L)=\operatorname{rank}E(K)
+                   +\operatorname{rank}E^{(d)}(K).
+ \]
+\end{exercise}
+\begin{solution}
+ 在 \(L\) 上有同构 \(j:E^{(d)}\to E,\ (x,y)\mapsto(x,\sqrt d\,y)\)，它把原点送到原点，故保持群运算。一个 \(L\)-点 \(P\) 满足 \(\sigma P=P\) 当且仅当它属于 \(E(K)\)。若有限点 \(P=(x,Y)\) 满足 \(\sigma P=-P\)，则 \(\sigma x=x,\ \sigma Y=-Y\)，所以 \(x,Y/\sqrt d\in K\)，即 \(P\in j(E^{(d)}(K))\)。反过来后一个子群的每个点都满足此条件，原点也包括在内。
+
+ 将这两个子群中的点相加，得到从 \(E(K)\oplus E^{(d)}(K)\) 到 \(E(L)\) 的同态 \((R,S)\mapsto R+j(S)\)。两子群的交中每个点既等于自己的共轭，又等于共轭的相反点，因而被二消去。于是核单射到 \(E[2]\)，是有限群。对任意 \(P\in E(L)\)，等式 \(2P=(P+\sigma P)+(P-\sigma P)\) 把 \(2P\) 写成两个子群中点的和，所以余核是有限群 \(E(L)/2E(L)\) 的商。由 Mordell--Weil 定理，等式中的三个群均有限生成。把上述同态与 \(\mathbb Q\) 作张量积，有限核和有限余核都变为零，两边的维数相等，便得所求的秩公式。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:height-lattice-index}
+ 设 \(E\) 是数域 \(K\) 上的椭圆曲线，\(E(K)\) 的秩为二，\(P,Q\) 的类是其自由部分的一组基，\(U=2P+Q,\ V=P-2Q\)。求 \(U,V\) 的类生成的子群在自由部分中的指数，并比较两组点的高度配对矩阵的行列式。\(U,V\) 的类模二能否生成整个自由部分模二的商？
+\end{exercise}
+\begin{solution}
+ 新坐标的两列为 \((2,1)^{\mathsf t},(1,-2)^{\mathsf t}\)，组成矩阵 \(A\)，其行列式为 \(-5\)。由整数矩阵的 Smith 标准形，两列生成的子格指数为 \(|\det A|=5\)。若原高度配对矩阵为 \(H\)，双线性给出新矩阵 \(A^{\mathsf t}HA\)，其行列式为 \(25\det H\)。模二后，两列分别为 \((0,1)^{\mathsf t}\) 和 \((1,0)^{\mathsf t}\)，确能生成整个模二的商。因此只验模二会漏掉这里的指数五。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:divisibility-over-algebraic-closure}
+ 设 \(E\) 是数域 \(K\) 上的椭圆曲线。求 \(E(\bar K)/2E(\bar K)\)，并证明 \(E(\bar K)\) 不是有限生成群。指出有界高度点集在这里发生了什么变化。
+\end{exercise}
+\begin{solution}
+ 乘二是椭圆曲线到自身的满射，每个几何点都有除点，故商群平凡。对每个 \(j\ge1\)，群 \(E[2^j](\bar K)\) 却有 \(4^j\) 个元素，这些点都是挠点。有限生成交换群的挠子群有限，所以 \(E(\bar K)\) 不能有限生成。所有这些挠点的典范高度都为零，已经给出一个无穷的有界高度点集。Northcott 定理还要求限制点的定义域次数，允许遍历整个代数闭包时恰好失去了这个条件。
+\end{solution}

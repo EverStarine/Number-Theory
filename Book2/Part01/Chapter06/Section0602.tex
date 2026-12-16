@@ -1,0 +1,105 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 6.2 局部域上的 Fourier 反演
+% 纲要位置：数论计划纲要.md，第 1527 行。
+
+\section{局部域上的 Fourier 反演}
+\label{n2:sec:0602}
+
+\hyperref[n2:sec:0601]{上一节}算出了单位球示性函数的 Fourier 变换。若把球的中心从 \(0\) 移到 \(b\)，变换会怎样改变？将积分变量写成 \(b+u\) 后，核里相应多出只依赖中心 \(b\) 和频率 \(y\) 的因子，球内的相消则和以 \(0\) 为中心时一样。
+
+\ProseParagraphBreak
+
+在非 Archimedes 局部域中，紧支撑的局部常值函数可以写成有限个球的示性函数的线性组合。因此证反演时，只须算出一个球的示性函数连续两次变换的结果。实、复位置则可以把迹配对写成实坐标下的线性变换，再用通常的 Fourier 反演。
+
+% 纲要位置：数论计划纲要.md，第 1529 行。
+\subsection{局部常值紧支函数}
+\label{n2:subsec:0602:01}
+
+\begin{definition}\label{n2:def:tate-schwartz-bruhat}
+	当 \(F\) 为非 Archimedes 局部域时，由局部常值、紧支撑的复值函数组成的空间记为 \(\mathcal S(F)\)，称为\term[SchwartzBruhatkongjian]{Schwartz--Bruhat 空间}[Schwartz--Bruhat space]\footnote{弗朗索瓦·布吕阿（François Bruhat，1929--2007），法国数学家，研究了局部紧群上的广义函数与表示。}。\symidx{\(\mathcal S(F)\)：局部 Schwartz--Bruhat 空间}当 \(F=\mathbb R,\mathbb C\) 时，\(\mathcal S(F)\) 分别指实维数 \(1,2\) 的 Schwartz 空间。
+\end{definition}
+在非 Archimedes 情形中，设 \(\phi\in\mathcal S(F)\)。若 \(\phi=0\)，它在每个球上都为常值。否则先取 \(N\ge0\) 和一个大球 \(\pi^{-N}\mathcal O\)，使它包含 \(\phi\) 的整个支撑。对支撑中的每个点，选一个以该点为中心、半径至多为 \(1\) 且使 \(\phi\) 为常值的球。由紧性，可以取有限个这样的球覆盖支撑，再细分到其中最小的半径 \(\|\pi^m\|_F\)。每个细分后的球依然取常值，其余球上 \(\phi\) 为零。因此 \(\phi\) 在每个 \(\pi^m\mathcal O\) 的陪集上都是常数。反过来，若有这样的 \(N,m\ge0\)，因 \(\pi^{-N}\mathcal O\) 只含有限个 \(\pi^m\mathcal O\) 的陪集，\(\phi\) 是有限个紧开球示性函数的线性组合，属于 \(\mathcal S(F)\)。
+
+% 纲要位置：数论计划纲要.md，第 1530 行。
+\subsection{球的示性函数的 Fourier 变换}
+\label{n2:subsec:0602:02}
+
+令 \(\mathfrak c_\psi=\pi^c\mathcal O\) 如\hyperref[n2:sec:0601]{上节}。加法子群 \(H\subset F\) 的\term[xiaoquziqun]{消去子群}[annihilator]是
+\[
+ H^\perp=\{y\in F:\ \psi(xy)=1\text{ 对所有 }x\in H\}.
+\]
+当 \(H=\pi^m\mathcal O\) 时，条件化为 \(y\pi^m\mathcal O\subseteq\pi^c\mathcal O\)，故 \(H^\perp=\pi^{c-m}\mathcal O\)，并且 \((H^\perp)^\perp=H\)。
+
+\begin{proposition}\label{n2:prop:tate-ball-transform}
+	设 \(b\in F\)、\(H=\pi^m\mathcal O\)，取相对于 \(\psi\) 的自对偶测度。则
+	\begin{equation}\label{n2:eq:tate-ball-fourier}
+	   \widehat{\mathbf1_{b+H}}(y)=
+	     \operatorname{vol}(H)\,\overline{\psi(by)}\,\mathbf1_{H^\perp}(y),
+	   \qquad \operatorname{vol}(H)\operatorname{vol}(H^\perp)=1 .
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	令 \(x=b+u\)，提出 \(\overline{\psi(by)}\)，余下的积分在 \(H\) 上进行。当 \(y\in H^\perp\) 时，被积函数恒为 \(1\)；否则选 \(h\in H\) 使 \(\psi(hy)\ne1\)，以 \(u+h\) 代替 \(u\)，由平移不变性使积分为零。两球的体积由式\eqref{n2:eq:tate-selfdual-ball-volume}分别为 \(q^{c/2-m}\)、\(q^{m-c/2}\)，乘积即为 \(1\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:tate-translated-five}
+	取 \(\mathbb Q_5\) 上的标准特征，来看模 \(5\) 的剩余类 \(2\) 对应什么频率。它的示性函数就是 \(\mathbf1_{2+5\mathbb Z_5}\)。因为 \(5\mathbb Z_5\) 的消去子群为 \(\tfrac15\mathbb Z_5\)，变换在此球之外为零。在球内写 \(y=k/5+z\)，其中 \(k\in\{0,\ldots,4\}\)、\(z\in\mathbb Z_5\)。因 \(2z\) 在标准特征的核里，\(\overline{\psi_5(2y)}=\exp(2\pi i\,2k/5)\)。再乘上球的体积 \(1/5\)，得到五个频率类上的变换值。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1531 行。
+\subsection{Fourier 反演与加法对偶}
+\label{n2:subsec:0602:03}
+
+\begin{theorem}[局部 Fourier 反演]\label{n2:thm:tate-local-fourier-inversion}
+	设 \(F\) 为非 Archimedes 局部域，\(\psi\) 为非平凡加法特征，取式\eqref{n2:eq:tate-selfdual-ball-volume}确定的测度。则 Fourier 变换将 \(\mathcal S(F)\) 双射到自身，且
+	\[
+	 \widehat{\widehat\phi}(x)=\phi(-x).
+	\]
+	若 \(\phi,g\in\mathcal S(F)\)，则它们的卷积 \((\phi*g)(x)=\int_F\phi(u)g(x-u)\,\mathrm du\) 也属于 \(\mathcal S(F)\)，并满足 \(\widehat{\phi*g}=\widehat\phi\,\widehat g\)。
+\end{theorem}
+\begin{proof}
+	式\eqref{n2:eq:tate-ball-fourier}右端的支撑包含于 \(H^\perp\)，而因 \(\psi\) 的核是开集，\(y\mapsto\psi(by)\) 局部常值。故所有球的示性函数及其有限线性组合都变换到 \(\mathcal S(F)\)。再用同一核变换一次，对 \(x\) 得到
+	\[
+	  \operatorname{vol}(H)\int_{H^\perp}\overline{\psi((b+x)y)}\,\mathrm dy
+	  =\mathbf1_{H}(-x-b).
+	\]
+	这里用了 \((H^\perp)^\perp=H\) 和体积乘积为 \(1\)。右端正是 \(\mathbf1_{b+H}(-x)\)。由线性性就得到反演等式，其中逆变换用正号核 \(\psi(xy)\)。变换四次是恒等，故变换为双射。
+
+	若卷积在 \(x\) 处不为零，必有 \(u\) 属于 \(\phi\) 的支撑，且 \(x-u\) 属于 \(g\) 的支撑，所以卷积的支撑包含于两个紧集的和。取一个以 \(0\) 为中心的开球，使其中每个元素的平移都保持 \(g\) 不变，若 \(x\) 增加这个球中的元素，每个 \(g(x-u)\) 都不变，所以卷积也局部常值。对卷积作变换时，绝对值的二重积分至多为 \(\|\phi\|_1\|g\|_1\)。交换积分次序后令 \(v=x-u\)，有 \(\overline{\psi(xy)}=\overline{\psi(uy)}\,\overline{\psi(vy)}\)，于是两个积分分开，得到两个变换的乘积。
+\end{proof}
+
+\begin{proposition}\label{n2:prop:tate-local-additive-duality}
+	设 \(F\) 为局部域，固定非平凡的连续加法特征 \(\psi\)。每个连续加法特征都唯一地写成 \(x\mapsto\psi(xy)\)，其中 \(y\in F\)。在紧集上一致收敛的拓扑下，这个参数化是 \(F\) 到其特征群的拓扑同构。
+\end{proposition}
+\begin{proof}
+	先设 \(F\) 非 Archimedes。若 \(y\ne0\)，则 \(yF=F\)，所以对应的特征非平凡。给定连续特征 \(\eta\)，由单位圆的小开弧判据，\(\eta\) 在某个 \(H=\pi^m\mathcal O\) 上平凡。对足够大的整数 \(N\) 考虑 \(J_N=\pi^{-N}\mathcal O\supseteq H\)。若 \(y\in H^\perp\)，则 \(x\mapsto\psi(xy)\) 诱导 \(J_N/H\) 上的特征。它是平凡特征当且仅当 \(y\in J_N^\perp\)，从而得到单射
+	\[
+	   H^\perp/J_N^\perp\longrightarrow\widehat{J_N/H}.
+	\]
+	左边商群的阶为 \(q^{m+N}\)。由\cref{n2:prop:finite-character-dual}，右边的特征群也有 \(q^{m+N}\) 个元素，所以上述单射是满射。使 \(\psi(xy)=\eta(x)\) 对所有 \(x\in J_N\) 成立的参数 \(y\)，组成 \(H^\perp\) 中的一个非空闭陪集，因为给定一解 \(y_0\) 后，全部解就是 \(y_0+J_N^\perp\)。随着 \(N\) 增大，等式所须满足的点越来越多，这些陪集逐个缩小。由 \(H^\perp\) 的紧性，可取一个属于所有陪集的 \(y\)。由于各个 \(J_N\) 的并是 \(F\)，这个 \(y\) 就是所求参数。
+
+	给定紧集，取足够大的 \(N\) 就能用 \(J_N\) 包含它。若特征在整个 \(J_N\) 上取值都充分接近 \(1\)，则由小开弧判据可知这些值都等于 \(1\)。因此，规定特征在 \(J_N\) 上恒为 \(1\)，就给出特征群单位元的一组邻域基。对应的参数集合 \(J_N^\perp=\pi^{c+N}\mathcal O\) 恰好构成 \(F\) 在 \(0\) 处的一组邻域基。
+
+	在 \(\mathbb R\) 上，连续特征在零的邻域可写为 \(e^{2\pi i h(x)}\)，其中 \(h(0)=0\) 且 \(h\) 连续。缩小邻域使 \(|h|<1/4\)，特征的乘法关系便给出局部可加性，因为 \(h(x+y)-h(x)-h(y)\) 为绝对值小于 \(1\) 的整数。在这个以 \(0\) 为中心的开区间内固定 \(x_0\ne0\)。只要 \(r\in\mathbb Q\) 且 \(rx_0\) 仍在区间内，将 \(x_0\) 等分后再相加，就有 \(h(rx_0)=rh(x_0)\)。由有理数的稠密性和连续性得 \(h(x)=bx\)，再将任一 \(x\) 作等分即得全局表达式。每个非平凡的 \(\psi\) 都对应一个非零斜率，故以 \(y\) 作参数正好遍历所有斜率。
+
+	在 \(\mathbb C=\mathbb R^2\) 上，把特征限制在两条坐标轴上，可知其指数为某个实线性形式。非零实线性形式 \(\ell\) 给出的双线性配对 \((x,y)\mapsto\ell(xy)\) 非退化，因为对 \(y\ne0\) 有 \(yF=F\)，故也给出全部参数。两种情形中，参数趋于零便在紧集上一致趋于平凡特征；反过来，在单位球上特征一致趋于 \(1\)，其指数的线性形式之范数必趋于零，因为线性形式在单位球上的值充满以零为中心的实区间。这也证明了拓扑断言。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1532 行。
+\subsection{实、复位置的 Fourier 反演}
+\label{n2:subsec:0602:04}
+
+实、复位置的反演可归结为\cref{n2:thm:schwartz-inversion}。取本章的标准迹特征。实位置使用通常的 Fourier 核。复位置的迹配对由对称矩阵 \(A=\operatorname{diag}(2,-2)\) 给出，故用自对偶测度的变换为 \(2\widehat{\phi}_{\rm Euc}(A y)\)，其中下标表示普通二维 Fourier 变换。再次变换时，对频率作 \(y\mapsto Ay\) 的换元，产生因子 \(1/4\)，抵消两次的 \(2\)，遂得 \(\phi(-x)\)。这些线性坐标变换保持 Schwartz 空间。对 Schwartz 函数的卷积，求导可移入第二个因子，衰减由 \(1+|x|\le(1+|u|)(1+|x-u|)\) 及两因子的快速衰减得到，卷积公式再由绝对可积性推出。
+
+\begin{example}\label{n2:exm:tate-arch-gaussian}
+	取 \(\phi_{\mathbb R}(x)=e^{-\pi x^2}\) 和 \(\phi_{\mathbb C}(z)=e^{-2\pi z\bar z}\)。实高斯函数由\cref{n2:lem:fourier-gaussian}变换为自身。复高斯函数的普通二维变换为 \(\tfrac12 e^{-\pi|\xi|^2/2}\)，代入 \(\xi=Ay\)，乘以 \(2\) 后也还原。相应的乘法积分在 \(\Re s>0\) 时为
+	\begin{equation}\label{n2:eq:tate-arch-gaussian-mellin}
+	 \begin{aligned}
+	  \int_{\mathbb R^\times}\phi_{\mathbb R}(x)\|x\|_{\mathbb R}^s\,\mathrm d^\times x
+	     &=\pi^{-s/2}\Gamma(s/2)=\Gamma_{\mathbb R}(s),\\
+	  \int_{\mathbb C^\times}\phi_{\mathbb C}(z)\|z\|_{\mathbb C}^s\,\mathrm d^\times z
+	     &=2(2\pi)^{-s}\Gamma(s)=\Gamma_{\mathbb C}(s).
+	 \end{aligned}
+	\end{equation}
+	第一式在两条半轴上作 \(u=\pi x^2\) 的换元。第二式用极坐标 \(z=re^{i\theta}\)，乘法测度为 \((2/\pi)(\mathrm dr/r)\,\mathrm d\theta\)，角积分给出 \(4\)，径向项为 \(e^{-2\pi r^2}r^{2s}\,\mathrm dr/r\)；再取 \(u=2\pi r^2\)，则 \(\mathrm dr/r=\mathrm du/(2u)\)，得到右边的系数 \(2\)。因此，在有限位置对单位球、在无穷位置对高斯函数作乘法积分时，采用的是同一个 \(\|x\|_F^s\,\mathrm d^\times x\)。
+\end{example}

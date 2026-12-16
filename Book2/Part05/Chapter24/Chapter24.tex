@@ -1,0 +1,152 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2224 行。
+
+\chapter{模曲线与模形式空间}
+\label{n2:ch:24}
+\BookChapterNumber{n2:ch:24}
+
+\begin{chapterabstract}
+ 同一个复格可以选不同的正向基。用第二个基向量除以第一个，所得的比值在上半平面内，换基对应模群的作用。选出各条轨道的代表，识别基本域边界上等价的点，再补入尖点，就得到紧化的模曲线。对偶数 \(k\ge4\)，对所有非零格点 \(\omega\) 求和 \(\sum\omega^{-k}\)，可以构造出权 \(k\) 的全纯模形式。沿基本域边界应用辐角原理，可由权数算出零点与极点的加权总阶。结合这两项计算，就能求出全模群上平凡特征的各整数权模形式空间的维数和基。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 用平移和反演把上半平面的点约化到标准基本域，找出边界上等价的点，计算两个椭圆点的稳定子。
+ \item 从同余子群的陪集计算尖点与宽度，利用局部参数求分歧指数和低层模曲线的亏格。
+ \item 检验一个函数在各尖点是否全纯，从 Eisenstein 级数的格点和算出 Fourier 系数，说明交换权二格点和的求和次序会多出哪一项。
+ \item 用赋值公式确定模判别式的零点，由权数列出全模群模形式空间的一组基，再用展开系数求出坐标。
+ \end{itemize}
+\end{learninggoals}
+
+在复平面上取一个格，对它的非零格点 \(\omega\) 求和 \(\sum_{\omega\ne0}\omega^{-6}\)。如果把整个格绕原点逆时针旋转九十度，每一项都会乘以 \(i^{-6}=-1\)。当旋转后的格与原格相同时，能否由此算出级数的值？
+
+\ProseParagraphBreak
+
+取正方形格 \(\mathbb Z+i\mathbb Z\)。乘 \(i\) 只是重排非零格点。只要级数绝对收敛，重排后的和就应等于原值；但每项都变号，故这个和只能是零。若改取倒数的四次幂，乘 \(i\) 后各项的值保持不变，也就无法由这个旋转推出和为零。
+
+\ProseParagraphBreak
+
+对任一个复格，选一组正向基 \((\omega_1,\omega_2)\)，把两个向量同时除以 \(\omega_1\)，得到的比值 \(\omega_2/\omega_1\) 就落在上半平面。把格点和写成这一个变量的函数后，正方形格的计算便给出了权六 Eisenstein 级数的一个零点。本章先说明换基怎样改变这个变量，再数基本域内的零点，看看正方形格对应的零点已占去多大份额。后文用到 Laurent 展开、恒等定理和辐角原理。
+
+\input{Part05/Chapter24/Section2401}
+\input{Part05/Chapter24/Section2402}
+\input{Part05/Chapter24/Section2403}
+\input{Part05/Chapter24/Section2404}
+\input{Part05/Chapter24/Section2405}
+
+\begin{chaptersummary}
+ 在全模群对上半平面的作用下，有非平凡有效稳定子的轨道只有两条，代表可取 \(i,\rho\)。它们附近的商坐标分别是原圆盘坐标的平方和立方，所以在这两点的零点阶分别按 \(1/2\) 和 \(1/3\) 计。改用同余子群后，有理边界点可能分属不同的尖点。比较两个群在尖点和椭圆点的局部坐标，就能算出模曲线映射的分歧指数。设尖点宽度为 \(h\)，把尖点移到 \(\infty\) 后，若平移 \(h\) 使函数乘以 \(e^{2\pi i\alpha}\)，展开的频率就是 \((n+\alpha)/h\)，其中 \(n\in\mathbb Z\)。尖点全纯要求所有负频率的系数为零。
+
+ \ProseParagraphBreak
+
+ 对全模群上平凡特征的非零亚纯模形式，沿基本域边界配对积分便得到赋值公式。把上半平面各轨道上零点或极点的阶乘以有效稳定子阶的倒数，极点按负数计，再加上尖点处的阶，总和为 \(k/12\)。\(E_6\) 在 \(i\) 的简单零点贡献 \(1/2\)，恰好用尽权六的零点总数。权十二的 \(\Delta\) 则只在尖点有一个简单零点。对偶数 \(k\ge4\)，从全纯模形式中减去一个常数项相同的同权形式，再除以 \(\Delta\)，就得到权 \(k-12\) 的全纯模形式。由此可从各低权空间递推得到维数和基。\hyperref[n2:ch:25]{下一章}在这些空间上定义 Hecke 算子，用它们的作用联系不同下标的 Fourier 系数。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:2401:area}
+ 在双曲面积元 \(\mathrm dx\,\mathrm dy/y^2\) 下，求全模群标准基本域的面积，再求 \(\Gamma_0(11)\) 的基本域面积。
+\end{exercise}
+\begin{solution}
+ 固定横坐标 \(x\in[-1/2,1/2]\)，标准基本域从圆弧 \(y=\sqrt{1-x^2}\) 一直向上延伸。先对 \(y\) 积分，得到
+ \[
+ \int_{-1/2}^{1/2}\int_{\sqrt{1-x^2}}^\infty
+             \frac{\mathrm dy\,\mathrm dx}{y^2}
+ =\int_{-1/2}^{1/2}\frac{\mathrm dx}{\sqrt{1-x^2}}
+ =2\arcsin(1/2)=\frac{\pi}{3}.
+ \]
+ 由\cref{n2:prop:2402:indices}，\(\Gamma_0(11)\) 的指数为 \(11(1+1/11)=12\)，且它包含 \(-I\)，所以有效指数也为 \(12\)。取十二个陪集代表作用于标准基本域，各像的内部互不重叠，边界面积为零。变换保持双曲面积，故所求面积为 \(12\pi/3=4\pi\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2402:level-two}
+ 求主同余子群 \(\Gamma(2)\) 的尖点代表、宽度、椭圆点轨道数与 \(X(2)\) 的亏格。
+\end{exercise}
+\begin{solution}
+ 因为 \(-I\equiv I\bmod 2\)，有效指数就是 \([\Gamma:\Gamma(2)]=6\)。\(\Gamma(2)\) 的每个陪集由代表矩阵模 \(2\) 的值唯一确定，这些值遍历 \(\operatorname{SL}_2(\mathbb F_2)\)。右乘 \(T,S,ST\) 的作用变为在这个有限群内的右乘。三个矩阵模 \(2\) 的阶依次为 \(2,2,3\)，所以 \(T\) 有三个长度为二的循环。三个尖点代表取 \(\infty,0,1\)，其本原列向量分别为 \((1,0),(0,1),(1,1)\)。\(\Gamma(2)\) 保持这些列向量模 \(2\) 的值，改用相反的本原向量也不改变该值。因此三个尖点两两不等价，已列出所有尖点，宽度都为 \(2\)。右乘非单位元 \(S\) 或 \(ST\) 都没有固定陪集，故 \(e_2=e_3=0\)。由\cref{n2:thm:2402:genus}，\(g(X(2))=1+6/12-3/2=0\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2402:eleven}
+ 证明 \(X_0(11)\) 的亏格为一。可将陪集 \(\Gamma_0(11)A\) 同矩阵 \(A\) 的底行在 \(\mathbb F_{11}^2\) 中张成的直线对应。
+\end{exercise}
+\begin{solution}
+ 模 \(11\) 归约是满射，所以任一非零底行都能先在 \(\mathbb F_{11}\) 上补成行列式为一的矩阵，再提升到模群。左乘 \(\Gamma_0(11)\) 里的矩阵时，第一行对新底行的贡献模 \(11\) 为零，只会把底行乘上一个非零标量。反过来，若 \(A,B\) 的底行模 \(11\) 成比例，则 \(AB^{-1}\) 的底行形如 \((0,d)\bmod11\)，故 \(AB^{-1}\in\Gamma_0(11)\)。每条过原点的直线含 \(10\) 个非零向量，故共有 \((11^2-1)/10=12\) 条这样的直线，恰好标记十二个陪集。由宽度公式，\(\infty,0\) 的宽度分别为 \(1,11\)，所以它们是两个不同的尖点。两处的宽度加起来已等于有效指数 \(12\)，没有其他尖点。
+
+ 一个陪集被 \(S\) 或 \(ST\) 固定，等价于表示它的底行右乘该矩阵后仍张成原来的直线，也就是这条直线由一个左特征向量张成。两矩阵的特征多项式分别是 \(X^2+1,\ X^2-X+1\)。前者有根要求 \(-1\) 是平方，后者有根要求判别式 \(-3\) 是平方。模 \(11\) 的非零平方为 \(1,3,4,5,9\)，其中没有 \(10\) 或 \(8\)。所以 \(e_2=e_3=0\)，代入公式得 \(g=1+12/12-2/2=1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2404:level-two-weight-two}
+ 证明 \(L(z)=2E_2(2z)-E_2(z)\) 属于 \(M_2(\Gamma_0(2))\)，并求它在尖点 \(\infty\) 和 \(0\) 的常数项。在 \(0\) 使用矩阵 \(S\) 和宽度 \(2\)。
+\end{exercise}
+\begin{solution}
+ 取 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma_0(2)\)，则 \(c\) 为偶数。对 \(2z\) 施加矩阵 \(\left(\begin{smallmatrix}a&2b\\c/2&d\end{smallmatrix}\right)\)，所得正是 \(2\gamma z\)。由式~\eqref{n2:eq:2404:e2-transform}，在 \(2E_2(2\gamma z)\) 中，多出的项为 \(2\cdot[6/(\pi i)](c/2)(cz+d)\)，恰与 \(E_2(\gamma z)\) 中多出的项相消。因此 \(L(\gamma z)=(cz+d)^2L(z)\)。在 \(\infty\)，用 \(E_2(z)=1-24q-72q^2+O(q^3)\) 得 \(L=1+24q+24q^2+O(q^3)\)。在 \(0\)，对 \(z/2\) 用反演公式得到 \(E_2(-2/z)=(z/2)^2E_2(z/2)+3z/(\pi i)\)。再对 \(z\) 用反演公式，得到
+ \[
+ (L|_2 S)(z)=z^{-2}\bigl(2E_2(-2/z)-E_2(-1/z)\bigr)
+             =\tfrac12 E_2(z/2)-E_2(z).
+ \]
+ 右侧是 \(e^{\pi iz}\) 的幂级数，常数项为 \(-1/2\)。这两个尖点已由\cref{n2:exm:2402:x02}穷尽。故 \(L\) 是模形式，两处常数项分别为 \(1,-1/2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2404:convolution}
+ 对正整数 \(n\) 求 \(\sum_{a=1}^{n-1}\sigma_3(a)\sigma_3(n-a)\)，用 \(\sigma_3(n)\) 和 \(\sigma_7(n)\) 表示结果，并在 \(n=4\) 时验算。
+\end{exercise}
+\begin{solution}
+ 权八空间只有一维，\(E_4^2\) 和 \(E_8\) 的常数项又都是一，故 \(E_4^2=E_8\)。由 \(B_8=-1/30\)，两侧的 \(q^n\) 系数分别为
+ \[
+ 480\sigma_3(n)+240^2\sum_{a=1}^{n-1}\sigma_3(a)\sigma_3(n-a),
+ \qquad 480\sigma_7(n).
+ \]
+ 令这两个系数相等，两边同减 \(480\sigma_3(n)\) 再除以 \(240^2\)，得所求和为 \((\sigma_7(n)-\sigma_3(n))/120\)。取 \(n=4\)，左边为 \(28+9^2+28=137\)，右边为 \((1+2^7+4^7-1-2^3-4^3)/120=137\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2405:weight-twenty-four}
+ 在 \(M_{24}\) 中找出满足 \(f=1+O(q^3)\) 的全部形式。
+\end{exercise}
+\begin{solution}
+ 由\cref{n2:thm:2405:dimensions}，空间为三维。取 \(A=E_4^6,\ B=E_4^3\Delta,\ C=\Delta^2\)。三者的起首幂次依次为 \(0,1,2\)，故线性无关，构成一组基。用 \(E_4=1+240q+2160q^2+O(q^3)\) 和 \(\Delta=q-24q^2+O(q^3)\) 相乘得
+ \[
+ A=1+1440q+876960q^2+O(q^3),\quad
+ B=q+696q^2+O(q^3),\quad C=q^2+O(q^3).
+ \]
+ 这里 \(876960=6\cdot2160+15\cdot240^2\)，而 \(696=3\cdot240-24\)。常数项先确定 \(A\) 的系数为一。要消去一次项，须减 \(1440B\)；此时二次项是 \(876960-1440\cdot696=-125280\)，故还须加上 \(125280 C\)。唯一满足条件的形式是 \(A-1440B+125280C\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2405:j-poles}
+ 求 \(X(1)\) 上所有满足以下条件的模函数：只容许在 \(i\) 的像处有极点，按商曲线的局部参数计，极点至多一阶，并且函数在尖点消失。若要求函数在 \(\rho\) 处取值 \(1\)，求这一个函数。
+\end{exercise}
+\begin{solution}
+ 由\cref{n2:thm:2405:j-field}，取 \(w=j\) 便可在球面上解题。三点 \(i,\rho,\infty\) 的像依次是 \(1728,0,\infty\)。减去 \(a/(w-1728)\) 可消去唯一可能的极点主部，余下的函数在球面上全纯，所以是常数。由于原函数和减去的分式在无穷远皆为零，这个常数只能是零。因此全体解为 \(a/(j-1728)\)，其中 \(a\in\mathbb C\)。在 \(\rho\) 处代入 \(j=0\)，得 \(a=-1728\)。在上半平面变量中 \(j-1728\) 在 \(i\) 处为二阶零点，换用商坐标后恰为一阶，符合题设。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2405:derivative}
+ 令 \(D=(2\pi i)^{-1}\,\mathrm d/\mathrm dz=q\,\mathrm d/\mathrm dq\)。证明对 \(f\in M_k\)，有 \(\mathcal D_k f=Df-(k/12)E_2 f\in M_{k+2}\)。用此式求 \(DE_4\) 和 \(DE_6\)，把它们写成 \(E_2,E_4,E_6\) 的多项式。
+\end{optionalexercise}
+\begin{solution}
+ 取 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma\)，令 \(J=cz+d\)。对 \(f(\gamma z)=J^kf(z)\) 求导，左侧由链式法则多出 \(\gamma'(z)=J^{-2}\)。整理得到
+ \[
+ (Df)(\gamma z)=J^{k+2}Df(z)
+           +\frac{k}{2\pi i}cJ^{k+1}f(z).
+ \]
+ 而 \((k/12)E_2(\gamma z)f(\gamma z)\) 由式~\eqref{n2:eq:2404:e2-transform} 得到的附加项正好相同，故相减后满足权 \(k+2\) 的变换律。两个函数在上半平面都全纯，\(D\) 对收敛幂级数逐项作用只将第 \(n\) 个系数乘以 \(n\)，所以在尖点也全纯。由维数公式，\(M_6=\mathbb C E_6,\ M_8=\mathbb C E_4^2\)。\(\mathcal D_4E_4\) 和 \(\mathcal D_6E_6\) 的常数项分别为 \(-1/3,-1/2\)，求得
+ \[
+ DE_4=\frac{E_2E_4-E_6}{3},\qquad
+ DE_6=\frac{E_2E_6-E_4^2}{2}.
+ \]
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2405:product}
+ 从 \(\Delta=(E_4^3-E_6^2)/1728\) 及上一题的微分公式出发，证明
+ \[
+ \Delta(z)=q\prod_{n=1}^{\infty}(1-q^n)^{24},
+ \qquad q=e^{2\pi iz}.
+ \]
+\end{optionalexercise}
+\begin{solution}
+ 用乘积法则展开 \(1728D\Delta=3E_4^2DE_4-2E_6DE_6\)，代入上一题的两式。混合项 \(-E_4^2E_6\) 与 \(E_6 E_4^2\) 抵消，余下 \(E_2(E_4^3-E_6^2)\)，故 \(D\Delta=E_2\Delta\)。
+
+ 把待证等式右侧记为 \(P\)。对每个 \(n\)，取 \(\log(1-q^n)\) 在 \(q=0\) 时为零的分支。在每个闭圆盘 \(|q|\le r<1\) 上，级数 \(\sum_{n\ge1}\log(1-q^n)\) 一致收敛，因为第 \(n\) 项的绝对值至多为 \(r^n/(1-r)\)。所以 \(P/q\) 在单位圆盘内全纯且没有零点。在 \(0<|q|<1\) 内取对数导数得
+ \[
+ \frac{DP}{P}=1-24\sum_{n\ge1}\frac{nq^n}{1-q^n}
+             =1-24\sum_{m\ge1}\sigma_1(m)q^m=E_2 .
+ \]
+ 这里展开几何级数后按 \(m\) 归并，绝对值之和由 \((1-r)^{-1}\sum_{n\ge1}nr^n\) 控制。于是 \(D(\Delta/P)=0\)，两者的商在穿孔圆盘上是常数。又因 \(\Delta=q+O(q^2)\)、\(P/q\to1\)，常数为一。
+\end{solution}

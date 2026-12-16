@@ -1,0 +1,39 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2696 行。
+
+\section{Chebyshev 函数 \texorpdfstring{\(\psi\)}{\NumberTheoryPdfPsi} 的渐近式}
+\label{n2:sec:A05}
+
+设 \(|r|\) 的上极限为 \(L>0\)。\hyperref[n2:sec:A04]{上一节}估计的是等长区间上 \(|r|\) 的积分，递推式中用的却是权为 \(t-s\) 的积分。怎样把前一种估计用到后一种积分里？先把各段的贡献相加，估计 \(\int_0^v|r(s)|\,\mathrm ds\)。再让 \(v\) 从 \(0\) 走到 \(t\)，对这个积分再积一次。每个 \(s\) 只在 \(s\le v\le t\) 时出现，所占的长度正好是 \(t-s\)。
+
+\begin{theorem}\label{n2:thm:A05:psi-asymptotic}
+ 当实数 \(x\) 趋于无穷时，\(\psi(x)/x\) 趋于 \(1\)。
+\end{theorem}
+\begin{proof}
+ \(\psi(x)/x\) 有界，故 \(L=\limsup_{t\to\infty}\lvert r(t)\rvert\) 是非负有限数。若 \(L>0\)，在\cref{n2:lem:A04:interval-gain}中取 \(m=L\)，得到 \(H,\eta\)，记区间长度为 \(B=2H\)。对每个 \(\varepsilon>0\)，可选 \(T\) 使 \(\lvert r(t)\rvert\le L+\varepsilon\) 在 \(t\ge T\) 时恒成立。随着 \(\varepsilon\) 变小，\(T\) 可以向右移动，而 \(B,\eta\) 均已固定。
+
+ 记 \(A(v)=\int_0^v\lvert r(s)\rvert\,\mathrm ds\)。当 \(v\ge T\) 时，从 \(T\) 开始依次截取长度为 \(B\) 的完整区间，一共有 \(\lfloor(v-T)/B\rfloor\) 个。根据引理，每个完整区间的积分至多为 \(B(L+\varepsilon)-\eta\)，最后一段仍用逐点估计。因此
+ \[
+ \begin{aligned}
+ A(v)&\le A(T)+(v-T)(L+\varepsilon)
+                     -\eta\left\lfloor\frac{v-T}{B}\right\rfloor\\
+     &\le \left(L+\varepsilon-\frac{\eta}{B}\right)v
+                     + O_{\varepsilon}(1).
+ \end{aligned}
+ \]
+ 最后一步用了 \(\lfloor y\rfloor\ge y-1\)。在有限区间 \(0\le v\le T\) 上，\(A(v)\) 也有界，故增大常数后，第二行对所有 \(v\ge0\) 成立。
+
+ 现在把区间积分的估计代回逐点不等式。由于 \(r\) 有界且在每个有限区间上只有有限个跳跃间断点，可以在三角形 \(0\le s\le v\le t\) 上交换两次积分的次序，得到
+ \[
+       \int_0^t(t-s)\lvert r(s)\rvert\,\mathrm ds=\int_0^t A(v)\,\mathrm dv.
+ \]
+ 由式~\eqref{n2:eq:A03:selberg-integral}，对 \(t\ge1\) 有
+ \[
+ \lvert r(t)\rvert
+ \le\frac{2}{t^2}\int_0^t A(v)\,\mathrm dv+O(1/t)
+ \le L+\varepsilon-\frac{\eta}{B}+O_{\varepsilon}(1/t).
+ \]
+ 取 \(\varepsilon=\eta/(2B)\)，再令 \(t\to\infty\)。左边的上极限为 \(L\)，右边的极限为 \(L-\eta/(2B)\)，这与 \(\eta>0\) 矛盾。故 \(L=0\)，也就是 \(\lvert r(t)\rvert\to0\)。代回 \(t=\log x\) 即得结论。
+\end{proof}
+
+这里先固定每段的长度 \(B\) 和积分上界的减少量 \(\eta\)，才有可能选取 \(\varepsilon<\eta/B\)。即使为此须把起点 \(T\) 取得很大，初始区间 \([0,T]\) 的贡献在最后也只有 \(O_\varepsilon(1/t)\)。

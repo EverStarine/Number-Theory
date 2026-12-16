@@ -1,0 +1,156 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2090 至 2096 行。
+
+\section{临界矩的两种估计方法}
+\label{n2:sec:2003}
+
+若幂和方程组包含从一次到 \(k\) 次的所有等式，把两边的变量同时减去同一个整数 \(\xi\)，这些等式仍然成立，尽管新变量可能离开原来的区间。原因是展开平移后的 \(j\) 次幂时，出现的各个低次幂和在原方程组中已经相等。选好 \(\xi\)，就能把某个同余类平移到零，利用其中的整除性。
+
+\ProseParagraphBreak
+
+例如，两边各有若干变量同余于 \(\xi\bmod p\) 时，同时减去 \(\xi\)，这些变量的平方便全被 \(p^2\) 整除。于是其余变量平移后的平方和也必须模 \(p^2\) 相等。有效同余法利用这种较高次的同余限制进一步分组。另一种证明把 \((t,t^2,\ldots,t^k)\) 看作一条曲线，把参数区间分成小段，再用解耦不等式估计各段指数积分之和的范数。下面分别说明两种方法怎样得出临界矩上界。
+
+\subsection{有效同余中的模素数幂分层}
+\label{n2:subsec:2003:01}
+
+固定 \(k\ge2\)、素数 \(p>k\)、整数 \(b\ge1\)。设 \(\boldsymbol x,\boldsymbol y\) 是幂和方程组的一组解，两边各有 \(s\) 个变量。对任意整数 \(\xi\)，将 \((x_i-\xi)^j\) 和 \((y_i-\xi)^j\) 按二项式展开。常数项在两边各有 \(s\) 个，其余各项按一次到 \(j\) 次的原方程逐项抵消，故
+\[
+ \sum_{i=1}^s(x_i-\xi)^j=\sum_{i=1}^s(y_i-\xi)^j
+ \qquad(1\le j\le k).
+\]
+若所有变量都同余于 \(\xi\bmod p^b\)，再把每个 \(x_i-\xi,\ y_i-\xi\) 除以 \(p^b\)，就得到相同的方程组，而新变量所在区间的长度缩小为原来的 \(p^{-b}\) 倍。
+
+\ProseParagraphBreak
+
+更有用的是只限制一部分变量。设 \(s>k\)，两边最后 \(s-k\) 个变量都属于 \(\xi\bmod p^b\)。平移以后，它们的 \(j\) 次幂都被 \(p^{jb}\) 整除。把这些项移到等号同一边，前 \(k\) 个变量就必须满足
+\begin{equation}\label{n2:eq:vmvt-layered-powers}
+ \sum_{i=1}^k(x_i-\xi)^j\equiv\sum_{i=1}^k(y_i-\xi)^j
+                         \pmod {p^{jb}}\qquad(1\le j\le k).
+\end{equation}
+例如 \(k=2,b=1\) 时，对最后一组变量只指定了模 \(p\) 的剩余类，两边前两个变量平移后的平方和却必须模 \(p^2\) 同余。利用一组变量的剩余类取得另一组变量的高次幂同余，再细分剩余类来估计平均值，这种方法称为\term[youxiaotongyu]{有效同余法}[efficient congruencing]。式~\eqref{n2:eq:vmvt-layered-powers}适用于上述分组中的解。估计全部解时还须把不同剩余类的贡献加回来。
+
+\subsection{非奇异同余解的提升}
+\label{n2:subsec:2003:02}
+
+固定式~\eqref{n2:eq:vmvt-layered-powers}右端的变量后，左边的 \(k\) 个幂和各自有了指定的目标类。为计算还有多少组左端变量满足这些同余式，先看一组给定的模 \(p\) 解怎样逐位提升。令 \(z_i=x_i-\xi\)，记 \(P_j(\boldsymbol z)=\sum_{i=1}^kz_i^j\)。对应的 Jacobian 矩阵是 \((jz_i^{\,j-1})_{j,i=1}^k\)。在其行列式中从第 \(j\) 行提出 \(j\)，余下的是\term[Vandermonde-hanglieshi]{Vandermonde 行列式}[Vandermonde determinant]\footnote{范德蒙德（Alexandre-Théophile Vandermonde，1735--1796），法国数学家，研究行列式和对称函数。}。先将 \(z_1,\ldots,z_k\) 视为独立的不定元，把这个行列式看作 \(z_k\) 的多项式。取 \(z_k=z_i\)（\(i<k\)）就有两列相同，故它含有因子 \(\prod_{i<k}(z_k-z_i)\)。它的次数至多是 \(k-1\)，而 \(z_k^{k-1}\) 的系数正是前 \(k-1\) 个变量的同类行列式。从一阶行列式等于 \(1\) 出发，归纳得
+\[
+ \det\left(\frac{\partial P_j}{\partial z_i}\right)_{j,i}
+       =k!\prod_{1\le i<h\le k}(z_h-z_i).
+\]
+因 \(p>k\)，这个行列式模 \(p\) 非零恰好意味着各 \(z_i\bmod p\) 两两不同。称这种解在模 \(p\) 处非奇异。
+
+\begin{lemma}\label{n2:lem:vmvt-nonsingular-lift}
+ 设 \(p>k\) 是素数，\(\boldsymbol z\bmod p^m\) 是 \(P_j(\boldsymbol z)\equiv C_j\bmod p^m\)（\(1\le j\le k,\ m\ge1\)）的一组非奇异解。对每组满足 \(C'_j\equiv C_j\bmod p^m\) 的目标值 \(C'_j\bmod p^{m+1}\)，恰有一组模 \(p^{m+1}\) 的解提升这组有序解。
+\end{lemma}
+\begin{proof}
+ 选定 \(\boldsymbol z\) 和各 \(C'_j\) 的整数代表。逐坐标把提升写作 \(z_i+p^m u_i\)，其中 \(u_i\bmod p\) 待定。按二项式展开，含 \(p^{2m}\) 的项都被 \(p^{m+1}\) 整除。于是须解的方程为
+ \[
+ \sum_{i=1}^k jz_i^{\,j-1}u_i
+       \equiv (C'_j-P_j(\boldsymbol z))/p^m \pmod p
+                  \qquad(1\le j\le k).
+ \]
+ 右边是整数，系数矩阵在 \(\mathbb F_p\) 上可逆，故每组右端都恰有一个解 \(\boldsymbol u\)。不同的向量 \(\boldsymbol u\bmod p\) 给出不同的提升，断言即得。
+\end{proof}
+
+\begin{example}\label{n2:exm:vmvt-lift-five}
+ 取 \(k=2,\ p=5\)。从 \((1,2)\bmod5\) 出发，要使两个幂和模 \(25\) 分别等于 \(8,5\)。令提升为 \((1+5u,2+5v)\)。一次和模 \(25\) 要从 \(3\) 变为 \(8\)，平方和要保持模 \(25\) 不变，故 \(u+v\equiv1,\ 2u+4v\equiv0\bmod5\)。从第二式减去第一式的两倍，得 \(v\equiv4\)，继而 \(u\equiv2\)。所得 \((11,22)\) 的和为 \(33\)，平方和为 \(605\)，恰好满足目标同余。若改从 \((1,1)\bmod5\) 出发，目标为 \(2,2\bmod25\)，则只剩 \(u+v\equiv0\bmod5\)，共有五组提升；将平方和目标改成 \(7\bmod25\)，就要求 \(2u+2v\equiv1\bmod5\)，此时一组也没有。
+\end{example}
+
+再回到式~\eqref{n2:eq:vmvt-layered-powers}。若已固定每个 \(P_j(\boldsymbol z)\bmod p^{jb}\)，其非奇异解至多占
+\[
+                 k!\,p^{bk(k-1)/2}
+\]
+个模 \(p^{kb}\) 的有序 \(k\) 元剩余类。要得到此界，先把第 \(j\) 个目标从模 \(p^{jb}\) 补成模 \(p^{kb}\)，可任选 \((k-j)b\) 个新的 \(p\) 进数字，共有 \(p^{(k-j)b}\) 种补法。固定所有目标的新数字后，先解模 \(p\) 的方程。由于 \(1,\ldots,k\) 在 \(\mathbb F_p\) 中都可逆，\cref{n2:prop:vmvt-diagonal}证明中的系数递推仍然适用。于是前 \(k\) 个幂和确定了以 \(z_1,\ldots,z_k\) 为根的首一多项式。在模 \(p\) 下至多有 \(k!\) 种根的排列。反复使用\cref{n2:lem:vmvt-nonsingular-lift}，其中每个非奇异排列对这组目标至多给出一个模 \(p^{kb}\) 的解。最后乘上各目标的补法总数 \(\prod_{j=1}^k p^{(k-j)b}\)，便得所示上界。若几个变量在模 \(p\) 下重合，则须另外计数，上例的两种目标分别有五个和零个提升。
+
+\subsection{矩曲线的 Fourier 解耦}
+\label{n2:subsec:2003:03}
+
+考虑\term[juquxian]{矩曲线}[moment curve] \(\gamma(t)=(t,t^2,\ldots,t^k)\)，其中 \(0\le t\le1\)。给定可积函数 \(g:[0,1]\to\mathbb C\)，在一段参数区间 \(I\) 上定义\term[Fourier-yantuo]{Fourier 延拓算子}[Fourier extension operator]
+\[
+  E_Ig(x)\coloneqq\int_I g(t)e\bigl(x\cdot\gamma(t)\bigr)\,\mathrm dt,
+                 \qquad x\in\mathbb R^k .
+\]
+按\secref{n2:sec:0202}的约定，Fourier 变换的核为 \(e(-x\cdot\xi)\)。因此 \(E_Ig\) 是沿曲线 \(\gamma(I)\) 分布、按参数 \(t\) 赋权 \(g(t)\,\mathrm dt\) 的测度的逆 Fourier 变换。要在空间尺度 \(R>0\) 上考察它，可选一个 Fourier 变换支撑在单位球内的 Schwartz 函数 \(\phi\)，乘上 \(\phi(x/R)\)。因 \(g,\phi\) 都可积，求乘积的 Fourier 变换时可以交换积分，得到
+\[
+ \int_I g(t)R^k\widehat\phi\bigl(R(\xi-\gamma(t))\bigr)\,\mathrm dt .
+\]
+这就是上述曲线测度与 \(R^k\widehat\phi(R\xi)\) 的卷积。当 \(\xi\) 到 \(\gamma(I)\) 的距离大于 \(R^{-1}\) 时，被积函数处处为零。因此卷积的支撑包含在短弧 \(\gamma(I)\) 的 \(R^{-1}\) 闭邻域内。
+
+\ProseParagraphBreak
+
+固定 \(k\ge2\)，设 \(\delta^{-1}\) 为正整数，把 \([0,1]\) 等分为长度 \(\delta\) 的区间，记这族区间为 \(\mathcal I_\delta\)。令 \(K=k(k+1)/2\)。对以 \(c\in\mathbb R^k\) 为中心、半径为 \(R=\delta^{-k}\) 的球 \(B\)，取权函数 \(w_B(x)=(1+|x-c|/R)^{-100k}\)。用这个权计算的范数为
+\[
+ \|H\|_{L^r(w_B)}=\left(\int_{\mathbb R^k}|H(x)|^r w_B(x)\,\mathrm dx\right)^{1/r}
+ \quad(1\le r<\infty).
+\]
+Bourgain、Demeter 与 Guth 的矩曲线\term[jieou]{解耦不等式}[decoupling inequality]断言，对于每个 \(\varepsilon>0\)，有\cite[定理~1.2]{BDG-Main-Conjecture}
+\begin{equation}\label{n2:eq:vmvt-decoupling-curve}
+ \|E_{[0,1]}g\|_{L^{2K}(w_B)}
+ \ll_{k,\varepsilon} \delta^{-\varepsilon}
+        \left(\sum_{I\in\mathcal I_\delta}
+                    \|E_Ig\|_{L^{2K}(w_B)}^2\right)^{1/2}.
+\end{equation}
+球心、区间长度和 \(g\) 都可以变化。若先用三角不等式相加，再用 Cauchy--Schwarz 不等式改成平方和，便会多出 \((\#\mathcal I_\delta)^{1/2}=\delta^{-1/2}\)。式~\eqref{n2:eq:vmvt-decoupling-curve}把这个因子降到 \(\delta^{-\varepsilon}\)，其中 \(\varepsilon\) 可以任意小。
+
+\subsection{多尺度归纳与横截性}
+\label{n2:subsec:2003:04}
+
+在子区间 \(I=[a,a+\rho]\) （\(\rho>0\)）上令 \(t=a+\rho u\)。把 \(x\cdot\gamma(a+\rho u)\) 展开为 \(u\) 的多项式，可得
+\[
+ x\cdot\gamma(a+\rho u)
+  =x\cdot\gamma(a)+\sum_{h=1}^k y_hu^h,\qquad
+ y_h=\rho^h\sum_{j=h}^k\binom{j}{h}a^{j-h}x_j .
+\]
+相应地，\(E_Ig(x)=\rho e(x\cdot\gamma(a))E_{[0,1]}(g(a+\rho\,\cdot))(y)\)。这项变量代换把短弧上的积分写成同一条曲线上的积分，从 \(x\) 到 \(y\) 的矩阵是上三角矩阵，行列式为 \(\rho^{1+2+\cdots+k}=\rho^K\)。例如 \(k=2\) 时 \(y_1=\rho(x_1+2ax_2),\ y_2=\rho^2x_2\)。要使这两项都在单位大小的范围内变化，切向组合 \(x_1+2ax_2\) 的尺度是 \(\rho^{-1}\)，最高次项所在方向的尺度则是 \(\rho^{-2}\)。一般地，若 \(\rho=\delta\)，要使换元后的最高次项 \(x_k\delta^k u^k\) 在 \(0\le u\le1\) 上的变化量与 \(1\) 同阶，就须有 \(|x_k|\asymp\delta^{-k}\)。
+
+\ProseParagraphBreak
+
+各短弧的方向也不同。取不同的 \(t_1,\ldots,t_k\)，将切向量 \(\gamma'(t_i)\) 排成列，则
+\[
+  \left|\det\bigl(\gamma'(t_1),\ldots,\gamma'(t_k)\bigr)\right|
+                  = k!\prod_{i<h}|t_h-t_i|.
+\]
+若各点两两相距至少 \(\nu>0\)，右端至少为 \(k!\nu^{k(k-1)/2}\)。因此这些切向量张成 \(\mathbb R^k\)，而且行列式有只依赖于 \(k,\nu\) 的正下界。这是切线方向的横截性。在抛物线上，这个行列式的绝对值就是 \(2|t_2-t_1|\)。
+
+\ProseParagraphBreak
+
+在解耦的证明中，可以用上述代换放大彼此靠近的参数区间，再细分。对彼此分离的区间，证明要同时控制几段积分在空间各方向上的集中。这时要检验由前几阶导数分别张成的子空间之间的横截性。对 \(k\ge3\)，Bourgain、Demeter 与 Guth 的定理~6.6 用多线性估计把小球上的平均推广到较大球，定理~8.3 合并不同尺度的估计，第~9~节据此证明式~\eqref{n2:eq:vmvt-decoupling-curve}\cite[定理~6.6、8.3，第~9~节]{BDG-Main-Conjecture}。
+
+\subsection{临界矩上界}
+\label{n2:subsec:2003:05}
+
+要从曲线积分回到整数幂和，取 \(M=\lfloor X\rfloor\ge1\)，令 \(\delta=1/M\)、\(R=M^k\)。把 \([0,1]\) 等分为 \(M\) 段，在第 \(n\) 段右端点 \(n/M\) 的左侧取一小段，长度 \(\eta\) 满足 \(0<\eta<1/M\)。在每一小段上令 \(g=1/\eta\)，其余处令 \(g=0\)。第 \(n\) 个短弧积分于是变成小段上指数函数的平均值。令 \(\eta\) 趋于零，它便趋于 \(e(x\cdot\gamma(n/M))\)，且模始终不超过 \(1\)。整段积分是这 \(M\) 项之和，模不超过 \(M\)。因 \(w_B\) 可积，可以在式~\eqref{n2:eq:vmvt-decoupling-curve}两边用控制收敛定理取极限。记
+\[
+ H_M(x)=\sum_{n=1}^M e\bigl(x\cdot\gamma(n/M)\bigr).
+\]
+因为 \(\int_{\mathbb R^k} w_B(x)\,\mathrm dx\asymp_k R^k\)，每段的极限函数 \(e(x\cdot\gamma(n/M))\) 的加权 \(L^{2K}\) 范数都与 \(R^{k/(2K)}\) 同阶。于是右边的 \(M\) 项先平方求和再开方，得到的上界为 \(O_{k,\varepsilon}(M^{\varepsilon+1/2}R^{k/(2K)})\)，其中 \(M^\varepsilon\) 来自 \(\delta^{-\varepsilon}\)。两边取 \(2K\) 次幂，再除以 \(R^k\)，便有
+\[
+         R^{-k}\int_{\mathbb R^k}|H_M(x)|^{2K}w_B(x)\,\mathrm dx
+                    \ll_{k,\varepsilon} M^{K+2K\varepsilon}.
+\]
+取球心为立方体 \([0,R]^k\) 的中心。该立方体上的权至少为 \((1+\sqrt{k}/2)^{-100k}\)，所以式中左端控制了 \(|H_M|^{2K}\) 在立方体中的平均值。对第 \(j\) 个坐标，\(H_M\) 的指数只含 \(x_j n^j/M^j\)，故以 \(M^j\) 为周期。因为 \(M^j\mid R\)，用 \(R^k/M^K\) 个大小相同的周期盒子就能铺满这个立方体，平均值等于任一个周期盒子上的平均值。在盒子 \(\prod_{j=1}^k[0,M^j]\) 中令 \(x_j=M^j\alpha_j\)，体积因子在取平均时消去，得到
+\[
+ R^{-k}\int_{[0,R]^k}|H_M(x)|^{2K}\,\mathrm dx
+  =\int_{[0,1]^k}|F_k(\boldsymbol\alpha;X)|^{2K}\,\mathrm d\boldsymbol\alpha
+  =J_{K,k}(X).
+\]
+给定 \(\varepsilon_0>0\)，在解耦不等式中取 \(\varepsilon=\varepsilon_0/(2K)\)，便得到 \(J_{K,k}(X)\ll_{k,\varepsilon_0} X^{K+\varepsilon_0}\)。允许更一般的采样点和系数的离散估计见原文定理~4.1\cite[定理~4.1]{BDG-Main-Conjecture}。
+
+\ProseParagraphBreak
+
+回到有效同余法。式~\eqref{n2:eq:vmvt-layered-powers}之后的计数利用了模 \(p\) 互不相同的坐标，估计总均值时还要计入同余类有重合的数组。Wooley 的嵌套有效同余定理用更细的同余类内的均值来估计总均值。固定素数 \(p>k\)，给定 \(\varepsilon>0\)，取充分大的整数 \(b\)，令 \(h=\lceil b/k\rceil\)。把两边各有 \(K\) 个变量的幂和方程组改成模 \(p^b\) 的同余式，记变量取自 \([1,M]\) 的有序解数为 \(C\)。对每个 \(\xi\bmod p^h\)，记区间内属于该类的整数个数为 \(m_\xi\)，记全部变量都属于该类的解数为 \(C_\xi\)。在原文推论~3.2 中固定参数 \(\tau=1\)，将结论用于本章的幂函数，得到
+\[
+ \frac{C}{M^K}\ll_{k,p,\varepsilon}p^{\varepsilon b}
+        \sum_{\substack{\xi\bmod p^h\\m_\xi>0}}
+              \frac{m_\xi}{M}\,\frac{C_\xi}{m_\xi^K}.
+\]
+原文所用的多项式在系数上须与 \(t^j\) 模 \(p^c\) 同余，其中 \(c\ge\tau b\)。这里多项式就是 \(t^j\)，任意精度都满足条件。取 \([1,M]\) 的示性函数为系数，所有系数的平方和是 \(M\)，限于 \(\xi\) 类后则为 \(m_\xi\)。按原文式~(3.2)、(3.4) 的归一化，整个指数和除以 \(\sqrt M\)，该类的和除以 \(\sqrt{m_\xi}\)。在式~(3.5) 的有限平均下，按 Fourier 正交关系展开各和的 \(2K\) 次矩，便得到上式中的 \(C/M^K\) 和 \(C_\xi/m_\xi^K\)。右侧各类按平方和所占比例 \(m_\xi/M\) 取平均。原文的多层归纳控制这两个均值之间的损失\cite[式~(3.2)、(3.4)--(3.6)、(3.8)，定理~3.1、推论~3.2]{Wooley-Nested-Efficient}。
+
+\ProseParagraphBreak
+
+现在设 \(M\) 充分大，取 \(b=k\lceil\log M/\log p\rceil\)。由于 \(p^h\ge M\)，每个非空类只含一个整数。将所有变量都限制在这个类，便只有它们全取该整数的一组解，所以 \(m_\xi=C_\xi=1\)，右边的加权和为 \(1\)。每组整数方程的解也满足全部同余式，所以
+\[
+          J_{K,k}(M)\le C\ll_{k,p,\varepsilon} M^K p^{\varepsilon b}
+                    \ll_{k,p,\varepsilon} M^{K+k\varepsilon}.
+\]
+这里 \(p^h<pM\)，故 \(p^{\varepsilon b}=(p^h)^{k\varepsilon}\le(pM)^{k\varepsilon}\)。选定一个只依赖 \(k\) 的 \(p\)，再把 \(\varepsilon\) 换成 \(\varepsilon_0/k\)，便得到与解耦法相同的 \(M^{K+\varepsilon_0}\) 界。上述选取对充分大的 \(M\) 满足外部定理所需的 \(b\) 的下界，其余有限个 \(M\) 可由调整常数一并覆盖。

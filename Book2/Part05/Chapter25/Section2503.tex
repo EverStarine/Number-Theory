@@ -1,0 +1,130 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2285 至 2290 行。
+
+\section{Petersson 内积与本征分解}
+\label{n2:sec:2503}
+
+\hyperref[n2:sec:2502]{上一节}的系数递推适用于共同本征形式。在固定权、层和特征的尖点空间中，能否取这样一组基？在有限维复向量空间中，两两交换的算子总能同时上三角化。如果它们关于同一个内积都是正规算子，就能取到一组正交的共同本征向量作为基。这里先在模曲线上积分，定义尖点形式的 Petersson 内积，再计算好素数处算子的伴随。节末用层八上的 \(\Delta\) 升层形式说明，在坏素数处确会出现不能对角化的情形。
+
+\subsection{Petersson 内积的收敛性}
+\label{n2:subsec:2503:01}
+
+固定 \(N\ge1\)、整数 \(k\ge2\) 和模 \(N\) 的 Dirichlet 特征 \(\chi\)，满足 \(\chi(-1)=(-1)^k\)。记 \(H=\Gamma_0(N)\)，对 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in H\) 写 \(\nu(\gamma)=\chi(d)\)。在 \(V=S_k(H,\chi)\) 上定义\term[Peterssonneiji]{Petersson 内积}[Petersson inner product]
+\begin{equation}\label{n2:eq:2503:petersson}
+ \langle f,g\rangle_H=
+ \int_{H\backslash\mathbb H} f(z)\overline{g(z)}\,y^k\,\mathrm d\mu(z),
+ \qquad z=x+iy,\qquad \mathrm d\mu(z)=\frac{\mathrm dx\,\mathrm dy}{y^2}.
+\end{equation}
+这里按一个基本域积分，内积对第一个变量线性。由 \(f(\gamma z)=\nu(\gamma)(cz+d)^k f(z)\) 和 \(\operatorname{Im}(\gamma z)=y/|cz+d|^2\)，被积式中的两个特征因子相乘为 \(1\)，权因子也恰被虚部的变化抵消。加上双曲面积元的不变性，所得积分与基本域的选择无关。
+
+\ProseParagraphBreak
+
+还要检查每个尖点附近的积分。取尖点 \(A\infty\)，令 \(w=u+iv=A^{-1}z\)，尖点宽度为 \(h\)。由式~\eqref{n2:eq:2403:cusp-series}，\(f|_k A\) 的展开具有指数 \((n+\alpha)/h\)，其中 \(0\le\alpha<1\)。尖点形式只含 \(n+\alpha>0\) 的项。若该函数非零，提出首个指数项以后，余下的幂级数在 \(e^{2\pi i w/h}=0\) 附近有界，故存在 \(\delta>0\)，使整个尖点带上的函数值为 \(O(e^{-\delta v})\)（\(v\to\infty\)）。对 \(g\) 同样估计，再把两个函数都换回 \(w\) 坐标。这一端的绝对值积分就由常数倍的
+\[
+ \int_0^h\int_Y^\infty e^{-\delta'v}v^{k-2}\,\mathrm dv\,\mathrm du
+\]
+控制，其中 \(\delta'>0\)。尖点只有有限多个，截去各尖点带后余下的部分紧致，所以式~\eqref{n2:eq:2503:petersson} 绝对收敛。对 \(f=g\)，只要 \(f\) 不恒为零，便有一个小开集上的被积函数严格为正，故此内积正定。
+
+\subsection{双陪集算子的伴随}
+\label{n2:subsec:2503:02}
+
+对行列式为正的实矩阵 \(M\)，本章采用的斜杠作用含因子 \((\det M)^{k/2}\)。于是，将两个函数同时作用 \(M\)，再以 \(w=Mz\) 换元，有
+\begin{equation}\label{n2:eq:2503:change}
+ (f|_k M)(z)\,\overline{(g|_k M)(z)}\,y^k\,\mathrm d\mu(z)
+ = f(w)\overline{g(w)}\,(\operatorname{Im}w)^k\,\mathrm d\mu(w).
+\end{equation}
+这是因为 \(\operatorname{Im}(Mz)=(\det M)y/|cz+d|^2\)。如果只在第一个函数上作用 \(M\)，换元后第二个函数上就出现 \(M^{-1}\)；积分域同时变成原域的像。
+
+\ProseParagraphBreak
+
+取\secref{n2:sec:2501}中行列式为 \(n\) 的一个双陪集 \(C=HMH\)。沿用该节的权重 \(w(M)=\chi(a_M)\)，其中 \(a_M\) 是左上元且与 \(N\) 互素。左下元皆为 \(N\) 的倍数，所以左上元模 \(N\) 在矩阵相乘时相乘。\(w\) 限制到 \(H\) 上等于 \(\overline{\nu}\)，因为 \(a_\gamma d_\gamma\equiv1\bmod N\)。把本双陪集对 \(T_n\) 的贡献暂记为 \(n^{k/2-1}D_C\)，即
+\[
+ D_C f=\sum_{X\in H\backslash C}w(X)\, f|_k X .
+\]
+若为 \(H\backslash C\) 中的同一陪集另取代表，\(w\) 与 \(f\) 的变换因子抵消，故各项都有确定的值。又因 \(C\) 在右乘 \(H\) 后不变，\cref{n2:def:2501:hecke}的证明也说明 \(D_C\) 保持 \(V\)。
+
+\begin{proposition}\label{n2:prop:2503:adjoint}
+ 若 \((n,N)=1\)，则 \(T_n\) 在 \(S_k(\Gamma_0(N),\chi)\) 上相对于式~\eqref{n2:eq:2503:petersson} 的伴随为
+ \[
+                  T_n^*=\overline{\chi(n)}\,T_n .
+ \]
+\end{proposition}
+\begin{proof}
+ 写 \(H_M=H\cap M^{-1}HM\)。这个群含 \(\Gamma(nN)\)：若 \(\gamma=I+nNQ\)，则 \(M\gamma M^{-1}=I+NMQM^\vee\) 是模 \(N\) 同余于单位矩阵的整矩阵，其中 \(M^\vee=nM^{-1}\)。所以 \(H_M\) 在 \(H\) 中有有限指数。
+
+ 选取 \(H_M\backslash H\) 的代表 \(\gamma_j\)。因为 \(HM\gamma=HM\gamma'\) 当且仅当 \(\gamma'\gamma^{-1}\in H_M\)，矩阵 \(M\gamma_j\) 恰好给出 \(H\backslash C\) 的代表。若 \(\mathcal F_H\) 是 \(H\) 的基本域，各 \(\gamma_j\mathcal F_H\) 拼成 \(H_M\) 的基本域 \(\mathcal F_M\)，边界的零测集不影响积分。
+
+ 在 \(\langle D_C f,g\rangle_H\) 的第 \(j\) 个积分中，将 \(g\) 写为 \(\overline{\nu(\gamma_j)}(g|_k\gamma_j)\)。由于第二个变量共轭线性，提出的因子为 \(\nu(\gamma_j)\)，与 \(w(M\gamma_j)\) 中的 \(\overline{\nu(\gamma_j)}\) 相消。逐项按式~\eqref{n2:eq:2503:change} 作变换，合并各域，有
+ \[
+ \langle D_C f,g\rangle_H
+ =w(M)\int_{\mathcal F_M}(f|_k M)(z)\overline{g(z)}\,y^k\,\mathrm d\mu(z).
+ \]
+
+ 令 \(L_M=MH_MM^{-1}=H\cap MHM^{-1}\)。把刚才的有限指数论证用于行列式为 \(n\) 的整矩阵 \(M^\vee\)，可知 \(L_M\) 也在 \(H\) 中有有限指数。作换元 \(z\mapsto Mz\)，积分变成在 \(L_M\) 的基本域 \(M\mathcal F_M\) 上对 \(f\) 与 \(h=g|_k M^{-1}\) 的配对。
+
+ 对 \(\eta\in L_M\)，设 \(\xi=M^{-1}\eta M\in H_M\)。比较 \(\eta M=M\xi\) 两端的权重，消去非零的 \(w(M)\)，得 \(\nu(\eta)=\nu(\xi)\)。于是 \(h|_k\eta=(g|_k\xi)|_k M^{-1}=\nu(\eta)h\)。函数 \(f,h\) 在 \(L_M\) 下具有相同的特征，故配对可在任意基本域上计算。
+
+ 取 \(L_M\backslash H\) 的代表 \(\delta_j\)，将基本域换成各 \(\delta_j\mathcal F_H\) 的并，再逐个换回 \(\mathcal F_H\)。由 \(f|_k\delta_j=\nu(\delta_j)f\)，把因子移到内积的第二个变量，便得到 \(\langle D_C f,g\rangle_H=\langle f,G\rangle_H\)，其中
+ \[
+  G=\overline{w(M)}
+        \sum_j \overline{\nu(\delta_j)}\,h|_k\delta_j.
+ \]
+ 由 \(h\) 在 \(L_M\) 下的变换律，这个和与代表的选择无关。对任意 \(\gamma\in H\)，右乘 \(\gamma\) 置换这些陪集，且 \(\overline{\nu(\delta_j)}=\nu(\gamma)\overline{\nu(\delta_j\gamma)}\)，故 \(G|_k\gamma=\nu(\gamma)G\)。由\secref{n2:sec:2501}中对尖点的估计，各项 \(g|_k(M^{-1}\delta_j)\) 都在每个尖点衰减。所以 \(G\in V\)，确有 \(D_C^*g=G\)。到此还没有用到 \((n,N)=1\)。
+
+ 当 \((n,N)=1\) 时，伴随矩阵 \(M^\vee=nM^{-1}\) 也是所许可的行列式为 \(n\) 的整矩阵：它的左下元等于 \(-c_M\)，左上元 \(d_M\) 满足 \(a_Md_M\equiv n\bmod N\)。于是
+ \(w(M^\vee)=\chi(n)\overline{w(M)}\)。
+ 正标量矩阵的斜杠作用是恒等，故 \(G\) 的表达式中 \(M^{-1}\) 可以换为 \(M^\vee\)。矩阵 \(M^\vee\delta_j\) 正是 \(H\backslash HM^\vee H\) 的代表，因此 \(D_C^*=\overline{\chi(n)}D_{HM^\vee H}\)。映射 \(M\mapsto M^\vee\) 是对合，遍历所有双陪集后，再乘回实因子 \(n^{k/2-1}\)，即得结论。
+\end{proof}
+
+若 \(p\mid N\)，矩阵 \(\left(\begin{smallmatrix}1&0\\0&p\end{smallmatrix}\right)\) 的伴随矩阵左上元为 \(p\)，不再与 \(N\) 互素。因此，换元仍能算出 \(U_p\) 的伴随，却不能据此断定它是 \(U_p\) 的常数倍。
+
+\subsection{好 Hecke 算子的同时对角化}
+\label{n2:subsec:2503:03}
+
+先说明这里的空间确实有限维。若 \(V\ne0\)，固定 \(g\in V\setminus\{0\}\)。每个 \(f/g\) 都是紧曲线 \(X_0(N)\) 上的亚纯函数。它的极点只可能位于 \(g\) 的零点或尖点。在上半平面，极点阶至多是 \(g\) 的零点阶。在椭圆点处改用商曲线的局部坐标，极点阶还要除以有效稳定子群的阶。在每个尖点，将 \(f,g\) 的展开同时提出相同的移位因子 \(e^{2\pi i\alpha w/h}\)，剩下的是全纯幂级数，商的极点阶至多是分母幂级数的零点阶。
+
+\ProseParagraphBreak
+
+可能出现极点的位置只有有限多个。尖点附近非零的首项可使 \(g\) 没有别的零点，截去这些邻域后零点在紧集中离散。把 \(f/g\) 在这些点的 Laurent 主部逐一写下，只需记录有限个系数。若所有主部都为零，商就是紧曲线上的常数。因此从 \(V\) 到这些主部系数组成的有限维空间的线性映射，其核恰为 \(\mathbb Cg\)，故 \(V\) 的维数有限。
+
+\begin{theorem}\label{n2:thm:2503:diagonal}
+ 在 \(V=S_k(\Gamma_0(N),\chi)\) 中，存在一组关于 Petersson 内积的标准正交基，使每个 \((n,N)=1\) 的 \(T_n\) 同时对角化。
+\end{theorem}
+\begin{proof}
+ 由\cref{n2:prop:2503:adjoint}，每个这样的 \(T_n\) 都与自己的伴随交换，因而是正规算子。各 \(T_n\) 两两交换，也都与彼此的伴随交换。若全是标量算子，任意标准正交基均可。否则挑出一个非标量算子，按有限维正规算子的谱定理将 \(V\) 正交分解成它的本征空间。其余算子和伴随都保持每个本征空间；限制以后仍然正规且交换。在每个维数较小的空间内重复，按维数归纳即得同时对角化。
+\end{proof}
+若非零 \(f\) 满足 \(T_nf=\lambda_n f\) 且 \((n,N)=1\)，在 \(\langle T_nf,f\rangle_H=\langle f,T_n^*f\rangle_H\) 中代入伴随公式，得 \(\lambda_n=\chi(n)\overline{\lambda_n}\)。特别地，平凡特征时好算子的本征值都为实数。
+
+\begin{example}\label{n2:exm:2503:bad-jordan}
+ 坏算子甚至可能无法对角化。取 \(h_r(z)=\Delta(rz)\)，其中 \(r=1,2,4,8\)。这些形式都属于 \(S_{12}(\Gamma_0(8))\)。事实上，作用于 \(rz\) 的共轭矩阵将原矩阵的右上元乘以 \(r\)、左下元除以 \(r\)，仍属于全模群。在任一尖点 \(A\infty\) 处，将 \(\left(\begin{smallmatrix}r&0\\0&1\end{smallmatrix}\right)A\) 左乘一个全模群矩阵化为正对角元的上三角矩阵；此时新变量的虚部是原虚部的正常数倍，\(\Delta\) 的指数衰减保证了尖点处的消失。各 \(h_r\) 的起首幂次为 \(q^r\)，故线性无关。
+
+ 由\secref{n2:sec:2405}，有 \(S_{12}(\operatorname{SL}_2(\mathbb Z))=\mathbb C\Delta\) 以及 \(\Delta=q-24q^2+\cdots\)。在层一比较 \(T_2\Delta\) 与 \(\Delta\) 的一次项系数，得 \(T_2\Delta=-24\Delta\)。转到层八，\(U_2\) 只抽取偶数下标的系数，因此
+ \[
+ U_2h_1=-24h_1-2^{11}h_2,\qquad U_2h_{2r}=h_r\quad(r=1,2,4).
+ \]
+ 第一式用到了层一的 \(T_2\Delta=U_2h_1+2^{11}h_2\)。令 \(u=h_1+24h_2+2^{11}h_4,\ v=h_2+24h_4+2^{11}h_8\)，则 \(u\ne0,\ U_2v=u,\ U_2u=0\)。对角算子的平方与原算子具有相同的核，而此处 \(v\) 属于 \(\ker U_2^2\) 却不属于 \(\ker U_2\)。
+\end{example}
+
+\subsection{本征形式的系数域}
+\label{n2:subsec:2503:04}
+
+设 \(f=\sum_{m\ge1}a_m(f)q^m\) 是非零尖点形式，并对每个 \(n\ge1\) 满足 \(T_nf=\lambda_n f\)，其中包括坏素数处的算子。在 Fourier 系数公式中令下标为一，约数和中只剩约数 \(1\)，故
+\begin{equation}\label{n2:eq:2503:normalized}
+          a_n(f)=a_1(T_n f)=\lambda_n a_1(f).
+\end{equation}
+若 \(a_1(f)=0\)，所有系数便为零，与非零假设矛盾。除以 \(a_1(f)\) 得到 \(a_1=1\) 的\term[guiyihuabenzhengxingshi]{归一化本征形式}[normalized eigenform]，其各项系数恰是相应的 Hecke 本征值。因此给定所有本征值，在固定权、层与特征的尖点空间中至多确定一条本征直线。
+
+\ProseParagraphBreak
+
+若只给出好算子的本征值，这段论证不能用于含坏素因子的下标。例如层二的 \(\Delta(2z)\) 在所有奇数下标 \(n\) 的 \(T_n\) 下都是本征向量：因 \((n,2)=1\)，系数公式中每个约数都是奇数，抽取偶数幂再把下标除以二，就还原为层一 \(T_n\Delta\) 的系数。可是 \(\Delta(2z)\) 的一次项为零。
+
+\begin{theoremdefinition}\label{n2:prop:2503:field}
+ 若 \(f\in S_k(\Gamma_0(N),\chi)\) 是所有 \(T_n\) 的归一化本征形式，则它的\term[xishuyu]{系数域}[coefficient field] \(K_f=\mathbb Q(a_n(f):n\ge1)\) 是数域，且每个 \(a_n(f)\) 都是 \(K_f\) 中的代数整数。
+\end{theoremdefinition}
+\begin{proof}
+ 这里使用整 Hecke 代数的有限性定理\cite[第~20~页引理~2.1(a)]{Wiese-Computational-Arithmetic}：在固定整数权 \(k\ge2\)、层 \(N\) 和特征 \(\chi\) 的复尖点空间上，全部 \(T_n\) 生成的含幺 \(\mathbb Z\)-代数 \(\mathbb T\) 作为加法群是有限秩自由群。取它的一组整基。每个 \(t\in\mathbb T\) 在 \(\mathbb T\) 上的乘法由整矩阵表示。把该矩阵的首一特征多项式代入，由 Cayley--Hamilton 定理得到零算子；再作用于单位元，可知 \(t\) 自身满足同一个首一整系数多项式。
+
+ 在直线 \(\mathbb C f\) 上，各 \(t\) 都是标量算子。取其标量得到环同态 \(\lambda_f:\mathbb T\to\mathbb C\)，其中 \(\lambda_f(T_n)=a_n(f)\)。将上述首一方程沿 \(\lambda_f\) 映去，就得到每个系数的整性。若 \(t_1,\ldots,t_r\) 是 \(\mathbb T\) 的一组整基，则每个 \(a_n(f)\) 都是 \(\lambda_f(t_1),\ldots,\lambda_f(t_r)\) 的整数线性组合。这 \(r\) 个数也都是代数整数，故它们生成的数域包含 \(f\) 的全部系数。
+\end{proof}
+
+例如，由式~\eqref{n2:eq:2405:delta} 及 \(E_4,E_6\) 的系数公式，归一化模判别式 \(\Delta\) 的系数都是有理数。又因层一的 \(S_{12}\) 是一维的，\(\Delta\) 是所有 \(T_n\) 的归一化本征形式。由\cref{n2:prop:2503:field}，它的系数都是有理整数。\secref{n2:sec:2505}还将证明乘积公式 \(\Delta=q\prod_{m\ge1}(1-q^m)^{24}\)，从中也能直接看出系数的整性。

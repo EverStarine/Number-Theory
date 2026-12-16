@@ -1,0 +1,155 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2690 至 2698 行。
+
+\chapter{素数定理的初等证明}
+\label{n2:app:A}
+\BookChapterNumber{n2:app:A}
+
+\begin{chapterabstract}
+ 素数定理断言，不超过 \(x\) 的素数个数渐近于 \(x/\log x\)。先给每个素数幂 \(p^j\le x\) 赋权 \(\log p\)，记这些权的和为 \(\psi(x)\)。从整数的唯一分解出发，用对数加权和 Möbius 反演可得 Selberg 对称公式。由此能用此前各点的相对误差控制 \(|\psi(x)/x-1|\)。再利用相对误差下降速度的上界和带符号积分的有界性，就能证明 \(\psi(x)/x\to1\)，进而得到素数定理。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+  \item 用对数权的乘积法则与 Möbius 反演推导 Selberg 对称公式，并估计取整产生的总误差。
+  \item 从带符号的误差递推出发，推导在对数尺度上带三角形权重的积分不等式。
+  \item 用 \(\psi\) 的单调性和带符号积分的界，证明 \(\psi(x)/x-1\to0\)。
+  \item 从 \(\psi(x)\sim x\) 推出素数定理，并说明这个渐近式如何排除 \(\zeta\) 函数在 \(\Re s=1\) 上的零点。
+ \end{itemize}
+\end{learninggoals}
+
+\secref{n2:sec:0804}至\secref{n2:sec:0806}从 \(\zeta\) 函数在直线 \(\Re s=1\) 上的无零性出发，用 Wiener--Ikehara 定理推出了素数定理。从整数的因数分解出发，能否得到同样的渐近式？先看 \(n!\) 中素数 \(p\) 出现多少次。每个 \(p\) 的倍数算一次，每个 \(p^2\) 的倍数再算一次，如此继续。取对数后，每次都贡献 \(\log p\)，所以对所有素数 \(p\) 及正整数 \(j\) 求和可得
+\[
+ \log(n!)=\sum_{p^j\le n}\left\lfloor\frac n{p^j}\right\rfloor\log p .
+\]
+
+\ProseParagraphBreak
+
+把 \(\lfloor n/p^j\rfloor\) 换成 \(n/p^j\)，控制取整误差后再除以 \(n\)，就可以估计 \(\sum_{p^j\le n}(\log p)/p^j\)。算出这个和的主项后，怎样去掉 \(1/p^j\) 的权？下面从 \(\log n=\sum_{p^j\mid n}\log p\) 出发，在两边再乘一个 \(\log n\)。对每个 \(ab=n\)，把新增的 \(\log n\) 分成 \(\log a+\log b\)。经 Möbius 反演，单个素数幂与两个素数幂的乘积便出现在同一个等式中。
+
+ \ProseParagraphBreak
+
+主证明只用唯一分解、有限卷积、部分求和和实变量积分。\secref{n2:sec:A01}至\secref{n2:sec:A03}先证明 Selberg 对称公式，再从中导出误差递推式。\secref{n2:sec:A04}与\secref{n2:sec:A05}在对数尺度上把区间分成等长的若干段，先逐段估计 \(|\psi(x)/x-1|\) 的平均，再由递推式证明 \(\psi(x)/x\to1\)。\secref{n2:sec:A06}由此得到素数定理。\hyperref[n2:sec:A07]{最后一节}比较初等证明与解析证明。
+
+\input{Appendices/AppendixA/SectionA01}
+\input{Appendices/AppendixA/SectionA02}
+\input{Appendices/AppendixA/SectionA03}
+\input{Appendices/AppendixA/SectionA04}
+\input{Appendices/AppendixA/SectionA05}
+\input{Appendices/AppendixA/SectionA06}
+\input{Appendices/AppendixA/SectionA07}
+
+\begin{chaptersummary}
+ 阶乘的对数给出 \(\sum_{n\le x}\Lambda(n)/n=\log x+O(1)\)。结合 Möbius 反演，这个估计给出 Selberg 对称公式中的主项 \(2x\log x\)。两次使用带符号的递推式后，令 \(x=e^t\)，就得到相对误差 \(r(t)=e^{-t}\psi(e^t)-1\) 的积分不等式。主项中的系数 \(2\) 使其中的三角形权重总量恰好为一。
+
+ \ProseParagraphBreak
+
+ 若 \(|r|\) 有正的上极限 \(L\)，则在充分远处可以用 \(L+\varepsilon\) 作逐点上界。把这部分按固定长度划分区间，每段上 \(|r|\) 的积分都比直接积分 \(L+\varepsilon\) 少一个固定的正量。由于区间长度和这个正量都与 \(\varepsilon\) 无关，取充分小的 \(\varepsilon\)，积分不等式就会给出低于 \(L\) 的新上界。因此 \(\psi(x)\sim x\)。扣掉高次素数幂的贡献，再去掉 \(\log p\) 的权，便得到素数定理。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:appa:floor-error}
+ 写 \(\{y\}=y-\lfloor y\rfloor\)，令 \(\gamma=\lim_{m\to\infty}(\sum_{j=1}^m1/j-\log m)\)。证明当正整数 \(N\) 趋于无穷时，
+ \[
+ \frac1N\sum_{n=1}^N\{N/n\}\longrightarrow 1-\gamma .
+ \]
+\end{exercise}
+\begin{solution}
+ 取 \(t=n/N\)，每个小数部分就是 \(\{1/t\}\)。把区间截在 \(\delta\le t\le1\)，其中 \(0<\delta<1\) 固定。在这段上，\(\{1/t\}\) 有界且只有有限多个间断点，故相应的 Riemann 和趋于积分。被删去的 \(n/N<\delta\) 不到 \(N\delta\) 项，每项小于一，删去部分的归一化和至多为 \(\delta\)。积分在 \(0<t<\delta\) 上的贡献也至多为 \(\delta\)。令 \(\delta\) 趋于零，所求极限便等于 \(\int_0^1\{1/t\}\,\mathrm dt\)。
+
+ 在 \(1/(k+1)<t\le1/k\) 上，\(\{1/t\}=1/t-k\)。对 \(k=1,\dots,m\) 分别积分并相加，得到
+ \[
+ \int_{1/(m+1)}^1\{1/t\}\,\mathrm dt
+ =\sum_{k=1}^m\left(\log\frac{k+1}{k}-\frac1{k+1}\right)
+ =1+\log(m+1)-\sum_{j=1}^{m+1}\frac1j .
+ \]
+ 剩余区间的积分至多为 \(1/(m+1)\)。令 \(m\to\infty\) 即得结论。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appa:third-log}
+ 对 \(j\ge1\)，令 \(\ell_j(n)=(\log n)^j\)，记 \(L_j=\mu*\ell_j\)。用 \(\Lambda\)、卷积及运算 \((Df)(n)=f(n)\log n\) 表示 \(L_3\)。若 \(n=p^a q^b r^c\)，其中 \(p,q,r\) 为三个不同素数且 \(a,b,c\) 均为正整数，求 \(L_3(n)\)。若 \(n\) 至少有四个不同的素因子，结果如何？
+\end{exercise}
+\begin{solution}
+ 对 \(\ell_j=\mathbf 1*L_j\) 两边施行 \(D\)。由于 \(D\mathbf 1=\mathbf 1*\Lambda\)，由卷积的乘积法则可得
+ \[
+ \ell_{j+1}=\mathbf 1*(\Lambda*L_j+DL_j),\qquad
+ L_{j+1}=\Lambda*L_j+DL_j .
+ \]
+ 从 \(L_1=\Lambda\) 开始，第一次递推得 \(L_2=D\Lambda+\Lambda*\Lambda\)。第二次递推时，\(D(\Lambda*\Lambda)=2(D\Lambda)*\Lambda\)，而 \(\Lambda*L_2\) 又带来一项 \((D\Lambda)*\Lambda\)。合并后有
+ \[
+ L_3=D^2\Lambda+3(D\Lambda)*\Lambda+\Lambda*\Lambda*\Lambda .
+ \]
+ 第一项只在素数幂上非零，第二项的两个因子各须为素数幂。对题设的 \(p^a q^b r^c\)，只剩下三重卷积。它的三个因子各容纳一种素数，因此恰好是 \(p^a,q^b,r^c\) 的六种排列，每种贡献 \(\log p\log q\log r\)。所求值为 \(6\log p\log q\log r\)。若至少出现四种素数，就连三个素数幂相乘也无法得到 \(n\)，此时 \(L_3(n)=0\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appa:higher-powers}
+ 对每个固定的整数 \(k\ge2\)，证明
+ \[
+ \psi(x)-\sum_{1\le j<k}\theta(x^{1/j})\sim x^{1/k}
+ \qquad(x\to\infty).
+ \]
+ 分别写出 \(k=2\) 与 \(k=3\) 时从 \(\psi(x)\) 中扣去的量。
+\end{exercise}
+\begin{solution}
+ 由式~\eqref{n2:eq:appa:power-gap}的分组，左边是各指数 \(j\ge k\) 的贡献之和。若 \(j>\log x/\log 2\)，则 \(x^{1/j}<2\)，该项为零。单独取出 \(j=k+1\) 的项，由 \(\theta(y)\ll y\)，所有 \(j>k\) 的贡献合计为
+ \[
+ O\!\left(x^{1/(k+1)}+(\log x)x^{1/(k+2)}\right)
+ =O_k\!\left(x^{1/(k+1)}\right).
+ \]
+ 首项为 \(\theta(x^{1/k})\sim x^{1/k}\)，其余项除以 \(x^{1/k}\) 后趋于零。\(k=2\) 时扣去 \(\theta(x)\)，留下的主要贡献来自素数平方。\(k=3\) 时扣去 \(\theta(x)+\theta(\sqrt x)\)，留下的主要贡献来自素数立方。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appa:prime-pairs}
+ 对素数 \(p,q\) 的有序对置 \(S(x)=\sum_{pq\le x}\log p\log q\)。用素数定理和\secref{n2:sec:A03}的素数版对称公式证明 \(S(x)\sim x\log x\)。若只数 \(p<q\)，或只数 \(p\le q\)，怎样从 \(S(x)\) 得到这两个和？求后者减去前者所得差值的渐近式。
+\end{exercise}
+\begin{solution}
+ 设 \(T(x)=\sum_{p\le x}(\log p)^2\)。把其中一个 \(\log p\) 作为部分求和的权，可得
+ \[
+ T(x)=\theta(x)\log x-\int_1^x\frac{\theta(t)}t\,\mathrm dt .
+ \]
+ 积分为 \(O(x)\)，而 \(\theta(x)\sim x\)，故 \(T(x)\sim x\log x\)。对称公式给出 \(S(x)=2x\log x-T(x)+O(x)\)，所以 \(S(x)\sim x\log x\)。
+
+ 对角线 \(p=q\) 只在 \(p\le\sqrt x\) 时贡献，合计为 \(T(\sqrt x)\)。将其扣除，每个不同素数组成的无序对在剩余和中出现两次。因此 \(p<q\) 的和为 \((S(x)-T(\sqrt x))/2\)。加回对角线，\(p\le q\) 的和为 \((S(x)+T(\sqrt x))/2\)。二者相差 \(T(\sqrt x)\sim\tfrac12\sqrt x\log x\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appa:log-average}
+ 构造非负实数列 \((a_n)_{n\ge1}\)，记 \(A(x)=\sum_{n\le x}a_n\)。要求 \(A(x)=O(x)\) 且
+ \(\sum_{n\le x}a_n/n=\log x+O(1)\)，而 \(A(x)/x\) 在 \(x\to\infty\) 时没有极限。
+\end{exercise}
+\begin{solution}
+ 在 \(t>0\) 上取 \(F(t)=t(1+\tfrac12\sin(\log t))\)，并置 \(F(0)=0\)。函数在零点连续，在正半轴上有
+ \[
+ F'(t)=1+\tfrac12\sin(\log t)+\tfrac12\cos(\log t).
+ \]
+ 导数在 \(1-\sqrt2/2\) 与 \(1+\sqrt2/2\) 之间，故 \(a_n=F(n)-F(n-1)\) 全部非负。将差分相加可得 \(A(x)=F(\lfloor x\rfloor)=F(x)+O(1)\)，其中误差界来自导数的上界。特别地，\(A(x)=O(x)\)。
+
+ 部分求和得 \(\sum_{n\le x}a_n/n=A(x)/x+\int_1^x A(t)t^{-2}\,\mathrm dt\)。把积分中的 \(A(t)\) 换成 \(F(t)\)，误差由 \(\int_1^\infty t^{-2}\,\mathrm dt\) 控制。令 \(u=\log t\)，可算得
+ \[
+ \int_1^x\frac{F(t)}{t^2}\,\mathrm dt
+ =\log x+\frac12\int_0^{\log x}\sin u\,\mathrm du
+ =\log x+\frac{1-\cos(\log x)}2 .
+ \]
+ 这就证明了所要求的加权和估计。另一方面，分别沿 \(\log x=\pi/2+2j\pi\) 与 \(\log x=3\pi/2+2j\pi\) 令 \(j\to\infty\)，\(A(x)/x\) 的极限依次为 \(3/2\) 与 \(1/2\)。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:appa:interval-scale}
+ 只用 \(\theta(x)\sim x\)，证明存在正函数 \(\eta(x)\to0\)，使得当 \(\eta(x)x\le h\le x\) 时，一致有
+ \[
+ \pi(x+h)-\pi(x)\sim\frac h{\log x}\qquad(x\to\infty).
+ \]
+\end{optionalexercise}
+\begin{solution}
+ 对 \(x\ge2\) 定义 \(E(x)=\sup_{t\ge x}|\theta(t)/t-1|\)。由题设，给定任意 \(\varepsilon>0\)，当 \(x\) 充分大时，上确界中的每项均不超过 \(\varepsilon\)，故 \(E(x)\to0\)。取
+ \[
+ \eta(x)=\sqrt{E(x)+1/\log x}.
+ \]
+ 它为正且趋于零。对 \(0<h\le x\)，在两端应用相同的上界，可得
+ \[
+ |\theta(x+h)-\theta(x)-h|
+      \le (x+h)E(x)+xE(x)\le3xE(x).
+ \]
+ 若 \(h\ge\eta(x)x\)，用 \(E(x)\le\eta(x)^2\) 可知相对误差至多为 \(3\eta(x)\)。
+
+ 在 \(x<p\le x+h\) 中有 \(\log x\le\log p\le\log(2x)\)。因此所求个数介于 \((\theta(x+h)-\theta(x))/\log(2x)\) 和 \((\theta(x+h)-\theta(x))/\log x\) 之间。两界除以 \(h/\log x\) 后都一致趋于一。这里选取的 \(\eta\) 依赖于 \(E(x)\)，所以要指定一个具体的缩短速度，还需要相应的素数定理误差估计。
+\end{solution}

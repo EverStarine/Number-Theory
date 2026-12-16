@@ -1,0 +1,142 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2447 至 2453 行。
+
+\section{超尖表示与实离散系列}
+\label{n2:sec:2805}
+
+在 \(\mathbb Q_2\) 上，\(\mathrm{GL}_2(\mathbb Z_2)\) 模 \(2\) 约化后作用在三个非零向量上。取每个矩阵所得置换的符号，可以得到这个紧群的一个一维表示。下面以这个符号构造整个矩阵群的一个不可约表示，再用上三角幺幂矩阵所给置换的符号，说明它为何不能成为任何主系列的子商。
+
+\ProseParagraphBreak
+
+这个表示中，怎样才能找到不变向量？若要求矩阵模 \(2\) 等于单位矩阵，就有非零向量被所有这样的矩阵固定。现在放宽对矩阵的限制，只规定矩阵的底行模 \(2^m\) 等于 \((0,1)\)，这时要到 \(m=2\) 时不变空间才第一次非零。最后转到实位置，说明经典模形式的权怎样由旋转群在向量上的作用决定。
+
+\subsection{超尖表示的定义}
+\label{n2:subsec:2805:01}
+
+设 \(F\) 为非 Archimedes 局部域，\(G=\mathrm{GL}_2(F)\)，\(B\) 为上三角子群，\(N=\{n(x):x\in F\}\) 为其幺幂子群。这里仍在复数上取平滑表示。若一个不可约可容许表示 \(\pi\) 不同构于任何规范化诱导 \(I(\chi_1,\chi_2)\) 的子商，就称它为\term[chaojianbiaoshi]{超尖表示}[supercuspidal representation]。子商指取一个子表示，再模去它的一个子表示。由\secref{n2:sec:2802} 的组成系列可知，一个无限维不可约可容许表示，只要出现在上述诱导中，就或者是不可约主系列，或者是 Steinberg 表示的扭曲。有限维组成因子另有行列式特征 \(\chi\circ\det\)。这些类别及主系列参数交换后的同构见\cite[作者稿第~6~页，第~1.2~节]{Schmidt-Local-Newforms}。
+
+\ProseParagraphBreak
+
+在具体例子中，可以先看主系列在 \(K=\mathrm{GL}_2(\mathcal O)\) 上的限制。若诱导函数 \(h\) 在右乘 \(K\) 中元素时按某个特征变换，则由 \(G=BK\)，它完全由 \(h(1)\) 确定。对 \(n(1)\in B\cap K\)，左变换律又给出 \(h(n(1))=h(1)\)。因此，只要找到一个在 \(n(1)\) 处取值为 \(-1\) 的 \(K\) 的特征，就能断定主系列中没有按这个特征变换的非零向量。
+
+\subsection{由模二约化构造超尖表示}
+\label{n2:subsec:2805:02}
+
+取 \(F=\mathbb Q_2\)，\(Z=F^\times I_2\) 为中心，本小节改用 \(J\) 记开子群 \(ZK\)。\(\mathrm{GL}_2(\mathbb F_2)\) 忠实地置换 \(\mathbb F_2^2\) 中三个非零向量。它有 \((4-1)(4-2)=6\) 个元素，因此该作用将它与 \(S_3\) 识别。对 \(k\in K\)，以 \(\rho(k)\) 记 \(k\bmod 2\) 所给置换的符号。\(n(1)\) 固定第一个基向量并交换另两个非零向量，故 \(\rho(n(1))=-1\)。每个单位标量模 \(2\) 都是单位矩阵，因此可以令中心平凡作用，把 \(\rho\) 延拓为 \(J\) 的特征。
+
+\begin{proposition}\label{n2:prop:2805:binary}
+ 取 \(G=\mathrm{GL}_2(\mathbb Q_2)\)，\(J=ZK\)，\(\rho\) 为上述在中心上平凡的符号特征。紧诱导表示 \(V=\mathrm{c\text{-}Ind}_{J}^{G}\rho\) 是一个无限维、不可约、可容许的超尖表示。
+\end{proposition}
+\begin{proof}
+ 这里 \(V\) 由满足 \(f(jg)=\rho(j)f(g)\)、支撑含于有限个形如 \(Jg\) 的陪集的局部常值函数组成，作用取右平移。定义 \(f_0\) 在 \(J\) 上等于 \(\rho\)，在其余地方等于零。它的平移分别张成支撑在各陪集上的直线，因而生成 \(V\)。写 \(a_m=\operatorname{diag}(2^m,1)\)。由 Cartan 分解，\(J a_m K\)（\(m\ge0\)）两两不交，所以这些平移张成无限维空间。
+
+ 先求所有满足 \(f(gk)=\rho(k)f(g)\) 的向量。只须确定 \(f(a_m)\)。若 \(m\ge1\)，则 \(a_m n(1)a_m^{-1}=n(2^m)\)，后者模 \(2\) 为单位元。把 \(f(a_m n(1))\) 分别用右边与左边的特征计算，就得到 \(-f(a_m)=f(a_m)\)。故这种向量都在 \(J\) 上有支撑，恰为 \(f_0\) 的倍数。
+
+ 现在任取非零子表示，平移其中一个非零函数，使其在 \(1\) 处不为零，记所得函数为 \(f\)。取 \(\operatorname{vol}(K)=1\)，对 \(k\mapsto \rho(k)^{-1}\pi(k)f\) 在 \(K\) 上积分。平滑性使此积分成为有限和，仍属该子表示。所得向量按 \(\rho\) 变换，在 \(1\) 处的值是 \(f(1)\)。所以子表示含有 \(f_0\)，只能等于 \(V\)。
+
+ 为检验可容许性，令 \(K(\ell)\) 为 \(K\) 中模 \(2^\ell\) 等于单位矩阵的子群，\(\ell\ge1\)。若 \(m\ge\ell\)，矩阵 \(u_m=\left(\begin{smallmatrix}1&0\\2^m&1\end{smallmatrix}\right)\) 属于 \(K(\ell)\)，而 \(a_m u_m a_m^{-1}=u_0\) 模 \(2\) 诱导一个对换。于是右 \(K(\ell)\) 不变的 \(f\) 在 \(a_m\) 处为零。因 \(K(\ell)\) 是 \(K\) 的正规子群，\(f\) 的每个 \(K\) 平移也满足同一结论。由此 \(f\) 的支撑含于 \(m<\ell\) 的有限个 \(J a_m K\)；每个这样的双陪集模去左 \(J\) 和右 \(K(\ell)\) 至多有 \([K:K(\ell)]\) 个陪集点。所以 \(V^{K(\ell)}\) 有限维。任一紧开子群都含有某个 \(K(\ell)\)，可容许性得证。
+
+ 最后，若 \(h\in I(\chi_1,\chi_2)\) 按 \(\rho\) 右变换，利用 \(n(1)\in B\cap K\)，从左边求值得 \(h(n(1))=h(1)\)，从右边求值则得 \(-h(1)\)。故 \(h(1)=0\)，由 \(G=BK\) 得 \(h=0\)。在任一平滑 \(K\) 表示上，上述带 \(\rho^{-1}\) 的平均都是取 \(\rho\) 分量的投影；商表示中按 \(\rho\) 变换的向量可以先任取提升，再平均，得到按 \(\rho\) 变换的提升。因此诱导的任何子商也没有这种向量，而 \(V\) 含有 \(f_0\)。这就证明了超尖性。
+\end{proof}
+
+\(f_0\) 已被主同余子群 \(K(1)\) 固定。这种从剩余域上的尖表示出发，沿约化映射拉回到 \(K\)，再延拓到 \(ZK\) 作紧诱导的方法称为深度零构造。在本例的有限群里，尖性也可以从刚用过的符号看出：上三角幺幂子群由那个对换生成，\(\rho\) 在它上面没有不变向量。
+
+\subsection{新向量与导子}
+\label{n2:subsec:2805:03}
+
+回到一般的 \(F\)。写 \(\mathfrak p=\varpi\mathcal O\)。要比较不同表示的层，固定同一族子群
+\[
+ K_1(\mathfrak p^m)=
+ \left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}\in K:
+    c\equiv0,\ d\equiv1\pmod{\mathfrak p^m}\right\},
+ \qquad K_1(\mathfrak p^0)=K .
+\]
+\symidx{\(K_1(\mathfrak p^m)\)：以底行同余条件定义的新向量子群}这个条件只指定矩阵的底行。因此 \(K(m)\subseteq K_1(\mathfrak p^m)\)。要成为 \(K_1(\mathfrak p^m)\) 的不变向量，除了被 \(K(m)\) 固定，还要被这个较大子群中的其余矩阵固定。
+
+\begin{theoremdefinition}[Casselman]\label{n2:thm:2805:newvector}
+ 设 \(F\) 是非 Archimedes 局部域，\((\pi,V)\) 为 \(\mathrm{GL}_2(F)\) 的无限维不可约可容许复平滑表示。有最小的非负整数 \(c(\pi)\)，使 \(V^{K_1(\mathfrak p^{c(\pi)})}\ne0\)，而且
+ \[
+   \dim V^{K_1(\mathfrak p^m)}=m-c(\pi)+1\qquad(m\ge c(\pi)).
+ \]
+ 在 \(m=c(\pi)\) 时，不变空间恰是一条直线，其中的非零向量称为\term[jubuxinxiangliang]{局部新向量}[local newvector]；整数 \(c(\pi)\) 称为\term[biaoshidedaozizhishu]{表示的导子指数}[conductor exponent of a representation]，理想 \(\mathfrak p^{c(\pi)}\) 称为导子。
+\end{theoremdefinition}
+这个定理由 Casselman 证明。\footnote{威廉·艾伦·卡塞尔曼（William Allen Casselman，1941 年生）建立了 \(\mathrm{GL}_2\) 局部新向量的存在与唯一性定理。}此处采用 Schmidt 作者稿中的表述，该文 \(K_2(m)\) 正是这里的 \(K_1(\mathfrak p^m)\)\cite[式~(1)、定理~1.2.1，第~2、7--8~页]{Schmidt-Local-Newforms}。取导子理想为 \(\mathcal O\) 的加法特征时，\secref{n2:sec:2804} 的局部 \(\varepsilon\) 因子满足
+\[
+ \varepsilon(s,\pi,\psi)=
+ \varepsilon(1/2,\pi,\psi)\,q^{-c(\pi)(s-1/2)} .
+\]
+这正是同一定理式~(19) 在该特征下的写法。
+
+\ProseParagraphBreak
+
+具体求 \(c(\pi)\) 时，可先求诱导特征的导子指数。若 \(\chi\) 在 \(\mathcal O^\times\) 上平凡，置 \(c(\chi)=0\)；否则令 \(c(\chi)\) 为使 \(\chi\) 在 \(1+\mathfrak p^m\) 上平凡的最小 \(m\ge1\)。不可约主系列有 \(c(I(\chi_1,\chi_2))=c(\chi_1)+c(\chi_2)\)。对 \((\chi\circ\det)\otimes\mathrm{St}\)，无分歧 \(\chi\) 给出导子指数 \(1\)，有分歧 \(\chi\) 给出 \(2c(\chi)\)；这些公式见\cite[第~8~页导子表及命题~2.1.2]{Schmidt-Local-Newforms}。例如在 \(\mathbb Q_5\) 上，取单位群模 \(5\) 的非平凡二次特征 \(\chi\)，令 \(\chi(5)=1\)。则 \(I(1,\chi)\) 不可约，导子指数为一。用同一个 \(\chi\) 扭曲 Steinberg 表示，则首次有不变向量是在 \(K_1(25\mathbb Z_5)\)。
+
+\begin{example}\label{n2:exm:2805:level-two}
+ 再看\cref{n2:prop:2805:binary}。由证明中 \(\ell=1\) 的支撑计算，右 \(K(1)\) 不变的函数只支撑在 \(J\) 上，因而是 \(f_0\) 的倍数。但 \(n(1)\in K_1(2\mathbb Z_2)\) 在 \(f_0\) 上作用为负一，所以这一层没有不变向量。令 \(h=\operatorname{diag}(1/2,1)\)。对 \(k\in K_1(4\mathbb Z_2)\)，有
+ \[
+ h^{-1}kh=\begin{pmatrix}a&2b\\c/2&d\end{pmatrix}
+                 \equiv I_2\pmod2 .
+ \]
+ 这里 \(4\mid c\)，且 \(d\) 与行列式均为单位，故 \(a,d\) 都为奇数。于是 \(\pi(k)\pi(h)f_0=\pi(h)\pi(h^{-1}kh)f_0=\pi(h)f_0\)。这就找到了第二层的一个新向量，并证明 \(c(\pi)=2\)。新向量定理还给出 \(\dim V^{K_1(8\mathbb Z_2)}=2\)。
+\end{example}
+
+\subsection{实离散系列的旋转权}
+\label{n2:subsec:2805:04}
+
+在 \(\mathrm{GL}_2(\mathbb R)\) 中，最大紧子群是 \(\mathrm O(2)\)。对 \(r_\theta=\left(\begin{smallmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{smallmatrix}\right)\)，若非零向量 \(v\) 对所有 \(\theta\) 都满足 \(\pi(r_\theta)v=e^{im\theta}v\)，就说 \(v\) 的旋转权为 \(m\)。给定酉中心特征，若一个不可约酉表示有一项由 \(\mathrm O(2)\)-有限向量给出的非零矩阵系数，且它的绝对值在模中心的商上平方可积，就称该表示属于\term[lisanxilie]{离散系列}[discrete series]。模去中心有其必要性：酉中心特征沿标量方向只改变相位，不会让系数的绝对值衰减。
+
+\ProseParagraphBreak
+
+如何从模形式的权认出一个旋转权？取整数 \(k\ge2\)，对上半平面上的全纯函数 \(f\)，在正行列式分支上写
+\[
+ \Phi_f(g)=\det(g)^{k/2}(ci+d)^{-k}f(gi),\qquad
+ g=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\]
+因 \(r_\theta i=i\)，且 \(r_\theta\) 在 \(i\) 的分母是 \(e^{-i\theta}\)，分母的乘法律给出 \(\Phi_f(gr_\theta)=e^{ik\theta}\Phi_f(g)\)。取标量 \(g=tI_2\)，由于 \(tI_2\) 固定 \(i\)，其变换因子为 \(|t|^k t^{-k}=\operatorname{sgn}(t)^k\)。因此这里的归一化使正标量平凡作用，\(-I_2=r_\pi\) 则作用为 \((-1)^k\)。
+
+\ProseParagraphBreak
+
+为了看出这个提升怎样产生矩阵系数，对 \(k\ge2\) 考察带权空间 \(L^2(\mathbb H,y^{k-2}\,\mathrm dx\,\mathrm dy)\) 中的全纯函数。它们组成闭子空间。事实上，给定紧集 \(E\subset\mathbb H\)，以 \(E\) 中各点为心，取半径相同的小圆盘，使权函数在这些圆盘上有共同的正下界。由平均值公式和 Cauchy--Schwarz 不等式，有 \(\sup_E|f|\le C_E\|f\|\)，其中 \(\|f\|\) 是带权 \(L^2\) 范数。于是带权范数下的全纯 Cauchy 列在每个紧集上一致收敛，极限仍全纯。
+
+\ProseParagraphBreak
+
+对 \(g\in\mathrm{SL}_2(\mathbb R)\)，置 \((f|_kg)(z)=(cz+d)^{-k}f(gz)\)，令 \(\pi(g)f=f|_kg^{-1}\)。由 \(\Im(gz)=y/|cz+d|^2\) 和 \(\mathrm d(gz)=(cz+d)^{-2}\mathrm dz\)，换元即知这个作用保持整个带权空间的范数。对于紧支撑连续函数，当 \(g\) 趋于单位元时，\(\pi(g)f\) 的支撑落在同一个紧集上，且 \(\pi(g)f\) 一致趋于 \(f\)，因而也依范数收敛。由这类函数的稠密性及作用的保范性，所有向量的轨道都连续。限制到全纯函数的闭子空间，就得到了酉表示。
+
+\ProseParagraphBreak
+
+令 \(v(z)=(2i/(z+i))^k\)，故 \(v(i)=1\)。变换 \(u=(z-i)/(z+i)\) 把上半平面送到单位圆盘，并把 \(f\) 换成 \(A_f(u)=(1-u)^{-k}f(i(1+u)/(1-u))\)。直接代入 \(y=(1-|u|^2)/|1-u|^2\) 和面积变换因子 \(4/|1-u|^4\)，可见内积在圆盘上使用径向权 \(4(1-|u|^2)^{k-2}\)。因为 \(A_v=1\)，沿各同心圆取全纯函数 \(A_f\) 的平均值都是 \(A_f(0)=f(i)\)，再沿半径积分便得 \(\langle f,v\rangle=f(i)\|v\|^2\)；这里取内积对第一变量线性。因此
+\[
+ \Phi_v(g)=(v|_kg)(i)
+    =\frac{\langle \pi(g^{-1})v,v\rangle}{\|v\|^2}
+    =\frac{\overline{\langle \pi(g)v,v\rangle}}{\|v\|^2}.
+\]
+因 \(r_\theta z+i=e^{-i\theta}(z+i)/(cz+d)\)，有 \(v|_k r_\theta=e^{ik\theta}v\)。所以按这里 \(g\mapsto f|_k g^{-1}\) 的作用，向量 \(v\) 的权是 \(-k\)；上面的提升函数在右平移下的权则是 \(k\)。式中的复共轭正将两个符号互换，两者的平方积分相同。在 \(\mathrm{SL}_2(\mathbb R)\) 中写
+\(g=n(x)\operatorname{diag}(\sqrt y,1/\sqrt y)r_\theta\)，其中 \(y>0\)。于是 \(gi=x+iy\)，而 \(|ci+d|=y^{-1/2}\)。取 Haar 测度 \((\mathrm dx\,\mathrm dy/y^2)\,\mathrm d\theta/(2\pi)\)，其中第一因子是双曲面积，第二因子是旋转群上的概率测度。正行列式矩阵总可以除以正标量化为行列式一的矩阵，再模去 \(\{\pm I_2\}\) 就得到模中心的商。这个有限商不影响收敛性。将 \(\Phi_v\) 的模平方对旋转变量积分，再除以 \(4^k\)，余下的积分为
+\[
+ \int_0^\infty\int_{\mathbb R}
+    \frac{y^{k-2}\,\mathrm dx\,\mathrm dy}{(x^2+(y+1)^2)^k}
+  = C_k\int_0^\infty y^{k-2}(1+y)^{1-2k}\,\mathrm dy .
+\]
+在内层令 \(x=(1+y)u\)，即可提出常数 \(C_k=\int_{\mathbb R}(1+u^2)^{-k}\,\mathrm du\)。还可以在这个二重积分中代入 \(k=1\) 检验收敛的端点。对整数 \(k\ge1\)，\(C_k\) 有限，无穷远处的被积函数与 \(y^{-k-1}\) 同阶；零点附近与 \(y^{k-2}\) 同阶，因此恰在 \(k>1\) 时收敛。在 \(k=1\) 时，\(v\) 已不属于上述带权 Hilbert 空间。分类中对应于权一的表示称为离散系列的极限。
+
+\ProseParagraphBreak
+
+实离散系列的分类给出这个计算在整个表示中的位置。正标量平凡作用时，记最低正权为 \(k\) 的 \(\mathrm{GL}_2(\mathbb R)\) 离散系列为 \(D_k\)。其在旋转群上的权为
+\(\pm k,\ \pm(k+2),\ \pm(k+4),\ldots\)，各重数为一。这里用的是 Buzzard 所列的旋转权分类\cite[第~4、8~节，第~9、13~页]{Buzzard-Local-Langlands-Real}。该文的 \(\sigma_k\) 在中心方向的无穷小作用为 \(2-k\)，即正标量 \(uI_2\) 作用为 \(u^{2-k}\)。因 \(\det(uI_2)=u^2\)，以 \(|\det|^{(k-2)/2}\) 扭曲 \(\sigma_k\) 就得到这里的 \(D_k\)。
+
+\ProseParagraphBreak
+
+限制到正行列式子群后，正、负权列分别成为两个分量。按上面的右平移约定，权 \(k\) 全纯尖点形式的提升在实位置属于正权分量。行列式为负的反射将 \(r_\theta\) 共轭为 \(r_{-\theta}\)，在全群中便互换这两个分量。将 \(D_k\) 乘以 \(|\det|^{it}\)（\(t\in\mathbb R\)），旋转权保持不变，正标量 \(uI_2\) 的作用却变为 \(u^{2it}\)。因此比较实位置时，还要约定正标量如何作用。例如，权十二的全纯形式 \(\Delta\) 按上述公式提升后，右旋转权为 \(12\)，其归一化的实离散系列含有 \(12,14,16,\ldots\) 和相反的权。
+
+\subsection{二面体超尖表示}
+\label{n2:subsec:2805:05}
+
+对非 Archimedes 局部域，还可以由二次扩张的乘法特征辨认一大类超尖表示。设 \(F\) 为特征零的非 Archimedes 局部域，\(E/F\) 为二次扩张，\(\sigma\) 为其非平凡自同构。取 \(E^\times\) 的平滑特征 \(\xi\)，要求 \(\xi\ne\xi\circ\sigma\)。这种特征称为正则特征。由于 \(\xi(x)/\xi(\sigma x)=\xi(x/\sigma x)\)，正则性恰好要求 \(\xi\) 在范数一群上的限制非平凡。事实上，范数为一的元素 \(u\ne-1\) 满足 \(u=(1+u)/(1+\sigma u)\)；若 \(u=-1\)，取任一非零的迹零元 \(x\)，也有 \(x/\sigma x=-1\)。
+
+\ProseParagraphBreak
+
+由二次扩张构造的二面体超尖表示 \(\pi_\xi\) 及其导子定理，见\cite[第~1.2~节式~(13)--(18)、定理~2.3.2]{Schmidt-Local-Newforms}。其中心特征是 \(\chi_{E/F}\cdot \xi|_{F^\times}\)，其中 \(\chi_{E/F}\) 是范数子群对应的二次特征。若 \(f(E/F)\) 表示剩余次数，\(d(E/F)\) 表示判别式理想在 \(F\) 中的赋值，则
+\[
+ c(\pi_\xi)= f(E/F)c(\xi)+d(E/F).
+\]
+例如取 \(F=\mathbb Q_3\) 的无分歧二次扩张，以模极大理想约化将 \(\mathbb F_9^\times\) 的一个八阶特征提升到 \(\mathcal O_E^\times\)，再令 \(\xi(3)=1\)。非平凡自同构在剩余域上取三次幂，故 \(\xi\circ\sigma=\xi^3\ne\xi\)。这里 \(c(\xi)=1,\ f(E/F)=2,\ d(E/F)=0\)，相应超尖表示的导子指数为二。当剩余特征为奇数时，每个超尖表示都可用这种正则特征构造；在剩余特征为二时，二面体构造给出的只是其中一族\cite[第~1.2~节，第~6--7~页]{Schmidt-Local-Newforms}。不论采用哪种构造，局部新向量定理都用同一族 \(K_1(\mathfrak p^m)\) 测出它首次出现的层。

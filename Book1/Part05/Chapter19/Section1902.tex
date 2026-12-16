@@ -1,0 +1,98 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 19.2 S-单位与 idèle 类的上同调
+% 纲要位置：数论计划纲要.md，第 947 行。
+
+\section{S-单位与 idèle 类的上同调}
+\label{n1:sec:1902}
+
+\hyperref[n1:sec:1901]{上一节}按底域的位置计算了 idèle 群的上同调。求 idèle 类群的上同调时，还要除去主 idèle 的影响。若能为每个 idèle 类选一个只在固定有限集内可能有非零赋值的代表，就可以用同一个 \(S_L\)-单位群描述这些代表之间的差别。
+
+\ProseParagraphBreak
+
+在 \(\mathbb I_L\) 中，只在有限位置 \(\mathfrak q\) 放一个统一化元，其余位置取 \(1\)，这个 idèle 对应的分式理想就是 \(\mathfrak q\)。若想除以一个主 idèle，使所得 idèle 在所有有限位置都是单位，就要求 \(\mathfrak q\) 本身是主理想。若允许在预先选好的几个位置保留赋值，则只需在普通理想类群中用这些位置的素理想类来表示 \([\mathfrak q]\)。这些素理想类一旦生成整个类群，每个 idèle 类都能选到在其余有限位置都是单位的代表。
+
+% 纲要位置：数论计划纲要.md，第 949 行。
+\subsection{放大 S 以控制类群}
+\label{n1:subsec:1902:01}
+
+仍设 \(L/K\) 是有限 Galois 数域扩张。从 \(K\) 的位置中取一个有限集 \(S\)，包含所有无限位置及分歧位置。\(S_L\) 是 \(L\) 中位于 \(S\) 上方的全部位置。设
+\[
+	E_{L,S}=\{a\in L^\times:w(a)=0\text{ 对每个有限位置 }w\notin S_L\}.
+\]
+这是 \(L\) 的 \(S_L\)-单位群。无限位置加入 \(S_L\) 只是为了统一记号，这里的整性条件仍只在有限位置提出。
+
+\ProseParagraphBreak
+
+记 \(\operatorname{Cl}_{S_L}(L)\) 为局部化整数环的类群，它由普通理想类群模去 \(S_L\) 中有限素理想所生成的子群得到，见\cref{n1:thm:s-unit-exact}。由\cref{n1:thm:class-number-finite}，可选有限多个整理想生成类群。分解这些代表理想，将所得素因子限制到 \(K\)，把这些底域位置加入 \(S\)，便有
+\begin{equation}\label{n1:eq:s-set-kills-class-group}
+	\operatorname{Cl}_{S_L}(L)=1 .
+\end{equation}
+同时加入每个底域位置的全部延拓，保证 \(S_L\) 在 \(G\) 的作用下稳定。
+
+\begin{example}\label{n1:exm:enlarge-s-minus-five}
+	取 \(L=\mathbb Q(\sqrt{-5})\)、\(K=\mathbb Q\)。由\cref{n1:exm:class-number-minus-twenty}，\(L\) 的类群由 \(\mathfrak p=(2,1+\sqrt{-5})\) 的类生成。由于 \(2\) 在 \(L\) 中分歧，按本节约定，\(S\) 一开始就含 \(2\)。这已足以使局部化后的类群平凡。事实上，若 \(\mathfrak q\) 与 \(\mathfrak p\) 同类，则有 \(\mathfrak q\mathfrak p^{-1}=(a)\)。在 \(\mathfrak p\) 以外的所有有限位置，\(a\) 的赋值都与 \(\mathfrak q\) 的赋值一致。虽然 \(\mathfrak q\) 在整数环中非主，只要允许在 \(\mathfrak p\) 处有分母，它就由 \(a\) 生成。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 950 行。
+\subsection{单位、主 idèle 和 idèle 类正合列}
+\label{n1:subsec:1902:02}
+
+\begin{proposition}\label{n1:prop:s-ideles-to-classes}
+	设 \(L/K\) 为有限 Galois 数域扩张，\(S_L\) 是 \(S\) 上方的全部位置，包含所有无限位置，且满足式~\eqref{n1:eq:s-set-kills-class-group}。则有 \(G\)-模正合列
+	\begin{equation}\label{n1:eq:s-idele-class-sequence}
+		1\longrightarrow E_{L,S}\longrightarrow\mathbb I_{L,S}
+		 \longrightarrow C_L\longrightarrow1 .
+	\end{equation}
+	对任一子群 \(H\subseteq G\)、不动域 \(E=L^H\)，自然嵌入给出 \(C_E\simeq C_L^H\)。
+\end{proposition}
+\begin{proof}
+	对 \(x\in\mathbb I_L\)，以 \(w(x_w)\)（\(w\notin S_L\)）为指数形成分式理想。因局部化类群平凡，存在 \(a\in L^\times\)，使 \(w(a)=w(x_w)\) 对一切 \(w\notin S_L\) 成立。于是 \(x/a\in\mathbb I_{L,S}\)，证明了满射。该映射的核就是 \(\mathbb I_{L,S}\cap L^\times=E_{L,S}\)。
+
+	为求不变元，改用完整的正合列 \(1\to L^\times\to\mathbb I_L\to C_L\to1\)。在 \(E\) 的每个位置 \(u\) 上方，一个 \(H\)-不变元组由选定的 \(w\mid u\) 处的分量决定，因为 \(x_{hw}=hx_w\)。该分量须由 \(H\cap D_w=\operatorname{Gal}(L_w/E_u)\) 固定，故属于 \(E_u^\times\)。单位条件也能从 \(L_w\) 降到 \(E_u\)，于是 \(\mathbb I_L^H=\mathbb I_E\)。又由\cref{n1:thm:hilbert-ninety}有 \(H^1(H,L^\times)=0\)。取不变元的正合列现在给出 \(C_L^H=\mathbb I_E/E^\times=C_E\)。
+\end{proof}
+
+若 \(E=K\)，在上述辨认下，\(G\) 的群范数 \(\prod_{g\in G}gx\) 就是 idèle 范数。确实，在一个 \(w\mid v\) 处读取分量，对每个 \(w'\mid v\) 选 \(g_0\in G\) 使 \(g_0w'=w\)，则将 \(w'\) 送到 \(w\) 的群元素组成陪集 \(D_wg_0\)，其贡献恰是 \(N_{L_{w'}/K_v}(x_{w'})\)。将这些陪集的贡献相乘得到式~\eqref{n1:eq:idele-norm-by-place}。取商后，\(C_L\) 的零次 Tate 群就是 \(C_K/N_{L/K}C_L\)。
+
+% 纲要位置：数论计划纲要.md，第 951 行。
+\subsection{Herbrand 商的算术计算}
+\label{n1:subsec:1902:03}
+
+现设 \(G\) 是循环群。当 \(G\)-模 \(A\) 的零次和负一次 Tate 群都有限时，其 Herbrand 商为
+\[
+	h_G(A)=\frac{|\widehat H^0(G,A)|}{|\widehat H^{-1}(G,A)|}.
+\]
+由式~\eqref{n1:eq:s-idele-class-sequence}计算 \(C_L\) 的 Herbrand 商，需要分别求出 \(\mathbb I_{L,S}\) 和 \(E_{L,S}\) 的商。先把 \(\mathbb I_{L,S}\) 按底域的位置分解，分别计算各局部因子的 Herbrand 商。
+
+\begin{proposition}\label{n1:prop:s-idele-herbrand}
+	设 \(L/K\) 是有限循环数域扩张，\(S\) 包含全部无限位置和分歧位置。对每个 \(v\in S\) 选 \(w\mid v\)，记 \(n_v=[L_w:K_v]\)。则
+	\[
+		h_G(\mathbb I_{L,S})=\prod_{v\in S}n_v .
+	\]
+\end{proposition}
+\begin{proof}
+	由\cref{n1:prop:idele-cohomology-local-sum}，有关的 Tate 群是 \(S\) 内各分解群相应群的有限直和。每个 \(D_w\) 循环，\(\widehat H^{-1}(D_w,L_w^\times)=H^1(D_w,L_w^\times)=0\)，其中用了二周期性和 Hilbert 第 90 定理的乘法形式。在有限位置，由\cref{n1:thm:cyclic-local-norm-index}，\(\widehat H^0(D_w,L_w^\times)\) 的阶是 \(n_v\)。在无限位置，唯一可能非平凡的扩张为 \(\mathbb C/\mathbb R\)，范数像是正半轴，指数为 \(2\)，仍等于 \(n_v\)。取群阶的乘积即得所求。
+\end{proof}
+
+为计算单位一侧，引入自由交换群 \(Y_S=\bigoplus_{w\in S_L}\mathbb Z[w]\)，其基由 \(G\) 置换。记 \(X_S=\ker(Y_S\to\mathbb Z)\)，其中每个 \([w]\) 都映为 \(1\)。下面的对数映射把 \(S_L\)-单位的自由部分同 \(X_S\) 联系起来。
+
+\begin{lemma}\label{n1:lem:s-unit-log-representation}
+	对任意有限 Galois 数域扩张 \(L/K\)，若 \(S\) 包含全部无限位置，则有 \(\mathbb Q[G]\)-模同构
+	\[
+		E_{L,S}\otimes_{\mathbb Z}\mathbb Q\simeq X_S\otimes_{\mathbb Z}\mathbb Q .
+	\]
+\end{lemma}
+\begin{proof}
+	先在 \(E_{L,S}\) 上作对数映射 \(a\mapsto(\log\lVert a\rVert_w)_{w\in S_L}\)。由乘积公式，各坐标和为零；规范化的模随 \(G\) 的位置置换相互对应，所以映射等变。有限位置的坐标为 \(-w(a)\log|\kappa(w)|\)。由\cref{n1:thm:s-unit-exact}，有限位置的赋值向量在相应整数格中具有有限指数，因为该赋值映射的余核嵌入有限的普通理想类群。各坐标分别乘以非零常数 \(-\log|\kappa(w)|\)，故所得对数向量在有限位置的投影张成整个有限位置坐标空间。有限位置的赋值都为零时便得到普通单位。由\cref{n1:thm:dirichlet-unit}，其无限位置的对数张成无限位置坐标和为零的超平面。合起来便张成 \(X_S\otimes\mathbb R\)。核中的元素在所有有限位置都是单位，在所有无限位置的模都是 \(1\)，故核恰是单位根。将对数映射延拓为实线性映射。由\cref{n1:cor:s-unit-rank}，定义域 \(E_{L,S}\otimes_{\mathbb Z}\mathbb R\) 的维数也是 \(|S_L|-1\)，所得实线性等变映射是同构。
+
+	还须从实数降回有理数。对两个有理表示取有理基，等变线性映射的矩阵满足系数在 \(\mathbb Q\) 中的齐次线性方程组。对方程组消元可知，实解空间由有理解空间的一组基张成。在该基下，矩阵的行列式是基系数的一个有理多项式；上面的实同构说明它不恒为零。由于有理数在实数中稠密，可选有理系数使行列式不为零，这就给出了所需的有理同构。若两个空间均为零，结论直接成立。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 952 行。
+\subsection{Archimedes 位置的对数坐标}
+\label{n1:subsec:1902:04}
+
+上引理的对数坐标在实处取 \(\log|a|\)，在复处取 \(2\log|a|\)；每一对共轭复嵌入只给一个位置。例如当 \(v\) 从实变复时，对 \(b\in\mathbb R^\times\)，扩张后的坐标是 \(2\log|b|\)。但 \(Y_S\) 中 \(v\) 上方有多少个基向量仍按位置来数，每个基向量的稳定子此时有两个元素。正是这个稳定子给\cref{n1:prop:s-idele-herbrand}提供因子 \(2\)。
+
+\begin{example}\label{n1:exm:gaussian-s-units-herbrand}
+	取 \(L=\mathbb Q(i),\,K=\mathbb Q,\,S=\{2,\infty\}\)。\(2\) 上方只有 \((1+i)\)，实位置上方只有一个复位置，两者的稳定子都是二阶群，所以 \(h_G(\mathbb I_{L,S})=4\)。另一方面，由 Gauss 整数的唯一分解，\(S_L\)-单位只允许素元 \(1+i\) 的指数不为零，所以都形如 \(i^j(1+i)^k\)（\(j,k\in\mathbb Z\)）。复共轭将 \(1+i\) 送到 \(1-i=-i(1+i)\)，故模去单位根后在自由循环群上作用平凡。有限单位根群的 Herbrand 商为 \(1\)，平凡作用的 \(\mathbb Z\) 的商为 \(2\)；由\cref{n1:prop:herbrand-quotient-multiplicative}得到 \(h_G(E_{L,S})=2\)。Gauss 整数环是主理想整环，故式~\eqref{n1:eq:s-idele-class-sequence}在此适用，给出 \(h_G(C_L)=4/2=2\)。
+\end{example}

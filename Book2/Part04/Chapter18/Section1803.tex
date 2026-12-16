@@ -1,0 +1,101 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2007 至 2012 行。
+
+\section{奇异积分与实密度}
+\label{n2:sec:1803}
+
+将表示 \(N\) 的各个整数坐标除以 \(P=N^{1/k}\)，所得点在单位立方体内，而且各坐标的 \(k\) 次幂之和为 \(1\)。在连续空间中，满足这一等式的点落在一张曲面上。为了给这张曲面附近的点计量体积，可以先把右端从 \(1\) 放宽到区间 \((1-\eta,1+\eta)\)，再用所得的薄层体积除以 \(2\eta\)。下面用 Fourier 反演说明，当 \(s>k\) 时，这个商的极限就是把主弧的频率积分延伸到整条实线后所得的值。
+
+\subsection{主弧积分的缩放}
+\label{n2:subsec:1803:01}
+
+令 \(P=N^{1/k}\)、\(e(t)=\exp(2\pi i t)\)，并置
+\[
+   v(t)=\int_0^1 e(tu^k)\,\mathrm du,\qquad
+   \Phi(\mathbf u)=u_1^k+\cdots+u_s^k .
+\]
+在主弧的连续近似中，令 \(x=Pu,\ t=P^k\beta\)，就有
+\[
+ \int_0^P e(\beta x^k)\,\mathrm dx=P v(t),\qquad
+ e(-N\beta)=e(-t),\qquad \mathrm d\beta=P^{-k}\,\mathrm dt .
+\]
+因此 \(s\) 个变量各带来一个 \(P\)，频率换元带来 \(P^{-k}\)，合起来是 \(P^{s-k}\)。接下来要把截断的频率积分延到整条实线。为了随后计算不同水平值附近的薄层，把右端的 \(1\) 暂换成 \(y\)。当 \(s>k\) 时，所得\term[qiyijifen]{奇异积分}[singular integral]为
+\[
+  h_s(y)=\int_{\mathbb R}v(t)^s e(-ty)\,\mathrm dt,\qquad
+  \mathfrak J_{k,s}=h_s(1).
+\]
+为估计延长积分区间所引入的误差，先看 \(|t|\) 很大时 \(v(t)\) 衰减得多快。
+
+\subsection{奇异积分的收敛}
+\label{n2:subsec:1803:02}
+
+\begin{lemma}\label{n2:lem:waring-real-tail}
+ 对整数 \(k\ge2\)，有 \(|v(t)|\ll_k (1+|t|)^{-1/k}\)。因此当 \(s>k\) 时，\(h_s(y)\) 绝对收敛，并且关于 \(y\) 连续。对 \(Q\ge1\)，一致地有
+ \begin{equation}\label{n2:eq:waring-singular-integral-tail}
+    \left|h_s(y)-\int_{-Q}^{Q}v(t)^s e(-ty)\,\mathrm dt\right|
+                \ll_{k,s}Q^{1-s/k}.
+ \end{equation}
+\end{lemma}
+\begin{proof}
+ 当 \(|t|\le1\) 时用 \(|v(t)|\le1\)。若 \(T=|t|\ge1\)，置 \(a=1/k\)、\(\epsilon=t/T\)。换元 \(z=Tu^k\) 得
+ \[
+     v(t)=aT^{-a}\int_0^T e(\epsilon z)z^{a-1}\,\mathrm dz .
+ \]
+ 零到一的部分绝对值至多为 \(1/a\)。在 \([1,T]\) 上分部积分，两个端点项的模分别为 \(1/(2\pi)\) 和 \(T^{a-1}/(2\pi)\le1/(2\pi)\)，余下积分的绝对值至多为
+ \((1-a)(2\pi)^{-1}\int_1^T z^{a-2}\,\mathrm dz\le(2\pi)^{-1}\)。
+ 因此 \(\int_0^T e(\epsilon z)z^{a-1}\,\mathrm dz\) 的模有与 \(T\) 无关的上界。取 \(s\) 次幂，在 \(|t|>Q\) 上积分即得尾项；连续性由控制收敛定理得到。
+\end{proof}
+
+\subsection{非奇异实解的正贡献}
+\label{n2:subsec:1803:03}
+
+以下设 \(s>k\)，此时 \(v^s\) 在实线上可积。为求 \(\Phi\) 的值落在一个小区间时相应点集的体积，先在单位立方体内对 \(\Phi\) 的函数作积分。对任意实光滑紧支函数 \(\psi\)，用\cref{n2:thm:schwartz-inversion}的 Fourier 反演，并逐坐标积分，得到
+\[
+ \int_{[0,1]^s}\psi(\Phi(\mathbf u))\,\mathrm d\mathbf u
+ =\int_{\mathbb R}\widehat\psi(t)v(t)^s\,\mathrm dt
+ =\int_{\mathbb R}\psi(y)h_s(y)\,\mathrm dy .
+\]
+这里 \(\widehat\psi(t)=\int_{\mathbb R}\psi(y)e(-ty)\,\mathrm dy\)。第一次换序用 \(\widehat\psi\) 的迅速衰减，第二次用 \(s>k\) 时 \(v^s\) 的可积性。因 \(v(-t)=\overline{v(t)}\)，\(h_s\) 是实函数。将上式用到开区间的示性函数，就能求出薄层体积的极限
+\begin{equation}\label{n2:eq:waring-real-shell}
+  h_s(y)=\lim_{\eta\downarrow0}\frac1{2\eta}
+       \operatorname{vol}\{\mathbf u\in[0,1]^s:
+                                      |\Phi(\mathbf u)-y|<\eta\}.
+\end{equation}
+具体地，在 \((y-\eta,y+\eta)\) 内取一列光滑紧支函数，值在 \(0\) 和 \(1\) 之间，第 \(n\) 个函数在离两端至少 \(1/n\) 的区间上恒为 \(1\)。它们逐点趋于该开区间的示性函数。在等式两边用控制收敛定理，得到薄层的体积等于 \(\int_{y-\eta}^{y+\eta}h_s(v)\,\mathrm dv\)。再除以 \(2\eta\)，用 \(h_s\) 的连续性取极限，即得式~\eqref{n2:eq:waring-real-shell}，因而 \(h_s(y)\ge0\)。
+
+\ProseParagraphBreak
+
+设 \(\Phi(\mathbf u_0)=y_0\)，其中 \(\mathbf u_0\) 在立方体内部，且 \(\partial\Phi/\partial u_s\) 在该点非零。保留前 \(s-1\) 个坐标，把最后一个改成 \(y=\Phi(\mathbf u)\)。变换的 Jacobian 行列式就是 \(\partial\Phi/\partial u_s\)，由逆函数定理，这些坐标在 \(\mathbf u_0\) 附近有效。
+
+\ProseParagraphBreak
+
+在新坐标的像中取一个闭盒 \(B'\times[y_0-\delta,y_0+\delta]\)，使盒子仍在像的内部，且 \(B'\) 有正的 \((s-1)\) 维体积。盒子在这个局部逆映射下的像是紧集，可取 \(M>0\) 使 \(|\partial\Phi/\partial u_s|\le M\) 在该紧集上成立。换元时，原体积等于在新坐标中积分 \(1/|\partial\Phi/\partial u_s|\)，故至少为新坐标下体积的 \(1/M\)。当 \(0<\eta<\delta\) 时，只计该盒中 \(y_0-\eta<y<y_0+\eta\) 的部分，已得薄层体积的下界 \(2\eta\operatorname{vol}(B')/M\)。除以厚度再取极限，便有 \(h_s(y_0)>0\)。当 \(y_0=1\) 时，可以取各坐标为 \(s^{-1/k}\)，此时点在立方体内部且相关偏导数非零。
+
+\subsection{正幂和的实密度}
+\label{n2:subsec:1803:04}
+
+\begin{proposition}\label{n2:prop:waring-real-density}
+ 设 \(k\ge2\)、\(s>k\)。对单位立方体 \([0,1]^s\) 和相位 \(e(t)=\exp(2\pi i t)\)，有
+ \[
+      \mathfrak J_{k,s}
+       =\frac{\Gamma(1+1/k)^s}{\Gamma(s/k)} .
+ \]
+\end{proposition}
+\begin{proof}
+ 在整个非负象限上，记 \(V(y)=\operatorname{vol}\{\mathbf u\ge0:\Phi(\mathbf u)\le y\}\)。对 \(y>0\) 作伸缩可得 \(V(y)=y^{s/k}V(1)\)。用 \(\exp(-\Phi(\mathbf u))=\int_{\Phi(\mathbf u)}^\infty e^{-z}\,\mathrm dz\) 将非负积分换序，得到
+ \[
+ \left(\int_0^\infty e^{-u^k}\,\mathrm du\right)^s
+       =\int_0^\infty e^{-z}V(z)\,\mathrm dz
+       =V(1)\Gamma(1+s/k).
+ \]
+括号内令 \(w=u^k\)，得到 \(\Gamma(1/k)/k=\Gamma(1+1/k)\)。当 \(0<y<1\) 时，满足 \(\Phi(\mathbf u)\le y\) 的非负坐标自动都小于 \(1\)，所以 \(V(y)\) 同时是单位立方体中幂和至多为 \(y\) 的体积。由连续密度的积分公式，对 \(y\) 求导得 \(h_s(y)=(s/k)y^{s/k-1}V(1)\)。这个计算只用到 \(y<1\) 的薄层。令 \(y\) 从左趋于 \(1\)，用 \(h_s\) 的连续性和 \(\Gamma(1+s/k)=(s/k)\Gamma(s/k)\)，便得所求。
+\end{proof}
+
+\begin{example}\label{n2:exm:waring-five-squares-real}
+ 取 \(k=2,\ s=5\)。五个正平方表示 \(N\) 的实密度因子为
+ \[
+   \frac{\Gamma(3/2)^5}{\Gamma(5/2)}
+      =\frac{(\sqrt\pi/2)^5}{3\sqrt\pi/4}=\frac{\pi^2}{24}.
+ \]
+ 将它与奇异级数相乘，便得到主项中 \(P^3=N^{3/2}\) 的系数。若改在 \([-1,1]^5\) 内取变量，平方对变号不变，立方体的三十二个象限给出相同的连续积分，而坐标超平面体积为零，故实因子扩大为原先的 \(32\) 倍。全立方体的实密度因子是 \(32\pi^2/24=4\pi^2/3\)。
+\end{example}

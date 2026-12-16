@@ -1,0 +1,129 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2154 至 2160 行。
+
+\section{素因子个数的均值与方差}
+\label{n2:sec:2202}
+
+取 \(72=2^3\cdot3^2\)。只计不同的素因子时，要数 \(2,3\)，共两个。按重数计时，\(2\) 要数三次，\(3\) 要数两次，恰好对应于能整除 \(72\) 的五个素数幂 \(2,4,8,3,9\)。这样，两种素因子个数都能写成一组整除示性函数之和。展开平方以计算方差时，会遇到两条整除条件的交集。例如，被 \(2\) 和 \(8\) 同时整除只要求被 \(8\) 整除，而被 \(8\) 和 \(9\) 同时整除则要求被 \(72\) 整除。下面按这两种情形逐对求和。
+
+\subsection{可加函数}
+\label{n2:subsec:2202:01}
+
+把正整数分解成 \(n=\prod_p p^{v_p(n)}\)。按\secref{n2:sec:1102}和\secref{n2:sec:1104}的记号，\(\omega(n)\) 只数不同的素因子，\(\Omega(n)\) 则把每个素因子按重数计入，两者在 \(n=1\) 时都取零。对于上面的 \(72\)，再乘 \(2\) 只提高了已有素因子的指数，所以 \(\Omega\) 加一而 \(\omega\) 不变。若改乘 \(5\)，素因子分解多出一个原来没有的素数，两种计数都加一。
+
+\ProseParagraphBreak
+
+设 \(f\) 是复值算术函数，\(f(1)=0\)。若每当 \((m,n)=1\) 时都有 \(f(mn)=f(m)+f(n)\)，就称 \(f\) 为\term[kejiahanshu]{可加函数}[additive function]。在素因子分解中，不同素数的幂两两互素，故
+\[
+       f(n)=\sum_{p\mid n}f\bigl(p^{v_p(n)}\bigr).
+\]
+若可加函数 \(f\) 对每个素数 \(p\) 和每个整数 \(a\ge1\) 都有 \(f(p^a)=f(p)\)，称它为\term[qiangkejiahanshu]{强可加函数}[strongly additive function]，\(\omega\) 就是一个例子。若 \(f(mn)=f(m)+f(n)\) 对任意正整数 \(m,n\) 都成立，称它为\term[wanquankejiahanshu]{完全可加函数}[completely additive function]。此时反复乘以 \(p\) 得 \(f(p^a)=a f(p)\)；反过来，在素因子分解中使用 \(v_p(mn)=v_p(m)+v_p(n)\)，可知满足这个素数幂条件的可加函数也是完全可加的。\(\Omega\) 就属于这一类。
+
+\subsection{整除指标变量}
+\label{n2:subsec:2202:02}
+
+给定正整数 \(d\)，用 \(I_d(n)=\mathbf1_{\{d\mid n\}}\) 表示整除事件的示性函数。记 \(\mathbb P_N,\mathbb E_N\) 为 \(\{1,\ldots,N\}\) 上的均匀概率与期望，则
+\begin{equation}\label{n2:eq:2202:divides}
+ \mathbb E_N I_d=\frac{\lfloor N/d\rfloor}{N},
+ \qquad 0\le \frac1d-\mathbb E_N I_d<\frac1N .
+\end{equation}
+如果 \(v_p(n)=b\)，那么 \(I_{p^a}(n)\) 恰在 \(1\le a\le b\) 时等于一。因此对 \(n\le N\)，有
+\[
+ \omega(n)=\sum_{p\le N}I_p(n),\qquad
+ \Omega(n)=\sum_{p^a\le N,\ a\ge1}I_{p^a}(n).
+\]
+要在一般可加函数中给指数 \(a\) 配上 \(f(p^a)\)，则要辨认 \(v_p(n)\) \emph{恰等于} \(a\) 的情形，可用 \(I_{p^a}(n)-I_{p^{a+1}}(n)\) 作示性函数。对于同一素数 \(p\)，不同指数的这种示性函数不会同时等于一。
+
+\subsection{有限组素数的整除概率}
+\label{n2:subsec:2202:03}
+
+取不同的素数 \(p_1,\ldots,p_r\)。若要求它们都整除 \(n\)，只需对 \(d=p_1\cdots p_r\) 使用式~\eqref{n2:eq:2202:divides}。若还规定另一些素数不得整除 \(n\)，可以先数第一组素数乘积的倍数，再用容斥原理删去其中落入第二组整除条件的数。
+
+\begin{proposition}\label{n2:prop:2202:pattern}
+ 设 \(S,T\) 是互不相交的有限素数集，令 \(D=\prod_{p\in S}p\)（空积取 \(1\)）。则
+ \[
+ \left|\mathbb P_N\bigl(p\mid n\ (p\in S),\ p\nmid n\ (p\in T)\bigr)
+       -\frac1D\prod_{p\in T}(1-1/p)\right|
+       \le \frac{2^{|T|}}N .
+ \]
+\end{proposition}
+\begin{proof}
+ 该事件的示性函数为 \(I_D\prod_{p\in T}(1-I_p)\)。展开乘积，每个子集 \(U\subseteq T\) 对应一项，系数是 \((-1)^{|U|}\)。由于各素数不同，这一项中的整除指标相乘，等于模数为 \(D\prod_{p\in U}p\) 的整除指标。取期望后将每一项中的倍数比例换成相应模数的倒数，误差总计至多为 \(2^{|T|}/N\)。所得各项相加，再用分配律写成乘积，就得到命题中的主项。
+\end{proof}
+
+固定两组素数并让 \(N\) 趋于无穷，联合概率的极限就是相应边缘概率极限的乘积。有限样本也可以直接数。例如，在 \(1,\ldots,25\) 中，\(2\) 的倍数有 \(12\) 个。扣掉同时被 \(3\) 整除的 \(4\) 个 \(6\) 的倍数，所剩的比例是 \(8/25\)，而独立模型给出 \((1/2)(1-1/3)=1/3\)。若 \(N\) 恰为 \(6\) 的倍数，每个模 \(6\) 的剩余类出现同样多次，实际比例也等于 \(1/3\)。
+
+\subsection{素因子计数的两种截断}
+\label{n2:subsec:2202:04}
+
+求 \(\omega\) 的均值时，用 \(1/p\) 代替 \(\lfloor N/p\rfloor/N\)，取整误差合计至多为 \(\pi(N)/N\)。求二阶矩时却要同时考虑两个素数，展开后有 \(\pi(N)^2\) 项，逐项用 \(1/N\) 估计便太粗了。先只保留 \(p\le y\) 的项，记
+\[
+ \omega_y(n)=\sum_{p\le y}I_p(n),\qquad
+ \Omega_y(n)=\sum_{p\le y}v_p(n).
+\]
+若 \(n\le N\) 有 \(k\ge1\) 个按重数计的大于 \(y\) 的素因子，它们的乘积大于 \(y^k\)，又是 \(n\) 的约数。因此对 \(1<y\le N\) 有逐点估计
+\begin{equation}\label{n2:eq:2202:tail}
+ 0\le \omega(n)-\omega_y(n)
+ \le \Omega(n)-\Omega_y(n)\le \frac{\log N}{\log y}.
+\end{equation}
+例如取 \(y=N^{1/3}\)，每个 \(n\le N\) 至多漏掉两个素因子，即使按重数计也一样，因为三个都严格大于 \(N^{1/3}\) 的因子相乘便超过 \(N\)。
+
+\ProseParagraphBreak
+
+也可保留所有素数，只把每个素数至多计一次。例如，若 \(n=2^b\) 且 \(b\ge1\)，两种计数就相差 \(b-1\)。这些有较大差值的整数不多，下面证明差值的均方有与 \(N\) 无关的上界。
+
+\begin{lemma}\label{n2:lem:2202:repeated}
+ 令 \(R(n)=\Omega(n)-\omega(n)\)。存在绝对常数 \(C\)，使每个正整数 \(N\) 都满足 \(\mathbb E_N R^2\le C\)，从而 \(\mathbb E_N R\le\sqrt C\)。
+\end{lemma}
+\begin{proof}
+ 写 \(R=\sum_{p^a\le N,\,a\ge2}I_{p^a}\)，然后展开平方。对底数不同的两项，两个素数幂互素，同时整除的概率至多为 \(1/(p^a q^b)\)。所以它们的总贡献至多为
+ \(\bigl(\sum_p\sum_{a\ge2}p^{-a}\bigr)^2\)，内层和为 \(1/(p(p-1))\)，对 \(p\) 求和收敛。对底数相同的两项，乘积 \(I_{p^a}I_{p^b}\) 等于 \(I_{p^{\max(a,b)}}\)。给定最大指数 \(m\ge2\)，取 \(a=m\) 时可以令 \(b=2,\ldots,m\)，取 \(b=m>a\) 时可以令 \(a=2,\ldots,m-1\)，合计 \(2m-3\) 对。于是同底各项总计至多为
+ \[
+ \sum_p\sum_{m\ge2}\frac{2m-3}{p^m}
+ \le \sum_p\frac1{p^2}\sum_{j\ge0}\frac{2j+1}{2^j}<\infty .
+ \]
+ 最后由 Cauchy--Schwarz 不等式得到一阶矩上界。
+\end{proof}
+
+\subsection{均值与方差的主项}
+\label{n2:subsec:2202:05}
+
+把各个整除事件的概率相加，就得到均值。求方差还要看这些事件的相关性。对底数相同的两项，用较高的素数幂判定是否同时整除。对底数不同的两项，用它们的乘积，还须区分这个乘积是否已经超过 \(N\)。
+
+\begin{proposition}\label{n2:prop:2202:moments}
+ 当整数 \(N\to\infty\) 时，对 \(X=\omega\) 或 \(X=\Omega\)，均有
+ \[
+     \mathbb E_N X=\log\log N+O(1),\qquad
+     \operatorname{Var}_N X=\log\log N+O(1).
+ \]
+\end{proposition}
+\begin{proof}
+ 计算 \(\omega\) 时令 \(\mathcal D\) 为所有素数的集合，计算 \(\Omega\) 时则令 \(\mathcal D\) 为所有正次素数幂组成的集合。以下各和中的 \(d,e\) 均取自所选的 \(\mathcal D\)。先记
+ \(H(t)=\sum_{d\le t,\ d\in\mathcal D}1/d\)。由\cref{n2:prop:pnt-reciprocal-sum}，在第一种情形有 \(H(t)=\log\log t+B_1+O(1/\log t)\)。在第二种情形，可以先加上所有高次素数幂的倒数和，再估计那些大于 \(t\) 的幂。如果 \(p>\sqrt t\)，该素数处的所有高次幂都超过 \(t\)，倒数和至多为 \(2/p^2\)，对这些 \(p\) 相加为 \(O(t^{-1/2})\)。如果 \(p\le\sqrt t\)，就从该素数第一个超过 \(t\) 的幂开始求几何级数，每个素数的贡献小于 \(2/t\)。所以高次素数幂的截断误差为 \(O(t^{-1/2})\)，而 \(H(t)\) 的常数项比第一种情形多出 \(\sum_p\sum_{a\ge2}p^{-a}\)。
+
+ 令 \(m_N=\#\{d\in\mathcal D:d\le N\}\)。由\cref{n2:thm:pnt-chebyshev-bounds}，不超过 \(N\) 的素数有 \(O(N/\log N)\) 个。指数至少为二时，底数至多为 \(\sqrt N\)，指数至多为 \(\log N/\log2\)，所以 \(m_N\ll N/\log N+\sqrt N\log N\ll N/\log N\)。把式~\eqref{n2:eq:2202:divides} 对 \(d\le N\) 相加，便有 \(\mathbb E_N X=H(N)+O(m_N/N)\)，得到均值公式。
+
+ 展开方差 \(\mathbb E_N X^2-(\mathbb E_N X)^2\) 时，第一项要数两条整除条件的交集，第二项则是各单独概率之和的平方。记 \(u_d=\mathbb E_N I_d\)。因为 \(0\le u_d\le1/d\)，先用 \(1/d\) 替换第二项内的 \(u_d\)，均值平方的变化至多为
+ \[
+    H(N)^2-(\mathbb E_N X)^2
+      \le 2H(N)m_N/N=O(1).
+ \]
+ 因而在方差中，可以将每对 \(d,e\le N\) 的贡献写作 \(\mathbb E_N(I_d I_e)-1/(de)\)，只在总和中多出 \(O(1)\) 的误差。
+
+ 先看底数相同的项。对 \(d=e=p\)，所有素数的贡献合计为
+ \(\sum_{p\le N}(1/p-1/p^2)+O(\pi(N)/N)=\log\log N+O(1)\)。
+ 若同底的两项中至少有一项的指数大于一，令它们的指数为 \(a,b\)，则 \(\mathbb E_N(I_{p^a}I_{p^b})\) 和 \(p^{-a-b}\) 均不超过 \(p^{-\max(a,b)}\)。给定 \(m=\max(a,b)\ge2\)，正整数对 \(a,b\) 有 \(2m-1\) 种，故这些项的绝对值之和至多为 \(\sum_p\sum_{m\ge2}(2m-1)p^{-m}=O(1)\)，收敛理由与上一引理相同。
+
+ 再看底数不同的项。若 \(de\le N\)，则 \(I_d I_e=I_{de}\)，每一项的误差至多为 \(1/N\)。乘积 \(de\) 恰有两个不同的素因子，它们的全部幂次分别在 \(d\) 和 \(e\) 中。所以由这个乘积可以恢复因子，至多有交换次序的两种选法。不超过 \(N\) 的乘积最多有 \(N\) 个，因而这部分的总误差至多为 \(2\)。若 \(de>N\)，则 \(I_d I_e=0\)，还需估计这些被减去的倒数乘积之和。
+
+ 当 \(d,e>\sqrt N\) 时，倒数乘积之和不超过 \((H(N)-H(\sqrt N))^2=O(1)\)。其余各对至少有一项不超过 \(\sqrt N\)。若 \(d\le\sqrt N\)，由先前的倒数和公式可得
+ \[
+ \sum_{N/d< e\le N}\frac1e
+   =-\log\left(1-\frac{\log d}{\log N}\right)+O(1/\log N)
+   \ll\frac{1+\log d}{\log N}.
+ \]
+ 这里用到 \(0\le \log d/\log N\le1/2\)，在此范围有 \(-\log(1-u)\le2u\)。将上界乘以 \(1/d\) 再求和，只需用
+ \(\sum_{d\le\sqrt N}(1+\log d)/d\ll\log N\)。其中素数部分的带对数和由\cref{n2:prop:weighted-prime-power-sum}中 \(\sum_{n\le x}\Lambda(n)/n=\log x+O(1)\) 控制；高次幂部分满足
+ \(\sum_p\sum_{a\ge2}a(\log p)/p^a\ll\sum_p(\log p)/p^2<\infty\)。
+ 对 \(e\le\sqrt N\) 交换两指标便得到同样的上界。合并以上各部分，只有 \(d=e=p\) 的项贡献了方差中的 \(\log\log N\)。
+\end{proof}

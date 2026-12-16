@@ -1,0 +1,122 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 31.4 分圆塔中的主猜想
+
+\section{分圆塔中的主猜想}
+\label{n3:sec:3104}
+
+类群的范数逆极限给出一个扭模。在每个高度一素理想处求这个模的长度，便得到特征理想。另一方面，把测度插值得到的 \(p\) 进 \(L\) 函数写成同一个环中的幂级数，它也生成一个主理想。主猜想问的是这两个理想是否相等。对于椭圆曲线，代数侧改用 Selmer 群的对偶，解析侧则要使用按相同局部约定归一化的临界值。
+
+\subsection{分圆域的 Iwasawa 主猜想}
+\label{n3:subsec:3104:01}
+
+设 \(p\ge5\) 为素数，\(K_n=\mathbb Q(\mu_{p^{n+1}})\)，\(K_\infty=\bigcup_{n\ge0}K_n\)。由在单位根上的作用识别
+\[
+ \operatorname{Gal}(K_\infty/\mathbb Q)=\Delta\times\Gamma,\qquad
+ \Delta=\mu_{p-1}(\mathbb Z_p),\qquad \Gamma=1+p\mathbb Z_p .
+\]
+取对应于 \(u=1+p\) 的生成元 \(\gamma\)，以 \(\gamma=1+T\) 将 \(\Lambda=\mathbb Z_p[[\Gamma]]\) 写成幂级数环。范数极限
+\[
+ X_{\mathrm{cl}}=\varprojlim_n\operatorname{Cl}(K_n)[p^\infty]
+\]
+带有理想类上的自然左作用，即 \(\sigma[\mathfrak a]=[\sigma\mathfrak a]\)。这个模在 \(\Lambda\) 上有限生成且为扭模（\cref{n3:prop:iwasawa-class-torsion}）。对 \(\Delta\) 的特征 \(\theta\)，令
+\[
+ e_\theta=\frac{1}{p-1}\sum_{\delta\in\Delta}\theta(\delta)^{-1}\delta,
+ \qquad X_{\mathrm{cl}}^{(\theta)}=e_\theta X_{\mathrm{cl}}.
+\]
+由于 \(\delta e_\theta=\theta(\delta)e_\theta\)，这个直和分量上的作用特征就是 \(\theta\)。
+
+\begin{theorem}[分圆域的 Iwasawa 主猜想]\label{n3:thm:cyclotomic-main-fixed}
+ 设 \(\omega\) 是 Teichmüller 特征，取偶数 \(i\) 满足 \(2\le i\le p-3\)，令 \(\chi=\omega^i\)。存在唯一的 \(f_\chi(T)\in\mathbb Z_p[[T]]\) 满足
+ \[
+            f_\chi(u^s-1)=L_p(s,\chi)\qquad(s\in\mathbb Z_p).
+ \]
+ 在上述自然作用下有
+ \[
+       \operatorname{char}_\Lambda X_{\mathrm{cl}}^{(\omega\chi^{-1})}
+                 =(f_\chi(T)).
+ \]
+\end{theorem}
+这里使用 Mazur--Wiles 已证的\term[Iwasawazhucaixiang]{Iwasawa 主猜想}[Iwasawa main conjecture]，取的是其中导子为 \(p\) 的非平凡偶特征情形，见\cite[第~7~页的分圆域陈述；第~158--159~页，猜想~6.3.1]{Sharifi-Iwasawa}。左边是奇特征 \(\omega^{1-i}\) 的分量。右边的 \(L_p\) 按\secref{n3:sec:3003}的本原导子取值，故 \(s=1-k\) 时，要在 \(T=u^{1-k}-1\) 处代入，并保留式~\eqref{n3:eq:kubota-interpolation}中的 \(p\) 处因子。特别地，所取的 \(\chi\) 已避开 \(L_p(s,1)\) 的极点。
+
+\ProseParagraphBreak
+
+用\hyperref[n3:ch:30]{上章}的测度可以直接构造这个整幂级数。对每个 \(p\) 进单位 \(x\)，主单位部分唯一写成 \(\langle x\rangle=u^{t(x)}\)，其中 \(t(x)\in\mathbb Z_p\)。选取 \(c>1\) 与 \(p\) 互素且 \(\chi(c)\ne1\)，将式~\eqref{n3:eq:kubota-mellin}中的分子、分母分别写成
+\[
+ \int_{\mathbb Z_p^\times}\chi(x)\omega(x)^{-1}(1+T)^{-t(x)}
+       \,\mathrm d\mu_c(x),\qquad
+ \chi(c)\langle c\rangle(1+T)^{-t(c)}-1 .
+\]
+二项式系数 \(\binom{-t(x)}j\) 属于 \(\mathbb Z_p\)，测度 \(\mu_c\) 也取整值，所以逐个系数积分得到整幂级数。分母的常数项模 \(p\) 等于 \(\chi(c)-1\)，非零，因为 \(\mu_{p-1}(\mathbb Z_p)\) 模 \(p\) 约化是单射。故分母在 \(\Lambda\) 中可逆。两式之商代入 \(T=u^s-1\) 就是 \(L_p(s,\chi)\)。若有两个这样的整幂级数，它们之差在互异的点 \(u^{p^n}-1\) 上为零。这些点趋于零，而非零整幂级数在零点附近由其最低次非零项支配，故两级数相等。
+
+\ProseParagraphBreak
+
+对同一个分量还有一种常见的变量。设 \(\mathfrak X\) 为 \(K_\infty\) 上在 \(p\) 以外不分歧的最大交换 pro-\(p\) 扩张的 Galois 群，塔的自同构在其上按共轭作用。在 \(\chi\) 分量上，\(\mathfrak X^{(\chi)}\) 与 \(X_{\mathrm{cl}}^{(\omega\chi^{-1})}\) 先将群作用取逆、再作一次 Tate 扭转所得到的模伪同构\cite[命题~6.3.2]{Sharifi-Iwasawa}。事实上，有限特征由 \(\theta=\omega\chi^{-1}\) 变为 \(\omega\theta^{-1}=\chi\)。在新的作用下，\(\gamma\) 成为原来 \(\gamma^{-1}\) 的 \(u\) 倍。从新变量解出原来的 \(\gamma\)，得到同一个替换 \(\gamma\mapsto u\gamma^{-1}\)，所以新特征理想由 \(g_\chi(T)=f_\chi(u(1+T)^{-1}-1)\) 生成。将 \(T=u^{1-s}-1\) 代入，括号内恰为 \(u^s-1\)，故同一个 \(L_p(s,\chi)\) 等于 \(g_\chi(u^{1-s}-1)\)。
+
+\begin{example}\label{n3:exm:main-five-odd-component}
+ 取 \(p=5,\ \chi=\omega^2\)。\cref{n3:exm:kubota-five-two-branches}给出 \(f_\chi(6^{-1}-1)=1/3\)。因 \(6^{-1}-1\in5\mathbb Z_5\)，这个值模五等于 \(f_\chi(0)\)，所以 \(f_\chi\) 是单位。由定理，\(X_{\mathrm{cl}}^{(\omega^3)}\) 的特征理想是整个环。所以这个分量在每个高度一处的长度都为零。由单变量结构定理，正是没有初等因子的情形，该分量为有限群。
+\end{example}
+
+\subsection{普通椭圆曲线的主猜想}
+\label{n3:subsec:3104:02}
+
+现取奇素数 \(p\) 和在 \(p\) 处有好普通约化的椭圆曲线 \(E/\mathbb Q\)，记其导子为 \(N\)。令 \(\mathbb Q_\infty=K_\infty^\Delta\) 为 \(\mathbb Q\) 的分圆 \(\mathbb Z_p\) 扩张，此处 \(K_\infty=\mathbb Q(\mu_{p^\infty})\)。仍以 \(\Gamma\) 和 \(\Lambda\) 表示这座塔的 Galois 群和群代数。取 \(A=E[p^\infty]\)，在 \(p\) 处以 \(A^-\) 表示好普通约化给出的秩一未分歧商，即由约化映射得到的商。在 \(p\) 上方的素位 \(w\)，要求局部类在 \(H^1(I_w,A^-)\) 中的像为零。在每个有限素位 \(w\nmid p\)，则要求局部类在 \(H^1(I_w,A)\) 中的像为零。这里 \(I_w\) 是相应无限层局部域的惯性群。记满足这些条件的群为 \(\operatorname{Sel}_{\mathrm{ord}}(E/\mathbb Q_\infty)\)。与\secref{n3:sec:3102}中放宽坏素位条件的群相比，这里在每个坏素位也须检验未分歧条件。
+
+\ProseParagraphBreak
+
+令 \(X_E=\operatorname{Sel}_{\mathrm{ord}}(E/\mathbb Q_\infty)^\vee\)，在连续对偶上取 \((\gamma\lambda)(c)=\lambda(\gamma^{-1}c)\)。在解析侧，取 \(E\) 对应的权二新形式 \(f\)，以及 \(X^2-a_p(E)X+p\) 的单位根 \(\alpha\)。在\secref{n3:sec:3004}的模符号构造中，选择正号本征直线上整上同调格的生成元来定周期，所得典范周期只差 \(\mathbb Z_p^\times\) 中的因子。以这个周期给测度归一化，再由 \(x\mapsto\langle x\rangle\) 将其推到 \(\Gamma\)，得 \(\mathcal L_E\in\Lambda\)。若 \(\eta\) 是 \(\Gamma\) 的有限阶特征，则代入 \(\gamma=\eta(\gamma)\) 给出原单位群测度对 \(x\mapsto\eta(\langle x\rangle)\) 的积分，插值的是 \(L(f,\eta^{-1},1)\)。在平凡特征处用\secref{n3:sec:3004}的公式，两个普通因子之积为 \((1-\alpha^{-1})^2\)。
+
+\begin{conjecture}\label{n3:conj:elliptic-main-integral}
+ 在上述好普通分圆扩张中，若 \(E[p]\) 是不可约的 \(G_{\mathbb Q}\) 表示，则 \(X_E\) 是有限生成扭 \(\Lambda\) 模，且
+ \begin{equation}\label{n3:eq:elliptic-ordinary-main}
+              \operatorname{char}_\Lambda X_E=(\mathcal L_E).
+ \end{equation}
+\end{conjecture}
+\begin{theorem}\label{n3:thm:elliptic-ordinary-main-known}
+ 若此外有素数 \(q\ne p\) 满足 \(q\mid N,\ q^2\nmid N\)，且 \(I_q\) 在 \(E[p]\) 上作用非平凡，则\cref{n3:conj:elliptic-main-integral}成立。
+\end{theorem}
+猜想及这一定理分别引自\cite[猜想~2.5.1、定理~2.5.2，第~187--188~页]{Skinner2016Cyclotomic}。这里取权二、系数环 \(\mathbb Z_p\) 以及原文的 \(\Sigma=\{p\}\)，所以保留坏素数处的所有未分歧条件。原文第~179~页在取对偶时用 \(\lambda(\gamma c)\) 定义 \(\gamma\lambda\)。本书在取对偶时用 \(\lambda(\gamma^{-1}c)\)，故代数侧须施行对合 \(\iota(\gamma)=\gamma^{-1}\)。
+
+\ProseParagraphBreak
+
+解析侧作同样的代换。原文式~(2-4-1) 中，若 \(\gamma\mapsto\eta(\gamma)\)，其记号 \(\chi_\phi\) 取 \(\eta^{-1}\)，所以复扭曲取 \(\eta\)。作对合后便得到本书的复扭曲 \(\eta^{-1}\)。对导子为 \(q=p^n>1\) 的 \(\eta\)，因它在 \(\Delta\) 上平凡，\(\eta(-1)=1\)，所以 \(q/\tau(\eta^{-1})=\tau(\eta)\)。这正是本书正号 Gauss 和出现的位置。按原文第~185~页脚注~8 将其复周期乘以 \(-2\pi i\)，便得到本书所用归一化路径积分的周期（两边均允许乘系数环的单位）。所以两边一起作对合后，得到式~\eqref{n3:eq:elliptic-ordinary-main}。
+
+\newpage
+\begin{example}\label{n3:exm:ordinary-main-eleven-three}
+ 取 \(E:y^2+y=x^3-x^2-10x-20\)，\(p=3\)。模二、模三的曲线各有五个点（都计入无穷远点），故 \(a_2=-2,\ a_3=-1\)。曲线的判别式为 \(-11^5\)，所以三是好普通素数。模三表示中，二处的 Frobenius 特征多项式为 \(X^2+2X+2\)，判别式模三为二，在 \(\mathbb F_3\) 中没有平方根。若 \(E[3]\) 有不变直线，这个多项式必有一次因子，由此可知剩余表示不可约。
+
+ 此曲线的 \(c_4=496\) 是 \(11\) 进单位，因而十一处的方程最小且有乘法约化，导子中十一的指数为一。在一个至多二次的未分歧扩张上取 Tate 参数 \(q_E\)，其赋值为五。按\cref{n3:prop:tate-torsion-action}，三阶挠点由 \(\mu_3\) 和 \(q_E^{1/3}\) 的类生成。在最大未分歧扩张中，非零元素的赋值仍为整数，故其中没有 \(q_E^{1/3}\)。惯性作用非平凡。取 \(q=11\) 即满足定理的附加假设，故这条曲线在三进分圆塔上的本原 Selmer 对偶满足式~\eqref{n3:eq:elliptic-ordinary-main}。
+\end{example}
+
+\subsection{一般表示的主猜想}
+\label{n3:subsec:3104:03}
+
+若以秩更高的表示代替 \(T_pE\)，须先确定局部条件与所插值的临界值。举例来说，取 \(p\) 进数域 \(D\) 的整数环 \(\mathcal O\)，设 \(T_0\) 是一个连续 \(G_{\mathbb Q}\) 表示中的稳定 \(\mathcal O\) 格，在有限多个素位以外不分歧。固定一个 \(G_{\mathbb Q_p}\) 稳定直和因子 \(T_0^+\)（此处直和指 \(\mathcal O\) 模）。对普通的临界情形，要求 \(T_0^+\) 的余秩等于复共轭的 \(-1\) 特征空间的维数。令 \(A=T_0\otimes_{\mathcal O}(D/\mathcal O)\)，在 \(p\) 上方的惯性群上取商 \((T_0/T_0^+)\otimes_{\mathcal O}(D/\mathcal O)\) 来检验局部类，在其余有限素位取未分歧条件。由此得到确定的 Selmer 对偶 \(X\)。若此表示具有相应的临界 \(L\) 值，且已按相同格、周期和局部因子构造出非零解析元 \(\mathcal L\in R=\mathcal O[[\Gamma]]\)，一变量的整数系数主猜想才可表为“\(X\) 是有限生成扭 \(R\) 模，且 \(\operatorname{char}_R X=(\mathcal L)\)”。秩条件本身并不构造这个解析元。
+
+\ProseParagraphBreak
+
+另一些表述保留一个上同调类。设所研究的复形 \(C\) 只有 \(H^1(C)\)、\(H^2(C)\) 非零，前者为秩一自由 \(R\) 模，后者为有限生成扭模，且已构造非零类 \(z\in H^1(C)\)。相应的整除问题是比较
+\[
+      \operatorname{char}_R H^2(C)
+           \quad\text{与}\quad
+      \operatorname{char}_R\!\bigl(H^1(C)/Rz\bigr).
+\]
+例如若有一个 \(R\) 线性同构 \(r:H^1(C)\to R\)，且互反律给出 \(r(z)=\mathcal L\)，则 \(r\) 诱导 \(H^1(C)/Rz\simeq R/(\mathcal L)\)，右边便是 \((\mathcal L)\)。若 \(r\) 仅为单射，令 \(b\) 为 \(H^1(C)\) 的基，将 \(z=ab\) 代入便得 \(\mathcal L=a\,r(b)\)。这时右边是 \((a)\)，差了像理想 \((r(b))\)。要同前一表述比较，还须辨认 \(H^2(C)\) 与所选 Selmer 对偶之间的局部项。
+
+\subsection{特征理想的整除}
+\label{n3:subsec:3104:04}
+
+设 \(R=\mathcal O[[T]]\)，\(X\) 为有限生成扭模，写 \(\operatorname{char}_R X=(F)\)，并给定 \(0\ne\mathcal L\in R\)。固定一个不可约元 \(h\)，令 \(v_h\) 表示在离散赋值环 \(R_{(h)}\) 中的赋值，取 \(v_h(h)=1\)。依特征理想的定义，
+\[
+        v_h(F)=\operatorname{length}_{R_{(h)}}X_{(h)}.
+\]
+若能对每个 \(h\) 证明 \(v_h(F)\le v_h(\mathcal L)\)，按素因子分解就有 \(F\mid\mathcal L\)，即 \((\mathcal L)\subseteq\operatorname{char}_R X\)。反过来，若对每个 \(h\) 证明 \(v_h(\mathcal L)\le v_h(F)\)，则 \(\mathcal L\mid F\)，即 \(\operatorname{char}_R X\subseteq(\mathcal L)\)。两个方向都成立时，各素元的指数相等，商 \(F/\mathcal L\) 才是 \(R\) 的单位。例如 \(X=R/(T)\)、\(\mathcal L=pT\)、\(R=\mathbb Z_p[[T]]\) 时，第一个包含在 \((T)\) 处局部化后是等号，在 \((p)\) 处却是严格包含。
+
+\subsection{特征理想的乘积公式}
+\label{n3:subsec:3104:05}
+
+\cref{n3:thm:elliptic-ordinary-main-known}的证明中怎样合并两个方向？具体的算术论证先对曲线与一条二次扭曲建立两个特征理想的乘积公式，同时用上同调类分别证明两个单向包含，见\cite[第~188~页，第~2.5~节末]{Skinner2016Cyclotomic}。最后一步可以直接验证。设相应的非零解析元为 \(L_1,L_2\)，特征理想的生成元为 \(F_1,F_2\)。若已知 \(L_j=F_j a_j\)（\(j=1,2\)），且 \((L_1L_2)=(F_1F_2)\)，则在整环中约去 \(F_1F_2\)，可知 \(a_1a_2\) 是单位。从而每个 \(a_j\) 都是单位，各自的主猜想随即成立。两个单向包含在这里都用到了：它们使每个素元在 \(a_1,a_2\) 中的赋值均非负，所以乘积的赋值为零时，每个赋值都必须为零。
+
+\ProseParagraphBreak
+
+对于新的表示，若目前只得到 \(F\mid\mathcal L\)，仍可读出一些算术信息。凡 \(v_h(\mathcal L)=0\) 的地方，\(X_{(h)}\) 的长度都是零。若 \(v_h(\mathcal L)=1\)，则相同的上界同时容许 \(X_{(h)}=0\) 和长度为一两种情形。要区分这两种可能，还需对 \(X_{(h)}\) 另求下界。\hyperref[n3:sec:3105]{下一节}从一组满足范数关系的上同调类出发，考察这类长度上界怎样产生。
+

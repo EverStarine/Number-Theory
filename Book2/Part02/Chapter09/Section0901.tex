@@ -1,0 +1,142 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 9.1 非平凡零点的计数
+% 纲要位置：数论计划纲要.md，第 1659 行。
+
+\section{非平凡零点的计数}
+\label{n2:sec:0901}
+
+移动积分围道时，即使水平边没有经过 \(\zeta\) 的零点，只要离零点太近，\(\zeta'/\zeta\) 也可能很大。要选出一条与每个零点都隔开一定距离的水平线，先得知道一小段高度内有多少个零点。为此，我们先统计从实轴上方到指定高度的零点数，再取两个高度处计数的差。计数时，函数方程让我们只沿矩形右半部跟踪辐角，就能算出沿整个边界的辐角增量。
+
+% 纲要位置：数论计划纲要.md，第 1661 行。
+\subsection{辐角原理与计数围道}
+\label{n2:subsec:0901:01}
+
+记 \(\zeta\) 的非平凡零点为 \(\rho=\beta+i\gamma\)。对 \(T>0\)，记 \(N(T)\) 为满足 \(0<\gamma\le T\) 的非平凡零点数，每个零点按重数计。\symidx{\(N(T)\)：正虚部不超过 \(T\) 的非平凡零点数}由\cref{n2:thm:zeta-zero-symmetries}，这些点正是整函数
+\[
+ \xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)
+\]
+在同一高度范围内的零点，且 \(\xi(s)=\xi(1-s)\)、\(\xi(\bar s)=\overline{\xi(s)}\)。先取 \(T\) 使直线 \(\Im s=T\) 不经过零点，考虑矩形 \([-1,2]+i[0,T]\)。两条竖边都在临界带外，实轴上也没有 \(\xi\) 的零点，故可以沿边界连续跟踪 \(\xi\) 的辐角。回到起点时，所跟踪的辐角允许与初值相差 \(2\pi\) 的整数倍。若零点的重数为 \(m\)，则 \(\xi'/\xi\) 在该点的留数为 \(m\)。沿矩形的正向边界 \(C\) 积分，\(\xi'/\xi\) 的积分虚部就是辐角总增量，故留数定理给出
+\[
+   \Delta_C\arg\xi=\Im\int_C\frac{\xi'}{\xi}(s)\,\mathrm ds=2\pi N(T).
+\]
+
+\ProseParagraphBreak
+
+记 \(C_T\) 为从 \(2\) 到 \(2+iT\)、再到 \(\tfrac12+iT\) 的有向折线，\(\Delta_{C_T}\arg\) 表示沿它连续跟踪辐角所得的总增量。矩形底边上的 \(\xi\) 为实数且无零点，辐角增量为零。变换 \(s\mapsto1-\bar s\) 把 \(C_T\) 映至左半边的折线，且把 \(\xi\) 的值变为其共轭。共轭使辐角增量变号，而沿矩形正向须反向走完这条像曲线，又变号一次。因此
+\[
+ \pi N(T)=\Delta_{C_T}\arg\xi(s).
+\]
+这里的终点在临界线上。即使矩形内有零点落在临界线左侧，它们也已计入 \(N(T)\)。
+
+% 纲要位置：数论计划纲要.md，第 1662 行。
+\subsection{由 \texorpdfstring{\(\Gamma\)}{\NumberTheoryPdfGamma{}} 因子求计数主项}
+\label{n2:subsec:0901:02}
+
+在单连通的右半平面 \(\Re z>0\) 内，\(\Gamma(z)\) 全纯且无零点。取 \(\log\Gamma(z)\) 的全纯分支，使它在正实轴上为实数。令
+\[
+ \vartheta(T)\coloneqq
+       \Im\log\Gamma\!\left(\tfrac14+\tfrac{iT}{2}\right)
+       -\tfrac T2\log\pi,\qquad
+ S(T)\coloneqq\tfrac1\pi\Delta_{C_T}\arg\zeta(s).
+\]
+定义 \(S(T)\) 时，暂且要求 \(T>0\) 且 \(T\) 不是零点纵标。为计算 \(\xi\) 沿 \(C_T\) 的辐角增量，分别看组成它的各个因子。在 \(C_T\) 的起点，\(\pi^{-s/2}\Gamma(s/2)\) 的对数为实数，所以其辐角增量就是终点处的对数虚部 \(\vartheta(T)\)。因子 \(s,s-1\) 的初值也都是正实数，终点的值分别为 \(\tfrac12+iT,-\tfrac12+iT\)。它们的积为 \(-(\tfrac14+T^2)\)，各自沿途的辐角在离开实轴后都属于 \((0,\pi)\)，所以终点的辐角之和恰为 \(\pi\)。将这些增量与 \(\pi S(T)\) 相加，便有
+\begin{equation}\label{n2:eq:zeta-count-phase}
+ N(T)=1+\frac{\vartheta(T)}{\pi}+S(T).
+\end{equation}
+
+取 \(z=\tfrac14+iT/2\)。式\eqref{n2:eq:gamma-trapezoid}的指数在正实轴上为实数，因而正是刚才选定的 \(\log\Gamma(z)\)。其中余项的模至多为 \(\pi/(16|\Im z|)=\pi/(8T)\)。注意到
+\(\log|z|=\log(T/2)+O(T^{-2})\) 和 \(\arg z=\pi/2+O(T^{-1})\)。利用 \(\Im((z-\tfrac12)\log z-z)=\tfrac T2\log|z|-\tfrac14\arg z-\tfrac T2\)，得到
+\begin{equation}\label{n2:eq:zeta-theta-count-asymptotic}
+ \vartheta(T)=\frac T2\log\frac{T}{2\pi}-\frac T2-\frac{\pi}{8}
+                    +O(T^{-1})\qquad(T\ge2).
+\end{equation}
+常数 \(-\pi/8\) 来自 \((\Re z-\tfrac12)\arg z=-\tfrac14\arg z\)。要确认 \(\vartheta(T)/\pi\) 给出了 \(N(T)\) 的主项，还须估计 \(\zeta\) 自身的辐角变化 \(\pi S(T)\)。
+
+% 纲要位置：数论计划纲要.md，第 1663 行。
+\subsection{零点计数的半权约定}
+\label{n2:subsec:0901:03}
+
+记 \(m(T)\) 为纵标恰等于 \(T\) 的所有零点重数之和。若上边没有零点，就有 \(m(T)=0\)。零点孤立，矩形是有界的，把上边稍许上移或下移即可避开这些点。记 \(N(T^-),N(T^+)\) 为左右极限，则
+\[
+ N(T^+)=N(T),\qquad N(T^-)=N(T)-m(T).
+\]
+两种围道给出的数目相差 \(m(T)\)。取平均便得到对边界用半权的计数
+\[
+ N_0(T)\coloneqq\tfrac12\bigl(N(T^-)+N(T^+)\bigr)=N(T)-\tfrac12m(T).
+\]
+由于 \(\vartheta\) 连续，式\eqref{n2:eq:zeta-count-phase}还说明 \(S(T^\pm)\) 都存在。若在零点纵标规定 \(S(T)=\tfrac12(S(T^-)+S(T^+))\)，则那里的精确等式为 \(N_0(T)=1+\vartheta(T)/\pi+S(T)\)。这个约定允许同一高度出现不止一个零点。
+
+\begin{example}\label{n2:exm:zeta-count-half-model}
+ 写 \(w=s-\tfrac12\)，取关于 \(w\) 的偶多项式
+ \[
+   P(s)=(w^2+1)^2\bigl((w-\tfrac14)^2+4\bigr)
+                      \bigl((w+\tfrac14)^2+4\bigr).
+ \]
+ 它具有与 \(\xi\) 相同的两种对称性。在上半平面，高度 \(1\) 处有一个二重零点，高度 \(2\) 处有两个单零点，实部分别为 \(1/4,3/4\)。将上边从高度 \(2\) 的下方移到上方，内点计数从 \(2\) 变为 \(4\)，恰在 \(2\) 处的半权计数是 \(3\)。在高度 \(1\) 处取半权则得到 \(1\)，因为那里的一个点有两重。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1664 行。
+\subsection{Riemann--von Mangoldt 零点计数公式}
+\label{n2:subsec:0901:04}
+
+先设 \(T\) 不是零点纵标。沿 \(C_T\) 的水平段看像曲线 \(\zeta(\sigma+iT)\)，把它与虚轴相遇的点都标出来，也包括相切的点。相邻两个标记之间，曲线始终留在左半平面或右半平面内，连续辐角的净变化至多为 \(\pi\)。这样就可以用实部的零点数估计辐角变化。为使用 Jensen 公式，下面将 \(\Re\zeta(\sigma+iT)\) 写成一个全纯函数在实轴上的限制。
+
+\begin{theorem}[Riemann--von Mangoldt 零点计数公式]\label{n2:thm:zeta-riemann-von-mangoldt}
+ 对实数 \(T\ge2\)，按重数计的 \(\zeta\) 非平凡零点数满足
+ \[
+   N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}
+                         +O\bigl(\log(T+2)\bigr).
+ \]
+ 对上边取半权的 \(N_0(T)\) 也有同一公式。误差中的绝对常数可有效计算。
+\end{theorem}
+\begin{proof}
+ 先设 \(T\) 不是零点纵标。对一切实数 \(t\)，
+ \[
+  \Re\zeta(2+it)\ge1-\sum_{n\ge2}n^{-2}\ge\tfrac14,
+ \]
+ 末步用了 \(\sum_{n\ge2}n^{-2}\le 1/4+\int_2^\infty u^{-2}\,\mathrm du=3/4\)。故竖边的像一直在右半平面内，由 \(\zeta(2)>0\) 出发的辐角增量绝对值至多是 \(\pi/2\)。
+
+ 令 \(F_T(z)=\tfrac12\bigl(\zeta(z+iT)+\zeta(z-iT)\bigr)\)。在实轴上 \(F_T(\sigma)=\Re\zeta(\sigma+iT)\)，特别地 \(F_T(2)\ge1/4\)。在 \(|z-2|\le15/8\) 上，两点 \(v=z\pm iT\) 都满足 \(\Re v\ge1/8\)、\(|\Im v|\ge1/8\)。因此 \(F_T\) 在闭圆盘的邻域全纯。从式\eqref{n2:eq:zeta-floor-continuation}估计两项，
+ \[
+   |\zeta(v)|\le |v|\bigl(|v-1|^{-1}+(\Re v)^{-1}\bigr)
+       \le16(T+4).
+ \]
+ 在 \(7/4<R<15/8\) 中取一个半径使圆周无 \(F_T\) 的零点。这是可行的，因为闭圆盘中只有有限个零点。由\cref{n2:lem:jensen-disk}，半径 \(3/2\) 的同心闭盘中的零点数按重数计至多为
+ \[
+   K(T)\coloneqq\frac{\log\!\bigl(64(T+4)\bigr)}{\log(7/6)} .
+ \]
+ 分母取的是 \(\log((7/4)/(3/2))\)；估计中的常数与所选 \(R\) 无关。
+
+ 实线段 \([1/2,2]\) 包含在这个小圆盘中。用 \(F_T\) 的实零点将线段分成至多 \(K(T)+1\) 小段，各小段内部的 \(\zeta(\sigma+iT)\) 都落在某个开半平面 \(\Re z>0\) 或 \(\Re z<0\) 中。因为 \(\zeta(\sigma+iT)\) 沿整条线段不为零，各段的连续辐角可延到端点。每段辐角净增量的绝对值至多为 \(\pi\)，合并竖边便得 \(|S(T)|\le K(T)+3/2\)。现在把它与式\eqref{n2:eq:zeta-theta-count-asymptotic}代入式\eqref{n2:eq:zeta-count-phase}，即得所求渐近式。
+
+ 上界与 \(T\) 到最近零点纵标的距离无关。对任一零点纵标 \(T>2\)，从上下两侧取极限，再按需取平均，便分别给出 \(N(T)\) 和 \(N_0(T)\) 的估计。在端点 \(T=2\)，两种计数都由 \(N(3^+)\) 控制。上述 \(K(T)\) 以及 \(\Gamma\) 余项的显式界都可计算，故在这一有界范围内也能选取有效常数。
+\end{proof}
+这就是\term[RiemannvonMangoldtjishugongshi]{Riemann--von Mangoldt 零点计数公式}[Riemann--von Mangoldt formula]。在 \(T\) 不是零点纵标时，将式\eqref{n2:eq:zeta-theta-count-asymptotic}代回式\eqref{n2:eq:zeta-count-phase}，还可写成
+\[
+ N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi e}+\frac78+S(T)+O(T^{-1}).
+\]
+其中 \(7/8=1-1/8\)。若把 \(S(T)\) 合入 \(O(\log(T+2))\) 的余项，就无法再从这个精度的公式中辨认常数项。
+
+% 纲要位置：数论计划纲要.md，第 1665 行。
+\subsection{避开零点纵标的截断高度}
+\label{n2:subsec:0901:05}
+
+\begin{corollary}\label{n2:cor:zeta-local-zero-count}
+ 对每个实数 \(t\)，满足 \(|\gamma-t|\le1\) 的非平凡零点 \(\rho=\beta+i\gamma\) 按重数计至多有 \(O(\log(|t|+2))\) 个，常数绝对且有效。
+\end{corollary}
+\begin{proof}
+ 由共轭对称，只需考虑 \(t\ge0\)。对 \(t\ge4\)，区间 \([t-1,t+1]\) 包含在 \((t-2,t+1]\) 中，故所数零点至多有 \(N(t+1)-N(t-2)\) 个。计数公式的主项在高度 \(u\) 处的导数为 \((2\pi)^{-1}\log(u/(2\pi))\)。在 \([t-2,t+1]\) 上对这个导数积分，所得主项之差为 \(O(\log(t+2))\)。两个端点的余项也满足同一估计。对 \(0\le t<4\)，所数零点都满足 \(|\gamma|\le5\)，用 \(2N(5)\) 即可给出统一上界。
+\end{proof}
+
+\begin{lemma}\label{n2:lem:zeta-good-ordinate}
+ 存在可有效计算的绝对常数 \(c>0\)，使每个实数 \(T\ge2\) 都能选到 \(T_*\in[T,T+1]\)，对所有非平凡零点 \(\rho=\beta+i\gamma\) 同时满足
+ \[
+   |T_*-\gamma|\ge\frac c{\log(T+2)},\qquad
+   |-T_*-\gamma|\ge\frac c{\log(T+2)} .
+ \]
+\end{lemma}
+\begin{proof}
+ 用以 \(T,T+1\) 为中心的两个长度为 \(2\) 的区间覆盖 \([T-1,T+2]\)。由\cref{n2:cor:zeta-local-zero-count}，其中的纵标按重数计共有 \(M\ll\log(T+2)\) 个。从 \([T,T+1]\) 中删去以每个这样的纵标为中心、半径为 \(1/(4(M+1))\) 的开区间。这些区间的总长小于 \(1/2\)，剩下的任一点均可取作 \(T_*\)。它到区间 \([T-1,T+2]\) 之外各纵标的距离至少是 \(1\)。结合对 \(M\) 的有效上界便得第一式，再由纵标成对 \(\gamma,-\gamma\) 出现得到第二式。
+\end{proof}
+
+即使原来指定的 \(T\) 恰是多重零点的纵标，也可在距离 \(T\) 不超过 \(1\) 的范围内选出 \(T_*\)，使分母的模 \(|s-\rho|\) 在新选的横边上有统一的下界。\hyperref[n2:sec:0902]{下一节}移线时，就把上、下两条横边分别放在高度 \(T_*\) 和 \(-T_*\)。

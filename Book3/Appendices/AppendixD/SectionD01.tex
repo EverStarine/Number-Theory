@@ -1,0 +1,56 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：Hilbert 模形式
+
+\section{Hilbert 模形式}
+\label{n3:sec:D01}
+
+经典模形式的变换用到整数矩阵，矩阵的各项天然是实数。换成全实数域的整数后，每个实嵌入都能把同一个矩阵变成实矩阵。可以给每个嵌入一个上半平面，把这些分式线性变换同时作用在相应的坐标上。先来看哪些矩阵会保持这个上半平面的乘积。
+
+\ProseParagraphBreak
+
+设 \(F\) 是 \(d\) 次全实数域，\(\Sigma\) 是它的全部实嵌入组成的集合，记 \(\mathfrak H=\{z\in\mathbb C:\operatorname{Im}z>0\}\)。对 \(\gamma=\left(\begin{smallmatrix}a&b\\ c&d_0\end{smallmatrix}\right)\in\mathrm{GL}_2(F)\) 及 \(z=(z_\sigma)_{\sigma\in\Sigma}\)，在第 \(\sigma\) 个坐标作变换
+\[
+ (\gamma z)_\sigma=\frac{\sigma(a)z_\sigma+\sigma(b)}
+                          {\sigma(c)z_\sigma+\sigma(d_0)}.
+\]
+分母不可能为零，因为 \(\sigma(c),\sigma(d_0)\) 都是实数且不同时为零。通分计算这个分式与其共轭之差，得到
+\[
+ \operatorname{Im}(\gamma z)_\sigma
+   =\frac{\sigma(\det\gamma)\operatorname{Im}z_\sigma}
+               {|\sigma(c)z_\sigma+\sigma(d_0)|^2}.
+\]
+因此要保持 \(\mathfrak H^\Sigma\)，恰须 \(\det\gamma\) 在每个实嵌入下都为正，即行列式是全正元。特别地，\term[Hilbertmoqun]{Hilbert 模群}[Hilbert modular group] \(\mathrm{SL}_2(\mathcal O_F)\) 作用在这 \(d\) 个上半平面的乘积上。对 \(b\in\mathcal O_F\)，上三角幺幂矩阵的平移向量是 \((\sigma(b))_\sigma\)。这些向量组成满格：取整数环的一组整基，嵌入矩阵行列式的平方是非零的域判别式，故该矩阵将 \(\mathbb Z^d\) 送到 \(\mathbb R^d\) 中的一个格。
+
+\ProseParagraphBreak
+
+令 \(\Gamma\) 是这个模群的同余子群，即包含某个非零理想 \(\mathfrak n\) 所定的主同余子群
+\(\Gamma(\mathfrak n)=\{\gamma\in\mathrm{SL}_2(\mathcal O_F):\gamma\equiv I\bmod\mathfrak n\}\)。
+给每个嵌入指定一个整数 \(k_\sigma\)，合称权 \(\boldsymbol k\)。在平凡特征的情形，若全纯函数 \(f:\mathfrak H^\Sigma\to\mathbb C\) 满足
+\begin{equation}\label{n3:eq:appd:hilbert-law}
+ f(\gamma z)=j_{\boldsymbol k}(\gamma,z) f(z),\qquad
+ j_{\boldsymbol k}(\gamma,z)=
+    \prod_{\sigma\in\Sigma}(\sigma(c)z_\sigma+\sigma(d_0))^{k_\sigma}
+ \qquad(\gamma\in\Gamma),
+\end{equation}
+且在每个尖点全纯，就称它为权 \(\boldsymbol k\) 的\term[Hilbertmoxingshi]{Hilbert 模形式}[Hilbert modular form]。若对所有 \(\sigma\) 都有 \(k_\sigma=k\)，就称权为\term[pingxingquan]{平行权}[parallel weight] \(k\)。
+
+\ProseParagraphBreak
+
+每个尖点是 \(\mathbb P^1(F)\) 上的一个 \(\Gamma\)-轨道。取 \(\rho\in\mathrm{SL}_2(F)\) 把 \(\infty\) 送到轨道的一个代表，用
+\(f|_{\boldsymbol k}\rho(z)=j_{\boldsymbol k}(\rho,z)^{-1}f(\rho z)\)
+把函数移回无穷尖点的坐标。尖点全纯要求这个函数的 Fourier 展开只含零指标及全正指标，展开的求法见\secref{n3:sec:D03}。若每个尖点的常数项也都为零，就称 \(f\) 为尖点形式。作为变换律的一个直接限制，若 \(-I\in\Gamma\)，将它代入式~\eqref{n3:eq:appd:hilbert-law} 可得 \(f=(-1)^{\sum_\sigma k_\sigma}f\)，所以权之和为奇数时只有零形式。
+
+\begin{proposition}\label{n3:prop:appd:diagonal-weight}
+ 设 \(f\) 是 \(\mathrm{SL}_2(\mathcal O_F)\) 上平凡特征、权为 \(\boldsymbol k\) 的 Hilbert 模形式。将所有坐标取为同一个 \(z\in\mathfrak H\)，得到的函数 \(f_\Delta(z)=f((z)_\sigma)\) 是 \(\mathrm{SL}_2(\mathbb Z)\) 上权为 \(\sum_\sigma k_\sigma\) 的模形式。若 \(f\) 是尖点形式，其限制也为尖点形式，容许恒等于零。
+\end{proposition}
+\begin{proof}
+ 让 \(\gamma\in\mathrm{SL}_2(\mathbb Z)\) 作用在对角线上。各个实嵌入都固定 \(\gamma\) 的系数，因此所有坐标经过同一个变换。式~\eqref{n3:eq:appd:hilbert-law} 中的各因子相乘，得到 \((cz+d_0)^{\sum_\sigma k_\sigma}\)，即一元模形式的变换因子。
+
+ 在无穷尖点，将 \(f\) 中指标为 \(\nu\) 的指数项限制到对角线上，得到 \(e^{2\pi i\operatorname{Tr}_{F/\mathbb Q}(\nu)z}\)。由于 \(1\in\mathcal O_F\) 给出一个平移，每个 Fourier 指标的迹都是整数。若 \(\nu\) 全正，它的迹严格为正。固定正整数迹时，各嵌入的值都在零与该整数之间，离散的对偶格中只有有限多个这样的指标。于是限制后的 Fourier 级数按 \(e^{2\pi iz}\) 的非负整数次幂展开，其常数项等于 \(f\) 的常数项。全模群的尖点都与无穷尖点等价，所以检查这一处就足够了。
+\end{proof}
+
+\begin{example}\label{n3:exm:appd:hilbert-eisenstein}
+ 在 \(F=\mathbb Q(\sqrt5)\) 上，令 \(\omega=(1+\sqrt5)/2\)，其共轭为 \(\omega'=(1-\sqrt5)/2\)。平移 \(\omega\) 将 \((z_1,z_2)\) 送到 \((z_1+\omega,z_2+\omega')\)，可见整个 Hilbert 模群并不保持对角线。另一种同时作用于两个坐标的变换是对角矩阵 \(\operatorname{diag}(\omega,\omega^{-1})\)。它在两坐标上分别乘以 \(\omega^2,(\omega')^2\)，一处伸长，另一处缩短，因为 \(\omega\omega'=-1\)。
+
+ 这个域的全 Hilbert 模群上有一个平行权二的对称 Eisenstein 级数 \(g_2\)，在无穷尖点的常数项为一。其存在性及归一化见 \cite[作者稿注~1.35、定理~1.39~及其证明]{Bruinier2008Hilbert}。由\cref{n3:prop:appd:diagonal-weight}，\(g_2(z,z)\) 的权为 \(2+2=4\)，常数项仍为一。第二卷定理~24.5.5 给出的模形式环中，权四的单项式只有 \(E_4\)，所以比较常数项便得 \(g_2(z,z)=E_4(z)\)。\secref{n3:sec:D03}将用这个等式求原来两变量级数中两个 Fourier 系数。
+\end{example}

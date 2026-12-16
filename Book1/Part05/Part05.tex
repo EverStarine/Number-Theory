@@ -1,0 +1,40 @@
+% !TeX root = ../Book1.tex
+% 纲要标题：# 第五编　整体类域论与 Frobenius 分布
+% 纲要位置：数论计划纲要.md，第 847 行。
+
+\BookPart{整体类域论与 Frobenius 分布}{n1:part:05}
+\BookPartGuide
+
+在 \(\mathbb Q(i)/\mathbb Q\) 中，奇素数 \(p\) 的分解由 \(p\) 模 \(4\) 的余数决定。原因是该处的算术 Frobenius 在四次单位根上作用为 \(i\mapsto i^p\)。例如 \(5\) 和 \(13\) 模 \(4\) 余 \(1\)，它们的 Frobenius 固定 \(i\)，因此两者都分裂；\(3\) 和 \(7\) 模 \(4\) 余 \(3\)，Frobenius 交换 \(i\) 和 \(-i\)，因此 \((3)\) 和 \((7)\) 在 \(\mathbb Z[i]\) 中仍是素理想。若底域换成任意数域，再取一个有限交换扩张，还能否用底域中的同余条件判定素理想在扩张中的分解？
+
+\ProseParagraphBreak
+
+\chapref{n1:ch:17}用 idèle 同时记录各个完备化中的非零元素，要求它们在除有限多个位置外都是单位。把同一个有理数 \(3\) 放到每个完备化中，就得到一个主 idèle。在 \(\mathbb Q(i)/\mathbb Q\) 中，只有两处的局部互反像非平凡。在 \(3\) 处，\(3\) 是统一化元，互反像把 \(i\) 送到 \(i^3=-i\)。在 \(2\) 处，\(3\) 模 \(4\) 余 \(3\)，所以它不是 \(\mathbb Q_2(i)/\mathbb Q_2\) 的范数。它的互反像也把 \(i\) 送到 \(-i\)。在其他有限位置，扩张无分歧且 \(3\) 是单位。在实位置，\(3\) 是正数，因而是复数的范数。这些位置的互反像都平凡。两处非平凡作用相乘，恰好得到恒等自同构。\secref{n1:sec:1704}会在分圆域中作一般计算。
+
+\ProseParagraphBreak
+
+对任意数域的有限交换扩张，为什么每个主 idèle 的局部互反像相乘都得到恒等自同构？证明要用到范数子群的指数。\secref{n1:sec:1806}先证明，在数域的有限 Galois 扩张 \(L/K\) 中，完全分裂的素理想的 Dirichlet 密度为 \(1/[L:K]\)。再取适当的模，借助射线类群把模外素理想按它们在 idèle 类群的范数商中的像归类。若范数子群的指数为 \(h\)，映到单位类的素理想的密度就是 \(1/h\)。模外完全分裂的素理想都映到单位类，故 \(1/[L:K]\le 1/h\)，即 \(h\le [L:K]\)。\secref{n1:sec:1903}对循环扩张证明反向不等式。\secref{n1:sec:1904}再证明主 idèle 的乘积等式，使局部互反像的乘积在 idèle 类群上给出整体互反映射。
+
+\ProseParagraphBreak
+
+在函数域中，可以先对常数扩张核对主 idèle 的作用。设底域的全常数域为 \(\mathbb F_q\)，在扩大的常数域上记 \(F(z)=z^q\)。次数为 \(d_v\) 的位置 \(v\) 的算术 Frobenius 是 \(F^{d_v}\)，所以主 idèle \(a\) 在该处的互反像为 \(F^{d_v v(a)}\)。将各处的指数相加，得到主除子的次数 \(\sum_v d_v v(a)=0\)，故乘积作用平凡。\chapref{n1:ch:20}还将用\secref{n1:sec:2002}的 Riemann--Roch 公式计数有效除子，研究函数域的互反与素点分布。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n1:ch:17}{idèle 与射线类群}\arrow[r]\arrow[d] & \BookGuideChapter{n1:ch:18}{射线特征与密度}\arrow[r]\arrow[dr] & \BookGuideChapter{n1:ch:19}{数域互反}\arrow[d] \\
+	\BookGuideChapter{n1:ch:20}{函数域互反与计数}\arrow[rr] &  & \BookGuideChapter{n1:ch:21}{Frobenius 共轭类密度}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+图中，数域的范数指数估计用到射线类的素理想密度，函数域的次数公式则直接用到\secref{n1:sec:2001}中的局部 idèle 范数。两条证明在\secref{n1:sec:2102}汇合。互反律将循环子扩张 Galois 群的特征标拉回为 Hecke 特征，所对应的 \(L\) 函数在 \(s=1\) 附近的行为决定加权素点和式的主项。
+
+\ProseParagraphBreak
+
+例如，\(X^3-X-1\) 模 \(2\) 无根，模 \(5\) 只有根 \(2\)，模 \(59\) 有三个根 \(4,13,42\)。这三种情形列尽了三次多项式无重根时可能出现的分解类型。它模 \(2\) 不可约，因而在 \(\mathbb Q\) 上不可约。判别式 \(-23\) 不是平方，所以它的 Galois 群是 \(S_3\)。其中两个三循环没有不动点，三个换位各有一个不动点，恒等元固定三根。\secref{n1:sec:2102}证明，这三类置换在群中所占的比例 \(1/3,1/2,1/6\)，正是相应三类素数的 Dirichlet 密度。
+
+\input{Part05/Chapter17/Chapter17}
+\input{Part05/Chapter18/Chapter18}
+\input{Part05/Chapter19/Chapter19}
+\input{Part05/Chapter20/Chapter20}
+\input{Part05/Chapter21/Chapter21}

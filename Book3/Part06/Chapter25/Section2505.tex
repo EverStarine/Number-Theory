@@ -1,0 +1,101 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 25.5 几何表示的周期比较
+
+\section{几何表示的周期比较}
+\label{n3:sec:2505}
+
+给定一个光滑固有簇，可以在代数闭包上取平展上同调，也可以在原底域上用微分形式算 de Rham 上同调。前一空间带 Galois 作用，后一空间带 Hodge 滤过。比较定理说明，扩张到 de Rham 周期域以后，两份空间如何对应。若还有光滑或半稳定的整模型，就能进一步用特殊纤维计算 Frobenius 和单值算子。
+
+\subsection{de Rham 比较定理}
+\label{n3:subsec:2505:01}
+
+令 \(X\) 是有限扩张 \(K/\mathbb Q_p\) 上的光滑固有概形，固定 \(m\ge0\)。一方面取几何泛纤维的平展上同调 \(V=H^m_{\mathrm{\acute et}}(X_{\bar K},\mathbb Q_p)\)，其 \(G_K\) 作用来自对底域的作用。另一方面，取微分形式复形 \(\mathcal O_X\to\Omega^1_{X/K}\to\cdots\) 的超上同调 \(H^m_{\mathrm{dR}}(X/K)\)。将复形截到次数 \(i\) 及其以上，再取超上同调在原空间中的像，得到递减的 Hodge 滤过 \(\operatorname{Fil}^i\)。
+
+\begin{theorem}[de Rham 比较定理]\label{n3:thm:geometric-de-rham-comparison}
+ 若 \(X/K\) 光滑且固有，\(K/\mathbb Q_p\) 有限，则有函子性的保滤过 \(G_K\)-等变同构
+ \[
+     B_{\mathrm{dR}}\otimes_{\mathbb Q_p}
+                    H^m_{\mathrm{\acute et}}(X_{\bar K},\mathbb Q_p)
+       \ \simeq\
+     B_{\mathrm{dR}}\otimes_K H^m_{\mathrm{dR}}(X/K).
+ \]
+ 左边取对角作用，滤过来自周期域；右边只在周期系数上作 Galois 作用，取两因子的张量积滤过。
+\end{theorem}
+这里采用 \cite[附录定理~A1]{Tsuji2002SemistableSurvey} 的几何比较定理，适用于上述泛纤维，并不要求它在 \(K\) 上已有光滑整模型。比较两边在周期域上的维数，可知平展与 de Rham 上同调在各自的系数域上维数相等。两边取 \(G_K\)-不变量，右边选取一组 de Rham 上同调的 \(K\)-基后，只需对各个系数取不变量。由 \(B_{\mathrm{dR}}^{G_K}=K\) 得到 \(D_{\mathrm{dR}}(V)\simeq H^m_{\mathrm{dR}}(X/K)\)。取一组适应 Hodge 滤过的基。若某个基向量处在第 \(j\) 层而不在第 \(j+1\) 层，则张量积滤过的第 \(i\) 层要求它的系数属于 \(t^{i-j}B_{\mathrm{dR}}^+\)。取不变量后，非零系数都在 \(K^\times\) 中，故这个条件恰好允许 \(j\ge i\) 的基向量。对光滑固有簇，相应的 Hodge--Tate 分解中，每个权 \(j\) 的重数是 \(\dim_K H^{m-j}(X,\Omega^j_{X/K})\)，见\cite[定理~2.2.3]{BrinonConrad2009PadicHodge}。
+
+\begin{example}\label{n3:exm:geometric-line-period}
+ 取 \(X=\mathbb P^1_K\)。用仿射坐标 \(z\) 及 \(w=1/z\) 的两张仿射图。这些图及其交上，微分形式层没有高次上同调，故可用 Čech 复形计算。总次数二来自两图交上的一次微分，要模去两张图上各自已有的一次微分，以及交上函数的微分。交上的 Laurent 微分中，\(z^n\,\mathrm dz\) 若 \(n\ge0\) 已在第一张图上定义；若 \(n\le-2\)，换成 \(w\) 得 \(-w^{-n-2}\,\mathrm dw\)，已在第二张图上定义。余下的 \(\mathrm dz/z\) 生成这个商空间。它的类非零，因为交上 Laurent 多项式的微分不含 \(z^{-1}\mathrm dz\) 项。这个类由一次微分表示，故 \(\operatorname{Fil}^1=H^2_{\mathrm{dR}}\)、\(\operatorname{Fil}^2=0\)。平展一侧，沿用\subsecref{n3:subsec:2202:04}所引的射影丛公式，超平面类生成 \(H^2_{\mathrm{\acute et}}(X_{\bar K},\mathbb Q_p(1))\)，未扭曲的空间是 \(\mathbb Q_p(-1)\)。其表示基与周期 \(t\) 相乘成为不变向量，正落在滤过一次。
+\end{example}
+
+\subsection{整模型的周期比较}
+\label{n3:subsec:2505:02}
+
+若 \(X\) 是光滑固有 \(\mathcal O_K\)-概形 \(\mathcal X\) 的泛纤维，将其特殊纤维记为 \(Y=\mathcal X_k\)。晶体上同调 \(H^m_{\mathrm{cris}}(Y/W(k))\) 允许把 \(Y\) 放入带有除幂理想的增厚中，由相容的提升计算上同调；即使 \(Y\) 定义在特征 \(p\)，系数也在 \(W(k)\) 中。取 \(K_0=W(k)[1/p]\) 后，晶体比较定理识别两个带半线性 Frobenius 的 \(K_0\)-空间：
+\[
+         D_{\mathrm{cris}}(V)\simeq H^m_{\mathrm{cris}}(Y/W(k))[1/p].
+\]
+扩到 \(K\) 后用 de Rham 比较辨认滤过。所用的光滑固有模型满足\cite[定理~1.1(i)]{BhattMorrowScholze2018IntegralHodge}的假设，对其形式完备化即可应用该定理。特别地，\(V\) 是晶体表示；这个结论并不要求 \(G_K\) 在它上面无分歧。
+
+\ProseParagraphBreak
+
+若整模型只具有半稳定约化，特殊纤维的不同分支可以相交。具体取固有平坦的模型，在平展局部有形式为 \(x_1\cdots x_r=\pi_K\) 的半稳定坐标，其中 \(\pi_K\) 是 \(K\) 的统一化元，此外允许有光滑坐标。记 \(H^m_{\mathrm{HK}}(Y)\) 为用特殊纤维及其来自整模型的对数结构计算的有理 Hyodo--Kato 上同调。\footnote{兵頭治（ひょうどう おさむ，Osamu Hyodo，1989 年卒）和加藤和也（かとう かずや，Kazuya Kato，1952 年生）研究了半稳定约化的对数晶体上同调，并将它与泛纤维的 de Rham 上同调相联系。}
+% 人物资料：https://ndlsearch.ndl.go.jp/books/R100000002-I000000226077 ; https://numdam.org/item/CM_1991__78_3_241_0.pdf ; https://ir.library.osaka-u.ac.jp/repo/ouka/all/73425/ ; https://www.kyoto-u.ac.jp/sites/default/files/embed/enaboutpublicationskyotouniversityintroductorybrochuredocumentslaureates01.pdf
+对数结构保留了哪些坐标定义特殊纤维的分支；这个 \(K_0\)-空间同时带有 Frobenius 和单值算子。半稳定比较定理说，\(V\) 是半稳定表示，并且 \(D_{\mathrm{st}}(V)\) 与 \(H^m_{\mathrm{HK}}(Y)\) 在相应的周期约定下同构。扩到 \(K\) 后，Hyodo--Kato 比较把它与泛纤维的 de Rham 上同调联系起来，从那里取得滤过。所用的深层结论见\cite[定理~1.1、第~4~节]{Tsuji2002SemistableSurvey}。
+
+\ProseParagraphBreak
+
+比较单值算子的系数时，要注明用哪一个根列定标。Tsuji 用统一化元 \(\pi_K\) 的相容根构造 \(u_{\pi_K}\)，取 \(N_{\pi_K}(u_{\pi_K})=-1\)，相应的 \(B_{\mathrm{dR}}\) 嵌入取对数分支 \(\log(\pi_K)=0\)。这里的负号使算子与对数晶体上同调中的单值算子相容，见\cite[第~329~页，式~\((3.1)_{\mathrm{st}}\) 及注~2.1.3]{Tsuji2002SemistableSurvey}。\secref{n3:sec:2502}固定的是 \(p\) 的根列和对数分支 \(\log(p)=0\)，取 \(N_p(u_p)=-1\)。
+
+\ProseParagraphBreak
+
+令 \(e=e(K/\mathbb Q_p)\)，写 \(p=a\pi_K^e\)，其中 \(a\in\mathcal O_K^\times\)。选相容根使 \(p^\flat=a^\flat(\pi_K^\flat)^e\)，在 \(B_{\mathrm{dR}}\) 中取 \(u_{\pi_K}=\log([\pi_K^\flat]/\pi_K)\)，便有
+\[
+       u_p=e\,u_{\pi_K}+\log([a^\flat]/a).
+\]
+单位的这一对数属于 \(K\otimes_{K_0} B_{\mathrm{cris}}\) 的像，见\cite[引理~9.2.7]{BrinonConrad2009PadicHodge}，故被单值算子消去。把两个周期环扩到 \(K\) 并用这些嵌入识别后，\(N_{\pi_K}\) 在 \(u_p\) 上取值 \(-e\)，即 \(N_{\pi_K}=eN_p\)。几何比较式两侧均用 \(N_{\pi_K}\)。判定半稳定性时只比较周期空间的维数，无需求这个换算因子。
+
+\subsection{整比较中的挠模}
+\label{n3:subsec:2505:03}
+
+回到光滑固有模型。把 \(p\) 逆置会使所有 \(p\) 幂挠元变成零；有理比较给出周期的维数，却看不到这些挠模。整比较可以分别估计各个次幂层的挠模长度。
+
+\ProseParagraphBreak
+
+令 \(M=H^m_{\mathrm{cris}}(Y/W(k))\)，令 \(T=H^m_{\mathrm{\acute et}}(X_{\bar K},\mathbb Z_p)\)，下标 \({\rm tor}\) 表示各自的挠模。在上述好约化假设下，Bhatt、Morrow 与 Scholze 的整比较定理给出对每个 \(n\ge1\) 都成立的不等式
+\begin{equation}\label{n3:eq:integral-period-torsion-length}
+       \operatorname{length}_{\mathbb Z_p}(T_{\rm tor}/p^nT_{\rm tor})
+        \ \le\
+       \operatorname{length}_{W(k)}(M_{\rm tor}/p^nM_{\rm tor}) .
+\end{equation}
+这里用的是\cite[定理~1.1(ii)]{BhattMorrowScholze2018IntegralHodge}。例如 \(M\) 无 \(p\)-挠时，取 \(n=1\)，便有 \(T_{\rm tor}=pT_{\rm tor}\)。这个有限生成挠模被某个 \(p^a\) 消去，反复代入等式可得 \(T_{\rm tor}=0\)。对一般挠模，将它按初等因子分解，每个指数为 \(b\) 的循环因子对第 \(n\) 个长度贡献 \(\min(n,b)\)。因此逐个 \(n\) 的估计比只比较总长度更细。若再要求 \(M\) 及相邻次数 \(H^{m+1}_{\mathrm{cris}}(Y/W(k))\) 都无 \(p\)-挠，则同一定理的 (iii) 说明如何由整平展上同调及 Galois 作用恢复 \(M\) 及其 Frobenius；这里的相邻次数条件属于这一项更强的结论。
+
+\subsection{\texorpdfstring{\(p\)}{\detokenize{p}} 进单值定理}
+\label{n3:subsec:2505:04}
+
+初始域上未必有可用的半稳定模型，但有些表示在适当的有限扩张上会多出半稳定周期。若存在有限扩张 \(L/K\)，使 \(V|_{G_L}\) 是半稳定表示，就称 \(V\) 是\term[qianzaiwending]{潜在半稳定表示}[potentially semistable representation]。
+
+\begin{theorem}[{\(p\) 进单值定理}]\label{n3:thm:padic-potential-semistability}
+ 设 \(K/\mathbb Q_p\) 是有限扩张，\(V\) 是 \(G_K\) 的有限维连续 \(\mathbb Q_p\)-表示。则 \(V\) 是 de Rham 表示当且仅当它潜在半稳定。
+\end{theorem}
+从 de Rham 性得到某个有限扩张上的半稳定性，是 \(p\) 进单值定理的深刻方向，采用\cite[作者稿定理~0.6、5.19]{Berger2002PadicDifferential}。其证明把 de Rham 表示转为带 Frobenius 的 \(p\) 进微分方程，再用微分方程的单值定理。
+
+\ProseParagraphBreak
+
+反方向可直接下降。设 \(V|_{G_L}\) 半稳定，则它是 de Rham 表示。取包含 \(L\) 的有限 Galois 扩张 \(L'/K\)。原有的一组 de Rham 周期基在进一步限制作用后仍然线性无关，故由维数上界，\(D_{\mathrm{dR},L'}(V)\) 的 \(L'\)-维数为 \(\dim_{\mathbb Q_p}V\)。群 \(\operatorname{Gal}(L'/K)\) 半线性地作用于此空间；取其不变量就是 \(D_{\mathrm{dR},K}(V)\)，因为两次取不变量正好取遍 \(G_K\)。有限 Galois 扩张的向量空间下降表明
+\[
+       L'\otimes_K D_{\mathrm{dR},K}(V)
+                     \simeq D_{\mathrm{dR},L'}(V).
+\]
+比较维数就得到 \(V\) 在 \(K\) 上的 de Rham 性。于是光滑固有簇的 \(p\) 进平展上同调即使没有指定整模型，也潜在半稳定。底域从 \(K\) 扩张到 \(L\) 时，群作用限制到 \(G_L\)，表示的系数域仍为 \(\mathbb Q_p\)。
+
+\subsection{Abel 簇的好约化判据}
+\label{n3:subsec:2505:05}
+
+设 \(A/K\) 是 Abel 簇，令 \(V_\ell A=T_\ell A\otimes_{\mathbb Z_\ell}\mathbb Q_\ell\)。对 \(\ell\ne p\)，由\secref{n3:sec:1305}的 Néron--Ogg--Shafarevich 判据，\(A\) 在 \(K\) 上有好约化当且仅当惯性群在 \(V_\ell A\) 上作用平凡。取 \(\ell=p\) 时，相应的充要条件是 \(V_p A\) 为晶体表示，所用判据见\cite[作者预印本引言，第~2--3~页]{ColemanIovita1999Monodromy}。好约化推出晶体性也可从上面的比较定理得到：先用于一次平展上同调，再取对偶得到协变 Tate 模；晶体表示对取对偶封闭。反过来由晶体性恢复好约化，是关于 Abel 簇的额外定理。
+
+\pagebreak[3]
+\begin{example}\label{n3:exm:good-ordinary-crystalline-five}
+ 取 \(K=\mathbb Q_5\)，\(E:y^2=x^3-x\)。判别式为 \(64\)，所以给定方程在五处有好约化。对 \(x=0,1,2,3,4\)，右边模五分别是 \(0,0,1,4,0\)，逐个计数再加无穷远点，共得八个点。因此 Frobenius 的迹是 \(-2\)，多项式为 \(U^2+2U+5\)。模五时它有两个不同的根 \(0,-2\)；由 Hensel 引理，一个根是五进单位，另一个根的赋值由两根之积为五得出，等于一。这给出普通椭圆曲线的两条上同调斜率。这里用的是特殊纤维上的五次幂 Frobenius 自同态所诱导的上同调拉回，其多项式也可由 \(F^2+2F+[5]=0\) 和一次上同调的行列式为五得到。
+
+ 协变的 \(V_5E\) 是晶体表示，但其行列式是分圆特征。扩张 \(\mathbb Q_5(\zeta_5)/\mathbb Q_5\) 完全分歧，惯性在五次单位根上已有非平凡作用，故它在 \(V_5E\) 上不可能平凡。若把曲线改为参数 \(q=5\) 的 Tate 曲线，\cref{n3:exm:tate-period-monodromy}给出的单值算子非零，晶体周期只有一维。在任一有限扩张后，原来的两支半稳定周期基仍是周期环上的基，且原先的非零单值仍作用在这组基上。因此该 Tate 曲线在任何有限扩张上都不能得到好约化。这也符合其 \(j\) 不变量具有负赋值的事实。
+\end{example}

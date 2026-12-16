@@ -1,0 +1,122 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 28.2 Hida 的普通理论
+
+\section{Hida 的普通理论}
+\label{n3:sec:2802}
+
+层十一的权二新形式可以用五进单位根作 \(U_5\) 本征值。升到层五十五后，怎样在整个尖点形式空间中取出像它一样的普通形式？若一个本征值有正赋值，反复作用 \(U_5\) 会使相应向量趋于零；对于单位本征值，则可选取适当的幂，使算子趋于恒等。我们先用这种幂构造普通投影，再用 Hida 的控制定理比较不同权的普通部分。\footnote{\OriginalHanName{肥田晴三}（\OriginalHanName{ひだ はるぞう}，Haruzo Hida，1952 年生），日本数学家，构造了普通尖点本征形式的 \(p\) 进家族，并证明了普通 Hecke 代数的控制定理。}
+% 人物资料：https://mathsoc.jp/activity/awards/haruakilist/index.html；https://www.ams.org/journals/notices/201904/rnoti-p594.pdf。
+以下取 \(p\ge5\)，固定与 \(p\) 互素的层数 \(N\ge5\)，并取 \(v_p(p)=1\)。
+
+\subsection{普通本征形式}
+\label{n3:subsec:2802:01}
+
+固定代数数域在 \(\overline{\mathbb Q}_p\) 中的一处嵌入，以便计算 Fourier 系数的 \(p\) 进赋值。在层数被 \(p\) 整除的经典尖点形式空间上，第二卷式~(25.3) 中 \(p\) 整除层数的情形给出
+\[
+ U_p\left(\sum_{n\ge1}a_nq^n\right)=\sum_{n\ge1}a_{pn}q^n .
+\]
+\symidx{\(U_p\)：在 \(q\) 展开中抽取下标为 \(p\) 的倍数的系数的算子}
+若 \(U_pf=\alpha f\) 且 \(\alpha\ne0\)，称 \(v_p(\alpha)\) 为这个本征形式的\term[xielv]{斜率}[slope]。斜率为零时，称 \(f\) 是\term[putongbenzhengxingshi]{普通本征形式}[ordinary eigenform]。对首项系数为一的形式，只需看 \(q\) 的一次项便知 \(\alpha=a_p\)。
+
+\ProseParagraphBreak
+
+若 \(p\) 不整除原来的层数，形式 \(f\) 在 \(p\) 处先给出的是 \(T_p\) 的本征值。设 \(f\) 的权为 \(k\ge2\)，特征为 \(\chi\)，且 \(T_pf=a_pf\)。把 \(f\) 和 \(V_pf=f(q^p)\) 都看作层 \(Np\) 的形式。按第二卷式~(25.3)，先在原层用 \(T_p\) 比较系数，再用升层后 \(U_p\) 抽取系数的公式，得到
+\[
+ U_pf=a_pf-\chi(p)p^{k-1}V_pf,\qquad U_pV_pf=f .
+\]
+若 \(\alpha,\beta\) 是 \(X^2-a_pX+\chi(p)p^{k-1}\) 的两个根，则
+\[
+        U_p(f-\beta V_pf)=(a_p-\beta)f-\alpha\beta V_pf
+                           =\alpha(f-\beta V_pf).
+\]
+形式 \(f-\beta V_pf\) 的首项系数仍是一。所得形式称为 \(f\) 关于根 \(\alpha\) 的\term[pwendinghua]{\(p\) 稳定化}[p-stabilization]。当 \(a_p\) 是 \(p\) 进单位时，模极大理想的多项式有两个不同的根 \(0,\bar a_p\)。由 Hensel 引理，恰有一个根是单位，另一个根的赋值为 \(k-1\)。于是恰有一种稳定化是普通的。
+
+\begin{example}\label{n3:exm:ordinary-stabilization-eleven}
+ 对第二卷式~(26.22) 的层十一、权二新形式取 \(p=5\)。在该乘积中，除去前导项 \(q\) 后，算到四次只需展开 \(\prod_{m=1}^4(1-q^m)^2\)。所得形式以
+ \[
+                  q-2q^2-q^3+2q^4+q^5
+ \]
+ 起首，故 \(a_5=1\)。方程 \(X^2-X+5=0\) 的单位根可写成 \(\alpha=1+5u\)。代入并除以五得 \(1+u+5u^2=0\)，所以 \(\alpha\equiv21\bmod25\)，另一根 \(\beta=1-\alpha\equiv5\bmod25\)。在层五十五，普通稳定化为 \(f(q)-\beta f(q^5)\)。由于 \(f(q^5)\) 的首项是 \(q^5\)，稳定化后五次项的系数是 \(a_5-\beta=1-\beta=\alpha\)。
+\end{example}
+
+\subsection{普通投影}
+\label{n3:subsec:2802:02}
+
+为了在整个空间上一次取出斜率零的部分，要把广义本征向量也包括进去。设 \(\mathcal O\) 是 \(\mathbb Q_p\) 某有限扩张的整数环，\(\varpi\) 是统一化元。在固定权、固定层的尖点形式空间中，取 \(q\) 展开系数在 \(\mathcal O\) 中的整格。由系数公式，\(U_p\) 保持这个格。下面的论证适用于任意有限自由整格。
+
+\begin{theoremdefinition}\label{n3:prop:ordinary-projector}
+ 设 \(\mathcal O\) 为 \(\mathbb Q_p\) 的一个有限扩张的整数环，\(U\) 是有限自由 \(\mathcal O\)-模 \(L\) 的自同态。序列 \(U^{m!}\) 在 \(\operatorname{End}_{\mathcal O}(L)\) 中有极限 \(e\)。它是幂等元，且
+ \[
+                 L=eL\oplus(1-e)L .
+ \]
+ \(U\) 在第一项上可逆，在第二项上的幂趋于零。取 \(U=U_p\) 时称 \(e\) 为\term[putongtouying]{普通投影}[ordinary projector]。
+\end{theoremdefinition}
+\begin{proof}
+ 对每个 \(a\ge1\)，在有限模 \(L_a=L/\varpi^aL\) 中，子模 \(U^jL_a\) 随 \(j\) 递减，终会稳定，设 \(U^dL_a=U^{d+1}L_a\)。记稳定的像为 \(I\)。算子 \(U\) 在 \(I\) 上是满射，而 \(I\) 是有限集，所以 \(U|_I\) 是双射。对每个 \(v\in L_a\)，可在 \(I\) 中唯一选取 \(w\)，使 \(U^dw=U^dv\)。于是 \(v-w\in\ker U^d\)，且 \(I\cap\ker U^d=0\)。取 \(m\) 充分大，使 \(m!\ge d\) 且 \(m!\) 被置换 \(U|_I\) 的阶整除。这时 \(U^{m!}\) 在 \(I\) 上为恒等，在 \(\ker U^d\) 上为零。
+
+ 因此 \(U^{m!}\) 模每个 \(\varpi^a\) 最终恒定，所得投影随 \(a\) 相容。整矩阵环完备，故这些投影确定极限 \(e\)，并满足 \(e^2=e\) 和 \(Ue=eU\)。在 \(eL\) 上，\(U\) 的约化模 \(\varpi\) 可逆，所以行列式为单位。在 \((1-e)L\) 上，对每个 \(a\)，充分高的幂模 \(\varpi^a\) 为零。这证明了两项的断言。
+\end{proof}
+
+扩张系数以分裂特征多项式后，\(eL\) 张成所有单位本征值的广义本征空间之和。事实上 \(U\) 和它在 \(eL\) 上的逆都保持整格，所以那一项上每个本征值及其倒数都整。在余项上，某个 \(U^d\) 的矩阵各元都属于 \(\varpi\mathcal O\)，故其非零本征值都有正赋值。若两个整格之间的映射与给定的算子可交换，它就与每个 \(U^{m!}\) 可交换，取极限亦然。因此在层数变化时可沿相容映射传递普通投影。这里的收敛是逐个有限层断言的。例如令 \(U\) 在 \(L_r=\mathcal O[X]/(X^r)\) 上乘以 \(X\)。每个 \(L_r\) 上的投影都是零，但给定 \(m\) 后，只要取 \(r>m!\)，就有 \(U^{m!}(1)=X^{m!}\notin\varpi L_r\)。各层上达到固定精度所需的幂次未必有统一上界。
+
+\subsection{普通 Hecke 代数}
+\label{n3:subsec:2802:03}
+
+在一个固定的经典空间中，普通投影和所有 Hecke 算子可交换。把算子 \(T_n\) 限制到普通部分，它们生成的交换整代数就是该空间的\term[putongHeckedaishu]{普通 Hecke 代数}[ordinary Hecke algebra]。这里用全部 \(n\ge1\)；若素数 \(\ell\) 整除层数，\(T_\ell\) 指 \(U_\ell\)。这能保留普通稳定化所选择的单位根。
+
+\ProseParagraphBreak
+
+为什么可用这个代数来辨认本征形式？设系数已扩张到特征零的分裂域 \(K\)，普通尖点形式空间记为 \(S\)，其 Hecke 代数记为 \(H\)。考虑配对 \((t,f)\mapsto a_1(tf)\)。由 \(a_1(T_nf)=a_n(f)\)，若 \(f\) 与每个 \(t\) 的配对为零，则 \(f\) 的所有系数为零。反过来，若 \(t\) 与所有形式的配对都为零，则对任意 \(f\) 与 \(n\)，
+\[
+                   a_n(tf)=a_1(T_ntf)=a_1(tT_nf)=0.
+\]
+故 \(t\) 在 \(S\) 上为零。两边有限维，配对在两边均非退化，因而是完美配对。现在给定 \(K\)-代数同态 \(\lambda:H\to K\)，看作线性泛函，它确定唯一的 \(f\in S\)。对 \(t,t'\in H\) 有 \(\lambda(t't)=\lambda(t')\lambda(t)\)，再次用配对即得 \(tf=\lambda(t)f\)。而且 \(a_1(f)=\lambda(1)=1\)，\(a_n(f)=\lambda(T_n)\)。
+
+\ProseParagraphBreak
+
+要让权变化，先固定两项有限数据。取模 \(N\) 的特征 \(\chi\)，记 \(\omega\) 为 Teichmüller 特征，选取 \(j\bmod(p-1)\) 使 \(\chi(-1)(-1)^j=1\)。权空间上取有限分量为 \(\omega^j\) 的圆盘。在整数权 \(k\) 处，令 \(\varepsilon\) 为 \(\Gamma=1+p\mathbb Z_p\) 上的有限阶特征，并将它按平凡作用扩张到 \(\mu_{p-1}\)。定义
+\[
+             \eta_k=\omega^{j-k}\varepsilon,\qquad
+             \kappa(x)=x^k\eta_k(x)\quad(x\in\mathbb Z_p^\times).
+\]
+如此 \(\kappa|_{\mu_{p-1}}=\omega^j\)，而相应经典形式的 Dirichlet 特征是 \(\chi\eta_k\)。特别地，\((\chi\eta_k)(-1)=(-1)^k\)，与经典权的奇偶性相符。采用\hyperref[n3:sec:2801]{上一节}的 \(\gamma=1+p\) 和 \(T=\kappa(\gamma)-1\)，这一权给 \(T\) 指定的值是 \(t_{k,\varepsilon}=\gamma^k\varepsilon(\gamma)-1\)。若改用以权二为原点的坐标 \(S=\gamma^{-2}(1+T)-1\)，则在同一点有 \(1+S=\gamma^{k-2}\varepsilon(\gamma)\)。这正是另一种常见写法中出现 \(k-2\) 的缘由。以下取含有 \(\chi\) 各值的整数环 \(\mathcal O\)，记 \(\Lambda=\mathcal O[[T]]\)。
+
+\ProseParagraphBreak
+
+把不同权的算子放在一起时，可以对每一对 \((k,\varepsilon)\)，\(k\ge2\)，取相应的经典普通 Hecke 代数。若 \(\varepsilon\) 的阶为 \(p^r\)，它在主单位群上通过 \(\Gamma/\Gamma^{p^r}\) 分解，对应于模 \(p^{r+1}\) 的特征。这里取层 \(Np^{r+1}\)、特征 \(\chi\eta_k\) 的代数，并将系数扩张到含 \(\varepsilon\) 值的整数环。\(r=0\) 时也保留一级 \(p\)，以便使用 \(U_p\)。在这些代数的直积中，同一个下标的 \(T_n\) 给出一个元素，\(\Lambda\) 也可经各处的代入 \(T=t_{k,\varepsilon}\) 作用。由它们生成的闭子代数记作 \(\mathbb T^{\mathrm{ord}}\)，闭包取各坐标的 \(p\) 进拓扑所给的乘积拓扑。它同时记录了上述经典空间中的算子及其间的同余。\hyperref[n3:subsec:2802:04]{下一小节}的定理说明，对这个代数取一个算术权的纤维，就能恢复该权的整个经典普通 Hecke 代数。
+
+\subsection{Hida 控制定理}
+\label{n3:subsec:2802:04}
+
+\begin{theorem}[Hida 控制定理]\label{n3:thm:hida-ordinary-control}
+ 在上述假设下，\(\mathbb T^{\mathrm{ord}}\) 是有限自由 \(\Lambda\)-模。设 \(k\ge2\)，\(\varepsilon\) 的阶为 \(p^r\)，取 \(\mathbb Q_p\) 的有限扩张，使其整数环 \(\mathcal O'\) 包含 \(\mathcal O\) 和 \(\varepsilon\) 的各值。置 \(t=t_{k,\varepsilon}\)，记 \(H^{\mathrm{ord}}_k(Np^{r+1},\chi\eta_k;\mathcal O')\) 为相应的经典普通 Hecke 代数。则有环同构
+ \[
+     \mathbb T^{\mathrm{ord}}\otimes_{\Lambda,\, T\mapsto t}\mathcal O'
+       \ \simeq\ H^{\mathrm{ord}}_k(Np^{r+1},\chi\eta_k;\mathcal O'),
+ \]
+ 其下每个 \(T_n\) 都映为同下标的经典算子。
+\end{theorem}
+
+这里引用 Hida 的有限性和控制定理，采用\cite[第~54--55~页，第~1~节~(C1)、(C2)]{Hida2011HeckeFields}的坐标与特征约定。该处的固定偶特征是 \(\psi=\chi\omega^j\)。文献先构造由 Hecke 算子生成的大代数，再给出上述特殊化。要辨认它与前面直积中的闭代数，只需检查所有特殊化的核交为零。事实上把大代数的一个元素按其有限自由基展开。控制定理识别算术专门化与该自由模张量后的纤维，因而每个基的系数都单独求值。若所有纤维中的像为零，则每个系数幂级数在 \(\varepsilon=1\)、\(k=2+(p-1)p^m\) 的各点都为零。这些互异点趋于圆盘内的 \(\gamma^2-1\)，由幂级数的孤立零点性质，每个系数均恒为零。大代数作为有限自由模是紧的，各坐标的特殊化连续，所以它在直积中的像闭。该像正是由 \(\Lambda\) 与这组 Hecke 算子生成的闭代数。
+
+\ProseParagraphBreak
+
+特别地，权改变时，整个经典尖点形式空间的维数可能增长，但这一圆盘上各算术权的普通部分维数相同。张量到相应的特征零域后，定理右端的维数等于左端自由模的秩；\hyperref[n3:subsec:2802:03]{上一小节}的系数配对又表明，右端维数也就是普通尖点形式空间的维数。
+
+\subsection{Hida 家族的算术点}
+\label{n3:subsec:2802:05}
+
+设普通大代数非零，取其一个极小素理想 \(\mathfrak a\)，写 \(\mathbb I=\mathbb T^{\mathrm{ord}}/\mathfrak a\)。对应的不可约分支上的归一化本征展开
+\[
+              \mathcal F(q)=\sum_{n\ge1}(T_n\bmod\mathfrak a)\,q^n
+                        \ \in\mathbb I[[q]]
+\]
+称为一个\term[Hidajiazu]{Hida 家族}[Hida family]。这是在分支上逐个记录 Fourier 系数的幂级数，首项系数等于一。由于 \(\mathbb T^{\mathrm{ord}}\) 在整环 \(\Lambda\) 上有限自由，\(\Lambda\) 的非零元在大代数中都是非零因子，而 Noether 环中每个极小素理想都由零因子组成。所以 \(\mathfrak a\cap\Lambda=0\)，\(\Lambda\) 嵌入 \(\mathbb I\)，且 \(\mathbb I\) 在 \(\Lambda\) 上整。给定一个算术权，按整扩张的素理想存在定理，可在该权的核上方取一个素理想。其剩余域是底下剩余域的有限扩张，故原来的系数嵌入可以延拓到这个域。这样在该权上方至少有一个点，也可能有多个。
+
+\ProseParagraphBreak
+
+具体说来，设连续同态 \(P:\mathbb I\to\overline{\mathbb Q}_p\) 延拓所选的系数嵌入，而且 \(P(T)=\gamma^k\varepsilon(\gamma)-1\)，其中 \(k\ge2\) 且 \(\varepsilon\) 为有限阶。这样的点称为\term[suanshudian]{算术点}[arithmetic point]。由\cref{n3:thm:hida-ordinary-control}，\(P\) 的算子本征值来自层 \(Np^{r+1}\) 的经典普通 Hecke 代数。用上面的完美配对，就得到归一化普通尖点本征形式 \(f_P\)，它的第 \(n\) 个系数恰为 \(P(T_n\bmod\mathfrak a)\)。特别是 \(a_p(f_P)\) 为单位。反过来，一个这样的经典归一化普通本征形式给出普通大代数的同态；其核至少包含一个极小素理想，故该形式属于某个分支。
+
+\ProseParagraphBreak
+
+\cref{n3:exm:ordinary-stabilization-eleven}的形式就在 \(p=5,\ N=11,\ j=2,\ \chi=1\) 的分量上。在 \(k=2,\ \varepsilon=1\) 处，它是层五十五的普通本征形式，其原始层为十一。若仍取 \(\varepsilon=1\)，权取 \(k=6\)，则 \(\eta_6=\omega^{2-6}=1\)，同一分支在该权也有层五十五、平凡特征的经典普通本征形式。两点的系数同由 \(\mathbb I\) 中的元素专门化而来。控制定理指定的是容纳这些形式的层；要判定每个形式的原始层，仍须辨认其新旧分解。至于权一，或者圆盘上不能写成上述算术权的点，有限代数仍可在该点取值，上述 \(k\ge2\) 的控制定理却没有断言所得展开为经典形式。

@@ -1,0 +1,107 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第29章　类群增长的 Iwasawa 理论
+
+\chapter[类群增长的 Iwasawa 理论]{\mbox{类群增长的}\allowbreak\space\mbox{Iwasawa 理论}}
+\label{n3:ch:29}
+\BookChapterNumber{n3:ch:29}
+
+\begin{chapterabstract}
+设数域塔的第 \(n\) 层是底域的 \(p^n\) 次循环扩张。为了计算 \(p\) 在各层类数中的指数，先用范数把阶为 \(p\) 的幂的理想类连成逆极限。选定 Galois 群的一个拓扑生成元，逆极限便成为单变量幂级数环上的模。分歧素位的惯性群给出从这个模恢复有限层类群的关系，幂级数模的初等因子则决定类数的增长率。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 写出分圆塔的第 \(n\) 层，利用 Frobenius 计算未分歧素数在这一层的分解。
+ \item 将单变量完备群代数写成形式幂级数环，用 Weierstrass 除法计算有限层商环的秩。
+ \item 从高度一处的局部分解读出扭模的初等因子，分辨哪些信息仍保留在特征理想中。
+ \item 确定范数逆极限到有限层类群的核，并由各初等因子的长度推出 Iwasawa 类数公式。
+\end{itemize}
+\end{learninggoals}
+
+在数域塔的一层中，一个非主理想延拓到高层后可能成为主理想。若只沿着延拓观察，原来的理想类就可能消失。本章改用范数，从高层向低层追踪理想类。
+
+\ProseParagraphBreak
+
+先取各层普通理想类群中阶为 \(p\) 的幂的元素。每层选一个类，要求每个类的范数恰好等于下一低层所选的类。把所有这样的相容族组成一个模，就能同时研究整座塔的类群。Iwasawa\footnote{\OriginalHanName{岩澤健吉}（\OriginalHanName{いわさわ けんきち}，Kenkichi Iwasawa，1917--1998），日本数学家，研究了无穷代数扩张中理想类群的结构与类数的增长。} 的类数公式断言：设 \(h_n\) 是 \(\mathbb Z_p\) 扩张的第 \(n\) 层普通类数，则从充分高的层起，\(v_p(h_n)=\mu p^n+\lambda n+\nu\)，其中三个系数与 \(n\) 无关\cite[第~391~页]{Iwasawa-Infinite-Abelian}。
+% 人物资料：https://id.ndl.go.jp/auth/ndlna/00024036 ；https://www.ms.u-tokyo.ac.jp/library/iwasawa.pdf
+
+\ProseParagraphBreak
+
+先在\secref{n3:sec:2901}计算有理数域的分圆塔，看看 Frobenius 的阶怎样随层数变化。为了用一个模描述各层，\secref{n3:sec:2902}和\secref{n3:sec:2903}建立完备群代数及其扭模的分解。最后，\secref{n3:sec:2904}用各分歧素位的惯性群算出范数逆极限投影到有限层的核，再从模的初等因子读出类数的增长率。
+
+\input{Part07/Chapter29/Section2901}
+\input{Part07/Chapter29/Section2902}
+\input{Part07/Chapter29/Section2903}
+\input{Part07/Chapter29/Section2904}
+
+\begin{chaptersummary}
+类数增长公式从某一层以后才采用统一的写法。先选第 \(m\) 层，使其以上仍分歧的素位都完全分歧，再比较极限模与各层类群。若 \(Y\) 是范数逆极限 \(X\) 投影到第 \(m\) 层的核，则第 \(n\) 层的核由范数元素 \(\nu_{n,m}\) 乘 \(Y\) 得到。因此 \(X/\nu_{n,m}Y\) 就是第 \(n\) 层的 \(p\) 主类群。计算其阶时，可将 \(Y\) 换成由初等因子组成的直和，再乘上一个最终恒定的有限修正项。由 \(p\) 的幂消去的因子给出 \(\mu p^n\)，由 Weierstrass 多项式消去的因子给出 \(\lambda n\)。\hyperref[n3:ch:30]{下一章}从测度的积分构造同一类幂级数，用它记录不同整数点处的 \(L\) 值。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:dyadic-tower-frobenius}
+ 在 \(\mathbb Q\) 的分圆 \(\mathbb Z_2\) 扩张中，求 \(7\) 与 \(17\) 各自在次数八的一层分解为几个素理想，各自的剩余次数是多少。若改以 \(K=\mathbb Q(\sqrt2)\) 为底域，这一层的编号是多少？
+\end{exercise}
+\begin{solution}
+ 主单位因子是 \(1+4\mathbb Z_2\)，可取生成元 \(5\)。\(7\) 的主单位部分为 \(-7\)，\(17\) 本身就是主单位。在 \(1+4\mathbb Z_2\) 上，非平凡单位 \(u\) 满足 \(v_2(\log u)=v_2(u-1)\)，且 \(v_2(\log5)=2\)。故两 Frobenius 分别写成 \(5^a\) 时，指数的赋值为 \(v_2(-8)-2=1\) 与 \(v_2(16)-2=2\)。在阶八的循环群中，两者的阶分别为四和二。因此 \(7\) 分为两个剩余次数四的素理想，\(17\) 分为四个剩余次数二的素理想。因为 \(K=C_1\)，次数八的 \(C_3\) 在 \(K\) 上的次数为四，是重新编号后的第二层。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:inverse-limits-two-transitions}
+ 取同一列群 \(B_n=\mathbb Z/p^{n+1}\mathbb Z\)（\(n\ge0\)）。第一种过渡映射 \(B_{n+1}\to B_n\) 为自然约化，第二种为先乘 \(p\) 再约化。分别求两种逆极限，并确定极限在 \(B_n\) 中的像。
+\end{exercise}
+\begin{solution}
+ 对自然约化，相容族恰是一个 \(p\) 进整数的全部余类，因此极限为 \(\mathbb Z_p\)。每一层的余类都有整数代表，用这个整数在所有层的余类就得到一个提升，故投影的像为 \(B_n\)。在第二种系统中，相容族 \((b_n)\) 满足 \(b_n=p^k b_{n+k}\bmod p^{n+1}\)。固定 \(n\)，取 \(k=n+1\)，即得 \(b_n=0\)。于是极限及其每一层的像均为零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:iwasawa-change-coordinate-linear}
+ 设 \(\mathcal O\) 为 \(p\) 进数域的整数环，\(a\) 属于其极大理想，取 \(\Lambda=\mathcal O[[T]]\) 及 \(M=\Lambda/(T-a)\)。改取拓扑生成元 \(\gamma^u\)（\(u\in\mathbb Z_p^\times\)），写 \(S=(1+T)^u-1\)。求用 \(S\) 表示的特征理想，并在 \(a\ne0\) 时比较新根与 \(a\) 的赋值。
+\end{exercise}
+\begin{solution}
+ 在 \(M\) 上对 \(T\) 求值于 \(a\)，给出 \(M\simeq\mathcal O\)。于是 \(S\) 按乘以 \(b=(1+a)^u-1\) 作用，且 \(b\) 仍属于极大理想。用 \(S-b\) 除任意 \(\mathcal O[[S]]\) 中的幂级数，所得常数余式就是它在 \(b\) 处的值，故求值的核为 \((S-b)\)。这是这个循环模的特征理想。二项展开的首项 \(ua\) 与 \(a\) 赋值相同，所有高次项 \(\binom uj a^j\) 的赋值都更大，因为 \(\binom uj\in\mathbb Z_p\)。所以 \(a\ne0\) 时 \(b\) 与 \(a\) 的赋值相同。两种坐标下均有 \(\mu=0,\ \lambda=1\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:iwasawa-p-primary-exponents}
+ 令 \(\Lambda=\mathbb Z_p[[T]]\)，\(M_1=(\Lambda/(p))^2,\ M_2=\Lambda/(p^2)\)。比较它们在 \((p)\) 处的初等因子、特征理想，以及各自模去 \(\omega_n=(1+T)^{p^n}-1\) 后有限群的阶与指数。这里群的指数指消去全群的最小正整数。
+\end{exercise}
+\begin{solution}
+ 在高度一素理想 \((p)\) 处局部化，两个模的初等因子指数分别为 \((1,1)\) 和 \((2)\)。在其余高度一处 \(p\) 可逆，两模都为零。所以它们的特征理想都是 \((p^2)\)，但在 \((p)\) 处不同构。除以首一 Weierstrass 多项式 \(\omega_n\)，可知 \(\Lambda/(\omega_n)\) 在 \(\mathbb Z_p\) 上有基 \(1,T,\ldots,T^{p^n-1}\)。再模去 \(p\) 或 \(p^2\)，所得两群分别为 \((\mathbb Z/p\mathbb Z)^{2p^n}\) 与 \((\mathbb Z/p^2\mathbb Z)^{p^n}\)。两者的阶都是 \(p^{2p^n}\)，指数分别是 \(p\) 和 \(p^2\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:iwasawa-cyclotomic-factor}
+ 对 \(j\ge1\) 令 \(D=\mathbb Z_p[[T]]/(\Phi_{p^j}(1+T))\)。对 \(n\ge m\ge j\)，分别求 \(D/\omega_nD\) 的 \(\mathbb Z_p\) 秩和 \(D/\nu_{n,m}D\) 的长度，其中 \(\nu_{n,m}=\omega_n/\omega_m\)。
+\end{exercise}
+\begin{solution}
+ 多项式 \(\Phi_{p^j}(1+T)\) 首一，次数 \(d=p^{j-1}(p-1)\)，模 \(p\) 等于 \(T^d\)，故 \(D\) 在 \(\mathbb Z_p\) 上自由，秩为 \(d\)。又因 \(\Phi_{p^j}(X)\mid X^{p^j}-1\)，在 \(D\) 中 \((1+T)^{p^m}=1\)。所以 \(\omega_n D=0\)，第一个商仍有秩 \(d\)。求第二个商时，先在幂级数环中把 \(\nu_{n,m}\) 写成 \(1+(1+T)^{p^m}+\cdots+(1+T)^{(p^{n-m}-1)p^m}\)，再到 \(D\) 中求值，结果是 \(p^{n-m}\)。所得商为 \((\mathbb Z/p^{n-m}\mathbb Z)^d\)，长度是 \(d(n-m)\)，包括 \(n=m\) 时的零长度。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:iwasawa-dyadic-smith}
+ 令 \(D=\mathbb Z_p[[T]]/(T^2)\)。对 \(n\ge1\) 求 \(D/\nu_{n,0}D\) 的两个 Smith 不变因子，分别处理奇素数与 \(p=2\)。
+\end{exercise}
+\begin{solution}
+ 写 \(q=p^n\)。在 \(D\) 中有 \(\nu_{n,0}=q+\binom q2 T\)。相对于基 \(1,T\)，其乘法矩阵为
+ \[
+       \begin{pmatrix}q&0\\ \binom q2&q\end{pmatrix}.
+ \]
+ 第一个不变因子由所有矩阵元的最大公因子决定，两个不变因子的乘积由行列式 \(q^2\) 决定，均取相差单位的代表。若 \(p\) 为奇素数，\(\binom q2=q(q-1)/2\) 与 \(q\) 的赋值相同，因此两个因子均为 \(p^n\)。若 \(p=2\)，\(\binom q2\) 的赋值为 \(n-1\)，故两个因子为 \(2^{n-1}\) 和 \(2^{n+1}\)。当 \(n=1\) 时，第一个因子是一，相应直和项为零。在两种情形中，总长度都是 \(2n\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:iwasawa-reindex-growth}
+ 设从第 \(n\) 层起已知类数公式成立。怎样从连续三层的指数 \(e_n,e_{n+1},e_{n+2}\) 恢复三个系数？用一组数值 \(p=3,\ e_2=22,\ e_3=61,\ e_4=172\) 验算。另以原塔的第 \(r\) 层为底域，重新从零编号，增长系数如何改变？
+\end{exercise}
+\begin{solution}
+ 写 \(e_n=\mu p^n+\lambda n+\nu\)。相邻两项之差为 \(\mu(p-1)p^n+\lambda\)，再取一次差便消去 \(\lambda\)。逐个解得
+ \[
+   \mu=\frac{e_{n+2}-2e_{n+1}+e_n}{(p-1)^2p^n},\qquad
+   \lambda=e_{n+1}-e_n-\mu(p-1)p^n,\qquad
+   \nu=e_n-\mu p^n-\lambda n .
+ \]
+ 题给数值的二次差为 \(72\)，分母为 \(36\)，故 \(\mu=2\)。再用 \(39-2\cdot2\cdot9=3\)，得 \(\lambda=3\)，故 \(\nu=22-18-6=-2\)。对重新编号的塔，第 \(k\) 层指数为 \(e_{r+k}=(p^r\mu)p^k+\lambda k+(\nu+r\lambda)\)，所以新系数依次为 \(p^r\mu,\lambda,\nu+r\lambda\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:iwasawa-two-variable-null}
+ 取 \(R=\mathbb Z_p[[T_1,T_2]]\) 和 \(M=R/(p,T_1)\)。证明 \(M\) 在每个高度一素理想处都局部化为零。若同时令 \((1+T_i)^{p^n}=1\)（\(i=1,2\)），所得有限商有多少个元素？
+\end{exercise}
+\begin{solution}
+ 理想 \((p)\) 和 \((p,T_1)\) 的商环分别为 \(\mathbb F_p[[T_1,T_2]]\) 和 \(\mathbb F_p[[T_2]]\)，都是整环。因此任何包含 \(p,T_1\) 的素理想下方都有长至少为二的素理想链 \((0)\subsetneq(p)\subsetneq(p,T_1)\)。高度一素理想必遗漏 \(p,T_1\) 中至少一个，局部化后这个元素既可逆又消去 \(M\)，所以局部化为零。另一方面，\(M=\mathbb F_p[[T_2]]\) 本身无限。在 \(M\) 中第一个有限层关系已成立，第二个关系化为 \(T_2^{p^n}=0\)。所得商在 \(\mathbb F_p\) 上有基 \(1,T_2,\ldots,T_2^{p^n-1}\)，共有 \(p^{p^n}\) 个元素。单变量情形中伪零模必有限的结论，在两个变量时已经失效。
+\end{solution}

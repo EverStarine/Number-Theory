@@ -1,0 +1,102 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2040 至 2045 行。
+
+\section{三素数问题的圆法}
+\label{n2:sec:1901}
+
+\hyperref[n2:ch:18]{上一章}用指数和记录所有可能的底数，再用积分挑出幂和等于 \(N\) 的各组底数。这次要数 \(N\) 的三素数表示。为了利用等差数列中的素数定理，可以先给素数 \(p\) 取权 \(\log p\)。计算时改用 von Mangoldt 函数，它给 \(p,p^2,p^3,\ldots\) 的权都是 \(\log p\)，因而最后要扣除含有这些高次幂的表示。
+
+\ProseParagraphBreak
+
+这样选权还有一个好处。频率为零时，所有指数因子都为 \(1\)，求和到 \(x\) 的总权就是 \(\psi(x)\)，由素数定理知它渐近于 \(x\)。对固定的模数 \(q\)，将求和限制在某个与 \(q\) 互素的类里，主项变为 \(x/\varphi(q)\)。当频率靠近 \(a/q\) 时，按剩余类求和，就能用这条公式估计各个互素类的贡献。
+
+\subsection{三重表示数的积分公式}
+\label{n2:subsec:1901:01}
+
+固定整数 \(N\ge3\)，记 \(L\coloneqq\log(2N)\)，\(e(t)\coloneqq\exp(2\pi i t)\)。先允许各加数取素数幂。von Mangoldt 函数在 \(p^j\) 处取值 \(\log p\)（\(j\ge1\)），在其余正整数处取零。定义
+\[
+ S(\alpha)\coloneqq\sum_{1\le n\le N}\Lambda(n)e(\alpha n),
+ \qquad
+ V(\beta)\coloneqq\sum_{1\le n\le N}e(\beta n).
+\]
+\(\alpha\) 与 \(\beta\) 都可看作圆周 \(\mathbb R/\mathbb Z\) 上的点，积分用弧长测度，圆周总长取为 \(1\)。对方程的三个位置分别计数，写
+\[
+ \begin{aligned}
+ R_\Lambda(N)&\coloneqq
+  \sum_{\substack{n_1+n_2+n_3=N\\ n_1,n_2,n_3\ge1}}
+       \Lambda(n_1)\Lambda(n_2)\Lambda(n_3),\\
+ R_P(N)&\coloneqq
+  \sum_{\substack{p_1+p_2+p_3=N\\p_i\text{ 为素数}}}
+       (\log p_1)(\log p_2)(\log p_3).
+ \end{aligned}
+\]
+\symidx{\(R_\Lambda(N)\)：三素数问题的 von Mangoldt 加权表示数}%
+在 \(R_P\) 中三个素数可以相等，每个有序表示的权都严格为正。展开 \(S(\alpha)^3\)，再将每一项乘以 \(e(-N\alpha)\) 积分。若 \(n_1+n_2+n_3=N\)，指数因子的积分为 \(1\)，该项的权便保留下来。否则指数因子的积分为零。因此有精确等式
+\begin{equation}\label{n2:eq:ternary-prime-integral}
+ R_\Lambda(N)=\int_0^1 S(\alpha)^3 e(-N\alpha)\,\mathrm d\alpha .
+\end{equation}
+\begin{example}\label{n2:exm:ternary-prime-eleven}
+ 先把 \(11\) 的三个素数加数按从小到大的顺序排列。最小项至多为 \(3\)，只能取 \(2\) 或 \(3\)。若取 \(2\)，其余两项之和为 \(9\)，其中必有一个 \(2\)，于是得到 \((2,2,7)\)。若取 \(3\)，其余两项都至少为 \(3\)，和为 \(8\)，只剩 \((3,3,5)\)。两组各有三个排列，故
+ \[
+ R_P(11)=3(\log2)^2\log7+3(\log3)^2\log5.
+ \]
+ 若改用 \(\Lambda\)，不超过 \(11\) 的高次素数幂还有 \(4,8,9\)。后二者各自再加两个最小的素数 \(2\) 就超过了 \(11\)；含 \(4\) 的新组合恰有 \((2,4,5)\) 和 \((3,4,4)\)。它们分别有六个和三个排列。计算 \(R_\Lambda(11)\) 时，两个组合里每个 \(4\) 的权都取 \(\log2\)。
+\end{example}
+
+\subsection{三素数表示的局部条件}
+\label{n2:subsec:1901:02}
+
+三个奇素数之和必为奇数。若 \(N\) 是偶数，则每个三素数表示都至少有一个位置是 \(2\)。即使把另两个加数放宽为任意正整数，选定其中一个后，最后一个仍由方程唯一确定。因此偶数的这种表示至多有 \(3N\) 个。若 \(N\) 是奇数，奇偶性允许三个位置都取奇素数。若有位置取 \(2\)，就恰有两个位置取 \(2\)，余下一项只能等于 \(N-4\)。
+
+\ProseParagraphBreak
+
+固定素数 \(\ell\)。大于 \(\ell\) 的素数约化模 \(\ell\) 后都在非零类里，故可先问三个非零类能否加出 \(N\bmod\ell\)。若 \(\ell=2\)，三个类都只能取 \(1\)，所得目标类必须是奇数类。若 \(\ell\) 是奇素数，且 \(N\not\equiv2\bmod\ell\)，取 \(1,1,N-2\) 就得到三个非零类。若 \(N\equiv2\bmod\ell\)，改取 \(-1,1,2\)，三个类也都非零。因而奇素数处的每个目标类都有解。\secref{n2:sec:1903}将进一步计算这些三元组的个数，求出主项在各素数处的因子。
+
+\subsection{高次素数幂的贡献}
+\label{n2:subsec:1901:03}
+
+\(\Lambda\) 的卷积恒等式便于估计 \(S(\alpha)\)，代价是要在最后扣去至少含一个高次素数幂的表示。先固定这个幂及其位置，就只剩一道两数相加的方程。
+\begin{lemma}\label{n2:lem:ternary-prime-powers}
+ 对每个整数 \(N\ge3\)，有
+ \[
+ 0\le R_\Lambda(N)-R_P(N)\ll N^{3/2}\bigl(\log(2N)\bigr)^2 .
+ \]
+\end{lemma}
+\begin{proof}
+ 差中各项非负。指定一个位置取 \(p^j\)，其中 \(j\ge2,\ p^j\le N\)。其余两项满足 \(u+v=N-p^j\)，故至多有 \(N\) 对正整数可选，每对的权 \(\Lambda(u)\Lambda(v)\) 至多为 \(L^2\)。三个位置都计入后，若一个表示含好几个高次幂，便可能多计，但仍给出上界。于是
+ \[
+ R_\Lambda(N)-R_P(N)
+ \le 3NL^2\sum_{\substack{p^j\le N\\ j\ge2}}\log p
+ =3NL^2\bigl(\psi(N)-\theta(N)\bigr).
+ \]
+ 由式~\eqref{n2:eq:pnt-prime-power-gap}，最后一个括号为 \(O(\sqrt N)\)，即得结论。
+\end{proof}
+因此只要能在充分大的奇数上证明 \(R_\Lambda(N)\) 具有 \(N^2\) 量级的一致下界，就能把高次素数幂全数扣去，仍有三个素数之和的表示。
+
+\subsection{主弧尺度的选择}
+\label{n2:subsec:1901:04}
+
+当 \(\alpha=a/q+\beta\) 时，把 \(n\) 按模 \(q\) 分组，\(e(an/q)\) 在每组上固定。若 \(\beta\) 较小，组内变化的因子 \(e(\beta n)\) 可以用部分求和处理。\chapref{n2:ch:10}的 Siegel--Walfisz 定理在 \(q\) 不超过对数的任意固定次幂时给出所需的素数分布。取常数 \(B>0\)，令 \(Q\coloneqq L^B\)。用 \(\|t\|\) 表示 \(t\) 到最近整数的距离，定义
+\begin{equation}\label{n2:eq:ternary-prime-arcs}
+ \begin{aligned}
+ \mathfrak M(q,a)&\coloneqq\{\alpha\in\mathbb R/\mathbb Z:
+                              \|\alpha-a/q\|\le Q/N\},\\
+ \mathfrak M&\coloneqq
+ \bigcup_{\substack{1\le q\le Q\\0\le a<q,\ (a,q)=1}}\mathfrak M(q,a),
+ \qquad
+ \mathfrak m\coloneqq (\mathbb R/\mathbb Z)\setminus\mathfrak M .
+ \end{aligned}
+\end{equation}
+分母 \(1\) 对应以 \(0\) 为中心的一条弧。对弧上的点，都把 \(\alpha\) 写为 \(a/q+\beta\bmod1\)，其中 \(|\beta|\le Q/N\)。这样，画在区间两端的两段也可合起来对 \(\beta\) 积分。上述不同的弧心在圆周上至少相距 \(1/Q^2\)，因为作差再减去最近整数后，分子仍是非零整数，分母至多为 \(Q^2\)。固定 \(B\)，当 \(N\) 足够大时 \(2Q^3<N\)，上述主弧因而两两不交。它们至多有 \(\sum_{q\le Q}q\ll Q^2\) 条，总长度为 \(O(Q^3/N)\)。
+
+\begin{lemma}\label{n2:lem:ternary-prime-denominators}
+ 固定 \(B>0\)。对充分大的 \(N\)，每个 \(\alpha\in\mathfrak m\) 都有一个既约分数 \(a/q\)，满足 \(Q<q\le2N/Q\) 及 \(\|\alpha-a/q\|\le 1/q^2\)。
+\end{lemma}
+\begin{proof}
+ 令 \(D=\lceil N/Q\rceil\)。把 \([0,1)\) 等分为 \(D\) 个区间，在其中放入 \(0,\alpha,\ldots,D\alpha\) 的小数部分。必有两点落在同一区间；取两下标之差，得到 \(1\le q_0\le D\) 和整数 \(a_0\)，使 \(|q_0\alpha-a_0|\le1/D\)，这里取了 \(\alpha\) 的一个实代表元。将 \(a_0/q_0\) 约为 \(a/q\)，则
+ \[
+ |\alpha-a/q|\le 1/(q_0D)\le1/(qD)\le1/q^2 .
+ \]
+ 又 \(1/D\le Q/N\)。若 \(q\le Q\)，\(\alpha\) 便落在分母为 \(q\) 的主弧上。故 \(q>Q\)，而 \(q\le D\le2N/Q\)，因为此时 \(N/Q\ge1\)。
+\end{proof}
+主弧上按 \(n\bmod q\) 分组。次弧上仍可选用有理逼近，但分母既大于 \(Q\)，又不超过 \(2N/Q\)。\hyperref[n2:sec:1902]{下一节}的估计中，随着分母增大，有的项减小，有的项增大，因此两侧的限制都要用到。

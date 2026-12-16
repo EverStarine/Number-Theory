@@ -1,0 +1,142 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 11.3 Newton 多边形与扩张稳定性
+% 纲要位置：数论计划纲要.md，第 600 行。
+
+\section{Newton 多边形与扩张稳定性}
+\label{n1:sec:1103}
+
+若首一多项式的常数项非零，它与各根的乘积至多相差一个符号，因而它的赋值等于各根的赋值之和。若两个根的赋值不同，仅有总和就分辨不出各自的值。还可以考察中间系数，因为每个中间系数都等于一些根的乘积之和再乘以相应的符号。
+
+\ProseParagraphBreak
+
+例如 \(X^3-3X^2-3X+9\) 的三个根在 \(v_3\) 下的赋值之和为 \(2\)。把常数项到首项的赋值 \(2,1,1,0\) 依次标在横坐标 \(0,1,2,3\) 处。这些点的凸包下边界由两条线段组成。下面将证明，斜率为 \(-1\) 的第一段对应一个赋值为 \(1\) 的根，斜率为 \(-1/2\) 的第二段对应两个赋值为 \(1/2\) 的根。
+
+\ProseParagraphBreak
+
+略微改动多项式的系数，新根是否仍生成原来的域？判断所允许的改动幅度时，要量出原来的根与其他共轭根之间的距离。
+
+% 纲要位置：数论计划纲要.md，第 602 行。
+\subsection{斜率、根赋值和重数}
+\label{n1:subsec:1103:01}
+
+设 \(K\) 是完备离散赋值域，\(v(\pi)=1\)，其中 \(\pi\) 为统一化元。把 \(v\) 唯一延拓到固定的代数闭包 \(\overline K\)，仍取 \(v(0)=+\infty\)。对首一多项式 \(F=\sum_{i=0}^n c_iX^i\)，先除去零根贡献的 \(X\) 的幂，以下设 \(c_0\ne0\)。在平面上标出所有 \(c_i\ne0\) 的点 \((i,v(c_i))\)。这些点的凸包从最左点到最右点的下边界称为 \(F\) 的\term[Newtonduobianxing]{Newton 多边形}[Newton polygon]。
+
+\begin{theorem}[Newton 多边形的根赋值定理]\label{n1:thm:newton-root-valuations}
+	设 \(K\) 为完备离散赋值域，\(F\in K[X]\) 首一且常数项非零。若 \(F\) 的 Newton 多边形有一条斜率为 \(-s\)、水平长度为 \(h\) 的边，则 \(F\) 在 \(\overline K\) 中恰有 \(h\) 个赋值为 \(s\) 的根，按重数计算。各边给出全部根的赋值。
+\end{theorem}
+\begin{proof}
+	把根按赋值 \(r_1\le\cdots\le r_n\) 排列，记 \(S_0=0,\ S_j=r_1+\cdots+r_j\)。系数 \(c_{n-j}\) 是取 \(j\) 个根所得各乘积之和再乘以 \((-1)^j\)，每项的赋值都至少为 \(S_j\)。当 \(0<j<n\) 且 \(r_j<r_{j+1}\) 时，只有取前 \(j\) 个根的那一项达到 \(S_j\)，所以 \(v(c_{n-j})=S_j\)。在 \(j=0,n\) 处也有等号。
+
+	以 \((n-j,S_j)\) 为顶点画折线，从左到右的斜率依次为 \(-r_n,\ldots,-r_1\)。这些斜率不减，所以折线是向下的凸边界。每个系数点都在这条折线上或它的上方，而且折线的两端及每个转折点处都有相应的系数点。因此它恰好是系数点凸包的下边界。若某个赋值重复出现 \(h\) 次，相应的 \(h\) 条水平长度为 \(1\) 的线段具有相同的斜率，合为一条水平长度为 \(h\) 的边。
+\end{proof}
+
+\begin{example}\label{n1:exm:newton-cubic-two-slopes}
+	节首三次式的四个系数点从左到右为 \((0,2),(1,1),(2,1),(3,0)\)。图中的点 \((2,1)\) 在下边界上方，故不改变第二条边的斜率。
+	\[
+	\begin{tikzpicture}[x=1.35cm,y=0.7cm,font=\small]
+		\draw[->] (-.3,0)--(3.45,0) node[right] {\(i\)};
+		\draw[->] (0,-.2)--(0,2.65) node[above] {\(v_3(c_i)\)};
+		\foreach \x in {0,1,2,3} {\draw (\x,0)--(\x,-.07) node[below] {\(\x\)};}
+		\foreach \y in {1,2} {\draw (0,\y)--(-.04,\y) node[left] {\(\y\)};}
+		\draw[densely dotted] (0,1)--(2,1)--(2,0);
+		\draw[thick] (0,2)--(1,1)--(3,0);
+		\foreach \x/\y in {0/2,1/1,2/1,3/0} {\fill (\x,\y) circle (1.6pt);}
+	\end{tikzpicture}
+	\]
+	下边界先以斜率 \(-1\) 到达 \((1,1)\)，再以斜率 \(-1/2\) 到达 \((3,0)\)。故有一个根的赋值为 \(1\)，两个根的赋值为 \(1/2\)。直接分解为 \((X-3)(X^2-3)\) 得到相同的三个赋值。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 603 行。
+\subsection{因式分解与剩余多项式}
+\label{n1:subsec:1103:02}
+
+同一个不可约多项式的根彼此共轭。由于完备域上赋值的延拓唯一，共轭根具有相同的赋值。于是把 \(F\) 的首一不可约因子按根的赋值分组，把每组因子连同重数相乘，得到 \(F=\prod_s F_s\)。这里 \(F_s\) 是首一多项式，它的根恰是 \(F\) 中赋值为 \(s\) 的全部根，重数不变。这些条件唯一确定了各个 \(F_s\in K[X]\)。由\cref{n1:thm:newton-root-valuations}，\(F_s\) 的次数是对应边的水平长度。
+
+\ProseParagraphBreak
+
+现在看同一条边上的根还能分成哪些组。设 \(F\) 只有一条边，其斜率为 \(-a/b\)，其中 \(a,b\) 为整数，\(b>0,\ \gcd(a,b)=1\)。因为 \(v(c_0)=na/b\) 是整数，所以 \(n=bd\) 对某个整数 \(d\) 成立。这条边在横坐标 \(bj\) 处的高度为 \(a(d-j)\)。将 \(X^{bj}\) 的系数除以 \(\pi^{a(d-j)}\)，再约化到剩余域 \(k\)（用横线表示），就得到这条边的\term[shengyuduoxiangshi]{剩余多项式}[residual polynomial]
+\begin{equation}\label{n1:eq:newton-side-residual}
+	R_F(Y)=\sum_{j=0}^{d}\overline{\pi^{-a(d-j)}c_{bj}}\,Y^j\in k[Y].
+\end{equation}
+\symidx{\(R_F\)：单一斜率的剩余多项式}各个待约化的系数都有非负赋值，落在边上方的项约化后为零。两个端点落在边上，故 \(R_F\) 首一且常数项非零。
+
+\begin{proposition}\label{n1:prop:newton-residual-factors}
+	设 \(K\) 为完备离散赋值域，首一多项式 \(F\in K[X]\) 的常数项非零，其 Newton 多边形只有一条斜率为 \(-a/b\) 的边，\(a/b\) 为既约分数，\(b>0\)。若 \(R_F=\prod_{i=1}^t\psi_i^{m_i}\)，其中 \(\psi_i\) 为互异的首一不可约多项式，则 \(F\) 唯一分解为首一多项式之积 \(F=\prod_i H_i\)，使得
+	\[
+		R_{H_i}=\psi_i^{m_i},\qquad \deg H_i=bm_i\deg\psi_i .
+	\]
+	特别地，若 \(R_F\) 不可约，则 \(F\) 在 \(K[X]\) 中不可约。
+\end{proposition}
+\begin{proof}
+	在 \(K[X]\) 中取 \(F\) 的任一正次数首一因子 \(P\)。它的根全有赋值 \(a/b\)，故由常数项的赋值可写 \(\deg P=bh\)。取 \(F(X)(X^b-\pi^a)\) 在 \(K\) 上的分裂域 \(M\)，在其中选取 \(\lambda\) 满足 \(\lambda^b=\pi^a\)。于是 \(\lambda^{-bh}P(\lambda Z)\) 的根 \(\alpha/\lambda\) 都是单位。缩放后的多项式仍然首一，系数是这些根的带符号初等对称和，因而都可以约化。若 \(P\) 的 \(i\) 次项系数为 \(u_i\ne0\)，变换后的系数有赋值 \(v(u_i)+(i-bh)a/b\)。由于 \(v(u_i)\) 是整数，只有 \(b\mid i\) 时该赋值才可能为零。在 \(i=bj\) 的位置，缩放因子是 \(\lambda^{bj-bh}=\pi^{a(j-h)}\)，正与剩余多项式的定义一致。因此在剩余域 \(k_M\) 上有
+	\[
+		\overline{\lambda^{-bh}P(\lambda Z)}
+		=R_P(Z^b)=\prod_{P(\alpha)=0}(Z-\overline{\alpha/\lambda}),
+	\]
+	乘积中的根按重数计。对两个因子 \(P,Q\) 分别作这样的缩放，积的缩放式就是两个缩放式的乘积，所以 \(R_{PQ}=R_PR_Q\)。上式还说明每个 \(\overline{\alpha^b/\pi^a}\) 都是 \(R_P\) 的根。反过来，在 \(k_M\) 的一个代数闭包中取 \(R_P\) 的任一根 \(y\)，再取 \(z\) 使 \(z^b=y\)。那么 \(R_P(z^b)=0\)，故由右侧的乘积可知 \(z=\overline{\alpha/\lambda}\) 对某个 \(\alpha\) 成立。于是 \(y=\overline{\alpha^b/\pi^a}\)，这也覆盖了剩余特征整除 \(b\) 的情况。
+
+	若 \(P\) 不可约，取它的任意两个根 \(\alpha,\beta\)。由 \(K(\alpha)\cong K[X]/(P)\cong K(\beta)\)，有一个 \(K\)-同构把 \(\alpha\) 送到 \(\beta\)。由赋值延拓的唯一性，这个同构保持赋值，因而诱导剩余域之间的 \(k\)-同构，把 \(\overline{\alpha^b/\pi^a}\) 送到 \(\overline{\beta^b/\pi^a}\)。故各 \(\overline{\alpha^b/\pi^a}\) 在 \(k\) 上有同一最小多项式。因此 \(R_P\) 是某个 \(\psi_i\) 的幂。把不可约因子按这个 \(\psi_i\) 分组，乘法公式就给出所述分解及其唯一性。又 \(\deg R_P=\deg P/b\)，故各组次数如式。当 \(R_F\) 本身不可约时，它不能分成两个正次数剩余多项式之积。
+\end{proof}
+
+\begin{example}\label{n1:exm:half-slope-residual-quartics}
+	在 \(\mathbb Q_5\) 中，\(F=X^4-15X^2+175\) 只有斜率 \(-1/2\)。取 \(\pi=5\)，将二次项系数除以 \(5\)，常数项除以 \(25\)，分别得到 \(-3\) 和 \(7\)。于是在 \(\mathbb F_5[Y]\) 中有 \(R_F=Y^2-3Y+7=(Y-1)(Y-2)\)。两个单根分别由 Hensel 引理提升为 \(Y^2-3Y+7\) 在 \(\mathbb Z_5\) 中的根 \(u_1,u_2\)。由 \(u_1+u_2=3,\ u_1u_2=7\) 得
+	\[
+		F=(X^2-5u_1)(X^2-5u_2).
+	\]
+	两个 \(u_i\) 都是单位，故两个二次因子均为 Eisenstein 多项式。若改取 \(G=X^4+5X^2+50\)，边的斜率与长度都相同，但 \(R_G=Y^2+Y+2\) 的判别式模 \(5\) 等于 \(3\)，是非平方元，故 \(G\) 不可约。若剩余多项式有重因子，命题只把相应因子归到同一组。例如 \((X^2-5)^2\) 的剩余多项式为 \((Y-1)^2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 604 行。
+% 纲要条目：Krasner 引理
+\subsection{Krasner 引理}
+\label{n1:subsec:1103:03}
+
+取与 \(v\) 对应的非 Archimedes 绝对值 \(|\cdot|\)，并取它在 \(\overline K\) 上的唯一延拓。若 \(\alpha\) 在 \(K\) 上可分且次数至少为 \(2\)，其余共轭根到 \(\alpha\) 有一个最小距离。小于这个距离的误差足以从近似值生成的域中确定 \(\alpha\)。
+
+\begin{lemma}[Krasner]\label{n1:lem:krasner-distance}
+	设 \(K\) 为完备离散赋值域，\(\alpha,\beta\in\overline K\)，其中 \(\alpha\) 在 \(K\) 上可分且次数至少为 \(2\)。记 \(\rho=\min_{\alpha'\ne\alpha}|\alpha-\alpha'|\)，其中 \(\alpha'\) 取遍其余的 \(K\)-共轭根。若 \(|\alpha-\beta|<\rho\)，则 \(K(\alpha)\subseteq K(\beta)\)。
+\end{lemma}
+\begin{proof}
+	设 \(\sigma\) 是 \(K(\alpha,\beta)\) 到 \(\overline K\) 中固定 \(K(\beta)\) 的嵌入。它保持绝对值，故 \(|\sigma(\alpha)-\beta|=|\alpha-\beta|\)。由强三角不等式，
+	\[
+		|\sigma(\alpha)-\alpha|
+		\le\max\{|\sigma(\alpha)-\beta|,|\beta-\alpha|\}<\rho .
+	\]
+	按 \(\rho\) 的定义，\(\sigma(\alpha)=\alpha\)。而 \(\alpha\) 在 \(K\) 上可分，在 \(K(\beta)\) 上也可分，所以这样的嵌入数等于 \([K(\alpha,\beta):K(\beta)]\)。现有且仅有一个，这个次数即为 \(1\)。
+\end{proof}
+
+这个结论称为\term[Krasneryinli]{Krasner 引理}[Krasner's lemma]\footnote{克拉斯纳（Marc Krasner，1912--1985），法国数学家，研究局部域与分歧。}，亦见\cite[命题~7.60]{Milne-ANT}。若给定误差界 \(r<\rho\)，以 \(\alpha\) 为中心、半径为 \(r\) 的闭球内的每一个代数元 \(\beta\) 都满足上述包含关系。要进一步断定两域相等，还需要控制 \(\beta\) 的次数。
+% 人物资料：https://www.numdam.org/item/CSHM_1986__7__43_0.pdf
+
+% 纲要位置：数论计划纲要.md，第 605 行。
+\subsection{小扰动保持扩张的条件}
+\label{n1:subsec:1103:04}
+
+\begin{theorem}\label{n1:thm:local-polynomial-stability}
+	设 \(K\) 为完备离散赋值域，\(F=X^n+\sum_{i<n}c_iX^i\in K[X]\) 可分且不可约，\(n\ge2\)，\(\alpha\) 是它的一个根，\(\rho\) 如\cref{n1:lem:krasner-distance}。设 \(G=X^n+\sum_{i<n}d_iX^i\in K[X]\)。若
+	\[
+		\max_{0\le i<n}|d_i-c_i|\cdot\max\{1,|\alpha|^{n-1}\}<\rho^n ,
+	\]
+	则 \(G\) 不可约，并有一个根 \(\beta\) 满足 \(K(\beta)=K(\alpha)\)。
+\end{theorem}
+\begin{proof}
+	由于 \(F(\alpha)=0\)，强三角不等式给出 \(|G(\alpha)|\le\max_i|d_i-c_i|\max\{1,|\alpha|^{n-1}\}\)。将 \(G\) 在 \(\overline K\) 中分解，按重数列出根 \(\beta_i\)。这些根到 \(\alpha\) 的距离之积等于 \(|G(\alpha)|<\rho^n\)，所以至少有一个根 \(\beta_i=\beta\) 满足 \(|\alpha-\beta|<\rho\)。由\cref{n1:lem:krasner-distance}，\(K(\beta)\) 包含 \(K(\alpha)\)，而 \([K(\beta):K]\le\deg G=n=[K(\alpha):K]\)。于是两域相等，\(G\) 就是 \(\beta\) 的最小多项式。
+\end{proof}
+
+\begin{example}\label{n1:exm:krasner-dyadic-threshold}
+	令 \(K=\mathbb Q_2,\ F=X^2-2,\ \alpha=\sqrt2\)，取 \(|2|_2=1/2\)。另一个根为 \(-\alpha\)，所以 \(\rho=|2\alpha|_2=2^{-3/2}\)。把常数项改为 \(-18\)，变化量的绝对值为 \(2^{-4}<\rho^2\)，新根 \(-3\alpha\) 到 \(\alpha\) 的距离为 \(|4\alpha|_2<\rho\)，且 \(\mathbb Q_2(-3\alpha)=\mathbb Q_2(\alpha)\)。若改为 \(-10\)，变化量的绝对值恰为 \(2^{-3}=\rho^2\)。若 \(\sqrt{10}=u+w\sqrt2\)，其中 \(u,w\in\mathbb Q_2\)，平方后比较 \(\sqrt2\) 的系数得 \(uw=0\)。若 \(w=0\)，则 \(u^2=10\)，但 \(10\) 的赋值为奇数。若 \(u=0\)，则 \(w^2=5\)，而奇单位的平方模 \(8\) 为 \(1\)（\cref{n1:prop:padic-square-criterion}）。因此达到等号时，\(X^2-10\) 的根已不在 \(\mathbb Q_2(\sqrt2)\) 中。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 606 行。
+\subsection{固定次数有限性与正特征对照}
+\label{n1:subsec:1103:05}
+
+在次数固定的首一多项式空间中，把各个非首项系数作为坐标。若次数至少为 \(2\)，由\cref{n1:thm:local-polynomial-stability}，每一个可分不可约多项式都有一个开邻域，其中各多项式的根生成的扩张都在 \(K\) 上彼此同构。一次式的根本来就属于 \(K\)。在特征零局部域上，固定次数的 Eisenstein 多项式都是可分的，而它们的系数又构成紧集。\subsecref{n1:subsec:1106:01}将从这两个性质推出固定次数扩张的有限性。
+
+\ProseParagraphBreak
+
+特征 \(p>0\) 时，系数的极限可能给出不可分多项式。例如在 \(\mathbb F_q((T))\) 中，\(q\) 是 \(p\) 的幂，取 \(s=1,2,\ldots\)，令
+\begin{equation}\label{n1:eq:artin-schreier-eisenstein-limit}
+	F_s=X^p-T^{(p-1)s}X-T .
+\end{equation}
+每个 \(F_s\) 都在 \(T\) 处为 Eisenstein 多项式，且导数 \(-T^{(p-1)s}\ne0\)。系数逐项趋于 \(X^p-T\) 的系数，极限多项式却只有一个重数为 \(p\) 的根。若 \(\beta_s\) 是 \(F_s\) 的根，则 \(y_s=\beta_s/T^s\) 满足 \(y_s^p-y_s=T^{-(ps-1)}\)。在\cref{n1:prop:artin-schreier-infinite-family}中，我们将用右端的极点阶数证明这些扩张两两不同。

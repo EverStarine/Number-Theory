@@ -1,0 +1,109 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1917 至 1922 行。
+
+\section{Vaughan 恒等式}
+\label{n2:sec:1601}
+
+要处理带 \(\Lambda(n)\) 权的特征和，可以先代入 \(\Lambda=\mu*\log\)。写 \(n=dh\)，固定 \(d\) 后，内层就是 \(\sum_{h\le y/d}\chi(h)\log h\)。当 \(\chi\) 非主且 \(d\) 较小时，内层区间较长，可以用不完全特征和的界估计它。若 \(y/3<d\le y/2\)，内和就只剩 \(\chi(2)\log2\)。模数为奇数时，这个内和的模恒为 \(\log2\)，而这样的 \(d\) 约有 \(y/6\) 个。逐项取绝对值就丢掉了不同 \(d\) 之间可能出现的抵消。Vaughan 的办法是先保留 \(d\le U\) 的部分，对 \(d>U\) 的部分再把 \(\log\) 展开成卷积，并对新出现的 \(\Lambda\) 作一次截断。这样就能把两个都超过截断点的变量放入同一项，用大筛一起估计。
+
+\subsection{von Mangoldt 函数的卷积分解}
+\label{n2:subsec:1601:01}
+
+对正整数上的算术函数 \(f\) 和实数 \(T\ge1\)，写 \(f_{\le T}(n)=f(n)\mathbf1_{n\le T}\)，\(f_{>T}=f-f_{\le T}\)。以 \(\mathbf1\) 表示常值为一的函数，以 \(\varepsilon(n)=\mathbf1_{n=1}\) 表示卷积的单位元，仍以 \(\log\) 表示函数 \(n\mapsto\log n\)。式~\eqref{n2:eq:log-convolution}给出了 \(\log=\mathbf1*\Lambda\) 与 \(\Lambda=\mu*\log\)。分别在 \(\mu\) 和 \(\Lambda\) 的变量上作一次截断，就得到\term[Vaughanhengdengshi]{Vaughan 恒等式}[Vaughan's identity]\footnote{罗伯特·查尔斯·沃恩（Robert Charles Vaughan，1945 年生），英国数学家，研究了素数上的指数和与整数的幂和表示。}。
+
+\begin{proposition}[Vaughan 恒等式]\label{n2:prop:vaughan-identity}
+ 对任意实数 \(U,V\ge1\)，在所有正整数上有算术函数恒等式
+ \begin{equation}\label{n2:eq:vaughan-identity}
+ \begin{aligned}
+   \Lambda={}&\Lambda_{\le V}+\mu_{\le U}*\log
+        -(\mu_{\le U}*\Lambda_{\le V})*\mathbf1\\
+       &+(\mu_{>U}*\mathbf1)*\Lambda_{>V}.
+ \end{aligned}
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 在 \(\Lambda=\mu*\log\) 中先把 \(\mu(d)\) 的下标分为 \(d\le U\) 和 \(d>U\)，再对后一项用 \(\log=\mathbf1*\Lambda\)，得到
+ \[
+ \Lambda=\mu_{\le U}*\log+
+           (\mu_{>U}*\mathbf1)*\Lambda_{\le V}
+          +(\mu_{>U}*\mathbf1)*\Lambda_{>V}.
+ \]
+ 由 \(\mu*\mathbf1=\varepsilon\)，中间一项可写成
+ \(\Lambda_{\le V}-(\mu_{\le U}*\mathbf1)*\Lambda_{\le V}\)。将三个卷积因子重排，就得到式~\eqref{n2:eq:vaughan-identity}。具体到一个 \(n\)，重排前后都对 \(dh\ell=n\) 的正整数三元组求和，其中 \(d\le U,\ell\le V\)，每一项都带权 \(\mu(d)\Lambda(\ell)\)。这个验证也包括 \(n=1\)，此时四项均为零。
+\end{proof}
+
+Koukoulopoulos 的写法把末项的 \(\mathbf1\) 与 \(\Lambda_{>V}\) 先作卷积，并将两个截断参数对调。交换律与结合律给出同一恒等式\cite[第~237~页，引理~23.1、式~(23.9)]{Koukoulopoulos-Distribution-Primes}。
+
+\begin{example}\label{n2:exm:vaughan-fifteen}
+ 取 \(U=2,V=3\)，在 \(n=15\) 处计算四项。第一项为零，第二项只有 \(d=1\) 有贡献，给出 \(\log15\)。第三项中 \(\ell\mid15,\ \ell\le3\) 且 \(\Lambda(\ell)>0\)，故只能取 \(\ell=3\)，再取 \(d=1\)，带负号得到 \(-\log3\)。末项中 \(\ell>3\) 且 \(\Lambda(\ell)>0\) 的约数只有 \(\ell=5\)，剩下的因子 \(3\) 只有约数 \(3\) 超过 \(U\)，给出 \(\mu(3)\log5=-\log5\)。四项之和为零。若换成 \(n=9\)，前三项依次为 \(0,\log9,-\log3\)，末项中取 \(\ell=9\) 后余下的 \(1\) 没有超过 \(U\) 的约数。因此四项之和为 \(\log3=\Lambda(9)\)。
+\end{example}
+
+\subsection{I 型和与 II 型和的变量范围}
+\label{n2:subsec:1601:02}
+
+固定实数 \(x\ge2,\ U,V\ge1\) 和一个 Dirichlet 特征 \(\chi\)，对 \(0\le y\le x\) 写 \(\psi(y,\chi)=\sum_{n\le y}\Lambda(n)\chi(n)\)。乘上 \(\chi(n)\) 后，因 \(\chi(mh)=\chi(m)\chi(h)\)，一个卷积就产生一个双重和。为按一个变量归并约数，令
+\begin{equation}\label{n2:eq:vaughan-coefficients}
+  c_k\coloneqq\sum_{\substack{d\ell=k\\d\le U,\ \ell\le V}}\mu(d)\Lambda(\ell),
+  \qquad
+  b_m\coloneqq\sum_{\substack{d\mid m\\d>U}}\mu(d).
+\end{equation}
+将式~\eqref{n2:eq:vaughan-identity} 乘以 \(\chi(n)\)，再对 \(n\le y\) 求和，逐项得到
+\begin{equation}\label{n2:eq:vaughan-character-decomposition}
+ \begin{aligned}
+ \psi(y,\chi)={}&\sum_{n\le\min(V,y)}\Lambda(n)\chi(n)\\
+ &+\sum_{d\le\min(U,y)}\mu(d)\chi(d)
+                    \sum_{h\le y/d}\chi(h)\log h\\
+ &-\sum_{k\le\min(UV,y)}c_k\chi(k)\sum_{h\le y/k}\chi(h)\\
+ &+\sum_{\substack{m>U,\ \ell>V\\m\ell\le y}}
+                       b_m\Lambda(\ell)\chi(m)\chi(\ell).
+ \end{aligned}
+\end{equation}
+这里 \(\chi\) 可以是非本原特征。即使某个因子与模数不互素，其特征值和乘积处的特征值也同时为零。
+
+\ProseParagraphBreak
+
+第二、三行属于\term[Ileixing]{I 型和}[type I sum]。外层变量的范围是 \(d\le U\) 或 \(k\le UV\)，内层算术权是 \(\log h\) 或 \(1\)。末行为\term[IIleixing]{II 型和}[type II sum]，两个变量各自超过截断点，两列算术系数分别是 \(b_m\) 与 \(\Lambda(\ell)\)。\(b_m=0\) 对所有 \(m\le U\) 成立。即使 \(m>U\)，\(b_m\) 也可能为零，例如 \(U=2\) 时 \(b_4=\mu(4)=0\)。当 \(m>U\) 时，由 \(\sum_{d\mid m}\mu(d)=0\)，可将 \(b_m\) 写成 \(-\sum_{d\mid m,\,d\le U}\mu(d)\)。
+
+\subsection{双线性分解的截点}
+\label{n2:subsec:1601:03}
+
+若 \(U=V=1\)，II 型和的变量在 \(m\ell\le y\) 之外只须满足 \(m,\ell>1\)。例如取 \(\ell=2\)，此时 \(\Lambda(2)=\log2\)，而 \(m\) 仍可到 \(y/2\)。增大 \(U,V\) 能避开这样狭长的求和范围。代价是第三行中两个短变量的乘积可达 \(UV\)，I 型和要逐项处理的外层范围也随之增大。
+
+\ProseParagraphBreak
+
+本章在估计各项时取 \(U=V=x^{1/10}\)，使 \(UV\) 和 \(x/U\) 都比 \(x\) 小一个固定的幂次。第一行至多涉及 \(x^{1/10}\) 个整数，作 I 型估计只需处理不超过 \(x^{1/5}\) 的首变量。至于 II 型和，若一项出现，由 \(m\ell\le y\le x\) 得
+\[
+       x^{1/10}<m<x^{9/10},\qquad
+       x^{1/10}<\ell<x^{9/10}.
+\]
+每一条严格上界都来自另一因子的严格下界。若 \(y\le UV\)，两因子不可能同时超过各自的截断点，整个 II 型和为空。这些范围对同一个 \(x\) 下的所有 \(y\) 同时成立，后面估计最大部分和时也可沿用这组范围。
+
+\subsection{Vaughan 分解的系数估计}
+\label{n2:subsec:1601:04}
+
+式~\eqref{n2:eq:vaughan-character-decomposition} 第一行至多有 \(V\) 项，每项的绝对值至多为 \(\log(2V)\)，故短项总共是 \(O(V\log(2V))\)。I 型和内层的对数能通过部分求和移去。对 II 型和应用大筛时，还须分别估计两列系数的平方和。
+
+\begin{lemma}\label{n2:lem:vaughan-coefficients}
+ 设 \(U,V\ge1\)，\(c_k,b_m\) 由式~\eqref{n2:eq:vaughan-coefficients} 给出。则 \(|c_k|\le\log k,\ |b_m|\le\tau(m)\)。对所有实数 \(M\ge1\)，还有
+ \[
+    \sum_{m\le M}|b_m|^2\le\sum_{m\le M}\tau(m)^2
+                       \le M(1+\log M)^3 .
+ \]
+\end{lemma}
+\begin{proof}
+ 在 \(c_k\) 中，对每个 \(\ell\mid k\) 只有 \(d=k/\ell\) 可能出现。用 \(|\mu(d)|\le1\) 并补全所有 \(\ell\mid k\)，得到
+ \(|c_k|\le\sum_{\ell\mid k}\Lambda(\ell)=\log k\)。而 \(b_m\) 中至多有 \(\tau(m)\) 项，每项的模均不超过 \(1\)。
+
+ 记 \(d_4(m)\) 为乘积恰为 \(m\) 的正整数有序四元组数。将各素数的指数分配给四个因子，就知 \(d_4\) 是乘法函数，\(d_4(p^a)=\binom{a+3}{3}\)。对每个整数 \(a\ge0\)，都有 \((a+2)(a+3)-6(a+1)=a(a-1)\ge0\)。将这个不等式乘以 \((a+1)/6\)，便得 \((a+1)^2\le\binom{a+3}{3}\)。逐素数相乘即有 \(\tau(m)^2\le d_4(m)\)。固定四元组的前三个因子 \(i,j,k\)，最后一个因子至多有 \(M/(ijk)\) 种取法，故
+ \[
+    \sum_{m\le M}d_4(m)\le M\left(\sum_{i\le M}\frac1i\right)^3
+                       \le M(1+\log M)^3 .\qedhere
+ \]
+\end{proof}
+
+现在令 \(L=\log(2x)\)。在 \(1\le T\le x\) 上记 \(C_\chi(T)=\sum_{h\le T}\chi(h)\)，令 \(C_\chi^*(x)=\max_{1\le t\le x}|C_\chi(t)|\)。部分求和给出
+\[
+ \sum_{h\le T}\chi(h)\log h
+      = C_\chi(T)\log T-\int_1^T C_\chi(t)\,\frac{\mathrm dt}{t}.
+\]
+ 所以带对数权的内层和的绝对值至多为 \(2LC_\chi^*(x)\)。以下取 \(U=V=x^{1/10}\)，这时 \(UV\le x\)。在式~\eqref{n2:eq:vaughan-character-decomposition} 的第二行用 \(|\mu(d)|\le1\) 并数 \(d\le U\) 的项，得这一行的模至多为 \(2ULC_\chi^*(x)\)。在第三行用 \(|c_k|\le\log k\le L\) 并数 \(k\le UV\) 的项，得这一行的模至多为 \(UVLC_\chi^*(x)\)。II 型和的两列系数都须估计，\hyperref[n2:sec:1602]{下一节}将先按变量范围分块，再分别利用它们的平方和。

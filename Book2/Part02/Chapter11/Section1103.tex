@@ -1,0 +1,211 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 11.3 Halász 均值定理
+% 纲要位置：数论计划纲要.md，第 1753 行。
+
+\section{Halász 均值定理}
+\label{n2:sec:1103}
+
+复值乘法函数在不同整数处可以取不同的相位。相位的变化会在求和时带来多大的抵消？由\cref{n2:prop:mean-archimedean-twist}，固定非零实数 \(u\) 时，\(n^{iu}\) 的相位随 \(\log n\) 变化，但它的部分和以 \(x^{1+iu}/(1+iu)\) 为主项，模仍与 \(x\) 同阶。要估计一个 \(1\)-有界乘法函数 \(f\) 的部分和，可以先问：是否有一个实数 \(t\)，使 \(f(p)\) 在许多素数处接近 \(p^{it}\)？\term[Halaszjunzhidingli]{Halász 均值定理}[Halász's mean value theorem]\footnote{加博尔·哈拉斯（Gábor Halász，1941 年生），匈牙利数学家，研究乘法函数均值与概率数论。}用素数处的这些偏差给出部分和的上界。
+
+% 纲要位置：数论计划纲要.md，第 1755 行。
+\subsection{乘法函数的拟特征距离}
+\label{n2:subsec:1103:01}
+
+\begin{definition}\label{n2:def:pretentious-distance}
+ 设 \(f,g\) 是模不超过 \(1\) 的复值乘法函数，\(x\ge2\)。定义它们在 \(x\) 以下的\term[nitezhengjuli]{拟特征距离}[pretentious distance]为
+ \[
+  \mathbb D(f,g;x)=
+  \left(\sum_{p\le x}\frac{1-\Re(f(p)\overline{g(p)})}{p}\right)^{1/2}.
+ \]
+\end{definition}
+\symidx{\(\mathbb D(f,g;x)\)：两个乘法函数在素数上的拟特征距离}
+若两者在素数上的值都在单位圆上，分子等于 \(\tfrac12|f(p)-g(p)|^2\)。允许取单位圆内部的值时，\(\mathbb D(f,f;x)\) 也可能为正。对任意第三个 \(1\)-有界乘法函数 \(h\)，仍有三角不等式
+\[
+  \mathbb D(f,h;x)\le\mathbb D(f,g;x)+\mathbb D(g,h;x).
+\]
+事实上，对每个素数，写 \(z_1=f(p),z_2=g(p),z_3=h(p)\)。在实内积空间 \(\mathbb C\oplus\mathbb R^3\) 中取三个单位向量 \(v_j=(z_j,\sqrt{1-|z_j|^2}\,e_j)\)，其中 \(e_j\) 为不同的坐标单位向量。对 \(i\ne j\) 有 \(\|v_i-v_j\|^2=2(1-\Re(z_i\bar z_j))\)。将各素数的向量除以 \(\sqrt{2p}\) 后取直和，所需不等式就是欧氏范数的三角不等式。
+
+\begin{example}\label{n2:exm:halasz-distance-square-support}
+ 令 \(f(n)\) 为完全平方数的示性函数。它是乘法函数，而每个 \(f(p)=0\)，所以对一切 \(t\in\mathbb R\)，
+ \(\mathbb D(f,n^{it};x)^2=\sum_{p\le x}1/p=\log\log x+O(1)\)，最后一步用了\cref{n2:prop:pnt-reciprocal-sum}。这里 \(n^{it}\) 表示函数 \(n\mapsto n^{it}\)。因为所有素数处的函数值都是零，改变频率 \(t\) 也改变不了距离。取 \(x=10\) 时，距离的平方为 \(1/2+1/3+1/5+1/7=247/210\)，部分和则只计入 \(1,4,9\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1756 行。
+\subsection{素数 Dirichlet 多项式的平方均值}
+\label{n2:subsec:1103:02}
+
+对 \(\sum_p a_p(\log p)p^{-1-it}\) 的模平方积分，展开后每对 \(p,r\) 带有相位 \(e^{-it\log(p/r)}\)。选一个在长度为 \(2U\) 的区间上有正下界的平滑权，在实轴上积分，可以只留下 \(|\log(r/p)|\le1/U\) 的项。接下来只需估计区间 \(pe^{-1/U}\le r\le pe^{1/U}\) 内的素数对数和。
+
+\begin{lemma}\label{n2:lem:halasz-prime-polynomial}
+ 设 \(x\) 充分大，\(L=\log x,\ Y=\exp(\sqrt L),\ U_0=L^4\)。取以下两组数据之一：\(U=1\)，\(\mathcal P\) 为任一有限素数集；或 \(U=U_0\)，\(\mathcal P\) 为只含 \(p>Y\) 的有限素数集。则任意 \(v\in\mathbb R\) 与复系数 \(a_p\) 满足
+ \[
+  \int_{v-U}^{v+U}
+   \left|\sum_{p\in\mathcal P}a_p\frac{\log p}{p^{1+it}}\right|^2\mathrm dt
+   \ll\sum_{p\in\mathcal P}|a_p|^2\frac{\log p}{p},
+ \]
+ 其中隐常数是绝对常数。
+\end{lemma}
+\begin{proof}
+ 先证每个 \(p\in\mathcal P\) 都有
+ \[
+   \sum_{\substack{r\in\mathcal P\\|\log(r/p)|\le1/U}}
+                      \frac{\log r}{r}\ll\frac1U .
+ \]
+ 当 \(U=1\) 时，用 \(r\ge p/e\) 及 \(\theta(ep)\ll p\) 即可。当 \(U=U_0\) 时，区间长为 \(p(e^{1/U}-e^{-1/U})\ll p/U\)。由\cref{n2:thm:zeta-classical-pnt-error}，两个端点之间的素数对数和至多为
+ \(O(p/U+p\exp(-c\sqrt{\log p})+\log p)\)；这里两端点均与 \(p\) 同阶，必要时取小一点的 \(c>0\)，并用末项计入左端点恰为素数的情形。因 \(\log p>\sqrt L\)，\(e^{-c\sqrt{\log p}}\le e^{-c L^{1/4}}\ll L^{-4}\)，且 \(\log p/p\ll L^{-4}\)。再用 \(r\asymp p\) 即得所需上界。
+
+ 将相位 \(p^{-iv}\) 吸收入 \(a_p\)，可令 \(v=0\)。取
+ \[
+   W(t)=\left|\int_{-1/2}^{1/2}e^{itu}\,\mathrm du\right|^2 .
+ \]
+ 当 \(t\ne0\) 时，\(W(t)=(2\sin(t/2)/t)^2\)，且 \(W(0)=1\)，故在 \([-1,1]\) 上 \(W\) 有正下界。展开平方并按两个积分变量之差 \(u\) 分组。区间 \([-1/2,1/2]\) 与它平移 \(u\) 后的交长为 \((1-|u|)_+\)，所以
+ \[
+    W(t)=\int_{-1}^1 (1-|u|)e^{itu}\,\mathrm du,\qquad
+    \int_{\mathbb R}W(t)e^{-it\xi}\,\mathrm dt=2\pi(1-|\xi|)_+.
+ \]
+ 第二式由 Fourier 反演得到。这里三角形函数连续有界且可积，\(W\) 也可积，故\cref{n2:thm:schwartz-inversion}证明中先乘高斯因子再取极限的论证适用。把频率从 \(t/(2\pi)\) 换成 \(t\)，便出现因子 \(2\pi\)。
+
+ 用 \(W(t/U)\) 的常数倍作区间 \([-U,U]\) 的示性函数的上界，再展开素数和的模平方。写 \(w_p=(\log p)/p\)，由上面的变换公式，有
+ \[
+  \int_{-U}^U\left|\sum_{p\in\mathcal P}a_p w_p p^{-it}\right|^2\mathrm dt
+  \ll U\sum_{\substack{p,r\in\mathcal P\\|\log(r/p)|\le1/U}}
+                    |a_p a_r|w_p w_r .
+ \]
+ 由 \(2|a_pa_r|\le |a_p|^2+|a_r|^2\) 及对称性，先固定 \(p\) 求 \(r\) 的和。上段的估计恰好消去外面的 \(U\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1757 行。
+\subsection{最小拟特征距离与 Euler 乘积}
+\label{n2:subsec:1103:03}
+
+以下设 \(f\) 为 \(1\)-有界乘法函数，\(x\ge3\)。对 \(1\le T\le\log x\)，定义
+\begin{equation}\label{n2:eq:halasz-frequency-minimum}
+ M=M(f;x,T)=\min_{|t|\le T}\mathbb D(f,n^{it};x)^2 .
+\end{equation}
+对每个素数 \(p\le x\)，距离平方中与 \(p\) 对应的那一项都是 \(t\) 的连续函数。这样的项只有有限个，求和后仍连续，所以在闭区间 \([-T,T]\) 上能取到最小值。取 \(f(n)=n^{iu}\)、\(|u|\le T\) 就有 \(M=0\)。由\cref{n2:prop:mean-archimedean-twist}，此时 \(\sum_{n\le x}n^{iu}=x^{1+iu}/(1+iu)+O_u(\log(2x))\)。这里的主项含有 \(x^{iu}\)。在距离中取 \(t=u\)，就能消去这段随 \(\log n\) 变化的相位。
+
+\ProseParagraphBreak
+
+为从式\eqref{n2:eq:halasz-frequency-minimum}得到解析估计，定义
+\[
+ F_x(s)=\prod_{p\le x}\left(1+\sum_{j\ge1}f(p^j)p^{-js}\right).
+\]
+在 \(\Re s=1\) 处，此有限乘积的级数展开绝对收敛。它在 \(n\le x\) 处的系数仍为 \(f(n)\)，超出这一范围的系数由所有素因子都不超过 \(x\) 的整数给出。对所有 \(t\) 一致有
+\begin{equation}\label{n2:eq:halasz-euler-peak}
+ |F_x(1+it)|\ll (\log x)\exp\bigl(-\mathbb D(f,n^{it};x)^2\bigr).
+\end{equation}
+事实上，\(p\ge3\) 时，第 \(p\) 个因子为 \(1+z_p\)，其中 \(|z_p|\le1/(p-1)\le1/2\)。其模的对数等于 \(\Re(f(p)p^{-it})/p+O(p^{-2})\)。\(p=2\) 的因子直接用模至多 \(2\) 估计。将误差求和，再用\cref{n2:prop:pnt-reciprocal-sum}的 \(\sum_{p\le x}1/p=\log\log x+O(1)\)，便得到上界，包括某个因子为零的情形。
+
+% 纲要位置：数论计划纲要.md，第 1758 行。
+\subsection{部分和估计中的三重卷积}
+\label{n2:subsec:1103:04}
+
+若对 \(F_x\) 作 Perron 反演后直接取绝对值，就要在整个竖线上估计核 \(1/s\)。改从 \(f(n)\log n\) 入手，可以先拆出一个素数变量，再对剩下的部分和做一次同样的拆分。这样两个素数和可分别用平方均值估计，只对余下的 \(F_x\) 使用式\eqref{n2:eq:halasz-euler-peak}。三重卷积的拆法可对照\cite[定理~1 及第~3--4~节]{GHS-Intuitive-Halasz}。这里用\cref{n2:lem:halasz-prime-polynomial}处理较大的素数，并将端点平滑宽度选成 \(T^{-1/2}\)。
+
+\ProseParagraphBreak
+
+记 \(S(y)=\sum_{n\le y}f(n)\)。对 \(y\ge2\) 有
+\begin{equation}\label{n2:eq:halasz-double-convolution}
+ S(y)\log y=\sum_{pm\le y}f(p)f(m)\log p+O(y),
+\end{equation}
+其中 \(p\) 遍历素数。先用 \(\sum_{n\le y}\log(y/n)=\int_1^y\lfloor u\rfloor\,\mathrm du/u\le y\) 把左边的权换成 \(\log n\)，再用 \(\log n=\sum_{d\mid n}\Lambda(d)\)。舍去 \(d=p^j,\ j\ge2\) 的总损失至多是 \(y\sum_p(\log p)/(p(p-1))\)。剩余项中，只有 \(p\mid m\) 时 \(f(pm)\) 与 \(f(p)f(m)\) 才可能不同，这又至多损失 \(2y\sum_p(\log p)/p^2\)。
+
+\ProseParagraphBreak
+
+令 \(L,Y,U_0\) 如\cref{n2:lem:halasz-prime-polynomial}，并记 \(w_p=(\log p)/p\)。只须考虑充分大的 \(x\)。在式\eqref{n2:eq:halasz-double-convolution}取 \(y=x\)。舍去 \(p\le Y\) 至多损失 \(x\sum_{p\le Y}(\log p)/p\ll x\sqrt L\)，舍去 \(p>x/2\) 至多损失 \(\theta(x)\ll x\)。对其余的 \(p\) 用同一公式展开 \(S(x/p)\log(x/p)\)，再除以 \(\log(x/p)\)。按 \(\log(x/p)\) 的大小把素数分组：令 \(B=2^j\log2\)，\(j=0,1,\ldots\)，记
+\[
+ \mathcal P_B=\{Y<p\le x/2:B\le\log(x/p)<2B\}.
+\]
+只取非空的组，故 \(B\le L\)。由\cref{n2:prop:pnt-reciprocal-sum}证明中的 \(\sum_{p\le v}(\log p)/p=\log v+O(1)\)，每组的 \(w_p\) 之和为 \(O(B)\)，因为相应的 \(\log p\) 区间长至多为 \(B\)。第二次使用卷积带来的误差在每组至多为 \(O(x\sum_{p\in\mathcal P_B}w_p/B)=O(x)\)，共 \(O(\log(2L))\) 组，总误差可并入 \(O(x\sqrt L)\)。于是
+\begin{equation}\label{n2:eq:halasz-block-decomposition}
+ \begin{aligned}
+ S(x)L&=\sum_B S_B+O(x\sqrt L),\\
+ S_B&=\sum_{\substack{pqn\le x\\p\in\mathcal P_B}}
+      \frac{f(p)\log p}{\log(x/p)}\, f(q)\log q\, f(n),
+ \end{aligned}
+\end{equation}
+其中 \(q\) 也遍历素数，且自动满足 \(q\le e^{2B}\)。
+
+\ProseParagraphBreak
+
+给定 \(\eta=T^{-1/2}\)，保留 \(p\in\mathcal P_B,\ q\le e^{2B}\) 这两个条件，将 \(f(n)\) 换成 \(F_x\) 的 Dirichlet 系数，再把 \(pqn\le x\) 换成 \(pqn\le xe^h\)，对 \(0\le h\le\eta\) 取平均。记所得为 \(\widetilde S_B\)。原来界内的项保持全权。一个新进入的整数 \(m\) 满足 \(x<m\le xe^\eta\)。因各函数值及 \(F_x\) 系数的模都不超过 \(1\)，去掉条件 \(q\le e^{2B}\) 后，\(m\) 的所有分解对各组贡献的绝对值之和至多为
+\[
+ \sum_{\substack{p\mid m\\Y<p\le x/2}}
+   \frac{\log p}{\log(x/p)}\sum_{q\mid m/p}\log q
+ \le \sum_{\substack{p\mid m\\Y<p\le x/2}}
+   \log p\,\frac{\log(m/p)}{\log(x/p)}
+ \ll\log m .
+\]
+这里 \(\log(x/p)\ge\log2\) 且 \(\log(m/p)\le\log(x/p)+1\)。又 \(0<\eta\le1\)，故 \(e^\eta-1\ll\eta\)，至多新增 \(O(\eta x+1)\) 个整数。因此将所有 \(S_B\) 换成 \(\widetilde S_B\) 的总误差为 \(O((\eta x+1)L)\)。为估计每组，写
+\[
+ A_B(s)=\sum_{p\in\mathcal P_B}\frac{f(p)\log p}{p^s\log(x/p)},
+ \qquad C_B(s)=\sum_{q\le e^{2B}}\frac{f(q)\log q}{q^s},
+ \qquad K_\eta(s)=\frac{e^{\eta s}-1}{\eta s^2}.
+\]
+由\cref{n2:lem:perron-kernel}，沿 \(\Re s=1\) 反演后对 \(h\) 积分，得
+\begin{equation}\label{n2:eq:halasz-block-integral}
+  \widetilde S_B=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}
+          F_x(s)A_B(s)C_B(s)\,x^s K_\eta(s)\,\mathrm ds .
+\end{equation}
+取平均时，单个跳跃点的半权不影响积分。对一个固定的乘积 \(m=pqn\)，把 Perron 核中的 \((xe^h/m)^s/s\) 在 \(0\le h\le\eta\) 上平均，就得到 \((x/m)^sK_\eta(s)\)。交换求和、截断积分和对 \(h\) 的平均时，可用 \(F_x\) 在 \(\Re s=1\) 上的绝对收敛。截断阶跃核由 \(xe^h/m\) 的常数倍控制。取完平均后，\(K_\eta\) 在无穷远按 \(O(1/(\eta t^2))\) 衰减，式\eqref{n2:eq:halasz-block-integral}绝对收敛。
+
+\ProseParagraphBreak
+
+在这条直线上，\(|F_x|\ll L,\ |A_B|\ll1,\ |C_B|\ll B\)。最后两式分别来自 \(\sum_{\mathcal P_B}w_p\ll B\)、\(\sum_{q\le e^{2B}}w_q\ll B\)。因此在高度 \(U_0=L^4\) 截断式\eqref{n2:eq:halasz-block-integral}只损失 \(O(xLB/(\eta U_0))=O(x)\)。对留下的部分写 \(s=1+it\)。为对 \(A_B\) 和 \(F_x C_B K_\eta\) 使用 Cauchy--Schwarz 不等式，分别估计这两个函数的模平方积分。先看第一个，
+\[
+ \int_{-U_0}^{U_0}|A_B(1+it)|^2\,\mathrm dt
+ \ll \sum_{p\in\mathcal P_B}\frac{w_p}{\log^2(x/p)}\ll B^{-1}.
+\]
+这用到了\cref{n2:lem:halasz-prime-polynomial}的长区间情形。另一方面，该引理在 \(U=1\) 时给出每个单位长度区间 \(I\) 上的估计
+\(\int_I |C_B(1+it)|^2\,\mathrm dt\ll B\)。
+令 \(I=I_j=[j-1/2,j+1/2]\)，\(j\in\mathbb Z\)。由 \(e^{\eta s}-1=s\int_0^\eta e^{hs}\,\mathrm dh\) 以及 \(|e^{\eta s}-1|\le e+1\)，有
+\[
+ \sup_{t\in I_j}|K_\eta(1+it)|
+ \ll \min\!\left\{\frac1{1+|j|},\frac1{\eta(1+|j|)^2}\right\}.
+\]
+把各单位区间分成两类。若 \(|j|+1/2\le T\)，则 \(I_j\) 整段位于 \([-T,T]\)，由式\eqref{n2:eq:halasz-euler-peak}，\(|F_x|\ll Le^{-M}\)。对这些 \(j\)，核上界的平方和由 \(\sum_j(1+|j|)^{-2}\) 控制。对其余 \(j\)，用 \(|F_x|\ll L\)，此时核上界的平方和至多为 \(O(\eta^{-2}\sum_{|j|>T-1/2}(1+|j|)^{-4})=O(T^{-2})\)。再用每个单位区间上 \(|C_B(1+it)|^2\) 的积分为 \(O(B)\)，两类区间合起来给出
+\[
+ \int_{-U_0}^{U_0}|F_x(1+it) C_B(1+it)K_\eta(1+it)|^2\,\mathrm dt
+      \ll B L^2(e^{-2M}+T^{-2}).
+\]
+两个平方积分各取平方根后相乘，\(B\) 被消去。加回截断误差，即得 \(|\widetilde S_B|\ll xL(e^{-M}+1/T)+x\)。
+
+% 纲要位置：数论计划纲要.md，第 1759 行。
+% 纲要条目：Halász 均值定理
+% 编写要求：由前述估计导出标准均值界。
+\subsection{Halász 均值定理}
+\label{n2:subsec:1103:05}
+
+把每一组都用同一个积分上界控制，最后会多出一个组数因子。若 \(p\) 已很接近 \(x\)，则 \(\log(x/p)\) 小，留下的 \(qn\) 取值也少。小 \(B\) 的组可以直接计数，大 \(B\) 的组再用积分界。
+
+\begin{theorem}[Halász 均值定理]\label{n2:thm:halasz-mean}
+ 设 \(f\) 是复值乘法函数，且每个正整数 \(n\) 均有 \(|f(n)|\le1\)。对 \(x\ge3,\ 1\le T\le\log x\)，令 \(M=\min_{|t|\le T}\mathbb D(f,n^{it};x)^2\)。则有绝对一致的估计
+ \begin{equation}\label{n2:eq:halasz-standard-bound}
+  \frac1x\left|\sum_{n\le x}f(n)\right|
+    \ll (1+M)e^{-M}+\frac1{\sqrt T}.
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ 由 \(|f|\le1\)，直接在 \(pqn\le xe^\eta\) 中先数 \(n\)，得
+ \[
+  |\widetilde S_B|\le ex
+     \sum_{p\in\mathcal P_B}\frac{w_p}{\log(x/p)}
+     \sum_{q\le e^{2B}}w_q\ll xB.
+ \]
+ 令 \(v=e^{-M}+1/T\)。因 \(L/T\ge1\)，\hyperref[n2:subsec:1103:04]{上一小节}的解析估计是 \(O(xLv)\)。取这两个上界的较小者，由式\eqref{n2:eq:halasz-block-decomposition}和平滑误差，
+ \[
+   \frac{|S(x)|}{x}\ll \eta+L^{-1/2}
+           +\sum_{B\le L}\min(B/L,v),
+ \]
+ 和中只取 \(B=2^j\log2,\ j\ge0\)。若 \(v\ge1\)，式\eqref{n2:eq:halasz-standard-bound}右端的 \((1+M)e^{-M}+1/\sqrt T\ge v\ge1\)，已能控制 \(|S(x)|/x\)。若 \(v<1\)，将 \(B\le Lv\) 的部分作几何求和，得 \(O(v)\)；其余部分至多有 \(O(1+\log(1/v))\) 项，每项至多为 \(v\)。注意 \(\log(1/v)\le M\) 且 \(\log(1/v)\le\log T\)，因此
+ \[
+ v(1+\log(1/v))
+ \le (1+M)e^{-M}+\frac{1+\log T}{T}.
+ \]
+ 后项为 \(O(T^{-1/2})\)，且 \(L^{-1/2}\le\eta=T^{-1/2}\)。这给出对充分大 \(x\) 的结论；其余 \(x\) 用 \(|S(x)|\le x\) 并增大绝对隐常数即可。
+\end{proof}
+若对每个固定 \(t\) 都有 \(\mathbb D(f,n^{it};x)\to\infty\)，则 \(S(x)=o(x)\)。为证明这一点，先固定 \(T\ge1\) 和实数 \(A>0\)。对每个 \(t\in[-T,T]\) 选 \(x_t\)，使距离的平方大于 \(A\)；由频率上的连续性，同一 \(x_t\) 对 \(t\) 的某个邻域仍然可用。取有限子覆盖并取各 \(x_t\) 的最大值。由于距离的平方关于 \(x\) 单调不减，超过这个最大值便有 \(M\ge A\)。由于 \((1+M)e^{-M}\) 随 \(M\ge0\) 增大而不增，在式\eqref{n2:eq:halasz-standard-bound}中令 \(x\to\infty\) 便得 \(\limsup |S(x)|/x\ll(1+A)e^{-A}+1/\sqrt T\)。再令 \(A,T\to\infty\) 即得结论。
+
+\begin{example}\label{n2:exm:halasz-even-cancellation}
+ 回到\cref{n2:exm:mean-two-adic}中的 \(u\)。它在奇数处取 \(1\)，在偶数处取 \(-1\)。对 \(x\ge2\)，只有素数 \(2\) 对距离有贡献，故 \(\mathbb D(u,1;x)^2=(1-(-1))/2=1\)，而部分和 \(\sum_{n\le x}u(n)\) 随 \(\lfloor x\rfloor\) 的奇偶交替取 \(1\) 和 \(0\)。由某个频率处距离有界，还不能反推出部分和一定与 \(x\) 同阶。
+\end{example}

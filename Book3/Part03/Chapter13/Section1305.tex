@@ -1,0 +1,141 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 13.5 Néron–Ogg–Shafarevich 判据
+% 纲要位置：数论计划纲要.md，第 3367 行。
+
+\section{Néron--Ogg--Shafarevich 判据}
+\label{n3:sec:1305}
+
+\chapref{n3:ch:06}已经证明，椭圆曲线有好约化时，阶与剩余特征互素的挠点都定义在无分歧扩张上。反过来，要从挠点判断是否有好约化，可以先将惯性固定的点约化到 Néron 模型的特殊纤维，再数特殊纤维上有多少挠点。
+
+\ProseParagraphBreak
+
+只看一层 \(\ell^r\)-挠点时，有些挠点可能落在恒等分支之外。不过分支群有限，其 \(\ell\) 主部分被 \(\ell\) 的某个幂消去。把所有挠点按乘 \(\ell\) 排成相容列后，每一层的分支类都来自足够高一层的多次倍乘，因此等于零。于是惯性固定的 Tate 模可以由恒等分支计算，本节将用它的秩辨认好约化。
+
+% 纲要位置：数论计划纲要.md，第 3369 行。
+\subsection{惯性不变量与特殊纤维}
+\label{n3:subsec:1305:01}
+
+设 \(K/\mathbb Q_p\) 为有限扩张，\(R\) 为其整数环，\(k\) 为剩余域。在代数闭包 \(\bar K\) 内取最大无分歧扩张 \(K^{\mathrm{nr}}\)，其整数环 \(R^{\mathrm{nr}}\) 是 \(R\) 的严格 Hensel 化，剩余域为 \(\bar k\)。记 \(I_K=\operatorname{Gal}(\bar K/K^{\mathrm{nr}})\) 为惯性群。令 \(\mathcal A/R\) 为 \(A/K\) 的 Néron 模型，\(\mathcal A_{\bar k}^0\) 为其几何特殊纤维的恒等分支。以下均取\chapref{n3:ch:12}的协变 Tate 模。
+
+\begin{lemma}\label{n3:lem:neron-inertial-specialization}
+ 若 \(A/K\) 是 Abel 簇，\(m\ge1\) 且 \(p\nmid m\)，则约化给出同构
+ \[
+     A[m](\bar K)^{I_K}\ \simeq\ \mathcal A_{\bar k}(\bar k)[m].
+ \]
+ 对素数 \(\ell\ne p\) 逐层令 \(m=\ell^r\)，所得同构诱导
+ \begin{equation}\label{n3:eq:neron-invariant-tate}
+      (T_\ell A)^{I_K}\ \simeq\ T_\ell(\mathcal A_{\bar k}^0).
+ \end{equation}
+ 右边表示恒等分支的几何挠点群沿乘 \(\ell\) 所取的逆极限。
+\end{lemma}
+\begin{proof}
+ 惯性固定的 \(m\)-挠点恰是定义在 \(K^{\mathrm{nr}}\) 上的 \(m\)-挠点。每个这样的点已定义在某个有限无分歧扩张 \(L/K\) 上。由于 \(\mathcal O_L/R\) 有限平展，Néron 映射性质把 \(L\)-点唯一延拓为 \(\mathcal O_L\)-截面。反过来，每个 \(R^{\mathrm{nr}}\)-截面由其泛点唯一确定，因为 \(\mathcal A\) 分离。因此惯性固定的点都能约化；若它被 \(m\) 消去，整个截面也被 \(m\) 消去。
+
+ 现在取特殊纤维上被 \(m\) 消去的任一点 \(z\)。乘 \(m\) 在光滑群概形 \(\mathcal A\) 上是平展态射：它在单位元处的相对微分为 \(m\) 倍恒等，在每个几何点处由平移得到同样的判据，见 \cite[第~7.3~节引理~2(b)，第~179~页]{BoschLutkebohmertRaynaud1990Neron}。因此将乘 \(m\) 沿单位截面拉回而成的核 \(\mathcal A[m]\) 在 \(R\) 上平展。这里不需要核在 \(R\) 上有限。
+
+ 将这个平展概形换底到严格 Hensel 环 \(R^{\mathrm{nr}}\)，每个特殊纤维点 \(z\) 都是其剩余域 \(\bar k\) 上的点，因此有唯一的整截面经过它。这里使用 Hensel 引理对平展态射的提升性质。取泛点就得到了逆映射。整个比较与乘法及剩余域上的共轭作用相容。
+
+ 取逆极限时，一列相容的挠点被惯性固定，当且仅当它逐层被固定。还须说明为何式~\eqref{n3:eq:neron-invariant-tate} 只留下恒等分支。把相容列 \((z_r)_{r\ge1}\) 投到有限分支群 \(\Phi=\mathcal A_{\bar k}(\bar k)/\mathcal A_{\bar k}^0(\bar k)\)。每个像 \(c_r\) 都在 \(\Phi\) 的 \(\ell\) 主部分。取 \(a\ge0\) 使 \(\ell^a\) 消去这个有限子群，则 \(c_r=\ell^a c_{r+a}=0\)。所以每个 \(z_r\) 都属于恒等分支。反之，恒等分支中的相容列当然也是整个特殊纤维中的相容列，故得第二个同构。可对照 \cite[第~494--495~页，引理~1、2]{SerreTate1968GoodReduction}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3370 行。
+\subsection{好约化处的无分歧性}
+\label{n3:subsec:1305:02}
+
+设 \(A\) 在 \(K\) 上有好约化，即 \(A\) 延拓为 \(R\) 上的 Abel 概形。这个概形就是它的 Néron 模型。它的特殊纤维和泛纤维都是 \(g=\dim A\) 维 Abel 簇。对每个与 \(p\) 互素的正整数 \(m\)，在两个几何纤维上各有 \(m^{2g}\) 个 \(m\)-挠点。由上一引理，特殊纤维上的 \(m^{2g}\) 个挠点都对应于惯性固定的泛纤维挠点。这已是泛纤维上挠点的总数，所以 \(I_K\) 固定 \(A[m](\bar K)\) 的每一个点。特别地，每个 \(T_\ell A\)（\(\ell\ne p\)）都无分歧。
+
+\ProseParagraphBreak
+
+固定一个 \(\ell\ne p\) 时，\(T_\ell A\) 无分歧等价于各层 \(A[\ell^r](\bar K)\) 全部无分歧。这是因为 \(T_\ell A/\ell^r T_\ell A\simeq A[\ell^r](\bar K)\)，而一个逆极限中的元素由它的所有分量唯一确定。若惯性在 \(V_\ell A=T_\ell A\otimes\mathbb Q_\ell\) 上平凡，它在其中的格 \(T_\ell A\) 上也平凡，反向由扩张标量即得。至于从一个 \(\ell\) 推及其他素数，还须由这个 \(\ell\) 的不变量反推好约化。
+
+% 纲要位置：数论计划纲要.md，第 3371 行。
+\subsection{椭圆曲线的好约化判据}
+\label{n3:subsec:1305:03}
+
+\begin{theorem}[Néron--Ogg--Shafarevich 判据]\label{n3:thm:nos-elliptic-component-proof}
+ 设 \(K/\mathbb Q_p\) 为有限扩张，\(E/K\) 为椭圆曲线。以下三个条件等价：\(E\) 有好约化；有某个素数 \(\ell\ne p\) 使 \(T_\ell E\) 无分歧；对每个与 \(p\) 互素的正整数 \(m\)，所有几何 \(m\)-挠点都在 \(K^{\mathrm{nr}}\) 上有理。
+\end{theorem}
+\begin{proof}
+ 好约化推出全部素于 \(p\) 的挠点无分歧，这已在\hyperref[n3:subsec:1305:02]{前一小节}证明。取 \(m=\ell^r\) 再取逆极限，就知这个条件对每个 \(\ell\ne p\) 都推出 \(T_\ell E\) 无分歧。
+
+ 反过来，设某个 \(T_\ell E\) 无分歧。它的秩为二，由式~\eqref{n3:eq:neron-invariant-tate}，Néron 几何特殊纤维的恒等分支也必须有秩二的 Tate 模。由\secref{n3:sec:1304}中的模型比较，这个恒等分支就是最小 Weierstrass 三次曲线特殊纤维的光滑部分。若该三次曲线光滑，便是椭圆曲线，Tate 模确实有秩二。若有结点，扩域到 \(\bar k\) 后光滑部分是 \(\mathbb G_m\)，每一级 \(\ell^r\)-挠点为 \(\mu_{\ell^r}\)，逆极限只有秩一。若有尖点，光滑部分是 \(\mathbb G_a\)，乘 \(\ell\) 在特征 \(p\) 的加法群上是同构，故连非零的 \(\ell\)-挠点也没有。最小 Weierstrass 方程的几何特殊纤维只有这三种可能。秩为二排除了后两种，故最小方程的特殊纤维光滑，其判别式是单位，这就给出了好约化模型。
+\end{proof}
+这也补全了\cref{n3:thm:elliptic-nos-local}的逆向证明。在乘法约化处分裂与否，会改变剩余域 Frobenius 对秩一模的作用；在几何特殊纤维上作上述计算时，两种乘法约化给出相同的秩。
+
+% 纲要位置：数论计划纲要.md，第 3372 行。
+\subsection{半稳定约化的惯性判据}
+\label{n3:subsec:1305:04}
+
+在高维情形，仍用\secref{n3:sec:1304}的记号。几何特殊纤维的恒等分支 \(G=\mathcal A_{\bar k}^0\) 有子群 \(H=U\times\mathbb G_m^t\)，商 \(B=G/H\) 是 Abel 簇。这里 \(U\) 是幺幂群，\(b=\dim B\)，\(u=\dim U\)，\(g=b+t+u\)。
+
+\ProseParagraphBreak
+
+先看 \(H\) 中的挠点。在 \(U\) 的一个 \(d\) 维忠实表示中，每个元素都写成 \(1+N\)，其中 \(N^d=0\)。取 \(p^a\ge d\)，则 \((1+N)^{p^a}=1+N^{p^a}=1\)。于是 \(U(\bar k)\) 被 \(p^a\) 消去，乘 \(\ell^r\) 在其上是双射。环面上乘 \(\ell^r\) 也满射，因为 \(\bar k\) 代数闭。因此乘 \(\ell^r\) 在 \(H(\bar k)\) 上满射，核为 \(\mu_{\ell^r}(\bar k)^t\)。
+
+\ProseParagraphBreak
+
+现在对正合列 \(0\to H\to G\to B\to0\) 取几何 \(\ell^r\)-挠点。给 \(B[\ell^r](\bar k)\) 中的一点取原像 \(x\in G(\bar k)\)，则 \(\ell^r x\in H(\bar k)\)。在 \(H(\bar k)\) 中取 \(y\) 满足 \(\ell^r y=\ell^r x\)，就有挠点原像 \(x-y\)。由此得到短正合列
+\[
+  0\longrightarrow \mu_{\ell^r}(\bar k)^t\longrightarrow G(\bar k)[\ell^r]
+      \longrightarrow B[\ell^r](\bar k)\longrightarrow0.
+\]
+左端各层之间乘 \(\ell\) 的映射也满射。因而给定右端的一列相容点，选定第 \(r\) 层的原像后，可以把第 \(r+1\) 层的任一原像减去一个核中的点，使它降到第 \(r\) 层时恰好等于已选的原像。这样逐层提升，取逆极限后仍然正合。两端的 Tate 模分别有秩 \(t\) 和 \(2b\)，由式~\eqref{n3:eq:neron-invariant-tate} 得
+\[
+                 \operatorname{rank}_{\mathbb Z_\ell}(T_\ell A)^{I_K}=2b+t.
+\]
+
+\ProseParagraphBreak
+
+若 \(T_\ell A\) 无分歧，则 \(2b+t=2g\)，从而 \(t+2u=0\)，恒等分支只剩 Abel 簇。由\subsecref{n3:subsec:1304:04}引用的结构定理，整个 Néron 模型就是 Abel 概形。于是对任意维数，\(A/K\) 有好约化当且仅当某个 \(\ell\ne p\) 的 \(T_\ell A\) 无分歧；这就是 \term[SerreTatehaoyuehuapanju]{Serre--Tate 好约化判据}[Serre--Tate criterion for good reduction]，见 \cite[第~493~页，定理~1]{SerreTate1968GoodReduction}。结合前向证明，此处也可要求每个 \(\ell\ne p\) 的 Tate 模都无分歧。
+
+\ProseParagraphBreak
+
+对半稳定约化，则须允许恒等分支含有环面。记 \(\rho_\ell\) 为 \(G_K\) 在 \(T_\ell A\) 上的作用。\term[Grothendieckbanwendingyuehuapanju]{Grothendieck 半稳定约化判据}[Grothendieck's semistable reduction criterion]\nobreak\footnote{格罗滕迪克（Alexander Grothendieck，1928--2014），法国数学家，发展了概形和层上同调理论。}指出，\(A/K\) 半稳定当且仅当有某个 \(\ell\ne p\)，使 \(I_K\) 的每个元素都以幺幂算子作用，即减去恒等后是幂零算子。半稳定时，对每个 \(\ell\ne p\) 都有一个 \(I_K\)-稳定子模 \(W\subset T_\ell A\)，惯性在 \(W\) 和 \(T_\ell A/W\) 上的作用均平凡。因此每个 \(\rho_\ell(\sigma)-1\) 都把整个模送入 \(W\)，并在 \(W\) 上为零。从而半稳定还等价于对某个 \(\ell\ne p\) 有
+\[
+             \bigl(\rho_\ell(\sigma)-1\bigr)^2=0
+                       \qquad(\sigma\in I_K).
+\]
+反向是因为上式已保证每个算子幺幂。这里引用半稳定判据及两步滤过的存在性，原证见 \cite[命题~3.5(iv)、推论~3.8]{GrothendieckRaynaudSGA7IX}。
+
+\begin{example}\label{n3:exm:good-times-tate-inertia}
+ 在 \(\mathbb Q_7\) 上，曲线 \(E:y^2=x^3+x+1\) 的判别式为 \(-16\cdot31\)，有好约化。另取参数 \(q=7\) 的 Tate 曲线 \(E_q\)，组成曲面 \(A=E\times E_q\)。取素数 \(\ell\ne7\)。在 \(T_\ell E\) 上惯性平凡。在 \(T_\ell E_q\) 上，由\cref{n3:prop:tate-unramified-level}，惯性在以相容单位根和 \(q\) 的相容 \(\ell^r\) 次根给出的基下作用为对角元均为一的上三角矩阵。由于 \(v_7(q)=1\)，\(q\) 的 \(\ell\) 次根不在最大无分歧扩张中，故至少有一个惯性元素的矩阵右上元非零。因此惯性固定的格在这一分量上秩为一，总固定秩是 \(2+1=3\)。每个矩阵减去恒等后平方都为零，但并非每个矩阵都是恒等，故曲面有半稳定约化，尚无好约化。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3373 行。
+\subsection{潜在好约化的惯性判据}
+\label{n3:subsec:1305:05}
+
+对任意 \(A/K\)，半稳定约化定理保证总有一个有限扩张使 \(A\) 半稳定（\cite[定理~3.6]{GrothendieckRaynaudSGA7IX}）。若希望扩域后连环面也消失，则须看惯性像本身是否有限。
+
+\begin{corollary}\label{n3:cor:potential-good-inertia-finite}
+ 设 \(K/\mathbb Q_p\) 有限，\(A/K\) 为 Abel 簇。存在有限扩张 \(L/K\) 使 \(A_L\) 有好约化，当且仅当对于一个素数 \(\ell\ne p\)，像 \(\rho_\ell(I_K)\) 有限。对这样的 \(A\)，每个 \(\ell\ne p\) 都有有限惯性像。
+\end{corollary}
+\begin{proof}
+ 在固定的 \(\bar K\) 中取 \(L\)。在 \(L\) 上的最大无分歧扩张是 \(LK^{\mathrm{nr}}\)，所以 \(I_L=G_L\cap I_K\)，它在 \(I_K\) 中指数有限。若 \(A_L\) 有好约化，则 \(I_L\) 在每个 \(T_\ell A\) 上作用平凡，故 \(\rho_\ell(I_K)\) 有限。
+
+ 反过来，设某个 \(\rho_\ell(I_K)\) 有限。在这个有限矩阵群中，每个非恒等矩阵都能在某个模 \(\ell^r\) 的商上与恒等矩阵区分，故可统一选一个 \(r\)，使约化在这群上为单射。取有限扩张 \(L=K(A[\ell^r])\)。此时 \(I_L\subset I_K\) 的元素在第 \(r\) 层全都作用平凡，原来惯性像到该层的映射又是单射，故 \(I_L\) 在整个 \(T_\ell A\) 上作用平凡。把好约化判据用于 \(A_L/L\) 即可。这个结论也见 \cite[第~496~页，定理~2(i)]{SerreTate1968GoodReduction}。
+\end{proof}
+
+\begin{example}\label{n3:exm:ramified-quadratic-good-twist}
+ 将上例中的好约化曲线 \(E/\mathbb Q_7\) 按 \(d=7\) 作二次扭曲，得到
+ \[
+                  E':y^2=x^3+49x+343.
+ \]
+ 取 \(s^2=7\)。代换 \((X,Y)\mapsto(7X,7sY)\) 将 \(E\) 同构到 \(E'\)。若惯性元素把 \(s\) 变成 \(-s\)，这个同构的共轭便相差取负；固定 \(s\) 时则不变。由于 \(\mathbb Q_7(s)/\mathbb Q_7\) 全分歧，前一种惯性元素确实存在。原曲线的惯性作用平凡，所以在每个 \(T_\ell E'\)（\(\ell\ne7\)）上，惯性像恰为 \(\{1,-1\}\)。于是 \(E'\) 在原域无好约化，到所给二次扩张后就有好约化。特别取 \(\ell=2\)，负号在 \(E'[2]\) 上已经看不出来，在 \(E'[4]\) 上却能看出来。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3374 行。
+\subsection{好约化的晶体性判据}
+\label{n3:subsec:1305:06}
+
+仍取有好约化的 \(E:y^2=x^3+x+1\) 定义在 \(K=\mathbb Q_7\) 上，现在考察 \(T_7E\)。Weil 配对给出 \(\bigwedge^2 T_7E\simeq\mathbb Z_7(1)\)。若惯性固定 \(T_7E\) 中每个向量，它在外平方上也只能作用为恒等，因而必须固定所有七幂次单位根。然而本原七次单位根已经生成六次全分歧扩张，因为 \(\Phi_7(1+X)\) 在七处满足 Eisenstein 判据。因而 \(T_7E\) 有分歧。此处 \([7]\) 在特殊纤维上的微分为零，不能再用前面平展态射的提升性质把特殊纤维上的挠点与惯性不变挠点等同起来。
+
+\ProseParagraphBreak
+
+对有限扩张 \(K/\mathbb Q_p\)，在剩余特征处也能从 Tate 模判断好约化，所用条件是 \(V_pA=T_pA\otimes_{\mathbb Z_p}\mathbb Q_p\) 的晶体性。为说明这一条件检验什么，记 \(K_0\) 为 \(K/\mathbb Q_p\) 的最大无分歧子扩张。Fontaine 的晶体周期环 \(B_{\mathrm{cris}}\) 带有 \(G_K\) 作用，其不变子环为 \(K_0\)。\footnote{让-马克·方丹（Jean-Marc Fontaine，1944--2019），法国数学家，构造了研究 \(p\) 进 Galois 表示的周期环。}给定 \(G_K\) 的 \(d\) 维连续 \(\mathbb Q_p\)-表示 \(V\)，先在 \(B_{\mathrm{cris}}\otimes_{\mathbb Q_p}V\) 上取对角作用，再取不变部分。若所得 \(K_0\)-空间有维数 \(d\)，就称 \(V\) 是\term[jingtibiaoshi]{晶体表示}[crystalline representation]。对 Abel 簇，晶体性判据断言
+\[
+          A/K\ \text{有好约化}
+          \quad\Longleftrightarrow\quad
+          V_pA\ \text{是晶体表示}.
+\]
+这里引用 \cite[作者预印本引言，第~3~页]{ColemanIovita1999Monodromy} 所陈述的等价性。晶体周期环的构造和上述维数条件见本卷选读的\subsecref{n3:subsec:2502:02}和\subsecref{n3:subsec:2503:03}。前面的七进例子已经给出两种条件的具体区别：\(V_7E\) 满足晶体性判据，而惯性在其行列式上仍有非平凡作用。

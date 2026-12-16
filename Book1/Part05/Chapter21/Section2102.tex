@@ -1,0 +1,167 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 21.2 Chebotarev 定理的 Dirichlet 密度形式
+% 纲要位置：数论计划纲要.md，第 1061 行。
+
+\section{Chebotarev 定理的 Dirichlet 密度形式}
+\label{n1:sec:2102}
+
+\hyperref[n1:sec:2101]{上一节}的分圆多项式 \(\Phi_5\) 在模 \(2\) 和模 \(3\) 时都是不可约四次式。尽管分解型相同，Frobenius 在 \((\mathbb Z/5\mathbb Z)^\times\) 中分别对应 \(2\) 和 \(3\)。前者将五次单位根送到平方，后者将它送到立方。要分别求这两类素数的密度，得先分辨这两个元素。
+
+\ProseParagraphBreak
+
+循环群上的一维复特征标可以做到这一点。例如 \(2\) 生成 \((\mathbb Z/5\mathbb Z)^\times\)，把 \(2\) 送到 \(i\) 的特征标会把 \(3=2^{-1}\) 送到 \(-i\)。对一般的 Galois 扩张，可以选取所求共轭类中的一个元素 \(g\)，在 \(\langle g\rangle\) 的不动域上用特征标筛出 Frobenius 等于 \(g\) 的位置。按它们在底域中的限制分组，便能算出每个底域位置对加权和的贡献。
+
+% 纲要位置：数论计划纲要.md，第 1063 行。
+\subsection{从共轭类归约到循环子群}
+\label{n1:subsec:2102:01}
+
+设 \(K\) 是整体域，\(L/K\) 是有限 Galois 扩张，群为 \(G\)。固定 \(g\in G\)，记 \(C(g)=\{xgx^{-1}:x\in G\}\)、\(H=\langle g\rangle\) 及 \(F=L^H\)。扩张 \(L/F\) 的 Galois 群就是 \(H\)。在 \(K\) 的无分歧非 Archimedes 位置 \(v\) 上方选定 \(L\) 的位置 \(w\)，以 \(t\) 记算术 Frobenius 元 \(\operatorname{Frob}_{w/v}\)。各位置的范数取绝对范数 \(\mathrm N v=\#k_v\)。
+
+\ProseParagraphBreak
+
+为计算一个底域位置在中间域中要计几次，先看 \(t\) 怎样作用于 \(F\) 的各个 \(K\)-嵌入。每个 \(K\)-嵌入 \(F\hookrightarrow L\) 都可延拓为 \(G\) 中的元素，两个延拓在 \(F\) 上相同恰好表示它们属于同一个左陪集 \(xH\)。若 \(t\) 固定 \(xH\)，则 \(x^{-1}tx\in H\)。把 \(x\) 换成 \(xh\) 只会用 \(h\in H\) 共轭这个元素，而 \(H\) 交换，因此 \(x^{-1}tx\) 只依赖于陪集。记满足 \(x^{-1}tx=g\) 的陪集数为 \(b_g(t)\)。若 \(t\notin C(g)\)，就没有这样的陪集。若 \(t=x_0gx_0^{-1}\)，则 \(x^{-1}tx=g\) 等价于 \(x_0^{-1}x\in Z_G(g)\)，其中 \(Z_G(g)=\{z\in G:zg=gz\}\) 是 \(g\) 的中心化子。由 \(H\subseteq Z_G(g)\) 可知，解集 \(x_0Z_G(g)\) 是 \(|Z_G(g)|/|H|\) 个左陪集 \(xH\) 的不交并。于是
+\begin{equation}\label{n1:eq:cyclic-transfer-multiplicity}
+    b_g(t)=\frac{|Z_G(g)|}{|H|}\,\mathbf 1_{C(g)}(t).
+\end{equation}
+等式 \(x^{-1}tx=g\) 用来指定中间域上的 Frobenius 元，而条件 \(x^{-1}tx\in H\) 允许它取 \(H\) 中的任何值。下一条引理把这两种条件分别解释为中间域上的 Frobenius 条件与剩余次数条件。
+
+% 纲要位置：数论计划纲要.md，第 1064 行。
+\subsection{中间域的素位置分解}
+\label{n1:subsec:2102:02}
+
+\begin{lemma}\label{n1:lem:cyclic-transfer-primes}
+    设 \(L/K\) 是群为 \(G\) 的有限 Galois 整体域扩张，\(g\in G\)，\(H=\langle g\rangle\)，\(F=L^H\)。在无分歧位置 \(v\) 上选 \(w\mid v\)，记 \(t=\operatorname{Frob}_{w/v}\)。则 \(F\) 中位于 \(v\) 上方的位置 \(u\) 与 \(t\) 在 \(G/H\) 上的轨道一一对应。若 \(xH\) 所在轨道的长度为 \(f\)，则其对应位置为 \(u=(x^{-1}w)|_F\)，有 \(f=[k_u:k_v]\)，且 \(L/F\) 在 \(u\) 的算术 Frobenius 等于 \(x^{-1}t^f x\)。特别地，满足 \(f=1\) 且该 Frobenius 为 \(g\) 的 \(u\) 共有 \(b_g(t)\) 个。
+\end{lemma}
+\begin{proof}
+    无分歧使分解群 \(D_w=\langle t\rangle\) 同构于剩余域扩张的 Galois 群。因为 \(D_w\) 固定 \(w\)，而 \(H\) 固定 \(F\)，将 \(x\) 换成 \(d x h\)（\(d\in D_w,\ h\in H\)）给出相同的 \(u\)。反之，若 \(x^{-1}w,y^{-1}w\) 限制到 \(F\) 后相同，则 \(H\) 在 \(u\) 上方的所有位置上作用传递。取 \(h\in H\) 使 \(y^{-1}w=h x^{-1}w\)，则 \(yh x^{-1}\) 固定 \(w\)，属于 \(D_w\)。所以 \(y\in D_w xH\)，两个陪集在同一个轨道中。每个 \(u\mid v\) 都有一个到 \(L\) 的延拓，而 \(G\) 在 \(v\) 的所有延拓上传递作用，故这些轨道遍历了所有的 \(u\)。
+
+    在 \(D_w\) 的作用下，陪集 \(xH\) 的稳定子是 \(D_w\cap xHx^{-1}\)。将它用 \(x^{-1}\) 共轭后，恰得 \(L/F\) 在 \(x^{-1}w\) 处的分解群。无分歧时，两个分解群的阶分别等于相应的剩余次数。由轨道与稳定子公式，
+    \[
+        f=\frac{|D_w|}{|D_w\cap xHx^{-1}|}
+          =\frac{[k_w:k_v]}{[k_{x^{-1}w}:k_u]}=[k_u:k_v],
+    \]
+    最后一步用了 \(\#k_{x^{-1}w}=\#k_w\)。于是 \(\mathrm N u=(\mathrm N v)^f\)。因 \(t^f\) 固定 \(xH\)，有 \(x^{-1}t^f x\in H\)。这个元素也固定 \(x^{-1}w\)，在其剩余域上作 \((\mathrm N v)^f=\mathrm N u\) 次幂。因此它是 \(u\) 处的算术 Frobenius。取 \(f=1\) 得到最后一项断言。
+\end{proof}
+
+只有剩余次数为一的位置能给出对数主项。若 \(f(u/v)\ge2\)，则 \((\mathrm N u)^{-\sigma}=(\mathrm N v)^{-f(u/v)\sigma}\le(\mathrm N v)^{-2}\)（\(\sigma>1\)）。所以这些位置的权重之和满足
+\begin{equation}\label{n1:eq:cyclic-transfer-higher-degrees}
+    \sum_{v}\ \sum_{\substack{u\mid v\\ f(u/v)\ge2}}
+       (\mathrm N u)^{-\sigma}
+    \le [F:K]\sum_v(\mathrm N v)^{-2}<\infty .
+\end{equation}
+不等式用到了每个 \(v\) 上方至多有 \([F:K]\) 个位置。右端的级数 \(\sum_v(\mathrm N v)^{-2}\) 在数域情形不超过 \(\zeta_K(2)\)，在全常数域为 \(\mathbb F_q\) 的函数域情形不超过 \(Z_K(q^{-2})\)。这两个界都有限，且与 \(\sigma\) 无关。故在 \(F\) 中求得 Frobenius 等于 \(g\) 的加权和后，可以把高剩余次数的项并入有界误差。其余项再按式~\eqref{n1:eq:cyclic-transfer-multiplicity}给出的重数还原为 \(K\) 上的加权和。
+
+% 纲要位置：数论计划纲要.md，第 1065 行。
+\subsection{循环扩张的 Frobenius 密度}
+\label{n1:subsec:2102:03}
+
+\begin{proposition}\label{n1:prop:cyclic-frobenius-density}
+    设 \(L/F\) 是整体域的有限循环扩张，\(H=\operatorname{Gal}(L/F)\)，\(S\) 是 \(F\) 的非 Archimedes 位置组成的有限集，包含其中所有在 \(L\) 中分歧的位置。对 \(u\notin S\)，记 \(h_u\) 为 \(\operatorname{Frob}_u(L/F)\) 中唯一的元素。对每个 \(a\in H\)，实数 \(\sigma\downarrow1\) 时有
+    \begin{equation}\label{n1:eq:cyclic-element-prime-sum}
+        \sum_{\substack{u\notin S\\h_u=a}}(\mathrm N u)^{-\sigma}
+        =\frac{1}{|H|}\log\frac1{\sigma-1}+O_{L/F,S}(1).
+    \end{equation}
+    此处和下文均只对非 Archimedes 位置求和。
+\end{proposition}
+\begin{proof}
+    令 \(\widehat H=\operatorname{Hom}(H,\mathbb C^\times)\) 为 \(H\) 的一维复特征标群。对 \(\chi\in\widehat H\) 定义
+    \[
+        L_S(s,\chi)=\prod_{u\notin S}
+        \bigl(1-\chi(h_u)(\mathrm N u)^{-s}\bigr)^{-1}
+        \qquad(\operatorname{Re}s>1).
+    \]
+    将 \(\chi\) 沿整体互反映射拉回，得到 \(C_F\) 上的连续有限阶特征标 \(\eta\)。互反映射满射到 \(H\)，所以 \(\chi\) 非平凡时，\(\eta\) 也非平凡。对 \(u\notin S\)，局部互反映射把单位送到 \(1\)，把任一统一化元 \(\pi_u\) 送到 \(h_u\)。故 \(\eta\) 的局部分量满足 \(\eta_u(\pi_u)=\chi(h_u)\)，恰好给出上式的 Euler 因子。
+
+    若 \(F\) 是数域，则由\cref{n1:cor:ray-artin-norm-kernel}，\(\eta\) 通过扩张导子所对应的射线类群分解。再由\cref{n1:thm:ray-partial-continuation,n1:thm:ray-character-nonvanishing}，非平凡特征的 \(L\) 函数在 \(1\) 附近全纯，且在 \(1\) 非零。这里省去的有限个因子在 \(1\) 附近都全纯非零，故不改变这两项性质。平凡特征给出删去有限个 Euler 因子的 \(\zeta_F\)，因而有单极点，留数为正。
+
+    在函数域情形，以 \(q_F\) 表示 \(F\) 的全常数域大小，令 \(z=q_F^{-s}\)。为使用射线类计数，可以扩大 \(S\) 使它非空。增删有限多个位置只改变式~\eqref{n1:eq:cyclic-element-prime-sum}的有界项。由\cref{n1:thm:function-field-global-reciprocity}和局部互反的连续性，可取一个支集恰为 \(S\) 的模，使拉回的特征标都通过对应射线类群分解。射线类的次数取遍 \(\mathbb Z\)（见\cref{n1:lem:function-field-norm-bound}之前的次数计算），次数映射的核就是次数零射线类群。
+
+    先设 \(\eta\) 在次数零射线类群上非平凡。展开 Euler 乘积，\(z^d\) 的系数就是模外次数 \(d\) 的有效除子按特征值加权的和。由\cref{n1:lem:function-field-norm-bound}证明中的 Riemann--Roch 计数，当 \(d\) 充分大时，同一次数的射线类各有同样多的模外有效代表。同一次数的类组成次数零子群的一个陪集，\(\eta\) 在其上的和为零，所以这些 \(d\) 对应的系数为零。于是 \(L_S\) 是 \(z\) 的多项式。
+
+    若 \(\eta\) 在次数零子群上平凡，它就只依赖次数，在次数 \(d\) 上的值为 \(\omega^d\)，其中 \(\omega\) 是单位根。此时 \(\chi\) 非平凡恰好意味着 \(\omega\ne1\)。代入 Euler 乘积可得
+    \[
+        L_S(s,\chi)=Z_F(\omega z)\prod_{u\in S}
+             \bigl(1-(\omega z)^{\deg u}\bigr).
+    \]
+    这里的次数 \(\deg u\) 相对于 \(F\) 的全常数域计算。由\cref{n1:thm:function-field-zeta-functional}，\(Z_F\) 的极点只在 \(1,1/q_F\)。所以 \(\omega\ne1\) 时右端在 \(s=1\) 全纯，而平凡特征仍给出单极点。
+
+    在函数域情形，还须排除非平凡特征的 \(L\) 函数在 \(1\) 处有零点的可能。设 \(L\) 的全常数域大小为 \(q_L\)，记 \(S_L\) 为 \(S\) 上方的全体位置。从 \(Z_L(q_L^{-s})\) 中删去 \(S_L\) 处的 Euler 因子，所得函数记为 \(\zeta_{L,S_L}(s)\)。在绝对收敛域有
+    \[
+        \prod_{\chi\in\widehat H} L_S(s,\chi)=\zeta_{L,S_L}(s).
+    \]
+    固定 \(u\notin S\)，设 \(h_u\) 的阶为 \(d\)。取 \(H\) 的生成元 \(b\)，写 \(h_u=b^j\)，则 \(d=|H|/\gcd(j,|H|)\)。当 \(\chi\) 遍历 \(\widehat H\) 时，\(\chi(b)\) 遍历全部 \(|H|\) 次单位根，故 \(\chi(h_u)=\chi(b)^j\) 遍历全部 \(d\) 次单位根，每个出现 \(|H|/d\) 次。左侧在 \(u\) 的因子便是 \((1-(\mathrm N u)^{-ds})^{-|H|/d}\)。右侧在 \(u\) 上方有 \(|H|/d\) 个剩余次数为 \(d\) 的位置，给出同一因子。
+
+    两侧在 \(1\) 附近亚纯，故该乘积等式延拓到那里。右侧的 \(s=1\) 对应于 \(Z_L\) 的单极点 \(1/q_L\)，删去的有限个因子在这里均非零。左侧平凡特征也有单极点，所有其余因子已知全纯。两侧极点阶相同，因而没有一个非平凡因子能在 \(1\) 取零。
+
+    现在可对两个情形一同取 Euler 对数。以 \(-\log(1-b)=\sum_{j\ge1}b^j/j\) 展开各因子。在 \(\sigma>1\) 时绝对收敛，而所有 \(j\ge2\) 的项的绝对值之和不超过 \(2\sum_u(\mathrm N u)^{-2}\)。于是
+    \[
+        \sum_{u\notin S}\chi(h_u)(\mathrm N u)^{-\sigma}
+        =\log L_S(\sigma,\chi)+O(1).
+    \]
+    若 \(\chi\) 平凡，\(L_S\) 在 \(1\) 处有正留数的单极点，取对数得到 \(\log(1/(\sigma-1))+O(1)\)。若 \(\chi\) 非平凡，\(L_S\) 在 \(1\) 的小邻域内全纯且无零点，因而有全纯对数。这个对数与 Euler 对数在邻近 \(1\) 的实区间上相差 \(2\pi i\) 的固定整数倍，所以 Euler 对数也有界。给每个特征和乘上 \(\overline{\chi(a)}\)，再对全部特征取平均，就能选出 \(h_u=a\) 的位置，因为
+    \[
+        \frac1{|H|}\sum_{\chi\in\widehat H}
+            \overline{\chi(a)}\,\chi(h)=\mathbf 1_{\{a\}}(h)
+    \]
+    对循环群就是有限几何级数的求和公式。只有平凡特征贡献对数主项，遂得式~\eqref{n1:eq:cyclic-element-prime-sum}。
+\end{proof}
+
+在上述分圆例子的 \(H=(\mathbb Z/5\mathbb Z)^\times\) 中，取 \(\chi(2)=i\)。由于 \(3\equiv 2^3\bmod 5\)，有 \(\chi(3)=-i\)。二次特征 \(\chi^2\) 在二者上都取 \(-1\)，阶四特征则将它们区分开。分别以 \(a=2,3\) 代入式~\eqref{n1:eq:cyclic-element-prime-sum}，得到这两个剩余类各占密度 \(1/4\)。
+
+% 纲要位置：数论计划纲要.md，第 1066 行。
+\subsection{单个共轭类的密度}
+\label{n1:subsec:2102:04}
+
+现在回到 \(H=\langle g\rangle\)、\(F=L^H\)，用\cref{n1:prop:cyclic-frobenius-density}计算 \(F\) 中 Frobenius 等于 \(g\) 的位置的加权和。先排除 \(L/K\) 的分歧位置上方的全部位置，再把剩余的 \(u\) 按它下方的 \(v\) 分组。由式~\eqref{n1:eq:cyclic-transfer-higher-degrees}，相对剩余次数大于一的项可以并入有界误差。其余的 \(u\) 都满足 \(\mathrm N u=\mathrm N v\)。若 \(t\) 是在 \(v\) 上方选出的 Frobenius，由\cref{n1:lem:cyclic-transfer-primes}，每个 \(v\) 贡献 \(b_g(t)\) 项，每项权重均为 \((\mathrm N v)^{-\sigma}\)。把式~\eqref{n1:eq:cyclic-transfer-multiplicity}代入便得
+\[
+    \frac1{|H|}\log\frac1{\sigma-1}+O_{L/K}(1)
+    =\frac{|Z_G(g)|}{|H|}
+       \sum_{v\in S_{C(g)}(L/K)}(\mathrm N v)^{-\sigma}.
+\]
+轨道与稳定子公式给出 \(|C(g)|=|G|/|Z_G(g)|\)。两边除以陪集重数，得到所求的单类公式
+\begin{equation}\label{n1:eq:chebotarev-single-class}
+    \sum_{v\in S_{C(g)}(L/K)}(\mathrm N v)^{-\sigma}
+      =\frac{|C(g)|}{|G|}\log\frac1{\sigma-1}+O_{L/K}(1)
+      \qquad(\sigma\downarrow1).
+\end{equation}
+当 \(g=1\) 时，中间域是 \(L\)。这时重数为 \(|G|\)，因为每个完全分裂位置恰给出 \(|G|\) 个相对剩余次数为一的上方位置，正好恢复\cref{n1:thm:completely-split-prime-density}在数域中得到的系数。数域情形按素理想逐层计数的另一种写法见\cite[第~VIII~章定理~7.4，第~259--260~页]{Milne-CFT}。
+
+\begin{example}\label{n1:exm:transposition-centralizer-transfer}
+    若 \(G=S_4\)，要数换位类，可取 \(g=(12)\)。与 \(g\) 交换的置换必须保持 \(\{1,2\}\)，且可以在它和补集上各自独立交换两个字母，故 \(|Z_G(g)|=4\)。在循环二次扩张 \(L/L^{\langle g\rangle}\) 中，非平凡 Frobenius 的密度为 \(1/2\)。底域中每个 Frobenius 为换位的位置恰给出 \(4/2=2\) 个剩余次数为一且相对 Frobenius 非平凡的位置，因此换位类在底域的密度是 \(1/4\)。这与 \(6\) 个换位占 \(24\) 个群元素的比例相符。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1067 行。
+\subsection{类函数的 Frobenius 加权和}
+\label{n1:subsec:2102:05}
+
+若 \(C\subseteq G\) 共轭不变，它就是若干共轭类的不交并。在式~\eqref{n1:eq:chebotarev-single-class}中对这些类求和，左侧 \(S_C(L/K)\) 中的每个位置恰好出现一次，右侧主项的分子之和为 \(|C|\)。还有一种等价的表述适合处理迹。称在每个共轭类上常值的函数 \(\varphi:G\to\mathbb C\) 为\term[leihanshu]{类函数}[class function]。以 \(\varphi(g)\) 加权再对各个类求和，就有
+\begin{equation}\label{n1:eq:chebotarev-class-function}
+    \sum_{v\ \text{无分歧}}\frac{\varphi(\operatorname{Frob}_v)}{(\mathrm N v)^\sigma}
+    =\left(\frac1{|G|}\sum_{g\in G}\varphi(g)\right)
+       \log\frac1{\sigma-1}+O_{L/K,\varphi}(1).
+\end{equation}
+此处 \(\varphi(\operatorname{Frob}_v)\) 取该共轭类上任一代表处的值。主项系数是类函数对群元素的平均。若按共轭类求平均，就必须用类的大小作权重。例如在 \(S_3\) 的三个字母上，恒等元固定三个字母，换位固定一个，三循环没有不动点。取 \(\varphi\) 为不动点数，得到的平均是 \((1\cdot3+3\cdot1+2\cdot0)/6=1\)。
+
+% 纲要位置：数论计划纲要.md，第 1068 行。
+% 纲要条目：共轭不变集合的密度　（Dirichlet 密度在此证明，数域的自然密度及有效估计见第二卷第~10.5.2~和第~10.5.4~小节）
+\subsection{共轭不变集合的密度}
+\label{n1:subsec:2102:06}
+
+将范数加权和除以全部位置的对数主项，就得到\term[Chebotarevmidudingli]{Chebotarev 密度定理}[Chebotarev density theorem]的 Dirichlet 密度形式。\footnote{尼古拉·格里戈里耶维奇·切博塔廖夫（\OriginalName{Николай Григорьевич Чеботарёв}，Nikolai Grigorievich Chebotarev，1894--1947）证明了数域中 Frobenius 共轭类的密度公式。}
+
+\begin{theorem}[Chebotarev 密度定理]\label{n1:thm:chebotarev-dirichlet}
+    设 \(L/K\) 为整体域的有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)。对于任一共轭不变子集 \(C\subseteq G\)，集合 \(S_C(L/K)\) 由 \(K\) 中所有在 \(L\) 中无分歧且算术 Frobenius 共轭类包含于 \(C\) 的非 Archimedes 位置组成。它的 Dirichlet 密度为
+    \[
+        \delta_K\bigl(S_C(L/K)\bigr)=\frac{|C|}{|G|}.
+    \]
+    删除任意有限多个位置后，密度仍为这个数。
+\end{theorem}
+\begin{proof}
+    在式~\eqref{n1:eq:chebotarev-class-function}取 \(\varphi=\mathbf1_C\)，除以 \(\log(1/(\sigma-1))\) 并令 \(\sigma\downarrow1\)。有限多个位置的项之和在此过程中有界，故也被归一化消去。
+\end{proof}
+
+若 \(C\ne\varnothing\)，相应的范数加权和趋于无穷，所以符合条件的无分歧位置有无穷多个。要得出数域情形的自然密度，还需估计满足 \(\mathrm N v\le X\) 的位置数。第二卷第~10.5.1~小节先说明所用的 Hecke \(L\) 函数在 \(\operatorname{Re}s=1\) 上的零点性质，第~10.5.2~小节据此推导自然密度，第~10.5.4~小节给出计数余项。
+
+\ProseParagraphBreak
+
+在函数域中按范数计数，还要考虑常数域的影响。设 \(K\) 和 \(L\) 的全常数域分别为 \(\mathbb F_q\) 和 \(\mathbb F_{q^c}\)。记 \(\varphi\) 为固定 \(K\)、在 \(\mathbb F_{q^c}\) 上作 \(x\mapsto x^q\) 的自同构。它生成 \(K\mathbb F_{q^c}/K\) 的 Galois 群。因为这个群交换，同一个共轭类的所有元素在 \(K\mathbb F_{q^c}\) 上都限制为同一个 \(\varphi^a\)。无分歧位置 \(v\) 的算术 Frobenius 在常数域上则作 \(x\mapsto x^{q^{\deg v}}\)，所以该共轭类只能出现在 \(\deg v\equiv a\pmod c\) 的位置（见\cref{n1:prop:constant-field-artin-degree}）。Dirichlet 加权和包含各个次数。按范数截断时，最后计入哪一次数则可能改变计数比例，\cref{n1:exm:constant-extension-density-oscillation}给出了两个极限交替出现的例子。

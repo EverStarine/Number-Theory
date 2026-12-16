@@ -1,0 +1,68 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 15.5 拓扑互反与绝对交换商
+% 纲要位置：数论计划纲要.md，第 796 行。
+
+\section{拓扑互反与绝对交换商}
+\label{n1:sec:1505}
+
+对非 Archimedes 局部域的一个有限交换扩张，互反映射可以实现它的每个自同构。现在试着在每个有限交换扩张上各指定一个自同构，并要求从较大的域限制到较小的域时得到同一个作用。一定能找到一个底域非零元素，使它在所有这些扩张上的互反像都符合指定吗？
+
+\ProseParagraphBreak
+
+在无分歧 \(n\) 次扩张中，欲使互反像等于 Frobenius 的某个幂，只需让底域元素的赋值取指定的模 \(n\) 剩余类。但是在所有无分歧层同时指定时，这些指数可以是一族相容的同余类，而未必来自一个整数。例如，\subsecref{n1:subsec:1301:03}已有一个在模 \(2^r\) 时为零、在模 \(3\) 时为 \(1\) 的相容族。若这个相容族来自同一个整数，该整数须被所有 \(2^r\) 整除，只能是 \(0\)，却又须模 \(3\) 余 \(1\)。因此在无分歧层上可以指定这样一族相容的自同构，但任一底域非零元素的整数赋值都无法同时实现它们。要容纳这些自同构，需要把整数赋值换成投射有限完备化中的元素。
+
+% 纲要位置：数论计划纲要.md，第 798 行。
+% 纲要条目：绝对交换商中的稠密像
+\subsection{绝对交换商中的稠密像}
+\label{n1:subsec:1505:01}
+
+固定非 Archimedes 局部域 \(K\) 的可分闭包，记 \(K^{\mathrm{ab}}\) 为其中所有有限交换扩张的合成，记 \(K^{\mathrm{nr}}\) 为所有有限无分歧扩张的合成。按\cref{n1:prop:krull-inverse-limit}，\(\operatorname{Gal}(K^{\mathrm{ab}}/K)\) 带有有限 Galois 商的逆极限拓扑。它也是绝对 Galois 群 \(G_K\) 的最大交换拓扑商 \(G_K^{\mathrm{ab}}\)：一个有限 Galois 商交换恰在其核包含交换子群时成立，对这些开正规核取交就是交换子群的闭包。确实，在模去该闭包的投射有限群中，每个非单位元都在某个有限商中非平凡。由\cref{n1:thm:local-artin-finite}及商塔相容性，得到连续同态
+\begin{equation}\label{n1:eq:absolute-local-reciprocity}
+	\operatorname{rec}_K:K^\times\longrightarrow G_K^{\mathrm{ab}},
+	\qquad a\longmapsto \bigl(\operatorname{rec}_{L/K}(a)\bigr)_L .
+\end{equation}
+\symidx{\(\operatorname{rec}_K\)：算术 Frobenius 规范的局部互反映射}有限层互反映射的核是开子群，故逆极限中的每个基本开集都有开原像，这就证明了连续性。要检验像的稠密性，只须在任意非空基本开集中取一个元素，指定它在有限多个层上的限制，这些限制可以合并为在一个有限合成域上指定一个元素。该层的互反映射是满射，所以总能选到一个原像，其互反像就落在指定的基本开集中。
+
+\begin{proposition}\label{n1:prop:local-artin-dense-injective}
+	\(\operatorname{rec}_K\) 单射，且不是满射。将它的像限制到 \(K^{\mathrm{nr}}\)，得到的正是算术 Frobenius 的所有整数次幂。
+\end{proposition}
+\begin{proof}
+	取统一化元 \(\pi\)，写 \(a=\pi^j u\)，其中 \(u\in U_K\)。若 \(j\ne0\)，选一个不整除 \(j\) 的正整数 \(m\)，则 \(a\) 在无分歧 \(m\) 次层上的互反像非平凡。若 \(j=0,\ u\ne1\)，选 \(n\) 使 \(u\notin U_K^n\)。由\cref{n1:prop:unit-test-norms}，\(u\) 在 \(E_n\) 上的互反像非平凡。这就证明了单射性。在无分歧商上，\(\operatorname{rec}_K(a)\) 由指数 \(j\in\mathbb Z\) 决定，\(\pi^j\) 可取到所有这些指数。
+
+	另一方面，\(\operatorname{Gal}(K^{\mathrm{nr}}/K)=\widehat{{}\mathbb Z}\)。各无分歧层上的算术 Frobenius 相容，给出这个群的一个拓扑生成元，它的整数次幂只是一个真稠密子群（\cref{n1:exm:dense-frobenius-powers}）。限制 \(G_K^{\mathrm{ab}}\to\operatorname{Gal}(K^{\mathrm{nr}}/K)\) 满射，因为 \(K^{\mathrm{nr}}\subseteq K^{\mathrm{ab}}\) 且两者均在 \(K\) 上 Galois。一个非整数指数在此满射下的任一原像都不在 \(\operatorname{rec}_K(K^\times)\) 中。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 799 行。
+\subsection{按开有限指数子群完备化后的同构}
+\label{n1:subsec:1505:02}
+
+称
+\[
+	\widehat{K^\times}=\varprojlim_{H}K^\times/H
+\]
+为 \(K^\times\) 按开有限指数子群的\term[tousheyouxianwanbeihua]{投射有限完备化}[profinite completion]。这里 \(H\) 遍历开有限指数子群，从较小的 \(H'\) 向较大的 \(H\) 使用自然商映射。这些有限商对原来的局部域拓扑连续，由范数子群对应，它们都来自有限交换扩张。
+
+\begin{theorem}[局部拓扑互反]\label{n1:thm:local-topological-reciprocity}
+	对非 Archimedes 局部域 \(K\)，\(\operatorname{rec}_K\) 在投射有限完备化上诱导拓扑群同构
+	\[
+		\widehat{K^\times}\xrightarrow{\ \sim\ }\operatorname{Gal}(K^{\mathrm{ab}}/K).
+	\]
+\end{theorem}
+\begin{proof}
+	由\cref{n1:thm:local-norm-existence}及\cref{n1:cor:local-class-field-lattice}，左端每个 \(H\) 对应唯一一个有限交换扩张 \(L\)。有限层互反同构将 \(K^\times/H\) 辨认为 \(\operatorname{Gal}(L/K)\)，并将降到更小商群的映射辨认为限制自同构。两端逆极限因而逐坐标同构。指定有限多个坐标在两边都定义基本开集，故这个同构及其逆均连续。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 800 行。
+\subsection{绝对交换商的直积分解}
+\label{n1:subsec:1505:03}
+
+对于选定的 \(\pi\)，映射 \((j,u)\mapsto\pi^j u\) 给出拓扑群同构 \(\mathbb Z\times U_K\simeq K^\times\)，整数因子带离散拓扑。用形如 \(\pi^{m\mathbb Z}U_K^n\) 的子群就足以计算整个逆极限。事实上，每个开有限指数子群 \(H\) 都包含某个 \(\pi^m\) 和某层 \(U_K^n\)，所以各坐标都可用这一族中某个更小子群的坐标恢复。若有两种选择，取两个 \(m\) 的最小公倍数和两个 \(n\) 的较大者，就得到同时包含在所选两子群中的一项，故恢复出的坐标一致。另一方面，自然映射 \(U_K\to\varprojlim_n U_K/U_K^n\) 为同构；单射性来自 \(\bigcap_n U_K^n=\{1\}\)，满射性来自紧群 \(U_K\) 中相容的闭陪集有公共点。这个连续双射从紧空间映到 Hausdorff 空间，故是同胚。因此上一定理给出
+\begin{equation}\label{n1:eq:local-abelian-profinite-product}
+	G_K^{\mathrm{ab}}\simeq\widehat{{}\mathbb Z}\times U_K,\qquad
+	\operatorname{rec}_K(\pi^j u)\longleftrightarrow(j,u).
+\end{equation}
+其中投影到第一因子就是向 \(K^{\mathrm{nr}}\) 的限制。第二因子是该限制的核，即绝对交换商中的惯性子群，互反映射在 \(U_K\) 上的限制是从 \(U_K\) 到这个惯性子群的拓扑同构。选取 \(\pi\) 确定第一因子的一个截面；若改取 \(\pi'=\pi u_0\)，新截面在整数 \(1\) 处的像就多出 \(\operatorname{rec}_K(u_0)\)。惯性子群本身与这个选择无关。
+
+\begin{example}\label{n1:exm:reciprocity-factorial-sequence}
+	在 \(G_K^{\mathrm{ab}}\) 中，\(\operatorname{rec}_K(\pi^{j!})\) 随 \(j\to\infty\) 收敛到单位元，因为每个有限商的阶最终都整除 \(j!\)。在 \(K^\times\) 的局部域拓扑中，\(\pi^{j!}\) 的赋值趋于无穷，所以它在 \(K\) 中趋于 \(0\)，在 \(K^\times\) 中没有极限。由此可见，稠密像的子空间拓扑比 \(K^\times\) 原来的拓扑严格更弱。
+\end{example}

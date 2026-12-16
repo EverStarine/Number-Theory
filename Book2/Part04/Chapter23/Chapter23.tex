@@ -1,0 +1,121 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2179 行。
+
+\chapter{度量丢番图逼近}
+\label{n2:ch:23}
+\BookChapterNumber{n2:ch:23}
+
+\begin{chapterabstract}
+ 给每个分母规定允许的误差，哪些实数能无穷多次达到这种精度？每个分母给出一层有理数邻域。各层总长度有限时，反复落入这些邻域的点组成零测集。总长度无穷时，相同的点可能被多次计入，因而还要估计各层的重叠。本章证明逼近函数非增时的 Khintchine 定理，再用 Duffin--Schaeffer 定理处理既约分数。连分数还可用来计算单个无理数的逼近常数。对长度为零的逼近集合，则可以用 Hausdorff 维数衡量它们的大小。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 按分母计算逼近区间的长度和交集，证明 Khintchine 定理的收敛与发散两部分。
+ \item 从既约分子的数目求出 Euler 权重，判断哪些逼近问题适用 Duffin--Schaeffer 定理。
+ \item 核验 Gauss 测度的不变性，求几乎每个无理数的部分商频率，并由周期部分商求二次无理数的逼近常数。
+ \item 用覆盖和质量分布估计 Hausdorff 维数，求出幂次逼近集合的维数及其临界测度。
+ \end{itemize}
+\end{learninggoals}
+
+把实数 \(x\) 四舍五入到小数点后一位，得到的数是 \(a/10\)，其中 \(a\) 是使 \(|x-a/10|\) 最小的一个整数。这样得到的误差至多是 \(1/20\)。若要求误差小于 \(1/1000\)，\(x\) 就必须落在以某个 \(a/10\) 为中心、半径为 \(1/1000\) 的开区间内。
+
+\ProseParagraphBreak
+
+每换一个分母，就会得到一层这样的短区间。譬如规定分母为 \(q\) 时，允许的误差小于 \(q^{-3}\)，就在每个 \(a/q\) 周围画半径 \(q^{-3}\) 的区间。本章先问，落入无穷多层的点在单位区间中占多大比例。若改用另一套误差上界，还可以问所得点集的测度怎样变化。
+
+\ProseParagraphBreak
+
+第一卷定理~7.1.3 说明，给定无理数 \(x\)，在一定的分母范围内，渐近分数使 \(|qx-a|\) 取到最小值。本章在讨论逼近集的测度以后，再回到连分数。对几乎所有无理数，一个给定的正整数作为部分商出现的频率是多少？对给定的周期连分数，随着分母增大，能反复达到怎样的逼近精度？
+
+\input{Part04/Chapter23/Section2301}
+\input{Part04/Chapter23/Section2302}
+\input{Part04/Chapter23/Section2303}
+\input{Part04/Chapter23/Section2304}
+\input{Part04/Chapter23/Section2305}
+
+\begin{chaptersummary}
+ 对分母 \(q\) 取逼近半径 \(\psi(q)/q\)。若 \(\sum_q\psi(q)\) 收敛，只计分母 \(q\ge Q\) 的逼近区间，所得总长度随着 \(Q\) 增大而趋于零，所以无穷多次落入这些区间的点组成零测集。若 \(\psi\) 非增且级数发散，可以把大小相近的分母分在同一批，取既约分数作中心，并利用同批中心的间距及不同批的交集上界，证明每个固定区间内都有一定比例的点落入无穷多批。比例下界与所取区间无关，便能推出满测度。对任意非负函数 \(\psi\)，Duffin--Schaeffer 定理以加权级数 \(\sum_q\varphi(q)\psi(q)/q\) 的敛散判定既约逼近集的测度为零还是为一。
+
+ \ProseParagraphBreak
+
+ Gauss 映射每次去掉一个部分商。由遍历性可知，对几乎每个起点，每个正整数作为部分商出现的极限频率都等于相应柱集的 Gauss 测度。对二次无理数，逐个计算周期位置的正向与反向连分数，可以求出渐近逼近常数。若无理数 \(x\) 的部分商有界，所有 \(q\|qx\|\) 都有同一个正下界。这样的数在单位区间内组成零测集，Hausdorff 维数却为一。无穷多次达到 \(q^{-\tau}\) 精度的集合在 \(\tau>2\) 时也有零测度，其维数 \(2/\tau\) 随精度要求提高而变小。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:2301:common-centres}
+ 设 \(m,n\) 为正整数。在圆周 \(\mathbb R/\mathbb Z\) 上，以分母为 \(m\) 的每个网格点为中心画半径 \(r>0\) 的开弧，在分母为 \(n\) 的每个网格点画半径 \(s>0\) 的开弧，分别记这两组弧的并集为 \(U_m(r),U_n(s)\)。设 \(2mr\le1,\ 2ns\le1\)，且 \(r+s\le(m,n)/(mn)\)。求 \(\lambda(U_m(r)\cap U_n(s))\)。取 \(m=6,\ n=10\)，两层的逼近函数都取 \(1/20\)，比较交集的长度与两层长度之积。
+\end{exercise}
+\begin{solution}
+ 写 \(g=(m,n)\)。两个不同中心之差是 \(g/(mn)\) 的整数倍，所以只要中心不同，圆周距离至少为 \(g/(mn)\)，两条开弧便不相交。公共中心是 \(j/g\)（\(0\le j<g\)）：一个点同时被 \(m,n\) 乘成整数，等价于它被 \(g\) 乘成整数。每个公共中心贡献长度 \(2\min(r,s)\)，同层各条开弧彼此不交，所以交集长度为 \(2g\min(r,s)\)。在指定例子中，\(g=2\)，两个半径为 \(1/120,1/200\)，和是 \(1/75<1/30\)。故交集长度为 \(1/50\)，而两层长度各为 \(1/10\)，其乘积只有 \(1/100\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2303:prime-denominators}
+ 只允许素数分母 \(p\ge3\)，在这些分母处取 \(\psi(p)=1/[p(\log p)^\beta]\)，其余分母处取零，其中 \(\beta\in\mathbb R\)。求既约逼近集 \(W^*(\psi)\) 的测度。
+\end{exercise}
+\begin{solution}
+ 在素数处，\(\varphi(p)/p=1-1/p\) 介于 \(1/2\) 与 \(1\) 之间。因此\cref{n2:thm:2303:ds}中的级数与 \(\sum_{p\ge3}1/[p(\log p)^\beta]\) 同敛散。将素数分入 \(2^j<p\le2^{j+1}\) 各段。由\cref{n2:thm:pnt-rational}，段内素数个数为 \(\pi(2^{j+1})-\pi(2^j)\sim 2^j/(j\log2)\)。对于固定的 \(\beta\)，每项都与 \(2^{-j}j^{-\beta}\) 相差至多一个只依赖于 \(\beta\) 的常数因子。每段的贡献遂与 \(j^{-1-\beta}\) 同阶。故 \(\beta>0\) 时既约逼近集为零测集，\(\beta\le0\) 时其测度为一。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2304:two-digits}
+ 对几乎所有 \(x=[0;a_1,a_2,\ldots]\)，求相邻两位 \(a_j,a_{j+1}\) 同时等于 \(1\) 的极限频率。
+\end{exercise}
+\begin{solution}
+ 两位均为 \(1\) 的柱集是逆分支 \(h_1\circ h_1\) 的像，其中 \(h_1(u)=1/(1+u)\)。因为 \(h_1(h_1(u))=(1+u)/(2+u)\)，其端点为 \(1/2\) 和 \(2/3\)。忽略有理点后，对这个柱集的示性函数使用 Birkhoff 定理和\cref{n2:prop:2304:gauss-ergodic}，所求频率为
+ \[
+   \frac{1}{\log2}\int_{1/2}^{2/3}\frac{\mathrm dx}{1+x}
+      =\frac{\log(10/9)}{\log2}.
+ \]
+ 取样的第 \(j\) 项是该示性函数在 \(T^{j-1}x\) 处的值，因此两次出现即使共用一个位置，也各自在轨道平均中计一次。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2304:period-two}
+ 对 \(x=[0;\overline{1,2}]\)，求 \(\ell(x)=\limsup_{q\to\infty}1/(q\|qx\|)\) 及 \(c(x)=\liminf_{q\to\infty}q\|qx\|\)。再求把同一周期向两端延伸所得双向列的 Markov 谱值。
+\end{exercise}
+\begin{solution}
+ 先计算双向周期列的高度。令 \(A=[1;2,1,2,\ldots]\)，\(B=[2;1,2,1,\ldots]\)。从 \(A=1+1/B,\ B=2+1/A\) 得 \(2A^2-2A-1=0\)，所以 \(A=(1+\sqrt3)/2,\ B=1+\sqrt3\)。观察位置上的部分商为 \(1\) 时，向右的完全商为 \(A\)，向左读时从 \(2\) 开始，因此反向部分为 \(1/B\)，高度为 \(A+1/B=2A-1=\sqrt3\)。部分商为 \(2\) 时同理得到 \(B+1/A=2B-2=2\sqrt3\)。两种位置交替出现，由式~\eqref{n2:eq:2304:perron}及反向分数的收敛性，\(\ell(x)=2\sqrt3,\ c(x)=1/(2\sqrt3)\)。双向列的高度一直只取这两个值，所以全体位置上的上确界也是 \(2\sqrt3\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2304:rational-ruban}
+ 分别在实数和 \(\mathbb Q_3\) 中展开 \(2/5\)。实数取简单连分数，\(3\) 进数取 Ruban 的取整法。指出两种计算从哪一步起产生差异。
+\end{exercise}
+\begin{solution}
+ 在实数中 \(0<2/5<1\)，首项为 \(0\)。接着 \(5/2=2+1/2\)，下一完全商为 \(2\)，展开在 \([0;2,2]\) 处结束。在 \(\mathbb Q_3\) 中，\(5\) 是单位，且 \(2/5\equiv1\bmod3\)，所以第一步就取 \(s_3(2/5)=1\)。余量为 \(-3/5\)，取倒数得 \(-5/3\)。此数的取整等于 \(4/3\)：乘以 \(3\) 之后要保留模 \(9\) 的前两位，\(-5\equiv4=1+3\bmod9\)。取整后的余量为 \(-3\)，下一完全商是 \(-1/3\)。此后 \(-1\equiv8\bmod9\)，故取整为 \(8/3\)，余量又是 \(-3\)。因此 \(3\) 进展开为 \([1;4/3,\overline{8/3}]\)。由\secref{n2:sec:2304}中周期尾部的计算，这段周期连分数的值为 \(-1/3\)；逐项代回得 \(4/3+1/(-1/3)=-5/3\)，再得 \(1+1/(-5/3)=2/5\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2305:base-five}
+ 令 \(K\) 是 \([0,1]\) 中至少有一种五进制展开仅用数字 \(0,2,4\) 的点集，即所有形如 \(\sum_{j\ge1}a_j5^{-j}\)、\(a_j\in\{0,2,4\}\) 的数。求其 Hausdorff 维数。
+\end{exercise}
+\begin{solution}
+ 固定前 \(n\) 位后，剩下所有位的总贡献介于 \(0\) 与 \(5^{-n}\) 之间。因此 \(3^n\) 个长度为 \(5^{-n}\) 的闭区间就盖住了 \(K\)。同一层的这些闭区间彼此分离，每个区间又含有下一层延长一位所得的三个区间。各层并集的交恰为 \(K\)，因为交中每点都确定一串相容的允许数字。这也说明 \(K\) 是闭集。令 \(s=\log3/\log5\)。对每个 \(t>s\)，这些区间的 \(t\) 次幂之和为 \((3/5^t)^n\to0\)，维数至多为 \(s\)。
+
+ 反过来，每一位独立地从三个允许数字中等可能选取，令 \(\mu\) 为所得实数的分布。任一长度 \(5^{-(n+1)}<|I|\le5^{-n}\) 的区间至多与三个第 \(n\) 层网格区间相交。每个允许的前缀概率为 \(3^{-n}\)，故 \(\mu(I)\le3\cdot3^{-n}\le9|I|^s\)，让区间缩小也可知单点的质量为零。由\cref{n2:lem:2305:mass-distribution}，得到相反的维数界，因此 \(\dim_{\rm H}K=s\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2305:liouville}
+ 证明单位区间内的 Liouville 数稠密，并且它们组成的集合的 Hausdorff 维数为零。Liouville 数的定义见\secref{n2:sec:2301}。
+\end{exercise}
+\begin{solution}
+ 给定 \((0,1)\) 内任一开区间，在其中取一个闭的十进制网格区间 \([b/10^h,(b+1)/10^h]\)。这样的网格区间总能找到，因为网格的步长趋于零。令 \(\xi=\sum_{j\ge1}10^{-j!}\) 并取 \(x=(b+\xi)/10^h\)。由\secref{n2:sec:2301}的计算，\(0<\xi<1\)，\(\xi\) 无理，且它的截断 \(a_k/q_k\) 满足 \(|\xi-a_k/q_k|<2q_k^{-(k+1)}\)。因此 \(x\) 是所给区间中的无理数，分数 \((bq_k+a_k)/(10^h q_k)\) 到 \(x\) 的距离小于 \(2\cdot10^{-h}q_k^{-(k+1)}\)。对每个固定 \(m\)，后者在 \(k\) 充分大时小于 \((10^hq_k)^{-m}\)，故 \(x\) 是 Liouville 数。另一方面，这个点集对每个整数 \(m>2\) 都包含在 \(E_m\) 中；由\cref{n2:thm:2305:jarnik-besicovitch}，它的维数至多为 \(2/m\)。令 \(m\to\infty\) 即得维数为零。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2303:reduction}
+ 设 \(0\le\psi(q)\le1/2\)，令 \(\psi^\#(d)=\sup_{k\ge1}\psi(kd)/k\)。证明无理数 \(x\in[0,1)\) 属于 \(W(\psi)\) 当且仅当 \(x\) 属于 \(W^*(\psi^\#)\)。据此给出不要求分子分母互素时的零一判据。这是 Catlin 判据\footnote{保罗·艾伦·卡特林（Paul Allen Catlin，1948--1995），美国数学家，研究了度量丢番图逼近和图的着色。}在上述有界条件下的情形\cite[第~253~页定理~2]{Koukoulopoulos-Maynard-DS}。
+\end{optionalexercise}
+\begin{solution}
+ 将 \(a/q\) 约为 \(b/d\)，写 \(a=kb,\ q=kd\)，则原条件为 \(|x-b/d|<\psi(kd)/(kd)\)。给定 \(b/d\)，至少有一个 \(k\) 满足此式，当且仅当 \(|x-b/d|<\psi^\#(d)/d\)；这一步用的是严格不等式，即使上确界未取到也成立。若 \(x\) 无理，原来有无穷多个分母解，则约分后仍须有无穷多个分母。否则附近只有有限多个既约分数，\(x\) 与它们的距离有正下界，而原允许的误差不超过 \(1/(2q)\)，终将小于这个下界。反过来，从无穷多个既约分母 \(d\) 各选一个满足条件的倍数 \(kd\)，因 \(kd\ge d\)，所得原分母也无界。去掉可数个有理点不影响长度，应用\cref{n2:thm:2303:ds}即知 \(\lambda(W(\psi))\) 在 \(\sum_d\varphi(d)\psi^\#(d)/d\) 收敛时为零，在其发散时为一。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2305:log-gauge}
+ 固定 \(\tau>2\)、\(\beta\in\mathbb R\)，把 \(E_\tau\) 的逼近半径改为 \(r_q=q^{-\tau}(\log q)^{-\beta}\)（\(q\ge2\)），所得上极限集记为 \(E_{\tau,\beta}\)。证明其维数仍为 \(s=2/\tau\)，并判断在何种 \(\beta\) 下 \(\mathcal H^s(E_{\tau,\beta})\) 为零，何种情形下为无穷。
+\end{optionalexercise}
+\begin{solution}
+ 对 \(0<\varepsilon<\tau-2\)，有 \(q^{-\tau-\varepsilon}<r_q<q^{-\tau+\varepsilon}\) 对充分大的 \(q\) 成立。因此 \(\dim_{\rm H} E_{\tau,\beta}\) 介于 \(2/(\tau+\varepsilon)\) 与 \(2/(\tau-\varepsilon)\) 之间，令 \(\varepsilon\downarrow0\) 得所求维数。
+
+ 取临界指数 \(s=2/\tau\)。对充分大的 \(q\)，\(r_q<1/q\)，故覆盖 \([0,1)\) 中的逼近点时，每层只需 \(0\le a\le q\) 的 \(q+1\) 个中心。分母 \(q\ge Q\) 的这些区间组成一个覆盖，其 \(s\) 次幂代价至多为 \(\sum_{q\ge Q}(q+1)(2r_q)^s\)，第 \(q\) 项与 \(1/[q(\log q)^{\beta s}]\) 同阶。因此 \(\beta s>1\) 时，令 \(Q\to\infty\)，其尾和趋于零。若 \(\beta s\le1\)，则对每个有理中心先用半径 \(r_q/2\) 的闭区间，再把半径扩大为 \((r_q/2)^s\)。放大后的逼近函数为
+ \[
+      q(r_q/2)^s=\frac{2^{-s}}{q(\log q)^{\beta s}} .
+ \]
+ 它最终非增，且级数发散，由 Khintchine 定理得到满测度。如\cref{n2:thm:2305:jarnik-besicovitch}的证明，对每个分母只列出 \(|a|\le q^2\) 的中心，并由整数平移在整条直线上验证局部满测度。应用\cref{n2:thm:2305:mass-transference}，对任一非退化区间 \(J\subset(0,1)\)，原闭区间的上极限集在 \(J\) 中都有无穷的 \(s\) 维测度，且这些点满足题设的严格误差界。故临界测度在 \(\beta>\tau/2\) 时为零，在 \(\beta\le\tau/2\) 时为无穷。
+\end{solution}

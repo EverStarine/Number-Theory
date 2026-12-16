@@ -1,0 +1,121 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 25.4 \(p\)-可除群
+
+\section{\texorpdfstring{\(p\)}{\detokenize{p}}-可除群}
+\label{n3:sec:2504}
+
+即使椭圆曲线本身在 \(p\) 处有好约化，其几何特殊纤维上的 \(p\)-挠点也可能只剩原点。要看清 \(p^2\) 这个数去了哪里，应把乘 \(p\) 的核作为群概形约化。核的坐标代数在约化后仍有维数 \(p^2\)，只是若干几何点的重数由局部环的幂零元记录。把乘 \(p^n\) 的核及它们之间的映射一起保留下来，就得到椭圆曲线的 \(p\)-可除群。
+
+\subsection{\texorpdfstring{\(p\)}{\detokenize{p}}-可除群的有限层}
+\label{n3:subsec:2504:01}
+
+设 \(S\) 是域或离散赋值环的谱。以下群概形都是交换的；一个有限平坦群概形的秩指其坐标代数作为底环模的秩。回想\secref{n3:sec:1103}，群概形的核可在每个测试代数上取群同态的核来描述。满射则按 fppf 层理解：一个点在底环上可能没有原像，但经忠实平坦、有限呈示的基变换后能找到原像。
+
+\begin{definition}\label{n3:def:divisible-group-system}
+ 设 \(h\ge0\) 是整数。在 \(S\) 上，若一列有限局部自由群概形 \(G_n\)（\(n\ge1\)）由闭嵌入 \(G_n\hookrightarrow G_{n+1}\) 相连，满足 \([p^n]G_n=0\)、\(\operatorname{rk}G_n=p^{nh}\)，且对于 \(n,m\ge1\) 序列
+ \[
+     0\longrightarrow G_n\longrightarrow G_{n+m}
+          \xrightarrow{\ [p^n]\ }G_m\longrightarrow0
+ \]
+ 在 fppf 层的意义下正合，就把这个系统 \(G\) 称为高度 \(h\) 的\term[pkechuqun]{\(p\)-可除群}[\(p\)-divisible group]，并写 \(G[p^n]=G_n\)。序列右边的映射将乘 \(p^n\) 的值看作子群 \(G_m\) 中的点。
+\end{definition}
+
+两列之间的态射是各层之间与嵌入相容的群同态。举例来说，若 \(\mathcal E/S\) 是椭圆概形，令 \(G_n=\mathcal E[p^n]\)。乘 \(p^n\) 是次数为 \(p^{2n}\) 的有限局部自由同源，故 \(\operatorname{rk}G_n=p^{2n}\)。若 \(y\) 被 \(p^m\) 消去，在乘 \(p^n\) 的同源下取 \(y\) 的原像，所得有限忠实平坦覆盖上便有一个 \(x\) 满足 \(p^nx=y\)。于是 \(p^{n+m}x=0\)，而 \(y=0\) 的原像正是 \(G_n\)。这就验证了定义中的正合性。所得系统记为 \(\mathcal E[p^\infty]\)，其高度为二。
+
+\ProseParagraphBreak
+
+若底域 \(K\) 的特征为零，则各层都是平展群概形。在代数闭包上取点后，\(G_n(\bar K)\) 是阶 \(p^{nh}\)、被 \(p^n\) 消去、且其 \(p\)-挠子群阶为 \(p^h\) 的交换群。写成循环群的直和后，后一条件说明共有 \(h\) 个因子，前两条件又使每个因子都恰有阶 \(p^n\)。取逆极限时用乘 \(p\) 的满射：模 \(p\) 的一组基可逐层提升，所选的提升生成下一层，因为乘 \(p^{n-1}\) 后在第一层给出一组基。因此
+\[
+             T_pG=\varprojlim_{[p]}G_n(\bar K)
+\]
+是秩 \(h\) 的自由 \(\mathbb Z_p\)-模，带有连续的 \(G_K\) 作用。这是协变的 Tate 模。若从整数环上的群概形取 Tate 模，此处取的是它的几何泛纤维。\cite[定义~7.2.1、命题~7.2.2]{BrinonConrad2009PadicHodge}
+
+\subsection{Cartier 对偶}
+\label{n3:subsec:2504:02}
+
+高度只数各层的秩。若底域 \(k\) 的特征为 \(p\)，还可以在单位元处作无穷小变动。用对偶数环 \(k[\delta]/(\delta^2)\) 求得的切空间为
+\[
+       \operatorname{Lie}G_1
+          =\ker\bigl(G_1(k[\delta]/(\delta^2))\longrightarrow G_1(k)\bigr).
+\]
+其 \(k\)-维数称为 \(G\) 的维数。在每一层 \(G_n\) 上，群同态 \([p]\) 的微分是切空间上乘 \(p\)，因而为零。故任一处在单位元之上的切向量都已落在 \(G_n[p]=G_1\) 内，改用 \(G_n\) 计算会得到同一个切空间。对剩余特征为 \(p\) 的完备离散赋值环上的 \(G\)，可在特殊纤维上这样计算维数。
+
+\ProseParagraphBreak
+
+设 \(H=\operatorname{Spec}B\) 是底环 \(R\) 上的有限局部自由交换群概形。取 \(R\)-线性对偶 \(B^*=\operatorname{Hom}_R(B,R)\)。将 \(B\) 上的乘法与群律给出的余乘法分别转置，得到 \(B^*\) 上的余乘法与乘法。有限局部自由性保证 \((B\otimes_R B)^*=B^*\otimes_R B^*\)。这样构造的群概形称为 \(H\) 的\term[Cartierduiou]{Cartier 对偶}[Cartier dual]，记为 \(H^D\)。具体地，对 \(R\)-代数 \(C\)，一个代数同态 \(B^*\to C\) 对应于 \(z\in B\otimes_R C\)，满足 \(\Delta z=z\otimes z\)、单位元处的值为一。取逆态射把 \(z\) 送到它的乘法逆元；因此 \(z\) 正是从 \(H_C\) 到 \(\mathbb G_{m,C}\) 的一个特征。有限双对偶的自然同构给出 \(H^{DD}\simeq H\)。
+
+\ProseParagraphBreak
+
+构造 \(G^D\) 时，在第 \(n\) 层取 \(G_n^D\)，而嵌入 \(G_n^D\hookrightarrow G_{n+1}^D\) 来自满射 \([p]:G_{n+1}\to G_n\) 的对偶。这样取箭头的方向才能重新组成 \(p\)-可除群。对偶保持各层的秩，故保持高度。若维数分别为 \(d,d^D\)，则 \(d+d^D=h\)。这里采用 Tate 对完备 Noether 局部底环、剩余特征为 \(p\) 的维数公式；其证明在特殊纤维上将乘 \(p\) 分解为相对 Frobenius 与 Verschiebung 的复合。这里的 Verschiebung 是对偶群上相对 Frobenius 的 Cartier 对偶。两个核的秩分别为 \(p^d,p^{d^D}\)，相乘就是第一层的秩 \(p^h\)。有限层的对偶、正合性和维数公式见\cite[第~1.2--1.3~节及第~2.3~节命题~3]{Tate1967DivisibleGroups}。
+
+\subsection{连通部分与平展商}
+\label{n3:subsec:2504:03}
+
+先看两个高度一的系统。令 \(\mu_{p^\infty}\) 的第 \(n\) 层为
+\(\mu_{p^n}=\operatorname{Spec}R[Z]/(Z^{p^n}-1)\)，逐层嵌入保持单位根本身。常值群 \(\mathbb Q_p/\mathbb Z_p\) 的第 \(n\) 层为 \(p^{-n}\mathbb Z_p/\mathbb Z_p\)，在分母为 \(p^n\) 的坐标中写作 \(\mathbb Z/p^n\mathbb Z\)，到下一层时分子乘 \(p\)。常值循环群的一个乘法特征由生成元的像唯一决定，这个像可以是任一 \(p^n\) 次单位根。因此两列有限层逐层 Cartier 对偶，且与上述过渡映射相容。
+
+\ProseParagraphBreak
+
+到了特征 \(p\)，方程 \(Z^{p^n}-1=(Z-1)^{p^n}\) 只有单位元这一个几何点，局部环却有长度 \(p^n\)。在对偶数上代入 \(Z=1+a\delta\)，任取 \(a\in k\) 都满足方程，所以切空间维数为一。常值循环群在几何纤维上则由 \(p^n\) 个约化点组成，切空间维数为零。回到特征零，二者的 Tate 模分别为 \(\mathbb Z_p(1)\) 和 \(\mathbb Z_p\)：在第一列上 Galois 群作用于相容的单位根，在第二列上作用平凡。
+
+\ProseParagraphBreak
+
+在剩余特征为 \(p\) 的完备离散赋值环上，或在特征 \(p\) 的域上，\(p\)-可除群有自然的\term[liantongpingzhanzhenghelie]{连通—平展正合列}[connected--étale exact sequence]
+\[
+                0\longrightarrow G^0\longrightarrow G
+                      \longrightarrow G^{\mathrm{\acute et}}\longrightarrow0 .
+\]
+在特征 \(p\) 的域上，每一层的连通部分是单位元所在的分支。在完备整环上，先在特殊纤维取这个分支，再用完备性提升它的幂等元，得到整模型上的开闭子群。将这一开闭子群取商，所得各层是有限平展群概形，参见\cite[第~1.4~节及第~2.2~节式~(4)]{Tate1967DivisibleGroups}。若底环本身是完美域 \(k\)，每一层的约化子概形是平展子群。事实上，有限约化 \(k\)-代数是有限可分域的直积，它的张量平方仍然约化，故群乘法限制到约化子概形。扩到 \(\bar k\) 后，该子群在每个连通分支中恰取唯一的约化点，于是它映到平展商为同构。此同构在 \(k\) 上亦成立，且随层数相容，因而在这个底域上正合列自然分裂。
+
+\begin{example}\label{n3:exm:integral-nonsplit-root-extension}
+ 完备整数环上的特殊纤维即使分裂，分裂截面也可能无法提升。取 \(R=\mathbb Z_p\)、\(u=1+p\)。给第 \(n\) 层取 \(p^n\) 个图，标号 \(0\le i<p^n\)，第 \(i\) 图的方程为 \(x^{p^n}=u^i\)。投影到标号给出常值循环群的一个扩张，零图为 \(\mu_{p^n}\)。其乘法这样计算：将标号相加、坐标相乘；若 \(i+j\ge p^n\)，便把标号减去 \(p^n\)，同时把坐标除以 \(u\)。这等于在有序对中使用关系 \((i+p^n,ux)\sim(i,x)\)，故乘法满足结合律并且有逆元。各图是秩 \(p^n\) 的有限自由覆盖，所以投影在 fppf 意义下是满射。
+
+ 层间嵌入是 \((i,x)\mapsto(pi,x)\)，因为将 \(x^{p^n}=u^i\) 两边各取 \(p\) 次幂就得到下一层的方程。从第 \(n+m\) 层作乘 \(p^n\) 时，将标号写为 \(i=j+bp^m\)（\(0\le j<p^m\)），在第 \(m\) 层得到 \((j,x^{p^n}/u^b)\)。要提升 \((j,y)\)，可取标号 \(i=j\) 并添入一个满足 \(x^{p^n}=y\) 的根，这给出有限自由覆盖。核要求 \(i=bp^m,\ x^{p^n}=u^b\)，正是第 \(n\) 层按上述嵌入所得的像。故这些图构成高度二的 \(p\)-可除群。模 \(p\) 后 \(u=1\)，取 \(x=1\) 就在各层同时给出群截面。但在 \(R\) 上，即使第一层有一个截面，标号一的像也要满足 \(x^p=1+p\)。约化知 \(x\equiv1\pmod p\)，于是 \(x^p\equiv1\pmod{p^2}\)，矛盾。
+\end{example}
+
+\subsection{普通与超奇异椭圆曲线的挠群}
+\label{n3:subsec:2504:04}
+
+设 \(E/k\) 是特征 \(p\) 的椭圆曲线，先把底域扩张到代数闭包。\secref{n3:sec:0506}以 \(E[p](\bar k)\) 的阶区分普通与超奇异两种情形。乘 \(p\) 从 \(E[p^{n+1}](\bar k)\) 满射到 \(E[p^n](\bar k)\)：在代数闭域上，每个几何点在有限满同源下至少有一个原像，且该原像被 \(p^{n+1}\) 消去。因此若第一层有 \(p\) 个点，则第 \(n\) 层有 \(p^n\) 个点，逐层提升第一层的一个非零点就得到阶为 \(p^n\) 的生成元。普通曲线的几何平展商于是同构于 \(\mathbb Q_p/\mathbb Z_p\)。Weil 配对使 \(E[p^\infty]\) 与其 Cartier 对偶同构。将平展商的对偶嵌回 \(E[p^\infty]\)，得到高度一的连通子群 \(\mu_{p^\infty}\)。每一层连通部分的秩为 \(p^{2n}/p^n=p^n\)，恰与这个子群相同，故两者相等。在一般的底域 \(k\) 上，平展商的几何点还带有 Galois 作用，以上两个因子的同构是在 \(\bar k\) 上得到的。
+
+\ProseParagraphBreak
+
+若第一层只有一个几何点，同样的满射逐层表明每一层都只有单位元。于是超奇异曲线的整个 \(p\)-可除群在几何特殊纤维上连通，连通部分高度为二。两种情形的维数却相同：\([p]\) 在 \(E\) 的切线上为零，故 \(\operatorname{Lie}E[p]=\operatorname{Lie}E\) 都是一维的。例如由\cref{n3:exm:ordinary-good-reductions}，\(y^2=x^3-x\) 在 \(5\) 处普通，在 \(7\) 处超奇异。在五处的特殊纤维上，乘 \(5^2\) 的核有 \(25\) 个几何点，其群概形的秩为 \(5^4\)。在七处的特殊纤维上，乘 \(7^2\) 的核只有一个几何点，其群概形的秩为 \(7^4\)。
+
+\subsection{Dieudonné 模与等晶体}
+\label{n3:subsec:2504:05}
+
+怎样用线性代数记下整条挠点链，包括其中的非约化部分？下面使用反变的分类。令 \(k\) 为特征 \(p\) 的完美域，\(\sigma\) 为 \(W(k)\) 的 Witt Frobenius。
+% 生平资料：https://catalogue.bnf.fr/ark:/12148/cb11900186p
+在反变约定下，群概形的相对 Frobenius 给出模上的 \(\sigma\)-半线性算子 \(F\)。
+
+\begin{theoremdefinition}[Dieudonné]\label{n3:thm:perfect-dieudonne-group}
+ 完美域 \(k\) 上的 \(p\)-可除群与下述模构成的范畴反等价：\(M\) 是有限自由 \(W(k)\)-模，带有 \(\sigma\)-半线性单射 \(F\)，满足 \(pM\subseteq FM\subseteq M\)。模之间的映射为与 \(F\) 可交换的 \(W(k)\)-线性映射。称对应于 \(G\) 的这个模为 \(G\) 的\term[Dieudonnemo]{Dieudonné 模}[Dieudonné module]，记为 \(M(G)\)。\footnote{让·迪厄多内（Jean Dieudonné，1906--1992），法国数学家，研究形式群和有限交换群概形的线性分类。}群的高度为 \(\operatorname{rk}_{W(k)} M\)，维数为 \(\dim_k M/FM\)。第 \(n\) 个有限层对应于 \(M/p^nM\)。第一层连通当且仅当 \(F\) 在 \(M/pM\) 上幂零。
+\end{theoremdefinition}
+
+这里采用\cite[定理~7.2.4、命题~7.2.6]{BrinonConrad2009PadicHodge}的分类定理及有限层判据。在有限层上，模除以 \(F\) 的像得到单位元切空间的对偶，因此可以用它的维数求 \(\dim G\)。由于 \(pM\subseteq FM\)，在 \(M[1/p]\) 上取 \(V=pF^{-1}\) 后仍有 \(V(M)\subseteq M\)。这样恢复了 \(\sigma^{-1}\)-半线性算子 \(V\)，满足 \(FV=VF=p\)。反变性具体地体现在箭头上：闭嵌入 \(G_n\hookrightarrow G_{n+1}\) 在模上成为从 \(M/p^{n+1}M\) 到 \(M/p^nM\) 的商映射。
+
+\ProseParagraphBreak
+
+常值群在 \(\mathbb F_p\) 上的相对 Frobenius 是恒等，乘法群上的相对 Frobenius 则是 \(x\mapsto x^p\)，即群上的乘 \(p\)。两者的模都有秩一。由定理及其对完美域扩张的相容性，扩到 \(k\) 后可分别选基，使
+\[
+ \begin{aligned}
+ M(\mathbb Q_p/\mathbb Z_p)&=W(k)e_0,& F(ae_0)&=\sigma(a)e_0,\\
+ M(\mu_{p^\infty})&=W(k)e_1,& F(ae_1)&=p\sigma(a)e_1 .
+ \end{aligned}
+\]
+由此得到的 \(M/FM\) 分别为零和 \(k\)，正与切空间的计算相合。特别要留意乘法群的两个 Frobenius 数值。特殊纤维的反变 Dieudonné 模上是 \(p\)；\secref{n3:sec:2502}对特征零协变 Tate 模 \(\mathbb Q_p(1)\) 作 \(D_{\mathrm{cris}}\) 时，用 \(t^{-1}\) 抵消分圆特征，Frobenius 特征值是 \(p^{-1}\)。若在特征零一侧先取对偶，\(\mathbb Q_p(-1)\) 用到的是 \(t\)，此时才得到特征值 \(p\)。
+
+\subsection{Newton 斜率与同源}
+\label{n3:subsec:2504:06}
+
+将 \(p\) 逆置后，\(M(G)\) 变成 \(W(k)[1/p]\) 上的向量空间，\(F\) 成为半线性双射。这样的空间连同 \(F\) 称为\term[dengjingti]{等晶体}[isocrystal]。若 \(k=\mathbb F_{p^f}\)，则 \(F^f\) 是线性的；以 \(v_p(p)=1\) 归一化，特征值 \(\alpha\) 给出的 Newton 斜率是 \(v_p(\alpha)/f\)，按重数计入。在一般完美域上，若对某个满格 \(L\) 有 \(F^b L=p^aL\)（\(b>0\)），则这个等晶体纯为斜率 \(a/b\)：每迭代 \(b\) 次，格正好缩小 \(a\) 个 \(p\) 的幂次。换一个满格仅将两个格夹在彼此的固定 \(p\) 幂之间，迭代后的增长率不变。在有限域上这也与特征值的公式相合，因为 \(p^{-af}(F^f)^b\) 保持 \(L\) 且在 \(L\) 上可逆，其特征值全是单位。
+
+\begin{proposition}\label{n3:prop:elliptic-divisible-slopes}
+ 普通椭圆曲线的几何 \(p\)-可除群有斜率零和一，各一次；超奇异椭圆曲线的几何 \(p\)-可除群的两个斜率均为 \(1/2\)。这里均在完美域上使用反变 Dieudonné 模。
+\end{proposition}
+\begin{proof}
+ 普通情形已在 \(\bar k\) 上分解为两个高度一的群，按\hyperref[n3:subsec:2504:05]{上一小节}的公式，\(F\) 分别保持整格和把整格乘以 \(p\)。超奇异时令 \(M=M(E[p^\infty]_{\bar k})\)，它的秩为二，且 \(\dim_{\bar k}M/FM=1\)。第一层连通，故 \(F\) 在二维空间 \(M/pM\) 上幂零。幂零半线性算子的像一旦与上一次像的维数相同，以后各步就不会下降，因为 \(\sigma\) 是自同构；所以至多两步像便为零。于是 \(F^2M\subseteq pM\)。另一方面，半线性单射 \(F:M\to FM\) 将 \(FM\) 映到 \(F^2M\)，故 \(FM/F^2M\) 与 \(M/FM\) 长度相同。由此 \(M/F^2M\) 的长度为二，恰等于 \(M/pM\) 的长度，因而 \(F^2M=pM\)。这就得到了纯斜率 \(1/2\)。
+\end{proof}
+
+在等晶体上，一个核被 \(p\) 的幂消去的同源变成同构。例如 \(G=\mu_{p^\infty}\) 上的 \([p]\) 在整模上是乘 \(p\)，其余核为 \(M/pM\)，对应于原群上的核 \(\mu_p\)。到 \(M[1/p]\) 上，逆映射是乘 \(p^{-1}\)，它不能保持原来的格。故即使知道全部斜率和整个等晶体，也无法从一个有理同构本身判定它在指定整格上是不是同构；这正是保留各个有限平坦挠层的理由。

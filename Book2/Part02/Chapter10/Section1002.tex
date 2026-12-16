@@ -1,0 +1,142 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 10.2 实本原特征的 Siegel 下界
+% 编写要求：给出所用 Siegel 下界的证明。
+% 纲要位置：数论计划纲要.md，第 1702 行。
+
+\section{实本原特征的 Siegel 下界}
+\label{n2:sec:1002}
+
+例外实零点 \(\beta\) 在素数计数中会产生含 \(x^\beta\) 的修正项。因为 \(x^\beta/x=\exp(-(1-\beta)\log x)\)，当 \((1-\beta)\log x\) 保持有界时，\(x^\beta\) 就与 \(x\) 同阶。\cref{n2:thm:landau-page}限制了这类零点的个数。现在还要估计可能出现的零点离 \(1\) 至少有多远。
+
+\ProseParagraphBreak
+
+设 \(\chi\) 为非主实特征，\(\beta<1\) 为 \(L(s,\chi)\) 的实零点。从 \(\beta\) 到 \(1\)，函数值的净增量是 \(L(1,\chi)>0\)。如果能给导数的绝对值求一个上界，并给 \(L(1,\chi)\) 求一个下界，就能限制这一段的长度 \(1-\beta\)。本节的主要工作是给实本原特征的 \(L(1,\chi)\) 求一个只依赖于导子的下界。
+
+% 纲要位置：数论计划纲要.md，第 1704 行。
+\subsection{实特征辅助乘积的系数正性}
+\label{n2:subsec:1002:01}
+
+对导子 \(q>1\) 的本原实特征 \(\chi\)，\(L(\sigma,\chi)\) 在 \(\sigma>1\) 上的每个 Euler 因子都是正的。在 \(\sigma=1\) 处由连续性及\cref{n2:thm:dirichlet-nonvanishing-one}，有 \(L(1,\chi)>0\)。我们的目标是\term[siegelxiajie]{Siegel 下界}[Siegel's lower bound]\footnote{西格尔（Carl Ludwig Siegel，1896--1981），德国数学家，研究了二次域的类数、二次型与丢番图逼近。}，它要求给所有导子同时选取下界。
+
+\ProseParagraphBreak
+
+先看 \(F(s)=\zeta(s)L(s,\chi)\)。在 \(\Re s>1\)，它的 Dirichlet 系数为 \(a(n)=\sum_{d\mid n}\chi(d)\)。这是乘法函数。在素数幂 \(p^k\) 上，若 \(\chi(p)=1\)，则 \(a(p^k)=k+1\)；若 \(\chi(p)=0\)，则 \(a(p^k)=1\)；若 \(\chi(p)=-1\)，则 \(a(p^k)=\sum_{j=0}^k(-1)^j\)，在 \(k\) 为奇数时取 \(0\)，在 \(k\) 为偶数时取 \(1\)。特别地，全部系数非负且 \(a(1)=1\)。
+
+\ProseParagraphBreak
+
+比较两个不同的本原非主实特征时，用式\eqref{n2:eq:siegel-four-product}的四因子乘积。在 \(\sigma>1\) 上取由 Euler 乘积给出的对数分支，展开得
+\[
+  \log F(s)=\sum_p\sum_{j\ge1}
+    \frac{(1+\chi_1(p)^j)(1+\chi_2(p)^j)}{j\,p^{js}} .
+\]
+在每个素数 \(p\) 处，右边是 \(p^{-s}\) 的幂级数，系数非负且常数项为零。取指数后，系数仍非负，常数项变为 \(1\)。各级数在 \(\sigma>1\) 绝对收敛，逐个素数相乘便得到 \(F\) 的 Dirichlet 级数。仍记其系数为 \(a(n)\)，则 \(a(n)\ge0\) 且 \(a(1)=1\)。两种 \(F\) 都在 \(1\) 有单极点。两因子情形的留数是 \(L(1,\chi)\)，四因子情形的留数为
+\begin{equation}\label{n2:eq:siegel-residue-product}
+       R=L(1,\chi_1)L(1,\chi_2)L(1,\chi_1\chi_2)>0 .
+\end{equation}
+这里乘积特征 \(\chi_1\chi_2\) 虽可能非本原，但仍是非主实特征，所以同样由 Euler 乘积和在 \(1\) 处的非零性得到 \(L(1,\chi_1\chi_2)>0\)。
+
+\begin{example}\label{n2:exm:siegel-local-coefficients}
+ 取模 \(3\) 与模 \(4\) 的两个本原非主实特征。素数 \(5\) 模 \(3\) 为 \(2\)、模 \(4\) 为 \(1\)，故两个特征在 \(5\) 的值分别为 \(-1,1\)。写 \(u=5^{-s}\)，四因子乘积在 \(5\) 处的因子为
+ \[
+    (1-u)^{-2}(1+u)^{-2}=(1-u^2)^{-2}
+             =1+2u^2+3u^4+\cdots .
+ \]
+ 因此 \(a(5)=0\)、\(a(25)=2\)。对坏素数 \(2\)，两个特征值是 \(-1,0\)，乘积特征也取零。此时写 \(v=2^{-s}\)，局部因子为 \((1-v)^{-1}(1+v)^{-1}=(1-v^2)^{-1}\)，所以 \(a(2)=0\)、\(a(4)=1\)。两处系数均非负，平方项的系数却随局部特征值而变。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1705 行。
+\subsection{辅助乘积的留数下界}
+\label{n2:subsec:1002:02}
+
+在 \(\sigma>1\) 上，由 \(a(n)\ge0\) 和 \(a(1)=1\) 直接得到 \(F(\sigma)\ge1\)。先从 \(F\) 中减去极点项，再把所得的全纯函数在 \(s=2\) 展开，就能把系数的正性用于 \(1\) 左侧的实点 \(b\)。若 \(F(b)\le0\)，极点项必须足以抵消级数给出的正贡献，这将给留数 \(R\) 一个下界。这个比较也可参见\cite[式~(9)及第~6--7~页]{Elkies-Exceptional-Zeros}。
+
+\begin{lemma}\label{n2:lem:siegel-positive-residue}
+ 对上述两因子或四因子乘积 \(F\)，分别令 \(M=q\) 或 \(M=q_1q_2\)，记 \(R=\operatorname{Res}_{s=1}F(s)\)。存在有效绝对常数 \(K\ge1\)，使任意 \(7/8\le b<1\) 只要满足 \(F(b)\le0\)，就有
+ \begin{equation}\label{n2:eq:siegel-residue-bound}
+          R\ge \frac{1-b}{2}(3M)^{-K(1-b)} .
+ \end{equation}
+\end{lemma}
+\begin{proof}
+ 在 \(\Re s>1\) 上写 \(F(s)=\sum_{n\ge1} a(n)n^{-s}\)，令 \(G(s)=F(s)-R/(s-1)\)。函数 \(G\) 在闭盘 \(|s-2|\le3/2\) 的邻域内全纯。先估计圆周上的 \(|F|\)。对任一模 \(m\) 的非主特征 \(\xi\)，由\cref{n2:lem:dirichlet-conductor-local}证明中的积分式，在此盘内有 \(|L(s,\xi)|\le |s|m/\Re s\ll m\)。用同一证明中的 \(\zeta\) 积分式，再用圆周上 \(|s-1|\ge1/2\)，可给 \(|\zeta(s)|\) 一个有效的绝对上界。四因子乘积中的三个特征的周期分别可取 \(q_1,q_2,\operatorname{lcm}(q_1,q_2)\)，故在圆周上两种乘积均满足 \(|F|\ll M^2\)。沿圆周正向积分并除以 \(2\pi i\)，便得到留数 \(R\)。由于圆周长固定，\(R\ll M^2\)，再用 \(|s-1|\ge1/2\) 即得圆周上 \(|G(s)|\ll M^2\)。
+
+ 写 \(z=2-s\)。在 \(|z|<1\)，将每个 \(n^z=\exp(z\log n)\) 展开成幂级数。所得二重级数的绝对值之和为 \(\sum_n a(n)n^{|z|-2}<\infty\)，故可交换求和次序，得到
+ \[
+    F(2-z)=\sum_{k\ge0} b_k z^k,\qquad
+    b_k=\frac1{k!}\sum_{n\ge1}\frac{a(n)(\log n)^k}{n^2}\ge0 ,
+    \qquad b_0\ge1 .
+ \]
+ 极点项为 \(R/(1-z)\)，故 \(G(2-z)\) 的第 \(k\) 个系数是 \(b_k-R\)。由上面的边界估计和 Cauchy 公式，
+ \(\lvert b_k-R\rvert\le C M^2(2/3)^k\)。现在取 \(y=2-b\)。虽然 \(y>1\)，全纯函数 \(G(2-z)\) 的 Taylor 级数在半径 \(3/2\) 内仍然收敛。由 \(y\le9/8\) 得 \((2/3)y\le3/4\)。选一个正整数 \(N\)，使 \(4CM^2(3/4)^N\le1/2\)，可取 \(N\le K\log(3M)\)，其中 \(K\) 为有效绝对常数。于是 \(G(2-y)\) 中 \(k\ge N\) 各项的绝对值之和至多为 \(CM^2\sum_{k\ge N}(3/4)^k\le1/2\)。前 \(N\) 项中留下 \(b_0\ge1\)，其余 \(b_k\) 只用非负性。再把极点项 \(R/(b-1)\) 加回，得到
+ \[
+    G(b)\ge \tfrac12-R\sum_{k=0}^{N-1}y^k,\qquad
+    F(b)\ge \tfrac12-\frac{Ry^N}{1-b}.
+ \]
+ 第二式用到 \(\sum_{k=0}^{N-1}y^k=(y^N-1)/(1-b)\)，因为 \(y-1=1-b\)。若 \(F(b)\le0\)，则 \(R\ge(1-b)/(2y^N)\)。又 \(y=1+(1-b)\le e^{1-b}\)，即得式\eqref{n2:eq:siegel-residue-bound}。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1706 行。
+\subsection{\texorpdfstring{\(L(1,\chi)\)}{\detokenize{L(1,}\NumberTheoryPdfChi{}\detokenize{)}} 的 Siegel 下界}
+\label{n2:subsec:1002:03}
+
+固定 \(\varepsilon>0\) 后，先在 \(1\) 左侧选定一小段实区间。如果所有本原非主实特征的 \(L\) 函数在这段上都没有零点，就可以取区间左端为 \(b\)，利用 \(\zeta(b)<0\) 使两因子乘积取负值。若在这段上找到某个 \(L\) 函数的零点，就固定这个特征，取该零点为 \(b\)，使随后每个用于比较的四因子乘积都在那里取零值。两种办法都能用到\cref{n2:lem:siegel-positive-residue}。
+
+\begin{theorem}[Siegel 下界]\label{n2:thm:siegel-lower}
+ 对每个 \(\varepsilon>0\)，存在 \(C_\varepsilon>0\)，使每个导子 \(q>1\) 的本原实特征 \(\chi\) 均满足
+ \[
+     L(1,\chi)\ge C_\varepsilon q^{-\varepsilon}.
+ \]
+ 还存在 \(c_\varepsilon>0\)，使每个这样的 \(L(s,\chi)\) 的实零点 \(\beta<1\) 都满足 \(1-\beta\ge c_\varepsilon q^{-\varepsilon}\)。
+\end{theorem}
+\begin{proof}
+ 取\cref{n2:lem:siegel-positive-residue}的常数 \(K\)，令 \(\delta=\min(1/8,\varepsilon/(4K))\)。先设对所有本原非主实特征 \(\chi\)，\(L(s,\chi)\) 在 \([1-\delta,1)\) 上都没有零点。取 \(b=1-\delta\)。因 \(L(1,\chi)>0\) 且沿实轴连续，便有 \(L(b,\chi)>0\)。又由\cref{n2:cor:zeta-real-sign}，\(\zeta(b)<0\)。于是两因子乘积 \(F(b)<0\)，引理给出
+ \[
+     L(1,\chi)\ge \tfrac12\delta(3q)^{-K\delta}
+                              \gg_\varepsilon q^{-\varepsilon/4}.
+ \]
+
+ 另一种可能是存在本原非主实特征 \(\chi_1\) 和 \(b\in[1-\delta,1)\)，使 \(L(b,\chi_1)=0\)。固定这样一对 \((\chi_1,b)\)，令 \(q_1\) 为 \(\chi_1\) 的导子。对每个不同的本原非主实特征 \(\chi\)，在四因子乘积中取 \(\chi_2=\chi\)，便有 \(F(b)=0\)。为了从留数中取出 \(L(1,\chi)\)，先给第三个 \(L\) 值 \(L(1,\chi_1\chi)\) 求上界。对模 \(m\) 的非主特征 \(\xi\)，把 \(L(1,\xi)\) 的级数截在 \(m\) 处，前段绝对值至多为 \(1+\log m\)。因为 \(\sum_{n\le m}\xi(n)=0\)，部分求和给出尾段绝对值至多为 \(m\int_m^\infty u^{-2}\,\mathrm du=1\)，故 \(|L(1,\xi)|\le2+\log m\)。由式\eqref{n2:eq:siegel-residue-product}和\eqref{n2:eq:siegel-residue-bound}，写 \(h=1-b>0\)，可得
+ \[
+  L(1,\chi)\ge
+   \frac{h\,(3q_1q)^{-Kh}}
+        {2L(1,\chi_1)(2+\log(q_1q))}.
+ \]
+ 因 \(Kh\le\varepsilon/4\)，且 \(2+\log(q_1q)\ll_{\varepsilon,q_1}q^{\varepsilon/4}\)，右边至少为一个与 \(\chi\) 无关的正数乘 \(q^{-\varepsilon/2}\)。对 \(\chi_1\) 本身，用 \(L(1,\chi_1)>0\) 缩小常数，即可得到所述 \(q^{-\varepsilon}\) 下界。固定 \(\varepsilon\) 后，上述选择只做一次。
+
+ 最后考虑实零点。若 \(1-\beta\ge1/\log(3q)\)，由 \(\log(3q)\ll_\varepsilon q^\varepsilon\) 已得结论。否则对 \(\beta\le u\le1\)，部分求和给出
+ \[
+ L(u,\chi)=\sum_{n\le q}\frac{\chi(n)}{n^u}
+       +u\int_q^\infty A(v)v^{-u-1}\,\mathrm dv,\qquad
+ A(v)=\sum_{n\le v}\chi(n).
+ \]
+ 这里 \(A(q)=0\) 且 \(|A(v)|\le q\)。导子 \(q\ge3\)，故 \(\beta>1-1/\log(3q)>1/2\)。在 \(\beta\le u\le1\) 上，积分中 \(uA(v)v^{-u-1}\) 对 \(u\) 的导数的模由可积函数 \(q(1+\log v)v^{-3/2}\) 控制，因而可以在积分号下求导。有限和的导数的绝对值至多为
+ \(q^{1-u}\sum_{n\le q}(\log n)/n\ll\log^2(3q)\)，因为 \(q^{1-u}\le e\)。尾段导数的绝对值至多为
+ \(q\int_q^\infty(1+u\log v)v^{-u-1}\,\mathrm dv
+ =q^{1-u}(\log q+2/u)\ll\log(3q)\)。
+ 由中值定理和 \(L(\beta,\chi)=0\)，可得
+ \(L(1,\chi)\ll(1-\beta)\log^2(3q)\)。把已证第一式的指数取为 \(\varepsilon/2\)，再用 \(\log^2(3q)\ll_\varepsilon q^{\varepsilon/2}\)，即得第二式。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1707 行。
+\subsection{对数幂导子范围内的例外零点项}
+\label{n2:subsec:1002:04}
+
+定理的量词顺序决定了可用的模数范围。对给定 \(\varepsilon\)，同一个 \(c_\varepsilon\) 约束所有导子。反之，先给 \(q\) 再选极小的 \(\varepsilon\)，常数也随之改变，不能据此令 \(\varepsilon\to0\) 得到绝对的正下界。
+
+\begin{example}\label{n2:exm:siegel-log-window}
+ 设 \(\chi\) 是导子 \(1<q\le(\log x)^4\) 的本原实特征，\(x\ge e^2\)，\(\beta<1\) 是 \(L(s,\chi)\) 的实零点。取固定的 \(\varepsilon=1/8\)，得
+ \[
+   (1-\beta)\log x\ge c_{1/8}q^{-1/8}\log x
+                          \ge c_{1/8}\sqrt{\log x}.
+ \]
+ 因此 \(x^\beta/x\le\exp(-c_{1/8}\sqrt{\log x})\)。此处同一常数 \(c_{1/8}\) 对上述范围内的一切导子都适用。如果把 \(q\) 的上限换成 \(x^{1/4}\)，同一代入只给 \(c_{1/8}x^{-1/32}\log x\)，这个下界趋于零。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1708 行。
+\subsection{Siegel 下界中常数的无效性}
+\label{n2:subsec:1002:05}
+
+留数估计中的圆、级数尾段和整数 \(N\) 都可由给定的参数算出。困难在于证明下界时作了一个涉及所有导子的选择。若第一种情形成立，\(\delta(3q)^{-K\delta}/2\) 已给出明确下界。第二种情形下，常数含有一个事先固定的导子 \(q_1\) 和一段距离 \(1-b\)。给定 \(\varepsilon\) 后，证明没有给出要检查的最大导子。因此即使查完某个有限范围仍未遇到这样的零点，也无法据此判定应采用哪一个下界。这就是此证明所得常数的\term[wuyouxing]{无效性}[ineffectivity]。
+
+\ProseParagraphBreak
+
+若指定某个模 \(q\) 的非主实特征 \(\chi\)，情形便不同。\(\sum_{n\le N}\chi(n)/n\) 近似 \(L(1,\chi)\) 的误差在 \(q\mid N\) 时至多为 \(q/N\)。逐次加倍这样的 \(N\)，直到部分和减去 \(q/N\) 为正；因 \(L(1,\chi)>0\)，这一过程必会终止。它给出该特征的数值下界。上述证明中涉及所有导子的那次选择，是为了使同一个常数适用于导子无界的一族特征。

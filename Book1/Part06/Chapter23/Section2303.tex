@@ -1,0 +1,189 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 23.3 属内的等距类与表示数
+% 纲要位置：数论计划纲要.md，第 1134 行。
+
+\section{属内的等距类与表示数}
+\label{n1:sec:2303}
+
+\hyperref[n1:sec:2302]{上一节}的两个正定二元格同属，甚至同适当旋量属，却只有一个能在整数上表示 \(1\)。在什么条件下，一个适当旋量属只含一个适当类？
+
+\ProseParagraphBreak
+
+若型在实处不定且维数至少为三，一个适当旋量属只含一个适当类。要证明这一点，可以把各处旋量范数都平凡的有限 adèle 保定向等距提升到自旋群，再用有理自旋元同时逼近各处的提升。对正定整值二次格，同属各类的整数表示数可能不同。秩至少为五时，可以用实处和各素数处的表示密度计算这些表示数的加权平均。
+
+% 纲要位置：数论计划纲要.md，第 1136 行。
+\subsection{自旋群对整格的作用}
+\label{n1:subsec:2303:01}
+
+要说明自旋元怎样移动有理空间中的满格，先看它在二次空间上的作用。设 \(F\) 为特征不等于二的域，\((V,Q)\) 为非退化二次空间。记 \(C^+(V,Q)\) 为 Clifford 代数的偶次部分，\(z\mapsto z^*\) 为将向量乘积反序的反自同构。若 \(Q(u_i)\ne0\)，偶次乘积 \(c=u_1\cdots u_{2r}\) 以 \(x\mapsto cxc^{-1}\) 的方式作用于 \(V\)，所得等距为 \(s_{u_1}\cdots s_{u_{2r}}\)。将 \(c\) 乘以一个非零标量不改变这个等距，却把 \(c^*c\) 乘以该标量的平方。在有理空间中，这个作用把满格送到满格。在各个完备化中则作用于局部格。
+
+\begin{definition}\label{n1:def:spin-group-quadratic-space}
+	由所有形如 \(z=a u_1\cdots u_{2r}\) 且满足 \(z^*z=1\) 的元素组成的群称为 \((V,Q)\) 的\term[zixuanqun]{自旋群}[spin group]在 \(F\) 上的点群，记作 \(\operatorname{Spin}(V)(F)\)。\symidx{\(\operatorname{Spin}(V)\)：二次空间的自旋群}这里 \(a\in F^\times\)，\(r\ge0\)，且每个 \(Q(u_i)\ne0\)。两个这样的元素相乘仍满足同一条件，且 \(z^{-1}=z^*\) 仍属此群。记 \(\rho_F(z)(x)=zxz^{-1}\)。
+\end{definition}
+
+\begin{proposition}\label{n1:prop:spin-cover-field-points}
+	自旋群的作用给出正合列
+	\[
+		1\longrightarrow\{1,-1\}\longrightarrow
+		\operatorname{Spin}(V)(F)\xrightarrow{\ \rho_F\ }
+		\mathrm{SO}(V)(F)\xrightarrow{\ \theta_F\ } F^\times/F^{\times2}.
+	\]
+	这列中 \(\rho_F\) 的像恰为旋量范数的核。
+\end{proposition}
+\begin{proof}
+	若 \(\rho_F(z)=1\)，则 \(z\) 与 \(V\) 中的每个向量交换。\cref{n1:prop:spinor-norm-reflections}的偶次单项式论证说明 \(z\) 是标量，于是 \(z^*z=1\) 给出 \(z=\pm1\)。对 \(g\in\mathrm{SO}(V)(F)\)，由同一定理将 \(g\) 写成偶数个反射的乘积，取相应的 Clifford 元 \(c\)。所有给出这个作用的偶次可逆元都是 \(ac\)，其中 \(a\in F^\times\)。因 \(c^*c\) 代表 \(\theta_F(g)\)，等式 \((ac)^*(ac)=1\) 有解当且仅当 \(c^*c\) 是平方。
+\end{proof}
+
+回到有理空间 \(V\) 中的满整格 \(L\)。在每个素数 \(p\) 处，用 Clifford 代数中的坐标给自旋群赋予拓扑。记 \(K_p^+=\mathrm{SO}(V)(\mathbb Q_p)\cap K_{L,p}\)，取其在自旋群中的原像 \(\widetilde K_p=\rho_{\mathbb Q_p}^{-1}(K_p^+)\)。这些原像是自旋群中保持 \(L_p\) 的紧开子群，用它们作参考子群即可定义自旋群的有限 adèle 限制直积（见\cite[注~9.16]{SchulzePillot-QuadraticForms}）。于是
+\begin{equation}\label{n1:eq:spin-cover-finite-adeles}
+	\rho_f\bigl(\operatorname{Spin}(V)(\mathbb A_f)\bigr)
+	=\ker\bigl(\theta_f\vert_{\mathrm{SO}(V)(\mathbb A_f)}\bigr).
+\end{equation}
+事实上，若 \(g=(g_p)\) 在右端，可逐处由\cref{n1:prop:spin-cover-field-points}选取提升。几乎所有 \(p\) 都有 \(g_p\in K_p^+\)，这些位置的每个提升都已在 \(\widetilde K_p\) 中。一个有限 adèle 自旋元 \(t\) 因而把 \(L\) 送到局部化为 \(\rho_{\mathbb Q_p}(t_p)L_p\) 的格，而 \(\prod_p\widetilde K_p\) 正是这个作用在 \(L\) 处的稳定子。允许再施以一个有理保定向等距，所得的格恰构成 \(L\) 的适当旋量属。
+
+\ProseParagraphBreak
+
+有理保定向等距中保持 \(L\) 的那些元素构成 \(\mathrm{SO}(L)=\mathrm{SO}(V)(\mathbb Q)\cap\prod_p K_p^+\)。选取 \(L\) 的一组整基，这就是有理矩阵群 \(\mathrm{SO}(V)(\mathbb Q)\) 与 \(\mathrm{SL}_n(\mathbb Z)\) 的交，其中 \(n=\dim V\)。它是这里用到的一个\term[suanshuqun]{算术群}[arithmetic group]。对自旋群也可以取有理点与 \(\prod_p\widetilde K_p\) 的交，得到保持 \(L\) 的有理自旋元。
+
+\begin{example}\label{n1:exm:split-ternary-spin-sl2}
+	在迹零矩阵空间 \(V=\left\{\left(\begin{smallmatrix}x&y\\z&-x\end{smallmatrix}\right)\right\}\) 上取 \(Q=-\det=x^2+yz\)。每个 \(X\in V\) 都满足 \(X^2=Q(X)I\)，故有从 Clifford 代数到 \(M_2(F)\) 的同态。取 \(H=\operatorname{diag}(1,-1)\)、\(U=E_{12}\)、\(D=E_{21}\)。矩阵 \(I,HU=U,HD=-D,UD=E_{11}\) 张成 \(M_2(F)\)，而偶次部分维数为四，所以 \(C^+(V,Q)\simeq M_2(F)\)。反序在这里就是取伴随矩阵 \(\operatorname{adj}\)，因为迹零矩阵的伴随是其负值，偶数个负号在乘积中相消。
+
+	于是自旋元在矩阵代数中都有行列式一。反过来，每个 \(A\in\mathrm{SL}_2(F)\) 通过共轭保持 \(V\) 和 \(Q\)。这个共轭在 \(M_2(F)\) 上的行列式为 \((\det A)^2(\det A^{-1})^2=1\)，在标量直线上恒等，而 \(M_2(F)=FI\oplus V\)，故在 \(V\) 上保定向。把这个作用分解成偶数个反射，记相应的 Clifford 乘积在 \(M_2(F)\) 中的像为 \(C\)。矩阵 \(C^{-1}A\) 与 \(V\) 中的矩阵和 \(I\) 都交换，故是标量。这样 \(A\) 本身便是一个标量乘以偶数个非各向同性向量的 Clifford 乘积，且 \(\operatorname{adj}(A)A=I\)。这就给出 \(\operatorname{Spin}(V)(F)\simeq\mathrm{SL}_2(F)\)。
+
+	在 \(F=\mathbb Q_p\) 时，\(\mathrm{SL}_2(\mathbb Z_p)\) 的共轭保持迹零整矩阵格。反过来，若 \(A\in\mathrm{SL}_2(\mathbb Q_p)\) 的共轭保持这个格，用 Smith 标准形写 \(A=U_1\operatorname{diag}(p^a,p^{-a})U_2\)，其中 \(U_1,U_2\in\mathrm{GL}_2(\mathbb Z_p)\)。它们的共轭都保持这个格，故中间的对角阵也须如此。它将 \(E_{12},E_{21}\) 分别乘以 \(p^{2a},p^{-2a}\)，迫使 \(a=0\)。所以在这个同构下，\(\widetilde K_p\) 恰好对应 \(\mathrm{SL}_2(\mathbb Z_p)\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1137 行。
+\subsection{自旋群的强逼近}
+\label{n1:subsec:2303:02}
+
+设 \(K\) 为数域，\(S\) 由 \(K\) 的有限多个位置组成，并包含所有无限位置。写 \(\mathbb A_K^S\) 表示去掉 \(S\) 中分量的 adèle 环。给定 \(K\) 上的非退化二次空间 \(V\)，在 \(\operatorname{Spin}(V)(\mathbb A_K^S)\) 的一个基本开集中，可以在 \(S\) 外有限多处指定开邻域，在其余各处则要求自旋元的作用保持某个预先选定的整体格的局部化。若有理点群 \(\operatorname{Spin}(V)(K)\) 与每个这样的非空开集相交，就说它满足 \(S\) 外的强逼近。
+
+\begin{theorem}\label{n1:thm:spin-strong-approximation}
+	设 \((V,Q)\) 为数域 \(K\) 上维数至少为三的非退化二次空间，\(S\) 由 \(K\) 的有限多个位置组成，并包含全部无限位置。若在某个 \(v_0\in S\) 上 \(V\otimes_K K_{v_0}\) 各向同性，则 \(\operatorname{Spin}(V)(K)\) 在 \(\operatorname{Spin}(V)(\mathbb A_K^S)\) 中稠密。
+\end{theorem}
+将\cite[定理~9.15]{SchulzePillot-QuadraticForms}的 adèle 形式投影到 \(S\) 外的分量，即得这里所用的结论。基本开集只约束 \(S\) 外的分量。若用来满足定理假设的是某个有限处 \(p\) 的各向同性，就须把 \(p\) 放入 \(S\)，所得近似对 \(p\) 处的像没有整性要求。对前例中的三维型，可以直接证明有理点在有限 adèle 点群中稠密。
+
+\begin{example}\label{n1:exm:sl2-strong-approximation}
+	取 \(K=\mathbb Q\)，\(S=\{\infty\}\)。写
+	\[
+		u(t)=\begin{pmatrix}1&t\\0&1\end{pmatrix},\qquad
+		\ell(t)=\begin{pmatrix}1&0\\t&1\end{pmatrix}.
+	\]
+	由加法群的强逼近（\cref{n1:thm:adelic-strong-approximation}）及这两个映射的连续性，\(\mathrm{SL}_2(\mathbb Q)\) 在 \(\mathrm{SL}_2(\mathbb A_f)\) 中的闭包包含一切 \(u(t),\ell(t)\)，其中 \(t\in\mathbb A_f\)。特别地，可取 \(t\) 仅在某个 \(p\) 有指定的非零分量。
+
+	在域 \(\mathbb Q_p\) 上，上下三角初等矩阵生成 \(\mathrm{SL}_2(\mathbb Q_p)\)。用行加法可将首列消至 \((a,0)^t\)，其中 \(a\ne0\)（若左上元为零，先将第二行加到第一行），再消去右上元。所余对角阵 \(\operatorname{diag}(a,a^{-1})=w(a)w(-1)\)，其中 \(w(a)=u(a)\ell(-a^{-1})u(a)=\left(\begin{smallmatrix}0&a\\-a^{-1}&0\end{smallmatrix}\right)\)。因此，只在 \(p\) 处取给定矩阵、其余各处取恒等所得的点属于上述闭包。这些点的有限乘积也在闭包中。对一个基本开集，在指定的有限多处取给定分量，其余分量取恒等便落在其中。故 \(\mathrm{SL}_2(\mathbb Q)\) 稠密。
+\end{example}
+
+\begin{corollary}[Eichler]\label{n1:cor:indefinite-spinor-genus-one-class}
+	设 \(L\) 是秩至少为三的非退化整二次格。若 \(Q\) 在实数上不定，则 \(L\) 的适当旋量属只有一个适当整等距类。\footnote{马丁·艾希勒（Martin Eichler，1912--1992），德国数学家，研究二次型、四元数代数和模形式。}
+\end{corollary}
+\begin{proof}
+	令 \(V=L\otimes\mathbb Q\)，记 \(\widetilde K=\prod_p\widetilde K_p\)。由~\eqref{n1:eq:spin-cover-finite-adeles}，任一同适当旋量属的 \(M\) 均可写成 \(M=L(\gamma\rho_f(t))\)，其中 \(\gamma\in\mathrm{SO}(V)(\mathbb Q)\)，\(t\in\operatorname{Spin}(V)(\mathbb A_f)\)。实不定型各向同性。\cref{n1:thm:spin-strong-approximation}用于 \(S=\{\infty\}\)，给出 \(s\in\operatorname{Spin}(V)(\mathbb Q)\cap t\widetilde K\)。写 \(s=tk\)，其中 \(k\in\widetilde K\)。因 \(\rho_f(k)\) 在每个素数处保持 \(L_p\)，\(\rho_{\mathbb Q}(s)\) 与 \(\rho_f(t)\) 把 \(L\) 送到同一个格，故 \(M=\gamma\rho_{\mathbb Q}(s)L\)。右边的等距有理且保定向，限制在 \(L\) 上即给出所求整等距。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1138 行。
+\subsection{属的质量}
+\label{n1:subsec:2303:03}
+
+以下设 \(L\) 是满格，\(Q\) 在实处正定且在 \(L\) 上取整数值。要对同属各类的表示数求平均，先需证明参与求和的类只有有限个，以及各类的自同构群阶数确实有限。
+
+\begin{lemma}\label{n1:lem:definite-genus-finite-weight}
+	设 \(Q\) 在满格 \(L\) 上整值且在实数上正定。则 \(L\) 的整自同构群是有限群，同属的整等距类也只有有限多个。
+\end{lemma}
+\begin{proof}
+	零秩时结论显然。以下设秩为正，固定格的一组基。整自同构把每个基向量送到与它等长的格向量，正定椭球中只有有限多个格点，所以各基向量的像都只有有限多种选择。
+
+	对同属格 \(M\)，设整基下 \(Q(x)=x^t A_M x\)。各 \(A_M\) 的行列式都为正，任意两个的比在每个 \(\mathbb Z_p\) 中都是单位，因为局部基变换的行列式是单位。因此它们是同一个正有理数，记 \(D=\det A_M\)。在以 \(\sqrt Q\) 为范数的欧氏空间中，格 \(M\) 的余体积为 \(\sqrt D\)。令 \(n=\operatorname{rank}L\)。任一非零格向量的长度至少为 \(1\)，故欧氏单位球的逐次极小值满足 \(\lambda_n\le\lambda_1\cdots\lambda_n\)。由\cref{n1:thm:minkowski-second}对逐次极小值乘积的上界，存在 \(n\) 个线性无关格向量，长度都小于只依赖 \(n,D\) 的常数 \(B\)。
+
+	记这 \(n\) 个向量张成的子格为 \(N\)。在这组基下，\(Q\) 的矩阵 \(A_N\) 也是欧氏内积 \(b_Q/2\) 的矩阵。它的系数属于 \(\tfrac12\mathbb Z\)，由 Cauchy--Schwarz 不等式知绝对值至多 \(B^2\)，故矩阵只有有限多种。矩阵相同时，可以用将一组基送到另一组基的有理等距把 \(N\) 固定下来。这些基向量张成的平行多面体体积至多 \(B^n\)，故 \(j=[M:N]\le B^n/\sqrt D\)。对每种 \(N\) 和每个可能的 \(j\)，有 \(N\subset M\subset j^{-1}N\)，而有限群 \(j^{-1}N/N\) 只有有限多个子群。由此得到属内类数的有限性。
+\end{proof}
+
+上一条引理也能用来检验正定型在 \(S=\{\infty\}\) 时的强逼近。开子群 \(\widetilde K\) 中的有理自旋元，其像保持每个 \(L_p\)，因此保持 \(L\)。格的等距群有限，且 \(\ker\rho_{\mathbb Q}=\{\pm1\}\)，所以 \(\widetilde K\) 中的有理点只有有限个。而 \(\widetilde K\) 本身包含 \(\prod_p\{1,-1\}\)，有无穷多个点。有限点集在这个 Hausdorff 群中是闭集，故有理点在 \(\operatorname{Spin}(V)(\mathbb A_f)\) 中不稠密。
+
+\ProseParagraphBreak
+
+取 \(L\) 的属中各类的代表 \(M_1,\ldots,M_h\)，用 \(\mathrm O(M_i)\) 表示 \(M_i\) 的全体整等距自同构组成的群，记 \(a_i=|\mathrm O(M_i)|\)。对非负整数 \(m\)，令 \(r_M(m)=\#\{x\in M:Q(x)=m\}\) 为 \(M\) 对 \(m\) 的表示数。这个\term[shudezhiliang]{属的质量}[mass of a genus]及其平均表示数分别为
+\begin{equation}\label{n1:eq:genus-weighted-representations}
+	\operatorname{mass}(L)=\sum_{i=1}^h\frac1{a_i},
+	\qquad
+	r_{\mathrm{gen}(L)}(m)
+	=\frac1{\operatorname{mass}(L)}\sum_{i=1}^h\frac{r_{M_i}(m)}{a_i}.
+\end{equation}
+\symidx{\(\operatorname{mass}(L)\)：整格所在属的质量}\symidx{\(r_{\mathrm{gen}(L)}(m)\)：属对整数的平均表示数}考察带一个指定向量的格 \((M_i,x)\) 可以看出权重的来源。让 \(\mathrm O(M_i)\) 作用在满足 \(Q(x)=m\) 的向量上，一个轨道含有 \(a_i/|\mathrm O(M_i)_x|\) 个向量。因此 \(r_{M_i}(m)/a_i\) 恰是各轨道的 \(1/|\mathrm O(M_i)_x|\) 之和。取 \(m=0\) 时，每格只有零向量，故除以总质量后常数项为 \(1\)。
+
+\begin{example}\label{n1:exm:five-squares-vector-stabilizer}
+	对标准五平方格 \(L=\mathbb Z^5\)，长度为一的向量是五个坐标基向量及其负向量。整正交矩阵的列两两正交，故每个整自同构都是带符号的坐标置换。于是 \(a=2^5\cdot5!\)，而固定第一个基向量的子群有 \(2^4\cdot4!\) 个元素。十个单位向量在同一轨道上，确有 \(r_L(1)/a=10/(2^5\cdot5!)=1/(2^4\cdot4!)\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1139 行。
+\subsection{Siegel 的平均表示数公式}
+\label{n1:subsec:2303:04}
+
+设 \(L\) 为秩 \(n\) 的格，\(Q\) 正定且在 \(L\) 上取整数值。对 \(\operatorname{Im}z>0\)，它的 \term[thetajishu]{theta 级数}[theta series]为
+\[
+	\Theta_L(z)=\sum_{x\in L}e^{2\pi iQ(x)z}
+	=\sum_{m\ge0}r_L(m)e^{2\pi imz}.
+\]
+\symidx{\(\Theta_L(z)\)：正定整二次格的 theta 级数}选定整基后，由正定性存在 \(c>0\) 使 \(Q(x)\ge c\sum_j x_j^2\)。因此级数绝对收敛，可以按 \(Q(x)=m\) 分组。将属内这些级数按式~\eqref{n1:eq:genus-weighted-representations}取加权平均，所得 \(\Theta_{\mathrm{gen}(L)}\) 的第 \(m\) 个系数便是 \(r_{\mathrm{gen}(L)}(m)\)。下面要计算 \(m>0\) 时的这个系数。每个位置都先取 \(m\) 的一个邻域，再将型值落在其中的向量的体积除以这个邻域的体积。
+
+\ProseParagraphBreak
+
+在有限处，取 \(m\) 的邻域为 \(m+p^k\mathbb Z_p\)。将 \(\mathbb Z_p^n\) 和 \(\mathbb Z_p\) 的体积分别取为 \(1\)。每个模 \(p^k\) 的解给出一个体积为 \(p^{-kn}\) 的球，而 \(m\) 的邻域体积为 \(p^{-k}\)。所以要把解数除以 \(p^{k(n-1)}\)。随着 \(k\) 增大，这个比值会稳定下来，甚至不要求 \(Q\) 正定。
+
+\begin{theoremdefinition}\label{n1:prop:regular-local-density}
+	设 \(L\) 为秩 \(n\ge1\) 的格，\(Q\) 为其上的整值二次型，\(m\) 为非零整数，\(p\) 为素数。下列极限存在，称为\term[jububiaoshimidu]{局部表示密度}[local representation density]。
+	\begin{equation}\label{n1:eq:local-density-congruences}
+		\beta_p(m,L)=\lim_{k\to\infty}\frac{N_{p^k}(m,L)}{p^{k(n-1)}},
+		\qquad
+		N_{p^k}(m,L)=\#\{x\in L/p^k L:Q(x)\equiv m\bmod p^k\}.
+	\end{equation}
+	\symidx{\(\beta_p(m,L)\)：格在素数 \(p\) 处的局部表示密度}令 \(d=v_p(2m)\)。对所有 \(k\ge2d+1\)，式中的比值都已等于 \(\beta_p(m,L)\)。
+
+	设 \(\bar x\) 是 \(Q(x)\equiv m\bmod p\) 的解，且 \(Q\) 的某个偏导数在 \(\bar x\) 处非零模 \(p\)。则对每个 \(k\ge1\)，\(\bar x\) 上方恰有 \(p^{(k-1)(n-1)}\) 个模 \(p^k\) 的解。若模 \(p\) 的每个解都满足此条件，则 \(\beta_p(m,L)=N_p(m,L)/p^{n-1}\)。
+\end{theoremdefinition}
+\begin{proof}
+	选定整基，写 \(Q(x)=x^tAx\)，其中 \(A\) 是对称矩阵，\(A_{ii}\in\mathbb Z,\ 2A_{ij}\in\mathbb Z\)。在 \(\mathbb Z_p\) 上作整可逆换基会在每一级的解集之间诱导双射，故所求比值只依赖局部格的等距类。
+
+	先证提升的断言。若 \(x\) 表示一个模 \(p^j\) 的解，\(j\ge1\)，选其整坐标提升，所有下一层的候选为 \(x+p^j h\)，其中 \(h\in\mathbb F_p^n\)。展开二次多项式并除以 \(p^j\)，下一层的条件是
+	\[
+		\nabla Q(x)\cdot h\equiv\frac{m-Q(x)}{p^j}\pmod p .
+	\]
+	在 \(\bar x\) 上方该线性泛函非零。其余 \(n-1\) 个坐标任取后，有非零系数的那个坐标唯一确定。每个解恰有 \(p^{n-1}\) 个提升，逐层相乘即得所述解数。
+
+	为兼顾模 \(p\) 的奇异解，改用更小的球来计数。将所有向量按模 \(p^{d+1}\) 的剩余类分成有限个球，取球心 \(a\in\mathbb Z^n\)。若 \(Q(a)\not\equiv m\bmod p^{d+1}\)，该球在以后各层都没有解。对其余球，由 \(Q(a)\equiv m\bmod p^{d+1}\) 得 \(v_p(Q(a))=v_p(m)\)，所以 \(2Q(a)\) 的赋值为 \(d\)。因为 \(2Q(a)=a^t\nabla Q(a)\)，若梯度的每个分量都被 \(p^{d+1}\) 整除，左端也会被它整除。故梯度分量的最小赋值 \(e\) 至多为 \(d\)。令 \(x=a+p^{d+1}y\)，并从型值变化中提出 \(p^{d+1+e}\)，得到
+	\[
+		Q(x)=Q(a)+p^{d+1+e}P(y),\qquad
+		P(y)=p^{-e}\nabla Q(a)\cdot y+p^{d+1-e}Q(y).
+	\]
+	若 \(m-Q(a)\) 不被 \(p^{d+1+e}\) 整除，这个球从第 \(d+1+e\) 层起也无贡献。否则，\(P\) 模 \(p\) 是非零线性泛函，要求它取给定值的解有 \(p^{n-1}\) 个。它在每个解上都有一个单位偏导数。前面的逐层提升只用多项式的一阶展开，在 \(P\) 上同样适用。因此 \(P\) 模 \(p^r\) 取给定值的 \(y\) 占 \(p^{-r}\) 的体积。这里也包括 \(r=0\)，因为模 \(1\) 的条件自动满足。对 \(k\ge d+1+e\) 取 \(r=k-d-1-e\)，再乘原球体积 \(p^{-n(d+1)}\) 并除以 \(p^{-k}\)，得到这个球对密度的贡献 \(p^{d+1+e-n(d+1)}\)，与 \(k\) 无关。因 \(e\le d\)，从 \(k=2d+1\) 起，每个球的贡献都已稳定。把它们相加即得结论。这个论证也适用于 \(p=2\)。
+\end{proof}
+
+在实处，对正定型 \(Q\) 及正整数 \(m\) 定义相应的密度。取格的基本平行多面体体积为 \(1\)，实数轴用通常的长度。令 \(\beta_\infty(m,L)\) 为 \(\{x:m\le Q(x)<m+\varepsilon\}\) 的体积除以 \(\varepsilon\) 在 \(\varepsilon\downarrow0\) 时的极限。在一组整基下写 \(Q(x)=x^tAx\)。当 \(t>0\) 时，椭球 \(Q(x)<t\) 是半径 \(\sqrt t\) 的球在变换 \(A^{-1/2}\) 下的像，故其体积为 \(\pi^{n/2}t^{n/2}/(\Gamma(n/2+1)\sqrt{\det A})\)。对 \(t\) 求导得到
+\begin{equation}\label{n1:eq:archimedean-density-ellipsoid}
+	\beta_\infty(m,L)=\frac{\pi^{n/2}m^{n/2-1}}{\Gamma(n/2)\sqrt{\det A}} .
+\end{equation}
+此处 \(A\) 是二次多项式的矩阵，极化双线性型 \(b(x,y)=Q(x+y)-Q(x)-Q(y)\) 的矩阵则为 \(2A\)。用这些约定可将整体平均写成局部密度的乘积，这就是\term[Siegelpingjunbiaoshishu]{Siegel 的平均表示数公式}[Siegel's weighted average representation formula]。\footnote{卡尔·路德维希·西格尔（Carl Ludwig Siegel，1896--1981），德国数学家，研究二次型的解析理论和丢番图逼近。}
+
+\begin{theorem}[Siegel 的平均表示数公式]\label{n1:thm:siegel-weighted-representations}
+	设 \(L\) 为秩 \(n\ge5\) 的格，\(Q\) 正定且在 \(L\) 上取整数值，\(m\) 为正整数。取~\eqref{n1:eq:genus-weighted-representations}的全自同构群权重以及~\eqref{n1:eq:local-density-congruences}、\eqref{n1:eq:archimedean-density-ellipsoid}的密度，则各处密度存在，且
+	\[
+		r_{\mathrm{gen}(L)}(m)=\beta_\infty(m,L)\prod_{p}\beta_p(m,L).
+	\]
+\end{theorem}
+全局等式引用\cite[定理~2.5.1，式~(2.5)--(2.7)]{Hanke-QuadraticAutomorphic}。这里可以直接查明无穷乘积在满足 \(p\nmid 2m\det(2A)\) 的素数处的收敛性。在这样的素数处，\(2A\) 模 \(p\) 可逆且 \(m\not\equiv0\bmod p\)，故任一模 \(p\) 解的梯度 \(2Ax\) 非零。把 \(Q\) 在 \(\mathbb F_p\) 上对角化为 \(\sum_{j=1}^n a_jx_j^2\)，记 \(e_p(t)=e^{2\pi it/p}\)。由加法特征正交性，
+\[
+	N_p(m,L)-p^{n-1}
+	=\frac1p\sum_{s\in\mathbb F_p^\times}e_p(-sm)
+	\prod_{j=1}^n\sum_{t\in\mathbb F_p}e_p(sa_jt^2).
+\]
+对 \(c\ne0\)，内层和的模方为 \(\sum_{x,y}e_p(c(x-y)(x+y))=p\)，因为 \((x-y,x+y)\) 是一组可逆坐标，先对 \(x+y\) 求和，只有 \(x-y=0\) 时内和才非零，等于 \(p\)。这给出 \(|N_p-p^{n-1}|\le p^{n/2}\)。由\cref{n1:prop:regular-local-density}，\(|\beta_p-1|\le p^{1-n/2}\)，在 \(n\ge5\) 时这些误差的和收敛。充分大的好素数满足 \(\beta_p>0\)，且 \(\lvert\log\beta_p\rvert\) 至多为误差的两倍，故好素数的尾积收敛。对其余有限多个素数，由\cref{n1:prop:regular-local-density}，计算到模 \(p^{2v_p(2m)+1}\) 即可。
+
+\begin{example}\label{n1:exm:five-squares-local-density}
+	对五平方格取 \(m=1,p=3\)。每个非零坐标的平方在 \(\mathbb F_3\) 中为 \(1\)，故非零坐标个数只能为一或四。于是
+	\[
+		N_3(1,L)=\binom51 2+\binom54 2^4=90,\qquad
+		\beta_3(1,L)=\frac{90}{3^4}=\frac{10}{9}.
+	\]
+	每个解都有一个非零坐标，\cref{n1:prop:regular-local-density}中的提升公式适用。此例 \(A=I_5\)，由 \(\Gamma(5/2)=3\sqrt\pi/4\) 得 \(\beta_\infty(1,L)=4\pi^2/3\)。将两因子与其余素数的密度相乘，所得是属平均 theta 级数的第一个正次数系数。若已知属中只有一个类，平均值就等于该格的表示数。章末两道选做题将证明五平方格具有这个性质，并算出上面的乘积等于 \(10\)。一般要恢复 \(r_L(m)\)，还需知道差 \(\Theta_L-\Theta_{\mathrm{gen}(L)}\) 的第 \(m\) 个系数。
+\end{example}

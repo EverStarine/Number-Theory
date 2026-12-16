@@ -1,0 +1,231 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1959--1965 行。
+
+\section{多维筛的加权和}
+\label{n2:sec:1702}
+
+预筛已经排除了在某个位置被预筛素数整除的平移。还可以用其余的小约数来设计权重，并且区分约数出现的位置。例如，若预筛模数为 \(6\)，还有素数 \(5\) 可用。此时 \(5\mid n\) 与 \(5\mid n+2\) 分别要求起点 \(n\) 模 \(5\) 为 \(0\) 和 \(3\)。如果把各位置的约数分别记下，要求某些约数出现，就等于对起点施加一组同余条件。下面把约数和取平方来保证权重非负。平方展开后，每项仍由同余条件确定，因此可以在相应的等差数列中分别数整数和素数。
+
+\subsection{从 GPY 筛权到多维筛权}
+\label{n2:subsec:1702:01}
+
+令 \(P_{\mathcal H}(n)=\prod_{i=1}^k(n+h_i)\)。Goldston、Pintz 与 Yıldırım 的方法通常简称为 \term[GPYshaifa]{GPY 筛法}[GPY sieve]。\footnote{丹尼尔·戈德斯顿（Daniel Alan Goldston，1954 年生）、亚诺什·平茨（János Pintz，1950 年生）与杰姆·耶尔德勒姆（Cem Yalçın Yıldırım，1961 年生）共同证明了相邻素数间隔与平均间隔之比的下极限为零。}他们对 \(P_{\mathcal H}(n)\) 的无平方约数 \(d\) 赋权，由 \(\mu(d)\) 决定符号，权的大小则取决于 \(d\) 和截断点 \(R\)。再把约数和的平方用作筛权。取 \(R>1\) 和整数 \(0\le\ell\le k\)，一个典型的约数和为
+\[
+ \frac{1}{(k+\ell)!}\sum_{\substack{d\mid P_{\mathcal H}(n)\\ d\le R}}
+             \mu(d)\bigl(\log(R/d)\bigr)^{k+\ell}.
+\]
+给定 \(d\)，它在式中所得的系数与它的素因子落在哪些 \(n+h_i\) 上无关\cite[式~(2.13)]{GPY-PrimesTuples}。
+
+\begin{example}\label{n2:exm:multisieve-allocations}
+ 取 \((h_1,h_2)=(0,2),\ R>35\)。当 \(n=5\) 时，\(5\mid n,\ 7\mid n+2\)；当 \(n=203=7\cdot29\) 时，\(n+2=205=5\cdot41\)。两次都有 \(35\mid n(n+2)\)，相应的单约数项取同一个系数。若用 \(d_1\mid n,\ d_2\mid n+2\)，两种分配却分别落在 \((5,7)\) 与 \((7,5)\) 上，可以比较它们对两个位置的不同贡献。
+\end{example}
+
+Maynard 和陶哲轩发现，可以分别记录各位置的约数，并用它们的乘积控制展开后的模数。两人的权重写法有所不同，求出的素数个数平均值都由同一个单纯形积分商控制。\footnote{詹姆斯·梅纳德（James Maynard，1987 年生），英国数学家，证明对每个固定的正整数 \(m\)，都有无穷多个长度只依赖于 \(m\) 的区间含至少 \(m\) 个素数。陶哲轩（Terence Tao，1975 年生）独立得到了多维筛方法。}这里采用的约数系数与 Maynard 的写法\cite[作者稿命题~4.1]{Maynard-SmallGaps}不同，两种归一化在分子、分母中产生的公因子将在求商时消去。下面用多变量 Fourier 反演处理光滑系数。各坐标分别带一元光滑函数、并给素数取对数权的相关计算见\cite[作者稿定理~3.5(i)、3.6(i)，引理~4.1]{Polymath-Polymath8b}。
+
+\subsection{多维筛权的构造}
+\label{n2:subsec:1702:02}
+
+固定互异的可容许移位 \(h_1,\ldots,h_k\)，其中 \(k\ge2\)。对充分大的 \(X\)，取
+\[
+ D_0=\log\log\log X,\qquad
+ W=\prod_{p\le D_0}p .
+\]
+对每个这样的 \(X\)，由\cref{n2:prop:admissible-finite-test}选定一个类 \(b=b(X)\bmod W\)，使所有 \(b+h_i\) 都与 \(W\) 互素。由 Chebyshev 界，\(\log W=O(D_0)\)，因而 \(W\le\log X\) 对充分大的 \(X\) 成立。还可要求 \(D_0\) 大于各个 \(\lvert h_i-h_j\rvert\)。于是 \(p\nmid W\) 时，\(p\) 不能同时整除两个不同的 \(n+h_i\)。
+
+\ProseParagraphBreak
+
+沿用\cref{n2:cor:bv-prime-counts}中的 \(E_\pi(x;q)\)。本节假设 \(0<\vartheta\le1\)，并且对每个固定的 \(0<\sigma<\vartheta\) 和 \(A>0\) 都有
+\begin{equation}\label{n2:eq:multisieve-level}
+      \sum_{q\le x^\sigma}E_\pi(x;q)\ll_{\sigma,A}x(\log x)^{-A}.
+\end{equation}
+在这个意义下，称 \(\vartheta\) 为素数的一个\term[fenbuzhishu]{分布指数}[exponent of distribution]。由\cref{n2:cor:bv-prime-counts}可取 \(\vartheta=1/2\)。事实上，给定 \(\sigma<1/2\) 和固定的 \(B\)，当 \(x\) 足够大时就有 \(x^\sigma\le\sqrt x/(\log(2x))^B\)。筛权的平方展开后，两组约数各贡献至多 \(R\) 的因子，模数至多为 \(WR^2\)。为了让这些模数落在上式适用的范围内，固定 \(0<\varepsilon<\vartheta/2\)，取
+\[
+    R=X^{\vartheta/2-\varepsilon},\qquad
+    L=\log R,\qquad B_W=\frac{\varphi(W)}{W}L .
+\]
+
+\ProseParagraphBreak
+
+第 \(i\) 个位置的约数 \(d_i\) 用坐标 \(t_i=\log d_i/L\) 表示。乘积条件 \(\prod_i d_i\le R\) 就是要求点 \(\mathbf t=(t_1,\ldots,t_k)\) 落在单纯形 \(\Delta_k=\{\mathbf t\in[0,\infty)^k:\sum_i t_i\le1\}\) 内。选一个实光滑函数 \(F\)，使其支集是 \(\Delta_k\) 内部的紧集，在单纯形外取零。稍后计算总权重时，需要对各坐标分别求偏导。为了使这些偏导把被积函数还原为 \(F\)（差一个整体符号），先沿各方向对 \(F\) 积分，定义
+\[
+   G(\mathbf t)=\int_{u_1\ge t_1,\ldots,u_k\ge t_k}
+                   F(\mathbf u)\,\mathrm d\mathbf u
+   \quad(\mathbf t\in[0,\infty)^k).
+\]
+当 \(\sum_i t_i>1\) 时 \(G=0\)。以 \(\mathbf t(\mathbf d)=(\log d_i/L)_{i=1}^k\) 为自变量，取
+\begin{equation}\label{n2:eq:multisieve-square}
+ \begin{split}
+   \lambda_{\mathbf d}
+       &=G(\mathbf t(\mathbf d))\prod_{i=1}^k\mu(d_i)
+              \quad \bigl((\textstyle\prod_i d_i,W)=1\bigr),\\
+   w_n&=\left(\sum_{d_i\mid n+h_i\ (1\le i\le k)}
+                       \lambda_{\mathbf d}\right)^2 ,
+ \end{split}
+\end{equation}
+其余 \(\lambda_{\mathbf d}\) 取零。当 \(\lambda_{\mathbf d}\ne0\) 时，支集条件给出 \(\prod_i d_i\le R\)。由于系数为实数，取平方得到 \(w_n\ge0\)。下文的 \(n\) 均满足 \(X\le n<2X,\ n\equiv b\bmod W\)。定义
+\[
+   S_1=\sum_n w_n,\qquad S_{2,j}=\sum_n\mathbf1_{\mathcal P}(n+h_j)w_n,
+   \qquad S_2=\sum_{j=1}^k S_{2,j}.
+\]
+在 \(S_1>0\) 时，\(S_2/S_1\) 就是以 \(w_n/S_1\) 为概率时元组中素数个数的期望。
+
+\subsection{筛权总和的渐近式}
+\label{n2:subsec:1702:03}
+
+展开平方，只需考虑 \(\lambda_{\mathbf d}\lambda_{\mathbf e}\ne0\) 的约数组 \(\mathbf d,\mathbf e\)。在第 \(i\) 个位置，\(d_i,e_i\) 同时整除 \(n+h_i\)，等价于 \(l_i=[d_i,e_i]\) 整除 \(n+h_i\)。若有素数 \(p\) 同时整除 \(l_i,l_j\) 且 \(i\ne j\)，则 \(p\nmid W\)，而这两条整除条件合起来要求 \(p\mid h_j-h_i\)。所有非零移位差的素因子已计入 \(W\)，所以此时没有符合条件的 \(n\)。其余各项中，\(W,l_1,\ldots,l_k\) 两两互素。中国剩余定理把 \(n\equiv b\bmod W\) 和各个 \(n\equiv-h_i\bmod l_i\) 合成模 \(W\prod_i l_i\) 的一个类。该类在 \([X,2X)\) 中有 \(X/(W\prod_i l_i)+O(1)\) 个整数。
+
+\ProseParagraphBreak
+
+为合计这里的 \(O(1)\)，用 \(\|G\|_\infty\) 控制每个系数。要数乘积不超过 \(R\) 的 \(k\) 元数组，固定前 \(k-1\) 项后，末项至多有 \(R/(d_1\cdots d_{k-1})\) 种取法。将各个 \(d_i\le R\) 放开相加，得到 \(R(1+\log R)^{k-1}\) 的上界。平方展开有两份数组，故合计误差为 \(O_F(R^2(1+L)^{2k-2})\)。因 \(R^2\le X^{1-2\varepsilon},\ W\le\log X,\ B_W\le L\)，这个误差是 \(o(X/(WB_W^k))\)。
+
+\ProseParagraphBreak
+
+接下来要对所有相容的约数组求带符号的密度和。整数计数中，每个 \(l_i\) 给出因子 \(1/l_i\)。素数计数中，相应因子变为 \(1/\varphi(l_i)\)。下面同时计算两种情形。对正整数向量 \(\mathbf d,\mathbf e\in\mathbb Z_{>0}^s\)，用星号表示各 \(l_i=[d_i,e_i]\) 两两互素且与 \(W\) 互素，并记 \(\partial_{[s]}=\partial_1\cdots\partial_s\)。
+
+\begin{lemma}\label{n2:lem:multisieve-smooth-form}
+ 固定整数 \(s\ge1\)，设实函数 \(H\) 是 \(\mathbb R^s\) 上某光滑紧支函数在 \([0,\infty)^s\) 上的限制。令 \(v(a)=a\) 或 \(v(a)=\varphi(a)\)，则
+ \begin{equation}\label{n2:eq:multisieve-smooth-form}
+ \begin{aligned}
+ &\sum_{\mathbf d,\mathbf e}^{*}
+ H(\mathbf t(\mathbf d))H(\mathbf t(\mathbf e))
+       \prod_{i=1}^s\frac{\mu(d_i)\mu(e_i)}{v(l_i)}
+ \\[-2pt]
+ &\hspace{2em}=B_W^{-s}\left(
+   \int_{[0,\infty)^s}\bigl(\partial_{[s]}H(\mathbf t)\bigr)^2
+                                \,\mathrm d\mathbf t+o(1)\right).
+ \end{aligned}
+ \end{equation}
+ 这里 \(\mathbf t(\mathbf d)=(\log d_i/L)_{i=1}^s\)，\(L,W,B_W\) 如上，\(X\to\infty\) 时 \(s,H\) 保持不变。
+\end{lemma}
+\begin{proof}
+ 选定 \(H\) 的一个光滑紧支延拓，仍记为 \(H\)。令 \(f(\mathbf t)=e^{\sum_j t_j}H(\mathbf t)\)，对 \(f\) 用\cref{n2:thm:schwartz-inversion}。将频率变量换成 \(-\boldsymbol\xi/(2\pi)\)，记 \(a(\boldsymbol\xi)=(2\pi)^{-s}\widehat f(-\boldsymbol\xi/(2\pi))\)。两边乘以 \(e^{-\sum_j t_j}\)，得
+ \[
+ H(\mathbf t)=\int_{\mathbb R^s}a(\boldsymbol\xi)
+               e^{-\sum_j(1+i\xi_j)t_j}\,\mathrm d\boldsymbol\xi .
+ \]
+ 任意次分部积分给出 \(|a(\boldsymbol\xi)|\ll_{H,N}(1+|\boldsymbol\xi|)^{-N}\)。两份 \(H\) 分别使用频率 \(\boldsymbol\xi,\boldsymbol\eta\) 反演，记 \(z_j=(1+i\xi_j)/L,\ u_j=(1+i\eta_j)/L\)。于是约数 \(d_j,e_j\) 处的指数因子分别是 \(d_j^{-z_j},e_j^{-u_j}\)，可以逐个素数分解。由于各 \(l_j\) 两两互素，一个 \(p>D_0\) 至多出现在一个位置。若它只整除 \(d_j\) 或只整除 \(e_j\)，有一个 \(\mu(p)=-1\)。若二者都整除，符号为正，分母仍只有一个 \(v(p)\)。所以对应的 Euler 因子为
+ \[
+       P_p=1-\sum_{j=1}^s
+                  \frac{p^{-z_j}+p^{-u_j}-p^{-z_j-u_j}}{v(p)} .
+ \]
+要交换求和与积分，先将约数项取绝对值。因为 \(\Re z_j=\Re u_j=1/L\) 且 \(v(p)\ge p-1\)，每个非平凡局部项的模为 \(O(p^{-1-1/L})\)，合计得到上界
+ \(\prod_p(1+C_s p^{-1-1/L})\le\zeta(1+1/L)^{C_s}\ll_s(1+L)^{C_s}\)，其中 \(C_s\) 可取足够大的整数。这就允许交换求和与积分。它和 \(a\) 的快速衰减还说明，\(\max_j(|\xi_j|,|\eta_j|)>L^{1/3}\) 的区域对积分只有 \(O_{H,N}(L^{-N})\) 的贡献，\(N\) 可任取。
+
+ 对剩下的频率，将 \(P_p\) 与下面的因子比较。后者的乘积可以直接用 \(\zeta\) 函数表示。令
+ \[
+   Z_p=\prod_{j=1}^s
+     \frac{(1-p^{-1-z_j})(1-p^{-1-u_j})}{1-p^{-1-z_j-u_j}} .
+ \]
+ 展开 \(Z_p\) 中每个分母的倒数，保留 \(p^{-1}\) 项。第 \(j\) 个因子的一次项是 \(-p^{-1}(p^{-z_j}+p^{-u_j}-p^{-z_j-u_j})\)。两种 \(v\) 都满足 \(1/v(p)=1/p+O(p^{-2})\)，故这些一次项相加后与 \(P_p\) 的一次项相同。又因 \(Z_p=1+O_s(p^{-1})\)，对充分大的 \(p\) 有 \(|Z_p|\ge1/2\)。由此 \(P_p/Z_p=1+O_s(p^{-2})\)，对 \(p>D_0\) 相乘得到 \(1+O_s(1/D_0)\)。
+
+ 约数与 \(W\) 互素，故还须从 \(\prod_p Z_p\) 中除去 \(p\le D_0\) 的因子。在当前的频率范围内，
+ \[
+   \max_j(|z_j|,|u_j|)\ll L^{-2/3}.
+ \]
+ 对 \(\Re z\ge0\)，按 \(\log(1-w)=-\sum_{m\ge1}w^m/m\) 取对数，其中 \(w=p^{-1-z}\)。沿线段从 \(0\) 积分到 \(z\)，得
+ \[
+   \left|\log(1-p^{-1-z})-\log(1-p^{-1})\right|
+         \le |z|\frac{\log p}{p-1}.
+ \]
+在 \(z_j=u_j=0\) 处，\(Z_p=(1-1/p)^s\)。由 \(\sum_{p\le D_0}\log p/(p-1)\le\sum_{2\le n\le D_0}\log n/(n-1)\ll\log^2(2D_0)\)，小素数各因子对数的总变化为 \(O_s(L^{-2/3}\log^2(2D_0))=o(1)\)。所以
+ \(\prod_{p\le D_0}Z_p^{-1}=(W/\varphi(W))^s(1+o(1))\)。
+
+ 最后，\(\prod_p Z_p=\prod_j\zeta(1+z_j+u_j)/(\zeta(1+z_j)\zeta(1+u_j))\)。在 \(1\) 附近用 \(\zeta(1+z)=z^{-1}(1+O(|z|))\)，得到
+ \[
+ \prod_{p>D_0}P_p=(1+o(1))B_W^{-s}
+         \prod_{j=1}^s\frac{(1+i\xi_j)(1+i\eta_j)}
+                                    {2+i\xi_j+i\eta_j}.
+ \]
+ 这里的相对误差在所取区域上一致，右边的有理函数至多按频率的固定次幂增长。乘以两份迅速衰减的 Fourier 系数后，可以把积分重新延到全空间，误差为 \(o(B_W^{-s})\)。为了识别该积分，在每一个位置写出
+ \[
+   (2+i\xi_j+i\eta_j)^{-1}
+     =\int_0^\infty e^{-(2+i\xi_j+i\eta_j)t_j}\,\mathrm dt_j .
+ \]
+分母转成积分后，\(\boldsymbol\xi,\boldsymbol\eta\) 各自只出现在自己的一份反演式中。对第一份指数函数作混合微分会乘上 \((-1)^s\prod_j(1+i\xi_j)\)，第二份同理。两份相乘后符号消去。指数衰减与 \(a\) 的可积矩保证最后一次换序，所得就是式~\eqref{n2:eq:multisieve-smooth-form}的平方积分。
+\end{proof}
+
+为了把引理用于 \(G\)，先用 \(F\) 的光滑零延拓将积分下限 \(t_i\) 取遍实数。这样得到光滑函数，但它在负方向可能一直有值。乘一个在 \([0,1]^k\) 上等于 \(1\) 的光滑紧支函数，即可得到引理所需的延拓，因为正象限内只要某个 \(t_i>1\)，\(G\) 已为零。由 \((-1)^k\partial_{[k]}G=F\)，记
+\[
+ I_k(F)=\int_{\Delta_k}F(\mathbf t)^2\,\mathrm d\mathbf t .
+\]
+在引理中令 \(s=k,\ v(a)=a\)，结合前面的计数余项，得到
+\begin{equation}\label{n2:eq:multisieve-S1}
+        S_1=\frac{X}{W}B_W^{-k}\bigl(I_k(F)+o(1)\bigr).
+\end{equation}
+
+\subsection{素数加权和的渐近式}
+\label{n2:subsec:1702:04}
+
+若 \(n+h_j\) 是素数，则 \(n+h_j>R\) 对充分大的 \(X\) 成立。此时 \(d_j,e_j\) 都整除素数 \(n+h_j\)，又都不超过 \(R\)，所以只能取 \(1\)，相应的对数坐标为零。令 \(G_j(\mathbf t_{\widehat j})=G(t_1,\ldots,t_{j-1},0,t_{j+1},\ldots,t_k)\)，其中 \(\mathbf t_{\widehat j}\) 略去第 \(j\) 个坐标。对余下的 \(k-1\) 个坐标求混合导数，得到
+\[
+ (-1)^{k-1}\partial_{[k]\setminus\{j\}}G_j
+     =\int_0^\infty F(\mathbf t)\,\mathrm dt_j .
+\]
+故引理的平方积分变为
+\[
+   J_k^{(j)}(F)=\int_{[0,\infty)^{k-1}}
+             \left(\int_0^\infty F(\mathbf t)\,\mathrm dt_j\right)^2
+                                      \,\mathrm d\mathbf t_{\widehat j}.
+\]
+
+\ProseParagraphBreak
+
+固定一对相容且满足 \(d_j=e_j=1\) 的约数组，令 \(q=W\prod_{i\ne j}l_i\)。起点 \(n\) 落在模 \(q\) 的一个类中，故把这个类平移 \(h_j\)，就得到 \(n+h_j\) 所在的类。这个新类与 \(q\) 互素：若 \(p\mid W\)，则 \(n+h_j\equiv b+h_j\bmod p\)，而 \((b+h_j,W)=1\)。若 \(p\mid l_i\)，有 \(n+h_j\equiv h_j-h_i\not\equiv0\bmod p\)。令 \(a_X=\lceil X\rceil+h_j-1,\ b_X=\lceil2X\rceil+h_j-1\)，则所求的是这个新类在 \((a_X,b_X]\) 内的素数个数。主项与误差分别为
+\[
+   \frac{\operatorname{Li}(b_X)-\operatorname{Li}(a_X)}{\varphi(q)},
+   \qquad O(E_\pi(3X;q)).
+\]
+ 对充分大的 \(X\)，两端点都在 \([2,3X]\) 中，且 \(b_X-a_X=X+O(1)\)。故分子为 \((1+O_{\mathcal H}(1/\log X))X/\log X\)。它与约数组无关，可以先提出求和号。由 \(\varphi(q)=\varphi(W)\prod_{i\ne j}\varphi(l_i)\)，余下的带符号和可用\cref{n2:lem:multisieve-smooth-form}计算，取 \(s=k-1,\ H=G_j,\ v=\varphi\)。因此主项合计为
+\[
+    \frac{X}{\varphi(W)\log X}\,
+       B_W^{-(k-1)}\bigl(J_k^{(j)}(F)+o(1)\bigr).
+\]
+同一计算说明了两种积分的区别：计算总权时，每个坐标各产生一次导数；一旦指定第 \(j\) 项为素数，该坐标保留了对 \(F\) 的一次积分。
+
+\begin{example}\label{n2:exm:multisieve-local-prime}
+ 仍看 \((0,2)\)。取奇素数 \(D_0<p\le R\)，则 \(n\ge X>p\)。考虑 \(p\mid n+2\) 这一项。在整数的均匀主项中，模 \(p\) 的 \(p\) 个类里恰有 \(-2\) 这一个类满足条件，局部密度为 \(1/p\)。在要求 \(n\) 是大于 \(p\) 的素数的主项中，剩下的 \(p-1\) 个类仍包含 \(-2\)，相应密度变为 \(1/(p-1)\)。这解释了\hyperref[n2:subsec:1702:03]{上一小节}的 \(v(p)=p\) 在素数计数中怎样变为 \(v(p)=\varphi(p)\)。
+\end{example}
+
+\subsection{素数计数余项的平均估计}
+\label{n2:subsec:1702:05}
+
+求和时，不同的约数对可能产生相同的模数 \(q\)，所以同一个误差上界 \(E_\pi(3X;q)\) 要计入多次。给定 \(q\)，对于 \(q/W\) 的每个素因子 \(p\)，先选它出现的位置 \(i\ne j\)，再选它只整除 \(d_i\)、只整除 \(e_i\)，或同时整除两者。只计入系数非零的项时，各约数都是无平方数，这些选择确定了约数对。故每个 \(q\) 对应至多 \(K^{\omega(q)}\) 对约数，其中 \(K=3k\)，\(\omega(q)\) 是 \(q\) 的不同素因子个数。平方展开后各项的系数有界，所以全部素数计数误差的绝对值至多为下式的常数倍。
+\[
+     \sum_{q\le WR^2} K^{\omega(q)} E_\pi(3X;q).
+\]
+这里 \(WR^2\le X^\sigma\) 对任意固定的 \(\vartheta-2\varepsilon<\sigma<\vartheta\) 和充分大的 \(X\) 成立。下面说明在这个范围内，多出来的重数仍可由平均分布估计吸收。
+
+\begin{lemma}\label{n2:lem:multisieve-weighted-error}
+ 若式~\eqref{n2:eq:multisieve-level} 成立，则对固定的正整数 \(K\)、\(0<\sigma<\vartheta\) 与 \(A>0\)，有
+ \[
+   \sum_{q\le X^\sigma} K^{\omega(q)}E_\pi(3X;q)
+                   \ll_{K,\sigma,A} X(\log X)^{-A}.
+ \]
+\end{lemma}
+\begin{proof}
+ 在 \(q\le X^\sigma\) 时，每个类在 \([1,3X]\) 中至多有 \(1+3X/q\) 个整数。由\cref{n2:lem:bv-conductor-weight}证明中的乘积展开，
+ \(q/\varphi(q)\le\sum_{d\le q}1/\varphi(d)\ll\log(2q)\)。连同 \(\operatorname{Li}(3X)\ll X\)，这给出 \(E_q=E_\pi(3X;q)\ll X\log X/q\)。取整数 \(c=K^2\)，以 \(\tau_c(q)\) 记乘积为 \(q\) 的有序正整数 \(c\) 元组数。把每个素数的整个幂次分配到任一位置就知 \(c^{\omega(q)}\le\tau_c(q)\)。把 \(c\) 个因子都放宽到不超过 \(X\)，得到 \(\sum_{q\le X}\tau_c(q)/q\le(\sum_{n\le X}1/n)^c\le(1+\log X)^c\)。对 \(\sqrt{E_q}\) 与 \(K^{\omega(q)}\sqrt{E_q}\) 用 Cauchy--Schwarz 不等式，得
+ \[
+  \left(\sum_{q\le X^\sigma} K^{\omega(q)} E_q\right)^2
+    \le \left(\sum_{q\le X^\sigma}E_q\right)
+         \left(\sum_{q\le X^\sigma}K^{2\omega(q)} E_q\right).
+ \]
+第二个因子至多为 \(O_K(X(\log X)^{c+1})\)。对第一个因子，用 \(q\le X^\sigma\le(3X)^\sigma\)，在式~\eqref{n2:eq:multisieve-level}中取端点 \(3X\) 和节省指数 \(2A+c+1\)。代入后开平方，得到所求的 \(X(\log X)^{-A}\) 上界。
+\end{proof}
+
+\begin{theorem}\label{n2:thm:multisieve-moments}
+ 固定可容许 \(k\) 元组 \(\mathcal H\)，其中 \(k\ge2\)。取满足式~\eqref{n2:eq:multisieve-level} 的 \(\vartheta\)，固定 \(0<\varepsilon<\vartheta/2\)，令 \(R=X^{\vartheta/2-\varepsilon}\)。令 \(W,b,B_W\) 如上，固定 \(\Delta_k\) 内部的实光滑紧支函数 \(F\)，以式~\eqref{n2:eq:multisieve-square}给平移赋权。当 \(X\to\infty\) 时，
+ \[
+ \begin{aligned}
+ S_1&=\frac{X}{W} B_W^{-k}\bigl(I_k(F)+o(1)\bigr),\\
+ S_{2,j}&=\frac{X}{W} B_W^{-k}\frac{\log R}{\log X}
+                       \bigl(J_k^{(j)}(F)+o(1)\bigr)
+                    \qquad(1\le j\le k).
+ \end{aligned}
+ \]
+\end{theorem}
+\begin{proof}
+ 第一式已在式~\eqref{n2:eq:multisieve-S1} 中得到。固定 \(\vartheta-2\varepsilon<\sigma<\vartheta\)。对充分大的 \(X\) 有 \(WR^2\le X^\sigma\)。取 \(A=k+2\)，前一引理把第 \(j\) 个素数计数的全部误差控制为 \(o(X/(WB_W^k))\)，因为 \(W\le\log X,\ B_W\le\log X\)。将它与该计数的主项相加，再用 \(B_W/\varphi(W)=\log R/W\)，便有第二式。\(\log R/\log X=\vartheta/2-\varepsilon\) 是固定的正数，故可将所余的 \(o(1)\) 收入括号中。
+\end{proof}
+
+当 \(F\ne0\) 时，\(I_k(F)>0\)，故 \(S_1>0\) 对充分大的 \(X\) 成立。把各个 \(S_{2,j}\) 相加并除以 \(S_1\)，主项便是 \(\log R/\log X\) 乘以 \(\sum_j J_k^{(j)}(F)/I_k(F)\)。第一个因子已由素数分布的范围确定，接下来要选 \(F\) 使第二个因子足够大。

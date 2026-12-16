@@ -1,0 +1,192 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 5.4 椭圆曲线的挠点
+% 纲要位置：数论计划纲要.md，第 2960 行。
+
+\section{椭圆曲线的挠点}
+\label{n3:sec:0504}
+
+在特征不为二的域上，取无重根的首一三次式 \(f\)，考虑曲线 \(y^2=f(x)\)。三个非零二挠点的纵坐标都为零，所以它们全都在基域上有理，当且仅当 \(f\) 的根都属于基域。对一般的 \(n\)，若全部 \(n\) 挠点都有理，基域中必须有哪些数？
+
+\ProseParagraphBreak
+
+设 \(n\ge2\) 在基域中可逆。\chapref{n3:ch:04}用两个挠除子类的代表元及相应的有理函数构造了一个单位根。借助本章点与零次除子类的对应，我们将这个构造用于 \(n\) 挠点。若所取两点构成几何 \(n\) 挠点群的一组基，所得就是一个本原 \(n\) 次单位根。因此，含全部 \(n\) 挠点坐标的域也必须含全部 \(n\) 次单位根。这个配对还可以用来计算 Galois 作用的行列式。
+
+% 纲要位置：数论计划纲要.md，第 2962 行。
+\subsection{与特征互素的挠点}
+\label{n3:subsec:0504:01}
+
+设 \(E\) 是域 \(k\) 上的椭圆曲线，原点为 \(O\)，\(\bar k\) 是 \(k\) 的一个代数闭包。以下 \(n\ge2\) 是在 \(k\) 中可逆的整数。由\cref{n3:cor:multiplication-degree}，\([n]\) 的次数为 \(n^2\)，在原点处的微分是乘以 \(n\)，因而可分。平移将任何一点处的微分化为原点处的微分，故每个纤维在 \(\bar k\) 上都由 \(n^2\) 个不同的点组成。原点纤维的坐标代数扩到 \(\bar k\) 后是 \(n^2\) 个 \(\bar k\) 的直积，故它在 \(k\) 上是有限可分扩域的直积。也就是说，原点纤维是有限平展的，这些挠点的坐标都在 \(k\) 的可分闭包中。本节简记几何挠点群 \(E[n](\bar k)\) 为 \(E[n]\)。写 \(E[n](L)\) 时，仍指核群概形的 \(L\)-值点。
+
+\begin{proposition}\label{n3:prop:prime-to-char-torsion}
+  若整数 \(n\ge2\) 在 \(k\) 中可逆，则 \(E[n]\) 作为 \(\mathbb Z/n\mathbb Z\)-模是秩二自由模。
+\end{proposition}
+\begin{proof}
+  先取素数幂 \(n=\ell^r\)。有限交换群 \(E[\ell^r]\) 中被 \(\ell\) 消去的元素恰好组成 \(E[\ell]\)，共有 \(\ell^2\) 个。按有限交换群的结构定理分解 \(E[\ell^r]\) 时，每个非平凡循环因子贡献 \(\ell\) 个这样的元素，故恰有两个循环因子。两个因子的阶都至多为 \(\ell^r\)，而它们的乘积为 \(\ell^{2r}\)，因此它们的阶都是 \(\ell^r\)。对于一般的 \(n>1\)，把 \(E[n]\) 按素因子分解成准素部分，再对两个循环因子分别应用中国剩余定理，即得所述同构。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2963 行。
+\subsection{Weil 配对}
+\label{n3:subsec:0504:02}
+
+接下来在 \(\bar k\) 上计算。将点 \(P\) 与除子类 \([(P)-(O)]\) 对应。任给有限多个需要避开的点，都可选取 \(S\in E(\bar k)\)，使 \((P+S)-(S)\) 的支集与这些点不相交。这只排除了有限多个 \(S\)，而 \(E(\bar k)\) 有无穷多个点，例如非常数函数 \(x\) 满射到射影直线。这一新除子所代表的点仍是 \(P\)，因为其两项之差为 \((P+S)-S=P\)。
+
+\begin{theoremdefinition}\label{n3:def:elliptic-weil-pairing}
+  设 \(E/k\) 为椭圆曲线，\(n\ge2\) 在 \(k\) 中可逆。对几何挠点 \(P,Q\in E[n](\bar k)\)，取分别代表两点、支集互不相交的次数零除子 \(A,B\)。因为 \([n]P=[n]Q=O\)，\(nA,nB\) 都是主除子，故可取非零有理函数 \(f,g\) 满足 \(\operatorname{div}f=nA,\ \operatorname{div}g=nB\)。定义两点的\term[Weilpeidui]{Weil 配对}[Weil pairing]\symidx{\(e_n\)：椭圆曲线的 Weil 配对}为
+  \begin{equation}\label{n3:eq:elliptic-weil-divisor}
+      e_n(P,Q)=\frac{f(B)}{g(A)} .
+  \end{equation}
+  这个值不依赖于 \(A,B,f,g\) 的选择，且属于 \(\mu_n=\{\zeta\in\bar k^\times:\zeta^n=1\}\)。
+\end{theoremdefinition}
+
+\begin{proof}
+取 \(f,g\) 的不同常数倍不影响这个值，因为 \(A,B\) 的次数为零。由函数互反律~\eqref{n3:eq:curve-weil-evaluation}，
+\[
+       e_n(P,Q)^n=\frac{f(\operatorname{div}g)}{g(\operatorname{div}f)}=1 .
+\]
+因此 \(e_n\) 取值于 \(\mu_n=\{\zeta\in\bar k^\times:\zeta^n=1\}\)。若将 \(B\) 替换成与 \(A\) 仍不相交的 \(B'=B+\operatorname{div}h\)，可取 \(g'=gh^n\)。新旧两值之商为 \(f(\operatorname{div}h)/h(nA)=1\)，这里又一次用到了函数互反律。交换 \(A,B\) 就得到更换 \(A\) 时的结论。若两组代表元同时变化，先选一个代表 \(P\) 的除子避开新旧两个 \(B\)，再逐个更换即可。
+\end{proof}
+
+\begin{theorem}\label{n3:thm:elliptic-weil-perfect}
+  若整数 \(n\ge2\) 在基域中可逆，则 \(e_n:E[n]\times E[n]\to\mu_n\) 是双线性、交替且非退化的配对。特别地，对 \(E[n]\) 的任意一组基 \(P,Q\)，\(e_n(P,Q)\) 都是本原 \(n\) 次单位根。
+\end{theorem}
+\begin{proof}
+  先固定 \(B\)。取 \(A_1,A_2\) 分别代表 \(P_1,P_2\)，并都避开 \(B\) 的支集。代表 \(P_1+P_2\) 时可以使用 \(A_1+A_2\)，相应的函数可以取为 \(f_1f_2\)。将它们代入式~\eqref{n3:eq:elliptic-weil-divisor}就得到第一变量的加法公式。交换两变量使配对值取逆，故第二变量也满足加法公式。
+
+  为证明 \(e_n(P,P)=1\)，取代表同一点且支集不相交的 \(A,B=A+\operatorname{div}h\)，并令 \(g=fh^n\)。在 \(A\) 的支集内一点 \(U\) 处，设 \(A\) 的系数为 \(a\)，则 \(f,h\) 的阶分别为 \(na,-a\)，而 \(g\) 是单位。由驯符号的定义，
+  \((f,h)_U=(-1)^{na^2}g(U)^{-a}\)。在 \(B\) 的支集内一点 \(V\) 处，记 \(B\) 的系数为 \(b\)，同样得到 \((f,h)_V=f(V)^b\)。其余点的符号均为一。因为 \(\sum_U a^2\equiv\sum_U a=\deg A=0\pmod2\)，所有符号相乘时负号消去。由\cref{n3:thm:curve-weil-reciprocity}，乘积 \(f(B)/g(A)\) 等于一。这个证明也适用于偶数 \(n\)。
+
+  现在要证明非退化性。固定 \(P\)，选一个支集避开 \(O\) 的代表 \(A\)，并取 \(\operatorname{div}f=nA\)。要从 \(e_n(P,T)=1\) 对每个 \(T\in E[n]\) 成立推出 \(P=O\)，须证明 \(A\) 是主除子。下面先找一个函数 \(G\)，使 \(\operatorname{div}G=[n]^*A\)。若能再让配对值等于 \(G\) 平移前后的比值，当所有配对值都为一时，\(G\) 就会在所有 \(n\) 挠点的平移下不变，从而可以沿 \([n]\) 降回原曲线。构造时，取 \(K=\bar k(E)\)，把 \(E\) 的泛点视为 \(X\in E(K)\)，在 \(E_K\) 上考虑次数零除子
+  \[
+       n(X)-([n]X)-(n-1)(O)
+  \]
+  它对应的群元素为 \([n]X-[n]X=O\)，故是某个有理函数 \(h_X\) 的主除子。这里 \(X\) 已作为系数域 \(K\) 中的点固定，\(h_X\) 是曲线 \(E_K\) 上另一个点的函数。因为 \([n]\) 是满态射，\(X,[n]X\) 在 \(E/\bar k\) 上的像都是泛点，所以不属于固定除子 \(A\) 的支集。\(O\) 也不在其中，故 \(h_X(A)\in K^\times\)。因 \(\deg A=0\)，将 \(h_X\) 乘以任一 \(K^\times\) 中的常数都不改变这个值。
+
+  置 \(G(X)=f(X)/h_X(A)\)。在 \(E_K\) 上应用函数互反律，得到
+  \[
+     h_X(A)^n=f(\operatorname{div}h_X)
+        =\frac{f(X)^n}{f([n]X)\,f(O)^{n-1}},\qquad
+     G(X)^n=f([n]X)\,f(O)^{n-1}.
+  \]
+  这里使用的互反律在任意基域上的形式已于\secref{n3:sec:0405}证明。比较两边的除子，得到 \(\operatorname{div}G=[n]^*A\)。
+
+  对 \(T\in E[n]\)，平移 \(X\mapsto X+T\) 诱导 \(K\) 的一个 \(\bar k\)-自同构。让它作用在 \(h_X\) 的系数上，所得函数记作 \(h_{X+T}\)。这样一来，\(h_{X+T}(A)\) 就是对 \(h_X(A)\) 施行同一自同构的结果，因为 \(A\) 定义在 \(\bar k\) 上。平移保持 \([n]X\) 不变。因此 \(h_{X+T}/h_X\) 的除子是 \(n((X+T)-(X))\)。在式~\eqref{n3:eq:elliptic-weil-divisor}中用 \((X+T)-(X)\) 代表 \(T\)，便得
+  \begin{equation}\label{n3:eq:elliptic-weil-translation}
+       e_n(P,T)=\frac{f(X+T)}{f(X)}
+                \frac{h_X(A)}{h_{X+T}(A)}
+               =\frac{G(X+T)}{G(X)} .
+  \end{equation}
+  这个比值与从常数域得出的配对值相同。将原代表扩到 \(K\) 后，它和 \((X+T)-(X)\) 在 \(E_K\) 上代表同一除子类。前面的换代表计算只用到了函数互反律，因此在这个域上也适用。
+
+  若 \(e_n(P,T)=1\) 对所有 \(T\) 成立，式~\eqref{n3:eq:elliptic-weil-translation}说明 \(G\) 在所有这些平移下不变。平移给出了函数域扩张 \(\bar k(E)/[n]^*\bar k(E)\) 的 \(n^2\) 个不同自同构，已经达到扩张次数，故其不动域恰是 \([n]^*\bar k(E)\)。于是 \(G=H\circ[n]\) 对某个 \(H\in\bar k(E)^\times\) 成立。比较除子可得 \([n]^*\operatorname{div}H=[n]^*A\)。由于 \([n]\) 满射，每个点都可在其上方比较系数，故 \(\operatorname{div}H=A\)。因此 \(P=O\)。交换两变量便知另一侧的核也平凡。
+
+  最后，若 \(P,Q\) 是一组基而 \(e_n(P,Q)\) 的阶为 \(d\)，则 \(d\mid n\)，且 \(dP\) 与 \(P,Q\) 的配对都等于一。由双线性，\(dP\) 与全群的配对均为一。非退化性推出 \(dP=O\)，而 \(P\) 的阶为 \(n\)，故 \(d=n\)。
+\end{proof}
+
+% 纲要条目：Weil 配对的自然性
+\subsection{Weil 配对的自然性}
+\label{n3:subsec:0504:03}
+
+对 \(k\) 的绝对 Galois 群元素 \(\sigma\) 同时共轭除子、函数及其取值，式~\eqref{n3:eq:elliptic-weil-divisor}的分子分母分别变为 \(\sigma(f(B))\) 和 \(\sigma(g(A))\)，故有
+\[
+     e_n(\sigma P,\sigma Q)=\sigma(e_n(P,Q)).
+\]
+这里可以在 \(\bar k\) 中施行共轭，因为可分闭包的自同构在其纯不可分扩张 \(\bar k\) 上唯一延拓。设 \(P,Q\) 是 \(E[n]\) 的一组基，记 \(\zeta=e_n(P,Q)\)。若一个模自同态在该基下的两列分别为 \((a,c)\) 和 \((b,d)\)，由双线性与交替性，
+\[
+      e_n(aP+cQ,bP+dQ)=\zeta^{ad-bc}.
+\]
+所以 \(\sigma\) 在 \(E[n]\) 上的行列式恰等于它作用在 \(\mu_n\) 上的指数模 \(n\)。若 \(E[n]\) 的所有点均在 \(k\) 上有理，便有 \(\mu_n\subset k\)：配对的值属于可分闭包，而基的配对值是被所有 \(\sigma\) 固定的本原单位根。
+
+\begin{proposition}\label{n3:prop:weil-isogeny-adjoint}
+  设 \(n\ge2\) 在基域中可逆，\(\varphi:E\to E'\) 是同源，\(\widehat\varphi:E'\to E\) 是对偶同源。对 \(P\in E[n]\) 和 \(Q\in E'[n]\)，有
+  \[
+      e_{n,E'}(\varphi P,Q)=e_{n,E}(P,\widehat\varphi Q).
+  \]
+\end{proposition}
+\begin{proof}
+  在 \(\bar k\) 上取代表 \(P,Q\) 的次数零除子 \(A,B\)，使 \(B\) 的支集避开 \(\varphi(\operatorname{supp}A)\)。推前 \(\varphi_*A\) 代表 \(\varphi P\)，而由\cref{n3:thm:dual-isogeny}中对偶同源的构造，拉回 \(\varphi^*B\) 代表 \(\widehat\varphi Q\)。取 \(\operatorname{div}f=nA,\ \operatorname{div}g=nB\)。\(f\) 的函数域范数 \(Nf\) 的除子为 \(n\varphi_*A\)，\(g\circ\varphi\) 的除子为 \(n\varphi^*B\)。在 \(B\) 的支集上计算范数，用\secref{n3:sec:0405}的局部范数公式，得到 \((Nf)(B)=f(\varphi^*B)\)：一个点上方各点的函数值要取乘积，每个值的指数是该点的分歧指数。另一方面 \(g(\varphi_*A)=(g\circ\varphi)(A)\)。将这两个等式代入配对的分子及分母即得结论。
+\end{proof}
+
+特别地，对 \(E\) 的非零自同源 \(\varphi\)，置 \(d=\deg\varphi\)。在命题中以 \(\varphi Q\) 代替 \(Q\)，再利用 \(\widehat\varphi\varphi=[d]\)，得到 \(e_n(\varphi P,\varphi Q)=e_n(P,Q)^d\)。与基下的行列式公式比较，就有 \(\det(\varphi|E[n])\equiv d\pmod n\)，即使 \(\varphi\) 不可分，这项同余也成立。
+
+% 纲要位置：数论计划纲要.md，第 2965 行。
+\subsection{Tate 模}
+\label{n3:subsec:0504:04}
+
+固定在 \(k\) 中可逆的素数 \(\ell\)。在 \(E[\ell^r]\) 上选了基以后，可以把它逐层提升：\([\ell]:E[\ell^{r+1}]\to E[\ell^r]\) 是满射，因为任一点都可在 \(\bar k\) 上除以 \(\ell\)，所得原像被 \(\ell^{r+1}\) 消去。任取下一层的两个提升，对一个线性关系先乘 \(\ell\) 可知两系数都被 \(\ell^r\) 整除。再利用这两个提升的 \(\ell^r\) 倍正是原来两个基向量的 \(\ell^{r-1}\) 倍，且在 \(E[\ell]\) 中线性无关，可知两系数均被 \(\ell^{r+1}\) 整除。因此这两个提升的线性组合共有 \(\ell^{2(r+1)}\) 个不同的值，恰好遍历 \(E[\ell^{r+1}]\)。两个提升仍是一组基。
+
+\begin{definition}\label{n3:def:elliptic-tate-module}
+  设素数 \(\ell\) 在 \(k\) 中可逆。取 \([\ell]\) 为过渡映射，所得逆极限
+  \[
+       T_\ell E=\varprojlim_r E[\ell^r]
+         =\{(P_r)_{r\ge1}:P_r\in E[\ell^r],\ [\ell]P_{r+1}=P_r\}
+  \]
+  称为 \(E\) 的 \(\ell\) 进\term[Tatemo]{Tate 模}[Tate module]\footnote{泰特（John Torrence Tate，1925--2019），美国数学家，以局部域、Abel 簇及其上同调研究数论。}。\symidx{\(T_\ell E\)：椭圆曲线的 Tate 模}
+\end{definition}
+
+在前面逐层提升得到的相容基下，每一层的两个坐标都随 \([\ell]\) 作自然的模 \(\ell^r\) 约化。于是 \(T_\ell E\) 是秩二自由 \(\mathbb Z_\ell\)-模，投到第 \(r\) 层就是将两个坐标模 \(\ell^r\) 约化，给出 \(T_\ell E/\ell^rT_\ell E\simeq E[\ell^r]\)。
+
+\ProseParagraphBreak
+
+各层的 \(G_k=\operatorname{Gal}(k^{\mathrm{sep}}/k)\) 作用与 \([\ell]\) 交换，故在逆极限上给出连续表示。这里的连续性可逐层检验，因为每一层只有有限多个挠点，它们的坐标均在某个有限 Galois 扩张中。单位根也组成一个逆系 \(\mathbb Z_\ell(1)=\varprojlim_r\mu_{\ell^r}\)，过渡映射为取 \(\ell\) 次幂。若 \(P,Q\in E[\ell^{r+1}]\) 由 \(A,B\) 代表，则 \(\ell P,\ell Q\) 可由 \(\ell A,\ell B\) 代表。用来计算 \(e_{\ell^{r+1}}(P,Q)\) 的函数，其除子也就是 \(\ell^r(\ell A),\ell^r(\ell B)\)。因此
+\[
+       e_{\ell^r}(\ell P,\ell Q)=e_{\ell^{r+1}}(P,Q)^\ell .
+\]
+所以各层配对一起给出 \(\bigwedge^2 T_\ell E\simeq\mathbb Z_\ell(1)\)：取一组相容的基，各层基的配对值组成一列相容的本原单位根，在逆极限中生成右边的模。这个同构保持 \(G_k\) 的作用；特别地，表示的行列式就是 \(G_k\) 在单位根上的 \(\ell\) 进分圆特征。
+
+\ProseParagraphBreak
+
+任一同源 \(\varphi:E\to E'\) 都将 \(E[\ell^r]\) 映入 \(E'[\ell^r]\)，而且与乘 \(\ell\) 交换。将 \(\varphi\) 逐层作用于相容的点列，便得到 \(\mathbb Z_\ell\)-线性映射 \(T_\ell\varphi:T_\ell E\to T_\ell E'\)。零态射也同样诱导零映射。
+
+\begin{proposition}\label{n3:prop:tate-degree-determinant}
+  设素数 \(\ell\) 在基域中可逆，\(\varphi\) 为椭圆曲线 \(E\) 的自同态，并把零自同态的次数约定为零。则 \(\det(T_\ell\varphi)=\deg\varphi\) 在 \(\mathbb Z_\ell\) 中成立。
+\end{proposition}
+\begin{proof}
+  若 \(\varphi\ne0\)，\hyperref[n3:subsec:0504:03]{前一小节}对 \(n=\ell^r\) 给出行列式同余于 \(\deg\varphi\) 模 \(\ell^r\)。对所有 \(r\) 取逆极限即得等式。对零自同态，矩阵是零矩阵，两边均为零。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2966 行。
+\subsection{Frobenius 的不动点}
+\label{n3:subsec:0504:05}
+
+现在令 \(k=\mathbb F_q\)，其中 \(q\) 是素数 \(p\) 的幂。在 \(k\) 上给出的 Weierstrass 方程中把点的坐标都取 \(q\) 次幂，并置 \(\pi(O)=O\)，就得到 \(E\) 的\term[Frobeniuszitongtai]{Frobenius 自同态}[Frobenius endomorphism] \(\pi\)。因为曲线和群律都定义在 \(\mathbb F_q\) 上，取 \(q\) 次幂与加法交换。它在几何点上的作用与常数域的算术 Frobenius \(\sigma_q:u\mapsto u^q\) 相同。作为曲线态射，\(\pi\) 纯不可分：在 \(k(E)\) 中，它在函数上的拉回为 \(q\) 次幂，故每个函数的 \(q\) 次幂都属于拉回子域。几何点 \(O\) 的原像只有 \(O\)，在 \(O\) 处以 \(k\) 上定义的局部参数计算，参数的拉回是它的 \(q\) 次幂，因而 \(\deg\pi=q\)。
+
+\begin{proposition}\label{n3:prop:frobenius-fixed-points}
+  若 \(E\) 定义在 \(\mathbb F_q\) 上，\(\ell\) 是异于 \(p\) 的素数，则对每个 \(s\ge1\)，有
+  \[
+     \det(T_\ell\pi)=q,\qquad
+     \#E(\mathbb F_{q^s})
+        =\deg(1-\pi^s)=\det(1-(T_\ell\pi)^s).
+  \]
+\end{proposition}
+\begin{proof}
+  第一个等式可由\cref{n3:prop:tate-degree-determinant}读出，也可直接在 \(\mu_{\ell^r}\) 上看出：算术 Frobenius 将单位根升至 \(q\) 次幂。点被 \(\pi^s\) 固定，等价于其坐标在 \(\mathbb F_{q^s}\) 中，所以有理点恰是 \(1-\pi^s\) 的几何核。由于 \(\pi^s\) 的微分为零，\(1-\pi^s\) 在原点处的微分是恒等映射。这个同源可分，故几何核的点数就是次数。再对 \(1-\pi^s\) 应用行列式公式，就得最后一个等式。
+\end{proof}
+
+\begin{example}\label{n3:exm:frobenius-single-point}
+  在 \(\mathbb F_2\) 上取 \(E:y^2+y=x^3+x+1\)。仿射方程左边对 \(y\) 的偏导数为一，而在射影点 \([0:1:0]\) 处，齐次方程对 \(Z\) 的偏导数为一。对 \(x=0,1\)，右边都是一，而 \(y=0,1\) 时左边都是零。因此 \(E(\mathbb F_2)=\{O\}\)。尽管 \(\pi\) 有次数二且不可分，\(1-\pi\) 却是次数一的同源，故为自同构。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2967 行。
+% 纲要条目：配对证明调用前章已证的函数 Weil 互反律
+\subsection{用驯符号计算配对}
+\label{n3:subsec:0504:06}
+
+若两个非零 \(n\) 挠点都用减去原点的除子表示，直接代入式~\eqref{n3:eq:elliptic-weil-divisor}会遇到两个极点重合。可以移动一个代表元，也可以把重合点处的首项保留下来。在代数闭域上取任意代表 \(P,Q\) 的次数零除子 \(A=\sum a_U(U)\)、\(B=\sum b_U(U)\)，仍取 \(\operatorname{div}f=nA,\ \operatorname{div}g=nB\)。在两支集之并中的每个点 \(U\)，为 \(f,g\) 选定同一个局部参数，令 \(f_U,g_U\) 为函数展开的首项系数；在阶为零的点，这就是函数值。则
+\[
+     e_n(P,Q)=\prod_U (-1)^{na_Ub_U}\frac{f_U^{\,b_U}}{g_U^{\,a_U}} .
+\]
+换局部参数时，分子、分母中由参数变化引入的因子相消。为证明公式，取 \(B'=B+\operatorname{div}h\) 与 \(A\) 不相交，相应函数为 \(g'=gh^n\)。若 \(h\) 在 \(U\) 处的阶为 \(v_U\)，首项系数为 \(h_U\)，用 \(B',g'\) 算得的右端与原右端之比为
+\[
+      \prod_U(-1)^{na_Uv_U}\frac{f_U^{\,v_U}}{h_U^{\,na_U}}
+       =\prod_U(f,h)_U=1 .
+\]
+最后一个等式就是函数互反律。对支集不相交的 \(A,B'\)，原式只含通常的函数值，已经等于 \(e_n(P,Q)\)。
+
+\begin{example}\label{n3:exm:elliptic-two-pairing}
+  设基域特征不为二，\(a,b,c\) 是域中三个不同的元素。在 \(E:y^2=(x-a)(x-b)(x-c)\) 上取 \(P=(a,0),Q=(b,0)\)。函数 \(f=x-a,\ g=x-b\) 的除子分别为 \(2(P)-2(O),2(Q)-2(O)\)：有限处的零点都是竖直切线与曲线的二重交点。在 \(O\) 处，\(f,g\) 相差一个常数，极点阶数都是二，故二者首项系数相同。此处 \(a_O=b_O=-1\)，符号因子也等于一。于是
+  \[
+       e_2(P,Q)=\frac{f(Q)}{g(P)}
+                =\frac{b-a}{a-b}=-1 .
+  \]
+  这两个不同的非零二挠点组成一组基，算得的值正好生成 \(\mu_2\)。
+\end{example}

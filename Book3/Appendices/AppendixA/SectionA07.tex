@@ -1,0 +1,51 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：射影曲面的典范类
+
+\section{射影曲面的典范类}
+\label{n3:sec:A07}
+
+\hyperref[n3:sec:A06]{上一节}在乘积上计算了典范线丛。若现在只知道 \(\mathbb P^3\) 中的一个齐次方程，可以先求射影空间的典范线丛，再用方程的次数求曲面的典范线丛。设 \(S\subset\mathbb P^3_k\) 是特征零域上的光滑几何整曲面，由一个 \(d\) 次方程定义。记 \(H\) 为平面在 \(S\) 上截出的除子。由光滑性，余法丛正合列为
+
+\[
+ 0\longrightarrow \mathcal O_S(-d)
+ \longrightarrow\Omega^1_{\mathbb P^3/k}|_S
+ \longrightarrow\Omega^1_{S/k}\longrightarrow0.
+\]
+在每张仿射图上，第一箭头把局部方程的类送到它的微分。要计算正合列中间项的行列式，使用射影空间的 Euler 列
+\[
+ 0\longrightarrow\Omega^1_{\mathbb P^3/k}
+ \longrightarrow\mathcal O_{\mathbb P^3}(-1)^{\oplus4}
+ \xrightarrow{(X_0,X_1,X_2,X_3)}\mathcal O_{\mathbb P^3}
+ \longrightarrow0
+\]
+对 Euler 列取行列式，有 \(\det\Omega^1_{\mathbb P^3/k}=\mathcal O_{\mathbb P^3}(-4)\)。将它限制到 \(S\)，再张量余法丛 \(\mathcal O_S(-d)\) 的逆，得到
+\[
+                  \omega_S\simeq\mathcal O_S(d-4).
+\]
+特别地，\(d\) 从三变为四时，反典范线丛从超平面线丛变为平凡线丛。
+
+\ProseParagraphBreak
+
+若光滑射影几何整曲面的反典范线丛充足，就称它为 \term[delpezzomian]{del Pezzo 曲面}[del Pezzo surface]，其次数指交数 \((-K_S)^2\)。\footnote{帕斯夸莱·德尔·佩佐（Pasquale del Pezzo，1859--1936），意大利数学家，研究了射影空间中的代数曲面及其次数。}\cite[定义~9.4.1]{Poonen2017RationalPoints}
+
+\begin{example}[Fermat 三次曲面]\label{n3:exm:appa-fermat-cubic}
+ 考察 \(\mathbb Q\) 上的曲面
+ \[
+             S_3:\quad X_0^3+X_1^3+X_2^3+X_3^3=0.
+ \]
+ 若四个偏导数同时为零，所有坐标都为零，故曲面几何光滑。光滑的射影超曲面在这里也几何整：若在代数闭包上有两个不同的曲面分量，它们在 \(\mathbb P^3\) 中必相交，乘积方程在交点处的梯度为零；重因子同样违反光滑性。由上式，\(-K_{S_3}=H\) 是很充足除子。取两个一般平面，它们相交于一条不包含在曲面中的直线，这条直线在曲面上按重数截出三个点，故 \(H^2=3\)。这就是一个三次 del Pezzo 曲面。直线 \(X_0=-X_1,\ X_2=-X_3\) 定义在 \(\mathbb Q\) 上，其上所有 \([s:-s:t:-t]\) 都是曲面的有理点，只需 \([s:t]\in\mathbb P^1(\mathbb Q)\)。
+\end{example}
+
+若光滑射影几何整曲面 \(S\) 在代数闭包上有平凡的典范线丛，且 \(H^1(S_{\bar k},\mathcal O_{S_{\bar k}})=0\)，就称它为 \term[ksanmian]{K3 曲面}[K3 surface]。\cite[第~9.3.2.2~节]{Poonen2017RationalPoints}
+
+\begin{example}\label{n3:exm:appa-quartic-k3}
+ 对光滑四次曲面，尚需检验第二个条件。以下在 \(\bar k\) 上计算。将结构层正合列
+ \[
+ 0\longrightarrow\mathcal O_{\mathbb P^3}(-4)
+ \longrightarrow\mathcal O_{\mathbb P^3}
+ \longrightarrow\mathcal O_S\longrightarrow0
+ \]
+ 取上同调，\(H^1(S,\mathcal O_S)\) 夹在 \(H^1(\mathbb P^3,\mathcal O)\) 和 \(H^2(\mathbb P^3,\mathcal O(-4))\) 之间。由\subsecref{n3:subsec:1003:01}的射影空间计算，这两个群都是零。因此光滑四次曲面确为 K3 曲面。下面用到的对角四次方程中四个系数都非零，四个偏导数不可能在射影点处同时为零，故这些方程都满足光滑性条件。
+\end{example}
+
+同一公式在五次曲面上给出 \(\omega_S=\mathcal O_S(1)\)。超平面坐标已经给出闭嵌入，所以每个光滑五次曲面都是一般型。取 \(\sum_{i=0}^3X_i^5=0\)，上例的梯度检验和含直线的等式仍然成立。在这张一般型曲面上，一条有理直线已经产生无穷多个有理点。要断言这批点在整个曲面上稠密，还须找到不局限于这条直线的点并研究它们的闭包。

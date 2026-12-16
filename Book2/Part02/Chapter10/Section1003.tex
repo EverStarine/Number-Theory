@@ -1,0 +1,112 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 10.3 Siegel–Walfisz 定理
+% 纲要位置：数论计划纲要.md，第 1710 行。
+
+\section{Siegel--Walfisz 定理}
+\label{n2:sec:1003}
+
+为估计模 \(q\) 的每个互素剩余类中的素数幂和，可以先按各个特征加权求和，再用正交公式选出所求的类。\secref{n2:sec:1001}、\secref{n2:sec:1002}已经给出了移线所需的零点信息。对每个特征，先把 \(1\) 处可能的极点和靠近 \(1\) 的例外实零点所对应的项单独取出，再统一估计余下的积分。
+
+\ProseParagraphBreak
+
+若本原特征 \(\chi\) 的 \(L\) 函数有例外零点 \(\beta\)，那么只要模数 \(q\) 是它的导子的倍数，诱导到模 \(q\) 后，新的 \(L\) 函数便保留这个零点。负对数导数在 \(\beta\) 处的留数是 \(-1\)。选出与 \(q\) 互素的 \(a\) 类时，因 \(\chi\) 为实特征，还要乘以 \(\chi(a)/\varphi(q)\)。这样，\(\psi(y;q,a)\) 中相应的修正项就是 \(-\chi(a)y^\beta/(\beta\varphi(q))\)。当 \(\chi(a)\) 取 \(1\) 和 \(-1\) 时，修正项一负一正。下面先把这一项保留在公式中，再用 Siegel 下界估计它。
+
+% 纲要位置：数论计划纲要.md，第 1712 行。
+\subsection{小导子 \texorpdfstring{\(L\)}{L} 函数的对数导数估计}
+\label{n2:subsec:1003:01}
+
+设 \(y\) 为充分大的半整数 \(N+\tfrac12\)（\(N\) 为正整数），记 \(V=\sqrt{\log y}\)、\(Q=T=e^V\)。对导子 \(d\le Q\) 的本原特征 \(\chi\)，令 \(D_\chi(s)=-L'(s,\chi)/L(s,\chi)\)，\(m_\chi\) 在 \(d=1\) 时为 \(1\)，其余为 \(0\)。取一个小的绝对常数 \(a_0>0\)，令 \(\eta=a_0/V\)。对 \(|\gamma|\le T+3\)，有 \(\log(d(|\gamma|+3))\le 3V\)。由\cref{n2:thm:dirichlet-conductor-region,n2:thm:zeta-classical-zero-free}，将 \(a_0\) 取到不超过两条无零区域常数中较小者的 \(1/6\)，则在 \(|\gamma|\le T+3\) 内实部大于 \(1-2\eta\) 的零点只能是本原非主实特征的 \(L\) 函数的单实零点。这些零点的纵标都是 \(0\)。再将 \(a_0\) 取到满足 \(2a_0/V\le c_1/\log(3Q)\)，\cref{n2:thm:landau-page}便保证导子 \(d\le Q\) 时合计至多出现一个这样的零点。
+
+\ProseParagraphBreak
+
+若 \(L(s,\chi)\) 有这样的零点 \(\beta\)，令 \(P_\chi(s)=1/(s-\beta)\)。在其余情形令 \(P_\chi=0\)。定义
+\begin{equation}\label{n2:eq:sw-regular-part}
+ H_\chi(s)=D_\chi(s)-\frac{m_\chi}{s-1}+P_\chi(s).
+\end{equation}
+对主特征，\(D_\chi\) 在 \(1\) 处有留数 \(1\)。对带例外实零点的特征，\(D_\chi\) 在该零点处有留数 \(-1\)。式中的两个修正项恰好消去这些极点。在高度 \(|t|\le T+3\) 内，其他零点的实部至多为 \(1-2\eta\)，因此 \(H_\chi\) 在矩形 \(1-\eta\le\sigma\le1+1/\log y,\ |t|\le T\) 的一个邻域中全纯。
+
+\ProseParagraphBreak
+
+在矩形内对每个高度 \(t\) 使用\cref{n2:lem:dirichlet-conductor-local}。局部和中的零点都满足 \(|\gamma|\le T+3/2\)，且只有 \(O(V)\) 项，除已消去的 \(\beta\) 外，各零点与 \(s\) 的距离至少为 \(\eta\)。若 \(\beta\) 不在展开所取的圆盘内，它到 \(2+it\) 的距离大于 \(3/2\)，而 \(y\) 足够大时 \(s\) 到 \(2+it\) 至多为 \(5/4\)。这时 \(P_\chi(s)\) 有绝对上界。于是 \(H_\chi(s)=O(V/\eta+V)=O(V^2)\)，常数与 \(\chi\) 无关。
+
+% 纲要位置：数论计划纲要.md，第 1713 行。
+\subsection{特征加权素数幂和的截断公式}
+\label{n2:subsec:1003:02}
+
+对任意特征写 \(\psi(y,\chi)=\sum_{n\le y}\chi(n)\Lambda(n)\)。先处理本原特征。取 \(\kappa=1+1/\log y\)，由\cref{n2:thm:truncated-perron}，
+\[
+ \psi(y,\chi)=\frac{1}{2\pi i}\int_{\kappa-iT}^{\kappa+iT}
+                  D_\chi(s)\frac{y^s}{s}\,\mathrm ds
+                  +O\!\left(\frac{y\log^2(2y)}{T}\right).
+\]
+确切地说，截断误差中的系数绝对值至多为 \(\Lambda(n)\)，故\cref{n2:lem:explicit-half-perron}证明中远离 \(y\) 与靠近 \(y\) 的两部分估计都仍然成立，常数与 \(\chi\) 无关。
+
+\ProseParagraphBreak
+
+由式\eqref{n2:eq:sw-regular-part}写成 \(D_\chi=H_\chi+m_\chi/(s-1)-P_\chi\)。对 \(H_\chi\) 将积分线移到 \(1-\eta\)。新竖边的积分为 \(O(y^{1-\eta}V^3)\)，其中一个 \(V\) 来自对 \(1/|s|\) 的积分。两条水平边的积分之和为 \(O(y V^2/(T\log y))\)，这里用了 \(\int_{1-\eta}^\kappa y^\sigma\,\mathrm d\sigma\le ey/\log y\)。另外两项可以各自反演。对 \(3/4\le u\le1\)，有
+\[
+ \frac1{2\pi i}\int_{\kappa-iT}^{\kappa+iT}
+        \frac{y^s}{s(s-u)}\,\mathrm ds
+       =\frac{y^u-1}{u}+O(y/T).
+\]
+ 事实上，当 \(|t|\ge T\) 时，\(|s(s-u)|\ge t^2\)，又有 \(y^\kappa=ey\)，所以将积分延至无穷高只引入 \(O(y/T)\) 的误差。再把 \(1/(s(s-u))\) 拆成 \((1/(s-u)-1/s)/u\)。第一项换元 \(z=s-u\) 后，积分线的实部为 \(\kappa-u>0\)。因 \(y>1\)，由\cref{n2:lem:perron-kernel}，两项的对称积分分别给出 \(y^u/u\) 和 \(-1/u\)。
+
+\ProseParagraphBreak
+
+若 \(P_\chi\ne0\)，记 \(E_\chi(y)=y^\beta/\beta\)，否则令 \(E_\chi(y)=0\)。因为 \(\eta\log y=a_0V\)、\(T=e^V\)，取有效绝对常数 \(0<c<\min(a_0,1)\)，吸收各项中的对数幂，就得到
+\begin{equation}\label{n2:eq:sw-effective-exception}
+ \psi(y,\chi)=m_\chi y-E_\chi(y)+O(ye^{-c\sqrt{\log y}}).
+\end{equation}
+上式反演中来自 \(-1/u\) 的有界常数已经吸收到余项。这一步保留了负号，正是 \(D_\chi\) 在 \(L(s,\chi)\) 的单零点处留数为 \(-1\) 的结果。
+
+% 纲要位置：数论计划纲要.md，第 1714 行。
+\subsection{对数幂模数范围}
+\label{n2:subsec:1003:03}
+
+下面的\term[SiegelWalfiszdingli]{Siegel--Walfisz 定理}[Siegel--Walfisz theorem]\footnote{阿诺尔德·瓦尔菲什（Arnold Walfisz，1892--1962），波兰数学家，研究等差数列中的素数分布与椭球中的整点数。}允许模数随计数上界变化。这里沿用 \(\operatorname{Li}(x)=\int_2^x\mathrm dt/\log t\)。
+
+\begin{theorem}[Siegel--Walfisz]\label{n2:thm:siegel-walfisz}
+ 给定 \(A>0\)。存在 \(c_A,C_A>0\)，使对一切 \(x\ge3\)、整数 \(1\le q\le(\log x)^A\) 及 \((a,q)=1\)，有
+ \begin{align}
+  \left|\psi(x;q,a)-\frac{x}{\varphi(q)}\right|
+   +\left|\theta(x;q,a)-\frac{x}{\varphi(q)}\right|
+     &\le C_A x e^{-c_A\sqrt{\log x}},\label{n2:eq:sw-weighted}\\
+  \left|\pi(x;q,a)-\frac{\operatorname{Li}(x)}{\varphi(q)}\right|
+     &\le C_A x e^{-c_A\sqrt{\log x}}.\label{n2:eq:sw-unweighted}
+ \end{align}
+\end{theorem}
+\begin{proof}
+ 先取充分大的半整数 \(y\)，并设 \(q\le(\log y)^A\le Q\)。对导子 \(d\mid q\) 的可能例外零点，用\cref{n2:thm:siegel-lower}取 \(\varepsilon=1/(4A)\)，得
+ \[
+   (1-\beta)\log y\gg_A d^{-\varepsilon}\log y
+       \ge(\log y)^{3/4}.
+ \]
+ 将 \(y^\beta\) 写成 \(y\exp(-(1-\beta)\log y)\)。上式使指数因子至多为 \(\exp(-c_A(\log y)^{3/4})\)，而 \(\beta>1-2\eta>3/4\)，故 \(y^\beta/\beta\) 可并入式\eqref{n2:eq:sw-effective-exception}的余项。若 \(\chi\bmod q\) 由 \(\chi^*\bmod d\) 诱导，这两个特征的 \(\psi\) 和仅在 \(p\mid q,\ p\nmid d\) 的幂处可能不同。每个这种 \(p\) 的总权至多为 \(\lfloor\log y/\log p\rfloor\log p\le\log y\)，故两和之差的绝对值至多为 \((\log q/\log2)\log y\)。这也并入余项。
+
+ 投影回 \(a\bmod q\) 时，每个特征乘以 \(\overline{\chi(a)}/\varphi(q)\)。全部 \(\varphi(q)\) 项的权重绝对值之和是 \(1\)，只有主特征留下主项 \(y/\varphi(q)\)。这就证明半整数处的 \(\psi\) 估计。任给实数 \(x\ge3\)，取 \(y=\lfloor x\rfloor+1/2\)，则 \(\psi(y;q,a)=\psi(x;q,a)\)。对充分大的 \(x\)，有 \(q\le(\log x)^A\le(\log y)^{A+1}\)，故可用刚对每个固定指数证明的估计，并将主项中至多 \(1/2\) 的端点差吸收到余项。所有常数仍只依赖 \(A\)。再由式\eqref{n2:eq:pnt-prime-power-gap}，\(0\le\psi(x;q,a)-\theta(x;q,a)\ll\sqrt{x}\)，得式\eqref{n2:eq:sw-weighted}。
+
+ 令 \(R_q(t)=\theta(t;q,a)-t/\varphi(q)\)。限制到该剩余类的部分求和公式给出
+ \[
+   \pi(x;q,a)-\frac{\operatorname{Li}(x)}{\varphi(q)}
+      =\frac{2}{\varphi(q)\log2}
+       +\frac{R_q(x)}{\log x}
+       +\int_2^x\frac{R_q(t)}{t(\log t)^2}\,\mathrm dt .
+ \]
+ 先设 \(x\ge4\)。在 \([2,\sqrt x]\) 上，\(\theta(t;q,a)\le\theta(t)\ll t\)，故积分为 \(O(\sqrt x)\)。在 \([\sqrt x,x]\) 上，\(q\le(2\log t)^A\le(\log t)^{A+1}\) 对充分大的 \(x\) 成立，因此可在整个后半段用指数 \(A+1\) 的加权估计。缩小 \(c_A\) 就得到式\eqref{n2:eq:sw-unweighted}。最后增大 \(C_A\)，包括余下有界区间的全部 \(x,q,a\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1715 行。
+\subsection{对数幂余项}
+\label{n2:subsec:1003:04}
+
+对固定 \(A,B>0\)，由于 \(u^{2B}e^{-c_Au}\) 在 \(u\ge1\) 上有界，取 \(u=\sqrt{\log x}\) 即可将上述余项写成 \(O_{A,B}(x/(\log x)^B)\)。比较各类的相对误差时还须除以主项。取 \(B>A+1\)。因 \(\varphi(q)\le(\log x)^A\) 且 \(\operatorname{Li}(x)\sim x/\log x\)，故 \(\varphi(q)\pi(x;q,a)/\operatorname{Li}(x)\to1\) 在所给范围内一致成立。
+
+\begin{example}\label{n2:exm:sw-changing-two-power}
+ 对 \(x\ge e^2\)，取不超过 \((\log x)^2\) 的最大的 \(2\) 的幂 \(q(x)\)。它会逐级翻倍，定理中的同一组常数对每一级和其中的全部奇数类都适用。当 \(x=10^5\) 时，\((\log x)^2\approx132.55\)，故 \(q=128\)，\(\varphi(q)=64\)，主项是 \(\operatorname{Li}(10^5)/64\approx150.45\)。在 \(2,\ldots,10^5\) 中依次划掉不超过 \(\sqrt{10^5}\) 的每个素数 \(p\) 从 \(p^2\) 起的倍数，将留下的素数按模 \(128\) 的余数计数。余数 \(1,3,65,127\) 的个数依次为 \(146,148,154,151\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1716 行。
+\subsection{可逆剩余类中素数的存在阈值}
+\label{n2:subsec:1003:05}
+
+固定 \(A>0\)。若要保证模 \(q\) 的每个单位类在 \((x,2x]\) 中出现素数，由两端点计数相减，主项为 \(\varphi(q)^{-1}\int_x^{2x}\mathrm dt/\log t\)，至少为 \(x/(\varphi(q)\log(2x))\)。定理使两个端点的误差之和最终小于这个数，因而给出对全部 \(q\le(\log x)^A\) 同时成立的存在结论。要由这项比较算出起始点，还要知道从哪个 \(y\) 起能吸收 \(E_\chi(y)\)。所需的不等式含有\secref{n2:sec:1002}中的常数 \(c_\varepsilon\)，该证明没有给出它的可计算下界。因此，这个证明没有给出统一的、可计算的起始点。对指定的模数和有限区间，像\cref{n2:exm:sw-changing-two-power}那样逐个筛出素数，则会给出该区间内各类的确切答案。

@@ -1,0 +1,161 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 13.2 Hilbert 第 90 定理
+% 纲要位置：数论计划纲要.md，第 683 行。
+
+\section{Hilbert 第 90 定理}
+\label{n1:sec:1302}
+
+在章首的二次扩张中，我们给 \(2+\sqrt3\) 找到了一个分母 \(b\)，使得 \(\sigma(b)/b=2+\sqrt3\)。现在把二次扩张换成任意有限循环扩张。方程的左侧仍用生成元 \(\sigma\) 来写，我们要判断哪些元素可以出现在右侧。
+
+\ProseParagraphBreak
+
+设 \(\sigma\) 生成有限循环扩张 \(L/K\) 的 Galois 群。对任意 \(b\in L^\times\)，将 \(\sigma(b)/b\) 在 \(1,\sigma,\ldots,\sigma^{[L:K]-1}\) 下的像相乘，相邻因子依次消去，得到范数 \(1\)。要反过来从范数为 \(1\) 的 \(a\) 求出这样的 \(b\)，可以同时考虑每个自同构处的比值 \(c_g=g(b)/b\)。这些比值满足 \(c_{gh}=c_g\,g(c_h)\)，而对循环群，只要给出 \(c_\sigma=a\) 就能递推出其余值。下面先研究一族给定的比值 \(c_g\) 何时都来自同一个 \(b\)。例如，若 \(\alpha\in L\) 是底域非零元素的一个 \(n\) 次根，各个 \(g(\alpha)/\alpha\) 都是单位根。知道这些比值，就能判定哪些自同构固定 \(\alpha\)，进而确定 \(\alpha\) 生成的子域。
+
+% 纲要位置：数论计划纲要.md，第 685 行。
+\subsection{乘法与加法 Hilbert 第 90 定理}
+\label{n1:subsec:1302:01}
+
+设拓扑群 \(G\) 通过群自同构在一个离散交换群 \(A\) 上连续左作用。用加法记 \(A\) 时，满足
+\[
+	c_{gh}=c_g+g(c_h)\qquad(g,h\in G)
+\]
+的连续映射 \(c:G\to A\) 称为\term[yiciyuquan]{一次余圈}[one-cocycle]。对 \(b\in A\)，公式 \(c_g=g(b)-b\) 给出一类特殊的余圈，称为\term[yiciyubianjie]{一次余边界}[one-coboundary]。一次余圈在逐点相加下成群，一次余边界构成其中的子群。两条余圈若相差一个余边界，就代表同一个类。这些类组成的商群记为 \(H^1(G,A)\)。换用乘法记号，相应的两式为 \(c_{gh}=c_g\,g(c_h)\) 和 \(c_g=b^{-1}g(b)\)。
+
+\begin{theorem}[Hilbert 第 90 定理]\label{n1:thm:hilbert-ninety}
+	设 \(L/K\) 是 Galois 扩张，\(G=\operatorname{Gal}(L/K)\) 取 Krull 拓扑，给 \(L\) 及 \(L^\times\) 取离散拓扑与自然作用。则乘法群及加法群的连续一次上同调均平凡：
+	\[
+		H^1(G,L^\times)=0,\qquad H^1(G,L)=0 .
+	\]
+\end{theorem}
+\begin{proof}
+	先设 \(L/K\) 有限，给定乘法余圈 \(c\)。要解 \(h(b)=c_h b\)，可以把各个 \(g(x)\) 作线性组合。施行 \(h\) 会把指标 \(g\) 换成 \(hg\)，所以希望所配的系数 \(a_g\) 满足 \(h(a_g)=c_h a_{hg}\)。由余圈等式 \(c_{hg}=c_h h(c_g)\)，可取 \(a_g=c_g^{-1}\)。
+
+	还须使这个线性组合不为零。不同的域自同构限制到 \(L^\times\) 上，是取值于 \(L^\times\) 的不同乘法特征，故由\cref{n1:lem:independence-characters}，它们作为函数在 \(L\) 上线性无关。于是可选 \(x\in L^\times\)，使
+	\[
+		b=\sum_{g\in G} c_g^{-1}g(x)\ne0 .
+	\]
+	对这个和施行 \(h\)，再把 \(hg\) 作为求和指标，便有 \(h(b)=c_h\sum_{g\in G}c_{hg}^{-1}hg(x)=c_h b\)。所以 \(c_h=b^{-1}h(b)\)。
+
+	对于加法余圈 \(c\)，先选 \(t\in L\) 使 \(\operatorname{Tr}_{L/K}(t)=1\)。由\cref{n1:thm:trace-pairing}，有限可分扩张的迹配对非退化，所以 \(x\mapsto\operatorname{Tr}_{L/K}(1\cdot x)\) 是非零的 \(K\)-线性泛函。将一个迹非零的元素除以它的迹，即得到 \(t\)。这时 \(h(c_g)=c_{hg}-c_h\)。为了让 \(h(b)-b\) 中留下 \(c_h\)，在求和时添一个负号，取 \(b=-\sum_{g\in G}c_g g(t)\)，于是
+	\[
+		h(b)=-\sum_{g\in G}(c_{hg}-c_h)hg(t)
+		=b+c_h\operatorname{Tr}_{L/K}(t)=b+c_h .
+	\]
+	所以加法余圈也是余边界，这一计算在底域特征整除 \([L:K]\) 时同样成立。
+
+	一般情形下，由\cref{n1:prop:discrete-galois-finite-level}，\(c\) 可经一个有限商 \(G/N\) 表示，且所有值均被 \(N\) 固定。令 \(E=L^N\)，则 \(G/N=\operatorname{Gal}(E/K)\)，余圈条件成为该有限群取值于 \(E^\times\) 或 \(E\) 的余圈条件。有限情形给出 \(b\in E^\times\) 或 \(E\)，把余边界拉回 \(G\) 即得所求。
+\end{proof}
+
+乘法结论和它的循环扩张形式通称为 \term[Hilbertdijiushidingli]{Hilbert 第 90 定理}[Hilbert's theorem 90]。要解循环扩张中的范数一方程，先把给定的元素写成一个余圈在生成元处的值。设 \(G=\langle\sigma\rangle\) 的阶为 \(n\)。余圈关系要求 \(c_1=1\)，而一旦令 \(c_\sigma=a\)，就有 \(c_{\sigma^j}=a\,\sigma(a)\cdots\sigma^{j-1}(a)\)（\(j\ge1\)）。要使这个定义在 \(j\) 模 \(n\) 的剩余类上相容，恰须 \(N_{L/K}(a)=1\)。反过来，在此条件下这些乘积满足余圈公式。因此
+\begin{equation}\label{n1:eq:cyclic-hilbert-ninety}
+	\ker N_{L/K}=\{\sigma(b)/b:b\in L^\times\},\qquad
+	\ker\operatorname{Tr}_{L/K}=\{\sigma(b)-b:b\in L\}.
+\end{equation}
+加法等式由相同的递推得到，此时 \(c_{\sigma^j}=\sum_{i=0}^{j-1}\sigma^i(a)\)。乘法公式也可用 \(b^{-1}\) 代替 \(b\)，写成 \(b/\sigma(b)\)。这两种写法给出同一个范数核。本节的余边界始终按 \(b^{-1}g(b)\) 书写。可对照\cite[第~X~章第~1~节，命题~1、2~及其后的推论]{Serre-LocalFields}。
+
+\begin{example}\label{n1:exm:hilbert-ninety-rational-circle}
+	在 \(L=\mathbb Q(i)\) 上令 \(\sigma\) 为复共轭。数 \(a=(3+4i)/5\) 的范数为 \(1\)。在定理的构造中取 \(x=1\)，就得 \(b=1+a^{-1}=(8-4i)/5\)，它是 \(2-i\) 的有理数倍。于是
+	\[
+		\frac{\sigma(2-i)}{2-i}=\frac{2+i}{2-i}=\frac{3+4i}{5}.
+	\]
+	若 \(a=-1\)，取 \(x=1\) 会给出 \(b=0\)，但取 \(x=i\) 就得到 \(b=2i\)。线性无关性保证总能找到一个使和非零的 \(x\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 686 行。
+\subsection{Kummer 连接映射与单位根条件}
+\label{n1:subsec:1302:02}
+
+设 \(K^{\mathrm{sep}}\) 为 \(K\) 的一个可分闭包，\(G_K=\operatorname{Gal}(K^{\mathrm{sep}}/K)\)。取正整数 \(n\)，假定 \(n\) 在 \(K\) 中可逆。记 \(\mu_n\) 为 \(K^{\mathrm{sep}}\) 中所有 \(n\) 次单位根组成的群，按自然方式让 \(G_K\) 作用于它。对每个 \(a\in(K^{\mathrm{sep}})^\times\)，\(X^n-a\) 的根都非零，导数在这些根处不为零，故此多项式可分。由于 \(K^{\mathrm{sep}}\) 是可分闭域，所有根都在其中。因此取 \(n\) 次幂给出正合列
+\[
+	1\longrightarrow\mu_n\longrightarrow (K^{\mathrm{sep}})^\times
+	\xrightarrow{\ x\mapsto x^n\ }(K^{\mathrm{sep}})^\times\longrightarrow1 .
+\]
+
+\begin{theoremdefinition}[Kummer 连接映射]\label{n1:prop:kummer-connecting-isomorphism}
+	设 \(n\ge1\) 在域 \(K\) 中可逆。对 \(a\in K^\times\)，选取 \(\alpha\in K^{\mathrm{sep}}\) 使 \(\alpha^n=a\)。则
+	\[
+		K^\times/(K^\times)^n \longrightarrow H^1(G_K,\mu_n),
+		\qquad [a]\longmapsto
+		\bigl[g\mapsto g(\alpha)/\alpha\bigr]
+	\]
+	是群同构，称为 \term[Kummerlianjieyingshe]{Kummer 连接映射}[Kummer connecting map]。
+\end{theoremdefinition}
+\begin{proof}
+	因为 \(a\) 被 \(G_K\) 固定，\(g(\alpha)/\alpha\) 的 \(n\) 次幂为 \(1\)。这些商满足乘法余圈公式，且只依赖于 \(g\) 在包含 \(\alpha\) 及其共轭元的有限 Galois 层上的限制，故连续。用 \(\alpha\xi\) 换根（\(\xi\in\mu_n\)）使余圈乘上余边界 \(g(\xi)/\xi\)，而以 \(a k^n\) 换 \(a\)（\(k\in K^\times\)）可取根 \(k\alpha\)，余圈保持原值。把两组根相乘便知这是同态。
+
+	若所得类平凡，则存在 \(\xi\in\mu_n\) 使 \(g(\alpha)/\alpha=g(\xi)/\xi\) 对一切 \(g\) 成立。于是 \(\alpha/\xi\in K^\times\)，其 \(n\) 次幂为 \(a\)，这就证明单射性。对任一 \(\mu_n\)-值余圈 \(c\)，将它看成 \((K^{\mathrm{sep}})^\times\)-值余圈。由\cref{n1:thm:hilbert-ninety}，有 \(c_g=g(\alpha)/\alpha\)。因 \(c_g\in\mu_n\)，两边取 \(n\) 次幂后有 \(g(\alpha^n)/\alpha^n=1\)。所以 \(a=\alpha^n\) 被 \(G_K\) 固定，属于 \(K^\times\)。用 \(\alpha\) 作它的 \(n\) 次根，连接映射便将 \(a\) 的类送回原来的余圈类。
+\end{proof}
+
+若 \(\mu_n\subseteq K\)，系数上的作用平凡，每个余边界都恒等于 \(1\)，此时 \(H^1(G_K,\mu_n)=\operatorname{Hom}_{\mathrm{cont}}(G_K,\mu_n)\)。同态 \(g\mapsto g(\alpha)/\alpha\) 的核固定的域恰为 \(K(\alpha)\)，所以这个扩张是次数整除 \(n\) 的循环扩张。反过来，对任一循环扩张 \(E/K\)（次数整除 \(n\)），把它的群嵌入 \(\mu_n\)，由连接映射的满射性，这个嵌入与 \(G_K\to\operatorname{Gal}(E/K)\) 复合得到的特征标可以写成 \(g(\alpha)/\alpha\)（其中 \(\alpha^n\in K^\times\)）。核的固定域正是 \(E\)，所以 \(E=K(\alpha)\)。若不指定嵌入，同一个 \(n\) 次循环扩张对应于 \(K^\times/(K^\times)^n\) 中同一个 \(n\) 阶循环子群的所有生成元。这是因为两个从 \(n\) 阶商群到 \(\mu_n\) 的同构相差一个素于 \(n\) 的幂，而连接映射保持乘法。
+
+\begin{example}\label{n1:exm:kummer-cubic-twist}
+	令 \(K=\mathbb Q,\ \alpha=\sqrt[3]{2},\ \zeta^3=1,\ \zeta\ne1\)。取分裂域 \(L=\mathbb Q(\alpha,\zeta)\)。\(X^3-2\) 在 \(2\) 处是 Eisenstein 多项式，故 \(\mathbb Q(\alpha)\) 为三次域。它是实域，因而不含 \(\zeta\)。添入 \(X^2+X+1\) 的根 \(\zeta\) 后，次数再乘以 \(2\)。因此 \([L:\mathbb Q]=6\)，\([L:\mathbb Q(\zeta)]=3\)。在分裂域中有自同构 \(g\) 固定 \(\zeta\) 且将 \(\alpha\) 送到 \(\zeta\alpha\)。复共轭 \(h\) 固定 \(\alpha\) 且将 \(\zeta\) 送到 \(\zeta^{-1}\)。于是 \(c_h=1,\ c_g=\zeta\)，但 \(c_{hg}=\zeta^{-1}\)。这个值正是 \(c_h h(c_g)\)。这里 Kummer 同构仍有效，余圈条件中的 \(h\) 对单位根的作用不可略去。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 687 行。
+\subsection{Artin–Schreier 方程的分类}
+\label{n1:subsec:1302:03}
+
+设 \(\operatorname{char}K=p>0\)。加法多项式 \(\wp(X)=X^p-X\) 的导数为 \(-1\)，所以对每个 \(a\in K^{\mathrm{sep}}\)，多项式 \(X^p-X-a\) 可分，在可分闭域 \(K^{\mathrm{sep}}\) 中完全分裂。任意两根相差 \(\mathbb F_p\) 中的常数，且 \(G_K\) 固定这些常数。这给出加法群的正合列
+\[
+	0\longrightarrow\mathbb F_p\longrightarrow K^{\mathrm{sep}}
+	\xrightarrow{\ \wp\ }K^{\mathrm{sep}}\longrightarrow0 .
+\]
+
+\begin{proposition}[Artin–Schreier]\label{n1:prop:artin-schreier-classes}
+	设 \(K\) 为特征 \(p\) 的域，\(\wp(x)=x^p-x\)。给定 \(a\in K\)，选取 \(\wp(y)=a\) 的一个根，则
+	\[
+		K/\wp(K)\longrightarrow\operatorname{Hom}_{\mathrm{cont}}(G_K,\mathbb F_p),
+		\qquad [a]\longmapsto \bigl(g\mapsto g(y)-y\bigr)
+	\]
+	是 \(\mathbb F_p\)-线性同构。固定可分闭包后，\(K\) 的循环 \(p\) 次子扩张与 \(K/\wp(K)\) 中的一维 \(\mathbb F_p\)-子空间一一对应。
+\end{proposition}
+\begin{proof}
+	差 \(g(y)-y\) 属于 \(\mathbb F_p\)，所以其加法余圈条件成为群同态条件；连续性同样来自根所在的有限 Galois 层。若换一个根 \(y+c\)，其中 \(c\in\mathbb F_p\)，这个同态保持不变。若把 \(a\) 改为 \(a+\wp(k)\)（\(k\in K\)），可用 \(y+k\) 作根，同态仍不变。将根相加或乘以 \(\mathbb F_p\) 中的标量，就得线性性。同态为零当且仅当 \(y\in K\)，即 \(a\in\wp(K)\)。
+
+	若给定一个连续同态 \(\chi:G_K\to\mathbb F_p\)，把它作为 \(K^{\mathrm{sep}}\)-值加法余圈，由\cref{n1:thm:hilbert-ninety}可写成 \(g(y)-y\)。因 \(\wp\) 在 \(\mathbb F_p\) 上取零，\(\wp(y)\) 被 \(G_K\) 固定，故属于 \(K\)。这就证明满射。非零同态的像为 \(\mathbb F_p\)，其核固定的域是 \(K(y)\)。每个循环 \(p\) 次扩张都可从其群到 \(\mathbb F_p\) 的一个同构得到。两个非零同态具有相同的核当且仅当它们相差一个非零标量，故不指定同构时应当取一维子空间。
+\end{proof}
+
+\begin{example}\label{n1:exm:artin-schreier-finite-trace}
+	取 \(K=\mathbb F_q,\ q=p^f\)，令 \(F(x)=x^q\) 作用于 \(\overline{\mathbb F}_q\)。对 \(a\in K\)，若 \(y^p-y=a\)，逐次取 \(p\) 次幂并相加便得
+	\[
+		F(y)-y=y^{p^f}-y=\sum_{j=0}^{f-1}a^{p^j}
+		=\operatorname{Tr}_{\mathbb F_q/\mathbb F_p}(a).
+	\]
+	由于 \(\langle F\rangle\) 稠密，连续同态由其在 \(F\) 处的值决定。因此此方程在 \(\mathbb F_q\) 上有解当且仅当右端迹为零。若迹非零，添入一根便得到 \(\mathbb F_{q^p}\)。例如在 \(\mathbb F_4/\mathbb F_2\) 中，\(1\) 的迹是 \(1+1=0\)。若 \(u^2+u+1=0\)，则 \(u\) 的迹是 \(u+u^2=1\)。因此，给 \(\mathbb F_4\) 添入 \(y^2-y=u\) 的一个根，就得到 \(\mathbb F_{16}\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 688 行。
+\subsection{向量空间的 Galois 下降}
+\label{n1:subsec:1302:04}
+
+设 \(L/K\) 为有限 Galois 扩张，\(V\) 是 \(L\) 上的向量空间。若 \(V\) 由 \(K\) 上的空间扩张标量得到，就可以让 \(L\) 的每个 \(K\)-自同构只作用在系数上，由原空间给出的基向量保持不动。反过来，给定 \(V\) 和相容的自同构作用，是否总能找出一组共同不动的 \(L\)-基？找到这样的基，就可以取它们在 \(K\) 上的线性组合来恢复原空间。
+
+\ProseParagraphBreak
+
+设 \(L/K\) 为有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)，\(V\) 为 \(L\)-向量空间。对每个 \(g\in G\)，给定加法自同构 \(T_g:V\to V\)。若对所有 \(g,h\in G,\ a\in L,\ v\in V\) 有
+\[
+	T_g(av)=g(a)T_g(v),\qquad T_1=\mathrm{id},\qquad T_gT_h=T_{gh},
+\]
+就称 \(G\) 在 \(V\) 上给出\term[banxianxingzuoyong]{半线性作用}[semilinear action]。
+
+\begin{theorem}[向量空间的 Galois 下降]\label{n1:thm:semilinear-galois-descent}
+	设 \(L/K\) 为有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\) 在有限维 \(L\)-向量空间 \(V\) 上半线性地作用。则共同不动向量组成 \(K\)-空间 \(V^G\)，且自然的 \(L\)-线性映射 \(L\otimes_K V^G\longrightarrow V,\ a\otimes v\longmapsto av\) 为同构。
+\end{theorem}
+\begin{proof}
+	对 \(v\in V\)，和 \(S(v)=\sum_{g\in G}T_g(v)\) 在 \(G\) 下不变。如果 \(V^G\) 的 \(L\)-线性张成空间是一个真子空间，就存在一个非零 \(L\)-线性泛函 \(\lambda\) 在这个空间上为零。对每个 \(x\in L\) 和每个 \(v\in V\) 有
+	\[
+		0=\lambda(S(xv))=\sum_{g\in G}g(x)\,\lambda(T_g(v)).
+	\]
+	由\cref{n1:lem:independence-characters}，不同的域自同构在 \(L\) 上线性无关，故所有系数 \(\lambda(T_g(v))\) 都为零。令 \(g=1\)，得 \(\lambda(v)=0\) 对每个 \(v\) 成立，矛盾。因此能从不动向量中选出一组 \(L\)-基 \(v_1,\ldots,v_d\)。在这组基下，\(T_g\) 对每个坐标施行 \(g\)，故不动向量的坐标恰在 \(K\) 中。于是同一组向量也是 \(V^G\) 的 \(K\)-基，所给映射将基送到基，即为同构。
+\end{proof}
+
+若任取一组 \(L\)-基并用列向量写坐标，就有 \(T_g(v)=A_g\,g(v)\)，其中 \(g(v)\) 表示逐坐标作用。由 \(T_g T_h=T_{gh}\) 得到矩阵余圈条件
+\[
+	A_{gh}=A_g\,g(A_h).
+\]
+反过来，满足此式的一族可逆矩阵给出半线性作用。以上述不动基的坐标为列组成矩阵 \(B\)，就有 \(A_g g(B)=B\)。因此 \(A_g=B g(B)^{-1}=C^{-1}g(C)\)，其中 \(C=B^{-1}\)。这给出了矩阵形式的 Hilbert 第 90 定理，可参见\cite[第~X~章第~1~节，命题~3]{Serre-LocalFields}。
+
+\begin{example}\label{n1:exm:conjugate-swap-descent}
+	在 \(\mathbb C^2\) 上让 \(\mathbb C/\mathbb R\) 的非平凡自同构作用为 \((z,w)\mapsto(\bar w,\bar z)\)。不动向量是 \((z,\bar z)\)。写 \(z=a+bi\)，其中 \(a,b\in\mathbb R\)，便有 \((z,\bar z)=a(1,1)+b(i,-i)\)。这两向量的坐标行列式为 \(-2i\ne0\)，故同时给出了下降空间的实基和原空间的复基。用这个基写坐标以后，原先的交换矩阵便消去，只留下系数的复共轭。
+\end{example}

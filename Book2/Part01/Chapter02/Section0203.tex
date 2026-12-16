@@ -1,0 +1,176 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 2.3 Dirichlet 级数的收敛与运算
+% 纲要位置：数论计划纲要.md，第 1362 行。
+
+\section{Dirichlet 级数的收敛与运算}
+\label{n2:sec:0203}
+
+用 Dirichlet 级数怎样表示\hyperref[n2:ch:01]{上一章}的除数函数 \(\tau=\mathbf 1*\mathbf 1\)？在 \(\Re s>1\) 时，把两个 \(\sum_{n\ge1} n^{-s}\) 逐项相乘，每个有序因数对 \((m,n)\) 都贡献 \((mn)^{-s}\)。例如 \(12^{-s}\) 会出现六次，恰好对应 \(12\) 的六个正约数，因为选定第一个因数 \(m\) 后，另一个只能是 \(12/m\)。
+
+\ProseParagraphBreak
+
+系数可以这样数，前提是乘积中的无穷多项能够按 \(mn\) 重新分组。下面先区分逐点、一致和绝对收敛的范围，再用绝对收敛说明哪些运算可以逐项进行。
+
+% 纲要位置：数论计划纲要.md，第 1364 行。
+\subsection{Dirichlet 级数的收敛横坐标}
+\label{n2:subsec:0203:01}
+
+给定复数列 \((a_n)_{n\ge1}\)，以 \(s=\sigma+it\) 为变量的级数
+\[
+	F(s)=\sum_{n\ge1}a_n n^{-s},\qquad n^{-s}=\exp(-s\log n),
+\]
+称为\term[Dirichletjishu]{Dirichlet 级数}[Dirichlet series]。这里对正整数取实对数。记 \(H_b=\{s\in\mathbb C:\operatorname{Re}s\ge b\}\)。增大实部会使 \(n\ge2\) 时各非零项的模变小。虚部则进入因子 \(e^{-it\log n}\)，因此级数在某个实点收敛时，还需要弄清这个结论能推广到哪些复点。
+
+\begin{definition}\label{n2:def:dirichlet-abscissae}
+	取所有使上述级数在 \(H_b\) 上逐点收敛的实数 \(b\)。这组 \(b\) 的下确界称为\term[shoulianhengzuobiao]{收敛横坐标}[abscissa of convergence]，记作 \(\sigma_c\)。若要求在 \(H_b\) 上一致收敛，相应的下确界称为\term[yizhishoulianhengzuobiao]{一致收敛横坐标}[abscissa of uniform convergence]，记作 \(\sigma_u\)。若要求在 \(H_b\) 上逐点绝对收敛，则相应的下确界称为\term[jueduishoulianhengzuobiao]{绝对收敛横坐标}[abscissa of absolute convergence]，记作 \(\sigma_a\)。允许下确界为 \(\pm\infty\)，其中空集的下确界为 \(+\infty\)。
+	\symidx{\(\sigma_c,\sigma_u,\sigma_a\)：Dirichlet 级数的收敛、一致收敛和绝对收敛横坐标}
+\end{definition}
+
+这里的一致收敛要求对整个 \(H_b\) 都能选用同一个截断位置。具体地，给定 \(\epsilon>0\)，须有一个 \(N\)，使所有 \(\operatorname{Re}s\ge b\) 和整数 \(M>L\ge N\) 都满足 \(\lvert\sum_{L<n\le M}a_n n^{-s}\rvert<\epsilon\)。横坐标是下确界，级数在相应的边界线上是否收敛，还须另行判断。
+
+\begin{proposition}\label{n2:prop:dirichlet-halfplanes}
+	若 Dirichlet 级数在 \(s_0\) 处收敛，则它在 \(\operatorname{Re}s>\operatorname{Re}s_0\) 的每个紧子集上一致收敛，并在这个开半平面上全纯。三个横坐标满足
+	\[
+		\sigma_c\le\sigma_u\le\sigma_a,\qquad \sigma_a\le\sigma_c+1.
+	\]
+\end{proposition}
+\begin{proof}
+	设 \(B_N(u)=\sum_{N<n\le u}a_n n^{-s_0}\)，其中 \(N\ge1\) 为整数。由收敛的 Cauchy 判据，\(\eta_N=\sup_{u\ge N}|B_N(u)|\to0\)。写 \(z=s-s_0\)、\(v=\operatorname{Re}z>0\)。给 \(a_n n^{-s_0}\) 乘上权 \(n^{-z}\)，用\cref{n2:prop:abel-summation}，对整数 \(M>N\) 得
+	\[
+		\left|\sum_{N<n\le M}a_n n^{-s}\right|
+		\le \eta_N\left(M^{-v}+|z|\int_N^M u^{-v-1}\,\mathrm{d}u\right)
+		\le \eta_N N^{-v}(1+|z|/v).
+	\]
+	在所说的紧集上，\(v\) 有正下界，\(|z|\) 有上界，故尾和一致趋于零。部分和都是整函数，其局部一致极限全纯。特别地，\(\operatorname{Re}s<\sigma_c\) 的任何一点都不能收敛，否则取 \(\Re s<b<\sigma_c\)，由刚证的结论，级数在 \(H_b\) 上逐点收敛，与 \(\sigma_c\) 的定义矛盾。
+
+	在 \(H_b\) 上一致收敛当然蕴含逐点收敛，故 \(\sigma_c\le\sigma_u\)。如果级数在实点 \(b\) 绝对收敛，那么 \(H_b\) 上每项的模至多为 \(|a_n|n^{-b}\)，由一致收敛判别法得 \(\sigma_u\le\sigma_a\)。若原级数在 \(s_0\) 收敛，通项有界，于是 \(|a_n|\le C n^{\operatorname{Re}s_0}\)。对 \(\operatorname{Re}s=\operatorname{Re}s_0+1+\delta\) 且 \(\delta>0\)，用 \(\sum n^{-1-\delta}\) 作比较可知级数绝对收敛。只要有收敛点，就可在所有收敛点的实部上取下确界，得到 \(\sigma_a\le\sigma_c+1\)。若没有收敛点，则 \(\sigma_c=+\infty\)，此式仍成立。
+\end{proof}
+
+\begin{example}\label{n2:exm:alternating-dirichlet-abscissae}
+	取 \(a_n=(-1)^{n-1}\)。在每个实数 \(b>0\) 处，交错级数判别法给出收敛。由\cref{n2:prop:dirichlet-halfplanes}，这就给出 \(\Re s>0\) 时的收敛。又因 \(b=0\) 时通项不趋于零，故 \(\sigma_c=0\)。在实部为 \(b\) 的直线上，绝对值级数恰是 \(\sum n^{-b}\)，从而 \(\sigma_a=1\)。即使取 \(b=1/2\)，原级数在每个有限的竖直线段上也一致收敛。
+
+	若令虚部走遍实轴，情形便不同。对 \(\sigma=1/2\) 以及任意正整数 \(M>N\)，直接展开平方可得
+	\[
+		\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^T
+		\left|\sum_{N<n\le M}a_n n^{-1/2-it}\right|^2\,\mathrm{d}t
+		=\sum_{N<n\le M}\frac{1}{n}.
+	\]
+	事实上，\(m\ne n\) 时 \(\exp(it\log(m/n))\) 的平均为
+	\(\sin(T\log(m/n))/(T\log(m/n))\)，极限为零。取 \(M=2N\)，右边至少为 \(1/2\)，故尾和的模在整条直线上的上确界至少为 \(1/\sqrt2\)。因此级数在这条直线上不一致收敛，特别地 \(\sigma_u\ge1/2>\sigma_c\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1365 行。
+\subsection{绝对收敛区的乘积和求导}
+\label{n2:subsec:0203:02}
+
+在 \(\sigma>\sigma_a\) 内，每项的模只依赖于 \(\sigma\)，所以可以统一估计整条直线上的尾和。对 \(n^{-s}\) 求导会多出 \(-\log n\)。若把实部选在绝对收敛横坐标右边固定的一段距离，便可以用多出的 \(n^{-\delta}\) 来控制这个对数因子。
+
+\begin{proposition}\label{n2:prop:dirichlet-calculus}
+	设 \(F(s)=\sum a_n n^{-s}\) 与 \(G(s)=\sum b_n n^{-s}\) 都在 \(\operatorname{Re}s>\alpha\) 绝对收敛。在此半平面内有
+	\[
+		F(s)G(s)=\sum_{n\ge1}(a*b)(n)n^{-s},\qquad
+		F^{(k)}(s)=\sum_{n\ge1}a_n(-\log n)^k n^{-s}\quad(k\ge1).
+	\]
+	右边各级数在每个 \(H_{\alpha+\delta}\) 上绝对且一致收敛，其中 \(\delta>0\)。
+\end{proposition}
+\begin{proof}
+	令 \(b=\alpha+\delta\)。在 \(H_b\) 上，展开乘积后与 \((m,n)\) 对应的项的模至多为 \(|a_m||b_n|(mn)^{-b}\)。对 \(m,n\) 求和，这些上界之和等于两个绝对值级数 \(\sum |a_m|m^{-b}\) 和 \(\sum |b_n|n^{-b}\) 的乘积，因此有限。于是可以按 \(mn\) 重新分组，得到卷积的系数。
+
+	对逐项求导所产生的因子，注意 \(u^k e^{-\delta u/2}\) 在 \(u\ge0\) 有界。取 \(u=\log n\)，就有 \((\log n)^k n^{-b}\le C_{k,\delta} n^{-\alpha-\delta/2}\)。因为原级数在 \(\alpha+\delta/2\) 处绝对收敛，右端乘 \(|a_n|\) 后可求和，所以各阶导数级数在 \(H_b\) 上绝对且一致收敛。由全纯函数列的逐项求导定理即得所示公式。
+\end{proof}
+
+\begin{example}\label{n2:exm:tau-dirichlet-series}
+	对 \(\operatorname{Re}s>1\)，令 \(\zeta(s)=\sum_{n\ge1}n^{-s}\)。由 \(\tau=\mathbf 1*\mathbf 1\) 及上式，\(\sum_{n\ge1}\tau(n)n^{-s}=\zeta(s)^2\)。取 \(s=2\)，用\cref{n2:exm:squarefree-basel-value}所得的 \(\zeta(2)=\pi^2/6\)，便有
+	\[
+		\sum_{n\ge1}\frac{\tau(n)}{n^2}=\frac{\pi^4}{36}.
+	\]
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1366 行。
+\subsection{系数唯一性}
+\label{n2:subsec:0203:03}
+
+按 \(mn\) 分组得到的系数列是否唯一？先让实数 \(\sigma\) 趋于 \(+\infty\)。因为 \(1^{-\sigma}=1\)，极限保留 \(a_1\)。若已求出 \(a_1,\ldots,a_{m-1}\)，就把相应各项扣去，再乘上 \(m^\sigma\)，使第 \(m\) 项成为常数 \(a_m\)。接下来只须估计 \(n>m\) 的尾和。
+
+\begin{theorem}\label{n2:thm:dirichlet-uniqueness}
+	设 \(F(s)=\sum_{n\ge1}a_n n^{-s}\) 在某一点收敛。对每个整数 \(m\ge1\)，有
+	\[
+		a_m=\lim_{\sigma\to+\infty}m^\sigma
+		\left(F(\sigma)-\sum_{n<m}a_n n^{-\sigma}\right).
+	\]
+	因此两个 Dirichlet 级数只要在一列趋于 \(+\infty\) 的实点上收敛且和相等，系数便逐项相等。
+\end{theorem}
+\begin{proof}
+	由\cref{n2:prop:dirichlet-halfplanes}，可取实数 \(b\) 使 \(\sum |a_n|n^{-b}<\infty\)。当 \(\sigma>b\) 时，从乘过 \(m^\sigma\) 的尾和中分出第 \(m\) 项。对 \(n>m\)，将余项的模写成 \(|a_n|n^{-b}m^b(m/n)^{\sigma-b}\)，再用 \(n\ge m+1\)，可将其总和估为
+	\[
+		m^b\left(\frac{m}{m+1}\right)^{\sigma-b}
+		\sum_{n>m}|a_n|n^{-b}.
+	\]
+	这个界随 \(\sigma\to+\infty\) 趋于零。沿所给实点列，对两个级数的差先取 \(m=1\)，再依次取 \(m=2,3,\ldots\)，每次扣去的系数差已为零，故每一项系数差都是零。
+\end{proof}
+
+例如，在 \(\operatorname{Re}s>1\) 把 \(\zeta(s)/\zeta(2s)\) 写成 Dirichlet 级数时，系数必为无平方数的示性函数。事实上，每个正整数都唯一写成 \(d^2r\)，其中 \(r\) 无平方，因为每个素因子的指数都能唯一写成 \(2k+\varepsilon\)，\(k\ge0,\ \varepsilon\in\{0,1\}\)。将 \(\sum_{r\text{ 无平方}}r^{-s}\) 乘 \(\zeta(2s)\) 后，每个 \(n^{-s}\) 的系数均为 \(1\)。先在实轴 \(s>1\) 上相除，分母为正，便可由唯一性确定全部系数。下面的 Euler 乘积还将说明复半平面内的分母也处处非零。
+
+% 纲要位置：数论计划纲要.md，第 1367 行。
+\subsection{非负系数的 Landau 定理}
+\label{n2:subsec:0203:04}
+
+级数的和有时能全纯延拓到收敛域之外。若系数都非负，能否沿实轴向左越过收敛横坐标？在收敛域内取一个实点作 Taylor 展开，并在它左边求值。导数中的 \((-\log n)^k\) 与负步长的 \(k\) 次幂相乘后，每一项都非负，于是可以改变求和次序。改变次序后出现的正是原来的 Dirichlet 级数。
+
+\begin{theorem}[Landau]\label{n2:thm:landau-dirichlet}
+	设 \(a_n\ge0\)，且 Dirichlet 级数 \(F(s)=\sum_{n\ge1}a_n n^{-s}\) 的收敛横坐标 \(\sigma_c\) 是有限实数。则 \(F\) 在 \(s=\sigma_c\) 没有全纯延拓，即对每个以 \(\sigma_c\) 为中心的开圆盘，都不存在盘上的全纯函数使它在圆盘与 \(\operatorname{Re}s>\sigma_c\) 的交集内等于 \(F\)。
+\end{theorem}
+\begin{proof}
+	因 \(a_n\ge0\)，在每个实点收敛就是绝对收敛，故 \(\sigma_a=\sigma_c\)。反设 \(F\) 在某个这样的圆盘上有全纯延拓，记圆盘半径为 \(r>0\)。取 \(0<h<r/4\)，置 \(b=\sigma_c+h\)。圆盘 \(|s-b|<3h\) 包含在延拓圆盘内，故 \(F(b-2h)\) 可由在 \(b\) 处的 Taylor 展开求得。由\cref{n2:prop:dirichlet-calculus}代入各阶导数，并将非负项交换次序，得到
+	\[
+		F(b-2h)
+		=\sum_{k\ge0}\frac{(2h)^k}{k!}\sum_{n\ge1}a_n n^{-b}(\log n)^k
+		=\sum_{n\ge1}a_n n^{-(b-2h)} .
+	\]
+	当 \(k=0\) 时取 \((\log n)^0=1\)。最后一步是先对 \(k\) 求和，得到 \(\exp(2h\log n)=n^{2h}\)。左端有限，所以原级数在实点 \(b-2h=\sigma_c-h\) 收敛，与\cref{n2:prop:dirichlet-halfplanes}矛盾。
+\end{proof}
+
+这个结论也称为\term[Landauyinli]{Landau 引理}[Landau's lemma]\footnote{兰道（Edmund Georg Hermann Landau，1877--1938），德国数学家，研究了 Dirichlet 级数与素数分布。}。下面的例子说明，收敛线上的这个奇点可以不是极点，函数沿实轴接近它时甚至可以有有限极限。
+
+\begin{example}\label{n2:exm:landau-finite-boundary}
+	只在 \(n=2^j\) 处取系数 \(1/j^2\)（\(j\ge1\)），其余系数取零，得到 \(F(s)=\sum_{j\ge1}2^{-js}/j^2\)。在 \(\sigma=0\) 它仍绝对收敛，\(\sigma<0\) 时通项不趋于零，故 \(\sigma_c=0\)。当实数 \(\sigma\downarrow0\) 时，\(F(\sigma)\uparrow\sum j^{-2}=\pi^2/6\)，而
+	\[
+		-F'(\sigma)=(\log 2)\sum_{j\ge1}\frac{2^{-j\sigma}}{j}
+		\longrightarrow+\infty
+	\]
+	由单调收敛和调和级数发散得到。于是 \(0\) 处不能全纯延拓，沿正实轴的有限极限又排除了极点。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1368 行。
+\subsection{Euler 乘积和对数导数}
+\label{n2:subsec:0203:05}
+
+对乘法函数，可以先把每个素数的各次幂放在一起，再把这些级数相乘。一个整数的素因子分解唯一，所以展开乘积时，含有 \(n^{-s}\) 的一项恰由 \(n\) 的各个素数幂选出。若系数完全乘法，每个素数处所得的几何级数还有一个具体的全纯对数，可以把它们加起来。
+
+\begin{theorem}[Euler 乘积]\label{n2:thm:dirichlet-euler}
+	设 \(a\) 是复值乘法函数，\(F(s)=\sum_{n\ge1}a(n)n^{-s}\)。在 \(\operatorname{Re}s>\sigma_a\) 内有
+	\[
+		F(s)=\prod_p\left(1+\sum_{j\ge1}a(p^j)p^{-js}\right).
+	\]
+	若 \(a\) 完全乘法，则 \(F(s)\ne0\)，且在此半平面内
+	\begin{equation}\label{n2:eq:euler-log-derivative}
+		F(s)=\prod_p(1-a(p)p^{-s})^{-1},\qquad
+		-\frac{F'(s)}{F(s)}=\sum_{n\ge1}a(n)\Lambda(n)n^{-s}.
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	先只乘 \(p\le Y\) 的因子。用绝对收敛性展开，得所有素因子都不超过 \(Y\) 的整数所对应的和，其中 \(n=1\) 给出常数项。每一个被遗漏的整数都大于 \(Y\)，故在 \(H_b\)（\(b>\sigma_a\)）上，误差至多为 \(\sum_{n>Y}|a(n)|n^{-b}\)。令 \(Y\to\infty\)，得到第一式。
+
+	现设 \(a\) 完全乘法。固定 \(b>\sigma_a\)。由各个素数幂处的绝对收敛性，\(r_p=|a(p)|p^{-b}<1\)。又 \(\sum_p r_p<\infty\)，所以 \(r_p\to0\)，从而 \(\rho=\sup_p r_p<1\)。在 \(H_b\) 上有
+	\[
+		L(s)=\sum_p\sum_{j\ge1}\frac{a(p)^j}{j p^{js}},\qquad
+		\sum_p\sum_{j\ge1}\frac{r_p^j}{j}\le\frac{1}{1-\rho}\sum_p r_p.
+	\]
+	因此定义 \(L\) 的级数局部一致收敛，和函数全纯。对有限个素数用 \(\exp(\sum_{j\ge1}z^j/j)=(1-z)^{-1}\)，再取极限，得到 \(\exp L=F\)，从而 \(F\) 处处非零。为计算 \(-L'\)，逐项求导并变号，得到 \(a(p)^j(\log p)p^{-js}\)。在 \(H_{b+\delta}\)（\(\delta>0\)）上，因为 \(a(p)^j=a(p^j)\) 且 \(\log p\le\log(p^j)\)，这些项的模之和至多为 \(\sum_{n\ge1}|a(n)|(\log n)n^{-b-\delta}\)，后者如\cref{n2:prop:dirichlet-calculus}的证明所示收敛。由 \(\Lambda(p^j)=\log p\)，逐项求导得到\eqref{n2:eq:euler-log-derivative}右端。
+\end{proof}
+
+以上两种 Euler 乘积以及 \(\zeta(s)\) 的特例亦见\cite[式~(27.4.1)--(27.4.3)]{DLMF-Euler-Products}。若只假设乘法性，单个局部因子就可能为零。取 \(a(1)=1,\ a(2)=-2\)，其余值均为零。乘积的一个因数为 \(1\) 时，乘法关系 \(a(mn)=a(m)a(n)\) 由 \(a(1)=1\) 可得。若两个互素因数都大于 \(1\)，它们的积大于 \(2\)，而且至少有一个因数不等于 \(2\)，所以等式两边都是零。这个乘法函数的 Dirichlet 级数是 \(F(s)=1-2^{1-s}\)，在 \(s=1\) 为零。
+
+\ProseParagraphBreak
+
+取完全乘法函数 \(a=\mathbf 1\)，则在 \(\operatorname{Re}s>1\) 有 \(-\zeta'(s)/\zeta(s)=\sum_{n\ge1}\Lambda(n)n^{-s}\)。左端是全纯函数的对数导数取负，右端只在素数幂处有项。例如 \(8^{-s}\) 的系数为 \(\log 2\)，而 \(12^{-s}\) 的系数为零。若只想加到 \(x\)，就得让 \(8^{-s}\) 这样的项仅在 \(8\le x\) 时进入答案。\hyperref[n2:sec:0204]{下一节}将给每项乘上 \(x^s/s\)，再沿竖直线积分。结果取决于 \(x/n\) 是大于、等于还是小于 \(1\)，整数端点处还须补回半项。

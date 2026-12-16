@@ -1,0 +1,125 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 29.3 Iwasawa 扭模
+
+\section{Iwasawa 扭模}
+\label{n3:sec:2903}
+
+在离散赋值环上，可以用 Smith 标准形分解有限生成扭模。对于 \(\Lambda=\mathcal O[[T]]\)，先在一个高度一素理想处局部化，就能用同样的办法求出该处的初等因子。把不同位置的计算合在一起时，还须处理有限的误差。例如 \(\varpi\) 与 \(T\) 没有公共素因子，却都属于极大理想 \((\varpi,T)\)，所以中国剩余定理不能直接把 \(\Lambda/(\varpi T)\) 分成两个商环的直积。
+
+\subsection{高度一处的初等因子}
+\label{n3:subsec:2903:01}
+
+沿用前节的记号，\(\mathcal O\) 是一个 \(p\) 进数域的整数环，\(\varpi\) 是统一化元，\(k=\mathcal O/(\varpi)\)，\(\mathfrak m=(\varpi,T)\)。本节考虑有限生成的 \(\Lambda\)-模 \(M\)。若每个元素都被某个非零环元消去，就称 \(M\) 是\term[niumo]{扭模}[torsion module]。以下设 \(M\) 为扭模，取它的一组有限生成元，把各自的非零消去元相乘，便得到一个非零的 \(a\in\Lambda\) 使 \(aM=0\)。
+
+\ProseParagraphBreak
+
+由\cref{n3:prop:iwasawa-primes}，每个高度一素理想都可写作 \(\mathfrak q=(h)\)，其中 \(h\) 可取 \(\varpi\) 或一个不可约 Weierstrass 多项式。若 \(h\nmid a\)，则 \(a\) 在 \(\Lambda_{\mathfrak q}\) 中可逆，故 \(M_{\mathfrak q}=0\)。因此只有有限多个高度一素理想需要考虑。固定其中之一，在离散赋值环 \(R=\Lambda_{\mathfrak q}\) 中，\(h\) 是统一化元。局部化后的模可写成
+\begin{equation}\label{n3:eq:iwasawa-local-elementary}
+      M_{\mathfrak q}\simeq\bigoplus_{i=1}^{r_h} R/(h^{a_{h,i}}),
+      \qquad a_{h,i}\ge1 .
+\end{equation}
+具体地，对 \(M_{\mathfrak q}\) 取有限关系矩阵。把一个非零且赋值最小的系数移到左上角，它整除矩阵中每个系数，所以通过行、列变换可以清去同行、同列的其余系数。对剩下的矩阵重复这个步骤，就得到对角关系矩阵。对角元为单位时相应的生成元消失；没有关系的自由生成元也不可能出现，因为 \(a\) 消去全模。其余对角元除去单位后正是式~\eqref{n3:eq:iwasawa-local-elementary}中的 \(h^{a_{h,i}}\)。
+
+\ProseParagraphBreak
+
+这些素元幂称为 \(M\) 在 \(\mathfrak q\) 处的\term[chudengyinzi]{初等因子}[elementary divisors]。要从模本身恢复其重数，令 \(\kappa(\mathfrak q)=R/hR\)。对 \(j\ge1\)，商
+\[
+             h^{j-1}M_{\mathfrak q}/h^jM_{\mathfrak q}
+\]
+在 \(\kappa(\mathfrak q)\) 上的维数等于满足 \(a_{h,i}\ge j\) 的指标个数。把相邻两层的维数相减，便得到指数正好为 \(j\) 的项数。因此，尽管选取的基和行、列变换不同，局部的指数及其重数都是唯一的。
+
+\subsection{伪同构}
+\label{n3:subsec:2903:02}
+
+设 \(C\) 是有限生成 \(\Lambda\)-模。若在每个高度至多一的素理想处局部化都得到零模，便称 \(C\) 是\term[weilingmo]{伪零模}[pseudo-null module]。高度零处的条件等价于 \(C\) 是扭模。若一个同态的核与余核都是伪零模，就称该同态是\term[weitonggou]{伪同构}[pseudo-isomorphism]。局部化保持正合，故这等价于该同态在高度至多一的每一处都诱导同构。
+
+\begin{lemma}\label{n3:lem:iwasawa-pseudonull-finite}
+ 对 \(\Lambda=\mathcal O[[T]]\) 上的有限生成模 \(C\)，伪零等价于其加法群有限。所以在这个环上，一个同态是伪同构当且仅当其核与余核都有限。
+\end{lemma}
+\begin{proof}
+ 零模的断言显然。若非零的 \(C\) 是伪零模，因 \(\Lambda\) 是二维局部环，它的支集只含 \(\mathfrak m\)。有限生成性给出 \(\operatorname{Supp}(C)=V(\operatorname{Ann}(C))\)，故 \(\sqrt{\operatorname{Ann}(C)}=\mathfrak m\)。特别地，某个 \(\varpi^a\) 和某个 \(T^b\) 都消去 \(C\)。商环 \(\Lambda/(\varpi^a,T^b)\) 中每个元素都由一个次数小于 \(b\)、系数在有限环 \(\mathcal O/(\varpi^a)\) 中的多项式表示。\(C\) 在此有限环上有限生成，于是本身也有限。
+
+ 反过来，若 \(C\) 有限，递减列 \(\mathfrak m^n C\) 终会稳定。对稳定的子模用 Nakayama 引理可知，该子模等于零。于是 \(\mathfrak m^n C=0\) 对某个 \(n\) 成立。在任何 \(\mathfrak q\ne\mathfrak m\) 处，取 \(b\in\mathfrak m\setminus\mathfrak q\)，则 \(b^n\) 既消去 \(C\)，又在 \(\Lambda_{\mathfrak q}\) 中可逆。所以 \(C_{\mathfrak q}=0\)。
+\end{proof}
+
+\subsection{特征理想}
+\label{n3:subsec:2903:03}
+
+设 \(M\) 是有限生成扭模。在 \(\mathfrak q=(h)\) 处，记它的局部长度为 \(\ell_{\Lambda_{\mathfrak q}}(M_{\mathfrak q})\)。模 \(R/(h^a)\) 按 \(h\) 的幂过滤，有 \(a\) 个长度一的商，故式~\eqref{n3:eq:iwasawa-local-elementary}给出的长度为 \(\sum_i a_{h,i}\)。定义 \(M\) 的\term[tezhenglixiang]{特征理想}[characteristic ideal]为
+\[
+    \operatorname{char}_{\Lambda}(M)
+       =\prod_{\operatorname{ht}\mathfrak q=1}
+                    \mathfrak q^{\,\ell_{\Lambda_{\mathfrak q}}(M_{\mathfrak q})}.
+\]
+\symidx{\(\operatorname{char}_{\Lambda}(M)\)：有限生成扭模的特征理想}只有有限多个指数非零，各个 \(\mathfrak q\) 又都是主理想，因此乘积仍是主理想。空乘积取 \(\Lambda\)。伪同构在这些局部环上全是同构，故保持特征理想。
+
+\ProseParagraphBreak
+
+若 \(0\to M_1\to M_2\to M_3\to0\) 是有限生成扭模的短正合列，在每个高度一处局部化，有限长度模的长度相加。这就证明了
+\begin{equation}\label{n3:eq:iwasawa-characteristic-product}
+    \operatorname{char}_{\Lambda}(M_2)
+       =\operatorname{char}_{\Lambda}(M_1)\operatorname{char}_{\Lambda}(M_3).
+\end{equation}
+例如 \(\Lambda/(T^2)\) 与 \((\Lambda/(T))^2\) 的特征理想都是 \((T^2)\)，但局部化到 \((T)\) 后，\(T\) 消去第二个模，在第一个模上却不消去一的像。因而两者之间没有伪同构。特征理想只取每个素元处的指数之和，分别为 \((2)\) 与 \((1,1)\) 的两组局部指数在求和时失去了区别。
+
+\subsection{Iwasawa 不变量}
+\label{n3:subsec:2903:04}
+
+对每个不可约 Weierstrass 多项式 \(f\)，取 \(b_f=\ell_{\Lambda_{(f)}}(M_{(f)})\)。在 \(\varpi\) 处另取 \(\mu(M)=\ell_{\Lambda_{(\varpi)}}(M_{(\varpi)})\)。将各多项式因子合并为 \(P_M=\prod_f f^{b_f}\)，则
+\[
+   \operatorname{char}_\Lambda(M)=(\varpi^{\mu(M)}P_M(T)),\qquad
+   \lambda(M)=\deg P_M=\sum_f b_f\deg f .
+\]
+空乘积 \(P_M=1\) 的次数取零。这两个非负整数称为 \(M\) 的\term[Iwasawabubianliang]{Iwasawa 不变量}[Iwasawa invariants]。\symidx{\(\mu(M),\lambda(M)\)：单变量 Iwasawa 扭模的两个不变量}由式~\eqref{n3:eq:iwasawa-characteristic-product}，二者都在短正合列中相加。这一约定与\cite[定义~2.4.1、引理~2.4.2]{Sharifi-Iwasawa}一致。
+
+\ProseParagraphBreak
+
+若换用另一个拓扑生成元 \(\gamma^u\)，其中 \(u\in\mathbb Z_p^\times\)，群代数坐标的代换为 \(T\mapsto(1+T)^u-1\)。这个自同构保持理想 \((\varpi)\)，所以 \(\mu\) 不变。从特征理想的任一生成元中除去 \(\varpi^{\mu}\) 后再模 \(\varpi\) 约化，所得级数就是 \(T^{\lambda}\) 乘一个单位，因为每个 \(f\) 模 \(\varpi\) 的约化是 \(T^{\deg f}\)。代换后的 \((1+T)^u-1\) 在 \(k[[T]]\) 中的一次项系数为 \(\bar u\ne0\)，故它在零点的阶为一。这样代换也保持 \(\lambda\)。
+
+\ProseParagraphBreak
+
+这里的 \(\mu\) 以 \(\varpi\) 的指数计数。例如 \(M=\Lambda/(\varpi^2(T^2+\varpi))\) 满足 \(\mu(M)=2,\ \lambda(M)=2\)，因为 \(T^2+\varpi\) 是二次 Weierstrass 多项式，且不能被 \(\varpi\) 整除。以后若计算有限 \(\mathcal O\)-模 \(D\) 的阶，应另取其 \(\mathcal O\)-长度。每个长度一的商同构于 \(k\)，故当 \(\#k=p^{f_0}\) 时有 \(\log_p\#D=f_0\,\ell_{\mathcal O}(D)\)。对类群所用的 \(\mathcal O=\mathbb Z_p\)，这个换算因子为一。
+
+\subsection{有限子模}
+\label{n3:subsec:2903:05}
+
+在 \(M\) 中，把所有被某个 \(\mathfrak m^s\) 消去的元素放在一起。子模 \(M[\mathfrak m^s]=\{x:\mathfrak m^s x=0\}\) 随 \(s\) 增大而递增。由 Noether 性，这列子模终会稳定。稳定值被某个 \(\mathfrak m^s\) 消去，由\cref{n3:lem:iwasawa-pseudonull-finite}的证明，它是有限模；同一引理表明它包含 \(M\) 的所有有限子模。因此它是 \(M\) 的最大有限子模。除去它不改变任何高度一处的局部化。
+
+\begin{example}\label{n3:exm:iwasawa-gluing-error}
+ 对角映射把 \(z\bmod\varpi T\) 送到 \((z\bmod\varpi,z\bmod T)\)。由 \((\varpi)\cap(T)=(\varpi T)\)，此映射是单射。其像由模 \((\varpi,T)\) 的剩余类相同的数对组成。事实上，若两个代表 \(x,y\) 满足 \(x-y=\varpi a+Tb\)，取 \(z=x-\varpi a=y+Tb\) 即可。因此有正合列
+ \[
+    0\longrightarrow\Lambda/(\varpi T)
+      \longrightarrow \Lambda/(\varpi)\oplus\Lambda/(T)
+      \longrightarrow k\longrightarrow0 ,
+ \]
+ 其中最后一个映射取两个剩余类之差。前两个非零模各有 \(\mu=\lambda=1\)，右端的 \(k\) 在任一高度一素理想处都消失。但这两个模不同构：分别模 \(\mathfrak m\) 后，所得 \(k\)-向量空间的维数是一和二。
+\end{example}
+
+\subsection{单变量结构定理}
+\label{n3:subsec:2903:06}
+
+令 \(E\) 是式~\eqref{n3:eq:iwasawa-local-elementary}中所有局部初等因子对应的循环 \(\Lambda\)-模的直和。也就是说，局部出现一项 \(R/(h^a)\)，便在 \(E\) 中放一项 \(\Lambda/(h^a)\)。如何把这些分别在不同局部环中选出的生成元一起送入 \(M\)？
+
+\begin{theorem}[单变量扭模的结构定理]\label{n3:thm:iwasawa-torsion-structure}\termidx[danbianliangniumojiegoudingli]{单变量扭模的结构定理}\foreignidx{structure theorem for torsion Iwasawa modules}
+ 设 \(\mathcal O\) 是 \(p\) 进数域的整数环，\(\Lambda=\mathcal O[[T]]\)，\(M\) 是有限生成扭 \(\Lambda\)-模。由各高度一处的初等因子组成的模
+ \[
+              E=\bigoplus_h\ \bigoplus_{i=1}^{r_h}
+                       \Lambda/(h^{a_{h,i}})
+ \]
+ 可以嵌入 \(M\)，且余核有限；反方向也有一个伪同构 \(M\to E\)。这里 \(h\) 取统一化元或不可约 Weierstrass 多项式。固定统一化元后，所有 \(h\) 及其所配的指数按重数计唯一，仅次序可变。
+\end{theorem}
+\begin{proof}
+ 固定 \(h\)，用局部直和分解在 \(M_{(h)}\) 中选一组循环生成元。对指数为 \(a\) 的一个生成元，写成 \(m/s\)，其中 \(m\in M,\ s\notin(h)\)。因为 \(h^a m/1=0\) 在局部化中成立，依局部化的定义，可再找 \(t\notin(h)\) 使 \(t h^a m=0\) 在 \(M\) 中成立。因此令 \(1\mapsto tm\) 就得到 \(\Lambda/(h^a)\to M\) 的同态。在 \((h)\) 处，其选定生成元的像是原来生成元 \(m/s\) 的 \(st\) 倍，而 \(st\) 是该局部环的单位。
+
+ 对每个循环因子都这样选取，再把各同态相加，得到 \(i:E\to M\)。在 \((h)\) 处，凡属其他素元的循环项都变成零，属 \(h\) 的各项则只把选好的局部生成元分别乘以单位。因此 \(i_{(h)}\) 是同构；在未出现的高度一素理想处，两边都是零。在零素理想处，两边也都为零。由\cref{n3:lem:iwasawa-pseudonull-finite}，\(i\) 的核与余核有限。
+
+ 还可证明 \(i\) 的核为零。对每个循环项，自然映射
+ \[
+            \Lambda/(h^a)\longrightarrow\Lambda_{(h)}/h^a\Lambda_{(h)}
+ \]
+ 都是单射：若某个 \(s\notin(h)\) 满足 \(h^a\mid sx\)，由唯一分解可知 \(h^a\mid x\)。因而 \(E\) 的任一非零元素至少在其一个非零坐标所对应的素理想处仍非零。核在各高度一处已都等于零，故 \(i\) 为单射。
+
+ 将 \(E\) 看作 \(M\) 的子模。有限模 \(M/E\) 被某个 \(\mathfrak m^c\) 消去。取 \(b\in\mathfrak m\)，使它不属于所出现的任何 \((h)\)。例如 \(T+\varpi^j\)（\(j\ge1\)）是两两不相伴的一次 Weierstrass 多项式，故其中只有有限多个可能落入这张有限表中的素理想。于是 \(b^c M\subset E\)。取乘法同态 \(M\to E,\ x\mapsto b^c x\)。在出现的每个 \((h)\) 处，它在 \(E_{(h)}=M_{(h)}\) 上乘以单位，是同构；其余高度一处仍是零模之间的同构。这给出反方向的伪同构。最后，若另取一组循环因子得到伪同构，在每个高度一处局部化后，指数的重数都可从本节最初的逐层维数恢复，故与原表相同。
+\end{proof}
+
+于是计算 \(\mu,\lambda\) 或任一高度一处的指数时，都可以换成显式的 \(E\)。例如对系数域 \(K=\operatorname{Frac}(\mathcal O)\)，将嵌入 \(E\subset M\) 与 \(K\) 在 \(\mathcal O\) 上作张量积，有限余核就消失了。\(\Lambda/(\varpi^a)\) 也变为零，而 \(\Lambda/(f^a)\) 由 Weierstrass 除法可知在 \(\mathcal O\) 上自由，秩为 \(a\deg f\)。因此 \(\dim_K(M\otimes_{\mathcal O}K)=\lambda(M)\)。至于有限商的阶，哪怕核与余核都有限，也须跟踪它们在各层留下的因子。\hyperref[n3:sec:2904]{下一节}将在理想类群的范数系统中计算这些阶。上述结构定理及局部不变量也见\cite[引理~2.2.12、定理~2.2.13、定义~2.4.1]{Sharifi-Iwasawa}。

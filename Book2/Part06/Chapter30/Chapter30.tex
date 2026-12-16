@@ -1,0 +1,135 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2502 至 2536 行。
+
+\chapter{Rankin–Selberg \texorpdfstring{\(L\)}{L} 函数}
+\label{n2:ch:30}
+\BookChapterNumber{n2:ch:30}
+
+\begin{chapterabstract}
+ 两个酉尖点表示在几乎所有位置的分量都同构，这能否决定其余位置？把一个尖点形式与另一个的复共轭相乘，再乘以抵消中心特征的 Eisenstein 级数，就能在模中心的自守商上积分。对 Eisenstein 级数作 Poisson 求和，可以算出积分在 \(s=1\) 的留数。另一方面，沿幺幂子群展开并选用纯张量，积分就分解为局部积分的乘积。改变向量和测试函数，可以从这族积分中确定 Rankin--Selberg \(L\) 函数。比较自配对和交叉配对的极点，便能证明强重数一。在经典情形，留数还给出 Fourier 系数二阶矩的主项。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 把模曲面上的积分展开到条带，在绝对收敛域内求出对角 Fourier 系数的 Mellin 变换。
+ \item 从两个球 Whittaker 函数算出四次局部因子，说明换用分歧处的测试函数会怎样改变积分。
+ \item 由二维 Poisson 求和计算层一 Eisenstein 级数的留数，追踪对偶积分中的中心特征与函数方程。
+ \item 比较自配对与交叉配对的极点，证明强重数一，并由 Petersson 范数计算同权尖点形式的系数平均。
+ \end{itemize}
+\end{learninggoals}
+
+设两个归一化新形式同权 \(k\ge2\)，且在除有限多个素数外有相同的 Hecke 多项式。\hyperref[n2:ch:29]{上一章}已经说明，如果所有位置的局部分量都同构，就能得到同一个整体表示。只知道几乎所有好位置的数据，还能得到这个结论吗？
+
+\ProseParagraphBreak
+
+先看中心特征相同的两个尖点表示。若它们不同构，从中各取一个向量，内积总是零。若它们同构，由整体重数一，它们在尖点空间中的像相同，可以取同一个非零向量，得到正的内积。将这个内积写成某个积分的留数，便能把表示是否同构的问题化为积分是否可能有极点的问题。
+
+\ProseParagraphBreak
+
+这里要考察一族积分。即使两个表示同构，选到相互正交的向量，留数也会消失。若中心特征不同，还须使被积函数在中心作用下不变。下面从这族积分中确定两份表示的 Rankin--Selberg \(L\) 函数，再比较它与自配对 \(L\) 函数在 \(s=1\) 处的极点。
+
+\ProseParagraphBreak
+
+先在层一看这份积分怎样构造。把第一个形式与第二个形式的共轭相乘，沿水平方向积分一个周期，便只留下同下标的 Fourier 系数乘积。沿高度作 Mellin 积分，则把这些乘积编成 Dirichlet 级数。为了将条带上的积分写成模群基本域上的积分，要把各块区域换回同一个基本域。换元以后出现的高度权重相加，正是 Eisenstein 级数。
+
+\input{Part06/Chapter30/Section3001}
+\input{Part06/Chapter30/Section3002}
+\input{Part06/Chapter30/Section3003}
+\input{Part06/Chapter30/Section3004}
+
+\begin{chaptersummary}
+ 沿幺幂子群展开后，两个形式的非零 Fourier 系数按同一频率配对。对纯张量，在几乎所有有限位置，标准球数据的局部积分都等于四次 Euler 因子。在例外位置则要让测试数据变化，才能确定 \(L\) 因子。对 Eisenstein 级数作 Poisson 求和，零向量项给出积分的极部。当中心特征相同时，积分在 \(s=1\) 处的留数是内积的常数倍。因而完成函数 \(\Lambda(s,\pi\times\widetilde\sigma)\) 在 \(1\) 有极点，当且仅当 \(\pi\simeq\sigma\)。各局部因子在 \(1\) 全纯且非零，故删去有限多个因子不改变极点阶数。对层一尖点形式，留数的精确值还给出归一化 Fourier 系数平方和的主项。\hyperref[n2:ch:31]{下一章}将固定 Fourier 系数的下标，在不同尖点形式之间求和。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:3001:square-lattice}
+ 在 \(z=i\) 处，用两平方和的表示数把 \(E(i,s)\) 写成 Riemann \(\zeta\) 函数和模四 Dirichlet \(L\) 函数的乘积之商。求 \(E(i,2)\)，并说明计算中哪一步区分了本原向量与任意非零向量。
+\end{exercise}
+\begin{solution}
+ 令 \(\chi_{-4}\) 为模四的非平凡特征。记 \(r_2(n)\) 为 \(a^2+b^2=n\) 的有序整数解数，计入符号。由第一卷式~(8.1) 的二平方和表示数公式（其中 \(\chi_4=\chi_{-4}\)），
+ \(r_2(n)=4\sum_{d\mid n}\chi_{-4}(d)\)。逐素数核验这个写法时，除去前面的 \(4\)，在 \(2^e\) 处因子为一，在 \(p^e,\ p\equiv1\bmod4\) 处为 \(e+1\)，而在 \(p\equiv3\bmod4\) 处为 \(1-1+\cdots+(-1)^e\)。
+ 因 \(z=i\) 时格为正方格，在 \(\Re s>1\) 有
+ \[
+ 2\zeta(2s)E(i,s)=\sum_{n\ge1}\frac{r_2(n)}{n^s}
+      =4\zeta(s)L(s,\chi_{-4}).
+ \]
+ \(E(i,s)\) 将一对相反的本原向量只计一次，所以乘 \(2\) 后才计入两种符号。再乘 \(\zeta(2s)\)，是因为每个非零整向量都唯一写成本原向量的正整数倍，而倍乘 \(m\) 使这一项的权乘上 \(m^{-2s}\)。最后以 \(\zeta(2)=\pi^2/6,\ \zeta(4)=\pi^4/90\) 代入，得到 \(E(i,2)=30L(2,\chi_{-4})/\pi^2\)，其中 \(L(2,\chi_{-4})=1-3^{-2}+5^{-2}-7^{-2}+\cdots\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3001:window}
+ 设 \(Y>1\)，把 Eisenstein 级数中每项的高度幂换成示性函数 \(\mathbf1_{[Y,2Y]}(\Im(\gamma z))\)，记所得和为 \(E_Y(z)\)。算出它在模曲面上的积分，并求在面积归一为一的模曲面上随机取点、其标准代表的高度位于 \([Y,2Y]\) 的概率。
+\end{exercise}
+\begin{solution}
+ 各项非负，可展开到宽一的条带，得到
+ \(\int_{\Gamma\backslash\mathbb H}E_Y\,\mathrm d\mu
+ =\int_0^1\int_Y^{2Y}\mathrm dy\,\mathrm dx/y^2=1/(2Y)\)。
+ 还需检查这个积分确实只把每个所求的点计一次。在标准基本域内，对每个本原底行 \((c,d)\) 有 \(|cz+d|\ge1\)，故 \(\Im(\gamma z)\le y\)。这是基本域的最高点性质，也可由 \(|x|\le1/2,\ |z|\ge1\) 直接检验：若 \(|c|\ge2\) 用 \(|c|y\ge\sqrt3\)，若 \(|c|=1\) 用 \(|z+m|\ge |z|\)（\(m\in\mathbb Z\)）。所以 \(y<Y\) 时没有一项被计入。若 \(y\ge Y\) 且 \(c\ne0\)，又有 \(\Im(\gamma z)\le 1/(c^2y)<1\)。这时只有 \(c=0\) 的恒等陪集能贡献。因而 \(E_Y\) 在基本域内就是这段高度的示性函数。再除以基本域面积 \(\pi/3\)，便得概率 \(3/(2\pi Y)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3002:unitary}
+ 在一个有限位置取参数为 \(\{1,i\}\) 的酉球主系列，并与自己的对偶配对。以 \(X=q^{-s}\) 为变量，分别求四次局部因子和同下标系数的局部级数，再用前两个正次项核对答案。
+\end{exercise}
+\begin{solution}
+ 对偶参数为 \(\{1,-i\}\)，四个两两乘积为 \(1,1,i,-i\)。故局部因子为
+ \(\bigl[(1-X)^2(1+X^2)\bigr]^{-1}=1+2X+2X^2+O(X^3)\)。
+ 自配对使中心特征相消，按\cref{n2:prop:3002:spherical}，同下标系数的局部级数还要乘 \(1-X^2\)，得到 \(\dfrac{1+X}{(1-X)(1+X^2)}=1+2X+X^2+O(X^3)\)。直接从 Hecke 递推核对，第一个局部系数是 \(1+i\)，第二个是 \(1+i+i^2=i\)，两者模平方分别是 \(2\) 和 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3002:primitive}
+ 在有限位置 \(v\) 沿用式~\eqref{n2:eq:3002:local} 的记号，令 \(\Phi_0=\mathbf1_{\mathcal O_v^2}\)、\(\Phi_1=\mathbf1_{\varpi_v\mathcal O_v^2}\)。两份局部向量任意固定。证明将 \(\Phi_0\) 换成 \(\Phi_1\)，局部积分乘以 \(\eta_v(\varpi_v)q_v^{-2s}\)。在无分歧球计算中，改用本原行向量的示性函数后，积分中消去了哪个因子？
+\end{exercise}
+\begin{solution}
+ 写 \(g=\varpi_v I_2 h\)。商 \(N(F_v)\backslash G(F_v)\) 的测度对这个中心平移不变；
+ \(\Phi_1(e_2g)=\Phi_0(e_2h)\)，两个 Whittaker 函数的乘积从中心平移得到 \(\eta_v(\varpi_v)\)，行列式的模则乘 \(q_v^{-2}\)。在绝对收敛域换元即得所求等式，随后可用亚纯延拓。一个整行向量本原，当且仅当两个坐标并非都属于 \(\varpi_v\mathcal O_v\)，故其示性函数是 \(\Phi_0-\Phi_1\)。在\cref{n2:prop:3002:spherical}的无分歧归一化下，所得积分等于
+ \[
+ (1-\eta_v(\varpi_v)q_v^{-2s})L_v(s,\pi_v\times\widetilde\sigma_v).
+ \]
+ 原球积分中对非负中心赋值求和所产生的几何级数由此消去，剩下两个局部系数按同一非负下标配对的级数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3003:zero}
+ 取 \(F=\mathbb Q\)，在 \(\mathbb R^2\) 上取 \(\Phi_\infty(x)=|x|^2e^{-\pi|x|^2}\)，在每个有限素数处取 \(\mathbf1_{\mathbb Z_p^2}\)，整体中心特征参数 \(\eta\) 平凡。计算 \(\Phi(0)\) 与 \(\Phi^+(0)\)，并求式~\eqref{n2:eq:3003:polar} 的 Eisenstein 核在哪一点还保留极点。对偶核的情形如何？
+\end{exercise}
+\begin{solution}
+ 实因子在原点为零，故 \(\Phi(0)=0\)。实处的积分按极坐标计算为
+ \(2\pi\int_0^\infty r^3 e^{-\pi r^2}\,\mathrm dr=1/\pi\)；各有限处 \(\mathbb Z_p^2\) 的自对偶体积为一，故 \(\Phi^+(0)=1/\pi\)。于是 \(s=0\) 的极部消失，\(s=1\) 的留数为 \(c_{\mathbb Q}/\pi\)。对偶核使用 \(\Phi^+\)，其在零点的值为 \(1/\pi\)，其 Fourier 变换在零点的值则为 \(\Phi(0)=0\)。因此对偶核的极点在 \(s=0\)，留数为 \(-c_{\mathbb Q}/\pi\)，与 \(s\mapsto1-s\) 的反射相符。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3004:twist}
+ 令 \(\pi_\Delta\) 为 \(\Delta\) 的尖点表示，用模四非平凡特征 \(\chi_{-4}\) 扭曲它。证明有无穷多个 \(p\equiv3\bmod4\) 的素数满足 \(\tau(p)\ne0\)。已知 \(\tau(3)=252\)。
+\end{exercise}
+\begin{solution}
+ 用相应的二次 idèle 类特征与 \(\det\) 的复合作扭曲，仍得酉尖点表示，因为幺幂矩阵的行列式为一，常数项在扭曲后仍为零。在每个奇素数处两者都有球向量；扭曲使两个球参数各乘 \(\chi_{-4}(p)\)。因其平方为一，两个球参数的积不变，和则乘 \(\chi_{-4}(p)\)。在 \(p\equiv1\bmod4\) 时两分量相同；在 \(p\equiv3\bmod4\) 时恰在 \(\tau(p)=0\) 的情形相同，因为球参数之和为 \(p^{-11/2}\tau(p)\)。若题中所求素数只有有限多个，两份表示就几乎处处同构。强重数一使它们处处同构，但在 \(p=3\) 处参数之和互为相反数且非零，矛盾。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3004:odd}
+ 只对奇数求和时，\(\Delta\) 的二阶矩满足怎样的渐近公式？将主项系数写成 \(R_\Delta\) 的有理数倍，其中 \(R_\Delta\) 如式~\eqref{n2:eq:3004:mean}。
+\end{exercise}
+\begin{solution}
+ 写 \(X=2^{-s}\)，记 \(2\) 处的参数为 \(\alpha,\beta\)，则 \(\alpha\beta=1\)，
+ \((\alpha+\beta)^2=|\lambda_\Delta(2)|^2=24^2/2^{11}=9/32\)。设 \(D_2(X)\) 是同下标配对的局部级数。四个自配对参数为 \(1,1,\alpha/\beta,\beta/\alpha\)，因而
+ \[
+ D_2(X)=\frac{1-X^2}{(1-X)^2(1-(\alpha/\beta+\beta/\alpha)X+X^2)} ,
+ \qquad \alpha/\beta+\beta/\alpha=9/32-2=-55/32 .
+ \]
+ 在 \(s=1\) 时代入 \(X=1/2\)，得到 \(D_2(1/2)=(3/4)/(135/256)=64/45\)。由于系数乘法性，只对奇数求和的 Dirichlet 级数是 \(D_{\Delta,\Delta}(s)/D_2(2^{-s})\)。由于 \(D_2(X)^{-1}\) 的分母 \(1-X^2\) 在 \(|X|\le1/2\) 上不为零，这个倒数在 \(\Re s\ge1\) 的每一点附近全纯。于是新级数在 \(1\) 处留数为 \(45R_\Delta/64\)，减去极部后整条边界仍然连续。再用非负系数的 Tauber 定理即得
+ \[
+ \sum_{\substack{n\le x\\2\nmid n}}\frac{|\tau(n)|^2}{n^{11}}
+       =\frac{45}{64}R_\Delta x+o(x).
+ \]
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:3004:oscillation}
+ 设 \(f\ne0\) 是层一的全纯尖点形式，固定 \(u\in\mathbb R\setminus\{0\}\)。用平方系数的平均式计算
+ \(\sum_{n\le X}|\lambda_f(n)|^2 n^{iu}\) 的主项，并说明相应 Dirichlet 级数在 \(\Re s=1\) 上的极点位于何处。
+\end{optionalexercise}
+\begin{solution}
+ 记 \(A(t)=\sum_{n\le t}|\lambda_f(n)|^2=R_ft+o(t)\)。按 \(t^{iu}\) 作分部求和，有
+ \[
+ \sum_{n\le X}|\lambda_f(n)|^2 n^{iu}
+ =X^{iu}A(X)-iu\int_1^X A(t)t^{iu-1}\,\mathrm dt
+ =\frac{R_f}{1+iu}\,X^{1+iu}+o(X).
+ \]
+ 给定 \(\varepsilon>0\)，取 \(T\) 使 \(t\ge T\) 时 \(|A(t)-R_ft|\le\varepsilon t\)。在 \([1,T]\) 上误差的积分有界，在 \([T,X]\) 上误差对原式的贡献至多为 \(|u|\varepsilon X\)。主项从下限产生的常数可并入 \(o(X)\)。加权级数是 \(D_{f,f}(s-iu)\)，故极点移到了 \(1+iu\)，留数仍为 \(R_f\)。加权和除以 \(X\) 后的主项含 \(e^{iu\log X}\)，这也解释了为什么它没有常数极限。
+\end{solution}

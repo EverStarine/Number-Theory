@@ -1,0 +1,116 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第28章*　\(p\) 进模形式
+
+\OptionalChapter{\texorpdfstring{\(p\)}{\detokenize{p}} 进模形式}{n3:ch:28}
+\BookChapterNumber{n3:ch:28}
+
+\begin{chapterabstract}
+两个权相差很大的模形式，其 Fourier 展开也可能逐项满足同一个高次素数幂的同余。用 \(p\) 进单位群的连续特征代替整数权，便可问这些系数怎样随权变化。Hida 家族在普通部分给出解析变化的本征值。要研究正斜率，先在普通区域的严格邻域上取过收敛形式，再用紧算子 \(U_p\) 的 Fredholm 行列式得到谱曲线。把其他 Hecke 本征值也记录下来，就得到特征曲线。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 用单位群的连续特征给出权圆盘的坐标，判断整数权在哪种意义下稠密。
+ \item 构造普通投影，按权与有限阶特征读出 Hida 家族在算术点的经典专门化。
+ \item 从半径的改善说明 \(U_p\) 的紧性，按权、层及斜率检验 Coleman 经典性定理的假设。
+ \item 从 Fredholm 行列式的局部因子找出有限射影模，并在该模上区分不同的 Hecke 本征系统。
+\end{itemize}
+\end{learninggoals}
+
+在层十一的权二新形式中，第五个 Fourier 系数是 \(1\)。把这个形式升到层五十五，可以选用两个不同的 \(U_5\) 本征值。它们是 \(X^2-X+5\) 的根：模五后两根分别是 \(0\) 和 \(1\)，所以其中恰有一个五进单位。选单位根所得的形式称为普通形式。
+
+\ProseParagraphBreak
+
+如果把权二改成权六，能否找到一个仍然普通、且与原形式出自同一个解析族的本征形式？要回答这个问题，先得说明怎样比较两个权的系数。我们固定素数五和尖点展开的参数 \(q\)。两个形式的展开模 \(5^m\) 同余，是指每个 \(q^n\) 的系数都模 \(5^m\) 同余。是否形成解析族，则要看这些系数能否由权的解析函数给出。
+
+\ProseParagraphBreak
+
+尖点的 Fourier 展开见第二卷第~24.3.2~小节，Hecke 算子对这些系数的作用见第二卷式~(25.3)。可以先在\secref{n3:sec:2802}算层十一的普通稳定化，再读\secref{n3:sec:2803}，看正斜率的形式怎样延拓，以及哪些延拓能得到经典形式。\secref{n3:sec:2402}中的仿射刚性空间和圆盘函数将在证明紧性时用到。
+
+\input{Part06/Chapter28/Section2801}
+\input{Part06/Chapter28/Section2802}
+\input{Part06/Chapter28/Section2803}
+\input{Part06/Chapter28/Section2804}
+
+\begin{chaptersummary}
+整数权 \(k\) 在 \(p\) 进单位上作用为 \(x\mapsto x^k\)。固定其在单位根群上的限制后，一个权由它在主单位群的拓扑生成元上的值确定，因而可用圆盘坐标描述。普通投影保留 \(U_p\) 的单位本征值所对应的广义本征空间，Hida 的控制定理说明怎样在算术权处从大 Hecke 代数取回经典普通部分。若还想保留正斜率，可在更大的邻域上定义过收敛形式，用 Fredholm 行列式的一组根选出有限射影模。其余 Hecke 算子在这个模上的共同本征值，区分了权与斜率相同的本征系统。\hyperref[n3:part:07]{下一编}还会用到主单位群的完备群代数，在那里它作用于分圆塔中相容的理想类。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:weight-generator-change}
+ 在奇素数 \(p\) 的一个权分量上取 \(\gamma=1+p\)，再取 \(u\in\mathbb Z_p^\times\)。证明 \(\gamma^u\) 也可用作拓扑生成元，并写出两种权坐标间的变换。若把 \(u\) 换成 \(p\)，说明新坐标会遗漏哪些区别。
+\end{exercise}
+\begin{solution}
+ 在 \(\mathbb Z_p\to1+p\mathbb Z_p,\ z\mapsto\gamma^z\) 的同构下，改取 \(\gamma^u\) 相当于对 \(z\) 乘以单位 \(u\)，故仍生成整个群。设 \(T=\kappa(\gamma)-1\)，则
+ \[
+            T'=(1+T)^u-1,\qquad T=(1+T')^{1/u}-1.
+ \]
+ 两个二项级数的系数都在 \(\mathbb Z_p\) 中，在各自的开单位圆盘收敛。对 \(|T|<1\)，第一式的线性项为 \(uT\)，其余项的绝对值严格小于 \(|T|\)，故 \(|T'|=|T|\)。若 \(u=p\)，新生成元只生成指数 \(p\) 的子群。在原特征上乘以任何在 \(\gamma\) 处取值为 \(p\) 次单位根、在有限分量上平凡的特征，都不改变 \(\kappa(\gamma^p)\)。在 \(\mathbb C_p\) 上，坐标 \(T'=0\) 就有 \(T=\zeta-1\)（\(\zeta^p=1\)）这 \(p\) 个原像。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:delta-coefficient-norm}
+ 令 \(\Delta=q\prod_{n\ge1}(1-q^n)^{24}\)。将 \(\Delta^{p^r}\) 看作经典整模形式。证明它的每一个固定 Fourier 系数都最终等于零，而这列形式在展开系数的一致范数下甚至不是 Cauchy 列。
+\end{exercise}
+\begin{solution}
+ \(\Delta^{p^r}\) 的首项是 \(q^{p^r}\)，系数为一。给定下标 \(n\)，只要 \(p^r>n\)，该项的系数便是零。另一方面，对任意 \(s>r\)，比较两展开在下标 \(p^r\) 的系数，差恰等于一。其余系数也都是整数，故两个展开之差的一致范数恰为一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:ordinary-projection-topology}
+ 对每个 \(j\ge1\)，令 \(P\) 在 \(\mathbb Z_p^j\) 上循环置换标准基。取这些块的 \(c_0\) 直和，即各块向量的范数趋于零，并以各块范数的上确界作范数。证明 \(P^{m!}v\to v\) 对每个 \(v\) 成立，但 \(P^{m!}\) 不按算子范数趋于恒等。
+\end{exercise}
+\begin{solution}
+ 在前 \(J\) 块中，置换的阶分别整除 \(1,2,\ldots,J\)，故 \(m\ge J\) 时 \(P^{m!}\) 在这些块上为恒等。给定 \(v\) 和 \(\epsilon>0\)，选 \(J\) 使后面各块中 \(v\) 的范数都小于 \(\epsilon\)，且上确界也小于 \(\epsilon\)。由于置换等距，非 Archimedes 三角不等式给出 \(\|P^{m!}v-v\|<\epsilon\)。但是固定 \(m\) 后，在维数为 \(m!+1\) 的块中取第一个基向量，\(P^{m!}\) 将它移到另一个坐标，差的范数为一。结合上界一，得 \(\|P^{m!}-1\|=1\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:delta-two-positive-slopes}
+ 取 \(p=5\)，把层一的 \(\Delta\) 拉回到驯层 \(\Gamma_1(7)\)。由乘积展开算出 \(a_5(\Delta)\)，求两种五稳定化的斜率，判断其中是否有普通形式，并检验经典性定理的斜率条件。
+\end{exercise}
+\begin{solution}
+ 只需求 \(\prod_{n=1}^4(1-q^n)^{24}\) 的四次项。按 \(4\) 的分拆 \(1+1+1+1,\ 2+1+1,\ 2+2,\ 3+1,\ 4\) 收集贡献，得
+ \[
+          a_5=\binom{24}{4}-24\binom{24}{2}
+                    +\binom{24}{2}+24^2-24=4830 .
+ \]
+ 由第二卷式~(25.3) 的 Hecke 系数公式，得到 \(U_5\Delta=a_5\Delta-5^{11}\Delta(q^5)\) 和 \(U_5\Delta(q^5)=\Delta\)。因而两个本征值 \(\alpha,\beta\) 是 \(Y^2-4830Y+5^{11}\) 的根。其乘积赋值为十一，和的赋值为一。若二者赋值相等，就都等于 \(11/2\)，与和的赋值矛盾；二者赋值不同时，和的赋值取较小者。因此两斜率为一和十。对应的本征向量是 \(\Delta-\beta\Delta(q^5)\) 和 \(\Delta-\alpha\Delta(q^5)\)。例如对第一式应用 \(U_5\)，得到 \((a_5-\beta)\Delta-5^{11}\Delta(q^5)=\alpha(\Delta-\beta\Delta(q^5))\)。两个斜率都大于零，故无普通稳定化；又都小于 \(k-1=11\)，满足 Coleman 定理的斜率条件。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:compact-weighted-shift}
+ 在 \(c_0(\mathbb Q_p)\) 上取算子 \(Ve_n=p^n e_{n+1}\)（\(n\ge1\)）。证明 \(V\) 紧且单射，但没有非零本征值，并计算其 Fredholm 行列式。
+\end{exercise}
+\begin{solution}
+ 截去下标大于 \(m\) 的输入以后得到有限秩算子，误差范数为 \(p^{-(m+1)}\)，故 \(V\) 紧。第 \(n+1\) 个输出坐标为 \(p^n b_n\)，从 \(Vb=0\) 可依次得全部 \(b_n=0\)。若 \(Vb=\alpha b\) 且 \(\alpha\ne0\)，第一个输出坐标为零，故 \(b_1=0\)，以后逐个比较坐标又得 \(b_n=0\)。截在前 \(m\) 个坐标上的方阵严格下三角，其行列式 \(\det(1-XP_mV|_{P_m c_0})\) 为一。取极限仍为一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:fredholm-controlled-precision}
+ 在 \(c_0(\mathbb Q_p)\) 上设 \(Ue_i=p^ie_i\)（\(i\ge1\)）。写出 Fredholm 行列式的 \(X^n\) 系数的赋值。为了将该系数模 \(p^s\) 算准，证明只要截取前 \(m\ge n\) 项，且 \(m+1+n(n-1)/2\ge s\)，便已有足够精度。
+\end{exercise}
+\begin{solution}
+ 截断后行列式是 \(\prod_{i=1}^m(1-p^iX)\)。极限中的 \(X^n\) 系数是
+ \[
+             (-1)^n\sum_{1\le i_1<\cdots<i_n} p^{i_1+\cdots+i_n}.
+ \]
+ 对 \(n\ge1\)，最小指数为 \(1+\cdots+n=n(n+1)/2\)，仅由一组下标取得，故这一项不会抵消，系数赋值正是此数。只要一项在截断中遗漏，就有 \(i_n\ge m+1\)，前 \(n-1\) 个下标之和至少为 \(n(n-1)/2\)。因此每个遗漏项都被 \(p^s\) 整除，收敛的尾和也如此。常数项恒等于一。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:ramified-weight-family}
+ 令 \(A=\mathbb Q_p\langle t\rangle\)，取有限自由代数 \(B=A[y]/(y^2-t)\)，并在 \(B\) 上以乘法定义 \(U=1+py\)。计算 \(U\) 在基 \(1,y\) 下的 Fredholm 多项式，证明所有几何点的斜率都是零。在 \(t=0\) 附近能否按 \(t\) 的解析函数选出一支本征值？
+\end{exercise}
+\begin{solution}
+ 两个基向量的像分别为 \(1+py,\ pt+y\)，故
+ \[
+             \det(1-XU)=(1-X)^2-p^2tX^2.
+ \]
+ 在几何点 \(|t|\le1\) 处，本征值为 \(1\pm p\sqrt t\)，绝对值都等于一。若在零附近存在解析本征值 \(a(t)\)，则 \(b(t)=(a(t)-1)/p\) 满足 \(b(t)^2=t\)。比较 \(t=0\) 处的零点阶数，左边为偶数，右边为一，矛盾。在曲线 \(y^2=t\) 自身上，\(1+py\) 始终是解析函数。故即使斜率恒为零，有限地映到权圆盘的一支也未必能以原来的权坐标作局部参数。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:boundary-even-weights}
+ 在驯层一的二进偶权分量上，设 \(\varepsilon(-1)=1\)，\(\varepsilon(5)\) 为本原八次单位根，取 \(\kappa(x)=x^4\varepsilon(x)\)。计算 \(w=\kappa(5)-1\) 的赋值，并用边界圆环定理求斜率严格小于三的本征系统数（包括 Eisenstein 系统）。
+\end{exercise}
+\begin{solution}
+ 写 \(\zeta=\varepsilon(5)\)。因 \(\Phi_8(1)=2\) 且四个共轭根与一之差赋值相同，\(v_2(\zeta-1)=1/4\)。又 \(5^4-1=624=16\cdot39\)，所以在
+ \[
+                     w=(\zeta-1)+(5^4-1)\zeta
+ \]
+ 中第二项赋值为四，两项赋值不等，故 \(v_2(w)=1/4\)。于是 \(1/8<|w|_2<1\)，各斜率是 \(i/4\)，每个恰出现一次。严格小于三对应 \(i=0,\ldots,11\)，共有十二个本征系统。
+\end{solution}

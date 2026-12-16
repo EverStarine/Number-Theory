@@ -1,0 +1,175 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第4章　数域及其整数环
+% 纲要位置：数论计划纲要.md，第 243 行。
+% 纲要内容开始
+% > 初等整数论不再嵌入本章开头。三次算例先用直接整性与判别式方法；一般最大序算法在本卷第26章完整建立。
+% 纲要内容结束
+
+\chapter{数域及其整数环}
+\label{n1:ch:04}
+\BookChapterNumber{n1:ch:04}
+
+\begin{chapterabstract}
+	每个数域都可以由一个代数数生成。数域到复数域的嵌入由生成元的像确定，而这些像是生成元的最小多项式的各个根。对一个元素在各嵌入下的像求和、求积，可以分别算出它的迹和范数。若 \(n\) 次数域的生成元 \(\theta\) 满足首一整系数方程，幂基 \(1,\theta,\ldots,\theta^{n-1}\) 的整数线性组合构成一个序。这个序是否包含域中的全部代数整数？若幂基的判别式不被任何素数的平方整除，答案就是肯定的。若有素数的平方整除判别式，便须进一步检验。在二次域中，还可以用迹和范数直接求出整基。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 从表示方程列出数域的嵌入，并用分裂域的自同构描述这些嵌入及固定某一中间域的子群。
+		\item 用乘法矩阵或共轭值计算迹、范数和判别式，说明它们在扩域和换基时怎样变化。
+		\item 用系数、本原性及模素数约化判定多项式的不可约性，用结式检验重根。
+		\item 用迹配对限制整元的分母，证明整基存在，并用判别式和指数确定具体数域的整数环。
+	\end{itemize}
+\end{learninggoals}
+
+在\hyperref[n1:part:01]{第一编}中，为了把平方和写成乘积，我们在 \(\mathbb Q(i)\) 中选取了形如 \(a+bi\)（\(a,b\in\mathbb Z\)）的 Gauss 整数。到了 \(\mathbb Q(\sqrt5)\)，怎样判断哪些元素相当于原来的整数？先看有理数。每个整数 \(m\) 都满足首一整系数方程 \(X-m=0\)。反过来，若既约分数 \(a/b\)（\(b>0\)）满足 \(n\) 次首一整系数方程，把等式两边同乘 \(b^n\)，首项变为 \(a^n\)，其余各项都被 \(b\) 整除。因此 \(b\mid a^n\)，由 \(\gcd(a,b)=1\) 得 \(b=1\)。这就用首一整系数方程在有理数中识别出了全体整数。在数域中，把满足这类方程的元素称为代数整数。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q(\sqrt5)\) 中，\(a,b\) 都是整数时，\(a+b\sqrt5\) 满足 \((X-a)^2-5b^2=0\)，所以这些元素都是代数整数。现在试一下 \(a=b=1/2\)。此时两个坐标都不是整数，但这个元素满足
+\[
+	\omega=\frac{1+\sqrt5}{2},\qquad \omega^2-\omega-1=0.
+\]
+所以 \(\omega\) 也是代数整数。改用 \(1,\omega\) 后，因为 \(\sqrt5=2\omega-1\)，原来能用 \(1,\sqrt5\) 作整数线性组合写出的元素仍然可以写出。章末将证明，\(\mathbb Q(\sqrt5)\) 中的全部代数整数恰好是 \(1,\omega\) 的整数线性组合。
+
+\ProseParagraphBreak
+
+在\secref{n1:sec:0205}中，我们对有限域元素在 Frobenius 各次迭代下的像求和、求积，得到它的迹和范数。在二次数域中，元素 \(u\) 与它的共轭元 \(u'\) 的和是迹，积是范数。展开 \((X-u)(X-u')\)，就得到 \(u\) 满足的方程 \(X^2-\operatorname{Tr}(u)X+\operatorname{N}(u)=0\)。
+
+\ProseParagraphBreak
+
+在一般数域中，怎样用迹来限制代数整数的坐标？取数域 \(K\) 的一组由代数整数组成的有理基 \(b_1,\ldots,b_n\)，把待求的代数整数写成 \(\alpha=\sum_j x_j b_j\)。两边分别乘以 \(b_i\) 再取从 \(K\) 到 \(\mathbb Q\) 的迹，就得到关于 \(x_1,\ldots,x_n\) 的线性方程组
+\[
+	\sum_{j=1}^n\operatorname{Tr}(b_i b_j)x_j=\operatorname{Tr}(b_i\alpha)
+	\qquad(1\le i\le n).
+\]
+右端是整数，系数矩阵只取决于这组基。这个矩阵的行列式便是基的判别式。\secref{n1:sec:0404}将说明，怎样用这个非零整数给所有代数整数的坐标找出一个公分母。
+
+\input{Part02/Chapter04/Section0401}
+\input{Part02/Chapter04/Section0402}
+\input{Part02/Chapter04/Section0403}
+\input{Part02/Chapter04/Section0404}
+\input{Part02/Chapter04/Section0405}
+\input{Part02/Chapter04/Section0406}
+
+\begin{chaptersummary}
+	若数域由 \(\theta\) 生成，\(\theta\) 的最小多项式的每个根都对应一个复嵌入。要计算元素 \(a\) 的迹和范数，可以让各个嵌入分别作用到 \(a\) 上。所得各个像正是乘以 \(a\) 的线性算子的特征值，每个嵌入计一次，即使像相同也要重复计入。它们的和是迹，积是范数。对域塔 \(K\subseteq M\subseteq L\)，若 \(L/K\) 有限可分，把 \(L\) 的各个 \(K\)-嵌入按它们在 \(M\) 上的限制分组，再按组求和或求积，就得到迹和范数的塔式公式。
+
+	\ProseParagraphBreak
+
+	设 \(b_1,\ldots,b_n\) 是数域 \(K\) 中由代数整数组成的有理基，\(x\in\mathcal O_K\)。把 \(x\) 的展开式分别乘以 \(b_i\) 再取迹，就得到关于 \(x\) 的坐标的一组线性方程。各个 \(\operatorname{Tr}_{K/\mathbb Q}(xb_i)\) 都是整数，系数矩阵的行列式等于所选基的非零判别式。因此 \(x\) 的每个坐标约分后的分母都整除这个判别式。由此可以把整数环夹在两个满秩格之间，并证明它有一组整基。
+
+	\ProseParagraphBreak
+
+	序的判别式等于域判别式乘以该序在整数环中的指数的平方。若序的判别式不被任何素数的平方整除，指数只能是 \(1\)，因此这个序就是整数环。若 \(p^2\) 整除序 \(A\) 的判别式，可检验是否有某个 \(a\in A\) 使 \(a/p\) 是一个不属于 \(A\) 的代数整数。找到这样的元素，就能确认 \(p\) 整除指数。在二次域中，是否需要分母 \(2\) 可以直接由迹和范数的同余条件判定。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:primitive-sum-two-five}
+	令 \(\theta=\sqrt2+\sqrt5\)。从 \(\theta\) 恢复 \(\sqrt2,\sqrt5\)，求 \(\theta\) 在 \(\mathbb Q\) 上的最小多项式，并写出 \(\mathbb Q(\theta)\) 的所有复嵌入。哪些嵌入逐点固定 \(\mathbb Q(\theta^2)\)？
+\end{exercise}
+\begin{solution}
+	因为 \((\sqrt5-\sqrt2)\theta=3\)，所以 \(\sqrt5-\sqrt2=3/\theta\)。用这一等式和 \(\sqrt5+\sqrt2=\theta\) 相加、相减，得到 \(\sqrt5=(\theta+3/\theta)/2\) 及 \(\sqrt2=(\theta-3/\theta)/2\)。因此 \(\mathbb Q(\theta)=\mathbb Q(\sqrt2,\sqrt5)\)。若 \(\sqrt5=a+b\sqrt2\)，其中 \(a,b\in\mathbb Q\)，平方后比较 \(\sqrt2\) 的系数得 \(ab=0\)。若 \(b=0\)，就有 \(a^2=5\)；若 \(a=0\)，则 \(b^2=5/2\)。两个等式右边的素因子 \(5\) 的指数都是奇数，所以都不可能成立。故 \(\sqrt5\notin\mathbb Q(\sqrt2)\)，由扩张次数相乘可知 \([\mathbb Q(\theta):\mathbb Q]=4\)。
+
+	由 \(\theta^2=7+2\sqrt{10}\) 得 \((\theta^2-7)^2=40\)。展开后得到 \(\theta\) 满足的一个首一四次方程，故最小多项式为 \(X^4-14X^2+9\)。它的四个不同的根为 \(\pm\sqrt2\pm\sqrt5\)，两个符号各自独立。将 \(\theta\) 送到其中任一根，就得到一个实嵌入。要逐点固定 \(\mathbb Q(\theta^2)\)，只需固定 \(\theta^2\)，即保持乘积 \(\sqrt2\sqrt5\) 不变。因此只有恒等嵌入和同时改变两个平方根符号的嵌入满足要求。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cyclic-real-cubic}
+	证明 \(X^3-3X+1\) 的一个根已经生成它在 \(\mathbb Q\) 上的分裂域，求这个域的自同构群和实嵌入数。
+\end{exercise}
+\begin{solution}
+	记该多项式为 \(f\)。可能的有理根只有 \(1,-1\)，代入均非零，故三次式 \(f\) 不可约。由\eqref{n1:eq:depressed-cubic-discriminant}，其判别式为 \(-4(-3)^3-27=81\)。为三个根 \(r_1,r_2,r_3\) 选定次序，令 \(v=\prod_{i<j}(r_i-r_j)\)，则 \(v^2=81\)，所以 \(v=\pm9\) 属于 \(\mathbb Q\)。
+
+	根的奇置换使 \(v\) 变号，分裂域的每个自同构都固定 \(v\)，因而只能给出偶置换。由于三个根生成分裂域，自同构由根的置换唯一确定，故自同构群可看成交错群 \(A_3\) 的子群。由 \(f\) 的不可约性，三个根构成一个轨道，所以群的阶被 \(3\) 整除。又因 \(A_3\) 只有三个元素，自同构群就是 \(A_3\)，是三阶循环群。分裂域是 Galois 扩张，次数为 \(3\)，等于任一根的次数，所以任一根都生成分裂域。最后 \(f(-2), f(-1), f(0), f(1), f(2)\) 依次为 \(-1,3,1,-1,3\)，在 \((-2,-1),(0,1),(1,2)\) 内各有一根，故有三个实嵌入。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:relative-trace-biquadratic}
+	设 \(E=\mathbb Q(\sqrt3)\)，\(L=E(\sqrt2)\)，\(u=1+\sqrt3+\sqrt2\)。用基 \(1,\sqrt2\) 写出 \(L\) 上乘以 \(u\) 的 \(E\)-线性变换的矩阵，再求 \(u\) 对 \(\mathbb Q\) 的迹和范数。
+\end{exercise}
+\begin{solution}
+	若 \(\sqrt2=a+b\sqrt3\) 且 \(a,b\in\mathbb Q\)，则平方给出 \(ab=0\) 和 \(a^2+3b^2=2\)。由于 \(2\) 与 \(2/3\) 都不是有理数的平方，故 \([L:E]=2\)。记 \(c=1+\sqrt3\)。由 \(u\cdot1=c+\sqrt2\)、\(u\sqrt2=2+c\sqrt2\)，乘法矩阵及其两项不变量为
+	\[
+		M_u=\begin{pmatrix}c&2\\1&c\end{pmatrix},
+		\qquad \operatorname{Tr}_{L/E}(u)=2+2\sqrt3,\qquad
+		\operatorname{N}_{L/E}(u)=c^2-2=2+2\sqrt3.
+	\]
+	沿 \(E/\mathbb Q\) 再取迹和范数，分别得到 \(4\) 与 \((2+2\sqrt3)(2-2\sqrt3)=-8\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cyclotomic-five-reductions}
+	设 \(f=X^4+X^3+X^2+X+1\)。分别用平移和模 \(2\) 约化证明 \(f\) 在 \(\mathbb Q[X]\) 中不可约。求 \(f\) 在 \(\mathbb F_5[X]\) 中的分解，解释它与不可约性证明怎样相容。
+\end{exercise}
+\begin{solution}
+	由 \(Xf(X+1)=(X+1)^5-1\)，有
+	\[
+		f(X+1)=X^4+5X^3+10X^2+10X+5.
+	\]
+	除首项外的系数都被 \(5\) 整除，常数项不被 \(25\) 整除。由\cref{n1:thm:eisenstein-test}中的 Eisenstein 判据可知平移后的多项式不可约。平移是 \(\mathbb Q[X]\) 的自同构，故 \(f\) 也不可约。
+
+	模 \(2\) 时，\(0,1\) 都不是 \(f\) 的根。若这个四次式可约，就必有不可约二次因子。要使首一二次式 \(X^2+aX+b\) 在 \(\mathbb F_2\) 上没有根，代入 \(0\) 得 \(b=1\)，再代入 \(1\) 得 \(a=1\)。模 \(X^2+X+1\) 有 \(X^2\equiv X+1\)，从而 \(X^3\equiv1,\ X^4\equiv X\)。代入 \(f\) 得余式 \(X+1\)，故这个二次式也不是因子。因此 \(f\) 模 \(2\) 的约化不可约，再次得到 \(f\) 在 \(\mathbb Q[X]\) 中不可约。
+
+	在 \(\mathbb F_5[X]\) 中有 \((X-1)f=X^5-1=(X-1)^5\)，故 \(f=(X-1)^4\)。这里 \(f\) 首一，若在有理数域上可约，模每个素数约化后都应可约。模 \(2\) 的结果已排除这种可能，模 \(5\) 的分解与此相容。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:resultant-five-common-root}
+	设 \(f=X^2+1,\ g=X^2+X+3\)。求 \(\operatorname{Res}(f,g)\)，把它写成 \(f,g\) 的整系数多项式线性组合，并判定在哪些素数 \(p\) 处，两个约化在 \(\overline{\mathbb F}_p\) 中有公共根。
+\end{exercise}
+\begin{solution}
+	因为 \(g-f=X+2\)，在 \(f\) 的根处有 \(g(X)=X+2\)，故结式为 \((2+i)(2-i)=5\)。要用 \(g-f\) 凑出 \(f\) 中的 \(X^2\) 而不出现一次项，可以乘以 \(X-2\)。由 \((X-2)(g-f)=X^2-4=f-5\)，整理得
+	\[
+		(X-1)f-(X-2)g=5.
+	\]
+	若模 \(p\) 后有公共根，将其代入此式得 \(5=0\)，所以 \(p=5\)。此时公共根必须满足 \(g-f=X+2=0\)，而 \(f(-2)=5\)，故公共根恰为 \(-2\bmod 5\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:nonfaithful-integrality}
+	在 \(\mathbb Q\times\mathbb Q\) 中把整数 \(a\) 嵌入为 \((a,a)\)。取 \(x=(0,1/2)\)，证明 \(x\) 的乘法保持非零有限生成 \(\mathbb Z\)-子模 \(M=\mathbb Z\times\{0\}\)，但 \(x\) 在 \(\mathbb Z\) 上不整。在有限模判据的证明中，哪一步需要对所选子模附加条件？
+\end{exercise}
+\begin{solution}
+	有 \(M=\mathbb Z(1,0)\) 且 \(xM=0\)。若 \(x\) 满足首一整系数方程，投影到第二个分量便知 \(1/2\) 也满足同一方程。但有理数是代数整数时必为整数，故 \(x\) 不整。照\cref{n1:prop:finite-module-integrality}的证明，对生成元写出乘法关系再取行列式，只能得到某个首一多项式 \(P\) 使 \(P(x)M=0\)。若所取的子模含有 \(1\)，便可令 \(P(x)\) 乘以 \(1\) 得出 \(P(x)=0\)。更一般地，只要 \(\mathbb Z[x]\) 中除了零元以外没有元素把整个 \(M\) 乘成零，同样可以推出这个等式，这就是作用忠实的含义。本例中的非零元素 \(x\) 已经把整个 \(M\) 乘成了零。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:trace-dual-sqrt-two}
+	设 \(K=\mathbb Q(\sqrt2)\)，\(A=\mathbb Z[\sqrt2]\)。求迹对偶格 \(A^\vee=\{y\in K:\operatorname{Tr}_{K/\mathbb Q}(yA)\subseteq\mathbb Z\}\)，将它写成 \(cA\) 的形式，并求指数 \([A^\vee:A]\)。其中的元素是否都是代数整数？
+\end{exercise}
+\begin{solution}
+	写 \(y=a+b\sqrt2\)，其中 \(a,b\in\mathbb Q\)。因为 \(1,\sqrt2\) 生成 \(A\) 的加法群，只需检查 \(\operatorname{Tr}_{K/\mathbb Q}(y)=2a\) 与 \(\operatorname{Tr}_{K/\mathbb Q}(y\sqrt2)=4b\) 是否都是整数。因此
+	\[
+		A^\vee=\tfrac12\mathbb Z+\tfrac{\sqrt2}{4}\mathbb Z
+		=\tfrac{1}{2\sqrt2}A.
+	\]
+	在 \(A^\vee/A\) 中，\(a\) 可以用 \(0,1/2\) 代表，\(b\) 可以用 \(0,1/4,1/2,3/4\) 代表，所以指数为 \(2\cdot4=8\)，也就是迹矩阵 \(\left(\begin{smallmatrix}2&0\\0&4\end{smallmatrix}\right)\) 的行列式。\(1/2\) 属于 \(A^\vee\)，但它是一个非整数的有理数，所以不是代数整数。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-integral-end-coefficients}
+	设 \(\alpha\) 是 \(2X^3+X+2\) 的一个根。求 \(\alpha\) 在 \(\mathbb Q(\alpha)/\mathbb Q\) 中的迹与范数，并判定它是否为代数整数。这说明了用迹与范数判定整性时，二次与三次情形有何差别？
+\end{exercise}
+\begin{solution}
+	若既约分数 \(a/b\)（\(b>0\)）是有理根，则 \(2a^3+ab^2+2b^3=0\)。由 \(a\mid2b^3\)、\(b\mid2a^3\) 和 \(\gcd(a,b)=1\)，得 \(a\mid2,\ b\mid2\)。所以有理根只能是 \(\pm1,\pm2,\pm1/2\)。正数代入后各项均为正，三个负数 \(-1,-2,-1/2\) 代入后依次给出 \(-1,-16,5/4\)，故没有有理根。三次式不可约，首一最小多项式是 \(X^3+\tfrac12X+1\)。迹为 \(0\)，范数为 \(-1\)，但最小多项式有非整数系数，故 \(\alpha\) 不整。在二次域中，每个元素 \(u\) 都满足 \(X^2-\operatorname{Tr}(u)X+\operatorname{N}(u)=0\)，迹与范数均为整数就保证整性。本题中，迹和范数却不能保证三次式的一次项系数是整数。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:orders-imaginary-quadratic}
+	令 \(\omega=(1+\sqrt{-3})/2\)。证明 \(\mathbb Q(\sqrt{-3})\) 的每个序都唯一写成 \(A_f=\mathbb Z+f\mathbb Z\omega\)，其中 \(f\) 是正整数。计算 \(A_f\) 的判别式及其在整数环中的导子。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:thm:quadratic-integers}，整数环为 \(\mathcal O=\mathbb Z+\mathbb Z\omega\)，且 \(\omega^2=\omega-1\)。任一序 \(A\) 都包含在 \(\mathcal O\) 中。取 \(\omega\) 系数的映射 \(a+b\omega\mapsto b\) 将 \(A\) 映为 \(\mathbb Z\) 的一个子群。若像为零，则 \(A\subseteq\mathbb Z\)，与 \(A\) 在 \(\mathbb Q\) 上张成整个二次域矛盾。故其像唯一写成 \(f\mathbb Z\)，\(f>0\)，从而 \(A\subseteq A_f\)。从一个系数为 \(f\) 的元素减去它的整数常数项，得到 \(f\omega\in A\)。又因 \(1\in A\)，可知 \(A_f\subseteq A\)，所以 \(A=A_f\)。
+
+	反过来，由 \((f\omega)^2=f(f\omega)-f^2\)，每个 \(A_f\) 都是含 \(1\) 的子环，且 \(1,f\omega\) 是域的有理基，故 \(A_f\) 是序。换基矩阵为 \(\operatorname{diag}(1,f)\)，所以指数为 \(f\)。\(\mathcal O\) 的判别式为 \((\omega-\overline\omega)^2=-3\)，于是 \(A_f\) 的判别式为 \(-3f^2\)。元素 \(x\) 属于导子当且仅当 \(x,x\omega\in A_f\)。写 \(x=a+fb\omega\)，其中 \(a,b\in\mathbb Z\)，则 \(x\omega=-fb+(a+fb)\omega\)，第二个条件等价于 \(f\mid a\)。因此导子为 \(f\mathcal O\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:two-generators-cubic-order}
+	设 \(\alpha^3-\alpha-1=0\)，\(K=\mathbb Q(\alpha)\)。在 \(K\) 中分别取 \(\beta=\alpha^2\) 和 \(\gamma=\alpha^2+2\alpha\)。验证二者都生成 \(K\)，求 \(\mathbb Z[\beta]\)、\(\mathbb Z[\gamma]\) 在 \(\mathcal O_K\) 中的指数及各自的判别式。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:exm:cubic-disc-minus23}，\(1,\alpha,\alpha^2\) 是整基，域判别式为 \(-23\)。因为 \(\alpha^4=\alpha^2+\alpha\)，所以 \(\alpha=\beta^2-\beta\)，从而 \(\mathbb Z[\beta]=\mathcal O_K\)，其指数为 \(1\)，判别式为 \(-23\)。对 \(\gamma\)，将 \(\gamma^2=\alpha^4+4\alpha^3+4\alpha^2\) 中的高次幂换成 \(\alpha^4=\alpha^2+\alpha\)、\(\alpha^3=\alpha+1\)。再用 \(5\gamma\) 消去二次项，得到
+	\[
+		\gamma^2=4+5\alpha+5\alpha^2,\qquad
+		\alpha=(4+5\gamma-\gamma^2)/5.
+	\]
+	故 \(\gamma\) 也生成 \(K\)。它是次数为 \(3\) 的整元，因而 \(1,\gamma,\gamma^2\) 是 \(\mathbb Z[\gamma]\) 的一组基。相对于上述整基，这三列的行列式为
+	\[
+		\det\begin{pmatrix}1&0&4\\0&2&5\\0&1&5\end{pmatrix}=5.
+	\]
+	所以 \(\mathbb Z[\gamma]\) 的指数为 \(5\)，判别式为 \((-23)\cdot5^2=-575\)。
+\end{solution}

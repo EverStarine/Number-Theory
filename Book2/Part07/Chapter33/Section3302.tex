@@ -1,0 +1,137 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2624 至 2630 行。
+
+\section{函数族的一致近似函数方程}
+\label{n2:sec:3302}
+
+当 \(q\) 为奇素数时，模 \(q\) 的非主特征都有同一个有限导子。将它们按奇偶性分成两组，每组的 Gamma 因子也相同。因此可以为每组预先计算一套权函数，再把各个特征的值与根数代入。若要用截断后的和计算整个族的平均值，还须证明同一个截断位置能将每个成员的误差都控制在给定范围内。
+
+\subsection{固定奇偶性的两段近似式}
+\label{n2:subsec:3302:01}
+
+设 \(\chi\) 是导子 \(q>1\) 的本原 Dirichlet 特征，\(\chi(-1)=(-1)^a\)，\(a=0\) 或 \(1\)。写 \(s=1/2+it\)，记
+\[
+ D_{q,a}(u)=q^{u/2}\Gamma_{\mathbb R}(u+a),\qquad
+ C=q(1+|t|),\qquad G(w)=e^{w^2}.
+\]
+这里 \(\Gamma_{\mathbb R}(u)=\pi^{-u/2}\Gamma(u/2)\)。与\secref{n2:sec:0506}所取的完成因子相比，\(D_{q,a}\) 只少了常数 \(q^{a/2}\)，故函数方程中完成因子的商相同。为把不同模数的和写在同一尺度上，令
+\begin{equation}\label{n2:eq:3302:common-weight}
+ W_{a,t}(u)=\frac{1}{2\pi i}\int_{(2)}
+  \frac{\Gamma_{\mathbb R}(s+a+w)}{\Gamma_{\mathbb R}(s+a)}
+  (1+|t|)^{-w/2}G(w)u^{-w}\,\frac{\mathrm dw}{w}
+ \qquad(u>0).
+\end{equation}
+把式~\eqref{n2:eq:dirichlet-afe-weight}中的 \(y\) 写成 \(u\sqrt C\)，有限导子的因子 \(q^{w/2}\) 恰好消去，所以这个权不含 \(q\)。它仍随奇偶性和高度改变。
+
+\ProseParagraphBreak
+
+给定长度 \(Y>0\)，在\cref{n2:thm:dirichlet-smooth-afe}中取 \(x=Y/\sqrt C\)，两段和便是
+\begin{equation}\label{n2:eq:3302:afe}
+ \begin{aligned}
+ L(s,\chi)
+  ={}&\sum_{n\ge1}\frac{\chi(n)}{n^{1/2+it}}\,
+                       W_{a,t}(n/Y)\\
+    &+\varepsilon_\chi\,\frac{D_{q,a}(\bar s)}{D_{q,a}(s)}
+       \sum_{n\ge1}\frac{\bar\chi(n)}{n^{1/2-it}}\,
+                       W_{a,-t}\bigl(n/(C/Y)\bigr).
+ \end{aligned}
+\end{equation}
+在临界线上有 \(1-s=\bar s\)，对偶和前面的因子模长为一。取 \(t=0\) 时，这个因子就是根数 \(\varepsilon_\chi\)。例如对固定奇素数 \(q\)，各非主特征均本原。在 \(Y=\sqrt q\) 时，两段都按 \(n/\sqrt q\) 取权。全族至多需要 \(W_{0,0}\) 和 \(W_{1,0}\) 两套数值，各个 \(\varepsilon_\chi\) 仍须随特征保留。
+
+\subsection{平滑权对谱参数的一致估计}
+\label{n2:subsec:3302:02}
+
+式~\eqref{n2:eq:3302:common-weight} 的权已不含 \(q\)。当 \(t\) 变化时，能否对它的衰减速度给出一个共同的估计？记 \(E=u\,\mathrm d/\mathrm du\)。取 \(B>0\)、\(0<\eta<1/2\) 和非负整数 \(j\)。对两个奇偶指标及所有实数 \(t\)，有
+\begin{equation}\label{n2:eq:3302:weights}
+ \begin{aligned}
+ |E^jW_{a,t}(u)|&\ll_{B,j}u^{-B} &&(u\ge1),\\
+ |E^j(W_{a,t}(u)-1)|&\ll_{\eta,j}u^\eta &&(0<u\le1).
+ \end{aligned}
+\end{equation}
+为说明这里的一致性，令 \(w=b+iv\)，其中 \(b=B\) 或 \(b=-\eta\)。在式~\eqref{n2:eq:3302:common-weight} 的 Gamma 商中，分子自变量的实部 \(\sigma=(1/2+a+b)/2\) 为正，分母中自变量的实部为 \(\sigma_0=(1/2+a)/2\)。竖带 Stirling 公式连同有界区间上的连续性，给出
+\[
+ \left|\frac{\Gamma(\sigma+i(t+v)/2)}{\Gamma(\sigma_0+it/2)}\right|
+ \ll_b (1+|t|)^{b/2}(1+|v|)^{|\sigma-1/2|}e^{\pi|v|/4}.
+\]
+事实上，\(1+|t+v|\) 与 \(1+|t|\) 的比和倒数都不超过 \(1+|v|\)，不论 \(\sigma-1/2\) 是正是负，都可用 \((1+|v|)^{|\sigma-1/2|}\) 控制这个比的相应幂。指数衰减部分的商至多为 \(e^{\pi|v|/4}\)。这一估计也包括 \(v\) 接近 \(-t\) 时分子虚部很小的情形。与 \((1+|t|)^{-w/2}\) 相乘后，依赖 \(t\) 的幂就消去了。对积分作用 \(E^j\) 只会引入 \((-w)^j\)，其余因子乘以 \(e^{b^2-v^2}\) 后在实轴上可积。
+
+\ProseParagraphBreak
+
+在所经过的有界实部区间上，同样的 Stirling 估计配合 \(e^{-v^2}\) 的衰减，使两条水平边的积分趋于零。因此可以把积分线移到 \(b=B\)，得到大 \(u\) 时的估计。移到 \(b=-\eta\) 时，两条线之间没有 Gamma 极点。若 \(j=0\)，在 \(w=0\) 处取出留数 \(1\)。若 \(j>0\)，\((-w)^j\) 已消去了该极点。新线的贡献均为 \(O_{\eta,j}(u^\eta)\)，这就证明了式~\eqref{n2:eq:3302:weights}。
+
+\ProseParagraphBreak
+
+若完成函数含有多个实 Gamma 因子，可在式~\eqref{n2:eq:2603:weight} 中取 \(y=u\sqrt{\mathcal C(t)}\)，其中 \(\mathcal C(t)\) 取式~\eqref{n2:eq:2603:conductor}的乘积。固定次数 \(d\)，若每个无穷参数都满足 \(\Re(1/2+\mu_j)\ge\delta>0\)，则可取共同的 \(0<\eta<\delta\)。\cref{n2:lem:2603:weight}对每个 Gamma 商沿实方向和虚方向分别估计，因而给出与谱参数无关的常数。若没有这个实部余量，向左移动同样距离时，就可能越过某个成员的 Gamma 极点。
+
+\subsection{两段和的一致截断误差}
+\label{n2:subsec:3302:03}
+
+在式~\eqref{n2:eq:3302:afe}中写 \(Y_+=Y\)、\(Y_-=C/Y\)。两段分别只取到整数 \(M_\pm\ge\max(1,Y_\pm)\)。记相应的余项为 \(R_\pm\)，由 \(|\chi(n)|\le1\) 及式~\eqref{n2:eq:3302:weights}，对 \(B>1/2\) 有
+\[
+ |R_\pm|\ll_B Y_\pm^B\sum_{n>M_\pm}n^{-B-1/2}
+       \ll_B Y_\pm^B M_\pm^{1/2-B}.
+\]
+后一不等式由积分比较得到。参数 \(Y\) 若增大到原来的两倍，第一段的尺度随之加倍，第二段的尺度 \(C/Y\) 则减半，两段长度的积始终为 \(C\)。
+
+\begin{proposition}\label{n2:prop:3302:uniform-cut}
+ 设 \(X\ge2\)，在所有满足 \(X\le q(1+|t|)\le2X\) 的本原非主特征与高度上取 \(Y=\sqrt C\)。给定 \(\xi>0\)，令 \(M=\lceil\sqrt{2X}\,X^\xi\rceil\)。把式~\eqref{n2:eq:3302:afe}的两段都截到 \(M\)，则对每个 \(A>0\)，所得误差在上述范围内一致为 \(O_{A,\xi}(X^{-A})\)。
+\end{proposition}
+\begin{proof}
+ 这时 \(Y_+=Y_-=\sqrt C\le\sqrt{2X}\)。代入尾和估计，并利用 \(1/2-B<0\)，两段误差之和为
+ \[
+ O_B\bigl(X^{1/4+\xi(1/2-B)}\bigr).
+ \]
+ 取 \(B>1/2+(A+1/4)/\xi\) 即得结论。
+\end{proof}
+
+对解析导子满足 \(X\le\mathcal C(t)\le2X\) 的一般族，在\cref{n2:thm:2603:afe}中取 \(s=1/2+it,\ x=1\)，则两段的有效长度都为 \(\sqrt{\mathcal C(t)}\)，且对偶和前面的因子模长为一。固定次数 \(d\) 并假定无穷参数满足上述共同的实部下界。若两列系数满足
+\(|b_n|,|\widetilde b_n|\le K_0 X^\kappa n^\theta\)，其中 \(K_0,\kappa,\theta\) 对族固定且 \(\kappa,\theta\ge0\)，则尾项估计中要改用 \(\sum_{n>M} n^{\theta-1/2-B}\)。当 \(B>\theta+1/2\) 时，这个和为 \(O_{B,\theta}(M^{\theta+1/2-B})\)。仍取上述 \(M\)，乘上系数界中的 \(K_0X^\kappa\) 和权函数估计中的 \(\mathcal C(t)^{B/2}\) 后，\(X\) 的指数变为 \(\kappa+(\theta+1/2)/2+\xi(\theta+1/2-B)\)。选取充分大的 \(B\)，全族的截断误差仍为 \(O(X^{-A})\)。若完成函数有极点，须保留原公式中的留数修正项。
+
+\begin{example}\label{n2:exm:3302:explicit-cut}
+ 在 \(t=0\) 取平衡长度。为给实际计算写出数值常数，改用\secref{n2:sec:0506}由 \(G(w)=1\) 得到的中心权。此时第 \(n\) 项的权为
+ \[
+ Q(h,\pi n^2/q)=\frac{1}{\Gamma(h)}\int_{\pi n^2/q}^\infty e^{-v}v^{h-1}\,\mathrm dv,
+ \qquad h=\tfrac14+\tfrac a2 .
+ \]
+ 对 \(z\ge1\)，有 \(v^{h-1}\le1\)（\(v\ge z\)），而 \(\Gamma(h)\ge e^{-1}\int_0^1v^{h-1}\,\mathrm dv=e^{-1}/h\)，故 \(0<Q(h,z)\le(3e/4)e^{-z}\)。取整数 \(M\ge\max(1,\sqrt{q/\pi})\)，则两段截断的总误差 \(R\) 满足
+ \begin{equation}\label{n2:eq:3302:central-tail}
+ |R|\le\frac{3e q}{4\pi M^{3/2}}\,e^{-\pi M^2/q}.
+ \end{equation}
+ 事实上，把 \(n>M\) 时的 \(n^{-1/2}\) 放宽为 \(M^{-1/2}\)，余下的高斯和至多为 \(\int_M^\infty e^{-\pi u^2/q}\,\mathrm du\)。在积分中乘以 \(u/M\ge1\)，即得上界 \(q e^{-\pi M^2/q}/(2\pi M)\)。将两段的误差相加就得到所列常数。例如 \(q=101\) 时，两段都截到 \(M=32\)，式~\eqref{n2:eq:3302:central-tail} 的右端小于 \(10^{-12}\)，对全部 \(99\) 个非主特征同时有效。实际计算若还要给出中心值的严格区间，有限和中求权、求根数与加法的舍入误差也应计入。
+\end{example}
+
+\subsection{主特征与根数的影响}
+\label{n2:subsec:3302:04}
+
+为应用特征正交关系，常会临时补入模 \(q\) 的主特征 \(\chi_0\)。对有限和 \(P_\chi=\sum_{n\le M}b_n\chi(n)\)，事后扣去 \(P_{\chi_0}=\sum_{n\le M,\,(n,q)=1}b_n\) 即可。若对 \(L(s,\chi)\) 本身求和，则要扣去主特征的 \(L\) 函数值。对素数 \(q\)，主特征的本原导子为一，故 \(L(s,\chi_0)=(1-q^{-s})\zeta(s)\)。在中心点，须扣去的就是 \((1-q^{-1/2})\zeta(1/2)\)。
+
+\ProseParagraphBreak
+
+若用近似函数方程计算 \(\zeta(s)\)，移线会跨过完成 \(\zeta\) 函数在 \(0,1\) 的两个极点，故还要从两段和中减去式~\eqref{n2:eq:zeta-afe-polar-correction}的留数修正。对一般模数的特征，可按\secref{n2:sec:0501}先找出诱导它的本原特征 \(\chi^*\)，再对每个整除模数而不整除导子的素数 \(p\)，给 \(L(s,\chi^*)\) 乘上一个因子 \(1-\chi^*(p)p^{-s}\)。
+
+\ProseParagraphBreak
+
+若原级数与对偶级数相同，完成因子也相同，且完成函数是整函数，则在根数为 \(-1\) 时，函数方程给出 \(\Lambda(1/2)=-\Lambda(1/2)\)。这就迫使中心值为零。取平衡长度时，两段和在中心也逐项相消。对一般复特征，仍在中心取平衡长度和实值的权。若第一段记为 \(S_\chi\)，则第二段连同根数为 \(\varepsilon_\chi\overline{S_\chi}\)。因此根数给出了两段相加时的相位，它本身不决定和的模长。
+
+\subsection{族平均的换序条件}
+\label{n2:subsec:3302:05}
+
+仍取 \(X\le C\le2X\)，在特征和高度组成的集合上给定总质量为一的非负测度 \(\nu\)，记平均为 \(\mathbb E_\nu\)。这里既可在离散的特征集合上求和，也可在有界高度区间上积分。取平衡长度。由式~\eqref{n2:eq:3302:weights}，两段的第 \(n\) 项绝对值都有共同上界
+\[
+ \ll_B n^{-1/2}(1+n/\sqrt{2X})^{-B}\qquad(B>1/2).
+\]
+在 \(n=\sqrt{2X}\) 处分段，用积分比较前半段的 \(n^{-1/2}\) 和后半段的 \(n^{-1/2-B}\)，得到这些上界之和为 \(O_B(X^{1/4})\)。其平方控制展开两段乘积以后所有项的绝对值之和。因此固定 \(X\) 时，可在一阶、绝对二阶矩中交换平均与各段求和。
+
+\ProseParagraphBreak
+
+若 \(P_\chi(t)\) 为\cref{n2:prop:3302:uniform-cut}的共同截断，并写 \(R=L(1/2+it,\chi)-P_\chi(t)\)，则
+\[
+ |\mathbb E_\nu L-\mathbb E_\nu P|\le\sup|R|,\qquad
+ \left|\mathbb E_\nu |L|^2-\mathbb E_\nu |P|^2\right|
+       \le 2\sup|P|\sup|R|+(\sup|R|)^2 .
+\]
+后式是展开 \(|P+R|^2\) 后取绝对值得到的。由刚才的可和上界，\(\sup|P|\ll X^{1/4}\)。在统一截断命题中将所需精度由 \(A\) 提高到 \(A+1/4\)，两种矩的误差就都为 \(O_{A,\xi}(X^{-A})\)。若权的总质量为 \(H\) 而未作归一化，右边相应乘以 \(H\)。
+
+ \ProseParagraphBreak
+
+ 固定 \(q,t\) 时，同一奇偶子族的第一段使用同一个权 \(W_{a,t}(n/\sqrt C)\)，可以先把它提出对特征的平均。对偶段虽有公共的平滑权，还须把逐成员的根数留在平均内。若 \(q,t\) 随成员变化，则把第一段的 Mellin 积分代回平均。取 \(\Re w=2\) 并写 \(w=2+iv\)，Dirichlet 项取模后由 \(\sum_n n^{-5/2}\) 控制；在平衡长度下，\(C^{\Re w/2}=C\le 2X\)。其余因子由固定多项式乘 \(e^{-v^2+\pi|v|/4}\) 控制，在实轴上可积。因此可以先对族求平均、再作 Mellin 积分，但平均中仍要把各成员的 Gamma 商、长度和 \(\chi(n)n^{-it}\) 相乘。\hyperref[n2:sec:3303]{下一节}固定一个素数模，让特征本身变化。这时可把同一组权函数用于同奇偶性的成员，再用正交关系检查哪些下标相加后会消掉。

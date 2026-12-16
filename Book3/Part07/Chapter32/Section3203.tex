@@ -1,0 +1,134 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 32.3 Heegner 点的算术应用
+
+\section{Heegner 点的算术应用}
+\label{n3:sec:3203}
+
+\hyperref[n3:sec:3202]{上一节}把环类域上的像点相加，得到了虚二次域上的点 \(P_K\)。即使各个像点都已确定，仍须判断它们相加后所得的 \(P_K\) 是否有无穷阶。Gross--Zagier 公式给出一种判定方法：\(L(E/K,s)\) 在中心的一阶导数非零，恰好意味着 \(P_K\) 的高度为正。Kolyvagin 再用其他导子上的 Heegner 点，证明在这种情形下 \(P_K\) 已经生成 \(E(K)\otimes\mathbb Q\)。
+
+\subsection{Gross--Zagier 公式}
+\label{n3:subsec:3203:01}
+
+设 \(E/\mathbb Q\) 为导子 \(N\) 的椭圆曲线，\(K\) 为判别式 \(D<-4\) 的虚二次域。本节取 \(D\) 为奇基本判别式，并假定每个 \(\ell\mid N\) 在 \(K\) 中分裂。沿用\secref{n3:sec:3202}的模参数化 \(\varphi:X_0(N)\to E\)，其中 \(\varphi(\infty)=O\)。令 \(H\) 为 \(K\) 的 Hilbert 类域，\(x_1\) 为导子一的复乘点，取群迹
+\[
+ P_K=\sum_{\sigma\in\operatorname{Gal}(H/K)}\varphi(x_1)^\sigma\in E(K).
+\]
+选择 \(E\) 上的最小 Néron 微分 \(\omega_E\)，并取对应于 \(E\) 的归一化权二新形式 \(f\)。选定微分的符号，使下式中的 Manin 常数 \(c_\varphi\) 为正，另记 \(A_E\) 为周期格的面积：
+\[
+ \varphi^*\omega_E=c_\varphi\,2\pi i f(z)\,\mathrm dz,\qquad
+ A_E=\frac{i}{2}\int_{E(\mathbb C)}\omega_E\wedge\overline{\omega_E}.
+\]
+\symidx{\(A_E\)：椭圆曲线的复周期格面积}\symidx{\(c_\varphi\)：模参数化的 Manin 常数}事实上，在由 \(\omega_E\) 给出的复一致化坐标中，\(\omega_E=\mathrm dz\)，而 \((i/2)\,\mathrm dz\wedge\mathrm d\bar z=\mathrm dx\wedge\mathrm dy\)。
+
+\begin{theorem}[Gross--Zagier 公式]\label{n3:thm:gross-zagier-heegner}\termidx[GrossZagiergongshi]{Gross--Zagier 公式}\foreignidx{Gross--Zagier formula}
+ 在上述假设下，取算术规范，\(L(E/K,1)=0\)，且
+ \begin{equation}\label{n3:eq:gross-zagier-absolute}
+    L'(E/K,1)=\frac{8A_E}{c_\varphi^2\sqrt{|D|}}\,\widehat h(P_K),
+ \end{equation}
+ 其中 \(\widehat h\) 是\cref{n3:thm:elliptic-canonical-height}的绝对典范高度。
+\end{theorem}
+这一定理引用 Gross 与 Zagier 的导数公式。\footnote{本尼迪克特·格罗斯（Benedict H. Gross，1950 年生）与唐·扎吉尔（Don B. Zagier，1951 年生）共同证明了 Heegner 点的高度与模形式 \(L\) 函数中心导数之间的公式。}文献以 \(\int|\omega_E\wedge\overline{\omega_E}|=2A_E\) 计复周期，其高度对称除子是 \(2(O)\)，局部高度对 \(K\) 的所有位置求和。由\cref{n3:eq:elliptic-local-height-normalized}，把针对 \((O)\) 的绝对高度换到 \(2(O)\)，再去掉对 \([K:\mathbb Q]\) 的除法，得到 \(2[K:\mathbb Q]\widehat h(P_K)=4\widehat h(P_K)\)。原公式的分母另有 \((\#\mathcal O_K^\times/2)^2\)；在 \(D<-4\) 的假设下它等于一。合并周期和高度的两个倍数就得到式~\eqref{n3:eq:gross-zagier-absolute}。\cite[第一章第~4~节、第五章定理~2.1，第~310--311~页]{GrossZagier1986Heegner}
+
+\begin{example}\label{n3:exm:gross-zagier-parametrization}
+ 把 \(\varphi\) 换成 \([m]\circ\varphi\)，其中 \(m\) 为正整数。群迹与乘 \(m\) 交换，所以新的迹点是 \(m P_K\)。其高度乘以 \(m^2\)，而 \([m]^*\omega_E=m\omega_E\)，故新的 Manin 常数是 \(m c_\varphi\)。式~\eqref{n3:eq:gross-zagier-absolute}右端的值不变。
+\end{example}
+
+\subsection{迹点与代数秩}
+\label{n3:subsec:3203:02}
+
+由 Gross--Zagier 公式及高度配对的正定性（\cref{n3:thm:height-pairing}），\(L(E/K,s)\) 在 \(s=1\) 处有简单零点，当且仅当 \(P_K\) 有无穷阶；此时 \(L'(E/K,1)>0\)，而 \(E(K)\) 的秩至少为一。一个非挠点本身还不能排除第二个独立点。这里使用关于 Heegner 点的下述定理。
+
+\begin{theorem}[Kolyvagin]\label{n3:thm:kolyvagin-heegner-rank}\termidx[Kolyvagindingli]{Kolyvagin 定理}\foreignidx{Kolyvagin's theorem}
+ 在\cref{n3:thm:gross-zagier-heegner}的假设下，若 \(P_K\) 有无穷阶，则 \(E(K)\) 的秩为一，且 \(\operatorname{Sha}(E/K)\) 有限。
+\end{theorem}
+定理取自\cite[定理~1.3]{Gross1991Kolyvagin}。它用到各个辅助导子上的上同调类。由定理及 Mordell--Weil 有限生成性，\(P_K\) 的像在 \(E(K)/E(K)_{\rm tors}\) 中生成有限指数子群。设这个指数为 \(I\)，选一个生成自由商的点 \(P\)，就有 \(P_K=\pm IP+U\)，其中 \(U\) 为挠点。因此
+\begin{equation}\label{n3:eq:heegner-index-height}
+                   \widehat h(P_K)=I^2\widehat h(P).
+\end{equation}
+这给出了从一个点的高度过渡到整群调节子时所需的指数。
+
+\subsection{Heegner 点的 Euler 系统}
+\label{n3:subsec:3203:03}
+
+对与 \(ND\) 互素的导子 \(m\)，取\hyperref[n3:sec:3202]{上一节}的点 \(P_m=\varphi(x_m)\in E(H_m)\)。若 \(\ell\nmid mND\) 在 \(K\) 中惰性，\cref{n3:prop:heegner-inert-trace}已经把 \(\ell+1\) 个循环商的 Hecke 和写成环类域中的群迹，即
+\begin{equation}\label{n3:eq:heegner-euler-trace}
+              \operatorname{Tr}_{H_{m\ell}/H_m}(P_{m\ell})=a_\ell(E)P_m .
+\end{equation}
+
+\ProseParagraphBreak
+
+取奇素数 \(p\) 及满足 \(p\mid\ell+1,\ p\mid a_\ell(E)\) 的上述素数 \(\ell\ne p\)。选相对 Galois 群的生成元 \(\sigma\)，记 \(D_\ell=\sum_{j=1}^{\ell}j\sigma^j\)。由\secref{n3:sec:3105}的循环群恒等式，
+\[
+   (\sigma-1)D_\ell P_{m\ell}
+       =(\ell+1)P_{m\ell}-a_\ell(E)P_m .
+\]
+右端属于 \(pE(H_{m\ell})\)，所以 \(D_\ell P_{m\ell}\) 的模 \(p\) 类不变。对它取 Kummer 类。若 \(E(H_{m\ell})[p]=0\)，膨胀限制列中限制映射两旁的群都为零，这个类便来自 \(H^1(H_m,E[p])\) 中唯一的类。
+
+\ProseParagraphBreak
+
+还要检验这个类在 \(\ell\) 处的局部条件。惰性素理想 \((\ell)\) 由一个与 \(m\) 互素的有理整数生成，故其环类平凡，在 \(H_m/K\) 中完全分裂。从导子 \(m\) 过渡到 \(m\ell\) 时，\hyperref[n3:sec:3202]{上一节}算出的相对群是 \((\mathcal O_K/\ell\mathcal O_K)^\times\) 对 \((\mathbb Z/\ell\mathbb Z)^\times\) 的商，因此等于 \(\ell\) 处局部单位群的 Artin 像。惯性群遂等于整个相对群，故 \(H_m\) 中 \(\ell\) 上方每个素位在 \(H_{m\ell}\) 中完全分歧，前后共用剩余域 \(\mathbb F_{\ell^2}\)。在这个剩余域中，\(P_{m\ell}\) 的约化是对 \(P_m\) 的约化施以 \(\ell\) 次幂 Frobenius 所得的点。这个同余把相邻两层的局部化联系起来，用于比较\secref{n3:sec:3105}中的未分歧条件和横截条件。迹关系与约化同余见\cite[第~240~页，命题~3.7]{Gross1991Kolyvagin}。秩一定理的证明还需在多个辅助素数处同时使用这些关系。
+
+\begin{example}\label{n3:exm:heegner-inert-seventeen}
+ 对 \(E:y^2+y=x^3-x\)，导子是 \(37\)。取 \(K=\mathbb Q(\sqrt{-7})\)。因 \(37\equiv2\bmod7\) 是模七的非零平方，\(37\) 在 \(K\) 中分裂，而 \(17\equiv3\bmod7\) 表明 \(17\) 惰性。取 \(m=1,\ell=17\)，逐个 \(x\) 考察判别式 \(1+4(x^3-x)\) 模 \(17\) 的值：当 \(x=0,1,2,6,7,9,13,16\) 时是非零平方，当 \(x=10\) 时为零，其余八次均为非平方。每个非零平方给两个纵坐标，零给一个，再添无穷远点，共得 \(18\) 点，故 \(a_{17}=0\)。式~\eqref{n3:eq:heegner-euler-trace}给出零迹。又因 \(3\mid18\)，上式说明 \(D_{17}P_{17}\) 的模三类在相对 Galois 群下不变。
+\end{example}
+
+\subsection{有理数域上的秩零与秩一}
+\label{n3:subsec:3203:04}
+
+写 \(E^D\) 为 \(E\) 对应于 \(K/\mathbb Q\) 的二次扭曲，\(\varepsilon(E)\) 为 \(L(E/\mathbb Q,s)\) 的根数。基变换及扭曲的函数方程给出
+\[
+ L(E/K,s)=L(E/\mathbb Q,s)L(E^D/\mathbb Q,s),\qquad
+ \varepsilon(E^D)=\chi_D(-N)\varepsilon(E)=-\varepsilon(E) .
+\]
+第一式来自二次扩张的平凡表示诱导到 \(G_{\mathbb Q}\) 后分解为平凡特征与 \(\chi_D\)；第二式用了 \(\chi_D(-1)=-1\) 及所有 \(\ell\mid N\) 分裂。因此两因子的中心消失阶奇偶相反。为了让乘积只有一阶零点，还要选到值或导数确实非零的扭曲。
+
+\begin{corollary}\label{n3:cor:heegner-bsd-rank-low}
+ 若 \(E/\mathbb Q\) 的解析秩 \(r_{\rm an}\) 是零或一，则 \(\operatorname{rank}E(\mathbb Q)=r_{\rm an}\)，且 \(\operatorname{Sha}(E/\mathbb Q)\) 有限。
+\end{corollary}
+\begin{proof}
+ 由模性取相应的权二新形式。用 Bump、Friedberg 与 Hoffstein 的非消失定理，让 \(2N\) 的所有素因子在辅助二次域中分裂。若 \(r_{\rm an}=0\)，则 \(\varepsilon(E)=1\)，选负判别式的第一种情形 \(\varepsilon(E)D<0\)，使 \(L(E^D,s)\) 在 \(s=1\) 处有简单零点。若 \(r_{\rm an}=1\)，则 \(\varepsilon(E)=-1\)，选负判别式的第二种情形 \(\varepsilon(E)D>0\)，使 \(L(E^D,1)\ne0\)。二在 \(K\) 中分裂保证 \(D\equiv1\bmod8\)，故 \(D<-4\) 且为奇数。两种情形都使上面的乘积在 \(s=1\) 处恰有一阶零点。\cite[第~543--544~页，引言定理~(i)、(ii)]{BumpFriedbergHoffstein1990Nonvanishing}
+
+ 现在\cref{n3:thm:gross-zagier-heegner,n3:thm:kolyvagin-heegner-rank}说明 \(E(K)\otimes\mathbb Q\) 由 \(P_K\) 生成，且 \(\operatorname{Sha}(E/K)\) 有限。为确定这条直线上的有理点，记 \(\tau\) 为复共轭。Heegner 点的共轭关系给出
+ \[
+                \tau P_K=-\varepsilon(E)P_K\pmod{E(K)_{\rm tors}}.
+ \]
+ 事实上，复共轭把 \(x_1\) 送到某个类群共轭点再施 Fricke 对合 \(w_N\) 的结果。取迹后，类群共轭只重排各项。在新形式商上 \(w_N\) 的特征值是 \(-\varepsilon(E)\)，而由基点改变产生的尖点差 \((0)-(\infty)\) 是挠类。这样便得到所写的同余。\cite[第~243~页，命题~5.3 及其证明]{Gross1991Kolyvagin}
+
+ \(E(K)\otimes\mathbb Q\) 的正特征子空间等于 \(E(\mathbb Q)\otimes\mathbb Q\)：对一个不变向量清去分母，再把对应的点与其共轭相加，所得有理点表示原向量的一个非零整数倍。故 \(\varepsilon(E)=-1\) 时有理秩为一，\(\varepsilon(E)=1\) 时有理秩为零。最后，把 \(\operatorname{Sha}(E/\mathbb Q)\) 限制到 \(K\)，其像包含在有限群 \(\operatorname{Sha}(E/K)\) 中。膨胀限制列将其核嵌入 \(H^1(\langle\tau\rangle,E(K))\)。后者等于 \(\ker(1+\tau)/(\tau-1)E(K)\)，是有限生成群且被二消去，因而有限。这就证明了 \(\operatorname{Sha}(E/\mathbb Q)\) 的有限性。
+\end{proof}
+
+\subsection{首项公式的 Heegner 指数形式}
+\label{n3:subsec:3203:05}
+
+在 \(L'(E/K,1)\ne0\) 的情形，令 \(t=\#E(K)_{\rm tors}\)，\(c_\ell=\#(E(\mathbb Q_\ell)/E^0(\mathbb Q_\ell))\)。因为每个坏素数都分裂，在 \(K\) 的两个坏位置上分别得到同一个 \(c_\ell\)；其他有限位置的因子为一。原来的最小微分在两处分裂的局部域仍最小，在好约化处作基变换也保持最小。对虚二次域的一个复位置，用 \(2A_E\) 计复周期，除以 \(\sqrt{|D|}\)；秩一的相对调节子是 \(4\widehat h(P)\)，其中 \(P\) 是前面所取自由商的生成元。
+
+\ProseParagraphBreak
+
+按这些约定，\(K\) 上的 BSD 首项公式预言
+\[
+ L'(E/K,1)=
+ \frac{2A_E}{\sqrt{|D|}}\,
+ 4\widehat h(P)\,
+ \frac{\#\operatorname{Sha}(E/K)}{t^2}\prod_{\ell\mid N}c_\ell^2 .
+\]
+将式~\eqref{n3:eq:heegner-index-height}代入已经证明的式~\eqref{n3:eq:gross-zagier-absolute}，比较并约去公共的非零因子，可知这个预言等价于
+\begin{equation}\label{n3:eq:heegner-bsd-index}
+      (tI)^2=c_\varphi^2\left(\prod_{\ell\mid N}c_\ell\right)^2
+                    \#\operatorname{Sha}(E/K).
+\end{equation}
+左边的 \(tI\) 就是 \([E(K):\mathbb Z P_K]\)，因为 \(\mathbb Z P_K\) 与挠子群相交于零。Kolyvagin 定理证明这个指数和右边的群阶都是有限整数；要得到式~\eqref{n3:eq:heegner-bsd-index}，还须确定它们的每个素因子的指数。这正是原文紧接导数公式提出的指数猜想。\cite[第五章猜想~2.2]{GrossZagier1986Heegner}
+
+\subsection{秩一 BSD 首项的 \texorpdfstring{\(p\)}{\detokenize{p}} 部分}
+\label{n3:subsec:3203:06}
+
+回到 \(\mathbb Q\)，设 \(E\) 半稳定，解析秩为一，\(p\ge5\) 为好约化素数，并假设 \(E[p]\) 在 \(\mathbb F_p\) 上是不可约的 \(G_{\mathbb Q}\) 表示。取 \(\Omega_E=\int_{E(\mathbb R)}|\omega_E|\)，用 \(R_{\rm BSD}\) 表示\secref{n3:sec:0806}的调节子。Gross--Zagier 公式在有理数域上的推论说明 \(L'(E,1)/(\Omega_E R_{\rm BSD})\) 是非零有理数。\cite[第一章定理~7.3]{GrossZagier1986Heegner}因而可以问，这个数的分子和分母中究竟各含多少个 \(p\)。Jetchev、Skinner 与 Wan 证明了该素数部分的等式
+\begin{equation}\label{n3:eq:heegner-bsd-p-part}
+ v_p\!\left(\frac{L'(E,1)}{\Omega_E R_{\rm BSD}}\right)
+   = v_p\!\left(\#\operatorname{Sha}(E/\mathbb Q)\right)
+     +\sum_{\ell\mid N}v_p(c_\ell) .
+\end{equation}
+此处引用\cite[定理~1.2.1，第~369--371~页]{JetchevSkinnerWan2017BSD}。因为一个有理 \(p\) 阶点将生成 \(G_{\mathbb Q}\) 稳定的直线，不可约性保证 \(\#E(\mathbb Q)_{\rm tors}\) 是 \(p\) 进单位。坏素数 \(\ell\) 即使不等于 \(p\)，其 \(c_\ell\) 仍可能被 \(p\) 整除，须按等式右端计算。
+
+\begin{example}\label{n3:exm:heegner-bsd-prime-five}
+ 再取 \(E:y^2+y=x^3-x\)。\secref{n3:sec:3204}将由带余项的解析计算独立验证 \(L(E,s)\) 的中心零点是简单的。最小方程的判别式为 \(37\)，且 \(c_4=48\) 是 \(37\) 进单位，故 \(37\) 是唯一的坏素数，约化类型为 \(\mathrm I_1\)，从而 \(c_{37}=1\)。在 \(p=5\) 处约化良好。模三时 \(x^3-x=0\) 对每个 \(x\) 都成立，\(y^2+y=0\) 恰有两个解，故连同无穷远点共有七个点。于是 \(a_3=-3\)，三处 Frobenius 的特征多项式是 \(X^2+3X+3\)，判别式 \(-3\) 模五为非平方 \(2\)。若 \(E[5]\) 可约，这个多项式必在 \(\mathbb F_5\) 上有根。因此式~\eqref{n3:eq:heegner-bsd-p-part}适用，且右边只剩 \(v_5(\#\operatorname{Sha}(E/\mathbb Q))\)。
+\end{example}

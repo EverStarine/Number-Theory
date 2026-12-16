@@ -1,0 +1,131 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 11.5 Kummer 与 Artin–Schreier 正合列
+% 纲要位置：数论计划纲要.md，第 3283 行。
+
+\section{Kummer 与 Artin–Schreier 正合列}
+\label{n3:sec:1105}
+
+设 \(p\) 是素数，\(s\) 是不定元。在 \(K=\mathbb F_p(s)\) 中，比较 \(z^p=s\) 与 \(z^p-z=s\)。第一个方程的左端对 \(z\) 求导为零。添入一个根后得到纯不可分扩张，这个根在任何可分扩张中都不存在。第二个方程的导数是 \(-1\)，所以可以在有限可分扩张中求根。相应地，第一个方程要用 fppf 覆盖，第二个方程用平展覆盖便已足够。
+
+\ProseParagraphBreak
+
+在每种覆盖上选出一组局部根后，还须比较它们在双重交上的比值或差。群层的正合列把这两个步骤联系起来。末端的满射表示局部有根，连接同态把给定的方程送到局部根的挠子类。
+
+% 纲要位置：数论计划纲要.md，第 3285 行。
+% 纲要条目：可逆整数下的平展 Kummer
+\subsection{平展 Kummer 正合列}
+\label{n3:subsec:1105:01}
+
+在概形 \(X\) 上用 \(\mathbb G_m(U)=\Gamma(U,\mathcal O_U)^\times\) 记单位群层，记 \([n]\) 为 \(u\mapsto u^n\)。若正整数 \(n\) 在 \(X\) 上可逆，则小平展拓扑上有\term[Kummerzhenghelie]{Kummer 正合列}[Kummer exact sequence]
+\begin{equation}\label{n3:eq:kummer-etale-sheaf}
+  1\longrightarrow\mu_n\longrightarrow\mathbb G_m
+      \xrightarrow{[n]}\mathbb G_m\longrightarrow1 .
+\end{equation}
+核的描述在每个 \(U\) 上都成立。要检验满射，只须说明任一单位局部有 \(n\) 次根。可先取 \(U=\operatorname{Spec}A\)，对 \(a\in A^\times\) 构造
+\[
+       B=A[z]/(z^n-a).
+\]
+带余除法表明它在 \(A\) 上以 \(1,z,\ldots,z^{n-1}\) 为基。秩 \(n\) 为正，各纤维代数都非零，所以谱映射满射。在 \(B\) 中，\(z\) 是单位，导数 \(nz^{n-1}\) 也是单位，由\chapref{n3:ch:09}的局部方程判据，这个有限覆盖平展。在 \(B\) 上 \(z\) 本身就是根。对一般 \(U\) 先取仿射开覆盖，再作上述扩张，即得所需局部提升。
+
+\ProseParagraphBreak
+
+根概形 \(P_a=\operatorname{Spec}B\) 带有 \(\mu_n\) 的右乘作用。给定两个根 \(u,v\)，比值 \(u^{-1}v\) 是唯一满足 \(v=u\cdot\zeta\) 的单位根，故这个作用满足式~\eqref{n3:eq:torsor-difference}。连接同态把 \(a\) 送到 \(P_a\) 的挠子类：在覆盖的各片上选根 \(u_i\)，双重交上的余圈就是 \(u_i^{-1}u_j\)。若把 \(a\) 换成 \(ab^n\)，其中 \(b\) 是底上的单位，就把每个局部根乘以 \(b\)，余圈中的比值不变。在 \(\mathbb Q\) 上取 \(a=2,\ n=2\)，然后在扩域中选根 \(\sqrt2\)，相应的 Galois 余圈在 \(\sigma\) 处取值 \(\sigma(\sqrt2)/\sqrt2\)。这正是第一卷第~13.2.2~小节构造的 Kummer 余圈。
+
+% 纲要位置：数论计划纲要.md，第 3286 行。
+% 纲要条目：特征整除阶数时的 fppf 修正
+\subsection{fppf Kummer 正合列}
+\label{n3:subsec:1105:02}
+
+\begin{proposition}\label{n3:prop:kummer-fppf}
+ 对任意概形 \(X\) 和任意正整数 \(n\)，式~\eqref{n3:eq:kummer-etale-sheaf}在 fppf 拓扑上正合。
+\end{proposition}
+\begin{proof}
+ 在\hyperref[n3:subsec:1105:01]{上一小节}的 \(B\) 中，模基、有限呈示和各纤维非零这三项性质均与 \(n\) 在 \(A\) 中是否可逆无关。因此 \(\operatorname{Spec}B\to\operatorname{Spec}A\) 总是 fppf 覆盖。单位 \(a\) 在这张覆盖上有根，而核仍在每个测试对象上由 \(\mu_n\) 描述。平展与平坦两种正合列可对照 \cite[第~59.28~节，Tag~03PK]{StacksProject}。
+\end{proof}
+
+取 \(K=\mathbb F_p(s)\)。单位 \(s\) 在任何可分扩张中都没有 \(p\) 次根。事实上，\(s\) 在 \(s=0\) 处的赋值为一，故不是 \(K\) 中的 \(p\) 次幂；\(T^p-s\) 在此处满足 Eisenstein 判据，添入一根得到 \(p\) 次纯不可分扩张。由\subsecref{n3:subsec:1104:04}，域上的每张平展覆盖片都是有限可分扩张的谱的不交并，所以即使在平展局部也不能给 \(s\) 开 \(p\) 次方。反之，根域本身的谱就是一张 fppf 覆盖。在这张覆盖的自纤维积上，两个根之比不等于一。写 \(u^p=s,\ L=K(u)\)，则
+\[
+       L\otimes_K L\simeq L[e]/(e^p),\qquad
+       e=1\otimes u-u\otimes1 .
+\]
+右边以第一个因子为系数环，两个根之比为 \(1+e/u\)。其中 \(e\ne0\)，所以这个比值不等于一。在域 \(L\) 中唯一的 \(p\) 次单位根是一，不能通过更换 \(L\) 上的根使这个比值变为一。相应挠子也没有 \(K\)-点，故给出非零的 fppf 上同调类。
+
+% 纲要位置：数论计划纲要.md，第 3287 行。
+% 纲要条目：Artin–Schreier 序列
+\subsection{Artin–Schreier 正合列}
+\label{n3:subsec:1105:03}
+
+在特征 \(p\) 下还可以解可分方程。设 \(X\) 是 \(\mathbb F_p\)-概形，在加法群层上令 \(\wp(z)=z^p-z\)。由于二项式展开中的中间系数都为零，\(\wp\) 是加法同态。它给出平展拓扑上的\term[ArtinSchreierxulie]{Artin--Schreier 正合列}[Artin--Schreier exact sequence]。\footnote{阿廷（Emil Artin，1898--1962）与施赖尔（Otto Schreier，1901--1929）共同研究了正特征域的循环扩张。}
+\begin{equation}\label{n3:eq:artin-schreier-etale-sheaf}
+  0\longrightarrow\underline{\mathbb F_p}\longrightarrow\mathbb G_a
+     \xrightarrow{\wp}\mathbb G_a\longrightarrow0 .
+\end{equation}
+这里左项取 \(\mathbb F_p\) 的加法群。因为 \(T^p-T=\prod_{c\in\mathbb F_p}(T-c)\) 的不同因子两两互素，核概形恰是 \(p\) 份底的不交并。任一测试概形上的核截面把该概形分成对应各个 \(c\in\mathbb F_p\) 的开闭子集，并在对应的子集上取常值 \(c\)。这正是常值层的截面。
+
+\ProseParagraphBreak
+
+在仿射测试对象 \(U=\operatorname{Spec}A\) 上，给定 \(a\in A\)。多项式 \(z^p-z-a\) 首一，故根代数 \(A[z]/(z^p-z-a)\) 是秩为 \(p\) 的有限自由 \(A\)-模。又因多项式的导数恒为 \(-1\)，这个代数的谱给出满的有限平展覆盖。两根之差属于核，故根概形是 \(\underline{\mathbb F_p}\)-挠子。这个证明对 fppf 拓扑同样适用。参见 \cite[第~59.63~节，Tag~0A3J]{StacksProject}。
+
+\begin{lemma}\label{n3:lem:affine-additive-torsors}
+ 在 \(X=\operatorname{Spec}A\) 上，关于平展或 fppf 拓扑的每个 \(\mathbb G_a\)-挠子都有截面。因此对这两种拓扑 \(\tau\)，均有 \(H^1_\tau(X,\mathbb G_a)=0\)。
+\end{lemma}
+\begin{proof}
+ 取一组平凡化挠子的覆盖，再用仿射开集细分。平坦且局部有限呈示的态射是开映射，这在\subsecref{n3:subsec:1104:02}的覆盖讨论中已用到。由于 \(X\) 拟紧，从这些开像中可选有限子覆盖。其仿射源的不交并形如 \(\operatorname{Spec}B\)，底环映射 \(A\to B\) 忠实平坦。记所选截面沿两个投影的拉回为 \(s_1,s_2\)。唯一使 \(s_2=s_1+c\) 成立的 \(c\) 是 \(B\otimes_A B\) 中的加法余圈，它在 \(B\otimes_A B\otimes_A B\) 中的交错和为零。由\cref{n3:lem:augmented-tensor-descent}，存在 \(b\in B\)，使 \(c=1\otimes b-b\otimes1\)。把所选截面减去 \(b\)，其两个限制就相同了。挠子的层条件将它黏成一个 \(A\)-截面。
+\end{proof}
+由式~\eqref{n3:eq:artin-schreier-etale-sheaf}的长正合列，任意仿射 \(\mathbb F_p\)-概形都满足
+\[
+ H^1_{\mathrm{\acute et}}(\operatorname{Spec}A,\underline{\mathbb F_p})
+      \simeq A/\wp(A).
+\]
+右边取加法群的商。给余类选代表 \(a\)，对应的挠子是 \(z^p-z=a\)，连同指定的加法平移作用。更换代表 \(a+\wp(b)\) 就是把根改为 \(z+b\)。
+
+% 纲要位置：数论计划纲要.md，第 3288 行。
+% 纲要条目：Kummer 上同调的线丛解释
+\subsection{Kummer 上同调的线丛解释}
+\label{n3:subsec:1105:04}
+
+对概形 \(X\)，线丛的同构类以张量积为群运算，构成\term[Picardqun]{Picard 群}[Picard group] \(\operatorname{Pic}(X)\)。每个线丛 \(\mathcal L\) 的局部基组成一个 \(\mathbb G_m\)-挠子，作用是把基乘以单位。反过来，对一个 \(\mathbb G_m\)-挠子选局部截面 \(s_i\)，写 \(s_j=s_i g_{ij}\)。在每一片上取秩一自由模，令基元满足 \(e_j=g_{ij}e_i\)。按\secref{n3:sec:1102}的方向，从第 \(i\) 份到第 \(j\) 份的比较同构要把 \(e_i\) 送到 \(g_{ij}^{-1}e_j\)。
+
+\ProseParagraphBreak
+
+若各片是底的普通开集，这正是\hyperref[n3:ch:10]{上一章}构造线丛的方法；在平展或 fppf 覆盖上，由\cref{n3:thm:faithfully-flat-module-descent,n3:prop:descend-module-finiteness}，模及其有限局部自由性都能下降。具体地，在每张底仿射图上细分覆盖，选有限片合成一张忠实平坦的仿射覆盖，沿它下降，再由同态下降的唯一性将各图的结果黏合。对底的每一点，在覆盖中取其上方的一点。纤维扩张到上方的剩余域后维数为一，扩域不改变维数，所以所得的层确实处处秩一。这两个构造互逆，改变 \(s_i\) 只相当于更换局部基，余圈相乘则对应线丛的张量积。因此两种拓扑都有 \(H^1_\tau(X,\mathbb G_m)\simeq\operatorname{Pic}(X)\)。\symidx{\(\operatorname{Pic}(X)\)：线丛的 Picard 群}
+
+\begin{proposition}\label{n3:prop:kummer-pic-sequence}
+ 设 \(n\ge1\) 是整数。取 \(\tau\) 为 fppf 拓扑，若 \(n\) 在 \(X\) 上可逆，也可取平展拓扑。设 \(U=\Gamma(X,\mathcal O_X)^\times\)，则有自然短正合列
+ \[
+    1\longrightarrow U/U^n\longrightarrow H^1_\tau(X,\mu_n)
+        \longrightarrow \operatorname{Pic}(X)[n]\longrightarrow 0 .
+ \]
+ 此处 \(\operatorname{Pic}(X)[n]\) 由 \(n\) 次张量幂平凡的线丛的同构类组成。
+\end{proposition}
+\begin{proof}
+ Kummer 长正合列在整体单位群上诱导 \(a\mapsto a^n\)，在 \(H^1_\tau(X,\mathbb G_m)\) 上把过渡函数 \(g_{ij}\) 换成 \(g_{ij}^n\)，因而把 \(\mathcal L\) 换成 \(\mathcal L^{\otimes n}\)。取前一映射的余核、后一映射的核，即得所列短正合列。
+
+ 直接看其中的映射，也能辨认一个挠子所保留的数据。若给定线丛 \(\mathcal L\) 与同构 \(\theta:\mathcal L^{\otimes n}\xrightarrow{\sim}\mathcal O_X\)，就考虑各个测试对象上满足 \(\theta(e^{\otimes n})=1\) 的局部基 \(e\)。它们构成一个 \(\mu_n\)-挠子，因为任意两个这样的基之比是单位根，且开方覆盖能局部把任一基调整到满足等式。反过来，以 \(\mu_n\) 值的过渡函数构造线丛时，各局部基的 \(n\) 次张量幂会黏成其张量幂的整体基，由此得到 \(\theta\)。两构造在每张平凡化图上互逆，故在同构类上互逆。若 \(\mathcal L=\mathcal O_X\)、\(\theta(1)=a^{-1}\)，满足条件的基恰是 \(a\) 的 \(n\) 次根；改变 \(\mathcal L\) 的整体基只会把 \(a\) 改变一个 \(n\) 次幂。
+\end{proof}
+再向后读一项，连接映射 \(\operatorname{Pic}(X)\to H^2_\tau(X,\mu_n)\) 将一个线丛送到零，当且仅当它是某个线丛的 \(n\) 次张量幂。这是对一个给定线丛开 \(n\) 次根的条件。与之相邻的 \(H^1_\tau(X,\mu_n)\) 则记录张量幂已经平凡并且已选定平凡化的线丛。
+
+\ProseParagraphBreak
+
+例如 \(X=\operatorname{Spec}\mathbb Z\) 上，每个线丛都来自一个秩一投射 \(\mathbb Z\)-模，因而是自由的。取 \(n=2\)，上列算出 \(H^1_{\mathrm{fppf}}(X,\mu_2)\simeq\{1,-1\}\)。其中非平凡挠子 \(z^2=-1\) 的坐标环是 \(\mathbb Z[i]\)。它在 \(\mathbb Z\) 上有限自由，在素数 \(2\) 处的纤维却只有一个二重点，所以这张开方覆盖不能在整个整数谱上用作平展覆盖。
+
+% 纲要位置：数论计划纲要.md，第 3289 行。
+% 纲要条目：加法群的 Frobenius 核
+\subsection{加法群的 Frobenius 核}
+\label{n3:subsec:1105:05}
+
+现在在特征 \(p\) 下把三个秩 \(p\) 的群概形放在同一个仿射底 \(X=\operatorname{Spec}A\) 上。常群 \(\underline{\mathbb F_p}\) 对应可分方程 \(z^p-z=a\)。给单位 \(a\in A^\times\) 开 \(p\) 次方得到 \(\mu_p\)-挠子。这些挠子的类构成 \(H^1_{\mathrm{fppf}}(X,\mu_p)\) 中的子群 \(A^\times/(A^\times)^p\)。由\cref{n3:prop:kummer-pic-sequence}，这些类给出全部 \(\mu_p\)-挠子类，当且仅当 \(\operatorname{Pic}(X)[p]=0\)。
+
+\ProseParagraphBreak
+
+对加法群，固定底概形，只在坐标上取 \(p\) 次幂，得到 \(\mathbb G_a\to\mathbb G_a\)，其核为 \(\alpha_p\)。这个群同态在 fppf 局部满射，因为对任意仿射测试对象 \(U=\operatorname{Spec}B\) 和任意 \(b\in B\)，代数 \(B[z]/(z^p-b)\) 有限呈示，且在 \(B\) 上自由、秩为 \(p\)。一般测试对象可先取仿射开覆盖。两根之间现在作差，差的 \(p\) 次幂为零。于是得到正合列及其一次上同调
+\[
+  0\longrightarrow\alpha_p\longrightarrow\mathbb G_a
+     \xrightarrow{z\mapsto z^p}\mathbb G_a\longrightarrow0,\qquad
+  H^1_{\mathrm{fppf}}(X,\alpha_p)\simeq A/A^p .
+\]
+第二式来自\cref{n3:lem:affine-additive-torsors}，其中 \(A^p\) 是 \(p\) 次幂构成的加法子群。
+
+\begin{example}\label{n3:exm:additive-multiplicative-root-actions}
+ 在 \(K=\mathbb F_p(s)\) 上，\(\operatorname{Spec}K[z]/(z^p-s)\) 可以带两种挠子结构。因 \(s\ne0\)，一个根乘以 \(\mu_p\) 的元素仍是根；两个根的比值确定群元素。也可以把 \(\alpha_p\) 的元素加到根上；这一次群元素由两个根的差确定。在双重交上，记两根为 \(u_1,u_2\)，相应的过渡元素分别是 \(u_2/u_1\) 与 \(u_2-u_1\)。作为覆盖它们给出同一个纯不可分扩张，指定的群及其作用却决定了分属 \(K^\times/K^{\times p}\) 和 \(K/K^p\) 的两个类。
+\end{example}

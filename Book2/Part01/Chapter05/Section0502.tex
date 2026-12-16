@@ -1,0 +1,127 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 5.2 Euler 乘积与解析延拓
+% 纲要位置：数论计划纲要.md，第 1477 行。
+
+\section{Euler 乘积与解析延拓}
+\label{n2:sec:0502}
+
+为什么模 \(3\) 的级数 \(1-\tfrac12+\tfrac14-\tfrac15+\cdots\) 能在 \(s=1\) 收敛，而把负号也改为正号后就发散？在前一个和里，每三项的权 \(1,-1,0\) 之和为零。在后一个和里，权 \(1,1,0\) 的周期和为 \(2\)。因此要先看整周期的贡献。
+
+\ProseParagraphBreak
+
+一般地，模 \(q\) 的主特征在每个单位类上都取 \(1\)，整周期和是 \(\varphi(q)\)。非主特征的整周期和为零，所以它的部分和至多剩下不满一个周期的项。由部分求和可以用这个上界把收敛范围推到 \(\Re s>0\)。要再往左延拓，可以按剩余类分开 \(n^{-s}\)，先延拓每一组级数。各组的单极点都在 \(s=1\)；将各组按特征值相加时，留数的和仍由整周期和决定。
+
+% 纲要位置：数论计划纲要.md，第 1479 行。
+\subsection{主特征 \texorpdfstring{\(L\)}{L} 函数的极点}
+\label{n2:subsec:0502:01}
+
+设 \(\chi\) 是模 \(q\ge1\) 的 Dirichlet 特征，写 \(s=\sigma+it\)。当 \(\sigma>1\) 时，\(|\chi(n)|\le1\) 保证定义 \(L(s,\chi)\) 的级数在紧集上绝对一致收敛。由\cref{n2:thm:dirichlet-euler}，完全乘法性给出
+\begin{equation}\label{n2:eq:dirichlet-l-euler}
+ L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}
+           =\prod_{p\nmid q}\left(1-\chi(p)p^{-s}\right)^{-1},
+ \qquad \sigma>1 .
+\end{equation}
+这里 \(p\mid q\) 时 \(\chi(p)=0\)，相应因子等于 \(1\)。在这个半平面内，把各因子的对数展开为 \(\sum_{k\ge1}\chi(p)^k p^{-ks}/k\)，再对 \(p\) 求和。所得级数各项的绝对值之和不超过 \(\log\zeta(\sigma)\)，故 \(L(s,\chi)\) 处处非零。定义及乘积分解亦见\cite[式~(25.15.1)、(25.15.2)]{DLMF-Zeta}。
+
+\ProseParagraphBreak
+
+对模 \(q\) 的主特征 \(\chi_{0,q}\)，当 \(\sigma>1\) 时，式\eqref{n2:eq:dirichlet-l-euler}给出 \(L(s,\chi_{0,q})=\zeta(s)\prod_{p\mid q}(1-p^{-s})\)。右端用\cref{n2:thm:zeta-meromorphic}延拓到整个复平面；各有限因子在 \(1\) 处不为零，于是唯一的极点是 \(s=1\) 的单极点，且
+\begin{equation}\label{n2:eq:principal-l-residue}
+ \operatorname*{Res}_{s=1}L(s,\chi_{0,q})
+ =\prod_{p\mid q}(1-p^{-1})=\frac{\varphi(q)}q .
+\end{equation}
+这个留数正是一个周期中非零项所占的比例。\(q=1\) 时乘积为空，模 \(1\) 的特征在所有整数上取 \(1\)，所得函数就是 \(\zeta\)。
+
+% 纲要位置：数论计划纲要.md，第 1480 行。
+\subsection{非主特征的有界部分和}
+\label{n2:subsec:0502:02}
+
+设 \(\chi\) 非主，置 \(A_\chi(u)=\sum_{1\le n\le u}\chi(n)\)。取一个单位 \(b\) 使 \(\chi(b)\ne1\)。乘以 \(b\) 置换一个周期的剩余类，而每项特征值都乘了 \(\chi(b)\)，故 \(\sum_{r=1}^{q}\chi(r)=\chi(b)\sum_{r=1}^{q}\chi(r)\)。因此每个完整周期的和为零。\(A_\chi(u)\) 只剩最后不满一个周期的项，每项的模至多为 \(1\)，所以 \(\lvert A_\chi(u)\rvert\le q\)。
+
+\begin{proposition}\label{n2:prop:dirichlet-nonprincipal-tail}
+ 若 \(\chi\) 是模 \(q\) 的非主特征，则定义 \(L(s,\chi)\) 的级数在 \(\Re s>0\) 局部一致收敛。在此半平面内，对整数 \(N\ge1\) 有
+ \[
+ \left|L(s,\chi)-\sum_{n\le N}\frac{\chi(n)}{n^s}\right|
+    \le q N^{-\sigma}\left(1+\frac{|s|}{\sigma}\right),
+ \qquad \sigma=\Re s .
+ \]
+\end{proposition}
+\begin{proof}
+ 取整数 \(M>N\)。在 \(N<n\le M\) 上作部分求和，得
+ \[
+  \sum_{N<n\le M}\frac{\chi(n)}{n^s}
+     =A_\chi(M)M^{-s}-A_\chi(N)N^{-s}
+       +s\int_N^M A_\chi(u)u^{-s-1}\,\mathrm du .
+ \]
+ 当 \(\sigma>0\) 且 \(M\to\infty\) 时，第一项趋于零，最后一项的模至多为 \(q|s|\int_N^\infty u^{-\sigma-1}\,\mathrm du\)。用 \(|A_\chi(N)|\le q\) 估计另一个端点项，就得到所给的尾界。紧集上 \(\sigma\) 有正下界，\(|s|\) 有上界，故级数局部一致收敛到全纯函数。
+\end{proof}
+
+\begin{example}\label{n2:exm:dirichlet-three-at-one}
+ 回到节首的模 \(3\) 级数。非主特征 \(\chi_3\) 在 \(1,2,0\) 三类上依次取 \(1,-1,0\)，所以每个周期给出一个倒数之差。为了把这些差合并，用 \(\int_0^1 x^{n-1}\,\mathrm dx=1/n\) 写出每个倒数，同一周期就会留下因子 \(1-x\)。在 \(s=1\) 处得到
+ \[
+ L(1,\chi_3)=\sum_{k\ge0}\left(\frac1{3k+1}-\frac1{3k+2}\right)
+       =\int_0^1\frac{\mathrm dx}{1+x+x^2}
+       =\frac{\pi}{3\sqrt3}.
+ \]
+ 中间一步将第 \(k\) 个差写成 \(\int_0^1 x^{3k}(1-x)\,\mathrm dx\)，由非负项可逐项积分。求和后约去 \(1-x\) 得到所示分母。最后配方 \(1+x+x^2=(x+1/2)^2+3/4\)，得原函数 \(\tfrac2{\sqrt3}\arctan((2x+1)/\sqrt3)\)。在 \(x=1,0\) 处，反正切的值分别为 \(\pi/3,\pi/6\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1481 行。
+\subsection{用 Hurwitz \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数作延拓}
+\label{n2:subsec:0502:03}
+
+要进一步延拓，可以先看固定剩余类 \(r\bmod q\) 中的 \(n^{-s}\)。取 \(1\le r\le q\)，写 \(n=q\ell+r\)，提出 \(q^{-s}\) 后，剩下的级数从 \(r/q\) 开始，后续各项的底数每次加 \(1\)。一般地，若 \(0<\alpha\le1\)，在 \(\sigma>1\) 上由 \(\zeta(s,\alpha)=\sum_{\ell\ge0}(\ell+\alpha)^{-s}\) 定义\term[Hurwitzzetahanshu]{Hurwitz \(\zeta\) 函数}[Hurwitz zeta function]\footnote{赫尔维茨（Adolf Hurwitz，1859--1919），德国数学家，研究了这一族 \(\zeta\) 函数及其与 Dirichlet \(L\) 函数的关系。}。在绝对收敛域内，将各个剩余类的和乘上相应的特征值，得到
+\begin{equation}\label{n2:eq:dirichlet-l-hurwitz}
+ L(s,\chi)=q^{-s}\sum_{r=1}^q\chi(r)\zeta(s,r/q).
+\end{equation}
+这样选取代表，公式也适用于 \(q=1\)，此时唯一一项就是 \(\zeta(s,1)=\zeta(s)\)。Hurwitz 级数的定义，以及 \(q>1\) 时略去 \(r=q\) 项的分组公式，分别见\cite[式~(25.11.1)、(25.15.3)]{DLMF-Zeta}。\symidx{\(\zeta(s,\alpha)\)：起点为 \(\alpha\) 的 Hurwitz \(\zeta\) 函数}
+
+\begin{theorem}\label{n2:thm:dirichlet-l-continuation}
+ 对模 \(q\ge1\) 的任一 Dirichlet 特征 \(\chi\)，\(L(s,\chi)\) 在整个复平面有唯一的亚纯延拓。若 \(\chi\) 是非主特征，则延拓后的 \(L(s,\chi)\) 是整函数。若 \(\chi\) 是主特征，则 \(L(s,\chi)\) 只有一个极点，即 \(s=1\) 处的单极点，留数为 \(\varphi(q)/q\)。若 \(\chi\) 是由导子为 \(f\) 的本原特征 \(\chi^\ast\) 诱导的，则在整个复平面上有亚纯恒等式
+ \[
+ L(s,\chi)=L(s,\chi^\ast)
+     \prod_{\substack{p\mid q\\p\nmid f}}(1-\chi^\ast(p)p^{-s}).
+ \]
+\end{theorem}
+\begin{proof}
+ 对 \(u\mapsto(u+\alpha)^{-s}\) 在从 \(0\) 到正整数 \(N\) 的区间上使用\cref{n2:prop:finite-euler-maclaurin}。先取 \(\sigma>1\)，令 \(N\to\infty\)。Euler--Maclaurin 公式在下端只计了一半，因此要加回 \(\alpha^{-s}/2\)。记 \((s)_j=s(s+1)\cdots(s+j-1)\)，\(\widetilde B_j\) 如\cref{n2:def:bernoulli-recursion}。对每个整数 \(m\ge1\) 得
+ \[
+ \begin{aligned}
+ \zeta(s,\alpha)
+   &=\frac{\alpha^{1-s}}{s-1}+\frac{\alpha^{-s}}2
+     +\sum_{j=1}^m\frac{B_{2j}}{(2j)!}(s)_{2j-1}\alpha^{1-s-2j}\\
+   &\quad-\frac{(s)_{2m}}{(2m)!}
+        \int_0^\infty\widetilde B_{2m}(u)(u+\alpha)^{-s-2m}\,\mathrm du .
+ \end{aligned}
+ \]
+ 由周期性，\(\widetilde B_{2m}\) 有界。\(\alpha>0\) 保证积分下端无奇点；在半平面 \(\sigma>1-2m\) 的任一紧集上，可取 \(\delta>0\) 使 \(\sigma+2m\ge1+\delta\)。当 \(u\ge1\) 时，被积函数的模就不超过 \(C_m u^{-1-\delta}\)。因此积分在该半平面内全纯。随 \(m\) 增大，这些半平面覆盖全平面，恒等定理保证各次所得的延拓相合。唯一的极点来自第一项，在 \(1\) 处的留数为 \(1\)。
+
+ 将延拓代回式\eqref{n2:eq:dirichlet-l-hurwitz}，可见 \(s=1\) 处的留数为 \(q^{-1}\sum_{r=1}^q\chi(r)\)。非主特征的和为零，此时可能的单极点可去。主特征的和是 \(\varphi(q)\)，与式\eqref{n2:eq:principal-l-residue}相符。最后，式\eqref{n2:eq:induced-l-bad-factors}已在 \(\sigma>1\) 给出所述有限乘积，两边现都已延拓，由恒等定理可知在全平面上相等。
+\end{proof}
+
+Hurwitz \(\zeta\) 函数的 Euler--Maclaurin 展开还给出每个固定模数的竖带增长界。给定实数 \(A<B\)，取 \(m\ge1\) 使 \(A+2m>1\)。当 \(A\le\sigma\le B,\ |t|\ge1\) 时，积分的绝对值对 \(\sigma,t\) 一致有界，外面的 \((s)_{2m}\) 至多按 \(2m\) 次幂增长。对有限个 \(\alpha=r/q\) 求和，得到
+\begin{equation}\label{n2:eq:dirichlet-l-strip-polynomial}
+ |L(\sigma+it,\chi)|\ll_{A,B,m,q}(1+|t|)^{2m}.
+\end{equation}
+\secref{n2:sec:0505}将用到竖带内存在多项式界这一事实，并从两条边界上的估计求出导子对凸性界的影响。
+
+% 纲要位置：数论计划纲要.md，第 1482 行。
+\subsection{不完全 \texorpdfstring{\(L\)}{L} 函数}
+\label{n2:subsec:0502:04}
+
+设 \(S\) 为有限素数集。只对没有 \(S\) 中素因子的正整数求和，所得函数称为删去 \(S\) 处因子的\term[buwanquanLhanshu]{不完全 \(L\) 函数}[incomplete \(L\)-function]。在 \(\sigma>1\) 内由绝对收敛的 Euler 乘积得
+\[
+ L^S(s,\chi)=
+ \sum_{\substack{n\ge1\\p\nmid n\ (p\in S)}}\frac{\chi(n)}{n^s}
+   =L(s,\chi)\prod_{p\in S}(1-\chi(p)p^{-s}).
+\]
+右端同样给出全平面上的延拓。若 \(q\mid Q\)，将 \(\chi\) 从模 \(q\) 提升到模 \(Q\) 时，则可取 \(S=\{p:p\mid Q,\ p\nmid q\}\)。已经整除 \(q\) 的素数再提高指数，不改变非单位取零的条件，其余新添的每个素数各删去一个因子。
+
+\begin{example}\label{n2:exm:l-three-nine-fifteen}
+ 将\cref{n2:exm:dirichlet-three-at-one}的 \(\chi_3\) 分别提升到模 \(9\) 与模 \(15\)，记为 \(\chi_9,\chi_{15}\)。模 \(9\) 与模 \(3\) 有相同的素因子，故 \(L(s,\chi_9)=L(s,\chi_3)\)。在模 \(15\) 时还要删去 \(5\)。由于 \(\chi_3(5)=-1\)，有
+ \[
+  L(s,\chi_{15})=(1+5^{-s})L(s,\chi_3),\qquad
+  L(1,\chi_{15})=\frac{2\pi}{5\sqrt3}.
+ \]
+ 因子 \(1+5^{-s}\) 还在 \(s=(2j+1)\pi i/\log 5\)（\(j\in\mathbb Z\)）处有单零点。即使导子相同，记录零点时也须知道删去了哪些素数。
+\end{example}

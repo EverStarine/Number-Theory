@@ -1,0 +1,124 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2401 至 2406 行。
+
+\section{Hardy--Ramanujan 分拆渐近式}
+\label{n2:sec:2705}
+
+五边形数递推要用较小下标处的分拆数来计算 \(p(n)\)。若只想在 \(n\) 很大时估计 \(p(n)\)，可以用 Cauchy 公式，直接在单位圆内对 \(P(q)\) 积分来取 \(q^n\) 的系数。接下来要选定积分半径，再确定圆周上哪些点对积分的贡献最大。
+
+\ProseParagraphBreak
+
+当 \(q\) 沿正实轴趋于 \(1\) 时，分拆乘积中的因子 \((1-q^m)^{-1}\) 逐个变大。模反演公式能算出 \(P(q)\) 在 \(1\) 附近的增长速度。把它与取系数时的 \(q^{-n}\) 合在一起，可以选定半径并确定主弧的宽度。余下的弧段则用分拆乘积本身来估计。
+
+\subsection{分拆生成函数的模反演公式}
+\label{n2:subsec:2705:01}
+
+对 \(\tau\in\mathbb H\)，写 \(q=e^{2\pi i\tau}\)，定义\term[Dedekindetahanshu]{Dedekind \(\eta\) 函数}[Dedekind eta function]
+\[
+ \eta(\tau)=e^{\pi i\tau/12}\prod_{m\ge1}(1-e^{2\pi im\tau}).
+\]
+由\secref{n2:sec:2701} 的收敛估计，\(\eta\) 在上半平面没有零点。又由\secref{n2:sec:2505}中已证的乘积公式，\(\eta^{24}=\Delta\)。结合 \(\Delta(-1/\tau)=\tau^{12}\Delta(\tau)\) 和 \((-i)^{12}=1\)，可知 \(\eta(-1/\tau)\) 与 \((-i\tau)^{1/2}\eta(\tau)\) 的二十四次幂相同。这里采用右半平面中在正实轴上取正值的平方根。两个函数之比全纯且取值于有限集，因上半平面连通而必为常数；在不动点 \(\tau=i\) 处该比值为一。故
+\[
+ \eta(-1/\tau)=(-i\tau)^{1/2}\eta(\tau).
+\]
+
+为了在半径为 \(e^{-t}\) 的圆周上应用反演公式，以下以 \(z=t-i\theta\) 表示复变量，其中 \(t>0\)，\(\theta\) 为圆周上的辐角。将 \(\tau=iz/(2\pi)\) 代入，变换前后的两个指数参数分别为 \(e^{-z}\)、\(e^{-4\pi^2/z}\)。写 \(A=\pi^2/6\)，由 \(\eta(\tau)=e^{-z/24}/P(e^{-z})\) 及上面的反演公式得
+\begin{equation}\label{n2:eq:2705:inversion}
+ P(e^{-z})=\left(\frac{z}{2\pi}\right)^{1/2}
+    \exp\!\left(\frac A z-\frac z{24}\right)P(e^{-4\pi^2/z}).
+\end{equation}
+例如在正实轴上 \(t\downarrow0\) 时，最后一个因子是 \(1+O(e^{-4\pi^2/t})\)。这是 \(P(w)\) 在 \(w=0\) 附近的 Taylor 展开给出的估计。沿圆周取系数时还须控制 \(\theta\ne0\) 的情形。
+
+\subsection{鞍点附近的尺度}
+\label{n2:subsec:2705:02}
+
+在圆周上取 \(q=e^{-t+i\theta}\)，用 \(z=t-i\theta\) 写出 Cauchy 公式
+\begin{equation}\label{n2:eq:2705:circle}
+ p(n)=\frac1{2\pi}\int_{-\pi}^{\pi}P(e^{-z})e^{nz}\,\mathrm d\theta .
+\end{equation}
+式~\eqref{n2:eq:2705:inversion} 中变化最快的因子与 \(e^{nz}\) 合并为 \(e^{A/z+Nz}\)，其中本节暂记 \(N=n-1/24\)。若 \(n\ge1\)，在正实轴上选取
+\[
+ t=\sqrt{A/N},
+\]
+便有 \(-A/t^2+N=0\)。这是指数 \(A/z+Nz\) 对 \(z\) 的导数在 \(z=t\) 处为零的条件。由于 \(z=t-i\theta\)，沿圆周展开时关于 \(\theta\) 的一次项也消失。沿实轴看，\(A/t+Nt\) 在这里取到最小值。沿圆周看，指数的实部却在 \(\theta=0\) 处取到最大值，因为 \(\Re(1/z)=t/(t^2+\theta^2)\)。这就是选取这个鞍点的理由。在 \(|\theta|\le t/2\) 内由几何级数展开，
+\begin{equation}\label{n2:eq:2705:saddle}
+ \frac{A}{t-i\theta}+N(t-i\theta)
+  =\frac{2A}{t}-\frac{A\theta^2}{t^3}
+       +O\!\left(\frac{|\theta|^3}{t^4}\right).
+\end{equation}
+负的二次项给出高斯权 \(\exp(-A\theta^2/t^3)\)，它在 \(|\theta|\) 约为 \(t^{3/2}\) 时已有显著衰减。因此取稍宽的主弧 \(|\theta|\le t^{7/5}\)。当 \(n\to\infty\) 时，主弧宽度与 \(t^{3/2}\) 之比趋于无穷，而式~\eqref{n2:eq:2705:saddle} 中的余项一致为 \(O(t^{1/5})\)。因此在计算主项时，既可以把高斯积分延至整条实轴，又可以忽略高于二次的项。
+
+\subsection{渐近主项的计算}
+\label{n2:subsec:2705:03}
+
+当 \(q\) 接近一个 \(k\) 次单位根时，凡 \(m\) 是 \(k\) 的倍数，分母 \(1-q^m\) 都趋向零，对应的倒数因子也变大。这些因子会不会使其他单位根附近的弧段也对主项有贡献？我们在圆周上逐点将 \(|P(q)|\) 与 \(P(e^{-t})\) 比较。
+\begin{lemma}\label{n2:lem:2705:minor}
+ 存在绝对常数 \(c>0\)，使 \(0<t\le1,\ |\theta|\le\pi\) 时有
+ \[
+ \frac{|P(e^{-t+i\theta})|}{P(e^{-t})}
+ \le\exp\!\left(-\frac c t\frac{\theta^2}{t^2+\theta^2}\right).
+ \]
+\end{lemma}
+\begin{proof}
+ 记 \(r=e^{-t}\)。用对数级数展开并逐项取实部，有
+ \[
+ \log P(r)-\log|P(re^{i\theta})|
+  =\sum_{m,j\ge1}\frac{r^{mj}}j(1-\cos(mj\theta))
+  \ge\sum_{m\ge1}r^m(1-\cos(m\theta)).
+ \]
+ 由于 \(1-\cos(mj\theta)\ge0\)，保留 \(j=1\) 的全部项便得到最后的下界。取几何级数的实部，最后的和等于
+ \[
+ \frac{r}{1-r}-\Re\frac{re^{i\theta}}{1-re^{i\theta}}
+  =\frac{r(1+r)(1-\cos\theta)}
+   {(1-r)\bigl((1-r)^2+2r(1-\cos\theta)\bigr)} .
+ \]
+ 在所给范围内 \(1-r\asymp t,\ r\ge e^{-1}\)。又因 \(1-\cos\theta=2\sin^2(\theta/2)\asymp\theta^2\)，代入即得所需下界，再取指数。
+\end{proof}
+
+\begin{theorem}[Hardy--Ramanujan 分拆渐近式]\label{n2:thm:2705:asymptotic}
+ 当正整数 \(n\to\infty\) 时，
+ \[
+ p(n)\sim\frac{1}{4\sqrt3\,n}
+             \exp\!\left(\pi\sqrt{\frac{2n}{3}}\right).
+ \]
+\end{theorem}
+\begin{proof}
+ 在式~\eqref{n2:eq:2705:circle} 中取半径 \(e^{-t}\)，其中 \(t=\sqrt{A/N}\)。在主弧 \(|\theta|\le t^{7/5}\) 上，
+ \(\Re(1/z)=t/(t^2+\theta^2)\ge1/(2t)\) 对充分小的 \(t\) 成立。因此式~\eqref{n2:eq:2705:inversion} 的最后一个因子一致为 \(1+O(e^{-2\pi^2/t})\)，而 \(z^{1/2}=t^{1/2}(1+O(t^{2/5}))\)。用式~\eqref{n2:eq:2705:saddle} 展开指数后，主弧所贡献的积分为
+ \[
+ \frac{e^{2A/t}}{2\pi}\sqrt{\frac{t}{2\pi}}
+ \int_{-t^{7/5}}^{t^{7/5}}e^{-A\theta^2/t^3}\bigl(1+O(t^{1/5})\bigr)
+                      \,\mathrm d\theta .
+ \]
+ 误差在整段上一致成立，高斯权为正，故误差项的积分至多为高斯积分乘以 \(O(t^{1/5})\)。作代换 \(v=\theta/t^{3/2}\)，新端点为 \(\pm t^{-1/10}\)。由 \(\int_R^\infty e^{-Av^2}\,\mathrm dv\le e^{-AR^2}/(2AR)\)，可将积分延至实直线。用 \(\int_{\mathbb R}e^{-Av^2}\,\mathrm dv=\sqrt{\pi/A}\)，主弧贡献为
+ \begin{equation}\label{n2:eq:2705:main}
+ \frac{t^2 e^{2A/t}}{2\pi\sqrt{2A}}\bigl(1+O(t^{1/5})\bigr).
+ \end{equation}
+
+ 在其余弧上，\(\theta^2/(t^2+\theta^2)\) 随 \(|\theta|\) 增加而增大，从 \(|\theta|=t^{7/5}\) 起至少为常数乘 \(t^{4/5}\)。由\cref{n2:lem:2705:minor}，其积分的绝对值至多是
+ \[
+  e^{nt}P(e^{-t})\exp(-c_1t^{-1/5})
+       \ll t^{1/2}e^{2A/t}\exp(-c_1t^{-1/5})
+ \]
+ 的常数倍，其中 \(c_1>0\)。与主项相除，所得 \(O(t^{-3/2}e^{-c_1t^{-1/5}})\) 小于 \(t\) 的任意固定正次幂。这一估计覆盖从主弧外缘到 \(\pm\pi\) 的全部弧段。
+
+ 最后将 \(t^2=A/N\) 代回式~\eqref{n2:eq:2705:main}，主项化为 \(e^{2\sqrt{AN}}/(4\sqrt3\,N)\)。因 \(N=n-1/24\)，有 \(\sqrt N-\sqrt n=O(n^{-1/2})\) 且 \(n/N=1+O(n^{-1})\)。换回 \(n\) 不改变渐近等价关系，即得定理。
+\end{proof}
+例如五边形数递推给出 \(p(50)=204226,\ p(200)=3972999029388\)。定理的主项在这两点分别约为 \(217590.5\) 和 \(4.10025\times10^{12}\)，相对误差约为 \(6.5\%\) 和 \(3.2\%\)。
+
+\subsection{单位根附近的弧段贡献}
+\label{n2:subsec:2705:04}
+
+在\chapref{n2:ch:18}的圆法中，用正交关系将表示数写为单位圆上的积分，再在有理数附近辨认主弧。这里用 Cauchy 公式取出一个 Taylor 系数，也得到一圈积分。半径可在单位圆内自由选取，鞍点条件固定了最便于提取首项的半径；\(\eta\) 的反演公式则算出了这段弧上指数的系数 \(A\) 和平方根因子。计算 \(p(n)\) 的前因子 \(1/(4\sqrt3\,n)\) 时，反演公式的平方根因子给出 \(t^{1/2}\)，高斯积分的弧宽再给出 \(t^{3/2}\)，两者相乘便是与 \(1/n\) 同阶的 \(t^2\)。
+
+\ProseParagraphBreak
+
+若还要分辨小于主项的指数项，\cref{n2:lem:2705:minor}的整体上界便不够精细，因为它把各个单位根的贡献一起估去。要在 \(e^{2\pi i h/k}\) 附近单独估计 \(P(q)\)，取 \(k>0,\ (h,k)=1\)，用底行为 \((k,-h)\) 的 \(\gamma\in\operatorname{SL}_2(\mathbb Z)\) 将尖点 \(h/k\) 送到 \(\infty\)。写 \(\tau=x+iy\)，则
+\[
+ \Im(\gamma\tau)=\frac{y}{k^2((x-h/k)^2+y^2)} .
+\]
+例如固定 \(k\) 和 \(C>0\)，当 \(|x-h/k|\le Cy\) 时，右边至少是 \(1/(k^2(1+C^2)y)\)，随 \(y\downarrow0\) 一致趋于无穷。在这样的弧上，可由 \(\eta(\tau+1)=e^{\pi i/12}\eta(\tau)\) 和反演公式把 \(\eta(\tau)\) 换成 \(\eta(\gamma\tau)\) 乘以相应因子，再用乘积展开的首项估计 \(\eta(\gamma\tau)\)。
+
+\ProseParagraphBreak
+
+Hardy 与 Ramanujan 在原文中先列出这里的渐近主项，再把圆周按有理数分弧，以求得更精细的展开\cite[第~79~页式~(1.41) 及第~5~节]{Hardy-Ramanujan-Partitions}。

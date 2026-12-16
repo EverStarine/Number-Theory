@@ -1,0 +1,140 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 24.2 Tate 代数与刚性空间
+
+\section{Tate 代数与刚性空间}
+\label{n3:sec:2402}
+
+\hyperref[n3:sec:2401]{上节}的限制幂级数在逆置 \(\pi\) 后仍可在闭单位圆盘上求值。现在把圆盘用 \(|T|\le|\pi|\) 的小闭盘与 \(|\pi|\le|T|\le1\) 的外侧圆环覆盖起来。因为圆环上的 \(T\) 不为零，函数可以含有 \(T\) 的负幂。要知道两块上的函数能否合成整个圆盘上的函数，可以比较它们在交集 \(|T|=|\pi|\) 上的 Laurent 系数。
+
+\subsection{Gauss 范数}
+\label{n3:subsec:2402:01}
+
+设 \(K\) 是带非平凡绝对值的完备离散赋值域，整数环为 \(R\)，统一化元为 \(\pi\)，剩余域为 \(k=R/\pi R\)。对多重指标 \(\nu=(\nu_1,\ldots,\nu_n)\in\mathbb Z_{\ge0}^n\)，记 \(T^\nu=\prod_jT_j^{\nu_j}\)、\(|\nu|=\sum_j\nu_j\)。取系数趋于零的幂级数组成的环
+\[
+   K\langle T_1,\ldots,T_n\rangle
+     =\left\{\sum_\nu a_\nu T^\nu:\ a_\nu\in K,\quad
+                         |a_\nu|\longrightarrow0\quad(|\nu|\to\infty)\right\},
+\]
+称为 \(n\) 个变元的\term[Tatedaishu]{Tate 代数}[Tate algebra]。\symidx{\(K\langle T_1,\ldots,T_n\rangle\)：闭单位多圆盘的 Tate 代数}由于趋于零的系数列有界，乘以同一个 \(\pi\) 的幂就能把系数全部移入 \(R\)。因此这个环正是 \(R\langle T_1,\ldots,T_n\rangle[1/\pi]\)。在 \(K\) 的任意完备扩域中，只要每个 \(|t_j|\le1\)，就有 \(|a_\nu t^\nu|\le |a_\nu|\)。非 Archimedes 三角不等式把任意有限段尾和的绝对值控制在其中最大项的绝对值以内，所以按总次数截断所得的多项式一致收敛。记
+\[
+                \|f\|_{\mathrm G}=\max_\nu |a_\nu|,
+\]
+并取 \(\|0\|_{\mathrm G}=0\)，称为\term[Gaussfanshu]{Gauss 范数}[Gauss norm]。非零级数的系数趋于零，所以上式中的最大值确实取得。
+
+\begin{proposition}\label{n3:prop:tate-gauss-norm}
+ Tate 代数按 Gauss 范数是完备的，且任意两个元素都满足
+ \(\|fg\|_{\mathrm G}=\|f\|_{\mathrm G}\|g\|_{\mathrm G}\)。
+\end{proposition}
+\begin{proof}
+ 对 Gauss 范数下的 Cauchy 列逐个系数取极限。给定 \(\varepsilon>0\)，选取列中一项，使其与以后各项之差的范数都小于 \(\varepsilon/2\)。这一项只有有限个系数的绝对值大于或等于 \(\varepsilon/2\)，故极限系数在这些指标以外的绝对值至多为 \(\varepsilon/2\)。这样所得级数仍在 Tate 代数中。对所有指标同时用同一差值估计，又可知原列依范数收敛到它。
+
+ 系数的卷积公式先给出乘积范数的上界；也可先对多项式计算，再用截断取极限。设 \(f,g\) 均非零，各除以自己的一个最大绝对值系数，便可设二者范数都是一。此时系数全在 \(R\) 中，约化到 \(k\) 后只剩有限多个非零项，得到两个非零多项式 \(\widetilde f,\widetilde g\)。约化与乘法可交换，而 \(k[T_1,\ldots,T_n]\) 是整环，所以 \(fg\) 至少有一个单位系数，其范数也为一。乘回原先除去的系数即得等式。
+\end{proof}
+
+\begin{example}\label{n3:exm:gauss-norm-rational-points}
+ 取 \(K=\mathbb Q_p\)。多项式 \(T^p-T\) 的 Gauss 范数为一，但对每个 \(t\in\mathbb Z_p\)，由费马小定理可知 \(|t^p-t|_p\le p^{-1}\)。在剩余域为 \(\mathbb F_{p^2}\) 的无分歧二次扩张中，取一个整数，使其剩余类不属于 \(\mathbb F_p\)。这个剩余类不满足 \(x^p=x\)，在这个整数处代入 \(T^p-T\)，就取得绝对值一。只在底域中取点，会漏掉这样的函数值。
+\end{example}
+
+\subsection{仿射刚性空间}
+\label{n3:subsec:2402:02}
+
+在多圆盘上联立解析方程，相当于对 Tate 代数取商。设 \(A=K\langle T_1,\ldots,T_n\rangle/J\)。赋予 \(A\) 商范数，即对每个剩余类取其全部代表元的 Gauss 范数的下确界。Tate 代数的理想都是闭集，这将在本节末证明，所以商范数能区分零元，且 \(A\) 仍然完备。把这样的 \(A\) 称为\term[fangshejiexi]{仿射解析代数}[affinoid algebra]。记 \(\operatorname{Sp} A\) 的点集为 \(A\) 的极大理想集。再给这组点指定可用于黏合函数的覆盖，并在这些开集上定义解析函数，便得到相应的\term[fangshegangxingkongjian]{仿射刚性空间}[affinoid space]。\symidx{\(\operatorname{Sp}A\)：仿射解析代数的刚性空间}
+
+\ProseParagraphBreak
+
+为什么极大理想可以理解成闭多圆盘上的点？这里用\term[jiexiNoetherzhengguihua]{解析的 Noether 正规化定理}[Noether normalization for affinoid algebras]。每个非零仿射解析代数都含有一个 Tate 代数，且在其上是有限模，见\cite[第~2.2~节，推论~11--13]{Bosch2014FormalRigid}。取点 \(x\) 对应的极大理想 \(\mathfrak m\)，把定理用于域 \(A/\mathfrak m\)。一个域若整于子环，则子环本身是域。对其中任一非零元 \(b\)，若 \(b^{-1}\) 满足次数为 \(d\) 的首一方程，将等式乘以 \(b^{d-1}\)。首项变成 \(b^{-1}\)，其余各项都是子环中的元素，因此 \(b^{-1}\) 也在子环中。有变元的 Tate 代数中 \(T_1\) 在原点取零，因而不可逆。故此处正规化所得的 Tate 代数只能是 \(K\)，剩余域 \(\kappa(x)=A/\mathfrak m\) 是 \(K\) 的有限扩张。\(K\) 的绝对值唯一延拓到它，因而 \(f\in A\) 在 \(x\) 处有确定的绝对值 \(|f(x)|\)。
+
+\ProseParagraphBreak
+
+具体地说，取 \(T_j\) 在 \(\kappa(x)\) 中的像 \(t_j\)。上述推论~13 的求值描述保证 \(|t_j|\le1\)，且商映射就是把这个点代入各级数。反过来，在代数闭包中取一组满足方程 \(J\) 及 \(|t_j|\le1\) 的代数坐标。它们生成的有限扩域完备，故代入所得级数在其中收敛。求值映射的像含有 \(K[t_1,\ldots,t_n]=K(t_1,\ldots,t_n)\)，所以核是极大理想。改变剩余域在代数闭包中的嵌入，只会得到同一极大理想的共轭坐标。例如 \(T^2-\pi\) 是 Eisenstein 多项式，取其任一根 \(\alpha\)，则 \(|\alpha|=|\pi|^{1/2}\)。在闭单位圆盘上由此得到的点有二次剩余域，即使圆盘的 \(K\)-有理点中并没有这个方程的根。
+
+\ProseParagraphBreak
+
+从 \(\operatorname{Sp}B\) 到 \(\operatorname{Sp}A\) 的态射由反向的有界 \(K\)-代数同态 \(A\to B\) 给出，见\cite[第~3.1~节，命题~20 及第~3.2~节，第~45~页]{Bosch2014FormalRigid}。点 \(\mathfrak n\) 映到它在 \(A\) 中的原像。这仍是极大理想，因为 \(A\) 在 \(B/\mathfrak n\) 中的像是有限维 \(K\)-代数，又是整环，故为域。态射还须记录函数的拉回。例如在 \(K[\varepsilon]/(\varepsilon^2)\) 上，令 \(\varepsilon\) 分别映到自身和零，得到的两个同态在唯一的点上诱导相同的映射。
+
+\subsection{刚性空间的允许开集}
+\label{n3:subsec:2402:03}
+
+设 \(X=\operatorname{Sp} A\)，\(g,f_1,\ldots,f_r\) 在 \(A\) 中生成单位理想。满足 \(|f_i(x)|\le |g(x)|\) 对所有 \(i\) 都成立的点组成一个\term[youliziyu]{有理子域}[rational subdomain] \(U\)。在 \(U\) 上 \(g(x)\ne0\)，否则所有生成元在 \(x\) 处都为零。在这个区域内添入模至多为一的坐标 \(S_i=f_i/g\)，就得到它的解析函数代数
+\[
+   A_U=A\langle S_1,\ldots,S_r\rangle/(gS_1-f_1,\ldots,gS_r-f_r).
+\]
+这里 \(A\langle S_1,\ldots,S_r\rangle\) 是系数属于 \(A\) 且依商范数趋于零的限制幂级数环。若 \(1=ag+\sum b_i f_i\)，则在商环中 \(g(a+\sum b_i S_i)=1\)，所以分母确实可逆。对有限扩域值的点，上式中的关系使 \(S_i\) 的取值只能是 \(f_i/g\)。
+
+\ProseParagraphBreak
+
+若一个仿射刚性空间映到 \(X\) 后所有点都在 \(U\) 内，这个态射就唯一地经 \(\operatorname{Sp} A_U\) 分解。这一泛性质见\cite[第~3.3~节，第~49--53~页]{Bosch2014FormalRigid}。当一个子集由具备这种泛性质的仿射刚性空间表示时，称它为\term[fangsheziyu]{仿射子域}[affinoid subdomain]。对两个仿射子域 \(V\subseteq U\)，包含态射由泛性质唯一确定，反向的代数同态 \(A_U\to A_V\) 就是函数的限制。
+
+\ProseParagraphBreak
+
+要从子域上的函数恢复全局函数，还须指定哪些覆盖可用于黏合。设子集 \(Y\subseteq X\) 可由一族仿射子域 \(U_i\) 覆盖。对任一仿射刚性空间的态射 \(\varphi:Z\to X\)，若其像落在 \(Y\) 内，都要求 \(Z\) 有有限个仿射子域覆盖，且每一块都包含在某个 \(\varphi^{-1}(U_i)\) 中。若能选到具有这项性质的一族 \(U_i\)，就称 \(Y\) 为\term[yunxukaiji]{允许开集}[admissible open subset]。若一族允许开集覆盖 \(Y\)，且对每个这样的 \(\varphi\)，这族开集的原像也有有限的仿射子域细化，就称这族开集为\term[yunxufugai]{允许覆盖}[admissible covering]，见\cite[第~5.1~节，定义~4]{Bosch2014FormalRigid}。特别地，仿射子域的原像仍是仿射子域，所以用有限个仿射子域逐点覆盖 \(X\) 就得到允许覆盖。反过来，取 \(\varphi\) 为 \(X\) 的恒等态射，可见 \(X\) 的允许覆盖必有有限的仿射细化。
+
+\begin{example}\label{n3:exm:rigid-disk-inadmissible-cover}
+ 在闭单位圆盘上取 \(|T|=1\) 的子域，再取所有 \(D_m=\{|T^m|\le|\pi|\}\)，其中 \(m\ge1\)。前者可用 \(|1|\le|T|\) 写成有理子域，后者也都是有理子域。它们逐点覆盖圆盘，因为若 \(|t|<1\)，总有 \(m\) 使 \(|t|^m\le|\pi|\)。但是 \(D_m\) 随 \(m\) 递增，任意有限多块至多用到 \(D_M\)。取 \(T^{M+1}=\pi\) 的一根，它表示的点满足 \(|\pi|^{1/M}<|T|<1\)，落在所有已选子域之外。因此任意有限多块都盖不住圆盘。若存在有限的仿射细化，对细化中的每一块，从原覆盖中任选一块包含它的子域，就会得到有限子覆盖。因此这族子域不构成允许覆盖。
+\end{example}
+
+\subsection{Tate 无上同调定理}
+\label{n3:subsec:2402:04}
+
+现在用小圆盘 \(U=\{|T|\le|\pi|\}\) 和闭圆环 \(V=\{|\pi|\le|T|\le1\}\) 覆盖闭单位圆盘 \(X\)。两块都是有理子域，在交集 \(W\) 上恰有 \(|T|=|\pi|\)。写 \(S=T/\pi\)、\(Z=\pi/T\)，相应的代数为
+\[
+ \begin{aligned}
+  A&=K\langle T\rangle, & A_U&=K\langle S\rangle,\\
+  A_V&=K\langle T,Z\rangle/(TZ-\pi),&
+  A_W&=K\langle S,Z\rangle/(SZ-1).
+ \end{aligned}
+\]
+在交集上 \(Z=S^{-1}\)，\(T=\pi S\)。我们可以直接从这两个代换算出交集上的相容条件。
+
+\begin{proposition}\label{n3:prop:rigid-disk-laurent-gluing}
+ 对这个由两个子域组成的覆盖，下列 \(K\)-向量空间序列正合：
+ \[
+  0\longrightarrow A\longrightarrow A_U\oplus A_V
+       \xrightarrow{\ \delta\ }A_W\longrightarrow0,\qquad
+  \delta(h,j)=h|_W-j|_W .
+ \]
+ 第一支映射把全局函数同时限制到两块上。
+\end{proposition}
+\begin{proof}
+ 在 \(A_W\) 中，每个函数唯一写成 \(\sum_{n\in\mathbb Z}c_n S^n\)，其中 \(c_n\) 在两端都趋于零。为看清唯一性，在 Laurent 多项式环上取系数最大范数，再作完备化，所得空间恰由这些系数组成。代入 \(S,Z=S^{-1}\) 将 \(K\langle S,Z\rangle\) 连续地映入这个完备化，且消去 \(SZ-1\)。反过来，将正次幂和常数照抄，负次幂改写为 \(Z\) 的正次幂，得到取值于 \(A_W\) 的连续映射。两次代换在稠密的 Laurent 多项式上互逆，借助连续性便在整个空间上互逆。
+
+ 在 \(A_V\) 中，用 \(TZ=\pi\) 逐项消去混合幂，可将函数写成
+ \[
+      \sum_{n\ge0} b_nT^n+\sum_{m\ge1}d_m Z^m,\qquad b_n,d_m\longrightarrow0 .
+ \]
+ 每个混合单项式经化简只多出 \(\pi\) 的非负次幂，故这项操作不增大系数范数，可从多项式连续延伸到级数。限制到 \(W\) 时，前半的系数成为 \(b_n\pi^n\)，后半的系数 \(d_m\) 仍是 \(S^{-m}\) 的系数。刚证得的 Laurent 展开唯一性说明 \(A_V\) 中的这个写法也唯一。
+
+ 任取 \(W\) 上的级数，把非负次幂部分放进 \(A_U\)，把负次幂部分改写为 \(Z\) 的级数，取负号后放进 \(A_V\)，所得一对函数的差就是原级数。所以 \(\delta\) 是满射。现在设 \(h=\sum_{n\ge0} a_nS^n\) 与上式中的 \(j\in A_V\) 在 \(W\) 上相等。比较负次幂便有 \(d_m=0\)，再比较非负次幂得到 \(a_n=b_n\pi^n\)。因此两者正是同一个全局函数 \(\sum b_nT^n\) 的限制。这个全局函数是唯一的，因为若它限制到 \(U\) 后为零，就有 \(b_n\pi^n=0\) 对所有 \(n\) 成立。
+\end{proof}
+
+更一般地，\term[Tatewushangtongdiao]{Tate 无上同调定理}[Tate's acyclicity theorem]断言，仿射刚性空间由有限个仿射子域覆盖时，解析函数在这族子域及其有限重交上的增广 Čech 复形正合，见\cite[第~4.3~节，定理~10]{Bosch2014FormalRigid}。其零次结论是，两两交集上相符的局部函数恰好来自唯一的全局函数。高次结论是正次数的每个 Čech 余圈都是余边界。
+
+\ProseParagraphBreak
+
+在允许开集 \(Y\) 上，先取由仿射子域组成的允许覆盖。一个解析函数由这族子域上的相容函数给出。要看这个定义与覆盖无关，任取包含在 \(Y\) 中的仿射子域 \(V\)。原覆盖限制到 \(V\) 后有有限仿射细化，因而各块的函数在 \(V\) 上黏成唯一的函数。两种细化可以再取交得到共同细化，所以结果与细化无关。由此得到仿射刚性空间的结构层。将这些仿射刚性空间沿允许开子空间黏合，便得到一般的刚性空间。
+
+\subsection{Tate 代数的理想}
+\label{n3:subsec:2402:05}
+
+在多圆盘上联立任意多条解析方程，是否总能改成有限多条？系数的离散赋值可以把这件事化为剩余域上多项式理想的有限生成性。
+
+\begin{theorem}\label{n3:thm:discrete-tate-ideals}
+ 在完备离散赋值域 \(K\) 上，\(B=K\langle T_1,\ldots,T_n\rangle\) 的每个理想都有限生成，且在 Gauss 范数下是闭集。
+\end{theorem}
+\begin{proof}
+ 记 \(B^\circ=\{f:\|f\|_{\mathrm G}\le1\}\)。逐项约化给出从这个环到 \(k[T_1,\ldots,T_n]\) 的满射。由于赋值离散，所有系数属于 \(\pi R\) 等价于 \(f\in\pi B^\circ\)，所以核为 \(\pi B^\circ\)。给定理想 \(J\subset B\)，将 \(J\cap B^\circ\) 约化，得到多项式环的一个理想。由 Hilbert 基定理，可选 \(h_1,\ldots,h_s\in J\cap B^\circ\)，使其约化生成这个理想。
+
+ 设 \(f\in \overline J\cap B^\circ\)，其中 \(\overline J\) 是范数闭包。选 \(u\in J\) 使 \(\|f-u\|_{\mathrm G}\le|\pi|\)。于是 \(u\in B^\circ\) 且与 \(f\) 有相同的约化，故可用 \(\widetilde h_i\) 线性表示 \(\widetilde f\)，系数属于 \(k[T_1,\ldots,T_n]\)。把这些多项式系数提升为 \(a_{i,0}\in R[T_1,\ldots,T_n]\)，便有
+ \[
+      f_1=\pi^{-1}\left(f-\sum_i a_{i,0}h_i\right)\in \overline J\cap B^\circ .
+ \]
+ 乘法连续，所以 \(\overline J\) 仍是 \(B\) 的理想。这样减去所选倍数再除以 \(\pi\)，余项仍在闭包中。现在对 \(f_1\) 重复此步。做 \(m\) 次后得到
+ \[
+     f=\sum_{i=1}^s\left(\sum_{j=0}^{m-1}\pi^j a_{i,j}\right)h_i
+                 +\pi^m f_m,\qquad \|f_m\|_{\mathrm G}\le1 .
+ \]
+ 每个 \(a_{i,j}\) 的范数都至多为一，因此内层和随 \(m\) 增大在 \(B\) 中收敛，余项 \(\pi^m f_m\) 趋于零。令 \(m\) 趋于无穷，便将 \(f\) 写成各 \(h_i\) 与相应收敛系数之积的有限和。一般的 \(f\in\overline J\) 先乘以适当的 \(\pi\) 的幂即可归入单位球，最后再除回去。由此
+ \(\overline J\subseteq(h_1,\ldots,h_s)\subseteq J\)，两个结论同时成立。
+\end{proof}
+
+取商后，仿射解析代数仍是 Noether 环，因为商中的每个理想都由它在 Tate 代数中的原像的有限组生成元生成。于是有限组解析函数之间的关系也有限生成，它们构成有限自由模的一个子模。这解释了上面取商描述子空间时为何可以保留有限个方程及其关系。对子域作黏合，则还用到了前面证明和引用的正合性。

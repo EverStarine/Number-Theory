@@ -1,0 +1,192 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 1.1 Dirichlet 卷积与 Möbius 反演
+% 纲要位置：数论计划纲要.md，第 1315 行。
+
+\section{Dirichlet 卷积与 Möbius 反演}
+\label{n2:sec:0101}
+
+固定正整数 \(n\)，把每个正约数 \(a\) 和商 \(n/a\) 记作一对 \((a,n/a)\)。给每对赋不同的权，就能用同一批有序对算出不同的和。
+
+\ProseParagraphBreak
+
+例如 \(12\) 的正约数是 \(1,2,3,4,6,12\)。每对都计 \(1\)，得到约数个数 \(6\)；每对都计第一个坐标 \(a\)，得到约数之和 \(28\)。还可以给两个坐标分别配权，将这两个权相乘后再求和。下面先看怎样从各个素数幂上的值确定一个乘法函数，再用卷积计算这些带权的和。
+
+% 纲要位置：数论计划纲要.md，第 1317 行。
+\subsection{乘法函数的素数幂取值}
+\label{n2:subsec:0101:01}
+
+本章的求和变量 \(n,d,a,b\) 在未另作说明时都取正整数。一个\term[suanshuhanshu]{算术函数}[arithmetic function]是从 \(\mathbb Z_{>0}\) 到 \(\mathbb C\) 的函数。
+
+\begin{definition}\label{n2:def:arithmetic-multiplicativity}
+	设算术函数 \(f\) 满足 \(f(1)=1\)。若对每对互素的正整数 \(a,b\) 都有 \(f(ab)=f(a)f(b)\)，称 \(f\) 为\term[chengfaxingsuanshuhanshu]{乘法性算术函数}[multiplicative arithmetic function]，简称乘法函数。若对任意正整数 \(a,b\) 都有这个等式，称 \(f\) 为\term[wanquanchengfaxingsuanshuhanshu]{完全乘法性算术函数}[completely multiplicative arithmetic function]，简称完全乘法函数。
+\end{definition}
+
+取 \(n\) 的素因子分解 \(n=\prod_{p\mid n}p^{v_p(n)}\)，其中 \(v_p(n)\) 为素数 \(p\) 在 \(n\) 中的指数。不同素数的幂两两互素，故乘法函数满足
+\[
+	f(n)=\prod_{p\mid n}f\bigl(p^{v_p(n)}\bigr).
+\]
+反过来，任意指定各个 \(p^j\)（\(j\ge1\)）上的值，由此式作乘积，便得到唯一的乘法函数。事实上，互素整数的素因子集合不交，乘积恰可分开；\(n=1\) 时空乘积为 \(1\)。对于完全乘法函数，在同一素数的幂中也能分出因子，故 \(f(p^j)=f(p)^j\)。反之，若给每个素数 \(p\) 任意指定值 \(c_p\)，令 \(f(p^j)=c_p^j\)，则由 \(v_p(ab)=v_p(a)+v_p(b)\) 可知所得函数完全乘法。
+
+\begin{example}\label{n2:exm:prime-power-divisor-data}
+	记 \(n\) 的正约数个数为 \(\tau(n)\)，称 \(\tau\) 为\term[chushuhanshu]{除数函数}[divisor-counting function]。每个约数在 \(p\) 上的指数可从 \(0,\ldots,v_p(n)\) 中任选，其余素数的选择不受影响。因此
+	\[
+		\tau(n)=\prod_{p\mid n}(1+v_p(n)).
+	\]
+	于是 \(\tau\) 有乘法性，例如 \(\tau(72)=\tau(2^3)\tau(3^2)=4\cdot3=12\)。但 \(\tau(4)=3\ne4=\tau(2)^2\)，故 \(\tau\) 不是完全乘法函数。常值函数 \(\mathbf 1(n)=1\) 与恒等函数 \(\mathrm{id}(n)=n\) 则都是完全乘法函数。
+	\symidx{\(\tau\)：正约数的个数}
+	\symidx{\(\mathbf 1\)：常值 \(1\) 的算术函数}
+	\symidx{\(\mathrm{id}\)：恒等算术函数}
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1318 行。
+\subsection{Dirichlet 卷积代数}
+\label{n2:subsec:0101:02}
+
+给有序因数对 \((a,b)\) 赋权 \(f(a)g(b)\)，按乘积归类，便得到两个算术函数的一种乘法。
+
+\begin{definition}\label{n2:def:dirichlet-convolution}
+	对复值算术函数 \(f,g\)，称算术函数
+	\[
+		(f*g)(n)=\sum_{ab=n} f(a)g(b)=\sum_{d\mid n}f(d)g(n/d)
+	\]
+	为 \(f\) 与 \(g\) 的\term[Dirichletjuanji]{Dirichlet 卷积}[Dirichlet convolution]\footnote{狄利克雷（Johann Peter Gustav Lejeune Dirichlet，1805--1859），德国数学家，用解析方法证明了互素剩余类中有无穷多个素数。}。
+	\symidx{\(f*g\)：Dirichlet 卷积}
+\end{definition}
+
+按定义有 \(\mathbf 1*\mathbf 1=\tau\)。若把第一个权改成 \(\mathrm{id}\)，就得到所有正约数之和 \(\sigma(n)=(\mathrm{id}*\mathbf 1)(n)=\sum_{d\mid n}d\)，称 \(\sigma\) 为\term[yueshuhehanshu]{约数和函数}[sum-of-divisors function]。
+\symidx{\(\sigma\)：正约数之和}
+
+\begin{proposition}\label{n2:prop:convolution-algebra}
+	全体复值算术函数关于逐点加法、数乘和 Dirichlet 卷积构成有单位元的交换代数。单位元 \(\varepsilon\) 在 \(1\) 处取值为 \(1\)，在其余各处取零。算术函数 \(f\) 有卷积逆元当且仅当 \(f(1)\ne0\)，此时逆元唯一，本章把这个卷积逆元记作 \(f^{-1}\)。
+	\symidx{\(\varepsilon\)：Dirichlet 卷积的单位元}
+\end{proposition}
+\begin{proof}
+	在 \((uf+vg)*h\) 的卷积和中把 \(uf(a)+vg(a)\) 拆开，即得 \((uf+vg)*h=u(f*h)+v(g*h)\)，其中 \(u,v\in\mathbb C\)。在 \(ab=n\) 的求和中交换 \(a,b\)，就得到 \((f*g)(n)=(g*f)(n)\)。由交换性，卷积对另一个变元也线性。对三个函数 \(f,g,h\)，\(((f*g)*h)(n)\) 和 \((f*(g*h))(n)\) 展开都是 \(\sum_{abc=n}f(a)g(b)h(c)\)，每个有序三元组各计一次。与 \(\varepsilon\) 作卷积时，只有 \(\varepsilon\) 的自变量等于 \(1\) 的项留下，故 \(f*\varepsilon=\varepsilon*f=f\)。
+
+	若 \(f*g=\varepsilon\)，取 \(n=1\) 得 \(f(1)g(1)=1\)。反过来，若 \(f(1)\ne0\)，令 \(g(1)=1/f(1)\)，再对 \(n>1\) 递推地取
+	\[
+		g(n)=-\frac{1}{f(1)}\sum_{\substack{d\mid n\\d>1}}f(d)g(n/d).
+	\]
+	因 \(n/d<n\)，右边各项皆已确定。代回定义，在 \(n>1\) 处得到 \((f*g)(n)=0\)，遂有 \(f*g=\varepsilon\)。任何逆元都须满足这一递推及同一初值，所以只能有一个。
+\end{proof}
+
+\begin{proposition}\label{n2:prop:local-convolution-data}
+	两个乘法函数的 Dirichlet 卷积仍是乘法函数。若 \(f\) 是乘法函数，则 \(g=f^{-1}\) 也有乘法性。此时 \(g(1)=1\)，且对每个素数 \(p\) 和正整数 \(k\) 有
+	\[
+		g(p^k)=-\sum_{j=1}^k f(p^j)g(p^{k-j}).
+	\]
+\end{proposition}
+\begin{proof}
+	若 \(\gcd(m,n)=1\)，则 \(mn\) 的每个约数唯一写作 \(d_1d_2\)，其中 \(d_1\mid m,\ d_2\mid n\)。互补的约数为 \((m/d_1)(n/d_2)\)。对两个乘法函数 \(f,h\)，这对互补约数的权重是 \(f(d_1)h(m/d_1)f(d_2)h(n/d_2)\)。分别对 \(d_1\mid m\) 和 \(d_2\mid n\) 求和，便得到 \((f*h)(m)(f*h)(n)\)。卷积在 \(1\) 处的值也是 \(1\)。
+
+	为求逆，先按所给递推指定 \(g\) 的素数幂值，再把它乘法延拓到所有正整数。此时 \(f*g\) 有乘法性，且在 \(1\) 处为 \(1\)，在每个 \(p^k\) 处为 \(0\)。素数幂数据唯一确定乘法函数，故 \(f*g=\varepsilon\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1319 行。
+\subsection{Möbius 反演及互素计数}
+\label{n2:subsec:0101:03}
+
+从 \(f(n)\) 转到 \(\sum_{d\mid n}f(d)\)，相当于与 \(\mathbf 1\) 作卷积。要从约数和算回 \(f\)，就要先求 \(\mathbf 1\) 的卷积逆元。由\cref{n2:prop:local-convolution-data}，这个逆元在 \(p\) 处是 \(-1\)，在 \(p^2\) 处是 \(-(1-1)=0\)。以后每次递推的和都只剩下 \(1\) 与 \(-1\)，故更高的素数幂处也取零。由乘法性得到\term[Mobiushanshu]{Möbius 函数}[Möbius function]\footnote{默比乌斯（August Ferdinand Möbius，1790--1868），德国数学家和天文学家，研究了从约数和恢复原函数的反演公式。}，记作 \(\mu\)。其中 \(\mu(1)=1\)。若某个 \(p^2\mid n\)，乘积里有一个因子为零，故 \(\mu(n)=0\)。若 \(n\) 是 \(r\) 个互异素数的乘积，每个素数贡献 \(-1\)，所以 \(\mu(n)=(-1)^r\)。
+\symidx{\(\mu\)：Möbius 函数}
+
+\begin{theorem}[Möbius 反演]\label{n2:thm:divisor-inversion}
+	\termidx[Mobius fanyan]{Möbius 反演}\foreignidx{Möbius inversion}
+	设 \(f,F\) 为两个复值算术函数。下面两式等价，每个等式都要求对所有 \(n\ge1\) 成立：
+	\[
+		F(n)=\sum_{d\mid n}f(d)
+		\quad\Longleftrightarrow\quad
+		f(n)=\sum_{d\mid n}\mu(d)F(n/d).
+	\]
+\end{theorem}
+\begin{proof}
+	第一个等式给出 \(F=\mathbf 1*f\)。两边与 \(\mu\) 作卷积，由 \(\mu*\mathbf 1=\varepsilon\) 得 \(\mu*F=f\)。从第二式出发则与 \(\mathbf 1\) 作卷积，得到 \(F=\mathbf 1*f\)。
+\end{proof}
+
+互素条件也可写成一个约数和。设 \(q\) 为正整数，\(x\ge0\) 为实数，则
+\begin{equation}\label{n2:eq:coprime-sum}
+	C_q(x):=\#\{1\le a\le x:\gcd(a,q)=1\}
+	=\sum_{d\mid q}\mu(d)\left\lfloor\frac{x}{d}\right\rfloor .
+\end{equation}
+事实上，\(\sum_{d\mid\gcd(a,q)}\mu(d)=\varepsilon(\gcd(a,q))\) 是互素条件的示性函数。遍历整数 \(1\le a\le x\)，先固定 \(d\mid q\)，有 \(\lfloor x/d\rfloor\) 个 \(a\) 是 \(d\) 的倍数，每个贡献 \(\mu(d)\)。由 \(\varphi(q)=C_q(q)\) 定义的算术函数称为\term[Eulerhanshu]{Euler 函数}[Euler's totient function]\footnote{欧拉（Leonhard Euler，1707--1783），瑞士数学家，用与模数互素的剩余类个数推广了 Fermat 小定理。}。在\eqref{n2:eq:coprime-sum}中取 \(x=q\)，每个 \(q/d\) 都是整数，故
+\[
+	\varphi(q)=q\sum_{d\mid q}\frac{\mu(d)}d
+	=q\prod_{p\mid q}(1-1/p).
+\]
+要看出最后一个等号，只须把乘积展开。每选出一组素数，就得到一项 \(\mu(d)/d\)，其中 \(d\) 为这些素数的乘积。含有素数平方因子的 \(d\) 满足 \(\mu(d)=0\)，因此没有漏掉非零项。乘积公式还表明 \(\varphi\) 具有乘法性。
+\symidx{\(\varphi\)：Euler 函数}
+\symidx{\(C_q(x)\)：不超过 \(x\) 且与 \(q\) 互素的正整数个数}
+
+\begin{example}\label{n2:exm:coprime-forty-two}
+	求 \(1,\ldots,42\) 中与 \(30\) 互素的整数个数。对 \(2,3,5\) 的倍数分别扣除，再补回 \(6,10,15\) 的倍数。这样 \(30\) 被扣去三次，又补回三次，还须扣去一次。于是
+	\[
+		C_{30}(42)=42-(21+14+8)+(7+4+2)-1=11 .
+	\]
+	若把\eqref{n2:eq:coprime-sum}中的每个 \(\lfloor42/d\rfloor\) 改为 \(42/d\)，得到的是 \(42\,\varphi(30)/30=56/5\)。例如 \(5\) 的倍数只能数到 \(40\)，所以应扣去 \(8\)，而非 \(42/5\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1320 行。
+\subsection{von Mangoldt 函数的卷积恒等式}
+\label{n2:subsec:0101:04}
+
+把 \(\log n\) 分给 \(n\) 的素因子，\(p\) 每出现一次就贡献一次 \(\log p\)。要把这笔贡献写成约数和，可以分别用约数 \(p,p^2,\ldots,p^{v_p(n)}\) 记录这些次数。
+
+\begin{definition}\label{n2:def:mangoldt-function}
+	对素数 \(p\) 与正整数 \(j\)，令 \(\Lambda(p^j)=\log p\)；在所有其他正整数上令 \(\Lambda(n)=0\)，特别地 \(\Lambda(1)=0\)。所得算术函数称为\term[vonMangoldthanshu]{von Mangoldt 函数}[von Mangoldt function]\footnote{冯·曼戈尔特（Hans Carl Friedrich von Mangoldt，1854--1925），德国数学家，研究素数分布与 Riemann \(\zeta\) 函数零点的关系。}。这里及以下的 \(\log\) 表示自然对数。
+	\symidx{\(\Lambda\)：von Mangoldt 函数}
+\end{definition}
+
+以 \(\log\) 也表示算术函数 \(n\mapsto\log n\)，则
+\begin{equation}\label{n2:eq:log-convolution}
+	\mathbf 1*\Lambda=\log,\qquad \Lambda=\mu*\log.
+\end{equation}
+第一式左端在 \(n\) 处等于 \(\sum_{p\mid n}v_p(n)\log p\)。将素因子分解取对数，就得到 \(\log n\)，在 \(n=1\) 处两边也都为零。由\cref{n2:thm:divisor-inversion}即得第二式。上述反演及其对 \(\varphi,\Lambda\) 的应用也见\cite[式~(27.5.3)--(27.5.5)]{DLMF-Inversion}。
+
+\begin{example}\label{n2:exm:mangoldt-cancellation}
+	对 \(n=8\)，反演给出 \(\Lambda(8)=\log8-\log4=\log2\)。在 \(n=18\) 处，只有 \(d=1,2,3,6\) 的 \(\mu(d)\) 非零，故 \(\Lambda(18)=\log18-\log9-\log6+\log3=0\)。有了这个权，一个素数的不同幂各计一次相同的 \(\log p\)，含至少两个不同素因子的整数则不贡献。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1321 行。
+\subsection{卷积的部分和}
+\label{n2:subsec:0101:05}
+
+对任意算术函数 \(f,g\) 和实数 \(x\ge1\)，将 \(n\le x\) 的所有有序因数对按第一个坐标归类，得到
+\begin{equation}\label{n2:eq:finite-convolution-sum}
+	\sum_{n\le x}(f*g)(n)
+	=\sum_{ab\le x}f(a)g(b)
+	=\sum_{a\le x}f(a)\sum_{b\le x/a}g(b).
+\end{equation}
+一旦一个因子的部分和容易计算，就可把它放进内层。例如取 \(f=\Lambda,\ g=\mathbf 1\)，内层只数正整数。利用\eqref{n2:eq:log-convolution}，在整数 \(N\ge1\) 处便有精确等式
+\begin{equation}\label{n2:eq:log-factorial-sum}
+	\log(N!)=\sum_{d\le N}\Lambda(d)\left\lfloor\frac{N}{d}\right\rfloor .
+\end{equation}
+用 \(N/d\) 代替 \(\lfloor N/d\rfloor\) 后，右端除以 \(N\) 就是 \(\sum_{d\le N}\Lambda(d)/d\)。这一步给各项带来的误差满足 \(0\le\Lambda(d)(N/d-\lfloor N/d\rfloor)\le\Lambda(d)\)。只要 \(\sum_{d\le N}\Lambda(d)\) 不超过 \(N\) 的某个固定倍数，除以 \(N\) 后的总误差就有统一的上界。下面用中央二项式系数估计这个权重之和。
+
+\begin{proposition}\label{n2:prop:weighted-prime-power-sum}
+	对实数 \(x\ge1\)，von Mangoldt 函数满足
+	\[
+		-1\ \le\ \sum_{n\le x}\frac{\Lambda(n)}n-\log x
+		\ \le\ 4\log 2 .
+	\]
+\end{proposition}
+\begin{proof}
+	记 \(\psi(t)=\sum_{n\le t}\Lambda(n)\)。\symidx{\(\psi(t)\)：不超过 \(t\) 的素数幂的对数权和}对正整数 \(m\)，中央二项式系数的对数为 \(\log((2m)!)-2\log(m!)\)。对这两个阶乘的对数分别使用\eqref{n2:eq:log-factorial-sum}，便得到
+	\[
+		\log\binom{2m}{m}=\sum_{d\le2m}\Lambda(d)
+		\left(\left\lfloor\frac{2m}{d}\right\rfloor
+		-2\left\lfloor\frac{m}{d}\right\rfloor\right).
+	\]
+	写 \(m/d=j+u\)，其中 \(j\) 为整数，\(0\le u<1\)。括号内的差为 \(\lfloor2u\rfloor\)，只能取 \(0\) 或 \(1\)，在 \(m<d\le2m\) 时等于 \(1\)。由 \(\Lambda(d)\ge0\) 及二项式系数和 \(\sum_{j=0}^{2m}\binom{2m}{j}=2^{2m}\)，可得
+	\(\psi(2m)-\psi(m)\le 2m\log 2\)。在不等式中依次取 \(m=2^j\)（\(0\le j<k\)）并求和，注意 \(\psi(1)=0\)，便有 \(\psi(2^k)\le 2(2^k-1)\log 2\)。对 \(N\ge2\)，取满足 \(2^{k-1}<N\le2^k\) 的整数 \(k\)，从而 \(\psi(N)\le4N\log 2\)。\(N=1\) 时此界也成立。
+
+	现在取 \(N=\lfloor x\rfloor\)，由\eqref{n2:eq:log-factorial-sum}和取整误差界可得
+	\[
+		\frac{\log(N!)}{N}
+		\le \sum_{d\le x}\frac{\Lambda(d)}d
+		\le \frac{\log(N!)}{N}+\frac{\psi(N)}N.
+	\]
+	因 \(\log(N!)\le N\log N\le N\log x\)，右端至多为 \(\log x+4\log 2\)。另一方面，对递增函数 \(\log t\) 作积分比较，
+	\(\log(N!)\ge\int_1^N\log t\,\mathrm{d}t=N\log N-N+1\)。
+	再用 \(\log x-\log N\le\log(1+1/N)\le 1/N\)，即得左界。
+\end{proof}
+
+在这个证明中，把 \(\log\) 写成 \(\mathbf 1*\Lambda\)，是为了让常值函数的部分和变成取整，让阶乘的大小约束素数幂的总权。若要求 \(\sum_{n\le x}\tau(n)\)，两个因子都是 \(\mathbf 1\)，交换它们不会改变权；\secref{n2:sec:0103}将利用这项对称性缩短求和区间。

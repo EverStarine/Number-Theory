@@ -1,0 +1,85 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 19.5 局部相容与导子
+% 纲要位置：数论计划纲要.md，第 977 行。
+
+\section{局部相容与导子}
+\label{n1:sec:1905}
+
+在分圆域中，两个无分歧的有理素数只要模相应的有限导子同余，就给出相同的 Frobenius。取一个分圆子域后，有些不同的余数也可能给出同一个作用。要确定还能把模数缩小到什么程度，可以先在一个二次子域里比较。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q(\sqrt{-2})/\mathbb Q\) 中，奇素数的 Frobenius 由模 \(8\) 的剩余类决定。例如 \(3\) 分裂而 \(7\) 惰性，虽然两者模 \(4\) 都余 \(3\)。要解释这个差别，可以只在 \(2\) 处放一个局部单位，计算它在整体 Artin 映射下的像。按本节末算出的特征，\(5\in 1+4\mathbb Z_2\) 的互反像仍非平凡，而 \(1+8\mathbb Z_2\) 中的单位全都作用平凡。因此这里要保留的是模 \(8\) 的条件。本节用这个办法给出各有限位置的导子指数，再把实处的符号条件加进去。
+
+% 纲要位置：数论计划纲要.md，第 979 行。
+\subsection{局部与整体互反的相容性}
+\label{n1:subsec:1905:01}
+
+设 \(L/K\) 是有限交换数域扩张，\(G=\operatorname{Gal}(L/K)\)。对 \(K\) 的一个位置 \(v\)，取 \(w\mid v\)，并以 \(D_w\subseteq G\) 表示分解群。记 \(j_v:K_v^\times\to C_K\) 为仅在 \(v\) 处放入所给元素、其余分量均取 \(1\) 后取类的映射。由\cref{n1:thm:global-artin-reciprocity}中逐处乘积的定义，下图交换：
+\[
+	\begin{array}{ccc}
+	K_v^\times &\xrightarrow{\ \operatorname{rec}_{L_w/K_v}\ }&
+	     \operatorname{Gal}(L_w/K_v)\\
+	{\scriptstyle j_v}\downarrow &&\downarrow{\scriptstyle \simeq\,D_w\hookrightarrow G}\\
+	C_K &\xrightarrow{\ \operatorname{Art}_{L/K}\ }& G .
+	\end{array}
+\]
+事实上，代入这样的 idèle，乘积中只有 \(v\) 处的局部因子可能不等于恒等自同构。右侧的嵌入来自分解群在完备化上的作用。换 \(w\) 会在 \(G\) 中作共轭，因 \(G\) 交换，这个嵌入的像和所得局部同态均不变。由局部互反的满射性，\(j_v(K_v^\times)\) 的整体像正是 \(D_w\)，它的阶等于 \([L_w:K_v]\)。
+
+% 纲要位置：数论计划纲要.md，第 980 行。
+\subsection{惯性、单位与导子指数}
+\label{n1:subsec:1905:02}
+
+对有限位置 \(v\)，写 \(U_v^0=\mathcal O_v^\times,\ U_v^j=1+\mathfrak p_v^j\mathcal O_v\)（\(j\ge1\)）。局部与整体互反的交换图将 \(U_v^0\) 的像辨认为惯性群，将 \(U_v^j\) 的像辨认为上标分歧群 \(D_w^j\)（\cref{n1:thm:reciprocity-ramification-filtration}）。局部映射的核是开子群，因此总有一层主单位全在核中。找出满足这一条件的最小层数，就确定了导子在该位置的指数。
+
+\begin{theoremdefinition}\label{n1:thm:global-artin-conductor}
+	对有限交换数域扩张 \(L/K\)，在每个有限位置 \(v\) 令
+	\[
+		c_v=\min\{j\ge0:\operatorname{rec}_{L_w/K_v}(U_v^j)=1\}.
+	\]
+	令 \(\mathfrak f_\infty\) 由所有在 \(L\) 中变为复位置的实位置组成。模
+	\[
+		\mathfrak f_{L/K}=\left(\prod_{v\nmid\infty}\mathfrak p_v^{c_v}\right)
+		\mathfrak f_\infty
+	\]
+	称为 \(L/K\) 的\term[kuozhangdaozi]{导子}[conductor of an abelian extension]。整体 Artin 同态通过 \(\operatorname{Cl}_{\mathfrak m}(K)\) 分解当且仅当 \(\mathfrak f_{L/K}\mid\mathfrak m\)。这个导子也是 \(G\) 的全部复特征拉回到 \(C_K\) 后所得特征导子的最小公倍模。
+\end{theoremdefinition}
+\begin{proof}
+	在有限处，局部范数群开，故 \(c_v\) 存在；\(c_v=0\) 恰在惯性群平凡时成立，所以仅有有限多个 \(c_v\) 非零。在实处，实到复的局部映射核是正半轴；实到实或复到复时整个局部乘法群都在核中。
+
+	由\cref{n1:thm:idele-ray-quotient}，通过模 \(\mathfrak m\) 分解等价于 \(U(\mathfrak m)\) 在整体 Artin 映射下平凡。对一个位置单独取分量，立即得出模中该处的必要条件。反过来，各处条件满足时，\(U(\mathfrak m)\) 的每个元素逐处都给出恒等自同构，故其乘积也平凡。这证明了整除判据。最后，有限交换群的复特征能分离任意两个元素，所以局部子群的像平凡，当且仅当每个特征在此像上平凡。用\cref{n1:thm:ray-character-conductor}分别在有限处取最大指数、在实处取并集，便得最小公倍模的描述。
+\end{proof}
+
+设有限位置 \(v\) 的分歧指数大于 \(1\)。若扩张在这里温和分歧，惯性群非平凡，第一上标分歧群平凡，故 \(c_v=1\)。若局部扩张野分歧，剩余特征 \(p\) 整除惯性群的阶，而 \(U_v^0/U_v^1\) 的阶为 \(|k_v|-1\)，与 \(p\) 互素。于是 \(U_v^1\) 的像 \(D_w^1\) 不可能平凡，故 \(c_v\ge2\)。一个具体特征若消去其中某些分歧群，可以有更小的导子。
+
+% 纲要位置：数论计划纲要.md，第 981 行。
+\subsection{理想形式的 Artin 同态}
+\label{n1:subsec:1905:03}
+
+设 \(\mathfrak m\) 是 \(\mathfrak f_{L/K}\) 的倍数。令 \(I_K^{\mathfrak m}\) 表示与有限部分 \(\mathfrak m_0\) 互素的分式理想群，\(I_L^{\mathfrak m}\) 表示 \(L\) 中避开 \(\mathfrak m_0\) 上方全部素理想的分式理想群。以 \(P_{\mathfrak m,1}\) 表示由射线条件生成的主理想群。由 idèle \(x\) 取模外理想时，直接以 \(v(x_v)\) 为 \(\mathfrak p_v\) 的指数。因此在一个模外有限位置放入统一化元，其余分量取 \(1\)，所得 idèle 代表相应的素理想，且作用为算术 Frobenius。
+
+\begin{corollary}\label{n1:cor:ray-artin-norm-kernel}
+	在上述记号下，映射 \(\mathfrak p\mapsto\operatorname{Frob}_{\mathfrak p}(L/K)\) 乘法延拓后诱导同构
+	\[
+		I_K^{\mathfrak m}/
+		\bigl(P_{\mathfrak m,1}\operatorname N_{L/K}I_L^{\mathfrak m}\bigr)
+		\ \simeq\ \operatorname{Gal}(L/K).
+	\]
+\end{corollary}
+\begin{proof}
+	由\cref{n1:prop:idelic-artin-product,n1:thm:global-artin-conductor}与射线类群的 idèle 表示，只须求 idèle 类范数在射线类群中的像。给定 \(y\in\mathbb I_L\)，用弱逼近取同一个 \(b\in L^\times\)，使 \(y/b\) 在每个 \(\mathfrak p\mid\mathfrak m_0\) 上方的分量充分接近 \(1\)，以致其局部范数属于指定的主单位群。在所涉及的实位置上方，遇到实分量则使 \(y/b>0\)，复分量的范数自动为正。这样 \(N(y/b)\) 已满足模内条件；在模外取赋值，由式~\eqref{n1:eq:idele-local-norm-valuation}所得理想就是 \(y/b\) 的模外理想的范数。除以 \(b\) 不改变范数在 \(C_K\) 中的类。
+
+	反过来，对 \(I_L^{\mathfrak m}\) 的任一理想，用模外统一化元的幂组成一个 idèle，其他分量全取 \(1\)，其范数就在射线类群中代表该理想的范数。故所求像恰为 \(N I_L^{\mathfrak m}\) 在射线类群中的像。由整体互反同构及 \(\operatorname{Cl}_{\mathfrak m}(K)=I_K^{\mathfrak m}/P_{\mathfrak m,1}\) 得证。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 982 行。
+\subsection{实位置的符号条件}
+\label{n1:subsec:1905:04}
+
+设 \(v:K\hookrightarrow\mathbb R\) 是一个实嵌入。若延拓后的完备化是 \(\mathbb C\)，则只在 \(v\) 处放 \(-1\) 的 idèle 给出复共轭，其阶为 \(2\)。若 \(v\) 在 \(L\) 中仍为实处，则其分解群平凡，因而在射线条件中无需指定 \(v(a)>0\)。一个主理想要代表射线类群的单位元，须能选到同时满足有限同余和指定实处正性条件的生成元。由于换生成元只能乘以整体单位，增加实处的正性条件可能改变射线类群。
+
+\begin{example}\label{n1:exm:minus-two-extension-conductor}
+	令 \(L=\mathbb Q(\sqrt{-2})\)，用 \(\sqrt{-2}\) 的像所带的符号表示自同构。由\cref{n1:thm:kronecker-quadratic-splitting}，奇素数 \(p\) 的 Frobenius 为 \(\chi_{-8}(p)\)。这个二次特征在模 \(8\) 的单位类 \(1,3\) 上取 \(1\)，在 \(5,7\) 上取 \(-1\)。式~\eqref{n1:eq:rational-idelic-cyclotomic}给出 \(B_8(j_p(p))\equiv p\pmod8\)。于是 \(C_{\mathbb Q}\) 上的两个连续同态 \(\chi_{-8}\circ B_8\) 和 \(\operatorname{Art}_{L/\mathbb Q}\) 在所有奇素数处的统一化元上相等，由\subsecref{n1:subsec:1904:07}的唯一性，它们处处相等。
+
+	现在取 \(u\in\mathbb Z_2^\times\)。因 \(B_8(j_2(u))\equiv u^{-1}\pmod8\)，\(1+8\mathbb Z_2\) 中的单位都作用平凡，而 \(5\in1+4\mathbb Z_2\) 的像为 \(-1\)。所以有限导子恰为 \(8\)。在实处，\(B_8(j_\infty(-1))=-1\bmod8\)，而 \(\chi_{-8}(-1)=-1\)，故 \(\mathfrak f_{L/\mathbb Q}=8\infty\)。对 \(L'=\mathbb Q(\sqrt2)\)，相应特征在 \(1,7\) 上取 \(1\)，在 \(3,5\) 上取 \(-1\)。有限导子仍为 \(8\)，实处的负号却作用平凡，故 \(\mathfrak f_{L'/\mathbb Q}=8\)。
+\end{example}

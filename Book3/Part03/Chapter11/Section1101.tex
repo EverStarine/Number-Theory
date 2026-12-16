@@ -1,0 +1,145 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 11.1 Galois 下降
+% 纲要位置：数论计划纲要.md，第 3252 行。
+
+\section{Galois 下降}
+\label{n3:sec:1101}
+
+在 \(\mathbb Q\) 上，\(t^2=1\) 已有两个有理根，\(t^2=2\) 则没有。将底域换成 \(L=\mathbb Q(\sqrt2)\) 后，两个多项式 \(t^2-1,t^2-2\) 都分解成两个不同的一次因子，坐标环都同构于 \(L\times L\)。为什么同一个 \(L\)-代数能从两种不同的 \(\mathbb Q\)-代数得到？非平凡共轭将 \(\sqrt2\) 与 \(-\sqrt2\) 互换，却分别固定 \(1,-1\)。这两个坐标环虽然扩域后同构，带有的共轭作用却不相同。下面说明怎样从这个作用恢复原域上的代数，先从向量空间做起。
+
+% 纲要位置：数论计划纲要.md，第 3254 行。
+% 纲要条目：半线性作用及余循环条件
+\subsection{半线性作用}
+\label{n3:subsec:1101:01}
+
+设 \(L/K\) 是有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)，群中乘积 \(\sigma\tau\) 表示先作用 \(\tau\) 再作用 \(\sigma\)。从 \(K\)-向量空间 \(W\) 扩张标量得到 \(L\otimes_K W\) 后，\(\sigma\) 对第一因子作用而保持第二因子不动。这一作用保持向量加法，并把标量 \(\lambda\in L\) 变成 \(\sigma(\lambda)\)。
+
+\ProseParagraphBreak
+
+一般地，若 \(L\)-向量空间 \(V\) 的加法自同构 \(T_\sigma\) 满足
+\[
+ T_\sigma(\lambda v)=\sigma(\lambda)T_\sigma(v),\qquad
+ T_1=1,\qquad T_\sigma T_\tau=T_{\sigma\tau},
+\]
+就称它们构成 \(G\) 在 \(V\) 上的\term[banxianxingzuoyong]{半线性作用}[semilinear action]。设 \(V\) 有限维，在一组基下用列向量表示坐标。于是 \(T_\sigma(v)=A_\sigma\sigma(v)\)，其中 \(\sigma(v)\) 表示逐项取共轭。先作用 \(T_\tau\)，再作用 \(T_\sigma\)，就得到
+\begin{equation}\label{n3:eq:galois-semilinear-cocycle}
+            A_{\sigma\tau}=A_\sigma\,\sigma(A_\tau).
+\end{equation}
+反过来，满足此式的可逆矩阵也定义一个半线性作用，因为代入单位元可得 \(A_1=1\)。若旧坐标等于 \(P\) 乘以新坐标，把 \(P v\) 代入上式所定义的作用，再左乘 \(P^{-1}\) 换回新坐标，作用矩阵便变为 \(P^{-1}A_\sigma\sigma(P)\)。
+
+% 纲要位置：数论计划纲要.md，第 3255 行。
+% 纲要条目：向量空间和仿射代数的有效下降
+\subsection{向量空间与仿射代数的下降}
+\label{n3:subsec:1101:02}
+
+从扩域后的向量空间及其半线性作用恢复原域上的向量空间，称为向量空间的\term[Galoisxiajiang]{Galois 下降}[Galois descent]。下面的结论不要求向量空间有限维。
+
+\begin{theorem}[Galois 下降]\label{n3:thm:semilinear-vector-descent}
+ 设有限 Galois 扩张 \(L/K\) 的群 \(G\) 半线性地作用于 \(L\)-向量空间 \(V\)。共同不动的向量组成 \(K\)-空间 \(V^G\)，且下列映射是同构：
+ \[
+     L\otimes_K V^G\longrightarrow V,\qquad a\otimes v\longmapsto av .
+ \]
+ 两个这样的空间之间，与 \(G\) 作用相容的 \(L\)-线性映射，恰好对应于其不动空间之间的 \(K\)-线性映射。
+\end{theorem}
+\begin{proof}
+ 第一卷第~13.2.4~小节的有限维下降定理用不动基恢复向量空间。这里要处理的坐标环作为向量空间可能是无穷维的。为证明任意向量 \(v\) 都是不动向量的线性组合，可以先把 \(v\) 的若干带权共轭和做成不动向量，再借插值消去 \(v\) 以外的各项。取 \(L/K\) 的本原元 \(\theta\)，它的各个共轭 \(\sigma(\theta)\) 两两不同。在 \(L[U]\) 中写
+ \[
+   \prod_{\sigma\ne 1}\frac{U-\sigma(\theta)}{\theta-\sigma(\theta)}
+      =\sum_{j=0}^{|G|-1} a_j U^j .
+ \]
+ 左端在 \(U=\theta\) 处的值为一，在其他共轭处的值为零。给定 \(v\in V\)，置 \(w_j=\sum_{\sigma\in G}T_\sigma(\theta^jv)\)。再作用任一群元只会重排求和次序，所以 \(w_j\in V^G\)。现在展开
+ \[
+   \sum_j a_jw_j
+     =\sum_{\sigma\in G}
+         \Bigl(\sum_j a_j\sigma(\theta)^j\Bigr)T_\sigma(v)=v .
+ \]
+ 因此不动向量在 \(L\) 上张成 \(V\)。整个计算都没有用到 \(|G|\) 的倒数。
+
+ 为证单射，只需证明在 \(K\) 上线性无关的不动向量在 \(L\) 上仍线性无关。若它们之间有非零的 \(L\)-线性关系，取一条非零系数最少的关系，并除以其中一个非零系数，使其为一。对关系施以 \(T_\sigma\) 并减去原关系，该项消失。由最小性，其余系数与各自的 \(\sigma\)-共轭也必须相等。于是原关系的全部系数属于 \(L^G=K\)，矛盾。
+
+ 与作用相容的映射将不动向量送到不动向量。反过来，把不动空间之间的 \(K\)-线性映射按标量扩张，再用刚证的同构，就得到相容的 \(L\)-线性映射。由于不动向量张成整个空间，这个延拓唯一。
+\end{proof}
+
+在有限维情形，取 \(V^G\) 的一组 \(K\)-基，它也是 \(V\) 的一组 \(L\)-基。把这些基向量在原基下的坐标排成矩阵 \(P\)。由于每一列都是不动向量，逐列得到 \(A_\sigma\sigma(P)=P\)，即 \(A_\sigma=P\sigma(P)^{-1}\)。这是第一卷第~13.2.4~小节中的矩阵形式的 \term[Hilbertdijiushidingli]{Hilbert 第 90 定理}[Hilbert's theorem 90]。
+
+\begin{proposition}\label{n3:prop:affine-galois-descent}
+ 设 \(B\) 是带单位的交换 \(L\)-代数，有限 Galois 扩张 \(L/K\) 的群 \(G\) 通过环自同构半线性地作用于 \(B\)。则 \(B^G\) 是 \(K\)-代数，乘法映射 \(L\otimes_K B^G\to B\) 是 \(L\)-代数同构。这样的代数之间，与作用相容的同态也唯一下降为不动代数的同态。若 \(B\) 是有限型 \(L\)-代数，\(B^G\) 是有限型 \(K\)-代数。
+\end{proposition}
+\begin{proof}
+ 单位是不动元，两个不动元的和与积也不动，故 \(B^G\) 对代数运算封闭。上一定理已证明乘法映射是线性同构。对纯张量，它将 \((a\otimes b)(c\otimes d)\) 送到 \(acbd=(ab)(cd)\)，并把单位送到单位，故保持代数结构。相容的代数同态在不动代数上的限制仍保持乘法和单位，而从限制按标量扩张即可恢复原同态。
+
+ 若 \(B\) 有有限组代数生成元，将每个生成元写成有限多个不动元的 \(L\)-线性组合。令 \(C\subseteq B^G\) 为全部这些不动元生成的 \(K\)-子代数，则 \(L\otimes_K C\to B\) 的像包含每个生成元，故等于 \(B\)。由第一项同构，\(L\otimes_K(B^G/C)=0\)，其中取的是向量空间的商。一个非零的 \(K\)-向量空间扩张标量后仍非零，所以 \(C=B^G\)。
+\end{proof}
+
+取谱，便从坐标环带有上述作用的仿射 \(L\)-概形恢复了仿射 \(K\)-概形 \(\operatorname{Spec}B^G\)。当指定的作用确实来自一个基域对象的标量扩张时，就称它为\term[youxiaoxiajiangshuju]{有效下降数据}[effective descent datum]。这里的恢复还保留了原来给定的作用，因为乘法同构把张量积上只作用于 \(L\) 的系数共轭变成给定的半线性作用。
+
+% 纲要位置：数论计划纲要.md，第 3256 行。
+% 纲要条目：自同构与基域形式
+\subsection{基域上的形式}
+\label{n3:subsec:1101:03}
+
+现在固定一个 \(K\)-代数 \(R\)，记 \(R_L=L\otimes_KR\)。若一个 \(K\)-代数 \(D\) 满足 \(L\otimes_KD\simeq R_L\)，就称 \(D\) 为 \(R\) 的一个\term[xingshi]{形式}[form]，并说这个形式在 \(L\) 上分裂。这里要求的是 \(L\)-代数同构。比较两个形式时，则要看它们在 \(K\) 上是否同构。\chapref{n3:ch:05}对于带原点椭圆曲线所作的区分，正是这两种同构的几何版本。
+
+\ProseParagraphBreak
+
+设 \(\rho_\sigma\) 是 \(R_L\) 上仅作用于系数的自同构。选定一个同构 \(i:L\otimes_KD\to R_L\)，用 \(i\) 将左边的系数共轭运到 \(R_L\) 上，得到另一个半线性作用 \(T_\sigma=i(\sigma\otimes1)i^{-1}\)。这两个映射在标量上的作用相同，故
+\[
+      c_\sigma=T_\sigma\rho_\sigma^{-1}
+             \ \in\ H=\operatorname{Aut}_{L\text{-alg}}(R_L).
+\]
+群 \(G\) 在 \(H\) 上的作用是 \(\sigma(h)=\rho_\sigma h\rho_\sigma^{-1}\)。将 \(T_\sigma=c_\sigma\rho_\sigma\) 代入 \(T_\sigma T_\tau=T_{\sigma\tau}\)，可得 \(c_{\sigma\tau}=c_\sigma\sigma(c_\tau)\)。在矩阵情形，这就是式~\eqref{n3:eq:galois-semilinear-cocycle}。若改选 \(h^{-1}i\) 作同构，新的一族元素变为 \(h^{-1}c_\sigma\sigma(h)\)。同一个形式用不同的 \(i\) 来描述时，所得的两组元素就相差这样的变换。
+
+% 纲要位置：数论计划纲要.md，第 3257 行。
+% 纲要条目：非交换 H¹ 的带基点集合
+\subsection{非交换一阶上同调}
+\label{n3:subsec:1101:04}
+
+设群 \(G\) 通过自同构作用在一个群 \(H\) 上，作用写在左边。满足 \(c_{\sigma\tau}=c_\sigma\sigma(c_\tau)\) 的映射 \(c:G\to H\) 称为一次余圈。若存在同一个 \(h\in H\)，使得对全部 \(\sigma\in G\) 有 \(c'_\sigma=h^{-1}c_\sigma\sigma(h)\)，就称两余圈等价。先按 \(h\) 变换，再按 \(h'\) 变换，合起来就是按 \(hh'\) 变换。因此上述公式给出 \(H\) 在余圈上的右作用，故确实给出等价关系。等价类的集合连同平凡余圈 \(c_\sigma=1\) 的类，称为\term[feijiaohuayijieshangtongdiao]{非交换一阶上同调}[nonabelian first cohomology]，记为 \(H^1(G,H)\)。\symidx{\(H^1(G,H)\)：群值一次余圈的带基点集合}这里的基点是一个指定的类。若 \(H\) 交换，逐点相乘保持余圈条件并给出通常的群运算。若 \(H\) 不交换，展开 \((c_\sigma d_\sigma)\sigma(c_\tau d_\tau)\) 时，\(d_\sigma\) 未必能与 \(\sigma(c_\tau)\) 交换，因此逐点相乘一般不能定义类的乘法。
+
+\begin{theorem}\label{n3:thm:galois-forms-classification}
+ 设 \(R\) 是交换 \(K\)-代数，\(L/K\) 是有限 Galois 扩张，群为 \(G\)。把 \(R\) 的所有在 \(L\) 上分裂的形式按 \(K\)-代数同构分类，所得的类与 \(H^1(G,\operatorname{Aut}_{L\text{-alg}}(R_L))\) 中的元素一一对应，其中 \(R\) 本身对应于基点。
+\end{theorem}
+\begin{proof}
+ 从形式选取 \(i\) 得到的类与 \(i\) 的选择无关，\hyperref[n3:subsec:1101:03]{上一小节}已经验证。若先将 \(D\) 换成与它在 \(K\) 上同构的代数，同构扩域后与系数共轭交换，因此所得的类也不变。
+
+ 反过来，从余圈 \(c\) 出发，在 \(R_L\) 上定义 \(T_\sigma=c_\sigma\rho_\sigma\)。余圈等式保证这是一族组成群作用的半线性环自同构。由\cref{n3:prop:affine-galois-descent}，其不动代数 \(D_c\) 按标量扩张后就是 \(R_L\)。经这个同构传回的系数共轭恰为 \(T_\sigma\)，所以从 \(D_c\) 得到原来的余圈类。若 \(c'_\sigma=h^{-1}c_\sigma\sigma(h)\)，则 \(T'_\sigma=h^{-1}T_\sigma h\)，于是 \(h^{-1}\) 将 \(D_c\) 同构到 \(D_{c'}\)。从已给的 \(D\) 出发再取不动代数，也只会得到 \(i(1\otimes D)\)：用 \(D\) 的一组 \(K\)-基展开，不动条件就是每个系数都在 \(K\) 中。两个构造因而互逆。对平凡余圈，原来的系数共轭没有改动，不动代数就是 \(R\)。
+\end{proof}
+
+回到节首，取 \(R=K\times K\)、\(K=\mathbb Q\)、\(L=K(\sqrt2)\)。代数 \(R_L=L\times L\) 的两个本原幂等元是 \((1,0),(0,1)\)，其 \(L\)-代数自同构只能固定或互换它们，两种置换都在 \(K\) 上有定义。故 \(G\) 对这个二阶自同构群的作用平凡。余圈就是二阶群之间的同态，且共轭不改变任何同态，故共有两个余圈类。平凡类给出 \(K\times K\)。若把非平凡共轭 \(\tau\) 与交换两因子复合，则不动元恰为 \((a,\tau(a))\)，以第一坐标识别其不动代数便得到 \(L\)。这正是 \(t^2=1\) 和 \(t^2=2\) 的两个坐标环。
+
+\ProseParagraphBreak
+
+从代数转到几何时要留意取谱会反转箭头。为了保持乘法次序，将代数自同构 \(h\) 对应到概形自同构 \(\operatorname{Spec}(h^{-1})\)。若 \(T_\sigma\) 是 \(B\) 上的半线性作用，则在 \(L\)-值点 \(x:B\to L\) 上相应的左作用为
+\[
+             \sigma*x=\sigma\circ x\circ T_\sigma^{-1}.
+\]
+右端保持 \(L\) 中的标量，且先作用 \(\tau\)、再作用 \(\sigma\)，结果正是 \((\sigma\tau)*x\)。
+
+\ProseParagraphBreak
+
+上面的证明在仿射情形把余圈直接变成了代数。若概形同构于射影空间中某个闭子概形的开子概形，就称其为\term[zhunsheyinggaixing]{准射影概形}[quasi-projective scheme]。对准射影概形，有限 Galois 扩张下的下降数据也有效，可参见 \cite[推论~4.4.6、定理~4.5.2，第~104--105~页]{Poonen2017RationalPoints}。\secref{n3:sec:0805}在几何点上用左作用扭曲乘 \(m\) 映射时用到这一几何结论。下面对保持原点的二次扭曲直接求方程。
+
+% 纲要位置：数论计划纲要.md，第 3258 行。
+% 纲要条目：二次扭曲的具体恢复
+\subsection{椭圆曲线的二次扭曲}
+\label{n3:subsec:1101:05}
+
+设 \(K\) 的特征不是二或三，\(E:y^2=x^3+ax+b\) 是 \(K\) 上的椭圆曲线。取非平方元 \(d\in K^\times\)，置 \(L=K(\delta)\)，其中 \(\delta^2=d\)，并令 \(\tau(\delta)=-\delta\)。在曲线的仿射坐标环
+\[
+       B=L[x,y]/(y^2-x^3-ax-b)
+\]
+上，将系数共轭与取负映射 \([-1]\) 在坐标环上诱导的自同构复合，得到 \(T_\tau(x)=x,\ T_\tau(y)=-y\)。相对于只作用于系数的 \(\rho_\tau\)，余圈 \(c_\tau=T_\tau\rho_\tau^{-1}\) 就是 \([-1]\) 的拉回。系数共轭与取负可交换，且各做两次都恢复原值，所以 \(T_\tau^2=1\)。
+
+\ProseParagraphBreak
+
+每个环元素都唯一写成 \(f(x)+y g(x)\)，其中 \(f,g\in L[x]\)。要使它不动，须有 \(\tau(f)=f,\ \tau(g)=-g\)。前一条件说 \(f\in K[x]\)，后一条件说 \(\delta g\in K[x]\)。故不动环由 \(x\) 与 \(v=y/\delta\) 在 \(K\) 上生成，且满足 \(dv^2=x^3+ax+b\)；按 \(1,v\) 展开的唯一性说明没有别的关系。令 \(X=dx,\ Y=d^2v\)，就得到
+\begin{equation}\label{n3:eq:quadratic-twist-descent}
+             E^{(d)}:\quad Y^2=X^3+d^2aX+d^3b .
+\end{equation}
+扩张到 \(L\) 后，同构由 \(X=dx,\ Y=\delta^3 y\) 给出。这是在射影平面上缩放两个坐标的变换，也将无穷远点送到无穷远点，故恢复了整条带原点的曲线。若将 \(d\) 换成 \(d w^2\)，其中 \(w\in K^\times\)，在新旧模型之间作 \(X'=w^2X,\ Y'=w^3Y\) 就得到 \(K\)-同构。这与\secref{n3:sec:0502}的扭曲公式相符。
+
+\begin{example}\label{n3:exm:quadratic-twist-forms}
+ 在 \(\mathbb Q\) 上，对 \(E:y^2=x^3+x+1\) 及 \(d=2\)，下降得到 \(Y^2=X^3+4X+8\)。由\cref{n3:prop:elliptic-j-classification}证明中对短方程系数的比较，两曲线若在 \(\mathbb Q\) 上有保持原点的同构，就应有一个 \(u\in\mathbb Q^\times\) 满足 \(u^4=4,\ u^6=8\)。相除得 \(u^2=2\)，不可能。取 \(u=\sqrt2\) 则两式同时成立，故 \(\mathbb Q(\sqrt2)\) 是能写出这种同构的最小扩域。
+
+ 特殊的 \(j\) 值还须计入更多自同构。例如在 \(\mathbb R\) 上取 \(E:y^2=x^3+x\)，此时 \(j=1728\)。令 \(d=-1\)，式~\eqref{n3:eq:quadratic-twist-descent}仍为原方程。事实上在 \(\mathbb C\) 上有自同构 \(h(x,y)=(-x,iy)\)。以横线表示复共轭，它满足 \(h^{-1}\bar h(x,y)=(x,-y)=[-1](x,y)\)。于是把复共轭送到 \([-1]\) 的余圈在符号子群 \(\{1,[-1]\}\) 中代表非平凡类，在全部保持原点的自同构所成的群中却等价于平凡余圈。两次分类给出的答案不同，正因为第二次允许用 \(h\) 改换同构。
+\end{example}

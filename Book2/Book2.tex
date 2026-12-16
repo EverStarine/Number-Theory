@@ -1,0 +1,35 @@
+% 纲要标题：# 第二卷　解析数论与自守形式
+% 纲要位置：数论计划纲要.md，第 1305 行。
+% 纲要内容开始
+% > 从算术求和和解析 \(L\) 函数进入素数分布、指数和、筛法、加性及概率方法；随后由经典模形式进入自守表示和谱方法，最后统一讨论家族统计。解析数论和经典模形式各有独立入口，不以前置全部类域论或算术几何为条件；Tate 积分、Hecke 特征和算术统计仅调用第一、三卷的指定对象。
+% 纲要内容结束
+
+\documentclass[UTF8,zihao=-4,openany,fontset=fandol]{ctexbook}
+\newcommand{\BookTitle}{解析数论与自守形式}
+\newcommand{\BookVolumeName}{第二卷}
+\newcommand{\BookNumber}{2}
+\newcommand{\BookDraftDate}{2026年12月}
+\newcommand{\BookStatus}{写作稿·前三十三章及附录 A–D 初稿}
+\input{../Shared/Preamble}
+\hypersetup{pdftitle={数论·\BookVolumeName：\BookTitle},pdfauthor={\BookAuthor},pdfsubject={第二卷写作稿，前三十三章及附录 A–D 初稿}}
+
+\begin{document}
+\frontmatter
+\input{FrontMatter/FrontMatter}
+
+\mainmatter
+\input{Part01/Part01}
+\input{Part02/Part02}
+\input{Part03/Part03}
+\input{Part04/Part04}
+\input{Part05/Part05}
+\input{Part06/Part06}
+\input{Part07/Part07}
+\input{Appendices/Appendices}
+
+\backmatter
+\cleardoublepage
+\pagenumbering{roman}
+\bookmarksetup{startatroot}
+\input{BackMatter/BackMatter}
+\end{document}

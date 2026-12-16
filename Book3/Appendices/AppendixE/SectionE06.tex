@@ -1,0 +1,42 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：Weil–Deligne 参数与 \(p\) 进局部对应
+
+\section{Weil--Deligne 参数与 \texorpdfstring{\(p\)}{\detokenize{p}} 进局部对应}
+\label{n3:sec:E06}
+
+固定局部域 \(\mathbb Q_p\)，先考虑系数素数 \(\ell\ne p\) 的 Galois 表示。这样的表示在惯性群上的像可能是无限的。为了给经典局部对应构造参数，可以先分出这部分惯性作用。第二卷第~32.1.2~小节引用的单值定理表明，在惯性群的一个开子群上，作用可写成 \(\exp(t_\ell(\sigma)N)\)。这里 \(t_\ell\) 是选定相容的本原 \(\ell\) 幂次单位根后得到的温和惯性坐标，\(N\) 是幂零算子，故矩阵指数是有限和。
+
+\ProseParagraphBreak
+
+将这部分作用分出后，得到惯性像有限的 Weil 群表示 \(r\)，另用 \(N\) 记下分离出的单值作用。第二卷定理-定义~32.3.3 将 Frobenius 半单的二维参数 \((r,N)\) 与 \(\mathrm{GL}_2(\mathbb Q_p)\) 的不可约可容许平滑表示相配。要把复系数的对应移到 \(\overline{\mathbb Q}_\ell\)，可以固定两个系数域之间的抽象同构。取 Frobenius 半单化时修改的是 \(r\) 的 Frobenius 作用，仍需保留 \(N\)。下面用局部 Euler 因子说明它为何有用。
+
+\pagebreak[3]
+
+\begin{example}\label{n3:exm:appe-wd-euler}
+ 取几何 Frobenius 的一个提升 \(\Phi\)，记 \(A=r(\Phi)\)。在基 \(e_1,e_2\) 上令 \(Ae_1=e_1,\ Ae_2=pe_2\)，且令 \(r\) 在惯性群上平凡。因 \(|\Phi|=p^{-1}\)，单值关系为 \(ANA^{-1}=p^{-1}N\)。除了取 \(N=0\)，还可以令 \(Ne_2=e_1,\ Ne_1=0\)；代入两个基向量即得此关系。两者的 \(A\) 本已半单，特征多项式相同。然而定义局部 Euler 因子时，须在 \((\ker N)^{I_p}\) 上计算 \(\det(1-TA)\)，其中 \(I_p\) 是惯性群。取 \(N=0\) 时，分母为 \((1-T)(1-pT)\)；取非零的 \(N\) 时，核仅由 \(e_1\) 张成，分母为 \(1-T\)。这两个参数即使在 Frobenius 半单化以后仍然不同构。
+\end{example}
+
+现在改用 \(p\) 进系数。取一个晶体表示，\secref{n3:sec:2503}的周期函子给出带 Frobenius 和递减滤过的空间。由它取 Weil--Deligne 参数时，惯性作用平凡，\(N=0\)，而滤过不进入参数。为了看清这个区别，下面固定一个 Frobenius，再选取两套滤过，分别检验能否从它们得到晶体表示。
+
+\begin{example}\label{n3:exm:appe-crystalline-filtrations}
+ 在 \(D=\mathbb Q_p e_1\oplus\mathbb Q_p e_2\) 上规定
+ \[
+       \varphi e_1=e_2,\qquad \varphi e_2=p^3 e_1,\qquad N=0 .
+ \]
+ 固定直线 \(M=\mathbb Q_p e_1\)，先后取 \((a,b)=(0,3)\) 与 \((a,b)=(1,2)\)，分别定义
+ \[
+   \operatorname{Fil}^i D =
+   \begin{cases}
+     D,& i\le a,\\
+     M,& a<i\le b,\\
+     0,& i>b .
+   \end{cases}
+ \]
+ 两套滤过各有两个一维的分次分量，分别位于次数 \(a,b\)，所以 \(t_H(D)=a+b=3\)。另一方面，\(\det\varphi=-p^3\)，故 \(t_N(D)=3\)。若 \(D\) 有真 \(\varphi\)-稳定直线，则 \(X^2-p^3\) 在 \(\mathbb Q_p\) 中有根，可是其根的赋值为 \(3/2\)，不属于 \(\mathbb Q_p^\times\) 的赋值群。因而只须检验整个空间的等式 \(t_H(D)=t_N(D)\)，即可知两套滤过都弱可容许。由\cref{n3:thm:weakly-admissible-semista}得到两个晶体表示。
+
+ 为核对绝对不可约性，假设把系数扩张到有限扩张 \(L\) 后，表示有一条 Galois 不变直线。晶体表示的子表示仍是晶体表示，取周期后得到 \(D\otimes_{\mathbb Q_p}L\) 里一条 \(\varphi\)-稳定的 \(L\)-直线，它带有诱导滤过，并且自身弱可容许。见 \cite[定理~5.2.1、命题~6.3.3、定理~9.3.4]{BrinonConrad2009PadicHodge}。这里改变的是系数，故 \(\varphi\) 在线性扩张时固定 \(L\)。若再扩张系数使 \(X^2-p^3\) 分裂，候选直线只能是两条特征线之一。两条线上的特征值都有赋值 \(3/2\)，所以按 \(L\)-维数计算的 Newton 数都是 \(3/2\)。按 \(\mathbb Q_p\)-维数计算，会在 Hodge 数和 Newton 数上同时乘 \([L:\mathbb Q_p]\)。另一方面，\(\varphi e_1=e_2\)，所以这两条线都不同于 \(M\otimes_{\mathbb Q_p}L\)。任何一条线与它的交都是零，故其诱导滤过只在 \(a\) 处跳跃，Hodge 数为 \(a\)。取 \(a=0\) 或 \(1\) 时，Hodge 数均不等于 \(3/2\)，与弱可容许性矛盾。
+
+ 两个表示的滤过跳跃不同，故其滤过模不同构，相应的晶体表示也不同构。它们具有同一个未加滤过的 \(\varphi\)-模，故有相同的 Weil--Deligne 参数。不过，\(p\) 进局部对应将它们送到两个不同构的 Banach 表示；从相同的 Weil--Deligne 参数无法区分这两种结果。
+\end{example}
+
+上例能同时作两种比较，是因为两个表示都有晶体周期。对任意二维绝对不可约连续 \(p\) 进表示，\cref{n3:thm:appe-padic-local}都能确定其 Banach 表示；若要由半稳定周期构造 Weil--Deligne 参数，还须有潜在半稳定性。换用哪种参数，也就决定了需要保留哪些周期数据。

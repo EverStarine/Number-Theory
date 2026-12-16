@@ -1,0 +1,184 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第17章　adèle 与射线类群
+% 纲要位置：数论计划纲要.md，第 850 行。
+
+\chapter{adèle 与射线类群}
+\label{n1:ch:17}
+\BookChapterNumber{n1:ch:17}
+
+\begin{chapterabstract}
+	对整体域 \(K\) 的每个元素 \(a\)，把它在各个完备化中的像排成一个元组，就得到一个 adèle。当 \(a\) 取遍 \(K\) 时，这些元组构成 adèle 环里的对角子域。对角子域是离散子群，adèle 加法群对它的商是紧群。若删去任一位置，对角像在余下的限制直积中稠密。本章证明这些性质，再用 idèle 的赋值、局部单位和实符号描述理想类与射线类，求出射线类数，并把无分歧素理想的 Artin 符号与局部互反像的乘积对应起来。在有理数域上，分圆扩张给出这个对应的显式公式。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 写出限制直积的基本邻域，用加法商的紧代表集证明删去一个位置后的强逼近。
+		\item 由各个局部分量计算 idèle 的模和范数，说明范数一 idèle 类群为何紧。
+		\item 用局部剩余类和整体单位计算射线类群，判断射线特征的最小模。
+		\item 在分圆扩张中分别用理想和 idèle 计算 Artin 符号，并确定实位置所起的作用。
+	\end{itemize}
+\end{learninggoals}
+
+在一个分圆域中，哪些无分歧素数给出同一个算术 Frobenius？只须比较它们在单位根上作用的幂指数。若把两个自同构限制到一个子域，原先不同的作用也可能变得相同。
+
+\ProseParagraphBreak
+
+取一个本原十二次单位根 \(\zeta\)。按\cref{n1:thm:cyclotomic-prime-decomposition}，判断两个无分歧素数在 \(\mathbb Q(\zeta)\) 上的 Frobenius 是否相同，只须比较它们模 \(12\) 的剩余类。例如 \(5\) 和 \(17\) 都给出 \(\zeta\mapsto\zeta^5\)，\(7\) 则给出 \(\zeta\mapsto\zeta^{-5}\)。在最大实子域中，生成元 \(\zeta+\zeta^{-1}\) 在这两种作用下都变成 \(\zeta^5+\zeta^{-5}\)，所以限制到该子域后，三个素数的 Frobenius 都相同。
+
+\ProseParagraphBreak
+
+这种差别也能从理想看出来。分式理想 \((17)/(5)\) 和 \((7)/(5)\) 的正生成元分别为 \(17/5\) 和 \(7/5\)。计算它们模 \(12\) 的剩余类，只须把分子乘以 \(5^{-1}\equiv5\pmod{12}\)，得到 \(17/5\equiv1\) 而 \(7/5\equiv-1\pmod{12}\)。因此在 \((5),(7),(17)\) 中，若要求理想之商有一个模 \(12\) 同余于 \(1\) 的正生成元，就只会把 \((17)\) 和 \((5)\) 归到同一类。去掉正性要求后，也可用负生成元 \(-7/5\) 将 \((7)\) 与 \((5)\) 归到同一类。
+
+\ProseParagraphBreak
+
+在一般数域中比较两个理想，先要问它们的商是否为主理想，再看能否选到一个生成元，在指定素理想处满足同余、在指定实嵌入下取正。idèle 把各处的赋值、单位和符号记在同一个元组里，乘上一个非零整体元素就能一并调整这些分量。先看加法情形。删去一个位置，再从保留的位置中选出有限多个，包括所有保留的实位置和复位置。在选出的位置各给一个局部数，能否用同一个整体元素按指定的精度逼近它们，并在其余保留位置同时为整？
+
+\input{Part05/Chapter17/Section1701}
+\input{Part05/Chapter17/Section1702}
+\input{Part05/Chapter17/Section1703}
+\input{Part05/Chapter17/Section1704}
+
+\begin{chaptersummary}
+	整体域 \(K\) 在加法 adèle 群中的对角像是离散子群。每个 adèle 减去适当的对角元素后，都能落在同一个紧集中，所以加法商是紧群。去掉任一位置后，可以用整体元素同时逼近有限多个指定分量。只要把保留的实、复位置都列入其中，就还能要求这个元素在其余保留位置都整。idèle 群对主 idèle 群取商，得到 idèle 类群。对数域而言，每个有限位置的赋值给出相应素理想的指数。于是 idèle 类映到普通理想类，而无限位置的乘法群与有限位置的单位群在 idèle 类群中的像恰好构成这个映射的核。要得到射线类群，只在模指定的位置把允许取商的局部单位群或实乘法群缩小，从而保留所需的同余和符号。整体单位的局部像说明改变生成元能消去哪些差别。
+
+	\ProseParagraphBreak
+
+	在章首的例子中，模 \(12\infty\) 的射线类区分 \(5\) 与 \(7\)，并把 \(5\) 与 \(17\) 归入同一类；去掉实位置后，指数 \(5\) 与 \(7\equiv-5\pmod{12}\) 在最大实子域上给出同一作用。对任意数域的有限交换扩张，现在已经有了 idèle 群上的局部 Artin 映射乘积。要使它给出 idèle 类群上的映射，还须证明每个非零整体元素的局部互反像相乘都得到恒等自同构。\hyperref[n1:ch:18]{下一章}从理想计数入手，求出证明一般互反律所需的完全分裂素理想的密度。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:idele-norm-one-topology}
+	设 \(K\) 为整体域，\(\mathbb I_K^1=\{x\in\mathbb I_K:\prod_v\lVert x_v\rVert_v=1\}\)。证明 adèle 环和 idèle 群在 \(\mathbb I_K^1\) 上诱导相同的拓扑。
+\end{exercise}
+\begin{solution}
+	idèle 群到 adèle 环的包含映射连续。反过来，先在 \(1\) 处取一个 idèle 基本邻域，设它在含全部 Archimedes 位置的有限集 \(S\) 外要求分量为单位。在每个 \(v\in S\) 处，\(K_v^\times\) 是 \(K_v\) 的开集。由局部规范化模的连续性，可在给定邻域内取 \(1\) 的开邻域 \(V_v\)，使 \(x_v\in V_v\ (v\in S)\) 时 \(\prod_{v\in S}\lVert x_v\rVert_v<2\)。在 \(S\) 外只要求 \(x_v\in\mathcal O_v\)，这样就得到一个 adèle 邻域。若其中某个 \(x\in \mathbb I_K^1\) 在 \(S\) 外有非单位分量，该分量的规范化模至多为剩余域大小的倒数，因而至多为 \(1/2\)，其余整分量的模至多为 \(1\)。于是 \(\prod_v\lVert x_v\rVert_v<1\)，与假设矛盾。所得邻域与 \(\mathbb I_K^1\) 的交包含在原来的 idèle 邻域中。乘以固定的 idèle 在两种拓扑中都是同胚，这就给出各点处的结论。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:adele-away-seven}
+	在 \(\mathbb Z[1/7]\) 中找一个 \(a\)，满足
+	\[
+		|a-\sqrt2|<1/100,\qquad a\equiv1\pmod{8\mathbb Z_2},
+		\qquad a\equiv2\pmod{5\mathbb Z_5}.
+	\]
+	如果再要求 \(a\in\mathbb Z_7\)，这些条件还能同时满足吗？
+\end{exercise}
+\begin{solution}
+	取 \(a=m/7^n\) 时，两条同余合起来把 \(m\) 限定在一个模 \(40\) 的剩余类中，相邻候选数 \(a\) 的间距是 \(40/7^n\)。取 \(n=4\)，则半个间距 \(20/2401<1/100\)。因 \(7^4=2401\) 模 \(8\) 和模 \(5\) 都余 \(1\)，分子须满足 \(m\equiv1\bmod8,\ m\equiv2\bmod5\)，即 \(m\equiv17\bmod40\)。在 \(17+40\mathbb Z\) 中取最接近 \(2401\sqrt2\) 的 \(m=3377=40\cdot84+17\)。事实上，平方比较给出 \(1.414<\sqrt2<1.4143\)，故 \(2401\sqrt2\) 落在 \(3377\) 与 \(3397\) 之间。若再要求 \(7\) 处为整，则 \(\mathbb Z[1/7]\cap\mathbb Z_7=\mathbb Z\)，而 \((\sqrt2-1/100,\sqrt2+1/100)\) 中没有整数。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:adele-rational-principal-part}
+	置 \(K=\mathbb F_3(T)\)，在无穷位取参数 \(s=T^{-1}\)。求有理函数，使它在 \(T=0,1\) 处的主部（Laurent 展开中的负次项之和）分别为 \(T^{-2}+2T^{-1}\) 和 \((T-1)^{-1}\)，在其余有限位为整，在无穷位与 \(T+1+s\) 的差属于 \(s^2\mathbb F_3[[s]]\)。若这些条件不相容，说明原因，并考察允许在 \(T=-1\) 处出现一阶极点后的情形。
+\end{exercise}
+\begin{solution}
+	有限位条件有一个解 \(b=T^{-2}+2T^{-1}+(T-1)^{-1}\)。所有解恰为 \(b+P(T)\)，因为在每个有限位置都整的有理函数是多项式。在无穷位，
+	\[
+		b=s^2+2s+\frac{s}{1-s}\equiv 0\pmod{s^2\mathbb F_3[[s]]}.
+	\]
+	要配出 \(T+1+s\) 的极部及常数项，只能取 \(P=T+1\)。这时 \(s\) 的系数为 \(0\)，所以原条件无解。放开 \(T=-1\) 处后，可取 \(b+T+1+(T+1)^{-1}\)，因为新添的分式在 \(0,1\) 处为整，在无穷位等于 \(s/(1+s)\equiv s\bmod s^2\mathbb F_3[[s]]\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:rational-idele-square-subgroup}
+	求 \(C_{\mathbb Q}^1/(C_{\mathbb Q}^1)^2\)，并证明 \(C_{\mathbb Q}^1\) 的平方子群闭而不开。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:exm:rational-norm-one-ideles}，\(C_{\mathbb Q}^1\) 拓扑同构于 \(\prod_p\mathbb Z_p^\times\)。乘积群的平方子群就是各因子平方子群的乘积。由\cref{n1:prop:padic-square-criterion}，当 \(p\) 为奇素数时，单位的平方性由其在 \(\mathbb F_p^\times\) 中的平方性决定，局部商为二阶群。当 \(p=2\) 时，单位是平方当且仅当模 \(8\) 余 \(1\)，局部商为 \((\mathbb Z/8\mathbb Z)^\times\)。因此商群同构于
+	\[
+		(\mathbb Z/2\mathbb Z)^2\times\prod_{p\text{ 奇素数}}\mathbb Z/2\mathbb Z .
+	\]
+	各局部平方子群闭，故其乘积闭。每个单位元的基本邻域仅限制有限多处分量，可在一个未受限制的奇素数处取非平方单位，因此平方子群不开。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:idele-norm-quadratic-components}
+	设 \(L=\mathbb Q(\sqrt5)\)。一个 idèle \(x\) 的两个实分量为 \(2,-3\)，在 \(2\) 上方的分量为 \(2\)，在 \(5\) 上方为 \(\sqrt5\)，在 \(11\) 上方的两个分量为 \(11,11^{-2}\)，其余分量为 \(1\)。求 \(N_{L/\mathbb Q}(x)\) 的各分量及其模。
+\end{exercise}
+\begin{solution}
+	整数环由 \(\phi=(1+\sqrt5)/2\) 生成，其整基判别式为 \(5\)。多项式 \(X^2-X-1\) 模 \(2\) 不可约，\(5\) 在 \(L\) 中分歧，而 \(4^2\equiv5\bmod11\) 表明 \(11\) 分裂。实位上方的两个分量相乘得 \(-6\)。在 \(2\) 处，底域元素 \(2\) 的局部范数是 \(2^2=4\)；在 \(5\) 处，\(\sqrt5\) 的范数是 \(-5\)；在 \(11\) 处，两分量相乘得 \(11^{-1}\)。其余分量全为 \(1\)，故模为
+	\[
+		|-6|_\infty\,|4|_2\,|-5|_5\,|11^{-1}|_{11}
+		=6\cdot\frac14\cdot\frac15\cdot11=\frac{33}{10}.
+	\]
+\end{solution}
+
+\begin{exercise}\label{n1:ex:idele-norm-gaussian-classes}
+	idèle 类 \(c\in C_{\mathbb Q}\) 有唯一代表 \((t,(u_p)_p)\)，其中 \(t>0\) 且每个 \(u_p\in\mathbb Z_p^\times\)。用这个代表判定 \(c\) 是否属于 \(N_{\mathbb Q(i)/\mathbb Q}(C_{\mathbb Q(i)})\)，并求范数子群的指数。
+\end{exercise}
+\begin{solution}
+	仿照\cref{n1:exm:rational-norm-one-ideles}，将任一代表 \(x\) 除以有理数 \(\operatorname{sgn}(x_\infty)\prod_p p^{v_p(x_p)}\)，便可把有限分量都改成单位，并把实分量改为正数。能保持这两个条件的有理数只有 \(1\)，故代表唯一。此时有限分量的模都等于 \(1\)，所以实分量 \(t\) 等于 \(c\) 的模。
+
+	对于 \(\mathbb Q(i)/\mathbb Q\)，实处的范数像为正数。在 \(\ell\equiv3\bmod4\) 的奇素数处，扩张是无分歧二次扩张，范数的赋值为偶数，每个单位都是单位的范数（\cref{n1:thm:local-unramified-unit-norm}）。在 \(\ell\equiv1\bmod4\) 处，分裂保证两个分量的乘积可取任意值。在 \(2\) 处，\(N(1+i)=2\)，且单位范数恰为 \(1+4\mathbb Z_2\)（\cref{n1:exm:dyadic-sum-two-squares}）。若 \(u_2\equiv1\bmod4\)，可在所有有限位选单位原像，在实位选 \(\sqrt t\in\mathbb C^\times\)。所得 idèle 的范数就是给定代表。
+
+	反过来，若 \(c\) 是范数类，存在 \(a\in\mathbb Q^\times\) 使 \(a(t,(u_p)_p)\) 是一个 idèle 范数。实位给出 \(a>0\)，每个 \(\ell\equiv3\bmod4\) 的赋值 \(v_\ell(a)\) 均为偶数。将 \(a\) 分解为素数的整数次幂，得奇单位 \(a\,2^{-v_2(a)}\equiv1\bmod4\)。而 \(a u_2\) 是二进范数，其奇单位部分也须模 \(4\) 余 \(1\)，故 \(u_2\equiv1\bmod4\)。所以所求子群是映射 \(c\mapsto u_2\bmod4\) 的核。取 \(u_2=3\)、其余分量为 \(1\) 即实现另一个剩余类，指数为 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:ray-seven-gaussian}
+	求 \(\mathbb Q(i)\) 模 \((7)\) 的射线类群，并确定理想 \((1+2i)\) 的类在其中的阶。
+\end{exercise}
+\begin{solution}
+	Gauss 整数环是主理想整环，因 \(-1\) 模 \(7\) 是非平方，\(\mathbb Z[i]/(7)\simeq\mathbb F_{49}\)。四个整体单位 \(\{\pm1,\pm i\}\) 的像互不相同。由\cref{n1:thm:ray-unit-exact}，所求群同构于 \(48\) 阶循环群 \(\mathbb F_{49}^\times\) 模去它的四阶子群，故为 \(12\) 阶循环群。记 \(\alpha=1+2i\bmod7\)，则由 \(i^7=-i\) 及特征为 \(7\) 可知 \(\alpha^7=1-2i\)，故 \(\alpha^8=5\)。又 \(5^2\equiv4,\ 5^3\equiv-1\bmod7\)，所以 \(5\) 在 \(\mathbb F_7^\times\) 中的阶为 \(6\)。若 \(\alpha\) 的阶为 \(d\mid48\)，则 \(d/\gcd(d,8)=6\)，从而 \(d=48\)。于是 \((1+2i)\) 的类生成整个射线类群。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:ray-two-golden-ratio}
+	在 \(K=\mathbb Q(\sqrt5)\) 中取有限模 \((2)\)，并将两个实位都列入模。求这个模的射线类群。
+\end{exercise}
+\begin{solution}
+	判别式为 \(5\)，实二次域的 Minkowski 界为 \(\sqrt5/2<2\)，故每个理想类中都有范数 \(1\) 的整理想，\(h_K=1\)。单位 \(\phi=(1+\sqrt5)/2\) 满足 \(\phi^2=\phi+1\)。此方程模 \(2\) 不可约，故 \(\mathcal O_K/(2)=\mathbb F_4\)，且 \(\bar\phi\) 生成其三阶乘法群。按 \(\sqrt5\) 分别取正、负的次序排列实位，则 \(\phi\) 的符号为 \((+,-)\)。单位 \(\phi^3\) 与 \(-1\) 的剩余类都是 \(1\)，符号分别为 \((+,-)\) 与 \((-,-)\)，因而生成所有符号。单位 \(\phi^4\) 全正，剩余类为 \(\bar\phi\)。所以三个局部条件给出的群 \(\mathbb F_4^\times\times\{\pm1\}^2\) 全部来自整体单位。由\cref{n1:thm:ray-unit-exact}，所求群平凡。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:ray-conductor-twenty}
+	对素于 \(60\) 的正整数 \(a\)，令
+	\[
+		\chi((a))=(-1)^{(a-1)/2}\left(\frac{a}{5}\right).
+	\]
+	证明这给出 \(\mathbb Q\) 模 \(60\infty\) 的射线特征，并确定它在每个位置的导子条件。
+\end{exercise}
+\begin{solution}
+	每个素于 \(60\) 的分式理想都有唯一的正生成元 \(a/b\)，这里生成元的分子、分母可取为素于 \(60\) 的正整数。两个因子分别是模 \(4\) 和模 \(5\) 的乘法特征，取 \(\chi((a/b))=\chi((a))/\chi((b))\) 即得理想群上的特征。正生成元模 \(60\) 余 \(1\) 时，特征值为 \(1\)，故可下降到给定射线类群。
+
+	借助中国剩余定理，模 \(60\) 的单位可分别指定在 \(4,3,5\) 上的分量。改变模 \(3\) 的分量不影响特征值。在 \(2\) 处，取模 \(4\) 余 \(3\)、模 \(15\) 余 \(1\) 的数，其 \(2\) 进分量模 \(2\) 余 \(1\) 却使特征取值 \(-1\)，故导子指数恰为 \(2\)。在 \(5\) 处，取模 \(5\) 余 \(2\)、模 \(12\) 余 \(1\) 的数，可见必须保留 \(5\)，指数为 \(1\)。其余有限位置的指数均为零。
+
+	最后，取正整数 \(a\equiv-1\bmod60\)，则 \(\chi((a))=-1\)，因为 \((-1/5)=1\)。若去掉实位，\(-a\) 就是 \((a)\) 的一个模 \(60\) 余 \(1\) 的生成元，这个理想应有平凡特征值，矛盾。另一方面，正生成元模 \(20\) 的剩余类已决定特征，故最小模为 \(20\infty\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:artin-tower-twentyfour}
+	设 \(E=\mathbb Q(\zeta_8)\)，\(L=\mathbb Q(\zeta_{24})\)。分别取 \(p=5,17\)，求 \(E\) 中 \(p\) 上方各素理想在 \(L/E\) 中的算术 Frobenius，并比较 \(p\) 在两层的分解。
+\end{exercise}
+\begin{solution}
+	选取相容的单位根 \(\zeta_8=\zeta_{24}^3\)，写 \(\sigma_a(\zeta_{24})=\zeta_{24}^a\)，则 \(\operatorname{Gal}(L/E)=\{\sigma_1,\sigma_{17}\}\)，因为固定 \(\zeta_8=\zeta_{24}^3\) 意味着 \(a\equiv1\bmod8\)。两个素数都素于 \(24\)，所以在两层均无分歧。若 \(\mathfrak p\mid p\) 在 \(E/\mathbb Q\) 的剩余次数为 \(f\)，则在 \(L/E\) 的算术 Frobenius 为 \(\sigma_{p^f}\)，因为它诱导 \(p^f\) 次幂映射。
+
+	当 \(p=5\) 时，\(5\bmod8\) 的阶为 \(2\)，故 \(E\) 中有两个剩余次数为 \(2\) 的素理想。由 \(5^2\equiv1\bmod24\)，每个素理想在 \(L/E\) 中的 Frobenius 都是恒等，各分裂成两个。当 \(p=17\) 时，\(17\equiv1\bmod8\)，故 \(E\) 中有四个一次素理想，而相对 Frobenius 为 \(\sigma_{17}\)，四个素理想在 \(L/E\) 中均惰性。两个有理素数在 \(L\) 中皆分成四个二次素理想，相同的最终分解型来自两种不同的中间分解。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:artin-principal-minus-eighteen}
+	取 \(a=-18/5\in\mathbb Q^\times\) 和 \(L=\mathbb Q(\zeta_{20})\)。以 \(\zeta_{20}\mapsto\zeta_{20}^b\) 的指数 \(b\bmod20\) 表示自同构，使用本章给出的分圆局部公式求 \(a\) 在 \(2,3,5,\infty\) 处的局部互反像，并验证这些像的乘积为恒等自同构。
+\end{exercise}
+\begin{solution}
+	采用算术 Frobenius 约定。在 \(p^e\Vert20\) 处写 \(a=p^j u\)。将 \(a\) 放在第 \(p\) 个分量、其余分量取 \(1\)，则由式~\eqref{n1:eq:rational-idelic-cyclotomic}，在 \(p^e\) 次单位根和 \(20/p^e\) 次单位根上的幂指数分别为 \(u^{-1}\bmod p^e\) 和 \(p^j\bmod(20/p^e)\)。
+
+	在 \(2\) 处有 \(j=1,\ u=-9/5\equiv3\bmod4\)，所以 \(b\equiv3\bmod4,\ b\equiv2\bmod5\)，即 \(b\equiv7\bmod20\)。在 \(5\) 处有 \(j=-1,\ u=-18\equiv2\bmod5\)，所以 \(b\equiv3\bmod5,\ b\equiv5^{-1}\equiv1\bmod4\)，即 \(b\equiv13\bmod20\)。
+
+	在 \(3\) 处，赋值为 \(2\)，无分歧公式给出 \(b\equiv3^2=9\bmod20\)。实处 \(a<0\)，复共轭给出 \(b\equiv-1\equiv19\bmod20\)。其余有限位置均无分歧且 \(a\) 为单位，因子平凡。总指数为 \(7\cdot9\cdot13\cdot19\equiv1\bmod20\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:artin-constant-extension-degree}
+	设 \(r\ge1\) 为整数，\(K=\mathbb F_q(T)\)，\(L=\mathbb F_{q^r}(T)\)，\(F\in\operatorname{Gal}(L/K)\) 在常数上作 \(q\) 次幂。对 \(x\in\mathbb I_K\) 写 \(D=\deg(x)=\sum_v[k_v:\mathbb F_q]\,v(x_v)\)。采用算术 Frobenius 约定，证明各分量 \(x_v\) 的局部互反像相乘等于 \(F^D\)，并直接证明 \(N_{L/K}(C_L)\) 恰由次数被 \(r\) 整除的 idèle 类组成。
+\end{exercise}
+\begin{solution}
+	设 \(d=[k_v:\mathbb F_q]\)，\(g=\gcd(d,r)\)。取 \(\mathbb F_{q^r}/\mathbb F_q\) 的生成元 \(\alpha\)，记它的最小多项式为 \(P\)。由于 \(T\) 超越于 \(\mathbb F_{q^r}\)，\(P\) 在 \(K\) 上仍不可约。于是
+	\[
+		\prod_{w\mid v}L_w\simeq L\otimes_K K_v
+		\simeq K_v\otimes_{\mathbb F_q}\mathbb F_{q^r}
+		\simeq K_v[X]/(P).
+	\]
+	把 \(\alpha\) 的共轭根写成 \(\alpha_i=\alpha^{q^i}\)（\(0\le i<r\)）。在剩余域 \(k_v=\mathbb F_{q^d}\) 上，\(q^d\) 次幂作用把 \(\alpha_i\) 送到 \(\alpha_{i+d}\)，下标按模 \(r\) 计算。于是这些根分成 \(g\) 条长为 \(r/g\) 的轨道。故 \(P\) 模 \(v\) 分成 \(g\) 个互异的 \(r/g\) 次不可约因子。由 Hensel 引理把这些因子提升到 \(\mathcal O_v[X]\)，每个提升因子仍不可约，其根在剩余域中的像已生成 \(r/g\) 次扩张。因此 \(v\) 上方有 \(g\) 个位置，各处的局部次数和剩余次数都为 \(r/g\)，故都无分歧。
+
+	\(v\) 处的算术 Frobenius 在常数上作 \(q^d\) 次幂，即为 \(F^d\)，而单位的互反像平凡。取各处之积便得 \(\prod_v F^{[k_v:\mathbb F_q]v(x_v)}=F^D\)。主 idèle 的次数为零，因为有理函数的有限零极点的次数按重数和正负号相加，恰与无穷位置的赋值相抵，故 \(D\) 只依赖于 idèle 类。
+
+	对 \(L\) 的位置 \(w\mid v\)，其相对于全常数域 \(\mathbb F_{q^r}\) 的次数为 \(d/g\)。遍历各位置时，将 \(d,g\) 分别记为 \(d_v,g_v\)。由局部范数的赋值公式，\(y\in\mathbb I_L\) 满足
+	\[
+		\deg_{\mathbb F_q}(N_{L/K}y)
+		=\sum_v\sum_{w\mid v} d_v\,\frac{r}{g_v}\,w(y_w)
+		=r\deg_{\mathbb F_{q^r}}(y).
+	\]
+	反之，设 \(D\in r\mathbb Z\)。令 \(P\) 遍历 \(\mathbb F_q[T]\) 中的首一不可约多项式，将 \(x\) 除以主 idèle \(\prod_P P(T)^{v_P(x_P)}\)。所得代表在所有有限位均为单位，在无穷位的赋值为 \(D\)。无分歧扩张在单位群上的范数满射（\cref{n1:thm:local-unramified-unit-norm}），故每个有限位可在它上方的一个位置取单位原像，并在其余位置取 \(1\)。无穷位上方只有一个位置，其局部扩张无分歧且次数为 \(r\)，故底域统一化元 \(T^{-1}\) 的 \(D/r\) 次幂的范数为 \((T^{-1})^D\)。剩下的单位部分也有单位原像。这些原像合成一个 \(L\) 的 idèle，其范数代表 \([x]\)。最后，仅在无穷位取 \(T^{-1}\)、其余取 \(1\) 的 idèle 次数为 \(1\)，故范数子群的指数为 \(r\)。
+\end{solution}

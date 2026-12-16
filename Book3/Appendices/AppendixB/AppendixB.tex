@@ -1,0 +1,114 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 附录 B　算术动力系统
+
+\chapter{算术动力系统}
+\label{n3:app:B}
+\BookChapterNumber{n3:app:B}
+
+\begin{chapterabstract}
+在数域上反复迭代次数至少为二的射影空间自态射，轨道有限的点恰是典范高度为零的点。对有理二次多项式，可以用各素数处的赋值确定这些点的分母，再由实绝对值限制分子，逐点画出轨道。若参数取遍整数，逐层求原像还能给出统一的六点上界。本附录也考察轨道在何时经过给定曲线，以及 Galois 自同构怎样置换逐层求得的原像。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 用齐次坐标追踪经过无穷远点的轨道，估计典范高度的截断误差，并说明零点判别的基域条件。
+ \item 根据剩余轨道和导数判断局部吸引，用分母与实绝对值实际求出全部有理预周期点。
+ \item 在二次多项式族中区分固定参数的有限性和对参数一致的点数界，求出整数参数的最优上界。
+ \item 求环面轨道与指定曲线相交的时刻，从有限层分裂域算出 Galois 群在原像树上的作用。
+\end{itemize}
+\end{learninggoals}
+
+怎样判断反复迭代最终会不会进入循环？先试 \(f(x)=x^2-1\)。这个多项式模二就是 \(x\mapsto x+1\)，所以任取一个整数作起点，约化后的轨道都在 \(0,1\) 之间交替。回到整数中，从 \(1\) 出发，第一步到 \(0\)，此后就在 \(0,-1\) 之间往返。从 \(2\) 出发，接下来的值是 \(3,8,63,\ldots\)，而且只要 \(x\ge2\)，就有 \(x^2-1>x\)，所以轨道一直增长。
+
+\ProseParagraphBreak
+
+要找出一张有限的起点清单，可以先从轨道有限这一条件推出高度界，再用\cref{n3:thm:northcott}限制给定数域中的候选点。对二次多项式 \(x^2+c\)，还可以分别用各素数处的赋值和通常的绝对值限制分母与分子。\secref{n3:sec:B10}处理整数参数，此时能够先列全循环，再逐层求进入这些循环的点。\secref{n3:sec:B09}把逐层求原像的问题放到代数闭包中，研究 Galois 群怎样置换所求得的点。
+
+\input{Appendices/AppendixB/SectionB01}
+\input{Appendices/AppendixB/SectionB02}
+\input{Appendices/AppendixB/SectionB03}
+\input{Appendices/AppendixB/SectionB04}
+\input{Appendices/AppendixB/SectionB05}
+\input{Appendices/AppendixB/SectionB06}
+\input{Appendices/AppendixB/SectionB07}
+\input{Appendices/AppendixB/SectionB08}
+\input{Appendices/AppendixB/SectionB09}
+\input{Appendices/AppendixB/SectionB10}
+
+\begin{chaptersummary}
+要判断一个代数点的轨道是否有限，可以逐次计算高度，每一步把所得高度除以相应的次数幂。在数域上，所得极限为零恰好刻画预周期点。对有理二次多项式，还可以直接从赋值求出有限预周期点的分母，再用实绝对值界列出有待检验的分子。
+
+\ProseParagraphBreak
+
+参数为整数时，循环中的两点每迭代一次都保持原来的距离。因此循环中最小和最大的元素迭代后仍是这两个端点，两步后便各自返回，循环长度至多为二。逐层求这些循环的整数原像可得六点的最优上界，其中计入了无穷远点。在代数闭包中逐层求原像时，分裂域决定 Galois 群在原像树上的作用。平方映射以 \(1\) 和以 \(2\) 为根时，前两层都形成同样的二叉树，对应的置换群却分别只有两个和八个元素。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:appb:conjugacy}
+ 在射影直线上令 \(M(z)=(z-1)/(z+1)\)。把平方映射经 \(M\) 共轭成 \(g=M^{-1}\circ(z\mapsto z^2)\circ M\)，求 \(g\) 的公式、典范高度及全部有理预周期点，并指出其中哪些点固定。
+\end{exercise}
+\begin{solution}
+ 由 \(M^{-1}(w)=(1+w)/(1-w)\)，通分后得 \(g(z)=(z^2+1)/(2z)\)。它在 \(z=0\) 和 \(\infty\) 处的像都是 \(\infty\)，这也可由齐次式 \([X^2+Y^2:2XY]\) 验证。由于 \(M\) 是一次态射，\chapref{n3:ch:01}的态射高度估计表明 \(h(M(P))-h(P)\) 一致有界。又有 \(M(g^n(P))=M(P)^{2^n}\)，这里幂映射按射影坐标理解。取高度，除以 \(2^n\) 再取极限，得到 \(\widehat h_g(P)=h(M(P))\)。平方映射在 \(\mathbb Q\) 上的预周期点恰为 \(0,\infty,1,-1\)；它们的逆像依次为 \(1,-1,\infty,0\)。前三个点固定，最后一个点经过一步到达 \(\infty\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appb:height-interval}
+ 对 \(f(x)=x^2+1\)，仅用从 \(x_0=0\) 开始的前四次迭代，给 \(\widehat h_f(0)\) 找出一个长度小于 \(10^{-4}\) 的区间。
+\end{exercise}
+\begin{solution}
+ 依次算得 \(x_1=1,\ x_2=2,\ x_3=5,\ x_4=26\)。以后各项都是递增的正整数，所以 \(h(x_j)=\log x_j\)。令 \(b_j=2^{-j}\log x_j\)（\(j\ge1\)），从递推式直接得到
+ \[
+   b_{j+1}-b_j=2^{-j-1}\log(1+x_j^{-2}).
+ \]
+ 对 \(j\ge4\)，对数因子为正且不超过 \(\log(1+1/676)\)。从 \(j=4\) 加到无穷，所得闭区间是
+ \[
+     \left[\frac{\log26}{16},\
+           \frac{\log26+\log(1+1/676)}{16}\right].
+ \]
+ 利用 \(\log(1+t)<t\)（\(t>0\)），区间长度小于 \(1/(16\cdot676)<10^{-4}\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appb:neutral-disc}
+ 取 \(g(x)=x^2-4x+3\)。求 \(0\) 的有理轨道及其模三约化。证明 \(3\mathbb Z_3\) 中既有一个三进固定点，又有一整个最小周期为二的轨道。为什么这与\cref{n3:prop:appb-attracting-lift}相容？
+\end{exercise}
+\begin{solution}
+ 由 \(g(0)=3,\ g(3)=0\) 可知 \(0,3\) 组成二周期，两个点都约化为同一个固定点 \(\bar0\)。要求三进固定点，须解 \(H(x)=x^2-5x+3=0\)。因为 \(H(0)\equiv0\bmod3\)，且 \(H'(0)=-5\) 是三进单位，由第一卷定理~10.3.1 的单根 Hensel 引理，\(3\mathbb Z_3\) 中恰有一个根。这个根是固定点，故与二周期中的 \(0,3\) 都不同。由于 \(g'(0)=-4\not\equiv0\bmod3\)，剩余固定点 \(\bar0\) 不满足\cref{n3:prop:appb-attracting-lift}的导数条件。
+\end{solution}
+
+\pagebreak[3]
+\begin{exercise}\label{n3:ex:appb:base-extension}
+ 求 \(x^2-1/2\) 在 \(\mathbb P^1(\mathbb Q)\) 上的全部预周期点，再求它在哪个最小数域上有有限固定点。
+\end{exercise}
+\begin{solution}
+ 参数的既约分母 \(2\) 不是平方数，由\cref{n3:prop:appb-escape-bounds}，有理预周期点只有 \(\infty\)。有限固定点满足 \(x^2-x-1/2=0\)，解得 \(x=(1\pm\sqrt3)/2\)。由任一根均可取回 \(\sqrt3\)，故所求最小数域为 \(\mathbb Q(\sqrt3)\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appb:changes-of-period}
+ 取 \(c=-21/16\)。列出 \(x^2+c\) 的全部有理预周期点及各个循环，与\cref{n3:exm:appb-nine-points}所得轨道图比较。
+\end{exercise}
+\begin{solution}
+ 由\cref{n3:prop:appb-escape-bounds}，有限候选点是分母为 \(4\)、分子 \(u\) 为奇数且满足 \(|u|\le 2+\sqrt{25}=7\) 的分数。若 \(|u|=1,3,5,7\)，则 \(f_c(u/4)\) 写成分母为 \(4\) 的分数时，分子 \((u^2-21)/4\) 依次为 \(-5,-3,1,7\)。这些分子仍在候选表中，故八个候选点全都是预周期点。用分子记点，二周期是 \(1,-5\)，固定点是 \(-3,7\)。四个尾点的第一步为 \(-1\mapsto-5,\ 5\mapsto1,\ 3\mapsto-3,\ -7\mapsto7\)。再加上固定点 \(\infty\)，共有九个预周期点。参数 \(-29/16\) 也给出九个点，但其八个有限预周期点都进入同一个三周期。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appb:trace-map}
+ 令 \(g(x)=x^2-2\)，\(\pi(u)=u+u^{-1}\)。在 \(\overline{\mathbb Q}\) 上求 \(g\) 的全部有限预周期点，并证明对任意 \(u\in\overline{\mathbb Q}^{\times}\) 都有 \(\widehat h_g(\pi(u))=2h(u)\)。
+\end{exercise}
+\begin{solution}
+ 展开平方得 \(g(\pi(u))=\pi(u^2)\)。每个有限 \(x\) 都可写成 \(\pi(u)\)，因为 \(u^2-xu+1=0\) 有非零代数根。两点 \(v,w\ne0\) 有相同的 \(\pi\) 值时，恰有 \(v=w\) 或 \(vw=1\)，这可由同一二次方程的根与系数关系得出。若 \(\pi(u)\) 的轨道有限，则某个 \(j>i\ge0\) 满足 \(\pi(u^{2^j})=\pi(u^{2^i})\)，从而 \(u^{2^j-2^i}=1\) 或 \(u^{2^j+2^i}=1\)。反过来，单位根的平方轨道有限。因此所求点恰为 \(\zeta+\zeta^{-1}\)，其中 \(\zeta\) 遍历全部单位根。
+
+ 函数 \(\pi\) 的射影公式为 \([U:V]\mapsto[U^2+V^2:UV]\)，两个坐标没有公共射影零点，故 \(h(\pi(w))=2h(w)+O(1)\)，这里的常数独立于 \(w\)。取 \(w=u^{2^n}\)，则 \(\pi(w)=g^n(\pi(u))\)，而 \(h(w)=2^nh(u)\)。将等式除以 \(2^n\) 再取极限，就得到所求的典范高度。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appb:mixed}
+ 在二维环面上取 \(\Psi(x,y)=(x^2,y^3)\)。设 \(p\) 为素数，\(a,b\) 是正整数。给出 \((p^a,p^b)\) 的轨道与对角线 \(y=x\) 相交的充要条件，并求 \(a=9,\ b=4\) 时的全部相交时刻。
+\end{exercise}
+\begin{solution}
+ 第 \(n\) 步的坐标是 \(p^{a2^n}\) 和 \(p^{b3^n}\)。由于 \(p>1\)，两坐标相等当且仅当指数相等，即 \(a/b=(3/2)^n\)。所以存在交点的充要条件是 \(a/b\) 为 \(3/2\) 的某个非负整数次幂。对于 \(a=9,\ b=4\)，这个幂次只能是 \(n=2\)，此时交点为 \((p^{36},p^{36})\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appb:minus-one-tree}
+ 对 \(\mathbb Q\) 上的平方映射，以 \(-1\) 为根。求第 \(n\) 层的分裂域，计算前三层合起来的 Galois 像的阶，并与同一深度的二叉树自同构群比较。
+\end{exercise}
+\begin{solution}
+ 方程 \(z^{2^n}=-1\) 的根满足 \(z^{2^{n+1}}=1\) 且 \(z^{2^n}\ne1\)，所以阶恰为 \(2^{n+1}\)。反过来，任一本原 \(2^{n+1}\) 次单位根的 \(2^n\) 次幂都等于 \(-1\)。因此第 \(n\) 层的分裂域是 \(\mathbb Q(\zeta_{2^{n+1}})\)。第三层的域 \(\mathbb Q(\zeta_{16})\) 包含前两层。由第一卷定理~9.2.1，此域的次数为 \(\varphi(16)=8\)，也就是 Galois 像的阶。满二叉树到深度三有 \(1+2+4=7\) 个非末端顶点，每处配对子顶点都有两种选择，故树自同构群有 \(2^7=128\) 个元素，Galois 像在其中的指数为 \(16\)。
+\end{solution}

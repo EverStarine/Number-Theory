@@ -1,0 +1,130 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 5.1 理想、中国剩余分解与剩余代数
+% 纲要位置：数论计划纲要.md，第 298 行。
+
+\section{理想、中国剩余分解与剩余代数}
+\label{n1:sec:0501}
+
+在 Gauss 整数 \(\mathbb Z[i]\) 中，将 \(a+bi\) 的两个整数系数分别模 \(5\) 约化，可以得到它在 \(\mathbb Z[i]/(5)\) 中的类。乘法仍须用 \(i^2=-1\)。因为 \(2^2\equiv(-2)^2\equiv-1\pmod5\)，还可以把 \(i\) 分别换成 \(2\) 和 \(-2\)，得到 \(a+2b\) 与 \(a-2b\) 在 \(\mathbb F_5\) 中的值。
+
+\ProseParagraphBreak
+
+若给定 \(a+2b\) 与 \(a-2b\) 在 \(\mathbb F_5\) 中的值，相加再除以 \(2\) 可求出 \(a\) 的剩余类，相减再除以 \(4\) 可求出 \(b\) 的剩余类。因此这一对值就确定了 \(a+bi\) 模 \(5\) 的类。要把这个办法用于一般的商环，可以仿照整数的中国剩余定理，先求出分别取值为 \((1,0)\) 和 \((0,1)\) 的两个元素。将它们分别乘以指定的两个剩余类的代表元后相加，就能同时满足两项要求。
+
+% 纲要位置：数论计划纲要.md，第 300 行。
+\subsection{理想、商环与互素理想}
+\label{n1:subsec:0501:01}
+
+本章的环均为含单位元的交换环，环同态保持单位元。按\subsecref{n1:subsec:0302:05}中的定义，环 \(A\) 的理想 \(I\) 是它的加法子群，且 \(ax\in I\) 对所有 \(a\in A,\ x\in I\) 成立。若 \(x-y\in I\)，就说 \(x,y\) 模 \(I\) 同余。由 \(A\) 的加法和乘法在剩余类 \(x+I\) 上定义运算，得到\term[shanghuan]{商环}[quotient ring] \(A/I\)。
+
+\ProseParagraphBreak
+
+设 \(x'\) 与 \(x\) 模 \(I\) 同余，\(y'\) 与 \(y\) 模 \(I\) 同余。两组代表元所得的和之差为 \((x-x')+(y-y')\)，所得的积之差为 \((x-x')y+x'(y-y')\)，都属于 \(I\)。因此在 \(A/I\) 中，和与积都不依赖于代表元的选取。自然投影 \(A\to A/I\) 是满射，核是 \(I\)。若环同态 \(\varphi:A\to B\) 在 \(I\) 上为零，则 \(x-y\in I\) 时有 \(\varphi(x)=\varphi(y)\)，所以 \(\varphi\) 可在商环上写成同态 \(x+I\mapsto\varphi(x)\)。每个类都有代表元 \(x\)，因此这个同态唯一。
+
+\ProseParagraphBreak
+
+由 \(a_1,\ldots,a_m\in A\) 生成的理想记为 \((a_1,\ldots,a_m)\)，其元素是 \(\sum_j c_j a_j\)，其中 \(c_j\in A\)。只取一个生成元 \(a\) 时得到主理想 \((a)=aA\)。两个理想的和 \(I+J=\{x+y:x\in I,\ y\in J\}\) 是包含二者的最小理想。它们的积 \(IJ\) 由所有乘积 \(xy\)（\(x\in I,\ y\in J\)）的有限和组成，故 \(IJ\subseteq I\cap J\)。若 \(I+J=A\)，就称 \(I,J\) 为\term[husulixiang]{互素理想}[comaximal ideals]。这等价于存在 \(u\in I,\ v\in J\) 使 \(u+v=1\)。在 \(\mathbb Z\) 中，\((a),(b)\) 互素恰好表示 \(\gcd(a,b)=1\)。
+
+\ProseParagraphBreak
+
+真理想 \(\mathfrak p\) 为素理想，当且仅当 \(A/\mathfrak p\) 是整环，这由商环中乘积为零的条件直接得到。若一个真理想 \(\mathfrak m\) 在所有真理想中按包含关系极大，就称它为\term[jidalixiang]{极大理想}[maximal ideal]。商环 \(A/\mathfrak m\) 为域当且仅当 \(\mathfrak m\) 极大。事实上，极大时对每个 \(a\notin\mathfrak m\) 都有 \((a)+\mathfrak m=A\)，由 \(1=ca+u\)（\(u\in\mathfrak m\)）可知 \(c+\mathfrak m\) 是 \(a+\mathfrak m\) 的逆。反过来，若商环是域，任何严格包含 \(\mathfrak m\) 的理想在商环中的像含有单位，因而这个理想等于 \(A\)。若两个极大理想不同，它们的和严格包含其中每一个，故等于全环。
+
+\ProseParagraphBreak
+
+任一真理想 \(I\) 都包含在某个极大理想中。考察所有含 \(I\) 的真理想，按包含关系排列。取其中任一非空全序链，链上理想的并仍是理想，因为并中任意两个元素都能在链上同一个理想中找到。这个并也不含 \(1\)，因为链上的每个理想都不含 \(1\)。所以并仍是含 \(I\) 的真理想，给出这条链的上界。由选择公理的极大原理，存在一个含 \(I\) 的极大理想。
+
+% 纲要位置：数论计划纲要.md，第 301 行。
+\subsection{交换环的中国剩余定理}
+\label{n1:subsec:0501:02}
+
+给定 \(A\) 中的理想 \(I_1,\ldots,I_r\)，同时取余得到环同态 \(x\mapsto(x+I_1,\ldots,x+I_r)\)。它的核始终是各理想的交。要使每一组剩余类都有原像，必须能够在一个分量取 \(1\) 而在其余分量取 \(0\)。
+
+\begin{theorem}[互素理想的中国剩余定理]\label{n1:thm:ring-ideal-crt}
+	设 \(A\) 为环，\(I_1,\ldots,I_r\) 为 \(A\) 的两两互素的理想，\(r\ge1\)。则 \(\bigcap_i I_i=\prod_i I_i\)，且同时约化给出环同构
+	\[
+		A\big/\prod_{i=1}^r I_i \ \longrightarrow\ \prod_{i=1}^r A/I_i .
+	\]
+\end{theorem}
+
+\begin{proof}
+	先设 \(I+J=A\)，取 \(u\in I,\ v\in J\) 使 \(u+v=1\)。若 \(x\in I\cap J\)，则 \(x=xu+xv\in IJ\)，从而 \(I\cap J=IJ\)。对一般的 \(r\)，固定 \(i\)。每当 \(j\ne i\)，可取 \(v_{ij}\in I_j\) 使 \(1-v_{ij}\in I_i\)。令
+	\[
+		E_i=\prod_{j\ne i} v_{ij}.
+	\]
+	每个 \(v_{ij}\) 模 \(I_i\) 的像都是 \(1\)，故乘积 \(E_i\) 的像也是 \(1\)。而对任一 \(j\ne i\)，\(E_i\) 含有一个属于 \(I_j\) 的因子，故它在第 \(j\) 个分量为零。特别地，\(E_r\in\prod_{j<r}I_j\)，且 \(1-E_r\in I_r\)，这说明 \(\prod_{j<r}I_j\) 与 \(I_r\) 互素。以 \(r=1\) 为起点，对这两个理想应用前面的结论并归纳，即得各理想的交等于它们的积。
+
+	现任取剩余类 \(a_i+I_i\)。元素 \(x=\sum_i a_iE_i\) 在模 \(I_i\) 时只剩 \(a_i\)，故同时约化是满射。其核为 \(\bigcap_i I_i=\prod_i I_i\)，所以商映射为同构。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 302 行。
+\subsection{显式幂等元与环的有限直积分解}
+\label{n1:subsec:0501:03}
+
+在上一定理中记 \(J=\prod_i I_i\)。元素 \(E_i\) 在 \(A\) 中的选取可以改变，但在 \(A/J\) 中的类 \(e_i=E_i+J\) 完全由其各分量确定。因 \(e_i\) 在第 \(i\) 个分量为 \(1\)，在其余分量为 \(0\)，有
+\[
+	e_i^2=e_i,\qquad e_i e_j=0\ (i\ne j),\qquad \sum_i e_i=1.
+\]
+两两乘积为零的幂等元称为两两正交。反过来，若环 \(B\) 中有和为 \(1\) 的两两正交幂等元 \(e_1,\ldots,e_r\)，则 \(e_iB\) 以 \(e_i\) 为单位元，且有互逆的环同构
+\[
+	B\longrightarrow\prod_i e_iB,\quad x\longmapsto(e_ix)_i,
+	\qquad (x_i)_i\longmapsto\sum_i x_i .
+\]
+事实上，\(e_jx_i\) 在 \(j=i\) 时等于 \(x_i\)，其余时候等于零。另一方向的复合由 \(\sum_i e_i=1\) 得到。
+
+\begin{example}\label{n1:exm:gaussian-crt-five}
+	将 \(a+bi\) 送到 \(a+bT\) 的类，得到 \(\mathbb Z[i]/(5)\simeq\mathbb F_5[T]/(T^2+1)\)。在 \(\mathbb F_5[T]\) 中，\(T^2+1=(T-2)(T+2)\)。因 \((T+2)-(T-2)=4\) 是单位，两因子生成的理想互素。由\cref{n1:thm:ring-ideal-crt}，在 \(T=2,-2\) 处求值给出商环到 \(\mathbb F_5\times\mathbb F_5\) 的同构。要得到坐标 \((1,0)\)，先取在 \(-2\) 处为零的 \(T+2\)，再除以它在 \(2\) 处的值 \(4\)。因为 \(4^{-1}=4\) 在 \(\mathbb F_5\) 中成立，用 \(i\) 代表 \(T\) 的类，便得到两个投影的幂等元
+	\[
+		e_+=4(i+2)=3+4i,\qquad e_-=1-e_+=3+i .
+	\]
+	在两个根处代入即可检验 \(e_+\) 的坐标为 \((1,0)\)、\(e_-\) 的坐标为 \((0,1)\)。例如剩余值 \((3,4)\) 对应于 \(3e_++4e_-=1+i\)，而 \(1+2=3,\ 1-2\equiv4\pmod5\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 303 行。
+\subsection{素数幂模数与理想幂模数的对应}
+\label{n1:subsec:0501:04}
+
+用高次幂作模数时，互素性仍可保留。设 \(I+J=A\)，选 \(x\in I,\ y\in J\) 使 \(x+y=1\)。对任意 \(a,b\ge1\)，展开 \((x+y)^{a+b-1}\)。每个单项式或者含有因子 \(x^a\)，或者含有因子 \(y^b\)，故 \(1\in I^a+J^b\)。于是对两两互素的理想 \(I_i\) 及正整数 \(a_i\)，有
+\[
+	A\big/\prod_i I_i^{a_i}\ \simeq\ \prod_i A/I_i^{a_i}.
+\]
+取 \(A=\mathbb Z,\ I_i=(p_i)\)，其中 \(p_i\) 为不同素数，则 \(I_i^{a_i}=(p_i^{a_i})\)，这就是\cref{n1:thm:integer-crt}中的素数幂分解。
+
+\ProseParagraphBreak
+
+设 \(\mathfrak m\) 是极大理想，\(a\ge1\) 是整数。自然映射 \(A/\mathfrak m^a\to A/\mathfrak m\) 的核是 \(\mathfrak m/\mathfrak m^a\)。核中任取 \(a\) 个元素，它们的代表元之积属于 \(\mathfrak m^a\)，所以核的 \(a\) 次幂为零。某个正整数次幂为零的理想称为\term[milinglixiang]{幂零理想}[nilpotent ideal]。另一方面，若 \(u\notin\mathfrak m\)，则 \((u)+\mathfrak m=A\)。由刚才的幂次论证，\((u)+\mathfrak m^a=A\)，故 \(u\) 在 \(A/\mathfrak m^a\) 中仍可逆。因此此商环的唯一极大理想是 \(\mathfrak m/\mathfrak m^a\)。
+
+\ProseParagraphBreak
+
+对整数 \(j\ge1\)，自然映射 \(A/\mathfrak m^{j+1}\to A/\mathfrak m^j\) 的核是 \(\mathfrak m^j/\mathfrak m^{j+1}\)。若两个标量 \(a,b\in A\) 模 \(\mathfrak m\) 同余，它们作用在核中任一个元素上的结果都相同，因为 \((a-b)\mathfrak m^j\subseteq\mathfrak m^{j+1}\)。所以可用域 \(A/\mathfrak m\) 中的剩余类作标量。这个域称为 \(\mathfrak m\) 处的剩余域，上述核是它上面的向量空间。
+
+% 纲要位置：数论计划纲要.md，第 304 行。
+\subsection{有限剩余代数上的 Frobenius 映射}
+\label{n1:subsec:0501:05}
+
+取数域 \(K\)，令 \(A=\mathcal O_K\)。由\cref{n1:thm:integral-basis-exists}，对有理素数 \(p\)，一组整基模 \(p\) 后给出 \(A/pA\) 的 \(\mathbb F_p\)-基。因此这是一个维数为 \([K:\mathbb Q]\) 的有限剩余代数。若 \(\mathfrak m\) 是包含 \(pA\) 的极大理想，则域 \(A/\mathfrak m\) 又是这个有限代数的商，所以是有限域。
+
+\ProseParagraphBreak
+
+在有限域上，Frobenius 映射总是自同构。它在 \(A/pA\) 上也一定可逆吗？章首的 \(A=\mathbb Z[\sqrt{-5}]\) 给出了反例。模 \(2\) 时，平方映射把非零的 \(1+\sqrt{-5}\) 的类送到零。一般地，某个正整数次幂为零的元素称为\term[milingyuan]{幂零元}[nilpotent element]。没有非零幂零元的环称为\term[yuehuahuan]{约化环}[reduced ring]。
+
+\begin{proposition}\label{n1:prop:finite-algebra-frobenius}
+	设 \(B\) 是有限维交换 \(\mathbb F_p\)-代数。映射 \(F:B\to B,\ x\mapsto x^p\) 是 \(\mathbb F_p\)-代数同态。它是自同构当且仅当 \(B\) 是约化环。
+\end{proposition}
+
+\begin{proof}
+	在特征 \(p\) 下展开二项式，得到 \((x+y)^p=x^p+y^p\)。又有 \((xy)^p=x^py^p\)，且 \(F\) 固定 \(\mathbb F_p\) 中的元素。若 \(F(x)=0\)，则 \(x^p=0\)，所以 \(B\) 约化时 \(F\) 为单射。有限维性使这个线性单射成为双射。若有非零幂零元 \(y\)，取最小的 \(h\ge2\) 使 \(y^h=0\)。则 \(y^{h-1}\ne0\)，其平方为零，故其 \(p\) 次幂也为零。这就给出 \(F\) 的一个非零核元素。
+\end{proof}
+
+\begin{corollary}\label{n1:cor:finite-reduced-algebra}
+	若 \(B\) 是非零、约化的有限维交换 \(\mathbb F_p\)-代数，则同时约化给出 \(B\simeq\prod_{\mathfrak m} B/\mathfrak m\)，其中 \(\mathfrak m\) 遍历 \(B\) 的极大理想。每个因子都是有限域。
+\end{corollary}
+
+\begin{proof}
+	\(B\) 作为集合有限，于是极大理想只有有限多个。它们两两互素，按\cref{n1:thm:ring-ideal-crt}，只要证明它们的交是零理想，就能得到所求分解。也就是说，对每个非零元素 \(x\)，要找一个不含 \(x\) 的极大理想。
+
+	由\cref{n1:prop:finite-algebra-frobenius}，\(F\) 是有限集合上的置换，故存在整数 \(s\ge1\) 使 \(F^s\) 为恒等映射。令 \(Q=p^s\)，对 \(x\ne0\) 有 \(x^Q=x\)。于是 \(e=x^{Q-1}\) 满足 \(ex=x\)、\(e^2=e\)，且 \(e\ne0\)。由于 \(e(1-e)=0\)，\(1-e\) 不是单位，因而属于某个极大理想 \(\mathfrak m\)。这个极大理想不能包含 \(x\)。否则它也包含 \(e=x^{Q-1}\)，再加上 \(1-e\) 就包含了 \(1\)。因此每个非零元素都在某个极大理想之外。
+\end{proof}
+
+\begin{example}\label{n1:exm:gaussian-residue-algebras}
+	对 \(A=\mathbb Z[i]\)，在\cref{n1:exm:gaussian-crt-five}的 \(A/5A\) 中，五次幂在两个 \(\mathbb F_5\) 分量上分别作用，故处处固定。在 \(A/3A\) 中，\(T^2+1\) 在 \(\mathbb F_3\) 中无根，商环便是九元素域。此时 \(i^3=-i\ne i\)，由\cref{n1:thm:finite-field-frobenius-subfields}，三次幂给出阶为二的域自同构。在 \(A/2A\) 中，\(T^2+1=(T+1)^2\)。令 \(\varepsilon\) 为 \(i+1\) 的类，则 \(A/2A\simeq\mathbb F_2[\varepsilon]/(\varepsilon^2)\)，而 \(\varepsilon\ne0\)。平方映射把 \(a+b\varepsilon\) 送到 \(a\)，其核恰为 \((\varepsilon)\)。这三个剩余代数的维数都等于二，乘法结构和 Frobenius 的作用已各不相同。
+\end{example}

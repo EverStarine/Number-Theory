@@ -1,0 +1,102 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 6.1 复格与椭圆函数
+% 纲要位置：数论计划纲要.md，第 2987 行。
+
+\section{复格与椭圆函数}
+\label{n3:sec:0601}
+
+\hyperref[n3:ch:05]{上一章}在椭圆曲线上找到了只在原点有二阶、三阶极点的两个函数，并用它们写出 Weierstrass 方程。现在给定两个在 \(\mathbb R\) 上线性无关的复周期。若一个具有这两个周期的函数在原点有极点，它就会在原点的每个格平移处都有同阶极点。因此先在每个格点安排一个二阶极点，再求导得到三阶极点。随后比较两个函数在格点附近的展开，就能找出它们满足的方程。
+
+% 纲要位置：数论计划纲要.md，第 2989 行。
+\subsection{复格的基本平行四边形}
+\label{n3:subsec:0601:01}
+
+设 \(\omega_1,\omega_2\in\mathbb C\) 在 \(\mathbb R\) 上线性无关，按 \(\operatorname{Im}(\omega_2/\omega_1)>0\) 排列。称
+\[
+       \Lambda=\mathbb Z\omega_1+\mathbb Z\omega_2
+\]
+为一个\term[fuge]{复格}[complex lattice]。每个复数模 \(\Lambda\) 有且只有一个代表 \(s\omega_1+t\omega_2\)，其中 \(0\le s,t<1\)。若改取 \(0\le s,t\le1\) 的闭平行四边形，再把相对边按平移黏合，就得到紧的\term[fuhuanmian]{复环面}[complex torus] \(\mathbb C/\Lambda\)。格是离散的，因为实线性同构 \((s,t)\mapsto s\omega_1+t\omega_2\) 及其逆都连续，而 \(\mathbb Z^2\) 是离散的。因而每个点附近都可用一个与自身的非零格平移不相交的小圆盘作复坐标图。
+
+\ProseParagraphBreak
+
+在 \(\mathbb C\) 上亚纯且以每个 \(\omega\in\Lambda\) 为周期的函数，称为关于 \(\Lambda\) 的\term[tuoyuanhanshu]{椭圆函数}[elliptic function]。它可以看作环面上的亚纯函数。若无极点，它在紧环面上有界，提升到 \(\mathbb C\) 后就是有界整函数，因而只能是常数。若函数不恒为零，则其零点和极点在环面上都是孤立的，由紧性知它们只有有限个。适当平移基本平行四边形，可使它们都避开边界。
+
+\begin{lemma}\label{n3:lem:lattice-divisor-sums}
+ 令 \(f\) 为关于 \(\Lambda\) 的非零椭圆函数。取一个边界不含 \(f\) 的零点和极点的基本平行四边形。在其内部，对各零点和极点 \(a\) 都以阶数 \(m_a=\operatorname{ord}_a(f)\) 计重，则
+ \[
+      \sum_a m_a=0,\qquad \sum_a m_a a\in\Lambda .
+ \]
+\end{lemma}
+\begin{proof}
+ 沿边界逆时针积分 \(f'/f\)。两组对边上的函数值分别相同而方向相反，积分为零；另一方面，每个点的留数为 \(m_a\)。再对 \(z f'/f\) 积分。沿逆时针方向将四个顶点依次记为 \(w,w+\omega_1,w+\omega_1+\omega_2,w+\omega_2\)。把相对的边平移重合，周期函数 \(f'/f\) 的值不变，而因子 \(z\) 相差一个周期，于是有
+ \[
+  2\pi i\sum_a m_a a=
+   \omega_1\int_w^{w+\omega_2}\frac{f'}f\,\mathrm dz
+   -\omega_2\int_w^{w+\omega_1}\frac{f'}f\,\mathrm dz .
+ \]
+ 两条路径经 \(f\) 映到 \(\mathbb C^\times\) 都是闭路，两个积分各是其绕原点的圈数乘以 \(2\pi i\)。除去 \(2\pi i\) 后所得为格点。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 2990 行。
+\subsection{Weierstrass \texorpdfstring{\(\wp\)}{\NumberTheoryPdfWeierstrassP{}} 函数}
+\label{n3:subsec:0601:02}
+
+若直接在每个格点放一项 \(1/(z-\lambda)^2\)，绝对值的衰减不够快。为保留二阶极点而加快收敛，对每个非零格点减去该项在 \(z=0\) 的值。这样得到的\term[Weierstrassphansu]{Weierstrass \(\wp\) 函数}[Weierstrass elliptic function]定义为
+\begin{equation}\label{n3:eq:complex-wp-series}
+ \wp_\Lambda(z)=\frac{1}{z^2}+
+ \sum_{\lambda\in\Lambda\setminus\{0\}}
+ \left(\frac{1}{(z-\lambda)^2}-\frac{1}{\lambda^2}\right).
+\end{equation}
+\symidx{\(\wp_\Lambda\)：复格的 Weierstrass 函数}
+固定格时简记为 \(\wp\)。实线性同构 \((s,t)\mapsto s\omega_1+t\omega_2\) 的模在 \(\max(|s|,|t|)=1\) 上有正的最小值 \(c\) 和有限的最大值 \(C\)。故对每个整数 \(j\ge1\)，满足 \(\max(|m|,|n|)=j\) 的 \(8j\) 个格点 \(\lambda=m\omega_1+n\omega_2\) 都有 \(cj\le|\lambda|\le Cj\)。
+因此 \(\sum_{\lambda\ne0}|\lambda|^{-s}\) 对实数 \(s>2\) 收敛，\(s=2\) 时发散。固定 \(z\notin\Lambda\)，当 \(|\lambda|\) 充分大时，\(|z-\lambda|\) 与 \(|\lambda|\) 同阶，所以不减去常数项的级数不绝对收敛。在 \(\lvert z\rvert\le R\)、\(\lvert\lambda\rvert>2R\) 时，通分给出
+\[
+ \left|\frac{1}{(z-\lambda)^2}-\frac{1}{\lambda^2}\right|
+ =\frac{|2\lambda z-z^2|}{|\lambda|^2|z-\lambda|^2}
+ \le \frac{10R}{|\lambda|^3}.
+\]
+所以级数在避开格点的紧集上一致绝对收敛，在每个格点恰有二阶极点。将 \(\lambda\) 换为 \(-\lambda\)，可见 \(\wp\) 是偶函数。逐项求导得
+\[
+                 \wp'(z)=-2\sum_{\lambda\in\Lambda}(z-\lambda)^{-3}.
+\]
+导数级数在同样的紧集上一致绝对收敛，将指标平移一个格点并不改变其和。由此 \(\wp(z+\omega_j)-\wp(z)\) 的导数为零，是常数。分别取 \(z=-\omega_j/2\)，由于 \(\omega_j/2\notin\Lambda\)，并且 \(\wp\) 为偶函数，两个常数都是零。因 \(\omega_1,\omega_2\) 生成 \(\Lambda\)，\(\wp\) 和 \(\wp'\) 都是椭圆函数。反过来，\(\wp\) 的任何周期都把极点 \(0\) 平移到极点，所以必属于 \(\Lambda\)。
+
+% 纲要位置：数论计划纲要.md，第 2991 行。
+\subsection{\texorpdfstring{\(\wp\)}{\NumberTheoryPdfWeierstrassP{}} 的微分方程}
+\label{n3:subsec:0601:03}
+
+对 \(k\ge2\) 令 \(G_{2k}(\Lambda)=\sum_{\lambda\ne0}\lambda^{-2k}\)。第二卷第~24.4.1~小节的 Eisenstein 级数采用同样的格点和，那里取 \(\Lambda=\mathbb Z+\tau\mathbb Z\)，其中 \(\operatorname{Im}\tau>0\)。这里用这个和来写 \(\wp\) 在原点的展开。在 \(0<|z|<\min_{\lambda\ne0}|\lambda|\) 内，展开
+\((1-z/\lambda)^{-2}=\sum_{j\ge0}(j+1)(z/\lambda)^j\)。常数项与式~\eqref{n3:eq:complex-wp-series} 中减去的项抵消，含 \(z\) 的奇次项则在 \(\lambda,-\lambda\) 之间抵消。半径略小的闭圆盘上，去掉常数项的绝对值双重和由 \(\sum_{\lambda\ne0}C|\lambda|^{-3}\) 控制，故可交换求和次序，得到
+\[
+          \wp(z)=z^{-2}+\sum_{k\ge2}(2k-1)G_{2k}(\Lambda)z^{2k-2}.
+\]
+写 \(a=3G_4(\Lambda),\ b=5G_6(\Lambda)\)，则 \(\wp=z^{-2}+az^2+bz^4+O(z^6)\)。逐项求导后展开，
+\[
+  (\wp')^2=4z^{-6}-8az^{-2}-16b+O(z^2),\qquad
+  4\wp^3=4z^{-6}+12az^{-2}+12b+O(z^2).
+\]
+令 \(g_2=60G_4(\Lambda)=20a,\quad g_3=140G_6(\Lambda)=28b\)。相减后再加 \(g_2\wp+g_3\)，六阶和二阶的极项以及常数项都消去。所得椭圆函数在 \(0\) 正则且取值为零，由周期性，在所有格点也如此。故这个无极点的椭圆函数恒等于零，即
+\begin{equation}\label{n3:eq:wp-differential}
+                     (\wp')^2=4\wp^3-g_2\wp-g_3 .
+\end{equation}
+这里 \(g_2,g_3\) 的下标依经典的微分方程记法。将格换成 \(c\Lambda\)（\(c\ne0\)），定义式给出 \(\wp_{c\Lambda}(cz)=c^{-2}\wp_\Lambda(z)\)；两个系数 \(g_2,g_3\) 分别乘以 \(c^{-4},c^{-6}\)。
+
+% 纲要条目：半周期给出的分歧值
+\subsection{半周期给出的分歧值}
+\label{n3:subsec:0601:04}
+
+要把式~\eqref{n3:eq:wp-differential} 看成椭圆曲线方程，还要证明右端三次式没有重根。取三个非零的半周期类，以
+\[
+       h_1=\omega_1/2,\qquad h_2=\omega_2/2,\qquad
+       h_3=(\omega_1+\omega_2)/2
+\]
+为代表。每个 \(h_j\) 与 \(-h_j\) 模格同余，而 \(\wp'\) 是奇函数，故 \(\wp'(h_j)=0\)。\(\wp'\) 在环面上只有一个三阶极点，由\cref{n3:lem:lattice-divisor-sums}，这三个零点已用尽总重数，因而都是单零点。置 \(e_j=\wp(h_j)\)。函数 \(\wp-e_j\) 在 \(h_j\) 至少有二阶零点，总极点阶数又只有二。如果两个 \(e_j\) 相同，同一个函数便会有两个不同的二阶零点，这是不可能的。将三个半周期代入微分方程，便有
+\[
+      4X^3-g_2X-g_3=4(X-e_1)(X-e_2)(X-e_3),\qquad
+      \Delta_\Lambda=g_2^3-27g_3^2\ne0 .
+\]
+这些 \(e_j\) 正是 \(\wp\) 的三个有限分歧值。原点的二阶极点还给出无穷远分歧值。在变量 \(x=X,\ y=Y/2\) 下，方程 \(Y^2=4X^3-g_2X-g_3\) 成为\chapref{n3:ch:05}的短 Weierstrass 方程，其判别式正是 \(\Delta_\Lambda\)。本节的级数与微分方程也可对照 \cite[第三章第~2~节，命题~2.4、2.6]{Milne2021EllipticCurves}。
+
+\begin{example}[正方格]\label{n3:exm:square-lattice-periods}
+ 为看出格的对称性怎样简化方程，取正方格 \(\Lambda=\mathbb Z+i\mathbb Z\)，它在旋转 \(90^\circ\) 后保持不变。乘以 \(i\) 置换所有非零格点，所以 \(G_6(\Lambda)=i^{-6}G_6(\Lambda)=-G_6(\Lambda)\)，从而 \(g_3=0\)。判别式非零，故 \(g_2\ne0\)。在三个非零半周期中，\(h=(1+i)/2\) 的类被旋转固定，因为 \(ih=h-1\)。周期性给出 \(\wp(ih)=\wp(h)\)，伸缩公式给出 \(\wp(ih)=i^{-2}\wp(h)=-\wp(h)\)，故 \(\wp(h)=0\)。另两个半周期的值就是三次式 \(4X^3-g_2X\) 的另外两个根，即 \(4X^2=g_2\) 的两根。
+\end{example}

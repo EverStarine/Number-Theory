@@ -1,0 +1,201 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 25.4 素性检测与素性证明
+% 纲要位置：数论计划纲要.md，第 1199 行。
+
+\section{素性检测与素性证明}
+\label{n1:sec:2504}
+
+设 \(N>2\) 为整数。若 \(N\) 是素数，Fermat 小定理保证 \(2^{N-1}\equiv1\pmod N\)。同余不成立就能断定 \(N\) 是合数。若同余成立，还可以回看逐次平方的过程，找到余数第一次等于 \(1\) 的那一步。
+
+\ProseParagraphBreak
+
+取一个能通过 Fermat 检验的合数 \(341\) 来试这一步。因为 \(341-1=4\cdot85\)，先算 \(2^{85}\)，再平方两次就得到 \(2^{340}\)。由 \(2^{10}=3\cdot341+1\)，知 \(2^{85}\equiv 2^5=32\bmod341\)，所以这三个余数依次为 \(32,1,1\)。最后一项正是 Fermat 检验所要求的 \(1\)，但第一次得到 \(1\) 时，前一项 \(32\) 既不等于 \(1\)，也不等于 \(-1\)。若模数是素数，由 \((32-1)(32+1)\equiv0\) 就能推出其中一个因子为零。因此这条平方链已经证明 \(341\) 是合数。
+
+% 纲要位置：数论计划纲要.md，第 1201 行。
+\subsection{Fermat 伪素数与强伪素数}
+\label{n1:subsec:2504:01}
+
+\begin{definition}\label{n1:def:strong-pseudoprime}
+	设 \(N>2\) 是奇合数，\(1\le a<N\) 且 \(\gcd(a,N)=1\)。若 \(a^{N-1}\equiv1\pmod N\)，称 \(N\) 为以 \(a\) 为底的\term[Fermatweisushu]{Fermat 伪素数}[Fermat pseudoprime]。写 \(N-1=2^s d\)，其中 \(d\) 为奇数。若
+	\begin{equation}\label{n1:eq:strong-pass}
+		a^d\equiv1\pmod N
+		\quad\text{或有 }0\le j<s\text{ 使 }\quad a^{2^jd}\equiv-1\pmod N,
+	\end{equation}
+	称 \(N\) 为以 \(a\) 为底的\term[qiangweisushu]{强伪素数}[strong pseudoprime]。
+\end{definition}
+
+设 \(N\) 是奇素数。对任意 \(1\le a<N\)，从 \(x_0=a^d\bmod N\) 起逐次平方，得到 \(x_1,\ldots,x_s\)。末项 \(x_s=a^{N-1}\) 等于 \(1\)（\cref{n1:thm:fermat-euler}）。如果 \(x_0=1\)，已满足式~\eqref{n1:eq:strong-pass}的第一项。否则设 \(x_i\) 是第一个等于 \(1\) 的余数，便有 \((x_{i-1}-1)(x_{i-1}+1)=0\)。在域中没有零因子，而 \(x_{i-1}\ne1\)，所以 \(x_{i-1}=-1\)，满足第二项。对任意奇数 \(N>2\)，若式~\eqref{n1:eq:strong-pass}成立，继续平方一定得到 \(x_s=1\)，故强检验包含了 Fermat 同余的要求。
+
+\begin{example}\label{n1:exm:strong-pseudoprime-bases}
+	节首的 \(341\) 是以 \(2\) 为底的 Fermat 伪素数，但没有通过强检验。由 \(32^2\equiv1\pmod{341}\) 和 \(32\not\equiv\pm1\pmod{341}\)，还能找出一个真因子 \(\gcd(32-1,341)=31\)。
+
+	改取 \(N=2047=23\cdot89\)。这时 \(2046=2\cdot1023\)，由 \(2^{11}\equiv1\pmod{2047}\) 及 \(11\mid1023\)，底数 \(2\) 通过检验。换成底数 \(3\)，逐次平方十次，最后两次得 \(3^{512}\equiv223\)、\(3^{1024}\equiv601\bmod2047\)。因 \(601+2\cdot2047=3\cdot1565\) 且 \(3\) 可逆，故 \(3^{1023}\equiv1565\not\equiv\pm1\pmod{2047}\)，所以同一个合数在不同底数下可以得到不同结果。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1202 行。
+\subsection{Miller–Rabin 检验}
+\label{n1:subsec:2504:02}
+
+对给定的奇数 \(N>2\)，取 \(1\le a<N\)。若 \(\gcd(a,N)>1\)，便得到了 \(N\) 的真因子。若互素，按\eqref{n1:eq:strong-pass}检验，条件失败时，称 \(a\) 为 \(N\) 合数性的一个\term[qiangjianzheng]{强见证}[strong witness]。把这两种拒绝情形合起来，就是一轮\term[MillerRabinjianyan]{Miller--Rabin 检验}[Miller--Rabin test]\footnote{米勒（Gary Lee Miller）于 1975 年发表了利用模幂判定素性的算法。拉宾（Michael Oser Rabin，1931 年生）给出了相应的随机检验与错误概率界。}。计算 \(a^d\bmod N\) 后至多再作 \(s-1\) 次模平方，一轮所需的模乘次数为 \(O(\log N)\)。
+
+\begin{theorem}[Miller--Rabin 检验的四分之一界]\label{n1:thm:miller-rabin-quarter}
+	设 \(N>2\) 为奇合数。在 \(1,2,\ldots,N-1\) 中，通过一轮 Miller--Rabin 检验的底数至多有 \((N-1)/4\) 个。
+\end{theorem}
+\begin{proof}
+	先在每个素数幂模数下数解，再看哪些分量能在同一次平方时同时取到 \(-1\)。写
+	\[
+		N=\prod_{i=1}^k p_i^{e_i},\qquad
+		N-1=2^s d,\qquad
+		\varphi(p_i^{e_i})=2^{t_i}u_i,
+	\]
+	其中 \(p_i\) 是互异的奇素数，\(d,u_i\) 为奇数。记 \(b_i=\gcd(d,u_i)\)，\(m=\min(s,t_1,\ldots,t_k)\)。由\cref{n1:thm:primitive-root-classification}，模 \(p_i^{e_i}\) 的单位群是循环群。若选定生成元，那么 \(x^d=1\) 化为指数的线性同余，恰有 \(b_i\) 个解。对 \(x^{2^jd}=-1\)，右边的指数是群阶的一半 \(2^{t_i-1}u_i\)。系数 \(2^jd\) 与模数的最大公因数为 \(2^{\min(j,t_i)}b_i\)。它在 \(j<t_i\) 时整除右端，故有 \(2^jb_i\) 个解。在 \(j\ge t_i\) 时，这个最大公因数含 \(2^{t_i}\)，不能整除右端，所以无解。
+
+	由\cref{n1:thm:integer-crt}，各分量的解数相乘。通过检验的各情形互斥，因为 \(-1\) 再平方为 \(1\)，以后一直等于 \(1\)。通过的底数总数因而是
+	\begin{equation}\label{n1:eq:strong-pass-count}
+		B=\left(\prod_i b_i\right) A_m,\qquad
+		A_m=1+\sum_{j=0}^{m-1}2^{kj}.
+	\end{equation}
+	当 \(k\ge3\) 时，\(A_1=2\le2^k/4\)。若 \(A_h\le2^{kh}/4\)，则 \(A_{h+1}=A_h+2^{kh}\le5\cdot2^{kh}/4\le2^{k(h+1)}/4\)。归纳得 \(A_m\le2^{km}/4\)。由 \(b_i\le u_i\) 和 \(m\le t_i\) 得 \(B\le\varphi(N)/4\)。
+
+	当 \(k=2\) 时，\(A_m=(4^m+2)/3\le4^m/2\)。若有 \(t_i>m\)，则 \(\prod_i2^{t_i}\ge2\cdot4^m\)，仍得 \(B\le\varphi(N)/4\)。若有 \(b_i<u_i\)，奇数 \(u_i/b_i\) 至少是 \(3\)，故 \(B\le\varphi(N)/6\)。余下的可能是 \(t_1=t_2=m\) 且两项 \(u_i\mid d\)。由于 \(p_i^{e_i-1}\mid u_i\) 而 \(p_i\nmid d\)，必有 \(e_1=e_2=1\)。此时 \(p_1-1\) 与 \(p_2-1\) 都整除 \(N-1=p_1p_2-1\)。模 \(p_1-1\) 化简给出 \(p_1-1\mid p_2-1\)，交换两者又得反向整除，与素数互异矛盾。
+
+	最后，若 \(N=p^e\)，则 \(e\ge2\)。写 \(p-1=2^{t_1}v\)，于是 \(u_1=p^{e-1}v\)。因 \(p\nmid d\)，有 \(b_1\mid v\)，且 \(A_m=2^m\)，故 \(B\le p-1\)。由 \(p^e-1\ge(p-1)(p+1)\ge4(p-1)\) 得所求界。前两种情形则用 \(\varphi(N)\le N-1\) 即可。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1203 行。
+\subsection{多轮检验的错误概率}
+\label{n1:subsec:2504:03}
+
+设 \(N\ge2\)，先判定 \(N=2\) 或 \(N>2\) 为偶数的情形。对奇数 \(N\ge3\)，给定整数 \(h\ge1\)，从 \(\{1,\ldots,N-1\}\) 均匀、独立、有放回地抽取 \(h\) 个底数，只要有一轮拒绝就报告合数，否则报告通过 \(h\) 轮检验。若 \(N\) 为素数，必定通过。若 \(N\) 为合数，由\cref{n1:thm:miller-rabin-quarter}及独立性，
+\[
+	\Pr(\text{全部通过}\mid N\text{ 是这个给定的合数})
+	=\left(\frac{B}{N-1}\right)^h\le 4^{-h}.
+\]
+这里 \(B\) 是固定的 \(N\) 所对应的通过底数个数，概率取自底数的选择。若反过来询问“通过后输入为素数的概率”，还需给定输入整数的分布。若始终重用第一次抽到的底数，全部通过的概率仍为 \(B/(N-1)\)。
+
+\ProseParagraphBreak
+
+要从独立的公平比特产生均匀底数，可读入 \(w=\lceil\log_2(N-1)\rceil\) 个比特作为整数 \(z\)。若 \(z\ge N-1\) 就重新抽取，否则取 \(a=z+1\)。每个可接受值的概率相同，一次接受的概率大于 \(1/2\)。也可在 \(N\ge5\) 时只从 \(2,\ldots,N-2\) 均匀抽取，因为删去的 \(1,N-1\) 都会通过，余下的通过比例至多仍为 \(1/4\)（对奇合数而言）。若事先删去所有非单位再抽样，分母就改为 \(\varphi(N)\)。例如 \(N=9\) 时，\(1\) 和 \(8\) 是仅有的通过者，在八个底数中占 \(1/4\)，在六个单位中却占 \(1/3\)。
+
+% 纲要位置：数论计划纲要.md，第 1204 行。
+\subsection{Pocklington 判据}
+\label{n1:subsec:2504:04}
+
+假如已经知道 \(N-1\) 的一部分素因数分解，可以对一个未知素因子 \(p\mid N\) 作反推：找底数，使它在模 \(p\) 下的阶含有若干已知的素数幂。这些阶都整除 \(p-1\)，因此能给出 \(p\) 的下界。如果每个素因子都大于 \(\sqrt N\)，\(N\) 就只能是素数。下述\term[Pocklingtonpanju]{Pocklington 判据}[Pocklington primality criterion]\footnote{波克林顿（Henry Cabourn Pocklington，1870--1952），英国数学家，研究了利用 \(N-1\) 的已知因子证明 \(N\) 素性的方法。}把这个检验写成关于 \(N\) 的模幂和最大公因子。
+
+\begin{theorem}[Pocklington]\label{n1:thm:pocklington-partial-certificate}
+	设 \(N>2\) 为整数，\(N-1=FR\)，其中正整数 \(F>\sqrt N\) 的素因数分解已知。若对每个素数 \(q\mid F\) 都有整数 \(a_q\) 满足
+	\begin{equation}\label{n1:eq:pocklington-certificate}
+		a_q^{N-1}\equiv1\pmod N,\qquad
+		\gcd\bigl(a_q^{(N-1)/q}-1,N\bigr)=1,
+	\end{equation}
+	则 \(N\) 为素数。
+\end{theorem}
+\begin{proof}
+	任取素因子 \(p\mid N\)。对每个素数 \(q\mid F\)，第一式保证 \(a_q\) 在 \(\mathbb F_p^\times\) 中有阶 \(h_q\mid N-1\)。第二式保证 \(a_q^{(N-1)/q}\not\equiv1\pmod p\)，所以 \(h_q\nmid(N-1)/q\)。由此 \(q\) 在 \(h_q\) 中的指数等于它在 \(N-1\) 中的指数。又 \(h_q\mid p-1\)，故 \(q^{v_q(F)}\mid p-1\)。将各个互素的素数幂相乘，得到 \(F\mid p-1\)。于是 \(p\ge F+1>\sqrt N\)。合数的最小素因子至多是它的平方根，故 \(N\) 为素数。
+\end{proof}
+
+在\term[Pocklingtonzhengshu]{Pocklington 证书}[Pocklington certificate]中，每个结点记下 \(N\)、\(F\) 的分解和各底数 \(a_q\)。核验者先确认列出的 \(q\) 是素数，这可以递归使用 \(q\) 自己的证书，直到直接确认 \(2\)。然后核实 \(F\mid N-1\)、\(F^2>N\)，逐项计算\eqref{n1:eq:pocklington-certificate}。这些整数沿递归严格减小。判据允许 \(F\) 和 \(R\) 有公因子，也允许各 \(q\) 使用不同的底数。
+
+\begin{example}\label{n1:exm:pocklington-347}
+	证明 \(347\) 是素数。下表每行取 \(F=q\)、\(a_q=2\)。末两列给出可用逐次平方与 Euclid 算法复核的值。
+	\[
+		\begin{array}{r|r|r|r|r}
+			N&q&(N-1)/q&2^{(N-1)/2}\bmod N&
+			\gcd(2^{(N-1)/q}-1,N)\\ \hline
+			347&173&2&346&1\\
+			173&43&4&172&1\\
+			43&7&6&42&1\\
+			7&3&2&1&1\\
+			3&2&1&2&1
+		\end{array}
+	\]
+	例如第一行中，\(173=128+32+8+4+1\)。模 \(347\) 时，逐次平方得到 \(2^{128},2^{32},2^8,2^4,2\) 的余数依次是 \(129,127,256,16,2\)，乘积同余于 \(346\)。由于各行的倒数第二列都是 \(\pm1\bmod N\)，再平方就有 \(2^{N-1}\equiv1\pmod N\)。每行都有 \(q^2>N\)。从已知的素数 \(2\) 向上读表，就依次证明 \(3,7,43,173,347\) 均为素数。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1205 行。
+% 纲要条目：AKS 素性判定算法　（交代判定定理、算法及证明范围）
+\subsection{AKS 素性判定算法}
+\label{n1:subsec:2504:05}
+
+Fermat 同余比较的是两个整数。若把底数换成 \(X+a\)，素数 \(N\) 仍满足 \((X+a)^N=X^N+a\)（在 \(\mathbb F_N[X]\) 中），因为展开后的中间二项式系数都被 \(N\) 整除，而且 \(a^N=a\)。对任意整数 \(N>1\)，可在 \((\mathbb Z/N\mathbb Z)[X]\) 中检查这个恒等式。即便只取 \(a=1\)，也能检出所有合数。事实上，若 \(N\) 有真素因子 \(p\)，比较两边的 \(X^p\) 系数即可：
+\[
+	\binom Np=\frac{N}{p}\binom{N-1}{p-1},\qquad
+	\binom{N-1}{p-1}=\prod_{i=1}^{p-1}\frac{N-i}{i}\equiv(-1)^{p-1}\equiv1\pmod p.
+\]
+故 \(v_p\binom Np=v_p(N)-1\)，左边的 \(X^p\) 系数模 \(N\) 非零，右边该系数为零。直接检查整个多项式，次数 \(N\) 随输入位长呈指数增长。Agrawal、Kayal 与 Saxena 的办法是先模去 \(X^r-1\)。只需保存 \(r\) 个系数，但此前用来区分两式的不同次项也可能被合并，所以还要检查多个不同的 \(X+a\)。
+
+\begin{algorithm}[htbp]
+	\caption{AKS 素性判定}\label{n1:alg:aks-primality}
+	\begin{algorithmsteps}{整数 \(N>1\)，记 \(L=\lceil\log_2 N\rceil\)}{素数或合数}
+		\State 若 \(N=b^e\)，其中 \(b,e\ge2\) 为整数，返回合数。
+		\State 从 \(r=2\) 起依次寻找首个满足 \(\gcd(r,N)=1\) 且 \(\operatorname{ord}_r(N)>L^2\) 的 \(r\)。
+		\State 对 \(2\le a\le r\)，若有 \(1<\gcd(a,N)<N\)，返回合数。
+		\State 若 \(N\le r\)，返回素数。
+		\State 置 \(\ell=\lfloor\sqrt{\varphi(r)L^2}\rfloor\)。对 \(1\le a\le\ell\)，在 \((\mathbb Z/N\mathbb Z)[X]/(X^r-1)\) 中检验 \((X+a)^N=X^N+a\)。若有一次不等，返回合数。
+		\State 返回素数。
+	\end{algorithmsteps}
+\end{algorithm}
+
+这就是\term[AKSsuxingpanding]{AKS 素性判定算法}[AKS primality test]。原论文在阶的下界和检验次数中使用实数 \(\log_2 N\)，见\cite[第~784~页算法、定理~4.1]{AKS-PrimesInP}。这里向上取整为 \(L\)，使两处门槛都能直接用整数计算。为说明怎样找到 \(r\)，下面先估计要试多少个模数。
+
+\begin{lemma}\label{n1:lem:aks-order-search}
+	对每个 \(N>1\)，存在与 \(N\) 互素的 \(r\ge2\) 使 \(\operatorname{ord}_r(N)>L^2\)，其中 \(L=\lceil\log_2 N\rceil\)。这样的 \(r\) 中最小者为 \(O(L^5)\)。
+\end{lemma}
+\begin{proof}
+	记 \(D_M=\operatorname{lcm}(1,\ldots,M)\)。每个 \(\binom Mj\) 都整除 \(D_M\)，因为在它的素数 \(p\) 赋值中，每个 \(p^a\le M\) 的贡献 \(\lfloor M/p^a\rfloor-\lfloor j/p^a\rfloor-\lfloor(M-j)/p^a\rfloor\) 至多为 \(1\)。最大的二项式系数至少是平均数，故 \(D_M\ge2^M/(M+1)\)。
+
+	若 \(M\) 以内没有所求的 \(r\)，凡与 \(N\) 互素且不超过 \(M\) 的素数幂，必整除 \(\prod_{i=1}^{L^2}(N^i-1)\)。对其余素数 \(p\mid N\)，它在 \(D_M\) 中贡献的素数幂至多是 \(M\)，这样的素数至多有 \(L\) 个。因此
+	\[
+		M-\log_2(M+1)\le\log_2 D_M
+		\le L\log_2 M+\tfrac12 L^3(L^2+1).
+	\]
+	固定 \(N\) 而令 \(M\) 增大，左端最终超过右端，可见所求的 \(r\) 总存在。对充分大的 \(L\)，取 \(M=4L^5\) 已使不等式矛盾。其余有限多个 \(N\) 可并入同一个常数，便得所求估计。
+\end{proof}
+
+\begin{theorem}[AKS 素性判定定理]\label{n1:thm:aks-polynomial-primality}
+	对每个二进制整数 \(N>1\)，\cref{n1:alg:aks-primality}在输入比特数的多项式时间内终止，且返回素数当且仅当 \(N\) 是素数。
+\end{theorem}
+\begin{proof}
+	素数通过每项检验。如果执行到第 5 步，所检验的等式在 \(\mathbb F_N[X]\) 中已经成立。若第 4 步返回素数，则第 3 步已查过一切可能的真因子。以下设一个合数 \(N>r\) 走到了第 6 步。我们用平移多项式在一个单位根处的值生成有限群。次数足够小的乘积给出许多不同的群元，因而提供下界。另一方面，找到两个模 \(r\) 同余的指数，就会迫使各群元同时满足一个次数过低的方程。这一计数见\cite[引理~4.5--4.9]{AKS-PrimesInP}。
+
+	由于 \(N\not\equiv1\pmod r\)，\(N\) 有一个素因子 \(p\not\equiv1\pmod r\)。第 3 步保证 \(p>r\)。由于 \(p\nmid r\)，\(X^r-1\) 在分裂域中有 \(r\) 个不同的根。这些根构成有限域乘法群的循环子群，取其生成元 \(\zeta\)，它的阶为 \(r\)。由 \(r\nmid p-1\) 得 \(\zeta\notin\mathbb F_p\)。在有限域 \(\mathbb F_p(\zeta)\) 中，所有 \(\zeta+a\)（\(0\le a\le\ell\)）都非零。记它们生成的乘法群为 \(H\)。
+
+	在 \(S=\mathbb F_p[X]/(X^r-1)\) 中，考虑等式
+	\begin{equation}\label{n1:eq:aks-powers}
+		f(X)^m=f(X^m).
+	\end{equation}
+	当 \(f=X+a\)、\(0\le a\le\ell\) 时，第 5 步给出 \(m=N\) 的等式（\(a=0\) 时显然），Frobenius 给出 \(m=p\) 的等式。又因 \(X^r-1\) 在 \(\mathbb F_p[X]\) 中是无平方多项式，\(S\) 中若 \(u^p=v^p\)，便有 \(u=v\)，因为每个不可约因子整除 \((u-v)^p\)，也就整除 \(u-v\)。将 \(f(X)^{N/p}\) 与 \(f(X^{N/p})\) 都取 \(p\) 次方，得到相同的 \(f(X^N)\)，所以 \(m=N/p\) 也满足等式。若 \(m,m'\) 分别满足等式，则
+	\[
+		f(X)^{mm'}=(f(X)^m)^{m'}=f(X^m)^{m'}=f(X^{mm'}).
+	\]
+	最后一步是在 \(m'\) 的等式中以 \(X^m\) 代入 \(X\)，因 \((X^m)^r=1\)，此代入在 \(S\) 上有定义。固定 \(m\) 时等式也对 \(f\) 的乘积封闭。因此，对
+	\[
+		m\in I=\{(N/p)^i p^j:i,j\ge0\},\qquad
+		f=\prod_{a=0}^{\ell}(X+a)^{e_a},\quad e_a\ge0,
+	\]
+	\eqref{n1:eq:aks-powers}总成立。
+
+	\(I\) 的模 \(r\) 剩余类构成单位群的子群 \(G\)，因为有限群中每个元素的逆都是它的非负次幂。\(G\) 含有 \(N\bmod r\)，故 \(t=|G|\) 满足 \(L^2<t\le\varphi(r)\)。若上述形式的两个次数均小于 \(t\) 的多项式 \(f,g\) 在 \(\zeta\) 处取值相同，则将同一个值取 \(m\) 次幂，再用\eqref{n1:eq:aks-powers}，就得到 \(f(\zeta^m)=g(\zeta^m)\) 对每个 \(m\in I\) 成立。这些 \(\zeta^m\) 遍历 \(t\) 个不同的根，故 \(f=g\)。又因 \(\ell\le\sqrt{\varphi(r)}L<\varphi(r)<p\)，各个 \(X+a\) 互异，由唯一分解可知这些乘积的指数列也相同。
+
+	这样，每组 \(\sum e_a\le t-1\) 的非负指数都给出 \(H\) 的一个不同元素。添一个变量补足总和至 \(t-1\)，便数得
+	\[
+		|H|\ge\binom{t+\ell}{t-1}
+		\ge\binom{2k+1}{k}>2^{k+1}>N^{\sqrt t},
+		\qquad k=\lfloor\sqrt t\,L\rfloor .
+	\]
+	第二个不等式用到 \(t-1\ge k\) 与 \(\ell+1\ge k+1\)，即从二项式系数的两侧参数 \(t-1,\ell+1\) 分别缩小到 \(k,k+1\)。第三个不等式对 \(k=2\) 是 \(10>8\)，以后 \(k\) 每增加一，相应二项式系数的比值 \((2k+3)(2k+2)/((k+2)(k+1))\) 大于 \(2\)。这里 \(N\) 为合数且 \(L^2<t\)，所以 \(k\ge2\)，最后一个不等式来自 \(k+1>\sqrt t\,L\)。
+
+	另一方面，第 1 步排除了完全幂，故 \(N/p\) 有异于 \(p\) 的素因子。任取 \(0\le i,j\le\lfloor\sqrt t\rfloor\)，所得 \((N/p)^i p^j\) 两两不同。先比较这个异于 \(p\) 的素因子的指数即可确定 \(i\)，再确定 \(j\)。它们多于 \(t\) 个，其中两个 \(m_1>m_2\) 模 \(r\) 相同。由\eqref{n1:eq:aks-powers}，每个生成元 \(u=\zeta+a\) 满足 \(u^{m_1}=u^{m_2}\)，从而 \(H\) 的每个元素都是 \(Y^{m_1-m_2}-1\) 的根。因此
+	\[
+		|H|\le m_1-m_2<m_1\le (N/p)^{\lfloor\sqrt t\rfloor}p^{\lfloor\sqrt t\rfloor}
+		\le N^{\sqrt t}.
+	\]
+	与下界矛盾，算法的判定由此得证。
+
+	估算位运算数时，先对 \(2\le e\le L\) 用二分法求整数 \(e\) 次根，检查其 \(e\) 次幂是否为 \(N\)。二分至多需 \(O(L)\) 次，每次可在中间结果超过 \(N\) 时停乘。由\cref{n1:lem:aks-order-search}，第 2 步只试 \(O(L^5)\) 个模数，每个模数检查互素性及头 \(L^2\) 个正幂。第 3 步至多计算 \(r\) 个最大公因子。\(\varphi(r)\) 可直接统计与 \(r\) 互素的整数求出，\(\ell\) 可取整数平方根求出。第 5 步的每次乘法使用至多 \(O(r^2)\) 次模 \(N\) 的系数运算，按 \(X^r=1\) 合并同次项。每次模幂只需 \(O(L)\) 次这样的乘法，共检验 \(\ell\le\sqrt r\,L\) 个平移。各步使用的整数位长与运算次数都是 \(L\) 的多项式，普通整数乘除法即给出确定性的多项式时间界。
+\end{proof}
+
+\begin{example}\label{n1:exm:aks-31}
+	用已知的素数 \(N=31\) 演示算法。此时 \(L=5\)，\(31\) 不是完全幂。对 \(2\le r\le25\)，有 \(\varphi(r)\le r-1\le24\)。再算得 \(\varphi(26),\varphi(27),\varphi(28)\) 分别为 \(12,18,12\)。模 \(29\) 时 \(31\equiv2\)，由 \(2^7\equiv12\) 得 \(2^{14}\equiv-1\)，又有 \(2^4\equiv16\)。因 \(28=2^2\cdot7\)，\(2\) 的阶为 \(28>25\)。故算法取 \(r=29\)。从 \(2\) 到 \(29\) 的整数都与 \(31\) 互素，故还要检验 \(\lfloor5\sqrt{28}\rfloor=26\) 个平移。以 \(a=1\) 为例，\((X+1)^{31}\) 的中间系数模 \(31\) 全为零，再用 \(X^{29}=1\) 化成 \(X^2+1\)。其余平移同样给出 \(X^2+a\)，算法返回素数。
+\end{example}

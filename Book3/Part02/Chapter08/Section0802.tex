@@ -1,0 +1,141 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 8.2 同余数曲线的二同源下降
+% 纲要位置：数论计划纲要.md，第 3105 行。
+
+\section{同余数曲线的二同源下降}
+\label{n3:sec:0802}
+
+在 \(E:y^2=x^3-25x\) 上，\(P=(-4,6)\) 和三个纵坐标为零的二阶点都有理。把这些点放到 \(E(\mathbb Q)/2E(\mathbb Q)\) 中，可以同时问两个问题：这个商的阶对应多大的秩？\(P\) 的类是否与所有挠点的类都不同？直接计算乘二的像需要解倍点方程。利用二阶点 \((0,0)\)，可把乘二分成两个次数为二的同源。这样，每个同源商都可用平方类表示，检验一个平方类能否出现只须求解一个四次方程。
+
+% 纲要位置：数论计划纲要.md，第 3107 行。
+% 纲要条目：有理二挠点与同源
+\subsection{二次同源的平方类映射}
+\label{n3:subsec:0802:01}
+
+为了同时处理两个方向，先在数域或它的完备化 \(F\) 上取 \(a,b\in F\)，设 \(b(a^2-4b)\ne0\)。记 \(b'=a^2-4b\)，考虑
+\[
+ E:\ y^2=x(x^2+ax+b),\qquad
+ E':\ Y^2=X(X^2-2aX+b').
+\]
+记 \(T=(0,0)\in E(F),\ T'=(0,0)\in E'(F)\)。由\cref{n3:prop:explicit-two-isogeny}，以 \(T\) 生成的子群为核的同源 \(\varphi:E\to E'\) 在 \(x\ne0\) 处满足 \(X=y^2/x^2,\ Y=y(1-b/x^2)\)。对 \(E'\) 再作同样的商，得到的方程系数为 \(4a,16b\)。把这条新曲线的横纵坐标分别除以 \(4,8\)，就回到 \(E\)，从而得到反向同源 \(\psi:E'\to E\)。在 \(X\ne0\) 处有
+\[
+           x=\frac{Y^2}{4X^2},\qquad
+           y=\frac{Y}{8}\left(1-\frac{b'}{X^2}\right).
+\]
+复合 \(\psi\varphi\) 的横坐标为 \((x^2-b)^2/(4y^2)\)，这也正是切线倍点的横坐标。因此在函数域中，复合的纵坐标与倍点的纵坐标至多差一个符号。两次作商时，新旧横坐标之比和新旧纵坐标之比在原点都正则且取值为 \(1\)。所以每次作商都保持原点参数 \(t=-x/y\) 的一次项。末尾横坐标除以四、纵坐标除以八，把参数乘以二，故复合的一次项为 \(2t\)。由\cref{n3:cor:multiplication-degree}证明中原点处的微分公式 \(\mathrm d[n]=n\)，\([2]\) 的一次项为 \(2t\)，而 \([-2]\) 的一次项为 \(-2t\)。特征为零，两者不同，故只能取正号，\(\psi\varphi=[2]\)，所以 \(\psi=\widehat\varphi\)。
+
+\ProseParagraphBreak
+
+在 \(F^\times/F^{\times 2}\) 中用 \([u]\) 表示 \(u\in F^\times\) 的平方类。在 \(E(F)\) 上置
+ \[
+    \alpha_E(O)=1,\qquad \alpha_E(T)=[b],\qquad
+    \alpha_E(x,y)=[x]\quad(x\ne0).
+ \]
+在 \(E'(F)\) 上用同一规则定义 \(\alpha_{E'}\)，在原点、\(T'\) 和横坐标非零的点分别取 \(1,[b'],[X]\)。
+
+\begin{proposition}\label{n3:prop:isogeny-squareclass-map}
+ 把两个同源的核各自与 \(\mu_2\) 认同，再用 Kummer 同构 \(H^1(F,\mu_2)\simeq F^\times/F^{\times2}\)。则映射 \(\alpha_E\) 和 \(\alpha_{E'}\) 分别是 \(\psi\) 和 \(\varphi\) 的 Kummer 连接映射，核分别为 \(\psi E'(F)\) 和 \(\varphi E(F)\)。
+\end{proposition}
+\begin{proof}
+ 先计算 \(\varphi\) 的连接映射。把 \(\ker\varphi=\{O,T\}\) 与 \(\{1,-1\}\) 对应，其中 \(T\) 对应 \(-1\)。按第一卷第~13.2.2~小节的 Kummer 同构，平方类 \([d]\) 对应特征 \(\sigma\mapsto\sigma(\sqrt d)/\sqrt d\)。给定 \(P'=(X,Y)\) 且 \(X\ne0\)，选一个原像 \(Q=(x,y)\)，则 \(y/x\) 是 \(X\) 的一个平方根。另一个原像是 \(Q+T=(b/x,-by/x^2)\)，其纵横坐标之比为 \(-y/x\)。因此 \(\sigma Q-Q=T\) 当且仅当 \(\sigma\) 改变了 \(\sqrt X\) 的符号，所得特征正好对应 \([X]\)。
+
+ 若 \(P'=T'\)，其原像是 \(y=0,\ x^2+ax+b=0\) 的两点，判别式为 \(b'\)。共轭交换这两点的特征对应 \([b']\)。无穷远点有有理原像 \(O\)，故取平凡类。这样就逐点算出了 \(\alpha_{E'}\)。交换两条曲线再作一次相同的计算，所得横坐标 \(4x\) 与 \(x\) 有相同平方类，系数 \(16b\) 与 \(b\) 也有相同平方类，故得到所述的 \(\alpha_E\)。由\subsecref{n3:subsec:0704:04}，连接映射是同态，一个类平凡当且仅当目标点在相应同源的有理像中。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3108 行。
+% 纲要条目：二同源下降的四次方程
+\subsection{二同源下降的四次方程}
+\label{n3:subsec:0802:02}
+
+要判断平方类 \([d]\) 是否属于 \(\alpha_E(E(F))\)，先找横坐标非零的点。取一个代表元 \(d\in F^\times\)。条件 \([x]=[d]\) 等价于 \(x/d\) 是非零平方，所以把平方根写成 \(U/V\)，令 \(x=d(U/V)^2\)，其中 \(UV\ne0\)。代入 \(y^2=x^3+ax^2+bx\) 后，右边三项都能提出平方因子 \((dU/V^3)^2\)。为把这个因子从等式两边约去，写 \(y=(dU/V^3)W\)，得到一个二元四次式等于平方的方程
+\begin{equation}\label{n3:eq:isogeny-quartic-cover}
+ C_d:\qquad W^2=dU^4+aU^2V^2+(b/d)V^4 .
+\end{equation}
+这里 \((U,V)\ne(0,0)\)，而 \((U,V,W)\) 与 \((cU,cV,c^2W)\) 对 \(c\ne0\) 表示同一点。若 \(UV\ne0\)，上面的代换可以反向使用，直接恢复 \(E(F)\) 中平方类为 \([d]\) 的点。\(V=0\) 时等式有解当且仅当 \([d]=1\)，对应 \(O\)；\(U=0\) 时有解当且仅当 \([b/d]=1\)，即 \([d]=[b]\)，对应 \(T\)。因此包括这两个端点在内，\([d]\) 属于局部像或整体像，当且仅当相应域上 \(C_d\) 有点。在 \(E'\) 上只须将 \(a,b\) 换成 \(-2a,b'\)。
+
+\ProseParagraphBreak
+
+这里的四次指右边多项式的次数。取 \(V=1\)，写 \(r=U,\ w=W\)。在另一张图上令 \(U=1\)，两组坐标在交集上的关系为 \((r,w)\mapsto(1/r,w/r^2)\)。两张图上的方程都对第二个坐标首一，故 \(C_d\) 是射影直线的有限二重覆盖。条件 \(b(a^2-4b)\ne0\) 保证两个四次式都只有单根，因而曲线光滑且几何整。
+
+\ProseParagraphBreak
+
+映到 \(E\) 的公式是 \((r,w)\mapsto(dr^2,drw)\)。给定 \(x\ne0\) 的几何点，\(r\) 有两个选择，选定 \(r\) 后 \(w\) 就由 \(y\) 决定。因此映到 \(E\) 的次数也是二。还可在 \(\bar F\) 上直接认出这个映射。取 \(\delta^2=d\)，令
+\[
+ X=a+2dr^2+2\delta w,\qquad Y=2\delta rX .
+\]
+由四次方程有 \(X(a+2dr^2-2\delta w)=b'\ne0\)，所以 \(X+b'/X=2a+4dr^2\)。于是 \((X,Y)\) 属于 \(E'\)，并且 \(\psi(X,Y)=(dr^2,drw)\)。反过来，\(r=Y/(2\delta X)\)，而 \(w=(X-a-2dr^2)/(2\delta)\)。由\secref{n3:sec:0403}，光滑射影曲线间的这对互逆有理映射延拓为同构。因此在代数闭包上，这个覆盖就是同源 \(\psi\)。把 \(\delta\) 换为 \(-\delta\)，所得点变为 \((b'/X,-b'Y/X^2)\)，即平移 \(T'\)。这也给出了平方类 \([d]\) 对应的余圈。
+
+\ProseParagraphBreak
+
+现在设 \(a,b\in\mathbb Z\)，为每个有理平方类取一个带符号的\term[wupingfangzhengshu]{无平方整数}[squarefree integer]作为代表 \(d\)。若素数 \(p\nmid b\)，则 \(\alpha_E(E(\mathbb Q_p))\) 中每个类的任一代表元都有偶数的 \(p\) 进赋值。对 \(O,T\) 直接由定义可知。对 \(x\ne0\) 的仿射点，当 \(v_p(x)<0\) 时，\(x^3+ax^2+bx\) 中赋值最小的项是 \(x^3\)，故 \(2v_p(y)=3v_p(x)\)；当 \(v_p(x)>0\) 时，赋值最小的项是 \(bx\)，故 \(2v_p(y)=v_p(x)\)。这两种情形右端都必须为偶数。若 \(x\) 是单位，则其赋值为零。这样，凡在各处都可解的平方类，都属于由 \([-1]\) 和整除 \(b\) 的素数的平方类生成的子群。
+
+% 纲要位置：数论计划纲要.md，第 3109 行。
+% 纲要条目：实与 \(p\) 进可解性
+\subsection{局部可解性}
+\label{n3:subsec:0802:03}
+
+取 \(a=0,b=-25\)，则 \(b'=100\)。对 \(E\) 而言只须考察 \(d=1,-1,5,-5\)；对 \(E':Y^2=X^3+100X\)，先得到 \(d=\pm1,\pm2,\pm5,\pm10\)。在实数域上，\(X\ne0\) 时 \(X(X^2+100)\ge0\) 要求 \(X>0\)，而 \(\alpha_{E'}(T')=[100]=1\)，故 \(E'\) 一侧只留下正的 \(d\)。
+
+\ProseParagraphBreak
+
+这四个正候选中，\(2,10\) 都可以在 \(\mathbb Q_5\) 上排除。利用式~\eqref{n3:eq:isogeny-quartic-cover}的加权缩放，同时调整 \(U,V,W\)，使 \(U,V\) 都是五进整数且至少一个为单位。对这两个候选，右边是五进整数，因而 \(W\) 也是五进整数。
+\begin{itemize}
+ \item 对 \(d=2\)，方程为 \(W^2=2U^4+50V^4\)。若 \(U\) 为单位，则右端模五余二，矛盾。若 \(5\mid U\)，则 \(V\) 为单位且 \(5\mid W\)；两边除以 \(25\) 后模五，得到 \((W/5)^2\equiv2V^4\equiv2\pmod5\)，仍无解。
+ \item 对 \(d=10\)，右端为 \(10(U^4+V^4)\)。模五非零四次幂都为一，所以括号内模五余一或二。右端赋值为一，不可能是平方。
+\end{itemize}
+还须判断剩下的覆盖在其他完备化上是否有解。\hyperref[n3:subsec:0802:04]{下一小节}直接为每条覆盖找一个有理点。同一个有理点在所有完备化上都可使用，因此无需再逐一求各处的解。
+
+% 纲要位置：数论计划纲要.md，第 3110 行。
+% 纲要条目：显式点与局部候选的差别
+\subsection{覆盖曲线上的有理点}
+\label{n3:subsec:0802:04}
+
+对 \(E\) 一侧的四个 \(d=1,-1,5,-5\)，式~\eqref{n3:eq:isogeny-quartic-cover}分别有解
+\[
+  (U,V,W)=(1,0,1),\quad(0,1,5),\quad(1,1,0),\quad(1,1,0).
+\]
+后两组坐标相同，但属于不同的覆盖，恢复的横坐标是 \(5\) 和 \(-5\)。四组解依次给出 \(O,T,(5,0),(-5,0)\)。对 \(E'\) 一侧，\(d=1\) 仍由无穷远点给出。对 \(d=5\)，方程为 \(W^2=5U^4+20V^4\)，取 \((U,V,W)=(1,1,5)\) 得到点 \(Q'=(5,25)\)。
+
+\ProseParagraphBreak
+
+于是所有通过局部检验的候选都已找到有理点。把 Selmer 群视为相应的有理平方类群的子群，所得结果为
+\begin{equation}\label{n3:eq:five-isogeny-selmer}
+ \begin{aligned}
+ \operatorname{Sel}^{\psi}(E'/\mathbb Q)
+    &=\alpha_E(E(\mathbb Q))=\{1,-1,5,-5\},\\
+ \operatorname{Sel}^{\varphi}(E/\mathbb Q)
+    &=\alpha_{E'}(E'(\mathbb Q))=\{1,5\}.
+ \end{aligned}
+\end{equation}
+公式中的整数表示它们的平方类。按式~\eqref{n3:eq:selmer-isogeny-exact}，这两个 Selmer 群模去相应的 Kummer 像后都为零，故
+\(\operatorname{Sha}(E/\mathbb Q)[\varphi]=0\) 且
+\(\operatorname{Sha}(E'/\mathbb Q)[\psi]=0\)。若 \(\xi\in\operatorname{Sha}(E/\mathbb Q)\) 满足 \(2\xi=0\)，则 \(\psi_*(\varphi_*\xi)=2\xi=0\)。这说明 \(\varphi_*\xi\in\operatorname{Sha}(E'/\mathbb Q)[\psi]\)，故 \(\varphi_*\xi=0\)。于是 \(\xi\in\operatorname{Sha}(E/\mathbb Q)[\varphi]\)，也只得 \(\xi=0\)。因此该例还确定了 \(\operatorname{Sha}(E/\mathbb Q)[2]=0\)。
+
+% 纲要位置：数论计划纲要.md，第 3111 行。
+% 纲要条目：秩的确定
+\subsection{秩的确定}
+\label{n3:subsec:0802:05}
+
+将两个同源商的阶相乘时，要计入 \(\ker\psi\) 中哪些点已是 \(\varphi\) 的有理像。为看清这一点，暂记 \(A=E(\mathbb Q),\ B=E'(\mathbb Q)\)。自然映射 \(A/2A\to A/\psi B\) 是满射，核为 \(\psi B/2A\)。映射 \(B/\varphi A\to\psi B/2A\) 也满射；若 \(\psi R'=2R=\psi\varphi R\)，则 \(R'-\varphi R\in B[\psi]\)。因此后一满射的核是 \(B[\psi]\) 在 \(B/\varphi A\) 中的像，阶为 \([B[\psi]:B[\psi]\cap\varphi A]\)。计入这个核的大小，得到
+\begin{equation}\label{n3:eq:two-isogeny-index}
+ \#(A/2A)=
+ \frac{\#(A/\psi B)\,\#(B/\varphi A)}
+      {[B[\psi]:\varphi(A[2])]} .
+\end{equation}
+分母中用到了 \(B[\psi]\cap\varphi A=\varphi(A[2])\)，因为 \(\psi\varphi=[2]\)。在本例中，\(\varphi(5,0)=T'\) 且 \(B[\psi]=\{O,T'\}\)，故分母为一。
+
+\begin{theorem}\label{n3:thm:five-congruent-descent}
+ 曲线 \(E:y^2=x^3-25x\) 在 \(\mathbb Q\) 上的秩为一，点 \(P=(-4,6)\) 有无穷阶。
+\end{theorem}
+\begin{proof}
+ 由两个平方类映射的核以及式~\eqref{n3:eq:five-isogeny-selmer}，式~\eqref{n3:eq:two-isogeny-index}的分子为 \(4\cdot2\)。另一方面，\(E\) 的三个非零二阶点均有理，故式~\eqref{n3:eq:mw-finite-quotient-rank}给出 \(8=4\cdot 2^r\)，即 \(r=1\)。
+
+ 还可在这个有限商中辨认 \(P\)。二阶点连同原点在 \(\alpha_E\) 下的像两两不同，所以它们在 \(A/2A\) 中也两两不同。由 \(2A\subseteq\ker\alpha_E\) 可知，非零二阶点都不能被有理点平分，因此 \(A\) 没有四阶点。每个有理挠点模 \(2A\) 都能用某个二阶点或原点代表：它的奇数阶部分可以除以二，二幂阶部分的阶则至多为二。
+
+ 在 \(A/\psi B\) 中，\(\alpha_E(P)=[-4]=[-1]=\alpha_E(T)\)，所以 \(T\) 是唯一可能与 \(P\) 模 \(2A\) 同类的二阶点。用同源与加法公式直接计算，
+ \[
+       \psi(Q')=(25/4,-75/8)=-(P+T).
+ \]
+ 若 \(P+T\in2A\)，则 \(\psi(Q')\in2A=\psi\varphi A\)，从而 \(Q'\in\varphi A+B[\psi]=\varphi A\)，但 \(\alpha_{E'}(Q')=[5]\ne1\)。因此 \(P\) 的类不同于任何挠点的类，故 \(P\) 有无穷阶。
+\end{proof}
+由于 \(P\) 有无穷阶而 \(A\) 的秩为一，\(P\) 的类在 \(A/A_{\mathrm{tors}}\) 中生成有限指数子群。若指数为偶数，便可写 \(P=2R+T_0\)，其中 \(T_0\) 为挠点，这与上面在 \(A/2A\) 中的计算矛盾。指数还可能含奇素数因子，\secref{n3:sec:0804}将用高度界直接求出这个指数。

@@ -1,0 +1,219 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 13.3 素数模的 Burgess 不等式
+% 纲要位置：数论计划纲要.md，第 1825 行。
+
+\section{素数模的 Burgess 不等式}
+\label{n2:sec:1303}
+
+对模素数 \(p\) 的非主特征，Pólya--Vinogradov 界约为 \(\sqrt p\log p\)。在比 \(\sqrt p\) 还短的区间上，它大于项数。\term[Burgessfangfa]{Burgess 方法}[Burgess's method]\footnote{戴维·伯吉斯（David A. Burgess）在 1957 年研究了短区间中的二次剩余与非剩余，随后将特征和估计推广到一般乘法特征。}先将原区间作若干次小幅平移。平移时，原区间失去一小段，另一端添上一小段，因此只要能估计两端，就可以用平移后的和代替原和。
+
+\ProseParagraphBreak
+
+将平移量选成小乘积 \(ab\)，是为了从特征的自变量中提出因子 \(a\)。只要 \(1\le a<p\)，就可写成 \(\chi(n+ab)=\chi(a)\chi(na^{-1}+b)\)。当两对 \((a,n)\) 给出相同的 \(na^{-1}\bmod p\) 时，它们在对 \(b\) 求和时用到的是同一个短和。因此，可以先数有多少对 \((a,n)\) 给出同一个剩余类，再对各个剩余类上的短和统一估计。
+
+% 纲要位置：数论计划纲要.md，第 1827 行。
+\subsection{短平移平均}
+\label{n2:subsec:1303:01}
+
+设 \(p\) 是素数，\(\chi\) 是模 \(p\) 的非主特征，并在 \(0\bmod p\) 处取零。记 \(I=\{M+1,\ldots,M+H\}\)，其中 \(M\) 为整数，\(H\) 为正整数。将式\eqref{n2:eq:character-shift-ends}写成原区间减去平移区间的形式，对整数 \(1\le u\le H\) 有
+\begin{equation}\label{n2:eq:burgess-shift-ends}
+ S_\chi(M,H)-S_\chi(M+u,H)=S_\chi(M,u)-S_\chi(M+H,u).
+\end{equation}
+右边两段长都是 \(u\)。若 \(u<H\)，且所求上界已对所有较短区间成立，就可以用这个上界估计两端。因此要让 \(u=ab\) 只占 \(H\) 的一小部分。
+
+\ProseParagraphBreak
+
+暂取任意正整数 \(A,B<p\)，定义平移平均（应用归纳假设时再要求 \(AB<H\)）
+\[
+ T=\frac1{AB}\sum_{a=1}^{A}\sum_{b=1}^{B}S_\chi(M+ab,H).
+\]
+平移后的区间和可以写成 \(\sum_{n\in I}\chi(n+ab)\)。因 \(1\le a\le A<p\)，\(a\) 在 \(\mathbb F_p\) 中可逆，从而 \(\chi(n+ab)=\chi(a)\chi(na^{-1}+b)\)。在 \(p\mid n+ab\) 时两边也都为零。对 \(x\in\mathbb F_p\)，置
+\[
+ \nu(x)=\#\{(a,n):1\le a\le A,\ n\in I,\ n\equiv ax\bmod p\},
+ \qquad U(x)=\sum_{b=1}^{B}\chi(x+b).
+\]
+若将同一个 \(x\) 上的 \(\chi(a)\) 相加，所得系数的模至多为 \(\nu(x)\)。于是
+\begin{equation}\label{n2:eq:burgess-weighted-mean}
+ |T|\le\frac1{AB}\sum_{x\in\mathbb F_p}\nu(x)|U(x)|,\qquad
+ \sum_{x\in\mathbb F_p}\nu(x)=AH .
+\end{equation}
+等式只数每一对 \((a,n)\) 所确定的唯一剩余类，无须假设 \(n\) 与 \(p\) 互素。
+
+\begin{example}\label{n2:exm:burgess-residue-weights}
+ 取 \(p=13,M=0,H=4,A=2\)，\(\chi\) 为二次特征。按 \(n=1,2,3,4\) 排列，\(a=1\) 时得到 \(x=1,2,3,4\)。因 \(2^{-1}\equiv7\pmod{13}\)，\(a=2\) 时得到 \(x=7,1,8,2\)。因此 \(\sum_x\nu(x)=8\)，而 \(\sum_x\nu(x)^2=2^2+2^2+4=12\)。在 \(x=1,2\) 处有两组原像，它们的特征权之和为 \(1+\chi(2)=0\)，因为模 \(13\) 的非零平方是 \(1,3,4,9,10,12\)。若再取 \(B=2\)，则 \(U(3)=\chi(4)+\chi(5)=0\)，同理 \(U(4)=-2,\ U(7)=0,\ U(8)=2\)。所以其余四点在分子中的贡献为 \(U(3)+U(4)-U(7)-U(8)=0-2-0-2=-4\)，故 \(T=-1\)。式\eqref{n2:eq:burgess-weighted-mean}保留了每点原像的数目，使我们能对所有起点 \(M\) 用同一个估计。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1828 行。
+\subsection{平移重数的二次矩}
+\label{n2:subsec:1303:02}
+
+固定整数 \(r\ge2\)。将 \(\nu|U|\) 分成 \(\nu^{1-1/r}\)、\(\nu^{1/r}\) 和 \(|U|\) 三个因子，Hölder 不等式的三个指数分别取 \(r/(r-1),2r,2r\)，得到
+\begin{equation}\label{n2:eq:burgess-holder}
+ \sum_x\nu(x)|U(x)|
+ \le (AH)^{1-1/r}\left(\sum_x\nu(x)^2\right)^{1/(2r)}
+                    \left(\sum_x|U(x)|^{2r}\right)^{1/(2r)} .
+\end{equation}
+第一个因子只用到原像总数 \(AH\)。第二个因子来自 \(\sum_x\nu(x)^2\)。在每个 \(x\) 上，从它的 \(\nu(x)\) 个原像 \((a,n)\) 中依次选两个，允许重复，共有 \(\nu(x)^2\) 种选择。这些原像中的 \(n\) 都受区间 \(I\) 限制。第三个因子中没有重数 \(\nu(x)\) 作权，\(x\) 遍历整个有限域，可以利用完全特征和的估计。Treviño 的证明也用到这三个因子，见\cite[式~(29)，第~11~页]{Trevino-Burgess-Nonresidue}。
+
+\begin{lemma}\label{n2:lem:burgess-collisions}
+ 设 \(1\le A\le H\le p,\ A<p,\ AH\le p\)。对上述长度 \(H\) 的任意整数区间 \(I\)，有
+ \[
+    \sum_{x\in\mathbb F_p}\nu(x)^2\ll AH\log(2A),
+ \]
+ 其中隐常数为绝对常数。
+\end{lemma}
+\begin{proof}
+ 平方展开后，所数的是 \(a_2 n_1\equiv a_1 n_2\bmod p\) 的四元组。先固定 \(1\le a_1,a_2\le A\)，令 \(n_i=M+s_i,\ 1\le s_i\le H\)。所求条件成为
+ \[
+   a_2s_1-a_1s_2=kp-(a_2-a_1)M\qquad(k\in\mathbb Z).
+ \]
+ 左侧取值所在的区间长至多为 \((a_1+a_2)(H-1)\le2p\)，所以无论 \(M\) 如何取，至多有三个可能的 \(k\)。固定其中一个，记 \(g=(a_1,a_2)\)。若有整数解，将任意两解相减，可得 \(a_2(s_1-s_1')=a_1(s_2-s_2')\)。除以 \(g\) 后，互素性说明两解之差必为 \((a_1/g,a_2/g)\) 的整数倍。在两个坐标中取步长较大者，落在边长 \(H\) 的方格中的解至多有 \(1+Hg/\max(a_1,a_2)\) 个。
+
+ 对 \(a_1,a_2\) 求和，常数项贡献 \(O(A^2)\)。为估计含 \(g\) 的一项，固定 \(v=\max(a_1,a_2)\)，记 \(u=\min(a_1,a_2)\)。用所有公因数之和作最大公因数的上界，再交换求和次序，得到
+ \[
+ \sum_{u\le v}\frac{(u,v)}v
+   \le \frac1v\sum_{d\mid v}d\left\lfloor\frac vd\right\rfloor
+   =\sum_{d\mid v}1 .
+ \]
+ 给定 \(u,v\)，有序对 \((a_1,a_2)\) 至多有两种取法。又 \(\sum_{v\le A}\sum_{d\mid v}1=\sum_{d\le A}\lfloor A/d\rfloor\ll A\log(2A)\)。因 \(A\le H\)，两项合计即得结论。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1829 行。
+% 纲要条目：高阶矩中的退化元组
+% 编写要求：估计退化元组的个数。
+\subsection{高阶矩中的退化元组}
+\label{n2:subsec:1303:03}
+
+为估计式\eqref{n2:eq:burgess-holder}中最后一项，把 \(U(x)^r\overline{U(x)}^r\) 展开。每个有序元组 \(\boldsymbol b=(b_1,\ldots,b_{2r})\)，\(1\le b_i\le B\)，给出一个完全和
+\[
+  C(\boldsymbol b)=\sum_{x\in\mathbb F_p}
+     \prod_{i=1}^{r}\chi(x+b_i)\prod_{i=r+1}^{2r}\overline{\chi(x+b_i)} .
+\]
+记 \(D_{\boldsymbol b}\) 为各 \(-b_i\) 所成的集合。它们都是 \(\mathbb F_p\) 的点，且 \(B<p\) 保证不同整数 \(b_i\) 的像互异。在 \(D_{\boldsymbol b}\) 外，共轭特征值就是原值的倒数，故被加项等于 \(\chi(R_{\boldsymbol b}(x))\)，其中
+\begin{equation}\label{n2:eq:burgess-rational-function}
+ R_{\boldsymbol b}(X)=
+       \frac{\prod_{i=1}^r(X+b_i)}{\prod_{i=r+1}^{2r}(X+b_i)}.
+\end{equation}
+在 \(D_{\boldsymbol b}\) 上，原来的被加项总为零。
+
+\ProseParagraphBreak
+
+设 \(\chi\) 的阶为 \(d>1\)。对每个出现的 \(b\)，以前 \(r\) 个位置中它的出现次数减去后 \(r\) 个位置中的次数，记作 \(m_b\)。约分后 \(R_{\boldsymbol b}(X)=\prod_b(X+b)^{m_b}\)，因此 \(-b\) 处的阶为 \(m_b\)。这里没有额外的常数因子，因为原来的分子、分母都是首一的。于是 \(R_{\boldsymbol b}\) 是有理函数的 \(d\) 次幂，当且仅当所有 \(m_b\) 都被 \(d\) 整除。称这样的元组为退化元组。
+
+\ProseParagraphBreak
+
+若某个 \(b\) 只出现一次，就有 \(m_b=\pm1\)，而 \(d>1\) 不能整除它。所以在退化元组中，每个值都至少出现两次，\(2r\) 个位置中至多有 \(r\) 个不同的 \(b\)。若实际有 \(j\) 个，先从 \(1,\ldots,B\) 中选出这些值，再给 \(2r\) 个位置逐一分配。前一步至多有 \(B^j\) 种选择，后一步至多有 \(j^{2r}\) 种分配。因此
+\[
+  \#\{\boldsymbol b:\boldsymbol b\text{ 退化}\}
+       \le\sum_{j=1}^r B^j j^{2r}\ll_r B^r .
+\]
+对退化元组，求和域中恰有 \(p-\#D_{\boldsymbol b}\) 个非零项，每一项都等于 \(1\)。故它们对矩的合计贡献为 \(O_r(pB^r)\)。
+
+% 纲要位置：数论计划纲要.md，第 1830 行。
+% 纲要条目：非退化元组的 Weil 型估计
+% 编写要求：注明所用有限域估计的条件。
+\subsection{非退化元组的 Weil 型估计}
+\label{n2:subsec:1303:04}
+
+记 \(D'\subseteq D_{\boldsymbol b}\) 为约分后 \(R_{\boldsymbol b}\) 的全部有限零点和极点组成的集合。若 \(\boldsymbol b\) 非退化，便有一个 \(m_b\) 不被 \(d\) 整除。特别地，\(m_b\ne0\)，所以 \(-b\in D'\)。因而 \(R_{\boldsymbol b}\) 在某个有限点的阶不被 \(d\) 整除，符合\subsecref{n2:subsec:0304:03}末尾使用纯乘法 Weil 型估计的条件。
+
+\ProseParagraphBreak
+
+应用该估计时，必须按约分后不同的零点、极点计数。这里所有不可约因子都是一次的，故在代数闭包中也只有 \(\#D'\) 个这样的有限点。由上述估计（亦见 Cochrane 与 Pinner\cite[定理~1.2，式~(1.14)]{CochranePinner-RationalSums}），得到
+\[
+  \left|\sum_{x\in\mathbb F_p\setminus D'}\chi(R_{\boldsymbol b}(x))\right|
+     \le (\#D'-1)\sqrt p .
+\]
+原元组还删去了 \(D_{\boldsymbol b}\setminus D'\) 中约分后成为普通点的各点。每删一个点，和的改变量的模至多为 \(1\)，故
+\[
+ |C(\boldsymbol b)|\le(\#D'-1)\sqrt p+\#(D_{\boldsymbol b}\setminus D')
+      \ll_r\sqrt p .
+\]
+
+\begin{lemma}\label{n2:lem:burgess-complete-moment}
+ 设 \(\chi\) 为模素数 \(p\) 的非主特征，\(r\ge2,\ 1\le B<p\) 为整数。则
+ \begin{equation}\label{n2:eq:burgess-complete-moment}
+    \sum_{x\in\mathbb F_p}\left|\sum_{b=1}^{B}\chi(x+b)\right|^{2r}
+        \ll_r pB^r+\sqrt p\,B^{2r}.
+ \end{equation}
+\end{lemma}
+\begin{proof}
+ 展开左边，恰为全部 \(C(\boldsymbol b)\) 之和。由\hyperref[n2:subsec:1303:03]{上一小节}的计数，退化元组的总贡献为 \(O_r(pB^r)\)。其余元组至多有 \(B^{2r}\) 个，每个完全和的模为 \(O_r(\sqrt p)\)。两项相加即得。
+\end{proof}
+
+\begin{example}\label{n2:exm:burgess-common-root}
+ 在 \(\mathbb F_7\) 上取二次特征，令 \(r=2\)。元组 \((1,1,2,2)\) 对应 \(R=((X+1)/(X+2))^2\)，故 \(C=7-2=5\)。虽然分子与分母的位移不同，两处重数之差 \(2,-2\) 都被特征的阶 \(2\) 整除。改取 \((1,3,2,3)\)，约分得到 \(R=(X+1)/(X+2)\)。当 \(x\ne-2\) 时，\(R(x)=1-1/(x+2)\) 恰遍历 \(1\) 以外的全部域元素；再删去 \(-1\) 对应的值 \(0\)，特征和仍为 \(-\chi(1)=-1\)。在原元组中还须删去 \(x=-3\)，该处 \(R(-3)=2\)，是模 \(7\) 的非零平方。因此原来的完全和为 \(-2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1831 行。
+% 纲要条目：短平移的参数选择
+% 编写要求：给出短平移的参数选择，使归纳估计闭合。
+\subsection{短平移的参数选择}
+\label{n2:subsec:1303:05}
+
+先选 \(B\)。式\eqref{n2:eq:burgess-complete-moment}中的两项在 \(B^r\asymp\sqrt p\) 时同阶。再固定一个小常数 \(c>0\)，选择 \(A\) 使 \(AB\) 约为 \(cH\)，这样平移后两端的长度都只占 \(H\) 的一小部分。重数引理还要求 \(AH\le p\)。将 \(A\) 换成近似值 \(cH/B\)，便看到须控制 \(H^2/(pB)\)，也就是要使 \(H\) 至多与 \(\sqrt{pB}\) 同阶。于是先考虑 \(H\le p^{1/2+1/(4r)}\) 的范围。具体地，固定整数 \(r\ge2\)，取
+\[
+  B=\lfloor p^{1/(2r)}\rfloor,\qquad c=1/64,\qquad
+  A=\lfloor cH/B\rfloor.
+\]
+暂设 \(2B/c\le H\le p^{1/2+1/(4r)}\)。于是
+\[
+   \tfrac12 p^{1/(2r)}\le B\le p^{1/(2r)},\qquad
+   cH/(2B)\le A\le cH/B,\qquad AH\le2c p .
+\]
+其中最后一式来自 \(AH\le cH^2/B\) 与这一段的 \(H\) 上界。特别地，\(1\le A\le H<p\)，\(B<p\)，且 \(2c<1\)，故两个引理均可使用。由 \(B^r\asymp_r\sqrt p\)，\cref{n2:lem:burgess-complete-moment}给出 \((\sum_x|U(x)|^{2r})^{1/(2r)}/B\ll_r p^{1/(4r)}\)。再把\cref{n2:lem:burgess-collisions}代入式\eqref{n2:eq:burgess-holder}，除以 \(AB\) 后即得
+\begin{equation}\label{n2:eq:burgess-balanced-average}
+ \begin{aligned}
+ |T|&\ll_r H^{1-1/(2r)} A^{-1/(2r)}
+                  p^{1/(4r)}\bigl(\log(2A)\bigr)^{1/(2r)}\\
+     &\ll_r H^{1-1/r}p^{(r+1)/(4r^2)}
+                    \bigl(\log(2p)\bigr)^{1/(2r)} .
+ \end{aligned}
+\end{equation}
+第二行用了 \(A\asymp H/B\)，这时额外出现的 \(B^{1/(2r)}\) 至多为 \(p^{1/(4r^2)}\)。
+
+\ProseParagraphBreak
+
+为把该平均值换回原和，记 \(s=1-1/r,\ \gamma=(r+1)/(4r^2)\)，并置 \(F(h)=h^s p^{\gamma+\varepsilon}\)，其中 \(\varepsilon>0\)。若对每个 \(1\le h<H\) 及每个整数 \(N\) 已有 \(|S_\chi(N,h)|\le K F(h)\)，则由式\eqref{n2:eq:burgess-shift-ends}及 \(ab\le cH\) 可得
+\[
+ |S_\chi(M,H)-T|\le 2Kc^s F(H)\le \tfrac14 K F(H).
+\]
+这里用了 \(c=1/64\) 和 \(s\ge1/2\)。在式\eqref{n2:eq:burgess-balanced-average}中，对数因子可以吸收到 \(p^\varepsilon\) 中，因而存在只依赖于 \(r,\varepsilon\) 的常数 \(D_{r,\varepsilon}\)，使 \(|T|\le D_{r,\varepsilon}F(H)\)。取 \(K\ge2D_{r,\varepsilon}\)，平均值的模与端点误差之和便不超过 \(K F(H)\)。
+
+% 纲要位置：数论计划纲要.md，第 1832 行。
+% 纲要条目：极短区间与长区间的估计
+% 编写要求：说明界 \(H^{1-1/r}p^{(r+1)/(4r^2)+\varepsilon}\) 的尺度与隐常数。
+\subsection{极短区间与长区间的估计}
+\label{n2:subsec:1303:06}
+
+还需处理极短和较长的区间。若 \(p\) 很小，上一小节所取的中间范围可能为空，下面两种情形仍能覆盖全部长度。若 \(H<2B/c\)，则 \(H^{1/r}\ll_r p^{1/(2r^2)}\le p^\gamma\)，所以直接数项所得的 \(H\) 已是 \(O_r(H^sp^\gamma)\)。这也处理了 \(A\) 取整后可能为零的情形。
+
+\ProseParagraphBreak
+
+若 \(H>p^{1/2+1/(4r)}\)，指数恒等式
+\[
+ \left(\tfrac12+\tfrac1{4r}\right)\left(1-\tfrac1r\right)
+       +\frac{r+1}{4r^2}=\frac12
+\]
+给出 \(H^sp^\gamma\ge\sqrt p\)。素数模的非主特征必本原，因为唯一更小的可能导子是 \(1\)，它只诱导主特征。于是\cref{n2:thm:polya-vinogradov}给出 \(|S_\chi(M,H)|\ll\sqrt p\log(2p)\ll_\varepsilon H^sp^{\gamma+\varepsilon}\)。Pólya--Vinogradov 界不限区间长度，故这里也已包括 \(H>p\) 的情形。这两段的常数与起点、特征和素数都无关。
+
+% 纲要位置：数论计划纲要.md，第 1833 行。
+% 纲要条目：Burgess 不等式的归纳证明
+% 编写要求：限于素数模数与非主特征，并固定整数 \(r\ge2\) 和 \(\varepsilon>0\)。
+\subsection{Burgess 不等式的归纳证明}
+\label{n2:subsec:1303:07}
+
+合并这三段长度上的估计，就得到素数模数的\term[Burgessbudengshi]{Burgess 不等式}[Burgess's inequality]。
+
+\begin{theorem}[Burgess 不等式]\label{n2:thm:burgess-prime}
+ 固定整数 \(r\ge2\) 及实数 \(\varepsilon>0\)。对每个素数 \(p\)、每个模 \(p\) 的非主 Dirichlet 特征 \(\chi\)、每个整数 \(M\) 及正整数 \(H\)，有
+ \begin{equation}\label{n2:eq:burgess-prime-bound}
+    \left|\sum_{M<n\le M+H}\chi(n)\right|
+       \ll_{r,\varepsilon} H^{1-1/r}p^{(r+1)/(4r^2)+\varepsilon}.
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ 用\hyperref[n2:subsec:1303:06]{上一小节}的两段估计确定只依赖 \(r,\varepsilon\) 的常数 \(K\)，并令它至少为 \(2D_{r,\varepsilon}\)。固定 \(p,\chi\)，对所有起点同时按 \(H\) 作强归纳。\(H=1\) 落在极短区间内。对于其余长度，若落在极短或长区间内，现有估计直接给出 \(|S_\chi(M,H)|\le K F(H)\)。余下的长度满足 \(2B/c\le H\le p^{1/2+1/(4r)}\)，故可使用短平移的平均界；两端长均严格小于 \(H\)，归纳假设适用于式\eqref{n2:eq:burgess-shift-ends}的两个起点。由已经证明的平均界和端点界，得到 \(|S_\chi(M,H)|\le(D_{r,\varepsilon}+K/4)F(H)\le K F(H)\)。这就完成归纳。
+\end{proof}
+
+把式\eqref{n2:eq:burgess-prime-bound}除以 \(H\)，所得因子为 \(H^{-1/r}p^{(r+1)/(4r^2)+\varepsilon}\)。例如在 \(H\ge p^{1/4+\delta}\) 时，先依 \(\delta>0\) 固定 \(r\) 使 \(1/(4r)<\delta\)，再选 \(0<\varepsilon<(\delta-1/(4r))/r\)，便可得到一致的幂次节省。若让 \(r\) 随 \(p\) 增长，还须另行控制隐常数对 \(r\) 的依赖。\hyperref[n2:sec:1304]{下一节}将把这种抵消用于最小二次非剩余及中心点的 \(L\) 值。

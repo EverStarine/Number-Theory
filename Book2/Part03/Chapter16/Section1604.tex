@@ -1,0 +1,131 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1943 至 1947 行。
+
+\section{素数在等差数列中的平均分布}
+\label{n2:sec:1604}
+
+筛选 \(p+2\) 时，对每个奇模数 \(q\)，要数与 \(-2\) 模 \(q\) 同余的素数。若改筛 \(p+4\)，就要数与 \(-4\) 模 \(q\) 同余的素数。给定互素剩余类 \(a\)，特征正交公式中每个特征和的系数为 \(\overline{\chi(a)}/\varphi(q)\)。换一个互素类只会改变系数的相位，因为 \(|\chi(a)|=1\)。\hyperref[n2:sec:1603]{上一节}已经对特征和的偏差取了绝对值，所得上界能同时控制每个模数的所有互素类。
+
+\subsection{Bombieri–Vinogradov 不等式}
+\label{n2:subsec:1604:01}
+
+对 \(y\ge0\)、整数 \(q\ge1\) 及 \((a,q)=1\)，沿用记号
+\[
+ \psi(y;q,a)=\sum_{\substack{n\le y\\ n\equiv a\bmod q}}\Lambda(n),
+ \qquad
+ \theta(y;q,a)=\sum_{\substack{p\le y\\p\equiv a\bmod q}}\log p .
+\]
+第二个和只取素数。在给定终点 \(x\) 时，记
+\begin{equation}\label{n2:eq:bv-progression-error}
+ E_\psi(x;q)\coloneqq
+ \max_{a\in(\mathbb Z/q\mathbb Z)^\times}
+       \sup_{0\le y\le x}\left|\psi(y;q,a)-\frac{y}{\varphi(q)}\right|.
+\end{equation}
+模 \(1\) 时取唯一的剩余类。这里 \(y\) 可以是实数。在两个整数之间，计数函数不变而主项仍随 \(y\) 改变，故对全部端点用上确界。把 \(y\) 换成 \(\lfloor y\rfloor\)，可知这个上确界与只取整数端点时的最大值相差至多 \(1/\varphi(q)\)。
+
+\ProseParagraphBreak
+
+下面的\term[BombieriVinogradovdingli]{Bombieri--Vinogradov 定理}[Bombieri--Vinogradov theorem]\footnote{恩里科·邦别里（Enrico Bombieri，1940 年生）与阿斯科尔德·伊万诺维奇·维诺格拉多夫（\OriginalName{Аскольд Иванович Виноградов}，Askold Ivanovich Vinogradov，1929 年生，卒于 2005 与 2006 年之交）独立证明了等差数列中素数的模数平均分布定理。\chapref{n2:ch:13} Pólya--Vinogradov 不等式中的数学家是伊万·马特维耶维奇·维诺格拉多夫。}允许模数上界达到平方根除以一个固定对数幂。
+
+\begin{theorem}[Bombieri--Vinogradov]\label{n2:thm:bombieri-vinogradov}
+ 对每个实数 \(A>0\)，存在 \(B=B(A)>0\) 和 \(C_A>0\)，使对一切 \(x\ge3\) 和
+ \(1\le Q\le\sqrt x/(\log(2x))^B\) 都有
+ \[
+    \sum_{q\le Q}E_\psi(x;q)\le C_A\,\frac{x}{(\log(2x))^A}.
+ \]
+\end{theorem}
+\begin{proof}
+ 记 \(\chi_0\) 为模 \(q\) 的主特征。对任一互素类 \(a\)，由式~\eqref{n2:eq:dirichlet-class-projector} 和 \(\chi_0(a)=1\)，
+ \[
+  \psi(y;q,a)-\frac{y}{\varphi(q)}
+  =\frac1{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(a)}
+         \bigl(\psi(y,\chi)-\mathbf1_{\chi=\chi_0}y\bigr).
+ \]
+ 对每个 \(\chi\) 都有 \(|\chi(a)|=1\)。用三角不等式，再将每个特征的偏差绝对值换成它在 \(0\le y\le x\) 上的上确界，所得上界就与 \(a,y\) 都无关。因此
+ \[
+   E_\psi(x;q)\le \frac1{\varphi(q)}\sum_{\chi\bmod q}E_x(\chi).
+ \]
+ 对 \(q\le Q\) 求和，由\cref{n2:prop:bv-character-average}即得结论，可取 \(B=A+10\)。
+\end{proof}
+
+每个 \(q\) 都允许各自选择剩余类与截断端点。如果只需要对某族模数求和，并且每个模数只关心预先指定的一个互素类，逐项用 \(E_\psi(x;q)\) 控制即可。
+
+\ProseParagraphBreak
+
+令 \(L=\log(2x)\)。在估计大导子时，两次乘法大筛给出的 \(R\sqrt x\) 随导子区间的上端增大，带上对数因子后得到 \(Q\sqrt x\,L^7\)。取 \(Q\le\sqrt x/L^{A+7}\)，即可使这一项至多为 \(xL^{-A}\)。这说明了平方根和对数幂的来源。证明中取 \(B=A+10\) 来控制 \(Q\sqrt x\,L^7\)，另取导子分界 \(D=L^{A+10}\) 来控制 \(xL^7/D\)。对 \(1<r\le D\) 的本原特征用 Siegel--Walfisz 估计，导子 \(1\) 的主特征用普通素数定理。若用 \(\log x\) 书写，因 \((\log x)^{B+1}\ge L^B\) 对充分大的 \(x\) 成立，可改用范围 \(Q\le\sqrt x/(\log x)^{B+1}\)，再扩大误差常数以包括有界的 \(x\)。
+
+\subsection{素数计数的平均估计}
+\label{n2:subsec:1604:02}
+
+按 \(p+2\) 是否含有小素因子来筛选素数 \(p\) 时，计数中不需要 \(p\) 的高次幂。由 \(\psi\) 改用 \(\theta\) 时，须注意 \(p^j\) 和 \(p\) 模 \(q\) 的余数可以不同。对任一类，它们造成的差至多是全体高次素数幂的对数权。
+
+\begin{corollary}\label{n2:cor:bv-prime-counts}
+ 把式~\eqref{n2:eq:bv-progression-error} 中的 \(\psi\) 换成 \(\theta\)，所得误差记作 \(E_\theta(x;q)\)。对 \(x\ge3\) 再记
+ \[
+ E_\pi(x;q)\coloneqq
+ \max_{(a,q)=1}\sup_{2\le y\le x}
+ \left|\pi(y;q,a)-\frac{\operatorname{Li}(y)}{\varphi(q)}\right|,
+ \qquad \operatorname{Li}(y)=\int_2^y\frac{\mathrm dt}{\log t}.
+ \]
+ 对任意 \(A>0\)，可选 \(B=B(A)>0\)，使 \(1\le Q\le\sqrt x/(\log(2x))^B\) 时
+ \[
+   \sum_{q\le Q}\bigl(E_\theta(x;q)+E_\pi(x;q)\bigr)
+          \ll_A \frac{x}{(\log(2x))^A}.
+ \]
+\end{corollary}
+\begin{proof}
+ 置 \(L=\log(2x)\)。由式~\eqref{n2:eq:pnt-prime-power-gap}，
+ \[
+  0\le\psi(y;q,a)-\theta(y;q,a)
+      \le\psi(y)-\theta(y)\ll\sqrt x\qquad(0\le y\le x).
+ \]
+ 故 \(\sum_{q\le Q}E_\theta(x;q)\le\sum_{q\le Q}E_\psi(x;q)+O(Q\sqrt x)\)。在主定理允许的 \(B\) 上再要求 \(B\ge A\)，最后一项即为 \(O(xL^{-A})\)。
+
+ 固定 \(q,a\)，令 \(D(t)=\theta(t;q,a)-t/\varphi(q)\)。用权 \(1/\log t\) 作部分求和，从 \(2\) 的左侧起计，这时素数对数权的和为零。再将 \(\operatorname{Li}(y)\) 写成 \(y/\log y-2/\log 2+\int_2^y(\log t)^{-2}\,\mathrm dt\)，与 \(t/\varphi(q)\) 的项相减，得到
+ \[
+  \pi(y;q,a)-\frac{\operatorname{Li}(y)}{\varphi(q)}
+  =\frac{D(y)}{\log y}+\int_2^y\frac{D(t)}{t(\log t)^2}\,\mathrm dt
+     +\frac{2}{\varphi(q)\log 2}.
+ \]
+ 等式也包括 \(y=2\) 的情形。在积分中每个 \(|D(t)|\le E_\theta(x;q)\)，且
+ \(\int_2^\infty\mathrm dt/(t(\log t)^2)=1/\log2\)。因此 \(E_\pi(x;q)\ll E_\theta(x;q)+1/\varphi(q)\)。又有 \(\sum_{q\le Q}1/\varphi(q)\le Q\ll_A xL^{-A}\)，合并即得所求。
+\end{proof}
+
+对 \(\pi\) 计数，给定 \(A\ge0\)，Koukoulopoulos 的证明在 \(Q\le \sqrt x/(\log x)^{A+3}\) 的范围内给出大小为 \(O_A(x/(\log x)^{A+1})\) 的误差总和\cite[第~277~页，式~(26.1)]{Koukoulopoulos-Distribution-Primes}。
+
+\begin{example}\label{n2:exm:bv-prime-powers}
+ 当 \(q=4,\ a=1,\ y=25\) 时，素数 \(5,13,17\) 贡献给 \(\theta(25;4,1)\)。在相同的类中，\(\psi\) 还计入 \(9\) 和 \(25\)，多出的权是 \(\log3+\log5\)。其中 \(3\) 本身落在模 \(4\) 余 \(3\) 的类，因此从 \(\psi\) 删去高次幂时还要考虑底数在其他类中的情形。
+\end{example}
+
+\begin{corollary}\label{n2:cor:bv-shifted-almost-primes}
+ 存在绝对常数 \(c>0\) 和正整数 \(R\)，对一切充分大的 \(x\)，至少有 \(cx/(\log x)^2\) 个素数 \(p\le x\) 满足 \(\Omega(p+2)\le R\)。这里 \(\Omega\) 按重数计素因子。
+\end{corollary}
+\begin{proof}
+ 取 \(A=2\)，再依\cref{n2:cor:bv-prime-counts}选定 \(B\)。由于 \(x^{1/6}/(\log(2x))^B\to\infty\)，当 \(x\) 充分大时可取 \(Q=x^{1/3}\)。推论给出
+ \[
+  \sum_{\substack{d\le x^{1/3}\\2\nmid d}} E_\theta(x;d)
+      \le\sum_{d\le x^{1/3}}E_\theta(x;d)
+      \ll\frac{x}{(\log x)^2}.
+ \]
+ 取 \(y=x\)，\(\theta(x;d,a)\) 与主项之差的绝对值对所有互素类 \(a\) 都不超过 \(E_\theta(x;d)\)。因此式~\eqref{n2:eq:sieve-shifted-prime-input}的左端为 \(o(x/\log x)\)。对每个奇模数 \(d\)，筛选条件 \(d\mid p+2\) 对应的 \(-2\bmod d\) 确是互素类，故它的误差包含在 \(E_\theta(x;d)\) 中。在\secref{n2:sec:1504}末尾的筛中取 \(D=x^{1/3}\)，再固定足够大的整数 \(s\) 并令 \(z=D^{1/s}\)。那里已证局部密度乘积与 \(1/\log z\) 同阶，故筛余的对数权至少为常数倍的 \(x/\log x\)。删去 \(p=2\) 后，留下的 \(p+2\) 的所有素因子均不小于 \(z\)。于是
+ \(\Omega(p+2)\le \log(x+2)/\log z<3s+1\)。
+ 每项权 \(\log p\le\log x\)，除以 \(\log x\) 即得所述计数，可取 \(R=3s\)。
+\end{proof}
+
+\subsection{例外模数的计数}
+\label{n2:subsec:1604:03}
+
+由\cref{n2:cor:bv-prime-counts}可以控制 \(\sum_{q\le Q}E_\theta(x;q)\)。若要知道 \(H<q\le2H\) 中有多少模数的某个互素类偏差过大，可以为每个模数设定一个相对于主项 \(x/\varphi(q)\) 的阈值。每个超出阈值的模数都要占去一部分误差总和。
+
+\begin{corollary}\label{n2:cor:bv-exceptional-moduli}
+ 设 \(x\ge3,\ h>0,\ k>0\)，置 \(L=\log(2x)\)。按 \(A=h+k\) 在\cref{n2:cor:bv-prime-counts}中选择 \(B\)。若 \(H\ge1,\ 2H\le\sqrt x/L^B\)，则在 \(H<q\le2H\) 中，满足
+ \[
+    E_\theta(x;q)>\frac{x}{\varphi(q)L^h}
+ \]
+ 的模数至多有 \(O_{h,k}(H/L^k)\) 个。
+\end{corollary}
+\begin{proof}
+ 在此区间有 \(\varphi(q)\le2H\)，每个例外模数至少向总误差贡献 \(x/(2HL^h)\)。将总误差的上界 \(O_{h,k}(xL^{-h-k})\) 除以这个数，便得结论。
+\end{proof}
+
+例如取 \(h=1\)。如果模数 \(q\) 没有被排除，取 \(y=x\)，各互素类 \(a\) 的对数权重都满足 \(\theta(x;q,a)\ge(1-1/L)x/\varphi(q)>0\)。因此每个这样的类都至少含有一个不超过 \(x\) 的素数。

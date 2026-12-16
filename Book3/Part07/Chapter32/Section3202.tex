@@ -1,0 +1,120 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 32.2 Heegner 点的构造
+
+\section{Heegner 点的构造}
+\label{n3:sec:3202}
+
+要利用模参数化 \(X_0(N)\to E\) 构造一个数域点，先要在 \(X_0(N)\) 上找到一个定义域可知的点。复乘理论能确定一条椭圆曲线的 \(j\) 不变量的定义域，也就是它在 \(X(1)\) 上给出的点的定义域。要取得 \(X_0(N)\) 上的点，还须为这条曲线指定一个 \(N\) 阶循环子群，并跟踪曲线和子群一起取共轭时如何变化。下面利用 \(N\) 的各个素因子在虚二次域中的分解来选子群。
+
+\subsection{Heegner 条件}
+\label{n3:subsec:3202:01}
+
+固定嵌入 \(K\subset\mathbb C\)，其中 \(K\) 为判别式 \(D_K<0\) 的虚二次域。本节采用经典的分裂情形：\(N\) 的每个素因子在 \(K\) 中都分裂。这称为\term[Heegnertiaojian]{Heegner 条件}[Heegner hypothesis]。\footnote{库尔特·黑格纳（Kurt Heegner，1893--1965），德国数学家，运用复乘与模函数研究同余数和虚二次域的类数一问题。}若 \(p^e\Vert N\)，在 \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\) 中选定一侧 \(\mathfrak p\)，将所选的 \(\mathfrak p^e\) 相乘得到理想 \(\mathfrak N\)。在分裂素数的一侧，局部整数环就是 \(\mathbb Z_p\)。因此 \(\mathcal O_K/\mathfrak p^e\simeq\mathbb Z/p^e\mathbb Z\)，中国剩余定理给出 \(\mathcal O_K/\mathfrak N\simeq\mathbb Z/N\mathbb Z\)。
+
+\ProseParagraphBreak
+
+取与 \(N\) 互素的正整数 \(c\)，记 \(\mathcal O_c=\mathbb Z+c\mathcal O_K\)，\(\mathfrak n_c=\mathfrak N\cap\mathcal O_c\)。对 \(p\mid N\)，两序在 \(p\) 处的局部化相同；在 \(N\) 以外，\(\mathfrak n_c\) 的局部化是单位理想。故 \(\mathfrak n_c\) 是可逆理想，且 \(\mathcal O_c/\mathfrak n_c\simeq\mathbb Z/N\mathbb Z\)。这也解释了为什么要在每个分裂素数选定一侧：若同时取 \(\mathfrak p\) 与 \(\bar{\mathfrak p}\) 为因子，所得商满射到 \(\mathcal O_K/p\mathcal O_K\)，其加法群含有两个独立的模 \(p\) 坐标，不可能是循环群的商。
+
+\subsection{由复乘同源得到的 Heegner 点}
+\label{n3:subsec:3202:02}
+
+设 \(I\) 是可逆分式 \(\mathcal O_c\) 理想，记 \(A_I=\mathbb C/I\)。格的包含 \(I\subset\mathfrak n_c^{-1}I\) 诱导同源
+\[
+            A_I\longrightarrow A_{\mathfrak n_c^{-1}I}.
+\]
+其核为 \(C_I=\mathfrak n_c^{-1}I/I\)。在每个 \(p\mid N\) 处，为 \(I\) 选局部基，并把 \(\mathcal O_c\otimes\mathbb Z_p\) 写成两个 \(\mathbb Z_p\) 的乘积。若 \(p^e\Vert N\)，从 \(I\) 换到 \(\mathfrak n_c^{-1}I\) 只把选定一侧的格乘以 \(p^{-e}\)，所以核的 \(p\) 主部分为 \(\mathbb Z/p^e\mathbb Z\)。其余素数无贡献，故 \(C_I\) 循环且阶为 \(N\)。它还可内在地写成 \(A_I[\mathfrak n_c]\)：一个剩余类 \(z+I\) 被 \(\mathfrak n_c\) 中的每个元素消去，正是说 \(\mathfrak n_c z\subset I\)，也就是 \(z\in\mathfrak n_c^{-1}I\)。
+
+\ProseParagraphBreak
+
+据\secref{n3:sec:2001}的模解释，数对 \((A_I,C_I)\) 确定 \(X_0(N)\) 上的一个点。将 \(I\) 乘以 \(K^\times\) 中的元素，两端格同时按同一比例改变，所得点只依赖于 \([I]\)。记它为 \(x_c([I])\)，称为导子 \(c\) 的\term[Heegnerdian]{Heegner 点}[Heegner point]。这里 \(c\) 是复乘序的导子，\(N\) 是循环同源的次数。取 \(I=\mathcal O_c\) 得到 \(x_c\)。对与权二新形式 \(f\) 对应的椭圆曲线 \(E/\mathbb Q\)，取\secref{n3:sec:2005}中经 Jacobi 簇的模参数化 \(\varphi:X_0(N)\to E\)，令 \(\varphi(\infty)=O\)。于是
+\[
+       P_c\coloneqq\varphi(x_c)=\pi\bigl([(x_c)-(\infty)]\bigr),
+       \qquad \pi:J_0(N)\longrightarrow E .
+\]
+\(\varphi\) 与 \(\pi\) 都在 \(\mathbb Q\) 上有定义。若在最优椭圆商之后再作一条有理同源，只需把这里的每个点取其同源像。
+
+\begin{example}\label{n3:exm:heegner-eleven-minus-seven}
+ 取 \(K=\mathbb Q(\sqrt{-7})\)、\(c=1\)、\(N=11\)。令 \(\omega=(1+\sqrt{-7})/2\)，则 \(\mathcal O_K=\mathbb Z[\omega]\)，且 \(\omega^2-\omega+2=0\)。这个方程模十一的两个根为 \(5,7\)。选 \(\mathfrak N=(11,\omega-5)\)。元素 \(\beta=1+2\omega=2+\sqrt{-7}\) 落在 \(\mathfrak N\) 中，范数为十一，故 \(\mathfrak N=(\beta)\)。乘以 \(\beta\) 把目标格 \(\mathfrak N^{-1}\) 识别为 \(\mathcal O_K\)，从而这个模曲线点可由自同源 \([\beta]\) 表示。选另一侧就得到 \([\bar\beta]\)。两个核不同，虽然它们的出发曲线和目标曲线都同构。
+\end{example}
+
+\subsection{环类域上的定义}
+\label{n3:subsec:3202:03}
+
+记 \(H_c\) 为 \(\mathcal O_c\) 的环类域。\cref{n3:thm:cm-ring-reciprocity}已经确定 \(A_I\) 的 \(j\) 不变量的共轭。要查明 \(x_c([I])\) 的定义域，还须确定共轭怎样作用在核 \(C_I\) 上。
+
+\begin{proposition}\label{n3:prop:heegner-artin-action}
+ 点 \(x_c([I])\) 在 \(H_c\) 上有定义，且它在 \(K\) 上的剩余域恰为 \(H_c\)。按算术 Artin 映射的约定，对每个可逆理想 \(\mathfrak a\) 有
+ \[
+  \operatorname{Art}_c([\mathfrak a])\,x_c([I])
+              = x_c([\mathfrak a^{-1}I]).
+ \]
+\end{proposition}
+\begin{proof}
+ 曲线的 \(j\) 不变量是代数数，故可在 \(\overline{\mathbb Q}\) 上选模型；其有限阶挠点和所有自同态也都定义在 \(\overline{\mathbb Q}\) 上。对 \(\sigma\in\operatorname{Gal}(\overline{\mathbb Q}/K)\)，若它在 \(H_c\) 上的限制对应于 \([\mathfrak a]\)，则由复乘主定理，\(A_I^\sigma\) 同构于 \(A_{\mathfrak a^{-1}I}\)。
+
+ 取 \(t\in\mathcal O_c\)。在原曲线原点的切空间上，自同态 \([t]\) 按所定的复嵌入乘以 \(t\)。在共轭曲线上，它的微分乘以 \(\sigma(t)=t\)。特征零下，若两个自同态具有相同的微分，则它们的差若非零便是可分同源，微分不可能为零。因此上述同构把共轭自同态仍识别为 \([t]\)。对子群 \(C_I=A_I[\mathfrak n_c]\)，要同时取所有 \(t\in\mathfrak n_c\) 的作用核。将这些核分别取共轭再相交，便有 \(C_I^\sigma=C_{\mathfrak a^{-1}I}\)，得到所写的作用公式。若 \(\sigma\) 固定 \(H_c\)，它就固定这个模曲线点。反过来，固定数对的 \(\sigma\) 必固定 \(j_I\)，而 \(K(j_I)=H_c\)。这就确定了稳定子及相应的剩余域。
+\end{proof}
+
+模参数化 \(\varphi\) 在 \(\mathbb Q\) 上有定义，所以 \(P_c\in E(H_c)\)，且对每个 \(\sigma\in\operatorname{Gal}(H_c/K)\) 都有 \(\sigma P_c=\varphi(\sigma x_c)\)。若几个共轭模曲线点有同一个像，\(P_c\) 的最小定义域就可能比 \(H_c\) 小。
+
+\subsection{Heegner 点的群迹}
+\label{n3:subsec:3202:04}
+
+对有限 Galois 扩张 \(L/F\) 和 \(Q\in E(L)\)，在椭圆曲线的群运算下取和
+\[
+          \operatorname{Tr}_{L/F}Q
+                 \coloneqq\sum_{\sigma\in\operatorname{Gal}(L/F)}\sigma Q .
+\]
+每个 \(\tau\in\operatorname{Gal}(L/F)\) 只将求和指标重新排列，故所得点属于 \(E(F)\)。若 \(F\subset M\subset L\)，且 \(M/F\) 也为 Galois 扩张，将大群按 \(\operatorname{Gal}(L/M)\) 的陪集分组，即得迹的传递性。对极大序 \(c=1\)，定义
+\begin{equation}\label{n3:eq:heegner-hilbert-trace}
+       P_K=\operatorname{Tr}_{H_1/K}P_1
+          =\sum_{[I]\in\operatorname{Pic}(\mathcal O_K)}
+                          \varphi(x_1([I]))\in E(K).
+\end{equation}
+\symidx{\(P_K\)：Hilbert 类域上的 Heegner 点的群迹}第二个等号用了\cref{n3:prop:heegner-artin-action}，因为求逆置换理想类。换一个出发理想类也只是重排各项。这里取的是群中的和，因而不除以类数；即使各项都能算出，要判定它们的和是否为挠点，还需另外的论证。
+
+\begin{example}\label{n3:exm:heegner-trace-minus-fifteen}
+ 取 \(K=\mathbb Q(\sqrt{-15})\)、\(N=17\)，写 \(\omega=(1+\sqrt{-15})/2\)。其方程 \(X^2-X+4\) 模十七有根 \(6,12\)，故可选 \(\mathfrak N=(17,\omega-6)\)。由\secref{n3:sec:2104}，\(K\) 的类数为二。理想 \(\mathfrak b=(2,\omega)\) 的范数为二，且非主：若它由 \(a+b\omega\) 生成，就有 \(a^2+ab+4b^2=2\)。配方得 \((a+b/2)^2+15b^2/4=2\)，先推出 \(b=0\)，再得 \(a^2=2\)，矛盾。因此式~\eqref{n3:eq:heegner-hilbert-trace}只须将 \(I=\mathcal O_K\) 和 \(I=\mathfrak b\) 所对应的两个像点相加。这两个模曲线点互为 \(H_1/K\) 的非平凡共轭。
+\end{example}
+
+\subsection{级别映射与迹关系}
+\label{n3:subsec:3202:05}
+
+先固定复乘序，只改变模曲线的级别。设 \(N=dM\)，把先前为 \(N\) 选定的素理想按对应指数分开，在 \(\mathcal O_c\) 中写成 \(\mathfrak n_c=\mathfrak d_c\mathfrak m_c\)，两因子的范数分别为 \(d,M\)。在 \(C_I\) 中保留唯一的 \(M\) 阶子群，得到的同源由格 \(I\subset\mathfrak m_c^{-1}I\) 表示。另一种降级方式是先将出发曲线商去唯一的 \(d\) 阶子群，再保留剩下的同源。所得的一对格为
+\[
+           \mathfrak d_c^{-1}I
+                 \ \subset\ \mathfrak m_c^{-1}\mathfrak d_c^{-1}I.
+\]
+两种降级都在 \(X_0(M)\) 上给出同一取向的 Heegner 点，第二种把出发理想类变为 \([\mathfrak d_c^{-1}I]\)。这里不要求 \(d\) 与 \(M\) 互素，因为一个循环群对每个阶数的约数都只有一个相应的子群。
+
+\ProseParagraphBreak
+
+现在固定 \(N\)，比较导子 \(c\) 与 \(c\ell\)。假定 \(D_K<-4\)，使各序的单位群都是 \(\{1,-1\}\)，并取在 \(K\) 中惰性的素数 \(\ell\nmid cND_K\)。改变的是曲线的复乘序，因此需要把 \(x_c\) 的全部循环 \(\ell\) 次商放在一起比较。
+
+\begin{proposition}\label{n3:prop:heegner-inert-trace}
+ 设 \(a_\ell\) 为 \(f\) 的第 \(\ell\) 个 Fourier 系数。在上述条件下，
+ \[
+        \operatorname{Tr}_{H_{c\ell}/H_c}P_{c\ell}=a_\ell P_c .
+ \]
+\end{proposition}
+\begin{proof}
+由\secref{n3:sec:2104}，\(H_c\subset H_{c\ell}\)。\subsecref{n3:subsec:2104:02}的环类群正合列与导子的约化相容。因 \(\ell\nmid c\)，中国剩余定理把模 \(c\ell\) 的单位群和有理整数单位群各拆成模 \(c\) 与模 \(\ell\) 的两项。\(\mathcal O_K^\times=\{\pm1\}\) 的像已在有理整数单位群中，因此取核后由 Artin 映射得到
+\[
+  \operatorname{Gal}(H_{c\ell}/H_c)
+       \simeq (\mathcal O_K/\ell\mathcal O_K)^\times/(\mathbb Z/\ell\mathbb Z)^\times
+       \simeq \mathbb F_{\ell^2}^{\times}/\mathbb F_{\ell}^{\times}.
+\]
+最后一个同构用了 \(\ell\) 惰性。这个群是阶为 \(\ell+1\) 的循环群，次数也与环类数公式~\eqref{n3:eq:cm-ring-class-number}一致。
+
+ 取 \(L=\ell^{-1}\mathcal O_{c\ell}\)。由于 \(\ell\mathcal O_c\subset\mathcal O_{c\ell}\)，格 \(L\) 包含 \(\mathcal O_c\)。又因 \([\mathcal O_c:\ell\mathcal O_c]=\ell^2\) 且 \([\mathcal O_c:\mathcal O_{c\ell}]=\ell\)，所求的指数 \([L:\mathcal O_c]=[\mathcal O_{c\ell}:\ell\mathcal O_c]\) 等于 \(\ell\)。商映射 \(A_{\mathcal O_c}\to\mathbb C/L\) 就给出了 Hecke 对应 \(T_\ell\) 的一项。乘以 \(\ell\) 将其目标格变为 \(\mathcal O_{c\ell}\)，并将原有的 \(N\) 阶子群送到由格 \(\ell\mathfrak n_c^{-1}+\mathcal O_{c\ell}\) 表示的子群。这个格等于 \(\mathfrak n_{c\ell}^{-1}\)：在 \(p\mid N\) 处，\(\ell\) 是单位，两种序相同；在 \(p\nmid N\) 处，\(\mathfrak n_c\) 为单位理想且 \(\ell\mathcal O_c\subset\mathcal O_{c\ell}\)。逐处比较便得等式。故这一项恰为 \(x_{c\ell}\)。
+
+ 除子 \(T_\ell(x_c)\) 在 \(H_c\) 上有定义，次数为 \(\ell+1\)，因为二维 \(\mathbb F_\ell\) 挠点空间有 \(\ell+1\) 条直线。它包含 \(x_{c\ell}\)，故包含该点在 \(H_c\) 上的全部共轭。由\cref{n3:prop:heegner-artin-action}，这些共轭互异，已有 \(\ell+1\) 个，所以每个重数均为一。另一方面，\(T_\ell(\infty)=(\ell+1)(\infty)\)，因为对 \(\ell\nmid N\) 可用上三角矩阵作该 Hecke 对应的陪集代表，它们都固定尖点 \(\infty\)。于是
+ \[
+ T_\ell\bigl([(x_c)-(\infty)]\bigr)
+   =\sum_{\sigma\in\operatorname{Gal}(H_{c\ell}/H_c)}
+                [(\sigma x_{c\ell})-(\infty)] .
+ \]
+ 两边取 \(\pi\) 的像。由\secref{n3:sec:2005}，\(T_\ell\) 在椭圆商上按 \([a_\ell]\) 作用，又因 \(\pi\) 在 \(\mathbb Q\) 上有定义，右边是 \(P_{c\ell}\) 的迹，故得所求等式。
+\end{proof}
+
+回到\cref{n3:exm:heegner-eleven-minus-seven}，Minkowski 界为 \(2\sqrt7/\pi<2\)，从而 \(H_1=K\)。三在 \(K\) 中惰性，因为 \(-7\bmod 3=2\)。所以 \([H_3:K]=4\)。取 \(E=X_0(11)\) 的椭圆曲线模型，按\cref{n3:exm:ordinary-control-eleven}，\(a_3=-1\)。这时导子三的点有四项相对共轭，曲线上的群和为 \(-P_1\)。这里的迹关系使高一层四个点的和可以直接用低一层的点写出。\hyperref[n3:sec:3203]{下一节}将用这种层间等式把辅助域上的点变成满足局部条件的上同调类。

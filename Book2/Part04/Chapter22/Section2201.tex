@@ -1,0 +1,114 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2147 行。
+
+\section{整数样本的概率分布}
+\label{n2:sec:2201}
+
+从 \(1,\ldots,100\) 中等可能地抽一个整数，抽到 \(2\) 的倍数的概率为 \(50/100\)，抽到 \(3\) 的倍数的概率为 \(33/100\)。把上限 \(100\) 换成 \(N\)，只须分别数出 \(2\) 和 \(3\) 的倍数，再除以 \(N\)。当 \(N\) 趋于无穷时，这两个比例分别趋于 \(1/2\) 和 \(1/3\)。若问抽到的整数有多少个不同的素因子，就要把许多整除条件放在一起考察。下面先看怎样估计偏离均值的概率，再讨论偏差落在给定区间内的概率。
+
+\subsection{整数区间上的均匀抽样}
+\label{n2:subsec:2201:01}
+
+固定正整数 \(N\)，在 \([N]=\{1,\ldots,N\}\) 上给每个整数相同的概率 \(1/N\)。一个事件是 \([N]\) 的子集。一个实\term[suijibianliang]{随机变量}[random variable] \(X\) 给每个可能抽到的 \(n\) 指定一个实数 \(X(n)\)。对事件 \(A\subseteq[N]\)，其概率和随机变量的\term[qiwang]{期望}[expectation]分别为
+\[
+ \mathbb P_N(A)\coloneqq\frac{|A|}{N},\qquad
+ \mathbb E_N X\coloneqq\frac1N\sum_{n\le N}X(n).
+\]
+本章在整数上求和时默认 \(n\ge1\)。\(\mathbb E_N\mathbf1_A=\mathbb P_N(A)\)；将几个事件的示性函数相加，再取期望，就能算出每个整数平均满足其中几个条件。这个加法只用到有限和的线性性，允许同一个整数满足几个条件。
+
+\ProseParagraphBreak
+
+同一个取值往往对应许多整数。把总和按 \(X\) 的取值 \(b\) 分组，便有 \(\mathbb E_N X=\sum_b b\,\mathbb P_N(X=b)\)。例如在 \([30]\) 上数不同素因子，可以先统计有零个、一个、两个、三个素因子的整数各占多少，也可以对每个素数统计其倍数，两种求和都得到章首的均值。
+
+\subsection{用方差控制偏差}
+\label{n2:subsec:2201:02}
+
+即使两个随机变量有相同的均值，各自的取值离均值的距离也可能相差很大。为了度量这些距离，对实值 \(X\) 定义\term[fangcha]{方差}[variance]
+\[
+ \operatorname{Var}_N X\coloneqq\mathbb E_N(X-\mathbb E_N X)^2
+             =\mathbb E_N X^2-(\mathbb E_N X)^2.
+\]
+它度量 \(X\) 离均值的平均平方距离。方差的非负平方根称为\term[biaozhuncha]{标准差}[standard deviation]。也可以先选择一个便于计算的中心 \(a\in\mathbb R\)。将 \(X-a\) 写成 \(X-\mathbb E_N X\) 与 \(\mathbb E_N X-a\) 的和，平方后交叉项的平均值为零，因而
+\[
+ \mathbb E_N(X-a)^2=\operatorname{Var}_N X+(\mathbb E_N X-a)^2.
+\]
+所以用一个便于计算的 \(a\) 估计左边，也就控制了方差。
+
+\ProseParagraphBreak
+
+若 \(Y\ge0\) 且 \(t>0\)，逐点比较 \(t\mathbf1_{\{Y\ge t\}}\le Y\)，取平均就得到\term[Markovbudengshi]{Markov 不等式}[Markov's inequality]\footnote{安德烈·马尔可夫（\OriginalName{Андрей Андреевич Марков}，Andrei Andreyevich Markov，1856--1922），俄国数学家，研究了相依随机变量的极限定律。} \(\mathbb P_N(Y\ge t)\le\mathbb E_NY/t\)。将它用于 \(Y=|X-a|^2\)，阈值换为 \(h^2\)，即得
+\begin{equation}\label{n2:eq:2201:chebyshev}
+ \mathbb P_N(|X-a|\ge h)\le\frac{\mathbb E_N|X-a|^2}{h^2}
+ \qquad(h>0).
+\end{equation}
+在 \(a=\mathbb E_N X\) 时，这就是\term[Chebyshevbudengshi]{Chebyshev 不等式}[Chebyshev's inequality]。
+
+\ProseParagraphBreak
+
+设 \(X_N,Y_N\) 都定义在第 \(N\) 个样本上。若每个 \(\eta>0\) 都满足 \(\mathbb P_N(|X_N-Y_N|>\eta)\to0\)，就说差 \(X_N-Y_N\) \term[yigailvshoulian]{依概率收敛}[convergence in probability]到零。例如令 \(X_N(n)=(n\bmod 2)/N\)，则对所有 \(n\) 都有 \(|X_N(n)|\le 1/N\)。也可能有少数取值很大：若 \(X_N(n)=N\mathbf1_{\{n=N\}}\)，则对每个固定阈值 \(\eta>0\)，充分大的 \(N\) 下越过该阈值的概率只有 \(1/N\)，但 \(\mathbb E_N X_N=1\)。所以从依概率收敛推到期望收敛，还要控制少数大值的贡献。
+
+\subsection{正态极限的矩判据}
+\label{n2:subsec:2201:03}
+
+若关心的是一个区间中落入了多少观测值，可以直接考察\term[fenbuhanshu]{分布函数}[distribution function] \(F_N(t)=\mathbb P_N(X_N\le t)\)。例如落在 \((a,b]\) 内的概率就是 \(F_N(b)-F_N(a)\)。下文也用一般的概率空间，把概率和期望简记为 \(\mathbb P,\mathbb E\)。给定一个分布函数 \(F\)，若在 \(F\) 的每个连续点 \(t\) 都有 \(F_N(t)\to F(t)\)，就称 \(X_N\) \term[yifenbushoulian]{依分布收敛}[convergence in distribution]到分布 \(F\)。本章将遇到的极限是\term[biaozhunzhengtaifenbu]{标准正态分布}[standard normal distribution]，它的密度 \(\phi\) 和分布函数 \(\Phi\) 为
+\[
+ \phi(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2},\qquad
+ \Phi(t)=\int_{-\infty}^{t}\phi(x)\,\mathrm dx .
+\]
+\symidx{\(\Phi\)：标准正态分布函数}
+\chapref{n2:ch:02}的\cref{n2:lem:fourier-gaussian}在频率为零时给出 \(\int_{\mathbb R}\phi(x)\,\mathrm dx=1\)。服从这一分布的变量 \(Z\) 落在任一区间内的概率，就是 \(\phi\) 在该区间上的积分。对非负整数 \(j\)，随机变量 \(X\) 的第 \(j\) 阶\term[ju]{矩}[moment]与第 \(j\) 阶绝对矩分别是 \(\mathbb E X^j\) 和 \(\mathbb E|X|^j\)（这里假定后者有限）。例如对 \(Z\)，按密度取加权积分就得到 \(m_j=\mathbb E Z^j=\int_{\mathbb R}x^j\phi(x)\,\mathrm dx\)。由对称性，奇数阶矩全为零。由 \(\phi'(x)=-x\phi(x)\) 分部积分，高斯衰减使边界项为零，于是对 \(j\ge2\) 有 \(m_j=(j-1)m_{j-2}\)。从 \(m_0=1\) 得
+\[
+ m_{2r}=\frac{(2r)!}{2^r r!},\qquad m_{2r+1}=0 \qquad (r\ge0).
+\]
+要判断一列变量是否趋于这个分布，可以比较它们的各阶矩。下面证明，只要每个固定阶的矩都趋于刚算出的正态矩，分布函数也会趋于 \(\Phi\)。
+
+\begin{theorem}\label{n2:thm:2201:normal-moments}
+ 设 \(X_N\) 是实随机变量，各阶绝对矩均有限。若对每个固定整数 \(j\ge1\)，都有 \(\mathbb E X_N^j\to m_j\)，其中 \(m_j\) 是标准正态分布的第 \(j\) 阶矩，则对每个 \(a\in\mathbb R\)，都有 \(\mathbb P(X_N\le a)\to\Phi(a)\)。
+\end{theorem}
+\begin{proof}
+ 固定 \(t\in\mathbb R\) 和正整数 \(r\)，先考察\term[tezhenghanshu]{特征函数}[characteristic function] \(\psi_N(t)=\mathbb E e^{itX_N}\)。对每个实数 \(v\)，把 \(e^{iv}\) 展开到 \(2r-1\) 次，积分余项的绝对值至多为 \(|v|^{2r}/(2r)!\)，因为各阶导数的绝对值都是 \(1\)。分别取 \(v=tX_N\) 和 \(v=tZ\) 后求期望。有限个多项式项的期望之差趋于零，两个余项满足
+ \[
+ \limsup_{N\to\infty}|\psi_N(t)-\mathbb E e^{itZ}|
+   \le \frac{2|t|^{2r}m_{2r}}{(2r)!}
+   =\frac{2}{r!}\left(\frac{t^2}{2}\right)^r .
+ \]
+右端对每个固定的 \(t\) 都趋于零，故令 \(r\to\infty\) 得到 \(\psi_N(t)\to e^{-t^2/2}\)，这里计算 \(\mathbb E e^{itZ}\) 用的是\cref{n2:lem:fourier-gaussian}，取维数为 \(1\)、高斯函数的参数为 \(1/(2\pi)\)、频率为 \(-t/(2\pi)\)。
+
+要从特征函数回到区间概率，可以先给 \(X_N\) 加上一点正态扰动。取一个与 \(X_N\) 独立的标准正态变量 \(Z'\)，固定 \(\sigma>0\)，考察 \(X_N+\sigma Z'\)。这里独立指 \(X_N,Z'\) 分别落入指定的可测集合的联合概率等于两个概率的乘积。当 \(X_N\) 取值 \(x\) 时，加上 \(\sigma Z'\) 就把 \(\sigma Z'\) 的密度平移到以 \(x\) 为中心的位置。按 \(X_N\) 的分布对这些平移后的密度取平均，得到和的密度
+ \[
+ g_{N,\sigma}(u)=\mathbb E\frac1\sigma\phi\!\left(\frac{u-X_N}{\sigma}\right)
+ =\frac{1}{2\pi}\int_{\mathbb R} e^{-itu}\psi_N(t)e^{-\sigma^2t^2/2}\,\mathrm dt .
+ \]
+ 等号使用高斯函数的反演公式。因 \(|e^{itX_N}|=1\)，积分与期望可按绝对可积性交换。将极限特征函数 \(e^{-t^2/2}\) 代入，得到方差为 \(1+\sigma^2\)、均值为零的正态密度。两种密度之差的绝对值至多为
+ \[
+ \frac1{2\pi}\int_{\mathbb R}
+     |\psi_N(t)-e^{-t^2/2}|e^{-\sigma^2t^2/2}\,\mathrm dt .
+ \]
+ 支配收敛说明这个界趋于零，而且它与 \(u\) 无关。于是有界区间内的概率收敛。为处理无界区间，注意 \(\mathbb E X_N^2\to1\)。由独立性有
+ \(\mathbb E(X_N+\sigma Z')^2=\mathbb E X_N^2+\sigma^2\)。
+ 因此当 \(N\) 充分大时，扰动后的分布与极限分布的二阶矩都不超过 \(2+\sigma^2\)。在式~\eqref{n2:eq:2201:chebyshev} 中取中心为零，可知 \(g_{N,\sigma}\) 和极限密度在 \([-R,R]\) 以外的积分均为 \(O_\sigma(R^{-2})\)。对 \([-R,a]\) 上的概率先令 \(N\to\infty\)，再令 \(R\to\infty\)，便得
+ \(\mathbb P(X_N+\sigma Z'\le a)\to\Phi(a/\sqrt{1+\sigma^2})\)。
+
+ 最后去掉扰动。取 \(h>0\)。在 \(|\sigma Z'|\le h\) 时，若 \(X_N+\sigma Z'\le a-h\)，必有 \(X_N\le a\)；反过来，若 \(X_N\le a\)，则 \(X_N+\sigma Z'\le a+h\)。例外事件的概率至多为 \(\sigma^2/h^2\)。取 \(h=\sqrt{\sigma}\)，先令 \(N\to\infty\)，再令 \(\sigma\downarrow0\)。上下两界中的正态分布函数值都趋于 \(\Phi(a)\)，误差也趋于零。
+\end{proof}
+
+\begin{lemma}\label{n2:lem:2201:perturbation}
+ 设 \(X_N,Y_N\) 定义在同一概率空间上（该空间可随 \(N\) 改变）。若 \(X_N\) 依分布收敛到一个连续分布函数 \(F\)，且 \(Y_N-X_N\) 依概率趋于零，则对每个实数 \(a\)，\(\mathbb P(Y_N\le a)\to F(a)\)。
+\end{lemma}
+\begin{proof}
+ 固定 \(h>0\)，令 \(q_N=\mathbb P(|Y_N-X_N|>h)\)。在其余样本上，\(X_N\le a-h\) 蕴含 \(Y_N\le a\)，而 \(Y_N\le a\) 蕴含 \(X_N\le a+h\)。所以
+ \[
+ \mathbb P(X_N\le a-h)-q_N\le\mathbb P(Y_N\le a)
+            \le\mathbb P(X_N\le a+h)+q_N .
+ \]
+ 先用 \(q_N\to0\) 取上下极限，再用 \(F\) 的连续性令 \(h\downarrow0\)，两端都趋于 \(F(a)\)。
+\end{proof}
+
+\subsection{整除事件的独立模型}
+\label{n2:subsec:2201:04}
+
+两个事件 \(A,B\) \term[duli]{独立}[independence]，是指 \(\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B)\)。若有多个事件，要求每个有限子族的交集概率都等于相应概率的乘积。从 \([6]\) 中选数时，被 \(2\) 整除和被 \(3\) 整除这两个事件独立：交集只有 \(6\)，而 \(1/6=(1/2)(1/3)\)。若改从 \([5]\) 中选数，两个事件的概率分别为 \(2/5\) 和 \(1/5\)，交集却为空。
+
+\ProseParagraphBreak
+
+只取 \(0,1\) 两个值的随机变量称为\term[Bernoullisuijibianliang]{Bernoulli 随机变量}[Bernoulli random variable]，取 \(1\) 的概率是它的参数。另做一个抽样试验，给有限多个素数 \(p\) 各配上一个参数为 \(1/p\) 的 Bernoulli 变量 \(B_p\)。规定每组取值的概率等于各坐标取相应值的概率之积。把这些乘积相加，各坐标上的概率和都是 \(1\)，总和也就等于 \(1\)。这样得到的变量相互独立。这个模型中 \(B_2=B_3=1\) 的概率为 \(1/6\)，从 \([5]\) 中实际抽样时，两种整除条件同时成立的概率却为零。固定一组素数时，各种整除模式的实际概率与模型相差多少？

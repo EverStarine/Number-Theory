@@ -1,0 +1,156 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 8.6 Birch–Swinnerton-Dyer 猜想
+% 纲要位置：数论计划纲要.md，第 3140 行。
+
+\section{Birch--Swinnerton-Dyer 猜想}
+\label{n3:sec:0806}
+
+前几节求出了同余数曲线 \(y^2=x^3-25x\) 的有理点群的秩。在好素数 \(p\) 处，还可以数约化曲线的点，比较点数和 \(p+1\)。这个差决定一个局部因子。将所有好素数的因子与坏素数处按约化类型给出的因子相乘，便得到 \(L(E,s)\)。
+
+\ProseParagraphBreak
+
+这个乘积在 \(\operatorname{Re}s>3/2\) 时绝对收敛。BSD 猜想所关心的 \(s=1\) 不在这个半平面内。把 \(L(E,s)\) 延拓到这一点以后，函数值是否为零？若为零，它是几重零点？猜想用有理点群的秩回答这个问题，还用调节子等算术量预言 Taylor 展开中第一个非零项的系数。
+
+% 纲要位置：数论计划纲要.md，第 3142 行。
+% 纲要条目：由好坏位置局部因子构造 \(L(E,s)\)
+\subsection{Euler 乘积}
+\label{n3:subsec:0806:01}
+
+设 \(E/\mathbb Q\) 是椭圆曲线，\(N=\prod_p p^{f_p}\) 是它的导子，\(f_p\) 是\secref{n3:sec:0606}中的局部导子指数。由\cref{n3:prop:local-elliptic-euler}，局部多项式可写为
+\[
+ P_p(T)=
+ \begin{cases}
+  1-a_pT+pT^2,\quad a_p=p+1-\#\widetilde E(\mathbb F_p), & \text{好约化},\\
+  1-T, & \text{分裂乘法约化},\\
+  1+T, & \text{非分裂乘法约化},\\
+  1,   & \text{加法约化}.
+ \end{cases}
+\]
+定义 \(E\) 的\term[HasseWeilLhanshu]{Hasse--Weil \(L\) 函数}[Hasse--Weil \(L\)-function]为
+\begin{equation}\label{n3:eq:elliptic-global-l}
+   L(E,s)=\prod_p P_p(p^{-s})^{-1}=\sum_{n\ge1}\frac{a_n}{n^s}
+   \qquad(\operatorname{Re}s>3/2).
+\end{equation}
+事实上，在好素数处将 \(P_p(T)\) 分解成 \((1-\alpha_pT)(1-\beta_pT)\)，由\cref{n3:thm:elliptic-hasse}，有 \(|\alpha_p|=|\beta_p|=\sqrt p\)。若 \(\sigma=\operatorname{Re}s>3/2\)，则 \(\sum_p p^{1/2-\sigma}<\infty\)。将各个 \(P_p(T)\) 的倒数展开为幂级数，取 \(T=p^{-s}\)。在好素数处，把两个几何级数逐项取绝对值再求和，相乘所得的上界为
+\[
+  \prod_{p\ \text{好约化}}(1-p^{1/2-\sigma})^{-2}<\infty.
+\]
+有限多个坏素数处的级数也都绝对收敛。因此可以把各个级数相乘，按正整数 \(n\) 合并同类项，所得 Dirichlet 级数绝对收敛。式~\eqref{n3:eq:elliptic-global-l}中的 \(a_n\) 就是这样得到的系数。
+
+% 纲要位置：数论计划纲要.md，第 3143 行。
+% 纲要条目：\(\mathbb Q\) 上模性提供的解析性质：明确的后续输入
+\subsection{模性与函数方程}
+\label{n3:subsec:0806:02}
+
+有理数域上的模性定理给出了所需的延拓。对导子为 \(N\) 的椭圆曲线 \(E/\mathbb Q\)，存在权二、层 \(N\)、平凡特征的归一化尖点新形式 \(f(z)=\sum_{n\ge1}a_n e^{2\pi inz}\)，它在每个素数处的 Euler 因子都等于曲线的 Euler 因子。因此在绝对收敛区有 \(L(E,s)=L(f,s)\)。所用的模性定理见 \cite[第~V~章第~5~节，第~209--210~页]{Milne2021EllipticCurves}；\secref{n3:sec:2701}将讨论半稳定模性提升。
+
+\ProseParagraphBreak
+
+由第二卷第~26.1.4~小节的 Mellin 延拓定理，取权 \(k=2\)，得到 \(L(E,s)\) 及其完成函数的整延拓。由于 \(f\) 的系数来自曲线的 Euler 因子，均为实数，故 \(f^c=f\)。按第二卷第~26.2.1~小节，\(f|_2W_N=\eta_f f^c=\eta_f f\)。矩阵 \(W_N^2=-NI\) 在权二下作用为恒等，故 \(\eta_f=\pm1\)。令 \(w_E=i^2\eta_f=-\eta_f\)，Fricke 函数方程便写成
+\begin{equation}\label{n3:eq:elliptic-completed-l}
+ \Lambda(E,s)=N^{s/2}(2\pi)^{-s}\Gamma(s)L(E,s),\qquad
+ \Lambda(E,s)=w_E\Lambda(E,2-s),\quad w_E\in\{1,-1\}.
+\end{equation}
+完成函数中的 Gamma 因子来自 \(f\) 在虚轴上的 Mellin 积分。把积分在 \(y=1/\sqrt N\) 处分开后，用 Fricke 对合将靠近 \(y=0\) 的一段改写成在 \(y\ge 1/\sqrt N\) 上的积分。两段都可用尖点处的指数衰减估计。函数方程中的符号 \(w_E\) 称为曲线的根数。
+
+% 纲要位置：数论计划纲要.md，第 3144 行。
+% 纲要条目：解析秩与 Mordell–Weil 秩
+\subsection{解析秩}
+\label{n3:subsec:0806:03}
+
+设 \(r_{\mathrm{an}}=\operatorname{ord}_{s=1}L(E,s)\)，即 \(L(E,s)\) 在 \(1\) 处 Taylor 展开的第一个非零项的次数，称为 \(E\) 的\term[jiexizhi]{解析秩}[analytic rank]。这里次数可以为零，因为中心值可以非零；次数总是有限，因为 \(L(E,s)\) 在绝对收敛区不是零函数。完成因子在 \(s=1\) 解析且不为零，所以 \(L(E,s)\) 与 \(\Lambda(E,s)\) 在此有同一消失阶。比较 \(\Lambda(E,1+t)=w_E\Lambda(E,1-t)\) 两边最低次项的系数，得到
+\[
+ w_E=(-1)^{r_{\mathrm{an}}}.
+\]
+例如根数为 \(-1\) 时，中心值必为零，要判定它是否为单零点，还须判定一阶导数是否非零。另一方面，由\cref{n3:thm:mordell-weil}，\(E(\mathbb Q)\) 有限生成，其自由部分的秩就是算术秩 \(r=\operatorname{rank}E(\mathbb Q)\)。独立点给出秩的下界，下降给出上界。两者相等时就能确定算术秩，本章的同余数曲线便是一个例子。
+
+% 纲要位置：数论计划纲要.md，第 3145 行。
+% 纲要条目：首项公式的归一化
+\subsection{首项公式的归一化}
+\label{n3:subsec:0806:04}
+
+要比较中心点的第一个非零系数，还须固定实周期与调节子的归一化。在有理数域上可以选取一个整 Weierstrass 方程，使它在每个素数处都最小。先取系数分母的公倍数 \(d>0\)，将 \(x,y\) 分别换成 \(d^2x,d^3y\) 作新坐标，得到一个整方程。若它在素数 \(p\) 处还不最小，由\cref{n3:prop:local-minimality-test}，可取 \(r,s,t\in\mathbb Z_p\)，使判据中的五个 \(A_i\) 都被 \(p^i\) 整除。各 \(A_i\) 都是 \(r,s,t\) 的整系数多项式，且 \(i\le6\)。因此把 \(r,s,t\) 分别换成模 \(p^6\) 同余的整数后，仍有 \(p^i\mid A_i\)。取 \(u=p\)，新系数 \(A_i/p^i\) 都是整数，判别式除以了 \(p^{12}\)。判别式的绝对值是正整数，不能一直减小，故有限步后就得到整体最小方程。
+
+\ProseParagraphBreak
+
+取这样的方程，令 \(\omega_E=\mathrm dx/(2y+a_1x+a_3)\)，称为\term[Neronweifen]{Néron 微分}[Néron differential]。令 \(Y=2y+a_1x+a_3\)，再平移 \(x\) 消去三次式中的二次项，便得到\secref{n3:sec:0602}中的方程和微分 \(\mathrm dx/Y\)，所以 \(\omega_E\) 对平移不变。两个整体最小方程之间的坐标变换
+\[
+ x=u^2x'+r,\qquad y=u^3y'+su^2x'+t
+\]
+在每个素数处都满足 \(v_p(u)=0\)，故 \(u=\pm1\)。因 \(2y+a_1x+a_3=u^3(2y'+a'_1x'+a'_3)\)，有 \(\omega_E=u^{-1}\omega'_E\)。这说明另选整体最小方程只会改变微分的符号。取绝对值积分得到\term[shizhouqi]{实周期}[real period]
+\[
+  \Omega_E=\int_{E(\mathbb R)}|\omega_E|.
+\]
+若实点群有两个连通分支，用非恒等分支上的任一点作平移，就把恒等分支移到另一个分支，且保持微分不变，所以全体实点上的积分是恒等分支上积分的两倍。各有限位置采用局部 Tamagawa 数 \(c_p=[E(\mathbb Q_p):E_0(\mathbb Q_p)]\)，其中 \(E_0\) 是在最小方程上约化到光滑点的子群。好位置有 \(c_p=1\)。
+
+\ProseParagraphBreak
+
+自由部分取一组整基的提升 \(P_1,\ldots,P_r\)。依\cref{n3:thm:mw-regulator}，矩阵 \((\langle P_i,P_j\rangle)\) 的行列式是 \(R_{\widehat h}(E/\mathbb Q)\)。BSD 公式所用的配对是
+\[
+  \widehat h(P+Q)-\widehat h(P)-\widehat h(Q)=2\langle P,Q\rangle .
+\]
+这是因为本书以横坐标高度的倍点极限的一半为 \(\widehat h\)，并在极化时再除以二。因而 BSD 公式用的调节子为 \(2^rR_{\widehat h}(E/\mathbb Q)\)。秩为零时，空矩阵的行列式约定为一。高度归一化之间的换算见 \cite[第~3.4~节，第~71--72~页]{Cremona1997Algorithms}。
+
+% 纲要位置：数论计划纲要.md，第 3146 行。
+% 纲要条目：消失阶与首项公式
+\subsection{消失阶与首项公式}
+\label{n3:subsec:0806:05}
+
+记 \(T=E(\mathbb Q)_{\mathrm{tors}}\)，并沿用\secref{n3:sec:0801}的局部化核 \(\operatorname{Sha}(E/\mathbb Q)\)。\term[BirchSwinnertonDyer-caixiang]{Birch--Swinnerton-Dyer 猜想}[Birch and Swinnerton-Dyer conjecture]\footnote{布赖恩·约翰·伯奇（Bryan John Birch，1931 年生）与彼得·斯温纳顿-戴尔（Henry Peter Francis Swinnerton-Dyer，1927--2018）通过椭圆曲线在有限域上的点数计算研究有理点的秩。}有以下两项断言。
+\begin{conjecture}[Birch--Swinnerton-Dyer]\label{n3:conj:bsd-rational}
+ 对椭圆曲线 \(E/\mathbb Q\)，中心点 \(s=1\) 的消失阶等于 \(r=\operatorname{rank}E(\mathbb Q)\)。群 \(\operatorname{Sha}(E/\mathbb Q)\) 有限，且在上述周期与高度的约定下，
+ \begin{equation}\label{n3:eq:bsd-leading-coefficient}
+  \frac{L^{(r)}(E,1)}{r!}
+  =\frac{\Omega_E\,2^rR_{\widehat h}(E/\mathbb Q)\,
+          \#\operatorname{Sha}(E/\mathbb Q)}{(\#T)^2}\prod_{p\mid N}c_p .
+ \end{equation}
+\end{conjecture}
+公式左端直接取 \(L(E,s)\) 的 Taylor 系数。若计算中得到的却是 \(\Lambda(E,s)\) 的首项系数，要除以完成因子在 \(s=1\) 的值 \(\sqrt N/(2\pi)\) 才能代入。右端的调节子按自由部分的整基计算。如果所取的 \(r\) 个独立点在自由商中只生成指数为 \(d\) 的子群，就须先将由它们算出的 Gram 行列式除以 \(d^2\)。\secref{n3:sec:0804}的饱和检验正是用来确定这个指数的。可与 \cite[第~IV~章猜想~10.5、注~10.6(b)]{Milne2021EllipticCurves}的指数写法对照。
+
+% 纲要位置：数论计划纲要.md，第 3147 行。
+% 纲要条目：已证算术数据、猜想联系与数值证据的分工
+\subsection{一条椭圆曲线的中心值计算}
+\label{n3:subsec:0806:06}
+
+\begin{example}\label{n3:exm:bsd-conductor-32}
+ 取 \(E:y^2=x^3-x\)。由\cref{n3:exm:congruent-one-points,n3:exm:elliptic-wild-two}，其有理点群恰有四个元素，导子为 \(32\)，且 \(c_2=2\)。实三次式有三个实根，含无穷远点的分支由 \(x\ge1\) 的上下两支组成。在这两支分别积分 \(|\mathrm dx/(2y)|\)，再计入另一个等长分支，得到
+ \[
+  \Omega_E=2\int_1^\infty\frac{\mathrm dx}{\sqrt{x^3-x}}
+  =\int_0^1 t^{-3/4}(1-t)^{-1/2}\,\mathrm dt
+  =B(1/4,1/2).
+ \]
+ 中间取了 \(t=x^{-2}\)，末项是 Euler 的 beta 积分。因此首项公式中，除 \(\#\operatorname{Sha}\) 之外的因子乘起来是 \(\Omega_E/8\)，约为 \(0.655514388573\)。
+
+ 为了独立计算中心值，先确定层 \(32\) 的 Fricke 本征值。由第二卷第~26.4.1~小节，新形式 \(f\) 给出 \(X_0(32)\) 上的非零全纯微分 \(f(z)\,\mathrm dz\)。我们来证明它张成全部全纯微分所成的空间。按第二卷第~24.2.4~小节的亏格公式，需要计数椭圆点和尖点。在椭圆点处，有效稳定子有非平凡元，可在 \(\Gamma_0(32)\) 中取一个迹为 \(0\) 或 \(\pm1\) 的代表矩阵，记其左上角元素为 \(a\)。迹为 \(0\) 时，由行列式模四得 \(a^2\equiv-1\pmod4\)，无解。迹为 \(\pm1\) 时，行列式模二要求两个对角元都为奇数，迹却是奇数，也无解。
+ 
+ 记 \(\Gamma=\mathrm{SL}_2(\mathbb Z)\)。商 \(\Gamma_0(32)\backslash\Gamma\) 的各类由矩阵底行模 \(32\) 的射影类描述，也就是把相差一个模 \(32\) 单位倍数的底行归为一类。底行至少有一个奇数，故可把这个分量归一为 \(1\)，而含 \(1\) 的底行总能补成 \(\Gamma\) 中的矩阵。尖点对应右乘平移矩阵 \(T=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\) 的循环。底行类可取 \((1,d)\) 三十二个，以及 \((c,1)\) 十六个（\(c\) 为偶数）。右乘 \(T\) 时，前一组构成一个循环；后一组中，右乘 \(T^j\) 得 \((c,1+jc)\)。将第二个坐标归一成 \(1\)，第一个坐标仍为 \(c\) 当且仅当 \(jc^2\equiv0\pmod{32}\)。所以循环长度为 \(32/\gcd(c^2,32)\)。其中八个 \(c\) 被二整除而不被四整除，四个被四整除而不被八整除，其余四个被八整除。因而尖点数为 \(1+8/8+4/2+4=8\)，亏格为 \(1+48/12-8/2=1\)。
+ 
+ 因此 \(f(z)\,\mathrm dz\) 张成一维的全纯微分空间，而且处处非零，因为它的零除子次数为 \(2g-2=0\)。Fricke 对合 \(z\mapsto-1/(32z)\) 固定 \(z_0=i/\sqrt{32}\)。由于没有椭圆点，在 \(z_0\) 附近可用 \(z\) 作局部坐标。对合在 \(z_0\) 处的导数为 \(1/(32z_0^2)=-1\)，故在全纯微分空间上按 \(-1\) 作用。于是 \(\eta_f=-1\)，\(w_E=1\)。
+
+ 在 \(y=1/\sqrt{32}\) 处分开 \(L(E,1)=2\pi\int_0^\infty f(iy)\,\mathrm dy\)。权二变换公式和 Fricke 本征值给出 \(f(-1/(32z))=-32z^2 f(z)\)。代入 \(z=iy\)，便有 \(f(i/(32y))=32y^2f(iy)\)。在下半段令 \(y=1/(32t)\)，这个因子恰与变量替换的 Jacobian 抵消，故积分的两段相等。令 \(u=\exp(-2\pi/\sqrt{32})\)。由下文的系数估计 \(|a_n|\le2n\)，有 \(\sum_{n\ge1}|a_n|u^n/n\le2\sum_{n\ge1}u^n<\infty\)，故可将上半段逐项积分，得到
+ \[
+    L(E,1)=2\sum_{n\ge1}\frac{a_n}{n}u^n .
+ \]
+ 对 \(n\le24\)，由 Euler 乘积计算非零系数。素数 \(2\) 处因子为一；在奇素数处，由 \(a_p=-\sum_{x\bmod p}(\frac{x^3-x}{p})\) 数得 \(a_5=-2,\ a_{13}=6,\ a_{17}=2\)，而 \(a_3,a_7,a_{11},a_{19},a_{23}\) 均为零。后五个素数均模四余三，配对 \(x,-x\) 即可看出其和为零。再由 \(a_9=a_3^2-3=-3\) 及互素时的乘法性，截断和就是
+ \[
+  2\left(u-\frac{2u^5}{5}-\frac{3u^9}{9}
+     +\frac{6u^{13}}{13}+\frac{2u^{17}}{17}\right).
+ \]
+ 在好素数处将两个几何级数相乘，可知 \(|a_{p^j}|\le(j+1)p^{j/2}\)。偶数下标的系数均为零，故由乘法性，\(|a_n|\le d(n)\sqrt n\le2n\)，最后一步把约数与互补约数配对。因此截断误差至多为 \(4u^{25}/(1-u)\)。用 \(\pi>3.1415\) 和 \(\sqrt{32}<5.657\) 得 \(2\pi/\sqrt{32}>1.1104\)，指数级数在 \(1.1104\) 的前七项之和大于 \(2000/659\)。故 \(u<659/2000\)，代入即得尾项小于 \(5.3\cdot10^{-12}\)。由于 \(u<1/3\) 且 \(a_1=1\)，从同一个系数界便能严格判定中心值的符号：
+ \[
+    \frac{L(E,1)}2\ \ge\ u-2\sum_{n\ge2}u^n
+       =\frac{u(1-3u)}{1-u}>0 .
+ \]
+ 所以本例的解析秩也为零。截断和约为 \(0.6555143885731\)，这是有限和的近似值。计入尾项误差后，可将中心值与猜想右端取 \(\#\operatorname{Sha}=1\) 时的 \(\Omega_E/8\approx0.655514388573\) 作数值比较。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3148 行。
+% 纲要条目：两种秩的比较
+\subsection{两种秩的比较}
+\label{n3:subsec:0806:07}
+
+上例中，Fermat 递降证明有理点群的秩为零，Mellin 积分和带余项的有限和则证明中心值非零，因此两种秩都为零。数值计算还显示，中心值与假定 \(\#\operatorname{Sha}=1\) 后算出的值很接近。要证明首项公式，须建立等式并确定整个 \(\operatorname{Sha}\)，包括下降尚未涉及的挠层。
+
+\ProseParagraphBreak
+
+对一般的 \(E/\mathbb Q\)，模性提供解析延拓和函数方程，下降提供有理点群的秩界。\chapref{n3:ch:32}将讨论解析秩至多为一时的结果，特别是怎样用中心导数研究有理点的高度。若底域换成数域，有限位置仍可逐个用剩余域上的约化定义 Euler 因子，首项公式还须计入实、复位置和底域判别式对周期因子的影响。

@@ -1,0 +1,119 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 27.3 Fermat 大定理的模证明
+
+\section{Fermat 大定理的模证明}
+\label{n3:sec:2703}
+
+\hyperref[n3:sec:2702]{上一节}算出了假想解的 Frey 曲线在哪些素数处有乘法约化，也确定了其中哪些分歧留在 \(E[p]\) 上。半稳定模性定理给出层为曲线导子的权二新形式。Ribet 的\term[jiangcengdingli]{降层定理}[level-lowering theorem]允许我们保持同一个剩余表示，改用层更低的形式。\footnote{肯尼斯·艾伦·里贝特（Kenneth Alan Ribet，1948 年生），美国数学家，证明了从椭圆曲线的模性推导 Fermat 大定理所需的降层定理。}为了把这一步用于 Fermat 方程，先将任意指数化为三、四或不小于五的素数。只有最后一类要用 Frey 曲线。
+
+\subsection{指数约化与三次递降}
+\label{n3:subsec:2703:01}
+
+若 \(n=dm\)，将正整数解 \(x^n+y^n=z^n\) 中的三个底数分别取 \(m\) 次幂，就得到指数 \(d\) 的解 \((x^m,y^m,z^m)\)。每个大于二的整数或者有奇素因子，或者是四的倍数。因此只需分别排除指数四、三以及素数 \(p\ge5\)。第一卷第~3.4.2~小节的四次递降定理已证明 \(x^4+y^4=z^2\) 没有正整数解；因为指数四的解会给出 \(x^4+y^4=(z^2)^2\)，所以指数四也已排除。
+
+\begin{proposition}\label{n3:prop:fermat-cubic-descent}
+ 方程 \(x^3+y^3=z^3\) 没有正整数解。
+\end{proposition}
+\begin{proof}
+ 假设有解。先将三个底数除以它们的最大公因数。若某个素数还整除其中两个底数，方程表明它也整除第三个，故约去公因数后三个底数两两互素。模九的非零立方剩余只有 \(1,-1\)，三个这样的数相加不可能是九的倍数。把方程写成 \(x^3+y^3+(-z)^3=0\)，可知恰有一个底数被三整除。将该项移到右边，再把方程记作 \(x^3+y^3=z^3\)。这次允许底数为负，并有 \(3\mid z\)。
+
+ 在 Eisenstein 整数环 \(R=\mathbb Z[\omega]\) 中，选方程 \(\omega^2+\omega+1=0\) 的一个根 \(\omega\)，置 \(\lambda=1-\omega\)。由第一卷第~8.1.3~小节的带余除法和单位计算，\(R\) 是唯一分解整环，其单位是 \(\pm1,\pm\omega,\pm\omega^2\)。又有 \(\lambda^2=-3\omega\) 和 \(R/(\lambda)=\mathbb F_3\)。任意两个互素的有理整数在 \(R\) 中仍互素，因为它们的整数线性组合可以等于一。为使递降后的方程仍属同一类，允许右端带有单位因子，考虑
+ \[
+    x^3+y^3=u z^3,\qquad u\in R^\times,\qquad \lambda\mid z ,
+ \]
+ 其中 \(x,y,z\in R\) 非零且两两互素。原来的整数解满足这些条件，因为 \(\lambda\mid3\) 且 \(3\mid z\)。对任一这样的解，\(v_\lambda(z)\) 都是正整数。选取其中使 \(k=v_\lambda(z)\) 最小的一组。
+
+ 令 \(F_j=x+\omega^j y\)（\(j=0,1,2\)），则 \(F_0F_1F_2=u z^3\)。乘积被 \(\lambda\) 整除，而三个因子模 \(\lambda\) 都等于 \(x+y\)，所以三个因子都被 \(\lambda\) 整除。因 \(\lambda\nmid y\)，任意两个因子之差 \((\omega^i-\omega^j)y\) 的 \(\lambda\) 进赋值恰为一。因此 \(F_j/\lambda\) 在 \(\mathbb F_3\) 中两两不同，恰有一个为零。把 \(y\) 乘以适当的三次单位根，只会轮换三个因子；可设 \(F_0\) 被 \(\lambda^2\) 整除。比较乘积两边的赋值便得
+ \[
+    v_\lambda(F_1)=v_\lambda(F_2)=1,\qquad
+    v_\lambda(F_0)=3k-2\ge2 .
+ \]
+ 特别地，\(k\ge2\)。若与 \(\lambda\) 不相伴的素元 \(\pi\) 同时整除 \(F_i,F_j\)（\(i\ne j\)），由于 \(\omega^i-\omega^j\) 是 \(\lambda\) 的相伴元，\(\pi\) 必须整除 \(y\)，继而整除 \(x\)，与互素性矛盾。故除 \(\lambda\) 的相伴元外，\(F_0F_1F_2\) 的每个素因子只出现在一个 \(F_j\) 中。由于乘积等于 \(uz^3\)，这些素因子的指数都是三的倍数。由唯一分解可写
+ \[
+   F_0=u_0\lambda^{3k-2}r_0^3,\qquad
+   F_1=u_1\lambda r_1^3,\qquad F_2=u_2\lambda r_2^3 ,
+ \]
+ 其中 \(u_j\) 为单位，\(r_j\) 两两互素，且均与 \(\lambda\) 互素。
+
+ 将上式代入恒等式 \(F_0+\omega F_1+\omega^2 F_2=0\)，再除以 \(\omega u_1\lambda\)，得到
+ \[
+   r_1^3+e r_2^3=e'(\lambda^{k-1}r_0)^3,\qquad e,e'\in R^\times .
+ \]
+ 若 \(\lambda\nmid r\)，则 \(r=\pm1+\lambda t\)。展开立方，用 \(\lambda^2\mid3\)，得 \(r^3\equiv\pm1\bmod{\lambda^3}\)。上式右端被 \(\lambda^3\) 整除，故 \(e\equiv\pm1\bmod{\lambda^3}\)。六个单位中只有 \(\pm1\) 满足此条件，因为 \(\omega-1,\omega^2-1\) 的赋值都等于一，而 \(\omega,\omega^2\) 与 \(-1\) 模 \(\lambda\) 已不同。把 \(e=\pm1\) 吸收到 \(r_2\) 的符号中，便得到同一类方程的新解。由于 \(r_0,r_1,r_2\) 两两互素，且 \(\lambda\) 不整除 \(r_1,r_2\)，三个新底数仍两两互素。而 \(v_\lambda(\lambda^{k-1}r_0)=k-1>0\)，与 \(k\) 的最小性矛盾。
+\end{proof}
+
+\subsection{Frey 曲线的模性}
+\label{n3:subsec:2703:02}
+
+以下令 \(p\ge5\) 为素数。从指数 \(p\) 的假想解出发，按\secref{n3:sec:2702}的约定交换三项并调整符号，得到两两互素的非零整数 \(a,b,c\)，满足 \(a^p+b^p+c^p=0\)、\(2\mid b\) 和 \(a\equiv-1\bmod4\)。相应的 Frey 曲线为
+\[
+      E:\quad y^2=x(x-a^p)(x+b^p).
+\]
+由\cref{n3:prop:frey-minimal-discriminant}，曲线在整除 \(abc\) 的素数处有乘法约化，在其余素数处有好约化。因此 \(E\) 处处半稳定，其导子 \(N_E=\prod_{\ell\mid abc}\ell\) 是无平方偶数。
+
+\ProseParagraphBreak
+
+将\cref{n3:thm:semistable-elliptic-modularity}用于 \(E\)，便有层 \(N_E\)、权二、特征平凡的归一化新形式 \(f\)，其 \(p\) 进表示同构于 \(E\) 的有理 Tate 模上的表示。层恰为导子，以及由任一素数处的模性得到全部素数处的对应，见\cite[作者稿命题~3.20~及其证明、定理~3.48]{DarmonDiamondTaylor1995Fermat}。因此，无论证明曲线的模性时用到哪个辅助素数，现在都可以回到方程中的指数 \(p\)。按\secref{n3:sec:2301}在稳定格上模 \(p\) 约化，所得半单化与 \(E[p]\) 的半单化同构。由\cref{n3:thm:frey-residual-data}，\(E[p]\) 上的表示 \(\bar\rho\) 绝对不可约，故半单化就是 \(\bar\rho\) 本身。Weil 配对给出 \(\det\bar\rho=\bar\chi_p\)，其中 \(\bar\chi_p\) 是模 \(p\) 分圆特征；复共轭的行列式是 \(-1\)，所以这是奇表示。
+
+\subsection{Ribet 降层定理}
+\label{n3:subsec:2703:03}
+
+以下沿用 Ribet 对层的约定。若一个模 \(p\) 表示在扩大剩余域后，同构于某个层整除 \(M\)、权二、特征平凡的新形式的剩余表示，就称该表示具有层 \(M\)。设该表示取值于有限域 \(k\)。在 \(q\ne p\) 处，所需的局部条件是不分歧。在 \(q=p\) 处，要求有有限平坦的 \(k\)-向量空间概形作模型，即有限平坦交换群概形上带有 \(k\) 的标量作用，其几何泛纤维点群作为 \(k[G_p]\)-模给出原表示。
+
+\begin{theorem}[Ribet 降层定理]\label{n3:thm:ribet-level-lowering}
+ 设 \(p\) 是奇素数，\(\bar\rho\) 是 \(G_{\mathbb Q}\) 的一个连续绝对不可约二维模 \(p\) 表示，系数域 \(k\) 由其迹生成，且 \(\bar\rho\) 具有层 \(M\)。设素数 \(q\) 恰好一次整除 \(M\)，且 \(\bar\rho\) 满足上段在 \(q\) 处的局部条件。若 \(q\not\equiv1\bmod p\) 或 \(p\nmid M\)，则 \(\bar\rho\) 具有层 \(M/q\)。
+\end{theorem}
+
+此处引用\cite[第~431--432~页，定理~1.1]{Ribet1990ModularRepresentations}。在原定理中，两种局部条件统一表述为在 \(q\) 处有有限平坦模型。若 \(q\ne p\)，因 \(p\) 在 \(\mathbb Z_q\) 中可逆，被 \(p\) 消去的有限平坦群概形是有限平展群概形；这就等价于泛纤维的 Galois 作用在惯性群上平凡。对本章的 \(E[p]\)，系数域是 \(\mathbb F_p\)。在已经构造的有限平坦群概形上，乘 \(p\) 在泛纤维为零，由平坦性在整模型上也为零，故整数倍作用给出所需的 \(\mathbb F_p\)-标量作用。
+
+\ProseParagraphBreak
+
+现在从 \(M=N_E\) 开始降层。若 \(p\mid N_E\)，先取 \(q=p\)。由\cref{n3:thm:frey-residual-data}，\(\bar\rho\) 在 \(p\) 处有限平坦。因 \(p\not\equiv1\bmod p\) 且 \(N_E\) 无平方因子，定理允许将层除以 \(p\)，仍得到权二的形式。若 \(p\nmid N_E\)，则从一开始层已与 \(p\) 互素。此后对剩余的每个奇素因子 \(q\)，前节的导子计算说明 \(\bar\rho\) 在 \(q\) 处不分歧。每一步都有 \(p\nmid M\)，于是即使 \(q\equiv1\bmod p\)，仍可以把 \(q\) 从层中除去。这也解释了先处理 \(p\) 的次序，见\cite[推论~1.2~的证明]{Ribet1990ModularRepresentations}。
+
+\ProseParagraphBreak
+
+二处的情形不同。前节算出的素于 \(p\) 的 Artin 导子是二，故 \(\bar\rho\) 在二处仍分歧；层一的形式所给的模 \(p\) 表示在二处不分歧。至此所得的新形式 \(g\) 恰有层二。其权为二，特征平凡；事实上模二的单位群只有一个元素。在 \(p\) 上方选取合适的素理想后，\(g\) 的剩余表示同构于 \(\bar\rho\)。
+
+\subsection{层二模曲线的亏格}
+\label{n3:subsec:2703:04}
+
+要检验这样的 \(g\) 是否存在，先计算紧模曲线 \(X_0(2)\) 的亏格。按第二卷第~24.2.5~小节的亏格算例，用矩阵模二的底行来标记陪集。三个可能的底行为 \((0,1),(1,0),(1,1)\)。因此 \(X_0(2)\to X(1)\) 的次数为三。记
+\[
+ S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+右乘 \(S\) 将底行 \((u,v)\) 变成 \((v,-u)\)，右乘 \(T\) 则变成 \((u,u+v)\)。因此模二时，\(S\) 交换 \((0,1)\) 与 \((1,0)\)，\(T\) 固定 \((0,1)\) 并交换其余两个底行。先乘 \(S\) 再乘 \(T\)，就得到 \(ST\) 的三循环 \((0,1)\mapsto(1,1)\mapsto(1,0)\mapsto(0,1)\)。阶二椭圆点上方因而有一个二重分歧点，阶三椭圆点上方有一个三重分歧点，尖点上方两个点的宽度分别为一和二。其他点的稳定子平凡，没有分歧。由 \(X(1)\) 的亏格为零和 Riemann--Hurwitz 公式，
+\[
+   2g(X_0(2))-2=3(-2)+(2-1)+(3-1)+(2-1)=-2 .
+\]
+于是 \(X_0(2)\) 的亏格为零。
+
+\subsection{权二尖点形式与全纯微分}
+\label{n3:subsec:2703:05}
+
+权二在这里有直接的几何含义。对 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma_0(2)\)，有 \(d(\gamma z)=(cz+d)^{-2}dz\)，故权二变换律恰好说明 \(g(z)\,dz\) 在群作用下不变。在阶 \(e\) 的椭圆点附近取圆盘坐标 \(u\)，使稳定子的生成元将 \(u\) 变为 \(\zeta_e u\)。局部展开中的 \(u^mdu\) 只有在 \(e\mid m+1\) 时才不变，写 \(m=e j-1\)（\(j\ge1\)）并令 \(v=u^e\)，便有 \(u^mdu=v^{j-1}dv/e\)，所以这项微分能降到商圆盘上。在宽度为 \(h\) 的尖点，取 \(A\in\mathrm{SL}_2(\mathbb Z)\) 把无穷远送到该尖点，以 \(w=A^{-1}z\) 为坐标。权二变换把 \(g(z)\,dz\) 写为 \((g|_2A)(w)\,dw\)，再令 \(q_h=\exp(2\pi i w/h)\)。在此坐标中，微分写成
+\[
+    \frac{h}{2\pi i}\left(\sum_{n\ge0} b_n q_h^n\right)\frac{dq_h}{q_h} .
+\]
+故它在尖点全纯当且仅当该尖点的常数项 \(b_0\) 为零。反过来，把紧模曲线上的全纯微分拉回上半平面，写成 \(g(z)\,dz\)，由同一计算得到权二变换律和每个尖点的消失条件。因此
+\[
+    S_2(\Gamma_0(2))\simeq H^0(X_0(2),\Omega^1),\qquad
+    \dim_{\mathbb C} S_2(\Gamma_0(2))=g(X_0(2))=0 .
+\]
+降层所得的 \(g\) 是归一化尖本征形式，其首个 Fourier 系数等于一，而这个空间只含零形式。
+
+\begin{example}
+ 同样的计算在层十一有不同结果。陪集由 \(\mathbb P^1(\mathbb F_{11})\) 的十二条直线标记。右乘 \(S\) 或 \(ST\) 都没有不动直线：前者的特征多项式是 \(X^2+1\)，后者的是 \(X^2-X+1\)，而 \(\mathbb F_{11}^\times\) 的阶为十，其中没有阶四或阶六的元。右乘 \(T\) 固定一条直线，其余十一条构成一个循环。因此三处分歧对 Riemann--Hurwitz 公式的贡献分别为六、八、十，得 \(2g-2=-24+6+8+10=0\)。故 \(S_2(\Gamma_0(11))\) 是一维空间。Fermat 方程的矛盾依赖于二处的具体导子和由此确定的层。
+\end{example}
+
+\subsection{Fermat 大定理}
+\label{n3:subsec:2703:06}
+
+\begin{theorem}[Fermat 大定理]\label{n3:thm:fermat-last}\termidx[Fermatdadingli]{Fermat 大定理}\foreignidx{Fermat's Last Theorem}
+ 对每个整数 \(n>2\)，方程 \(x^n+y^n=z^n\) 都没有正整数解。
+\end{theorem}
+\begin{proof}
+ 假设有解。由指数约化、第一卷第~3.4.2~小节的四次递降定理和\cref{n3:prop:fermat-cubic-descent}，只剩某个素数指数 \(p\ge5\) 的情形。由相应的本原解构造 Frey 曲线 \(E\)。由\cref{n3:prop:frey-minimal-discriminant,n3:thm:semistable-elliptic-modularity}，\(E\) 处处半稳定，因而对应于层 \(N_E\) 的权二新形式。将新形式的表示模 \(p\) 约化，得到 \(E[p]\) 上的 Galois 表示。\cref{n3:thm:frey-residual-data}给出了它的绝对不可约性、在 \(p\) 处的有限平坦性以及素于 \(p\) 的导子二。逐次应用\cref{n3:thm:ribet-level-lowering}，这一表示便来自层二、权二的归一化尖本征形式。但上述亏格计算已证明 \(S_2(\Gamma_0(2))=0\)，矛盾。
+\end{proof}
+
+在这段论证中，曲线的半稳定模性先给出特征零的新形式。降层前后的两个新形式在 \(p\) 处约化后给出同构的 Galois 表示，原曲线在特征零中的导子仍为 \(N_E\)。正是模 \(p\) 后奇素数处惯性作用的变化，使层二模曲线的亏格能用来断定原方程无解。整条推导也见\cite[作者稿第~104~页]{DarmonDiamondTaylor1995Fermat}。

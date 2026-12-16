@@ -1,0 +1,93 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 8.2 非主特征的 \(L(1,\chi)\) 非零性
+% 纲要位置：数论计划纲要.md，第 1616 行。
+
+\section{非主特征的 \texorpdfstring{\(L(1,\chi)\)}{\detokenize{L(1,}\NumberTheoryPdfChi{}\detokenize{)}} 非零性}
+\label{n2:sec:0802}
+
+为了给指定剩余类中的素数计数，\hyperref[n2:sec:0803]{下一节}要把各个 \(L(s,\chi)\) 的对数按特征相加。主特征 \(\chi_0\) 对应的 \(L(s,\chi_0)\) 在 \(s=1\) 有单极点，因而它的对数会发散。若非主特征的 \(L\) 函数在这里有零点，它的对数也会发散，就有可能改变主项。这里先证明对每个非主特征 \(\chi\) 都有 \(L(1,\chi)\ne0\)。
+
+\ProseParagraphBreak
+
+固定模数 \(q\)，把所有模 \(q\) 的特征 \(L\) 函数相乘。下文将从 Euler 乘积证明，这个乘积在实轴 \(\sigma>1\) 上至少为 \(1\)。若一个非实特征的 \(L\) 函数在 \(1\) 处为零，共轭特征的 \(L\) 函数也在那里为零。两者的乘积至少有二阶零点，而 \(L(s,\chi_0)\) 只有一阶极点，其余因子又都全纯，故整个乘积趋于零，与下界矛盾。实非主特征 \(\chi\) 与自身共轭。若 \(L(s,\chi)\) 在 \(1\) 处只有一阶零点，这一个零点恰好抵消 \(L(s,\chi_0)\) 的单极点，便要另找办法。为此，把 \(L(s,\chi)\) 与 \(\zeta\) 相乘，再检查所得 Dirichlet 级数的收敛范围。
+
+% 纲要位置：数论计划纲要.md，第 1618 行。
+\subsection{\texorpdfstring{\(L\)}{L} 函数乘积的非负系数}
+\label{n2:subsec:0802:01}
+
+写 \(h=\varphi(q)\)，并将模 \(q\) 的所有特征看作单位群 \(U_q\) 的特征，在非单位上补零。对 \(\Re s>1\)，置
+\[
+ H_q(s)=\prod_{\chi\in\widehat U_q}L(s,\chi).
+\]
+若 \(p\nmid q\)，记 \(f_p\) 为 \(p\) 在 \(U_q\) 中的阶。由特征正交关系，\(\sum_{\chi}\chi(p)^j\) 在 \(f_p\mid j\) 时等于 \(h\)，其余情形等于零。故当 \(|T|<1\) 时，
+\[
+ \sum_{j\ge1}\frac{T^j}{j}\sum_\chi\chi(p)^j
+ =\frac{h}{f_p}\sum_{r\ge1}\frac{T^{rf_p}}r .
+\]
+由 \(-\log(1-z)=\sum_{j\ge1}z^j/j\)，左边是各个 \((1-\chi(p)T)^{-1}\) 的对数之和。两边取指数，再令 \(T=p^{-s}\)。素数 \(p\mid q\) 处每个局部因子都是 \(1\)，于是
+\begin{equation}\label{n2:eq:character-product-local-orders}
+ H_q(s)=\prod_{p\nmid q}(1-p^{-f_p s})^{-h/f_p}.
+\end{equation}
+这里的乘积在 \(\Re s>1\) 绝对收敛。因为 \(f_p\mid h\)，每个因子展开后系数都非负，常数项为 \(1\)。特别地，对每个实数 \(\sigma>1\) 有 \(H_q(\sigma)\ge1\)。
+
+\begin{example}\label{n2:exm:character-product-seven}
+ 取模 \(7\) 的特征，看看素数 \(2\) 处的因子相乘后，最先留下的是 \(2\) 的哪一次幂。模 \(7\) 的单位群阶为 \(h=6\)，而 \(2,2^2,2^3\) 依次同余于 \(2,4,1\)，所以 \(f_2=3\)。代入式\eqref{n2:eq:character-product-local-orders}，局部因子为 \((1-2^{-3s})^{-2}\)。其中 \(2^{-s}\) 和 \(2^{-2s}\) 的系数都为零，\(2^{-3s}\) 的系数为 \(2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1619 行。
+\subsection{非实特征的共轭配对}
+\label{n2:subsec:0802:02}
+
+设 \(\chi\ne\overline\chi\)。在实轴 \(\sigma>1\) 上逐项取共轭，就有 \(L(\sigma,\overline\chi)=\overline{L(\sigma,\chi)}\)。两个非主特征的函数都在 \(1\) 处全纯（\cref{n2:prop:dirichlet-nonprincipal-tail}），故令 \(\sigma\downarrow1\) 后等式仍成立。若 \(L(1,\chi)=0\)，则 \(L(1,\bar\chi)=0\)，所以这两个因子各给出至少一阶零点。余下的因子中只有主特征的 \(L\) 函数有极点，由式\eqref{n2:eq:principal-l-residue}知它是单极点。这样 \(H_q(\sigma)=O_q(\sigma-1)\)，与 \(H_q(\sigma)\ge1\) 矛盾。
+
+% 纲要位置：数论计划纲要.md，第 1620 行。
+\subsection{实非主特征的 \texorpdfstring{\(L(1,\chi)\)}{\detokenize{L(1,}\NumberTheoryPdfChi{}\detokenize{)}} 正性}
+\label{n2:subsec:0802:03}
+
+\begin{theorem}\label{n2:thm:dirichlet-nonvanishing-one}
+ 设 \(q\ge1\)，\(\chi\) 是模 \(q\) 的非主 Dirichlet 特征。则 \(L(1,\chi)\ne0\)。若 \(\chi\) 为实特征，则 \(L(1,\chi)>0\)。
+\end{theorem}
+\begin{proof}
+ 非实特征的情形已经由共轭配对得到。现在设 \(\chi\) 为实非主特征。在 \(\Re s>1\) 有
+ \[
+    \zeta(s)L(s,\chi)=\sum_{n\ge1}a(n)n^{-s},
+    \qquad a(n)=\sum_{d\mid n}\chi(d).
+ \]
+ 函数 \(a\) 是常值函数 \(\mathbf1\) 与 \(\chi\) 的 Dirichlet 卷积，因而是乘法函数，且 \(a(p^k)=\sum_{j=0}^k\chi(p)^j\)，其中首项取 \(1\)。在 \(\chi(p)=0,1\) 时，此和分别为 \(1,k+1\)。在 \(\chi(p)=-1\) 时，偶数 \(k\) 给出 \(1\)，奇数 \(k\) 给出 \(0\)。所以 \(a(n)\ge0\)，且对每个 \(m\ge1\) 都有 \(a(m^2)\ge1\)。
+
+ 上述级数在实点 \(s=1/2\) 发散，因为仅平方项的和就大于等于 \(\sum_{m\ge1}1/m\)。另一方面，级数在 \(\Re s>1\) 绝对收敛，其收敛横坐标 \(\sigma_c\) 因此属于 \([1/2,1]\)。若 \(L(1,\chi)=0\)，这个零点便抵消 \(\zeta\) 在 \(1\) 处的单极点。由\cref{n2:thm:zeta-meromorphic,n2:prop:dirichlet-nonprincipal-tail}，乘积在整个 \(\Re s>0\) 全纯。它在 \(\Re s>1\) 等于原级数，由恒等定理在 \(\Re s>\sigma_c\) 也等于级数之和，因而给出在实点 \(\sigma_c\) 的全纯延拓。这与非负系数级数的\cref{n2:thm:landau-dirichlet}矛盾。
+
+ 实轴 \(\sigma>1\) 上，\(L(\sigma,\chi)\) 的 Euler 乘积绝对收敛且每个因子都为正。令 \(\sigma\downarrow1\)，由连续性有 \(L(1,\chi)\ge0\)，结合刚证的非零性即得严格正性。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1621 行。
+\subsection{诱导特征的 \texorpdfstring{\(L(1,\chi)\)}{\detokenize{L(1,}\NumberTheoryPdfChi{}\detokenize{)}}}
+\label{n2:subsec:0802:04}
+
+设 \(\chi\) 由导子为 \(f\mid q\) 的本原非主特征 \(\chi^*\) 诱导。由式\eqref{n2:eq:induced-l-bad-factors}，在 \(s=1\) 有
+\begin{equation}\label{n2:eq:progression-induced-at-one}
+ L(1,\chi)=L(1,\chi^*)\prod_{\substack{p\mid q\\p\nmid f}}
+                  \left(1-\frac{\chi^*(p)}p\right).
+\end{equation}
+因 \(|\chi^*(p)/p|<1\)，每个因子都非零。因此也可先对本原特征证明非零性，再对每个整除 \(q\) 而不整除 \(f\) 的素数 \(p\)，乘上原 Euler 因子的倒数 \(1-\chi^*(p)/p\)。无论 \(p\) 在 \(q\) 中出现几次，这个 Euler 因子都只删去一次。
+
+\begin{example}\label{n2:exm:chi-three-mod-twenty-one}
+ 令 \(\chi_3\) 为模 \(3\) 的非主特征，并将它诱导到模 \(21\)。因 \(7\equiv1\pmod3\)，新因子是 \(1-1/7\)。由\cref{n2:exm:dirichlet-three-at-one}，所得特征在 \(1\) 处的 \(L\) 值为
+ \[
+     \left(1-\frac17\right)\frac{\pi}{3\sqrt3}
+       =\frac{2\pi}{7\sqrt3}.
+ \]
+ 再把模数换成 \(3\cdot7^2\)，此值保持不变，因为被删去的仍是同一个素数 \(7\) 的 Euler 因子。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1622 行。
+% 纲要条目：有限特征族上的 \(\lvert L(1,\chi)\rvert\) 下界
+% 编写要求：区分逐个特征的非零性与关于导子的一致下界。
+\subsection{有限特征族上的 \texorpdfstring{\(\lvert L(1,\chi)\rvert\)}{\detokenize{|L(1,}\NumberTheoryPdfChi{}\detokenize{)|}} 下界}
+\label{n2:subsec:0802:05}
+
+固定模数 \(q\) 后，若 \(\varphi(q)>1\)，就可以在有限多个非主特征的 \(|L(1,\chi)|\) 中取最小值，所得下界为正。若只看导子不超过 \(Q\) 的本原非主特征，只要这族非空，也可以这样取一个依赖于 \(Q\) 的正下界。若允许扩大诱导模数，即使固定本原特征，式\eqref{n2:eq:progression-induced-at-one}中的有限乘积也会变化。\cref{n2:ex:progression-induced-small-real-values}将构造一族导子全为 \(4\) 的诱导特征，使其 \(L(1,\chi)\) 趋于零。
+
+\ProseParagraphBreak
+
+\hyperref[n2:sec:0803]{下一节}只需要固定模数 \(q\)。对每个非主特征，\(L(1,\chi)\ne0\) 保证在 \(1\) 附近可以取一个全纯对数，因此沿实轴趋于 \(1\) 时，这些对数都保持有界。

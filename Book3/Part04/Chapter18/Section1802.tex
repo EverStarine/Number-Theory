@@ -1,0 +1,124 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 18.2 局部密度与整体常数
+
+\section{局部密度与整体常数}
+\label{n3:sec:1802}
+
+\hyperref[n3:sec:1801]{上一节}在整个方框内数本原坐标。现在要数高度至多为 \(B\) 的既约分数 \(a/b\)，其中 \(b>0\)。若要求 \(0<a/b<1\)，就只需考虑三角形 \(0<a<b\le B\) 内的点。若再要求 \([a:b]\) 模四约化为 \([1:1]\)，就只留下 \((1,1)\) 和 \((3,3)\) 两个模四向量类。三角形的面积和剩余类所占的比例，怎样共同决定点数的主项？
+
+\ProseParagraphBreak
+
+对满足方程的点也可以分别测量实解和各个素数处的解。不过实方程 \(F=0\) 本身常占不到正体积。为使实处和素数处的计算都能进行，可以先数允许少许误差的解，再除以误差范围的大小。
+
+\subsection{方程的局部密度}
+\label{n3:subsec:1802:01}
+
+设 \(F\in\mathbb Z[x_1,\ldots,x_m]\) 是非零多项式。实超曲面 \(F=0\) 在光滑点附近的 \(m\) 维体积是零。为了测量方程附近的解，在实数域取薄层 \(\lvert F\rvert\le\varepsilon\)。给定可测集 \(D\subseteq\mathbb R^m\)，其\term[jubumidu]{局部密度}[local density]在实位置取为
+\[
+   \delta_\infty(F;D)=\lim_{\varepsilon\downarrow0}
+       \frac{\operatorname{vol}\{\boldsymbol x\in D:
+                      \lvert F(\boldsymbol x)\rvert\le\varepsilon\}}
+            {2\varepsilon},
+\]
+这里的体积是标准 Lebesgue 体积，以下只在极限存在时使用这种写法。例如在 \(\partial F/\partial x_m\ne0\) 处取充分小的坐标邻域。若用支集紧含在邻域内的连续权 \(w\) 代替区域的示性函数，可换坐标
+\((x_1,\ldots,x_m)\mapsto(x_1,\ldots,x_{m-1},u=F(\boldsymbol x))\)。
+变换后的积分在第 \(m\) 个方向上是对 \(-\varepsilon\le u\le\varepsilon\) 取平均。将连续函数 \(w/\lvert\partial F/\partial x_m\rvert\) 在 \(u=0\) 处关于其余 \(m-1\) 个坐标积分，便得到上述极限。
+
+\ProseParagraphBreak
+
+在素数 \(p\) 处，令 \(\mathbb Z_p^m\) 的加法 Haar 测度为一，记满足 \(F(\boldsymbol x)\equiv0\pmod{p^k}\) 的模 \(p^k\) 向量数为 \(M_k\)。每个同余类占体积 \(p^{-km}\)，所以所有满足同余式的向量共占体积 \(p^{-km}M_k\)。允许的函数值在 \(p^k\mathbb Z_p\) 中，其体积为 \(p^{-k}\)。用前一个体积除以后一个体积，再令 \(k\) 趋于无穷。若极限存在，就得到归一化密度
+\[
+           \delta_p(F)=\lim_{k\to\infty}p^{-k(m-1)}M_k .
+\]
+也可限定在若干同余类中，只数落入这些同余类的解。对 \(r\) 个方程同时施加模 \(p^k\) 条件，目标中小邻域的体积为 \(p^{-kr}\)，归一化分母相应变为 \(p^{k(m-r)}\)。
+
+\begin{example}\label{n3:ex:local-density-normalization}
+ 取 \(F(x,y)=y-x^2\) 和 \(D=[-1,1]\times[-2,2]\)。当 \(0<\varepsilon<1\) 时，任一固定的 \(x\in[-1,1]\) 对应的 \(y\) 区间长 \(2\varepsilon\)，故 \(\delta_\infty(F;D)=2\)。对每个 \(x\bmod p^k\)，有且只有一个 \(y\equiv x^2\pmod{p^k}\)，故每个 \(\delta_p(F)=1\)。
+
+ 把方程乘以非零整数 \(a\)。实薄层的厚度参数变为 \(\varepsilon/\lvert a\rvert\)，实密度因而除以 \(\lvert a\rvert\)。在 \(p\) 处记 \(s=v_p(a)\)，则对 \(k>s\)，新同余式只要求旧同余式成立到模 \(p^{k-s}\)。每个模 \(p^{k-s}\) 的旧解有 \(p^{2s}\) 个模 \(p^k\) 的提升，但归一化分母也由 \(p^{k-s}\) 增为 \(p^k\)。两者合起来使密度乘上 \(p^s\)。由于 \(\prod_p p^{v_p(a)}=\lvert a\rvert\)，实处和有限处的变化恰好抵消。
+\end{example}
+
+\subsection{本原坐标的局部因子}
+\label{n3:subsec:1802:02}
+
+整数向量 \(\boldsymbol x\) 是本原的，当且仅当对每个 \(p\) 都有 \(\boldsymbol x\notin p\mathbb Z_p^m\)。这次只需测量一个开闭集，直接用 \(\mathbb Z_p^m\) 中的体积即可，所得因子是 \(1-p^{-m}\)。对有限多个 \(p\)，中国剩余定理使这些体积相乘。下面的估计说明，对本原条件还可以取遍所有素数。
+
+\begin{theorem}\label{n3:thm:primitive-local-densities}
+ 设 \(m\ge2\)，\(D\subseteq[-1,1]^m\) 的边界是 Lebesgue 零测集。固定正整数 \(q\)，取 \(A\subseteq(\mathbb Z/q\mathbb Z)^m\)，其中每个向量在每个 \(p\mid q\) 处至少有一个单位坐标。记 \(V(B)\) 为落在 \(BD\) 中、模 \(q\) 属于 \(A\) 的本原整数向量数。则
+ \[
+    \lim_{B\to\infty}\frac{V(B)}{B^m}
+       =\operatorname{vol}(D)\frac{\#A}{q^m}
+                         \prod_{p\nmid q}(1-p^{-m}) .
+ \]
+\end{theorem}
+\begin{proof}
+ 先只对 \(p\le L,\ p\nmid q\) 施加本原条件，仍排除零向量。取 \(M=q\prod_{p\le L,\,p\nmid q}p\)。模 \(M\) 的可取剩余类所占的比例为
+ \[
+            \frac{\#A}{q^m}\prod_{\substack{p\le L\\p\nmid q}}(1-p^{-m}),
+ \]
+ 因为每个新增素数模 \(p\) 只删去零向量。固定其中一个剩余类，由对应网格的 Riemann 和，格点数除以 \(B^m\) 趋于 \(\operatorname{vol}(D)/M^m\)。这里网格边长为 \(M/B\)，边界的零测性使取样点的选择不影响极限。加总这些剩余类就得固定 \(L\) 的极限。
+
+ 剩下须排除的每个非零向量，都有一个 \(p>L\) 整除全部坐标。因至少有一个非零坐标的绝对值不超过 \(B\)，必有 \(p\le B\)。对每个这样的 \(p\)，在整个 \([-B,B]^m\) 中，坐标全为 \(p\) 的倍数的向量至多有 \((2\lfloor B/p\rfloor+1)^m\le(3B/p)^m\) 个。因此，尚须排除的向量数除以 \(B^m\) 后至多为 \(3^m\sum_{n>L}n^{-m}\)。这个上界与 \(B\) 无关，先令 \(B\to\infty\)，再令 \(L\to\infty\)，误差便趋于零。因 \(m>1\)，各 \(-\log(1-p^{-m})\) 之和收敛，所以右端的无限乘积为正。
+\end{proof}
+
+在模 \(p^e\) 的射影空间中，还要把本原向量按单位倍数合并。一个坐标为单位，使得固定该向量的单位只有一。故每个射影点恰有 \(\varphi(p^e)\) 个向量代表，其在全部本原剩余向量中所占的比例为
+\[
+          \frac{\varphi(p^e)}{p^{em}(1-p^{-m})}.
+\]
+与此不同，在 \(\mathbb Q\) 上用整数本原向量表示射影点，每个点只有正负两个代表。因此实区域及全部同余条件若同时容许整体变号，向量数还应除以二；若已经用符号条件选定唯一代表，就可直接计数。
+
+\begin{example}\label{n3:ex:farey-prescribed-reduction}
+ 计数 \(0<a/b<1\) 中 \(b>0\)、\(\gcd(a,b)=1\)、高度不超过 \(B\)，且 \([a:b]\) 在模四的射影直线上约化为 \([1:1]\) 的分数。实区域为 \(0<x<y\le1\)，面积 \(1/2\)。射影条件容许模四的 \((1,1)\) 和 \((3,3)\)，占全部向量的 \(2/16\)。奇素数处的乘积为 \(\zeta(2)^{-1}/(1-2^{-2})\)。因 \(b>0\) 已选定代表，所求点数除以 \(B^2\) 的极限为 \(1/(12\zeta(2))\)。若去掉模四条件，极限为 \(1/(2\zeta(2))\)，因此该区间的分数中恰有渐近比例 \(1/6\) 满足所给约化条件。
+\end{example}
+
+\subsection{光滑同余解的提升}
+\label{n3:subsec:1802:03}
+
+\begin{proposition}\label{n3:prop:smooth-congruence-density}
+ 设 \(F_1,\ldots,F_r\in\mathbb Z_p[x_1,\ldots,x_m]\)，\(1\le r\le m\)。若 \(\boldsymbol a\in\mathbb F_p^m\) 是这组方程的公共零点，且 Jacobian 矩阵在 \(\boldsymbol a\) 处的秩为 \(r\)，则对每个整数 \(k\ge1\)，模 \(p^k\) 的解中，约化到 \(\boldsymbol a\) 的恰有 \(p^{(k-1)(m-r)}\) 个。它们对归一化密度的贡献恰为 \(p^{-(m-r)}\)。
+\end{proposition}
+\begin{proof}
+ 设 \(j\ge1\)，固定一个约化到 \(\boldsymbol a\) 的模 \(p^j\) 解，取整数代表 \(\boldsymbol u\)。它的所有模 \(p^{j+1}\) 的提升都可唯一写成 \(\boldsymbol u+p^j\boldsymbol t\)，其中 \(\boldsymbol t\in\mathbb F_p^m\)。同时展开各式并除以 \(p^j\)，需要且只需解
+ \[
+     \left(\frac{\partial F_i}{\partial x_h}(\boldsymbol a)\right)_{i,h}
+                 \boldsymbol t\equiv
+         -p^{-j}(F_1(\boldsymbol u),\ldots,F_r(\boldsymbol u))^{\mathsf T}
+                     \pmod p .
+ \]
+ 左边为满秩线性映射，故每个右端都有 \(p^{m-r}\) 个解。这一数目与所取的解代表无关。初始模 \(p\) 的点只有一个，迭代 \(k-1\) 次即得所述数目。除以 \(p^{k(m-r)}\) 后便得到这个剩余类的贡献。
+\end{proof}
+
+若模 \(p\) 的所有解都满足上述满秩条件，整个密度便等于模 \(p\) 的解数除以 \(p^{m-r}\)。遇到奇异剩余类时，即使其中有 \(p\) 进解，每一层的提升数也须另算。
+
+\subsection{Châtelet 曲面的正局部密度}
+\label{n3:subsec:1802:04}
+
+\begin{example}[Iskovskikh 曲面]\label{n3:ex:chatelet-positive-densities}
+ 在\cref{n3:eq:iskovskikh-surface}的仿射曲面
+ \(y^2+z^2=(x^2-2)(3-x^2)\) 上，每个位置都能找到一块具有正密度的局部解。实处可取 \(x=3/2,\ y=\sqrt3/4,\ z=0\)。取 \(F=y^2+z^2-(x^2-2)(3-x^2)\)，在这个点有 \(\partial F/\partial y=\sqrt3/2\)。在 \((x,z)=(3/2,0)\) 附近取充分小的闭矩形，并在正半轴上取 \(\sqrt3/4\) 附近的一个小区间来限制 \(y\)，使每个 \((x,z)\) 都恰好对应一个正根，且根不在区间端点。此时\subsecref{n3:subsec:1802:01}的实密度就是在这块区域上积分 \(1/|2y|\)，因而为正。
+
+在 \(p=3\) 处取 \(x=1,\ z=0,\ y\equiv1\pmod3\)。此时右端为 \(-2\)，而 \(2y\) 是单位。在其余奇素数处取 \(x=0\)，右端为单位 \(-6\)。若模 \(p\) 存在 \(i\) 满足 \(i^2=-1\)，可取 \(y=(-6+1)/2,\ z=(-6-1)/(2i)\)；否则 \(y^2+z^2\) 就是 \(\mathbb F_{p^2}\) 到 \(\mathbb F_p\) 的范数，任意非零值都取得到，见\secref{n3:sec:1404}。因右端不为零，\(y,z\) 至少有一个坐标非零，故每个奇素数处都找到一个满秩的剩余类。它对归一化密度的贡献为 \(p^{-2}\)。
+
+ 模二时三个偏导数都为零。改取 \(x\equiv0\pmod4\)、\(y\) 为奇数，则 \((x^2-2)(3-x^2)-y^2\equiv1\pmod8\)。对每个 \(k\ge3\)，任一模八余一的整数在模 \(2^k\) 意义下都有四个平方根。事实上由二进平方判据它有平方根，平方根的个数等于平方映射的核的大小；若奇数 \(u\) 满足 \(u^2\equiv1\pmod{2^k}\)，则 \(u-1,u+1\) 中有一个恰被二整除，另一个须被 \(2^{k-1}\) 整除。这恰给出四个类。对所选范围内模 \(2^k\) 的每个 \((x,y)\) 因而有四个 \(z\)，总共 \(2^{k-2}2^{k-1}\cdot4\) 个解。除以 \(2^{2k}\)，得到 \(1/2\)。这个数只计入 \(x\equiv0\pmod4\)、\(y\) 为奇数的解，正是这块二进区域的局部密度。
+
+ 然而\cref{n3:prop:iskovskikh-obstruction}已证明，该曲面的光滑射影模型没有有理点。对于任意高度和任意上界，其有理点计数均为零。在本原坐标的例子中，不同素数的有限条件可以由中国剩余定理同时满足，并且大素数的贡献有一致尾界。在这张曲面上，即使每处的解都占有正的局部体积，也仍须检验各处的选择能否来自同一个整体点。
+\end{example}
+
+\subsection{Brauer--Manin 条件下的体积}
+\label{n3:subsec:1802:05}
+
+上一例表明各处都有一块正密度的解。要看 Brauer 条件怎样筛去这些解，设 \(X/\mathbb Q\) 是光滑射影簇，\(\alpha\in\operatorname{Br}X\) 满足 \(2\alpha=0\)。对 \(P_v\in X(\mathbb Q_v)\) 令 \(\epsilon_v(P_v)=1\) 或 \(-1\)，分别对应于 \(\operatorname{inv}_v\alpha(P_v)=0\) 或 \(1/2\)。考察各处可测集 \(D_v\subseteq X(\mathbb Q_v)\) 的乘积。给每个 \(D_v\) 配一个有限测度 \(\mu_v\)，使 \(\epsilon_v\) 可测。再假设除有限多个位置外，\(\epsilon_v\) 在 \(D_v\) 上恒为一，\(\mu_v(D_v)\) 也等于一。由 Brauer 互反律，有理点的对角像须满足符号乘积为一。故与 \(\alpha\) 正交的部分的示性函数等于 \((1+\prod_v\epsilon_v)/2\)。对乘积测度积分，其体积为
+\[
+       \frac12\left(
+          \prod_v\mu_v(D_v)
+                 +\prod_v\int_{D_v}\epsilon_v\,\mathrm d\mu_v\right).
+\]
+只须对那些符号不恒为一或总质量不为一的位置作逐次积分，其余位置的因子均为一。
+
+\ProseParagraphBreak
+
+回到 Iskovskikh 曲面，取上一例的正质量小块作各处的 \(D_v\)。在除有限多个位置外，将局部测度除以该小块的原始质量，使这些 \(D_v\) 的质量为一。再用同一个 Brauer 类 \(\alpha=(-1,x^2-2)\) 计算符号。在实处，\(2\le x^2\le3\)，选 \(x^2-2\) 与 \(3-x^2\) 中严格为正的一个作第二参数，所得符号为正一。在奇素数处，若 \(x\) 为 \(p\) 进整数，这两个参数中至少一个为单位；若 \(x\) 不是 \(p\) 进整数，或所取的点在无穷远纤维上，则可用 \(t=1/x\) 的图，把第二参数换成单位 \(3t^2-1\)。奇素数处的单位是两平方和，故符号也为正一。在二进处，按 \(x\in2\mathbb Z_2\)、\(x\in\mathbb Z_2^\times\) 或 \(t\in2\mathbb Z_2\) 三种情形，分别用 \(3-x^2,\ x^2-2,\ 3t^2-1\)。它们都模四余三，不能是两平方和，所以符号恒为负一。以上求值在光滑射影模型上也成立，见\secref{n3:sec:1404}。因此两个乘积正好相消。
+
+\ProseParagraphBreak
+
+一般情形还要对其余 Brauer 类施加正交条件；本章最后的反典范高度常数也将用到这样限定的体积。

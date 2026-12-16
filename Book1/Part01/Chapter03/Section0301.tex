@@ -1,0 +1,137 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 3.1 平方子群与剩余符号
+% 纲要位置：数论计划纲要.md，第 198 行。
+
+\section{平方子群与剩余符号}
+\label{n1:sec:0301}
+
+要知道哪些不被 \(7\) 整除的整数能在模 \(7\) 下开平方，可以把 \(1,\ldots,6\) 逐个平方，再求各自除以 \(7\) 的余数。其实，\(4,5,6\) 分别与 \(-3,-2,-1\) 模 \(7\) 同余，所以只需平方 \(1,2,3\)，得到的余数为 \(1,4,2\)。
+
+\ProseParagraphBreak
+
+对任意奇素数 \(p\)，也可以把模 \(p\) 的非零剩余类按 \(x,-x\) 配成 \((p-1)/2\) 对。每一对中的两个剩余类有相同的平方。不同的两对会不会产生同一个平方？确定非零平方的个数后，就能利用\cref{n1:lem:field-root-bound}，找出一个恰好以这些平方为根的多项式。这样便可将一个数代入多项式来判断它是不是非零平方。
+
+% 纲要位置：数论计划纲要.md，第 200 行。
+\subsection{Legendre 符号}
+\label{n1:subsec:0301:01}
+
+\begin{definition}\label{n1:def:legendre-symbol}
+	设 \(p\) 为奇素数，\(a\) 为不被 \(p\) 整除的整数。若 \(x^2\equiv a\pmod p\) 有解，就称 \(a\) 为模 \(p\) 的\term[ercishengyu]{二次剩余}[quadratic residue]，否则称为\term[ercifeishengyu]{二次非剩余}[quadratic nonresidue]。对任意整数 \(a\)，用\term[Legendrefuhao]{Legendre 符号}[Legendre symbol]记录这一区分，并在 \(p\mid a\) 时约定它为零。其取值为
+	\[
+		\left(\frac{a}{p}\right)\coloneqq
+		\begin{cases}
+			0,&p\mid a,\\
+			1,&a\;\text{是模}\;p\;\text{的二次剩余},\\
+			-1,&a\;\text{是模}\;p\;\text{的二次非剩余}.
+		\end{cases}
+	\]
+	\symidx{\(\left(\frac{a}{p}\right)\)：Legendre 符号}
+\end{definition}
+
+在域 \(\mathbb F_p=\mathbb Z/p\mathbb Z\) 中，若 \(x^2=y^2\)，则 \((x-y)(x+y)=0\)。域中两个元素的乘积为零，至少有一个因子为零，所以 \(y=x\) 或 \(y=-x\)。反过来，\(x\) 与 \(-x\) 的平方都等于 \(x^2\)。因为 \(p\) 是奇素数，\(x\ne0\) 时有 \(x\ne-x\)，所以每个非零平方恰好对应两根。故 \(p-1\) 个非零元素的平方共有 \((p-1)/2\) 种。两个非零平方相乘或对其中一个取逆，所得仍是非零平方，而且 \(1=1^2\)，所以这些平方组成\term[pingfangziqun]{平方子群}[subgroup of squares]。
+
+\ProseParagraphBreak
+
+若 \(a=x^2\ne0\)，Fermat 小定理给出 \(a^{(p-1)/2}=x^{p-1}=1\)。这个方程的次数正好等于非零平方的个数，所以它在域中的根只能是已经找到的那些平方。由此得到\term[Eulerpanbiefa]{Euler 判别法}[Euler's criterion]。
+
+\begin{theorem}[Euler 判别法]\label{n1:thm:euler-quadratic-criterion}
+	设 \(p\) 为奇素数，\(a\in\mathbb Z\)。则
+	\[
+		a^{(p-1)/2}\equiv\left(\frac{a}{p}\right)\pmod p.
+	\]
+\end{theorem}
+
+\begin{proof}
+	记 \(m=(p-1)/2\)。当 \(p\mid a\) 时两边都是零。若 \(a\equiv x^2\not\equiv0\pmod p\)，由 Fermat 小定理（\cref{n1:thm:fermat-euler}）有 \(a^m\equiv x^{p-1}\equiv1\pmod p\)。由\cref{n1:lem:field-root-bound}，多项式 \(T^m-1\) 在域 \(\mathbb F_p\) 中至多有 \(m\) 个根，上面找到的 \(m\) 个非零平方已占尽其根。其余非零类满足 \(a^m\ne1\)，同时由 Fermat 小定理仍有 \((a^m)^2=1\)。在域 \(\mathbb F_p\) 中，\((a^m-1)(a^m+1)=0\)，所以 \(a^m=-1\)。
+\end{proof}
+
+例如 \(2^6=64\equiv-1\pmod{13}\)，故 \(x^2\equiv2\pmod{13}\) 无解。
+
+% 纲要位置：数论计划纲要.md，第 201 行。
+\subsection{乘法性及 \texorpdfstring{\(-1\)}{\detokenize{-1}}、\texorpdfstring{\(2\)}{\detokenize{2}} 的补充公式}
+\label{n1:subsec:0301:02}
+
+对任意整数 \(a,b\)，将 \((ab)^{(p-1)/2}\) 拆成两个幂，由\cref{n1:thm:euler-quadratic-criterion}得
+\[
+	\left(\frac{ab}{p}\right)=\left(\frac{a}{p}\right)\left(\frac{b}{p}\right).
+\]
+两边在模 \(p\) 下同余即相等，因为 \(0,1,-1\) 模奇素数 \(p\) 两两不同。因此分解分子后只须计算各个因子的符号。
+
+\ProseParagraphBreak
+
+对每个奇素数 \(p\)，两个最常用因子的值为
+\begin{equation}\label{n1:eq:legendre-supplements}
+	\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2},\qquad
+	\left(\frac{2}{p}\right)=(-1)^{(p^2-1)/8}.
+\end{equation}
+第一式直接来自 Euler 判别法。因此 \(-1\) 是模 \(p\) 的平方当且仅当 \((p-1)/2\) 是偶数，即 \(p\equiv1\pmod4\)。第二式说明，\(2\) 是模 \(p\) 的平方当且仅当 \(p\equiv1,7\pmod8\)。它的证明见\subsecref{n1:subsec:0302:03}。例如 \(13\) 除以 \(4\) 余 \(1\)，除以 \(8\) 余 \(5\)，所以 \(-1\) 是模 \(13\) 的平方，\(2\) 不是。由乘法性，\(-2\) 也不是模 \(13\) 的平方。
+
+% 纲要位置：数论计划纲要.md，第 202 行。
+\subsection{Jacobi 符号与合数模数下的平方}
+\label{n1:subsec:0301:03}
+
+要解 \(x^2\equiv a\pmod{15}\)，可以先分别求出满足 \(x^2\equiv a\pmod3\) 和 \(x^2\equiv a\pmod5\) 的剩余类，再用中国剩余定理求出模 \(15\) 的解。若 \(a\) 与 \(15\) 互素，两个同余式有解恰好要求两个 Legendre 符号都等于 \(1\)。如果只知道这两个符号的乘积，能否作出同样的判断？
+
+\begin{definition}\label{n1:def:jacobi-symbol}
+	设 \(n\) 为奇正整数，\(a\) 为整数。按重数写 \(n=p_1\cdots p_r\)，其中每个 \(p_j\) 都是素数。各素因子处 Legendre 符号的乘积称为\term[Jacobifuhao]{Jacobi 符号}[Jacobi symbol]\footnote{雅可比（Carl Gustav Jacob Jacobi，1804--1851），德国数学家，研究椭圆函数和数论。}，记为
+	\[
+		\left(\frac{a}{n}\right)\coloneqq\prod_{j=1}^r\left(\frac{a}{p_j}\right).
+	\]
+	当 \(n=1\) 时取空乘积 \(1\)。\symidx{\(\left(\frac{a}{n}\right)\)：Jacobi 符号}
+\end{definition}
+
+这个符号只依赖 \(a\) 的模 \(n\) 剩余类，且在分子、分母上分别满足乘法性。若 \(\gcd(a,n)>1\)，则至少有一个因子为零，符号也为零。若 \(\gcd(a,n)=1\) 且 \(a\) 是模 \(n\) 的平方，则它模每个 \(p_j\) 都是平方，故符号为 \(1\)。其逆命题对合数不成立。例如
+\[
+	\left(\frac{2}{15}\right)=\left(\frac{2}{3}\right)\left(\frac{2}{5}\right)=(-1)(-1)=1,
+\]
+但 \(x^2\equiv2\pmod{15}\) 在模 \(3\) 下已经无解。若 \(n>1\) 且 \(\gcd(a,n)=1\)，即使不知道 \(n\) 的素因子分解，也可以先把分子对分母取余，取出 \(2\) 的幂，再用互反律交换奇分子与分母。\subsecref{n1:subsec:0302:04}将给出每步的符号和终止条件。
+
+% 纲要位置：数论计划纲要.md，第 203 行。
+\subsection{素数幂模数下的平方判据}
+\label{n1:subsec:0301:04}
+
+\begin{proposition}\label{n1:prop:prime-power-square}
+	设 \(p\) 为素数，\(k\ge1\) 为整数，\(a\in\mathbb Z\)。若 \(p^k\mid a\)，则 \(x^2\equiv a\pmod{p^k}\) 的解恰是 \(p^{\lceil k/2\rceil}\mid x\) 的整数。若 \(p^k\nmid a\)，令 \(v=v_p(a)<k\)。同余式有解当且仅当 \(v\) 为偶数，并且整数 \(u=a/p^v\) 在模 \(p^{k-v}\) 下是平方。令 \(j=k-v\)，后一条件可如下判定：
+	\begin{enumerate}
+		\item 若 \(p\) 为奇素数，条件为 \(\left(\dfrac{u}{p}\right)=1\)。
+		\item 若 \(p=2\)，条件为 \(u\equiv1\pmod{2^{\min(j,3)}}\)。
+	\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+	若 \(p^k\mid a\)，同余式等价于 \(p^k\mid x^2\)，也就是 \(p^{\lceil k/2\rceil}\mid x\)。否则，设 \(x\) 为一个根，写成 \(x^2=a+p^k b=p^v(u+p^{k-v}b)\)。由 \(v<k\) 且 \(p\nmid u\)，括号中的整数不被 \(p\) 整除，因此 \(2v_p(x)=v\)。特别地，\(v\) 必须为偶数。若 \(v=2h\)，令 \(x=p^h y\)，原条件变为 \(p^k\mid p^{2h}(y^2-u)\)，这等价于 \(y^2\equiv u\pmod{p^{k-2h}}\)。每个这样的 \(y\) 都给出原同余式的一个解。
+
+	现设 \(p\) 为奇素数。模 \(p^j\) 的根约化后给出模 \(p\) 的根。反过来，因为 \(p\nmid u\)，模 \(p\) 的每个根都是 \(T^2-u\) 的单根，可以应用\cref{n1:thm:simple-root-lift}。具体地，已知 \(r^2\equiv u\pmod{p^s}\)（\(s\ge1\)），要求 \(r+t p^s\) 在模 \(p^{s+1}\) 下为根，展开平方可得充要条件
+	\begin{equation}\label{n1:eq:odd-square-lift}
+		2rt\equiv (u-r^2)/p^s\pmod p.
+	\end{equation}
+	因 \(p\nmid2r\)，恰有一个 \(t\bmod p\) 满足此式。逐次提升即可达到模 \(p^j\)。
+
+	设 \(p=2\)。每个奇数 \(2b+1\) 的平方为 \(1+4b(b+1)\equiv1\pmod8\)，这给出必要条件。对 \(j\le3\)，若 \(u\equiv1\pmod{2^j}\)，取根 \(1\) 即可。对 \(j>3\)，从模 \(8\) 的根 \(r=1\) 开始。设 \(s\ge3\) 且 \(r^2\equiv u\pmod{2^s}\)。因为 \(r\) 为奇数，
+	\[
+		(r+2^{s-1})^2-r^2=2^s r+2^{2s-2}\equiv2^s\pmod{2^{s+1}}.
+	\]
+	这两个奇数的平方模 \(2^s\) 都等于 \(u\)，而模 \(2^{s+1}\) 相差 \(2^s\)，故恰有一个是下一层的根。这就从本层有根推出下一层有根，归纳可达模 \(2^j\)。
+\end{proof}
+
+对奇数 \(u\) 及整数 \(s\ge3\)，只要 \(x^2\equiv u\pmod{2^s}\) 有解，上面的证明就能在这些解中找到一个可提升到模 \(2^{s+1}\) 的类。若事先指定了模 \(2^s\) 的解类，仍需检查它能否提升。例如 \(1^2\equiv9\pmod8\)，但 \(1,9\) 是模 \(16\) 下仅有的两个与 \(1\) 模 \(8\) 同余的类，它们的平方都模 \(16\) 余 \(1\)。改用模 \(8\) 的另一个根 \(5=1+4\)，则 \(5^2\equiv9\pmod{16}\)。
+
+\ProseParagraphBreak
+
+若右端不是单位，可以先去掉共同的素数幂。例如，\(x^2\equiv12\pmod{32}\) 要求 \(x\) 为偶数。令 \(x=2y\)，因为 \(12=4\cdot3\)，这个同余式等价于 \(32\mid4(y^2-3)\)，即 \(y^2\equiv3\pmod8\)。奇数的平方模 \(8\) 都余 \(1\)，偶数的平方也不可能余 \(3\)，所以原同余式无解。
+
+% 纲要位置：数论计划纲要.md，第 204 行。
+\subsection{模平方根与二次多项式的分解}
+\label{n1:subsec:0301:05}
+
+设 \(a\) 是模奇素数 \(p\) 的非零平方。因模 \(p\) 的根成对出现，在 \(1,\dots,(p-1)/2\) 中逐个试算一定能找到一个根 \(r\)，另一个根为 \(-r\)。当 \(p\equiv3\pmod4\) 时，有更短的算法：取 \(r\equiv a^{(p+1)/4}\pmod p\)。由 Euler 判别法，
+\[
+	r^2\equiv a\,a^{(p-1)/2}\equiv a\pmod p.
+\]
+在这个 \(p\nmid a\) 的情形下，要求模 \(p^k\) 的根，可以将模 \(p\) 的两个根分别按\eqref{n1:eq:odd-square-lift}提升。因为两条提升各自唯一，并且每个模 \(p^k\) 的根都要约化为模 \(p\) 的某个根，所以恰得两个根。
+
+\begin{example}\label{n1:exm:minus-one-mod-169}
+	求 \(-1\) 模 \(13^2\) 的平方根。先从模 \(13\) 的根 \(5\) 出发，将它的提升写成 \(5+13t\)。由\eqref{n1:eq:odd-square-lift}，\(10t\equiv(-1-25)/13=-2\pmod{13}\)。因 \(4\cdot10-3\cdot13=1\)，两边乘以 \(4\)，得 \(t\equiv-8\equiv5\pmod{13}\)。这样求得 \(5+13\cdot5=70\)，代回可验 \(70^2+1=29\cdot169\)。取相反数就得到另一根 \(-70\)，它约化到模 \(13\) 为 \(-5\)。
+\end{example}
+
+两根 \(5,-5\) 同时给出 \(T^2+1\equiv(T-5)(T+5)\pmod{13}\)。对于奇素数 \(p\) 和 \(p\nmid d\) 的整数 \(d\)，同样可由 \(\left(\dfrac{d}{p}\right)\) 判别 \(T^2-d\) 在 \(\mathbb F_p\) 上是否分成两个一次因子。下一步先解决判断符号时的计算问题：给定两个不同的奇素数，交换被判断的数与模数后，两个符号有什么关系？

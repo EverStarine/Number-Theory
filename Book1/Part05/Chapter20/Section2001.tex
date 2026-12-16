@@ -1,0 +1,108 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 20.1 位置、除子与次数
+% 纲要位置：数论计划纲要.md，第 1012 行。
+
+\section{位置、除子与次数}
+\label{n1:sec:2001}
+
+设 \(k\) 是有限域。在 \(k(T)\) 中，把一个非零有理函数写成既约分式，分母的各个不可约因子就指出它在哪些有限位置有极点，分子的各个不可约因子则指出它在哪些有限位置有零点。若因子在 \(k\) 上的次数大于一，它所定的位置在扩常数后可以分成几个点。先用一个二次因子看看怎样给这种位置计次数。
+
+\ProseParagraphBreak
+
+在 \(\mathbb F_3(T)\) 中，多项式 \(T^2+T+2\) 在 \(0,1,2\) 处都不为零，所以没有一次因子。这个多项式给出的有限位置，其剩余域是 \(\mathbb F_3[T]/(T^2+T+2)\)，有九个元素。在这个剩余域中，多项式有两个根，三次幂映射将它们互换。计算 \(T^2+T+2\) 的零点总次数时，这个零点的重数为 \(1\)，按位置的次数加权后贡献 \(2\)，恰好抵消无穷处二阶极点所贡献的 \(-2\)。一般地，位置的次数就是其剩余域在全常数域上的扩张次数。
+
+% 纲要位置：数论计划纲要.md，第 1014 行。
+\subsection{全常数域和几何扩张}
+\label{n1:subsec:2001:01}
+
+设 \(k\) 是有限域。含 \(k\) 的域 \(K\) 若是某个有理函数域 \(k(T)\) 的有限扩张，就称为 \(k\) 上的\term[zhengtihanshuyu]{整体函数域}[global function field]。作为常数写入方程的 \(k\) 可能比 \(K\) 中实际出现的常数少。例如，仍用 \(\mathbb F_3\) 作基域时，\(\mathbb F_9(T)\) 已含有九个常数。
+
+\begin{theoremdefinition}\label{n1:prop:function-field-full-constants}
+	设 \(K\) 是有限域 \(k\) 上的一元函数域。\(K\) 中在 \(k\) 上代数的元素组成一个有限域 \(k_0\)，称为 \(K\) 的\term[quanchangshuyu]{全常数域}[full constant field]。若 \(k_0=\mathbb F_q\)，则对每个 \(r\ge1\)，\(K_r=K\mathbb F_{q^r}\) 是 \(K\) 的 \(r\) 次循环扩张，其全常数域恰为 \(\mathbb F_{q^r}\)。
+\end{theoremdefinition}
+\begin{proof}
+	取超越元 \(T\)，写 \(n=[K:k(T)]\)。对任一有限常数子扩张 \(k'/k\)，\(k'\) 在 \(k\) 上的一组基在 \(k(T)\) 上仍线性无关：清去分母，再比较各次 \(T\) 的系数即可。因此当 \(k'\subset K\) 时有 \([k':k]=[k'(T):k(T)]\le n\)。在一个代数闭包中，每种给定次数的有限域扩张只有一个，所以这些 \(k'\) 的并是有限集。这个并在四则运算下封闭，便是 \(k_0\)。
+
+	现在以 \(k_0=\mathbb F_q\) 为基域，取 \(\mathbb F_{q^r}\) 的一个生成元。其在 \(k_0\) 上的最小多项式在 \(K\) 上仍不可约，因为任一首一因子的系数既在 \(K\) 中，又是若干常数根的对称式，因而都在 \(k_0\) 中。由此 \([K_r:K]=r\)，常数上的 \(q\) 次幂自同构唯一延拓为固定 \(K\) 的自同构，并生成 Galois 群。若 \(K_r\) 的全常数域为 \(\mathbb F_{q^s}\)，则 \(r\mid s\) 且 \(K\mathbb F_{q^s}\subseteq K_r\)。刚证明的次数公式给出 \(s\le r\)，故 \(s=r\)。
+\end{proof}
+
+以下取 \(k=\mathbb F_q\) 为 \(K\) 的全常数域。把常数扩大到 \(\mathbb F_{q^r}\) 所得的 \(K_r/K\) 称为\term[changshukuozhang]{常数扩张}[constant field extension]。有限可分扩张 \(L/K\) 若在 \(L\) 中仍以 \(k\) 为全常数域，称为\term[jihekuozhang]{几何扩张}[geometric extension]。例如令 \(T=u^2\)，则在奇特征下 \(k(u)/k(T)\) 是几何二次扩张：\(T\) 在 \(T=0\) 处的赋值是奇数，故不是平方，而 \(k(u)\) 中的非常数有理函数都超越于 \(k\)。
+
+% 纲要位置：数论计划纲要.md，第 1015 行。
+\subsection{位置的剩余域与次数}
+\label{n1:subsec:2001:02}
+
+依\chapref{n1:ch:10}的位置约定，这里用在 \(k^\times\) 上平凡的非平凡离散赋值表示一个位置，把值群规范为 \(\mathbb Z\)。记 \(K_P\) 为位置 \(P\) 处的完备化，其赋值环、极大理想和剩余域为 \(\mathcal O_P,\mathfrak m_P,\kappa(P)\)，记 \(v_P(\pi_P)=1\) 的元素为统一化元。由\cref{n1:lem:separating-transcendence-element}取分离超越元 \(T\)。位置 \(P\) 限制到 \(k(T)\) 仍是一个位置。由\cref{n1:lem:adelic-basis}证明中的完备化分解，剩余域 \(\kappa(P)\) 是下方有限剩余域的有限扩张。记
+\[
+	d_P=\deg P=[\kappa(P):k],\qquad q_P=\#\kappa(P)=q^{d_P}.
+\]
+这里的 \(d_P\) 是\term[weizhidecishu]{位置的次数}[degree of a place]。非零常数在 \(P\) 处都是单位，所以 \(k\) 通过约化嵌入 \(\kappa(P)\)。
+
+\ProseParagraphBreak
+
+一元函数域 \(K\) 在有限域 \(k\) 上有光滑射影曲线模型，见\cite[Tags~0BY1、0BY3]{StacksProject}。在这个模型上，位置对应于曲线的\term[bidian]{闭点}[closed point]。在闭点处，非零函数的零点阶、极点阶的相反数分别给出正、负赋值，无零点也无极点时赋值为零。反过来，给定一个位置，把曲线的一组齐次坐标函数同除以其中一个赋值最小的非零坐标，就可以逐个约化，得到剩余域上的一个点。它所在的闭点与坐标的选择无关。该点处的局部环是离散赋值环，局部参数在给定位置的赋值为正，单位的赋值为零，因而给出同一个位置。剩余域 \(\kappa(P)\) 到 \(\bar k\) 有 \(d_P\) 个 \(k\)-嵌入，所以闭点 \(P\) 在代数闭包上给出 \(d_P\) 个点，恰好组成一个 \(q\) 次幂 Frobenius 的轨道。
+
+\ProseParagraphBreak
+
+以 \(k(T)\) 为例，有限位置由首一不可约多项式 \(P(T)\) 给出。此时 \(P(T)\) 本身是统一化元，\(\kappa(P)=k[T]/(P)\)，所以位置次数等于多项式次数。无穷位置 \(P_\infty\) 以 \(1/T\) 为统一化元，剩余域为 \(k\)。在节首的例子中，\(T^2+T+2\) 的根在 \(\mathbb F_9\) 中互为三次幂，这一对根给出一个次数 \(2\) 的闭点。
+
+\ProseParagraphBreak
+
+若 \(L/K\) 有限可分，对 \(Q\mid P\) 记 \(e(Q/P)=v_Q(\pi_P)\)，\(f(Q/P)=[\kappa(Q):\kappa(P)]\)。在完备化上分解生成元的最小多项式，仍得 \(L\otimes_K K_P=\prod_{Q\mid P}L_Q\)，每个因子在 \(K_P\) 上的次数等于 \(e(Q/P)f(Q/P)\)。比较维数便有
+\[
+	\sum_{Q\mid P}e(Q/P)f(Q/P)=[L:K].
+\]
+若 \(L\) 的全常数域为 \(k_L\)，则
+\(
+ [k_L:k]\deg_{k_L} Q=f(Q/P)\deg_k P
+\)。
+这是沿两条域塔计算 \([\kappa(Q):k]\)：一条经过 \(\kappa(P)\)，另一条经过 \(k_L\)。算 \(Q\) 相对于 \(k_L\) 的次数时，要把 \([\kappa(Q):k]\) 除以 \([k_L:k]\)。
+
+% 纲要位置：数论计划纲要.md，第 1016 行。
+\subsection{主除子次数零和乘积公式}
+\label{n1:subsec:2001:03}
+
+将全体位置形式地看作基，所得自由交换群记为 \(\operatorname{Div}(K)\)。它的元素
+\[
+	D=\sum_P n_P P,\qquad \deg D=\sum_P n_P d_P
+\]
+称为\term[chuzi]{除子}[divisor]，其中 \(n_P\in\mathbb Z\)，且只有有限多个 \(n_P\ne0\)。若 \(n_P\ge0\) 对一切 \(P\) 成立，就称 \(D\) 为\term[youxiaochuzi]{有效除子}[effective divisor]，并写 \(D\ge0\)。对 \(x\in K^\times\)，它的\term[zhuchuzi]{主除子}[principal divisor]是 \((x)=\sum_P v_P(x)P\)。为看出这是有限和，取分离超越元 \(T\)，在 \(k(T)\) 上分别取以 \(x,x^{-1}\) 为根的首一多项式，将所有系数的分母相乘，记为 \(g\in k[T]\setminus\{0\}\)。于是两者在 \(k[T,1/g]\) 上整。在 \(k(T)\) 的有限位置中，只要 \(g\) 在该处的剩余类非零，两个首一多项式的系数就在该处的赋值环中。因此 \(x\) 在其上方的每个位置都是单位。只需再计入 \(g\) 的零点和无穷位置上方的有限多个位置。
+\symidx{\(\operatorname{Div}(K)\)：函数域的位置所成的除子群}
+
+\begin{proposition}\label{n1:prop:function-field-principal-divisor}
+	若 \(K/\mathbb F_q\) 是以 \(\mathbb F_q\) 为全常数域的函数域，则每个 \(x\in K^\times\) 满足
+	\[
+		\deg\bigl((x)\bigr)=0,\qquad \prod_P |x|_P=1,\qquad |x|_P=q^{-d_P v_P(x)}.
+	\]
+	若 \(x\) 在所有位置均无极点，则 \(x\in\mathbb F_q\)。
+\end{proposition}
+\begin{proof}
+	在 \(k(T)\) 中，取两个非零互素多项式的比 \(a/b\)。有限位置按次数加权贡献 \(\deg a-\deg b\)，无穷处贡献 \(\deg b-\deg a\)。对一般的 \(K\)，由\cref{n1:lem:separating-transcendence-element}取分离超越元 \(T\)。由局部范数赋值公式~\eqref{n1:eq:idele-local-norm-valuation}，范数 \(N_{K/k(T)}x\) 在底域位置 \(v\) 处的赋值等于 \(\sum_{P\mid v}f(P/v)v_P(x)\)。乘以 \(d_v\) 并求和，由 \(f(P/v)d_v=d_P\)，便把 \(K\) 上的次数化为有理函数域的主除子次数，故为零。由 \(\prod_P|x|_P=q^{-\deg((x))}\) 即得乘积公式。
+
+	若 \(x\) 处处无极点，则它的所有非负整数次幂都在 \(K\cap\prod_P\mathcal O_P\) 中。由\cref{n1:prop:diagonal-global-discrete}，\(K\) 是 adèle 加法群的离散闭子群，与紧集 \(\prod_P\mathcal O_P\) 的交有限。所以 \(x\) 的两个不同次幂必相等，\(x\) 在 \(k\) 上代数。因 \(k\) 是全常数域，故 \(x\in k\)。
+\end{proof}
+
+例如 \(k=\mathbb F_3\) 时，\(f=(T^2+T+2)/T^3\) 满足
+\[
+	(f)=P_{T^2+T+2}-3P_T+P_\infty.
+\]
+在无穷处写 \(u=1/T\)，就有 \(f=u+u^2+2u^3\)，故这里是一个一阶零点。除子的次数是 \(2-3+1=0\)。
+
+\ProseParagraphBreak
+
+主除子组成的子群记为 \(\operatorname{Prin}(K)\)。称相差主除子的两个除子\term[xianxingdengjia]{线性等价}[linearly equivalent]，写作 \(D\sim D'\)；商群 \(\operatorname{Pic}(K)=\operatorname{Div}(K)/\operatorname{Prin}(K)\) 称为\term[chuzileiqun]{除子类群}[divisor class group]，其中次数为零的部分记为 \(\operatorname{Pic}^0(K)\)。除子群的次数映射的像是 \(\mathbb Z\)，这里用的是全常数域下的一次除子存在定理（见\subsecref{n1:subsec:1702:05}末）。一次除子可以有负系数。
+
+% 纲要位置：数论计划纲要.md，第 1017 行。
+\subsection{完备化的 Laurent 展开}
+\label{n1:subsec:2001:04}
+
+与数域的有限位置一样，\(K_P\) 有离散值群、有限剩余域和紧开单位群。函数域中每个 \(K_P\) 的特征都与其剩余特征相同。这使主部可以直接用 Laurent 级数书写。
+
+\begin{proposition}\label{n1:prop:place-laurent-coordinates}
+	设 \(P\) 是整体函数域 \(K\) 的一个位置，\(u\) 为统一化元。完备赋值环 \(\mathcal O_P\) 中有唯一一个子域经约化同构到 \(\kappa(P)\)。用这个子域表示 \(\kappa(P)\) 后，有 \(K_P=\kappa(P)((u))\)。
+\end{proposition}
+\begin{proof}
+	令 \(Q=\#\kappa(P)\)。多项式 \(X^Q-X\) 的导数是 \(-1\)，故每个剩余类由 Hensel 引理唯一提升为它的根。因 \(Q\) 次幂是域同态，这些根对加、减、乘封闭，非零根的逆也在其中。因此它们组成一个子域，约化映射将这个子域同构地映到剩余域上。任何给出这种同构的子域都由这 \(Q\) 个根组成。任取整元 \(x\)，以此子域中的 \(a_0\) 代表其剩余类，再对 \((x-a_0)/u\) 重复。完备性给出收敛展开 \(x=\sum_{j\ge0}a_j u^j\)。每一步的剩余类都唯一，所以展开唯一。对一般非零元先乘 \(u\) 的适当次幂使其成为整元，就得 Laurent 展开。
+\end{proof}
+
+例如在 \(\mathbb F_q(T)\) 的无穷位置，取 \(u=1/T\) 作统一化元，得到 \(K_\infty=\mathbb F_q((u))\)。代入 \(T=u^{-1}\) 后，\(T\) 的正次幂就是 \(u\) 展开中的负次项。\hyperref[n1:sec:2002]{下一节}将用这种展开同时计算有限位置和无穷位置的主部与留数。

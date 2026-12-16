@@ -1,0 +1,126 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第20章　模曲线的几何与上同调
+
+\chapter{模曲线的几何与上同调}
+\label{n3:ch:20}
+\BookChapterNumber{n3:ch:20}
+
+\begin{chapterabstract}
+给椭圆曲线选定循环子群，就能同时记下同源的出发曲线和商曲线。开模曲线的几何点记录带标记曲线的同构类。固定层数 \(N\)。对素数 \(\ell\nmid N\)，沿各条 \(\ell\) 次商同源拉回模形式，求和后除以 \(\ell\)，便得到 Hecke 算子 \(T_\ell\)。用模多项式与尖点展开，可以分别计算模曲线的函数域与 Hecke 算子的 Fourier 系数。把尖点形式沿路径积分，还能将同一算子的作用转到抛物上同调。\(\Gamma_0(N)\) 上平凡特征的权二归一化新形式与它的各个共轭形式共同确定 \(J_0(N)\) 的一个商。若这个商是椭圆曲线，便能从 Fourier 系数读出它在好素数处的点数。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从循环子群和 Weil 配对辨认模点、配对分量及其定义域，并解释何时存在通用曲线。
+ \item 用循环同源构造模多项式，算出忘却映射在尖点的分歧指数。
+ \item 从不变微分的拉回推出 Hecke 系数公式，用尖点展开检验同权截面的整性与同余。
+ \item 把尖点形式的周期写成抛物上同调类，并从权二新形式确定最优商的维数和椭圆商的好素数点数。
+\end{itemize}
+\end{learninggoals}
+
+在第二卷式~(25.2) 中取层一和 \(n=2\)，Hecke 算子 \(T_2\) 恰由三项组成。另一方面，一条复椭圆曲线有三个非零二阶点，每个点生成一个不同的二阶子群。逐个商去这三个子群，就得到三个二次同源。算子中的三项是否正好对应这三条同源？若两条同源的目标曲线同构，计算时是否仍要把它们算作两项？
+
+\ProseParagraphBreak
+
+要分辨同源，可以在参数化椭圆曲线时把循环子群也记下来。本章先用这组数据构造模曲线，再从商映射对不变微分的拉回推导出 Hecke 算子的系数公式。随后把这个作用转到路径积分和 Jacobi 簇上。最后将权二的 Hecke 对应在好素数处约化，就能解释本编导读中 Fourier 系数与椭圆曲线点数之间的关系。
+
+\input{Part05/Chapter20/Section2001}
+\input{Part05/Chapter20/Section2002}
+\input{Part05/Chapter20/Section2003}
+\input{Part05/Chapter20/Section2004}
+\input{Part05/Chapter20/Section2005}
+
+\begin{chaptersummary}
+在章首的层一例子里计算 \(T_2\) 时，每个二阶子群都要贡献一项，即使其中两条商曲线同构也是如此。对 \(\Gamma_0(N)\) 上平凡特征的权二归一化新形式，\(J_0(N)\) 上相应本征商的维数等于系数域的次数。系数全为整数时，这个商是一条椭圆曲线，\(a_p\) 就是它在好素数 \(p\) 处的 Frobenius 迹。\hyperref[n3:ch:21]{下一章}考察椭圆曲线有额外自同态的情形，求这些曲线的 \(j\) 值生成的数域。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:modular-elliptic-stabilizer}
+ 取 \(E=\mathbb C/(\mathbb Z+i\mathbb Z)\) 和奇素数 \(p\)。在 \(X_0(p)\to X(1)\) 的点 \(j(E)=1728\) 上方，求不同几何点的数目及每点的分歧指数。对 \(p=5\) 列出这些指数。
+\end{exercise}
+\begin{solution}
+ \(E\) 的自同构是正方形格的四个单位 \(\pm1,\pm i\)。\(E[p]\) 中的 \(p\) 阶循环子群对应于 \(\mathbb F_p^2\) 的 \(p+1\) 条直线。乘 \(i\) 在格基 \(1,i\) 下的矩阵为 \(\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)，平方为 \(-I\)，故它在直线集合上给出对合。这个对合的每个轨道代表一个同构类。若 \(p\equiv1\pmod4\)，矩阵有两个不同的特征值，恰有两条直线不动，其余直线两两配对，轨道共 \((p+3)/2\) 个。若 \(p\equiv3\pmod4\)，则无不动直线，轨道共 \((p+1)/2\) 个。
+
+ 在 \(j=1728\) 所对应的上半平面点 \(i\) 附近，坐标 \(w=(\tau-i)/(\tau+i)\) 将稳定子的非平凡有效作用 \(\tau\mapsto-1/\tau\) 化为 \(w\mapsto-w\)。所以底曲线上可取 \(w^2\) 作参数。对一条不动直线，带子群以后仍有这一稳定子，源曲线也以 \(w^2\) 为参数，分歧指数为一。其余轨道的有效稳定子平凡，源曲线以 \(w\) 为参数，指数为二。\(p=5\) 时为 \(1,1,2,2\)，总和为六，恰是一般纤维的次数。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:modular-kronecker-crossings}
+ 在 \(\mathbb P^1_{\mathbb F_p}\times\mathbb P^1_{\mathbb F_p}\) 中，研究 Kronecker 同余式给出的 Frobenius 图和它的转置。证明它们交于 \(p^2+1\) 个不同的几何点，局部交重数均为一。以 \(p=5\) 的 \(E:y^2=x^3-x\) 为例，判断这些仿射交点是否都对应于超奇异椭圆曲线。
+\end{exercise}
+\begin{solution}
+ 在仿射图上，两个方程是 \(y=x^p,\ x=y^p\)。消去 \(y\)，得到 \(x^{p^2}-x=0\)，它的导数为 \(-1\)。所以每个 \(x\in\mathbb F_{p^2}\) 给出一个交点 \((x,x^p)\)，交概形在这个几何点的局部环长为一。无穷远处还剩 \((\infty,\infty)\)。令 \(u=1/x,\ v=1/y\)，方程成为 \(v=u^p,\ u=v^p\)，同样的导数计算说明该点也为一重。
+
+ 给定曲线在特征五时判别式非零，\(j=1728\equiv3\bmod5\)，故 \((3,3)\) 是仿射交点。在 \(x=0,1,2,3,4\) 处，右边分别为 \(0,0,1,4,0\)，共有七个仿射点。加上无穷远点后得 \(\#E(\mathbb F_5)=8\)，Frobenius 迹为 \(-2\)。五不整除迹，故由\cref{n3:prop:ordinary-trace}可知这是一条普通椭圆曲线。这里算出的交点属于模多项式的平面模型，不能据此将其一律判为整模曲线上的超奇异点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:modular-cusps-four}
+ 证明 \(X_0(4)(\mathbb C)\) 的尖点恰由 \(\infty,0,1/2\) 代表，并求对合 \(w_4:\tau\mapsto-1/(4\tau)\) 在这些尖点上的置换。
+\end{exercise}
+\begin{solution}
+ 对互素坐标 \((a,c)\) 所给的尖点 \(a/c\)，量 \(\gcd(c,4)\) 在 \(\Gamma_0(4)\) 下不变。事实上若矩阵底行为 \((4u,d)\)，则 \(d\) 为奇数，变换后的分母为 \(4ua+dc\)，而行列式一保证新坐标仍互素。无穷远点取坐标 \((1,0)\)，三个给定代表的该量分别为 \(4,1,2\)，所以彼此不等价。由\cref{n3:ex:cusp-width-xzero}，三者的宽度分别为 \(1,4,1\)。忘却映射的次数为 \(4(1+1/2)=6\)；一个尖点纤维中所有局部次数之和等于六，这三个指数已经凑足，故没有别的尖点。
+
+ 用矩阵 \(\left(\begin{smallmatrix}0&-1\\4&0\end{smallmatrix}\right)\) 共轭 \(\left(\begin{smallmatrix}a&b\\4c&d\end{smallmatrix}\right)\)，得到 \(\left(\begin{smallmatrix}d&-c\\-4b&a\end{smallmatrix}\right)\)，所以 \(w_4\) 确实诱导模曲线上的自映射。其平方在上半平面上为恒等，且它交换 \(\infty,0\)，将 \(1/2\) 送到 \(-1/2\)。最后两个分数相差一，代表同一尖点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:full-level-three-cusp-jets}
+ 在固定配对值的一条复曲线 \(X(3)\) 上，证明 \(\deg\omega=1\)。设 \(k\ge4\)，证明一个权 \(k\) 尖点形式由它在一个指定尖点的前 \(k-3\) 个正次系数确定。取该尖点宽度所给的局部参数。
+\end{exercise}
+\begin{solution}
+ \(\Gamma(3)\) 在 \(\operatorname{PSL}_2(\mathbb Z)\) 中的像的指数为 \(\#\operatorname{SL}_2(\mathbb F_3)/2=12\)：第一列有八种非零选择，行列式一的第二列各有三种选择。整矩阵到模三矩阵的满射性已在\secref{n3:sec:2002}证明。该群在上半平面上自由作用，因为固定一点的有效椭圆自同构若保持全三级结构，便违反\cref{n3:lem:full-level-rigidity}。在无穷远点，平移三次才属于群的有效像；由正规性，各尖点的宽度都是三。所以共有四个尖点，由第二卷定理~24.2.3 的亏格公式 \(g=1+12/12-4/2=0\)。
+
+ 令 \(D\) 为四个尖点之和。权二变换律把 \(\omega^{\otimes2}\) 与 \(\Omega^1_{X(3)}(D)\) 等同：尖点以外的对应是 \(f\mapsto f(\tau)\,\mathrm d\tau\)，将任一尖点换到 \(\infty\)，记新坐标为 \(z\)。此时 \(t=e^{2\pi iz/3}\)，\(\mathrm dz=3\,\mathrm dt/(2\pi i t)\)，故全纯模形式给出的微分至多有一阶极点。反向由对数微分的局部表达恢复 \(f\)。于是 \(2\deg\omega=-2+4=2\)。尖点形式是 \(\omega^{\otimes k}(-D)\) 的截面，该线丛的次数为 \(k-4\)，由亏格零曲线的 Riemann--Roch 定理知截面空间维数为 \(k-3\)。若前 \(k-3\) 个正次系数都消失，原形式在此尖点的零阶至少为 \(k-2\)，另三个尖点各至少为一。零阶总数至少为 \(k+1>\deg\omega^{\otimes k}\)，故该形式为零。取两个形式之差即得结论。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:hecke-two-step-chains}
+ 设素数 \(p\nmid N\)，在 \(\Gamma_0(N)\) 的复模曲线上取平凡特征、权 \(k\ge2\) 的形式。只对 \(p^2\) 阶循环子群求和，每项先沿相应的商同源拉回权 \(k\) 截面，再除以 \(p^2\)，将这个算子记为 \(C_{p^2}\)。分别用 \(C_{p^2}\) 表示 \(T_p^2\) 和第二卷定理--定义~25.1.2 中的 \(T_{p^2}\)，并解释两者之差。
+\end{exercise}
+\begin{solution}
+ 相继作两次 \(p\) 次商同源，相当于在原曲线上选择 \(D_1\subset D_2\)，其中两步的指数均为 \(p\)。若 \(D_2\) 循环，则其中只有一个 \(p\) 阶子群，故只计一次。若 \(D_2\) 不循环，它必为 \(E[p]\)，而其中有 \(p+1\) 个 \(D_1\)。最终的商同源在 \(E/E[p]\simeq E\) 下是乘 \(p\)；它保持原来的循环 \(N\) 级子群，并把不变微分乘以 \(p\)。所以每条这样的链在连续两次求迹并归一化后，贡献 \(p^k/p^2=p^{k-2}\) 倍原截面。
+
+ 对单个 \(T_{p^2}\)，第二卷引理~25.1.1 的三角代表按指数 \(p^2\) 的格逐个出现。Smith 标准形的对角元为 \(1,p^2\) 的项合为 \(C_{p^2}\)，而对角元为 \(p,p\) 的项只有标量矩阵 \(pI\)，贡献 \(p^{k-2}\)。因此
+ \[
+       T_p^2=C_{p^2}+(p+1)p^{k-2}\operatorname{id},\qquad
+       T_{p^2}=C_{p^2}+p^{k-2}\operatorname{id}.
+ \]
+ 相减即得 \(T_p^2-T_{p^2}=p^{k-1}\operatorname{id}\)。额外的系数来自同一个终核所容许的不同中间子群。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:weight-two-cusp-period-relation}
+ 设 \(f\) 为 \(\Gamma_0(N)\) 的权二尖点形式，满足 \(T_pf=a_pf\)，其中 \(p\nmid N\)。对 \(r\in\mathbb Q\) 写 \(I(r)=\int_r^{i\infty} f(z)\,\mathrm dz\)，在各端点先用换元把相应尖点移到无穷远，再在固定宽度的竖条内取端点极限。证明
+ \[
+             (a_p-1)I(0)=\sum_{b=0}^{p-1}I(b/p).
+ \]
+ 用它将层十一归一化新形式的 \(I(1/2)\) 写成 \(I(0)\) 的倍数。
+\end{exercise}
+\begin{solution}
+ 尖点处的常数项为零。在相应局部参数下，\(f(z)\,\mathrm dz\) 全纯，故上述极限存在；在上半平面内改变路径不改变端点积分。将式~\eqref{n3:eq:geometric-hecke-fourier}的第一行乘以 \(\mathrm dz\)，沿从零到 \(i\infty\) 的路径积分。第一项为 \(p f(pz)\,\mathrm dz\)，令 \(w=pz\)，所得为 \(I(0)\)。其余项分别为 \(p^{-1} f((z+b)/p)\,\mathrm dz\)，令 \(w=(z+b)/p\)，所得为 \(I(b/p)\)。左边由本征关系等于 \(a_p I(0)\)。移项即得公式。层十一的形式有 \(a_2=-2\)，故 \((-2-1)I(0)=I(0)+I(1/2)\)，即 \(I(1/2)=-4I(0)\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:level-eleven-cusp-torsion}
+ 在 \(X_0(11)\) 上令 \(u(\tau)=\Delta(\tau)/\Delta(11\tau)\)。求这个模函数的除子，并用它证明 \(J_0(11)(\mathbb Q)\) 的挠子群由两尖点之差生成，阶为五。
+\end{exercise}
+\begin{solution}
+ 对 \(\gamma=\left(\begin{smallmatrix}a&b\\11c&d\end{smallmatrix}\right)\in\Gamma_0(11)\)，变换 \(11\tau\mapsto11\gamma\tau\) 的矩阵为 \(\left(\begin{smallmatrix}a&11b\\c&d\end{smallmatrix}\right)\)。因此分子与分母变换时都乘以 \((11c\tau+d)^{12}\)，其比为模函数。由第二卷定理--定义~24.5.2，\(\Delta\) 在上半平面中无零点，在 \(\infty\) 的展开以 \(q\) 起首。故此比在 \(\infty\) 有十阶极点。另一个尖点 \(0\) 的宽度为十一，两者宽度之和已等于忘却映射的次数十二。在 \(w_{11}\tau=-1/(11\tau)\) 处，利用 \(\Delta(-1/z)=z^{12}\Delta(z)\) 得 \(u(w_{11}\tau)=11^{12}/u(\tau)\)，所以
+ \[
+                         \operatorname{div}(u)=10(0)-10(\infty).
+ \]
+ 忘却映射在 \(\mathbb Q\) 上有定义，且这两个尖点在 \(j=\infty\) 上方的局部次数不同，故 Galois 群分别固定它们。于是 \(P=[(0)-(\infty)]\) 是有理挠点，阶整除十。它并非零点，因为该曲线亏格为一，以 \(\infty\) 为原点的 Abel--Jacobi 映射为同构，而两个尖点不同。
+
+ 由\cref{n3:ex:optimal-modular-curve-eleven}，这个 Jacobi 簇在素数二、三处均有好约化，且两个剩余域上的点数都是五。在一个好素数 \(p\)，素于 \(p\) 的挠子群约化时单射：对每个与 \(p\) 互素的 \(m\)，\(m\) 阶挠群概形有限平展，两截面若在特殊纤维相等，在严格 Hensel 局部化上就已相等。特别地，\(P\) 模三约化不改变其阶，故其阶是五。阶与三互素的全体有理挠点组成的子群也注入这个五阶群，三幂挠点又能注入模二的五阶群，因而只能是零。全体有理挠点遂由 \(P\) 生成。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:modular-degree-area}
+ 设 \(\pi:X_0(N)\to E\) 是到椭圆曲线的非常值模参数化。取 \(E\) 的非零不变微分 \(\eta\)，并设 \(\pi^*\eta=2\pi i\,c f(z)\,\mathrm dz\)，其中 \(f\) 是权二尖点形式，\(c\ne0\)。写 \(\Lambda_\eta=\{\int_\gamma\eta:\gamma\in H_1(E(\mathbb C),\mathbb Z)\}\)。用周期格的基本平行四边形面积与 \(f\) 的 Petersson 范数表示 \(\deg\pi\)，并验证后复合一个同源怎样改变这个数。
+\end{exercise}
+\begin{solution}
+ 在 \(E(\mathbb C)=\mathbb C/\Lambda_\eta\) 上，\(\eta\) 对应于 \(\mathrm dw\)，所以 \((i/2)\eta\wedge\bar\eta\) 的积分是格的基本面积 \(A_\eta\)。除去有限多个分支值及其原像，\(\pi\) 是一个 \(\deg\pi\) 层覆盖。先在无分支的小圆盘上换元，再求和；除去的有限集面积为零，故拉回面积形式的总积分为 \((\deg\pi)A_\eta\)。代入题设的微分，得到
+ \[
+        \deg\pi=\frac{4\pi^2|c|^2}{A_\eta}
+                   \int_{\Gamma_0(N)\backslash\mathfrak H}
+                             |f(x+iy)|^2\,\mathrm dx\,\mathrm dy .
+ \]
+ 这里采用未除以群指数的 Petersson 内积，权二的 \(y^2\) 正好与双曲面积元中的 \(y^{-2}\) 抵消。尖点形式的衰减保证积分收敛。
+
+ 若 \(v:E\to E'\) 是同源，取 \(E'\) 的非零不变微分 \(\eta'\)，写 \(v^*\eta'=a\eta\)。则 \(a\Lambda_\eta\subset\Lambda_{\eta'}\)，其指数是 \(\ker v\) 的阶 \(d\)，因为复环面间的这个映射由 \(w\mapsto aw\) 诱导。故 \(A_{\eta'}=|a|^2A_\eta/d\)，而新拉回微分中的常数变成 \(ac\)。在次数公式中代入这两项，得到 \(\deg(v\circ\pi)=d\deg\pi\)。
+\end{solution}

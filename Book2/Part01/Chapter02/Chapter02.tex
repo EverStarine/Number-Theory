@@ -1,0 +1,206 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第2章　Dirichlet 级数与积分反演
+% 纲要位置：数论计划纲要.md，第 1344 行。
+
+\chapter{Dirichlet 级数与积分反演}
+\label{n2:ch:02}
+\BookChapterNumber{n2:ch:02}
+
+\begin{chapterabstract}
+	已知一个 Dirichlet 级数，怎样求它在给定上限内的系数和？Mellin 反演把带光滑权的系数和写成竖线积分。Perron 公式处理权从 \(1\) 跳到 \(0\) 的情形，在整数端点给相应的系数半权。为了从积分求出渐近式，需要计算移动积分线时跨过的各极点的留数，并估计其余各边的积分。在指数权的例子中，\(\Gamma\) 函数沿竖直方向的衰减使这些积分易于估计。最后，在系数非负的条件下，我们从三角权和的渐近式推出原部分和的渐近式。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 在有限矩形上记录所跨极点及四边的积分，估计固定竖直带上 \(\Gamma\) 函数与复幂的乘积。
+		\item 在给定格上确定对偶格与余体积，利用高斯函数计算 \(\theta\) 级数在参数由 \(t\) 换成 \(1/t\) 时的变化。
+		\item 区分 Dirichlet 级数的三个收敛横坐标，从局部因子求对数导数，并判断非负系数何时阻止全纯延拓。
+		\item 对尖锐截断与光滑截断分别估计积分的尾部，用留数计算给定权下的主项，并检验去掉该权所需的条件。
+	\end{itemize}
+\end{learninggoals}
+
+\hyperref[n2:ch:01]{上一章}在求除数函数的部分和时，对每个 \(n\) 先数它的因数对，再把所得的 \(\tau(n)\) 相加。若取 \(\Re s>1\)，给每个 \(\tau(n)\) 乘上 \(n^{-s}\)，便可以用级数 \(\sum_{a\ge1}a^{-s}\) 的平方来表示同一组系数，因为因数对 \((a,b)\) 在乘积中贡献 \(a^{-s}b^{-s}=(ab)^{-s}\)。由此产生一个问题：如果已经知道这个乘积表示的函数，怎样从中取出上限以内的系数和？
+
+\ProseParagraphBreak
+
+先用平方数检验反演，因为小范围内的答案可以直接数出来。给正平方数 \(1,4,9,16,\ldots\) 的系数取 \(1\)，其余正整数的系数取 \(0\)。记 \(\zeta(z)=\sum_{n\ge1}n^{-z}\)（\(\Re z>1\)），则这些系数对应的级数是 \(1+4^{-s}+9^{-s}+16^{-s}+\cdots=\zeta(2s)\)，在 \(\Re s>1/2\) 绝对收敛。若上限略小于 \(9\)，只能数到 \(1,4\)。上限一到 \(9\)，就多了一个平方数。用一段有限长的竖线积分近似这个计数时，积分值随上限连续变化。让线段越来越长，正好落在 \(9\) 上的那一项在极限里会留下多少？
+
+\ProseParagraphBreak
+
+在上限为 \(x\) 的和里，系数 \(a_n\) 是否计入只取决于 \(n/x\) 是小于、等于还是大于 \(1\)。我们先用一个随 \(n/x\) 光滑变化的权，证明绝对收敛的反演公式，再研究权在 \(1\) 处跳跃时出现的误差。本章用到一元复分析的积分定理、最大模原理和 Taylor 展开，也会用到交换积分次序的条件和支配收敛定理。\secref{n2:sec:0101}的卷积说明级数相乘时怎样合并系数，\secref{n2:sec:0102}的部分求和用来估计收敛区域内的尾项。
+
+\input{Part01/Chapter02/Section0201}
+\input{Part01/Chapter02/Section0202}
+\input{Part01/Chapter02/Section0203}
+\input{Part01/Chapter02/Section0204}
+\input{Part01/Chapter02/Section0205}
+
+\begin{chaptersummary}
+	Poisson 求和把沿格点平移后相加的函数展开成 Fourier 级数。频率属于对偶格，常数项等于原函数的积分除以格的余体积。在格点和中使用高斯权，变换后仍是高斯权，参数则从 \(t\) 变为 \(1/t\)。
+
+	\ProseParagraphBreak
+
+	Mellin 反演把权函数中 \(n/x\) 的伸缩变成对数坐标中的平移，从而可以使用 Fourier 反演。若权在正半轴内光滑且有紧支集，反复分部积分可知它的 Mellin 变换在每条竖直线上都有任意阶的衰减。若用区间 \((0,1)\) 的示性函数作权，变换在 \(\Re s>0\) 时为 \(1/s\)，在有限高度截断时须另估那些接近上限 \(x\) 的项。对章首的平方数取 \(x=9\)，让对称截断的高度趋于无穷时，\(1,4\) 各计一次，\(9\) 只计半次，积分趋于 \(2+\tfrac12\)。加回 \(9\) 对应的半项，才是闭区间内的平方数个数。
+
+	\ProseParagraphBreak
+
+	从绝对收敛域内向左移线时，若 \(F(s)W(s)\) 在 \(s=\alpha\) 有简单极点，其留数乘上 \(x^\alpha\) 就是相应的贡献。二重极点还会产生 \(x^\alpha\log x\) 项。估计新竖边和两条水平边后，才能判断留数是否给出了主项。若系数非负，三角权和的主项为 \(Cx^\rho/(\rho+1)\)（\(C,\rho>0\)），利用上限左右两侧的区间平均，可推出原部分和以 \(Cx^\rho\) 为主项。系数集中在 \(2\) 的幂上的例子则表明，同一竖直线上的非实极点也会影响部分和。\secref{n2:sec:0804}将检查素数计数所用的对数导数在整条边界线上的性质。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:gamma-one-line}
+	用反射公式与递推式求 \(\lvert\Gamma(1+it)\rvert^2\)（\(t\in\mathbb R\)）。核对 \(t=0\) 时的函数值，并求 \(|t|\to\infty\) 时 \(\lvert\Gamma(1+it)\rvert\) 的渐近等价式。
+\end{exercise}
+\begin{solution}
+	当 \(t\ne0\) 时，在\eqref{n2:eq:gamma-reflection}中置 \(s=it\)，并乘以 \(it\)。由递推式和积分定义的共轭对称性，左边成为 \(\Gamma(1+it)\Gamma(1-it)=|\Gamma(1+it)|^2\)。因 \(\sin(\pi it)=i\sinh(\pi t)\)，所得精确值为 \(\pi t/\sinh(\pi t)\)。在 \(t=0\) 处，\(\Gamma(1)=1\)，也等于右端的极限。当 \(|t|\to\infty\) 时，\(|\sinh(\pi t)|\sim e^{\pi|t|}/2\)，故所求模长等价于 \(\sqrt{2\pi|t|}\,e^{-\pi|t|/2}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:mellin-barnes-resolvent}
+	固定 \(0<c<1\)。用反射公式与围道移动证明，对每个 \(x>0\)，
+	\[
+		\frac{1}{2\pi i}\int_{(c)}\Gamma(s)\Gamma(1-s)x^{-s}\,\mathrm ds
+		=\frac{1}{1+x}.
+	\]
+	说明在 \(x<1\) 与 \(x>1\) 时各应向哪一边移线，并求 \(x=1\) 处的积分。
+\end{exercise}
+\begin{solution}
+	由\eqref{n2:eq:gamma-reflection}，被积函数是 \(\pi x^{-s}/\sin(\pi s)\)，它在整数 \(k\) 处的留数为 \((-1)^k x^{-k}\)。因为 \(|\sin(\pi(u+it))|^2=\sin^2(\pi u)+\sinh^2(\pi t)\)，沿固定带的水平边，当高度趋于无穷时，被积函数按 \(e^{-\pi|t|}\) 衰减，原竖直积分也绝对收敛。若 \(0<x<1\)，向左移到 \(\Re s=-N-\tfrac12\)，其中 \(N\) 为正整数。在新线上 \(|\sin(\pi s)|=\cosh(\pi t)\)，新积分为 \(O(x^{N+1/2})\)，常数与 \(N\) 无关。按\eqref{n2:eq:rectangle-shift}，原积分为新积分加上 \(\sum_{j=0}^N(-1)^j x^j\)。令 \(N\to\infty\)，得 \(1/(1+x)\)。
+
+	若 \(x>1\)，向右移到 \(\Re s=N+\tfrac12\)。此时新积分为 \(O(x^{-N-1/2})\)，原积分是新积分减去所跨留数之和。令 \(N\to\infty\)，得到 \(\sum_{j\ge1}(-1)^{j+1}x^{-j}=1/(1+x)\)。在原线上，\(x\in[1/2,2]\) 时 \(|x^{-s}|=x^{-c}\) 一致有界，剩下的因子 \(\pi/|\sin(\pi(c+it))|\) 对 \(t\) 可积。故可在原积分中令 \(x\to1\)，得到该点的值 \(1/2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:alternating-theta}
+	对 \(t>0\)，令 \(S(t)=\sum_{n\in\mathbb Z}(-1)^n e^{-\pi t n^2}\)。应用 Poisson 求和，把 \(S(t)\) 写成含 \(1/t\) 的指数和。求 \(t\downarrow0\) 时按不同衰减速度分组后衰减最慢的两项及其系数，并估计其余各项的总和。
+\end{exercise}
+\begin{solution}
+	因 \((-1)^n=e(n/2)\)，在\eqref{n2:eq:shifted-poisson}中对 \(L=\mathbb Z,\ y=0\) 取 \(f(u)=e(u/2)e^{-\pi t u^2}\)。乘上 \(e(u/2)\) 把 Fourier 变换的自变量换成 \(\xi-\tfrac12\)，故由\cref{n2:lem:fourier-gaussian}得到
+	\[
+		S(t)=t^{-1/2}\sum_{k\in\mathbb Z}e^{-\pi(k-1/2)^2/t}.
+	\]
+	最近的两个整数 \(0,1\) 距 \(1/2\) 都是 \(1/2\)，次近的 \(-1,2\) 距离都是 \(3/2\)。其余距离至少为 \(5/2\)。当 \(0<t\le1\) 时，从这些余项中提出 \(e^{-25\pi/(4t)}\)，余下和至多为 \(\sum_{|k-1/2|\ge5/2}e^{-\pi((k-1/2)^2-25/4)}<\infty\)。因此
+	\[
+		S(t)=t^{-1/2}\bigl(2e^{-\pi/(4t)}+2e^{-9\pi/(4t)}
+			+O(e^{-25\pi/(4t)})\bigr).
+	\]
+\end{solution}
+
+\begin{exercise}\label{n2:ex:mellin-multiplicative-convolution}
+	设 \(f,g\) 是正半轴上的复值可测函数。固定 \(c\in\mathbb R\)，假设 \(f\) 和 \(g\) 都对权 \(u^{c-1}\) 绝对可积。证明乘法卷积
+	\[
+		h(x)=\int_0^\infty f(u)g(x/u)\,\frac{\mathrm du}{u}
+	\]
+	对几乎所有 \(x>0\) 绝对收敛，并求 \(\Re s=c\) 上的 \(\mathcal M h(s)\)。取 \(c>0\) 和 \(f=g=\mathbf1_{(0,1)}\)，直接计算 \(h\) 及其 Mellin 变换，核对所得公式。
+\end{exercise}
+\begin{solution}
+	先对模长作二重积分。用非负性交换积分次序，在 \(x\) 的积分中置 \(v=x/u\)，即有
+	\[
+		\int_0^\infty\!\!\int_0^\infty |f(u)g(x/u)|\,\frac{\mathrm du}{u}\,
+			x^{c-1}\,\mathrm dx
+		=\left(\int_0^\infty |f(u)|u^{c-1}\,\mathrm du\right)
+		 \left(\int_0^\infty |g(v)|v^{c-1}\,\mathrm dv\right)<\infty .
+	\]
+	由于 \(x^{c-1}>0\)，内积分对几乎所有 \(x>0\) 有限，且 \(h\) 对权 \(x^{c-1}\) 绝对可积。于是当 \(\Re s=c\) 时，也可在原复值积分中交换次序。同一换元给出 \(x^s=(uv)^s=u^sv^s\) 及 \(\mathrm dx/x=\mathrm dv/v\)，故 \(\mathcal M h(s)=\mathcal M f(s)\mathcal M g(s)\)。
+
+	在给定算例中取 \(c>0\)。两个示性函数都取 \(1\) 恰好要求 \(x<u<1\)，故 \(h(x)=-\log x\)（\(0<x<1\)），在 \(x\ge1\) 时为零。对 \(\Re s>0\)，其变换为 \(\int_0^1(-\log x)x^{s-1}\,\mathrm dx=1/s^2\)，这里分部积分的零端边界消失是因为 \(x^{\Re s}\log x\to0\)。另一方面，每个示性函数的变换都是 \(1/s\)，两者相乘给出同一结果。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:squared-divisor-series}
+	求 \(\tau(n^2)\) 的 Dirichlet 级数，在 \(\Re s>1\) 用 \(\zeta(s)\) 与 \(\zeta(2s)\) 表示它，并核对 \(12^{-s}\) 的系数。
+\end{exercise}
+\begin{solution}
+	若 \(p^k\) 恰整除 \(n\)，则 \(n^2\) 的约数中 \(p\) 的指数可以取 \(0,\ldots,2k\)，所以局部系数是 \(2k+1\)。在 \(|z|<1\) 时，将几何级数与它的导数合并，得到 \(\sum_{k\ge0}(2k+1)z^k=(1+z)/(1-z)^2=(1-z^2)/(1-z)^3\)。令 \(z=p^{-s}\)。
+
+	对 \(\sigma=\Re s>1\)，记 \(r=p^{-\sigma}\le2^{-\sigma}\)。每个局部级数中非常数项的模之和为 \((3r-r^2)/(1-r)^2=O_\sigma(p^{-\sigma})\)。这些和对素数求和仍收敛。由 \(1+u\le e^u\) 知，绝对值级数的有限乘积有统一的上界。展开它们并让素数范围增大，就得到原级数的绝对收敛性。现在对原级数用 Euler 乘积，得到 \(\sum_n\tau(n^2)n^{-s}=\zeta(s)^3/\zeta(2s)\)。因为 \(12=2^2\cdot3\)，相应系数为 \(5\cdot3=15\)，而 \(144=2^4\cdot3^2\) 确有 \(15\) 个正约数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:vertical-coefficient}
+	设 \(F(s)=\sum_n a_n n^{-s}\) 在实点 \(b\) 绝对收敛。固定正整数 \(m\)，证明
+	\[
+	 \lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}F(b+it)m^{it}\,\mathrm dt=a_m m^{-b}.
+	\]
+\end{exercise}
+\begin{solution}
+	将 \(F(b+it)m^{it}\) 展开后，第 \(n\) 项是 \(a_n n^{-b}\exp(it\log(m/n))\)。由于各项的模至多为 \(|a_n|n^{-b}\) 且这个上界可求和，可以逐项积分。\(n=m\) 时指数因子恒为 \(1\)。当 \(n\ne m\) 时，积分平均为 \(\sin(T\log(m/n))/(T\log(m/n))\)，模至多为 \(1\)，且对每个固定的 \(n\ne m\) 趋于零。再用同一个可求和上界交换求和与极限，只留下 \(a_m m^{-b}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:twisted-power-sum}
+	固定实数 \(v\ne0\)，令 \(a_n=n^{iv}\)。求对应的 Dirichlet 级数亚纯延拓到 \(\Re s>0\) 后的极点，并通过直接求和检验相应 Perron 被积函数的留数。
+\end{exercise}
+\begin{solution}
+	原级数在 \(\Re s>1\) 等于 \(\zeta(s-iv)\)。由式\eqref{n2:eq:zeta-floor-continuation}，所给半平面内唯一极点为 \(s=1+iv\)，是留数为 \(1\) 的简单极点。因此 \(F(s)x^s/s\) 在该点的留数为 \(x^{1+iv}/(1+iv)\)。也可以直接对原和作估计。比较 \(n^{iv}\) 与 \(\int_n^{n+1}u^{iv}\,\mathrm du\)。在该区间上导数的模为 \(|v|/u\)，故每项之差至多为 \(|v|/n\)。把末端从 \(\lfloor x\rfloor+1\) 截到 \(x\) 所引入的误差绝对值至多为 \(1\)。由 \(\int_1^x u^{iv}\,\mathrm du=(x^{1+iv}-1)/(1+iv)\)，得到 \(\sum_{n\le x}n^{iv}=x^{1+iv}/(1+iv)+O_v(\log(2x))\)。当 \(x\) 为正整数时，Perron 公式中的半权和与这个和只差 \(a_x/2\)，其模为 \(1/2\)，不影响主项。主项除以 \(x\) 后留下 \(e^{iv\log x}/(1+iv)\)，随 \(\log x\) 振荡。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:coprime-six-smooth}
+	设 \(w\in C_c^\infty((0,\infty))\)。用移线证明，对任意固定 \(0<\eta<1\) 及 \(x\ge1\)，
+	\[
+	 \sum_{\gcd(n,6)=1} w(n/x)=\frac{x}{3}\int_0^\infty w(u)\,\mathrm du+O_{w,\eta}(x^\eta).
+	\]
+	用模 \(6\) 的剩余类核对主项系数。
+\end{exercise}
+\begin{solution}
+	在 \(\Re s>1\)，去掉被 \(2\) 或 \(3\) 整除的整数，得到 \(F(s)=(1-2^{-s})(1-3^{-s})\zeta(s)\)。由式\eqref{n2:eq:zeta-floor-continuation}，\(F\) 在 \(\eta\le\Re s\le2\) 内只有极点 \(s=1\)，留数为 \((1-\tfrac12)(1-\tfrac13)=1/3\)。两个有限因子在带中有界，\(\zeta\) 在大高度为 \(O_\eta(1+|t|)\)。用\eqref{n2:eq:smooth-dirichlet-inversion}反演，从 \(\Re s=2\) 移至 \(\Re s=\eta\)。用\eqref{n2:eq:mellin-support-bound}取 \(j=3\) 估计 Mellin 变换，得到 \(O_{w,\eta}((1+|t|)^{-3})\) 的界。因此水平边积分趋于零，新竖边绝对积分为 \(O_{w,\eta}(x^\eta)\)。被积函数在 \(s=1\) 处的留数为 \(x\mathcal Mw(1)/3\)。若 \(\mathcal Mw(1)=0\)，这里的奇点可去，留数为零。模 \(6\) 每周期恰有 \(1,5\) 两个可逆类，故密度也为 \(2/6=1/3\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:perron-transition}
+	固定 \(c>0\)。让 Perron 核的自变量 \(y=e^{v/T}\) 随截断高度 \(T\) 趋近于 \(1\)。对每个实数 \(v\)，求 \(\lim_{T\to\infty}K_T(e^{v/T};c)\)，并证明收敛在 \(v\) 的任一有界区间上一致。
+\end{exercise}
+\begin{solution}
+	在有限积分中对 \(v\) 求导。因 \(y^s=e^{sv/T}\)，求导得到的因子 \(s/T\) 消去分母中的 \(s\)。令 \(s=c+it\)，于是
+	\[
+	 \frac{\mathrm d}{\mathrm dv}K_T(e^{v/T};c)
+	  =\frac{e^{cv/T}}{2\pi T}\int_{-T}^Te^{itv/T}\,\mathrm dt
+	  =\frac{e^{cv/T}}{\pi}\frac{\sin v}{v}.
+	\]
+	在 \(v=0\) 按连续值取 \(\sin v/v=1\)。在包含 \(0\) 的任一有界区间上，\(e^{cv/T}\) 一致趋于 \(1\)，故从 \(0\) 积到 \(v\) 后仍一致收敛。由 \(K_T(1;c)\to\tfrac12\) 得所求极限为 \(\tfrac12+\pi^{-1}\int_0^v(\sin u)/u\,\mathrm du\)。例如固定 \(v>0\) 时，虽然 \(y>1\)，\(y\) 却在趋近 \(1\)。此时应采用这个过渡值；定点极限 \(K_T(y;c)\to1\) 对这样的 \(y\) 不适用。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:quadratic-riesz-kernel}
+	设 \(F(s)=\sum_n a_n n^{-s}\) 在实点 \(c>0\) 绝对收敛。求二次权 \((1-u)_+^2\) 的 Mellin 变换，并证明
+	\[
+	 \sum_{n\le x}a_n(1-n/x)^2
+	 =\frac1{2\pi i}\int_{(c)}\frac{2 F(s)x^s}{s(s+1)(s+2)}\,\mathrm ds
+	 \qquad(x>0).
+	\]
+\end{exercise}
+\begin{solution}
+	对 \(\Re s>0\)，展开 \((1-u)^2\) 后逐项积分得 \(\int_0^1(1-u)^2u^{s-1}\,\mathrm du=1/s-2/(s+1)+1/(s+2)=2/[s(s+1)(s+2)]\)。直接证明反演时，在\eqref{n2:eq:triangular-dirichlet-inversion}中把尺度写成 \(v\)，两边乘 \(2v/x^2\)，再对 \(0<v<x\) 积分。单个系数的权变为 \(\int_n^x 2(v-n)\,\mathrm dv/x^2=(1-n/x)^2\)（\(n\le x\)）。右边的 \(v^s\) 则变成 \(2x^s/(s+2)\)。交换积分合法，因为 \(F(c+it)\) 有界，\(|s(s+1)|^{-1}\) 沿竖线可积，且 \(\int_0^x v^{c+1}\,\mathrm dv\) 有限。即使 \(x\) 是正整数，端点项的权也等于零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:strip-zeta-growth}
+	仅用 \(\zeta\) 的定义级数、\eqref{n2:eq:zeta-floor-continuation}及条带插值，证明 \(|t|\ge2\) 时 \(\zeta(3/4+it)=O((1+|t|)^{3/4})\)。
+\end{exercise}
+\begin{solution}
+	令 \(g(s)=(s-1)\zeta(s)/(s+1)\)，在 \(s=1\) 取可去延拓。它在 \(1/2\le\Re s\le3/2\) 上全纯且有多项式增长：在 \(|t|\ge2\) 直接用取整积分估计，在 \(|t|\le2\) 用紧性。左边界的界为 \(O(1+|t|)\)，右边界由 \(\sum_n n^{-3/2}<\infty\) 得 \(O(1)\)。取 \(\theta=1/4\)，式\eqref{n2:eq:strip-interpolation}给出 \(g(3/4+it)=O((1+|t|)^{3/4})\)。在所给高度，\((s+1)/(s-1)\) 一致有界，乘回即可。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:jensen-zeta-box}
+	不用 \(\zeta\) 的零点分布定理，证明 \(T\ge4\) 时矩形 \(1\le\Re s\le2,\ T\le\Im s\le T+1\) 内的 \(\zeta\) 零点数为 \(O(\log T)\)，按重数计。
+\end{exercise}
+\begin{solution}
+	取圆心 \(z_0=2+i(T+1/2)\)，这样可以在 \(\Re s=2\) 上用绝对收敛的 Euler 乘积估计圆心的函数值。整个矩形到圆心的最大距离为 \(\sqrt{5}/2<5/4\)，所以只须数半径 \(5/4\) 的圆盘内的零点。在更大的圆盘 \(|s-z_0|\le3/2\) 上，\(\Re s\ge1/2\)，且远离极点 \(1\)，由式\eqref{n2:eq:zeta-floor-continuation}得 \(|\zeta(s)|\ll T\)。在圆心处由 Euler 乘积得
+	\(\displaystyle |\zeta(z_0)|^{-1}\le\prod_p(1+p^{-2})\le\prod_p(1-p^{-2})^{-1}=\zeta(2)\)。
+	在 \(7/5<R<3/2\) 中选圆周不经过零点的半径，对内半径 \(r=5/4\) 用\cref{n2:lem:jensen-disk}。分母 \(\log(R/r)\ge\log(28/25)>0\)，分子至多为 \(\log T+O(1)\)，即得所求界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:smoothed-double-pole}
+	设 \(w\in C_c^\infty((0,\infty))\)、\(W=\mathcal Mw\)。求 \(\sum_{n\ge1}\tau(n)w(n/x)\) 中的 \(x\log x\) 项和 \(x\) 项，并将余项估为 \(O_{w,\eta}(x^\eta)\)，其中 \(0<\eta<1\) 固定，\(x\ge1\)。
+\end{exercise}
+\begin{solution}
+	先求 \(\zeta\) 在 \(1\) 处的常数项。对整数 \(N\ge2\)，逐个单位区间积分，得
+	\(\int_1^N\{u\}u^{-2}\,\mathrm du=\sum_{k=1}^{N-1}(\log(1+1/k)-1/(k+1))=1+\log N-\sum_{k=1}^N1/k\)。
+	令 \(N\to\infty\)，上式右端趋于 \(1-\gamma\)。由\eqref{n2:eq:zeta-floor-continuation}及\cref{n2:lem:harmonic-remainder}，有 \(\zeta(s)=(s-1)^{-1}+\gamma+O(|s-1|)\)。代入 \(\zeta(s)^2 W(s)x^s\)，其留数为
+	\[
+	 x\bigl(W(1)\log x+2\gamma W(1)+W'(1)\bigr).
+	\]
+	在初始直线 \(\Re s=2\) 上，\(\sum_n\tau(n)n^{-s}=\zeta(s)^2\) 绝对收敛，故可用式\eqref{n2:eq:smooth-dirichlet-inversion}。在 \(\eta\le\Re s\le2,\ |t|\ge1\) 上，\(\zeta^2=O_\eta((1+|t|)^2)\)，而 \(W=O_{w,\eta}((1+|t|)^{-4})\)。水平边趋于零，新竖边为 \(O_{w,\eta}(x^\eta)\)，所以所求总和就是上式加上这个余项。在这里 \(W(1)=\int_0^\infty w(u)\,\mathrm du\)，\(W'(1)=\int_0^\infty w(u)\log u\,\mathrm du\)。若 \(W(1)=0\)，则 \(x\log x\) 项消失，\(x\) 项的系数仅为 \(W'(1)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:signed-tauber-failure}
+	构造一列实数 \(a_n\)，使 \(\sum_{n\le x}a_n(1-n/x)\sim x/2\)，但 \(A(x)/x\) 没有极限，其中 \(A(x)=\sum_{n\le x}a_n\)。
+\end{exercise}
+\begin{solution}
+	直接构造部分和，让 \(A(k)/k\) 在偶整数上为 \(2\)，在奇整数上为 \(0\)。具体地，置 \(A(0)=0\)，在偶整数 \(k\) 上取 \(A(k)=2k\)，在奇整数 \(k\) 上取 \(A(k)=0\)，再以 \(a_k=A(k)-A(k-1)\) 定义系数。所得部分和在实数处满足 \(A(u)=A(\lfloor u\rfloor)\)。在 \([2j,2j+2)\) 上，\(A(u)\) 的积分为 \(4j\)，与 \(\int_{2j}^{2j+2}u\,\mathrm du=4j+2\) 只差 \(2\)。设 \(I(x)=\int_0^x A(u)\,\mathrm du\)，则
+	\(I(2m)=4\sum_{j=0}^{m-1}j=2m(m-1)\)。
+	在 \(2m\le x<2m+2\) 上，新增的积分为 \(O(m)\)，所以 \(I(x)=x^2/2+O(x)\)。除以 \(x\) 就是题设的三角权和。另一方面，偶整数处 \(A(k)/k=2\)，奇整数处为 \(0\)。差商夹逼失效的地方正是 \(A\) 在偶数与随后的奇数之间向下跳跃。
+\end{solution}

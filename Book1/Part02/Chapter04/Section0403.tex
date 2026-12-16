@@ -1,0 +1,148 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 4.3 多项式的不可约性与重根
+% 纲要位置：数论计划纲要.md，第 261 行。
+
+\section{多项式的不可约性与重根}
+\label{n1:sec:0403}
+
+给定一个根 \(\alpha\) 来定义数域 \(\mathbb Q(\alpha)\) 时，要算数域的次数，需要知道 \(\alpha\) 的最小多项式。若给出的方程不是首一的，可以先将所有系数同除以首项系数，但这样可能产生分数。例如 \(2X^2-1\) 改为首一以后是 \(X^2-1/2\)。它的根是否还可能满足另一条首一整系数方程？
+
+\ProseParagraphBreak
+
+若 \(\alpha\) 还满足一条首一整系数方程，它的最小多项式便是该方程左边的一个首一因子。因此，回答上面的问题，需要知道首一整系数多项式分解以后，首一因子会不会出现分数系数。解决这一点后，本节用模素数的分解判断多项式是否不可约，并用结式判断两个多项式是否有公共根。
+
+% 纲要位置：数论计划纲要.md，第 263 行。
+\subsection{Gauss 引理与系数整性}
+\label{n1:subsec:0403:01}
+
+非零整系数多项式 \(f\) 的各系数的正最大公因子称为它的\term[rongdu]{容度}[content]，记为 \(c(f)\)。容度为 \(1\) 的多项式称为\term[benyuanduoxiangshi]{本原多项式}[primitive polynomial]。将 \(f\) 的各个系数同除以 \(c(f)\)，就得到一个本原多项式。要证明两个本原多项式的乘积仍然本原，只需逐个素数 \(p\) 检查：乘积的系数会不会全被 \(p\) 整除？这等价于问，将两个因子模 \(p\) 约化以后，它们的乘积会不会变成零多项式。这是证明\term[duoxiangshiGaussyinli]{多项式的 Gauss 引理}[Gauss's lemma for polynomials]所用的办法。
+
+\begin{lemma}[多项式的 Gauss 引理]\label{n1:lem:polynomial-gauss}
+	设 \(f,g\) 为非零整系数多项式，则 \(c(fg)=c(f)c(g)\)。若本原多项式 \(F\) 在 \(\mathbb Q[X]\) 中有分解 \(F=uv\)，其中 \(u,v\) 都有正次数，则可写成 \(F=GH\)，其中 \(G,H\in\mathbb Z[X]\)，且 \(\deg G=\deg u,\ \deg H=\deg v\)。
+\end{lemma}
+
+\begin{proof}
+	先设 \(f,g\) 都本原。对每个素数 \(p\)，它们在 \(\mathbb F_p[X]\) 中的像都非零。域上的两个非零多项式的乘积非零，所以 \(p\) 不会整除 \(fg\) 的每个系数。于是 \(fg\) 本原。对任意 \(f,g\)，分别提出容度便得到乘法公式。
+
+	设本原多项式 \(F\) 分解成两个有理系数多项式的乘积。先对每个因子清去分母，再除以它的容度，就得到本原的整系数多项式 \(G,H\)。把提出的有理数合在一起，写成 \(F=(r/s)GH\)，其中 \(r,s\) 互素，且 \(s>0\)。把等式写成 \(sF=rGH\)，两边取容度。因为 \(F,G,H\) 都本原，刚证出的容度乘法公式给出 \(s=\lvert r\rvert\)，所以 \(r/s=\pm1\)。把符号并入 \(G\) 或 \(H\)，便得到整系数分解。
+\end{proof}
+
+\begin{corollary}\label{n1:cor:monic-integral-factors}
+	首一整系数多项式在 \(\mathbb Q[X]\) 中的每个首一因子都属于 \(\mathbb Z[X]\)。因此，代数数 \(\alpha\) 满足一条首一整系数方程，当且仅当它在 \(\mathbb Q\) 上的首一最小多项式属于 \(\mathbb Z[X]\)。
+\end{corollary}
+
+\begin{proof}
+	将给定的多项式写成两个首一有理系数多项式的乘积。分别清去分母并除去容度，得到本原整系数多项式 \(G,H\)，可取首项系数 \(a,b\) 为正。由于原来的两个因子首一，它们分别是 \(G/a,H/b\)。因此 \(GH\) 等于原多项式的 \(ab\) 倍。左边本原，右边容度为 \(ab\)，所以 \(a=b=1\)。若 \(\alpha\) 满足首一整系数方程，它的首一最小多项式整除该方程的左端，于是也有整数系数。反过来，若最小多项式有整数系数，它本身就给出所求方程。
+\end{proof}
+
+例如 \(\sqrt{2}/2\) 的首一最小多项式为 \(X^2-1/2\)，因为它的两个根都不是有理数。由\cref{n1:cor:monic-integral-factors}，虽然 \(\sqrt{2}/2\) 满足 \(2X^2-1=0\)，它不能满足首一整系数方程。
+
+% 纲要位置：数论计划纲要.md，第 264 行。
+\subsection{Eisenstein 判据、平移与模素数约化}
+\label{n1:subsec:0403:02}
+
+设 \(p\) 为素数，整系数多项式 \(f\) 的首项系数模 \(p\) 非零。若 \(f\) 能在 \(\mathbb Z[X]\) 中分解为两个正次数多项式的乘积，则这两个多项式的首项系数都不被 \(p\) 整除，约化后次数都不会下降。这样，有时能从约化后的不可约性推出原式不可约。即使约化后可约，模 \(p\) 的因子也可能限制整系数因子的系数。\term[Eisensteinpanju]{Eisenstein 判据}[Eisenstein's criterion]\footnote{艾森斯坦（Ferdinand Gotthold Max Eisenstein，1823--1852），德国数学家，研究高次互反律与二次型。}正是这种限制的一个用法。
+
+\begin{theorem}[模素数判据与 Eisenstein 判据]\label{n1:thm:eisenstein-test}
+	设 \(f=a_mX^m+\cdots+a_0\in\mathbb Z[X]\) 本原，\(m\ge1\)，且素数 \(p\) 不整除 \(a_m\)。下列任一条件都能推出 \(f\) 在 \(\mathbb Q[X]\) 中不可约。
+	\begin{enumerate}
+		\item \(f\) 模 \(p\) 的像在 \(\mathbb F_p[X]\) 中不可约。
+		\item \(p\) 整除 \(a_0,\ldots,a_{m-1}\)，且 \(p^2\nmid a_0\)。
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	若 \(f\) 在 \(\mathbb Q[X]\) 中可约，由\cref{n1:lem:polynomial-gauss}可写 \(f=gh\)，其中 \(g,h\in\mathbb Z[X]\) 都有正次数。因为 \(p\nmid a_m\)，二者的首项在模 \(p\) 后都保留。因此 \(\bar f=\bar g\bar h\) 是正次数分解，与第一种条件矛盾。在第二种条件下 \(\bar f=\bar a_m X^m\)。域上多项式有唯一分解，故 \(\bar g,\bar h\) 都是非零常数乘以 \(X\) 的正次幂。于是 \(p\) 同时整除 \(g(0),h(0)\)，推出 \(p^2\mid a_0\)，也矛盾。
+\end{proof}
+
+例如 \(X^3+X+1\) 在 \(\mathbb F_2\) 的两个元素上都取值 \(1\)。三次多项式只要可约就有一次因子，故由第一种判据，\(X^3+X+1\) 在 \(\mathbb Q[X]\) 中不可约。保留次数的条件不可略去。\((2X+1)(X+1)\) 模 \(2\) 后只剩不可约的一次多项式 \(X+1\)，第一个因子的次数已经下降。
+
+\ProseParagraphBreak
+
+平移也有助于发现第二种条件。代换 \(X\mapsto X+1\) 的逆代换是 \(X\mapsto X-1\)，故平移保持有理系数分解的次数。对 \(X^4+1\) 作此代换，得到
+\[
+	(X+1)^4+1=X^4+4X^3+6X^2+4X+2.
+\]
+除首项外各系数均为偶数，而常数项不被 \(4\) 整除。因此平移后的多项式以及原来的 \(X^4+1\) 都在 \(\mathbb Q[X]\) 中不可约。
+
+% 纲要位置：数论计划纲要.md，第 265 行。
+\subsection{结式、判别式与重根}
+\label{n1:subsec:0403:03}
+
+要查 \(f,g\) 是否有正次数公因子，可以问能否用 \(u f+v g\) 得到常数 \(1\)。若有正次数公因子，它会整除每个这样的组合，因此没有一个组合能等于 \(1\)。设 \(k\) 是域，\(f,g\in k[X]\) 非零，\(m=\deg f\ge1,\ n=\deg g\ge0\)，\(f\) 的首项系数为 \(a\)。限制 \(\deg u<n,\ \deg v<m\)（\(n=0\) 时取 \(u=0\)），使 \(uf+vg\) 的次数小于 \(m+n\)。所有这样的组合都由下列 \(m+n\) 个多项式线性张成：
+\[
+	X^{n-1}f,\ldots,f,\qquad X^{m-1}g,\ldots,g
+\]
+将每个多项式的系数按降幂顺序写成长度为 \(m+n\) 的行向量，缺项补零。所得方阵的行列式称为 \(f,g\) 的\term[jieshi]{结式}[resultant]，记为 \(\operatorname{Res}(f,g)\)。\symidx{\(\operatorname{Res}(f,g)\)：两个多项式的结式}如果 \(f,g\) 有正次数公因子，常数 \(1\) 就不在这些行的张成空间内，因此行列式为零。若 \(n=0\)，第一组多项式为空，第二组是 \(gX^{m-1},\ldots,g\)，所以行列式就是 \(g^m\)。
+
+\begin{lemma}[结式的根乘积公式]\label{n1:lem:resultant-roots}
+	按重数记 \(f\) 在分裂域中的根为 \(\alpha_1,\ldots,\alpha_m\)，则
+	\[
+		\operatorname{Res}(f,g)=a^n\prod_{i=1}^m g(\alpha_i).
+	\]
+	若 \(n\ge1\)，则 \(\operatorname{Res}(g,f)=(-1)^{mn}\operatorname{Res}(f,g)\)。
+\end{lemma}
+
+\begin{proof}
+	在次数小于 \(m+n\) 的多项式空间中，改用有序基
+	\[
+		X^{n-1}f,\ldots,f,\ X^{m-1},\ldots,1.
+	\]
+	这组多项式的次数依次是 \(m+n-1,\ldots,0\)，前 \(n\) 个的首项系数是 \(a\)，其余是 \(1\)。因此它在原降幂基下的系数矩阵为三角阵，行列式为 \(a^n\)。现在用新基写出结式矩阵的各行。前 \(n\) 行正是新基的前 \(n\) 个向量，给出一个单位块。对后 \(m\) 行，将 \(X^{m-1}g,\ldots,g\) 分别除以 \(f\)。商所对应的项落在前 \(n\) 个坐标中，余式的系数落在后 \(m\) 个坐标中。这些余式给出的方阵就是商环 \(k[X]/(f)\) 上乘以 \(g\) 的矩阵，行、列的约定只会使其转置。因此结式等于 \(a^n\) 乘以这个乘法算子的行列式。
+
+	把系数扩充到分裂域。令 \(P_0=1,\ P_j=\prod_{i=1}^j(X-\alpha_i)\)。在商环中，\(P_0,\ldots,P_{m-1}\) 的次数各不相同且首项系数都是 \(1\)，它们构成一组基。关系 \(XP_{j-1}=\alpha_jP_{j-1}+P_j\) 和 \(P_m=0\) 表明，乘以 \(X\) 的矩阵是三角阵，对角元依次为 \(\alpha_1,\ldots,\alpha_m\)。代入 \(g\) 得到对角元 \(g(\alpha_1),\ldots,g(\alpha_m)\)，证明了乘积公式。若再把 \(g\) 分解成一次因子，交换 \(f,g\) 会把每个根差反号，共有 \(mn\) 个根差，故得第二式。
+\end{proof}
+
+\begin{theoremdefinition}\label{n1:prop:polynomial-discriminant}
+	设 \(f\in k[X]\) 的次数为 \(m\ge1\)，首项系数为 \(a\)，在分裂域中按重数列出根 \(\alpha_1,\ldots,\alpha_m\)。它的\term[duoxiangshipanbieshi]{多项式判别式}[polynomial discriminant]为
+	\[
+		\operatorname{disc}(f)=a^{2m-2}\prod_{i<j}(\alpha_i-\alpha_j)^2.
+	\]
+	它为零当且仅当 \(f\) 有重根。若 \(m\) 在 \(k\) 中非零，形式导数 \(f'\) 的次数为 \(m-1\)，此时
+	\[
+		\operatorname{disc}(f)=(-1)^{m(m-1)/2}a^{-1}\operatorname{Res}(f,f').
+	\]
+\end{theoremdefinition}
+\symidx{\(\operatorname{disc}(f)\)：多项式的判别式}
+
+\begin{proof}
+	根差的平方为零恰好表示两个根相等。对 \(f(X)=a\prod_j(X-\alpha_j)\) 求导，再令 \(X=\alpha_i\)，得到 \(f'(\alpha_i)=a\prod_{j\ne i}(\alpha_i-\alpha_j)\)。有重根时这一等式仍成立。对所有 \(i\) 取乘积，每一对根贡献的两项之积是 \(-(\alpha_i-\alpha_j)^2\)，所以
+	\[
+		\prod_{i=1}^m f'(\alpha_i)
+		=(-1)^{m(m-1)/2}a^m\prod_{i<j}(\alpha_i-\alpha_j)^2 .
+	\]
+	若 \(f'=0\)，上式表明判别式为零。若 \(f'\ne0\)，记 \(n=\deg f'\)。由\cref{n1:lem:resultant-roots}，左边等于 \(a^{-n}\operatorname{Res}(f,f')\)，故判别式属于 \(k\)。当 \(m\) 在 \(k\) 中非零时，\(n=m-1\)。将上式两边同乘 \((-1)^{m(m-1)/2}a^{m-2}\)，即得所述公式。
+\end{proof}
+
+取 \(f=X^3+uX+v\in\mathbb Q[X]\)。在商环 \(\mathbb Q[X]/(f)\) 中，\(X^3=-uX-v\)，所以
+\[
+	f'=3X^2+u,\qquad Xf'=-3v-2uX,\qquad X^2f'=-3vX-2uX^2 .
+\]
+将这三个元素在基 \(1,X,X^2\) 下的坐标依次写成列，便得到乘以 \(f'\) 的矩阵
+\[
+	\begin{pmatrix}u&-3v&0\\0&-2u&-3v\\3&0&-2u\end{pmatrix}.
+\]
+由于 \(f\) 首一，按\cref{n1:lem:resultant-roots}的证明，\(\operatorname{Res}(f,f')\) 就是这个矩阵的行列式 \(4u^3+27v^2\)。由\cref{n1:prop:polynomial-discriminant}，
+\begin{equation}\label{n1:eq:depressed-cubic-discriminant}
+	\operatorname{disc}(X^3+uX+v)=-4u^3-27v^2.
+\end{equation}
+
+% 纲要位置：数论计划纲要.md，第 266 行。
+\subsection{扩域中的公共根与模素数约化}
+\label{n1:subsec:0403:04}
+
+设 \(f,g\in k[X]\) 都有正次数。由\cref{n1:lem:resultant-roots}，结式为零表示 \(g\) 在 \(f\) 的某个根上取值为零，而这个根可能需要扩大系数域才能找到。
+
+\begin{proposition}\label{n1:prop:resultant-common-root}
+	设 \(f,g\in k[X]\) 都有正次数。以下三件事等价：\(\operatorname{Res}(f,g)=0\)，\(f,g\) 在 \(k[X]\) 中有正次数公因子，\(f,g\) 在某个扩域中有公共根。若 \(f,g\in\mathbb Z[X]\)，且素数 \(p\) 不整除二者的首项系数，则 \(p\mid\operatorname{Res}(f,g)\) 当且仅当模 \(p\) 后的两个多项式在 \(\overline{\mathbb F}_p\) 中有公共根。
+\end{proposition}
+
+\begin{proof}
+	结式为零时，根乘积公式给出分裂域中的一个公共根。反之，若某个扩域中有公共根，该根在 \(k\) 上的首一最小多项式同时整除 \(f,g\)。若有正次数公因子，取它在 \(f\) 的分裂域中的一个根，再用根乘积公式即得结式为零。对整系数多项式，两个首项系数模 \(p\) 都非零时，约化前后的系数矩阵大小与排列相同。行列式的整系数运算与约化可交换，于是 \(\overline{\operatorname{Res}(f,g)}=\operatorname{Res}(\bar f,\bar g)\)。对 \(\mathbb F_p\) 应用第一部分即得结论。
+\end{proof}
+
+\begin{example}\label{n1:exm:resultant-mod-three}
+	取 \(f=X^2+1,\ g=X^2+4\)。由于 \(g-f=3\)，有理数域的任何扩域中都没有公共根；在 \(f\) 的两个根上 \(g\) 都取值 \(3\)，所以 \(\operatorname{Res}(f,g)=9\)。模 \(3\) 后二者同为 \(X^2+1\)，在 \(\mathbb F_3\) 中都没有根。取 \(\mathbb F_3[T]/(T^2+1)\)，则 \(T\) 的类就是一个公共根。
+\end{example}
+
+若模 \(p\) 后有首项消失，原矩阵约化后的行列式仍等于原结式模 \(p\) 的值。若两个约化都非零且至少一个仍有正次数，可以把有正次数的多项式放在前面，按约化后的实际次数重新排结式矩阵。这个矩阵的阶数比原来小。若有一个约化为零多项式，或两个约化都成了常数，本节的结式定义就不再适用，须直接检查公共根。例如 \(f=2X+1,\ g=2X+3\) 的结式为 \(2\cdot3-2\cdot1=4\)，被 \(2\) 整除。模 \(2\) 后两个多项式都等于常数 \(1\)，所以在任何扩域中都没有公共根。

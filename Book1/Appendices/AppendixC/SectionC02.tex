@@ -1,0 +1,97 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1296 行。
+
+\section{三次与四次互反律}
+\label{n1:sec:C02}
+
+分母写成素元时，幂剩余符号实质上在它生成的素理想处计算。若交换分子和分母，原来的素元变成了待约化的元素。此时换用同一素理想的另一个生成元，可能改变计算结果。
+
+\ProseParagraphBreak
+
+例如范数为 \(5\) 的素理想处，四次符号的判别指数为 \(1\)。因此分子乘以单位 \(-1\)，符号就变号；而分母乘以 \(-1\) 并不会改变素理想。要交换两个素理想的生成元，先须对每个理想固定一个选择。\term[sancihufanlv]{三次互反律}[cubic reciprocity law]和\term[sicihufanlv]{四次互反律}[quartic reciprocity law]都用同余条件来作这个选择。
+
+\ProseParagraphBreak
+
+沿用 \(\omega=(-1+\sqrt{-3})/2\)，置 \(R_3=\mathbb Z[\omega]\)、\(\lambda_3=1-\omega\) 及 \(R_4=\mathbb Z[i]\)、\(\lambda_4=1+i\)。由 \(\lambda_3^2=-3\omega\) 和 \(\lambda_4^2=2i\)，这两个素元分别给出整除 \(3\) 和 \(2\) 的唯一素理想。以下用 \(N(z)=z\bar z\) 表示相应虚二次域到 \(\mathbb Q\) 的范数。
+
+\begin{definition}\label{n1:def:appC-primary}
+	设 \(m=3\) 或 \(4\)，\(I\) 是 \(R_m\) 中与 \(\lambda_m\) 互素的非零理想。若 \(I=(z)\)，并且在 \(m=3\) 时有 \(z\equiv1\pmod{\lambda_3^2}\)，在 \(m=4\) 时有 \(z\equiv1\pmod{\lambda_4^3}\)，就称 \(z\) 为 \(I\) 的\term[guifanshengchengyuan]{规范生成元}[primary generator]。把满足相应同余的元素简称为规范元，其中的素元称为规范素元。
+\end{definition}
+
+\begin{proposition}\label{n1:prop:appC-primary-generator}
+	在 \(R_3\) 和 \(R_4\) 中，每个与相应 \(\lambda_m\) 互素的非零理想都有唯一的规范生成元，且两个这样的理想之积的规范生成元是各自规范生成元之积。
+\end{proposition}
+\begin{proof}
+	这两个环都有以范数为除法函数的带余除法，故每个理想都能由一个元素生成。\(R_3\) 的单位为 \(\{\pm1,\pm\omega,\pm\omega^2\}\)，\(R_4\) 的单位为 \(\{\pm1,\pm i\}\)，见\subsecref{n1:subsec:0801:03}及\subsecref{n1:subsec:0801:01}。在 \(R_3/(\lambda_3^2)=R_3/(3)\) 中，按基 \(1,\omega\) 将上述六个单位的两个系数模 \(3\) 约化，可知其像两两不同。这个商环有 \(9\) 个元素，非单位组成 \((\lambda_3)/(\lambda_3^2)\)，有 \(3\) 个元素。因此六个整体单位恰好给出全部可逆剩余类。
+
+	在 \(R_4/(\lambda_4^3)\) 中同理有 \(8-4=4\) 个可逆剩余类。整体单位中，\(-1\) 与 \(1\) 之差的 \(\lambda_4\)-赋值为 \(2\)，而 \(i,-i\) 与 \(1\) 之差的赋值均为 \(1\)，故单位群约化的核平凡，四个单位也恰好给出全部可逆剩余类。在任一环中，取理想的一个生成元 \(z\)，恰有一个整体单位约化为 \(z\) 的逆，乘上它就得到唯一的规范生成元。两个规范生成元的乘积仍同余于 \(1\)，从而满足最后的断言。
+\end{proof}
+
+这两个条件都能从整系数读出。Eisenstein 整数 \(a+b\omega\) 规范当且仅当 \(a\equiv1,\ b\equiv0\pmod3\)。在 Gauss 整数环中，将 \(a-1+bi\) 除以 \((1+i)^3=-2+2i\)，商的实部和虚部分别为 \((1-a+b)/4\) 和 \((1-a-b)/4\)。二者同时为整数等价于 \(b\) 为偶数且 \(a+b\equiv1\pmod4\)，此时 \(a\) 为奇数。
+
+\begin{theorem}[三次与四次互反律]\label{n1:thm:appC-classical-reciprocity}
+	若 \(\pi,\rho\in R_3\) 是生成互异素理想的规范素元，则
+	\begin{equation}\label{n1:eq:appC-cubic-reciprocity}
+		\left(\frac{\pi}{\rho}\right)_3
+		=\left(\frac{\rho}{\pi}\right)_3 .
+	\end{equation}
+	若 \(\pi,\rho\in R_4\) 是生成互异素理想的规范素元，写 \(\epsilon(z)=(N(z)-1)/4\)（\(z=\pi,\rho\)），则
+	\begin{equation}\label{n1:eq:appC-quartic-reciprocity}
+		\left(\frac{\pi}{\rho}\right)_4
+		=(-1)^{\epsilon(\pi)\epsilon(\rho)}
+		\left(\frac{\rho}{\pi}\right)_4 .
+	\end{equation}
+	式中的 \(\epsilon(z)\) 是整数，因为规范 Gauss 整数的实部为奇数、虚部为偶数。
+\end{theorem}
+
+交换生成元时，整体乘积公式会把两个剩余符号的比较归到整除 \(m\) 的位置。规范生成元在这个位置都属于较深的主单位群。下面先证明一个局部结论，说明何时这样的两个单位的 Hilbert 符号必为 \(1\)。在非 Archimedes 局部域 \(F\) 中，记 \(\mathfrak m_F\) 为极大理想，\(U^j=1+\mathfrak m_F^j\)（\(j\ge1\)）。
+
+\begin{lemma}\label{n1:lem:appC-deep-units}
+	设 \(F\) 为特征零的非 Archimedes 局部域，含有全部 \(m\) 次单位根，其中 \(m\ge2\)。若 \(r,s\) 为正整数且 \(U^{r+s}\subset F^{\times m}\)，则任意 \(u\in U^r,\ v\in U^s\) 满足 \((u,v)_{F,m}=1\)。
+\end{lemma}
+\begin{proof}
+	简记 \(h(x,y)=(x,y)_{F,m}\)。先证 \(x\ne0,1\) 时 \(h(x,1-x)=1\)。取 \(\alpha^m=x\)。将 \(T^m-x\) 分解为首一不可约多项式的乘积，每个因子的根 \(\beta\) 都形如 \(\zeta\alpha\)，其中 \(\zeta\in\mu_m\subset F\)，故 \(F(\beta)=F(\alpha)\)。在 \(T=1\) 处，这个因子的值正是 \(N_{F(\alpha)/F}(1-\beta)\)。将各因子的值相乘，便知 \(1-x\) 是 \(F(\alpha)/F\) 的范数。由\cref{n1:thm:local-hilbert-norm-pairing}得证。
+
+	写 \(u=1+a,\ v=1+b\)。若 \(a=0\)，由双乘法性即得结论。设 \(a\ne0\)。要由 \(h(u,1-u)=1\) 求出 \(h(u,v)\)，可以让第二变元多出一个因子 \(v\)。为此取 \(w\) 使 \(1-w=(1-u)v=-av\)，即 \(w=1+a+ab\)。则 \(w/u=1+ab/u\in U^{r+s}\)，故 \(w\) 与 \(u\) 模 \(F^{\times m}\) 同类。由于 \(1-u=-a,\ 1-w=-av\)，分别对 \(u,w\) 用上面的关系得
+	\[
+		h(u,-a)=1,\qquad h(u,-av)=h(w,1-w)=1.
+	\]
+	两式相除即得 \(h(u,v)=1\)。
+\end{proof}
+
+\begin{proof}[\cref{n1:thm:appC-classical-reciprocity}的证明]
+	取 \(m=3\) 或 \(4\)，令 \(K\) 为 \(R_m\) 的分式域。在有限处 \(v\) 简记 \(h_v(x,y)=(x,y)_{K_v,m}\)，在复处置 \(h_v=1\)。由\cref{n1:thm:principal-idele-reciprocity}，对 \(x,y\in K^\times\) 有
+	\begin{equation}\label{n1:eq:appC-global-hilbert}
+		\prod_v h_v(x,y)=1.
+	\end{equation}
+	事实上，取 \(\alpha^m=x\)，考虑循环扩张 \(K(\alpha)/K\)。在每个位置 \(v\)，\(y\) 的局部互反像把 \(\alpha\) 送到 \(h_v(x,y)\alpha\)。各处互反像的乘积固定 \(\alpha\)，故这些单位根的乘积是 \(1\)。若 \(v\) 是不整除 \(m\) 的有限位置，取 \(u\in K^\times\) 为 \(v\) 处的单位，则由\cref{n1:prop:appC-frob-residue}及局部互反映射在无分歧扩张上的定义，\(h_v(u,w)=1\) 对一切单位 \(w\) 成立，而对任一统一化元 \(t\) 有 \(h_v(u,t)=(u/\mathfrak p_v)_m\)，其中 \(\mathfrak p_v\) 是 \(v\) 对应的素理想。
+
+	取 \(x=\pi,\ y=\rho\)。在 \((\rho)\) 处，局部因子为 \((\pi/\rho)_m\)；在 \((\pi)\) 处，由\cref{n1:thm:local-hilbert-norm-pairing}的换位公式，它为 \((\rho/\pi)_m^{-1}\)。除 \((\pi),(\rho),(\lambda_m)\) 外，各处的因子都为 \(1\)。因此 \((\pi/\rho)_m(\rho/\pi)_m^{-1}=h_{\lambda_m}(\pi,\rho)^{-1}\)。两条互反公式的差别就来自这一项。
+
+	对 \(m=3\)，在 \(F=\mathbb Q_3(\omega)\) 取 \(v_F(\lambda_3)=1\)，于是 \(v_F(3)=2\)。由\cref{n1:thm:local-log-exp}，对数把 \(U^2\) 同构到 \(\lambda_3^2\mathcal O_F\)，把立方对应于乘 \(3\)，故 \((U^2)^3=U^4\)。\(\pi,\rho\) 的规范条件正是它们都在 \(U^2\) 中。由\cref{n1:lem:appC-deep-units}取 \(r=s=2\)，此处因子为 \(1\)。代回式~\eqref{n1:eq:appC-global-hilbert}即得式~\eqref{n1:eq:appC-cubic-reciprocity}。
+
+	对 \(m=4\)，在 \(F=\mathbb Q_2(i)\) 取 \(v_F(\lambda_4)=1\)，有 \(v_F(2)=2\)。因 \(3>v_F(2)/(2-1)=2\)，同一对数定理在 \(U^3\) 上适用。由于 \(v_F(4)=4\)，有 \(4\mathfrak m_F^3=\mathfrak m_F^7\)，通过对数同构还原到主单位群便得 \((U^3)^4=U^7\)。由\cref{n1:lem:appC-deep-units}，若一个元素在 \(U^3\) 中，另一个在 \(U^4\) 中，符号便为 \(1\)，两个次序都成立。因此把 \(U^3\times U^3\) 的任一变元乘上 \(U^4\) 中的元素，配对值都不变。映射 \(1+\lambda_4^3 t\mapsto t\bmod\lambda_4\) 把 \(U^3/U^4\) 同构到 \(\mathbb F_2\) 的加法群，故只需计算非平凡类与自身的配对。
+
+	取这个类的代表 \(\tau=1+\lambda_4^3=-1+2i\)。因 \(N(\tau)=5\)，\((\tau)\) 是素理想。对 \(x=y=\tau\) 用式~\eqref{n1:eq:appC-global-hilbert}，只有 \((\lambda_4)\) 和 \((\tau)\) 可能有贡献。在 \((\tau)\) 处，用\cref{n1:thm:local-hilbert-norm-pairing}证明中的 \(h_v(x,-x)=1\) 及换位公式，得到
+	\[
+		h_{(\tau)}(\tau,\tau)
+		=h_{(\tau)}(\tau,-1)^{-1}
+		=h_{(\tau)}(-1,\tau)
+		=\left(\frac{-1}{\tau}\right)_4=-1,
+	\]
+	最后一步因为 \((5-1)/4=1\)。所以 \(h_{\lambda_4}(\tau,\tau)=-1\)。
+
+	还须从规范元 \(z\) 的范数判别它落在哪个类。因 \(\lambda_4^4=-4\)，\(U^4\) 的元素可写成 \(1+4(c+di)\)，其中 \(c,d\in\mathbb Z_2\)，其范数为 \(1+8c+16(c^2+d^2)\equiv1\pmod8\)。另一类 \(\tau U^4\) 的范数则同余于 \(5\pmod8\)。因此 \(\epsilon(z)\) 的奇偶恰好标出 \(z\) 在 \(U^3/U^4\) 中的类。双乘法性给出
+	\[
+		h_{\lambda_4}(\pi,\rho)=(-1)^{\epsilon(\pi)\epsilon(\rho)} .
+	\]
+	将这个因子代回式~\eqref{n1:eq:appC-global-hilbert}便得式~\eqref{n1:eq:appC-quartic-reciprocity}。
+\end{proof}
+
+两式也适用于任意两个互素的非零规范元。按\cref{n1:prop:appC-primary-generator}，各自的素因子全取规范生成元后，乘积就是原来的元素。逐对使用互反律，再用两变元的乘法性即可。四次情形还用到 \(N(z)\equiv1\pmod4\)，所以 \(\epsilon(zz')=\epsilon(z)+\epsilon(z')+4\epsilon(z)\epsilon(z')\equiv\epsilon(z)+\epsilon(z')\pmod2\)。
+
+\begin{example}\label{n1:exm:appC-primary-swap}
+	在 \(R_3\) 中取 \(\pi=1+3\omega,\ \rho=4+3\omega\)。两者都同余于 \(1\bmod 3\)，范数分别为 \(7,13\)。模 \(\rho\) 时由 \(4+3\omega=0\) 得 \(\omega=-4/3=3\)，故 \(\pi=10\)，而 \(10^4\equiv3\pmod{13}\)，所以 \((\pi/\rho)_3=\omega\)。模 \(\pi\) 时 \(\omega=-1/3=2\)，故 \(\rho=3\)，而 \(3^2\equiv2\pmod7\)，故 \((\rho/\pi)_3=\omega\)。
+
+	在 \(R_4\) 中取 \(\tau=-1+2i,\ \sigma=3+2i\)。它们都是规范素元，范数分别为 \(5,13\)。模 \(\tau\) 时 \(i=3\)，所以 \(\sigma=4=-1\) 且 \((\sigma/\tau)_4=-1\)。模 \(\sigma\) 时 \(i=5\)，所以 \(\tau=9\)，而 \(9^3\equiv1\pmod{13}\)，给出 \((\tau/\sigma)_4=1\)。由于 \(\epsilon(\tau)=1,\ \epsilon(\sigma)=3\)，这两个符号恰相差式~\eqref{n1:eq:appC-quartic-reciprocity}中的负号。
+\end{example}

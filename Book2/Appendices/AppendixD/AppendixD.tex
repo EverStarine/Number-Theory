@@ -1,0 +1,133 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2724 至 2740 行。
+
+\chapter{数论实验的设计与核验}
+\label{n2:app:D}
+\BookChapterNumber{n2:app:D}
+
+\begin{chapterabstract}
+ 代入二次型就能核验一对整数是不是解。要知道解是否已经找全，还得证明搜索范围之外没有解。计算 \(L\) 值时，要给出有限和的计算误差与截断余项的界。要确认在一条直线上找到的零点是否已经找全，可以把它们按重数计数，再与指定区域内的零点总重数比较。本附录说明怎样逐项核验这些计算，并考察样本的选取和参数范围如何影响对频率的判断。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 重做一次带种子的试算，为正定二元二次型求出搜索界，用整数证书核验解表。
+ \item 分开估计舍入误差与截断尾项，给特殊函数及 Dirichlet \(L\) 值求有理上下界，判断可确定的小数位。
+ \item 在围道上验证函数无零、无极点，计算像曲线的绕数，并处理原边界上的零点和重根。
+ \item 从算术样本推导经验频率，比较筛选条件、模数范围和误差尺度改变后的结论。
+ \end{itemize}
+\end{learninggoals}
+
+ 取 \(x=6,y=1\)，二元二次型 \(x^2+xy+2y^2\) 的值为 \(36+6+2=44\)。若有人给出十二对整数，声称这就是方程 \(x^2+xy+2y^2=44\) 的全部整数解，怎样核验这张表？
+
+\ProseParagraphBreak
+
+把表中各对整数逐一代入，便能检查它们是否都是解。这里按有序整数对计数，坐标的次序和符号都要保留。同一对整数只记一次。核对完这十二对整数，还要回答一个问题，表外会不会有别的解？下面先用试算找出几个解，再配方求出第二坐标的范围，对每个候选值用整数平方根求出全部第一坐标。
+
+\ProseParagraphBreak
+
+ \secref{n2:sec:D01}至\secref{n2:sec:D06}从可精确计算的整数和有限域问题出发。\secref{n2:sec:D07}起把严格不等式用于无穷级数和积分。读到围道计数时，可对照\secref{n2:sec:0901}中 \(N(T)\) 的计数约定。\secref{n2:sec:D11}至\secref{n2:sec:D15}比较经验频率、递推的误差以及渐近式和文献数值界的适用范围。
+
+\input{Appendices/AppendixD/SectionD01}
+\input{Appendices/AppendixD/SectionD02}
+\input{Appendices/AppendixD/SectionD03}
+\input{Appendices/AppendixD/SectionD04}
+\input{Appendices/AppendixD/SectionD05}
+\input{Appendices/AppendixD/SectionD06}
+\input{Appendices/AppendixD/SectionD07}
+\input{Appendices/AppendixD/SectionD08}
+\input{Appendices/AppendixD/SectionD09}
+\input{Appendices/AppendixD/SectionD10}
+\input{Appendices/AppendixD/SectionD11}
+\input{Appendices/AppendixD/SectionD12}
+\input{Appendices/AppendixD/SectionD13}
+\input{Appendices/AppendixD/SectionD14}
+\input{Appendices/AppendixD/SectionD15}
+
+\begin{chaptersummary}
+ 对开头的二次型，配方把第二坐标的范围限制在 \(|y|\le5\)。核验各个截面上的整数平方根和同余条件后，只有 \(|y|=1,4,5\) 有解，每个这样的 \(y\) 对应两个 \(x\)，所以十二个解确已找全。对于 \(L\) 值，把有限和的有理区间与已经证明的尾项区间相加，才得到全和的范围。零点计数要核验边界的每一段，保证函数沿途有定义且避开零，再由绕数读出零点与极点按重数计的个数之差。统计实验中，样本选法决定所算的频率。要把频率用于渐近判断，还要弄清哪些参数固定、哪些参数趋于无穷。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:appd:seed-law}
+ 在\secref{n2:sec:D01}的第一版试算中，让初态在 \(0,\ldots,7\) 中等概率取值。每次先更新，再按更新后的状态试算，跳过 \(6,7\)。求第一个实际试到的 \(y\) 的分布。若第一步没有得到 \(0,\ldots,5\) 中的数就丢弃这一整次实验，在保留的实验中，第一步的分布又是什么？
+\end{exercise}
+\begin{solution}
+ 更新 \(h\mapsto(5h+1)\bmod 8\) 是置换，因为 \(5\) 模八可逆。所以第一次更新的结果仍在八个状态上均匀分布。若第一次得到 \(6\)，接下来是 \(7,4\)。若得到 \(7\)，接下来就是 \(4\)。六个合格状态本身都立即被取用，因而 \(y=4\) 有 \(4,6,7\) 三种首次更新结果可以到达，概率为 \(3/8\)。其余五个 \(y\) 的概率各为 \(1/8\)。若丢弃首次未命中的实验，则保留概率为 \(6/8\)，每个合格状态作为首次更新结果的条件概率都是 \((1/8)/(6/8)=1/6\)。继续沿同一轨道走与丢弃整次试验产生了不同的抽样分布。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appd:quadratic-search}
+ 列出 \(2x^2+xy+2y^2=8\) 的全部有序整数解。给出可供独立检查的范围，并指出在哪个截面上只检验平方会多收一个根。
+\end{exercise}
+\begin{solution}
+ 配方得 \((4x+y)^2=64-15y^2\)，所以 \(|y|\le2\)。先取 \(y\ge0\)，并令 \(t=4x+y\)。当 \(y=0\) 时，\(t=\pm8\)，得到 \((2,0),(-2,0)\)。当 \(y=1\) 时，平方根为 \(7,-7\)，但只有 \(-7\equiv1\bmod4\)，所以只有 \((-2,1)\)。当 \(y=2\) 时，两个根 \(2,-2\) 都同余于 \(2\bmod4\)，给出 \((0,2),(-1,2)\)。将这三组 \(y>0\) 的解的两个坐标同时变号，再得 \((2,-1),(0,-2),(1,-2)\)，共八解。每一对都满足 \(4x+y=t\) 和相应的平方等式，将前一式代入后一式便能恢复原方程。对 \(y=\pm1\)，若忽略模四条件都会多收一个根。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appd:general-quadratic}
+ 设 \(p\) 为奇素数，\(\chi\) 为模 \(p\) 的二次特征，约定 \(\chi(0)=0\)。给定 \(a,b,c\in\mathbb F_p\)，其中 \(a\ne0\)，求 \(\sum_{x\in\mathbb F_p}\chi(ax^2+bx+c)\)。取 \(p=5\)、\(a=2\)、\(b=1\)，分别算出 \(c=2\) 与 \(c=0\) 的值。
+\end{exercise}
+\begin{solution}
+ 置 \(D=b^2-4ac\)，则 \(4a(ax^2+bx+c)=(2ax+b)^2-D\)。因 \(2a\) 可逆，\(u=2ax+b\) 遍历全域，并且 \(\chi(4a)^{-1}=\chi(a)\)。因此所求为 \(\chi(a)\sum_u\chi(u^2-D)\)。由\cref{n2:prop:appd:quadratic-parameter}，\(D\ne0\) 时内和为 \(-1\)，\(D=0\) 时为 \(p-1\)。在数例中 \(\chi(2)=-1\)。当 \(c=2\) 时 \(D=-15\equiv0\pmod5\)，答案为 \(-4\)。当 \(c=0\) 时 \(D=1\)，答案为 \(1\)。例如第一种情形在 \(x=1\) 处取零，其余四点都取非平方值。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appd:beta-three}
+ 设 \(\chi_4\) 是模四的非主特征。把 \(L(3,\chi_4)\) 化为 \([0,1]\) 上的正积分，再给出一组只用有理数的上下界，确定它四舍五入到小数点后三位的结果。
+\end{exercise}
+\begin{solution}
+ 对 \(k\ge0\)，用 \(x=e^{-t}\) 换元并分部积分两次，得
+ \(\tfrac12\int_0^1x^{2k}(-\log x)^2\,\mathrm dx=(2k+1)^{-3}\)。这些积分之和收敛，故带交替符号的级数可与积分交换。在 \(0<x<1\) 对几何级数求和得到
+ \[
+ L(3,\chi_4)=\frac12\int_0^1 \frac{(-\log x)^2}{1+x^2}\,\mathrm dx .
+ \]
+ 令 \(v=(1-x^2)/2\)。将 \(1/(1+x^2)\) 展成前 \(m\) 项 \(\tfrac12\sum_{j=0}^{m-1}v^j\) 后，余项为 \(v^m/(1+x^2)\)，介于 \(0\) 与 \(2^{-m}\) 之间。权函数 \((-\log x)^2/2\) 的积分为一。把有限和中的 \((1-x^2)^j\) 按二项式展开，就有
+ \[
+ A_m=\sum_{j=0}^{m-1}2^{-j-1}\sum_{k=0}^{j}(-1)^k
+       \binom jk(2k+1)^{-3},\qquad
+ A_m\le L(3,\chi_4)\le A_m+2^{-m}.
+ \]
+ 取 \(m=12\)。逐行用整数二项式系数和分数求和，向下取整得 \(\lfloor10^6 A_{12}\rfloor=968756\)，向上取整得 \(\lceil10^6(A_{12}+1/4096)\rceil=969001\)。所得区间完全落在 \(0.9685\) 与 \(0.9695\) 之间，所求为 \(0.969\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appd:root-clusters}
+ 设实数 \(a\in[1/32,1/16]\)，令 \(P_a(z)=z^3(z-2)+a\)。对整个参数区间，分别计算开圆盘 \(|z|<1/2\)、\(|z-2|<1/4\) 内的零点数。能否断定这些零点互不相同？若另取 \(a=0\)，两种计数怎样改变？
+\end{exercise}
+\begin{solution}
+ 在第一个圆周上，\(|z^3(z-2)|\ge (1/2)^3(2-1/2)=3/16\)。在第二个圆周上，该模至少为 \((7/4)^3/4\)。两个下界都大于 \(1/16\)，因而沿 \(0\le t\le1\) 把 \(z^3(z-2)\) 变为 \(z^3(z-2)+ta\) 时，两条边界上的像始终避开零。绕数在这个连续变化中保持不变，由辐角原理，两圆盘内按重数计的零点数分别为三和一。两圆盘不交，这四个零点已占尽多项式的次数。
+
+ 导数为 \(2z^2(2z-3)\)，重根只可能是 \(0\) 或 \(3/2\)。但 \(P_a(0)=a>0\)，\(P_a(3/2)=a-27/16<0\)，故四个零点均为单根。改取 \(a=0\)，按重数计的结果仍是三和一。若只数不同的点，第一个圆盘只含 \(0\)，第二个只含 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appd:valuation-sum}
+ 固定素数 \(p\) 和正整数 \(N\)，从 \(1,\ldots,N\) 中均匀取 \(n\)。不用逐个分解 \(n\)，求 \(v_p(n)\) 的均值和最大值。若 \(N=p^m\)，将均值与几何分布 \(\mathbb P(V=k)=(1-1/p)p^{-k}\)（\(k=0,1,\ldots\)）的均值比较。
+\end{exercise}
+\begin{solution}
+ 对 \(j\ge1\)，事件 \(v_p(n)\ge j\) 正好包含 \(\lfloor N/p^j\rfloor\) 个整数。把每个 \(v_p(n)\) 写成相应的指标之和，再交换两个有限和，得到均值 \(N^{-1}\sum_{j\ge1}\lfloor N/p^j\rfloor\)，其中 \(p^j>N\) 的项全为零。最大值是使 \(p^j\le N\) 的最大整数 \(j\ge0\)，在 \(n=p^j\) 处达到。当 \(N=p^m\) 时，均值等于 \(\sum_{j=1}^m p^{-j}=(1-p^{-m})/(p-1)\)。几何分布的尾概率为 \(p^{-j}\)，其均值是无穷和 \(1/(p-1)\)。两者相差 \(p^{-m}/(p-1)\)，恰好是有限样本取不到的尾项之和。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appd:independent-series}
+ 从被积函数的几何级数直接逼近\secref{n2:sec:D12}的 \(I_{11}\)。用前二十项确定小数点后六位的舍入值，并将所得区间与反向递推的结果比较。
+\end{exercise}
+\begin{solution}
+ 在 \([0,1]\) 上有 \(0\le x/2\le1/2\)。在 \(1/(2+x)\) 中展开 \(1/(1+x/2)\) 的前二十项，余下的是非负函数 \((x/2)^{20}/(2+x)\)。乘 \(x^{11}\) 积分，有限和与误差满足
+ \[
+ S=\sum_{k=0}^{19}\frac{(-1)^k}{2^{k+1}(12+k)},\qquad
+ 0\le I_{11}-S\le\frac{1}{2^{21}\cdot32}.
+ \]
+ 右端用了 \(1/(2+x)\le1/2\) 和 \(\int_0^1x^{31}\,\mathrm dx=1/32\)。把二十个分数相加，将 \(S\) 向下、将 \(S+1/(2^{21}\cdot32)\) 向上各保留八位小数，得到 \([0.02852640,0.02852643]\)。区间内每个数保留六位小数都是 \(0.028526\)，与反向递推所得区间相符。
+
+ 两个区间的下端在舍入前就已相同。反向递推十九步给出
+ \[
+ I_{11}=\sum_{k=0}^{18}\frac{(-1)^k}{2^{k+1}(12+k)}
+                 -\frac{I_{30}}{2^{19}}.
+ \]
+ 代入上界 \(I_{30}\le 1/(2\cdot31)\) 就得到下界，最后一项变成 \(-1/(2^{20}\cdot31)\)，恰好是 \(S\) 的第二十项。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:appd:joint-moduli}
+ 给定正整数 \(q_1,q_2\)，令 \(d=\gcd(q_1,q_2)\)，\(l=\operatorname{lcm}(q_1,q_2)\)。从 \(1,\ldots,l\) 中等概率选一个整数，同时记录它模 \(q_1,q_2\) 的余数。每个余数单独看都均匀分布。求这对余数的联合分布与两个均匀分布之积的总变差距离，并判断何时独立。
+\end{optionalexercise}
+\begin{solution}
+ 一对余数 \((a,b)\) 可以同时出现，当且仅当 \(a\equiv b\bmod d\)。必要性来自 \(d\mid q_1\) 且 \(d\mid q_2\)。对满足条件的一对，写 \(n=a+q_1t\)，须解
+ \((q_1/d)t\equiv(b-a)/d\bmod(q_2/d)\)。左端系数与模数互素，故 \(t\) 模 \(q_2/d\) 唯一，也就是 \(n\) 模 \(l=q_1q_2/d\) 唯一。因此恰有 \(l\) 对可达，每对概率 \(1/l\)，其余各对概率为零。两个均匀分布的积则给每一对概率 \(1/(q_1q_2)\)。可达集上概率差之和为 \(1-l/(q_1q_2)=1-1/d\)，不可达集上的差全非正。由总变差距离的定义，所求就是 \(1-1/d\)。它等于零当且仅当 \(q_1,q_2\) 互素，恰好也是独立的条件。
+\end{solution}

@@ -1,0 +1,144 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 1.4 由局部条件计算密度
+% 纲要位置：数论计划纲要.md，第 1336 行。
+
+\section{由局部条件计算密度}
+\label{n2:sec:0104}
+
+要数一段正整数中有多少个不被任何素数的平方整除，可以依次划掉 \(4,9,25,\ldots\) 的倍数。先只考虑 \(4,9\)，看两个整除条件怎样合成一个周期。
+
+\ProseParagraphBreak
+
+因为 \(4,9\) 互素，两条条件每隔 \(36\) 同时重复。查看从 \(1\) 到 \(36\) 的一个完整周期，先划掉九个 \(4\) 的倍数和四个 \(9\) 的倍数，再补回被重复划掉的 \(36\)，共剩 \(24\) 个数。也可用中国剩余定理逐类算：模 \(4\) 允许三个类，模 \(9\) 允许八个类，任一搭配对应模 \(36\) 的唯一类。于是保留比例为 \((1-1/4)(1-1/9)\)。再排除 \(25\) 的倍数后，周期就变为 \(900\)。要数到 \(x\)，若把所有满足 \(p^2\le x\) 的素数 \(p\) 对应的条件并入一个周期，所得周期就可能远大于 \(x\)。因此下面按平方因子作容斥，直接估计截断处的误差。
+
+% 纲要位置：数论计划纲要.md，第 1338 行。
+\subsection{无平方整数的密度}
+\label{n2:subsec:0104:01}
+
+若对每个素数 \(p\) 都有 \(p^2\nmid n\)，就称正整数 \(n\) 为\term[wupingfangzhengshu]{无平方整数}[squarefree integer]。\(1\) 也符合这个条件。无平方整数的示性函数是 \(\mu(n)^2\)。把所有满足 \(p^2\mid n\) 的素数取出，展开它们对应的有限乘积，得到
+\begin{equation}\label{n2:eq:squarefree-indicator}
+	\sum_{d^2\mid n}\mu(d)=\prod_{p^2\mid n}(1-1)=\mu(n)^2 .
+\end{equation}
+没有这样的素数时，空乘积等于 \(1\)。下面先确定截断这个和时将出现的常数。
+
+\begin{lemma}\label{n2:lem:reciprocal-euler-product}
+	对实数 \(s>1\)，记 \(\zeta(s)\coloneqq\sum_{n\ge1}n^{-s}\)。则
+	\[
+		\sum_{d\ge1}\frac{\mu(d)}{d^s}
+		=\prod_p(1-p^{-s})=\frac{1}{\zeta(s)} .
+	\]
+	乘积按素数从小到大取极限。
+\end{lemma}
+\begin{proof}
+	由积分比较，\(\sum_{n\ge1} n^{-s}\) 收敛；\(\lvert\mu(n)\rvert\le1\)，故左侧也绝对收敛。先只取 \(p\le y\) 的因子。乘开 \(\prod_{p\le y}(1-p^{-s})\)，由素因子分解的唯一性，所得是 \(\mu(d)d^{-s}\) 对所有素因子均不超过 \(y\) 的无平方整数 \(d\) 的和。把这些因子逐个换成倒数并展开几何级数，则得到 \(n^{-s}\) 对所有素因子均不超过 \(y\) 的正整数 \(n\) 的和。两次展开都包含相应级数中下标不超过 \(y\) 的全部非零项，遗漏部分的绝对值都不超过 \(\sum_{n>y}n^{-s}\)。令 \(y\to\infty\)，这两个有限乘积互为倒数，且第二个乘积趋于正数 \(\zeta(s)\)，结论随之得到。
+\end{proof}
+
+这种按素数分解的乘积称为\term[Eulerchengji]{Euler 乘积}[Euler product]。\symidx{\(\zeta(s)\)：在 \(s>1\) 时由 \(\sum_{n\ge1}n^{-s}\) 给出的 \(\zeta\) 函数}在计数无平方数时，素数 \(p\) 处的条件是排除模 \(p^2\) 的零类，允许的比例为 \(1-p^{-2}\)。称这个比例为该条件在 \(p\) 处的\term[jubumidu]{局部密度}[local density]。要把各处比例之积认作自然密度，还要估计所有取整误差和大平方因子的贡献。
+
+\begin{theorem}\label{n2:thm:squarefree-density}
+	设 \(x\ge1\) 为实数，\(Q(x)\) 为不超过 \(x\) 的无平方正整数的个数。则
+	\[
+		Q(x)=\frac{x}{\zeta(2)}+O(\sqrt{x}).
+	\]
+	其中隐含常数是绝对常数。
+\end{theorem}
+\begin{proof}
+	置 \(D=\lfloor\sqrt{x}\rfloor\)。由\eqref{n2:eq:squarefree-indicator}，先对 \(1\le n\le x\) 求和，再数 \(d^2\) 的倍数，得
+	\[
+		Q(x)=\sum_{d\le D}\mu(d)\left\lfloor\frac{x}{d^2}\right\rfloor
+		    =x\sum_{d\le D}\frac{\mu(d)}{d^2}+O(D).
+	\]
+	这里每个 \(d\) 的取整误差绝对值小于 \(1\)。有限和补成级数所增添部分的绝对值乘以 \(x\) 至多为
+	\[
+		x\sum_{d>D}d^{-2}\le x\int_D^\infty t^{-2}\,\mathrm{d}t=x/D.
+	\]
+	因 \(\sqrt{x}/2\le D\le\sqrt{x}\)，两项误差之和不超过 \(3\sqrt{x}\)。由\cref{n2:lem:reciprocal-euler-product}取 \(s=2\) 得主项。
+\end{proof}
+
+\begin{example}\label{n2:exm:squarefree-basel-value}
+	从有限三角和也能算出 \(\zeta(2)\)。取正整数 \(m\)，令 \(N=2m+1\)。在实多项式
+	\[
+		P(X)=\frac{(X+i)^N-(X-i)^N}{2i}
+	\]
+	中代入 \(X=\cot(k\pi/N)\)，其中 \(1\le k\le N-1\)。写 \(\theta=k\pi/N\)，因 \(\cot\theta\pm i=e^{\pm i\theta}/\sin\theta\) 且 \(\sin(N\theta)=0\)，这些数都是根。它们两两不同，并且关于零成对。多项式的次数为 \(N-1\)，首项系数为 \(N\)，所以
+	\[
+		P(X)=N\prod_{k=1}^m\bigl(X^2-\cot^2(k\pi/N)\bigr).
+	\]
+	按二项式定理，原多项式的 \(X^{N-3}\) 系数为 \(-\binom N3\)。从乘积式中取一个因子的常数项、其余因子的二次项，得到同一系数为 \(-N\sum_{k=1}^m\cot^2(k\pi/N)\)。两式相等，故 \(\sum_{k=1}^m\cot^2(k\pi/N)=\binom N3/N=(N-1)(N-2)/6\)。
+
+	另一方面，在 \(0<\theta<\pi/2\) 上，\(\sin\theta\le\theta\le\tan\theta\)，故 \(\cot^2\theta\le\theta^{-2}\le1+\cot^2\theta\)。对前 \(m\) 个角 \(k\pi/N\) 求和，再乘以 \(\pi^2/N^2\)，得到
+	\[
+		\frac{\pi^2(N-1)(N-2)}{6N^2}
+		\le \sum_{k=1}^m\frac1{k^2}
+		\le \frac{\pi^2(N-1)(N-2)}{6N^2}+\frac{\pi^2m}{N^2}.
+	\]
+	两端都趋于 \(\pi^2/6\)。因此 \(\zeta(2)=\pi^2/6\)，无平方数的自然密度是 \(6/\pi^2\)。就本节开头的 \(x=36\) 而言，精确式给出 \(Q(36)=36-9-4-1+1=23\)，其中最后的 \(1\) 补回同时被 \(4\) 和 \(9\) 整除的 \(36\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1339 行。
+\subsection{本原格点的密度}
+\label{n2:subsec:0104:02}
+
+数无平方整数时，要排除被某个素数的平方整除的整数。现在改数正整数坐标的格点，排除两个坐标同被某个素数整除的点。留下的点有一个几何特征。若 \(a,b\) 有公因子 \(d>1\)，原点和 \((a,b)\) 之间的开线段上便有整数点 \((a/d,b/d)\)。反过来，若开线段上有点 \((ta,tb)\) 的两个坐标都是整数，则 \(0<t<1\)，且 \(t=(ta)/a\) 是有理数。把 \(t\) 写成既约分数 \(u/v\)，其中 \(v>0\)，就有 \(v>1\)，且 \(v\) 同时整除 \(a,b\)。所以 \(a,b\) 互素，当且仅当原点与 \((a,b)\) 之间的开线段上没有别的格点。在 \(r\) 维中，所有坐标的最大公因子为 \(1\) 的整向量称为\term[benyuanxiangliang]{本原向量}[primitive vector]。例如 \((6,10,15)\) 是本原向量，因为三个坐标没有公共素因子，尽管任意两个坐标都有公因子。
+
+\begin{theorem}\label{n2:thm:primitive-box}
+	设 \(r\ge2\) 为整数，\(x\ge1\) 为实数。记 \(V_r(x)\) 为满足 \(1\le n_1,\ldots,n_r\le x\) 且 \(\gcd(n_1,\ldots,n_r)=1\) 的整数向量个数。则
+	\[
+		V_r(x)=\frac{x^r}{\zeta(r)}+
+		\begin{cases}
+			O(x\log(2x)), & r=2,\\
+			O_r(x^{r-1}), & r\ge3 .
+		\end{cases}
+	\]
+	当 \(r\ge3\) 时，误差中的常数可依赖于 \(r\)。
+\end{theorem}
+\begin{proof}
+	因 \(\sum_{d\mid g}\mu(d)\) 在 \(g=1\) 时为 \(1\)，在 \(g>1\) 时为 \(0\)，取 \(g=\gcd(n_1,\ldots,n_r)\) 并交换有限和，得
+	\[
+		V_r(x)=\sum_{d\le x}\mu(d)\left\lfloor\frac{x}{d}\right\rfloor^r.
+	\]
+	对 \(t\ge1\)，将 \(t^r-\lfloor t\rfloor^r\) 分解为 \(t-\lfloor t\rfloor\) 乘以 \(r\) 项之和，故其值在 \(0\) 与 \(rt^{r-1}\) 之间。所有取整误差的绝对值相加不超过 \(rx^{r-1}\sum_{d\le x}d^{1-r}\)。\(r=2\) 时，和不超过 \(1+\log x\)；\(r\ge3\) 时，和不超过 \(1+\int_1^\infty t^{1-r}\,\mathrm{d}t=1+1/(r-2)\)。把主项中的 \(\sum_{d\le x}\mu(d)d^{-r}\) 延长到无穷时，尾项绝对值至多为
+	\[
+		x^r\int_{\lfloor x\rfloor}^\infty t^{-r}\,\mathrm{d}t
+		=\frac{x^r\lfloor x\rfloor^{1-r}}{r-1}=O_r(x).
+	\]
+	由\cref{n2:lem:reciprocal-euler-product}，延长以后的主项为 \(x^r/\zeta(r)\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:primitive-ten-box}
+	在 \(\{1,\ldots,10\}^2\) 中，精确计数为 \(V_2(10)=100-25-9-4+1-1+1=63\)，各非零项依次来自 \(d=1,2,3,5,6,7,10\)。极限比例与无平方数的密度相同。这是因为模 \(p^2\) 的 \(p^2\) 个剩余类中只排除零类，而模 \(p\) 的 \(p^2\) 个有序对中也只排除 \((0,0)\)。两者排除的比例同为 \(1/p^2\)。在 \(r\) 维盒里，这个比例变成 \(1/p^r\)，从而给出 \(\prod_p(1-p^{-r})\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1340 行。
+\subsection{可逆剩余类中的无平方数}
+\label{n2:subsec:0104:03}
+
+若只数一个给定剩余类里的无平方数，模数的素因子会改变局部密度。例如所有模 \(6\) 余 \(1\) 的数已经与 \(2,3\) 互素，计算这一类中无平方数的比例时，就只须排除其余素数的平方倍数。
+
+\begin{theorem}\label{n2:thm:squarefree-progression}
+	设 \(q\ge1\) 为整数，\(a\in\mathbb Z\) 且 \(\gcd(a,q)=1\)，记 \(Q(x;q,a)\) 为不超过 \(x\) 且同余于 \(a\bmod q\) 的无平方正整数的个数。对实数 \(x\ge1\)，置 \(C(q)=\prod_{p\nmid q}(1-p^{-2})\)。则
+	\begin{equation}\label{n2:eq:squarefree-progression-error}
+		Q(x;q,a)=\frac{x}{q}C(q)+O(\sqrt{x}).
+	\end{equation}
+	误差常数与 \(q,a,x\) 均无关。
+\end{theorem}
+\begin{proof}
+	当 \(q=1\) 时，结论就是\cref{n2:thm:squarefree-density}。以下设 \(q>1\)。应用\eqref{n2:eq:squarefree-indicator}并写 \(n=d^2m\)。若素数 \(p\) 同时整除 \(d,q\)，则同余式 \(d^2m\equiv a\pmod q\) 要求 \(p\mid a\)，与 \(\gcd(a,q)=1\) 矛盾。若 \(\gcd(d,q)=1\)，则 \(d^2\) 在模 \(q\) 下可逆，故 \(m\) 恰好落在模 \(q\) 的一个指定剩余类中。
+
+	在 \(1\le m\le x/d^2\) 中，共有 \(\lfloor x/(qd^2)\rfloor\) 个完整的 \(q\) 项段，每段恰有一项在所求的类中。余下不足 \(q\) 个整数，再贡献零项或一项。计数与 \(x/(qd^2)\) 都落在 \(\lfloor x/(qd^2)\rfloor\) 到其后一个整数之间，所以相差至多 \(1\)。因而取 \(D=\lfloor\sqrt{x}\rfloor\) 可得
+	\[
+		Q(x;q,a)=\frac{x}{q}\sum_{\substack{d\le D\\\gcd(d,q)=1}}\frac{\mu(d)}{d^2}+O(D).
+	\]
+	将级数补全带来的误差不超过 \(x/(qD)\)。按\cref{n2:lem:reciprocal-euler-product}的有限乘积证明，只保留 \(p\nmid q\) 就恰好在展开式中保留与 \(q\) 互素的下标，故主项中的级数等于 \(C(q)\)。总误差绝对值至多为 \(D+x/(qD)\le3\sqrt{x}\)，这个界对所有符合条件的剩余类同时成立。
+\end{proof}
+
+对固定 \(q\)，这个剩余类在全体正整数中占 \(1/q\)，该类之内无平方数所占的极限比例则为 \(C(q)\)。若 \(q\) 也随 \(x\) 变化，仍有 \(1/\zeta(2)\le C(q)\le1\)，因为删去某些小于 \(1\) 的正因子只会增大乘积。于是\eqref{n2:eq:squarefree-progression-error}的相对误差为 \(O(q/\sqrt{x})\)。例如给定 \(0<\delta<1/2\)，在 \(q\le x^{1/2-\delta}\) 的全部可逆剩余类上一致有 \(Q(x;q,a)\sim xC(q)/q\)。当 \(q\) 与 \(\sqrt{x}\) 同阶时，这个绝对误差界仍成立，但已可能与主项同阶。
+
+\begin{example}\label{n2:exm:squarefree-mod-six}
+	模 \(6\) 的两个可逆剩余类各自的 \(C(6)\) 都是
+	\[
+		C(6)=\frac{1/\zeta(2)}{(1-2^{-2})(1-3^{-2})}
+		    =\frac{9}{\pi^2}.
+	\]
+	所以两类各自包含的无平方数在全体正整数中的密度都是 \(3/(2\pi^2)\)。在前 \(60\) 个正整数中，每个可逆剩余类都有十项。余 \(1\) 的一类中 \(25,49\) 被素数的平方整除，余 \(5\) 的一类中十项都是无平方数；于是两类的实际计数为 \(8,10\)。相同的主项容许有限区间内有这样的差异。
+\end{example}

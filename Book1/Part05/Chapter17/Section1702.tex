@@ -1,0 +1,207 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 17.2 idèle 类群与范数
+% 纲要位置：数论计划纲要.md，第 861 行。
+
+\section{idèle 类群与范数}
+\label{n1:sec:1702}
+
+\hyperref[n1:sec:1701]{上一节}把数域的非零元素对角嵌入了 idèle 群。将这些整体元素的局部模相乘，乘积公式说明结果恒为 \(1\)。若一个 idèle 的总模等于 \(1\)，它是否一定来自整体元素？
+
+\ProseParagraphBreak
+
+把有理数 \(2\) 放入每个完备化，实处的模为 \(2\)，在 \(2\) 处的模为 \(1/2\)，其余位置的模都是 \(1\)。如果只保留实位置和 \(2\) 处的分量，把奇素数处的分量都改成 \(1\)，总模仍然为 \(1\)。但新元组的实分量是 \(2\)，所以若它来自某个有理数，只能来自 \(2\)，而它在奇素数处的分量与这个有理数不同。因此这两个元组的总模虽然相同，只有第一个是主 idèle。将比值是主 idèle 的两个元组归为一类后，第一个元组代表单位类，第二个代表另一个模也为 \(1\) 的类。
+
+% 纲要位置：数论计划纲要.md，第 863 行。
+\subsection{模映射、范数一子群与单位}
+\label{n1:subsec:1702:01}
+
+设 \(K\) 是整体域，\(\mathbb I_K=\mathbb A_K^\times\)。以对角方式嵌入的 \(K^\times\) 中的元素称为\term[zhu idele]{主 idèle}[principal idèle]。赋予商群
+\[
+	C_K=\mathbb I_K/K^\times
+\]
+商拓扑，称它为 \(K\) 的\term[idele leiqun]{idèle 类群}[idèle class group]。\symidx{\(C_K\)：整体域 \(K\) 的 idèle 类群}由\cref{n1:prop:diagonal-global-discrete}，主 idèle 群是离散的闭子群，故 \(C_K\) 是 Hausdorff 群。
+
+\ProseParagraphBreak
+
+在非 Archimedes 位置 \(v\)，记剩余域的阶为 \(q_v\)，且以 \(v(\pi_v)=1\) 规范化赋值，置 \(\lVert a\rVert_v=q_v^{-v(a)}\)。在实、复位置分别取通常的绝对值及其平方，与式~\eqref{n1:eq:normalized-place-modulus} 一致。idèle \(x=(x_v)_v\) 的\term[idele mo]{模}[idèle module] 定义为
+\begin{equation}\label{n1:eq:idele-module}
+	\lVert x\rVert_K=\prod_v\lVert x_v\rVert_v .
+\end{equation}
+\symidx{\(\lVert x\rVert_K\)：idèle \(x\) 的模}只有有限多个因子异于 \(1\)。在任意给定的 \(x\) 处，取有限集 \(S\) 包含全部 Archimedes 位置和 \(x_v\) 不是单位的有限位置。选取 \(x\) 的基本邻域，在 \(S\) 外将分量限制在局部单位群内。在这个开集上，式~\eqref{n1:eq:idele-module} 是有限个连续函数的乘积，因而给出到 \(\mathbb R_{>0}\) 的连续同态。
+
+\ProseParagraphBreak
+
+数域的乘积公式（\cref{n1:thm:number-field-product-formula}）说明主 idèle 的模恒为 \(1\)。函数域上也成立，证明见本节末关于次数的计算。因此模下降为 \(C_K\) 上的同态。记其在取商前后的核分别为
+\[
+	\mathbb I_K^1=\{x\in\mathbb I_K:\lVert x\rVert_K=1\},
+	\qquad C_K^1=\mathbb I_K^1/K^\times .
+\]
+称 \(C_K^1\) 为\term[fanshuyi idele leiqun]{范数一 idèle 类群}[norm-one idèle class group]。\symidx{\(C_K^1\)：模为 \(1\) 的 idèle 类群}设 \(q:\mathbb I_K\to C_K\) 为商映射。因为 \(\mathbb I_K^1=q^{-1}(C_K^1)\)，对任一开集 \(V\subseteq\mathbb I_K\)，都有 \(q(V\cap\mathbb I_K^1)=q(V)\cap C_K^1\)。商映射 \(q\) 是开的，故它在 \(\mathbb I_K^1\) 上的限制也是开映射。于是 \(\mathbb I_K^1/K^\times\) 的商拓扑就是 \(C_K^1\) 从 \(C_K\) 继承的子空间拓扑。数域中的每个整体单位在所有有限位置都有模 \(1\)。一般的范数一 idèle 则可以在若干位置有非平凡的模，只须它们相乘等于 \(1\)。
+
+\begin{example}\label{n1:exm:rational-norm-one-ideles}
+	对 \(x\in\mathbb I_{\mathbb Q}^1\)，取正有理数 \(a=\prod_p p^{v_p(x_p)}\)。除以主 idèle \(a\) 后，每个有限分量都是单位，实分量的绝对值便是 \(1\)。再乘主 idèle \(1\) 或 \(-1\)，可使实分量等于 \(1\)。这样的代表唯一，因为把一个代表变成另一个的有理数在实位置必为 \(1\)。于是 \(u\mapsto[(1,u)]\) 给出
+	\[
+		\prod_p\mathbb Z_p^\times \simeq C_{\mathbb Q}^1 .
+	\]
+	它是紧群到 Hausdorff 群的连续双射，因而是拓扑同构。节首的第二个 idèle 除以主 idèle \(2\) 后，在实位置及 \(2\) 处的分量为 \(1\)，在每个奇素数处的分量为 \(1/2\)。这些分量给出了一个非平凡的 idèle 类。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 864 行。
+\subsection{类群和 Archimedes 因子的正合关系}
+\label{n1:subsec:1702:02}
+
+设 \(K\) 为数域，记 \(K_\infty^\times=\prod_{v\mid\infty}K_v^\times\)，\(U_f=\prod_{v\nmid\infty}\mathcal O_v^\times\)。idèle \(x\) 的有限分量决定分式理想
+\[
+	\mathfrak a(x)=\prod_{\mathfrak p}\mathfrak p^{v_{\mathfrak p}(x_{\mathfrak p})}.
+\]
+这里直接用 \(v_{\mathfrak p}(x_{\mathfrak p})\) 作指数，可以为正，也可以为负。只在一处放入统一化元、其余分量取 \(1\)，就得到相应的素理想。乘主 idèle \(a\) 恰将 \(\mathfrak a(x)\) 乘以主理想 \((a)\)。
+
+\begin{theorem}\label{n1:thm:idele-ideal-class-sequence}
+	数域 \(K\) 的理想类群赋予离散拓扑。令 \(\mathcal O_K^\times\) 对角嵌入 \(K_\infty^\times\times U_f\)，则有正合列
+	\[
+		1\longrightarrow (K_\infty^\times\times U_f)/\mathcal O_K^\times
+		\longrightarrow C_K \xrightarrow{\ [x]\mapsto[\mathfrak a(x)]\ }
+		\operatorname{Cl}(\mathcal O_K)\longrightarrow1 .
+	\]
+	把中项换成 \(C_K^1\) 时正合列仍成立，只须把左项中的 \(K_\infty^\times\) 换成 \(K_\infty^{\times,1}=\{(z_v):\prod_{v\mid\infty}\lVert z_v\rVert_v=1\}\)。
+\end{theorem}
+\begin{proof}
+	任给分式理想 \(\prod\mathfrak p^{n_{\mathfrak p}}\)，在有限多个 \(n_{\mathfrak p}\ne0\) 的位置放入 \(\pi_{\mathfrak p}^{n_{\mathfrak p}}\)，其余分量取 \(1\)，即可得到该理想。若 \(\mathfrak a(x)=(a)\)，除以主 idèle \(a\) 就得到同一类的一个代表，属于 \(K_\infty^\times\times U_f\)。该开子群与 \(K^\times\) 的交由在所有有限位置赋值为零的整体元素组成，恰是 \(\mathcal O_K^\times\)。这证明了正合性。商映射是开映射，所以左项带有核的子空间拓扑。该核是开子群的像，本身也是开子群，故右端的商拓扑是离散的。
+
+	选一个无穷位置 \(v_0\)，令 \(d=[K_{v_0}:\mathbb R]\)。给定 \(t>0\)，在 \(v_0\) 放入正实数 \(t^{1/d}\)，其余位置放入 \(1\)，所得 idèle \(\sigma(t)\) 的模是 \(t\)。对上面提升分式理想的 idèle \(x\)，乘 \(\sigma(\lVert x\rVert_K^{-1})\) 便得到模为 \(1\) 的提升。主 idèle 的模是 \(1\)，故第一段中除以 \(a\) 的步骤也保持模 \(1\)；所得代表的无穷分量正好落在 \(K_\infty^{\times,1}\)。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:norm-one-idele-classes-compact}
+	数域 \(K\) 的 \(C_K^1\) 是紧群。选定一个无穷位置后，模映射给出拓扑直积分解 \(C_K\simeq C_K^1\times\mathbb R_{>0}\)。
+\end{theorem}
+\begin{proof}
+	先看理想类群映射的核。有限分量可以取为单位，剩下的各无穷分量的模相乘等于 \(1\)，单个模却仍可能很大。整体单位的对数向量给出调整这些大小的办法。设 \(s\) 为无穷位置数。在 \(K_\infty^{\times,1}\) 上取对数坐标 \(L(z)=(\log\lVert z_v\rVert_v)_{v\mid\infty}\)，它们落在 \(H=\{(y_v)\in\mathbb R^s:\sum_v y_v=0\}\)。在整体单位上这就是式~\eqref{n1:eq:unit-log-map} 的映射。由\cref{n1:thm:dirichlet-unit}，\(L(\mathcal O_K^\times)\) 是 \(H\) 中的满格。取一组格基，其闭基本平行多面体记为 \(P\)；当 \(s=1\) 时取 \(P=\{0\}\)。每个 \(z\in K_\infty^{\times,1}\) 都能除以一个整体单位，使对数向量落在 \(P\) 内。此时各分量的绝对值都有正的下界和有限上界。每个实分量落在两个闭区间之并中，每个复分量落在一个闭圆环中。集合 \(L^{-1}(P)\) 在这些紧集的直积中闭，故也紧。
+
+	\(U_f\) 是紧局部单位群的直积，也是紧的。在 \(K_\infty^{\times,1}\times U_f\) 中同时除以所选单位时，有限分量仍在 \(U_f\) 中。因此紧集 \(L^{-1}(P)\times U_f\) 的像覆盖 \(C_K^1\to\operatorname{Cl}(\mathcal O_K)\) 的核。由\cref{n1:thm:class-number-finite}，\(C_K^1\) 是这个紧核的有限多个陪集之并，故紧。最后，\cref{n1:thm:idele-ideal-class-sequence}证明中的 \(\sigma(t)\) 是模的连续同态截面。乘积映射 \((c,t)\mapsto c[\sigma(t)]\) 的连续逆把 \(b\) 送到 \((b[\sigma(\lVert b\rVert_K)]^{-1},\lVert b\rVert_K)\)，得到所述分解。
+\end{proof}
+
+有关 idèle 到理想的映射、模以及它们与单位定理的联系，也可参见\cite[第~V~章第~4~节，第~170--172~页]{Milne-CFT}。
+
+\begin{example}\label{n1:exm:idele-nonprincipal-ideal-lift}
+	在 \(K=\mathbb Q(\sqrt{-5})\) 中，\(\mathfrak p=(2,1+\sqrt{-5})\) 的范数为 \(2\)。在 \(\mathfrak p\) 处取一个统一化元，在唯一的复位置取 \(\sqrt2\)，其余位置取 \(1\)。所得 idèle \(x\) 的模为 \(2^{-1}|\sqrt2|^2=1\)。它在理想类群的像是 \([\mathfrak p]\)。若 \(\mathfrak p\) 为主理想，就有整数 \(a,b\) 满足 \(a^2+5b^2=2\)，这不可能。因此尽管 \(x\) 的模为 \(1\)，它的类仍没有所有有限分量都为单位的代表。该域的理想类群见\cref{n1:exm:class-number-minus-twenty}。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 865 行。
+\subsection{扩张中的 idèle 范数}
+\label{n1:subsec:1702:03}
+
+设 \(L/K\) 为整体域的有限可分扩张，\(w\) 是 \(L\) 中位于 \(K\) 的位置 \(v\) 上方的一个位置。先设 \(v\) 是非 Archimedes 位置。把两个赋值都规范化为本域统一化元的赋值等于 \(1\)，则 \(w|_{K_v^\times}=e(w/v)v\)。记剩余次数为 \(f(w/v)=[k_w:k_v]\)。由式~\eqref{n1:eq:local-norm-valuation}，对 \(y\in L_w^\times\) 有
+\begin{equation}\label{n1:eq:idele-local-norm-valuation}
+	v(\operatorname N_{L_w/K_v}y)= f(w/v)\,w(y).
+\end{equation}
+可以从两个赋值的换算看出这里为什么只留下剩余次数。在 \(L_w\) 中计算范数的赋值，按\cref{n1:thm:complete-valued-extension}得 \(w(\operatorname N_{L_w/K_v}y)=[L_w:K_v]w(y)\)。换回 \(v\) 时须除以 \(e(w/v)\)，而 \([L_w:K_v]=e(w/v)f(w/v)\)。
+
+\begin{definition}\label{n1:def:idele-norm}
+	对整体域的有限可分扩张 \(L/K\)，称由
+	\begin{equation}\label{n1:eq:idele-norm-by-place}
+		(\operatorname N_{L/K} x)_v=\prod_{w\mid v}\operatorname N_{L_w/K_v}(x_w)
+		\qquad (x\in\mathbb I_L)
+	\end{equation}
+	给出的映射 \(\operatorname N_{L/K}:\mathbb I_L\to\mathbb I_K\) 为\term[idele fanshu]{idèle 范数}[idèle norm]。
+\end{definition}
+
+每个 \(v\) 上方只有有限多个 \(w\)。在非 Archimedes 位置，若 \(x_w\) 对所有 \(w\mid v\) 都是单位，式~\eqref{n1:eq:idele-local-norm-valuation} 就保证范数的第 \(v\) 个分量也是单位。只有有限多个位置可能例外，所以范数确实是 idèle。它是连续同态。只须在单位元验证连续性。给定目标的基本邻域，在它所指定的有限集 \(S\) 内，利用局部范数和乘法的连续性，在各个 \(w\mid v\) 处选取单位元的邻域，使范数的乘积落入所要求的邻域。在 \(S\) 外的各位置上方取整个局部单位群即可。对数域，式~\eqref{n1:eq:idele-local-norm-valuation} 还给出
+\[
+	\mathfrak a(\operatorname N_{L/K}x)
+	=\operatorname N_{L/K}\mathfrak a(x),
+\]
+因为理想范数把 \(\mathfrak P\mid\mathfrak p\) 送到 \(\mathfrak p^{f(\mathfrak P/\mathfrak p)}\)。
+
+\begin{example}\label{n1:exm:gaussian-split-inert-idele-norm}
+	在 \(L=\mathbb Q(i)\) 中，\(X^2+1\) 模 \(3\) 不可约，故 \(3\) 惰性；在 \(5\) 处则有 \(5=(2+i)(2-i)\)，两个完备化都等于 \(\mathbb Q_5\)。取一个 idèle，在 \(3\) 上方唯一的位置放 \(3\)，在 \((2+i)\) 处放 \(5\)，其余位置放 \(1\)。它的范数在 \(3\) 处为 \(3^2=9\)，在 \(5\) 处为 \(5\cdot1=5\)。前一个平方来自局部扩张次数，后一个乘积来自同一个有理位置上方的两个分量。此范数的模因而为 \(1/45\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 866 行。
+\subsection{idèle 范数的相容性}
+\label{n1:subsec:1702:04}
+
+\begin{proposition}\label{n1:prop:idele-norm-compatibility}
+	设 \(L/K\) 为整体域的有限可分扩张。idèle 范数在主 idèle 上的限制就是域范数，且对 \(x\in\mathbb I_L\) 有
+	\[
+		\lVert\operatorname N_{L/K}x\rVert_K=\lVert x\rVert_L .
+	\]
+	因此它在 idèle 类群上诱导连续同态 \(C_L\to C_K\)，并把 \(C_L^1\) 映入 \(C_K^1\)。
+\end{proposition}
+\begin{proof}
+	对 \(a\in L^\times\)，乘以 \(a\) 的 \(K\)-线性映射的行列式是 \(\operatorname N_{L/K}a\)。把标量扩到 \(K_v\)，按 \(L\otimes_K K_v=\prod_{w\mid v}L_w\) 分解后，行列式是各个局部乘法行列式之积。这里的张量积分解由可分本原元的最小多项式在 \(K_v\) 上的因子分解给出，所用论证与\cref{n1:lem:adelic-basis}证明的第一步相同。于是主 idèle 的范数在每处均为同一个整体范数。
+
+	在非 Archimedes 位置，由于 \(q_w=q_v^{f(w/v)}\)，在式~\eqref{n1:eq:idele-local-norm-valuation} 中比较赋值后得到
+	\(\lVert\operatorname N_{L_w/K_v}y\rVert_v=q_v^{-f(w/v)w(y)}=\lVert y\rVert_w\)。
+	在 Archimedes 位置只须检查 \(\mathbb C/\mathbb R\) 和平凡扩张，而 \(\operatorname N_{\mathbb C/\mathbb R}(z)=z\bar z=|z|^2\) 正是复位置的规范化模。对所有 \(w\mid v\) 再对所有 \(v\) 相乘，便得 idèle 范数与模相容的等式。商上的结论随之成立。
+\end{proof}
+
+若 \(j_w:L_w^\times\to\mathbb I_L\) 表示仅在位置 \(w\) 放入指定分量，其余分量均为 \(1\) 的嵌入，并类似地定义 \(j_v\)，则 \(\operatorname N_{L/K}j_w(y)=j_v(\operatorname N_{L_w/K_v}y)\)。另一个方向有自然映射 \(\iota_{L/K}:\mathbb I_K\to\mathbb I_L\)，它在 \(w\mid v\) 处取 \(x_v\) 的像。这个映射连续，因为局部嵌入连续，且单位仍映为单位。基域标量 \(x_v\) 的局部范数为 \(x_v^{[L_w:K_v]}\)。再用 \(\sum_{w\mid v}[L_w:K_v]=[L:K]\)，便有
+\[
+	\operatorname N_{L/K}(\iota_{L/K}x)=x^{[L:K]} .
+\]
+于是同一个 idèle \(x\) 扩张到 \(L\) 后，模变为原来的 \([L:K]\) 次幂，即 \(\lVert\iota_{L/K}x\rVert_L=\lVert x\rVert_K^{[L:K]}\)。在有限可分扩张塔 \(M/L/K\) 中，把式~\eqref{n1:eq:idele-norm-by-place} 的因子依次按其下方的 \(L\)-位置和 \(K\)-位置归组，由局部范数的传递性即得 \(\operatorname N_{M/K}=\operatorname N_{L/K}\circ\operatorname N_{M/L}\)。
+
+% 纲要位置：数论计划纲要.md，第 867 行。
+\subsection{函数域 idèle 的次数映射}
+\label{n1:subsec:1702:05}
+
+设 \(K\) 是一元整体函数域，暂取一个有限常数子域 \(k=\mathbb F_q\)，它可以小于全常数域。每个 \(a\in k^\times\) 都满足 \(a^{q-1}=1\)，所以在每个位置 \(v\) 都是单位。因而约化给出嵌入 \(k\hookrightarrow k_v\)。以 \(k\) 为基准定义 \(d_v=[k_v:k]\)，所以 \(q_v=q^{d_v}\)。对 idèle 的规范化模取以 \(q\) 为底的负对数，得到\term[idele decishu]{idèle 的次数}[degree of an idèle]
+\begin{equation}\label{n1:eq:function-field-idele-degree}
+	\deg_k x=\sum_v d_v\,v(x_v),\qquad
+	\lVert x\rVert_K=q^{-\deg_k x}.
+\end{equation}
+\symidx{\(\deg_k x\)：以有限常数域 \(k\) 为基准的 idèle 次数}
+
+\ProseParagraphBreak
+
+先验证主 idèle 的次数为零。在有理函数域 \(k(T)\) 中，写 \(a=F/G\)，其中 \(F,G\) 为非零互素多项式。有限位置的赋值按剩余次数求和得到 \(\deg F-\deg G\)，无穷位置的赋值恰为 \(\deg G-\deg F\)。在一般情形，由\cref{n1:lem:separating-transcendence-element}取分离超越元 \(T\)。将 \(a\in K^\times\) 取范数到 \(k(T)\)。由\cref{n1:prop:idele-norm-compatibility}证明中的局部模等式和行列式分解，\(a\) 在 \(K\) 的各位置的模之积等于 \(\operatorname N_{K/k(T)}a\) 在 \(k(T)\) 的模之积，后者为 \(1\)。这也证明了函数域的乘积公式。
+
+\begin{proposition}\label{n1:prop:idele-degree-image}
+	设 \(K/k\) 为一元整体函数域，\(k=\mathbb F_q\)，令 \(d=\gcd_v[k_v:k]\)。次数给出正合列
+	\[
+		1\longrightarrow C_K^1\longrightarrow C_K
+		\xrightarrow{\ \deg_k\ } d\mathbb Z\longrightarrow 0 ,
+	\]
+	其中右项带离散拓扑。
+\end{proposition}
+\begin{proof}
+	主 idèle 的次数为零，故次数在类上有定义。式~\eqref{n1:eq:function-field-idele-degree} 表明其核恰为 \(C_K^1\)。因 \(q^{\mathbb Z}\) 在正实数乘法群中是离散的，次数连续。每个次数都是 \(d_v\) 的有限整数线性组合；反过来，只在 \(v\) 处放入统一化元所得 idèle 的次数为 \(d_v\)，这些类及其逆的乘积就实现了所有这样的组合。
+\end{proof}
+
+\begin{proposition}\label{n1:prop:function-field-norm-one-compact}
+	整体函数域 \(K\) 的范数一 idèle 类群 \(C_K^1\) 是紧群。
+\end{proposition}
+\begin{proof}
+	由\cref{n1:lem:adelic-compact-representatives,n1:prop:restricted-products-locally-compact}，可取一个紧集 \(C\)，使 \(\mathbb A_K=K+C\)，且除有限多个位置外均有 \(C_v\subseteq\mathcal O_v\)。其余各处的投影 \(C_v\) 紧而有界，也包含在某个 \(\pi_v^{-m_v}\mathcal O_v\) 中。于是可取包含 \(C\) 的紧开加法子群 \(W=\prod_v\pi_v^{-m_v}\mathcal O_v\)，使 \(\mathbb A_K=K+W\)，其中 \(m_v\ge0\) 且几乎处处为零。我们要把每个范数一 idèle 乘以适当的非零整体元素，使所得代表落在一个稍大的紧开加法子群 \(V\) 里。固定一个位置，将其指数 \(m_v\) 增加 \(1\)，其余不变，得到严格包含 \(W\) 的紧开子群 \(V=\prod_v\pi_v^{-b_v}\mathcal O_v\)。
+
+	对 \(x\in\mathbb I_K^1\)，要使 \(ax\in V\)，只须在 \(B=x^{-1}V\) 中找到一个非零整体元素 \(a\)。为此，令 \(H=B\cap W\)，比较 \(B\) 和 \(W\) 各含多少个 \(H\) 的陪集。在位置 \(v\)，\(B\) 和 \(W\) 的因子分别为 \(\pi_v^{-b_v-v(x_v)}\mathcal O_v\) 和 \(\pi_v^{-m_v}\mathcal O_v\)。相交时取较大的幂指数，记为 \(h_v=\max\{-b_v-v(x_v),-m_v\}\)。相邻两层 \(\pi_v^j\mathcal O_v/\pi_v^{j+1}\mathcal O_v\) 的阶是 \(q_v\)，故两个局部指数分别为 \(q_v^{h_v+b_v+v(x_v)}\) 和 \(q_v^{h_v+m_v}\)。相除后 \(h_v\) 消去。只有有限多个位置的两个因子不同，逐处相乘得到
+	\[
+		\frac{[B:H]}{[W:H]}
+		=\prod_v q_v^{\,b_v+v(x_v)-m_v}
+		=[V:W]\,\lVert x\rVert_K^{-1}>1 .
+	\]
+	在 \(B/H\) 的每个陪集中各选一个代表 \(b\)，写成 \(b=a+w\)，其中 \(a\in K,\ w\in W\)。代表个数超过 \([W:H]\)，因此有两个不同代表的 \(w\) 模 \(H\) 相同。写这两组分解为 \(b_i=a_i+w_i\)（\(i=1,2\)）。则 \(a=a_1-a_2=b_1-b_2-(w_1-w_2)\) 属于 \(K\cap B\)，且模 \(H\) 的像与 \(b_1-b_2\) 相同，因而非零。由 \(B=x^{-1}V\) 得 \(ax\in V\)。因 \(a\in K^\times\)，\(y=ax\) 与 \(x\) 代表同一个范数一类。
+
+	这些 \(y\) 满足 \(v(y_v)\ge-b_v\) 和 \(\sum_v d_v v(y_v)=0\)。因此负赋值绝对值的加权和至多为 \(M=\sum_v d_v b_v\)，正赋值的加权和也至多为 \(M\)。可能出现正赋值的位置满足 \(d_v\le M\)。这些位置只有有限个。它们限制到 \(k(T)\) 后仍是次数不超过 \(M\) 的位置。在 \(k(T)\) 中，除无穷位置外只需考虑次数不超过 \(M\) 的首一不可约多项式。这样的多项式只有有限个，每个位置在 \(K\) 中的延拓也只有有限个。故全部赋值向量只取有限多个值。固定其中一个向量后，任意两个具有该赋值向量的 idèle 之商在每处都是单位，故它们属于紧群 \(\prod_v\mathcal O_v^\times\) 的同一个陪集。取这些赋值向量所对应的陪集，它们都具有模 \(1\)，其有限并的像便是 \(C_K^1\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:rational-function-idele-degree}
+	在 \(\mathbb F_3(T)\) 中，\(T^2+1\) 在 \(\mathbb F_3\) 内无根，定出二次位置 \(P\)。主 idèle \(T^2+1\) 在 \(P\) 的赋值为 \(1\)，在一次无穷位置的赋值为 \(-2\)，其次数为 \(2\cdot1+1\cdot(-2)=0\)。若仅在无穷位置放统一化元 \(1/T\)，其余分量取 \(1\)，次数就等于 \(1\)。对任意有理函数域 \(\mathbb F_q(T)\) 都可这样取，故次数像是 \(\mathbb Z\)。
+\end{example}
+
+现在改用 \(K\) 的全常数域 \(k_0\)，即 \(K\) 中所有在 \(k\) 上代数的元素组成的域（见\cref{n1:prop:function-field-full-constants}）。它是有限域。事实上，任一有限常数子扩张 \(k'/k\) 都满足 \([k':k]=[k'(T):k(T)]\le[K:k(T)]\)。这里第一个等号是因为 \(k'/k\) 的一组基在 \(k(T)\) 上仍线性无关，清去分母再比较 \(T\) 的各次系数即可。次数为 \(n\) 的常数子扩张恰由 \(X^{q^n}-X\) 的根组成，每个 \(n\) 至多对应一个子扩张。故所有这些子扩张的并 \(k_0\) 有限。
+
+\ProseParagraphBreak
+
+写 \(k_0=\mathbb F_{q^a}\)。每个 \(v\) 在 \(k_0^\times\) 上平凡，故 \(k_0\) 嵌入 \(k_v\)，且 \([k_v:k]=a[k_v:k_0]\)。以 \(k\) 计的次数因而等于以 \(k_0\) 计的次数的 \(a\) 倍。对全常数域，另有一次除子的存在定理，即各个 \([k_v:k_0]\) 的最大公因数为 \(1\)，见\cite[推论~5.1.11，第~191~页]{Stichtenoth-FunctionFields}。一次除子允许若干位置取正负整数重数，一次位置的存在是更强的条件。一般情形的次数像于是为 \(a\mathbb Z\)。
+
+\ProseParagraphBreak
+
+在有限可分扩张 \(L/K\) 中，设 \(L\) 的全常数域 \(k_L\) 在 \(k_0\) 上的次数为 \(c\)，记 \(q_0=|k_0|\) 和 \(q_L=|k_L|=q_0^c\)。此时两边分别用各自的全常数域计算次数。因 idèle 范数保持模，对 \(x\in\mathbb I_L\) 有
+\[
+	q_0^{-\deg_{k_0}(\operatorname N_{L/K}x)}
+	=\lVert\operatorname N_{L/K}x\rVert_K
+	=\lVert x\rVert_L
+	=q_L^{-\deg_{k_L}x}.
+\]
+代入 \(q_L=q_0^c\) 并比较指数，得 \(\deg_{k_0}(\operatorname N_{L/K}x)=c\deg_{k_L}x\)。关于除子的计数及其与次数零类群的联系见\cref{n1:sec:2003}。

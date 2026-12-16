@@ -1,0 +1,96 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 4.3 临界带中的零点与增长
+% 纲要位置：数论计划纲要.md，第 1453 行。
+
+\section{临界带中的零点与增长}
+\label{n2:sec:0403}
+
+要确定 \(\zeta\) 的零点可能出现在哪里，可以先排除级数绝对收敛的半平面。在 \(\Re s>1\) 内，Euler 乘积可写成全纯函数的指数，所以 \(\zeta\) 不为零。\(\Gamma\) 函数在那里也不为零，故完成函数 \(\Lambda\) 同样没有零点。将 \(s\) 换成 \(1-s\)，便知 \(\Lambda\) 在 \(\Re s<0\) 也没有零点。
+
+\ProseParagraphBreak
+
+所以在左半平面中，\(\zeta(s)\) 的零点只能来自 \(1/\Gamma(s/2)\)，也就是\hyperref[n2:sec:0402]{上一节}算出的那些负偶整数。剩下要检查 \(0\le\Re s\le1\) 的条带。绝对收敛的乘积原本只适用于 \(\Re s>1\)，因此先用 Landau 定理排除直线 \(\Re s=1\) 上的零点，再用函数方程排除 \(\Re s=0\) 上的零点。
+
+% 纲要位置：数论计划纲要.md，第 1455 行。
+\subsection{零点的位置与对称性}
+\label{n2:subsec:0403:01}
+
+去掉负偶整数处的平凡零点后，\(\zeta\) 的其余零点称为\term[feipingfanlingdian]{非平凡零点}[nontrivial zero]。条带 \(0<\Re s<1\) 称为\term[linjiedai]{临界带}[critical strip]，直线 \(\Re s=1/2\) 称为\term[linjiexian]{临界线}[critical line]。对 \(t\ne0\)，要排除 \(1+it\) 是零点的可能，可以先把 \(\zeta\) 的几个平移相乘，使得一旦 \(\zeta(1+it)=0\)，乘积在实轴上的极点就会被消去。若再能证明乘积展开为 Dirichlet 级数后，系数都非负，收敛横坐标 \(\sigma_c\) 是有限实数，那么乘积在 \(s=\sigma_c\) 全纯就与\cref{n2:thm:landau-dirichlet}矛盾。
+
+\begin{lemma}\label{n2:lem:zeta-line-one-landau}
+	对每个非零实数 \(t\)，有 \(\zeta(1+it)\ne0\)。
+\end{lemma}
+\begin{proof}
+	固定 \(t\ne0\)。将 \(\zeta(s+it)\) 和 \(\zeta(s-it)\) 配在一起，在每个素数 \(p\) 处展开 Euler 因子的对数，两个平移因子对 \(p^{-ks}\) 的系数分别贡献 \(e^{-ikt\log p}/k\) 与 \(e^{ikt\log p}/k\)。这两个数互为共轭，和至少为 \(-2/k\)，所以再乘上 \(\zeta(s)^2\) 就能把系数补到非负。具体地，令
+	\[
+	F_t(s)=\zeta(s)^2\zeta(s+it)\zeta(s-it).
+	\]
+	在 \(\Re s>1\) 中将四个绝对收敛的 Euler 乘积相乘。对每个素数 \(p\)，写 \(\theta=t\log p\)、\(X=p^{-s}\)，则局部因子为
+	\[
+	 \exp\!\left(\sum_{k\ge1}\frac{2+2\cos(k\theta)}{k}X^k\right).
+	\]
+	指数中的系数非负，幂级数取指数后各系数仍非负。乘遍各素数得到绝对收敛的展开 \(F_t(s)=\sum_{n\ge1}a_n n^{-s}\)，其中 \(a_n\ge0\)。
+
+	要应用 Landau 定理，须给收敛横坐标一个有限的下界。令 \(c=\cos\theta\)。局部因子中 \(X^2\) 的系数由指数中的二次项和一次项的平方的一半组成，即
+	\[
+	 a_{p^2}=1+\cos(2\theta)+\frac{(2+2c)^2}{2}
+	        =1+(2c+1)^2\ge1 .
+	\]
+	又 \(\sum_p1/p\) 发散。有限乘积 \(\prod_{p\le x}(1-1/p)^{-1}\) 展开后至少包含 \(\sum_{n\le x}1/n\)，而由 \(-\log(1-u)=\int_0^u(1-v)^{-1}\,\mathrm dv\le2u\)（\(0\le u\le1/2\)），其对数至多为 \(2\sum_{p\le x}1/p\)。于是当 \(s=1/2\) 时，仅素数平方的贡献 \(\sum_p a_{p^2}/p\) 就已发散。故这个级数的收敛横坐标 \(\sigma_c\) 满足 \(1/2\le\sigma_c\le1\)。
+
+	反设 \(\zeta(1+it)=0\)。由实系数级数及解析延拓，\(\zeta(\bar s)=\overline{\zeta(s)}\)，所以 \(\zeta(1-it)=0\)。因此 \(\zeta(s+it)\) 与 \(\zeta(s-it)\) 在 \(s=1\) 各至少消失一阶，相乘后足以消去 \(\zeta(s)^2\) 的二阶极点。这两个平移因子的极点位于 \(1\pm it\)，均在水平带 \(|\Im s|<|t|/2\) 外。所以 \(F_t\) 在整个水平带内全纯。由恒等定理，它在该带与 \(\Re s>\sigma_c\) 的交集上等于原级数之和，从而在实点 \(\sigma_c\) 给出了全纯延拓，与\cref{n2:thm:landau-dirichlet}矛盾。
+\end{proof}
+
+\begin{theorem}\label{n2:thm:zeta-zero-symmetries}
+	\(\zeta(s)\) 的非平凡零点都是临界带中的非实数，恰为整函数 \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) 的零点，重数相同。若 \(\rho\) 是这样的零点，则 \(\bar\rho,1-\rho,1-\bar\rho\) 都是同重数的零点。
+\end{theorem}
+\begin{proof}
+	\(\Re s>1\) 上的非零性来自式\eqref{n2:eq:zeta-series-product}的绝对收敛乘积。除 \(s=1\) 外，\(\Re s=1\) 上的非零性由\cref{n2:lem:zeta-line-one-landau}给出。在这两个区域内，\(\Gamma(s/2)\) 均有限且非零，又有 \(\xi(1)=1/2\)，故 \(\xi\) 在 \(\Re s\ge1\) 上无零点。由\cref{n2:thm:zeta-functional-equation}的 \(\xi(s)=\xi(1-s)\)，\(\xi\) 在 \(\Re s\le0\) 上也无零点。在这个闭半平面内，除 \(0,-2,-4,\ldots\) 外，乘在 \(\zeta\) 上的各个因子均有限且非零，故 \(\zeta\) 也无零点。负偶整数处的单零点已由\cref{n2:cor:zeta-trivial-zeros}确定，\(s=0\) 则有 \(\zeta(0)=-1/2\)。
+
+	在临界带内，\(\xi(s)\) 是 \(\zeta(s)\) 与处处非零的全纯函数 \(\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\) 的乘积，故二者的零点及其重数相同。\cref{n2:cor:zeta-real-sign}排除了开区间 \((0,1)\) 上的实零点。
+
+	\(\xi\) 在实轴上取实值，故 \(\xi(\bar s)=\overline{\xi(s)}\)。共轭与 \(s\mapsto1-s\) 各自保持局部幂级数的首个非零项的次数，故 \(\bar\rho,1-\rho,1-\bar\rho\) 也都是与 \(\rho\) 同重数的零点。这几个点未必互不相同。
+\end{proof}
+
+若 \(\rho=\beta+i\gamma\) 且 \(\beta\ne1/2\)，上半平面或下半平面中与它同高的另一个零点是 \(1-\bar\rho=1-\beta+i\gamma\)。若 \(\beta=1/2\)，这两个点重合，此时对称性只给出上下半平面各一个点。\term[Riemannjiashe]{Riemann 假设}[Riemann hypothesis]断言每个非平凡零点都在临界线上。该问题仍然未决，可参看\cite[第 25.10(i) 节]{DLMF-Zeta}。
+
+% 纲要位置：数论计划纲要.md，第 1456 行。
+\subsection{临界带中的凸性界}
+\label{n2:subsec:0403:02}
+
+函数方程把直线 \(\Re s=\sigma\) 上的值与 \(\Re s=1-\sigma\) 上的值联系起来。在 \(|\Im s|\) 较大时，由式\eqref{n2:eq:zeta-gamma-ratio}，\(|\zeta(s)|\) 等于 \(|\zeta(1-s)|\) 乘上 \(\pi^{\sigma-1/2}|\Gamma((1-s)/2)/\Gamma(s/2)|\)。先在临界带右侧用级数直接估计 \(\zeta\)，再用这个因子估计左侧的增长，就可以由条带内插得到中间各条竖线的界。
+
+\begin{theorem}\label{n2:thm:zeta-convexity}
+	对每个 \(\varepsilon>0\)，一致地对 \(0\le\sigma\le1\)、\(|t|\ge2\) 有
+	\begin{equation}\label{n2:eq:zeta-convexity-bound}
+	 \bigl|\zeta(\sigma+it)\bigr|
+	    \ll_{\varepsilon}(1+|t|)^{(1-\sigma)/2+\varepsilon}.
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	写 \(s=\sigma+it\)，固定 \(0<\delta<\min(1/4,2\varepsilon)\)，在闭带 \(-\delta\le\sigma\le1+\delta\) 上作估计。在右边界 \(\sigma=1+\delta\) 上，绝对值级数给出界 \(\zeta(1+\delta)\)。在左边界 \(s=-\delta+it\) 上用函数方程\eqref{n2:eq:zeta-gamma-ratio}。此时 \(1-s=1+\delta-it\)，所以 \(\zeta(1-s)\) 可用同一个绝对收敛界，余下只须估计含 \(\Gamma\) 函数的因子。两个 \(\Gamma\) 函数的自变量分别为 \((1-s)/2\) 和 \(s/2\)，虚部的绝对值都是 \(|t|/2\)，所以式\eqref{n2:eq:gamma-vertical-abs}中的指数衰减相消。分子和分母的幂指数分别为 \(-\sigma/2\) 和 \((\sigma-1)/2\)，两者相减得到 \(1/2-\sigma\)。对固定有界区间内的 \(\sigma\)，当 \(|t|\to\infty\) 时，一致地有
+	\[
+	 \left|\pi^{s-1/2}\frac{\Gamma((1-s)/2)}{\Gamma(s/2)}\right|
+	   =\left(\frac{|t|}{2\pi}\right)^{1/2-\sigma}
+	     \bigl(1+O(1/|t|)\bigr).
+	\]
+	因此在左边界 \(\sigma=-\delta\) 上得到界 \(O_\delta((1+|t|)^{1/2+\delta})\)，有界高度处可由连续性补入。
+
+	为了在整个条带上使用内插，令 \(g(s)=(s-1)\zeta(s)/(s+2)\)，在 \(s=1\) 按极限取值。分子中的 \(s-1\) 消去极点。因 \(-2\) 在带外，再除以 \(s+2\) 不会引入新的奇点，还能使修正因子在大高度保持有界，因而两边的增长界可继续使用。为验证 \(g\) 在整个带内具有多项式增长，在式\eqref{n2:eq:zeta-euler-maclaurin}中取 \(N=m=1\)。因为 \(\sigma+1\ge1-\delta\)，余项为 \(O_\delta(|s(s+1)|)\)，故 \(g(s)=O_\delta((1+|t|)^2)\)。对 \(g\) 应用式\eqref{n2:eq:strip-interpolation}，所得 \((1+|t|)\) 的指数为
+	\[
+	 \left(\tfrac12+\delta\right)\frac{1+\delta-\sigma}{1+2\delta}
+	  =\frac{1+\delta-\sigma}{2}.
+	\]
+	在所求的高度范围内，\((s+2)/(s-1)\) 一致有界。乘回这一因子，再用 \(\delta/2<\varepsilon\) 即得结论。
+\end{proof}
+
+式\eqref{n2:eq:zeta-convexity-bound}通称为\term[tuxingjie]{凸性界}[convexity bound]。例如取 \(\sigma=1/4\) 与 \(3/4\)，所得幂指数分别为 \(3/8+\varepsilon\) 与 \(1/8+\varepsilon\)；相差的 \(1/4\) 正是将 \(\sigma=1/4\) 代入上面含 \(\Gamma\) 函数的因子后得到的幂指数。在临界线上得到 \(1/4+\varepsilon\)。若要排除某个区域内的零点，还须防止函数值过小，例如可以在该处控制倒数 \(1/\zeta\)。
+
+\begin{example}\label{n2:exm:symmetry-off-line}
+	两种对称性加上条带里的增长界能否把零点都限制在临界线上？选取 \(0<a<1/2\)，先用两个二次多项式把零点分别放在 \(\Re s=a\) 和 \(\Re s=1-a\) 上，再乘一个没有零点且沿竖直线衰减的整函数。具体地，令
+	\[
+	 G_a(s)=e^{(s-1/2)^2}
+	       \bigl((s-a)^2+1\bigr)\bigl((s-1+a)^2+1\bigr).
+	\]
+	代入 \(1-s\) 只会交换两个二次因子，所以 \(G_a(1-s)=G_a(s)\)；又因各因子均取实系数，\(G_a(\bar s)=\overline{G_a(s)}\)。在 \(0\le\sigma\le1\) 内，指数因子的模至多为 \(e^{1/4-t^2}\)，两个多项式之积为 \(O((1+|t|)^4)\)，所以整个函数沿任一竖线趋于零。它却恰有 \(a\pm i\)、\(1-a\pm i\) 四个零点。可见即使把增长界加强到这种衰减，再加上两种对称性，仍然容许临界线两侧出现成对的零点。
+\end{example}

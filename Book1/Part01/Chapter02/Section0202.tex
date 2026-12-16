@@ -1,0 +1,284 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 2.2 剩余类的乘法结构
+% 纲要位置：数论计划纲要.md，第 159 行。
+
+\section{剩余类的乘法结构}
+\label{n1:sec:0202}
+
+在模 \(8\) 的剩余类中，连续计算 \(3\) 的幂，得到 \(3,1,3,1,\ldots\)。这是因为 \(3^2\equiv1\pmod8\)，指数每增加 \(2\)，余数就不变。把底数换成 \(2\)，前几项却是 \(2,4,0\)，之后的余数也全是 \(0\)。为什么同一个模数下会出现这两种情形？
+
+\ProseParagraphBreak
+
+\secref{n1:sec:0201}说明，\(3\) 与 \(8\) 互素，所以 \([3]_8\) 可逆；\([2]_8\) 则不可逆。本节先证明在任何模数下，可逆的剩余类总有一个正整数次幂等于单位元。接着要问，能否找到同一个指数，使给定模数下所有可逆剩余类取这个次幂时都等于单位元？这个公共指数最小可以是多少？
+
+% 纲要位置：数论计划纲要.md，第 161 行。
+\subsection{模整数的单位群}
+\label{n1:subsec:0202:01}
+
+\begin{definition}
+	\label{n1:def:group-subgroup}
+	设 \(G\) 是一个集合，配备结合的乘法 \(G\times G\to G\)。若有元素 \(1_G\) 满足 \(1_Gg=g1_G=g\) 对每个 \(g\in G\) 成立，且每个 \(g\in G\) 都有双侧逆元 \(g^{-1}\in G\)，则称 \(G\) 为\term[qun]{群}[group]。若乘法还满足交换律，则称 \(G\) 为\term[jiaohuanqun]{交换群}[abelian group]。含 \(1_G\) 且对乘法与取逆封闭的子集 \(H\subseteq G\) 称为 \(G\) 的\term[ziqun]{子群}[subgroup]。
+\end{definition}
+
+设 \(m\ge2\)，\(R_m=\mathbb Z/m\mathbb Z\) 是模 \(m\) 的剩余类环。把其中所有可逆元素组成的集合记作 \(U_m\coloneqq R_m^\times\)。可逆元素之积仍可逆，因为 \((xy)^{-1}=y^{-1}x^{-1}\)。乘法由 \(R_m\) 继承，单位元是 \([1]_m\)，所以 \(U_m\) 是交换群，称为模 \(m\) 的\term[danweiqun]{单位群}[group of units]。\symidx{\(U_m=R_m^\times\)：模 \(m\) 的单位群} 由\cref{n1:prop:modular-unit}，\([a]_m\in U_m\) 当且仅当 \(\gcd(a,m)=1\)。因此 \(|U_m|=\varphi(m)\)，其中 \(\varphi\) 是\cref{n1:def:basic-arithmetic-functions}中的 Euler 函数。
+
+\begin{theoremdefinition}
+	\label{n1:def:element-order}
+	设 \(G\) 为有限群。它的元素个数 \(\lvert G\rvert\) 称为\term[qunjie]{群的阶}[order of a group]。对每个 \(g\in G\)，都有正整数 \(r\) 使 \(g^r=1_G\)。这样的 \(r\) 中最小的一个称为\term[yuansujie]{元素的阶}[order of an element]，记作 \(\operatorname{ord}(g)\)。
+	\symidx{\(\operatorname{ord}(g)\)：元素 \(g\) 的阶}
+\end{theoremdefinition}
+\begin{proof}
+	约定 \(g^0=1_G\)，对正整数 \(j\) 记 \(g^{-j}=(g^{-1})^j\)。由于 \(G\) 有限，\(1_G,g,g^2,\ldots\) 中必有两项 \(g^i=g^j\)（\(0\le i<j\)）。两边乘以 \(g^{-i}\)，得到 \(g^{j-i}=1_G\)。所以使 \(g\) 的幂等于 \(1_G\) 的正指数至少有一个，由良序性，其中有最小者。
+\end{proof}
+
+记 \(r=\operatorname{ord}(g)\)。若将整数 \(k\) 写成 \(k=qr+s\)，其中 \(0\le s<r\)，就有 \(g^k=(g^r)^q g^s=g^s\)。由 \(r\) 的最小性，在 \(0\le s<r\) 的范围内，只有 \(s=0\) 才使 \(g^s=1_G\)，故
+\begin{equation}
+	\label{n1:eq:element-order-divisibility}
+	g^k=1_G\quad\Longleftrightarrow\quad r\mid k.
+\end{equation}
+全体整数次幂组成的集合 \(\langle g\rangle\coloneqq\{g^k:k\in\mathbb Z\}\) 是子群，因为幂相乘时指数相加，取逆时指数取负。这个子群称为 \(g\) 生成的子群。\symidx{\(\langle g\rangle\)：\(g\) 生成的子群} 它恰有 \(r\) 个元素 \(1_G,g,\ldots,g^{r-1}\)。这些幂覆盖 \(\langle g\rangle\)，因为指数可按 \(r\) 约化。若其中两个幂相等，它们的指数之差是绝对值小于 \(r\) 的 \(r\) 的倍数，所以指数相等。一个群若能由某个元素生成，就称为\term[xunhuanqun]{循环群}[cyclic group]。生成该群的元素称为它的\term[shengchengyuan]{生成元}[generator]。
+
+\ProseParagraphBreak
+
+知道有限群 \(G\) 有多少个元素，可以进一步约束它的子群的阶。\term[Lagrangedingli]{Lagrange 定理}[Lagrange's theorem]\footnote{拉格朗日（Joseph-Louis Lagrange，1736--1813），出生于都灵，后来在柏林和巴黎工作。他研究了代数方程的根在置换下产生的不同取值。}的证明将子群 \(H\) 中的每个元素同时左乘一个 \(g\in G\)。让 \(g\) 遍历 \(G\) 后，所得各集合大小都与 \(H\) 相同，而且任意两个要么相同，要么没有交集。
+
+\begin{theorem}[Lagrange]
+	\label{n1:thm:lagrange-finite-group}
+	若 \(H\) 是有限群 \(G\) 的子群，则 \(|H|\) 整除 \(|G|\)。特别地，每个 \(g\in G\) 的阶都整除 \(|G|\)，并且 \(g^{|G|}=1_G\)。
+\end{theorem}
+
+\begin{proof}
+	对每个 \(g\in G\)，集合 \(gH=\{gh:h\in H\}\) 称为 \(H\) 的一个\term[zuopeiji]{左陪集}[left coset]。左乘 \(g\) 把 \(H\) 映到 \(gH\)，左乘 \(g^{-1}\) 再把它送回 \(H\)，所以每个左陪集都有 \(|H|\) 个元素。又因为 \(g=g1_G\in gH\)，每个元素都在某个左陪集中。
+
+	若 \(gH\) 和 \(kH\) 有公共元素 \(gh_1=kh_2\)，则 \(k^{-1}g=h_2h_1^{-1}\in H\)。左乘 \(H\) 中的一个元素只会重新排列 \(H\) 中的元素，所以 \((k^{-1}g)H=H\)。再左乘 \(k\)，得到 \(gH=kH\)。因此两个左陪集只要有交集便完全相同，\(G\) 就被分成若干个各有 \(|H|\) 个元素的部分，故 \(\lvert H\rvert\bigm\vert\lvert G\rvert\)。
+
+	取 \(H=\langle g\rangle\)，由 \(|H|=\operatorname{ord}(g)\) 知 \(\operatorname{ord}(g)\mid |G|\)。再用\eqref{n1:eq:element-order-divisibility}得 \(g^{|G|}=1_G\)。
+\end{proof}
+
+由 Lagrange 定理，指数取 \(|G|\) 时，群中每个元素的这个次幂都等于单位元。有时可以用更小的指数，例如在模 \(8\) 的单位群中，四个元素的平方都等于单位元。下面给这样的最小公共指数命名。
+
+\begin{definition}
+	\label{n1:def:finite-group-exponent}
+	设 \(G\) 是有限群。使 \(g^E=1_G\) 对每个 \(g\in G\) 成立的最小正整数 \(E\)，称为 \(G\) 的\term[qunzhishu]{指数}[exponent of a group]，记作 \(\exp(G)\)。
+	\symidx{\(\exp(G)\)：有限群 \(G\) 的指数}
+\end{definition}
+
+% 纲要位置：数论计划纲要.md，第 162 行。
+\subsection{模幂的周期与计算}
+\label{n1:subsec:0202:02}
+
+对模 \(m\) 的单位应用 Lagrange 定理，就得到\term[Eulerdingli]{Euler 定理}[Euler's theorem]所给的同余式。当 \(m=p\) 是素数时，每个非零类都可逆，所得的素数模数公式称为\term[Fermatxiaodingli]{Fermat 小定理}[Fermat's little theorem]\footnote{费马（Pierre de Fermat，生年有争议，1665 年卒），法国数学家，研究了素数模下的幂与整数的平方和表示。}。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/
+
+\begin{theorem}[Fermat 小定理及其 Euler 推广]
+	\label{n1:thm:fermat-euler}
+	设 \(m\ge2\)，\(a\in\mathbb Z\)。若 \(\gcd(a,m)=1\)，则
+	\begin{equation}
+		\label{n1:eq:euler-totient-congruence}
+		a^{\varphi(m)}\equiv 1\pmod m.
+	\end{equation}
+	特别地，若 \(p\) 为素数且 \(p\nmid a\)，则 \(a^{p-1}\equiv1\pmod p\)。对任意整数 \(a\)，都有 \(a^p\equiv a\pmod p\)。
+\end{theorem}
+
+\begin{proof}
+	当 \(\gcd(a,m)=1\) 时，\([a]_m\in U_m\)。这个群有 \(\varphi(m)\) 个元素，由\cref{n1:thm:lagrange-finite-group}得 \([a]_m^{\varphi(m)}=[1]_m\)。当 \(m=p\) 为素数时，\(1,\ldots,p-1\) 都与 \(p\) 互素，故 \(\varphi(p)=p-1\)。把 \(a^{p-1}\equiv1\pmod p\) 乘以 \(a\)，得到 \(p\nmid a\) 时的 \(a^p\equiv a\pmod p\)。当 \(p\mid a\) 时，等式两边都与 \(0\) 同余。
+\end{proof}
+
+由\eqref{n1:eq:euler-totient-congruence}，若 \(a\) 是模 \(m\) 的单位，把非负指数 \(N\) 除以 \(\varphi(m)\) 所得的余数记为 \(s\)，则 \(a^N\equiv a^s\pmod m\)。这里要用到 \(a\) 是单位。例如模 \(8\) 时，虽然 \(4\equiv0\pmod{\varphi(8)}\)，但 \(2^4\equiv0\pmod8\)，而 \(2^0\equiv1\pmod8\)。
+
+\ProseParagraphBreak
+
+即使不知道各次幂的周期，也可以用\term[kuaisumomi]{快速模幂}[modular exponentiation by repeated squaring]求 \(a^N\) 除以 \(m\) 的余数。这里 \(a\) 可以是任意整数，\(N=0\) 时约定 \(a^0\) 为空乘积 \(1\)。若 \(N>0\)，将 \(N\) 除以 \(2\)，写成 \(N=2j+\delta\)，其中 \(\delta\) 是 \(0\) 或 \(1\)。若 \(\delta=1\)，先从 \(a^N\) 中取出一个因子 \(a\)。余下的部分是 \((a^2)^j\)。在这部分中再把新的指数 \(j\) 除以 \(2\)，以此类推。计算每次乘积或平方后立即取模 \(m\) 的余数，就得到\cref{n1:alg:binary-modular-power}。
+
+\begin{algorithm}[htbp]
+	\caption{二进制模幂}\label{n1:alg:binary-modular-power}
+	\begin{algorithmsteps}{整数 \(a\)，非负整数 \(N\)，整数 \(m\ge2\)}{\(a^N\) 模 \(m\) 的最小非负剩余}
+		\State \(r\gets1,\quad b\gets a\bmod m,\quad e\gets N\)
+		\While{\(e>0\)}
+			\If{\(e\) 为奇数}
+				\State \(r\gets(rb)\bmod m\)
+			\EndIf
+			\State \(e\gets\lfloor e/2\rfloor\)
+			\If{\(e>0\)}
+				\State \(b\gets b^2\bmod m\)
+			\EndIf
+		\EndWhile
+		\State \Return \(r\)
+	\end{algorithmsteps}
+\end{algorithm}
+
+每轮开始时都有 \(rb^e\equiv a^N\pmod m\)。写 \(e=2j+\delta\)。本轮用 \(rb^\delta\) 的余数更新 \(r\)，而 \(b^e=b^\delta(b^2)^j\)，所以将 \(b\) 更新为平方的余数、将 \(e\) 更新为 \(j\) 以后，同余式仍然成立。若 \(j=0\)，余下因子已经等于 \(1\)，可以直接返回 \(r\)。若初始指数 \(N=0\)，算法返回 \(1\)。
+
+\ProseParagraphBreak
+
+每轮把当前指数除以 \(2\)，余数就是二进制的最低位，商则删去了这一位。因此若正整数 \(N\) 的二进制表示有 \(k+1\) 位，算法从低位到高位共做 \(k+1\) 轮。除最高位之外，每读完一位就做一次模平方，共 \(k\) 次。遇到数字 \(1\) 时还要做一次模乘法，因此这类乘法的次数等于数字 \(1\) 的个数。
+
+\ProseParagraphBreak
+
+再估计每次模乘法的成本。若 \(m\) 的二进制表示有 \(L\) 位，两个已约化的余数各至多有 \(L\) 位，两数相乘至多产生 \(2L\) 位。逐位做乘法时，至多累加 \(L\) 次，每次处理至多 \(2L\) 位。把乘积除以 \(m\) 时，长除法至多要确定 \(2L\) 个商位，每次也只处理至多 \(2L\) 位。因此，乘一次再取余需要至多 \(CL^2\) 次比特运算，其中 \(C\) 与 \(L\) 无关，记作 \(O(L^2)\)。最开始求 \(a\) 的余数，还要另计一次取余，成本取决于 \(a\) 的位数。
+
+\begin{example}
+	\label{n1:exm:binary-powers-mod-17}
+	计算 \(3^{2029}\bmod17\)。因 \(2029=126\cdot16+13\)，Fermat 小定理将指数化为 \(13=8+4+1\)。模 \(17\) 逐次平方可得
+	\[
+		3^2\equiv9,\qquad 3^4\equiv13,\qquad 3^8\equiv16\pmod{17}.
+	\]
+	于是 \(3^{2029}\equiv3^{13}\equiv16\cdot13\cdot3\equiv12\pmod{17}\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 163 行。
+\subsection{单位群的指数与 Carmichael 函数}
+\label{n1:subsec:0202:03}
+
+在模 \(8\) 的单位群中，\(3\) 的阶恰好等于整个群的指数 \(2\)。对一个有限群，是否总能找到这样的元素？在交换群中，可以先分别找出阶为素数幂的元素，再将它们相乘。
+
+\begin{proposition}
+	\label{n1:prop:finite-group-exponent}
+	设 \(G\) 为有限群。指数 \(\exp(G)\) 等于 \(G\) 的所有元素的阶的最小公倍数，并且整除 \(|G|\)。若 \(G\) 是交换群，则存在 \(g\in G\) 使 \(\operatorname{ord}(g)=\exp(G)\)。
+\end{proposition}
+
+\begin{proof}
+	由\eqref{n1:eq:element-order-divisibility}，正整数 \(N\) 满足对所有 \(g\in G\) 都有 \(g^N=1_G\)，当且仅当每个元素的阶都整除 \(N\)。因此最小的这类 \(N\) 是所有元素的阶的最小公倍数。由\cref{n1:thm:lagrange-finite-group}，每个元素的阶均整除 \(|G|\)，所以这个最小公倍数也整除 \(|G|\)。
+
+	现在设 \(G\) 交换，记 \(E=\exp(G)\)。若 \(E=1\)，可取 \(g=1_G\)。若 \(E>1\)，写 \(E=\prod_{i=1}^{s}p_i^{a_i}\)，其中 \(p_i\) 是互不相同的素数、\(a_i\ge1\)。先为每个 \(p_i^{a_i}\) 找一个阶恰等于它的元素。由于 \(E\) 是所有元素阶的最小公倍数，至少有一个元素 \(h_i\) 的阶 \(d_i\) 被 \(p_i^{a_i}\) 整除。令 \(x_i=h_i^{d_i/p_i^{a_i}}\)。按\eqref{n1:eq:element-order-divisibility}，\(x_i^k=1_G\) 当且仅当 \(d_i\mid k(d_i/p_i^{a_i})\)，也就是 \(p_i^{a_i}\mid k\)。所以 \(x_i\) 的阶是 \(p_i^{a_i}\)。
+
+	令 \(g=x_1\cdots x_s\)。由于各因子可以交换，若 \(g^k=1_G\)，就有 \(x_1^k\cdots x_s^k=1_G\)。要单独考察 \(x_i\)，可将等式两边提升到 \(E/p_i^{a_i}\) 次幂。这个指数是其余每个 \(x_j\) 的阶的倍数，故那些因子都变为 \(1_G\)。于是 \(x_i^{kE/p_i^{a_i}}=1_G\)，所以 \(p_i^{a_i}\mid kE/p_i^{a_i}\)。因 \(p_i^{a_i}\) 与 \(E/p_i^{a_i}\) 互素，有 \(p_i^{a_i}\mid k\)。这对每个 \(i\) 都成立，故 \(E\mid k\)。又有 \(g^E=1_G\)，所以 \(\operatorname{ord}(g)=E\)。
+\end{proof}
+
+\begin{definition}
+	\label{n1:def:carmichael-function}
+	对每个整数 \(m\ge2\)，令 \(\lambda(m)=\exp(U_m)\)，并约定 \(\lambda(1)=1\)。所得的函数 \(\lambda\) 称为\term[Carmichaelhanshu]{Carmichael 函数}[Carmichael function]\footnote{卡迈克尔（Robert Daniel Carmichael，1879--1967），美国数学家，研究了合数模下的幂同余以及满足 Fermat 同余的合数。}。
+	% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Carmichael/
+	\symidx{\(\lambda(m)\)：Carmichael 函数}
+\end{definition}
+
+对 \(m\ge2\)，\(\lambda(m)\) 等于模 \(m\) 的各单位的阶的最小公倍数。由\cref{n1:prop:finite-group-exponent}，\(\lambda(m)\) 整除 \(\varphi(m)\)，且至少有一个模 \(m\) 的单位的阶恰好为 \(\lambda(m)\)。因此，对任意与 \(m\) 互素的底数 \(a\)，都可将 \(a^N\) 的指数 \(N\) 换成它除以 \(\lambda(m)\) 的余数。没有更小的正整数能对所有这些底数作同样的约化。
+
+\begin{example}
+	\label{n1:exm:carmichael-eight}
+	\(\varphi(8)=4\)，因为模 \(8\) 的单位由 \(1,3,5,7\) 代表。若 \(a\) 为奇数，则 \(a-1,a+1\) 各被 \(2\) 整除，其中一个还被 \(4\) 整除。因此 \(8\mid(a-1)(a+1)\)，得到 \(a^2\equiv1\pmod8\)。因为 \(3\not\equiv1\pmod8\)，所以 \(\lambda(8)=2\)。例如 \(7^{2025}\equiv7\pmod8\)，这里只需知道指数 \(2025\) 是奇数。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 164 行。
+\subsection{Wilson 素性判据}
+\label{n1:subsec:0202:04}
+
+把模素数的所有非零剩余类相乘时，互为逆元的两项可以配对消去。因此乘积由那些等于自身逆元的剩余类决定。\term[Wilsondingli]{Wilson 定理}[Wilson's theorem]\footnote{威尔逊（John Wilson，1741--1793），英国数学家、法官。以他命名的同余把素数与阶乘联系起来。}正是由这个乘积得到的素性判据。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Wilson_John/
+
+\begin{theorem}[Wilson]
+	\label{n1:thm:wilson}
+	设 \(n\ge2\) 为整数。\(n\) 为素数当且仅当 \((n-1)!\equiv-1\pmod n\)。
+\end{theorem}
+
+\begin{proof}
+	先设 \(n=p\) 为素数。若 \(p=2\)，则 \(1!=1\equiv-1\pmod2\)。若 \(p\) 为奇素数，\(1,\ldots,p-1\) 各代表一个模 \(p\) 的单位。设 \(a\) 代表一个等于自身逆元的单位，则 \(a^2\equiv1\pmod p\)，即 \(p\mid(a-1)(a+1)\)。由\cref{n1:lem:euclid}，\(a\equiv1\) 或 \(a\equiv-1\pmod p\)，而这两个单位都等于自身的逆元。其余单位两两配对，每对的乘积为 \([1]_p\)。所以 \((p-1)!\equiv 1\cdot(-1)=-1\pmod p\)。
+
+	反过来，若 \(n\) 是合数，取正因数 \(d\) 使 \(1<d<n\)。则 \(d\mid(n-1)!\)。若 \((n-1)!\equiv-1\pmod n\)，由 \(d\mid n\) 又有 \(d\mid((n-1)!+1)\)，进而 \(d\mid1\)，矛盾。
+\end{proof}
+
+例如模 \(7\) 时，\(2\) 与 \(4\)、\(3\) 与 \(5\) 各互为逆元，故 \(6!\equiv1\cdot6\equiv-1\pmod7\)。模 \(4\) 时，\(3!\equiv2\not\equiv-1\pmod4\)。Wilson 定理给出了素性的充要条件。直接按阶乘逐项取模需要 \(n-2\) 次模乘法，这一运算次数随 \(n\) 线性增长。
+
+% 纲要位置：数论计划纲要.md，第 165 行。
+\subsection{域中有限乘法子群的循环性}
+\label{n1:subsec:0202:05}
+
+在模 \(8\) 的剩余类环中，\(X^2-1\) 有四个根，正是四个可逆类。在域中，每找到一个根 \(a\)，就能除去一个因子 \(X-a\)。若还有另一个根 \(b\)，由于 \(b-a\) 可逆，把 \(b\) 代入商多项式后仍得到零。这样可以用次数限制根的个数，再用这个限制研究域的乘法群 \(K^\times=K\setminus\{0\}\) 中的有限子群。
+
+\begin{lemma}
+	\label{n1:lem:field-root-bound}
+	设 \(K\) 是域，\(P(X)\in K[X]\) 是次数为 \(d\) 的非零多项式。则 \(P(X)\) 在 \(K\) 中至多有 \(d\) 个不同的根。
+\end{lemma}
+
+\begin{proof}
+	次数 \(d=0\) 时，\(P(X)\) 为非零常数，没有根。设 \(d\ge1\)。若 \(P(X)\) 无根，结论已经成立。若 \(a\in K\) 是一个根，把 \(P(X)-P(a)\) 写为各个 \(X^j-a^j\) 的线性组合。由于
+	\[
+		X^j-a^j=(X-a)\sum_{i=0}^{j-1}X^{j-1-i}a^i\qquad(j\ge1),
+	\]
+	且 \(P(a)=0\)，可写 \(P(X)=(X-a)Q(X)\)，其中 \(Q\) 的次数为 \(d-1\)。若 \(b\ne a\) 是另一个根，则 \(0=(b-a)Q(b)\)。因为 \(b-a\) 在 \(K\) 中可逆，有 \(Q(b)=0\)。按次数归纳，\(Q\) 至多有 \(d-1\) 个根，所以 \(P\) 至多有 \(d\) 个根。
+\end{proof}
+
+\begin{theorem}
+	\label{n1:thm:finite-field-subgroup-cyclic}
+	若 \(K\) 为域，\(G\) 为其乘法群 \(K^\times\) 的有限子群，则 \(G\) 是循环群。
+\end{theorem}
+
+\begin{proof}
+	记 \(E=\exp(G)\)。所有 \(g\in G\) 都满足 \(g^E=1\)，所以它们都是 \(X^E-1\) 在 \(K\) 中不同的根。由\cref{n1:lem:field-root-bound}得 \(|G|\le E\)。由\cref{n1:prop:finite-group-exponent}，\(E\) 整除 \(|G|\)，故 \(E=|G|\)。又因为 \(K^\times\) 交换，\(G\) 有一个阶为 \(E\) 的元素。它生成的子群有 \(E=|G|\) 个元素，因而就是 \(G\)。
+\end{proof}
+
+\begin{example}
+	\label{n1:exm:cyclic-units-mod-seven}
+	\(R_7\) 的每个非零元素都可逆，所以 \(R_7\) 是域，由\cref{n1:thm:finite-field-subgroup-cyclic}可知 \(U_7\) 是循环群。可以直接找出一个生成元。模 \(7\) 时，\(3\not\equiv1\)，\(3^2\equiv2\)，\(3^3\equiv-1\)。由\cref{n1:thm:lagrange-finite-group}，\([3]_7\) 的阶是 \(6\) 的正因数，以上计算排除了 \(1,2,3\)，所以它的阶是 \(6\)，生成整个 \(U_7\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 166 行。
+\subsection{有理数的进制展开与循环节}
+\label{n1:subsec:0202:06}
+
+用长除法算 \(1/28\)，小数点后的第一位是 \(0\)，余数是 \(10\)。把余数乘以 \(10\) 再除以 \(28\)，得到第二位数字 \(3\) 和新的余数 \(16\)。从初始余数 \(1\) 出发，前八步的结果如下：
+\[
+	\begin{array}{c|rrrrrrrr}
+		\text{步数} &1&2&3&4&5&6&7&8\\
+		\text{商的数字} &0&3&5&7&1&4&2&8\\
+		\text{余数} &10&16&20&4&12&8&24&16
+	\end{array}
+\]
+第八步的余数又是 \(16\)，接下来的除法便从第三步重新走起。用横线标出重复的数字，就有 \(1/28=0.03\overline{571428}\)。能否直接从分母 \(28\) 看出，循环开始前恰有两位，随后每六位重复一次？
+
+\ProseParagraphBreak
+
+取整数 \(b\ge2\) 作底。把有理数的符号和绝对值的整数部分单独写出，只须考虑小数部分 \(a/q\)，其中 \(0\le a<q\)、\(\gcd(a,q)=1\)。若小数部分为零，取 \(a=0,\ q=1\)。令 \(r_0=a\)，对每个 \(j\ge1\) 作带余除法
+\begin{equation}\label{n1:eq:radix-long-division}
+	b r_{j-1}=q d_j+r_j,\qquad 0\le r_j<q .
+\end{equation}
+由 \(0\le b r_{j-1}<bq\)，商 \(d_j\) 取 \(0,\ldots,b-1\) 中的一个值。将\eqref{n1:eq:radix-long-division}两边除以 \(qb^j\)，从 \(j=1\) 加到 \(s\)，得到
+\[
+	\frac aq=\sum_{j=1}^{s}\frac{d_j}{b^j}+\frac{r_s}{qb^s}.
+\]
+最后一项小于 \(b^{-s}\)，所以依次算出的 \(d_1,d_2,\ldots\) 正是 \(a/q\) 的 \(b\) 进制数字。遇到余数 \(0\) 时，后面的商和余数都是 \(0\)，此时称展开有限，书写时可略去末尾的零。全节采用长除法给出的写法，例如十进制中把 \(1/4\) 写作 \(0.25\)，末尾按需补零。
+
+\ProseParagraphBreak
+
+若有整数 \(s\ge0,\ t\ge1\)，使 \(d_{j+t}=d_j\) 对每个 \(j>s\) 成立，就称这个数字序列为\term[zuizhongzhouqixulie]{最终周期序列}[eventually periodic sequence]。对无限且最终周期的展开，取满足上述条件的最小 \(s\)，前 \(s\) 位构成非循环部分。从第 \(s+1\) 位起重复的最短数字块称为\term[xunhuanjie]{循环节}[repetend]。若 \(s=0\)，就称展开为纯循环。要确定这两个长度，须分别找出余数最早从何时起重复，以及隔多少步首次回到同一余数。
+
+\begin{theorem}\label{n1:thm:radix-period}
+	设 \(b\ge2\) 是整数，\(a/q\) 是既约分数，\(0\le a<q\)。在 \(q\) 的素因子分解中，取所有满足 \(p\mid b\) 的素数幂 \(p^{v_p(q)}\)，记其乘积为 \(u\)（空乘积取 \(1\)），并令 \(v=q/u\)。记 \(m\) 为使 \(u\mid b^m\) 的最小非负整数。
+	\begin{enumerate}
+		\item \(a/q\) 的 \(b\) 进制展开有限当且仅当 \(v=1\)。此时最少用 \(m\) 位小数就能写出 \(a/q\)。
+		\item 若 \(v>1\)，展开的非循环部分恰有 \(m\) 位，循环节长度等于 \([b]_v\) 在模 \(v\) 的单位群 \(U_v\) 中的阶。特别地，此时展开纯循环当且仅当 \(\gcd(b,q)=1\)。
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	由\eqref{n1:eq:radix-long-division}归纳得 \(r_s\equiv ab^s\pmod q\)。因 \(a,q\) 互素，第 \(s\) 步的余数为零当且仅当 \(q\mid b^s\)。这样的 \(s\) 存在恰好要求 \(q\) 的每个素因子都整除 \(b\)，即 \(v=1\)。此时 \(q=u\)，第一次得到零余数的步数正是 \(m\)。当 \(q=1\) 时，初始余数就是零，所需的小数位数为零。
+
+	现设 \(v>1\)。从余数 \(r_s\) 继续作长除法，等于从头展开 \(r_s/q\)，得到的数字是 \(d_{s+1},d_{s+2},\ldots\)。如果 \(r_{s+t}=r_s\)，两次从同一余数开始，每一步的商和新的余数都相同，后续数字也就逐位相同。反过来，如果两处以后的数字逐位相同，它们表示的数 \(r_{s+t}/q\) 与 \(r_s/q\) 就相等，所以 \(r_{s+t}=r_s\)。因此可以比较余数来判断后面的数字会不会重复。
+
+	因为各余数都在 \(0,\ldots,q-1\) 中，可用同余检验相等。再次利用 \(\gcd(a,q)=1\)，对任意 \(s\ge0,\ t\ge1\) 有
+	\[
+		r_{s+t}=r_s
+		\quad\Longleftrightarrow\quad q\mid b^s(b^t-1)
+		\quad\Longleftrightarrow\quad u\mid b^s\ \text{且}\ v\mid b^t-1 .
+	\]
+	最后一步中，\(u\) 的每个素因子都整除 \(b\)，因此不可能整除 \(b^t-1\)。反之，\(v\) 的每个素因子都不整除 \(b\)。于是若 \(uv\mid b^s(b^t-1)\)，就必须有 \(u\mid b^s\) 和 \(v\mid b^t-1\)。这两个条件反过来又保证 \(uv\) 整除乘积。第一个条件恰在 \(s\ge m\) 时成立。由\eqref{n1:eq:element-order-divisibility}，第二个条件恰在 \(t\) 是 \(\operatorname{ord}([b]_v)\) 的倍数时成立。两个条件可以同时取到各自的最小值，故非循环部分与循环节的长度如题所述。又 \(m=0\) 当且仅当 \(u=1\)，这就给出纯循环的判据。
+\end{proof}
+
+若已知分母的素因子分解，可以直接求 \(m\)。由\cref{n1:def:integer-valuation}，\(u\mid b^s\) 等价于对每个素因子 \(p\mid b\) 都有 \(s\,v_p(b)\ge v_p(q)\)。因此
+\[
+	m=\max_{p\mid b}\left\lceil\frac{v_p(q)}{v_p(b)}\right\rceil ,
+\]
+其中上取整表示取不小于该数的最小整数。回到 \(1/28\)，在十进制下 \(28=4\cdot7\)，其中 \(4\mid10^2\) 而 \(4\nmid10\)，所以前两位属于非循环部分。模 \(7\) 时 \(10\equiv3\)，而 \(3,3^2,3^3\) 依次同余于 \(3,2,-1\)。因此 \(3^6\equiv1\pmod7\)，\(6\) 的各个正真因数 \(1,2,3\) 都不是它的阶。循环节的最短长度确为 \(6\)。
+
+\begin{example}\label{n1:exm:radix-eighteenths}
+	取 \(1/18\)。因 \(18\mid12^2\) 而 \(18\nmid12\)，十二进制恰需两位，且 \(12^2/18=8\)，故 \(1/18=(0.08)_{12}\)。十进制下分母分为 \(2\cdot9\)。前段长一位，而 \(10\equiv1\pmod9\)，故循环节也长一位。由 \(10=0\cdot18+10\) 和 \(100=5\cdot18+10\)，得到 \(1/18=0.0\overline5\)。
+
+	七进制下 \(7\) 与 \(18\) 互素，展开从第一位起就循环。前三次带余除法为
+	\[
+		7=0\cdot18+7,\qquad 7\cdot7=2\cdot18+13,\qquad
+		7\cdot13=5\cdot18+1 .
+	\]
+	初始余数 \(1\) 第一次重现，故 \(1/18=(0.\overline{025})_7\)。这里数字 \(0\) 也是循环节的一位。
+\end{example}
+
+反过来，最终周期的进制展开总表示有理数。设 \(x\) 是一个这样的小数，从第 \(s+1\) 位起每 \(t\) 位重复一次。将小数点分别右移 \(s\) 位和 \(s+t\) 位，两次留在小数点右边的数字串完全相同。因此 \(b^{s+t}x-b^sx\) 是一个整数 \(A\)，从而 \(x=A/\bigl(b^s(b^t-1)\bigr)\)。有限展开在末尾补零也满足这一条件。

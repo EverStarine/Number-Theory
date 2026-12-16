@@ -1,0 +1,106 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 18.6 素理想密度与范数指数上界
+% 纲要位置：数论计划纲要.md，第 929 行。
+
+\section{素理想密度与范数指数上界}
+\label{n1:sec:1806}
+
+给定数域的有限 Galois 扩张 \(L/K\)，想知道多少素理想在 \(L\) 中完全分裂，可以比较底域和扩张域各自的素理想级数。若一个素理想完全分裂，它上方的每个素理想都与它有相同的绝对范数。若一个无分歧素理想没有完全分裂，它上方各素理想的范数就更大。
+
+\ProseParagraphBreak
+
+设 \(L/K\) 是数域的 \(n\) 次 Galois 扩张。在 \(\zeta_L\) 的 Euler 乘积中，完全分裂的素理想 \(\mathfrak p\) 上方有 \(n\) 个范数为 \(\mathrm N\mathfrak p\) 的素理想。在其余无分歧处，上方各素理想的范数至少是 \((\mathrm N\mathfrak p)^2\)。将 Euler 因子取对数后，后一组在 \(s\) 从右趋于 \(1\) 时总和有界，前者则给出 \(\log\zeta_L(s)\) 的发散项。由此先求完全分裂素理想的密度，再用射线类中的素理想密度约束范数指数。
+
+% 纲要位置：数论计划纲要.md，第 931 行。
+\subsection{完全分裂素理想的 Dirichlet 密度}
+\label{n1:subsec:1806:01}
+
+\begin{lemma}\label{n1:lem:degree-one-prime-moment}
+	设 \(L/K\) 为次数 \(n\) 的数域扩张。对在 \(L\) 中无分歧的 \(\mathfrak p\)，记 \(a_1(\mathfrak p)\) 为上方相对剩余次数等于 \(1\) 的素理想个数。当实数 \(\sigma\downarrow1\) 时，有
+	\[
+		\sum_{\mathfrak p\ \text{无分歧}}
+			\frac{a_1(\mathfrak p)}{(\mathrm N\mathfrak p)^\sigma}
+		=\log\frac1{\sigma-1}+O_{L/K}(1).
+	\]
+\end{lemma}
+\begin{proof}
+	对 \(L\) 应用\cref{n1:thm:analytic-class-number-formula}和式~\eqref{n1:eq:sum-prime-reciprocals}，然后按下方的 \(\mathfrak p\) 分组。分歧素理想只有有限多个，删去其上方的项只改变一个有界量。若 \(\mathfrak P\mid\mathfrak p\) 的剩余次数为 \(f\)，则 \(\mathrm N\mathfrak P=(\mathrm N\mathfrak p)^f\)。由\cref{n1:thm:prime-degree-sum}，每个 \(\mathfrak p\) 上方至多有 \(n\) 个素理想，因此所有 \(f\ge2\) 的项之和至多为 \(n\sum_{\mathfrak p}(\mathrm N\mathfrak p)^{-2}\)。删去这部分，余下的正是所求和式。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:completely-split-prime-density}
+	在有限 Galois 数域扩张 \(L/K\) 中，完全分裂的素理想集合 \(S\) 有 Dirichlet 密度 \(1/[L:K]\)。更精确地，若 \(n=[L:K]\)，则
+	\[
+		\sum_{\mathfrak p\in S}(\mathrm N\mathfrak p)^{-\sigma}
+		=\frac1n\log\frac1{\sigma-1}+O_{L/K}(1)
+		\qquad(\sigma\downarrow1).
+	\]
+\end{theorem}
+\begin{proof}
+	Galois 群在同一 \(\mathfrak p\) 上方的素理想中传递作用，故各剩余次数相等（\cref{n1:prop:galois-prime-transitivity}）。在无分歧处，若有一个剩余次数为 \(1\)，所有剩余次数均为 \(1\)，于是有 \(n\) 个上方素理想；其余无分歧处 \(a_1(\mathfrak p)=0\)。代入\cref{n1:lem:degree-one-prime-moment}，除以 \(n\) 即得结论。
+\end{proof}
+
+\begin{example}\label{n1:exm:biquadratic-split-density}
+	取 \(L=\mathbb Q(\sqrt2,\sqrt3)\)。两个二次子域不同，故 \(L/\mathbb Q\) 是四次 Galois 扩张。对 \(p\nmid6\)，\(p\) 在两个二次子域中都无分歧，因而在 \(L\) 中也无分歧，因为惯性群固定 \(\sqrt2,\sqrt3\) 就固定了 \(L\)。同理，完全分裂等价于 Frobenius 同时固定 \(\sqrt2,\sqrt3\)，也就是 \(2,3\) 都是模 \(p\) 的平方。二次互反律给出 \((2/p)=1\) 恰在 \(p\equiv\pm1\bmod8\) 时成立，\((3/p)=1\) 恰在 \(p\equiv\pm1\bmod12\) 时成立。两组条件在模 \(24\) 的八个单位类中留下 \(1,23\)，例如 \(23\) 和 \(47\) 均完全分裂。上面的定理给出这两个剩余类合起来的密度 \(1/4\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 932 行。
+\subsection{idèle 类群的范数指数上界}
+\label{n1:subsec:1806:02}
+
+若 \(\mathfrak p\) 上方有一个无分歧且剩余次数为 \(1\) 的位置，那么该处完备化与底域的完备化相同。于是只在 \(\mathfrak p\) 放一个统一化元的 idèle 就是范数。下面把相应的素理想放入射线类群的商里，再用射线特征的非零性计算每个商类的密度。
+
+\begin{proposition}\label{n1:prop:ray-coset-prime-density}
+	设 \(G\) 是数域 \(K\) 的射线类群 \(\operatorname{Cl}_{\mathfrak m}(K)\) 的一个商群，对 \(\mathfrak p\nmid\mathfrak m_0\) 记其像为 \([\mathfrak p]_G\)。对每个 \(g\in G\)，有
+	\[
+		\sum_{[\mathfrak p]_G=g}(\mathrm N\mathfrak p)^{-\sigma}
+		=\frac1{|G|}\log\frac1{\sigma-1}+O_{K,\mathfrak m}(1)
+		\qquad(\sigma\downarrow1).
+	\]
+\end{proposition}
+\begin{proof}
+	对 \(G\) 的特征 \(\chi\)，将它拉回射线类群，所用 \(L_{\mathfrak m}(s,\chi)\) 一律删去 \(\mathfrak p\mid\mathfrak m_0\) 的 Euler 因子。由 Euler 对数展开及式~\eqref{n1:eq:dedekind-log-euler}之后的高次幂估计，
+	\[
+		\sum_{\mathfrak p\nmid\mathfrak m_0}
+		\frac{\chi([\mathfrak p]_G)}{(\mathrm N\mathfrak p)^\sigma}
+		=\log L_{\mathfrak m}(\sigma,\chi)+O(1).
+	\]
+	平凡特征给出 \(\zeta_K\) 乘有限多个在 \(1\) 非零的因子，故对数等于 \(\log(1/(\sigma-1))+O(1)\)。其余 \(L\) 函数在 \(1\) 全纯且非零（\cref{n1:thm:ray-character-nonvanishing}），所以对数有界。把各式乘 \(\overline{\chi(g)}\) 再对 \(\chi\) 求和。
+
+	有限交换群的特征正交关系给出 \( |G|^{-1}\sum_\chi\chi(b)\overline{\chi(g)}=\mathbf1_{b=g}\)：当 \(b\ne g\) 时，可由循环因子分解选一个在 \(bg^{-1}\) 上非平凡的特征，乘以它仅置换求和项，使该和必为零。当 \(b=g\) 时每项为 \(1\)。除以 \(|G|\) 即得所述公式。单位类在各非平凡特征的非零性条件下所占的密度，亦见\cite[第~VI~章定理~4.8]{Milne-CFT}。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:analytic-idele-norm-upper-bound}
+	对任意有限数域扩张 \(L/K\)，令 \(N C_L=\operatorname N_{L/K}(C_L)\)。则 \(N C_L\) 是 \(C_K\) 的开子群，且
+	\[
+		[C_K:N C_L]\le [L:K].
+	\]
+\end{theorem}
+\begin{proof}
+	先找一个可用的射线类商。在所有分歧的有限位置 \(v\)，任选 \(w\mid v\)，由\cref{n1:prop:finite-norm-open}可取 \(m_v\ge1\)，使 \(1+\mathfrak p_v^{m_v}\mathcal O_v\subseteq N_{L_w/K_v}(L_w^\times)\)。在其他有限位置，任选一个上方位置，由\cref{n1:thm:local-unramified-unit-norm}可将底域的每个单位提升为该处单位的范数。在无穷位置，实处的正数及复处的非零复数均为局部范数。以所选指数和所有实位置组成模 \(\mathfrak m\)。对 \(U(\mathfrak m)\) 中的 idèle 逐处取上述原像，在同一 \(v\) 的其他上方位置取 \(1\)。因为几乎处处取到单位，原像组成 \(L\) 的一个 idèle。于是 \(N C_L\) 包含 \(U(\mathfrak m)\) 在 \(C_K\) 中的像，而这个像是开子群。\cref{n1:thm:idele-ray-quotient,n1:cor:ray-class-order}说明 \(N C_L\) 开且 \(G=C_K/N C_L\) 为有限射线类商。记 \(h=|G|\)。
+
+	若 \(\mathfrak p\nmid\mathfrak m_0\) 上方有剩余次数为 \(1\) 的 \(\mathfrak P\)，则因该处无分歧，局部扩张的次数也为 \(1\)。只在 \(\mathfrak p\) 放一个统一化元的 idèle，是只在 \(\mathfrak P\) 放同一元素的 idèle 的范数。由\chapref{n1:ch:17}所取的理想方向，\([\mathfrak p]_G=1\)。因此在 \(L/K\) 为 Galois 扩张时，完全分裂素理想全部落在单位类中。比较其密度 \(1/[L:K]\) 与单位类的密度 \(1/h\)，即得 \(h\le[L:K]\)。
+
+	对一般有限扩张，记 \(n=[L:K]\)。对每个 \(\mathfrak p\nmid\mathfrak m_0\)，上述局部论证给出
+	\(a_1(\mathfrak p)\le n\,\mathbf1_{[\mathfrak p]_G=1}\)。
+	两端乘 \((\mathrm N\mathfrak p)^{-\sigma}\) 并对所有模外素理想求和，再除以 \(\log(1/(\sigma-1))\)。由\cref{n1:lem:degree-one-prime-moment,n1:prop:ray-coset-prime-density}取极限得到 \(1\le n/h\)，因而同一上界仍成立。
+\end{proof}
+
+在循环扩张中，\secref{n1:sec:1903}将用单位和主 idèle 的上同调证明，\(C_K\) 中范数子群的指数至少为 \([L:K]\)。两边的估计合起来，就能确定这个商群的阶。
+
+% 纲要位置：数论计划纲要.md，第 933 行。
+\subsection{Dirichlet 密度与自然密度}
+\label{n1:subsec:1806:03}
+
+记 \(\pi_K(X)\) 为范数不超过 \(X\) 的素理想总数，\(\pi_S(X)\) 为其中属于 \(S\) 的个数。若 \(\pi_S(X)/\pi_K(X)\to\delta\)，称 \(\delta\) 为 \(S\) 的\term[ziranmidu]{自然密度}[natural density]（相对于 \(K\) 的全部素理想）。自然密度存在时，Dirichlet 密度也存在且等于它。事实上，\(\pi_S(X)\) 不超过范数至多 \(X\) 的非零整理想总数，故为 \(O_K(X)\)。对 \(\sigma>1\)，部分求和的端点项趋于零，从而
+\[
+	\sum_{\mathfrak p\in S}(\mathrm N\mathfrak p)^{-\sigma}
+	=\sigma\int_1^\infty\pi_S(t)t^{-\sigma-1}\,\mathrm{d}t
+	\qquad(\sigma>1).
+\]
+对任意 \(\varepsilon>0\)，在充分大的 \(t\) 上有
+\(\lvert\pi_S(t)-\delta\pi_K(t)\rvert\le\varepsilon\pi_K(t)\)。
+有界区间上的积分在 \(\sigma\downarrow1\) 时有界，余下的误差至多为 \(\varepsilon\sum_{\mathfrak p}(\mathrm N\mathfrak p)^{-\sigma}\)。用式~\eqref{n1:eq:sum-prime-reciprocals}归一化再令 \(\varepsilon\to0\)，就得到断言。
+
+\ProseParagraphBreak
+
+\cref{n1:thm:completely-split-prime-density}给出的是素理想按 \((\mathrm N\mathfrak p)^{-\sigma}\) 加权后的极限。要得到范数不超过 \(X\) 的素理想个数，还须估计 \(\pi_S(X)\) 本身。\secref{n1:sec:2102}将加权结果推广到一般的 Frobenius 共轭类。直接对范数不超过 \(X\) 的素理想计数所需的自然密度定理见第二卷第~10.5.2~小节，误差界及其在不同零点假设下的形式见第二卷第~10.5.3~小节和第二卷第~10.5.4~小节。

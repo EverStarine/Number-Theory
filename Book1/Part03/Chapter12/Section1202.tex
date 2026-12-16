@@ -1,0 +1,172 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 12.2 上标滤过与 Herbrand 定理
+% 纲要位置：数论计划纲要.md，第 645 行。
+
+\section{上标滤过与 Herbrand 定理}
+\label{n1:sec:1202}
+
+\hyperref[n1:sec:1201]{上一节}用非恒等自同构首次移动剩余类时的精度，确定它所属的最后一个下标。设中间域在底域上也是 Galois 扩张，这样每个自同构都能限制到中间域。作此限制后，可供检验的整元少了，赋值的规范化也可能改变。对给定的下标，先在大域里取分歧群再限制到中间域，与直接在中间域里取分歧群，结果是否相同？
+
+\ProseParagraphBreak
+
+取本原八次单位根 \(\zeta\)。在 \(\mathbb Q_2(\zeta)\) 中，分别取 \(\sigma_3(\zeta)=\zeta^3\)、\(\sigma_5(\zeta)=\zeta^5\)。由\eqref{n1:eq:cyclotomic-automorphism-depth}，这两个自同构在统一化元 \(\zeta-1\) 上产生的差分别有赋值 \(2,4\)。取 \(\sqrt2=\zeta+\zeta^{-1}\)。因 \(\zeta^4=-1\)，这两个自同构都把 \(\sqrt2\) 送到 \(-\sqrt2\)。它们恰是二次子域 \(\mathbb Q_2(\sqrt2)\) 的非平凡自同构的两个提升。直接在二次子域计算，差 \(-2\sqrt2\) 的赋值为 \(3\)，恰为 \((2+4)/2\)。
+
+\ProseParagraphBreak
+
+这里的分母 \(2\) 是大域相对于二次子域的分歧指数。在全分歧的情形，它恰好等于提升的个数。下面证明怎样由这些提升计算商群中的深度，再用 Herbrand 函数重新编号，使限制映射能保持上标。
+
+% 纲要位置：数论计划纲要.md，第 647 行。
+\subsection{Herbrand 函数及其逆}
+\label{n1:subsec:1202:01}
+
+设 \(L/K\) 是非 Archimedes 局部域的有限 Galois 扩张，记 \(G=\operatorname{Gal}(L/K)\)。沿用下标分歧群 \(G_{-1}=G,G_0,G_1,\ldots\)，令
+\[
+	G_t=G_{\lceil t\rceil}\qquad(-1\le t<\infty).
+\]
+因此 \(G_{-1}=G\)，在 \(-1<t\le0\) 时取惯性群 \(G_0\)。对每个正整数 \(j\)，在区间 \(j-1<t\le j\) 上都取 \(G_j\)。端点 \(j\) 属于左边一段。
+
+\begin{definition}\label{n1:def:herbrand-function}
+	设 \(L/K\) 为非 Archimedes 局部域的有限 Galois 扩张，\(G\) 为其 Galois 群。称下列函数为该扩张的\term[Herbrandhanshu]{Herbrand 函数}[Herbrand function]\footnote{埃尔布朗（Jacques Herbrand，1908--1931），法国数学家，研究了数域塔中分歧群的变化。}：
+	\[
+		\varphi_{L/K}(t)=
+		\begin{cases}
+			t,&-1\le t\le0,\\[2pt]
+			\displaystyle\int_0^t\frac{|G_s|}{|G_0|}\,\mathrm{d}s,&t\ge0 .
+		\end{cases}
+	\]
+	其逆函数记为 \(\psi_{L/K}\)。对于 \(u\ge-1\)，称 \(G^u=G_{\psi_{L/K}(u)}\) 为参数 \(u\) 处的\term[shangbiaofenqiqun]{上标分歧群}[ramification group in the upper numbering]。\symidx{\(\varphi_{L/K},\psi_{L/K}\)：局部扩张的 Herbrand 函数与逆函数}\symidx{\(G^u\)：上标分歧群}
+\end{definition}
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Herbrand/
+
+积分中的函数在各段上的取值为 \(1/[G_0:G_s]\)。所以 \(\varphi_{L/K}\) 连续且严格递增，每一段都是线性的。在 \(G_s\) 已降到平凡群之后，斜率保持为 \(1/|G_0|>0\)，故函数的值域为整个 \([-1,\infty)\)，上述逆函数确实存在。对非负整数 \(m\)，有
+\begin{equation}\label{n1:eq:herbrand-integer-value}
+	\varphi_{L/K}(m)=\frac{1}{|G_0|}\sum_{j=1}^m |G_j|.
+\end{equation}
+例如，若扩张温和分歧，分歧指数为 \(e\)，则对一切 \(t\ge0\) 有 \(\varphi_{L/K}(t)=t/e\)。若扩张全分歧且群的阶为 \(p\)，并在下标 \(b\ge1\) 处有唯一的跳跃，即 \(G_b=G,\ G_{b+1}=1\)，则 \(\varphi(t)=t\) 直至 \(t=b\)，此后有 \(\varphi(t)=b+(t-b)/p\)。在后一情形，群降为平凡群之前的最后一个上标也等于 \(b\)。
+
+% 纲要位置：数论计划纲要.md，第 648 行。
+\subsection{子群相容与商相容的不同方向}
+\label{n1:subsec:1202:02}
+
+\begin{proposition}\label{n1:prop:lower-subgroup-compatibility}
+	设 \(L/K\) 为非 Archimedes 局部域的有限 Galois 扩张，群为 \(G\)。对任意子群 \(H\subseteq G\)，将 \(H\) 看作 \(L/L^H\) 的 Galois 群，则对于每个 \(t\ge-1\) 有 \(H_t=H\cap G_t\)。
+\end{proposition}
+\begin{proof}
+	在 \(t=-1\) 处，等式的两端都是 \(H\)。在 \(t>-1\) 时置 \(j=\lceil t\rceil\)。对 \(\sigma\in H\)，两边所检验的都是对每个 \(a\in\mathcal O_L\) 是否有 \(v_L(\sigma a-a)\ge j+1\)，所用赋值也都是 \(L\) 上的规范化赋值。
+\end{proof}
+
+现在设 \(H\) 正规，令 \(M=L^H,\ Q=G/H=\operatorname{Gal}(M/K)\)，记限制映射为 \(q:G\to Q\)。限制到中间域后，检验深度所用的整元属于 \(\mathcal O_M\)，而赋值变为 \(v_M\)。此外，一个 \(Q\) 中的元素对应着 \(G\) 中一整个陪集。先看惯性群。\(q(G_0)\) 固定 \(k_M\)，因而含于 \(Q_0\)。由\eqref{n1:eq:local-inertia-exact}，惯性群的阶等于分歧指数。再用 \(H_0=H\cap G_0\)，便有
+\[
+	|q(G_0)|=\frac{e(L/K)}{e(L/M)}=e(M/K)=|Q_0|.
+\]
+因此 \(q(G_0)=Q_0\)。对更深的层，先固定一个商群里的自同构，计算它在 \(G\) 中各个提升的深度。这个计算会给出换算下标的公式 \(q(G_t)=Q_{\varphi_{L/M}(t)}\)。
+
+% 纲要位置：数论计划纲要.md，第 649 行。
+\subsection{商群定理的证明}
+\label{n1:subsec:1202:03}
+
+沿用\eqref{n1:eq:ramification-depth}中的 \(i_G(\sigma)=\min_{a\in\mathcal O_L}v_L(\sigma a-a)\)，用 \(i_Q\) 表示在 \(M/K\) 中按同一规则计算的数。由\cref{n1:prop:inertia-uniformizer-depth}，非惯性自同构的值为零，惯性自同构的值可以在任一统一化元处算得。
+
+\begin{lemma}\label{n1:lem:ramification-coset-average}
+	设 \(L/K\) 为非 Archimedes 局部域的有限 Galois 扩张，\(H\triangleleft G=\operatorname{Gal}(L/K)\)，\(M=L^H,\ Q=\operatorname{Gal}(M/K)\)。对每个非恒等元素 \(\bar\sigma\in Q\)，有
+	\begin{equation}\label{n1:eq:ramification-coset-average}
+		i_Q(\bar\sigma)=\frac{1}{e(L/M)}
+		\sum_{\substack{\gamma\in G\\ \gamma|_M=\bar\sigma}}i_G(\gamma).
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	若 \(\bar\sigma\notin Q_0\)，则每个提升都不在 \(G_0\)，两端为零。以下设 \(\bar\sigma\in Q_0\)，由 \(q(G_0)=Q_0\) 选取提升 \(\sigma\in G_0\)。令 \(h=|H_0|=e(L/M)\)，\(T=L^{H_0}\)。因 \(H_0=H\cap G_0\) 是 \(G\) 的正规子群，\(T/K\) 为 Galois 扩张。按惯性群的不动域描述，\(T/M\) 是最大无分歧子扩张，\(L/T\) 全分歧且次数为 \(h\)。因此 \(M\) 的统一化元 \(\pi_M\) 也是 \(T\) 的统一化元。由于 \(\sigma\) 固定 \(k_L\)，\(\sigma|_T\) 固定 \(k_T\)，其深度可用 \(T\) 的任一统一化元来计算。在 \(\pi_M\) 处算得
+	\[
+		v_T(\sigma\pi_M-\pi_M)=v_M(\bar\sigma\pi_M-\pi_M)=i_Q(\bar\sigma).
+	\]
+
+	取 \(L\) 的统一化元 \(\pi\)。由\cref{n1:thm:eisenstein-uniformizer}，它在 \(T\) 上的最小多项式 \(P(X)=\sum_{j=0}^h a_j X^j\) 为 Eisenstein 多项式。特别地，常数项 \(a_0\) 也是 \(T\) 的统一化元。将 \(\sigma\) 作用于系数所得的多项式记为 \(\sigma P\)。由 \((\sigma P)(\sigma\pi)=0\) 得
+	\[
+		P(\sigma\pi)=\sum_{j=0}^{h-1}(a_j-\sigma a_j)(\sigma\pi)^j .
+	\]
+	在 \(a_0\) 处应用 \(T/K\) 的统一化元判据，有 \(v_T(a_0-\sigma a_0)=i_Q(\bar\sigma)\)。因 \(v_L|_{T^\times}=h\,v_T\)，常数项的差在 \(L\) 中有赋值 \(h\,i_Q(\bar\sigma)\)。各 \(a_j\) 都是 \(T\) 的整数，故其差的 \(v_T\) 值至少为 \(i_Q(\bar\sigma)\)。对 \(j\ge1\)，乘上 \((\sigma\pi)^j\) 后，该项的 \(v_L\) 值至少为 \(h\,i_Q(\bar\sigma)+j\)。因此只有常数项达到最低赋值，\(v_L(P(\sigma\pi))=h\,i_Q(\bar\sigma)\)。
+
+	另一方面，\(P(X)=\prod_{\tau\in H_0}(X-\tau\pi)\)，所以这个赋值也等于 \(\sum_{\tau\in H_0}v_L(\sigma\pi-\tau\pi)\)。将 \(\tau^{-1}\) 作用于差 \(\sigma\pi-\tau\pi\) 不改变赋值。又因 \(\tau^{-1}\sigma\) 在惯性群中，故相应项等于 \(i_G(\tau^{-1}\sigma)\)。这些元素恰好取遍 \(\bar\sigma\) 在 \(G_0\) 中的所有提升；其余提升都贡献零。两种计算相等，除以 \(h\) 即得\eqref{n1:eq:ramification-coset-average}。
+\end{proof}
+
+\begin{example}\label{n1:exm:coset-depth-unramified-layer}
+	取 \(K=\mathbb Q_2,\ M=K(i)\)，再取 \(K\) 的无分歧二次扩张 \(U\)，令 \(L=MU\)。因为 \(M/K\) 全分歧而 \(U/K\) 无分歧，两域的交是 \(K\)。故 \(L/K\) 为四次 Galois 扩张，自同构可以分别在 \(M,U\) 上指定。\(k_L\) 含有 \(k_U\)，而 \([L:M]=2\) 且 \(k_M=k_K\)，故 \(L/M\) 无分歧。\(M/K\) 的非平凡自同构把 \(i\) 送到 \(-i\)。在它的两个提升中，固定 \(U\) 的那个属于惯性群，因为 \(k_U=k_L\)。在统一化元 \(i-1\) 处计算，这个提升的 \(i_G\) 值为 \(v_L(-2i)=2\)；另一个提升在 \(k_U\) 上作非平凡的 Frobenius 变换，故 \(i_G=0\)。由\eqref{n1:eq:ramification-coset-average}，商群元素的 \(i_Q\) 值为 \((2+0)/1=2\)。此处分母 \(e(L/M)=1\)，虽然同一陪集中有两个提升。
+\end{example}
+
+\begin{theorem}[Herbrand 商群定理]\label{n1:thm:herbrand-quotient}
+	设 \(L/K\) 为非 Archimedes 局部域的有限 Galois 扩张，\(M/K\) 为其中的 Galois 子扩张。令 \(G=\operatorname{Gal}(L/K),\ Q=\operatorname{Gal}(M/K)\)，令 \(q:G\to Q\) 为限制映射。则
+	\[
+		q(G_t)=Q_{\varphi_{L/M}(t)}\quad(t\ge-1),\qquad
+		q(G^u)=Q^u\quad(u\ge-1).
+	\]
+\end{theorem}
+\begin{proof}
+	记 \(H=\ker q\)。先设 \(t\ge0\)。固定 \(\bar\sigma\in Q_0\setminus\{1\}\)，考察陪集 \(C=q^{-1}(\bar\sigma)\)。取最大整数 \(b\ge0\)，使 \(C\cap G_b\ne\varnothing\)。这样的整数存在，因为 \(C\) 与 \(G_0\) 相交且不含恒等元。对 \(0\le j\le b\)，集合 \(C\cap G_j\) 是 \(H_j=H\cap G_j\) 的一个陪集，故其元素数为 \(|H_j|\)。一个提升 \(\gamma\) 的 \(i_G(\gamma)\) 就是使 \(\gamma\in G_j\) 的非负整数 \(j\) 的个数。依次按提升和按层数计数，由\eqref{n1:eq:ramification-coset-average}得到
+	\[
+		i_Q(\bar\sigma)
+		=\frac{1}{|H_0|}\sum_{j=0}^b |H_j|
+		=1+\varphi_{L/M}(b).
+	\]
+	因此 \(\bar\sigma\in q(G_t)\) 当且仅当 \(t\le b\)，也当且仅当 \(\varphi_{L/M}(t)\le i_Q(\bar\sigma)-1\)。由于右边是整数，对左边取上整不改变这个条件。这正是 \(\bar\sigma\in Q_{\varphi_{L/M}(t)}\) 的判据。对非负参数，恒等元总在两边，非惯性元素在两边都没有出现。对于负参数，\(t=-1\) 时用 \(q(G)=Q\)，\(-1<t<0\) 时用 \(q(G_0)=Q_0\)，于是第一式对所有 \(t\) 成立。
+
+	为从下标转到上标，考察复合函数 \(\varphi_{M/K}\circ\varphi_{L/M}\)。由第一式，限制 \(q\) 到 \(G_t\) 的像是 \(Q_{\varphi_{L/M}(t)}\)，核是 \(H_t=H\cap G_t\)。因此 \(|G_t|=|Q_{\varphi_{L/M}(t)}|\,|H_t|\)，在 \(t=0\) 时也成立。对 \(t>0\)，避开 \(\varphi_{L/M}\) 的折点和 \(\varphi_{M/K}\) 的折点在 \(\varphi_{L/M}\) 下的原像。在余下的每个区间内，将两段斜率相乘得到
+	\[
+		\frac{|Q_{\varphi_{L/M}(t)}|}{|Q_0|}
+		\frac{|H_t|}{|H_0|}
+		=\frac{|G_t|}{|G_0|}.
+	\]
+	这正是 \(\varphi_{L/K}\) 的斜率。复合函数与 \(\varphi_{L/K}\) 连续，在 \(0\) 处同为零，因而在整个非负半轴上相等。在 \([-1,0]\) 上各函数均为恒等。于是
+	\begin{equation}\label{n1:eq:herbrand-function-tower}
+		\varphi_{L/K}=\varphi_{M/K}\circ\varphi_{L/M}.
+	\end{equation}
+	令 \(t=\psi_{L/K}(u)\)，上式给出 \(\varphi_{L/M}(t)=\psi_{M/K}(u)\)。代回第一式便得 \(q(G^u)=Q^u\)。
+\end{proof}
+
+Herbrand 在数域素理想的情形按各分歧群的阶将整数下标分段，用这些分段求出子扩张的分歧群。上面的积分把整数点上的加权求和写成连续的分段线性函数。原文见\cite[定理~II、III]{Herbrand-Ramification}。
+
+% 纲要位置：数论计划纲要.md，第 650 行。
+\subsection{有限扩张塔的上标滤过}
+\label{n1:subsec:1202:04}
+
+计算 \(G^u\cap H\) 时，先把 \(u\) 换回 \(L/K\) 的下标。这个下标与取子群相容，再按 \(L/M\) 的 Herbrand 函数换回上标，就能读出 \(H\) 的相应层。
+
+\begin{corollary}\label{n1:thm:herbrand-tower}
+	设 \(L/K\) 与中间扩张 \(M/K\) 均为非 Archimedes 局部域的有限 Galois 扩张，令 \(G=\operatorname{Gal}(L/K),\ H=\operatorname{Gal}(L/M)\)。则
+	\[
+		\psi_{L/K}=\psi_{L/M}\circ\psi_{M/K},\qquad
+		G^u\cap H=H^{\,\psi_{M/K}(u)}\quad(u\ge-1).
+	\]
+\end{corollary}
+\begin{proof}
+	对\eqref{n1:eq:herbrand-function-tower}两端取逆即得第一式。再用下标的子群相容性，
+	\[
+		G^u\cap H=H_{\psi_{L/K}(u)}
+		=H_{\psi_{L/M}(\psi_{M/K}(u))}=H^{\,\psi_{M/K}(u)} .
+	\]
+\end{proof}
+
+因此，若塔中的每个中间域都是 \(K\) 的 Galois 扩张，固定上标 \(u\) 后，将最高一层的 \(G^u\) 限制到任一中间域，所得的像恰是该中间扩张的第 \(u\) 个上标分歧群。若要自顶向下计算各层的下标，应先用最高一层相对于下一层的 \(\varphi\) 换算，再对下一对相邻层作同样的换算。由\eqref{n1:eq:herbrand-function-tower}，逐次换算和直接跨过中间层给出相同的参数。
+
+\begin{example}\label{n1:exm:herbrand-cyclotomic-eight}
+	令 \(K=\mathbb Q_2,\ L=K(\zeta)\)，其中 \(\zeta\) 为本原八次单位根。\((1+X)^4+1\) 是 Eisenstein 多项式，故 \(L/K\) 全分歧且 \(\pi=\zeta-1\) 是统一化元。用 \(a=1,3,5,7\) 标记自同构 \(\sigma_a(\zeta)=\zeta^a\)。置 \(i=\zeta^2\)，则 \(v_L(2)=4\)，而 \((i-1)^2=-2i\) 给出 \(v_L(i-1)=2\)。由 \(\sigma_a(\pi)-\pi=\zeta(\zeta^{a-1}-1)\) 得
+	\[
+		i_G(\sigma_3)=i_G(\sigma_7)=2,\qquad i_G(\sigma_5)=4 .
+	\]
+	这里 \(\zeta^6=i^{-1}\)，且 \(\zeta^4=-1\)。故 \(G_0=G_1=G,\ G_2=G_3=\{1,\sigma_5\},\ G_4=1\)。函数 \(\varphi_{L/K}\) 在 \([0,1],[1,3],[3,\infty)\) 上的斜率依次是 \(1,1/2,1/4\)。两个下标跳跃 \(1,3\) 因此变为上标跳跃 \(1,2\)。
+	\[
+	\begin{tikzpicture}[x=1.05cm,y=.85cm,font=\small]
+		\draw[->] (-.15,0)--(5.7,0) node[right] {下标 \(t\)};
+		\draw[->] (0,-.12)--(0,3.15) node[above] {上标 \(\varphi(t)\)};
+		\draw[densely dotted] (1,0)--(1,1)--(0,1);
+		\draw[densely dotted] (3,0)--(3,2)--(0,2);
+		\draw[thick] (0,0)--(1,1)--(3,2)--(5.4,2.6);
+		\fill (1,1) circle (1.4pt);
+		\fill (3,2) circle (1.4pt);
+		\node[below left] at (0,0) {\(0\)};
+		\foreach \x in {1,3} {\draw (\x,0)--(\x,-.06) node[below] {\(\x\)};}
+		\foreach \y in {1,2} {\draw (0,\y)--(-.04,\y) node[left] {\(\y\)};}
+	\end{tikzpicture}
+	\]
+
+	先取 \(M=K(i)\)，此时 \(H=\{1,\sigma_5\}\)。非平凡商元素的两个提升是 \(\sigma_3,\sigma_7\)，故其深度为 \((2+2)/2=2\)，商群在下标 \(1\) 处跳跃。再取 \(M'=K(\zeta+\zeta^{-1})=K(\sqrt2)\)，等号来自 \((\zeta+\zeta^{-1})^2=2\)。此域的固定子群为 \(H'=\{1,\sigma_7\}\)。非平凡商元素对应的陪集为 \(\{\sigma_3,\sigma_5\}\)，其深度为 \((2+4)/2=3\)，商群在下标 \(2\) 处跳跃。两个商扩张的次数都是 \(2\)，跳跃前的 Herbrand 函数斜率都是 \(1\)，相应的上标跳跃也就分别是 \(1,2\)。在 \(t=3\) 处，\(G_3\) 在后一个商中的像仍是全群，而该商的第三个下标群已经平凡。换用上标则 \(G^2=\{1,\sigma_5\}\)，它在第一个商中的像平凡，在第二个商中的像是全群，与两个商在上标 \(2\) 处的取值一致。
+\end{example}

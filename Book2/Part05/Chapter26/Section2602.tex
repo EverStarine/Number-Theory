@@ -1,0 +1,117 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2325 至 2331 行。
+
+\section{函数方程与 Euler 乘积}
+\label{n2:sec:2602}
+
+\hyperref[n2:sec:2601]{上一节}将 \(f\) 的 Mellin 积分分成两段，第二段取的是 \(f|_kW_N\)，指数由 \(s\) 换成了 \(k-s\)。若再对 \(f|_kW_N\) 做同样的分割，就能比较中心两侧的值。当 \(f\) 是新形式时，\(f|_kW_N\) 与将 \(f\) 的 Fourier 系数逐个取共轭所得的形式成比例，这个比例常数决定函数方程的根数。对于同一个新形式，Euler 乘积则来自\hyperref[n2:ch:25]{上一章}的互素乘法与素数幂递推。
+
+\subsection{Fricke 对合和根数}
+\label{n2:subsec:2602:01}
+
+仍令 \(g=f|_kW_N\)。矩阵 \(W_N^2=-NI\) 在权 \(k\) 上按 \((-1)^k\) 作用，所以在 \(S_k(\Gamma_1(N))\) 上 \(f\mapsto i^k(f|_k W_N)\) 是一个对合。将式~\eqref{n2:eq:2601:split} 中的 \(f,s\) 分别换成 \(g,k-s\)，再乘 \(i^k\)，两段积分就交换了位置。因此对所有 \(s\in\mathbb C\)，
+\begin{equation}\label{n2:eq:2602:fricke}
+ \Lambda_N(f,s)=i^k\Lambda_N(f|_k W_N,k-s).
+\end{equation}
+
+若 \(f\) 是原始层 \(N\) 的归一化新形式，可以把右侧写成对偶形式的函数。记 \(f^c(z)=\overline{f(-\bar z)}=\sum_{n\ge1}\overline{a_n}q^n\)。此变换将特征换成 \(\bar\chi\)，与自变量的正比例伸缩可交换，故把旧空间送到共轭特征的旧空间。由 Hecke 系数公式，它将本征值取共轭。对 Petersson 积分以 \(z\mapsto-\bar z\) 换元，又知 \(\langle f^c,h^c\rangle=\overline{\langle f,h\rangle}\)，故旧空间的正交补也映到相应的正交补。于是 \(f^c\) 是特征 \(\bar\chi\) 的归一化新形式。
+
+\ProseParagraphBreak
+
+为什么 \(f|_k W_N\) 与 \(f^c\) 成比例？由\secref{n2:sec:2504}，\(W_N\) 将旧空间映到共轭特征的旧空间。在 Petersson 积分中以 \(W_Nz\) 换元，行列式因子恰与虚部的变化相消，所以这个映射保持内积。于是 \(f|_k W_N\) 和 \(f^c\) 都在共轭特征的新空间中。
+
+\ProseParagraphBreak
+
+在 \(\Gamma_1(N)\) 上，\(W_N\) 共轭将每个素数 Hecke 算子送到它的伴随\cite[第~190~页，引理~6.4.5、命题~6.4.6]{Wenwei-Li-Modulform}。这来自双陪集的代表矩阵 \(\operatorname{diag}(1,p)\) 被共轭为其伴随矩阵 \(\operatorname{diag}(p,1)\)。由于 \(T_p^*f=\overline{a_p}f\)，有
+\[
+ T_p(f|_k W_N)=(T_p^*f)|_k W_N
+              =\overline{a_p}\,(f|_k W_N).
+\]
+因此 \(f|_k W_N\) 和 \(f^c\) 在每个好素数处的本征值都相同。由\cref{n2:thm:2504:newforms}，它们张成同一条直线。于是有唯一常数 \(\eta_f\) 使 \(f|_k W_N=\eta_f f^c\)。三者 \(f,f|_kW_N,f^c\) 范数相同，故 \(|\eta_f|=1\)。取 \(\varepsilon_f=i^k\eta_f\)，得到新形式的函数方程
+\begin{equation}\label{n2:eq:2602:functional}
+  \Lambda_N(f,s)=\varepsilon_f\Lambda_N(f^c,k-s).
+\end{equation}
+称 \(\varepsilon_f\) 为该函数方程的根数。如果 \(f=f^c\)，连续使用两次函数方程，得到 \(\Lambda_N(f,s)=\varepsilon_f^2\Lambda_N(f,s)\)。由于 \(a_1=1\)，\(L(f,s)\) 在正实轴上随 \(s\to+\infty\) 趋于 \(1\)，故 \(\Lambda_N(f,s)\) 不恒为零，于是 \(\varepsilon_f=\pm1\)。根数为 \(-1\) 时，代入 \(s=k/2\) 即得中心值为零。例如层一的 \(f=\Delta E_6\) 权为十八，以 \(q\) 起首且张成 \(S_{18}=\Delta M_6\)。它在 \(W_1\) 下不变，根数为 \(i^{18}=-1\)，所以 \(L(\Delta E_6,9)=0\)。
+
+\subsection{算术规范与酉规范}
+\label{n2:subsec:2602:02}
+
+令 \(h=(k-1)/2\)，把第 \(n\) 项的系数除以 \(n^h\)，记所得系数为 \(\lambda_f(n)=a_nn^{-h}\)。在素数幂递推中，这样就能消去 \(p^{k-1}\)。按这种\term[youguiyihua]{酉归一化}[unitary normalization]，
+\[
+ L_{\mathrm u}(f,u)=\sum_{n\ge1}\lambda_f(n)n^{-u}=L(f,u+h),
+ \qquad \Lambda_{\mathrm u}(f,u)=\Lambda_N(f,u+h).
+\]
+由\cref{n2:lem:2601:growth}，级数在 \(\Re u>1\) 绝对收敛。将 \(s=u+h\) 代入式~\eqref{n2:eq:2602:functional}，因为 \(k-(u+h)=1-u+h\)，对偶变量变为 \(1-u\)。算术中心 \(s=k/2\) 与酉中心 \(u=1/2\) 因而是同一点。无穷处的因子在这次换元后为 \((2\pi)^{-(u+h)}\Gamma(u+h)\)，权 \(k\) 仍然记在 Gamma 函数的参数中。
+
+\subsection{好素数处的 Euler 因子}
+\label{n2:subsec:2602:03}
+
+设 \(f\) 是全部 \(T_n\) 的归一化尖点本征形式。在 \(\Re s>(k+1)/2\)，可把 \(L(f,s)\) 写成逐个素数的乘积。事实上，对有限素数集先将各处的级数相乘，互素乘法表明所得和正好遍历素因子都在该集合中的整数。把集合扩大到一切素数，绝对收敛允许取极限。由式~\eqref{n2:eq:2502:euler}，
+\begin{equation}\label{n2:eq:2602:euler}
+ L(f,s)=\prod_p\bigl(1-a_p p^{-s}+\chi(p)p^{k-1-2s}\bigr)^{-1},
+\end{equation}
+其中仍约定 \(p\mid N\) 时 \(\chi(p)=0\)。例如 \(\Delta\) 在 \(p=2\) 处给出 \((1+24X+2048X^2)^{-1}\)，\(X=2^{-s}\)。其展开的二次项系数是 \(24^2-2048=-1472\)。在酉变量 \(X=p^{-u}\) 下，好素数分母则是 \(1-\lambda_f(p)X+\chi(p)X^2\)。
+
+\subsection{坏素数处的 Euler 因子}
+\label{n2:subsec:2602:04}
+
+若 \(p\mid N\)，\(U_p f=a_p f\) 意味着 \(a_{pn}=a_pa_n\)，故该处因子是 \((1-a_p p^{-s})^{-1}\)。对原始层恰为 \(N\) 的新形式，\secref{n2:sec:2504}还给出 \(a_p\) 的分类。例如平凡特征且 \(p\) 恰整除层一次时有 \(a_p^2=p^{k-2}\)；若 \(p^2\mid N\) 而特征由模 \(N/p\) 的特征诱导，则 \(a_p=0\)，该因子等于 \(1\)。
+
+\ProseParagraphBreak
+
+升层以后，即使 \(p\) 成了坏素数，原函数的 \(L\) 级数也不会因换层而改变。要用上面的一次因子，须先验证 \(U_p\) 的本征条件。例如将层一的 \(\Delta\) 直接视为层二的形式，级数 \(L(\Delta,s)\) 原封不动，\(2\) 处仍有二次因子。此时 \(\Delta\) 不是 \(U_2\) 的本征向量。设 \(\alpha+\beta=-24,\ \alpha\beta=2^{11}\)，改取 \(F(z)=\Delta(z)-\beta\Delta(2z)\)，由 \(U_2\Delta=-24\Delta-2^{11}\Delta(2z)\) 与 \(U_2(\Delta(2z))=\Delta\) 可知 \(U_2F=\alpha F\)。另一方面
+\[
+ L(F,s)=(1-\beta 2^{-s})L(\Delta,s).
+\]
+原先二次因子中的一个一次因子被消去，余下的正是 \((1-\alpha 2^{-s})^{-1}\)。
+
+\subsection{Dirichlet 扭曲}
+\label{n2:subsec:2602:05}
+
+对导子 \(r\) 的本原 Dirichlet 特征 \(\psi\)，将第 \(n\) 个系数乘以 \(\psi(n)\)，得到\term[xishuniuqu]{系数扭曲}[Dirichlet twist of a modular form] \(f_\psi=\sum_{n\ge1}\psi(n)a_nq^n\)。写 \(\tau(\psi)=\sum_{a\bmod r}\psi(a)e^{2\pi i a/r}\)，\(P_v=\left(\begin{smallmatrix}1&v/r\\0&1\end{smallmatrix}\right)\)。由本原特征的有限 Fourier 变换，
+\begin{equation}\label{n2:eq:2602:translate}
+ f_\psi=\frac{1}{\tau(\bar\psi)}
+            \sum_{v\bmod r}\bar\psi(v)\,f|_k P_v .
+\end{equation}
+每个 \(P_v\) 都将有理尖点送到有理尖点。像证明升层的尖点条件时一样，在两端分别取尖点坐标，换元便化为水平平移和正的伸缩。因此每一项都在各尖点衰减。为核对层与特征，取 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma_0(Nr^2)\)。选 \(w\equiv a^{-1}dv\bmod r\)，于是
+\[
+ P_v\gamma P_w^{-1}=
+ \begin{pmatrix}a+vc/r & b+(vd-aw)/r-vcw/r^2\\c&d-cw/r\end{pmatrix}
+ \in\Gamma_0(N).
+\]
+其右下元模 \(N\) 为 \(d\)。又因 \(ad\equiv1\bmod r\)，有 \(\bar\psi(v)=\psi(d)^2\bar\psi(w)\)。在式~\eqref{n2:eq:2602:translate} 中换指标便得 \(f_\psi\in S_k(\Gamma_0(Nr^2),\chi\psi^2)\)。由于 \(\psi(-1)^2=1\)，新特征仍满足权 \(k\) 的奇偶条件。由于权仍为 \(k\)，即使 \(\psi\) 是奇特征，Mellin 积分中的因子也还是 \(\Gamma(s)\)。
+
+\begin{proposition}\label{n2:prop:2602:twist}
+ 设 \(k\ge2\)，\(f\) 是层 \(N\)、特征 \(\chi\) 的归一化新形式，\(\psi\) 是导子 \(r\) 的本原特征且 \((r,N)=1\)。则 \(f_\psi\) 是原始层 \(Nr^2\)、特征 \(\chi\psi^2\) 的归一化新形式，其根数为
+ \[
+  \varepsilon_{f_\psi}
+  =\varepsilon_f\,\chi(r)\psi(N)\frac{\tau(\psi)^2}{r}.
+ \]
+\end{proposition}
+\begin{proof}
+ \(r=1\) 时结论就是原形式的公式。设 \(r>1\)，在式~\eqref{n2:eq:2602:translate} 中只须对单位 \(v\bmod r\) 求和。取 \(w\) 使 \(vNw\equiv-1\bmod r\)。直接相乘可核对
+ \[
+ P_vW_{Nr^2}
+   =r\begin{pmatrix}(vNw+1)/r&v\\Nw&r\end{pmatrix}W_NP_w .
+ \]
+ 中间的整矩阵行列式为一，属于 \(\Gamma_0(N)\)，右下元是 \(r\)，故对 \(f\) 作斜杠作用时给出因子 \(\chi(r)\)。正标量 \(r\) 不影响斜杠作用，而 \(\bar\psi(v)=\psi(-N)\psi(w)\)。当 \(v\) 跑遍单位类时，\(w\) 也跑遍单位类。按 \(w\) 重新求和，先出现系数 \(\psi(-N)\tau(\psi)/\tau(\bar\psi)\)。再由 \(\tau(\psi)\tau(\bar\psi)=\psi(-1)r\)，得到
+ \begin{equation}\label{n2:eq:2602:twist-fricke}
+ f_\psi|_kW_{Nr^2}
+ =\chi(r)\psi(N)\frac{\tau(\psi)^2}{r}\,(f|_kW_N)_{\bar\psi}.
+ \end{equation}
+ 将 \(f|_k W_N=\eta_f f^c\) 代入，注意 \((f^c)_{\bar\psi}=(f_\psi)^c\)，便得所列根数。
+
+ 尚须说明 \(Nr^2\) 是原始层。记 \(H=f_\psi\)。它的一次项系数为一。在 \(p\nmid Nr\) 处，把 \(a_{pn}\) 的递推乘以 \(\psi(pn)\)，可知 \(T_pH=\psi(p)a_pH\)；在 \(p\mid N\) 处，同样由抽取系数得到 \(U_pH=\psi(p)a_pH\)；在 \(p\mid r\) 处，则 \(U_pH=0\)。因此 \(H\) 及其系数共轭 \(H^c\) 都是全部素数算子的本征形式。式~\eqref{n2:eq:2602:twist-fricke} 将 \(H|_kW_{Nr^2}\) 写成 \(H^c\) 的非零倍数。由 Fricke 共轭与伴随的关系，\(H\) 也是全部素数算子之伴随的本征形式。在固定特征分量上，Hecke 代数由素数算子生成，故同一结论对全部 \(T_n,T_n^*\) 成立。
+
+ 根据\cref{n2:cor:2504:decomposition}，存在层 \(M\mid Nr^2\) 的归一化新形式 \(h_0\)，使它在每个 \(p\nmid Nr\) 处与 \(H\) 有相同的 Hecke 本征值。两者首系数都是一；在 \((n,Nr)=1\) 处，由素数幂递推和互素乘法得 \(a_n(h_0)=a_n(H)\)。现在应用跨层重数一定理\cite[第~4~页，定理~15.11]{Sutherland-Newforms-15}，关于 \(H\) 及伴随的本征条件刚已验证。于是两层相等，且 \(H=h_0\)。
+\end{proof}
+
+例如取 \(f=\Delta\)、\(\psi\) 为模 \(3\) 的非平凡特征。此时 \(\tau(\psi)=e^{2\pi i/3}-e^{4\pi i/3}=i\sqrt3\)，扭曲的原始层为 \(9\)，根数为 \(-1\)。它的系数都是实数，所以 \(L(\Delta_\psi,6)=0\)，而\hyperref[n2:sec:2601]{上一节}已经算出未扭曲的中心值为正。
+
+\ProseParagraphBreak
+
+若 \(r\) 与原始层有公因子，平移计算仍表明扭曲后的形式属于层 \(Nr^2\) 的空间，但它可能是旧形式。比如再用同一个 \(\psi\) 扭曲 \(\Delta_\psi\)，所得展开只保留 \(\Delta\) 中 \(3\nmid n\) 的各项。由层一的素数幂递推，
+\[
+ (\Delta_\psi)_\psi(z)=\Delta(z)-\tau(3)\Delta(3z)+3^{11}\Delta(9z).
+\]
+右边是从层一升到层九的三个形式的线性组合，因此在层九就已经是旧形式。

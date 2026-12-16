@@ -1,0 +1,167 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第13章　Galois 上同调
+% 纲要位置：数论计划纲要.md，第 672 行。
+
+\chapter{Galois 上同调}
+\label{n1:ch:13}
+\BookChapterNumber{n1:ch:13}
+
+\begin{chapterabstract}
+	在二次扩张 \(L=\mathbb Q_3(\sqrt3)\) 中，单位 \(2+\sqrt3\) 对 \(\mathbb Q_3\) 的范数为 \(1\)。记共轭自同构为 \(\sigma\)，则这个单位可以写成 \(\sigma(b)/b\)，但在 \(v_L(\sqrt3)=1\) 的尺度下，任何这样的 \(b\) 的赋值都是奇数，因而无法选成单位。本章由这个方程引入一次余圈，再用更高次余圈讨论提升时出现的误差。对循环群，范数与差分交替出现，给出计算上同调的周期消解，由此可以分别求出单位范数群和非零范数群的指数。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 从有限 Galois 商读出开子群及闭子群的不动域，说明一个连续余圈如何在有限层上计算。
+		\item 用 Hilbert 第 90 定理解范数一方程，用 Kummer 和 Artin–Schreier 余圈辨认循环扩张。
+		\item 从一个余链提升计算连接映射，解释二次余圈怎样决定群扩张，并在改变底域时换算上同调类。
+		\item 由范数和差分算子计算循环群的 Tate 上同调，区分单位范数指数和全体非零元素的范数指数。
+	\end{itemize}
+\end{learninggoals}
+
+设 \(L/K\) 是可分二次扩张，非平凡自同构为 \(\sigma\)。对 \(b\in L^\times\)，比值 \(\sigma(b)/b\) 与它的共轭元互为倒数，所以范数为 \(1\)。反过来，给定一个范数为 \(1\) 的元素 \(u\)，能否解出使 \(\sigma(b)/b=u\) 的 \(b\)？若 \(L/K\) 是局部域的扩张且 \(u\) 是单位，能否让 \(b\) 也是单位？
+
+\ProseParagraphBreak
+
+取 \(K=\mathbb Q_3,\ L=K(\pi)\)，其中 \(\pi^2=3\)。在 \(L\) 中，\(u=2+\pi\) 的范数是 \(4-3=1\)。令 \(\sigma(\pi)=-\pi\)。我们要让 \(\sigma(b)=ub\)。由 \(u\sigma(u)=1\) 知 \(\sigma\) 把 \(u^{-1}\) 换成 \(u\)，而乘以 \(u\) 把 \(1,u^{-1}\) 分别变成 \(u,1\)。于是试取它们的和 \(b=1+u^{-1}\)，就有
+\[
+	\sigma(b)=1+u=u(1+u^{-1})=ub .
+\]
+这里 \(b=3-\pi\ne0\)，所以 \(u=\sigma(b)/b\)。若想把 \(b\) 换成单位，先看还有哪些可选的 \(b'\)。由 \(\sigma(b')/b'=\sigma(b)/b\) 可得 \(\sigma(b'/b)=b'/b\)，故 \(b'/b\in K^\times\)。按 \(v_L(\pi)=1\) 规范化赋值，则 \(v_L(3)=2\)，所以 \(v_L(3-\pi)=1\)。乘上 \(K^\times\) 中的元素只能给赋值加上一个偶数。因此每个可选的 \(b'\) 都有奇数赋值，单位解不存在。
+
+\ProseParagraphBreak
+
+在整个乘法群上，先施行 \(b\mapsto\sigma(b)/b\)，再取范数，结果恒为 \(1\)。把这两个映射都限制到单位群上，这条恒等式仍成立，但上面的例子表明，给定范数为 \(1\) 的单位 \(u\)，未必能在单位群中解出 \(b\)。本章给这样的 \(u\) 配上一个上同调类。这个类为零，恰好说明方程有单位解。同样的方法还可以用来计算底域的范数商。要把二次扩张中的等式用于一般 Galois 扩张，我们会给每个自同构都写出相应的比值。\secref{n1:sec:1301}先用有限域说明，无限扩张中的自同构怎样由各个有限层上的限制确定。这也为后面把连续上同调的计算归到有限层作准备。
+
+\input{Part04/Chapter13/Section1301}
+\input{Part04/Chapter13/Section1302}
+\input{Part04/Chapter13/Section1303}
+\input{Part04/Chapter13/Section1304}
+\input{Part04/Chapter13/Section1305}
+
+\begin{chaptersummary}
+	在无限 Galois 扩张中，中间域与闭子群一一对应。系数群取离散拓扑时，一个连续余链只取有限多个值，其自变量也可以放在某个有限商中。由此可在有限商中计算余圈，再沿商映射把它拉回原群。上同调类还消除了某些辅助选择的影响。改变挠子的原点或群扩张的截面，只会给余圈加上一个余边界。对有限可分扩张 \(E/K\)，设正整数 \(n\) 在 \(K\) 中可逆。在 Kummer 同构下，限制把 \(a\in K^\times\) 的类送到它在 \(E^\times/(E^\times)^n\) 中的类，余限制则把 \(x\in E^\times\) 的类送到 \(N_{E/K}(x)\) 在 \(K^\times/(K^\times)^n\) 中的类。
+
+	\ProseParagraphBreak
+
+	回到 \(L=\mathbb Q_3(\sqrt3)\)。对整个乘法群，Hilbert 第 90 定理保证范数一元素都能写成 \(\sigma(b)/b\)。对每个范数一单位 \(u=\sigma(b)/b\)，所有可取的 \(b\) 的赋值都有相同的奇偶性。若 \(v_L(b)\) 是偶数，就可以乘一个底域元素把 \(b\) 调整成单位。章首的 \(2+\sqrt3\) 则代表 \(v_L(b)\) 为奇数的那一类。对非 Archimedes 局部域的一般有限循环扩张，判断能否选取单位 \(b\) 要看 \(v_L(b)\) 是否被分歧指数 \(e\) 整除。底域的单位范数商也有 \(e\) 个元素。由于取范数将赋值乘以剩余次数 \(f\)，非零范数的赋值恰为 \(f\) 的倍数，故范数子群的指数为 \(ef=[L:K]\)。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:constant-field-two-power-tower}
+	令 \(K=\mathbb F_q\)，在其代数闭包中置 \(E=\bigcup_{r\ge0}\mathbb F_{q^{2^r}}\)。以算术 Frobenius \(F:x\mapsto x^q\) 在各有限层上的限制为生成元，将 \(G_K\) 写成加法群 \(\widehat{{}\mathbb Z}\)。求逐点固定 \(E\) 的闭子群 \(H\)。证明 \(H\ne\{0\}\)，且 \(H\) 与自然嵌入 \(\mathbb Z\to\widehat{{}\mathbb Z}\) 的像只交于 \(0\)。再求 \(E\cap\mathbb F_{q^6}\)。
+\end{exercise}
+\begin{solution}
+	限制到 \(\mathbb F_{q^{2^r}}\) 就是把指数投影到 \(\mathbb Z/2^r\mathbb Z\)。因此 \(H\) 是 \(\widehat{{}\mathbb Z}\to\mathbb Z_2\) 的核，等于所有这些有限层核的交，故闭。由\cref{n1:exm:dense-frobenius-powers}构造的相容族，在每个二次幂分量上为零，在模 \(3\) 分量上却为 \(1\)。它给出了 \(H\) 中的非恒等自同构。另一方面，若 \(F^j\in H,\ j\in\mathbb Z\)，则每个 \(2^r\) 都整除 \(j\)，故 \(j=0\)。最后，有限域的交由扩张次数的最大公因数决定。当 \(r\ge1\) 时，\(\gcd(2^r,6)=2\)，所以 \(E\cap\mathbb F_{q^6}=\mathbb F_{q^2}\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:continuous-characters-of-zp}
+	以 \(G=\mathbb Z_p\) 为加法拓扑群。令 \(A=\mathbb Q_p/\mathbb Z_p\) 带离散拓扑和 \(G\) 的平凡作用。证明求值于 \(1\) 给出 \(H^1(G,A)\simeq A\)。代表任一给定类的同态能否通过有限商分解？能否选一个有限商同时实现全部类？
+\end{exercise}
+\begin{solution}
+	因作用平凡，一次余圈就是连续同态，余边界均为零。连续同态由它在稠密子群 \(\mathbb Z\) 上的限制决定，故又由 \(1\) 的像决定。反过来，给定 \(a=x+\mathbb Z_p\in A\)，取 \(r\ge0\) 使 \(p^rx\in\mathbb Z_p\)。此时 \(p^ra=0\)，故 \(j\mapsto ja\) 在 \(\mathbb Z/p^r\mathbb Z\) 上有意义，预合成约化即得所求连续同态。取 \(a=p^{-r}+\mathbb Z_p\)，它的阶恰为 \(p^r\)。一个固定的有限商只能产生阶数有界的像，因而无法同时实现所有类。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:kummer-cubic-generators}
+	设 \(K=\mathbb Q(\zeta_3)\)，其中 \(\zeta_3\) 为本原三次单位根。比较 \(2,4,16\) 在 \(K^\times/(K^\times)^3\) 中的类、对应的 Kummer 特征标及它们决定的子域。若在 \(\mathbb Q\) 上直接添入实立方根 \(\sqrt[3]{2}\)，所得扩张是否仍是循环扩张？
+\end{exercise}
+\begin{solution}
+	\(X^3-2\) 在 \(2\) 处是 Eisenstein 多项式，其任一根都生成三次域，故二次域 \(K\) 中没有这样的根。因此 \([2]\) 的阶为 \(3\)。\([4]=[2]^2\) 与它不同，而 \(16/2=2^3\)，故 \([16]=[2]\)。取 \(\alpha^3=2\)，对应 \(\chi(g)=g(\alpha)/\alpha\)。对 \(4\) 可选根 \(\alpha^2\)，得到 \(\chi^2\)；对 \(16\) 可选根 \(2\alpha\)，得到 \(\chi\)。\(K\) 含有全部三次单位根，这些都是同态，且 \(\chi^2\) 与 \(\chi\) 的核相同。三者决定同一循环三次域 \(K(\alpha)\)。在 \(\mathbb Q\) 上，实域 \(\mathbb Q(\sqrt[3]{2})\) 不含另两个非实根，故不正规。此时 Kummer 同构仍成立，\(\mu_3\) 上却带有非平凡的 Galois 作用。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:as-constant-and-pole}
+	设 \(K=\mathbb F_3(\!(T)\!)\)，\(\wp(x)=x^3-x\)。比较 \(T^{-1},T^{-3},T^{-1}+1\) 在 \(K/\wp(K)\) 中的类及相应三次扩张。求所有这些扩张的合成域在 \(K\) 上的分歧指数和剩余次数。
+\end{exercise}
+\begin{solution}
+	前两项相差 \(\wp(T^{-1})\)，类相同。若 \(\wp(x)\) 有极点，则其极点阶为 \(3\) 的倍数，所以 \(T^{-1}\notin\wp(K)\)。常数 \(1\) 也不在像中。若 \(\wp(x)=1\)，则 \(x\) 必整，约化后要求在 \(\mathbb F_3\) 中有 \(\wp(\bar x)=1\)，但左边恒为零。若 \(a,b\in\mathbb F_3\) 且 \(a\ne0\)，则 \(aT^{-1}+b\) 仍有一阶极点，不在 \(\wp(K)\) 内。因此 \([T^{-1}]\) 和 \([1]\) 线性无关。第一、二项给出同一扩张，第三项的类位于另一条 \(\mathbb F_3\)-直线上，给出不同的循环扩张。
+
+	取 \(y^3-y=T^{-1},\ w^3-w=1\)，则 \(y+w\) 满足第三个方程，且从 \(y,y+w\) 可还原 \(w\)。三次多项式 \(X^3-X-1\) 在 \(\mathbb F_3\) 上无根，故不可约。添入常数根 \(w\) 后得到 \(\mathbb F_{27}(\!(T)\!)\)，所以 \(K(w)/K\) 是无分歧三次扩张。在 \(K(w)\) 中 \(T\) 仍是统一化元，延拓赋值时保持 \(v(T)=1\)。若 \(v(y)\ge0\)，则 \(y^3-y\) 的赋值非负，与 \(v(T^{-1})=-1\) 矛盾。故 \(v(y)<0\)，有 \(3v(y)<v(y)\)，于是 \(v(y^3-y)=3v(y)=-1\)。分歧指数因而是 \(3\) 的倍数，而方程次数只有三，所以添入 \(y\) 得到全分歧三次扩张。故合成域 \(K(y,w)\) 有 \(e=f=3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:triangular-semilinear-descent}
+	在 \(L=\mathbb Q(i)\) 上令
+	\[
+		T(v)=A\bar v,\qquad A=\begin{pmatrix}1&i\\0&1\end{pmatrix},\qquad v\in L^2 .
+	\]
+	证明 \(T\) 给出 \(\operatorname{Gal}(L/\mathbb Q)\) 的半线性作用。求不动空间的一组 \(\mathbb Q\)-基，并直接找出 \(P\in\operatorname{GL}_2(L)\) 使 \(A=P\overline P^{\,-1}\)。
+\end{exercise}
+\begin{solution}
+	矩阵相乘给出 \(A\bar A=I\)，故 \(T^2=1\)，而 \(T(\lambda v)=\bar\lambda T(v)\)。向量 \((x,y)\) 固定当且仅当 \(y\in\mathbb Q,\ x-\bar x=iy\)。写 \(x=a+bi\)，得 \(b=y/2\)。所以不动向量恰为 \(a(1,0)+y(i/2,1)\)，两系数均在 \(\mathbb Q\)。以这两个向量为列得到 \(P=\left(\begin{smallmatrix}1&i/2\\0&1\end{smallmatrix}\right)\)。其列固定给出 \(A\bar P=P\)，而 \(\det P=1\)，故有要求的分解。以这些列为 \(L\)-基之后，作用就是逐坐标共轭。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:sign-connecting-two}
+	令 \(G=C_2=\langle\sigma\rangle\)，\(A=\mathbb Z\) 带符号作用 \(\sigma a=-a\)。在 \(0\to A\xrightarrow{2}A\to\mathbb F_2\to0\) 中，计算从次数零和次数一出发的两个连接映射。若把 \(A\) 的作用改为平凡作用，两个映射有何变化？
+\end{exercise}
+\begin{solution}
+	符号作用下，把 \(1\in\mathbb F_2\) 提升为整数 \(1\)，取微分在 \(\sigma\) 处得到 \(-2\)，再除以 \(2\) 得 \(-1\)。由\cref{n1:exm:reflection-integral-torsor}，它给出 \(H^1(G,A)=\mathbb Z/2\mathbb Z\) 的非零类，故次数零的连接映射是同构。在次数一，非零的 \(\mathbb F_2\)-值同态可提升为 \(A\)-值余圈 \(c(1)=0,\ c(\sigma)=1\)，因为 \(1+\sigma(1)=0\)。所以第二个连接映射为零。也可由 \(A^G=0\) 和\cref{n1:thm:cyclic-tate-periodicity}看出它的目标 \(H^2(G,A)\) 为零。
+
+	平凡作用下，每个 \(\mathbb F_2\) 元素都有不变提升，所以第一个连接映射为零。第二个把非零同态送到\cref{n1:exm:cyclic-carry-connecting}中 \(m=2\) 的进位类。由\cref{n1:thm:cyclic-tate-periodicity}，\(H^2(C_2,\mathbb Z)=\mathbb Z/2\mathbb Z\)，这个非零映射因而是同构。
+\end{solution}
+\begin{exercise}\label{n1:ex:dihedral-quaternion-factor-sets}
+	设 \(D=\langle r,s\mid r^4=s^2=1,\ srs^{-1}=r^{-1}\rangle\) 为八阶二面体群，\(Q=\{\pm1,\pm i,\pm j,\pm ij\}\) 为四元数群，其中 \(i^2=j^2=-1,\ ji=-ij\)。将两个中心分别与加法群 \(\mathbb F_2\) 等同，使 \(r^2,-1\) 都对应于 \(1\in\mathbb F_2\)。在商群 \(\mathbb F_2^2\) 上分别取截面 \((a,b)\mapsto r^as^b,\ (a,b)\mapsto i^aj^b\)，其中指数取 \(0,1\)。求两个因子集，用杯积表示其差，并证明它们给出不同的二次上同调类。
+\end{exercise}
+\begin{solution}
+	在 \(D\) 中计算 \(r^as^b r^cs^d\) 时，移过 \(s^b\) 的 \(r^c\) 变为 \(r^{(-1)^b c}=r^c(r^2)^{bc}\)。在 \(Q\) 中，移过 \(j^b\) 的 \(i^c\) 同样产生中心因子 \((-1)^{bc}\)。再将第一坐标的指数由 \(a+c\) 约到模 \(2\)，会多出由 \(ac\) 记下的进位。第二坐标只在 \(Q\) 中产生进位，因为 \(s^2=1\) 而 \(j^2=-1\)。所以两个因子集分别为
+	\[
+		f_D((a,b),(c,d))=ac+bc,\qquad f_Q((a,b),(c,d))=ac+bc+bd .
+	\]
+	中心上的作用平凡，令 \(\beta(a,b)=b\)，由\eqref{n1:eq:inhomogeneous-cup}，二者相差 \(\beta\smile\beta\)。限制到由 \(x=(0,1)\) 生成的子群，这个余圈在 \((x,x)\) 处取 \(1\)。若它等于 \(dh\)，由 \((dh)(0,0)=0\) 得 \(h(0)=0\)，于是 \((dh)(x,x)=2h(x)-h(0)=0\)，矛盾。这也说明为何 \(x\) 在 \(D\) 中有阶为二的提升，在 \(Q\) 中的提升却都有阶四。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:symmetric-transfer-direction}
+	在 \(G=S_3\) 中取 \(H=A_3\)，系数 \(A=\mathbb F_3\) 带平凡作用。求次数一的限制和余限制，并比较两种次序的复合与乘以 \([G:H]\) 的映射。
+\end{exercise}
+\begin{solution}
+	系数作用平凡，\(H^1\) 就是到 \(\mathbb F_3\) 的同态群。每个换位的阶为二，其像必为零。换位生成 \(S_3\)，故 \(H^1(G,A)=0\)。在 \(H=\langle(123)\rangle\) 上，生成元可以有任意像，故 \(H^1(H,A)\simeq\mathbb F_3\)。限制和余限制都为零。在 \(H^1(G,A)\) 上，\(\operatorname{cor}\operatorname{res}\) 与乘以 \(2\) 的映射相同；在 \(H^1(H,A)\) 上，\(\operatorname{res}\operatorname{cor}=0\)，而乘以二是自同构。这里 \(H\) 的非平凡陪集中的任一换位把三循环共轭成其逆元，同态 \(H\to\mathbb F_3\)在这两个共轭元上的值互为相反数。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:heisenberg-transgression}
+	设 \(p\) 为素数，在 \(\mathbb F_p^3\) 上以
+	\[
+		(a,b,t)(c,d,u)=(a+c,b+d,t+u+ad)
+	\]
+	定义群 \(G\)。令 \(N=\{(0,0,t)\}\)，商群 \(V=G/N=\mathbb F_p^2\) 的两个坐标记为 \(\alpha,\beta\)。系数 \(\mathbb F_p\) 带平凡作用。按\cref{n1:thm:inflation-restriction-one}中的符号计算同态 \(z(0,0,t)=t\) 的传递像；直接证明该类非零，并求其膨胀。
+\end{exercise}
+\begin{solution}
+	\(N\) 是中心子群，故 \([z]\) 在 \(V\) 的作用下不变。取 \(G\) 上的一次余链 \(h(a,b,t)=t\)。它在 \(N\) 上等于 \(z\)，乘上 \(n\in N\) 时其值增加 \(z(n)\)。按\eqref{n1:eq:cochain-differential}，
+	\[
+		(dh)((a,b,t),(c,d,u))=u-(t+u+ad)+t=-ad .
+	\]
+	故 \(\operatorname{trg}[z]=-[\alpha\smile\beta]\)。在交换群 \(V\) 上，任何二次余边界 \(dk(x,y)=k(y)-k(x+y)+k(x)\) 都关于 \(x,y\) 对称，而 \(\alpha(x)\beta(y)\) 在两个坐标基向量交换前后分别取 \(1,0\)。因此该类非零，包括 \(p=2\) 的情形。它在 \(G\) 上的膨胀由 \(dh\) 代表，故为零。相应地，取标准提升 \(x=(1,0,0),\ y=(0,1,0)\)，则 \(xy=(0,0,1)yx\)，故 \(xyx^{-1}y^{-1}=(0,0,1)\)，任何到加法群的同态都在此处取零，所以 \(z\) 无法延拓为 \(G\) 上的同态。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:shapiro-permutation-pair}
+	令 \(G=C_6=\langle\sigma\rangle,\ H=\langle\sigma^2\rangle\)，在置换模 \(M=\mathbb Z[G/H]\) 中以两个陪集为基。计算 \(H^1(G,M),H^2(G,M)\)，用 Shapiro 引理核对结果，并求坐标和 \(\varepsilon:M\to\mathbb Z\) 在次数二上诱导的映射。
+\end{exercise}
+\begin{solution}
+	\(\sigma\) 交换两个坐标，所以 \(M^G=\mathbb Z(1,1)\)，范数为 \(N(a,b)=3(a+b)(1,1)\)。它的核为 \(\mathbb Z(1,-1)=(\sigma-1)M\)。由\cref{n1:thm:cyclic-tate-periodicity}，
+	\[
+		H^1(G,M)=0,\qquad H^2(G,M)=\mathbb Z(1,1)/3\mathbb Z(1,1).
+	\]
+	\(M\) 也是两个陪集上取整数值的函数模；群作用交换这两个函数坐标，故它同构于从 \(H\) 的平凡模 \(\mathbb Z\) 余诱导的模。由\cref{n1:thm:shapiro-open-subgroup}，上面两群应分别为 \(H^1(C_3,\mathbb Z)\) 和 \(H^2(C_3,\mathbb Z)\)。在平凡模上差分为零、范数为乘三，确实得到 \(0,\mathbb Z/3\mathbb Z\)。最后，\(\mathbb Z\) 带平凡作用，故 \(H^2(G,\mathbb Z)=\mathbb Z/6\mathbb Z\)。用同一个生成元 \(\sigma\) 计算两边的周期消解，\(\varepsilon\) 把对角元 \((j,j)\) 送到 \(2j\)，故在次数二上诱导单射 \(\mathbb Z/3\mathbb Z\to\mathbb Z/6\mathbb Z,\ [j]\mapsto[2j]\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:augmentation-herbrand-quotient}
+	取整数 \(m\ge1\)。在 \(G=C_m=\langle\sigma\rangle\) 的整群环 \(R=\mathbb Z[G]\) 中，令 \(I\) 为系数和 \(\varepsilon:R\to\mathbb Z\) 的核。以左乘定义 \(G\) 的作用。求 \(\widehat H^0(G,I),\widehat H^{-1}(G,I)\) 和 \(I\) 的 Herbrand 商，并给出负一次群的显式同构。
+\end{exercise}
+\begin{solution}
+	记 \(D=\sigma-1,\ N=\sum_{j=0}^{m-1}\sigma^j\)。系数和为零的元素可写成 \(\sum_j a_j(\sigma^j-1)\)，故 \(I=DR\)。左乘 \(\sigma\) 不变意味着各项系数都相等，故 \(\ker(D:R\to R)=\mathbb Z N\)，而 \(\varepsilon(N)=m\) 给出 \(I^G=0\)。又因 \(ND=0\)，有 \(NI=0\)。因此零次群平凡，负一次群为 \(I/DI\)。定义
+	\[
+		I/DI\longrightarrow \mathbb Z/m\mathbb Z,\qquad [Dy]\longmapsto [\varepsilon(y)] .
+	\]
+	若 \(Dy,Dy'\) 表示同一个类，则 \(D(y-y')=Du\) 对某个 \(u\in I\) 成立。于是 \(y-y'-u\in\ker D=\mathbb Z N\)。因 \(\varepsilon(u)=0,\ \varepsilon(N)=m\)，\(\varepsilon(y)\) 与 \(\varepsilon(y')\) 模 \(m\) 同余，上式定义的映射与代表元的选择无关。取 \(y=1\) 时，\(D\) 的类映到 \([1]\)。这个元素生成 \(\mathbb Z/m\mathbb Z\)，故映射是满射。若 \(\varepsilon(y)=km\)，则 \(y-kN\in I\)，所以 \(Dy=D(y-kN)\in DI\)，证明了单射。由此 \(h_G(I)=1/m\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:mixed-cyclic-six-norm}
+	设 \(K=\mathbb Q_3\)，令 \(U/K\) 为无分歧三次扩张，取 \(\pi^2=3,\ L=U(\pi)\)。证明 \(L/K\) 是六次循环扩张，求其单位和全体非零元素的范数群，并判断 \(27\) 是否为范数。对 \(G=\operatorname{Gal}(L/K)\)，给出 \(\widehat H^{-1}(G,\mathcal O_L^\times)\) 的一个生成元。
+\end{exercise}
+\begin{solution}
+	\(K(\pi)/K\) 是全分歧二次扩张，与 \(U\) 的交为 \(K\)。两者均为 Galois 扩张，故 \(G\simeq C_3\times C_2\) 是循环群。因 \(3\) 在 \(U\) 中仍是统一化元，\(X^2-3\) 在 \(U\) 上为 Eisenstein 多项式，所以 \(e=2,\ f=3,\ v_L(\pi)=1\)。由温和扩张的单位范数判据（\cref{n1:thm:local-unramified-unit-norm}），单位范数模 \(3\) 恰取 \(\mathbb F_3^\times\) 中的平方，故单位范数群为 \(1+3\mathbb Z_3\)。因 \(X^2-3\) 的两个根为 \(\pi,-\pi\)，有 \(N_{L/U}(\pi)=-3\)，再按塔取范数得 \(N_{L/K}(\pi)=N_{U/K}(-3)=(-3)^3=-27\)。每个非零元都可写成 \(\pi\) 的整数次幂乘以单位，于是
+	\[
+		N_{L/K}(L^\times)=(-27)^{\mathbb Z}(1+3\mathbb Z_3).
+	\]
+	赋值像为 \(3\mathbb Z\)，单位指数为二，故总指数为六。\(27\) 不是范数，因为 \(27/(-27)=-1\) 模三不是平方。
+
+	任一生成元 \(\sigma\) 在二次子域 \(K(\pi)\) 上均非平凡，故 \(\sigma(\pi)/\pi=-1\)。按\eqref{n1:eq:tate-unit-class-valuation}，这个范数一单位对应于 \(v_L(\pi)=1\bmod 2\)，所以 \([-1]\) 生成所求的二阶群。
+\end{solution}

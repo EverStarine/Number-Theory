@@ -1,0 +1,78 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2118 行。
+
+\section{三项等差数列的 Fourier 分析}
+\label{n2:sec:2102}
+
+选定两个端点以后，要找三项等差数列，还得检查它们的中点在不在集合里。在奇数阶有限交换群中，乘 \(2\) 可逆，所以每对端点都有唯一的中点。若集合 \(A\) 的密度为 \(\alpha\)，从群中独立均匀地选三个点，三个点都落入 \(A\) 的概率是 \(\alpha^3\)。现在改为独立均匀地选首项和公差，问所得数列的三项都在 \(A\) 里的概率。用 Fourier 展开计算时，零频率恰好贡献 \(\alpha^3\)，其余频率给出与这个基准的差。
+
+\subsection{三项等差数列的计数公式}
+\label{n2:subsec:2102:01}
+
+设 \(G\) 是用加法记的有限交换群。形如 \((x,x+d,x+2d)\) 的有序三元组称为\term[sanxiangdengchashulie]{三项等差数列}[three-term arithmetic progression]。当 \(d=0\) 时，三项相同，称这条数列为退化的。以下设 \(|G|\) 为奇数。此时 \(2d=0\) 蕴涵 \(d=0\)，因而乘以 \(2\) 是双射，公差非零的三项等差数列必有三个不同的点。计数时要区分顺序。例如从另一端出发并将 \(d\) 换成 \(-d\)，非退化数列就按相反次序再计一次。在 \(\mathbb F_3\) 中，\(0,1,2\) 的六种排列甚至全都是等差数列。
+
+\ProseParagraphBreak
+
+把对偶群也用加法记，写 \(\chi_{\xi+\eta}=\chi_\xi\chi_\eta\)，于是 \(\xi=0\) 代表平凡特征。沿用\hyperref[n2:sec:2101]{上一节}的归一化，\(\widehat f(\xi)=\mathbb E_{x\in G}f(x)\overline{\chi_\xi(x)}\)。给三个位置分别配上权 \(f,g,h:G\to\mathbb C\)，则有
+\begin{equation}\label{n2:eq:2102:triple}
+ \Lambda(f,g,h)
+ :=\mathbb E_{x,d\in G}f(x)g(x+d)h(x+2d)
+ =\sum_{\xi\in\widehat G}\widehat f(\xi)\widehat g(-2\xi)\widehat h(\xi).
+\end{equation}
+确实，将三个函数展开，并把频率依次记为 \(u,v,w\)。对 \(x\) 取平均后只留下 \(u+v+w=0\) 的项，对 \(d\) 取平均又要求 \(v+2w=0\)。所以 \(v=-2w,\ u=w\)。以 \(w=\xi\) 代回即得上式。取三项权都为 \(\mathbf1_A\)，左边就是 \(A\) 中有序三项等差数列的条数除以 \(|G|^2\)，其中也计入公差为零的数列。
+
+\subsection{大 Fourier 系数与三项等差数列}
+\label{n2:subsec:2102:02}
+
+设 \(A\) 的密度为 \(\alpha=|A|/|G|\)。若 \(A\) 中只有常值的三项等差数列，实际平均值就是 \(\alpha/|G|\)。若 \(\alpha^2|G|\ge2\)，这个数至多为 \(\alpha^3/2\)。因此在 Fourier 展开中，非零频率至少要抵消零频率贡献的一半。下面由此估计各个非零频率处 Fourier 系数的模的最大值。
+
+\begin{proposition}\label{n2:prop:2102:frequency}
+ 设 \(G\) 是奇数阶有限交换群，\(A\subseteq G\) 的密度为 \(\alpha>0\)。若 \(A\) 中的三项等差数列都退化，且 \(\alpha^2|G|\ge2\)，则存在非零频率 \(\xi\) 使
+ \(\bigl|\widehat{\mathbf1_A}(\xi)\bigr|\ge\alpha^2/2\)。
+\end{proposition}
+\begin{proof}
+ 常值三元组只有 \(|A|\) 个，故 \(\Lambda(\mathbf1_A,\mathbf1_A,\mathbf1_A)=\alpha/|G|\le\alpha^3/2\)。与零频率的贡献相减，非零频率各项之和的绝对值至少为 \(\alpha^3/2\)。记 \(M\) 为非零频率处 Fourier 系数绝对值的最大值。因为乘以 \(-2\) 在对偶群上也是双射，所以对 \(\xi\ne0\) 有 \(\bigl|\widehat{\mathbf1_A}(-2\xi)\bigr|\le M\)。再用 Parseval 等式，得到
+ \[
+ \frac{\alpha^3}{2}
+ \le M\sum_{\xi\ne0}\bigl|\widehat{\mathbf1_A}(\xi)\bigr|^2
+ \le M\mathbb E_x|\mathbf1_A(x)|^2=M\alpha .
+ \]
+ 两边除以 \(\alpha\)，即得 \(M\ge\alpha^2/2\)。
+\end{proof}
+
+\subsection{超平面上的密度增量}
+\label{n2:subsec:2102:03}
+
+先取 \(G=\mathbb F_3^n\)。在这个群上，\(\chi_\xi(x)=e_3(\xi\cdot x)\)，其中 \(\xi\cdot x\) 是坐标点积，\(e_3(t)=\exp(2\pi i t/3)\)。当 \(\xi\ne0\) 时，线性函数 \(x\mapsto\xi\cdot x\) 的值取遍 \(\mathbb F_3\)，每个取值都恰有 \(3^{n-1}\) 个原像。因而可以把全空间分成三个平行的仿射超平面 \(H_j=\{x:\xi\cdot x=j\}\)。若 \(A\) 在三层中所占的比例完全相同，这个频率处的系数便为零。
+
+\begin{proposition}\label{n2:prop:2102:hyperplane}
+ 设 \(A\subseteq\mathbb F_3^n\) 的密度为 \(\alpha\)，\(\xi\ne0\)。若 \(\bigl|\widehat{\mathbf1_A}(\xi)\bigr|\ge\eta>0\)，则某个 \(H_j\) 中 \(A\) 的密度至少为 \(\alpha+\eta/2\)。
+\end{proposition}
+\begin{proof}
+ 记 \(\alpha_j=|A\cap H_j|/|H_j|\)。因三层等大，\(\sum_j(\alpha_j-\alpha)=0\)。在每一层上，特征取常值，故
+ \[
+ \widehat{\mathbf1_A}(\xi)
+ =\frac13\sum_{j=0}^2(\alpha_j-\alpha)e_3(-j).
+ \]
+ 三角不等式给出 \(\frac13\sum_j|\alpha_j-\alpha|\ge\eta\)。三项偏差之和为零，正偏差之和恰为绝对偏差总和的一半。于是 \(\frac13\sum_j\max(\alpha_j-\alpha,0)\ge\eta/2\)，至少有一层达到所说的增量。
+\end{proof}
+
+例如，在 \(\mathbb F_3^2\) 中取 \(A=\{0,1\}^2\)。若一条三项等差数列的公差非零，至少有一个坐标要取遍 \(0,1,2\)，所以 \(A\) 中没有这样的数列。取 \(\xi=(1,0)\) 看第一坐标，三层的密度分别为 \(2/3,2/3,0\)，全空间的密度为 \(4/9\)。由上式及 \(1+e_3(-1)=-e_3(1)\) 算得系数的绝对值为 \(\frac29|1+e_3(-1)|=2/9\)。限制在第一坐标为 \(0\) 的直线上，密度确实比原来高出 \(2/9\)。
+
+\ProseParagraphBreak
+
+选定超平面上的一点作原点，再给其平移空间选一组基，就可把这一层看成 \(\mathbb F_3^{n-1}\)。这个仿射对应保持三项等差数列及其非退化性，所以限制到该层后，可以用同样的方法再找一层。若 \(A\) 不含非退化三项等差数列且 \(\alpha^2 3^n\ge2\)，前两个命题给出的新密度至少是 \(\alpha+\alpha^2/4\)。固定初始密度下界 \(0<\delta\le1\)，取整数 \(t>4/\delta^2\)。只要 \(n\ge t\) 且 \(\delta^2 3^{n-t}\ge2\)，即使维数已降低 \(t\) 次，仍满足应用命题所需的大小条件。若一直没有找到非退化数列，反复做 \(t\) 次便会得到超过 \(1\) 的密度，因为每次至少增加 \(\delta^2/4\)。因此维数充分大时，密度至少为 \(\delta\) 的集合必含非退化三项等差数列。
+
+\subsection{整数区间在循环群中的嵌入}
+\label{n2:subsec:2102:04}
+
+若把区间 \(\{1,\ldots,N\}\) 的两端直接接起来，有些在整数中不成等差数列的三元组，模 \(N\) 后却成了等差数列。例如模 \(7\) 时 \(6,1,3\) 的两个相邻差都等于 \(2\)，在整数中两差却分别为 \(-5,2\)。要使两种计数吻合，可把区间放进一个较大的循环群中。
+
+\begin{proposition}\label{n2:prop:2102:interval}
+ 设 \(N\) 为正整数，\(I=\{1,\ldots,N\}\)，\(q=2N+1\)，把 \(I\) 看作 \(\mathbb Z/q\mathbb Z\) 的子集。若 \(x,y,z\in I\)，则 \(x+z\equiv 2y\bmod q\) 当且仅当 \(x+z=2y\)。因此对 \(A\subseteq I\)，在这个循环群中计算 \(q^2\Lambda(\mathbf1_A,\mathbf1_A,\mathbf1_A)\)，所得恰是 \(A\) 中有序三项等差数列的条数。每条非退化数列正反各计一次，每个常值三元组只计一次。
+\end{proposition}
+\begin{proof}
+ 三个整数都介于 \(1\) 与 \(N\) 之间，故 \(|x+z-2y|\le 2N-2<q\)。在这个范围内 \(q\) 的倍数只有零。每个满足方程的三元组都唯一对应于首项 \(x\) 和模 \(q\) 的公差 \(y-x\)，反过来首项、公差也唯一恢复三元组。
+\end{proof}
+
+即使 \(A\) 就是整个 \(I\)，把它嵌入循环群后，在非零频率处也可能有大系数，因为区间之外的权全是零。要看 \(A\) 在 \(I\) 内部分布得是否均匀，可从 \(\mathbf1_A\) 中减去 \((|A|/N)\mathbf1_I\)。后一个函数在 \(I\) 上取常值，总和也是 \(|A|\)。若某个频率仍有大系数，再沿特征变化缓慢的等差数列寻找密度增量。

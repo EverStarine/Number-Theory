@@ -1,0 +1,121 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2457 至 2498 行。
+
+\chapter[\texorpdfstring{\(\mathrm{GL}_2\)}{\detokenize{GL_2}} 的尖点自守表示]{\mbox{\(\mathrm{GL}_2\) 的}\allowbreak\mbox{尖点自守表示}}
+\label{n2:ch:29}
+\BookChapterNumber{n2:ch:29}
+
+\begin{chapterabstract}
+ 将经典尖点形式提升到 adèle 矩阵群后，实位置的旋转权记录经典的权，有限位置的同余子群记录层。沿上三角幺幂子群作 Fourier 展开时，尖点条件使常数项消失。底域上的对角矩阵把任一个非零频率换回频率一，因此一个整体 Whittaker 函数便能恢复原来的自守函数。再用各处 Whittaker 泛函的唯一性比较同一表示的两个实现，就能证明尖点谱的重数一。在有理数域上，若实分量是全纯最低权为 \(k\ge2\) 的离散系列且正实标量作用平凡，有限处的局部导子就确定相应经典新形式的原始层。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 用强逼近和行列式描述 adèle 双陪集，在有理数域上写出带特征的经典形式的提升与恢复公式。
+ \item 把经典尖点处的常数项写成紧加法商上的积分，辨认尖点谱离散性与有限重数所需的分析条件。
+ \item 构造限制张量积，说明局部球向量怎样定标，并检验一组局部数据能否满足整体中心特征条件。
+ \item 由整体 Fourier 展开恢复尖点形式，对纯张量分解 Whittaker 系数及相应的 Mellin 积分。
+ \item 证明整体重数一，计算一个新形式升层后产生的向量数，并说明强重数一还需要哪项极点判据。
+ \end{itemize}
+\end{learninggoals}
+
+把权十二尖点形式 \(\Delta(z)\) 看作层二的形式，就能与同层的 \(\Delta(2z)\) 比较。它们的 Fourier 展开分别从 \(q\) 和 \(q^2\) 开始，所以张成两维空间。在任一奇素数 \(\ell\) 处，升层映射 \(f(z)\mapsto f(2z)\) 与两层上的 \(T_\ell\) 交换，因此两者的 \(T_\ell\) 本征值都是 \(\tau(\ell)\)。只改变 \(2\) 处的层，就得到了两个线性无关而在所有奇素数处本征值都相同的形式。
+
+\ProseParagraphBreak
+
+把 \(\Delta\) 提升为 adèle 矩阵群上的函数后，只在 \(2\) 处右乘 \(\operatorname{diag}(1/2,1)\)，回到经典变量时就得到 \(\Delta(2z)\) 的非零倍数。于是这两个函数可由同一个表示中的两个向量给出。接下来要问的是，整个尖点函数空间能否含有这个表示的两份独立实现。沿上三角幺幂子群取 Fourier 系数，再逐处比较 Whittaker 泛函。在有限位置可用\hyperref[n2:ch:28]{上一章}的唯一性定理，在实、复位置还要考察这些泛函的连续性。把各处的结论合起来，就可以回答这个问题。
+
+\input{Part06/Chapter29/Section2901}
+\input{Part06/Chapter29/Section2902}
+\input{Part06/Chapter29/Section2903}
+\input{Part06/Chapter29/Section2904}
+\input{Part06/Chapter29/Section2905}
+
+\begin{chaptersummary}
+ 对非零频率 \(\alpha\)，在 \(a(\alpha)g\) 处求频率一的系数，就得到原函数在 \(g\) 处的第 \(\alpha\) 个 Fourier 系数。尖点条件使常数项为零，因此整个 Whittaker 函数足以恢复尖点函数。局部 Whittaker 泛函的唯一性使同一不可约表示的两份尖点实现在每个 Fourier 系数上都成同一比例，所以两份实现的像必重合。在这份表示内部，各有限处的导子决定第一次出现新向量的层，较深层上还有它的平移。若已知的只是几乎所有素数处的本征值，还要设法比较少数例外位置；\hyperref[n2:ch:30]{下一章}将把这个问题化为 Rankin--Selberg 乘积在 \(s=1\) 处的极点比较。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:2901:classes}
+ 对数域 \(F\)，置 \(K_f=\prod_{v<\infty}\mathrm{GL}_2(\mathcal O_v)\)。从\secref{n2:sec:2901}的有限 adèle 双陪集出发，再允许有限 adèle 中心 \(Z(\mathbb A_f)\) 作用。证明得到的集合由普通理想类群 \(\mathrm{Cl}(F)\) 模去其平方子群参数化。若类群是四阶循环群，还有几个双陪集？
+\end{exercise}
+\begin{solution}
+ 在 \(G(F)\backslash G(\mathbb A_f)/K_f\) 上，行列式的理想类 \(C\) 已经是完备不变量。标量 \(tI_2\) 的行列式是 \(t^2\)，故中心将 \(C\) 送到 \(C[(t)]^2\)，其中 \((t)\) 表示有限 idèle \(t\) 所指定的分式理想。每个理想都能通过指定各处的赋值这样得到。反过来，若两类之比是平方，先乘一个中心元使行列式类相等，再用原双陪集的判别就可把两矩阵相互变换。因此新的参数集合为 \(\mathrm{Cl}(F)/\mathrm{Cl}(F)^2\)。若类群由四阶元 \(a\) 生成，平方子群是 \(\{1,a^2\}\)，只剩由 \(1,a\) 代表的两类。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2902:irregular}
+ 设 \(p\) 是奇素数，\(f\) 是 \(\Gamma_0(p^2)\) 上带特征 \(\chi\) 的全纯模形式。在尖点 \(1/p\) 取 \(A=\left(\begin{smallmatrix}1&0\\p&1\end{smallmatrix}\right)\)。证明此尖点的几何宽度为一。若 \(\chi(1+p)=e^{2\pi i h/p}\)，其中 \(h\in\mathbb Z\)，求 \(f|_k A\) 的周期 \(p\) 展开可以出现哪些下标。分别讨论 \(\chi\) 的导子为 \(p^2\) 和整除 \(p\) 时，该尖点的常数项有何限制。
+\end{exercise}
+\begin{solution}
+ 令 \(T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\)。直接相乘得到
+ \(ATA^{-1}=\left(\begin{smallmatrix}1-p&1\\-p^2&1+p\end{smallmatrix}\right)\in\Gamma_0(p^2)\)，故宽度为一，且
+ \((f|_k A)(z+1)=e^{2\pi i h/p}(f|_k A)(z)\)。
+ 平移 \(p\) 次后乘子为一，由尖点处的全纯性可将函数按 \(e^{2\pi i nz/p}\)（\(n\ge0\)）展开。比较平移一前后的系数，得 \(n\equiv h\pmod p\) 时系数才可能非零。
+
+ 从模 \(p^2\) 的单位群约化到模 \(p\)，其核由 \(1+p\) 生成，因为 \((1+p)^j\equiv1+jp\pmod{p^2}\)。当导子为 \(p^2\) 时，\(\chi\) 在这个核上非平凡，于是 \(h\not\equiv0\pmod p\)，展开没有常数项。若导子整除 \(p\)，则 \(h\equiv0\pmod p\)，函数已有周期一。此时变换律允许常数项出现；要检验尖点条件，还须实际求出这个系数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2903:completion}
+ 在限制 Hilbert 张量积中，选不同的有限位置 \(v_1,v_2,\ldots\)，各处都有与标准单位向量 \(e_{v_j}\) 正交的单位向量 \(t_{v_j}\)。其余位置也各固定单位向量，并使它们几乎处处等于标准向量。设 \(u_j\) 是只在 \(v_j\) 处将基准向量 \(e_{v_j}\) 换为 \(t_{v_j}\) 的纯张量。证明 \(\sum_{j\ge1}2^{-j}u_j\) 在完备化中收敛，却不属于代数限制张量积。
+\end{exercise}
+\begin{solution}
+ 两个不同的 \(u_i,u_j\) 至少在 \(v_i\) 处有正交因子，故它们组成标准正交列。级数截在 \(m\) 后，尾部的范数平方是 \(\sum_{j>m}4^{-j}=4^{-m}/3\)，所以部分和收敛。若极限已经来自某个有限集合 \(S\) 的代数张量层，取 \(v_j\notin S\) 且超出所有例外位置。该层的每个向量在 \(v_j\) 处都只含 \(e_{v_j}\)，与 \(u_j\) 的内积必为零；但级数的极限同 \(u_j\) 的内积为 \(2^{-j}\)。这就得到矛盾。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2904:change-character}
+ 对 \(b\in\mathbb A_F^\times\) 令 \(\psi_b(x)=\psi(bx)\)，其中 \(\psi\) 是正文的整体迹特征。哪些 \(b\) 使 \(\psi_b\) 仍能在 \(F\backslash\mathbb A_F\) 上使用？在这些情形，求新的 \(W_{\phi,\psi_b}\)，并由式~\eqref{n2:eq:2804:scale}核对所有有限位置与无穷位置的局部函数方程的尺度因子相乘后为何为一。无穷处采用同样的乘法模和变量替换。
+\end{exercise}
+\begin{solution}
+ 条件是 \(\psi(bx)=1\) 对所有 \(x\in F\) 成立。由\secref{n2:sec:0604}的对角域正交补公式，\(b\in F\)，又因 \(b\) 是 idèle，故恰有 \(b\in F^\times\)。对这些 \(b\)，在 Fourier 系数中作 \(x\mapsto bx\) 的换元，用 \(|b|_{\mathbb A}=1\) 与左 \(G(F)\)-不变性，得到 \(W_{\phi,\psi_b}(g)=W_{\phi,\psi}(a(b)g)\)。因此恢复公式中的下标从 \(\alpha\) 换成 \(b\alpha\)，仍遍历 \(F^\times\)。在每处，局部函数方程两侧的变量分别换为 \(b_vy_v\)，其比例为 \(\omega_v(b_v)|b_v|_v^{2s-1}\)。这些比例几乎处处等于一，全部相乘为 \(\omega(b)|b|_{\mathbb A}^{2s-1}=1\)，其中用到了中心特征在 \(F^\times\) 上平凡。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2904:mellin}
+ 对 \(\Delta(z)=\sum_{n\ge1}\tau(n)e^{2\pi i n z}\) 及其 adèle 提升，将式~\eqref{n2:eq:2904:euler} 左侧在 \(\mathbb Q\) 上直接算成 Gamma 因子与经典 \(L\) 函数的乘积。实乘法测度取 \(\mathrm dy/y\)（\(y>0\)），各有限单位群体积为一。
+\end{exercise}
+\begin{solution}
+ 对每个 idèle 类，先乘一个有理数消去全部有限赋值，再用符号使实分量为正。所得代表唯一，因为有理数若在各有限处都是单位，只可能是 \(\pm1\)，而只有 \(1\) 保持实分量为正。有限单位处 \(a(u_p)\in K_p\) 固定层一向量，因此有限单位的积分因子为一。实处的恢复公式给出 \(\Phi_\Delta(a(y),1)=y^6\Delta(iy)\)，因为 \(a(y)\) 与 \(h_{iy}\) 只差正实标量。由此在绝对收敛的右半平面有
+ \[
+ \begin{aligned}
+ \int_0^\infty y^{s+11/2}\Delta(iy)\,\frac{\mathrm dy}{y}
+   &=\sum_{n\ge1}\tau(n)
+       \int_0^\infty y^{s+11/2}e^{-2\pi ny}\,\frac{\mathrm dy}{y}\\
+   &=(2\pi)^{-(s+11/2)}\Gamma(s+11/2)\,
+                           L(\Delta,s+11/2).
+ \end{aligned}
+ \]
+ 为验证交换和与积分的条件，令 \(\sigma=\Re s\)，以 \(|\tau(n)|\) 代替 \(\tau(n)\)，再令 \(t=2\pi ny\)，得到绝对值积分之和 \((2\pi)^{-(\sigma+11/2)}\Gamma(\sigma+11/2)\sum_{n\ge1}|\tau(n)|n^{-(\sigma+11/2)}\)，在上述半平面中有限。这里参数的平移 \(11/2\) 正好把酉中心 \(1/2\) 送到权十二的算术中心 \(6\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2905:old-u}
+ 在层四的权十二尖点空间中，取 \(\Delta(z),\Delta(2z),\Delta(4z)\) 张成的子空间，以这三个函数为基，求 \(U_2\) 在这个子空间上的矩阵，并写出一个被 \(U_2\) 消去的非零向量。解释为何三个基向量在各个奇素数处有相同的本征值。
+\end{exercise}
+\begin{solution}
+ 记 \(f_j(z)=\Delta(2^jz)\)，\(j=0,1,2\)。三个 Fourier 展开的首项分别为 \(q,q^2,q^4\)，故这三个函数线性无关。\(U_2\) 把下标 \(2n\) 的系数抽到下标 \(n\)，所以 \(U_2f_1=f_0,\ U_2f_2=f_1\)。由层一 Hecke 关系
+ \(\tau(2n)=\tau(2)\tau(n)-2^{11}\tau(n/2)\)，其中非整数下标取零，且 \(\tau(2)=-24\)，得 \(U_2f_0=-24f_0-2048f_1\)。所求矩阵与核向量为
+ \[
+ [U_2]=\begin{pmatrix}-24&1&0\\-2048&0&1\\0&0&0\end{pmatrix},
+ \qquad f_0+24f_1+2048f_2 .
+ \]
+ 该向量的一次系数为一，故它确实非零。三个基向量来自同一尖点表示，只在 \(2\) 处作了不同的平移；奇素数 \(\ell\) 处的算子作用在同一条球直线上，经典本征值都是 \(\tau(\ell)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:2903:globalize}
+ 在 \(\mathbb Q\) 上令每个有限分量均为无分歧主系列 \(I(1,1)\)。实分量先取 \(D_2\)，再取 \(D_{12}\)，都令正实标量作用平凡。检查两组数据的整体中心条件，再分别判断它们能否出现在尖点谱中。
+\end{exercise}
+\begin{solution}
+ \(I(1,1)\) 的中心特征平凡。两种实最低权都是偶数，故 \(-I\) 的作用也是一，两组整体中心特征均平凡。但有限处都有球向量，若出现在尖点谱中，就会产生层一的经典全纯尖点形式。对 \(D_2\) 这不可能，因为 \(S_2(\mathrm{SL}_2(\mathbb Z))=0\)。对 \(D_{12}\)，层一尖点空间虽非零，却只有 \(\mathbb C\Delta\) 一维，这两项维数均见\cref{n2:thm:2405:dimensions}。在 \(2\) 处，指定的两个 Satake 参数都是一，局部 \(T\) 的本征值为 \(2\sqrt2\)。按式~\eqref{n2:eq:2905:hecke}，对应的经典 \(T_2\) 本征值应为 \(2^5\cdot2\sqrt2=64\sqrt2\)，而 \(\tau(2)=-24\)。因此第二组数据也不能出现。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:2905:omit}
+ 设 \(\pi_v\) 是非 Archimedes 局部域上的无限维不可约酉球表示，取其可容许的平滑向量空间，剩余域大小为 \(q\)，参数为 \(\{\alpha,\beta\}\)。用球 Hecke 算子的伴随和主系列的可约判据证明
+ \(q^{-1/2}<|\alpha|,|\beta|<q^{1/2}\)。设 \(\pi,\sigma\) 是两份酉尖点自守表示，在一个有限位置 \(v\) 的局部分量都是球表示。利用这两个界，说明从 \(L(s,\pi\times\widetilde{\sigma})\) 中删去该处的因子对 \(s=1\) 处的极点阶数有什么影响。
+\end{optionalexercise}
+\begin{solution}
+ 设 \(T,S\) 如\secref{n2:sec:2803}。酉作用使卷积的伴随对应于 \(h(g)\mapsto\overline{h(g^{-1})}\)；取逆将 \(Ka(\varpi)K\) 变成 \(\varpi^{-1}I_2\,Ka(\varpi)K\)，故 \(T^*=S^{-1}T\)。在球直线上记 \(T,S\) 的本征值为 \(\lambda,\omega\)，得到 \(\bar\lambda=\omega^{-1}\lambda\)、\(|\omega|=1\)。于是 \(\{1/\bar\alpha,1/\bar\beta\}\) 和 \(\{\alpha,\beta\}\) 有相同的和 \(q^{-1/2}\lambda\) 与积 \(\omega\)，故这两对无序根相同。
+
+ 若两根不都在单位圆上，就可写成 \(\alpha=ru,\ \beta=r^{-1}u\)，其中 \(|u|=1,\ r>1\)。算子 \(T\) 在球向量上是 \(q+1\) 个保范平移的和，故 \(|\lambda|\le q+1\)。从而
+ \(r+r^{-1}\le q^{1/2}+q^{-1/2}\)；在 \(r>1\) 时左边严格递增，得 \(r\le q^{1/2}\)。若取等号，参数正好是一维表示 \(\eta\circ\det\) 的球参数，\(\eta\) 是满足 \(\eta(\varpi)=u\) 的无分歧特征。这也可从两诱导特征之比为 \(|\cdot|^{\pm1}\) 时的组成系列看出：唯一的球组成因子是一维的。由球参数决定球表示，便与无限维假设矛盾，所以两个界均严格。
+
+ 若另一表示的参数为 \(\{\gamma,\delta\}\)，则每个比值 \(\alpha/\gamma,\alpha/\delta,\beta/\gamma,\beta/\delta\) 的模均小于 \(q\)。按\secref{n2:sec:2905}末尾的无分歧公式，把 \(s=1\) 代入四个分母因子 \(1-(\alpha_i/\gamma_j)q^{-s}\)，它们均非零，故删去该处不会改变极点阶数。双方至少一方有分歧的位置还须用相应的局部因子另行判断。
+\end{solution}

@@ -1,0 +1,165 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第5章　数域的理想算术
+% 纲要位置：数论计划纲要.md，第 295 行。
+
+\chapter{数域的理想算术}
+\label{n1:ch:05}
+\BookChapterNumber{n1:ch:05}
+
+\begin{chapterabstract}
+	数域整数环中的每个非零理想都能唯一写成非零素理想的乘积。在一个非零素理想 \(\mathfrak p\) 处局部化以后，其余非零素理想都变成单位理想。因此，要读出 \(\mathfrak p\) 在分解中的指数，只须看局部化后的理想是极大理想的几次幂。对于数域扩张，先把底域的一个非零素理想扩张到上方的整数环，再按所得的理想取商。从这个商环可以求出上方有几个素理想、各在分解中出现几次，以及它们的剩余域。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 用中国剩余定理写出商环的直积分解和投影所对应的幂等元。
+		\item 从局部化中的主理想求出素理想指数，判断分式理想的包含、相等与可逆性。
+		\item 检查生成序的指标条件，用模素理想的多项式分解计算分歧指数及剩余次数。
+		\item 在 Galois 扩张中确定分解群和惯性群的作用，并用判别式找出分歧的有理素数。
+	\end{itemize}
+\end{learninggoals}
+
+\hyperref[n1:guide:02]{第二编导读}中，\(6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})\) 是同一个数的两种不可约分解。把等式中的元素换成它们生成的理想后，两边能否进一步分解成同一组素理想？先来看左边。要确定 \((2)\) 和 \((3)\) 各有哪些素理想因子，可以分别研究模 \(2\) 和模 \(3\) 的商环。
+
+\ProseParagraphBreak
+
+记 \(s=\sqrt{-5}\)。由\cref{n1:thm:quadratic-integers}，\(\mathbb Q(s)\) 的整数环是 \(A=\mathbb Z[s]\)，整基是 \(1,s\)。多项式 \(X^2+5\) 在模 \(2\) 下分解为 \((X+1)^2\)。在 \(A/(2)\) 中，\(s+1\) 的坐标是 \((1,1)\)，所以它的类非零，但由 \((s+1)^2=2s-4\) 可知这个类的平方为零。模 \(3\) 时，\(X^2+5\) 分成 \((X-1)(X+1)\)。因此可以定义两个从 \(A\) 到 \(\mathbb F_3\) 的映射，把 \(a+bs\) 分别送到 \(a+b\) 和 \(a-b\) 模 \(3\) 的类。这两个映射都保持加法和乘法，并且都是满射。
+
+\ProseParagraphBreak
+
+这两个映射的核都是包含 \(3\) 的素理想。它们确实不同，因为 \(s-1\) 在第一个映射下为零，在第二个映射下非零。模 \(2\) 时，两个一次因子重合。本章将说明，为什么 \(2\) 上方只有一个素理想，它在 \((2)\) 的分解中却出现了两次。要确定非零素理想 \(\mathfrak p\) 在 \((6)\) 中的指数，可以允许用 \(\mathfrak p\) 外的元素作分母。\secref{n1:sec:0503}证明，所得局部环的极大理想由一个元素 \(\pi\) 生成，称为统一化元，而且每个非零理想都由 \(\pi\) 的某次幂生成。\secref{n1:sec:0504}说明怎样把各处算出的指数合起来，恢复原理想。
+
+\input{Part02/Chapter05/Section0501}
+\input{Part02/Chapter05/Section0502}
+\input{Part02/Chapter05/Section0503}
+\input{Part02/Chapter05/Section0504}
+\input{Part02/Chapter05/Section0505}
+\input{Part02/Chapter05/Section0506}
+
+\begin{chaptersummary}
+	回到章首的 \(A=\mathbb Z[s]\)，其中 \(s^2=-5\)。要比较 \(6\) 的两种元素分解，先把 \(X^2+5\) 分别模 \(2\) 和模 \(3\) 约化。由\cref{n1:thm:dedekind-kummer}，取 \(\mathfrak p=(2,1+s)\)、\(\mathfrak q=(3,1+s)\)、\(\overline{\mathfrak q}=(3,1-s)\)，便有
+	\[
+		(2)=\mathfrak p^2,\qquad (3)=\mathfrak q\,\overline{\mathfrak q}.
+	\]
+	这三个素理想的剩余域依次有 \(2,3,3\) 个元素。再看另一种写法里的 \(1+s\)。它属于 \(\mathfrak p\) 和 \(\mathfrak q\)，所以 \((1+s)\subseteq\mathfrak p\cap\mathfrak q=\mathfrak p\mathfrak q\)。由\cref{n1:prop:ideal-norm-multiplicative}，\(\mathfrak p\mathfrak q\) 的理想范数是 \(2\cdot3=6\)，而 \((1+s)\) 的理想范数等于元素范数 \((1+s)(1-s)=6\)。因为理想范数是加法指数，有包含关系的两个理想的范数相等，就说明两个理想相等。因此 \((1+s)=\mathfrak p\mathfrak q\)。共轭固定 \(2\) 上方唯一的素理想 \(\mathfrak p\)，并交换 \(\mathfrak q\) 与 \(\overline{\mathfrak q}\)，所以 \((1-s)=\mathfrak p\overline{\mathfrak q}\)。将这两个理想相乘，也得到 \((6)=\mathfrak p^2\mathfrak q\overline{\mathfrak q}\)。
+
+	\ProseParagraphBreak
+
+	设 \(L/K\) 为数域扩张，\(\mathfrak p\) 为 \(\mathcal O_K\) 的非零素理想。每个整除 \(\mathfrak p\mathcal O_L\) 的素理想 \(\mathfrak P\) 都给出两个整数。分歧指数 \(e_{\mathfrak P}\) 是它在乘积中的指数，剩余次数 \(f_{\mathfrak P}\) 是相应剩余域的扩张次数。各项 \(e_{\mathfrak P}f_{\mathfrak P}\) 之和为 \([L:K]\)。在 Galois 扩张中，各个 \(\mathfrak P\) 互为共轭。固定其中一个 \(\mathfrak P\) 后，分解群在剩余域上的作用以惯性群为核。在无分歧处，取 \(\lvert\mathcal O_K/\mathfrak p\rvert\) 次幂的算术 Frobenius 有唯一的提升。若只指定下方的 \(\mathfrak p\)，则得到 Galois 群中的一个共轭类。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:crt-with-a-double-point}
+	设 \(R=\mathbb F_3[T]/((T-1)^2(T+1))\)。写出两个因子对应的正交幂等元，并求映射 \(x\mapsto x^3\) 的像和核。
+\end{exercise}
+\begin{solution}
+	在 \(\mathbb F_3\) 中 \(1\ne-1\)。令 \(\varepsilon=T-1\bmod (T-1)^2\)，由\cref{n1:thm:ring-ideal-crt}得到
+	\[
+		R\simeq \mathbb F_3[\varepsilon]/(\varepsilon^2)\times\mathbb F_3 .
+	\]
+	多项式 \((T-1)^2\) 模第一个因子为零，在 \(T=-1\) 处取值 \(4=1\)。所以它的类 \(e\) 对应于 \((0,1)\)，而 \(1-e\) 对应于 \((1,0)\)，两者平方等于自身且乘积为零。对 \(a,b,c\in\mathbb F_3\)，三次幂将 \((a+b\varepsilon,c)\) 送到 \((a,c)\)，因为特征为 \(3\) 且 \(\varepsilon^2=0\)。像是这两个常数分量构成的 \(\mathbb F_3\times\mathbb F_3\)，核是 \(\{(b\varepsilon,0):b\in\mathbb F_3\}\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:local-matrix-cokernel}
+	设 \(F:\mathbb Z^2\to\mathbb Z^2\) 的矩阵为 \(\left(\begin{smallmatrix}2&1\\0&3\end{smallmatrix}\right)\)。对每个素数 \(p\)，求将 \(F\) 局部化到 \(\mathbb Z_{(p)}\) 后的核与余核。在 \(p=2\) 处，再把矩阵模 \(2\)，所得线性映射的核是什么？
+\end{exercise}
+\begin{solution}
+	原矩阵行列式为 \(6\)，故在 \(\mathbb Q\) 上可逆，在 \(\mathbb Z^2\) 上的核为零。在余核中，标准基的像满足 \(2e_1=0,\ e_1+3e_2=0\)，因此余核由 \(e_2\) 生成，且 \(6e_2=0\)。将 \(e_1=-3e_2\) 代入 \(xe_1+ye_2\)，得到 \((y-3x)e_2\)。正是这个系数给出映射 \((x,y)\mapsto y-3x\bmod6\)，它消去矩阵的两列，并把 \(e_2\) 送到 \(1\)，故余核恰为 \(\mathbb Z/6\mathbb Z\)。
+
+	由\cref{n1:prop:localization-exact}，局部化后的核仍为零，余核为 \(\mathbb Z_{(p)}/6\mathbb Z_{(p)}\)。若 \(p\ne2,3\)，它为零。若 \(p=2\) 或 \(3\)，因为 \(6/p\) 可逆，它同构于 \(\mathbb F_p\)。模 \(2\) 后，矩阵两列则是 \((0,0)^{\mathsf T}\) 和 \((1,1)^{\mathsf T}\)，所以核是由 \((1,0)^{\mathsf T}\) 生成的一维子空间。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:nakayama-two-generators}
+	设 \(k\) 为域，\(R=k[X,Y]_{(X,Y)}\)，\(\mathfrak m=(X,Y)R\)。求 \(\mathfrak m/\mathfrak m^2\) 的 \(k\)-维数，证明极大理想 \(\mathfrak m\) 恰需两个生成元，并判断 \(R\) 能否是离散赋值环。
+\end{exercise}
+\begin{solution}
+	剩余域 \(R/\mathfrak m\) 是 \(k\)，而 \(X,Y\) 的类张成 \(\mathfrak m/\mathfrak m^2\)。若 \(aX+bY\in\mathfrak m^2\)，其中 \(a,b\in k\)，清分母可得某个常数项非零的多项式 \(h\)，使 \(h(aX+bY)\in(X,Y)^2\subset k[X,Y]\)。比较一次齐次项，得到 \(h(0,0)(aX+bY)=0\)，故 \(a=b=0\)。因此维数为 \(2\)。任意一组理想生成元的像都须张成这个二维空间，至少需要两个，而 \(X,Y\) 已经生成 \(\mathfrak m\)。离散赋值环的极大理想由一个统一化元生成，故 \(R\) 不是离散赋值环。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cusp-noninvertible}
+	设 \(k\) 为域，\(A=k[t^2,t^3]\subset k[t]\)，\(R=A_{(t^2,t^3)}\)，\(\mathfrak m=(t^2,t^3)R\)。证明 \(t\) 在 \(R\) 的分式域中且在 \(R\) 上整，但 \(t\notin R\)。再从等式 \(\mathfrak m^2=t^2\mathfrak m\) 推出 \(\mathfrak m\) 不可逆。
+\end{exercise}
+\begin{solution}
+	有 \(t=t^3/t^2\)，且 \(t\) 满足 \(Z^2-t^2=0\)。若 \(t=f/g\) 属于 \(R\)，可取 \(f,g\in A\) 且 \(g(0)\ne0\)。等式 \(tg=f\) 左边的一次项系数为 \(g(0)\)，右边没有一次项，矛盾。再算 \(\mathfrak m^2=(t^4,t^5,t^6)R=(t^4,t^5)R=t^2\mathfrak m\)，其中 \(t^6=t^2t^4\)。若 \(\mathfrak m\) 可逆，消去一个 \(\mathfrak m\) 得 \(\mathfrak m=t^2R\)。这将推出 \(t^3/t^2\in R\)，与刚才的结论矛盾。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:sum-intersection-fractional}
+	在 \(A=\mathbb Z[\sqrt{-5}]\) 中，取 \(\mathfrak p=(2,1+\sqrt{-5})\)、\(\mathfrak q=(3,1+\sqrt{-5})\)。设 \(I=\mathfrak p^3\mathfrak q^{-1}\)、\(J=\mathfrak p\mathfrak q^2\)。求 \(I+J\)、\(I\cap J\) 及其绝对范数，并比较 \(I,J\) 的包含关系。
+\end{exercise}
+\begin{solution}
+	在每个非零素理想处，\(I,J\) 局部化后都是局部环极大理想的整数次幂。指数越大，理想越小，因此相加取两个指数的较小者，求交取较大者。在 \(\mathfrak p\) 处比较 \(3,1\)，在 \(\mathfrak q\) 处比较 \(-1,2\)，其余各处的指数都是零。将各处的结果相乘，得到
+	\[
+		I+J=\mathfrak p\mathfrak q^{-1},\qquad I\cap J=\mathfrak p^3\mathfrak q^2 .
+	\]
+	所给两个素理想的剩余域分别为 \(\mathbb F_2,\mathbb F_3\)，所以两式右边的范数分别为 \(2/3\) 和 \(2^3\cdot3^2=72\)。在 \(\mathfrak p\) 处 \(I\) 的指数更大，在 \(\mathfrak q\) 处 \(J\) 的指数更大，故两者互不包含。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:two-generators-dedekind}
+	设 \(I\) 是 Dedekind 整环 \(A\) 的非零整理想，\(0\ne a\in I\)。证明可以选取 \(b\in I\)，使 \(I=(a,b)\)。
+\end{exercise}
+\begin{solution}
+	由 \((a)\subseteq I\)，在所有非零素理想处，\((a)\) 的指数都至少为 \(I\) 的指数。由\cref{n1:thm:dedekind-ideal-factorization}，严格大于的素理想只构成一个有限集 \(S\)。若 \(S\) 为空，则 \(I=(a)\)，取 \(b=0\) 即可。对每个 \(\mathfrak p\in S\)，因 \(I\) 可逆而 \(\mathfrak p\ne A\)，有 \(\mathfrak pI\subsetneq I\)。选 \(b_{\mathfrak p}\in I\setminus\mathfrak pI\)。不同的 \(\mathfrak p\) 两两互素，由中国剩余定理，存在 \(c_{\mathfrak p}\in A\)，满足 \(c_{\mathfrak p}\equiv1\pmod{\mathfrak p}\)，且对每个 \(\mathfrak q\in S\setminus\{\mathfrak p\}\) 都有 \(c_{\mathfrak p}\equiv0\pmod{\mathfrak q}\)。令 \(b=\sum_{\mathfrak p\in S}c_{\mathfrak p}b_{\mathfrak p}\)，则 \(b\in I\)。固定 \(\mathfrak p\in S\)，其余项的系数都属于 \(\mathfrak p\)，故模 \(\mathfrak pI\) 为零。剩下的一项与 \(b_{\mathfrak p}\) 之差是 \((c_{\mathfrak p}-1)b_{\mathfrak p}\)，也属于 \(\mathfrak pI\)。所以 \(b\equiv b_{\mathfrak p}\pmod{\mathfrak pI}\)，特别地 \(b\notin\mathfrak pI\)。
+
+	对于 \(\mathfrak p\in S\)，理想 \(\mathfrak pI\) 与 \(I\) 的指数只在 \(\mathfrak p\) 处相差 \(1\)。因此 \(b\in I\setminus\mathfrak pI\) 恰使 \((b)\) 在这里与 \(I\) 的指数相等。对于 \(S\) 以外的素理想，\((a)\) 已具有 \(I\) 的指数。逐处取两个指数的较小值，得到 \((a)+(b)=I\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:index-prime-split-seventeen}
+	取 \(K=\mathbb Q(\sqrt{17})\)。若直接将 \(X^2-17\) 模 \(2\)，会得到怎样的因式分解？用 \(K\) 的整基求 \(2\mathcal O_K\) 的实际分解，并解释两者差异。
+\end{exercise}
+\begin{solution}
+	\(X^2-17\equiv(X-1)^2\pmod2\)。由\cref{n1:thm:quadratic-integers}，令 \(\omega=(1+\sqrt{17})/2\)，则 \(\mathcal O_K=\mathbb Z[\omega]\)，而 \(\sqrt{17}=2\omega-1\) 给出 \([\mathcal O_K:\mathbb Z[\sqrt{17}]]=2\)。因此用 \(\sqrt{17}\) 作生成元，在 \(2\) 处没有满足\cref{n1:thm:dedekind-kummer}的指标条件。对整数环的生成元，关系式为 \(\omega^2-\omega-4=0\)，模 \(2\) 分成互异的 \(X\) 和 \(X-1\)。故
+	\[
+		2\mathcal O_K=(2,\omega)(2,\omega-1).
+	\]
+	两因子的剩余域都为 \(\mathbb F_2\)，分歧指数均为 \(1\)。原先看到的重根来自所取的子序。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-primes-two-fiftynine}
+	设 \(\alpha^3-\alpha-1=0\)，\(K=\mathbb Q(\alpha)\)。求 \(2\) 和 \(59\) 在 \(K\) 中的素理想分解、各剩余次数及理想范数。
+\end{exercise}
+\begin{solution}
+	由\cref{n1:exm:cubic-disc-minus23}，\(\mathcal O_K=\mathbb Z[\alpha]\)，可在两处使用\cref{n1:thm:dedekind-kummer}。模 \(2\) 的三次式 \(X^3+X+1\) 在 \(0,1\) 处的值都是 \(1\)，因而不可约。故 \(2\mathcal O_K\) 本身为素理想，剩余次数为 \(3\)，范数为 \(2^3=8\)。
+
+	模 \(59\) 时，\(4^3-4-1=59\)，先除以 \(X-4\) 得到二次因子 \(X^2+4X+15\)。配方后只需解 \((X+2)^2\equiv-11\pmod{59}\)。因 \(59\equiv3\pmod4\)，按\subsecref{n1:subsec:0301:05}可试算 \((-11)^{15}\)。逐次平方，得 \((-11)^2,(-11)^4,(-11)^8\) 模 \(59\) 的余数为 \(3,9,22\)，所以 \((-11)^{15}\equiv22\cdot9\cdot3\cdot(-11)\equiv15\pmod{59}\)。核验得 \(15^2+11=4\cdot59\)。故 \(X\equiv-2\pm15\pmod{59}\)，即两个根为 \(13,-17\)。因此
+	\[
+		59\mathcal O_K=(59,\alpha-4)(59,\alpha-13)(59,\alpha+17).
+	\]
+	三个根互异，各素理想的分歧指数和剩余次数均为 \(1\)，其范数均为 \(59\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:relative-splitting-gaussian}
+	设 \(K=\mathbb Q(i)\)、\(L=K(\sqrt2)\)，并取 \(\mathfrak p=3\mathbb Z[i]\)。求 \(\mathfrak p\mathcal O_L\) 的分解，分别给出各剩余域对 \(\mathbb F_3\) 和对 \(\mathbb Z[i]/\mathfrak p\) 的次数。
+\end{exercise}
+\begin{solution}
+	\(X^2+1\) 模 \(3\) 无根，故 \(\mathfrak p\) 是素理想，\(\mathbb Z[i]/\mathfrak p\) 有九个元素。\(\mathbb Q(i)\) 中的实数只有有理数，所以 \(\sqrt2\notin K\)，从而 \([L:K]=2\)。要在 \(\mathfrak p\) 处使用 \(\sqrt2\) 的方程，须检验 \(\mathbb Z[i][\sqrt2]\) 在该处给出了全部整数。
+
+	写 \(z=a+b\sqrt2\in\mathcal O_L\)，其中 \(a,b\in K\)。\(z\) 和 \(\sqrt2\,z\) 都是代数整数，其对 \(K\) 的迹是共轭整元之和，又属于 \(K\)，故都在 \(\mathbb Z[i]\) 中。这两个迹分别是 \(2a,4b\)。在 \(\mathfrak p\) 处 \(2,4\) 可逆，于是 \(a,b\in\mathbb Z[i]_{\mathfrak p}\)。将 \(\mathbb Z[i]\setminus\mathfrak p\) 中的元素都取逆，便有
+	\[
+		(\mathbb Z[i]\setminus\mathfrak p)^{-1}\mathcal O_L
+		\subseteq\mathbb Z[i]_{\mathfrak p}[\sqrt2].
+	\]
+	反过来，因为 \(\sqrt2\) 是代数整数，\(\mathbb Z[i][\sqrt2]\subseteq\mathcal O_L\)，局部化后就得到反向包含。故两环相等，可以使用\cref{n1:thm:dedekind-kummer}。
+
+	在剩余域中有 \(i^2=-1=2\)，故 \(X^2-2=(X-i)(X+i)\) 有两个不同的一次因子。于是
+	\[
+		\mathfrak p\mathcal O_L=(3,\sqrt2-i)(3,\sqrt2+i).
+	\]
+	两个素理想的分歧指数均为 \(1\)，其剩余域对 \(\mathbb Z[i]/\mathfrak p\) 的次数是 \(1\)，对 \(\mathbb F_3\) 的次数是 \(2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:frobenius-on-three-roots}
+	设 \(N\) 是 \(X^3-2\) 在 \(\mathbb Q\) 上的分裂域。证明 \(5,7\) 在 \(N\) 中均无分歧，并按在三根上的置换，求这两个素数的算术 Frobenius 共轭类。它们在 \(N\) 中各有多少个上方素理想？
+\end{exercise}
+\begin{solution}
+	由\cref{n1:exm:cuberoot-two-action}，\(G=\operatorname{Gal}(N/\mathbb Q)\) 在三个根上给出对称群 \(S_3\)。多项式判别式是 \(-108\)，故对 \(p=5,7\) 及任一上方素理想 \(\mathfrak P\)，三根模 \(\mathfrak P\) 后仍互异，否则根差平方的乘积会属于 \(\mathfrak P\)。惯性群的元素固定各根的剩余类。由于它置换三根且三个剩余类互异，它必逐根固定，因而固定 \(N\)。所以惯性群平凡，两处都无分歧。
+
+	由\subsecref{n1:subsec:0205:06}，每个模 \(p\) 的不可约因子的全部根恰好构成算术 Frobenius 的一条轨道，故轨道长度就是因子的次数。模 \(5\) 时，三次幂在 \(\mathbb F_5^\times\) 上是双射，因为 \(\gcd(3,4)=1\)。由 \(3^3\equiv2\pmod5\) 可知唯一的根是 \(3\)，另两根在二次扩域中互为共轭，故得到对换的共轭类。模 \(7\) 时，若 \(x\ne0\)，则 \((x^3)^2=x^6=1\)，所以立方只能取 \(0,1,-1\)。因此 \(X^3-2\) 无根，三次式不可约，故得到三循环的共轭类。由\cref{n1:thm:decomposition-inertia}，无分歧时分解群由 Frobenius 生成。两处的分解群分别有 \(2,3\) 个元素，它们在 \(G\) 中的指数便是上方素理想个数，分别为 \(3,2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:trace-form-minus-seven}
+	取 \(K=\mathbb Q(\sqrt{-7})\)，\(\omega=(1+\sqrt{-7})/2\)。在整基 \(1,\omega\) 上写出迹配对矩阵，并分别求出它模 \(2\) 和模 \(7\) 后的核。在有非零核的情形下，把核向量解释为剩余代数中的幂零元。
+\end{exercise}
+\begin{solution}
+	\(\omega^2=\omega-2\)，\(\operatorname{Tr}(\omega)=1\)，所以 \(\operatorname{Tr}(\omega^2)=1-4=-3\)。由\cref{n1:thm:quadratic-integers}，所给两元是整基，迹矩阵为 \(\left(\begin{smallmatrix}2&1\\1&-3\end{smallmatrix}\right)\)，行列式是 \(-7\)。模 \(2\) 后矩阵可逆，核为零，尽管 \(\operatorname{Tr}(1)\) 的像为零。模 \(7\) 后矩阵的秩为 \(1\)，其核由 \((1,-2)^{\mathsf T}\) 生成。在 \(\mathcal O_K/7\mathcal O_K\) 中，对应的元素 \(1-2\omega\) 非零，它的平方等于 \(-7\) 的像，故为零。从多项式也可看出这个幂零元的来源。事实上，\(X^2-X+2\equiv(X-4)^2\pmod7\)，所以 \(7\) 在 \(K\) 中分歧。
+\end{solution}

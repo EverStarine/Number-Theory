@@ -1,0 +1,117 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 26.4 Taylor–Wiles 辅助素数
+
+\section{Taylor--Wiles 辅助素数}
+\label{n3:sec:2604}
+
+原问题在好素数处要求提升不分歧。若选出一个好素数并放宽该处的条件，一阶提升便多出一个可改变惯性作用的方向。对偶条件随之变严，因为原来只须与不分歧方向正交，现在还要与新增的惯性方向正交。我们要选出能检测给定对偶 Selmer 类的素数，并算清在这些位置允许了哪些新的惯性作用。
+
+\subsection{辅助素数的 Frobenius 条件}
+\label{n3:subsec:2604:01}
+
+以下取奇素数 \(p\)。设 \(\mathcal O\) 是一个 \(p\) 进数域的整数环，剩余域为 \(k\)，\(\bar\rho:G_{\mathbb Q}\to\operatorname{GL}_2(k)\) 是连续的剩余表示。取有限位置集合 \(S\)，使它包含无穷位、\(p\) 及 \(\bar\rho\) 的一切分歧素数，在 \(S\) 外原来要求提升不分歧。给定整数 \(n\ge1\)，若 \(q\notin S\)、\(q\equiv1\bmod p^n\)，且 \(\bar\rho(F_q)\) 在 \(k\) 中有两个不同特征值，就称 \(q\) 为第 \(n\) 层的\term[TaylorWilesfuzhusushu]{Taylor--Wiles 辅助素数}[Taylor--Wiles prime]。这里 \(F_q\) 是不分歧商中的算术 Frobenius；为后面辨认群环的作用，还要选定其中一个特征值。\footnote{理查德·劳伦斯·泰勒（Richard Lawrence Taylor，1962 年生）与安德鲁·约翰·怀尔斯（Andrew John Wiles，1953 年生）利用辅助层级证明了最小形变问题的环同构。}
+% 人物资料：https://virtualmath1.stanford.edu/~rltaylor/cv6.pdf 及 https://abelprize.no/abel-prize-laureates/2016
+
+固定行列式时令 \(M=\operatorname{ad}^0\bar\rho\)，即带共轭作用的无迹矩阵空间。由于 \(p\ne2\)，迹配对 \((U,V)\mapsto\operatorname{tr}(UV)\) 在 \(M\) 上非退化，故其 Tate 对偶可写为 \(M(1)\)。取原问题的一个对偶 Selmer 类 \(z\)，以同一字母表示其连续余圈。它在 \(q\notin S\) 处不分歧，局部类由
+\[
+               z(F_q)\pmod{(F_q-1)M(1)}
+\]
+决定。这是因为在不分歧商上，余圈由它在 Frobenius 上的值决定，而余边界在 Frobenius 上正取遍 \((F_q-1)M(1)\)。
+
+\ProseParagraphBreak
+
+若能找到 \(\sigma\in G_{\mathbb Q}\) 固定全部 \(p^n\) 次单位根，且 \(\bar\rho(\sigma)\) 有两个不同的 \(k\)-特征值，又有 \(z(\sigma)\notin(\sigma-1)M(1)\)，那么 Chebotarev 密度定理给出无穷多个具有所需性质的 \(q\)。具体地，模 \(p^n\) 分圆特征、\(\bar\rho\) 以及 \(z\) 共同经过一个有限商：在记录前两项的像时添上 \(z(g)\)，按半直积的规则相乘，余圈公式恰好保证了所得映射是同态。这有限商中与 \(\sigma\) 共轭的 Frobenius 都固定 \(p^n\) 次单位根，故 \(q\equiv1\bmod p^n\)。换成 \(h\sigma h^{-1}\) 时，特征基相应换掉，且余圈公式给出 \(z(h\sigma h^{-1})=h z(\sigma)+(1-h\sigma h^{-1})z(h)\)。第二项在所取的商中为零，所以原来的非零商类仍非零。这样可在避开任意事先指定的有限素数集之后选 \(q\)。至于这样的 \(\sigma\) 是否存在，取决于剩余像及 \(z\) 的限制；下面在一个具体的形变问题中使用选取定理。
+
+\subsection{特征线上的惯性作用}
+\label{n3:subsec:2604:02}
+
+令 \(q\) 满足上述条件，给 \(\bar\rho(F_q)\) 的特征值排序为 \(\alpha,\beta\)。记 \(\Delta_q\) 为 \(\mathbb F_q^\times\) 的最大 \(p\) 幂阶商群。它是阶 \(p^{v_p(q-1)}\) 的循环群。我们在 \(q\) 处允许任意提升，仍固定行列式为在 \(q\) 处不分歧的特征 \(\delta\)。为何这整个局部条件只新添了一个惯性特征？
+
+\begin{proposition}\label{n3:prop:tw-inertia-eigenlines}
+ 设 \(A\) 是剩余域为 \(k\) 的 Artin 局部 \(\mathcal O\)-代数，\(\rho:G_{\mathbb Q_q}\to\operatorname{GL}_2(A)\) 是上述固定行列式的提升。则 \(\rho\) 的空间是两条稳定的秩一自由直和项之和，分别提升 \(\alpha,\beta\) 特征线。若第一条线上的特征是 \(\xi\)，则第二条线上的特征为 \(\delta\xi^{-1}\)，而 \(\xi\) 在惯性群上的限制经过 \(\Delta_q\)。
+\end{proposition}
+\begin{proof}
+ 记 \(F\) 为 \(F_q\) 的一个提升。由 Hensel 引理，\(\rho(F)\) 的特征多项式有两个根 \(a,b\)，分别提升 \(\alpha,\beta\)，且 \(a-b\) 可逆。作用 \((\rho(F)-b)/(a-b)\) 及其余幂等元便得到两个直和项。它们在模极大理想后各有维数一，故在局部环上自由且秩一。只须证明惯性保持它们。
+
+ 记 \(\mathfrak m\) 为 \(A\) 的极大理想。剩余表示不分歧，所以惯性像属于有限 \(p\)-群 \(1+M_2(\mathfrak m)\)。野惯性是 pro-\(q\) 群，因而作用平凡；驯惯性中也只有 pro-\(p\) 部分可能有像。设 \(\tau\) 为这部分的一个生成元，写 \(\rho(\tau)=1+U\)。驯商的关系给出
+ \[
+            \rho(F)(1+U)\rho(F)^{-1}=(1+U)^q .
+ \]
+ 在上面的特征基下记 \(U\) 的两个非对角元为 \(v,w\)，令 \(J=(v,w)\)。由于 \(U\) 的所有元都属于 \(\mathfrak m\)，对 \(j\ge2\)，\(U^j\) 的每个非对角元属于 \(\mathfrak m J\)：每个乘积至少使用一个非对角元，并至少还有一个属于 \(\mathfrak m\) 的因子。比较关系两端的非对角元可得
+ \[
+            (a/b-q)v\in\mathfrak mJ,\qquad
+            (b/a-q)w\in\mathfrak mJ .
+ \]
+ 两个系数模 \(\mathfrak m\) 分别为 \(\alpha/\beta-1,\beta/\alpha-1\)，故都可逆。于是 \(J=\mathfrak mJ\)，由 Nakayama 引理 \(J=0\)。所以 \(\rho(\tau)\) 对角，两条线都由整个分解群保持。对第一条线，驯商关系成为 \(\xi(\tau)^{q-1}=1\)。经 \(q\) 次分圆扩张的惯性商，驯惯性最大的阶整除 \(q-1\) 的 \(p\) 幂商正是 \(\Delta_q\)。另一条线的特征由行列式求得。
+\end{proof}
+
+对完备 Noether 局部系数环，可在各 Artin 商上用同一幂等投影并取极限。上述计算也说明为何要用不同的剩余特征值。如果 \(\bar\rho(F_q)\) 是标量，模 \(\mathfrak m\) 后两个系数都为零，惯性未必保持事先指定的线。例如在 \(k[\varepsilon]/(\varepsilon^2)\) 上，让 \(F\) 作用为单位矩阵，\(\tau\) 作用为 \(1+\varepsilon E_{12}\)，其中 \(E_{12}\) 仅在第一行第二列有一个一。因 \(q\equiv1\bmod p\)，驯商关系仍然成立，第二条坐标线却已不能保持。
+
+\subsection{对偶 Selmer 类的局部化}
+\label{n3:subsec:2604:03}
+
+在上述特征基下，\(F_q\) 共轭作用于 \(M\) 时，对角线 \(k\operatorname{diag}(1,-1)\) 上的特征值为一，两个非对角方向上的特征值分别为 \(\alpha/\beta,\beta/\alpha\)。后两个特征值都异于一。又因 \(q\equiv1\bmod p\)，扭曲 \(M(1)\) 在此处有同样的作用。因此
+\[
+     H^1_{\mathrm{unr}}(\mathbb Q_q,M(1))
+            = M(1)/(F_q-1)M(1)
+\]
+是一维的，取矩阵的第一个对角元即可读出这个商上的坐标。原来不分歧的切条件 \(H^1_{\mathrm{unr}}(\mathbb Q_q,M)\) 也是一维。允许分歧以后，由\cref{n3:prop:tw-inertia-eigenlines}，一阶提升除了改变第一条线的 Frobenius 值，还可独立地把其惯性生成元的值改为 \(1+\varepsilon s\)，\(s\in k\)。第二条线上用行列式特征除以第一条线的特征，因此第一条线的惯性值一经选定，第二条线就取其逆。故现在全部局部切空间为二维。这也可直接由算术 Frobenius 与驯惯性的关系验算。
+
+\begin{example}\label{n3:exm:tw-five-local-tangent}
+ 取 \(p=5\)、\(q=101\)、\(k=\mathbb F_5\)。在 \(\mathbb Q_{101}\) 上取不分歧的剩余表示，令 \(F_{101}\) 作用为 \(\operatorname{diag}(2,3)\)。行列式为一，取其常值提升。这里 \(q-1=100\)，\(\Delta_q\) 的阶为 \(25\)。第一条特征线上，Frobenius 可取 \(2(1+\varepsilon u)\)，惯性生成元可取 \(1+\varepsilon v\)；第二条线上的两个值由取逆得到。在双数环中，\((1+\varepsilon v)^{25}=1\)，所以 \(u,v\) 可以分别在 \(k\) 中任取。不分歧条件只保留 \(v=0\)。对不分歧的对偶类，若其在 Frobenius 上的矩阵有对角元 \(s,-s\)，则 \(s\ne0\) 恰好表示局部类非零。这项计算只用到了给定的局部表示。
+\end{example}
+
+现在对一个二维绝对不可约剩余表示规定最小形变条件。设其行列式是模 \(p\) 分圆特征，在 \(p\) 处有限平坦，且其他每个有限处的惯性像的阶整除 \(p\)。固定提升的行列式为 \(p\) 进分圆特征。在 \(p\) 处要求提升的每个有限离散商来自 \(\mathbb Z_p\) 上的有限平坦群概形；在 \(v\ne p\) 处保持原有的不分歧条件，若原来已分歧，则要求提升在惯性上可化为对角元均为一的上三角表示。这是\cite[第~2.7~节]{DarmonDiamondTaylor1995Fermat}中 \(p\) 处取有限平坦条件的最小问题。
+
+\ProseParagraphBreak
+
+例如，对一条在 \(\mathbb Q\) 上处处半稳定并在 \(p\) 处有好约化的椭圆曲线，若 \(E[p]\) 的表示绝对不可约，就可在此处用它作剩余表示。在 \(p\) 处，它由光滑椭圆整模型的乘 \(p\) 核给出；其他有限处若有乘法约化，由 Tate 一致化可得上幺单的剩余惯性作用。
+
+\ProseParagraphBreak
+
+记这组最小切条件为 \(\mathcal L\)，写
+\[
+        D=H^1_{\mathcal L^\perp}(\mathbb Q,M(1)),\qquad r=\dim_k D .
+\]
+
+\begin{theorem}[Taylor--Wiles 辅助素数]\label{n3:thm:tw-auxiliary-primes}
+ 在上述最小问题中，设 \(\bar\rho\) 限制到
+ \(G_{\mathbb Q(\sqrt{(-1)^{(p-1)/2}p})}\) 后仍绝对不可约。必要时先作有限系数扩张。则对每个 \(n\ge1\)，可以在 \(S\) 外选出 \(r\) 个第 \(n\) 层的辅助素数，组成集合 \(Q_n\)，使局部化映射
+ \[
+       D \longrightarrow
+       \bigoplus_{q\in Q_n}H^1_{\mathrm{unr}}(\mathbb Q_q,M(1))
+ \]
+ 为同构。在这些素数处允许所有固定行列式的提升，并在其余各处保持原来的条件，所得问题的对偶 Selmer 群为零。
+\end{theorem}
+
+所用的存在性结果是\cite[定理~2.49~及其证明]{DarmonDiamondTaylor1995Fermat}。其中关于剩余像的论证表明，对 \(D\) 的每个非零类，都有本节开头所需的 \(\sigma\)。选定的二次域是 \(\mathbb Q(\zeta_p)\) 的唯一二次子域；限制绝对不可约的假设用在这一步。随后由 Chebotarev 定理选素数。若 \(D\ne0\)，先对其一个非零类选 \(q_1\)。对 \(q_1\) 的局部化在一维目标空间中有非零像，核的维数为 \(r-1\)。若核非零，再对核中的非零类选一个新的 \(q_2\)。反复进行，恰好 \(r\) 步后核为零。右端各项均为一维，故所得单射也是满射。若 \(r=0\)，取空集即可。
+
+\ProseParagraphBreak
+
+最后验证对偶群的消失。在新选的 \(q\in Q_n\) 处，原问题及其对偶的不分歧条件互为正交补：两个不分歧类的杯积从不分歧商 \(\widehat{{}\mathbb Z}\) 膨胀而来，该商的 \(p\) 上同调维数为一，故这个杯积为零。两边的不分歧子空间各一维，局部一次上同调各二维，完美配对就给出这一结论。这是不分歧正交关系在此处的具体情形，见\cite[定理~2.17(e)]{DarmonDiamondTaylor1995Fermat}。现在在 \(q\in Q_n\) 允许全部局部切向量，局部 Tate 配对的非退化性使其正交补变成零。因此新对偶类在每个 \(q\in Q_n\) 都须局部为零，特别仍不分歧；其他各处的条件如旧。于是新的对偶 Selmer 群正是定理所列局部化映射的核。对这一最小问题，\cite[推论~2.43、引理~2.46]{DarmonDiamondTaylor1995Fermat}进一步给出加上 \(Q_n\) 后的通用形变环可由至多 \(r\) 个元素在 \(\mathcal O\) 上拓扑生成。这里每个新素数贡献一维，来自上面算出的局部切空间比不分歧子空间多出的惯性方向。
+
+\subsection{辅助层的群环}
+\label{n3:subsec:2604:04}
+
+对一个已选的有限集合 \(Q=Q_n\)，写 \(R_Q\) 为允许在 \(Q\) 分歧的通用形变环，\(R_\varnothing\) 为原最小环。取 \(\Delta_Q=\prod_{q\in Q}\Delta_q\)，并记 \(\mathfrak a_Q\) 为群环 \(\mathcal O[\Delta_Q]\) 的\term[zengguanglixiang]{增广理想}[augmentation ideal]，即把每个群元素送到一的环同态的核。在第 \(q\) 处选第一条特征线后，通用表示给出它的惯性特征 \(\xi_q|_{I_q}\)。经前面选定的分圆商把它看作 \(\Delta_q\) 的特征。为了与模曲线的菱形算子用同一约定，令群环元素按这个特征的 \(-2\) 次幂映入 \(R_Q\)，见\cite[引理~2.44~后]{DarmonDiamondTaylor1995Fermat}。因 \(p\) 为奇数，取 \(-2\) 次幂在有限 \(p\) 群 \(\Delta_q\) 上是自同构。故把 \(\mathfrak a_Q\) 置零恰好要求每个 \(\xi_q|_{I_q}\) 都平凡。第二条线上惯性也随之平凡，所以这个商恰好表示原来的最小形变函子。由通用性，
+\[
+                     R_Q/\mathfrak a_QR_Q\simeq R_\varnothing .
+\]
+
+模形式一侧，相应的辅助层在每个 \(q\) 处记录循环子群生成元的 \(p\) 幂阶菱形作用：从 \(\Gamma_0(q)\) 到 \(\Gamma_1(q)\)，对生成元乘以 \(\mathbb F_q^\times\) 中的单位，取中间商便留下 \(\Delta_q\)。局部化时采用与选定的剩余根及菱形算子相配的极大理想。具体仍用上面的二维半稳定最小问题，再假设 \(\bar\rho\) 是模的，即来自一个权二本征形式，并取足够大的系数域。在\cite[第~3.3~节、定理~3.31、推论~3.32]{DarmonDiamondTaylor1995Fermat}的构造中，\(R_Q\) 满射到的 Hecke 代数 \(T_Q\) 本身就是一个非零有限自由 \(\mathcal O[\Delta_Q]\)-模，而且
+\[
+                  T_Q/\mathfrak a_QT_Q
+                       \simeq T_\varnothing .
+\]
+这里的自由性需要辅助层模形式的控制定理。取商之后，任一组群环基的像都是 \(T_\varnothing\) 的 \(\mathcal O\)-基，所以各个 \(T_Q\) 的群环秩相同。
+
+\ProseParagraphBreak
+
+要同时使用不同 \(n\) 的信息，可将各个 \(Q_n\) 的 \(r\) 个素数编号。选取各 \(\Delta_q\) 的生成元，写作 \(1+Y_i\)，便有
+\[
+ \mathcal O[\Delta_{Q_n}]
+  \simeq
+ \mathcal O[[Y_1,\ldots,Y_r]]
+       \big/\big((1+Y_i)^{p^{v_p(q_i-1)}}-1:1\le i\le r\big).
+\]
+这个表示可由每个循环因子的群环得到：群元的阶给出所列首一多项式，余类 \(1,(1+Y_i),\ldots,(1+Y_i)^{|\Delta_{q_i}|-1}\) 构成基；多项式模极大理想化为 \(Y_i^{|\Delta_{q_i}|}\)，故完备化后仍是同一有限群环。由于 \(v_p(q_i-1)\ge n\)，还可统一取每个循环因子的阶 \(p^n\) 的商，再将环和模沿群环作同一基变换。这样各层都有同样多的变量，取增广商后也都回到同一个最小问题。不过各个 \(Q_n\) 是分别选出的，并无包含关系；要在这些有限层资料中选出相容的截断，再取极限，这才是\hyperref[n3:sec:2605]{下一节}补丁构造所做的事。

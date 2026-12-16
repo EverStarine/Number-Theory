@@ -1,0 +1,120 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 6.2 凸体定理与小范数元
+% 纲要位置：数论计划纲要.md，第 358 行。
+
+\section{凸体定理与小范数元}
+\label{n1:sec:0602}
+
+给定平面上的一个区域，能否仅凭它的面积，判断其中一定有两个不同的点，其差的两个坐标都是整数？这两个点可以不在网格的顶点上。要找它们，可以先按整数方格切开这个区域。
+
+\ProseParagraphBreak
+
+设这个区域的面积大于 \(1\)。按半开的整数方格切开区域，再将每个方格内的一片平移到同一个单位方格内。平移保留各片的面积，而各片面积之和超过 \(1\)，所以至少有两片相交。交集中的一点来自原区域内分处两个方格的两个点。将两片移回原位时，这两个点相差一个非零的整数向量。本节先将这一计数推广到任意满格，再说明怎样使所得的差向量落在给定的凸集中。
+
+% 纲要位置：数论计划纲要.md，第 360 行。
+\subsection{基本域上的平移计数与 Blichfeldt 引理}
+\label{n1:subsec:0602:01}
+
+设 \(\Lambda\subset\mathbb R^n\) 为满格，\(P\) 为半开基本平行多面体。对可测集 \(E\subseteq\mathbb R^n\) 和 \(x\in P\)，记 \(m_E(x)\) 为陪集 \(x+\Lambda\) 中落在 \(E\) 内的点数，允许取无穷大。将 \(E\) 的各片分别移回 \(P\)，正好可以计算这个计数函数的积分。由此得到的体积判据称为\term[Blichfeldtyinli]{Blichfeldt 引理}[Blichfeldt's lemma]。\footnote{布利希费尔特（Hans Frederik Blichfeldt，1873--1945），生于丹麦，后在美国斯坦福大学任教，研究有限群与几何数论。}
+% 人物资料：https://www.nasonline.org/wp-content/uploads/2024/06/blichfeldt-hans-f.pdf
+
+\begin{lemma}[Blichfeldt]\label{n1:lem:blichfeldt}
+	设 \(\Lambda\) 是 \(\mathbb R^n\) 中的满格，\(E\subseteq\mathbb R^n\) 可测。若 \(\operatorname{vol}(E)>\operatorname{covol}(\Lambda)\)，则存在 \(x,y\in E\) 使 \(x-y\in\Lambda\setminus\{0\}\)。
+\end{lemma}
+\begin{proof}
+	记 \(\mathbf1_E\) 为 \(E\) 的示性函数。由于格可数，且各项非负，可先对有限多个格向量求和，再由单调收敛取极限。按平移 \(P+\lambda\) 分割全空间，得到
+	\[
+		\int_P m_E(u)\,\mathrm{d}u
+		=\sum_{\lambda\in\Lambda}\int_P\mathbf1_E(u+\lambda)\,\mathrm{d}u
+		=\sum_{\lambda\in\Lambda}\operatorname{vol}\bigl(E\cap(P+\lambda)\bigr)
+		=\operatorname{vol}(E).
+	\]
+	若每个陪集至多贡献一个点，左端至多为 \(\operatorname{vol}(P)=\operatorname{covol}(\Lambda)\)，与假设矛盾。故有同一陪集中的两个不同点属于 \(E\)，二者之差即为所求。
+\end{proof}
+
+取格 \(\mathbb Z^n\) 及其半开基本方块 \(E=[0,1)^n\)。它的体积恰为 \(1\)，每个陪集也恰好贡献一个点。这给出了引理中严格不等号的边界例子。
+
+% 纲要位置：数论计划纲要.md，第 361 行。
+\subsection{Minkowski 第一凸体定理}
+\label{n1:subsec:0602:02}
+
+在 \(\mathbb R^n\) 中，具有非空内部的紧凸集称为\term[tuti]{凸体}[convex body]。现在取一个关于原点对称的可测凸集 \(C\)，即 \(C=-C\)。若 \(x,y\) 来自缩小一半的集合 \(\tfrac12C\)，则 \(2x,-2y\) 都在 \(C\) 中。由凸性，它们的中点 \(x-y\) 也在 \(C\) 中。这样，只要证明缩小一半的集合里有两个不同的点相差一个格向量，就能在 \(C\) 中找到非零格点。这给出了\term[Minkowskidiyitutingli]{Minkowski 第一凸体定理}[Minkowski's first theorem]。
+
+\begin{theorem}[Minkowski 第一凸体定理]\label{n1:thm:minkowski-first}
+	设 \(\Lambda\) 是 \(\mathbb R^n\) 中的满格，\(n\ge1\)，\(C\subseteq\mathbb R^n\) 为关于原点对称的可测凸集。若
+	\[
+		\operatorname{vol}(C)>2^n\operatorname{covol}(\Lambda),
+	\]
+	则 \(C\) 含有 \(\Lambda\) 的非零向量。
+\end{theorem}
+\begin{proof}
+	取 \(E=\tfrac12 C\)。缩放后 \(\operatorname{vol}(E)=2^{-n}\operatorname{vol}(C)>\operatorname{covol}(\Lambda)\)。由\cref{n1:lem:blichfeldt}，可取 \(x,y\in E\) 使 \(x-y\) 是非零格向量。因 \(2x,-2y\in C\)，其中点 \(x-y\) 属于 \(C\)。
+\end{proof}
+
+开方块 \(C=(-1,1)^n\) 关于原点对称且凸，体积为 \(2^n\)，所含的整点只有原点。闭方块 \([-s,s]^n\) 在 \(0<s<1\) 时也只含原点，而体积随 \(s\) 趋于 \(1\) 可任意接近 \(2^n\)。这说明定理中的系数 \(2^n\) 已经最优。
+
+% 纲要位置：数论计划纲要.md，第 362 行。
+\subsection{临界体积与闭凸体的极限处理}
+\label{n1:subsec:0602:03}
+
+闭方块 \([-1,1]^n\) 在临界体积时含有非零整点，例如第一个坐标向量。对于有界闭凸集，可以先略微放大它，找到格点，再让放大倍数趋于 \(1\)。其中要用到有界区域只有有限多个格点。
+
+\begin{corollary}\label{n1:cor:minkowski-critical}
+	设 \(\Lambda\) 是 \(\mathbb R^n\) 中的满格，\(n\ge1\)，\(C\) 是关于原点对称的紧凸集。若 \(\operatorname{vol}(C)\ge2^n\operatorname{covol}(\Lambda)\)，则 \(C\cap(\Lambda\setminus\{0\})\ne\varnothing\)。
+\end{corollary}
+\begin{proof}
+	对每个正整数 \(j\)，取 \(C_j=(1+1/j)C\)。它的体积是原来的 \((1+1/j)^n\) 倍，严格大于 \(2^n\operatorname{covol}(\Lambda)\)。由\cref{n1:thm:minkowski-first}，每个 \(C_j\) 中都有一个非零格点 \(v_j\)。因为 \(C\) 关于原点对称且凸，\(0\in C\)，所以这些放大后的集合都在 \(2C\) 内。\(2C\) 有界，其中只有有限多个格点，因而某个非零格点 \(v\) 会在无穷多个 \(C_j\) 中出现。对这些 \(j\)，有 \(v/(1+1/j)\in C\)。让 \(j\) 沿这一子序列趋于无穷，这些点趋于 \(v\)。由于 \(C\) 闭，\(v\) 也在 \(C\) 中。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 363 行。
+\subsection{适合实复嵌入的凸体与范数优化}
+\label{n1:subsec:0602:04}
+
+在签名为 \((r_1,r_2)\) 的数域 \(K\) 中，元素 \(a\) 的范数的绝对值 \(\lvert\operatorname N_{K/\mathbb Q}(a)\rvert\) 是 \(n=r_1+2r_2\) 个非负实数的乘积，每个复坐标的绝对值在乘积中出现两次。为了用算术平均数估计这个乘积，取 \(t>0\)，在 \(V_K\) 中令
+\[
+	C_t\coloneqq\left\{(x,z):\sum_{i=1}^{r_1}|x_i|+2\sum_{j=1}^{r_2}|z_j|\le t\right\}.
+\]
+各绝对值的三角不等式说明 \(C_t\) 凸，且它是关于原点对称的紧集。对 \((x,z)\in C_t\) 用算术平均数与几何平均数不等式，得
+\[
+	\prod_i |x_i|\prod_j |z_j|^2\le(t/n)^n .
+\]
+在 \(C_t\) 中取各个绝对值都等于 \(t/n\) 即能取等，故这是给定 \(t\) 时该乘积的最大值。
+
+\begin{lemma}\label{n1:lem:weighted-body-volume}
+	设 \(r_1,r_2\) 是非负整数，\(n=r_1+2r_2\ge1\)，\(t>0\)。在 \(\mathbb R^{r_1}\times\mathbb C^{r_2}\) 中，令 \(C_t\) 为满足 \(\sum_i|x_i|+2\sum_j|z_j|\le t\) 的所有点 \((x,z)\) 构成的集合。按通常的实坐标乘积体积，有
+	\begin{equation}\label{n1:eq:weighted-body-volume}
+		\operatorname{vol}(C_t)=2^{r_1}(\pi/2)^{r_2}\,\frac{t^n}{n!}.
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	每个实坐标改用 \(u_i=|x_i|\)，两个符号贡献因子 \(2\)。每个复坐标用极坐标 \(z_j=\rho_j e^{i\theta_j}\)，再令 \(v_j=2\rho_j\)。对角度积分后，平面面积元变为 \(2\pi\rho_j\,\mathrm{d}\rho_j=(\pi/2)v_j\,\mathrm{d}v_j\)。合并这些因子，余下的积分是在非负区域 \(\sum_i u_i+\sum_j v_j\le t\) 上对 \(\prod_j v_j\) 积分。
+
+	要把积分中的因子 \(v_j\) 也写成体积，可以引入一个新变量 \(w_j\)，令 \(0\le w_j\le v_j\)。它的取值区间恰有长度 \(v_j\)。再令 \(s_j=v_j-w_j\)，则 \((s_j,w_j)\) 都非负，变换的行列式绝对值为 \(1\)，且 \(v_j=s_j+w_j\)。于是每个复坐标贡献了两个非负变量，连同 \(r_1\) 个 \(u_i\)，得到 \(n\) 个非负变量之和不超过 \(t\) 的单纯形。它在一维的体积是 \(t\)。固定其中一个变量 \(u\) 时，截面的 \(n-1\) 维体积按归纳为 \((t-u)^{n-1}/(n-1)!\)。从 \(u=0\) 到 \(t\) 积分，得到 \(t^n/n!\)。乘回实、复坐标的因子即得\eqref{n1:eq:weighted-body-volume}。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:minkowski-small-norm}
+	设 \(K\) 是 \(n\) 次数域，有 \(r_2\) 对共轭非实嵌入，域判别式为 \(d_K\)。对于 \(\mathcal O_K\) 的任一非零分式理想 \(I\)，存在 \(0\ne a\in I\) 使
+	\[
+		\bigl\lvert\operatorname N_{K/\mathbb Q}(a)\bigr\rvert
+		\le \left(\frac4\pi\right)^{r_2}\frac{n!}{n^n}\sqrt{|d_K|}\,\mathrm N I .
+	\]
+\end{theorem}
+\begin{proof}
+	令 \(\Lambda=\iota(I)\)。取唯一的 \(t>0\) 使 \(\operatorname{vol}(C_t)=2^n\operatorname{covol}(\Lambda)\)。由\eqref{n1:eq:weighted-body-volume}及\cref{n1:prop:ideal-covolume}，
+	\[
+		2^{r_1}(\pi/2)^{r_2}\frac{t^n}{n!}
+		=2^{n-r_2}\sqrt{|d_K|}\,\mathrm N I,\qquad
+		t^n=n!(4/\pi)^{r_2}\sqrt{|d_K|}\,\mathrm N I .
+	\]
+	由\cref{n1:cor:minkowski-critical}，有 \(0\ne a\in I\) 使 \(\iota(a)\in C_t\)。将上面的算术平均数与几何平均数不等式用于这个点，得 \(\lvert\operatorname N_{K/\mathbb Q}(a)\rvert\le t^n/n^n\)，即得结论。
+\end{proof}
+
+\begin{example}\label{n1:exm:minus-five-small-norm}
+	在 \(K=\mathbb Q(\sqrt{-5})\) 中，取\cref{n1:exm:minus-five-covolume}的 \(\mathfrak p=(2,1+\sqrt{-5})\)。因 \(\mathrm N\mathfrak p=2\)，上述定理保证 \(\mathfrak p\) 中有非零元素的范数至多为 \((4/\pi)\sqrt{20}<6\)。若 \(0\ne a=u+v\sqrt{-5}\in\mathfrak p\)，其中 \(u,v\in\mathbb Z\)，则 \((a)\subseteq\mathfrak p\)，故
+	\[
+		u^2+5v^2=\operatorname N_{K/\mathbb Q}(a)=[\mathcal O_K:\mathfrak p]\,[\mathfrak p:(a)]
+	\]
+	是偶数。左端在 \(v\ne0\) 时至少为 \(5\)，在 \(v=0\) 时是平方数，所以不可能等于 \(2\)。因此 \(\mathfrak p\) 中非零元素的最小范数为 \(4\)，取 \(a=2\) 就能达到。
+\end{example}
+
+关于半开基本域的体积判据、临界体积以及理想中的小范数元，亦可参看\cite[定理~4.17、4.19，命题~4.26、4.27]{Milne-ANT}。

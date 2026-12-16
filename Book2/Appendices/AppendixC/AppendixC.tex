@@ -1,0 +1,116 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2711 至 2721 行。
+
+\chapter{局部表示与自守转移}
+\label{n2:app:C}
+\BookChapterNumber{n2:app:C}
+
+\begin{chapterabstract}
+实群表示中出现了哪些旋转权，有限位置的表示中各层固定空间有多大？即使这些问题都有了答案，仍可能有不同构的表示。对 \(\mathrm{SL}_2(\mathbb R)\)，还可比较各权之间的升降算子。对有限位置的 \(\mathrm{GL}_2\)，还可比较固定空间上的双陪集算子。转向自守谱后，我们从模曲面尖点的常数项看出为何要截断，再用实旋转矩阵说明内窥转移怎样给轨道积分赋权。最后从二维参数求对称平方的局部因子，说明无复乘全纯新形式的对称幂何时给出尖点自守表示。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 在实圆模型中计算旋转权、升降算子与无穷小特征，并在射影直线上数出各主同余子群的固定向量维数。
+ \item 从一条有限射影直线推导 Iwahori 算子的二次关系，用单位群的特征分解解释 Bernstein 块与类型。
+ \item 从 Eisenstein 级数的常数项计算截断后的平方范数，辨认高秩截断中各抛物子群的贡献。
+ \item 区分一个实稳定类中的两个共轭类，计算它们在内窥转移中的权重，并从二维局部参数求对称平方因子。
+ \end{itemize}
+\end{learninggoals}
+
+取非 Archimedes 局部域上的两个无分歧主系列。它们限制到同一个极大紧子群 \(K\) 后同构，各有一条被 \(K\) 固定的直线。怎样才能分辨它们在全群上的作用？把一个双陪集分成有限个陪集 \(gK\)，对非零固定向量 \(v\) 的各个平移 \(\pi(g)v\) 求和，得到 \(v\) 的一个标量倍。这个标量可能因诱导特征在素元上的取值不同而改变。下面将看到一对这样的表示。
+
+\ProseParagraphBreak
+
+在实位置也可以提出类似的问题。知道每个旋转权的重数之后，能否进一步算出沿伸缩矩阵求导怎样把权 \(m\) 的向量分到权 \(m+2\) 和 \(m-2\) 上？下面先在圆上算出这些升降作用，再回到有限位置，研究怎样选取紧开子群及其表示来辨认一类表示。
+
+\ProseParagraphBreak
+
+ \secref{n2:sec:C01}、\secref{n2:sec:C02}、\secref{n2:sec:C03}从\chapref{n2:ch:28}的局部表示出发，用矩阵、圆上的微分和局部域的剩余类计数比较实位置和有限位置的表示。\secref{n2:sec:C04}、\secref{n2:sec:C05}、\secref{n2:sec:C06}先把双陪集算子组成 Hecke 代数，再说明选用哪个紧子群及其表示，可以认出一个 Bernstein 块。\secref{n2:sec:C07}用\chapref{n2:ch:31}中模曲面的谱展开说明为什么要截断。\secref{n2:sec:C08}用二阶矩阵比较实轨道，\hyperref[n2:sec:C09]{最后一节}用\chapref{n2:ch:32}的 Weil--Deligne 参数计算对称平方因子。
+
+\input{Appendices/AppendixC/SectionC01}
+\input{Appendices/AppendixC/SectionC02}
+\input{Appendices/AppendixC/SectionC03}
+\input{Appendices/AppendixC/SectionC04}
+\input{Appendices/AppendixC/SectionC05}
+\input{Appendices/AppendixC/SectionC06}
+\input{Appendices/AppendixC/SectionC07}
+\input{Appendices/AppendixC/SectionC08}
+\input{Appendices/AppendixC/SectionC09}
+
+\begin{chaptersummary}
+ 在 \(\mathrm{SL}_2(\mathbb R)\) 的圆模型中，Casimir 本征值决定无穷小特征。要辨认平凡模出现为子模还是商模，还须比较升降算子。在有限位置，类型判定不可约表示属于哪个 Bernstein 块，块内不同表示可以有不同的 Hecke 作用。对模曲面上的 \(E_t\)，固定 \(t\in\mathbb R\setminus\{0\}\) 时，常数项是 \(y^{1/2+it}+a_t y^{1/2-it}\)，其中 \(|a_t|=1\)。在 \(y>Y\) 处扣去常数项，所得函数的平方范数为 \(2\log Y+O_t(1)\)。对一对互逆的正则实旋转，两个轨道积分的和给出稳定轨道积分，向范数为一的内窥环面转移则要取两者之差，再乘转移因子。对 \(\mathbb Q\) 上权至少二的无复乘全纯新形式，每个正次对称幂都有尖点自守提升，其参数在所有位置都与局部计算相符。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:appc:finite-string}
+ 取整数 \(d\ge1\)，在\secref{n2:sec:C01}的圆模型中令 \(u=d\)，选与 \(d\) 同奇偶的权。证明从 \(e_d\) 出发生成的 \((\mathfrak g,K)\)-子模是不可约的，计算其维数，并将它具体实现为二元齐次多项式空间。
+\end{exercise}
+\begin{solution}
+ 由式~\eqref{n2:eq:appc:ladders}，\(X_+e_d=0\)，\(X_-e_{-d}=0\)。从 \(e_d\) 逐次施行 \(X_-\)，在权 \(m=d,d-2,\ldots,-d+2\) 处，系数 \((d+m)/2\) 都非零，故可走遍 \(d,d-2,\ldots,-d\)。沿相反方向，除顶端外 \(X_+\) 的系数也都非零。这 \(d+1\) 条权线之和对 \(h,X_+,X_-\) 和 \(K\) 都封闭。任一非零子模包含一个非零权分量。事实上，给定其中一个非零向量，用 \(h\) 的插值多项式作用在它上面，可以只保留所选的一个非零分量。再沿相邻权线升降，就得到整个空间。所以这个维数为 \(d+1\) 的子模不可约。
+
+ 写 \(z=x+iy,\ \bar z=x-iy\)。二元 \(d\) 次齐次多项式有基 \(z^{d-j}\bar z^j\)，其中 \(0\le j\le d\)，因为从 \(x,y\) 到 \(z,\bar z\) 的复线性换元可逆。在半径 \(r\)、角度 \(\phi\) 处，这个单项式等于 \(r^d e^{i(d-2j)\phi}=e_{d-2j}\)。按 \((x,y)\mapsto(x,y)g\) 作线性代换保持齐次次数，这就把刚才的子模实现为具体的多项式表示。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appc:conductor-character}
+ 在 \(F=\mathbb Q_5\) 上，取 \(\mathbb F_5^\times\) 的特征 \(\chi(2)=i\)，沿约化映射将它提升到 \(\mathbb Z_5^\times\)，并约定 \(\chi(5)=1\)。以 \(\chi\circ\det\) 扭曲 \(\mathrm{GL}_2(F)\) 的 Steinberg 表示。求扭曲后 \(K=\mathrm{GL}_2(\mathbb Z_5)\) 和 \(K(m)=1+5^mM_2(\mathbb Z_5)\)（\(m\ge1\)）的固定空间维数。
+\end{exercise}
+\begin{solution}
+ 对 \(m\ge1\)，矩阵 \(g\in K(m)\) 的行列式模五为一，故扭曲特征在 \(K(m)\) 上平凡。\cref{n2:prop:appc:steinberg-levels}给出该层的维数为 \(6\cdot5^{m-1}-1\)。对 \(K=K(0)\)，可以考察中心元 \(2I\)。它在射影直线上固定每个点，因此在 Steinberg 表示上作用为恒等。在扭曲后按 \(\chi(4)=i^2=-1\) 作用。若一个向量被 \(K\) 固定，它也必须等于自身的相反向量，故只能为零。所得维数在 \(m=0\) 时是零，在前两个正层是 \(5,29\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appc:flags}
+ 在有限射影平面 \(\mathbb P^2(\mathbb F_q)\) 中，一面旗是满足 \(P\in L\) 的点线对 \((P,L)\)。从一面旗出发，第一种走法保留直线而换一个点，第二种保留点而换一条直线。在旗的复函数上，令 \(T_i\) 对按第 \(i\) 种走法可达的旗求和。证明
+ \[
+ T_1T_2T_1=T_2T_1T_2,
+ \]
+ 并求从固定起点经左边三步可到达的不同终点数。
+\end{exercise}
+\begin{solution}
+ 设起点为 \((P,L)\)，终点为 \((R,M)\)。按 \(1\to2\to1\) 的次序走，所经两面旗必为 \((Q,L),(Q,M)\)，其中 \(M\ne L\)，故中间的点只能取 \(Q=L\cap M\)。两次换点要求 \(Q\ne P\) 且 \(Q\ne R\)，也就是 \(P\notin M,\ R\notin L\)。反过来，这两个条件成立时，\(L\cap M\) 确实给出唯一的走法。按 \(2\to1\to2\) 的次序走，中间两面旗为 \((P,D),(R,D)\)，直线必须是 \(D=PR\)。条件 \(R\notin L\) 保证 \(R\ne P\) 且 \(D\ne L\)，而 \(P\notin M\) 保证 \(D\ne M\)。反过来，若走得通，则 \(D\ne L\) 且 \(D\ne M\)，故这两个条件都成立。因此两个算子对每一对端点都有相同的矩阵系数，非零时该系数为一。
+
+ 平面上共有 \(q^2+q+1\) 个点，其中 \(q+1\) 个在 \(L\) 上，所以 \(R\) 有 \(q^2\) 种取法。过 \(R\) 的 \(q+1\) 条直线中恰有一条也经过 \(P\)。其余 \(q\) 条都可作 \(M\)。终点数为 \(q^3\)。这里的点数可由 \(\mathbb F_q^3\) 中的非零向量按非零标量分组求出，过一点的直线数则等于二维商空间中的一维子空间数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appc:block-extension}
+ 设 \(F\) 是非 Archimedes 局部域，选素元 \(\varpi\) 和 \(\mathcal O^\times\) 的平滑复特征 \(\omega\)。令单位 \(u\) 在 \(\mathbb C^2\) 上按 \(\omega(u)\) 作用，令 \(\varpi\) 的矩阵为
+ \(\left(\begin{smallmatrix}a&1\\0&a\end{smallmatrix}\right)\)，其中 \(a\in\mathbb C^\times\)。说明这确定了 \(F^\times\) 的平滑表示，求出它的非零真子表示，并判定它是否为两个特征的直和。
+\end{exercise}
+\begin{solution}
+ 每个 \(x\in F^\times\) 都能唯一写为 \(\varpi^n u\)。题中的矩阵可逆且与单位的标量作用可交换，故将两者的作用相乘便定义了群表示。\(\ker\omega\) 是开子群，并且固定全部向量，所以这个表示平滑。唯一可能的非零真子表示是一条对 \(\varpi\) 不变的直线，亦即它的本征线。减去 \(aI\) 后，矩阵把第二个基向量送到第一个、把第一个送到零，核只有第一条坐标线。因而子表示唯一。在它以及对应的一维商上，\(\varpi^nu\) 均按 \(a^n\omega(u)\) 作用。两者都在单位特征为 \(\omega\) 的块中。若此表示是两个特征的直和，就会有两条线性无关的不变直线，与刚才的唯一性矛盾。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appc:mixed-truncation}
+ 沿用\cref{n2:prop:appc:truncated-eisenstein}的记号，取两个非零实数 \(t,u\)，且 \(t\ne\pm u\)。证明当 \(Y\to\infty\) 时，截断内积
+ \(\langle\Lambda^Y E_t,\Lambda^Y E_u\rangle\) 有界。若对两个因子都取 \(t\)，哪个积分给出无界项？
+\end{exercise}
+\begin{solution}
+  固定 \(Y_0=2\)，取 \(Y\ge Y_0\)。改变截断高度只影响 \(Y_0<y\le Y\) 的条带。在这段上，较高的截断保留两个 Eisenstein 级数的常数项，较低的截断对两个因子都扣去常数项。两个级数的非零 Fourier 项各自的水平平均为零，所以它们同常数项的交叉积分为零。高度为 \(Y\) 和 \(Y_0\) 的内积之差就是
+ \[
+ \int_{Y_0}^Y c_t(y)\overline{c_u(y)}\,\frac{\mathrm dy}{y^2},
+ \qquad c_v(y)=y^{1/2+iv}+a_vy^{1/2-iv}.
+ \]
+ 展开后每一项都是常数乘以 \(\int_{Y_0}^Y y^{i\lambda}\mathrm dy/y\)，其中 \(\lambda\) 遍历 \(t-u,t+u,-t-u,-t+u\)。按假设四个频率都非零，积分为 \((Y^{i\lambda}-Y_0^{i\lambda})/(i\lambda)\)，其绝对值不超过 \(2/|\lambda|\)。初始内积有限，故所求内积对 \(Y\ge2\) 有界。若 \(u=t\)，两项的频率变为零，系数分别为 \(1,|a_t|^2=1\)。两项共贡献 \(2\log(Y/Y_0)\)，另两个频率为 \(\pm2t\)，其积分仍有界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appc:real-hyperbolic}
+ 设 \(b>2\)。证明 \(\mathrm{SL}_2(\mathbb R)\) 中迹为 \(b\) 的矩阵组成一个实共轭类。对照\cref{n2:prop:appc:elliptic-orbits}，解释为什么在实特征值情形可以消去换基行列式的符号。
+\end{exercise}
+\begin{solution}
+ 特征多项式 \(X^2-bX+1\) 有两个不同的正实根 \(\lambda,\lambda^{-1}\)，取 \(\lambda>1\)。按这个次序选择实本征向量 \(v,w\)，令 \(D=\det(v,w)\ne0\)。把 \(w\) 换成 \(D^{-1}w\) 后，新基的行列式为一，并且第二个向量仍是原来那条线上的本征向量。因此所有这些矩阵都在 \(\mathrm{SL}_2(\mathbb R)\) 中共轭于 \(\operatorname{diag}(\lambda,\lambda^{-1})\)。对椭圆元，\cref{n2:prop:appc:elliptic-orbits}中的第二个基向量由第一个通过复结构 \(J\) 确定。从 \(v\) 换到 \(av+b'Jv\) 会给有向面积乘上正数 \(a^2+(b')^2\)。这时两种取向才留下两个实共轭类。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:appc:symmetric-chain}
+ 设 \((r,N)\) 为\cref{n2:exm:appc:sym-special}中的二维参数。对任意整数 \(m\ge1\)，求它的 \(m\) 次对称幂的标准局部因子与 Artin 导子指数。若保持 \(r\) 而改取 \(N=0\)，再算一次。
+\end{optionalexercise}
+\begin{solution}
+ 令 \(v_j=e_1^{m-j}e_2^j\)，其中 \(0\le j\le m\)。将 \(e_2\) 换成 \(e_2+ue_1\) 后读出 \(u\) 的一次项，可见单值算子将 \(v_j\) 送到 \(jv_{j-1}\)（\(j=0\) 时为零）。系数域为复数，故核只有 \(v_0\) 张成的直线。惯性群在整个空间上作用平凡，几何 Frobenius 在 \(v_j\) 上的本征值是 \(z^mq_v^{j-m/2}\)。由\secref{n2:sec:3201}的局部因子和导子公式可得
+ \[
+ L(s,\operatorname{Sym}^m(r,N))
+    =(1-z^m q_v^{-m/2}q_v^{-s})^{-1},
+ \qquad a(\operatorname{Sym}^m(r,N))=(m+1)-1=m .
+ \]
+ 这里 Weil 表示本身无分歧，导子全部来自取单值核时减少的维数。若 \(N=0\)，所有 \(v_j\) 都在核内，故标准因子是
+ \(\prod_{j=0}^{m}(1-z^m q_v^{j-m/2}q_v^{-s})^{-1}\)，导子指数为零。
+\end{solution}

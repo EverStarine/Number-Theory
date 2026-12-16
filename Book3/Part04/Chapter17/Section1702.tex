@@ -1,0 +1,83 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 17.2 经典 Chabauty 定理
+
+\section{经典 Chabauty 定理}
+\label{n3:sec:1702}
+
+设 \(C/\mathbb Q\) 是有好约化素数 \(p\) 的光滑射影几何整曲线，亏格 \(g\ge1\)。先假设已知一个有理基点 \(b\)，记 \(J\) 为 \(C\) 的 Jacobi 簇。\hyperref[n3:sec:1701]{上一节}把从 \(b\) 到 \(P\) 的积分写成不变微分在 \([(P)-(b)]\) 的对数上的取值。要使积分在每个有理点处都为零，可以先把条件加在整个 \(J(\mathbb Q)\) 上。虽然这个群可能有无穷多个元素，挠点的对数都是零，其余点的对数都是有限多个对数的整数线性组合。因此，寻找所需微分的问题归结为在切空间中解有限个线性方程。
+
+\subsection{Jacobi 簇有理点群的闭包}
+\label{n3:subsec:1702:01}
+
+先考察 \(J\) 的点群，这一步无须用到基点。以 \(H\) 表示 \(J(\mathbb Q)\) 在 \(J(\mathbb Q_p)\) 中的拓扑闭包。由\cref{n3:thm:mordell-weil-abelian}，有理点群模掉挠子群后是有限秩的自由交换群。
+
+\begin{proposition}\label{n3:prop:chabauty-closure}
+ 从 \(J(\mathbb Q)\) 中选取 \(D_1,\ldots,D_r\)，使它们的像构成自由商群的一组基。把 \(J(\mathbb Q)\) 的所有对数在 \(\operatorname{Lie}(J_{\mathbb Q_p})\) 中张成的 \(\mathbb Q_p\)-子空间记为 \(V\)。则
+ \[
+        \log_J H=\sum_{i=1}^r\mathbb Z_p\log_J D_i,
+        \qquad
+        V=\sum_{i=1}^r\mathbb Q_p\log_J D_i.
+ \]
+ 闭包 \(H\) 在单位元附近的解析维数等于 \(\dim_{\mathbb Q_p}V\)，因而至多为 \(r\)。
+\end{proposition}
+\begin{proof}
+ 挠点的对数为零。由连续性，\(H\) 的对数都在 \(J(\mathbb Q)\) 的对数的闭包中。反过来，\(H\) 是紧群 \(J(\mathbb Q_p)\) 的闭子群，所以 \(\log_J H\) 是闭集。由于 \(\log_J D_1,\ldots,\log_J D_r\) 生成加法群 \(\log_J J(\mathbb Q)\)，\(\log_J H\) 就是 \(\sum_i\mathbb Z\log_J D_i\) 的闭包。另一方面，从紧集 \(\mathbb Z_p^r\) 到切空间的映射 \((a_i)\mapsto\sum_i a_i\log_J D_i\) 的像是闭集，且 \(\mathbb Z^r\) 在 \(\mathbb Z_p^r\) 中稠密。两个闭包相同，第一式成立，再取线性张成即得第二式。
+
+ 上述 \(\mathbb Z_p\)-模有限生成、无挠，在其张成的空间 \(V\) 中是满格。取\cref{n3:lem:good-jacobian-log}中对数为解析同构的小开子群 \(U\)。交群 \(H\cap U\) 在紧群 \(H\) 中指数有限，所以其对数在 \(\log_J H\) 中指数也有限，仍是 \(V\) 中的满格。满格在 \(V\) 中是开的。用对数作 \(U\) 上的局部坐标，\(H\) 在单位元附近遂有 \(\dim_{\mathbb Q_p}V\) 个解析参数。
+\end{proof}
+
+\subsection{闭包的余维数}
+\label{n3:subsec:1702:02}
+
+当 \(r<g\) 时，\(V\) 的余维数至少为 \(g-r>0\)。这个严格不等式比较的是有理点群的自由秩和曲线的亏格。若只知道一个有限指数子群的生成元，仍可由它们的对数确定 \(V\)。事实上，设 \(\Gamma\subset J(\mathbb Q)\) 的指数为 \(m\)，则对每个 \(D\in J(\mathbb Q)\) 都有 \(mD\in\Gamma\)，而在 \(\mathbb Q_p\) 中总能用 \(\log_J(mD)/m\) 恢复 \(\log_J(D)\)。即使 \(p\mid m\)，两个 \(\mathbb Q_p\)-张成空间仍然相等。反之，手中只有几个已知点、尚未证明它们张成有限指数子群时，它们的对数所张成的空间可能比 \(V\) 小。
+
+\subsection{湮灭微分}
+\label{n3:subsec:1702:03}
+
+在切空间的对偶中，满足 \(\eta|_V=0\) 的全体不变微分组成 \(V\) 的湮灭子空间，维数为 \(g-\dim V\)。用基点 \(b\in C(\mathbb Q)\) 所给的映射 \(j_b\) 拉回这些微分，所得的 \(j_b^*\eta\) 称为\term[yanmieweifen]{湮灭微分}[annihilating differential]。当 \(\dim V<g\) 时，可以选取非零的 \(\eta\)。由\hyperref[n3:sec:1701]{上一节}的同构，\(j_b^*\eta\) 也非零。
+
+\begin{example}\label{n3:ex:annihilator-two-coordinates}
+ 对亏格二曲线，假设已证 \(J(\mathbb Q)\) 的秩为一，且找到了一个无穷阶类 \(D\)。取两条线性无关的不变微分 \(\eta_1,\eta_2\)，记 \(u=\langle\eta_1,\log_J D\rangle,\ v=\langle\eta_2,\log_J D\rangle\)。因为对数的核只含挠点，\((u,v)\ne(0,0)\)。由秩条件，\(D\) 张成的子群指数有限，故 \(a\eta_1+b'\eta_2\) 湮灭所有有理点的对数，当且仅当 \(au+b'v=0\)。解这个一次方程，所得直线由 \(v\eta_1-u\eta_2\) 张成。若只知道 \(u,v\) 的有限位近似，还应证明至少一个坐标在现有精度下非零，才能据此把系数归一化。
+\end{example}
+
+\subsection{曲线上的积分零点}
+\label{n3:subsec:1702:04}
+
+固定 \(b\in C(\mathbb Q)\)，将 \(\omega=j_b^*\eta\) 从 \(b\) 积到曲线上的变点 \(P\)，得到函数
+\[
+       F_\omega(P)=\int_b^P\omega
+            =\langle\eta,\log_J([(P)-(b)])\rangle .
+\]
+若 \(\omega\) 是湮灭微分，则任意 \(P\in C(\mathbb Q)\) 都满足 \(F_\omega(P)=0\)。而在每个剩余圆盘上，\cref{n3:prop:jacobian-disk-integral}把 \(F_\omega\) 写成一个常数加上幂级数原函数，其中常数是在该圆心的积分值。其微分在整张圆盘上等于 \(\omega\)。
+
+\ProseParagraphBreak
+
+若 \(\omega\ne0\)，在圆心 \(A\) 附近写 \(\omega=h(t)\,\mathrm dt\)。非零微分在 \(A\) 的消失阶有限，所以 \(h(t)\) 有首个非零系数。积分将这一项升一次幂并除以相应的正整数，所得系数仍非零。因此 \(F_\omega\) 在每个圆盘上都不是常值函数。
+
+\subsection{孤立零点与紧致性}
+\label{n3:subsec:1702:05}
+
+固定非零的 \(\omega\)，设 \(P\) 是 \(F_\omega\) 的任意一个零点，改取在 \(P\) 等于零的参数 \(s\)。若 \(\omega\) 在 \(P\) 的消失阶为 \(e\ge0\)，则原函数在此展开为
+\[
+       F_\omega(s)=s^{e+1}\bigl(c_0+c_1s+c_2s^2+\cdots\bigr),
+       \qquad c_0\ne0 .
+\]
+所以 \(P\) 是一个 \(e+1\) 重零点。这里 \(c_0\) 是微分的首个非零系数除以 \(e+1\)。括号内的函数在 \(s=0\) 连续且不为零，所以在足够小的圆盘上处处非零。这个小圆盘中只有 \(P\) 一个零点。
+
+\ProseParagraphBreak
+
+每个剩余圆盘同胚于紧集 \(p\mathbb Z_p\)，而 \(\bar C(\mathbb F_p)\) 有限，故 \(C(\mathbb Q_p)\) 紧。由于 \(F_\omega\) 连续，零点集是紧集中的闭集，本身也紧。用上段的小圆盘覆盖零点集，再取有限子覆盖，便知零点总数有限。
+
+\subsection{Chabauty 定理}
+\label{n3:subsec:1702:06}
+
+\term[Chabautydingli]{Chabauty 定理}[Chabauty's theorem]\nobreak\footnote{克洛德·沙博蒂（Claude Chabauty，1910--1990），法国数学家，利用 \(p\) 进解析方法研究曲线上的有理点。}给出了一个仅用整体秩就能保证有限性的条件。以闭包的实际维数为条件的形式，见\cite[定理~4.4]{McCallumPoonen2012Chabauty}。
+
+\begin{theorem}[Chabauty]\label{n3:thm:chabauty-classical}
+ 设 \(C/\mathbb Q\) 为亏格 \(g\ge2\) 的光滑射影几何整曲线，\(J\) 为其 Jacobi 簇，且 \(\operatorname{rank}J(\mathbb Q)<g\)。则 \(C(\mathbb Q)\) 有限。若 \(b\in C(\mathbb Q)\) 且 \(p\) 为好约化素数，则存在一个非零正则微分 \(\omega\)，定义在 \(\mathbb Q_p\) 上，使 \(\int_b^P\omega\) 在 \(C(\mathbb Q_p)\) 中的零点只有有限个，并且包含全部有理点。
+\end{theorem}
+\begin{proof}
+ 若曲线没有有理点，有限性立即成立。否则任取有理点 \(b\) 和好约化素数 \(p\)。这样的素数总存在，因为\subsecref{n3:subsec:1603:02}已说明坏约化素数只有有限多个。由\cref{n3:prop:chabauty-closure}，该素数处的 \(V\) 满足 \(\dim V\le\operatorname{rank}J(\mathbb Q)<g\)。所以可取非零的湮灭微分 \(\omega\)。从 \(b\) 积分得到的 \(F_\omega\) 在每个有理点处为零。由\hyperref[n3:subsec:1702:05]{上一小节}，\(F_\omega\) 在 \(C(\mathbb Q_p)\) 上只有有限多个零点。
+\end{proof}
+
+证明中，在选定的 \(p\) 处实际用到的是 \(\dim V<g\)。秩小于亏格保证在每个好素数处都有这样的余维数。如果秩达到亏格，则要对选定素数处的对数另作判定。例如椭圆曲线 \(y^2=x^3-25x\) 的秩和亏格都为一。由\cref{n3:thm:five-full-basis}，点 \((-4,6)\) 有无穷阶，在任一好素数处的对数都非零。它已张成一维切空间，故此例的湮灭微分只有零微分。对于适用定理的曲线，要从有限个积分零点中辨出全部有理点，接下来还须估计每个圆盘能容纳多少零点。

@@ -1,0 +1,213 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 13.5 Tate 上同调
+% 纲要位置：数论计划纲要.md，第 704 行。
+
+\section{Tate 上同调}
+\label{n1:sec:1305}
+
+在有限循环扩张 \(L/K\) 中，我们遇到两类方程。第一类是给定 \(a\in K^\times\)，求 \(x\in L^\times\) 使 \(N_{L/K}(x)=a\)。例如 \(K=\mathbb F_3(\!(T)\!)\)，若只把系数域扩到 \(\mathbb F_9\)，便得到无分歧二次扩张 \(L=\mathbb F_9(\!(T)\!)\)。非平凡自同构 \(\sigma\) 保持赋值，所以对 \(x\ne0\)，\(N(x)=x\sigma(x)\) 的赋值一定是偶数。统一化元 \(T\) 的赋值为 \(1\)，因此 \(N(x)=T\) 无解。
+
+\ProseParagraphBreak
+
+第二类是给定范数为 \(1\) 的元素 \(u\in L^\times\)，求 \(y\in L^\times\) 使 \(\sigma(y)/y=u\)，其中 \(\sigma\) 是 Galois 群的生成元。Hilbert 第 90 定理保证方程有解，章首的例子却说明，即使 \(u\) 是单位，也可能没有单位解。本节把取范数和取比值交替排成一个复形。在零次，所得上同调是底域乘法群的范数商。在负一次，两个范数为 \(1\) 的元素属于同一类，当且仅当它们的比值可以写成 \(\sigma(y)/y\)。把乘法群换成单位群时，这两种计算都要求原像也是单位。
+
+% 纲要位置：数论计划纲要.md，第 706 行。
+\subsection{循环群的周期消解}
+\label{n1:subsec:1305:01}
+
+设 \(G=\langle\sigma\rangle\) 是 \(n\) 阶循环群，\(R=\mathbb Z[G]\) 是其整群环。令
+\[
+	D=\sigma-1,\qquad N=1+\sigma+\cdots+\sigma^{n-1}.
+\]
+将 \(D,N\) 看作 \(R\) 的乘法算子，二者的复合都为零，因为 \((\sigma-1)N=\sigma^n-1=0\)。给平凡 \(G\)-模 \(\mathbb Z\) 作自由消解时，可以交替使用这两个算子。令 \(\varepsilon:R\to\mathbb Z\) 为把所有系数相加的增广映射，则
+\begin{equation}\label{n1:eq:cyclic-periodic-resolution}
+	\cdots\xrightarrow{D} R\xrightarrow{N}R\xrightarrow{D} R
+	\xrightarrow{\varepsilon}\mathbb Z\longrightarrow0
+\end{equation}
+正合。事实上，写 \(x=\sum_{i=0}^{n-1}a_i\sigma^i\)。乘以 \(D\) 后，\(\sigma^i\) 的系数为 \(a_{i-1}-a_i\)，下标模 \(n\) 计算。因此 \(Dx=0\) 当且仅当各系数相同，即 \(x\in\mathbb ZN=NR\)。又 \(Nx=\varepsilon(x)N\)。在 \(\varepsilon(x)=0\) 时，有 \(x=\sum_{i=1}^{n-1}a_i(\sigma^i-1)\)，每项都是 \(D\) 的倍数，故 \(\ker N=\ker\varepsilon=DR\)。
+
+\ProseParagraphBreak
+
+对任意左 \(R\)-模 \(A\)，在每个自由项上用 \(f\mapsto f(1)\) 把 \(\operatorname{Hom}_R(R,A)\) 认作 \(A\)。于是零次出发的余链微分依次为 \(D,N,D,N,\ldots\)。由\cref{n1:thm:bar-resolution-comparison}，这计算普通群上同调。把同样的两个算子向负次数延伸，便得到一个双向无穷的余链复形
+\begin{equation}\label{n1:eq:two-sided-norm-complex}
+	\cdots\xrightarrow{D} A
+	\xrightarrow[\ -1\ \to\ 0\ ]{N} A
+	\xrightarrow[\ 0\ \to\ 1\ ]{D} A
+	\xrightarrow{N} A\xrightarrow{D}\cdots .
+\end{equation}
+它在次数 \(q\) 的上同调称为循环群的\term[Tateshangtongdiao]{Tate 上同调}[Tate cohomology]，记为 \(\widehat H^q(G,A)\)。\footnote{泰特（John Torrence Tate，1925--2019），美国数学家，以群上同调研究局部与整体类域论。}\symidx{\(\widehat H^q(G,A)\)：有限群的 Tate 上同调}
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Tate/
+
+% 纲要位置：数论计划纲要.md，第 707 行。
+\subsection{循环群 Tate 上同调的二周期性}
+\label{n1:subsec:1305:02}
+
+把 \(A^G=\ker D\) 称为不变量模，把 \(A_G=A/DA\) 称为\term[yububianliangmo]{余不变量模}[module of coinvariants]。由于 \(ND=0\)，取范数只依赖于 \(a\) 在 \(A_G\) 中的类；由于 \(DN=0\)，范数的值在 \(A^G\) 中。由此得到映射 \(\overline N:A_G\to A^G\)。在次数 \(0\) 和 \(-1\) 处，复形分别记录这个映射的余核和核。
+
+\begin{theorem}\label{n1:thm:cyclic-tate-periodicity}
+	设 \(G=\langle\sigma\rangle\) 为有限循环群，\(A\) 为 \(G\)-模，\(D=\sigma-1,\ N=\sum_{g\in G}g\)。对每个整数 \(r\)，有
+	\[
+		\widehat H^{2r}(G,A)=A^G/NA,\qquad
+		\widehat H^{2r-1}(G,A)=\ker(N:A\to A)/DA .
+	\]
+	在 \(q>0\) 时，\(\widehat H^q(G,A)\simeq H^q(G,A)\)。在 \(q=0\) 时，普通零次上同调是 \(A^G\)。
+\end{theorem}
+\begin{proof}
+	偶数次向外的微分为 \(D\)，向内的微分为 \(N\)，奇数次正好颠倒。这给出两个商模，也表明在固定生成元后，平移两个次数与模同态相容。在正次数处，计算核和像只用到\eqref{n1:eq:cyclic-periodic-resolution}中已有的项。
+\end{proof}
+
+\begin{example}\label{n1:exm:tate-sign-lattice}
+	令 \(G\) 为二阶群。若 \(G\) 在 \(\mathbb Z\) 上平凡作用，则 \(D=0,\ N=2\)，偶数次 Tate 群为 \(\mathbb Z/2\mathbb Z\)，奇数次为零。若非平凡群元作用为取负，则 \(D=-2,\ N=0\)，偶数次为零，奇数次为 \(\mathbb Z/2\mathbb Z\)。同一个加法群换了作用，非零的上同调就换到了另一种奇偶性。
+\end{example}
+
+对于乘法模 \(A=L^\times\)，其中 \(L/K\) 为有限循环 Galois 扩张，\(D(y)=\sigma(y)/y\)，\(N(y)=N_{L/K}(y)\)。由 Hilbert 第 90 定理的循环形式\eqref{n1:eq:cyclic-hilbert-ninety}，奇数次群全部平凡，而 \(\widehat H^0(G,L^\times)=K^\times/N_{L/K}(L^\times)\)。这个商的阶数仍须计算。
+
+% 纲要位置：数论计划纲要.md，第 708 行。
+\subsection{负次数和完整长正合列}
+\label{n1:subsec:1305:03}
+
+给一般有限群 \(G\) 定义 Tate 上同调时，仍需保留普通上同调的正次数计算，并补出能在零次计算范数商的负次数部分。取 \(\mathbb Z\) 的标准 bar 自由消解 \(P_\bullet\)，其中 \(P_0=R=\mathbb Z[G]\)，每一项在 \(R\) 上有限秩自由。记 \(P_j^\vee=\operatorname{Hom}_{\mathbb Z}(P_j,\mathbb Z)\)，赋予左作用 \((gf)(x)=f(g^{-1}x)\)。将一组 \(R\)-基的每个向量用 \(G\) 的全部元素左乘，就得到一组 \(\mathbb Z\)-基，\(G\) 自由地置换这组基，整线性对偶基也按同样的轨道置换，故 \(P_j^\vee\) 仍是自由 \(R\)-模。把消解与其整线性对偶接成
+\[
+	\cdots\longrightarrow P_1\longrightarrow P_0
+	\xrightarrow{\varepsilon^\vee\varepsilon}P_0^\vee
+	\longrightarrow P_1^\vee\longrightarrow\cdots .
+\]
+其中 \(P_0\) 在次数 \(0\)，\(P_0^\vee\) 在次数 \(-1\)，箭头使次数减一。bar 消解在忘掉 \(G\)-作用后有插入单位元给出的收缩同伦，因而整线性对偶仍正合。中间一箭先由 \(\varepsilon\) 到 \(\mathbb Z\)，再由 \(\varepsilon^\vee\) 嵌入 \(P_0^\vee\)，其核与像恰好和两端接合。记这个链复形为 \(T_\bullet\)，定义 \(\widehat H^q(G,A)=H^q(\operatorname{Hom}_R(T_\bullet,A))\)。
+
+\ProseParagraphBreak
+
+也可换用别的逐项有限秩的自由消解。由\cref{n1:thm:bar-resolution-comparison}的证明，它和 bar 消解之间有提升 \(\mathbb Z\) 上恒等映射的往返链映射，两个复合都与相应的恒等映射链同伦。取整线性对偶后，往返链映射与同伦的方向都反过来，两个对偶复形仍链同伦等价，故新的增广消解取对偶后仍正合。把一个方向的链映射和反方向的链映射的对偶接在一起，它们在中间箭头处相容，因为两者都来自增广上恒等映射的提升。原来的增广链同伦在 \(\mathbb Z\) 处取零，因此与对偶同伦拼在一起也给出往返复合与恒等的同伦。
+
+\ProseParagraphBreak
+
+例如对循环群取\eqref{n1:eq:cyclic-periodic-resolution}，在每一项的对偶中取读出单位元系数的泛函为 \(R\)-基元。乘以 \(\sigma\) 的对偶就是乘以 \(\sigma^{-1}\)，所以 \(D^\vee=\sigma^{-1}-1=-\sigma^{-1}D\)，而 \(N^\vee=N\)。在次数 \(-1\) 处保持基元不变，往负次数方向逐步换基。每遇到 \(D^\vee\)，就让目标基元的缩放因子等于源基元的缩放因子乘以 \(-\sigma^{-1}\)，每遇到 \(N^\vee\) 就保持缩放因子不变。这样各箭头在新基下又是 \(D,N\) 交替出现，取 \(\operatorname{Hom}_R(-,A)\) 后就得到\eqref{n1:eq:two-sided-norm-complex}。
+
+\begin{theorem}\label{n1:thm:tate-complete-long-exact}
+	设 \(G\) 为有限群，\(A\) 为 \(G\)-模，\(A_G=A/\langle ga-a:g\in G,\ a\in A\rangle\)。记 \(\overline N:A_G\to A^G\) 为 \([a]\mapsto\sum_{g\in G}ga\)。则
+	\[
+		\widehat H^q(G,A)\simeq
+		\begin{cases}
+			H^q(G,A), &q\ge1,\\
+			\operatorname{coker}\overline N,&q=0,\\
+			\ker\overline N,&q=-1,\\
+			H_{-q-1}(G,A),&q\le-2 ,
+		\end{cases}
+	\]
+	其中 \(H_j(G,A)\) 表示群同调，下面在证明中给出它的计算复形。每个 \(G\)-模短正合列 \(0\to A\to B\to C\to0\) 都诱导自然的双向长正合列，任意整数 \(q\) 处的片段为
+	\[
+		\widehat H^q(G,A)\longrightarrow\widehat H^q(G,B)
+		\longrightarrow\widehat H^q(G,C)\xrightarrow{\delta}
+		\widehat H^{q+1}(G,A)\longrightarrow\widehat H^{q+1}(G,B).
+	\]
+\end{theorem}
+\begin{proof}
+	正次数仍用原消解。在对偶半边，把 \(P_j\) 的左作用改写为右作用 \(xg=g^{-1}x\)，记所得右模为 \(P_j^{\mathrm r}\)。在这个右模消解中去掉增广项，逐项同 \(A\) 取张量积。记所得复形 \(P_\bullet^{\mathrm r}\otimes_R A\) 的边界仍为 \(\partial_j\)，取 \(\partial_0=0\)。这个复形的同调
+	\[
+		H_j(G,A)=\ker\partial_j/\operatorname{im}\partial_{j+1}
+	\]
+	称为\term[quntongdiao]{群同调}[group homology]。要把它与对偶半边的计算相联系，使用自然同构
+	\[
+		P_j^{\mathrm r}\otimes_R A\longrightarrow
+		\operatorname{Hom}_R(P_j^\vee,A),\qquad
+		x\otimes a\longmapsto
+		\left(f\longmapsto\sum_{g\in G} f(gx)\,ga\right).
+	\]
+	将右边的同态记作 \(F_{x,a}\)。对 \(h\in G\)，将求和指标 \(g\) 换成 \(gh^{-1}\)，得 \(F_{xh,a}=F_{x,ha}\)，因为 \(xh=h^{-1}x\)。同样，把 \(h^{-1}g\) 作为新指标，得 \(F_{x,a}(hf)=hF_{x,a}(f)\)。这就验证了张量关系和 \(R\)-线性。在 \(P_j\) 的每个自由直和项 \(R\) 上，\(F_{1,a}\) 在读出单位元系数的泛函处取值 \(a\)。因而在每个直和项上，所给映射就是 \(A\) 到自身的恒等映射，故为同构。又因 \(\partial\) 与 \(G\) 的作用相容，把 \(f\) 换成 \(f\circ\partial\) 等于把 \(x\) 换成 \(\partial x\)。所以这组同构把对偶半边的余链微分变回张量复形的边界。由于 \(P_j^\vee\) 位于次数 \(-j-1\)，当 \(q\le-2\) 时即得所列的群同调。
+
+	再看中间相接的两项。张量复形中 \((1,g)\otimes a\) 的边界是 \((g)\otimes a-(1)\otimes a\)，对应于 \(g^{-1}a-a\)。令 \(g,a\) 取遍所有值，这些差生成的子群也就是所有 \(ga-a\) 生成的子群，故零次商为 \(A_G\)。另一半的零次核为 \(A^G\)。由于 \(\varepsilon^\vee(1)\) 是读出单位元系数的泛函的所有 \(G\)-平移之和，中间微分在 \(A\) 上作用为 \(N\)，所得恰为 \(\overline N\) 的核与余核。
+
+	由于每个 \(T_j\) 自由，\(\operatorname{Hom}_R(T_j,-)\) 保持给定短正合列，得到余链复形的逐次短正合列。将 \(C\) 中的余圈提升到 \(B\) 的余链后取微分，结果来自 \(A\)；改换提升只改变一个余边界。这正是\cref{n1:thm:cohomology-long-exact}的连接构造，逐项追图的证明对任意整数次都成立。特别地，若 \([c]\in\ker(\overline N:C_G\to C^G)\)，取 \(b\in B\) 提升 \(c\)，则 \(\delta[c]\) 由 \(Nb\in A^G\) 模 \(NA\) 的类给出。
+\end{proof}
+
+例如 \(\widehat H^{-2}(G,\mathbb Z)=H_1(G,\mathbb Z)\simeq G/[G,G]\)，这里 \(G\) 在 \(\mathbb Z\) 上平凡作用。将 bar 复形与 \(\mathbb Z\) 取张量积后，同时左乘各个坐标不改变所得的链。用 \([g]\) 表示 \((1,g)\otimes1\)，用 \([g|h]\) 表示 \((1,g,gh)\otimes1\)。一链 \([g]\) 的边界为零，二链 \([g|h]\) 的边界为 \([h]-[gh]+[g]\)。所以一次同调由 \([g]\) 生成，关系恰为 \([gh]=[g]+[h]\)，这就给出了交换化。次数 \(-2\) 的这个辨认和次数 \(0\) 的范数商将在\secref{n1:sec:1501}中一同出现。一般有限群的拼接与循环群的周期性也见\cite[第 VIII 章第 1、4 节]{Serre-LocalFields}。
+
+% 纲要位置：数论计划纲要.md，第 709 行。
+\subsection{Herbrand 商的有限性与可乘性}
+\label{n1:subsec:1305:04}
+
+对有限循环群 \(G\) 的模 \(A\)，若 \(\widehat H^0(G,A)\) 和 \(\widehat H^{-1}(G,A)\) 都有限，称正有理数
+\[
+	h_G(A)=\frac{|\widehat H^0(G,A)|}{|\widehat H^{-1}(G,A)|}
+\]
+为 \(A\) 的\term[Herbrandshang]{Herbrand 商}[Herbrand quotient]。\symidx{\(h_G(A)\)：循环群模的 Herbrand 商}在\cref{n1:exm:tate-sign-lattice}中，符号作用给出 \(h_{C_2}(\mathbb Z)=1/2\)，平凡作用则给出 \(2\)。
+
+\begin{proposition}\label{n1:prop:herbrand-quotient-multiplicative}
+	设 \(G\) 为有限循环群，\(0\to A\to B\to C\to0\) 是 \(G\)-模短正合列。若其中两个模的 Herbrand 商有定义，则第三个的 Herbrand 商也有定义，且 \(h_G(B)=h_G(A)h_G(C)\)。对有限的 \(G\)-模 \(F\) 总有 \(h_G(F)=1\)。
+\end{proposition}
+\begin{proof}
+	应用双向长正合列，并在固定的循环生成元下利用\eqref{n1:eq:two-sided-norm-complex}的二周期性，得到由 \(A,B,C\) 的负一次、零次 Tate 群组成的六项循环正合列。若两个模的群都有限，第三个模的每一群在正合列中前后都邻接有限群，所以也有限。记这六项按顺序为 \(E_j\)，从 \(E_j\) 出发的像为 \(I_j\)，下标模 \(6\)。正合性给出 \(|E_j|=|I_{j-1}||I_j|\)，故交错位置三项的阶之积相等。用负一次的 \(A,B,C\) 接续零次的 \(A,B,C\) 代入，就得到所写的乘法公式。
+
+	若 \(F\) 有限，两个算子分别给出 \(|F|=|\ker D|\,|DF|=|\ker N|\,|NF|\)，所以
+	\[
+		h_G(F)=\frac{|\ker D|/|NF|}{|\ker N|/|DF|}=1 .
+	\]
+\end{proof}
+
+因此，若 \(A'\subseteq A\) 是有限指数的 \(G\)-稳定子模，则 \(h_G(A')\) 与 \(h_G(A)\) 同时有定义，且定义时相等。取平凡作用，得到 \(h_G(\mathbb Z)=|G|\)。对正则模 \(\mathbb Z[G]\)，\eqref{n1:eq:cyclic-periodic-resolution}的正合性给出所有 Tate 群都为零，故 Herbrand 商为 \(1\)。
+
+% 纲要位置：数论计划纲要.md，第 710 行。
+\subsection{局部循环扩张的范数指数}
+\label{n1:subsec:1305:05}
+
+设 \(L/K\) 是非 Archimedes 局部域的有限循环扩张，群为 \(G\)，次数 \(n\)，分歧指数 \(e\)。写 \(U_L=\mathcal O_L^\times\)，各域的赋值都以本域的统一化元取值 \(1\)。赋值列
+\begin{equation}\label{n1:eq:valuation-unit-sequence}
+	1\longrightarrow U_L\longrightarrow L^\times
+	\xrightarrow{v_L}\mathbb Z\longrightarrow0
+\end{equation}
+是 \(G\)-模的正合列，右端作用平凡。要用这条正合列计算 \(h_G(L^\times)\)，先计算 \(h_G(U_L)\)。这里要在 \(U_L\) 中找一个有限指数的子群，使它的范数商和范数一元素的差分商都能通过逐层计算求出。
+
+\begin{lemma}\label{n1:lem:deep-normal-unit-lattice}
+	设 \(L/K\) 为非 Archimedes 局部域的有限循环扩张，群为 \(G=\langle\sigma\rangle\)。则 \(U_L\) 含有 \(G\)-稳定的开子群 \(V\)，使得 \(\widehat H^0(G,V)=\widehat H^{-1}(G,V)=0\)。
+\end{lemma}
+\begin{proof}
+	记 \(n=[L:K]\)。我们想在深层单位群中找到一列子群，使相邻两层的商都像正则模一样，群元素按左乘置换一组以 \(G\) 为指标的基。为此，先在 \(L\) 中找一个元素 \(\alpha\)，使各个 \(g(\alpha)\) 构成 \(L/K\) 的一组基。这样一组基称为\term[zhengguiji]{正规基}[normal basis]。
+
+	为证明正规基存在，任选一组 \(K\)-基 \(b_1,\ldots,b_n\)。矩阵 \((g(b_j))_{g,j}\) 可逆，因为转置矩阵与原矩阵的乘积，其第 \(i,j\) 项为 \(\sum_{g\in G}g(b_i)g(b_j)=\operatorname{Tr}_{L/K}(b_i b_j)\)，而迹配对非退化（\cref{n1:thm:trace-pairing}）。因此各个 \(Y_g=\sum_j g(b_j)X_j\) 是对变量 \(X_1,\ldots,X_n\) 的一次可逆线性换元。以 \(s,t\in G\) 作行、列下标，\(\det(Y_{st})\) 不是零多项式，因为取 \(Y_1=1\)、其余 \(Y_g=0\) 时所得矩阵是置换矩阵。换回 \(X_j\) 后仍是非零多项式。局部域 \(K\) 是无限域，因为统一化元的各次幂互不相同。要使非零的多元行列式多项式取值不为零，可逐次选定变量，每次都使余下的多项式仍非零。每一步先将余下变量的某个单项式的系数看作所选变量的一元多项式，并让所选的值避开该非零系数在 \(K\) 中的有限多个根。因此可取 \(c_j\in K\) 使行列式不为零。取 \(\alpha=\sum_j c_jb_j\)，就有 \(\det(st(\alpha))_{s,t}\ne0\)。若各 \(t(\alpha)\) 满足一个非平凡的 \(K\)-线性关系，对它施行所有 \(s\) 就与这个行列式非零矛盾。
+
+	取 \(K\) 的统一化元 \(\varpi\)，置 \(B=\sum_{g\in G}\mathcal O_K g(\alpha)\)。这是由正规基张成的满格。取充分大的整数 \(r\)，可使 \(\Lambda=\varpi^r B\) 满足
+	\[
+		\Lambda\subseteq\mathfrak m_L,\qquad \Lambda^2\subseteq\varpi\Lambda .
+	\]
+	事实上，未缩放的格基 \(g(\alpha)\) 只有有限多个。它们两两相乘，所得元素在这组基下的坐标有公共分母 \(\varpi^s\)，即 \(B^2\subseteq\varpi^{-s}B\)。选 \(r\ge s+1\)，并使所有 \(\varpi^r g(\alpha)\) 都在 \(\mathfrak m_L\) 中。于是第一个包含成立，第二个包含由 \(\Lambda^2=\varpi^{2r}B^2\subseteq\varpi^{r+1}B=\varpi\Lambda\) 得到。
+
+	由\cref{n1:thm:complete-valued-extension}证明中的有限维范数比较，\(L\) 的拓扑与各基坐标给出的拓扑相同。在正规基坐标下，\(\varpi^j\Lambda\) 就是 \((\varpi^{j+r}\mathcal O_K)^n\)。因此这些格都是开闭的，且随 \(j\) 增大构成零的邻域基。
+
+	定义 \(V_j=1+\varpi^j\Lambda\)（\(j\ge0\)）。由 \((1+x)(1+y)=1+x+y+xy\)，若 \(x,y\in\varpi^j\Lambda\)，则乘积仍在 \(V_j\) 中，而且 \(xy\in\varpi^{j+1}\Lambda\)。对 \(x\in\varpi^j\Lambda\)，\((1+x)^{-1}\) 的几何级数收敛，除常数项外各项都在闭格 \(\varpi^j\Lambda\) 中，所以逆仍在 \(V_j\) 中。每个 \(V_j\) 都是 \(G\)-稳定开子群，并构成 \(1\) 的邻域基。模下一层时二次项消失，因而有 \(G\)-模同构
+	\[
+		V_j/V_{j+1}\simeq (\Lambda/\varpi\Lambda,+)
+		\simeq k_K[G],\qquad 1+\varpi^j b\longmapsto\bar b .
+	\]
+	最后一个同构把格基 \(\varpi^r g(\alpha)\) 的剩余类与群元 \(g\) 对应。对 \(k_K[G]\) 的系数逐个作差或求和，和\eqref{n1:eq:cyclic-periodic-resolution}的证明一样，有 \(\ker D=\operatorname{im}N,\ \ker N=\operatorname{im}D\)。即使剩余特征整除 \(n\)，这两个等式也成立。
+
+	令 \(V=V_0\)。给定 \(u\in V^G\)，其在 \(V_0/V_1\) 中的像不变。由于这一层满足 \(\ker D=\operatorname{im}N\)，可先在商群中求出范数原像，再取它的代表 \(z_0\in V_0\)。于是 \(u/N(z_0)\in V_1^G\)。若第 \(j\) 次剩下 \(u_j\in V_j^G\)，同样可取 \(z_j\in V_j\) 使 \(u_{j+1}=u_j/N(z_j)\in V_{j+1}^G\)。因为 \(z_j\in V_j\)，从第 \(j\) 个修正起，任意有限段乘积仍在 \(V_j\) 中。故部分积构成 Cauchy 列，在闭子群 \(V\) 中收敛。范数连续，而 \(u_j\to1\)，故 \(u=N(\prod_{j\ge0} z_j)\)。
+
+	若 \(u\in V\) 满足 \(N(u)=1\)，它在第一层上的像则属于 \(\ker N=\operatorname{im}D\)。在第 \(j\) 层给定范数为 \(1\) 的误差 \(u_j\in V_j\) 时，取 \(y_j\in V_j\) 使 \(u_j/(\sigma(y_j)/y_j)\in V_{j+1}\)。此商仍有范数 \(1\)，可以继续。取全部修正的乘积 \(y\in V\)，便有 \(u=\sigma(y)/y\)。两种情形分别证明所需的两个消失结论。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:cyclic-local-norm-index}
+	设 \(L/K\) 为非 Archimedes 局部域的有限循环扩张，群为 \(G\)，次数为 \(n\)，分歧指数为 \(e\)。记 \(U_L=\mathcal O_L^\times,\ U_K=\mathcal O_K^\times,\ N=N_{L/K}\)。则
+	\begin{align*}
+		h_G(U_L)&=1, & h_G(L^\times)&=n,\\
+		[U_K:N(U_L)]&=e, & [K^\times:N(L^\times)]&=n .
+	\end{align*}
+\end{theorem}
+\begin{proof}
+	上面构造的 \(V\) 是紧群 \(U_L\) 的开子群，故 \(U_L/V\) 有限。引理给出 \(h_G(V)=1\)，有限商也有 Herbrand 商 \(1\)。由\cref{n1:prop:herbrand-quotient-multiplicative}便得 \(h_G(U_L)=1\)。再用\eqref{n1:eq:valuation-unit-sequence}及 \(h_G(\mathbb Z)=n\)，得 \(h_G(L^\times)=n\)。
+
+	乘法 Hilbert 第 90 定理给出 \(\widehat H^{-1}(G,L^\times)=0\)，所以 \(h_G(L^\times)\) 正是 \([K^\times:N(L^\times)]\)。设剩余次数为 \(f\)。由\eqref{n1:eq:local-norm-valuation}，每个 \(x\in L^\times\) 都有 \(v_K(Nx)=fv_L(x)\)，所以 \(N(L^\times)\cap U_K=N(U_L)\)。取赋值就有短正合列
+	\[
+		1\longrightarrow U_K/N(U_L)\longrightarrow
+		K^\times/N(L^\times)\longrightarrow\mathbb Z/f\mathbb Z\longrightarrow0 .
+	\]
+	为检验中间的核，若某类的赋值是 \(f\) 的倍数，除去 \(L\) 中统一化元的范数的适当幂，就得到同一类中的单位。于是单位范数指数为 \(n/f=e\)。
+\end{proof}
+
+下面计算单位群的负一次 Tate 群。固定 \(G\) 的生成元 \(\sigma\)。对 \(u\in U_L\) 且 \(N(u)=1\)，用乘法 Hilbert 第 90 定理写成 \(u=\sigma(y)/y\)，并取 \(v_L(y)\bmod e\)。任意两个这样的 \(y\) 相差 \(K^\times\) 中的因子，而 \(v_L(K^\times)=e\mathbb Z\)，所以这个剩余类只依赖于 \(u\)。乘两个 \(u\) 时可以乘相应的 \(y\)，故所得映射是同态。其核恰为 \((\sigma-1)U_L\)：若 \(v_L(y)\in e\mathbb Z\)，可以乘一个底域元素把 \(y\) 调整成单位；反过来，若可取单位 \(y\)，该剩余类为零。取 \(y\) 为 \(L\) 的统一化元时，\(\sigma(y)/y\) 是范数一单位，映到生成元 \(1\bmod e\)。因此有同构
+\begin{equation}\label{n1:eq:tate-unit-class-valuation}
+	\widehat H^{-1}(G,U_L)\longrightarrow\mathbb Z/e\mathbb Z,\qquad
+	[\sigma(y)/y]\longmapsto [v_L(y)] .
+\end{equation}
+
+\begin{example}\label{n1:exm:tate-unit-norms-laurent}
+	在节首的常数域扩张 \(\mathbb F_9(\!(T)\!)/\mathbb F_3(\!(T)\!)\) 中，\(e=1\)，故一切单位都是范数；群 \(\widehat H^0(G,L^\times)\) 的两个类可以用 \(1,T\) 代表。若改取 \(K=\mathbb F_5(\!(T)\!)\)，令 \(L=K(s),\ s^4=T\)，则 \(X^4-T\) 是 Eisenstein 多项式。因为 \(\mathbb F_5^\times\) 含有四阶元 \(2\)，\(L/K\) 全分歧且循环，可取 \(\sigma(s)=2s\)。单位范数模 \(T\) 必为剩余类的四次幂，即为 \(1\)。这个条件在 \(U_K\) 中已给出指数 \(4=e\) 的子群，故 \(N(U_L)=1+T\mathcal O_K\)。又 \(N(s)=-T\)，得到 \(N(L^\times)=(-T)^{\mathbb Z}(1+T\mathcal O_K)\)。单位 \(2=\sigma(s)/s\) 的范数为 \(1\)，在 \(\widehat H^{-1}(G,U_L)\) 中对应 \(1\bmod4\)，正好生成四阶群。
+\end{example}

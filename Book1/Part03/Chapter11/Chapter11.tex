@@ -1,0 +1,180 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第11章　局部域的有限扩张
+% 纲要位置：数论计划纲要.md，第 582 行。
+
+\chapter{局部域的有限扩张}
+\label{n1:ch:11}
+\BookChapterNumber{n1:ch:11}
+
+\begin{chapterabstract}
+	在 \(\mathbb Q_2\) 上添入 \(i\) 或 \(\sqrt2\)，都得到剩余域为 \(\mathbb F_2\) 的全分歧二次扩张，两个域中的单位范数却不同。本章先说明赋值怎样延拓，找出与剩余域扩张对应的无分歧子域，并用统一化元给出全分歧层的整基。从 Newton 多边形可以读出根的赋值。若多项式的系数稍有改变，Krasner 引理可以帮助判断新根是否仍生成原来的域。对有限可分扩张，迹对偶确定了不同理想，从而给出局部判别式。在特征零时，不同指数还决定了深层单位的范数像。章末估计各处的判别式指数，并证明给定次数和允许分歧的有限个素数后，数域只有有限多个同构类。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 从局部扩张计算分歧指数与剩余次数，找出最大无分歧子域，并在全分歧层写出一组整基。
+		\item 由 Newton 多边形求根的赋值和每种赋值对应的根数（计重数）。用共轭根之间的距离判断扰动后得到的扩张。
+		\item 用迹对偶、最小多项式的导数和塔式公式计算不同理想，再把各处的不同指数换算为整体判别式的素因子指数。
+		\item 按赋值和单位滤过判定范数；用局部不同指数估计只在给定素数处分歧的数域判别式。
+	\end{itemize}
+\end{learninggoals}
+
+\chapref{n1:ch:10}研究了哪些二进数可以写成 \(x^2+y^2\)。这个平方和正是 \(x+iy\) 从 \(\mathbb Q_2(i)\) 到 \(\mathbb Q_2\) 的范数。现在把 \(i\) 换成 \(\sqrt2\)。这两个扩张的次数、分歧指数和剩余次数都相同，它们能给出的范数也一样吗？
+
+\ProseParagraphBreak
+
+先取 \(5\)，因为 \(5=1^2+2^2\)，已知它是 \(1+2i\) 的范数。要判断它会不会也是 \(\mathbb Q_2(\sqrt2)\) 中某个元素的范数，就要解
+\[
+	x^2-2y^2=5,\qquad x,y\in\mathbb Q_2 .
+\]
+要用模 \(8\) 的同余检验这个方程，先说明 \(x,y\) 都是二进整数。若二者都非零，\(x^2\) 的赋值是偶数，\(2y^2\) 的赋值是奇数。因为两项的赋值不同，左边的赋值等于其中较小的一个。右端 \(5\) 的赋值是零，所以最小值只能来自 \(x^2\)，从而 \(x\) 是奇单位，\(y\) 是二进整数。若 \(x=0\)，左边的赋值不可能为零。若 \(y=0\)，则 \(x\) 仍须为奇单位。于是 \(x^2\equiv1\pmod8\)，而 \(2y^2\equiv0\) 或 \(2\pmod8\)，左边只能余 \(1\) 或 \(7\)。因此 \(5\) 在第二个扩张中取不到。
+
+\ProseParagraphBreak
+
+在这两个域里，\(i-1\) 与 \(\sqrt2\) 分别是 \(X^2+2X+2\) 和 \(X^2-2\) 的根。两式的非首项系数都被 \(2\) 整除，常数项都不被 \(4\) 整除。下文将由这一 Eisenstein 条件证明，\(i-1\) 和 \(\sqrt2\) 都是各自扩张的统一化元。把它们的赋值分别定为 \(1\)，则 \(2\) 在两域中的赋值都是 \(2\)。将这两个根代入各自多项式的导数，得到 \(2i\) 和 \(2\sqrt2\)。前者的赋值为 \(2\)，后者的赋值为 \(3\)。这个差别怎样影响深层单位的范数？我们将用不同理想给出答案。
+
+\input{Part03/Chapter11/Section1101}
+\input{Part03/Chapter11/Section1102}
+\input{Part03/Chapter11/Section1103}
+\input{Part03/Chapter11/Section1104}
+\input{Part03/Chapter11/Section1105}
+\input{Part03/Chapter11/Section1106}
+
+\begin{chaptersummary}
+	回到单位范数方程，两个扩张都有 \(e=2,\ f=1\)，若只记这两个数，便看不出为什么右端 \(5\) 会得到不同答案。在两个扩张中分别把统一化元的赋值定为 \(1\)。取 \(i-1\) 和 \(\sqrt2\) 的最小多项式，在这两个根处计算导数，得到 \(2i\) 和 \(2\sqrt2\)，赋值分别为 \(2,3\)。由于统一化元的幂给出整基，这正是两个不同指数。直接解单位范数方程可知，\(\mathbb Q_2(i)\) 的单位范数是 \(1+4\mathbb Z_2\)，\(\mathbb Q_2(\sqrt2)\) 的单位范数则由模 \(8\) 的 \(1,7\) 两类组成。对这两个扩张 \(L/K\)，当 \(r\ge3\) 时，用对数把范数化为迹，可得 \(N_{L/K}(U_L^r)=U_K^{\lfloor(r+d)/2\rfloor}\)，其中 \(d\) 是相应的不同指数。
+
+	\ProseParagraphBreak
+
+	固定一个有理素数 \(p\)，将数域在 \(p\) 上方的各处分别完备化。每个局部扩张对整体判别式的 \(p\) 指数贡献 \(fd\)，其中 \(f\) 为剩余次数，\(d\) 为不同指数。固定数域次数后，这些贡献之和有统一上界。若还规定只允许在有限集 \(S\) 中的素数处分歧，便可限制绝对判别式，再用\cref{n1:thm:hermite-minkowski}证明数域的有限性。
+
+	\ProseParagraphBreak
+
+	特征零局部域的固定次数扩张也只有有限多个同构类。在等特征 \(p\) 的局部域中，Artin–Schreier 方程则给出了无穷多个同为 \(p\) 次的可分扩张。例如，在 \(\mathbb F_p(\!(T)\!)\) 上取右端为 \(T^{-m}\)，其中 \(m\) 为不被 \(p\) 整除的正整数。不同的 \(m\) 给出两两不同构的扩张。只取 \(m=ps-1\)（\(s=1,2,\ldots\)）这一族，不同指数 \(p(p-1)s\) 就已经没有统一上界。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:inseparable-local-degree}
+	令 \(K=\mathbb F_p(\!(T)\!)\)，\(L=\mathbb F_p(\!(S)\!)\)，通过 \(T=S^p\) 将 \(K\) 嵌入 \(L\)。计算 \([L:K],e,f\) 和域迹。这个例子说明次数等式与迹配对对可分性的要求有何区别？
+\end{exercise}
+\begin{solution}
+	把 Laurent 级数的指数按模 \(p\) 的剩余类分组，每个 \(x\in L\) 便有唯一的展开
+	\[
+		x=\sum_{j=0}^{p-1}S^j a_j(T),\qquad a_j(T)\in K .
+	\]
+	因此 \([L:K]=p\)。因为 \(T=S^p\)，底域统一化元 \(T\) 在 \(L\) 中的规范化赋值为 \(p\)，故 \(e=p\)。两域的剩余域均为 \(\mathbb F_p\)，所以 \(f=1\)，次数等式仍然成立。
+
+	在特征 \(p\) 下，每个元素的 \(p\) 次幂都属于 \(K\)，所以扩张纯不可分。对 \(1\le j<p\)，乘以 \(S^j\) 将 \(S^i\) 送到 \(S^{i+j}\)。用 \(S^p=T\) 化回上面的基，得到另一个基向量的倍数，所以乘法矩阵的迹为零。乘以 \(1\) 的迹也是 \(p=0\)。由线性性，域迹恒为零，迹配对退化。因此对每个 \(x\in L\) 和每个整元 \(y\)，\(\operatorname{Tr}_{L/K}(xy)=0\) 自动满足整性条件。这个对偶条件给出整个 \(L\)，其中元素的分母可以任意大，因而得不到满格。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:frobenius-generator-lift}
+	令 \(\theta\) 为 \(g=X^3+X+1\) 在 \(\overline{\mathbb Q}_2\) 中的一根。证明 \(L=\mathbb Q_2(\theta)\) 是无分歧三次扩张。设 \(\zeta\) 是 \(\bar\theta\) 的 Teichmüller 代表，求它的全部共轭元，并判断提升剩余域映射 \(x\mapsto x^2\) 的自同构是否把 \(\theta\) 送到 \(\theta^2\)。
+\end{exercise}
+\begin{solution}
+	\(\bar g\) 在 \(\mathbb F_2\) 中无根，故作为三次多项式不可约。由\cref{n1:thm:unramified-residue-lift}，\(L\) 无分歧，剩余域为 \(\mathbb F_8\)。其乘法群的阶为素数 \(7\)，而 \(\bar\theta\ne0,1\)，故 \(\bar\theta\) 的阶为 \(7\)。它在 \(X^7-1\) 的根中有唯一的提升 \(\zeta\)。剩余域已经由 \(\bar\zeta\) 生成，故 \(\mathbb Q_2(\zeta)=L\)。剩余域中的三个共轭元是 \(\bar\zeta,\bar\zeta^2,\bar\zeta^4\)。在 \(X^7-1\) 的根中，它们各自唯一提升为 \(\zeta,\zeta^2,\zeta^4\)。但由 \(\theta^3=-\theta-1\) 可算出
+	\[
+		g(\theta^2)=(\theta+1)^2+\theta^2+1=2(\theta^2+\theta+1)\ne0,
+	\]
+	最后一步用了 \(\theta\) 的次数为 \(3\)。所以 Frobenius 把 \(\theta\) 送到约化为 \(\bar\theta^2\) 的那一个 \(g\) 的根，此根与 \(\theta^2\) 不同。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:mixed-local-integral-basis}
+	设 \(K=\mathbb Q_5\)，\(b^2=2,\ \pi^3=5\)，\(L=K(b,\pi)\)。求 \(L/K\) 的分歧指数、剩余次数及一组整基。对 \(x=5+(b+2)\pi^2+\pi^4\)，求 \(v_L(x)\)、\(v_5(N_{L/K}x)\) 和 \(x/\pi^2\) 的剩余类。
+\end{exercise}
+\begin{solution}
+	\(2\) 模 \(5\) 非平方，故 \(U=K(b)\) 为无分歧二次扩张，\(\mathcal O_U=\mathbb Z_5[b]\)。\(5\) 仍是 \(U\) 的统一化元，因而 \(X^3-5\) 在 \(U\) 上是 Eisenstein 多项式。扩张 \(L/U\) 全分歧，\(\mathcal O_L=\mathcal O_U[\pi]\)。将 \(1,b\) 与 \(1,\pi,\pi^2\) 两组基两两相乘得到整基 \(b^i\pi^j\)（\(0\le i<2,\ 0\le j<3\)），并有 \(e=3,\ f=2\)。\(\bar b\notin\mathbb F_5\)，故 \(b+2\) 是单位。规范化 \(v_L(\pi)=1\) 后，三项的赋值依次是 \(3,2,4\)，从而 \(v_L(x)=2\)，且由\eqref{n1:eq:local-norm-valuation}，\(v_5(Nx)=4\)。除以 \(\pi^2\) 后仅中间项保留下来，所求剩余类为 \(\bar b+2\in\mathbb F_{25}\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:newton-two-slopes-five}
+	在 \(\mathbb Q_5\) 上作 \(F=X^5+5X^2+25X+125\) 的 Newton 多边形。确定各不可约因子的次数和根所生成的扩张的分歧指数、剩余次数。
+\end{exercise}
+\begin{solution}
+	非零系数给出的点为 \((0,3),(1,2),(2,1),(5,0)\)。下边界前两段共线，合成斜率 \(-1\)、水平长度 \(2\) 的边，余下一边斜率为 \(-1/3\)、水平长度为 \(3\)。由\cref{n1:thm:newton-root-valuations}，保持 \(v(5)=1\) 时有两个根的赋值为 \(1\)，三个根的赋值为 \(1/3\)，均按重数计。每个不可约因子的共轭根赋值相同。
+
+	取赋值为 \(1\) 的根 \(\alpha\)，令 \(y=\alpha/5\)。方程 \(F(5y)/125=25y^5+y^2+y+1=0\) 给出 \(\bar y^2+\bar y+1=0\)。这个二次式的判别式 \(-3\) 模 \(5\) 为非平方 \(2\)，故剩余次数至少为 \(2\)。而这条边的水平长度只有 \(2\)，所以 \(\alpha\) 的次数恰为 \(2\)，\(f=2,e=1\)。再取赋值为 \(1/3\) 的根。其域的值群是 \((1/e)\mathbb Z\)，所以 \(3\mid e\)。这条边只有三个根，因而得到一个三次不可约因子，且 \(e=3,f=1\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:krasner-cubic-seven}
+	设 \(K=\mathbb Q_7,\ \alpha^3=7\)，取 \(v(7)=1\)。证明 \(X^3+49X-7\) 有一个根 \(\beta\) 满足 \(v(\beta-\alpha)>1/3\)，求 \(v(\beta-\alpha)\) 并证明 \(K(\beta)=K(\alpha)\)。若换成 \(X^3-14\)，它虽仍与 \(X^3-7\) 模 \(7\) 同余，其根能否属于 \(K(\alpha)\)？
+\end{exercise}
+\begin{solution}
+	\(X^3-7\) 是 Eisenstein 多项式，故 \([K(\alpha):K]=3\)，且 \(v(\alpha)=1/3\)。\(X^2+X+1\) 模 \(7\) 有两个单根 \(2,4\)，由 Hensel 引理，三次单位根都在 \(K\) 中。两个非平凡三次单位根与 \(1\) 的差都是单位，所以 \(\alpha\) 与每个其他共轭元之差的赋值都是 \(1/3\)。写 \(g=X^3+49X-7\)，有 \(v(g(\alpha))=v(49\alpha)=7/3\)，而 \(v(g'(\alpha))=v(3\alpha^2+49)=\min\{2/3,2\}=2/3\)。在 \(K(\alpha)\) 中改取规范化赋值 \(w=3v\)，就有 \(w(g(\alpha))=7>2w(g'(\alpha))=4\)。由\cref{n1:thm:hensel-newton-bound}，存在根 \(\beta\in K(\alpha)\)，且 \(w(\beta-\alpha)=7-2=5\)，即 \(v(\beta-\alpha)=5/3\)。由\cref{n1:lem:krasner-distance}，\(K(\alpha)\subseteq K(\beta)\)，于是两域相等。其余两个根是 \(\beta\) 的共轭元，各与 \(\alpha\) 的另一个共轭元之差有赋值 \(5/3\)，故它们与 \(\alpha\) 之差的赋值都为 \(1/3\)。
+
+	\(K(\alpha)/K\) 全分歧，剩余域为 \(\mathbb F_7\)。若 \(\gamma^3=14\) 且 \(\gamma\in K(\alpha)\)，则 \(\gamma/\alpha\) 是立方为 \(2\) 的单位。然而 \(\mathbb F_7^\times\) 中的立方只有 \(1,-1\)，故这样的 \(\gamma\) 不存在。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:trace-dual-nonmaximal-order}
+	设 \(L=\mathbb Q_3(\sqrt3)\)，\(\beta=3\sqrt3\)，\(A=\mathbb Z_3[\beta]\)。计算 \(A\) 在域迹下的对偶格、\(A\) 的幂基判别式以及 \(L/\mathbb Q_3\) 的不同理想，并用格指数解释 \(A\) 和 \(\mathcal O_L\) 的判别式之比。
+\end{exercise}
+\begin{solution}
+	由 \(\beta^2=27\) 和 \(\operatorname{Tr}(\beta)=0\)，在基 \(1,\beta\) 上，迹矩阵的对角元为 \(2,54\)，其余为零，故幂基判别式为 \(108\)。对偶基为 \(1/2,\beta/54=1/(2\beta)\)，从而 \(A^\vee=(2\beta)^{-1}A\)。另一方面，\(X^2-3\) 是 Eisenstein 多项式，故 \(\mathcal O_L=\mathbb Z_3[\sqrt3]\)，由导数公式得 \(\mathfrak D_{L/\mathbb Q_3}=(2\sqrt3)\mathcal O_L\)。整数环在基 \(1,\sqrt3\) 上的迹矩阵为 \(\operatorname{diag}(2,6)\)，判别式为 \(12\)。把第二个基向量乘以 \(3\) 就得到 \(A\) 的基，故格指数为 \(3\)，判别式之比为 \(108/12=3^2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:different-quartic-tower}
+	设 \(L=\mathbb Q_2(\alpha)\)，\(\alpha^4=2\)，并令 \(M=\mathbb Q_2(\alpha^2)\)。分别计算 \(M/\mathbb Q_2,\ L/M,\ L/\mathbb Q_2\) 的不同指数，检验塔式公式。求 \(\operatorname{Tr}_{L/\mathbb Q_2}(\mathfrak m_L^5)\)，并写出其中赋值最小的一个非零迹及其原像。
+\end{exercise}
+\begin{solution}
+	在 \(M\) 中，\(\alpha^2\) 是方程 \(X^2-2=0\) 的根，在 \(L/M\) 中，\(\alpha\) 满足 \(X^2-\alpha^2=0\)。这两个方程在各自的底域上都是 Eisenstein 方程，故可直接用导数求不同。规范化 \(v_M(\alpha^2)=v_L(\alpha)=1\)，得到
+	\[
+		d_{M/\mathbb Q_2}=v_M(2\alpha^2)=3,\qquad
+		d_{L/M}=v_L(2\alpha)=5.
+	\]
+	同样由 \(X^4-2\) 得 \(d_{L/\mathbb Q_2}=v_L(4\alpha^3)=11=5+2\cdot3\)，其中倍数 \(2\) 来自 \(e(L/M)\)。由\cref{n1:prop:local-trace-of-ideal}，所求迹理想为 \(2^{\lfloor(5+11)/4\rfloor}\mathbb Z_2=16\mathbb Z_2\)。可在底域中取 \(4=\alpha^8\in\mathfrak m_L^5\)，其迹为 \([L:\mathbb Q_2]\cdot4=16\)，在该理想的非零元中赋值最小。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:unramified-unit-norm-sixteen}
+	设 \(\omega^2+\omega+1=0,\ L=\mathbb Q_2(\omega)\)。计算 \(\operatorname{Tr}(1),\operatorname{Tr}(\omega)\) 及 \(N(1+2^r\omega)\)（\(r\ge1\)）。由此说明剩余特征整除扩张次数时，本例中每一层的范数 \(N:U_L^r\to U_{\mathbb Q_2}^r\) 仍是满射。求诱导映射 \((\mathcal O_L/16\mathcal O_L)^\times\to(\mathbb Z/16\mathbb Z)^\times\) 的核的阶。
+\end{exercise}
+\begin{solution}
+	多项式模 \(2\) 不可约，故扩张无分歧且剩余次数为 \(2\)。非平凡自同构将 \(\omega\) 送到 \(\omega^2\)，而 \(\omega+\omega^2=-1,\ \omega^3=1\)。因此 \(\operatorname{Tr}(1)=2,\ \operatorname{Tr}(\omega)=-1\)，前者模 \(2\) 消失，后者在剩余域中生成 \(\mathbb F_2\)。直接相乘得到
+	\[
+		N(1+2^r\omega)=1-2^r+2^{2r}\equiv1+2^r\pmod{2^{r+1}}.
+	\]
+	取 \(1\) 与 \(1+2^r\omega\) 便能得到第 \(r\) 层的两个剩余类。逐层校正并取极限，或者直接应用\cref{n1:thm:local-unramified-unit-norm}，即得各层的满射。特别地，整单位范数诱导满射 \((\mathcal O_L/16\mathcal O_L)^\times\to(\mathbb Z/16\mathbb Z)^\times\)，因为 \(1+16\mathcal O_L\) 的范数落在 \(1+16\mathbb Z_2\) 中。源群有 \(3\cdot4^3=192\) 个元素（第一位非零），目标群有 \(8\) 个元素，所以核的阶为 \(24\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:tame-quartic-five-norm}
+	令 \(K=\mathbb Q_5,\ L=K(\pi),\ \pi^4=5\)。在 \(K^\times\) 中写出 \(N_{L/K}(L^\times)\) 并求其指数。数 \(125\) 和 \(-125\) 各自是否为范数？
+\end{exercise}
+\begin{solution}
+	因 \(X^4-5\) 是 Eisenstein 多项式，扩张全分歧，\(e=4\) 与剩余特征互素。由\cref{n1:thm:local-unramified-unit-norm}，单位是范数当且仅当其剩余类是 \(\mathbb F_5^\times\) 中的四次幂。该群的阶为 \(4\)，故单位范数恰为 \(1+5\mathbb Z_5\)。由最小多项式取范数得 \(N(\pi)=-5\)，故
+	\[
+		N(L^\times)=(-5)^{\mathbb Z}(1+5\mathbb Z_5).
+	\]
+	任意 \(a\in K^\times\) 除以 \((-5)^{v_5(a)}\) 后成为单位，四个非零剩余类给出四个陪集，指数为 \(4\)。其中 \(-125=N(\pi^3)\)，而 \(125/(-5)^3=-1\) 的剩余类为 \(4\)，故 \(125\) 不是范数。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:intersection-dyadic-norms}
+	设 \(K=\mathbb Q_2,\ L_1=K(i),\ L_2=K(\sqrt2)\)。求两个范数群 \(N_{L_j/K}(L_j^\times)\) 的交及其在 \(K^\times\) 中的指数。比较 \(U_{L_1}^3\) 和 \(U_{L_2}^3\) 的范数像。
+\end{exercise}
+\begin{solution}
+	在 \(L_1\) 中，\(N(1+i)=2\)；在 \(L_2\) 中，\(N(\sqrt2)=-2,\ N(1+\sqrt2)=-1\)，故 \(N(\sqrt2(1+\sqrt2))=2\)。两个范数群都含 \(2\)。由\cref{n1:exm:dyadic-sum-two-squares}，第一个域的单位范数是模 \(4\) 余 \(1\) 的单位；由\cref{n1:exm:unit-norm-sqrt-two}，第二个域的单位范数模 \(8\) 余 \(1\) 或 \(7\)。前一个条件模 \(8\) 对应 \(1,5\)，所以两者共同允许的剩余类只有 \(1\)。交为 \(2^{\mathbb Z}(1+8\mathbb Z_2)\)，其指数为 \(|(\mathbb Z/8\mathbb Z)^\times|=4\)。
+
+	两个域均有 \(v_{L_j}(2)=2\)，可对 \(r=3\) 使用\cref{n1:prop:deep-norm-by-trace}。代入各自的不同指数 \(2,3\)，目标单位层数依次为 \(\lfloor(3+2)/2\rfloor=2\) 和 \(\lfloor(3+3)/2\rfloor=3\)。相应的像是 \(1+4\mathbb Z_2\) 与 \(1+8\mathbb Z_2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:quartic-discriminant-two-bound}
+	设 \(F\) 为四次数域，在所有奇素数处无分歧。证明 \(|d_F|\le 2^{11}\)，并找出一个达到上界的四次数域。
+\end{exercise}
+\begin{solution}
+	设 \(2\) 上方各素理想的分歧指数、剩余次数和不同指数分别为 \(e_i,f_i,d_i\)。因 \(\sum_i e_if_i=4\)，每个 \(e_i\le4\)，且 \(v_2(e_i)\le2\)。由\cref{n1:prop:local-different-uniform-bound}及判别式局部化，
+	\[
+		v_2(d_F)=\sum_i f_i d_i
+		\le\sum_i f_i\bigl(e_i-1+e_i v_2(e_i)\bigr)
+		\le 3\sum_i e_i f_i-\sum_i f_i\le11 .
+	\]
+	所有奇素数均无分歧，故所得为绝对判别式的上界。
+
+	取 \(F=\mathbb Q(\alpha),\ \alpha^4=2\)。\(X^4-2\) 在 \(\mathbb Q_2\) 上是 Eisenstein 多项式，故 \(2\) 上方只有一个素理想，且 \(f=1\)。在 \(L=\mathbb Q_2(\alpha)\) 中，\(v_L(\alpha)=1\)，故不同指数为 \(v_L(4\alpha^3)=8+3=11\)。因 \(f=1\)，这也是 \(2\) 处的判别式指数。另一方面，幂基判别式为 \((-1)^6N(4\alpha^3)=4^4(-2)^3=-2^{11}\)。域判别式整除幂基判别式，所以其余素数不会分歧，等号确能达到。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:artin-schreier-four-lines}
+	在 \(K=\mathbb F_3(\!(T)\!)\) 的可分闭包中，取 \(\alpha^3-\alpha=T^{-1},\ \beta^3-\beta=T^{-2}\)。求 \(E=K(\alpha,\beta)\) 的 Galois 群和全部三次子域，判断 \(E/K\) 是否全分歧。
+\end{exercise}
+\begin{solution}
+	记 \(\wp(x)=x^3-x\)。对 \(x\in K\)，若 \(v(x)<0\)，则 \(\wp(x)\) 的极点阶数为 \(-3v(x)\)；若 \(v(x)\ge0\)，它没有极点。对任意 \((a,b)\in\mathbb F_3^2\setminus\{(0,0)\}\)，\(aT^{-1}+bT^{-2}\) 的极点阶数为 \(1\) 或 \(2\)，故不属于 \(\wp(K)\)。特别地，给定的两个三次多项式在 \(K\) 中均无根，故都不可约。根之间相差 \(\mathbb F_3\) 中的常数，故 \(K(\alpha)/K\) 是由 \(\tau(\alpha)=\alpha+1\) 生成的循环扩张。
+
+	若 \(\beta\in K(\alpha)\)，则 \(\tau(\beta)-\beta=j\in\mathbb F_3\)，于是 \(\beta-j\alpha\) 被 \(\tau\) 固定，属于 \(K\)。这与 \(\wp(\beta-j\alpha)=T^{-2}-jT^{-1}\notin\wp(K)\) 矛盾。又方程 \(X^3-X=T^{-2}\) 的另两个根是 \(\beta\pm1\)，故它的三次方程在 \(K(\alpha)\) 中仍无根。由此 \([E:K]=9\)。\(E\) 是两个可分多项式的分裂域，每个自同构在 \(\alpha,\beta\) 上分别加一个常数。所得单射 \(\operatorname{Gal}(E/K)\to\mathbb F_3^2\) 两端同阶，故为同构。
+
+	与 \((u,v)\in\mathbb F_3^2\) 对应的自同构将 \(\alpha,\beta\) 分别送到 \(\alpha+u,\beta+v\)。它固定 \(a\alpha+b\beta\) 当且仅当 \(au+bv=0\)。平面中共有 \(8\) 个非零向量，每条过原点的直线恰含其中两个，故有四条这样的直线，分别由 \(u=0,\ v=0,\ u+v=0,\ u-v=0\) 给出。由 Galois 对应，三次子域恰为 \(K(\alpha),K(\beta),K(\alpha+\beta),K(\alpha-\beta)\)。这些生成元 \(y\) 的方程右端有阶数 \(m=1\) 或 \(2\) 的极点，故在 \(v(T)=1\) 的尺度下 \(v(y)=-m/3\)。于是四个子域都全分歧。若 \(E\) 的剩余次数大于 \(1\)，它是 \(9\) 的因子，最大无分歧子域就会含有无分歧三次子域，与上述枚举矛盾。因此 \(E/K\) 也全分歧。
+\end{solution}

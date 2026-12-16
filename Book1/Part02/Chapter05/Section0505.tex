@@ -1,0 +1,133 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 5.5 素理想在扩张中的分解
+% 纲要位置：数论计划纲要.md，第 330 行。
+
+\section{素理想在扩张中的分解}
+\label{n1:sec:0505}
+
+在 Gauss 整数环中，\(5=(2+i)(2-i)\) 对应两个不同的素理想，而 \(2=-i(1+i)^2\) 对应同一个素理想出现两次。如果还不知道这两个分解，能否仅从 \(i\) 满足的方程 \(T^2+1=0\) 求出来？
+
+\ProseParagraphBreak
+
+把 \(T^2+1\) 模 \(5\) 约化，得到两个不同的一次因子 \(T-2\) 与 \(T+2\)。模 \(2\) 约化则得到 \((T+1)^2\)。这两种多项式分解恰好与上面两种理想分解的因子个数和指数相同。本节将说明何时可以用这个办法。若 \(\alpha\) 生成数域 \(L/K\)，要从它的最小多项式模 \(\mathfrak p\) 的分解求素理想，还须检查 \(\alpha\) 是否在 \(\mathfrak p\) 处生成整个整数环。
+
+% 纲要位置：数论计划纲要.md，第 332 行。
+\subsection{整闭包中的提升与剩余域}
+\label{n1:subsec:0505:01}
+
+设 \(L/K\) 为 \(n\) 次数域扩张，写 \(A=\mathcal O_K,\ B=\mathcal O_L\)。由于整性传递，\(B\) 正是 \(A\) 在 \(L\) 中的整闭包。若 \(B\) 的素理想 \(\mathfrak P\) 满足 \(\mathfrak P\cap A=\mathfrak p\)，就称 \(\mathfrak P\) 位于 \(\mathfrak p\) 上方，记作 \(\mathfrak P\mid\mathfrak p\)。当 \(\mathfrak p\ne 0\) 时，\(A/\mathfrak p\) 与 \(B/\mathfrak P\) 均为有限域，包含映射诱导嵌入 \(A/\mathfrak p\hookrightarrow B/\mathfrak P\)。以下简记这两个域为 \(k(\mathfrak p)\) 与 \(k(\mathfrak P)\)。
+
+\begin{lemma}\label{n1:lem:integer-fiber-rank}
+	设 \(L/K\) 为 \(n\) 次数域扩张，\(A=\mathcal O_K,\ B=\mathcal O_L\)，\(\mathfrak p\) 是 \(A\) 的非零素理想。令 \(R=A_{\mathfrak p}\)，\(S=(A\setminus\mathfrak p)^{-1}B\)。则 \(S\) 是秩为 \(n\) 的自由 \(R\)-模，且 \(B/\mathfrak pB\) 是 \(k(\mathfrak p)\) 上的 \(n\) 维代数。在 \(\mathfrak p\) 上方至少有一个素理想，所有这样的素理想恰是 \(B/\mathfrak pB\) 各极大理想在 \(B\) 中的原像。
+\end{lemma}
+
+\begin{proof}
+	\(B\) 的一组绝对整基生成 \(B\) 的加法群，而 \(B\) 又对 \(A\) 的乘法封闭，所以同一组元素也生成 \(B\) 这个 \(A\)-模。因为 \(B\subset L\)，乘以 \(A\) 中的非零元素不会把 \(B\) 中的非零元素变成零，所以 \(B\) 在 \(A\) 上无挠。每个 \(x\in L\) 乘以适当的非零整数都能成为 \(B\) 中的元素，所以 \(B\) 在 \(K\) 上张成 \(L\)。
+
+	由\cref{n1:thm:integers-dedekind}，\(R\) 为离散赋值环。取 \(S\) 的一组元素个数最少的 \(R\)-模生成元。若存在一个非平凡的线性关系，取所有非零系数的最小赋值 \(r\)，从这些系数中提出统一化元的 \(r\) 次幂。因为等式在域 \(L\) 中成立，可以将这次幂约去。剩下的系数中，赋值为零的那个是单位，可以解出相应的生成元。这样便能少用一个生成元，与选法矛盾。因此这组生成元在 \(R\) 上线性无关，成为一组基。在 \(K\) 上，任何线性关系都可以清去分母化成 \(R\) 上的关系，所以这组基仍然线性无关。它又张成 \(L\)，故有 \(n\) 个元素。
+
+	对每个 \(s\in A\setminus\mathfrak p\)，可取 \(t\in A\) 使 \(st\equiv1\pmod{\mathfrak p}\)。因此 \(s\) 在 \(B/\mathfrak pB\) 中已经可逆，故 \(B/\mathfrak pB\simeq S/\mathfrak pS\)。将上述自由基模 \(\mathfrak pR\) 约化，即得维数为 \(n\)。特别地，\(\mathfrak pB\) 是真理想，包含于某个极大理想。任何包含 \(\mathfrak pB\) 的素理想都非零，因而在 \(B\) 中极大；其收缩是包含极大理想 \(\mathfrak p\) 的真理想，只能是 \(\mathfrak p\)。商环中的理想对应给出所述结论。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 333 行。
+\subsection{分歧指数、剩余次数和基本等式}
+\label{n1:subsec:0505:02}
+
+取 \(A\) 的非零素理想 \(\mathfrak p\)。由素理想分解，写 \(\mathfrak pB=\prod_{i=1}^{g}\mathfrak P_i^{e_i}\)，其中 \(\mathfrak P_i\) 互异，\(e_i\ge1\)。若素理想包含乘积，就必须包含其中一个 \(\mathfrak P_i\)，而非零素理想都是极大理想，所以二者相等。反过来，每个 \(\mathfrak P_i\) 都包含 \(\mathfrak pB\)。因此它们恰是 \(\mathfrak p\) 上方的全部素理想。指数 \(e_i=e(\mathfrak P_i/\mathfrak p)\) 称为\term[fenqizhishu]{分歧指数}[ramification index]，域扩张次数 \(f_i=f(\mathfrak P_i/\mathfrak p)=[k(\mathfrak P_i):k(\mathfrak p)]\) 称为\term[shengyucishu]{剩余次数}[residue degree]。\symidx{\(e(\mathfrak P/\mathfrak p)\)：分歧指数}\symidx{\(f(\mathfrak P/\mathfrak p)\)：剩余次数}若某个 \(e_i>1\)，称 \(\mathfrak p\) 在 \(L\) 中分歧。若所有 \(e_i=1\)，则称它无分歧。
+
+\begin{theorem}[素理想分解的基本等式]\label{n1:thm:prime-degree-sum}
+	设 \(L/K\) 为次数 \(n\) 的数域扩张，\(\mathfrak p\) 为 \(\mathcal O_K\) 的非零素理想，\(\mathfrak P_1,\ldots,\mathfrak P_g\) 为 \(\mathcal O_L\) 中位于它上方的所有素理想。令 \(e_i=e(\mathfrak P_i/\mathfrak p)\)、\(f_i=f(\mathfrak P_i/\mathfrak p)\)，则
+	\begin{equation}\label{n1:eq:prime-degree-sum}
+		\sum_{i=1}^{g}e_i f_i=n .
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	记 \(B=\mathcal O_L,\ k=k(\mathfrak p)\)。中国剩余定理将 \(B/\mathfrak pB\) 分解为各个 \(B/\mathfrak P_i^{e_i}\) 的直积。固定 \(\mathfrak P=\mathfrak P_i\)。因为 \(B/\mathfrak P^{e_i}\) 只有一个极大理想，所有 \(B\setminus\mathfrak P\) 的元素在其中都可逆。因此该商环同构于 \(B_{\mathfrak P}/\mathfrak P^{e_i}B_{\mathfrak P}\)。在离散赋值环 \(B_{\mathfrak P}\) 中取统一化元 \(\pi\)。对 \(0\le j<e_i\)，乘以 \(\pi^j\) 给出
+	\[
+		k(\mathfrak P)\simeq\pi^j B_{\mathfrak P}/\pi^{j+1} B_{\mathfrak P}.
+	\]
+	这是 \(k\)-线性同构，故每层维数为 \(f_i\)。从 \(B_{\mathfrak P}\) 到 \(\pi^{e_i}B_{\mathfrak P}\)，相邻两次幂的商共有 \(e_i\) 个。把它们的维数相加，得第 \(i\) 个商环的 \(k\)-维数为 \(e_i f_i\)。将直积的各分量维数相加，再用\cref{n1:lem:integer-fiber-rank}，即得等式。
+\end{proof}
+
+特别地，当 \(\mathfrak pB\) 自身是素理想时，有 \(g=e_1=1,\ f_1=n\)，称 \(\mathfrak p\) 为\term[duoxingsulixiang]{惰性素理想}[inert prime ideal]。当 \(g=n\) 时，所有 \(e_i=f_i=1\)，称 \(\mathfrak p\) 在 \(L\) 中\term[wanquanfenlie]{完全分裂}[split completely]。
+
+% 纲要位置：数论计划纲要.md，第 334 行。
+% 纲要条目：Dedekind–Kummer 定理
+\subsection{Dedekind–Kummer 定理}
+\label{n1:subsec:0505:03}
+
+选择整元 \(\alpha\in B\) 使 \(L=K(\alpha)\)，记 \(F\in K[T]\) 为其首一最小多项式。各系数是 \(\alpha\) 的共轭元的初等对称式或其相反数，因而都是代数整数。它们又属于 \(K\)，故 \(F\in A[T]\)。由于 \(F\) 首一，用它作带余除法时系数仍在 \(A\) 中，所以代入 \(\alpha\) 给出 \(A[T]/(F)\simeq A[\alpha]\)。要用这个环计算 \(B/\mathfrak pB\)，只需要它在 \(\mathfrak p\) 处生成整个整数环。以下用 \term[DedekindKummerdingli]{Dedekind–Kummer 定理}[Dedekind--Kummer theorem]\footnote{库默尔（Ernst Eduard Kummer，1810--1893），德国数学家，以理想数研究分圆数域中的分解。}说明具体的计算。有关单生成情形及局部条件，可参看\cite[定理~3.41、注记~3.43]{Milne-ANT}。
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Kummer/
+
+\begin{theorem}[Dedekind–Kummer]\label{n1:thm:dedekind-kummer}
+	设 \(L=K(\alpha)\) 为数域扩张，\(A=\mathcal O_K,\ B=\mathcal O_L,\ \alpha\in B\)。设 \(\mathfrak p\) 是 \(A\) 的非零素理想，且将 \(A\setminus\mathfrak p\) 中的元素取逆后有 \(A_{\mathfrak p}[\alpha]=(A\setminus\mathfrak p)^{-1}B\)。设 \(\alpha\) 在 \(K\) 上的首一最小多项式为 \(F\)，其在 \(k(\mathfrak p)[T]\) 中的约化分解为
+	\[
+		\overline F=\prod_{i=1}^{g}h_i^{m_i},
+	\]
+	其中 \(h_i\) 为互异的首一不可约多项式，\(m_i>0\)。任取 \(h_i\) 的首一提升 \(H_i\in A[T]\)，则 \(\mathfrak P_i=\mathfrak pB+H_i(\alpha)B\) 为互异的素理想，并有
+	\[
+		\mathfrak pB=\prod_{i=1}^{g}\mathfrak P_i^{m_i},
+		\qquad k(\mathfrak P_i)\simeq k(\mathfrak p)[T]/(h_i).
+	\]
+	因此 \(e(\mathfrak P_i/\mathfrak p)=m_i\)，\(f(\mathfrak P_i/\mathfrak p)=\deg h_i\)。
+\end{theorem}
+
+\begin{proof}
+	记 \(k=k(\mathfrak p)\)。局部生成的假设及\cref{n1:lem:integer-fiber-rank}的商环计算给出
+	\begin{equation}\label{n1:eq:monogenic-fiber}
+		B/\mathfrak pB\simeq k[T]/(\overline F)
+		\simeq\prod_{i=1}^{g} k[T]/(h_i^{m_i}).
+	\end{equation}
+	在第一个同构中，\(T\) 对应 \(\alpha\bmod\mathfrak pB\)。第二个同构来自互素多项式的中国剩余分解。环 \(k[T]/(\overline F)\) 的极大理想对应于 \(k[T]\) 中包含 \(\overline F\) 的极大理想，即各个 \((h_i)\)。对第 \(i\) 个极大理想取商，便得到剩余域 \(k[T]/(h_i)\)。在 \(k[T]/(\overline F)\) 中，这个映射的核由 \(h_i\) 的类生成。因此回到 \(B\)，核恰为 \(\mathfrak pB+H_i(\alpha)B\)。换一个提升 \(H_i\) 时，在 \(\alpha\) 处的取值之差属于 \(\mathfrak pB\)，所以这个理想不变。
+
+	要找出 \(\mathfrak pB\) 的分解中 \(\mathfrak P_i\) 的指数 \(e_i\)，在\eqref{n1:eq:monogenic-fiber}两边都允许 \(B\setminus\mathfrak P_i\) 中的元素作分母。记第 \(j\) 个分量对应的幂等元为 \(\varepsilon_j\)。因为 \(\varepsilon_i\) 在第 \(i\) 个剩余域中的像为 \(1\)，局部化后它可逆，由 \(\varepsilon_i^2=\varepsilon_i\) 可知其像为 \(1\)。而当 \(j\ne i\) 时，\(\varepsilon_i\varepsilon_j=0\)，迫使 \(\varepsilon_j\) 的像为零。这样只留下第 \(i\) 个分量 \(k[T]/(h_i^{m_i})\)。这个环的唯一极大理想由 \(h_i\) 的类生成。所取分母模 \(h_i\) 都非零，因而在这个分量中已经可逆，局部化不再改变它。
+
+	因此所得 \(k\)-代数的维数为 \(m_i\deg h_i\)。另一方面，由局部化的正合性，也可以在 \(B\) 中先局部化到 \(B_{\mathfrak P_i}\)，再模 \(\mathfrak pB_{\mathfrak P_i}\) 取商。按\cref{n1:thm:prime-degree-sum}证明中的计算，这个商有 \(e_i\) 层，每层的维数为 \(f_i\)，总维数为 \(e_if_i\)。前面已知 \(f_i=\deg h_i>0\)，所以 \(e_i=m_i\)。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 335 行。
+% 纲要条目：指标素数处的失效与修正
+\subsection{指标素数处的失效与修正}
+\label{n1:subsec:0505:04}
+
+在 \(\mathbb Q(\sqrt5)\) 中，可以选 \(\alpha=\sqrt5\) 或 \(\omega=(1+\sqrt5)/2\) 作为生成元。由\cref{n1:thm:quadratic-integers}，整数环是 \(B=\mathbb Z[\omega]\)。因为 \(\alpha=2\omega-1\)，序 \(C=\mathbb Z[\alpha]\) 等于 \(\mathbb Z+2\mathbb Z\omega\)，它在 \(B\) 中的指数是 \(2\)。将 \(C\) 和 \(B\) 分别模 \(2\) 取商后，包含 \(C\subseteq B\) 是否仍给出单射？
+
+\begin{example}\label{n1:exm:index-two-splitting}
+	\(\alpha\) 的最小多项式模 \(2\) 等于 \((T+1)^2\)，故 \(C/2C\simeq\mathbb F_2[T]/((T+1)^2)\)。类 \(T+1\) 是非零幂零元。包含映射 \(C\hookrightarrow B\) 经模 \(2\) 约化后把它送到零，因为 \(\alpha+1=2\omega\)。另一方面，\(\omega^2-\omega-1=0\)，且 \(T^2+T+1\) 在 \(\mathbb F_2\) 中没有根，故 \(B/2B\simeq\mathbb F_4\)。因此 \(2B\) 是素理想，分歧指数为 \(1\)，剩余次数为 \(2\)。在这里，改用整基 \(1,\omega\) 便恢复了正确的分解。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 336 行。
+% 纲要条目：整数环与剩余域的张量积
+\subsection{整数环与剩余域的张量积}
+\label{n1:subsec:0505:05}
+
+对数域扩张 \(L/K\)，在非零素理想 \(\mathfrak p\subset A=\mathcal O_K\) 处取剩余代数，就是把整环 \(B=\mathcal O_L\) 的系数从 \(A\) 换为 \(k(\mathfrak p)\)。映射 \(x\otimes\bar a\mapsto ax\bmod\mathfrak pB\) 给出
+\[
+	B\otimes_A k(\mathfrak p)\simeq B/\mathfrak pB .
+\]
+其逆把 \(\bar x\) 送到 \(x\otimes1\)。若 \(x\in\mathfrak pB\)，写成 \(x=\sum_j a_j b_j\)，其中 \(a_j\in\mathfrak p,\ b_j\in B\)，则 \(x\otimes1=\sum_j b_j\otimes\bar a_j=0\)。所以逆映射与代表元的选取无关。由 \(ax\otimes1=x\otimes\bar a\) 可见两种映射互逆。若直接拿数域 \(L\) 做这个张量积，则每个 \(0\ne a\in\mathfrak p\) 在 \(L\) 中可逆而在 \(k(\mathfrak p)\) 中为零，由 \(x\otimes1=(x/a)\otimes\bar a\) 知所得张量积为零。保留整数环，才能在约化后读出素理想和重数。
+
+\begin{example}[三次数域在 \(23\) 处的分歧]\label{n1:exm:cubic-fiber-23}
+	设 \(\theta^3-\theta-1=0,\ L=\mathbb Q(\theta)\)。由\cref{n1:exm:cubic-disc-minus23}，\(B=\mathcal O_L=\mathbb Z[\theta]\)，且 \(F=T^3-T-1\) 的判别式是 \(-23\)。因此 \(F\) 模 \(23\) 有重根。这个根同时使 \(F\) 和 \(F'\) 为零，也就使 \(3F-TF'=-2T-3\) 为零，故只能是 \(10\)。三根之和为零，余下一根为 \(-20\equiv3\pmod{23}\)。于是
+	\[
+		T^3-T-1=(T-3)(T-10)^2\qquad\text{于 }\mathbb F_{23}[T].
+	\]
+	因此 \(B\otimes_{\mathbb Z}\mathbb F_{23}\simeq
+	\mathbb F_{23}\times\mathbb F_{23}[U]/(U^2)\)，其中第二分量取 \(U=T-10\)。按\cref{n1:thm:dedekind-kummer}，
+	\[
+		23B=(23,\theta-3)(23,\theta-10)^2 .
+	\]
+	两素理想的剩余域都有 \(23\) 个元素。第二分量的 \(\bar U\) 是非零幂零元，正好记录了商环中从 \((23,\theta-10)\) 到其平方多出的一层。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 337 行。
+% 纲要条目：生成序的指标与判据的适用条件
+\subsection{生成序的指标与判据的适用条件}
+\label{n1:subsec:0505:06}
+
+实际使用\cref{n1:thm:dedekind-kummer}时，怎样检验局部生成条件？记 \(C=A[\alpha]\)。由\cref{n1:lem:integer-fiber-rank}，在 \(A_{\mathfrak p}\) 上 \(C\) 的幂基和 \(B\) 的局部基都有 \(n=[L:K]\) 个元素。在后一组基下将 \(1,\alpha,\ldots,\alpha^{n-1}\) 的坐标写成列，得矩阵 \(M\)。局部生成等价于 \(M\) 可逆，即 \(\det M\) 的模 \(\mathfrak p\) 剩余类非零。在底域为 \(\mathbb Q\) 时可直接选用 \(B\) 的整基，这就等价于 \(p\nmid[B:\mathbb Z[\alpha]]\)，见\cref{n1:thm:order-index-discriminant}。对一般底域，须对指定的 \(\mathfrak p\) 检查这个行列式。
+
+\ProseParagraphBreak
+
+例如在\cref{n1:exm:cubic-fiber-23}的三次域中，改用生成元 \(\beta=2\theta\)。由\cref{n1:exm:cubic-generator-index-eight}，\([B:\mathbb Z[\beta]]=8\)，故在 \(5\) 处可以使用 \(\beta\)，在 \(2\) 处则可改用整基计算。最小多项式 \(T^3-4T-8\) 模 \(5\) 化为 \(T^3+T+2\)，代入 \(-1\) 得零。除以 \(T+1=T-4\) 得 \(T^2+4T+2\)。二次因子的判别式模 \(5\) 等于 \(3\)，是非平方元。于是 \(5B\) 有两个不同的素理想因子 \((5,\beta-4)\) 与 \((5,\beta^2+4\beta+2)\)，它们的分歧指数均为 \(1\)，剩余次数分别为 \(1,2\)。

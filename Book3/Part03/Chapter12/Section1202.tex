@@ -1,0 +1,164 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 12.2 对偶与极化
+% 纲要位置：数论计划纲要.md，第 3304 行。
+
+\section{对偶与极化}
+\label{n3:sec:1202}
+
+在椭圆曲线 \(E\) 上，原点除子经过平移 \(t_a:x\mapsto x+a\) 拉回后，变成除子 \((-a)\)，因为 \(-a\) 是被送到原点的点。用拉回的除子减去原点除子，所得零次类就是 \([(-a)-(O)]\)，它确定了平移量 \(a\)。
+
+\ProseParagraphBreak
+
+在高维 Abel 簇上，点的余维大于一，不能沿用这个点除子。给定任一条线丛 \(L\)，仍可比较 \(t_a^*L\) 与 \(L\)，即取 \(t_a^*L\otimes L^{-1}\)。当 \(a=0\) 时这个差是平凡线丛；让 \(a\) 在 Abel 簇上变化，就得到一族线丛。本节用对偶簇参数化这类线丛。我们将证明，若原来的线丛充足，给定这个差就能把平移量限制在有限多个几何点中。
+
+% 纲要位置：数论计划纲要.md，第 3306 行。
+\subsection{代数等价于零的线丛}
+\label{n3:subsec:1202:01}
+
+设 \(A\) 是域 \(k\) 上的 Abel 簇，记 \(\bar k\) 为代数闭包。在 \(A_{\bar k}\) 上，若能在同一个连通代数族中把线丛 \(M\) 变到平凡线丛，就称 \(M\) \term[daishudengjiayuling]{代数等价于零}[algebraically equivalent to zero]。具体地，取连通的 \(\bar k\)-簇 \(T\)、两点 \(t_0,t_1\in T(\bar k)\) 和 \(A_{\bar k}\times T\) 上的线丛，使其在这两点的纤维上分别同构于 \(\mathcal O\) 和 \(M\)。取两个参数簇的积并将两族拉回后作张量积，就能把两条这样的线丛同时变形到 \(\mathcal O\)；取对偶线丛也保留这种变形。因此这些同构类在 Picard 群中构成子群 \(\operatorname{Pic}^0(A_{\bar k})\)。对 \(A\) 上的线丛，换到 \(\bar k\) 后检验这一条件。
+
+\ProseParagraphBreak
+
+记 \(t_a(x)=x+a\)。若 \(L\) 是 \(A\) 上的线丛，则 \(t_a^*L\otimes L^{-1}\) 总是代数等价于零。事实上，写 \(m(x,a)=x+a\)，在 \(A\times A\) 上取 \(m^*L\otimes p_1^*L^{-1}\)。第二个因子作参数，参数为零时得到 \(\mathcal O_A\)，参数为 \(a\) 时就得到所求的线丛。在椭圆曲线 \(E\) 上取 \(L=\mathcal O_E((O))\) 时，\(t_a^{-1}(O)=-a\)，这个差就是 \(\mathcal O_E((-a)-(O))\)。这里出现负号，是因为线丛按平移映射拉回。
+
+% 纲要位置：数论计划纲要.md，第 3307 行。
+\subsection{对偶 Abel 簇与 Poincaré 线丛}
+\label{n3:subsec:1202:02}
+
+若把 \(A\times T\) 上的线丛 \(\mathcal M\) 张量上从 \(T\) 拉回的线丛，每个几何纤维上的同构类都不变。要消去从底上拉回的因子，给这样的族选一个规范代表，可以在零截面 \(e_T:T\to A\times T\) 上固定一个到结构层的同构，比较线丛时也要求保持这个同构。这称为在零截面处的\term[gangxinghua]{刚性化}[rigidification]。设 \(q:A\times T\to T\) 为投影。将 \(\mathcal M\) 换成
+\[
+      \mathcal M\otimes q^*(e_T^*\mathcal M)^{-1}
+\]
+后，在零截面上同一个线丛与其对偶配对，就有了自然的平凡化。从底上张量来的因子在这一步恰好消去。
+
+\ProseParagraphBreak
+
+以下引用 Picard 函子的可表性定理来引入对偶簇。所用的存在性和双对偶结论见 \cite[第~9--10~节，特别是注~9.3、9.4、命题~9.5~及其后的说明]{MilneAbelianVarieties}。
+
+\begin{theoremdefinition}\label{n3:thmdef:dual-abelian-variety}
+ 存在与 \(A\) 同维的\term[duiouAbelcu]{对偶 Abel 簇}[dual abelian variety] \(A^\vee\)，以及 \(A\times A^\vee\) 上的一条\term[Poincarexiancong]{Poincaré 线丛}[Poincaré line bundle] \(\mathcal P_A\)。\footnote{亨利·庞加莱（Henri Poincaré，1854--1912），法国数学家，研究过 Abel 函数及其周期。}\symidx{\(A^\vee\)：Abel 簇的对偶簇}它沿 \(\{0\}\times A^\vee\) 带有刚性化。对任一 \(k\)-概形 \(T\)，对应
+ \[
+           u\longmapsto (1_A\times u)^*\mathcal P_A
+ \]
+ 把态射 \(u:T\to A^\vee\) 与 \(A\times T\) 上沿零截面刚性化、各几何纤维代数等价于零的线丛的同构类一一对应起来。线丛的张量积对应于 \(A^\vee\) 上的加法，平凡线丛对应于零点。双对偶有典范同构 \(A\simeq A^{\vee\vee}\)，在此识别下，交换两个因子就把 \(\mathcal P_A\) 变为 \(A^\vee\) 的 Poincaré 线丛。
+\end{theoremdefinition}
+
+说明一下刚性化在这条定理中的作用。由于 \(A\) 几何整且固有，\(H^0(A,\mathcal O_A)=k\)。对 \(T\) 的仿射开集用平坦换底，得 \(q_*\mathcal O_{A\times T}=\mathcal O_T\)。所以一条线丛的自同构都是乘以从 \(T\) 拉回的可逆函数。给定两条同构的线丛及它们在零截面上的刚性化，任取一个同构，再乘以唯一一个这样的函数，就能使它保持刚性化。因此定理中的同构若要求保持刚性化，就是唯一的。
+
+\ProseParagraphBreak
+
+这项泛性质还规定了同态对偶的方向。若 \(f:A\to B\) 是同态，把 \(\mathcal P_B\) 沿 \(f\times 1\) 拉回，便得到以 \(B^\vee\) 为参数的 \(A\) 上的线丛。相应的态射 \(f^\vee:B^\vee\to A^\vee\) 在点上就是 \(M\mapsto f^*M\)。拉回保持张量积，故 \(f^\vee\) 是同态。复合的拉回次序相反，因此 \((hf)^\vee=f^\vee h^\vee\)。
+
+\ProseParagraphBreak
+
+对偶还保持同态的加法。先看 \(B\times B^\vee\) 上的态射
+\[
+    (b,M)\longmapsto t_b^*M\otimes M^{-1}\in B^\vee .
+\]
+它由 Poincaré 线丛给出。具体地，在 \(B\times B\times B^\vee\) 上分别沿 \((x,b,M)\mapsto(x+b,M)\) 和 \((x,b,M)\mapsto(x,M)\) 拉回 \(\mathcal P_B\)，将第一条线丛与第二条的对偶作张量积，再沿 \(x=0\) 刚性化。所得参数态射在两条坐标轴上都为零，由刚性引理，它恒为零。
+
+\ProseParagraphBreak
+
+固定一个几何点 \(M\in B^\vee(\bar k)\)。记 \(m_B\) 为 \(B\) 的加法。线丛 \(m_B^*M\otimes p_1^*M^{-1}\) 在 \(x=0\) 上的限制同构于 \(M\)，所以将它沿 \(x=0\) 刚性化时，还要张量上 \(p_2^*M^{-1}\)。刚性化后，以 \(b\) 为参数的态射恒为零，因而所得线丛平凡，即 \(m_B^*M\simeq p_1^*M\otimes p_2^*M\)。对同态 \(f,g:A\to B\)，沿 \((f,g)\) 拉回此式，便得 \((f+g)^*M\simeq f^*M\otimes g^*M\)。在全部几何点上检验后即知
+\[
+          (f+g)^\vee=f^\vee+g^\vee,\qquad [n]^\vee=[n].
+\]
+特别地，若 \(i_j,p_j\) 是乘积的两个因子对应的嵌入与投影，对 \(p_ji_j=1\)、\(p_ji_l=0\)（\(j\ne l\)）和 \(\sum_j i_jp_j=1\) 取对偶，可知乘积的对偶就是各因子对偶的乘积，嵌入与投影互换。
+
+% 纲要位置：数论计划纲要.md，第 3308 行。
+\subsection{线丛的拉回公式}
+\label{n3:subsec:1202:03}
+
+现在连续作两次平移，考察线丛的变化量是否相加。所需的几何事实是\term[lifangdingli]{立方定理}[theorem of the cube]：在本章所需的情形，若 \(A^3\) 上的线丛限制到任一坐标为零的面上都平凡，它本身就平凡。一般形式见 \cite[定理~6.1]{MilneAbelianVarieties}。这里可用对偶簇直接验证。以第二、三个坐标为参数，第一坐标为变量。沿第一坐标为零的面取平凡化，便得到一个刚性化族；参数空间连通，且在参数 \((0,0)\) 处纤维平凡，所以各几何纤维都代数等价于零。相应的态射 \(h:A\times A\to A^\vee\) 在两条坐标轴上都为零。由\hyperref[n3:sec:1201]{上一节}的刚性引理，保持原点的态射 \(h\) 是同态，故 \(h(y,z)=h(y,0)+h(0,z)=0\)。将泛线丛沿零态射拉回就得到平凡族。
+
+\ProseParagraphBreak
+
+给定 \(A\) 上的线丛 \(L\)，对非空指标集 \(I\subset\{1,2,3\}\)，以 \(s_I:A^3\to A\) 表示相应坐标之和。暂用加法书写 Picard 群中的张量积。在任何坐标为零的面上，含该坐标的和与去掉该坐标后的和相同，交错和便逐对消去，余下的常值映射拉回也是平凡类。立方定理因此给出
+\[
+ s_{123}^*L-s_{12}^*L-s_{13}^*L-s_{23}^*L
+       +s_1^*L+s_2^*L+s_3^*L=0
+ \qquad\text{于 }\operatorname{Pic}(A^3).
+\]
+对任一扩域上的两点 \(a,b\)，沿 \(x\mapsto(x,a,b)\) 拉回，常值项消失，即得\term[pingfangdingli]{平方定理}[theorem of the square]
+\begin{equation}\label{n3:eq:abelian-square-translation}
+       t_{a+b}^*L\otimes L\simeq t_a^*L\otimes t_b^*L .
+\end{equation}
+
+同一恒等式也算出倍乘的拉回。令 \(F_n=[n]^*L\) 表示 Picard 群中的类。沿 \(x\mapsto(nx,x,-x)\) 拉回时，三个坐标的和变成 \(nx\)，两两和分别是 \((n+1)x,(n-1)x,0\)，三个单项则是 \(nx,x,-x\)。代入交错和，并将常值项去掉，得到
+\[
+    F_{n+1}-2F_n+F_{n-1}=L+[-1]^*L.
+\]
+初值为 \(F_0=0,\ F_1=L\)。两侧逐项相加，先得 \(F_n-F_{n-1}=L+(n-1)(L+[-1]^*L)\)。再求一次和，并以同一递推式向负指标延伸，就得到对每个整数 \(n\)，
+\[
+    F_n=\frac{n(n+1)}2 L+\frac{n(n-1)}2[-1]^*L .
+\]
+特别地，若 \([-1]^*L\simeq L\)，就称 \(L\) 为\term[duichenxiancong]{对称线丛}[symmetric line bundle]，上式还原为
+\begin{equation}\label{n3:eq:symmetric-multiplication-bundle}
+            [n]^*L\simeq L^{\otimes n^2}.
+\end{equation}
+对于任意充足线丛 \(H\)，\(H\otimes[-1]^*H\) 仍充足，而且取逆映射互换这两个因子，故它对称。这就给出了\hyperref[n3:sec:1201]{上一节}计算倍乘次数时所用的线丛。
+
+% 纲要位置：数论计划纲要.md，第 3309 行。
+\subsection{由线丛构造极化}
+\label{n3:subsec:1202:04}
+
+在原点给 \(L\) 选定平凡化。以第一个因子为变量，在 \(A\times A\) 上把平移差的族刚性化，所得线丛为
+\[
+    \mathcal D_L=m^*L\otimes p_1^*L^{-1}\otimes p_2^*L^{-1}.
+\]
+改变原点处的平凡化时，只须将同构乘以适当常数，就仍能保持刚性化。它所确定的态射记为 \(\phi_L:A\to A^\vee\)，在几何点上取值为 \(t_a^*L\otimes L^{-1}\)。由式~\eqref{n3:eq:abelian-square-translation}，\(\phi_L(a+b)=\phi_L(a)+\phi_L(b)\)。两个态射在光滑的 \(A\times A\) 上可由几何点检验相等，故 \(\phi_L\) 是群同态。由于 \(\mathcal D_L\) 在交换两因子时不变，双对偶识别下有 \(\phi_L^\vee=\phi_L\)：沿一方向分类所得的态射是 \(\phi_L\)，交换变量和参数正给出其对偶。
+
+\begin{theoremdefinition}\label{n3:prop:ample-polarization}
+ 设 \(A\) 是域 \(k\) 上的 Abel 簇。若 \(L\) 是 \(A\) 上的充足线丛，则 \(\phi_L:A\to A^\vee\) 是同源。
+ 域 \(k\) 上的同源 \(\lambda:A\to A^\vee\) 若在 \(\bar k\) 上等于某条充足线丛的 \(\phi_L\)，就称 \(\lambda\) 是一个\term[jihua]{极化}[polarization]；若它是同构，则称为\term[zhujihua]{主极化}[principal polarization]。
+\end{theoremdefinition}
+\begin{proof}
+ 换到代数闭包。若核有正维数，取它的约化概形中含原点的连通分支 \(H\)。在代数闭域上，约化概形的自乘积仍约化，所以核的约化概形是子群概形。它有光滑闭点，平移后每个闭点都是光滑点。各连通分支也是彼此的平移，故 \(H\) 是正维 Abel 子簇。令 \(M=L|_H\)。对每个 \(h\in H(\bar k)\)，由 \(\phi_L(h)=0\) 知 \(t_h^*M\simeq M\)。因此 \(\mathcal D_M\) 确定的态射 \(H\to H^\vee\) 在所有几何点上为零。由于 \(H\) 约化，此态射为零，故 \(\mathcal D_M\) 平凡。写 \(m_H\) 为 \(H\) 上的加法，便有 \(m_H^*M\simeq p_1^*M\otimes p_2^*M\)。沿 \(x\mapsto(x,-x)\) 拉回，得到 \(M\otimes[-1]^*M\simeq\mathcal O_H\)。
+
+ 然而 \(M\) 是充足线丛在闭子簇上的限制，仍充足，故 \(M\otimes[-1]^*M\) 也充足。正维固有整簇上的平凡线丛只有常数截面，其张量幂不可能给出射影嵌入。这个矛盾排除了正维核。核既固有又零维，所以有限；又因两簇同维，由\hyperref[n3:sec:1201]{上一节}的同源判据可知 \(\phi_L\) 是同源。
+\end{proof}
+
+定义要求同态在 \(k\) 上，给出它的充足线丛则只需在 \(\bar k\) 上存在（\cite[第~13~节，注~13.2]{MilneAbelianVarieties}）。
+
+\begin{example}\label{n3:exm:elliptic-polarization-degree}
+ 对椭圆曲线 \(E\)，先取 \(L_1=\mathcal O_E((O))\)。由\chapref{n3:ch:05}，在每个扩域 \(K/k\) 上，每个次数零的类都唯一地写成 \(\mathcal O_E((P)-(O))\)，其中 \(P\in E(K)\)。这样的类都是代数等价于零的，因为它们是 \(L_1\) 的平移差；反过来，一条代数等价于零的线丛必有次数零，因为在连通族中，Euler 特征由\cref{n3:prop:hilbert-locally-constant}保持不变，再用曲线的 Riemann--Roch 公式可知次数也不变。由 \(\mathcal O_E(3(O))\) 给出平面三次嵌入知 \(L_1\) 充足，故 \(\phi_{L_1}\) 是同源。以点 \(P\) 表示对应的类，\(\phi_{L_1}(a)\) 就对应于 \(-a\)，故此同源在每个 \(K\) 上都诱导双射。特别取 \(K=k(E^\vee)\)，目标的泛点有一个 \(K\)-有理原像，所以函数域扩张为一次。有限双有理态射到光滑曲线必是同构，因而 \(\lambda_E=\phi_{L_1}\) 是主极化。若取 \(L=\mathcal O_E(d(O))\)，其中 \(d>0\)，则 \(\phi_L(a)\) 由除子 \(d(-a)-d(O)\) 表示，对应点 \(-da\)。用 \(\lambda_E\) 本身来识别 \(E\) 与其对偶时，此同源写成 \([d]\)，次数为 \(d^2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3310 行。
+\subsection{Rosati 对合}
+\label{n3:subsec:1202:05}
+
+先说明如何对同源取逆。设 \(f:A\to B\) 是次数为 \(d\) 的同源，则 \(\ker f\subset A[d]\)，且存在同源 \(g:B\to A\) 使 \([d]_A=g f\)，见 \cite[第~12~页，命题~8.1~后]{MilneAbelianVarieties}。从 \(fgf=f[d]_A=[d]_Bf\) 及 \(f\) 满射且忠实平坦可得 \(fg=[d]_B\)。故将同态群与 \(\mathbb Q\) 张量后，\(g/d\) 就是 \(f\) 的逆。对极化 \(\lambda\) 也可这样取逆。对 \(\operatorname{End}^0_k(A)=\operatorname{End}_k(A)\otimes_{\mathbb Z}\mathbb Q\) 中的 \(u\)，定义
+\[
+              u^\dagger=\lambda^{-1}u^\vee\lambda .
+\]
+这是 \(\lambda\) 的\term[Rosatiduigou]{Rosati 对合}[Rosati involution]。\footnote{卡洛·罗萨蒂（Carlo Rosati，1876--1929），意大利数学家，研究代数曲线上的对应与 Abel 函数。}确实，对偶将复合次序反转，所以 \((uv)^\dagger=v^\dagger u^\dagger\)。又因 \(\lambda^\vee=\lambda\)、\(u^{\vee\vee}=u\)，再取一次即得 \(u\)。
+
+\ProseParagraphBreak
+
+为了说明它的正性，设 \(g=\dim A>0\)。对自同态 \(v\)，约定它在不是同源时次数为零。以 \(\deg([m]-v)\) 为整数 \(m\) 处的值，有唯一的首一多项式 \(P_v(X)\in\mathbb Q[X]\)；它的次数是 \(2g\)。若 \(v\) 只在有理自同态代数中，则选正整数 \(r\) 使 \(rv\) 为自同态，取 \(P_v(X)=r^{-2g}P_{rv}(rX)\)。记其次高项为 \(-\operatorname{Tr}(v)X^{2g-1}\)。次数多项式定理保证这一约定与 \(r\) 无关；同一个迹也等于 \(v\) 在\secref{n3:sec:1204}构造的有理 Tate 模上的线性迹，见 \cite[命题~12.4、12.9]{MilneAbelianVarieties}。
+
+\begin{theorem}[Rosati 正性]\label{n3:thm:rosati-positivity}
+ 对任意非零 \(u\in\operatorname{End}^0_k(A)\)，有 \(\operatorname{Tr}(u^\dagger u)>0\)。
+\end{theorem}
+\begin{proof}
+ 可换到 \(\bar k\)，写 \(\lambda=\phi_L\)，其中 \(L=\mathcal O_A(D)\) 充足。把 \(u\) 乘以适当正整数后，可使 \(u\) 与 \(v=u^\dagger u\) 都是实际的自同态；相应的迹只乘上同一个整数的平方。对任意同态 \(f:A\to A\)，从 \(f\circ t_a=t_{f(a)}\circ f\) 可得 \(\phi_{f^*L}=f^\vee\phi_L f\)。张量两条线丛时，它们的平移差也相乘，故其对应同态相加。于是对每个充分大的正整数 \(m\)，
+ \[
+       \phi_{\mathcal O_A(mD+u^*D)}=\lambda\circ([m]+v).
+ \]
+ 其中 \(u^*D\) 表示线丛 \(u^*L\) 的除子类。对充足除子 \(H\)，Abel 簇的 Riemann--Roch 定理及极化次数公式给出 \(\deg\phi_{\mathcal O_A(H)}=((H^g)/g!)^2\)，见 \cite[定理~13.3]{MilneAbelianVarieties}。这里 \((H^g)\) 是最高自交数。取 \(s>0\) 使 \(L^{\otimes s}\) 很充足。由\cref{n3:thm:projective-serre-vanishing}，对每个 \(0\le j<s\)，将 \(L^{\otimes j}\otimes u^*L\) 用 \(L^{\otimes s}\) 充分扭转，便可由整体截面生成。再张量一次 \(L^{\otimes s}\) 就很充足。因此 \(mD+u^*D\) 对充分大的 \(m\) 充足。将上式两端取次数，再除以 \(\deg\lambda\)，得到
+ \[
+       \deg([m]+v)
+       =\left(\frac{((mD+u^*D)^g)}{(D^g)}\right)^2.
+ \]
+ 左边是 \(P_{-v}(m)\)，其次高项系数是 \(\operatorname{Tr}(v)\)。右边括号中 \(m^{g-1}\) 的系数为 \(g(D^{g-1}\cdot u^*D)/(D^g)\)。比较平方后的系数，即得
+ \[
+       \operatorname{Tr}(u^\dagger u)
+          =2g\,\frac{(D^{g-1}\cdot u^*D)}{(D^g)}.
+ \]
+ 为看出分子为正，仍用 \(sD\) 给出的射影嵌入。因 \(u\ne0\)，其像是正维射影簇。取一个超平面经过像中一点却不包含整个像，它的拉回是 \(A\) 上非空的有效除子，类为 \(su^*D\)。在 \(sD\) 的射影嵌入下，这个有效除子的次数为正，即 \(((sD)^{g-1}\cdot su^*D)>0\)。分母也为正，这就证明了所求的不等式。正性的另一证明见 \cite[定理~17.3]{MilneAbelianVarieties}。
+\end{proof}
+
+\begin{example}\label{n3:exm:product-rosati}
+ 在 \(E\times E\) 上取由两个 \(\lambda_E\) 给出的乘积极化。若整数矩阵 \(U=(u_{ij})\) 作用在两个分量上，则把一个因子嵌入乘积的态射对偶后是向对应因子的投影；整数倍乘的对偶仍是同一个整数的倍乘。因此 \(U^\dagger=U^{\mathsf t}\)。例如 \(U(x,y)=(x+2y,0)\) 时，\(U^\dagger U\) 的矩阵为 \(\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)\)。在有理 Tate 模上，每个对角元作用于一个二维空间，故 \(\operatorname{Tr}(U^\dagger U)=2(1+4)=10\)。这个例子中的 \(U\) 有正维核，正性仍适用。
+\end{example}

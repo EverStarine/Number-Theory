@@ -1,0 +1,43 @@
+% !TeX root = ../Book2.tex
+% 纲要标题：# 第三编　指数和与筛法
+% 纲要位置：数论计划纲要.md，第 1771 行。
+
+\BookPart{指数和与筛法}{n2:part:03}
+\BookPartGuide
+\label{n2:guide:03}
+
+想找相差 \(2\) 的一对素数，可以从大于 \(5\) 的连续 \(N\) 个整数中选取 \(n\)。只要 \(n\) 或 \(n+2\) 被 \(2,3,5\) 中至少一个素数整除，就筛掉这个 \(n\)。对 \(2\)，删去 \(n\) 为偶数的一类。对 \(3\) 和 \(5\)，分别删去 \(n\) 同余于 \(0\) 或 \(-2\) 的两类。合起来，在模 \(30\) 的一个完整周期内，只留下 \(11,17,29\) 三类。在所选的 \(N\) 个整数中，这三类各有 \(\lfloor N/30\rfloor\) 或 \(\lceil N/30\rceil\) 个数。因此按 \(3/30\) 的比例估计，留下的候选数的个数与 \(N/10\) 相差不到 \(3\)。若再用更多的素数筛选，周期变长，留下的剩余类也变多，怎样控制这些误差的总和？
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:12}先研究怎样用指数和描述一列数的小数部分在各区间中的频率。相位是一次式时，指数和是等比数列的和。相位换成高次多项式后，将相隔固定正整数步长的两个相位相减，所得多项式的次数便降低一，由此得到 Weyl 差分。\chapref{n2:ch:13}研究整数区间上的另一类和。非主 Dirichlet 特征在整个周期内的和为零，但取一段不满一个周期的区间时，和未必为零。可以先将区间的示性函数作有限 Fourier 展开，再用完全特征和估计区间上的和。Burgess 方法还借助乘法性，把许多平移后的短和一起估计。
+
+\ProseParagraphBreak
+
+若要同时估计许多模数下的偏差，把单个模数的上界逐一相加，往往损失太多。\chapref{n2:ch:14}的大筛先估计同一个指数多项式在许多分离频率上取值的模平方和，再借 Gauss 和转为本原特征和的均方估计。\chapref{n2:ch:16}研究素数在等差数列中的分布。对每个模数，在互素剩余类和截断端点上取加权计数偏差绝对值的上确界，\cref{n2:thm:bombieri-vinogradov}给出这些上确界之和的估计。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n2:ch:12}{均匀分布与指数和}\arrow[r] & \BookGuideChapter{n2:ch:14}{大筛不等式}\arrow[dr] & \BookGuideChapter{n2:ch:15}{上下界筛}\arrow[d] \\
+	 \BookGuideChapter{n2:ch:13}{不完全特征和}\arrow[ur]\arrow[rr] & & \BookGuideChapter{n2:ch:16}{Bombieri--Vinogradov}\arrow[d] \\
+	 & & \BookGuideChapter*{n2:ch:17}{多维筛与有界素数间隔}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\secref{n2:sec:1402}用\chapref{n2:ch:12}的 Fejér 逼近证明所需的 Fourier 展开。\secref{n2:sec:1404}在同一短区间上比较固定模数的均方估计与\chapref{n2:ch:13}对单个特征的 Burgess 估计。将 von Mangoldt 函数分解为卷积后，\secref{n2:sec:1602}分别用\chapref{n2:ch:13}的 Pólya--Vinogradov 不等式和\chapref{n2:ch:14}的双线性大筛估计两类和。\secref{n2:sec:1604}再用下界筛处理 \(p+2\)，\secref{n2:sec:1702}则用素数分布的平均误差来估计多维筛的加权和。
+
+\ProseParagraphBreak
+
+开头的筛选会留下 \(n=119\)，因为 \(119\equiv29\pmod{30}\)。可是 \(119=7\cdot17\)，\(121=11^2\)，这一对数都是合数。\chapref{n2:ch:15}给出候选数的上下界，并用素因子个数的奇偶说明这些界为何还不能直接给出双生素数。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:17}（选读）固定一组不同的整数 \(h_1,\ldots,h_k\)，看 \(n+h_1,\ldots,n+h_k\) 中有几项是素数。若这个数目对 \(n\) 的加权平均超过 \(1\)，且权非负，就有某个 \(n\) 使至少两项同时为素数。虽然不能预先指定是哪两项，但这两个素数的间隔至多为 \(\max_i h_i-\min_i h_i\)。
+
+\input{Part03/Chapter12/Chapter12}
+\input{Part03/Chapter13/Chapter13}
+\input{Part03/Chapter14/Chapter14}
+\input{Part03/Chapter15/Chapter15}
+\input{Part03/Chapter16/Chapter16}
+\input{Part03/Chapter17/Chapter17}

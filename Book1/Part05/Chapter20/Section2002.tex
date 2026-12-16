@@ -1,0 +1,246 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 20.2 函数域的 Riemann–Roch 定理
+% 纲要位置：数论计划纲要.md，第 1019 行。
+
+\section{函数域的 Riemann–Roch 定理}
+\label{n1:sec:2002}
+
+\hyperref[n1:sec:2001]{上一节}说明，给定统一化元后，可以在每个位置用 Laurent 级数表示一个局部函数。现在从局部展开倒推整体函数：若在有限多个位置给定负次项，并要求在其他位置无极点，能否找到一个有理函数同时满足这些条件？
+
+\ProseParagraphBreak
+
+在 \(k(x)\) 中，要使函数在 \(x=0\) 和 \(x=1\) 各有一个指定的主部，例如 \(a/x\) 和 \(b/(x-1)\)（\(a,b\in k\)），直接把这两项相加就可以。在一般函数域中，这个办法未必可行。比如在章首的曲线上，只许在无穷远点有极点时，就连一个非零的一阶主部也无法实现。下面用除子统一指定各处的精度，并用微分的留数求出可解条件。
+
+% 纲要位置：数论计划纲要.md，第 1021 行。
+\subsection{除子的 adèle 子空间}
+\label{n1:subsec:2002:01}
+
+设 \(K\) 为全常数域 \(k=\mathbb F_q\) 上的一元函数域。在位置 \(P\) 处以 \(v_P\) 为规范化赋值，\(\pi_P\) 为统一化元，\(\mathcal O_P\) 为完备赋值环，\(k_P=\kappa(P)\) 为剩余域。给定除子 \(D=\sum_P n_P P\)，置
+\begin{equation}\label{n1:eq:divisor-adelic-space}
+	\mathbb A(D)=\prod_P\pi_P^{-n_P}\mathcal O_P,\qquad
+	L(D)=K\cap\mathbb A(D),\qquad \ell(D)=\dim_k L(D).
+\end{equation}
+这里 \(K\) 对角嵌入 \(\mathbb A_K\)。每个局部因子只由赋值下界 \(-n_P\) 决定，因此 \(\mathbb A(D)\) 与统一化元的选择无关。相交所得的\term[RiemannRochkongjian]{Riemann--Roch 空间}[Riemann--Roch space]\footnote{黎曼（Bernhard Riemann，1826--1866）研究了给定极点条件的亚纯函数空间。罗赫（Gustav Roch，1839--1866）用微分确定了维数公式中的修正项。}由零元和满足 \((f)+D\ge0\) 的 \(f\in K^\times\) 组成。例如 \(n_P=2\) 准许函数在 \(P\) 处有至多二阶极点，\(n_P=-2\) 则要求它在该处至少有二阶零点。\symidx{\(L(D),\,\ell(D)\)：除子所定的函数空间及其维数}
+
+\ProseParagraphBreak
+
+\(D\) 只有有限多个系数非零，故 \(\mathbb A(D)\) 是紧开加法子群。由\cref{n1:prop:diagonal-global-discrete}，\(K\) 是 adèle 加法群的离散闭子群。因此 \(L(D)=K\cap\mathbb A(D)\) 既是紧集 \(\mathbb A(D)\) 的闭子集，又是离散空间 \(K\) 的子集，故为有限集。特别地，\(L(0)\) 是所有处处无极点的函数组成的空间，由\cref{n1:prop:function-field-principal-divisor}知 \(L(0)=k\)。若 \(a\in K^\times\)，映射 \(f\mapsto a^{-1}f\) 是从 \(L(D)\) 到 \(L(D+(a))\) 的线性同构。若 \(\deg D<0\)，由主除子次数为零，\((f)+D\) 对非零 \(f\) 不可能有效，所以 \(\ell(D)=0\)。
+
+% 纲要位置：数论计划纲要.md，第 1022 行。
+\subsection{有限主部与整体函数的障碍}
+\label{n1:subsec:2002:02}
+
+一个局部函数模去 \(\mathcal O_P\) 就留下其\term[zhubu]{主部}[principal part]，即 Laurent 展开中所有负次项之和。以 \(\mathbb A(D)\) 作模时，可以在每个位置另选精度。具体地，
+\[
+	\mathbb A_K/\mathbb A(D)
+	\simeq\bigoplus_P K_P/\pi_P^{-n_P}\mathcal O_P .
+\]
+取余类只留下有限个非零分量；反过来，有限个局部余类在相应位置各取一个代表，便给出 adèle。例如 \(n_P=-1\) 时，局部余类还保留常数项，因而也可用来指定函数值。
+
+\ProseParagraphBreak
+
+给定代表 \(a=(a_P)\)，所求的整体函数 \(f\) 须满足 \(a-f\in\mathbb A(D)\)。这一条件等价于 \(a\) 在下列空间的像为零：
+\begin{equation}\label{n1:eq:function-principal-part-obstruction}
+	H(D)=\mathbb A_K/(K+\mathbb A(D)),\qquad i(D)=\dim_k H(D).
+\end{equation}
+因为 \(\mathbb A(D)\) 开，\(H(D)\) 是紧群 \(\mathbb A_K/K\) 的离散商（\cref{n1:thm:additive-adele-quotient}），故为有限集。若 \(f\) 是一个解，其他解与 \(f\) 的差恰好遍历 \(L(D)\)。因此全部解组成仿射空间 \(f+L(D)\)，有 \(\ell(D)\) 个自由参数。
+
+\ProseParagraphBreak
+
+当 \(K=k(x)\)、\(D=0\) 时，每个有限位置由一个首一不可约多项式 \(P(x)\) 给出。有限处的主部可取为 \(b_P(x)/P(x)^m\)，其中 \(\deg b_P<m\deg P\)：这是因为模 \(P^m\) 的每个剩余类都有这样的多项式代表。将各分式相加只在所选有限位置留下极点。再加一个多项式，就能配出无穷处以 \(1/x\) 展开的全部负次项。故 \(H(0)=0\)，解只相差常数。对于一般 \(K\)，下面用微分显式写出 \(H(D)\) 上的线性泛函。
+
+% 纲要位置：数论计划纲要.md，第 1023 行。
+\subsection{整体留数定理}
+\label{n1:subsec:2002:03}
+
+为了用留数检验主部，先要说明怎样把整体微分写到每个位置上。对 \(f\in K\) 引入符号 \(\mathrm df\)，由这些符号生成 \(K\)-向量空间 \(\Omega_{K/k}\)，所取的关系为
+\[
+	\mathrm d(f+g)=\mathrm df+\mathrm dg,\qquad
+	\mathrm d(fg)=f\,\mathrm dg+g\,\mathrm df,\qquad
+	\mathrm dc=0\quad(c\in k).
+\]
+称 \(\Omega_{K/k}\) 中的元素为\term[zhengtiweifen]{整体微分}[rational differential]。由\cref{n1:lem:separating-transcendence-element}取分离超越元 \(x\in K\)。在 \(k(x)\) 上，以上关系给出 \(\mathrm df=f'(x)\,\mathrm dx\)。要把计算推广到 \(K\)，取 \(K/k(x)\) 的生成元 \(\theta\)，记其最小多项式为 \(F(Y)\)。对 \(F(\theta)=0\) 求微分，得到
+\[
+	F'(\theta)\,\mathrm d\theta+(\mathrm d_{\mathrm{coeff}}F)(\theta)=0,
+\]
+其中 \(F'\) 表示对 \(Y\) 求导，第二项则是先对各系数求微分再代入 \(\theta\)。因扩张可分，\(F'(\theta)\ne0\)。于是 \(\mathrm d\theta\) 是 \(\mathrm dx\) 的倍数，故 \(K=k(x)[\theta]\) 中每个元素的微分也都是 \(\mathrm dx\) 的倍数。
+
+\ProseParagraphBreak
+
+还要确认 \(\mathrm dx\ne0\)。令 \(\mathrm dx\) 取值为 \(1\)，用刚才的等式给 \(\mathrm d\theta\) 赋值。按乘积法则对 \(\theta\) 的多项式求导时，关系 \(F(\theta)=0\) 及其所有倍式的导数都为零，所以得到 \(K\) 上的求导运算。它给出 \(\Omega_{K/k}\to K\) 的线性映射，把 \(\mathrm dx\) 送到 \(1\)。因此 \(\Omega_{K/k}=K\,\mathrm dx\) 是一维空间。这个构造也说明，换分离超越元只是换一组基。
+
+\ProseParagraphBreak
+
+由\cref{n1:prop:place-laurent-coordinates}，选取 \(u=\pi_P\) 后有 \(K_P=k_P((u))\)。把整体函数在 \(P\) 处展开，再逐项微分，即令 \(\mathrm d(\sum_j b_j u^j)=\sum_j j b_j u^{j-1}\,\mathrm du\)。这个运算满足上述关系，故每个整体微分在 \(P\) 处都给出形如 \(h(u)\,\mathrm du\) 的局部微分。暂以参数 \(u\) 计算
+\[
+	\operatorname{res}_u\!\left(\sum_j a_j u^j\,\mathrm du\right)=a_{-1}
+	\quad\text{于 }k_P .
+\]
+以下计算说明这个系数换参数后不变，并给出它在扩张下的迹公式。
+
+\begin{theoremdefinition}\label{n1:lem:function-field-local-trace-residue}
+	设 \(E/F\) 是有限可分的等特征局部域扩张，记两域的有限剩余域分别为 \(l,k_0\)，统一化元分别为 \(u,t\)。对 \(h\in E\)，有
+	\[
+		\operatorname{res}_{t}\bigl(\operatorname{Tr}_{E/F}(h)\,\mathrm dt\bigr)
+		=\operatorname{Tr}_{l/k_0}\!\left(\operatorname{res}_{u}
+		  \bigl(h\,\tfrac{\mathrm dt}{\mathrm du}\,\mathrm du\bigr)\right).
+	\]
+	特别地，在恒等扩张中取两个统一化元可知，这个系数与局部参数无关，称为微分的\term[liushu]{留数}[residue of a differential]。
+\end{theoremdefinition}
+\begin{proof}
+	插入中间域 \(l((t))\)。它在 \(F=k_0((t))\) 上无分歧，可取 \(l/k_0\) 的一组基作为这一层的基，故迹对 Laurent 级数逐个系数计算。这一层只须在 \(t^{-1}\) 的系数上取迹。
+
+	余下一层 \(E/l((t))\) 全分歧。以下用 \(\operatorname{Tr}\) 表示这一层的迹，记其次数为 \(e\)。写 \(t=T(u)\)，其中 \(T(X)\in l[[X]]\) 的最低次数是 \(e\)。因 \(u\) 的赋值为 \(1\)，\(1,u,\ldots,u^{e-1}\) 的赋值模 \(e\) 互异，故它们是 \(l((t))\)-基。记 \(u\) 的最小多项式为 \(\Phi(X,t)\in l[[t]][X]\)。它是 Eisenstein 多项式：各共轭根在延拓的赋值下均有 \(t\)-进赋值 \(1/e\)，故除首项以外的系数都在 \((t)\) 中，常数项的赋值恰为 \(1\)。
+
+	要比较上式两边，只须对 \(0\le j<e\) 求出幂和 \(\operatorname{Tr}(u^j)\) 的 \(t\)-展开。因 \(\Phi(u,T(u))=\Phi(u,t)=0\)，把 \(u\) 换写成不定元 \(X\) 便有 \(\Phi(X,T(X))=0\) 于 \(l[[X]]\)。在 \(l[[X,t]]\) 中将 \(t\) 换成 \(T(X)+Y\) 后，\(\Phi(X,T(X)+Y)\) 的 \(Y^0\) 项为零。它因此可被 \(Y\) 整除。换回 \(t\)，得到 \(\Phi(X,t)=(T(X)-t)V(X,t)\)，符号已吸收到 \(V\) 中。又 \(V(X,0)=X^e/T(X)\) 是单位。对 \(X\) 求对数导数，得
+	\[
+		\frac{\Phi_X(X,t)}{\Phi(X,t)}
+		=\frac{T'(X)}{T(X)-t}+\frac{V_X(X,t)}{V(X,t)} .
+	\]
+	在 \(l((X))[[t]]\) 中取 \(X^{-j-1}\) 的系数，最后一项没有贡献。为计算左端，先在 \(\Phi\) 的分裂域中将对数导数写成各共轭根 \(\alpha\) 所给的 \(1/(X-\alpha)\) 之和。每个 \(\alpha\) 在分裂域中的离散赋值都为正，所以可按该赋值把分式展开为 \(\sum_{i\ge0}\alpha^i X^{-i-1}\)：模分裂域统一化元的任意给定次幂，只有有限项须保留。将各根的贡献相加，\(X^{-j-1}\) 的系数就是 \(\sum_\alpha\alpha^j=\operatorname{Tr}(u^j)\)，属于 \(l[[t]]\)。右端第一项在原来的 \(l((X))[[t]]\) 中按 \(t\) 展开，故
+	\[
+		\operatorname{Tr}(u^j)=
+		\sum_{m\ge0}t^m\operatorname{res}_{u}
+		\left(\frac{u^j T'(u)}{T(u)^{m+1}}\,\mathrm du\right).
+	\]
+	固定 \(m\ge0\)，将两边乘以 \(t^{-m-1}\) 后取 \(t^{-1}\) 的系数，左边是 \(\operatorname{res}_t(\operatorname{Tr}(t^{-m-1}u^j)\,\mathrm dt)\)，右边是 \(\operatorname{res}_u(t^{-m-1}u^j T'(u)\,\mathrm du)\)。这就证明了 \(h=t^{-m-1}u^j\) 的情形。对 \(h=t^a u^j,\ a\ge0\)，两边均无极点。由基展开，每个 \(h\) 都由这些情形按 Laurent 级数组合而成，只有有限多个负次幂可能有贡献。最后沿塔取迹，得到原式。
+\end{proof}
+
+在位置 \(P\) 处将这个留数记为 \(\operatorname{res}_P\)。换参数时两个统一化元之间的形式导数是单位，故 \(v_P(h(u))\) 也与参数无关，记为 \(v_P(h(u)\,\mathrm du)\)。局部微分在 \(P\) 处的阶非负时，称它在该处正则。
+
+\ProseParagraphBreak
+
+设 \(p=\operatorname{char}k\)。非零整体微分 \(\omega=b\,\mathrm dx\) 在各处的展开均非零。事实上，设 \(v\) 是 \(P\) 在 \(k(x)\) 上的限制，\(t\) 是 \(v\) 处的局部参数。在 \(K_P\) 中写 \(t=T(u)\)。若 \(T'(u)=0\)，则 \(T(u)\) 的非零项指数便全被 \(p\) 整除，且系数域完美，所以 \(t\) 在 \(K_P\) 中为 \(p\) 次幂。但 \(t\) 是底域完备化的统一化元，赋值为 \(1\)，在底域完备化中没有 \(p\) 次根。若添入这样的根，便得到不可分子扩张，与局部扩张可分矛盾。在 \(k(x)\) 的有限处取相应的首一不可约多项式 \(R(x)\) 为 \(t\)，则 \(\mathrm dt=R'(x)\,\mathrm dx\)，其中 \(R'(x)\) 是局部单位。在无穷处取 \(t=1/x\)，则 \(\mathrm dx=-t^{-2}\,\mathrm dt\)。因此 \(\mathrm dx\) 在 \(P\) 处确实不为零。
+
+\ProseParagraphBreak
+
+扩张 \(K/k(x)\) 只有有限多个位置分歧。事实上，除去生成元的首一最小多项式各系数有极点或判别式有零点的位置，约化多项式可分，因而可在有限无分歧扩张中提升它的全部根。除这些例外位置上方的点、\(b\) 的零极点和 \(x\) 的极点外，\(\mathrm dt\) 在上方仍是参数的微分，所以 \(v_P(\omega)=0\) 几乎处处。由此定义\term[dianfanchuzi]{典范除子}[canonical divisor] \(W=(\omega)=\sum_P v_P(\omega)P\)。把 \(\omega\) 换成 \(f\omega\)（\(f\in K^\times\)）时，它增加主除子 \((f)\)。
+
+\begin{theorem}[整体留数和公式]\label{n1:thm:function-field-residue-sum}
+	设 \(K\) 的全常数域为有限域 \(k\)，\(\omega\in\Omega_{K/k}\)。则
+	\[
+		\sum_P\operatorname{Tr}_{k_P/k}\operatorname{res}_P(\omega)=0 .
+	\]
+\end{theorem}
+\begin{proof}
+	先看 \(F=k(x)\)。将 \(h(x)\,\mathrm dx\) 的有理系数函数 \(h\) 在足以分裂所有分母的有限常数扩张中作部分分式分解。在一个不可约多项式所对应的位置上，扩常数后各个根处的留数是原留数在各个剩余域嵌入下的像：原局部参数 \(P(x)\) 在每个根处仍是一阶参数，系数只经嵌入。它们的和就是剩余域迹。因此可在所有极点均为有理点的情形计算。多项式乘 \(\mathrm dx\) 在有限处无极点，在无穷处以 \(1/x\) 展开也没有留数。对于 \(c\,\mathrm dx/(x-a)^m\)，在无穷处令 \(t=1/x\)，得到 \(-ct^{m-2}(1-at)^{-m}\,\mathrm dt\)。所以 \(m\ge2\) 时在 \(a\) 和无穷处的留数都为零，\(m=1\) 时分别为 \(c,-c\)。逐项相加便得有理函数域的结论。
+
+	现在写 \(\omega=b\,\mathrm dx\)，\(K/F\) 有限可分。在 \(F\) 的任一位置 \(v\)，\(K\otimes_F F_v\) 是各 \(K_P\)（\(P\mid v\)）的积（\cref{n1:lem:adelic-basis}），故 \(\operatorname{Tr}_{K/F}(b)\) 在 \(v\) 处等于各个局部迹之和。在 \(v\) 处写 \(\mathrm dx=c_v\,\mathrm dt\)，其中 \(c_v\in F_v\)。对 \(h=bc_v\) 用\cref{n1:lem:function-field-local-trace-residue}，再用迹的 \(F_v\)-线性和剩余域迹的传递性，就把 \(P\mid v\) 的各项之和化为 \(\operatorname{Tr}_{k_v/k}\operatorname{res}_v(\operatorname{Tr}_{K/F}(b)\,\mathrm dx)\)。在 \(F\) 的各处再求和，按第一步即为零。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1024 行。
+\subsection{留数对偶}
+\label{n1:subsec:2002:04}
+
+固定一支非零整体微分 \(\omega\)，对 \(a,b\in\mathbb A_K\) 定义
+\begin{equation}\label{n1:eq:global-residue-pairing}
+	[a,b]_\omega=\sum_P\operatorname{Tr}_{k_P/k}
+	                      \operatorname{res}_P(a_P b_P\omega)\in k .
+\end{equation}
+几乎处处 \(a_P,b_P,\omega\) 均整，故和式有限。两个整体函数的乘积再乘以 \(\omega\) 仍是整体微分，所以按整体留数和公式，\(K\) 与自身正交。为了从这条必要条件得到解主部问题的充分条件，还须确定 \(K\) 的整个正交补。
+
+\begin{lemma}\label{n1:lem:adelic-functions-annihilator}
+	式~\eqref{n1:eq:global-residue-pairing}把 \(\mathbb A_K\) 辨认为其连续 \(k\)-线性对偶，其中 \(k\) 取离散拓扑。在这个配对下，\(K^\perp=K\)，且 \(\mathbb A(D)^\perp=\mathbb A((\omega)-D)\)。
+\end{lemma}
+\begin{proof}
+	先取一个位置，写 \(\omega=h(u)\,\mathrm du\)。连续 \(k\)-线性泛函 \(\lambda:K_P\to k\) 消去某个 \(u^N\mathcal O_P\)。在 \(k_Pu^j\)（\(j<N\)）上，利用非退化的有限域迹配对，存在唯一 \(c_{-1-j}\in k_P\) 使
+	\(\lambda(zu^j)=\operatorname{Tr}_{k_P/k}(zc_{-1-j})\)。这些系数组成 Laurent 级数 \(c(u)\)，其中最低可能出现的指数是 \(-N\)。逐项配对可见 \(\lambda(a)=\operatorname{Tr}_{k_P/k}\operatorname{res}_P(a c(u)\,\mathrm du)\)，于是表示元为 \(b_P=c(u)/h(u)\)。同一计算说明，消去全部 \(u^{-n_P}\mathcal O_P\) 的条件正是 \(v_P(b_P)+v_P(\omega)\ge n_P\)。
+
+	任一 adèle 上的连续泛函消去一个基本零邻域，其中几乎所有因子是 \(\mathcal O_P\)。因此逐处所得的 \(b_P\) 几乎处处整，组成 adèle。将该 adèle 代入式~\eqref{n1:eq:global-residue-pairing}得到原泛函：两者在有限支集元组上一致，而这些元组在限制直积中稠密。反过来每个 \(b\) 的配对都消去一个基本零邻域，故连续。逐处的唯一性同时给出了整个表示的唯一性和关于 \(\mathbb A(D)^\perp\) 的等式。
+
+	现在求对角域的正交补。先设 \(K=k(x)\)，\(\omega=\mathrm dx\)。令 \(b\) 与 \(k(x)\) 正交。用有理函数分别消去 \(b\) 的有限主部以及无穷处的非正次部分，即可减去一个对角元，使 \(b\) 在有限处均整、在无穷处展开为 \(\sum_{j\ge1} b_j t^j\)，其中 \(t=1/x\)。这种减法由部分分式和多项式完成，且保持正交性。要逐个读出无穷处的系数，分别用 \(x^m=t^{-m}\) 与 \(b\) 配对，\(m\ge0\)。有限处的留数均为零，而 \(\mathrm dx=-t^{-2}\,\mathrm dt\)，所得等式是 \(-b_{m+1}=0\)。于是 \(b_\infty=0\)。
+
+	若仍有一个有限分量 \(b_P\ne0\)，记其阶为 \(s\ge0\)。用 \(c(x)/P(x)^{s+1}\) 测试，其中 \(c(x)\) 可任取模 \(P\) 的剩余类。除 \(P\) 外各处均无贡献；在 \(P\) 处，由 \(\mathrm dx=\mathrm dP/P'(x)\)，留数是 \(b_P/P^s\)、\(c\) 及 \(1/P'(x)\) 的剩余类之积。有限域迹配对非退化，可以使其迹非零，矛盾。故减去对角元后 \(b=0\)。
+
+	对一般 \(K\)，仍先用 \(\mathrm dx\) 配对，置 \(F=k(x)\)。取 \(K/F\) 的基 \(e_i\) 及其迹对偶基 \(e_i^*\)。由\cref{n1:lem:adelic-basis}写 \(b=\sum_i b_i e_i^*\)，其中 \(b_i\in\mathbb A_F\)。令 \(z\in F\)，以 \(ze_i\) 测试。由于 \(\operatorname{Tr}_{K/F}(e_i e_j^*)=\delta_{ij}\)，在每个底域位置 \(v\) 上方将 \(ze_i b\) 的局部迹相加，所得正是 \(z(b_i)_v\)。再按局部迹与留数的相容性求和，得到
+	\[
+		[ze_i,b]_{\mathrm dx,K}=[z,b_i]_{\mathrm dx,F}.
+	\]
+	若 \(b\) 消去整个 \(K\)，有理域情形给出各 \(b_i\in F\)，故 \(b\in K\)。反向包含已由留数和公式证明。最后换成 \(\omega=h\,\mathrm dx\)，只是在第二个变量上乘 \(h\in K^\times\)；这保持对角子域，故仍有 \(K^\perp=K\)。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:adelic-residue-duality}
+	设 \(D=\sum_P n_P P\) 为除子，令
+	\[
+		\Omega(D)=\{\,\eta\in\Omega_{K/k}:v_P(\eta)\ge n_P\text{ 对一切 }P\,\},
+	\]
+	其中约定 \(v_P(0)=+\infty\)。则
+	\[
+		H(D)\times\Omega(D)\longrightarrow k,\qquad
+		([a],\eta)\longmapsto
+		\sum_P\operatorname{Tr}_{k_P/k}\operatorname{res}_P(a_P\eta)
+	\]
+	是完美配对，即由此配对可将任一方同构到另一方的 \(k\)-线性对偶。特别地，有整体函数 \(f\) 满足 \(a-f\in\mathbb A(D)\)，当且仅当此和对每支 \(\eta\in\Omega(D)\) 都为零。
+\end{theorem}
+\begin{proof}
+	向 \(a\) 加上整体函数，留数和由\cref{n1:thm:function-field-residue-sum}保持不变；加上 \(\mathbb A(D)\) 的元组，各处新增的微分均正则，留数也不变。固定 \(\omega\ne0\)，写 \(W=(\omega)\)。因为 \(H(D)\) 带离散拓扑，它的每个线性泛函都连续。沿商映射拉回到 \(\mathbb A_K\) 后，所得泛函在 \(K+\mathbb A(D)\) 上取零。由\cref{n1:lem:adelic-functions-annihilator}，这些泛函的表示元恰是
+	\[
+		K^\perp\cap\mathbb A(D)^\perp
+		=K\cap\mathbb A(W-D)=L(W-D).
+	\]
+	乘以 \(\omega\) 把这个空间同构到 \(\Omega(D)\)。所以所给映射把 \(\Omega(D)\) 同构到 \(H(D)^*\)。有限维向量空间的对偶分离点，给出另一侧的非退化性及最后的判据。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1025 行。
+\subsection{亏格和 Euler 特征}
+\label{n1:subsec:2002:05}
+
+现在让一个位置的极点上界增加一级。在该处，新增的一个 Laurent 系数可在 \(k_P\) 中任取，因而提供 \(\deg P\) 个 \(k\)-维参数。其中能从整体函数取得的参数贡献给 \(\ell(D+P)-\ell(D)\)，其余参数则用来消去原有的主部障碍。把这两种作用放入同一正合列即可精确计数。
+
+\begin{proposition}\label{n1:prop:principal-part-euler-characteristic}
+	设 \(D\) 为除子，\(P\) 为一个位置，记 \(\chi(D)=\ell(D)-i(D)\)。则 \(\chi(D+P)-\chi(D)=\deg P\)。
+\end{proposition}
+\begin{proof}
+	由自然包含与取商得到正合列
+	\[
+	\begin{aligned}
+		0\longrightarrow L(D)\longrightarrow L(D+P)
+		&\longrightarrow \mathbb A(D+P)/\mathbb A(D)\\
+		&\longrightarrow H(D)\longrightarrow H(D+P)\longrightarrow0 .
+	\end{aligned}
+	\]
+	中间的局部商映到 \(H(D)\) 时取同一个 adèle 的类。若它映为零，写其代表为 \(f+b\)，其中 \(f\in K,\ b\in\mathbb A(D)\)，便有 \(f\in L(D+P)\)，这验证了此处的正合性。\(H(D)\) 中恰有来自 \(\mathbb A(D+P)\) 的类在 \(H(D+P)\) 中消失，最右一箭头则是满射。最左各项的正合性直接来自交的定义。在 \(P\) 处取 \(u^{-n_P-1}\) 的系数，将局部商辨认为 \(k_P\)。取交错维数和便得结论。
+\end{proof}
+
+定义 \(K/k\) 的\term[kuige]{亏格}[genus]为 \(g=i(0)\)。留数对偶说明 \(g=\dim_k\Omega(0)\)，即处处正则的整体微分的维数。上述的差 \(\chi(D)\) 称为除子 \(D\) 的\term[Eulertezhen]{Euler 特征}[Euler characteristic]。由 \(L(0)=k\) 得 \(\chi(0)=1-g\)。一个除子可以由零除子逐次加上或减去单个位置所得，沿这些步骤应用上命题，便有
+\begin{equation}\label{n1:eq:function-field-euler-characteristic}
+	\chi(D)=\deg D+1-g .
+\end{equation}
+
+% 纲要位置：数论计划纲要.md，第 1026 行。
+% 纲要条目：Riemann–Roch 定理与极点的阶
+\subsection{Riemann–Roch 定理与极点的阶}
+\label{n1:subsec:2002:06}
+
+留数对偶把主部障碍的维数换成另一个除子空间的维数。这样，式~\eqref{n1:eq:function-field-euler-characteristic}就成为关于整体函数的\term[RiemannRochdingli]{Riemann--Roch 定理}[Riemann--Roch theorem]。
+
+\begin{theorem}[Riemann--Roch]\label{n1:thm:function-field-riemann-roch}
+	设 \(K\) 为全常数域 \(k=\mathbb F_q\) 上的一元函数域，亏格为 \(g\)。取任一非零整体微分 \(\omega\)，记 \(W=(\omega)\)。对每个除子 \(D\)，有
+	\begin{equation}\label{n1:eq:function-field-riemann-roch}
+		\ell(D)-\ell(W-D)=\deg D+1-g .
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	由\cref{n1:thm:adelic-residue-duality}，\(i(D)=\dim_k\Omega(D)\)。将 \(\eta\) 写成 \(f\omega\)，当 \(f\ne0\) 时，各处的不等式 \(v_P(\eta)\ge n_P\) 就是 \((f)+W-D\ge0\)。零微分对应于零函数，故 \(\dim_k\Omega(D)=\ell(W-D)\)。代入式~\eqref{n1:eq:function-field-euler-characteristic}即得所述公式。以除子与微分叙述的同一定理见\cite[定理~1.5.15]{Stichtenoth-FunctionFields}。
+\end{proof}
+
+\begin{corollary}\label{n1:cor:canonical-degree-and-vanishing}
+	在上定理的条件下，\(\ell(W)=g,\ \deg W=2g-2\)。当 \(\deg D>2g-2\) 时，
+	\(\ell(D)=\deg D+1-g\)，且式~\eqref{n1:eq:function-principal-part-obstruction}的空间 \(H(D)\) 为零。
+\end{corollary}
+\begin{proof}
+	依次取 \(D=0,W\)，用 \(\ell(0)=1\) 得到前两个等式。若 \(\deg D>2g-2\)，则 \(W-D\) 的次数为负，\(L(W-D)=0\)。将这一点用于 Riemann--Roch 公式和留数对偶即可。
+\end{proof}
+
+\begin{example}\label{n1:exm:rr-rational-field}
+	在 \(k(x)\) 中，\(\mathrm dx\) 在每个有限位置的阶为零，在 \(\infty\) 处的阶为 \(-2\)，故 \(W=-2\infty\)。没有处处正则的非零微分，因而 \(g=0\)。当 \(m\ge0\) 时，\(L(m\infty)\) 由次数不超过 \(m\) 的多项式组成。当 \(m<0\) 时，还要求在无穷处有至少 \(-m\) 阶的零点，只有零函数满足要求。于是 \(\ell(m\infty)=\max(m+1,0)\)。对 \(m=-2\)，有 \(\ell(-2\infty)=0,\ i(-2\infty)=1\)：若函数在每个有限处都整，要在无穷处指定模 \(t^2\) 的数据 \(a_0+a_1t\)，其中 \(t=1/x\)，则函数只能是常数，故须 \(a_1=0\)。由 \((\mathrm dx)=-2\infty\)，\(\Omega(-2\infty)\) 以 \(\mathrm dx\) 为基，且 \(\operatorname{res}_{\infty}((a_0+a_1t)\,\mathrm dx)=-a_1\)。
+\end{example}
+
+\begin{example}\label{n1:exm:rr-elliptic-five}
+	在 \(k=\mathbb F_5\) 上取 \(K=k(x,y)\)，其中 \(y^2=x^3-x\)。右边有三个单根，故不是 \(k(x)\) 的平方，扩张 \(K/k(x)\) 为可分二次扩张。在 \(x\) 的极点上方，设分歧指数为 \(e\)，则 \(v(x)=-e,\ 2v(y)=-3e\)，故 \(3e\) 为偶数。扩张次数为二，\(1\le e\le2\)，所以 \(e=2\)。由 \(\sum ef=2\)，上方只有一个位置 \(O\)，且剩余次数为 \(1\)。无穷位置的剩余域是 \(k\)，所以 \(\kappa(O)=k\)。全常数域嵌入这个剩余域，故正是 \(k\)，且 \(\deg O=1\)。有 \(v_O(x)=-2,\ v_O(y)=-3\)，于是 \(t=x/y\) 是 \(O\) 处的统一化元。
+
+	考察 \(\omega=\mathrm dx/(2y)\)。在有限位置若 \(y\) 是单位，方程模底域素理想在 \(y\) 处可分，扩张无分歧，故 \(\mathrm dx\) 和 \(\omega\) 都有阶零。若 \(y\) 在该处消失，则 \(x\) 约化为 \(x^3-x\) 的一个单根 \(a\)，且 \(2v(y)=v(x-a)\)，所以分歧指数为二，\(y\) 是统一化元。由
+	\(2y\,\mathrm dy=(3x^2-1)\,\mathrm dx\) 得 \(\omega=\mathrm dy/(3x^2-1)\)，在这里也有阶零。在 \(O\) 处，\(xt^2=x^2/(x^2-1)=1+1/(x^2-1)\)，最后一项的赋值为 \(4\)。因此 \(x\) 的 Laurent 展开以 \(t^{-2}\) 开始，故 \(\mathrm dx\) 的首项是 \(-2t^{-3}\,\mathrm dt\)；\(y\) 的阶恰为 \(-3\)。于是 \(W=(\omega)=0\)。因此 \(g=\ell(W)=1\)，而 \(\ell(mO)=m\) 对所有 \(m\ge1\) 成立。
+
+	特别地，\(L(O)=k\)，\(L(2O)\) 的基为 \(1,x\)，\(L(3O)\) 的基为 \(1,x,y\)。它们的线性无关性也可直接由各项不同的极阶读出。若只在 \(O\) 处指定非零的一阶主部 \(c/t\)，其他位置均要求整，则 \(\omega\) 在 \(O\) 处的系数是单位，\((c/t)\omega\) 在此的留数非零。留数判据由此解释了为什么极点上界从零增至一时还没有出现新的函数。
+\end{example}

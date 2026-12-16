@@ -1,0 +1,113 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 5.5 解析导子与凸性界
+% 纲要位置：数论计划纲要.md，第 1497 行。
+
+\section{解析导子与凸性界}
+\label{n2:sec:0505}
+
+\chapref{n2:ch:04}固定 \(\sigma\)，估计 \(\zeta(\sigma+it)\) 的大小随高度 \(t\) 怎样变化。对于 \(L(\sigma+it,\chi)\)，还可以在同一高度比较不同导子 \(q\) 的本原特征。例如 \(t=0\) 时，怎样估计 \(L(1/2,\chi)\) 随 \(q\) 增大而可能达到的大小？
+
+\ProseParagraphBreak
+
+固定 \(\sigma>1\)，由 \(|\chi(n)|\le1\) 得 \(|L(\sigma+it,\chi)|\le\zeta(\sigma)\)，这个界与 \(q\) 无关。用函数方程把左边界的值换到右边界时，完成因子的比会引入 \(q\) 的幂，\(\Gamma\) 商还给出随 \(|t|\) 变化的幂。将两条边界的估计作条带内插，就能在中间同时控制导子和高度。
+
+% 纲要位置：数论计划纲要.md，第 1499 行。
+\subsection{完成因子的局部参数}
+\label{n2:subsec:0505:01}
+
+令 \(\chi\) 是导子为 \(q\) 的本原特征，并写 \(\chi(-1)=(-1)^a\)，其中 \(a=0\) 或 \(1\)。置 \(\Gamma_{\mathbb R}(z)=\pi^{-z/2}\Gamma(z/2)\)。式\eqref{n2:eq:dirichlet-completion}把完成函数写成
+\[
+ \Lambda(s,\chi)=q^{(s+a)/2}\Gamma_{\mathbb R}(s+a)L(s,\chi).
+\]
+\(q\) 记录有限素数处的导子，平移量 \(a\) 则记录实位置的奇偶性。设 \(s=\sigma+it\)。把完成因子移项，得到原函数与对偶函数的关系
+\begin{equation}\label{n2:eq:primitive-dirichlet-gamma-quotient}
+ \begin{aligned}
+ L(s,\chi)&=\varepsilon_\chi X_a(s,q)L(1-s,\bar\chi),\\
+ X_a(s,q)&=(q/\pi)^{1/2-s}
+            \frac{\Gamma((1-s+a)/2)}{\Gamma((s+a)/2)} .
+ \end{aligned}
+\end{equation}
+等式按亚纯恒等式理解。在临界线上 \(1-s=\bar s\)，\(\Gamma\) 商的分子与分母互为共轭，幂因子也有模长 \(1\)，故 \(|X_a(1/2+it,q)|=1\)。
+
+% 纲要位置：数论计划纲要.md，第 1500 行。
+\subsection{Dirichlet \texorpdfstring{\(L\)}{L} 函数的解析导子}
+\label{n2:subsec:0505:02}
+
+在临界线 \(s=1/2+it\) 上，完成因子的 \(\Gamma\) 项是 \(\Gamma_{\mathbb R}(1/2+a+it)\)。把平移量 \(a+it\) 的尺度与有限导子 \(q\) 相乘，本章取
+\begin{equation}\label{n2:eq:dirichlet-analytic-conductor}
+ C(\chi,t)=q(1+|a+it|)
+\end{equation}
+作为这个点的\term[jiexidaozi]{解析导子}[analytic conductor]。\symidx{\(C(\chi,t)\)：本原 Dirichlet 特征在高度 \(t\) 的解析导子}由于 \(0\le a\le1\)，有
+\[
+ q(1+|t|)\le C(\chi,t)\le 2q(1+|t|).
+\]
+因此只需估计量级时，可以直接用 \(q(1+|t|)\)。例如同取模 \(5\)，本原二次特征是偶特征，本原四阶特征是奇特征。在 \(t=0\) 处，式\eqref{n2:eq:dirichlet-analytic-conductor}给出的解析导子分别为 \(5\) 和 \(10\)，差别来自 \(a=0,1\) 两种 \(\Gamma\) 平移。随高度变化时，两个解析导子都与 \(5(1+|t|)\) 同阶。
+
+% 纲要位置：数论计划纲要.md，第 1501 行。
+\subsection{竖直带上的增长估计}
+\label{n2:subsec:0505:03}
+
+设 \(\sigma\) 限于固定的有界区间。把式\eqref{n2:eq:gamma-vertical-abs}用于 \(\Gamma\) 商，在 \(|t|\to\infty\) 时一致地得到
+\[
+ |X_a(\sigma+it,q)|=
+    \left(\frac{q|t|}{2\pi}\right)^{1/2-\sigma}
+       \bigl(1+O(1/|t|)\bigr).
+\]
+这是因为分子和分母中都有 \(e^{-\pi |t|/4}\)，而 \(|t|/2\) 的幂指数之差为 \((1-\sigma+a)/2-(\sigma+a)/2=1/2-\sigma\)。误差常数与 \(q\) 无关，对两种奇偶性也可共同选取。
+
+\ProseParagraphBreak
+
+固定 \(0<\delta<1/4\)。在右边界 \(\sigma=1+\delta\)，绝对收敛给出 \(|L(s,\chi)|\le\zeta(1+\delta)\)。在左边界 \(\sigma=-\delta\)，对偶点的实部同样是 \(1+\delta\)，所以 \(L(1-s,\bar\chi)\) 也由 \(\zeta(1+\delta)\) 控制。再由式\eqref{n2:eq:primitive-dirichlet-gamma-quotient}及 \(|\varepsilon_\chi|=1\) 得
+\begin{equation}\label{n2:eq:dirichlet-boundary-convexity}
+ |L(-\delta+it,\chi)|\ll_\delta
+      q^{1/2+\delta}(1+|t|)^{1/2+\delta}.
+\end{equation}
+此式也包括有界高度。在左边界上，分子中 \(\Gamma\) 函数的自变量实部为 \((1+\delta+a)/2>0\)，分母中 \(\Gamma\) 函数的倒数处处全纯。提出 \(q^{1/2+\delta}\) 后，只须对两种 \(a\) 和有界区间内的 \(t\) 取最大值。
+
+% 纲要位置：数论计划纲要.md，第 1502 行。
+\subsection{本原特征的凸性界}
+\label{n2:subsec:0505:04}
+
+左边界的估计含 \(q^{1/2+\delta}\)，右边界的估计与 \(q\) 无关。要内插这两条界，可以先乘一个关于 \(s\) 的全纯幂因子，使两条边界的常数都与 \(q\) 无关。内插完毕，再把幂因子除去。
+
+\begin{theorem}\label{n2:thm:dirichlet-hybrid-convexity}
+	设 \(\chi\) 是导子为 \(q>1\) 的本原 Dirichlet 特征，\(\varepsilon>0\)。对一切 \(0\le\sigma\le1\)、\(t\in\mathbb R\)，有
+	\begin{equation}\label{n2:eq:dirichlet-hybrid-convexity}
+	 |L(\sigma+it,\chi)|\ll_\varepsilon
+	    \bigl(q(1+|t|)\bigr)^{(1-\sigma)/2+\varepsilon}.
+	\end{equation}
+	隐含常数对所有这些特征相同。对导子为 \(1\) 的本原主特征，式\eqref{n2:eq:dirichlet-hybrid-convexity}在 \(|t|\ge2\) 时成立。
+\end{theorem}
+\begin{proof}
+	取 \(0<\delta<\min(1/4,2\varepsilon)\)。当 \(q>1\) 时，本原特征非主，\(L(s,\chi)\) 为整函数。为了使两条边的常数都与 \(q\) 无关，在条带 \(-\delta\le\Re s\le1+\delta\) 上考虑
+	\[
+	  g(s)=q^{(s-1-\delta)/2}L(s,\chi).
+	\]
+	在右边界，幂因子的模等于 \(1\)；在左边界，它恰好消去式\eqref{n2:eq:dirichlet-boundary-convexity}中的 \(q^{1/2+\delta}\)。于是 \(g\) 的两个边界指数从左至右分别为 \(1/2+\delta\) 与 \(0\)，边界常数只依赖于 \(\delta\)。
+
+	对每个固定的 \(q,\chi\)，式\eqref{n2:eq:dirichlet-l-strip-polynomial}给出应用\cref{n2:prop:pl-strip}所需的带内多项式增长。该命题中，带内的粗界只用来令水平边的贡献趋于零，最后的常数仅由条带及两条竖边的界决定。式\eqref{n2:eq:strip-interpolation}因而给出
+	\[
+	 |g(\sigma+it)|\ll_\delta
+	     (1+|t|)^{(1/2+\delta)(1+\delta-\sigma)/(1+2\delta)}
+	     =(1+|t|)^{(1+\delta-\sigma)/2}.
+	\]
+	恢复 \(q\) 的幂并用 \(\delta/2<\varepsilon\)，即得所求。\(q=1\) 时 \(L=\zeta\)，在所述高度上结论已由\cref{n2:thm:zeta-convexity}证明。
+\end{proof}
+
+对 \(q=1\)，\(\zeta\) 在临界线的 \(|t|\le2\) 这一段上也有界。于是，固定本原特征 \(\chi\) 时，临界线上的结论可以写为 \(L(1/2+it,\chi)\ll_{\chi,\varepsilon}(1+|t|)^{1/4+\varepsilon}\)。若固定 \(t=0\) 而让本原特征变化，则得到 \(L(1/2,\chi)\ll_\varepsilon q^{1/4+\varepsilon}\)。两种变化都允许时，须保留式\eqref{n2:eq:dirichlet-hybrid-convexity}中的乘积。\hyperref[n2:sec:0506]{下一节}的两段短和也能说明 \(1/4\) 的来历。取平衡参数 \(x=1\) 时，每段的有效长度约为 \(\sqrt{C(\chi,t)}\)，对系数 \(n^{-1/2}\) 求绝对值之和又取一次平方根。
+
+\ProseParagraphBreak
+
+若 \(\chi\) 是模 \(m\) 的非本原特征，其本原部分的导子为 \(f\)，应先对 \(L(s,\chi^*)\) 用导子 \(f\) 作估计（若 \(f=1\)，还须留意 \(\zeta\) 在 \(1\) 处的极点），再乘回式\eqref{n2:eq:induced-l-bad-factors}中的有限乘积。例如将章首的模 \(4\) 奇特征诱导到模 \(4\cdot 3^j\)，\(j\ge1\)，各个 \(L\) 函数都等于 \((1+3^{-s})L(s,\chi_4)\)。在 \(\Re s\ge0\) 上，修正因子的模至多为 \(2\)。
+
+% 纲要位置：数论计划纲要.md，第 1503 行。
+\subsection{函数方程的正规化}
+\label{n2:subsec:0505:05}
+
+平移函数方程的自变量，会改变它的对称中心。回到本原特征 \(\chi\)。它在单位处的取值模长为 \(1\)，函数方程配对 \(s\) 与 \(1-s\)；这种\term[youzhengguihua]{酉正规化}[unitary normalization]下，\(1/2\) 称为\term[youzhongxin]{酉中心}[unitary center]。取 \(w\in\mathbb R\)。若系数含有因子 \(n^{w/2}\)，在算术变量 \(z\) 中写
+\[
+ L_{\rm ar}(z,\chi)=\sum_{n\ge1}\frac{\chi(n)n^{w/2}}{n^z}
+                  =L(z-w/2,\chi)
+       \qquad(\Re z>1+w/2).
+\]
+把完成函数也作相同的平移后，对偶侧的变量就是 \(1+w-z\)，所以\term[suanshuzhongxin]{算术中心}[arithmetic center]为 \((1+w)/2\)。例如权因子为 \(n\) 时 \(w=2\)，算术中心 \(3/2\) 对应酉变量 \(s=z-1\) 的 \(1/2\)。作平移 \(s=z-w/2\) 后，有限导子仍为 \(q\)，高度 \(\Im z=\Im s\) 也保持不变。

@@ -1,0 +1,217 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 15.1 类形成的 Tate–Nakayama 同构
+% 纲要位置：数论计划纲要.md，第 761 行。
+
+\section{类形成的 Tate–Nakayama 同构}
+\label{n1:sec:1501}
+
+对于非 Archimedes 局部域的无分歧 \(n\) 次扩张，取范数使赋值变为原来的 \(n\) 倍，且每个底域单位都是范数。因此可以按赋值模 \(n\) 给范数陪集编号。另一方面，该扩张的自同构恰好也由算术 Frobenius 的指数模 \(n\) 编号。我们希望找出一种构造，把这两个编号联系起来，并能用于没有循环生成元的 Galois 群。
+
+\ProseParagraphBreak
+
+在无分歧 \(n\) 次扩张 \(L/K\) 中，底域的统一化元 \(\pi\) 的类生成范数商，算术 Frobenius \(F\) 生成 \(\operatorname{Gal}(L/K)\)。\hyperref[n1:ch:14]{上一章}把它们写到一个循环代数中：让生成元实现 \(F\)，并规定其 \(n\) 次幂为 \(\pi\)。所得代数的不变量为 \(1/n+\mathbb Z\)，正好选定了一个二次上同调类。我们将用这个类作杯积，把 \(F\) 送到 \([\pi]\)。
+
+% 纲要位置：数论计划纲要.md，第 763 行。
+\subsection{类形成的两个上同调条件}
+\label{n1:subsec:1501:01}
+
+设 \(G\) 是有限群，\(C\) 是左 \(G\)-模，暂用加法记 \(C\) 的运算。考察下列两个条件，对每个子群 \(H\subseteq G\)，包括 \(G\) 自身，均要求
+\begin{equation}\label{n1:eq:class-formation-axioms}
+	H^1(H,C)=0,\qquad H^2(H,C)\ \text{是阶为 }|H|\text{ 的循环群}.
+\end{equation}
+这是\term[leixingcheng]{类形成}[class formation]在一个有限 Galois 层上的上同调条件。在域的塔中，所用的模随层而变。具体地，对有限 Galois 扩张 \(L/K\) 取 \(G=\operatorname{Gal}(L/K)\)、\(C=L^\times\)，则子群 \(H\) 的不变元是 \((L^H)^\times\)。不同层间的嵌入与取不变量都由域的包含给出。
+
+\ProseParagraphBreak
+
+验证式\eqref{n1:eq:class-formation-axioms}时，将每个 \(H\) 看作 \(L/L^H\) 的 Galois 群。第一式是乘法 Hilbert 第 90 定理（\cref{n1:thm:hilbert-ninety}）。对非 Archimedes 局部域，第二式由交叉积同构\cref{n1:thm:relative-brauer-crossed-product}和\cref{n1:cor:local-relative-brauer-line}给出。这里用的是有限群，所有余链自动连续。若把取值于可分闭包的余圈放在绝对 Galois 群上，则按\cref{n1:thm:continuous-cohomology-colimit}在有限层上表示其连续上同调类。
+
+% 纲要位置：数论计划纲要.md，第 764 行。
+\subsection{基本类与限制相容}
+\label{n1:subsec:1501:02}
+
+在非 Archimedes 局部域的有限 Galois 扩张 \(L/K\) 中，有唯一的二次类
+\begin{equation}\label{n1:eq:local-fundamental-class}
+	u_{L/K}\in H^2(\operatorname{Gal}(L/K),L^\times),
+	\qquad \operatorname{inv}_K(u_{L/K})=\frac{1}{[L:K]}+\mathbb Z .
+\end{equation}
+这里先把上同调类送到相对 Brauer 群再取不变量。称 \(u_{L/K}\) 为 \(L/K\) 的\term[jibenlei]{基本类}[fundamental class]。\symidx{\(u_{L/K}\)：局部扩张的基本类}扩张平凡时取零类。设 \(H\subseteq G=\operatorname{Gal}(L/K)\)，\(E=L^H\)。由\cref{n1:thm:local-brauer-res-cor}，限制到 \(H\) 后，不变量为
+\[
+	[E:K]\,\frac{1}{[L:K]}=\frac{1}{[L:E]}\pmod{\mathbb Z}.
+\]
+所以 \(\operatorname{res}^G_H u_{L/K}=u_{L/E}\)。若保持底域而把分裂域扩大为 \(M\supseteq L\)，其中 \(M/K\) 有限 Galois，膨胀保留原 Brauer 类，由\cref{n1:prop:brauer-factor-set-functoriality}得到
+\[
+	\operatorname{inf} u_{L/K}=[M:L]\,u_{M/K}
+	\quad\text{于 }H^2(\operatorname{Gal}(M/K),M^\times).
+\]
+
+即使只给出\eqref{n1:eq:class-formation-axioms}而未指定域，对 \(H^2(G,C)\) 的任一生成元 \(u\)，其限制 \(u_H\) 也生成 \(H^2(H,C)\)。事实上，\cref{n1:prop:cohomology-transfer}给出 \(\operatorname{cor}u_H=[G:H]u\)，右边有阶 \(|H|\)。左边的阶整除 \(u_H\) 的阶，而 \(u_H\) 的阶又整除 \(|H|\)，故都相等。
+
+% 纲要位置：数论计划纲要.md，第 765 行。
+\subsection{杯积及投影公式}
+\label{n1:subsec:1501:03}
+
+设 \(u\) 是 \(H^2(G,C)\) 的生成元。对 \(C\) 和整数系数采用配对 \((c,m)\mapsto mc\)。在普通上同调中，\(z\mapsto u\smile z\) 把次数提高二。限制与这个运算交换，而对 \(z\in H^j(H,\mathbb Z)\)，在 \(H^{j+2}(G,C)\) 中有投影公式
+\[
+	\operatorname{cor}^G_H(u_H\smile z)
+	=u\smile\operatorname{cor}^G_H z .
+\]
+在非负次数，这由\cref{n1:prop:cup-projection-formula}给出。我们还要在 \(z\) 的次数为负时应用这个公式。为此，将左杯乘写成两个连接映射的复合，每个连接映射把次数提高一。这种做法在 Tate 上同调的负次数中也有意义。
+
+\ProseParagraphBreak
+
+先说明完整 Tate 复形上的限制与余限制。按\secref{n1:sec:1305}拼接一个逐项有限自由的增广消解和它的整数对偶，得 \(T_\bullet\)。把 \(G\)-作用限制到 \(H\)，原消解仍为 \(H\) 上的自由消解，因为 \(\mathbb Z[G]\) 按右陪集分成若干个 \(\mathbb Z[H]\) 的副本。取整数线性对偶只涉及底层交换群，限制作用后得到的仍是同一个对偶，故可用同一个 \(T_\bullet\) 计算 \(H\) 的 Tate 群。限制是忘去一部分等变条件。对 \(H\)-等变余链 \(b:T_j\to A\)，余限制在任意整数次数 \(j\) 都由有限和
+\[
+	t\longmapsto\sum_{s\in G/H} s\,b(s^{-1}t)
+\]
+给出，其中每个左陪集取一个代表。和式与选代表无关、与微分交换，这两点同\eqref{n1:eq:homogeneous-transfer}。因此 \(\operatorname{cor}\operatorname{res}=[G:H]\) 在所有次数成立。这两个余链映射也与系数同态交换。在系数短正合列中先提升余圈再取微分，就知道它们与连接映射交换。
+
+% 纲要位置：数论计划纲要.md，第 766 行。
+% 纲要条目：增广理想与基本类的两次维数平移
+\subsection{增广理想与基本类的两次维数平移}
+\label{n1:subsec:1501:04}
+
+记 \(R=\mathbb Z[G]\)，\(\varepsilon:R\to\mathbb Z\) 是增广映射，\(I=\ker\varepsilon\) 是增广理想。取代表 \(u\) 的规范化加法二次余圈 \(f(g,h)\)。第一次连接将涉及 \(I\) 中的 \(g-1\)。为了让第二次连接产生因子 \(f(s,g)\)，先给 \(g-1\) 选一个提升 \(x_g\)，再用 \(f\) 规定 \(s\) 如何作用在这个提升上。在 \(C\) 上添入自由整基 \(x_g\)（\(g\ne1\)），得交换群 \(B_f=C\oplus\bigoplus_{g\ne1}\mathbb Zx_g\)。在 \(C\) 上保留原有的 \(G\)-作用，再令 \(x_1=0\)，对 \(s,g\in G\) 定义
+\begin{equation}\label{n1:eq:fundamental-splitting-module-action}
+	sx_g=x_{sg}-x_s+f(s,g).
+\end{equation}
+把 \(x_g\) 当作群环中 \(g-1\) 的一个提升。因为 \(s(g-1)=(sg-1)-(s-1)\)，可以用 \(x_{sg}-x_s\) 提升 \(s(g-1)\)。上式规定，先提升再乘 \(s\) 与先乘 \(s\) 再提升，所得结果相差 \(f(s,g)\)。计算 \(t(sx_g)\) 与 \((ts)x_g\)，它们的差为 \(f(t,sg)-f(t,s)+t f(s,g)-f(ts,g)=0\)，所以得到了 \(G\)-作用。把两个短正合列写成
+\begin{equation}\label{n1:eq:fundamental-two-extensions}
+	\begin{gathered}
+		0\longrightarrow I\longrightarrow R\xrightarrow{\varepsilon}\mathbb Z\longrightarrow0,\\
+		0\longrightarrow C\longrightarrow B_f\xrightarrow{\,p\,}I\longrightarrow0,
+		\qquad p(x_g)=g-1 .
+	\end{gathered}
+\end{equation}
+第二列正合，因为 \(\{g-1:g\ne1\}\) 是 \(I\) 的整基。若 \(f'=f+db\)，其中 \(b(1)=0\)，把 \(B_{f'}\) 中的 \(x'_g\) 送到 \(B_f\) 中的 \(x_g+b(g)\) 即得两列之间的同构，在 \(C,I\) 上均为恒等。
+
+\ProseParagraphBreak
+
+对 \(H\subseteq G\)，将两列限制到 \(H\)。用 \(\delta_1,\delta_2\) 依次表示它们的 Tate 连接映射，记复合为 \(\Delta_{u,H}=\delta_2\delta_1\)。省略 \(H\) 时取 \(H=G\)。在非负次数可以直接核实这是左杯乘 \(u_H\)。若 \(z\) 是 \(H\) 上的整数值 \(j\) 次余圈，先用 \(z\,1_R\) 提升它，则其微分在 \((h_1,\ldots,h_{j+1})\) 处为 \((h_1-1)z(h_2,\ldots,h_{j+1})\)。再用 \(x_{h_1}z(h_2,\ldots,h_{j+1})\) 提升。由\eqref{n1:eq:fundamental-splitting-module-action}和 \(dz=0\)，其微分在 \((h_1,\ldots,h_{j+2})\) 处为
+\[
+	f(h_1,h_2)\,z(h_3,\ldots,h_{j+2}),
+\]
+即 \(f|_H\smile z\)。零次 Tate 群为 \(\mathbb Z/|H|\mathbb Z\)。用整数代表 \(z\) 作同一计算，得到 \(\Delta_{u,H}([z])=zu_H\)，这与代表元的选取无关，因为 \(|H|u_H=0\)。在负次数也用这两个连接映射定义基本类的 Tate 杯积。这个定义只依赖 \(u_H\)，因为用 \(H\) 自己的群环作构造时，两个短正合列经 \(I_H\hookrightarrow I,\ \mathbb Z[H]\hookrightarrow R,\ x_h\mapsto x_h\) 映到这里的两列，两端均为恒等。由\hyperref[n1:subsec:1501:03]{上一小节}，限制和余限制与双连接交换，特别地负次数也满足所写的投影公式。
+
+% 纲要位置：数论计划纲要.md，第 767 行。
+\subsection{循环子群中的范数计算}
+\label{n1:subsec:1501:05}
+
+在计算前，先固定 \(\widehat H^{-2}(G,\mathbb Z)=H_1(G,\mathbb Z)\) 与 \(G^{\mathrm{ab}}=G/[G,G]\) 之间的同构。按\secref{n1:sec:1305}，齐次 bar 消解改作右模时，右乘 \(s\) 就是各坐标同时左乘 \(s^{-1}\)。把每个坐标取逆后，这个作用变成各坐标同时右乘 \(s\)。本章用这组右乘坐标，约定边 \((1,g)\) 代表 \(g\) 的交换化类。它在原坐标中是 \((1,g^{-1})\)，所以这里的同构与\secref{n1:sec:1305}末用左乘坐标写出的同构相差一次取逆。这个选择将决定统一化元对应哪一个 Frobenius。
+
+\ProseParagraphBreak
+
+若 \(G=\langle\sigma\rangle\) 为 \(m\) 阶循环群，\cref{n1:thm:cyclic-tate-periodicity}把偶数次 Tate 群辨认为不变量模去范数像。在右循环消解中，取次数一的基元，使它的边界是次数零基元右乘 \(\sigma-1\)。在上面的右乘坐标中，边 \((1,\sigma)\) 的边界正是 \((\sigma)-(1)=(1)(\sigma-1)\)，所以比较消解时可将次数零、一的基元分别送到 \((1)\)、\((1,\sigma)\)。因此二周期复形中的 \(1\bmod m\) 对应于 \(\sigma\)。
+
+\ProseParagraphBreak
+
+次数 \(-2\) 出发的微分为 \(\sigma-1\)。在 \(R=\mathbb Z[G]\) 中将整数 \(1\) 提升为 \(1_R\)，故第一次连接得到 \(\sigma-1\in I\)。再提升为 \(x_\sigma\)，次数 \(-1\) 出发的微分为范数 \(N_G=\sum_{s\in G}s\)。由\eqref{n1:eq:fundamental-splitting-module-action}，
+\[
+	N_Gx_\sigma=\sum_{i=0}^{m-1}f(\sigma^i,\sigma);
+\]
+两组 \(x_{\sigma^j}\) 在求和时抵消。若 \(C=L^\times\)，用乘法记号写出这个式子，得到的乘积就是循环代数中 \(\sigma\) 的标准提升的 \(m\) 次幂。
+
+\begin{example}\label{n1:exm:fundamental-cyclic-carry}
+	设 \(L/K\) 无分歧、次数 \(m>1\)，取 \(\sigma=F\) 为算术 Frobenius，\(\pi\) 为底域的统一化元。由\eqref{n1:eq:local-brauer-invariant}，基本类可取循环代数 \((L/K,F,\pi)\) 的进位因子集 \(\pi^{\lfloor(i+j)/m\rfloor}\) 为代表，其中 \(0\le i,j<m\)。计算 \(\prod_{i=0}^{m-1}f(F^i,F)\)，只有最后一个因子为 \(\pi\)，其余均为 \(1\)。因此 \(\Delta_{u,G}\) 把 \(F\) 送到 \([\pi]\)。取逆同构时，统一化元便对应于算术 Frobenius。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 768 行。
+\subsection{上同调平凡判据}
+\label{n1:subsec:1501:06}
+
+循环群上，连续两次 Tate 群为零足以推出所有次数消失。要使\eqref{n1:eq:fundamental-two-extensions}也能对非循环群给出同构，需要下面的判据。
+
+\begin{theoremdefinition}\label{n1:lem:tate-two-degree-detection}
+	设 \(P\) 为有限群，\(M\) 为 \(P\)-模。若对每个子群 \(H\subseteq P\) 都有 \(H^1(H,M)=H^2(H,M)=0\)，则 \(\widehat H^j(H,M)=0\) 对所有 \(H\) 及所有整数 \(j\) 成立。满足后一条件的模称为\term[shangtongdiaopingfanmo]{上同调平凡模}[cohomologically trivial module]。
+\end{theoremdefinition}
+\begin{proof}
+	先构造一个对每个子群都有全部 Tate 群为零的模。对有限群 \(S\) 和交换群 \(V\)，令 \(J=\operatorname{Map}(S,V)\)，作用为 \((s b)(t)=b(ts)\)。在完整消解的次数 \(j\) 处，给定等变同态 \(F:T_j\to J\)，对每个 \(v\in T_j\) 先取函数 \(F(v)\)，再在单位元处求值，得到整线性同态 \(b(v)=F(v)(1)\)。反过来，可从 \(b:T_j\to V\) 用 \(F(v)(t)=b(tv)\) 恢复 \(F\)。这两个公式与微分相容，故 \(\operatorname{Hom}_S(T_\bullet,J)\simeq\operatorname{Hom}_{\mathbb Z}(T_\bullet,V)\)。忘掉群作用后，\(T_\bullet\) 是分裂正合的整自由复形（各边界子群均整自由），故此余链复形正合。这说明 \(J\) 的所有 Tate 群都为零，限制到子群时亦然，因为可将 \(S\) 分为有限个右作用轨道。
+
+	若 \(M\) 是 \(S\)-模，映射 \(m\mapsto(t\mapsto tm)\) 将 \(M\) 嵌入上述函数模。对余核重复此构造可得正合消解 \(0\to M\to J^0\to J^1\to\cdots\)。令 \(C^i=\ker(J^i\to J^{i+1})\)，则 \(C^0=M\)（通过给定的嵌入），且有短正合列 \(0\to C^i\to J^i\to C^{i+1}\to0\)。取任一子群 \(N\) 的不变量，所得复形 \((J^\bullet)^N\) 在零次的上同调为 \(M^N\)。因为 \(J^i\) 的正次上同调为零，对 \(j\ge1\) 有
+	\[
+		H^j\bigl((J^\bullet)^N\bigr)
+		=\frac{(C^j)^N}{\operatorname{im}\bigl((J^{j-1})^N\to (C^j)^N\bigr)}
+		\simeq H^1(N,C^{j-1})
+		\simeq H^j(N,M).
+	\]
+	第一个同构来自 \(0\to C^{j-1}\to J^{j-1}\to C^j\to0\) 的连接映射，第二个来自再用前面各列的连接映射逐次提高次数。
+
+	特别地，若 \(N\triangleleft S\)，且 \(H^j(N,M)=0\) 对所有 \(j>0\) 成立，取 \(N\)-不变量便给出 \(M^N\) 的正合消解。每一项 \((J^i)^N\) 是商群 \(S/N\) 上同型的函数模，因为固定函数恰在每个 \(tN\) 上为常值。再取 \(S/N\)-不变量等于直接取 \(S\)-不变量，所以两种做法给出同一个复形，从而
+	\[
+		H^j(S,M)\simeq H^j(S/N,M^N)\qquad(j>0).
+	\]
+
+	先设 \(S\subseteq P\) 是 \(p\)-群。对 \(|S|\) 归纳证明其非负次 Tate 群均为零。平凡群情形直接成立。在非平凡有限 \(p\)-群中，可取指数 \(p\) 的正规子群 \(N\)。这是因为类方程保证中心含 \(p\) 阶子群，对相应商群归纳即可（\(|S|=p\) 时取 \(N=1\)）。按归纳假设，\(N\) 的正次上同调全为零。由上面的同构和题设，循环群 \(S/N\) 以 \(M^N\) 为系数的一、二次上同调均为零。二周期性推出它的所有 Tate 群为零，这既给出 \(H^j(S,M)=0\)（\(j>0\)），也给出 \(N_{S/N}M^N=M^S\)。而归纳假设还给出 \(N_NM=M^N\)。复合两个范数，得到 \(N_SM=M^S\)，故零次亦消失。
+
+	现在取任意 \(H\subseteq P\) 和 \(j\ge0\)。若 \(H=1\)，结论直接成立。否则对每个整除 \(|H|\) 的素数 \(p\)，向 Sylow \(p\)-子群 \(S\) 限制后所得类为零，故 \([H:S]\) 消去原类。这些指数的最大公因数为 \(1\)，因而原类为零。
+
+	最后，取如下满射 \(R_P\otimes_{\mathbb Z}M\to M,\ t\otimes m\mapsto tm\)，其中 \(R_P=\mathbb Z[P]\)，左边的群作用只乘在第一因子上，\(t\in P\)。记核为 \(M'\)。按群环的整基展开，左边是由 \(P\) 中元素编号的 \(|P|\) 个 \(M\) 的直和，\(P\) 按左乘置换这些分量，故它同构于第一段的函数模（将 \(t\otimes m\) 对应到在 \(t^{-1}\) 处取 \(m\) 的单点函数）。故 \(\widehat H^j(H,M)\simeq\widehat H^{j+1}(H,M')\) 对所有 \(j,H\) 成立。由刚证的非负次消失，\(M'\) 的一、二次上同调也在各子群上消失。对 \(M'\) 再应用非负次结论，得到 \(\widehat H^{-1}(H,M)=0\)。对逐次所得的核重复这个论证，就得到全部负次数。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 769 行。
+% 纲要条目：Tate–Nakayama 同构
+\subsection{Tate–Nakayama 同构}
+\label{n1:subsec:1501:07}
+
+\begin{theorem}[Tate–Nakayama]\label{n1:thm:local-tate-nakayama}
+	设有限群 \(G\) 及 \(G\)-模 \(C\) 满足\eqref{n1:eq:class-formation-axioms}，\(u\) 是 \(H^2(G,C)\) 的生成元。对每个 \(H\subseteq G\) 和每个整数 \(j\)，左杯乘 \(u_H=\operatorname{res}^G_Hu\) 给出同构
+	\[
+		\widehat H^j(H,\mathbb Z)\ \longrightarrow\
+		\widehat H^{j+2}(H,C),\qquad z\longmapsto u_H\smile z .
+	\]
+\end{theorem}
+\begin{proof}
+	对任一子群 \(H\)，正则模 \(R=\mathbb Z[G]\) 限制后分成若干个正则 \(H\)-模之和，故由\cref{n1:lem:tate-two-degree-detection}证明中对函数模的计算，\(R\) 的所有 Tate 群消失。第一条短正合列的 \(\delta_1\) 因而处处为同构。特别地
+	\[
+		H^1(H,I)\simeq\mathbb Z/|H|\mathbb Z,\qquad
+		H^2(H,I)\simeq H^1(H,\mathbb Z)=0;
+	\]
+	最后一个等式用到从有限群到 \(\mathbb Z\) 的同态只能为零。第二条短正合列给出正合片段
+	\[
+		0\longrightarrow H^1(H,B_f)\longrightarrow H^1(H,I)
+		\xrightarrow{\delta_2}H^2(H,C)\longrightarrow H^2(H,B_f)\longrightarrow0.
+	\]
+	开头的零来自 \(H^1(H,C)=0\)。由前面的余链计算，\(\delta_2\) 将生成元 \(\delta_1(1)\) 送到 \(u_H\)。源和目标均为 \(|H|\) 阶循环群，而 \(u_H\) 生成目标，故 \(\delta_2\) 是同构。由此 \(H^1(H,B_f)=H^2(H,B_f)=0\)。这对每个 \(H\) 成立，\cref{n1:lem:tate-two-degree-detection}遂给出 \(B_f\) 的全部 Tate 群消失。再看第二条短正合列，\(\delta_2\) 现在在所有次数都是同构。所求杯积正是 \(\delta_2\delta_1\)。
+\end{proof}
+
+这是\term[TateNakayamadingli]{Tate–Nakayama 定理}[Tate--Nakayama theorem]取整数平凡系数的形式。分裂模的构造与两个次数的消失判据可对照\cite[第~II~章定理~3.10、3.11~及注~3.13]{Milne-CFT}。
+
+% 纲要位置：数论计划纲要.md，第 770 行。
+\subsection{由负次数读取范数商和交换商}
+\label{n1:subsec:1501:08}
+
+取 \(G=\operatorname{Gal}(L/K)\)、\(C=L^\times\)，其中 \(L/K\) 是非 Archimedes 局部域的有限 Galois 扩张。在 \(j=-2\) 时，\cref{n1:thm:tate-complete-long-exact}把定理两端分别辨认为 \(H_1(G,\mathbb Z)=G/[G,G]\) 及不变量模去范数像。按\subsecref{n1:subsec:1501:05}的右乘坐标约定，得到同构
+\begin{equation}\label{n1:eq:local-class-formation-norm}
+	\theta_{L/K}:G^{\mathrm{ab}}\xrightarrow{\ \sim\ }
+	K^\times/N_{L/K}L^\times,\qquad
+	[g]\longmapsto u_{L/K}\smile[g].
+\end{equation}
+用一个因子集可以直接计算这个同构的值。第一次连接将 \(G^{\mathrm{ab}}\) 辨认为 \(\widehat H^{-1}(G,I)=I/I^2\)。这里 \(N_G I=0\)，且 \(g\) 对应 \(g-1\) 的类。事实上，\(N_G(g-1)=0\)，而给 \(I\) 取余不变量就是模去所有 \((s-1)x\)（\(s\in G,\ x\in I\)）生成的子群 \(I^2\)。在右乘坐标中，边 \((1,g)\) 的边界为 \((g)-(1)=(1)g-(1)\)。将边张量的系数 \(1\in\mathbb Z\) 提升为 \(1_R\)，取边界后便得到 \((1)\otimes(g-1)\)。在零次项把它认作 \(g-1\in I\)，这就确定了符号。
+
+\ProseParagraphBreak
+
+从群环也可以检验这个辨认。模去 \(I^2\)，关系 \(gh-1=(g-1)+(h-1)+(g-1)(h-1)\) 给出群同态。反过来，将整基元 \(g-1\) 送到 \([g]\in G^{\mathrm{ab}}\)。映射在 \((g-1)(h-1)=(gh-1)-(g-1)-(h-1)\) 上取零，而这些积生成 \(I^2\)，故映射给出所需的逆。
+
+\ProseParagraphBreak
+
+若 \(f\) 是 \(u_{L/K}\) 的规范化乘法因子集，将 \(g-1\) 提升为 \(x_g\)。由\cref{n1:thm:tate-complete-long-exact}证明末的连接公式，第二次连接取 \(N_G x_g\) 的类。按\eqref{n1:eq:fundamental-splitting-module-action}相加后，所有 \(x_{sg}-x_s\) 均相消。在 \(L^\times\) 中用乘法书写得到
+\begin{equation}\label{n1:eq:fundamental-transfer-product}
+	\theta_{L/K}([g])
+	=\left[\prod_{s\in G}f(s,g)\right]
+	\quad\text{于 }K^\times/N_{L/K}L^\times .
+\end{equation}
+这个乘积确在 \(K^\times\) 中，因为 \(N_Gx_g\) 是 \(G\)-不变量且落在 \(L^\times\) 中。若把 \(f\) 乘上一个余边界 \(db\)，其中 \(b:G\to L^\times\)，右边只多出 \(N_{L/K}(b(g))\)，因 \(\prod_s b(s)/b(sg)=1\)。
+
+\ProseParagraphBreak
+
+这一公式也说明子群如何进入交换化。若 \(g\in H\subseteq G\)，写 \(E=L^H\)，对一组左陪集 \(tH\) 分组求积。余圈关系给出 \(f(t,h)f(th,g)=t f(h,g)\,f(t,hg)\)。因 \(h\mapsto hg\) 是 \(H\) 的置换，对 \(h\in H\) 求积时，\(\prod_{h\in H} f(t,hg)\) 与 \(\prod_{h\in H}f(t,h)\) 抵消。再对左陪集求积，便有
+\[
+	\prod_{s\in G}f(s,g)
+	=N_{E/K}\!\left(\prod_{h\in H}f(h,g)\right).
+\]
+在零次 Tate 群中，余限制把 \(b\in E^\times\) 的类送到 \(\prod_{tH}t(b)=N_{E/K}(b)\) 的类，因为对左陪集求积就是取遍 \(E\) 的所有 \(K\)-嵌入。将 \(b\) 乘上 \(N_{L/E}(z)\) 只使结果多出 \(N_{L/K}(z)\)。因此投影公式表明对 \([g]\in H^{\mathrm{ab}}\) 有 \(\theta_{L/K}(\operatorname{cor}^G_H[g])=N_{E/K}(\theta_{L/E}([g]))\)。将这个等式同刚才的乘积比较，由 \(\theta_{L/K}\) 的单射性可知，负二次的余限制 \(H^{\mathrm{ab}}\to G^{\mathrm{ab}}\) 正是由子群包含诱导的映射。
+
+\begin{example}\label{n1:exm:biquadratic-local-tate-norm}
+	取 \(K=\mathbb Q_5\)、\(L=K(\sqrt{2},\sqrt{5})\)。由\cref{n1:prop:padic-square-criterion}，\(2\) 是非平方单位，\(5\) 和 \(10\) 的赋值都是奇数，所以 \(1,2,5,10\) 代表 \(K\) 的四个平方类。若有 \(\sqrt{5}=a+b\sqrt{2}\)，其中 \(a,b\in K\)，两边平方，比较系数便有 \(ab=0\)，于是 \(5\) 或 \(5/2\) 须是平方，而二者的赋值均为 \(1\)。这说明 \(\sqrt{5}\notin K(\sqrt{2})\)，故 \(L/K\) 为四次 Galois 扩张，两组独立的变号给出 \(G\simeq(\mathbb Z/2\mathbb Z)^2\)。式\eqref{n1:eq:local-class-formation-norm}说明范数商的阶为 \(4\)，其中每个元素的平方都为单位元。因此 \((K^\times)^2\subseteq N_{L/K}L^\times\)，两者在 \(K^\times\) 中的指数均为 \(4\)，从而相等。这里 \(H^2(G,L^\times)\) 由一个四阶基本类生成，而所得范数商有三个二阶元素。
+\end{example}
+
+现在给定底域元素，先取它在范数商中的类，再用式\eqref{n1:eq:local-class-formation-norm}的逆同构找出相应的交换化类。\hyperref[n1:sec:1502]{下一节}就沿这个方向定义局部 Artin 映射，并在无分歧层核对统一化元的像。

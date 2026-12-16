@@ -1,0 +1,36 @@
+% !TeX root = ../Book2.tex
+% 纲要标题：# 第六编　自守表示与谱方法
+% 纲要位置：数论计划纲要.md，第 2410 行。
+
+\BookPart{自守表示与谱方法}{n2:part:06}
+\BookPartGuide
+
+\hyperref[n2:part:05]{第五编}用 Hecke 算子的本征值研究模形式。若一个非零尖点形式在几乎所有素数处都是 Hecke 本征向量，仅凭这些本征值能否确定它所张成的直线？取全模群的归一化尖点本征形式 \(f(z)\)，首项为 \(q=e^{2\pi iz}\)。选一个素数 \(p\)，把变换群缩小到 \(\Gamma_0(p)\)。此时 \(f(z)\) 和 \(f(pz)\) 都是尖点形式，后者首项是 \(q^p\)，所以这两个函数线性无关。但在每个素数 \(\ell\ne p\) 处，Hecke 算子与换元 \(z\mapsto pz\) 交换，二者的本征值相同。这些相等的本征值能否确定这两个旧形式提升后生成的自守表示？如果可以，还需要什么条件才能从这个表示中认出 \(f\)？
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:28}先考察一个素数 \(p\) 处的情形。在 \(\mathrm{GL}_2(\mathbb Q_p)\) 的表示中，哪些向量被 \(\mathrm{GL}_2(\mathbb Z_p)\) 固定？若表示不可约、可容许且无分歧，所有这样的向量组成一条直线，球 Hecke 算子在这条直线上的作用确定了局部参数。若只要求向量被一个较小的同余子群固定，就可能得到几个线性无关的向量。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:29}把经典尖点形式提升为 adèle 群上的函数。开头的 \(f(z)\) 和 \(f(pz)\) 提升后，给出同一自守表示中的不同向量。若在实位置取最低正旋转权，在每个有限位置取最小层，就能确定 \(f\) 的提升所张成的直线。再要求首个 Fourier 系数为一，便可认出 \(f\)。沿幺幂子群作 Fourier 展开，可以取出整体 Whittaker 函数。对纯张量，适当选取各处的归一化后，这个函数就是各局部 Whittaker 函数的乘积。\chapref{n2:ch:30}把两个尖点表示放入同一个 Rankin--Selberg 积分，比较 Euler 乘积与积分的极点。\cref{n2:thm:3004:strong}据此从几乎所有位置的同构推出两个尖点自守表示同构。
+
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.1em]
+	\BookGuideChapter{n2:ch:28}{局部表示}\arrow[r] & \BookGuideChapter{n2:ch:29}{尖点表示}\arrow[r]\arrow[d] & \BookGuideChapter{n2:ch:30}{Rankin--Selberg}\arrow[r] & \BookGuideChapter*{n2:ch:31}{谱与迹公式} \\
+	 & \BookGuideChapter*{n2:ch:32}{Langlands 对应}
+\end{tikzcd}
+\end{center}
+\nopagebreak[4]
+
+\secref{n2:sec:2901}给出尖点形式的提升公式，\secref{n2:sec:2905}说明最小层怎样确定新向量直线。\secref{n2:sec:3002}再用整体 Whittaker 展开分解积分。比较局部与整体的参数时，可先读\secref{n2:sec:3204}的正规化计算。
+
+\ProseParagraphBreak
+
+\chapref{n2:ch:31}研究一组正交基上的系数平均。给定两个正整数 \(m,n\)，从频率 \(m\) 构造 Poincaré 级数，再取它的第 \(n\) 个 Fourier 系数。按正交基展开，得到基向量在 \(m,n\) 两处系数的加权配对和。按矩阵陪集展开，则出现 Kloosterman 和。读这一章可先复习\hyperref[n2:part:05]{第五编}的 Petersson 内积和\hyperref[n2:part:01]{第一编}的有限指数和。\chapref{n2:ch:32}则回到单个位置，从惯性不变量和单值算子算出 Euler 因子，比较局部表示与 Weil--Deligne 参数。对 \(\mathrm{GL}_2\)，好位置的 Euler 因子可用同一个二次多项式表示。将参数换回模形式的算术规范后，它也与第三卷第~23.2.4~小节中的 Frobenius 特征多项式相配。
+
+\input{Part06/Chapter28/Chapter28}
+\input{Part06/Chapter29/Chapter29}
+\input{Part06/Chapter30/Chapter30}
+\input{Part06/Chapter31/Chapter31}
+\input{Part06/Chapter32/Chapter32}

@@ -1,0 +1,56 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1288 行。
+
+\section{射影平面上的 Singer 差集}
+\label{n1:sec:B07}
+
+七位码中，有些三列相加为零，因而只翻转这三个位置就会从一个码字变成另一个。若先指定两列，要找与它们相加为零的第三列，答案已经被前两列确定。这个性质与射影平面中的两点定一直线相对应。
+
+\ProseParagraphBreak
+
+七位 Hamming 码的校验列中，任取两个不同的非零向量 \(u,v\)，第三列 \(u+v\) 就和它们组成一个列和为零的三元组。这三列也是二维子空间 \(\langle u,v\rangle\) 的全部非零向量。把七个非零向量看成点、把每个列和为零的三元组看成一条线，便能从码的校验方程读出点线关系。
+
+\begin{definition}\label{n1:def:appendix-projective-plane}
+	设有一组点和一组直线，并指定每条直线上的点。若任意两个不同的点恰在一条共同的直线上，任意两条不同的直线恰交于一点，并且存在四个点，其中任意三点不共线，就称这些点和直线组成一个\term[sheyingpingmian]{射影平面}[projective plane]。一个有限射影平面的每条直线上若恰有 \(n+1\) 个点，就称其阶为 \(n\)。
+\end{definition}
+
+设 \(K=\mathbb F_q\)，其中 \(q\) 是素数幂。以 \(K^3\) 的一维子空间为点，二维子空间为直线，以子空间包含表示点在线上，记所得平面为 \(\mathbb P^2(K)\)。两个不同的一维子空间张成唯一的二维子空间；两个不同的二维子空间依维数公式交于一维子空间。三个标准基向量和三者之和给出四个点，任取三个代表都线性无关，所以这四点中任意三点不共线。
+
+\ProseParagraphBreak
+
+每个点有 \(q-1\) 个非零向量代表，故共有 \(v=(q^3-1)/(q-1)=q^2+q+1\) 个点。每条直线上有 \((q^2-1)/(q-1)=q+1\) 个点。每条直线都是某个非零线性泛函的核。两个非零泛函若有相同的核，它们就在同一个一维商空间上给出非零泛函，因而互为非零标量倍数。反之亦然。非零泛函有 \(q^3-1\) 个，因此直线也有 \(v\) 条。下面给这些点编上模 \(v\) 的号码。我们会先求出一条直线上的点号，再把这些号码同时加上一个固定的数，就能得到其他直线。
+
+\begin{definition}\label{n1:def:appendix-difference-set}
+	设 \(G\) 为 \(v\) 阶有限交换群，其中 \(v\ge2\)，群运算写成加法。设 \(D\subset G\) 含有 \(k\) 个元素。若每个 \(h\in G\setminus\{0\}\) 都恰有 \(\lambda\) 种有序表示 \(h=d-d'\)，其中 \(d,d'\in D\)，则称 \(D\) 为参数为 \((v,k,\lambda)\) 的\term[chaji]{差集}[difference set]。这里每个表示由被减数和减数的次序确定。
+\end{definition}
+
+对 \(h\ne0\)，等式 \(h=d-d'\) 表明 \(d'=d-h\)。给定 \(d\) 后，能否用它作被减数，恰由 \(d\in D\cap(D+h)\) 决定。现在把群元素作为点，并把 \(D+s\) 作为待选的直线。两个给定的点 \(a,b\) 同在 \(D+s\) 上时，\(d=a-s\)、\(d'=b-s\) 在 \(D\) 中且 \(d-d'=a-b\)。反过来，这样的有序差给出平移量 \(s=a-d=b-d'\)。因此 \(\lambda=1\) 时，每对不同的点恰好同在一个平移中。
+
+\begin{theoremdefinition}[Singer 差集]\label{n1:thm:appendix-cyclic-plane}
+	设 \(q\) 是素数幂，\(v=q^2+q+1\)，取 \(\mathbb F_{q^3}^{\times}\) 的生成元 \(\alpha\)。集合
+	\[
+		D=\bigl\{j\in\mathbb Z/v\mathbb Z:\operatorname{Tr}_{\mathbb F_{q^3}/\mathbb F_q}(\alpha^j)=0\bigr\}
+	\]
+	是一个 \((v,q+1,1)\) 差集，称为\term[Singerchaji]{Singer 差集}[Singer difference set]\footnote{辛格（James Singer，1906--1976），美国数学家，研究有限射影几何与循环差集。}。用 \(j\) 给 \(\mathbb P^2(\mathbb F_q)\) 的点 \(\mathbb F_q\alpha^j\) 编号，则各条直线恰为 \(D\) 的全部平移。
+\end{theoremdefinition}
+\begin{proof}
+	写 \(K=\mathbb F_q,\ E=\mathbb F_{q^3}\)，把 \(E\) 看成三维 \(K\)-空间。一个一维子空间的非零向量恰好构成 \(K^\times\) 的一个乘法陪集。由\cref{n1:thm:finite-field-subgroup-cyclic}可取 \(E^\times\) 的生成元 \(\alpha\)。商群 \(E^\times/K^\times\) 由 \(\alpha K^\times\) 生成，阶为 \(v\)，故可用 \(j\bmod v\) 给点 \(K\alpha^j\) 编号。
+
+	记 \(T=\operatorname{Tr}_{E/K}\)。由\cref{n1:thm:finite-field-trace-norm}，\(T\) 是满射，所以 \(U=\ker T\) 的维数为二。取
+	\[
+		D=\{j\in\mathbb Z/v\mathbb Z:T(\alpha^j)=0\}.
+	\]
+	把 \(\alpha^j\) 换成同一陪集内的元素只将其迹乘以 \(K^\times\) 中的一个数，因而 \(D\) 恰好给出直线 \(U\) 上的 \(q+1\) 个点。对 \(s\in\mathbb Z/v\mathbb Z\)，直线 \(\alpha^sU\) 上的点号组成 \(D+s\)。
+
+	要证明不同的平移对应不同的直线，只须确定哪些 \(u\in E^\times\) 满足 \(uU=U\)。若有此等式，\(x\mapsto T(u^{-1}x)\) 与 \(T\) 便是核相同的两个非零线性泛函，所以存在 \(c\in K^\times\)，使 \(T(u^{-1}x)=cT(x)\) 对所有 \(x\in E\) 成立。若 \(u^{-1}-c\ne0\)，当 \(x\) 遍历 \(E\) 时，\((u^{-1}-c)x\) 也遍历整个 \(E\)，而上式使全部 \(T((u^{-1}-c)x)\) 为零，与 \(T\) 满射矛盾。故 \(u^{-1}=c\)，即 \(u\in K^\times\)。
+
+	于是 \(v\) 条直线 \(\alpha^sU\) 彼此不同，给出了全部直线。非零 \(s\) 给出的 \(\alpha^sU\) 与 \(U\) 恰交于一个射影点，故 \(D\cap(D+s)\) 恰有一个元素。由交点数与有序差表示数的对应，\(D\) 是所求的差集。
+\end{proof}
+
+原论文通过射影平面上循环排列的点给出模 \(q^2+q+1\) 的差表示，见\cite[第~380--381~页]{Singer1938}。
+
+\begin{example}[Fano 平面]\label{n1:exm:appendix-seven-plane}
+	取 \(\mathbb F_8=\mathbb F_2(\alpha)\)，其中 \(\alpha^3=\alpha+1\)。把它看成三维的 \(\mathbb F_2\)-空间，所得 \(\mathbb P^2(\mathbb F_2)\) 就是 Fano 平面。由 \(\alpha^4=\alpha^2+\alpha\) 得 \(T(\alpha)=\alpha+\alpha^2+\alpha^4=0\)。又有 \(T(x^2)=T(x)^2\)，故 \(\alpha^2,\alpha^4\) 也在迹的核中。三者互异，对应的三个射影点就是这条直线上的全部点，所以 \(D=\{1,2,4\}\subset\mathbb Z/7\mathbb Z\)。每一对不同的点都可以按两个次序相减，三对点给出的六个差为 \(\pm1,\pm2,\pm3\)，恰好用尽全部非零剩余类。
+
+	以 \(\alpha^j\) 在基 \(1,\alpha,\alpha^2\) 下的坐标为校验矩阵第 \(j\) 列，列号从 \(0\) 开始。因 \(\alpha+\alpha^2+\alpha^4=0\)，在位置 \(1,2,4\) 上取 \(1\)、其余位置取 \(0\) 就得到码字。乘以 \(\alpha^s\) 同时平移三个列号，所以七条直线各给一个重量三的码字。反过来，若三个互异的校验列之和为零，第三列就是前两列之和，三个点必在前两点所确定的直线上。这给出了全部重量三的码字。
+\end{example}

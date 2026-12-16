@@ -1,0 +1,56 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：完成上同调的局部—整体相容
+\section{完成上同调的局部—整体相容}
+\label{n3:sec:E08}
+
+设已给定一个整体 Galois 表示，想在完成上同调里找出它所对应的局部 Banach 表示。仅按好素数处的 Hecke 本征值取空间，有时只能确定 Galois 表示的半单化。例如，随参数变化的两族矩阵可以有相同的特征多项式，在某一个参数值上却分别给出直和与非分裂扩张。下面先把这个区别算出来，再用 Galois 等变映射描述一个指定表示在上同调中的重数。
+
+\begin{example}\label{n3:exm:appe-crossing}
+ 设 \(A=\mathbb Z_p[[T]]\)，赋予它 \((p,T)\) 进拓扑。在一个局部域的未分歧 Galois 群中，取算术 Frobenius \(F\) 为拓扑生成元。考察两组矩阵
+ \[
+ U=\begin{pmatrix}1+T&0\\0&1\end{pmatrix},\qquad
+ W=\begin{pmatrix}1+T&1\\0&1\end{pmatrix}.
+ \]
+ 要分别把 \(U,W\) 作为算术 Frobenius 的像，还要把 \(F\) 的整数幂上的表示连续延拓到整个未分歧群。记 \(\mathfrak m=(p,T)\)，取 \(B=U\) 或 \(W\)。对每个 \(m\ge1\)，把 \(B\) 模 \(\mathfrak m^m\) 约化，所得矩阵 \(\bar B\) 在有限一般线性群中有有限阶 \(d\)。将未分歧群识别为 \(\widehat{{}\mathbb Z}\)，使 \(F\) 对应于 \(1\)。沿 \(\widehat{{}\mathbb Z}\to\mathbb Z/d\mathbb Z\) 定义连续同态，将 \(F^n\) 送到 \(\bar B^n\)。不同精度所得的同态在取到共同精度后，在 \(F\) 的整数幂上相同。整数幂稠密，所以同态处处相同。对 \(m\) 取逆极限，便得到一个以 \(B\) 为 \(F\) 的像的连续表示。
+
+ 对每个 \(n\ge1\)，\(U^n\) 与 \(W^n\) 有相同的两个对角元 \((1+T)^n,1\)，从而迹与行列式相同。正整数幂在未分歧 Galois 群中稠密，所以这两个家族在每个群元素上都有相同的特征多项式。把 \(T\) 送到 \(t\in p\mathbb Z_p\) 后，若 \(t\ne0\)，两个特征值不同，两矩阵在 \(\mathbb Q_p\) 上共轭。若 \(t=0\)，\(U(0)\) 是单位矩阵，而 \(W(0)-I\) 的秩为一且平方为零。于是在这一点，前一个表示是两个平凡特征的直和，后一个是平凡特征被自身的非分裂扩张。
+\end{example}
+
+在模曲线的有限层上，选定好素数处的 Hecke 本征值后，可以取这些算子的共同本征空间。若 \(Tv=a_Tv\)，则 \(T(\sigma v)=\sigma(Tv)=a_T\sigma v\)，因为 Hecke 算子与 Galois 作用交换。因此这个空间带有 Galois 作用。\secref{n3:sec:2302}中，新形式在好素数处的 Hecke 本征值决定了相应半单 Galois 表示。\cref{n3:exm:appe-crossing}说明，若要区分专门化后出现的扩张类型，仍须比较实际的 Galois 作用。接下来把一个具体的表示 \(V\) 固定下来，用它到完成上同调的所有 Galois 等变映射来描述它的重数。
+
+\ProseParagraphBreak
+
+记 \(G_{\mathbb Q}=\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\)。对\secref{n3:sec:E07}的 \(\widetilde H^1(K^p,L)\)，再让 \(K^p\) 缩小并取正向极限，记这个空间为 \(\mathcal H^1_L\)。在这里 \(V\) 按普通平展上同调的 Galois 作用取。例如，若用\secref{n3:sec:2302}中的权二椭圆曲线作对照，应将该节的协变 Tate 模表示取对偶。Emerton 对模形式所附 Galois 表示取上同调约定，见 \cite[注记~5.6.10]{Emerton2011LocalGlobal}。令 \(\mathrm{GL}_2(\mathbb A_f)\) 按 Emerton 的上同调约定作用，则重数空间
+\[
+   \operatorname{Hom}_{L[G_{\mathbb Q}]}(V,\mathcal H^1_L)
+\]
+继承了 \(\mathrm{GL}_2(\mathbb A_f)\) 的作用：对等变映射 \(u\) 及 \(g\in\mathrm{GL}_2(\mathbb A_f)\)，令 \((gu)(v)=g(u(v))\)。因为 \(g\) 与 \(G_{\mathbb Q}\) 交换，\(gu\) 仍为 Galois 等变同态。要辨认这个重数空间中的表示，就需局部—整体相容定理。
+
+\ProseParagraphBreak
+
+当剩余表示在 \(p\) 处绝对不可约时，Emerton 的局部—整体相容定理可以辨认这个空间。\footnote{马修·埃默顿（Matthew James Emerton，1971 年生）研究了模曲线的完成上同调以及模形式的局部—整体相容性。}设 \(p\ge5\)，\(V\) 是系数域 \(L\) 上连续不可约的二维整体表示，仅在有限多个素数处分歧。再设 \(V\) 来自一个尖点 \(p\) 进模本征形式，权可以不是整数。这就是原文所称的 promodular 表示。选定各有限素数处的分解群。设 \(V_p=V|_{G_{\mathbb Q_p}}\)，并假定一个稳定整格的模 \(\varpi\) 约化在 \(G_{\mathbb Q_p}\) 上绝对不可约。这样整体剩余表示也是绝对不可约的，而原定理对剩余局部表示排除的形状都是可约的，因而也满足该定理的局部假设。
+
+\ProseParagraphBreak
+
+以 \(B_{\mathrm{Em}}(V_p)\) 记 Emerton 用于该定理的局部 Banach 表示。在 \(q\ne p\) 处，以 \(\pi_q(V)\) 记原文按 Tate 正规化选取的泛型平滑因子。这里的泛型表示没有非零有限维子表示。经典对应给出的不可约表示如果是无限维的，就沿用它；如果是一维的，则改取原文规定的泛型表示。这时它可能可约。例如，若局部 Galois 表示为 \(\chi_1\oplus\chi_2\)，先按几何互反把 \(\chi_1,\chi_2\) 视作 \(\mathbb Q_q^\times\) 的特征。若 \(\chi_1/\chi_2=|\cdot|_q\)，则 \(\pi_q(V)\) 是以 \((\chi_1\circ\det)\otimes\mathrm{St}\) 为子表示、以 \(\chi_1\circ\det\) 为商的非分裂延拓，其中 \(\mathrm{St}\) 是 Steinberg 表示。见 \cite[第~1.1~节、第~4.2~节第~(1)~项]{Emerton2011LocalGlobal}。在上述假设下，\cite[定理~1.2.1(2)]{Emerton2011LocalGlobal}给出 \(\mathrm{GL}_2(\mathbb A_f)\)-等变同构
+\begin{equation}\label{n3:eq:appe-local-global}
+ B_{\mathrm{Em}}(V_p)
+     \otimes_L\bigotimes_{q\ne p}'\pi_q(V)
+ \ \simeq\
+ \operatorname{Hom}_{L[G_{\mathbb Q}]}(V,\mathcal H^1_L).
+\end{equation}
+限制张量积在几乎所有未分歧处以球向量为基准。
+
+\ProseParagraphBreak
+
+要把式中的 \(B_{\mathrm{Em}}(V_p)\) 写成\cref{n3:thm:appe-padic-local}的记号，须换算两个函子。Emerton 在定义~3.3.15 中采用的函子 \(\mathrm{MF}\) 把 \(B_{\mathrm{Em}}(V_p)\) 送到 \(V_p\)。对同一 Banach 表示，Colmez--Dospinescu--Paškūnas 的函子 \(\mathbf V\) 在这一步还要张量 \(p\) 进分圆特征 \(\varepsilon\)。见 \cite[式~(3.2.2)、脚注~6、8]{Emerton2011LocalGlobal}及 \cite[第~3.1.3~节、脚注~12]{ColmezDospinescuPaskunas2014GL2}。在这里 \(V_p\) 绝对不可约：若有限扩张系数后有一条稳定直线，它与稳定整格的交是饱和的秩一子格，约化后会给出一条剩余不变直线。由 \cite[命题~3.3.24]{Emerton2011LocalGlobal}，\(B_{\mathrm{Em}}(V_p)\) 绝对不可约，而 \(\mathbf V(B_{\mathrm{Em}}(V_p))\) 为二维，故它是非普通表示，见 \cite[定理~1.9]{ColmezDospinescuPaskunas2014GL2}。因此
+\[
+       B_{\mathrm{Em}}(V_p)\simeq \Pi(V_p\otimes\varepsilon).
+\]
+代入\secref{n3:sec:E05}的中心特征公式，几何互反下所得特征为
+\(\det(V_p\otimes\varepsilon)\varepsilon^{-1}=\det(V_p)\varepsilon\)，正与 \cite[定义~3.3.9、3.3.15]{Emerton2011LocalGlobal} 相同。
+
+\ProseParagraphBreak
+
+例如在几乎所有 \(q\ne p\) 处固定 \(\mathrm{GL}_2(\mathbb Z_q)\) 的球向量，再在其余有限多个 \(q\ne p\) 处各取一个非零平滑向量。把它们的张量记为 \(w\)。式~\eqref{n3:eq:appe-local-global}中，\(b\mapsto b\otimes w\) 给出一个 \(\mathrm{GL}_2(\mathbb Q_p)\)-等变嵌入：取一个把 \(w\) 送到一的线性泛函，作用在第二因子上便得到左逆。若再让远离 \(p\) 的群作用，\(w\) 一般会被移出原直线。要看到这些群的作用，便须保留式中的整个限制张量积。
+

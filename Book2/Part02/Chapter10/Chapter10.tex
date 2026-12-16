@@ -1,0 +1,169 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第10章　素数分布的一致估计
+% 纲要位置：数论计划纲要.md，第 1692 行。
+
+\chapter{素数分布的一致估计}
+\label{n2:ch:10}
+\BookChapterNumber{n2:ch:10}
+
+\begin{chapterabstract}
+ \chapref{n2:ch:08}证明了每个固定互素剩余类的素数定理。若让模数随计数上界增长，一个靠近 \(1\) 的实零点就可能显著改变某些类的计数。本章先给出对导子一致的无零区域，再证明 Siegel 下界和 Siegel--Walfisz 定理。若允许略去一小部分素数模，还能把其余素数模的范围扩大到计数上界的一个正幂。我们将用零点检测多项式估计须略去多少个模数。最后证明数域上的 Chebotarev 自然密度定理，并分别引用无条件和广义 Riemann 假设下的定量余项。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+  \item 用对数导数的局部展开和正性证明，在给定的近 \(1\) 区域内，导子不超过 \(Q\) 的本原非主特征的 \(L\) 函数合计至多有一个零点，若有则为单实零点。
+  \item 用辅助乘积的留数证明 Siegel 下界，指出常数的无效性产生在哪一次选择。
+  \item 从特征加权的素数幂和推导一致余项，并用平方均值估计可删去的素数模个数。
+  \item 把素理想的 Frobenius 条件化成循环子群上的计数，按扩张次数、判别式和假设选用误差估计。
+ \end{itemize}
+\end{learninggoals}
+
+\chapref{n2:ch:08}证明了固定模数下的素数定理。现在问，计数上限 \(x\) 增大时，模数 \(q\) 能否也继续增大？下面要用特征区分同一个模数的各个互素剩余类。一些特征实际上来自更小的模数，所以在几个不同的模数下做计数时，可能会用到同一个本原特征。
+
+\ProseParagraphBreak
+
+例如，要把模 \(12\) 的四个互素类按它们除以 \(4\) 的余数分组，可以用模 \(4\) 的非主特征来记正负号。模 \(12\) 余 \(1,5\) 的数除以 \(4\) 都余 \(1\)，所以记为正。模 \(12\) 余 \(7,11\) 的数除以 \(4\) 都余 \(3\)，所以记为负。不超过 \(100\) 的素数中，四类分别有 \(5,6,6,6\) 个，带符号的和是 \(5+6-6-6=-1\)。若把模数换成 \(12\) 的任意倍数，每个互素剩余类仍有确定的模 \(4\) 余数，所以还可以用同一个本原特征给它们分组。
+
+\ProseParagraphBreak
+
+固定 \(q\) 时，\cref{n2:thm:pnt-ap-fixed}给出了每个互素剩余类的主项。固定 \(A>0\)。若要让同一条误差界适用于所有 \(q\le(\log x)^A\)，就要知道相应的 \(L\) 函数允许把积分线向左移动多远。若本原实特征的 \(L\) 函数有一个靠近 \(1\) 的实零点，那么在它的导子的每个倍数上计数时，都可能遇到这个零点。负对数导数在零点处的留数为负，再乘上选取剩余类时的特征值，修正项就可能在一类中为正，在另一类中为负。
+
+\input{Part02/Chapter10/Section1001}
+\input{Part02/Chapter10/Section1002}
+\input{Part02/Chapter10/Section1003}
+\input{Part02/Chapter10/Section1004}
+\input{Part02/Chapter10/Section1005}
+
+\begin{chaptersummary}
+ 给定 \(Q\ge3\)，在 Landau--Page 定理所给的区域内，导子不超过 \(Q\) 的本原非主特征的 \(L\) 函数合计至多有一个零点。若有这样的零点 \(\beta\)，它是单实零点，相应的特征 \(\chi\) 为实特征。固定模数 \(q\) 为 \(\chi\) 的导子的一个倍数。计算 \(\psi(y;q,a)\) 时，\(\chi(a)=1\) 的互素类要从主项中减去 \(y^\beta/(\beta\varphi(q))\)，\(\chi(a)=-1\) 的互素类则加上同一项。对 \(q\le(\log y)^A\)，Siegel 下界能把这项贡献并入余项。由于下界中的常数无效，这个证明给不出所有这些模数同时达到指定精度的起点。
+
+ \ProseParagraphBreak
+
+ 若允许略去少量素数模，可以用平方均值限制靠近直线 \(\Re s=1\) 的零点的总数。在 \(Q<q\le2Q\) 中，每当一个素数模的某个非主特征的 \(L\) 函数在指定矩形中有零点，就删去这个模数。对余下的模数，各个互素类中 \(\psi(x;q,a)\) 的渐近式在 \(Q^{128}\le x\le Q^{256}\) 内一致成立。
+
+ \ProseParagraphBreak
+
+ 对固定的有限 Galois 数域扩张 \(E/K\)，记其群为 \(G\)。在 \(K\) 的素理想中，未分歧且 Frobenius 共轭类等于 \(C\) 的素理想的自然密度为 \(|C|/|G|\)。证明先在循环扩张中用整条边界上的解析信息求出按范数排序的计数，再数底域每个素理想上方有多少相对剩余次数为一的素理想符合条件。定量余项还涉及扩张的判别式、次数和中间域的 Hecke 导子；无条件公式须保留可能出现的实零点项。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:exceptional-bad-complex}
+ 令 \(\chi\) 为模 \(5\) 满足 \(\chi(2)=i\) 的本原四阶特征，\(\xi\) 为它诱导的模 \(35\) 特征。求 \(\psi(343,\xi)-\psi(343,\chi)\)，并求所有实数 \(x\ge2\) 上 \(\lvert\psi(x,\xi)-\psi(x,\chi)\rvert\) 的最大值。
+\end{exercise}
+\begin{solution}
+ 两个特征只在被 \(7\) 整除而不被 \(5\) 整除的整数上可能不同，其中有 Mangoldt 权重的是 \(7^j\)。因 \(7\equiv2\bmod5\)，当 \(k=\lfloor\log x/\log7\rfloor\) 时，差为 \(-(\log7)\sum_{j=1}^k i^j\)。每四项之和为零，\(\sum_{j=1}^k i^j\) 的值按 \(k\bmod4=0,1,2,3\) 依次为 \(0,i,-1+i,-1\)。因此 \(343=7^3\) 处的差为 \(\log7\)，最大绝对值为 \(\sqrt2\log7\)，例如在 \(x=49\) 取得。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:siegel-product-repeat}
+ 设 \(\chi\) 是导子 \(d>1\) 的本原实特征。在式\eqref{n2:eq:siegel-four-product}中把两个特征都取成 \(\chi\)。求此时 \(F(s)\) 在 \(1\) 的极点阶数及最高阶项系数，并解释为什么 Landau--Page 定理的证明要求两个本原特征不同。
+\end{exercise}
+\begin{solution}
+ 因 \(\chi^2\) 为模 \(d\) 的主特征，有
+ \[
+ F(s)=\zeta(s)^2 L(s,\chi)^2\prod_{p\mid d}(1-p^{-s}).
+ \]
+ 因此 \(1\) 为二阶极点，\((s-1)^{-2}\) 的系数是 \(L(1,\chi)^2\prod_{p\mid d}(1-1/p)>0\)。若 \(L(s,\chi)\) 在 \([1/2,1)\) 内有一个单实零点 \(\beta\)，在实轴 \(1<\sigma\le5/4\) 上比较 \(-F'(\sigma)/F(\sigma)\) 的各项时，\(\beta\) 项和 \(1\) 处的极点项都要加倍。于是正性只给出 \(2/(\sigma-\beta)\le2/(\sigma-1)+O(\log(3d))\)，两边的系数相同，不能用这一不等式排除 \(\beta\) 接近 \(1\)。对两个不同的本原非主实特征，乘积非主，右端极点的系数只有 \(1\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:siegel-class-range}
+ 对负基本判别式 \(D\)，记相应虚二次域的类数为 \(h(D)\)。证明对任意固定的 \(H>0\)，满足 \(h(D)\le H\) 的这类判别式只有有限多个，并写出由本章证明所得到的判别式上界如何依赖 Siegel 常数。
+\end{exercise}
+\begin{solution}
+ 由式\eqref{n2:eq:dirichlet-quadratic-class-values}，
+ \(h(D)=w_K\sqrt{|D|}\,L(1,\chi_D)/(2\pi)\)，其中 \(w_K\ge2\)，\(\chi_D\) 本原且导子为 \(|D|\)。在\cref{n2:thm:siegel-lower}中取 \(\varepsilon=1/4\)，有 \(h(D)\ge C_{1/4}|D|^{1/4}/\pi\)。于是 \(h(D)\le H\) 蕴含 \(|D|\le(\pi H/C_{1/4})^4\)。此区间只含有限多个整数；要按这个公式实际列举所有 \(D\)，还需要 \(C_{1/4}\) 的有效正下界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:siegel-quantifier-model}
+ 构造一个正函数 \(f(q)\)（整数 \(q\ge3\)），使每个 \(\varepsilon>0\) 都有 \(c_\varepsilon>0\) 满足 \(f(q)\ge c_\varepsilon q^{-\varepsilon}\)，而每个固定 \(B>0\) 都有 \(f(q)(\log q)^B\to0\)。据此判断能否单凭 Siegel 下界的量词，把 \(q^{-\varepsilon}\) 换成某个负对数幂。
+\end{exercise}
+\begin{solution}
+ 取 \(f(q)=e^{-\sqrt{\log q}}\)。写 \(u=\sqrt{\log q}\)，有 \(\varepsilon u^2-u\ge-1/(4\varepsilon)\)，故可取 \(c_\varepsilon=e^{-1/(4\varepsilon)}\)。另一方面 \(e^{-u}u^{2B}\to0\)。这个函数满足相同的量词，却小于每个给定的正常数乘 \((\log q)^{-B}\)（当 \(q\) 充分大时）。因此，仅凭对每个 \(\varepsilon>0\) 成立的幂次下界，推不出 \(L(1,\chi)\) 有固定的对数幂下界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sw-cosets}
+ 取式\eqref{n2:eq:sw-effective-exception}的 \(y,Q\) 并设 \(q\le Q\)。假设式中保留了一个例外零点 \(\beta\)，且对应的本原实特征的导子整除 \(q\)。将这个特征提升为模 \(q\) 的特征 \(\xi\)。设 \(H\) 为 \((\mathbb Z/q\mathbb Z)^\times\) 的子群，\(a\) 为该单位群的元素。在陪集 \(aH\) 上汇总 \(\psi(y;q,b)\)，求主项、例外项，以及例外项消失的充要条件。
+\end{exercise}
+\begin{solution}
+ 把式\eqref{n2:eq:sw-effective-exception}按特征正交性投影到单个单位类 \(b\)。主特征贡献 \(y/\varphi(q)\)，例外项为 \(-\xi(b)y^\beta/(\beta\varphi(q))\)。每个本原特征至多诱导一个给定模数的特征；去掉坏素数幂的误差为 \(O((\log q)\log y)\)，在 \(q\le Q\) 时可并入 \(O(ye^{-c\sqrt{\log y}})\)。于是陪集上的主项为 \(|H|y/\varphi(q)\)，例外项为
+ \[
+ -\frac{\xi(a)y^\beta}{\beta\varphi(q)}
+        \sum_{h\in H}\xi(h).
+ \]
+ 全部误差至多为 \(O(|H|ye^{-c\sqrt{\log y}})\)。若 \(\xi|_H=1\)，和为 \(|H|\)，例外项非零。若有 \(h_0\in H\) 使 \(\xi(h_0)=-1\)，则乘以 \(h_0\) 置换 \(H\) 并将和变号，故和为零。这给出充要条件。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sw-log-short-interval}
+ 固定 \(A,B>0\)，令 \(h=x/(\log x)^B\)。证明对 \(q\le(\log x)^A\)、\((a,q)=1\)，区间 \((x,x+h]\) 中模 \(q\) 余 \(a\) 的素数个数一致地渐近于 \(h/(\varphi(q)\log x)\)。
+\end{exercise}
+\begin{solution}
+ 两个端点都满足\cref{n2:thm:siegel-walfisz}的模数条件。相减得到的主项是 \(\varphi(q)^{-1}\int_x^{x+h}\mathrm dt/\log t\)。因 \(h=o(x)\)，区间上 \(\log t/\log x\to1\) 一致成立，给出题中的等价量。两笔余项之和为 \(O_A(xe^{-c_A\sqrt{\log x}})\)。除以 \(h/(\varphi(q)\log x)\)，其模至多为常数乘 \((\log x)^{A+B+1}e^{-c_A\sqrt{\log x}}\)，趋于零且与 \(q,a\) 无关。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:sw-nonunits}
+ 设 \(x\ge2\)。对 \((a,q)>1\) 的剩余类说明可能有哪些素数，并给出 \(\psi(x;q,a)\) 关于 \(x\) 的上界。分别求 \(\pi(100;12,6)\)、\(\pi(100;12,8)\) 与 \(\psi(100;12,8)\)。
+\end{exercise}
+\begin{solution}
+ 令 \(g=(a,q)>1\)。若素数 \(p\equiv a\bmod q\)，必有 \(g\mid p\)，故 \(g\) 必须就是 \(p\)，再检验 \(p\equiv a\bmod q\) 即可。若 \(p^j\equiv a\bmod q\)，则 \(g\mid p^j\)，故 \(g\) 若有两个不同的素因子就没有贡献；若 \(g\) 是 \(p\) 的幂，全部贡献至多为 \(\lfloor\log x/\log p\rfloor\log p\le\log x\)。模 \(12\) 的 \(6\) 与 \(8\) 两类代表元与 \(12\) 的最大公因数分别为 \(6,4\)，均非素数，两个 \(\pi\) 值都是零。在后一类中只有 \(2\) 的幂可能出现；对 \(j\ge2\)，\(2^j\bmod12\) 在 \(4,8\) 间交替。到 \(100\) 只有 \(8,32\) 被计入，所以 \(\psi(100;12,8)=2\log2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:density-variable-window}
+ 在\cref{n2:thm:elementary-family-density}中取 \(T=Q^\theta,\ \sigma=1-\delta\)，其中 \(\theta>0,\ 0<\delta\le1/4\) 固定。对 \(Q<q\le2Q\) 的素数模，只要有非主特征的 \(L\) 函数在 \(\Re s\ge\sigma,\ |\Im s|\le T\) 内有零点，就删去 \(q\)。给出一个使删去的素数模个数为 \(o(Q/\log Q)\) 的指数条件。若 \(\theta=1/4\)，这个条件允许哪些 \(\delta\)？
+\end{exercise}
+\begin{solution}
+ 为涵盖 \(Q<q\le2Q\)，把密度定理的导子上限取为 \(2Q\)。式\eqref{n2:eq:density-lengths}给出 \(D\ll_\theta Q^{6+4\theta}\)。每个删去的素数模至少贡献其某个本原特征的一个零点，故删去的模数至多为
+ \[
+ O_\theta\!\left(Q^{\theta+2(6+4\theta)\delta}\log^{10}(2Q)\right).
+ \]
+ 只要 \(\theta+2(6+4\theta)\delta<1\)，这个界除以 \(Q/\log Q\) 就趋于零。当 \(\theta=1/4\) 时得 \(0<\delta<3/56\)。在端点，所给估计中的对数幂尚不能保证所需的小量。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:density-imprimitive-multiples}
+ 设 \(\chi\) 是导子 \(d>1\) 的本原特征，\(L(s,\chi)\) 在右半平面 \(\Re s>0\) 内的某个矩形中有一个零点。在 \(Q<q\le2Q\) 中，至少有多少个模数 \(q\) 使某个模 \(q\) 的特征的 \(L\) 函数也有这个零点？固定 \(d\) 并令 \(Q\to\infty\)，比较所得数目与素数模的情形。
+\end{exercise}
+\begin{solution}
+ 对 \(q=kd\)，新增的因子 \(1-\chi(p)p^{-s}\) 在 \(\Re s>0\) 无零点，故原零点及其重数保留。倍数个数为 \(\lfloor2Q/d\rfloor-\lfloor Q/d\rfloor=Q/d+O(1)\)。其他本原特征也可能在同一位置有零点，所以这给出所有受影响模数的下界。固定 \(d\) 后，这些倍数约占区间内整数的 \(1/d\)；而素数模若为 \(d\) 的倍数，只能是 \(d\) 本身，且须 \(d\) 为素数。故一个固定导子的重复出现足以破坏对全部整数模的简单计数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:density-log-not-natural}
+ 在正整数中取 \(S=\bigcup_{k\ge0}[4^k,2\cdot4^k)\cap\mathbb Z\)。证明 \(\sum_{n\in S}n^{-s}/\zeta(s)\to1/2\)（实数 \(s\downarrow1\)），但 \(\#(S\cap[1,x])/x\) 没有极限。
+\end{exercise}
+\begin{solution}
+ 每个完整区间内的倒数和是 \(\log2+O(4^{-k})\)，这由递减函数 \(1/t\) 的上下积分和得到。截到 \(x\) 时有 \(\log x/\log4+O(1)\) 个完整区间，至多还有一段未取完，其倒数和为 \(O(1)\)。因此 \(H(x)=\sum_{n\in S,\,n\le x}1/n=\tfrac12\log x+O(1)\)。写 \(s=1+v,\ v>0\)，部分求和给出
+ \[
+ \sum_{n\in S}n^{-1-v}
+   =v\int_1^\infty H(t)t^{-v-1}\,\mathrm dt
+   =\frac1{2v}+O(1).
+ \]
+ 因 \(\zeta(1+v)=1/v+O(1)\)，所得比值趋于 \(1/2\)。另一方面，在 \(4^m-1\) 处的计数为 \((4^m-1)/3\)，在 \(2\cdot4^m-1\) 处又添 \(4^m\) 项；相应比值分别趋于 \(1/3,2/3\)。这个例子说明由 Dirichlet 加权的比例恢复自然密度需要额外条件。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:chebotarev-two-inert}
+ 求同时在 \(\mathbb Q(i)\) 与 \(\mathbb Q(\sqrt2)\) 中惰性的有理素数的自然密度，再用 \(\mathbb Q(\zeta_8)\) 的 Frobenius 重新计算一次。
+\end{exercise}
+\begin{solution}
+ 略去分歧素数 \(2\)。对每个奇素数 \(p\)，两个惰性条件分别等价于 \(\bigl(\frac{-1}{p}\bigr)=-1\) 与 \(\bigl(\frac{2}{p}\bigr)=-1\)，见第一卷定理~8.1.5。由第一卷式~(3.1)，第一个条件允许 \(p\equiv3,7\bmod8\)，第二个允许 \(p\equiv3,5\bmod8\)。两者同时成立恰在 \(p\equiv3\bmod8\) 时发生。由\cref{n2:thm:pnt-ap-fixed}，这些素数在全部素数中的自然密度为 \(1/4\)。
+
+ 再令 \(\zeta_8=e^{2\pi i/8}\)，则 \(i=\zeta_8^2\)、\(\sqrt2=\zeta_8+\zeta_8^{-1}\)，所以这两个数都属于 \(\mathbb Q(\zeta_8)\)。又因 \(\mathbb Q(\sqrt2)\subset\mathbb R\)，添入 \(i\) 后得到的域次数为 \(4=\varphi(8)\)，因而就是 \(\mathbb Q(\zeta_8)\)。自同构 \(\zeta_8\mapsto\zeta_8^3\) 在两个子域上都取非平凡限制。因为两个子域生成整个域，所以满足这两个限制的自同构只有这一个。Galois 群是阶 \(4\) 的交换群，这个元素的共轭类只有一个元素。因此应用\cref{n2:thm:chebotarev-natural}也得到密度 \(1/4\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:chebotarev-quartic-fixed}
+ 求使 \(X^4-2\) 在 \(\mathbb F_p\) 中有根的奇素数 \(p\) 在所有素数中的自然密度。并求恰有两个不同根的密度，用 \(p=7\) 核验一种分解情形。
+\end{exercise}
+\begin{solution}
+ 设 \(\alpha=\sqrt[4]{2}>0\)。由 Eisenstein 判据，\([\mathbb Q(\alpha):\mathbb Q]=4\)。因 \(\mathbb Q(\alpha)\subset\mathbb R\)，添入 \(i\) 得次数 \(8\) 的分裂域 \(E=\mathbb Q(\alpha,i)\)。以 \(i^j\alpha\)（\(j\bmod4\)）标记四根。因 \([E:\mathbb Q(i)]=4\)，\(X^4-2\) 在 \(\mathbb Q(i)\) 上不可约，故有固定 \(i\) 的自同构把 \(\alpha\) 送到 \(i\alpha\)，在指标上给出 \(j\mapsto j+1\)。复共轭给出 \(j\mapsto-j\)。这两个置换生成的正方形对称群已有 \(8\) 个元素，故给出了全部 Galois 作用。
+
+ 记 \(f(X)=X^4-2\)。将 \(f'(X)=4X^3\) 在四个根处的值相乘，得判别式 \(4^4(-2)^3=-2^{11}\)。故每个奇素数 \(p\) 在分裂域内无分歧，四个根在 \(p\) 上方任一素理想处的约化彼此不同，Frobenius 的固定点数就是一次因子的个数。恒等置换固定四点；反射 \(j\mapsto k-j\) 的固定点满足 \(2j\equiv k\bmod4\)，偶数 \(k\) 有两解，奇数 \(k\) 无解。三个非恒等旋转均无固定点。按\cref{n2:thm:chebotarev-natural}对相应共轭类求和，有根的密度为 \(3/8\)，恰有两根的密度为 \(2/8=1/4\)。模 \(7\) 时，\(\pm2\) 的四次幂均为 \(2\)，而 \(0,\pm1,\pm3\) 的四次幂分别为 \(0,1,4\)，所以恰有两根。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:chebotarev-effective-dyadic}
+ 给定有限 Galois 数域扩张 \(E/K\)，其中 \(E\ne\mathbb Q\)，并固定一个共轭类 \(C\)。假设 \(\zeta_E\) 满足广义 Riemann 假设。令 \(\delta_C=|C|/|\operatorname{Gal}(E/K)|\)，令 \(B_C(t)\) 为式\eqref{n2:eq:chebotarev-conditional-bound}在 \(x=t\) 处的右端乘以 \(\delta_C\)，即 \(\lvert\pi_C(t)-\delta_C\operatorname{Li}(t)\rvert\) 的上界。给出一个只比较主项的初等下界与 \(B_C\) 的办法，以保证存在范数落在 \((x,2x]\) 内、Frobenius 共轭类为 \(C\) 的未分歧素理想，并证明逐次加倍 \(x\) 的过程终止。
+\end{exercise}
+\begin{solution}
+ 从 \(x=4\) 起，检验
+ \[
+   \frac{\delta_C x}{\log(2x)}> B_C(x)+B_C(2x).
+ \]
+ 左端不超过 \(\delta_C\int_x^{2x}\mathrm dt/\log t\)。若检验成立，用两个端点的估计相减即得 \(\pi_C(2x)-\pi_C(x)>0\)。在固定扩张上，式\eqref{n2:eq:chebotarev-conditional-bound}给出 \(B_C(t)=O_E(\sqrt t\,\log(2t))\)，故右端除以左端趋于零。若当前比较未通过就将 \(x\) 加倍，有限次后必有严格余量。实际用有理区间逼近对数等常数时，可在各轮采用绝对误差至多 \(1\) 的保守上下界；严格余量最终趋于无穷，仍会通过检验。所得判断依赖本题明确给出的广义 Riemann 假设。
+\end{solution}

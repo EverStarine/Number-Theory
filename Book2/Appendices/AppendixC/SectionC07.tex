@@ -1,0 +1,82 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2719 行。
+\section{迹公式的截断}
+\label{n2:sec:C07}
+
+在紧商上，沿对角线积分光滑卷积核可以求出相应算子的迹，见式~\eqref{n2:eq:3104:compact-trace}。模曲面虽有有限面积，尖点却伸向无穷远。以临界线上的 Eisenstein 级数 \(E_t\) 为例，固定非零实数 \(t\) 时，它的常数项是两个模长同为 \(\sqrt y\) 的函数之和。取模平方时，交叉项随高度振荡。这样的振荡能否抵消另外两项，使平方积分收敛？下面先计算这个积分，再看扣去给定高度以上的常数项会留下什么。
+
+\ProseParagraphBreak
+
+仍取 \(X=\mathrm{PSL}_2(\mathbb Z)\backslash\mathbb H\)，面积元为 \(\mathrm d\mu=\mathrm dx\,\mathrm dy/y^2\)。在高度 \(y>1\) 处，模整数平移的水平条带嵌入 \(X\)。事实上，若群元素的底行是 \((c,d)\) 且 \(c\ne0\)，则变换后的高度至多为 \(1/(c^2y)<1\)。给定 \(X\) 上的光滑函数 \(F\) 及 \(Y>1\)，在 \(y>Y\) 的条带令
+\[
+ F_0(y)=\int_0^1 F(x+iy)\,\mathrm dx,\qquad
+ (\Lambda^Y F)(x+iy)=F(x+iy)-F_0(y);
+\]
+在其余部分令 \(\Lambda^Y F=F\)。这就是此处的\term[jiandianjieduan]{尖点截断}[cusp truncation]。沿水平线积分消去了所有非零频率，因此截断在尖点只扣除零频率。尖点形式在每个高度的平均都为零，截断后仍是原函数。
+
+\begin{proposition}\label{n2:prop:appc:truncated-eisenstein}
+ 固定 \(t\in\mathbb R\setminus\{0\}\)，取式~\eqref{n2:eq:3103:eis-fourier} 的 \(E_t(z)=E(z,\tfrac12+it)\)。对每个 \(Y>1\)，有 \(\Lambda^YE_t\in L^2(X)\)。当 \(Y\to\infty\) 时，
+ \[
+ \|\Lambda^Y E_t\|_2^2=2\log Y+O_t(1).
+ \]
+\end{proposition}
+\begin{proof}
+ 写 \(a_t=\zeta^*(2it)/\zeta^*(1+2it)\)，其中 \(\zeta^*\) 沿用\secref{n2:sec:3103}的完备化。分母由 \(\Re s=1\) 上的无零性而非零。函数方程与复共轭关系给出 \(\zeta^*(2it)=\zeta^*(1-2it)=\overline{\zeta^*(1+2it)}\)，故 \(|a_t|=1\)。上述 Fourier 展开中的零频率为
+ \[
+ c_t(y)=y^{1/2+it}+a_t y^{1/2-it}.
+ \]
+  其余部分 \(R_t=E_t-c_t\) 在 \(y\ge1\) 指数衰减。为见这一点，在第 \(n\) 项用 \(|\tau_{it}(|n|)|\le d(|n|)\le |n|\)，其中 \(d(m)\) 是正因子数。在\secref{n2:sec:3103}的 Bessel 函数积分中，\(\cosh(itu)=\cos(tu)\) 的模至多为一，再用 \(\cosh u\ge1+u^2/2\)，得到
+ \[
+ |K_{it}(v)|\le\int_0^\infty e^{-v\cosh u}\,\mathrm du
+ \le e^{-v}\sqrt{\frac{\pi}{2v}}.
+ \]
+ 代入 \(v=2\pi|n|y\) 后求和，便得 \(|R_t(x+iy)|\ll_t e^{-2\pi y}\)。在 \(y>Y\) 的部分，截断只留下 \(R_t\)。基本域的其余部分是紧集，\(E_t\) 在那里有界。因此截断后的函数平方可积。
+
+ 现在把截断高度从 \(Y_0>1\) 提高到 \(Y>Y_0\)。两函数仅在中间的条带上不同。由于 \(R_t\) 的水平平均为零，计算平方范数之差时交叉项消失。于是
+ \begin{align*}
+  \|\Lambda^Y E_t\|_2^2-\|\Lambda^{Y_0} E_t\|_2^2
+   &=\int_{Y_0}^Y |c_t(y)|^2\,\frac{\mathrm dy}{y^2}\\
+   &=2\log(Y/Y_0)
+     +2\Re\left(\overline{a_t}\,
+           \frac{Y^{2it}-Y_0^{2it}}{2it}\right).
+ \end{align*}
+ 对固定的 \(t\ne0\)，末项的绝对值至多为 \(2/|t|\)。取 \(Y_0=2\) 即得结论。
+\end{proof}
+
+ 回到未截断的 \(E_t\)，零频率和非零频率在每条水平线上正交，所以水平平方积分至少为 \(|c_t(y)|^2\)。上式表明，两个模平方项各给出 \(\log(Y/Y_0)\)，交叉项的积分却始终有界。因此 \(E_t\) 的平方积分在尖点处发散。这个广义本征函数仍参与 \(L^2(X)\) 的谱展开。在式~\eqref{n2:eq:3103:spectral} 中，先将光滑紧支撑函数与 \(E_t\) 配对，再按 \(\mathrm dt/(4\pi)\) 对整条实轴积分。这样的积分给出连续谱对展开的贡献。
+
+\ProseParagraphBreak
+
+ 在高秩情形，一个点可以同时深入几个抛物子群所对应的区域。以 \(\mathrm{SL}_3\) 为例，含标准上三角群的抛物子群有四个。全群给出原核。稳定坐标直线、稳定坐标平面的两个极大抛物子群各贡献一个减项，稳定完整坐标旗的上三角群贡献一个加项。下面用各个抛物子群的高度决定这些修正项从哪里开始起作用。
+
+\ProseParagraphBreak
+
+设 \(G\) 为 \(\mathbb Q\) 上的连通约化群，固定一个极小抛物子群 \(P_0\) 与相容的极大紧子群 \(K\subset G(\mathbb A)\)。令 \(P=M_PN_P\) 遍历包含 \(P_0\) 的标准抛物子群，其中 \(M_P\) 为标准 Levi 子群，\(N_P\) 为幺幂根基，\(A_P\) 为 \(M_P\) 中心的最大分裂环面。取 \(x\in G(\mathbb A)\) 和 \(f\in C_c^\infty(G(\mathbb A))\)。按\cite[式~(4.1)]{Arthur-Introduction-Trace-Formula}，沿 \(N_P\) 积分并在 \(M_P(\mathbb Q)\) 上求和，得到抛物核的对角值
+\[
+ K_P(x,x)=\sum_{\gamma\in M_P(\mathbb Q)}
+    \int_{N_P(\mathbb A)} f(x^{-1}\gamma n x)\,\mathrm dn .
+\]
+幺幂群取使 \(N_P(\mathbb Q)\backslash N_P(\mathbb A)\) 体积为一的 Haar 测度。当 \(P=G\) 时，这正是原卷积核的对角值。
+
+\ProseParagraphBreak
+
+怎样判断应在哪些点计入 \(K_P\)？记 \(X^*_{\mathbb Q}(M_P)\) 为 \(M_P\) 的有理特征群，令
+\[
+ \mathfrak a_P=\operatorname{Hom}_{\mathbb Z}(X^*_{\mathbb Q}(M_P),\mathbb R).
+\]
+将 \(x\) 分解为 \(nmk\)，其中 \(n\in N_P(\mathbb A)\)、\(m\in M_P(\mathbb A)\)、\(k\in K\)。在 \(\mathfrak a_P\) 中定义高度 \(H_P(x)\)，它在有理特征 \(\chi\) 上取值 \(\log|\chi(m)|_{\mathbb A}\)。两种分解的 \(M_P\) 分量只差 \(P(\mathbb A)\cap K\) 投影到 \(M_P(\mathbb A)\) 中的元素。这个投影是紧群，故 \(|\chi|\) 在上面恒为一，高度与分解无关。
+
+\ProseParagraphBreak
+
+取 \(T\in\mathfrak a_{P_0}\)，记 \(T_P\) 为它到 \(\mathfrak a_P\) 的自然投影。把 \(P_0\) 的简单余根也作同样的投影，去掉零向量，所得向量在模去 \(\mathfrak a_G\) 后构成一组基。相应的对偶基就是这里所用的基本权，视为在 \(\mathfrak a_G\) 上为零的线性函数，见\cite[第~5~节，第~25--26~页]{Arthur-Introduction-Trace-Formula}。若每个基本权在 \(H\in\mathfrak a_P\) 上都取正值，就令 \(\widehat{\tau}_P(H)=1\)，其余情形取零。对 \(P=G\) 没有需要检验的权，故 \(\widehat{\tau}_G\) 恒为一。Arthur 的截断核为
+\[
+ k^T(x,f)=\sum_{P\supseteq P_0}(-1)^{\dim(A_P/A_G)}
+   \sum_{\delta\in P(\mathbb Q)\backslash G(\mathbb Q)}
+   \widehat{\tau}_P\bigl(H_P(\delta x)-T_P\bigr)\,
+   K_P(\delta x,\delta x).
+\]
+ 对每个标准抛物子群 \(P\)，内层遍历 \(P(\mathbb Q)\backslash G(\mathbb Q)\) 的代表，分别检查相应的高度，再计入通过条件的抛物核。对固定的 \(x,T\)，只有有限多个陪集满足这个条件。取 \(G(\mathbb A)^1\) 为所有有理特征的 adèle 模都等于一的子群。当 \(P_0\) 的每个简单根在 \(T\) 上的值都充分大时，截断核在 \(G(\mathbb Q)\backslash G(\mathbb A)^1\) 上绝对可积，其积分关于 \(T\) 是次数至多为 \(\dim(A_{P_0}/A_G)\) 的多项式。这些结论见\cite[式~(6.1) 及其后的说明、定理~6.1、9.1]{Arthur-Introduction-Trace-Formula}。前面计算的单个 \(E_t\) 截断后的平方范数还含有振荡项。这里得到的多项式是整个截断核积分的性质。
+
+\ProseParagraphBreak
+
+几何展开按有理元素的共轭数据整理这个积分。谱展开则要从各个 \(M_P\) 的离散自守谱出发，用模长为一的特征扭曲，再作抛物诱导。模去全群中心的分裂方向后，扭曲参数有 \(\dim(A_P/A_G)\) 个实变量。沿这些变量积分时，还会出现比较不同抛物诱导的交织算子，见 \cite[第~7、14~节]{Arthur-Introduction-Trace-Formula}。例如 \(\mathrm{SL}_3\) 的两个极大抛物子群各有一个这样的变量，上三角群有两个。这些维数与截断核中各项的符号由同一组分裂环面确定。

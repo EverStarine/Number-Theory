@@ -1,0 +1,115 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 13.2 Néron–Tate 高度
+% 纲要位置：数论计划纲要.md，第 3342 行。
+
+\section{Néron--Tate 高度}
+\label{n3:sec:1302}
+
+设 \(L\) 是数域上一个 Abel 簇的对称线丛。乘二将 \(L\) 拉回为它的四次张量幂，所以 \(h_L(2P)-4h_L(P)\) 在所有 \(P\) 上一致有界。逐次倍点时，将 \(h_L(2^jP)\) 除以 \(4^j\)；相邻两项之差就是在 \(2^jP\) 处的高度误差除以 \(4^{j+1}\)。这些差的绝对值有一个可求和的上界，因此数列收敛。若更换 \(h_L\) 的代表元，两个数列第 \(j\) 项之差也随 \(4^{-j}\) 趋于零。这样得到的高度只依赖于 \(L\)，并且在倍乘下严格按平方比例变化。
+
+% 纲要位置：数论计划纲要.md，第 3344 行。
+\subsection{对称线丛的倍乘公式}
+\label{n3:subsec:1302:01}
+
+设 \(A\) 是数域 \(K\) 上的 Abel 簇，\(L\) 是定义在 \(K\) 上的对称线丛，即 \([-1]^*L\simeq L\)。暂不要求 \(L\) 充足。由式~\eqref{n3:eq:symmetric-multiplication-bundle}，对每个整数 \(m\) 都有 \([m]^*L\simeq L^{m^2}\)。再由\cref{n3:prop:weil-height-calculus}，对 \(h_L\) 的任一固定代表，有 \(h_L(mP)=m^2h_L(P)+O_m(1)\)，其中 \(m\) 固定时误差在所有代数点上一致有界。特别地，可选 \(C\ge0\) 使
+\begin{equation}\label{n3:eq:abel-height-duplication-bound}
+                    |h_L(2P)-4h_L(P)|\le C .
+\end{equation}
+
+在 \(A\times A\) 上，令 \(s(P,Q)=P+Q\)、\(d(P,Q)=P-Q\)，并记 \(p_1,p_2\) 为两个投影。将\chapref{n3:ch:12}的立方恒等式沿 \((P,Q)\mapsto(P,Q,-Q)\) 拉回。三个点的和是 \(P\)，而 \(Q+(-Q)=0\)，沿这一零映射拉回 \(L\) 得到 Picard 群的平凡类。整理其余各项，利用 \([-1]^*L\simeq L\)，得到
+\[
+                s^*L\otimes d^*L\simeq p_1^*L^2\otimes p_2^*L^2 .
+\]
+因此 \(h_L(P+Q)+h_L(P-Q)-2h_L(P)-2h_L(Q)\) 在整个乘积的代数点上一致有界。这里需要的是对两个变量同时有效的界，因为稍后两个点都要反复倍乘。
+
+% 纲要位置：数论计划纲要.md，第 3345 行。
+\subsection{典范高度的构造}
+\label{n3:subsec:1302:02}
+
+\begin{theoremdefinition}\label{n3:thm:abel-canonical-height}
+ 设 \(A\) 是数域 \(K\) 上的 Abel 簇，\(L\) 是定义在 \(K\) 上的对称线丛。极限
+ \[
+        \widehat h_L(P)=\lim_{j\to\infty}4^{-j}h_L(2^jP)
+ \]
+ 在 \(A(\bar K)\) 上一致存在，与代表 \(h_L\) 的选择无关。所得函数称为 \(L\) 的\term[NeronTategaodu]{Néron--Tate 高度}[Néron--Tate height]。它是与 \(h_L\) 之差有界且满足 \(\widehat h_L(2P)=4\widehat h_L(P)\) 的唯一函数，并且满足
+ \begin{align}
+   \widehat h_L(mP)&=m^2\widehat h_L(P) \qquad(m\in\mathbb Z),\label{n3:eq:abel-canonical-scaling}\\
+   \widehat h_L(P+Q)+\widehat h_L(P-Q)&=2\widehat h_L(P)+2\widehat h_L(Q).\label{n3:eq:abel-height-parallelogram}
+ \end{align}
+\end{theoremdefinition}
+\begin{proof}
+ 由式~\eqref{n3:eq:abel-height-duplication-bound}，数列中第 \(j+1\) 项与第 \(j\) 项之差的绝对值至多为 \(C/4^{j+1}\)。对 \(j'>j\)，从第 \(j\) 项到第 \(j'\) 项的改变量的绝对值至多为 \(\sum_{i=j}^{j'-1}C/4^{i+1}\le C/(3\cdot4^j)\)。这个上界与 \(P\) 无关，故数列一致收敛。令 \(j'\to\infty\)，得到
+ \[
+       |\widehat h_L(P)-4^{-j}h_L(2^jP)|\le\frac{C}{3\cdot4^j}.
+ \]
+ 令 \(j=0\) 得有界差。若更换代表，第 \(j\) 项的改变量至多是固定常数的 \(4^{-j}\) 倍，故极限不变。将指标移动一位即得倍点等式。若两个函数都满足倍点等式且与 \(h_L\) 之差有界，则它们的差 \(\delta\) 有界，而 \(\delta(P)=4^{-j}\delta(2^jP)\) 对每个 \(j\) 成立，所以 \(\delta=0\)。
+
+ 对任意固定的 \(m\)，将\hyperref[n3:subsec:1302:01]{前一小节}中的倍乘高度估计用于 \(2^jP\)，除以 \(4^j\) 再取极限，就得式~\eqref{n3:eq:abel-canonical-scaling}。再将加减映射给出的有界估计用于 \((2^jP,2^jQ)\)，作同样处理即得式~\eqref{n3:eq:abel-height-parallelogram}。
+\end{proof}
+\symidx{\(\widehat h_L\)：对称线丛的典范高度}对于两个对称线丛，\(\widehat h_{L\otimes M}=\widehat h_L+\widehat h_M\)；对于 Abel 簇的同态 \(f:B\to A\)，有 \(\widehat h_{f^*L}=\widehat h_L\circ f\)。前者来自高度的可加性，后者还用到 \(f(2^jQ)=2^jf(Q)\)。在两种情形，原来的有界误差都在除以 \(4^j\) 后趋于零。
+
+% 纲要位置：数论计划纲要.md，第 3346 行。
+\subsection{高度配对}
+\label{n3:subsec:1302:03}
+
+写 \(q(P)=\widehat h_L(P)\)。按\chapref{n3:ch:07}的约定取
+\begin{equation}\label{n3:eq:abel-neron-tate-pairing}
+       \langle P,Q\rangle_L=\tfrac12\bigl(q(P+Q)-q(P)-q(Q)\bigr).
+\end{equation}
+由倍点公式，\(\langle P,P\rangle_L=q(P)\)。这个配对是对称双加性的。为验证可加性，固定 \(Q\)，写 \(b(P)=\langle P,Q\rangle_L\)。把平行四边形等式分别用于 \((P+Q,R)\) 与 \((P,R)\)，相减即得 \(b(P+R)+b(P-R)=2b(P)\)。令 \(P=0\)，由 \(b(0)=0\) 得 \(b(-R)=-b(R)\)。再将 \(P,R\) 对换，把两个等式相加，\(b(P-R)\) 与 \(b(R-P)\) 因奇性相消，于是 \(b(P+R)=b(P)+b(R)\)。另一变量的可加性由对称性得到。
+
+\ProseParagraphBreak
+
+若 \(L\) 充足，\cref{n3:prop:weil-height-calculus} 给 \(h_L\) 一个全局下界。将这一界除以 \(4^j\) 并取极限，得 \(q(P)\ge0\)。对任意整数 \(a,b\)，展开 \(q(aP+bQ)\) 得到非负的二次式
+\[
+            a^2 q(P)+2ab\langle P,Q\rangle_L+b^2 q(Q).
+\]
+取 \(b\ne0\)，除以 \(b^2\)，便知所得关于 \(a/b\) 的多项式在所有有理数处非负。由连续性，它在实数处也非负。若 \(q(P)>0\)，取二次多项式的最小值便有 \(|\langle P,Q\rangle_L|^2\le q(P)q(Q)\)；若 \(q(P)=0\)，同一式子退化为处处非负的仿射函数，故线性系数为零。于是 \(\sqrt{q(P+Q)}\le\sqrt{q(P)}+\sqrt{q(Q)}\)。要证明长度为零恰好意味着点被某个非零整数消去，还须用到数域上的有限性。
+
+% 纲要位置：数论计划纲要.md，第 3347 行。
+\subsection{零高度点与挠点}
+\label{n3:subsec:1302:04}
+
+\begin{proposition}\label{n3:prop:abel-height-northcott}
+ 设 \(L\) 是数域 \(K\) 上 Abel 簇 \(A\) 的对称充足线丛。对任意实数 \(B\) 和正整数 \(d\)，满足 \([K(P):K]\le d\)、\(\widehat h_L(P)\le B\) 的 \(P\in A(\bar K)\) 只有有限多个。\(\widehat h_L(P)=0\) 当且仅当 \(P\) 是挠点。
+\end{proposition}
+\begin{proof}
+ 由极限的尾项估计，当 \(\widehat h_L(P)\le B\) 时，\(h_L(P)\le B+C/3\)。又有 \([K(P):\mathbb Q]\le d[K:\mathbb Q]\)，故由\cref{n3:prop:weil-height-calculus}得有限性。若 \(P\) 为 \(m\) 挠点，则 \(m^2q(P)=q(0)=0\)。反过来，若 \(q(P)=0\)，所有 \(nP\) 都是 \(K(P)\) 上的点，且高度为零。有限性使其中两点重复，相减就得到 \(P\) 的一个非零整数倍为零。
+\end{proof}
+
+仍设 \(L\) 对称且充足。若 \(P_1,\ldots,P_r\) 模挠点线性无关，将配对双线性延拓到 \(A(\bar K)\otimes_{\mathbb Z}\mathbb R\)，则它在这组点张成的实向量空间上正定。事实上，Gram 矩阵 \(G=(\langle P_i,P_j\rangle_L)\) 在有理向量上半正定，由连续性在实向量上也半正定。若有非零实向量 \(v\) 满足 \(v^{\mathsf t}Gv=0\)，则 \(Gv=0\)。对每个正整数 \(m\)，将 \(mv\) 的各坐标取最近整数，得 \(a_m\in\mathbb Z^r\)。由于 \(a_m-mv\) 有界，
+\[
+                 a_m^{\mathsf t}Ga_m=(a_m-mv)^{\mathsf t}G(a_m-mv)
+\]
+也有界。向量 \(a_m\) 却有无穷多个不同的值，它们对应于 \(\sum_i(a_m)_i P_i\) 的无穷多个不同点。这些点都在含全部 \(P_i\) 的同一数域上，与命题矛盾。故 \(G\) 正定。这里没有预先使用全部有理点群的有限生成性；\hyperref[n3:sec:1303]{下一节}将用这个高度进行下降。
+
+% 纲要位置：数论计划纲要.md，第 3348 行。
+\subsection{椭圆曲线高度的归一化}
+\label{n3:subsec:1302:05}
+
+在椭圆曲线上取 \(L=\mathcal O_E((O))\)。由于 \(x^*\mathcal O(1)\simeq L^2\)，\hyperref[n3:sec:1301]{上一节}已经算出 \(h_L=\tfrac12 h_x+O(1)\)。所以 \(\widehat h_L\) 正好是\cref{n3:thm:elliptic-canonical-height} 的高度。改取 \(2(O)\) 所得的高度将加倍；\chapref{n3:ch:07}的配对以 \((O)\) 为准，对角值为 \(\widehat h_E(P)\)。
+
+\ProseParagraphBreak
+
+更一般地，给定 \(K\) 上的极化 \(\lambda\)，能否给它配上一个不依赖线丛选择的二次型？先到 \(\bar K\) 上取一条给出 \(\lambda\) 的充足线丛 \(N\)。由\secref{n3:sec:1202}的拉回公式，
+\[
+ \phi_{[-1]^*N}=[-1]^\vee\lambda[-1]=\lambda.
+\]
+所以 \(M=[-1]^*N\otimes N^{-1}\) 满足 \(\phi_M=0\)。这等价于 \(M\) 代数等价于零（\cite[命题~9.2、注~9.3]{MilneAbelianVarieties}）。在对偶簇 \(A^\vee\) 上乘二满射，故可取 \(R\in\operatorname{Pic}^0(A_{\bar K})\) 使 \(R^2\simeq M\)。由 \([-1]^\vee=[-1]\) 得 \([-1]^*R\simeq R^{-1}\)。于是 \(L=N\otimes R\) 满足
+\[
+    [-1]^*L\simeq N\otimes M\otimes R^{-1}\simeq L,
+    \qquad \phi_L=\phi_N=\lambda .
+\]
+又 \(L^2\simeq N\otimes[-1]^*N\) 充足，故 \(L\) 也充足。
+
+\ProseParagraphBreak
+
+上述线丛和同构都可在某个有限扩域上定义。若另有对称代表 \(L'\)，则 \(D=L'\otimes L^{-1}\) 既对称又代数等价于零，故 \(D\simeq[-1]^*D\simeq D^{-1}\)，从而 \(D^2\) 平凡。在两组数据的共同定义域上比较典范高度，便有 \(2\widehat h_D=0\)，即 \(\widehat h_{L'}=\widehat h_L\)。因此可以把 \(\widehat h_L\) 作为与 \(\lambda\) 相配的二次型，无须假设 \(L\) 本身定义在 \(K\) 上。
+
+\begin{example}\label{n3:exm:abel-product-line-height}
+ 在 \(A=E_1\times E_2\) 上令 \(L=p_1^*\mathcal O_{E_1}((O_1))\otimes p_2^*\mathcal O_{E_2}((O_2))^3\)。由张量积与拉回的公式，
+ \[
+       \widehat h_L(P,Q)=\widehat h_{E_1}(P)+3\widehat h_{E_2}(Q).
+ \]
+ 例如 \(E_1=E_2=E\)、\(Q=2P\) 时，右边等于 \(13\widehat h_E(P)\)。若只保留 \(p_1^*\mathcal O_E((O))\)，则由同一公式，第二个因子上的点全部有零高度，其中可以有无穷阶点。这个拉回在第二个因子上平凡，因而不再充足。
+\end{example}

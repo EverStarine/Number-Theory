@@ -1,0 +1,152 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 10.2 层上同调
+% 纲要位置：数论计划纲要.md，第 3220 行。
+
+\section{层上同调}
+\label{n3:sec:1002}
+
+章首分别在射影直线的零点和无穷远点指定了正则函数的值。选好两个局部函数以后，还可以在各自图上加上一个在指定点取值为零的函数。这样能改变交集上的差，同时保持指定值。要让两个局部函数黏成一个全局函数，必须用这样的改动把差完全消去。先借这个例子解释全局截面函子的左正合性，再用上同调表述差能否消去。
+
+% 纲要位置：数论计划纲要.md，第 3222 行。
+\subsection{全局截面的左正合性}
+\label{n3:subsec:1002:01}
+
+给定概形 \(X\) 上模层的短正合列
+\(0\to\mathcal F\to\mathcal G\to\mathcal H\to0\)。
+一个 \(\mathcal G\) 的全局截面若在 \(\mathcal H\) 中为零，就在每个开集上局部来自 \(\mathcal F\)；这些原像因唯一而可以黏合。因此
+\[
+ 0\longrightarrow\Gamma(X,\mathcal F)\longrightarrow
+ \Gamma(X,\mathcal G)\longrightarrow\Gamma(X,\mathcal H)
+\]
+正合。这称为全局截面函子的左正合性。末项上的截面虽处处有局部原像，这些原像却未必能选得彼此相容。
+
+\ProseParagraphBreak
+
+例如在域 \(k\) 上，令 \(X=\mathbb P^1_k\)，\(Z\) 为零点和无穷远点组成的约化闭子概形，\(i:Z\hookrightarrow X\) 为包含映射。在两张标准图上分别用坐标 \(t=X_1/X_0\)、\(u=X_0/X_1\)，其交上有 \(u=t^{-1}\)。限制映射 \(\mathcal O_X\to i_*\mathcal O_Z\) 是满的层同态，在两个点的茎上分别是模去 \(t\) 和模去 \(u\)。但全局正则函数必须同时属于 \(k[t]\) 和 \(k[t^{-1}]\)，故只能是常数。取全局截面后，限制映射成为 \(k\to k\oplus k,\ a\mapsto(a,a)\)。要衡量不能同时取到的值，须保留局部原像在交集上的差。
+
+% 纲要条目：用消解计算上同调
+\subsection{用消解计算上同调}
+\label{n3:subsec:1002:02}
+
+为了系统地计算局部提升之间的差，先把模层嵌入便于延拓同态的层。在 \(X\) 上，称一个 \(\mathcal O_X\)-模层 \(\mathcal I\) 是\term[neishe]{内射的}[injective]，如果任一子层到 \(\mathcal I\) 的同态都可以延拓到原层。每个 \(\mathcal F\) 都能嵌入这样的层。具体地，在每个茎上选一个包含 \(\mathcal F_x\) 的内射 \(\mathcal O_{X,x}\)-模 \(E_x\)，并令
+\[
+       \mathcal I(U)=\prod_{x\in U} E_x .
+\]
+限制到较小的开集时只须舍去开集以外的分量。每个分量的标量作用经 \(\mathcal O_X(U)\to\mathcal O_{X,x}\) 给出。将截面送到它的全体芽，再用各茎上的嵌入，便得到单射 \(\mathcal F\to\mathcal I\)。从任意模层 \(\mathcal L\) 到 \(\mathcal I\) 的同态，恰由各点上的 \(\mathcal O_{X,x}\)-线性映射 \(\mathcal L_x\to E_x\) 指定。由于取茎保持单射，可以逐点延拓，故 \(\mathcal I\) 内射。同样，这个层限制到任何开集仍是内射层。这里只用了每个环上的模均可嵌入内射模的代数事实，构造可参见 \cite[Tag~01DH]{StacksProject}。
+
+\ProseParagraphBreak
+
+从 \(\mathcal F\) 出发，嵌入内射层 \(\mathcal I^0\)，再将所得余核嵌入 \(\mathcal I^1\)，如此继续，得到一个\term[neishexiaojie]{内射消解}[injective resolution]，即正合列
+\(0\to\mathcal F\to\mathcal I^0\to\mathcal I^1\to\cdots\)。
+略去 \(\mathcal F\) 并取全局截面，得到一个\term[shanglianfuxing]{上链复形}[cochain complex] \(C^\bullet\)。它的第 \(q\) 项为 \(C^q=\Gamma(X,\mathcal I^q)\)，微分 \(d^q:C^q\to C^{q+1}\) 满足 \(d^{q+1}d^q=0\)。称 \(\ker d^q\) 的元素为\term[yuquan]{余圈}[cocycle]，称 \(\operatorname{im}d^{q-1}\) 的元素为\term[yubianjie]{余边界}[coboundary]。所得的商
+\[
+ H^q(X,\mathcal F)=H^q(C^\bullet)=\ker d^q/\operatorname{im}d^{q-1}
+\]
+称为 \(\mathcal F\) 的第 \(q\) 个\term[cengshangtongdiao]{层上同调}[sheaf cohomology]群。这里 \(C^{-1}=0\)，左正合性给出 \(H^0(X,\mathcal F)=\Gamma(X,\mathcal F)\)。
+
+\ProseParagraphBreak
+
+为什么这个群不依赖于内射消解的选取？取 \(\mathcal F\) 的两个内射消解 \(\mathcal I^\bullet,\mathcal J^\bullet\)。先由 \(\mathcal J^0\) 的内射性，将 \(\mathcal F\to\mathcal J^0\) 延拓为 \(f^0:\mathcal I^0\to\mathcal J^0\)。若映射已构造到第 \(q\) 次并与微分交换，则 \(d_{\mathcal J}^q f^q\) 在 \(\ker d_{\mathcal I}^q\) 上为零。因为这个核在零次是 \(\mathcal F\)，在正次数则是上一个微分的像。于是 \(d_{\mathcal J}^q f^q\) 在 \(\operatorname{im}d_{\mathcal I}^q\) 上诱导一个映射，将它延拓到 \(\mathcal I^{q+1}\) 就得到 \(f^{q+1}\)。
+
+\ProseParagraphBreak
+
+若 \(g\) 是另一个这样的复形映射，可逐次构造同伦 \(h^q:\mathcal I^q\to\mathcal J^{q-1}\)，使
+\[
+       f^q-g^q=d_{\mathcal J}^{q-1}h^q+h^{q+1}d_{\mathcal I}^q .
+\]
+取 \(h^0=0\)。零次时，\(f^0-g^0\) 在 \(\mathcal F\) 上为零。正次数时，由前一次的等式，\(f^q-g^q-d_{\mathcal J}^{q-1}h^q\) 在 \(\operatorname{im}d_{\mathcal I}^{q-1}\) 上为零。因此两种情形下，余下的差都通过 \(\operatorname{im}d_{\mathcal I}^q\) 分解，再利用内射性延拓，便得到 \(h^{q+1}\)。取全局截面后，两个映射把每个余圈送到相差一个余边界的余圈，故在上同调上作用相同。交换两个消解也能构造反向映射，两个复合都与恒等映射同伦，因而两个方向的映射在上同调上互为逆映射。对任意层同态也可作上述延拓和比较，得到它在上同调上诱导的同态。
+
+\ProseParagraphBreak
+
+短正合列 \(0\to\mathcal F\to\mathcal G\to\mathcal H\to0\) 诱导长正合列，其一段为
+\[
+ H^q(X,\mathcal G)\longrightarrow H^q(X,\mathcal H)
+  \xrightarrow{\;\partial\;} H^{q+1}(X,\mathcal F)
+  \longrightarrow H^{q+1}(X,\mathcal G).
+\]
+为了构造它，把两个端项分别嵌入内射层 \(\mathcal I,\mathcal J\)，再将 \(\mathcal F\to\mathcal I\) 延拓到 \(\mathcal G\)。连同 \(\mathcal G\to\mathcal H\to\mathcal J\)，便得嵌入 \(\mathcal G\to\mathcal I\oplus\mathcal J\)。将已给的短正合列与 \(0\to\mathcal I\to\mathcal I\oplus\mathcal J\to\mathcal J\to0\) 比较，三个嵌入的余核仍成短正合列。迭代后，三个消解在每一项都组成分裂短正合列，故取全局截面后仍逐项正合。对所得复形取上同调就得到上述长正合列。具体地，将 \(\mathcal H\) 的次数 \(q\) 的余圈提升到中间复形，再取微分，结果来自左端复形的一个余圈。换一个提升，所得余圈只差一个余边界。若原余圈加上 \(d\alpha\)，可提升 \(\alpha\) 后取微分，加到原提升上，结果不变。这样得到的类就是\term[lianjietongtai]{连接同态}[connecting homomorphism] \(\partial\) 的取值。它为零时，可从原提升中减去左端的一项，使之成为余圈，这正是该处的正合性。
+
+\ProseParagraphBreak
+
+若对所有 \(q>0\) 有 \(H^q(X,\mathcal A)=0\)，称 \(\mathcal A\) 在 \(X\) 上\term[wushangtongdiao]{无上同调}[acyclic]。任一由这种层构成的消解 \(\mathcal F\to\mathcal A^\bullet\) 都可计算 \(H^q(X,\mathcal F)\)。为说明这一点，设 \(\mathcal Z^j=\ker(\mathcal A^j\to\mathcal A^{j+1})\)，其中 \(\mathcal Z^0=\mathcal F\)。对 \(0\to\mathcal Z^j\to\mathcal A^j\to\mathcal Z^{j+1}\to0\) 使用长正合列，得到
+\(H^r(X,\mathcal Z^{j+1})\simeq H^{r+1}(X,\mathcal Z^j)\)（\(r\ge1\)）。对于 \(q\ge1\)，\(\Gamma(X,\mathcal A^\bullet)\) 的第 \(q\) 个上同调是 \(\Gamma(X,\mathcal Z^q)\) 模去前一项截面的像，恰为 \(H^1(X,\mathcal Z^{q-1})\)。反复使用刚得到的同构，就得到 \(H^q(X,\mathcal F)\)。
+
+\ProseParagraphBreak
+
+有些层的无上同调性可以直接从限制映射看出。如果任意开集包含 \(V\subset U\) 都使 \(\mathcal L(U)\to\mathcal L(V)\) 成为满射，称 \(\mathcal L\) 为\term[songceng]{松层}[flasque sheaf]。例如上面按点取直积构造的内射层是松层，在较大的开集上只要把缺少的分量补零即可。
+
+\begin{lemma}\label{n3:lem:flasque-acyclic}
+ 松层在任意开集上都无上同调。
+\end{lemma}
+\begin{proof}
+ 先设 \(0\to\mathcal L\to\mathcal G\to\mathcal Q\to0\) 是短正合列，且 \(\mathcal L\) 是松层。给定 \(s\in\mathcal Q(U)\)，按延拓关系排列 \(s\) 在 \(U\) 的各开子集上的提升。一条链上的提升互相相容，可黏合到其定义域的并集，因此有极大的局部提升 \(b\in\mathcal G(V)\)。若 \(x\in U\setminus V\)，则在 \(x\) 的某个开邻域 \(W\subset U\) 上另有提升 \(c\)。差 \(c-b\) 在 \(V\cap W\) 上属于 \(\mathcal L\)，故可延拓成 \(a\in\mathcal L(W)\)。于是 \(c-a\) 与 \(b\) 黏合到 \(V\cup W\)，与极大性矛盾。因而 \(V=U\)，任意 \(s\) 都有提升。若 \(\mathcal G\) 也是松层，则 \(\mathcal Q\) 的任一截面可先提升到 \(\mathcal G\)，在较大的开集上延拓，再映回 \(\mathcal Q\)。这证明 \(\mathcal Q\) 也是松层。
+
+ 现在从松层 \(\mathcal L\) 出发，用按点取直积的方法构造内射消解。每一步的内射层和余核都是松层，刚才的提升论证又说明相应的短正合列在任意开集上取截面后仍正合。因此在任一开集上，消解的截面复形在所有正次数都正合。
+\end{proof}
+
+% 纲要条目：Čech 复形
+\subsection{Čech 复形}
+\label{n3:subsec:1002:03}
+
+设 \(\mathfrak U=(U_0,\ldots,U_m)\) 是有限开覆盖，写 \(U_{i_0\ldots i_p}=U_{i_0}\cap\cdots\cap U_{i_p}\)。在每个这样的交集上选一个截面，所得的组构成
+\[
+ C^p(\mathfrak U,\mathcal F)
+    =\prod_{i_0<\cdots<i_p}\Gamma(U_{i_0\ldots i_p},\mathcal F).
+\]
+下标交换时约定变号，有重复下标时取零。逐项限制到更小的交集后取交错和，定义微分
+\[
+  (\delta c)_{i_0\ldots i_{p+1}}
+    =\sum_{\nu=0}^{p+1}(-1)^\nu
+        c_{i_0\ldots\widehat{i_\nu}\ldots i_{p+1}}
+               \big|_{U_{i_0\ldots i_{p+1}}}.
+\]
+略去两个下标的每一项在 \(\delta^2\) 中出现两次，符号相反。所得复形称为这组覆盖的\term[Cechfuxing]{Čech 复形}[Čech complex]。\footnote{爱德华·切赫（Eduard Čech，1893--1960），捷克数学家，研究微分几何与代数拓扑。}它在零次的上同调由层的黏合性质等于 \(\Gamma(X,\mathcal F)\)。对于更高次数，以下条件保证给定覆盖已经足够。
+
+\begin{proposition}\label{n3:prop:cech-acyclic-cover}
+ 若每个非空有限交 \(U_{i_0\ldots i_p}\) 上 \(\mathcal F\) 都无上同调，则 \(C^\bullet(\mathfrak U,\mathcal F)\) 的上同调自然同构于 \(H^\bullet(X,\mathcal F)\)。
+\end{proposition}
+\begin{proof}
+ 取上面逐点构造的内射消解，排成双复形 \(C^p(\mathfrak U,\mathcal I^q)\)，横微分为 \(\delta\)，纵微分为消解中的 \(d\)。在总次数 \(p+q\) 上取直和，以 \(\delta+(-1)^p d\) 为微分。先固定 \(q\)。写出 \(\mathcal I^q\) 的点分量，对每个 \(x\) 选一个包含它的 \(U_j\)。在 \(x\) 分量的下标首位插入 \(j\)，即令 \((hc)_{i_0\ldots i_{p-1}}(x)=c_{j i_0\ldots i_{p-1}}(x)\)。展开交错和，除去首位所得的一项是 \(c\)，其余项两两抵消，故 \(\delta h+h\delta=1\)。在零次以前用 \(\Gamma(X,\mathcal I^q)\) 增广，同一公式仍成立。因此原来未增广的横行仅在零次留下 \(\Gamma(X,\mathcal I^q)\)。
+
+ 再固定 \(p\)。各 \(\mathcal I^q\) 限制到交集仍组成内射消解，且有限直积保持正合。故第 \(q\) 个纵向上同调是各 \(H^q(U_{i_0\ldots i_p},\mathcal F)\) 的直积，依假设只在零次留下 \(C^p(\mathfrak U,\mathcal F)\)。这两次计算都给出总复形的上同调。具体地，横行在正次数正合时，从总余圈中取横次数最大的非零分量。若其横次数为正，它是横余圈，可减去一个总余边界消去它，只留下横次数更低的分量。依次消去，最终得到一个横次数为零、同时被横微分和纵微分消去的分量。若这样得到的类是总余边界，对它的原像作同样的消去，便看出它在横次数为零的核所成的复形中已经是余边界。交换行列亦然。于是两边经总复形得到同一上同调，同构由限制和消解的自然映射诱导。
+
+ 对短正合列的三个层，若在各交集上都无上同调，还可以直接用 Čech 复形计算连接同态。事实上，取交集上的截面仍得短正合列，因为左端层在该交集上的一次上同调为零。再按前述构造，给两个端项取逐点直积的内射消解，中间项在每个次数取两端的直和。这样得到的三个总复形逐项构成分裂短正合列。由消解的全局截面及 Čech 复形到总复形的两组映射都与短正合列相容。提升余圈再取微分的运算与这些映射交换，故连接同态也相同。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3225 行。
+\subsection{仿射概形上的消失定理}
+\label{n3:subsec:1002:04}
+
+\begin{theorem}[仿射消失定理]\label{n3:thm:affine-cohomology-vanishing}
+ 对任意交换环 \(A\) 和 \(A\)-模 \(M\)，有
+ \(H^q(\operatorname{Spec} A,\widetilde M)=0\)（\(q>0\)）。
+\end{theorem}
+\begin{proof}
+ 先计算有限个基本开集 \(D(f_i)\) 组成的覆盖的 Čech 复形。由仿射模层对应，它在下标 \(i_0,\ldots,i_p\) 处的分量为 \(M_{f_{i_0}\cdots f_{i_p}}\)。在次数零以前添上 \(M\)，所得增广复形正合。确实，只需在每个素理想 \(\mathfrak p\) 处检验，因为一个非零模元素的零化理想总包含在某个极大理想中。选取 \(f_j\notin\mathfrak p\)，则 \(f_j\) 在 \(A_{\mathfrak p}\) 中可逆。局部化与上述有限个分量的直积可交换；此时多插一个下标 \(j\) 不再改变相应的局部化模。依前一证明中的插入公式，增广复形在 \(\mathfrak p\) 处有收缩同伦，故正合。把 \(A\) 换成 \(A_f\) 后，这也证明了每个基本开集 \(D(f)\) 上用基本开集作有限覆盖时的同一结论。
+
+ 从这个计算过渡到层上同调，还要说明如何用基本开覆盖提升截面。设模层 \(\mathcal L\) 在每个 \(D(f)\) 的每组有限基本开覆盖上都没有正次 Čech 上同调。将它嵌入前述逐点构造的内射层 \(\mathcal I\)，记余核为 \(\mathcal Q\)。对任意 \(s\in\mathcal Q(D(f))\)，先取局部提升。由于基本开集构成基且 \(D(f)\) 拟紧，可在某个有限基本开覆盖上取到提升 \(s_i\in\mathcal I(U_i)\)。在每个交集上，\(s_j-s_i\) 属于 \(\mathcal L\)，并组成一个一次 Čech 余圈。假设中的一次 Čech 上同调为零，所以可把这个差写成余边界：存在 \(a_i\in\mathcal L(U_i)\) 使 \(s_j-s_i=a_j-a_i\)。将 \(s_i-a_i\) 黏合，就得到 \(s\) 在整个 \(D(f)\) 上的提升。
+
+ 因此 \(0\to\mathcal L\to\mathcal I\to\mathcal Q\to0\) 在每个基本开集上取截面仍正合。由于基本开集的有限交还是基本开集，对每组上述覆盖便得到逐项正合的 Čech 复形短正合列。由长正合列及点分量上的收缩同伦，\(\mathcal Q\) 也没有正次 Čech 上同调：在次数 \(p>0\)，它的上同调群位于 \(\mathcal I\) 的第 \(p\) 群与 \(\mathcal L\) 的第 \(p+1\) 群之间，两群皆为零。现从 \(\mathcal L=\widetilde M\) 出发，对所得余核逐次重复上面的提升。取 \(D(1)=\operatorname{Spec} A\)，构造出的内射消解在取全局截面后仍在各个正次数正合，定理得证。上述两步可对照 \cite[Tag~01EW、01XB]{StacksProject}。
+\end{proof}
+
+特别地，设 \(X\) 在仿射底 \(\operatorname{Spec} A\) 上分离。若 \(U,V\subset X\) 是仿射开集，将对角闭浸入 \(X\hookrightarrow X\times_A X\) 拉回到 \(U\times_A V\)，所得的闭子概形正是 \(U\cap V\)。因为 \(U\times_A V\) 仿射，交集也仿射。逐个相交可知有限个仿射开集的交仍是仿射的。若有限个这样的开集覆盖 \(X\)，便可依\cref{n3:prop:cech-acyclic-cover}用这组覆盖计算一切拟凝聚层的上同调。
+
+% 纲要位置：数论计划纲要.md，第 3226 行。
+\subsection{射影直线上线丛的上同调}
+\label{n3:subsec:1002:05}
+
+取 \(X=\mathbb P^1_A\)，仍用两张标准图 \(U_0,U_1\) 与坐标 \(t=X_1/X_0\)、\(u=t^{-1}\)。对整数 \(n\)，线丛 \(\mathcal O(n)\) 在 \(U_i\) 上由一个基元 \(e_i\) 生成，交集上的关系为 \(e_1=t^n e_0\)。用第一张图的基元来写交集上的截面，就能把相容条件化为 Laurent 多项式之间的等式。
+
+\begin{proposition}\label{n3:prop:p1-twist-cohomology}
+ \(H^0(\mathbb P^1_A,\mathcal O(n))\) 在 \(n\ge0\) 时是以 \(t^j e_0\)（\(0\le j\le n\)）为基的自由 \(A\)-模，在 \(n<0\) 时为零。\(H^1(\mathbb P^1_A,\mathcal O(n))\) 在 \(n\le-2\) 时是以 \(t^j e_0\) 的类（\(n<j<0\)）为基的自由 \(A\)-模，在 \(n\ge-1\) 时为零。次数 \(q\ge2\) 的上同调均为零。
+\end{proposition}
+\begin{proof}
+ 删去基元记号，两张图及其交集的环分别为 \(A[t], A[t^{-1}], A[t,t^{-1}]\)。两张图及其交集都是仿射的，故由仿射消失定理和覆盖比较，只须计算
+ \[
+ A[t]\oplus A[t^{-1}]\longrightarrow A[t,t^{-1}],
+ \qquad (a(t),b(t^{-1}))\longmapsto t^n b(t^{-1})-a(t).
+ \]
+ 核对应于 \(A[t]\cap t^n A[t^{-1}]\) 中的 Laurent 多项式，只含 \(0\le j\le n\) 的幂次。余核则是模去 \(A[t]+t^n A[t^{-1}]\) 的商，恰好保留 \(n<j<0\) 的幂次。Laurent 多项式的各幂次在任意底环上都线性无关，所以两组基的描述成立；复形只有两项，故更高次上同调消失。
+\end{proof}
+
+回到节首的两点取值问题。核层 \(\mathcal I_Z\) 在 \(U_0,U_1\) 上分别以 \(t,u\) 为基元；因 \(u=t^{-2}\cdot t\)，故 \(\mathcal I_Z\simeq\mathcal O(-2)\)。在两图上分别用常数 \(a,b\) 提升 \((a,b)\in k\oplus k\)，交集上的差为 \(b-a\)。用核层的第一张图基元 \(e_0=t\) 表示，连接同态的值就是 \((b-a)t^{-1}e_0\) 的类。这是一次上同调中刚选的基元的 \(b-a\) 倍。因而两个指定值能够同时由全局函数取得，当且仅当它们相等。

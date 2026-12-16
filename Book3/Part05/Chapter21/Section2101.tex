@@ -1,0 +1,98 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 21.1 复乘椭圆曲线与理想作用
+
+\section{复乘椭圆曲线与理想作用}
+\label{n3:sec:2101}
+
+若一个复数把格 \(\Lambda\) 映入自身，乘以这个数就在 \(\mathbb C/\Lambda\) 上定义自同态。乘以整数总把格映入自身；乘以 \(i\) 也保持正方形格 \(\mathbb Z+i\mathbb Z\)。但在 \(\mathbb Z+2i\mathbb Z\) 中，\(1\) 被送到格外，故该乘法不能下降到商曲线。下面先求保持一个格的所有乘数，再判断有相同乘子环的格何时给出同构曲线。
+
+\subsection{复乘序}
+\label{n3:subsec:2101:01}
+
+由\cref{n3:thm:complex-elliptic-uniformization}及\secref{n3:sec:0602}的格同态描述，复椭圆曲线可写成 \(E_\Lambda=\mathbb C/\Lambda\)，其自同态环为
+\[
+   R_\Lambda=\{z\in\mathbb C:z\Lambda\subseteq\Lambda\}.
+\]
+两个格相差一个非零复数因子时，所得曲线同构，乘子环也相等。取格的一组正向基 \(u,v\)，令 \(\tau=v/u\)，则 \(\operatorname{Im}\tau>0\)。以 \(u\) 除格，可设 \(\Lambda=\mathbb Z+\mathbb Z\tau\)。若实数 \(z\) 保持这个格，由 \(z=z\cdot1\in\Lambda\) 便有 \(z\in\mathbb Z\)。
+
+\ProseParagraphBreak
+
+设 \(R_\Lambda\) 还含有一个非实数 \(\alpha\)。在格的一组整数基下，乘以 \(\alpha\) 由一个二阶整数矩阵给出。这组基也是复平面的一组实基，矩阵表示的正是复数乘法，所以其两个复特征值为 \(\alpha,\bar\alpha\)。因此 \(\alpha\) 是虚二次整数。由 \(\alpha=m+n\tau\) 且 \(n\ne0\)，得到 \(\mathbb Q(\tau)=\mathbb Q(\alpha)\)。记这个虚二次域为 \(K\)，并始终采用它在 \(\mathbb C\) 中的这个嵌入。任一 \(z\in R_\Lambda\) 也属于 \(\mathbb Z+\mathbb Z\tau\subset K\)，并由它在格上的整数矩阵可知它是代数整数。所以
+\(\mathbb Z[\alpha]\subseteq R_\Lambda\subseteq\mathcal O_K\)，而两端都是秩二整数格。此时称 \(E_\Lambda\) 有\term[fucheng]{复乘}[complex multiplication]，称 \(R_\Lambda\) 为它的复乘序。
+
+\ProseParagraphBreak
+
+写 \(\mathcal O_K=\mathbb Z+\mathbb Z\omega\)。含有 \(1\) 的秩二子环在 \(\omega\) 上的系数组成一个非零理想 \(f\mathbb Z\)；选取系数为 \(f>0\) 的元素，减去它在基向量 \(1\) 上的整数系数，就得到 \(f\omega\)。故每个这样的序都唯一写成
+\[
+       \mathcal O_f=\mathbb Z+f\mathcal O_K,\qquad
+       \operatorname{disc}(\mathcal O_f)=f^2 d_K,
+\]
+其中 \(d_K=\operatorname{disc}(\mathcal O_K)\)，第二式来自基变换的行列式 \(f\)。整数 \(f\) 称为这个序的导子。\symidx{\(\mathcal O_f\)：导子为 \(f\) 的虚二次序}相应的导子理想是 \(\{z\in\mathcal O_K:z\mathcal O_K\subseteq\mathcal O_f\}=f\mathcal O_K\)。事实上，若 \(z=m+fn\omega\in\mathcal O_f\)，则 \(z\omega=m\omega+fn\omega^2\) 落在 \(\mathcal O_f\) 内恰好要求 \(f\mid m\)。因此固定 \(K\) 后，可以用导子 \(f\) 或判别式 \(D=f^2d_K\) 来指定这个序。
+
+\subsection{复格的乘子环}
+\label{n3:subsec:2101:02}
+
+反过来，若 \(\tau\) 在上半平面内且属于虚二次域 \(K\)，保持 \(\mathbb Z+\mathbb Z\tau\) 的序可以从 \(\tau\) 的整系数方程读出。这个计算还能解释，为什么分类复乘曲线时恰好使用可逆理想。对二次序 \(R\subset K\)，若张成 \(K\) 的秩二整数格 \(I\subset K\) 满足 \(RI\subseteq I\)，就称它为 \(R\) 的分式理想。若其\term[chengzihuan]{乘子环}[multiplier ring] \((I:I)=\{z\in K:zI\subseteq I\}\) 等于 \(R\)，称 \(I\) 是 \(R\) 的\term[shidanglixiang]{适当理想}[proper ideal]。
+
+\begin{proposition}\label{n3:prop:cm-proper-ideal}
+ 设 \(\tau\in K\) 的虚部为正，取它的本原整系数方程 \(a\tau^2-b\tau+c=0\)，其中 \(a>0\)。则 \(\Lambda=\mathbb Z+\mathbb Z\tau\) 的乘子环为 \(R=\mathbb Z+\mathbb Za\tau\)，且 \(\Lambda\) 是 \(R\) 的可逆分式理想。特别地，虚二次序的分式理想可逆当且仅当它适当。
+\end{proposition}
+\begin{proof}
+ 若 \(z\Lambda\subseteq\Lambda\)，先由 \(z\cdot1\in\Lambda\) 写成 \(z=m+n\tau\)。再计算
+ \[
+          z\tau=-nc/a+(m+nb/a)\tau .
+ \]
+ 两个系数都是整数恰好要求 \(a\mid nc\) 且 \(a\mid nb\)。由 \(\gcd(a,b,c)=1\)，把 \(1\) 写成 \(a,b,c\) 的整数线性组合，再乘 \(n\)，便知 \(a\mid n\)。反之，\(a\mid n\) 时两项确为整数，所以乘子环就是所述的 \(R\)。
+
+ 令 \(\theta=a\tau\)，\(J=a\Lambda=\mathbb Za+\mathbb Z\theta\)。因 \(\theta+\bar\theta=b\)、\(\theta\bar\theta=ac\)，格 \(a^{-1}J\bar J\) 的整数生成元为 \(a,\theta,\bar\theta,c\)。它们全在 \(R\) 中。这四个元素的整数张成是两个 \(R\)-理想之积缩放后的格，仍是 \(R\)-理想。它包含 \(a,b,c\)，从而包含 \(1\)。故 \(J\bar J=aR\)，于是 \(J\) 有逆理想 \(a^{-1}\bar J\)，与 \(J\) 相差数乘的 \(\Lambda\) 也可逆。
+
+ 对任一分式理想 \(I\)，以正向基的第一个向量 \(u\) 除 \(I\)，便得到上述形状的格；由于基向量在 \(K\) 中，比值 \(\tau\) 也在 \(K\) 中。若 \(I\) 适当，写 \(I=u\Lambda\)。伸缩不改变乘子环，所以 \((\Lambda:\Lambda)=R\)。由前面的计算，\(\Lambda\) 在 \(R\) 上可逆，从而 \(I^{-1}=u^{-1}\Lambda^{-1}\)。反过来，若 \(II'=R\)，则对 \(zI\subseteq I\) 两边乘 \(I'\) 得 \(zR\subseteq R\)，从而 \(z\in R\)。
+\end{proof}
+
+\subsection{理想类群的作用}
+\label{n3:subsec:2101:03}
+
+固定 \(R=\mathcal O_f\)。令 \(\operatorname{Pic}(R)\) 表示 \(R\) 的可逆分式理想模主分式理想所得的群。由上面的计算，每条自同态环为 \(R\) 的复椭圆曲线都可写成 \(E_I=\mathbb C/I\)，其中 \(I\) 为适当分式理想。若 \(I,J\subset K\)，复数 \(z\) 诱导 \(E_I\simeq E_J\) 当且仅当 \(zI=J\)。取 \(0\ne x\in I\)，便有 \(z=(zx)/x\in K^\times\)。因此，曲线同构恰好等价于两个理想同类，参见\cite[命题~12.6]{Milne-Modular-Functions-MF}。
+
+\begin{theoremdefinition}\label{n3:prop:cm-ideal-action}
+ 对可逆分式 \(R\)-理想 \(\mathfrak a\) 和适当分式 \(R\)-理想 \(I\)，置
+ \[
+             [\mathfrak a]*[E_I]=[E_{\mathfrak a^{-1}I}] .
+ \]
+ 这定义了 \(\operatorname{Pic}(R)\) 在自同态环为 \(R\) 的复椭圆曲线同构类集合上的单纯传递作用。若 \(\mathfrak a\subseteq R\)，格的包含 \(I\subseteq\mathfrak a^{-1}I\) 诱导的自然映射 \(E_I\to E_{\mathfrak a^{-1}I}\) 称为 \(\mathfrak a\) 的\term[lixiangtongyuan]{理想同源}[ideal isogeny]。它的核为同时被所有 \(\alpha\in\mathfrak a\) 消去的点，其次数为 \([R:\mathfrak a]\)。
+\end{theoremdefinition}
+\begin{proof}
+ 两个可逆理想之积仍可逆，故目标格的乘子环仍为 \(R\)。若将 \(\mathfrak a,I\) 换为 \(u\mathfrak a,vI\)，其中 \(u,v\in K^\times\)，目标格只乘以 \(v/u\)，曲线的同构类不变。理想乘法的结合律给出作用律。若要求 \(\mathfrak a^{-1}I\) 与 \(J\) 同类，在理想类群中解这个等式，恰得唯一的解 \([\mathfrak a]=[IJ^{-1}]\)。
+
+ 对可逆整理想 \(\mathfrak a\)，有 \(I\subseteq\mathfrak a^{-1}I\)。恒等映射 \(z\mapsto z\) 诱导所求同源，核为 \(\mathfrak a^{-1}I/I\)。具体说，点 \(z+I\) 被所有 \(\alpha\in\mathfrak a\) 消去，等价于 \(\mathfrak az\subseteq I\)。取任意非零 \(\alpha\in\mathfrak a\)，便有 \(z=(\alpha z)/\alpha\in K\)。此时可将包含式乘以逆理想，得到 \(z\in\mathfrak a^{-1}I\)。这也解释了作用公式中逆号的来由。
+
+ 这个核的点数可逐个极大理想计算。在局部环 \(R_{\mathfrak m}\) 上，可逆理想都是主理想：将 \(1\) 写成该理想与其逆理想中的元素的乘积之和，其中一个乘积 \(ab\) 必为单位。若 \(a\) 在原理想、\(b\) 在逆理想中，原理想的任一元素 \(x\) 都满足 \(bx\in R_{\mathfrak m}\)，于是 \(x=a(bx)/(ab)\)，故 \(a\) 生成原理想。写 \(I_{\mathfrak m}=sR_{\mathfrak m}\)、\(\mathfrak a_{\mathfrak m}=tR_{\mathfrak m}\)，乘以 \(t/s\) 即将局部化后的核模识别为 \(R_{\mathfrak m}/tR_{\mathfrak m}\)。故 \(\mathfrak a^{-1}I/I\) 与 \(R/\mathfrak a\) 在每个极大理想处的长度相等。这两个有限群作为 \(R\)-模的组成因子是相应的剩余域，把它们的阶按长度相乘，就得到这两个模的元素个数相等。复数域上的同源可分，次数正是核的点数。
+\end{proof}
+
+\subsection{复乘曲线的同源类}
+\label{n3:subsec:2101:04}
+
+同一个序的各个理想类给出的曲线彼此同源，因为任一分式理想可以乘一个整数化为整理想。同源类还包含自同态环不同的曲线。事实上，若 \(E_\Lambda\to E_{\Lambda'}\) 是由乘 \(z\ne0\) 诱导的同源，则 \(z\Lambda\subseteq\Lambda'\) 的指数有限。因此两格的有理张成空间相差一个标量 \(z\)，而保持这些有理空间的复数构成同一个代数。对复乘格 \(I\subset K\)，此空间就是 \(K\)，其乘子代数也是 \(K\)。反过来，同一虚二次域内的任意两个满格 \(I,J\) 都能取一个正整数 \(n\) 使 \(nI\subseteq J\)，从而得到同源 \(E_I\to E_J\)。所以虚二次域决定复乘曲线的同源类；要区分同一同源类中的曲线，还要指定序及其理想类。
+
+\begin{example}\label{n3:ex:cm-conductor-two}
+ 取 \(K=\mathbb Q(i)\)，\(R=\mathbb Z[i]\)。格 \(I'=\mathbb Z+2i\mathbb Z\) 在 \(R\) 中的指数为二，故 \(\mathbb C/I'\to\mathbb C/R\) 是二次同源。两格本身都是含 \(1\) 的环，乘子环分别为 \(I'=\mathcal O_2\) 和 \(R=\mathcal O_1\)。还有另一条二次同源来自 \(\mathfrak a=(1+i)R\)。它把 \(\mathbb C/R\) 映到 \(\mathbb C/((1+i)^{-1}R)\)，将目标格乘 \(1+i\) 即可认回原来的曲线。在这个识别下同源就是乘 \(1+i\)，其次数为 \((1+i)(1-i)=2\)。前一条同源改变了导子，后一条在同一个复乘序内由一个主理想给出。
+\end{example}
+
+\subsection{复乘点的二次型表示}
+\label{n3:subsec:2101:05}
+
+要逐一写出这些曲线的 \(j\) 值，只须为每个理想类选一组格基。取 \(R=\mathcal O_f,\ D=f^2d_K\)，并取虚部为正的 \(\sqrt D\)。对判别式为 \(D\) 的本原正定型 \(Q=[a,b,c]\)，按第一卷式~(8.7) 的约定取
+\[
+   I_Q=\mathbb Za+\mathbb Z\,\frac{b+\sqrt D}{2},
+   \qquad \tau_Q=\frac{b+\sqrt D}{2a}.
+\]
+两者满足 \(I_Q=a(\mathbb Z+\mathbb Z\tau_Q)\)，且
+\(\operatorname N(ax+(b+\sqrt D)y/2)/a=ax^2+bxy+cy^2\)，这里 \(\operatorname N\) 是 \(K/\mathbb Q\) 的范数。若改取方程 \(az^2+bz+c=0\) 的上半平面根，则得到 \(\tau_{[a,-b,c]}\)。相应的格是 \(\bar I_Q\) 的伸缩，由 \(I_Q\bar I_Q=aR\) 可知它代表原理想的逆类。
+
+\ProseParagraphBreak
+
+更换正向格基相当于按 \(\operatorname{SL}_2(\mathbb Z)\) 换元。由第一卷定理~8.4.2 的型与理想类对应，判别式为 \(D\) 的本原正定型的适当等价类各给出一个不同的模点 \(j(\tau_Q)\)，并且遍及自同态环为 \(\mathcal O_f\) 的全部曲线。这些点称为\term[fuchengdian]{复乘点}[CM point]。按第一卷定理~8.3.3，可在每个适当等价类中选取一个约化型，其系数满足 \(|b|\le a\le c\)，于是 \(3a^2\le 4ac-b^2=|D|\)。因此只须检查有限多个 \(a,b\)，再由 \(c=(b^2-D)/(4a)\) 算出末位系数。
+
+\begin{example}\label{n3:ex:cm-forms-minus-twentythree}
+ 对 \(D=-23\)，上界给出 \(a=1,2\)。中间系数 \(b\) 必为奇数，且 \(|b|\le a\)。\(a=1\) 时在边界上取 \(b=1\)，得到 \([1,1,6]\)；\(a=2\) 时 \(b=\pm1\)，得到 \([2,1,3]\)、\([2,-1,3]\)。三个约化型代表三个不同的类。令 \(\omega=(1+\sqrt{-23})/2\)，取 \(\mathfrak p=\mathbb Z\,2+\mathbb Z\omega\)。因 \(\omega+\bar\omega=1\)、\(\omega\bar\omega=6\)，上面的逆理想公式给出 \(\mathfrak p\bar{\mathfrak p}=2\mathcal O_K\)。从主类的曲线出发作 \(\mathfrak p\) 同源，到达的格便与 \(\bar{\mathfrak p}\) 同类。在同类的格 \(\bar{\mathfrak p}\) 中取正向基 \(2,-\bar\omega\)，其中 \(-\bar\omega=(-1+\sqrt{-23})/2\)，读出目标点是 \([2,-1,3]\) 对应的点。若取共轭理想作同源，则到达 \([2,1,3]\) 对应的另一个点。
+\end{example}

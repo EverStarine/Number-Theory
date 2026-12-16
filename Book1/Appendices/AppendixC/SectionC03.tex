@@ -1,0 +1,60 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1297 行。
+
+\section{幂剩余符号在域扩张中的相容性}
+\label{n1:sec:C03}
+
+从一个剩余域扩到另一个剩余域后，原先没有幂根的元素可能取得幂根。要知道哪一次扩张足够，可以比较扩张前后用于判别的指数。
+
+\ProseParagraphBreak
+
+例如 \(\mathbb F_3\) 的非零平方只有 \(1\)，所以 \(2\) 不是平方。到 \(\mathbb F_9\) 后，判断平方要取四次幂，而 \(2^4=1\)，所以它成了平方。对更高次的符号，可以同样算出扩域后原符号要取几次幂。还可以从上层的元素出发，先取范数回到底域，再求它的符号。为比较这两种计算，以下取数域塔 \(K\subset L\)，假设 \(m\ge2\) 且 \(K\) 含全部 \(m\) 次单位根。需要区别底域时，用 \(\bigl(\frac{a}{\mathfrak p}\bigr)_{m,K}\) 标出 \(\mathfrak p\) 所在的域。
+
+\begin{proposition}\label{n1:prop:appC-base-change}
+	设 \(L/K\) 是数域的有限扩张，\(\mu_m\subset K\)。设 \(\mathfrak p\) 是 \(\mathcal O_K\) 中不整除 \(m\) 的非零素理想。对其上方的素理想 \(\mathfrak P\)，分别以 \(f_{\mathfrak P}\) 和 \(e_{\mathfrak P}\) 表示剩余次数和分歧指数。若 \(a\in K^\times\) 在 \(\mathfrak p\) 处是单位，则
+	\begin{equation}\label{n1:eq:appC-residue-degree}
+		\left(\frac{a}{\mathfrak P}\right)_{m,L}
+		=\left(\frac{a}{\mathfrak p}\right)_{m,K}^{f_{\mathfrak P}} .
+	\end{equation}
+	若 \(b\in L^\times\) 在 \(\mathfrak p\) 上方各处都是单位，则
+	\begin{equation}\label{n1:eq:appC-norm-projection}
+		\left(\frac{N_{L/K}b}{\mathfrak p}\right)_{m,K}
+		=\prod_{\mathfrak P\mid\mathfrak p}
+		\left(\frac{b}{\mathfrak P}\right)_{m,L}^{e_{\mathfrak P}} .
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	记 \(k=\mathcal O_K/\mathfrak p\)、\(q=|k|\)，在所选 \(\mathfrak P\) 处记 \(l=\mathcal O_L/\mathfrak P\)、\(f=[l:k]\)。因 \(m\) 与剩余特征互素，\(\mu_m\) 约化后仍有 \(m\) 个元素，所以 \(m\mid q-1\)。对来自 \(k^\times\) 的 \(\bar a\)，有
+	\[
+		\bar a^{(q^f-1)/m}
+		=\bigl(\bar a^{(q-1)/m}\bigr)^{1+q+\cdots+q^{f-1}} .
+	\]
+	括号里是 \(m\) 次单位根，且 \(q\equiv1\pmod m\)，其指数可换成 \(f\)。约化在 \(\mu_m\) 上单射，即得\eqref{n1:eq:appC-residue-degree}。
+
+	从 \(l^\times\) 中的一个元素 \(\bar b\) 出发，由\eqref{n1:eq:finite-field-trace-norm}可知
+	\[
+		\bigl(N_{l/k}\bar b\bigr)^{(q-1)/m}
+		=\bar b^{\,((q^f-1)/(q-1))((q-1)/m)}
+		=\bar b^{(q^f-1)/m}.
+	\]
+	为了把这个恒等式用于域范数，令 \(A=(\mathcal O_K)_{\mathfrak p}\)，令 \(B\) 为 \(\mathcal O_L\) 在 \(\mathcal O_K\setminus\mathfrak p\) 处的局部化。\(B\) 在离散赋值环 \(A\) 上是秩 \([L:K]\) 的有限自由模。\(B\) 的极大理想恰好对应 \(\mathfrak p\) 上方的素理想，而 \(b\) 在这些位置都是单位，因此 \(b,b^{-1}\in B\)。于是乘以 \(b\) 给出 \(B\) 的 \(A\)-模自同构，其行列式就是 \(N_{L/K}b\)。约化后只须在 \(B/\mathfrak p B\) 上求乘法行列式。
+
+	由 \(\mathfrak p\mathcal O_L=\prod_{\mathfrak P\mid\mathfrak p}\mathfrak P^{e_{\mathfrak P}}\) 和中国剩余定理，\(B/\mathfrak p B\) 分成各个 \(\mathcal O_L/\mathfrak P^{e_{\mathfrak P}}\) 的直积。在 \(\mathfrak P\) 所对应的因子上，依次取 \(\mathfrak P\) 的幂给出一个滤过。由 \(\mathfrak P\) 处的统一化元，每层 \(\mathfrak P^j/\mathfrak P^{j+1}\)（\(0\le j<e_{\mathfrak P}\)）都是一个一维 \(l\)-空间。乘以 \(b\) 在每层化为乘以 \(\bar b\)，其 \(k\)-线性行列式为 \(N_{l/k}\bar b\)，这个因子恰好出现 \(e_{\mathfrak P}\) 次。在适合这个滤过的基下，乘法矩阵为分块三角矩阵，对角块就是各层上的乘法矩阵。将各层、各个 \(\mathfrak P\) 的行列式相乘，再取 \((q-1)/m\) 次幂，前一个有限域恒等式便给出\eqref{n1:eq:appC-norm-projection}。
+\end{proof}
+
+\begin{example}\label{n1:exm:appC-base-change-seventeen}
+	取 \(K=\mathbb Q(i)\)、\(\mathfrak p=(4-i)\)，则 \(k=\mathbb F_{17}\)，\(i\) 约化为 \(4\)。因 \(3^4\equiv13\equiv-4\pmod {17}\)，故 \(\bigl(\frac{3}{\mathfrak p}\bigr)_{4,K}=-i\)。在 \(L=K(\beta)\)、\(\beta^2=3\) 中，\(X^2-3\) 模 \(\mathfrak p\) 不可约，因为 \(3^8\equiv-1\pmod {17}\)。因此在每个 \(\mathfrak P\mid\mathfrak p\) 处，\(\beta\) 的剩余类都在 \(k\) 上生成二次扩张，故 \(f_{\mathfrak P}\ge2\)。又因 \(\sum_{\mathfrak P\mid\mathfrak p}e_{\mathfrak P}f_{\mathfrak P}=[L:K]=2\)，这样的 \(\mathfrak P\) 只有一个，且 \(f=2,\ e=1\)。由\eqref{n1:eq:appC-residue-degree}，同一分子 \(3\) 在那里给出符号 \((-i)^2=-1\)。
+
+	另取分子 \(\beta\)，有 \(N_{L/K}\beta=-3\)。由\eqref{n1:eq:appC-norm-projection}，\(\bigl(\frac{\beta}{\mathfrak P}\bigr)_{4,L}=\bigl(\frac{-3}{\mathfrak p}\bigr)_{4,K}=-i\)。直接验算也得 \(\bar\beta^{(17^2-1)/4}=\bar\beta^{72}=3^{36}\equiv13\pmod {17}\)。分子取 \(3\) 时，底域的符号要取平方，因为剩余次数为 \(2\)。分子取 \(\beta\) 时，上层的符号无需再取平方，因为分歧指数为 \(1\)。
+\end{example}
+
+沿用 \(\mu_m\subset K\)、\(\mathfrak p\nmid m\)、\(v_{\mathfrak p}(a)=0\) 的假设。设 \(2\le d\) 且 \(d\mid m\)。将 \(m\) 次符号升到 \(m/d\) 次幂后，得到一个 \(d\) 次单位根，约化为 \(\bar a^{(q-1)/d}\)，其中 \(q=\lvert k_{\mathfrak p}\rvert\)。由于约化在 \(\mu_d\) 上单射，这就是同一分子在 \(\mathfrak p\) 处的 \(d\) 次符号。于是
+\begin{equation}\label{n1:eq:appC-change-order}
+	\left(\frac{a}{\mathfrak p}\right)_{d,K}
+	=\left(\frac{a}{\mathfrak p}\right)_{m,K}^{m/d}.
+\end{equation}
+若底域未含 \(\mu_m\)，仍可问一个剩余类是不是 \(m\) 次幂；要将有限域中的计算结果记为特定的复单位根，则须指定含有 \(\mu_m\) 的域及其上方素理想。
+
+\begin{example}\label{n1:exm:appC-twelfth-thirteen}
+	取 \(\zeta_{12}=e^{\pi i/6}\)，在 \(\mathbb Q(\zeta_{12})\) 中选取 \(\zeta_{12}\mapsto2\pmod {13}\) 给出的素理想 \(\mathfrak r\)。这是可行的，因为 \(2^6\equiv-1,\ 2^4\equiv3\pmod {13}\)，所以 \(2\) 的阶为 \(12\)，是第十二分圆多项式的根。其剩余域为 \(\mathbb F_{13}\)。此时 \(\omega=\zeta_{12}^4,\ i=\zeta_{12}^3\)。分子 \(2\) 的十二次符号为 \(\zeta_{12}\)，由\eqref{n1:eq:appC-change-order}所得三次符号是 \(\omega\)，四次符号是 \(i\)。在子域 \(\mathbb Q(\omega)\) 和 \(\mathbb Q(i)\) 中分别取 \(\mathfrak r\) 的收缩，剩余域仍为 \(\mathbb F_{13}\)，因此\eqref{n1:eq:appC-residue-degree}给出同样的值。直接算正是 \(2^4\equiv3=\bar\omega\) 和 \(2^3\equiv8=\bar i\)。反过来，\(4-3=1\)，所以这两个符号又按 \(\omega/i=\zeta_{12}\) 恢复了十二次符号。
+\end{example}

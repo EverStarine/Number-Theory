@@ -1,0 +1,112 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第24章*　形式几何与非 Archimedes 解析
+
+\OptionalChapter[形式几何与非 Archimedes 解析]{\mbox{形式几何}\allowbreak\mbox{与非 Archimedes 解析}}{n3:ch:24}
+\BookChapterNumber{n3:ch:24}
+
+\begin{chapterabstract}
+同一个解析空间可以有不同的整模型。这些模型的特殊纤维有时有不同数目的不可约分量，有时还含非零幂零元。为辨认它们的解析泛纤维，本章先用理想进完备化写出开圆盘与闭圆盘上的级数，再用半范数描述圆盘中不同半径对应的解析点。在半稳定曲线上，这类点连成骨架，边长可以从结点方程读出。分裂乘法约化的椭圆曲线给出一个圆形骨架，周长等于 Tate 参数的赋值（按统一化元的赋值为一归一化）。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 计算多项式环沿特殊纤维及沿其中一个闭点的完备化，辨认相应的闭圆盘和开圆盘。
+ \item 用 Gauss 范数和 Laurent 展开，在两个有理子域上限制并黏合解析函数。
+ \item 用嵌套圆盘描述 Berkovich 点，辨认高秩赋值对同一个秩一半范数的不同细化。
+ \item 从结点方程计算圆环的长度，说明形式吹起如何细分一条边，并由统一化求出 Tate 曲线的圆形骨架。
+\end{itemize}
+\end{learninggoals}
+
+在完备离散赋值环 \(R\) 上写下 \(XY=\pi^n\)，其中 \(\pi\) 为统一化元，\(n\) 是正整数。模掉 \(\pi\) 后，方程变成两条坐标轴在原点相交。在 \(R\) 的分式域及其各个完备赋值扩域中，哪些整坐标会约化到这个交点？整性要求 \(|X|,|Y|\le1\)，而 \(Y=\pi^n/X\) 使这些不等式变成 \(|\pi|^n\le|X|\le1\)。若还要求两个坐标都约化为零，则两个端点的等号都须去掉。这样就得到交点上方的开圆环。若 \(n=1\)，在原来的分式域中找不到这样的点，但在加入 \(\sqrt\pi\) 后就有 \(X=Y=\sqrt\pi\)。
+
+\ProseParagraphBreak
+
+不论 \(n\) 取几，约化所得的结点都一样，圆环的内半径却随 \(n\) 改变。本章先用理想进完备化说明整模型怎样选出解析区域，再说明如何在这些区域上黏合函数。构造完备域及使用统一化元的约定见第一卷定理--定义~10.1.3 和第~10.2.2~小节。最后用半范数把圆环的各个半径记成解析点，沿这些点得到骨架。
+
+\input{Part06/Chapter24/Section2401}
+\input{Part06/Chapter24/Section2402}
+\input{Part06/Chapter24/Section2403}
+\input{Part06/Chapter24/Section2404}
+
+\begin{chaptersummary}
+章首模型 \(XY=\pi^n\) 的特殊纤维上的结点在骨架上给出一条长度为 \(n\) 的边。沿含 \(\pi\) 的幂的理想作允许吹起，可以在这条边上添顶点，泛纤维仍是原来的圆环。对 Tate 曲线，乘法周期 \(q\) 则把半径的对数坐标模 \(v(q)\) 取商，得到一个圆。\hyperref[n3:ch:25]{下一章}从同一乘法统一化求 Tate 模，再用周期环计算这个局部表示的单值算子。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:formal-disc-finite-points}
+ 设 \(R\) 是完备离散赋值环，统一化元为 \(\pi\)，剩余域有 \(q\) 个元素。给 \(R/\pi^nR\)（\(n\ge1\)）赋离散拓扑。分别数出从 \(R\langle T\rangle\) 和带 \((\pi,T)\) 进拓扑的 \(R[[T]]\) 到这个环的连续 \(R\)-代数同态。每个模 \(\pi^n\) 的同态有几个模 \(\pi^{n+1}\) 的提升？
+\end{exercise}
+\begin{solution}
+ 从 \(R\langle T\rangle\) 出发，映射经过 \((R/\pi^nR)[T]\)，故 \(T\) 的像 \(t\) 可任取，各给出唯一的同态。每对相邻理想幂的商 \(\pi^jR/\pi^{j+1}R\) 都与剩余域的加法群同构，因此共有 \(q^n\) 种选法。
+
+ 若从 \(R[[T]]\) 出发，则 \(T^m\to0\)。目标环离散，所以 \(t\) 必须是幂零元。这些元素恰是 \(\pi R/\pi^nR\) 的元素。模 \(\pi\) 非零的类是单位，而 \(\pi\) 的倍数的 \(n\) 次幂为零。任取这样的 \(t\)，代入级数只需有限项，且 \((\pi,T)^n\) 的像为零，所得同态连续。因此共有 \(q^{n-1}\) 种。一个 \(t\) 提升到下一层的选择构成 \(\pi^nR/\pi^{n+1}R\) 的一个陪集。对第二种同态，若原来的 \(t\) 模 \(\pi\) 为零，每个提升仍满足此条件，所以两种情形下都有 \(q\) 个提升。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:open-disc-unbounded-series}
+ 设 \(K\) 是完备离散赋值域，\(R\) 为赋值环，统一化元为 \(\pi\)。证明级数 \(\sum_{n\ge1}\pi^{-\lfloor\sqrt n\rfloor}T^n\) 在开单位圆盘上定义解析函数，但没有任何 \(\pi\) 的固定幂能将它乘入 \(R[[T]]\)。它在 \(|T|=1\) 时是否收敛？
+\end{exercise}
+\begin{solution}
+ 在任一以零为心、半径为 \(r<1\) 的闭子盘上，写 \(r=|\pi|^c\)，其中 \(c>0\)（半径为零时直接代入）。第 \(n\) 项的范数至多为 \(|\pi|^{cn-\lfloor\sqrt n\rfloor}\)，随 \(n\) 趋于零。部分和因此在每个这样的闭盘上一致收敛，且各闭盘上的和彼此限制相容。具体地，开圆盘可由 \(|T|^m\le|\pi|\) 的闭子盘递增穷尽。这族子盘是开圆盘的允许覆盖。事实上，任一仿射刚性空间映到开圆盘时，拉回的 \(T\) 的绝对值在该仿射空间上取得最大值，且该值严格小于一，故整个像都在某一个子盘中，见\cite[第~5.1~节，命题~7~及其证明]{Bosch2014FormalRigid}。
+
+ 在第 \(m\) 个子盘上，令 \(S=T^m/\pi\)。将 \(n\) 写成 \(mj+i\)，其中 \(0\le i<m\)，则第 \(n\) 项变为 \(\pi^{j-\lfloor\sqrt n\rfloor}S^jT^i\)。固定 \(m\)，指数 \(j-\lfloor\sqrt n\rfloor\) 趋于正无穷，故得到一条限制幂级数。这样，各子盘上的和确为解析函数，可以黏合。
+
+ 若乘以 \(\pi^b\)，第 \(n\) 项系数的赋值是 \(b-\lfloor\sqrt n\rfloor\)，随 \(n\) 增大终将为负。因此这些系数没有共同的整分母。在 \(|t|=1\) 处，第 \(n\) 项的绝对值是 \(|\pi|^{-\lfloor\sqrt n\rfloor}\)，甚至不趋于零，级数不收敛。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:disc-unit-residue-extension}
+ 在 \(\mathbb Q_3\langle T\rangle\) 中取 \(f=1+T^3-T\)。证明 \(f(t)\) 对每个 \(t\in\mathbb Z_3\) 都是单位，却不能在 Tate 代数中求逆。指出在哪个有限扩域上已经可以找到零点。
+\end{exercise}
+\begin{solution}
+ 在 \(\mathbb F_3\) 中每个元素都满足 \(x^3=x\)，故 \(f(t)\equiv1\pmod3\)。但作为多项式，\(\bar f=1+T^3-T\) 没有一次因子。它的次数是三，因而不可约。取 \(\mathbb Q_3\) 的三次无分歧扩张 \(L\)，其剩余域有 \(27\) 个元素，含有 \(\bar f\) 的根。导数 \(3T^2-1\) 模三恒为 \(-1\)，由 Hensel 引理，该根提升为 \(t_0\in L^\circ\)，满足 \(f(t_0)=0\)。在这点求值给出从 Tate 代数到 \(L\) 的环同态。若 \(fg=1\)，代入将得到 \(0=1\)，故 \(f\) 不可逆。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:analytic-square-root}
+ 设 \(K\) 是完备离散赋值域，赋值环为 \(R\)，统一化元为 \(\pi\)，剩余特征是奇素数。在 \(A=K\langle T\rangle\) 中求一个模 \(\pi\) 约化为一的整系数平方根 \(u\)，使 \(u^2=1+\pi T\)，并据此分解 \(A[Y]/(Y^2-1-\pi T)\)。若 \(K=\mathbb Q_2,\ \pi=2\)，这样的解析平方根是否还存在？
+\end{exercise}
+\begin{solution}
+ 从 \(u_0=1\) 开始，记 \(e_j=u_j^2-(1+\pi T)\)，并令 \(u_{j+1}=u_j-e_j/(2u_j)\)。初始误差属于 \(\pi R\langle T\rangle\)。若 \(u_j\equiv1\pmod\pi\)，由收敛的几何级数可求 \(u_j^{-1}\)，且 \(2\) 可逆。展开平方得 \(e_{j+1}=e_j^2/(4u_j^2)\)。归纳可知 \(e_j\in\pi^{2^j}R\langle T\rangle\)，所有 \(u_j\) 都模 \(\pi\) 等于一。由完备性，迭代收敛到所求 \(u\)。若另有这样的根 \(v\)，则 \((u-v)(u+v)=0\)，而 \(u+v\) 模 \(\pi\) 为可逆常数二，仍为单位，故 \(u=v\)。
+
+ 两个一次因子 \(Y-u,Y+u\) 之差为单位 \(2u\)。中国剩余定理给出同构 \(A[Y]/(Y^2-1-\pi T)\simeq A\times A\)，由在 \(Y=u,-u\) 两处求值实现。在 \(\mathbb Q_2\) 中，若有解析平方根，则令 \(T=1\) 便得到三的平方根。这个根须为二进单位，而奇单位的平方模四等于一，三不满足此同余。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:two-geometric-radii}
+ 令 \(C\) 为 \(\mathbb Q_p\) 的一个代数闭包的完备化，取 \(|p|=p^{-1}\)。在 \(C\) 上的闭单位圆盘中，比较以零为心、半径分别为 \(p^{-1/2}\) 与 \(p^{-\sqrt2}\) 的两个 Gauss 半范数。判定各自的点型，并证明在第二个点处，每个非零多项式 \(\sum c_i T^i\) 都有唯一一项达到最大绝对值。
+\end{exercise}
+\begin{solution}
+ 由\subsecref{n3:subsec:2403:02}所述的完备化定理，\(C\) 仍是代数闭域。在有限扩张中，令 \(v(p)=1\) 后，非零元素的赋值是有理数。反过来，\(p\) 的各次方根及其整数幂实现全部有理赋值。完备化也不扩大值群。趋于一个非零元素的序列，充分靠后时与极限有相同绝对值。因此 \(|C^\times|=p^{\mathbb Q}\)。第一个半径属于值群，是第二型点。第二个半径不属值群，是第三型点。
+
+ 若在第二个点处有两项 \(i\ne j\) 同时达到最大值，则 \(c_i,c_j\ne0\)，并且 \(v(c_i)+i\sqrt2=v(c_j)+j\sqrt2\)。移项后左边的系数赋值之差为有理数，而 \((j-i)\sqrt2\) 无理，矛盾。对第一个点取 \(T^2-p\)，两个非零项的范数却都等于 \(p^{-1}\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:annulus-slope-computation}
+ 在剩余特征为奇数的完备离散赋值域上，取闭圆环 \(|\pi|^4\le |T|\le1\) 及函数 \(f=(T-\pi)^2(T^2-\pi^5)\)。写 \(s=v(T)\)。计算沿骨架的函数 \(-\log|f|_s/(-\log|\pi|)\)，求它的斜率改变的位置。到代数闭包中求根，比较这些位置与零点的赋值。
+\end{exercise}
+\begin{solution}
+ 半径为 \(|\pi|^s\) 的 Gauss 半范数取各项范数的最大值，且乘积的范数等于两个因子的范数之积。因此所求值为
+ \[
+       2\min(s,1)+\min(2s,5)
+       =\begin{cases}
+            4s,&0\le s\le1,\\
+            2+2s,&1\le s\le5/2,\\
+            7,&5/2\le s\le4 .
+         \end{cases}
+ \]
+ 即使在两个单项式的范数相等处，Gauss 范数也按系数取最大值。斜率先后为四、二、零。在 \(s=1\) 处，零点 \(T=\pi\) 的重数为二。另两个根满足 \(T^2=\pi^5\)，各有赋值 \(5/2\)，且剩余特征为奇数，两个根不同。两处斜率的降幅都等于相应半径上的零点总重数。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:node-specialization-ramified}
+ 设 \(K\) 是完备离散赋值域，统一化元为 \(\pi\)。在形式模型 \(XY=\pi^5\) 上取有限扩张 \(L/K\) 的整点，设 \(L/K\) 的分歧指数为 \(e\)，沿用 \(v(\pi)=1\)。哪些整点约化到特殊纤维的交点？在这些点上 \(v(X)\) 共有多少种取值？端点处的约化又落在哪里？
+\end{exercise}
+\begin{solution}
+ 写 \(x=X(P), y=Y(P)\)，则 \(v(x)+v(y)=5\)，且两个赋值都非负。约化为交点当且仅当二者均正。由于 \(v(L^\times)=e^{-1}\mathbb Z\)，此时 \(v(x)=j/e\)，其中 \(1\le j\le5e-1\)。每个取值都能实现。令 \(x=\pi_L^j,\ y=\pi^5/x\)，其中 \(\pi_L\) 为 \(L\) 的统一化元。故共有 \(5e-1\) 种赋值，而这些点在特殊纤维上都落到同一个交点。若 \(v(x)=0\)，约化点满足 \(\bar y=0,\bar x\ne0\)，在分量 \(Y=0\) 的光滑部分。若 \(v(x)=5\)，约化点在 \(X=0\) 的光滑部分。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:tate-two-isogenies-skeleton}
+ 设 \(K/\mathbb Q_p\) 是有限扩张，\(q\in K^\times\) 满足 \(0<|q|<1\)，且 \(d\ge2\) 是整数。用乘法统一化比较 \(z\mapsto z^d\) 从 \(E_q\) 到 \(E_{q^d}\) 的映射，以及 \(z\mapsto z\) 从 \(E_{q^d}\) 到 \(E_q\) 的映射。求两者在几何点上的核，并分别求两条圆形骨架之间的斜率和绕行次数。
+\end{exercise}
+\begin{solution}
+ 将 \(z\) 换为 \(zq^m\)，它的 \(d\) 次幂只改变 \(q^{dm}\) 这一因子，所以第一支映射在商上有定义。若 \(z^d=q^{dm}\)，则 \(z/q^m\) 是 \(d\) 次单位根。两个不同的单位根的比值绝对值为一，不能是 \(q\) 的非零整数次幂，故几何核恰为 \(\mu_d\)。第二支映射由包含关系 \((q^d)^{\mathbb Z}\subset q^{\mathbb Z}\) 定义，核为 \(q^{\mathbb Z}/q^{d\mathbb Z}\)，有 \(d\) 个元素。两者复合是 \(E_q\) 上的乘 \(d\) 映射。
+
+ 以 \(s=v(z)\) 为骨架参数，写 \(h=v(q)>0\)。在 Gauss 半范数下，将 \(T\) 换成 \(z^d\) 会把 \(T^j\) 换成 \(z^{dj}\)，不同指数仍然不同。因此 \(\eta_s\) 在第一支映射下的像是 \(\eta_{ds}\)，在第二支映射下的像仍为 \(\eta_s\)。取商后，第一支映射由 \(s\bmod h\mapsto ds\bmod dh\) 给出，斜率为 \(d\)，走完源圆一周恰好走完目标圆一周。第二支映射由 \(s\bmod dh\mapsto s\bmod h\) 给出，斜率为一，却绕目标圆 \(d\) 周。将核中的点收回到各自的源骨架上，第一支映射的核都落在坐标零处，第二支映射的核则依次给出坐标 \(0,h,\ldots,(d-1)h\)。
+\end{solution}

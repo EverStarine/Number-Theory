@@ -1,0 +1,190 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1914 行。
+
+\chapter[Bombieri–Vinogradov 定理]{\mbox{Bombieri–Vinogradov 定理}}
+\label{n2:ch:16}
+\BookChapterNumber{n2:ch:16}
+
+\begin{chapterabstract}
+ 对每个模数 \(q\)，考察偏差 \(\psi(y;q,a)-y/\varphi(q)\)。先对互素剩余类 \(a\) 和端点 \(0\le y\le x\) 取偏差绝对值的上确界，再对 \(q\le Q\) 求和。Bombieri--Vinogradov 定理表明，给定 \(A>0\)，适当选取 \(B\)，当 \(Q\le\sqrt x/(\log(2x))^B\) 时，这个总和为 \(O_A(x/(\log(2x))^A)\)。证明先用 Vaughan 恒等式把 von Mangoldt 权分解为卷积和。对两个变量都超过各自截断点的部分，分别在两组系数上用乘法大筛。小导子处改用 Siegel--Walfisz 估计，再把两段导子的贡献合起来。将得到的平均误差界用于\hyperref[n2:ch:15]{上一章}的筛法，可证明当 \(x\) 充分大时，至少有常数倍 \(x/(\log x)^2\) 个素数 \(p\le x\) 使 \(p+2\) 的素因子个数有统一上界。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+  \item 从 Möbius 反演导出 Vaughan 恒等式，辨认分解后哪些变量带有算术权。
+  \item 用 Perron 积分分离受条件 \(mn\le y\) 约束的两个变量，用乘法大筛估计本原特征的平均，并保留对端点 \(y\) 的一致性。
+  \item 计算同一个本原特征在各个诱导模数上所带的总权，分别估计小导子和大导子的贡献。
+  \item 写明平均分布定理中模数、剩余类和端点的量词，用总误差估计筛余与例外模数的个数。
+ \end{itemize}
+\end{learninggoals}
+
+\hyperref[n2:ch:15]{上一章}提出了一个筛法问题。先取所有不超过 \(x\) 的素数 \(p\)，再去掉那些使 \(p+2\) 含有小素因子的 \(p\)。要知道还剩多少个素数，需要对哪些等差数列中的素数计数？先用 \(3,5\) 做一次容斥。
+
+\ProseParagraphBreak
+
+取 \(p\le30\)，以便直接列出两个集合。条件 \(3\mid p+2\) 选出 \(7,13,19\)，而 \(5\mid p+2\) 选出 \(3,13,23\)。若从素数总数中分别扣去两个集合，\(13\) 就被扣了两次。要补回这一次，应当数同时满足两条条件的 \(p\)，也就是模 \(15\) 余 \(13\) 的素数。这样还剩 \(10-3-3+1=5\) 个素数，即 \(2,5,11,17,29\)。加入更多筛素数后，每一组同时施加的条件都对应一个乘积模数。\secref{n2:sec:1504}的下界筛需要控制这些模数上的误差总和。
+
+\ProseParagraphBreak
+
+对固定的奇模数 \(d\)，由\cref{n2:thm:pnt-ap-fixed}，不超过 \(x\) 且与 \(-2\) 模 \(d\) 同余的素数的对数权重之和渐近于 \(x/\varphi(d)\)。筛法需要把误差加到 \(d\le x^{1/3}\)，所以还要控制随 \(x\) 增大而新加入的模数。我们先把素数幂也计入，用特征正交关系把等差数列的计数问题化为估计带 \(\Lambda(n)\) 权的特征和，到本章末节再扣除高次素数幂的贡献。为使用\cref{n2:thm:multiplicative-large-sieve}，将 \(\Lambda(n)\) 写成卷积，把一个长和拆成若干双重和。有的双重和只需逐个估计非主特征的部分和，有的则要在两个变量上分别使用大筛。
+
+\input{Part03/Chapter16/Section1601}
+\input{Part03/Chapter16/Section1602}
+\input{Part03/Chapter16/Section1603}
+\input{Part03/Chapter16/Section1604}
+
+\begin{chaptersummary}
+ Vaughan 恒等式在 \(U=V=x^{1/10}\) 处截断卷积。I 型和的内变量 \(h\) 带权 \(1\) 或 \(\log h\)，可逐个估计非主特征的部分和。II 型和的两个变量都带算术系数，又都超过各自的截断点。用 Perron 积分分开条件 \(mn\le y\)，再对两个变量分别用乘法大筛。合并各项后，对 \(1\le R\le\sqrt x\)，把各本原特征的最大部分和 \(\max_{0\le y\le x}|\psi(y,\chi)|\) 按导子 \(R<r\le2R\) 加权求和，所得上界含有 \(x/R,\ x^{19/20},\ R\sqrt x\) 三项，另有固定的对数因子。首项在 \(R\) 太小时没有节省，末项则限制模数可取到多大。
+
+ \ProseParagraphBreak
+
+ 在模数平均里，同一个导子为 \(r\) 的本原特征会在每个满足 \(q\le Q,\ r\mid q\) 的模数上出现一次，并得到权 \(1/\varphi(q)\)。将这些权相加，把诱导时删去的素数幂计入余项，再把大导子的均值界与小导子的 Siegel--Walfisz 界相加，得到 Bombieri--Vinogradov 定理。它允许每个模数各自选择剩余类和截断端点。因而可以估计超过给定偏差的模数有多少个，也可以取出\hyperref[n2:ch:15]{上一章}筛法所需的奇模数，把移位素数的筛余下界变成无条件的结论。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:bv-odd-identity}
+ 在 Vaughan 恒等式中取 \(U=V=2\)。对奇数 \(n>1\)，用 \(\log n\) 和 \(n\) 的真因子 \(\ell\) 上的 \(\Lambda(\ell)\) 表示 \(\Lambda(n)\)，并分别计算 \(n=45,25\) 时的各项。
+\end{exercise}
+\begin{solution}
+ 此时短项 \(\Lambda_{\le2}(n)=0\)，短 Möbius 变量只能取 \(1\)，故第二项是 \(\log n\)。第三项含 \(\ell\le2\) 的非零 \(\Lambda(\ell)\)，只能取 \(\ell=2\)，它不能整除 \(n\)。在末项，\(m=n/\ell>2\)，而 \(\ell>2\)。因 \(n\) 为奇数，所取的正是所有满足 \(1<\ell<n\) 的约数 \(\ell\)。对每个这样的 \(m\)，有 \(b_m=\sum_{d\mid m}\mu(d)-1=-1\)。故
+ \[
+     \Lambda(n)=\log n-\sum_{\substack{\ell\mid n\\1<\ell<n}}\Lambda(\ell).
+ \]
+ \(45\) 的真因子中，只有 \(3,5,9\) 带非零权，三者的权之和是 \(2\log3+\log5=\log45\)，故余下 \(0\)。\(25\) 只须扣去 \(5\) 的权，得 \(\log25-\log5=\log5\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-coeff-powers}
+ 对素数 \(p\) 和正整数 \(j\) 求式~\eqref{n2:eq:vaughan-coefficients} 中的 \(b_{p^j}\)。再取 \(U=3\)，计算 \(b_6,b_{10},b_{15}\)。这些系数能否在双线性和中一律看作非负权？
+\end{exercise}
+\begin{solution}
+ 设 \(U\ge1\)。因 \(\mu(p)=-1,\ \mu(p^i)=0\ (i\ge2)\)，唯一可能计入的非零项是 \(d=p\)。故 \(p>U\) 时 \(b_{p^j}=-1\)，否则为零。现在取 \(U=3\)。对 \(6\) 只有 \(d=6\) 被计入，故 \(b_6=1\)。对 \(10\) 计入 \(5,10\)，对 \(15\) 计入 \(5,15\)，这两对的 Möbius 值均为 \(-1,1\)，故 \(b_{10}=b_{15}=0\)。与 \(b_5=-1\) 合看，系数可正、可负，也可以为零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-type-one-harmonic}
+ 证明 \(U,V\ge2\) 时，I 型系数满足
+ \[
+      \sum_{k\le UV}\frac{|c_k|}{k}
+             \ll (1+\log U)(1+\log V).
+ \]
+ 当 \(V\) 固定而 \(U\) 增长时，若只用 \(|c_k|\le\log k\)，直接求和会给出怎样的界？
+\end{exercise}
+\begin{solution}
+ 在 \(c_k\) 的定义中先对每项 \(\mu(d)\Lambda(\ell)\) 取绝对值，再合计全部 \(k\)，所得上界是
+ \[
+     \left(\sum_{d\le U}\frac{|\mu(d)|}{d}\right)
+     \left(\sum_{\ell\le V}\frac{\Lambda(\ell)}{\ell}\right).
+ \]
+ 第一因子至多 \(1+\log U\)，第二因子由\cref{n2:prop:weighted-prime-power-sum}为 \(\log V+O(1)\)。若仅用逐项界，就会得到上界 \(\log(UV)\sum_{k\le UV}1/k=O((1+\log(UV))^2)\)，对固定的 \(V\) 多出了一个 \(\log U\) 的量级。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-nonrectangular}
+ 令 \(m,n\in\{2,3,4\}\)。列出所有 \(mn\le8\) 的点，证明这个截断的示性函数不能写成 \(u(m)v(n)\)，即使允许 \(u,v\) 取任意复值。
+\end{exercise}
+\begin{solution}
+ 五个点为 \((2,2),(2,3),(2,4),(3,2),(4,2)\)。如果示性函数能写成 \(u(m)v(n)\)，由点 \((2,3)\) 入选可知 \(u(2)v(3)=1\)，所以 \(v(3)\ne0\)。同样，点 \((3,2)\) 入选要求 \(u(3)v(2)=1\)，所以 \(u(3)\ne0\)。但是 \(3\cdot3>8\)，点 \((3,3)\) 的示性函数必须为零，即 \(u(3)v(3)=0\)，矛盾。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-choose-powers}
+ 将本章的两个截断点改取为 \(U=x^a,\ V=x^b\)，其中 \(a,b>0,\ a+b<1/4\)。用\secref{n2:sec:1602}的估计选择 \(a,b\)，使 \(1\le R\le\sqrt x\) 时，I 型上界和 II 型的两个混合项都为 \(O(x^{1-\delta})\)，求这组上界能保证的最大 \(\delta\)。忽略各项的固定对数幂。
+\end{exercise}
+\begin{solution}
+ 当 \(1\le R\le\sqrt x\) 时，I 型上界中的 \(UV R^{3/2}\) 随 \(R\) 增大，在右端取到最大值 \(x^{a+b+3/4}\)，相应的节省指数为 \(1/4-a-b\)。II 型块中 \(MN\le x,\ M>U/2,\ N>V/2\)，故 \(M\ll x^{1-b},\ N\ll x^{1-a}\)。式~\eqref{n2:eq:bv-four-sizes} 中的 \(\sqrt{MN}\sqrt M,\sqrt{MN}\sqrt N\) 分别为 \(O(x^{1-b/2}),O(x^{1-a/2})\)。这组上界给出的节省为
+ \(\min(1/4-a-b,a/2,b/2)\)。要使它至少为 \(\delta\)，必须 \(a,b\ge2\delta\)，从而 \(\delta\le1/4-4\delta\)，即 \(\delta\le1/20\)。取 \(a=b=1/10\) 时三个节省指数相等，恰好达到此值。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-induced-powers}
+ 设 \(\chi^*\) 为模 \(4\) 的非主特征，\(\chi\) 为它诱导到 \(q=4\cdot3^h\cdot5\) 的特征，其中 \(h\) 为正整数。求 \(\psi(30,\chi^*)-\psi(30,\chi)\)，说明答案为何与 \(h\) 无关。
+\end{exercise}
+\begin{solution}
+ \(\chi\) 和 \(\chi^*\) 只在与新增素因子 \(3,5\) 不互素的数上可能不同。因 \(\Lambda\) 只在素数幂上非零，要补回 \(3,9,27,5,25\)。这五项的 \(\chi\) 值都为零，而 \(\chi^*\) 在前三项上的值依次是 \(-1,1,-1\)，后两项都是 \(1\)。差恰为 \(-\log3+2\log5\)。只要 \(3\mid q\)，诱导特征在所有 \(3^j\) 处均为零，增加 \(h\) 不会再删去任何项。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-total-weight-sharp}
+ 证明下列双边估计对所有整数 \(r\ge1\) 和实数 \(Q\ge r\) 成立，其中隐常数为绝对常数。
+ \[
+    \sum_{k\le Q/r}\frac1{\varphi(kr)}
+          \asymp\frac{\log(2Q/r)}{\varphi(r)} .
+ \]
+\end{exercise}
+\begin{solution}
+ 上界见\cref{n2:lem:bv-conductor-weight}。Euler 乘积给出
+ \(\varphi(kr)/(k\varphi(r))=\prod_{p\mid k,\,p\nmid r}(1-1/p)\le1\)。
+ 故左边至少为 \(\varphi(r)^{-1}\sum_{k\le Q/r}1/k\)。取 \(Y=Q/r\ge1\)，该调和和至少为 \(1\)，又至少为 \(\int_1^{\lfloor Y\rfloor+1}\mathrm dt/t\ge\log Y\)。由 \(\max(1,\log Y)\ge\tfrac12\log(2Y)\) 即得下界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-max-order}
+ 设 \(J\) 为正整数，对 \(1\le j\le J\) 定义部分和 \(s_j(t)=\sum_{1\le n\le t}(\mathbf1_{n=j}-\mathbf1_{n=j+1})\)。分别计算
+ \[
+   \max_{0\le t\le J+1}\sum_{j=1}^J |s_j(t)|,
+   \qquad
+   \sum_{j=1}^J\max_{0\le t\le J+1}|s_j(t)|.
+ \]
+ 再考察模 \(1\) 的 \(\psi\)，求 \(\sup_{0\le y\le3}|\psi(y)-y|\)，判断能否取到此值。
+\end{exercise}
+\begin{solution}
+ \(s_j(t)\) 恰为区间 \([j,j+1)\) 的示性函数。这些区间互不相交，因此同一个端点至多选中一个 \(j\)，第一个答案为 \(1\)。每个 \(j\) 可以各自选 \(t=j\)，第二个答案为 \(J\)。在 \([0,2)\) 上，\(\psi(y)=0\)，当 \(y\) 从左趋近 \(2\) 时，偏差的绝对值趋近 \(2\)；在 \([2,3)\) 上，偏差的绝对值为 \(y-\log2\)，当 \(y\) 从左趋近 \(3\) 时趋于 \(3-\log2>2\)。到 \(y=3\) 时，再加进 \(\log3\)，偏差的绝对值降至 \(3-\log6\)。故上确界为 \(3-\log2\)，没有端点能取到。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-variable-intervals}
+ 固定 \(A,C>0\)。证明存在 \(B=B(A,C)>0\)，使以下估计对一切 \(x\ge3\) 成立。令 \(L=\log(2x),\ H=x/L^C\)。若 \(1\le Q\le\sqrt{x}/L^B\)，对每个 \(q\le Q\) 任选互素类 \(a_q\) 及长度为 \(H\) 的区间 \((u_q,v_q]\subset[0,x]\)，则
+ \[
+  \sum_{q\le Q}\left|\theta(v_q;q,a_q)-\theta(u_q;q,a_q)
+                  -\frac{H}{\varphi(q)}\right|\ll_{A,C}\frac H{L^A}.
+ \]
+\end{exercise}
+\begin{solution}
+ 括号内的有符号差是端点 \(v_q\) 和 \(u_q\) 处的两个偏差之差，各自的绝对值至多为 \(E_\theta(x;q)\)，故整个和至多 \(2\sum_{q\le Q}E_\theta(x;q)\)。以 \(A+C\) 为目标指数应用\cref{n2:cor:bv-prime-counts}，所得上界为 \(O_{A,C}(xL^{-(A+C)})=O_{A,C}(HL^{-A})\)。上确界涵盖了所有端点，因此各区间的选取方式没有进入常数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-weighted-moduli}
+ 设 \(\tau(q)\) 为 \(q\) 的正约数个数。证明对每个 \(A>0\) 都可选 \(B>0\)，使 \(x\ge3,\ 1\le Q\le\sqrt x/L^B\) 时
+ \[
+        \sum_{q\le Q}\tau(q)E_\theta(x;q)\ll_A xL^{-A},
+        \qquad L=\log(2x).
+ \]
+\end{exercise}
+\begin{solution}
+ 当 \(q\le\sqrt x\) 时，一个剩余类中至多有 \(1+x/q\) 个正整数不超过 \(x\)，每个素数的权至多为 \(\log x\)。又由\cref{n2:lem:bv-conductor-weight}及其证明，
+ \[
+  \frac{q}{\varphi(q)}=\sum_{d\mid q}\frac{\mu(d)^2}{\varphi(d)}
+     \le\sum_{d\le q}\frac1{\varphi(d)}\ll\log(2q).
+ \]
+ 这也给 \(y/\varphi(q)\) 一致的上界 \(O(xL/q)\)，故 \(E_\theta(x;q)\ll xL/q\)。
+ 在\cref{n2:lem:vaughan-coefficients}的证明中，已由 \((j+1)^2\le\binom{j+3}{3}\) 得到 \(\tau^2\le d_4\)，其中 \(d_4(q)\) 是乘积等于 \(q\) 的有序正整数四元组个数。因而
+ \[
+       \sum_{q\le Q}\frac{\tau(q)^2}{q}
+       \le \sum_{abcd\le Q}\frac1{abcd}\le (1+\log Q)^4.
+ \]
+ 在\cref{n2:cor:bv-prime-counts}中以 \(2A+5\) 为目标指数选 \(B\)。把每项写成 \(\sqrt{E_\theta(x;q)}\) 与 \(\tau(q)\sqrt{E_\theta(x;q)}\) 的乘积，用 Cauchy--Schwarz 不等式，得
+ \[
+   \left(\sum_{q\le Q}\tau(q)E_\theta(x;q)\right)^2
+   \le\left(\sum_{q\le Q}E_\theta(x;q)\right)
+       \left(\sum_{q\le Q}\tau(q)^2 E_\theta(x;q)\right)
+   \ll_A (xL^{-2A-5})(xL^5).
+ \]
+ 开平方即得结论。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-primes-in-half}
+ 固定 \(k>0\)。证明存在 \(B=B(k)>0\)，使对充分大的 \(x\)，只要 \(1\le H,\ 2H\le\sqrt x/L^B\)，则在 \(H<q\le2H\) 的模数中，除去 \(O_k(H/L^k)\) 个，其余模数的每个互素类在 \((x/2,x]\) 中都至少含 \(x/(4\varphi(q)\log x)\) 个素数。这里 \(L=\log(2x)\)。
+\end{exercise}
+\begin{solution}
+ 在\cref{n2:cor:bv-exceptional-moduli}中取 \(h=1\)，据此选定 \(B\)。对非例外模数，任一互素类在这两个端点的偏差各至多 \(x/(\varphi(q)L)\)。相减可得该区间的素数对数权至少为
+ \[
+     \frac{x}{\varphi(q)}\left(\frac12-\frac2L\right)
+       \ge\frac{x}{4\varphi(q)} \qquad (L\ge8).
+ \]
+ 每个素数的权至多是 \(\log x\)，除以这个上界就是所求下界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bv-general-shift}
+ 固定正整数 \(h\)。证明存在 \(c_h>0\) 和正整数 \(R_h\)，使对充分大的 \(x\)，至少 \(c_hx/(\log x)^2\) 个素数 \(p\le x\) 满足 \(\Omega(p+2h)\le R_h\)。
+\end{exercise}
+\begin{solution}
+ 对每个素数 \(p\le x\)，给 \(p+2h\) 赋权 \(\log p\)。筛素数集合取为所有 \(\ell\nmid 2h\) 的素数。对由这些素数组成的无平方数 \(d\)，条件 \(d\mid p+2h\) 规定了互素类 \(-2h\bmod d\)。故其对数权计数为 \(\theta(x;d,-2h)\)，密度为 \(1/\varphi(d)\)。在\cref{n2:cor:bv-prime-counts}中取 \(A=2\)，选定 \(B\)。当 \(x\) 充分大时，\(D=x^{1/3}\le\sqrt x/(\log(2x))^B\)，故对所有 \(d\le D\) 且 \((d,2h)=1\) 的无平方整数，余项绝对值之和为 \(O(x/(\log x)^2)\)。
+
+ 相对于 \(p+2\) 所用的密度乘积，只须去掉有限个奇素数 \(\ell\mid h\) 的因子 \(1-1/(\ell-1)\)。各因子均为正数，故乘积仍与 \(1/\log z\) 同阶，\hyperref[n2:ch:15]{上一章}一维下界筛的区间乘积条件也仍成立。取足够大的固定整数 \(s\)，令 \(z=D^{1/s}\)，于是筛余的对数权 \(\gg_h x/\log x\)。
+ 
+ 再删去有限个 \(p\mid 2h\)，损失的权至多为常数 \(\sum_{\ell\mid 2h}\log\ell\)。对其余 \(p\)，有 \((p+2h,2h)=(p,2h)=1\)，所以 \(p+2h\) 的每一个素因子都至少为 \(z\)。因此 \(\Omega(p+2h)\le\log(x+2h)/\log z<3s+1\) 对充分大的 \(x\) 成立。取 \(R_h=3s\)，用每项权至多为 \(\log x\) 得到所求计数。
+\end{solution}

@@ -1,0 +1,178 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第1章　算术函数的卷积与求和
+% 纲要位置：数论计划纲要.md，第 1312 行。
+
+\chapter{算术函数的卷积与求和}
+\label{n2:ch:01}
+\BookChapterNumber{n2:ch:01}
+
+\begin{chapterabstract}
+	一个正整数的约数个数可由它的素因子分解读出。把不超过 \(x\) 的各个正整数的约数个数加起来，也可以先固定一个约数，再数它的倍数。Dirichlet 卷积给这种计数加上权，Möbius 反演则从已知的约数和恢复原函数。部分求和把没有权的计数转成带权求和。双曲线法缩短须逐项取整的范围，给出除数函数部分和的前两项。最后用无平方整数和本原格点说明，怎样从每个素数处的条件得到整体密度，并估计可逆剩余类中无平方整数的个数，考察误差怎样随模数变化。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 从素数幂处的值求出乘法函数的卷积与卷积逆元，用约数和写出互素条件与素数幂的对数权。
+		\item 对实端点使用部分求和，说明平均阶、正常阶与最大值分别能从哪些数据读出。
+		\item 为双变量计数选择截断位置，算出除数函数求和公式的一次项，并估计平滑权在端点引入的误差。
+		\item 合并有限多个素数处的条件，估计其余素数的影响，求出无平方整数与本原格点的密度，并说明模数可在多大范围内变化而仍有一致的渐近式。
+	\end{itemize}
+\end{learninggoals}
+
+已知一个正整数的素因子分解，就能数出它有多少个正约数。从 \(1\) 到 \(10\) 的整数平均各有多少个正约数？要算这个平均数，是否得逐个分解这十个数？要紧的是先求出正约数的总个数。每逢 \(a\mid n\)，把 \(a\) 和商 \(b=n/a\) 记作点 \((a,b)\)。这样，总数就是满足 \(ab\le10\) 的正整数对的个数。
+
+\ProseParagraphBreak
+
+按乘积 \(n\) 分组时，\(6\) 给出 \((1,6),(2,3),(3,2),(6,1)\) 四个点，而 \(7\) 是素数，只给出 \((1,7),(7,1)\) 两个点。改按列计数，固定 \(a=1\) 有十个 \(b\) 可选，固定 \(a=2\) 有五个，固定 \(a=3\) 有三个。当 \(a=4,5\) 时各有两个，\(6\le a\le10\) 时各有一个。总数为 \(10+5+3+2+2+5=27\)，平均每个数有 \(2.7\) 个正约数。若上限换成 \(x\)，第 \(a\) 列就有 \(\lfloor x/a\rfloor\) 个点。用 \(x/a\) 代替这个数，每列的误差虽不足一，但要加上 \(\lfloor x\rfloor\) 列，所得误差界已和 \(x\) 同阶。能否少做很多次取整，从而把总数中与 \(x\) 成正比的那一项也分辨出来？
+
+\ProseParagraphBreak
+
+只要正整数 \(a,b\) 满足 \(ab\le x\)，它们就不可能都大于 \(\sqrt x\)。因此只须数 \(a\le\sqrt x\) 的列，再数 \(b\le\sqrt x\) 的行。左下角两坐标都不超过 \(\sqrt x\) 的正方形被数了两次，最后扣去一次。这样要近似的取整式至多有 \(2\sqrt x\) 个，正方形则可以精确计数。如果还要求两个坐标互素，可以用 Möbius 函数将这条条件写成约数和，再按每个公因子计数。第一卷第~1.4.3~小节定义 Dirichlet 卷积，第一卷第~1.5.1~小节推导 Möbius 反演。本章重新引入这两项计算，并用积分比较控制求和误差。
+
+\input{Part01/Chapter01/Section0101}
+\input{Part01/Chapter01/Section0102}
+\input{Part01/Chapter01/Section0103}
+\input{Part01/Chapter01/Section0104}
+
+\begin{chaptersummary}
+	章首按乘积 \(ab=n\) 数格点，给出了单个整数的约数个数；若想求 \(n\le x\) 时这些个数的总和，也可先按任一坐标分组。给 \((a,b)\) 赋权 \(f(a)g(b)\)，按 \(ab=n\) 的求和便是 Dirichlet 卷积。若一个因子的部分和容易计算，就先对它求和。也可以分开计算靠近两条坐标轴的格点，再扣掉重复计入的部分。由于 \(\tau=\mathbf 1*\mathbf 1\)，交换坐标并不改变权。取两边的截断位置都为 \(\sqrt x\)，一次项系数 \(2\gamma-1\) 中的 \(-1\) 来自扣除重叠的正方形。部分求和把同一计数转为带权的和，两个端点与权函数的导数分别决定误差的三项来源。
+
+	\ProseParagraphBreak
+
+	对每个素数 \(p\)，一个整数被 \(p^2\) 整除，与一对整数的两个坐标同时被 \(p\) 整除，在相应剩余类中所占的比例都是 \(p^{-2}\)。有限多个素数的条件可以由中国剩余定理合并；要使无穷乘积真正给出密度，还须估计被截去的大因子。这解释了两个计数为何同有密度 \(6/\pi^2\)。无平方整数与平面本原格点的主项分别为 \(6x/\pi^2\) 与 \(6x^2/\pi^2\)，所得的误差界分别为 \(O(\sqrt x)\) 与 \(O(x\log(2x))\)。只数模 \(q\) 的一个可逆剩余类中不超过 \(x\) 的无平方整数时，绝对误差仍为 \(O(\sqrt x)\)，主项与 \(x/q\) 同阶。误差上界除以主项，得到 \(O(q/\sqrt x)\)，所以只要 \(R(x)=o(\sqrt x)\)，这一估计就在 \(1\le q\le R(x)\) 的所有可逆剩余类中给出一致的渐近式。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:inverse-tau}
+	求除数函数 \(\tau\) 的卷积逆在所有素数幂上的值，并计算 \(\tau^{-1}(60)\) 和 \(\tau^{-1}(72)\)。
+\end{exercise}
+\begin{solution}
+	由 \(\tau=\mathbf1*\mathbf1\) 和 \(\mathbf1^{-1}=\mu\) 得 \(\tau^{-1}=\mu*\mu\)。它在 \(1\) 处为 \(1\)。在 \(p^j\) 处的和为 \(\sum_{h=0}^j\mu(p^h)\mu(p^{j-h})\)，只有两个指数都不超过 \(1\) 时才有贡献，故对 \(j=1,2\) 分别为 \(-2,1\)，对 \(j\ge3\) 为零。由乘法性，\(60=2^2\cdot3\cdot5\) 给出 \(1\cdot(-2)^2=4\)，而 \(72\) 含有因子 \(2^3\)，其值为零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:gcd-sum}
+	设 \(p\) 为素数，\(a\) 为正整数。令 \(G(n)=\sum_{j=1}^n\gcd(j,n)\)。把它写成卷积，求 \(G(p^a)\) 与 \(G(72)\)。
+\end{exercise}
+\begin{solution}
+	先按最大公因子给各项分组。固定 \(d\mid n\)，要使 \(\gcd(j,n)=d\)，就须写成 \(j=dk\)，其中 \(1\le k\le n/d\) 且 \(k\) 与 \(n/d\) 互素。因此这一组有 \(\varphi(n/d)\) 项，每项都贡献 \(d\)，得 \(G(n)=\sum_{d\mid n}d\varphi(n/d)=(\mathrm{id}*\varphi)(n)\)。两个函数都有乘法性，所以 \(G\) 也有乘法性。
+
+	对 \(n=p^a\)，写 \(n/d=p^h\)。当 \(h=0\) 时，贡献为 \(p^a\)。当 \(1\le h\le a\) 时，贡献为 \(p^{a-h}(p^h-p^{h-1})=p^a-p^{a-1}\)，与 \(h\) 无关。所以 \(G(p^a)=p^a+a(p^a-p^{a-1})\)，进而 \(G(72)=G(8)G(9)=20\cdot21=420\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:logarithmic-derivation}
+	对算术函数定义 \(Lf(n)=f(n)\log n\)。证明 \(L(f*g)=(Lf)*g+f*(Lg)\)，并由此推出
+	\[
+		\sum_{d\mid n}\mu(d)\bigl(\log(n/d)\bigr)^2
+		=\Lambda(n)\log n+(\Lambda*\Lambda)(n).
+	\]
+	取 \(n=15\) 核验。
+\end{exercise}
+\begin{solution}
+	在 \(ab=n\) 的每一项中把 \(\log n\) 分成 \(\log a+\log b\)，分开求和便是第一个等式。对 \(\log=\mathbf1*\Lambda\) 施行 \(L\)，得到 \((\log)^2=\log*\Lambda+\mathbf1*(L\Lambda)\)，其中左边表示逐点平方。再与 \(\mu\) 卷积，用 \(\mu*\log=\Lambda\) 即得所求。对 \(15\)，左边为 \((\log15)^2-(\log5)^2-(\log3)^2=2\log3\log5\)；右边 \(\Lambda(15)=0\)，卷积只有因数对 \((3,5),(5,3)\) 有贡献。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:bounded-sums-dirichlet-tail}
+	设复数列 \((a_n)\) 的部分和对所有 \(t\ge0\) 都满足 \(\lvert A(t)\rvert\le B\)。对 \(s=\sigma+it_0\)、\(\sigma>0\)，证明 \(\sum_{n\ge1}a_n n^{-s}\) 收敛，并给出在 \(\sigma\ge\sigma_0>0,\ |s|\le T\) 内一致的尾项界。
+\end{exercise}
+\begin{solution}
+	取实数 \(v>u\ge1\)，在\eqref{n2:eq:abel-endpoints}中用 \(w(t)=t^{-s}=\exp(-s\log t)\)。端点项之和的绝对值至多 \(B(v^{-\sigma}+u^{-\sigma})\)，积分的绝对值至多
+	\(B|s|\int_u^\infty t^{-\sigma-1}\,\mathrm{d}t=B|s|u^{-\sigma}/\sigma\)。
+	所以区间和的绝对值至多 \(B(2+|s|/\sigma)u^{-\sigma}\)。这给出收敛的 Cauchy 判据。令 \(v\to\infty\)，上端项消失，级数尾和的绝对值至多 \(B(1+T/\sigma_0)u^{-\sigma_0}\)，对题中区域一致成立。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:average-normal-gap}
+	若 \(f(n)\ge1\) 且 \(1\) 是 \(f\) 的一个平均阶，证明 \(1\) 也是它的正常阶。若只要求 \(f(n)\ge0\)，结论还成立吗？正常阶为 \(1\) 又是否必有平均阶 \(1\)？
+\end{exercise}
+\begin{solution}
+	设 \(f(n)\ge1\)。由题设，\(\sum_{n\le x}(f(n)-1)=o(x)\)。对每个固定的 \(\varepsilon>0\)，偏离 \(1\) 超过 \(\varepsilon\) 的每一项至少给这个非负和贡献 \(\varepsilon\)，所以这样的下标数为 \(o(x)\)。若把下界放宽到 \(0\)，令 \(f\) 在奇数上取零、偶数上取 \(2\)，其总和为 \(2\lfloor x/2\rfloor\sim x\)，而每一项都与 \(1\) 相差 \(1\)。反过来，\cref{n2:exm:sparse-spikes}中的函数只在平方数处偏离 \(1\)，总和与 \(x\) 的比值却趋于 \(3/2\)。它给出最后一问的反例。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:prime-reciprocal-constant}
+	从\cref{n2:prop:weighted-prime-power-sum}推出存在常数 \(C\)，使实数 \(x\ge2\) 满足
+	\[
+		\sum_{p\le x}\frac1p=\log\log x+C+O(1/\log x).
+	\]
+\end{exercise}
+\begin{solution}
+	先令 \(P(x)=\sum_{p\le x}(\log p)/p\)。高次素数幂的总权至多为
+	\[
+		\sum_p\sum_{j\ge2}\frac{\log p}{p^j}
+		\le\sum_{m\ge2}\frac{\log m}{m(m-1)}<\infty,
+	\]
+	其中收敛性由与 \((\log m)/m^2\) 比较得到。故 \(P(x)=\log x+E(x)\)，其中 \(E\) 有界。这条加权估计亦见\cite[式~(27.11.10)]{DLMF-Partial-Sums}。在 \((2,x]\) 上用权 \(1/\log t\) 部分求和并补回素数 \(2\)，得到
+	\[
+		\sum_{p\le x}\frac1p=\frac{P(x)}{\log x}
+		+\int_2^x\frac{P(t)}{t(\log t)^2}\,\mathrm{d}t .
+	\]
+	将 \(P(t)=\log t+E(t)\) 代入，主项的积分为 \(\log\log x-\log\log2\)。由 \(E\) 有界及 \(\int_x^\infty \mathrm{d}t/(t(\log t)^2)=1/\log x\)，余项的积分到无穷绝对收敛，且从 \(x\) 起的尾积分为 \(O(1/\log x)\)。首项为 \(1+O(1/\log x)\)，所以可取
+	\(C=1-\log\log2+\int_2^\infty E(t)/(t(\log t)^2)\,\mathrm{d}t\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:weighted-divisor-sum}
+	证明存在常数 \(C_\tau\)，使
+	\[
+		\sum_{n\le x}\frac{\tau(n)}n
+		=\tfrac12(\log x)^2+2\gamma\log x+C_\tau+O(x^{-1/2})
+		\qquad (x\ge1).
+	\]
+\end{exercise}
+\begin{solution}
+	记 \(c=2\gamma-1\)，将\eqref{n2:eq:divisor-summatory}写为 \(D(t)=t\log t+ct+E(t)\)，其中 \(E(t)=O(\sqrt t)\)。部分求和并保留 \(n=1\) 给出
+	\(\sum_{n\le x}\tau(n)/n=D(x)/x+\int_1^xD(t)/t^2\,\mathrm{d}t\)。
+	端点的对数项为 \(\log x\)，积分的两项为 \(\tfrac12(\log x)^2+c\log x\)。因为 \(E(t)/t^2=O(t^{-3/2})\)，可取 \(C_\tau=c+\int_1^\infty E(t)/t^2\,\mathrm{d}t\)。删去从 \(x\) 起的尾积分以及端点中的 \(E(x)/x\) 都只带来 \(O(x^{-1/2})\) 的误差。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:odd-divisor-sum}
+	对 \(x\ge4\)，求 \(\sum_{n\le x,\;2\nmid n}\tau(n)\) 的前两项，误差控制在 \(O(\sqrt{x})\)。
+\end{exercise}
+\begin{solution}
+	在 \(ab\le x\) 中要求 \(ab\) 为奇数，等价于同时排除偶数行和偶数列。偶数列写成 \(a=2a'\)，共有 \(D(x/2)\) 个点；偶数行写成 \(b=2b'\)，也有 \(D(x/2)\) 个点，交叠部分则有 \(D(x/4)\) 个点。因此所求和等于 \(D(x)-2D(x/2)+D(x/4)\)。令 \(c=2\gamma-1\)，代入 \(D(t)=t(\log t+c)+O(\sqrt t)\)，合并三处的对数得到
+	\[
+		\sum_{\substack{n\le x\\2\nmid n}}\tau(n)
+		=\frac{x}{4}\bigl(\log x+c+2\log2\bigr)+O(\sqrt x).
+	\]
+\end{solution}
+
+\begin{exercise}\label{n2:ex:integrated-count}
+	设 \(a_n\ge0\)，\(A(x)=\sum_{n\le x}a_n\)，\(I(x)=\sum_{n\le x}a_n(x-n)\)。若 \(I(x)=cx^2/2+O(x^{2-\delta})\)，其中 \(c>0,\ 0<\delta\le1\) 固定，证明 \(A(x)=cx+O(x^{1-\delta/2})\)。
+\end{exercise}
+\begin{solution}
+	将 \(x-n\) 写成积分长度，交换有限和与积分得 \(I(x)=\int_0^x A(t)\,\mathrm{d}t\)。\(A\) 单调不减，故对 \(0<h\le x/2\) 有
+	\[
+		\frac{I(x)-I(x-h)}{h}\le A(x)
+		\le\frac{I(x+h)-I(x)}h .
+	\]
+	二次主项在这两个差商中分别给出 \(cx-ch/2,\ cx+ch/2\)。三个端点的自变量都在 \([x/2,3x/2]\) 中，余项对两个差商的贡献均为 \(O(x^{2-\delta}/h)\)。取 \(h=x^{1-\delta/2}\)，在 \(x\) 充分大时它满足上面的限制，并使两种误差同阶，结论成立。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:free-higher-powers}
+	固定整数 \(k\ge2\)。求不超过 \(x\)、不被任何素数的 \(k\) 次幂整除的正整数个数的主项及 \(O_k(x^{1/k})\) 余项。以 \(k=3,\ x=64\) 的精确计数核对求和式。
+\end{exercise}
+\begin{solution}
+	与\eqref{n2:eq:squarefree-indicator}同理，\(\sum_{d^k\mid n}\mu(d)\) 是所求条件的示性函数。置 \(Y=\lfloor x^{1/k}\rfloor\)。精确个数为 \(\sum_{d\le Y}\mu(d)\lfloor x/d^k\rfloor\)。取整总误差至多 \(Y\)；延长主项所需的尾和至多 \(x\int_Y^\infty t^{-k}\,\mathrm{d}t=xY^{1-k}/(k-1)\)。对 \(x\ge1\)，\(Y\ge x^{1/k}/2\)，由\cref{n2:lem:reciprocal-euler-product}可得个数是 \(x/\zeta(k)+O_k(x^{1/k})\)。对 \(64\)，\(d=1,2,3,4\) 的贡献依次为 \(64,-8,-2,0\)，结果为 \(54\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:squarefree-all-four}
+	分别求模 \(4\) 的四个剩余类中无平方正整数在全体正整数中所占的自然密度，并核对这四个密度之和。
+\end{exercise}
+\begin{solution}
+	余 \(0\) 的数都被 \(4\) 整除，该类中没有无平方整数，所求密度为零。对余 \(1,3\) 的类，由\cref{n2:thm:squarefree-progression}，每类的密度为 \(\tfrac14(1/\zeta(2))/(1-2^{-2})=2/\pi^2\)。余 \(2\) 时写 \(n=2m\)，此时 \(m\) 为奇数，且 \(n\) 无平方当且仅当 \(m\) 无平方。不超过 \(x\) 的这类 \(n\) 与不超过 \(x/2\) 的奇无平方数一一对应。奇无平方数由余 \(1\) 和余 \(3\) 两类组成，合计密度为 \(4/\pi^2\)。因此到 \(x/2\) 为止约有 \((4/\pi^2)(x/2)\) 个这样的 \(m\)，余 \(2\) 的无平方整数在全体正整数中的密度为 \(2/\pi^2\)。四类相加正是 \(6/\pi^2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:visible-half-box}
+	用正方形中本原格点的计数证明
+	\(\sum_{n\le x}\varphi(n)=3x^2/\pi^2+O(x\log(2x))\)。进而求分母不超过 \(x\)、位于 \([0,1]\) 内的不同既约分数的确切个数，用 \(\varphi\) 的有限和表示（\(x\ge1\)）。
+\end{exercise}
+\begin{solution}
+	在 \(1\le a\le b\le x\) 中先固定 \(b\)，本原点恰有 \(\varphi(b)\) 个。交换坐标即可数另一半，唯一被两半都计入的本原点是 \((1,1)\)。所以 \(V_2(x)=2\sum_{n\le x}\varphi(n)-1\)。代入\cref{n2:thm:primitive-box}及 \(\zeta(2)=\pi^2/6\) 即得估计。从这半个正方形得到的不同分数 \(a/b\) 恰好遍历 \((0,1]\) 中符合条件的既约分数；再添 \(0/1\)，确切个数便是 \(1+\sum_{n\le x}\varphi(n)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:neighbour-squarefree}
+	证明 \(n\) 和 \(n+1\) 同时无平方的正整数 \(n\) 具有自然密度 \(\prod_p(1-2/p^2)>0\)。说明为何先固定有限多个素数，再令其范围增大，可以得到这个无穷乘积。
+\end{exercise}
+\begin{solution}
+	先固定 \(y\ge2\)，只考虑 \(p\le y\) 的素数。对每个这样的素数，模 \(p^2\) 时要排除 \(0\) 和 \(-1\) 两个不同的剩余类。由中国剩余定理，满足这些有限条件的 \(n\) 在每个完整周期 \(\prod_{p\le y}p^2\) 中所占比例为 \(P_y=\prod_{p\le y}(1-2/p^2)\)，所以对固定的 \(y\) 有自然密度 \(P_y\)。
+
+	在 \(n\le x\) 中，若仍有某个 \(p>y\) 的平方整除 \(n\) 或 \(n+1\)，则 \(p\le\sqrt{x+1}\)。对每个 \(p\)，这两个剩余类中共计至多 \(2x/p^2+2\) 个整数。对 \(y<p\le\sqrt{x+1}\) 求和，用 \(\sum_{p>y}p^{-2}\le\int_{\lfloor y\rfloor}^\infty t^{-2}\,\mathrm{d}t=1/\lfloor y\rfloor\)，可知还须排除的整数个数为 \(O(x/y+\sqrt{x+1})\)。除以 \(x\) 后先令 \(x\to\infty\)，满足全部条件的正整数所占比例的上、下极限都与 \(P_y\) 相差 \(O(1/y)\)。又因 \(0\le2/p^2\le1/2\)，有 \(0\le-\log(1-2/p^2)\le4/p^2\)。对应的对数级数绝对收敛，故 \(P_y\) 趋于正数。再令 \(y\to\infty\)，即得所求密度。
+\end{solution}

@@ -1,0 +1,137 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 11.1 乘法函数的均值判据
+% 纲要位置：数论计划纲要.md，第 1738 行。
+
+\section{乘法函数的均值判据}
+\label{n2:sec:1101}
+
+一个素数幂上的值会进入多少个整数的权重？例如先给每个素数幂赋值 \(1\)，只把 \(4\) 处的值改为 \(-1\)，再按乘法性延拓到所有正整数。于是形如 \(4m\) 且 \(m\) 为奇数的整数都取 \(-1\)，其余整数仍取 \(1\)。因为这样的整数恰好是模 \(8\) 的余 \(4\) 类，只改变 \(4\) 处的取值，就会改变约八分之一的整数的权重。下面先计算素因子 \(p\) 恰好出现 \(j\) 次的整数所占的比例，再问各个素数处的平均在什么条件下可以相乘。
+
+% 纲要位置：数论计划纲要.md，第 1740 行。
+\subsection{素数幂数据与 Euler 乘积}
+\label{n2:subsec:1101:01}
+
+称满足 \(|f(n)|\le1\)（\(n\ge1\)）的算术函数为\term[yiyoujiehanshu]{\(1\)-有界函数}[\(1\)-bounded function]。对这样的复值乘法函数 \(f\)，在 \(\sigma=\Re s>1\) 可用\cref{n2:thm:dirichlet-euler}写
+\[
+ F(s)=\sum_{n\ge1}\frac{f(n)}{n^s}
+      =\prod_p F_p(p^{-s}),\qquad
+ F_p(u)=1+\sum_{j\ge1}f(p^j)u^j .
+\]
+每个局部级数在 \(|u|<1\) 上绝对收敛。固定非负整数 \(j\)。在不超过 \(x\) 的正整数中，被 \(p^j\) 整除而不被 \(p^{j+1}\) 整除的个数是 \(\lfloor x/p^j\rfloor-\lfloor x/p^{j+1}\rfloor\)。除以 \(x\) 后的极限是 \((1-p^{-1})p^{-j}\)。以这些比例作权，得到 \(p\) 处的局部平均
+\begin{equation}\label{n2:eq:mean-local-factor}
+ A_p(f)=(1-p^{-1})\sum_{j\ge0}\frac{f(p^j)}{p^j},\qquad f(p^0)=1 .
+\end{equation}
+这些权重相加等于 \(1\)，所以 \(|A_p(f)|\le1\)。只看有限多个素数时，中国剩余定理能把同时出现的赋值条件分开计数。要把所有 \(A_p(f)\) 相乘并得到整体均值，还须控制越来越大的素数。
+
+\begin{example}\label{n2:exm:mean-two-adic}
+ 定义 \(u(n)=1\)（\(n\) 奇）或 \(-1\)（\(n\) 偶），再令 \(v(n)=(-1)^{v_2(n)}\)。互素的两个数中至多有一个偶数，故 \(u\) 是乘法函数；赋值 \(v_2\) 对乘积可加，故 \(v\) 完全乘法。二者在 \(2\) 处均为 \(-1\)，在各奇素数处均为 \(1\)，而 \(u(4)=-1,\ v(4)=1\)。只需比较它们在 \(2\) 处的局部平均，得到
+ \[
+    A_2(u)=\frac12\left(1-\sum_{j\ge1}2^{-j}\right)=0,\qquad
+    A_2(v)=\frac12\sum_{j\ge0}(-1/2)^j=\frac13 .
+ \]
+ 对这两个函数，按 \(v_2(n)=j\) 分组可知，\(u\) 和 \(v\) 的整体均值分别等于各自在 \(2\) 处的局部平均。事实上，任取 \(f=u\) 或 \(f=v\)，第 \(j\) 组中的函数值恒为 \(f(2^j)\)。先固定 \(J\)。对 \(0\le j<J\)，将第 \(j\) 组对部分和的贡献除以 \(x\) 并令 \(x\to\infty\)，所得极限为 \(f(2^j)/2^{j+1}\)。余下各组都由 \(2^J\) 的倍数组成，在平均中的绝对贡献至多 \(2^{-J}\)。再令 \(J\to\infty\) 即得结论。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1741 行。
+\subsection{Dirichlet 卷积的均值}
+\label{n2:subsec:1101:02}
+
+对算术函数 \(a\)，若极限存在，称
+\[
+  M(a)=\lim_{x\to\infty}\frac1x\sum_{n\le x}a(n)
+\]
+为 \(a\) 的\term[suanshujunzhi]{算术均值}[arithmetic mean value]。计算卷积的平均时，可以先固定第二个函数的自变量 \(d\)，再对 \(m\le x/d\) 求 \(a(m)\) 的和。引理的收敛条件保证了对较大的 \(d\) 所剩的贡献也能控制。
+
+\begin{lemma}\label{n2:lem:mean-convolution-transfer}
+ 设 \(a,b\) 为复值算术函数，\(M(a)\) 存在，且 \(\sum_{d\ge1}|b(d)|/d<\infty\)。则 \(M(a*b)\) 存在，并且
+ \[
+    M(a*b)=M(a)\sum_{d\ge1}\frac{b(d)}d .
+ \]
+\end{lemma}
+\begin{proof}
+ 置 \(A(y)=y^{-1}\sum_{m\le y}a(m)\)（\(y>0\)）。由假设，\(A(y)\) 在 \(y\ge1\) 上有界；在 \(0<y<1\) 上它等于零。按卷积中的因子 \(d\) 分组，有
+ \[
+   \frac1x\sum_{n\le x}(a*b)(n)
+       =\sum_{d\ge1}\frac{b(d)}d A(x/d).
+ \]
+ 固定 \(D\)，前 \(D\) 项可逐项取极限。其余项的模至多为 \(\sup_{y>0}|A(y)|\sum_{d>D}|b(d)|/d\)，此界与 \(x\) 无关，且随 \(D\to\infty\) 趋于零。先令 \(x\to\infty\)，再令 \(D\to\infty\) 即得结论。
+\end{proof}
+
+设 \(f\) 为 \(1\)-有界乘法函数。只用它在素数处的值，就能定义一个完全乘法函数 \(g\)，也就是令 \(g(p^j)=f(p)^j\)（\(j\ge1\)）。它和 \(f\) 在素数处相同，差别来自高次素数幂。要用 \(g\) 的均值计算 \(f\) 的均值，可把差别写成卷积因子 \(h=f*g^{-1}\)。这里的逆元按 Dirichlet 卷积取。\(g\) 在每个 \(p\) 处的幂级数是 \((1-f(p)u)^{-1}\)，其逆为 \(1-f(p)u\)，所以 \(g^{-1}(n)=\mu(n)g(n)\)。由此 \(f=g*h\)，且
+\begin{equation}\label{n2:eq:mean-prime-power-correction}
+ h(p)=0,\qquad h(p^j)=f(p^j)-f(p)f(p^{j-1})\quad(j\ge2).
+\end{equation}
+对任意实数 \(\sigma>1/2\)，由 \(|h(p^j)|\le2\)，
+\[
+ \sum_p\sum_{j\ge2}\frac{|h(p^j)|}{p^{j\sigma}}
+    \le \frac{2}{1-2^{-\sigma}}\sum_{n\ge2}n^{-2\sigma}<\infty.
+\]
+因 \(h\) 具有乘法性，且 \(h(p)=0\)，对 \(|h|\) 展开的有限 Euler 乘积满足
+\[
+ \prod_{p\le y}\left(1+\sum_{j\ge2}\frac{|h(p^j)|}{p^{j\sigma}}\right)
+ \le\exp\!\left(\sum_p\sum_{j\ge2}\frac{|h(p^j)|}{p^{j\sigma}}\right).
+\]
+左边随 \(y\) 增大而不减，右边与 \(y\) 无关，故 \(\sum_{d\ge1}|h(d)|d^{-\sigma}<\infty\)。在 \(\sigma=1\) 处应用\cref{n2:lem:mean-convolution-transfer}。若 \(M(g)=0\)，则 \(M(f)=0\)。若 \(M(g)\) 存在且非零，则需将它乘以 \(\sum h(d)/d\)，这个因子可以为零，正如\cref{n2:exm:mean-two-adic}中由 \(v\) 返回 \(u\) 时所见。
+
+% 纲要位置：数论计划纲要.md，第 1742 行。
+\subsection{均值的 Euler 乘积公式}
+\label{n2:subsec:1101:03}
+
+取常值函数 \(\mathbf1\) 作比较时，其均值等于 \(1\)。将 \(f\) 写成 \(\mathbf1*h\)，即 \(h=f*\mu\)，则\cref{n2:lem:mean-convolution-transfer}给出\term[Wintnerjunzhipanju]{Wintner 均值判据}[Wintner's mean-value criterion]\footnote{奥雷尔·温特纳（Aurel Friedrich Wintner，1903--1958），研究了算术函数的分布、概率论和天体力学。}。若 \(\sum_{d\ge1}|h(d)|/d<\infty\)，则 \(M(f)\) 存在，且等于 \(\sum_{d\ge1}h(d)/d\)。对于 \(1\)-有界乘法函数，只需检验素数处的项能否绝对求和。
+
+\begin{proposition}\label{n2:prop:mean-near-one}
+ 设 \(f\) 为 \(1\)-有界乘法函数，且 \(\sum_p |1-f(p)|/p<\infty\)。则 \(M(f)\) 存在，并有
+ \begin{equation}\label{n2:eq:mean-euler-product}
+   M(f)=\prod_p A_p(f).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 对 \(h=f*\mu\)，在 \(p^j\)（\(j\ge1\)）处有 \(h(p^j)=f(p^j)-f(p^{j-1})\)。当 \(j=1\) 时，由假设 \(\sum_p|h(p)|/p<\infty\)；当 \(j\ge2\) 时，\(|h(p^j)|\le2\)，与式\eqref{n2:eq:mean-prime-power-correction}之后的估计相同。故 \(\sum|h(d)|/d<\infty\)，而 \(f=\mathbf1*h\)。将引理给出的 \(\sum h(d)/d\) 展成绝对收敛的 Euler 乘积，第 \(p\) 个因子为
+ \[
+  1+\sum_{j\ge1}\frac{f(p^j)-f(p^{j-1})}{p^j}
+    =(1-p^{-1})\sum_{j\ge0}\frac{f(p^j)}{p^j}=A_p(f).
+ \]
+ 即使有限个局部因子中有一个为零，有限乘积取极限仍给出式\eqref{n2:eq:mean-euler-product}。
+\end{proof}
+
+\begin{theorem}\label{n2:thm:mean-nonnegative}
+ 若 \(f\) 是取值于 \([0,1]\) 的乘法函数，则 \(M(f)\) 总是存在，等于按素数从小到大相乘的 \(\prod_p A_p(f)\)。其值严格为正当且仅当 \(\sum_p(1-f(p))/p<\infty\)。
+\end{theorem}
+\begin{proof}
+ 若素数和收敛，由\cref{n2:prop:mean-near-one}得乘积公式。因为 \(A_p(f)\ge1-1/p>0\)，且上面已证 \(\sum_p|1-A_p(f)|<\infty\)（逐项以 \(\sum_{j\ge1}|h(p^j)|/p^j\) 控制），故此乘积为正。确切地说，对充分大的 \(p\)，\(|\log A_p(f)|\le2|1-A_p(f)|\)，有限个初始因子也都为正。
+
+ 现在设素数和发散。给定 \(y\ge2\)，只保留 \(p\le y\) 的原局部数据，并在 \(p>y\) 的全部素数幂上取值 \(1\)，所得乘法函数记作 \(f_y\)。逐素数比较有 \(0\le f(n)\le f_y(n)\)。由前一命题，\(M(f_y)=\prod_{p\le y}A_p(f)\)。对每个 \(p\)，
+ \[
+    1-A_p(f)=(1-p^{-1})\sum_{j\ge1}\frac{1-f(p^j)}{p^j}
+            \ge\frac{1-f(p)}{2p}.
+ \]
+ 因而 \(\prod_{p\le y}A_p(f)\le\exp(-\tfrac12\sum_{p\le y}(1-f(p))/p)\to0\)。先对 \(f\) 的平均取上极限，再令 \(y\to\infty\)，得到 \(M(f)=0\) 及所需乘积公式。
+\end{proof}
+
+\begin{example}\label{n2:exm:mean-no-prime-in-class}
+ 若 \(n\) 没有模 \(4\) 余 \(3\) 的素因子，令 \(f(n)=1\)，否则令 \(f(n)=0\)。这是一个非负乘法函数。只要 \(\sum_{p\equiv3\bmod4}1/p\) 发散，就有 \(M(f)=0\)。为验证发散，由\cref{n2:thm:pnt-ap-fixed}知，对充分大的 \(j\)，在 \((2^j,2^{j+1}]\) 中该类素数有 \(\gg2^j/j\) 个；每个倒数至少为 \(2^{-j-1}\)。按 \(j\) 求和便得发散。因此避免这一整类素因子的正整数虽有无穷多个（例如 \(2\) 的幂），却只占零密度。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1743 行。
+\subsection{实频率扭转的均值}
+\label{n2:subsec:1101:04}
+
+对复值函数，即使每项的绝对值都是 \(1\)，平均也可能不断改变相位。给 \(a(n)\) 乘上 \(n^{it}=\exp(it\log n)\)（\(t\) 为实数），相应的 Dirichlet 级数就把 \(s\) 换成 \(s-it\)。下面用部分求和直接算出这项改动给部分和带来的相位。
+
+\begin{proposition}\label{n2:prop:mean-archimedean-twist}
+ 设复值算术函数 \(a\) 的均值存在，记 \(m=M(a)\)。对每个固定的 \(t\in\mathbb R\)，有
+ \[
+   \frac1x\sum_{n\le x}a(n)n^{it}=\frac{m x^{it}}{1+it}+o_t(1).
+ \]
+ 当 \(a=\mathbf1\)、\(x\ge2\) 时，部分和与 \(x^{1+it}/(1+it)\) 之差为 \(O(1+|t|\log x)\)，隐常数为绝对常数。
+\end{proposition}
+\begin{proof}
+ 记 \(S(u)=\sum_{n\le u}a(n)=mu+R(u)\)，其中 \(R(u)=o(u)\)。用\cref{n2:prop:abel-summation}和 \((u^{it})'=it u^{it-1}\) 得
+ \[
+ \sum_{n\le x}a(n)n^{it}
+    =S(x)x^{it}-it\int_1^x S(u)u^{it-1}\,\mathrm du .
+ \]
+ 代入线性项 \(mu\)，其贡献为 \(m(x^{1+it}+it)/(1+it)\)。剩余两项的绝对值之和至多为 \(|R(x)|+|t|\int_1^x|R(u)|\,\mathrm du/u\)。给定 \(\varepsilon>0\)，从某个 \(U\) 起 \(|R(u)|\le\varepsilon u\)，故积分在 \([U,x]\) 的部分至多为 \(\varepsilon x\)，而 \([1,U]\) 上为固定常数。除以 \(x\) 得到第一式。当 \(a=\mathbf1\) 时 \(|R(u)|=|\lfloor u\rfloor-u|\le1\)，直接代入即可得到第二个估计。
+\end{proof}
+
+若 \(t\ne0\) 且 \(m\ne0\)，令 \(x\) 分别沿 \(e^{2\pi k/|t|}\) 和 \(e^{(2k+1)\pi/|t|}\) 趋于无穷，主项取互为相反数的两个非零值。因此扭转后的函数没有算术均值，而其平均的绝对值趋于 \(|m|/\sqrt{1+t^2}\)。问题随之变成：当一个乘法函数的部分和很大时，应当怎样从素数上的数据找出与它接近的频率？\secref{n2:sec:1103}将用加权距离回答这个问题。

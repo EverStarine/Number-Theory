@@ -1,0 +1,111 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 11.1 赋值延拓与扩张次数
+% 纲要位置：数论计划纲要.md，第 585 行。
+
+\section{赋值延拓与扩张次数}
+\label{n1:sec:1101}
+
+在 \(\mathbb Q_3\) 中，一个非零数的赋值总是整数，而整元模 \(3\) 只有三个剩余类。添入新的元素以后，赋值可能出现分数，剩余域也可能增大。下面比较两个次数相同的扩张，看看这两种变化怎样分别发生。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q_3\) 中添入 \(i=\sqrt{-1}\) 或 \(\pi=\sqrt3\)，都得到二次扩张。第一个扩张中，\(i\) 的约化满足在 \(\mathbb F_3\) 上不可约的 \(X^2+1\)，所以剩余域中出现了原先没有的元素。第二个扩张中，若保留 \(v(3)=1\)，由 \(\pi^2=3\) 就得到 \(v(\pi)=1/2\)，这是原来取不到的赋值。要比较这两种变化，先要证明底域的绝对值确实能延拓到扩张域，而且只有一种延拓。
+
+% 纲要位置：数论计划纲要.md，第 587 行。
+\subsection{完备域绝对值的唯一延拓}
+\label{n1:subsec:1101:01}
+
+\subsecref{n1:subsec:1002:03}曾在 \(\mathbb Q_p\) 的有限扩张上用域范数构造绝对值。那一证明用单位球的紧性来比较坐标大小与域范数。对一般的完备非 Archimedes 赋值域，单位球未必紧。这里先构造 \(L\) 的一个赋值环来得到延拓，再利用底域的完备性比较两个延拓。
+
+\begin{lemma}\label{n1:lem:extension-valuation-ring}
+	设 \(K\) 带非 Archimedes 绝对值 \(A\)，\(L/K\) 为有限扩张。则 \(A\) 至少有一个到 \(L\) 的非 Archimedes 绝对值延拓。
+\end{lemma}
+\begin{proof}
+	令 \(R=\{a\in K:A(a)\le1\}\)，其极大理想为 \(\mathfrak m=\{a:A(a)<1\}\)。我们的目标是找到 \(L\) 中的一个局部子环 \(B\)，使 \(B\cap K=R\)，且对每个 \(z\in L^\times\)，\(z,z^{-1}\) 中至少有一个在 \(B\) 中。先考虑包含 \(R\) 的局部子环，要求其极大理想与 \(R\) 的交为 \(\mathfrak m\)，以便原来在 \(\mathfrak m\) 中的元素在扩环后仍不可逆。这样的环至少有 \(R\) 自身。规定 \((B_1,\mathfrak n_1)\le(B_2,\mathfrak n_2)\) 当且仅当 \(B_1\subseteq B_2\) 且 \(\mathfrak n_2\cap B_1=\mathfrak n_1\)。链的并仍是局部环，极大理想是各极大理想的并，因为不在并理想中的元素在它出现的环中已有逆。因此由极大原理存在极大的一对 \((B,\mathfrak n)\)。若 \(a\in K^\times\setminus R\)，则 \(a^{-1}\in\mathfrak m\subseteq\mathfrak n\)，它在 \(B\) 中不可逆，故 \(a\notin B\)。这说明 \(B\cap K=R\)。
+
+	现取 \(z\in L^\times\) 且 \(z\notin B\)，来证 \(z^{-1}\in B\)。假如 \(\mathfrak n B[z]\) 是真理想，取包含它的极大理想并局部化。这个极大理想与 \(B\) 的交仍是 \(\mathfrak n\)，因为 \(B\setminus\mathfrak n\) 中的元素在 \(B\) 里已经有逆。于是局部化会给出严格大于 \(B\) 的一对，违反极大性。因此 \(\mathfrak n B[z]=B[z]\)，可写 \(1=a_0+a_1z+\cdots+a_mz^m\)，其中 \(a_i\in\mathfrak n,\ m\ge1\)。乘以 \(z^{-m}\) 并除以单位 \(1-a_0\)，可知 \(z^{-1}\) 在 \(B\) 上整。
+
+	于是 \(D=B[z^{-1}]\) 是非零有限生成 \(B\)-模。由\cref{n1:lem:nakayama-local}，\(\mathfrak nD\ne D\)。取 \(D\) 中包含 \(\mathfrak nD\) 的极大理想，再局部化，其极大理想同样在 \(B\) 上收缩为 \(\mathfrak n\)。由 \(B\) 的极大性，所得环只能等于 \(B\)，故 \(z^{-1}\in B\)。
+
+	在群 \(\Gamma=L^\times/B^\times\) 中用加法记群运算，记 \(w(x)\) 为 \(x\) 的类。规定 \(w(x)\ge w(y)\) 当且仅当 \(x/y\in B\)。更换代表元只会使 \(x/y\) 乘上一个单位，且 \(x/y,y/x\) 同在 \(B\) 中恰好意味着 \(w(x)=w(y)\)。由上段的结论，这就给出了全序。当 \(x+y\ne0\) 时，可交换 \(x,y\) 使 \(w(x)\ge w(y)\)，从 \((x+y)/y=1+x/y\) 得 \(w(x+y)\ge\min\{w(x),w(y)\}\)。严格大于零的值对应 \(\mathfrak n\) 中的非零元。因为 \(B\cap K=R\)，在 \(K^\times\) 的像上，\(w(a)\mapsto-\log A(a)\) 是保序嵌入。
+
+	任取 \(x\in L^\times\)，取 \(a_i\in K\) 给出的一个非零关系 \(\sum a_i x^i=0\)，略去零项。各项的赋值 \(w(a_i)+iw(x)\) 中，最小值必须至少出现两次，否则除以唯一最小项，就会有 \(1\in\mathfrak n\)。于是存在 \(i<j\) 使 \((j-i)w(x)=w(a_i/a_j)\)。因此 \(\Gamma\) 的每一元都有正整数倍落在底域值群 \(w(K^\times)\) 中。
+
+	给定 \(\gamma\in\Gamma\)，选 \(m\ge1\) 和 \(a\in K^\times\) 使 \(m\gamma=w(a)\)，置 \(\lambda(\gamma)=-\log A(a)/m\)。取两个可能倍数的公倍数，可见定义一致。对 \(\gamma,\eta\in\Gamma\)，取同一个正整数 \(N\)，使 \(N\gamma,N\eta\) 都落在底域值群中。底域上的实值相加或比较大小后再除以 \(N\)，便得到 \(\lambda\) 的可加性和保序性。现在置 \(A_L(x)=\exp(-\lambda(w(x)))\)（\(x\ne0\)），另置 \(A_L(0)=0\)，即得所求延拓。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:complete-valued-extension}
+	设 \(K\) 对其非 Archimedes 绝对值 \(\lvert\,\cdot\,\rvert_K\) 完备，\(L/K\) 是 \(n\) 次有限扩张。则底域绝对值到 \(L\) 的延拓唯一，\(L\) 对它完备，并且
+	\[
+		\lvert x\rvert_L=\lvert\operatorname N_{L/K}(x)\rvert_K^{1/n}
+		\qquad(x\in L).
+	\]
+\end{theorem}
+\begin{proof}
+	取引理给出的一个延拓。先证明有限维空间上的范数比较。设 \(b_1,\ldots,b_d\) 是完备域 \(K\) 上的向量空间 \(V\) 的基，\(P\) 是满足强三角不等式以及 \(P(ax)=|a|_KP(x)\) 的范数。在 \(x=\sum c_i b_i\) 上，它受坐标最大范数 \(\max_i|c_i|_K\) 的常数倍控制，因为 \(P(x)\le(\max_i |c_i|_K)(\max_i P(b_i))\)。
+
+	反向按维数归纳。一维时是等式 \(P(c_1b_1)=|c_1|_K P(b_1)\)。若 \(W\) 由前 \(d-1\) 个向量张成，归纳假设使 \(W\) 对 \(P\) 完备，因此 \(W\) 在 \(V\) 中闭。由于 \(b_d\notin W\)，它与 \(W\) 的距离 \(\delta=\inf_{u\in W}P(b_d-u)\) 为正。若 \(x=u+cb_d\) 且 \(c\ne0\)，将 \(x\) 除以 \(c\) 就得 \(P(x)\ge |c|_K\delta\)，此式在 \(c=0\) 时也成立。再由 \(P(u)\le\max\{P(x),|c|_KP(b_d)\}\) 控制 \(u\) 的范数。结合归纳假设，所有坐标绝对值都由 \(P(x)\) 的一个常数倍控制。于是对 \(P\) 的 Cauchy 列，逐坐标取极限即可，\(V\) 对 \(P\) 完备。
+
+	任一延拓绝对值都是非 Archimedes 的，因为整数绝对值至多为 \(1\)，对 \((x+y)^m\) 施行\cref{n1:thm:ostrowski-rational}证明开头的二项式估计即可。故两个延拓 \(P,Q\) 都与 \(L\) 的同一坐标范数可比较，特别有 \(P(x)\le C Q(x)\)。对 \(x^m\) 使用此式并取 \(m\) 次根，令 \(m\to\infty\)，得 \(P(x)\le Q(x)\)。交换两者即得唯一性，上段也给出了完备性。
+
+	在含 \(L\) 和 \(x\) 的全部共轭元的有限扩张中取延拓绝对值。由唯一性，任一 \(K\)-嵌入都保持 \(K(x)\) 上的绝对值。由\eqref{n1:eq:multiplication-charpoly}，乘以 \(x\) 的特征多项式是其最小多项式的 \([L:K(x)]\) 次幂。因此 \(n\) 个特征根按重数计都具有绝对值 \(|x|_L\)，乘积是 \(\operatorname N_{L/K}(x)\)。这也涵盖最小多项式有重根的情形。
+\end{proof}
+
+对离散赋值和有限可分扩张，上述结论也见\cite[定理~7.38、注~7.39]{Milne-ANT}。特别地，两个有限扩张放入同一代数闭包比较时，可以在各有限子扩张上采用相容的绝对值。此处完备性的断言针对每一个有限扩张。
+
+% 纲要位置：数论计划纲要.md，第 588 行。
+\subsection{整闭包的完备性}
+\label{n1:subsec:1101:02}
+
+对上述完备域扩张，记 \(\mathcal O_K,\mathcal O_L\) 为两边的赋值环。若 \(x\) 满足系数在 \(\mathcal O_K\) 中的首一方程，则 \(\lvert x\rvert_L\le1\)，否则首项的绝对值严格大于其他各项。反过来，若 \(\lvert x\rvert_L\le1\)，则各共轭元也都在单位球内。其最小多项式的系数是这些根（计重数）的带符号初等对称式，故均在 \(\mathcal O_K\) 中。这就证明 \(\mathcal O_L\) 是 \(\mathcal O_K\) 在 \(L\) 中的整闭包。又因它是完备域 \(L\) 中的闭球，故对延拓的度量完备。
+
+\ProseParagraphBreak
+
+记 \(n=[L:K]\)。设底域赋值离散，规范化为 \(v_K(\pi_K)=1\)。用与底域相同的尺度衡量 \(x\in L^\times\)，由延拓公式得到
+\[
+	w(x)=\frac{\log|x|_L}{\log|\pi_K|_K}
+	    =\frac1n v_K\bigl(\operatorname N_{L/K}(x)\bigr).
+\]
+因为 \(w\) 在 \(K\) 上就是 \(v_K\)，其值群包含 \(\mathbb Z\)。由刚得到的范数公式，它又含于 \(\tfrac1n\mathbb Z\)。所以值群是 \(\tfrac1e\mathbb Z\)，其中 \(e\) 为 \(n\) 的一个正因子。若要在 \(L\) 中使用整数值，令 \(v_L=ew\)。此时可取 \(\pi_L\) 使 \(v_L(\pi_L)=1\)。对非零整元 \(x\)，令 \(j=v_L(x)\)，则 \(x/\pi_L^j\) 的赋值为零，是单位。因此整闭包是完备离散赋值环，极大理想为 \(\mathfrak m_L=\pi_L\mathcal O_L\)。
+
+% 纲要位置：数论计划纲要.md，第 589 行。
+\subsection{剩余次数与分歧指数}
+\label{n1:subsec:1101:03}
+
+对完备离散赋值域的有限扩张 \(L/K\)，记两边的剩余域为 \(k_L,k_K\)。沿用\subsecref{n1:subsec:0505:02}中素理想的记号，\(e=v_L(\pi_K)\) 称为这里的分歧指数，\(f=[k_L:k_K]\) 称为剩余次数。底域非零元素的规范化赋值与底域极大理想的延拓分别满足
+\[
+	v_L(a)=e\,v_K(a)\quad(a\in K^\times),\qquad
+	\mathfrak m_K\mathcal O_L=\mathfrak m_L^e .
+\]
+
+先从 \(k_L\) 中选取在 \(k_K\) 上线性无关的元素，再把它们提升为 \(b_1,\ldots,b_s\in\mathcal O_L\)。设 \(c_i\in K\) 不全为零，记非零系数的最小赋值为 \(m\)。将 \(\sum_i c_i b_i\) 除以 \(\pi_K^m\)，则各系数都在 \(\mathcal O_K\) 中，且至少一个为单位。因为 \(b_i\) 的剩余类线性无关，取模后这个和非零。因此原来线性组合的 \(v_L\) 值恰为 \(em\)。
+
+\ProseParagraphBreak
+
+再考察 \(b_i\pi_L^j\)（\(0\le j<e\)）的线性组合，先把具有相同 \(j\) 的项相加。每组非零和的赋值模 \(e\) 恰好为 \(j\)。各组的赋值互异，所以最低的一组不可能被其他组抵消。因此这 \(es\) 个元素在 \(K\) 上线性无关，\(es\le n\)。这对每个可以选取的 \(s\) 都成立，故剩余次数 \(f\) 有限且 \(ef\le n\)。
+
+% 纲要位置：数论计划纲要.md，第 590 行。
+\subsection{完备离散赋值域的无亏损等式}
+\label{n1:subsec:1101:04}
+
+\begin{theorem}\label{n1:thm:local-fundamental-equality}
+	设 \(K\) 是完备离散赋值域，\(L/K\) 是 \(n\) 次有限扩张，\(e,f\) 分别为分歧指数、剩余次数。则 \(n=ef\)。取 \(L\) 的统一化元 \(\pi_L\)。若 \(b_1,\ldots,b_f\in\mathcal O_L\) 提升 \(k_L/k_K\) 的一组基，则
+	\[
+		b_i\pi_L^j\qquad (1\le i\le f,\ 0\le j<e)
+	\]
+	既是 \(L/K\) 的基，也是 \(\mathcal O_L\) 作为 \(\mathcal O_K\)-模的一组基。
+\end{theorem}
+\begin{proof}
+	线性无关性已由上面的赋值计算得到。为证张成性，给定 \(x\in\mathcal O_L\)，先用 \(b_i\) 配出 \(x\) 的剩余类，系数从 \(k_K\) 提升到 \(\mathcal O_K\)。将差除以 \(\pi_L\)，继续配出商的剩余类。作 \(e\) 次后就把 \(x\) 模 \(\pi_L^e\mathcal O_L=\pi_K\mathcal O_L\) 表示成所列元素的 \(\mathcal O_K\)-线性组合。用固定的一组剩余类代表作系数，每次减去这个组合并除以 \(\pi_K\)，再对商重复。作 \(h\) 轮后的误差属于 \(\pi_K^h\mathcal O_L\)。对于每一个 \(i,j\)，逐轮所得系数的和是 \(\sum_{r\ge0}a_{ij,r}\pi_K^r\)，其中 \(a_{ij,r}\in\mathcal O_K\)，由底域完备性收敛于 \(\mathcal O_K\)。取极限即得 \(x\) 的所需表示。对于任意 \(x\in L\)，总可取整数 \(k\ge0\) 使 \(\pi_K^kx\) 为整元，故同一组元素也张成 \(L\)。
+\end{proof}
+
+当 \(K\) 为局部域时，\(k_L\) 有 \(|k_K|^f\) 个元素，故 \(L\) 仍为局部域。这一次数等式称为\term[wukuisun]{无亏损}[defectless]等式。由 \(w=v_L/e\) 与范数公式，还有
+\begin{equation}\label{n1:eq:local-norm-valuation}
+	v_K\bigl(\operatorname N_{L/K}(x)\bigr)=f\,v_L(x)
+	\qquad (x\in L^\times).
+\end{equation}
+即使剩余域无限，底域的完备性和赋值的离散性也足以保证 \(n=ef\)。下面的例子保留离散赋值，却使张成性失效。
+
+\begin{example}\label{n1:exm:noncomplete-defect}
+	令 \(k=\mathbb F_p\)，在 \(k[\![T]\!]\) 中选一个对 \(k(T)\) 超越的元素 \(s\)。这样的选择存在，因为 \(k(T)\) 的代数元素在 \(k(\!(T)\!)\) 中只有可数多个，而幂级数有不可数多个。赋予 \(K=k(T,s^p)\subset L=k(T,s)\) 继承的 \(T\) 进赋值。因 \(s\) 对 \(k(T)\) 超越，\(1,s,\ldots,s^{p-1}\) 在 \(K\) 上线性无关。事实上，若有非平凡的线性关系，将系数写成 \(s^p\) 的有理函数并清分母，就得到 \(s\) 的一个多项式关系。按 \(1,s,\ldots,s^{p-1}\) 分组，来自不同组的 \(s\) 的指数模 \(p\) 不同，故该多项式非零，与超越性矛盾。又 \(s^p\in K\)，故 \([L:K]=p\)。每个 \(x\in L\) 都有 \(x^p\in K\)，延拓的赋值由 \(x^p\) 唯一决定。两域均含 \(T\) 和常数域 \(k\)，又均在 \(k(\!(T)\!)\) 内，所以值群都是 \(\mathbb Z\)，剩余域都是 \(k\)。这里 \(e=f=1\)。由于 \(s\) 是其多项式截断的极限而 \(s\notin K\)，底域确实不完备。
+\end{example}

@@ -1,0 +1,163 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 第18章　Dedekind \(\zeta\) 函数与射线特征的 \(L\) 函数
+% 纲要位置：数论计划纲要.md，第 886 行。
+% 纲要内容开始
+% > 一般 Chebotarev 不是本章的前提；整体互反所需的定性解析输入在此独立建立。第18.4节为分圆算术的选读深化，不是一般互反的先修。
+% 纲要内容结束
+
+\chapter[Dedekind \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数与射线特征的 \texorpdfstring{\(L\)}{\detokenize{L}} 函数]{Dedekind \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数\\与射线特征的 \texorpdfstring{\(L\)}{\detokenize{L}} 函数}
+\label{n1:ch:18}
+\BookChapterNumber{n1:ch:18}
+
+\begin{chapterabstract}
+	同一个数域中，不同理想类所含的小范数整理想的数目可以相差很大。当范数上界趋于无穷时，各类的计数却有相同的线性主项。本章从单位对数格的基本域算出这个主项，由此求得 Dedekind \(\zeta\) 函数在 \(1\) 处的留数。再按射线类分组，证明非平凡射线特征的 \(L\) 函数在 \(1\) 处非零。借助 Euler 乘积，可以求出有限 Galois 扩张中完全分裂素理想的 Dirichlet 密度，并给出整体互反律所需的范数指数上界。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 把一个理想类中的计数化为格点计数，逐项说明类数、调节子、单位根数和判别式如何进入留数。
+		\item 由二次域的素数分解求出 \(\zeta\) 函数的因子，并用类数公式验算二次 \(L\) 值。
+		\item 利用射线类的部分 \(\zeta\) 函数和非负系数级数，分别对实值和非实值的非平凡射线特征证明 \(L(1,\chi)\ne0\)。
+		\item 求完全分裂素理想的 Dirichlet 密度，再用射线类的密度约束 idèle 类范数像的指数。
+	\end{itemize}
+\end{learninggoals}
+
+要数一个数域中范数不超过 \(X\) 的非零整理想，可以先按理想类分组。主类中的每个非零整理想都能写作 \((\alpha)\)，其中 \(\alpha\) 是非零整元。它的绝对范数 \(|\operatorname N_{K/\mathbb Q}\alpha|\) 就是理想范数。要避免重复计数，就把相差一个单位因子的生成元只算一次。其他类里的理想怎样计数？在 \(\mathbb Q(\sqrt{-5})\) 中，整数环是 \(\mathbb Z[\sqrt{-5}]\)，类数为 \(2\)（\cref{n1:exm:class-number-minus-twenty}）。有些分裂素数上方的两个素理想都是主理想，有些分裂素数上方的两个素理想却都落在非主类。
+
+\ProseParagraphBreak
+
+例如取 \(3\) 和 \(29\)。因为 \(-5\equiv1\pmod3\)，\(3\) 分裂。元素 \(3+2\sqrt{-5}\) 的范数是 \(3^2+5\cdot2^2=29\)，于是 \(3^2\equiv-5\cdot2^2\pmod{29}\)，可知 \(X^2+5\) 模 \(29\) 的两个根为 \(\pm3/2\)，因此 \(29\) 分裂。上面的元素与它的共轭元分别生成两个范数为 \(29\) 的素理想。如果 \(3\) 上方的一个素理想也是主理想，那么其生成元 \(x+y\sqrt{-5}\) 必须满足 \(x^2+5y^2=3\)，其中 \(x,y\in\mathbb Z\)。这个等式要求 \(y=0\)，继而要求 \(x^2=3\)，所以两个范数为 \(3\) 的理想都在非主类。
+
+\ProseParagraphBreak
+
+统一处理两类理想的办法，是在目标类的逆类中先固定一个非零整理想，再把待数的每个理想乘以它。所得乘积是主理想，其生成元落在一个固定理想格中。在虚二次域中，可直接用范数上界画出一个有界区域，并除以有限个单位带来的重数。在单位秩为正的数域中，同样的范数上界允许某些嵌入值很大而另一些很小。用单位定理调整各嵌入值的比例，才能把计数限制到有界区域内。
+
+\ProseParagraphBreak
+
+按理想类计算整理想的个数，可以求出 \(\zeta_K\) 在 \(1\) 处的留数。若要进一步限制素理想落在哪个射线类，就给各类加上不同的特征权，并用相应 \(L\) 函数的 Euler 乘积读取素理想的贡献。这样得到的密度将用来估计\chapref{n1:ch:17}中 idèle 类范数像的指数。\secref{n1:sec:1804}是将类数公式用于分圆域的选读节。读整体互反律所需内容时，可从\secref{n1:sec:1803}直接接读\secref{n1:sec:1805}。
+
+\input{Part05/Chapter18/Section1801}
+\input{Part05/Chapter18/Section1802}
+\input{Part05/Chapter18/Section1803}
+\input{Part05/Chapter18/Section1804}
+\input{Part05/Chapter18/Section1805}
+\input{Part05/Chapter18/Section1806}
+
+\begin{chaptersummary}
+	要数一个理想类中范数不超过 \(X\) 的非零整理想，先把它们乘以逆类中的固定整理想，再为得到的主理想选取生成元。将生成元的对数坐标按单位对数格平移，可以把计数限制在一个有界区域内。区域体积同理想格的余体积作比时，代表理想的范数约去，留下每一类共有的主项。因此在章首的 \(\mathbb Q(\sqrt{-5})\) 中，主类与非主类的整理想数都有主项 \(\pi X/(2\sqrt5)\)。将各类的主项系数相加，就得到 Dedekind \(\zeta\) 函数在 \(1\) 处的留数。在二次域的情形，分解 Euler 因子可知，这一留数等于相应二次特征在 \(1\) 处的 \(L\) 值。
+
+	\ProseParagraphBreak
+
+	按射线类分组，各部分 \(\zeta\) 函数在 \(1\) 处仍有相同的留数。用非平凡特征加权后，极点抵消。若非实值特征的 \(L\) 函数在 \(1\) 处为零，共轭因子也为零，与全部特征的 \(L\) 函数乘积在实轴 \(s>1\) 上至少为 \(1\) 矛盾。对实值特征，平方理想的贡献和 Landau 引理排除了这个零点。由此各非平凡特征的 Euler 对数在 \(s\downarrow1\) 时有界，特征正交关系便给出每个射线类中素理想的 Dirichlet 密度。
+
+	\ProseParagraphBreak
+
+	设 \(L/K\) 是 \(n\) 次数域扩张。将 \(\log\zeta_L\) 中素理想的贡献按相对剩余次数分组，次数大于一的项之和在 \(s\downarrow1\) 时有界。在底域的无分歧处，只要上方有一个剩余次数为一的素理想，该处的统一化元 idèle 就是范数。这样的素理想在每处至多有 \(n\) 个。将它们的加权和与范数商中单位类的素理想密度比较，便得 \([C_K:N_{L/K}C_L]\le n\)。\hyperref[n1:ch:19]{下一章}将把这个解析上界同循环扩张的代数下界合在一起。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:gaussian-norm-coefficients}
+	对正整数 \(n\)，设 \(a(n)\) 是 \(\mathbb Z[i]\) 中范数为 \(n\) 的整理想个数。求 \(a(4500)\) 和 \(a(1500)\)，并给出 \(a(n)\) 的一般公式。
+\end{exercise}
+\begin{solution}
+	每个奇素数 \(p\equiv1\bmod4\) 分成两个不同素理想，若 \(p^e\Vert n\)，两个指数之和为 \(e\)，共有 \(e+1\) 种选择。若 \(p\equiv3\bmod4\)，上方唯一的素理想范数为 \(p^2\)，故 \(e\) 必须为偶数，一旦为偶数就只有一种选择。因为 \((2)=\mathfrak p_2^2\)，其中 \(\mathfrak p_2=(1+i)\) 的范数为 \(2\)，\(2\) 的任意指数都恰给一种选择。不同素数的选择独立。因此若有 \(p\equiv3\bmod4\) 的指数为奇数，则 \(a(n)=0\)；否则 \(a(n)=\prod_{p^e\Vert n,\ p\equiv1\bmod4}(e+1)\)。由 \(4500=2^2\cdot3^2\cdot5^3\) 与 \(1500=2^2\cdot3\cdot5^3\)，所求值分别为 \(4\) 和 \(0\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:secondary-counting-pole}
+	设 \(0\le\theta<\alpha<1\)，且 \(A(x)=\sum_{k\le x}a_k=cx+dx^\alpha+O(x^\theta)\)，相应的 Dirichlet 级数在 \(\operatorname{Re}s>1\) 绝对收敛。求其次主项在 \(s=\alpha\) 处贡献的留数。用 \(a_k=1+\mathbf1_{\{k\text{ 为平方数}\}}\) 核验。
+\end{exercise}
+\begin{solution}
+	由式~\eqref{n1:eq:dirichlet-partial-summation}，前两项分别给出 \(cs/(s-1)\) 和 \(ds/(s-\alpha)\)。误差积分在 \(\operatorname{Re}s>\theta\) 全纯，故在 \(\alpha\) 处的留数为 \(\alpha d\)。例中 \(A(x)=\lfloor x\rfloor+\lfloor\sqrt x\rfloor=x+\sqrt x+O(1)\)。相应级数是 \(\zeta(s)+\zeta(2s)\)，而 \(2s-1=2(s-1/2)\)，故其在 \(1/2\) 处的留数确为 \(1/2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:minus-six-two-ideal-counts}
+	设 \(K=\mathbb Q(\sqrt{-6})\)。证明 \(K\) 的类数为 \(2\)，并分别用 \(u^2+6v^2\) 和 \(2u^2+3v^2\) 的格点表示，求出两个理想类中范数不超过 \(X\) 的整理想数的主项。
+\end{exercise}
+\begin{solution}
+	\(\mathcal O_K=\mathbb Z[\sqrt{-6}]\)，判别式为 \(-24\)。Minkowski 界为 \(2\sqrt{24}/\pi<4\)，故各类有范数为 \(1,2\) 或 \(3\) 的代表。\(2,3\) 均分歧，分别记上方唯一的素理想为 \(\mathfrak p_2,\mathfrak p_3\)。由于 \(\mathcal O_K/(2,\sqrt{-6})\simeq\mathbb F_2\)，有 \(\mathfrak p_2=(2,\sqrt{-6})\)。由分歧可得 \((2)=\mathfrak p_2^2\) 和 \((\sqrt{-6})=\mathfrak p_2\mathfrak p_3\)，后式可由平方等于 \((6)\) 和理想唯一分解得到。因此 \(\mathfrak p_2,\mathfrak p_3\) 属于同一个阶至多为 \(2\) 的类。范数方程 \(u^2+6v^2=2\) 无整数解，故此类非主，类数为 \(2\)。
+
+	主类中的非零整理想由 \(u+v\sqrt{-6}\) 生成，其中 \(u,v\in\mathbb Z\) 不全为零。单位方程 \(u^2+6v^2=1\) 只给出 \(\pm1\)，故每个非零主理想有两个生成元。对另一个类，以 \(\mathfrak p_2\) 代表逆类，将理想写成 \((2u+v\sqrt{-6})\mathfrak p_2^{-1}\)，范数为 \((4u^2+6v^2)/2=2u^2+3v^2\)，且仍只有符号造成二重计数。两个椭圆在范数上界为 \(X\) 时的面积都是 \(\pi X/\sqrt6\)。由\cref{n1:lem:lipschitz-lattice-count}扣除原点、按两重计数相除，两个答案均为 \(\pi X/(2\sqrt6)+O(\sqrt X)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-regulator-weights}
+	数域 \(K\) 有一个实位置和一个复位置。设其单位群模单位根由 \(\varepsilon\) 生成，在实嵌入下 \(|\varepsilon|=u>1\)。给出调节子与 \(\zeta_K\) 的留数。若在复坐标中用通常复绝对值并直接删去实坐标，会错失哪个因子？改用 \(\varepsilon^3\) 时会怎样？
+\end{exercise}
+\begin{solution}
+	因为有实嵌入，单位根只有 \(\pm1\)。单位的范数绝对值是 \(1\)，故复嵌入的绝对值为 \(u^{-1/2}\)。加权对数列为 \((\log u,-\log u)\)，删除任一行后所得行列式的绝对值都是 \(R_K=\log u\)。类数公式给出留数 \(2\pi h_K\log u/\sqrt{|d_K|}\)。若删去实坐标而忘记将复对数乘 \(2\)，会误得 \(R_K/2\)。换成 \(\varepsilon^3\) 得到 \(3R_K\)，这是指数为 \(3\) 的子格的调节子；用 \(\{\pm1\}\langle\varepsilon^3\rangle\) 的基本域时，原来的每个全单位轨道分成三个新轨道，在计数区域内共有 \(3w_K\) 个代表。因此需除以 \(3w_K\)，正好抵消体积中增加的因子 \(3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:quadratic-l-eight}
+	令 \(\chi_8\) 为判别式 \(8\) 的二次特征。计算 \(L(1,\chi_8)\)，并证明计算中使用的实二次单位确为基本单位。
+\end{exercise}
+\begin{solution}
+	\(K=\mathbb Q(\sqrt2)\) 的判别式为 \(8\)，Minkowski 界 \(\sqrt8/2<2\)，故 \(h_K=1\)。令 \(\varepsilon=1+\sqrt2\)，其范数为 \(-1\)。由 \(\mathcal O_K=\mathbb Z[\sqrt2]\) 可知整元的两个系数均为整数。以下的正负都按 \(\sqrt2>0\) 的实嵌入判断。若正单位 \(u=a+b\sqrt2\) 满足 \(1<u<\varepsilon\)，记其共轭为 \(u'=\pm1/u\)。因为 \(t+t^{-1}\) 在 \(t>1\) 时严格递增，故 \(0<2\sqrt2\,b=u-u'\le u+u^{-1}<\varepsilon+\varepsilon^{-1}=2\sqrt2\)，与 \(b\) 为整数矛盾。因此 \(\varepsilon\) 是大于 \(1\) 的最小单位。对任意正单位，除以 \(\varepsilon\) 的适当整数次幂可将其移入 \([1,\varepsilon)\)，所以 \(\varepsilon\) 生成正单位群。由\cref{n1:cor:quadratic-class-number-formula}，\(L(1,\chi_8)=2\log(1+\sqrt2)/\sqrt8=\log(1+\sqrt2)/\sqrt2\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:squarefree-ideal-density}
+	称不含素理想平方因子的非零整理想为无平方理想。证明它们在全部非零整理想中按范数排序所占的比例趋于 \(1/\zeta_K(2)\)。
+\end{exercise}
+\begin{solution}
+	记 \(A(x)\) 为全体非零整理想数（范数至多 \(x\)），由\cref{n1:thm:ideal-class-counting}有 \(A(x)\sim\kappa x\)，其中 \(\kappa>0\)，且存在 \(M\) 使 \(A(x)\le Mx\) 对所有 \(x>0\) 成立。用 \(\mu(\mathfrak b)\) 表示理想上的 Möbius 函数，它在单位理想上取 \(1\)，在 \(r\) 个不同素理想的积上取 \((-1)^r\)，在含平方因子时取零。在和 \(\sum_{\mathfrak b^2\mid\mathfrak a}\mu(\mathfrak b)\) 中，每个满足 \(\mathfrak p^2\mid\mathfrak a\) 的素理想可选或不选，贡献因子 \(1-1=0\)。若没有这样的素理想，和中就只剩单位理想一项。因此这个和正是无平方理想的示性函数。
+
+	对范数不超过 \(X\) 的非零整理想求和。固定 \(\mathfrak b\) 后，把被 \(\mathfrak b^2\) 整除的理想写成 \(\mathfrak b^2\mathfrak c\)，只需数满足 \(\mathrm N\mathfrak c\le X/(\mathrm N\mathfrak b)^2\) 的非零整理想 \(\mathfrak c\)。于是范数不超过 \(X\) 的无平方理想的个数为
+	\[
+		\sum_{\mathfrak b}\mu(\mathfrak b) A\bigl(X/(\mathrm N\mathfrak b)^2\bigr).
+	\]
+	将上式除以 \(X\)，各项的绝对值不超过 \(M/(\mathrm N\mathfrak b)^2\)。这些上界的和为 \(M\zeta_K(2)<\infty\)，故可逐项取极限，得到
+	\[
+		\kappa\sum_{\mathfrak b}\frac{\mu(\mathfrak b)}{(\mathrm N\mathfrak b)^2}
+		=\frac{\kappa}{\zeta_K(2)}.
+	\]
+	又 \(A(X)/X\to\kappa\)，两式相除，得到无平方理想所占的比例趋于 \(1/\zeta_K(2)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:imprimitive-ray-three}
+	将模 \(4\infty\) 的非平凡有理射线特征 \(\chi\) 拉回到模 \(12\infty\)。求放大模后 \(L\) 函数在 \(1\) 的值，以及同一模的平凡特征 \(L\) 函数在 \(1\) 的留数。
+\end{exercise}
+\begin{solution}
+	对奇数，\(\chi(a)=(-1)^{(a-1)/2}\)。放大模后还要删去 \(3\) 的 Euler 因子。因为 \(\chi(3)=-1\)，新函数为 \((1+3^{-s})L(s,\chi)\)。由\cref{n1:exm:quadratic-l-one-gaussian}，\(L(1,\chi)=\pi/4\)，故新值为 \(\pi/3\)。平凡特征给出 \((1-2^{-s})(1-3^{-s})\zeta(s)\)，在 \(1\) 的留数为 \((1-1/2)(1-1/3)=1/3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:represented-prime-density-six}
+	设 \(u,v\) 取遍整数。求可写成 \(u^2+6v^2\) 的有理素数的 Dirichlet 密度。再求可写成 \(2u^2+3v^2\) 的有理素数的密度。
+\end{exercise}
+\begin{solution}
+	用\cref{n1:ex:minus-six-two-ideal-counts}的两个类。由\cref{n1:prop:ray-coset-prime-density}取模 \(1\)，在 \(K=\mathbb Q(\sqrt{-6})\) 中每个类的素理想密度为 \(1/2\)。删去 \(2,3\) 上方的素理想，并删去剩余次数为 \(2\) 的素理想：后者的加权和由 \(\sum_p p^{-2}\) 控制。这些删项对密度均无影响。
+
+	任一余下的素理想下方的有理素数 \(p\) 都分裂成两个范数为 \(p\) 的素理想，它们的类互逆。由于类群的阶为 \(2\)，二者在同一类中。按上述两类的参数化，这两个素理想在主类时，\(p\) 由第一式表示，在非主类时则由第二式表示。反过来，两种表示各自给出相应类中的素理想。每个这样的 \(p\) 对所在类的素理想和贡献两次，故两组有理素数的密度都是 \(1/4\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-factorization-densities}
+	令 \(E=\mathbb Q(\sqrt[3]{2})\)。对 \(p\nmid6\)，求 \(X^3-2\) 模 \(p\) 的因子次数分别为 \((1,1,1),(1,2),(3)\) 的有理素数的 Dirichlet 密度。
+\end{exercise}
+\begin{solution}
+	该多项式在 \(2\) 处为 Eisenstein 多项式，判别式为 \(-108\)。其分裂域 \(M=\mathbb Q(\sqrt[3]{2},\zeta_3)\) 的次数是 \(6\)，因为实三次域中没有 \(\zeta_3\)。对 \(p\nmid6\)，约化多项式在 \(\overline{\mathbb F}_p\) 中有三个互异的根，且 \(p\) 不整除幂基的指数（该指数的平方整除多项式判别式）。因此在 \(E\) 中的剩余次数等于模 \(p\) 的因子次数。在 \(M\) 中选定一个位于 \(p\) 上方的素理想，任一惯性元素固定三个根的约化；因约化互异，它逐个固定三个根，故 \(p\) 在 \(M\) 中也无分歧。Frobenius 置换三个根，它固定三个根的约化当且仅当它们均在 \(\mathbb F_p\) 中；根约化两两不同，且根生成 \(M\)，故这也恰是完全分裂于 \(M\) 的情形。由\cref{n1:thm:completely-split-prime-density}，第一类密度为 \(1/6\)。
+
+	在 \(E\) 中，三种类型对 \(a_1(p)\) 的贡献依次为 \(3,1,0\)。将\cref{n1:lem:degree-one-prime-moment}中的加权和减去第一类的三倍后，归一化并取极限，即得第二类密度 \(1-3/6=1/2\)。第三类是前两类的余集（相差有限个素数），故密度为 \(1/3\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:cubic-idelic-norm-surjective}
+	证明 \(E=\mathbb Q(\sqrt[3]{2})\) 的 idèle 类范数 \(C_E\to C_{\mathbb Q}\) 满射。
+\end{exercise}
+\begin{solution}
+	设 \(h=[C_{\mathbb Q}:N_{E/\mathbb Q}C_E]\)。由\cref{n1:thm:analytic-idele-norm-upper-bound}的证明，这个商是一个有限射线类商，且对模外无分歧素数 \(p\)，只要 \(E\) 中有一个位于 \(p\) 上方、剩余次数为 \(1\) 的素理想，\(p\) 的像就属于这个商的单位类。由\cref{n1:ex:cubic-factorization-densities}，这样的素数集密度为 \(1/6+1/2=2/3\)。由\cref{n1:prop:ray-coset-prime-density}，单位类的密度为 \(1/h\)，故 \(1/h\ge2/3\)。正整数 \(h\) 只能是 \(1\)，这就是满射性。
+\end{solution}
+
+\begin{optionalexercise}\label{n1:ex:relative-seven-bernoulli}
+	不查类数表，用广义 Bernoulli 数计算 \(\mathbb Q(\zeta_7)\) 的相对类数。
+\end{optionalexercise}
+\begin{solution}
+	令 \(z=e^{2\pi i/6}\)，取特征 \(\chi(3)=z\)。\(3\) 的 \(0\) 至 \(5\) 次幂模 \(7\) 依次为 \(1,3,2,6,4,5\)，故它生成模 \(7\) 的单位群。奇特征为 \(\chi,\chi^3,\bar\chi\)。对实特征 \(\chi^3\)，有 \(7B_{1,\chi^3}=1-3+2-6+4-5=-7\)。对 \(\chi\)，由 \(z^3=-1,\ z^2=z-1\) 得
+	\[
+		7B_{1,\chi}=1+3z+2z^2+6z^3+4z^4+5z^5=-2-4z .
+	\]
+	其模平方为 \(28\)，所以 \(B_{1,\chi}B_{1,\bar\chi}=4/7\)。由\cref{n1:thm:relative-bernoulli-class-number}，\(h^-=14\cdot(4/7)/2^3=1\)。
+\end{solution}
+
+\begin{optionalexercise}\label{n1:ex:kummer-691}
+	已知 \(B_{12}=-691/2730\)。在奇素数 \(11,13,691\) 中，哪些可仅凭这一项判定为非正则素数？再用较低次 Bernoulli 数判断 \(11,13\) 的正则性。
+\end{optionalexercise}
+\begin{solution}
+	奇素数 \(p\) 的判据检查偶数 \(2\le j\le p-3\) 时 \(B_j\) 在最简分数中的分子。对 \(p=691\)，\(j=12\) 在此区间，且 \(2730\) 与 \(691\) 互素，故 \(691\) 非正则。对 \(11,13\)，\(12\) 均不在检验区间。由 Bernoulli 数的递推式，\(B_2,B_4,B_6,B_8,B_{10}\) 依次为 \(1/6,-1/30,1/42,-1/30,5/66\)。前四项涵盖 \(11\) 所需的指标，五项涵盖 \(13\) 所需的指标；相应分子均不被所考察的素数整除，故 \(11,13\) 都正则。
+\end{solution}

@@ -1,0 +1,115 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第36章*　棱柱上同调与 Fargues–Fontaine 曲线
+
+\OptionalChapter[棱柱上同调与 Fargues–Fontaine 曲线]{\mbox{棱柱上同调}\allowbreak\mbox{与 Fargues–Fontaine 曲线}}{n3:ch:36}
+\BookChapterNumber{n3:ch:36}
+
+\begin{chapterabstract}
+同一个整系数上同调复形，怎样既能读出微分形式，又能算出解析泛纤维的平展上同调？换底时，高一次上同调中的挠元可能在低一次产生新类。在棱柱上，还要选定复形换底所沿的环映射。直接取商时，Hodge--Tate 比较给出各次上同调层；先施 Frobenius 再取商，经过完成后则得到 de Rham 复形。本章从两项自由复形算起，构造几种具体的底棱柱，再说明这些比较的条件。最后从完美胚域的非倾斜化出发，考察 Fargues--Fontaine 曲线上的点及向量丛，说明在点处更换整格怎样给出局部 Hecke 对应。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 用自由消解和 Koszul 复形计算换底后的上同调，辨认导出完成中额外出现的扭。
+ \item 验证晶体棱柱、Breuil--Kisin 棱柱和分圆塔的完美棱柱满足定义，并检验商环的有界扭条件。
+ \item 对给定的底棱柱写出 Hodge--Tate、de Rham、晶体及平展比较所用的映射，在基点或仿射直线上检验所得复形。
+ \item 在曲线的一个经典点用两个整格计算向量丛的相对位置，并写出秩一未分歧特征对应的 Weil 参数。
+\end{itemize}
+\end{learninggoals}
+
+设 \(x\in\mathbb Z_p\) 满足 \(px=0\)。在 \(\mathbb Z_p\) 中只能有 \(x=0\)。如果先把系数约化到 \(\mathbb F_p\)，方程就变成 \(0x=0\)，每个元素都成了解。原来看不见的解，是从哪里来的？
+
+\ProseParagraphBreak
+
+考察乘 \(p\) 的映射时，除核以外还要记录余核 \(\mathbb Z_p/p\mathbb Z_p\)。模 \(p\) 后出现的解可以这样追查：先把一个解提升到 \(\mathbb Z_p\)，乘以 \(p\)，再将结果除以 \(p\)，最后取它在原来余核中的类。这给出了模 \(p\) 后的核与原来余核之间的对应。将系数由整数换成商环时，上同调中也会出现这种由相邻次数的挠元带来的新类。
+
+\ProseParagraphBreak
+
+\secref{n3:sec:3601}把这项计算写成复形的导出换底。\secref{n3:sec:3602}用这个工具检验带 Frobenius 提升的环是否满足棱柱的完备性条件，其中分圆例沿用\cref{n3:exm:perfectoid-cyclotomic-kernel}的 Fontaine 同态。\secref{n3:sec:3603}再比较沿两种映射换底所得的上同调。\hyperref[n3:sec:3604]{最后一节}把非倾斜化看作曲线上的点，计算在一个点处更换整格如何改变向量丛。
+
+\input{Part08/Chapter36/Section3601}
+\input{Part08/Chapter36/Section3602}
+\input{Part08/Chapter36/Section3603}
+\input{Part08/Chapter36/Section3604}
+
+\begin{chaptersummary}
+用两项自由复形表示乘 \(p^m\) 的映射，再作导出张量，可以在换底后同时计算核和余核。对一个棱柱，还须说明从底环到其商环采用哪个映射。在 Breuil--Kisin 棱柱中，直接取商将 \(u\) 送到统一化元 \(\pi\)，先施 Frobenius 则将 \(u\) 送到 \(\pi^p\)。对光滑仿射形式概形，将它的棱柱上同调复形沿第一条映射换底，各次上同调是带扭转的微分模。沿第二条映射换底并完成，得到 de Rham 复形。对完美底棱柱作平展比较时，还须反演棱柱理想并取导出不动点。
+
+\ProseParagraphBreak
+
+Fargues--Fontaine 曲线上的计算也用到整格。在同一个点处比较两个整格，可以由初等因子读出向量丛修改的相对位置。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:prism-transition-tor}
+ 设 \(a\ge1\)，令 \(M=\mathbb Z_p/p^a\)。对 \(n\ge1\) 计算 \(M\otimes^{\mathbf L}_{\mathbb Z_p}\mathbb Z/p^n\) 的上同调，以及从第 \(n+1\) 层到第 \(n\) 层的映射。用这些映射计算导出逆极限。
+\end{exercise}
+\begin{solution}
+ 用 \(\mathbb Z_p\xrightarrow{p^a}\mathbb Z_p\) 消解 \(M\)，把两项放在 \(-1,0\) 次。模 \(p^n\) 后，零次上同调为 \(\mathbb Z/p^{\min(a,n)}\)，负一次为
+ \[
+   \ker(p^a:\mathbb Z/p^n\to\mathbb Z/p^n)
+      =p^{\max(n-a,0)}(\mathbb Z/p^n).
+ \]
+ 两项复形上的过渡映射均为约化。零次的过渡映射是自然满射，在 \(n\ge a\) 后成为恒等。负一次在 \(n<a\) 时也是自然约化；在 \(n\ge a\) 时，以第 \(n\) 层的 \(p^{n-a}\) 为生成元，将这部分识别为 \(\mathbb Z/p^a\)，过渡映射就是乘以 \(p\)。因而负一次塔中任意连续 \(a\) 个这样的映射复合为零。它的逆极限为零，\(\varprojlim^1\) 也为零：在塔的乘积上，记向前一层传递分量的移位为 \(s\)，则对任意固定分量，级数 \(\sum_{j\ge0}s^j\) 只有有限项非零，并给出 \(1-s\) 的逆。零次塔的 \(\varprojlim^1\) 由满射性消失。代入式~\eqref{n3:eq:prism-milnor}，导出逆极限只在零次有上同调 \(M\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:prism-thick-intersection}
+ 在 \(A=\mathbb Z_p[\![u]\!]\) 中，令 \(k=A/(p,u)\)、\(B=A/(p^2,u^2)\)。计算 \(B\otimes_A^{\mathbf L}k\) 的各次上同调，并指出普通张量积读出了哪一项。
+\end{exercise}
+\begin{solution}
+ \(p^2\) 是 \(A\) 的非零因子，且在 \(A/p^2=(\mathbb Z/p^2)[\![u]\!]\) 中乘 \(u^2\) 仍是单射，因为它只把级数的系数向后移两位。因此 \(p^2,u^2\) 是正则序列。为直接验证相应 Koszul 消解的正合性，设 \(p^2 x+u^2 y=0\)。模 \(p^2\) 得 \(y=p^2 z\)，再消去 \(p^2\) 得 \(x=-u^2z\)。这正是第一个微分 \(z\mapsto(-u^2z,p^2z)\) 的像；这个微分本身也单射。把消解与 \(k\) 张量，两个微分都变为零。故 \(-2,-1,0\) 次的上同调依次为 \(k,k^2,k\)，其余为零。普通张量积 \(B\otimes_Ak=k\) 只读出零次项。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:prism-q-cyclotomic}
+ 置 \(A=\mathbb Z_p[\![T]\!]\)、\(q=1+T\)，在 \(A\) 上取固定 \(\mathbb Z_p\)、满足 \(\varphi(q)=q^p\) 的 Frobenius 提升。证明 \(d=1+q+\cdots+q^{p-1}\) 生成有界棱柱理想，并识别 \(A/(d)\)。这是 Bhatt 与 Scholze 的 \(q\)-晶体棱柱。\cite[例~1.3(4)]{BhattScholze2022Prisms}
+\end{exercise}
+\begin{solution}
+ 代入 \(T\mapsto(1+T)^p-1\) 得到连续环同态，模 \(p\) 即为 Frobenius。多项式 \(d=((1+T)^p-1)/T\) 首一，次数为 \(p-1\)，常数项为 \(p\)，其余非首项系数均被 \(p\) 整除。故 \(d\) 是非零因子，且 \((p,d)=(p,T^{p-1})\)。后者的幂与 \((p,T)\) 的幂互相包含到任意给定的深度，由\cref{n3:exm:prism-power-series-complete}的正则序列计算，\(A\) 对它导出完备。
+
+ 模 \(d\) 时 \(q^p=1\)，所以 \(\varphi(d)=\sum_{j=0}^{p-1}q^{pj}\equiv p\bmod d\)。这直接验证了 \(p\in(d,\varphi(d))\)。由 Eisenstein 判别法，\(d\) 是 \(\zeta_p-1\) 在 \(\mathbb Q_p\) 上的最小多项式。模 \(p\) 时 \(d=T^{p-1}\)，故对任一 \(f\in A\)，可写 \(f=r_0+dh_0+pf_1\)，其中 \(r_0\) 是次数小于 \(p-1\) 的多项式。对 \(f_1\) 重复这一步，利用 \(A\) 的 \(p\) 进完备性，将所得 \(p^jh_j\) 及 \(p^jr_j\) 分别求和，便得 \(f=dh+r\)，其中 \(r\) 的次数仍小于 \(p-1\)。映到 \(\mathbb Z_p[\zeta_p]\) 后，\(1,\zeta_p-1,\ldots,(\zeta_p-1)^{p-2}\) 线性无关，故余式唯一。这就得到 \(A/(d)\simeq\mathbb Z_p[\zeta_p]\)。该环无 \(p\) 挠，棱柱有界。\(p=2\) 时 \(d=T+2\)，商就是 \(\mathbb Z_2\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:prism-two-divisors}
+ 仍令 \(A=\mathbb Z_p[\![u]\!]\)，这次取 \(\varphi(u)=u^p\)。对 \(e\ge1\) 置 \(d=u^e-p\)，\(S=A/(d)\)。计算 \(S\otimes_A^{\mathbf L} A/(\varphi(d))\)，并求其零次上同调作为 \(S\)-模的长度。
+\end{exercise}
+\begin{solution}
+ 对 \(u^e-p\) 用 Eisenstein 判别法，得 \(S=\mathbb Z_p[\pi]\)，其中 \(\pi^e=p\)。它是以 \(\pi\) 为统一化元的离散赋值环，剩余域为 \(\mathbb F_p\)。因 \(\varphi(d)=u^{ep}-p\ne0\)，可用乘以 \(\varphi(d)\) 的两项自由复形消解第二因子。张量 \(S\) 后，微分成为乘以
+ \[
+       \pi^{ep}-p=p^p-p=p(p^{p-1}-1).
+ \]
+ 括号内是单位，故该微分的核为零，余核是 \(S/(p)=S/(\pi^e)\)。导出张量积集中在零次。对余核取 \(\pi\) 的幂给出的过滤，相邻商各为一份剩余域，共 \(e\) 份，因此长度为 \(e\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:prism-cartier-line}
+ 对晶体棱柱 \((\mathbb Z_p,(p))\)，考虑特殊纤维上的仿射直线 \(R=\mathbb F_p[T]\)。直接计算其 de Rham 上同调，并对 \(R^{(1)}=\mathbb F_p[U]\) 写出 \(\Omega^1_{R^{(1)}/\mathbb F_p}\) 到一次上同调的同构，其中 \(U\) 在零次上同调中对应 \(T^p\)。
+\end{exercise}
+\begin{solution}
+ 复形为 \(R\xrightarrow{\mathrm d}R\,\mathrm dT\)，更高次微分形式为零。因为 \(\mathrm d(T^j)=jT^{j-1}\,\mathrm dT\)，只有 \(j\) 是 \(p\) 的倍数时这个导数才为零。因此 \(H^0=\mathbb F_p[T^p]\)。在一次项中，\(T^b\,\mathrm dT\) 是恰当形式当且仅当 \(p\nmid b+1\)：这时取原函数 \(T^{b+1}/(b+1)\)；反之，每个多项式的导数在这一项的系数都为零。所余基为 \(T^{pj+p-1}\,\mathrm dT\ (j\ge0)\)。故
+ \[
+      f(U)\,\mathrm dU\longmapsto
+          [f(T^p)T^{p-1}\,\mathrm dT]
+ \]
+ 是所求的 \(R^{(1)}\)-线性同构。这里 \(\mathrm dU\) 在同构下的像由一个非恰当形式代表，直接对 \(T^p\) 求微分则得到零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:prism-homotopy-invariants}
+ 设 \(M=\mathbb Z_p e_1\oplus\mathbb Z_p e_2\)，自同构 \(F\) 固定 \(e_1\) 并把 \(e_2\) 送到 \(e_2+p e_1\)。计算 \(\operatorname{fib}(F-1:M\to M)\) 的上同调，以及该复形模 \(p\) 后的上同调。指出只把 \(M^F\) 模 \(p\) 会漏掉的元素。
+\end{exercise}
+\begin{solution}
+ 将 \(M\xrightarrow{F-1}M\) 放在 \(0,1\) 次。微分把 \(xe_1+ye_2\) 送到 \(py e_1\)，故 \(H^0=\mathbb Z_p e_1\)，而 \(H^1=(\mathbb Z/p)e_1\oplus\mathbb Z_p e_2\)。两项均自由，直接模 \(p\) 就算出了导出约化；此时微分为零，两次上同调都是 \(\mathbb F_p^2\)。零次中新增的是 \(\bar e_2\)。把它提升回 \(e_2\)，对其施 \(F-1\) 再除以 \(p\)，得 \(e_1\)；它在原 \(H^1\) 中的类恰是非零的 \(p\) 阶元素。这也具体算出了连接映射。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:prism-double-modification}
+ 设 \(D\) 为曲线上一个次数一经典点的完备离散赋值环，统一化元为 \(\xi\)。对 \(a\in D\)，令 \(L_a\subset D^2\) 由 \((\xi,0)\) 和 \((a,\xi)\) 生成。证明 \(D^2/L_a\) 总有长度二，并确定它何时是循环模。
+\end{exercise}
+\begin{solution}
+ 记标准基的像为 \(\bar e_1,\bar e_2\)。关系是 \(\xi\bar e_1=0\) 和 \(a\bar e_1+\xi\bar e_2=0\)。若 \(a\in\xi D\)，从第二个生成向量中减去 \((a/\xi)\) 倍的第一个，得到 \((0,\xi)\)。此时商为 \((D/\xi)^2\)，模极大理想后的维数为二，所以它不能由一个元素生成。若 \(a\) 是单位，则 \(\bar e_1=-a^{-1}\xi\bar e_2\)，消去 \(\bar e_1\) 后恰剩 \(\xi^2\bar e_2=0\)。商为 \(D/(\xi^2)\)，是循环模。两种情况下长度均为二，商的初等因子指数从小到大分别为 \((1,1)\) 与 \((0,2)\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:prism-integral-characters}
+ 设 \(E\) 为剩余特征 \(p\) 的局部域，取素数 \(\ell\ne p\)，在 \(\overline{\mathbb Q}_\ell\) 中取本原 \(\ell\) 次单位根 \(\zeta\)，置 \(\mathcal O=\mathbb Z_\ell[\zeta]\)。用 \(\chi(x)=\zeta^{v_E(x)}\) 与平凡特征比较。求各自的非分歧 Weil 参数，并判断把 \(\mathcal O\) 按其极大理想约化后，这两个特征是否仍能区分。
+\end{exercise}
+\begin{solution}
+ 取 \(v_E\) 在统一化元上为一，并取把统一化元送到几何 Frobenius 的互反规范。两个参数在惯性群上都平凡，在几何 Frobenius 上分别取 \(\zeta\) 和 \(1\)。因此它们是两个不同的秩一参数。它们保持系数域 \(\mathbb Q_\ell(\zeta)\) 的整数环。模其极大理想后，\(\zeta\) 的像满足 \(X^\ell-1=(X-1)^\ell\)，在剩余域中只能等于一。两个约化特征遂在 \(W_E\) 的每个元素上相等。这里必须指定所用的理想：在整数环本身，Frobenius 的两个取值仍不相等。
+\end{solution}

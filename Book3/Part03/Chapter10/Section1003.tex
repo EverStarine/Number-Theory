@@ -1,0 +1,218 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 10.3 射影态射的上同调
+% 纲要位置：数论计划纲要.md，第 3228 行。
+
+\section{射影态射的上同调}
+\label{n3:sec:1003}
+
+\hyperref[n3:sec:1002]{上一节}用 Laurent 多项式计算射影直线上线丛的上同调。交集上的单项式有无穷多个，但对于固定的扭转次数，模去两张图上截面的像后，只会留下有限多个幂次。对 Noether 环上的射影概形及其凝聚层，本节先用足够高次的扭转把局部生成元变为整体截面，由此证明各阶上同调有限生成。若凝聚层还在底上平坦，就可以在底的每一点附近，用同一个有限自由复形计算这个邻域内各纤维的上同调。把复形的矩阵化到某个剩余域，再在这个域上求核与像，便能看出取纤维后哪些截面或上同调类发生了变化。
+
+% 纲要位置：数论计划纲要.md，第 3230 行。
+% 纲要条目：射影线丛计算与扭转
+\subsection{射影空间上的扭转层}
+\label{n3:subsec:1003:01}
+
+设 \(A\) 是交换环，\(P=\mathbb P^r_A\)，齐次坐标环为 \(S=A[X_0,\ldots,X_r]\)。在标准开集 \(U_i=D_+(X_i)\) 上，\(\mathcal O_P(n)\) 以 \(X_i^n\) 为基，交叠处满足 \(X_j^n=(X_j/X_i)^nX_i^n\)。右边的系数是可逆函数，所以负次扭转也有意义。对任意 \(\mathcal O_P\)-模 \(\mathcal F\)，记 \(\mathcal F(n)=\mathcal F\otimes\mathcal O_P(n)\)。在各图上，扭转是与秩一自由模作张量积，故保持短正合列。
+
+\begin{proposition}\label{n3:prop:projective-twist-cohomology}
+ 设 \(r\ge1\)，\(n\in\mathbb Z\)。\(H^0(P,\mathcal O_P(n))\) 以次数为 \(n\)、各指数非负的单项式为 \(A\)-基，\(H^r(P,\mathcal O_P(n))\) 则以总次数为 \(n\)、各指数皆负的 Laurent 单项式为 \(A\)-基。该类单项式不存在时，相应的群为零。其余各正次数的上同调都为零。
+\end{proposition}
+\begin{proof}
+ 用 \(U_0,\ldots,U_r\) 计算交错 Čech 复形。对非空指标集 \(I\)，交集 \(U_I=\bigcap_{i\in I}U_i\) 上的截面组成的模是将 \(I\) 中各坐标倒置后得到的 \(n\) 次齐次部分。固定 \(\alpha=(\alpha_0,\ldots,\alpha_r)\in\mathbb Z^{r+1}\)，其中 \(\sum_i\alpha_i=n\)，并令 \(J=\{i:\alpha_i<0\}\)。单项式 \(X^\alpha\) 出现在 \(U_I\) 上恰在 \(J\subseteq I\) 时。限制映射保持单项式，故可在复形中逐个 \(\alpha\) 计算，再将结果取直和。
+
+ 当 \(J\) 包含全部指标时，只在 \(r\) 次留下一个 \(A\)。当 \(J\) 为空时，得到整个单形的上链复形，其零次上同调是常值的 \(A\)。下面的收缩同时解释其正次消失和其余的情形。若 \(J\) 不是全集，固定 \(j\notin J\)，将上链写成指标的交错函数，并把重复指标或缺少 \(J\) 中指标的分量取为零。令 \((hc)_{i_0\ldots i_{q-1}}=c_{j i_0\ldots i_{q-1}}\)。代入交错微分 \(\delta\) 的公式，删除第一个指标的项是 \(c\)，其余逐项抵消，故 \(\delta h+h\delta=1\)。当 \(J\ne\varnothing\) 时，空指标处的分量为零，等式在所有次数成立。当 \(J=\varnothing\) 时，将对角嵌入的 \(A\) 添加在负一次，同一计算收缩了这个增广复形。各情形合起来即得结论。
+\end{proof}
+例如 \(H^2(\mathbb P^2_A,\mathcal O(-4))\) 的三个基元，分别以 \(X_0^2X_1X_2\)、\(X_0X_1^2X_2\)、\(X_0X_1X_2^2\) 为分母，分子都是一。若 \(r=0\)，射影空间就是 \(\operatorname{Spec}A\)，每个扭转都有基 \(X_0^n\)，且没有正次上同调。
+
+% 纲要位置：数论计划纲要.md，第 3231 行。
+% 纲要条目：凝聚层的有限生成呈示
+\subsection{凝聚层的呈示}
+\label{n3:subsec:1003:02}
+
+以下设 \(A\) 是 Noether 环。先取 \(P\) 上的凝聚层 \(\mathcal F\)。要用上述计算处理凝聚层，首先要把一张仿射图上的有限组生成元变成整体截面。若 \(s\in\Gamma(U_i,\mathcal F)\)，则对某个 \(m\ge0\)，\(X_i^m s\) 可延拓为 \(\mathcal F(m)\) 的整体截面。事实上，在 \(U_j\) 上用 \(X_j^m\) 作 \(\mathcal O_P(m)\) 的基，交集 \(U_i\cap U_j\) 由 \(X_i/X_j\) 可逆定义。拟凝聚性把 \(s\) 在交集上的值写成局部化模中的分数。因此可选共同的 \(m\)，使 \((X_i/X_j)^m s\) 在每个 \(U_j\) 上都能从 \(U_i\cap U_j\) 延拓过去。
+
+\ProseParagraphBreak
+
+将所得的延拓分别乘上基元 \(X_j^m\)，得到 \(\mathcal F(m)\) 的局部截面。在 \(U_j\cap U_k\) 上比较两份延拓。它们的差在 \(U_i\cap U_j\cap U_k\) 上为零，即在 \(X_i/X_j\) 处局部化后为零。由于 \(U_j\cap U_k\) 仿射，这个差被 \((X_i/X_j)^h\) 消去，其中 \(h\) 可对所有指标对统一选取。因此把各局部截面都乘上 \(X_i^h\)，改看成 \(\mathcal F(m+h)\) 的截面，就能黏合，所得整体截面在 \(U_i\) 上是 \(X_i^{m+h}s\)。
+
+\ProseParagraphBreak
+
+在各 \(U_i\) 上选取 \(\mathcal F\) 的有限组模生成元。对每个生成元作上述延拓，次数较低的再乘适当的 \(X_i\) 幂，便可全取同一次数 \(m\)。由于 \(X_i\) 在 \(U_i\) 上平凡化 \(\mathcal O(1)\)，延拓的那些截面在那里仍生成 \(\mathcal F(m)\)。设共得 \(b\) 个截面，还原扭转后即有满射 \(\mathcal O_P(-m)^b\to\mathcal F\)。核是凝聚层，因为 \(P\) 是 Noether 概形。对核再作一次相同的构造，便得到呈示
+\[
+  \mathcal O_P(-l)^a\longrightarrow\mathcal O_P(-m)^b
+                \longrightarrow\mathcal F\longrightarrow0 .
+\]
+同样的论证对射影闭子概形 \(i:X\hookrightarrow P\) 上的凝聚层也适用，只须先取 \(i_*\mathcal F\)。在每张仿射图上，商环上的有限模仍是原环上的有限模，因而这个直像凝聚。令 \(\mathcal O_X(n)=i^*\mathcal O_P(n)\)。在 \(X\) 上取回上述呈示，由张量积的右正合性得到 \(\mathcal F\) 的呈示，因为 \(i^*i_*\mathcal F=\mathcal F\)。在各张图上用同一局部基计算，还可知 \(i_*(\mathcal F(n))=(i_*\mathcal F)(n)\)。射影空间的一张标准图与 \(X\) 的交是仿射的，两个空间上相应的 Čech 复形逐项相同。
+
+% 纲要位置：数论计划纲要.md，第 3232 行。
+% 纲要条目：Serre 消失及整体生成
+\subsection{Serre 消失定理}
+\label{n3:subsec:1003:03}
+
+当 \(\mathcal O_X\) 的若干份直和经整体截面的求值映射满射到 \(\mathcal G\) 时，称 \(\mathcal G\) 由这些整体截面生成。提高扭转次数能使凝聚层由整体截面生成。\term[Serrexiaoshi]{Serre 消失定理}[Serre vanishing theorem]还说明，当扭转次数足够大时，所有正次上同调都会消失。\footnote{让-皮埃尔·塞尔（Jean-Pierre Serre，1926 年生），法国数学家，用凝聚层及其上同调研究代数簇。}
+
+\begin{theorem}[Serre 消失定理]\label{n3:thm:projective-serre-vanishing}
+ 设 \(A\) 是 Noether 环，\(X\hookrightarrow\mathbb P^r_A\) 是闭嵌入，\(\mathcal F\) 是 \(X\) 上的凝聚层，扭转取自这一嵌入。当 \(n\) 充分大时，\(\mathcal F(n)\) 由有限个整体截面生成，且 \(H^q(X,\mathcal F(n))=0\) 对所有 \(q>0\) 成立。
+\end{theorem}
+\begin{proof}
+ 记 \(i:X\hookrightarrow P=\mathbb P^r_A\) 为已给的闭嵌入。由\hyperref[n3:subsec:1003:02]{上一小节}，只须在 \(P\) 上对 \(i_*\mathcal F\) 证明结论。取满射 \(\mathcal E=\mathcal O_P(-m)^b\to i_*\mathcal F\)，令 \(\mathcal K\) 为其核。\(n\ge m\) 时，次数 \(n-m\) 的各单项式整体生成 \(\mathcal O_P(n-m)\)，其中 \(X_i^{n-m}\) 在 \(U_i\) 上就是一个基元。因此这些截面在商层中的像整体生成 \(i_*(\mathcal F(n))\)，限制到 \(X\) 上便生成 \(\mathcal F(n)\)。
+
+ 下面对次数 \(q\) 作降归纳，每一步同时处理所有凝聚层。覆盖只有 \(r+1\) 张图，故 \(q>r\) 时复形没有该项。假设已在第 \(q+1\) 次对所有凝聚层证明了当扭转次数充分大时上同调消失，其中 \(q\ge1\)。扭转上述短正合列后，长正合列含有
+ \[
+   H^q(P,\mathcal E(n))\longrightarrow H^q(P,i_*\mathcal F(n))
+        \longrightarrow H^{q+1}(P,\mathcal K(n)).
+ \]
+ \(n\) 充分大时，左端由\cref{n3:prop:projective-twist-cohomology}为零，右端由归纳假设为零，故中项也为零。只有 \(1\le q\le r\) 这有限多个次数需要取界。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3233 行。
+% 纲要条目：高阶直像的有限性
+\subsection{高阶直像的凝聚性}
+\label{n3:subsec:1003:04}
+
+同一个短正合列还能说明，每个固定次数的上同调都是有限生成的 \(A\)-模。对任意扭转，\(\mathcal E(n)\) 的各阶上同调都有有限个单项式作为基。仍从 \(q>r\) 向下归纳，这次直到 \(q=0\)。在上面的三项正合列中，中项含有左端的一个商模，模去它就得到右端的一个子模。由归纳假设，右端有限生成；由于 \(A\) 是 Noether 环，它的子模也有限生成。因此 \(H^q(X,\mathcal F)\) 有限生成。这里的有限性对负扭转也成立，尽管其高阶上同调可能非零。
+
+\ProseParagraphBreak
+
+设 \(f:X\to S\) 是概形态射，\(\mathcal F\) 是 \(X\) 上的模层。将预层 \(V\mapsto H^q(f^{-1}V,\mathcal F)\) 层化，所得的层记为 \(R^qf_*\mathcal F\)，称为第 \(q\) 个\term[gaojiezhixiang]{高阶直像}[higher direct image]。\symidx{\(R^q f_*\)：高阶直像}例如 \(R^0f_*\mathcal F=f_*\mathcal F\)。也可先取 \(\mathcal F\) 的松层消解，逐项取直像，再取第 \(q\) 个上同调层，即微分的核层模去前一个微分的像层。两种定义相同，因为松层消解限制到开集后仍是松层消解，而逐个开集取截面复形的上同调再层化，正好得到这个商层。
+
+\ProseParagraphBreak
+
+若 \(f\) 拟紧且分离，\(\mathcal F\) 拟凝聚，则可在底的任一仿射开集 \(V=\operatorname{Spec}A\) 上计算高阶直像。取 \(X_V=f^{-1}V\) 的有限仿射开覆盖。各图的有限交仍仿射，所以可用这组覆盖计算上同调。限制到 \(D(a)\subset V\) 时，各交集上的截面模只须在 \(a\) 处局部化。局部化正合，故 Čech 复形的上同调也只须局部化。于是
+\[
+        (R^qf_*\mathcal F)|_V\simeq\widetilde{H^q(X_V,\mathcal F)} .
+\]
+特别地，若 \(f\) 是射影态射，\(S\) 局部 Noether，\(\mathcal F\) 凝聚，在每一点附近取一张使 \(X_V\) 能嵌入射影空间的仿射图 \(V\)，则 \(H^q(X_V,\mathcal F)\) 由前面的论证有限生成。因此 \(R^qf_*\mathcal F\) 是凝聚层。
+
+% 纲要位置：数论计划纲要.md，第 3234 行。
+% 纲要条目：计算上同调的有限复形
+\subsection{计算上同调的有限复形}
+\label{n3:subsec:1003:05}
+
+局部化可以和取上同调交换。取剩余域则不同，因为取模未必保持单射。为了把问题留在可以直接计算的模上，先将整个复形改换系数，再取核和像。以下用 \(X_B\) 表示 \(X\times_{\operatorname{Spec}A}\operatorname{Spec}B\)，用 \(\mathcal F_B\) 表示拉回层。
+
+\ProseParagraphBreak
+
+对于 \(f:X\to S\)，若每个茎 \(\mathcal F_x\) 都是平坦的 \(\mathcal O_{S,f(x)}\)-模，就说 \(\mathcal F\) 在 \(S\) 上平坦。在这个条件下，计算整族上同调的 Čech 复形可用下面的有限复形代替。
+
+\begin{proposition}\label{n3:prop:finite-cohomology-complex}
+ 设 \(A\) 是 Noether 环，\(X\hookrightarrow\mathbb P^r_A\) 是闭子概形，\(\mathcal F\) 是 \(X\) 上的凝聚层，且在 \(A\) 上平坦。在底的每一点附近，可取一个仿射开邻域和一个仅在 \(0,\ldots,r\) 次非零的有限自由模复形 \(L^\bullet\)，使得对这个仿射邻域的每一个底环代数 \(B\)，均有自然同构
+ \[
+    H^q(X_B,\mathcal F_B)\simeq H^q(L^\bullet\otimes B).
+ \]
+ 此处及下文，限制到该邻域以后，张量积就取在邻域的坐标环上。
+\end{proposition}
+\begin{proof}
+ 取 \(X\) 与标准仿射图相交所得的覆盖，写 \(C^\bullet\) 为交错 Čech 复形。它只在 \(0,\ldots,r\) 次非零。每个非空交集都仿射，其截面模在 \(A\) 上平坦：对 \(A\)-模之间的单射，与层 \(\mathcal F\) 张量后，可在各茎检查所得映射是单射；再在仿射交集上取拟凝聚层的截面仍正合。换底到 \(B\) 后，交集的坐标环和其上的截面模都直接与 \(B\) 张量，得到的复形 \(C^\bullet\otimes_A B\) 便计算 \(H^q(X_B,\mathcal F_B)\)。
+
+ 虽然 \(C^j\) 往往有无穷多个生成元，各阶上同调已由前面证明有限生成。我们从最高次往下构造有限秩自由模 \(P^j\) 以及复形映射 \(u:P^\bullet\to C^\bullet\)，使它在上同调上为同构。写 \(d_C,d_P\) 为相应微分。假定次数大于 \(i\) 的各项已经构造。添加 \(P^i\) 的一个基元时，要指定它在 \(C^i\) 中的像 \(z\)，以及它在 \(P^{i+1}\) 中的微分 \(v\)。为使 \(u\) 与微分交换、并使 \(d_P^2=0\)，须要求 \(d_C z=u(v)\) 和 \(d_Pv=0\)。
+
+ 将满足这两个条件的有序对 \((z,v)\) 模去所有 \((d_Cw,0)\)。投影到 \(v\) 的核由 \((z,0)\) 组成，此时 \(d_Cz=0\)，且只按 \(C^\bullet\) 的余边界取商，所以这个核就是 \(H^i(C^\bullet)\)。投影的像是有限自由模 \(P^{i+1}\) 的子模，由底环的 Noether 性可知它有限生成。核和像都有限生成，因此有序对取商所得的模也有限生成。给每个生成元选一个代表对，再给 \(P^i\) 增添一个对应的基元，使它的像为 \(z\)、微分为 \(v\)。
+
+ 对 \((z,0)\) 应用这组生成元，可把每个 \(i\) 次余圈 \(z\) 模去余边界后写成来自 \(P^i\) 的余圈。若 \(v\) 是 \(P^{i+1}\) 中的余圈且 \(u(v)=d_Cz\)，则 \((z,v)\) 也在刚才的模中，故 \(v\) 已成为 \(P^i\) 的微分。因此此步保证第 \(i\) 次上同调映射满射，并消除了第 \(i+1\) 次的核。从 \(i=r\) 及 \(P^{r+1}=0\) 出发，向低次递推。为同时得到零次及以下的同构，这个构造暂时继续到所有负次数。
+
+ 对任意 \(A\)-模 \(M\)，映射 \(u\otimes_A M\) 仍在上同调上给出同构。为验证这一点，将 \(u\) 的两边合成复形 \(D^j=C^j\oplus P^{j+1}\)，微分为 \((z,v)\mapsto(d_Cz-u(v),-d_Pv)\)。有逐项分裂的短正合列
+ \[
+  0\longrightarrow C^\bullet\longrightarrow D^\bullet
+          \longrightarrow P^{\bullet+1}\longrightarrow0 ,
+ \]
+ 其中右端的微分为 \(-d_P\)。把 \(P^{j+1}\) 中的余圈 \(v\) 提升成 \((0,v)\) 再取微分，得到 \((-u(v),0)\)。故连接同态为 \(-H^{j+1}(u)\)，是同构，长正合列就说明 \(D^\bullet\) 正合。它有上界，各项平坦。记 \(Z^j=\ker(D^j\to D^{j+1})\)，从最高次往下应用短正合列
+ \[
+       0\longrightarrow Z^j\longrightarrow D^j\longrightarrow Z^{j+1}
+         \longrightarrow0 .
+ \]
+ 若 \(Z^{j+1}\) 平坦，这个短正合列在张量后仍正合。给定模 \(M\)，取自由满射 \(F\to M\)，记其核为 \(K\)。若 \(Z^j\otimes_A M\) 中一元素的像为零，先将它提升到 \(Z^j\otimes_A F\)。提升在 \(D^j\otimes_A F\) 中的像来自 \(D^j\otimes_A K\) 中的一项。由于 \(Z^{j+1}\) 平坦，这一项在 \(Z^{j+1}\otimes_A K\) 中的像已为零，因为它在 \(Z^{j+1}\otimes_A F\) 中为零。由张量的右正合性，这一项来自 \(Z^j\otimes_A K\) 中的某个元素。又因 \(F\) 自由，\(Z^j\otimes_A F\to D^j\otimes_A F\) 单射，故原提升就来自这个元素，在 \(Z^j\otimes_A M\) 中为零。这就补证了张量后的左端单射。
+
+ 现在对任一模单射使用相应的两个张量短正合列，中项 \(D^j\) 平坦，因而左项 \(Z^j\) 也平坦。从顶端的零模归纳，\(D^\bullet\otimes_A M\) 正合。上面三个复形的短正合列逐项分裂，故张量后仍逐项正合。再取长正合列，就得到 \(u\otimes_A M\) 在上同调上诱导同构。
+
+ 最后去掉 \(P^\bullet\) 的负次数。令 \(N=\operatorname{im}(P^{-1}\to P^0)\)、\(Q=P^0/N\)。因为 \(P^\bullet\) 在负次正合，有 \(N\simeq\operatorname{coker}(P^{-2}\to P^{-1})\)。对任意 \(A\)-模 \(M\)，由张量的右正合性以及 \(P^\bullet\otimes_A M\) 在负一次的正合性，得到单射 \(N\otimes_A M\to P^0\otimes_A M\)。对任意理想 \(J\subset A\)，取 \(M=A/J\)，便有 \(N\cap JP^0=JN\)。
+
+ 现在用\cref{n3:prop:flat-ideal-test}检验 \(Q\) 的平坦性。若 \(\xi\in J\otimes_A Q\) 在乘法映射下为零，把它提升到 \(J\otimes_A P^0\)。提升的乘积落在 \(N\cap JP^0=JN\) 中，所以可减去一个来自 \(J\otimes_A N\) 的元素，使乘积为零。因 \(P^0\) 自由，\(J\otimes_A P^0\to P^0\) 是单射，调整后的提升已经为零，其像 \(\xi\) 也为零。由此 \(Q\) 平坦。
+
+ \(P^{-1}\to P^0\) 给出了 \(Q\) 的有限呈示。故由\cref{n3:prop:flat-fp-locally-free}，\(Q\) 在底的每一点附近是有限自由的。以 \(Q\) 替代 \(P^0\)，保留各个正次项，即得 \(L^\bullet\)。张量后负次仍正合，而 \(Q\otimes_A M\) 是张量后的零次项模去来自负一次的像。因此这个截断不改变上同调。所有比较映射都来自同一个复形映射及张量运算，故与底环的改变相容。
+\end{proof}
+上面的证明用到射影性的地方，在于保证上同调有限生成和仿射图的有限交仍然仿射。对 Noether 底上的固有态射和在底上平坦的凝聚层，局部也有能计算任意基变换的有界有限自由复形，见 \cite[引理~30.22.1，Tag~07VK]{StacksProject}。事实上，固有态射仍然分离，可用有限仿射覆盖的开集数来控制复形的长度，并用固有态射的上同调有限性保证各次上同调有限生成。
+
+% 纲要位置：数论计划纲要.md，第 3235 行。
+% 纲要条目：剩余域上的矩阵秩
+\subsection{上同调维数的上半连续性}
+\label{n3:subsec:1003:06}
+
+在\cref{n3:prop:finite-cohomology-complex}的一个仿射邻域上选定基，设 \(L^q\) 的秩为 \(b_q\)。对底的一点 \(s\)，写 \(d^q(s)\) 为矩阵 \(d^q:L^q\to L^{q+1}\) 在剩余域 \(\kappa(s)\) 中的像。因相邻微分复合为零，在商空间 \(\ker d^q(s)/\operatorname{im}d^{q-1}(s)\) 中计算维数，得到
+\begin{equation}\label{n3:eq:fibre-cohomology-ranks}
+ h^q(s):=\dim_{\kappa(s)}H^q(X_s,\mathcal F_s)
+    =b_q-\operatorname{rank}d^q(s)-\operatorname{rank}d^{q-1}(s).
+\end{equation}
+若一个矩阵在 \(s\) 处的秩为 \(a>0\)，它有一个 \(a\) 阶子式在 \(s\) 处非零，该子式在某个邻域仍可逆，故秩在该邻域至少为 \(a\)；秩为零时也有同一不等式。因此在 \(s\) 的一个邻域内，两项秩都不低于其在 \(s\) 处的值，\(h^q\) 就不超过 \(h^q(s)\)。特别地，\(\{s:h^q(s)\ge m\}\) 对每个整数 \(m\) 都是闭集。这称为上同调维数的\term[shangbanlianxuxing]{上半连续性}[upper semicontinuity]。
+
+\begin{example}\label{n3:exm:cohomology-jump-matrix}
+ 设 \(k\) 为域，令 \(A=k[t]\)，在第零、一次放置复形 \(A\xrightarrow{\,t\,} A\)。在 \(t\ne0\) 处，零次和一次上同调都为零；在 \(t=0\) 处，微分为零，各得到一个 \(k\)。但在 \(A\) 上，零次上同调是零，一次上同调是 \(A/(t)\)。因此先取零次上同调再模 \(t\)，会遗漏特殊纤维中新出现的核。相比之下，一次上同调是同一个乘法映射的余核，取模与取余核可以交换。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3236 行。
+% 纲要条目：上同调的基变换判据
+\subsection{上同调的基变换判据}
+\label{n3:subsec:1003:07}
+
+上例的两个次数相邻，但基变换的结果不同。下面的\term[shangtongdiaoyujibianhuandingli]{上同调与基变换定理}[cohomology and base change theorem]说明，检验一个点上的满射性，就能得到这个点附近的基变换结论。设 \(f:X\to S\) 是局部 Noether 底上的射影态射，\(\mathcal F\) 是在 \(S\) 上平坦的凝聚层。对 \(s\in S\) 记
+\[
+ \beta_s^q:(R^qf_*\mathcal F)_s\otimes_{\mathcal O_{S,s}}\kappa(s)
+                       \longrightarrow H^q(X_s,\mathcal F_s)
+\]
+为将余圈限制到纤维所得的映射。在仿射底的计算中，给定上同调类的余圈代表，将该代表与 \(\kappa(s)\) 张量，再取它在纤维复形中的类。对于邻域内的任意基变换 \(g:S'\to S\)，同一限制产生从 \(g^*R^q f_*\mathcal F\) 到基变换族的第 \(q\) 个高阶直像的自然映射。
+
+\begin{theorem}[上同调与基变换定理]\label{n3:thm:cohomology-base-change}
+ 在上述假设下，取整数 \(q\ge0\)。若 \(\beta_s^q\) 为满射，则它是同构，且在 \(s\) 的某个开邻域上，第 \(q\) 个高阶直像与任意基变换相容。在此条件下，\(R^q f_*\mathcal F\) 在 \(s\) 附近局部自由，当且仅当 \(\beta_s^{q-1}\) 为满射。若 \(q=0\)，把负一次的上同调理解为零。
+\end{theorem}
+\begin{proof}
+ 对一个计算上同调的有限自由复形作如下消元。若某个微分的矩阵在 \(s\) 处有非零元素，缩小邻域使它可逆。交换行列、乘以该元素的逆把它化为一，再消去同一行列中的其他元素，就可分出一块恒等矩阵。由于前后两个复合为零，该块对应的两项构成独立的直和项 \(A\xrightarrow{1}A\)，在任意基变换下都正合，可删去。每删一次总秩便减二，故过程终止。于是可用一个新的复形 \(L^\bullet\)，使所有 \(d^j(s)\) 都为零。
+
+ 此时纤维的第 \(q\) 次上同调就是 \(L^q\otimes\kappa(s)\)。\(\beta_s^q\) 为满射，等价于这个向量空间的一组基中的每个向量都能提升为局部环上的余圈。由 Nakayama 引理，这些余圈生成整个局部化的 \(L^q\)。所以 \(d^q\) 在局部环中为零。矩阵有限，缩小邻域后其所有元素都为零。反之若 \(d^q\) 在该邻域为零，则第 \(q\) 次上同调只是 \(d^{q-1}\) 的余核。任意张量都与取余核交换，故不仅 \(\beta_s^q\) 是同构，同一邻域上的任意基变换也保持该直像。
+
+ 现在已有 \(d^q=0\)。同理，\(\beta_s^{q-1}\) 为满射等价于 \(d^{q-1}\) 在某个邻域为零，此时上同调就是自由模 \(L^q\)。反过来，若 \(H^q=\operatorname{coker}d^{q-1}\) 在 \(s\) 的局部环上自由，则 \(L^q\to H^q\) 分裂。其核 \(N=\operatorname{im}d^{q-1}\) 是一个直和分量，又因 \(d^{q-1}(s)=0\) 而包含在 \(\mathfrak m_s L^q\) 中。将这个包含关系沿直和分解投影到 \(N\)，得 \(N=\mathfrak m_s N\)。由 Nakayama 引理有 \(N=0\)，于是 \(d^{q-1}\) 在局部环上为零。清除有限个矩阵元素的分母即得邻域上的结论。
+\end{proof}
+这里不能把满射条件一律换成纤维维数恒定。例如在 \(A=k[\epsilon]/(\epsilon^2)\) 上，第零、一次的复形 \(A\xrightarrow{\epsilon} A\) 只有一个纤维，两个上同调维数当然恒定。但底上的核为 \((\epsilon)\)，其元素限制到纤维全部为零，不能提升纤维中由 \(1\) 代表的零次上同调类。这个例子也出现在射影直线上的向量丛中。在两张标准图上取 \(\mathcal O(-2)\) 的基 \(e_0,e_1\) 和第二个基向量 \(h_0,h_1\)，令 \(e_1=t^{-2}e_0,\ h_1=h_0+\epsilon t^{-1}e_0\)。模去第一基向量便得到结构层，而整体截面 \(1\) 的两个局部提升相差 \(\epsilon t^{-1}e_0\)。由于 \(t^{-1}e_0\) 是 \(H^1(\mathcal O(-2))\) 的基，连接同态正是乘 \(\epsilon\)。由长正合列，这个向量丛的零次和一次上同调分别为乘 \(\epsilon\) 的核与余核。章末习题~\ref{n3:ex:arithmetic-jumping-extensions}用同一个过渡公式比较整数底上的两个纤维。
+
+\ProseParagraphBreak
+
+若底是约化概形，且 \(h^q\) 在邻域上恒定，则以上消元后的 \(d^{q-1},d^q\) 由式~\eqref{n3:eq:fibre-cohomology-ranks}在邻域的每个剩余域中都为零。约化环的所有素理想的交为零，故矩阵本身为零；此时 \(R^qf_*\mathcal F\) 局部自由，且与任意基变换相容。
+
+% 纲要位置：数论计划纲要.md，第 3237 行。
+% 纲要条目：平坦族的 Hilbert 多项式
+\subsection{平坦族的 Hilbert 多项式}
+\label{n3:subsec:1003:08}
+
+单次上同调的维数可能跳跃，交错和却有额外的稳定性。设 \(X\) 是域上的射影概形，\(\mathcal G\) 是其上的凝聚层。定义它的\term[Eulertezhen]{Euler 特征}[Euler characteristic]为
+\[
+     \chi(\mathcal G)=\sum_{q\ge0}(-1)^q\dim H^q(X,\mathcal G).
+\]
+各项有限维，且只有有限个次数可能非零，故这个数有定义。它在短正合列上可加，因为长正合列中相邻映射的像维数在交错和中各抵消一次。若 \(C\) 是域上的射影曲线，称 \(p_a(C)=1-\chi(\mathcal O_C)\) 为 \(C\) 的\term[suanshukuige]{算术亏格}[arithmetic genus]。
+
+\ProseParagraphBreak
+
+在\subsecref{n3:subsec:0904:05}中，我们用齐次坐标环的次数 \(n\) 部分的维数定义了射影闭子概形的 Hilbert 多项式。推广到凝聚层时，改用充分大的 \(n\) 所对应的 \(\dim H^0(X,\mathcal G(n))\)。下面将证明，这个多项式在每个整数 \(n\) 处的值都等于 \(\chi(\mathcal G(n))\)。
+
+\begin{proposition}\label{n3:prop:hilbert-locally-constant}
+ 设 \(S\) 局部 Noether，\(X\hookrightarrow\mathbb P^r_S\) 是闭嵌入，\(\mathcal F\) 是在 \(S\) 上平坦的凝聚层。纤维上的函数 \(n\mapsto\chi(\mathcal F_s(n))\) 在全部整数上由一个次数至多为 \(r\) 的有理系数多项式给出。它就是 \(\mathcal F_s\) 关于这个扭转的 Hilbert 多项式，并且随 \(s\) 局部常值。
+\end{proposition}
+\begin{proof}
+ 先固定 \(s\)，在射影空间上对 \(\mathcal F_s\) 的闭嵌入直像计算。设 \(e_0,\ldots,e_r\) 是 \(\kappa(s)^{r+1}\) 的标准基。考虑以第 \(j\) 项
+ \(\bigwedge^j\kappa(s)^{r+1}\otimes\mathcal F_s(n-j)\)
+ 为链模的复形，从第 \(r+1\) 项到第零项，微分将基楔积按下式展开：
+ \[
+ e_{i_1}\wedge\cdots\wedge e_{i_j}\longmapsto
+ \sum_{a=1}^j(-1)^{a-1}X_{i_a}
+       e_{i_1}\wedge\cdots\wedge\widehat e_{i_a}\wedge\cdots\wedge e_{i_j}.
+ \]
+ 帽号表示删去该因子。它在 \(U_i\) 上有收缩 \(v\mapsto X_i^{-1}e_i\wedge v\)：将这个算子与微分按两个次序复合再相加，\(e_i\) 上产生的项恰为 \(v\)，其余项相消。因此这是正合复形。把它分成若干短正合列并使用可加性，可见序列 \(a_n=\chi(\mathcal F_s(n))\) 满足
+ \[
+      \sum_{j=0}^{r+1}(-1)^j\binom{r+1}{j}a_{n-j}=0
+                     \qquad(n\in\mathbb Z).
+ \]
+ 左边是 \(r+1\) 阶差分。取次数至多 \(r\) 的有理系数多项式，使它在 \(0,\ldots,r\) 上等于 \(a_n\)。它也满足此式，而首、末系数均为单位，故可向两个方向递推，得到它在所有整数上均等于 \(a_n\)。
+
+ 由 Serre 消失定理，\(n\) 充分大时 \(a_n=\dim H^0(X_s,\mathcal F_s(n))\)，这就认出了凝聚层的 Hilbert 多项式。对结构层，这一定义与\hyperref[n3:ch:09]{上一章}按齐次坐标环定义的多项式一致：取定义闭子概形的饱和齐次理想，次数 \(n\) 的关系正是限制为零的齐次多项式，而当扭转次数充分大时，扭转后的理想层的一次上同调消失，故所有整体截面在这些次数都来自齐次多项式。
+
+ 最后固定 \(n\)。扭转层在底上仍平坦，故可在 \(s\) 附近用\cref{n3:prop:finite-cohomology-complex}的有限自由复形计算它。对式~\eqref{n3:eq:fibre-cohomology-ranks}取交错和，每个微分的秩出现两次且符号相反，于是 \(\chi(\mathcal F_s(n))\) 就是各项自由秩的交错和，在该邻域为常数。对 \(n=0,\ldots,r\) 取这有限多个邻域的交，所求多项式便在其中处处相同。
+\end{proof}
+例如在\cref{n3:exm:flat-conic-hilbert}的族 \(XY=tZ^2\) 中，固定关于平面嵌入的扭转，平面上乘以定义方程得到从 \(\mathcal O(n-2)\) 到 \(\mathcal O(n)\) 的单射，余核是曲线上的 \(\mathcal O_X(n)\) 的直像。这个短正合列对每个纤维仍成立，因为各纤维上该二次式都非零。对任意 \(n\)，平面两层的 Euler 特征分别由多项式 \(\binom{n}{2}\) 与 \(\binom{n+2}{2}\) 给出：在大正整数上只需数单项式，前面的差分论证又将等式延拓到所有整数。相减得到 \(2n+1\)，这同时算出了光滑二次曲线和两条相交直线的 Hilbert 多项式。

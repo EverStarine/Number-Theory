@@ -1,0 +1,175 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 31.5 Kolyvagin 系统
+
+\section{Kolyvagin 系统}
+\label{n3:sec:3105}
+
+假如已经在一批辅助扩张中构造了上同调类，并知道取范数时这些类如何变化，可以用它们来约束底层的 Selmer 群。我们先用分圆数算一条范数关系，再说明怎样对辅助层的类使用循环群环算子，使它成为可下降的类。相邻辅助层的类还须在新素数处满足局部相容关系，才可用底层首项的指数估计对偶 Selmer 群的长度。
+
+\subsection{Euler 系统的范数关系}
+\label{n3:subsec:3105:01}
+
+设 \(T\) 是带有连续 \(G_{\mathbb Q}\) 作用的有限秩自由 \(\mathbb Z_p\) 模，\(p\) 为奇素数，并假定 \(T\) 只在有限多个素数处分歧。取一组素数 \(\mathcal P\)，其中每个 \(\ell\) 都异于 \(p\)，且 \(T\) 在 \(\ell\) 处不分歧。用 \(F_\ell\) 表示算术 Frobenius 在 \(T\) 上的作用，取
+\[
+                    P_\ell(X)=\det(1-XF_\ell\mid T).
+\]
+若 \(\mathcal K/\mathbb Q\) 是交换扩张，给它的每个有限中间域 \(K\) 配上一个类 \(c_K\in H^1(K,T)\)。任取其中两层 \(K\subset L\)，对那些在 \(L/\mathbb Q\) 中分歧而在 \(K/\mathbb Q\) 中未分歧的 \(\ell\in\mathcal P\)，记在 \(\operatorname{Gal}(K/\mathbb Q)\) 中相应的算术 Frobenius 为 \(\sigma_{\ell,K}\)。若每对这样的域都满足
+\begin{equation}\label{n3:eq:euler-system-corestriction}
+ \operatorname{cor}_{L/K}c_L
+       =\left(\prod_\ell P_\ell(\sigma_{\ell,K}^{-1})\right)c_K ,
+\end{equation}
+就称这族类为一个\term[Eulerxitong]{Euler 系统}[Euler system]。积取遍刚才指定的素数。两层之间若没有新分歧的辅助素数，余限制就把 \(c_L\) 送到 \(c_K\)。式中先在表示上取行列式，再将域自同构代入所得多项式。这是\cite[定义~3.2.2 及注~3.2.3]{MazurRubin2004KolyvaginSystems}的约定。
+
+\begin{example}\label{n3:exm:euler-system-cyclotomic-norm}
+ 取 \(m>1\)、素数 \(\ell\nmid m\)，置 \(\zeta_d=e^{2\pi i/d}\)、\(u_d=1-\zeta_d\)。在 \(K=\mathbb Q(\zeta_m)\) 和 \(L=\mathbb Q(\zeta_{m\ell})\) 之间可直接计算
+ \[
+             N_{L/K}(u_{m\ell})=\frac{u_m}{\sigma_{\ell,K}^{-1}(u_m)}.
+ \]
+ 事实上，\(X^\ell-\zeta_m\) 的 \(\ell\) 个根是 \(\zeta_{m\ell}^{1+jm}\)，其中 \(0\le j<\ell\)。恰有一个指数被 \(\ell\) 整除，对应的根为 \(\zeta_m^{\ell^{-1}\bmod m}\)。其余 \(\ell-1\) 个根正好是 \(\zeta_{m\ell}\) 在 \(K\) 上的共轭元。在多项式中取 \(X=1\)，再除去那个单独的因子，便得范数公式。例如 \(m=5,\ell=7\) 时，范数为 \((1-\zeta_5)/(1-\zeta_5^3)\)。
+
+ 在 Kummer 映射下，乘积变成上同调类的和，范数变成余限制。上面的原始分圆数因而带有因子 \(1-\sigma_{\ell,K}^{-1}\)。它对应于在对偶格 \(\operatorname{Hom}(T,\mathbb Z_p(1))\) 上取 Euler 多项式的约定，因为 \(T=\mathbb Z_p(1)\) 的这个对偶格具有平凡作用。在本节的约定下 \(F_\ell\) 在 \(T\) 上乘以 \(\ell\)，所需因子为 \(1-\ell\sigma_{\ell,K}^{-1}\)。在这一步扩张中，将 \(u_{m\ell}\) 除以底层元素 \(\sigma_{\ell,K}^{-1}(u_m)\)，范数就变成 \(u_m/\sigma_{\ell,K}^{-1}(u_m)^\ell\)，因为底层元素的范数是它的 \(\ell-1\) 次幂。完整分圆系统的正规化见\cite[定义~6.1.4 及其后说明]{MazurRubin2004KolyvaginSystems}。
+\end{example}
+
+\subsection{有限—奇异比较同构}
+\label{n3:subsec:3105:02}
+
+固定 \(a\ge1\)，置 \(R=\mathbb Z/p^a\mathbb Z\)、\(M=T/p^aT\)。取一个好素数 \(\ell\ne p\)，要求 \(\ell\equiv1\bmod p^a\)，且 \(M/(F_\ell-1)M\) 在 \(R\) 上自由、秩为一。在 \(\mathbb Q_\ell\) 上，记未分歧子群为 \(H_f^1\)，总上同调群对它的商为 \(H_s^1\)，称为\term[qiyishang]{奇异商}[singular quotient]。取未分歧余圈在算术 Frobenius 上的值，并模去余边界的取值，得到 \(H_f^1\simeq M/(F_\ell-1)M\)。
+
+\ProseParagraphBreak
+
+令 \(G_\ell=\operatorname{Gal}(\mathbb Q_\ell(\zeta_\ell)/\mathbb Q_\ell)\simeq\mathbb F_\ell^\times\)。把限制到 \(\mathbb Q_\ell(\zeta_\ell)\) 后消失的类所成子群记为 \(H_{\rm tr}^1\)，称为\term[hengjiejubutiaojian]{横截局部条件}[transverse local condition]。限制到惯性群给出同构
+\[
+  H_{\rm tr}^1 \ \xrightarrow{\ \sim\ }\ H_s^1
+      \ \simeq\ \operatorname{Hom}(G_\ell,M^{F_\ell=1}).
+\]
+为看清这个同构，取一个驯惯性生成元 \(t\)。野惯性是 pro-\(\ell\) 群，在 \(p\) 群 \(M\) 中没有非零的连续同态像。若 \(b\) 是余圈在 \(t\) 上的值，因 Frobenius 共轭把 \(t\) 变为 \(t^\ell\)，可知 \(F_\ell b=\ell b=b\)。又因 \(p^a\mid\ell-1\)，从驯惯性群到 \(M\) 的同态都经过商 \(G_\ell\)。反之，从 \(G_\ell\) 到 \(M^{F_\ell=1}\) 的每个同态都可沿局部 Galois 群到 \(G_\ell\) 的满射膨胀为横截类。限制到惯性的核恰为未分歧类，因而这两个子群之和为直和，且等于整个 \(H^1(\mathbb Q_\ell,M)\)。
+
+\ProseParagraphBreak
+
+怎样把一个未分歧类变为奇异商中的元素？由于 \(G_\ell\) 是阶为 \(\ell-1\) 的循环群，求值给出 \(H_s^1\otimes_{\mathbb Z}G_\ell\simeq M^{F_\ell=1}\)。还须从 \(F_\ell-1\) 的余核映到 \(F_\ell\) 的不动子模。将 \(P_\ell\) 模 \(p^a\) 约化，记为 \(\bar P_\ell\)。按辅助素数的假设，\(1-F_\ell\) 的矩阵可经可逆行列变换化为 \(\operatorname{diag}(1,\ldots,1,0)\)，故 \(\bar P_\ell(1)=0\)。写 \(\bar P_\ell(X)=(X-1)Q_\ell(X)\)。
+
+\begin{theoremdefinition}\label{n3:thmdef:ks-finite-singular}
+ 以 \(Q_\ell(F_\ell^{-1})\) 作用于 \(M/(F_\ell-1)M\)，得到\term[youxianqiyibijiao]{有限—奇异比较同构}[finite--singular comparison isomorphism]
+\begin{equation}\label{n3:eq:ks-finite-singular}
+        \phi_\ell^{\rm fs}: H_f^1(\mathbb Q_\ell,M)
+                 \longrightarrow H_s^1(\mathbb Q_\ell,M)\otimes_{\mathbb Z}G_\ell .
+\end{equation}
+\symidx{\(\phi_\ell^{\rm fs}\)：有限—奇异比较同构}
+\end{theoremdefinition}
+\begin{proof}
+ 记 \(B=F_\ell^{-1}\)、\(C(X)=\det(XI-B)=(X-1)q(X)\)。由
+ \(\bar P_\ell(X)=\det(-F_\ell)C(X)\)，只须证明 \(q(B)\) 把 \(M/(1-B)M\) 同构地映到 \(\ker(1-B)\)。伴随矩阵恒等式给出
+ \[
+       \operatorname{adj}(I-B)=q(B).
+ \]
+ 事实上，在 \((C(X)-C(Y))/(X-Y)\) 中先取 \(Y=B\)，由 Cayley--Hamilton 定理，将所得多项式乘以 \(XI-B\) 便得到 \(C(X)I\)，与 \(\operatorname{adj}(XI-B)\) 给出的乘积相同。因为 \(XI-B\) 的最高次矩阵系数为 \(I\)，乘以它是单射，所以两个矩阵相等。再取 \(X=1\)，左边化为 \(q(B)\)。矩阵 \(1-B\) 与 \(F_\ell-1\) 的像和核分别相同。在可逆行列变换下，伴随矩阵按相反顺序作逆变换，并乘以单位。对角矩阵 \(\operatorname{diag}(1,\ldots,1,0)\) 的伴随矩阵恰将余核的最后一个基向量送到核的基向量，因此 \(q(B)\) 也诱导同构。结合前面两个局部群的描述，即得 \eqref{n3:eq:ks-finite-singular}。有限—奇异比较的原始定义见\cite[定义~1.2.2，引理~1.2.3--1.2.4]{MazurRubin2004KolyvaginSystems}。
+\end{proof}
+
+\subsection{Kolyvagin 派生类}
+\label{n3:subsec:3105:03}
+
+沿用 \(M=T/p^aT\)。考虑一个循环扩张 \(L/K\)，取其 Galois 群的生成元 \(\sigma\)，记 \(h=[L:K]\)。在整群环中置
+\[
+             N=\sum_{i=0}^{h-1}\sigma^i,\qquad
+             D=\sum_{i=1}^{h-1}i\,\sigma^i.
+\]
+用 \(\sigma\) 乘 \(D\) 并减去 \(D\)，常数项为 \(h-1\)，其余各项的系数均为 \(-1\)。于是
+\begin{equation}\label{n3:eq:ks-derivative-operator}
+                         (\sigma-1)D=h-N .
+\end{equation}
+若 \(p^a\mid h\) 且 \(c\in H^1(L,M)\) 的余限制为零，则 \(Dc\) 在 \(\operatorname{Gal}(L/K)\) 下不变，因为 \(h\) 消去 \(M\)，从而 \(hc=0\)，且 \(Nc=\operatorname{res}_{L/K}\operatorname{cor}_{L/K}c\)。若再有 \(H^0(L,M)=0\)，膨胀—限制正合列中限制映射两旁的群 \(H^i(\operatorname{Gal}(L/K),H^0(L,M))\)（\(i=1,2\)）均为零。因此 \(Dc\) 是底层唯一一个上同调类的限制。
+
+\begin{example}\label{n3:exm:ks-derivative-descent}
+ 在\cref{n3:exm:euler-system-cyclotomic-norm}中取 \(m=5,\ell=31\)。此时 \(31\equiv1\bmod5\)，故 \(u_{155}\) 到 \(K=\mathbb Q(\zeta_5)\) 的范数等于 \(1\)。令 \(p=3\)、\(M=\mu_3\)、\(L=\mathbb Q(\zeta_{155})\)。扩张 \(L/K\) 为三十次循环扩张。将 \(u_{155}\) 取 Kummer 类后，\(D\) 的作用就是取乘积 \(\prod_{i=1}^{29}\sigma^i(u_{155})^i\)。由 \eqref{n3:eq:ks-derivative-operator}，这个乘积被 \(\sigma\) 作用后再除以自身，得到 \(u_{155}^{30}\)，它在 \(L\) 中是立方。域 \(L\) 在 \(3\) 处不分歧，而 \(\mathbb Q(\zeta_3)\) 在 \(3\) 处分歧，故 \(L\) 中的三次单位根只有 \(1\)。上面的下降证明表明，该乘积模立方来自 \(K^\times/(K^\times)^3\) 中唯一的类。
+\end{example}
+
+固定系数 \(M\) 及 Selmer 条件 \(\mathcal F\)。辅助素数须避开为 \(\mathcal F\) 指定的例外位置，使原条件在每个辅助素数处都是未分歧条件。若 \(n\) 是不同辅助素数的积，把原 Selmer 条件 \(\mathcal F\) 在 \(\ell\mid n\) 处改为横截条件，所得条件记为 \(\mathcal F(n)\)。令 \(G_n=\bigotimes_{\ell\mid n}G_\ell\)，空积取 \(\mathbb Z\)。一族类
+\[
+                 \kappa_n\in H^1_{\mathcal F(n)}(\mathbb Q,M)
+                                      \otimes_{\mathbb Z}G_n
+\]
+若对每个不整除 \(n\) 的辅助素数 \(\ell\) 都满足
+\begin{equation}\label{n3:eq:ks-neighbor}
+  (\phi_\ell^{\rm fs}\otimes 1)\operatorname{loc}_\ell(\kappa_n)
+            =\operatorname{loc}_{\ell,s}(\kappa_{n\ell}).
+\end{equation}
+就称为一个\term[Kolyvaginxitong]{Kolyvagin 系统}[Kolyvagin system]\footnote{维克托·亚历山德罗维奇·科雷瓦金（\OriginalName{Виктор Александрович Колывагин}，Viktor Aleksandrovich Kolyvagin，1955 年生），俄罗斯数学家，以分圆单位和椭圆曲线上的 Heegner 点构造上同调类，研究理想类群和椭圆曲线的 Selmer 群。}。左边在 \(\ell\) 处取未分歧类作比较，右边将横截类投到奇异商。两边都在 \(H_s^1(\mathbb Q_\ell,M)\otimes G_{n\ell}\) 中，其中各个 \(G_q\) 按素数排序。
+
+\ProseParagraphBreak
+
+整格 \(T\) 上的系统按各项的辅助素数选取精度。令 \(I_\ell=(\ell-1,P_\ell(1))\subseteq\mathbb Z_p\)，对无平方数 \(n\) 置 \(I_n=\sum_{\ell\mid n} I_\ell\)，其中 \(I_1=0\)。在第 \(n\) 项使用系数 \(T/I_n T\)，条件仍在 \(\ell\mid n\) 处改为横截条件。比较 \(n\) 与 \(n\ell\) 时，先将左边系数约化到 \(T/I_{n\ell}T\)，再按式~\eqref{n3:eq:ks-neighbor}应用相应系数上的有限—奇异比较映射。若 Frobenius 的余核满足\subsecref{n3:subsec:3105:02}的自由秩一条件，该映射就是该小节的同构。首项仍是整系数类 \(\kappa_1\in H^1_{\mathcal F}(\mathbb Q,T)\)。
+
+\ProseParagraphBreak
+
+从 Euler 系统构造上述整格上的类，要同时控制各个辅助素数处的局部化。取典范 Selmer 条件，在 \(p\) 处取全体上同调，在有限素数 \(q\ne p\) 处取限制到最大未分歧扩张后在有理系数上消失的整类。设 \(\mathcal K\) 包含 \(\mathbb Q\) 在 \(\{p\}\cup\mathcal P\) 以外不分歧的最大交换 pro-\(p\) 扩张，因此它也包含分圆 \(\mathbb Z_p\) 塔。设每个 \(\ell\in\mathcal P\) 都满足 \(T/(F_\ell-1)T\) 为循环模，且 \(F_\ell^{p^j}-1\) 对每个 \(j\ge0\) 在 \(T\) 上为单射。再设 \(H^0(\mathbb Q_p,T^*)\) 可除，其中 \(T^*=\operatorname{Hom}(T,\mathbb Q_p/\mathbb Z_p(1))\) 是离散 Tate 对偶。此时可从 \eqref{n3:eq:euler-system-corestriction} 的系统构造整系数 Kolyvagin 系统，且 \(\kappa_1=c_{\mathbb Q}\)。整格系统的定义及其构造见\cite[定义~2.2.1、3.1.3，定理~3.2.4 及附录~A]{MazurRubin2004KolyvaginSystems}。定理修正了多素数的原始派生类，使所得各项满足横截条件及 \eqref{n3:eq:ks-neighbor}。
+
+
+\subsection{对偶 Selmer 群的长度界}
+\label{n3:subsec:3105:04}
+
+现在给出一个整系数的长度界。用 \(\mathcal F^*\) 表示局部 Tate 配对下与 \(\mathcal F\) 正交的条件，写
+\[
+ H=H^1_{\mathcal F}(\mathbb Q,T),\qquad
+ S^*=H^1_{\mathcal F^*}(\mathbb Q,T^*),\qquad \bar T=T/pT .
+\]
+这里采用下列充分条件，以便明确长度界的适用范围。设 \(p\ge5\)，\(\bar T\) 绝对不可约。设存在一个固定全部 \(p\) 幂次单位根的 \(\tau\in G_{\mathbb Q}\) 使 \(T/(\tau-1)T\) 是秩一自由模。令 \(K_0\) 为 \(T\) 的 Galois 作用核所固定的域与 \(\mathbb Q(\mu_{p^\infty})\) 的复合域，要求
+\[
+  H^1(\operatorname{Gal}(K_0/\mathbb Q),\bar T)
+     =H^1(\operatorname{Gal}(K_0/\mathbb Q),T^*[p])=0 .
+\]
+在所有为 \(\mathcal F\) 指定的例外位置，要求局部上同调对给定局部子群的商是无挠 \(\mathbb Z_p\) 模。取模 \(p^a\) 时，局部条件由整格上的条件在上同调中的像给出。辅助素数取遍例外集合外满足前述模 \(p\) 条件的素数；在模 \(p^a\) 的计算中，只用满足 \(\ell\equiv1\bmod p^a\) 且 \(T/(p^aT+(F_\ell-1)T)\) 自由秩一的素数。最后要求\term[Selmerhexinzhi]{Selmer 核心秩}[Selmer core rank]为一，在这里可由下列剩余维数差判定：
+\[
+ \dim_{\mathbb F_p} H^1_{\mathcal F}(\mathbb Q,\bar T)
+   -\dim_{\mathbb F_p}H^1_{\mathcal F^*}(\mathbb Q,T^*[p])=1 .
+\]
+这些是\cite[第~3.5~节，第~5.2~节的开头与定理~4.1.13]{MazurRubin2004KolyvaginSystems}在 \(\mathbb Z_p\) 上的一组假设。它们涉及表示、辅助素数及局部条件，不能由某个单独的上同调类推出。
+
+\ProseParagraphBreak
+
+在这些条件下，Kolyvagin 系统构成秩一自由 \(\mathbb Z_p\) 模。一个系统称为\term[benyuanKolyvaginxitong]{本原 Kolyvagin 系统}[primitive Kolyvagin system]，如果它在剩余表示的系统模中有非零像。本原系统恰为上述自由模的生成元。首项 \(\kappa_1\ne0\) 时，\(S^*\) 有限，\(H\) 自由且秩为一，并且
+\begin{equation}\label{n3:eq:ks-selmer-index}
+            \operatorname{length}_{\mathbb Z_p} S^*
+             \ \le\ \operatorname{length}_{\mathbb Z_p}
+                              (H/\mathbb Z_p\kappa_1).
+\end{equation}
+等号成立当且仅当整个系统本原。这些是\cite[定理~5.2.10，推论~5.2.13 及定理~5.2.14]{MazurRubin2004KolyvaginSystems}的秩一结构结论。检验本原性时可以用带辅助素数的项，即使本原系统的首项属于 \(pH\)，整个系统在模 \(p\) 后仍可能有非零项。
+
+\ProseParagraphBreak
+
+可以把不等式中的差完全算出。取系统模的生成元 \(\eta\)，写 \(\kappa=p^b u\eta\)，其中 \(u\in\mathbb Z_p^\times\)。因 \(\kappa_1\ne0\)，也有 \(\eta_1\ne0\)。取 \(H\) 的基 \(e\)，适当乘以单位后可写 \(\eta_1=p^d e\)。对本原系统 \(\eta\) 用上面的等式，得 \(d=\operatorname{length} S^*\)。现在 \(\kappa_1\) 生成 \(p^{b+d}H\)，所以商的长度为 \(b+d\)。因此把已知系统乘以 \(p\) 会使上界增加一，而对偶 Selmer 群的长度仍为 \(d\)。
+
+\subsection{特征理想的长度界}
+\label{n3:subsec:3105:05}
+
+在分圆塔上，整系数环换为 \(\Lambda=\mathbb Z_p[[\Gamma]]\)，其中 \(\Gamma\simeq\mathbb Z_p\)。设 \(X\) 是与所选局部条件对应的离散对偶 Selmer 群的 Pontryagin 对偶，\(H_\infty\) 是紧系数一侧的整体 Selmer 模，\(z\in H_\infty\) 是相容系统的首项。考虑 \(X\) 有限生成且为扭模、\(H_\infty\) 自由且秩为一、\(z\ne0\) 的情形。在每个高度一素理想 \(\mathfrak q\) 处，局部环 \(\Lambda_{\mathfrak q}\) 都是离散赋值环。若塔上的下降估计在各处给出
+\begin{equation}\label{n3:eq:ks-height-one-bound}
+ \operatorname{length}_{\Lambda_{\mathfrak q}}X_{\mathfrak q}
+     \le \operatorname{length}_{\Lambda_{\mathfrak q}}
+          (H_\infty/\Lambda z)_{\mathfrak q},
+\end{equation}
+那么
+\[
+ \operatorname{char}_\Lambda(X)\ \mid\
+            \operatorname{char}_\Lambda(H_\infty/\Lambda z).
+\]
+事实上，取 \(H_\infty\) 的基 \(e\)，写 \(z=fe\)。右边在 \(\mathfrak q\) 处的长度恰为 \(v_{\mathfrak q}(f)\)。把各个 \(\mathfrak q\) 的不等式代入\secref{n3:sec:2903}的特征理想乘积，便得到所写的整除。若在同一整基和同一局部条件下由显式互反律确定 \((f)=(L_p)\)，按理想包含写即为
+\[
+                       (L_p)\ \subseteq\ \operatorname{char}_\Lambda(X).
+\]
+一般表示在塔上的扭性与估计 \eqref{n3:eq:ks-height-one-bound} 需要独立证明。\cite[定义~5.3.8--5.3.9，定理~5.3.6、5.3.10]{MazurRubin2004KolyvaginSystems}在其分圆变形及局部条件下给出了以首项指数表述的定理。其中的 \(\Lambda\) 本原性逐个检验高度一素理想，与底层系统模 \(p\) 后非零的本原性是两个条件。从底层 \(\mathbb Z_p\) 上的一次验算，无法分别确定各个高度一素理想处的长度。
+
+\subsection{本原性与反向整除}
+\label{n3:subsec:3105:06}
+
+要从整除得到相等，必须确定每个高度一素理想处的长度差均为零。例如已知 \(\operatorname{char}_\Lambda(X)\) 有生成元 \(g\)，且 \(L_p=gh\)，则所需的反向整除等价于 \(h\) 在 \(\Lambda\) 中是单位。若适用的定理把 \(\mathfrak q\) 处的等号归结为系统在该处的本原性，就可将辅助项约化，检查是否有派生类在该处仍非零。另一条途径是用独立的指数公式确定这些差的总和。若每一个差都非负，而总和为零，每一个差也必须为零。分圆单位与类群的比较中，可先由 Euler 系统按特征得到类数的上界，再用解析类数公式给出各分量乘积的等式，见\cite[定理~6.1.7、6.1.9 及其证明]{MazurRubin2004KolyvaginSystems}。
+
+\begin{example}\label{n3:exm:ks-real-five-unit}
+ 在最小的实二次分圆例子 \(K=\mathbb Q(\sqrt5)\) 中，可以把一个奇素数分量的两个指数都算出来。令 \(p=3\)，置 \(\varepsilon=(1+\sqrt5)/2\)。从 \(\mathbb Q(\zeta_5)\) 到 \(K\) 取 \(1-\zeta_5\) 的范数得到
+ \[
+  \alpha=2-(\zeta_5+\zeta_5^{-1})=(5-\sqrt5)/2,\qquad
+  \alpha/\alpha'=(3-\sqrt5)/2=\varepsilon^{-2},
+ \]
+ 其中撇号表示 \(K\) 的非平凡自同构。这个比值是分圆单位，它生成单位群的 \(3\) 进完备化。为此，先在 \(\sqrt5>0\) 的嵌入下考察正单位。若 \(1<x<\varepsilon\) 是单位，当范数为 \(1\) 时有 \(2<x+1/x<\sqrt5\)，当范数为 \(-1\) 时有 \(0<x-1/x<1\)。两式中的中项分别是相应情形下的整数迹，均不可能。乘以适当的 \(\varepsilon\) 的幂，可把任一正单位移到区间 \([1,\varepsilon)\)，所以全部单位由 \(-1,\varepsilon\) 生成。取 \(3\) 进完备化后，符号消失，而 \(-2\) 是 \(\mathbb Z_3\) 中的单位，这就证明了所断言的生成性。
+
+ 另一方面，Minkowski 界为 \(\sqrt5/2<2\)，故每个理想类含有范数为一的整理想，类群平凡。因此，类群和单位对分圆单位的商在 \(3\) 处的长度都等于零。
+\end{example}

@@ -1,0 +1,134 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2600 至 2606 行。
+
+\section{整体 Langlands 对应与函子性}
+\label{n2:sec:3204}
+
+一个权至少二的全纯新形式，在每个好素数处都有一个二次 Hecke 多项式。能否找到同一个整体 Galois 表示，使这些多项式在各处都由 Frobenius 的作用给出？Eichler、Shimura 与 Deligne 的构造给出了这样的 \(\ell\) 进表示，比较时须避开辅助素数 \(\ell\)。要同局部 Langlands 参数比较，还须换算 Frobenius 的方向和模形式的权。下面还将看到，限制到二次扩张或取对称幂怎样改变这些参数。
+
+\subsection{新形式的 Galois 表示}
+\label{n2:subsec:3204:01}
+
+取首项为一的新尖点形式 \(f\in S_k(\Gamma_0(M),\chi)\)，其中 \(k\ge2\)。记其 Fourier 系数为 \(a_n\)，系数域为 \(K_f=\mathbb Q(a_n:n\ge1)\subset\mathbb C\)。当 \(p\nmid M\) 时，由 Hecke 递推，\(\chi(p)=(a_p^2-a_{p^2})/p^{k-1}\) 也在 \(K_f\) 中。固定素数 \(\ell\) 及嵌入 \(\iota_\ell:K_f\hookrightarrow\overline{\mathbb Q}_\ell\)，记相应位置为 \(\lambda\)。对于 \(p\nmid M\ell\)，令 \(F_p\) 为算术 Frobenius 的一个提升，它在剩余域上作用为 \(x\mapsto x^p\)。
+
+\begin{theoremdefinition}[Eichler--Shimura--Deligne]\label{n2:thm:3204:newform}
+ 设 \(f\) 是上述权 \(k\ge2\) 的归一化新形式。取素数 \(\ell\) 并选定系数域的 \(\ell\) 进嵌入。存在连续的半单表示
+ \[
+ \rho_{f,\ell}\colon \operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)
+             \longrightarrow\mathrm{GL}_2(\overline{\mathbb Q}_\ell).
+ \]
+ 它可以在完备化 \(K_{f,\lambda}\) 上定义，在 \(M\ell\) 以外不分歧，在每个 \(p\nmid M\ell\) 处满足
+ \begin{equation}\label{n2:eq:3204:newform}
+ \det(1-X\rho_{f,\ell}(F_p))
+       =1-a_pX+\chi(p)p^{k-1}X^2 .
+ \end{equation}
+ 右边的系数通过 \(\iota_\ell\) 取值。这样的半单表示在同构意义下唯一，称为与 \(f\) 及所选嵌入相联系的 \(\ell\) 进 Galois 表示。
+\end{theoremdefinition}
+
+ 存在性来自 Eichler、Shimura 与 Deligne 的构造。第三卷第~23.2.3~小节给出了在 \(K_{f,\lambda}\) 上的陈述，并说明模曲线的上同调怎样给出这个表示。几何构造可查\cite[第~36--37~页，定理~2 及其后的模曲线解释]{Carayol-Modular-Galois}。在权二、平凡特征的情形，模曲线的 Hecke 对应在好素数处约化后是 Frobenius 对应与其转置之和。在 \(f\) 对应的二维上同调空间上，几何 Frobenius \(\Phi_p\) 因而满足
+\[
+ \Phi_p+p\Phi_p^{-1}=a_p,\qquad \Phi_p^2-a_p\Phi_p+p=0 .
+\]
+ 在这个空间上 \(\det\Phi_p=p\)，将二次式同 Cayley--Hamilton 恒等式比较，便得到 \(\operatorname{tr}\Phi_p=a_p\)。取上同调表示的对偶后，算术 Frobenius \(F_p=\Phi_p^{-1}\) 作用为原矩阵 \(\Phi_p\) 的转置，所以在本书的 \(\rho_{f,\ell}\) 中具有同样的迹与行列式。高权时则需在模曲线上采用随权数而变的系数层。
+
+\ProseParagraphBreak
+
+为证唯一性，设两个连续半单表示都满足式~\eqref{n2:eq:3204:newform}。比较一次项，它们在所有 \(p\nmid M\ell\) 的 Frobenius 共轭类上同迹。由第一卷定理~21.2.4（Chebotarev 密度定理），给定有限 Galois 商中的一个元素，总能找到 \(p\nmid M\ell\)，使 \(F_p\) 在商中的像与该元素共轭。将共轭元提升到绝对 Galois 群，就得到 \(F_p\) 的一个共轭元，其像恰是指定元素。因此这些 Frobenius 共轭类的并在绝对 Galois 群中稠密。迹是连续函数，故两个表示处处同迹。最后把两个表示作直和，取群像在其自同态环中张成的代数。这是有限维代数，直和是它的忠实半单模，所以代数的根基为零。代数闭域上，半单代数是矩阵代数的直积；每个直积分量的中心幂等元在一个模上的迹等于该简单模的维数乘以重数。迹在整个代数上相等，故两个表示中各简单模的重数相同。
+
+\ProseParagraphBreak
+
+反过来，给定一个几乎处处无分歧的连续二维 \(\ell\) 进表示，也可以问，是否存在同一个全纯新形式，使它在几乎所有素数处的 Hecke 多项式与给定的 Frobenius 多项式一致？这是\term[zishouxing]{自守性}[automorphy]问题的一种情形。若要求这个新形式有指定的权 \(k\)，由式~\eqref{n2:eq:3204:newform} 可见，仅行列式就必须在好素数处取 \(\chi(p)p^{k-1}\) 的形式，其中 \(\chi\) 是同一个 Dirichlet 特征。
+
+\subsection{局部与整体对应的相容性}
+\label{n2:subsec:3204:02}
+
+设 \(p\nmid M\ell\)，把 \(a_p,\chi(p)\) 按 \(f\) 原有的复嵌入看作复数。设 \(A_p,B_p\) 是
+\(T^2-a_pT+\chi(p)p^{k-1}\) 的两个根。\chapref{n2:ch:29}将 \(f\) 提升为酉规范的自守表示 \(\pi_f\)。记其 \(p\) 分量的 Satake 参数为 \(\alpha_p,\beta_p\)。由式~\eqref{n2:eq:2502:euler}，将算术 \(L\) 函数的自变量从 \(s\) 平移到 \(s+(k-1)/2\)，就有
+\begin{equation}\label{n2:eq:3204:unitary}
+ \{\alpha_p,\beta_p\}
+ =\{p^{-(k-1)/2}A_p,\ p^{-(k-1)/2}B_p\}.
+\end{equation}
+因此 \(\alpha_p+\beta_p=p^{-(k-1)/2}a_p\)，而 \(\alpha_p\beta_p=\chi(p)\)，与\secref{n2:sec:2903}的球参数公式及\secref{n2:sec:2905}的 Hecke 本征值换算一致。
+
+\ProseParagraphBreak
+
+这里还要分清算术 Frobenius 与几何 Frobenius。选定域同构 \(\iota:\overline{\mathbb Q}_\ell\xrightarrow{\sim}\mathbb C\)，使 \(\iota\circ\iota_\ell\) 为 \(K_f\) 原有的复嵌入。记 \(\Phi_p=F_p^{-1}\)，则
+\(\rho_{f,\ell}^{\vee}(\Phi_p)={}^{t}\rho_{f,\ell}(F_p)\)。取对偶时要对矩阵取逆，将 \(F_p\) 换成 \(\Phi_p\) 也要取一次逆。两次取逆相消，所以在对偶表示中，\(\Phi_p\) 的本征值经 \(\iota\) 换成复数后仍为 \(A_p,B_p\)。因 \(|\Phi_p|=p^{-1}\)，再用 \(|\cdot|^{(k-1)/2}\) 扭曲 Weil 参数，就得到式~\eqref{n2:eq:3204:unitary} 的两个根。
+
+ \ProseParagraphBreak
+
+现在只假设 \(p\ne\ell\)，允许 \(p\mid M\)。将 \(\rho_{f,\ell}^{\vee}\) 限制到 \(p\) 处的分解群，按\secref{n2:sec:3201}取 Weil--Deligne 参数并作 Frobenius 半单化，再通过 \(\iota\) 延拓标量，记所得复参数为 \(\sigma_p\)。写 \(\pi_{\rm L}\) 表示\hyperref[n2:sec:3203]{上一节}从参数到表示的局部 Langlands 对应。Carayol 陈述定理时用的是 Hecke 对应
+\[
+ \pi_{\rm H}(\sigma_p)=\pi_{\rm L}(\sigma_p^\vee)\otimes|\det|^{-1/2}.
+\]
+ 在好素数处，\(\pi_{\rm L}(\sigma_p)\) 的球参数是 \(A_p,B_p\)，故 \(\pi_{\rm H}(\sigma_p)\) 的球参数为 \(p^{1/2}A_p^{-1},p^{1/2}B_p^{-1}\)。用式~\eqref{n2:eq:3204:unitary}可见，这正是 \(\pi_{f,p}^{\vee}\otimes|\det|^{(k-2)/2}\) 的球参数。Carayol 的相容定理采用这一整体权归一化，在 \(p\mid M,\ p\ne\ell\) 时也有 \(\pi_{\rm H}(\sigma_p)\simeq \pi_{f,p}^{\vee}\otimes|\det|^{(k-2)/2}\)。由上式，先在两边扭以 \(|\det|^{1/2}\)，得到 \(\pi_{\rm L}(\sigma_p^\vee)\simeq\pi_{f,p}^\vee\otimes|\det|^{(k-1)/2}\)。局部对应保持对偶，而取对偶使扭曲的指数变号，故
+\[
+ \pi_{\rm L}(\sigma_p)\simeq \pi_{f,p}\otimes|\det|^{-(k-1)/2}.
+\]
+ 所以将 \(\sigma_p\) 扭以 \(|\cdot|^{(k-1)/2}\) 后，得到本书酉归一化下的 \(\pi_{f,p}\) 所对应的参数。两种对应的关系、权的归一化及坏处相容性见\cite[第~34、36~页，第~1.1、1.4~节；第~39~页，第~3.2~节；第~41--43~页，定理~3、4 及第~4.3~节]{Carayol-Modular-Galois}。
+
+ \ProseParagraphBreak
+
+ 例如 \(\pi_{f,p}\) 若是 Steinberg 表示的无分歧扭曲，单值算子的秩就是一。Euler 因子只取它的核上那一个 Frobenius 本征值；若把单值算子误取为零，即使 Weil 表示保持不变，也会得到二次分母。在 \(p=\ell\) 处，底域的剩余特征等于系数所用的素数 \(\ell\)，从 Galois 表示取参数须改用 \(p\) 进 Hodge 理论。
+
+\subsection{基变换与对称幂转移}
+\label{n2:subsec:3204:03}
+
+有了一个自守表示，可以先对它的各个局部参数作同一运算，再问所得参数是否仍来自同一个自守表示。这类问题属于\term[Langlandshanzixing]{Langlands 函子性}[Langlands functoriality]的范围。下面看两种已经实现的转移。
+
+\ProseParagraphBreak
+
+先取数域的二次扩张 \(E/F\)。给定 \(\mathrm{GL}_2(\mathbb A_F)\) 的不可约酉尖点表示 \(\pi\)，Arthur--Clozel 的循环基变换定理在 \(\mathrm{GL}_2(\mathbb A_E)\) 上给出它的\term[jibianhuan]{基变换}[base change]。设 \(\eta_{E/F}\) 为类域论给出的二次特征。若 \(\pi\not\simeq\pi\otimes(\eta_{E/F}\circ\det)\)，基变换仍是尖点表示。若两者同构，基变换是 \(E\) 的两个互为 Galois 共轭的不同 Hecke 特征的自守和，即从上三角子群按这两个特征作规范化诱导所得的表示。这里采用 \cite[第三章第~202--203~页定理~4.2、第~212~页定理~5.1]{Arthur-Clozel-BaseChange} 的二次情形。
+
+\ProseParagraphBreak
+
+在 \(E/F\) 与 \(\pi\) 同时无分歧的有限位置 \(v\)，取 \(w\mid v\)，记剩余域次数为 \(d=[k_w:k_v]\)。在无分歧 Weil 商中有 \(\Phi_w=\Phi_v^d\)，因为 \(q_w=q_v^d\)。因此从 \(W_{F_v}\) 限制到 \(W_{E_w}\)，就把参数 \(\{\alpha,\beta\}\) 变为 \(\{\alpha^d,\beta^d\}\)。在分裂位置，两个 \(w\) 各得到原来的一对参数。在惰性位置，\(d=2\)，新的参数和为 \((\alpha+\beta)^2-2\alpha\beta\)。
+
+\ProseParagraphBreak
+
+第二种运算保持底域而提高维数。对一个二维空间 \(V\) 作 \(m\) 次对称幂。设 \(e_1,e_2\) 是某个半单矩阵的本征基，相应的本征值为 \(\alpha,\beta\)。在 \(\operatorname{Sym}^m V\) 的基向量
+ \(e_1^{m-j}e_2^j\) 上，该矩阵作用为乘以 \(\alpha^{m-j}\beta^j\)，其中 \(0\le j\le m\)。对 \(\mathbb Q\) 上权至少二的无复乘全纯新形式，Newton 与 Thorne 在正则代数归一化下证明，每个 \(m\ge1\) 都有到 \(\mathrm{GL}_{m+1}(\mathbb A_{\mathbb Q})\) 的尖点自守提升，且每个位置的参数都是原局部参数的 \(m\) 次对称幂\cite[第~117~页，定理~A]{Newton-Thorne-Symmetric-II}。换回本书的酉归一化时，原二维参数乘上的模特征，在对称幂参数上只须换成它的 \(m\) 次幂。无复乘条件排除了由虚二次域 Hecke 特征作自守诱导得到的形式。在有复乘的情形，对称幂提升仍存在，但某些会分解成较低秩表示的自守和。
+
+\begin{example}\label{n2:exm:3204:inert-symmetric}
+ 取权十二、层一的 \(\Delta\)，在 \(p=2\) 处有 \(a_2=-24\)。记酉归一化的两个参数为 \(\alpha,\beta\)。
+ 因 \(\alpha\beta=1\) 而 \((\alpha+\beta)^2=24^2/2^{11}=9/32\)，在 \(2\) 惰性的二次扩张（如 \(\mathbb Q(\sqrt5)\)）上，基变换后参数的迹为 \(-55/32\)。事实上，\((1+\sqrt5)/2\) 的极小多项式 \(T^2-T-1\) 模二不可约，且判别式为奇数，故 \(2\) 确实惰性。作对称平方时，三个本征值则为 \(\alpha^2,1,\beta^2\)，所以迹为 \(-23/32\)。两次计算相差的 \(1\) 来自对称平方中 \(e_1e_2\) 这一维。
+\end{example}
+
+\subsection{函数域上的整体对应}
+\label{n2:subsec:3204:04}
+
+在数域上，权决定全纯新形式的无穷分量，也决定式~\eqref{n2:eq:3204:unitary} 中的平移。对数域上一般的 \(\mathrm{GL}_n\)，若要同来自几何的 \(\ell\) 进表示比较，须对无穷分量加上相应的代数性条件。一般的整体对应仍有未解决的情形。转向有限域上曲线的函数域后，每个位置都是非 Archimedes 的，在有限阶中心特征的条件下，所有秩的尖点对应都已成立。
+
+ \ProseParagraphBreak
+
+ 设 \(X\) 是有限域 \(\mathbb F_q\) 上光滑、射影、几何连通的曲线，\(F=\mathbb F_q(X)\)，固定 \(\ell\nmid q\) 及同构 \(\overline{\mathbb Q}_\ell\simeq\mathbb C\)。函数域的每个位置都是曲线上的闭点。若一个定义在 \(\mathbb Q_\ell\) 的有限扩张上的连续 \(\ell\) 进表示只在有限多个位置分歧，删去这些闭点后，表示在其余各点都无分歧，因而可以视为开曲线上的局部常值 \(\ell\) 进层。Laurent Lafforgue 的对应定理在每个秩 \(n\ge1\) 上给出下列双射\cite[第~157--158~页，定理~VI.9]{Lafforgue-Chtoucas}。
+\begin{itemize}
+ \item 一侧取 \(\mathrm{GL}_n(\mathbb A_F)\) 的不可约尖点自守表示的同构类，要求中心特征为有限阶。
+ \item 另一侧取 \(\operatorname{Gal}(\overline F/F)\) 的 \(n\) 维连续不可约 \(\overline{\mathbb Q}_\ell\) 表示的同构类，要求可在 \(\mathbb Q_\ell\) 的有限扩张上定义、只在有限多个位置分歧，且行列式为有限阶。
+\end{itemize}
+ 对应的两者恰在同一组位置分歧。在无分歧位置，两个局部 \(L\) 因子的分母相同，因此两侧有相同的一组参数。原文以 \(Z=q^{-s}\) 为变量，在闭点 \(x\) 的行列式中用几何 Frobenius（算术 Frobenius 的逆），配上的变量是 \(Z^{\deg x}\)\cite[第~152~页]{Lafforgue-Chtoucas}。例如 \(\deg x=2\) 时，\(Z^{\deg x}=q^{-2s}=q_x^{-s}\)，正是本章按该处的剩余域大小所写的变量。
+
+\ProseParagraphBreak
+
+取两对相应的对象 \(\pi\leftrightarrow\sigma\)、\(\pi'\leftrightarrow\sigma'\)，允许两个秩不同。定理还保证，在每个位置 \(v\)，包括分歧位置，自守侧的 \(\pi_v\times\pi'_v\) 与 Galois 侧的 \(\sigma_v\otimes\sigma'_v\) 给出相同的局部 \(L\) 因子和局部常数。比较局部常数时，两侧使用同一个局部加法特征。若按\chapref{n2:ch:30}的写法把第二个表示换成对偶，则 Galois 侧也要同时换成 \((\sigma'_v)^\vee\)。
+
+\subsection{几何 Langlands 的 Hecke 本征条件}
+\label{n2:subsec:3204:05}
+
+设 \(X\) 是光滑连通的复射影曲线。曲线上仍有向量丛和局部系统，却不能像在有限域上那样从闭点取 Frobenius 迹。几何 Langlands 理论直接让 Hecke 对应作用在层上。以 \(\mathrm{GL}_n\) 为例，记 \(\mathrm{Bun}_n\) 为参数化秩 \(n\) 向量丛的模叠。一次 Hecke 修改由点 \(x\in X\) 及两个向量丛 \(\mathcal M'\subset\mathcal M\) 给出，要求 \(\mathcal M/\mathcal M'\simeq\mathbb C_x\)，其中右边是支撑在 \(x\) 的一维摩天层。因而两丛在 \(x\) 以外相同，次数相差一。
+
+\ProseParagraphBreak
+
+将 \(\mathrm{Bun}_n\) 上的非零层复形 \(\mathcal A\) 沿记录 \(\mathcal M\) 的投影拉回，再沿记录 \((x,\mathcal M')\) 的投影作导出推前，得到 \(X\times\mathrm{Bun}_n\) 上的 \(H_1(\mathcal A)\)。给定 \(X\) 上秩 \(n\) 的局部系统 \(\mathcal E\)，要求 \(\mathcal A\) 以 \(\mathcal E\) 为 Hecke 本征值。按下引原文不预先平移次数的约定，对标准表示，这个条件写成
+\[
+ H_1(\mathcal A)\simeq(\mathcal E\boxtimes\mathcal A)[-(n-1)] .
+\]
+ 方括号表示复形的次数平移。这里的同构在 \(X\times\mathrm{Bun}_n\) 上给出，因而随 \(x\) 一起变化；完整的本征条件还要和对偶群的其他表示及张量运算相容\cite[作者稿第~43--46~页，第~3.7--3.8~节，式~(3.9)]{Frenkel-Geometric-Langlands}。
+
+\ProseParagraphBreak
+
+秩一情形的次数平移为零，且修改后的线丛由 \(x\) 和原线丛 \(L=\mathcal M'\) 唯一确定，即 \(\mathcal M=L(x)\)，次数从 \(d\) 增至 \(d+1\)。线丛的同构类组成 \(\operatorname{Pic}(X)\)。记 \(h(x,L)=L(x)\)，令 \(\mathcal A\) 为与秩一局部系统 \(\mathcal E\) 相应的本征局部系统，条件便写成
+\[
+ h^*\mathcal A\simeq \mathcal E\boxtimes\mathcal A .
+\]
+在 \((x,L)\) 取纤维，这恰是 \(\mathcal A_{L(x)}\simeq\mathcal E_x\otimes\mathcal A_L\)。其构造见 \cite[作者稿第~49~页，式~(4.1) 及随后证明]{Frenkel-Geometric-Langlands}。例如 \(\mathcal E\) 是常数的秩一局部系统时，在每个 \(\operatorname{Pic}^d(X)\) 上均取常数局部系统即可。回到带有 Frobenius 作用的有限域版本。若 \(x,L\) 均定义在 \(\mathbb F_q\) 上，对纤维同构两边取几何 Frobenius 的迹，右边的迹就成为两个迹的乘积。这样在曲线上移动一次线丛，便恢复了函数在一次 Hecke 平移下乘上本征值的等式。

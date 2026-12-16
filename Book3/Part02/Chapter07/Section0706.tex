@@ -1,0 +1,111 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 7.6 Mordell–Weil 定理
+% 纲要位置：数论计划纲要.md，第 3082 行。
+
+\section{Mordell--Weil 定理}
+\label{n3:sec:0706}
+
+由\cref{n3:thm:weak-mordell-weil}，\(E(K)/2E(K)\) 只有有限多个类。先在每一类中选一个点。对任意 \(P\in E(K)\)，减去和它同类的代表 \(R\)，所得 \(P-R\) 就是某个 \(K\)-有理点 \(Q\) 的两倍。若在 \(Q\) 上重复这一步，并且最终到达一个固定的有限集合，就能将 \(P\) 写成这些代表和有限集合中各点的整数线性组合。下面估计减去 \(R\) 再除以二会将典范高度降到什么范围。
+
+% 纲要位置：数论计划纲要.md，第 3084 行。
+% 纲要条目：有限商代表元及其统一高度界
+\subsection{模倍点的陪集代表}
+\label{n3:subsec:0706:01}
+
+在 \(E(K)/2E(K)\) 的每个类中选一个点，把这些代表元组成的集合记作 \(\mathcal R\)，其中零类取代表元 \(O\)。由\cref{n3:thm:elliptic-canonical-height}，典范高度非负。对 \(P\in E(K)\) 记
+\[
+    u(P)=\sqrt{\widehat h(P)}.
+\]
+在以下下降中始终使用同一组代表元。令 \(B=\max_{R\in\mathcal R}u(R)\)，则减去任何一个代表元时都能用同一个 \(B\) 估计高度平方根 \(u(P)\) 的变化。
+
+% 纲要位置：数论计划纲要.md，第 3085 行。
+% 纲要条目：除点选择与高度收缩
+\subsection{除点的高度}
+\label{n3:subsec:0706:02}
+
+给定 \(P\in E(K)\)，取与 \(P\) 同类的 \(R\in\mathcal R\)。由陪集相等的定义，存在 \(Q\in E(K)\) 满足 \(2Q=P-R\)。若换一个解，两解之差是二阶挠点或原点。挠点与任意点的配对为零，因此所有这些 \(Q\) 的典范高度都相同。由倍点公式及平行四边形恒等式，
+\[
+   4\widehat h(Q)=\widehat h(P-R)
+   =2\widehat h(P)+2\widehat h(R)-\widehat h(P+R).
+\]
+略去非正的末项，就得到
+\(\widehat h(Q)\le(\widehat h(P)+B^2)/2\)。只要 \(\widehat h(P)>B^2\)，新的点就有较小的高度。
+
+% 纲要位置：数论计划纲要.md，第 3086 行。
+% 纲要条目：加法误差的统一控制
+\subsection{平移的高度估计}
+\label{n3:subsec:0706:03}
+
+在固定数域上，结合有界高度点的有限性，刚才的严格下降已能保证过程终止。若还想用起点高度和 \(B\) 给出步数上界，可以利用高度配对来估计 \(\sqrt{\widehat h(P-R)}\)。由 Cauchy--Schwarz 不等式，
+\[
+ \begin{aligned}
+ \widehat h(P-R)
+    &=\widehat h(P)-2\langle P,R\rangle+\widehat h(R)\\
+    &\le u(P)^2+2u(P)u(R)+u(R)^2.
+ \end{aligned}
+\]
+取平方根，再用 \(u(2Q)=2u(Q)\)，便有
+\begin{equation}\label{n3:eq:mw-descent-contraction}
+   u(Q)\le \tfrac12\bigl(u(P)+B\bigr).
+\end{equation}
+这里的 \(B\) 统一控制所有陪集。若直接比较两个高度 \(\widehat h(P-R)\) 与 \(\widehat h(P)\)，交叉项还随 \(P\) 变化。例如取一个非挠点 \(R\) 及 \(P=nR\)，两高度的差就等于 \((1-2n)\widehat h(R)\)。
+
+% 纲要位置：数论计划纲要.md，第 3087 行。
+% 纲要条目：有限步降入有界高度集合
+\subsection{高度下降的终止}
+\label{n3:subsec:0706:04}
+
+从 \(P_0=P\) 出发，每次选取代表元 \(R_j\in\mathcal R\) 和点 \(P_{j+1}\in E(K)\)，使 \(P_j=R_j+2P_{j+1}\)。把式~\eqref{n3:eq:mw-descent-contraction}两边减去 \(B\) 后，逐次代入，得到
+\[
+ u(P_j)-B\le 2^{-j}\bigl(u(P)-B\bigr).
+\]
+取 \(j\) 使 \(2^j\ge\max\{1,u(P)-B\}\)，则 \(u(P_j)\le B+1\)。若起点已经满足这个界，直接取 \(j=0\)。于是下降总能在有限步内到达集合
+\[
+       \mathcal S=\{T\in E(K):\widehat h(T)\le(B+1)^2\}.
+\]
+将每步的等式代回，原来的点就写成
+\[
+       P=R_0+2R_1+\cdots+2^{j-1}R_{j-1}+2^jP_j,
+       \qquad P_j\in\mathcal S .
+\]
+当 \(j=0\) 时，右端只留下 \(P_0\)。
+
+% 纲要位置：数论计划纲要.md，第 3088 行。
+% 纲要条目：有限生成性与秩
+\subsection{有限生成性与秩}
+\label{n3:subsec:0706:05}
+
+\begin{theorem}[Mordell--Weil]\label{n3:thm:mordell-weil}
+  设 \(K\) 是数域，\(E/K\) 是椭圆曲线。群 \(E(K)\) 是有限生成交换群。
+\end{theorem}
+\begin{proof}
+  弱 Mordell--Weil 定理保证代表元集 \(\mathcal R\) 有限。对固定数域 \(K\)，
+  \cref{n3:thm:height-pairing}的有界高度有限性又说明 \(\mathcal S\) 有限。
+  由于 \(\mathcal R\subseteq\mathcal S\)，上面的展开把每个 \(K\)-有理点写成 \(\mathcal S\) 中各点的整数线性组合，故这个有限集生成 \(E(K)\)。
+\end{proof}
+
+由\term[MordellWeildingli]{Mordell--Weil 定理}[Mordell--Weil theorem]和有限生成交换群的结构定理，可取某个非负整数 \(r\)，使
+\[
+       E(K)\simeq \mathbb Z^r\oplus E(K)_{\mathrm{tors}} .
+\]
+这里的挠子群是有限群，整数 \(r\) 由群唯一确定，称为 \(E\) 在 \(K\) 上的\term[MordellWeilzhi]{Mordell--Weil 秩}[Mordell--Weil rank]。对任何 \(m\ge2\)，自由部分模 \(m\) 有 \(m^r\) 个元素。在有限挠子群上，乘 \(m\) 的核与余核的阶相等，核恰为 \(E(K)[m]\)。因此
+\begin{equation}\label{n3:eq:mw-finite-quotient-rank}
+       \#\bigl(E(K)/mE(K)\bigr)=m^r\,\#E(K)[m].
+\end{equation}
+例如\secref{n3:sec:0703}已经求出 \(y^2=x^3-x\) 在 \(\mathbb Q\) 上的四个点，每个点都被乘二映到原点。这条曲线的秩为零，模倍点的商群仍有四个元素。
+
+% 纲要位置：数论计划纲要.md，第 3089 行。
+% 纲要条目：满秩子群的指数　（存在性证明与有效求基的差别）
+\subsection{满秩子群的指数}
+\label{n3:subsec:0706:06}
+
+若能找出一组覆盖所有陪集的代表元，便可用它们的高度算出 \(B\) 的一个上界，从而确定下降要用的高度界。Mordell--Weil 定理保证这样的有限集存在，却没有给出找全代表元的算法。即使已知秩 \(r\) 并且找到了 \(r\) 个模挠线性无关的点，还须检验它们的类是否生成整个自由商 \(E(K)/E(K)_{\mathrm{tors}}\)。在自由商的一组基下，这 \(r\) 个类的坐标组成一个行列式非零的整数矩阵，所生成子群的指数就是行列式的绝对值。
+
+\ProseParagraphBreak
+
+例如在自由循环群 \(\mathbb Z P\) 中，\(3P\) 在模二的商中代表唯一的非零类，却只生成指数为三的子群。
+\begin{example}\label{n3:exm:mw-3-5-positive-rank}
+  回到 \(E:y^2=x^3-2\) 上的点 \(P=(3,5)\)。判别式 \(-1728\) 在 \(5,7\) 处都是单位。在 \(\mathbb F_5\) 上，立方映射是双射，每个 \(y\) 恰好对应一个满足 \(x^3=y^2+2\) 的 \(x\)，连同 \(O\) 共六个点。在 \(\mathbb F_7\) 上，非零立方只有 \(1,-1\)，各有三个原像。只有 \(-1-2\equiv4\) 是平方，而 \(x=0\) 时的 \(-2\) 也不是平方，故共有 \(3\cdot2+1=7\) 个点。
+
+  若有素数阶 \(\ell\) 的有理挠点，\cref{n3:prop:good-prime-to-p-specialization}说明，它在剩余特征异于 \(\ell\) 的好约化处仍有阶 \(\ell\)。当 \(\ell\ne5,7\) 时，\(\ell\) 必须同时整除六和七。当 \(\ell=5\) 时看模七，当 \(\ell=7\) 时看模五，也都不可能。若有非零挠点，它的某个倍点必有素数阶，故有理挠子群平凡。点 \(P\ne O\)，其整数倍互不相同，于是 \(E(\mathbb Q)\) 的秩至少为一。这个计算只给出了秩的下界。即使能进一步证明秩为一，也只说明 \(P\) 生成的子群指数有限。要断定它生成 \(E(\mathbb Q)\)，还须验证这个指数为一。\hyperref[n3:ch:08]{下一章}将通过各位置的可解性来限制式~\eqref{n3:eq:mw-finite-quotient-rank}左边的大小。
+\end{example}

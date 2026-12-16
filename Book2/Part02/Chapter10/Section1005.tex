@@ -1,0 +1,185 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 10.5 Chebotarev 自然密度定理及其余项
+% 纲要位置：数论计划纲要.md，第 1726 行。
+
+\section{Chebotarev 自然密度定理及其余项}
+\label{n2:sec:1005}
+
+\chapref{n2:ch:07}用 \(X^3-2\) 说明了 Frobenius 置换怎样记录多项式模 \(p\) 的分解。这个三次式模 \(5\) 有一个根，模 \(7\) 没有根，模 \(31\) 有三个根。略去 \(2,3\) 两个坏素数，在不超过 \(x\) 的其余素数中，这三种情形各占多少？对每种情形，第一卷的 Chebotarev 密度定理（定理~21.2.4）给出了带 \(p^{-\sigma}\) 权的比例在 \(\sigma\downarrow1\) 时的极限。本节要直接计算不超过 \(x\) 的素数中，每种情形出现的比例。
+
+\ProseParagraphBreak
+
+对一般数域，计数的上限 \(x\) 限制的是素理想的绝对范数。先在循环扩张中求出每个 Frobenius 元素对应的计数，再处理一般 Galois 扩张。为此固定所求共轭类中的一个元素，取它生成的循环子群，再到该子群的固定域上计数。只有相对剩余次数为一的素理想在这一步保留底域素理想的范数，因而能用于换算底域的计数。
+
+% 纲要位置：数论计划纲要.md，第 1728 行。
+% 纲要条目：Hecke \(L\) 函数的零点
+% 编写要求：注明所用的边界性质与增长估计。
+\subsection{Hecke \texorpdfstring{\(L\)}{\detokenize{L}} 函数的零点}
+\label{n2:subsec:1005:01}
+
+设 \(E/M\) 是群为 \(H\) 的有限循环数域扩张。将 \(\xi\in\widehat H\) 与第一卷有限层的整体互反律（定理~19.4.5）中的满射复合，得到一个有限阶 Hecke 特征。记其本原 \(L\) 函数为 \(L_M(s,\xi)\)。在未分歧素理想 \(\mathfrak q\) 处，整体互反映射将当地的统一化元送到算术 Frobenius \(h_{\mathfrak q}\in H\)，所以 Hecke 特征在这个统一化元上取值 \(\xi(h_{\mathfrak q})\)。
+
+\ProseParagraphBreak
+
+若 \(\xi\) 平凡，便得到 \(\zeta_M\)。若 \(\xi\) 非平凡，相应的 Hecke 特征在模一的 idèle 类群上仍非平凡。否则它会经正实乘法群分解，但连通的正实乘法群没有非平凡的有限连续商。因此由\cref{n2:thm:tate-completed-Hecke}，非平凡特征的完成函数是整函数。由式\eqref{n2:eq:tate-completed-Hecke}，除去导子幂与无穷处的 \(\Gamma\) 因子相当于乘以整函数，所以有限部分 \(L_M(s,\xi)\) 也是整函数。
+
+\begin{lemma}\label{n2:lem:chebotarev-hecke-boundary}
+ 对有限循环数域扩张 \(E/M\)，对每个非平凡特征 \(\xi\)，\(L_M(s,\xi)\) 在 \(\Re s=1\) 上处处非零。平凡特征的 \(\zeta_M(s)\) 在这条直线的 \(s=1\) 处有单极点，其余各点全纯且非零。
+\end{lemma}
+\begin{proof}
+ 对任一数域 \(F\) 和实数 \(\sigma>1\)，展开 \(\zeta_F\) 的 Euler 对数。每个素理想幂的系数非负，由 \(3+4\cos u+\cos(2u)=2(1+\cos u)^2\ge0\) 得
+ \[
+  \zeta_F(\sigma)^3
+  |\zeta_F(\sigma+it)|^4|\zeta_F(\sigma+2it)|\ge1
+  \qquad(t\in\mathbb R).
+ \]
+ 由\cref{n2:thm:tate-completed-Hecke,n2:cor:tate-class-number}，\(\zeta_F\) 在 \(1\) 有单极点，在其余边界点全纯。若 \(t\ne0\) 且 \(1+it\) 是零点，左边在 \(\sigma\downarrow1\) 时为 \(O_{F,t}(\sigma-1)\)，与下界矛盾。
+
+ 对循环扩张 \(E/M\)，有 \(\zeta_E(s)=\prod_{\xi\in\widehat H}L_M(s,\xi)\)，见式\eqref{n2:eq:abelian-artin-factorization}。这里直接从 Euler 因子验证。设 \(\mathfrak q\) 在 \(E/M\) 中的惯性群为 \(I\)，剩余次数为 \(f\)。由第一卷第~19.5.2~小节，局部单位群的互反像是 \(I\)。因此只有在 \(I\) 上平凡的特征才给出非平凡的局部因子。这些特征组成 \(\widehat{H/I}\)，而统一化元在 \(H/I\) 中的像是阶为 \(f\) 的算术 Frobenius。因 \(H/I\) 循环，各特征在此元素上的值便取遍 \(f\) 次单位根各 \(|H/I|/f\) 次。写 \(u=(\mathrm N\mathfrak q)^{-s}\)，局部因子的乘积为
+ \[
+   \Bigl(\prod_{\lambda^f=1}(1-\lambda u)\Bigr)^{-|H/I|/f}
+      =(1-u^f)^{-|H/I|/f}.
+ \]
+ 这恰是 \(\mathfrak q\) 上方的 \(|H|/(|I|f)\) 个素理想在 \(\zeta_E\) 中的贡献。由此得到 \(\Re s>1\) 上的等式，再作亚纯延拓。
+
+ 在 \(1+it\)（\(t\ne0\)）处，乘积全纯且非零，每个因子都全纯，故每个因子都非零。在 \(1\) 处将平凡因子除去，\(\zeta_E/\zeta_M\) 的值等于两个正留数之比，所以其余因子也都非零。
+\end{proof}
+
+定量计数还要知道高度增加一单位时会遇到多少零点。令 \(D_M=|d_M|\)、\(n_M=[M:\mathbb Q]\)，并记 \(Q_\xi=D_M\mathrm N_{M/\mathbb Q}\mathfrak f_\xi\)，其中 \(\mathfrak f_\xi\) 是有限导子。若 \(N_\xi(T)\) 按重数计 \(0<\Re\rho<1,\ |\Im\rho|\le T\) 的零点，则有限阶本原 Hecke 特征的零点计数定理给出
+\begin{equation}\label{n2:eq:chebotarev-hecke-count}
+ N_\xi(T)=\frac{T}{\pi}\log\!\left[Q_\xi
+              \left(\frac{T}{2\pi e}\right)^{n_M}\right]
+        +O\!\left(\log Q_\xi+n_M\log(T+3)\right),\qquad T\ge1.
+\end{equation}
+这里采用无条件的外部估计\cite[附录定理~A.1、表~1]{Grenie-Molteni-Chebotarev}。原式区分实位置的奇偶性以及平凡特征，这些附加项均为 \(O(n_M)\)，已包含在上式的绝对有效误差内。在 \([T,T+1]\) 上，主项的导数的绝对值为 \(O(\log Q_\xi+n_M\log(T+3))\)。将两端的计数公式相减，便得到 \(T<|\Im\rho|\le T+1\) 内的零点数也有同阶上界。定性证明只用上述引理的边界非零性。
+
+% 纲要位置：数论计划纲要.md，第 1729 行。
+\subsection{Chebotarev 自然密度定理}
+\label{n2:subsec:1005:02}
+
+设 \(E/K\) 是有限 Galois 数域扩张，群为 \(G\)。对一个共轭类 \(C\subseteq G\)，\symidx{\(\pi_C(x;E/K)\)：指定 Frobenius 共轭类的素理想计数}记 \(\pi_C(x;E/K)\) 为 \(K\) 中绝对范数不超过 \(x\)、在 \(E\) 中未分歧且算术 Frobenius 共轭类等于 \(C\) 的非零素理想数。记 \(\pi_K(x)\) 为同一范数界下 \(K\) 的全部非零素理想数。
+
+\begin{theorem}[Chebotarev 自然密度定理]\label{n2:thm:chebotarev-natural}
+ 对固定的有限 Galois 数域扩张 \(E/K\) 和 \(\operatorname{Gal}(E/K)=G\) 的一个共轭类 \(C\)，有
+ \[
+   \pi_C(x;E/K)\sim\frac{|C|}{|G|}\operatorname{Li}(x),
+   \qquad
+   \lim_{x\to\infty}\frac{\pi_C(x;E/K)}{\pi_K(x)}
+        =\frac{|C|}{|G|}.
+ \]
+ 其中 \(\operatorname{Li}(x)=\int_2^x\mathrm du/\log u\)。
+\end{theorem}
+\begin{proof}
+ 取 \(g\in C\)，令 \(H=\langle g\rangle,\ M=E^H\)。先数循环扩张 \(E/M\) 中 Frobenius 为 \(g\) 的素理想。把 \(K\) 中在 \(E\) 内分歧的素理想上方的所有 \(M\) 的素理想组成有限集 \(S\)。\(L_M^S(s,\xi)\) 表示删去 \(S\) 处因子的 \(L\) 函数。每个删去的因子在 \(\Re s=1\) 的邻域内全纯且非零。对 \(\Re s>1\)，用 \(H\) 的特征正交关系逐个筛选素理想幂，得到
+ \begin{equation}\label{n2:eq:chebotarev-cyclic-positive}
+ \begin{aligned}
+   F_g(s)
+   &=\sum_{\mathfrak q\notin S}\ \sum_{m\ge1}
+      \frac{\mathbf1_{\{g\}}(h_{\mathfrak q}^m)
+                      \log\mathrm N\mathfrak q}{(\mathrm N\mathfrak q)^{ms}}\\
+   &=-\frac1{|H|}\sum_{\xi\in\widehat H}\overline{\xi(g)}
+                   \frac{(L_M^S)'(s,\xi)}{L_M^S(s,\xi)} .
+ \end{aligned}
+ \end{equation}
+ 左边绝对收敛，由 \(-\zeta_M'(\Re s)/\zeta_M(\Re s)\) 控制。按正整数范数归并之后，Dirichlet 系数仍非负。由\cref{n2:lem:chebotarev-hecke-boundary}，右边仅由平凡特征在 \(1\) 留下极点，留数为 \(1/|H|\)。扣除这个极点项后，在每个边界点附近都全纯。\cref{n2:thm:pnt-tauber-boundary}于是给出左边在 \((\mathrm N\mathfrak q)^m\le x\) 上的系数和为 \(x/|H|+o(x)\)。
+
+ 对 \(m\ge2\) 必有 \(\mathrm N\mathfrak q\le\sqrt x\)。每个 \(\mathfrak q\) 的各幂至多贡献 \(\log x\)，而每个有理素数上方至多有 \(n_M\) 个素理想。所有高次幂合计为 \(O(n_M\sqrt x\log x)=o(x)\)。故只计一次幂的对数加权和 \(\vartheta_g(x)\) 仍为 \(x/|H|+o(x)\)。用部分求和去掉权，满足 \(\mathfrak q\notin S\)、\(\mathrm N\mathfrak q\le x\) 和 \(h_{\mathfrak q}=g\) 的素理想个数为
+ \[
+   \frac{\vartheta_g(x)}{\log x}+
+     \int_2^x\frac{\vartheta_g(u)}{u\log^2u}\,\mathrm du
+    \sim\frac{x}{|H|\log x}\sim\frac{\operatorname{Li}(x)}{|H|}.
+ \]
+ 这里积分为 \(O_{E/M}(x/\log^2 x)\)，可在 \(\sqrt x\) 处分段估计；第一项给出所需首项。若补回 \(S\) 中在 \(E/M\) 未分歧且符合 Frobenius 条件的素理想，计数至多增加 \(|S|\)。
+
+接下来把这些素理想按下方的 \(\mathfrak p\) 分组。若剩余次数 \(f(\mathfrak q/\mathfrak p)\ge2\) 且 \(\mathrm N\mathfrak q\le x\)，则 \(\mathrm N\mathfrak p\le\sqrt x\)。每个有理素数上方的 \(\mathfrak q\) 至多有 \([M:\mathbb Q]\) 个，故这一组的总贡献为 \(O_{E/K}(\sqrt x)\)。
+
+对未分歧的 \(\mathfrak p\)，选定它上方 \(E\) 的一个素理想，记算术 Frobenius 为 \(\sigma\)。由第一卷的引理~21.2.1，\(M\) 中位于 \(\mathfrak p\) 上方的素理想 \(\mathfrak q\) 与 \(\sigma\) 在 \(G/H\) 上的轨道一一对应。轨道长度就是 \(f(\mathfrak q/\mathfrak p)\)，所以相对剩余次数为一的 \(\mathfrak q\) 对应不动陪集 \(aH\)。由 \(\sigma aH=aH\) 得 \(a^{-1}\sigma a\in H\)。这个元素就是 \(\mathfrak q\) 在 \(E/M\) 中的 Frobenius。把代表元 \(a\) 换成 \(ah\)（\(h\in H\)），只会在交换群 \(H\) 内作共轭，因此同一陪集的 \(|H|\) 个代表元给出相同的元素。
+
+因此 \(\mathfrak p\) 上方相对剩余次数为一且 Frobenius 为 \(g\) 的素理想个数是
+ \[
+   \frac{\#\{a\in G:a^{-1}\sigma a=g\}}{|H|}
+   =\begin{cases}
+     |Z_G(g)|/|H|,&\sigma\in C,\\
+     0,&\sigma\notin C ,
+   \end{cases}
+ \]
+ 其中 \(Z_G(g)\) 是 \(g\) 的中心化子。若 \(a_0^{-1}\sigma a_0=g\)，全部解为 \(a_0Z_G(g)\)。每个相对剩余次数为一的 \(\mathfrak q\) 的范数又等于 \(\mathrm N\mathfrak p\)，所以
+ \[
+   \frac{|Z_G(g)|}{|H|}\pi_C(x;E/K)
+      =\frac{\operatorname{Li}(x)}{|H|}
+          +o\!\left(\frac{x}{\log x}\right).
+ \]
+ 用 \(|C|=|G|/|Z_G(g)|\) 即得第一个结论。对所有共轭类求和，再计入有限个分歧素理想，有 \(\pi_K(x)\sim\operatorname{Li}(x)\)，相除得第二个结论。
+\end{proof}
+
+\begin{example}\label{n2:exm:chebotarev-three-cubic-types}
+ \(X^3-2\) 对 \(2\) 是 Eisenstein 多项式，且判别式 \(-108\) 不是平方。其分裂域的群因而是 \(S_3\)。事实上，它在三个根上传递，只有群 \(A_3\) 和 \(S_3\) 可选，非平方判别式排除了 \(A_3\)。对 \(p\nmid6\)，三个一次因子、一次因子与二次因子、不可约三次因子分别对应恒等元、对换、三循环。三类的大小为 \(1,3,2\)，故自然密度依次为 \(1/6,1/2,1/3\)。
+
+ 在模 \(5\) 时，分解为 \((X-3)(X^2+3X+4)\)，后二次式的判别式为 \(3\bmod5\)，是非平方元。模 \(7\) 的立方只有 \(0,1,-1\)，所以三次式没有根，因而不可约。模 \(31\) 时，\(4,7,20\) 的立方均为 \(2\bmod31\)，三个根恰好给出全部因子。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1730 行。
+\subsection{余项对判别式与扩张次数的依赖}
+\label{n2:subsec:1005:03}
+
+仍取 \(H=\langle g\rangle,\ M=E^H\)。要把各个特征的零点计数估计相加，须先求各导子之积。这里说明式\eqref{n2:eq:artin-abelian-conductor-discriminant}在循环扩张中如何由局部公式得到。固定 \(M\) 的一个有限位置 \(v\)，在 \(E\) 中取 \(w\mid v\)，记分解群为 \(D_w\)。由局部互反与整体互反的相容性及第一卷定理~15.6.5，\(\mathfrak f_\xi\) 在 \(v\) 处的指数等于 \(\xi|_{D_w}\) 的 Artin 导子指数。因为 \(H\) 循环，\(D_w\) 的每个特征在这些限制中恰出现 \([H:D_w]\) 次，这也是 \(v\) 上方的位置数。
+
+\ProseParagraphBreak
+
+群 \(D_w\) 的全部特征各取一次，其直和是正则表示。由导子指数对直和的可加性和第一卷式~(12.11)（取平凡子群），这些局部特征的导子指数之和就是 \(E_w/M_v\) 的判别式指数。乘上 \(v\) 上方的位置数，便得到相对判别式 \(\mathfrak d_{E/M}\) 在 \(v\) 处的指数。因此 \(\prod_{\xi\in\widehat H}\mathfrak f_\xi=\mathfrak d_{E/M}\)。取绝对范数，再用判别式的塔式公式，得
+\[
+ \prod_{\xi\in\widehat H}Q_\xi
+ =D_M^{|H|}\mathrm N_{M/\mathbb Q}\mathfrak d_{E/M}
+ =D_E,\qquad |H|n_M=n_E .
+\]
+于是各特征的式\eqref{n2:eq:chebotarev-hecke-count}中，\(\log Q_\xi+n_M\log(T+3)\) 之和恰为 \(\log D_E+n_E\log(T+3)\)。判别式衡量有限处的贡献，次数给出了随高度增长的那一项的系数。若只需控制这族特征中最大的单个导子，还可使用
+\begin{equation}\label{n2:eq:chebotarev-family-parameter}
+ B=D_M n_M^{\,n_M}
+       \max_{\xi\in\widehat H}\mathrm N_{M/\mathbb Q}\mathfrak f_\xi
+   \ \le\ D_E n_E^{\,n_E}.
+\end{equation}
+由于每个 \(Q_\xi\ge1\)，其中的最大值至多等于乘积 \(D_E\)。若 \(B=1\)，则每个 \(Q_\xi=1\)，于是 \(D_E=1\)。由第一卷式~(6.4) 的 Minkowski 判别式下界，只有 \(E=\mathbb Q\) 时才可能有 \(D_E=1\)。因此当 \(E\ne\mathbb Q\) 时 \(B>1\)。若扩张固定，\(B\) 也是固定的。若扩张随 \(x\) 变化，则即使 \(x\to\infty\)，也要比较 \(x\) 与下面定量公式所需的阈值 \(B^{c_2}\)。
+
+% 纲要位置：数论计划纲要.md，第 1731 行。
+% 纲要条目：Chebotarev 定理的定量余项
+% 编写要求：分别标明无条件结果与广义 Riemann 假设下结果的文献位置。
+\subsection{Chebotarev 定理的定量余项}
+\label{n2:subsec:1005:04}
+
+下面引用两个已证的定量结果。先设 \(E/K\) 是有限 Galois 数域扩张，\(E\ne\mathbb Q\)，固定一个共轭类 \(C\)，并按式\eqref{n2:eq:chebotarev-family-parameter}取 \(B\)。Thorner 与 Zaman 的无条件定理\cite[定理~1.4 及式~(1-11) 后的例外零点约定]{Thorner-Zaman-Chebotarev}要求子群 \(H\) 为交换群，且 \(H\cap C\ne\varnothing\)。这里 \(H=\langle g\rangle\) 循环，且 \(g\in C\cap H\)。在 \(H\) 的实特征中，包括对应于 \(\zeta_M\) 的平凡特征，至多有一个特征的本原 Hecke \(L\) 函数在
+\[
+ 1-\frac{1}{8\log B}<\beta<1
+\]
+内有实零点。若存在，记其特征为 \(\xi_1\)、零点为 \(\beta_1\)，取 \(\theta_C=\xi_1(g)\in\{-1,1\}\)。若不存在，取 \(\theta_C=0\)，并略去下式中整个含 \(\beta_1\) 的项。存在绝对有效常数 \(c_2,c_3>0\)，对 \(x\ge B^{c_2}\) 有
+\begin{equation}\label{n2:eq:chebotarev-unconditional}
+\begin{aligned}
+  \pi_C(x;E/K)
+    &=\frac{|C|}{|G|}
+       \bigl(\operatorname{Li}(x)-\theta_C\operatorname{Li}(x^{\beta_1})\bigr)
+       \bigl(1+O(R(x))\bigr),\\
+  R(x)&=\exp\!\left(-\frac{c_3\log x}{\log B}\right)
+      +\exp\!\left(-\sqrt{\frac{c_3\log x}{n_M}}\right).
+\end{aligned}
+\end{equation}
+隐常数也是绝对有效的。该文定理~1.1 给出直接用 \(D_E n_E^{n_E}\)、\(n_E\) 表示的一致版本。注意误差是相对于括号中的两个对数积分之差或和计算的。若域固定且例外零点存在，\(\beta_1<1\) 给出 \(\operatorname{Li}(x^{\beta_1})/\operatorname{Li}(x)\sim x^{\beta_1-1}/\beta_1\to0\)。若域随 \(x\) 变化，衰减因子为 \(\exp(-(1-\beta_1)\log x)\)，要丢掉这项必须知道零点离 \(1\) 多远。
+
+\ProseParagraphBreak
+
+若假设上层数域的 \(\zeta_E\) 满足\term[guangyiRiemannjiashe]{广义 Riemann 假设}[generalized Riemann hypothesis]（GRH），即它在 \(0<\Re s<1\) 内的零点都在 \(\Re s=1/2\) 上，则有各项常数都已写出的估计。在循环扩张的分解 \(\zeta_E=\prod_{\xi\in\widehat H}L_M(s,\xi)\) 中，各因子在开临界带内均全纯，故每个因子的零点都受同一假设约束。这里仍取 \(E\ne\mathbb Q\)。对任一共轭类 \(C\) 和 \(x\ge2\)，令 \(\ell=\log x\)，则
+\begin{equation}\label{n2:eq:chebotarev-conditional-bound}
+\begin{aligned}
+ \left|\frac{|G|}{|C|}\pi_C(x;E/K)-\operatorname{Li}(x)\right|
+ &\le\sqrt{x}\left[
+     \left(\frac1{2\pi}+\frac3{\ell}\right)\log D_E\right.\\[-2pt]
+ &\hspace{3em}\left.+
+     \left(\frac{\ell}{8\pi}+\frac1{4\pi}+\frac6{\ell}\right)n_E
+                          \right].
+\end{aligned}
+\end{equation}
+这是 Grenié 与 Molteni 对仅计未分歧素理想的 \(\pi_C\) 所给的不等式\cite[推论~1.2]{Grenie-Molteni-Chebotarev}。这里计数的是 \(K\) 的素理想，同一个有理素数上方的不同素理想可以分别贡献一项。当 \(E=K=\mathbb Q\) 时，计数退化为普通素数计数，可用\secref{n2:sec:0904}在 Riemann 假设下证明的估计。
+
+\begin{example}\label{n2:exm:chebotarev-gaussian-bound}
+ 取 \(E=\mathbb Q(i), K=\mathbb Q\)，则 \(D_E=4,\ n_E=2\)，两个共轭类都是单点。素数 \(2\) 分歧。奇素数 \(p\) 的 Frobenius 将 \(i\) 送到 \(i^p\)。因此两个计数恰为 \(p\equiv1\bmod4\) 及 \(p\equiv3\bmod4\) 的素数个数。无条件的自然密度各为 \(1/2\)。
+
+ 如再假设 \(\zeta_{\mathbb Q(i)}\) 满足广义 Riemann 假设，代入 \(x=10^4\) 和 \(\ell=4\log10\)，式\eqref{n2:eq:chebotarev-conditional-bound}右端约为 \(286.715\)，小于 \(287\)。又因 \(\operatorname{Li}(10^4)\ge9998/\log(10^4)>1085\)，两类素数的计数都满足 \(2\pi_C(10^4)>1085-287=798\)。由整数性，每一类都至少有 \(400\) 个。直接筛去 \(100\) 以下各素数从其平方开始的倍数，去掉 \(1,2\)，把余下的数按模 \(4\) 分组，得到 \(609\) 和 \(619\) 个。这些是逐个筛选所得的确切个数；前面的 \(400\) 则是在广义 Riemann 假设下用次数和判别式算出的统一下界。
+\end{example}

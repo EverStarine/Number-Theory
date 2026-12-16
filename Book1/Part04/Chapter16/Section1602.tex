@@ -1,0 +1,135 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 16.2 Lubin–Tate 形式模
+% 纲要位置：数论计划纲要.md，第 823 行。
+
+\section{Lubin–Tate 形式模}
+\label{n1:sec:1602}
+
+\hyperref[n1:sec:1601]{上一节}将主单位相乘写成了形式加法。在这个群律中，把同一个点的 \(p\) 个副本相加，就对应于原来的单位取 \(p\) 次幂。我们将用这个映射的两个性质来构造一般的非 Archimedes 局部域上的形式加法。
+
+\ProseParagraphBreak
+
+在 \(\mathbb Q_p\) 的乘法形式群中，\(p\) 倍映射是 \(g(X)=(1+X)^p-1\)。它的一次项为 \(pX\)，模 \(p\) 约化后只剩 \(X^p\)。对一般局部域，若用统一化元 \(\pi\) 代替一次项中的 \(p\)，用剩余域的阶 \(q\) 代替约化后的指数 \(p\)，就得到下面要研究的级数。给定这样的级数，可以逐次求出与它相容的形式加法和整数环的标量作用。
+
+% 纲要位置：数论计划纲要.md，第 825 行。
+\subsection{统一化元与 Lubin–Tate 级数}
+\label{n1:subsec:1602:01}
+
+\begin{definition}\label{n1:def:lt-series}
+	设 \(K\) 为非 Archimedes 局部域，\(R=\mathcal O_K\)，其剩余域 \(k=R/\pi R\) 有 \(q\) 个元素，其中 \(\pi\) 是选定的统一化元。若级数 \(f\in XR[[X]]\) 满足
+	\begin{equation}\label{n1:eq:lt-series-two-conditions}
+		f(X)\equiv\pi X\pmod{X^2},\qquad
+		f(X)\equiv X^q\pmod{\pi R[[X]]},
+	\end{equation}
+	则称 \(f\) 为与 \(\pi\) 相应的 \term[LubinTatejishu]{Lubin–Tate 级数}[Lubin--Tate series]，全体这样的级数记为 \(\mathcal F_\pi\)。\symidx{\(\mathcal F_\pi\)：与统一化元 \(\pi\) 相应的 Lubin–Tate 级数}\footnote{卢宾（Jonathan D. Lubin，1936 年生），美国数学家，与 Tate 用一维形式群构造局部域的交换扩张。}
+	% 人物资料：https://www.math.brown.edu/jlubin/LubinCV.pdf 及 https://www.math.brown.edu/jlubin/CVRefs.html，第 2 项。
+\end{definition}
+
+例如，\(f_0(X)=\pi X+X^q\) 总属于 \(\mathcal F_\pi\)。第二个同余要求逐项约化后的整个级数等于 \(X^q\)，因此次数大于 \(q\) 的系数也都属于 \(\pi R\)。在 \(K=\mathbb Q_p\)、\(\pi=p\) 时，\(g(X)=(1+X)^p-1\) 也属于 \(\mathcal F_p\)。这两个模型之间有一次项为 \(X\) 的变量代换。
+
+\begin{lemma}\label{n1:lem:lt-intertwining-lift}
+	设 \(f,g\in\mathcal F_\pi\)，令 \(\boldsymbol X=(X_1,\ldots,X_s)\)，\(s\ge1\)。给定 \(R\)-系数线性形式 \(\ell(\boldsymbol X)\)，存在唯一的 \(H\in R[[\boldsymbol X]]\)，其常数项为零，一次项为 \(\ell\)，并且
+	\begin{equation}\label{n1:eq:lt-intertwining}
+		g(H(\boldsymbol X))=H(f(X_1),\ldots,f(X_s)).
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	置 \(J=(X_1,\ldots,X_s)\)。两边的一次项同为 \(\pi\ell\)。设 \(A\) 已解到 \(d-1\) 次，\(d\ge2\)，记 \(D_d\) 为 \(g(A)-A(f(X_1),\ldots,f(X_s))\) 的 \(d\) 次齐次项。若将 \(A\) 加上 \(d\) 次齐次式 \(B_d\)，在左边，\(g\) 的一次项贡献 \(\pi B_d\)，其高次项产生的改变都属于 \(J^{d+1}\)。在右边，代入 \(B_d\) 的每个变量都可只取 \(f\) 的一次项，故改变量模 \(J^{d+1}\) 为 \(\pi^d B_d\)。所求系数须满足
+	\[
+		(\pi-\pi^d)B_d=-D_d.
+	\]
+	对原误差逐项模 \(\pi\) 约化，得到
+	\(\overline A(\boldsymbol X)^q-\overline A(X_1^q,\ldots,X_s^q)=0\)，因为 \(k\) 的元素在取 \(q\) 次幂后不变。因此 \(D_d\) 的每个系数都可被 \(\pi\) 整除。把系数方程两边除以 \(\pi\)。右边 \(-D_d/\pi\) 有整系数，左边乘在 \(B_d\) 上的 \(1-\pi^{d-1}\) 是单位，所以 \(B_d\) 的每个系数都能在 \(R\) 中唯一确定。由低次到高次作此修正即得 \(H\)，其各次齐次项的唯一性也给出了整个级数的唯一性。
+\end{proof}
+
+这里 \(f=g=f_0\) 的情形就是\cref{n1:lem:unit-polynomial-lifts}。允许方程两侧采用不同级数，可以比较由它们得到的形式群。这一递推及其在形式群上的应用可对照\cite[第~I~章引理~2.11、命题~2.12、2.14，第~32--34~页]{Milne-CFT}。
+
+% 纲要位置：数论计划纲要.md，第 826 行。
+\subsection{Lubin–Tate 形式模的构造}
+\label{n1:subsec:1602:02}
+
+设 \(F\) 为 \(R\) 上的一维交换形式群律。两个自同态 \(h,k\) 的和定义为 \(F(h(X),k(X))\)，乘积定义为 \(h\circ k\)。结合律、交换律和同态等式说明这个和仍是自同态。用 \(+_F\) 记形式加法，由结合律和交换律得到
+\[
+	(X+_F Y)+_F\bigl(\iota_F(X)+_F\iota_F(Y)\bigr)
+	=\bigl(X+_F\iota_F(X)\bigr)+_F\bigl(Y+_F\iota_F(Y)\bigr)=0 .
+\]
+由负元唯一性，\(\iota_F\) 保持形式加法。因此 \(\iota_F\circ h\) 仍是自同态，并给出 \(h\) 的加法负元。两边的分配律分别由同态等式与代换给出。这样，自同态组成环 \(\operatorname{End}_R(F)\)，其零元和单位元分别是零级数和 \(X\)。
+
+\ProseParagraphBreak
+
+若再给一个含幺环同态 \(R\to\operatorname{End}_R(F),\ a\mapsto[a]_F\)，并要求 \([a]_F'(0)=a\)，就称 \(F\) 连同这个 \(R\)-作用构成一个一维\term[xingshimo]{形式模}[formal module]。
+
+\begin{theoremdefinition}\label{n1:thm:lt-formal-module}
+	设 \(f\in\mathcal F_\pi\)。在 \(R=\mathcal O_K\) 上，恰有一个一维形式 \(R\)-模，其中标量 \(\pi\) 的作用是 \([\pi]_f=f\)。它的形式群律 \(F_f\) 是式~\eqref{n1:eq:lt-intertwining}在 \(g=f,\ \ell=X+Y\) 时的解；每个 \([a]_f\) 是与 \(f\) 交换且一次项为 \(aX\) 的唯一零常数项级数。称这个形式模为 \(f\) 对应的 \term[LubinTatexingshimo]{Lubin–Tate 形式模}[Lubin--Tate formal module]。
+\end{theoremdefinition}
+\begin{proof}
+	取 \(g=f\)。由\cref{n1:lem:formal-law-from-uniqueness,n1:lem:lt-intertwining-lift}，相应的 \(F_f\) 是交换形式群律。记一变量解为 \([a]_f\)。两级数
+	\[
+		[a]_f(F_f(X,Y)),\qquad F_f([a]_f(X),[a]_f(Y))
+	\]
+	都是式\eqref{n1:eq:lt-intertwining}中取 \(g=f\) 时的解，其一次项均为 \(aX+aY\)。故二者相等，\([a]_f\) 为形式群自同态。再次比较与 \(f\) 交换的一变量级数的一次项，得
+	\[
+		[a+b]_f=F_f([a]_f,[b]_f),\qquad
+		[ab]_f=[a]_f\circ[b]_f,\qquad [1]_f(X)=X .
+	\]
+	同理 \([0]_f=0,\ [\pi]_f=f\)，从而得到所需的形式模。反过来，若某形式模的 \(\pi\) 作用是 \(f\)，则其形式加法满足二变量方程，因 \(R\) 的乘法满足交换律，每个标量的作用均与统一化元的作用 \(f\) 交换。各级数的一次项已由定义指定，故由引理得到唯一性。
+\end{proof}
+
+\begin{example}\label{n1:exm:lt-equal-char-addition}
+	取 \(K=\mathbb F_q(\!(T)\!),\ \pi=T,\ f(X)=TX+X^q\)。设 \(p\) 为 \(\mathbb F_q\) 的特征。由特征 \(p\) 中的 \(q\) 次幂公式，\(f(X+Y)=f(X)+f(Y)\)。唯一性遂给出 \(F_f(X,Y)=X+Y\)。对 \(c\in\mathbb F_q\)，因 \(c^q=c\)，有 \([c]_f(X)=cX\)。而标量 \(T\) 的作用含有高次项，例如
+	\[
+		[T^2]_f(X)=f(f(X))=T^2X+(T+T^q)X^q+X^{q^2}.
+	\]
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 827 行。
+\subsection{唯一性和不同级数间的同构}
+\label{n1:subsec:1602:03}
+
+设 \(f,g\in\mathcal F_\pi\)，对于 \(a\in R\)，记一次项为 \(aX\)、满足 \(g\circ h=h\circ f\) 的解为 \([a]_{g,f}\)；两个下标中的 \(g\) 表示目标。\symidx{\([a]_{g,f}\)：从 \(F_f\) 到 \(F_g\)、一次系数为 \(a\) 的形式模同态}特别地 \([a]_{f,f}=[a]_f\)。形式 \(R\)-模的同态是与所有 \(R\)-标量作用相容的形式群同态。一次项为 \(X\) 的形式模同构称为\term[yangetonggou]{严格同构}[strict isomorphism]。
+
+\begin{theorem}\label{n1:thm:lt-change-series}
+	设 \(f,g\in\mathcal F_\pi\)。取一次系数给出形式 \(R\)-模同态 \(\operatorname{Hom}_{R\text{-}\mathrm{mod}}(F_f,F_g)\) 与 \(R\) 之间的一一对应，其逆为 \(a\mapsto[a]_{g,f}\)。特别地，存在唯一的严格同构 \(h_{g,f}=[1]_{g,f}:F_f\to F_g\)。
+\end{theorem}
+\begin{proof}
+	设 \(h=[a]_{g,f}\)。级数 \(h(F_f(X,Y))\) 和 \(F_g(h(X),h(Y))\) 有同一线性项 \(aX+aY\)。要验证二者满足同一方程，分别代入 \(g\)，得到
+	\[
+	\begin{aligned}
+		g(h(F_f(X,Y)))&=h(f(F_f(X,Y)))=h(F_f(f(X),f(Y))),\\
+		g(F_g(h(X),h(Y)))&=F_g(g(h(X)),g(h(Y)))\\
+		&=F_g(h(f(X)),h(f(Y))).
+	\end{aligned}
+	\]
+	这说明两级数都满足\eqref{n1:eq:lt-intertwining}，故由二变量解的唯一性可知它们相等。对任意 \(b\in R\)，同理由一变量解的唯一性得到 \(h\circ[b]_f=[b]_g\circ h\)，因为两边都将 \(f\) 的作用转为 \(g\) 的作用且一次项都是 \(abX\)。反过来，一个形式 \(R\)-模同态须与 \(\pi\) 的作用相容，若其一次系数为 \(a\)，它就只能是 \([a]_{g,f}\)。
+
+	更一般地，对 \(e,f,g\in\mathcal F_\pi\) 和 \(a,b\in R\)，复合 \([b]_{g,f}\circ[a]_{f,e}\) 满足从 \(e\) 到 \(g\) 的方程，一次系数为 \(ba\)，故等于 \([ba]_{g,e}\)。取 \(a=b=1\)，得到 \(h_{f,g}\circ h_{g,f}=X\) 以及反向复合亦为 \(X\)，所以这两个同态互逆。
+\end{proof}
+
+\begin{example}\label{n1:exm:lt-multiplicative-coordinate}
+	设 \(K=\mathbb Q_p,\ \pi=p,\ g(X)=(1+X)^p-1\)。由 \(1+F_{\mathrm m}(X,Y)=(1+X)(1+Y)\) 可知 \(g\) 是 \(F_{\mathrm m}\) 的自同态，故 \(F_g=F_{\mathrm m}\)。对 \(a\in\mathbb Z_p\)，有
+	\[
+		[a]_g(X)=(1+X)^a-1=\sum_{j\ge1}\binom aj X^j .
+	\]
+	事实上，取趋于 \(a\) 的非负整数 \(m_i\)。对每个固定的 \(j\)，\(\binom tj\) 是 \(\mathbb Q_p[t]\) 中的多项式；故整数 \(\binom{m_i}j\) 收敛到 \(\binom aj\in\mathbb Z_p\)。对非负整数指数，幂映射与取 \(p\) 次幂交换。逐系数取极限仍有这一恒等式，因为零常数项级数的复合在给定次数只用有限多个系数。所得级数的一次项是 \(aX\)，于是由唯一性得到所列公式。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 828 行。
+\subsection{形式级数的复合逆}
+\label{n1:subsec:1602:04}
+
+若两个形式群同构，用一次项能够看出同构是否严格。这里还需判断一般零常数项级数能否作为坐标变换。对坐标变换 \(h\)，要找的是满足 \(h\circ k=k\circ h=X\) 的复合逆 \(k\in XR[[X]]\)。\hyperref[n1:sec:1601]{上一节}求点的负元时，解的是形式加法方程 \(F(X,\iota_F(X))=0\)。
+
+\begin{proposition}\label{n1:prop:lt-unit-inverse}
+	设 \(R\) 是含幺交换环，\(h(X)\in XR[[X]]\) 的一次系数为 \(a\)。它有复合逆当且仅当 \(a\in R^\times\)。若 \(R=\mathcal O_K\)，\(a\) 为单位，\(E/K\) 为有限扩张，则 \(h\) 在 \(\mathfrak m_E\) 上给出保持距离的双射。特别地，当 \(f,g\in\mathcal F_\pi\) 且 \(a\in R^\times\) 时，\([a]_{g,f}\) 的逆为 \([a^{-1}]_{f,g}\)。
+\end{proposition}
+\begin{proof}
+	复合后一次系数相乘，故 \(a\) 必须可逆。反之，先取 \(k(X)\) 的一次项为 \(a^{-1}X\)。每在 \(k\) 上加一项 \(bX^d\)（\(d\ge2\)），\(h(k(X))\) 在 \(d\) 次项上的改变量正好是 \(abX^d\)。这样可逐次唯一解出 \(h\circ k=X\)。因为 \(k\) 的一次系数也可逆，同一构造给出 \(k\circ l=X\)。复合后 \(h=h\circ(k\circ l)=(h\circ k)\circ l=l\)，故 \(k\circ h=X\)。
+
+	在极大理想上，\(h,k\) 的级数均收敛，从而互为逆函数。若 \(x\ne y\) 均属 \(\mathfrak m_E\)，则
+	\[
+		\frac{h(x)-h(y)}{x-y}\equiv a\pmod{\mathfrak m_E},
+	\]
+	因为每个 \(j\ge2\) 的差商 \((x^j-y^j)/(x-y)\) 是总次数 \(j-1\) 的齐次多项式。右端为单位，故 \(v_E(h(x)-h(y))=v_E(x-y)\)。最后的逆公式由\cref{n1:thm:lt-change-series}证明中的复合公式得到。
+\end{proof}
+
+例如在 \(\mathbb Q_3\) 上，取 \(f(X)=3X+X^3,\ g(X)=(1+X)^3-1\)，写 \(h_{g,f}(X)=X+bX^2+cX^3+\cdots\)。在 \(g(h)=h(f)\) 中比较二、三次项，依次得到 \(3b+3=9b,\ 3c+6b+1=1+27c\)，故 \(b=1/2,\ c=1/8\) 都是 \(3\)-进整数。由上面的命题，\(h_{g,f}\) 在每个有限扩张的极大理想上都是保持距离的双射。由于 \(g\circ h_{g,f}=h_{g,f}\circ f\) 且 \(h_{g,f}\) 可逆，它在极大理想中将 \(f^{\circ n}\) 的零点一一对应到 \(g^{\circ n}\) 的零点。

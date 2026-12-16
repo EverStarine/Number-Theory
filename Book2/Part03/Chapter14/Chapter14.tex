@@ -1,0 +1,299 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1845 行。
+
+\chapter{大筛不等式}
+\label{n2:ch:14}
+\BookChapterNumber{n2:ch:14}
+
+\begin{chapterabstract}
+ 大筛不等式控制同一个指数多项式在许多分离点上的模平方和。取值算子与它的伴随算子有相同的范数。设圆周上各取值点之间的距离至少为 \(\delta>0\)。估计伴随算子时，选取非负权函数，使它在系数所在的区间上至少为 \(1\)，并使它的 Fourier 变换在 \((-\delta,\delta)\) 外为零，就能消去不同取值点对应的交叉项。若区间由 \(N\) 个连续整数组成，且 \(\delta\le1\)，选用 Selberg 主函数可得常数为 \(N-1+\delta^{-1}\) 的加法大筛。随后用本原特征的 Gauss 和公式推导乘法大筛，并将它用于估计可逆剩余类中的偏差和双线性特征和。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+  \item 从取值矩阵写出对偶不等式，并由区间核计算两个取值点所对应的最佳常数。
+  \item 构造控制闭区间的带限函数，说明最小间距如何使所有非对角项消失。
+  \item 从固定导子的正交投影推出带 \(q/\varphi(q)\) 权的乘法大筛，识别重复诱导的影响。
+  \item 由剩余类中偏差的模平方和估计例外素数模的个数，并在长方形区间上分离双线性和的两个变量。
+ \end{itemize}
+\end{learninggoals}
+
+若一个集合中有许多整数落在模 \(q\) 的同一剩余类里，从指数和中能看出来吗？记 \(e(t)=\exp(2\pi it)\)。对每个 \(h\in\mathbb Z\)，只要 \(n\equiv n'\pmod q\)，就有 \(e(nh/q)=e(n'h/q)\)。因此，若集合中的整数都落在一个类中，指数和的各项就会完全同向。先取一个模 \(3\) 有这种性质的小集合，再换一个模数看看它的指数和怎样变化。
+
+\ProseParagraphBreak
+
+从 \(1\) 起，每次加 \(3\)，取前四项组成 \(A=\{1,4,7,10\}\)。记 \(S(x)=\sum_{n\in A}e(nx)\)。在 \(x=1/3\) 或 \(2/3\) 处，四项的相位都相同，因此 \(|S(1/3)|=|S(2/3)|=4\)。将模数改为 \(5\)，这四个数的余数分别为 \(1,4,2,0\)，只缺 \(3\)。对每个 \(1\le h\le4\)，补上缺少的一项 \(e(3h/5)\) 后恰好凑成五个单位根，其和为零。因此 \(S(h/5)=-e(3h/5)\)，模为 \(1\)。
+
+\ProseParagraphBreak
+
+如果对每个频率都逐项取绝对值，这六次估计只能重复得到同一个上界 \(4\)。能否证明，在许多不同的频率中，同时接近这个上界的只能有少数几个？本章要控制的是所有取值的模平方之和。取遍 \([0,1)\) 内分母不超过 \(Q\) 的既约分数时，不同频率在圆周上至少相距 \(Q^{-2}\)。下面将利用这个距离限制同一组系数在多个频率上同时取到大值的情形。
+
+\input{Part03/Chapter14/Section1401}
+\input{Part03/Chapter14/Section1402}
+\input{Part03/Chapter14/Section1403}
+\input{Part03/Chapter14/Section1404}
+
+\begin{chaptersummary}
+ 若系数对应于 \(N\) 个连续整数，则首末两项的下标相距 \(N-1\)。为估计取值的模平方和，在对偶二次型中引入一个非负权，使它在这段闭区间上至少为 \(1\)，再把求和范围扩大到所有整数。不同取值点的差在模 \(1\) 下离零至少为 \(\delta\)，其中 \(0<\delta\le1\)。若权函数的 Fourier 变换在 \((-\delta,\delta)\) 外为零，这些差对应的核取值便全为零，交叉项随之消失。Selberg 主函数的积分等于区间长度加 \(\delta^{-1}\)，这就是加法大筛的常数。对一组等距点，取值的模平方和可以恰好达到这个界。
+
+ \ProseParagraphBreak
+
+ 模 \(q\) 的本原特征和可以用同一个指数多项式在分母为 \(q\) 的既约分数上的取值表示。Gauss 和的模平方给出因子 \(q\)，单位群上对特征作正交归一化给出因子 \(1/\varphi(q)\)，合起来就是乘法大筛的权 \(q/\varphi(q)\)。对导子 \(1\le q\le Q\) 求和后，可对这些取值应用加法大筛。对素数模，从各可逆类的权和中减去平均值，只留下本原特征方向。对合数模，一般还要计入较小导子诱导的非主特征。若双线性和的系数为 \(\alpha_m\beta_n\)，且 \(m,n\) 在固定区间内独立变化，特征的完全乘法性可将双重和写成两个特征和的乘积，再分别应用大筛。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:ls-two-coefficients}
+ 取两个连续整数为频率，在任意 \(R\ge1\) 个点 \(x_j\) 上取值。证明使 \(\sum_j|S_a(x_j)|^2\le D\sum_n|a_n|^2\) 对所有系数成立的最小常数 \(D\) 为 \(R+\bigl|\sum_{j=1}^Re(x_j)\bigr|\)。对 \(x_j=0,1/4,1/2\)，求出这个常数并给出取等的系数。
+\end{exercise}
+\begin{solution}
+ 平移频率只改变各行的相位，可取频率 \(0,1\)。设 \(z=\sum_j e(x_j)\)，则
+ \[
+    T^*T=\begin{pmatrix}R&z\\\bar z&R\end{pmatrix}.
+ \]
+ 由特征方程 \((R-\lambda)^2=|z|^2\)，最大特征值为 \(R+|z|\)。在给定三点上 \(z=1+i-1=i\)，因此最佳常数为 \(4\)。由 \(T^*T a=4a\) 的第一行得 \(a_0=ia_1\)。取 \(a_0=i,\ a_1=1\)，取值依次为 \(1+i,2i,-1+i\)，模平方之和为 \(8\)，恰是系数模平方之和的四倍。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-span-and-rank}
+ 设 \(R,N\) 为正整数，在 \(R\) 个点上对 \(N\) 个连续频率的取值算子为 \(T\)。证明 \(\|T\|^2\ge\max(R,N)\)。若频率改为任意 \(N\) 个整数，能否仍用频率的个数代替加法大筛右端中的区间长度？用 \(q\) 个等距点检验。
+\end{exercise}
+\begin{solution}
+ 矩阵 \(TT^*\) 半正定，其每个对角元都是 \(N\)，所以迹为 \(RN\)。因为 \(T\) 有 \(R\) 行、\(N\) 列，\(TT^*\) 至多有 \(\min(R,N)\) 个正特征值。将迹除以这个数，得到最大特征值的下界 \(RN/\min(R,N)=\max(R,N)\)，即所需的 \(\|T\|^2\) 下界。
+
+ 若取 \(q\ge2\) 个等距点 \(j/q\)，并用频率 \(q,2q,\ldots,Nq\)，则在每个取值点上，所有指数函数都取值 \(1\)。令每个系数为 \(1\)，取值的模平方和与系数的模平方和之比为 \(qN^2/N=qN\)。这里 \(\delta=1/q\)，当 \(N\ge2\) 时，\(qN>N-1+q\)。因此若只数实际使用的频率，所得的 \(N\) 无法替代包含这些频率的整数区间的长度。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-shifted-sampling}
+ 设 \(I\) 由 \(N\) 个连续整数组成，且 \(\sum_{j=1}^R|S_a(x_j)|^2\le D\sum_{n\in I}|a_n|^2\) 对所有系数 \(a_n\) 成立。令 \(y_j=x_j+t_j\bmod 1\)，其中 \(|t_j|\le\eta\)。证明把各 \(x_j\) 换成 \(y_j\) 后，不等式中的常数可取 \(D\exp(2\pi(N-1)\eta)\)。
+\end{exercise}
+\begin{solution}
+ 记 \(\mu\) 为频率区间首末两项的中点，令 \(L=(N-1)/2\)。在每个 \(y_j\) 处提出相位 \(e(\mu t_j)\)，再展开剩下的指数因子，得到
+ \[
+ e(-\mu t_j)S_a(y_j)
+  =\sum_{k=0}^\infty\frac{(2\pi i t_j)^k}{k!}
+    \sum_{n\in I}(n-\mu)^k a_n e(nx_j).
+ \]
+ 当 \(k=0\) 时，内和的系数就是原来的 \(a_n\)。一般地，因 \(|n-\mu|\le L\)，内和的系数向量的范数至多为 \(L^k\|a\|_2\)。由题设，第 \(k\) 项在所有点上的取值所成向量的范数至多为 \((2\pi\eta L)^k\sqrt D\,\|a\|_2/k!\)。这些上界的和收敛，故逐项用三角不等式得
+ \[
+   \left(\sum_j|S_a(y_j)|^2\right)^{1/2}
+          \le \exp(2\pi\eta L)\sqrt D\,\|a\|_2 .
+ \]
+ 平方并代入 \(L=(N-1)/2\) 即得结论。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-elementary-sampling}
+ 对 \(\delta\)-分离点 \(x_j\)，用实变量微积分直接证明
+ \[
+   \sum_j |S_a(x_j)|^2
+     \le \bigl(\delta^{-1}+\pi(N-1)\bigr)\|a\|_2^2 .
+ \]
+ 提示：先将频率的中点移到零，再在每个 \(x_j\) 两侧各取一个相距相等的点。
+\end{exercise}
+\begin{solution}
+ 以 \(\mu\) 表示频率中点，在实轴上令 \(F(x)=e(-\mu x)S_a(x)\)，\(g=|F|^2=|S_a|^2\)。即使 \(N\) 为偶数而 \(\mu\) 为半整数，\(g\) 仍以 \(1\) 为周期。在以 \(x_j\) 为中心、长为 \(\delta\) 的弧 \(J_j\) 上，对 \(0\le t\le\delta/2\) 分别从 \(x_j-t\) 和 \(x_j+t\) 积分到中心，得
+ \[
+  g(x_j)\le\tfrac12\bigl(g(x_j-t)+g(x_j+t)\bigr)
+            +\tfrac12\int_{x_j-t}^{x_j+t}|g'(v)|\,\mathrm dv .
+ \]
+ 对 \(t\) 取平均，右端至多为 \(\delta^{-1}\int_{J_j}g+\tfrac12\int_{J_j}|g'|\)。各弧的内部不相交。\(g\) 及 \(|g'|\) 都是周期为 \(1\) 的函数，所以跨过零点的弧也能按圆周积分。又 \(|g'|\le2|F'||F|\)，而频率 \(n-\mu\) 两两相差整数，故在任意长为 \(1\) 的区间上积分都有
+ \[
+ \int |F'|^2=4\pi^2\sum_{n\in I}|n-\mu|^2|a_n|^2
+       \le \pi^2(N-1)^2\|a\|_2^2,\qquad
+ \int |F|^2=\|a\|_2^2 .
+ \]
+ 对 \(j\) 求和并用积分的 Cauchy--Schwarz 不等式，便得所求。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-lower-dual}
+ 设 \(x_j\) 在圆周上 \(\delta\)-分离，\(0<\delta\le1\)。证明对偶不等式中的模平方和还满足下界
+ \[
+   \sum_{n=M+1}^{M+N}\left|\sum_j b_j e(-nx_j)\right|^2
+      \ge (N+1-\delta^{-1})\sum_j|b_j|^2 .
+ \]
+ 当 \(N+1>\delta^{-1}\) 时，取值矩阵的行向量有什么性质？
+\end{exercise}
+\begin{solution}
+ 取 \(a=M,\ b=M+N+1\)。沿用\cref{n2:lem:ls-sign-majorant}中的 \(H,J,B\)，把 \(B\) 换成 \(B^-=H-J=B-2J\)，按式\eqref{n2:eq:ls-selberg-majorant}组出 \(W^-\)，带宽取 \(\delta\)。由 \(|H-\operatorname{sgn}|\le J\) 得 \(B^-\le\operatorname{sgn}\)，故在 \((a,b)\) 内有 \(W^-\le1\)，在闭区间之外有 \(W^-\le0\)。在端点，\(B^-(0)=-1\)，另一项至多为 \(1\)，所以仍有 \(W^-\le0\)。因此对全部整数 \(n\) 有 \(W^-(n)\le\mathbf1_{(a,b)}(n)\)。
+ 
+ 与原主函数相比，\(W^-\) 减去了 \(J(\delta(x-a))\) 和 \(J(\delta(b-x))\)，它们各有积分 \(1/\delta\)，频率均在 \([-\delta,\delta]\) 内。故 \(W^-\) 也具有所需的衰减与带宽，其积分为 \(b-a-\delta^{-1}\)。用 \(W^-(n)\) 乘以题中模平方，再在所有整数上求和。由\cref{n2:lem:ls-periodized-weight}，只剩对角项，求和结果为 \((N+1-\delta^{-1})\sum_j|b_j|^2\)，这给出了下界。当括号为正时，\(T^*b=0\) 蕴含 \(b=0\)。对 \(T^*b=0\) 取共轭，就得到以 \(\overline{b_j}\) 为系数的行向量线性关系，故取值矩阵各行线性无关。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-exact-farey-spacing}
+ 对整数 \(Q\ge2\)，求 \([0,1)\) 内全部分母至多为 \(Q\) 的既约分数在圆周上的最小间距，并以此改进式\eqref{n2:eq:ls-farey-bound}的常数。
+\end{exercise}
+\begin{solution}
+ 对不同分母 \(q,s\)，将两分数之差减去最近的整数，通分后有非零整数分子，分母为 \(qs\le Q(Q-1)\)。若分母相同，同一圆周上两个不同网格点的距离至少为 \(1/q\)。这两种情况都给出下界 \(1/(Q(Q-1))\)。对 \(Q\ge3\)，两点 \(1/Q,1/(Q-1)\) 恰好达到这一间距；\(Q=2\) 时两点是 \(0,1/2\)，结论也成立。因此在\cref{n2:thm:additive-large-sieve}中可以取 \(\delta^{-1}=Q(Q-1)\)，把分母形式的常数改为 \(N-1+Q(Q-1)\)。同一改进也适用于由投影得到的乘法大筛。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-fourth-energy}
+ 设 \(A\) 是由 \(N\) 个连续整数组成的区间的非空子集，\(S(x)=\sum_{n\in A}e(nx)\)。记 \(E(A)\) 为满足 \(a+b=c+d\) 的有序四元组 \((a,b,c,d)\in A^4\) 的数目。证明对 \(\delta\)-分离点有
+ \[
+    \sum_j|S(x_j)|^4\le(2N-2+\delta^{-1})E(A).
+ \]
+ 若 \(A\) 中元素的所有无序二元和（容许同一元素相加）都不同，求 \(E(A)\)。
+\end{exercise}
+\begin{solution}
+ 写 \(r(s)=\#\{(a,b)\in A^2:a+b=s\}\)，则 \(S(x)^2=\sum_s r(s)e(sx)\)，而 \(\sum_s r(s)^2=E(A)\)。所有二元和都落在由 \(2N-1\) 个连续整数组成的区间内。对系数 \(r(s)\) 应用\cref{n2:thm:additive-large-sieve}即得四阶矩界。若无序和互异，\(2a\) 有一个有序表示，不同元素的和各有两个有序表示。因此 \(E(A)=|A|+4\binom{|A|}{2}=2|A|^2-|A|\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-repeated-additive-denominators}
+ 对有限复数列 \(a_n\)，设 \(S(x)=\sum_n a_ne(nx)\)，定义模 \(q\) 的全部剩余类上的平方偏差
+ \[
+ V_q^{\mathrm{add}}=\sum_{r\bmod q}
+       \left|\sum_{n\equiv r\bmod q}a_n-\frac{S(0)}q\right|^2 .
+ \]
+ 记 \(P_d=\sum_{0\le h<d,\,(h,d)=1}|S(h/d)|^2\)（\(d\ge2\)）。证明
+ \[
+ \sum_{q\le Q}qV_q^{\mathrm{add}}=\sum_{2\le d\le Q}
+                  \left\lfloor\frac Qd\right\rfloor P_d ,
+ \]
+ 并由各个 \(V_q^{\mathrm{add}}\) 恢复 \(P_d\)。
+\end{exercise}
+\begin{solution}
+ 模 \(q\) 的加性 Fourier 变换将各类总和送到 \(S(-h/q)\)。减去 \(S(0)/q\) 恰好消去零频率。用 Parseval 等式，再将频率 \(h\) 换成 \(-h\bmod q\)，即得 \(qV_q^{\mathrm{add}}=\sum_{h=1}^{q-1}|S(h/q)|^2\)。每个 \(h/q\) 约分后具有唯一的分母 \(d\mid q,\ d>1\)。反过来，\([0,1)\) 内以 \(d\) 为分母的每个既约分数恰在这一次求和中出现一次。因此 \(qV_q^{\mathrm{add}}=\sum_{d\mid q,\ d>1}P_d\)。按模数求和，每个 \(d\) 被重复计入 \(\lfloor Q/d\rfloor\) 次，便得等式。约定 \(P_1=V_1^{\mathrm{add}}=0\)，施以 Möbius 反演得 \(P_d=\sum_{q\mid d}\mu(d/q)\,qV_q^{\mathrm{add}}\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-count-primitive}
+ 记 \(\varphi^*(q)\) 为模 \(q\) 的本原 Dirichlet 特征数，\(q=1\) 时计入唯一的特征。求 \(\varphi^*(q)\) 的因子和公式，并计算它在素数幂上的值。哪些正整数根本没有本原特征？
+\end{exercise}
+\begin{solution}
+ 按导子分类，每个模 \(q\) 的特征唯一地由某个 \(f\mid q\) 上的本原特征诱导；反过来，每个这样的本原特征在模 \(q\) 上恰诱导一个特征。因此 \(\varphi(q)=\sum_{f\mid q}\varphi^*(f)\)。由 Möbius 反演，
+ \[
+   \varphi^*(q)=\sum_{d\mid q}\mu(q/d)\varphi(d).
+ \]
+ 当 \(q=1\) 时右端为 \(1\)。当 \(q=p^a\) 且 \(a\ge1\) 时，右端为 \(\varphi(p^a)-\varphi(p^{a-1})\)，所以 \(\varphi^*(p)=p-2\)，而 \(\varphi^*(p^a)=p^{a-2}(p-1)^2\) 对 \(a\ge2\) 成立。因 \(\mu,\varphi\) 都是乘法函数，其卷积也是乘法函数。上述因子中只有 \(\varphi^*(2)=0\)，故没有本原特征的模数恰为 \(q\equiv2\bmod4\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-primitive-orthogonality}
+ 设 \(q\) 为正整数，\(m,n\in\mathbb Z\)，且 \((mn,q)=1\)。将本原特征和
+ \[
+      K_q(m,n)=\sum_{\chi\bmod q}^{*}\chi(m)\overline{\chi(n)}
+ \]
+ 写成 \(q\) 的因子和。在 \(q=12,\ m=1\) 时，对 \(n=1,5,7,11\) 分别求值。
+\end{exercise}
+\begin{solution}
+ 因 \(m,n\) 在每个 \(d\mid q\) 处都是单位，一个诱导特征与对应的本原特征在这两个整数上取值相同。于是由全体特征的正交关系，对每个 \(d\mid q\) 有
+ \[
+   \sum_{f\mid d}K_f(m,n)=\varphi(d)\mathbf1_{d\mid(m-n)}.
+ \]
+ 对模数作 Möbius 反演即得
+ \[
+   K_q(m,n)=\sum_{d\mid(q,m-n)}\mu(q/d)\varphi(d).
+ \]
+ 当 \(q=12\) 时，非零系数出现在 \(d=2,4,6,12\)，依次为 \(1,-2,-2,4\)。因 \(n\) 为单位，\(2\) 总整除 \(1-n\)。当 \(n=1\) 时四项全取，和为 \(1\)；\(n=5\) 时只取 \(d=2,4\)，\(n=7\) 时只取 \(d=2,6\)，两次都得 \(-1\)；\(n=11\) 时只取 \(d=2\)，得 \(1\)。模 \(12\) 只有一个本原特征 \(\chi\)，所以 \(K_{12}(1,n)=\overline{\chi(n)}\)。算出的四个值都是实数，因而也就是 \(\chi(n)\) 的值。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-single-class-best-constant}
+ 在模 \(q\) 的 \(k=\varphi(q)\ge2\) 个单位类上，令 \(A_b\) 为对应的复权和，\(\mu_q=k^{-1}\sum_b A_b\) 为算术平均。记 \(E_b=A_b-\mu_q,\ V=\sum_b|E_b|^2\)。求使
+ \(V\ge c_k\max_b|E_b|^2\) 恒成立的最大常数 \(c_k\)，并用整数区间上的计数权给出取等情形。
+\end{exercise}
+\begin{solution}
+ 固定一个类 \(b_0\)。因 \(\sum_b E_b=0\)，有 \(\sum_{b\ne b_0}E_b=-E_{b_0}\)。对其余 \(k-1\) 项用 Cauchy--Schwarz，便有
+ \[
+ V\ge |E_{b_0}|^2+\frac1{k-1}|E_{b_0}|^2
+       =\frac{k}{k-1}|E_{b_0}|^2 .
+ \]
+ 取 \(b_0\) 使偏差的模最大。若所有其他偏差均为 \(-E_{b_0}/(k-1)\)，上式取等。具体地，在一个整周期 \(1\le n\le q\) 中，仅给代表 \(b_0\) 的整数权 \(1\)，其余权为 \(0\)。各类的偏差为 \((k-1)/k\) 和 \(k-1\) 个 \(-1/k\)。这个例子给出所求最优常数 \(c_k=k/(k-1)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-maximal-character-polynomial}
+ 设 \(M,N,Q\) 为正整数，\(N\le M\)。对 \(M<n\le M+N\) 给定复数 \(a_n\)，置
+ \[
+ P_\chi(h,t)=\sum_{M<n\le M+h}a_n\chi(n)(n/M)^{-it}
+       \qquad(1\le h\le N,\ t\in\mathbb R),
+ \]
+ 其中 \(h\) 取整数。对 \(T\ge0\)，证明
+ \[
+ \begin{aligned}
+ &\sum_{q\le Q}\frac q{\varphi(q)}
+   \sum_{\chi\bmod q}^{*}\ \max_{\substack{1\le h\le N\\ |t|\le T}}
+                                 |P_\chi(h,t)|^2\\
+ &\qquad\ll
+ (1+TN/M)^2\bigl(\sqrt N+Q\log(2N)\bigr)^2
+        \sum_{M<n\le M+N}|a_n|^2 .
+ \end{aligned}
+ \]
+ 区间长度 \(h\) 和实数 \(t\) 都可随特征而变。
+\end{exercise}
+\begin{solution}
+ 先令 \(t=0\)。将长度用零系数补至最小的 \(2^J\ge N\)。在 \((M,M+2^J]\) 上逐次二等分，记 \(\mathcal D_j\) 为长度 \(2^j\) 的整组子区间，\(0\le j\le J\)，并记 \(S_\chi(D)=\sum_{n\in D}a_n\chi(n)\)。按 \(h\) 的二进制展开，从长到短拼接 \((M,M+h]\)，每一层至多用到一个区间。拼上长度为 \(2^j\) 的区间时，前面已拼的长度是 \(2^j\) 的倍数，所以这个区间确实属于 \(\mathcal D_j\)。因此
+ \[
+   \max_h|P_\chi(h,0)|
+       \le\sum_{j=0}^J\left(\sum_{D\in\mathcal D_j}|S_\chi(D)|^2\right)^{1/2}.
+ \]
+ 在本原特征族上以 \(q/\varphi(q)\) 为权取二次范数。第 \(j\) 个根式的范数平方为
+ \[
+ \sum_{D\in\mathcal D_j}\sum_{q\le Q}\frac q{\varphi(q)}
+       \sum_{\chi\bmod q}^{*}|S_\chi(D)|^2
+ \le (2^j-1+Q^2)\sum_{D\in\mathcal D_j}\sum_{n\in D}|a_n|^2
+ =(2^j-1+Q^2)\|a\|_2^2 .
+ \]
+ 这里先交换求和顺序，对每个 \(D\) 应用\cref{n2:thm:multiplicative-large-sieve}，再用同一层的区间彼此不交且覆盖全部系数。由三角不等式，总范数至多为各层范数之和。因 \(\sum_{j=0}^J2^{j/2}\ll\sqrt N\) 且 \(J+1\ll\log(2N)\)，总范数为 \(O((\sqrt N+Q\log(2N))\|a\|_2)\)。
+
+ 对 \(|t|\le T\)，令 \(w(x)=(x/M)^{-it}\)，则 \(|w(x)|=1,\ |w'(x)|=|t|/x\)。对 \(P_\chi(h,t)\) 部分求和，端点项和积分之和的模至多为
+ \[
+   \max_{1\le j\le N}|P_\chi(j,0)|
+         \left(1+|t|\int_M^{M+h}\frac{\mathrm dx}{x}\right)
+     \le (1+TN/M)\max_{1\le j\le N}|P_\chi(j,0)|.
+ \]
+ 对每个特征取最大值，再使用 \(t=0\) 时的二次范数估计即得。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-bilinear-modulus-block}
+ 设 \(U,V\) 为正整数，\(I,J\) 分别由 \(U,V\) 个连续整数组成，\(A_\chi=\sum_{m\in I}a_m\chi(m)\)，\(B_\chi=\sum_{n\in J}b_n\chi(n)\)。取正整数 \(Q\) 与实数 \(0<R<Q\)。证明
+ \[
+   \sum_{R<q\le Q}\frac1{\varphi(q)}\sum_{\chi\bmod q}^{*}|A_\chi B_\chi|
+   \le \frac{\sqrt{(U-1+Q^2)(V-1+Q^2)}}{R}\,\|a\|_2\|b\|_2 .
+ \]
+ 取 \(R=Q/2\)，把根式中 \(U-1,V-1\) 分别放宽到 \(U,V\)。将右端的新系数看作 \(Q\) 的函数，求使它最小的正实数 \(Q\)。若 \(U=L^2,V=L^6\)，\(L\ge2\) 为整数，所有系数的模均不超过 \(1\)，在相应的模数区间上能得到什么界？
+\end{exercise}
+\begin{solution}
+ 权 \(1/\varphi(q)\) 等于大筛权 \(q/\varphi(q)\) 乘以 \(1/q\)。因 \(q>R\)，可先提出 \(1/R\)，再对带大筛权的和使用 Cauchy--Schwarz 不等式。两组模平方和扩大到 \(q\le Q\)，分别应用\cref{n2:thm:multiplicative-large-sieve}，第一式即得。
+
+ 忽略固定倍数 \(2\)，放宽后系数的平方为
+ \[
+    \frac{(U+Q^2)(V+Q^2)}{Q^2}=U+V+Q^2+\frac{UV}{Q^2}.
+ \]
+ 末两项在 \(Q^2=\sqrt{UV}\) 时相等且和最小。因此所求 \(Q=(UV)^{1/4}\)，含倍数 \(2\) 的系数为 \(2(\sqrt U+\sqrt V)\)。给定 \(U=L^2,V=L^6\) 时，\(Q=L^2\) 本身就是整数，模数区间为 \(L^2/2<q\le L^2\)。两列的范数至多分别为 \(L,L^3\)，故所求和至多 \(2(L+L^3)L^4\ll L^7\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:ls-sieved-set-denominator}
+ 设 \(I\) 由 \(N\ge1\) 个连续整数组成，\(Q\ge1\) 为整数，\(\mathcal P\) 是一些不超过 \(Q\) 的素数。为每个 \(p\in\mathcal P\) 选定 \(\nu_p\) 个禁用剩余类，\(1\le\nu_p<p\)。若 \(A\subseteq I\) 在每个 \(p\in\mathcal P\) 处都避开禁用类，记 \(Z=|A|\)。设 \(\mathcal D\) 是所有不超过 \(Q\)、且素因子全属于 \(\mathcal P\) 的无平方正整数构成的集合，包含 \(1\)。证明
+ \[
+ Z\le
+ \frac{N-1+Q^2}{\displaystyle\sum_{d\in\mathcal D}
+                  \prod_{p\mid d}\frac{\nu_p}{p-\nu_p}} ,
+ \]
+ 其中 \(d=1\) 的乘积取 \(1\)。
+\end{exercise}
+\begin{solution}
+ 我们要构造一个平均为零、在允许类上恒为 \(1\) 的函数，以便在 Fourier 展开中消去零频率。在模 \(p\) 的允许类上置 \(g_p=1\)，在禁用类上置 \(g_p=-(p-\nu_p)/\nu_p\)。逐项相加得 \(\sum_{r\bmod p}g_p(r)=0\)，平方平均为
+ \[
+ \frac1p\sum_{r\bmod p}|g_p(r)|^2
+   =\frac1p\left(p-\nu_p+\frac{(p-\nu_p)^2}{\nu_p}\right)
+   =\frac{p-\nu_p}{\nu_p}.
+ \]
+ 对 \(d\in\mathcal D\)，令 \(g_d(n)=\prod_{p\mid d}g_p(n)\)，约定 \(g_1=1\)，并写
+ \[
+   g_d(n)=\sum_{b\bmod d}c_d(b)e(bn/d),\qquad
+   c_d(b)=\frac1d\sum_{r\bmod d}g_d(r)e(-br/d).
+ \]
+ 若 \(p\mid(b,d)\)，对每个模 \(d/p\) 的类选定代表元 \(r_0\)，把相应的 \(p\) 项写成 \(r=r_0+j d/p\)，\(0\le j<p\)。因 \(p\mid b\)，指数 \(-br/d\) 只改变了整数 \(-bj/p\)，所以加性相位保持不变。除 \(g_p\) 外的各个因子也不变。由于 \((p,d/p)=1\)，\(r\) 模 \(p\) 走遍一套完全剩余类，而 \(g_p\) 的平均为零，所以这 \(p\) 项之和为零。这样，只有 \((b,d)=1\) 的频率可能留下。由 Parseval 等式及中国剩余定理，
+ \[
+   \sum_{b\bmod d}|c_d(b)|^2
+      =\frac1d\sum_{r\bmod d}|g_d(r)|^2
+      =\prod_{p\mid d}\frac{p-\nu_p}{\nu_p}.
+ \]
+ 这对 \(d=1\) 也成立，此时唯一的系数是 \(c_1(0)=1\)。
+
+ 令 \(S(x)=\sum_{n\in A} e(nx)\)。对 \(n\in A\) 有 \(g_d(n)=1\)，将它的 Fourier 展开在 \(A\) 上相加可得
+ \[
+     Z=\sum_{\substack{0\le b<d\\(b,d)=1}} c_d(b)S(b/d).
+ \]
+ 由 Cauchy--Schwarz 和刚求出的系数的模平方和，
+ \[
+    Z^2\prod_{p\mid d}\frac{\nu_p}{p-\nu_p}
+       \le\sum_{\substack{0\le b<d\\(b,d)=1}}|S(b/d)|^2.
+ \]
+ 对 \(d\in\mathcal D\) 求和，再把右端扩到 \([0,1)\) 内所有分母不超过 \(Q\) 的既约分数。将区间 \(I\) 上的示性系数 \(\mathbf1_A(n)\) 代入式\eqref{n2:eq:ls-farey-bound}，右端至多为 \((N-1+Q^2)Z\)。当 \(Z>0\) 时相除即得结论。若 \(Z=0\)，左边为零；若 \(Q=1\)，则 \(\mathcal D=\{1\}\)，所得界就是 \(Z\le N\)。
+\end{solution}

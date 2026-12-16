@@ -1,0 +1,172 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 10.5 数域的位置
+% 纲要位置：数论计划纲要.md，第 567 行。
+
+\section{数域的位置}
+\label{n1:sec:1005}
+
+在有理数域中，素数 \(5\) 给出一个有限位置。在 \(\mathbb Q(i)\) 中，因为 \(5\) 在 \(\mathbb Z[i]\) 中分解成两个不相伴的素元，模这两个素元就会得到两种不同的约化。
+
+\ProseParagraphBreak
+
+具体地，\(5=(2+i)(2-i)\)。在 \(\mathbb Z[i]\) 中模理想 \((2+i)\) 时有 \(i\equiv-2\)，模理想 \((2-i)\) 时有 \(i\equiv2\)，把这两个剩余域都认作 \(\mathbb F_5\)，就能看出同一个 \(i\) 在两处的像不同。现在要求一个 \(x\in\mathbb Q(i)\)在第一处约化为 \(0\)，在第二处约化为 \(1\)，还要在复平面上落入以 \(i\) 为圆心、给定半径的开圆盘。能否同时满足这三个要求？下面先给出数域中各个位置的距离，再证明有限多个位置上的逼近可以同时完成。
+
+% 纲要位置：数论计划纲要.md，第 569 行。
+\subsection{数域的有限位置和无穷位置}
+\label{n1:subsec:1005:01}
+
+设 \(K\) 为数域。给定 \(\mathcal O_K\) 的非零素理想 \(\mathfrak p\)，由\eqref{n1:eq:factor-fractional-ideal}，对 \(x\in K^\times\) 可从主分式理想 \((x)\) 中读出整数 \(v_{\mathfrak p}(x)\)。若 \(\mathfrak p\mid p\)，令 \(e_{\mathfrak p}=v_{\mathfrak p}(p)\)。由 \(v_{\mathfrak p}\) 得到的绝对值有一个特别方便的代表：
+\[
+	|x|_{\mathfrak p}=p^{-v_{\mathfrak p}(x)/e_{\mathfrak p}}
+	\quad(x\in K^\times),\qquad |0|_{\mathfrak p}=0 .
+\]
+它在 \(\mathbb Q\) 上限制为通常的 \(p\) 进绝对值，因为对 \(x\in\mathbb Q^\times\) 有 \(v_{\mathfrak p}(x)=e_{\mathfrak p}v_p(x)\)。这里保留整数值的赋值 \(v_{\mathfrak p}\)，用指数中的 \(e_{\mathfrak p}\) 调整绝对值的尺度。另一个来源是取嵌入 \(\sigma:K\hookrightarrow\mathbb C\)，令 \(|x|_\sigma=|\sigma(x)|\)。一对共轭嵌入给出相同的绝对值。
+
+\begin{theoremdefinition}\label{n1:thm:number-field-places}
+	设 \(K\) 为数域。其\term[youxianweizhi]{有限位置}[finite place]与 \(\mathcal O_K\) 的非零素理想一一对应，\(\mathfrak p\) 对应于 \(|\cdot|_{\mathfrak p}\) 的等价类。其余位置是\term[wuqiongweizhi]{无穷位置}[infinite place]，分别对应于每个实嵌入与每对共轭非实嵌入。在无穷位置的完备化分别为 \(\mathbb R\) 与 \(\mathbb C\)。
+\end{theoremdefinition}
+\begin{proof}
+	取 \(K\) 上非平凡的绝对值 \(|\cdot|\)。先证明它在 \(\mathbb Q\) 上的限制非平凡。若该限制平凡，则每个整数都满足 \(|n|\le1\)，从而 \(|\cdot|\) 满足强三角不等式。事实上，展开 \((x+y)^m\)，每个二项式系数的绝对值至多为 \(1\)，故 \(|x+y|^m\le (m+1)\max(|x|,|y|)^m\)。取 \(m\) 次根并令 \(m\to\infty\) 即得结论。任取 \(x\in K^\times\)，写出它满足的首一有理系数方程。若 \(|x|>1\)，首项的绝对值严格大于每个低次项的绝对值；由强三角不等式，各项之和不可能为零。故 \(|x|\le1\)。对 \(x^{-1}\) 同样推得 \(|x^{-1}|\le1\)，所以 \(|\cdot|\) 在整个 \(K\) 上都是平凡的，与所取绝对值非平凡矛盾。
+
+	因此由\cref{n1:thm:ostrowski-rational}，这个限制或者等价于某个 \(p\) 进绝对值，或者等价于通常实绝对值。
+
+	在 \(p\) 进情形，每个整数 \(n\) 都满足 \(|n|\le1\)，所以上面的二项式估计仍给出强三角不等式。每个代数整数满足首一整系数方程，沿用上段的首项估计知 \(|a|\le1\) 对一切 \(a\in\mathcal O_K\) 成立。因此 \(\mathfrak p=\{a\in\mathcal O_K:|a|<1\}\) 是素理想：强三角不等式与乘法性给出理想性质，乘积的绝对值小于 \(1\) 时至少有一因子如此。又 \(\mathfrak p\cap\mathbb Z=(p)\)。局部化 \((\mathcal O_K)_{\mathfrak p}\) 所用的分母都在 \(\mathfrak p\) 之外，绝对值均为 \(1\)，故该环的每个单位绝对值都是 \(1\)。取它的统一化元 \(\pi\)。对 \(x\in K^\times\) 写 \(x=\pi^{v_{\mathfrak p}(x)}u\)，其中 \(u\) 为单位，便有 \(|x|=|\pi|^{v_{\mathfrak p}(x)}\) 且 \(0<|\pi|<1\)。这给出 \(|\cdot|_{\mathfrak p}\) 的一个正次幂。不同的素理想由条件 \(|a|<1\) 区分，同一位置的各代表在此条件上取值一致。
+
+	若限制等价于通常实绝对值，在 \(K\) 的完备化中，\(\mathbb Q\) 的闭包就是 \(\mathbb R\)，其绝对值为 \(t\mapsto |t|^s\)，其中 \(s>0\)。取 \(K/\mathbb Q\) 的一个本原元 \(\theta\)。子域 \(\mathbb R[\theta]\) 是 \(\mathbb R\) 的有限扩张，因而作为实代数同构于 \(\mathbb R\) 或 \(\mathbb C\)（在 \(\mathbb R\) 上分解 \(\theta\) 的最小多项式即可）。在后一情形，写成 \(a+bi\) 的坐标映射由域的加法、乘法给出，故从通常复平面到此子域连续。通常单位圆上的绝对值于是有界。若其中一点的绝对值大于 \(1\)，它的各正次幂会违反此界；若小于 \(1\)，考察它的逆。故单位圆上绝对值恒为 \(1\)，一般复数 \(z\) 的绝对值即为通常模的 \(s\) 次幂。在两种情形中 \(\mathbb R[\theta]\) 都已经完备，包含稠密的 \(K\)，从而就是整个完备化。
+
+	反过来，每个嵌入都给出上述类型的位置。实嵌入的像包含 \(\mathbb Q\)，故稠密于 \(\mathbb R\)。非实嵌入的像包含 \(1\) 和某个非实 \(z\) 的有理线性组合，它们稠密于 \(\mathbb C\)。若两个嵌入给出等价绝对值，因两者在 \(\mathbb Q\) 上均为通常绝对值，联系它们的幂指数只能为 \(1\)。相应像之间的等距同构延拓到完备化后逐点固定 \(\mathbb R\)。在 \(\mathbb C\) 上只有恒等映射与复共轭两种这样的自同构，故分类中恰有题述的配对。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 570 行。
+\subsection{扩张在完备化下的分解}
+\label{n1:subsec:1005:02}
+
+现在固定数域 \(K\) 的一个位置 \(v\)，记完备化为 \(K_v\)。对数域扩张 \(L/K\)，若 \(L\) 的位置 \(w\) 限制到 \(K\) 后属于 \(v\)，便写 \(w\mid v\)。按相容的绝对值取完备化，包含 \(K\hookrightarrow L\) 延拓为 \(K_v\hookrightarrow L_w\)。把 \(L\) 看成 \(K\) 上的有限维代数，在一组基下允许系数取自 \(K_v\)，就得到 \(L\otimes_K K_v\)。下面证明，这个代数同时给出了 \(v\) 上方的所有完备化。
+
+\begin{theorem}\label{n1:thm:completion-tensor-product}
+	设 \(L/K\) 是 \(n\) 次数域扩张，\(v\) 是 \(K\) 的一个位置。由各嵌入 \(K_v\hookrightarrow L_w\) 给出的映射是 \(K_v\)-代数同构
+	\[
+		L\otimes_K K_v \longrightarrow \prod_{w\mid v}L_w,\qquad
+		a\otimes b\longmapsto(ab)_{w\mid v}.
+	\]
+	因此 \(\sum_{w\mid v}[L_w:K_v]=n\)。在有限位置 \(v=\mathfrak p,\ w=\mathfrak P\) 处，每个局部次数为 \(e(\mathfrak P/\mathfrak p)f(\mathfrak P/\mathfrak p)\)。
+\end{theorem}
+\begin{proof}
+	先设 \(v=\mathfrak p\) 有限。记 \(A=\mathcal O_K,\ B=\mathcal O_L,\ R=A_{\mathfrak p}\)，并令 \(S=(A\setminus\mathfrak p)^{-1}B\)。由\cref{n1:lem:integer-fiber-rank}，\(S\) 是秩 \(n\) 的自由 \(R\)-模。记 \(\varpi\) 为 \(R\) 的统一化元，\(\widehat R\) 为其赋值完备化。在 \(K_v\) 中，\(\widehat R\) 的像是闭单位球。事实上，球中任一元素可用 \(K\) 中的序列逼近。取误差小于 \(1\) 的尾项后，由强三角不等式，这些项都在 \(R\) 中。反过来，\(R\) 中的序列若收敛，其极限仍在闭单位球中。
+
+	\(K_v\) 的非零绝对值与 \(K\) 中的相同：将 \(K\) 中收敛到某个非零极限的序列取绝对值，所得数值在不含 \(0\) 的有界闭区间内只有有限个可能值，故最终恒定。所以 \(K_v\) 上的规范化赋值仍取遍 \(\mathbb Z\)，而它的赋值环 \(\widehat R\) 是离散赋值环，仍以 \(\varpi\) 为统一化元。
+
+	对每个 \(m\ge1\)，包含 \(R\subseteq\widehat R\) 诱导同构 \(R/\varpi^mR\simeq\widehat R/\varpi^m\widehat R\)。满射性来自稠密性，单射性来自 \(R\cap\varpi^m\widehat R=\varpi^mR\)。特别地，剩余域仍是有限域 \(A/\mathfrak p\)，故 \(K_v\) 是局部域。取 \(S\) 的一组 \(R\)-基，在每个坐标上用相容剩余类表示 \(\widehat R\) 中的元素，就得到
+	\[
+		S\otimes_R\widehat R
+		\simeq\varprojlim_{m\ge1}S/\varpi^mS .
+	\]
+	这里的过渡映射是约化映射。逐坐标的同构与乘法相容，因为乘法的结构常数在 \(R\) 中。
+
+	因 \(\mathfrak pR=\varpi R\)，有 \(\varpi^m S=\mathfrak p^m S\)。将 \(\mathfrak p B\) 分解为 \(\prod_{i=1}^g\mathfrak P_i^{e_i}\)。不同 \(\mathfrak P_i\) 的正次幂互素，且在 \(B/\mathfrak P_i^{m e_i}\) 中，\(\mathfrak P_i\) 之外的元素都可逆。故局部化所引入的分母在商环中已有逆，按中国剩余定理有
+	\[
+		S/\varpi^m S
+		\simeq B/\mathfrak p^m B
+		\simeq\prod_{i=1}^g B_{\mathfrak P_i}/\mathfrak P_i^{m e_i}B_{\mathfrak P_i}.
+	\]
+	对 \(m\) 取逆极限。只沿指数 \(m e_i\) 取极限就够了，因为每个所需的幂次都不超过某个 \(m e_i\)。第 \(i\) 个因子遂为离散赋值环 \(B_{\mathfrak P_i}\) 的完备化，记作 \(T_i\)。与 \(\widehat R\) 相同，\(T_i\) 在 \(L_{\mathfrak P_i}\) 中的像就是闭单位球，即其赋值环。在 \(T_i\) 中，\(\varpi\) 的赋值为 \(e_i>0\)，故一旦允许以 \(\varpi\) 为分母，便得到整个 \(L_{\mathfrak P_i}\)。同理 \(\widehat R[1/\varpi]=K_v\)。再看 \(S\) 一侧。因 \(R[1/\varpi]=K\) 且 \(B\) 在 \(K\) 上张成 \(L\)，有 \(S[1/\varpi]=L\)。因此添入 \(1/\varpi\) 后，\(S\otimes_R\widehat R\) 变为 \(L\otimes_K K_v\)，另一侧则变为各 \(L_{\mathfrak P_i}\) 的直积。各坐标映射都由原来的包含映射诱导，正是定理中的映射。
+
+	每个 \(T_i\) 都是自由 \(\widehat R\)-模 \(S\otimes_R\widehat R\) 的直和项，因而是有限生成无挠模；\(\widehat R\) 为离散赋值环，按\cref{n1:lem:integer-fiber-rank}证明中选取最少生成元的论证，\(T_i\) 是自由模。其秩可由模 \(\varpi\) 后的维数读出。上述同构约化到 \(m=1\)，给出 \(T_i/\varpi T_i\simeq B/\mathfrak P_i^{e_i}\)。由\cref{n1:thm:prime-degree-sum}证明中的逐层计数，这个商在 \(A/\mathfrak p\) 上的维数为 \(e_i f_i\)，其中 \(f_i=[B/\mathfrak P_i:A/\mathfrak p]\)。添入 \(1/\varpi\) 后，前述秩就是 \([L_{\mathfrak P_i}:K_v]\)。
+
+	若 \(v\) 为无穷位置，取 \(L=K(\alpha)\)，设 \(h\) 是 \(\alpha\) 的最小多项式。则 \(L\otimes_K K_v=K_v[X]/(h)\)。数域扩张可分，故 \(h\) 在 \(K_v\) 上的各不可约因子互异，每个因子给出一个直积分量。若 \(K_v=\mathbb R\)，实根各给出 \(\mathbb R\)，一对共轭非实根给出 \(\mathbb C\)。若 \(K_v=\mathbb C\)，固定一条代表 \(v\) 的嵌入，则 \(h\) 的每个根都给出它到 \(L\) 的一个延拓。每个上方共轭对恰有一条嵌入限制为所选代表，各分量均为 \(\mathbb C\)。由上述位置分类，这些域正是 \(L_w\)。在所有情形下只须比较张量同构两边的维数，即得局部次数之和。
+\end{proof}
+
+例如对 \(K=\mathbb Q(i)\)，\(X^2+1\) 模 \(5\) 有单根 \(2,-2\)，两根分别提升到 \(\mathbb Z_5\)，所以 \(K\otimes_{\mathbb Q}\mathbb Q_5\simeq\mathbb Q_5\times\mathbb Q_5\)。在 \(3\) 处，\(X^2+1\) 模 \(3\) 不可约，\((3)\) 在 \(\mathbb Z[i]\) 中是素理想，故唯一的局部因子有 \(e=1,\ f=2\)。在 \(2\) 处，由 \((2)=(1+i)^2\)（理想等式）及 \(\mathbb Z[i]/(1+i)\simeq\mathbb F_2\)，局部次数同为 \(2\)，这次却是 \(e=2,\ f=1\)。
+
+% 纲要位置：数论计划纲要.md，第 571 行。
+\subsection{规范化模与乘积公式}
+\label{n1:subsec:1005:03}
+
+固定一个有理素数 \(p\)，在其上方各位置用 \(|\cdot|_{\mathfrak p}\) 作度量，则 \(p\) 在每处的绝对值都是 \(p^{-1}\)。若要把各处的因子相乘，还须计入局部次数。对数域 \(K\) 中的 \(x\ne0\)，定义各位置的\term[guifanhuamo]{规范化模}[normalized local modulus]为
+\begin{equation}\label{n1:eq:normalized-place-modulus}
+	\lVert x\rVert_v=
+	\begin{cases}
+		(\mathrm N\mathfrak p)^{-v_{\mathfrak p}(x)},&
+			v=\mathfrak p\text{ 为有限位置},\\
+		|\sigma(x)|,&v\text{ 由实嵌入 }\sigma\text{ 给出},\\
+		|\sigma(x)|^2,&v\text{ 由一对非实共轭嵌入 }\sigma,\bar\sigma\text{ 给出}.
+	\end{cases}
+\end{equation}
+\symidx{\(\lVert x\rVert_v\)：数域元素在位置 \(v\) 的规范化模}
+在有限位置有 \(\mathrm N\mathfrak p=p^{f_{\mathfrak p}}\)，所以 \(\lVert x\rVert_{\mathfrak p}=|x|_{\mathfrak p}^{[K_{\mathfrak p}:\mathbb Q_p]}\)。在无穷位置，通常的实或复绝对值也取对应的局部次数 \([K_v:\mathbb R]\) 作指数。复位置因而取平方，把一对共轭嵌入对域范数的贡献合为一个因子。若要谈距离，仍使用通常的复绝对值。
+
+\ProseParagraphBreak
+
+这种规范化也与扩张相容。若 \(L/K\) 是数域扩张，\(x\in K^\times\)，则每个 \(w\mid v\) 都有
+\[
+	\lVert x\rVert_w=\lVert x\rVert_v^{[L_w:K_v]} .
+\]
+在有限位置，\(v_{\mathfrak P}(x)=e(\mathfrak P/\mathfrak p)v_{\mathfrak p}(x)\)，而 \(\mathrm N\mathfrak P=(\mathrm N\mathfrak p)^{f(\mathfrak P/\mathfrak p)}\)，所以指数是 \(ef\)。在无穷位置，唯一使局部次数变成 \(2\) 的情形是 \(\mathbb R\subset\mathbb C\)，对应的规范化模恰好平方一次。
+
+\begin{theorem}[乘积公式]\label{n1:thm:number-field-product-formula}
+	对于数域 \(K\) 和任意 \(x\in K^\times\)，只有有限多个位置满足 \(\lVert x\rVert_v\ne1\)。按\eqref{n1:eq:normalized-place-modulus}取各处的规范化模，有\term[chengjigongshi]{乘积公式}[product formula]
+	\[
+		\prod_{v}\lVert x\rVert_v=1 .
+	\]
+\end{theorem}
+\begin{proof}
+	无穷位置只有有限个。主分式理想 \(x\mathcal O_K\) 的素因子分解也只有有限个非零指数，由式中有限位置的定义得到第一项结论。由\cref{n1:prop:ideal-norm-multiplicative}，有限位置模之积为
+	\[
+		\prod_{\mathfrak p}(\mathrm N\mathfrak p)^{-v_{\mathfrak p}(x)}
+		=\frac{1}{\mathrm N(x\mathcal O_K)}
+		=\frac{1}{|\operatorname N_{K/\mathbb Q}(x)|}.
+	\]
+	另一方面，按\eqref{n1:eq:field-trace-norm-embeddings}将 \(\operatorname N_{K/\mathbb Q}(x)\) 写成各嵌入下的像的乘积。取通常绝对值，把非实共轭嵌入配对，所得恰是所有无穷位置模之积。两式相乘得证。
+\end{proof}
+
+例如 \(K=\mathbb Q(i)\)，取 \(x=(2+i)/(1+i)\)。分子、分母分别生成范数为 \(5,2\) 的素理想。有限位置中只有这两处的规范化模不等于 \(1\)，它们分别为 \(1/5,2\)；在 \((2-i)\) 处的模仍为 \(1\)。唯一复位置的因子是 \(|x|^2=5/2\)，故乘积为 \(1\)。
+
+% 纲要位置：数论计划纲要.md，第 572 行。
+\subsection{弱逼近的分离构造}
+\label{n1:subsec:1005:04}
+
+乘积公式涉及全部位置。回到节首的问题，若只在有限多个位置指定目标值，需要一种能把各个位置分开的元素。设 \(|\cdot|_1,\ldots,|\cdot|_s\) 是域 \(F\) 上两两不等价的非平凡绝对值。当 \(s\ge2\) 时，给每个指标 \(j\) 都可以构造 \(b_j\in F\)，使
+\begin{equation}\label{n1:eq:separating-places}
+	|b_j|_j>1,\qquad |b_j|_i<1\quad(i\ne j).
+\end{equation}
+只须证明 \(j=1\) 的情形。下面的构造也可参看\cite[引理~7.18、7.19，定理~7.20]{Milne-ANT}。
+
+\ProseParagraphBreak
+
+先设 \(s=2\)。若每个满足 \(|a|_1>1\) 的 \(a\) 都满足 \(|a|_2>1\)，则选 \(t\) 使 \(|t|_1>1\)，便也有 \(|t|_2>1\)。对任意 \(x\ne0\)，以 \(a=x^m/t^n\) 及其逆来比较两种绝对值，其中 \(m\) 为正整数，\(n\in\mathbb Z\)。每当 \(\log |x|_1/\log|t|_1\) 严格大于或小于 \(n/m\) 时，\(\log |x|_2/\log|t|_2\) 与 \(n/m\) 也有相同的大小关系。由有理数的稠密性，两比值相等，使 \(|\cdot|_2\) 成为 \(|\cdot|_1\) 的固定正次幂。这与不等价矛盾。故存在 \(u\) 使 \(|u|_1>1,\ |u|_2\le1\)。交换两绝对值，同理可取 \(v\) 使 \(|v|_2>1,\ |v|_1\le1\)。那么 \(u/v\) 就满足\eqref{n1:eq:separating-places}。
+
+\ProseParagraphBreak
+
+现在设 \(s>2\)。归纳取 \(b\) 使 \(|b|_1>1\)，且在第 \(2,\ldots,s-1\) 处均小于 \(1\)。用两处的情形另取 \(c\) 使 \(|c|_1>1,\ |c|_s<1\)。若 \(|b|_s<1\)，直接用 \(b\) 即可。若 \(|b|_s=1\)，则 \(|b^m c|_s=|c|_s<1\)。随 \(m\) 增大，\(|b^m c|_1\) 趋于无穷，而在第 \(2,\ldots,s-1\) 处，\(b^m c\) 趋于零。若 \(|b|_s>1\)，则改用
+\[
+	c\,\frac{b^m}{1+b^m}.
+\]
+在第 \(1,s\) 两处，分式等于 \(1/(1+b^{-m})\)，趋于 \(1\)；在其余各处它趋于 \(0\)。因此后两种情形取足够大的 \(m\) 都得到所求元素。分母不会为零，因为 \(|b|_1>1\)。
+
+% 纲要位置：数论计划纲要.md，第 573 行。
+\subsection{弱逼近定理}
+\label{n1:subsec:1005:05}
+
+在第 \(j\) 个完备化中可以先取 \(c_j\in K\) 逼近目标值。现在要用 \(c_1,\ldots,c_s\) 凑出同一个 \(x\in K\)，使它在第 \(i\) 处接近 \(c_i\)。可以给 \(c_j\) 乘一个系数，使这个系数在第 \(j\) 处接近 \(1\)，在其他各处接近 \(0\)。这样在第 \(i\) 处，第 \(i\) 项接近 \(c_i\)，其余各项都接近 \(0\)。\eqref{n1:eq:separating-places}中的 \(b_j\) 在各处的幂分别趋于无穷或趋于零，下面将它改造为所需的系数。
+
+\begin{theorem}[弱逼近定理]\label{n1:thm:weak-approximation}
+	设 \(v_1,\ldots,v_s\) 为数域 \(K\) 的两两不同的位置，各选一代表绝对值 \(|\cdot|_{v_i}\)。对任意 \(a_i\in K_{v_i}\) 与 \(\varepsilon_i>0\)，存在 \(x\in K\)，使每个 \(i\) 都有 \(|x-a_i|_{v_i}<\varepsilon_i\)。即 \(K\) 的对角像在 \(\prod_{i=1}^sK_{v_i}\) 中稠密，这一结论称为\term[ruobijindingli]{弱逼近定理}[weak approximation theorem]。
+\end{theorem}
+\begin{proof}
+	先按单个完备化中的稠密性，对每个 \(i\) 取 \(c_i\in K\) 使 \(|c_i-a_i|_{v_i}<\varepsilon_i/2\)。当 \(s=1\) 时取 \(x=c_1\)。若 \(s\ge2\)，取分离元素 \(b_j\) 并设
+	\[
+		h_{j,m}=\frac{b_j^m}{1+b_j^m},\qquad
+		x_m=\sum_{j=1}^s c_jh_{j,m}.
+	\]
+	在第 \(i\) 处，\(h_{i,m}=1/(1+b_i^{-m})\to1\)，而 \(j\ne i\) 时 \(h_{j,m}\to0\)。因此 \(x_m\to c_i\) 在每一指定位置成立。因位置数有限，可取同一个 \(m\) 使每处的误差 \(|x_m-c_i|_{v_i}<\varepsilon_i/2\)；取 \(x=x_m\) 并用三角不等式即可。
+\end{proof}
+
+在有限位置 \(v\)，取 \(K_v\) 的统一化元 \(\pi\) 及赋值环 \(\mathcal O_v\)。以 \(a\) 为中心的开球可写成 \(a+\pi^n\mathcal O_v\)，其中整数 \(n\) 也可以为负。在实位置可选开区间，在复位置可选圆盘。若只指定这些开集，弱逼近便可同时满足它们。若要求元素在其余每个有限位置还都是整元，就额外加入了无穷多项约束。例如有理数若在所有素数处均为整元，它的既约分母只能为 \(1\)，因而在实位置不能落入区间 \((0,1)\)。
+
+\begin{example}\label{n1:exm:gaussian-mixed-approximation}
+	在 \(\mathbb Q(i)\) 中令 \(\mathfrak p=(2+i)\)，\(\mathfrak q=(2-i)\)。求 \(x\in\mathbb Q(i)\)，使它在这两处分别取剩余类 \(0,1\)，并在复位置距 \(i\) 小于 \(1/30\)。为了满足第一个同余条件，先从 \(-(2+i)\) 开始。因为 \(i\equiv2\pmod{\mathfrak q}\)，\(y=-2-i\) 在 \(\mathfrak q\) 处恰好同余于 \(-4\equiv1\pmod5\)。再通过缩小 \(y-i\) 来接近 \(i\)，但要保留 \(y\) 在两处的剩余类。为此，对正整数 \(D\equiv1\pmod5\)，置
+	\[
+		x_D=i+\frac{y-i}{D}.
+	\]
+	这两个有限位置上 \(D\) 都是单位且约化为 \(1\)，故 \(x_D\) 与 \(y\) 有相同的剩余类。在复位置则有 \(|x_D-i|=2\sqrt2/D\)。取 \(D=101\)，便得所求的 \(x_D=(-2+99i)/101\)。分母中出现的素数 \(101\) 在本题没有指定局部条件。
+\end{example}

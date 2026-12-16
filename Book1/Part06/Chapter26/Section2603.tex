@@ -1,0 +1,130 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 26.3 射线类群的计算
+% 纲要位置：数论计划纲要.md，第 1250 行。
+
+\section{射线类群的计算}
+\label{n1:sec:2603}
+
+普通类群中，判断一个非零分式理想是不是零类，只要看它是否由一个元素生成。在射线类群中，理想须与有限模互素。要判定它代表零类，还须看能否选到一个生成元，使它在指定的有限位置模某个素理想幂为 \(1\)，并在指定的实位置为正。怎样把这些额外条件变成有限群中的计算？
+
+\ProseParagraphBreak
+
+先看局部范数的计算。若两个二进单位模 \(8\) 相同，其商就在 \(1+8\mathbb Z_2\) 中。下面会证明，该群的每个元素都是 \(\mathbb Q_2(\sqrt{-5})/\mathbb Q_2\) 的范数，所以一个给定的二进单位是否为范数，只须看它在模 \(8\) 单位群中的类。这个例子说明，导子和范数群的计算可以从有限的单位商着手。
+
+\ProseParagraphBreak
+
+接下来合并各处的单位与符号条件。若 \(\mathfrak a\) 与有限模互素，且已知 \(\mathfrak a^k=(\alpha)\)，它在普通类群中是一条关系。要判断这条关系在射线类群中是否仍成立，应检查能否用一个整体单位乘 \(\alpha\)，使新的生成元同时满足模数指定的所有同余和符号条件。
+
+% 纲要位置：数论计划纲要.md，第 1252 行。
+\subsection{局部范数群的有限计算}
+\label{n1:subsec:2603:01}
+
+设 \(L/F\) 为非 Archimedes 局部域的有限可分扩张，\(e,f\) 分别为分歧指数和剩余次数。记 \(N=N_{L/F}\)，两个域的离散赋值都在本域的统一化元上取 \(1\)。写 \(U_F^0=\mathcal O_F^\times\)，\(U_F^j=1+\mathfrak p_F^j\)（\(j\ge1\)），在 \(L\) 中也作相同约定。由\eqref{n1:eq:local-norm-valuation}，范数的赋值恰遍历 \(f\mathbb Z\)。要计算单位上的像，先从整基的乘法表找出一个足够深的单位层。
+
+\begin{theorem}\label{n1:thm:finite-local-norm-test}
+	设 \(L/F\) 为非 Archimedes 局部域的有限可分扩张，分歧指数为 \(e\)，剩余次数为 \(f\)。取 \(b\in\mathcal O_L\) 使 \(\operatorname{Tr}_{L/F}(b)\ne0\)。记 \(t=v_F(\operatorname{Tr}_{L/F}(b))\)、\(c=2t+1\)，并选定 \(L\) 的统一化元 \(\varpi\)。记 \(H_c\) 为下列范数映射的像，其中范数由乘法矩阵的行列式给出。
+	\[
+		(\mathcal O_L/\mathfrak p_L^{ec})^\times
+		\longrightarrow(\mathcal O_F/\mathfrak p_F^c)^\times .
+	\]
+	对每个 \(x\in F^\times\)，有 \(x\in N(L^\times)\) 当且仅当 \(v_F(x)=fk\) 对某个整数 \(k\) 成立，且单位 \(x/N(\varpi)^k\) 的剩余类属于 \(H_c\)。
+\end{theorem}
+\begin{proof}
+	记题设中 \(b\) 的乘法矩阵为 \(M_b\)。多项式 \(P(T)=\det(I+TM_b)\) 的系数属于 \(\mathcal O_F\)，常数项为 \(1\)，而一次项为 \(\operatorname{Tr}_{L/F}(b)T\)。给定 \(u\in U_F^c\)，方程 \(P(T)-u=0\) 在 \(T=0\) 的误差有赋值至少 \(c>2t\)。由\cref{n1:thm:hensel-newton-bound}，它有根 \(z\in\mathfrak p_F^{t+1}\)（\(u=1\) 时取 \(z=0\)）。于是 \(1+zb\) 是 \(L\) 的单位，且 \(N(1+zb)=u\)。这就证明了 \(U_F^c\subseteq N(U_L^0)\)。
+
+	因为 \(\mathfrak p_L^{ec}=\mathfrak p_F^c\mathcal O_L\)，模 \(\mathfrak p_L^{ec}\) 相同的两个整元素有相同的模 \(\mathfrak p_F^c\) 乘法矩阵，故其行列式也相同。商环的每个单位都可提升为 \(L\) 的单位，因此 \(H_c\) 恰是 \(N(U_L^0)\) 的约化像。一个 \(F\) 的单位若模 \(\mathfrak p_F^c\) 落在 \(H_c\) 中，就可先除去一个具有相同剩余类的单位范数。所得商属于 \(U_F^c\)，由上段又是范数。最后将 \(L^\times\) 中的元素唯一写为 \(\varpi^k w\)，其中 \(w\in U_L^0\)，使用 \(v_F(N\varpi)=f\) 即得充要条件。
+\end{proof}
+
+如何找到迹非零的 \(b\)？可分性使迹配对非退化，所以在 \(\mathcal O_L\) 的任意一组 \(\mathcal O_F\)-基中，必有一个基元的迹非零。同步提高各基元的迹的计算精度，直到其中一个迹模某个 \(\mathfrak p_F^j\) 非零。取这个基元为 \(b\)，由剩余类就能读出 \(t<j\)。
+
+\ProseParagraphBreak
+
+实际求 \(H_c\) 时，可以枚举有限源群的全部元素，也可以沿 \(U_L^0\supset U_L^1\supset\cdots\supset U_L^{ec}\) 逐层选生成元。先提升剩余域乘法群的一组生成元。再对每个 \(1\le j<ec\)，取剩余域在素域上的一组基 \(\bar b_i\)，取 \(b_i\in\mathcal O_L\) 提升 \(\bar b_i\)，把 \(1+b_i\varpi^j\) 加进生成元表。由\cref{n1:prop:higher-unit-quotients}，后面这些元素生成第 \(j\) 层的加法商。给定任一单位，逐层除去已配出的剩余类，就证明整表的像生成有限源群。在目标环内对这些生成元计算范数并作乘法闭包，所得 \(H_c\) 可逐项核验。
+
+\begin{example}\label{n1:exm:dyadic-norm-minus-five}
+	取 \(L=\mathbb Q_2(\sqrt{-5})\)，写 \(s=\sqrt{-5}\)。元素 \(\varpi=1+s\) 满足 Eisenstein 方程 \(T^2-2T+6=0\)，故 \(e=2,f=1\)，且 \(\mathcal O_L=\mathbb Z_2[s]\)。用 \(1\in\mathcal O_L\) 的迹 \(2\) 计算截断层，得 \(c=3\)。元素 \(a+bs\) 的范数是 \(a^2+5b^2\)；它是单位当且仅当 \(a,b\) 奇偶不同。一个奇数的平方模 \(8\) 为 \(1\)，一个偶数的平方模 \(8\) 为 \(0\) 或 \(4\)，故单位范数模 \(8\) 只能为 \(1,5\)。二者由 \(1,s\) 实现。由\cref{n1:thm:finite-local-norm-test}，单位范数群恰为 \(1+4\mathbb Z_2\)。又 \(N(\varpi)=6\)，故
+	\[
+		N(L^\times)=6^{\mathbb Z}(1+4\mathbb Z_2).
+	\]
+	例如 \(2\) 与 \(6\) 的赋值同为 \(1\)，但 \(2/6=1/3\equiv3\bmod4\)，故 \(2\) 不是范数。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1253 行。
+\subsection{射线类群的呈示}
+\label{n1:subsec:2603:02}
+
+设 \(K\) 为数域，\(\mathfrak m=\mathfrak m_0\mathfrak m_\infty\) 为模，其中 \(\mathfrak m_\infty\) 是一组实位置。对在 \(\mathfrak m_0\) 各素因子处为单位的 \(a\in K^\times\)，用 \(d_{\mathfrak m}(a)\) 记录它的剩余类和指定的实符号。记
+\[
+	D_{\mathfrak m}=(\mathcal O_K/\mathfrak m_0)^\times
+	               \times\prod_{v\in\mathfrak m_\infty}\{1,-1\},
+	\qquad W=D_{\mathfrak m}/d_{\mathfrak m}(\mathcal O_K^\times).
+\]
+有限模为单位理想时约定第一个因子平凡。\cref{n1:thm:ray-unit-exact}把 \(W\) 嵌入射线类群，其像是到普通类群的投影的核。以下用加法记有限群，仍用乘法记理想。沿用\eqref{n1:eq:ray-unit-exact}中由主理想定义的映射 \(\partial\)，即 \(\partial(d_{\mathfrak m}(a))=[(a)]_{\mathfrak m}\)。
+
+\begin{theorem}\label{n1:thm:ray-class-presentation}
+	设与 \(\mathfrak m_0\) 互素的分式理想 \(\mathfrak a_1,\ldots,\mathfrak a_r\) 给出 \(\operatorname{Cl}(\mathcal O_K)\) 的一组循环直和生成元，其阶分别为 \(h_1,\ldots,h_r\)。选取 \(\alpha_i\in K^\times\) 使 \(\mathfrak a_i^{h_i}=(\alpha_i)\)。从 \(W=D_{\mathfrak m}/d_{\mathfrak m}(\mathcal O_K^\times)\) 的任一交换群呈示出发，添上生成元 \(x_i\) 及关系
+	\begin{equation}\label{n1:eq:ray-presentation-lift-relations}
+		h_i x_i=\overline{d_{\mathfrak m}(\alpha_i)}
+		\qquad (1\le i\le r),
+	\end{equation}
+	其中横线表示在 \(W\) 中取类。这样得到的交换群同构于 \(\operatorname{Cl}_{\mathfrak m}(K)\)，\(x_i\) 对应理想 \(\mathfrak a_i\) 的射线类。
+\end{theorem}
+\begin{proof}
+	给定一个射线类，可按它的普通理想类选取 \(\mathfrak a_i\) 的幂积。除去这个幂积后，所余射线类在 \(W\) 的像中，故所列生成元给出满射。新关系成立，因为 \([\mathfrak a_i^{h_i}]_{\mathfrak m}=[(\alpha_i)]_{\mathfrak m}\)。若 \(w+\sum_i n_i x_i\) 落到零，先投影到普通类群。循环直和分解给出每个 \(h_i\mid n_i\)。用\eqref{n1:eq:ray-presentation-lift-relations}可将这个关系归结为 \(W\) 中的一个元素；其射线类为零，而 \(W\) 到射线类群的自然映射是单射，所以这个元素已经在 \(W\) 中为零。这就证明了所构造的满射的核为零。若改选同一主理想的生成元，两个选择相差一个整体单位，在 \(W\) 中给出同一关系。
+\end{proof}
+
+若普通类群的代表理想在某些模内素理想处有非零指数，可由\cref{n1:thm:weak-approximation}选取一个整体元素，使它在这些素理想处的赋值抵消原指数，在其余模内素理想处为单位。乘以相应的主理想，就得到与有限模互素的代表。
+
+\ProseParagraphBreak
+
+为了组成关系矩阵，对 \(\mathfrak p^a\parallel\mathfrak m_0\) 分别计算有限环 \(\mathcal O_K/\mathfrak p^a\) 的单位群，再用中国剩余定理相乘。小商环甚至可给每个单位 \(u\) 一个生成元 \([u]\)，以 \([1]=0,\ [u]+[v]=[uv]\) 给出完整呈示，因为任何和都可用乘法表化为单个生成元。加上实位置的二阶生成元，再把一组整体单位生成元的剩余类和符号向量列为关系，就得 \(W\)。实嵌入的符号可用隔离实代数数的有理区间确定；反复缩小区间会分辨每个非零数的正负。最后按\eqref{n1:eq:ray-presentation-lift-relations}添列。这个计算所需的普通类群、单位和主理想生成元正是\secref{n1:sec:2602}讨论的数据。射线正合列及由其计算理想群商的过程也见\cite[式~(2.7)、第~4~节]{Cohen-Stevenhagen-CFT}。
+
+\begin{example}\label{n1:exm:ramified-ray-four-minus-five}
+	设 \(K=\mathbb Q(s)\)，其中 \(s^2=-5\)，取有限模 \(\mathfrak q=(s)\)。整数环为 \(A=\mathbb Z[s]\)，且 \(A/\mathfrak q\simeq\mathbb F_5\)。由 \(a^2+5b^2=1\) 得 \(A^\times=\{\pm1\}\)，故 \(W=\mathbb F_5^\times/\{\pm1\}\) 为二阶群，由 \(2\) 的剩余类 \(y\) 生成。由\cref{n1:exm:class-number-minus-twenty}，普通类群的二阶生成元由 \(\mathfrak p=(2,1+s)\) 代表，且 \(\mathfrak p^2=(2)\)。令 \(x=[\mathfrak p]_{\mathfrak q}\)，并将 \(y\) 与其射线类等同，得
+	\[
+		2y=0,\qquad 2x=y .
+	\]
+	因 \(y\ne0\)，\(x\) 恰有阶四并生成整个射线类群。因此这个群给出两个二阶循环群的非分裂扩张。若把普通类群中的关系 \(2[\mathfrak p]=0\) 原样抄到射线类群中，就会漏掉主理想 \((2)\) 的生成元 \(2\) 在 \(W\) 中的像。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1254 行。
+\subsection{射线商的导子}
+\label{n1:subsec:2603:03}
+
+若已经给定射线类群的一个商，可以试着在有限模中降低某个素理想的指数。把该处某个单位的剩余类放入相应的分量，其他位置都取单位元，再看它在指定商中是否变为零。如果从某一层起所有单位都映为零，那么降到这一层不会改变所给的商。对实位置，则只须检验在这一处改变符号的元素在商中是否为零。
+
+\begin{proposition}\label{n1:prop:ray-quotient-conductor-test}
+	设 \(\rho:\operatorname{Cl}_{\mathfrak m}(K)\twoheadrightarrow C\) 为有限交换商。对每个 \(\mathfrak p^a\parallel\mathfrak m_0\)，令 \(c_{\mathfrak p}\) 为使 \(U_{K_{\mathfrak p}}^j/U_{K_{\mathfrak p}}^a\) 在 \(\rho\partial\) 下的像为零的最小 \(0\le j\le a\)，这里将该群置于 \(D_{\mathfrak m}\) 的 \(\mathfrak p\) 分量。对每个 \(v\in\mathfrak m_\infty\)，记 \(\epsilon_v\) 为只在 \(v\) 处取 \(-1\) 的符号向量。则 \(\rho\) 可经由自然投影到模 \(\mathfrak n\mid\mathfrak m\) 的射线类群分解，当且仅当 \(\prod_{\mathfrak p}\mathfrak p^{c_{\mathfrak p}}\mid\mathfrak n_0\)，且 \(\mathfrak n_\infty\) 包含每个使 \(\rho\partial(\epsilon_v)\ne0\) 的 \(v\)。这两个条件给出的最小模是 \(\rho\) 的导子。
+\end{proposition}
+\begin{proof}
+	按\cref{n1:thm:idele-ray-quotient}的 idèle 表示，把 \(\mathfrak p\) 处的指数由 \(a\) 降为 \(j\)，要额外除去该处 \(U^j/U^a\) 的像；删去实位置 \(v\)，要额外除去 \(\{\pm1\}\) 在该处的像。这些局部群独立地放入 idèle 群，其像共同生成降模投影的核。对同一个局部单位，按主理想定义的 \(\partial\) 所得射线类与该单位 idèle 的射线类互逆，但二者在每个子群上给出相同的像。故 \(\rho\) 能下降恰好要求这些子群的像都为零。单位滤过随指数增加而递减，各处分别取最小允许指数，并保留像非零的符号，便得到结论。
+\end{proof}
+
+局部范数的计算也给出导子。若给定有限交换扩张 \(L/F\)，\cref{n1:thm:finite-local-norm-test}确定的整数 \(c\) 保证 \(U_F^c\) 落在范数群。对 \(j=0,\ldots,c\) 在有限群 \((\mathcal O_F/\mathfrak p_F^c)^\times\) 中检验 \(U_F^j/U_F^c\subseteq H_c\)，第一次成功的 \(j\) 就是局部导子指数（\cref{n1:thm:global-artin-conductor}中采用同一局部约定）。例如\cref{n1:exm:dyadic-norm-minus-five}的 \(c\) 为三，而相应导子指数为二，因为 \(U_F^2=1+4\mathbb Z_2\) 正是单位范数群，\(3\in U_F^1\) 却不属于它。
+
+\begin{example}\label{n1:exm:conductor-sixteen-sign}
+	在 \(\mathbb Q\) 上取模 \(16\infty\)。每个与 \(2\) 互素的分式理想都有唯一的正生成元，由它模 \(16\) 的剩余类把射线类群识别为 \((\mathbb Z/16\mathbb Z)^\times\)。群由 \(-1,5\) 生成，阶分别为二、四，因为 \(5^2\equiv9,\ 5^3\equiv13,\ 5^4\equiv1\bmod16\)，且 \(-1\) 不在这四个幂中。令 \(\chi(-1)=-1,\ \chi(5)=i\)。元素 \(9=1+8\) 的特征值为 \(-1\)，故二进指数不能降至三。只在实位改变符号时，可取 \(-15\equiv1\bmod16\) 作代表。相应主理想的正生成元 \(15\) 模 \(16\) 与 \(-1\) 同余，\(\chi\) 在该类上取 \(-1\)，故实位也须保留。导子为 \(16\infty\)。
+
+	对 \(\chi^2\)，\(-1\) 的像为 \(1\)，而 \(9\) 的像也为 \(1\)。由于 \(1,9\) 是模 \(16\) 的单位群中约化到模 \(8\) 的 \(1\) 的全部元素，可以删去实位并将模降到 \(8\)。由 \(\chi^2(5)=-1\)，在 \(1+4\mathbb Z_2\) 上仍不平凡，故其导子恰为 \(8\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1255 行。
+\subsection{射线子群与商的矩阵计算}
+\label{n1:subsec:2603:04}
+
+设一个有限交换群以 \(A=\mathbb Z^r/R\mathbb Z^s\) 给出，其中 \(R\) 的各列是关系。将 \(R\) 化为 Smith 标准形时，记录可逆整矩阵 \(P,Q\)，使 \(PRQ\) 的非零对角元为正整数 \(d_1\mid\cdots\mid d_r\)。映射 \(x\mapsto Px\) 把 \(A\) 同构到 \(\bigoplus_i\mathbb Z/d_i\mathbb Z\)。确实，\(Q\mathbb Z^s=\mathbb Z^s\)，左乘 \(P\) 正把关系列生成的格变为对角格。核验时可检查两个变换的行列式均为 \(\pm1\)，并乘回矩阵等式。一个向量代表零的充要条件就是每个 \(d_i\mid(Px)_i\)。
+
+\ProseParagraphBreak
+
+要求 \(A\) 对给定子群的商群，就把子群生成元的列向量添到关系矩阵 \(R\) 中，再化成 Smith 标准形。要从一个同态求核，设目标群为 \(\mathbb Z^h/S\mathbb Z^k\)，矩阵 \(T\) 记录每个源生成元的像。源中的关系必须在目标中为零，故先检查是否存在整数矩阵 \(B\) 使 \(TR=SB\)。再看源中的向量 \(x\)。它映为零当且仅当存在整数向量 \(y\) 使 \(Tx-Sy=0\)。因此求拼接矩阵 \((T\;\;{-S})\) 的整数核，再将核投影到前 \(r\) 个坐标，得到所需向量组成的格 \(\Lambda\)。模去原来的关系格 \(R\mathbb Z^s\)，便得到群同态的核。整数核可由 Smith 形的右变换中对应零像的列取出。要检验两个射线子群是否相同，可把各自的生成列分别加到 \(R\) 中，求出两个子群在 \(\mathbb Z^r\) 中的完整原像，再逐列检查这两个格是否互相包含。
+
+\begin{example}\label{n1:exm:ray-four-matrix-kernel}
+	在\cref{n1:exm:ramified-ray-four-minus-five}中按 \(x,y\) 排列生成元，取关系列 \((2,-1)^{\mathsf T},(0,2)^{\mathsf T}\)。矩阵的化简为
+	\[
+		\begin{pmatrix}2&0\\-1&2\end{pmatrix}
+		\longrightarrow\begin{pmatrix}1&-2\\2&0\end{pmatrix}
+		\longrightarrow\begin{pmatrix}1&-2\\0&4\end{pmatrix}
+		\longrightarrow\begin{pmatrix}1&0\\0&4\end{pmatrix}.
+	\]
+	依次交换两行并将新首行变号，从第二行减去首行的两倍，最后在第二列加上首列的两倍。这些变换给出不变因子 \(1,4\)。投影到普通类群的矩阵为 \(T=(1\ \ 0)\bmod2\)，核在 \(\mathbb Z^2\) 中的原像由 \((2,0)^{\mathsf T},(0,1)^{\mathsf T}\) 生成。在商群里两者都给出 \(y\)，故投影的核为 \(\langle y\rangle\)。射线类群的恒等映射在 \(\mathfrak q\) 处的单位像是这个非平凡的核，导子为 \(\mathfrak q\)。二阶商 \(x\mapsto1\bmod2\) 恰好将它映为零，故其导子为单位模。
+\end{example}

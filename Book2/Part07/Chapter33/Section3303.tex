@@ -1,0 +1,201 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2632 至 2641 行。
+
+\section{中心值的矩与非零比例}
+\label{n2:sec:3303}
+
+\hyperref[n2:sec:3302]{上一节}给出了逐个计算中心值的办法。若只想知道非零的中心值至少有多少个，按章首的 Cauchy--Schwarz 不等式，求出中心值的总和及其模平方的总和就能给出一个下界。为计算这两个和，本节把每个中心值写成按剩余类求和的有限式。这样可以先对特征求和，利用正交关系把许多项消去。
+
+\subsection{按剩余类求平方平均}
+\label{n2:subsec:3303:01}
+
+以下令 \(q\) 沿奇素数趋于无穷，取模 \(q\) 的全部非主 Dirichlet 特征组成的族 \(\mathcal X_q\)，其中各成员的导子都等于 \(q\)。记 \(h=q-2\)、\(L_\chi=L(1/2,\chi)\)，以 \(\mathbb E_q F=h^{-1}\sum_{\chi\in\mathcal X_q}F(\chi)\) 表示等权平均。
+
+\ProseParagraphBreak
+
+对有限和 \(P_\chi=\sum_n b_n\chi(n)\)，将系数按剩余类相加，记 \(B_a=\sum_{n\equiv a\bmod q}b_n\)，其中 \(1\le a<q\)。特征在 \(q\) 的倍数处为零。展开 \(|P_\chi|^2\)，再对包括主特征在内的全部特征求和，由式~\eqref{n2:eq:dirichlet-class-projector}，\(a=b\) 时 \(\sum_\chi\chi(a)\overline{\chi(b)}=q-1\)，其余各项消去。减去 \(|P_{\chi_0}|^2\)，便得到
+\begin{equation}\label{n2:eq:3303:parseval}
+ \sum_{\chi\in\mathcal X_q}|P_\chi|^2
+   =(q-1)\sum_{a=1}^{q-1}|B_a|^2
+     -\left|\sum_{a=1}^{q-1}B_a\right|^2 .
+\end{equation}
+在 \(\sum_a|B_a|^2\) 中，指标 \(m=n\) 的项叫作对角项。若 \(m\ne n\) 而 \(m\equiv n\bmod q\)，正交关系也会保留这一对指标。例如取 \(P_\chi=\chi(1)+\chi(1+q)\)，每个特征都给出 \(P_\chi=2\)。此时绝对平方的平均为 \(4\)，其中两个对角项只占 \(2\)。
+
+\subsection{特征平均的余项估计}
+\label{n2:subsec:3303:02}
+
+先估计以上同余而不相等的项。若系数支撑在 \(1\le n\le X\)，每一类最多容纳 \(d=\lceil X/q\rceil\) 个指标。对类内不同的有序对使用 \(2|b_m b_n|\le |b_m|^2+|b_n|^2\)，每个 \(|b_n|^2\) 在所得上界中至多出现 \(d-1\) 次，因此
+\[
+ \sum_{\substack{m\ne n,\ m\equiv n\bmod q\\q\nmid n}}
+       |b_m b_n|\le(d-1)\sum_{q\nmid n}|b_n|^2 .
+\]
+当 \(X\le q\) 时，右边为零。对于更长的和，这个估计保留了项数，却会丢掉系数的振荡。
+
+\ProseParagraphBreak
+
+在含有 Gauss 和的平均中，可以先把全部剩余类求完，保留相位。写 \(e_q(x)=\exp(2\pi ix/q)\)、\(\tau(\chi)=\sum_{x=1}^{q-1}\chi(x)e_q(x)\)。若 \(q\nmid b\)，以 \(\bar b\) 表示 \(b\) 的模 \(q\) 逆元。展开 \(\tau(\chi)\) 并对全部特征求和，只有 \(bx\equiv1\bmod q\) 的一项留下。又因 \(\tau(\chi_0)=-1\)，便有
+\begin{equation}\label{n2:eq:3303:completion}
+ \mathbb E_q\!\left[\frac{\tau(\chi)}{\sqrt q}\chi(b)\right]
+   =\frac{(q-1)e_q(\bar b)+1}{(q-2)\sqrt q}.
+\end{equation}
+例如 \(1\le N<q\) 时，用此式逐项求平均，再由 \(\sum_{b\le N}b^{-1/2}\le2\sqrt N\) 得
+\[
+ \left|\mathbb E_q\!\left[\frac{\tau(\chi)}{\sqrt q}
+             \sum_{b\le N}\frac{\chi(b)}{\sqrt b}\right]\right|
+      \ll\sqrt{N/q}.
+\]
+若 \(N\) 与 \(q\) 同阶，逐项取绝对值便不能证明平均趋于零。此时还可以利用式~\eqref{n2:eq:3303:completion} 中不同 \(b\) 所对应的相位。
+
+\subsection{中心值的一阶矩}
+\label{n2:subsec:3303:03}
+
+要把特征正交关系用于中心值，有一个收敛问题。虽然非主特征的级数在中心收敛，但若把每个可逆剩余类的项单独相加，\(\sum_{n\equiv a\bmod q}n^{-1/2}\) 就会发散。为此先在 \(\Re s>1\) 按剩余类求和，再用式~\eqref{n2:eq:dirichlet-l-hurwitz}中的 Hurwitz \(\zeta\) 函数延拓到中心。还须估计当 \(a/q\) 接近零时，各个系数有多大。
+
+\begin{lemma}\label{n2:lem:3303:hurwitz}
+ 当 \(0<x\le1\) 时，\(\zeta(1/2,x)=x^{-1/2}+O(1)\)，其中常数与 \(x\) 无关。
+\end{lemma}
+\begin{proof}
+ 在 \(\Re s>1\) 时提出 \(\zeta(s,x)=\sum_{k\ge0}(k+x)^{-s}\) 的首项，再从每个 \(k\ge1\) 的项中减去相邻区间上的积分，得到
+ \[
+  \zeta(s,x)=x^{-s}+\frac{(1+x)^{1-s}}{s-1}
+    +\sum_{k\ge1}\left((k+x)^{-s}
+                -\int_k^{k+1}(t+x)^{-s}\,\mathrm dt\right).
+ \]
+ 对紧集 \(K\subset\{\Re s>0\}\)，取 \(\sigma_K=\min_{s\in K}\Re s>0\)。函数 \((t+x)^{-s}\) 的导数在 \(k\le t\le k+1\) 上绝对值至多为 \(C_K k^{-1-\sigma_K}\)，所以每个括号的绝对值也有此上界。级数在 \(K\) 上一致绝对收敛，且估计对 \(0<x\le1\) 一致。右边因而将等式延拓到 \(\Re s>0,\ s\ne1\)。取 \(s=1/2\)，积分求和留下的显式项为 \(-2\sqrt{1+x}\)，其余级数由常数倍的 \(\sum_{k\ge1}k^{-3/2}\) 控制。
+\end{proof}
+
+令 \(w_q(a)=q^{-1/2}\zeta(1/2,a/q)\)。这些权重是实数，且对 \(1\le a<q\) 一致有
+\begin{equation}\label{n2:eq:3303:weights}
+ L_\chi=\sum_{a=1}^{q-1}w_q(a)\chi(a),\qquad
+ w_q(a)=a^{-1/2}+O(q^{-1/2}).
+\end{equation}
+第一个等式先在 \(\Re s>1\) 按剩余类分组，再延拓到中心点，因此也适用于主特征。对所有特征求和，只有 \(a=1\) 留下；而主特征的中心值等于 \(L_{\chi_0}=(1-q^{-1/2})\zeta(1/2)\)，是有界的。于是
+\begin{equation}\label{n2:eq:3303:first-moment}
+ \mathbb E_q L_\chi
+  =\frac{(q-1)w_q(1)-L_{\chi_0}}{q-2}
+  =1+O(q^{-1/2}).
+\end{equation}
+这里求的是复中心值本身的平均，特征与其共轭的两项相加为实数。
+
+\subsection{中心值的绝对二阶矩}
+\label{n2:subsec:3303:04}
+
+绝对二阶矩会用到全部互素剩余类。把式~\eqref{n2:eq:3303:weights} 的有限展开代入式~\eqref{n2:eq:3303:parseval}，便有
+\[
+ \mathbb E_q|L_\chi|^2
+   =\frac{q-1}{q-2}\sum_{a=1}^{q-1}|w_q(a)|^2
+        -\frac{|L_{\chi_0}|^2}{q-2}.
+\]
+将 \(w_q(a)\) 的首项平方得到 \(1/a\)。交叉项与余项平方的绝对值之和至多为
+\[
+ C\left(q^{-1/2}\sum_{a<q}a^{-1/2}
+               +q^{-1}\sum_{a<q}1\right)=O(1).
+\]
+由调和和的积分比较，\(\sum_{a<q}1/a=\log q+O(1)\)。归一化因子 \((q-1)/(q-2)\) 与 \(1\) 相差 \(O(q^{-1})\)，故
+\begin{equation}\label{n2:eq:3303:second-moment}
+ \mathbb E_q|L_\chi|^2=\log q+O(1).
+\end{equation}
+对包括主特征在内的和，正交关系在一阶矩中只留下 \(w_q(1)\) 这一项的贡献，在绝对二阶矩中则保留所有 \(|w_q(a)|^2\)。后者的首项 \(1/a\) 相加产生 \(\log q\)，而扣去主特征并不改变两个矩的主项。
+
+\subsection{由矩估计非零比例}
+\label{n2:subsec:3303:05}
+
+ 记 \(S_q=\{\chi\in\mathcal X_q:L_\chi\ne0\}\)。任取复权 \(M_\chi\)，在 \(S_q\) 外乘积 \(L_\chi M_\chi\) 恒为零。因此先只对 \(S_q\) 求和，再对这一组乘积和全为 \(1\) 的一组数用 Cauchy--Schwarz 不等式，第二组数的模平方和等于 \(|S_q|\)。将不等式两边除以 \(h^2\)，便得
+\begin{equation}\label{n2:eq:3303:nonvanishing}
+ |\mathbb E_q(L_\chi M_\chi)|^2
+   \le\frac{|S_q|}{h}\,\mathbb E_q|L_\chi M_\chi|^2 .
+\end{equation}
+取 \(M_\chi=1\)，由式~\eqref{n2:eq:3303:first-moment} 和式~\eqref{n2:eq:3303:second-moment} 可知
+\[
+ \liminf_{\substack{q\to\infty\\q\ \text{为素数}}}
+        (\log q)\frac{|S_q|}{q-2}\ge1 .
+\]
+所以非零中心值的个数至少有常数倍的 \(q/\log q\)。要从同一不等式得到与 \(q\) 无关的正比例，需要找到一组权重，使加权一阶矩的绝对值平方与加权二阶矩同阶。
+
+\subsection{调节多项式}
+\label{n2:subsec:3303:06}
+
+如何减小少数大值对二阶平均的影响？在 \(\Re s>1\) 时，由 Euler 乘积，
+\(1/L(s,\chi)=\sum_{m\ge1}\mu(m)\chi(m)m^{-s}\)。用这个倒数的前几项组成短多项式，在中心点乘到 \(L_\chi\) 上。为了让系数在截断处逐渐减小，固定 \(\theta>0\)，取 \(Y=q^\theta\)，置
+\[
+ y_m=\mu(m)\frac{\log(Y/m)}{\log Y},\qquad
+ B_\chi=\sum_{m\le Y}\frac{y_m\chi(m)}{\sqrt m}.
+\]
+ 若 \(m\) 含有平方因子，则 \(y_m=0\)。若 \(m=\ell<Y\) 为素数，则 \(y_\ell=-\log(Y/\ell)/\log Y\)。这样用来近似倒数的短 Dirichlet 多项式称为\term[tiaojieduoxiangshi]{调节多项式}[mollifier]。
+
+\ProseParagraphBreak
+
+中心点的函数方程还提供了一组共轭项。设 \(\chi(-1)=(-1)^a\)，\(a\in\{0,1\}\)，记根数为 \(\varepsilon_\chi=i^{-a}\tau(\chi)/\sqrt q\)。由 \(L_\chi=\varepsilon_\chi\overline{L_\chi}\) 和 \(|\varepsilon_\chi|=1\)，对两部分组成的权重有
+\[
+ M_\chi=B_\chi+\overline{\varepsilon_\chi}\,\overline{B_\chi},
+ \qquad L_\chi M_\chi=2\Re(L_\chi B_\chi).
+\]
+ 因此求一阶矩时只需处理 \(L_\chi B_\chi\) 的实部。求绝对二阶矩时，展开平方得到
+\[
+ |L_\chi M_\chi|^2
+ =|L_\chi|^2\bigl(2|B_\chi|^2+2\Re(\varepsilon_\chi B_\chi^2)\bigr).
+\]
+ 第二项的根数含有 Gauss 和，而 \(B_\chi^2\) 中出现 \(\chi(m_1m_2)\)。因此要处理含 \(\tau(\chi)\chi(b)\) 的特征和。先在 \(\mathcal X_q\) 上乘以 \((1+(-1)^a\chi(-1))/2\)，只留下奇偶指标为 \(a\) 的成员。由于 \(\chi(-1)\chi(b)=\chi(-b)\)，对 \(q\nmid b\)，将式~\eqref{n2:eq:3303:completion}分别用于 \(b\) 与 \(-b\) 得
+\[
+ \sum_{\substack{\chi\in\mathcal X_q\\\chi(-1)=(-1)^a}}
+      \tau(\chi)\chi(b)
+  =\frac{q-1}{2}
+     \bigl(e_q(\bar b)+(-1)^a e_q(-\bar b)\bigr)
+      +\frac{1+(-1)^a}{2}.
+\]
+最后一项在偶组中为一，正是扣除主特征所得的修正。奇组中两个相位相减，这项修正也随之消去。
+
+\begin{theorem}[Khan--Ngo]\label{n2:thm:3303:positive-proportion}
+ 当 \(q\) 沿奇素数趋于无穷时，
+ \[
+  \liminf\frac{\#\{\chi\in\mathcal X_q:L(1/2,\chi)\ne0\}}{q-2}
+     \ge\frac38 .
+ \]
+\end{theorem}
+\begin{proof}
+ 这里引用 Khan 和 Ngo 对上述带权矩的估计。对 \(q\ge5\)，将 \(\mathcal X_q\) 按奇偶性分成两组，以各组实际成员数为分母求平均，记作 \(\mathbb E_{q,a}\)。原文以 \(2/q\) 乘各组之和，改成这里的组内平均，两矩都只多出一个 \(1+O(q^{-1})\) 的因子。对每个固定的 \(0<\theta<3/10\)，两矩的主项给出
+ \[
+  \frac{|\mathbb E_{q,a}(L_\chi M_\chi)|^2}
+       {\mathbb E_{q,a}|L_\chi M_\chi|^2}
+     \ge\frac{2\theta}{1+2\theta}-o_\theta(1).
+ \]
+ 文献先给出偶特征的矩公式。处理奇特征时改用相应的根数和无穷处因子，矩估计的主项相同。难点在于带 Gauss 和的交叉项。将求和区间分段后，Khan 和 Ngo 利用短多项式的两个求和指标所产生的抵消，使估计适用于每个固定的 \(\theta<3/10\)。权重、矩公式及所用的分段估计见 \cite[第~2083--2087~页，式~(1-3)、(1-4)、(2-1)--(2-7)，第~2089--2090~页，引理~3.3、3.4 及定理~1.1 的证明]{Khan-Ngo-Dirichlet-Nonvanishing}。
+
+ 将式~\eqref{n2:eq:3303:nonvanishing} 用于每个奇偶子族，再按两个子族的大小加权，便得全族的非零比例也至少是 \(2\theta/(1+2\theta)-o_\theta(1)\)。先对素数 \(q\) 取下极限，再令 \(\theta\) 从下方趋于 \(3/10\)，即得 \(3/8\)。
+\end{proof}
+
+\subsection{放大器与个体估计}
+\label{n2:subsec:3303:07}
+
+若想估计某一个预先选定的值，则希望权重在指定特征处尽量大。取 \(\chi_*\in\mathcal X_q\) 和整数 \(1\le H<q\)，构造放大器
+\[
+ A_\chi=\sum_{\ell=1}^H\overline{\chi_*(\ell)}\,\chi(\ell).
+\]
+在 \(\chi=\chi_*\) 处，每一项都是 \(1\)，故 \(A_{\chi_*}=H\)。对全部特征，正交关系给出 \(\sum_{\chi\bmod q}|A_\chi|^2=(q-1)H\)。指定特征处的平方是 \(H^2\)，而其平均仅为 \(H\)。
+
+\ProseParagraphBreak
+
+以 \(D_\chi=\sum_{n\le X}b_n\chi(n)\) 为例，设 \(HX<q\)。把乘积 \(A_\chi D_\chi\) 的系数记为 \(u_r=\sum_{\ell n=r,\;\ell\le H,\;n\le X}\overline{\chi_*(\ell)}b_n\)。指标不超过 \(HX\)，故同余的两个指标必相等。将包括主特征在内的绝对平方求和，保留其中 \(\chi_*\) 的一项，便得
+\[
+ H^2|D_{\chi_*}|^2\le(q-1)\sum_{r\le HX}|u_r|^2.
+\]
+记 \(d(r)\) 为正因子个数。每个 \(u_r\) 含至多 \(d(r)\) 项，由 Cauchy--Schwarz 不等式，再按 \((\ell,n)\) 求和，有
+\[
+ |D_{\chi_*}|^2\le\frac{q-1}{H}
+    \max_{r\le HX}d(r)\sum_{n\le X}|b_n|^2 .
+\]
+这与式~\eqref{n2:eq:3104:amplifier} 中保留指定尖点形式一项的做法相同。这里 \(H\) 带来的改进还要与乘法分解次数 \(d(r)\) 比较。
+
+\subsection{调节多项式与放大器的长度}
+\label{n2:subsec:3303:08}
+
+调节中心值时，长度 \(Y=q^\theta\) 对全族统一选定。增大 \(\theta\) 能提高已证下界 \(2\theta/(1+2\theta)\)，同时也使带逆元相位的交叉项变长。例如 \(\theta=1/4\) 给出下极限的一个下界 \(1/3\)。上面引用的误差估计只适用于固定的 \(\theta<3/10\)，所以须先令 \(q\) 趋于无穷，再令 \(\theta\) 趋近 \(3/10\)，才能得到下界 \(3/8\)。
+
+\ProseParagraphBreak
+
+放大器的系数则随指定的 \(\chi_*\) 而变。若 \(HX>q\)，即使 \(r\ne s\)，\(r=\ell n\) 和 \(s=\ell'n'\) 也可能同余。将 \(|A_\chi D_\chi|^2\) 对包含主特征在内的全部 \(q-1\) 个特征取平均，除去 \(\sum_{q\nmid r}|u_r|^2\)，余下的正是
+\[
+ \sum_{\substack{r\ne s,\ r\equiv s\bmod q\\q\nmid r}}
+             u_r\overline{u_s}.
+\]
+前面的计数法仅能以 \((\lceil HX/q\rceil-1)\sum_{q\nmid r}|u_r|^2\) 控制它的绝对值。要用更长的放大器取得个体估计，就需要进一步利用这组系数的结构。

@@ -1,0 +1,201 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 8.5* 虚二次域的属论
+% 纲要位置：数论计划纲要.md，第 476 行。
+
+\OptionalSection{虚二次域的属论}{n1:sec:0805}
+
+若想知道一个整数能否由给定的二次型表示，可以先问这个方程模某个整数有没有解。对两个不同的型，逐个模数检验，有时仍无法把它们区别开。
+
+\ProseParagraphBreak
+
+以判别式为 \(-56\) 的 \(x^2+14y^2\) 和 \(2x^2+7y^2\) 为例。前者表示 \(1\)，后者不能表示 \(1\)，所以两型不适当等价。可是前者在 \((3,0)\) 处、后者在 \((1,1)\) 处都取值 \(9\)。因为 \(9\) 与 \(2\cdot56\) 互素，即使第一个表示不是本原表示，也可以用它来算下面定义的属特征。一般地，对同一负基本判别式 \(D\) 的本原正定型，取它所表示的任一与 \(2D\) 互素的正整数，就能算出一组符号。我们先在理想类上定义这组符号，再证明符号相同的两个型在每个素数处都能通过局部整换元相互得到。
+
+% 纲要位置：数论计划纲要.md，第 478 行。
+\subsection{负基本判别式的素判别式分解}
+\label{n1:subsec:0805:01}
+
+设 \(K=\mathbb Q(\sqrt d)\)，其中 \(d\) 为负整数且 \(|d|\) 无平方，写 \(A=\mathcal O_K\)。域判别式 \(D\) 称为负的\term[jibenpanbieshi]{基本判别式}[fundamental discriminant]。由\cref{n1:thm:quadratic-integers}，当 \(d\equiv1\pmod4\) 时 \(D=d\)，其余情形 \(D=4d\)。对奇素数 \(p\)，置 \(p^*=(-1)^{(p-1)/2}p\)。\symidx{\(p^*\)：奇素数 \(p\) 对应的素判别式}各个 \(p^*\) 以及 \(-4,8,-8\) 称为\term[supanbieshi]{素判别式}[prime discriminants]。每个 \(p^*\) 都模 \(4\) 同余于 \(1\)。
+
+\ProseParagraphBreak
+
+对所有整除 \(D\) 的奇素数取因子 \(p^*\)，其积记为 \(g\)，空积取 \(1\)。若 \(D\) 为奇数，则 \(D\) 与 \(g\) 绝对值相同且均模 \(4\) 同余于 \(1\)，故 \(D=g\)。若 \(d\equiv3\pmod4\)，同理 \(d=-g\)，须添因子 \(-4\)。若 \(d=2u\)，其中 \(u\) 为奇数，则 \(D=8u\) 且 \(u=\pm g\)。当 \(u\equiv1\pmod4\) 时添 \(8\)，当 \(u\equiv3\pmod4\) 时添 \(-8\)。由此得到除次序外唯一的分解
+\begin{equation}\label{n1:eq:prime-discriminant-factors}
+	D=\delta_1\cdots\delta_t,\qquad
+	t=\#\{p:p\text{ 为素数且 }p\mid D\}.
+\end{equation}
+各 \(|\delta_i|\) 两两互素。例如 \(d=-5,-14,-10\) 时，域判别式依次分解为 \(-20=(-4)\cdot5,\ -56=8\cdot(-7),\ -40=(-8)\cdot5\)。素因子 \(2\) 在这三个例子中给出了三个不同的素判别式。
+
+% 纲要位置：数论计划纲要.md，第 479 行。
+\subsection{属特征的构造与乘积关系}
+\label{n1:subsec:0805:02}
+
+先在与 \(2D\) 互素的正整数 \(n\) 上计算符号。对\eqref{n1:eq:prime-discriminant-factors}中的每个因子 \(\delta\)，取 Jacobi 符号 \((\delta/n)\)，分母 \(1\) 时取 \(1\)。若 \(\delta=p^*\)，则对每个奇素数 \(\ell\mid n\)，由\cref{n1:thm:quadratic-reciprocity}与\eqref{n1:eq:jacobi-supplements}有 \((p^*/\ell)=(\ell/p)\)。将各素因子按重数相乘，即得 \((p^*/n)=(n/p)\)。因此这个符号只需知道 \(n\) 模 \(p\) 的剩余类。三个偶因子的符号为 \(+1\) 的条件分别是
+\[
+	\begin{array}{c|c}
+		\delta & \text{允许的奇剩余类}\\ \hline
+		-4 & n\equiv1\pmod4\\
+		8  & n\equiv1,7\pmod8\\
+		-8 & n\equiv1,3\pmod8 .
+	\end{array}
+\]
+其余奇剩余类给出 \(-1\)。这些判据在 \(n\) 上均具有乘法性。
+
+\begin{lemma}\label{n1:lem:genus-character-norms}
+	设 \(D<0\) 为 \(K=\mathbb Q(\sqrt d)\) 的域判别式。对任一素判别式因子 \(\delta\mid D\)（取自\eqref{n1:eq:prime-discriminant-factors}），若 \(\alpha\in A=\mathcal O_K\) 的范数 \(n\) 与 \(2D\) 互素，则 \((\delta/n)=1\)。
+\end{lemma}
+\begin{proof}
+	对奇因子 \(p^*\)，写 \(2\alpha=x+y\sqrt d\)，其中 \(x,y\in\mathbb Z\)。由于 \(p\mid d\)，有 \(4n=x^2-dy^2\equiv x^2\pmod p\)。又 \(p\nmid n\)，所以 \((n/p)=1\)。
+
+	若有偶因子，则 \(A=\mathbb Z[\sqrt d]\)，此时写 \(\alpha=x+y\sqrt d\)。若 \(d\equiv3\pmod4\)，则 \(n=x^2-dy^2\equiv x^2+y^2\pmod4\)。因 \(n\) 为奇数，\(x,y\) 一奇一偶，故 \(n\equiv1\pmod4\)。若 \(d=2u\)，则 \(x\) 为奇数，\(x^2\equiv1\pmod8\)。按 \(y\) 的奇偶，\(n\) 模 \(8\) 等于 \(1-2u\) 或 \(1\)。当 \(u\equiv1\pmod4\) 时前者为 \(7\)，对应因子 \(8\)；当 \(u\equiv3\pmod4\) 时前者为 \(3\)，对应因子 \(-8\)。表中相应的符号均为 \(+1\)。
+\end{proof}
+
+令 \(G=\operatorname{Cl}(A)\)。为了用理想范数计算这些符号，须在每个类 \(C\) 中找到范数与 \(2D\) 互素的整理想。先在 \(C^{-1}\) 中取非零整理想 \(J\)。令 \(\mathfrak p\) 遍历 \(2D\) 的各个素因子上方的素理想。对每个 \(\mathfrak p\)，有 \(\mathfrak pJ\ne J\)，否则乘以 \(J^{-1}\) 就会得到 \(\mathfrak p=A\)。取 \(\beta_{\mathfrak p}\in J\setminus\mathfrak pJ\)。由中国剩余定理，可取 \(e_{\mathfrak p}\in A\)，使它模 \(\mathfrak p\) 为 \(1\)，模其余各素理想为 \(0\)。于是
+\[
+	\beta=\sum_{\mathfrak p} e_{\mathfrak p}\beta_{\mathfrak p}\in J,\qquad
+	\beta\equiv\beta_{\mathfrak p}\pmod{\mathfrak pJ}.
+\]
+因此 \(\beta\notin\mathfrak pJ\)。由于 \((\beta)\subseteq J\)，它在 \(\mathfrak p\) 处的指数至少等于 \(J\) 的相应指数，若更大便会有 \((\beta)\subseteq\mathfrak pJ\)。所以两指数相等，\(I=(\beta)J^{-1}\) 就是类 \(C\) 中所求的整理想。
+
+\begin{theoremdefinition}\label{n1:prop:quadratic-genus-characters}
+	设 \(K\) 为判别式 \(D<0\) 的虚二次域，\(G=\operatorname{Cl}(\mathcal O_K)\)。写 \(D=\delta_1\cdots\delta_t\) 为素判别式分解。给定 \(C\in G\)，取任一满足 \([I]=C\) 且 \(\gcd(\mathrm NI,2D)=1\) 的整理想 \(I\)，并定义
+	\[
+		\chi_\delta(C)=\left(\frac{\delta}{\mathrm NI}\right)
+		\quad(\delta=\delta_1,\ldots,\delta_t).
+	\]
+	每个 \(\chi_\delta:G\to\{1,-1\}\) 都是良定义的群同态，且对所有 \(C\) 有 \(\prod_i\chi_{\delta_i}(C)=1\)。这些同态称为\term[shutezheng]{属特征}[genus characters]。
+\end{theoremdefinition}
+\begin{proof}
+	若另一个代表 \(I'\) 满足 \(I'=\alpha I\)，置 \(b=\mathrm NI\)。有限加法群 \(A/I\) 的阶为 \(b\)，所以 \(b\) 消去 \(1+I\)，即 \(b\in I\)，从而 \(b\alpha\in I'\subseteq A\)。又 \(I'=\alpha I\) 给出 \(\operatorname N_{K/\mathbb Q}(\alpha)=\mathrm NI'/b\)，故 \(\operatorname N_{K/\mathbb Q}(b\alpha)=b\,\mathrm NI'\)。因 \(b,\mathrm NI'\) 均与 \(2D\) 互素，乘积的符号由\cref{n1:lem:genus-character-norms}知为 \(1\)，两者的符号因此相等。相乘两个这样的理想仍与 \(2D\) 互素，范数相乘，故给定公式是同态。
+
+	对 \(n=\mathrm NI\)，所有符号之积是 \((D/n)\)。若奇素数 \(\ell\mid n\)，则 \(\ell\nmid D\)。由\subsecref{n1:subsec:0801:05}的分裂判据，分裂时 \((D/\ell)=1\)；惰性时 \(\ell\) 上方的素理想范数为 \(\ell^2\)，故 \(\ell\) 在 \(n\) 中的指数为偶数。两种情形对 \((D/n)\) 均只贡献 \(1\)。
+\end{proof}
+
+\symidx{\(\chi_\delta\)：素判别式 \(\delta\) 对应的属特征}属特征逐个相等的类构成一个\term[ercixingshu]{属}[genus of binary quadratic forms]，单位类所在的属称为\term[zhushu]{主属}[principal genus]。对判别式为 \(D\) 的本原正定型 \(Q\)，按\cref{n1:thm:form-ideal-correspondence}取整理想 \(J=I_Q\)，于是 \(m(J)=\mathrm NJ\)。若 \(Q\) 表示与 \(2D\) 互素的正整数 \(n\)，则存在 \(\beta\in J\) 使 \(n=\operatorname N_{K/\mathbb Q}(\beta)/\mathrm NJ\)。于是 \((\beta)J^{-1}\) 是范数为 \(n\) 的整理想，所属类是 \([J]^{-1}\)。符号取值为 \(\pm1\)，在逆类上不变，所以可以直接用这个 \(n\) 计算型的全部属特征。
+
+% 纲要位置：数论计划纲要.md，第 480 行。
+\subsection{主属与类群平方子群的比较}
+\label{n1:subsec:0805:03}
+
+任一理想类的平方在每个 \(\chi_\delta\) 下都取值 \(+1\)。要证明反向，可以从各符号都为 \(+1\) 的理想 \(I\) 出发，寻找一个范数等于 \(\mathrm NI\) 的域元素 \(\gamma\)。如果找得到，将 \(I\) 除以 \((\gamma)\) 就得到范数为 \(1\) 的分式理想。它在每对分裂的共轭素理想上的指数必互为相反数，据此可把它写成两个共轭理想之商。这两个理想的类互逆，因此 \(I\) 的类是一个平方。
+
+\ProseParagraphBreak
+
+寻找 \(\gamma\) 时，把范数条件写成一个有理二次方程，再清除分母，就得到下面的三元方程。属特征的取值提供模素数的平方根，借此可构造一个格，并用凸体定理在格中找出非零解。关于三元二次方程在经典主属定理证明中的作用，可参阅\cite[第~8--9~页]{Lemmermeyer-Genus}。
+
+\begin{lemma}\label{n1:lem:ternary-norm-conic}
+	设 \(m,a\) 为互素的无平方正整数，且 \(a\) 为奇数。若 \(-m\) 是模 \(a\) 的平方，\(a\) 是模 \(m\) 的平方，则存在整数 \(x,y,z\)，使 \(z\ne0\) 且 \(x^2+my^2=az^2\)。模 \(1\) 的条件自动成立。
+\end{lemma}
+\begin{proof}
+	取 \(s^2\equiv-m\pmod a,\ r^2\equiv a\pmod m\)。在 \(\mathbb Z^3\) 中施加 \(x\equiv sy\pmod a,\ x\equiv rz\pmod m\)。因为 \(\gcd(a,m)=1\)，映射 \((x,y,z)\mapsto(x-sy\bmod a,x-rz\bmod m)\) 已可仅用 \(x\) 取遍右边的 \(am\) 对剩余类。故其核是指数为 \(am\) 的格。在此格上，\(Q=x^2+my^2-az^2\) 同时被 \(a,m\) 整除。若再加一条线性的奇偶条件，格的余体积至多加倍。我们将用这条条件保证 \(2am\mid Q\)，于是让 \(Q\) 必为零所需的区间可从 \((-am,am)\) 放宽为 \((-2am,2am)\)，容许在下面选用更大的柱体。
+
+	若 \(m\) 为奇数，附加 \(x+y+z\equiv0\pmod2\)，即有 \(2\mid Q\)，进而 \(2am\mid Q\)。若 \(m=2u\)，则 \(u\) 为奇数，\(r^2\equiv a\pmod2\) 意味着 \(r\) 奇，已有 \(x\equiv z\pmod2\)。因此 \(x^2\equiv z^2\pmod4\)，并有
+	\[
+		Q\equiv (1-a)z+2y\pmod4 .
+	\]
+	这里用了 \(1-a\) 为偶数。附加 \(y\equiv((a-1)/2)z\pmod2\) 后便有 \(4\mid Q\)。因 \(am\) 恰含一个因子 \(2\)，也得 \(2am\mid Q\)。两种情形各只附加一个线性奇偶条件，最后所得格 \(\Lambda\) 的余体积至多为 \(2am\)。
+
+	在 \(\mathbb R^3\) 中取开柱体 \(x^2+my^2<2am,\ az^2<2am\)。它关于原点对称且凸，底面积为 \(2\pi a\sqrt m\)，高为 \(2\sqrt{2m}\)。体积 \(4\sqrt2\,\pi am>16am\ge2^3\operatorname{covol}(\Lambda)\)。由\cref{n1:thm:minkowski-first}，其中存在非零格点。该点满足 \(-2am<Q<2am\) 及 \(2am\mid Q\)，故 \(Q=0\)。若 \(z=0\)，就有 \(x^2+my^2=0\)。因 \(m>0\)，两项非负，故 \(x=y=0\)，与所取格点非零矛盾。
+\end{proof}
+
+\begin{theorem}[Gauss 主属定理]\label{n1:thm:principal-genus}
+	设 \(K\) 是负基本判别式为 \(D\) 的虚二次域，\(G=\operatorname{Cl}(\mathcal O_K)\)。其主属恰为平方子群 \(G^2=\{B^2:B\in G\}\)。因而两个理想类同属，当且仅当它们的商是一个理想类的平方。
+\end{theorem}
+\begin{proof}
+	设 \(C\) 的全部属特征等于 \(1\)。取与 \(2D\) 互素的整理想 \(I\in C\)，写 \(\mathrm NI=ah^2\)，其中 \(a,h\) 为正整数，\(a\) 无平方。置 \(m=-d\)，其中 \(K=\mathbb Q(\sqrt d)\) 且 \(|d|\) 无平方。因 \(m\mid D\)，\(a\) 为奇数且与 \(m\) 互素。每个整除 \(a\) 的素数 \(\ell\) 都在 \(\mathrm NI\) 中出现奇数次，故不能惰性。它又不分歧，只能分裂，所以 \((-m/\ell)=1\)。对每个奇素数 \(p\mid m\)，由 \(\chi_{p^*}(C)=1\) 得 \((a/p)=(ah^2/p)=1\)。若 \(2\mid m\)，则 \(a\) 奇，自动是模 \(2\) 的平方。因 \(a,m\) 都无平方，中国剩余定理给出 \(-m\) 的模 \(a\) 平方根和 \(a\) 的模 \(m\) 平方根。
+
+	由\cref{n1:lem:ternary-norm-conic}，有整数 \(x,y,z\) 满足 \(x^2+my^2=az^2,\ z\ne0\)。取 \(\gamma=h(x+y\sqrt{-m})/z\)，即有 \(\operatorname N_{K/\mathbb Q}(\gamma)=ah^2=\mathrm NI\)。分式理想 \(J=(\gamma)^{-1}I\) 的范数因而为 \(1\)。考察它的素理想分解，分歧或惰性素数上方只有一个素理想，其指数必须为 \(0\)。分裂素数上方的两个指数互为相反数。每对中任选一方，把它按本来的指数乘入分式理想 \(B\)，就有 \(J=B/\bar B\)。
+
+	任一非零分式理想 \(B\) 都满足 \(B\bar B=(\mathrm NB)\)。只须对每个素理想 \(\mathfrak p\mid p\) 验证。分裂时 \(\mathfrak p\overline{\mathfrak p}=(p)\)，分歧时 \(\mathfrak p=\overline{\mathfrak p}\) 且 \(\mathfrak p^2=(p)\)，这两种情形都有 \(\mathrm N\mathfrak p=p\)。惰性时 \(\mathfrak p=(p)\)，乘以共轭后为 \((p^2)\)，恰有 \(\mathrm N\mathfrak p=p^2\)。因此 \([\bar B]=[B]^{-1}\)，得到 \(C=[J]=[B]^2\)。反方向由每个属特征为到 \(\{\pm1\}\) 的同态即得。将结论用于两个类之商，得到最后一项判据。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 481 行。
+\subsection{属数与类群的 \texorpdfstring{\(2\)}{\detokenize{2}}-秩}
+\label{n1:subsec:0805:04}
+
+现在来数有多少组符号确实出现。已知的乘积关系把数目限制为至多 \(2^{t-1}\)。由\cref{n1:thm:principal-genus}，实际数目是 \([G:G^2]\)。群 \(G\) 有限，故平方映射的核 \(G[2]=\{C:C^2=1\}\) 和商群 \(G/G^2\) 的阶相同。\symidx{\(G[2]\)：交换群 \(G\) 中平方为单位元的子群}核中的类可以从分歧素理想逐个写出。
+
+\begin{proposition}\label{n1:prop:ramified-classes-two-torsion}
+	设 \(D<0\) 是虚二次域 \(K\) 的基本判别式，\(t\) 是 \(D\) 的不同素因子数。对每个 \(p\mid D\)，记 \(\mathfrak p_p\) 为 \(p\) 上方唯一的素理想。这些 \([\mathfrak p_p]\) 生成 \(\operatorname{Cl}(\mathcal O_K)[2]\)，其阶为 \(2^{t-1}\)。
+\end{proposition}
+\begin{proof}
+	由 \(\mathfrak p_p^2=(p)\)，每个生成元的阶都整除 \(2\)。反过来，若 \([I]^2=1\)，则 \([I]=[\bar I]\)，所以 \(I/\bar I=(\gamma)\)。比较范数得 \(\gamma\bar\gamma=1\)，这里用到了虚二次域的非零元素范数为正。取 \(\beta=1+\gamma\)（若 \(\gamma=-1\)，则取 \(\beta=\sqrt d\)），直接验证 \(\gamma=\beta/\bar\beta\)。因此 \(J=I/(\beta)\) 满足 \(\bar J=J\)。在 \(J\) 的素理想分解中，分裂素数两边的指数相等，两因子合成一个有理主理想的幂。惰性素理想本身便是有理主理想。对分歧素理想则用 \(\mathfrak p_p^2=(p)\) 将指数化为 \(0\) 或 \(1\)。故所列素理想生成全部二挠类。
+
+	写 \(K=\mathbb Q(\sqrt d)\)，先设 \(d\ne-1,-3\)。此时 \(A^\times=\{\pm1\}\)。事实上单位的复绝对值为 \(1\)，非实单位若存在，其整迹只能为 \(-1,0,1\)，以迹和范数写出二次方程，就只可能得到 \(\mathbb Q(\sqrt{-3})\) 或 \(\mathbb Q(i)\)。设 \(S\subseteq\{p:p\mid D\}\)，\(\prod_{p\in S}\mathfrak p_p=(\alpha)\)，置 \(b=\prod_{p\in S}p\)。平方两边得到 \(\alpha^2=\pm b\)。写 \(\alpha=v+w\sqrt d\)（\(v,w\in\mathbb Q\)），因平方为有理数，\(vw=0\)。若 \(w=0\)，由 \(b\) 无平方可知 \(b=1\)；若 \(v=0\)，则 \(b=|d|w^2\)，比较各有理素数处指数的奇偶得 \(b=|d|\)。反过来，\((\sqrt d)=\prod_{p\mid d}\mathfrak p_p\)，平方并作唯一理想分解即知。这样，除了空乘积，恰有一组分歧素理想的乘积为主；\(2^t\) 种乘积每个类出现两次。
+
+	对 \(d=-1\) 和 \(-3\)，判别式是 \(-4\) 和 \(-3\)，都有 \(t=1\)。这两个整数环都可按范数作带余除法，由\secref{n1:sec:0801}知其类群平凡。两种情形也符合阶数公式。
+\end{proof}
+
+群写成加法时，\(G^2\) 就写作 \(2G\)，商群 \(G/2G\) 中每个元素加上自身都是零，所以它是 \(\mathbb F_2\)-向量空间，其维数称作 \(G\) 的 \term[erzhi]{\(2\)-秩}[\(2\)-rank]。
+
+\begin{theorem}\label{n1:thm:quadratic-genus-rank}
+	设 \(K\) 的负基本判别式是 \(D=\delta_1\cdots\delta_t\)，令 \(G=\operatorname{Cl}(\mathcal O_K)\)。属特征给出同构
+	\[
+		G/G^2\xrightarrow{\ \sim\ }
+		\{(e_1,\ldots,e_t)\in\{1,-1\}^t:e_1\cdots e_t=1\}.
+	\]
+	因此共有 \(2^{t-1}\) 个属，每个属含有 \(|G|/2^{t-1}\) 个适当类。类群的 \(2\)-秩为 \(t-1\)。
+\end{theorem}
+\begin{proof}
+	由\cref{n1:prop:quadratic-genus-characters}，映射的像包含在右端。由\cref{n1:thm:principal-genus}，对核 \(G^2\) 取商后映射单射。由\cref{n1:prop:ramified-classes-two-torsion}及有限群平方映射的核像计数，左群的阶为 \(2^{t-1}\)。右群中任取前 \(t-1\) 个符号后，最后一个即唯一确定，故阶数相同。这既证明了满射，也说明乘积为 \(1\) 是诸符号间唯一独立的关系。每个属是平方子群的一个陪集，故共有 \(2^{t-1}\) 个属，每个属含 \(|G|/2^{t-1}\) 个型类。商群 \(G/G^2\) 有 \(2^{t-1}\) 个元素，所以它作为 \(\mathbb F_2\)-向量空间的维数为 \(t-1\)，即类群的 \(2\)-秩。
+\end{proof}
+
+子群 \(G[2]\) 与商群 \(G/2G\) 的维数相同，二者之间的自然映射却未必是同构。例如 \(G\) 为四阶循环群时，它的二阶元本身就是平方，因而在商群中的像为零。
+
+% 纲要位置：数论计划纲要.md，第 482 行。
+\subsection{小判别式的完整计算}
+\label{n1:subsec:0805:05}
+
+先取 \(D=-20=(-4)\cdot5\)。约化不等式 \(|b|\le a\le c\) 给出 \(a\le\sqrt{20/3}<3\)。逐一代入 \(c=(b^2+20)/(4a)\)，在\cref{n1:thm:form-reduction}的边界约定下，只有 \([1,0,5]\) 和 \([2,2,3]\)。它们分别表示与 \(40\) 互素的数 \(1,3\)。只看因子 \(-4\)，两数模 \(4\) 已经给出符号 \(+1,-1\)；在因子 \(5\) 处也分别得到 \(+1,-1\)。因此两个属各含一类，主属只有主类，这与\cref{n1:exm:class-number-minus-twenty}的类群计算相符。
+
+\begin{example}\label{n1:exm:quadratic-genera-minus56}
+	取 \(D=-56=8\cdot(-7)\)，故仍只有两个属。由 \(a\le\sqrt{56/3}<5\) 以及 \(b\) 为偶数，分别检验 \(a=1,2,3,4\)。前两种情形只有 \(b=0\) 使 \(c=(b^2+56)/(4a)\) 为整数。\(a=3\) 时只有 \(b=\pm2\) 可用，\(a=4\) 时无解。表中列出四个本原约化型，各取一个与 \(112\) 互素的型值 \(n\) 来计算属特征。
+	\[
+		\begin{array}{c|c|cc}
+			[a,b,c] & n\text{（型所表示的数）} &(8/n)&(-7/n)\\ \hline
+			{[1,0,14]} & 1 & 1&1\\
+			{[2,0,7]}  & 9 & 1&1\\
+			{[3,2,5]}  & 3 &-1&-1\\
+			{[3,-2,5]} & 3 &-1&-1
+		\end{array}
+	\]
+	例如第二行在 \((1,1)\) 处取值 \(9\)；第三、四行在 \((1,0)\) 处取值 \(3\)。模 \(8\) 的符号可直接查表，而 \((-7/3)=(3/7)=-1\)。四个约化代表彼此不同。后二型互逆且不相等，故其类的阶大于 \(2\)。由于类数为 \(4\)，它们各自生成四阶循环群，平方都是唯一的二阶元，即 \([2,0,7]\) 所在的类。它和主类同属，却不能表示 \(1\)，因为 \(2x^2+7y^2=1\) 无整数解。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 483 行。
+\subsection{属的局部等距判据}
+\label{n1:subsec:0805:06}
+
+前面用属特征判定两个型是否同属。现在固定素数 \(p\)，看能否对每个 \(k\ge1\) 选取模 \(p^k\) 的可逆换元矩阵，使一个型变成另一个型，并且模 \(p^{k+1}\) 的矩阵约化后恰为模 \(p^k\) 的矩阵。把这样相容的剩余类列逐项相加、相乘，得到 \(p\)-进整数环 \(\mathbb Z_p\)，见\cref{n1:prop:padic-inverse-limit}。上述矩阵合在一起就是一个可逆的 \(\mathbb Z_p\) 矩阵。只要行列式模 \(p\) 非零，它就每一级都可逆，逆矩阵也由唯一性彼此相容。
+
+\ProseParagraphBreak
+
+给定带二次型的整格 \(L\)，将格基的系数从 \(\mathbb Z\) 放宽到 \(\mathbb Z_p\)，得到 \(L_p=L\otimes_{\mathbb Z}\mathbb Z_p\)。两个格在实数上等距，且在每个 \(p\) 处都能用可逆的 \(\mathbb Z_p\) 矩阵把一个型变成另一个型，就说它们同属。若各处都要求保定向，即换元矩阵的行列式为 \(1\)，则称它们同适当属。各处的换元可以不同。我们来证明，对同一负基本判别式的本原正定型，这两个条件都等价于各属特征逐个相同。
+
+\ProseParagraphBreak
+
+设非零整理想 \(I,J\) 的属特征逐个相等。由\cref{n1:thm:principal-genus}，有 \([I][J]^{-1}=[B]^2=[B/\bar B]\)，故可写 \(I=(\gamma)J B/\bar B\)。给 \(B\) 乘一个正整数可使它成为整理想，且保持 \(B/\bar B\) 不变。取范数得 \(\operatorname N_{K/\mathbb Q}(\gamma)=\mathrm NI/\mathrm NJ\)。因此，乘以 \(\gamma\) 保持归一化后的范数型，给出了从 \(J\) 的实张成空间到 \(I\) 的实张成空间的等距。它在两组正向格基下的行列式为
+\[
+	\operatorname N_{K/\mathbb Q}(\gamma)\,\frac{m(J)}{m(I)}
+	=\frac{\mathrm NI}{\mathrm NJ}\,\frac{\mathrm NJ}{\mathrm NI}=1 .
+\]
+固定素数 \(p\)。如\subsecref{n1:subsec:0805:02}构造互素代表时那样，选 \(b_p\in B\)，使它在每个 \(\mathfrak p\mid p\) 处的赋值都等于 \(B\) 的赋值。于是 \([B:(b_p)]\) 与 \(p\) 互素，因为 \((b_p)B^{-1}\) 的素因子中没有 \(p\) 上方的素理想。将 \((b_p)\) 的格基用 \(B\) 的格基表示，坐标矩阵的行列式绝对值就是这个指数。故逆矩阵的分母都与 \(p\) 互素。
+
+\ProseParagraphBreak
+
+先允许 \(B\) 的格基系数取分母与 \(p\) 互素的有理数，所得集合记为 \(B_{(p)}\)，其他理想也用同样的记法。由上述逆矩阵，\(B_{(p)}=b_pA_{(p)}\)，取共轭得 \((\bar B)_{(p)}=\bar b_p A_{(p)}\)。于是 \(I=(\gamma)J B/\bar B\) 给出
+\[
+	I_{(p)}=(\gamma b_p/\bar b_p)J_{(p)} .
+\]
+因此乘以 \(\gamma b_p/\bar b_p\) 在 \(J,I\) 的正向格基下给出一个可逆矩阵，矩阵及其逆的各项分母都与 \(p\) 互素。这样的分母在每个模 \(p^k\) 的剩余类环中都可逆，故该矩阵也将 \(J_p\) 映到 \(I_p\) 上。这个乘数与 \(\gamma\) 的范数相同，故仍保持归一化范数型，行列式仍为 \(1\)。
+
+\ProseParagraphBreak
+
+反过来，设两个型处处局部等距，这里无需假定等距保定向。更换同一理想类中的代表只会使型作适当换元，故可取 \(I,J\) 均与 \(2D\) 互素。固定素判别式 \(\delta\) 对应的分歧素数 \(p\)。因 \([A:I]\) 和 \([A:J]\) 都与 \(p\) 互素，仍由上面的行列式论证可知 \(I_p=J_p=A_p\)。取 \(J_p\) 中的 \(1\)，记它在 \(I_p\) 中的等距像为 \(w\)。比较归一化范数得 \(\operatorname N(w)=\mathrm NI/\mathrm NJ\)，是 \(p\)-进单位。这里 \(\operatorname N(w)\) 指将 \(w\) 的 \(p\)-进整坐标代入 \(A\) 的范数型所得的值。
+
+\ProseParagraphBreak
+
+\cref{n1:lem:genus-character-norms}在这一处的计算只用到模 \(p\)、模 \(4\) 或模 \(8\) 的坐标剩余类，故同样适用于 \(w\)。于是 \(\mathrm NI/\mathrm NJ\) 的相应剩余类取符号 \(+1\)。由符号的乘法性，\(\mathrm NI,\mathrm NJ\) 在这一处的符号相等，也就是 \(\chi_\delta([I])=\chi_\delta([J])\)。逐一取 \(p\mid D\)，便回到前面用属特征给出的判别。
+
+\ProseParagraphBreak
+
+在更高秩中，还可按\term[xuanliangshu]{旋量属}[spinor genus]细分属。具体说，若先作一个有理的保定向等距，再在各处用旋量范数平凡的保定向等距移动格，所得的格同属一个适当旋量属。放宽有理等距的定向要求，便得到通常的旋量属。这里的旋量范数是正交变换上的不变量，在 \(p\) 处取值于 \(\mathbb Q_p^\times/(\mathbb Q_p^\times)^2\)。\secref{n1:sec:2302}将从局部等距群给出这一构造。就本节的虚二次域而言，理想类对应与分歧素理想已足以给出属的数目。

@@ -1,0 +1,129 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 1.3 丢番图逼近的误差界
+% 纲要位置：数论计划纲要.md，第 2771 行。
+
+\section{丢番图逼近的误差界}
+\label{n3:sec:0103}
+
+给定实数 \(\alpha\) 和正整数 \(q\)，在所有写成 \(p/q\) 的分数中，怎样选取整数 \(p\) 使误差最小？由于 \(\lvert\alpha-p/q\rvert=\lvert q\alpha-p\rvert/q\)，只需取一个离 \(q\alpha\) 最近的整数。这里允许分数尚未约分。若给定正整数 \(B\) 作为分母的上界，可以对 \(q=1,\ldots,B\) 分别算一次，再比较误差。随着 \(B\) 增大，最小误差能降得多快？
+
+\ProseParagraphBreak
+
+若 \(\alpha\) 是代数无理数，把 \(p/q\) 代入它的本原最小多项式，可以得到误差的下界。要构造误差较小的近似，则应寻找使 \(q\alpha\) 特别接近整数的分母。下文通过比较若干个整数倍的小数部分来找这样的 \(q\)，并把这一办法用于同时逼近多个实数。
+
+% 纲要位置：数论计划纲要.md，第 2773 行。
+\subsection{Liouville 下界}
+\label{n3:subsec:0103:01}
+
+先看 \(\alpha=\sqrt2\)。把 \(p/q\) 代入 \(X^2-2\)，所得分子 \(p^2-2q^2\) 是非零整数。因此 \(\lvert(p/q)^2-2\rvert\ge q^{-2}\)。若 \(p/q\) 接近 \(\sqrt2\)，将平方差分解后，另一因子 \(p/q+\sqrt2\) 有界，于是也能为 \(\lvert p/q-\sqrt2\rvert\) 找出下界。对一般的实代数无理数，可以用导数估计代替平方差分解。这样得到的估计称为\term[Liouvillexiajie]{Liouville 下界}[Liouville's inequality]\footnote{约瑟夫·刘维尔（Joseph Liouville，1809--1882），法国数学家，利用代数数的有理逼近下界构造了超越数。}。
+
+\begin{theorem}[Liouville 下界]\label{n3:thm:liouville-lower}
+ 设 \(\alpha\) 是次数 \(d\ge2\) 的实代数数，其本原最小多项式为 \(f(X)=\sum_{j=0}^{d}a_jX^j\)，\(a_d>0\)。取
+ \[
+  M=\sum_{j=1}^{d}j\lvert a_j\rvert(1+\lvert\alpha\rvert)^{j-1}.
+ \]
+ 对任意整数 \(p\) 和正整数 \(q\)，都有
+ \begin{equation}\label{n3:eq:liouville-rational}
+   \left|\alpha-\frac pq\right|\ge \frac{1}{M q^d}.
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ 多项式 \(f\) 在 \(\mathbb Q\) 上不可约且次数大于一，故 \(p/q\) 不是它的根。将 \(f(p/q)\) 乘以 \(q^d\)，得到非零整数 \(\sum_{j=0}^{d}a_jp^jq^{d-j}\)，所以 \(\lvert f(p/q)\rvert\ge q^{-d}\)。
+
+ 若 \(\lvert p/q-\alpha\rvert<1\)，则连接 \(p/q\) 和 \(\alpha\) 的线段上每个实数 \(t\) 都满足 \(\lvert t\rvert\le1+\lvert\alpha\rvert\)。逐项估计导数得 \(\lvert f'(t)\rvert\le M\)。由于 \(f(\alpha)=0\)，中值定理给出
+ \[
+  q^{-d}\le\lvert f(p/q)-f(\alpha)\rvert\le M\lvert p/q-\alpha\rvert .
+ \]
+ 若 \(\lvert p/q-\alpha\rvert\ge1\)，则 \(M\ge d a_d\ge1\) 且 \(q\ge1\)，同一个下界仍成立。
+\end{proof}
+
+即使只知道多项式的系数，也可以算出一个常数。令 \(A=\max_{0\le j<d}|a_j|/a_d\)。当 \(|t|>1+A\) 时，几何级数给出
+\[
+ \sum_{j<d}|a_jt^j|\le a_d A\,\frac{|t|^d-1}{|t|-1}<a_d|t|^d,
+\]
+所以 \(t\) 不可能是 \(f\) 的根。在 \(M\) 的表达式中用 \(2+A\) 代替 \(1+|\alpha|\)，便得到一个只依赖于 \(f\) 的上界。特别地，固定 \(\varepsilon>0\)，若分数 \(p/q\) 满足 \(\lvert\alpha-p/q\rvert<q^{-d-\varepsilon}\)，则由式~\eqref{n3:eq:liouville-rational} 有 \(q^\varepsilon<M\)。一旦给出 \(\varepsilon\) 的正下界，就能算出分母的上界。对既约分数 \(p/q\)，只要 \(|p/q-\alpha|<1\)，就有 \(q\le H(p/q)=\max(|p|,q)\le(1+|\alpha|)q\)。因此在这个区间中，用分母或用高度度量分数的大小，只相差一个由 \(\alpha\) 决定的有界因子。
+
+\begin{example}\label{n3:exm:sqrt-two-approx}
+ 对 \(\sqrt2\) 可以直接估计平方差中的另一因子。若 \(\lvert p/q-\sqrt2\rvert<1\)，则
+ \[
+  \left|\sqrt2-\frac pq\right|
+    =\frac{|p^2-2q^2|}{q^2|p/q+\sqrt2|}
+    \ge \frac{1}{(2\sqrt2+1)q^2}.
+ \]
+ 距离至少为 \(1\) 时，下界也成立。要看指数 \(2\) 能否减小，写 \((1+\sqrt2)^k=p_k+q_k\sqrt2\)，其中 \(k\ge1\)。展开可知 \(p_k,q_k\) 是正整数，且 \(q_{k+1}=p_k+q_k\)，故分母趋于无穷。乘以共轭式得 \(p_k^2-2q_k^2=(-1)^k\)，所以 \(p_k,q_k\) 互素。在上面的等式中代入这对整数，便有
+ \[
+  q_k^2\left|\sqrt2-\frac{p_k}{q_k}\right|
+      =\frac{1}{p_k/q_k+\sqrt2}.
+ \]
+ 右端至多为 \(1/\sqrt2\)，故 \(p_k/q_k\to\sqrt2\)，而右端趋于 \(1/(2\sqrt2)\)。若对某个 \(\mu<2\) 和常数 \(c>0\)，所有这些误差都至少为 \(c/q_k^\mu\)，则左端至少为 \(c q_k^{2-\mu}\)，将趋于无穷。可见此处下界中的指数 \(2\) 不能减小。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 2774 行。
+\subsection{同时逼近的误差界}
+\label{n3:subsec:0103:02}
+
+用同一个正分母 \(q\) 逼近实数 \(\alpha_1,\ldots,\alpha_m\) 时，每项误差都是 \(\lvert\alpha_i-p_i/q\rvert=\lvert q\alpha_i-p_i\rvert/q\)。我们希望在约定的分母范围内，使各个 \(q\alpha_i\) 同时接近整数。第一卷第~6.3.3~小节用格点证明了同时逼近定理。这里考虑一批整数倍 \((k\alpha_1,\ldots,k\alpha_m)\)，分别取各坐标的小数部分。若其中两组小数部分落在同一个小格里，取对应两个下标之差作分母 \(q\)，就会使 \(q\alpha_i\) 对每个 \(i\) 都接近整数。这一办法还可以同时处理多条线性形式，只需把输入的整数 \(k\) 换成整数向量。
+
+\ProseParagraphBreak
+
+对于 \(x\in\mathbb R\)，记 \(\|x\|=\min_{b\in\mathbb Z}|x-b|\)，而对实向量 \(\boldsymbol u=(u_j)\) 记 \(\|\boldsymbol u\|_\infty=\max_j|u_j|\)。
+\symidx{\(\lVert x\rVert\)：实数到最近整数的距离}
+
+\begin{theorem}[Dirichlet]\label{n3:thm:dirichlet-forms}
+ 设 \(A\) 是 \(m\) 行 \(n\) 列的实矩阵，\(m,n\ge1\)。对每个整数 \(Q\ge2\)，都存在 \(\boldsymbol q\in\mathbb Z^n\) 和 \(\boldsymbol p\in\mathbb Z^m\)，满足
+ \begin{equation}\label{n3:eq:dirichlet-forms}
+  1\le\|\boldsymbol q\|_\infty\le Q^m,\qquad
+  \|A\boldsymbol q-\boldsymbol p\|_\infty<Q^{-n}.
+ \end{equation}
+\end{theorem}
+\begin{proof}
+ 让 \(\boldsymbol u\) 的每个坐标都从 \(0,1,\ldots,Q^m\) 中选取。对 \(A\boldsymbol u\) 的每个坐标 \(t\)，以向下取整的 \(\lfloor t\rfloor\) 为整数部分。所得小数部分 \(t-\lfloor t\rfloor\) 组成 \([0,1)^m\) 中的一点。把每条坐标轴上的单位区间等分成 \(Q^n\) 个左闭右开的小区间，便将立方体分成 \(Q^{mn}\) 个小格。可选的整向量共有 \((Q^m+1)^n>Q^{mn}\) 个，所以其中有两个不同的向量 \(\boldsymbol u,\boldsymbol v\)，使 \(A\boldsymbol u\) 和 \(A\boldsymbol v\) 的小数部分落入同一小格。
+
+ 取 \(\boldsymbol q=\boldsymbol u-\boldsymbol v\)，并令 \(\boldsymbol p\) 为 \(A\boldsymbol u\) 与 \(A\boldsymbol v\) 各坐标整数部分之差。此时 \(A\boldsymbol q-\boldsymbol p\) 的每个坐标都是同一小区间中两个小数部分之差，绝对值严格小于 \(Q^{-n}\)。另外 \(\boldsymbol q\ne0\)，各坐标的绝对值至多为 \(Q^m\)，这就证明了式~\eqref{n3:eq:dirichlet-forms}。
+\end{proof}
+
+例如 \(m=1\) 时，矩阵的一行给出一条线性形式 \(L(\boldsymbol q)=\sum_{j=1}^n\alpha_jq_j\)。此时可使 \(1\le\|\boldsymbol q\|_\infty\le Q\) 且 \(\|L(\boldsymbol q)\|<Q^{-n}\)。若某个非零整数向量使 \(L(\boldsymbol q)\) 恰为整数，它的所有非零整数倍也给出精确解。若没有这样的向量，那么在任何固定的有限个非零整数向量上，\(\|L(\boldsymbol q)\|\) 都有共同的正下界。令 \(Q\) 趋于无穷，所取的向量必超出每个这样的有限集。
+
+\ProseParagraphBreak
+
+取 \(n=1\) 时，\(A\) 是一列实数，向量 \(\boldsymbol q\) 只剩一个整数坐标。把这个整数当作分母，就能用一组分数同时逼近这一列实数。下面把误差界写成分母的函数，这就得到\term[Dirichlettongshibijin]{Dirichlet 同时逼近定理}[Dirichlet simultaneous approximation theorem]\footnote{狄利克雷（Johann Peter Gustav Lejeune Dirichlet，1805--1859），德国数学家，研究了丢番图逼近与等差数列中的素数。}。
+
+\begin{corollary}[Dirichlet 同时逼近定理]\label{n3:cor:common-denominators}
+ 给定实数 \(\alpha_1,\ldots,\alpha_m\)，若其中至少一个无理，则有无穷多个正整数 \(q\)，各配有整数 \(p_1,\ldots,p_m\)，满足
+ \[
+  \max_{1\le i\le m}\left|\alpha_i-\frac{p_i}{q}\right|<q^{-1-1/m}.
+ \]
+\end{corollary}
+\begin{proof}
+ 将\cref{n3:thm:dirichlet-forms} 应用于由 \(\alpha_1,\ldots,\alpha_m\) 组成的列矩阵。同时改变分子和分母的符号即可取 \(q>0\)。由 \(q\le Q^m\) 得 \(Q^{-1}\le q^{-1/m}\)，故除以 \(q\) 后可得所需的误差界。若所得分母只取有限多个值，选定一个无理坐标 \(\alpha_j\)，则这些 \(\|q\alpha_j\|\) 中最小者严格为正。取 \(Q\) 使 \(Q^{-1}\) 比这个最小值还小，便与式~\eqref{n3:eq:dirichlet-forms} 矛盾。
+\end{proof}
+
+若所有坐标都是有理数，取它们的一个公分母 \(D\)，那么 \(D\) 的每个正倍数都给出误差为零的解，但这些分数表示同一个点。若至少一个坐标无理，上述分数向量则有无穷多个不同的取值。事实上，它们沿着趋于无穷的分母收敛到 \((\alpha_1,\ldots,\alpha_m)\)，而有限个有理点到这个点的距离都有正的下界。
+
+\begin{example}\label{n3:exm:common-five}
+ 以同时逼近 \(\sqrt2,\sqrt5\) 为例。取定理中的 \(Q=4\)，需在 \(1,\ldots,16\) 中找一个分母 \(q\)，使 \(q\sqrt2\) 和 \(q\sqrt5\) 到最近整数的距离都小于 \(1/4\)。由 \(1.41<\sqrt2<1.42\) 及 \(5.64<4\sqrt2<5.68\)，排除了 \(q=1,4\)。同样，由 \(2.23<\sqrt5<2.24\) 得 \(4.46<2\sqrt5<4.48\) 及 \(6.69<3\sqrt5<6.72\)，排除了 \(q=2,3\)。\(q=5\) 时，两个乘积最接近的整数分别是 \(7,11\)。用平方差验算得
+ \[
+  5\sqrt2-7=\frac{1}{5\sqrt2+7}<\frac14,\qquad
+  5\sqrt5-11=\frac{4}{5\sqrt5+11}<\frac14 .
+ \]
+ 因此同时使用 \(7/5\) 和 \(11/5\)，两项误差都小于 \(1/20\)。
+\end{example}
+
+刚才的逼近误差界为 \(q^{-1-1/m}\)。若固定 \(\varepsilon>0\)，把指数提高到 \(1+1/m+\varepsilon\)，对每个固定分母 \(q>1\)，每个分数附近允许的区间就会缩短。下面计算这些区间在各坐标的直积所占的总体积，再沿用第二卷第~23.1.2~小节中 Borel--Cantelli 引理的证明方法，把能由无穷多个不同分母这样逼近的点限制在零测集上。以单位立方体的通常体积作为测度，一个结论若只在零测集上失效，就说它\term[jihuchuchu]{几乎处处}[almost everywhere]成立。
+
+\begin{proposition}\label{n3:prop:metric-simultaneous}
+ 设 \(m\ge1\)，\(\varepsilon>0\)。对 \([0,1)^m\) 中几乎处处的 \(\boldsymbol x=(x_1,\ldots,x_m)\)，只有有限多个正整数 \(q\) 使某组整数 \(p_1,\ldots,p_m\) 满足
+ \[
+  \max_{1\le i\le m}\left|x_i-\frac{p_i}{q}\right|
+       < q^{-1-1/m-\varepsilon}.
+ \]
+\end{proposition}
+\begin{proof}
+ 固定 \(q\)，乘以 \(q\) 后，每个坐标的条件可写为 \(\|qx_i\|<\delta_q\)，其中 \(\delta_q=q^{-1/m-\varepsilon}\)。对于充分大的 \(q\)，有 \(\delta_q<1/2\)。将 \([0,1)\) 分成 \(q\) 个等长区间，在区间 \([j/q,(j+1)/q)\)（\(0\le j<q\)） 上用 \(u=qx_i-j\) 作变量，则 \(0\le u<1\)，满足 \(\|u\|<\delta_q\) 的部分总长为 \(2\delta_q\)。换回 \(x_i\) 后长度除以 \(q\)，再把 \(q\) 个区间的长度相加，得到单个坐标的总长度 \(2\delta_q\)。各坐标的允许集合取直积，因此满足全部条件的集合 \(E_q\) 的体积为
+ \[
+   (2\delta_q)^m=2^m q^{-1-m\varepsilon}.
+ \]
+ 允许无穷多个分母的点，对每个 \(N\) 都落在 \(\bigcup_{q\ge N}E_q\) 中。这个并集的体积至多为各层体积之和，而级数 \(\sum_q q^{-1-m\varepsilon}\) 的尾和趋于零，故所求例外集的测度为零。
+\end{proof}
+
+体积估计允许有例外。例如有理坐标向量在其公分母的每个正倍数上误差都为零。若指定一个次数 \(d>2\) 的实代数数 \(\alpha\)，式~\eqref{n3:eq:liouville-rational}能排除误差小于 \(q^{-d-\varepsilon}\) 的所有充分大的分母。但对 \(2<\mu<d\)，这个下界不能告诉我们，是否有无穷多个既约分数能使误差小于 \(q^{-\mu}\)。\secref{n3:sec:0301}将用 Roth 定理回答这个问题。

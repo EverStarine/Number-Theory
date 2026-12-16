@@ -1,0 +1,200 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 12.4 Poisson 求和与驻相法
+% 纲要位置：数论计划纲要.md，第 1797 行。
+
+\section{Poisson 求和与驻相法}
+\label{n2:sec:1204}
+
+\hyperref[n2:sec:1203]{上一节}用导数判断相邻两项能否同向累加。若 \(f'\) 在相邻整数之间始终接近某个整数 \(m\)，那么先从相位中减去 \(mx\)，相邻两个整数上的新相位之差就接近零。因为 \(mn\) 在整数点上是整数，减去这个线性项丝毫不改变原和。相位 \(f(x)-mx\) 的导数在 \(f'(x)=m\) 处为零，因此可以在连续积分里寻找这些位置。
+
+\ProseParagraphBreak
+
+给原和加上光滑权，再作 Poisson 求和，便能对每个整数 \(m\) 分别求一个相位为 \(f(x)-mx\) 的积分。如果 \(f'(x)\) 在权重的支撑上始终离 \(m\) 有一定距离，便可反复分部积分。要由此得到衰减估计，还须控制每次分部积分引入的分母和导数。如果 \(f'(x)=m\) 在支撑内有解，且该点的 \(f''(x)\ne0\)，就可以把附近的相位化成二次式。下面用这个二次式计算积分的主要贡献。
+
+% 纲要位置：数论计划纲要.md，第 1799 行。
+\subsection{平滑指数和的 Poisson 展开}
+\label{n2:subsec:1204:01}
+
+设 \(J=[a,b]\) 为固定有界区间，\(w\in C_c^\infty((a,b))\) 表示支撑为 \((a,b)\) 内紧集的光滑函数，\(\phi\) 为 \(J\) 的邻域中的实值光滑函数。给定 \(X,T\ge1\)，令 \(Y=T/X\)。窗口 \(w(x/X)\) 决定求和的长度尺度 \(X\)，而相位 \(T\phi(x/X)\) 的导数为 \(Y\phi'(x/X)\)。对 \(w(x/X)e(T\phi(x/X))\) 使用\cref{n2:thm:lattice-poisson}，第 \(m\) 项的 Fourier 积分带有相位 \(T\phi(x/X)-mx\)。换元 \(x=Xu\) 后，\(mx=mXu=T(m/Y)u\)，得到
+\begin{equation}\label{n2:eq:osc-poisson}
+ \begin{aligned}
+ \sum_{n\in\mathbb Z}w(n/X)e(T\phi(n/X))
+    &=X\sum_{m\in\mathbb Z} I_T(m/Y),\\
+ I_T(v)&=\int_J w(u)e\bigl(T(\phi(u)-vu)\bigr)\,\mathrm du .
+ \end{aligned}
+\end{equation}
+求和函数在支撑外取零，是实线上的 Schwartz 函数，故等式对每组固定参数绝对收敛。若从无权区间和出发，可以让光滑权在区间内部等于 \(1\)，在两端各用宽度 \(\Delta\) 的一段逐渐过渡到 \(0\)，且始终介于 \(0\) 与 \(1\) 之间。两种和只在过渡带中的格点处有差别，故误差是 \(O(1+\Delta)\)，其中 \(\Delta\) 用原变量 \(n\) 度量。缩窄过渡带会增大 \(w\) 的导数，估计右边时须把这种变化计入常数。
+
+\ProseParagraphBreak
+
+若 \(\phi'(u)-v\) 在 \(\operatorname{supp}w\) 上不为零，可以将指数因子写成它的导数除以 \(2\pi i T(\phi'(u)-v)\)。将导数移到其余因子上，分部积分得到
+\[
+ I_T(v)=-\frac1{2\pi iT}\int_J
+       \left(\frac{w(u)}{\phi'(u)-v}\right)'
+       e\bigl(T(\phi(u)-vu)\bigr)\,\mathrm du .
+\]
+由于 \(\phi'-v\) 在支撑上不为零，可在支撑的一个邻域内定义上述商，再在邻域外延拓为零。它仍光滑且紧支撑，所以没有端点项。设 \(v\) 到集合 \(\phi'(\operatorname{supp}w)\) 的距离至少为 \(\delta>0\)。对每个正整数 \(A\)，有
+\begin{equation}\label{n2:eq:osc-nonstationary}
+ |I_T(v)|\ll_{A,\delta,w,\phi,J} T^{-A}(1+|v|)^{-A}.
+\end{equation}
+事实上，在 \(\operatorname{supp}w\) 上只需分两种情形。若 \(|v|\) 有界，则分母的绝对值至少为 \(\delta\)；在 \(|v|\ge 2\sup_J|\phi'|+1\) 时则至少为常数乘 \(1+|v|\)。在这一支撑上，求导公式表明 \(1/(\phi'-v)\) 及其前 \(A\) 阶导数均为 \(O((1+|v|)^{-1})\)。将分部积分迭代 \(A\) 次，每次恰多得一个这样的因子和一个 \(T^{-1}\)。支撑长度有界，遂得估计。因此要保留的频率集中在 \(m/Y\) 接近 \(\phi'(\operatorname{supp}w)\) 的地方。
+
+% 纲要位置：数论计划纲要.md，第 1800 行。
+\subsection{一维非退化驻相公式}
+\label{n2:subsec:1204:02}
+
+若 \(\phi'(u_0)=v\)，则 \(\phi(u)-vu\) 在 \(u_0\) 处的一次项消失，称 \(u_0\) 为这个相位的\term[zhudian]{驻点}[stationary point]。当 \(\phi''(u_0)\ne0\) 时，相位 \(T(\phi(u)-vu)\) 的二次项在 \(|u-u_0|\asymp T^{-1/2}\) 上产生量级为 \(1\) 的相位变化。下面的\term[zhuxiangfa]{驻相法}[method of stationary phase]给出该邻域对积分的贡献。
+
+\begin{theorem}[一维非退化驻相公式]\label{n2:thm:stationary-phase-one}
+ 设 \(J=[a,b]\)，\(w\in C_c^\infty((a,b))\)，实值函数 \(\phi\) 在 \(J\) 的邻域光滑，且 \(0<c\le|\phi''|\le C\) 于 \(J\)。记 \(\varepsilon\) 为 \(\phi''\) 的符号。对 \(v\in\phi'(J)\)，记 \(u_v\) 为 \(\phi'(u_v)=v\) 在 \(J\) 中的唯一解。则对 \(T\ge1\)，式\eqref{n2:eq:osc-poisson}中的积分满足
+ \begin{equation}\label{n2:eq:stationary-one-leading}
+ I_T(v)=\frac{w(u_v)}{\sqrt{T|\phi''(u_v)|}}\,
+       e\bigl(T(\phi(u_v)-vu_v)+\varepsilon/8\bigr)
+       +O_{w,\phi,J,c}(T^{-3/2}),
+ \end{equation}
+ 余项对 \(v\) 一致。若驻点在 \(J\) 的端点，\(w\) 在该点的邻域为零。
+\end{theorem}
+\begin{proof}
+ 固定 \(v\)，写 \(g(u)=\phi(u)-vu\)，用 Taylor 积分余项引入新变量
+ \[
+ z=(u-u_v)
+ \left(2\varepsilon\int_0^1(1-t)\phi''(u_v+t(u-u_v))\,\mathrm dt\right)^{1/2}.
+ \]
+ 根号内介于 \(c,C\) 之间。Taylor 公式给出 \(g(u)=g(u_v)+\varepsilon z^2/2\)，这样换元后相位只剩一个二次项。在 \(u=u_v\) 处，\(z'(u_v)=\sqrt{|\phi''(u_v)|}\)。在其余点，\(z'(u)=\varepsilon(\phi'(u)-v)/z\)。这里分子与 \(z\) 都和 \(u-u_v\) 同号，且其绝对值都与 \(|u-u_v|\) 可比，故 \(z'(u)\) 有一致的正下界和上界。这样 \(u\mapsto z\) 光滑可逆。由积分表达式及反函数求导公式，各固定阶导数对 \(v\) 都有一致的界。
+
+ 令 \(b_v(z)=w(u(z))u'(z)\)，在变换后的区间外延拓为零。因 \(w\) 在 \(J\) 两端的固定邻域为零，各 \(b_v\) 有一致有界的支撑和各阶导数。把 \(u_v\) 取在端点时也如此。此时
+ \[
+ I_T(v)=e(Tg(u_v))\int_{\mathbb R}b_v(z)e(\varepsilon T z^2/2)\,\mathrm dz .
+ \]
+ 为便于在 Fourier 反演后交换积分次序，先在被积函数中乘上高斯权 \(e^{-\pi\eta z^2}\)，其中 \(\eta>0\)。用\cref{n2:thm:schwartz-inversion}把 \(b_v(z)\) 写成 \(\widehat b_v(\xi)e(z\xi)\) 的积分；固定 \(\eta\) 时，\(|\widehat b_v(\xi)|e^{-\pi\eta z^2}\) 给出交换两个积分所需的可积上界。令 \(t=\eta-i\varepsilon T\)，内积分由\cref{n2:lem:fourier-gaussian}等于 \(t^{-1/2}\exp(-\pi\xi^2/t)\)，平方根在正实轴上取正。复参数公式由正实参数的公式延拓得到，高斯衰减在 \(\Re t>0\) 的每个紧集上都控制了参数导数。
+
+ 令 \(\eta\downarrow0\) 时，左边由 \(b_v\) 紧支撑直接取极限。右边的核的模始终不超过 \(T^{-1/2}\)，因为 \(|t|\ge T\) 且 \(\Re(1/t)>0\)。此时 \(t^{-1/2}\) 趋于 \(e(\varepsilon/8)/\sqrt T\)，而 \(1/t\) 趋于 \(i\varepsilon/T\)。用支配收敛取极限，得到
+ \[
+ \int_{\mathbb R}b_v(z)e(\varepsilon T z^2/2)\,\mathrm dz
+   =\frac{e(\varepsilon/8)}{\sqrt T}
+       \int_{\mathbb R}\widehat b_v(\xi)e(-\varepsilon\xi^2/(2T))\,\mathrm d\xi .
+ \]
+ 将最右的指数换为 \(1\)，积分的改变量至多为
+ \(\pi T^{-1}\int_{\mathbb R}\xi^2|\widehat b_v(\xi)|\,\mathrm d\xi=O(T^{-1})\)。这里在 \(|\xi|\ge1\) 上分部积分四次，得到 \(|\widehat b_v(\xi)|\ll(1+|\xi|)^{-4}\)，常数与 \(v\) 无关。在 \(|\xi|\le1\) 上直接用 \(|\widehat b_v(\xi)|\le\int_{\mathbb R}|b_v(z)|\,\mathrm dz\ll1\)。剩下的积分由 Fourier 反演等于 \(b_v(0)=w(u_v)/\sqrt{|\phi''(u_v)|}\)。代回即得公式。
+\end{proof}
+
+\begin{proposition}\label{n2:prop:smooth-b-process}
+ 在\cref{n2:thm:stationary-phase-one}的条件下，取 \(X\ge1\)，令 \(Y=T/X\ge1\)，\(V=\phi'(J)\)，并对 \(v\in V\) 置
+ \[
+   \psi(v)=\phi(u_v)-vu_v,\qquad
+   W(v)=\frac{w(u_v)}{\sqrt{|\phi''(u_v)|}}.
+ \]
+ 将 \(W\) 在 \(V\) 外延拓为零，则
+ \begin{equation}\label{n2:eq:smooth-b-dual}
+ \sum_{n\in\mathbb Z}w(n/X)e(T\phi(n/X))
+  =\frac{X e(\varepsilon/8)}{\sqrt T}
+      \sum_{m\in YV\cap\mathbb Z} W(m/Y)e(T\psi(m/Y))
+      +O_{w,\phi,J,c}(T^{-1/2}).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 在式\eqref{n2:eq:osc-poisson}中，\(m/Y\in V\) 的整数有 \(O(1+Y)\) 个。逐项用式\eqref{n2:eq:stationary-one-leading}，合计误差为 \(O(X(1+Y)T^{-3/2})=O(T^{-1/2})\)。其余的 \(m/Y\) 与 \(\phi'(\operatorname{supp}w)\) 之间有固定正距离，因为支撑远离两端且 \(|\phi''|\ge c\)。用式\eqref{n2:eq:osc-nonstationary}取 \(A=2\)，并利用 \(\sum_{m\in\mathbb Z}(1+|m|/Y)^{-2}\ll1+Y\)，这一部分贡献 \(O(X(1+Y)T^{-2})=O(T^{-1})\)。两项相加得到结论。
+\end{proof}
+
+\begin{example}\label{n2:exm:one-stationary-frequency}
+ 令 \(J=[1,2]\)，\(T=X\)，取 \(w\in C_c^\infty((1,2))\) 使 \(w(3/2)=1\)。在 \(\phi(u)=u^2/2+u/2\) 的情形，导数的值域为 \([3/2,5/2]\)，其中只有一个整数 \(2\)。对应的驻点为 \(3/2\)，\(\phi(3/2)-2(3/2)=-9/8\)，二阶导数等于 \(1\)。因此
+ \[
+ \sum_{n\in\mathbb Z}w(n/X)e\bigl(n^2/(2X)+n/2\bigr)
+   =\sqrt X\,e(1/8-9X/8)+O_w(X^{-1/2}).
+ \]
+ 若去掉线性项 \(n/2\)，则 \(\phi'(u)=u\)，在 \(w\) 的支撑上离任何整数都有正距离。此时在式\eqref{n2:eq:osc-poisson}中对每一项使用式\eqref{n2:eq:osc-nonstationary}，原和对任意固定的 \(A\ge2\) 都是 \(O_{w,A}(X^{1-A})\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1801 行。
+\subsection{指数对的变换}
+\label{n2:subsec:1204:03}
+
+设指数和的求和区间包含在 \([X,2X]\) 中，相位的一阶导数大小约为 \(Y\)，其中 \(X,Y\ge1\)。我们要分别记录上界 \(Y^kX^\ell\) 对这两个参数的依赖。给定 \(\sigma>0\)，用 \(D(x)=Y(x/X)^{-\sigma}\) 近似 \(f'(x)\)。满足下述条件的数对 \((k,\ell)\) 称为\term[zhishudui]{指数对}[exponent pair]。首先要求 \(0\le k\le1/2\le\ell\le1\)。其次，对每个 \(\sigma>0\) 都须存在正整数 \(P\) 和 \(0<\eta<1/2\)，使下列估计成立。对任一区间 \(I\subset[X,2X]\) 和任一 \(f\in C^P(I,\mathbb R)\)，若
+\[
+ |f^{(j+1)}(x)-D^{(j)}(x)|\le\eta |D^{(j)}(x)|
+       \qquad(x\in I,\ 0\le j<P),
+\]
+则 \(\big|\sum_{n\in I\cap\mathbb Z} e(f(n))\big|\ll_{k,\ell,\sigma}Y^kX^\ell\)。下文在区间上使用导数检验时，若区间中至少有两个整数，可将区间限于首末两个整数之间的闭区间。至多一项时直接取模即可。相位换号时取复共轭即可。Trudgian 与 Yang 的导数模型以 \(YX^\sigma\) 为系数，见\cite[式~(1.1)--(1.2)]{Trudgian-Yang-Exponent-Pairs}。逐项取绝对值总给出 \((0,1)\)。
+
+\ProseParagraphBreak
+
+先看移位 \(h\) 所起的作用。写 \(g_h(x)=f(x+h)-f(x)\)，定义域取 \(I\cap(I-h)\)。它的导数为 \(\int_0^h f''(x+s)\,\mathrm ds\)。当 \(1\le h=o(X)\) 时，\(-g_h'\) 的模型是 \(\sigma(hY/X)(x/X)^{-\sigma-1}\)。更确切地，对每个满足 \(0\le j\le P-2\) 的整数 \(j\)，把 \(-f^{(j+2)}(x+s)\) 用 \(-D^{(j+1)}(x+s)\) 代替，再用 \(x\) 代替 \(x+s\)。前一步的相对误差至多为 \(\eta\)，后一步由幂函数的导数公式为 \(O_{j,\sigma}(h/X)\)；被积模型保持定号。故给定输入指数对 \((k,\ell)\) 在 \(\sigma+1\) 处的阶数与精度，只须对 \(f\) 多控制一阶导数、取足够小的 \(\eta\) 及 \(h/X\)，就满足输入所需的条件。
+
+\ProseParagraphBreak
+
+以下对 \(n\in I\cap(I-h)\cap\mathbb Z\) 求和。令 \(Z=hY/X\)。若 \(\sigma Z\ge1\)，将输入指数对用于 \(-g_h\) 再取共轭，得到 \(\sum e(g_h(n))\ll Z^kX^\ell\)。若 \(Z\) 足够小，则有 \(c_\sigma Z\le |g_h'|\le C_\sigma Z<1/2\)，其中 \(c_\sigma>0\)，且 \(g_h'\) 单调，这是因为 \(f'''\) 与 \(D''\) 保持同号；可先把要求的导数阶数增至至少三阶。由\cref{n2:lem:kusmin-landau}得和为 \(O_\sigma(1/Z)\)。在余下的中间范围，\(Z\asymp_\sigma1\)，且 \(|g_h''|\asymp_\sigma Z/X\)，由\cref{n2:thm:second-derivative-sum}得 \(O_\sigma(\sqrt X)\)，可并入 \(O_\sigma(Z^kX^\ell)\)。
+
+\ProseParagraphBreak
+
+记原和为 \(S\)。在整个 \([X,2X]\) 的整数段上把 \(I\) 外的项补为零，对\cref{n2:lem:vdc-shift-inequality}中的各个相关和使用刚才的估计。只要 \(2\le H=o(X)\)，便有
+\[
+ \begin{aligned}
+ |S|^2&\ll\frac{X^2}{H}+\frac XH\sum_{1\le h<H}
+ \left(\left(\frac{hY}{X}\right)^k X^\ell+\frac X{hY}\right)\\
+ &\ll
+   \frac{X^2}{H}
+   +Y^k X^{1-k+\ell}H^k
+   +\frac{X^2\log(2X)}{HY}.
+ \end{aligned}
+\]
+最后一项来自 \(\sum_{h<H}1/h\)。先设 \(Y\ge\log(2X)\)，则它可并入第一项。令
+\[
+ H_0=(X^{1+k-\ell}Y^{-k})^{1/(1+k)}.
+\]
+若 \(H_0\ge2\)，取 \(H=\lfloor H_0\rfloor\)，前两项同阶，故
+\[
+ |S|\ll X/\sqrt{H_0}=Y^{k/(2k+2)}X^{1/2+\ell/(2k+2)} .
+\]
+这里 \(H_0\le X^{1-\ell/(1+k)}=o(X)\)，故关于移位大小的要求得到了满足。若 \(H_0<2\)，目标界 \(X/\sqrt{H_0}\) 已能控制平凡界。在 \(1\le Y<\log(2X)\) 的范围，对 \(f\) 本身用二阶检验得 \(O_\sigma(\sqrt{XY})\)，因为 \(|f''|\asymp_\sigma Y/X\)。而 \(\sqrt{X\log(2X)}\ll X^{1/2+\ell/(2k+2)}\)。连同有界 \(X\) 的平凡估计，这就证明了下列 \(A\) 变换。与它配对的是对偶求和所得的 \(B\) 变换：
+\begin{equation}\label{n2:eq:exponent-pair-transforms}
+ A(k,\ell)=\left(\frac{k}{2k+2},\frac12+\frac{\ell}{2k+2}\right),
+ \qquad B(k,\ell)=\left(\ell-\frac12,k+\frac12\right).
+\end{equation}
+
+ 在平滑和中，\(B\) 的两个指数可直接由式\eqref{n2:eq:smooth-b-dual}读出。原和长约 \(X\)，斜率尺度为 \(Y\)。对偶和的变量 \(m\) 位于 \(YV\) 中，长度尺度变为 \(Y\)。因 \(\phi'(u_v)=v\)，对 \(\psi(v)=\phi(u_v)-vu_v\) 求导时，含 \(u_v'\) 的两项恰好抵消，得到 \(\psi'(v)=-u_v\)。所以对偶相位对 \(m\) 的导数为 \(-Xu_{m/Y}\)，斜率尺度变为 \(X\)（这里取 \(J=[1,2]\)）。
+
+ \ProseParagraphBreak
+
+ 若 \(\phi'(u)=u^{-\sigma}\)，则 \(YV=[2^{-\sigma}Y,Y]\)，\(-\psi'(v)=v^{-1/\sigma}\)。从右端起按 \(D\le m\le2D\) 分段，依次取 \(D=Y/2,Y/4,\ldots\)，最后一段截到左端点，分点只计一次。共有 \(O_\sigma(1)\) 段，且 \(D\asymp_\sigma Y\)。对偶相位取负后，导数为
+ \[
+   -\frac{\mathrm d}{\mathrm dm}\bigl(T\psi(m/Y)\bigr)
+    =X(D/Y)^{-1/\sigma}(m/D)^{-1/\sigma}.
+ \]
+ 新的斜率参数 \(X(D/Y)^{-1/\sigma}\) 至少为 \(1\)，并且与 \(X\) 同阶。若 \(D\ge1\)，指数对给出每段任一子区间上无权和的上界 \(O_\sigma(X^kY^\ell)\)。若 \(D<1\)，直接数项就够。对 \(W(m/Y)\) 部分求和只多出 \(\|W\|_\infty+\int_V|W'(v)|\,\mathrm dv\) 的因子，再乘上 \(X/\sqrt T=\sqrt{X/Y}\)，即得 \(O(Y^{\ell-1/2}X^{k+1/2})\)。同一推导适用于式\eqref{n2:eq:smooth-b-dual}中对偶相位满足这一输入界的情形。
+
+ \ProseParagraphBreak
+
+ 对于定义中允许的相位扰动与无权区间和，\(B\) 变换使用\cite[第~4~页，式~(1.10)]{Trudgian-Yang-Exponent-Pairs}的一般结论。平滑公式的误差常数依赖于振幅的导数，直接缩窄过渡带时，这些常数随之变化，不能单靠平滑公式去掉端点的过渡带。
+
+\begin{example}\label{n2:exm:exponent-pair-log-phase}
+ 由\cref{n2:thm:second-derivative-sum}，导数模型中的 \(|f''|\asymp_\sigma Y/X\) 给出 \(O_\sigma(\sqrt{YX}+\sqrt{X/Y}+1)=O_\sigma(\sqrt{YX})\)。因此 \(B(0,1)=(1/2,1/2)\) 对无权区间和也可直接证明。再用已经证明的 \(A\) 变换，得 \((1/6,2/3)\)。例如令 \(t\ge2\pi X,\ f(x)=(t/(2\pi))\log x\)，则 \(e(f(n))=n^{it}\)，且 \(Y=t/(2\pi X)\)、\(\sigma=1\)。在 \(Y=X\) 时（即 \(t=2\pi X^2\)），两组指数对分别给出 \(O(X)\) 和 \(O(X^{5/6})\)，这两个上界都适用于任一子区间，后者将 \(X\) 的指数从 \(1\) 降到了 \(5/6\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1802 行。
+\subsection{双曲线附近的加权格点计数}
+\label{n2:subsec:1204:04}
+
+在横坐标为正整数 \(n\) 的竖线上，格点到双曲线 \(mn=X^2\) 的最小竖直距离为 \(\lVert X^2/n\rVert\)，只取决于 \(X^2/n\) 的小数部分。给竖直距离较小的格点较大的权重，可以估计许多横坐标合在一起的贡献。
+
+\begin{proposition}\label{n2:prop:hyperbola-strip-sum}
+ 令 \(b(v)=\max(1-2|v|,0)\)。对正整数 \(X\)，有
+ \[
+ \sum_{X<n\le2X}\ \sum_{m\in\mathbb Z} b\!\left(m-\frac{X^2}{n}\right)
+     =\frac X2+O(\sqrt X),
+ \]
+ 隐常数是绝对常数。
+\end{proposition}
+\begin{proof}
+ 令 \(B(v)=\sum_{m\in\mathbb Z} b(v-m)\)。由于 \(b\) 是偶函数，命题中内和就是 \(B(X^2/n)\)。计算 \(B\) 的第 \(h\) 个 Fourier 系数时，令 \(u=v-m\)。因 \(h,m\) 都是整数，指数函数不因平移而变，各积分区间拼成实线，所得系数为 \(\widehat b(h)\)。设 \(j=\mathbf1_{[-1/4,1/4]}\)，两区间的交长给出 \(b=2(j*j)\)（这里是实线上的卷积）。于是 \(\widehat b(0)=1/2\)，且
+ \[
+  \widehat b(h)=2\left(\frac{\sin(\pi h/2)}{\pi h}\right)^2
+      \qquad(h\ne0).
+ \]
+ 系数绝对可和，所得 Fourier 级数与连续函数 \(B\) 有同样的系数，由\cref{n2:thm:lattice-poisson}证明中的三角多项式逼近，两者处处相等。将级数代入格点和，零频率贡献 \(X/2\)。对 \(h\ne0\)，相位 \(f_h(x)=hX^2/x\) 在 \(X\le x\le2X\) 上满足
+ \[
+   \frac{|h|}{4X}\le|f_h''(x)|=\frac{2|h|X^2}{x^3}\le\frac{2|h|}{X}.
+ \]
+ 故\cref{n2:thm:second-derivative-sum}将这段指数和估为 \(O(\sqrt{|h|X}+\sqrt{X/|h|}+1)\)。乘以 \(\widehat b(h)\) 后，对 \(h\ne0\) 的和由 \(\sqrt X\sum_{h\ge1}h^{-3/2}\) 的常数倍控制。负频率给出共轭项，结论随之成立。
+\end{proof}
+
+例如 \(X=4\) 时，\(16/n\) 在 \(n=5,6,7,8\) 处到最近整数的距离依次是 \(1/5,1/3,2/7,0\)。四条竖线上贡献的权重分别为 \(3/5,1/3,3/7,1\)，加起来是 \(248/105\)。一般情形中的 \(X/2\) 是每条竖线的常数 Fourier 项相加所得，其余频率度量曲线的高度接近整数所造成的偏差。

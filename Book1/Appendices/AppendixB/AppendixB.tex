@@ -1,0 +1,155 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：## 附录 B　有限域上的编码与组合设计
+% 纲要位置：数论计划纲要.md，第 1280 行。
+
+\chapter{有限域上的编码与组合设计}
+\label{n1:app:B}
+\BookChapterNumber{n1:app:B}
+
+\begin{chapterabstract}
+	给四个二元信息符号添上三位校验，就能在七个位置中找出一次翻转。对正维线性码，要算最小距离，只须找出校验矩阵最少有几列能构成线性相关组。把一个字的各个符号当作多项式的系数，\(n\) 位字的循环移位就相当于乘以 \(X\) 后模 \(X^n-1\) 取余。若把码字改为多项式在若干点的取值，则可以用多项式的根数来确定最小距离。七位码的七个校验列还可看成二阶射影平面的七个点。每条直线给出一个重量为三的码字，用有限域的迹就能求出直线上的三个点。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+		\item 从生成矩阵求校验矩阵，用列关系确定最小距离，并判断给定的错误位置能否区分。
+		\item 从生成多项式读出循环码的维数，由连续零点给出距离下界。
+		\item 对有错、有擦除的求值数据恢复消息，给出他人可以逐项核验的译码结果。
+		\item 用有限域的迹构造循环差集，检验一组候选设计参数，并由特征和计算平移的交点数。
+	\end{itemize}
+\end{learninggoals}
+
+要将四位二元消息编成七位字，使接收方能纠正一次翻转，三个校验位够不够？接收方至少要区分八种情形。七个位置各可能有一次翻转，此外还有无错的情形。三个二元校验恰有八种取值，怎样让它们分别指向这八种情形？
+
+\ProseParagraphBreak
+
+给七个位置分别配上 \(\mathbb F_2^3\) 中七个不同的非零列。规定一个字合法，当且仅当把其中符号为 \(1\) 的位置所配的列相加，得到零向量。若一位从 \(0\) 变成 \(1\)，列和就多出该列。若从 \(1\) 变成 \(0\)，则少去该列，在特征二下也是加上同一列。因此单次翻转所得的列和正好指出出错位置。若同时翻转两位，这两列的和必是另外五列中的一列。接收方若再翻转这一列对应的符号，得到的就是另一个合法字。一般地，两个不同的合法字至少有多少个位置不同？知道这个数，就能判断可以保证纠正几处错误。
+
+\ProseParagraphBreak
+
+固定 \(\mathbb F_8\) 在 \(\mathbb F_2\) 上的一组基，将七个非零列看作域中七个非零元的坐标列，再按 \(\mathbb F_8^\times\) 的一个生成元的幂排列各位置。每个位置循环移一格后，它对应的元素都乘以这个生成元，所以原来的列和若是零，移位后仍是零。另一个看法是把每一列当作 \(\mathbb F_2^3\) 中一条一维子空间的非零向量。三个不同的列若和为零，它们恰好是同一二维子空间中的三个非零向量，也就是射影平面里同一条线上的三个点。
+
+\ProseParagraphBreak
+
+\secref{n1:sec:B01}至\secref{n1:sec:B06}从校验出发计算码的距离并给出译码方法，\secref{n1:sec:B07}、\secref{n1:sec:B08}、\secref{n1:sec:B09}从点线关系出发研究差集与区组设计。所用的有限域结论见\cref{n1:thm:finite-field-subgroup-cyclic,n1:thm:finite-field-trace-norm,n1:lem:quadratic-gauss-resolvent}。
+
+\input{Appendices/AppendixB/SectionB01}
+\input{Appendices/AppendixB/SectionB02}
+\input{Appendices/AppendixB/SectionB03}
+\input{Appendices/AppendixB/SectionB04}
+\input{Appendices/AppendixB/SectionB05}
+\input{Appendices/AppendixB/SectionB06}
+\input{Appendices/AppendixB/SectionB07}
+\input{Appendices/AppendixB/SectionB08}
+\input{Appendices/AppendixB/SectionB09}
+
+\begin{chaptersummary}
+	发送方用生成矩阵把四位消息编成七位码字，接收方用校验矩阵算出接收字的伴随式。在二元码中，伴随式等于所有翻转位置的校验列之和。七位码的七列各不相同且非零，恰好区分无错和七种单错。取 \(\alpha\in\mathbb F_8\) 满足 \(\alpha^3=\alpha+1\)。把这些列按 \(1,\alpha,\ldots,\alpha^6\) 的次序排列，再把各位符号看成多项式的系数，校验条件就成为 \(c(\alpha)=0\)。于是 \(\alpha\) 的最小多项式生成这个循环码。
+
+	\ProseParagraphBreak
+
+	设 \(1\le k\le n\le q\)。对 \(\mathbb F_q\) 上次数小于 \(k\) 的多项式，在 \(n\) 个不同点求值所得的码具有距离 \(d=n-k+1\)。已知有 \(s\) 个位置被擦除，其余位置至多出 \(t\) 个错误，只要 \(2t+s<d\)，在未擦除位置与接收字相差不超过 \(t\) 处的码字至多有一个。把定位多项式及它与消息多项式的乘积同时当作未知量，求解线性方程后作多项式除法，就能恢复消息。验算时只须检查次数，在未擦除处求值并数出分歧位置。
+
+	\ProseParagraphBreak
+
+	\(\mathbb F_{q^3}\) 中对 \(\mathbb F_q\) 的迹为零的元素构成一个平面，平面上的一维子空间给出参数为 \((q^2+q+1,q+1,1)\) 的循环差集。若想构造六阶射影平面，点线数虽满足计数恒等式，关联矩阵模 \(3\) 的性质却排除了这种可能。对有限交换群中的 \(k\) 元子集，若 \(k(k-1)=\lambda(v-1)\)，其中 \(v\ge2\) 为群的阶，那么每种非零差恰出现 \(\lambda\) 次，当且仅当每个非平凡特征在子集上的和的模平方都是 \(k-\lambda\)。将这一判据用于模 \(11\) 的非零平方元，再取各平移的示性向量，就得到了十一个两两相距六的二元字。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n1:ex:appB-shortened-seven}
+	沿用\eqref{n1:eq:appB-seven-check}的列号 \(0,\ldots,6\)。在七位二元码中只保留末位为零的码字，再删去末位。求所得码的维数与最小距离，并给出一个与所有新码字的距离都大于 \(1\) 的六位字。
+\end{exercise}
+\begin{solution}
+	把末位固定为零后，原校验等式中的第 \(6\) 列就不再参与。删去它得到新校验矩阵，列 \(0,1,2\) 仍是一组基，所以矩阵的秩为 \(3\)，新码的维数为 \(6-3=3\)。保留的列非零且两两不同，故任意两列都线性无关。沿用\cref{n1:exm:appB-seven-cyclic}的记号，列 \(0,1,3\) 对应 \(1,\alpha,\alpha^3\)，其和为零，所以最小距离为 \(3\)。若一个字的伴随式等于被删去的那一列，翻转任意一位都不能使它成为码字。被删去的列对应 \(\alpha^6\)。由于 \(1+\alpha^2=\alpha^6\)，只在 \(0,2\) 两处取 \(1\) 即可。这个字本身不是码字，改变保留下来的任意一位也不能令伴随式变零，但它与零字相距二。因此到新码的最短距离恰为二。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-extended-seven}
+	给原七位二元码的每个字 \(c\) 加上第八位 \(\sum_{j=0}^6c_j\)。求八位码的维数、最小距离以及每个重量上的码字数。
+\end{exercise}
+\begin{solution}
+	添加一位是单射线性映射，故维数仍为 \(4\)。由\cref{n1:exm:appendix-seven-plane}，原码有七个重量三的字。全 \(1\) 字也在原码中，因为 \(\sum_{j=0}^6\alpha^j=(\alpha^7-1)/(\alpha-1)=0\)。把它加到七个重量三的字上，得到各自的补字，均重四。再计入零字与全 \(1\) 字，总数为 \(1+7+7+1=16\)，已经取尽。新增的校验位把奇重量加一，偶重量保持原值，所以八位码有一个重量零的字、十四个重量四的字及一个重量八的字，最小距离为 \(4\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-repeated-six}
+	在 \(\mathbb F_2[X]/(X^6-1)\) 中取 \(g=(X+1)^2(X^2+X+1)\)。求理想 \((g)\) 对应的循环码的维数和最小距离。这个例子中，只检验在 \(g\) 的各个不同根处是否为零，能否判断一个字属于该码？
+\end{exercise}
+\begin{solution}
+	因 \(X^6-1=(X+1)^2(X^2+X+1)^2\)，且 \(\deg g=4\)，码的维数为 \(2\)。展开 \(g=1+X+X^3+X^4\)，三个非零字 \(g,Xg,(1+X)g\) 的支撑依次为 \(\{0,1,3,4\},\{1,2,4,5\},\{0,2,3,5\}\)，重量都是四，故最小距离为四。另一方面，\(X^3+1=(X+1)(X^2+X+1)\) 在 \(g\) 的所有根处取零，却只含一次因子 \(X+1\)，故不被 \(g\) 整除。由于 \(g\mid X^6-1\)，同一剩余类的其他代表与 \(X^3+1\) 相差 \(X^6-1\) 的倍数，也都不能被 \(g\) 整除。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-fifteen-roots}
+	设 \(\beta\) 是 \(\mathbb F_{16}^\times\) 的生成元。在二元长度 \(15\) 的循环码中，以 \(\beta\) 和 \(\beta^3\) 在 \(\mathbb F_2\) 上的最小多项式之积为生成多项式。求码的维数，并证明最小距离恰为 \(5\)。
+\end{exercise}
+\begin{solution}
+	平方自同构将 \(\beta^j\) 送到 \(\beta^{2j}\)。分别从指数 \(1,3\) 出发，模 \(15\) 反复加倍，得到两个不交的轨道 \(\{1,2,4,8\}\) 和 \(\{3,6,12,9\}\)，故两个最小多项式都为四次。它们互异且都整除 \(X^{15}-1\)，后者无重根，因而其积也是因子。码的维数为 \(15-8=7\)。根中含连续四个幂 \(\beta,\beta^2,\beta^3,\beta^4\)，故\cref{n1:prop:appB-consecutive-zeros}给出 \(d\ge5\)。另一方面，字 \(c=1+X^3+X^6+X^9+X^{12}\) 在 \(X=\beta,\beta^3\) 处都为零，因为 \(\beta^3,\beta^9\) 都有阶 \(5\)，其前五个幂从指数 \(0\) 起求和为零。于是两个最小多项式都整除 \(c\)，而 \(c\) 的重量是 \(5\)，故下界取到。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-checks-for-erasures}
+	在线性码 \(C=\{c:Hc^{\mathsf T}=0\}\) 中，已知恰好 \(S\) 中的坐标被擦除，其余坐标正确。证明对每个码字都能唯一恢复的充要条件是 \(H\) 在 \(S\) 上的列线性无关。在七位二元码中比较 \(S=\{0,1,2\}\) 与 \(S=\{1,2,4\}\)。
+\end{exercise}
+\begin{solution}
+	记 \(H_S\) 为 \(H\) 中列号属于 \(S\) 的各列依次组成的矩阵，\(H_{S^c}\) 的含义类似。将擦除和未擦除的符号分别按原次序排成列向量 \(u,v\)。待解方程是 \(H_Su=-H_{S^c}v\)，原来发送的码字保证有解。解的差遍历 \(\ker H_S\)，所以能唯一恢复恰好等价于所列条件。第一组列对应 \(1,\alpha,\alpha^2\)，是基，故三个擦除都可恢复。第二组列对应 \(\alpha,\alpha^2,\alpha^4\)，三者之和为零；若已知坐标全零，零字和仅在这三个位置为 \(1\) 的字便无法区分。最小距离保证任意两处擦除均可恢复；具体三处能否恢复还取决于它们的位置。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-five-interpolate}
+	在 \(\mathbb F_5\) 上对次数小于 \(3\) 的多项式按 \(0,1,2,3,4\) 求值。证明每个码字 \(c\) 满足 \(\sum_{i=0}^4c_i=\sum_{i=0}^4 i c_i=0\)，并据此补全接收字 \((3,*,1,*,2)\)。
+\end{exercise}
+\begin{solution}
+	常值函数 \(1\) 在五个点上的和为零。对 \(1\le j\le3\)，取 \(\mathbb F_5^\times\) 的生成元 \(g\)。按 \(1,g,g^2,g^3\) 排列非零求值点，因 \(g^j\ne1\)，由等比数列求和得 \(\sum_{i\in\mathbb F_5}i^j=0\)。将此分别用于 \(f\) 和 \(Xf\) 的各项，就得到两个校验等式。令 \(c_1=u,c_3=v\)，它们给出 \(u+v=4,\ u+3v=0\)，故 \(v=3,u=1\)。恢复的码字为 \((3,1,1,3,2)\)。若还要求出消息多项式，写 \(f=3+aX+bX^2\)。由 \(f(1)=f(2)=1\) 得 \(a+b=3,\ 2a+4b=3\)，故 \(a=2,b=1\)。将 \(f=X^2+2X+3\) 在这五点求值即得该字；次数界和三个互异的已知点保证 \(f\) 唯一。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-reject-word}
+	在 \(\mathbb F_5\) 上，令 \(C\) 为所有次数至多为一的多项式（包括零多项式）在 \(0,1,2,3\) 四点的求值码。对接收字 \((0,0,1,1)\)，按\cref{n1:alg:appendix-evaluation-decoding}尝试纠正一错，指出算法在哪一步能判定半径一内没有码字。
+\end{exercise}
+\begin{solution}
+	因为只尝试纠正一处错误，先设 \(E=X+u\)，而 \(P\) 的次数小于三。前两个接收值为零，故 \(P\) 在 \(0,1\) 都为零，可写成 \(bX(X-1)\)，包括 \(b=0\) 的情形。后两个接收值都为 \(1\)，在 \(X=2,3\) 处分别给出 \(2b=2+u\) 与 \(b=3+u\)。相减得到 \(b=-1=4\)，代回得 \(u=1\)。若 \(P\) 能被 \(E=X+1\) 整除，代入 \(-1\) 应得零，实际为 \(P(-1)=8\equiv3\pmod5\)。因此算法在除法检验处判定半径一内没有码字。也可直接证明这一点：与四个接收值中的三个吻合时，必在两个不同点取同一个值，故次数至多为一的多项式只能是常数。但这三个值中同时有 \(0\) 和 \(1\)，常数多项式也无法做到。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-trace-thirteen}
+	在 \(\mathbb F_3\) 上取 \(h=X^3-X-1\)，令 \(\beta\) 为它的一个根。用 \(\mathbb F_{27}\) 到 \(\mathbb F_3\) 的迹说明 \(\{0,1,3,9\}\) 是 \(\mathbb Z/13\mathbb Z\) 中的一个差集。
+\end{exercise}
+\begin{solution}
+	对 \(a\in\mathbb F_3\) 有 \(a^3=a\)，故 \(h\) 无根。它是三次多项式，所以不可约，给出域 \(\mathbb F_{27}=\mathbb F_3(\beta)\)。商群 \(\mathbb F_{27}^\times/\mathbb F_3^\times\) 的阶为 \(13\)，而 \(\beta\notin\mathbb F_3^\times\)，故 \(\beta\) 的类生成此商群，可用其幂给射影点编号。因为特征为 \(3\)，\(\operatorname{Tr}(1)=0\)。又因 \(h\) 的二次项系数为零，\(\operatorname{Tr}(\beta)=0\)，取三次幂便得到 \(\operatorname{Tr}(\beta^3)=\operatorname{Tr}(\beta^9)=0\)。四个指数模 \(13\) 两两不同，且迹零平面上只有 \(3+1=4\) 个射影点。由\cref{n1:thm:appendix-cyclic-plane}证明中的平移与直线相交的论证，所列集合是 \((13,4,1)\) 差集。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-dual-blocks}
+	设 \(A\) 是 \((v,k,\lambda)\) 对称区组设计的关联矩阵。证明任意两个不同区组相交于 \(\lambda\) 个点。把各区组写成二元示性向量，任意两个不同区组的示性向量相距多少？
+\end{exercise}
+\begin{solution}
+	每行、每列之和均为 \(k\)，故 \(AJ_v=J_vA=kJ_v\)。由\eqref{n1:eq:appendix-design-gram}和 \(k>\lambda\)，\(A\) 在 \(\mathbb Q\) 上可逆。于是
+	\[
+		A^{\mathsf T}A=A^{-1}(AA^{\mathsf T})A
+		=(k-\lambda)I_v+\lambda J_v .
+	\]
+	左端的非对角元是两个不同区组的交点数，故为 \(\lambda\)。每个示性向量重 \(k\)，两个区组各自有 \(k-\lambda\) 个点不属于另一个，因此示性向量之间的距离恒为 \(2(k-\lambda)\)。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-difference-complement}
+	设 \(D\) 是有限交换群 \(G\) 中的 \((v,k,\lambda)\) 差集，其中 \(v\ge2\)。求其补集 \(E=G\setminus D\) 的参数，并用特征和解释为什么 \(D,E\) 对应同一个 \(k-\lambda\) 值。
+\end{exercise}
+\begin{solution}
+	对任意 \(h\ne0\)，有 \(E\cap(E+h)=G\setminus(D\cup(D+h))\)，故交集大小为 \(v-2k+\lambda\)。因此补集的参数为 \((v,v-k,v-2k+\lambda)\)，后两数之差仍为 \(k-\lambda\)。在非平凡特征 \(\psi\) 处，全群上的和为零，所以 \(\sum_{x\in E}\psi(x)=-\sum_{x\in D}\psi(x)\)。两边有相同的模长，恰好解释了判据中的这个数值。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-squares-one-mod-four}
+	设 \(q\equiv1\pmod4\) 为奇素数幂，\(D\) 是 \(\mathbb F_q\) 的非零平方元集合，\(\eta\) 是二次特征，约定 \(\eta(0)=0\)。求非零 \(a\) 的有序差表示数 \(|D\cap(D+a)|\)，说明\cref{n1:thm:appB-squares-design}中的同余条件有何作用。
+\end{exercise}
+\begin{solution}
+	先求 \(S=\sum_z\eta(z(z-1))\)。对每个 \(z\)，方程 \(u^2=z(z-1)\) 有 \(1+\eta(z(z-1))\) 个解 \(u\)，因为右端为零、非零平方元、非平方元时，解数依次为 \(1,2,0\)。所以共有 \(q+S\) 组解。将它改写为 \((2z-1-2u)(2z-1+2u)=1\)，每取一个非零元作第一因子，第二因子就是它的逆；因 \(2\) 可逆，两个因子唯一决定 \(z,u\)。故有 \(q-1\) 组解，即 \(S=-1\)。对任意 \(a\ne0\)，以 \(x=az\) 换元可知 \(\sum_x\eta(x)\eta(x-a)=-1\)。
+
+	计算交点时须排除 \(x=0,a\)。其余各 \(x\) 的贡献为 \((1+\eta(x))(1+\eta(x-a))/4\)。先在全域求分子之和，\(\sum_x\eta(x)=\sum_x\eta(x-a)=0\)，乘积项之和为 \(-1\)，得到 \(q-1\)。再减去 \(x=0,a\) 对分子的贡献 \(1+\eta(-a)\) 和 \(1+\eta(a)\)。这里 \(\eta(-1)=1\)，所以
+	\[
+		|D\cap(D+a)|=\frac{q-3-2\eta(a)}4 .
+	\]
+	平方与非平方的 \(a\) 各有出现，两种计数相差 \(1\)。当 \(q\equiv3\pmod4\) 时，恰是 \(\eta(-a)+\eta(a)=0\) 消除了这一差别。
+\end{solution}
+
+\begin{exercise}\label{n1:ex:appB-orthogonal-signs}
+	从\cref{n1:exm:appB-eleven-translates}中的十一个区组出发，构造一个 \(12\) 阶、元素全为 \(\pm1\) 的实矩阵 \(M\)，使 \(MM^{\mathsf T}=12I_{12}\)。求 \(|\det M|\)，并由这个矩阵构造一个长度 \(12\)、含 \(24\) 个字、最小距离为 \(6\) 的二元码。
+\end{exercise}
+\begin{solution}
+	把每个区组写成十一维行向量，区组内取 \(1\)，其余取 \(-1\)。每行有五个 \(1\)，坐标和为 \(-1\)。任意两行对应的区组恰有两个公共点，两行恰在六处取值不同，故内积为 \(11-2\cdot6=-1\)。在每行前面添上一项 \(1\)，再添一行全 \(1\) 的十二维行向量，就得到 \(M\)。相异各行的内积为零，每行的长度平方为 \(12\)，故 \(MM^{\mathsf T}=12I_{12}\)，取行列式得 \(|\det M|=12^6\)。
+
+	取十二行及它们各自的负向量，将 \(1,-1\) 分别换成二元符号 \(0,1\)。一行与它的负向量给出的两个字在全部十二处不同；来自不同行的两个向量无论怎样取符号都正交，在恰好六处不同。因此这二十四个字互不相同，最小距离为六。
+\end{solution}

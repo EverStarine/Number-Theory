@@ -1,0 +1,60 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1299 行。
+
+\section{温和分歧情形的 Hilbert 符号}
+\label{n1:sec:C05}
+
+\hyperref[n1:sec:C04]{上一节}的局部符号能区别两个赋值相同却相差一个主单位的输入。对于 \(m\) 次 Hilbert 符号，若剩余特征不整除 \(m\)，这些主单位还会影响结果吗？
+
+\ProseParagraphBreak
+
+若剩余特征不整除 \(m\)，对任一主单位 \(u\)，多项式 \(X^m-u\) 约化后在 \(1\) 处有单根，故由 Hensel 引理可在局部域中开出 \(u\) 的 \(m\) 次根。于是把 Hilbert 符号的任一变元乘以主单位都不改变结果。下面用两个元素的赋值与单位部分的剩余类，算出配对的具体值。
+
+\ProseParagraphBreak
+
+沿用\cref{n1:def:local-hilbert-symbol}的次序。设 \(K\) 为非 Archimedes 局部域，剩余域 \(k\) 有 \(q\) 个元素，整数 \(m\ge2\) 与 \(q\) 互素，且 \(\mu_m\subset K\)。对 \(a,b\in K^\times\)，取 \(\alpha^m=a\)，令 \(E=K(\alpha)\)，则
+\[
+	(a,b)_{K,m}=\frac{\operatorname{rec}_{E/K}(b)(\alpha)}{\alpha}.
+\]
+Hensel 引理使约化 \(\mu_m(K)\to\mu_m(k)\) 成为同构。特别地 \(m\mid q-1\)。记 \(h=(q-1)/m\)，以 \([\eta]\) 表示 \(\eta\in\mu_m(k)\) 在 \(\mu_m(K)\) 中的唯一提升。
+
+\begin{theorem}\label{n1:thm:appC-tame-hilbert}
+	设 \(K\) 为非 Archimedes 局部域，其剩余域 \(k\) 有 \(q\) 个元素。设 \(m\ge2\) 与 \(q\) 互素，且 \(\mu_m\subset K\)。取统一化元 \(\pi\)，使 \(v_K(\pi)=1\)，取单位 \(g\) 使 \(\bar g\) 生成 \(k^\times\)。置 \(\zeta=[\bar g^{\,h}]\)，其中 \(h=(q-1)/m\)。每个 \(K^\times/K^{\times m}\) 中的类唯一写为 \(g^i\pi^r\) 的类，其中 \(i,r\in\mathbb Z/m\mathbb Z\)。取 \(\epsilon=(q-1)/2\bmod m\)（\(q\) 为奇数），而在 \(q\) 为偶数时取 \(\epsilon=0\)。若 \(a,b\) 的坐标分别为 \((i,r),(j,s)\)，则在算术 Frobenius 的约定下，
+	\begin{equation}\label{n1:eq:appC-tame-coordinates}
+		(a,b)_{K,m}=\zeta^{\,is-jr+\epsilon rs}.
+	\end{equation}
+	特别地，\(b\) 是 \(K(\sqrt[m]{a})/K\) 的范数，当且仅当 \(is-jr+\epsilon rs\equiv0\pmod m\)。
+\end{theorem}
+\begin{proof}
+	记 \(\mathfrak p_K\) 为赋值环 \(\mathcal O_K\) 的极大理想。对 \(w\in1+\mathfrak p_K\)，多项式 \(X^m-w\) 模 \(\mathfrak p_K\) 在 \(1\) 处有单根，故 \(w\) 是一个主单位的 \(m\) 次幂。因此单位群模 \(m\) 次幂由 \(k^\times/k^{\times m}\) 给出，是 \(g\) 的类生成的 \(m\) 阶循环群。赋值模 \(m\) 给出另一坐标，于是得到所述唯一性。
+
+	先取一个单位 \(u\)。方程 \(X^m=\bar u\) 在 \(k\) 的某个有限扩张中有单根，将根提升到相应的无分歧扩张，便得到 \(\alpha^m=u\)。任意单位在此域的互反像均为恒等，而 \(\pi\) 在剩余域上按 \(q\) 次幂作用，故
+	\[
+		(u,v)_{K,m}=1\quad(v\text{ 为单位}),\qquad
+		\overline{(u,\pi)_{K,m}}=\bar\alpha^{q-1}=\bar u^{\,h}.
+	\]
+	换位公式给出 \((\pi,v)_{K,m}=(v,\pi)_{K,m}^{-1}\)。再取 \(\beta^m=\pi\)，由 Eisenstein 判别法，\([K(\beta):K]=m\)。把 \(T^m-\pi=\prod_\sigma(T-\sigma(\beta))\) 在 \(T=0\) 求值，得到 \(N_{K(\beta)/K}(-\beta)=-\pi\)。由范数核及双乘法性，\((\pi,-\pi)_{K,m}=1\)，从而 \((\pi,\pi)_{K,m}=(-1,\pi)_{K,m}\)。
+
+	现在取实际赋值 \(r=v_K(a),\ s=v_K(b)\)，写 \(a=\pi^ru,\ b=\pi^sv\)，其中 \(u,v\) 都是单位。将上述四个符号按双乘法性合并，就得到\cref{n1:prop:tame-hilbert-residue}的剩余域公式
+	\begin{equation}\label{n1:eq:appC-tame-residue}
+		(a,b)_{K,m}=
+		\left[\left((-1)^{rs}\frac{\bar u^{\,s}}{\bar v^{\,r}}\right)^h\right].
+	\end{equation}
+	当 \(q\) 为奇数时，\(-1=\bar g^{(q-1)/2}\)。当 \(q\) 为偶数时，\(-1=1\) 于 \(k\)。把 \(\bar u,\bar v\) 的类分别写成 \(\bar g^i,\bar g^j\) 的类，单位部分给出指数 \(is-jr\)，符号 \((-1)^{rs}\) 另给出 \(\epsilon rs\)。两项相加便得\eqref{n1:eq:appC-tame-coordinates}。因 \(\zeta\) 的阶为 \(m\)，指数模 \(m\) 为零恰好等价于符号为 \(1\)，范数判别随之由\cref{n1:thm:local-hilbert-norm-pairing}得出。
+\end{proof}
+
+这两个公式也可分别用来核对参数和符号的方向。改用 \(\pi'=w\pi\)（\(w\) 为单位）时，新的单位部分为 \(u'=uw^{-r}\)、\(v'=vw^{-s}\)，式\eqref{n1:eq:appC-tame-residue}中的两个 \(w\) 因子抵消。若改用将每个互反像取逆的约定，无分歧商上的 Frobenius 也改为几何 Frobenius，这时所得符号是\eqref{n1:eq:appC-tame-coordinates}的逆。
+
+\begin{example}\label{n1:exm:appC-quartic-five}
+	取 \(K=\mathbb Q_5,\ m=4,\ \pi=5,\ g=2\)。此时 \(h=1,\ \epsilon=2\)，记 \(\iota\) 为约化到 \(2\in\mathbb F_5\) 的四次单位根，于是 \(\iota^2=-1\)。将两个生成元逐对代入，得到
+	\[
+		(2,5)_{K,4}=\iota,\qquad
+		(5,2)_{K,4}=\iota^{-1},\qquad
+		(5,5)_{K,4}=-1 .
+	\]
+	现在取 \(a=10\)，其坐标为 \((1,1)\)。对 \(b=5^s v\)（\(v\) 为单位），从 \(\bar v=2^j\) 于 \(\mathbb F_5^\times\) 读出 \(j\bmod4\)，符号即为 \(\iota^{\,3s-j}\)。对 \(b=5\) 有 \(s=1,j=0\)，符号为 \(\iota^3\)。对 \(b=5/2\) 仍有 \(s=1\)，但单位部分模 \(5\) 等于 \(3=2^3\bmod5\)，故可取 \(j=3\)。此时符号为 \(1\)，所以 \(5/2\) 是 \(K(\sqrt[4]{10})/K\) 的范数。
+
+	也可直接给出取此范数的元素。设 \(\alpha^4=10\)。因 \(X^4-10\) 在 \(5\) 处满足 Eisenstein 判别法，\(K(\alpha)/K\) 的次数为 \(4\)，从而 \(N(-\alpha)=-10\)。因 \(-1/4\equiv1\pmod5\)，Hensel 引理给出 \(w\in K\) 满足 \(w^4=-1/4\)，遂有 \(N(-w\alpha)=5/2\)。
+\end{example}
+
+当剩余特征整除 \(m\) 时，主单位可能已在配对中出现。例如在 \(\mathbb Q_2\) 取 \(m=2\)，单位 \(1\) 和 \(5\) 约化相同，但 \((2,1)_{\mathbb Q_2,2}=1\)，而\cref{n1:exm:dyadic-hilbert-pairing}给出 \((2,5)_{\mathbb Q_2,2}=-1\)。这里根式域 \(\mathbb Q_2(\sqrt2)\) 是野分歧扩张。等特征 \(p\) 的循环 \(p\) 次扩张也能区分主单位，其平移量可用\eqref{n1:eq:appC-schmid}计算。

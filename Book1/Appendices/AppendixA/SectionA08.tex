@@ -1,0 +1,47 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1277 行。
+
+\section{数论术语中英对照}
+\label{n1:sec:A08}
+
+有些英文术语在同一句中就会用到两个意思。要选译名，先要看它修饰的是数、环、理想，还是某个类。
+
+\ProseParagraphBreak
+
+读到 \textit{an ideal class of order two in a quadratic order}，两个 \textit{order} 要译成不同的词。前一个回答理想类自乘多少次才回到单位元，后一个指定理想所在的环。这个短语说的是“一个二次序中的二阶理想类”，\cref{n1:exm:appendix-order-three-ideal}给出了这样的类。\cref{n1:tab:appendix-terms}把本卷中若干用法相近的词放在一起，末栏列出识别它们的数学条件。
+
+\ProseParagraphBreak
+
+例如，\(3\) 在 \(\mathbb Q(i)\) 中是惰性的，因为 \(X^2+1\) 在 \(\mathbb F_3\) 上无根，故 \(\mathbb Z[i]/3\mathbb Z[i]\) 是九元域。唯一在 \(3\) 上方的素理想由整个 Galois 群保持。复共轭在剩余域中把 \(i\bmod 3\) 送到 \(-i\bmod 3\)，两者不同，故惯性群只有单位元。英文的 \textit{inert} 说明非零素理想扩张后仍为素理想，\textit{inertia group} 则要求计算剩余域作用的核；相应的定义分别见\secref{n1:sec:0505}和\secref{n1:sec:0506}。
+
+\begin{table}[H]
+	\centering
+	\caption{数论术语及其使用条件}\label{n1:tab:appendix-terms}
+	\small
+	\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}
+		>{\raggedright\arraybackslash}p{.32\linewidth}
+		>{\raggedright\arraybackslash}p{\dimexpr.45\linewidth-4\tabcolsep\relax}@{}}
+	\toprule
+	本书主称 & 英文 & 对象或条件\\
+	\midrule
+	元素的阶 & order of an element & 使 \(g^m=1\) 的最小正整数（存在时）\\
+	序 & order & 数域中含 \(1\) 的子环，作为 \(\mathbb Z\)-模自由且秩等于域的次数\\
+	最大序 & maximal order & 数域 \(K\) 的整数环 \(\mathcal O_K\)\\
+	原根 & primitive root & 模 \(m\) 的单位群的生成元\\
+	本原单位根 & primitive root of unity & 乘法阶恰为 \(n\) 的 \(n\) 次单位根\\
+	真理想 & proper ideal & 满足 \(I\subsetneq R\) 的 \(R\)-理想 \(I\)\\
+	适当理想 & proper ideal & 二次序 \(R\) 的非零分式理想，乘子环等于 \(R\)\\
+	理想类群 & ideal class group & 整数环的非零分式理想群模主分式理想群\\
+	窄理想类群 & narrow ideal class group & 只模去有全正生成元的主分式理想\\
+	惰性素理想 & inert prime ideal & 扩张到上方整数环后仍为素理想的非零素理想\\
+	惯性群 & inertia group & 分解群中在剩余域上作用平凡的元素\\
+	序的导子 & conductor of an order & 含于该序的最大 \(\mathcal O_K\)-理想\\
+	射线类特征的导子 & conductor of a ray class character & 使特征经相应射线类群分解的最小模\\
+	同源 & isogeny & 如椭圆曲线之间满射且核有限的代数群同态\\
+	域范数 & field norm & 有限扩张 \(L/K\) 中乘以给定元素的 \(K\)-线性映射的行列式\\
+	理想绝对范数 & absolute ideal norm & 整数环模非零整理想所得商环的基数\\
+	对偶格 & dual lattice & 与原格中每个元素的配对值都为整数的向量所成的格\\
+	对偶同源 & dual isogeny & 与原同源 \(\phi\) 按两个次序复合都给出 \([\deg\phi]\)\\
+	\bottomrule
+	\end{tabular}
+\end{table}

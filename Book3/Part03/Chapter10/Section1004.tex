@@ -1,0 +1,186 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 10.4 曲线族的对偶化层
+% 纲要位置：数论计划纲要.md，第 3239 行。
+
+\section{曲线族的对偶化层}
+\label{n3:sec:1004}
+
+\chapref{n3:ch:04}用留数检验一组主部是否来自同一个有理函数。将主部空间模去有理函数能实现的主部，得到的商正是一阶上同调。对完美域上的光滑射影几何整曲线，若不另加除子条件，这个商通过留数与全局正则微分的空间配对。指定除子的情形也有同样的配对，微分在各点须满足与除子对应的阶数条件。
+
+\ProseParagraphBreak
+
+若曲线族的特殊纤维出现结点，要用哪一种微分恢复配对？先看局部方程 \(xy=t\)，取 \(t=0\) 后两支交于原点。相对微分层在这个点需要两个生成元。下面构造一条线丛，其截面在结点的两支上允许简单极点，但两处留数相加须为零。
+
+% 纲要位置：数论计划纲要.md，第 3241 行。
+% 纲要条目：代数主部证明的层论重释
+\subsection{主部与一阶上同调}
+\label{n3:subsec:1004:01}
+
+设 \(C\) 是完美域 \(k\) 上的光滑射影几何整曲线，\(F=k(C)\)，\(D=\sum_P n_P P\) 是一个除子。对非空开集 \(U\)，层 \(\mathcal O_C(D)\) 的截面是零和所有满足 \(\operatorname{ord}_P(f)\ge -n_P\) 的非零有理函数 \(f\)，其中 \(P\) 遍历 \(U\) 中的闭点。在空集上取零模。它在 \(P\) 处的茎为 \(u_P^{-n_P}\mathcal O_{C,P}\)，其中 \(u_P\) 是局部参数。在 \(P\) 的一个邻域内可用 \(u_P^{-n_P}\) 作基，故它是线丛。
+
+\begin{proposition}\label{n3:prop:principal-parts-cohomology}
+  在以上条件下，\(H^0(C,\mathcal O_C(D))=L(D)\)，而 \(H^1(C,\mathcal O_C(D))\) 自然同构于\secref{n3:sec:0406}的主部商空间 \(B(D)\)。与 \(H^1(C,\mathcal O_C(D))\) 对偶的空间是 \(H^0(C,\Omega^1_{C/k}\otimes\mathcal O_C(-D))\)。
+\end{proposition}
+\begin{proof}
+  记 \(\mathcal K\) 为有理函数层，非空开集上的截面均为 \(F\)。对闭点 \(P\)，置 \(Q_P=F/u_P^{-n_P}\mathcal O_{C,P}\)，记 \(\mathcal Q_P\) 为支撑在 \(P\) 的模层。若 \(P\in U\)，则 \(\mathcal Q_P(U)=Q_P\)，标量作用经 \(\mathcal O_C(U)\to\mathcal O_{C,P}\) 给出。若 \(P\notin U\)，则 \(\mathcal Q_P(U)=0\)。在含 \(P\) 的开集之间，限制映射是恒等映射。将函数送到各点的商类，就得到正合列
+  \[
+    0\longrightarrow\mathcal O_C(D)\longrightarrow\mathcal K
+       \longrightarrow \bigoplus_P \mathcal Q_P\longrightarrow0 .
+  \]
+  每个函数只有有限个极点，\(D\) 也只有有限个非零系数，故一个函数只给出有限多个非零商类。另一方面，曲线是 Noether 概形，每个开集都拟紧，直和层的截面局部只有有限个非零分量。取有限子覆盖可知，在整个开集上也只有有限个非零分量。正合性可以逐茎检验。在闭点处，最右一项的茎就是 \(Q_P\)，因为有限支撑的其余分量可在较小邻域中删去。在泛点处，这一项的茎为零。
+
+  后两层的限制映射都是满射。有理函数可取同一个代表，各点的数据则可向较大的开集补零。这两层都是松层，由\cref{n3:lem:flasque-acyclic}，可以直接用这两层计算上同调。取整体截面后，核便是 \(L(D)\)，余核是 \((\bigoplus_P Q_P)/\operatorname{im} F\)。\chapref{n3:ch:04}是在完备局部域中取主部，两种写法给出同一个商：对每个 \(m\ge1\)，局部环和它的完备化模 \(u_P^m\) 后相同。给定完备局部域中的一个代表元，取整数 \(h>n_P\) 充分大，使它乘以 \(u_P^h\) 后落入完备局部环。模 \(u_P^{h-n_P}\) 取一个原局部环中的代表，再除以 \(u_P^h\)，所得有理函数就给出同一个主部。反过来，有理函数在完备化前后的阶数相同，故这个对应也是单射。这就把余核认作 \(B(D)\)。
+
+  一个 \(\Omega^1_{C/k}\otimes\mathcal O_C(-D)\) 的非零整体截面正是一支在各点满足 \(\operatorname{ord}_P(\eta)\ge n_P\) 的有理微分。由\cref{n3:thm:curve-principal-parts}，把主部 \((a_P)\) 与这支微分配成 \(\sum_P\operatorname{Tr}_{\kappa(P)/k}\operatorname{res}_P(a_P\eta)\)，得到的配对完美。
+\end{proof}
+
+取一个典范除子 \(K_C\)，并在上述命题中用 \(K_C-D\) 代替 \(D\)。由于 \(\mathcal O_C(K_C)\simeq\Omega^1_{C/k}\)，同一个留数配对给出
+\[
+    H^1\bigl(C,\Omega^1_{C/k}\otimes\mathcal O_C(-D)\bigr)
+         \simeq H^0\bigl(C,\mathcal O_C(D)\bigr)^\vee .
+\]
+这里的对偶取在 \(k\) 上。这两个次数互补的配对就是光滑曲线上线丛的\term[Serreduiou]{Serre 对偶}[Serre duality]。
+
+% 纲要位置：数论计划纲要.md，第 3242 行。
+% 纲要条目：曲线族上的相对微分
+\subsection{曲线族的相对微分}
+\label{n3:subsec:1004:02}
+
+先对任意态射 \(f:X\to S\) 考察相对微分。在仿射图上写底环为 \(A\)、坐标环为 \(B\)。沿纤维求微分时，\(A\) 中元素当作常数，因此应取 \(\Omega^1_{B/A}\)。若换底为 \(A'\)，对任何 \(B'=B\otimes_A A'\) 上的模 \(M\)，从 \(B'\) 到 \(M\) 的 \(A'\)-导子唯一地由它与 \(B\to B'\) 的复合决定：延拓公式是 \(D(b\otimes a')=a'D(b)\)。由微分模的泛性质，\(\Omega^1_{B'/A'}=\Omega^1_{B/A}\otimes_B B'\)。特别地，相对微分层限制到一条纤维，就得到那条纤维在其剩余域上的微分层。
+
+\ProseParagraphBreak
+
+若 \(f\) 光滑且相对维数为一，\(\Omega^1_{X/S}\) 是线丛。事实上，在\cref{n3:prop:square-zero-jacobian}的局部方程中，变元数比方程数多一。将可逆子式对应的微分从各个 \(\mathrm df_i=0\) 中解出，剩余的一个坐标微分就成为基。
+
+\ProseParagraphBreak
+
+例如取 \(k\) 为域、\(A=k[t]\)，在射影族 \(XY=tZ^2\) 的 \(Z\ne0\) 图上，置 \(B=A[x,y]/(xy-t)\)。由余法序列，
+\[
+  \Omega^1_{B/A}
+   =(B\,\mathrm dx\oplus B\,\mathrm dy)/
+        B(y\,\mathrm dx+x\,\mathrm dy).
+\]
+在 \(x\ne0\) 的开集上可解出 \(\mathrm dy=-y\,\mathrm dx/x\)。在特殊纤维的原点 \(x=y=0\) 处，关系的两个系数同时消失，微分模张量该点的剩余域后维数为二。因而相对微分层在那里不是线丛。
+
+% 纲要位置：数论计划纲要.md，第 3243 行。
+% 纲要条目：结点模型和对偶化层
+\subsection{结点处的对偶化层}
+\label{n3:subsec:1004:03}
+
+在上例的 \(x\ne0\) 和 \(y\ne0\) 两张图上，分别取 \(\mathrm dx/x\) 和 \(-\mathrm dy/y\)。在共同定义处，由 \(\mathrm d(xy)=\mathrm dt=0\) 知二者相等。要把这样得到的微分延续到结点，需说明允许怎样的极点。这个条件来自定义平面曲线的那一条方程。
+
+\ProseParagraphBreak
+
+把这个仿射图看成射影平面 \(\mathbb P^2_A\) 中二次曲线族的一部分。射影平面在底上光滑且固有，曲线族由一个方程截出。在 \(P=A[x,y]\) 中设 \(I=(q)\)，其中 \(q=xy-t\)，令 \(\Omega^2_{P/A}=\bigwedge^2\Omega^1_{P/A}\)。平面曲线的伴随公式给出这张图上的\term[xiangduiduiouhuaceng]{相对对偶化层}[relative dualizing sheaf]
+\symidx{\(\omega_{X/S}\)：相对对偶化层}
+\[
+   \omega_{B/A}=(I/I^2)^\vee\otimes_B
+                    \bigl(\Omega^2_{P/A}\otimes_P B\bigr).
+\]
+这里 \(I/I^2\) 由 \(q\bmod I^2\) 自由生成，因为 \(q\) 在 \(P\) 中是非零因子。公式中出现对偶的原因可以从消解看出。对 \(0\to I\to P\to B\to0\) 施以 \(\operatorname{Hom}_P(-,\Omega^2_{P/A})\)，所得余核由 \(I\to\Omega^2_{P/A}\) 的映射组成，模去从 \(P\) 上限制来的映射。取 \(q\) 为 \(I\) 的基，限制自 \(P\) 的映射在 \(q\) 上恰取遍 \(q\Omega^2_{P/A}\)，所以余核就是 \(\Omega^2_{P/A}/q\Omega^2_{P/A}\)。若改用 \(cq\) 作基，其中 \(c\) 可逆，同一映射在新基上的取值乘以 \(c\)，而新对偶基是原来的 \(c^{-1}\) 倍。两因子相消，所以公式与方程的选取无关。这个局部公式与光滑处微分层的对应见 \cite[引理~48.29.2，Tag~0E9Z]{StacksProject}。
+
+\ProseParagraphBreak
+
+选取生成元 \(\eta=(q\bmod I^2)^\vee\otimes(\mathrm dx\wedge\mathrm dy)\)，其中 \((q\bmod I^2)^\vee\) 把 \(q\bmod I^2\) 送到 \(1\)。固定符号，使微分 \(\alpha\) 对应于 \(\alpha\wedge\mathrm dq\) 的系数。用 \(\mathrm dq=y\,\mathrm dx+x\,\mathrm dy\) 展开，比较 \(\mathrm dx\wedge\mathrm dy\) 的系数，就得到映射
+\begin{equation}\label{n3:eq:node-differential-class}
+  \Omega^1_{B/A}\longrightarrow B\eta,\qquad
+     \mathrm dx\longmapsto x\eta,\qquad
+     \mathrm dy\longmapsto -y\eta .
+\end{equation}
+在 \(x\ne0\) 处，\(\eta\) 恰好对应于 \(\mathrm dx/x\)，而在 \(y\ne0\) 处对应于 \(-\mathrm dy/y\)。由于 \(B\simeq k[x,y]\)，若 \(ax-by=0\)，由 \(x,y\) 互素可得 \(a=hy,b=hx\)。这正是相对微分模的定义关系，所以在总空间上，式~\eqref{n3:eq:node-differential-class} 把相对微分模同构到理想 \((x,y)\eta\)。
+
+\ProseParagraphBreak
+
+令 \(t=0\)。在分裂的结点处，特殊纤维的完备局部环及其正规化为
+\[
+ B_0^\wedge=k[[x,y]]/(xy)
+   \ \subset\ k[[x]]\oplus k[[y]] .
+\]
+左环的像恰由常数项相同的级数对组成，因为一个元素可唯一写成一个常数加上无常数项的 \(x\) 级数和 \(y\) 级数。添入 \(e=(1,0)\) 后，可以把两个常数项分开，得到右环。\(e\) 满足首一方程 \(e^2-e=0\)，所以右环整于左环。又因 \(x+y\) 在两支上都非零，是非零因子，\(e=x/(x+y)\) 属于左环的全分式环。两环的全分式环相同，而右环是两个整闭的离散赋值环的直积，因此右环是左环的正规化。
+
+\ProseParagraphBreak
+
+在两支上分别用局部参数 \(x,y\) 展开微分，这里取的是微分层的完备化。\(\eta\) 的两个展开式分别为 \(\mathrm dx/x,-\mathrm dy/y\)。允许至多简单极点的微分对可以写成
+\[
+     \left(a(x)\frac{\mathrm dx}{x},\,
+             -b(y)\frac{\mathrm dy}{y}\right).
+\]
+其中 \(a(x)\in k[[x]]\)，\(b(y)\in k[[y]]\)。它是 \(B_0^\wedge\eta\) 中的截面，当且仅当 \(a(0)=b(0)\)，也就是两支留数之和为零。这样，结点处的对偶化层依然是线丛，它的一支生成元在正规化的两个原点各带一个简单极点。
+
+% 纲要位置：数论计划纲要.md，第 3244 行。
+% 纲要条目：曲线族的相对对偶
+\subsection{曲线族的相对对偶}
+\label{n3:subsec:1004:04}
+
+设 \(S\) 局部 Noether，\(f:X\to S\) 固有、平坦且有限呈示。假定每条几何纤维都纯一维，且奇点若有，都是\term[putongjiedian]{普通结点}[ordinary node]。这指在几何纤维的奇点处，完备局部环同构于 \(k[[x,y]]/(xy)\)，其中 \(k\) 是该几何纤维的底域。
+
+\ProseParagraphBreak
+
+在这些条件下，曲线族的\term[xiangduiduioudingli]{相对对偶定理}[relative duality theorem]给出一条线丛 \(\omega_{X/S}\) 和一个迹映射
+\[
+       \operatorname{tr}_f:R^1f_*\omega_{X/S}\longrightarrow\mathcal O_S .
+\]
+在光滑处，\(\omega_{X/S}\) 就是相对微分层。在上面的结点模型中，它由伴随公式给出。为了说明迹怎样给出对偶，取任意仿射换底 \(T=\operatorname{Spec}A\to S\)，记 \(X_T=X\times_S T\)，\(f_T:X_T\to T\) 为换底后的态射，\(\omega_T=\omega_{X_T/T}\)。对 \(X_T\) 上的拟凝聚层 \(\mathcal F\)，有自然同构
+\begin{equation}\label{n3:eq:relative-curve-trace}
+ \operatorname{Hom}_{X_T}(\mathcal F,\omega_T)
+     \ \simeq\ \operatorname{Hom}_A(H^1(X_T,\mathcal F),A).
+\end{equation}
+这个同构把 \(u:\mathcal F\to\omega_T\) 送到复合映射
+\[
+ H^1(X_T,\mathcal F)\xrightarrow{\,H^1(u)\,} H^1(X_T,\omega_T)
+           \xrightarrow{\,\operatorname{tr}_{f_T}\,} A .
+\]
+取 \(\mathcal F=\omega_T\) 时，恒等映射所对应的泛函就是迹。这里把 \(R^1(f_T)_*\omega_T\) 在仿射底上的整体截面与 \(H^1(X_T,\omega_T)\) 认同，用的是\subsecref{n3:subsec:1003:04}中拟紧分离情形的计算。
+
+\ProseParagraphBreak
+
+这里引用的相对对偶定理见\cite[第~109.19~节，Tag~0E6N]{StacksProject}定义~109.19.2 后的公式及引理~109.19.3。其中引理~109.19.3 要求纤维为纯一维的 Gorenstein 曲线。纯一维曲线若只有普通结点或处处光滑，就满足这个条件\cite[引理~53.19.16，Tag~0E37]{StacksProject}。\footnote{戈伦斯坦（Daniel Gorenstein，1923--1992），美国数学家，早年研究代数曲线，后来从事有限单群的分类工作。}这个条件保证对偶化层可逆，即局部自由且秩为一。
+
+\ProseParagraphBreak
+
+相对对偶化层和迹都与任意基变换相容。具体地，把 \(\omega_{X/S}\) 拉回到 \(X_T\) 所得的就是 \(\omega_T\)。若再换底 \(A\to A'\)，先把 \(H^1(X_T,\omega_T)\) 中的类拉到 \(A'\) 上再取迹，与先取迹再把所得的 \(A\) 中元素映到 \(A'\) 一致。这个相容性可在仿射图上检验，见\cite[注记~48.12.5，Tag~0B6S]{StacksProject}。在仿射换底 \(T\) 上，由于各纤维维数为一，拟凝聚层在 \(X_T\) 上的二次及更高次上同调都为零，见\cite[引理~32.19.2，Tag~0E7D]{StacksProject}。
+
+\ProseParagraphBreak
+
+在\chapref{n3:ch:04}的光滑曲线上，用主部表示 \(H^1(C,\Omega^1_{C/k})\) 中的类时，可取各点留数的域迹之和作为迹。对有结点的几何纤维，两支留数之和为零的条件则用来描述哪些微分在结点处给出对偶化层的截面。
+
+\begin{proposition}\label{n3:prop:curve-bundle-relative-duality}
+  在上述曲线族上取有限秩向量丛 \(\mathcal E\)，置 \(\mathcal G=\mathcal E^\vee\otimes\omega_{X/S}\)。在每条纤维 \(X_s\) 上，乘积后取迹给出完美配对
+  \[
+     H^i(X_s,\mathcal E_s)\times H^{1-i}(X_s,\mathcal G_s)
+             \longrightarrow \kappa(s),\qquad i=0,1 .
+  \]
+  在 \(S\) 的一个开集上，若两层的零阶和一阶直像都有限局部自由，且取这四个直像都与换到各点的剩余域交换，则相应配对
+  \[
+     R^if_*\mathcal E\ \otimes\ R^{1-i}f_*\mathcal G
+                  \longrightarrow\mathcal O_S
+  \]
+  在这个开集上也是完美的，即一方同构于另一方的对偶层。
+\end{proposition}
+\begin{proof}
+  先在域上用式~\eqref{n3:eq:relative-curve-trace}。当 \(\mathcal F=\mathcal E_s\) 时，左边是 \(H^0(X_s,\mathcal G_s)\)，右边是 \(H^1(X_s,\mathcal E_s)\) 的对偶。用 \(\mathcal G_s\) 代替 \(\mathcal E_s\)，由于 \(\mathcal E_s\) 有限局部自由，\(\omega_{X_s/\kappa(s)}\) 又可逆，有 \(\mathcal G_s^\vee\otimes\omega_{X_s/\kappa(s)}=\mathcal E_s\)。两次应用公式就得到两个次数的断言。这里的上同调空间都是有限维的，所用的是固有概形上凝聚上同调的有限性（\cite[第~53.4~节，Tag~0E31]{StacksProject}也给出了曲线的这个对偶结论）。
+
+  对底的开集 \(V\)，\(f_*\mathcal G\) 在 \(V\) 上的截面就是 \(\mathcal E\to\omega_{X/S}\) 在 \(f^{-1}V\) 上的同态。它诱导一阶直像之间的同态，再复合迹便得到所写的配对。交换 \(\mathcal E,\mathcal G\) 可作出另一个配对。由基变换假设与迹的相容性，这些配对模每个点的极大理想后就是已证的纤维配对。在两侧选局部基，纤维配对完美说明矩阵是方阵且行列式在该点的剩余域中非零，因而在局部环中是单位。于是矩阵在该点附近可逆。
+\end{proof}
+
+纤维上的完美性对每个 \(s\) 都成立。要用底上的矩阵表示同一个配对，还要使直像本身有局部基，并知道这些基模去极大理想后确实计算了纤维上同调。若曲线族是射影的，可直接用\subsecref{n3:subsec:1003:07}的判据。在一般固有情形下，\(f\) 平坦且这两层局部自由，所以它们都在底上平坦。由\cref{n3:prop:finite-cohomology-complex}之后所引的固有情形的有限复形结论，判据的矩阵证明仍然适用。
+
+% 纲要位置：数论计划纲要.md，第 3245 行。
+% 纲要条目：退化纤维不能用光滑公式代替
+\subsection{两条直线的退化纤维}
+\label{n3:subsec:1004:05}
+
+\begin{example}\label{n3:exm:two-lines-differentials}
+  取上述射影二次曲线族 \(XY=tZ^2\) 在 \(t=0\) 处的纤维 \(C\)。它由两条射影直线 \(L_1,L_2\) 组成，交于有理点 \(p=[0:0:1]\)。一个正则函数在 \(p\) 的两支上须有相同的值，因此有正合列
+  \[
+    0\longrightarrow\mathcal O_C\longrightarrow
+        \mathcal O_{L_1}\oplus\mathcal O_{L_2}
+           \xrightarrow{\ (a,b)\mapsto a(p)-b(p)\ }k_p
+           \longrightarrow0 .
+  \]
+  这里把各项按闭嵌入看成 \(C\) 上的层。正合性在结点的仿射图上由环 \(k[x,y]/(xy)\) 的分支描述直接得到，其余点处只有一条分支。取整体截面，\(k\oplus k\to k\) 是满射，而两条直线的 \(H^1(\mathcal O)\) 均为零，故 \(H^1(C,\mathcal O_C)=0\)。另一方面，\(\omega_{C/k}\) 的截面在每条直线上至多在 \(p\) 有一个简单极点。以 \(p\) 为无穷远点，将这样的微分写作 \(h(z)\,\mathrm dz\)。在整条仿射直线上正则意味着 \(h\in k[z]\)，而非零多项式的微分形式 \(h(z)\,\mathrm dz\) 在无穷远处有 \(\deg h+2\) 阶极点。因此两支微分都为零，\(H^0(C,\omega_{C/k})=0\)，恰与对偶一致。
+
+  如果改用 \(\Omega^1_{C/k}\)，则有一个支撑在 \(p\) 的非零截面。在仿射环 \(R=k[x,y]/(xy)\) 中令 \(\sigma=y\,\mathrm dx=-x\,\mathrm dy\)，则 \(x\sigma=y\sigma=0\)。若 \(\sigma=0\)，须有 \(h\in R\) 满足 \((y,0)=h(y,x)\)。这要求 \(h\) 在 \(y\) 支上为一，在 \(x\) 支上为零，与两支常数项相同矛盾。故 \(\sigma\) 非零，且可以与结点以外的零截面黏合。
+
+  实际上，式~\eqref{n3:eq:node-differential-class} 限制到 \(C\) 后，其核恰由 \(\sigma\) 张成。在 \(R\) 中若 \(ax=by\)，分别限制到两条分支可得 \(a\in(y),\,b\in(x)\)。于是 \(a\,\mathrm dx+b\,\mathrm dy\) 是 \(\sigma\) 的倍数，而 \((x,y)\) 消去 \(\sigma\)，只剩一个常系数。在光滑点该映射又是同构。由于 \(H^0(C,\omega_{C/k})=0\)，这就算出 \(H^0(C,\Omega^1_{C/k})=k\sigma\)。这个空间是一维的，无法与 \(H^1(C,\mathcal O_C)=0\) 形成完美配对。
+\end{example}

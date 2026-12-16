@@ -1,0 +1,150 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第10章　凝聚上同调与相对对偶
+% 纲要位置：数论计划纲要.md，第 3209 行。
+
+\chapter{凝聚上同调与相对对偶}
+\label{n3:ch:10}
+\BookChapterNumber{n3:ch:10}
+
+\begin{chapterabstract}
+把曲线的整模型约化到剩余域，特殊纤维上可能多出一些无法提升到整模型的截面。本章先用坐标环上的模描述仿射图上的拟凝聚层，再用各图之间的限制映射计算上同调。对局部 Noether 底上的射影族，若凝聚层在底上平坦，就能在底的每一点附近用一个有限自由复形计算各纤维的上同调，由此判断上同调何时与基变换交换。最后考察曲线退化时，结点两支上的微分要满足怎样的留数条件才能给出对偶化层的截面。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 由局部模及过渡函数构造拟凝聚层和线丛，计算拉回、直像与纤维。
+ \item 用仿射开覆盖证明仿射消失定理，并求出射影直线上各个扭转层的上同调。
+ \item 证明射影情形的 Serre 消失定理，用有限复形判定基变换，解释平坦族的 Hilbert 多项式为何局部常值。
+ \item 在光滑曲线和只有普通结点的曲线上分别写出对偶配对所用的微分，并核对结点两支的留数。
+\end{itemize}
+\end{learninggoals}
+
+设 \(k\) 是域。在射影直线 \(\mathbb P^1_k\) 上给定两点 \([1:0]\) 和 \([0:1]\) 以及 \(a,b\in k\)。能不能找到一个全局正则函数，在这两点分别取值 \(a,b\)？由于全局正则函数必为常数，只有 \(a=b\) 才行。若允许用线丛 \(\mathcal O(1)\) 的截面，答案就变了。在 \(X_0\ne0\) 和 \(X_1\ne0\) 的两张图上分别用 \(X_0,X_1\) 作局部基。齐次一次式 \(aX_0+bX_1\) 的坐标分别为 \(a+bX_1/X_0\) 和 \(aX_0/X_1+b\)，在上述两点恰好给出 \(a,b\)。
+
+\ProseParagraphBreak
+
+先在两张图上分别选出满足取值要求的局部截面，再将它们写在同一个基下。能否保持指定的值，调整两个局部截面，使它们在交集上的差变为零？\chapref{n3:ch:04}研究过类似的问题。分别指定各点的主部，什么时候能由一个有理函数同时实现？本章先在射影直线上用 Laurent 多项式计算交集上的差，再用一阶上同调记录无法消去的部分。为保证调整时两个指定值不变，这里要取的是这两点的理想层的上同调。
+
+\ProseParagraphBreak
+
+对一族射影曲线，还可以问，取了特殊纤维以后，局部截面是否更容易黏合？各张图上的截面模往往有无穷多个生成元。设底局部 Noether，所考察的凝聚层在底上平坦。我们将说明，在底的一点附近，可以用一个有限自由复形代替由这些截面模组成的 Čech 复形。这样，只须对同一组矩阵改变系数，就能比较整族与各纤维的上同调。最后回到曲线上的留数配对，考察特殊纤维出现结点时怎样恢复这个配对。
+
+\input{Part03/Chapter10/Section1001}
+\input{Part03/Chapter10/Section1002}
+\input{Part03/Chapter10/Section1003}
+\input{Part03/Chapter10/Section1004}
+
+\begin{chaptersummary}
+在射影直线的两张标准图上取 \(\mathcal O(n)\) 的基 \(e_0,e_1\)，令 \(t=X_1/X_0,\ e_1=t^ne_0\)。将两张图上的截面限制到交集，用 \(e_0\) 写出差。求这个差映射的核，就得到所有能黏合的截面。若要计算一阶上同调，则把交集上的 Laurent 多项式模去所有这样的差，留下的幂次正是 \(n<j<0\)。
+
+\ProseParagraphBreak
+
+对局部 Noether 底上的射影族和在底上平坦的凝聚层，在底的每一点附近都可用同一有限自由复形计算各纤维的上同调。把系数换到纤维的底域后，第 \(q\) 次上同调的维数等于第 \(q\) 项的维数减去前后两个微分的秩。每个微分的秩出现在相邻两个次数中，在维数的交错和里正好抵消，所以 Euler 特征在底上局部常值。
+
+\ProseParagraphBreak
+
+在完美域上的光滑射影几何整曲线上，结构层的一阶上同调通过留数与正则微分空间互为对偶。当几何纤维的奇点都是普通结点时，须用对偶化层代替微分层。对偶化层的截面在结点的两支上允许至多一阶的极点，两处留数之和为零。\hyperref[n3:ch:11]{下一章}的黏合发生在另一种情形：给定扩域上的对象及其共轭之间的同构，判断能否从这些同构恢复原域上的对象。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:ideal-line-bundle}
+ 设 \(A=\mathbb Z[\sqrt{-5}]\)，\(I=(2,1+\sqrt{-5})\)。用 \(I^2=(2)\) 证明 \(\widetilde I\) 是整数环的素谱 \(X=\operatorname{Spec}A\) 上的线丛，并判定它是否与结构层同构。
+\end{exercise}
+\begin{solution}
+ 令 \(w=\sqrt{-5}\)。把 \(I^2\) 的三个生成元都除以二，得到 \(2,1+w,-2+w\)。后两项之差为三，故这三个元素生成单位理想，\(I^2=(2)\)。在每个局部环 \(A_{\mathfrak p}\) 中，由 \(I\cdot(\tfrac12 I)=A\) 可把 \(1\) 写成有限多个 \(ab/2\) 的和，其中 \(a,b\in I\)。在这个局部环中，至少有一项 \(ab/2\) 是单位。任取 \(m\in I_{\mathfrak p}\)，因 \(mb/2\in A_{\mathfrak p}\)，便有 \(m=a(mb/2)/(ab/2)\)。乘 \(a\) 又是单射，因为 \(A\) 是整环。这个单位在基本开集 \(D(ab/2)\) 上仍可逆，同一公式在开集上给出一个基。这样的开集覆盖全谱。
+
+ 若 \(\widetilde I\simeq\mathcal O_X\)，取整体截面即得 \(I\simeq A\)，同构把一送到 \(I\) 的一个生成元。可是 \(A/I\simeq\mathbb F_2\)，故若 \(I=(a+bw)\)，整数格上乘 \(a+bw\) 的行列式须满足 \(a^2+5b^2=2\)。当 \(b=0\) 时二不是平方，当 \(b\ne0\) 时左端至少为五，所以 \(I\) 不是主理想。这条线丛虽在每点附近有基，却无整体基。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:hom-localization-unbounded-torsion}
+ 令 \(A=k[t]\)，\(M=\bigoplus_{n\ge1}A/(t^n)\)，其中 \(k\) 为域。比较 \(\operatorname{End}_A(M)_t\) 与 \(\operatorname{End}_{A_t}(M_t)\)。以此检验仿射模层对应中关于同态层的有限呈示条件。
+\end{exercise}
+\begin{solution}
+ 每个模元素只有有限多个非零分量，因而被 \(t\) 的某个幂消去，故 \(M_t=0\)，右边为零。但是对任意 \(r\ge0\)，映射 \(t^r\operatorname{id}_M\) 把第 \(r+1\) 项的 \(1\) 送到非零的 \(t^r\bmod t^{r+1}\)。所以恒等映射在左边仍非零。层 \(\mathcal H\!om(\widetilde M,\widetilde M)\) 的整体截面是 \(\operatorname{End}_A(M)\)，在 \(D(t)\) 上的截面却为零，故它不是拟凝聚层。各个元素的零化指数在直和中没有统一上界，正是这里局部化与取同态模不交换的原因。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:power-map-pushforward}
+ 在域 \(k\) 上令 \(d\ge2\)，考察 \(f:\mathbb P^1_k\to\mathbb P^1_k\)，\([X:Y]\mapsto[X^d:Y^d]\)。用两张标准图求 \(f_*\mathcal O_{\mathbb P^1_k}\) 的线丛直和分解。若 \(k\) 的特征整除 \(d\)，结论有何变化？
+\end{exercise}
+\begin{solution}
+ 在源的 \(X\ne0\) 图上取 \(z=Y/X\)，在目标的相应图上把同一比值记作 \(t\)，则 \(t=z^d\)。按幂次模 \(d\) 分类，\(k[z]\) 在 \(k[t]\) 上以 \(1,z,\ldots,z^{d-1}\) 为基。第二张图相应地写 \(u=t^{-1},\ w=z^{-1}\)，则 \(u=w^d\)。在交集上，常数基元不变，对 \(1\le j<d\) 则有 \(w^{d-j}=t^{-1}z^j\)。把第二张图的基按此式配对，过渡矩阵成为对角阵，得到
+ \[
+       f_*\mathcal O_{\mathbb P^1_k}
+         \simeq \mathcal O\oplus\mathcal O(-1)^{\oplus(d-1)} .
+ \]
+ 两张图也说明 \(f\) 是有限局部自由态射。单项式基及过渡等式对任何特征都成立，所以即使特征整除 \(d\)，直像仍有相同的分解。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:punctured-affine-plane-h1}
+ 设 \(k\) 为域，\(A=k[x,y]\)，\(U=\mathbb A^2_k\setminus\{(0,0)\}\)。求 \(H^1(U,\mathcal O_U)\) 的一组 \(k\)-基及所有更高次上同调。结合\hyperref[n3:ch:09]{上一章}关于 \(U\) 的整体函数的计算，解释删去一个点在零次和一次上同调中造成的差别。
+\end{exercise}
+\begin{solution}
+ 用 \(D(x),D(y)\) 覆盖 \(U\)，两图及其交 \(D(xy)\) 都仿射。因此 Čech 复形的唯一微分为 \(A_x\oplus A_y\to A_{xy}\)，\((a,b)\mapsto b-a\)。它的核给出 \(A_x\cap A_y=A\)，正如\cref{n3:ex:punctured-plane-functions}的计算。任意 Laurent 单项式若有一个指数非负，就属于 \(A_x+A_y\)；若两个指数都为负，它既不出现在 \(A_x\) 中，也不出现在 \(A_y\) 中。比较 Laurent 系数可知
+ \[
+    H^1(U,\mathcal O_U)=\bigoplus_{a,b\ge1} k\,[x^{-a}y^{-b}],
+       \qquad H^q(U,\mathcal O_U)=0\quad(q\ge2).
+ \]
+ 因此 \(U\) 上所有整体函数都延拓到仿射平面，但交集上的 \(1/(xy)\) 已经给出一个不能由两张图上的函数之差表示的类；由仿射消失定理，整个仿射平面的一阶上同调为零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:quartic-double-conic}
+ 令 \(Q=X^2+Y^2+Z^2\)，在 \(\mathbb P^2_{\mathbb Z}\) 中取方程 \(Q^2+3XYZ^2=0\)。证明所得射影族平坦，求各纤维的 Hilbert 多项式及算术亏格，并比较模三纤维与其约化子概形。
+\end{exercise}
+\begin{solution}
+ 方程记为 \(F\)。把它看成关于 \(X\) 的多项式，首项为 \(X^4\)，故齐次坐标环在 \(\mathbb Z[Y,Z]\) 上自由，基为 \(1,X,X^2,X^3\)。它在 \(\mathbb Z\) 上平坦；每张标准图的坐标环是齐次局部化的零次直和分量，故也平坦。设 \(C\) 是剩余域 \(k\) 上的一条纤维。在 \(k\) 上，\(F\) 仍有首项 \(X^4\)，所以在 \(k[X,Y,Z]\) 中是非零因子。对 \(n\ge4\)，乘 \(F\) 给出单射 \(k[X,Y,Z]_{n-4}\to k[X,Y,Z]_n\)，余核是纤维坐标环的第 \(n\) 次部分，其维数为
+ \[
+       \binom{n+2}{2}-\binom{n-2}{2}=4n-2 .
+ \]
+ 由\cref{n3:prop:hilbert-locally-constant}，把 \(n=0\) 代入 Hilbert 多项式便得 \(\chi(\mathcal O_C)=-2\)，算术亏格 \(1-\chi(\mathcal O_C)=3\)。模三的方程是 \(Q^2=0\)，其约化子概形 \(Q=0\) 是光滑二次曲线，因为三个偏导数 \(2X,2Y,2Z\) 不可能在同一个射影点为零。对 \(Q\) 重做次数计算，得 \(\binom{n+2}{2}-\binom{n}{2}=2n+1\)，算术亏格为零。模三后仍保持 \(4n-2\) 的是含有幂零元的二重圆锥曲线。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:arithmetic-jumping-extensions}
+ 设 \(p\) 为素数，令 \(A=\mathbb Z_{(p)}\)，在 \(\mathbb P^1_A\) 的两张标准图上各取自由基 \(e_i,h_i\)。记 \(t=X_1/X_0\)，在交集上用 \(e_1=t^{-2}e_0,\ h_1=h_0+pt^{-1}e_0\) 黏合，所得层记为 \(\mathcal E\)。求它的一切上同调，分别检验到泛纤维和模 \(p\) 纤维的零次、一次基变换映射。
+\end{exercise}
+\begin{solution}
+ 过渡矩阵的行列式 \(t^{-2}\) 在交集上可逆，所以 \(\mathcal E\) 是秩二向量丛。由 \(e_i\) 张成的子丛为 \(\mathcal O(-2)\)，模去它后两个 \(h_i\) 黏成结构层的基。于是有短正合列 \(0\to\mathcal O(-2)\to\mathcal E\to\mathcal O\to0\)。用 \(h_0,h_1\) 提升商层的截面 \(1\)，连接同态把它送到 \(h_1-h_0=pt^{-1}e_0\) 的类，恰为 \(H^1(\mathcal O(-2))\) 的基元的 \(p\) 倍。由\cref{n3:prop:p1-twist-cohomology}及长正合列，得到
+ \[
+      0\longrightarrow H^0(\mathcal E)\longrightarrow A
+         \xrightarrow{\ p\ } A\longrightarrow H^1(\mathcal E)
+         \longrightarrow0 .
+ \]
+ 此处上同调取在 \(\mathbb P^1_A\) 上。因此 \(H^0=0,\ H^1=A/pA\)，二次及以上均为零。换底到 \(\mathbb Q\) 上，乘 \(p\) 成为同构，两个群都为零，两个基变换映射均为同构。换到 \(\mathbb F_p\) 上，过渡式成为对角式，拉回层为 \(\mathcal O(-2)\oplus\mathcal O\)，两个群都同构于 \(\mathbb F_p\)。零次基变换为 \(0\to\mathbb F_p\)，一次基变换却将 \(t^{-1}e_0\) 的类送到同名基元，是同构。虽然 \(\mathcal E\) 在底上平坦，特殊纤维多出的截面仍然不能提升到 \(A\) 上。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:p1-integral-residue-duality}
+ 设 \(A\) 为任意交换环，\(m\ge0\)。在 \(\mathbb P^1_A\) 上将 \(\mathcal O(-m-2)\) 的 Čech 一次余圈与 \(\mathcal O(m)\) 的整体截面相乘，再取 \(H^1(\mathcal O(-2))\) 中 \(t^{-1}e_0\) 的系数。证明这给出 \(H^1(\mathcal O(-m-2))\) 与 \(H^0(\mathcal O(m))\) 的完美配对，并检验任意换底后的结果。
+\end{exercise}
+\begin{solution}
+ 若将第一个因子的 Čech 代表元改变一个余边界，它与整体截面的乘积仍是余边界，因而指定系数与选取的代表元无关。分别使用基
+ \[
+   [t^{-a-1}e_0^{(-m-2)}]\quad(0\le a\le m),
+    \qquad t^b e_0^{(m)}\quad(0\le b\le m),
+ \]
+ 其中上标指明扭转次数。二者乘积的指数是 \(b-a-1\)，只有在 \(a=b\) 时其 \(t^{-1}\) 系数为一，其余情形的系数均为零。配对矩阵为单位阵，故它把两个有限自由模互相识别为对偶模。对任意 \(A\to B\)，同一列幂次分别是 \(B\) 上的基，配对矩阵仍为单位阵。若两张图上的基元分别取为 \(\mathrm dt\) 和 \(-\mathrm du=t^{-2}\mathrm dt\)，这个系数就是 \(t=0\) 处的留数。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:nodal-cubic-residue}
+ 域 \(k\) 的特征不等于二。设 \(C\subset\mathbb P^2_k\) 由 \(Y^2Z=X^2(X+Z)\) 定义。用 \(v=Y/X\) 写出正规化，求 \(H^1(C,\mathcal O_C)\)，并在正规化上写出一个生成 \(H^0(C,\omega_C)\) 的有理微分。
+\end{exercise}
+\begin{solution}
+ 在 \(Z=1\) 的图上令 \(x=X/Z,\ y=Y/Z\)。代入 \(y=vx\) 得 \(x=v^2-1,\ y=v(v^2-1)\)。这给出从 \(k[x,y]/(y^2-x^2(x+1))\) 到 \(k[v]\) 的嵌入：用方程将元素整理成 \(a(x)+yb(x)\)，代入后偶次幂与奇次幂分开，只有零元能消失。分式域相同，且 \(v^2=x+1\) 说明 \(v\) 整，故这里的正规化环是 \(k[v]\)。射影闭包上唯一的无穷远点 \([0:1:0]\) 光滑，因为 \(Y^2Z-X^2(X+Z)\) 对 \(Z\) 的偏导数在那里非零。用齐次参数 \([V:W]\) 写成
+ \[
+      [X:Y:Z]=[(V^2-W^2)W:V(V^2-W^2):W^3].
+ \]
+ 三个分量没有公共零点，\(W=0\) 映到该光滑点。在 \(Y\ne0\) 的图上，令 \(a=X/Y,\ b=Z/Y\)，方程为 \((1-a^2)b=a^3\)。因为 \(1=(1-a^2)(1+a^2+ab)\)，该图的坐标环是 \(k[a,(1-a^2)^{-1}]\)。参数图上对应的是 \(V\ne0\) 且 \(1-(W/V)^2\ne0\) 的开集，映射以 \(a=W/V\) 给出同构。与仿射图的有限正规化黏合后，就得到 \(\nu:\mathbb P^1_k\to C\)。原点 \(P=(0,0)\) 处的最低次项为 \(y^2-x^2=(y-x)(y+x)\)，两条切线不同，故为分裂结点。在仿射部分，\(x\ne0\) 处有逆映射 \(v=y/x\)，而 \(P\) 的两个原像是 \(v=1,-1\)。
+
+ 写 \(h(v)=a(v^2)+v b(v^2)\)。条件 \(h(1)=h(-1)\) 等价于 \(b(1)=0\)，即 \(b(v^2)\) 被 \(v^2-1\) 整除。这恰好刻画 \(h\) 来自 \(k[x,y]/(y^2-x^2(x+1))\)。因此有正合列
+ \[
+   0\longrightarrow\mathcal O_C\longrightarrow\nu_*\mathcal O_{\mathbb P^1}
+      \xrightarrow{\,h\mapsto h(1)-h(-1)\,}k_P\longrightarrow0 ,
+ \]
+ 其中 \(k_P\) 是支撑在 \(P\)、在该点的茎为 \(k\) 的点层。末箭头是满射，因为 \(h=v/2\) 的两个值之差为 \(1\)。取 \(C\) 的有限仿射开覆盖，各图及其有限交在有限态射 \(\nu\) 下的逆像仍仿射，两边的 Čech 复形逐项相同，故 \(H^1(C,\nu_*\mathcal O_{\mathbb P^1})=0\)。整体常数在两个原像的值相同，所以连接同态给出 \(k\simeq H^1(C,\mathcal O_C)\)。
+
+ 在仿射图上令 \(q=y^2-x^2(x+1)\)。由\subsecref{n3:subsec:1004:03}的伴随公式，在 \(2y\ne0\) 处，对偶化层的基元可写成 \(\mathrm dx/(\partial q/\partial y)=\mathrm dx/(2y)\)。代入参数得到 \(\mathrm dv/(v^2-1)\)。这个有理微分在整张仿射图上代表上述基元，因而在结点处也给出对偶化层的正则截面。取它的两倍
+ \[
+     \eta=\frac{2\,\mathrm dv}{v^2-1}
+          =\frac{\mathrm dv}{v-1}-\frac{\mathrm dv}{v+1}.
+ \]
+ 两个留数分别为 \(1,-1\)，和为零。在无穷远处用 \(u=1/v\) 写成 \(-2\,\mathrm du/(1-u^2)\)，故在那里也正则。由\cref{n3:prop:curve-bundle-relative-duality}，\(H^0(C,\omega_C)\) 与 \(H^1(C,\mathcal O_C)\) 对偶，因而是一维的。于是 \(H^0(C,\omega_C)=k\eta\)。
+\end{solution}

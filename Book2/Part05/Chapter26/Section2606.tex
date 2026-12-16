@@ -1,0 +1,123 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2357 至 2363 行。
+
+\section{周期配对与临界值}
+\label{n2:sec:2606}
+
+层十一的权二例子沿虚轴从 \(0\) 积到 \(\infty\)，便能求出 \(L(f,1)\)。对权十二的 \(\Delta\)，在原路径上给被积函数乘 \(z^j\)，沿 \(z=iy\) 积分时就多出一个因子 \(i^jy^j\)。当 \(j=0,\ldots,10\) 时，这些积分分别对应 \(L(\Delta,j+1)\) 的临界值。为了找出它们之间的等式，先算路径代表改变时多项式权怎样换，再用理想三角形的三条边把若干积分写回虚轴。
+
+\subsection{加权周期积分}
+\label{n2:subsec:2606:01}
+
+设 \(f\in S_k(\Gamma_0(N),\chi)\)，\(k\ge2\)，记 \(w=k-2\)。对尖点 \(r,s\in\mathbb P^1(\mathbb Q)\)，取上半平面内由 \(r\) 至 \(s\) 的有向路径，在每个端点附近沿测地线趋于尖点。这里 \(\{r,s\}\) 表示从 \(r\) 到 \(s\) 的路径，暂不将它与商曲面上的相对同调类等同。对次数至多为 \(w\) 的多项式 \(P\)，定义积分
+\[
+ J_f(\{r,s\},P)=\int_r^s f(z)P(z)\,\mathrm dz .
+\]
+先检查积分在两个端点附近是否收敛。取 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\mathbb Z)\) 将 \(\infty\) 送到该端点，令 \(z=\gamma t\)。由于 \(\mathrm dz=(ct+d)^{-2}\mathrm dt\)，换元后的被积式为
+\[
+ (f|_k\gamma)(t)\,(ct+d)^w P\!\left(\frac{at+b}{ct+d}\right)\,\mathrm dt .
+\]
+其中 \((ct+d)^wP((at+b)/(ct+d))\) 是次数至多为 \(w\) 的多项式。在 \(t\) 坐标中，通向尖点的测地线是竖直线；当 \(\operatorname{Im}t\) 上升，\(f|_k\gamma\) 按指数衰减，故尾部绝对可积。若另一条路径沿不同的竖直线到达同一尖点，把两条线在高度 \(Y\) 处用水平线段接起来。线段的长度固定，其积分随 \(Y\to\infty\) 趋于零。对截断后的路径用 Cauchy 积分定理，再令 \(Y\to\infty\)，可知积分只依赖两个端点以及它们的次序。于是反向使积分变号，沿任意三个尖点首尾相接所得的积分之和为零。
+
+\ProseParagraphBreak
+
+在权二、平凡特征时，取 \(P=1\)。由\secref{n2:sec:2604}，微分 \(f(z)\,\mathrm dz\) 在紧化模曲线上全纯。因此积分只依赖路径的相对同调类，给出了相对同调类与尖点形式的\term[zhouqipeidui]{周期配对}[period pairing]。若沿用\hyperref[n2:sec:2605]{上一节}的微分 \(2\pi i f(z)\,\mathrm dz\)，其值是 \(2\pi i J_f(\{r,s\},1)\)。
+
+\ProseParagraphBreak
+
+对一般 \(k,\chi\)，投影到模曲线之后还须记住 \(P\) 如何随坐标变化。若 \(\gamma\in\Gamma_0(N)\)，上述换元给出
+\[
+ J_f(\{\gamma r,\gamma s\},P)
+   =\chi(d) J_f(\{r,s\},P_\gamma),
+ \qquad P_\gamma(t)=(ct+d)^wP\!\left(\frac{at+b}{ct+d}\right).
+\]
+因此在高权的模符号中，改变路径代表时要同时变换所附的多项式。把多项式固定为 \(1\) 而在商空间里任意替换路径，一般会丢掉因子 \((ct+d)^w\)。
+
+\subsection{周期多项式的变换关系}
+\label{n2:subsec:2606:02}
+
+记 \(D=\{0,\infty\}\)，沿正虚轴从 \(0\) 向上积分。把 \(I_j(f)=J_f(D,z^j)\)（\(0\le j\le w\)）收为一个\term[zhouqiduoxiangshi]{周期多项式}[period polynomial]
+\begin{equation}\label{n2:eq:2606:poly}
+ R_f(X)=\int_0^{i\infty} f(z)(z-X)^w\,\mathrm dz
+       =\sum_{j=0}^w\binom wj(-X)^{w-j}I_j(f).
+\end{equation}
+这样，逐个比较不同的 \(I_j(f)\)，就成为比较同一个多项式的各项系数。令 \(g=f|_k W_N\)。Fricke 变换交换路径的两个端点。在积分中置 \(z=-1/(Nt)\)，有 \(f(-1/(Nt))=N^{k/2}t^k g(t)\)。微分贡献 \(1/(Nt^2)\)，幂 \(z^j\) 贡献 \((-1)^j/(Nt)^j\)；复原路径方向时再乘 \(-1\)。故
+\begin{equation}\label{n2:eq:2606:fricke-moments}
+ I_j(f)=(-1)^{j+1}N^{w/2-j}I_{w-j}(g).
+\end{equation}
+将此式代入二项展开并反转求和次序，得到
+\[
+ R_f(X)=(-1)^{w+1}N^{w/2}X^w R_g\!\left(-\frac1{NX}\right).
+\]
+右边乘开后是多项式，等式在 \(X=0\) 也成立。特别地，层一的非零形式具有偶数权，\(W_1z=-1/z\) 且 \(g=f\)，从而 \(R_f(X)+X^wR_f(-1/X)=0\)。
+
+\ProseParagraphBreak
+
+层一还有来自三条边的关系。沿用\secref{n2:sec:2604} 的矩阵 \(R=\left(\begin{smallmatrix}1&-1\\1&0\end{smallmatrix}\right)\)。路径 \(D,RD,R^2D\) 的端点依次为 \(0\to\infty,\ \infty\to1,\ 1\to0\)。在后两条路径的积分中，分别以 \(Rt,R^2t\) 替换 \(z\)。将微分和权因子合并后，第一种替换把 \((z-X)^w\) 变为 \(((1-X)t-1)^w\)。第二种替换中 \(R^2t=-1/(t-1)\)，相应的幂为 \((-1-X(t-1))^w=(-X)^w(t-(X-1)/X)^w\)。由于 \(w\) 是偶数，\((-X)^w=X^w\)。三段积分相加为零，所以
+\begin{equation}\label{n2:eq:2606:triangle}
+ R_f(X)+(1-X)^w R_f\!\left(\frac1{1-X}\right)
+          +X^w R_f\!\left(\frac{X-1}{X}\right)=0 .
+\end{equation}
+这两个等式分别来自一条边的反向和一个理想三角形的边界。
+
+\subsection{复共轭与正负周期}
+\label{n2:subsec:2606:03}
+
+上半平面中的反射 \(\iota z=-\bar z\) 把尖点 \(r\) 送到 \(-r\)，保留路径参数的先后次序。若在路径上附有实系数多项式 \(P\)，反射后的多项式取 \(P(-z)\)。记这样的路径与多项式之对为 \(c\)，将配对简写为 \(J_f(c)\)。以 \(z=-\bar t\) 换元，并令 \(f^c(t)=\overline{f(-\bar t)}\)，便有
+\[
+ J_f(\iota c)=-\overline{J_{f^c}(c)},\qquad
+ 2\pi iJ_f(\iota c)=\overline{2\pi iJ_{f^c}(c)}.
+\]
+对有理系数的链，令 \(c^+=(c+\iota c)/2\)、\(c^-=(c-\iota c)/2\)。若 \(f\) 的 Fourier 系数都是实数，则 \(f^c=f\)。此时以 \(2\pi iJ_f\) 作配对，正分量的周期为实数，负分量的周期为纯虚数。这正好说明\hyperref[n2:sec:2605]{上一节}中沿正虚轴取到的权二积分为何是实数。对于具有非实系数的形式，同一个换元将 \(f\) 的配对与 \(f^c\) 的配对联系起来。
+
+\ProseParagraphBreak
+
+例如带多项式 \(z^j\) 的路径 \(D\) 在反射下乘以 \((-1)^j\)，因为路径上的点保持不动。以未乘 \(2\pi i\) 的 \(I_j\) 记周期时，对于实系数的 \(f\)，偶数 \(j\) 给出纯虚数，奇数 \(j\) 给出实数。下文的临界整数是 \(m=j+1\)。路径与多项式这一对的反射本征值是 \((-1)^{m-1}\)。乘上 \(2\pi i\) 改变了周期的实虚性，反射本征值仍由多项式的次数决定。
+
+\subsection{临界值的周期积分}
+\label{n2:subsec:2606:04}
+
+在算术规范下，\(L(f,s)\) 的无穷处因子含 \(\Gamma(s)\)，函数方程另一端则含 \(\Gamma(k-s)\)。两边的 Gamma 因子都没有极点的整数称为\term[linjiezhengshu]{临界整数}[critical integer]，对这里的形式恰是 \(m=1,\ldots,k-1\)。在 \(I_{m-1}\) 中令 \(z=iy\)，再用\secref{n2:sec:2601} 的 Mellin 积分，得到
+\begin{equation}\label{n2:eq:2606:critical}
+ I_{m-1}(f)=i^m\int_0^\infty f(iy)y^{m-1}\,\mathrm dy
+   =\frac{i^m(m-1)!}{(2\pi)^m}L(f,m).
+\end{equation}
+Mellin 积分在两端都有指数衰减，所以即使 \(m\) 已在原 Dirichlet 级数的绝对收敛域之外，仍可使用这个等式。将 \(\Lambda_N(f,m)=(\sqrt N/(2\pi))^m\Gamma(m)L(f,m)\) 代回，公式~\eqref{n2:eq:2606:fricke-moments} 就化为 \(\Lambda_N(f,m)=i^k\Lambda_N(f|_k W_N,k-m)\)。在权二时取 \(m=1\) 即得 \(2\pi i J_f(D,1)=-L(f,1)\)。
+
+\begin{example}\label{n2:exm:2606:delta-ratio}
+ 取 \(f=\Delta,\ w=10\)。由于 \(\Delta\) 的 Fourier 系数是实数，把 \(R_\Delta\) 的每个系数取实部，所得多项式 \(Q\) 恰好保留奇数 \(j\) 的各项。公式~\eqref{n2:eq:2606:triangle} 的各次代换都是实的，故 \(Q\) 也满足它。又由层一的反演关系，\(Q(X)=X^{10}Q(1/X)\)，于是可写为
+ \[
+       Q(X)=a(X+X^9)+b(X^3+X^7)+cX^5 .
+ \]
+ 将这三组单项式代入三角关系。取常数项得到 \(2a+2b+c=0\)。再比较二次项系数，第一组的贡献是 \(\binom92+9=45\)，第二组是 \(\binom72+\binom32=24\)，第三组是 \(\binom52=10\)。具体地，第一组在第二项展开为 \((1-X)^9+(1-X)\)，在第三项展开为 \(X^9(X-1)+X(X-1)^9\)，后一式的二次项是 \(9X^2\)。因此 \(45a+24b+10c=0\)。消去 \(c\)，得 \(b=-25a/4,\ c=21a/2\)。
+
+ 另一方面，式~\eqref{n2:eq:2606:poly} 给出 \(b=-120I_3(\Delta),\ c=-252I_5(\Delta)\)。由 \(25c=-42b\) 可得 \(25I_5(\Delta)=-20 I_3(\Delta)\)。代入式~\eqref{n2:eq:2606:critical}，约去阶乘与 \(2\pi\) 的公因子，便有
+ \[
+                  L(\Delta,6)=\frac{(2\pi)^2}{25}\,L(\Delta,4).
+ \]
+ 对 \(y>0\)，\(\Delta(iy)=e^{-2\pi y}\prod_{n\ge1}(1-e^{-2\pi ny})^{24}>0\)，故这两个临界值都非零。
+\end{example}
+
+\subsection{新形式临界值的代数性}
+\label{n2:subsec:2606:05}
+
+在 \(\Delta\) 的例子中，以 \((2\pi)^m\) 归一化后，两个同为偶数的临界整数给出了有理比值。对任意层的新形式，系数域 \(K_f=\mathbb Q(a_n(f):n\ge1)\) 取代了 \(\mathbb Q\)，还要对两种奇偶性分别选定周期。下面叙述 Shimura 临界值定理在本原扭曲、导子与层互素时的结论。\footnote{志村五郎（\OriginalHanName{しむら ごろう}，Gorō Shimura，1930--2019）研究了自守形式、复乘与模形式临界值的算术性质。}
+
+\begin{theorem}[Shimura 临界值定理]\label{n2:thm:2606:shimura}
+ 设 \(k\ge2\)，\(f\in S_k(\Gamma_0(N),\chi)\) 是归一化新形式。可以选取仅依赖于 \(f\) 的两个非零复数 \(u^+(f),u^-(f)\)。若 \(\xi\) 是导子 \(q\) 与 \(N\) 互素的本原 Dirichlet 特征，\(m\) 是满足 \(1\le m\le k-1\) 的整数，令 \(\delta=(-1)^m\xi(-1)\)。则
+ \[
+ \frac{L(f_\xi,m)}
+      {(2\pi i)^m\,\tau(\xi)\,u^{\delta}(f)}
+          \in K_f\,\mathbb Q(\xi).
+ \]
+ 这里 \(K_f\,\mathbb Q(\xi)\) 是系数域 \(K_f\) 与特征值域 \(\mathbb Q(\xi)\) 的合成域，后者由 \(\xi\) 的值生成。\(\tau(\xi)=\sum_{a\bmod q}\xi(a)e^{2\pi ia/q}\)，且 \(L(f_\xi,s)\) 的第 \(n\) 个系数为 \(a_n(f)\xi(n)\)。对导子一的平凡特征，约定 \(\tau(\xi)=1\)。
+\end{theorem}
+这个结论见 Raghuram 与 Shahidi 所述的 Shimura 定理\cite[第~23~页定理~3.2.3(1)，并参见第~21~页的 Gauss 和约定]{Raghuram-Shahidi-Period-Relations}。该文用负指数写出经典 Gauss 和。本书对 \(\tau(\xi)\) 取正指数。若改用负指数，将指标 \(a\) 换成 \(-a\) 即知所得的和等于 \(\xi(-1)\tau(\xi)\)。这个比值为 \(\pm1\)，被所有域自同构固定，因此两种约定给出的共轭关系相同。
+
+\ProseParagraphBreak
+
+所引定理还说明，可以为 \(f\) 的各个共轭形式相容地选取周期，使归一化的临界值随 \(f,\xi\) 的系数一起共轭。特别地，固定合成域 \(K_f\,\mathbb Q(\xi)\) 的每个复数域自同构都固定该归一化值，故此值属于这一合成域。若只要求归一化的值属于这一合成域，还可以分别将两个周期乘以 \(K_f^\times\) 中的元素。
+
+\ProseParagraphBreak
+
+取 \(\xi=1\) 时，式~\eqref{n2:eq:2606:critical} 中的 \(I_{m-1}(f)\) 等于 \(L(f,m)/(2\pi i)^m\) 乘以非零整数 \((-1)^m(m-1)!\)。于是 \(I_{m-1}(f)/u^{(-1)^m}(f)\in K_f\)。因此可对每一种奇偶性分别取同一个周期作为单位。给虚轴上的路径 \(D\) 配上 \(z^{m-1}\) 时，反射的本征值是 \((-1)^{m-1}\)；在这个临界值公式中按 \((2\pi i)^m\) 归一化，则所用周期的标号是 \((-1)^m\)。若某个临界值为零，公式仍成立，但不能用这个值来选定非零的周期。

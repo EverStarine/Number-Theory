@@ -1,0 +1,122 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第31章*　自守谱与迹公式
+% 纲要位置：数论计划纲要.md，第 2540 行。
+
+\OptionalChapter{自守谱与迹公式}{n2:ch:31}
+\BookChapterNumber{n2:ch:31}
+
+\begin{chapterabstract}
+ \hyperref[n2:ch:30]{上一章}固定两个尖点形式，让 Fourier 系数的下标变化。本章固定两个正下标，考察同权同层的尖点空间，按一组正交基对系数乘积作加权求和。将一个指数函数沿模群的陪集求和，得到 Poincaré 级数。计算它的 Fourier 系数，就能把这个加权和写成一个对角项与一个含 Kloosterman 和及 Bessel 函数的级数之和。这就是 Petersson 迹公式。换到权零的模曲面上，Kuznetsov 公式中的系数平均还要计入 Eisenstein 级数给出的连续谱。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+ \item 从指定的正频率构造 Poincaré 级数，按矩阵的底行求其 Fourier 系数，并用内积取出一个尖点形式的指定系数。
+ \item 比较同一级数的几何展开和正交展开，推导 Petersson 公式，估计非恒等陪集的总贡献。
+ \item 从 Laplace 本征方程求出 Maass 形式的 Fourier 展开，辨认 Kuznetsov 公式中尖点谱与 Eisenstein 连续谱各自的权重。
+ \item 用好素数及其平方构造放大器，估计单个新形式的权重，并由紧商上的核积分说明共轭类如何进入一般迹公式。
+ \end{itemize}
+\end{learninggoals}
+
+设 \(k\ge4\) 为偶数。怎样判断 \(S_k(\Gamma_0(N))\) 中有没有第一项 Fourier 系数非零的形式？取一组正交基，将每个基向量的第一项系数取模平方，除以该向量的 Petersson 范数平方，再把结果相加。若和为零，每个基向量的第一项系数都为零，整个空间便没有所求的形式。反之，只要这个和为正，至少有一个基向量符合要求。能否不先求出这组基，就算出这个和？
+
+\ProseParagraphBreak
+
+更一般地，可以固定两个正整数 \(m,n\)，将每个基向量在下标 \(m\) 处的系数取共轭，与下标 \(n\) 处的系数相乘，仍用上述权重求和。为直接计算这些配对的和，从频率为 \(m\) 的指数函数出发，按模群的陪集求和，构造满足权 \(k\) 变换律的尖点形式。与它作 Petersson 内积就能取出第 \(m\) 项系数。将它按正交基展开后再取第 \(n\) 项，得到的正是所求的系数和乘一个常数。另一方面，按矩阵的底行展开，同一个系数可以用 Kloosterman 和与 Bessel 函数算出。
+
+\ProseParagraphBreak
+
+权零时，层一模曲面上的双曲 Laplace 算子还有连续谱。比较两个正频率的系数时，除了对尖点本征函数求和，还要对 Eisenstein 级数的谱参数积分。常数函数的非零频率系数全为零，因而对这个平均没有贡献。最后回到全纯情形，用系数的模平方平均估计指定新形式的权重，再从算子迹出发说明共轭类怎样进入迹公式。
+
+\input{Part06/Chapter31/Section3101}
+\input{Part06/Chapter31/Section3102}
+\input{Part06/Chapter31/Section3103}
+\input{Part06/Chapter31/Section3104}
+
+\begin{chaptersummary}
+ Petersson 公式把同一个 Fourier 系数分别按正交基与矩阵陪集展开。恒等陪集的贡献为 \(\delta_{mn}\)，其余陪集按矩阵左下角分组，给出以 Kloosterman 和为系数的 Bessel 级数。全纯公式中的谱和只遍历有限维尖点空间，权零公式还要对 Eisenstein 参数作连续积分。用 Hecke 系数构造放大器后，模平方平均的非负性给出指定新形式的权重上界。在紧商上计算卷积算子的迹时，几何项按共轭类排列。商不紧时，对角积分可能在尖点发散，这就引出了截断。要比较不同群的迹公式，还须按稳定共轭类组合轨道积分。\hyperref[n2:ch:32]{下一章}会说明局部参数怎样从无分歧处的共轭类扩展到含惯性作用的数据。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:3101:cusp-zero}
+ 取整数 \(N>1,m\ge1\) 和偶权 \(k\ge4\)，令 \(\sigma=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)，故 \(\sigma\infty=0\)。求 \(\Gamma_0(N)\) 在尖点 \(0\) 的宽度，说明式~\eqref{n2:eq:3101:poincare} 经 \(\sigma\) 变换后为何没有底行首项为零的矩阵。由此证明
+ \((P_m|_k\sigma)(x+iy)=O_{k,m,N}(e^{-2\pi y/N})\)，其中 \(y\to\infty\)，隐常数与 \(x\) 无关。
+\end{exercise}
+\begin{solution}
+ 令 \(Tz=z+1\)。因为 \(\sigma T^h\sigma^{-1}=\left(\begin{smallmatrix}1&0\\-h&1\end{smallmatrix}\right)\)，它属于 \(\Gamma_0(N)\) 当且仅当 \(N\mid h\)，故最小正宽度为 \(N\)。若 \(\gamma\in\Gamma_0(N)\) 的底行为 \((c,d)\)，那么 \(\gamma\sigma\) 的底行为 \((d,-c)\)。假如 \(d=0\)，本原性将给出 \(c=\pm1\)，与 \(N>1,\ N\mid c\) 矛盾。\cref{n2:prop:3101:cusp} 的底行估计遂给出 \(P_m|_k\sigma=O_k(y^{1-k})\)。在周期坐标 \(q_0=e(z/N)\) 中，这个全纯函数可延拓到原点，并且在原点取零值。将它除以 \(q_0\)，商在原点附近仍然全纯，故在充分小的闭圆盘上有界。再乘回 \(|q_0|=e^{-2\pi y/N}\)，便得所求估计。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3102:weight-fourteen}
+ 在全模群上取权 \(14\)。分别计算
+ \[
+ \sum_{c\ge1}\frac{S(1,1;c)}c J_{13}(4\pi/c),\qquad
+ \sum_{c\ge1}\frac{S(1,2;c)}c J_{13}(4\pi\sqrt2/c).
+ \]
+\end{exercise}
+\begin{solution}
+ 全模群的尖点形式可除以 \(\Delta\)，故 \(S_{14}=\Delta M_2\)。由\secref{n2:sec:2405}知 \(M_2=0\)，于是 \(P_1\) 恒为零。取式~\eqref{n2:eq:3101:coeff} 中的 \(m=n=1\)，因 \(i^{-14}=-1\)，便有 \(0=1-2\pi\sum_{c\ge1}S(1,1;c)J_{13}(4\pi/c)/c\)，第一份和等于 \(1/(2\pi)\)。取 \(m=1,n=2\)，对角项消失，非对角和的系数为 \(-2\pi\,2^{13/2}\ne0\)，故第二份和等于零。由于这里的 Bessel 函数在原点有十三阶零点，两份和的绝对收敛均可直接从 \(|S(1,n;c)|\le c\) 看出。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3102:gram-rank}
+ 在层一取 \(k=24\)。证明 \(P_1,P_2\) 的 Gram 矩阵 \((\langle P_m,P_n\rangle)_{1\le m,n\le2}\) 正定，而任取三个正下标得到的三阶 Gram 行列式都等于零。
+\end{exercise}
+\begin{solution}
+ 由 \(S_{24}=\Delta M_{12}\) 及 \(M_{12}\) 的单项式基 \(E_4^3,E_6^2\) 知 \(\dim S_{24}=2\)。取其中的两个形式
+ \(f=E_4^3\Delta=q+O(q^2)\)、\(g=\Delta^2=q^2+O(q^3)\)，这里 \(q=e(z)\)。两者的消失阶不同，故构成一组基。若 \(uP_1+vP_2=0\)，先用 \(g\) 与它配对。由式~\eqref{n2:eq:3101:pair}，因 \(a_g(1)=0,\ a_g(2)=1\)，便得 \(\overline v\,\Gamma(23)/(8\pi)^{23}=0\)。再用 \(f\) 配对，由 \(a_f(1)=1\) 得 \(u=0\)。因此 \(P_1,P_2\) 线性无关，任意非零线性组合的 Petersson 范数平方均为正，故其 Gram 矩阵正定。任取三个 \(P_m\)，它们都在这个二维空间中，必有非平凡线性关系，用三者分别与该关系配对即知相应的 Gram 矩阵奇异。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3103:reflection}
+ 在全模群的模曲面上取反射 \(R(x+iy)=-x+iy\)。证明它与权零 Laplace 算子交换，并比较反射前后 Maass 尖点形式 \(u\) 的第 \(n\) 和第 \(-n\) 个 Fourier 系数。若 \(u\circ R=u\) 或 \(u\circ R=-u\)，分别写出 \(u\) 沿虚轴满足的边界条件。
+\end{exercise}
+\begin{solution}
+ 若 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\)，直接代入得 \(R\gamma R=\left(\begin{smallmatrix}a&-b\\-c&d\end{smallmatrix}\right)\)，仍属于全模群，故 \(R\) 可作用于商曲面。代入 \(-y^2(\partial_x^2+\partial_y^2)\) 时，两次对 \(x\) 求导产生的负号相消，\(y\) 则未变。对 \(n\ne0\)，展开中乘在 \(e(nx)\) 前的 \(K\)-Bessel 因子只依赖 \(|n|\) 和 \(y\)。把 \(x\) 换成 \(-x\)，因 \(e(-nx)=e((-n)x)\)，从而 \(\rho_{u\circ R}(n)=\rho_u(-n)\)。若 \(u\circ R=\varepsilon u\)，则 \(\rho_u(-n)=\varepsilon\rho_u(n)\)。当 \(\varepsilon=1\) 时，对 \(u(-x+iy)=u(x+iy)\) 求一次 \(x\) 导数再令 \(x=0\)，得到 \(\partial_x u(iy)=0\)；当 \(\varepsilon=-1\) 时，直接令 \(x=0\)，得到 \(u(iy)=0\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3103:zero-integrability}
+ 在宽一尖点中截取 \(y\ge Y\) 的部分，其中 \(Y>1\)。一个权零本征函数的常数项 \(U(y)\) 满足边界条件 \(U(Y)=1\)，本征值为 \(1/4-\nu^2\)，其中 \(0<\nu\le1/2\)。求在这段尖点上平方可积的解，并计算 \(YU'(Y)\) 与该解的范数平方。当 \(\nu\downarrow0\) 时，范数有什么变化？在 \(\nu=0\) 时，还能找到满足给定边值的平方可积解吗？
+\end{exercise}
+\begin{solution}
+ 常数项满足 \(-y^2U''=(1/4-\nu^2)U\)。它是 \(y^{1/2+\nu}\) 与 \(y^{1/2-\nu}\) 的线性组合。若第一项的系数非零，它在无穷远占优，模平方乘以 \(y^{-2}\) 后与 \(y^{-1+2\nu}\) 同阶，积分发散。因此只能保留第二项，再由 \(U(Y)=1\) 定出
+ \[
+ U(y)=(y/Y)^{1/2-\nu},\qquad YU'(Y)=\tfrac12-\nu .
+ \]
+ 水平周期为一，故这一解的范数平方是
+ \[
+ \int_Y^\infty (y/Y)^{1-2\nu}\frac{\mathrm dy}{y^2}
+ =\frac{1}{2\nu Y}.
+ \]
+ 当 \(\nu=1/2\) 时，解恰为常数 \(1\)，上式给出的 \(1/Y\) 正是截取区域的面积。当 \(\nu\downarrow0\) 时，范数平方趋于无穷。在临界值 \(\nu=0\) 处，解为 \(y^{1/2}(A+B\log y)\)。令 \(v=\log y\)，平方积分变成 \(\int_{\log Y}^\infty|A+Bv|^2\,\mathrm dv\)，只有零解使它有限，因而无法满足给定边值。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3103:eisenstein-prime}
+ 在式~\eqref{n2:eq:3103:eis-fourier} 中取 \(s=1/2+it\)。对 \(n>0\)，第 \(n\) 个 Fourier 项随 \(n\) 变化的算术因子为 \(\tau_{it}(n)=\sum_{ab=n}(a/b)^{it}\)。取素数 \(p\)，求实数 \(t\) 使第 \(p\) 项的算术因子为零，并计算同一点的第 \(p^2\) 项。给定所求的一个 \(t_0>0\)，构造一个偶整函数 \(h\)，使 \(h(t_0)=1,\ h(\pm i/2)=0\)，且 \(h\) 在每条有限宽水平带内沿实方向迅速衰减。
+\end{exercise}
+\begin{solution}
+ 在 \(p\) 处仅有两个因子分解，故 \(\tau_{it}(p)=2\cos(t\log p)\)，其零点是
+ \(t=(\ell+1/2)\pi/\log p,\ \ell\in\mathbb Z\)。在 \(p^2\) 处还须计入 \(p\cdot p\)，所以 \(\tau_{it}(p^2)=1+2\cos(2t\log p)=\tau_{it}(p)^2-1\)。因此第 \(p\) 项的算术因子为零时，第 \(p^2\) 项的算术因子等于 \(-1\)。
+
+ 取 \(h(t)=(t^2+1/4)e^{t_0^2-t^2}/(t_0^2+1/4)\)。偶性、整性和指定的三个函数值均可由代入检验。若 \(t=x+iy,\ |y|\le A\)，则 \(|e^{-t^2}|\le e^{A^2-x^2}\)，因此 \(|h(t)|\ll_{A,t_0}(1+x^2)e^{-x^2}\)，具有所需的衰减。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:3104:length}
+ 固定偶权 \(k\ge4\)，令层 \(N\) 沿素数趋于无穷。在式~\eqref{n2:eq:3104:bound} 的素数放大器中取 \(L=N^\alpha,\ 0<\alpha<1/2\)。用素数定理估计 \((L,2L]\) 中可用的素数个数，选择使所得上界衰减最快的幂指数 \(\alpha\)。若再允许 \(L\) 乘以 \(\log N\) 的幂，怎样平衡两项？
+\end{optionalexercise}
+\begin{solution}
+ 由于 \(2L<N\) 对充分大的 \(N\) 成立，区间中的素数都与层互素。把它们的个数记为 \(P\)，素数定理给出 \(P\sim L/\log L\)。因此式~\eqref{n2:eq:3104:bound} 给出的目标谱权上界为
+ \[
+  O_k\!\left(\frac{\log L}{L}
+           +\left(\frac{L^2}{N}\right)^{k-1}\right).
+ \]
+ 取 \(L=N^\alpha\)，两项中 \(N\) 的衰减指数分别为 \(\alpha\) 与 \((1-2\alpha)(k-1)\)。前者随 \(\alpha\) 增大，后者随之减小，故应取两者相等处 \(\alpha=(k-1)/(2k-1)\)。再写 \(L=N^\alpha(\log N)^\beta\)，此时 \(\log L\asymp_k\log N\)。提出公共因子 \(N^{-\alpha}\)，两项的对数幂分别为 \(1-\beta\) 与 \(2(k-1)\beta\)。令它们相等得到 \(\beta=1/(2k-1)\)，从而上界为
+ \[
+ O_k\!\left(N^{-(k-1)/(2k-1)}(\log N)^{(2k-2)/(2k-1)}\right).
+ \]
+\end{solution}
+
+\begin{exercise}\label{n2:ex:3104:permutation-trace}
+ 令 \(G=S_3,\ H=\{1,(12)\}\)。商集 \(X=H\backslash G\) 共有三个元素。每个 \(g\in G\) 以右乘作用在 \(X\) 上，在配备计数测度的函数空间 \(L^2(X)\) 上记 \(R(g)f(x)=f(xg)\)。令 \(T\) 为三个对换所对应算子 \(R(g)\) 的和。用固定点计数求 \(\operatorname{tr} T\)，再分别计算 \(T\) 在常数函数和与常数正交的函数上的作用。
+\end{exercise}
+\begin{solution}
+ 子群 \(H\) 恰好是 \(3\) 的稳定子，故可用 \(g^{-1}(3)\in\{1,2,3\}\) 标记陪集 \(Hg\)。右乘对换 \(\tau\) 后标记变为 \(\tau^{-1}g^{-1}(3)=\tau g^{-1}(3)\)。每个对换恰固定一个标记，其置换矩阵的迹为一，故 \(\operatorname{tr}T=3\)。若从一个固定标记 \(j\) 出发，三个对换中有一个固定 \(j\)，另外两个各把 \(j\) 送到一个不同的标记。所以 \((Tf)(j)=f(1)+f(2)+f(3)\)。在常数函数上 \(T\) 为三倍恒等，在与常数正交的二维子空间上，三个函数值之和为零，\(T\) 为零。按重数相加得到同一个迹 \(3\)。
+\end{solution}

@@ -1,0 +1,122 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第9章　算术概形与良好模型
+% 纲要位置：数论计划纲要.md，第 3155 行。
+
+\chapter{算术概形与良好模型}
+\label{n3:ch:09}
+\BookChapterNumber{n3:ch:09}
+
+\begin{chapterabstract}
+把数域上的方程写在整数环上，再逐个非零素理想取模，就得到同一族的各个特殊纤维。有的纤维中，两个根合为一个重根；对曲线，原来的光滑方程也可能约化出尖点。同一条数域曲线还可能有不同的整模型。本章从素谱出发构造这些模型，用固有性的赋值判据检验有理点能否延拓，考察平坦性怎样控制有限族的纤维长度和射影族的 Hilbert 多项式，再用微分与无穷小提升检验光滑性。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 在仿射图上用局部化和张量积计算截面、纤维及几何纤维，辨明点数和长度。
+ \item 给定分式域上的点，检验它能否唯一延拓到赋值环，说明固有性与分离性各起什么作用。
+ \item 判定有限代数何时局部自由，证明有限型族在整 Noether 底的某个稠密开集上平坦。
+ \item 由局部方程和相对微分检验光滑性、平展性，并比较正规化与吹起对特殊纤维的影响。
+\end{itemize}
+\end{learninggoals}
+
+\hyperref[n3:guide:03]{本编导读}中用方程 \(t^2=2\) 比较了三处约化：模七有两个根，模三要扩域才有根，模二的两个根重合。要把这些现象记录在同一个空间里，可以先取一个整系数的坐标环 \(\mathbb Z[t]/(t^2-2)\)。把系数换成 \(\mathbb Q\) 或 \(\mathbb F_p\)，就得到这个空间在相应点的纤维。模三的纤维和模二的纤维各只有一个闭点，但前者的坐标环是二次扩域，后者的坐标环中有一个非零元 \(t\)，其平方为零。纤维的结构会记录这一区别。
+
+\ProseParagraphBreak
+
+对\chapref{n3:ch:06}讨论过的椭圆曲线，也可以把整方程和它的约化放在这样的空间里。以 \(y^2=x^3+5\) 为例，模五后在仿射点 \((0,0)\) 处出现尖点。整模型在这个点处的局部环也不正则吗？回答这个问题，需要分别在总空间与特殊纤维上计算局部环。在\subsecref{n3:subsec:0401:02}中，我们已把仿射曲线的点看成坐标环的素理想。现在把这一做法用于整数环上的坐标环，就能在同一空间中研究各处的约化。在整数环的非零素理想处取局部模型时，还会用到第一卷第~5.3.4~小节的结论：数域的整数环在非零素理想处的局部化是离散赋值环。
+
+\input{Part03/Chapter09/Section0901}
+\input{Part03/Chapter09/Section0902}
+\input{Part03/Chapter09/Section0903}
+\input{Part03/Chapter09/Section0904}
+\input{Part03/Chapter09/Section0905}
+\input{Part03/Chapter09/Section0906}
+
+\begin{chaptersummary}
+回看 \(t^2=2\)，模三和模二的坐标环在各自底域上都是二维的。模三时，唯一闭点的局部环长度为一，剩余域 \(\mathbb F_9\) 的次数为二。模二时，剩余域就是 \(\mathbb F_2\)，而唯一闭点的局部环 \(\mathbb F_2[t]/(t^2)\) 的长度为二。这两个维数都是把各点的长度乘以剩余次数后相加得到的。对于有限局部自由模型，这个和等于模型的秩。至于分式域上的点能否延拓到赋值环，则可用赋值判据，通过固有性保证延拓存在，通过分离性保证延拓唯一。
+
+\ProseParagraphBreak
+
+在 \(y^2=x^3+5\) 的 \(\mathbb Z_{(5)}\) 模型中，闭点 \((5,x,y)\) 处的总空间局部环维数为二，极大理想由 \(x,y\) 生成，所以它是正则的。取模五后，特殊纤维在该点的极大理想仍需两个生成元，局部环却只有一维，因此模型到基底的态射在这里不光滑。\hyperref[n3:ch:10]{下一章}也要比较先在整模型上计算和先取剩余域两种做法，所求的对象将是线丛的截面和上同调。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:punctured-plane-functions}
+ 设 \(k\) 为域，令 \(U=\mathbb A^2_k\setminus\{(x,y)\}\)，其中 \((x,y)\) 表示原点的极大理想。求 \(\Gamma(U,\mathcal O_U)\)，并证明 \(U\) 不是仿射概形。
+\end{exercise}
+\begin{solution}
+ 记 \(A=k[x,y]\)。用 \(D(x),D(y)\) 覆盖 \(U\)，两图上的截面须在 \(D(xy)\) 上相等。因此整体截面环是 \(k(x,y)\) 中的交 \(A_x\cap A_y\)。若 \(a/x^m=b/y^n\)，则 \(ay^n=bx^m\)。在唯一分解整环 \(A\) 中，素元 \(x\) 不整除 \(y\)，故 \(x^m\mid a\)，这个截面属于 \(A\)。反向包含显然，故限制映射 \(A\to\Gamma(U,\mathcal O_U)\) 是同构。若 \(U\) 仿射，则对应于这个环同构的开浸入 \(U\hookrightarrow\operatorname{Spec}A\) 应为同构；它却漏掉了原点，故 \(U\) 不仿射。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:quadratic-orders-at-two}
+ 在 \(K=\mathbb Q(\sqrt5)\) 中取 \(A=\mathbb Z[\sqrt5]\)、\(B=\mathbb Z[\omega]\)，其中 \(\omega=(1+\sqrt5)/2\)。证明它们在倒置二后相同，并比较两份模型在二处的普通纤维、几何纤维和自然态射。
+\end{exercise}
+\begin{solution}
+ 由 \(\sqrt5=2\omega-1\) 得 \(A\subset B\)，倒置二后又有 \(\omega\in A[1/2]\)。两个环分别以 \(1,\sqrt5\) 和 \(1,\omega\) 为整数基。在二处，\(A/2A=\mathbb F_2[t]/((t+1)^2)\)，其唯一点的长度为二，扩到代数闭包后仍然如此。由于 \(\omega^2-\omega-1=0\)，而 \(z^2+z+1\) 在 \(\mathbb F_2\) 中无根，\(B/2B\) 是四元域。其普通纤维有一个剩余次数为二、长度为一的点；扩到代数闭包后，多项式有两个不同的根，得到两个约化点。由包含 \(A\subset B\) 得到的态射方向为 \(\operatorname{Spec}B\to\operatorname{Spec}A\)。在二处，环映射 \(A/2A\to B/2B\) 将 \(t\) 送到 \(1\)，因而杀掉 \(t+1\)。两个几何点在 \(\operatorname{Spec}(A/2A)\) 中都落到同一个点。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:thickness-node-sections}
+ 设 \(R\) 是离散赋值环，统一化元为 \(\pi\)。对整数 \(m\ge1\)，考察射影曲线族 \(XY=\pi^m Z^2\)。何时有 \(R\)-点约化为特殊纤维的交点 \([0:0:1]\)？若 \(m=1\)，经过分歧指数为 \(e\) 的有限离散赋值环扩张后，答案如何变化？
+\end{exercise}
+\begin{solution}
+ 把 \(R\)-点的齐次坐标取为至少一个是单位的整坐标。约化到该点要求 \(Z\) 为单位。令 \(Z=1\)，则 \(x,y\) 都在极大理想中，且 \(v(x)+v(y)=m\)。两个正整数之和至少为二；反之对 \(1\le j<m\)，可取 \(x=\pi^j,\ y=\pi^{m-j}\)。因此恰在 \(m\ge2\) 时有这种截面。扩张后若 \(\pi=u\varpi^e\)，其中 \(u\) 为单位，则 \(m=1\) 的方程成为 \(xy=u\varpi^e\)。同理须 \(e\ge2\)，且此时 \(x=\varpi,\ y=u\varpi^{e-1}\) 确实给出提升。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:finite-proper-valuations}
+ 设 \(B\) 是有限 \(A\)-代数。直接用赋值判据证明 \(\operatorname{Spec}B\to\operatorname{Spec}A\) 固有，并说明坐标环的哪项性质保证了延拓。
+\end{exercise}
+\begin{solution}
+ 给定赋值环 \(V\)、其分式域 \(F\) 以及相容的 \(A\to V,\ B\to F\)。每个 \(b\in B\) 在 \(A\) 上整，故其像 \(z\in F\) 满足 \(V\) 上的某个首一方程。若 \(z\notin V\)，则 \(z^{-1}\) 属于 \(V\) 的极大理想。把首一方程除以最高次幂 \(z^n\)，便得到 \(1\) 加上极大理想中的一个元素等于零，矛盾。故 \(B\to F\) 的像在 \(V\) 内，给出环映射 \(B\to V\)。它由 \(V\subset F\) 唯一确定。该态射有限型且分离，可应用\cref{n3:thm:scheme-valuative-proper}。这里把元素的整性转化为延拓的存在性。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:three-sections-flat}
+ 设 \(k\) 为域，令 \(A=k[t]\)，\(B=A[x,y]/(x^2-tx,xy,y^2-ty)\)。求 \(B\) 作为 \(A\)-模的秩，并比较 \(t\ne0\) 的几何纤维与 \(t=0\) 处纤维的点数、长度及各点的余切空间。
+\end{exercise}
+\begin{solution}
+ 用三个关系逐项降次，任一元素都是 \(1,x,y\) 的 \(A\)-线性组合。若 \(a+bx+cy=0\)，分别在 \((0,0),(t,0),(0,t)\) 这三个截面上代值，便得 \(a=0,\ tb=tc=0\)。因 \(A\) 为整环，\(b=c=0\)。故 \(B\) 自由且秩为三。在几何纤维的代数闭底域中，设 \(t\) 的像为 \(\lambda\ne0\)，三个截面给出三个不同的几何点；其极大理想两两互素。由中国剩余定理，三维纤维代数满射到三个剩余域的直积，比较维数可知为同构。每点的长度为一，几何纤维在该点的余切空间为零。
+
+ 在 \(t=0\) 处，纤维代数变为 \(k[x,y]/(x,y)^2\)。唯一的点有剩余域 \(k\)，极大理想以 \(x,y\) 为向量空间的基，平方为零，所以该点的长度为 \(1+2=3\)，纤维余切空间 \(\mathfrak m/\mathfrak m^2\) 为二维。这些计算在扩到代数闭包后同样成立。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:square-zero-arithmetic-lifts}
+ 在概形 \(\operatorname{Spec}\mathbb Z[i]\) 上，利用 \(\mathbb Z[i]=\mathbb Z[t]/(t^2+1)\)，求模五的点到 \(\mathbb Z/25\mathbb Z\) 的全部提升，再检验模二的点能否提升到 \(\mathbb Z/4\mathbb Z\)。将 \(\mathbb Z/4\mathbb Z\) 换成 \(\mathbb F_2[\epsilon]/(\epsilon^2)\) 又会怎样？
+\end{exercise}
+\begin{solution}
+ 模五时，满足 \(t^2=-1\) 的根为 \(2,3\)。将 \(2+5a\) 代入方程，模二十五有 \(t^2+1\equiv5(1+4a)\)，因此 \(a\equiv1\pmod5\)，唯一提升是 \(7\)。将 \(3+5a\) 代入则得 \(t^2+1\equiv5(2+6a)\)，因此 \(a\equiv3\pmod5\)，唯一提升是 \(18\)。两次都能唯一解出修正量，因为导数 \(2t\) 在这两个模五根处可逆。
+
+ 模二的根只有 \(1\)。把它提升到模四，所得坐标必为奇数，但任何奇数的平方模四都余一，因而 \(t^2+1\) 模四恒余二。在 \(\mathbb F_2[\epsilon]/(\epsilon^2)\) 中，提升必须形如 \(1+a\epsilon\)。由于 \(2=0\) 且 \(\epsilon^2=0\)，两个这样的元素都平方为一，因而都满足方程。同一个模二根沿第一种平方零扩张没有提升，沿第二种却有两个提升。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:inseparable-geometric-fibre}
+ 设 \(K=\mathbb F_3(s)\)，其中 \(s\) 是不定元。依次添加满足 \(\alpha^3=s\)、\(i^2=-1\) 的元素，得到 \(M=K(\alpha)\) 和 \(L=M(i)\)。求两步扩张的次数，并确定 \(\operatorname{Spec}L\) 在 \(K\) 的代数闭包上有几个点，每个点的局部环有多长。分别判断 \(K\to M\)、\(M\to L\) 与 \(K\to L\) 是否平坦、是否平展。
+\end{exercise}
+\begin{solution}
+ \(T^3-s\) 在离散赋值环 \(\mathbb F_3[s]_{(s)}\) 上满足 Eisenstein 判据，故 \([M:K]=3\)。由 \(s=\alpha^3\) 知 \(M=\mathbb F_3(\alpha)\)，其中 \(\alpha\) 是超越元。若 \(-1\) 是 \(M\) 中的平方，清去分母便得到两个非零多项式满足 \(a^2=-b^2\)；比较首项系数，这在 \(\mathbb F_3\) 中不可能。因此 \(U^2+1\) 在 \(M\) 上不可约，\([L:M]=2\)。三种扩张都是有限自由的，因而平坦，秩分别为 \(3,2,6\)。
+
+ 在 \(\overline K\) 中取 \(c^3=s\) 及 \(j^2=-1\)。由于 \(j\ne-j\)，中国剩余定理给出
+ \[
+   L\otimes_K\overline K
+    \simeq \overline K[T,U]/((T-c)^3,(U-j)(U+j))
+    \simeq \bigl(\overline K[\epsilon]/(\epsilon^3)\bigr)^{\!2}.
+ \]
+ 这里的平方表示两个环的直积。几何纤维有两个点，每个点的局部环都以 \(1,\epsilon,\epsilon^2\) 为基，长度为三。在 \(M\) 上，多项式 \(U^2+1\) 在 \(i\) 处的导数 \(2i\) 可逆，故 \(M\to L\) 平展。在 \(K\) 上，关系 \(\alpha^3=s\) 的微分为零，故 \(\Omega_{M/K}=M\,\mathrm d\alpha\)。添加 \(i\) 后唯一新增的微分关系是 \(2i\,\mathrm di=0\)，所以 \(\Omega_{L/K}=L\,\mathrm d\alpha\)。这两个微分模都非零，\(K\to M\) 与 \(K\to L\) 都不平展。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:blowup-special-base-change}
+ 设 \(R\) 为离散赋值环，\(\pi\) 为统一化元。在 \(\operatorname{Spec}R[x]\) 上沿 \((\pi,x)\) 吹起。先吹起再取特殊纤维，与先取特殊纤维再沿该理想的像吹起，所得的态射是否相同？
+\end{exercise}
+\begin{solution}
+ 先吹起时，在\cref{n3:exm:vertical-blowup-node}的第二张图上，特殊纤维满足 \(xv=0\)，到原仿射直线的映射保留 \(x\)。在 \(x=0\) 上方，这张图含一条以 \(v\) 为坐标的仿射直线，与第一张图上一条以 \(u\) 为坐标的仿射直线按 \(uv=1\) 黏合成 \(\mathbb P^1_k\)，其中 \(k=R/(\pi)\)。
+
+ 若先取特殊纤维，中心理想在 \(k[x]\) 中的像是 \((x)\)。它的 Rees 代数 \(k[x][xT]\) 是由一个一次元 \(xT\) 生成的多项式环，取相对 \(\operatorname{Proj}\) 便得到 \(\operatorname{Spec}k[x]\)，所得态射是恒等映射。因此第二种做法在 \(x=0\) 上方只有一个点。
+
+ 相对 \(\operatorname{Proj}\) 与取特殊纤维相容，所以可以在取 \(\operatorname{Proj}\) 之前比较两种做法所得的分次环。先吹起时，原 Rees 代数的一次部分 \(I=(\pi,x)\) 张量到 \(k\) 后是 \(I/\pi I\)。\(\pi\) 在其中的类仍非零，因为若 \(\pi\in\pi I\)，约去 \(\pi\) 就会得到 \(1\in I\)。先取特殊纤维时，一次部分却是 \(I\) 在 \(k[x]\) 中的像，\(\pi\) 已被映为零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:potential-good-six}
+ 设 \(E/\mathbb Q_5\) 由 \(y^2=x^3+5\) 给出。若 \(E\) 在一个有限扩张上有好约化，证明该扩张的分歧指数被六整除，并给出一个分歧指数为六且能取得好约化的扩张。
+\end{exercise}
+\begin{solution}
+ 设扩张的归一化赋值为 \(w\)，分歧指数为 \(e=w(5)\)。原判别式为 \(-432\cdot25\)，在扩张后的赋值为 \(2e\)。若能取得好约化，依\cref{n3:prop:reduction-type}便有判别式为单位的整 Weierstrass 方程。坐标变换使判别式相差一个十二次幂，故 \(12\mid2e\)，即 \(6\mid e\)。反过来取 \(\pi^6=5\)，其多项式在五处满足 Eisenstein 判据，\(L=\mathbb Q_5(\pi)\) 是六次全分歧扩张。令 \(x=\pi^2X,\ y=\pi^3Y\)，原方程化成 \(Y^2=X^3+1\)，判别式 \(-432\) 是五进单位。因此 \(E_L\) 有好约化。
+\end{solution}

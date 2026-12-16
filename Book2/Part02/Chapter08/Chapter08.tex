@@ -1,0 +1,249 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：## 第8章　素数定理及其等差数列形式
+% 纲要位置：数论计划纲要.md，第 1607 行。
+
+\chapter{素数定理及其等差数列形式}
+\label{n2:ch:08}
+\BookChapterNumber{n2:ch:08}
+
+\begin{chapterabstract}
+	本章先用二项式系数估计素数个数，再研究固定模数下，各个互素剩余类中的素数占多大比例。对 Euler 乘积取对数并应用特征正交关系，可以比较各类素数带 \(p^{-\sigma}\) 权的和。非主特征的 \(L\) 函数在 \(1\) 处非零，所以各类分到的发散主项都来自主特征的 \(L\) 函数在 \(1\) 处的极点。若直接数出上限 \(x\) 以内的素数，则对 Euler 乘积取负对数导数，用整条直线 \(\Re s=1\) 上的无零性和 Wiener--Ikehara 定理求出计数的渐近式。
+\end{chapterabstract}
+
+\begin{learninggoals}
+	\begin{itemize}
+  \item 从中央二项式系数估计素因子的贡献，证明 Chebyshev 双边估计和 Bertrand 定理。
+  \item 对非主特征 \(\chi\)，分实和非实两种情况证明 \(L(1,\chi)\ne0\)，并用特征正交性计算互素类的 Dirichlet 密度。
+  \item 用非负三角多项式排除边界零点，从平滑积分的极限推出非负系数的部分和渐近式。
+  \item 将素数幂的计数还原为素数的计数，确定固定模数渐近式中误差所依赖的参数。
+ \end{itemize}
+\end{learninggoals}
+
+奇素数中，哪些能写成两个整数的平方和？由第一卷的二平方和定理（定理~3.4.2），恰好是除以 \(4\) 余 \(1\) 的那些。若把所有不超过 \(x\) 的奇素数列出来，有多大比例能写成这样的平方和？随着 \(x\) 增大，这个比例会不会趋于一个确定的数？要回答这个问题，需要分别数出除以 \(4\) 余 \(1\) 和余 \(3\) 的素数。
+
+\ProseParagraphBreak
+
+先取上限 \(10\)，这样只须检查 \(3,5,7\) 三个奇素数。其中 \(5\) 除以 \(4\) 余 \(1\)，确有 \(5=1^2+2^2\)。而 \(3,7\) 除以 \(4\) 都余 \(3\)，所以能写成两个整数的平方和的奇素数只占 \(1/3\)。上限继续增大，就要找一种能同时处理许多素数的办法。
+
+\ProseParagraphBreak
+
+一种办法是把上限去掉，改为给每个素数 \(p\) 记上 \(p^{-\sigma}\) 的权重，其中 \(\sigma>1\)。这样可以把所有素数的权重相加，且和是有限的。随着 \(\sigma\) 向 \(1\) 降低，大素数所受的衰减减弱，两组素数的权重和都逐渐增大。要问余 \(1\) 的素数在这两组的总权重中占多少，可以先比较两个和怎样随 \(\sigma\) 变化。本章从 Euler 乘积的对数中取出这些权重，并用特征区分两组。
+
+\ProseParagraphBreak
+
+若回到原先按上限 \(x\) 计数的问题，可以改对 Euler 乘积取负对数导数。这样展开时，对每个素数幂 \(p^k\) 计入 \(\log p\)，再按 \(p^k\) 本身除以 \(4\) 的余数分组。仍取 \(x=10\)，余 \(1\) 的组中有 \(5\)，还有 \(9=3^2\)，两项合计为 \(\log5+\log3\)。余 \(3\) 的组中只有 \(3,7\)，合计为 \(\log3+\log7\)。回到原先的素数个数时，需要先扣掉 \(9\) 带来的 \(\log3\)，再用部分求和去掉其余各项的对数权。
+
+\ProseParagraphBreak
+
+同样的步骤可用于任意固定模数 \(q\) 的互素剩余类。难点在于从负对数导数求出上限 \(x\) 以内的加权和。特征 \(L\) 函数的延拓已在\cref{n2:thm:dirichlet-l-continuation}建立。\(L(s,\chi)\) 的每个零点都会给负对数导数带来一个极点。为应用 Wiener--Ikehara 定理，须证明在直线 \(\Re s=1\) 上，负对数导数的极点只来自主特征的 \(L\) 函数在 \(1\) 处的极点。这就要排除各个 \(L\) 函数在整条直线上的零点。
+
+\input{Part02/Chapter08/Section0801}
+\input{Part02/Chapter08/Section0802}
+\input{Part02/Chapter08/Section0803}
+\input{Part02/Chapter08/Section0804}
+\input{Part02/Chapter08/Section0805}
+\input{Part02/Chapter08/Section0806}
+
+\begin{chaptersummary}
+	在不超过 \(10\) 的奇素数中，除以 \(4\) 余 \(1\) 的占 \(1/3\)。当上限 \(x\) 趋于无穷时，除以 \(4\) 余 \(1\) 和余 \(3\) 的素数各有 \(x/(2\log x)+o(x/\log x)\) 个，所以两类各占的比例趋于 \(1/2\)。若改用 \(p^{-\sigma}\) 为每个素数 \(p\) 加权，当 \(\sigma\downarrow1\) 时，两类素数的权重和都有主项 \(\tfrac12\log(1/(\sigma-1))\)。两种计数所得的比例都趋于 \(1/2\)。
+
+ \ProseParagraphBreak
+
+ 固定整数 \(q\ge1\) 和满足 \((a,q)=1\) 的整数 \(a\)。两种计数都用特征正交关系筛选 \(a\bmod q\) 这个剩余类。在 Euler 乘积的对数展开中按特征正交公式作加权平均，只留下模 \(q\) 与 \(a\) 同余的素数和素数幂，其中高次素数幂的总贡献在 \(\sigma\downarrow1\) 时有界。
+
+ \ProseParagraphBreak
+
+ 在负对数导数的展开中作同样的平均，如果 \(n\equiv a\pmod q\)，第 \(n\) 个系数就是 \(\Lambda(n)\)，否则为零。所得级数的亚纯延拓在 \(s=1\) 有留数为 \(1/\varphi(q)\) 的单极点，并在直线 \(\Re s=1\) 的其余点全纯。由 Wiener--Ikehara 定理，加权和的主项是 \(x/\varphi(q)\)。扣除高次素数幂后，所减去的权重总和为 \(O(\sqrt x)\)，所以不改变主项。再用部分求和去掉每个素数的对数权，即得固定模数的等差数列素数定理。\hyperref[n2:ch:09]{下一章}将研究怎样利用零点的位置估计余项。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:pnt-prime-powers-sharp}
+	对实数 \(x\ge4\)，进一步比较 \(\psi(x)-\theta(x)\) 与 \(\theta(\sqrt x)\)，证明
+	\[
+		\psi(x)-\theta(x)=\theta(\sqrt x)+O(x^{1/3}),\qquad
+		\psi(x)-\theta(x)\asymp\sqrt x .
+	\]
+	在 \(x=16\) 处分别算出左端和 \(\theta(\sqrt x)\)。
+\end{exercise}
+\begin{solution}
+	在\eqref{n2:eq:pnt-prime-power-gap}中取出 \(j=2\) 的项。由\cref{n2:thm:pnt-chebyshev-bounds}，\(j=3\) 贡献 \(O(x^{1/3})\)，\(j\ge4\) 的每一项均为 \(O(x^{1/4})\)，共有 \(O(\log x)\) 项。由于 \(x^{-1/12}\log x\) 有界，合起来至多为 \(O(x^{1/3})\)。又因所有项非负且 \(\theta(\sqrt x)\asymp\sqrt x\)，第二个结论随即成立。
+
+	不超过 \(16\) 的高次素数幂为 \(4,8,9,16\)。因此 \(\psi(16)-\theta(16)=3\log2+\log3=\log24\)，其中素数的平方 \(4,9\) 共贡献 \(\theta(4)=\log6\)。余下的两项 \(8,16\) 各贡献 \(\log2\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-fixed-dilation}
+	固定实数 \(a>2\)。只利用\cref{n2:thm:pnt-chebyshev-bounds}证明，当 \(x\to\infty\) 时，
+	\[
+		\pi(ax)-\pi(x)\asymp_a \frac{x}{\log x}.
+	\]
+	说明把同一证明用于 \(a=2\) 时，哪一步失去正的下界。
+\end{exercise}
+\begin{solution}
+	任取 \(0<\varepsilon<(a-2)\log2/a\)。对充分大的 \(x\)，上述定理给出
+	\[
+		\theta(ax)-\theta(x)
+		\ge ax(\log2-\varepsilon)-x\log4
+		=\bigl((a-2)\log2-a\varepsilon\bigr)x .
+	\]
+	区间 \((x,ax]\) 中每个素数贡献至多 \(\log(ax)\)，故把该下界除以 \(\log(ax)\) 就得到所需的计数下界。上界由 \(\pi(ax)-\pi(x)\le\pi(ax)\ll ax/\log(ax)\) 得出。因 \(a\) 固定，\(\log(ax)/\log x\to1\)。当 \(a=2\) 时，即使令 \(\varepsilon\) 趋于零，一次项系数 \(-2\varepsilon\) 也只能从负侧趋于零。\cref{n2:thm:pnt-bertrand}用的是二项式系数中不同素数段的具体贡献。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-prime-reciprocal-product}
+	由\eqref{n2:eq:pnt-reciprocal-asymptotic}证明存在常数 \(C>0\) 使
+	\[
+		\prod_{p\le x}(1-1/p)^{-1}
+		=C\log x\left(1+O\left(\frac1{\log x}\right)\right)
+		\qquad(x\to\infty).
+	\]
+	用 \(B_1\) 和一个绝对收敛的级数写出 \(C\)。
+\end{exercise}
+\begin{solution}
+	对有限乘积取对数，展开 \(-\log(1-1/p)\)。一次项之和由式\eqref{n2:eq:pnt-reciprocal-asymptotic}给出。其余各项非负，且固定 \(p\) 时总和至多为 \(\sum_{k\ge2}p^{-k}=1/(p(p-1))\)。因此
+	\[
+		K=\sum_p\sum_{k\ge2}\frac1{kp^k}
+	\]
+	绝对收敛，删去 \(p>x\) 的尾部至多删掉
+	\(\sum_{m>\lfloor x\rfloor}1/(m(m-1))=1/\lfloor x\rfloor\)（\(x\ge2\)）。原乘积的对数于是为 \(\log\log x+B_1+K+O(1/\log x)\)。两边取指数，并用 \(u\to0\) 时 \(e^u=1+O(|u|)\)，即得结论，其中 \(C=\exp(B_1+K)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:character-product-eight-coefficients}
+ 设 \(\prod_{\chi\in\widehat U_8}L(s,\chi)=\sum_{n\ge1}b(n)n^{-s}\)，其中 \(\Re s>1\)。确定 \(b(n)\ne0\) 的充要条件，并计算 \(b(17^2\cdot3^4\cdot5^2)\)。
+\end{exercise}
+\begin{solution}
+ 模 \(8\) 的单位 \(1\) 的阶为 \(1\)，其余三个单位 \(3,5,7\) 的阶都为 \(2\)。令 \(T=p^{-s}\)。式\eqref{n2:eq:character-product-local-orders}在 \(p=2\) 的因子为 \(1\)，在 \(p\equiv1\pmod8\) 的因子为 \((1-T)^{-4}\)，在其余奇素数处的因子为 \((1-T^2)^{-2}\)。把 \((1-T)^{-4}\) 写成四个几何级数的乘积，其中 \(T^k\) 的系数等于和为 \(k\) 的四元非负整数有序组的个数 \(\binom{k+3}{3}\)。同理，将两个关于 \(T^2\) 的几何级数相乘，\(T^{2j}\) 的系数是 \(j+1\)，奇次项均为零。故 \(b(n)\ne0\) 当且仅当 \(n\) 为奇数，且每个模 \(8\) 同余于 \(3,5,7\) 的素数在 \(n\) 中的指数均为偶数。题给三种素数的幂互素，将各自的系数相乘得到 \(\binom{5}{3}(2+1)(1+1)=60\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:progression-three-abel-difference}
+ 对实数 \(\sigma>1\)，设 \(\Delta(\sigma)=P_{3,1}(\sigma)-P_{3,2}(\sigma)\)。用绝对收敛的级数表示 \(\lim_{\sigma\downarrow1}\Delta(\sigma)\)，并判定此极限的符号。
+\end{exercise}
+\begin{solution}
+ 令 \(\chi_3\) 为模 \(3\) 的实非主特征。它在两个单位上分别取 \(1,-1\)，故 \(\Delta(\sigma)=\sum_p\chi_3(p)p^{-\sigma}\)。对实数 \(\sigma>1\)，\(L(\sigma,\chi_3)\) 为正，且在 \(1\) 处仍为正。由式\eqref{n2:eq:prime-power-log-remainder}中余项的绝对收敛和\cref{n2:exm:dirichlet-three-at-one}，
+ \[
+    \lim_{\sigma\downarrow1}\Delta(\sigma)=
+       \log\frac{\pi}{3\sqrt3}-
+       \sum_{p\ne3}\sum_{k\ge2}\frac{\chi_3(p)^k}{kp^k}.
+ \]
+ 对每个 \(p\ne3\) 置 \(x=\chi_3(p)/p\)。相应的内和是 \(-\log(1-x)-x\)，由 \(\log u<u-1\) 对 \(u=1-x>0,\ u\ne1\) 可知它严格为正。因为 \(\pi<3\sqrt3\)，第一项也严格为负，所以所求极限小于零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:progression-induced-small-real-values}
+ 令 \(\chi_4\) 为模 \(4\) 的非主特征，\(y\ge2\)。构造一个导子始终为 \(4\) 的实特征族，使其在 \(1\) 处的 \(L\) 值随 \(y\to\infty\) 趋于零。
+\end{exercise}
+\begin{solution}
+ 取 \(q_y=4\prod_{p\le y,\ p\equiv1\bmod4}p\)，令 \(\chi_y\) 为 \(\chi_4\) 诱导到模 \(q_y\) 的特征。模 \(1,2\) 都只有主特征，故 \(\chi_4\) 是本原特征。因诱导特征的本原来源唯一，每个 \(\chi_y\) 的导子都是 \(4\)。新增的素数满足 \(\chi_4(p)=1\)，所以式\eqref{n2:eq:progression-induced-at-one}给出
+ \[
+  0<L(1,\chi_y)=L(1,\chi_4)\prod_{\substack{p\le y\\p\equiv1\bmod4}}
+                  (1-1/p)
+   \le L(1,\chi_4)\exp\left(-\sum_{\substack{p\le y\\p\equiv1\bmod4}}\frac1p\right).
+ \]
+ 最后一个不等式对每个因子使用了 \(1-u\le e^{-u}\)。由\cref{n2:thm:dirichlet-primes-progression}，模 \(4\) 余 \(1\) 的素数的倒数和发散。故指数趋于负无穷，右边趋于零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:progression-polynomial-crt-density}
+ 求同时满足 \(p\equiv5\pmod8\) 与 \(p^2+p+1\equiv0\pmod7\) 的素数集合 \(S\) 的 Dirichlet 密度。若只在 \(p\equiv5\pmod8\) 的素数中按权 \(p^{-\sigma}\) 比较，\(S\) 所占的比例在 \(\sigma\downarrow1\) 时趋于多少？
+\end{exercise}
+\begin{solution}
+ 在 \(\mathbb F_7[X]\) 中 \(X^2+X+1=(X-2)(X-4)\)，所以第二个同余条件等价于 \(p\) 模 \(7\) 余 \(2\) 或 \(4\)。写 \(p=5+8k\)，即有 \(p\equiv5+k\pmod7\)，两个条件分别给出 \(k\equiv4,6\pmod7\)。因此 \(S\) 是模 \(56\) 的 \(37,53\) 两个单位类中的素数。由\cref{n2:thm:dirichlet-density-progression}，所求密度是 \(2/\varphi(56)=2/24=1/12\)。所有 \(p\equiv5\pmod8\) 的素数具有密度 \(1/4\)。将两个加权和同时除以 \(\log(1/(\sigma-1))\)，分母所得极限为正，因此它们的比趋于 \((1/12)/(1/4)=1/3\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-trig-weights}
+ 取 \(a,b,c>0\)，设 \(P(u)=a+b\cos u+c\cos(2u)\) 对所有实数 \(u\) 非负，且 \(P(\pi)=0\)。证明 \(b/a\le4/3\)，并确定等号情形。
+\end{exercise}
+\begin{solution}
+ 由 \(P(\pi)=0\) 得 \(b=a+c\)。令 \(y=\cos u\)，则
+ \[
+  P(u)=2cy^2+(a+c)y+a-c=(1+y)(2cy+a-c).
+ \]
+ 对 \(-1<y\le1\)，第一因子为正，因此第二因子非负。令 \(y\downarrow-1\) 得 \(a-3c\ge0\)。反过来，若 \(a\ge3c\)，第二因子在整个区间的最小值为 \(a-3c\)，故确有非负性。于是 \(b/a=1+c/a\le4/3\)，等号恰在 \((a,b,c)=c(3,4,1)\) 时成立。这给出了式\eqref{n2:eq:pnt-trig-log}中三项的相对权重。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-parity-omega}
+	设 \(\Omega(n)\) 是 \(n\) 的素因子总数，重复的素因子按重数计，\(\Omega(1)=0\)。证明 \(\Omega(n)\) 为偶数与为奇数的正整数各占自然密度 \(1/2\)。
+\end{exercise}
+\begin{solution}
+	记 \(\lambda(n)=(-1)^{\Omega(n)}\)。由唯一分解，\(\Omega(mn)=\Omega(m)+\Omega(n)\)，所以 \(\lambda\) 是完全乘法函数，且 \(\lambda(p)=-1\)。在 \(\Re s>1\) 内各乘积绝对收敛，用 \((1+p^{-s})^{-1}=(1-p^{-s})/(1-p^{-2s})\) 得
+	\[
+	 \sum_{n\ge1}\lambda(n)n^{-s}
+	 =\prod_p(1+p^{-s})^{-1}
+	 =\frac{\zeta(2s)}{\zeta(s)}.
+	\]
+	当 \(\Omega(n)\) 为偶数时，\(a_n=1+\lambda(n)\) 等于 \(2\)，为奇数时等于 \(0\)。这个非负序列的 Dirichlet 级数为 \(\zeta(s)+\zeta(2s)/\zeta(s)\)。由\cref{n2:lem:zeta-line-one-landau}，\(\zeta\) 在 \(\Re s=1\) 上除 \(1\) 外均全纯且非零。在 \(1\) 处，\(\zeta\) 的简单极点对应 \(1/\zeta\) 的简单零点。又因 \(\zeta(2s)\) 在边界上全纯，故级数减去 \(1/(s-1)\) 后在整条边界上都有全纯延拓。由\cref{n2:thm:pnt-tauber-boundary}，\(\sum_{n\le x}a_n=x+o(x)\)。除以 \(2\) 即得 \(\Omega(n)\) 为偶数的计数 \(x/2+o(x)\)，再从 \(\lfloor x\rfloor\) 中减去这个计数，就得到 \(\Omega(n)\) 为奇数的计数。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-canceling-pairs}
+	令 \(a_{2^k}=2^k,\ a_{2^k+1}=-2^k\)（\(k\ge1\)），其余 \(a_n=0\)。证明其 Dirichlet 级数在 \(\Re s>1\) 绝对收敛，且可全纯延拓到 \(\Re s>0\)。求 \(x^{-1}\sum_{n\le x}a_n\) 的上极限和下极限。
+\end{exercise}
+\begin{solution}
+	设 \(\sigma=\Re s>1\)。两个相邻非零项绝对值之和至多 \(2\cdot2^{k(1-\sigma)}\)，可对 \(k\) 求和。在这个半平面内将它们合并，得到
+	\[
+	 F(s)=\sum_{k\ge1}2^k
+	 \big((2^k)^{-s}-(2^k+1)^{-s}\big)
+	 =s\sum_{k\ge1}2^k\int_{2^k}^{2^k+1}t^{-s-1}\,\mathrm dt.
+	\]
+	在 \(\sigma\ge\eta>0\) 上，右边第 \(k\) 项的模至多 \(|s|2^{-k\eta}\)，故这串全纯函数在 \(\Re s>0\) 的每个紧集上一致收敛，给出所求延拓。对 \(2^k\le x<2^k+1\)，部分和等于 \(2^k\)，其余 \(x\ge1\) 处均为零。所求比值处于 \([0,1]\)，在 \(x=2^k,2^k+1\) 分别取 \(1,0\)，所以上极限为 \(1\)，下极限为 \(0\)。这里可以取 \(R=0\)，但每个正项后的负项都让部分和立刻降回零，因而不能从局部平均反推单点的上、下界。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-shifted-abscissa}
+	设 \(\beta>0,\ R\ge0,\ a_n\ge0\)，且 \(F(s)=\sum_{n\ge1}a_n n^{-s}\) 在 \(\Re s>\beta\) 收敛。若 \(F(s)-R/(s-\beta)\) 在 \(\Re s=\beta\) 的每一点都从右侧连续延拓到边界，证明
+	\(\sum_{n\le x}a_n=(R/\beta)x^\beta+o(x^\beta)\)。据此求 \(\sum_{n\le x}\varphi(n)\) 的主项，其中 \(\varphi\) 是 Euler 函数。
+\end{exercise}
+\begin{solution}
+	令 \(b_n=n^{1-\beta}a_n\)。它的 Dirichlet 级数为 \(F(s+\beta-1)\)，在 \(\Re s=1\) 上满足\cref{n2:thm:pnt-tauber-boundary}的条件，故 \(B(x)=\sum_{n\le x}b_n=Rx+o(x)\)。当 \(\beta=1\) 时这已是结论。对 \(\beta\ne1\)，部分求和给出
+	\[
+	 \sum_{n\le x}a_n=x^{\beta-1}B(x)-(\beta-1)\int_1^x B(t)t^{\beta-2}\,\mathrm dt.
+	\]
+	代入 \(B(t)=Rt+E(t)\)，主项合计为 \(Rx^\beta/\beta+R(\beta-1)/\beta\)。给定 \(\varepsilon>0\)，取 \(U\) 使 \(t\ge U\) 时 \(|E(t)|\le\varepsilon t\)。积分中误差在 \([1,U]\) 上有界，在 \([U,x]\) 上的绝对值至多 \(\varepsilon x^\beta/\beta\)（乘以 \(|\beta-1|\) 前）。又 \(x^{\beta-1}E(x)=o(x^\beta)\)，故所有误差及常数项合计为 \(o(x^\beta)\)。
+
+	由 \(\varphi(n)=n\sum_{d\mid n}\mu(d)/d\)，写 \(n=dm\)，在 \(\Re s>2\) 由绝对收敛得
+	\[
+	  F(s)=\sum_{d,m\ge1}\frac{\mu(d)m}{(dm)^s}
+	      =\left(\sum_{d\ge1}\frac{\mu(d)}{d^s}\right)
+	       \left(\sum_{m\ge1}m^{1-s}\right)
+	      =\frac{\zeta(s-1)}{\zeta(s)}.
+	\]
+	分母在 \(\Re s>1\) 无零点，分子在 \(\Re s=2\) 上只有 \(s=2\) 处留数为 \(1\) 的简单极点。取 \(\beta=2,\ R=1/\zeta(2)\)，得到 \(\sum_{n\le x}\varphi(n)=x^2/(2\zeta(2))+o(x^2)\)。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-square-residues}
+ 固定 \(q\ge2\) 及互素剩余类 \(a\bmod q\)，令 \(r_q(a)\) 为模 \(q\) 的单位群中 \(b^2=a\) 的解数。证明
+ \[
+  \psi(x;q,a)-\theta(x;q,a)
+    =\frac{r_q(a)}{\varphi(q)}\sqrt x+o_q(\sqrt x).
+ \]
+ 对模 \(4\) 的 \(3\) 类，进一步求出这个差的首项。
+\end{exercise}
+\begin{solution}
+ 先计算素数平方的总权重。满足 \(p^2\equiv a\pmod q\) 的素数 \(p\) 必与 \(q\) 互素，且其剩余类正好是 \(b^2=a\) 的 \(r_q(a)\) 个解之一。平方项的总权重是
+ \(\sum_{b^2=a}\theta(\sqrt x;q,b)\)，由\cref{n2:thm:pnt-ap-fixed}等于 \(r_q(a)\sqrt x/\varphi(q)+o_q(\sqrt x)\)。没有平方根时，这笔和为零。所有 \(k\ge3\) 的 \(p^k\) 即使不加同余限制，总权也为 \(O(x^{1/3}\log x)=o(\sqrt x)\)。
+
+ 对 \(a=3\bmod4\)，所有偶次幂都不合条件；奇素数的奇次幂与其底数模 \(4\) 同余。除去一次幂后，立方贡献 \(\theta(x^{1/3};4,3)\sim x^{1/3}/2\)，五次及更高幂的总权为 \(O(x^{1/5}\log x)=o(x^{1/3})\)。故所求差与 \(x^{1/3}/2\) 渐近相等。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-moving-reciprocal-interval}
+ 固定实数 \(\lambda>1\)、整数 \(q\ge1\) 和互素剩余类 \(a\bmod q\)。证明
+ \[
+  \lim_{x\to\infty}\sum_{\substack{x<p\le x^\lambda\\p\equiv a\bmod q}}\frac1p
+       =\frac{\log\lambda}{\varphi(q)} .
+ \]
+\end{exercise}
+\begin{solution}
+ 记 \(P(t)=\pi(t;q,a)\)。对区间 \((x,y]\) 作部分求和，得到
+ \[
+  \sum_{\substack{x<p\le y\\p\equiv a\bmod q}}\frac1p
+     =\frac{P(y)}y-\frac{P(x)}x+\int_x^y\frac{P(t)}{t^2}\,\mathrm dt .
+ \]
+ 取 \(y=x^\lambda\)，两个端点项都趋于零。在积分中写
+ \(P(t)=t(1+E(t))/(\varphi(q)\log t)\)，其中 \(E(t)\to0\)。主项积分为 \((\log\log y-\log\log x)/\varphi(q)=\log\lambda/\varphi(q)\)。余项的绝对值不超过这个常数乘 \(\sup_{t\ge x}|E(t)|\)，也趋于零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:pnt-nth-in-class}
+ 固定 \(q\ge1\) 和 \((a,q)=1\)，将类 \(a\bmod q\) 中的素数依次记作 \(p_1<p_2<\cdots\)。求 \(p_n\) 的渐近公式，并证明 \((p_{n+1}-p_n)/p_n\to0\)。
+\end{exercise}
+\begin{solution}
+ 由\cref{n2:thm:dirichlet-primes-progression}知该列有无穷项。要让 \(\pi(x;q,a)\) 接近 \(n\)，由主项 \(x/(\varphi(q)\log x)\) 可以先试 \(x=\varphi(q)n\log n\)，再把它略微缩小和放大。取 \(0<\varepsilon<1\)，对 \(n\ge2\) 令 \(y_n^\pm=(1\pm\varepsilon)\varphi(q)n\log n\)。因 \(\log y_n^\pm/\log n\to1\)，由\cref{n2:thm:pnt-ap-fixed}有
+ \[
+   \frac{\pi(y_n^\pm;q,a)}n\longrightarrow 1\pm\varepsilon .
+ \]
+ 故对充分大的 \(n\)，小端点的计数小于 \(n\)，大端点的计数至少为 \(n\)。于是 \(y_n^-<p_n\le y_n^+\)。先令 \(n\to\infty\) 再令 \(\varepsilon\downarrow0\)，得 \(p_n\sim\varphi(q)n\log n\)。由 \((n+1)\log(n+1)/(n\log n)\to1\) 得 \(p_{n+1}/p_n\to1\)，从而相邻两项之差为 \(o(p_n)\)。
+\end{solution}

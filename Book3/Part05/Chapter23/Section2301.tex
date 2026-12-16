@@ -1,0 +1,117 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 23.1 稳定格与剩余表示
+
+\section{稳定格与剩余表示}
+\label{n3:sec:2301}
+
+要把一个 \(\mathbb Q_5\) 上的矩阵表示模五约化，可以先选一组基，使每个群元素在这组基下都有整矩阵。由于逆元也属于群，模五后的矩阵仍可逆。这样的基张成一个稳定格。换用另一组基时，若换基矩阵及其逆都是整的，约化后的作用显然共轭；接下来要处理的是两个格本身不同的情形。
+
+\subsection{稳定格}
+\label{n3:subsec:2301:01}
+
+固定素数 \(\ell\)。设 \(E/\mathbb Q_\ell\) 是有限扩张，整数环为 \(\mathcal O\)，统一化元为 \(\varpi\)，剩余域为 \(\kappa=\mathcal O/\varpi\mathcal O\)。给定一个投射有限群 \(G\) 和一个有限维 \(E\)-向量空间 \(V\)。群同态 \(\rho:G\to\operatorname{GL}_E(V)\) 的连续性按矩阵元的 \(\ell\) 进拓扑来判断；换一组 \(E\)-基给出同一拓扑。以下都假设 \(\rho\) 连续，记 \(d=\dim_E V\)。若 \(V\) 的一个 \(\mathcal O\)-子模 \(L\) 由一组 \(E\)-基在 \(\mathcal O\) 上生成，就称 \(L\) 为一个格。若每个 \(g\in G\) 都满足 \(\rho(g)L=L\)，就称 \(L\) 为 \(\rho\) 的\term[wendingge]{稳定格}[stable lattice]。
+
+\begin{proposition}\label{n3:prop:galois-stable-lattice}
+ 设 \(G\) 是投射有限群，\(E/\mathbb Q_\ell\) 是有限扩张。每个有限维连续 \(E\)-表示都有稳定格。
+\end{proposition}
+\begin{proof}
+ 任选基 \(e_1,\ldots,e_d\)，并记初始格为 \(L_0=\sum_j\mathcal O e_j\)。对每个 \(j\)，集合 \(\{\rho(g)e_j:g\in G\}\) 是紧空间 \(G\) 的连续像。递增的开集 \(\varpi^{-n}L_0\)（\(n\ge0\)）覆盖 \(V\)，由紧性，整个像已包含在某一项中。对有限多个 \(j\) 取同一个 \(n\)，便得到
+ \[
+       L_0\ \subseteq\ L=\sum_{g\in G}\rho(g)L_0\
+                       \subseteq\ \varpi^{-n}L_0 .
+ \]
+ 离散赋值环是主理想整环，故右端自由模的子模 \(L\) 自由且有限生成；左端已经张成 \(V\)，因此 \(L\) 的秩为 \(d\)。任取 \(h\in G\)，左乘 \(h\) 将求和下标 \(g\) 置换为 \(hg\)，所以 \(\rho(h)L=L\)。
+\end{proof}
+
+\subsection{剩余表示的半单化}
+\label{n3:subsec:2301:02}
+
+在稳定格的基下，\(\rho(g)\) 和 \(\rho(g^{-1})\) 的各个矩阵元都在 \(\mathcal O\) 中。因此模 \(\varpi\) 约化后仍是可逆矩阵。由此得到 \(G\) 在 \(\kappa\)-向量空间 \(L/\varpi L\) 上的作用，称为取格 \(L\) 所得的\term[shengyubiaoshi]{剩余表示}[residual representation]。它通过有限群作用，因为 \(\operatorname{GL}_d(\kappa)\) 有限；核是开子群，因为 \(\rho\) 连续，而各矩阵元模 \(\varpi\) 的同余条件给出开集。更一般地，模 \(\varpi^n\) 可得一列相容的有限像表示。格是有限自由的，且 \(\mathcal O\) 完备，所以取逆极限可以恢复 \(G\) 在 \(L\) 上的作用。
+
+\ProseParagraphBreak
+
+设 \(W\) 是一个有限维 \(\kappa\)-表示。若 \(W\ne0\)，取一个维数最小的非零子模，它必不可约。对商模重复这一步，直到商为零。这样得到一条组成列。把各步所得的简单因子取直和，称为 \(W\) 的\term[bandanhua]{半单化}[semisimplification]，记为 \(W^{\mathrm{ss}}\)。
+
+\ProseParagraphBreak
+
+为什么不同的组成列给出同一组简单因子及重数？这个结论对任意有限长度的模都成立。按严格子模链所能达到的最大长度作归纳，零模的情形显然。设两列的第一个非零子模分别是 \(U,U'\)。若 \(U=U'\)，只须对 \(W/U\) 用归纳假设。否则 \(U\cap U'=0\)，故 \((U+U')/U\simeq U'\)。对 \(W/U\) 用归纳假设，可先取这个因子，再取 \(W/(U+U')\) 的各组成因子。交换 \(U,U'\) 得到的只是前两个因子的次序不同。这也说明，短正合列中间项的组成因子可由两端的组成因子合并得到，只须在子模的组成列后接上商模的组成列在中间项中的原像。
+
+\ProseParagraphBreak
+
+选一组适合组成列的基，所有群元素的作用矩阵都成分块上三角形，其特征多项式都是对角块特征多项式的积。因此 \(W\) 与 \(W^{\mathrm{ss}}\) 对每个群元素都有相同的特征多项式。不过，给定的子表示是否有稳定补空间，还要看非对角块。半单化会舍去这部分信息。
+
+\subsection{剩余半单化的换格不变性}
+\label{n3:subsec:2301:03}
+
+\begin{theoremdefinition}\label{n3:prop:residual-lattice-independence}
+ 设 \(L,M\) 是同一个连续 \(E\)-表示 \(V\) 的两个稳定格。它们的剩余表示在 \(\kappa\) 上有同构的半单化，即
+ \[
+           (L/\varpi L)^{\mathrm{ss}}\ \simeq\
+           (M/\varpi M)^{\mathrm{ss}} ,
+ \]
+ 其中同构与 \(G\) 的作用可交换。这个共同的同构类称为 \(V\) 的\term[shengyubandanhua]{剩余半单化}[residual semisimplification]，记为 \(\bar\rho^{\mathrm{ss}}\)。
+\end{theoremdefinition}
+\begin{proof}
+ 把 \(M\) 的一组基写在 \(L\) 的基下，并乘 \(\varpi\) 的同一个充分高次幂清除分母。伸缩格是 \(\mathcal O[G]\)-线性同构，在约化后仍是同构，故可设 \(M\subseteq L\)。再将 \(L\) 的基写在 \(M\) 的基下，可见某个 \(\varpi^b L\) 已包含在 \(M\) 中。因此 \(A=L/M\) 是有限长度的 \(\mathcal O\)-模，也作为 \(\mathcal O[G]\)-模具有有限长度。它的每个简单因子都被 \(\varpi\) 消去：在简单因子上乘 \(\varpi\) 若不为零就应为满射，而乘 \(\varpi^b\) 已是零映射。
+
+ 在 \(0\to M\to L\to A\to0\) 的三项上都作乘 \(\varpi\) 的映射。前两项无挠，取核与余核便有正合列
+ \[
+   0\longrightarrow A[\varpi]\longrightarrow M/\varpi M
+    \longrightarrow L/\varpi L\longrightarrow A/\varpi A\longrightarrow0 .
+ \]
+ 其中第一支箭头把 \(a\in A[\varpi]\) 提升为 \(x\in L\)，再取 \(\varpi x\) 在 \(M/\varpi M\) 中的类。更换提升只改变 \(\varpi M\) 中的一项；若像为零，则由 \(L\) 无挠可知 \(x\in M\)，故这支箭头确是单射。
+
+ 比较 \(A[\varpi]\) 和 \(A/\varpi A\)。在 \(A\) 上作乘 \(\varpi\) 的映射，它的像是 \(\varpi A\)。分别按核与像取商，就有两个短正合列
+ \[
+ \begin{aligned}
+ 0&\longrightarrow A[\varpi]\longrightarrow A
+               \longrightarrow\varpi A\longrightarrow0,\\
+ 0&\longrightarrow\varpi A\longrightarrow A
+               \longrightarrow A/\varpi A\longrightarrow0 .
+ \end{aligned}
+ \]
+ 任一简单因子在 \(A\) 中的重数，减去它在 \(\varpi A\) 中的重数，既是它在 \(A[\varpi]\) 中的重数，也是它在 \(A/\varpi A\) 中的重数。回到上一个正合列，两端的重数逐个抵消，所以两个格约化后有完全相同的组成因子及重数。它们的半单化即为这些因子的直和。
+\end{proof}
+
+\symidx{\(\bar\rho^{\mathrm{ss}}\)：剩余表示的半单化}若这个半单化不可约，则任何稳定格的剩余表示都只有一个组成因子，因而都与这个半单化同构。对任意 \(g\in G\)，在稳定格的基下计算行列式，还可得到
+\[
+     \det(X-\bar\rho^{\mathrm{ss}}(g))
+                    =\overline{\det(X-\rho(g))}\ \in\kappa[X].
+\]
+右边逐项约化系数。这个等式同时保留迹、行列式和其余各次系数，在剩余特征二也成立。
+
+\subsection{惯性与导子}
+\label{n3:subsec:2301:04}
+
+以下取 \(G=G_{\mathbb Q}=\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\)。在有理素数 \(p\ne\ell\) 的上方选一个位置，将 \(\rho\) 限制到分解群 \(G_{\mathbb Q_p}\)，记惯性群为 \(I_p\)。记算术 Frobenius 的一个提升为 \(\operatorname{Frob}_p\)。若 \(I_p\) 作用平凡，称表示在 \(p\) 处无分歧。此时算术 Frobenius 的任意提升在表示上作用相同；更换上方位置只会使矩阵共轭。令 \(\chi_\ell\) 为由所有 \(\ell\) 幂次单位根定义的分圆特征。由于这些单位根均在 \(p\) 处的无分歧扩张中，而算术 Frobenius 在剩余域上作 \(p\) 次幂，所以 \(\chi_\ell(\operatorname{Frob}_p)=p\)。对整数 \(m\)，Tate 扭曲 \(V(m)=V\otimes_{\mathbb Q_\ell}\mathbb Q_\ell(m)\) 将作用矩阵乘以 \(\chi_\ell(g)^m\)。故在好素数处，每个算术 Frobenius 特征值都乘以 \(p^m\)。若在几何上同调上改用几何 Frobenius，同一扭曲的因子为 \(p^{-m}\)，如\secref{n3:sec:2202}所算。
+
+\ProseParagraphBreak
+
+第一卷定义~12.3.2 对有限 Galois 群的复表示定义了 Swan 导子和 Artin 导子。按第一卷命题~12.3.3 的积分公式，把这两个定义推广到 \(p\ne\ell\) 处的 \(\ell\) 进表示及其剩余表示。记 \(I_p^u\) 为上编号分歧群，各维数均在相应的系数域上计算。令
+\[
+  \operatorname{Sw}_p(V)=\int_0^\infty
+        \bigl(\dim V-\dim V^{I_p^u}\bigr)\,\mathrm du,\qquad
+  a_p(V)=\dim V-\dim V^{I_p}+\operatorname{Sw}_p(V).
+\]
+积分只用正深度。对这些深度，\(I_p^u\) 的像是有限 \(p\)-群。事实上，野惯性群是 pro-\(p\) 群，而稳定格上模 \(\varpi\) 约化的核 \(1+\varpi M_d(\mathcal O)\) 是 pro-\(\ell\) 群：逐层约化，相邻同余子群之商嵌入 \(M_d(\kappa)\) 的加法群。野惯性像与同余核都是紧的，所以它们的交是二者的闭子群，既是 pro-\(p\) 群又是 pro-\(\ell\) 群，因而只能平凡。约化便将野惯性像嵌入有限剩余像。因此只需在剩余表示的核所对应的有限 Galois 扩张上计算正深度的分歧群。它们只有有限多个跳跃，且在充分大的深度处平凡，故积分有限。Tate 扭曲在 \(I_p\) 上的因子为一，因而这两个导子都保持不变。
+
+\ProseParagraphBreak
+
+模 \(\varpi\) 约化也保持 Swan 部分。取一个稳定格 \(L\)，固定 \(u>0\)，令 \(H=\rho(I_p^u)\)。因 \(|H|\) 在 \(\mathcal O\) 中可逆，平均算子 \(|H|^{-1}\sum_{h\in H}h\) 将 \(L\) 投影到 \(L^H\)，约化后仍投影到不变空间。故 \(V\) 与 \(L/\varpi L\) 对应的 \(H\)-不变量维数相同。对 \(\kappa[H]\)-模取不变量是正合的，同一平均算子可将不变向量的任意提升改为不变提升；所以再取 \(G_{\mathbb Q}\)-半单化也不改变这个维数。对全部 \(u>0\) 积分即得结论。
+
+\ProseParagraphBreak
+
+对整个惯性群，取不变量未必正合。不过，\(V^{I_p}\) 中的每个向量乘上足够高次的 \(\varpi\) 后都在 \(L^{I_p}\) 内，所以 \(\operatorname{rank}_{\mathcal O} L^{I_p}=\dim_E V^{I_p}\)。若 \(\varpi x\in L^{I_p}\) 且 \(x\in L\)，由 \(L\) 无挠可知 \(x\) 也不变。因此 \(L^{I_p}/\varpi L^{I_p}\) 单射到 \((L/\varpi L)^{I_p}\)。取组成列后，不变空间的维数又至多为各组成因子的不变空间维数之和。于是剩余半单化的 Artin 导子指数可以降低，但不会增大。
+
+\subsection{用约化区分稳定格}
+\label{n3:subsec:2301:05}
+
+两个格若在某组基下有不同的作用矩阵，还不能据此断定它们作为整表示不同构。若它们确有一个 \(\mathcal O[G]\)-线性同构，约化这个同构就会得到两个剩余表示的同构。因此在剩余表示上找到不同维数的不变空间，就能区分原来的整表示。
+
+\begin{example}\label{n3:exm:residual-two-stable-lattices}
+ 取 \(G_{\mathbb Q}\) 在 \(\mathbb Q_3\) 上的表示 \(\rho=1\oplus\chi_3^2\)，令 \(e_1,e_2\) 为两条特征直线的基。对标准格 \(L=\mathbb Z_3e_1+\mathbb Z_3 e_2\)，因为每个 \(3\) 进单位的平方模三等于一，\(L/3L\) 上的作用平凡。现在改取基 \(e_1,v\)，其中 \(v=(e_2-e_1)/3\)，并记它生成的格为 \(M\)。写 \(a_g=\chi_3(g)^2\)。从 \(e_2=e_1+3v\) 得
+ \[
+           g(v)=a_gv+\frac{a_g-1}{3}e_1 .
+ \]
+ 两个系数都是 \(3\) 进整数，故每个 \(g\) 及其逆都保持 \(M\)。在素数二处取算术 Frobenius，有 \(a_g=4\)。约化到 \(M/3M\) 后，这个元素固定 \(\bar e_1\)，把 \(\bar v\) 送到 \(\bar v+\bar e_1\)。它的不变空间是一条直线，而在 \(L/3L\) 上整个二维空间都不变。故两个整表示不同构。在 \(M/3M\) 中，\(\mathbb F_3\bar e_1\) 和商空间 \((M/3M)/\mathbb F_3\bar e_1\) 都是平凡表示，但这条直线没有稳定补线：若有补线，因商作用平凡，整个空间都将被该 Frobenius 固定。取半单化后，这两个格才都给出两个平凡特征的直和。
+\end{example}

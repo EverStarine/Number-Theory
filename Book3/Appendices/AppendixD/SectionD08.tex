@@ -1,0 +1,48 @@
+% !TeX root = ../../Book3.tex
+
+\section{Shimura 簇的模型与上同调}
+\label{n3:sec:D08}
+
+反射域上的典范模型已经足以定义几何上同调及其 Galois 作用。若要把这个作用与某个素位上的点数或 Frobenius 相联系，还需要把模型延伸到该处的整数环，才能取特殊纤维。本节先说明何时有整典范模型，再以全二级模曲线为例，计算补上尖点会改变哪些上同调类。
+
+\subsection{典范模型与整典范模型}\label{n3:subsec:appd-integral-models}
+
+设 \(E=E(G,X)\)。典范模型的存在定理断言，在各紧开层 \(K\) 上，复 Shimura 簇在 \(E\) 上有满足特殊点互反律的模型；相应的降层映射与有限 adèle 群在层塔上的作用都在 \(E\) 上定义。连同给定的复化识别，这样的模型是唯一的。存在性和唯一性分别见 \cite[第~14~节和第~13~节]{Milne2017ShimuraVarieties}。对 Siegel 数据，极化和层结构使模型具有模空间解释。一般定理也适用于没有给定这类模解释的数据。
+
+\ProseParagraphBreak
+
+固定有理素数 \(p\) 和 \(E\) 中的素位 \(v\mid p\)。用 \(\mathfrak H_g^\pm=\mathfrak H_g\sqcup(-\mathfrak H_g)\) 记 Siegel 数据的两个分支。若有保持 Shimura 数据的嵌入 \((G,X)\hookrightarrow(\mathrm{GSp}_{2g},\mathfrak H_g^\pm)\)，便称 \((G,X)\) 为\term[Hodge leixing]{Hodge 型}[Hodge type]。设 \(G_{\mathbb Q_p}\) 有约化群整模型 \(\mathcal G/\mathbb Z_p\)，即 \(\mathcal G\) 是光滑仿射群概形，几何纤维都是连通约化群。由这样的模型得到的 \(K_p=\mathcal G(\mathbb Z_p)\) 称为\term[chaoteshu zijun]{超特殊子群}[hyperspecial subgroup]。取形如 \(K_pK^p\) 的层，其中 \(K^p\) 是 \(p\) 以外有限 adèle 群中的紧开子群。
+
+\ProseParagraphBreak
+
+若 \(p>2\)，数据为 Hodge 型，且 \(K_p\) 超特殊，则 Kisin 的定理给出固定 \(K_p\) 的整典范层塔，底环是 \(\mathcal O_{E,v}\)。在充分小的 \(K^p\) 处，模型光滑。\(p\) 以外的有限 adèle 群在数域上作用于层塔，这个作用也延拓到整层塔。可以用离散赋值环来描述层塔上的延拓性质。取混合特征为 \((0,p)\) 的离散赋值环 \(R\)，并给定局部结构映射 \(\mathcal O_{E,v}\to R\)。若在 \(R\) 的分式域上给出了所有素于 \(p\) 的层的一组相容点，则这组点唯一延拓为相容的 \(R\)-点，见 \cite[第~2.2~节、定理~2.4.1]{Kisin2009IntegralModels}。
+
+\subsection{上同调比较中的支集条件}\label{n3:subsec:appd-comparisons}
+
+取充分小的层，使 \(S=\mathrm{Sh}_K(G,X)\) 光滑，并选定嵌入 \(\bar E\hookrightarrow\mathbb C\)。平展与奇异上同调的比较定理把 \(S_{\bar E}\) 的平展上同调与 \(S(\mathbb C)\) 的奇异上同调联系起来。具体说，对每个 \(n\ge1\)，经代数闭域扩张的基变换，再在各连通分支上用复比较同构，得到
+\[
+ H^i_{\mathrm{\acute et}}(S_{\bar E},\mathbb Z/\ell^n\mathbb Z)
+   \simeq H^i_{\mathrm{sing}}(S(\mathbb C),\mathbb Z/\ell^n\mathbb Z).
+\]
+复比较也适用于有限局部常值系数，见 \cite[定理~21.5]{Milne2013EtaleCohomology}。对常值系数按 \(n\) 取逆极限，再张量 \(\mathbb Q_\ell\)，便可用复流形计算这些 \(\ell\) 进空间的维数。下面在平展一侧计算同一条模曲线的普通、紧支集和内上同调。
+
+\pagebreak[3]
+\begin{example}\label{n3:exm:appd-three-cusps}
+ 带全二级结构的椭圆曲线在特征零时有三枚互异且编了号的非零二阶点。将曲线按取负对合取商，得到射影直线；原点和这三个点是二重覆盖的四个分支点。将原点的像放在无穷远处，另两点的像放在 \(0,1\)。在代数闭域上，第四点的位置唯一确定这个二重覆盖。记该位置为 \(\lambda\)，相应的曲线有 Legendre 方程 \(y^2=x(x-1)(x-\lambda)\)。这个用有序分支点定义的参数及其方程都在 \(\mathbb Q\) 上定义。因此粗模曲线 \(Y(2)\) 是
+ \[
+ U=\mathbb P^1_{\mathbb Q}\setminus\{0,1,\infty\}.
+ \]
+ 参数须避开这三处，以免分支点重合。取负自同构保持全部二阶点，故这里用的是粗模空间。
+
+ 记 \(D=\{0,1,\infty\}\)，以下上同调都在 \(\overline{\mathbb Q}\) 上取。射影直线的常数函数限制到 \(D\) 时在三个尖点上取同一值，而射影直线的一次上同调为零。因此关于 \(U\subset\mathbb P^1\) 的紧支集正合列给出
+ \[
+ 0\longrightarrow \mathbb Q_\ell
+   \xrightarrow{\,c\mapsto(c,c,c)\,}\mathbb Q_\ell^3
+   \longrightarrow H^1_c(U,\mathbb Q_\ell)\longrightarrow 0.
+ \]
+ 三个尖点都是有理点，故 Galois 群在 \(\mathbb Q_\ell^3\) 上作用平凡，取商后得到的 \(H_c^1\) 是两个平凡表示的直和。由曲线的 Poincaré 对偶，\(H^1(U,\mathbb Q_\ell)\simeq H_c^1(U,\mathbb Q_\ell)^\vee(-1)\)，所以普通一次上同调是两个 \(\mathbb Q_\ell(-1)\) 的直和。
+
+ 要求出内上同调，再考察这两个空间之间忘掉支集的映射。令 \(j:U\hookrightarrow\mathbb P^1\)。该映射由 \(j_!\mathbb Q_\ell\to\mathbb Q_\ell\to Rj_*\mathbb Q_\ell\) 诱导，故分解经过 \(H^1(\mathbb P^1,\mathbb Q_\ell)=0\)。因此它的像 \(H^1_!(U,\mathbb Q_\ell)\) 为零。在素数 \(p\ne\ell,2\) 处，几何 Frobenius 在平凡表示上乘 \(1\)，在 \(\mathbb Q_\ell(-1)\) 上乘 \(p\)。它在 \(H_c^1\) 和 \(H^1\) 上的迹分别为 \(2\) 和 \(2p\)。
+\end{example}
+
+改用 \(p\) 进系数时，取 \(L=E_v\)。若 \(Y/L\) 光滑且固有，\cref{n3:thm:geometric-de-rham-comparison}把 \(H^i_{\mathrm{\acute et}}(Y_{\bar L},\mathbb Q_p)\) 在 \(\mathbb Q_p\) 上张量 \(B_{\mathrm{dR}}\) 的结果，与 \(H^i_{\mathrm{dR}}(Y/L)\) 在 \(L\) 上张量 \(B_{\mathrm{dR}}\) 的结果识别，且同构保持滤过。若 \(Y\) 有光滑固有整模型，还可由\secref{n3:sec:2505}的晶体比较从特殊纤维取得 Frobenius。把这些定理用于开 Shimura 簇的光滑紧化时，得到的是紧化的上同调。随后若要计算开簇的上同调，还需用边界的正合列追踪尖点所贡献的类。全二级模曲线的两个紧支集一次上同调类，正是这样由三个尖点的函数空间模去常数后得到的。

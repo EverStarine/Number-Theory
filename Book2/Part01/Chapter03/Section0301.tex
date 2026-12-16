@@ -1,0 +1,132 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 3.1 有限交换群的 Fourier 分析
+% 纲要位置：数论计划纲要.md，第 1392 行。
+
+\section{有限交换群的 Fourier 分析}
+\label{n2:sec:0301}
+
+若要把满足 \(n\equiv a\pmod m\) 的项相加，可以给这个剩余类中的项乘 \(1\)，给其他项乘 \(0\)。接下来的问题是，能否把这个随 \(n\) 变化的因子写成一组指数函数的平均？有了这样的表示，就可以对所有 \(n\) 求和，再对各个指数函数的贡献取平均。
+
+\ProseParagraphBreak
+
+给定正整数 \(m\)，记 \(e(t)=\exp(2\pi i t)\)、\(e_m(t)=e(t/m)\)。对 \(j=0,\ldots,m-1\) 平均 \(e_m(j(n-a))\)。若 \(n\equiv a\pmod m\)，每一项都是 \(1\)，平均值也是 \(1\)。否则公比 \(e_m(n-a)\) 是一个不等于 \(1\) 的 \(m\) 次单位根，\(m\) 项的几何和为零。下面将这个计算推广到有限交换群，用群特征表示等式成立的条件。
+
+% 纲要位置：数论计划纲要.md，第 1394 行。
+\subsection{有限交换群的对偶群}
+\label{n2:subsec:0301:01}
+
+设 \(G\) 是用加法记的有限交换群。从 \(G\) 到复单位圆乘法群的同态 \(\chi\) 称为 \(G\) 的一个\term[quntezheng]{群特征}[group character]。以函数值逐点相乘为群运算，所有特征组成\term[duiouqun]{对偶群}[dual group] \(\widehat G\)，其中单位元是常值为 \(1\) 的平凡特征。因为 \(\chi(x)^{|G|}=\chi(|G|x)=1\)，所以每个 \(\chi(x)\) 都是单位根。例如 \(G=\mathbb Z/m\mathbb Z\) 时，知道生成元的像 \(\chi(1)\) 就能确定整个特征，而 \(\chi(1)\) 可取任一 \(m\) 次单位根。因此全部特征恰是节首出现的 \(\chi_h(x)=e_m(hx)\)，其中 \(h\) 遍历模 \(m\) 的剩余类。\symidx{\(\widehat G\)：有限交换群的对偶群}
+
+\begin{proposition}\label{n2:prop:finite-character-dual}
+	设 \(G\) 为有限交换群。每个子群上的特征都可延拓到 \(G\)，且 \(|\widehat G|=|G|\)。取值映射 \(x\mapsto(\chi\mapsto\chi(x))\) 是 \(G\) 到 \(\widehat{\widehat G}\) 的同构。
+\end{proposition}
+\begin{proof}
+	给定子群 \(H\) 上的特征 \(\lambda\)。若 \(H\ne G\)，取 \(z\in G\setminus H\)，先把特征延拓到 \(H+\langle z\rangle\)。设 \(r\) 是 \(z+H\) 在商群中的阶，则 \(rz\in H\)。所以若要把 \(z\) 映到 \(w\)，必有 \(w^r=\lambda(rz)\)。在单位圆上选一个这样的 \(w\)，令 \(\chi(h+jz)=\lambda(h)w^j\)。若 \(h+jz=h'+j'z\)，则 \(j-j'=kr\)、\(h'-h=krz\)，于是 \(w^{j-j'}=\lambda(h'-h)\)，两种写法给出同一值。该公式保持群运算，而 \(w\) 恰有 \(r\) 种选法，因而恰有 \(r\) 种延拓。逐次添加元素就能延拓到 \(G\)。从零子群开始计数，每一步的特征数都乘上该步的子群指数，所有指数的乘积为 \(|G|\)。
+
+	固定 \(x\) 时，\((\chi\lambda)(x)=\chi(x)\lambda(x)\)，所以 \(\chi\mapsto\chi(x)\) 确是对偶群上的特征。若 \(x\ne0\) 的阶为 \(h\)，在它生成的循环子群上指定 \(x\mapsto e(1/h)\)，再延拓到 \(G\)。这样得到的特征把 \(x\) 与 \(0\) 分开，故取值映射是单射。对每个 \(\chi\)，有 \(\chi(x+y)=\chi(x)\chi(y)\)，故取值映射保持群运算。把刚才的计数应用于 \(\widehat G\)，得到 \(|\widehat{\widehat G}|=|\widehat G|=|G|\)。这两个有限群之间的单射因而也是满射。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1395 行。
+\subsection{Fourier 反演与 Parseval 等式}
+\label{n2:subsec:0301:02}
+
+若 \(\chi\) 是非平凡特征，取 \(z\) 使 \(\chi(z)\ne1\)。将 \(\sum_{x\in G}\chi(x)\) 中的 \(x\) 换成 \(x+z\)，只是重新排列群元素，而每项都乘了 \(\chi(z)\)。只有总和为零，才可能乘过 \(\chi(z)\) 后仍等于自身。把这个结论用于特征 \(\chi\bar\lambda\)，得到下式的第一条。对第二条，把 \(\chi\mapsto\chi(x-y)\) 看作对偶群上的特征。它在 \(x=y\) 时平凡，在 \(x\ne y\) 时由上一命题可知非平凡。这样得到两组\term[tezhengzhengjiao]{特征正交关系}[character orthogonality relations]
+\begin{equation}\label{n2:eq:finite-character-orthogonality}
+ \sum_{x\in G}\chi(x)\overline{\lambda(x)}=|G|\mathbf1_{\chi=\lambda},
+ \qquad
+ \sum_{\chi\in\widehat G}\chi(x)\overline{\chi(y)}=|G|\mathbf1_{x=y}.
+\end{equation}
+
+这里 \(\mathbf1\) 在下标条件成立时取 \(1\)，否则取 \(0\)。对 \(G\) 上的复值函数 \(f\)，定义其有限 Fourier 变换为
+\[
+	\widehat f(\chi)=\sum_{x\in G}f(x)\overline{\chi(x)} .
+\]
+这里用的是计数测度，变换的定义中没有除以 \(\lvert G\rvert\)。 在 \(\mathbb Z/m\mathbb Z\) 上，取共轭就把 \(\chi_h(x)=e_m(hx)\) 换成了 \(e_m(-hx)\)。
+
+\begin{theorem}[有限 Fourier 反演与 Parseval 等式]\label{n2:thm:finite-fourier-inversion}
+	设 \(G\) 为有限交换群，\(f,g:G\to\mathbb C\)，则
+	\[
+	 f(x)=\frac1{|G|}\sum_{\chi\in\widehat G}\widehat f(\chi)\chi(x),
+	 \qquad
+	 \sum_{x\in G} f(x)\overline{g(x)}
+	 =\frac1{|G|}\sum_{\chi\in\widehat G}\widehat f(\chi)\overline{\widehat g(\chi)} .
+	\]
+\end{theorem}
+\begin{proof}
+	把 \(\widehat f\) 的定义代入反演式右端并交换有限求和。式\eqref{n2:eq:finite-character-orthogonality}的第二式使内和除以 \(|G|\) 后恰为 \(\mathbf1_{x=y}\)，故只留下 \(f(x)\)。将此反演式乘以 \(\overline{g(x)}\) 再对 \(x\) 求和，内和为 \(\overline{\widehat g(\chi)}\)，即得第二式。
+\end{proof}
+
+第二式称为\term[Parsevaldengshi]{Parseval 等式}[Parseval's identity]\footnote{马克-安托万·帕塞瓦尔（Marc-Antoine Parseval des Chênes，1755--1836），法国数学家，研究了用三角级数系数表示函数乘积积分的公式。}。若定义群上的加法卷积为 \((f*g)(x)=\sum_y f(y)g(x-y)\)，将 \(x=y+z\) 代入便有 \(\widehat{f*g}(\chi)=\widehat f(\chi)\widehat g(\chi)\)。这里是按加法分解元素，\secref{n2:sec:0101}的 Dirichlet 卷积则按正整数的乘法分解求和。
+
+\begin{example}\label{n2:exm:subgroup-fourier}
+	在 \(\mathbb Z/6\mathbb Z\) 中，若只保留 \(3\) 的倍数，就是在子群 \(H=\{0,3\}\) 上取值 \(1\)，在其他剩余类上取值 \(0\)。它的示性函数只有两项进入变换，故变换为 \(1+e_6(-3h)=1+(-1)^h\)。在 \(h=0,2,4\) 处值为 \(2\)，其余为零。代入 Parseval 等式，得到 \((4+4+4)/6=2=|H|\)。反演式把 \(3\mid x\) 的示性函数写成 \((1+e_6(2x)+e_6(4x))/3\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1396 行。
+\subsection{有限域的迹特征}
+\label{n2:subsec:0301:03}
+
+设 \(q=p^r\)，其中 \(p\) 为素数，\(r\) 为正整数。要在 \(\mathbb F_q\) 上构造加法特征，可以先把域元素映到 \(\mathbb F_p\)，再对所得的模 \(p\) 剩余类取 \(e_p\)。这里所用的线性映射是\term[jueduiji]{绝对迹}[absolute trace]
+\[
+  \operatorname{Tr}(x)=x+x^p+\cdots+x^{p^{r-1}}.
+\]
+取 \(p\) 次幂时，每一项移到下一项，最后一项变为 \(x^{p^r}=x\)。所以此和在取 \(p\) 次幂后不变，值在 \(\mathbb F_p\) 中。由于取 \(p\) 次幂保持加法和 \(\mathbb F_p\) 上的数乘，迹也是 \(\mathbb F_p\) 上的线性映射。
+
+\begin{proposition}\label{n2:prop:trace-characters}
+	在 \(\mathbb F_q\) 中，对每个 \(a\) 令 \(\psi_a(x)=e_p(\operatorname{Tr}(ax))\)。这给出加法群的全部特征，各出现一次。其中 \(\psi_a\) 平凡当且仅当 \(a=0\)。
+\end{proposition}
+\begin{proof}
+	迹多项式的首项系数是 \(1\)，次数 \(p^{r-1}<q\)，故它不可能在 \(q\) 个元素上全为零。其像是 \(\mathbb F_p\) 的非零线性子空间，只能等于整个素域。若 \(a\ne0\)，乘 \(a\) 置换 \(\mathbb F_q\)，故有 \(x\) 使 \(\operatorname{Tr}(ax)=1\)，相应的特征非平凡。又 \(\psi_a\overline{\psi_b}=\psi_{a-b}\)，所以不同的 \(a\) 给出不同的特征。这已有 \(q\) 个，由\cref{n2:prop:finite-character-dual}正好列尽。
+\end{proof}
+
+\begin{example}\label{n2:exm:trace-four}
+	令 \(\mathbb F_4=\mathbb F_2[\alpha]\)，其中 \(\alpha^2+\alpha+1=0\)。由 \(\operatorname{Tr}(x)=x+x^2\)，得到 \(\operatorname{Tr}(1)=0\)，而 \(\operatorname{Tr}(\alpha)=\operatorname{Tr}(1+\alpha)=1\)。所以 \(\psi_1\) 在 \(0,1,\alpha,1+\alpha\) 处依次取 \(1,1,-1,-1\)。这里 \(p\mid r\)，所以 \(\operatorname{Tr}(1)=0\)；但素域之外的元素可以有非零迹。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1397 行。
+\subsection{同余方程的 Fourier 计数}
+\label{n2:subsec:0301:04}
+
+设 \(X\) 是有限集，\(G\) 是有限交换群，\(P:X\to G\)，\(b\in G\)。要数 \(P(x)=b\) 的解，对每个 \(x\) 用式\eqref{n2:eq:finite-character-orthogonality}的第二条表示条件 \(P(x)=b\) 的示性函数，再对 \(x\in X\) 求和，得到
+\begin{equation}\label{n2:eq:character-projection-count}
+ \#\{x\in X:P(x)=b\}
+ =\frac1{|G|}\sum_{\chi\in\widehat G}\overline{\chi(b)}
+        \sum_{x\in X}\chi(P(x)).
+\end{equation}
+平凡特征给出 \(|X|/|G|\)，偏离平均的部分全部来自非平凡特征。\(G=\mathbb Z/m\mathbb Z\) 时内和是模 \(m\) 的指数和；若 \(G=(\mathbb F_q,+)\)，则可令 \(\chi\) 遍历上一命题中的 \(\psi_a\)。
+
+\begin{example}\label{n2:exm:finite-product-fibres}
+	取 \(P(u,v)=uv\)，其中 \((u,v)\in\mathbb F_q^2\)。若 \(a\ne0\)，则 \(\sum_v\psi_a(uv)\) 在 \(u=0\) 时为 \(q\)，在 \(u\ne0\) 时为零。于是 \(P(u,v)=b\) 的解数为 \(q+\sum_{a\ne0}\psi_a(-b)\)。当 \(b=0\) 时，和中各项均为 \(1\)，解数是 \(2q-1\)。当 \(b\ne0\) 时，补上 \(a=0\) 的一项，正交关系给出 \(\sum_a\psi_a(-b)=0\)，故解数是 \(q-1\)。直接计数时，零纤维由两条坐标轴组成，须扣去重合的原点；每条非零纤维则为每个 \(u\ne0\) 配上唯一的 \(v=b/u\)。
+\end{example}
+
+若 \(P(x_1,\ldots,x_j)=P_1(x_1)+\cdots+P_j(x_j)\)，且各变量独立取值，则式\eqref{n2:eq:character-projection-count}中的内和分解为 \(j\) 个和的乘积。\hyperref[n2:sec:0302]{下一节}还会把幂映射的原像数写成乘法特征的和，从另一个方向计算对角方程的点数。
+
+% 纲要位置：数论计划纲要.md，第 1398 行。
+\subsection{完成和与相关和的基本估计}
+\label{n2:subsec:0301:05}
+
+对 \(G=\mathbb Z/m\mathbb Z\)，简写 \(\widehat f(h)=\sum_x f(x)e_m(-hx)\)。有时已知怎样计算这样的整周期和，却只需要 \(f\) 在一段区间上的和。设 \(I\) 由连续的 \(H\) 个剩余类组成，\(0\le H\le m\)。先对 \(I\) 中的每个 \(x\) 用 Fourier 反演表示 \(f(x)\)，再求和，就得到\term[wanchenghe]{完成和}[completion of sums]公式
+\begin{equation}\label{n2:eq:finite-completion}
+ \sum_{x\in I}f(x)=\frac Hm\,\widehat f(0)+
+   \frac1m\sum_{h=1}^{m-1}\widehat f(h)\sum_{x\in I}e_m(hx).
+\end{equation}
+若 \(m\ge2\)，对 \(1\le h<m\) 记 \(j=\min(h,m-h)\)。用几何级数公式求和，分子的模 \(|1-e_m(hH)|\) 至多为 \(2\)，分母的模为 \(|1-e_m(h)|=2\sin(\pi j/m)\)。于是 \(\left|\sum_{x\in I}e_m(hx)\right|\le\min(H,1/\sin(\pi j/m))\)。由 \(\sin(\pi j/m)\ge 2j/m\)，同一 \(j\) 至多对应两个 \(h\)，故
+\[
+ \left|\sum_{x\in I}f(x)-\frac Hm\widehat f(0)\right|
+ \le \max_{h\ne0}|\widehat f(h)|\sum_{1\le j\le m/2}\frac1j .
+\]
+对区间中的短和，这一步把难点转为整个剩余类系上的变换值，代价至多为一个对数因子。
+
+\ProseParagraphBreak
+
+若要比较 \(f\) 与它平移后的取值，可以对 \(f(x+u)\overline{f(x)}\) 求和。对有限交换群 \(G\) 上的 \(f\)，把这个和称为\term[zixiangguanhe]{自相关和}[autocorrelation sum]，记为 \(C_f(u)=\sum_x f(x+u)\overline{f(x)}\)。在 \(\widehat C_f(\chi)\) 的双重和中置 \(y=x+u\)，则 \(\overline{\chi(u)}=\overline{\chi(y)}\chi(x)\)，关于 \(x\) 和 \(y\) 的和分开，分别为 \(\overline{\widehat f(\chi)}\) 和 \(\widehat f(\chi)\)。因此 \(\widehat C_f(\chi)=|\widehat f(\chi)|^2\)。反演和 Parseval 等式分别给出
+\[
+ C_f(u)=\frac1{|G|}\sum_\chi|\widehat f(\chi)|^2\chi(u),
+ \qquad
+ \sum_u|C_f(u)|^2=\frac1{|G|}\sum_\chi|\widehat f(\chi)|^4 .
+\]
+Cauchy--Schwarz 不等式还给出逐点界 \(|C_f(u)|\le C_f(0)\)，因为平移保持平方和。
+
+\begin{example}\label{n2:exm:quadratic-correlation}
+	对奇素数 \(p\) 取 \(f(x)=e_p(x^2)\)。有 \(C_f(u)=e_p(u^2)\sum_x e_p(2ux)\)，故 \(C_f(0)=p\)，而 \(u\ne0\) 时 \(C_f(u)=0\)。取变换便知每个频率上都有 \(|\widehat f(h)|^2=p\)。由 \(x^2-hx=(x-h/2)^2-h^2/4\) 并平移求和变量，得到 \(\widehat f(h)=e_p(-h^2/4)\widehat f(0)\)，其中除以 \(4\) 表示在域中乘以它的逆。各个频率的相位因此都由零频率的变换值 \(\sum_x e_p(x^2)\) 决定，\hyperref[n2:sec:0302]{下一节}将确定这个和的符号。
+\end{example}

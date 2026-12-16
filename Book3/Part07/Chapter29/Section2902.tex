@@ -1,0 +1,116 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 29.2 单变量 Iwasawa 代数
+
+\section{单变量 Iwasawa 代数}
+\label{n3:sec:2902}
+
+选定塔的一个拓扑生成元 \(\gamma\)。它在第 \(n\) 层的像生成一个阶为 \(p^n\) 的循环群，所以相应的群环满足 \(\gamma^{p^n}=1\)。随着 \(n\) 增大，这些群环通过群商映射彼此相接。我们要计算它们的逆极限，再用 \(T=\gamma-1\) 写出把极限投影到第 \(n\) 层时须加的关系。
+
+\subsection{完备群代数}
+\label{n3:subsec:2902:01}
+
+设 \(p\) 为素数，\(\Gamma\simeq\mathbb Z_p\)，用乘法写群运算。取有限扩张 \(K/\mathbb Q_p\) 的整数环 \(\mathcal O\)，记 \(\varpi\) 为其统一化元，\(k=\mathcal O/(\varpi)\) 为剩余域。写 \(\Gamma_n=\Gamma^{p^n}\)，商群 \(\Gamma/\Gamma_n\) 的阶为 \(p^n\)。若 \(g\in\Gamma\)，以 \([g]\) 表示它在相应群环中的像。当 \(n'\ge n\) 时，群商映射把每个基元素送到它在较小的商群中的像。两个基元素落到同一个陪集时，其系数要相加。再对系数作模 \(\varpi^m\) 的约化，就得到有限群环的逆系统。它的逆极限称为 \(\Gamma\) 的\term[Iwasawadaishu]{Iwasawa 代数}[Iwasawa algebra]，记作
+\[
+    \Lambda_{\mathcal O}=\mathcal O[[\Gamma]]
+        \coloneqq\varprojlim_{m,n}
+                (\mathcal O/\varpi^m\mathcal O)[\Gamma/\Gamma_n].
+\]
+先固定 \(n\) 对 \(m\) 取极限，只需对有限个陪集的系数各取极限，结果是 \(\mathcal O[\Gamma/\Gamma_n]\)。再对 \(n\) 取极限，就得到同一个完备群代数。以下固定 \(\mathcal O\) 时简记为 \(\Lambda\)。算术应用将取 \(\mathcal O=\mathbb Z_p\)。
+
+\subsection{幂级数坐标}
+\label{n3:subsec:2902:02}
+
+\begin{proposition}\label{n3:prop:iwasawa-coordinate}
+ 给定 \(\Gamma\) 的拓扑生成元 \(\gamma\)，对应 \(T\mapsto[\gamma]-1\) 诱导拓扑 \(\mathcal O\)-代数同构 \(\mathcal O[[T]]\simeq\Lambda\)。左边取 \((\varpi,T)\) 进拓扑，右边取有限群环的逆极限拓扑。
+\end{proposition}
+\begin{proof}
+ 记 \(\omega_n(T)=(1+T)^{p^n}-1\)。\symidx{\(\omega_n(T)\)：单变量塔在第 \(n\) 层的关系多项式}商群是由 \(\gamma\) 的像生成的循环群，所以第 \((m,n)\) 个群环就是
+ \[
+        \mathcal O[T]/J_{m,n},\qquad J_{m,n}=(\varpi^m,\omega_n).
+ \]
+ 在这个商环里先模 \(\varpi\)，由特征 \(p\) 下的二项式公式得 \(T^{p^n}=0\bmod\varpi\)。于是原商环中有 \(T^{mp^n}=0\)。因为 \(\varpi^m\) 也为零，\((\varpi,T)\) 的某个幂包含于 \(J_{m,n}\)。
+
+ 反过来，给定正整数 \(h\)，取 \(m\ge h\)。对固定的 \(1\le j<h\)，由
+ \[
+         j\binom{p^n}{j}=p^n\binom{p^n-1}{j-1}
+ \]
+ 可知，当 \(p^n\ge h\) 时，左边二项式系数 \(\binom{p^n}{j}\) 的 \(p\) 进赋值至少为 \(n-v_p(j)\)。取充分大的 \(n\)，\(\omega_n\) 中次数小于 \(h\) 的各项系数就都属于 \((\varpi^h)\)，其余项属于 \((T^h)\)。因此 \(J_{m,n}\subseteq(\varpi,T)^h\)。这两个方向的包含说明，两族理想给出的完备化相同。按 \((\varpi,T)^h\) 取完备化时，\(T^j\) 的系数在 \(j<h\) 时由它模 \(\varpi^{h-j}\) 的剩余类决定。对 \(h\) 取极限，各系数恰好能在完备环 \(\mathcal O\) 中任意取值，所得环就是 \(\mathcal O[[T]]\)。
+\end{proof}
+
+在这个坐标中，关系 \(\omega_n=0\) 表示 \(\Gamma_n\) 作用平凡。若改取 \(\gamma^a\) 为生成元，其中 \(a\in\mathbb Z_p^\times\)，则新变量为 \((1+T)^a-1\)。这是一个线性项系数为单位的换元，其逆由指数 \(a^{-1}\) 给出。二项级数的系数均属 \(\mathbb Z_p\)，上述恒等式也可先对非负整数指数验证，再按 \((\varpi,T)\) 进拓扑取极限。
+
+\subsection{完备局部环}
+\label{n3:subsec:2902:03}
+
+一个幂级数 \(f=\sum_{j\ge0}a_jT^j\) 可逆当且仅当 \(a_0\in\mathcal O^\times\)。事实上，等式 \(fg=1\) 先确定 \(g\) 的常数项，再由比较系数逐项确定其余各项。因此所有非单位恰好组成极大理想 \(\mathfrak m=(\varpi,T)\)。上面的系数计算已经说明 \(\Lambda\) 对 \(\mathfrak m\) 进拓扑完备且分离；两个非零级数的首个非零项相乘仍不为零，故 \(\Lambda\) 是整环。
+
+\ProseParagraphBreak
+
+再证明这个环是 Noether 环。对 \(h\ge0\)，单项式 \(\varpi^{h-j}T^j\)（\(0\le j\le h\)）在 \(\mathfrak m^h/\mathfrak m^{h+1}\) 中给出一组 \(k\)-基。它们生成该商；若一个 \(\mathcal O\)-线性组合落入 \(\mathfrak m^{h+1}\)，比较 \(T^j\) 的系数就知相应标量必须被 \(\varpi\) 整除。于是分次环
+\[
+           \bigoplus_{h\ge0}\mathfrak m^h/\mathfrak m^{h+1}
+                   \simeq k[X,Y]
+\]
+由 \(\varpi,T\) 的一次像生成。设 \(I\) 是一个非零理想。取每个非零 \(f\in I\) 的最低次非零齐次分量，由这些分量生成 \(k[X,Y]\) 中的理想。多项式环是 Noether 环，故可从 \(I\) 取有限个 \(f_1,\ldots,f_s\)，使它们的首项已生成这个齐次理想。
+
+\ProseParagraphBreak
+
+给定 \(g\in I\)，若其首项的次数是 \(h\)，就把这个首项写成各 \(f_i\) 首项的齐次线性组合，把组合系数提升到 \(\Lambda\) 中再从 \(g\) 减去相应的 \(\sum_i b_i f_i\)。所得差属于 \(I\cap\mathfrak m^{h+1}\)。如果差非零就重复消去。随着 \(h\) 增大，第 \(i\) 个系数每次的改变量都属于 \(\mathfrak m^{h-h_i}\)，其中 \(h_i\) 为 \(f_i\) 的首项次数，没有用到的系数取零。因此各系数在 \(\Lambda\) 中收敛；余项趋于零，便得 \(g\in(f_1,\ldots,f_s)\)。这就证明所有理想均有限生成。环的维数还可由下面的多项式分解直接算出。
+
+\subsection{Weierstrass 除法与预备定理}
+\label{n3:subsec:2902:04}
+
+设 \(F\in\mathcal O[T]\) 首一，次数为 \(d\)，并满足 \(F\equiv T^d\bmod\varpi\)。称这样的 \(F\) 为\term[Weierstrassduoxiangshi]{Weierstrass 多项式}[distinguished polynomial]。允许 \(d=0\)，此时 \(F=1\)。有限层关系 \(\omega_n\) 就是次数为 \(p^n\) 的一个例子。
+
+\begin{theorem}[Weierstrass 除法与预备定理]\label{n3:thm:iwasawa-preparation}\termidx[Weierstrassyubeidingli]{Weierstrass 预备定理}\foreignidx{Weierstrass preparation theorem}\termidx[Weierstrasschufadingli]{Weierstrass 除法定理}\foreignidx{Weierstrass division theorem}
+ 设 \(\mathcal O\) 为完备离散赋值环，\(R=\mathcal O[[T]]\)。若 \(f\in R\) 至少有一个单位系数，且第一个单位系数的下标为 \(d\)，则每个 \(g\in R\) 唯一地写成
+ \[
+                       g=qf+r,\qquad q\in R,\quad r\in\mathcal O[T],\quad\deg r<d .
+ \]
+ 这里允许零余式，\(d=0\) 时余式必为零。一般地，每个非零 \(f\in R\) 都有唯一分解 \(f=\varpi^a uF\)，其中 \(a\ge0\)，\(u\) 为单位，\(F\) 为 Weierstrass 多项式。
+\end{theorem}
+\begin{proof}
+ 对任意级数 \(b=\sum b_jT^j\)，记 \(H(b)=\sum_{j\ge d} b_jT^{j-d}\)，即删去前 \(d\) 项再把下标平移 \(d\)。将 \(f\) 写成 \(T^dv+c\)，其中 \(v=H(f)\) 的常数项为单位，\(\deg c<d\) 且 \(c\in\varpi R\)。于是 \(v^{-1}f=T^d+b\)，其中 \(b=v^{-1}c\in\varpi R\)。先求除以 \(T^d+b\) 的商 \(s\)。要使 \(g-s(T^d+b)\) 不含次数达到 \(d\) 的项，恰须
+ \[
+                            s=H(g)-H(bs).
+ \]
+ 从 \(s_0=0\) 出发，用右端递推 \(s_{i+1}\)。若相邻两次的差属于 \(\varpi^iR\)，下一次的差便属于 \(\varpi^{i+1}R\)，因为 \(b\) 被 \(\varpi\) 整除且 \(H\) 保持每个 \(\varpi^iR\)。相邻两项的差被越来越高次的 \(\varpi\) 整除。这里 \(R\) 对 \(\varpi\) 进拓扑完备：模每个 \(\varpi^i\) 相容的级数可以逐个系数提升成唯一的整级数。因此此列收敛到所求的 \(s\)。两个解之差 \(z\) 满足 \(z=-H(bz)\)，反复代入可知 \(z\in\bigcap_i\varpi^iR=0\)。令 \(q=sv^{-1}\)，再取 \(r=g-qf\)，就得唯一的商与余式。
+
+ 现在用 \(f\) 除 \(T^d\)，写成 \(T^d=qf+r\)。模 \(\varpi\) 后，\(f\) 变成 \(T^d\bar v\)。比较低于 \(d\) 次的项得 \(\bar r=0\)，约去 \(T^d\) 后得 \(\bar q\bar v=1\)。所以 \(q\) 在 \(R\) 中可逆，且 \(T^d-r\) 是 Weierstrass 多项式。于是 \(f=q^{-1}(T^d-r)\)。
+
+ 对任意非零 \(f\)，取出所有非零系数赋值的最小值 \(a\) 所给出的因子 \(\varpi^a\)，再对剩下的级数应用上一段。若这个级数可分别写成 \(uF,u'F'\)，模 \(\varpi\) 比较最低非零项的次数可知 \(F,F'\) 同次。用 \(F'\) 除 \(F\)，多项式长除法给出的商为一、余式为 \(F-F'\)；等式 \(F=u^{-1}u'F'\) 却给出零余式。由除法唯一性得 \(F=F'\)，消去非零因子又得 \(u=u'\)。
+\end{proof}
+因此 \(R/(F)\) 有 \(\mathcal O\)-基 \(1,T,\ldots,T^{d-1}\)，乘法只需在多项式中按 \(F\) 取余即可。特别地，\(\Lambda/(\omega_n)=\mathcal O[\Gamma/\Gamma_n]\)，其 \(\mathcal O\)-秩恰为 \(p^n\)。除法与预备定理见\cite[命题~2.2.1、定理~2.2.3]{Sharifi-Iwasawa}。
+
+\begin{example}\label{n3:exm:iwasawa-first-layer-division}
+ 取 \(p=3\)、\(\mathcal O=\mathbb Z_3\) 和 \(F=T^2-3\)。在 \(\Lambda/(F)\) 中有 \(T^2=3\)，故
+ \[
+                  \omega_1=3T+3T^2+T^3\equiv9+6T\pmod{F}.
+ \]
+ 分别乘以基向量 \(1,T\)，得 \(9+6T\) 和 \(18+9T\)，所以乘 \(\omega_1\) 的矩阵为
+ \[
+                    \begin{pmatrix}9&18\\6&9\end{pmatrix}.
+ \]
+ 行列式为 \(-27\)。在离散赋值环上化成 Smith 标准形，两个对角元的赋值之和等于三，故余核 \(\Lambda/(F,\omega_1)\) 有 \(3^3\) 个元素。
+\end{example}
+
+\subsection{素理想与模的支集}
+\label{n3:subsec:2902:05}
+
+\begin{proposition}\label{n3:prop:iwasawa-primes}
+ \(\Lambda=\mathcal O[[T]]\) 是二维正则局部整环，也是唯一分解整环。其高度一素理想分别由 \(\varpi\) 或一个不可约的 Weierstrass 多项式生成，在这些素理想处的局部化都是离散赋值环。
+\end{proposition}
+\begin{proof}
+ 由预备定理，只须分解 Weierstrass 多项式。由 Gauss 引理，这样一个首一多项式可以在 \(\mathcal O[T]\) 中写成首一不可约多项式的乘积。对每个因子模 \(\varpi\) 约化，首项仍为一，乘积是 \(T^d\)，所以每个因子也是 Weierstrass 多项式。设 \(P\) 是其中之一，则除法给出
+ \(\Lambda/(P)\simeq\mathcal O[T]/(P)\)。右边嵌入域 \(K[T]/(P)\)，故 \((P)\) 是素理想；而 \(\Lambda/(\varpi)=k[[T]]\) 也是整环。因此每个非零非单位都有素因子分解。用素元的整除性依次消去公共因子，分解除次序与单位因子外唯一。
+
+ 任何非零素理想都包含这样一个素因子。若包含 \(\varpi\)，则由 \(k[[T]]\) 仅有素理想 \((0),(T)\)，它是 \((\varpi)\) 或 \(\mathfrak m\)。若包含 \(P\)，在 \(\Lambda/(P)\) 中再将 \(\varpi\) 变成可逆元就得到域 \(K[T]/(P)\)。因为这个商环原已嵌入该域，它的素理想中，只有零理想不含 \(\varpi\)。而 \(\Lambda/(P,\varpi)=k[T]/(T^{\deg P})\) 只有一个素理想。所以包含 \(P\) 的素理想只有 \((P)\) 与 \(\mathfrak m\)。这也说明 \((P)\) 和 \((\varpi)\) 的高度恰为一，因为不同的这些主素理想互不包含。最长的严格素理想链有两步，如 \((0)\subsetneq(T)\subsetneq\mathfrak m\)。环的维数为二，且上面已证 \(\dim_k\mathfrak m/\mathfrak m^2=2\)，故它是正则局部环。
+
+ 在任意一个高度一素理想 \((h)\) 处局部化，其余素因子均变为单位，所以每个非零元素都是 \(h^j\) 乘以单位，\(j\ge0\)。每个非零理想中取指数最小的元素就得其生成元，因而局部环是以 \(h\) 为统一化元的离散赋值环。
+\end{proof}
+
+有限生成 \(\Lambda\)-模 \(M\) 的支集由满足 \(M_{\mathfrak p}\ne0\) 的素理想 \(\mathfrak p\) 组成。它正好是含有 \(\operatorname{Ann}_\Lambda(M)\) 的素理想全体。确实，若某个消去元不在 \(\mathfrak p\) 内，它在局部化后可逆，于是 \(M_{\mathfrak p}=0\)。若 \(M_{\mathfrak p}=0\)，则每个生成元都被某个不在 \(\mathfrak p\) 中的元素消去，把有限多个这样的元素相乘即可消去整个模。
+
+\ProseParagraphBreak
+
+例如 \(M=\Lambda/(\varpi,T^2)\) 由 \(1,T\) 在 \(k\) 上张成，支集只有 \(\mathfrak m\)，在每个高度一素理想处局部化都得到零。相比之下，\(\Lambda/(T^2)\) 在 \((T)\) 处局部化后仍非零，链 \(0\subset(T)/(T^2)\subset\Lambda/(T^2)\) 的两个相邻商在那里都成为局部环的剩余域。因而局部长度为二。这个例子中的长度二将成为特征理想中因子 \(T\) 的指数。\hyperref[n3:sec:2903]{下一节}会对每个高度一素理想重复这项计算。

@@ -1,0 +1,109 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 27.2 Frey 曲线的局部算术
+
+\section{Frey 曲线的局部算术}
+\label{n3:sec:2702}
+
+要让方程 \(a^p+b^p+c^p=0\) 反映在椭圆曲线的坏约化上，可以让三次式的三个根差都来自这个方程。取根 \(0,a^p,-b^p\)，则第三个根差 \(a^p+b^p\) 正好等于 \(-c^p\)。三对根差的平方出现在判别式中。在奇素数处，这个方程已可用于读取最小判别式的赋值。二处要另外作一次坐标变换，才能用整模型的特殊纤维判定约化类型。
+
+\subsection{从本原解构造曲线}
+\label{n3:subsec:2702:01}
+
+设 \(p\ge5\) 为素数，\(a^p+b^p+c^p=0\)，其中 \(abc\ne0\)。除去公因子后，可设 \(\gcd(a,b,c)=1\)。一个素数若整除其中两个数，利用方程还会整除第三个，故三个数两两互素。三个奇数的和为奇数，三个数又不可能有两个为偶数，所以恰有一个偶数。把它记作 \(b\)。因 \(p\) 为奇数，同时改变三个数的符号仍保持等式，于是可以选 \(a\equiv-1\pmod4\)。置
+\[
+                  A=a^p,\qquad B=b^p,\qquad C=A+B=-c^p .
+\]
+这时 \(A\equiv-1\pmod4\)，且 \(32\mid B\)。与这组解相联的\term[Freyquxian]{Frey 曲线}[Frey curve]取为
+\begin{equation}\label{n3:eq:frey-fermat-model}
+                   E:\quad y^2=x(x-A)(x+B).
+\end{equation}
+三个根 \(0,A,-B\) 互不相同，因为 \(ABC\ne0\)。曲线上 \(y=0\) 的三个有理点恰是三个非零的二阶点，故 \(E[2]\) 的全部点都在 \(\mathbb Q\) 上有定义。\footnote{格哈德·弗赖（Gerhard Frey，1944 年生），德国数学家。他把这族曲线与模性问题相联。Hellegouarch 先前已经研究过这族曲线，见\cite[第~448~页]{Wiles1995ModularElliptic}。}
+% 人物资料：https://www.math.fau.de/wp-content/uploads/2024/02/geyer2.pdf ，第 7 页；数学史见 Darmon--Diamond--Taylor 作者稿第 58--59 页。
+根的选择可以从乘积 \(ABC\) 看出来：三对根之差在符号外分别为 \(A,B,C\)，恰好把原方程的三个幂全部保留下来。Serre 猜想，若假想解给出的剩余表示具有模性，它就来自层二的模形式\cite[第~448~页]{Wiles1995ModularElliptic}。本节先算出各素数处的约化和剩余惯性作用，\secref{n3:sec:2703}再用这些数据逐个删去层中的奇素因子。
+
+\subsection{判别式与最小性}
+\label{n3:subsec:2702:02}
+
+暂时只假设 \(A,B,C=A+B\) 非零且两两互素。在式~\eqref{n3:eq:frey-fermat-model}中，
+\(a_2=B-A,\ a_4=-AB\)，其余 Weierstrass 系数为零。根差给出三次多项式的判别式 \(A^2B^2C^2\)。椭圆曲线方程的判别式还须乘以 \(16\)，故
+\[
+             \Delta=16(ABC)^2,\qquad
+             c_4=16\bigl((B-A)^2+3AB\bigr)=16(A^2+AB+B^2).
+\]
+若从一个整方程变到另一个整方程，设坐标缩放因子为 \(u\)，则 \(c_4=u^4c'_4\)，\(\Delta=u^{12}\Delta'\)，见\secref{n3:sec:0603}。因而在某个素数处，只要 \(c_4\) 是单位，就不可能再降低判别式的赋值：降低要求 \(v(u)>0\)，但这样 \(c'_4\) 就不整了。若 \(\Delta\) 本身已是单位，该方程当然也最小。
+
+\subsection{奇素数处的约化}
+\label{n3:subsec:2702:03}
+
+令 \(\ell\) 为奇素数。若 \(\ell\nmid ABC\)，则 \(\Delta\) 是 \(\ell\) 进单位，故曲线有好约化。若 \(\ell\mid ABC\)，则 \(\ell\) 恰整除 \(A,B,C\) 三数之一。当 \(\ell\mid A\) 或 \(\ell\mid B\) 时，\(A^2+AB+B^2\) 模 \(\ell\) 分别等于 \(B^2\) 或 \(A^2\)；当 \(\ell\mid C\) 时，代入 \(B\equiv-A\) 仍得 \(A^2\)。这些值都非零。因此原方程在 \(\ell\) 处最小，且 \(v_\ell(\Delta_{\min})=2v_\ell(ABC)\)。
+
+\ProseParagraphBreak
+
+约化三次式有一个二重根 \(r\) 和一个与它不同的根 \(s\)。在 \((r,0)\) 处以 \(X=x-r\) 为局部坐标，最低次齐次式为 \(y^2-(r-s)X^2\)。因为 \(\ell\) 是奇数，这个二次式在代数闭包中有两条不同的切线，故奇点是结点，曲线有乘法约化。它分裂当且仅当 \(r-s\) 是 \(\mathbb F_\ell^\times\) 中的平方。具体而言，若 \(\ell\) 分别整除 \(A,B,C\)，所检验的元素依次为 \(B,-A,A\)。在这些乘法约化处，曲线导子的指数均为一：取辅助素数 \(s_0\ne\ell\)，在至多一个无分歧二次扩张后，惯性群在 \(V_{s_0}E\) 上按非平凡的上三角幺单矩阵作用，固定一条直线，野惯性作用平凡。于是 Artin 导子等于不变量的余维一。这里用到的 Tate 模说明见\cref{n3:prop:tate-unramified-level}及\cite[命题~2.12(a)]{DarmonDiamondTaylor1995Fermat}。
+
+\subsection{二进最小模型}
+\label{n3:subsec:2702:04}
+
+由于 \(B\) 是偶数，原方程的根 \(0\) 与 \(-B\) 模二重合。原方程的 \(c_4\) 在二处已有因子 \(16\)，所以须再检查能否缩小判别式。由 \(A\equiv-1\pmod4\) 和 \(32\mid B\)，先在特征零中换元，所得整方程约化后可直接辨认结点。
+
+\begin{proposition}\label{n3:prop:frey-minimal-discriminant}
+ 设 \(A,B,C=A+B\) 是两两互素的非零整数，\(A\equiv-1\bmod4\)，且 \(32\mid B\)。则曲线~\eqref{n3:eq:frey-fermat-model}有整体最小整方程
+ \begin{equation}\label{n3:eq:frey-integral-dyadic-model}
+       Y^2+XY=X^3+\frac{B-A-1}{4}X^2-\frac{AB}{16}X .
+ \end{equation}
+ 它的判别式是 \(\Delta_{\min}=2^{-8}(ABC)^2\)。曲线在二处有乘法约化，且当且仅当 \(A\equiv7\pmod8\) 时分裂。
+\end{proposition}
+\begin{proof}
+ 令 \(x=4X,\ y=8Y+4X\)，将两边展开并除以 \(64\)，就得到式~\eqref{n3:eq:frey-integral-dyadic-model}。因 \(4\mid B-A-1\) 且 \(16\mid B\)，各系数为整数。缩放因子为二，所以新的 \(c_4\) 是奇数 \(A^2+AB+B^2\)，新的判别式是原来的 \(2^{-12}\) 倍。这同时证明了二处的最小性。所有奇素数处的缩放因子都是单位，故新方程在那里仍然最小。特别地，
+ \[
+                   v_2(\Delta_{\min})=2v_2(B)-8\ge2 .
+ \]
+
+ 令 \(d\) 为 \((B-A-1)/4\) 在 \(\mathbb F_2\) 中的像。因为 \(32\mid B\)，一次项系数模二为零，特殊纤维为 \(Y^2+XY=X^3+dX^2\)。对两坐标求偏导可知仿射奇点只有 \((0,0)\)，而无穷远点光滑。该奇点的切向二次式是 \(Y^2+XY+dX^2\)。切线斜率满足 \(m^2+m+d=0\)，导数为一，故它有两条不同的几何切线。若 \(d=0\)，两根零和一都在 \(\mathbb F_2\) 中；若 \(d=1\)，两根只在 \(\mathbb F_4\) 中出现。由于 \(8\mid B\)，\(d=0\) 恰好等价于 \(A\equiv7\pmod8\)。这给出所述分裂判别，乘法约化的导子指数仍是一。
+\end{proof}
+
+\begin{example}\label{n3:exm:frey-local-family}
+ 取 \(A=-1,B=32\)，则 \(C=31\)。这是同一族中的一条实际曲线，可以用来检验最小化计算。新方程为 \(Y^2+XY=X^3+8X^2+2X\)，判别式为 \(4\cdot31^2\)。二处的两个切向分别是 \(Y=0,Y=X\)，故为分裂乘法约化。素数三十一整除 \(C\)，这一处奇点的两条切线是否分裂取决于 \(A=-1\) 是否为平方。因 \(31\equiv3\pmod4\)，这里是非分裂乘法约化。曲线导子为 \(2\cdot31\)。在假定的 Fermat 解上，\(C\) 还应是带符号的 \(p\) 次幂；这项附加条件将使奇素数处的最小判别式赋值都被 \(p\) 整除。
+\end{example}
+
+\subsection{剩余惯性作用}
+\label{n3:subsec:2702:05}
+
+回到 \(A=a^p,B=b^p,C=-c^p\)。由各处的最小方程，\(E\) 处处为好约化或乘法约化，故半稳定。每个坏素数在曲线导子中只出现一次，于是
+\[
+                    N_E=\prod_{\ell\mid abc}\ell,\qquad
+                    \Delta_{\min}=2^{-8}(abc)^{2p}.
+\]
+现在从 \(p\) 进 Tate 模降到 \(E[p]\)，记所得表示为
+\(\bar\rho_{E,p}:G_{\mathbb Q}\to\operatorname{GL}_2(\mathbb F_p)\)。在 \(\ell\ne p\) 的好约化处，它不分歧。若 \(\ell\ne p\) 且有乘法约化，则可先作无分歧二次扩张，把曲线变成参数为 \(q_E\) 的 Tate 曲线。\cref{n3:thm:tate-uniformization}及\cref{n3:prop:tate-torsion-action}给出 \(v_\ell(q_E)=-v_\ell(j_E)=v_\ell(\Delta_{\min})\)，并用 \(\mu_p\) 与 \(q_E^{1/p}\) 描述 \(E[p]\)。这里最后一个等号利用了最小方程的 \(c_4\) 是单位。无分歧扩张不改变惯性群。
+
+\ProseParagraphBreak
+
+素于 \(\ell\) 的单位根都在最大无分歧扩张内。单位的 \(p\) 次根也能在那里取得：在代数闭剩余域里先取一个根，导数非零，再用 Hensel 引理提升。于是 \(q_E^{1/p}\) 能在这个扩张中取得当且仅当 \(p\mid v_\ell(q_E)\)，反方向只须注意无分歧扩张保持整数值群。若不能取得，惯性对 \(q_E^{1/p}\) 的作用之比组成 \(\mu_p\) 的非平凡子群，即整个 \(\mu_p\)。因此惯性像是阶 \(p\) 的幺单群。它仅固定一条直线；野惯性是 pro-\(\ell\) 群，在这个阶 \(p\) 的群上没有非平凡像。
+
+\ProseParagraphBreak
+
+对每个整除 \(abc\) 的奇素数 \(\ell\ne p\)，有 \(v_\ell(\Delta_{\min})=2p\,v_\ell(abc)\)，故其在剩余表示上的惯性作用已平凡。在二处用 \(B=b^p\) 代入最小判别式，得 \(v_2(\Delta_{\min})=2p\,v_2(b)-8\)。它模 \(p\) 为 \(-8\)，对每个 \(p\ge5\) 均非零。二处的惯性像因而有阶 \(p\)，对剩余表示的导子贡献恰为一次。这样就算出了 \(\bar\rho_{E,p}\) 在 \(p\) 以外的全部导子。
+
+\subsection{指数素数处的有限平坦性}
+\label{n3:subsec:2702:06}
+
+在 \(p\) 处，单位的 \(p\) 次根不能沿用\hyperref[n3:subsec:2702:05]{上一小节}的 Hensel 论证。降层时在这一处要检验的是 \(E[p]\) 是否来自 \(\mathbb Z_p\) 上的有限平坦群概形。若 \(p\nmid abc\)，曲线在 \(p\) 处有好约化，光滑椭圆模型上乘 \(p\) 的核就是所需的有限平坦模型。若 \(p\mid abc\)，曲线在此处有乘法约化，而 \(v_p(\Delta_{\min})=2p\,v_p(abc)\) 仍是 \(p\) 的倍数。
+
+\ProseParagraphBreak
+
+在后一情形，先假设乘法约化分裂。由\secref{n3:sec:0605}，相应的 Tate 参数 \(q_E\) 属于 \(\mathbb Q_p\)。写 \(q_E=p^{pm}u\)，\(u\in\mathbb Z_p^\times\)，则 \(q_E^{1/p}=p^m u^{1/p}\)，所以同一个 Kummer 扩张类也可以用单位 \(u\) 表示。可把对应的群模型具体写出：对 \(0\le i<p\) 取方程 \(X^p=u^i\) 的一份，\(i,j\) 两份的标号模 \(p\) 相加，坐标相乘；若 \(i+j\ge p\)，再把所得坐标除以 \(u\)。因 \(u\) 是单位，这在 \(\mathbb Z_p\) 上定义了群律，每一份的坐标环都因方程首一而自由且秩为 \(p\)，和\secref{n3:sec:2504}中从单位构造的第一层是同一个群律。在泛纤维，把 \((i,X)\) 送到 \(p^{mi}X\) 在 \(\overline{\mathbb Q}_p^\times/q_E^{\mathbb Z}\) 中的类。这个映射保持群律，因为进位时正好约去一个 \(q_E\)。每个 \(p\)-挠点都能选一个代表 \(r\)，使 \(r^p=q_E^i\) 且 \(0\le i<p\)：代表乘 \(q_E\) 就把这个指数加 \(p\)。于是令 \(X=r/p^{mi}\) 可恢复唯一的 \((i,X)\)，给出该群的几何点与 \(E[p]\) 的同构。若乘法约化不分裂，上述 Tate 曲线须作无分歧二次扭曲。
+
+\ProseParagraphBreak
+
+在相应的无分歧二次扩张上，将非平凡 Galois 元素的作用与群上的取负自同构复合。取负定义在 \(\mathbb Z_p\) 上，与基底的 Galois 作用可交换；两者的平方都是恒等，故其复合给出下降作用。用它沿整数环的有限平展扩张作下降，所得群概形仍然有限平坦。这个判别的一般表述见\cite[命题~2.11(b)、2.12(d)]{DarmonDiamondTaylor1995Fermat}。
+
+\begin{theorem}\label{n3:thm:frey-residual-data}
+ 设 \(p\ge5\) 为素数，\(a,b,c\) 是满足 \(a^p+b^p+c^p=0\) 的非零本原整数，已选 \(b\) 为偶数且 \(a\equiv-1\pmod4\)。则其 Frey 曲线半稳定，曲线导子为 \(\prod_{\ell\mid abc}\ell\)。表示 \(\bar\rho_{E,p}\) 是奇的，而且绝对不可约，行列式为模 \(p\) 分圆特征。它在 \(p\) 处有限平坦，素于 \(p\) 的 Artin 导子为二。
+\end{theorem}
+\begin{proof}
+ 最小模型、导子和有限平坦性已由上面的计算和构造得到。Weil 配对将 \(\bigwedge^2 E[p]\) 与 \(\mu_p\) 等变地识别，故行列式是模 \(p\) 分圆特征。复共轭的行列式为 \(-1\)，这就是奇性。
+
+ 我们用 Mazur 的不可约性定理，具体采用\cite[定理~2.9(b)、(c)]{DarmonDiamondTaylor1995Fermat}。对任意半稳定的有理椭圆曲线，(b) 只保证 \(p>7\) 时不可约；(c) 还用到整组二阶点均有理，在这个条件下每个 \(p>3\) 都不可约。式~\eqref{n3:eq:frey-fermat-model}明确给出了全部二阶点，因此 \(p=5,7\) 也包括在内。最后，复共轭的平方是一，行列式为负一，故它的两个特征值 \(1,-1\) 不同且都在 \(\mathbb F_p\)。若扩张标量到 \(\overline{\mathbb F}_p\) 后出现整体稳定直线，这条线必是复共轭的一条特征线，因而已在 \(\mathbb F_p\) 上定义。这与刚得到的不可约性矛盾。
+\end{proof}
+于是即使 \(abc\) 含有多个奇素因子，剩余表示在 \(p\) 以外也只在二处分歧。上述局部资料合在一起即为\cite[定理~2.15、注~2.16]{DarmonDiamondTaylor1995Fermat}的 Frey 表示条件；\hyperref[n3:sec:2703]{下一节}将据此确定降层后本征形式的权与层。

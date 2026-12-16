@@ -1,0 +1,161 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 13.3 有理点群的有限生成性
+% 纲要位置：数论计划纲要.md，第 3350 行。
+
+\section{有理点群的有限生成性}
+\label{n3:sec:1303}
+
+设 \(A\) 是数域 \(K\) 上的 Abel 簇。要用章首的除点办法找出有限个生成元，先固定整数 \(m\ge2\)，证明 \(A(K)/mA(K)\) 有限。给定 \(P\in A(K)\)，将所有满足 \(mQ=P\) 的点的定义域 \(K(Q)\) 合成，就得到一个 Galois 扩张。它的次数受分点个数限制，可能分歧的位置也可由 \(A\) 的约化和整数 \(m\) 预先确定。因此只有有限多个域需要考虑，所得的 Kummer 余圈也只有有限多个。选好陪集代表后，用\hyperref[n3:sec:1302]{上一节}的高度就能证明，反复除点终将在有限步后进入一个固定的有限点集。
+
+\ProseParagraphBreak
+
+如果把数域换成常数域无限的函数域，情况会变。例如用坐标函数的极点次数衡量点的大小时，所有常数点都可以有零高度。这时要考察的商群是 \(A(K)/\tau(T(k))\)，其中 \(k\) 是常数域，\(\tau\) 将一个 \(k\) 上的 Abel 簇 \(T\) 的常数点送入 \(A(K)\)。本节末将说明怎样确定这个常数部分，以及这个商群在什么条件下有限生成。
+
+% 纲要位置：数论计划纲要.md，第 3352 行。
+\subsection{弱 Mordell--Weil 定理}
+\label{n3:subsec:1303:01}
+
+设 \(K\) 是数域，\(A/K\) 是维数为 \(g\) 的 Abel 簇，\(m\ge2\) 是整数，记 \(M=A[m](\bar K)\)。若 \(P\in A(K)\)，取 \(Q\in A(\bar K)\) 使 \(mQ=P\)。所有这样的 \(Q\) 组成 \(Q+M\)。对 \(\sigma\in G_K=\operatorname{Gal}(\bar K/K)\)，令 \(c_P(\sigma)=\sigma Q-Q\)。由
+\(
+ \sigma\tau Q-Q=(\sigma Q-Q)+\sigma(\tau Q-Q)
+\)
+知它满足余圈条件。因为 \(Q\) 在有限扩域上有理，这个余圈连续。改取 \(Q+T\) 只会加上余边界 \(\sigma T-T\)。若余圈本身是 \(\sigma T-T\)，则 \(Q-T\) 定义在 \(K\) 上，故 \(P\in mA(K)\)。反之，能在 \(K\) 上除以 \(m\) 时，选一个有理除点就得到零余圈。两个分点相加是对应两点之和的分点，于是得到 Kummer 单射
+\[
+       \delta_{m,K}: A(K)/mA(K)\hookrightarrow H^1(K,M).
+\]
+在 \(K\) 的位置 \(v\)，选一个延拓 \(K\hookrightarrow K_v\) 的嵌入 \(\bar K\hookrightarrow\overline{K_v}\)，便可把 \(M\) 与局部的几何 \(m\) 挠点群认作同一群。在完备化 \(K_v\) 上，同样的公式把 \(A(K_v)/mA(K_v)\) 送入 \(H^1(K_v,M)\)；整体类在 \(v\) 处的限制必属于这个局部像。
+
+\ProseParagraphBreak
+
+先找一个有限素位集 \(S\)，使所有 \(P\) 的除点域在 \(S\) 外的有限位置都不分歧。在 \(A\) 的一个射影嵌入中，取它在 \(\mathcal O_K\) 上的射影空间中的概形闭包。去掉有限个素位后，把加法、取逆和零截面一并延拓成态射，得到一个光滑、固有且几何纤维连通的群概形 \(\mathcal A\)。这样的群概形称为 \term[Abelgaixing]{Abel 概形}[abelian scheme]。这里用到 Abel 簇在整数环非空开集上延拓的结果，见 \cite[注~20.9]{MilneAbelianVarieties}。令 \(S\) 由去掉的素位和剩余特征整除 \(m\) 的素位组成。下文 \(v\notin S\) 均指有限位置。
+
+\ProseParagraphBreak
+
+对 \(v\notin S\)，上述模型换底后是 \(\mathcal O_{K_v}\) 上的 Abel 概形，也就是说 \(A\) 在 \(v\) 处有好约化。下面的局部计算只需好约化以及 \(m\) 在 \(\mathcal O_{K_v}\) 中可逆。仍用 \(\mathcal A\) 表示这个局部模型。此时 \([m]:\mathcal A\to\mathcal A\) 有限平展。事实上，它在各几何纤维上均为次数 \(m^{2g}\) 的同源，故拟有限，又因 \(\mathcal A\) 在底上固有且分离，\([m]\) 固有，从而有限。对光滑群概形，乘 \(m\) 在单位元处的相对微分是 \(m\) 倍恒等，平移以后处处可逆，故由平展判据知它平展。对 Abel 概形的倍乘亦见 \cite[命题~20.7]{MilneAbelianVarieties}。
+
+\ProseParagraphBreak
+
+由固有性的赋值判据，每个 \(P\in A(K_v)\) 都延拓为 \(\mathcal O_{K_v}\) 上的截面。沿此截面拉回 \([m]\)，所得除点概形仍有限平展。它在最大无分歧扩张的整数环上分裂，因为这个环严格 Hensel，有限平展代数是若干份底环的直积。因此 \(v\notin S\) 时，所有 \(m\) 分点在 \(K_v\) 的有限无分歧扩张上已有定义。特别取 \(P=0\)，知惯性群 \(I_v\) 在 \(M\) 上作用平凡。
+
+\ProseParagraphBreak
+
+在这些位置，局部 Kummer 像还可以精确描述。记
+\[
+ H^1_{\mathrm{nr}}(K_v,M)
+   =\ker\bigl(H^1(K_v,M)\longrightarrow H^1(I_v,M)\bigr).
+\]
+刚才取到的除点被惯性固定，所以局部像包含在这个群里。为证明相等，记 \(\kappa_v\) 为剩余域，\(\widetilde A\) 为特殊纤维。由光滑提升，每个 \(\widetilde A(\kappa_v)\) 中的点都能提升到 \(A(K_v)\)。若 \(P\) 的约化在 \(\kappa_v\) 上有 \(m\) 分点，这个分点是上述有限平展纤维的一个剩余域点，由 Hensel 性唯一提升为 \(P\) 的一个 \(K_v\)-有理分点。因此约化诱导
+\[
+       A(K_v)/mA(K_v)\simeq
+           \widetilde A(\kappa_v)/m\widetilde A(\kappa_v).
+\]
+右边是有限群上乘 \(m\) 的余核，其阶等于核的阶，即 \(\# M^{F_v}\)，其中 \(F_v\) 为算术 Frobenius；这里用到了有限平展核的几何点在约化下的一一对应。
+
+\ProseParagraphBreak
+
+另一方面，惯性作用平凡，每个余边界在惯性上的限制为零，所以检验无分歧可以直接看余圈本身。若它在惯性上为零，就在惯性陪集上取值恒定，因而经过剩余域的 Galois 群分解。这个群由 \(F_v\) 拓扑生成，在 \(F_v\) 处取值就将其一次上同调识别为 \(M/(F_v-1)M\)。确实，每个 \(T\in M\) 都可作为余圈在 \(F_v\) 处的值：若 \(F_v\) 在 \(M\) 上的作用阶为 \(e\)，则 \(\sum_{j=0}^{em-1}F_v^jT=0\)，故余圈已在阶 \(em\) 的循环商上有定义。给余圈加上余边界 \(g\mapsto gU-U\) 时，它在 \(F_v\) 处的值就增加 \((F_v-1)U\)。因此对 \((F_v-1)M\) 取商，恰好消去了余边界的影响。
+
+\ProseParagraphBreak
+
+由此 \(\#H^1_{\mathrm{nr}}(K_v,M)=\#M^{F_v}\)，与 Kummer 单射的源同阶，局部像确为无分歧子群。
+
+\begin{theorem}[弱 Mordell--Weil 定理]\label{n3:thm:weak-mordell-weil-abelian}
+ 设 \(A\) 是数域 \(K\) 上的 Abel 簇。对每个 \(m\ge2\)，群 \(A(K)/mA(K)\) 有限。
+\end{theorem}
+\begin{proof}
+ 对每个 \(P\in A(K)\)，令 \(N_P\) 为所有 \(Q\in[m]^{-1}(P)(\bar K)\) 的定义域 \(K(Q)\) 的合成域。若用齐次坐标，\(K(Q)\) 由各坐标除以某个非零坐标所得的比值生成。Galois 群置换这 \(m^{2g}\) 个点，逐点固定它们恰好是固定 \(N_P\)，所以 \(N_P/K\) 是次数至多为 \((m^{2g})!\) 的有限 Galois 扩张。并且 \(M\) 中每个元素都是两个分点之差，故也在 \(N_P\) 上有理。对 \(v\notin S\)，在 \(v\) 上方任取一个位置，\(N_P\) 在该处的完备化由这些坐标比值在 \(K_v\) 上生成。刚才的局部计算说明它是无分歧扩张。
+
+ 这些域的绝对次数至多为 \([K:\mathbb Q](m^{2g})!\)。取 \(S_0\) 由 \(S\) 中各位置下方的有理素数及在 \(K/\mathbb Q\) 中分歧的有理素数组成。若 \(p\notin S_0\)，则 \(N_P/K\) 和 \(K/\mathbb Q\) 在 \(p\) 上方都无分歧，分歧指数相乘后仍为一。对不超过上述界的各个次数分别应用第一卷定理~11.6.3，可知允许分歧的素数限于 \(S_0\) 时，只有有限多个这样的数域同构类。每个同构类的代表又只有有限多个嵌入到 \(\bar K\) 中。因此固定的 \(\bar K\) 中只有有限多个候选域。对于每个候选域 \(N=N_P\)，所选分点和全部 \(m\) 挠点都在 \(N\) 上有理，故 \(c_P\) 由有限群 \(\operatorname{Gal}(N/K)\) 到有限群 \(M\) 的一个映射确定。这样的映射只有有限多个，由 Kummer 单射便知 \(A(K)/mA(K)\) 有限。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3353 行。
+\subsection{高度下降}
+\label{n3:subsec:1303:02}
+
+知道商群有限以后，可以把任一点写成 \(P=R+mQ\)，其中 \(R\) 取自固定的有限代表集。为了将这个等式反复用于 \(Q\)，须选取一个数值，使每次除以 \(m\) 所带来的缩小能够抵消减去 \(R\) 的影响。
+
+\begin{lemma}\label{n3:lem:abelian-height-descent}
+ 设 \(G\) 是交换群，\(G/mG\) 有限，\(m\ge2\)。设 \(u:G\to\mathbb R_{\ge0}\) 满足 \(u(mP)=m u(P)\)、\(u(P-Q)\le u(P)+u(Q)\)，并且每个集合 \(\{P:u(P)\le b\}\) 都有限。则 \(G\) 有限生成。
+\end{lemma}
+\begin{proof}
+ 选有限代表集 \(\mathcal R\)，令 \(b=\max_{R\in\mathcal R}u(R)\)，并置 \(c=b/(m-1)\)。每次写 \(P_j=R_j+mP_{j+1}\)，便有
+ \[
+       u(P_{j+1})\le\frac{u(P_j)+b}{m},
+       \qquad
+       u(P_j)-c\le m^{-j}(u(P_0)-c).
+ \]
+ 第二式是把第一式减去 \(c\) 后逐次代入所得。选取 \(j\) 使右端至多为一，便得到 \(u(P_j)\le c+1\)。将每一步代回，
+ \(P_0=\sum_{i=0}^{j-1}m^i R_i+m^jP_j\)。
+ 因而 \(\mathcal R\) 与集合 \(\{Q:u(Q)\le c+1\}\) 的并生成 \(G\)，两者均有限。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 3354 行。
+\subsection{Mordell--Weil 定理}
+\label{n3:subsec:1303:03}
+
+\begin{theorem}[Mordell--Weil]\label{n3:thm:mordell-weil-abelian}
+ 若 \(A\) 是数域 \(K\) 上的 Abel 簇，则 \(A(K)\) 是有限生成交换群。
+\end{theorem}
+\begin{proof}
+ 在 \(K\) 上取一个充足线丛 \(H\)，例如取一个射影嵌入的超平面丛。令 \(L=H\otimes[-1]^*H\)，则 \(L\) 对称且充足。对 \(P\in A(K)\) 设 \(u(P)=\sqrt{\widehat h_L(P)}\)。由\cref{n3:thm:abel-canonical-height}，倍乘使 \(u\) 乘以相应的绝对值，典范高度配对的 Cauchy--Schwarz 不等式给出 \(u(P-Q)\le u(P)+u(Q)\)。又因 \(\widehat h_L\) 与充足高度 \(h_L\) 之差有界，由\cref{n3:prop:abel-height-northcott}知在固定的 \(K\) 上，\(u\) 的有界子集有限。取 \(m=2\)，由\cref{n3:thm:weak-mordell-weil-abelian} 可知 \(A(K)/2A(K)\) 有限，故可应用高度下降引理。
+\end{proof}
+
+于是 \(A(K)\) 是一个自由交换群与有限的挠点子群的直和。设自由部分的秩为 \(r\)，则对每个 \(m\ge2\) 有
+\[
+        \#(A(K)/mA(K))=m^r\,\# A(K)[m].
+\]
+因为自由部分模 \(m\) 的商有 \(m^r\) 个元素，而乘 \(m\) 在有限的挠点子群上的余核与核同阶。式中 \(A(K)[m]\) 由 \(K\)-有理的 \(m\) 挠点组成。
+
+\begin{example}\label{n3:exm:mordell-weil-product-rank}
+ 取 \(E:y^2=x^3-25x\)、\(E':y^2=x^3-x\)。由\cref{n3:thm:five-full-basis}，\(E(\mathbb Q)\) 的自由部分由 \((-4,6)\) 生成，另有全部四个二挠点。\cref{n3:exm:congruent-one-points}说明 \(E'(\mathbb Q)\) 只有四个二挠点。故 \(A=E\times E'\) 的有理点群同构于 \(\mathbb Z\oplus(\mathbb Z/2\mathbb Z)^4\)，其模二的商有 \(32\) 个元素，模三的商只有三个元素。前者由自由部分的奇偶性和两个因子上各自的四个挠点共同决定。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 3355 行。
+\subsection{函数域上的常数部分}
+\label{n3:subsec:1303:04}
+
+改取函数域 \(K=k(t)\)。若 \(E_0/k\) 是一条椭圆曲线，将它换底到 \(K\)，则每个 \(E_0(k)\) 中的点都给出一个 \(K\)-点，其坐标不随 \(t\) 改变。用函数的极点次数作高度时，这些常数点的坐标没有极点，高度都为零。特别地，若 \(k=\mathbb C\)，这些零高度点已是无穷多个。
+
+\ProseParagraphBreak
+
+在这个例子里甚至可以找全 \(K\)-点。每个这样的点给出一个从 \(\mathbb P^1_k\) 到 \(E_0\) 的有理映射。因源曲线光滑而目标固有，它在各个闭点处依赋值判据延拓成态射。在\cref{n3:thm:abel-jacobi-universal}的证明中已见，从射影直线到 Abel 簇的态射都是常值；在 \(t=0\) 处取值又见该常值在 \(k\) 上有理。故 \(E_0(k(t))=E_0(k)\)。当 \(k=\mathbb C\) 时，右边含有任意高的二次幂阶挠点，因此不可能是有限生成交换群。模去常数点以后，此例的商群就是零群。
+
+\ProseParagraphBreak
+
+对一般的函数域和一般的 Abel 簇，哪些点应当视为从常数域得到的？设 \(K/k\) 是有限生成的\term[zhengzekuozhang]{正则扩张}[regular extension]，即 \(k\) 在 \(K\) 中相对代数闭，并且 \(K\) 在某个纯超越扩张 \(k(t_1,\ldots,t_d)\) 上有限可分。给定 \(K\) 上的 Abel 簇 \(A\)，从任一 \(k\)-Abel 簇 \(B\) 出发，只要有 \(K\)-同态 \(f:B_K\to A\)，便得到一组点 \(f(B(k))\subset A(K)\)。有没有一对 \(T,\tau\)，使每一个这样的 \(f\) 都通过它分解？
+
+\begin{theoremdefinition}\label{n3:thmdef:chow-trace}
+ 对上述 \(K/k\) 和 \(A\)，存在一个 \(k\) 上的 Abel 簇 \(T\) 和一个 \(K\)-同态 \(\tau:T_K\to A\)，使每个 \(K\)-同态 \(f:B_K\to A\) 都唯一地写成 \(\tau\circ u_K\)，其中 \(B\) 是 \(k\) 上的 Abel 簇，\(u:B\to T\) 是 \(k\)-同态。这一对 \((T,\tau)\) 在唯一同构意义下确定，称为 \(A\) 的\term[Chowji]{Chow 迹}[Chow trace]\nobreak\footnote{周炜良（Wei-Liang Chow，1911--1995）研究了函数域上 Abel 簇与常数域上 Abel 簇之间的同态。}，记 \(T=\operatorname{Tr}_{K/k}(A)\)。\symidx{\(\operatorname{Tr}_{K/k}(A)\)：Abel 簇的函数域迹}
+\end{theoremdefinition}
+\begin{proof}
+ 存在性引用 \cite[定理~6.2]{Conrad2006ChowTrace}。若 \((T',\tau')\) 也满足这个泛性质，分别分解 \(\tau,\tau'\) 就得到 \(T\to T'\) 和 \(T'\to T\)。两个复合都保持相应的迹同态，由分解的唯一性，它们都是恒等映射。
+\end{proof}
+
+由分解式，\(\tau(T(k))\) 包含所有 \(f(B(k))\)，它自身又是其中之一。这个群就是要从 \(A(K)\) 中除去的常数部分。
+
+\ProseParagraphBreak
+
+对于正则扩张，\(\ker\tau\) 是有限连通群概形（\cite[定理~6.12]{Conrad2006ChowTrace}）。它的几何点只有单位元，因为带有有理单位元的连通有限群概形的坐标环是局部 Artin 环，剩余域就是底域，换到代数闭域后也只有一个点。因此 \(\tau\) 在域值点上是单射，但在正特征时它的概形核的坐标环仍可能含非零幂零元。
+
+% 纲要位置：数论计划纲要.md，第 3356 行。
+\subsection{Lang--Néron 定理}
+\label{n3:subsec:1303:05}
+
+在有限生成的正则扩张上，\term[LangNerondingli]{Lang--Néron 定理}[Lang--Néron theorem]断言有理点群模去上述常数部分后有限生成。\footnote{塞尔日·朗（Serge Lang，1927--2005）与内龙研究了函数域上 Abel 簇的有理点群。}
+
+\begin{theorem}[Lang--Néron]\label{n3:thm:lang-neron-abelian}
+ 设 \(K/k\) 是有限生成的正则扩张，\(A\) 是 \(K\) 上的 Abel 簇，\((T,\tau)\) 是它的 \(K/k\)-迹。则
+ \[
+               A(K)/\tau\bigl(T(k)\bigr)
+ \]
+ 是有限生成交换群。
+\end{theorem}
+此处采用 \cite[定理~7.1及第~7~节的证明]{Conrad2006ChowTrace}。分母取迹簇的 \(k\)-点的像；若改取 \(\tau(T(K))\)，还可能把随参数变化的点除去。若 \(k\) 有限，\(T(k)\) 作为有限域上射影簇的有理点集是有限的，此时 \(A(K)\) 也有限生成。若 \(k\) 是数域，则上面的 Mordell--Weil 定理适用于 \(T/k\)，同样得到 \(A(K)\) 有限生成。这两步都只需对商群的一组有限生成元各取一个提升，再添入分母的一组生成元。
+
+\begin{example}\label{n3:exm:constant-elliptic-function-field}
+ 设 \(E_0/k\) 是椭圆曲线，取 \(K=k(E_0)\)。因 \(E_0\) 光滑且几何整，\(K/k\) 是正则扩张。考察常值曲线 \(A=(E_0)_K\)。常值 Abel 簇在正则扩张下的迹是原簇，迹同态是恒等映射（\cite[定理~6.4(1)]{Conrad2006ChowTrace}）。和射影直线的例子一样，由固有性可将 \(A(K)\) 的点解释为 \(k\)-态射 \(h:E_0\to E_0\)。减去常值 \(h(O)\) 后，所得态射保持原点，由刚性引理它是群同态。反过来，每个 \(k\)-自同态与每个 \(k\)-有理点的和都是这样一个态射，故
+ \[
+             A(K)=E_0(k)\oplus\operatorname{End}_k(E_0)
+ \]
+ （按映射逐点相加）。商掉 \(E_0(k)\) 后仍留下恒等映射的类；在源曲线上取值，它把每个点送到自身，因而确实随参数变化。整个商群与 \(\operatorname{End}_k(E_0)\) 同构，由\chapref{n3:ch:12}所用的同态群有限秩定理，它是有限秩自由交换群。
+\end{example}

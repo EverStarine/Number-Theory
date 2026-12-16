@@ -1,0 +1,119 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 6.1 格的结构与余体积
+% 纲要位置：数论计划纲要.md，第 351 行。
+
+\section{格的结构与余体积}
+\label{n1:sec:0601}
+
+在复平面上，Gauss 整数 \(\mathbb Z[i]\) 的格点是 \(1,i\) 的所有整数线性组合。用 \(1\) 和 \(i\) 作相邻的两边，可以画出一个单位正方形。将它按格向量平移，便能铺满整个平面。若只留下理想 \((1+i)\) 中的格点，要用怎样的平行四边形来铺平面？
+
+\ProseParagraphBreak
+
+将 \(1,i\) 分别乘以 \(1+i\)，得到理想 \((1+i)\) 的一组格基 \(1+i,-1+i\)。以这两个向量作相邻的边，平行四边形的面积是 \(2\)，是原来面积的两倍。另一方面，模 \(1+i\) 时有 \(i\equiv-1\)，且 \(2=(1+i)(1-i)\equiv0\)，所以任一 Gauss 整数都与 \(0\) 或 \(1\) 同余。又因 \(1/(1+i)=(1-i)/2\) 不是 Gauss 整数，这两类确实不同。原格模子格恰有两个陪集，正好等于两个面积的比。本节先证明一般的格也有这个关系，再用它计算数域中理想格的余体积。
+
+% 纲要位置：数论计划纲要.md，第 353 行。
+\subsection{离散子群与满格的基}
+\label{n1:subsec:0601:01}
+
+设 \(V\) 是有限维欧氏空间。若加法子群 \(\Lambda\subset V\) 在原点的某个邻域内只有零元，就称它为离散子群。平移这个邻域可知，每个群元素都是孤立点。更具体地，可取 \(\delta>0\)，使两个不同群元素之间的距离至少为 \(\delta\)。每个有界集的闭包能用有限多个半径小于 \(\delta/2\) 的球覆盖，故有界集只含有限多个群元素。
+
+\begin{theoremdefinition}\label{n1:thm:lattice-basis}
+	设 \(\Lambda\) 是有限维欧氏空间 \(V\) 的加法子群，\(r=\dim_{\mathbb R}\operatorname{span}_{\mathbb R}\Lambda\)。则 \(\Lambda\) 离散当且仅当存在 \(r\) 个实线性无关向量 \(b_1,\ldots,b_r\)，使 \(\Lambda=\mathbb Z b_1\oplus\cdots\oplus\mathbb Z b_r\)。当 \(r=0\) 时，右侧为零群。称满足这两个等价条件的 \(\Lambda\) 为\term[ge]{格}[lattice]，称这样的 \(b_1,\ldots,b_r\) 为它的一组格基。
+\end{theoremdefinition}
+\begin{proof}
+	先设 \(\Lambda\) 离散，对 \(r\) 归纳。零群的结论成立。若 \(r>0\)，任取 \(0\ne u\in\Lambda\)。以原点为心、\(\lVert u\rVert\) 为半径的闭球只含有限多个群元素，因此可从中选出长度最小的非零向量 \(b\)。它也是整个 \(\Lambda\) 中最短的非零向量。若 \(tb\in\Lambda\)，减去 \(\lfloor t\rfloor b\) 后得到长度严格小于 \(\lVert b\rVert\) 的群元素，只能为零。故 \(\Lambda\cap\mathbb R b=\mathbb Z b\)。
+
+	令 \(P\) 为到 \(b^\perp\) 的正交投影，要先证明投影后的群仍然离散。给定 \(P(\Lambda)\) 中的任意有界集，从每个投影点 \(y\) 选一个原像 \(x=y+tb\in\Lambda\)。减去 \(\lfloor t\rfloor b\) 后，投影仍是 \(y\)，而沿 \(b\) 的坐标已在 \([0,1)\) 中。因此选过的原像都在同一个有界集里，只能有有限多个，投影点也只能有有限多个。这说明 \(P(\Lambda)\) 离散。
+
+	投影在 \(\operatorname{span}_{\mathbb R}\Lambda\) 中的核为 \(\mathbb Rb\)，所以投影群的实张成空间维数为 \(r-1\)。由归纳假设，取它的一组格基，并将这些基向量分别提升为 \(\Lambda\) 中的 \(b_2,\ldots,b_r\)。给定 \(x\in\Lambda\)，用这些提升的整数线性组合消去 \(P(x)\)，余项就在 \(\Lambda\cap\mathbb Rb=\mathbb Zb\) 中。因此 \(b,b_2,\ldots,b_r\) 生成 \(\Lambda\)。对它们的任意实线性关系作投影，先得 \(b_2,\ldots,b_r\) 的系数为零，再由 \(b\ne0\) 得剩下的系数也为零。
+
+	反过来，若这些向量实线性无关，则其张成空间上的基坐标映射把 \(\Lambda\) 同胚地映到 \(\mathbb Z^r\)。原点在 \(\mathbb Z^r\) 中孤立，故在 \(\Lambda\) 中也孤立。
+\end{proof}
+
+基向量的个数 \(r\) 称为格的秩，它等于格的实张成空间的维数。若 \(r=\dim_{\mathbb R}V\)，就称它为 \(V\) 中的\term[mange]{满格}[full lattice]。对 \(\mathbb R^n\) 中的满格 \(\Lambda\)，选一组格基，取半开平行多面体
+\[
+	P=\left\{\sum_{j=1}^n t_jb_j:0\le t_j<1\right\}.
+\]
+在每个基坐标上减去其整数部分，可知 \(\mathbb R^n\) 中的每个点恰属于一个平移 \(P+\lambda\)（\(\lambda\in\Lambda\)）。这样的 \(P\) 称为格的基本平行多面体，也是一个基本域。用通常的欧氏体积，其体积为 \(\lvert\det(b_1,\ldots,b_n)\rvert\)。格基的变换矩阵及其逆都有整数系数，行列式因而是 \(\pm1\)，故这个体积与格基无关。它称为 \(\Lambda\) 的\term[yutiji]{余体积}[covolume]，记作 \(\operatorname{covol}(\Lambda)\)。\symidx{\(\operatorname{covol}(\Lambda)\)：满格的余体积}
+
+% 纲要位置：数论计划纲要.md，第 354 行。
+\subsection{子格指数与 Smith 不变量}
+\label{n1:subsec:0601:02}
+
+设子格 \(\Gamma\) 由满格 \(\Lambda\) 中的若干向量生成。要计算商群 \(\Lambda/\Gamma\)，先选定 \(\Lambda\) 的格基，把 \(\Gamma\) 的生成元的坐标排成整数矩阵 \(M\) 的列。在这组坐标下，\(\Lambda\) 对应于 \(\mathbb Z^n\)，而 \(\Gamma\) 对应于矩阵各列生成的子群。对这个子群取商，即可求出 \(\Lambda/\Gamma\)。
+
+\ProseParagraphBreak
+
+交换两行、给某行变号或给它加上另一行的整数倍，相当于对整个坐标群施以一个可逆的整数变换，所得商群与原商群同构。相应的列变换则直接保持各列生成的子群。若用这些操作把 \(M\) 化成对角矩阵，取商便可逐个坐标进行。若非零对角元全排在最前面，都是正整数，且每一个都整除下一个，所得矩阵就称为\term[Smithbiaozhunxing]{Smith 标准形}[Smith normal form]。\footnote{史密斯（Henry John Stephen Smith，1826--1883），爱尔兰数学家，研究整数矩阵的初等因子和二次型。}
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Smith/
+
+\begin{theoremdefinition}[Smith 标准形定理]\label{n1:thm:smith-lattice-index}
+	设 \(M\) 为 \(n\times m\) 整数矩阵，在 \(\mathbb Q\) 上的秩为 \(r\)。用可逆整数行、列变换可将 \(M\) 化为 Smith 标准形。它的前 \(r\) 个对角元 \(d_1\mid d_2\mid\cdots\mid d_r\) 由 \(M\) 唯一确定，称为 \(M\) 的\term[Smithbubianliang]{Smith 不变量}[Smith invariants]。因此
+	\[
+		\mathbb Z^n/M\mathbb Z^m\simeq
+		\mathbb Z^{n-r}\oplus\bigoplus_{j=1}^r\mathbb Z/d_j\mathbb Z .
+	\]
+	若 \(M\) 的列在满格 \(\Lambda\) 的基下生成满秩子格 \(\Gamma\)，则 \([\Lambda:\Gamma]=\prod_{j=1}^n d_j\)，且 \(\operatorname{covol}(\Gamma)=[\Lambda:\Gamma]\operatorname{covol}(\Lambda)\)。
+\end{theoremdefinition}
+\begin{proof}
+	零矩阵的结论直接成立。若 \(M\ne0\)，在所有经上述变换可达的矩阵中，选绝对值最小的非零条目，交换行、列并调整符号，使它成为左上角的正数 \(d\)。第一列若有条目不被 \(d\) 整除，从该行中减去第一行的适当整数倍，就会得到比 \(d\) 小的正余数。第一行同理，所以可以先清除第一列的其他条目，再清除第一行的其他条目。
+
+	如果右下角子矩阵中某项不被 \(d\) 整除，将该项所在的行加到第一行。所加的行以零开头，所以左上角仍是 \(d\)，而新第一行中有一个不被 \(d\) 整除的条目。再从该列减去第一列的适当整数倍，就会出现更小的非零余数，矛盾。因此 \(d\) 整除右下角子矩阵的每一项。对这个子矩阵重复上述过程，其中各项一直是 \(d\) 的倍数，便得到所述整除链。非零对角元的个数等于矩阵的秩。
+
+	对 \(1\le j\le r\)，取所有 \(j\) 阶子式的最大公因数 \(\Delta_j>0\)，并置 \(\Delta_0=1\)。行列式的多线性说明，任一初等行、列变换后的子式都是原子式的整数线性组合。用逆变换可见最大公因数不变。在所得对角形中，整除链给出 \(\Delta_j=d_1\cdots d_j\)，因为这个乘积本身是一个子式，且整除其他各子式。因此 \(d_j=\Delta_j/\Delta_{j-1}\) 唯一。
+
+	在对角形中逐个坐标取商，即得群的分解。满秩时，设 \(b_1',\ldots,b_n'\) 是 \(\Lambda\) 的新格基，则 \(d_1 b_1',\ldots,d_n b_n'\) 构成 \(\Gamma\) 的格基，故基本平行多面体的体积变为原来的 \(\prod_i d_i\) 倍。
+\end{proof}
+
+\begin{example}\label{n1:exm:smith-two-six}
+	在 \(\mathbb Z^2\) 中取子格 \(\Gamma=\mathbb Z(4,2)+\mathbb Z(2,4)\)。坐标矩阵的条目的最大公因数为 \(2\)，行列式为 \(12\)，故 \(d_1=2,\ d_2=6\)。因此平行四边形的面积为 \(12\)，商群为 \(\mathbb Z/2\mathbb Z\oplus\mathbb Z/6\mathbb Z\)。由 \((1,0),(0,12)\) 生成的子格有相同的余体积，其商群却是阶为 \(12\) 的循环群。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 355 行。
+\subsection{Minkowski 嵌入中的实复坐标}
+\label{n1:subsec:0601:03}
+
+设 \(K\) 是签名为 \((r_1,r_2)\) 的 \(n\) 次数域。沿用\cref{n1:prop:archimedean-coordinates}的记号，实嵌入为 \(\sigma_1,\ldots,\sigma_{r_1}\)，从每对共轭非实嵌入中选一个，记为 \(\tau_1,\ldots,\tau_{r_2}\)，则 \(n=r_1+2r_2\)。由这些坐标得到的算术嵌入
+\[
+	\iota: K\longrightarrow V_K\coloneqq\mathbb R^{r_1}\times\mathbb C^{r_2},
+	\qquad a\longmapsto(\sigma_1(a),\ldots,\sigma_{r_1}(a),\tau_1(a),\ldots,\tau_{r_2}(a))
+\]
+也称为\term[Minkowskiqianru]{Minkowski 嵌入}[Minkowski embedding]。\footnote{闵可夫斯基（Hermann Minkowski，1864--1909），曾任教于德国哥廷根大学，用格和凸体研究数论问题。}
+% 人物资料：https://mathshistory.st-andrews.ac.uk/Biographies/Minkowski/
+
+\ProseParagraphBreak
+
+每个复坐标 \(z\) 用 \((\operatorname{Re}z,\operatorname{Im}z)\) 表示，平面上用通常的面积，\(V_K\) 上取这些面积与各实轴长度的乘积。改选一对嵌入中的另一个，只把相应复平面的虚坐标变号，保持这一体积。由\cref{n1:thm:conjugate-trace-norm}，
+\[
+	\bigl\lvert\operatorname N_{K/\mathbb Q}(a)\bigr\rvert
+	=\prod_{i=1}^{r_1}\lvert\sigma_i(a)\rvert
+	 \prod_{j=1}^{r_2}\lvert\tau_j(a)\rvert^2 .
+\]
+复绝对值的平方来自一对共轭因子的乘积。
+
+% 纲要位置：数论计划纲要.md，第 356 行。
+\subsection{理想余体积与判别式的精确常数}
+\label{n1:subsec:0601:04}
+
+要计算整数环嵌入后的余体积，可以把整基向量的实坐标排成矩阵，求其行列式的绝对值。\chapref{n1:ch:04}计算判别式时也用到一个嵌入矩阵，其中每对共轭嵌入给出两行。把这两行换成相应复坐标的实部和虚部，每一对都会给行列式的绝对值带来一个 \(1/2\) 的因子。
+
+\begin{proposition}\label{n1:prop:ideal-covolume}
+	设 \(K\) 是有 \(r_2\) 对共轭非实嵌入的数域，\(d_K\) 为域判别式，\(I\) 为 \(\mathcal O_K\) 的非零分式理想。在上述实部、虚部坐标的乘积体积下，\(\iota(I)\) 是 \(V_K\) 中的满格，且
+	\[
+		\operatorname{covol}(\iota(I))=2^{-r_2}\sqrt{\lvert d_K\rvert}\,\mathrm N I ,
+	\]
+	其中 \(\mathrm N I\) 为理想的绝对范数。
+\end{proposition}
+\begin{proof}
+	取\cref{n1:thm:integral-basis-exists}中的整基 \(\omega_1,\ldots,\omega_n\)，将 \(\iota(\omega_j)\) 的实坐标排作矩阵 \(C\) 的第 \(j\) 列。另令 \(B\) 的第 \(j\) 列由所有嵌入在 \(\omega_j\) 上的值组成，其中每一对共轭行相邻。由迹的嵌入公式，\(B^{\mathsf T}B\) 是整基的迹配对矩阵，故 \((\det B)^2=d_K\ne0\)。把每对实部、虚部的行变为复嵌入及其共轭的行，用到的二阶矩阵及其行列式为
+	\[
+		H=\begin{pmatrix}1&i\\1&-i\end{pmatrix},\qquad \det H=-2i .
+	\]
+	每一对复坐标的实部、虚部经过这个矩阵变换后，行列式的绝对值乘以 \(2\)。有 \(r_2\) 对这样的变换，故 \(\lvert\det C\rvert=2^{-r_2}\lvert\det B\rvert=2^{-r_2}\sqrt{\lvert d_K\rvert}\)。这也正是\eqref{n1:eq:archimedean-volume}在整基上的取值。特别地，整基的像实线性无关，生成满格 \(\iota(\mathcal O_K)\)。
+
+	若 \(I\) 是整理想，\([\mathcal O_K:I]=\mathrm N I\) 有限。故其像是该满格的有限指数子格，实秩同为 \(n\)（它包含 \((\mathrm N I)\,\iota(\mathcal O_K)\)）。由\cref{n1:thm:smith-lattice-index}得所需公式。对一般的分式理想，取正整数 \(h\) 使 \(hI\subseteq\mathcal O_K\)。从 \(\iota(hI)\) 缩小 \(h\) 倍得到 \(\iota(I)\)，余体积除以 \(h^n\)。由\cref{n1:prop:ideal-norm-multiplicative}，\(\mathrm N(hI)=h^n\mathrm N I\)，这就给出了分式理想的公式。
+\end{proof}
+
+\begin{example}\label{n1:exm:minus-five-covolume}
+	取 \(s=\sqrt{-5}\)，将 \(s\) 映到 \(i\sqrt5\)。\(\mathbb Z[s]\) 的基 \(1,s\) 围出边长为 \(1,\sqrt5\) 的矩形，面积为 \(\sqrt5=\tfrac12\sqrt{20}\)。再取\chapref{n1:ch:05}的素理想 \(\mathfrak p=(2,1+s)\)。在 \(\mathbb Z[s]\) 中模它只须令 \(2=0,\ s=-1\)，所以其范数为 \(2\)。向量 \(2,1+s\) 的实坐标为 \((2,0),(1,\sqrt5)\)，它们生成的子格已具有指数 \(2\)，故恰是 \(\iota(\mathfrak p)\)。其面积 \(2\sqrt5\) 是整数环余体积的两倍。
+\end{example}

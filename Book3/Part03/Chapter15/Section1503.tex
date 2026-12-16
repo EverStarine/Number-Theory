@@ -1,0 +1,92 @@
+% !TeX root = ../../Book3.tex
+
+\section{Galois 群的实现}
+\label{n3:sec:1503}
+
+怎样找一个整系数多项式，使它的分裂域有给定的 Galois 群？如果目标是对称群，可以先要求 Galois 群中出现几种特定的置换，再证明这些置换的存在足以确定整个群。
+
+\ProseParagraphBreak
+
+由第一卷命题~21.1.1的 Frobenius 分解型判据，若素数 \(p\) 不整除首一整系数多项式的判别式，则模 \(p\) 约化后各不可约因子的次数给出了群中一个置换的循环型。要让某种循环型出现，可以先在一个有限域上指定相应的因子次数，再用中国剩余定理选取整数系数。本节用这个办法构造对称群。随后考察另一类问题：已有一个 Galois 扩张时，能否再添入代数数，使限制映射成为事先指定的群商？
+
+\subsection{逆 Galois 问题}
+\label{n3:subsec:1503:01}
+
+设 \(K\) 是域，\(G\) 是有限群。所谓 \(G\) 在 \(K\) 上的一个\term[Galoisshixian]{Galois 实现}[Galois realization]，是指一个有限 Galois 扩张 \(L/K\)，连同同构 \(\operatorname{Gal}(L/K)\simeq G\)。固定 \(K\)，问哪些有限群有这样的实现，称为\term[niGaloiswenti]{逆 Galois 问题}[inverse Galois problem]。例如，有限域的每个有限扩张，其 Galois 群都由 Frobenius 生成，因此只能实现循环群，且每个有限循环群都能实现。改取实数域，非平凡的有限 Galois 扩张只有 \(\mathbb C/\mathbb R\)。
+
+\ProseParagraphBreak
+
+若容许底域随 \(G\) 改变，群的置换表示就能派上用场。取 \(n=|G|\)，由 \(G\) 在自身上的左乘把它嵌入对称群 \(S_n\)。只要有一个 Galois 群为 \(S_n\) 的数域 \(L/\mathbb Q\)，取不动域 \(K=L^G\)，便有 \(\operatorname{Gal}(L/K)=G\)。下面构造所需的 \(L\)。这里的 \(K\) 一般大于 \(\mathbb Q\)。能否在 \(\mathbb Q\) 上实现任意有限群？这个问题至今尚未解决。
+
+\subsection{交换群与对称群的实现}
+\label{n3:subsec:1503:02}
+
+给定一个有限交换群，将它写成循环群的直积 \(C_{d_1}\times\cdots\times C_{d_r}\)，其中 \(C_d\) 表示 \(d\) 阶循环群。对每个 \(d_i>1\)，由第二卷定理~8.3.1的 Dirichlet 等差数列定理选取 \(p_i\equiv1\bmod d_i\) 的素数，使各 \(p_i\) 互异。略去平凡因子，置 \(N=\prod_i p_i\)。由第一卷定理~9.2.1的分圆扩张 Galois 群公式和中国剩余定理，
+\[
+  \operatorname{Gal}\bigl(\mathbb Q(\zeta_N)/\mathbb Q\bigr)
+  \simeq\prod_i(\mathbb Z/p_i\mathbb Z)^\times .
+\]
+右边每个因子都是阶为 \(p_i-1\) 的循环群，故可满射到 \(C_{d_i}\)。各满射的直积仍是满射，取其核的不动域便实现了给定的群。
+
+\begin{proposition}\label{n3:prop:symmetric-group-realization}
+ 对每个 \(n\ge1\)，存在一个首一整系数多项式，其分裂域在 \(\mathbb Q\) 上的 Galois 群是 \(S_n\)，并以自然置换表示作用在它的 \(n\) 个根上。
+\end{proposition}
+\begin{proof}
+ \(n=1,2\) 时分别取 \(X\) 和 \(X^2-2\)。设 \(n\ge3\)。选三个不同的素数 \(p,q,r>n\)，分别在三个剩余域上写下 \(n\) 次首一无重根多项式，使其不可约因子次数依次为
+ \[
+          (n),\qquad (n-1,1),\qquad (2,1,\ldots,1).
+ \]
+ 对第一种取一个 \(n\) 次不可约多项式，对第二种取一个 \(n-1\) 次不可约多项式乘以一个一次式，对第三种取一个不可约二次式乘以 \(n-2\) 个互异的一次式。有限域上任意正次数都有不可约多项式：在该次数的有限扩张中取乘法群的一个生成元，它不属于任何真子域，因而其最小多项式正有所需次数。
+
+ 用中国剩余定理逐个选择系数，就得到同时具有三种约化的首一多项式 \(f\in\mathbb Z[X]\)。三个素数皆不整除其判别式。由第一卷命题~21.1.1的 Frobenius 分解型判据，\(f\) 的 Galois 群 \(H\subseteq S_n\) 含有一个长为 \(n\) 的循环、一个长为 \(n-1\) 的循环和一个换位。第一个循环使 \(H\) 在根集上传递。第二个循环固定一点，并在其余点上传递；对任意给定的点，取 \(h\in H\) 把该定点送到它，用 \(h\) 共轭第二个循环就得到一个固定这个点、在其余点上传递的循环。因此每个点的稳定子都在其余 \(n-1\) 点上传递。于是给定两组有序的不同点，先用传递性移动第一点，再用它的稳定子移动第二点，便能把一组送到另一组。将已有的换位用 \(H\) 的元素共轭，便得到每个换位。它们生成 \(S_n\)，故 \(H=S_n\)。
+\end{proof}
+
+对称群还有一个带参数的模型。在 \(\mathbb Q\) 上取代数无关元 \(x_1,\ldots,x_n\)，记 \(e_j\) 为它们的第 \(j\) 个初等对称式。在 \(F=\mathbb Q(e_1,\ldots,e_n)\) 上，\(\prod_{i=1}^n(X-x_i)\) 的分裂域是 \(L=\mathbb Q(x_1,\ldots,x_n)\)。依次添入各根可知 \([L:F]\le n!\)，而各个根的 \(n!\) 种置换都是固定 \(F\) 的不同自同构，故次数恰为 \(n!\)，Galois 群恰为 \(S_n\)。由于 \(L/F\) 有限，\(F\) 的超越次数也是 \(n\)，故这 \(n\) 个系数参数代数无关。在这个参数族中，上述证明具体选出了保持全群的整系数组。
+
+\subsection{正则 Galois 扩张的特殊化}
+\label{n3:subsec:1503:03}
+
+设 \(K\) 是数域，\(T\) 是一个不定元。固定 \(K(T)\) 的代数闭包及其中 \(K\) 的代数闭包 \(\bar K\)。一个有限 Galois 扩张 \(E/K(T)\) 若满足 \(E\cap\bar K=K\)，就称 \(E/K(T)\) 为以 \(K\) 为常数域的\term[zhengzeGaloiskuozhang]{正则 Galois 扩张}[regular Galois extension]。这个条件排除了必须添入的代数常数。例如，在 \(K=\mathbb Q\) 时，\(\mathbb Q(T)(\sqrt2)/\mathbb Q(T)\) 在每个有理参数处的纤维代数都是 \(\mathbb Q(\sqrt2)\)。换成 \(\mathbb Q(T)(\sqrt T)\) 后，把 \(T\) 取为不同的素数，就得到不同的二次域。对一般的群，以下结论也能保证新域避开已经构造的扩张。
+
+\begin{theorem}\label{n3:thm:regular-galois-specialization}
+ 设 \(E/K(T)\) 是在数域 \(K\) 上正则的有限 Galois 扩张，群为 \(G\)，\(M/K\) 是给定的有限扩张。将参数直线在 \(E\) 中正规化。对分支点以外的 \(t\in K\)，记 \(E_t\) 为正规化在 \(t\) 处纤维的坐标代数。则有无穷多个这样的 \(t\)，使 \(E_t\) 是域，\(E_t/K\) 是群为 \(G\) 的 Galois 扩张，且 \(E_t\) 与 \(M\) 在 \(K\) 上线性无交，即 \([E_tM:K]=[E_t:K][M:K]\)。还可要求 \(t\) 落在预先指定的有限多个 \(K_v\) 中的非空开集内。
+\end{theorem}
+\begin{proof}
+ 先把 \(M\) 扩大到它的 Galois 闭包 \(M'\)。记 \(D=\operatorname{Gal}(M'/K)\)。扩张 \(M'(T)/K(T)\) 的自同构只作用于系数，Galois 群为 \(D\)。每个子群 \(H\subseteq D\) 的不动域都是 \(M'^H(T)\)：右边显然逐点不动，而上方扩张的次数为 \([M':M'^H]=|H|\)。因此交域 \(E\cap M'(T)\) 若严格大于 \(K(T)\)，就会含有严格大于 \(K\) 的代数常数域，与正则性矛盾。这两个 Galois 扩张线性无交，合成域 \(EM'(T)\) 的群为 \(G\times D\)。
+
+ 按\subsecref{n3:subsec:1502:05}，从仿射直线删去分支点等有限多个闭点，在余下的开集 \(U\) 上得到一个有限平展的 \(G\)-挠子。将它与常数覆盖 \(U\times_K\operatorname{Spec} M'\to U\) 作纤维积，在泛点处的代数正是域 \(EM'(T)\)。缩小开集后得到连通的有限平展 \(G\times D\)-覆盖。各处的非空开集删去有限多个点后仍非空。由\cref{n3:thm:hilbert-irreducibility}的数域形式（\subsecref{n3:subsec:1502:06}），可在给定的局部开集内选取 \(t\)，使该覆盖的整个纤维连通。将原来 \(G\)-覆盖在 \(t\) 处的纤维代数记为 \(E_t\)，则乘积覆盖的纤维代数为 \(E_t\otimes_K M'\)。它既有限平展又连通，所以是域。因 \(E_t\) 嵌入其中，\(E_t\) 本身也是域，其次数等于原覆盖的次数 \(|G|\)。群 \(G\) 在每个几何纤维上自由且传递，故在 \(E_t\) 上的 \(|G|\) 个自同构互异，从而 \(E_t/K\) 是群为 \(G\) 的 Galois 扩张。
+
+ 自然的乘法映射 \(E_t\otimes_K M'\to E_t M'\) 满射。左边是域，故它也是单射，合成域的次数就等于两个扩张次数的积。于是 \(E_t\) 与 \(M'\) 线性无交，也与其子域 \(M\) 线性无交。删除任意有限多个已用参数，仍可在余下的开集上应用同一定理，因而合适的参数有无穷多个。
+\end{proof}
+
+当 \(G\ne1\) 时，把已经得到的若干个特殊化域的合成域取作下一次的 \(M\)，就能逐次得到与先前合成域线性无交的新实现。使用这个定理的前提是手中已有正则覆盖；对一个任意指定的有限群，怎样构造这种覆盖仍是另一个存在问题。
+
+\subsection{分裂嵌入问题的局部条件}
+\label{n3:subsec:1503:04}
+
+固定数域 \(K\) 的一个有限 Galois 扩张 \(M/K\)，记 \(G=\operatorname{Gal}(M/K)\)，\(\varphi:G_K\to G\) 为限制同态。再给一个有限群的满同态 \(\pi:\Gamma\to G\)。相应的\term[qianruwenti]{嵌入问题}[embedding problem]要求找一个连续同态 \(\psi:G_K\to\Gamma\)，使得 \(\pi\psi=\varphi\)。满足此式的同态称为弱解；若它还是满射，则称为真解。若 \(\psi\) 是真解，其核的不动域 \(N\) 含有 \(M\)，而 \(\psi\) 诱导同构 \(\operatorname{Gal}(N/K)\simeq\Gamma\)。在此同构下，限制到 \(M\) 恰是给定的商映射 \(\pi\)。若 \(\pi\) 有群同态截面 \(s:G\to\Gamma\)，则称嵌入问题分裂。这时 \(s\varphi\) 自动是弱解，但只要 \(\ker\pi\) 非平凡，其像 \(s(G)\) 便是 \(\Gamma\) 的真子群。
+
+\ProseParagraphBreak
+
+要指定位置 \(v\) 处的行为，先选取 \(\bar K\) 的一个位置延拓，从而可将 \(G_{K_v}\) 视为 \(G_K\) 中的分解群。拟指定的连续同态 \(\psi_v:G_{K_v}\to\Gamma\) 必须提升 \(\varphi|_{G_{K_v}}\)。若将这个分解群用 \(\tau\in G_K\) 共轭，则同一个整体解 \(\psi\) 的局部限制相应地被 \(\psi(\tau)\) 共轭，商群中的限制也被 \(\varphi(\tau)\) 共轭。下面在直积的情形把这些条件化为平方类。
+
+\begin{example}\label{n3:ex:split-quadratic-embedding}
+ 设 \(K=\mathbb Q,\ M=\mathbb Q(\sqrt5)\)，取第一分量投影 \(C_2\times C_2\to C_2\) 为 \(\pi\)。第二个分量可以另选一个二次特征，它由 \(d\in\mathbb Q^\times\) 的平方类决定。取 \(d=1\) 便回到截面给出的弱解。取 \(d\) 的平方类在 \(1,5\) 之外时，\(\mathbb Q(\sqrt5,\sqrt d)\) 的次数为四，给出真解。事实上，若 \(\sqrt d\in\mathbb Q(\sqrt5)\)，写 \(\sqrt d=u+v\sqrt5\) 并平方，便有 \(2uv=0\)，所以 \(d\) 的平方类只能是 \(1\) 或 \(5\)。
+
+ 给定有限多个位置组成的集合 \(S\)。在每个 \(v\in S\) 处指定第二个特征，亦即指定局部平方类 \(d_v\in\mathbb Q_v^\times/\mathbb Q_v^{\times2}\)。在 \(\mathbb Q_v^\times\) 中，每个平方类都是开集。实处按正负号分开，奇素数处 \(1+p\mathbb Z_p\) 由平方组成，二进处可用 \(1+8\mathbb Z_2\)。再选 \(q\notin S\) 为异于 \(5\) 的奇素数，要求 \(v_q(d)=1\)。对这些非空局部开集应用第一卷定理~10.5.4的弱逼近定理，便能同时选到一个 \(d\in\mathbb Q^\times\)。因 \(1\) 和 \(5\) 在 \(q\) 处都有偶赋值，\(d\) 的平方类与两者均不同，所得扩张确为真解。
+
+ 单独考察 \(d=13\) 这个真解。在 \(3\) 处，\(5\) 模三是非平方，\(13\) 模三是非零平方，故第一分量给出无分歧二次扩张，第二分量平凡。在 \(2\) 处，\(5\) 和 \(13\) 都模八余五，且 \(13/5\equiv1\bmod8\)，从而两分量给出同一个非平凡二次特征，局部像是对角子群。
+\end{example}
+
+\begin{example}\label{n3:ex:dihedral-split-lift}
+ 取 \(M=\mathbb Q(i)\) 及 \(N=\mathbb Q(i,\alpha)\)，其中 \(\alpha=\sqrt[4]{2}>0\)。多项式 \(X^4-2\) 在 \(2\) 处满足 Eisenstein 判据，故 \([\mathbb Q(\alpha):\mathbb Q]=4\)。该域包含在 \(\mathbb R\) 中，添入 \(i\) 后次数加倍。域 \(N\) 包含 \(\alpha,i\alpha,-\alpha,-i\alpha\) 全部四个根，故为分裂域。在 \(M\) 上，\(\alpha\) 的次数仍为四，令 \(\sigma(\alpha)=i\alpha,\ \sigma(i)=i\) 可以定义四阶自同构。复共轭 \(\tau\) 固定 \(\alpha\)，将 \(i\) 送到 \(-i\)，所以 \(\tau\sigma\tau^{-1}=\sigma^{-1}\)。因而 \(\sigma^j,\sigma^j\tau\)（\(0\le j\le3\)）这八个不同的自同构实现了投影 \(C_4\rtimes C_2\to C_2=\operatorname{Gal}(M/\mathbb Q)\) 的一个真解，其中 \(C_2\) 按取逆作用于 \(C_4\)。把 \(C_2\) 的非单位元送到 \(\tau\)，就给出一个截面。
+\end{example}
+
+\subsection{给定分歧集合的限制}
+\label{n3:subsec:1503:05}
+
+\cref{n3:ex:split-quadratic-embedding}用辅助素数 \(q\) 保证第二个二次域独立；在 \(q\) 处也由此发生了分歧。若预先限定了全部可能分歧的位置，这个自由选择就可能消失。仍取 \(M=\mathbb Q(\sqrt5)\)，要求含 \(M\) 的双二次扩张在所有有限位置中只许在素数 \(5\) 处分歧。每个二次子域都可写成 \(\mathbb Q(\sqrt d)\)，其中 \(d\) 是无平方因子的整数。由第一卷定理~4.6.1的公式，其判别式在 \(d\equiv1\bmod4\) 时为 \(d\)，在其他情形为 \(4d\)。为使 \(2\) 以及异于 \(5\) 的奇素数均不分歧，必须有 \(d\equiv1\bmod4\)，且 \(d\) 的每个素因子都等于 \(5\)。从 \(1,-1,5,-5\) 中只剩 \(1,5\)，而 \(1\) 只给出平凡扩张。因此符合要求的非平凡二次域只有 \(M\)。双二次扩张却有三个不同的二次子域，每个子域又只能在原扩张分歧的位置分歧，故满足此限制的真解不存在。
+
+\ProseParagraphBreak
+
+若放宽为允许 \(5,13\) 分歧，\cref{n3:ex:split-quadratic-embedding}中的 \(d=13\) 就给出真解。这两个二次域各自的判别式为 \(5,13\)，所以这两个素数确实在合成域中分歧。在其余有限位置，两个局部扩张都是无分歧的，其合成仍在最大无分歧扩张中。这便逐一确定了该真解的全部有限分歧位置。

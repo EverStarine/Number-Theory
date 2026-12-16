@@ -1,0 +1,63 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2733 行。
+\section{Dirichlet \texorpdfstring{\(L\)}{L} 值的积分估计}
+\label{n2:sec:D08}
+
+\cref{n2:exm:beta-center-afe}计算模四奇特征的中心值时，平滑和的每一项都带有一个权 \(Q(3/4,x)\)，其中的积分一直延伸到无穷远。若只积到有限的上限，还漏掉多少？对 \(a>0,\ x>0\)，\term[shangbuwanquanGamma]{上不完全 Gamma 函数}[upper incomplete gamma function]定义为
+\[
+ \Gamma(a,x)=\int_x^\infty t^{a-1}e^{-t}\,\mathrm dt .
+\]
+\chapref{n2:ch:05}的权 \(Q(a,x)\) 就是此积分除以 \(\Gamma(a)\)。令 \(b=\max(a-1,0)\)，则 \(x>b\) 时有
+\begin{equation}\label{n2:eq:appd:gamma-tail}
+ 0<\Gamma(a,x)\le\frac{x^{a-1}e^{-x}}{1-b/x}.
+\end{equation}
+事实上，写 \(t=x+u\)，当 \(a\le1\) 时有 \((1+u/x)^{a-1}\le1\)。当 \(a>1\) 时，由 \(\log(1+u/x)\le u/x\) 得 \((1+u/x)^{a-1}\le e^{bu/x}\)。提取 \(x^{a-1}e^{-x}\) 后，对 \(e^{-(1-b/x)u}\) 自零到无穷积分即得上界。例如求 \(\Gamma(1/2)\) 时，截去 \(t>4\) 的部分至多为 \(e^{-4}/2<1/100\)。末一不等式也可用有理数核验，因为 \(e^4>\sum_{k=0}^7 4^k/k!>50\)。
+
+\ProseParagraphBreak
+
+ 模四的非主特征 \(\chi_4\) 在偶数上为零，在 \(1,3\bmod 4\) 上分别为 \(1,-1\)。直接相加时，\(L(2,\chi_4)\) 的交错级数取前 \(N\) 个非零项，截断误差至多为 \(1/(2N+1)^2\)。换用 \([0,1]\) 上的积分，再把分母的倒数作等比展开，可以让每多保留一项时所用的余项上界都减半。
+
+\begin{proposition}\label{n2:prop:appd:beta}
+ 记 \(\chi_4\) 为模 \(4\) 的非主特征。对每个整数 \(K\ge1\)，令
+ \[
+ B_K=\sum_{k=0}^{K-1}\frac1{2^{k+1}}
+       \sum_{j=0}^k(-1)^j\binom{k}{j}\frac1{(2j+1)^2}.
+ \]
+ 则 \(B_K\le L(2,\chi_4)\le B_K+2^{-K}\)。
+\end{proposition}
+\begin{proof}
+ 置 \(x=e^{-t}\) 并作一次分部积分，可得
+ \(\int_0^1(-\log x)x^{2j}\,\mathrm dx=(2j+1)^{-2}\)。
+ 将 \(1/(1+x^2)\) 按 \(-x^2\) 作有限等比展开，前 \(N\) 项分别乘上 \(-\log x\) 再积分，就得到交错级数的前 \(N\) 项。余项为 \((-x^2)^N/(1+x^2)\)，乘上 \(-\log x\) 后取绝对值，积分至多为 \((2N+1)^{-2}\)。令 \(N\to\infty\)，便得
+ \[
+ L(2,\chi_4)=\int_0^1\frac{-\log x}{1+x^2}\,\mathrm dx .
+ \]
+  在前一个展开中，当 \(x\) 趋近于 \(1\) 时，公比 \(-x^2\) 的模也趋近于一。为使公比在整个区间内都小，写 \(1+x^2=2(1-y)\)，其中 \(y=(1-x^2)/2\in[0,1/2]\)。使用有限恒等式
+ \[
+ \frac1{1+x^2}=\frac12\sum_{k=0}^{K-1} y^k+\frac{y^K}{1+x^2}.
+ \]
+ 将有限和中的 \((1-x^2)^k\) 按二项式展开，逐项积分便得到 \(B_K\)。余项非负，且其积分至多为 \(2^{-K}\int_0^1(-\log x)\,\mathrm dx=2^{-K}\)。
+\end{proof}
+
+取 \(K=24\)。用分数求和，再将区间的两端向外舍入到小数点后八位。由 \(\lfloor10^8 B_{24}\rfloor=91596556\) 与 \(\lceil10^8(B_{24}+2^{-24})\rceil=91596563\) 得
+\[
+ 0.91596556\ \le L(2,\chi_4)\le\ 0.91596563 .
+\]
+区间内每个数四舍五入到小数点后七位都是 \(0.9159656\)。要复算两个端点，可按定义逐行求和。第 \(k\) 行从系数 \(1\) 起，从 \(j=0\) 到 \(j=k-1\)，依次把当前系数乘以 \(-(k-j)/(j+1)\)，得到下一项的带符号二项式系数。每项除以 \((2j+1)^2\) 并求和，再将行和除以 \(2^{k+1}\)。内层展开有正负相消，保留分数直到最后一次取整，就能直接得到所述端点。
+
+\ProseParagraphBreak
+
+ 还可以改用逐次差分来计算每行的内层和。置 \(a_j=(2j+1)^{-2}\)，以 \(\delta a_j=a_j-a_{j+1}\) 记一次差分。按二项式系数的递推式归纳，\(\delta^k a_0\) 正是 \(B_K\) 中下标为 \(k\) 的那一行的内层和。下面的 Python 程序每轮把一行替换成它的相邻差，并用标准库中的分数保存每一项。取 \(K=24\) 时，Python 3.13.13 输出的两个整数就是上面区间端点乘以 \(10^8\) 的结果。
+\begin{verbatim}
+from fractions import Fraction
+from math import floor, ceil
+
+K = 24
+row = [Fraction(1, (2*j + 1)**2) for j in range(K)]
+total = Fraction(0)
+for k in range(K):
+    total += row[0] / 2**(k + 1)
+    row = [a - b for a, b in zip(row, row[1:])]
+print(floor(10**8 * total),
+      ceil(10**8 * (total + Fraction(1, 2**K))))
+\end{verbatim}

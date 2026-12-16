@@ -1,0 +1,130 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2014 至 2020 行。
+
+\section{次弧估计}
+\label{n2:sec:1804}
+
+主弧给出的尺度是 \(P^{s-k}\)。逐点代入 \(|f(\alpha)|\le P\)，只能得到次弧积分的模不超过 \(P^s\)。我们的目标是把它降到 \(O(P^{s-k-\delta})\)，其中 \(\delta>0\) 固定。Weyl 不等式能在次弧的每一点改善 \(|f(\alpha)|\) 的上界。为补足节省，还要估计 \(|f|\) 的偶次矩。把偶次幂展开并积分，正交关系会把这个平均值化为幂和相等的整数解数。
+
+\subsection{偶次矩的方程计数}
+\label{n2:subsec:1804:01}
+
+固定整数 \(k\ge2\)，令 \(M=\lfloor P\rfloor\)，\(I=\{1,\ldots,M\}\)。对正整数 \(u\) 和整数 \(g\)，记 \(b_u(g)\) 为满足
+\[
+     x_1^k+\cdots+x_u^k-y_1^k-\cdots-y_u^k=g
+     \qquad(x_i,y_i\in I)
+\]
+的有序数组个数。将 \(|f|^{2u}\) 写成 \(f^u\overline{f}^{\,u}\) 并展开，两个幂和的差正是各项的频率。再用正交关系取出零频率，得到
+\begin{equation}\label{n2:eq:hua-frequency-count}
+  |f(\alpha)|^{2u}=\sum_g b_u(g)e(\alpha g),\qquad
+  \int_0^1 |f(\alpha)|^{2u}\,\mathrm d\alpha=b_u(0),\qquad
+  \sum_g b_u(g)=M^{2u}.
+\end{equation}
+其中每个 Fourier 系数都非负。取 \(u=1\) 时，正整数上的 \(x\mapsto x^k\) 严格递增，故 \(b_1(0)=M\)。
+
+\begin{example}\label{n2:exm:hua-fourth}
+ 令 \(k=2,\ M=3\)。两个平方的有序和在 \(2,8,18\) 各出现一次，在 \(5,10,13\) 各出现两次。因此四次矩为 \(3\cdot1^2+3\cdot2^2=15\)。随着区间扩大，还会出现来自不同无序数对的相等和。例如 \(1^2+7^2=5^2+5^2\)，所以只计交换两坐标所得的解不能给出一般的四次矩。
+\end{example}
+
+\subsection{华氏引理}
+\label{n2:subsec:1804:02}
+
+要估计偶次矩，可以把 \(|f|^2\) 的两组指标按差归类。随后每平方一次，就在指数的差分里多添一个步长，若步长都非零，所得频率便可被这些步长的乘积整除。下面按差分的次数归纳，证明\term[huashiyinli]{华氏引理}[Hua's lemma]。%
+\footnote{华罗庚（1910--1985）研究了完整三角和、Waring 问题与素数的加性表示，著有《堆垒素数论》。}
+
+\begin{lemma}[华罗庚]\label{n2:lem:hua-moment}
+ 设 \(f(\alpha)=\sum_{1\le x\le P}e(\alpha x^k)\)，其中 \(P\ge2\)，\(k\ge2\) 为整数。对每个整数 \(1\le j\le k\) 和任意 \(\varepsilon>0\)，有
+ \[
+     \int_0^1 |f(\alpha)|^{2^j}\,\mathrm d\alpha
+            \ll_{k,\varepsilon} P^{\,2^j-j+\varepsilon}.
+ \]
+\end{lemma}
+\begin{proof}
+ 记左边为 \(U_j\)，式~\eqref{n2:eq:hua-frequency-count}给出 \(U_1=M\)。下面从 \(U_j\) 的界推出 \(U_{j+1}\) 的界，其中 \(1\le j<k\)。先用差分 \(\Delta_h A(x)=A(x+h)-A(x)\) 建立逐点估计。对整数步长列 \(\mathbf h=(h_1,\ldots,h_j)\)，记 \(D_{\mathbf h}(x)=\Delta_{h_j}\cdots\Delta_{h_1}(x^k)\)。展开差分时，\(x^k\) 的自变量遍历 \(x+\sum_{i\in B}h_i\)，其中 \(B\) 取遍 \(\{1,\ldots,j\}\) 的子集。将这些自变量全落在 \(I\) 内的整数 \(x\) 收入集合 \(I_{\mathbf h}\)。定义
+ \[
+   S_{\mathbf h}(\alpha)=\sum_{x\in I_{\mathbf h}} e(\alpha D_{\mathbf h}(x)),
+   \qquad
+   T_j(\alpha)=\sum_{|h_1|,\ldots,|h_j|<M}S_{\mathbf h}(\alpha).
+ \]
+ 空步长列对应 \(S_{\varnothing}=f\)。将 \(\lvert S_{\mathbf h}\rvert^2\) 中的两指标按差 \(v\) 分组，得到
+ \(\lvert S_{\mathbf h}\rvert^2=\sum_{|v|<M}S_{(\mathbf h,v)}\)。这里 \(x,x+v\) 都属于 \(I_{\mathbf h}\)，正好要求对添上 \(v\) 的步长列，所有顶点仍在 \(I\) 内。于是 \(T_1=|f|^2\)，而 \(T_{j+1}=\sum_{\mathbf h}|S_{\mathbf h}|^2\)，各个 \(T_j\) 都非负。对至多 \((2M)^j\) 个步长列应用 Cauchy--Schwarz 不等式，得 \(T_j^2\le(2M)^j T_{j+1}\)。从 \(T_1\) 归纳便有
+ \begin{equation}\label{n2:eq:hua-positive-differences}
+      |f|^{2^j}\le (2M)^{2^j-j-1}T_j .
+ \end{equation}
+ 平方再升一级时，右端的指数从 \(2^j-j-1\) 变为 \(2(2^j-j-1)+j=2^{j+1}-j-2\)。
+
+ 写 \(T_j(\alpha)=\sum_g c_j(g)e(\alpha g)\)。这里 \(c_j(g)\) 是满足 \(D_{\mathbf h}(x)=g\) 的有序对 \((\mathbf h,x)\) 的个数。所有顶点在 \(I\) 内，所以 \(|g|\le2^jM^k\)。若步长均非零，则
+ \[
+       D_{\mathbf h}(x)=h_1\cdots h_j\,B_{\mathbf h}(x),
+       \qquad B_{\mathbf h}(x)\in\mathbb Z[x],\qquad
+       \deg B_{\mathbf h}=k-j .
+ \]
+ 这是因为每作一次 \(\Delta_h\)，二项展开使各项系数都含因子 \(h\)，而次数从 \(d\) 降至 \(d-1\)，首项系数乘以 \(dh\)。因此 \(B_{\mathbf h}\) 的首项系数为 \(k!/(k-j)!\)。
+
+ 若 \(g\ne0\)，步长必全都非零，因而 \(\prod_i|h_i|\mid |g|\)。把商作为最后一个因子并计入符号，步长列至多有 \(2^j\tau_{j+1}(|g|)\) 组，其中 \(\tau_r\) 计有序的 \(r\) 因子分解。固定步长后，因 \(k-j\ge1\)，多项式方程至多有 \(k-j\) 个整数根。由\secref{n2:sec:1202}中已证的 \(\tau_r(v)\ll_{r,\rho} v^\rho\)，取 \(\rho=\varepsilon/k\)，可得 \(c_j(g)\ll_{k,\varepsilon}M^\varepsilon\)。若 \(g=0\)，含零步长的列共有 \(O_j(M^{j-1})\) 组，每组至多有 \(M\) 个起点；其余 \(O_j(M^j)\) 组仍各至多有 \(k-j\) 个根。故 \(c_j(0)\ll_k M^j\)。
+
+ 为了估计下一阶矩，将式~\eqref{n2:eq:hua-positive-differences}两边乘以 \(|f|^{2^j}\) 再积分。取 \(u=2^{j-1}\)，则 \(|f|^{2^j}\) 的频率系数是 \(b_u(g)\)。与 \(T_j\) 相乘并积分时，只有频率互为相反数的两项留下，故积分为 \(\sum_g c_j(g)b_u(-g)\)。零频率项用 \(b_u(0)=U_j\) 和刚证的 \(c_j(0)\ll_k M^j\)。其余项用 \(c_j(g)\ll_{k,\varepsilon}M^\varepsilon\)，再用 \(b_u\) 非负且 \(\sum_g b_u(-g)=M^{2^j}\)。于是
+ \[
+   U_{j+1}\ll_{k,\varepsilon}
+       M^{2^j-j-1}\bigl(M^j U_j+M^{2^j+\varepsilon}\bigr)
+       \ll_{k,\varepsilon} P^{\,2^{j+1}-(j+1)+\varepsilon}.
+ \]
+ 第二步使用了归纳假设以及 \(M\asymp P\)。这就证明了所有 \(1\le j\le k\) 的情形。
+\end{proof}
+
+例如 \(k=3,\ j=2\) 时，差分频率为 \(3h_1h_2(2x+h_1+h_2)\)。若给定一个非零频率，先把它分解以选取两个步长，余下的一次方程便至多确定一个起点。证明中只把 \(j\) 推到 \(k-1\) 来估计下一级矩：再作一次差分，关于 \(x\) 的多项式已经是常数，整根个数的论证就不再适用。上述归纳的另一种记法见\cite[定理~8.5]{Vaughan-Waring571}。
+
+\subsection{由点态界与矩界控制次弧积分}
+\label{n2:subsec:1804:03}
+
+记次弧集合为 \(\mathfrak m\)。当 \(s>2^k\) 时，将 \(|f|^s\) 写成 \(|f|^{2^k}|f|^{s-2^k}\)。用次弧上的上确界估计 \(|f|^{s-2^k}\)，再将 \(|f|^{2^k}\) 的积分扩大到整个圆周。具体地，
+\begin{equation}\label{n2:eq:waring-minor-split}
+    \int_{\mathfrak m}|f(\alpha)|^s\,\mathrm d\alpha
+      \le
+       \left(\sup_{\alpha\in\mathfrak m}|f(\alpha)|\right)^{s-2^k}
+       \int_0^1 |f(\alpha)|^{2^k}\,\mathrm d\alpha .
+\end{equation}
+由华氏引理，右端的 \(2^k\) 次矩是 \(O_{k,\varepsilon}(P^{2^k-k+\varepsilon})\)。只要次弧上 \(|f|\) 的上确界比 \(P\) 小一个固定次幂，取充分小的 \(\varepsilon\) 就能抵消 \(P^\varepsilon\)。当 \(s=2^k\) 时，上确界的指数为零，这个办法就失去了额外的节省。
+
+\subsection{次弧上的 Weyl 界}
+\label{n2:subsec:1804:04}
+
+设 \(P\ge2\)，取 \(Q=P^{1/10}\)。对每个 \(\alpha\in\mathfrak m\)，按\secref{n2:sec:1802}中的 Dirichlet 逼近，可取既约分数 \(a/q\) 满足
+\[
+    Q<q\le P^k/Q,\qquad
+    |\alpha-a/q|<\frac{Q}{qP^k}\le\frac1{q^2}.
+\]
+分母的下界控制 \(q^{-1}\)，上界控制 \(q/M^k\)。由\cref{n2:thm:weyl-polynomial-bound}，在长度 \(M\asymp P\) 上得到
+\begin{equation}\label{n2:eq:waring-minor-point}
+ \sup_{\alpha\in\mathfrak m}|f(\alpha)|
+    \ll_{k,\varepsilon}P^{1+\varepsilon}Q^{-1/2^{k-1}}.
+\end{equation}
+事实上，Weyl 界括号中的 \(q^{-1},M^{-1},q/M^k\) 都是 \(O_k(Q^{-1})\)。
+
+\ProseParagraphBreak
+
+增大 \(Q\) 能改善上式，却同时使主弧变宽、数量变多。若暂写 \(Q=P^\theta\)，两个不同的弧心在圆周上的距离至少为 \(Q^{-2}\)，故 \(2Q^3<P^k\) 足以保证主弧彼此分离。按剩余类近似造成的总误差由\secref{n2:sec:1802}估为 \(O_{k,s}(P^{s-k-1}Q^5)\)。当 \(0<\theta<1/5\) 时，这个上界比 \(P^{s-k}\) 低一个固定次幂。取 \(\theta=1/10\) 同时满足两个条件，且式~\eqref{n2:eq:waring-minor-point} 中仍留有固定的幂次节省。
+
+\subsection{次弧积分的幂节省}
+\label{n2:subsec:1804:05}
+
+\begin{proposition}\label{n2:prop:waring-minor}
+ 设 \(k\ge2,\ s>2^k\) 是整数，按 \(Q=P^{1/10}\) 取本章的主弧与次弧。存在只依赖于 \(k,s\) 的 \(\delta>0\)，使
+ \[
+   \left|\int_{\mathfrak m} f(\alpha)^s e(-N\alpha)\,\mathrm d\alpha\right|
+    \le\int_{\mathfrak m}|f(\alpha)|^s\,\mathrm d\alpha
+    \ll_{k,s} P^{\,s-k-\delta}.
+ \]
+\end{proposition}
+\begin{proof}
+ 置 \(t=s-2^k>0,\ \gamma=1/(10\cdot2^{k-1})\)。对任意 \(\varepsilon>0\)，将式~\eqref{n2:eq:waring-minor-point} 与\cref{n2:lem:hua-moment}代入式~\eqref{n2:eq:waring-minor-split}，所得 \(P\) 的指数为
+ \[
+    t(1-\gamma+\varepsilon)+2^k-k+\varepsilon
+      =s-k-t\gamma+(t+1)\varepsilon .
+ \]
+ 取 \(\varepsilon=t\gamma/(2(t+1))\)，便可取 \(\delta=t\gamma/2\)。因 \(|e(-N\alpha)|=1\)，相同的估计控制表示数积分中的次弧项，隐常数对目标整数 \(N\) 一致。
+\end{proof}
+
+\begin{example}\label{n2:exm:hua-nine-cubes}
+ 对九个立方的和，\(k=3,\ s=9\)，式~\eqref{n2:eq:waring-minor-split} 右端的八次矩用华氏引理估计，余下的一个 \(|f|\) 因子用次弧上的 Weyl 界估计。此时 \(\gamma=1/40\)，上面的选择给出 \(\delta=1/80\)，所以 \(|f|^9\) 在次弧上的积分为 \(O(P^{6-1/80})\)。主项的尺度是 \(P^6\)；要得到对每个充分大整数都成立的表示结论，还须证明主项中的局部密度乘积有一致的正下界。
+\end{example}

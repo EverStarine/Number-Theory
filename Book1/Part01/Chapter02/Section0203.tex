@@ -1,0 +1,200 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 2.3 原根存在定理
+% 纲要位置：数论计划纲要.md，第 168 行。
+
+\section{原根存在定理}
+\label{n1:sec:0203}
+
+模 \(7\) 时，\(3\) 的前六个正整数次幂依次与 \(3,2,6,4,5,1\) 同余，恰好列出全部六个单位类。把其中任意两个单位相乘，只需把它们作为 \(3\) 的幂时所用的指数相加，再将和对 \(6\) 取余。模 \(8\) 时却无法这样表示所有单位：任一个单位的平方都等于 \(1\)，所以它的各次幂至多取两个值。
+
+\ProseParagraphBreak
+
+对于哪些模数，可以像模 \(7\) 时一样，用一个单位的幂列出所有单位？\hyperref[n1:sec:0202]{上一节}已经证明，每个素数模数都有这样的单位。本节先看怎样从模奇素数 \(p\) 的一个生成元出发，在模 \(p^a\) 下找到生成元，再讨论模 \(2\) 的各次幂。对一般的模数 \(m\)，最后用中国剩余定理把各个素数幂的单位群组合起来。
+
+% 纲要位置：数论计划纲要.md，第 170 行。
+\subsection{模奇素数的原根}
+\label{n1:subsec:0203:01}
+
+对 \(m\ge2\)，记 \(U_m=(\mathbb Z/m\mathbb Z)^\times\)。若 \(b\) 与 \(m\) 互素，记 \(\operatorname{ord}_m(b)\) 为 \(b\) 的剩余类在 \(U_m\) 中的阶。
+\symidx{\(\operatorname{ord}_m(b)\)：\(b\) 的模 \(m\) 乘法阶}
+
+\begin{definition}\label{n1:def:primitive-root}
+	设 \(m\ge 2\) 是整数，\(g\) 是与 \(m\) 互素的整数。若 \(g\) 的剩余类生成模 \(m\) 的单位群 \(U_m\)，则称 \(g\) 为模 \(m\) 的\term[yuangen]{原根}[primitive root]。此时 \(\operatorname{ord}_m(g)=\varphi(m)\)。
+\end{definition}
+
+设 \(g\) 是模 \(m\) 的原根，记 \(d=\varphi(m)\)。每个单位类都能唯一写成 \(g^j\) 的剩余类，其中 \(1\le j\le d\)。要判断 \(g^j\) 是否也是原根，先求它的阶。对正整数 \(t\)，有
+\[
+	(g^j)^t\equiv 1\pmod m
+	\quad\Longleftrightarrow\quad d\mid jt
+	\quad\Longleftrightarrow\quad \frac{d}{\gcd(d,j)}\mid t.
+\]
+最后一步先将 \(d,j\) 同除以 \(\gcd(d,j)\)。所得两个商互素，所以可以从整除关系的右侧约去 \(j/\gcd(d,j)\)。最小的正整数 \(t\) 因而是 \(d/\gcd(d,j)\)。当且仅当 \(j\) 与 \(d\) 互素时，这个阶等于 \(d\)，\(g^j\) 就是原根。因此 \(1\le j\le d\) 中，恰有 \(\varphi(d)\) 个指数对应原根。
+
+\ProseParagraphBreak
+
+即使还没有找到生成元，也能检验一个候选单位 \(b\) 是否为原根。由\cref{n1:thm:lagrange-finite-group}，它的阶 \(e\) 整除 \(d\)。若 \(e<d\)，取商 \(d/e\) 的一个素因子 \(\ell\)，就有 \(e\mid d/\ell\)，从而 \(b^{d/\ell}\equiv1\pmod m\)。反过来，若对某个素因子 \(\ell\mid d\) 得到这个同余式，则 \(e\mid d/\ell<d\)。因此，已知 \(d\) 的素因子分解时，只需对每个不同的素因子 \(\ell\) 核验 \(b^{d/\ell}\not\equiv1\pmod m\)。
+
+\begin{proposition}\label{n1:prop:primitive-roots-mod-prime}
+	若 \(p\) 是奇素数，则模 \(p\) 有原根，且不同的原根剩余类共有 \(\varphi(p-1)\) 个。
+\end{proposition}
+\begin{proof}
+	模素数 \(p\) 时，每个非零剩余类都有逆，\(\mathbb Z/p\mathbb Z\) 因而是域。由\cref{n1:thm:finite-field-subgroup-cyclic}，\(U_p\) 是循环群，且有 \(p-1\) 个元素。应用上面的计数即可。
+\end{proof}
+
+\begin{example}\label{n1:exm:primitive-roots-mod-seven}
+	由\cref{n1:exm:cyclic-units-mod-seven}，\(3\) 在模 \(7\) 下的阶为 \(6\)。在 \(1,\ldots,6\) 中，只有 \(1,5\) 与 \(6\) 互素，所以两个原根剩余类分别由 \(3\) 与 \(3^5\equiv5\pmod 7\) 给出。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 171 行。
+\subsection{奇素数幂上的原根提升}
+\label{n1:subsec:0203:02}
+
+若 \(g\) 是模奇素数 \(p\) 的原根，则 \(g^{p-1}-1\) 被 \(p\) 整除。把模数提高到 \(p^2\) 后，若 \(g^d\equiv1\pmod{p^2}\)，则模 \(p\) 也有 \(g^d\equiv1\)，所以 \(d\) 必须是 \(p-1\) 的倍数。另一方面，模 \(p^2\) 的阶整除 \(\varphi(p^2)=p(p-1)\)，因而只能是 \(p-1\) 或 \(p(p-1)\)。要使 \(g\) 仍为原根，恰好需要 \(p^2\nmid g^{p-1}-1\)。再往上提高模数时，就要知道将 \(g^{p-1}\) 反复取 \(p\) 次幂后，所得的数与 \(1\) 的差能被 \(p\) 的几次幂整除。
+
+\begin{lemma}\label{n1:lem:odd-prime-power-lifting}
+	设 \(p\) 是奇素数，\(u=1+p^s c\)，其中 \(s\ge 1\) 为整数，\(c\) 是不被 \(p\) 整除的整数。对每个整数 \(k\ge 0\)，有
+	\[
+		u^{p^k}\equiv 1+p^{s+k}c\pmod{p^{s+k+1}}.
+	\]
+	特别地，\(v_p(u^{p^k}-1)=s+k\)。
+\end{lemma}
+\begin{proof}
+	由二项式展开，\(u^p\) 的一次项为 \(p^{s+1}c\)。若 \(2\le j\le p-1\)，则 \(p\mid\binom pj\)，因为分子 \(p!\) 含有因子 \(p\) 而 \(j!(p-j)!\) 不含。故第 \(j\) 次项至少含 \(js+1\ge s+2\) 个因子 \(p\)。最后一项含有因子 \(p^{ps}\)，且 \(ps\ge s+2\)。所以 \(u^p\equiv 1+p^{s+1}c\pmod{p^{s+2}}\)。当 \(k=0\) 时即为假设。若 \(u^{p^k}=1+p^{s+k}c_k\) 且 \(c_k\equiv c\pmod p\)，以上计算应用于 \(s+k,c_k\)，得到
+	\[
+		u^{p^{k+1}}\equiv1+p^{s+k+1}c_k
+		\equiv1+p^{s+k+1}c\pmod{p^{s+k+2}} .
+	\]
+	归纳即得同余式；因 \(p\nmid c\)，从中读出的赋值恰为 \(s+k\)。
+\end{proof}
+
+\begin{theorem}\label{n1:thm:primitive-root-odd-prime-powers}
+	设 \(p\) 是奇素数，\(g\) 是模 \(p\) 的原根。则 \(g\) 与 \(g+p\) 中至少有一个整数 \(w\) 满足 \(w^{p-1}\not\equiv 1\pmod{p^2}\)。凡是模 \(p\) 同余于 \(g\) 且满足此条件的整数 \(w\)，都是每个模数 \(p^a\)（\(a\ge1\)）的原根。
+\end{theorem}
+\begin{proof}
+	\(g\) 和 \(g+p\) 在模 \(p\) 下有相同的阶。为了比较两者的 \(p-1\) 次幂，将 \((g+p)^{p-1}\) 按 \(p\) 的幂展开。模 \(p^2\) 时只需留下常数项和一次项，因而
+	\[
+		(g+p)^{p-1}-g^{p-1}\equiv p(p-1)g^{p-2}\pmod{p^2}.
+	\]
+	因为 \(p\nmid(p-1)g^{p-2}\)，右端恰含一个因子 \(p\)。两数的 \(p-1\) 次幂模 \(p^2\) 不同，至少有一个不与 \(1\) 同余。
+
+	取满足条件的 \(w\)。它在模 \(p\) 下的阶为 \(p-1\)，所以 \(w^{p-1}=1+pc\)，其中 \(p\nmid c\)。设 \(d_a=\operatorname{ord}_{p^a}(w)\)。由 \(w^{d_a}\equiv1\pmod{p^a}\) 得 \(w^{d_a}\equiv1\pmod p\)，故 \(p-1\mid d_a\)。另一方面，由\cref{n1:thm:lagrange-finite-group}，\(d_a\mid\varphi(p^a)=(p-1)p^{a-1}\)。因此 \(d_a=(p-1)p^j\)，其中 \(0\le j\le a-1\)。\cref{n1:lem:odd-prime-power-lifting}给出 \(v_p(w^{(p-1)p^j}-1)=1+j\)。要使 \(w^{(p-1)p^j}-1\) 被 \(p^a\) 整除，就须有 \(1+j\ge a\)。故 \(j=a-1\)，得到 \(d_a=\varphi(p^a)\)，所以 \(w\) 生成 \(U_{p^a}\)。
+\end{proof}
+
+\begin{example}\label{n1:exm:primitive-root-lift-three}
+	\(8\) 除以 \(3\) 余 \(2\)，所以它在模 \(3\) 下生成两个非零类。模 \(9\) 时 \(8\equiv-1\)，阶仍是 \(2\)，而模 \(9\) 的单位群有六个元素，于是 \(8\) 不是模 \(9\) 的原根。改用 \(11=8+3\)，有 \(11^2-1=120=3\cdot40\)，只含一个因子 \(3\)。由上面的定理，\(11\) 在模 \(9\) 和模 \(27\) 下分别有阶 \(6\) 和 \(18\)。也可直接核对模 \(27\) 的阶。因 \(11\) 模 \(3\) 的阶为 \(2\)，模 \(27\) 的阶必为偶数。算得 \(11^2\equiv13\)，\(11^6\equiv13^3\equiv10\)，再立方得 \(11^{18}\equiv1\pmod{27}\)。在 \(18\) 的偶因数 \(2,6,18\) 中，前两个已被排除，所以阶恰为 \(18\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 172 行。
+\subsection{模 \texorpdfstring{\(2^a\)}{\detokenize{2^a}} 的单位群}
+\label{n1:subsec:0203:03}
+
+\(U_2\) 只有单位元，\(U_4\) 的两个元素是 \(1\) 和 \(-1\)，由 \(-1\) 生成。从 \(2^3\) 起，所有单位仍是奇数，按模 \(4\) 的余数可分为同余于 \(1\) 或 \(-1\) 的两类。
+
+\begin{theorem}\label{n1:thm:units-mod-two-powers}
+	设 \(a\ge3\) 是整数。在 \(U_{2^a}\) 中，\(-1\) 的阶为 \(2\)，\(5\) 的阶为 \(2^{a-2}\)。每个单位恰好写成
+	\[
+		(-1)^\epsilon 5^j\bmod 2^a,
+		\qquad 0\le\epsilon<2,\quad 0\le j<2^{a-2},
+	\]
+	其中 \(\epsilon,j\) 为整数。把单位类送到两个指数的剩余类，就得到群同构
+	\[
+		U_{2^a}\longrightarrow\mathbb Z/2\mathbb Z\times\mathbb Z/2^{a-2}\mathbb Z,\qquad
+		[(-1)^\epsilon 5^j]_{2^a}\longmapsto([\epsilon]_2,[j]_{2^{a-2}}).
+	\]
+	右端的运算是分别将两个坐标相加，对应于左端的单位相乘。
+\end{theorem}
+\begin{proof}
+	由于 \(2^a>2\)，\(-1\) 和 \(1\) 的剩余类不同，而 \((-1)^2=1\)，所以 \(-1\) 的阶为 \(2\)。为求 \(5\) 的阶，先证明对每个整数 \(k\ge0\) 都有
+	\[
+		v_2(5^{2^k}-1)=k+2.
+	\]
+	当 \(k=0\) 时，\(5-1=4\)。设等式对 \(k\) 成立。因为 \(5^{2^k}\equiv1\pmod4\)，所以 \(5^{2^k}+1\) 恰好含一个因子 \(2\)。将 \(5^{2^{k+1}}-1\) 分解成
+	\[
+		(5^{2^k}-1)(5^{2^k}+1)
+	\]
+	便得 \(k+1\) 的情形。因此 \(5^{2^{a-2}}\equiv1\pmod{2^a}\)，而 \(5^{2^{a-3}}\not\equiv1\pmod{2^a}\)。所以 \(5\) 的阶整除 \(2^{a-2}\)，却不整除 \(2^{a-3}\)，只能是 \(2^{a-2}\)。
+
+	\(5^j\)（\(0\le j<2^{a-2}\)）在模 \(2^a\) 下互不相同，而且都与 \(1\) 模 \(4\) 同余。在 \(0,\ldots,2^a-1\) 中，除以 \(4\) 余 \(1\) 的数恰有 \(2^{a-2}\) 个，因此这些幂列出了所有模 \(4\) 余 \(1\) 的单位类。对每个类取相反数，便列出模 \(4\) 余 \(3\) 的全部单位类。于是每个单位都有唯一的所述表示。两个单位相乘时，分别将 \(-1\) 的指数和 \(5\) 的指数相加，再分别对 \(2\) 和 \(2^{a-2}\) 取余。所以所给双射保持群运算，是群同构。
+\end{proof}
+
+由\cref{n1:thm:units-mod-two-powers}的唯一表示可直接求阶。要使 \(\bigl((-1)^\epsilon5^j\bigr)^t\equiv1\pmod{2^a}\)，必须且只须同时有 \(2\mid\epsilon t\) 和 \(2^{a-2}\mid jt\)。其最小正整数解为
+\[
+	\operatorname{lcm}\left(\frac{2}{\gcd(2,\epsilon)},
+		\frac{2^{a-2}}{\gcd(2^{a-2},j)}\right).
+\]
+这个阶总是 \(2^{a-2}\) 的因数，小于 \(U_{2^a}\) 的元素总数 \(2^{a-1}\)，所以 \(U_{2^a}\) 不可能是循环群。
+
+\begin{example}\label{n1:exm:units-mod-sixteen}
+	模 \(16\) 时，\(5\) 的零次至三次幂依次给出 \(1,5,9,13\)，它们的相反数给出 \(15,11,7,3\)。例如 \(11\equiv-5\) 对应 \((\epsilon,j)=(1,1)\)，阶为 \(\operatorname{lcm}(2,4)=4\)。而 \(7\equiv-5^2\) 对应 \((1,2)\)，阶为 \(\operatorname{lcm}(2,2)=2\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 173 行。
+\subsection{有原根的模数}
+\label{n1:subsec:0203:04}
+
+\begin{proposition}\label{n1:prop:crt-unit-groups}
+	设整数 \(m_1,\ldots,m_r\ge2\) 两两互素，\(r\ge1\)，且 \(m=m_1\cdots m_r\)。把模 \(m\) 的单位类映到它在各模 \(m_i\) 下的剩余类，得到群同构
+	\[
+		U_m\cong U_{m_1}\times\cdots\times U_{m_r}.
+	\]
+\end{proposition}
+\begin{proof}
+	一个整数与 \(m\) 互素，当且仅当它和每个 \(m_i\) 都互素。故剩余类的对应由\cref{n1:thm:integer-crt}限制到单位类后仍为双射。乘积的各分量等于对应分量的乘积，所以它是群同构。
+\end{proof}
+
+例如，由于 \(15=3\cdot5\)，有 \(U_{15}\cong U_3\times U_5\)。\(U_3\) 的元素取平方等于单位元，\(U_5\) 的元素取四次幂等于单位元，所以 \(U_{15}\) 的每个元素的四次幂也等于单位元。任一个元素的幂至多遍历四个类，而 \(U_{15}\) 共有八个元素，因此模 \(15\) 没有原根。\term[yuangencunzaidingli]{原根存在定理}[primitive root theorem]将说明哪些模数有原根。
+
+\begin{theorem}[原根存在定理]\label{n1:thm:primitive-root-classification}
+	设 \(m\ge2\) 是整数。模 \(m\) 有原根，当且仅当
+	\[
+		m=2,\qquad m=4,\qquad m=p^a,\qquad\text{或}\qquad m=2p^a,
+	\]
+	其中 \(p\) 为奇素数，\(a\ge1\) 为整数。
+\end{theorem}
+\begin{proof}
+	模 \(2\) 或 \(4\) 时，\(U_m\) 为循环群。奇素数 \(p\) 有原根，这由\cref{n1:prop:primitive-roots-mod-prime}保证；再按\cref{n1:thm:primitive-root-odd-prime-powers}选定代表元，它即可生成每个 \(U_{p^a}\)。\(U_{2p^a}\cong U_2\times U_{p^a}\)，而 \(U_2\) 只有一个元素，故 \(U_{2p^a}\) 也是循环群。
+
+	反过来，若 \(8\mid m\)，则 \(m\) 的素数幂分解中有一个因子 \(2^a\)，其中 \(a\ge3\)。由\cref{n1:prop:crt-unit-groups}，\(U_m\) 中元素降到模 \(2^a\) 后可以取遍 \(U_{2^a}\)。若 \(U_m\) 由一个元素生成，这个元素降到模 \(2^a\) 后的各次幂也将取遍 \(U_{2^a}\)，与 \(U_{2^a}\) 的结构矛盾。
+
+	若 \(m\) 含两个不同的奇素数因子，或同时有因子 \(4\) 和一个奇素数，\(U_m\) 的素数幂分量中至少有两个各自含阶为 \(2\) 的元素 \(-1\)。在一个分量取 \(-1\)、其余分量取 \(1\)，分别得到两个不同的阶为 \(2\) 的元素。有限循环群至多有一个阶为 \(2\) 的元素。确实，若它由阶为 \(d\) 的元素 \(g\) 生成，\((g^j)^2=1\) 等价于 \(d\mid2j\)，在 \(0\le j<d\) 中至多有两个解，其中之一是单位元。故上述模数也没有原根。排除这些情形后，剩下的 \(m\ge2\) 正是列举的四类。
+\end{proof}
+
+例如，\(2\) 是模 \(9\) 的原根。要在模 \(18\) 下取原根，只要找一个模 \(9\) 同余于 \(2\) 的奇数。取 \(11=2+9\)，它在 \(U_2\times U_9\) 中的分量为 \(1\) 和 \(2\)，因此有阶 \(6\)。
+
+\ProseParagraphBreak
+
+模 \(1\) 时，唯一的剩余类 \([0]_1=[1]_1\) 是单位群 \(U_1\) 的单位元。这个元素的阶和群的指数都是 \(1\)，所以 \(U_1\) 也是循环群。\cref{n1:thm:primitive-root-classification}中的原根沿用 \(m\ge2\) 的定义。
+
+% 纲要位置：数论计划纲要.md，第 174 行。
+\subsection{互素分量上的阶与指数}
+\label{n1:subsec:0203:05}
+
+即使模 \(m\) 没有原根，仍然可以用中国剩余定理计算与 \(m\) 互素的底数 \(b\) 的阶。把 \(m\) 写成两两互素的因子的乘积，在每个因子模数下分别计算 \(b\) 的阶。要使 \(b^t\equiv1\pmod m\)，指数 \(t\) 必须使 \(b^t\) 在每个因子模数下都与 \(1\) 同余。因此 \(t\) 必须是各个阶的公倍数。
+
+\begin{proposition}\label{n1:prop:crt-orders-exponents}
+	设 \(m=\prod_{i=1}^r m_i\)，其中 \(r\ge1\)，整数 \(m_i\ge2\) 两两互素。对与 \(m\) 互素的整数 \(b\)，有
+	\begin{align*}
+		\operatorname{ord}_m(b)
+			&=\operatorname{lcm}\bigl(\operatorname{ord}_{m_1}(b),
+				\ldots,\operatorname{ord}_{m_r}(b)\bigr),\\
+		\lambda(m)&=\operatorname{lcm}\bigl(\lambda(m_1),\ldots,\lambda(m_r)\bigr).
+	\end{align*}
+	这里 \(\lambda(m)\) 是 \(U_m\) 的指数。
+\end{proposition}
+\begin{proof}
+	由中国剩余定理，\(b^t\equiv1\pmod m\) 当且仅当对每个 \(i\) 都有 \(b^t\equiv1\pmod{m_i}\)，即每个 \(\operatorname{ord}_{m_i}(b)\) 都整除 \(t\)。取最小的正整数 \(t\)，得到第一式。若 \(t\) 是每个 \(\lambda(m_i)\) 的倍数，它就使模 \(m\) 的所有单位经 \(t\) 次幂返回单位元。反之，若 \(t\) 使模 \(m\) 的所有单位都返回单位元，由于投影 \(U_m\to U_{m_i}\) 为满射，模 \(m_i\) 的所有单位取 \(t\) 次幂也返回单位元。因此每个 \(\lambda(m_i)\) 都整除 \(t\)，得到第二式。
+\end{proof}
+
+当 \(p\) 为奇素数、\(a\ge1\) 时，\(U_{p^a}\) 的生成元的阶等于整个群的阶，所以 \(\lambda(p^a)=(p-1)p^{a-1}\)。模 \(2\) 和 \(4\) 的指数分别是 \(1\) 和 \(2\)。当 \(a\ge3\) 时，\(U_{2^a}\) 的所有元素的阶都整除 \(2^{a-2}\)，而 \(5\) 达到此阶，所以 \(\lambda(2^a)=2^{a-2}\)。
+
+\begin{example}\label{n1:exm:order-and-power-mod-360}
+	求 \(17^{2027}\) 在模 \(360\) 下的余数。因 \(360=8\cdot9\cdot5\)，有
+	\[
+		\lambda(360)=\operatorname{lcm}(2,6,4)=12.
+	\]
+	\(17\) 在三个模数下分别同余于 \(1,-1,2\)，阶分别为 \(1,2,4\)。最后一个阶由 \(2^2\equiv-1\pmod 5\) 得出。因此 \(\operatorname{ord}_{360}(17)=4\)，而 \(2027\equiv3\pmod4\)，所求余数 \(x\) 满足
+	\[
+		x\equiv1\pmod8,\qquad x\equiv-1\pmod9,\qquad x\equiv3\pmod5.
+	\]
+	写 \(x=1+8t\)，代入第二式得 \(1-t\equiv-1\pmod9\)，即 \(t\equiv2\pmod9\)。令 \(t=2+9s\)，便有 \(x=17+72s\)。代入第三式得 \(2+2s\equiv3\pmod5\)，即 \(2s\equiv1\pmod5\)，故 \(s\equiv3\pmod5\)。取 \(s=3\)，算得 \(17+72\cdot3=233\)。三个模数两两互素，所以全部解为 \(x\equiv233\pmod{360}\)，所求余数为 \(233\)。
+\end{example}

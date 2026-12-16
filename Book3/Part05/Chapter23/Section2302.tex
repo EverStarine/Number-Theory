@@ -1,0 +1,118 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 23.2 权至少二的新形式
+
+\section{权至少二的新形式}
+\label{n3:sec:2302}
+
+层二十三、平凡特征的两个权二归一化新形式彼此共轭，给出同一个 Abel 曲面。它的有理 Tate 模在 \(\mathbb Q_\ell\) 上有四维。怎样从中取出属于一个新形式的二维表示？关键在于系数域也作用在这个空间上。指定系数域中 \(\ell\) 上方的一个素位后，相应分量在该处的完备化上就只有两维。下面先计算这个维数，再说明权数大于二时该从模曲线上的哪一个系数层出发。
+
+\subsection{Tate 模与一次上同调}
+\label{n3:subsec:2302:01}
+
+设 \(E/\mathbb Q\) 是椭圆曲线，\(G_{\mathbb Q}=\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\)。取素数 \(\ell\)，令 \(V_\ell E=T_\ell E\otimes_{\mathbb Z_\ell}\mathbb Q_\ell\)。这是协变的二维表示。在好约化素数 \(p\ne\ell\) 处，惯性群作用平凡。记 \(F_p\) 为算术 Frobenius 的一个提升，即模惯性后在剩余域上作 \(x\mapsto x^p\) 的元素。在 \(V_\ell E\) 上，\(F_p\) 的行列式为 \(p\)，这是因为 Weil 配对将 \(\bigwedge^2 T_\ell E\) 等同于 \(\mathbb Z_\ell(1)\)。记 \(\widetilde E/\mathbb F_p\) 为约化后的曲线。由\cref{n3:prop:good-prime-to-p-specialization}，\(F_p\) 在各层挠点上的作用对应于 \(\widetilde E\) 上的 \(p\) 次 Frobenius。由\chapref{n3:ch:05}的点数公式，\(\det(1-F_p)=\#\widetilde E(\mathbb F_p)\)。展开左边即得
+\[
+          \det(U-F_p\mid V_\ell E)
+             =U^2-\bigl(p+1-\#\widetilde E(\mathbb F_p)\bigr)U+p.
+\]
+
+\ProseParagraphBreak
+
+若改用平展上同调，Kummer 正合列给出 \(H^1_{\mathrm{\acute et}}(E_{\overline{\mathbb Q}},\mu_{\ell^n})\simeq\operatorname{Pic}(E_{\overline{\mathbb Q}})[\ell^n]\simeq E[\ell^n]\)。取极限得到 \(H^1_{\mathrm{\acute et}}(E_{\overline{\mathbb Q}},\mathbb Q_\ell)(1)\simeq V_\ell E\)，再用 Weil 配对识别 \(V_\ell E(-1)\simeq (V_\ell E)^\vee\)。因此不带扭曲的一次上同调是协变 Tate 模的对偶，详见\cref{n3:exm:etale-hone-elliptic}。设 \(F_p\) 在协变空间上的矩阵为 \(M\)。它在对偶上的矩阵是 \((M^{-1})^{\mathsf T}\)，所以几何 Frobenius \(F_p^{-1}\) 在对偶上的矩阵是 \(M^{\mathsf T}\)。用几何上同调及几何 Frobenius 计数，或用协变 Tate 模及算术 Frobenius 计数，便会得到上面同一个多项式。本节给模形式配表示时采用后一种约定。
+
+\subsection{Hecke 本征分量}
+\label{n3:subsec:2302:02}
+
+先取层 \(N\)、平凡特征的权二归一化新形式 \(f=\sum_{n\ge1}a_n q^n\)。其系数域为 \(K_f=\mathbb Q(a_n:n\ge1)\)。如\secref{n3:sec:2005}，取本征理想 \(I_f\) 中各算子在 \(J_0(N)\) 上的像之和 \(B_f\)，得到最优商 \(A_f=J_0(N)/B_f\)。因此 \(T_n\) 在商上作用为 \(a_n\)，有理 Hecke 代数在商上的像便是 \(K_f\)。由\cref{n3:prop:newform-quotient-dimension}，\(\dim A_f=[K_f:\mathbb Q]\)。若仅把 \(V_\ell A_f\) 看作 \(\mathbb Q_\ell\) 空间，其维数是 \(2[K_f:\mathbb Q]\)。
+
+\ProseParagraphBreak
+
+为何对每个 \(\lambda\mid\ell\) 恰分出两维？选定嵌入 \(\overline{\mathbb Q}\hookrightarrow\mathbb C\)，将 \(A_f(\mathbb C)\) 写成复向量空间模周期格 \(\Lambda\)。乘 \(\ell^m\) 的核是有限群概形，故其复点都已在 \(\overline{\mathbb Q}\) 上有定义。这个核的点群为 \(\ell^{-m}\Lambda/\Lambda\)，乘以 \(\ell^m\) 后认作 \(\Lambda/\ell^m\Lambda\)。在这个识别下，挠点间乘 \(\ell\) 的过渡映射就是格的商模间的约化。Hecke 算子在复向量空间上提升为保持 \(\Lambda\) 的线性映射，故这些识别也保持 Hecke 作用。取逆极限再张量 \(\mathbb Q_\ell\)，便知 \(V_\ell A_f\) 作为 \(K_f\otimes\mathbb Q_\ell\) 模，是从 \(\Lambda\otimes\mathbb Q\) 扩张标量而来。后者有 \(K_f\) 的作用，其有理维数为 \(2[K_f:\mathbb Q]\)，故在 \(K_f\) 上维数为二。由此得到
+\[
+     K_f\otimes_{\mathbb Q}\mathbb Q_\ell
+          =\prod_{\lambda\mid\ell} K_{f,\lambda},\qquad
+     V_\ell A_f=\bigoplus_{\lambda\mid\ell} V_{f,\lambda},\qquad
+     \dim_{K_{f,\lambda}} V_{f,\lambda}=2 .
+\]
+Hecke 对应定义在 \(\mathbb Q\) 上，故其作用与 \(G_{\mathbb Q}\) 可交换。上述分量由积代数各因子的幂等元截取，因而每个分量都是 Galois 子表示。这一维数计算仅用周期格辨认系数模；Galois 作用本身来自代数挠点。
+
+\subsection{Eichler--Shimura--Deligne 定理}
+\label{n3:subsec:2302:03}
+
+现在取整数 \(k\ge2\)，允许非平凡的钻石特征 \(\varepsilon:(\mathbb Z/N\mathbb Z)^\times\to\mathbb C^\times\)，并令 \(f\in S_k(\Gamma_0(N),\varepsilon)\) 是新层恰为 \(N\) 的归一化新形式。按第二卷定理--定义~25.1.3，取右下元模 \(N\) 为 \(d\) 的 \(\gamma\in\Gamma_0(N)\)，便有 \(\langle d\rangle f=f|_k\gamma\)，即 \(\langle d\rangle f=\varepsilon(d)f\)。取 \(K_f\) 为由所有 \(a_n\) 及 \(\varepsilon\) 的值生成的数域。当 \(\lambda\) 是 \(K_f\) 的有限素位时，记其剩余特征为 \(\ell\)，其完备化为 \(K_{f,\lambda}\)。
+
+\begin{theoremdefinition}[Eichler--Shimura--Deligne]\label{n3:thm:newform-galois-construction}
+ 设 \(k\ge2\)，\(f\) 和 \(\lambda\) 如上。存在连续半单表示
+ \[
+       \rho_{f,\lambda}:G_{\mathbb Q}\longrightarrow
+                                \operatorname{GL}_2(K_{f,\lambda}),
+ \]
+ 在 \(N\ell\) 之外不分歧。每当 \(p\nmid N\ell\)，有
+ \begin{equation}\label{n3:eq:newform-frobenius-polynomial}
+        \det(U-\rho_{f,\lambda}(F_p))
+                   =U^2-a_p U+\varepsilon(p)p^{k-1}.
+ \end{equation}
+ 右端经自然嵌入 \(K_f\hookrightarrow K_{f,\lambda}\) 取值。这些条件唯一确定 \(\rho_{f,\lambda}\) 的同构类，由此定义了\term[xinxingshilambdajinbiaoshi]{新形式的 \(\lambda\) 进 Galois 表示}[\(\lambda\)-adic Galois representation attached to a newform]。
+\end{theoremdefinition}
+
+表示的存在性来自几何构造。适用于一般钻石特征和上述系数完备化的陈述见\cite[定理~6.1]{DeligneSerre1974WeightOne}。先看权二、平凡特征的情形。对 \(p\nmid N\ell\)，\(V_\ell J_0(N)\) 在 \(p\) 处无分歧，故其商 \(V_\ell A_f\) 也无分歧。由\secref{n3:sec:1305}，\(A_f\) 在 \(p\) 处有好约化。式~\eqref{n3:eq:modular-jacobian-frobenius}在 \(V_{f,\lambda}\) 上给出 \(F_p^2-a_pF_p+p=0\)。若 \(A_f\) 是椭圆曲线，Weil 配对还给出 \(\det F_p=p\)，由此便得到所求的特征多项式。
+
+\ProseParagraphBreak
+
+一般的 \(A_f\) 上，单看这个二次方程还不能确定每个根在二维分量中出现的重数。选定嵌入 \(\iota_\lambda:K_{f,\lambda}\hookrightarrow\overline{\mathbb Q}_\ell\)。扩张系数后，将商映射 \(V_\ell J_0(N)\to V_\ell A_f\) 对偶化，便把 \(V_{f,\lambda}\otimes_{\iota_\lambda}\overline{\mathbb Q}_\ell\) 的对偶嵌入模曲线的一次上同调。像落在所有 \(T_r\)（\(r\) 为不整除 \(N\) 的素数）以 \(\iota_\lambda(a_r)\) 作用的共同本征空间中。权二的几何构造定理断言，这个共同本征空间恰为二维，且几何 Frobenius 的特征多项式为式~\eqref{n3:eq:newform-frobenius-polynomial}的右端，见\cite[第~36--37~页，定理~2 及第~2.2~节]{Carayol-Modular-Galois}。所以此嵌入是同构，换回协变表示和算术 Frobenius 就得到同一多项式。
+
+\ProseParagraphBreak
+
+权数大于二时，变化的是上同调的系数。取一个被 \(N\) 整除且至少为三的辅助级，给椭圆曲线加上这个级的全级结构，去掉尖点后得到通用椭圆曲线 \(\pi:\mathcal E\to Y\)。纤维的一次平展上同调为二维，随底上点变化组成 \(\ell\) 进层 \(R^1\pi_*\mathbb Q_\ell\)。取该层的 \(k-2\) 次对称幂，再在底曲线上取一次上同调。为保留尖点形式，取紧支撑一次上同调到普通一次上同调的像；这对应于\secref{n3:sec:2004}中周期积分所取的抛物上同调。Hecke 对应同时作用在曲线和系数层上，故能按给定的级、钻石特征与本征值取分量。在权二时，零次对称幂就是常层。将这样得到的上同调分量按前述对偶约定换成协变表示，便可按式~\eqref{n3:eq:newform-frobenius-polynomial}使用算术 Frobenius。系数层与 Hecke 作用的构造见\cite[第~2.9~段、定义~3.9、式~(3.10)--(3.12)、命题~3.18 及式~(4.5)]{DeligneBourbaki355}，其中的对称幂次数 \(k\) 对应这里的 \(k-2\)。
+
+\ProseParagraphBreak
+
+再看唯一性。好素数处的迹由 Fourier 系数确定。由\hyperref[n3:sec:2303]{下一节}证明的\cref{n3:prop:frobenius-dense-comparison}和\cref{n3:thm:brauer-nesbitt-comparison}，这些迹唯一确定特征零半单表示的同构类。
+
+\subsection{好素数处的特征多项式}
+\label{n3:subsec:2302:04}
+
+对 \(p\nmid N\ell\)，记 \(A=\rho_{f,\lambda}(F_p)\)，\(d_p=\varepsilon(p)p^{k-1}\)。Cayley--Hamilton 定理给出 \(A^2=a_pA-d_p\,\mathrm{id}\)。令 \(s_r=\operatorname{tr}(A^r)\)，则 \(s_0=2,\ s_1=a_p\)，并有 \(s_{r+1}=a_p s_r-d_p s_{r-1}\)（\(r\ge1\)）。另一方面，由第二卷式~(25.5) 在素数幂上的 Hecke 关系，\(a_{p^r}\) 满足同一个递推，但它的起始项是 \(a_1=1\)。因此 \(s_2=a_p^2-2d_p\)，而 \(a_{p^2}=a_p^2-d_p\)。把剩余域从 \(\mathbb F_p\) 扩到 \(\mathbb F_{p^r}\) 时使用 \(s_r\)。展开模形式在 \(p\) 处的 Euler 因子时，\(T^r\) 的系数才是 \(a_{p^r}\)。
+
+\begin{example}\label{n3:exm:delta-frobenius-square}
+ 层一的权十二判别式形式 \(\Delta\) 有 \(a_2=-24\)。若 \(\lambda\nmid2\)，二处多项式为 \(U^2+24U+2048\)。对 \(F_2^2\) 取迹得 \(576-4096=-3520\)，但第四个 Fourier 系数为 \(576-2048=-1472\)。在幂级数 \((1+24T+2048T^2)^{-1}\) 中取 \(T^2\) 的系数，也得到 \(-1472\)。
+\end{example}
+
+\begin{example}\label{n3:exm:level-twentythree-frobenius}
+ 在\cref{n3:ex:newform-level-twenty-three}中，层二十三的两个权二本征形式共轭，它们在二处的 Hecke 本征值 \(a,b\) 满足 \(a+b=-1,\ ab=-1\)。取辅助素数 \(\ell\ne2\)，将整个 Abel 曲面的有理 Tate 模看成四维 \(\mathbb Q_\ell\) 空间。扩张系数到代数闭包后，两个嵌入各给一个二次因子，故算术 Frobenius 的有理特征多项式为
+ \[
+       (U^2-aU+2)(U^2-bU+2)=U^4+U^3+3U^2+2U+4 .
+ \]
+ 若 \(\ell\) 在系数域中分裂，单取一个素位也只得到一个二次因子；合回有理多项式时仍要计入两个嵌入。
+\end{example}
+
+\subsection{行列式与钻石特征}
+\label{n3:subsec:2302:05}
+
+设 \(\chi_\ell:G_{\mathbb Q}\to\mathbb Z_\ell^\times\) 为 \(\ell\) 进分圆特征。再由 \(G_{\mathbb Q}\) 在 \(N\) 次单位根上的作用得到 \((\mathbb Z/N\mathbb Z)^\times\) 中的元素，与 \(\varepsilon\) 复合后得到有限阶 Galois 特征 \(\varepsilon_\lambda\)，其值嵌入 \(K_{f,\lambda}\)。对好素数，分别有 \(\chi_\ell(F_p)=p\)、\(\varepsilon_\lambda(F_p)=\varepsilon(p)\)。于是式~\eqref{n3:eq:newform-frobenius-polynomial}在这些元素上给出
+\[
+              \det\rho_{f,\lambda}
+                  =\varepsilon_\lambda\chi_\ell^{\,k-1}.
+\]
+这实际上是整个 \(G_{\mathbb Q}\) 上的等式。两边都是连续特征，且在共轭类上不变。第一卷定理~21.2.4 保证任一有限 Galois 商的每个共轭类都含有某个 \(p\nmid N\ell\) 的 Frobenius 像，故这些 Frobenius 的共轭类之并稠密。连续性便把等式延拓到全群。
+
+\ProseParagraphBreak
+
+特别地，对复共轭 \(c\)，有 \(\chi_\ell(c)=-1\)。矩阵 \(-I\) 在权 \(k\) 形式上作用为 \((-1)^k\)，而 \(f\ne0\)，所以 \(\varepsilon(-1)=(-1)^k\)。代入即得 \(\det\rho_{f,\lambda}(c)=-1\)。这种表示称为\term[qibiaoshi]{奇表示}[odd representation]。在特征零中 \(c^2=1\)，矩阵可对角化，故其两个特征值恰为 \(1,-1\)。若剩余特征为二，这两个数约化为同一个元素，约化后的行列式已无法分辨这个符号。
+
+\subsection{坏素数处的局部相容性}
+\label{n3:subsec:2302:06}
+
+当 \(p\mid N\) 且 \(p\ne\ell\) 时，分解群中代表算术 Frobenius 的两个提升可能相差一个惯性元素。即使已知一个 \(U_p\) 本征值，也仍需求出惯性群和单值算子。为和\secref{n3:sec:2204}的局部因子相比较，令 \(V\) 为 \(\rho_{f,\lambda}\) 的表示空间，\(I_p\) 为惯性群。记 \(V_{I_p}\) 为除去所有 \(gv-v\)（\(g\in I_p,\ v\in V\)）张成的子空间所得的商。一个线性泛函属于 \((V^\vee)^{I_p}\) 当且仅当它在这些差上为零，故 \((V^\vee)^{I_p}=(V_{I_p})^\vee\)。两边配上相反方向的 Frobenius，便得同一行列式：
+\[
+ \det(1-TF_p^{-1}\mid(V^\vee)^{I_p})
+          =\det(1-TF_p\mid V_{I_p}).
+\]
+两个行列式中的提升都可任取，因为惯性在相应空间上作用平凡。
+
+\ProseParagraphBreak
+
+局部与整体相容定理进一步确定整个 Weil--Deligne 参数。按第二卷式~(32.11) 的酉规范，选定域同构 \(\iota:\overline{K_{f,\lambda}}\xrightarrow{\sim}\mathbb C\)，使其在 \(K_f\) 上的限制为给定的复嵌入。将 \(V^\vee\) 在 \(p\) 处的 Weil--Deligne 参数作 Frobenius 半单化，经 \(\iota\) 换到复数域后再扭以 \(|\,\cdot\,|^{(k-1)/2}\)，便得到 \(f\) 所对应的自守表示在 \(p\) 处的局部参数。在几何 Frobenius 上，模特征的值为 \(p^{-1}\)，因此在好素数处要将两个根都乘以 \(p^{-(k-1)/2}\)。在坏素数处作 Frobenius 半单化时，仍保留单值算子。这里 \(p\ne\ell\)。从 Carayol 的 Hecke 规范改用上述酉规范的计算见第二卷第~32.4.2~小节，所用相容定理与换算依据见\cite[第~1.4、2.4、3.2、4.3~节及定理~3、4]{Carayol-Modular-Galois}。特别地，Artin 导子在这样的 \(p\) 处的指数是 \(v_p(N)\)，其中 \(N\) 必须取新层。
+
+\begin{example}\label{n3:exm:modular-tate-coinvariants}
+ 层十一的椭圆商在十一处分裂乘法约化。对 \(\ell\ne11\)，由\cref{n3:exm:local-factor-eleven}，其 Tate 模表示有子线 \(K_{f,\lambda}(1)\)，商线平凡。惯性在子线和商线上都平凡，却以非平凡幺幂矩阵作用于整个空间。因此当 \(g\) 遍历惯性群、\(v\) 遍历 \(V\) 时，所有 \(gv-v\) 张成子线，\(V_{I_{11}}\) 正是平凡商线，局部多项式为 \(1-T\)。若先在协变空间上取不变量，会留下分圆子线，算术 Frobenius 在那里乘以十一，得出不同的多项式 \(1-11T\)。这个计算说明了在坏位置将对偶表示换回协变表示时，为什么连取不变量的步骤也要一起换成取商。
+\end{example}

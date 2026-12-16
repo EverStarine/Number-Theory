@@ -1,0 +1,106 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2082 至 2088 行。
+
+\section{Vinogradov 均值的上界}
+\label{n2:sec:2002}
+
+\hyperref[n2:sec:2001]{上一节}的两个下界在 \(s=K\) 时同为 \(X^K\) 量级。如果把幂次略微放宽到 \(K+\varepsilon\)，能否给这个临界矩一个相应的上界？一次情形可直接计数，二次情形可以借助 Eisenstein 整数的范数，次数更高时则要用到本节引用的临界矩定理。有了临界矩的估计，就能用 Hölder 不等式估计较低次矩，用指数和的逐点界估计较高次矩。
+
+\subsection{临界阶}
+\label{n2:subsec:2002:01}
+
+记 \(K=k(k+1)/2\)。两个下界的数量级 \(X^s\) 和 \(X^{2s-K}\) 之比为 \(X^{K-s}\)。所以 \(s<K\) 时以对角解的规模 \(X^s\) 较大，\(s>K\) 时以 \(X^{2s-K}\) 较大。在临界点 \(s=K\)，要找的是对每个固定的 \(\varepsilon>0\) 都成立的估计
+\begin{equation}\label{n2:eq:vmvt-critical}
+ J_{K,k}(X)\ll_{k,\varepsilon} X^{K+\varepsilon}.
+\end{equation}
+例如 \(k=3\) 时，临界点是 \(s=6\)，须控制的是十二次矩。六次矩对应 \(s=3\)，此时 \(X^s=X^3\)，而 \(X^{2s-K}=1\)。
+
+\ProseParagraphBreak
+
+式~\eqref{n2:eq:vmvt-critical}的常数允许依赖于 \(\varepsilon\)。例如，固定 \(A>0\) 后，\((\log(2X))^A\) 可由 \(C_{A,\varepsilon}X^\varepsilon\) 控制，对每个正的 \(\varepsilon\) 都成立，但它仍可以随 \(X\) 无界增长。因此不能在式~\eqref{n2:eq:vmvt-critical}中直接令 \(\varepsilon=0\)。章末最后一道选做题将说明，二次情形确实不能省去这点余量。
+
+\subsection{一次幂和的均值}
+\label{n2:subsec:2002:02}
+
+当 \(k=1\) 时，临界值是 \(s=1\)。展开 \(|F_1|^2\) 再积分，便得到 \(J_{1,1}(X)=M\)，其中 \(M=\lfloor X\rfloor\)。更一般地，整数 \(s\ge1\) 时，可以先指定等式 \(\sum_i x_i=\sum_i y_i\) 中的全部 \(x_i\) 与前 \(s-1\) 个 \(y_i\)。余下的 \(y_s\) 由等式确定，且还须落在原求和区间内，所以 \(J_{s,1}(X)\le M^{2s-1}\)。
+
+\subsection{高次幂和的临界矩估计}
+\label{n2:subsec:2002:03}
+
+\begin{theorem}\label{n2:thm:vmvt-critical}
+ 设 \(k\ge3\) 为整数，\(K=k(k+1)/2\)。对每个 \(\varepsilon>0\)，在 \(X\ge1\) 上有
+ \[
+ J_{K,k}(X)=\int_{[0,1)^k}|F_k(\boldsymbol\alpha;X)|^{2K}\,\mathrm d\boldsymbol\alpha
+             \ll_{k,\varepsilon} X^{K+\varepsilon}.
+ \]
+\end{theorem}
+
+Wooley 用嵌套有效同余法证明了这一临界估计\cite[作者稿式~(1.7)、推论~1.3]{Wooley-Nested-Efficient}。\footnote{特雷弗·伍利（Trevor D. Wooley，1964 年生），英国数学家。他用素数幂同余研究指数和与丢番图方程。}Bourgain、Demeter 和 Guth 则用矩曲线解耦解决了 \(k\ge4\) 的情形\cite[定理~1.1、第~4~节]{BDG-Main-Conjecture}。\footnote{让·布尔甘（Jean Bourgain，1954--2018）、奇普里安·德梅特尔（Ciprian Demeter）和拉里·古思（Larry Guth）合作发展了矩曲线的 Fourier 解耦方法。}他们的定理~1.1 陈述了整数 \(s\ge1,\ k\ge2,\ M\ge2\) 时的两项上界，代入 \(s=K\)，两项的幂次就相等。这里若 \(X\) 不是整数，只须令 \(M=\lfloor X\rfloor\)。若 \(M=1\)，指数和只有一项，积分恰为 \(1\)。\secref{n2:sec:2003}将分别说明怎样从两种方法各自所用的外部定理推出这一临界估计。
+
+\subsection{二次幂和的临界矩}
+\label{n2:subsec:2002:04}
+
+\begin{proposition}\label{n2:prop:vmvt-quadratic-critical}
+ 对实数 \(X\ge1\) 和每个 \(\varepsilon>0\)，有 \(J_{3,2}(X)\ll_\varepsilon X^{3+\varepsilon}\)。
+\end{proposition}
+\begin{proof}
+ 记 \(M=\lfloor X\rfloor\)。对整数 \(u,v\)，记 \(r(u,v)\) 为满足下列两式的有序三元组 \((x,y,z)\in\{1,\ldots,M\}^3\) 的个数：
+ \[
+ x+y+z=u,\qquad x^2+y^2+z^2=v .
+ \]
+ 每个三元组只属于一组 \(u,v\)，故 \(\sum_{u,v}r(u,v)=M^3\)。在每组中独立选取两个三元组，恰好得到均值所数的全部解，故 \(J_{3,2}(X)=\sum_{u,v}r(u,v)^2\)。由 \(\sum r(u,v)^2\le M^3\max_{u,v}r(u,v)\)，只须证明每个非空组都满足 \(r(u,v)\ll_\varepsilon X^\varepsilon\)。
+
+ 固定一组确实可取到的 \(u,v\)。写 \(a=x-z,\ b=y-z\)，则 \(3z=u-a-b\)。由 \(3v-u^2=(x-y)^2+(y-z)^2+(z-x)^2\)，有
+ \[
+ m\coloneqq\frac{3v-u^2}{2}=a^2-ab+b^2 .
+ \]
+ 给定 \(u,a,b\)，先取 \(z=(u-a-b)/3\)，再取 \(x=z+a,\ y=z+b\)。只有当 \(z\) 为整数，且 \(x,y,z\) 都在 \([1,M]\) 内时，才得到所求的三元组。每个整数对 \((a,b)\) 至多给出一组解。这个二次型等于 \((a-b/2)^2+3b^2/4\)，故 \(m=0\) 时只有 \(a=b=0\)，三元组至多一组。
+
+ 设 \(m>0\)。因为 \(|a|,|b|\le M-1\)，有 \(m\le3X^2\)。取 \(\omega=(-1+\sqrt{-3})/2\)，则 \(a^2-ab+b^2=(a+b\omega)(a+b\bar\omega)\)，所以只须数 Eisenstein 整数环 \(\mathbb Z[\omega]\) 中范数为 \(m\) 的元素。第一卷命题~8.1.4 已算出：当 \(m\) 能表示为这样的范数时，对应的有序整数对有
+ \[
+        6\prod_{\substack{p\mid m\\p\equiv1\bmod3}}\bigl(v_p(m)+1\bigr)
+        \ \le\ 6\tau(m).
+ \]
+ 这里 \(\tau(m)\) 表示正约数的个数。因子 \(6\) 来自六个单位；分裂素数的指数要分配给一对共轭素元，所以有 \(v_p(m)+1\) 种分配。其他素数处的指数由 \(m\) 决定。
+
+ 对每个固定的 \(\eta>0\)，都有 \(\tau(m)\ll_\eta m^\eta\)。事实上，当 \(p^\eta\ge2\) 时，\(e+1\le2^e\le p^{\eta e}\)；余下的素数只有有限个，对每个这样的 \(p\)，\(\sup_{e\ge0}(e+1)p^{-\eta e}\) 有限。将各素数的估计相乘即得所需的除数界。取 \(\eta=\varepsilon/2\)，便有 \(r(u,v)\ll_\varepsilon X^\varepsilon\)，连同 \(m=0\) 的情形也成立。最后对每个 \(r(u,v)^2\) 用一次此界，再求和，便得 \(J_{3,2}(X)\ll_\varepsilon X^\varepsilon M^3\)。
+\end{proof}
+
+\begin{example}\label{n2:exm:vmvt-quadratic-fibre}
+ 取 \(X=7,\ u=12,\ v=62\)，算得 \(m=(3\cdot62-12^2)/2=21\)。怎样找出有这两个幂和的三元组？取定 \(z\) 后，已知 \(x+y=12-z\) 及 \((x-y)^2=2(62-z^2)-(12-z)^2\)。从 \(z=7\) 往下试，取 \(7,6\) 时右端分别为 \(1,16\)，解得 \((2,3,7)\) 和 \((1,5,6)\)，这里取 \(x\le y\)。它们分别对应 \((a,b)=(-5,-4),(-5,-1)\)。每个三元组都有六个不同的排列，故至少有十二个有序三元组。另一方面，\(21=3\cdot7\)，范数表示数恰是 \(6(1+1)=12\)。每个整数对 \((a,b)\) 至多给出一个三元组，故不必再试较小的 \(z\)，已有 \(r(12,62)=12\)。
+\end{example}
+
+\subsection{Vinogradov 均值定理}
+\label{n2:subsec:2002:05}
+
+为了比较临界矩与其他各阶的积分，沿用式~\eqref{n2:eq:vmvt-moment}，允许其中的 \(s\) 取任意正实数。
+\[
+ J_{s,k}(X)=\int_{[0,1)^k}|F_k(\boldsymbol\alpha;X)|^{2s}
+          \,\mathrm d\boldsymbol\alpha .
+\]
+当 \(s\) 为正整数，这个积分仍数前面幂和方程组的有序解。一次和二次的临界值已有直接的估计，高次则用引用的临界矩定理。接下来用 Hölder 不等式或逐点界来改变积分中的幂次，得到\term[Vinogradovjunzhidingli]{Vinogradov 均值定理}[Vinogradov's mean value theorem]。
+
+\begin{theorem}[Vinogradov 均值定理]\label{n2:thm:vmvt-main}
+ 设 \(k\ge1\) 为整数，\(s>0\) 为实数，\(K=k(k+1)/2\)。对每个 \(\varepsilon>0\)，在 \(X\ge1\) 上有
+ \[
+ J_{s,k}(X)\ll_{s,k,\varepsilon}X^\varepsilon
+                  \bigl(X^s+X^{2s-K}\bigr).
+ \]
+\end{theorem}
+\begin{proof}
+ 当 \(s=K\) 时，\(k=1\) 的结论由直接计数得到，\(k=2\) 用\cref{n2:prop:vmvt-quadratic-critical}，\(k\ge3\) 用\cref{n2:thm:vmvt-critical}。以下固定 \(k\) 后只改变 \(s\)。
+
+ 若 \(0<s<K\)，将 \(|F_k|^{2s}\) 与常数函数 \(1\) 相乘，用指数 \(K/s\) 及其共轭指数 \(K/(K-s)\) 作 Hölder 估计。因为积分区域的测度为 \(1\)，得到
+ \[
+ J_{s,k}(X)\le J_{K,k}(X)^{s/K}
+       \ll_{s,k,\varepsilon} X^{s+\varepsilon s/K}.
+ \]
+ 因 \(s/K<1\)，所得幂次至多为 \(s+\varepsilon\)。若 \(s>K\)，则将被积函数拆成临界幂和余下的幂。由 \(|F_k|\le M\le X\)，有
+ \[
+ J_{s,k}(X)\le X^{2(s-K)}J_{K,k}(X)
+         \ll_{s,k,\varepsilon} X^{2s-K+\varepsilon}.
+ \]
+ 两种情形在 \(X^\varepsilon\) 之外所得的幂次分别为 \(s\) 和 \(2s-K\)，各自都是这两个数中的较大者，合并即得所述估计。
+\end{proof}
+
+例如 \(k=3\) 时，从十二次矩上界 \(J_{6,3}(X)\ll_\varepsilon X^{6+\varepsilon}\) 出发，十次矩满足 \(J_{5,3}(X)\le J_{6,3}(X)^{5/6}\ll_\varepsilon X^{5+\varepsilon}\)，而十四次矩满足 \(J_{7,3}(X)\le X^2J_{6,3}(X)\ll_\varepsilon X^{8+\varepsilon}\)。这里估计十次矩用的是 Hölder 不等式，估计十四次矩则是把多出的两个因子分别用 \(X\) 控制。\hyperref[n2:sec:2003]{下一节}回到临界矩本身，考察同时满足不同次数方程的整数解有哪些可以反复利用的约束。

@@ -1,0 +1,88 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2030 至 2033 行。
+
+\section{齐次方程组的 Birch 定理}
+\label{n2:sec:1806}
+
+前面能把幂和的指数和写成一维和的乘积，是因为 \(\sum_i x_i^k\) 的每一项只涉及一个变量。若方程含有 \(x_1x_2^{k-1}\) 这样的项，两个底数就一起进入相位，需要直接处理多变量指数和。若再从一个方程换成一组方程，每组频率就给出这些多项式的一个线性组合。对于非零的系数组合，哪些点仍可能使相位沿每个坐标方向的一阶变化都为零？这可以通过方程组的 Jacobian 矩阵来判断。
+
+\subsection{Birch 奇异集}
+\label{n2:subsec:1806:01}
+
+设 \(r,s\) 为正整数。取 \(r\) 个整系数齐次多项式 \(F_1,\ldots,F_r\)，次数同为 \(k\ge2\)，变量为 \(\mathbf x=(x_1,\ldots,x_s)\)。记 \(\mathbf F=(F_1,\ldots,F_r)\)。对固定的有界盒子 \(\mathcal B\subseteq\mathbb R^s\) 和实数 \(P>0\)，在 \(P\mathcal B\) 内计数整数公共零点，用 \(r\) 次正交关系得到
+\[
+ \#\{\mathbf x\in P\mathcal B\cap\mathbb Z^s:\mathbf F(\mathbf x)=0\}
+ =
+ \int_{[0,1]^r}\sum_{\mathbf x\in P\mathcal B\cap\mathbb Z^s}
+      e\!\left(\sum_{i=1}^r\alpha_i F_i(\mathbf x)\right)
+                 \,\mathrm d\boldsymbol\alpha .
+\]
+这里的 \(P\) 仅放大盒子，右端的水平值固定为零。齐次性使每个 \(F_i(P\mathbf u)\) 带有因子 \(P^k\)；对 \(r\) 个频率分别作主弧缩放，体积的候选量级从 \(P^s\) 降到 \(P^{s-rk}\)。
+
+\ProseParagraphBreak
+
+写 \(D\mathbf F(\mathbf x)=(\partial F_i/\partial x_j)_{i,j}\)。对任一域 \(K\) 上的点 \(\mathbf x\)，该矩阵的秩小于 \(r\)，当且仅当存在非零向量 \(\boldsymbol\lambda\in K^r\) 使
+\[
+       \nabla\!\left(\sum_{i=1}^r\lambda_i F_i\right)(\mathbf x)=0 .
+\]
+等式中的梯度就是 \(\boldsymbol\lambda^{\mathsf T}D\mathbf F(\mathbf x)\)。在圆法的积分中，频率 \(\boldsymbol\alpha\) 取遍 \([0,1]^r\)，相位 \(\sum_i\alpha_iF_i\) 是这些形式的实线性组合。为了描述可能出现的退化，考察整个复仿射空间中的点 \(\mathbf x\)。若存在系数不全为零的复线性组合，其梯度在 \(\mathbf x\) 处为零，就把该点纳入\term[Birchqiyiji]{Birch 奇异集}[Birch singular locus]%
+\footnote{布赖恩·约翰·伯奇（Bryan John Birch，1931 年生），英国数学家，以圆法研究多元齐次方程组的有理点，也研究椭圆曲线的算术。}
+\[
+       V^*=\{\mathbf x\in\mathbb A^s_{\mathbb C}:
+                             \operatorname{rank}D\mathbf F(\mathbf x)<r\}.
+\]
+一个点属于 \(V^*\)，恰好是说 Jacobian 矩阵的所有 \(r\) 阶子式在该点同时为零。在复数域上，若只有一个方程，Euler 齐次恒等式 \(\sum_jx_j\partial_jF=kF\) 表明，在梯度为零的点有 \(kF=0\)，因而 \(F=0\)。多个方程时，若 \(\boldsymbol\lambda^{\mathsf T}D\mathbf F=0\)，则同一恒等式只保证 \(\sum_i\lambda_i F_i=0\)。下面的方程组可以直接看出这两种条件相差在哪里。
+
+\begin{example}\label{n2:exm:birch-split-system}
+ 取正整数 \(a\)，在 \(4a\) 个变量上取两个二次型
+ \[
+ F_1=\sum_{j=1}^a x_jy_j,\qquad F_2=\sum_{j=1}^a u_jv_j .
+ \]
+ Jacobian 的两行分别在前后两组坐标上取值 \((\mathbf y,\mathbf x)\) 与 \((\mathbf v,\mathbf u)\)，支撑互不相交。因此秩下降当且仅当有一整组坐标为零，\(V^*\) 是两个 \(2a\) 维坐标子空间的并。例如取 \(\mathbf x=\mathbf y=0,\ u_1=v_1=1\)，其余坐标为零；这个点属于 \(V^*\)，却有 \(F_2=1\)。在公共零集内，若第一组坐标为零，第二组还须满足 \(F_2=0\)。当某个 \(u_j\ne0\) 时，解出 \(v_j\) 后有 \(2a-1\) 个自由坐标。当 \(\mathbf u=0\) 时，只有 \(a\) 个自由坐标。第二组坐标为零时同理，故公共零集中秩下降的部分维数只有 \(2a-1\)。
+\end{example}
+
+\subsection{Birch 定理的零纤维形式}
+\label{n2:subsec:1806:02}
+
+对多个同次齐次形式的公共零点，使用\term[Birchdingli]{Birch 定理}[Birch's theorem]。这里只引右端为零的情形。\cite[第~259--260~页，第~7~节引理~7.1、定理~1 和定理~2]{Birch-Forms}中的定理~1 给出盒中整数点的渐近式。引理~7.1 及定理~2 的证明说明固定零右端时怎样得到密度的正性。Rydin Myerson 用射影秩降集表述同一维数条件，该集合的维数为 \(\dim V^*-1\)（空集的维数记为 \(-1\)）。局部密度的两种极限也见该文\cite[定理~1.1、式~(2.25)、式~(2.35)]{RydinMyerson-QuadraticForms}。对照实密度时，在该文的放大盒子中令 \(\mathbf t=P\mathbf u\)，取 \(\eta=1/(2P^k)\)，即可得到下面的薄层体积公式。
+
+\ProseParagraphBreak
+
+沿用\hyperref[n2:subsec:1806:01]{上一小节}的 \(\mathbf F\) 和 \(\mathcal B\)。设 \(M_p(\ell)\) 为 \(\mathbf F(\mathbf x)\equiv0\bmod p^\ell\) 的有序剩余类解数。若把零右端换成任意 \(r\) 元剩余类向量，共有 \(p^{\ell r}\) 个右端。每个 \(\mathbf x\) 恰给出其中一个，故平均解数为 \(p^{\ell s}/p^{\ell r}\)。用这个平均数归一化零右端的解数，定义素数 \(p\) 处的密度（若极限存在）
+ \[
+     \sigma_p=\lim_{\ell\to\infty}p^{-\ell(s-r)}\,M_p(\ell).
+ \]
+实密度仍用薄层体积来定义。这次各方程的右端各放宽到一个长度为 \(2\eta\) 的区间，因此把薄层体积除以 \((2\eta)^r\) 后取极限：
+ \[
+     \sigma_\infty(\mathcal B)
+       =\lim_{\eta\downarrow0}
+        \frac{\operatorname{vol}
+          \{\mathbf u\in\mathcal B:\,|F_i(\mathbf u)|\le\eta\ (1\le i\le r)\}}
+             {(2\eta)^r}.
+ \]
+
+\begin{theorem}[Birch]\label{n2:thm:birch-homogeneous}
+ 设 \(F_1,\ldots,F_r\in\mathbb Z[x_1,\ldots,x_s]\) 为同一次数 \(k\ge2\) 的齐次形式，令 \(V^*\) 为其 Jacobian 矩阵在整个复仿射空间中秩小于 \(r\) 的点集。设
+ \begin{equation}\label{n2:eq:birch-rank-condition}
+      s-\dim V^* > r(r+1)(k-1)2^{k-1}.
+ \end{equation}
+ 设 \(\mathcal B\subseteq[-1,1]^s\) 是固定的坐标盒，边长均为正且不超过 \(1\)，取各边左开右闭。则上述各密度极限存在，素数处的因子乘积绝对收敛，且存在 \(\delta>0\)，使当 \(P\to\infty\) 时有
+ \[
+ \#\{\mathbf x\in P\mathcal B\cap\mathbb Z^s:\mathbf F(\mathbf x)=0\}
+   =\sigma_\infty(\mathcal B)\!\prod_p\sigma_p\,P^{s-rk}
+                    +O_{\mathbf F,\mathcal B}(P^{s-rk-\delta}).
+ \]
+ 若在 \(\mathcal B\) 的内部以及每个 \(\mathbb Q_p\) 上都能找到公共零点，且这些零点处的 Jacobian 矩阵具有满行秩 \(r\)，则主项系数严格为正。
+\end{theorem}
+
+在盒子内部的非奇异零点附近，可以选出 \(r\) 个坐标，使它们对应的 \(r\) 阶 Jacobian 子式非零。用 \(F_1,\ldots,F_r\) 替换这 \(r\) 个坐标，保留其余坐标。新坐标中的薄层含有一个正体积的 \((s-r)\) 维小盒与 \([-\eta,\eta]^r\) 的直积，按\secref{n2:sec:1803}的换元办法，除以 \((2\eta)^r\) 后仍有正下界。
+
+\ProseParagraphBreak
+
+对于 \(\mathbb Q_p\) 上的非奇异点，将全部坐标同乘 \(p^d\)，取足够大的整数 \(d\)，就可使它们都属于 \(\mathbb Z_p\)。方程是齐次的，缩放后仍是公共零点。各个偏导数也同乘 \(p^{(k-1)d}\)，所以 Jacobian 矩阵在 \(\mathbb Q_p\) 上的秩保持不变。这时即便非零子式有正赋值，约化模 \(p\) 后变为零，仍满足定理关于 \(\mathbb Q_p\) 上满行秩的条件。
+
+\begin{example}\label{n2:exm:birch-quadratic-count}
+ 对\cref{n2:exm:birch-split-system}取 \(a=7\)。此时 \(s=28,\ r=k=2,\ \dim V^*=14\)，式~\eqref{n2:eq:birch-rank-condition}要求的严格不等式为 \(14>12\)。取 \(x_1=u_1=1/2\)，其余坐标为零，得到一个实公共零点。关于 \(y_1,v_1\) 的 Jacobian 子式值为 \(1/4\)。取以此点为中心、各边长 \(1/2\) 且左开右闭的盒子 \(\mathcal B\)，这个零点便落在盒子内部，满足定理在实数处的条件。将该点各坐标乘以 \(2\) 所得的整数点仍是公共零点，且同一子式等于 \(1\)，可同时用于每个素数。于是 \(P\mathcal B\) 中的整数解数为 \(C_{\mathcal B}P^{24}+O(P^{24-\delta})\)，其中 \(C_{\mathcal B}>0\)。
+ 
+ 若取 \(a=6\)，则 \(s-\dim V^*=12\)，恰好等于定理中要求严格超过的 \(12\)。若只在公共零集内求秩降部分的维数，便会误算出 \(24-11=13\)。该方程组有别的计数方法，但上面引用的定理须用严格不等式，不能据此推出此例的误差界。
+\end{example}

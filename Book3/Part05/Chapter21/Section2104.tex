@@ -1,0 +1,149 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：### 21.4 显式类域
+
+\section{显式类域}
+\label{n3:sec:2104}
+
+复乘环为最大序 \(\mathcal O_K\) 时，曲线的 \(j\) 值在 \(K\) 上生成 Hilbert 类域。若要生成模 \(\mathfrak m\) 的射线类域，还须区分那些在普通理想类群中都平凡、却不能选取模 \(\mathfrak m\) 余一的生成元的主理想。主理想作用在曲线上时可把曲线认回原来的同构类，但在这个识别下，所标记的挠点可能改变。下面用一个在曲线同构下不变的函数值记录这个点。
+
+\subsection{Hilbert 类域}
+\label{n3:subsec:2104:01}
+
+在\cref{n3:thm:cm-ring-reciprocity}中取 \(f=1\)，理想类群成为 \(\operatorname{Cl}(\mathcal O_K)\)。第一卷定理--定义~19.7.1 将它与 \(K\) 的 Hilbert 类域 \(H\) 对应起来。这是 \(K\) 的最大处处不分歧交换扩张。于是对任一非零分式 \(\mathcal O_K\)-理想 \(I\)，都有
+\[
+               H=K(j(\mathbb C/I)),\qquad [H:K]=h_K .
+\]
+\(H_{d_K}(X)\) 的各根都在 \(H\) 中，所以它在这个域中完全分裂。理想类群传递地作用在各根上，所以它在 \(K\) 上不可约，是该最大序的任一个奇异模值的最小多项式。
+
+\begin{example}\label{n3:exm:cm-hilbert-minus-fifteen}
+ 取 \(K=\mathbb Q(\sqrt{-15})\)。\cref{n3:ex:cm-discriminant-minus-fifteen}所得二次多项式的判别式是 \(5\cdot85995^2\)。故在有理数域上添加一个根得到 \(\mathbb Q(\sqrt5)\)，在 \(K\) 上添加同一个根则得到 Hilbert 类域
+ \[
+             H=K(\sqrt5)=\mathbb Q(\sqrt5,\sqrt{-3}).
+ \]
+ 因为 \(\sqrt{-15}/\sqrt5=\sqrt{-3}\)，右端两个写法相等。这个复合域对 \(K\) 的次数为二；\(\mathbb Q(\sqrt5)\) 本身并不包含给定的虚二次域。
+\end{example}
+
+\subsection{环类数公式}
+\label{n3:subsec:2104:02}
+
+换用序 \(\mathcal O_f=\mathbb Z+f\mathcal O_K\) 后，记其环类域为 \(H_f\)，类数为 \(h_f\)。设 \(f>1\)，并写 \(A=(\mathcal O_K/f\mathcal O_K)^\times\)、\(B=(\mathbb Z/f\mathbb Z)^\times\)，将 \(B\) 看作 \(A\) 的子群。由\hyperref[n3:sec:2103]{上一节}对主理想的判别，有正合列
+\[
+  \mathcal O_K^\times\longrightarrow A/B
+       \longrightarrow\operatorname{Pic}(\mathcal O_f)
+       \longrightarrow\operatorname{Cl}(\mathcal O_K)\longrightarrow1 .
+\]
+具体说，若 \(\bar u\in A\)，取它的一个整提升 \(u\)，将主理想 \(u\mathcal O_K\) 收缩到 \(\mathcal O_f\)。更换提升时，新旧两者的比模 \(f\mathcal O_K\) 同余于一。将 \(\bar u\) 乘以 \(B\) 中的元素，则新旧提升之比的剩余类仍在 \(B\) 中。由上一节的判别，两种改动都不改变所得的环类。这个环类平凡，当且仅当可给 \(u\) 乘一个 \(\mathcal O_K\) 的单位，使所得元素的剩余类落入 \(B\)。而 \(\mathcal O_K^\times\to A/B\) 的核是 \(\mathcal O_f^\times\)，因为剩余类在 \(B\) 中的单位及其逆都属于 \(\mathcal O_f\)。
+
+\ProseParagraphBreak
+
+若一个环类扩张到 \(\mathcal O_K\) 后平凡，取它的一个与 \(f\) 互素的整理想代表。将这个代表扩张到 \(\mathcal O_K\)，所得主理想的生成元便给出所求的 \(\bar u\)。最后，每个普通理想类都有与 \(f\) 互素的理想代表，故 \(\operatorname{Pic}(\mathcal O_f)\to\operatorname{Cl}(\mathcal O_K)\) 满射。
+
+\ProseParagraphBreak
+
+对 \(p^e\parallel f\)，从模 \(p^e\) 约化到模 \(p\)，单位群的核在二次环中有 \(p^{2(e-1)}\) 个元素，在有理整数环中有 \(p^{e-1}\) 个。若 \(p\) 在 \(K\) 中分裂、惰性或分歧，模 \(p\) 的二次环分别是两个 \(\mathbb F_p\) 的积、\(\mathbb F_{p^2}\) 或 \(\mathbb F_p[\epsilon]/(\epsilon^2)\)，单位数除以 \(p-1\) 后分别为 \(p-1,p+1,p\)。用 \(\chi_K(p)=1,-1,0\) 依次表示这三种情形。由中国剩余定理逐项相乘，再取正合列各群的阶，就得到
+\begin{equation}\label{n3:eq:cm-ring-class-number}
+            h_f=\frac{h_K f}{[\mathcal O_K^\times:\mathcal O_f^\times]}
+                         \prod_{p\mid f}\left(1-\frac{\chi_K(p)}p\right).
+\end{equation}
+若 \(f\mid g\)，将模 \(g\) 的同余式约化到模 \(f\)，与 \(g\) 互素的整数仍与 \(f\) 互素。因此从模 \(g\mathcal O_K\) 到模 \(f\mathcal O_K\) 的射线类群满射也给出相应环类群的满射。由 Artin 映射的相容性，\(H_f\subseteq H_g\)。序 \(\mathcal O_f\) 的导子理想是 \(f\mathcal O_K\)，扩张 \(H_f/K\) 的导子则可能是它的真因子。例如在 \(\mathbb Q(i)\) 中，二分歧，\(h_K=1\)，而从 \(\mathbb Z[i]\) 换成 \(\mathbb Z[2i]\) 后单位群的指数为二，故 \(h_2=1\)，\(H_2=K\)。
+
+\subsection{Weber 函数}
+\label{n3:subsec:2104:03}
+
+以下回到最大序 \(R=\mathcal O_K\)。给定 \(E=\mathbb C/I\) 和非零真整理想 \(\mathfrak m\subset R\)，有 \(E[\mathfrak m]=\mathfrak m^{-1}I/I\)。这个模在 \(R/\mathfrak m\) 上自由，秩为一：在 \(\mathfrak m\) 的每个素因子处为两个可逆理想选局部生成元，局部商便是 \(R_{\mathfrak p}/\mathfrak m R_{\mathfrak p}\)，再用中国剩余定理拼合。选一个生成元 \(P\)，则 \(\alpha P=0\) 当且仅当 \(\alpha\in\mathfrak m\)。希望用一个数记录 \(P\)，这个数就应在曲线的自同构下保持不变。例如 \(P\) 和 \(-P\) 由自同构对应，但在短 Weierstrass 方程上，纵坐标一般会变号。
+
+\ProseParagraphBreak
+
+在商曲线 \(E/R^\times\simeq\mathbb P^1\) 上选一个将原点的像送到 \(\infty\) 的坐标，沿商映射拉回到 \(E\)，所得函数称为\term[Weberhanshu]{Weber 函数}[Weber function]\nobreak\footnote{韦伯（Heinrich Weber，1842--1913）研究了椭圆函数和代数数论。}。以下固定一种与模型变换相容的坐标。在短 Weierstrass 方程 \(y^2=x^3+Ax+B\) 上置 \(\Delta=-16(4A^3+27B^2)\)，取
+\[
+ w_E(P)=
+ \begin{cases}
+    ABx(P)/\Delta,& AB\ne0,\\
+    x(P)^2/A,& B=0,\\
+    x(P)^3/B,& A=0 .
+ \end{cases}
+\]
+三个函数在无穷远点都取值 \(\infty\)。在特征异于二和三的域上，两个短 Weierstrass 方程之间保持原点的同构满足
+\[
+         (x,A,B,\Delta)\longmapsto (u^2x,u^4A,u^6B,u^{12}\Delta).
+\]
+代入上面三式，分子和分母中的 \(u\) 次幂都恰好相消。一般曲线上 \(\pm P\) 恰有同一个 \(x\) 坐标。在 \(j=1728\) 的曲线上额外单位使 \(x\) 变号，在 \(j=0\) 的曲线上则使 \(x\) 乘以三次单位根。故同一曲线上的两点取相同的 \(w_E\) 值，当且仅当它们在同一个单位轨道内。这也是两个特殊 \(j\) 值处分别取平方和立方的原因。三式给出的映射次数分别为 \(2,4,6\)，各等于相应的单位群阶，故确实给出了商曲线的坐标。
+
+\ProseParagraphBreak
+
+在经典写法中，\(x=\wp\)，\(y=\wp'/2\)，故 \(g_2=-4A\)，\(g_3=-4B\)，\(g_2^3-27g_3^2=\Delta\)。代入\cite[式~(6.14) 及第~7~节式~(7.1) 后]{Cohen-Stevenhagen-CFT}的公式，所得函数依次是上述三式的 \(16,-1/4,1/108\) 倍。这些非零有理因子不改变生成的域。该文定理~6.15 对整数模数 \(m\) 使用全部非零 \(m\) 挠点。下面直接证明，对一般理想模数，只须取一个模生成元。
+
+\subsection{射线类域的生成元}
+\label{n3:subsec:2104:04}
+
+\begin{theorem}[复乘第二主定理]\label{n3:thm:cm-weber-ray}
+ 设 \(K\subset\mathbb C\) 是虚二次域，\(R=\mathcal O_K\)，\(I\) 是非零分式 \(R\)-理想，\(E=\mathbb C/I\)。给定 \(R\) 的非零真整理想 \(\mathfrak m\)，令 \(P\) 为 \(E[\mathfrak m]\) 的一个 \(R/\mathfrak m\)-生成元。则 \(K\) 的模 \(\mathfrak m\) 射线类域为
+ \[
+                     K_{\mathfrak m}=K(j(E),w_E(P)).
+ \]
+\end{theorem}
+\begin{proof}
+ 在所有复乘格的理想类中取带点对 \((E,P)\)，按同构辨认。数对 \((j(E),w_E(P))\) 恰好区分这些同构类，因为 \(j\) 先辨认曲线，而 \(w_E\) 在每条曲线上区分单位轨道。这些数都是代数数：可在 \(\overline{\mathbb Q}\) 上取给定 \(j\) 的方程，挠点的坐标也在 \(\overline{\mathbb Q}\) 中。取 \(\sigma\in\operatorname{Gal}(\overline{\mathbb Q}/K)\)。它把 \([\alpha]\) 送到 \(\sigma E\) 的一个自同态，后者在原点处的微分仍是乘 \(\sigma\alpha=\alpha\)。在特征零中，原点处的微分决定自同态：两个自同态之差若非零，就是可分同源，在原点处的微分也非零。因此 \(\sigma([\alpha])\) 就是 \(\sigma E\) 上的 \([\alpha]\)。于是 \(\alpha P=0\) 等价于 \(\alpha(\sigma P)=0\)，所取的 Galois 自同构保留这批数对。
+
+ 与 \(\mathfrak m\) 互素的整理想 \(\mathfrak a\) 作用时，沿理想同源 \(E\to\mathbb C/\mathfrak a^{-1}I\) 把 \(P\) 送到像点。此同源在 \(\mathfrak m\)-挠群上是同构，这可以在每个 \(\mathfrak p\mid\mathfrak m\) 处由 \(\mathfrak a R_{\mathfrak p}=R_{\mathfrak p}\) 看出。若 \(\mathfrak a=(\alpha)\)，用乘 \(\alpha\) 将目标曲线认回 \(E\)，则像点是 \(\alpha P\)。因此主理想固定这个带点同构类，当且仅当有单位 \(u\in R^\times\) 使 \(\alpha P=uP\)，即 \(\alpha/u\equiv1\bmod\mathfrak m\)。非主理想连曲线的理想类都不能固定。
+
+ 现在验证这给出射线类群的作用。先看整理想的乘法。连续两次取商把格 \(I\) 换为 \(\mathfrak b^{-1}\mathfrak a^{-1}I\)，标记点也沿复合映射取像，故满足作用律。对与 \(\mathfrak m\) 互素的分式理想，由中国剩余定理可在其分母理想中取非零元 \(d\equiv1\bmod\mathfrak m\)。乘以 \(d\) 就得到同一射线类中的整理想。若两个都与 \(\mathfrak m\) 互素的整理想代表满足 \(\mathfrak a=(\alpha)\mathfrak b\)，其中 \(\alpha\equiv1\bmod\mathfrak m\)，同样可取 \(d\equiv1\bmod\mathfrak m\) 清去 \(\alpha\) 的分母。由于 \((d)\mathfrak a=(d\alpha)\mathfrak b\)，而 \((d)\) 和 \((d\alpha)\) 都作用平凡，两个代表给出同一映射。
+
+ 这个作用是传递的。先用与 \(\mathfrak m\) 互素的理想把出发曲线送到指定的理想类，再在目标曲线上匹配两个生成元。这两个生成元相差一个 \((R/\mathfrak m)^\times\) 中的因子。将它提升为 \(R\) 中与 \(\mathfrak m\) 互素的元素，再沿相应的主理想同源作一次变换即可。刚才求出的稳定子表明射线类群作用还是自由的。
+
+ 最后比较 Galois 作用。沿用\secref{n3:sec:2103}的做法，取一个有限 Galois 扩张 \(L/K\)，使它包含 \(K_{\mathfrak m}\)，并使所有代表曲线、标记点及生成各同态群的一组映射都在 \(L\) 上有定义。删去这些模型的坏约化位置、非零系数或判别式的零点和极点、挠点坐标的极点，以及两组不同的数对约化后可能重合的位置。再删去 \(L/K\) 的分歧位置及 \(6|d_K|\mathrm N\mathfrak m\) 的素因子，所删的仍只有有限多个。
+
+ 取余下绝对次数为一的素理想 \(\mathfrak p\)，它下方的有理素数 \(p\) 在 \(K\) 中分裂。在 \(L\) 中选 \(\mathfrak P\mid\mathfrak p\)，令 \(\sigma_{\mathfrak P}\) 为 \(L/K\) 在 \(\mathfrak P\) 处的算术 Frobenius，作用后的数对逐坐标模 \(\mathfrak P\) 化为原坐标的 \(p\) 次幂。由\cref{n3:lem:cm-prime-frobenius}，\(\mathfrak p\) 给出的理想同源约化为相对 Frobenius 后接同构。它先把选定挠点的坐标取 \(p\) 次幂，再经同一同构搬到商曲线上。由于 \(j,w_E\) 在同构下不变，目标数对也约化为原数对逐坐标取 \(p\) 次幂。不同数对在这里约化后仍然不同，故 \(\sigma_{\mathfrak P}\) 作用所得的数对恰是理想同源给出的数对。
+
+ 第一卷定理~21.2.4 保证 \(\operatorname{Gal}(L/K)\) 的每个共轭类都由这样的素理想检出：删去的次数大于一的素理想在 \(K\) 中密度为零。限制到 \(K_{\mathfrak m}\) 后，Frobenius 正是第一卷推论~19.5.2 的 Artin 同构对射线类 \([\mathfrak p]\) 的取值。给定群元素，可把一个上方素理想换为其共轭，使 Frobenius 正好等于该元素。因此整个 Galois 作用都等于先限制到 \(K_{\mathfrak m}\)，再按射线类作用。一个数对的稳定子正是 \(\operatorname{Gal}(L/K_{\mathfrak m})\)；取不动域便得到所求等式。
+\end{proof}
+
+如果所标的非零挠点具有较大的零化理想 \(\mathfrak d\supsetneq\mathfrak m\)，同一证明给出
+\[
+         K(j(E),w_E(P))=K_{\mathfrak d} .
+\]
+在秩一模 \(E[\mathfrak d]\) 中，零化理想正好为 \(\mathfrak d\) 的元素必生成此模。两个模数不同而射线类域相等也可能发生，实际扩张次数须用相应射线类群计算。
+
+\subsection{素理想的分裂判据}
+\label{n3:subsec:2104:05}
+
+素理想 \(\mathfrak p\nmid f\) 在 \(H_f/K\) 中不分歧。它在该扩张中完全分裂等价于其收缩理想类平凡。若在多项式 \(H_{f^2d_K}\) 模 \(\mathfrak p\) 的约化上读这一结论，还须各根约化后互异。此时 Frobenius 在根上的循环长度等于不可约因子的次数。由于作用是类群的平移，所有循环长度都等于 \([\mathfrak p\cap\mathcal O_f]\) 的阶。
+
+\pagebreak[3]
+\begin{example}\label{n3:exm:cm-gaussian-ray-three}
+ 取 \(K=\mathbb Q(i)\)、\(E:y^2=x^3-x\)。此曲线的正方形格有 \(\mathbb Z[i]\) 的复乘。三在 \(K\) 中惰性，故模三射线类群是 \(\mathbb F_9^\times/\{\pm1,\pm i\}\)，阶为二；再模去 \((\mathbb Z/3\mathbb Z)^\times\) 的像不会缩小它，因为 \(\mathbb F_3^\times=\{\pm1\}\)。所以导子三的环类域与模 \((3)\) 的射线类域相同。
+
+ 每个非零三阶点都生成一维 \(\mathbb F_9\) 空间 \(E[3]\)。设其横坐标为 \(x\)。因 \(2P=-P\)，倍点公式给出 \((3x^2-1)^2=12x(x^3-x)\)。移项后得 \(3x^4-6x^2-1=0\)，而本曲线的 Weber 函数为 \(w=-x^2\)，所以 \(3w^2+6w-1=0\)。由上一定理，域为 \(K(\sqrt3)\)。它的扩张导子恰为 \((3)\)：该模数是素理想，若导子为单位理想，扩张便包含于 \(K\) 的 Hilbert 类域 \(K\)，与次数二矛盾。
+
+ 可以在两个同样分裂于 \(K\) 的有理素数处检验。十三的一个素因子由 \(2+3i\) 生成，它模三同余于 \(2\)，所以该素理想在环类域中完全分裂。五的素因子 \(2+i\) 模三乘以 \(\pm1,\pm i\) 后两个坐标仍均非零，故其环类非平凡。直接约化生成方程也给出同一结果：三在 \(\mathbb F_{13}\) 中是平方，因为 \(4^2\equiv3\)，而在 \(\mathbb F_5\) 中不是平方。
+\end{example}
+
+\subsection{高维复乘}
+\label{n3:subsec:2104:06}
+
+在本章的椭圆曲线上，虚二次域通过选定的嵌入 \(\alpha\mapsto\alpha\) 作用在原点处的复切线上。高维时，切空间可以同时出现几个不同的嵌入。
+
+\ProseParagraphBreak
+
+设 \(A/\mathbb C\) 是维数为 \(g\) 的单 Abel 簇，即它没有非零的真 Abel 子簇。再设 \(\operatorname{End}^0(A)\) 是次数 \(2g\) 的 CM 域 \(M\)，即全实域的全虚二次扩张。由于 \(H_1(A(\mathbb C),\mathbb Q)\) 的有理维数是 \(2g\)，它作为 \(M\)-向量空间的维数为一。将格 \(H_1(A(\mathbb C),\mathbb Z)\) 张成的实向量空间再复化，一方面每个嵌入各出现一次，另一方面这个空间是复切空间与其共轭的直和。因此在每对共轭嵌入中恰有一个出现在复切空间里。由这些嵌入组成的集合 \(\Phi\) 称为\term[fuchengxing]{复乘型}[CM type]。在 \(M\) 的正规闭包的 Galois 群中，取通过作用在各嵌入的值上而保持集合 \(\Phi\) 的元素。这些元素组成一个子群，其不动域称为该型的\term[fansheyu]{反射域}[reflex field]。
+
+\ProseParagraphBreak
+
+例如若 \(M/\mathbb Q\) 是循环四次 CM 扩张，Galois 群由 \(s\) 生成，复共轭为 \(s^2\)。可取型 \(\{1,s\}\)，其稳定子平凡，因而反射域为 \(M\)。在这个例子里，\term[fanshefanshu]{反射范数}[reflex norm]取两个嵌入的逆作用，再将结果相乘，故
+\[
+      N_\Phi(x)=x\,s^{-1}(x),\qquad
+      N_\Phi(\mathfrak b)=\mathfrak b\,s^{-1}(\mathfrak b).
+\]
+一般的反射范数将反射域 \(M^*\) 的理想送到 \(M\) 的理想。上面的计算可参看\cite[第~3~页式~(4)]{Milne2007FundamentalCM}。
+
+\ProseParagraphBreak
+
+设 \(\sigma\) 是 \(\mathbb C\) 的一个域自同构，逐点固定 \(M^*\)。高维复乘主定理描述 \(\sigma\) 如何作用于 \(A\) 和它的挠点。设 \(\operatorname{End}(A)=\mathcal O_M\)，固定正整数 \(m\)。可选一条理想同源 \(A\to\sigma A\)，它在 \(A[m]\) 上与 \(\sigma\) 的作用一致。这里，一个非零整理想给出的理想同源，其核仍由同时被理想中各元素消去的挠点组成，见\cite[命题~1.30 和推论~1.31]{Milne2007FundamentalCM}。为求相应理想在模 \(m\mathcal O_M\) 的射线类群中的类，先在 \(M^*\) 上取充分可除的模数，再选理想 \(\mathfrak b\)，使其 Artin 像在相应射线类域上等于 \(\sigma\) 的限制。所求的类便是 \([N_\Phi(\mathfrak b)]\)，见\cite[定理~3.2]{Milne2007FundamentalCM}。
+
+\ProseParagraphBreak
+
+上述理想公式用算术 Frobenius。同一文献的定理~3.10 用有限 idèle 和拟同源表述互反律，这里说的拟同源允许把同源乘以非零有理数。该定理所用的互反映射在未分歧扩张上把统一化元送到算术 Frobenius 的逆，见\cite[第~18~页脚注~11 和第~21~页]{Milne2007FundamentalCM}。因此，若按本书的互反映射用有限 idèle \(u\) 表示 \(\sigma\) 在 \(M^*\) 的最大交换扩张上的限制，代入该文定理~3.10 的应是 \(u^{-1}\)。这里取逆是为了换算互反映射的约定。椭圆曲线公式中 \(\mathfrak a^{-1}I\) 的逆号则来自商格。
+
+\ProseParagraphBreak
+
+对一般数域寻找像单位根或椭圆函数特殊值那样的生成元，是 Hilbert 第十二问题。本章的显式构造利用了虚二次域的理想类对复乘格的作用。

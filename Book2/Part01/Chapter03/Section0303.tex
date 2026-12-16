@@ -1,0 +1,154 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：### 3.3 二次特征和的 Stepanov 方法
+% 编写要求：给出所选特征和估计的证明。
+% 纲要位置：数论计划纲要.md，第 1410 行。
+
+\section{二次特征和的 Stepanov 方法}
+\label{n2:sec:0303}
+
+给定一个模奇素数 \(p\) 的多项式 \(f\)，对每个 \(x\in\mathbb F_p\) 看 \(f(x)\) 是非零平方、非平方还是零。前两类的个数能相差多少？逐个计算二次特征，固然能得到某个 \(p\) 下的答案；若要对许多不同的 \(p\) 给出统一的上界，还需要利用多项式本身的性质。
+
+\ProseParagraphBreak
+
+把 \(f(x)\) 当作平方方程 \(y^2=f(x)\) 的右端。若它是非零平方，同一横坐标上就有两个点。若为非平方，则没有点。若它为零，则恰有一个点。因此将曲线 \(Y^2=f(X)\) 的点数减去 \(p\)，便得到前两类个数的差。为了限制点数，下面在曲线上构造一个非零函数，使纵坐标非零的每个 \(\mathbb F_p\)-点都成为它的高重零点，再用多项式的次数限制零点总重数。纵坐标为零的点只须另数 \(f\) 的根。这个办法称为\term[Stepanovfangfa]{Stepanov 方法}[Stepanov's method]\footnote{谢尔盖·亚历山德罗维奇·斯捷潘诺夫（Sergei Aleksandrovich Stepanov，1941 年生），以辅助多项式方法研究有限域上曲线的有理点数及特征和。}。三次曲线情形的辅助函数与零点计数见\cite[命题~4.4、4.5 及引理~4.6、4.7，第~20--25~页]{Tao-Polynomial-Method}。
+
+\ProseParagraphBreak
+
+若一个非零多项式在底域上没有重复的不可约因子，就称它为\term[wupingfangduoxiangshi]{无平方多项式}[squarefree polynomial]。下面先估计奇数次无平方多项式的二次特征和。对带平方因子的多项式，先去掉平方因子。若余下的多项式次数为奇数，就能用这个估计，再单独检查所去因子的零点。
+
+% 纲要位置：数论计划纲要.md，第 1412 行。
+\subsection{乘法特征和对应的曲线模型}
+\label{n2:subsec:0303:01}
+
+设 \(p\) 为奇素数，\(\chi\) 为 \(\mathbb F_p\) 上的二次特征，约定 \(\chi(0)=0\)。对 \(u\in\mathbb F_p\)，方程 \(y^2=u\) 的根数是 \(1+\chi(u)\)，在 \(u=0\) 时也成立。因此若 \(N(f)\) 表示仿射曲线 \(Y^2=f(X)\) 的 \(\mathbb F_p\)-点数，便有
+\begin{equation}\label{n2:eq:stepanov-count}
+	N(f)=p+S(f),\qquad S(f)=\sum_{x\in\mathbb F_p}\chi(f(x)).
+\end{equation}
+取非平方数 \(\nu\in\mathbb F_p^\times\)。因为 \(\chi(\nu)=-1\)，把 \(f\) 换成 \(\nu f\) 后，每一项 \(\chi(f(x))\) 都变号，所以 \(N(\nu f)=p-S(f)\)。若两条曲线的点数都不超过 \(p+B\)，则 \(S(f)\le B\) 且 \(-S(f)\le B\)，也就是 \(|S(f)|\le B\)。
+
+\begin{example}\label{n2:exm:stepanov-seven}
+	取 \(\mathbb F_7\) 上的三次式 \(f=X^3+X+1\)，其值可以逐个列出，便于核对特征和如何变成点数。按 \(x=0,\ldots,6\) 的次序，函数值为 \(1,3,4,3,6,5,6\)。模 \(7\) 的非零平方为 \(1,2,4\)，所以只有 \(x=0,2\) 给出平方值，其余五个 \(x\) 给出非平方值。于是 \(S(f)=2-5=-3\)，两个平方值各给出两个点，总数为 \(N(f)=4\)。乘上非平方数 \(3\) 后，原先的五个非平方值都变为平方，各给出两个点，故 \(N(3f)=10\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1413 行。
+\subsection{辅助函数的权空间}
+\label{n2:subsec:0303:02}
+
+为了用次数限制零点的个数，要把曲线上的函数化成便于估计的形式。先设 \(f\in\mathbb F_p[X]\) 无平方，次数为奇数 \(d\ge3\)。把多项式视为关于 \(Y\) 的多项式，除以首一的 \(Y^2-f(X)\) 后，余式至多含 \(Y\) 的一次项。因此坐标环
+\[
+	R=\mathbb F_p[X,Y]/(Y^2-f(X))
+\]
+的每个元素 \(h\) 唯一写成 \(P(X)+YQ(X)\)。定义 \(w(0)=-\infty\)，并对非零元取权
+\[
+	w(h)=\max(2\deg P,\ d+2\deg Q),\qquad \deg 0=-\infty .
+\]
+这里 \(w(X)=2,\ w(Y)=d\)。将 \(Y\) 换成 \(-Y\) 后与原式相乘，得到一元多项式
+\[
+	\mathcal N(h)=P^2-fQ^2 .
+\]
+设 \(h\ne0\)。当 \(P,Q\) 都非零时，\(P^2\) 的次数是偶数，\(fQ^2\) 的次数是奇数，最高次项不能抵消。如果其中一个为零，另一个仍给出非零的范数。因此 \(\mathcal N(h)\ne0\)，且 \(\deg \mathcal N(h)=w(h)\)。又因 \(\mathcal N(hh')=\mathcal N(h)\mathcal N(h')\)，非零元相乘仍非零，权也相加。曲线上任一点使 \(h\) 消失时，其横坐标便是这个一元多项式的根。
+
+\ProseParagraphBreak
+
+对整数 \(H\ge0\)，记 \(V_H=\{h\in R:w(h)\le H\}\)。单项式 \(X^i\) 与 \(X^jY\)（\(i,j\ge0\)）的权分别为 \(2i\) 与 \(2j+d\)，在所有非负整数中只缺 \(1,3,\ldots,d-2\)。取其中权不超过 \(H\) 的单项式，就得到 \(V_H\) 的一组基。特别地，
+\begin{equation}\label{n2:eq:stepanov-dim}
+	H+1-d\le\dim V_H\le H+1 .
+\end{equation}
+把权为 \(u\) 的基向量记作 \(h_u\)。取正整数 \(A<p\) 和 \(B\)，考虑待定系数 \(c_{uv}\in\mathbb F_p\) 给出的函数
+\begin{equation}\label{n2:eq:stepanov-aux}
+	\Phi=\sum_{u\le A,\ v\le B}c_{uv}\,h_u h_v^{\,p} ,
+\end{equation}
+下标只取实际出现的权。每项权为 \(u+pv\)，故均不超过 \(A+pB\)。因为 \(0\le u,u'\le A<p\)，若两项权相等，先模 \(p\) 比较便得 \(u=u'\)，继而 \(v=v'\)。所以只要有一个系数非零，最大权对应的项就不能被别的项抵消，即 \(\Phi\) 在 \(R\) 中非零。不过，它仍可能在曲线的所有 \(\mathbb F_p\)-点上取零值。例如当 \(A,B\ge2\) 时，可取 \(\Phi=h_0 h_2^p-h_2 h_0^p=X^p-X\)。选用 \(h_v^p\) 还有一个原因。在曲线的 \(\mathbb F_p\)-点上，它与 \(h_v\) 的值一样，沿曲线求导时，它的导数却为零。
+
+% 纲要位置：数论计划纲要.md，第 1414 行。
+\subsection{辅助多项式的高阶消失}
+\label{n2:subsec:0303:03}
+
+在曲线上沿切向求导，定义
+\[
+	D=2Y\frac{\partial}{\partial X}+f'(X)\frac{\partial}{\partial Y}.
+\]
+因为 \(D(Y^2-f(X))=0\)，\(D\) 保持理想 \((Y^2-f(X))\)，从而在商环 \(R\) 上有定义。对 \(X^i\) 求导得 \(2iX^{i-1}Y\)，对 \(X^jY\) 求导得 \(2jX^{j-1}f+X^jf'\)。若 \(i=0\) 或 \(j=0\)，省去带相应因子 \(i\) 或 \(j\) 的一项。特别地，\(D(1)=0\)，而 \(D(Y)=f'\)。按 \(X\) 的权为 \(2\)、\(Y\) 的权为 \(d\) 分别计算，每次求导至多增加 \(d-2\)，故 \(D(V_H)\subset V_{H+d-2}\)。同时由于系数域的特征为 \(p\)，对每个 \(h_v^p\) 求导都得到零。
+
+\ProseParagraphBreak
+
+取整数 \(1\le M<p\)。我们希望 \(\Phi,D\Phi,\ldots,D^{M-1}\Phi\) 在每个有理点上都为零。若逐点列条件，方程数将随尚未算出的点数变化。注意 \(D(h_v^p)=0\)，故
+\[
+ D^k\Phi=\sum_{u,v}c_{uv}(D^kh_u)h_v^p.
+\]
+在任何有理点 \(P\) 处都有 \(h_v(P)^p=h_v(P)\)，所以只要在 \(R\) 中要求下列 \(M\) 个恒等式成立，就能保证所有这些点上的消失条件。
+\begin{equation}\label{n2:eq:stepanov-constraints}
+	\sum_{u,v}c_{uv}(D^k h_u)h_v=0\quad\text{于 }R,
+	\qquad 0\le k<M .
+\end{equation}
+把 \(h_v^p\) 换成 \(h_v\) 保持了各有理点处的值，却将权的上界从 \(pB\) 降到了 \(B\)。式\eqref{n2:eq:stepanov-constraints}第 \(k\) 个左端属于 \(V_{A+B+k(d-2)}\)。令它在每个基向量上的系数为零，由式\eqref{n2:eq:stepanov-dim}得到至多 \(A+B+k(d-2)+1\) 个标量方程。对 \(k\) 求和，方程总数至多为
+\begin{equation}\label{n2:eq:stepanov-number-conditions}
+	M(A+B+1)+(d-2)M(M-1)/2 .
+\end{equation}
+只要这个数小于未知数 \(\dim V_A\dim V_B\)，齐次线性方程组就有非零解。式\eqref{n2:eq:stepanov-aux}的权互异保证这时 \(\Phi\ne0\)。
+
+% 纲要位置：数论计划纲要.md，第 1415 行。
+\subsection{曲线有理点数的上界}
+\label{n2:subsec:0303:04}
+
+记 \(N^\times(f)\) 为纵坐标非零的有理点数。在这样的点 \((a,b)\) 处，\(2b\ne0\)，可以用 \(X-a\) 展开该处的 \(Y\)。沿曲线求导的消失阶数就能转成这个展开式的零点重数。再把同一横坐标上的两支相乘，便可用一元范数的次数来计数。
+
+\begin{lemma}\label{n2:lem:stepanov-multiplicity}
+	设 \(p\) 为奇素数，\(f\in\mathbb F_p[X]\) 的次数为奇数 \(d\ge3\)。若 \(0\ne\Phi\in R\)，且在 \(Y^2=f(X)\) 的全部有理点处 \(D^k\Phi=0\)（\(0\le k<M\)，\(1\le M<p\)），则 \(M N^\times(f)\le w(\Phi)\)。
+\end{lemma}
+\begin{proof}
+	固定一个点 \((a,b)\)，其中 \(b\ne0\)。令 \(X=a+T\)。在形式幂级数环 \(\mathbb F_p[[T]]\) 中，有唯一的 \(Y_b(T)\) 满足 \(Y_b(0)=b\) 且 \(Y_b(T)^2=f(a+T)\)。事实上，逐次比较 \(T^j\) 的系数，每一步中新系数的乘数都是可逆的 \(2b\)。形式求导给出 \(2Y_bY_b'=f'(a+T)\)。由链式法则，在这条分支上 \(D\) 正好是 \(2Y_b(T)\,\mathrm d/\mathrm dT\)。
+
+	假如 \(\Phi(a+T,Y_b(T))\) 的首个非零项为 \(\lambda T^j\)，其中 \(j<M\)，就对它反复施行 \(D=2Y_b(T)\,\mathrm d/\mathrm dT\)。若当前首项的次数为 \(r>0\)，则求导后次数降为 \(r-1\)，首项系数乘以 \(r\cdot 2b\)，因为 \(2Y_b\) 的常数项是 \(2b\)。从 \(j\) 降到 \(0\) 时，所有这些因子都非零，因为 \(j<p,\ b\ne0\)。故 \(D^j\Phi\) 在 \((a,b)\) 处的值为 \(\lambda(2b)^j j!\ne0\)。这与所设的消失条件矛盾，故该分支上的展开被 \(T^M\) 整除。在同一横坐标上，另一点 \((a,-b)\) 的展开满足 \(Y_{-b}(T)=-Y_b(T)\)。将两个展开相乘得到 \(\mathcal N(\Phi)(a+T)\)，其中含有因子 \(T^{2M}\)。每一对纵坐标非零的点便使其横坐标成为至少 \(2M\) 重根。非零多项式 \(\mathcal N(\Phi)\) 的次数是 \(w(\Phi)\)，对不同的 \(a\) 合计即得结论。
+\end{proof}
+
+由上面的引理，点数界取决于 \((A+pB)/M\)。希望 \(B\) 只比 \(M\) 略大，使 \(pB/M\) 接近 \(p\)，又要留出足够多的未知数来满足消失条件。若 \(p>16d^2\)，令
+\[
+	M=\lfloor\sqrt p\rfloor,\qquad A=p-1,\qquad B=M+2d .
+\]
+按式\eqref{n2:eq:stepanov-dim}，未知数至少为 \((p-d)(M+d+1)\)。式\eqref{n2:eq:stepanov-number-conditions}不超过 \(Mp+(d/2)M^2+2dM\)。两者之差至少为
+\[
+	p(d+1)-\tfrac d2 M^2-3dM-d(d+1)>0 .
+\]
+确实，\(M^2\le p\)，而 \(p>16d^2\) 给出 \(3dM<3p/4\) 和 \(d(d+1)\le2d^2<p/8\)。代入右边的三个减项，所列差严格大于 \(p(d/2+1/8)>0\)。因此未知数多于标量方程，可以选择给出非零 \(\Phi\) 的系数。由\cref{n2:lem:stepanov-multiplicity}，
+\begin{equation}\label{n2:eq:stepanov-point-bound}
+	N^\times(f)\le\frac{pB+A}{M}
+	<p+\frac{(2d+1)p}{M}
+	\le p+(4d+2)\sqrt p .
+\end{equation}
+最后一步用了 \(\lfloor\sqrt p\rfloor\ge\sqrt p/2\)。在这里，\(B\) 只比消失重数 \(M\) 大 \(2d\)，所以在 \(pB/M\) 中，来自 \(B\) 的 \(M\) 部分恰给出 \(p\)。提高 \(M\) 可减小其余的 \(p/M\)，但线性条件中有一个二次项 \(M^2\)，这解释了平方根尺度从哪里来。
+
+\begin{example}\label{n2:exm:stepanov-weight-count}
+	对三次多项式取 \(p=1009\)，它满足上面选参数所需的 \(p>16d^2\)。所得参数为 \(M=31,\ A=1008,\ B=37\)。此时 \(X^i\) 的权遍历所有非负偶数，\(X^jY\) 的权遍历 \(3,5,\ldots\)，所以对 \(H\ge1\) 有 \(\dim V_H=H\)。实际的未知数有 \(1008\cdot37=37296\) 个，线性条件至多有 \(\sum_{k=0}^{30}(1045+k)=32860\) 个。因而存在满足条件的非零函数，权至多为 \(38341\)。每个纵坐标非零的点至少占去 \(31\) 重零点，所以 \(N^\times(f)\le\lfloor38341/31\rfloor=1236\)。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1416 行。
+\subsection{常数倍平方的退化情形}
+\label{n2:subsec:0303:05}
+
+若 \(f=cg^2\)，其中 \(c\in\mathbb F_p^\times\) 且 \(g\) 非零，则在 \(g(x)\ne0\) 的每一点上，\(\chi(f(x))\) 都是同一个数 \(\chi(c)\)。所以若 \(g\) 在 \(\mathbb F_p\) 中有 \(r\) 个不同的根，就有 \(S(f)=\chi(c)(p-r)\)。例如取 \(f=(X-1)^2\)，和等于 \(p-1\)。此时曲线在代数闭包上分成两支，前面用来保证范数非零的奇偶次数论证也不再适用。
+
+\ProseParagraphBreak
+
+若一般的非零多项式写成 \(f=cg^2 h\)，其中 \(h\) 是首一的无平方部分，即仅保留分解中指数为奇数的不可约因子各一次，那么
+\[
+	S(f)=\chi(c)\left(S(h)-\sum_{\substack{a\in\mathbb F_p\\g(a)=0}}\chi(h(a))\right).
+\]
+这来自逐点比较。在 \(g\) 的根处原和取零，在其余点去掉平方因子不改变特征值。因而只要 \(h\) 的次数为奇数，就能用下面的估计控制 \(S(h)\)，再扣除有限个修正项。
+
+% 纲要位置：数论计划纲要.md，第 1417 行。
+\subsection{奇数次无平方多项式的二次特征和}
+\label{n2:subsec:0303:06}
+
+\begin{theorem}\label{n2:thm:stepanov-quadratic}
+	设 \(p\) 是奇素数，\(\chi\) 为 \(\mathbb F_p\) 的二次特征，且 \(\chi(0)=0\)。若 \(f\in\mathbb F_p[X]\) 无平方，次数 \(d\ge1\) 为奇数，则
+	\[
+		\left|\sum_{x\in\mathbb F_p}\chi(f(x))\right|\le(4d+3)\sqrt p .
+	\]
+	若 \(d=1\)，左边为零。
+\end{theorem}
+\begin{proof}
+	当 \(d=1\) 时，\(f\) 将 \(\mathbb F_p\) 置换，非零平方与非平方各有 \((p-1)/2\) 个，故和为零。当 \(p\le16d^2\) 时，直接按项估计得 \(|S(f)|\le p\le4d\sqrt p\)。剩下 \(d\ge3,\ p>16d^2\) 的情形。被 \(N^\times(f)\) 略去的点形如 \((a,0)\)，至多 \(d\) 个。由式\eqref{n2:eq:stepanov-point-bound}，\(N(f)\le p+(4d+2)\sqrt p+d\)。同一上界对 \(\nu f\) 也成立。分别由式\eqref{n2:eq:stepanov-count}写出这两个点数，再用 \(d<\sqrt p\)，即得 \(|S(f)|\le(4d+3)\sqrt p\)。
+\end{proof}
+
+这里用了两条性质。一是 \(f\) 为奇数次时，\(P^2\) 和 \(fQ^2\) 的最高次项不能抵消，二是乘上非平方常数会调换二次特征的正负两类值。\hyperref[n2:sec:0304]{下一节}讨论混合特征和中的加法特征。那里的退化来自 \(h(x)^p-h(x)\) 的迹恒为零。

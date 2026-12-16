@@ -1,0 +1,126 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 21.1 分裂类型与密度
+% 纲要位置：数论计划纲要.md，第 1054 行。
+
+\section{分裂类型与密度}
+\label{n1:sec:2101}
+
+模不同素数约化后，多项式的系数会变，分解也会变。要比较这些分解，可以回到同一个分裂域，看素数对应的 Frobenius 怎样置换原多项式的根。
+
+\ProseParagraphBreak
+
+例如，若约化后有一个不可约二次因子，剩余域上的 Frobenius 会交换这个因子的两个根。若有一个一次因子，它的根已经在底域的剩余域里，Frobenius 就固定这个根。只要约化保持次数且没有重根，原多项式的根就与约化后的根一一对应，因而能从上述作用读出原来根集上的置换。这样，模素数的分解问题就转化成了同一个有限群中的置换计数。
+
+% 纲要位置：数论计划纲要.md，第 1056 行。
+\subsection{Frobenius 共轭类和多项式分解型}
+\label{n1:subsec:2101:01}
+
+设 \(K\) 为数域或全常数域为 \(\mathbb F_q\) 的整体函数域。以下只计 \(K\) 的非 Archimedes 位置 \(v\)，它们分别对应整数环的非零素理想或光滑射影曲线的闭点。记其剩余域为 \(k_v\)，范数为 \(\mathrm Nv=\#k_v\)。在有限 Galois 扩张 \(L/K\) 中，若 \(v\) 无分歧，选一个上方位置 \(w\)，剩余作用就给出分解群 \(D_w\) 与 \(\operatorname{Gal}(k_w/k_v)\) 的同构。记剩余域上 \(x\mapsto x^{\mathrm Nv}\) 对应的算术 Frobenius 为 \(g_w\)。若换到另一个上方位置 \(\gamma w\)，则 \(\gamma g_w\gamma^{-1}\) 在 \(k_{\gamma w}\) 上仍取 \(\mathrm Nv\) 次幂，故 \(g_{\gamma w}=\gamma g_w\gamma^{-1}\)，与式~\eqref{n1:eq:frobenius-conjugacy} 一致。所以 \(v\) 本身确定的是共轭类 \(\operatorname{Frob}_v(L/K)\)。
+
+\begin{proposition}\label{n1:prop:frobenius-factorization-type}
+	设 \(F\in K[T]\) 为首一可分多项式，\(L\) 为其分裂域。若 \(F\) 的系数在 \(v\) 处整，且 \(\operatorname{disc}(F)\) 在 \(v\) 处是单位，则 \(v\) 在 \(L\) 中无分歧。取 \(w\mid v\)，将 \(g_w\) 看作根集上的置换。约化多项式 \(\overline F\in k_v[T]\) 的各首一不可约因子的次数，连同各次数的出现次数，恰是这个置换的各个循环的长度。
+\end{proposition}
+\begin{proof}
+	多项式首一且系数在 \(v\) 处整，所以各根在 \(w\) 处也整，可以模 \(w\) 约化。判别式是各对根之差平方的乘积。这个乘积在 \(w\) 处是单位，而每个因子都整，所以每一对不同根之差都是单位，约化后的根仍互异。惯性群中的元素固定各根的剩余类，又置换这些根。由于根的剩余类互异，每个惯性元素只能逐个固定所有根。这些根生成 \(L/K\)，所以惯性群平凡。
+
+	由此，约化给出 \(F\) 的根集到 \(\overline F\) 的根集的双射，并把 \(g_w\) 的作用变为 \(x\mapsto x^{\mathrm Nv}\)。对 \(\overline F\) 的一个根 \(a\)，设 \(d=[k_v(a):k_v]\)。由\cref{n1:thm:finite-field-frobenius-subfields}，反复对 \(a\) 取 \(\mathrm Nv\) 次幂，恰好经过 \(d\) 个互异的元素才回到 \(a\)。这 \(d\) 个元素正是 \(a\) 的最小多项式的全体根。因此每个循环恰好给出一个不可约因子，次数等于循环长度。
+\end{proof}
+
+下文把满足上述系数整、判别式为单位这两个条件的位置称为 \(F\) 的好位置。在 \(\mathbb Q\) 上，也称相应的素数为 \(F\) 的好素数。
+
+\begin{example}\label{n1:exm:frobenius-cyclotomic-five-types}
+	取 \(F=\Phi_5(T)=T^4+T^3+T^2+T+1\)。选定一个本原五次单位根 \(\zeta\)，用 \(a\mapsto\zeta^a\) 将根集编号为 \((\mathbb Z/5\mathbb Z)^\times\)。由\cref{n1:thm:cyclotomic-prime-decomposition}，在 \(p\ne5\) 处，Frobenius 的作用为 \(a\mapsto pa\)。在 \(p=2\) 处，从 \(1\) 起依次经过 \(1,2,4,3\)，在 \(p=3\) 处则依次经过 \(1,3,4,2\)。两次约化都是不可约四次式，但这两个群元素互为逆且不相等，在交换群中分属两个共轭类。在 \(p=19\) 处，作用为 \(a\mapsto-a\)，两个循环分别是 \((1,4)\)、\((2,3)\)，所以约化有两个不可约二次因子。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1057 行。
+\subsection{由 Frobenius 判定分裂}
+\label{n1:subsec:2101:02}
+
+设 \(L/K\) 是有限 Galois 扩张，\(G=\operatorname{Gal}(L/K)\)。在无分歧位置 \(v\) 处，设 \(g\in\operatorname{Frob}_v(L/K)\) 的阶为 \(d\)。因 \(D_w\) 由 \(g_w\) 生成，每个 \(w\mid v\) 的剩余次数均为 \(d\)，而 \(v\) 上方有 \([G:D_w]=|G|/d\) 个位置。因此 \(v\) 在 \(L\) 中完全分裂当且仅当 \(\operatorname{Frob}_v(L/K)=\{1\}\)。剩余次数只给出 \(g\) 的阶。若首一可分多项式 \(F\in K[T]\) 在 \(L\) 中分裂，且 \(v\) 是 \(F\) 的好位置，\(F\) 的分解型还能给出 \(g\) 在其根集上的循环型。上例中的两个四循环说明，即使根集上的作用忠实，循环型也可能合并 \(G\) 的几个共轭类。
+
+\ProseParagraphBreak
+
+给定若干个共轭类的并 \(C\subseteq G\)，写
+\begin{equation}\label{n1:eq:frobenius-set-of-places}
+	S_C(L/K)=\{v:\ v\text{ 在 }L\text{ 中无分歧},\
+		\operatorname{Frob}_v(L/K)\subseteq C\}.
+\end{equation}
+共轭不变性保证，只需用 \(v\) 上方任一位置的 Frobenius 检验这个条件。例如，仍设 \(F\) 在 \(L\) 中分裂，取 \(C\) 为在 \(F\) 的根集上恰有 \(r\) 个不动点的元素构成的集合。若 \(v\) 在 \(L\) 中无分歧，且是 \(F\) 的好位置，把 \(g_w\) 限制到 \(F\) 的分裂域上，就得到该扩张的 Frobenius。由\cref{n1:prop:frobenius-factorization-type}，此时 \(v\in S_C(L/K)\) 当且仅当约化有 \(r\) 个一次因子。\cref{n1:thm:completely-split-prime-density} 已在数域情形求出 \(C=\{1\}\) 的密度 \(1/|G|\)。\secref{n1:sec:2102} 将给出一般 \(C\) 的计数公式。
+
+% 纲要位置：数论计划纲要.md，第 1058 行。
+\subsection{Dirichlet 密度和自然密度}
+\label{n1:subsec:2101:03}
+
+设 \(\mathcal P_K\) 为 \(K\) 的全体非 Archimedes 位置。对 \(S\subseteq\mathcal P_K\) 和实数 \(x\ge1\)，记
+\[
+	\pi_S(x)=\#\{v\in S:\mathrm Nv\le x\},\qquad
+	\pi_K(x)=\pi_{\mathcal P_K}(x).
+\]
+例如，在 \(K=\mathbb Q(i)\) 中，\(5\) 上方的两个素理想范数都是 \(5\)，对 \(\pi_K(5)\) 共贡献两项。\(3\) 上方只有一个素理想，范数为 \(9\)，到 \(x=9\) 时才计入。底域一经指定，就按它的位置计数。
+
+\begin{definition}\label{n1:def:natural-prime-density}
+	设 \(K\) 为整体域，\(S\subseteq\mathcal P_K\)。若 \(\pi_S(x)/\pi_K(x)\) 在 \(x\to\infty\) 时有极限，称此极限为 \(S\) 的自然密度。沿用\cref{n1:def:prime-dirichlet-density} 的正规化，若极限
+	\[
+		\delta_K(S)=\lim_{\sigma\downarrow1}
+		\frac{\displaystyle\sum_{v\in S}(\mathrm Nv)^{-\sigma}}
+		     {\log(1/(\sigma-1))}
+	\]
+	存在，就称它为 \(S\) 的 Dirichlet 密度。
+\end{definition}
+
+当 \(S=\mathcal P_K\) 时，分子有渐近式
+\begin{equation}\label{n1:eq:global-prime-weight-normalization}
+	\sum_{v\in\mathcal P_K}(\mathrm Nv)^{-\sigma}
+	=\log\frac1{\sigma-1}+O_K(1)\qquad(\sigma\downarrow1).
+\end{equation}
+数域情形是式~\eqref{n1:eq:sum-prime-reciprocals}。函数域情形令 \(u=q^{-\sigma}\)。由\cref{n1:thm:function-field-zeta-functional}，亏格为 \(g\) 的函数域满足 \(P_K(1/q)=q^{-g}P_K(1)>0\)，故 \(Z_K(u)\) 在 \(u=1/q\) 有一阶极点。又 \(1-qu\sim(\sigma-1)\log q\)，从而 \(\log Z_K(q^{-\sigma})=\log(1/(\sigma-1))+O_K(1)\)。对式~\eqref{n1:eq:function-field-zeta-euler} 取对数，高次幂的总贡献至多为 \(2\sum_v(\mathrm Nv)^{-2}\)，而最后一和由收敛的有效除子级数 \(Z_K(q^{-2})\) 控制。这就得到式~\eqref{n1:eq:global-prime-weight-normalization}。
+
+\begin{proposition}\label{n1:prop:natural-implies-dirichlet}
+	设 \(K\) 为整体域。若位置集合 \(S\subseteq\mathcal P_K\) 的自然密度为 \(d\)，则 \(\delta_K(S)\) 存在且等于 \(d\)。
+\end{proposition}
+\begin{proof}
+	对实数 \(\sigma>1\)，将每一项写成 \((\mathrm Nv)^{-\sigma}=\sigma\int_{\mathrm Nv}^{\infty}t^{-\sigma-1}\,\mathrm dt\)。被积函数非负，故可交换求和与积分的次序，得到
+	\[
+		\sum_{v\in S}(\mathrm Nv)^{-\sigma}
+		=\sigma\int_1^\infty \pi_S(t)t^{-\sigma-1}\,\mathrm dt.
+	\]
+	任给 \(\varepsilon>0\)，取 \(T\) 使得 \(t\ge T\) 时 \(|\pi_S(t)-d\pi_K(t)|\le\varepsilon\pi_K(t)\)。在 \(1<\sigma\le2\) 时，区间 \([1,T]\) 上的 \(\pi_S(t)\) 和 \(d\pi_K(t)\) 都不超过 \(\pi_K(T)\)，故这段积分之差有界。其余积分之差的绝对值至多为 \(\varepsilon\sum_v(\mathrm Nv)^{-\sigma}\)。除以式~\eqref{n1:eq:global-prime-weight-normalization} 的左侧，让 \(\sigma\downarrow1\)，再让 \(\varepsilon\downarrow0\)，得到加权比值趋于 \(d\)。由同一渐近式，可用定义中的对数代替分母。
+\end{proof}
+
+\begin{example}\label{n1:exm:constant-extension-density-oscillation}
+	在常数扩张 \(\mathbb F_{q^2}(t)/\mathbb F_q(t)\) 中，\cref{n1:prop:constant-field-artin-degree} 表明完全分裂的位置恰是次数为偶数的位置。记 \(S\) 为这些位置，\(b_n\) 为底域所有 \(n\) 次位置的个数。射影直线在 \(\mathbb F_{q^n}\) 上有 \(q^n+1\) 个点，故
+	\[
+		\sum_{e\mid n}e b_e=q^n+1,\qquad
+		b_n=\frac{q^n}{n}+O_q(q^{n/2}).
+	\]
+	对第一式作 Möbius 反演得 \(nb_n=\sum_{e\mid n}\mu(n/e)(q^e+1)\)。主项来自 \(e=n\)。其余因子 \(e\) 至多为 \(n/2\)，共有至多 \(n\) 个，除以 \(n\) 后总误差为 \(O_q(q^{n/2})\)。为把次数变成 Dirichlet 权，记 \(z=q^{1-\sigma}\)。误差项乘 \(q^{-n\sigma}\) 后由一个收敛的几何级数一致控制。偶数次数留下的主项为
+	\[
+		\sum_{j\ge1}\frac{z^{2j}}{2j}
+		=-\tfrac12\log(1-z^2)
+		=\tfrac12\log\frac1{\sigma-1}+O_q(1).
+	\]
+	最后一步用了 \(1-z^2\sim 2(\sigma-1)\log q\)。故 \(\delta_K(S)=1/2\)，这里 \(K=\mathbb F_q(t)\)。
+
+	按范数截断时，每当上界达到 \(q^n\)，就会一次纳入全部 \(n\) 次位置。因为 \(b_n\sim q^n/n\)，这一批约为上一批的 \(q\) 倍。把次数依次配成 \((2j-1,2j)\)，第 \(j\) 对中偶数次位置的比例 \(b_{2j}/(b_{2j-1}+b_{2j})\) 趋于 \(q/(q+1)\)。累加到 \(j=m\) 时，\(\pi_S(q^{2m})/\pi_K(q^{2m})\) 是这些比例以各对总数为权的平均。任意有限个开头的权重在总权中所占比例趋于零，因此加权平均也趋于 \(q/(q+1)\)。若把次数配成 \((2j,2j+1)\)，每对中偶数次位置的比例改为趋于 \(1/(q+1)\)。未配对的一次位置固定有限，对极限无影响。于是
+	\[
+		\lim_{m\to\infty}\frac{\pi_S(q^{2m})}{\pi_K(q^{2m})}
+		=\frac{q}{q+1},\qquad
+		\lim_{m\to\infty}\frac{\pi_S(q^{2m+1})}{\pi_K(q^{2m+1})}
+		=\frac{1}{q+1}.
+	\]
+	这个位置集合没有自然密度。
+\end{example}
+
+% 纲要位置：数论计划纲要.md，第 1059 行。
+\subsection{有限例外对密度的影响}
+\label{n1:subsec:2101:04}
+
+对集合 \(S\) 增删固定的有限集 \(B\) 中的位置，\(\pi_S(x)\) 至多改变 \(|B|\)，加权和至多改变 \(\sum_{v\in B}(\mathrm Nv)^{-1}\)。式~\eqref{n1:eq:global-prime-weight-normalization} 说明 \(\mathcal P_K\) 无穷，因此当 \(x\to\infty\) 时 \(\pi_K(x)\to\infty\)。Dirichlet 密度定义中的分母也趋于无穷。两种密度的存在性和数值都不受这项改动影响。
+
+\ProseParagraphBreak
+
+要从多项式约化读取 Frobenius，可以先为有限可分扩张取一个本原元，再取它的首一最小多项式 \(F\)。系数的极点和非零判别式的零点只涉及有限多个位置。在其余位置上，\cref{n1:prop:frobenius-factorization-type} 保证分裂域无分歧，并可直接约化 \(F\) 读取 Frobenius 在根集上的循环型。如果要判断某个被排除的位置的实际分裂行为，可以在完备化 \(K_v\) 上分解 \(F\)，各不可约因子给出相应的局部扩张。在数域中也可直接在扩域的整数环中分解素理想。
+
+\begin{example}\label{n1:exm:bad-model-good-prime}
+	\(3i\) 和 \(i\) 生成同一个数域 \(\mathbb Q(i)\)。\(3i\) 的最小多项式 \(T^2+9\) 模 \(3\) 化为 \(T^2\)。这个重根能否用来判定 \(3\) 分歧？序 \(\mathbb Z[3i]=\mathbb Z+3i\mathbb Z\) 在整数环 \(\mathbb Z[i]\) 中的指数为 \(3\)，所以不能在这个素数处直接由该多项式读出分解型。改用 \(T^2+1\)，其约化在 \(\mathbb F_3\) 上不可约，故 \(3\) 无分歧且惰性。若只计算某种分解型的密度，可以删去 \(3\)。若要列出某个界以下所有具有给定 Frobenius 的素数，则需补回这项局部计算。
+\end{example}

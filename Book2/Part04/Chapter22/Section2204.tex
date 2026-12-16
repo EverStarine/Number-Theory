@@ -1,0 +1,146 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2169 至 2175 行。
+
+\section{Erdős–Kac 定理}
+\label{n2:sec:2204}
+
+在 \([N]\) 中等可能地抽取 \(n\)，\(\omega(n)\) 与 \(L_N=\log\log N\) 相差不超过一个标准差的概率有多大？由\cref{n2:prop:2202:moments}，标准差 \(\sqrt{\operatorname{Var}_N\omega}\) 与 \(\sqrt{L_N}\) 渐近相等，但单靠方差还不能算出这个概率。下面先把小素数的整除示性函数换成独立的 \(0,1\) 变量，在这个模型中计算各阶矩，再把所得结果与整数样本上的矩逐项比较。
+
+\subsection{独立 Bernoulli 和的固定阶矩}
+\label{n2:subsec:2204:01}
+
+对 \(y\ge2\)，为每个素数 \(p\le y\) 取一个 Bernoulli 变量 \(B_p\)，以概率 \(1/p\) 取值 \(1\)，其余时候取 \(0\)，并让这些变量相互独立。在这个模型中记期望为 \(\mathbb E\)。令
+\[
+ Y_p=B_p-\frac1p,\qquad
+ \sigma_p^2=\mathbb E Y_p^2=\frac1p\left(1-\frac1p\right),\qquad
+ S_y=\sum_{p\le y}Y_p .
+\]
+这样 \(\mathbb E Y_p=0\)。在 \(S_y^2\) 中，每个混合项 \(Y_pY_q\)（\(p\ne q\)）的期望都是零。因此模型中取值为 \(1\) 的变量个数 \(\sum_{p\le y}B_p\) 的均值与方差分别为
+\[
+ \mu_y=\sum_{p\le y}\frac1p,\qquad
+ V_y=\sum_{p\le y}\sigma_p^2=\mu_y-\sum_{p\le y}\frac1{p^2}.
+\]
+由\cref{n2:prop:pnt-reciprocal-sum}，\(\mu_y=\log\log y+O(1)\)。由于 \(\sum_p p^{-2}\) 收敛，\(V_y=\log\log y+O(1)\) 也趋于无穷。
+
+\begin{example}\label{n2:exm:ek-fourth-model}
+ 展开 \(S_y^4\)。若某个素数只出现一次，就可以利用独立性先对这个素数取期望，该项为零。余下的四个位置可以全是一个素数，也可以分给两个素数，每个占两个位置。因此
+ \[
+ \mathbb E S_y^4
+ =\sum_{p\le y}\mathbb E Y_p^4+6\sum_{p<q\le y}\sigma_p^2\sigma_q^2
+ =3V_y^2+\sum_{p\le y}(\mathbb E Y_p^4-3\sigma_p^4).
+ \]
+ 对固定的 \(p<q\)，从四个位置中选两个放 \(p\) 有六种方法，这就是系数 \(6\) 的来历。第二个等号则把这些成对的项与 \(V_y^2\) 的展开比较。因为 \(|Y_p|\le1\)，有 \(\mathbb E Y_p^4\le\sigma_p^2\)，也有 \(\sigma_p^4\le\sigma_p^2\)。因此最后一个和的绝对值不超过 \(4V_y\)，除以 \(V_y^2\) 便知标准化的四阶矩趋于 \(3\)。
+\end{example}
+
+\begin{lemma}\label{n2:lem:ek-model-moments}
+ 对每个固定整数 \(k\ge1\)，当 \(y\to\infty\) 时，有
+ \[
+ \mathbb E\left(\frac{S_y}{\sqrt{V_y}}\right)^k\longrightarrow m_k,
+ \qquad
+ m_{2r}=\frac{(2r)!}{2^r r!},\quad m_{2r+1}=0 .
+ \]
+\end{lemma}
+\begin{proof}
+ 展开 \(S_y^k\)，把由同一素数占据的位置归为一组。凡有只含一个位置的组，独立性就使整项的期望含有因子 \(\mathbb E Y_p=0\)，其中 \(p\) 是占据该位置的素数。剩下的分组每组至少有两个位置，所以组数 \(b\) 满足 \(2b\le k\)。对每组大小 \(a\ge2\)，有 \(\mathbb E|Y_p|^a\le\sigma_p^2\)。固定一种分组后，将不同素数依次填入各组，逐项取绝对值再求和，上界为 \((\sum_{p\le y}\sigma_p^2)^b=V_y^b\)。这里允许重复填入素数来估计这个非负和。分组总数只依赖于 \(k\)。若 \(k=2r+1\)，至多有 \(r\) 组，把这些贡献除以 \(V_y^{r+1/2}\) 后，极限均为零。
+
+ 若 \(k=2r\)，至多 \(r-1\) 组的项合计为 \(O_r(V_y^{r-1})\)。恰有 \(r\) 组时，各组大小都是二。将 \(2r\) 个位置排成一列，每相邻两个配成一对，再除去每对内部的两个次序和各对之间的 \(r!\) 种排列，得到 \((2r)!/(2^rr!)\) 种配对。对每种配对，给各对填入不同素数后所得期望之和是
+ \[
+   \sum_{\substack{p_1,\ldots,p_r\le y\\p_i\text{ 两两不同}}}
+       \sigma_{p_1}^2\cdots\sigma_{p_r}^2.
+ \]
+ 若允许素数重复，这个和就等于 \(V_y^r\)。当 \(r\ge2\) 时，选定 \(r\) 个配对组中的两个，要求这两个组填同一个素数，所得各项之和是 \((\sum_{p\le y}\sigma_p^4)V_y^{r-2}\le V_y^{r-1}\)。从 \(r\) 个组中选两个，共有 \(\binom r2\) 种选法，所以去掉重复项的误差为 \(O_r(V_y^{r-1})\)。当 \(r=1\) 时无须去掉任何项。除以 \(V_y^r\) 并令 \(y\to\infty\)，只剩下配对数。它恰是标准正态分布的 \(2r\) 阶矩。
+\end{proof}
+
+\subsection{固定阶矩的算术展开}
+\label{n2:subsec:2204:02}
+
+回到整数样本，记 \(I_p(n)=\mathbf1_{p\mid n}\)，\(\omega_y(n)=\sum_{p\le y}I_p(n)\)。整数样本的均值 \(\mathbb E_N\omega_y=\sum_{p\le y}\lfloor N/p\rfloor/N\) 一般与模型均值 \(\mu_y\) 不同。为了使两边展开后的系数相同，仍从 \(\omega_y\) 中减去 \(\mu_y\)。这样就只需逐项比较含 \(I_p\) 的乘积和含 \(B_p\) 的乘积。对 \(k\ge1\) 有
+\begin{equation}\label{n2:eq:ek-tuple-expansion}
+ \mathbb E_N(\omega_y-\mu_y)^k
+ =\sum_{p_1,\ldots,p_k\le y}
+   \mathbb E_N\prod_{j=1}^k\left(I_{p_j}-\frac1{p_j}\right).
+\end{equation}
+固定其中一个有序素数组，将乘积展开。若在位置集合 \(J\subseteq\{1,\ldots,k\}\) 上选指标变量，在其余位置选常数，所得到的指标之积就是 \(\mathbf1_{d_J\mid n}\)，其中 \(d_J\) 是这些位置上出现的素数各取一次所得的乘积，\(d_\varnothing=1\)。例如，\(I_2I_2I_5=I_{10}\)，因为 \(2\mid n\) 连续检查两次仍是同一个条件。算术平均和模型平均分别为
+\[
+ \mathbb E_N\prod_{j\in J}I_{p_j}=\frac1N\left\lfloor\frac{N}{d_J}\right\rfloor,
+ \qquad
+ \mathbb E\prod_{j\in J}B_{p_j}=\frac1{d_J}.
+\]
+第二式只对不同的素数用独立性，同一个变量的任意正整数次幂都等于它自身。这两个平均值之差的绝对值小于 \(1/N\)，与 \(d_J\) 的大小无关。
+
+\subsection{截断参数的选择}
+\label{n2:subsec:2204:03}
+
+截断点 \(y\) 一方面要限制取整误差：在 \(k\) 阶矩里有 \(\pi(y)^k\) 个素数有序组，每组的误差都要加起来。另一方面，\(y\) 越小，丢掉的大素因子可能越多，式~\eqref{n2:eq:2202:tail}给出的上界 \(\log N/\log y\) 应当是 \(o(\sqrt{\log\log N})\)。为同时得到这两个估计，对充分大的 \(N\) 取
+\begin{equation}\label{n2:eq:ek-cutoff}
+  L_N=\log\log N,\qquad u=L_N^{1/4},\qquad y=N^{1/u}.
+\end{equation}
+固定 \(k\) 后，\(u\) 最终超过 \(2k\)。因为 \(\pi(y)\le y=N^{1/u}\)，这时 \(\pi(y)^k/N\le N^{-1/2}\)。另一方面，式~\eqref{n2:eq:2202:tail}给出遗漏的素因子数至多是 \(u=\log N/\log y\)。将它除以 \(\sqrt{L_N}\) 就得到 \(L_N^{-1/4}\to0\)。因此同一个截断点序列既适用于每个固定的矩阶，也能控制放回大素数时的误差。
+
+\ProseParagraphBreak
+
+在这个选择下，\(y\to\infty\)，且 \(\log\log y=L_N-\log u\)。将它代入素数倒数和的估计，得到
+\begin{equation}\label{n2:eq:ek-scales}
+  \mu_y=L_N-\log u+O(1),\qquad V_y=L_N-\log u+O(1).
+\end{equation}
+因此中心的移动量是 \(O(1+\log u)\)，相对于 \(\sqrt{L_N}\) 趋于零，两个方差尺度之比 \(V_y/L_N\) 则趋于一。
+
+\subsection{截断矩的比较}
+\label{n2:subsec:2204:04}
+
+\begin{proposition}\label{n2:prop:ek-moment-comparison}
+ 对 \(2\le y\le N\) 和整数 \(k\ge1\)，将整数样本和独立模型中的计数都减去 \(\mu_y\) 后，所得的 \(k\) 阶矩满足
+ \[
+ \left|\mathbb E_N(\omega_y-\mu_y)^k-\mathbb E S_y^k\right|
+ \le \frac{2^k\pi(y)^k}{N}.
+ \]
+\end{proposition}
+\begin{proof}
+ 对式~\eqref{n2:eq:ek-tuple-expansion}中的一个素数有序组，每个 \(J\) 对应的系数都是 \(\prod_{j\notin J}(-1/p_j)\)，绝对值至多为 \(1\)。在模型中作同样的展开，这些系数都不变，变化的只有整除概率。由于取整后与原数相差不到一个单位，每个 \(J\) 产生的误差至多为 \(1/N\)。把 \(2^k\) 个子集的误差相加，再对 \(\pi(y)^k\) 个有序组求和，即得所述上界。
+\end{proof}
+
+现在取式~\eqref{n2:eq:ek-cutoff}中的 \(y\)。固定矩阶 \(k\)，将命题中的误差上界除以 \(L_N^{k/2}\)，所得量趋于零。因此只须计算模型在新尺度上的矩。模型原先以 \(\sqrt{V_y}\) 为单位，现在换成 \(\sqrt{L_N}\)，第 \(k\) 阶矩就多一个因子 \((V_y/L_N)^{k/2}\)。于是
+\[
+ \mathbb E_N\left(\frac{\omega_y-\mu_y}{\sqrt{L_N}}\right)^k
+ =\left(\frac{V_y}{L_N}\right)^{k/2}
+     \mathbb E\left(\frac{S_y}{\sqrt{V_y}}\right)^k+o(1)
+ \longrightarrow m_k .
+\]
+至此，同一列截断和的每个固定阶矩都趋于相应的正态矩。若要让矩阶也随 \(N\) 变化，可以参看 Granville 和 Soundararajan 的截断矩估计，其中配对项另在式~(9) 中列出\cite[arXiv 第~1~版命题~2、式~(9)]{Granville-Soundararajan-Sieving-EK}。
+
+\subsection{素因子个数的正态极限}
+\label{n2:subsec:2204:05}
+
+\term[ErdosKacdingli]{Erdős--Kac 定理}[Erdős--Kac theorem]\footnote{保罗·埃尔德什（Paul Erdős，1913--1996），匈牙利数学家。马克·卡茨（Mark Kac，1914--1984），波兰裔美国数学家。两人合作研究了可加函数取值的极限分布。}给出了素因子个数标准化后的极限分布。原论文对强可加实函数 \(f\) 取 \(A_N=\sum_{p<N} f(p)/p\) 和 \(B_N^2=\sum_{p<N} f(p)^2/p\)，要求 \(|f(p)|\le1\) 且 \(B_N^2\to\infty\)。原文取阈值 \(A_N+w\sqrt2 B_N\)，令 \(t=\sqrt2 w\)，所得极限概率就是这里的 \(\Phi(t)\)\cite[第~738--739~页，主定理]{Erdos-Kac-Gaussian-1940}。
+
+\ProseParagraphBreak
+
+取 \(f(p)=1\) 时，强可加性给出 \(f=\omega\)。此时 \(A_N=B_N^2=\sum_{p<N}1/p=L_N+O(1)\)，故 \(B_N/\sqrt{L_N}\to1\)。对任意 \(h>0\)，当 \(N\) 充分大时，本书的阈值 \(L_N+t\sqrt{L_N}\) 便严格介于 \(A_N+(t-h)B_N\) 与 \(A_N+(t+h)B_N\) 之间。用原文的严格不等式从两侧估计本书用 \(\le\) 表出的事件，再让 \(h\downarrow0\)，由 \(\Phi\) 的连续性得到同一个极限。
+
+\begin{theorem}[Erdős--Kac]\label{n2:thm:erdos-kac}
+ 设 \(N\ge3\) 为整数。从 \(\{1,\ldots,N\}\) 中等可能地抽取 \(n\)，令 \(L_N=\log\log N\)。对 \(f=\omega\) 和 \(f=\Omega\)，以及每个实数 \(t\)，都有
+ \[
+ \lim_{N\to\infty}\mathbb P_N\!\left(
+       \frac{f(n)-L_N}{\sqrt{L_N}}\le t\right)
+    =\Phi(t),\qquad
+ \Phi(t)=\frac1{\sqrt{2\pi}}\int_{-\infty}^t e^{-x^2/2}\,\mathrm dx .
+ \]
+\end{theorem}
+\begin{proof}
+ 先取 \(f=\omega\)。对截断和使用\cref{n2:thm:2201:normal-moments}，可知 \((\omega_y-\mu_y)/\sqrt{L_N}\) 依分布收敛到标准正态变量。由大素因子的个数界和式~\eqref{n2:eq:ek-scales}，对每个 \(n\le N\) 都有
+ \[
+ \left|\frac{\omega(n)-L_N}{\sqrt{L_N}}
+       -\frac{\omega_y(n)-\mu_y}{\sqrt{L_N}}\right|
+ \le \frac{u+|\mu_y-L_N|}{\sqrt{L_N}}\longrightarrow0 .
+ \]
+ 由\cref{n2:lem:2201:perturbation}，放回大素因子并移动中心后，极限分布仍相同。
+
+ 对 \(f=\Omega\)，还须计入同一素数的重复因子。\cref{n2:lem:2202:repeated}给出 \(\mathbb E_N(\Omega-\omega)=O(1)\)。对非负变量 \(\Omega-\omega\) 使用 Markov 不等式，每个固定的 \(\varepsilon>0\) 都有
+ \[
+ \mathbb P_N\bigl(\Omega-\omega>\varepsilon\sqrt{L_N}\bigr)
+ \le \frac{\mathbb E_N(\Omega-\omega)}{\varepsilon\sqrt{L_N}}\longrightarrow0 .
+ \]
+ 所以两种计数的标准化之差依概率趋于零，再次使用扰动引理便得到结论。
+\end{proof}
+
+例如，取 \(t=0\)。由于 \(\omega(n)\) 是整数，条件 \(\omega(n)\le L_N\) 等价于 \(\omega(n)\le\lfloor L_N\rfloor\)。定理表明满足这个条件的整数所占比例趋于 \(\Phi(0)=1/2\)。再看节首的问题。用 \(\sqrt{L_N}\) 作单位，一个标准差的长度趋于 \(1\)。给定 \(0<h<1\)，当 \(N\) 充分大时，对标准化变量 \((\omega-L_N)/\sqrt{L_N}\)，所问区间包含 \((-1+h,1-h]\)，又包含在 \((-1-h,1+h]\) 中。用定理计算两端的极限概率，再由连续性令 \(h\downarrow0\)，便得答案 \(\Phi(1)-\Phi(-1)\)。

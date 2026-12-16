@@ -1,0 +1,97 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 21.3 Galois 算术中的应用
+% 纲要位置：数论计划纲要.md，第 1070 行。
+
+\section{Galois 算术中的应用}
+\label{n1:sec:2103}
+
+取素数 \(p\nmid6\)。\(2,3,6\) 在 \(\mathbb F_p\) 中是否为平方，可以分别判定。这三个 Legendre 符号能否独立指定？由 \(6=2\cdot3\) 可知，前两个符号一经指定，第三个就确定了。在数域中也有这样的约束。一个 Frobenius 在几个子域上的限制，必须来自合成域中的同一个自同构。
+
+\ProseParagraphBreak
+
+因此要数满足几条分裂条件的素数，可以先列出合成域中满足全部限制的群元素。比较两个有限像表示时，也可以在它们的公共有限商中，数出两个迹不同的元素。若只想找第一个符合条件的素理想，则还要知道怎样逐个检验，以及何时能给出搜索上界。
+
+% 纲要位置：数论计划纲要.md，第 1072 行。
+\subsection{指定 Frobenius 与识别 Galois 作用}
+\label{n1:subsec:2103:01}
+
+设 \(L/K\) 是有限 Galois 数域扩张，\(G=\operatorname{Gal}(L/K)\)。给定 \(\sigma\in G\)，由\cref{n1:thm:chebotarev-dirichlet}，Frobenius 共轭类含 \(\sigma\) 的无分歧素理想 \(\mathfrak p\) 有正 Dirichlet 密度。即使排除任意给定的有限多个素理想，也仍有无穷多个。对每个这样的 \(\mathfrak p\)，先取一个上方素理想 \(\mathfrak P\)。如果其 Frobenius 为 \(\tau\)，选 \(g\in G\) 使 \(g\tau g^{-1}=\sigma\)，则 \(g\mathfrak P\) 处的 Frobenius 就是指定的 \(\sigma\)。
+
+\ProseParagraphBreak
+
+若在几个扩张中同时指定条件，应在它们的合成域中检验相容性。设 \(L_1,\ldots,L_r\) 都是 \(K\) 的有限 Galois 扩张，在各 \(G_i=\operatorname{Gal}(L_i/K)\) 中选共轭不变子集 \(C_i\)。记 \(M=L_1\cdots L_r\)，\(H=\operatorname{Gal}(M/K)\)，并令
+\[
+	D=\{h\in H:h|_{L_i}\in C_i\text{ 对每个 }i\text{ 都成立}\}.
+\]
+在 \(M/K\) 无分歧的素理想 \(\mathfrak p\) 处，上方的算术 Frobenius 限制到每个 \(L_i\)，在相应剩余域上仍作用为取 \(\mathrm N\mathfrak p\) 次幂。由于 \(D\) 共轭不变，同时满足各项条件的无分歧素理想组成的集合就是 \(S_D(M/K)\)。其 Dirichlet 密度为 \(|D|/|H|\)，特别地，存在这样的素理想当且仅当 \(D\ne\varnothing\)。
+
+\begin{example}\label{n1:exm:simultaneous-frobenius-signs}
+	回到\cref{n1:exm:biquadratic-split-density}的 \(M=\mathbb Q(\sqrt2,\sqrt3)\)。对素数 \(p\nmid6\) 和 \(d\in\{2,3,6\}\)，记 \(\varepsilon_d=(d/p)\)，由 Euler 判别法，\((\sqrt d)^p=\sqrt d\,d^{(p-1)/2}\) 模 \(p\) 上方的素理想与 \(\varepsilon_d\sqrt d\) 同余，所以 \(\varepsilon_d\) 是 Frobenius 作用在 \(\sqrt d\) 上的符号。由 \(\sqrt6=\sqrt2\sqrt3\)，必有 \(\varepsilon_6=\varepsilon_2\varepsilon_3\)。\(\sqrt2,\sqrt3\) 上的符号可独立指定，四种选择各确定 \(H\) 中一个元素。因此使 \(2,3\) 均为非平方而 \(6\) 为平方的素数有密度 \(1/4\)，\(p=5\) 就是一例。要求这三个数均为非平方，则相应的集合为空。
+\end{example}
+
+同一个原理可以比较矩阵表示。因为 \(\rho(hgh^{-1})=\rho(h)\rho(g)\rho(h)^{-1}\)，换一个共轭元只使表示矩阵发生相似变换，其迹保持不变。因此在无分歧位置处，可以比较两个表示的 Frobenius 迹，无需先选定上方位置。
+
+\begin{proposition}\label{n1:prop:frobenius-trace-detection}
+	设 \(K\) 为整体域，\(\rho_i:G_K\to\operatorname{GL}(V_i)\)（\(i=1,2\)）为绝对 Galois 群的两个连续有限像表示，\(V_i\) 为有限维复向量空间。取两核之交对应的有限 Galois 扩张 \(L/K\)，令 \(G=\operatorname{Gal}(L/K)\)，记两个表示在 \(G\) 上的迹为 \(\chi_1,\chi_2\)。使两个 Frobenius 迹不同的无分歧非 Archimedes 位置组成的集合有 Dirichlet 密度
+	\[
+		\frac{\#\{g\in G:\chi_1(g)\ne\chi_2(g)\}}{|G|}.
+	\]
+	特别地，若两迹在 Dirichlet 密度为 \(1\) 的非 Archimedes 位置集上相等，则这两个复表示同构。
+\end{proposition}
+\begin{proof}
+	有限像是离散的，两核之交是开正规子群，所以两个表示都通过 \(G\) 分解。迹不同的元素组成共轭不变集合，对它应用\cref{n1:thm:chebotarev-dirichlet}即得密度公式。若两迹在密度为 \(1\) 的集合上相同，这个差异集的密度便是零，故对每个 \(g\in G\) 都有 \(\chi_1(g)=\chi_2(g)\)。
+
+	为从迹恢复表示，先在 \(V_i\) 上任取一个复内积，再对 \(G\) 的作用取平均。所得内积为 \(G\) 不变内积，所以不变子空间都有不变的正交补。逐次取补，各 \(V_i\) 都分解为不可约表示的直和。
+
+	对一个不可约复表示 \(U\)，在 \(\operatorname{Hom}_{\mathbb C}(U,V_i)\) 上平均作用 \(T\mapsto\rho_i(g)T\rho_U(g)^{-1}\)。所得算子把每个 \(T\) 送到一个 \(G\) 不变元，并固定所有不变元，因而是到 \(\operatorname{Hom}_G(U,V_i)\) 的投影。投影的迹等于像的维数。另一方面，在同构 \(\operatorname{Hom}_{\mathbb C}(U,V_i)\simeq V_i\otimes U^*\) 下，每个 \(g\) 的迹是两个因子上的迹之积。对偶作用的矩阵是 \(\rho_U(g)^{-1}\) 的转置，故
+	\[
+		\dim\operatorname{Hom}_G(U,V_i)
+		=\frac1{|G|}\sum_{g\in G}\chi_i(g)\chi_U(g^{-1}).
+	\]
+	因 \(\rho_U(g)\) 可取为酉矩阵，\(\chi_U(g^{-1})=\overline{\chi_U(g)}\)。不可约表示间非零同态的核与像都是不变子空间，故这个同态必为同构。若 \(T\) 是 \(U\) 的自同态，取其一个特征值 \(\lambda\)，则 \(T-\lambda\,\mathrm{id}_U\) 有非零核，只能是零映射。于是左侧正是 \(U\) 在 \(V_i\) 中的重数。两个迹相同给出各重数相同，因而 \(V_1,V_2\) 作为 \(G\) 的表示同构，拉回到 \(G_K\) 也同构。
+\end{proof}
+
+要确定一个首一可分四次多项式在 \(\mathbb Q\) 上的分裂域的 Galois 群，可以试找两个好素数，使一处的约化不可约，另一处的约化分解为一个一次因子与一个不可约三次因子。前者给出四循环，后者给出三循环。下面的例子用这两个元素的阶，把群的阶限制在两个可能值内，再用四循环的奇偶性确定它。
+
+\begin{example}\label{n1:exm:frobenius-quartic-s4}
+	设 \(f(X)=X^4-X-1\)，其在 \(\mathbb Q\) 上的分裂域为 \(L\)。\(G=\operatorname{Gal}(L/\mathbb Q)\) 忠实地置换四个根，故可视为 \(S_4\) 的子群。对每个根 \(\alpha\) 有 \(\alpha f'(\alpha)=3\alpha+4\)，故 \(\prod_{\alpha}\alpha\cdot\prod_{\alpha}f'(\alpha)=\prod_{\alpha}(3\alpha+4)=3^4 f(-4/3)\)。四根之积为 \(-1\)，判别式公式中的符号为 \((-1)^{4\cdot3/2}=1\)，因此
+	\[
+		\operatorname{disc}(f)=\prod_{\alpha}f'(\alpha)=-3^4 f(-4/3)=-283.
+	\]
+	特别地，\(2,3,5,7\) 都是好素数。模 \(2\) 的多项式无一次因子，除以唯一的首一不可约二次式 \(X^2+X+1\) 余 \(1\)（在这个商环中 \(X^3=1\)）。故模 \(2\) 不可约。再看模 \(7\) 的分解。因为 \(f(3)=77\)，除去一次因子得
+	\[
+		f(X)\equiv(X-3)(X^3+3X^2+2X+5)\pmod 7.
+	\]
+	右边的三次因子在 \(0,1,\ldots,6\) 处依次取值 \(5,4,1,2,6,5,5\)，均非零，故不可约。由\cref{n1:prop:frobenius-factorization-type}，\(G\) 含一个四循环和一个三循环。因此 \(12\mid |G|\)，只有 \(12,24\) 两种可能。若 \(|G|=12\)，它在 \(S_4\) 中指数为二，此时非平凡商映射 \(S_4\to\{1,-1\}\) 将所有换位送到同一个值。换位生成 \(S_4\)，该值只能是 \(-1\)，故核为 \(A_4\)。但四循环是奇置换，矛盾。于是 \(G=S_4\)。四个点中可任取三个作三循环，每组三点有两个方向，故 \(S_4\) 中有八个三循环。由密度定理，分解型为 \((1,3)\) 的好素数的 Dirichlet 密度为 \(8/24=1/3\)。
+\end{example}
+
+在 \(S_4\) 中，给定循环型就确定了共轭类。这是因为可以重新给循环中的字母编号，把同型置换互相共轭。但分裂域的 Galois 群可能只是 \(S_4\) 的一个子群。例如 \((123)\) 与 \((132)\) 在 \(A_4\) 中就不共轭。换位 \((23)\) 把前者共轭到后者，而 \((123)\) 在 \(S_4\) 中的中心化子只含它的三个幂，均为偶置换。任何两个实现这次共轭的置换相差一个中心化子中的元素，因而都与 \((23)\) 同奇偶。所以要在这两类中指定一类，仅凭模素数的因子次数还无法检验。
+
+% 纲要位置：数论计划纲要.md，第 1073 行。
+\subsection{最小素理想的搜索与上界}
+\label{n1:subsec:2103:02}
+
+设 \(L/K\) 是有限 Galois 数域扩张，\(C\subseteq G=\operatorname{Gal}(L/K)\) 是非空的共轭不变集合，\(S\) 是要排除的有限素理想集。要找 Frobenius 属于 \(C\) 且范数最小的合格素理想，可以按范数递增检查。因为 \(p\) 上方的素理想范数都是 \(p\) 的正整数次幂，查到范数 \(x\) 时，只需分解 \(p\mathcal O_K\)（\(p\le x\)），再保留范数不超过 \(x\) 的素理想。跳过分歧处和 \(S\)，在其余素理想 \(\mathfrak p\) 处检查 Frobenius。若只看分解型还不能判定，可取 \(\mathfrak P\mid\mathfrak p\)，在分解群中找出对剩余域扩张的一个生成元取 \(\mathrm N\mathfrak p\) 次幂的元素，再检验它是否属于 \(C\)。
+
+\ProseParagraphBreak
+
+\cref{n1:thm:chebotarev-dirichlet}保证存在合格素理想，而任意固定范数界以内只有有限个待查项，所以搜索必定终止。要验证所得范数最小，只需给出首个合格素理想，并说明所有范数更小的素理想为何被排除。
+
+\ProseParagraphBreak
+
+例如在\cref{n1:exm:frobenius-quartic-s4}中，模 \(7\) 已经得到 \((1,3)\) 型，所以只需排除 \(2,3,5\)。模 \(2\) 的约化不可约。\(f\) 在 \(\mathbb F_3\) 上的取值为 \(2,2,1\)，在 \(\mathbb F_5\) 上的取值为 \(4,4,3,2,1\)，都没有根，因此也都没有一次因子。这就证明 \(7\) 最小。这里先找到了一个合格素数作为上界。若换一个扩张，仅凭这类素数的密度，能否在搜索之前给出上界？
+
+\begin{example}\label{n1:exm:least-inert-prime-density}
+	给定任意 \(B\ge2\)，要使所有 \(p\le B\) 都在同一个二次域中分裂，可以构造一个二次式，使它在每个这样的 \(p\) 处都约化为 \(X(X-1)\)。为此取 \(m\) 为不超过 \(B\) 的全体素数之积，令多项式为 \(X^2-X-m^2\)。它的判别式 \(1+4m^2\) 介于两个相邻平方 \((2m)^2\) 与 \((2m+1)^2\) 之间，所以分裂域确为二次域。对每个 \(p\le B\)，因 \(p\mid m\)，约化后有 \(0,1\) 两个互异的根，故 \(p\) 完全分裂。于是最小惰性素数大于 \(B\)，而无论 \(B\) 取多大，惰性素数的 Dirichlet 密度都是 \(1/2\)。
+\end{example}
+
+要从扩张的数据预先给出搜索上限，可以考察
+\[
+	\pi_C(x)=\#\{\mathfrak p\in S_C(L/K):\mathrm N\mathfrak p\le x\},
+\]
+这里 \(S_C(L/K)\) 是式~\eqref{n1:eq:frobenius-set-of-places}中的素位置集。假设已知在给定范围内有可计算的误差界
+\[
+	\left|\pi_C(x)-\frac{|C|}{|G|}\int_2^x\frac{\mathrm dt}{\log t}\right|
+	\le E_{L/K,C}(x).
+\]
+如果 \(x\) 在误差界适用的范围内，且积分主项减去 \(E_{L/K,C}(x)\) 仍大于 \(\#S\)，那么 \(\pi_C(x)>\#S\)，删去 \(S\) 后至少剩下一个。这就给出了最小范数的上界。要把这个方法用于一族扩张，还需要知道误差和适用范围怎样依赖扩张次数与判别式，见第二卷第~10.5.3~小节。无条件以及广义 Riemann 假设下的具体误差界见第二卷第~10.5.4~小节。

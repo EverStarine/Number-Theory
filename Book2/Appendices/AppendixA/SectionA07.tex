@@ -1,0 +1,42 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2698 行。
+\section{素数定理与 \texorpdfstring{\(\zeta\)}{\NumberTheoryPdfZeta{}} 函数在 \texorpdfstring{\(\Re s=1\)}{Re(s)=1} 上的无零性}
+\label{n2:sec:A07}
+
+本附录用 \(\Lambda\) 的有限卷积证明了 \(\psi(x)\sim x\)。在\subsecref{n2:subsec:0806:01}的解析证明中，同一组系数出现在 \(-\zeta'/\zeta\) 的 Dirichlet 级数中。这个级数还可以写成关于 \(\psi\) 的积分。对 \(\Re s>1\)，有
+\[
+ D(s)=-\frac{\zeta'(s)}{\zeta(s)}
+      =\sum_{n\ge1}\frac{\Lambda(n)}{n^s}
+      =s\int_1^\infty\frac{\psi(u)}{u^{s+1}}\,\mathrm du .
+\]
+最后一步可逐项积分，因为在 \(\sigma=\Re s>1\) 时，\(\sum\Lambda(n)n^{-\sigma}\) 收敛。从这里出发，有两个相反方向的问题。知道 \(D(s)\) 在 \(\Re s=1\) 附近的性质，能否求出 \(\psi(x)\) 的主项？反过来，已经知道 \(\psi(x)\sim x\)，能对边界上的零点说什么？
+
+\ProseParagraphBreak
+
+从边界回到计数时，先由 \(\zeta\) 在 \(1\) 的单极点求得 \(D(s)\) 的主部 \(1/(s-1)\)。在其余高度，\cref{n2:prop:pnt-zeta-right-line}利用 \(3+4\cos u+\cos(2u)\ge0\) 排除 \(\zeta(1+it)=0\) 的可能。于是 \(D(s)-1/(s-1)\) 在整条直线上有连续边界值。再用 \(\Lambda(n)\ge0\)，\cref{n2:thm:pnt-tauber-boundary}便给出 \(\psi(x)\sim x\)。同一个非负性条件在\secref{n2:sec:A04}中使 \(\psi(x)\) 随 \(x\) 单调不减，从而限制了归一化误差的下降速度。
+
+\ProseParagraphBreak
+
+反过来，即使只知道素数定理的计数形式 \(\pi(x)\sim x/\log x\)，也能恢复 \(\psi(x)\sim x\)。对 \(\log p\) 作部分求和，得到
+\[
+ \theta(x)=\pi(x)\log x-\int_2^x\frac{\pi(u)}u\,\mathrm du .
+\]
+因为 \(\pi(u)/u\to0\)，积分为 \(o(x)\)，而第一项渐近于 \(x\)。由式~\eqref{n2:eq:appa:power-gap}即得 \(\psi(x)\sim x\)。
+
+\ProseParagraphBreak
+
+要看这个渐近式怎样排除边界零点，写 \(R(u)=\psi(u)-u=o(u)\)。由本节开头的积分公式，
+\[
+ D(s)=\frac{s}{s-1}+s\int_1^\infty\frac{R(u)}{u^{s+1}}\,\mathrm du
+ \qquad(\Re s>1).
+\]
+ 固定 \(t\ne0\)，令 \(s=1+h+it\)，其中 \(h>0\)。当 \(h\downarrow0\) 时，\(|s|\) 有界，且 \(hs/(s-1)\to0\)。只须证明误差积分乘 \(h\) 后也趋于零。给定 \(\varepsilon>0\)，取 \(Y\ge1\) 使 \(u\ge Y\) 时 \(|R(u)|\le\varepsilon u\)。积分在 \([1,Y]\) 上的部分有界，乘 \(h\) 后趋于零。在 \([Y,\infty)\) 上，积分乘 \(h\) 后的绝对值至多为
+\[
+ \varepsilon h\int_Y^\infty u^{-1-h}\,\mathrm du
+      =\varepsilon Y^{-h}\le\varepsilon .
+\]
+由于 \(\varepsilon\) 任意，得到 \(hD(1+h+it)\to0\)。若 \(\zeta\) 在 \(1+it\) 有 \(m\) 重零点，局部分解 \(\zeta(s)=(s-1-it)^m g(s)\)、\(g(1+it)\ne0\) 却会给出 \(hD(1+h+it)\to-m\)。所以初等证明所得的计数渐近式，结合 \(\zeta\) 在该点的全纯性，也排除了这个零点。这里固定了一个 \(t\)。若要估计零点与整段边界的距离，还须控制不同高度处的函数值。\cref{n2:thm:zeta-classical-pnt-error}所给的定量余项，就用到了随高度变化的无零区域。
+
+ \ProseParagraphBreak
+
+ Selberg 原文以 \(\theta\) 为计数函数。式~(2.8)、(2.9) 给出按素数求和的对称公式，式~(2.12) 给出带负号的误差递推，之后用区间上的估计推进证明\cite[第~309--310~页，式~(2.8)、(2.9)、(2.12)；第~311--313~页，第~3--4~节]{Selberg-Elementary-PNT-1949}。本附录保留素数幂，两次代入递推后在连续的对数变量上求平均。两种做法都需要找出误差绝对值确实小于逐点上界的区间，这些区间才会降低平均的上界。

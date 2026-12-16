@@ -1,0 +1,128 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 7.5 Dirichlet 单位定理
+% 纲要位置：数论计划纲要.md，第 421 行。
+
+\section{Dirichlet 单位定理}
+\label{n1:sec:0705}
+
+在 \(\mathbb Z[\sqrt2]\) 中，范数一单位只需由 \(3+2\sqrt2\) 和 \(-1\) 生成。对一般数域，除去单位根，还需要多少个单位才能生成整数环的全部单位？可以先把单位相乘变成向量相加，再用格的秩来回答。
+
+\ProseParagraphBreak
+
+单位 \(3+2\sqrt2\) 在一个实嵌入下大于 \(1\)，在另一个实嵌入下的值 \(3-2\sqrt2\) 恰是它的倒数。把这两个正数取对数，所得坐标互为相反数。一般数域的单位可能有更多实嵌入值，也可能有非实嵌入值。把各嵌入值的绝对值取对数后，单位相乘对应向量相加，范数的绝对值等于 \(1\) 对应一条线性方程。这样，求单位群的秩就成为研究这些向量在超平面中如何分布的问题。
+
+% 纲要位置：数论计划纲要.md，第 423 行。
+\subsection{实复嵌入的对数映射及范数超平面}
+\label{n1:subsec:0705:01}
+
+设 \(K\) 为数域，\(A=\mathcal O_K\)，其签名为 \((r_1,r_2)\)。将所有实嵌入以及每对共轭非实嵌入中的一个依次记为 \(\sigma_1,\ldots,\sigma_s\)，其中 \(s=r_1+r_2\)。实嵌入的权数取 \(d_i=1\)，非实嵌入的权数取 \(d_i=2\)。对 \(a\in K^\times\)，令
+\begin{equation}\label{n1:eq:unit-log-map}
+	L(a)\coloneqq (L_1(a),\ldots,L_s(a)),\qquad
+	L_i(a)\coloneqq d_i\log\lvert\sigma_i(a)\rvert .
+\end{equation}
+改选一对非实嵌入中的另一个，复绝对值相同，坐标也相同。由\cref{n1:thm:conjugate-trace-norm}的范数乘积公式，\(\sum_iL_i(a)=\log\lvert\operatorname N_{K/\mathbb Q}(a)\rvert\)。
+
+\ProseParagraphBreak
+
+当 \(a\in A\setminus\{0\}\) 时，\cref{n1:prop:ideal-norm-multiplicative}给出 \(\lvert\operatorname N_{K/\mathbb Q}(a)\rvert=[A:aA]\)。所以 \(a\) 为单位当且仅当它的绝对范数等于 \(1\)。特别地，单位群 \(U=A^\times\) 的像包含在超平面
+\[
+	H\coloneqq\{y\in\mathbb R^s:\textstyle\sum_{i=1}^s y_i=0\}
+\]
+内。这个同态通常称为\term[duishuqianru]{对数嵌入}[logarithmic embedding]。由于 \(L(u)=L(-u)\)，它在 \(U\) 上并非单射。下面将证明，模去单位根后得到的映射是单射，并确定它的像在 \(H\) 中张成多大的子空间。
+
+% 纲要位置：数论计划纲要.md，第 424 行。
+\subsection{核为单位根的证明}
+\label{n1:subsec:0705:02}
+
+数域 \(K\) 中满足 \(\zeta^m=1\)（某个 \(m\ge1\)）的元素构成一个群，称为 \(K\) 的\term[danweigenqun]{单位根群}[group of roots of unity]，记作 \(\mu(K)\)。\symidx{\(\mu(K)\)：数域 \(K\) 的单位根群}这样的 \(\zeta\) 与它的逆都满足首一方程 \(X^m-1=0\)，所以都在 \(A\) 中。
+
+\begin{lemma}\label{n1:lem:unit-log-kernel}
+	设 \(K\) 为数域。对数同态 \(L:\mathcal O_K^\times\to H\) 的核是 \(\mu(K)\)，它是有限循环群。
+\end{lemma}
+\begin{proof}
+	若 \(\zeta^m=1\)，则每个 \(\sigma_i(\zeta)\) 的绝对值都是 \(1\)，故 \(L(\zeta)=0\)。反过来，若单位 \(u\) 满足 \(L(u)=0\)，则 \(1,u,u^2,\ldots\) 的每个嵌入值都有绝对值 \(1\)。在 Minkowski 嵌入下，这些幂都属于整数环的格，而且都落在实闭区间 \([-1,1]\) 与复闭单位圆盘的直积中。由\cref{n1:prop:ideal-covolume}，整数环的像是满格，在这个有界集中只有有限多个点。因此 \(u^j=u^k\) 对某些 \(0\le j<k\) 成立，得 \(u^{k-j}=1\)。同一有界集也包含所有单位根的像，故 \(\mu(K)\) 有限。由\cref{n1:thm:finite-field-subgroup-cyclic}，域的乘法群中每个有限子群都是循环群。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 425 行。
+\subsection{有界嵌入与对数像的离散性}
+\label{n1:subsec:0705:03}
+
+若一批单位的对数坐标都落在同一个有界集内，它们在各个嵌入下的绝对值就同时有上界。具体地，若 \(L_i(u)\le M\) 对每个 \(i\) 成立，则 \(\lvert\sigma_i(u)\rvert\le\exp(M/d_i)\)。用这些数作半径，所得区间与圆盘的直积有界，只能含有限多个整数环格点。因此 \(L(U)\) 与 \(H\) 的每个有界子集都只有有限多个交点。特别地，可在原点周围取一个小球，使其中没有 \(L(U)\) 的其他点。于是 \(L(U)\) 是 \(H\) 的离散加法子群。
+
+\ProseParagraphBreak
+
+由\cref{n1:thm:lattice-basis}，离散子群 \(L(U)\) 的秩等于它的实线性张成空间的维数，故至多为 \(s-1\)。还要排除 \(L(U)\) 落在 \(H\) 的真子空间中的可能。为此，下面从任意给定的 \(y\in H\) 出发，构造一个单位，使它的对数向量到 \(y\) 的距离不超过一个只依赖于 \(K\) 的常数。
+
+% 纲要位置：数论计划纲要.md，第 426 行。
+\subsection{凸体方法构造受控范数元素}
+\label{n1:subsec:0705:04}
+
+先找一个非零整元，使各个对数坐标接近给定的 \(y=(y_1,\ldots,y_s)\in H\)。要求第 \(i\) 个坐标至多超过 \(y_i\) 一个常数 \(B>0\)，就在第 \(i\) 个实区间或复圆盘中取半径 \(\exp((y_i+B)/d_i)\)。在实区间中，长度与半径成正比，在复圆盘中，面积与半径的平方成正比。这正好抵消了半径公式中实、复位置的权数差别。由于 \(\sum_i y_i=0\)，直积的体积只由 \(B\) 决定，可以统一选取 \(B\) 来应用凸体定理。
+
+\begin{lemma}\label{n1:lem:unit-direction-element}
+	设 \(K\) 是签名为 \((r_1,r_2)\) 的数域，\(s=r_1+r_2\)，\(L,H\) 如\eqref{n1:eq:unit-log-map}及其后的定义。存在仅依赖于 \(K\) 的 \(B>0\)，使每个 \(y\in H\) 都对应一个非零整元 \(a\)，满足
+	\[
+		-(s-1)B\le L_i(a)-y_i\le B\quad(1\le i\le s),
+		\qquad \lvert\operatorname N_{K/\mathbb Q}(a)\rvert\le e^{sB}.
+	\]
+\end{lemma}
+\begin{proof}
+	置 \(n=r_1+2r_2\)。上述直积 \(C_y\) 是关于原点对称的紧凸集。按实部、虚部坐标的通常体积计算，每个实区间贡献 \(2e^{y_i+B}\)，每个复圆盘贡献 \(\pi e^{y_i+B}\)。因此 \(\operatorname{vol}(C_y)=2^{r_1}\pi^{r_2}e^{sB}\)。由\cref{n1:prop:ideal-covolume}，整数环的嵌入格余体积为 \(2^{-r_2}\sqrt{\lvert d_K\rvert}\)。把 \(B\) 取得足够大，使 \(\operatorname{vol}(C_y)>2^n\,2^{-r_2}\sqrt{\lvert d_K\rvert}\)。由\cref{n1:thm:minkowski-first}，\(C_y\) 中有一个非零格点，对应某个 \(a\in A\)。
+
+	半径的选取给出 \(L_i(a)-y_i\le B\)。将所有坐标之差求和，得到 \(\log\lvert\operatorname N_{K/\mathbb Q}(a)\rvert\le sB\)。另一方面，非零整元的范数是非零整数，所以这个和至少为 \(0\)。除第 \(i\) 项之外的 \(s-1\) 项都至多为 \(B\)，故第 \(i\) 项至少为 \(-(s-1)B\)。这样，范数的整数性也给出了每个对数坐标的下界。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 427 行。
+\subsection{有限理想数据与单位的提取}
+\label{n1:subsec:0705:05}
+
+上一个引理给出的 \(a\) 只是非零整元，绝对范数可能大于 \(1\)。要把它换成单位，可以除以生成同一个主理想的整元。因为 \(\mathrm N(aA)=\lvert\operatorname N_{K/\mathbb Q}(a)\rvert\le e^{sB}\)，由\cref{n1:lem:finitely-many-ideals-of-bounded-norm}，只会遇到有限多个主理想。预先对每个这样的主理想选一个生成元，记为 \(b_1,\ldots,b_h\)。给定 \(a\)，取 \(b_j\) 使 \(aA=b_jA\)。这时 \(a/b_j\) 和 \(b_j/a\) 都是整元，所以 \(u=a/b_j\) 是单位，且
+\[
+	L(u)=L(a)-L(b_j).
+\]
+随着 \(y\) 变化，所减去的 \(L(b_j)\) 只有有限种可能。因而先前对 \(L(a)\) 与 \(y\) 的误差界只需增加一个固定常数，就能控制 \(L(u)\) 与 \(y\) 的误差。
+
+% 纲要位置：数论计划纲要.md，第 428 行。
+\subsection{对数超平面中各方向的控制}
+\label{n1:subsec:0705:06}
+
+\begin{proposition}\label{n1:prop:unit-log-cocompact}
+	设 \(K\) 为数域，\(U=\mathcal O_K^\times\)，\(H\) 为其范数超平面。存在常数 \(D>0\)，对每个 \(y\in H\) 都有 \(u\in U\) 使 \(\max_i\lvert y_i-L_i(u)\rvert\le D\)。于是 \(H/L(U)\) 为紧群，且 \(L(U)\) 的实线性张成空间等于 \(H\)。
+\end{proposition}
+\begin{proof}
+	用\cref{n1:lem:unit-direction-element}对 \(y\) 选取 \(a\)，再从预选的生成元中取 \(b_j\) 使 \(aA=b_jA\)。置 \(M=\max_{i,j}|L_i(b_j)|\)，从 \(u=a/b_j\) 的坐标得 \(\lvert y_i-L_i(u)\rvert\le sB+M\)。取 \(D=sB+M\)。每个陪集 \(y+L(U)\) 都有一个代表 \(y-L(u)\) 落在 \(H\cap[-D,D]^s\) 中。于是商群 \(H/L(U)\) 是这个紧集在商映射下的连续像，因而也紧。
+
+	若 \(L(U)\) 的实线性张成空间 \(W\) 严格包含在 \(H\) 内，在 \(H\) 中取垂直于 \(W\) 的单位向量 \(v\)。每个 \(tv\)（\(t>0\)）与 \(W\) 的欧氏距离为 \(t\)，但第一部分说明它与某个 \(L(u)\in W\) 的欧氏距离至多为 \(\sqrt{s}D\)。取 \(t>\sqrt{s}D\) 即得矛盾。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 429 行。
+\subsection{满秩格与单位群结构定理}
+\label{n1:subsec:0705:07}
+
+单位的对数像是离散子群，其实线性张成空间是整个 \(H\)，所以它是 \(H\) 中的满格。选择这个格的一组基，再为各基向量选取对应的单位，便得到\term[Dirichletdanweidingli]{Dirichlet 单位定理}[Dirichlet's unit theorem]。关于对数格和单位群的关系，亦可参看\cite[定理~5.1、5.9]{Milne-ANT}。
+
+\begin{theoremdefinition}[Dirichlet 单位定理]\label{n1:thm:dirichlet-unit}
+	设 \(K\) 为签名 \((r_1,r_2)\) 的数域，\(r=r_1+r_2-1\)。存在单位 \(\varepsilon_1,\ldots,\varepsilon_r\)，使得每个 \(u\in\mathcal O_K^\times\) 唯一写成
+	\[
+		u=\zeta\,\varepsilon_1^{m_1}\cdots\varepsilon_r^{m_r},
+		\qquad \zeta\in\mu(K),\quad m_1,\ldots,m_r\in\mathbb Z .
+	\]
+	因而 \(\mathcal O_K^\times\simeq\mu(K)\times\mathbb Z^r\)。称 \(r\) 为 \(K\) 的\term[danweizhi]{单位秩}[unit rank]，称这样的 \(\varepsilon_1,\ldots,\varepsilon_r\) 为一组\term[jibendanwei]{基本单位}[fundamental units]。
+\end{theoremdefinition}
+\begin{proof}
+	由\cref{n1:prop:unit-log-cocompact}和对数像的离散性，应用\cref{n1:thm:lattice-basis}，取 \(L(U)\) 的一组格基 \(v_1,\ldots,v_r\)，并选单位 \(\varepsilon_j\) 使 \(L(\varepsilon_j)=v_j\)。对给定的 \(u\)，把 \(L(u)\) 在这组基下写作 \(\sum_j m_jv_j\)，系数是唯一的一组整数。此时 \(u\prod_j\varepsilon_j^{-m_j}\) 的对数为零，按\cref{n1:lem:unit-log-kernel}，它属于 \(\mu(K)\)。各个指数确定后，这个单位根也唯一。秩为零时取空乘积，结论仍然成立。
+\end{proof}
+
+在 \(\mathbb Q\) 和虚二次域中 \(r=0\)，每个单位都是单位根，例如 \(\mathbb Z[i]^\times=\{1,-1,i,-i\}\)，这也可由 \(a^2+b^2=1\) 直接看出。
+
+% 纲要位置：数论计划纲要.md，第 430 行。
+\subsection{实二次模型、秩公式和生成元核验}
+\label{n1:subsec:0705:08}
+
+实二次域有两个实嵌入。由\cref{n1:thm:dirichlet-unit}，单位的对数像是直线 \(y_1+y_2=0\) 上的满格，单位秩为 \(1\)。找到一个非零对数向量以后，仍须核验它能否生成整个格。
+
+\begin{example}[\(\mathbb Q(\sqrt5)\) 中两个序的基本单位]\label{n1:exm:fundamental-unit-five}
+	取 \(K=\mathbb Q(\sqrt5)\)，以 \(\sqrt5>0\) 指定第一个嵌入。令 \(\varepsilon=(1+\sqrt5)/2\)，则由\cref{n1:thm:quadratic-integers}，\(A=\mathbb Z[\varepsilon]\)。因 \(\varepsilon^2-\varepsilon-1=0\)，它是范数为 \(-1\) 的单位。若还有单位 \(v\) 满足 \(1<v<\varepsilon\)，则它的共轭为 \(1/v\) 或 \(-1/v\)。范数为 \(1\) 时，\(2<v+1/v<\varepsilon+1/\varepsilon=\sqrt5<3\)。范数为 \(-1\) 时，\(0<v-1/v<\varepsilon-1/\varepsilon=1\)。两个开区间内都没有整数，与整元的迹为整数矛盾。对任意正单位 \(u\)，选整数 \(k\) 使 \(1\le u\varepsilon^{-k}<\varepsilon\)，只可能有 \(u=\varepsilon^k\)。负单位再添符号，得 \(A^\times=\{\pm\varepsilon^k:k\in\mathbb Z\}\)。
+
+	再看子序 \(\mathbb Z[\sqrt5]=\mathbb Z+2\mathbb Z\varepsilon\)。元素 \(a+b\varepsilon\)（\(a,b\in\mathbb Z\)）属于它当且仅当 \(b\) 为偶数。因 \(1,\varepsilon\) 是整基，这等价于该元素模 \(2A\) 的像属于 \(\mathbb F_2\)。多项式 \(X^2-X-1\) 模 \(2\) 无根，故 \(A/2A\simeq\mathbb F_4\)。其中 \(\varepsilon\) 的像既非 \(0\) 也非 \(1\)，在三阶乘法群中的阶为 \(3\)。因 \(\mathbb F_2^\times=\{1\}\)，单位 \(\pm\varepsilon^k\) 属于该序当且仅当 \(3\mid k\)，其逆也满足此条件。在这个序中，大于 \(1\) 的最小单位为 \(\varepsilon^3=2+\sqrt5\)。又因 \(N(\varepsilon)=-1\)，范数为 \(1\) 还要求 \(k\) 为偶数，故大于 \(1\) 的最小范数一单位为 \(\varepsilon^6=9+4\sqrt5\)。
+\end{example}

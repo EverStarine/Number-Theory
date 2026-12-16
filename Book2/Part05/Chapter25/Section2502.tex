@@ -1,0 +1,97 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2278 至 2283 行。
+
+\section{Hecke 代数的乘法关系}
+\label{n2:sec:2502}
+
+要解释 \(T_p^2\) 与 \(T_{p^2}\) 相差哪一项，可以从\hyperref[n2:sec:2501]{上一节}的系数公式入手。连续两次抽取下标为 \(p\) 的倍数的系数，等于一次抽取下标为 \(p^2\) 的倍数的系数。但当 \(p\nmid N\) 时，\(T_p\) 还会把 \(q\) 换成 \(q^p\)，乘上 \(\chi(p)p^{k-1}\) 后加回去。两次作用时，若先把下标乘 \(p\)，再取下标为 \(p\) 的倍数的系数，就会回到原展开。把这两种操作分别记下来，便可在算子乘积中找出这一项。
+
+\subsection{互素乘法及素数幂递推}
+\label{n2:subsec:2502:01}
+
+固定层 \(N\)、整数权 \(k\ge2\) 以及模 \(N\) 的 Dirichlet 特征 \(\chi\)，在不与 \(N\) 互素的整数上令 \(\chi\) 等于零。先对任意系数列 \(a=(a_r)_{r\ge0}\) 作两种运算：
+\[
+ (P_pa)_r=a_{pr},\qquad
+ (V_pa)_r=
+ \begin{cases}a_{r/p},&p\mid r,\\0,&p\nmid r.\end{cases}
+\]
+在幂级数中，\(V_p\) 就是以 \(q^p\) 代换 \(q\)。这些运算单独作用时模形式的层可能改变。在同一素数处有 \(P_pV_p=1\)；反过来 \(V_pP_p\) 却把下标不被 \(p\) 整除的系数全部删掉。在两个不同的素数处，上述运算两两可交换。例如当 \(p\ne l\) 时，\(l\mid pr\) 当且仅当 \(l\mid r\)，所以 \(P_pV_l=V_lP_p\)。
+
+\ProseParagraphBreak
+
+令 \(\beta_p=\chi(p)p^{k-1}\)。用式~\eqref{n2:eq:2501:coefficients} 在 \(n=p^j\) 处逐项比较，\(T_{p^j}\) 在系数列上的作用为
+\begin{equation}\label{n2:eq:2502:shift}
+ H_j=\sum_{b=0}^j\beta_p^b V_p^bP_p^{\,j-b},\qquad H_0=1 .
+\end{equation}
+这里 \(b=0\) 的系数总取 \(1\)。事实上，只有 \(p^b\mid r\) 时，第 \(b\) 项才保留原来下标 \(p^{j-b}(r/p^b)\) 的系数。一般地，将 \(n\) 分解成素数幂，将 \(d\mid(n,r)\) 按各素数处的指数分解，式~\eqref{n2:eq:2501:coefficients} 就是这些 \(H_j\) 在相应素数处的乘积。因此 \((m,n)=1\) 时 \(T_mT_n=T_{mn}\)。
+
+\begin{proposition}\label{n2:prop:2502:algebra}
+ 在 \(M_k(\Gamma_0(N),\chi)\) 上，\(T_1=1\)。对素数 \(p\)，记 \(\beta_p=\chi(p)p^{k-1}\)。当 \(j\ge1\) 时，有
+ \[
+ T_pT_{p^j}=T_{p^{j+1}}+\beta_p T_{p^{j-1}}.
+ \]
+ 对任意正整数 \(m,n\) 则有
+ \begin{equation}\label{n2:eq:2502:algebra}
+        T_mT_n=\sum_{d\mid(m,n)}\chi(d)d^{k-1} T_{mn/d^2}.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 将 \(H_j\) 左乘 \(H_1=P_p+\beta_pV_p\)。由 \(P_pV_p=1\)，\(P_pH_j\) 的第零项为 \(P_p^{j+1}\)，其余各项用 \(P_pV_p^b=V_p^{b-1}\)，再将指标 \(b\) 减一，合为 \(\beta_pH_{j-1}\)。而 \(\beta_pV_pH_j\) 恰给出 \(H_{j+1}\) 中除 \(P_p^{j+1}\) 外的各项，于是得到递推。
+
+ 递推还表明所有 \(H_j\) 都是 \(H_1\) 的多项式，故它们彼此可交换。固定 \(a\)，对 \(b=0,\ldots,a\) 作归纳，可得
+ \[
+ H_aH_b=\sum_{u=0}^{b}\beta_p^u H_{a+b-2u}.
+ \]
+ \(b=0\) 显然，\(b=1\) 正是刚证的递推。若 \(1\le b<a\)，用 \(H_{b+1}=H_1H_b-\beta_p H_{b-1}\) 推进一步。将 \(H_1H_{a+b-2u}\) 展开，每个下标至少为 \(a-b\ge1\)，所以都能使用递推。下标降低一的那组项与 \(\beta_pH_aH_{b-1}\) 相消，只剩下末项 \(\beta_p^{b+1}H_{a-b-1}\)；下标提高一的各项则全部保留。这正是 \(b+1\) 的公式。最后按不同素数相乘，将所选的 \(p^u\) 相乘记为 \(d\)，便得到式~\eqref{n2:eq:2502:algebra}。这些等式在每个 Fourier 系数上成立，由\cref{n2:prop:2403:expansion}，也是模形式的等式。
+\end{proof}
+
+固定上述空间，由全部 \(T_n\) 在其自同态环中生成的整系数代数称为\term[Heckedaishu]{Hecke 代数}[Hecke algebra]。乘法公式的右端关于 \(m,n\) 对称，故这个代数是交换的。
+
+\subsection{坏素数处的 \texorpdfstring{\(U_p\)}{\detokenize{U_p}} 算子}
+\label{n2:subsec:2502:02}
+
+若 \(p\mid N\)，则 \(\beta_p=0\)。此时将 \(T_p\) 专记为 \(U_p\)，它在展开上就按 \(a_r(U_pf)=a_{pr}(f)\) 抽取系数。于是
+\[
+     U_p^j=T_{p^j},\qquad
+     U_pT_m=T_mU_p\qquad(m\ge1).
+\]
+第一式与 \(p\) 在 \(N\) 中的指数无关。即使 \(\chi\) 由较低层的特征诱导而来，在计算这一层的 Hecke 算子时，也必须用当前模 \(N\) 的补零约定。
+
+\ProseParagraphBreak
+
+例如将 \(\Delta(z)=\sum_{r\ge1}\tau(r)q^r\) 从层一看作层二的形式。同一个函数在层一满足 \(T_2\Delta=-24\Delta\)，故对每个 \(r\ge1\) 有
+\[
+      \tau(2r)=-24\tau(r)-2^{11}\tau(r/2)
+\]
+（非整数下标取零）。到了层二，这条等式的左边正是 \(U_2\Delta\) 的第 \(r\) 个系数，所以 \(U_2\Delta=-24\Delta-2^{11}\Delta(2z)\)。这里 \(\Delta(2z)\) 的展开从 \(q^2\) 开始，只比较 \(q\) 的系数就会漏掉这一项。
+
+\subsection{特征分量上的 Hecke 算子}
+\label{n2:subsec:2502:03}
+
+在 \(\Gamma_1(N)\) 上，可按钻石算子的本征值把模形式分成不同特征的子空间。由\hyperref[n2:sec:2501]{上一节}的构造，每个 \(T_n\) 保持各个子空间，所以钻石算子和 \(T_n\) 交换。若在所有特征子空间上合起来写乘积公式，式~\eqref{n2:eq:2502:algebra} 中 \(d\) 与 \(N\) 互素的项应将 \(\chi(d)\) 写成钻石算子 \(\langle d\rangle\)，其余项省去。
+
+\ProseParagraphBreak
+
+此外，函数 \(f^c(z)=\overline{f(-\bar z)}\) 的 Fourier 系数是 \(\overline{a_r(f)}\)。若 \(f\) 具有特征 \(\chi\)，则 \(f^c\) 具有特征 \(\bar\chi\)：在变换律中将矩阵的非对角元 \(b,c\) 变号，右下元 \(d\) 保持不变，再取复共轭即可。映射 \(z\mapsto-\bar z\) 也置换有理尖点，保持各尖点的全纯性及消失性。对式~\eqref{n2:eq:2501:coefficients} 逐项取共轭，便把特征 \(\chi\) 下的算子换成特征 \(\bar\chi\) 下的算子。
+
+\ProseParagraphBreak
+
+在固定特征 \(\chi\) 的尖点空间上，还可以取 \(T_n\) 关于 Petersson 内积的伴随。\hyperref[n2:sec:2503]{下一节}将由积分证明，当 \((n,N)=1\) 时，这个伴随等于 \(\overline{\chi(n)}T_n\)；这条等式将使不同好本征值对应的空间正交。
+
+\subsection{本征形式的局部 Euler 因子}
+\label{n2:subsec:2502:04}
+
+回到固定的特征 \(\chi\)。设 \(f=\sum_{n\ge1}a_nq^n\in S_k(\Gamma_0(N),\chi)\) 是所有 \(T_n\) 的共同本征形式，并已归一化为 \(a_1=1\)。比较 \(T_nf\) 的一次项系数，可知 \(T_nf=a_nf\)。把算子乘法公式作用于 \(f\)，得到 \(a_{mn}=a_ma_n\)（\((m,n)=1\)）以及
+\[
+       a_{p^{j+1}}=a_p a_{p^j}-\beta_p a_{p^{j-1}}\qquad(j\ge1).
+\]
+把下标为 \(p\) 的幂的系数写成形式幂级数 \(\sum_{j\ge0}a_{p^j}X^j\)。乘以 \(1-a_pX+\beta_pX^2\) 后，常数项是 \(a_1=1\)，一次项系数是 \(a_p-a_pa_1=0\)，其余系数由递推式也都为零。于是得到 \(p\) 处的局部 Euler 因子
+\begin{equation}\label{n2:eq:2502:euler}
+      \sum_{j\ge0}a_{p^j} X^j
+        =\frac{1}{1-a_p X+\chi(p)p^{k-1}X^2}.
+\end{equation}
+当 \(p\mid N\) 时，分母变成 \(1-a_p X\)。若此时还有 \(a_p=0\)，整个局部因子就是 \(1\)。在各处取 \(X=p^{-s}\)。由互素乘法，各局部因子的乘积中 \(n^{-s}\) 的系数恰为 \(a_n\)。\chapref{n2:ch:26}将讨论把这个逐系数等式看作解析函数等式时的收敛域。
+
+\ProseParagraphBreak
+
+例如对层一的 \(\Delta\)，\(\tau(3)=252\)，故 \(\tau(9)=252^2-3^{11}=-113643\)。又因 \(2,9\) 互素，\(\tau(18)=(-24)(-113643)=2727432\)。这两个计算分别用了同一素数处的二阶递推和不同素数处的乘法。

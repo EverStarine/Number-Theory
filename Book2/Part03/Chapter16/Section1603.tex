@@ -1,0 +1,147 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 1935 至 1941 行。
+
+\section{按导子估计特征和}
+\label{n2:sec:1603}
+
+\hyperref[n2:sec:1602]{上一节}的大筛只对本原特征求和，等差数列的正交公式却要用模 \(q\) 的全部特征。将每个特征还原到诱导它的本原特征时，\cref{n2:lem:bv-imprimitive-prime-powers}给出了素数幂上的修正。同一个本原特征会在多少个模数下出现，合计有多大的权？
+
+\ProseParagraphBreak
+
+以模 \(3\) 的非主特征为例，比较诱导到模 \(6,9,12\) 后的取值。模 \(9\) 没有新增素因子，因此诱导特征在所有正整数上都保持原值。模 \(6,12\) 都新增了 \(2\)，两者都把偶数处的特征值改成零。由\cref{n2:lem:bv-imprimitive-prime-powers}可估出删去 \(2\) 的各次幂所带来的误差。把这三个特征还原到同一个模 \(3\) 的本原特征后，它所带的总权是 \(1/\varphi(6)+1/\varphi(9)+1/\varphi(12)=11/12\)。
+
+\subsection{小导子的 Siegel–Walfisz 估计}
+\label{n2:subsec:1603:01}
+
+固定 \(x\ge3\)，记 \(L=\log(2x)\)。对模 \(q\) 的特征 \(\chi\)，记 \(\delta_\chi=\mathbf1_{\chi=\chi_0}\)，其中 \(\chi_0\) 为该模数的主特征。用
+\[
+ E_x(\chi)\coloneqq
+  \sup_{0\le y\le x}\bigl|\psi(y,\chi)-\delta_\chi y\bigr|,
+ \qquad \psi(y,\chi)=\sum_{n\le y}\Lambda(n)\chi(n)
+\]
+记录这个特征在所有截断处的偏差绝对值的上确界。模 \(1\) 的唯一特征在所有正整数上恒为 \(1\)，故对应的是普通素数定理的余项。
+
+\begin{lemma}\label{n2:lem:bv-small-conductors}
+ 给定 \(K,H>0\)。若 \(\eta\) 是导子 \(r\le L^K\) 的本原特征，则
+ \[
+       E_x(\eta)\ll_{K,H} x L^{-H}.
+ \]
+\end{lemma}
+\begin{proof}
+ 若 \(y\le\sqrt x\)，用 \(\Lambda(n)\le L\) 即得
+ \(\lvert\psi(y,\eta)-\delta_\eta y\rvert\le\sqrt{x}(L+1)\)，这小于所求界的常数倍。
+ 以下先设 \(x\) 充分大。若 \(\sqrt x<y\le x\)，则 \(y\ge3\)，且 \(\log y\ge\tfrac12\log x\)。导子为 \(1\) 时，用\cref{n2:thm:zeta-classical-pnt-error}并适当减小指数中的常数，得
+ \(\lvert\psi(y)-y\rvert\ll x\exp(-c\sqrt{\log x})\)，其中 \(c>0\) 可有效计算。
+
+ 导子 \(r>1\) 时，本原特征 \(\eta\) 为非主特征，因而它在模 \(r\) 的单位群上的和为零。按单位类分组后，\(\psi(y,\eta)\) 是各个 \(\eta(a)\psi(y;r,a)\) 之和。从每个 \(\psi(y;r,a)\) 中扣去 \(y/\varphi(r)\)，总和不变，故
+ \[
+   \psi(y,\eta)=
+   \sum_{\substack{a\bmod r\\(a,r)=1}}\eta(a)
+    \left(\psi(y;r,a)-\frac{y}{\varphi(r)}\right).
+ \]
+ 由 \(\log y\ge\tfrac12\log x\) 可知 \(L^K\ll_K(\log y)^K\)。当 \(x\) 足够大时，可将常数吸收到一个 \(\log y\) 因子中，得到 \(r\le L^K\le(\log y)^{K+1}\)。因此可以用\cref{n2:thm:siegel-walfisz}估计每个括号内的差。再将至多 \(L^K\) 项相加，得
+ \(\lvert\psi(y,\eta)\rvert\ll_K L^K x\exp(-c_K\sqrt{\log x})\)。
+ 负指数项快于任何固定的负次对数幂趋于零，故这个估计对整段 \(y\) 一致地给出所求结论。增大常数即可包括有界的 \(x\)。
+\end{proof}
+
+\subsection{大导子的均值估计}
+\label{n2:subsec:1603:02}
+
+记星号表示对相应模数的所有本原特征求和。取实数 \(1\le D<Q\le\sqrt x\)，在 \(D<r\le Q\) 中本原特征全部非主。由\cref{n2:thm:bv-conductor-block}，对 \(1\le R\le\sqrt{x}\) 有
+\[
+ \sum_{R<r\le 2R}\frac{1}{\varphi(r)}
+   \sum_{\eta\bmod r}^{*}E_x(\eta)
+   \ll L^6\left(\frac{x}{R}+x^{19/20}+R\sqrt{x}\right).
+\]
+从 \(R=D\) 起逐次加倍，直到覆盖 \(Q\)。最后一个区间即使越过 \(Q\)，也可保留其中全部非负项。估计中 \(1/R\) 从 \(1/D\) 起按几何级数递减，故其和至多为 \(2/D\)。从最后一块往回数，\(R\) 从小于 \(Q\) 的端点按几何级数递减，各块的 \(R\) 之和小于 \(2Q\)。与 \(R\) 无关的项 \(x^{19/20}\) 在每个块出现一次，须乘块数 \(O(L)\)。所以
+\begin{equation}\label{n2:eq:bv-long-conductors}
+ \sum_{D<r\le Q}\frac{1}{\varphi(r)}
+   \sum_{\eta\bmod r}^{*}E_x(\eta)
+ \ll L^6\left(\frac{x}{D}+x^{19/20}L+Q\sqrt{x}\right).
+\end{equation}
+提高导子下限 \(D\) 可以减小第一项 \(x/D\)，但这就要另外估计更多的小导子。至于末项 \(Q\sqrt{x}\)，要使它比 \(x\) 小一个对数幂，就必须相应缩小模数上限 \(Q\)。
+
+\subsection{本原特征的诱导总权}
+\label{n2:subsec:1603:03}
+
+根据\cref{n2:thm:dirichlet-inducing-primitive}，每个模 \(q\) 的特征由唯一的本原特征 \(\eta\bmod r\) 诱导，且 \(r\mid q\)。反过来，对每个 \(r\mid q\) 和每个本原 \(\eta\bmod r\)，恰有一个模 \(q\) 的特征由它诱导。在权重为 \(1/\varphi(q)\) 的模数和中，固定 \(\eta\) 所带的总权由下引理估计。
+
+\begin{lemma}\label{n2:lem:bv-conductor-weight}
+ 对整数 \(r\ge1\) 和实数 \(Q\ge r\)，有
+ \[
+   \sum_{k\le Q/r}\frac1{\varphi(kr)}
+       \ll \frac{\log(2Q/r)}{\varphi(r)}
+ \]
+ 且隐常数绝对。
+\end{lemma}
+\begin{proof}
+ 由 Euler 函数的乘积公式，同一个素数若同时整除 \(k,r\)，它在 \(\varphi(k)\varphi(r)/(kr)\) 中给出两个因子 \(1-1/p\)，在 \(\varphi(kr)/(kr)\) 中只给出一个，故
+ \(\varphi(kr)\ge\varphi(k)\varphi(r)\)。为求 \(1/\varphi(k)\) 的和，展开
+ \[
+ \frac{k}{\varphi(k)}
+   =\prod_{p\mid k}\left(1+\frac1{p-1}\right)
+   =\sum_{d\mid k}\frac{\mu(d)^2}{\varphi(d)} .
+ \]
+在 \(\sum_{k\le Y}1/\varphi(k)\) 中，将每项写成 \(k^{-1}\) 乘上述约数和。换序并写 \(k=dm\)，内层就是 \(\sum_{m\le Y/d}1/m\)，外层带权 \(\mu(d)^2/(d\varphi(d))\)。若 \(Y\ge1\)，就得到
+ \[
+  \sum_{k\le Y}\frac1{\varphi(k)}
+   \le(1+\log Y)\sum_{d\ge1}\frac{\mu(d)^2}{d\varphi(d)}
+   =(1+\log Y)\prod_p\left(1+\frac1{p(p-1)}\right).
+ \]
+ 因 \(\sum_p1/(p(p-1))\le\sum_{n\ge2}1/(n(n-1))=1\)，乘积至多为 \(e\)。取 \(Y=Q/r\) 即得结论。
+\end{proof}
+
+\begin{example}\label{n2:exm:bv-induced-total-weight}
+ 在 \(q\le18\) 的范围内，模 \(3\) 的非主特征恰好可以诱导到 \(3,6,9,12,15,18\) 六个模数上。把所有这些特征还原到模 \(3\) 后，总权为
+ \[
+   \frac12+\frac12+\frac16+\frac14+\frac18+\frac16
+     =\frac{41}{24}.
+ \]
+ 其中模 \(3\) 和模 \(9\) 的单位条件相同，模 \(6\) 和模 \(12\) 又都删去偶数；模数求和仍须按每个模数自身的 \(\varphi(q)\) 计权。
+\end{example}
+
+\subsection{由本原特征到模数平均}
+\label{n2:subsec:1603:04}
+
+设 \(\chi\bmod q\) 由本原特征 \(\eta\bmod r\) 诱导。因为 \(\chi\) 是主特征当且仅当 \(r=1\)，所以 \(\delta_\chi=\delta_\eta\)。由\cref{n2:lem:bv-imprimitive-prime-powers}，删去 \(p\mid q,\ p\nmid r\) 处的素数幂对每个端点的影响至多为 \(\omega(q)L\)，其中 \(\omega(q)\) 计不同素因子。因此先在这个特征内取上确界，仍有
+\[
+        E_x(\chi)\le E_x(\eta)+\omega(q)L .
+\]
+每个 \(\chi\) 的端点可以单独选择。若 \(\chi\) 非主，\(\psi(y,\chi)\) 在每个形如 \([n,n+1)\) 的区间上为常数，其模的最大值可在整数处取到。对主特征，用 \(\lfloor y\rfloor\) 代替 \(y\) 不改变 \(\psi\)，但主项 \(y\) 至多改变 \(1\)，所以实端点的上确界与整数端点的最大值相差至多 \(1\)。例如 \(0\le y\le2\) 时，\(\lvert\psi(y)-y\rvert\) 在 \(y\) 从左趋近 \(2\) 时趋于 \(2\)，到了 \(y=2\) 则降为 \(2-\log2\)。
+
+\ProseParagraphBreak
+
+设 \(1\le Q\le\sqrt x\)。对每个 \(q\)，有 \(\varphi(q)\) 个特征，各带权 \(1/\varphi(q)\)，所以诱导误差 \(\omega(q)L\) 只计一次。将这些误差对 \(q\le Q\) 相加，贡献为
+\(O(L\sum_{q\le Q}\omega(q))=O(QL^2)\)，这里用了 \(\omega(q)\le\log q/\log2\) 与 \(Q\le\sqrt x\)。再对其余各项按导子重排，得到
+\begin{equation}\label{n2:eq:bv-induction-maxima}
+ \sum_{q\le Q}\frac1{\varphi(q)}\sum_{\chi\bmod q} E_x(\chi)
+ \le
+ \sum_{r\le Q}\left(\sum_{k\le Q/r}\frac1{\varphi(kr)}\right)
+       \sum_{\eta\bmod r}^{*}E_x(\eta)+O(QL^2).
+\end{equation}
+因此在本原导子平均的上界之外，\cref{n2:lem:bv-conductor-weight} 至多引入一个 \(L\) 因子。
+
+\subsection{特征和最大偏差的平均}
+\label{n2:subsec:1603:05}
+
+\begin{proposition}\label{n2:prop:bv-character-average}
+ 给定 \(A>0\)，取 \(B=A+10\)。对实数 \(x\ge3\)，记 \(L=\log(2x)\)。则对一切 \(1\le Q\le\sqrt{x}/L^B\)，都有
+ \[
+   \sum_{q\le Q}\frac1{\varphi(q)}\sum_{\chi\bmod q}
+      \sup_{0\le y\le x}
+       \left|\psi(y,\chi)-\mathbf1_{\chi=\chi_0}y\right|
+        \ll_A \frac{x}{L^A}.
+ \]
+\end{proposition}
+\begin{proof}
+ 取 \(K=A+10,\ H=A+K+2\)，再令 \(D=L^K\)，在式~\eqref{n2:eq:bv-induction-maxima} 中以 \(D\) 分开导子。对 \(r\le\min(D,Q)\)，由\cref{n2:lem:bv-small-conductors}可知 \(E_x(\eta)\ll_{K,H}xL^{-H}\)。每个 \(r\) 至多有 \(\varphi(r)\) 个本原特征，由\cref{n2:lem:bv-conductor-weight}，这个范围的贡献为
+ \(O_{K,H}(LDxL^{-H})=O_A(xL^{-A-1})\)。导子为 \(1\) 的主项误差已计入其中。
+
+ 若 \(D<Q\)，用式~\eqref{n2:eq:bv-long-conductors} 并乘上传递到所有模数所需的 \(O(L)\)，大导子部分为
+ \[
+   O\!\left(\frac{xL^7}{D}+x^{19/20}L^8+Q\sqrt{x}\,L^7\right).
+ \]
+ 第一项由 \(D=L^{A+10}\) 控制，末项由 \(Q\le\sqrt{x}/L^{A+10}\) 控制，两者均为 \(O(xL^{-A-3})\)。中项除以 \(xL^{-A}\) 后为 \(x^{-1/20}L^{A+8}\)，当 \(x\to\infty\) 时趋于零。若 \(Q\le D\)，大导子和为空。最后，式~\eqref{n2:eq:bv-induction-maxima} 中的 \(QL^2\le\sqrt{x}\,L^2\) 也为 \(O_A(xL^{-A})\)。三部分相加即得命题。
+\end{proof}
+
+这里给出的 \(B\) 可以直接由 \(A\) 算出。估计中隐含的常数还用到了小导子范围的 Siegel--Walfisz 定理，其证明调用 Siegel 下界，因而本论证没有给出该常数的有效计算方法。

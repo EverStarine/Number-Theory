@@ -1,0 +1,194 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2520 至 2526 行。
+
+\section{Rankin–Selberg \texorpdfstring{\(L\)}{L} 函数的解析性质}
+\label{n2:sec:3003}
+
+\hyperref[n2:sec:3002]{上一节}确定了 Rankin--Selberg 积分在绝对收敛域内的 Euler 因子。为了比较两份尖点表示，还要把积分延拓到 \(s=1\) 附近，并算出它的留数。先做层一的计算。将 Eisenstein 级数中的每个本原整向量换为它的所有正整数倍，再分别计入正负两个方向，就能把级数写成平面格上对非零向量的求和。
+
+\ProseParagraphBreak
+
+对格点和应用 Poisson 求和时，要先把零向量的项补进去。将变换后的零向量项单独积分，便可算出 Eisenstein 级数在 \(s=1\) 的极部。再把这个方法用于数域上的积分，求出两份尖点形式的配对在哪些条件下能留下非零留数。
+
+\subsection{Eisenstein 级数的延拓}
+\label{n2:subsec:3003:01}
+
+取 \(z=x+iy\in\mathbb H\)，把 \(\mathbb C\) 看作带通常欧氏内积的平面。格
+\[
+ \mathcal L_z=y^{-1/2}(\mathbb Z z+\mathbb Z)
+\]
+的基本平行四边形面积为一。按式~\eqref{n2:eq:3001:eisenstein} 的约定，\(E(z,s)\) 对本原向量求和，把一对相反向量只计一次。每个非零整向量是一个本原向量的正整数倍，长度平方则乘以这个整数的平方。因此在 \(\Re s>1\) 时，
+\[
+  2\zeta(2s)E(z,s)=\sum_{0\ne \ell\in\mathcal L_z}|\ell|^{-2s}.
+\]
+定义 \(\Theta_z(t)=\sum_{\ell\in\mathcal L_z}\exp(-\pi t|\ell|^2)\)，其中 \(t>0\)。对每个非零格点令 \(u=\pi t|\ell|^2\)，由 Gamma 积分得到
+\[
+  2E^*(z,s)=\int_0^\infty\bigl(\Theta_z(t)-1\bigr)t^s\,\frac{\mathrm dt}{t},
+  \qquad E^*(z,s)=\pi^{-s}\Gamma(s)\zeta(2s)E(z,s).
+\]
+取 \(\Re s\) 代替 \(s\) 时，右侧被积函数非负，上式逐项积分所得的格点级数收敛，这也证明复参数下可以交换求和与积分。
+
+\ProseParagraphBreak
+
+面积为一的平面格绕原点转过直角后就是它的对偶格。事实上，若 \(u,v\) 是一组正向基，\(J\) 表示逆时针直角旋转，则 \(-Jv,Ju\) 与 \(u,v\) 组成对偶基。高斯函数是径向函数，故对 \(\mathcal L_z\) 使用 Poisson 求和就得到 \(\Theta_z(t)=t^{-1}\Theta_z(1/t)\)。把积分在 \(t=1\) 处分开，在小尺度一段中代入此式，再令 \(u=1/t\)，得
+\begin{equation}\label{n2:eq:3003:theta-split}
+ 2E^*(z,s)=
+ \int_1^\infty(\Theta_z(t)-1)(t^s+t^{1-s})\,\frac{\mathrm dt}{t}
+ +\frac1{s-1}-\frac1s .
+\end{equation}
+两个分式分别来自 \(t^{-1}\) 与 \(-1\) 的积分。固定 \(z\) 后，格的最短非零向量有正长度，\(\Theta_z(t)-1\) 在无穷远处指数下降。积分对 \(s\) 的每阶导数只多出若干 \(\log t\) 因子，在紧参数集上仍受可积函数控制。于是积分定义整函数，且在把 \(s\) 换成 \(1-s\) 时保持原值；两个分式之和也保持原值。这就证明了 \(E^*(z,s)=E^*(z,1-s)\)，并将 \(E^*\) 亚纯延拓到了整个复平面。
+
+\subsection{Eisenstein 级数及其积分的留数}
+\label{n2:subsec:3003:02}
+
+由式~\eqref{n2:eq:3003:theta-split}，\(E^*\) 仅在 \(s=0,1\) 有单极点，留数分别为 \(-1/2,1/2\)，都与 \(z\) 无关。除去补上的因子时要保留它在 \(1\) 处的值。由 \(\Gamma(1)=1\) 和 \(\zeta(2)=\pi^2/6\)，
+\begin{equation}\label{n2:eq:3003:eisen-residue}
+ \operatorname*{Res}_{s=1}E(z,s)
+ =\frac{\pi}{2\zeta(2)}=\frac3\pi .
+\end{equation}
+例如，在式~\eqref{n2:eq:3001:constant} 的常数项中，\(y^s\) 本身是整函数。在反射项的系数里，\(\zeta(2s-1)\) 在 \(s=1\) 的留数是 \(1/2\)，而 \(y^{1-s}\) 在那里等于一。代入其余 Gamma 与 \(\zeta\) 因子，正好再得到 \(3/\pi\)。
+
+\ProseParagraphBreak
+
+若 \(f,h\) 是层一同权 \(k\) 的全纯尖点形式，记 \(H(z)=y^k f(z)\overline{h(z)}\)。为把留数移进积分，在标准基本域内取 \(|x|\le1/2\)、\(y\ge\sqrt3/2\)。因 \(n^2\le 2(mx+n)^2+m^2/2\)，有
+\[
+ y^{-1}|mz+n|^2=m^2y+(mx+n)^2/y
+ \ \gg\ (m^2+n^2)/(1+y)
+\]
+再用 \(e^{-u}\ll_A u^{-A}\)，对 \(t\ge1,\ A>1\) 得到
+\(\Theta_z(t)-1\ll_A(1+y)^A t^{-A}\)。这里对非零整数对的求和由 \(\sum(m^2+n^2)^{-A}<\infty\) 控制。在 \(s=1\) 的一个小圆盘内，取 \(A\) 充分大，式~\eqref{n2:eq:3003:theta-split} 中的尾积分便一致地受 \(1+y\) 的某个幂控制。又因 \(\pi^{-s}\Gamma(s)\zeta(2s)\) 在这里全纯且非零，\(E(z,s)\) 减去极部后也有同样的高度界。乘上随 \(y\) 指数下降的 \(H(z)\)，就可以用 Cauchy 积分公式在积分号内取留数。以 \(\mathrm d\mu=\mathrm dx\,\mathrm dy/y^2\) 积分，有
+\begin{equation}\label{n2:eq:3003:petersson-residue}
+ \operatorname*{Res}_{s=1}\int_{\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H}
+                H(z)E(z,s)\,\mathrm d\mu(z)
+ =\frac3\pi\,\langle f,h\rangle .
+\end{equation}
+取 \(h=f\ne0\) 时留数严格为正。取相互正交的两个尖点形式时，被积的 Eisenstein 级数仍有极点，积分的留数却已经为零。
+
+\subsection{Rankin--Selberg 函数方程}
+\label{n2:subsec:3003:03}
+
+现在令 \(F\) 为数域，\(G=\mathrm{GL}_2\)，\(\pi,\sigma\) 是 \(G(\mathbb A_F)\) 的酉尖点表示，\(\widetilde{\sigma}\) 是 \(\sigma\) 的对偶。沿用\hyperref[n2:sec:3002]{上一节}的光滑向量 \(\varphi\in\pi^\infty,\ \varphi'\in(\widetilde{\sigma})^\infty\) 及 \(\eta=\omega_\pi\omega_\sigma^{-1}\)。为写出对偶变换，置 \(g^\iota={}^{t}g^{-1}\)。对行向量用配对 \(u\,{}^t v\)，记
+\[
+ \Phi^+(v)=\int_{\mathbb A_F^2}\Phi(u)\psi(u\,{}^t v)\,\mathrm du .
+\]
+这里 \(\psi\) 是\secref{n2:sec:2904} 的整体特征，测度自对偶。因此 \(\Phi^+(v)=\widehat{\Phi}(-v)\)，其中右边的帽按\secref{n2:sec:0604} 的负号约定。
+
+\ProseParagraphBreak
+
+矩阵的底行给出 \(B(F)\backslash G(F)\) 与非零行向量的 \(F^\times\) 比例类之间的一一对应。事实上，任一非零行向量都可以补成可逆矩阵，两个底行成比例恰好意味着两个矩阵相差左乘一个上三角矩阵。在式~\eqref{n2:eq:3002:eisen} 中，把 \(\mathbb A_F^\times\) 上的积分写成先对 \(F^\times\) 求和，再在 \(C_F=F^\times\backslash\mathbb A_F^\times\) 上积分。由于 \(\eta\) 和模在 \(F^\times\) 上都平凡，这一步恰好补回每个比例类中的所有非零向量。记 \(D=|\det g|_{\mathbb A}\)，得到
+\[
+ \begin{aligned}
+ \Theta_\Phi(a,g)&=\sum_{\xi\in F^2}\Phi(a\xi g),\\
+ E_\eta(g,\Phi,s)&=D^s\int_{C_F}
+ \bigl(\Theta_\Phi(a,g)-\Phi(0)\bigr)|a|_{\mathbb A}^{2s}\eta(a)\,\mathrm d^\times a .
+ \end{aligned}
+\]
+下标 \(\eta\) 标出这个级数所用的中心特征参数。将\cref{n2:thm:adelic-poisson}用于两个坐标，线性换元的模为 \(|a|_{\mathbb A}^2D\)，因此
+\[
+ \Theta_\Phi(a,g)=|a|_{\mathbb A}^{-2}D^{-1}\Theta_{\Phi^+}(a^{-1},g^\iota).
+\]
+记 \(r=|a|_{\mathbb A}\)，先取 \(r\ge1\) 的一段，写成
+\[
+ J_\eta(g,\Phi,s)=D^s\int_{r\ge1}
+   \bigl(\Theta_\Phi(a,g)-\Phi(0)\bigr)r^{2s}\eta(a)\,\mathrm d^\times a .
+\]
+在 \(r<1\) 的一段使用 Poisson 公式，将 \(\Theta_{\Phi^+}\) 中的零向量项分出，再对非零向量的部分令 \(a\mapsto a^{-1}\)。这样就有
+\[
+ \begin{aligned}
+ E_\eta(g,\Phi,s)
+   &=J_\eta(g,\Phi,s)+J_{\eta^{-1}}(g^\iota,\Phi^+,1-s)\\
+   &\quad+\int_{r<1}
+    \bigl(D^{s-1}\Phi^+(0)r^{2s-2}-D^s\Phi(0)r^{2s}\bigr)
+                 \eta(a)\,\mathrm d^\times a .
+ \end{aligned}
+\]
+
+\ProseParagraphBreak
+
+固定 \(g\)，前两项都是 \(s\) 的整函数。由第一卷定理~17.2.3，模一 idèle 类群 \(C_F^1\) 是紧群。商映射是开映射，可以用 idèle 群中相对紧邻域的像覆盖 \(C_F^1\)，再取有限子覆盖。由此，模一的类都有代表落在一个固定的紧集内。改变 \(r\) 时只须将各无穷分量同时乘以 \(r^{1/[F:\mathbb Q]}\)，有限分量仍留在这个紧集的投影内。于是有贡献的 \(F^2\) 向量的分母统一有界，它们在无穷处落在一个固定格中。对非零向量求和，利用 Schwartz 函数的快速下降，便得 \(\Theta_\Phi(a,g)-\Phi(0)\ll_{A,g,\Phi}r^{-A}\) 对每个 \(A>0\) 都成立。对偶的尾积分有同样的估计。
+
+\ProseParagraphBreak
+
+最后一个积分中，先沿 \(C_F^1\) 积分特征 \(\eta\)。若其限制非平凡，两项都因紧群上的特征正交而消失。否则写 \(\eta(a)=r^{2it}\)，\(t\in\mathbb R\)。将 Haar 测度分解为 \(\mathrm dr/r\) 与 \(C_F^1\) 上的测度，记后者的体积为 \(2c_F>0\)。对 \(0<r<1\) 中的两项分别积分，得到
+\begin{equation}\label{n2:eq:3003:polar}
+ c_F\left(\frac{D^{s-1}\Phi^+(0)}{s-1+it}
+          -\frac{D^s\Phi(0)}{s+it}\right).
+\end{equation}
+同时代换 \((g,\Phi,s,\eta)\mapsto(g^\iota,\Phi^+,1-s,\eta^{-1})\) 时，\((\Phi^+)^+(u)=\Phi(-u)\) 只使格点和中的 \(\xi\) 变为 \(-\xi\)，因而两份尾积分互换。式~\eqref{n2:eq:3003:polar} 中 \(D\) 变为 \(D^{-1}\)，\(t\) 变为 \(-t\)，两个分式连同符号也恰好交换。这就得到亚纯延拓和函数方程
+\[
+ E_\eta(g,\Phi,s)=E_{\eta^{-1}}(g^\iota,\Phi^+,1-s).
+\]
+
+\ProseParagraphBreak
+
+要把这个等式与 \(\varphi(g)\varphi'(g)\) 相乘后积分，还需在自守商上控制 \(g\)。在避开候选极点的紧参数集上，Eisenstein 级数在约化域内至多按高度的某个固定幂增长\cite[第~2.3~节，命题~2.1、定理~2.2]{Cogdell-GLn-PCMI}。光滑尖点向量则比任给的高度负幂下降得更快。与\hyperref[n2:subsec:3002:01]{上一节展开积分时}一样，乘积有可积的上界。特别是，围绕候选极点取小圆周，便可用 Cauchy 积分公式将留数移进积分。换元 \(g\mapsto g^\iota\) 是保持 \(G(F)\) 和中心的群自同构。它将商测度乘以一个正常数，又因该变换是对合，这个常数必为一。写 \(\varphi^\iota(g)=\varphi(g^\iota)\)，得到
+\[
+ I(s;\varphi,\varphi',\Phi)
+ = I(1-s;\varphi^\iota,(\varphi')^\iota,\Phi^+).
+\]
+右边的两个尖点形式分别属于 \(\widetilde\pi,\sigma\)，见\cite[第~2.3.2~节，第~24~页]{Cogdell-GLn-PCMI}。
+
+ \ProseParagraphBreak
+
+ 为了从整体函数方程读出局部因子，先确定对偶尖点形式的 Whittaker 系数。对整体形式 \(\varphi^\iota\) 作积分时，把 \(n(x)^\iota\) 用 \(w_2=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) 共轭成 \(n(-x)\)。左乘有理矩阵 \(w_2\) 不改变 \(\varphi\) 的值，再将 \(x\) 换成 \(-x\)，便得到 \(W(w_2g^\iota)\)；它所用的幺幂特征为 \(\psi^{-1}\)。对 \(\varphi'\) 作同样的变换。于是对偶局部积分使用 \(W_v(w_2g^\iota)\)、\(W'_v(w_2g^\iota)\) 与 \(\Phi_v^+\)。记两边局部积分除以各自的 \(L\) 因子后所得的整函数为 \(e_v(s)\)、\(e_v^\vee(1-s)\)。等秩的局部函数方程为
+\[
+ e_v^\vee(1-s)=\omega_{\widetilde\sigma,v}(-1)
+       \,\varepsilon(s,\pi_v\times\widetilde\sigma_v,\psi_v)\, e_v(s).
+\]
+非 Archimedes 与 Archimedes 位置的结论分别见\cite[第~3~讲，定理~3.2、3.6]{Cogdell-GLn-PCMI}。
+
+\ProseParagraphBreak
+
+\hyperref[n2:sec:3002]{上一节}定义的 \(\Lambda(s,\pi\times\widetilde\sigma)=\prod_v L_v(s)\) 包括无穷位置，首先在绝对收敛的右半平面有意义。由式~\eqref{n2:eq:3002:partial}，纯张量的整体积分等于 \(\Lambda(s,\pi\times\widetilde\sigma)\prod_{v\in S}e_v(s)\)，其中 \(S\) 包含全部例外位置。在任一点 \(s_0\)，可在各个例外位置选取使 \(e_v(s_0)\ne0\) 的数据。除以这份有限乘积，便在 \(s_0\) 附近得到 \(\Lambda\) 的亚纯延拓。若两种选择分别给出 \(I_1= \Lambda e_1\) 和 \(I_2= \Lambda e_2\)，在右半平面内有 \(I_1e_2=I_2e_1\)。亚纯延拓后这仍是恒等式，所以两个商在共同定义处相同。
+
+ \ProseParagraphBreak
+
+ 取上一段所选的纯张量，使各处的 \(e_v(s_0)\) 都非零。两边分解中使用同一个有限集，包含原积分与对偶积分的所有例外位置。其余各处的标准球数据取对偶后仍是标准数据。将局部函数方程相乘时，整体中心特征在 \(-1\in F^\times\) 上取值一，几乎处处的 \(\varepsilon\) 因子也等于一。两边共同的有限乘积在 \(s_0\) 非零，故可作为亚纯函数消去，得到
+\begin{equation}\label{n2:eq:3003:fe}
+ \Lambda(s,\pi\times\widetilde\sigma)
+ =\varepsilon(s,\pi\times\widetilde\sigma)
+    \Lambda(1-s,\widetilde\pi\times\sigma).
+\end{equation}
+其中 \(\varepsilon(s,\pi\times\widetilde\sigma)=\prod_v\varepsilon(s,\pi_v\times\widetilde\sigma_v,\psi_v)\)。在有限处，每一因子都是 \(q_v^{-s}\) 的整数幂乘以非零常数\cite[第~3~讲，命题~3.5]{Cogdell-GLn-PCMI}。在无穷处，因子由两份 Weil 群参数的张量积确定。将它分成不可约分量，各分量或为特征，或在实处由复数域的特征诱导而来\cite[命题~12.2.2 和第~12.3~节，第~284--287~页]{Getz-Hahn-Automorphic}。对本章的标准迹特征，一维分量的 \(\varepsilon\) 因子与 \(s\) 无关，诱导分量的因子也只比相应复特征的因子多一个常数\cite[第一章第~5~节，作者版第~96--97~页]{Jacquet-Langlands-GL2}。因此按\secref{n2:sec:2603}的记法，可将整体因子写成 \(\epsilon Q^{1/2-s}\)，其中 \(Q>0\)。
+
+\ProseParagraphBreak
+
+酉表示的对偶是其共轭表示，因而对偶的完成函数是将自变量和值都取共轭所得的函数。在 \(\Re s=1/2\) 上有 \(1-s=\bar s\)，所以两份完成函数在对应点的模相等。选一个函数值有限且非零的点，因 \(|Q^{1/2-s}|=1\)，可知 \(|\epsilon|=1\)。再对右边的完成函数应用一次函数方程，得到 \(\epsilon\epsilon^\vee (Q/Q^\vee)^{1/2-s}=1\) 恒成立，故 \(Q^\vee=Q\)。若将 \(Q^{s/2}\) 吸收进完成函数，函数方程右端就只剩根数 \(\epsilon\)。
+
+\subsection{整体极点判据}
+\label{n2:subsec:3003:04}
+
+\begin{theorem}[Rankin--Selberg 极点判据]\label{n2:thm:3003:poles}
+ 设 \(F\) 为数域，\(\pi,\sigma\) 为 \(\mathrm{GL}_2(\mathbb A_F)\) 的酉尖点表示。如果不存在实数 \(t\) 使
+ \(\pi\simeq \sigma\otimes|\det|_{\mathbb A}^{it}\)，则 \(\Lambda(s,\pi\times\widetilde{\sigma})\) 为整函数。如果存在这样的 \(t\)，它恰在 \(-it\) 与 \(1-it\) 有单极点。特别地，在实点 \(s=1\) 有极点当且仅当 \(\pi\simeq\sigma\)。
+\end{theorem}
+\begin{proof}
+ 先看整体积分。若 \(\eta\) 在 \(C_F^1\) 上非平凡，零向量的贡献已经消失，所有积分都是整函数。若 \(\eta=|\cdot|_{\mathbb A}^{2it}\)，由式~\eqref{n2:eq:3003:polar}，在候选的两个极点处，留数分别是 \(-c_F\Phi(0)\) 与 \(c_F\Phi^+(0)\) 乘上同一个配对
+ \[
+  B_t(\varphi,\varphi')=
+   \int_{Z(\mathbb A_F)G(F)\backslash G(\mathbb A_F)}
+    \bigl(\varphi(g)|\det g|_{\mathbb A}^{-it}\bigr)\varphi'(g)\,\mathrm dg .
+ \]
+ 标量 \(aI_2\) 将两个尖点形式的乘积乘以 \(|a|_{\mathbb A}^{2it}\)，与行列式模给出的因子恰好相消，故配对在商上有定义。将酉表示 \(\sigma\) 的对偶实现为其复共轭，写 \(\varphi'=\overline h\)，就得到 \(\varphi|\det|_{\mathbb A}^{-it}\) 与 \(h\) 的 Hilbert 内积。两者的中心特征相同。若 \(\pi\otimes|\det|_{\mathbb A}^{-it}\) 与 \(\sigma\) 不同构，尖点谱的正交分解使所有这些内积为零。若二者同构，由\cref{n2:thm:2905:multiplicity}，它们在尖点空间中占据同一闭子空间。可取同一个非零光滑纯张量作为 \(h=\varphi|\det|_{\mathbb A}^{-it}\)，此时内积是 \(\|h\|^2>0\)。再取非负的纯张量测试函数，使 \(\Phi(0)>0\) 且 \(\Phi^+(0)=\int\Phi>0\)，两个留数都非零。
+
+ 现在比较整个积分族和其共同的 \(L\) 因子。固定任一点，在每个例外位置选取归一化积分 \(e_v\) 在此点非零的数据，其余各处取标准球数据。于是 \(\Lambda\) 在该点的极点阶数至多等于整体积分族中可能的最高阶数。反过来，每个纯张量积分都等于 \(\Lambda\) 乘上整函数，所以只要有一份积分留下非零留数，\(\Lambda\) 就必须有极点。因此只要配对能取非零值，两个候选点就确为单极点。若所有配对为零，所有纯张量积分在这两点都全纯，在每一点用非零的归一化局部积分相除即可知 \(\Lambda\) 也全纯。最后，若存在所述扭曲，取中心特征便有 \(\eta=|\cdot|_{\mathbb A}^{2it}\)。idèle 模遍历全部正实数，故 \(t\) 唯一。于是 \(1\) 是上述两个极点之一，当且仅当 \(t=0\)，即 \(\pi\simeq\sigma\)。
+\end{proof}
+例如，取任意酉尖点表示 \(\sigma\)，令 \(\pi=\sigma\otimes|\det|_{\mathbb A}^{i}\)。此时在无分歧位置，扭曲给 \(\sigma_v\) 的两个球参数各乘 \(q_v^{-i}\)，相应因子就是自配对因子将 \(s\) 换成 \(s+i\) 的结果。定理说明完成函数的极点也从 \(0,1\) 平移到了 \(-i,1-i\)。因而研究实点 \(1\) 与研究整条直线 \(\Re s=1\) 时，所检验的表示关系有所不同。
+
+\subsection{竖直带内的增长估计}
+\label{n2:subsec:3003:05}
+
+还要说明，函数延拓以后怎样控制它在大虚部处的大小。对层一的固定 \(f,h\)，给定闭竖带 \(a\le\Re s\le b\)，并去掉两个极点的固定小圆盘。式~\eqref{n2:eq:3003:theta-split} 中 \(|t^s|=t^{\Re s}\)，所以前面对格点和的估计在整条竖带上一致。乘上 \(H(z)\) 后仍有可积的高度界；由此，以 \(E^*\) 构成的积分在这条竖带上有界。
+
+ \ProseParagraphBreak
+
+ 数域上的等秩积分也具有这一有界性，见\cite[第~2~讲，定理~2.2]{Cogdell-GLn-PCMI}。在一个点上用非零的归一化局部积分恢复 \(\Lambda\)，只能确定它在该点附近的性质。要控制整个竖直带，可在每个例外位置把 \(L_v(s)\) 本身写成有限个局部积分之和。有限处这是分式理想的复线性张成性质，常数系数可吸收到 Whittaker 向量中。无穷处用等秩局部积分定理，所用的向量还可取为 \(K_v\)-有限的，见\cite[第~3~讲，定理~3.8；第~4~讲第~43--44~页]{Cogdell-GLn-PCMI}。把有限多个位置的和相乘并展开，得到 \(\Lambda\) 是有限多个整体积分之和。因此在避开极点的闭竖带上，\(\Lambda\) 有界。
+
+\ProseParagraphBreak
+
+作 Dirichlet 级数估计时常要使用只含有限位置的 \(L\)。除去无穷处的 Gamma 因子后，其倒数随虚部指数增长，不能直接把上述常数界沿用给 \(L\)。对固定的一对表示，可以如下得到多项式界。先取 \(b>1\) 充分大，使 \(L\) 及其对偶都在 \(\Re s=b\) 绝对收敛且有界。由式~\eqref{n2:eq:3003:fe}，在 \(\Re s=1-b\) 只需估计对偶 Gamma 因子与原 Gamma 因子之比。二者次数相同，参数都固定，由\cref{n2:thm:vertical-stirling}，分子、分母在大高度处的指数衰减互相抵消，所以左边界至多按 \((1+|\Im s|)^B\) 增长，某个 \(B\ge0\) 即已足够。
+
+\ProseParagraphBreak
+
+为在两条边界之间应用最大模原理，在条带内先消去极点。例如对每个候选极点 \(s_0\) 乘以 \((s-s_0)/(s+C)\)，取 \(C>b+2\)。再除以 \((s+C)^m\)，其中整数 \(m>B\)，两条边上就同时有界。条带内部由完成函数的界和 Stirling 公式先有 \(O(\exp(K|\Im s|))\) 的粗界，\(K\) 可依赖这对表示。将所得函数乘以 \(\exp(\delta s^2)\)，其中 \(\delta>0\)。当矩形水平边的高度趋于无穷时，\(\exp(-\delta|\Im s|^2)\) 压过这个粗界；竖边上新增因子的模至多为 \(\exp(\delta b^2)\)。先应用最大模原理，再令 \(\delta\downarrow0\)，便知消去极点后的有限部分 \(L\)在带内也有多项式界。这里的隐常数允许依赖两份表示；\hyperref[n2:sec:3004]{下一节}在固定的层一情形中进一步给出临界线上的具体指数。
+

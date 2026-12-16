@@ -1,0 +1,147 @@
+% !TeX root = ../../Book1.tex
+% 纲要标题：### 22.3 Hasse–Minkowski 定理
+% 纲要位置：数论计划纲要.md，第 1098 行。
+
+\section{Hasse–Minkowski 定理}
+\label{n1:sec:2203}
+
+设一个数域上的非退化二次型在每个完备化上都有非平凡零点。各处零点的坐标一般不同，怎样证明在数域上也有一个非平凡零点？对二元型，先对角化，再把零点方程两边同除以第一个系数，便得到 \(X^2-dY^2=0\)。这时问题只在于 \(d\) 能否开平方。
+
+\ProseParagraphBreak
+
+三元型 \(X^2-dY^2-eZ^2\) 多了一个坐标。若 \(d\) 在所考虑的域中不是平方，任何非平凡零点都有 \(Z\ne0\)，除以 \(Z^2\) 后就成为二次范数方程。四元型的零点方程则可以写成两个二元型相等。要用局部条件求得整体零点，需要找一个非零的数域元素，让这两个二元型都能表示它。
+
+% 纲要位置：数论计划纲要.md，第 1100 行。
+\subsection{二维和三维的范数归约}
+\label{n1:subsec:2203:01}
+
+以下 \(K\) 为数域，各向同性指存在非零向量使型取值为零。先记下一个在换域后也可使用的事实。设 \(F\) 为特征不等于二的域，\(P\) 为非退化二次型。若 \(P\) 各向同性，它含有一个双曲平面，故表示 \(F\) 的每个元素。在\cref{n1:def:isotropy-hyperbolic-plane}的坐标下，这个平面的型为 \(2XY\)。因此对 \(c\in F^\times\) 有
+\begin{equation}\label{n1:eq:representation-by-augmentation}
+	P\text{ 表示 }c
+	\quad\Longleftrightarrow\quad
+	P\perp\langle-c\rangle\text{ 各向同性}.
+\end{equation}
+如果 \(P(x)=c\)，添上末坐标 \(1\) 就得到 \(P\perp\langle-c\rangle\) 的非平凡零点。反过来，设 \((x,t)\ne0\) 满足 \(P(x)=ct^2\)。若 \(t\ne0\)，则 \(P(x/t)=c\)。若 \(t=0\)，则 \(x\) 是 \(P\) 的非平凡零点，仍可用 \(P\) 中的双曲平面表示 \(c\)。
+
+\begin{proposition}\label{n1:prop:binary-ternary-hasse-principle}
+	设 \(q\) 为数域 \(K\) 上维数为二或三的非退化二次型。若 \(q\) 在每个完备化 \(K_v\) 上各向同性，则它在 \(K\) 上各向同性。
+\end{proposition}
+\begin{proof}
+	对角化并除以第一个系数后，二元型可写成 \(X^2-dY^2\)，其中 \(d\in K^\times\)。它各向同性当且仅当 \(d\) 为平方。若 \(d\) 在 \(K\) 中不是平方，对二次扩张 \(K(\sqrt d)/K\) 的非平凡元素应用\cref{n1:thm:chebotarev-dirichlet}，可取到一个惰性的有限位置。该处 \(d\) 不是局部平方，与假设矛盾。
+
+	三元型可写成 \(X^2-dY^2-eZ^2\)，其中 \(d,e\in K^\times\)。若 \(d\) 为平方，前两个坐标已给出非平凡零点。否则令 \(E=K(\sqrt d)\)。在 \(d\) 为 \(K_v\) 中平方的位置，\(E\otimes_K K_v\simeq K_v\times K_v\)，范数是两分量的乘积，因而能取值 \(e\)。在 \(d\) 不是局部平方的位置，任何非零局部解都有 \(Z\ne0\)，此时
+	\[
+		e=N_{K_v(\sqrt d)/K_v}\bigl(X/Z+(Y/Z)\sqrt d\bigr).
+	\]
+	故 \(e\) 在每处都是局部范数。由二次循环扩张的 Hasse 范数定理（\cref{n1:cor:cyclic-hasse-norm}），存在 \(x+y\sqrt d\in E^\times\) 使 \(x^2-dy^2=e\)，于是 \((x,y,1)\) 是所求整体非平凡零点。
+\end{proof}
+
+二元型表示一个指定的非零数，还有一个容许漏查一处的判据。对非退化二元型 \(P=\langle a,b\rangle\)，令 \(d=-b/a\)。在 \(K_v\) 上，\(P\) 表示 \(c\in K^\times\) 当且仅当 \(c/a\) 是二次代数 \(K_v[T]/(T^2-d)\) 的范数。简记 \((\ ,\ )_v=(\ ,\ )_{K_v}\) 为二次 Hilbert 符号，上述条件就是 \((d,c/a)_v=1\)，其中也包括分裂的情形。由整体 Hilbert 乘积公式~\eqref{n1:eq:global-quadratic-hilbert-product}，任意选定一个位置 \(v_0\)，都有
+\begin{equation}\label{n1:eq:binary-representation-reciprocity}
+	P\text{ 在 }K_{v_0}\text{ 上表示 }c
+	\quad\Longleftrightarrow\quad
+	\prod_{v\ne v_0}(d,c/a)_v=1 .
+\end{equation}
+特别地，若 \(P\) 在 \(v_0\) 以外处处表示 \(c\)，则它在 \(v_0\) 也表示 \(c\)。
+
+% 纲要位置：数论计划纲要.md，第 1101 行。
+\subsection{弱逼近与辅助子型}
+\label{n1:subsec:2203:02}
+
+将一个型写成 \(P\perp(-R)\)，其中 \(P,R\) 都是正维非退化型。假设这个型在所有完备化上都各向同性。在每个 \(K_v\) 中，都有 \((x,y)\ne0\) 使 \(P(x)=R(y)\)。如果这个公共值非零，直接取它即可。如果公共值为零，至少有一边的向量非零，相应的型便含双曲平面。另一边是非退化的正维型，能表示某个非零值，而双曲平面也能表示这个值。这样在每处都能找到一个公共非零值。下一步要把随位置而异的公共值，换成一个数域元素 \(\lambda\)。只要 \(\lambda\) 和局部值属于同一平方类，就能把局部表示向量缩放成表示 \(\lambda\) 的向量。
+
+\begin{lemma}\label{n1:lem:squareclasses-single-auxiliary-prime}
+	设数域 \(K\) 的全部无限位置都属于 \(S\)，且 \(S\) 只含有限多个位置。在 \(v\in S\) 给定 \(c_v\in K_v^\times\)。存在 \(\lambda\in K^\times\) 及一个有限位置 \(\mathfrak p\notin S\)，使 \(\lambda/c_v\in K_v^{\times 2}\) 对每个 \(v\in S\) 成立，且在 \(S\) 外有
+	\[
+		v_{\mathfrak p}(\lambda)=1,\qquad
+		v_{\mathfrak q}(\lambda)=0\quad(\mathfrak q\ne\mathfrak p).
+	\]
+	这里有限位置的赋值均取值群 \(\mathbb Z\)。
+\end{lemma}
+\begin{proof}
+	在各有限处 \(\mathfrak q\in S\) 取整数 \(m_{\mathfrak q}>2v_{\mathfrak q}(2)\)。对 \(u\in 1+\mathfrak q^{m_{\mathfrak q}}\mathcal O_{K_{\mathfrak q}}\)，将\cref{n1:thm:hensel-newton-bound}用于 \(X^2-u\) 及初值 \(1\)，知 \(u\) 为平方。这说明局部平方类是开集。在实处只需指定符号，复处所有非零数都是平方。由\cref{n1:thm:weak-approximation}选 \(c\in K^\times\) 使 \(c/c_v\) 在每个 \(v\in S\) 属于平方类 \(1\)。
+
+	弱逼近只约束 \(S\) 中的位置，而 \(c\) 在 \(S\) 外可能在多处有非零赋值。将这些赋值记在分式理想 \(\mathfrak a=\prod_{\mathfrak q\notin S}\mathfrak q^{v_{\mathfrak q}(c)}\) 中。要把这部分换成一个素理想，同时保留 \(S\) 内的平方类，就在射线类群中找 \(\mathfrak a\) 的代表。取射线模 \(\mathfrak m\)，其有限部分为上述 \(\mathfrak q^{m_{\mathfrak q}}\) 的乘积，无限部分含所有实位置。由\cref{n1:prop:ray-coset-prime-density}，\([\mathfrak a]\) 中有无穷多个素理想。取其中一个 \(\mathfrak p\)，则
+	\[
+		\mathfrak p\mathfrak a^{-1}=(h),\qquad
+		h\equiv1\bmod \mathfrak q^{m_{\mathfrak q}}
+		\quad(\mathfrak q\in S\text{ 有限}),\qquad h>0\quad\text{在各实处}.
+	\]
+	于是 \(h\) 在 \(S\) 中各处均为平方。取 \(\lambda=ch\)，它在 \(S\) 的平方类与 \(c\) 相同，而其主理想的 \(S\) 外部分为 \(\mathfrak a(\mathfrak p\mathfrak a^{-1})=\mathfrak p\)。
+\end{proof}
+
+在余特征为奇数的有限处，如果三个系数 \(a,b,c\) 都是单位，方程 \(ax^2+by^2=c\) 总有解。记剩余域 \(k\) 的大小为 \(Q\)，则 \(\{\bar a x^2:x\in k\}\) 和 \(\{\bar c-\bar b y^2:y\in k\}\) 各有 \((Q+1)/2\) 个元素，必有交。因为 \(\bar c\ne0\)，所得解至少有一个非零坐标。固定另一个坐标的整提升，方程对这个非零坐标的导数为单位，故可用\cref{n1:thm:hensel-simple-root}提升。特别地，若 \(\langle a,b,d\rangle\) 的三个系数都是单位，取 \(c=-d\) 就得到一个末坐标为 \(1\) 的零点。所以该三元型含双曲平面，能表示完备化中的每个元素。
+
+% 纲要位置：数论计划纲要.md，第 1102 行。
+\subsection{维数归纳和各向同性}
+\label{n1:subsec:2203:03}
+
+下面的\term[HasseMinkowskidingli]{Hasse--Minkowski 定理}[Hasse--Minkowski theorem]将各向同性问题归结为逐处检验。证明按维数归纳。四维时必须同时比较两个二元型，要用到刚才构造的辅助素理想。
+
+\begin{theorem}[Hasse--Minkowski]\label{n1:thm:hasse-minkowski-isotropy}
+	设 \(K\) 为数域，\(q\) 为 \(K\) 上的非退化二次型。则 \(q\) 在 \(K\) 上各向同性，当且仅当它在每个位置 \(v\) 的完备化 \(K_v\) 上各向同性。
+\end{theorem}
+\begin{proof}
+	整体非平凡零点在每个 \(K_v\) 上仍是非平凡零点。反之，设处处局部各向同性。维数至多一时，非退化型没有非平凡零点；维数为二或三时，结论已由\cref{n1:prop:binary-ternary-hasse-principle}证明。设维数 \(n\ge4\)，对角化后写
+	\[
+		q=P\perp(-R),\qquad P=\langle a,b\rangle,\qquad
+		R=\langle b_1,\ldots,b_{n-2}\rangle .
+	\]
+	令 \(S\) 由所有无限位置、二进位置以及有某个对角系数不是单位的有限位置组成。每个系数都非零，所以这样的 \(S\) 是有限集。对每个 \(v\in S\)，由\hyperref[n1:subsec:2203:02]{上一小节}的共同值论证，选一个被 \(P,R\) 同时表示的 \(c_v\in K_v^\times\)。
+
+	先设 \(n=4\)。按\cref{n1:lem:squareclasses-single-auxiliary-prime}取 \(\lambda,\mathfrak p\)。在 \(S\) 内，两个型都表示 \(\lambda\)，因为将表示 \(c_v\) 的向量乘以 \(\lambda/c_v\) 的平方根即可。在 \(S\) 和 \(\mathfrak p\) 以外，\(\lambda\) 及全部系数都是单位，余特征为奇数，故两个二元型也都表示 \(\lambda\)。最后对 \(P\) 和 \(R\) 各用一次式~\eqref{n1:eq:binary-representation-reciprocity}，就知道两者在 \(\mathfrak p\) 也表示 \(\lambda\)。于是 \(P\perp\langle-\lambda\rangle\) 和 \(R\perp\langle-\lambda\rangle\) 都是处处各向同性的三元型。\cref{n1:prop:binary-ternary-hasse-principle}及式~\eqref{n1:eq:representation-by-augmentation}表明，\(P,R\) 在 \(K\) 上都表示 \(\lambda\)。拼合两个表示向量即得 \(q\) 的非平凡零点。
+
+	若 \(n\ge5\)，\(R\) 在 \(S\) 外含一个系数全为单位的三元子型，因而在那些位置表示一切元素。这时只需在 \(S\) 内配合 \(R\) 的取值。选 \(x_v\in K_v^2\) 使 \(P(x_v)=c_v\)。局部平方类 \(c_v K_v^{\times2}\) 是开集，且 \(P\) 连续，故用弱逼近对两个坐标同时选取 \(x\in K^2\)，可使 \(\lambda=P(x)\) 在每个 \(v\in S\) 都属于 \(c_v K_v^{\times2}\)。于是 \(\lambda\ne0\)，且 \(R\) 处处局部表示 \(\lambda\)。由式~\eqref{n1:eq:representation-by-augmentation}，维数为 \(n-1\) 的非退化型 \(R\perp\langle-\lambda\rangle\) 处处各向同性。归纳假设给出其整体非平凡零点，同一等价式便给出 \(y\in K^{n-2}\) 使 \(R(y)=\lambda=P(x)\)。这就完成归纳。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1103 行。
+\subsection{由各向同性到型的等距比较}
+\label{n1:subsec:2203:04}
+
+设 \(q\) 是数域 \(K\) 上的非退化二次型。对 \(c\in K^\times\)，把\cref{n1:thm:hasse-minkowski-isotropy}应用到 \(q\perp\langle-c\rangle\)，再用式~\eqref{n1:eq:representation-by-augmentation}，得到
+\begin{equation}\label{n1:eq:local-global-nonzero-representation}
+	q\text{ 在 }K\text{ 上表示 }c
+	\quad\Longleftrightarrow\quad
+	q\text{ 在每个 }K_v\text{ 上表示 }c .
+\end{equation}
+各向同性及表示指定值的局部判据也可参看\cite[第~VIII~章定理~3.5(b)、推论~3.6]{Milne-CFT}。现在可以把一个在两型中都出现的一维子空间从两边同时去掉。
+
+\begin{theorem}\label{n1:thm:hasse-minkowski-isometry}
+	设 \(q,q'\) 是数域 \(K\) 上的非退化二次型。存在 \(K\) 上的线性等距 \(q\simeq q'\)，当且仅当对每个位置 \(v\)，两型延拓到 \(K_v\) 后等距。
+\end{theorem}
+\begin{proof}
+	整体等距延拓到每个完备化便给出必要性。设处处局部等距，则两型维数相同。维数为零时结论成立。若维数为正，取 \(q\) 的一个非零对角系数 \(c\)，写 \(q\simeq\langle c\rangle\perp r\)。因为局部等距，\(q'\) 在每个 \(K_v\) 上都表示 \(c\)。式~\eqref{n1:eq:local-global-nonzero-representation}使我们能在 \(K\) 上选到 \(q'\) 的一个值为 \(c\) 的向量。它张成非退化直线，取正交补得 \(q'\simeq\langle c\rangle\perp r'\)。在每个 \(K_v\) 上用 Witt 消去（\cref{n1:thm:witt-decomposition-cancellation}），得到 \(r_v\simeq r'_v\)。归纳得 \(r\simeq r'\)，再添回 \(\langle c\rangle\) 即得整体等距。
+\end{proof}
+
+% 纲要位置：数论计划纲要.md，第 1104 行。
+\subsection{四元型的局部—整体算例}
+\label{n1:subsec:2203:05}
+
+在 \(\mathbb Q\) 上考察方程
+\begin{equation}\label{n1:eq:four-variable-local-global-example}
+	x^2+y^2=3z^2+7w^2 .
+\end{equation}
+在 \(p\nmid 42\) 处，\(1,1,3\) 都是单位，由\subsecref{n1:subsec:2203:02}末尾的提升论证，左边表示 \(3\)。右边取 \(z=1,w=0\) 即可。实处可取 \(x=\sqrt3,y=w=0,z=1\)。在 \(p=3\) 处，\(7\equiv1\bmod 3\)，故 \(7\) 在 \(\mathbb Q_3\) 中有平方根，取 \(x=\sqrt7,y=z=0,w=1\)。在 \(p=7\) 处取 \(x=z=1,w=0\)，所需的 \(y^2=2\) 在 \(y\equiv3\bmod7\) 处有单根。这两次提升都由\cref{n1:thm:hensel-simple-root}保证。
+
+\ProseParagraphBreak
+
+在 \(2\) 处，可以先让 \(z,w\) 都为奇数，这样右边模 \(8\) 等于 \(2\)，与两个奇平方之和的余数相同。进一步令左边两个平方相等，只需找到 \(z,w\) 使 \((3z^2+7w^2)/2\) 在 \(\mathbb Q_2\) 中为平方。取 \(w=1\) 时，\(z=1\) 得到 \(5\)，\(z=3\) 则得到 \(17\)。后者模 \(8\) 为 \(1\)，所以用\cref{n1:thm:hensel-newton-bound}对 \(X^2-17\) 取初值 \(1\)，得到 \(u\in\mathbb Q_2\) 满足 \(u^2=17\)。取 \(x=y=u,z=3,w=1\)，两边都等于 \(34\)。现在每个完备化上都有非零解，由\cref{n1:thm:hasse-minkowski-isotropy}可知有理非零解存在。
+
+\ProseParagraphBreak
+
+这个例子还能直接给出整体解。在二进处，右边已经用 \(z=3,w=1\) 表示了 \(34\)。如果左边也能在有理数中表示 \(34\)，就可以保留这两个整数坐标。查找整数平方时，先减去不超过 \(34\) 的最大平方 \(25\)，恰得到另一个平方 \(9\)。于是
+\[
+	34=3^2+5^2=3\cdot3^2+7\cdot1^2.
+\]
+因此 \((x,y,z,w)=(3,5,3,1)\) 就是一个整数解。
+
+% 纲要位置：数论计划纲要.md，第 1105 行。
+% 纲要条目：数域上二次型的等距检验　（此处只处理数域上的非退化二次型。各向同性见本节前文，整格等距见第 23 章）
+\subsection{数域上二次型的等距检验}
+\label{n1:subsec:2203:06}
+
+在数域上比较两个非退化对角型时，先核对维数和行列式平方类，再在每个实位置比较惯性指数。若这些数据一致，按照等距定理和\cref{n1:thm:local-quadratic-classification}，余下的工作是在有限位置比较 Hasse 不变量。实际上，在剩余特征不为二且各对角系数都是单位的有限位置，由式~\eqref{n1:eq:odd-local-quadratic-hilbert}，每一对系数的 Hilbert 符号都为 \(1\)。因此只须计算 \(2\) 上方以及有对角系数不是单位的有限位置。
+
+\ProseParagraphBreak
+
+例如 \(\langle1,1\rangle\) 与 \(\langle1,4\rangle\) 在 \(\mathbb Q\) 上等距，因为把 \((x,2y)\) 代入第一个型，便得到第二个型在 \((x,y)\) 处的值 \(x^2+4y^2\)。在标准整数格上，该变换的像的指数为 \(2\)。也不存在另一个整等距。整可逆矩阵的行列式为 \(\pm1\)，合同变换保持行列式，而两型的矩阵行列式分别为 \(1,4\)。保留整数格时，各位置上相应的问题在\chapref{n1:ch:23}继续讨论。

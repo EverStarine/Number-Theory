@@ -1,0 +1,45 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2717 行。
+\section{Bernstein 分块}
+\label{n2:sec:C05}
+
+仍取非 Archimedes 局部域 \(F\)，先看 \(F^\times\) 的平滑复特征。对于两个这样的特征，若它们在单位群上的取值相同，它们的比就是无分歧特征。于是可以按单位群上的取值将这些特征分组。固定素元 \(\varpi\) 后，每个 \(x\in F^\times\) 唯一写成 \(x=\varpi^m u\)，其中 \(m\in\mathbb Z\)，\(u\in\mathcal O^\times\)。一个特征 \(\chi\) 因此由单位群上的特征 \(\theta\) 和一个非零复数 \(z=\chi(\varpi)\) 决定。保持 \(\theta\) 不变而让 \(z\) 改变，相当于给 \(\chi\) 乘上不同的无分歧特征。对一般平滑表示，可以用单位群的平均算子取出每个 \(\theta\) 的部分，再研究素元在每部分上的作用。
+
+\begin{proposition}\label{n2:prop:appc:unit-blocks}
+ 设 \(V\) 是 \(F^\times\) 的平滑复表示。对于 \(\mathcal O^\times\) 的每个平滑特征 \(\theta\)，记
+ \[
+ V_\theta=\{v\in V:\pi(u)v=\theta(u)v\text{ 对每个 }u\in\mathcal O^\times\}.
+ \]
+ 则有 \(F^\times\) 不变的代数直和分解 \(V=\bigoplus_\theta V_\theta\)。固定 \(\theta\) 后，满足 \(V=V_\theta\) 的平滑表示范畴等价于 \(\mathbb C[X,X^{-1}]\) 的模范畴，其中 \(X\) 作用为 \(\pi(\varpi)\)。
+\end{proposition}
+\begin{proof}
+ 固定 \(v\in V\)。由平滑性，存在单位群的开子群 \(D\) 固定 \(v\)，而有限交换群 \(A=\mathcal O^\times/D\) 作用在 \(v\) 的单位群轨道张成的空间上。对 \(A\) 的每个特征 \(\theta\) 取
+ \[
+ v_\theta=\frac{1}{|A|}\sum_{a\in A}\theta(a)^{-1}\pi(a)v .
+ \]
+ 对 \(u\in\mathcal O^\times\) 将求和变量换成 \(ua\)，得到 \(\pi(u)v_\theta=\theta(u)v_\theta\)。对所有 \(\theta\) 求和，用特征正交关系消去 \(a\ne1\) 的项，就有 \(\sum_\theta v_\theta=v\)。这个和只有有限项。反过来，在任意有限个这样的特征空间上，可取各特征核的交作为 \(D\)，用同一平均公式逐项投影，故和是直和。因为 \(F^\times\) 交换，每个 \(V_\theta\) 都在全群作用下不变，表示间的同态也保持这些子空间。
+
+ 在一个分量上取 \(X=\pi(\varpi)\)，其逆为 \(\pi(\varpi^{-1})\)。反过来，给定一个 Laurent 多项式环上的模，规定 \(\varpi^m u\) 作用为 \(\theta(u)X^m\)。分解的唯一性保证群乘法得到保持；开子群 \(\ker\theta\subset\mathcal O^\times\) 固定所有向量，故所得表示平滑。两个构造互逆，模同态恰为与全群作用可交换的线性映射。
+\end{proof}
+
+在这个模型中，每个不可约表示确实都是一维。简单模由任一非零元素生成，所以是 \(\mathbb C[X,X^{-1}]\) 模去一个极大理想所得的商。这个环是 \(\mathbb C[X]\) 在 \(X\) 处的局部化，极大理想都形如 \((X-z)\)，其中 \(z\in\mathbb C^\times\)。故简单模由 \((\theta,z)\) 唯一确定。只给 \(\theta\) 时，还容许 \(X\) 作不同的可逆线性变换，这正是要把整类表示放在一起考察的缘故。
+
+\ProseParagraphBreak
+
+对于 \(G=\mathrm{GL}_n(F)\)，怎样推广按单位特征分组的办法？先取抛物子群 \(P=MN\)。在适当的基下，\(P\) 由分块上三角矩阵组成，Levi 子群 \(M\) 由分块对角矩阵组成，幺幂根基 \(N\) 则要求每个对角块都是单位矩阵。给定 \(M\) 的平滑复表示 \(\sigma\)，令 \(N\) 作用平凡，将它延拓到 \(P\)，再从 \(P\) 诱导到 \(G\)。记所得表示为 \(\operatorname{Ind}_P^G\sigma\)，这里的诱导都按模特征的平方根规范化。若 \(\sigma\) 不可约，且从 \(M\) 的任何真抛物子群作这样的诱导都不会以 \(\sigma\) 为子商，就称 \(\sigma\) 是超尖的。
+
+\ProseParagraphBreak
+
+超尖支撑定理说，\(G\) 的每个不可约平滑复表示 \(\pi\) 都能嵌入某个 \(\operatorname{Ind}_P^G\sigma\)，其中 \(\sigma\) 不可约且超尖。允许 \(P\) 改变，所得各对 \((M,\sigma)\) 在 \(G\) 下仍彼此共轭。这个唯一的共轭类称为 \(\pi\) 的\term[chaojianzhicheng]{超尖支撑}[supercuspidal support]。若在共轭之外还允许将 \(\sigma\) 扭以 \(M\) 的无分歧特征，则所得的等价类 \([M,\sigma]_G\) 称为 \(\pi\) 的\term[guanxingzhicheng]{惯性支撑}[inertial support]。
+
+\ProseParagraphBreak
+
+这里 \(M\simeq\prod_i\mathrm{GL}_{n_i}(F)\)。将赋值 \(v\) 规范为 \(v(\varpi)=1\)，则 \(M\) 的无分歧特征恰为 \((g_i)_i\mapsto\prod_i z_i^{v(\det g_i)}\)，其中 \(z_i\in\mathbb C^\times\)。事实上，无分歧要求特征在每个紧子群上平凡。在每个分块上，\(v\circ\det\) 都把紧子群映到 \(\mathbb Z\) 的有限子群 \(\{0\}\)，故上式满足要求。反过来，在每个分块内，由初等因子标准形，除去左右两侧的整可逆矩阵，只需知道对角元为素元幂的矩阵上特征的取值。置换矩阵使这个分块内的各坐标地位相同，所以特征的取值只依赖于这些幂次之和，即行列式的赋值。
+
+\ProseParagraphBreak
+
+固定一个惯性类 \(\mathfrak s\)。考虑平滑复表示 \(V\)，要求 \(V\) 的每个不可约子商的惯性支撑都是 \(\mathfrak s\)。这类表示组成的全子范畴称为 \term[Bernsteinfenkuai]{Bernstein 块}[Bernstein block]。\footnote{约瑟夫·伯恩斯坦（\OriginalName{Иосиф Наумович Бернштейн}，Joseph Bernstein，1945 年生）研究了非 Archimedes 局部域上约化群的表示，建立了平滑复表示范畴的分块理论。}Bernstein 分解定理断言，平滑复表示的范畴等价于这些块的乘积，每一块都不能再写成两个非零范畴的乘积。这里所用的超尖支撑定理、惯性等价关系和范畴分解见\cite[第~3~节第~6~页及脚注~2，定义~3.2、定理~3.3]{Fintzen-Reduction}。在 \(n=1\) 时，\cref{n2:prop:appc:unit-blocks}已经给出了这个分解。从表示取出所有单位特征空间作为一族对象，反过来对任意这样的一族取代数直和，得到原来的群作用。
+
+\begin{example}\label{n2:exm:appc:torus-support}
+ 取 \(G=\mathrm{GL}_2(F)\)，令 \(T\) 为对角子群。惯性类 \([T,\chi_1\otimes\chi_2]_G\) 由无序对 \(\{\chi_1|_{\mathcal O^\times},\chi_2|_{\mathcal O^\times}\}\) 决定，其中相同的特征计两次。事实上，共轭中保持 \(T\) 的矩阵置换两条坐标轴，或分别保持它们；两个限制分别相等的特征之比又必定无分歧。因此两份无序数据相同恰好等价于惯性类相同。取 \(\nu(x)=|x|\)，按式~\eqref{n2:eq:2802:series}，平凡表示嵌入 \(I(\nu^{-1/2},\nu^{1/2})\)，\(\mathrm{St}\) 嵌入 \(I(\nu^{1/2},\nu^{-1/2})\)。这两对诱导特征限制到单位群上都平凡，故这两个表示都在 \([T,1]_G\) 中，但只有平凡表示含有非零的 \(K\) 不变向量。要用紧开子群判定整个块，还须选对这个子群以及它的表示。
+\end{example}

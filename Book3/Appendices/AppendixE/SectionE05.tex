@@ -1,0 +1,49 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：\(p\) 进 Banach 表示
+
+\section{\texorpdfstring{\(p\)}{\detokenize{p}} 进 Banach 表示}
+\label{n3:sec:E05}
+
+把 \(\mathbb P^1(\mathbb Q_p)\) 按模 \(p^n\) 的剩余类划分，可以在每一块上取一个常数来逼近给定的连续函数。精度越高，划分可能越细。在每一步，保留各个剩余类的开子群固定所得的函数，但这些开子群可能随 \(n\) 缩小。这样得到的极限未必再被某个开子群固定。
+
+\ProseParagraphBreak
+
+设 \(G=\mathrm{GL}_2(\mathbb Q_p)\)，系数域 \(L\) 是 \(\mathbb Q_p\) 的有限扩张，整数环、统一化元和剩余域分别记为 \(\mathcal O,\varpi,k\)。在 \(G\) 的表示中，若一个向量被某个开子群固定，称它为平滑向量。下面把上述局部常值函数和连续极限放在同一个完备的表示空间中。
+
+\ProseParagraphBreak
+
+若 \(G\) 在 \(L\) 上的非 Archimedes 完备赋范空间 \(\Pi\) 上连续地作线性变换，就得到一个 \term[banachbiaoshi]{Banach 表示}[Banach representation]。假如可以选择一个给出原拓扑的 \(G\)-不变范数，称此表示为\term[youbanachbiaoshi]{酉 Banach 表示}[unitary Banach representation]。检验是否酉时，可以寻找被 \(G\) 保持的开有界 \(\mathcal O\)-格 \(\Theta\)。一方面，不变范数的单位球就是这样的格。另一方面，若已有这样的格，就为每个 \(v\ne0\) 找到包含 \(v\) 的最小一层 \(\varpi^j\Theta\)。由于 \(\Theta\) 是开的，充分放大后会包含 \(v\)；由于 \(\Theta\) 有界，缩小到一定程度便不再包含 \(v\)。取最大的这类 \(j\)，令 \(\|v\|=|\varpi|^j\)，另令 \(\|0\|=0\)。乘单位保持每一层，乘 \(\varpi\) 将层的指数加一。这就验证了乘以任意标量时的范数公式。各层都是 \(\mathcal O\)-模，故此范数满足强三角不等式；各层又都被 \(G\) 保持，故群作用等距。这些层构成原点的邻域基，所得范数给出原拓扑。
+
+\ProseParagraphBreak
+
+在 \(\Theta/\varpi\Theta\) 上取离散拓扑。对 \(v\in\Theta\)，固定其剩余类的群元素恰好满足 \(gv-v\in\varpi\Theta\)。由于 \(\varpi\Theta\) 是开的，这些元素构成开子群，故剩余表示平滑。若对每个开紧子群 \(U\subset G\)，固定空间 \((\Theta/\varpi\Theta)^U\) 在 \(k\) 上都是有限维的，就称这个酉 Banach 表示可容许。这里可以选任意一个 \(G\)-稳定开有界格来检验，见 \cite[第~1.1~节]{ColmezDospinescuPaskunas2014GL2}。
+
+\begin{example}\label{n3:exm:appe-banach-line}
+ 令 \(X=\mathbb P^1(\mathbb Q_p)\)，在连续函数空间 \(C(X,L)\) 上取一致范数，并令 \((gf)(x)=f(g^{-1}x)\)。射影直线紧，故这些函数有界。群作用保持范数，单位球为 \(C(X,\mathcal O)\)。为计算其剩余表示，记 \(K(n)\) 为 \(\mathrm{GL}_2(\mathbb Z_p)\) 到 \(\mathrm{GL}_2(\mathbb Z/p^n\mathbb Z)\) 的约化核，其中 \(n\ge1\)。用本原整向量表示一条直线，将其模 \(p^n\) 约化，得到从 \(X\) 到 \(\mathbb P^1(\mathbb Z/p^n\mathbb Z)\) 的映射。其纤维是开闭集，随 \(n\) 变化构成拓扑的基。局部常值函数在某个固定层的每条纤维上为常数，所以被该层的 \(K(n)\) 固定。这些函数在 \(C(X,L)\) 中稠密，因为连续函数在紧空间上可以按任意给定精度在有限个这样的纤维上分别取常值。给定 \(f\) 和精度，先取满足精度要求的局部常值逼近 \(f_0\)。若 \(g\) 固定 \(f_0\)，则 \(gf-f=g(f-f_0)-(f-f_0)\)，范数至多为 \(\|f-f_0\|\)。故每个 \(f\) 的轨道映射连续，结合群作用的等距性便知整个作用连续。
+
+ 单位球模 \(\varpi\) 正好是 \(C(X,k)\)；提升一个剩余函数时，只须为它的各个值选取 \(\mathcal O\) 中的代表。计算固定空间还须知道 \(K(n)\) 的轨道。它保持每条约化纤维，反过来，在 \([1:0]\) 的纤维中，任一点都可写成 \([1:p^nz]\)，其中 \(z\in\mathbb Z_p\)。左下角为 \(p^nz\) 的下三角幺幂矩阵把 \([1:0]\) 送到该点。由于每个本原向量都能补成一组整基，\(\mathrm{GL}_2(\mathbb Z_p)\) 在 \(X\) 上传递；又因 \(K(n)\) 正规，每条纤维都是一个轨道。每个轨道的特征函数给出一个固定向量，故
+ \[
+ \dim_k C(X,k)^{K(n)}
+   =\frac{p^{2n}-p^{2n-2}}{p^n-p^{n-1}}
+   =p^n+p^{n-1}.
+ \]
+ 分子数本原向量，分母是作用在这些向量上的单位群的阶。任一开紧子群都含有某个 \(K(n)\)，所以该 Banach 表示可容许。然而把仿射坐标函数 \(x\mapsto x\) 从开闭子集 \(\mathbb Z_p\subset X\) 向外按零延拓，所得函数在平移 \(x\mapsto x+p^n\) 下对每个 \(n\) 都会改变。它是连续向量，却不是平滑向量。
+\end{example}
+
+回到 \(G\) 的不可约表示。这里的不可约性考察闭的不变子空间；若延拓到每个有限系数扩域后仍如此，就称为绝对不可约。对这样的可容许酉表示，若它是上三角子群的酉特征经连续抛物诱导所得表示的子商，就称它为普通表示。比如 \(C(X,L)\) 是平凡特征的连续诱导，其中的常数函数构成普通的一维表示。
+
+\ProseParagraphBreak
+
+在有中心特征且模 \(\varpi\) 约化具有有限长度的可容许酉 Banach 表示上，Colmez 构造了协变正合函子 \(\Pi\mapsto\mathbf V(\Pi)\)，其值为 \(G_{\mathbb Q_p}=\operatorname{Gal}(\overline{\mathbb Q}_p/\mathbb Q_p)\) 的有限维连续 \(L\)-表示。在这里绝对不可约的可容许酉表示自动满足上述中心特征和剩余有限长度条件。\cite[第~1.1~节、定理~1.4]{ColmezDospinescuPaskunas2014GL2}
+
+\begin{theoremdefinition}[\(\mathrm{GL}_2(\mathbb Q_p)\) 的 \(p\) 进局部 Langlands 对应]\label{n3:thm:appe-padic-local}
+ 函子 \(\Pi\mapsto\mathbf V(\Pi)\) 在绝对不可约、非普通的可容许酉 \(L\)-Banach 表示的同构类与 \(G_{\mathbb Q_p}\) 的二维绝对不可约连续 \(L\)-表示的同构类之间给出双射。给定右边的 \(V\)，称左边对应的 \(\Pi(V)\) 为 \(V\) 的局部对应表示。
+\end{theoremdefinition}
+这里引用 \cite[定理~1.1]{ColmezDospinescuPaskunas2014GL2}。要由 \(V\) 算出中心矩阵 \(xI_2\) 在 \(\Pi(V)\) 上所乘的标量 \(\delta_\Pi(x)\)，要先把 \(x\in\mathbb Q_p^\times\) 送入 Galois 群的交换化。采用第二卷第~32.2.1~小节的几何互反约定，即让 \(p\) 在未分歧商中对应于几何 Frobenius。设 \(\varepsilon\) 为 \(p\) 进分圆特征。按 \cite[推论~1.2、脚注~2]{ColmezDospinescuPaskunas2014GL2}，
+\[
+ \delta_\Pi(x)
+   =(\det V\cdot\varepsilon^{-1})(\operatorname{rec}_{\mathrm{geom}}(x)),
+ \qquad
+ \varepsilon(\operatorname{rec}_{\mathrm{geom}}(x))=x|x|_p .
+\]
+对 \(x=p\)，有 \(p|p|_p=1\)，所以中心特征只取 \(\det V\) 的值。对单位 \(x=u\in\mathbb Z_p^\times\)，有 \(u|u|_p=u\)，所以还须将行列式值除以 \(u\)。若从第一卷命题~15.5.1 的算术互反映射出发，则先取 \(\operatorname{Art}_{\rm ar}(x)\) 的逆，再在该群元素上求值。

@@ -1,0 +1,153 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2528 至 2536 行。
+
+\section{强重数一与 Fourier 系数的二阶矩}
+\label{n2:sec:3004}
+
+设两份尖点表示除有限多个位置外，局部分量都同构。删去例外位置、无穷位置和分歧位置，在余下各处取乘积，交叉配对与自配对就给出相同的 Euler 乘积。\hyperref[n2:sec:3003]{上一节}的极点判据适用于包括所有位置的完成函数。若一个被略去的因子在 \(1\) 处有极点，完整乘积除以它以后，原有的极点可能消失。所以下面先证明这些局部因子在 \(1\) 处全纯且非零，再比较自配对与交叉配对。
+
+\ProseParagraphBreak
+
+对层一尖点形式，还可将自配对积分在 \(1\) 处的留数写成 Petersson 范数平方的常数倍。结合非负系数的 Tauber 定理，就能由这个留数求出 Fourier 系数平方和的主项。
+
+\subsection{不完全 Euler 乘积的比较}
+\label{n2:subsec:3004:01}
+
+设 \(F\) 为数域，\(\pi,\sigma\) 为 \(\mathrm{GL}_2(\mathbb A_F)\) 的不可约酉尖点自守表示。将所有无穷位置、两者的分歧位置以及我们暂不比较的位置收入有限集 \(S\)。若在 \(v\notin S\) 处两者的无序 Satake 参数相同，则球分量同构。按\secref{n2:sec:2903}，可比较以这两对参数为根的两个首一二次多项式。一次项的系数由球 Hecke 本征值决定，常数项是相应的中心特征在素元处的值。若两个中心特征已知相同，只须再比较本征值。
+
+\ProseParagraphBreak
+
+记 \(q_v\) 为剩余域大小，第一对参数为 \(\alpha_1,\alpha_2\)，第二对为 \(\beta_1,\beta_2\)。\(\widetilde\sigma_v\) 的参数是 \(\beta_1^{-1},\beta_2^{-1}\)。所以球计算把 \(L_v(s,\pi_v\times\widetilde\sigma_v)\) 的分母写成
+\[
+ \prod_{i,j=1}^2(1-\alpha_i\beta_j^{-1}q_v^{-s}).
+\]
+若两对参数相同，这就是自配对的分母。对 \(v\notin S\) 相乘，在绝对收敛的右半平面上便有
+\begin{equation}\label{n2:eq:3004:partial}
+ L^S(s,\pi\times\widetilde\sigma)=L^S(s,\pi\times\widetilde\pi).
+\end{equation}
+上标 \(S\) 表示只保留 \(S\) 以外的因子。这个等式只用到 \(S\) 外各处的四个配对因子。
+
+\subsection{自配对与交叉配对的极点}
+\label{n2:subsec:3004:02}
+
+ 由\cref{n2:thm:3003:poles}，自配对 \(\Lambda(s,\pi\times\widetilde\pi)\) 在 \(s=1\) 有单极点。相比之下，交叉配对 \(\Lambda(s,\pi\times\widetilde\sigma)\) 只有在 \(\pi\simeq\sigma\) 时才在那里有极点。若 \(\sigma=\pi\otimes|\det|^{it_0}\)，交叉配对等于自配对在 \(s-it_0\) 的值，极点便从 \(1\) 移到 \(1+it_0\)。因此比较时须固定点 \(s=1\)。
+
+ \ProseParagraphBreak
+
+ 式~\eqref{n2:eq:3004:partial} 比较的却是不完全乘积。由完整乘积得到不完全乘积，要除去 \(S\) 中各个位置的因子。若被删因子在 \(1\) 有极点，则作除法可能消去整体极点。下面验证被删因子都在 \(1\) 的邻域全纯且非零。
+
+\subsection{局部因子的全纯性与非零性}
+\label{n2:subsec:3004:03}
+
+ 在有限无分歧处，先看一个尖点分量的参数 \(\{\alpha_1,\alpha_2\}\)。按\secref{n2:sec:2803}，令最大紧子群的体积为一，记两个球算子为 \(T,S\)。在酉表示中，伴随对应于将双陪集取逆，所以 \(T^*=S^{-1}T\)，而中心移位 \(S\) 是酉算子。在球直线上，若 \(T,S\) 的特征值是 \(\lambda,\omega\)，便有 \(\bar\lambda=\omega^{-1}\lambda\) 和 \(|\omega|=1\)。由式~\eqref{n2:eq:2803:roots}，两根的和是 \(q_v^{-1/2}\lambda\)，积是 \(\omega\)。将两根各换成共轭的倒数后，和与积保持原值，故根的集合不变。
+
+ \ProseParagraphBreak
+
+ 若两根不在单位圆上，可写成 \(r u,r^{-1}u\)，其中 \(r>1,\ |u|=1\)。球算子在单位球向量上是 \(q_v+1\) 个保范平移的和，故 \(q_v^{1/2}(r+r^{-1})\le q_v+1\)，而 \(r+r^{-1}\) 在 \(r>1\) 时严格递增，得到 \(r\le q_v^{1/2}\)。若等号成立，这对参数就是平凡表示的参数各乘以 \(u\)。按\secref{n2:sec:2803}，它们决定的一维球表示是平凡表示按无分歧特征作的扭曲。一维表示没有非零 Whittaker 泛函，因此这里必有 \(q_v^{-1/2}<|\alpha_i|<q_v^{1/2}\)。对另一份表示的 \(\beta_j\) 也有同样的界，所以 \(|\alpha_i\beta_j^{-1}|<q_v\)，在 \(s=1\) 处分母的四项均非零。
+
+ \ProseParagraphBreak
+
+ 在分歧处和无穷处，采用一般的局部定理。若 \(\tau,\tau'\) 为酉不可约可容许泛型表示，则 \(L_v(s,\tau\times\tau')\) 在 \(\Re s\ge1\) 的每一点都全纯且非零\cite[第~266~页，定理~11.5.2]{Getz-Hahn-Automorphic}。本章的局部表示来自尖点谱，酉性由 Hilbert 实现给出，泛型性由\secref{n2:sec:2904}的非零 Whittaker 泛函给出。有限处的因子是多项式的倒数，无穷处是平移过的 Gamma 因子的乘积，两种形式都没有零点。定理保证这对表示的因子在所需区域没有极点。用这条局部结论比较完整乘积与不完全乘积，见\cite[作者稿第~45~页，第~4.3~节]{Cogdell-GLn-PCMI}。
+
+\ProseParagraphBreak
+
+因此对任意这样的有限集 \(S\)，可在 \(1\) 的一个邻域写成
+\[
+ L^S(s,\pi\times\widetilde\sigma)
+    =\frac{\Lambda(s,\pi\times\widetilde\sigma)}
+           {\prod_{v\in S}L_v(s,\pi_v\times\widetilde\sigma_v)} .
+\]
+右边分母是有限个全纯非零函数的乘积。故删去这些因子不改变极点阶数。若原函数有单极点，其留数还要除以分母在 \(1\) 处的值。若把导子的幂 \(Q^{s/2}\) 放进完成函数，作这次除法时也将它除去即可。
+
+\subsection{强重数一定理}
+\label{n2:subsec:3004:04}
+
+\begin{theorem}[强重数一]\label{n2:thm:3004:strong}
+ 设 \(\pi,\sigma\) 为数域 \(F\) 上 \(\mathrm{GL}_2(\mathbb A_F)\) 的不可约酉尖点自守表示。如果除有限多个位置以外均有 \(\pi_v\simeq\sigma_v\)，则 \(\pi\simeq\sigma\)。
+\end{theorem}
+\begin{proof}
+ 选 \(S\) 如上，使假设在每个 \(v\notin S\) 处成立。两个不完全乘积都有亚纯延拓，因而它们在右半平面的等式~\eqref{n2:eq:3004:partial} 延拓为亚纯函数的恒等式。右边在 \(1\) 有单极点，因为自配对有单极点，且删去 \(S\) 不改其阶数。左边便也有单极点。再乘回 \(\pi,\widetilde\sigma\) 在 \(S\) 中的局部因子，单极点仍在。由完整乘积的极点判据得 \(\pi\simeq\sigma\)。
+\end{proof}
+
+例如，设 \(f,g\) 是同权 \(k\ge2\) 的归一化经典新形式，层分别为 \(N_f,N_g\)，所带的 Dirichlet 特征由同一个原始特征诱导。在 \(p\nmid N_fN_g\) 时，若两者的 \(T_p\) 本征值相同，对应的 Hecke 多项式就相同。只要除有限多个好素数外都有这种相等，定理就给出两份表示同构。由\secref{n2:sec:2905}，各处的导子相同，故 \(N_f=N_g\)。实处取最低正权直线，各有限处取新向量直线，就得到同一条整体直线。首项归一化后便有 \(f=g\)。
+
+\ProseParagraphBreak
+
+若去掉新形式条件，可比较层一的 \(\Delta\) 与\secref{n2:sec:2602}构造的层二本征形式 \(\Delta(z)-\beta\Delta(2z)\)，其中 \(\beta\) 是 \(X^2+24X+2^{11}\) 的一个根。两者首项都归一为一，在每个奇素数处有相同的本征值，却是同一自守表示中的不同向量。
+
+\subsection{Fourier 系数的二阶矩}
+\label{n2:subsec:3004:05}
+
+回到 \(\Gamma=\mathrm{SL}_2(\mathbb Z)\)。两个同权 \(k\) 的全纯尖点形式 \(f,g\) 在无穷远处的系数分别记作 \(a_f(n),a_g(n)\)，置 \(\lambda_f(n)=a_f(n)n^{-(k-1)/2}\)，对 \(g\) 同样定义。这里可以取任意尖点形式，无须是 Hecke 本征向量。先取 \(g=f\)。式~\eqref{n2:eq:3001:mellin} 表明
+\[
+ D_{f,f}(s)=\sum_{n\ge1}|\lambda_f(n)|^2 n^{-s}
+     =\frac{(4\pi)^{s+k-1}}{\Gamma(s+k-1)}I_{f,f}(s).
+\]
+由\cref{n2:prop:3001:mellin}，这个级数在 \(\Re s>1\) 绝对收敛。要看它在边界上的行为，先把 \(I_{f,f}\) 中的核换成 \(E^*(z,s)\)。式~\eqref{n2:eq:3003:theta-split} 的尾积分对 \(s\) 是整函数，且在每个紧参数集上对基本域内的 \(z\) 至多按高度的幂增长。乘上 \(y^k|f(z)|^2\) 后仍有可积上界，故
+\[
+ \int_{\Gamma\backslash\mathbb H} y^k|f(z)|^2 E^*(z,s)\,\mathrm d\mu(z)
+      =\pi^{-s}\Gamma(s)\zeta(2s) I_{f,f}(s)
+\]
+只有 \(0,1\) 两个可能的单极点。在 \(\Re s\ge1\) 上，因子 \(\pi^{-s}\Gamma(s)\zeta(2s)\) 全纯且非零，\((4\pi)^{s+k-1}/\Gamma(s+k-1)\) 也全纯。因此减去 \(D_{f,f}\) 在 \(1\) 处的极部后，所得函数在这个闭半平面每一点的邻域都全纯。
+
+\ProseParagraphBreak
+
+记 \(R_f=\operatorname*{Res}_{s=1}D_{f,f}(s)\)。对 \(f\ne0\)，下文的范数公式给出 \(R_f>0\)。对 \(f=0\) 取 \(R_f=0\)。现在 \(D_{f,f}(s)-R_f/(s-1)\) 在直线 \(\Re s=1\) 上有连续边界值。系数非负，故由\cref{n2:thm:pnt-tauber-boundary} 得
+\begin{equation}\label{n2:eq:3004:mean}
+ \sum_{n\le X}|\lambda_f(n)|^2=R_fX+o(X).
+\end{equation}
+例如对 \(\Delta=\sum_{n\ge1}\tau(n)e^{2\pi i n z}\)，这里平均的是 \(|\tau(n)|^2/n^{11}\)。若要平均原系数，则对式~\eqref{n2:eq:3004:mean} 作一次分部求和。记左边为 \(A(X)\)，有
+\[
+ \sum_{n\le X}|a_f(n)|^2
+ = X^{k-1}A(X)-(k-1)\int_1^X A(u)u^{k-2}\,\mathrm du
+ =\frac{R_f}{k}X^k+o(X^k).
+\]
+最后一个误差项可先在 \(u\ge U\) 用 \(|A(u)-R_fu|\le\varepsilon u\) 估计，再让 \(X\to\infty\) 并令 \(\varepsilon\downarrow0\)。
+
+\subsection{Petersson 内积的留数公式}
+\label{n2:subsec:3004:06}
+
+本卷的 Petersson 内积对第一个变量线性，面积元是 \(\mathrm d\mu=\mathrm dx\,\mathrm dy/y^2\)。将 \(E(z,s)\) 在 \(s=1\) 的留数 \(3/\pi\) 代入展开前的积分，得到
+\[
+ \operatorname*{Res}_{s=1}I_{f,g}(s)=\frac{3}{\pi}
+ \int_{\Gamma\backslash\mathbb H}y^k f(z)\overline{g(z)}\,\mathrm d\mu
+ =\frac{3}{\pi}\langle f,g\rangle .
+\]
+另一方面，展开后乘在 \(D_{f,g}(s)\) 上的 Gamma 因子在 \(1\) 处等于 \(\Gamma(k)/(4\pi)^k\)。比较两种计算，得到
+\begin{equation}\label{n2:eq:3004:norm}
+ \operatorname*{Res}_{s=1}D_{f,g}(s)
+   = C_k\langle f,g\rangle,\qquad
+ C_k=\frac{3(4\pi)^k}{\pi\Gamma(k)} .
+\end{equation}
+特别地 \(R_f=C_k\langle f,f\rangle\)。对于归一化的层一 Hecke 本征形式，自配对的有限 \(L\) 函数还包含 \(\zeta(2s)\)，故其留数是 \(\zeta(2)R_f\)。若直接用四次 Euler 乘积的留数代入式~\eqref{n2:eq:3004:mean}，就会多出这个因子。
+
+\ProseParagraphBreak
+
+两个不同形式的系数乘积可以是负数或非实数，不能直接应用上述非负系数定理。但可对 \(f+g,f-g,f+ig,f-ig\) 分别应用已经证明的平方和渐近式。逐项使用复内积的极化恒等式，并对四个误差作相同的线性组合，便有
+\[
+ \sum_{n\le X}\lambda_f(n)\overline{\lambda_g(n)}
+       = C_k\langle f,g\rangle X+o(X).
+\]
+例如同权且相互正交的两个非零形式虽各自有正的二阶矩常数，它们的交叉和却是 \(o(X)\)。这里从头到尾都沿用模曲面的双曲面积；常数 \(3/\pi\) 正是层一基本域面积的倒数。
+
+\subsection{临界线上的凸性界}
+\label{n2:subsec:3004:07}
+
+留数给出系数平方的平均大小，但临界线上某一点的函数值需要另一种估计。仍取固定的层一、同权、归一化本征尖点形式 \(f,g\)。记 \(L_{\rm fin}(s)=\zeta(2s)D_{f,g}(s)\)。在 \(\Re s=1+\delta\)（\(\delta>0\)）上，对两个系数列用 Cauchy--Schwarz 不等式，自配对级数的收敛性给出与虚部无关的上界。为了估计它在 \(\Re s=-\delta\) 上的大小，先用式~\eqref{n2:eq:3001:mellin} 将 \(\int_{\Gamma\backslash\mathbb H}y^k f(z)\overline{g(z)}E^*(z,s)\,\mathrm d\mu(z)\) 写成 \(B_k(s)L_{\rm fin}(s)\)，其中
+\[
+ B_k(s)=\pi^{-s}\Gamma(s)\,(4\pi)^{-(s+k-1)}\Gamma(s+k-1)
+      =2^{-k-1}\Gamma_{\mathbb C}(s)\Gamma_{\mathbb C}(s+k-1).
+\]
+最后一步用了\secref{n2:sec:2603}的 Gamma 因子约定。由 \(E^*(z,s)=E^*(z,1-s)\)，
+\[
+ B_k(s)L_{\rm fin}(s)=B_k(1-s)L_{\rm fin}(1-s).
+\]
+取 \(s=-\delta+it\)，\(|t|\ge2\)。由 Stirling 公式，在 \(B_k(1-s)/B_k(s)\) 中，两个 Gamma 因子的比值各贡献 \((1+|t|)^{1+2\delta}\) 量级的因子。因此
+\[
+ |L_{\rm fin}(-\delta+it)|\ll_{f,g,\delta}(1+|t|)^{2+4\delta}.
+\]
+取 \(0<\delta<1/4\)。在内插前，先乘上 \(s(s-1)/(s+2)^2\)，消去 \(0,1\) 处可能的极点。由\hyperref[n2:subsec:3003:05]{上一节的竖带估计}，所得函数在闭带 \(-\delta\le\Re s\le1+\delta\) 上至多按虚部的幂增长。故可用式~\eqref{n2:eq:strip-interpolation} 内插，在中线得到指数 \((2+4\delta)/2=1+2\delta\)。中线上所乘因子的模为 \((t^2+1/4)/(t^2+25/4)\ge1/25\)，可以除去。再取 \(\delta<\varepsilon/2\)，得到
+\[
+ |L_{\rm fin}(1/2+it)|\ll_{f,g,\varepsilon}(2+|t|)^{1+\varepsilon}.
+\]
+两个普通 Gamma 因子合计为四个实 Gamma 因子。按\secref{n2:sec:2603}的约定，这个固定形式对在高度 \(t\) 的解析导子 \(\mathcal C(t)\asymp_{f,g}(2+|t|)^4\)，所以这也是 \(\mathcal C(t)^{1/4+\varepsilon}\) 的凸性界。若要得到\term[cituxingjie]{次凸性界}[subconvex bound]，就要在指定的变化范围内把指数降低一个固定的正数；若让权或层也变化，还须跟踪这里隐含的对 \(f,g\) 的依赖。

@@ -1,0 +1,59 @@
+% !TeX root = ../../Book1.tex
+% 纲要位置：数论计划纲要.md，第 1287 行。
+
+\section{代数译码}
+\label{n1:sec:B06}
+
+由\hyperref[n1:sec:B05]{上一节}可知，当 \(2t+s<d\) 时，在未擦除处与接收字相差不超过 \(t\) 位的码字至多有一个。怎样求出这个码字？先看七位二元码在没有擦除时怎样纠正单错，再看求值码怎样同时处理错误与擦除。
+
+\ProseParagraphBreak
+
+在\cref{n1:exm:appB-seven-cyclic}的七位二元循环码中，若没有擦除且至多一位被翻转，伴随式就能指出是否有错以及错在哪里。取生成 \(\mathbb F_8^\times\) 的元素 \(\alpha\)，其中 \(\alpha^3=\alpha+1\)。按 \(j=0,\ldots,6\) 给列编号，校验矩阵 \(H\) 的第 \(j\) 列是 \(\alpha^j\) 在基 \(1,\alpha,\alpha^2\) 下的坐标列。若 \(r=c+e\)，则 \(Hr^{\mathsf T}=He^{\mathsf T}\)。无错时伴随式为零。单个翻转发生在 \(j\) 处时，右端对应 \(\alpha^j\)，七个可能值恰好各不相同。
+
+\begin{example}\label{n1:exm:appendix-binary-certificate}
+	收到 \(r=(1,1,0,1,1,0,0)\)。伴随式对应于 \(1+\alpha+\alpha^3+\alpha^4=\alpha^4\)，坐标列为 \((0,1,1)^{\mathsf T}\)。翻转 \(j=4\) 的符号，得到 \(c=(1,1,0,1,0,0,0)\)。核验只需算 \(1+\alpha+\alpha^3=0\)，再数得 \(r,c\) 的距离为 \(1\)。该码的最小距离为 \(3\)，因此 \(c\) 是半径 \(1\) 内唯一的码字。
+\end{example}
+
+求值码发出的符号是某个多项式 \(f\) 在一组点上的值。若有一处接收值错误，直接把它和其他值一起插值，会改变所得多项式。可以先找一个在所有错误位置取零的多项式，把错误位置上的值一起消去。设擦除 \(s\) 个坐标，\(J\) 是未擦除位置的集合，\(T\subseteq J\) 是其中 \(r_i\ne f(a_i)\) 的位置集合。相应的\term[cuowudingweiduoxiangshi]{错误定位多项式}[error locator polynomial]为
+\[
+	E_0(X)=\prod_{i\in T}(X-a_i).
+\]
+在错误位置，\(E_0(a_i)=0\)，所以接收值和真实值乘以 \(E_0(a_i)\) 后都变成零。在正确位置，\(r_i=f(a_i)\)，乘上同一个数后仍相等。于是 \(E_0(a_i)r_i=E_0(a_i)f(a_i)\) 对所有 \(i\in J\) 成立。虽然还不知道错误位置，因而也不知道 \(E_0\)，但可以把 \(E_0\) 和乘积 \(P=E_0f\) 的系数都当成未知数。这样每一式 \(P(a_i)=r_iE_0(a_i)\) 都是线性方程。这就是\term[BerlekampWelchyima]{Berlekamp--Welch 译码}[Berlekamp--Welch decoding]的做法\footnote{韦尔奇（Lloyd Richard Welch，1927--2023），美国信息论学家，研究纠错码与序列。}。所用线性方程可对读\cite[作者稿附录~A，式~(2)、引理~6]{GemmellSudan1992}；已擦除的位置直接从方程组中删去。
+
+\begin{proposition}[Berlekamp--Welch 译码]\label{n1:prop:appendix-error-locator}
+	设 \(C_k(A)\) 是 \(\mathbb F_q\) 上的求值码，\(J\) 是未擦除的位置集合，给定整数 \(t\ge0\)，且 \(|J|\ge k+2t\)。若 \(r\) 在 \(J\) 上与某个 \(f\in\mathcal P_{<k}\) 的值至多有 \(t\) 处不同，则存在首一的 \(t\) 次多项式 \(E\) 和 \(P\in\mathcal P_{<k+t}\) 满足
+	\begin{equation}\label{n1:eq:appendix-linear-decoding}
+		P(a_i)=r_i E(a_i)\qquad(i\in J).
+	\end{equation}
+	任一组满足这些条件的 \(E,P\) 都给出 \(P=Ef\)。
+\end{proposition}
+\begin{proof}
+	记实际错误数为 \(u\le t\)。为把定位多项式的次数补足到 \(t\)，取 \(E=X^{t-u}E_0\)、\(P=Ef\)。这样 \(E\) 仍在所有错误点为零，故\eqref{n1:eq:appendix-linear-decoding}成立。
+
+	现在任取该方程组的一组解 \(E,P\)。在每个正确位置，方程都给出 \(P(a_i)=E(a_i)f(a_i)\)。因此 \(P-Ef\) 至少有 \(|J|-u\ge k+t\) 个不同的根，而若它非零，次数至多为 \(k+t-1\)，故 \(P=Ef\)。补入的因子可能使 \(E\) 在某些正确位置也为零；要确定实际的错误位置，可在求出 \(f\) 后逐点比较。
+\end{proof}
+
+\begin{algorithm}[htbp]
+	\caption{由线性方程恢复求值码字}\label{n1:alg:appendix-evaluation-decoding}
+	\begin{algorithmsteps}{有序求值点组 \(A\)，消息维数 \(k\)，含擦除标记的接收字 \(r\)，以及满足 \(|J|\ge k+2t\) 的错误数上限 \(t\)}{在未擦除位置与 \(r\) 至多有 \(t\) 处分歧的消息多项式和分歧位置，或无此码字}
+		\State 令 \(E\) 为首一的 \(t\) 次待定多项式，令 \(P\) 的次数小于 \(k+t\)，允许 \(P=0\)。对所有未擦除的位置列出\eqref{n1:eq:appendix-linear-decoding}，用有限域上的线性消元求一组解。若无解，返回无此码字。
+		\State 作多项式除法 \(P=Ef+R\)，其中 \(R=0\) 或 \(\deg R<t\)。若 \(R\ne0\)，返回无此码字。
+		\State 在 \(i\in J\) 处比较 \(r_i\) 与 \(f(a_i)\)。若分歧超过 \(t\) 处，返回无此码字；否则返回 \(f\) 及全部分歧位置。
+	\end{algorithmsteps}
+\end{algorithm}
+
+对每个未擦除的位置，将该处的求值点与接收值代入插值条件，便得到一个关于 \(E,P\) 的待定系数的线性方程。\(E\) 的首项系数已定，所以未知系数共有 \(t+(k+t)\) 个。消元和带余除法都在有限步内结束。若有合格的消息多项式，\cref{n1:prop:appendix-error-locator}保证不论选到哪组解都能恢复它。反过来，整除时商 \(f\) 属于 \(\mathcal P_{<k}\)，逐点比较验证了它与接收值的距离。核对返回的 \(f\) 时，只须检查它的次数并在各未擦除位置重新求值；\cref{n1:thm:appendix-errors-erasures}保证合格的 \(f\) 至多有一个。
+
+\begin{example}\label{n1:exm:appendix-mixed-decoding}
+	仍取 \(\mathbb F_7\) 上的六个点 \(0,1,\ldots,5\)，\(k=3\)。收到 \(r=(1,4,6,2,*,1)\)，星号表示 \(X=4\) 处的值已擦除，允许其余五处中有一错。置 \(E=X+u\)，则 \(P\) 的次数小于 \(4\)。按 \(0,1,2,3,5\) 的顺序，\(P\) 在五点的待定值是
+	\[
+		u,\quad 4(1+u),\quad 6(2+u),\quad 2(3+u),\quad 5+u .
+	\]
+	用\eqref{n1:eq:appendix-interpolation-leading}在这五点求插值多项式的四次项系数。各权 \(w_i\) 依次为 \(4,6,6,4,1\)；例如在点 \(0\) 处分母为 \((-1)(-2)(-3)(-5)\equiv2\pmod7\)，其逆为 \(4\)。对所列五个值作加权和，得到 \(6+3u\)。四次项必须为零，故 \(u=-2\)。
+
+	此时五个值分别是 \(5,3,0,2,3\)。为逐个利用这些值，写 \(P=5+bX+cX(X-1)+hX(X-1)(X-2)\)。代入 \(1\) 得 \(5+b=3\)，故 \(b=5\)。代入 \(2\) 得 \(5+10+2c=0\)，故 \(c=3\)。代入 \(3\) 得 \(3+6h=2\)，故 \(h=1\)。展开并在 \(5\) 处验算，得
+	\[
+		P=X^3+4X+5=(X-2)(X+1)^2,\qquad P(5)=3 .
+	\]
+	因此 \(f=(X+1)^2\)。重新求值得 \((1,4,2,2,4,1)\)，未擦除位置的唯一分歧在 \(X=2\) 处，擦去的值为 \(f(4)=4\)。这里 \(2t+s=3<4=d\)，故这是唯一符合条件的码字。
+\end{example}

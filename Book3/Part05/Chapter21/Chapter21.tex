@@ -1,0 +1,106 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：## 第21章　复乘与显式类域
+
+\chapter{复乘与显式类域}
+\label{n3:ch:21}
+\BookChapterNumber{n3:ch:21}
+
+\begin{chapterabstract}
+虚二次域的非零理想嵌入复平面后成为格，由此得到一条复乘椭圆曲线。这个构造还可以给第一卷定理--定义~19.7.3 中的射线类域写出生成元。本章先用循环自同源证明这些曲线的 \(j\) 值是代数整数，再把理想同源约化到有限域，辨认理想类所对应的 Galois 作用。对给定虚二次序，任一个这样的 \(j\) 值都在底虚二次域上生成环类域。若自同态环是最大序 \(\mathcal O_K\)，对非零真理想 \(\mathfrak m\) 取 \(E[\mathfrak m]\) 的一个 \(\mathcal O_K/\mathfrak m\)-生成元，再添入这个点的 Weber 函数值，就得到模 \(\mathfrak m\) 的射线类域。
+\end{chapterabstract}
+
+\begin{learninggoals}
+\begin{itemize}
+ \item 从复格算出自同态环，比较理想同源的次数与理想范数。
+ \item 用模多项式证明奇异模值的整性，用误差界从近似值恢复类多项式。
+ \item 由分裂素数处同源的切向作用辨认 Frobenius，推出理想类对奇异模值的互反律。
+ \item 从复乘曲线的 \(j\) 值和所选挠点的 Weber 函数值求类域的生成元，核验扩张次数、导子及素理想的分裂。
+\end{itemize}
+\end{learninggoals}
+
+\hyperref[n3:ch:20]{上一章}说明，即使商曲线同构，不同的核也可能给出不同的模点。以正方形格 \(\mathbb Z+i\mathbb Z\) 为例，乘以 \(2+i\) 或 \(2-i\) 都把这个格映到一个指数为五的子格，因而在 \(j=1728\) 的曲线上给出两条五次自同源。两个乘数不相伴，所以核不同。曲线的每个自同构又都与这两个乘数交换，因而不能把一个核换成另一个核。
+
+\ProseParagraphBreak
+
+在模型 \(E:y^2=x^3-x\) 上，乘 \(i\) 就是 \((x,y)\mapsto(-x,iy)\)，它在原点的微分也是乘 \(i\)。五在 \(\mathbb Z[i]\) 中分解为 \((2+i)(2-i)\)，曲线在五上方的两处都有好约化。模 \(2+i\) 时，\(i\equiv-2\)，所以两条同源的微分分别化为零和四。由此可以认出第一条同源约化为相对 Frobenius 后接一个同构。若商曲线与源曲线不同，这个办法还能算出 Frobenius 把一个 \(j\) 值送到哪个 \(j\) 值。为此，先要弄清哪些格给出同构的椭圆曲线，以及作理想同源时目标格怎样由原格求得。
+
+\input{Part05/Chapter21/Section2101}
+\input{Part05/Chapter21/Section2102}
+\input{Part05/Chapter21/Section2103}
+\input{Part05/Chapter21/Section2104}
+
+\begin{chaptersummary}
+在复乘主定理中，理想 \(\mathfrak a\) 的 Artin 像把 \(j(\mathbb C/I)\) 送到 \(j(\mathbb C/\mathfrak a^{-1}I)\)。这个逆号来自商映射，因为商去被 \(\mathfrak a\) 消去的挠点后，格从 \(I\) 扩大到 \(\mathfrak a^{-1}I\)。对最大序，若还记录 \(E[\mathfrak m]\) 的一个模生成元，那么与 \(\mathfrak m\) 互素的主理想恰在可选取模 \(\mathfrak m\) 余一的生成元时，才固定带标记曲线的同构类。\hyperref[n3:ch:22]{下一章}仍使用 Frobenius，但计算的是它在上同调上的迹，用来求有限域及其扩域上的点数。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:cm-frobenius-minus-twenty}
+ 在 \(K=\mathbb Q(\sqrt{-5})\) 中，分别取理想 \(\mathfrak a=(2,1+\sqrt{-5})\)、\(\mathfrak b=(3,1+\sqrt{-5})\)。证明它们是不同范数的素理想，却在最大序对应的两个奇异模值上诱导同一个非恒等置换。
+\end{exercise}
+\begin{solution}
+ 此处 \(\mathcal O_K=\mathbb Z[\sqrt{-5}]\)，判别式为 \(-20\)。模去这两个理想，都使 \(\sqrt{-5}\) 变成 \(-1\)，两个商环分别是 \(\mathbb F_2,\mathbb F_3\)，故范数为二和三。由于 \(\mathfrak a,\mathfrak b\) 互素且均包含 \(1+\sqrt{-5}\)，乘积包含主理想 \((1+\sqrt{-5})\)。乘积与这个主理想的范数都是六，故相等。再由 \(\mathfrak a^2\) 的三个生成元 \(4,2(1+\sqrt{-5}),(1+\sqrt{-5})^2\) 均属于 \((2)\)，比较范数四，得到 \(\mathfrak a^2=(2)\)。范数方程 \(x^2+5y^2=2\) 无整数解，所以 \(\mathfrak a\) 非主，而 \([\mathfrak b]=[\mathfrak a]^{-1}=[\mathfrak a]\)。
+
+ 最后核对根的数目。约化型有 \(a\le\sqrt{20/3}<3\)，且 \(b\) 为偶数；在 \(|b|\le a\le c\) 和边界符号约定下，只得到 \([1,0,5]\)、\([2,2,3]\)。故类数为二。\cref{n3:thm:cm-ring-reciprocity}表明这两个素理想的算术 Frobenius 都交换两个奇异模值。在此取 Frobenius 所用的无分歧性是 Hilbert 类域相对于 \(K\) 的无分歧性。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:cm-hexagonal-two-isogeny}
+ 在 \(\mathbb C\) 上，从 \(E:y^2=x^3+1\) 的二次同源求出判别式 \(-12\) 的类多项式。解释为什么三个不同的二阶子群给出相同的商曲线同构类。
+\end{exercise}
+\begin{solution}
+ 令 \(\zeta\) 是本原三次单位根。映射 \((x,y)\mapsto(\zeta x,y)\) 在三个非零二阶点上传递，故三个商彼此同构。曲线具有 \(\mathbb Z[\zeta]\) 的复乘，而且这个环是最大序，类数为一。因此任何二次商都可以在复格 \(\mathbb Z+\mathbb Z\zeta\) 上用加进 \(1/2\) 的超格代表。将所得格乘以二就得到 \(\mathbb Z+2\mathbb Z\zeta\)，即判别式 \(-12\) 的序。二在 \(\mathbb Q(\zeta)\) 中惰性，因为 \(X^2+X+1\) 模二无根。新序只保留单位 \(\pm1\)，故单位指数为三，由式~\eqref{n3:eq:cm-ring-class-number}得该序的类数也是一。
+
+ 取核点 \((-1,0)\)，令 \(u=x+1\)，得到 \(y^2=u^3+a u^2+b u\)，其中 \(a=-3,b=3\)。对这样的方程，令 \(U=u+a+b/u,\ V=y(1-b/u^2)\)。代入并约去 \(u\) 的幂，得到 \(V^2=U^3-2aU^2+(a^2-4b)U\)；也可直接用 \(U-a=u+b/u\) 和 \(y^2=u^2U\) 验证。此映射延拓到光滑射影曲线，无穷远点 \(O\) 和 \((0,0)\) 正好是 \(U\) 的两处极点，均映到无穷远点。给定一般点 \((U,V)\) 后，\(u\) 满足二次方程 \(u^2-(U-a)u+b=0\)，每个根唯一确定 \(y\)，所以这是所求的二次同源。商方程为 \(V^2=U^3+6U^2-3U\)，其 \(c_4=720,\ \Delta=6912\)。于是 \(j=720^3/6912=54000\)，类多项式为 \(X-54000\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:cm-bad-polynomial-good-field}
+ 令 \(K=\mathbb Q(\sqrt{-15})\)。将 \(H_{-15}\) 模七约化，所得多项式有几个不同的根？七上方的素理想在 \(K\) 的 Hilbert 类域中怎样分解？解释两个计算如何相容。
+\end{exercise}
+\begin{solution}
+ 将\cref{n3:ex:cm-discriminant-minus-fifteen}的多项式约化，得 \(X^2+2X+1=(X+1)^2\)，只有一个根。因 \(-15\equiv6\bmod7\) 不是平方，七在 \(K\) 中惰性；唯一的上方素理想就是主理想 \((7)\)。其 Artin 元为恒等，故它在相对次数为二的 Hilbert 类域中分成两个不同的素理想，各自剩余次数为一。
+
+ 在特征零，两个根相差 \(85995\sqrt5\)，系数 \(85995\) 可被七整除，所以约化时两个根合并了。若改用\subsecref{n3:subsec:2104:01}中得到的生成式 \(H=K(\sqrt5)\)，在 \(\mathcal O_K/(7)=\mathbb F_{49}\) 中五已有两个不同的平方根。因为 \(\mathbb F_{49}^\times\) 是四十八阶循环群，平方元恰是二十四次幂为一的元素，而 \(\mathbb F_7^\times\) 的每个元素都满足这个条件。故 \(X^2-5\) 在此处分裂且无重根。这次所取生成元区分了两支。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:cm-conjugation-on-class-group}
+ 证明复共轭在环类域 \(H_f\) 上把每个理想类对应的 Artin 元共轭为其逆元，并求出该序的实奇异模值的个数。在判别式为 \(-23\) 的情形，确定 \(H_{-23}(X)\) 在 \(\mathbb Q\) 上的分裂域及其 Galois 群。
+\end{exercise}
+\begin{solution}
+ 将格及其坐标共轭，得到 \(\overline{j_I}=j_{\bar I}\)。对可逆理想有 \([\bar I]=[I]^{-1}\)：先按\secref{n3:sec:2101}取本原二次型给出的整理想代表，该理想与其共轭的积等于一个有理整数生成的主理想；伸缩格不会改变这一类等式。因此 \(H_f=K(\{j_I\})\) 在复共轭 \(c\) 下稳定，且实根恰对应于满足 \([I]^2=1\) 的类。它们的个数是 \(\#\operatorname{Pic}(\mathcal O_f)[2]\)。在各 \(j_I\) 上应用理想作用的公式，就有 \(c\,\operatorname{Art}(\mathfrak a)c^{-1}=\operatorname{Art}(\bar{\mathfrak a})=\operatorname{Art}(\mathfrak a)^{-1}\)，两边又都固定 \(K\)，故在 \(H_f\) 上相等。
+
+ 判别式 \(-23\) 有三个理想类，故按任一非主类平移给出根的一个三循环；复共轭固定主类并交换另外两类，给出一个对换。这两个置换生成 \(S_3\)。因此三个根的分裂域在 \(\mathbb Q\) 上至少有六次，而它包含在次数 \(2\cdot3=6\) 的 \(H_1\) 中。故分裂域就是 \(K=\mathbb Q(\sqrt{-23})\) 的 Hilbert 类域，群为 \(S_3\)。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:cm-ring-twentyfive}
+ 对 \(K=\mathbb Q(i)\)，求导子 \(25\) 的环类群的群结构，并求它的环类域相对于导子五的环类域的次数。
+\end{exercise}
+\begin{solution}
+ 因为 \(7^2\equiv-1\bmod25\)，将 \(i\) 分别映成 \(7,-7\) 给出 \(\mathbb Z[i]/25\simeq(\mathbb Z/25\mathbb Z)^2\)（右边取环的直积）；两根的差在模二十五时可逆。除以 \((\mathbb Z/25\mathbb Z)^\times\) 的对角像，相当于取两个单位分量的比。高斯整数环是主理想整环，故\subsecref{n3:subsec:2104:02}中的正合列说明，此比值群再除以高斯单位的像，就是环类群。单位 \(i\) 的两个分量之比为 \(-1\)，所以所得群为 \((\mathbb Z/25\mathbb Z)^\times/\{\pm1\}\)。模二十五时 \(2^{10}\equiv-1,\ 2^4\not\equiv1\)，因而二的阶为二十。这证明环类群是十阶循环群。模五的同一计算给出环类数 \((5-1)/2=2\)。两个域按导子整除关系嵌套，故相对次数为五。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:cm-inert-prime-trace}
+ 设 \(p\equiv3\bmod4\) 为素数。在 \(E:y^2=x^3-x\) 的模 \(p\) 约化上计算 Frobenius 的迹，并说明 Frobenius 与高斯单位 \(i\) 所给的自同态满足什么交换关系。
+\end{exercise}
+\begin{solution}
+ 记 \(\chi\) 为 \(\mathbb F_p\) 的二次特征，且 \(\chi(0)=0\)。有 \(\chi(-1)=-1\)，故 \(x\) 与 \(-x\) 对 \(\sum_x\chi(x^3-x)\) 的贡献互相抵消，\(x=0\) 的贡献也是零。加上无穷远点得 \(\#E(\mathbb F_p)=p+1\)，所以迹为零，由\cref{n3:prop:ordinary-trace}知曲线超奇异。
+
+ 在 \(\mathbb F_{p^2}\) 中选定 \(i^2=-1\)。自同态 \([i]\) 在坐标上为 \((x,y)\mapsto(-x,iy)\)，其平方是 \([-1]\)。由于 \(i^p=-i\)，逐个比较坐标得到 \(F[i]=[-i]F\)，其中 \(F(x,y)=(x^p,y^p)\)。这就是说，\(F\) 将乘 \(i\) 变为乘 \(-i\)；这与分裂素数处由单个范数 \(p\) 的理想给出的同源不同。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:cm-separate-ray-moduli}
+ 对 \(K=\mathbb Q(i)\) 写 \((13)=\mathfrak l\bar{\mathfrak l}\)。求两个素理想模数的射线类域、它们的合成域及模 \((13)\) 的射线类域各自对 \(K\) 的次数。能否仅靠分别加入这两个素理想模数的 Weber 值得到整个模 \((13)\) 射线类域？
+\end{exercise}
+\begin{solution}
+ 两个剩余域都是 \(\mathbb F_{13}\)，高斯单位 \(\{\pm1,\pm i\}\) 在任一剩余域中有四个不同的像。普通类数为一，所以每个素模数的射线类群阶均为 \(12/4=3\)。两个射线类域的交在 \(\mathfrak l\) 处不分歧，因为交域包含在模 \(\bar{\mathfrak l}\) 的射线类域内；在 \(\bar{\mathfrak l}\) 处交换角色即可。在其他素理想处两者均不分歧，且 \(K\) 无实位置。所以交域包含在 \(K\) 的 Hilbert 类域 \(K\) 中。合成域的相对次数因而是九。
+
+ 在模 \((13)\) 时，剩余单位群有 \(12^2\) 个元素，而要商去的仍是同时作用于两个分量的四个全局单位。因此全射线类域的次数为 \(12^2/4=36\)。分别加入素模数的生成值只得到九次合成域。若在 \(E[(13)]\) 中取点，使它在两个素理想分量上的投影都非零，这个点才生成整个秩一模，其一个 Weber 值就能按\cref{n3:thm:cm-weber-ray}生成所需的域。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:cm-prime-form-densities}
+ 对判别式 \(-23\) 的三个约化型，求由每个型表示的有理素数的 Dirichlet 密度。两个非主型所表示的素数集合有何关系？
+\end{exercise}
+\begin{solution}
+ 写 \(K=\mathbb Q(\sqrt{-23})\)。计算密度时可略去分歧素数二十三。由第一卷定理~8.4.2 的型与理想类对应，若素数 \(p\) 由某个型表示，它便是某个整素理想的范数；反过来，范数为 \(p\) 的素理想，在相应的理想基下给出 \(p\) 的表示。更具体说，取整理想代表 \(I\)，其范数型取值 \(\mathrm N(z)/\mathrm N(I)=p\) 恰好要求 \((z)I^{-1}\) 是范数为 \(p\)、属于 \([I]^{-1}\) 的整理想。反过来，若这个逆类中的范数 \(p\) 素理想为 \(J\)，则 \(JI=(z)\subseteq I\)，所以 \(z\in I\)，可代入范数型。有理素数的两个共轭素因子互为逆类，所以要考察的是 \([I]\) 和 \([I]^{-1}\) 这一对。在 \(K\) 中惰性的有理素数没有范数 \(p\) 的素理想。
+
+ 由本章\hyperref[n3:ex:cm-conjugation-on-class-group]{第~4~题}，Hilbert 类域对 \(\mathbb Q\) 的 Galois 群是 \(S_3\)，其中 \(A_3\) 固定 \(K\)。主型 \([1,1,6]\) 表示的未分歧素数正对应恒等元，密度为 \(1/6\)。两个非主类互为逆类，对应两个三循环组成的同一共轭类，密度为 \(2/6=1/3\)。这两个型 \([2,1,3]\) 和 \([2,-1,3]\) 表示完全相同的整数，只须在表达式中把 \(y\) 换成 \(-y\)。这些密度由第一卷定理~21.2.4 给出。两类素数的总密度为 \(1/2\)，与 \(K\) 中分裂的有理素数密度相符。
+\end{solution}

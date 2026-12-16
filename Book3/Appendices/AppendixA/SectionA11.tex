@@ -1,0 +1,38 @@
+% !TeX root = ../../Book3.tex
+
+\section{高次上同调类的求值}
+\label{n3:sec:A11}
+
+四元数求值时，先沿局部点把 Brauer 类拉回到完备域，再取局部不变量。沿点拉回对任何次数的平展上同调都有意义。下面从一个三次类的求值看，为什么拉回以后还须另查局部上同调群及其互反关系。
+
+\ProseParagraphBreak
+
+设 \(X\) 是数域 \(k\) 上的光滑几何整簇，\(m\ge2\)。记 \(\mu_m^{\otimes j}\) 为 \(m\) 次单位根层的第 \(j\) 次张量幂，此处只取 \(j\ge1\)。在域上，下式右端也可按连续 Galois 上同调计算。若 \(\beta\in H^i_{\mathrm{\acute et}}(X,\mu_m^{\otimes j})\) 且 \(P_v\in X(k_v)\)，求值就是拉回
+\[
+             P_v^*\beta\in H^i(k_v,\mu_m^{\otimes j}).
+\]
+若类起初只写在函数域 \(k(X)\) 上，点落在其表达式的极点处时，就不能直接代入。检验未分歧性时，对每个余维一的点 \(x\) 要问该类是否来自局部环 \(\mathcal O_{X,x}\) 的上同调；所有这样的像在函数域上同调中的交称为相对于 \(X\) 的未分歧上同调群。在具体计算中，若已经有定义在整个 \(X\) 上的类，以上拉回便对所有点有意义。
+
+\pagebreak[3]
+\begin{example}\label{n3:exm:app-a-real-cup}
+ 在 \(U=\mathbb G_{m,\mathbb Q}\) 上，单位 \(u\) 的平方根覆盖定义 Kummer 类 \([u]\in H^1_{\mathrm{\acute et}}(U,\mu_2)\)。取
+ \[
+        \beta=[-1]\smile[-1]\smile[t]\in
+          H^3_{\mathrm{\acute et}}(U,\mu_2^{\otimes3}).
+ \]
+ 以 \(-1\) 为 \(\mu_2\) 的生成元，各张量幂都可识别为常系数 \(\mathbb F_2\)。在实点 \(t=1\) 处，末因子 \([1]\) 为零。取 \(t=-1\) 时，记复共轭为 \(s\)，则三个因子都是把 \(s\) 送到 \(1\) 的 \(\mathbb F_2\) 值特征 \(\chi\)。按第一卷公式~(13.6) 计算杯积，规范化三余圈 \(\chi\smile\chi\smile\chi\) 在 \((s,s,s)\) 上取值为 \(1\cdot1\cdot1=1\)。另一方面，按第一卷公式~(13.3) 计算余链的微分，任何规范化二余链 \(h\) 的余边界在这个三元组上取值为
+ \[
+       h(s,s)-h(1,s)+h(s,1)-h(s,s)=0.
+ \]
+ 因此这个三次类非零。特别地，\(\beta\) 的实处求值随点而变。
+
+ 能否把 \(\beta\) 延拓到整条仿射直线？在 \(\overline{\mathbb Q}\) 上，仿射直线的 \(\mathbb F_2\) 系数平展上同调在零次是 \(\mathbb F_2\)，在正次数全为零，见 \cite[例~16.3]{Milne2013EtaleCohomology}。因此 Hochschild--Serre 谱序列只剩几何上同调次数为零的一行，得到由结构映射诱导的同构
+ \[
+      H^3(\mathbb Q,\mathbb F_2)
+           \ \xrightarrow{\ \sim\ }\
+      H^3_{\mathrm{\acute et}}(\mathbb A^1_\mathbb Q,\mathbb F_2).
+ \]
+ 所用的谱序列及无限扩张情形见\cite[定理~6.7.5、注~6.7.6]{Poonen2017RationalPoints}。来自左端的类在任意实点的值都是同一个限制类。但 \(\beta\) 在 \(1,-1\) 处的值不同，故不能延拓。这也解释了原式为什么须把 \(t=0\) 从模型中删去。
+\end{example}
+
+现在沿同一个有理点 \(t=-1\) 在各处取值。实处非零，而每个有限处的值都是零，因为 \(H^3(\mathbb Q_q,\mathbb F_2)=0\)。这里用到特征零非 Archimedes 局部域的 \(2\)-上同调维数为二，包括 \(q=2\) 的情形，见 \cite[第~1.4.3~节，例~(3)]{Poonen2017RationalPoints}。若照搬 Brauer 不变量，把实处的非零值记成 \(1/2\) 与各有限处的零相加，所得总和在有理点 \(t=-1\) 上已经非零。Brauer 求和的局部不变量定义在 \(H^2(k_v,\overline{k}_v^{\,\times})\) 上。要用更高次的类构造有理点障碍，须给出适用于该次数的配对、局部取值，以及对角有理点所满足的互反关系。
