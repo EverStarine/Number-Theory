@@ -12,7 +12,7 @@
 
 \ProseParagraphBreak
 
-给第 \(i\) 行加上第 \(j\) 行的左倍数 \(a\)，等于左乘 \(I+a e_{ij}\)，其中 \(e_{ij}\) 是矩阵单位。补上单位块后，可取一个不同于 \(i,j\) 的指标 \(k\)。令 \(U=I+a e_{ik}\)、\(V=I+e_{kj}\)，两者的逆分别把加号改成减号。展开 \(UVU^{-1}V^{-1}\)，由 \(e_{ik}e_{kj}=e_{ij}\) 而 \(e_{kj}e_{ik}=0\)，得到 \(I+a e_{ij}\)。所以这种初等变换的矩阵是交换子，其在 \(K_1(A)\) 中的类为一。
+设 \(i\ne j\)。把第 \(j\) 行左乘 \(a\in A\) 后加到第 \(i\) 行，等于左乘 \(I+a e_{ij}\)，其中 \(e_{ij}\) 是矩阵单位。补上单位块后，可取一个不同于 \(i,j\) 的指标 \(k\)。令 \(U=I+a e_{ik}\)、\(V=I+e_{kj}\)，两者的逆分别把加号改成减号。展开 \(UVU^{-1}V^{-1}\)，由 \(e_{ik}e_{kj}=e_{ij}\) 而 \(e_{kj}e_{ik}=0\)，得到 \(I+a e_{ij}\)。所以这种初等变换的矩阵是交换子，其在 \(K_1(A)\) 中的类为一。
 
 \ProseParagraphBreak
 
@@ -38,7 +38,7 @@
 若 \(M\in\mathfrak M_H(G)\)，任取满足 \(\partial_G(\xi_M)=[M]\) 的 \(\xi_M\in K_1(R_{S^*})\)，称为 \(M\) 的一个\term[tezhengyuansu]{特征元素}[characteristic element]，见 \cite[式~(33)]{CoatesEtAl2005GL2Main}。由式~\eqref{n3:eq:appe-localization-boundary}可知，每个这样的 \(M\) 都有特征元素。若 \(\xi,\eta\) 都代表 \(M\)，则 \(\partial_G(\xi\eta^{-1})=0\)，所以 \(\xi\eta^{-1}\) 来自 \(K_1(R)\)。反过来，乘以 \(K_1(R)\) 的任一像，边界保持不变。因此由 \(M\) 确定的是 \(K_1(R_{S^*})\) 中模去这个像的陪集。在短正合列中把 \(M'\) 和 \(M''\) 的特征元素相乘，便得到 \(M\) 的一个特征元素，因为乘积的边界是两端边界之和。
 
 \begin{example}\label{n3:exm:appe-triangular-class}
- 任取 \(s,t\in S^*\) 和 \(b\in R\)。令 \(M\) 为右乘矩阵 \(B=\left(\begin{smallmatrix}s&b\\0&t\end{smallmatrix}\right)\) 的余核。映射将 \((x,y)\) 送到 \((xs,xb+yt)\)。因为两个分母都是非零因子，若像为零，先由 \(xs=0\) 得 \(x=0\)，再由 \(yt=0\) 得 \(y=0\)。在局部化环上有分解
+ 任取 \(s,t\in S^*\) 和 \(b\in R\)。令 \(M\) 为右乘矩阵 \(B=\left(\begin{smallmatrix}s&b\\0&t\end{smallmatrix}\right)\) 的余核。映射将 \((x,y)\) 送到 \((xs,xb+yt)\)。因为两个分母都是正则元，若像为零，先由 \(xs=0\) 得 \(x=0\)，再由 \(yt=0\) 得 \(y=0\)。在局部化环上有分解
  \[
  B=
  \begin{pmatrix}s&0\\0&t\end{pmatrix}

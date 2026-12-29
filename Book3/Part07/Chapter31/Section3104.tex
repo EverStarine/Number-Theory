@@ -11,8 +11,8 @@
 
 设 \(p\ge5\) 为素数，\(K_n=\mathbb Q(\mu_{p^{n+1}})\)，\(K_\infty=\bigcup_{n\ge0}K_n\)。由在单位根上的作用识别
 \[
- \operatorname{Gal}(K_\infty/\mathbb Q)=\Delta\times\Gamma,\qquad
- \Delta=\mu_{p-1}(\mathbb Z_p),\qquad \Gamma=1+p\mathbb Z_p .
+ \operatorname{Gal}(K_\infty/\mathbb Q)=\Delta\times\Gamma,\quad
+ \Delta=\mu_{p-1}(\mathbb Z_p),\quad \Gamma=1+p\mathbb Z_p .
 \]
 取对应于 \(u=1+p\) 的生成元 \(\gamma\)，以 \(\gamma=1+T\) 将 \(\Lambda=\mathbb Z_p[[\Gamma]]\) 写成幂级数环。范数极限
 \[
@@ -21,16 +21,16 @@
 带有理想类上的自然左作用，即 \(\sigma[\mathfrak a]=[\sigma\mathfrak a]\)。这个模在 \(\Lambda\) 上有限生成且为扭模（\cref{n3:prop:iwasawa-class-torsion}）。对 \(\Delta\) 的特征 \(\theta\)，令
 \[
  e_\theta=\frac{1}{p-1}\sum_{\delta\in\Delta}\theta(\delta)^{-1}\delta,
- \qquad X_{\mathrm{cl}}^{(\theta)}=e_\theta X_{\mathrm{cl}}.
+ \quad X_{\mathrm{cl}}^{(\theta)}=e_\theta X_{\mathrm{cl}}.
 \]
 由于 \(\delta e_\theta=\theta(\delta)e_\theta\)，这个直和分量上的作用特征就是 \(\theta\)。
 
 \begin{theorem}[分圆域的 Iwasawa 主猜想]\label{n3:thm:cyclotomic-main-fixed}
- 设 \(\omega\) 是 Teichmüller 特征，取偶数 \(i\) 满足 \(2\le i\le p-3\)，令 \(\chi=\omega^i\)。存在唯一的 \(f_\chi(T)\in\mathbb Z_p[[T]]\) 满足
+ 设 \(p\ge5\) 为素数，\(K_n=\mathbb Q(\mu_{p^{n+1}})\)，\(X_{\mathrm{cl}}=\varprojlim_n\operatorname{Cl}(K_n)[p^\infty]\)，过渡映射取范数。令 \(u=1+p\)，以对应于 \(u\) 的拓扑生成元 \(\gamma=1+T\) 将 \(\mathbb Z_p[[1+p\mathbb Z_p]]\) 写作 \(\Lambda=\mathbb Z_p[[T]]\)。设 \(\omega\) 是 Teichmüller 特征，取偶数 \(i\) 满足 \(2\le i\le p-3\)，令 \(\chi=\omega^i\)。存在唯一的 \(f_\chi(T)\in\mathbb Z_p[[T]]\) 满足
  \[
             f_\chi(u^s-1)=L_p(s,\chi)\qquad(s\in\mathbb Z_p).
  \]
- 在上述自然作用下有
+ 对理想类上的自然左作用，取 \(\mu_{p-1}(\mathbb Z_p)\) 的 \(\omega\chi^{-1}\) 特征分量，则
  \[
        \operatorname{char}_\Lambda X_{\mathrm{cl}}^{(\omega\chi^{-1})}
                  =(f_\chi(T)).
@@ -63,16 +63,16 @@
 
 \ProseParagraphBreak
 
-令 \(X_E=\operatorname{Sel}_{\mathrm{ord}}(E/\mathbb Q_\infty)^\vee\)，在连续对偶上取 \((\gamma\lambda)(c)=\lambda(\gamma^{-1}c)\)。在解析侧，取 \(E\) 对应的权二新形式 \(f\)，以及 \(X^2-a_p(E)X+p\) 的单位根 \(\alpha\)。在\secref{n3:sec:3004}的模符号构造中，选择正号本征直线上整上同调格的生成元来定周期，所得典范周期只差 \(\mathbb Z_p^\times\) 中的因子。以这个周期给测度归一化，再由 \(x\mapsto\langle x\rangle\) 将其推到 \(\Gamma\)，得 \(\mathcal L_E\in\Lambda\)。若 \(\eta\) 是 \(\Gamma\) 的有限阶特征，则代入 \(\gamma=\eta(\gamma)\) 给出原单位群测度对 \(x\mapsto\eta(\langle x\rangle)\) 的积分，插值的是 \(L(f,\eta^{-1},1)\)。在平凡特征处用\secref{n3:sec:3004}的公式，两个普通因子之积为 \((1-\alpha^{-1})^2\)。
+令 \(X_E=\operatorname{Sel}_{\mathrm{ord}}(E/\mathbb Q_\infty)^\vee\)，在连续对偶上取 \((\gamma\lambda)(c)=\lambda(\gamma^{-1}c)\)。在解析侧，取 \(E\) 对应的权二新形式 \(f\)，并取 \(X^2-a_p(E)X+p\) 中为 \(p\) 进单位的根 \(\alpha\)。在\secref{n3:sec:3004}的模符号构造中，选择正号本征直线上整上同调格的生成元来定周期，所得典范周期只差 \(\mathbb Z_p^\times\) 中的因子。以这个周期给正号测度归一化，再由 \(x\mapsto\langle x\rangle\) 将其推到 \(\Gamma\)，得 \(\mathcal L_E\in\Lambda\)。这个映射将 \(x\) 与 \(-x\) 送到同一点，而负号测度在相反的两个球上的值互为相反数，故负号测度的推前为零。若 \(\eta\) 是 \(\Gamma\) 的有限阶特征，则代入 \(\gamma=\eta(\gamma)\) 给出原单位群测度对 \(x\mapsto\eta(\langle x\rangle)\) 的积分，插值的是 \(L(f,\eta^{-1},1)\)。在平凡特征处用\secref{n3:sec:3004}的公式，两个普通因子之积为 \((1-\alpha^{-1})^2\)。
 
 \begin{conjecture}\label{n3:conj:elliptic-main-integral}
- 在上述好普通分圆扩张中，若 \(E[p]\) 是不可约的 \(G_{\mathbb Q}\) 表示，则 \(X_E\) 是有限生成扭 \(\Lambda\) 模，且
+ 设 \(p\) 为奇素数，\(E/\mathbb Q\) 在 \(p\) 处有好普通约化，且 \(E[p]\) 是不可约的 \(G_{\mathbb Q}\) 表示。对分圆 \(\mathbb Z_p\) 扩张 \(\mathbb Q_\infty/\mathbb Q\)，令 \(\Lambda=\mathbb Z_p[[\operatorname{Gal}(\mathbb Q_\infty/\mathbb Q)]]\)。以 \(X_E\) 表示普通 Selmer 群的逆变对偶，坏素数处取未分歧条件，以 \(\mathcal L_E\) 表示按典范正周期归一化的平凡分支插值幂级数。则 \(X_E\) 是有限生成扭 \(\Lambda\)-模，且
  \begin{equation}\label{n3:eq:elliptic-ordinary-main}
               \operatorname{char}_\Lambda X_E=(\mathcal L_E).
  \end{equation}
 \end{conjecture}
 \begin{theorem}\label{n3:thm:elliptic-ordinary-main-known}
- 若此外有素数 \(q\ne p\) 满足 \(q\mid N,\ q^2\nmid N\)，且 \(I_q\) 在 \(E[p]\) 上作用非平凡，则\cref{n3:conj:elliptic-main-integral}成立。
+ 设 \(p\) 为奇素数，导子为 \(N\) 的椭圆曲线 \(E/\mathbb Q\) 在 \(p\) 处有好普通约化，且 \(E[p]\) 是不可约的 \(G_{\mathbb Q}\) 表示。若有素数 \(q\ne p\) 满足 \(q\mid N,\ q^2\nmid N\)，且惯性群 \(I_q\) 在 \(E[p]\) 上作用非平凡，则\cref{n3:conj:elliptic-main-integral}成立。
 \end{theorem}
 猜想及这一定理分别引自\cite[猜想~2.5.1、定理~2.5.2，第~187--188~页]{Skinner2016Cyclotomic}。这里取权二、系数环 \(\mathbb Z_p\) 以及原文的 \(\Sigma=\{p\}\)，所以保留坏素数处的所有未分歧条件。原文第~179~页在取对偶时用 \(\lambda(\gamma c)\) 定义 \(\gamma\lambda\)。本书在取对偶时用 \(\lambda(\gamma^{-1}c)\)，故代数侧须施行对合 \(\iota(\gamma)=\gamma^{-1}\)。
 

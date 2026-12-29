@@ -35,7 +35,7 @@
 
 \ProseParagraphBreak
 
-写 \(v^\flat(x)=v_p(x^\sharp)\)，并取 \(v^\flat(0)=+\infty\)。若 \(x^\sharp=0\)，相容等式迫使根列中每项都为零，故 \(x=0\)。乘法性由根列相乘得到。计算 \(x+y\) 的极限时取 \(\widetilde x_m+\widetilde y_m\) 为各分量的提升。其 \(p^m\) 次幂的赋值至少为 \(p^m v_p(\widetilde x_m)\) 与 \(p^m v_p(\widetilde y_m)\) 中的较小者，取极限便得到超度量不等式。选择 \(p\) 的一列相容根，用 \(p^\flat\) 表示相应元素，则 \(v^\flat(p^\flat)=1\)。若 \(y\ne0\) 且 \(v^\flat(x)\ge v^\flat(y)\)，每个 \(x^{(j)}/y^{(j)}\) 都是整元素，因为其赋值为 \(p^{-j}(v^\flat(x)-v^\flat(y))\)（\(x=0\) 时商取零）。这些商组成相容根列，故 \(y\) 在倾斜环中整除 \(x\)。这也验证了它确是其分式域的赋值环。它的完备性见\cite[引理~4.3.3]{BrinonConrad2009PadicHodge}。
+写 \(v^\flat(x)=v_p(x^\sharp)\)，并取 \(v^\flat(0)=+\infty\)。若 \(x^\sharp=0\)，则每个 \(x^{(j)}\) 的 \(p^j\) 次幂都为零，故 \(x=0\)。乘法性由根列相乘得到。计算 \(x+y\) 的极限时取 \(\widetilde x_m+\widetilde y_m\) 为各分量的提升。其 \(p^m\) 次幂的赋值至少为 \(p^m v_p(\widetilde x_m)\) 与 \(p^m v_p(\widetilde y_m)\) 中的较小者，取极限便得到超度量不等式。选择 \(p\) 的一列相容根，用 \(p^\flat\) 表示相应元素，则 \(v^\flat(p^\flat)=1\)。若 \(y\ne0\) 且 \(v^\flat(x)\ge v^\flat(y)\)，每个 \(x^{(j)}/y^{(j)}\) 都是整元素，因为其赋值为 \(p^{-j}(v^\flat(x)-v^\flat(y))\)（\(x=0\) 时商取零）。这些商组成相容根列，故 \(y\) 在倾斜环中整除 \(x\)。这也验证了它确是其分式域的赋值环。它的完备性见\cite[引理~4.3.3]{BrinonConrad2009PadicHodge}。
 
 \ProseParagraphBreak
 
@@ -62,7 +62,7 @@
  定义一个从 \(A_{\inf}\) 到 \(\mathcal O_C\) 的满射。它是 \(G_K\)-等变的环同态，称为 \term[Fontainetongtai]{Fontaine 同态}[Fontaine's map]。
 \end{theoremdefinition}
 \begin{proof}
-右侧各项的赋值至少为 \(j\)，故级数收敛。这里的 \(a_j\) 是 \(p\) 进展开中各个乘法提升的系数。为了验证环运算，改用 Witt 多项式的坐标。固定 \(n\ge1\)，将 Witt 向量截到长度 \(n\)，再把每个 Witt 坐标投到倾斜环的第 \(n-1\) 个剩余分量。该投影是环同态。将所得坐标任意提升为 \(b_0,\ldots,b_{n-1}\in\mathcal O_C\)，取第 \(n-1\) 个 Witt 多项式的值
+右侧各项的赋值至少为 \(j\)，故级数收敛。这里的 \(a_j\) 是 \(p\) 进展开中各个乘法提升的系数。为了验证环运算，改用 Witt 多项式的坐标。固定 \(n\ge1\)，将 Witt 向量截到长度 \(n\)，再把每个 Witt 坐标投到倾斜环的第 \(n-1\) 个剩余分量。这是对环同态 \(\mathcal O_C^\flat\to\mathcal O_C/p\) 应用长度 \(n\) 的 Witt 向量函子，所以所得映射是环同态。将所得坐标任意提升为 \(b_0,\ldots,b_{n-1}\in\mathcal O_C\)，取第 \(n-1\) 个 Witt 多项式的值
  \[
                  \sum_{i=0}^{n-1}p^i b_i^{\,p^{n-1-i}}\pmod{p^n}.
  \]
@@ -77,7 +77,7 @@
 \label{n3:subsec:2501:04}
 
 \begin{proposition}\label{n3:prop:fontaine-kernel-generator}
- 选定 \(p\) 的相容根列 \(p^\flat\)。若 \(\xi=[p^\flat]-p\)，则 \(\ker\theta=(\xi)\)。此外 \(\xi\) 在 \(A_{\inf}\) 中不是零因子。
+ 设 \(\theta:A_{\inf}\to\mathcal O_C\) 是 Fontaine 同态。选定 \(p\) 的相容根列 \(p^\flat\)。若 \(\xi=[p^\flat]-p\)，则 \(\ker\theta=(\xi)\)。此外 \(\xi\) 在 \(A_{\inf}\) 中不是零因子。
 \end{proposition}
 \begin{proof}
  因为 \((p^\flat)^\sharp=p\)，有 \(\theta(\xi)=0\)。设 \(w\in\ker\theta\)，记 \(a=w\bmod p\in\mathcal O_C^\flat\)。由 \(\theta\) 的公式，\(a^\sharp\in p\mathcal O_C\)，故 \(v^\flat(a)\ge1\)。由倾斜环中的整除判据可写 \(a=p^\flat b_0\)。因此 \(w-\xi[b_0]\) 是 \(p\) 的倍数。其商 \(w_1\) 仍属 \(\ker\theta\)，因为 \(\mathcal O_C\) 没有 \(p\)-挠。对 \(w_1\) 继续，可得
@@ -104,4 +104,4 @@
 
 \ProseParagraphBreak
 
-\(p\) 在 \(A\) 中已经可逆，故 \(A/p^nA=0\)。为了讨论群作用的连续性，还要给这个逆极限保留各层的拓扑：在 \(A_{\inf}\) 上让每个 Witt 坐标按倾斜赋值收敛，逆置 \(p\) 后给 \(A\) 赋与之相容的拓扑，各层 \(A/\xi^n A\) 取商拓扑，再取逆极限。该构造使第一层 \(C\) 具有通常的绝对值拓扑，见\cite[习题~4.5.3(1)--(5)]{BrinonConrad2009PadicHodge}。例如 \(p^m\) 的前 \(m\) 个 Witt 坐标都是零，所以它在这个拓扑中趋于零。在只按 \(\xi\) 的幂判断收敛时，\(p^m\) 连 \(\xi A\) 都不属于。\hyperref[n3:sec:2502]{下一节}在这个极限中寻找按分圆特征变换的元素，并考察哪些额外的整性条件允许 Frobenius 延拓。
+\(p\) 在 \(A\) 中已经可逆，故 \(A/p^nA=0\)。为了讨论群作用的连续性，还要给这个逆极限保留各层的拓扑：在 \(A\) 上取\cite[习题~4.5.3(1)--(3)]{BrinonConrad2009PadicHodge}构造的环拓扑。它在 \(A_{\inf}\) 上诱导乘积拓扑，即每个 Witt 坐标都按倾斜赋值判断收敛。各层 \(A/\xi^n A\) 取商拓扑，再取逆极限拓扑。这样第一层 \(C\) 就带有通常的绝对值拓扑，见同一习题的 (4)、(5)。例如 \(p^m\) 的前 \(m\) 个 Witt 坐标都是零，所以它在 \(A_{\inf}\) 中趋于零，在逆极限中也趋于零。在只按 \(\xi\) 的幂判断收敛时，\(p^m\) 连 \(\xi A\) 都不属于。\hyperref[n3:sec:2502]{下一节}在这个极限中寻找按分圆特征变换的元素，并考察哪些额外的整性条件允许 Frobenius 延拓。

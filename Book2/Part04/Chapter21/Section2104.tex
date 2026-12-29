@@ -138,7 +138,24 @@
 
 \ProseParagraphBreak
 
-若用这个定理寻找素数等差数列，就会遇到一个困难。由素数定理，素数在 \([N]\) 中的比例约为 \(1/\log N\)，随 \(N\) 增大趋于零。若只在素数中抽取子集，合适的分母是 \(\pi(N)\)。
+用这个定理寻找素数等差数列时，会遇到\cref{n2:exm:reciprocal-progressions}开头的困难。由素数定理，素数在 \([N]\) 中的比例约为 \(1/\log N\)，随 \(N\) 增大趋于零。能否像三项情形一样，改用素数倒数和发散来证明存在任意长的等差数列？
+
+\ProseParagraphBreak
+
+为此只须对每个固定的 \(k\ge3\) 找到一个使 \(\sum_{m\ge1}r_k(2^m)/2^m\) 收敛的上界。OpenAI 的预印本\cite[第 4 页，定理~1.1、推论~1.2]{OpenAI-Progressions}给出如下估计和倒数和推论。对每个固定的整数 \(k\ge3\)，存在只依赖于 \(k\) 的正常数 \(C_k,c_k,\varepsilon_k\)，使
+\[
+ r_k(N)\le C_k N\exp\bigl(-c_k(\log N)^{\varepsilon_k}\bigr)
+ \quad(N\ge2).
+\]
+如果正整数集 \(B\) 不含正公差的 \(k\) 项等差数列，仍记 \(B_m=B\cap[2^m,2^{m+1})\)。在式\eqref{n2:eq:reciprocal-block}中把 \(r_3\) 换成 \(r_k\) 后，取 \(m\ge1\)，就有
+\[
+ \sum_{n\in B_m}\frac1n\le C_k\exp\bigl(-c_k(\log 2)^{\varepsilon_k}m^{\varepsilon_k}\bigr).
+\]
+固定 \(k\) 以后，仍可从某一段起用 \(C_k/m^2\) 控制右端。加上前面有限多段，就得到 \(\sum_{n\in B}1/n<\infty\)。因此，若倒数和发散，先指定任意一个 \(k\)，都能在 \(B\) 中找到 \(k\) 项等差数列。这里 \(k=1,2\) 由 \(B\) 是无限集就能看出。
+
+\ProseParagraphBreak
+
+对于全体素数，上述推论已经适用。如果只在素数中抽取一个子集，还可以直接比较它的计数函数与 \(\pi(N)\)。下面的定理采用相对上密度条件。
 
 \begin{theorem}[Green--Tao]\label{n2:thm:2104:green-tao}
  设 \(A\) 是素数的子集，且 \(\limsup_{N\to\infty}|A\cap[N]|/\pi(N)>0\)。对每个固定的整数 \(k\ge3\)，\(A\) 中有无穷多组公差为正的 \(k\) 项等差数列。

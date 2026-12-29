@@ -82,7 +82,13 @@
 \AtDataInput{\global\NumberTheoryHasBibliographytrue}
 \NewDocumentCommand{\PrintBookBibliography}{}{%
   \ifNumberTheoryHasBibliography
+    % 固定版本的地址含长提交号，允许在书目网址的字母和数字间断行。
+    \begingroup
+    \setcounter{biburlnumpenalty}{250}%
+    \setcounter{biburllcpenalty}{300}%
+    \setcounter{biburlucpenalty}{300}%
     \printbibliography[heading=bibintoc,title={参考文献}]%
+    \endgroup
   \else
     \chapter*{参考文献}%
     \addcontentsline{toc}{chapter}{参考文献}%

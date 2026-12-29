@@ -4,7 +4,7 @@
 \section{棱柱上同调}
 \label{n3:sec:3603}
 
-给定棱柱 \((A,I)\)，可以直接将 \(A\) 映到 \(A/I\)，也可以先在 \(A\) 上施 Frobenius 再取商。本节给光滑形式概形构造一个 \(A\)-系数复形。沿第一条映射换底后，可用微分形式描述各次上同调层；沿第二条映射换底并完成后，可得到 de Rham 复形。先以仿射图的函数环 \(R\) 为例，说明怎样把 \(R\) 的坐标送到另一个棱柱的商环，同时在取商前保留 Frobenius。
+给定有界棱柱 \((A,I)\)，可以直接将 \(A\) 映到 \(A/I\)，也可以先在 \(A\) 上施 Frobenius 再取商。本节给光滑形式概形构造一个 \(A\)-系数复形。沿第一条映射换底后，可用微分形式描述各次上同调层；沿第二条映射换底并完成后，可得到 de Rham 复形。先以仿射图的函数环 \(R\) 为例，说明怎样把 \(R\) 的坐标送到另一个棱柱的商环，同时在取商前保留 Frobenius。
 
 \subsection{相对棱柱景}
 \label{n3:subsec:3603:01}
@@ -37,7 +37,7 @@
 取结构层的导出整体截面，所得复形及其上同调群记作
 \[
       C_X\coloneqq\mathrm R\Gamma_\Delta(X/A)\coloneqq\mathrm R\Gamma((X/A)_\Delta,\mathcal O_\Delta),
-      \qquad H^i_\Delta(X/A)\coloneqq H^i(C_X).
+      \quad H^i_\Delta(X/A)\coloneqq H^i(C_X).
 \]
 这称为 \(X\) 相对于 \(A\) 的\term[lengzhushangtongdiao]{棱柱上同调}[prismatic cohomology]。各环 \(B\) 上的 Frobenius 提升与限制映射可交换，在 \(C_X\) 上诱导 \(\varphi_A\)-半线性的 \(\varphi\)，即 \(\varphi(ax)=\varphi_A(a)\varphi(x)\)。
 
@@ -58,7 +58,7 @@
  \longrightarrow H^i(\overline C_X)
  \longrightarrow H^{i+1}(C_X)[d]\longrightarrow0 .
 \]
-右端是高一次上同调 \(H^{i+1}(C_X)\) 中被 \(d\) 消去的子群。它说明即使已知 \(H^i(C_X)\)，要算出约化后的第 \(i\) 次上同调，仍需查看高一次的扭。
+右端是高一次上同调 \(H^{i+1}(C_X)\) 中被 \(d\) 消去的子群。因此即使已知 \(H^i(C_X)\)，要算出约化后的第 \(i\) 次上同调，仍需查看高一次的 \(d\)-挠元。
 
 \ProseParagraphBreak
 
@@ -81,7 +81,7 @@
 右端对连续 de Rham 复形
 \(\mathcal O_X\xrightarrow{\mathrm d}\widehat{\Omega}^{\,1}_{X/(A/I)}
  \xrightarrow{\mathrm d}\widehat{\Omega}^{\,2}_{X/(A/I)}\to\cdots\)
-取超上同调。定理用于任意有界底棱柱；原文定理~6.4 的中间证明另假设 \(W(A/I)\) 无 \(p\)-扭，推论~15.4 去掉了这一附加条件。\cite[定理~1.8(3)、6.4，推论~15.4]{BhattScholze2022Prisms}
+取超上同调。定理用于任意有界底棱柱；原文定理~6.4 的中间证明另假设 \(W(A/I)\) 无 \(p\) 挠，推论~15.4 去掉了这一附加条件。\cite[定理~1.8(3)、6.4，推论~15.4]{BhattScholze2022Prisms}
 
 \newpage
 \begin{example}\label{n3:exm:prism-integral-disc}
@@ -96,7 +96,7 @@
             C_X\widehat{\otimes}^{\mathbf L}_{A,\,\varphi_A}A
                  \ \simeq\ \mathrm R\Gamma_{\mathrm{cris}}(X/A).
 \]
-这里保留整环 \(A\) 作系数。进一步模去 \(p\) 才回到前面的 de Rham 专门化。\cite[定理~1.8(1)、5.2，注~5.3]{BhattScholze2022Prisms}
+这里仍以 \(A\) 为系数。进一步模去 \(p\) 才回到前面的 de Rham 专门化。\cite[定理~1.8(1)、5.2，注~5.3]{BhattScholze2022Prisms}
 
 \ProseParagraphBreak
 
@@ -131,4 +131,4 @@
 
 \ProseParagraphBreak
 
-若 \(X\) 还在 \(A/I\) 上固有，则 \(C_X\) 是 \(A\) 上的完美复形，局部可用有限个有限投射模组成的有界复形表示。\cite[定理~1.8 末段]{BhattScholze2022Prisms}对形式仿射直线，\cref{n3:exm:prism-integral-disc}已在 de Rham 专门化中算出任意高阶的扭。这个差别也可以直接验证：在该例中 \(A/I=\mathbb Z_p\)，若 \(C_X\) 是完美复形，换底后的有限投射模复形已经 \(p\) 进完备，每个上同调群在 Noether 环 \(\mathbb Z_p\) 上都有限生成；它的扭子群就有统一的消去指数，与算得的各个 \(p^m\) 矛盾。
+若 \(X\) 还在 \(A/I\) 上固有，则 \(C_X\) 是 \(A\) 上的完美复形，局部可用有限个有限投射模组成的有界复形表示。\cite[定理~1.8 末段]{BhattScholze2022Prisms}对形式仿射直线，\cref{n3:exm:prism-integral-disc}已在 de Rham 专门化中算出任意高阶的 \(p\) 幂挠元。这个差别也可以直接验证：在该例中 \(A/I=\mathbb Z_p\)，若 \(C_X\) 是完美复形，换底后的有限投射模复形已经 \(p\) 进完备，每个上同调群在 Noether 环 \(\mathbb Z_p\) 上都有限生成；它的挠子群就有统一的消去指数，与算得的各个 \(p^m\) 矛盾。

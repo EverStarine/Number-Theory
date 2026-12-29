@@ -1,0 +1,192 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：附录 F　合成算术上同调与 BSD 公式
+
+\chapter{合成算术上同调与 BSD 公式}
+\label{n3:app:F}
+\BookChapterNumber{n3:app:F}
+
+\begin{chapterabstract}
+ 在两条相交的曲线上分别给出函数，什么条件下它们能由同一个函数限制而来？先在交点处算出相容条件的数目，再到整张曲面上考察延拓。由此可见，在曲线的自积上，把沿两条纤维各消失一次的条件换成沿对角线消失一次的条件，Euler 示性数会减少一个亏格。在合成算术上同调中，相应的修正项由零点的加权和给出。最后回到椭圆曲线，考察有理点的秩和高度怎样分别出现在 \(L\) 函数的消失阶和首项中。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 从局部方程算出相交重数，由限制正合列比较两种消失条件下的 Euler 示性数。
+ \item 计算有大小和整除限制的整数个数，求其对数增长率，说明何时可能有局部取值无法实现。
+ \item 估计变换在各零点处的模平方和的尾部，利用平移求出一个指定频率的系数。
+ \item 对一条秩一曲线，核对 BSD 公式中的周期、高度与格指数，并说明推得首项正号所需的条件。
+ \end{itemize}
+\end{learninggoals}
+
+在横轴上写下 \(1+x\)，在纵轴上写下 \(2+y\)。能不能找一个二元多项式，使它限制到两条轴上时恰好得到这两个式子？只看原点就知道办不到。若把第二个常数也改成一，取 \(1+x+y\) 就行了。一般说来，若两条轴上的多项式分别是 \(u(x)\) 和 \(v(y)\)，且在原点有共同的值 \(c\)，取 \(u(x)+v(y)-c\) 就能同时延拓它们。这个减号去掉了多算的一份常数。
+
+\ProseParagraphBreak
+
+把纵轴弯成与横轴相切的抛物线，原点的值相等还够不够？把两条轴所在的平面换成射影曲面，局部能延拓的截面能否在整张曲面上延拓？这两个问题都可以从限制映射入手。前一个问题要算交点的重数，后一个问题还得知道一次上同调中有多少障碍。读过\cref{n3:thm:curve-rr}的读者，可以从\secref{n3:sec:F01}的多项式计算读到曲线自积上的公式。最后一步用到的 Čech 复形和主部商与一次上同调的对应，分别见\secref{n3:sec:1002}和\secref{n3:sec:1004}。
+
+\ProseParagraphBreak
+
+\secref{n3:sec:F02}从\secref{n3:sec:1904}的格点计数讲起，前两小节可以单独阅读。到\secref{n3:sec:F03}，我们会遇到一个困难。有限维向量空间的维数总是整数，整截面个数的对数增长率却可以是任意非负实数。若仍要用限制正合列计算，就要找到一种在短正合列上可加的实值长度。\secref{n3:sec:F04}将用这种长度解释零点的贡献。只想了解 BSD 公式的读者，也可以由\secref{n3:sec:3201}和\secref{n3:sec:3204}转到\secref{n3:sec:F05}，先沿着导子为三十七的曲线核对各项。
+
+\ProseParagraphBreak
+
+关于合成算术上同调的构造和应用，本附录依据预印本\cite{OpenAI-SyntheticI,OpenAI-SyntheticII,OpenAI-SyntheticIII,OpenAI-SyntheticIV}及下文所引的各篇原稿。曲线自积上的计算、整数计数的极限和零点和的收敛性在这里证明。实值长度所在范畴的构造、合成 Riemann--Roch 公式、相应的消失定理以及 BSD 公式所需的比较定理均在使用处给出出处。特别要留意，所引的合成 Riemann--Roch 公式在原稿中已有关于零点位置的前提，因而不能由本附录的零点计算另得 Riemann 假设的证明。
+
+\input{Appendices/AppendixF/SectionF01}
+\input{Appendices/AppendixF/SectionF02}
+\input{Appendices/AppendixF/SectionF03}
+\input{Appendices/AppendixF/SectionF04}
+\input{Appendices/AppendixF/SectionF05}
+
+\begin{chaptersummary}
+ 开头的两条轴在原点横截，少算一次公共的值，恰好就数清了两条轴上的独立条件。相切时还要比较更高阶的系数。把这样的限制映射放到曲线自积上，单算整体截面的维数会漏掉延拓的障碍。改用上同调维数的交错和，就能沿正合列逐项计算，得到对角线引起的修正项 \(-g\)。
+
+ \ProseParagraphBreak
+
+ 在算术情形，即使两组数据在各个方向调整后的宽度分别相等，对角线上的消失条件也可能不同。按合成 Riemann--Roch 公式，从调整后的两个宽度的乘积中还要扣去 \(\tfrac12\sum_\rho|P(\rho)|^2\)。取第一轴调整后的宽度为零，再用消失定理去掉零次和二次项，就知道刚才扣去的量恰为一次上同调的长度。到了 BSD 公式，即使已经知道有理点的秩和中心零点的阶相等，仍要保留整基与有限商群的信息。将自由生成元换为它的两倍，秩不变，高度却变为四倍。这个差别在首项的体积比较中必须算进去。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n3:ex:appf:double-diagonal}
+ 沿用\subsecref{n3:subsec:F01:03}的记号，取 \(\mathcal L=\mathcal O_X(aV+bH)\)。把两种消失条件都加强一阶，比较
+ \[
+     \chi(X,\mathcal L(-2\Delta)),\quad
+     \chi(X,\mathcal L(-2V-2H)).
+ \]
+ 二者之差是否等于原来差的两倍？先在对角线附近说明，一个已经沿对角线消失的截面再消失一阶，需要哪一个系数为零。
+\end{exercise}
+\begin{solution}
+ 由\subsecref{n3:subsec:F01:03}的扩域计算，求 Euler 示性数可以先把底域换成代数闭包，仍记为 \(k\)。记对角线的理想层为 \(\mathcal I\)。在曲线的任一闭点取局部参数 \(t\)，在相应对角点的完备局部环里，两个方向的参数分别记为 \(t_1,t_2\)。在对角线附近选好 \(\mathcal L\) 的局部基以后，消失一阶的截面可写成 \((t_2-t_1)h\)。再消失一阶，等价于 \(h|_\Delta=0\)。这里能在对角线上读出的正是截面模 \(\mathcal I^2\mathcal L\) 的类。
+
+ 为什么这个系数要用微分来表示？若换参数 \(u\)，则模去 \((t_2-t_1)^2\) 后，
+ \[
+        u_2-u_1\equiv\frac{\mathrm du}{\mathrm dt}(t_1)(t_2-t_1).
+ \]
+ 这是取差以后只保留一次项的结果。也可以直接将函数 \(f\) 送到 \(f_2-f_1\bmod\mathcal I^2\)。两个函数的差相乘落在 \(\mathcal I^2\) 中，故这个映射满足乘积求导法则。由微分的泛性质，它给出
+ \(\Omega^1_{C/k}\to\mathcal I/\mathcal I^2\)，在局部将基 \(\mathrm dt\) 送到基 \(t_2-t_1\bmod\mathcal I^2\)，因而是同构。
+
+ 现在从已经消失一次的截面出发，沿对角线限制。将对角线上的层看成支在对角线上的层，得到短正合列
+ \[
+  0\longrightarrow\mathcal L(-2\Delta)
+    \longrightarrow\mathcal L(-\Delta)
+    \longrightarrow\mathcal L|_\Delta\otimes\Omega^1_{C/k}
+    \longrightarrow0 .
+ \]
+ 最后一项在曲线上的次数为 \(a+b+2g-2\)，由曲线的 Riemann--Roch 公式，它的 Euler 示性数为 \(a+b+g-1\)。由式~\eqref{n3:eq:appf-diag-chi}再扣去这一项，得到
+ \[
+ \begin{aligned}
+  \chi(X,\mathcal L(-2\Delta))
+    &=(a-g)(b-g)-g-(a+b+g-1)\\
+    &=(a-1-g)(b-1-g)-4g .
+ \end{aligned}
+ \]
+ 另一种条件只要把两条曲线上的次数各减二。由外积的计算，
+ \[
+       \chi(X,\mathcal L(-2V-2H))=(a-1-g)(b-1-g).
+ \]
+ 因而差是 \(-4g\)。只有当 \(g=0\) 时，这个差才等于原来差的两倍。当 \(g>0\) 时，第一层给出的差是 \(-g\)，第二层又添了 \(-3g\)。第二次限制用到的线丛已经改变，这正是不能将第一层的答案直接加倍的原因。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appf:two-places}
+ 求使
+ \[
+          n\equiv1\pmod4,\quad n\equiv-1\pmod9,\quad |n|\le X
+ \]
+ 有整数解的最小 \(X\)。对多大的 \(X\)，任意指定模四和模九的两个剩余类都能同时取到？
+
+ 再把模数换成 \(4^N,9^N\)，其中 \(N\ge1\)，只要求两个剩余类都是零。设 \(X=e^{NA}\)，\(A\) 为实数，求合格整数的个数 \(M_N\) 以及 \(\lim_{N\to\infty}N^{-1}\log M_N\)。在增长率由零转正的临界值 \(A\) 处，如果改成严格不等式 \(|n|<X\)，哪些答案会变？
+\end{exercise}
+\begin{solution}
+ 单看一个同余式，分别取一和负一就行了。要用同一个数，写 \(n=1+4j\)，第二个条件就成为 \(4j\equiv-2\pmod9\)。因为 \(4\cdot7\equiv1\pmod9\)，有 \(j\equiv4\pmod9\)，从而
+ \[
+                     n=17+36k,\quad k\in\mathbb Z .
+ \]
+ 离原点最近的两个候选值是 \(17\) 和 \(-19\)，故最小的 \(X\) 为十七。
+
+ 模四和模九的任意一对剩余类合起来，恰好给出一个模三十六的剩余类。取 \(-17,-16,\ldots,18\) 这三十六个连续整数，每个类都有代表。若 \(X<18\)，则 \(18\bmod36\) 这个类的两个绝对值最小的代表 \(18,-18\) 都取不到。它对应模四的二与模九的零。所以所求范围恰为 \(X\ge18\)。
+
+ 两个零类的条件等价于 \(36^N\mid n\)，因为两个模数互素。每个合格整数都唯一地写成 \(36^Nj\)，故
+ \[
+           M_N=2\left\lfloor e^{N(A-\log36)}\right\rfloor+1.
+ \]
+ 当 \(A<\log36\) 时，只有零合格。当 \(A=\log36\) 时，恰好多出两个端点 \(\pm36^N\)。这两种情形的计数分别为一和三，对数除以 \(N\) 后都趋于零。若 \(A>\log36\)，写 \(Y=e^{N(A-\log36)}\)，则 \(Y\ge1\)，因而
+ \[
+         Y\le 2Y-1\le M_N\le 2Y+1\le3Y .
+ \]
+ 取对数，除以 \(N\)，两端的差只剩下 \((\log3)/N\)。合起来得到
+ \[
+       \lim_{N\to\infty}\frac{\log M_N}{N}
+          =\max\{A-2\log2-2\log3,0\}.
+ \]
+ 写开 \(\log36\) 就看出两个有限位置各占去多少宽度。临界值处去掉两个端点，计数从三变为一，对数增长率仍为零。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appf:symmetric-shifts}
+ 取\subsecref{n3:subsec:F04:03}中的 \(p,P\)。给定 \(u\in\mathbb R\)，将 \(p\) 同时向两边平移，令
+ \[
+     q_u(t)=\tfrac12 e^{-u/2}p(t-u)+\tfrac12 e^{u/2}p(t+u).
+ \]
+ 记 \(q_u\) 的变换为 \(Q_u\)。使第一轴调整后的宽度为零，需要怎样改动极点界？采用\secref{n3:sec:F04}所引的消失定理、合成 Riemann--Roch 公式和零点位置结论，证明新的一次上同调长度不超过原值。设 \(\tau>0\) 是某个非平凡零点的纵标。选一个 \(u\) 使纵标为 \(\pm\tau\) 的零点都不再贡献。能否同时消去纵标为 \(2\tau\) 的项？这里假定原来的变换在所考察的零点都不为零。
+\end{exercise}
+\begin{solution}
+ 两个系数均为正，所以 \(q_u\) 仍非负、光滑且有紧支撑。第一项令 \(v=t-u\)，第二项令 \(v=t+u\)。两次积分中出现的都是 \(P(z)\)，差别在乘数上，因而
+ \[
+        Q_u(z)=\frac{e^{u(z-1/2)}+e^{-u(z-1/2)}}2P(z).
+ \]
+ 第一轴的极点界应取
+ \[
+        a_u=Q_u(0)=\tfrac12(e^{u/2}+e^{-u/2})P(0).
+ \]
+ 即使给两份平移各分一半权，若 \(u\ne0\) 且 \(P(0)>0\)，也要把原来的界放宽。第二轴的 \(b\) 可以保持不变。
+
+ 写 \(\rho=1/2+i\gamma\)，上面的乘数就化成 \(\cos(u\gamma)\)。对
+ \(D'_u=(a_u[\infty],b[\infty];-q_u)\) 应用式~\eqref{n3:eq:appf-zero-length}，有
+ \[
+ \begin{aligned}
+      \ell(H^1_{\mathrm{arith}}(D'_u))
+       &=\tfrac12\sum_\rho \cos^2(u\gamma)|P(\rho)|^2\\
+       &\le\tfrac12\sum_\rho |P(\rho)|^2
+        =\ell(H^1_{\mathrm{arith}}(D'_0)).
+ \end{aligned}
+ \]
+ 两个级数都收敛，因为右边收敛且逐项控制左边。取 \(u=\pi/(2\tau)\) 时，纵标为 \(\tau\) 和 \(-\tau\) 的项同时消失。事实上，凡能消去这两项的平移都满足 \(\cos(u\tau)=0\)，于是
+ \[
+               \cos(2u\tau)=2\cos^2(u\tau)-1=-1.
+ \]
+ 因此若有纵标为 \(2\tau\) 的零点，且原来相应的项非零，这次平移恰好保留了它的全部权重。
+\end{solution}
+
+\begin{exercise}\label{n3:ex:appf:two-points}
+ 设 \(E/\mathbb Q\) 的秩为一，\(T=E(\mathbb Q)_{\rm tors}\)。已知 \(P\) 的像生成 \(E(\mathbb Q)/T\)，另有两个点 \(Q,S\) 满足
+ \[
+          \bar Q=6\bar P,\quad \bar S=10\bar P .
+ \]
+ 求 \(Q,S\) 的像所生成的子格的指数，并用 \(Q,S\) 写出这个子格的一个生成元。用\secref{n3:sec:3201}的 BSD 配对 \(B=2\langle\, ,\,\rangle\)，以 \(R_E\) 为单位算出这两个点的配对矩阵。能否从其行列式读出刚才的指数？若用子格生成元的自配对代替 BSD 公式中的调节子，按公式解出的 \(\operatorname{Sha}\) 的阶将有何偏差？
+\end{exercise}
+\begin{solution}
+ 两个系数都是偶数，所以由这两个点只能得到 \(\bar P\) 的偶数倍。反过来，\(2\cdot6-10=2\)，故取 \(U=2Q-S\) 就有 \(\bar U=2\bar P\)。这说明子格恰为 \(2\mathbb Z\bar P\)，指数为二。在原来的点群中 \(U\) 与 \(2P\) 可能相差一个挠点，这对高度没有影响。
+
+ 由双线性及 \(B(P,P)=2\widehat h(P)=R_E\)，得到
+ \[
+   \begin{pmatrix}
+       B(Q,Q)&B(Q,S)\\
+       B(S,Q)&B(S,S)
+   \end{pmatrix}
+        =R_E\begin{pmatrix}36&60\\60&100\end{pmatrix}.
+ \]
+ 这个行列式为零，因为 \(5\bar Q=3\bar S\)，两个点的像线性相关。即使改取 \(\bar P,2\bar P\)，生成的格已有指数一，二阶行列式仍是零。因此要在秩一的子格中先挑出一组基。用 \(U\) 作基，得到的一阶行列式为
+ \[
+    B(U,U)
+      =(4\cdot36-4\cdot60+100)R_E=4R_E .
+ \]
+ 这时出现的四正是指数的平方。
+
+ 按式~\eqref{n3:eq:appf-bsd-number}和式~\eqref{n3:eq:appf-bsd-leading}，在秩一时解出群阶，得到
+ \[
+        \#\operatorname{Sha}(E/\mathbb Q)
+          =\frac{L'(E,1)(\#T)^2}
+            {\Omega_E R_E\prod_{\ell\mid N} c_\ell}.
+ \]
+ 代入 \(4R_E\) 会把分母放大四倍，算出的数只有所求群阶的四分之一。即使这个数恰为整数，也不能据此确认取到的是整个自由商的一组基。
+\end{solution}

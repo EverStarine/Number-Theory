@@ -20,7 +20,7 @@
 
 取代数微分形式复形的超上同调，得到\term[deRhamshixian]{de Rham 实现}[de Rham realization]
 \(M_{\rm dR}=\mathbb H^j(X,\Omega^\bullet_{X/\mathbb Q})\)。从次数至少为 \(a\) 的截断复形取像，便有下降的 Hodge 滤过 \(F^a M_{\rm dR}\)。它在有理数域上已经有定义。对任意素数 \(\ell\)，另取\term[pingzhanshixian]{平展实现}[étale realization]
-\(M_\ell=H^j_{\mathrm{\acute et}}(X_{\overline{\mathbb Q}},\mathbb Q_\ell)\)。这个空间记得 \(G_{\mathbb Q}\) 的连续作用。固定上述嵌入后，复数域上的平展比较定理把 \(M_\ell\) 的底层向量空间与 \(M_B\otimes\mathbb Q_\ell\) 识别；这里用到了系数为 \(\mathbb Z/\ell^m\mathbb Z\) 的比较，再对 \(m\) 取逆极限并张量 \(\mathbb Q_\ell\)。在这项识别下，所选嵌入的复共轭作用与 \(F_\infty\) 相符。\cite[第 0.2--0.4 节]{Deligne1979Valeurs}
+\(M_\ell=H^j_{\mathrm{\acute et}}(X_{\overline{\mathbb Q}},\mathbb Q_\ell)\)。这个空间带有 \(G_{\mathbb Q}\) 的连续作用。固定上述嵌入后，复数域上的平展比较定理把 \(M_\ell\) 的底层向量空间与 \(M_B\otimes\mathbb Q_\ell\) 识别；这里用到了系数为 \(\mathbb Z/\ell^m\mathbb Z\) 的比较，再对 \(m\) 取逆极限并张量 \(\mathbb Q_\ell\)。在这项识别下，所选嵌入的复共轭作用与 \(F_\infty\) 相符。\cite[第 0.2--0.4 节]{Deligne1979Valeurs}
 
 \subsection{比较同构与周期矩阵}
 \label{n3:subsec:3301:02}
@@ -50,7 +50,7 @@
 将射影直线的二次上同调记为 \(\mathbb Q(-1)\)，取其对偶得 \(\mathbb Q(1)\)；这两个秩一对象称为\term[Tatedongji]{Tate 动机}[Tate motives]。按代数 de Rham 类与拓扑类的通常取法，\(\mathbb Q(-1)\) 的积分因子为 \(2\pi i\)。具体地，用两个仿射图覆盖 \(\mathbb P^1\)，交集上的 \(\mathrm dt/t\) 表示二次 de Rham 上同调的生成元。沿两个半球的公共边界积分，就归结为\cref{n3:exm:motivic-loop-period}的圆周积分；改变定向只差一个符号。对偶把生成元的配对取倒数，故 \(\mathbb Q(1)\) 的积分因子为 \((2\pi i)^{-1}\)。平展一侧，\(\mathbb Q_\ell(1)\) 由各层 \(\ell\) 幂单位根构成，在 \(p\ne\ell\) 处算术 Frobenius 按 \(p\) 作用，几何 Frobenius 是它的逆，按 \(p^{-1}\) 作用。
 
 \begin{proposition}\label{n3:prop:motivic-dual-twist}
- 在对偶基与张量基下，\(M^\vee\) 的积分矩阵为 \(P^{-\mathsf t}\)，而 \(M(n)=M\otimes\mathbb Q(1)^{\otimes n}\) 的积分矩阵为 \((2\pi i)^{-n}P\)，其中负张量幂取对偶。若几何 Frobenius 在 \(M_\ell\) 上的特征值为 \(\alpha_i\)，则在好素数 \(p\ne\ell\) 处，这两个操作分别把特征值换成 \(\alpha_i^{-1}\) 和 \(p^{-n}\alpha_i\)。
+ 设 \(M\) 的 de Rham 实现到 Betti 实现的积分矩阵为 \(P\)，\(n\) 为整数。在相应的对偶基与张量基下，\(M^\vee\) 的积分矩阵为 \(P^{-\mathsf t}\)，而 \(M(n)=M\otimes\mathbb Q(1)^{\otimes n}\) 的积分矩阵为 \((2\pi i)^{-n}P\)，其中负张量幂取对偶。设 \(p\ne\ell\) 为好素数，几何 Frobenius 在 \(M_\ell\) 上的特征值为 \(\alpha_i\)。则这两个操作分别把特征值换成 \(\alpha_i^{-1}\) 和 \(p^{-n}\alpha_i\)。
 \end{proposition}
 \begin{proof}
  设对偶空间的比较矩阵为 \(U\)。求值配对经过比较后仍取原来的值，对任意坐标列向量 \(v,w\) 都有 \((Uv)^{\mathsf t}(Pw)=v^{\mathsf t}w\)，故 \(U^{\mathsf t}P=1\)。张量一个秩一空间，只需将原矩阵各列乘以该空间的比较因子。平展一侧的对偶作用同样是逆矩阵的转置。张量 \(\mathbb Q_\ell(n)\) 则把 Frobenius 矩阵乘以标量 \(p^{-n}\)，于是得到所述特征值。
@@ -87,7 +87,7 @@
 
 \ProseParagraphBreak
 
-在 \(E(\mathbb R)\) 的恒等分支上取周圈 \(\gamma_+\)，选取定向使 \(a=\int_{\gamma_+}\omega>0\)。令 \(\iota(x,y)=(-x,iy)\)，\(\gamma_-=\iota_*\gamma_+\)。这个复乘自同构满足 \(\iota^*\omega=i\omega,\ \iota^*\eta=-i\eta\)。因为 \(\bar\iota=[-1]\circ\iota\)，且 \([-1]\) 在同调上乘以 \(-1\)，复共轭固定 \(\gamma_+\)，把 \(\gamma_-\) 变为 \(-\gamma_-\)。两者均非零，故构成有理同调基。写 \(b=\int_{\gamma_+}\eta\)，在积分含有 \(\eta\) 时，选避开 \(O\) 的同调代表；围绕 \(O\) 的小圈积分因留数为零而消失。积分矩阵由此成为
+在 \(E(\mathbb R)\) 的恒等分支上取周圈 \(\gamma_+\)，选取定向使 \(a=\int_{\gamma_+}\omega>0\)。令 \(\iota(x,y)=(-x,iy)\)，\(\gamma_-=\iota_*\gamma_+\)。这个复乘自同构满足 \(\iota^*\omega=i\omega,\ \iota^*\eta=-i\eta\)。因为 \(\bar\iota=[-1]\circ\iota\)，且 \([-1]\) 在同调上乘以 \(-1\)，复共轭固定 \(\gamma_+\)，把 \(\gamma_-\) 变为 \(-\gamma_-\)。两者均非零，故构成有理同调基。写 \(b=\int_{\gamma_+}\eta\)，这里以及计算 \(\gamma_-\) 上的积分时，都用避开 \(O\) 的同调代表。改变这样的代表至多给积分添上绕 \(O\) 的小圈积分的整数倍，而 \(\eta\) 的留数为零，故所添的积分为零。积分矩阵由此成为
 \begin{equation}\label{n3:eq:motivic-elliptic-period-matrix}
                    P=\begin{pmatrix}a&b\\ ia&-ib\end{pmatrix}.
 \end{equation}

@@ -9,19 +9,19 @@ Selmer 类沿限制映射从有限层送往高层，取 Pontryagin 对偶以后�
 \subsection{Pontryagin 对偶}
 \label{n3:subsec:3103:01}
 
-设 \(\Gamma\simeq\mathbb Z_p\)，\(\mathcal O\) 为有限扩张 \(F/\mathbb Q_p\) 的整数环，\(\varpi\) 为统一化元。取拓扑生成元 \(\gamma\)，写 \(\Lambda=\mathcal O[[\Gamma]]=\mathcal O[[T]]\)，其中 \(1+T=\gamma\)。设 \(S_\infty\) 为带连续 \(\Gamma\) 作用的离散 \(p\) 主挠 \(\mathcal O\) 模，例如\hyperref[n3:sec:3102]{上一节}的无限层 Selmer 群。\term[Pontryaginduiou]{Pontryagin 对偶}[Pontryagin dual]在这里取为
+设 \(\Gamma\simeq\mathbb Z_p\)，\(\mathcal O\) 为有限扩张 \(F/\mathbb Q_p\) 的整数环，\(\varpi\) 为统一化元。取拓扑生成元 \(\gamma\)，写 \(\Lambda=\mathcal O[[\Gamma]]=\mathcal O[[T]]\)，其中 \(1+T=\gamma\)。设 \(S_\infty\) 为离散的 \(p\) 主挠 \(\mathcal O\)-模，设 \(\Gamma\) 在其上的作用连续且为 \(\mathcal O\)-线性，例如\hyperref[n3:sec:3102]{上一节}的无限层 Selmer 群。\term[Pontryaginduiou]{Pontryagin 对偶}[Pontryagin dual]在这里取为
 \[
  X=S_\infty^\vee
    =\operatorname{Hom}_{\rm cont}(S_\infty,\mathbb Q_p/\mathbb Z_p),
  \qquad (\gamma\phi)(s)=\phi(\gamma^{-1}s).
 \]
 \footnote{列夫·谢苗诺维奇·庞特里亚金（Lev Semyonovich Pontryagin，1908--1988）建立了局部紧交换群的对偶理论。}
-对 \(a\in\mathcal O\)，令 \((a\phi)(s)=\phi(as)\)。离散挠群是其有限子群的并。对偶地，\(X\) 是这些有限子群的特征群的逆极限，取相应的紧拓扑。给定一个有限子群，要求特征在其上的取值固定，就给出这一拓扑中的基本开集。由此得到连续的 \(\Lambda\) 作用。
+对 \(a\in\mathcal O\)，令 \((a\phi)(s)=\phi(as)\)。任一元素的 \(\Gamma\) 轨道是离散群中的紧集，故只有有限个点。这些点都被同一个 \(p\) 的幂消去，因而生成一个有限的 \(\Gamma\) 稳定 \(\mathcal O\)-子模。这样 \(S_\infty\) 就是这类子模的并。对偶地，\(X\) 是这些有限子模的特征群的逆极限，取相应的紧拓扑。给定一个有限子群，要求特征在其上的取值固定，就给出这一拓扑中的基本开集。由此得到连续的 \(\Lambda\) 作用。
 
 \begin{proposition}\label{n3:prop:selmer-invariants-dual}
- 记 \(\Gamma_n=\Gamma^{p^n}\)，\(\omega_n=(1+T)^{p^n}-1\)。则自然有
+ 设 \(\mathcal O\) 为 \(p\) 进数域的整数环，\(\varpi\) 为统一化元，\(\Gamma\simeq\mathbb Z_p\) 连续且 \(\mathcal O\)-线性地作用于离散 \(p\) 主挠模 \(S_\infty\)，\(X=S_\infty^\vee\) 取逆变作用。选取拓扑生成元 \(\gamma=1+T\)，记 \(\Gamma_n=\Gamma^{p^n}\)，\(\omega_n=(1+T)^{p^n}-1\)。则自然有
  \[
-    (S_\infty^{\Gamma_n})^\vee=X/\omega_n X,\qquad
+    (S_\infty^{\Gamma_n})^\vee=X/\omega_n X,\quad
     (S_\infty[\varpi]^\Gamma)^\vee=X/(\varpi,T)X.
  \]
 \end{proposition}
@@ -35,7 +35,7 @@ Selmer 类沿限制映射从有限层送往高层，取 Pontryagin 对偶以后�
 记 \(\mathfrak m=(\varpi,T)\)。若 \(S_\infty[\varpi]^\Gamma\) 有限，上式说明 \(X/\mathfrak m X\) 在剩余域上有限维。取它的一组基，选取提升 \(x_1,\ldots,x_d\)，则 \(Y=\sum\Lambda x_i\) 是紧集 \(\Lambda^d\) 的连续像，故在 \(X\) 内闭合。若 \(Q=X/Y\ne0\)，它有一个非零有限连续 \(\Lambda\) 商。事实上，在其离散对偶中取一个非零元，该元阶有限，在紧群 \(\Gamma\) 下的轨道也有限。这些轨道元生成的 \(\mathcal O\) 模有限，取对偶即得所求商。可是 \(Q=\mathfrak m Q\) 在每个有限商上仍成立，与有限模的 Nakayama 引理矛盾。所以 \(X=Y\)，已经证明 \(X\) 有限生成。
 
 \begin{proposition}\label{n3:prop:selmer-augmentation-torsion}
- 设 \(X\) 在 \(\Lambda\) 上有限生成。若某一层 \(X/\omega_n X\) 为有限群，则 \(X\) 是 \(\Lambda\) 扭模。
+ 设 \(\mathcal O\) 为 \(p\) 进数域的整数环，\(X\) 是有限生成的 \(\Lambda=\mathcal O[[T]]\)-模，\(\omega_n=(1+T)^{p^n}-1\)。若某一层 \(X/\omega_n X\) 为有限群，则 \(X\) 是 \(\Lambda\) 扭模。
 \end{proposition}
 \begin{proof}
  因 \(T\mid\omega_n\)，\(X/TX\) 也是有限群。在高度一素理想 \((T)\) 处局部化，\(\varpi\) 成为单位，故 \((X/TX)_{(T)}=0\)。对有限生成的 \(X_{(T)}\) 使用 Nakayama 引理，得到 \(X_{(T)}=0\)。再张量 \(\Lambda\) 的分式域仍得零，这正是扭性的判据。
@@ -63,7 +63,7 @@ Selmer 类沿限制映射从有限层送往高层，取 Pontryagin 对偶以后�
 \subsection{\texorpdfstring{\(p\)}{\detokenize{p}} 进 \texorpdfstring{\(L\)}{\detokenize{L}} 函数的系数环}
 \label{n3:subsec:3103:04}
 
-为使特征理想能与一个解析对象比较，要把后者也写进 \(\Lambda\)。以普通模符号测度为例，先按\secref{n3:sec:3004}固定周期、格与普通单位根。若 \(\mathcal O\) 值测度在 \(\Delta\times\Gamma\) 上，其中有限交换群 \(\Delta\) 的阶与 \(p\) 互素，则选定一个 \(\mathcal O^\times\) 值特征 \(\eta\) 后可投影到一个分量。在有限层，把点质量 \([(\delta,g)]\) 送到 \(\eta(\delta)[g]\)。这些映射与层间投影相容，故得到 \(\mathcal L_\eta\in\mathcal O[[\Gamma]]\)。给定 \(\Gamma\) 的连续 \(p\) 进特征 \(\psi\)，有 \(\psi(\gamma)^{p^n}\to1\)，故 \(\psi(\gamma)-1\) 在开单位圆盘内。在 \(T=\psi(\gamma)-1\) 处代入，相当于用 \(\eta\psi\) 对原测度积分。
+为使特征理想能与一个解析对象比较，要把后者也写进 \(\Lambda\)。以普通模符号测度为例，先按\secref{n3:sec:3004}固定周期、格与普通稳定化所选的根。若 \(\mathcal O\) 值测度在 \(\Delta\times\Gamma\) 上，其中有限交换群 \(\Delta\) 的阶与 \(p\) 互素，则选定一个 \(\mathcal O^\times\) 值特征 \(\eta\) 后可投影到一个分量。在有限层，把点质量 \([(\delta,g)]\) 送到 \(\eta(\delta)[g]\)。这些映射与层间投影相容，故得到 \(\mathcal L_\eta\in\mathcal O[[\Gamma]]\)。给定 \(\Gamma\) 的连续 \(p\) 进特征 \(\psi\)，有 \(\psi(\gamma)^{p^n}\to1\)，故 \(\psi(\gamma)-1\) 在开单位圆盘内。在 \(T=\psi(\gamma)-1\) 处代入，相当于用 \(\eta\psi\) 对原测度积分。
 
 \ProseParagraphBreak
 
@@ -72,7 +72,7 @@ Selmer 类沿限制映射从有限层送往高层，取 Pontryagin 对偶以后�
 \subsection{周期与生成元的选择}
 \label{n3:subsec:3103:05}
 
-假设插值公式含有 \(L(E,\psi,1)/\Omega\)。比较另一个周期 \(\Omega'\) 时，设 \(\Omega'/\Omega\) 是非零代数数，在插值公式选定的 \(p\) 进嵌入下记其像为 \(a\in F^\times\)。若 \(a\in\mathcal O^\times\)，则所有相应的插值同时乘以 \(a^{-1}\)。有限阶特征区分有界测度（在每个有限层使用特征正交关系），故新元素为 \(a^{-1}\mathcal L_\eta\)，生成同一个理想。若 \(a\) 的赋值非零，新元素仍是 \(a^{-1}\mathcal L_\eta\)，但它在 \((\varpi)\) 处的赋值要减去 \(v_\varpi(a)\)，因此会改变整系数的比较。
+假设插值公式含有 \(L(E,\psi,1)/\Omega\)。比较另一个周期 \(\Omega'\) 时，设 \(\Omega'/\Omega\) 是非零代数数，在插值公式选定的 \(p\) 进嵌入下记其像为 \(a\in F^\times\)。若 \(a\in\mathcal O^\times\)，则所有相应的插值同时乘以 \(a^{-1}\)。有限阶特征区分有界测度（在每个有限层使用特征正交关系），故新元素为 \(a^{-1}\mathcal L_\eta\)，生成同一个理想。若 \(a\) 的赋值非零且 \(\mathcal L_\eta\ne0\)，新元素仍是 \(a^{-1}\mathcal L_\eta\)，但它在 \((\varpi)\) 处的赋值要减去 \(v_\varpi(a)\)，因此会改变整系数的比较。
 
 \ProseParagraphBreak
 

@@ -4,12 +4,12 @@
 \section{Taylor--Wiles 辅助素数}
 \label{n3:sec:2604}
 
-原问题在好素数处要求提升不分歧。若选出一个好素数并放宽该处的条件，一阶提升便多出一个可改变惯性作用的方向。对偶条件随之变严，因为原来只须与不分歧方向正交，现在还要与新增的惯性方向正交。我们要选出能检测给定对偶 Selmer 类的素数，并算清在这些位置允许了哪些新的惯性作用。
+原问题在好素数处要求提升不分歧。在满足下述条件的辅助素数处放宽这一要求，局部一阶提升就多出一个改变惯性作用的方向。整体形变的维数还要看对偶 Selmer 群怎样变化。对偶条件随之变严，因为原来只须与不分歧方向正交，现在还要与新增的惯性方向正交。我们要选出能检测给定对偶 Selmer 类的素数，并算清在这些位置允许了哪些新的惯性作用。
 
 \subsection{辅助素数的 Frobenius 条件}
 \label{n3:subsec:2604:01}
 
-以下取奇素数 \(p\)。设 \(\mathcal O\) 是一个 \(p\) 进数域的整数环，剩余域为 \(k\)，\(\bar\rho:G_{\mathbb Q}\to\operatorname{GL}_2(k)\) 是连续的剩余表示。取有限位置集合 \(S\)，使它包含无穷位、\(p\) 及 \(\bar\rho\) 的一切分歧素数，在 \(S\) 外原来要求提升不分歧。给定整数 \(n\ge1\)，若 \(q\notin S\)、\(q\equiv1\bmod p^n\)，且 \(\bar\rho(F_q)\) 在 \(k\) 中有两个不同特征值，就称 \(q\) 为第 \(n\) 层的\term[TaylorWilesfuzhusushu]{Taylor--Wiles 辅助素数}[Taylor--Wiles prime]。这里 \(F_q\) 是不分歧商中的算术 Frobenius；为后面辨认群环的作用，还要选定其中一个特征值。\footnote{理查德·劳伦斯·泰勒（Richard Lawrence Taylor，1962 年生）与安德鲁·约翰·怀尔斯（Andrew John Wiles，1953 年生）利用辅助层级证明了最小形变问题的环同构。}
+以下取奇素数 \(p\)。设 \(\mathcal O\) 是一个 \(p\) 进数域的整数环，剩余域为 \(k\)，\(\bar\rho:G_{\mathbb Q}\to\operatorname{GL}_2(k)\) 是连续的剩余表示。取由有限多个位置组成的集合 \(S\)，使它包含无穷位、\(p\) 及 \(\bar\rho\) 的一切分歧素数，在 \(S\) 外原来要求提升不分歧。给定整数 \(n\ge1\)，若 \(q\notin S\)、\(q\equiv1\bmod p^n\)，且 \(\bar\rho(F_q)\) 在 \(k\) 中有两个不同特征值，就称 \(q\) 为第 \(n\) 层的\term[TaylorWilesfuzhusushu]{Taylor--Wiles 辅助素数}[Taylor--Wiles prime]。这里 \(F_q\) 是不分歧商中的算术 Frobenius；为后面辨认群环的作用，还要选定其中一个特征值。\footnote{理查德·劳伦斯·泰勒（Richard Lawrence Taylor，1962 年生）与安德鲁·约翰·怀尔斯（Andrew John Wiles，1953 年生）利用辅助层级证明了最小形变问题的环同构。}
 % 人物资料：https://virtualmath1.stanford.edu/~rltaylor/cv6.pdf 及 https://abelprize.no/abel-prize-laureates/2016
 
 固定行列式时令 \(M=\operatorname{ad}^0\bar\rho\)，即带共轭作用的无迹矩阵空间。由于 \(p\ne2\)，迹配对 \((U,V)\mapsto\operatorname{tr}(UV)\) 在 \(M\) 上非退化，故其 Tate 对偶可写为 \(M(1)\)。取原问题的一个对偶 Selmer 类 \(z\)，以同一字母表示其连续余圈。它在 \(q\notin S\) 处不分歧，局部类由
@@ -28,7 +28,7 @@
 令 \(q\) 满足上述条件，给 \(\bar\rho(F_q)\) 的特征值排序为 \(\alpha,\beta\)。记 \(\Delta_q\) 为 \(\mathbb F_q^\times\) 的最大 \(p\) 幂阶商群。它是阶 \(p^{v_p(q-1)}\) 的循环群。我们在 \(q\) 处允许任意提升，仍固定行列式为在 \(q\) 处不分歧的特征 \(\delta\)。为何这整个局部条件只新添了一个惯性特征？
 
 \begin{proposition}\label{n3:prop:tw-inertia-eigenlines}
- 设 \(A\) 是剩余域为 \(k\) 的 Artin 局部 \(\mathcal O\)-代数，\(\rho:G_{\mathbb Q_q}\to\operatorname{GL}_2(A)\) 是上述固定行列式的提升。则 \(\rho\) 的空间是两条稳定的秩一自由直和项之和，分别提升 \(\alpha,\beta\) 特征线。若第一条线上的特征是 \(\xi\)，则第二条线上的特征为 \(\delta\xi^{-1}\)，而 \(\xi\) 在惯性群上的限制经过 \(\Delta_q\)。
+ 设 \(q\) 是 Taylor--Wiles 辅助素数，\(\bar\rho(F_q)\) 的两个不同特征值为 \(\alpha,\beta\)。设 \(A\) 是剩余域为 \(k\) 的 Artin 局部 \(\mathcal O\)-代数，\(\rho:G_{\mathbb Q_q}\to\operatorname{GL}_2(A)\) 是 \(\bar\rho\) 的局部提升，行列式为无分歧特征 \(\delta\)。则 \(\rho\) 的空间是两条稳定的秩一自由直和项之和，分别提升 \(\alpha,\beta\) 特征线。若第一条线上的特征是 \(\xi\)，则第二条线上的特征为 \(\delta\xi^{-1}\)，而 \(\xi\) 在惯性群上的限制经过 \(\Delta_q\)。
 \end{proposition}
 \begin{proof}
  记 \(F\) 为 \(F_q\) 的一个提升。由 Hensel 引理，\(\rho(F)\) 的特征多项式有两个根 \(a,b\)，分别提升 \(\alpha,\beta\)，且 \(a-b\) 可逆。作用 \((\rho(F)-b)/(a-b)\) 及其余幂等元便得到两个直和项。它们在模极大理想后各有维数一，故在局部环上自由且秩一。只须证明惯性保持它们。
@@ -93,12 +93,12 @@
 \subsection{辅助层的群环}
 \label{n3:subsec:2604:04}
 
-对一个已选的有限集合 \(Q=Q_n\)，写 \(R_Q\) 为允许在 \(Q\) 分歧的通用形变环，\(R_\varnothing\) 为原最小环。取 \(\Delta_Q=\prod_{q\in Q}\Delta_q\)，并记 \(\mathfrak a_Q\) 为群环 \(\mathcal O[\Delta_Q]\) 的\term[zengguanglixiang]{增广理想}[augmentation ideal]，即把每个群元素送到一的环同态的核。在第 \(q\) 处选第一条特征线后，通用表示给出它的惯性特征 \(\xi_q|_{I_q}\)。经前面选定的分圆商把它看作 \(\Delta_q\) 的特征。为了与模曲线的菱形算子用同一约定，令群环元素按这个特征的 \(-2\) 次幂映入 \(R_Q\)，见\cite[引理~2.44~后]{DarmonDiamondTaylor1995Fermat}。因 \(p\) 为奇数，取 \(-2\) 次幂在有限 \(p\) 群 \(\Delta_q\) 上是自同构。故把 \(\mathfrak a_Q\) 置零恰好要求每个 \(\xi_q|_{I_q}\) 都平凡。第二条线上惯性也随之平凡，所以这个商恰好表示原来的最小形变函子。由通用性，
+对一个已选的有限集合 \(Q=Q_n\)，写 \(R_Q\) 为允许在 \(Q\) 分歧的通用形变环，\(R_\varnothing\) 为原最小环。取 \(\Delta_Q=\prod_{q\in Q}\Delta_q\)，并记 \(\mathfrak a_Q\) 为群环 \(\mathcal O[\Delta_Q]\) 的\term[zengguanglixiang]{增广理想}[augmentation ideal]，即把每个群元素送到一的环同态的核。在第 \(q\) 处选第一条特征线后，通用表示给出它的惯性特征 \(\xi_q|_{I_q}\)。经前面选定的分圆商把它看作 \(\Delta_q\) 的特征。为了与模曲线的钻石算子用同一约定，令群环元素按这个特征的 \(-2\) 次幂映入 \(R_Q\)，见\cite[引理~2.44~后]{DarmonDiamondTaylor1995Fermat}。因 \(p\) 为奇数，取 \(-2\) 次幂在有限 \(p\) 群 \(\Delta_q\) 上是自同构。故把 \(\mathfrak a_Q\) 置零恰好要求每个 \(\xi_q|_{I_q}\) 都平凡。第二条线上惯性也随之平凡，所以这个商恰好表示原来的最小形变函子。由通用性，
 \[
                      R_Q/\mathfrak a_QR_Q\simeq R_\varnothing .
 \]
 
-模形式一侧，相应的辅助层在每个 \(q\) 处记录循环子群生成元的 \(p\) 幂阶菱形作用：从 \(\Gamma_0(q)\) 到 \(\Gamma_1(q)\)，对生成元乘以 \(\mathbb F_q^\times\) 中的单位，取中间商便留下 \(\Delta_q\)。局部化时采用与选定的剩余根及菱形算子相配的极大理想。具体仍用上面的二维半稳定最小问题，再假设 \(\bar\rho\) 是模的，即来自一个权二本征形式，并取足够大的系数域。在\cite[第~3.3~节、定理~3.31、推论~3.32]{DarmonDiamondTaylor1995Fermat}的构造中，\(R_Q\) 满射到的 Hecke 代数 \(T_Q\) 本身就是一个非零有限自由 \(\mathcal O[\Delta_Q]\)-模，而且
+模形式一侧，相应的辅助层在每个 \(q\) 处记录循环子群生成元的 \(p\) 幂阶钻石算子的作用：从 \(\Gamma_0(q)\) 到 \(\Gamma_1(q)\)，对生成元乘以 \(\mathbb F_q^\times\) 中的单位，取中间商便留下 \(\Delta_q\)。局部化时采用与选定的剩余根及钻石算子相配的极大理想。具体仍用上面的二维半稳定最小问题，再假设 \(\bar\rho\) 是模的，即来自一个权二本征形式，并取足够大的系数域。在\cite[第~3.3~节、定理~3.31、推论~3.32]{DarmonDiamondTaylor1995Fermat}的构造中，有满射 \(R_Q\twoheadrightarrow T_Q\)。这个 Hecke 代数 \(T_Q\) 是非零有限自由 \(\mathcal O[\Delta_Q]\)-模，而且
 \[
                   T_Q/\mathfrak a_QT_Q
                        \simeq T_\varnothing .

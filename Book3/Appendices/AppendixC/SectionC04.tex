@@ -16,7 +16,7 @@
 
 \pagebreak[3]
 \begin{proposition}\label{n3:prop:appc:boundary-chart}
- 设 \(X\) 是局部 Noether 正则概形，在 \(z\) 处通过的 \(r\) 个边界分支分别由正则参数系的一部分 \(t_1,\ldots,t_r\) 定义，边界在此处是这些分支的并。则 \(M_{D,z}\) 中的函数恰可唯一写成
+ 设 \(X\) 是局部 Noether 正则概形，\(D\) 为闭边界，\(M_D\) 为在 \(D\) 外可逆的正则函数组成的乘法幺半群层。设通过 \(z\in X\) 的 \(r\) 个边界分支分别由正则参数系的一部分 \(t_1,\ldots,t_r\) 定义，边界在此处是这些分支的并。则 \(M_{D,z}\) 中的函数恰可唯一写成
  \[
              u\,t_1^{a_1}\cdots t_r^{a_r},
        \qquad u\in\mathcal O_{X,z}^\times,\quad a_i\in\mathbb N .
@@ -27,7 +27,7 @@
  令 \(A=\mathcal O_{X,z}\)，\(T=t_1\cdots t_r\)。函数芽 \(f\) 属于 \(M_{D,z}\) 当且仅当它在 \(A[1/T]\) 中可逆。将逆元写成 \(g/T^n\)，就有 \(fg=T^n\)，这里用到了 \(A\) 是整环。每个 \(t_i\) 都是素元，因为 \(A/(t_i)\) 仍为正则局部整环。对等式右边的每个素因子，逐次从左边的 \(f\) 或 \(g\) 中除去它；全部除尽后，剩下的两因子相乘是一，故都是单位。这样就得到所需表示。各 \(t_i\) 两两不相伴，比较两种表示中每个素元的幂次可得相同的指数，再约去它们便得到同一个单位。反过来，每个这样的乘积在 \(T\) 可逆处都是单位。最后，将 \(t_i\) 换成 \(u_i t_i\) 只改变单位因子，故消失阶不变。
 \end{proof}
 
-也可以先给出一组指数及其关系，再由这些数据构造对数结构。设 \(P\) 是交换幺半群，\(\alpha:P\to\mathcal O_X(V)\) 是到函数乘法幺半群的同态。在点 \(z\) 处，把 \(P\) 的元素与 \(\mathcal O_{X,z}^\times\) 的单位配对。若 \(a\in P\) 在 \(\alpha\) 下已映成局部单位，则应该能把这个因子从指数部分移到单位部分。具体说，令 \(S_z=\{p\in P:\alpha(p)\in\mathcal O_{X,z}^\times\}\)，在 \(P\oplus\mathcal O_{X,z}^\times\) 中认同 \((p+a,u)\) 与 \((p,\alpha(a)u)\)，其中 \(a\in S_z\)。这些关系可局部写出，取相应的幺半群层便得到对数结构。这样的局部表示称为\term[duishutubiao]{对数图表}[chart of a log structure]。定义、添入单位的构造及正规交叉边界的例子见 \cite[\S1.1--1.5]{Kato1989LogStructures}。
+也可以先给出一组指数及其关系，再由这些数据构造对数结构。设 \(P\) 是交换幺半群，\(\alpha:P\to\mathcal O_X(V)\) 是到函数乘法幺半群的同态。在点 \(z\in V\) 处，把 \(P\) 的元素与 \(\mathcal O_{X,z}^\times\) 的单位配对。若 \(a\in P\) 在 \(\alpha\) 下已映成局部单位，则应该能把这个因子从指数部分移到单位部分。具体说，令 \(S_z=\{p\in P:\alpha(p)\in\mathcal O_{X,z}^\times\}\)，在 \(P\oplus\mathcal O_{X,z}^\times\) 中认同 \((p+a,u)\) 与 \((p,\alpha(a)u)\)，其中 \(a\in S_z\)。映射 \((p,u)\mapsto\alpha(p)u\) 与这些关系相容。把上述构造层化，便得到带有该结构映射的对数结构。这样的局部表示称为\term[duishutubiao]{对数图表}[chart of a log structure]。定义、添入单位的构造及正规交叉边界的例子见 \cite[\S1.1--1.5]{Kato1989LogStructures}。
 
 \ProseParagraphBreak
 

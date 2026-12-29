@@ -8,7 +8,7 @@
 \begin{example}\label{n3:exm:appe-crossing}
  设 \(A=\mathbb Z_p[[T]]\)，赋予它 \((p,T)\) 进拓扑。在一个局部域的未分歧 Galois 群中，取算术 Frobenius \(F\) 为拓扑生成元。考察两组矩阵
  \[
- U=\begin{pmatrix}1+T&0\\0&1\end{pmatrix},\qquad
+ U=\begin{pmatrix}1+T&0\\0&1\end{pmatrix},\quad
  W=\begin{pmatrix}1+T&1\\0&1\end{pmatrix}.
  \]
  要分别把 \(U,W\) 作为算术 Frobenius 的像，还要把 \(F\) 的整数幂上的表示连续延拓到整个未分歧群。记 \(\mathfrak m=(p,T)\)，取 \(B=U\) 或 \(W\)。对每个 \(m\ge1\)，把 \(B\) 模 \(\mathfrak m^m\) 约化，所得矩阵 \(\bar B\) 在有限一般线性群中有有限阶 \(d\)。将未分歧群识别为 \(\widehat{{}\mathbb Z}\)，使 \(F\) 对应于 \(1\)。沿 \(\widehat{{}\mathbb Z}\to\mathbb Z/d\mathbb Z\) 定义连续同态，将 \(F^n\) 送到 \(\bar B^n\)。不同精度所得的同态在取到共同精度后，在 \(F\) 的整数幂上相同。整数幂稠密，所以同态处处相同。对 \(m\) 取逆极限，便得到一个以 \(B\) 为 \(F\) 的像的连续表示。
@@ -28,7 +28,7 @@
 
 \ProseParagraphBreak
 
-当剩余表示在 \(p\) 处绝对不可约时，Emerton 的局部—整体相容定理可以辨认这个空间。\footnote{马修·埃默顿（Matthew James Emerton，1971 年生）研究了模曲线的完成上同调以及模形式的局部—整体相容性。}设 \(p\ge5\)，\(V\) 是系数域 \(L\) 上连续不可约的二维整体表示，仅在有限多个素数处分歧。再设 \(V\) 来自一个尖点 \(p\) 进模本征形式，权可以不是整数。这就是原文所称的 promodular 表示。选定各有限素数处的分解群。设 \(V_p=V|_{G_{\mathbb Q_p}}\)，并假定一个稳定整格的模 \(\varpi\) 约化在 \(G_{\mathbb Q_p}\) 上绝对不可约。这样整体剩余表示也是绝对不可约的，而原定理对剩余局部表示排除的形状都是可约的，因而也满足该定理的局部假设。
+当剩余表示在 \(p\) 处绝对不可约时，Emerton 的局部—整体相容定理可以辨认这个空间。\footnote{马修·埃默顿（Matthew James Emerton，1971 年生）研究了模曲线的完成上同调以及模形式的局部—整体相容性。}设 \(p\ge5\)，\(L/\mathbb Q_p\) 为有限扩张。设 \(V\) 是 \(G_{\mathbb Q}\) 的二维连续不可约 \(L\)-表示，仅在有限多个素数处分歧。再设 \(V\) 来自一个尖点 \(p\) 进模本征形式，权可以不是整数。这就是原文所称的 promodular 表示。选定各有限素数处的分解群。设 \(V_p=V|_{G_{\mathbb Q_p}}\)，并假定一个稳定整格的模 \(\varpi\) 约化在 \(G_{\mathbb Q_p}\) 上绝对不可约。这样整体剩余表示也是绝对不可约的，而原定理对剩余局部表示排除的形状都是可约的，因而也满足该定理的局部假设。
 
 \ProseParagraphBreak
 
@@ -43,7 +43,7 @@
 
 \ProseParagraphBreak
 
-要把式中的 \(B_{\mathrm{Em}}(V_p)\) 写成\cref{n3:thm:appe-padic-local}的记号，须换算两个函子。Emerton 在定义~3.3.15 中采用的函子 \(\mathrm{MF}\) 把 \(B_{\mathrm{Em}}(V_p)\) 送到 \(V_p\)。对同一 Banach 表示，Colmez--Dospinescu--Paškūnas 的函子 \(\mathbf V\) 在这一步还要张量 \(p\) 进分圆特征 \(\varepsilon\)。见 \cite[式~(3.2.2)、脚注~6、8]{Emerton2011LocalGlobal}及 \cite[第~3.1.3~节、脚注~12]{ColmezDospinescuPaskunas2014GL2}。在这里 \(V_p\) 绝对不可约：若有限扩张系数后有一条稳定直线，它与稳定整格的交是饱和的秩一子格，约化后会给出一条剩余不变直线。由 \cite[命题~3.3.24]{Emerton2011LocalGlobal}，\(B_{\mathrm{Em}}(V_p)\) 绝对不可约，而 \(\mathbf V(B_{\mathrm{Em}}(V_p))\) 为二维，故它是非普通表示，见 \cite[定理~1.9]{ColmezDospinescuPaskunas2014GL2}。因此
+要把式中的 \(B_{\mathrm{Em}}(V_p)\) 写成\cref{n3:thm:appe-padic-local}的记号，须换算两个函子。Emerton 在定义~3.3.15 中采用的函子 \(\mathrm{MF}\) 把 \(B_{\mathrm{Em}}(V_p)\) 送到 \(V_p\)。这两个函子的差别在于取对偶的方式。对同一个 Banach 表示 \(\Pi\)，相应的平展 \((\varphi,\Gamma)\)-模在 Fontaine 等价下给出 \(\mathrm{MF}(\Pi)\) 的普通对偶。Colmez--Dospinescu--Paškūnas 再取这个对偶表示的 Cartier 对偶，故有 \(\mathbf V(\Pi)\simeq\mathrm{MF}(\Pi)\otimes\varepsilon\)，其中 \(\varepsilon\) 为 \(p\) 进分圆特征。见 \cite[式~(3.2.2)、脚注~6、8]{Emerton2011LocalGlobal}及 \cite[第~3.1.3~节、脚注~12]{ColmezDospinescuPaskunas2014GL2}。在这里 \(V_p\) 绝对不可约：若有限扩张系数后有一条稳定直线，它与稳定整格的交是饱和的秩一子格，约化后会给出一条剩余不变直线。由 \cite[命题~3.3.24]{Emerton2011LocalGlobal}，\(B_{\mathrm{Em}}(V_p)\) 绝对不可约，而 \(\mathbf V(B_{\mathrm{Em}}(V_p))\) 为二维，故它是非普通表示，见 \cite[定理~1.9]{ColmezDospinescuPaskunas2014GL2}。因此
 \[
        B_{\mathrm{Em}}(V_p)\simeq \Pi(V_p\otimes\varepsilon).
 \]

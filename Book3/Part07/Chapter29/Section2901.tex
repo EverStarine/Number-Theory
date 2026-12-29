@@ -15,10 +15,10 @@
 
 先从有理数域的分圆扩张构造这座塔，再与任意底域 \(K\) 取合成。分圆多项式的不可约性见第一卷第~9.2.1~小节。通过在各阶单位根上的作用，把所有 \(p\) 幂次分圆域的并的 Galois 群认作 \(\mathbb Z_p^\times\)。当 \(p\) 为奇素数时，每个单位都唯一地分解为一个 \((p-1)\) 次单位根与一个主单位的乘积（第一卷第~10.4.1~小节的单位分解）。记有限因子为 \(\Delta\)，取其不动域 \(C_\infty\)。在 \(\mathbb Q(\zeta_{p^{n+1}})\) 中，\(\Delta\) 的不动域 \(C_n\) 次数为 \(p^n\)。当 \(p=2\) 时，取
 \[
-  \mathbb Z_2^\times=\{1,-1\}\times(1+4\mathbb Z_2),\qquad
+  \mathbb Z_2^\times=\{1,-1\}\times(1+4\mathbb Z_2),\quad
   C_n=\mathbb Q(\zeta_{2^{n+2}})^+ ,
 \]
-其中加号表示复共轭的不动域。此时 \(C_0=\mathbb Q\)，\(C_1=\mathbb Q(\sqrt2)\)，因为 \(\zeta_8+\zeta_8^{-1}=\sqrt2\)。在两种情形中，\(p\) 进对数都将主单位因子同构到 \(\mathbb Z_p\) 的一个非零开子群，因此这些有限层组成了 \(\mathbb Q\) 的\term[fenyuankuozhang]{分圆 \(\mathbb Z_p\) 扩张}[cyclotomic \(\mathbb Z_p\)-extension]。
+其中加号表示复共轭的不动域。此时 \(C_0=\mathbb Q\)，\(C_1=\mathbb Q(\sqrt2)\)，因为 \(\zeta_8+\zeta_8^{-1}=\sqrt2\)。令 \(C_\infty=\bigcup_n C_n\)。在两种情形中，\(p\) 进对数都将所取的主单位因子同构到 \(\mathbb Z_p\) 的一个非零开子群，因此这些有限层组成了 \(\mathbb Q\) 的\term[fenyuankuozhang]{分圆 \(\mathbb Z_p\) 扩张}[cyclotomic \(\mathbb Z_p\)-extension]。
 
 \ProseParagraphBreak
 
@@ -31,7 +31,7 @@
 
 \ProseParagraphBreak
 
-先看 \(C_n/\mathbb Q\) 的素数分解。对 \(\ell\ne p\)，分圆域在 \(\ell\) 处不分歧，算术 Frobenius 把单位根 \(\zeta\) 送到 \(\zeta^\ell\)。将单位 \(\ell\in\mathbb Z_p^\times\) 投影到主单位因子，写作 \(\gamma^a\)。若 \(a\ne0\)，令 \(t=v_p(a)\)。在阶 \(p^n\) 的商群中，\(\gamma^a\) 的阶等于 \(p^{\max(n-t,0)}\)，因为它的 \(d\) 次幂为一恰好等价于 \(p^n\mid da\)。这就是 \(\ell\) 在 \(C_n\) 中的剩余次数。扩张次数 \(p^n\) 除以剩余次数，得 \(\ell\) 上方的素理想个数为 \(p^{\min(n,t)}\)。若投影为一，各层均完全分裂。
+先看 \(C_n/\mathbb Q\) 的素数分解。对 \(\ell\ne p\)，分圆域在 \(\ell\) 处不分歧，算术 Frobenius 把单位根 \(\zeta\) 送到 \(\zeta^\ell\)。将单位 \(\ell\in\mathbb Z_p^\times\) 投影到主单位因子，写作 \(\gamma^a\)。若 \(a=0\)，则 \(\ell\) 就是有限因子中的单位根，这与 \(\ell\) 为正素数矛盾。令 \(t=v_p(a)\)。在阶 \(p^n\) 的商群中，\(\gamma^a\) 的阶等于 \(p^{\max(n-t,0)}\)，因为它的 \(d\) 次幂为一恰好等价于 \(p^n\mid da\)。这就是 \(\ell\) 在 \(C_n\) 中的剩余次数。扩张次数 \(p^n\) 除以剩余次数，得 \(\ell\) 上方的素理想个数为 \(p^{\min(n,t)}\)。可见 \(\ell\) 在 \(n\le t\) 的各层完全分裂，从第 \(t\) 层起，上方的素理想个数就不再增加。
 
 \begin{example}\label{n3:exm:cyclotomic-frobenius-layers}
  取 \(p=3\)。在 \(\mathbb Z_3^\times\) 中，主单位模三等于一。\(2\) 模三等于负一，所以它的主单位部分是 \(-2\)；\(19\) 已经模三等于一，主单位部分就是 \(19\)。对 \(u\in1+3\mathbb Z_3\)，有 \(v_3(\log u)=v_3(u-1)\)（\(u\ne1\)）。由于 \(v_3(\log4)=1\)，两者写成 \(4^a\) 时的指数赋值分别为 \(v_3(-3)-1=0\) 和 \(v_3(18)-1=1\)。因此 \(2\) 在每个有限层都保持为素理想。\(19\) 在次数三的一层完全分裂，在此后的每一层都恰有三个素理想，各自的剩余次数从一开始逐层乘三。
@@ -42,13 +42,13 @@
 
 写 \(A_n=\operatorname{Cl}(K_n)[p^\infty]\)，即普通理想类群中阶为 \(p\) 的幂的元素所成的子群，群运算用加法。对 \(L=K_r\supseteq F=K_n\)，范数 \(N_{L/F}\) 把 \(L\) 的素理想 \(\mathfrak P\) 送到 \(\mathfrak p^{f(\mathfrak P/\mathfrak p)}\)，其中 \(\mathfrak p=\mathfrak P\cap\mathcal O_F\)。向上延拓 \(j_{L/F}\) 则把 \(\mathfrak p\) 送到 \(\prod_{\mathfrak P\mid\mathfrak p}\mathfrak P^{e(\mathfrak P/\mathfrak p)}\)。二者都保持主理想，故诱导类群间的同态，也保持由 \(p\) 幂阶元素组成的子群。设 \(G=\operatorname{Gal}(L/F)\)，则
 \[
-     N_{L/F}j_{L/F}=[L:F],\qquad j_{L/F}N_{L/F}=\sum_{\sigma\in G}\sigma .
+     N_{L/F}j_{L/F}=[L:F],\quad j_{L/F}N_{L/F}=\sum_{\sigma\in G}\sigma .
 \]
 第一式来自 \(\sum_{\mathfrak P\mid\mathfrak p}ef=[L:F]\)。为证第二式，从一个 \(\mathfrak P\) 出发取全部共轭，它的每个共轭素理想恰出现 \(ef\) 次，这是分解群的阶。乘起来便得到先取范数再延拓的理想。特别地，在上层成为主理想的类，其阶整除扩张次数。
 
 \ProseParagraphBreak
 
-范数可逐层复合，且与 \(\Gamma\) 的作用可交换。我们可以同时记录所有序列 \((c_n)_{n\ge0}\)，其中 \(c_n\in A_n\) 且 \(N_{K_{n+1}/K_n}(c_{n+1})=c_n\)。这些序列逐项相加，构成逆极限 \(X=\varprojlim_n A_n\)。在类域论中也能看出为何向下取范数。设 \(H_F/F\) 是对应于普通类群的 \(p\) 幂阶子群的 Hilbert \(p\) 类域，即最大的交换 \(p\) 扩张，其中有限素位均不分歧，实位均完全分裂。则 \(LH_F/L\) 仍满足这些条件，因而包含在 \(H_L\) 中。对 \(\mathfrak P\mid\mathfrak p\)，在剩余域上取 \(\#(\mathcal O_L/\mathfrak P)\) 次幂，相当于取 \(\#(\mathcal O_F/\mathfrak p)\) 次幂 \(f(\mathfrak P/\mathfrak p)\) 次。所以在 Artin 同构下，将上层的自同构限制到 \(H_F\)，恰好对应理想范数（第一卷定理--定义~19.7.1 的 Hilbert 类域 Artin 同构）。
+范数可逐层复合，且与 \(\Gamma\) 的作用可交换。我们可以同时记录所有序列 \((c_n)_{n\ge0}\)，其中 \(c_n\in A_n\) 且 \(N_{K_{n+1}/K_n}(c_{n+1})=c_n\)。这些序列逐项相加，构成逆极限 \(X=\varprojlim_n A_n\)。在类域论中也能看出为何向下取范数。设 \(H_F/F\) 是对应于普通类群最大 \(p\) 群商的 Hilbert \(p\) 类域，即最大的交换 \(p\) 扩张，其中有限素位均不分歧，实位均完全分裂。普通类群的 \(p\) 主部分自然同构于这个商。由于无分歧扩张经基变换仍不分歧，且实位的完全分裂也保持，\(LH_F/L\) 仍满足这些条件，因而包含在 \(H_L\) 中。对 \(\mathfrak P\mid\mathfrak p\)，在剩余域上取 \(\#(\mathcal O_L/\mathfrak P)\) 次幂，相当于取 \(\#(\mathcal O_F/\mathfrak p)\) 次幂 \(f(\mathfrak P/\mathfrak p)\) 次。所以在 Artin 同构下，将上层的自同构限制到 \(H_F\)，恰好对应理想范数（第一卷定理--定义~19.7.1 的 Hilbert 类域 Artin 同构）。
 
 \begin{example}\label{n3:exm:cyclotomic-tower-trivial-class}
  在 \(\mathbb Q\) 的分圆 \(\mathbb Z_p\) 扩张中，所有 \(A_n\) 都为零。为验证这件事，先注意 \(p\) 在每个 \(p\) 幂次分圆域中完全分歧：\(\Phi_{p^r}(1+S)\) 是 Eisenstein 多项式，它的常数项为 \(p\)，模 \(p\) 的约化是 \(S^{\varphi(p^r)}\)。故 \(p\) 在子域 \(C_n\) 中也完全分歧，其余有限素数均不分歧。

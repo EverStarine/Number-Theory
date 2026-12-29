@@ -11,11 +11,11 @@
 \begin{proof}
  因 \(G_F^{\mathrm{ab}}\) 紧，连续特征的像也紧。再取 \(L\) 的赋值，得到离散群 \(\mathbb Z\) 的一个有限子群，只能是零，故像中的每个数都是单位。同样，\(\chi\) 已把紧群 \(\mathcal O_F^\times\) 送入 \(\mathcal O_L^\times\)，所以更换统一化元不影响命题中的条件。
 
- 反过来，每个 \(x\in F^\times\) 都唯一写成 \(\pi_F^n u\)，其中 \(u\) 是单位。若 \(\chi(\pi_F)\) 是单位，便有 \(\chi(F^\times)\subset\mathcal O_L^\times\)。模去 \(\mathcal O_L\) 的极大理想的任一次幂，所得特征都以有限群为值域，核是开且有限指数的子群。局部互反律把 \(F^\times\) 按这些开有限指数子群所取的完备化识别为 \(G_F^{\mathrm{ab}}\)，因而每个有限特征都能唯一延拓。各延拓在稠密的 \(\operatorname{Art}_F(F^\times)\) 上相容，故处处相容。取逆极限得到值在 \(\mathcal O_L^\times\) 中的连续特征，稠密性也保证其唯一。
+ 反过来，每个 \(x\in F^\times\) 都唯一写成 \(\pi_F^n u\)，其中 \(u\) 是单位。若 \(\chi(\pi_F)\) 是单位，便有 \(\chi(F^\times)\subset\mathcal O_L^\times\)。模去 \(\mathcal O_L\) 的极大理想的任一次幂，所得特征都以有限群为值域，核是开且有限指数的子群。局部互反律把 \(F^\times\) 按所有开有限指数子群所取的完备化识别为 \(G_F^{\mathrm{ab}}\)，因而每个有限特征都能唯一延拓。各延拓在稠密的 \(\operatorname{Art}_F(F^\times)\) 上相容，故处处相容。取逆极限得到值在 \(\mathcal O_L^\times\) 中的连续特征，稠密性也保证其唯一。
 \end{proof}
 
 \begin{example}\label{n3:exm:appe-rank-one}
- 在 \(F=L=\mathbb Q_p\) 上，特征 \(x\mapsto p^{v_p(x)}\) 在单位群上恒为一，因而是平滑特征。它在统一化元 \(p\) 上取值 \(p\)，所以不能延拓为绝对 Galois 群的连续特征。另一个特征 \(x\mapsto xp^{-v_p(x)}\) 总取单位值，既能按命题延拓，也保持 \(\mathbb Q_p\) 的绝对值。它在每个 \(1+p^n\mathbb Z_p\) 上等于恒等嵌入，故其核不是开子群。因而第二个特征定义的酉 Banach 表示没有非零平滑向量。
+ 在 \(F=L=\mathbb Q_p\) 上，特征 \(x\mapsto p^{v_p(x)}\) 在单位群上恒为一，因而是平滑特征。它在统一化元 \(p\) 上取值 \(p\)，所以不能延拓为绝对 Galois 群的连续特征。另一个特征 \(x\mapsto xp^{-v_p(x)}\) 总取单位值，因而可以按命题延拓。令这个特征按标量乘法作用在 \(\mathbb Q_p\) 上，每个群元素的作用都保持向量的绝对值。这个特征在每个 \(1+p^n\mathbb Z_p\)（\(n\ge1\)）上等于恒等嵌入，故其核不是开子群。因而第二个特征定义的酉 Banach 表示没有非零平滑向量。
 \end{example}
 
 现在设局部域的剩余特征为 \(p\)。在特征零代数闭系数上，经典的 \(\mathrm{GL}_n\) 局部 Langlands 对应将不可约平滑表示与 \(n\) 维 Frobenius 半单的 Weil--Deligne 参数相配。第二卷定理-定义~32.3.3 给出了 \(n=2\) 的情形，其中参数包括单值算子 \(N\)。若从 \(\ell\ne p\) 的连续 Galois 表示出发，可以用\secref{n3:sec:E06}的做法构造这个参数。反过来，若给定上一例那样的 Weil 群特征，要延拓到绝对 Galois 群，还得检查统一化元的取值。

@@ -12,18 +12,18 @@
 以下用加法书写非平凡的秩一赋值 \(v:K^\times\to\mathbb R\)，并令 \(v(0)=+\infty\)。其赋值环和极大理想分别记为 \(\mathcal O_K\) 与 \(\mathfrak m_K\)。在混合特征下，取 \(v(p)=1\)。
 
 \begin{definition}\label{n3:def:perfectoid-field}
- 设 \(K\) 是剩余特征为 \(p>0\) 的完备非 Archimedes 域。若值群在实数中非离散，而且
+ 设 \(K\) 是带非平凡秩一赋值的完备非 Archimedes 域，剩余特征为 \(p>0\)。若值群在实数中非离散，而且
  \[
        \Phi:\mathcal O_K/p\mathcal O_K\longrightarrow
-                      \mathcal O_K/p\mathcal O_K,\qquad \bar x\longmapsto\bar x^p
+                      \mathcal O_K/p\mathcal O_K,\quad \bar x\longmapsto\bar x^p
  \]
  是满射，就称 \(K\) 为\term[wanmeipeiyu]{完美胚域}[perfectoid field]。\cite[定义~3.1]{Scholze2012PerfectoidSpaces}
 \end{definition}
 
-例如 \(\mathbb Q_p\) 的整数环模 \(p\) 是 \(\mathbb F_p\)，其 Frobenius 为恒等映射，但 \(\mathbb Q_p\) 的值群是 \(\mathbb Z\)，所以它不满足定义。若 \(K\) 本身具有特征 \(p\)，则定义中的商环就是 \(\mathcal O_K\)。此时 Frobenius 为满射等价于 \(K\) 完美：给一个非整元素取根，只需先给其倒数取根再求逆。非平凡的完美域赋值也必非离散，因为一个正赋值元素的相容 \(p\) 次根依次具有原赋值的 \(1/p,1/p^2,\ldots\)。
+例如 \(\mathbb Q_p\) 的整数环模 \(p\) 是 \(\mathbb F_p\)，其 Frobenius 为恒等映射，但 \(\mathbb Q_p\) 的值群是 \(\mathbb Z\)，所以它不满足定义。若 \(K\) 本身具有特征 \(p\)，则定义中的商环就是 \(\mathcal O_K\)。此时 Frobenius 为满射等价于 \(K\) 完美：给一个非整元素取根，只需先给其倒数取根再求逆。特征 \(p\) 的完美域上的非平凡赋值也必非离散，因为一个正赋值元素的相容 \(p\) 次根依次具有原赋值的 \(1/p,1/p^2,\ldots\)。
 
 \begin{proposition}\label{n3:prop:perfectoid-value-group}
- 完美胚域的值群是 \(p\)-可除群，剩余域是完美域。
+ 剩余特征为 \(p\) 的完美胚域的值群是 \(p\)-可除群，剩余域是完美域。
 \end{proposition}
 \begin{proof}
  在特征 \(p\) 时直接取根即可。设 \(K\) 为混合特征。给定 \(x\) 满足 \(0<v(x)<1\)，取 \(y\in\mathcal O_K\) 使 \(y^p\equiv x\pmod p\)。误差的赋值大于 \(v(x)\)，故 \(p v(y)=v(x)\)。任一正的赋值 \(g\) 都可以写成若干个小于一的正赋值之和。事实上，由非离散性取群元素 \(0<h<\min(g,1)\)，以 \(h\) 除 \(g\)，余下的 \(g-\lfloor g/h\rfloor h\) 也是群中小于一的非负元素。连同负元一起，整个群都可被 \(p\) 整除。最后，\(\mathcal O_K/p\) 中的 \(p\) 次根等式再模 \(\mathfrak m_K\)，便给出剩余域中的 \(p\) 次根。\cite[引理~3.2]{Scholze2012PerfectoidSpaces}
@@ -34,20 +34,20 @@
 
 在 \(\overline{\mathbb Q}_p\) 中取相容的本原单位根 \(\zeta_{p^n}\)，其中 \(\zeta_{p^{n+1}}^p=\zeta_{p^n}\) 且 \(\zeta_1=1\)。置
 \[
-   K_n=\mathbb Q_p(\zeta_{p^n}),\qquad
-   \pi_n=\zeta_{p^n}-1,\qquad
+   K_n=\mathbb Q_p(\zeta_{p^n}),\quad
+   \pi_n=\zeta_{p^n}-1,\quad
    K_{\rm cyc}=\widehat{\bigcup_{n\ge1}K_n}.
 \]
-当 \(n\ge1\) 时，\(\pi_n\) 的多项式为
+当 \(n\ge1\) 时，\(\pi_n\) 是下列多项式的根
 \[
   f_n(Z)=\sum_{j=0}^{p-1}(1+Z)^{jp^{n-1}}.
 \]
 它的次数为 \(e_n=p^{n-1}(p-1)\)，常数项为 \(p\)。在 \(\mathbb F_p[Z]\) 中，等式
 \(f_n(Z)((1+Z)^{p^{n-1}}-1)=(1+Z)^{p^n}-1\)
-变为 \(\bar f_n(Z)Z^{p^{n-1}}=Z^{p^n}\)。所以 \(f_n\) 满足 Eisenstein 判别法。由第一卷定理~11.2.4，\(\pi_n\) 是全分歧扩张 \(K_n/\mathbb Q_p\) 的统一化元，且 \(v(\pi_n)=1/e_n\)。由第一卷命题~11.2.5，\(\mathcal O_{K_n}=\mathbb Z_p[\pi_n]\)。在本例中，非零的各项 \(a_i\pi_n^i\)（\(0\le i<e_n\)）的赋值模 \(\mathbb Z\) 两两不同。因此和的赋值等于其中最小的一项，一个线性组合为整元素当且仅当所有系数 \(a_i\) 都在 \(\mathbb Z_p\) 中。
+变为 \(\bar f_n(Z)Z^{p^{n-1}}=Z^{p^n}\)。所以 \(f_n\) 满足 Eisenstein 判别法。由第一卷定理~11.2.4，\(\pi_n\) 是全分歧扩张 \(K_n/\mathbb Q_p\) 的统一化元，且 \(v(\pi_n)=1/e_n\)。由第一卷命题~11.2.5，\(\mathcal O_{K_n}=\mathbb Z_p[\pi_n]\)。在本例中，若 \(a_i\in\mathbb Q_p\)，则非零的各项 \(a_i\pi_n^i\)（\(0\le i<e_n\)）的赋值模 \(\mathbb Z\) 两两不同。因此和的赋值等于其中最小的一项，一个线性组合为整元素当且仅当所有系数 \(a_i\) 都在 \(\mathbb Z_p\) 中。
 
 \begin{proposition}\label{n3:prop:cyclotomic-perfectoid}
- \(K_{\rm cyc}\) 是完美胚域。其剩余域为 \(\mathbb F_p\)，值群为 \((p-1)^{-1}\mathbb Z[1/p]\)。
+ 完备分圆塔 \(K_{\rm cyc}=\widehat{\mathbb Q_p(\mu_{p^\infty})}\) 在 \(v(p)=1\) 的规范下是完美胚域。其剩余域为 \(\mathbb F_p\)，值群为 \((p-1)^{-1}\mathbb Z[1/p]\)。
 \end{proposition}
 \begin{proof}
  有限层 \(K_n\) 全分歧，故其剩余域为 \(\mathbb F_p\)，值群为 \(e_n^{-1}\mathbb Z\)。完备化中每个非零元素 \(x\) 都可由有限层的元素 \(a\) 逼近到 \(v(x-a)>v(x)\)，从而 \(v(x)=v(a)\)；对整元素还可逼近到有相同的剩余类。因此取并再完备化，剩余域仍为 \(\mathbb F_p\)，值群为所述的并，且非离散。
@@ -66,16 +66,16 @@
 在这个环里，加法和乘法都按分量计算。删去第一项给出 Frobenius 的逆，故 \(B\) 是完美的特征 \(p\) 环。由 \(\Phi\) 的满射性，给定一个位置的分量，前面的分量由取幂确定，后面的则可逐次取根。为读出这一列的赋值，取 \(x_n\) 在 \(\mathcal O_K\) 中的任意提升 \(\widetilde x_n\)，令
 \begin{equation}\label{n3:eq:perfectoid-sharp-lift}
  x^{(j)}\coloneqq\lim_{m\to\infty}\widetilde x_{j+m}^{\,p^m},
-       \qquad x^\sharp\coloneqq x^{(0)}.
+       \quad x^\sharp\coloneqq x^{(0)}.
 \end{equation}
-\secref{n3:sec:2501}对 \(\mathbb C_p\) 做过这项构造。一般情形仍只用到完备性：若 \(a-b\in p^s\mathcal O_K\) 且 \(s\ge1\)，展开 \(a^p-b^p\) 得到 \(p^{s+1}\mathcal O_K\) 中的元素。因而极限中的相邻两项模 \(p^{m+1}\) 相同，更换第 \(m\) 项所用的提升也只改变 \(p^{m+1}\) 的倍数。取极限后有
+\secref{n3:sec:2501}对 \(\mathbb C_p\) 做过这项构造。一般情形仍只用到完备性：若 \(a,b\in\mathcal O_K\)，\(s\) 为正整数且 \(a-b\in p^s\mathcal O_K\)，展开 \(a^p-b^p\) 得到 \(p^{s+1}\mathcal O_K\) 中的元素。因而极限中的相邻两项模 \(p^{m+1}\) 相同，更换第 \(m\) 项所用的提升也只改变 \(p^{m+1}\) 的倍数。取极限后有
 \[
-          (x^{(j+1)})^p=x^{(j)},\qquad x^{(j)}\bmod p=x_j .
+          (x^{(j+1)})^p=x^{(j)},\quad x^{(j)}\bmod p=x_j .
 \]
 反过来，把 \(K\) 中满足这些精确幂次等式的整元素列逐项模 \(p\)，按式~\eqref{n3:eq:perfectoid-sharp-lift}即可恢复原列。两种描述之间的对应保持乘法。
 
 \begin{theoremdefinition}\label{n3:prop:perfectoid-tilt-field}
- \(B\) 是一个完备赋值环。它的分式域称为 \(K\) 的\term[qingxieyu]{倾斜域}[tilt]，记为 \(K^\flat\)。在 \(B\) 上赋值为 \(v^\flat(x)=v(x^\sharp)\)。按此赋值，\(K^\flat\) 和 \(K\) 具有相同的值群与剩余域，\(K^\flat\) 是特征 \(p\) 的完美胚域。
+ 设 \(K\) 是混合特征 \((0,p)\) 的完美胚域。则沿 Frobenius 取的逆极限 \(B=\varprojlim_\Phi\mathcal O_K/p\) 是一个完备赋值环。它的分式域称为 \(K\) 的\term[qingxieyu]{倾斜域}[tilt]，记为 \(K^\flat\)。以 \(x^\sharp\) 表示 \(x\in B\) 所对应的精确根列的首项，取 \(v^\flat(x)=v(x^\sharp)\)。按此赋值，\(K^\flat\) 和 \(K\) 具有相同的值群与剩余域，\(K^\flat\) 是特征 \(p\) 的完美胚域。
 \end{theoremdefinition}
 \begin{proof}
  精确根列的首项为零时，其余各项也只能为零。由逐项乘法知 \(B\) 是整环且 \(v^\flat\) 对乘积可加。对和，\(\widetilde x_j+\widetilde y_j\) 是分量之和的一个提升；用精确代表 \(x^{(j)},y^{(j)}\) 代入便得
@@ -104,7 +104,7 @@
  给形式变量 \(U\) 赋值 \(p/(p-1)\)，以通常的嵌入 \(U^{1/p^n}=(U^{1/p^{n+1}})^p\) 组成 Laurent 级数域的并。存在等距同构
  \[
   \widehat{\bigcup_{n\ge0}\mathbb F_p((U^{1/p^n}))}
-           \ \xrightarrow{\ \sim\ }\ K_{\rm cyc}^\flat,\qquad U\longmapsto t .
+           \ \xrightarrow{\ \sim\ }\ K_{\rm cyc}^\flat,\quad U\longmapsto t .
  \]
  事实上，在有限和 \(\sum_i b_i t^{i/p^n}\) 中，非零项的赋值两两不同，其和的赋值等于其中最小者。这既给出各个多项式环的等距嵌入，也给出分式域及其完备化的嵌入。
 
@@ -127,7 +127,7 @@
  回到完备分圆塔 \(K\)，记 \(S=\mathcal O_{K^\flat}\)，仍取 \(t=\varepsilon-1\)。固定这一非倾斜化和相容的单位根后，怎样由 \(S\) 写出 \(\mathcal O_K\)？在 Witt 向量环 \(A_{\inf}=W(S)\) 中，以 \([x]\) 记 \(x\) 的 Teichmüller 提升。Fontaine 同态及本例所需的元素分别是
  \[
    \theta\Bigl(\sum_{n\ge0}p^n[x_n]\Bigr)=\sum_{n\ge0}p^n x_n^\sharp,
-   \qquad \xi=\sum_{j=0}^{p-1}[\varepsilon^{1/p}]^j .
+   \quad \xi=\sum_{j=0}^{p-1}[\varepsilon^{1/p}]^j .
  \]
  取完备环 \(\mathcal O_K\)，按\secref{n3:sec:2501}的 Witt 多项式计算可知 \(\theta\) 是环同态。本例的 \(\xi\) 用相容单位根表示，见\cite[例~3.16，第~252--253~页]{BhattMorrowScholze2018IntegralHodge}。顺着同一根列构造的分圆周期在\subsecref{n3:subsec:2502:01}定义为 \(\log[\varepsilon]\)，本节使用的 \(t=\varepsilon-1\) 则属于倾斜域。根列左移一次后，\((\varepsilon^{1/p})^\sharp=\zeta_p\)。故 \(\theta(\xi)=1+\zeta_p+\cdots+\zeta_p^{p-1}=0\)。
 
@@ -142,4 +142,4 @@
  设 \(K\) 为完美胚域。每个有限扩张 \(L/K\) 在延拓的赋值下仍是完美胚域。函子 \(L\mapsto L^\flat\) 给出 \(K\) 与 \(K^\flat\) 的有限扩张范畴之间的等价，且 \([L:K]=[L^\flat:K^\flat]\)。其中态射取相应基域上的嵌入。\cite[定理~3.7]{Scholze2012PerfectoidSpaces}
 \end{theorem}
 
-这里态射的方向可在根列上看出：一个 \(K\)-嵌入逐项作用，便给出一个 \(K^\flat\)-嵌入；取幂与极限都与之交换。定理保证这种做法在每一对有限扩张的嵌入集上给出双射，而且每个 \(K^\flat\) 的有限扩张都来自某个 \(L\)。两侧的域都是完美域，故有限扩张均可分。对 \(L/K\)，自同构数等于次数恰是 Galois 的判据；嵌入集、复合与次数都被保存，因此 Galois 扩张相互对应，群也同构。在相容地选定可分闭包后，对有限 Galois 子扩张的群取逆极限，就得到绝对 Galois 群的拓扑同构；改变闭包的识别只影响内共轭。前例中两个不同的非倾斜化于是可以有同构的绝对 Galois 群。若把域换成带变量的函数代数，还须比较它的有限平展代数，这将是\hyperref[n3:sec:3502]{下一节}的问题。
+这里态射的方向可在根列上看出：一个 \(K\)-嵌入逐项作用，便给出一个 \(K^\flat\)-嵌入；取幂与极限都与之交换。定理保证这种做法在每一对有限扩张的嵌入集上给出双射，而且每个 \(K^\flat\) 的有限扩张都来自某个 \(L\)。两侧的域都是完美域，故有限扩张均可分。对 \(L/K\)，自同构数等于次数恰是 Galois 的判据；嵌入集、复合与次数都被保存，因此 Galois 扩张相互对应，群也同构。在相容地选定可分闭包后，对有限 Galois 子扩张的群取逆极限，就得到绝对 Galois 群的拓扑同构；改变闭包的识别只影响内共轭。\cref{n3:exm:perfectoid-distinct-untilts}中的两个不同的非倾斜化于是可以有同构的绝对 Galois 群。若把域换成带变量的函数代数，还须比较它的有限平展代数，这将是\hyperref[n3:sec:3502]{下一节}的问题。

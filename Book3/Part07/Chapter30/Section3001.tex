@@ -30,7 +30,7 @@
 分布关系保证右端与层数无关。由非 Archimedes 三角不等式，右端的绝对值至多为 \(\|\mu\|\cdot\|f\|_\infty\)，其中 \(\|f\|_\infty=\sup_x\lvert f(x)\rvert_p\)。
 
 \begin{proposition}\label{n3:prop:measure-functional}
- 对 \(\mathbb Z_p\) 上的每个 \(K\) 值测度，积分都唯一地延拓为连续函数空间 \(C(\mathbb Z_p,K)\) 上的连续 \(K\) 线性泛函。这个对应是一一对应，泛函的算子范数等于 \(\|\mu\|\)。
+ 设 \(K\) 为 \(\mathbb Q_p\) 的有限扩张。对 \(\mathbb Z_p\) 上的每个 \(K\) 值测度 \(\mu\)，积分都唯一地延拓为连续函数空间 \(C(\mathbb Z_p,K)\) 上的连续 \(K\) 线性泛函。这个对应是一一对应，泛函的算子范数等于 \(\|\mu\|\)。
 \end{proposition}
 \begin{proof}
  连续函数 \(f\) 在紧集 \(\mathbb Z_p\) 上一致连续。在每个球 \(a+p^r\mathbb Z_p\) 中任选一点 \(t_a\)，用常值 \(f(t_a)\) 近似 \(f\) 在这个球上的值。所有球上误差的上确界随 \(r\) 增大而趋于零。由积分估计，这些常值近似的积分在 \(K\) 中构成 Cauchy 列，极限与所选点无关。由此得到所求延拓，并且范数至多为 \(\|\mu\|\)。每个非空球的示性函数的范数是一，把它代入泛函便得到该球的权，对所有球取上确界即得反向不等式。
@@ -46,9 +46,9 @@
 要从一列数重建一个测度，可以先找一组便于计算的连续函数。令 \(b_0(x)=1\)，对 \(j\ge1\) 令 \(b_j(x)=\binom xj=x(x-1)\cdots(x-j+1)/j!\)。这个多项式在非负整数上取整数值，因而由连续性和非负整数在 \(\mathbb Z_p\) 中的稠密性，它在整个 \(\mathbb Z_p\) 上都取 \(p\) 进整数值。
 
 \begin{theoremdefinition}[Mahler]\label{n3:thm:mahler-expansion}
- 设 \(f\in C(\mathbb Z_p,K)\)，令 \(\Delta f(x)=f(x+1)-f(x)\)。则
+ 设 \(K\) 为 \(\mathbb Q_p\) 的有限扩张，\(f\in C(\mathbb Z_p,K)\)，令 \(\Delta f(x)=f(x+1)-f(x)\)。则
  \[
-    f(x)=\sum_{j\ge0}a_j\binom xj,\qquad
+    f(x)=\sum_{j\ge0}a_j\binom xj,\quad
     a_j=(\Delta^j f)(0)
         =\sum_{i=0}^j(-1)^{j-i}\binom ji f(i).
  \]
@@ -91,7 +91,7 @@
 若权在 \(\mathcal O\) 中，将第 \(r\) 层的权写作群环元素 \(\sum_a\mu_r(a)[a]\)。商群映射作用在群环上时对落到同一粗剩余类的系数求和，这恰是分布关系。群环中的乘法又恰好是上式的卷积。于是整值测度环同构于 \(\varprojlim_r\mathcal O[\mathbb Z/p^r\mathbb Z]\)，也就是\secref{n3:sec:2902}中的单变量完备群代数。由那里证明的幂级数坐标，群元素 \([1]\) 对应 \(1+T\)。
 
 \begin{proposition}\label{n3:prop:amice-convolution}
- Amice 变换把测度卷积变成幂级数乘法。在整值测度环上，它给出到 \(\mathcal O[\![T]\!]\) 的环同构，且把 \(\delta_b\) 送到 \((1+T)^b\)。
+ 设 \(K\) 为 \(\mathbb Q_p\) 的有限扩张，整数环为 \(\mathcal O\)。对加法群 \(\mathbb Z_p\) 上的 \(K\) 值测度，Amice 变换把卷积变成幂级数乘法。在整值测度环上，它给出到 \(\mathcal O[\![T]\!]\) 的环同构，且把 \(\delta_b\) 送到 \((1+T)^b\)。
 \end{proposition}
 \begin{proof}
  对两个变量的局部常值函数，可以分别用 \(\mu,\eta\) 在相应的剩余类上作有限和。和的绝对值至多为函数的上确界范数乘以 \(\|\mu\|\cdot\|\eta\|\)。利用方形小球上的一致逼近，这个求和办法对连续函数也有唯一定义。对 \(f(x+y)\)，根据卷积的剩余类公式，如此计算正好得到 \(\int f\,\mathrm{d}(\mu*\eta)\)。在恒等式
@@ -117,4 +117,4 @@
 
 \ProseParagraphBreak
 
-对每个连续函数分别取积分的极限，与按测度的范数取极限，结果可能不同。点 \(p^r\) 趋于零，因而 \(\int f\,\mathrm{d}\delta_{p^r}\to f(0)\) 对每个连续 \(f\) 成立。但对球 \(p^{r+1}\mathbb Z_p\) 的示性函数，两点质量的取值相差一，所以 \(\|\delta_{p^r}-\delta_0\|=1\)。在幂级数坐标中，相应的差是 \((1+T)^{p^r}-1\)。任意固定正次数的系数都趋于零，最高次项的系数却始终为一。逐个固定次数取极限，自然看不到整个系数组的上确界。
+即使测度列在每个连续函数上的积分都收敛，测度列本身也未必按范数收敛。点 \(p^r\) 趋于零，因而 \(\int f\,\mathrm{d}\delta_{p^r}\to f(0)\) 对每个连续 \(f\) 成立。但对球 \(p^{r+1}\mathbb Z_p\) 的示性函数，两点质量的取值相差一，所以 \(\|\delta_{p^r}-\delta_0\|=1\)。在幂级数坐标中，相应的差是 \((1+T)^{p^r}-1\)。任意固定正次数的系数都趋于零，最高次项的系数却始终为一。逐个固定次数取极限，自然看不到整个系数组的上确界。

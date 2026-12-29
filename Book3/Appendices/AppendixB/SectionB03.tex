@@ -4,14 +4,14 @@
 \section{典范高度}
 \label{n3:sec:B03}
 
-\hyperref[n3:sec:B02]{上一节}用一次迭代的高度估计排除了高度过大的起点。现在沿整条轨道计算高度，把第 \(n\) 步所得的高度除以 \(d^n\)。这么做是因为每迭代一步，普通高度约乘以 \(d\)，误差则始终有一个共同的上界。仍设 \(f\) 是数域 \(K\) 上次数 \(d\ge2\) 的射影空间自态射。由\cref{n3:thm:0104-morphism-height}，可取常数 \(C\ge0\)，使
+\hyperref[n3:sec:B02]{上一节}用一次迭代的高度估计排除了高度过大的起点。现在沿整条轨道计算高度，把第 \(n\) 步所得的高度除以 \(d^n\)。这么做是因为每迭代一步，绝对对数高度约乘以 \(d\)，误差则始终有一个共同的上界。仍设 \(f\) 是数域 \(K\) 上次数 \(d\ge2\) 的射影空间自态射。由\cref{n3:thm:0104-morphism-height}，可取常数 \(C\ge0\)，使
 \[
     |h(f(Q))-d\,h(Q)|\le C
-    \qquad(Q\in\mathbb P^N(\overline K)).
+    \quad(Q\in\mathbb P^N(\overline K)).
 \]
 对给定的 \(P\)，令 \(a_j=d^{-j}h(f^j(P))\)。把 \(Q=f^j(P)\) 代入上式并除以 \(d^{j+1}\)，得到 \(|a_{j+1}-a_j|\le C/d^{j+1}\)。因此对 \(m>n\)，把这些差从 \(j=n\) 加到 \(m-1\)，可得 \(|a_m-a_n|\le C/((d-1)d^n)\)。右端随 \(n\) 趋于零，故 \(a_j\) 收敛。再令 \(m\to\infty\)，就得到典范高度及其截断误差
 \begin{equation}\label{n3:eq:appb:height-tail}
-  \widehat h_f(P)=\lim_{j\to\infty}a_j,\qquad
+  \widehat h_f(P)=\lim_{j\to\infty}a_j,\quad
   \left|\widehat h_f(P)-\frac{h(f^n(P))}{d^n}\right|
        \le \frac{C}{(d-1)d^n}\qquad(n\ge0).
 \end{equation}
@@ -19,7 +19,7 @@
 
 \ProseParagraphBreak
 
-若 \(P\) 是预周期点，则 \(h(f^j(P))\) 只取有限多个值，除以 \(d^j\) 后便趋于零。反过来，若 \(\widehat h_f(P)=0\)，由函数方程，轨道上各点的典范高度也都是零。在每个 \(f^j(P)\) 处应用式~\eqref{n3:eq:appb:height-tail} 中 \(n=0\) 的估计，得到 \(h(f^j(P))\le C/(d-1)\)。为应用\cref{n3:thm:northcott}，还要限制各点的次数。取包含 \(K\) 和 \(P\) 的齐次坐标比的数域 \(L\)。由于 \(f\) 在 \(K\) 上定义，整条轨道都在 \(\mathbb P^N(L)\) 中，各点的绝对次数至多为 \([L:\mathbb Q]\)。次数和高度都有界，故轨道有限。这就得到了\cref{n3:cor:0104-canonical-height}的零点判别。对固定的 \(f\)，所有预周期点的普通高度都不超过 \(C/(d-1)\)，所以绝对次数至多为 \(D\) 的预周期点也只有有限多个。
+若 \(P\) 是预周期点，则 \(h(f^j(P))\) 只取有限多个值，除以 \(d^j\) 后便趋于零。反过来，若 \(\widehat h_f(P)=0\)，由函数方程，轨道上各点的典范高度也都是零。在每个 \(f^j(P)\) 处应用式~\eqref{n3:eq:appb:height-tail} 中 \(n=0\) 的估计，得到 \(h(f^j(P))\le C/(d-1)\)。为应用\cref{n3:thm:northcott}，还要限制各点的次数。取包含 \(K\) 和 \(P\) 的齐次坐标比的数域 \(L\)。由于 \(f\) 在 \(K\) 上定义，整条轨道都在 \(\mathbb P^N(L)\) 中，各点的绝对次数至多为 \([L:\mathbb Q]\)。次数和高度都有界，故轨道有限。这就得到了\cref{n3:cor:0104-canonical-height}的零点判别。对固定的 \(f\)，所有预周期点的绝对对数高度 \(h\)都不超过 \(C/(d-1)\)，所以绝对次数至多为 \(D\) 的预周期点也只有有限多个。
 
 \pagebreak[3]
 \begin{example}\label{n3:exm:appb:height-fields}

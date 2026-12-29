@@ -5,8 +5,8 @@
 | 卷次 | 书名 | TeX 入口 | 最新 PDF | 编 | 章 | 正文节 | 附录 |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
 | 第一卷 | 代数数论与局部—整体方法 | [Book1.tex](Book1/Book1.tex) | [Book1.pdf](Book1.pdf) | 6 | 26 | 129 | A–C |
-| 第二卷 | 解析数论与自守形式 | [Book2.tex](Book2/Book2.tex) | [Book2.pdf](Book2.pdf) | 7 | 34 | 155 | A–D |
-| 第三卷 | 丢番图几何与现代算术 | [Book3.tex](Book3/Book3.tex) | [Book3.pdf](Book3.pdf) | 8 | 36 | 167 | A–E |
+| 第二卷 | 解析数论与自守形式 | [Book2.tex](Book2/Book2.tex) | [Book2.pdf](Book2.pdf) | 7 | 34 | 155 | A–E |
+| 第三卷 | 丢番图几何与现代算术 | [Book3.tex](Book3/Book3.tex) | [Book3.pdf](Book3.pdf) | 8 | 36 | 167 | A–F |
 
 ## 目录
 

@@ -4,7 +4,7 @@
 \section{形变的切空间与障碍}
 \label{n3:sec:2602}
 
-给剩余表示的每个矩阵加上一个平方为零的改变量，群乘法对这些改变量只提出线性条件。若一个表示已经提升到某个有限系数环，再往上一层时，则要消去所选矩阵代表在相乘时产生的误差。我们先求出双数环上的全部改变量，再说明怎样从乘法误差判断一个给定的提升能否继续。
+在双数环 \(k[\varepsilon]/(\varepsilon^2)\) 上提升剩余表示时，每个矩阵的改变量都含有同一个因子 \(\varepsilon\)。所以任意两个改变量的乘积都为零，展开群乘法只留下改变量的一次项。若一个表示已经提升到某个有限系数环，再往上一层时，则要消去所选矩阵代表在相乘时产生的误差。我们先求出双数环上的全部改变量，再说明怎样从乘法误差判断一个给定的提升能否继续。
 
 \subsection{一阶形变}
 \label{n3:subsec:2602:01}
@@ -12,7 +12,7 @@
 仍取 \secref{n3:sec:2601} 中的 \(G,\mathcal O,k,\bar\rho\)。令 \(G\) 通过 \(gX=\bar\rho(g)X\bar\rho(g)^{-1}\) 作用在 \(M_2(k)\) 上，所得 \(G\)-模称为\term[bansuibiaoshi]{伴随表示}[adjoint representation]，记为 \(\operatorname{ad}\bar\rho\)。其迹零子空间记为 \(M=\operatorname{ad}^0\bar\rho\)。\symidx{\(\operatorname{ad}^0\bar\rho\)：剩余表示的迹零伴随表示}以下群上同调均使用连续上链；例如一次余圈是连续映射 \(c:G\to M\)，满足 \(c(gh)=c(g)+gc(h)\)，一次余边界则形如 \(g\mapsto gX-X\)。记相应的空间为 \(Z^1(G,M)\)、\(B^1(G,M)\)，二者的商为 \(H^1(G,M)\)。
 
 \begin{proposition}\label{n3:prop:deform-first-order}
- 设 \(p\ne2\)，\(\psi\) 是 \(\det\bar\rho\) 的一个 \(\mathcal O^\times\)-值提升。取双数环 \(k[\varepsilon]/(\varepsilon^2)\) 作系数，固定行列式 \(\psi\) 的框架形变由 \(Z^1(G,M)\) 参数化，严格等价类由 \(H^1(G,M)\) 参数化。允许行列式变化时，把两处的 \(M\) 换为 \(\operatorname{ad}\bar\rho\)。
+ 设 \(p\ne2\)，\(\bar\rho:G\to\operatorname{GL}_2(k)\) 是连续表示，\(M=\operatorname{ad}^0\bar\rho\)，\(\psi\) 是 \(\det\bar\rho\) 的一个连续 \(\mathcal O^\times\)-值提升。取双数环 \(k[\varepsilon]/(\varepsilon^2)\) 作系数，固定行列式 \(\psi\) 的框架形变由 \(Z^1(G,M)\) 参数化，严格等价类由 \(H^1(G,M)\) 参数化。允许行列式变化时，把两处的 \(M\) 换为 \(\operatorname{ad}\bar\rho\)。
 \end{proposition}
 \begin{proof}
  双数环含有 \(k\)，每个提升都有唯一写法
@@ -38,7 +38,7 @@
 设 \(A'\twoheadrightarrow A\) 是 Artin 系数环之间的满射，其核 \(I\) 被 \(\mathfrak m_{A'}\) 消去。于是 \(I\) 是 \(k\)-空间且 \(I^2=0\)。当 \(\dim_k I=1\) 时称为\term[xiaokuozhang]{小扩张}[small extension]；下面的计算对任意上述 \(I\) 同时成立。给定一个实际的提升 \(\rho_A\)，选一组提升矩阵 \(s(g)\in\operatorname{GL}_2(A')\)，使 \(s(1)=1\)。可以让选择只依赖于 \(\rho_A(g)\)，从而随 \(g\) 连续。若 \(\det\rho_A=\psi_A\)，还可安排 \(\det s(g)=\psi_{A'}(g)\)：将 \(s(g)\) 的第一行乘以 \(\psi_{A'}(g)/\det s(g)\in1+I\) 即可。初次选择只用 \(\rho_A(g)\)，修正再用连续特征 \(\psi_{A'}(g)\)，故所得 \(s\) 仍连续。
 
 \begin{theoremdefinition}\label{n3:prop:deform-obstruction-class}
- 设 \(\rho_A\) 的行列式已固定为 \(\psi_A\)。存在一个与上述选取无关的\term[xingbianzhangailei]{形变障碍类}[deformation obstruction class]
+ 设 \(A'\twoheadrightarrow A\) 是 Artin 局部系数环之间的满射，核 \(I\) 满足 \(\mathfrak m_{A'}I=0\)。设 \(\rho_A\) 是 \(\bar\rho\) 的提升，行列式为 \(\psi_A\)，令 \(M=\operatorname{ad}^0\bar\rho\)。存在一个与提升矩阵的选择无关的\term[xingbianzhangailei]{形变障碍类}[deformation obstruction class]
  \[
        o(\rho_A,A')\in H^2(G,M\otimes_k I),
  \]
@@ -65,7 +65,7 @@
 \subsection{提升之间的差}
 \label{n3:subsec:2602:03}
 
-一旦有了一个固定行列式的提升 \(\rho'_0:G\to\operatorname{GL}_2(A')\)，还可以问有多少别的提升。仍要求它们约化为同一个 \(\rho_A\)，任何另一个提升都唯一写作 \(\rho'(g)=(1+c(g))\rho'_0(g)\)。从群乘法及行列式逐项比较，得 \(c\in Z^1(G,M\otimes I)\)。反过来，每个这样的 \(c\) 都可代入这个公式。若给提升与 \(\rho_A\) 的约化之间指定了认同，就只允许用在 \(A\) 上成为单位矩阵的 \(1+X\) 换基。此时两次提升的差按 \(X-gX\) 改变。于是加一个余圈给出一个新提升，而新类只由余圈的上同调类决定。这些带认同的提升类在 \(H^1(G,M\otimes I)\) 的加法作用下构成主齐性空间，即任意两个类之间有唯一的平移元。单个提升的这种自同构满足 \(gX=X\)；如果还要求换基矩阵的行列式为一，就须再要求 \(\operatorname{tr}X=0\)。
+一旦有了一个固定行列式的提升 \(\rho'_0:G\to\operatorname{GL}_2(A')\)，还可以问有多少别的提升。仍要求它们约化为同一个 \(\rho_A\)，任何另一个提升都唯一写作 \(\rho'(g)=(1+c(g))\rho'_0(g)\)。从群乘法及行列式逐项比较，得 \(c\in Z^1(G,M\otimes I)\)。反过来，每个这样的 \(c\) 都可代入这个公式。若已指定提升模 \(I\) 后与 \(\rho_A\) 的认同，就只允许用在 \(A\) 上成为单位矩阵的 \(1+X\) 换基。此时两次提升的差按 \(X-gX\) 改变。于是加一个余圈给出一个新提升，而新类只由余圈的上同调类决定。这些带认同的提升类在 \(H^1(G,M\otimes I)\) 的加法作用下构成主齐性空间，即任意两个类之间有唯一的平移元。单个提升的这种自同构满足 \(gX=X\)；如果还要求换基矩阵的行列式为一，就须再要求 \(\operatorname{tr}X=0\)。
 
 \ProseParagraphBreak
 
@@ -84,7 +84,7 @@
      =H^1(G_v/I_v,M)
      \simeq M/(\operatorname{Frob}_v-1)M .
 \]
-等式中第一群经膨胀看作局部上同调的子群，Frobenius 取算术规范。为验证最后的同构，将余圈在 Frobenius 处的值记为 \(a\)，其在正整数次幂处的值依次为 \(\sum_{j=0}^{n-1}\operatorname{Frob}_v^j a\)。若 Frobenius 在 \(M\) 上的作用阶为 \(r\)，这个和在 \(n=pr\) 时为零，因而公式经过一个有限循环商，定义连续余圈。余边界给出的 \(a\) 正是 \((\operatorname{Frob}_v-1)M\)。特别地，\(\dim L_v^{\mathrm{ur}}=\dim M^{G_v}\)。
+等式中 \(H^1(G_v/I_v,M)\) 经膨胀看作局部上同调的子群，Frobenius 取算术规范。为验证最后的同构，将余圈在 Frobenius 处的值记为 \(a\)，其在正整数次幂处的值依次为 \(\sum_{j=0}^{n-1}\operatorname{Frob}_v^j a\)。若 Frobenius 在 \(M\) 上的作用阶为 \(r\)，这个和在 \(n=pr\) 时为零，因而公式经过一个有限循环商，定义连续余圈。余边界给出的 \(a\) 正是 \((\operatorname{Frob}_v-1)M\)。特别地，\(\dim L_v^{\mathrm{ur}}=\dim M^{G_v}\)。
 
 \ProseParagraphBreak
 

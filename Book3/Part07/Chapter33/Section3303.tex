@@ -24,7 +24,7 @@
 \begin{example}\label{n3:exm:deligne-elliptic-real-period}
  设 \(M=H^1(E)\)，\(E/\mathbb Q\) 为椭圆曲线。选 \(H_1(E(\mathbb C),\mathbb Q)\) 中的共轭本征基 \(\gamma_+,\gamma_-\)，并取 de Rham 基 \(\omega_E,\eta\)，其中 \(\omega_E\) 是最小不变微分。以闭路为行、微分为列，积分矩阵及其逆为
  \[
- P=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ P=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad
  P^{-1}=\frac1{\det P}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
  \]
  \(P\) 表示从 de Rham 到 Betti 的积分比较。反向比较再对 \(F^1=\mathbb Q\omega_E\) 取商，留下 \(P^{-1}\) 的第二行。由负 Betti 基出发时取第二列，故 \(c^-(M)\sim_{\mathbb Q}a/\det P\)。又因杯积识别 \(\bigwedge^2 H^1(E)=H^2(E)\simeq\mathbb Q(-1)\)，这两个比较映射在行列式线上仍相容。积分方向在 \(\mathbb Q(-1)\) 上的因子为 \(2\pi i\)，所以 \(\det P\sim_{\mathbb Q}2\pi i\)。
@@ -56,7 +56,7 @@
 
 \ProseParagraphBreak
 
-要把这个类写成实坐标，只需对代表元 \(z\) 取 \(\operatorname{Re}(z/(2\pi i)^{m-1})\)。其核恰为 \(\mathbb R(m)\)，换一个代表元便不改变结果。若取共轭嵌入，坐标乘以 \((-1)^{m-1}\)。因此在 \(m\) 为偶数时实嵌入的坐标全为零，每对复嵌入留下一个；在 \(m\) 为奇数时实嵌入也各留下一个。\secref{n3:sec:3304}将把这些实方向与 zeta 函数的消失阶比较。Borel 与 Beilinson 的调节映射采用不同的常数。\footnote{阿尔芒·博雷尔（Armand Borel，1923--2003），研究代数群、算术群的上同调与数域的高阶调节子。}按 Tamme 的 Chern 特征约定，前者是后者的两倍，所以在秩 \(d\) 上取行列式便相差 \(2^d\)。\cite[第 630--631 页，定义 4.1--4.2 及定理 4.3]{Tamme2012Regulators}
+要把这个类写成实坐标，只需对代表元 \(z\) 取 \(\operatorname{Re}(z/(2\pi i)^{m-1})\)。其核恰为 \(\mathbb R(m)\)，换一个代表元便不改变结果。若取共轭嵌入，坐标乘以 \((-1)^{m-1}\)。因此在 \(m\) 为偶数时实嵌入的坐标全为零，每对复嵌入留下一个；在 \(m\) 为奇数时实嵌入也各留下一个。\secref{n3:sec:3304}将把这些实方向与 \(\zeta\) 函数的消失阶比较。Borel 与 Beilinson 的调节映射采用不同的常数。\footnote{阿尔芒·博雷尔（Armand Borel，1923--2003），研究代数群、算术群的上同调与数域的高阶调节子。}按 Tamme 的 Chern 特征约定，前者是后者的两倍，所以在秩 \(d\) 上取行列式便相差 \(2^d\)。\cite[第 630--631 页，定义 4.1--4.2 及定理 4.3]{Tamme2012Regulators}
 
 \subsection{数域单位调节子}
 \label{n3:subsec:3303:03}
@@ -73,7 +73,7 @@
       |b|\sqrt{13}=|u-u'|\le u+u^{-1}
             <\varepsilon+\varepsilon^{-1}=\sqrt{13}.
  \]
- 因 \(b\) 为整数，只能 \(b=0\)，与 \(u>1\) 为有理单位矛盾。任一正单位可乘 \(\varepsilon\) 的整次幂落到 \([1,\varepsilon)\)，所以 \(\varepsilon\) 生成单位群的自由部分，\(R_F=\log\varepsilon\)。此域的 Minkowski 界为 \(\sqrt{13}/2<2\)，故类数为一，单位根只有 \(\pm1\)。第二卷推论~6.6.4 在零点的解析类数公式给出
+ 因 \(b\) 为整数，只能 \(b=0\)。这时 \(u\) 是有理单位，只能为 \(\pm1\)，与 \(u>1\) 矛盾。任一正单位可乘 \(\varepsilon\) 的整次幂落到 \([1,\varepsilon)\)，所以 \(\varepsilon\) 生成单位群的自由部分，\(R_F=\log\varepsilon\)。此域的 Minkowski 界为 \(\sqrt{13}/2<2\)，故类数为一，单位根只有 \(\pm1\)。第二卷推论~6.6.4 在零点的解析类数公式给出
  \[
                       \zeta_F'(0)=-\tfrac12\log\varepsilon .
  \]

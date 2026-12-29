@@ -42,14 +42,14 @@
   H_{\rm tr}^1 \ \xrightarrow{\ \sim\ }\ H_s^1
       \ \simeq\ \operatorname{Hom}(G_\ell,M^{F_\ell=1}).
 \]
-为看清这个同构，取一个驯惯性生成元 \(t\)。野惯性是 pro-\(\ell\) 群，在 \(p\) 群 \(M\) 中没有非零的连续同态像。若 \(b\) 是余圈在 \(t\) 上的值，因 Frobenius 共轭把 \(t\) 变为 \(t^\ell\)，可知 \(F_\ell b=\ell b=b\)。又因 \(p^a\mid\ell-1\)，从驯惯性群到 \(M\) 的同态都经过商 \(G_\ell\)。反之，从 \(G_\ell\) 到 \(M^{F_\ell=1}\) 的每个同态都可沿局部 Galois 群到 \(G_\ell\) 的满射膨胀为横截类。限制到惯性的核恰为未分歧类，因而这两个子群之和为直和，且等于整个 \(H^1(\mathbb Q_\ell,M)\)。
+为看清这个同构，取一个驯惯性生成元 \(t\)。野惯性是 pro-\(\ell\) 群，在 \(p\) 群 \(M\) 中没有非零的连续同态像。若 \(b\) 是余圈在 \(t\) 上的值，因 Frobenius 共轭把 \(t\) 变为 \(t^\ell\)，可知 \(F_\ell b=\ell b=b\)。又因 \(p^a\mid\ell-1\)，从驯惯性群到 \(M\) 的同态都经过商 \(G_\ell\)。反过来，因 \(\mathbb Q_\ell(\zeta_\ell)/\mathbb Q_\ell\) 完全分歧，扩域的剩余域仍是 \(\mathbb F_\ell\)。又因 \(M\) 未分歧，扩域的绝对 Galois 群在 \(M\) 中的不变量就是 \(M^{F_\ell=1}\)。\(G_\ell\) 在这些不变量上作用平凡，由膨胀限制正合列，横截类恰由 \(G_\ell\) 到 \(M^{F_\ell=1}\) 的同态膨胀而来。惯性群满射到 \(G_\ell\)，所以这些类限制到惯性群后仍彼此不同。故每个类都能唯一地减去一个横截类使之未分歧，两个子群的直和就是 \(H^1(\mathbb Q_\ell,M)\)。
 
 \ProseParagraphBreak
 
 怎样把一个未分歧类变为奇异商中的元素？由于 \(G_\ell\) 是阶为 \(\ell-1\) 的循环群，求值给出 \(H_s^1\otimes_{\mathbb Z}G_\ell\simeq M^{F_\ell=1}\)。还须从 \(F_\ell-1\) 的余核映到 \(F_\ell\) 的不动子模。将 \(P_\ell\) 模 \(p^a\) 约化，记为 \(\bar P_\ell\)。按辅助素数的假设，\(1-F_\ell\) 的矩阵可经可逆行列变换化为 \(\operatorname{diag}(1,\ldots,1,0)\)，故 \(\bar P_\ell(1)=0\)。写 \(\bar P_\ell(X)=(X-1)Q_\ell(X)\)。
 
 \begin{theoremdefinition}\label{n3:thmdef:ks-finite-singular}
- 以 \(Q_\ell(F_\ell^{-1})\) 作用于 \(M/(F_\ell-1)M\)，得到\term[youxianqiyibijiao]{有限—奇异比较同构}[finite--singular comparison isomorphism]
+ 设 \(R=\mathbb Z/p^a\mathbb Z\)，\(a\ge1\)，\(M\) 为带未分歧作用的有限秩自由 \(R\)-模。设素数 \(\ell\ne p\) 满足 \(\ell\equiv1\bmod p^a\)，\(F_\ell\) 为算术 Frobenius，且 \(M/(F_\ell-1)M\) 自由、秩为一。令 \(\det(1-XF_\ell)=(X-1)Q_\ell(X)\)，\(G_\ell=\operatorname{Gal}(\mathbb Q_\ell(\zeta_\ell)/\mathbb Q_\ell)\)。以 \(Q_\ell(F_\ell^{-1})\) 作用于 \(M/(F_\ell-1)M\)，得到\term[youxianqiyibijiao]{有限—奇异比较同构}[finite--singular comparison isomorphism]
 \begin{equation}\label{n3:eq:ks-finite-singular}
         \phi_\ell^{\rm fs}: H_f^1(\mathbb Q_\ell,M)
                  \longrightarrow H_s^1(\mathbb Q_\ell,M)\otimes_{\mathbb Z}G_\ell .
@@ -70,7 +70,7 @@
 
 沿用 \(M=T/p^aT\)。考虑一个循环扩张 \(L/K\)，取其 Galois 群的生成元 \(\sigma\)，记 \(h=[L:K]\)。在整群环中置
 \[
-             N=\sum_{i=0}^{h-1}\sigma^i,\qquad
+             N=\sum_{i=0}^{h-1}\sigma^i,\quad
              D=\sum_{i=1}^{h-1}i\,\sigma^i.
 \]
 用 \(\sigma\) 乘 \(D\) 并减去 \(D\)，常数项为 \(h-1\)，其余各项的系数均为 \(-1\)。于是
@@ -97,7 +97,7 @@
 
 \ProseParagraphBreak
 
-整格 \(T\) 上的系统按各项的辅助素数选取精度。令 \(I_\ell=(\ell-1,P_\ell(1))\subseteq\mathbb Z_p\)，对无平方数 \(n\) 置 \(I_n=\sum_{\ell\mid n} I_\ell\)，其中 \(I_1=0\)。在第 \(n\) 项使用系数 \(T/I_n T\)，条件仍在 \(\ell\mid n\) 处改为横截条件。比较 \(n\) 与 \(n\ell\) 时，先将左边系数约化到 \(T/I_{n\ell}T\)，再按式~\eqref{n3:eq:ks-neighbor}应用相应系数上的有限—奇异比较映射。若 Frobenius 的余核满足\subsecref{n3:subsec:3105:02}的自由秩一条件，该映射就是该小节的同构。首项仍是整系数类 \(\kappa_1\in H^1_{\mathcal F}(\mathbb Q,T)\)。
+整格 \(T\) 上的系统按各项的辅助素数选取精度。令 \(I_\ell=(\ell-1,P_\ell(1))\subseteq\mathbb Z_p\)，对不同辅助素数的乘积 \(n\) 置 \(I_n=\sum_{\ell\mid n} I_\ell\)，其中 \(I_1=0\)。在第 \(n\) 项使用系数 \(T/I_n T\)，条件仍在 \(\ell\mid n\) 处改为横截条件。比较 \(n\) 与 \(n\ell\) 时，先将左边系数约化到 \(T/I_{n\ell}T\)，再按式~\eqref{n3:eq:ks-neighbor}应用相应系数上的有限—奇异比较映射。若 Frobenius 的余核满足\subsecref{n3:subsec:3105:02}的自由秩一条件，该映射就是该小节的同构。首项仍是整系数类 \(\kappa_1\in H^1_{\mathcal F}(\mathbb Q,T)\)。
 
 \ProseParagraphBreak
 
@@ -109,8 +109,8 @@
 
 现在给出一个整系数的长度界。用 \(\mathcal F^*\) 表示局部 Tate 配对下与 \(\mathcal F\) 正交的条件，写
 \[
- H=H^1_{\mathcal F}(\mathbb Q,T),\qquad
- S^*=H^1_{\mathcal F^*}(\mathbb Q,T^*),\qquad \bar T=T/pT .
+ H=H^1_{\mathcal F}(\mathbb Q,T),\quad
+ S^*=H^1_{\mathcal F^*}(\mathbb Q,T^*),\quad \bar T=T/pT .
 \]
 这里采用下列充分条件，以便明确长度界的适用范围。设 \(p\ge5\)，\(\bar T\) 绝对不可约。设存在一个固定全部 \(p\) 幂次单位根的 \(\tau\in G_{\mathbb Q}\) 使 \(T/(\tau-1)T\) 是秩一自由模。令 \(K_0\) 为 \(T\) 的 Galois 作用核所固定的域与 \(\mathbb Q(\mu_{p^\infty})\) 的复合域，要求
 \[
@@ -166,7 +166,7 @@
 \begin{example}\label{n3:exm:ks-real-five-unit}
  在最小的实二次分圆例子 \(K=\mathbb Q(\sqrt5)\) 中，可以把一个奇素数分量的两个指数都算出来。令 \(p=3\)，置 \(\varepsilon=(1+\sqrt5)/2\)。从 \(\mathbb Q(\zeta_5)\) 到 \(K\) 取 \(1-\zeta_5\) 的范数得到
  \[
-  \alpha=2-(\zeta_5+\zeta_5^{-1})=(5-\sqrt5)/2,\qquad
+  \alpha=2-(\zeta_5+\zeta_5^{-1})=(5-\sqrt5)/2,\quad
   \alpha/\alpha'=(3-\sqrt5)/2=\varepsilon^{-2},
  \]
  其中撇号表示 \(K\) 的非平凡自同构。这个比值是分圆单位，它生成单位群的 \(3\) 进完备化。为此，先在 \(\sqrt5>0\) 的嵌入下考察正单位。若 \(1<x<\varepsilon\) 是单位，当范数为 \(1\) 时有 \(2<x+1/x<\sqrt5\)，当范数为 \(-1\) 时有 \(0<x-1/x<1\)。两式中的中项分别是相应情形下的整数迹，均不可能。乘以适当的 \(\varepsilon\) 的幂，可把任一正单位移到区间 \([1,\varepsilon)\)，所以全部单位由 \(-1,\varepsilon\) 生成。取 \(3\) 进完备化后，符号消失，而 \(-2\) 是 \(\mathbb Z_3\) 中的单位，这就证明了所断言的生成性。

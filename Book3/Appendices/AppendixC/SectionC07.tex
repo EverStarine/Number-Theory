@@ -15,7 +15,7 @@
 内层对与 \(v\) 相接的每一条边分别求和。一条边在两端的贡献符号相反，故 \(\Delta f\) 的次数为零。\(\operatorname{Div}^0(G)\) 对这类除子取商所得的群称为\term[tudejacobiqun]{有限图的 Jacobi 群}[Jacobian of a finite graph]，记为 \(\operatorname{Jac}(G)\)。这里取商时，顶点系数和函数值都须是整数。这个定义也见 \cite[作者稿第~1.3~节]{BakerNorine2007Graph}。
 
 \begin{proposition}\label{n3:prop:appc:cycle-jacobian}
- 设 \(m\ge2\)，把一个圆等分成 \(m\) 条边，顶点按正向依次记为 \(v_0,\ldots,v_{m-1}\)，得到循环图 \(C_m\)。当 \(m=2\) 时，两顶点之间有两条边。映射
+ 设 \(m\) 为不小于二的整数，把一个圆等分成 \(m\) 条边，顶点按正向依次记为 \(v_0,\ldots,v_{m-1}\)，得到循环图 \(C_m\)。当 \(m=2\) 时，两顶点之间有两条边。映射
  \[
     \sum_{i=0}^{m-1}a_i[v_i]\longmapsto
           \sum_{i=0}^{m-1} i\,a_i\bmod m
@@ -37,7 +37,7 @@
  设有限扩张 \(L/K\) 的分歧指数为 \(e\)。在 \(L\) 中也按统一化元赋值为一来归一化，则 \(v_L|_K=e v_K\)，所以 \(v_L(q)=em\)。一个原来标为 \(i\bmod m\) 的分支在扩域后标为 \(ei\bmod em\)。乘以 \(e\) 诱导单射
  \[
     \mathbb Z/m\mathbb Z\longrightarrow\mathbb Z/(em)\mathbb Z,
-       \qquad i\longmapsto ei .
+       \quad i\longmapsto ei .
  \]
  对像取商就是按模 \(e\) 取余，余核为 \(\mathbb Z/e\mathbb Z\)。例如 \(m=3,e=2\) 时，旧点只能落在六个分支中的 \(0,2,4\) 上；奇数标号的分支也有 \(L\)-点，可取 \(L\) 的统一化元的相应幂作为参数。若继续使用延长自 \(K\) 的绝对值，圆的对数周长仍为 \(-\log|q|\)，但每对相邻的旧刻度之间多出了 \(e-1\) 个来自 \(L^\times\) 的刻度；当 \(e=2\) 时，新刻度正是中点。
 \end{example}

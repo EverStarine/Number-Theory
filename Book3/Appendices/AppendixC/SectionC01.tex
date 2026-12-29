@@ -12,7 +12,7 @@
 
 \ProseParagraphBreak
 
-先固定一条非零 Laurent 多项式 \(f=\sum_{u\in A}c_uX^u\)，其中 \(A\subset\mathbb Z^n\) 为有限集，各 \(c_u\ne0\)，且 \(X^u=\prod_iX_i^{u_i}\)。若 \(v(x)=w\)，则第 \(u\) 项的赋值为 \(v(c_u)+\langle u,w\rangle\)。给定 \(w\in\Gamma^n\)，置
+先固定一个 \(K\) 上的非零 Laurent 多项式 \(f=\sum_{u\in A}c_uX^u\)，其中 \(A\subset\mathbb Z^n\) 为有限集，各 \(c_u\ne0\)，且 \(X^u=\prod_iX_i^{u_i}\)。若 \(v(x)=w\)，则第 \(u\) 项的赋值为 \(v(c_u)+\langle u,w\rangle\)。给定 \(w\in\Gamma^n\)，置
 \[
  m=\min_{u\in A}\bigl(v(c_u)+\langle u,w\rangle\bigr).
 \]
@@ -25,7 +25,7 @@
 这就是给定选择下 \(f\) 的\term[chushixingshi]{初始形式}[initial form]。更换 \(\lambda\) 只使整个式子乘上剩余域的非零常数；若把 \(t_i\) 换成 \(t_i b_i\)，其中 \(v(b_i)=0\)，则只需将 \(Z_i\) 换成 \(\bar b_i Z_i\)。因此其零点概形至多相差一个环面平移。若 \(x\) 是赋值为 \(w\) 的零点，则 \((\overline{x_i/t_i})_i\) 是初始形式在剩余环面上的零点。
 
 \begin{proposition}[Kapranov]\label{n3:prop:appc-hypersurface}
- 对上述 \(f\)，一个实向量 \(w\) 属于 \(\operatorname{Trop}(V(f))\)，当且仅当各数 \(v(c_u)+\langle u,w\rangle\) 的最小值至少被两项取到。若 \(w\in\Gamma^n\)，此条件还等价于存在 \(x\in(L^\times)^n\) 满足 \(f(x)=0,\ v(x)=w\)。
+ 设 \(K\) 是完备离散赋值域，\(v\) 为规范化赋值，\(L=\overline K\)，\(\Gamma=v(L^\times)\)。取 \(K\) 上的非零 Laurent 多项式 \(f=\sum_{u\in A}c_uX^u\)，其中 \(A\subset\mathbb Z^n\) 为其支集。一个实向量 \(w\in\mathbb R^n\) 属于 \(\operatorname{Trop}(V(f))\)，当且仅当各数 \(v(c_u)+\langle u,w\rangle\) 的最小值至少被两项取到。若 \(w\in\Gamma^n\)，此条件还等价于存在 \(x\in(L^\times)^n\) 满足 \(f(x)=0,\ v(x)=w\)。
 \end{proposition}
 \begin{proof}
  若最小值只被一项取到，非 Archimedes 三角不等式说明整个和具有这一项的赋值，不可能为零。最小项唯一由严格不等式刻画，在 \(w\) 的某个邻域内仍然成立，所以取闭包也不会增加这样的向量。
@@ -45,4 +45,4 @@
 
 \ProseParagraphBreak
 
-例如取 \(f=1+X+Y\) 及 \(g=f+\pi(X-\pi)\)。两式在零权处的初始形式都等于 \(1+X+Y\)，这个方程在剩余域的代数闭包中有环面零点。然而由 \((g-f)/\pi=X-\pi\) 可知，初始理想还含单项式 \(X\)。事实上联立原方程只能得到 \(X=\pi,\ Y=-1-\pi\)，其赋值向量为 \((1,0)\)。检查生成方程时遗漏的条件，正是这次相减得到的。
+例如取 \(f=1+X+Y\) 及 \(g=f+\pi(X-\pi)\)。在零权处不作坐标或系数缩放，两式的初始形式都等于 \(1+X+Y\)，这个方程在剩余域的代数闭包中有环面零点。然而由 \((g-f)/\pi=X-\pi\) 可知，初始理想还含单项式 \(X\)。事实上联立原方程只能得到 \(X=\pi,\ Y=-1-\pi\)，其赋值向量为 \((1,0)\)。检查生成方程时遗漏的条件，正是这次相减得到的。

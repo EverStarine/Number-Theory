@@ -26,7 +26,7 @@
 \subsection{模符号的周期}
 \label{n3:subsec:3004:02}
 
-复模曲线上的反射 \(z\mapsto-\bar z\) 把尖点 \(r\) 送到 \(-r\)。在多项式上同时以 \(-z\) 代入 \(z\)，得到模符号上的线性对合 \(J\)，即 \((JI_f)(r;P)=I_f(-r;P(-z))\)。在平凡特征下，好处的 Hecke 算子自伴，故其本征值 \(a_\ell\) 实。逐系数取复共轭仍是归一化新形式，且好处的本征值相同，由第二卷定理~30.4.1 的强重数一知它仍等于 \(f\)。因此当 \(P\) 有实系数时，沿反射后的路径换元可得 \((JI_f)(r;P)=\overline{I_f(r;P)}\)。以后对稳定化形式取 \(J\) 时，只反射路径并置换多项式的自变量，系数 \(\beta\) 保持原值。
+复模曲线上的反射 \(z\mapsto-\bar z\) 把尖点 \(r\) 送到 \(-r\)。在多项式上同时以 \(-z\) 代入 \(z\)，得到模符号上的线性对合 \(J\)，即 \((JI_f)(r;P)=I_f(-r;P(-z))\)。在平凡特征下，好素数处的 Hecke 算子自伴，故其本征值 \(a_\ell\) 实。逐系数取复共轭仍是归一化新形式，且在所有好素数处的本征值相同，由第二卷定理~30.4.1 的强重数一知它仍等于 \(f\)。因此当 \(P\) 有实系数时，沿反射后的路径换元可得 \((JI_f)(r;P)=\overline{I_f(r;P)}\)。以后对稳定化形式取 \(J\) 时，只反射路径并置换多项式的自变量，系数 \(\beta\) 保持原值。
 
 \ProseParagraphBreak
 
@@ -56,7 +56,7 @@
 \label{n3:subsec:3004:03}
 
 \begin{proposition}\label{n3:prop:ordinary-symbol-measure}
- 设 \(g\) 和 \(\Phi_g^\epsilon\) 如上。对 \(n\ge0\)、\(a\in\mathbb Z\)，规定
+ 设 \(f\) 为 \(\Gamma_0(N)\) 上偶权 \(k\ge2\)、平凡特征的归一化新形式，\(p\nmid N\)，且 \(a_p(f)\) 是 \(p\) 进单位。设 \(\alpha,\beta\) 是 \(X^2-a_p(f)X+p^{k-1}\) 的根，\(v_p(\alpha)=0\)。令 \(g(z)=f(z)-\beta f(pz)\)，对 \(\epsilon=\pm1\)，以 \(f\) 的周期 \(\Omega_f^\epsilon\) 归一化 \(g\) 的模符号 \(\Phi_g^\epsilon\)。对 \(n\ge0\)、\(a\in\mathbb Z\)，规定
  \[
  \mu_g^\epsilon(a+p^n\mathbb Z_p)
        =\alpha^{-n}\Phi_g^\epsilon(a/p^n;1).
@@ -68,7 +68,7 @@
  \end{equation}
 \end{proposition}
 \begin{proof}
- 暂记右边为 \(M_{n,a}(Q)\)。将 \(a\) 改为 \(a+p^n h\)，同时把积分变量平移 \(h\)，因 \(g(z+h)=g(z)\)，右边不变。对下一层的代表 \(a+bp^n\)，在未反射的路径上令 \(z=(w+b)/p\)。代入后
+ 暂记右边为 \(M_{n,a}(Q)\)。将 \(a\) 改为 \(a+p^n h\)，在原路径和反射后的路径上分别将积分变量平移 \(h\) 和 \(-h\)。这样两个多项式的自变量都恢复原值，而 \(g(z\pm h)=g(z)\)，故右边不变。对下一层的代表 \(a+bp^n\)，在未反射的路径上令 \(z=(w+b)/p\)。代入后
  \[
     a+bp^n-p^{n+1}\frac{w+b}{p}=a-p^nw,
  \]
@@ -100,7 +100,7 @@
 这里 \(I_f(0;1)=L(f,1)\) 取的是前述路径方向，等式两边的代数值按固定嵌入比较。
 
 \begin{example}\label{n3:exm:ordinary-level-eleven}
- 第二卷式~(26.22) 的层十一、权二新形式有展开 \(q-2q^2-q^3+\cdots\)，其中 \(q=e^{2\pi iz}\)。第二卷式~(26.23) 给出的一个非零实闭路周期为 \(5L(f,1)\)，取它为 \(\Omega_f^+\)。在 \(p=3\) 处，本征多项式为 \(X^2+X+3\)，其单位根模三等于二，模九仍等于二，因为 \(2^2+2+3=9\)，且导数在二处是单位。因此 \(\alpha^{-1}\equiv5\bmod9\)，平凡特征的值为 \((1-\alpha^{-1})^2/5\equiv5\bmod9\)。
+ 第二卷式~(26.22) 的层十一、权二新形式有展开 \(q-2q^2-q^3+\cdots\)，其中 \(q=e^{2\pi iz}\)。第二卷式~(26.23) 给出的一个非零实闭路周期为 \(5L(f,1)\)，取它为 \(\Omega_f^+\)。在 \(p=3\) 处，本征多项式为 \(X^2+X+3\)，其中为三进单位的根 \(\alpha\) 模三等于二，模九仍等于二，因为 \(2^2+2+3=9\)，且导数在二处是单位。因此 \(\alpha^{-1}\equiv5\bmod9\)，平凡特征的值为 \((1-\alpha^{-1})^2/5\equiv5\bmod9\)。
 \end{example}
 
 \subsection{临界值的插值公式}
@@ -113,7 +113,7 @@
 写 \(L(f,\chi^{-1},s)=\sum_{m\ge1}a_m\chi^{-1}(m)m^{-s}\) 表示相应扭曲的 \(L\) 函数，等式先在绝对收敛的右半平面成立。
 
 \begin{theorem}\label{n3:thm:ordinary-critical-interpolation}
- 对上述好普通新形式和整数 \(0\le j\le k-2\)，记 \(\epsilon=(-1)^j\chi(-1)\)。若 \(\chi\) 的导子为 \(q=p^n>1\)，则
+ 设 \(f\) 为 \(\Gamma_0(N)\) 上偶权 \(k\ge2\)、平凡特征的归一化新形式，\(p\nmid N\)，\(a_p(f)\) 是 \(p\) 进单位。取 \(X^2-a_p(f)X+p^{k-1}\) 的两根 \(\alpha,\beta\)，其中 \(v_p(\alpha)=0\)，用周期 \(\Omega_f^\pm\) 归一化模符号。取整数 \(0\le j\le k-2\)。若 \(\chi\) 为导子 \(q=p^n>1\) 的本原特征，记 \(\epsilon=(-1)^j\chi(-1)\)，则
  \begin{equation}\label{n3:eq:ordinary-character-interpolation}
   L_p(f,\alpha;\chi x^j)=
   \alpha^{-n}q^j\tau(\chi)\,
@@ -130,7 +130,7 @@
  右边的复数表达式先按所选周期化为代数数，再取其 \(p\) 进像。
 \end{theorem}
 \begin{proof}
- 在式~\eqref{n3:eq:modular-symbol-moments}中取 \(Q(x)=x^j\)，乘以 \(\chi(a)\) 对 \(a\bmod q\) 求和。对于反射后的积分，把代表 \(a\) 换为 \(-a\)。特征增添 \(\chi(-1)\)，多项式增添 \((-1)^j\)，所以对 \(a\) 求和并重新编号后，带符号的反射和等于未反射的和乘以 \(\epsilon(-1)^j\chi(-1)\)。当该数为 \(-1\) 时两项相消，为 \(1\) 时两项相加恰好消去分母二。
+ 分别考察两个测度 \(\mu_g^\delta\)（\(\delta=\pm1\)）。在式~\eqref{n3:eq:modular-symbol-moments}中取 \(Q(x)=x^j\)，乘以 \(\chi(a)\) 对 \(a\bmod q\) 求和。对于反射后的积分，把代表 \(a\) 换为 \(-a\)。特征增添 \(\chi(-1)\)，多项式增添 \((-1)^j\)，所以对 \(a\) 求和并重新编号后，带符号的反射和等于未反射的和乘以 \(\delta(-1)^j\chi(-1)=\delta\epsilon\)。当 \(\delta=-\epsilon\) 时两项相消，当 \(\delta=\epsilon\) 时两项相加恰好消去分母二，留下周期 \(\Omega_f^\epsilon\)。
 
  在未反射的积分中写 \(z=a/q+iy\)。路径从 \(y=\infty\) 到零，\(a-qz=-iqy\)。包括 \(2\pi i\,\mathrm dz\) 及方向在内，每项转为 \(2\pi(-iq)^j\int_0^\infty y^j g(a/q+iy)\,\mathrm dy\)。由本原性，第 \(m\) 个 Fourier 系数的加性扭曲之和为
  \[
@@ -165,14 +165,14 @@
 为这条分裂乘法椭圆曲线的 \term[Lbubianliang]{\(\mathcal L\) 不变量}[\(\mathcal L\)-invariant]，其中 \(\operatorname{ord}_p(p)=1\)。\symidx{\(\mathcal L_p(E)\)：分裂乘法约化椭圆曲线的 \(\mathcal L\) 不变量}
 
 \begin{theorem}[Greenberg--Stevens]\label{n3:thm:ordinary-exceptional-zero}
- 若 \(p\ge5\)，\(E/\mathbb Q\) 为在 \(p\) 处分裂乘法约化的模椭圆曲线，则
+ 设 \(p\ge5\) 为素数，\(E/\mathbb Q\) 为在 \(p\) 处分裂乘法约化的模椭圆曲线，Tate 参数为 \(q_E\)。用全体实点的实周期 \(\Omega_E\) 及特征 \(x\mapsto\langle x\rangle^{s-1}\) 归一化 \(L_p(E,s)\)，取 \(\mathcal L_p(E)=\log_p(q_E)/\operatorname{ord}_p(q_E)\)，其中 \(\log_p(p)=0\)、\(\operatorname{ord}_p(p)=1\)。则
  \[
              L_p'(E,1)=\mathcal L_p(E)\,\frac{L(E,1)}{\Omega_E}.
  \]
 \end{theorem}
 这个导数定理引自 Greenberg 与 Stevens\footnote{格伦·史蒂文斯（Glenn Stevens，1953 年生）研究了模符号的 \(p\) 进变化及模形式的特殊值。}\cite[式~(0.2)、定理~(0.3) 及例~(5.18)]{GreenbergStevens1993Periods}。
 % 人物资料：https://www.bu.edu/math/profile/glenn-stevens/ ；https://math.bu.edu/people/ghs/GHS_Vita.pdf
-从测度的积分式逐项求导，只能把导数写成 \(\int\log_p\langle x\rangle\,\mathrm d\mu_{f,1}\)。将这一积分和曲线的 Tate 参数联系起来，才得到定理右侧。特别地，当且仅当右侧非零时，插值得到的零点是一阶的。若实周期改乘非零有理数，测度及 \(L(E,1)/\Omega_E\) 均乘以该数的倒数，所以同一导数公式仍成立。
+从测度的积分式逐项求导，只能把导数写成 \(\int\log_p\langle x\rangle\,\mathrm d\mu_{f,1}\)。将这一积分和曲线的 Tate 参数联系起来，才得到定理右侧。特别地，当且仅当右侧非零时，插值得到的零点是一阶的。平凡分支上的特征是偶特征，故只有正号测度对这条分支有贡献。若实周期改乘非零有理数，正号测度、\(L_p(E,s)\) 及 \(L(E,1)/\Omega_E\) 均乘以该数的倒数，所以同一导数公式仍成立。
 
 \begin{example}\label{n3:exm:level-eleven-exceptional-zero}
  同一个层十一的新形式在 \(p=11\) 处对应 \(X_0(11)\) 的分裂乘法约化，且 \(a_{11}=1\)（\cite[第~408~页]{GreenbergStevens1993Periods}）。仍取\cref{n3:exm:ordinary-level-eleven}的正周期。此时 \(L(f,1)/\Omega_f^+=1/5\)，但 \(L_p(f,1;1)=(1-1)/5=0\)。按此周期计算的导数为 \(\mathcal L_{11}(X_0(11))/5\)。
@@ -189,4 +189,4 @@
 \[
           L_p'(E,1)=\log_p(\gamma)\, H'(0).
 \]
-换拓扑生成元会改变 \(H'(0)\)，也改变前面的对数。两因子的乘积仍是上述导数定理中的数。
+换用别的拓扑生成元时，\(\log_p(\gamma)\) 和 \(H'(0)\) 的乘积不变。

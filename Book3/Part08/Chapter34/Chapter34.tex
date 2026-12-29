@@ -5,7 +5,7 @@
 \BookChapterNumber{n3:ch:34}
 
 \begin{chapterabstract}
-给定一个多项式模数，能否写出一个方程，让每个可逆剩余类都作为自同构作用在它的根上？在有理函数域上，Carlitz 模用加法多项式实现了这一点。它的指数函数给出全部扭点；在与模数互素的有限位置约化，可以算出算术 Frobenius 在扭点上的作用。把 Carlitz 作用改写成射影直线上线丛之间的映射，又能从系数中读出一处零点和一处极点。用向量丛在两处作修改，便得到称为 shtuka 的几何对象。其模叠上的 Hecke 对应与部分 Frobenius 为比较高维 Galois 表示和尖点自守表示提供了几何构造。
+给定一个非常数多项式作模数，能否写出一个方程，让每个可逆剩余类都作为自同构作用在它的根上？在有理函数域上，Carlitz 模用加法多项式实现了这一点。它的指数函数给出全部扭点；在与模数互素的有限位置约化，可以算出算术 Frobenius 在扭点上的作用。把 Carlitz 作用改写成射影直线上线丛之间的映射，又能从系数中读出一处零点和一处极点。用向量丛在两处作修改，便得到称为 shtuka 的几何对象。其模叠上的 Hecke 对应与部分 Frobenius 为比较高维 Galois 表示和尖点自守表示提供了几何构造。
 \end{chapterabstract}
 
 \begin{learninggoals}
@@ -17,11 +17,11 @@
 \end{itemize}
 \end{learninggoals}
 
-给定整数 \(m\)，分圆扩张可以从 \(m\) 次单位根构造，并用模 \(m\) 的可逆剩余类描述根上的自同构。若用 \(\mathbb F_q[T]\) 代替整数环，怎样为一个多项式模数造出扮演同样角色的根？
+给定正整数 \(m\)，分圆扩张可以从 \(m\) 次单位根构造，并用模 \(m\) 的可逆剩余类描述根上的自同构。若用 \(\mathbb F_q[T]\) 代替整数环，怎样为一个多项式模数造出扮演同样角色的根？
 
 \ProseParagraphBreak
 
-普通的乘法 \(x\mapsto Tx\) 的核只有零。第一卷第~20.5.2~小节改用加法算子 \(C_T(x)=Tx+x^q\)。因为导数是 \(T\)，方程 \(C_T(x)=0\) 在代数闭包中有 \(q\) 个不同的根。给定任意多项式 \(a(T)\)，在 \(a\) 中以算子 \(C_T\) 代替 \(T\)，多项式中的乘法按算子复合理解，便得到新的算子 \(C_a\)。满足 \(C_a(x)=0\) 的点称为 \(a\) 的扭点。本章在无穷处用指数函数写出这些根，在有限素处将方程约化，再用 Frobenius 计算这些根怎样被置换。
+普通的乘法 \(x\mapsto Tx\) 的核只有零。第一卷第~20.5.2~小节改用加法算子 \(C_T(x)=Tx+x^q\)。因为导数是 \(T\)，方程 \(C_T(x)=0\) 在代数闭包中有 \(q\) 个不同的根。给定非零多项式 \(a(T)\in\mathbb F_q[T]\)，在 \(a\) 中以算子 \(C_T\) 代替 \(T\)，多项式中的乘法按算子复合理解，便得到新的算子 \(C_a\)。在代数闭包中，满足 \(C_a(x)=0\) 的点称为 \(a\)-扭点。本章在无穷处用指数函数写出这些根，在有限素处将方程约化，再用 Frobenius 计算这些根怎样被置换。
 
 \ProseParagraphBreak
 
@@ -33,7 +33,7 @@
 \input{Part08/Chapter34/Section3404}
 
 \begin{chaptersummary}
-普通乘法不能提供的扭点，在 Carlitz 模中由加法多项式的核提供。复合这些多项式，正好实现系数环上的乘法。模数给定后，指数函数的周期格给出全部扭点；在与模数互素的有限位置，算术 Frobenius 按对应素多项式的剩余类作用。把 Carlitz 作用写在射影直线的线丛上，就能在特征点和无穷远点看到两次修改。高秩 shtuka 在向量丛的格上作这类修改。Laurent Lafforgue 用它们的模叠上同调建立了函数域上一般线性群的整体对应。在高秩的未分歧位置，球 Hecke 特征确定整个几何 Frobenius 多项式；秩一时，这一比较回到类域论的互反映射。
+在 Carlitz 模中，非零的多项式 \(a\) 按加法多项式 \(C_a\) 作用，作用的核就是 \(a\)-扭点群。复合这些多项式，正好实现系数环上的乘法。模数给定后，指数函数的周期格给出全部扭点；在与模数互素的有限位置，算术 Frobenius 按对应素多项式的剩余类作用。把 Carlitz 作用写在射影直线的线丛上，就能在特征点和无穷远点看到两次修改。高秩 shtuka 在向量丛的格上作这类修改。Laurent Lafforgue 用它们的模叠上同调建立了函数域上一般线性群的整体对应。在高秩的未分歧位置，球 Hecke 特征确定整个几何 Frobenius 多项式；秩一时，这一比较回到类域论的互反映射。
 \end{chaptersummary}
 
 \BookExercises
@@ -46,14 +46,14 @@
 \end{solution}
 
 \begin{exercise}\label{n3:ex:carlitz-exp-onto}
- 证明 Carlitz 指数 \(e_C:\mathbb C_\infty\to\mathbb C_\infty\) 是满射，从而由它得到整个加法群的解析参数化。
+ 证明 Carlitz 指数 \(e_C:\mathbb C_\infty\to\mathbb C_\infty\) 是满射，从而给出带 Carlitz 作用的加法群的解析参数化。
 \end{exercise}
 \begin{solution}
- 记 \(R=q^{1/(q-1)}\)，则 \(R^q=qR\)。由\cref{n3:thm:carlitz-period-lattice}的证明，\(e_C\) 将半径为 \(R\) 的闭球双射到自身。对任意 \(y\)，先在代数闭域中取 \(x\) 满足 \(Tx+x^q=y\)。若 \(|x|_\infty>R\)，则 \(|x|_\infty^q>q|x|_\infty\)，故 \(|y|_\infty=|x|_\infty^q\)。若 \(|x|_\infty\le R\)，则 \(|y|_\infty\le qR\)。因而当 \(|y|_\infty>qR\) 时，每当当前值的绝对值大于 \(qR\)，取一次原像便把绝对值变为原来的 \(1/q\) 次幂，有限步后便不超过 \(qR\)；再取一次原像，其绝对值必不超过 \(R\)。这就找到某个 \(m\ge0\) 和该小球中的 \(x_m\)，使 \(y=C_{T^m}(x_m)\)。写 \(x_m=e_C(z)\)，函数方程给出 \(y=e_C(T^m z)\)。结合已求出的核，得到 \(A\)-模同构 \(\mathbb C_\infty/\widetilde\pi A\simeq C(\mathbb C_\infty)\)，右边按 Carlitz 作用取标量乘法。
+ 记 \(R=q^{1/(q-1)}\)，则 \(R^q=qR\)。由\cref{n3:thm:carlitz-period-lattice}的证明，\(e_C\) 将半径为 \(R\) 的闭球双射到自身。对任意 \(y\)，先在代数闭域中取 \(x\) 满足 \(Tx+x^q=y\)。若 \(|x|_\infty>R\)，则 \(|x|_\infty^q>q|x|_\infty\)，故 \(|y|_\infty=|x|_\infty^q\)。若 \(|x|_\infty\le R\)，则 \(|y|_\infty\le qR\)。从 \(y\) 出发反复取 \(C_T\) 的原像。只要当前值的绝对值大于 \(qR\)，取一次原像便将绝对值变为原来的 \(1/q\) 次幂。有限步后绝对值就不超过 \(qR\)，再取一次原像，其绝对值必不超过 \(R\)。这就找到某个 \(m\ge0\) 和该小球中的 \(x_m\)，使 \(y=C_{T^m}(x_m)\)。写 \(x_m=e_C(z)\)，函数方程给出 \(y=e_C(T^m z)\)。结合已求出的核，得到 \(A\)-模同构 \(\mathbb C_\infty/\widetilde\pi A\simeq C(\mathbb C_\infty)\)，右边按 Carlitz 作用取标量乘法。
 \end{solution}
 
 \begin{exercise}\label{n3:ex:carlitz-prime-power-eisenstein}
- 设 \(P\in\mathbb F_q[T]\) 为首一不可约多项式，\(d=\deg P\)。写出以本原 \(P^e\)-扭点为根的首一多项式，并用 Eisenstein 判别法确定 \(P\) 在该分圆扩张中的分歧指数。
+ 设 \(P\in\mathbb F_q[T]\) 为首一不可约多项式，\(d=\deg P\)，\(e\) 为正整数。写出以本原 \(P^e\)-扭点为根的首一多项式，并用 Eisenstein 判别法确定 \(P\) 在该分圆扩张中的分歧指数。
 \end{exercise}
 \begin{solution}
  置 \(Y=C_{P^{e-1}}(X)\)，\(e=1\) 时取 \(Y=X\)。因 \(C_{P^e}(X)=C_P(Y)\)，所求多项式是
@@ -61,7 +61,7 @@
       \frac{C_{P^e}(X)}{C_{P^{e-1}}(X)}
            =\left.\frac{C_P(Z)}{Z}\right|_{Z=Y}.
  \]
- 全部根都可分，除去了恰好被 \(P^{e-1}\) 消去的子层及其更低层，剩余根的消去理想均为 \((P^e)\)。由 \(C_P(Z)\equiv Z^{q^d}\pmod P\) 及其迭代，右式模 \(P\) 是 \(X^{q^{(e-1)d}(q^d-1)}\)。其常数项为 \(P\)，因为 \(Y(0)=0\) 而 \(C_P(Z)\) 的一次项是 \(PZ\)。故该多项式在 \(P\) 处满足 Eisenstein 判别法。一个本原根就生成全部扭点；在完备域上，它生成次数为 \(q^{(e-1)d}(q^d-1)\) 的全分歧扩张（根是统一化元）。局部次数已等于全局次数，故 \(P\) 上方只有一个素处，分歧指数即为这个数。
+ 分子没有重根，分母恰好除去被 \(P^{e-1}\) 消去的全部根，剩余根的消去理想均为 \((P^e)\)。由 \(C_P(Z)\equiv Z^{q^d}\pmod P\) 及其迭代，右式模 \(P\) 是 \(X^{q^{(e-1)d}(q^d-1)}\)。其常数项为 \(P\)，因为 \(Y(0)=0\) 而 \(C_P(Z)\) 的一次项是 \(PZ\)。故该多项式在 \(P\) 处满足 Eisenstein 判别法。一个本原根就生成全部扭点；在完备域上，它生成次数为 \(q^{(e-1)d}(q^d-1)\) 的全分歧扩张（根是统一化元）。局部次数已等于全局次数，故 \(P\) 上方只有一个素处，分歧指数即为这个数。
 \end{solution}
 
 \begin{exercise}\label{n3:ex:drinfeld-potential-reduction}
@@ -76,7 +76,7 @@
 \end{solution}
 
 \begin{exercise}\label{n3:ex:shtuka-picard-obstruction}
- 设两腿 \(x_\infty,x_0\) 都是 \(X(\mathbb F_q)\) 中的点。在 \(S=\operatorname{Spec}\mathbb F_{q^m}\) 上有以它们为腿的秩一右 shtuka，证明 \(m[x_\infty-x_0]=0\) 在 \(\operatorname{Pic}^0(X_{\overline{\mathbb F}_q})\) 中成立。在 \(X:y^2=x^3-x\)（底域 \(\mathbb F_5\)）上取两腿为 \((0,0)\) 和无穷远点，这对 \(m\) 有什么限制？
+ 设 \(m\) 为正整数，\(x_\infty,x_0\in X(\mathbb F_q)\)。假定 \(S=\operatorname{Spec}\mathbb F_{q^m}\) 上存在以它们为腿的秩一右 shtuka。证明 \(m[x_\infty-x_0]=0\) 在 \(\operatorname{Pic}^0(X_{\overline{\mathbb F}_q})\) 中成立。在 \(X:y^2=x^3-x\)（底域 \(\mathbb F_5\)）上取两腿为 \((0,0)\) 和无穷远点，由此可得 \(m\) 满足什么必要条件？
 \end{exercise}
 \begin{solution}
  设起始线丛为 \(B\)，沿极腿扩大后得到 \(B(x_\infty)\)。将这个线丛沿零腿缩小便得到 \(\sigma^*B\simeq B(x_\infty-x_0)\)。因两个点均定义在 \(\mathbb F_q\) 上，反复拉回 \(m\) 次得到 \((\sigma^m)^*B\simeq B(m(x_\infty-x_0))\)。而参数域上 \(q^m\) 次幂为恒等，消去 \(B\) 后，右侧除子所给的线丛必为平凡线丛，扩到代数闭包后亦然。在题给的光滑椭圆曲线上，\(P=(0,0)\) 满足 \(P=-P\) 且 \(P\ne O\)，因此 \([P-O]\) 在 \(\operatorname{Pic}^0\) 中恰有阶二。于是 \(m\) 必为偶数，尤其在原来的 \(\mathbb F_5\) 上没有具有这对腿的秩一对象。
@@ -90,17 +90,17 @@
 \end{solution}
 
 \begin{exercise}\label{n3:ex:ff-langlands-constant-twist}
- 设曲线 \(X/\mathbb F_q\) 有有理点，\(\pi\) 是有限阶中心特征的 \(\mathrm{GL}_n\) 尖点表示。固定\secref{n3:sec:3404}中的系数域同构 \(\iota\)，取 \(m>1\) 及 \(m\) 次本原单位根 \(\xi\in\mathbb C\)，以 idèle 类特征 \(\chi(a)=\xi^{\deg a}\) 扭曲 \(\pi\)，即取 \(\pi\otimes(\chi\circ\det)\)。求未分歧局部多项式与 Galois 参数的变化，并证明当 \(\gcd(m,n)=1\) 时扭曲后的表示与 \(\pi\) 不同构。
+ 设曲线 \(X/\mathbb F_q\) 有有理点，\(\pi\) 是有限阶中心特征的 \(\mathrm{GL}_n\) 尖点表示。固定\secref{n3:sec:3404}中的系数域同构 \(\iota\)，取整数 \(m>1\) 及 \(m\) 次本原单位根 \(\xi\in\mathbb C\)，以 idèle 类特征 \(\chi(a)=\xi^{\deg a}\) 扭曲 \(\pi\)，即取 \(\pi\otimes(\chi\circ\det)\)。求未分歧局部多项式与 Galois 参数的变化，并证明当 \(\gcd(m,n)=1\) 时扭曲后的表示与 \(\pi\) 不同构。
 \end{exercise}
 \begin{solution}
  在次数为 \(d\) 的位置，统一化元上的 \(\chi_v\) 值是 \(\xi^d\)。正规化诱导中的每个特征都乘以 \(\chi_v\)，故原来的未分歧多项式 \(P_v(Z)\) 变为 \(P_v(\xi^d Z)\)。扭曲保持尖点性，因为幺幂根基上的行列式为一。令 \(\eta\) 为从常数域 Galois 群拉回的一维表示，并使算术生成元映为 \(\iota^{-1}(\xi^{-1})\)。其在 \(v\) 处几何 Frobenius 上的值为 \(\iota^{-1}(\xi^d)\)，所以 \(\sigma_\pi\otimes\eta\) 具有所求的局部多项式；它仍不可约且行列式为有限阶，故由整体对应的唯一性即得所求参数。扭曲后的中心特征是 \(\omega_\pi\chi^n\)。在一个有理点的统一化元上，\(\chi^n\) 的值为 \(\xi^n\ne1\)，两个中心特征不同，表示也就不同构。
 \end{solution}
 
 \begin{exercise}\label{n3:ex:ff-langlands-symmetric-square}
- 取 \(F=\mathbb F_5(T)\)，令 \(F'\) 为 \(Z^3-Z-T\) 的分裂域。证明 \(\operatorname{Gal}(F'/F)\simeq S_3\)。取该群的二维标准表示 \(V\) 并拉回到 \(G_F\)。求 \(\operatorname{Sym}^2 V\) 的不可约分解，并判断它能否是 \(\mathrm{GL}_3\) 的尖点表示在本章整体对应下的参数。
+ 取 \(F=\mathbb F_5(T)\)，令 \(F'\) 为 \(Z^3-Z-T\) 的分裂域。证明 \(\operatorname{Gal}(F'/F)\simeq S_3\)。取素数 \(\ell\ne5\)，把该群在 \(\overline{\mathbb Q}_\ell\) 上的二维标准表示 \(V\) 拉回到 \(G_F\)。求 \(\operatorname{Sym}^2 V\) 的不可约分解，并判断它能否是 \(\mathrm{GL}_3\) 的尖点表示在本章整体对应下的参数。
 \end{exercise}
 \begin{solution}
  若 \(z\in F\) 是根，则由 \(z^3-z=T\) 知 \(z\) 在无穷处有极点，否则左边在那里整。因 \(v_\infty(z)<0\)，有 \(v_\infty(z^3-z)=3v_\infty(z)\)，不可能等于 \(-1\)。三次多项式无有理根，故不可约。它的判别式 \(4-27T^2\) 在代数闭常数域上有两个不同的单零点，因而非零且在 \(F\) 中不是平方。分裂群是 \(S_3\) 的传递子群；三个根的差的交错乘积是判别式的平方根，群中必有奇置换，于是分裂群只能是 \(S_3\)。
 
- 在 \(\overline{\mathbb Q}_\ell\)（\(\ell\ne5\)）上，从三维置换表示中去掉常数直线便得 \(V\)。恒等元、对换及三循环在 \(V\) 上的特征值依次为 \((1,1),(1,-1),(\zeta_3,\zeta_3^2)\)。标准表示不可约，因为三循环的两条本征线被对换交换。取对称平方后，特征值为各对的两个平方及其乘积，故三个共轭类上的迹分别为 \(3,1,0\)。这些恰是 \(\mathbf 1\oplus V\) 的迹；有限群在特征零的表示由其特征标决定，所以 \(\operatorname{Sym}^2 V\simeq\mathbf 1\oplus V\)。原来的 \(V\) 行列式为符号特征，且只在有限多个位置分歧，满足二维整体对应的条件。其对称平方虽也有有限像，却已可约，故不能对应于三维的尖点表示。
+ 在 \(\overline{\mathbb Q}_\ell\)（\(\ell\ne5\)）上，从三维置换表示中去掉常数直线便得 \(V\)。恒等元、对换及三循环在 \(V\) 上的特征值依次为 \((1,1),(1,-1),(\zeta_3,\zeta_3^2)\)。标准表示不可约，因为三循环的两条本征线被对换交换。取对称平方后，若原特征值为 \(a,b\)，则新特征值为 \(a^2,ab,b^2\)，故三个共轭类上的迹分别为 \(3,1,0\)。这些恰是 \(\mathbf 1\oplus V\) 的迹；有限群在特征零的表示由其特征标决定，所以 \(\operatorname{Sym}^2 V\simeq\mathbf 1\oplus V\)。原来的 \(V\) 行列式为符号特征，且只在有限多个位置分歧，满足二维整体对应的条件。其对称平方虽也有有限像，却已可约，故不能对应于三维的尖点表示。
 \end{solution}

@@ -9,9 +9,9 @@
 \subsection{有限素数的 Euler 因子}
 \label{n3:subsec:3302:01}
 
-在素数 \(p\) 处选另一个素数 \(\ell\ne p\)，取 \(M\) 的 \(\ell\) 进实现 \(V_\ell\)，并将 Galois 作用限制到 \(\mathbb Q_p\) 的分解群。设 \(I_p\) 是惯性群，\(\Phi_p\) 是几何 Frobenius 的一个提升。它在剩余域上诱导 \(x\mapsto x^p\) 的逆。在 \(V_\ell^{I_p}\) 上，各种提升的作用相同。设已知所取实现的局部多项式有有理系数并与 \(\ell\) 无关，写
+设 \(M\) 是权 \(w\) 的纯动机。在素数 \(p\) 处选另一个素数 \(\ell\ne p\)，取 \(M\) 的 \(\ell\) 进实现 \(V_\ell\)，并将 Galois 作用限制到 \(\mathbb Q_p\) 的分解群。设 \(I_p\) 是惯性群，\(\Phi_p\) 是几何 Frobenius 的一个提升。它在剩余域上诱导 \(x\mapsto x^p\) 的逆。在 \(V_\ell^{I_p}\) 上，各种提升的作用相同。设已知所取实现的局部多项式有有理系数并与 \(\ell\) 无关，写
 \[
- P_p(M,T)=\det(1-T\Phi_p\mid V_\ell^{I_p}),\qquad
+ P_p(M,T)=\det(1-T\Phi_p\mid V_\ell^{I_p}),\quad
  L_p(M,s)=P_p(M,p^{-s})^{-1}.
 \]
 这里 \(L_p\) 表示复 \(L\) 函数在有限素数 \(p\) 的 Euler 因子。好素数处惯性作用平凡，几何 Frobenius 的每个特征值在复嵌入下都有绝对值 \(p^{w/2}\)。因此好素数处各因子的乘积在 \(\operatorname{Re}s>1+w/2\) 绝对收敛。事实上，若 \(d=\dim V_\ell\) 且 \(\sigma=\operatorname{Re}s\)，每个局部对数的绝对值至多是 \(d\sum_{k\ge1}p^{-k(\sigma-w/2)}/k\)。在所给半平面内，先对 \(k\) 再对 \(p\) 求和收敛。将有限多个坏因子也乘进去，便得到 \(L(M,s)\)。若只知道好素数处的兼容性，按此法先定义删去坏因子的乘积。两种乘积相差有限个局部多项式或其倒数，在特殊点需计入这些因子对值和消失阶的影响，正如\cref{n3:exm:bsd-removed-eleven-factor}所示。
@@ -31,7 +31,7 @@
 
 沿用第二卷第~26.3.1~小节的无穷处因子记号
 \[
- \Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+ \Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2),\quad
  \Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s).
 \]
 写 \(h^{a,b}=\dim_{\mathbb C}M^{a,b}\)。实位置的复共轭在 Betti 实现上诱导一个对合 \(F_\infty\)，把它按复线性延拓后，它交换 \(M^{a,b}\) 与 \(M^{b,a}\)。每一对 \(a<b\) 的分量贡献 \(h^{a,b}\) 个因子 \(\Gamma_{\mathbb C}(s-a)\)。若有中间分量 \(M^{a,a}\)，则 \(w=2a\)。在这个分量上，分别以 \(h^{a,a}_0,h^{a,a}_1\) 表示 \(F_\infty\) 的特征值为 \((-1)^a,(-1)^{a+1}\) 的子空间维数。合并两类贡献，得实处因子
@@ -47,7 +47,7 @@
 
 可以直接用 Tate 扭曲核对中间分量的符号。在 \(M(j)\) 中，\((a,b)\) 变为 \((a-j,b-j)\)，而 \(F_\infty\) 的作用乘以 \((-1)^j\)。原特征值 \((-1)^{a+\delta}\) 就变为 \((-1)^{a-j+\delta}\)，所以指标 \(\delta\) 保持原值，将式~\eqref{n3:eq:motivic-arch-factor}里的每个 \(s\) 换为 \(s+j\) 即可。在有限素数 \(p\ne\ell\) 处，\(\mathbb Q_\ell(j)\) 未分歧且几何 Frobenius 乘以 \(p^{-j}\)。原有的不变空间只须张量这条直线。因此
 \begin{equation}\label{n3:eq:motivic-twist-euler-arch}
- L_p(M(j),s)=L_p(M,s+j),\qquad
+ L_p(M(j),s)=L_p(M,s+j),\quad
  L_\infty(M(j),s)=L_\infty(M,s+j).
 \end{equation}
 
@@ -83,7 +83,7 @@
 对整数 \(m\)，若 \(L_\infty(M,s)\) 与 \(L_\infty(M^\vee,1-s)\) 在 \(s=m\) 都没有极点，则称 \(m\) 为 \(M\) 的\term[Delignelinjiezhengshu]{Deligne 临界整数}[Deligne critical integer]。\cite[定义~1.3]{Deligne1979Valeurs}这个判据完全取决于 Hodge 类型和复共轭作用，因而可在讨论中心值是否消失之前使用。
 
 \begin{proposition}\label{n3:prop:motivic-critical-hodge-test}
- 对每个满足 \(a<b,\ h^{a,b}>0\) 的类型，临界条件要求 \(a<m\le b\)。对每个 \(h^{a,a}_\delta>0\) 的分量，记 \(t=m-a\)。当 \(t\le0\) 时，临界条件要求 \(t+\delta\) 为奇数；当 \(t>0\) 时，它要求 \(t+\delta\) 为偶数。满足所有这些条件的整数恰是临界整数。
+ 设 \(M\) 是权 \(w\) 的纯动机，\(m\) 为整数。记 \(h^{a,b}\) 为 Hodge 型 \((a,b)\) 的重数，\(h^{a,a}_\delta\) 为中间分量上复共轭特征值 \((-1)^{a+\delta}\) 的重数（\(\delta=0,1\)）。对每个满足 \(a<b,\ h^{a,b}>0\) 的类型，临界条件要求 \(a<m\le b\)。对每个 \(h^{a,a}_\delta>0\) 的分量，记 \(t=m-a\)。当 \(t\le0\) 时，临界条件要求 \(t+\delta\) 为奇数；当 \(t>0\) 时，它要求 \(t+\delta\) 为偶数。满足所有这些条件的整数恰是临界整数。
 \end{proposition}
 \begin{proof}
  \(\Gamma_{\mathbb C}(z)\) 的极点是所有非正整数。与 \((a,b)\) 对应的因子在两端分别取自变量 \(m-a\) 和 \(1-m+b\)，因为对偶类型中较小的指标是 \(-b\)。这两个整数都为正，恰好要求 \(a<m\le b\)。

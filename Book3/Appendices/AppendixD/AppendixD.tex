@@ -18,11 +18,11 @@ Hilbert 模形式在全实域的每个实嵌入处各有一个复变量。Siegel
 \end{itemize}
 \end{learninggoals}
 
-复椭圆曲线的两个周期之比给出上半平面中的一点，更换格基相当于作分式线性变换。把两条复椭圆曲线取积，可以把两个周期比分别放在周期矩阵的对角线上。换一组保持极化的辛基后，非对角元也可能出现。要判断两个矩阵是否仍描述同一个带主极化的 Abel 曲面，需要先写出辛基变换对周期矩阵的作用。
+在复椭圆曲线的周期格上取正向基 \((\omega_1,\omega_2)\)，即 \(\operatorname{Im}(\overline{\omega_1}\omega_2)>0\)。周期比 \(\tau=\omega_2/\omega_1\) 就在上半平面中，改取另一组正向基相当于对 \(\tau\) 作整系数、行列式为一的分式线性变换。把两条复椭圆曲线取积，可以把两个周期比分别放在周期矩阵的对角线上。换一组保持极化的辛基后，非对角元也可能出现。要判断两个矩阵是否仍描述同一个带主极化的 Abel 曲面，需要先写出辛基变换对周期矩阵的作用。
 
 \ProseParagraphBreak
 
-实二次域也带来两个复变量。一个代数整数的两个实嵌入值分别平移这两个变量，所有这样的平移组成一个格。和第二卷公式~(24.6) 从尖点处的一个平移周期确定级数的指数一样，这里可以从整个平移格确定 Fourier 指标。\secref{n3:sec:D03}分别计算 Hilbert 模形式和 Siegel 模形式的指标，并说明哪些项会留在尖点的展开中。
+实二次域也带来两个复变量。一个代数整数的两个实嵌入值分别平移这两个变量，所有这样的平移组成一个格。在第二卷公式~(24.5)、(24.6) 中，尖点宽度 \(h\) 与平移乘子 \(e^{2\pi i\alpha}\) 共同决定了可能的 Fourier 频率 \((n+\alpha)/h\)。本附录所用的格平移乘子均为一，因此可直接由平移格求出 Fourier 指标。\secref{n3:sec:D03}分别计算 Hilbert 模形式和 Siegel 模形式的指标，并说明哪些项会留在尖点的展开中。
 
 \ProseParagraphBreak
 
@@ -48,7 +48,7 @@ Hilbert 模形式在全实域的每个实嵌入处各有一个复变量。Siegel
 \BookExercises
 
 \begin{exercise}\label{n3:ex:appd:width-two}
- 设 \(F=\mathbb Q(\sqrt2)\)。在平移格为 \(2\mathcal O_F\) 的尖点，求 Hilbert 模形式 Fourier 展开的指标格。把两个变量都取为 \(\tau\) 时，所有全正指标中，哪些项会并入 \(e^{\pi i\tau}\) 的系数？
+ 设 \(F=\mathbb Q(\sqrt2)\)。在平移格为 \(2\mathcal O_F\)、平移乘子恒为一的尖点，求 Hilbert 模形式 Fourier 展开的指标格。把两个变量都取为 \(\tau\) 时，所有全正指标中，哪些项会并入 \(e^{\pi i\tau}\) 的系数？
 \end{exercise}
 \begin{solution}
  写 \(\nu=a+b\sqrt2\)，其中 \(a,b\in\mathbb Q\)。沿平移格的基 \(2,2\sqrt2\) 分别平移时，指数项乘以 \(e^{2\pi i\operatorname{Tr}(2\nu)}\) 和 \(e^{2\pi i\operatorname{Tr}(2\sqrt2\,\nu)}\)。这两个因子都等于一，当且仅当 \(4a,8b\) 都是整数，所以指标格为 \(\tfrac14\mathbb Z+\tfrac{\sqrt2}{8}\mathbb Z\)。把两个变量都取为 \(\tau\)，指数项成为 \(e^{2\pi i\operatorname{Tr}(\nu)\tau}\)。为得到 \(e^{\pi i\tau}\)，须有 \(\operatorname{Tr}(\nu)=2a=1/2\)。写 \(b=m/8\)，全正要求 \(1/4+m\sqrt2/8\) 和 \(1/4-m\sqrt2/8\) 都为正，即 \(|m|<\sqrt2\)。取 \(m=-1,0,1\)，便得到需要相加的三个 Fourier 系数所对应的指标 \(\tfrac14-\tfrac{\sqrt2}{8},\ \tfrac14,\ \tfrac14+\tfrac{\sqrt2}{8}\)。
@@ -64,7 +64,7 @@ Hilbert 模形式在全实域的每个实嵌入处各有一个复变量。Siegel
 \begin{exercise}\label{n3:ex:appd:siegel-limit}
  二阶 Siegel 展开中取指标
  \[
- S=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},\qquad
+ S=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},\quad
  T=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
  \]
  固定 \(\tau\in\mathfrak H\)，令 \(Z=\operatorname{diag}(\tau,it)\) 且 \(t\to+\infty\)。比较两个指数项的极限，再找出一次整基变换，使秩一指标在变换后沿同一方向有非零极限。正定指标可能有这样的基变换吗？
@@ -98,7 +98,7 @@ Hilbert 模形式在全实域的每个实嵌入处各有一个复变量。Siegel
 \end{solution}
 
 \begin{exercise}\label{n3:ex:appd:degree-two-prime}
- 求\cref{n3:exm:appd:product-frobenius}中两条椭圆曲线的模五约化及其乘积在 \(\mathbb F_{25}\) 上的点数。再求五元域的几何 Frobenius 的平方在乘积的一次平展上同调上的迹。
+ 求\cref{n3:exm:appd:product-frobenius}中两条椭圆曲线的模五约化及其乘积在 \(\mathbb F_{25}\) 上的点数。再取素数 \(\ell\ne5\)，求五元域的几何 Frobenius 的平方在乘积的 \(\mathbb Q_\ell\) 系数一次平展上同调上的迹。
 \end{exercise}
 \begin{solution}
  对每条曲线，记五元域的几何 Frobenius 在一次上同调上的两个特征值为 \(\alpha,\beta\)。由例中的局部多项式，\(\alpha\beta=5\)，\(\alpha+\beta=a_5\)。二次扩域的几何 Frobenius 是原算子的平方，故迹为 \(\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=a_5^2-10\)。代入两条曲线的 \(a_5=-2,0\)，依次得到 \(-6,-10\)。从 \(25+1\) 分别减去两个迹，得点数 \(32,36\)，乘积的点数是 \(32\cdot36=1152\)。乘积的一次上同调是两个因子的一次上同调的直和，故所求迹为 \(-6-10=-16\)。
@@ -110,5 +110,5 @@ Hilbert 模形式在全实域的每个实嵌入处各有一个复变量。Siegel
 \begin{solution}
  在三个删去的几何点上取特征函数 \(e_\infty,e_i,e_{-i}\) 为基。绝对 Galois 群固定 \(e_\infty\)，并通过 \(\operatorname{Gal}(\mathbb Q(i)/\mathbb Q)\) 置换其余两个向量。由紧支集正合列，\(H_c^1\) 是此空间模去常数向量 \(e_\infty+e_i+e_{-i}\) 的商。在商空间中，\(e_\infty\) 的类张成平凡表示，\(e_i-e_{-i}\) 的类按 \(\chi\) 变换，二者线性无关，故 \(H_c^1\simeq\mathbb Q_\ell\oplus\mathbb Q_\ell(\chi)\)。由曲线的 Poincaré 对偶，\(H^1\simeq (H_c^1)^\vee(-1)\)。平凡特征和二次特征都等于各自的逆，故普通一次上同调就是上述直和的 \((-1)\) 次 Tate 扭转。
 
- 对好素数 \(p\)，几何 Frobenius 在 \(H_c^1\) 上的迹为 \(1+\chi(p)\)，在 \(H_c^2=\mathbb Q_\ell(-1)\) 上的迹为 \(p\)，而 \(H_c^0=0\)。迹公式给出点数 \(p-1-\chi(p)\)。三在 \(\mathbb Q(i)\) 中惰性，五分裂，故两处点数分别为 \(3-1+1=3\) 与 \(5-1-1=3\)。直接计数时，三元域上只删去无穷远点，五元域还须删去 \(x=2,-2\)。
+ 对素数 \(p\ne2,\ell\)，几何 Frobenius 在 \(H_c^1\) 上的迹为 \(1+\chi(p)\)，在 \(H_c^2=\mathbb Q_\ell(-1)\) 上的迹为 \(p\)，而 \(H_c^0=0\)。迹公式给出点数 \(p-1-\chi(p)\)。三在 \(\mathbb Q(i)\) 中惰性，五分裂，故两处点数分别为 \(3-1+1=3\) 与 \(5-1-1=3\)。直接计数时，三元域上只删去无穷远点，五元域还须删去 \(x=2,-2\)。
 \end{solution}

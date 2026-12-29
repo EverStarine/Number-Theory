@@ -17,7 +17,7 @@
 \end{itemize}
 \end{learninggoals}
 
-在曲线 \(y^2+y=x^3-x\) 上，令 \(x=0\) 就能找到有理点 \(P=(0,0)\)。我们希望知道，从原点开始反复加上或减去 \(P\)，能否得到曲线的全部有理点。为此先要证明 \(P\) 有无穷阶，排除与它独立的点，最后确定 \(P\) 在自由点群中生成的子群指数。
+在曲线 \(y^2+y=x^3-x\) 上，令 \(x=0\) 就能找到有理点 \(P=(0,0)\)。我们希望知道，从原点开始反复加上或减去 \(P\)，能否得到曲线的全部有理点。为此先要证明 \(P\) 有无穷阶，排除与它独立的点，再算出 \(P\) 在自由点群中生成的子群指数，并确定有理挠子群是否平凡。
 
 \ProseParagraphBreak
 
@@ -55,7 +55,7 @@
 \begin{solution}
  由乘法 Selmer 正合列，两次下降给出
  \[
-   \#\operatorname{Sha}[3]=\frac{3^4}{3\cdot3}=9,\qquad
+   \#\operatorname{Sha}[3]=\frac{3^4}{3\cdot3}=9,\quad
    \#\operatorname{Sha}[9]=\frac{3^5}{9\cdot3}=9 .
  \]
  前一子群包含在后一子群内，所以二者相等。若群中有阶 \(3^k\) 的元素，其中 \(k\ge2\)，用 \(3^{k-2}\) 乘它就得到一个阶九的元素，与上式矛盾。因此整个三主部分已经被三消去，且作为 \(\mathbb F_3\) 向量空间有九个元素，故其维数为二。
@@ -80,14 +80,14 @@
 \begin{solution}
  在源格的 \(\ell\) 阶挠点中，\(\mathcal O_K/\ell\mathcal O_K\simeq\mathbb F_\ell\times\mathbb F_\ell\) 按两个坐标作用。共 \(\ell+1\) 条直线中，两条坐标轴是稳定子群，商同源分别把格变为 \(\lambda^{-1}\) 和 \(\bar\lambda^{-1}\)。同源传递的 \(N\) 级结构保持原来选定的方向。由 Artin 作用公式，这两个点在椭圆商上的像分别为 \(\sigma_\lambda P_1\) 和 \(\sigma_\lambda^{-1}P_1\)，因为 \(\lambda\bar\lambda=(\ell)\) 是主理想。
 
- 其余直线的两个坐标均非零。\((\mathbb F_\ell^\times)^2\) 经两个坐标之比作用在这些直线上，对角子群作平凡作用，商群遂简单传递地作用。由环类群向理想类群的正合列，这个商群正是 \(\operatorname{Gal}(H_\ell/H)\)，这里 \(\mathcal O_K^\times=\{\pm1\}\) 的像已在对角子群内。代表直线可取由单位元生成的直线，对应的上格为 \(\ell^{-1}(\mathbb Z+\ell\mathcal O_K)\)，故所得点为 \(x_\ell\)。于是这些点在椭圆商上的像之和就是题中的迹。另一方面，所有 \(\ell+1\) 项之和由 Hecke 对应给出 \(a_\ell P_1\)。减去两条坐标轴的贡献即得公式。
+ 其余直线上每个非零向量的两个坐标均非零。\((\mathbb F_\ell^\times)^2\) 经两个坐标之比作用在这些直线上，对角子群作平凡作用，商群遂简单传递地作用。由环类群向理想类群的正合列，这个商群正是 \(\operatorname{Gal}(H_\ell/H)\)，这里 \(\mathcal O_K^\times=\{\pm1\}\) 的像已在对角子群内。代表直线可取由单位元生成的直线，对应的上格为 \(\ell^{-1}(\mathbb Z+\ell\mathcal O_K)\)，故所得点为 \(x_\ell\)。于是这些点在椭圆商上的像之和就是题中的迹。另一方面，所有 \(\ell+1\) 项之和由 Hecke 对应给出 \(a_\ell P_1\)。减去两条坐标轴的贡献即得公式。
 \end{solution}
 
 \begin{exercise}\label{n3:ex:heegner-isogeny-normalization}
- 设 \(\phi:X_0(N)\to E\) 是把无穷尖点送到原点的模参数化，\(\psi:E\to E'\) 是在 \(\mathbb Q\) 上定义的 \(d\) 次同源。取不变微分使 \(\psi^*\omega_{E'}=b\omega_E\)，并以 \(\phi^*\omega_E=c_\phi\,2\pi i f(z)\mathrm dz\) 定义 \(c_\phi\)。写 \(A(E)=(i/2)\int_{E(\mathbb C)}\omega_E\wedge\bar\omega_E\)。证明，同时把 \(\phi,y\) 换为 \(\psi\circ\phi,\psi(y)\) 后，\(A(E)\widehat h_E(y)/|c_\phi|^2\) 不变。
+ 设 \(\phi:X_0(N)\to E\) 是把无穷尖点送到原点的模参数化，\(\psi:E\to E'\) 是在 \(\mathbb Q\) 上定义的 \(d\) 次同源。取 \(y\in E(\overline{\mathbb Q})\)，选取不变微分使 \(\psi^*\omega_{E'}=b\omega_E\)，以 \(\phi^*\omega_E=c_\phi\,2\pi i f(z)\mathrm dz\) 定义 \(c_\phi\)。写 \(A(E)=(i/2)\int_{E(\mathbb C)}\omega_E\wedge\bar\omega_E\)。证明，同时把 \(\phi,y\) 换为 \(\psi\circ\phi,\psi(y)\) 后，\(A(E)\widehat h_E(y)/|c_\phi|^2\) 不变。
 \end{exercise}
 \begin{solution}
- 复同源是 \(d\) 层覆盖，故 \(dA(E')=|b|^2A(E)\)，而微分的复合拉回给出 \(c_{\psi\circ\phi}=bc_\phi\)。还要比较高度。由于 \(x_{E'}\circ\psi\) 在 \(P\mapsto-P\) 下不变，它经 \(x_E\) 分解为一个有理函数。\(x_E\) 和 \(x_{E'}\) 的次数都为二，比较复合次数得该有理函数的次数为 \(d\)。由\chapref{n3:ch:01}射影直线上的高度公式，
+ 复同源是 \(d\) 层覆盖，故 \(dA(E')=|b|^2A(E)\)，而微分的复合拉回给出 \(c_{\psi\circ\phi}=bc_\phi\)。还要比较高度。由于 \(x_{E'}\circ\psi\) 在 \(P\mapsto-P\) 下不变，它经 \(x_E\) 分解为一个有理函数。\(x_E\) 和 \(x_{E'}\) 的次数都为二，比较复合次数得该有理函数的次数为 \(d\)。将这个有理函数写成两个无公共零点的 \(d\) 次齐次式之比，由\cref{n3:thm:0104-morphism-height}，
  \[
       h_{x,E'}(\psi(Q))=d\,h_{x,E}(Q)+O(1),
  \]
@@ -113,7 +113,7 @@
  写 \(L(E,1+t)=a_rt^r+a_{r+1}t^{r+1}+O(t^{r+2})\)。完成函数具有与 \(r\) 相同的奇偶性，所以 \(C(1+t)L(E,1+t)\) 的 \(t^{r+1}\) 项为零。比较系数得 \(C(1)a_{r+1}+C'(1)a_r=0\)。因 \(a_j=L^{(j)}(E,1)/j!\)，
  \[
     L^{(r+1)}(E,1)=-(r+1)\frac{C'(1)}{C(1)}L^{(r)}(E,1),
-    \qquad \frac{C'(1)}{C(1)}=\tfrac12\log N-\log(2\pi)+\Gamma'(1).
+    \quad \frac{C'(1)}{C(1)}=\tfrac12\log N-\log(2\pi)+\Gamma'(1).
  \]
  这里用了 \(\Gamma(1)=1\)。强制消失的是完成函数的这一项，原 \(L\) 函数同次导数通常会留下所算的修正。
 \end{solution}

@@ -10,8 +10,8 @@
 
 \begin{learninggoals}
 \begin{itemize}
- \item 用自由消解和 Koszul 复形计算换底后的上同调，辨认导出完成中额外出现的扭。
- \item 验证晶体棱柱、Breuil--Kisin 棱柱和分圆塔的完美棱柱满足定义，并检验商环的有界扭条件。
+ \item 用自由消解和 Koszul 复形计算换底后的上同调，辨认挠元对导出完成的影响。
+ \item 验证晶体棱柱、Breuil--Kisin 棱柱和分圆塔的完美棱柱满足定义，并检验商环的有界挠条件。
  \item 对给定的底棱柱写出 Hodge--Tate、de Rham、晶体及平展比较所用的映射，在基点或仿射直线上检验所得复形。
  \item 在曲线的一个经典点用两个整格计算向量丛的相对位置，并写出秩一未分歧特征对应的 Weil 参数。
 \end{itemize}
@@ -33,17 +33,17 @@
 \input{Part08/Chapter36/Section3604}
 
 \begin{chaptersummary}
-用两项自由复形表示乘 \(p^m\) 的映射，再作导出张量，可以在换底后同时计算核和余核。对一个棱柱，还须说明从底环到其商环采用哪个映射。在 Breuil--Kisin 棱柱中，直接取商将 \(u\) 送到统一化元 \(\pi\)，先施 Frobenius 则将 \(u\) 送到 \(\pi^p\)。对光滑仿射形式概形，将它的棱柱上同调复形沿第一条映射换底，各次上同调是带扭转的微分模。沿第二条映射换底并完成，得到 de Rham 复形。对完美底棱柱作平展比较时，还须反演棱柱理想并取导出不动点。
+用两项自由复形表示乘 \(p^m\) 的映射，再作导出张量，可以在换底后同时计算核和余核。对一个棱柱，还须说明从底环到其商环采用哪个映射。在 Breuil--Kisin 棱柱中，直接取商将 \(u\) 送到统一化元 \(\pi\)，先施 Frobenius 则将 \(u\) 送到 \(\pi^p\)。对底棱柱的商环上的光滑仿射 \(p\) 进形式概形，将它的棱柱上同调复形沿第一条映射换底，各次上同调是带扭转的微分模。沿第二条映射换底并完成，得到 de Rham 复形。对完美底棱柱作模 \(p^n\) 的平展比较时，先作导出约化，再反演棱柱理想的生成元，最后取 Frobenius 的导出不动点。
 
 \ProseParagraphBreak
 
-Fargues--Fontaine 曲线上的计算也用到整格。在同一个点处比较两个整格，可以由初等因子读出向量丛修改的相对位置。
+Fargues--Fontaine 曲线上的计算也用到整格。在同一个点处比较两个整格，可以由初等因子读出向量丛修改的相对位置。对秩二的丛，商长为一的子格与剩余域上二维空间的直线一一对应。
 \end{chaptersummary}
 
 \BookExercises
 
 \begin{exercise}\label{n3:ex:prism-transition-tor}
- 设 \(a\ge1\)，令 \(M=\mathbb Z_p/p^a\)。对 \(n\ge1\) 计算 \(M\otimes^{\mathbf L}_{\mathbb Z_p}\mathbb Z/p^n\) 的上同调，以及从第 \(n+1\) 层到第 \(n\) 层的映射。用这些映射计算导出逆极限。
+ 设 \(a\) 为正整数，令 \(M=\mathbb Z_p/p^a\mathbb Z_p\)。对正整数 \(n\) 计算 \(M\otimes^{\mathbf L}_{\mathbb Z_p}\mathbb Z/p^n\) 的上同调，以及从第 \(n+1\) 层到第 \(n\) 层的映射。用这些映射计算导出逆极限。
 \end{exercise}
 \begin{solution}
  用 \(\mathbb Z_p\xrightarrow{p^a}\mathbb Z_p\) 消解 \(M\)，把两项放在 \(-1,0\) 次。模 \(p^n\) 后，零次上同调为 \(\mathbb Z/p^{\min(a,n)}\)，负一次为
@@ -62,7 +62,7 @@ Fargues--Fontaine 曲线上的计算也用到整格。在同一个点处比较�
 \end{solution}
 
 \begin{exercise}\label{n3:ex:prism-q-cyclotomic}
- 置 \(A=\mathbb Z_p[\![T]\!]\)、\(q=1+T\)，在 \(A\) 上取固定 \(\mathbb Z_p\)、满足 \(\varphi(q)=q^p\) 的 Frobenius 提升。证明 \(d=1+q+\cdots+q^{p-1}\) 生成有界棱柱理想，并识别 \(A/(d)\)。这是 Bhatt 与 Scholze 的 \(q\)-晶体棱柱。\cite[例~1.3(4)]{BhattScholze2022Prisms}
+ 置 \(A=\mathbb Z_p[\![T]\!]\)、\(q=1+T\)，在 \(A\) 上取固定 \(\mathbb Z_p\)、满足 \(\varphi(q)=q^p\) 的 Frobenius 提升。令 \(d=1+q+\cdots+q^{p-1}\)。证明 \((A,(d))\) 是有界棱柱，并识别 \(A/(d)\)。这是 Bhatt 与 Scholze 的 \(q\)-晶体棱柱。\cite[例~1.3(4)]{BhattScholze2022Prisms}
 \end{exercise}
 \begin{solution}
  代入 \(T\mapsto(1+T)^p-1\) 得到连续环同态，模 \(p\) 即为 Frobenius。多项式 \(d=((1+T)^p-1)/T\) 首一，次数为 \(p-1\)，常数项为 \(p\)，其余非首项系数均被 \(p\) 整除。故 \(d\) 是非零因子，且 \((p,d)=(p,T^{p-1})\)。后者的幂与 \((p,T)\) 的幂互相包含到任意给定的深度，由\cref{n3:exm:prism-power-series-complete}的正则序列计算，\(A\) 对它导出完备。
@@ -71,7 +71,7 @@ Fargues--Fontaine 曲线上的计算也用到整格。在同一个点处比较�
 \end{solution}
 
 \begin{exercise}\label{n3:ex:prism-two-divisors}
- 仍令 \(A=\mathbb Z_p[\![u]\!]\)，这次取 \(\varphi(u)=u^p\)。对 \(e\ge1\) 置 \(d=u^e-p\)，\(S=A/(d)\)。计算 \(S\otimes_A^{\mathbf L} A/(\varphi(d))\)，并求其零次上同调作为 \(S\)-模的长度。
+ 仍令 \(A=\mathbb Z_p[\![u]\!]\)，这次取 \(\varphi(u)=u^p\)。对正整数 \(e\) 置 \(d=u^e-p\)，\(S=A/(d)\)。计算 \(S\otimes_A^{\mathbf L} A/(\varphi(d))\)，并求其零次上同调作为 \(S\)-模的长度。
 \end{exercise}
 \begin{solution}
  对 \(u^e-p\) 用 Eisenstein 判别法，得 \(S=\mathbb Z_p[\pi]\)，其中 \(\pi^e=p\)。它是以 \(\pi\) 为统一化元的离散赋值环，剩余域为 \(\mathbb F_p\)。因 \(\varphi(d)=u^{ep}-p\ne0\)，可用乘以 \(\varphi(d)\) 的两项自由复形消解第二因子。张量 \(S\) 后，微分成为乘以
@@ -97,7 +97,7 @@ Fargues--Fontaine 曲线上的计算也用到整格。在同一个点处比较�
  设 \(M=\mathbb Z_p e_1\oplus\mathbb Z_p e_2\)，自同构 \(F\) 固定 \(e_1\) 并把 \(e_2\) 送到 \(e_2+p e_1\)。计算 \(\operatorname{fib}(F-1:M\to M)\) 的上同调，以及该复形模 \(p\) 后的上同调。指出只把 \(M^F\) 模 \(p\) 会漏掉的元素。
 \end{exercise}
 \begin{solution}
- 将 \(M\xrightarrow{F-1}M\) 放在 \(0,1\) 次。微分把 \(xe_1+ye_2\) 送到 \(py e_1\)，故 \(H^0=\mathbb Z_p e_1\)，而 \(H^1=(\mathbb Z/p)e_1\oplus\mathbb Z_p e_2\)。两项均自由，直接模 \(p\) 就算出了导出约化；此时微分为零，两次上同调都是 \(\mathbb F_p^2\)。零次中新增的是 \(\bar e_2\)。把它提升回 \(e_2\)，对其施 \(F-1\) 再除以 \(p\)，得 \(e_1\)；它在原 \(H^1\) 中的类恰是非零的 \(p\) 阶元素。这也具体算出了连接映射。
+ 将 \(M\xrightarrow{F-1}M\) 放在 \(0,1\) 次。微分把 \(xe_1+ye_2\) 送到 \(py e_1\)，故 \(H^0=\mathbb Z_p e_1\)，而 \(H^1=(\mathbb Z/p)e_1\oplus\mathbb Z_p e_2\)。复形的两项都是自由模，直接模 \(p\) 就算出了导出约化；此时微分为零，两次上同调都是 \(\mathbb F_p^2\)。零次中新增的是 \(\bar e_2\)。把它提升回 \(e_2\)，对其施 \(F-1\) 再除以 \(p\)，得 \(e_1\)；它在原 \(H^1\) 中的类恰是非零的 \(p\) 阶元素。这也具体算出了连接映射。
 \end{solution}
 
 \begin{exercise}\label{n3:ex:prism-double-modification}
@@ -108,7 +108,7 @@ Fargues--Fontaine 曲线上的计算也用到整格。在同一个点处比较�
 \end{solution}
 
 \begin{exercise}\label{n3:ex:prism-integral-characters}
- 设 \(E\) 为剩余特征 \(p\) 的局部域，取素数 \(\ell\ne p\)，在 \(\overline{\mathbb Q}_\ell\) 中取本原 \(\ell\) 次单位根 \(\zeta\)，置 \(\mathcal O=\mathbb Z_\ell[\zeta]\)。用 \(\chi(x)=\zeta^{v_E(x)}\) 与平凡特征比较。求各自的非分歧 Weil 参数，并判断把 \(\mathcal O\) 按其极大理想约化后，这两个特征是否仍能区分。
+ 设 \(E\) 为剩余特征 \(p\) 的局部域，取素数 \(\ell\ne p\)，在 \(\overline{\mathbb Q}_\ell\) 中取本原 \(\ell\) 次单位根 \(\zeta\)，置 \(\mathcal O=\mathbb Z_\ell[\zeta]\)。用 \(\chi(x)=\zeta^{v_E(x)}\) 与平凡特征比较。按统一化元对应几何 Frobenius 的约定，求各自的未分歧 Weil 参数，并判断把 \(\mathcal O\) 按其极大理想约化后，这两个特征是否仍能区分。
 \end{exercise}
 \begin{solution}
  取 \(v_E\) 在统一化元上为一，并取把统一化元送到几何 Frobenius 的互反规范。两个参数在惯性群上都平凡，在几何 Frobenius 上分别取 \(\zeta\) 和 \(1\)。因此它们是两个不同的秩一参数。它们保持系数域 \(\mathbb Q_\ell(\zeta)\) 的整数环。模其极大理想后，\(\zeta\) 的像满足 \(X^\ell-1=(X-1)^\ell\)，在剩余域中只能等于一。两个约化特征遂在 \(W_E\) 的每个元素上相等。这里必须指定所用的理想：在整数环本身，Frobenius 的两个取值仍不相等。

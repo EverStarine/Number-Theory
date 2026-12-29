@@ -17,7 +17,7 @@
 
 \ProseParagraphBreak
 
-还要在各个有限素数处考察这些类能否延拓。满足延拓条件的类构成子空间 \(A=H^{j+1}_{\mathcal M}(X,\mathbb Q(n))_{\mathbb Z}\)。若 \(X\) 有正则、固有且平坦的整模型 \(\mathcal X/\mathbb Z\)，就从 \(K_k(\mathcal X)\otimes\mathbb Q\) 的同一特征子空间向泛纤维作限制，取其像。一般情形，取一个固有、满且泛有限的态射 \(Y\to X\)，其中 \(Y\) 有这样的整模型。检验一个类是否属于 \(A\)，只须将它拉回到 \(Y\)，看它是否来自模型上的类。Scholl 证明这个判据与所选的态射及模型无关。下标 \(\mathbb Z\) 表示延拓条件，\(A\) 仍是有理向量空间。\cite[第~1.1.5~节、定理~1.1.6、推论~1.3.4]{Scholl2000Integral}
+还要在各个有限素数处考察这些类能否延拓。满足延拓条件的类构成子空间 \(A=H^{j+1}_{\mathcal M}(X,\mathbb Q(n))_{\mathbb Z}\)。若 \(X\) 有正则、射影且平坦的整模型 \(\mathcal X/\mathbb Z\)，就从 \(K_k(\mathcal X)\otimes\mathbb Q\) 的同一特征子空间向泛纤维作限制，取其像。一般情形，取一个固有、满且泛有限的态射 \(Y\to X\)，其中 \(Y\) 有这样的整模型。检验一个类是否属于 \(A\)，只须将它拉回到 \(Y\)，看它是否来自模型上的类。Scholl 证明这个判据与所选的态射及模型无关。下标 \(\mathbb Z\) 表示延拓条件，\(A\) 仍是有理向量空间。\cite[第~1.1.2、1.1.5~节、定理~1.1.6、推论~1.3.4]{Scholl2000Integral}
 
 \ProseParagraphBreak
 
@@ -29,14 +29,14 @@
 若一个类的投影为零，它在 \(\mathbb R(n)\) 方向上，系数共轭只使它乘以 \((-1)^n\)。它原本属于 \(F^n\)，因而也属于 \(\overline{F^n}\)。因 \(2n>j\)，权 \(j\) 的 Hodge 分解中没有两个指标同时至少为 \(n\) 的分量，故此类为零。最后的商就是这一范围内的 Deligne 上同调。取最高外幂，便在 \(\det_{\mathbb R}D\) 中得到一条有理直线 \(\mathcal B=\det_{\mathbb Q}W\otimes(\det_{\mathbb Q}U)^\vee\)。下文在这条线上选基来度量 \(s_0\) 处的首项。\cite[第~2.1--2.3、7.1~节]{Nekovar1994Beilinson}
 
 \begin{conjecture}[Beilinson 特殊值猜想]\label{n3:conj:motivic-geometric-leading}
- 在上述条件下，Beilinson 调节映射 \(r_{\mathcal D}:A\to D\) 延拓为实同构 \(A\otimes\mathbb R\simeq D\)。记 \(L^*(h^j(X),s_0)\) 为 \(L(h^j(X),s)\) 在 \(s_0\) 处第一个非零的 Taylor 系数，则在 \(\det_{\mathbb R}D\) 中有
+ 设 \(X/\mathbb Q\) 光滑射影，\(j,n\) 为整数，\(0\le j\le 2\dim X\)，\(j-2n\le-3\)，\(s_0=j+1-n\)。设 \(L(h^j(X),s)\) 满足上述收敛与延拓假设及函数方程。记 \(A=H^{j+1}_{\mathcal M}(X,\mathbb Q(n))_{\mathbb Z}\)，\(D=H^{j+1}_{\mathcal D}(X_{\mathbb R},\mathbb R(n))\)，取上述短正合列给出的有理直线 \(\mathcal B\subseteq\det_{\mathbb R}D\)。则 Beilinson 调节映射 \(r_{\mathcal D}:A\to D\) 延拓为实同构 \(A\otimes\mathbb R\simeq D\)。记 \(L^*(h^j(X),s_0)\) 为 \(L(h^j(X),s)\) 在 \(s_0\) 处第一个非零的 Taylor 系数，则在 \(\det_{\mathbb R}D\) 中有
  \[
        (\det r_{\mathcal D})(\det_{\mathbb Q}A)
           = L^*(h^j(X),s_0)\,\mathcal B .
  \]
 \end{conjecture}
 
-函数方程把 \(s_0\) 处的完成函数值与 \(n\) 处的非零值相联系，因此消失阶就是实处 \(\Gamma\) 因子的极点总重数。对每一对 Hodge 型 \((a,b),(b,a)\)（\(a<b\)），\(W\) 贡献 \(h^{a,b}\) 维。因 \(2n>j\)，只有 \(b\ge n\) 时 \(F^n\) 才从中扣去这 \(h^{a,b}\) 维。这与 \(\Gamma_{\mathbb C}(s_0-a)=\Gamma_{\mathbb C}(b+1-n)\) 恰在 \(b<n\) 时有一阶极点一致。若有中间型 \((a,a)\)，由于 \(a<n\)，它不进入 \(F^n\)。其 \(\Gamma_{\mathbb R}\) 因子的自变量 \(a+1-n+\delta\) 非正，故有极点恰当 \((-1)^{a+\delta}=(-1)^{n-1}\)，也就是这一特征子空间在扭曲后进入 \(W\) 的条件。因此总重数就是 \(\dim_{\mathbb R}D\)。
+函数方程把 \(s_0\) 处的完成函数值与 \(n\) 处的非零值相联系，因此消失阶就是实处 \(\Gamma\) 因子的极点总重数。对每一对 Hodge 型 \((a,b),(b,a)\)（\(a<b\)），\(W\) 贡献 \(h^{a,b}\) 维。因 \(2n>j\)，只有 \(b\ge n\) 时 \(F^n\) 才从中扣去这 \(h^{a,b}\) 维。这与 \(\Gamma_{\mathbb C}(s_0-a)=\Gamma_{\mathbb C}(b+1-n)\) 恰在 \(b<n\) 时有一阶极点一致。若有中间型 \((a,a)\)，由于 \(a<n\)，它不进入 \(F^n\)。其 \(\Gamma_{\mathbb R}\) 因子的自变量 \(a+1-n+\delta\) 非正，故有极点当且仅当 \((-1)^{a+\delta}=(-1)^{n-1}\)，也就是这一特征子空间在扭曲后进入 \(W\) 的条件。因此总重数就是 \(\dim_{\mathbb R}D\)。
 
 \ProseParagraphBreak
 
@@ -72,20 +72,20 @@
 \]
 
 \begin{proposition}\label{n3:prop:motivic-negative-order}
- \(\zeta_F(s)\) 在 \(s=1-m\) 处的消失阶为 \(d_m\)。
+ 设数域 \(F\) 有 \(r_1\) 个实位置、\(r_2\) 个复位置，\(m\ge2\) 为整数。则 \(\zeta_F(s)\) 在 \(s=1-m\) 处的消失阶为 \(d_m\)，即 \(m\) 为偶数时取 \(r_2\)，为奇数时取 \(r_1+r_2\)。
 \end{proposition}
 \begin{proof}
- 完成的 Dedekind zeta 函数含有 \(r_1\) 个 \(\Gamma_{\mathbb R}(s)\) 与 \(r_2\) 个 \(\Gamma_{\mathbb C}(s)\)。对第二卷定理~6.6.2 取平凡特征，完成函数在 \(1-m\) 处的值等于它在 \(m\) 处的值。后者非零且有限，因为 \(m>1\)，Euler 乘积绝对收敛并取正值。每个 \(\Gamma_{\mathbb C}(s)\) 在 \(1-m\) 处有一阶极点。每个 \(\Gamma_{\mathbb R}(s)\) 则恰在 \(1-m\) 为负偶数时有一阶极点，即 \(m\) 为奇数时有一阶极点。判别式的幂在此解析且非零，故 \(\zeta_F\) 必恰以 \(d_m\) 阶零点消去这些极点。
+ 完成的 Dedekind \(\zeta\) 函数含有 \(r_1\) 个 \(\Gamma_{\mathbb R}(s)\) 与 \(r_2\) 个 \(\Gamma_{\mathbb C}(s)\)。对第二卷定理~6.6.2 取平凡特征，完成函数在 \(1-m\) 处的值等于它在 \(m\) 处的值。后者非零且有限，因为 \(m>1\)，Euler 乘积绝对收敛并取正值。每个 \(\Gamma_{\mathbb C}(s)\) 在 \(1-m\) 处有一阶极点。每个 \(\Gamma_{\mathbb R}(s)\) 则恰在 \(1-m\) 为负偶数时有一阶极点，即 \(m\) 为奇数时有一阶极点。判别式的幂在此解析且非零，故当 \(d_m>0\) 时，\(\zeta_F\) 必恰以 \(d_m\) 阶零点消去这些极点。当 \(d_m=0\) 时，各因子都正则且非零，因而 \(\zeta_F(1-m)\ne0\)。
 \end{proof}
 
-算术一侧的秩由 Borel 定理给出。\(K_{2m-2}(\mathcal O_F)\) 有限，\(K_{2m-1}(\mathcal O_F)\) 有限生成，其调节映射的核为挠子群，像是 \(V_m(F)\) 中的满格。因此 \(K_{2m-1}(\mathcal O_F)\) 的秩就是上面由函数方程算出的消失阶。\cite[定理~2.1，第~5--6~页]{BurnsDeJeuGanglRahmYasaki2021Regulators}
+由 Quillen 的有限生成定理，\(K_{2m-2}(\mathcal O_F)\) 和 \(K_{2m-1}(\mathcal O_F)\) 都有限生成。Borel 的秩定理给出前者的秩为零，故前者有限。对后者，Borel 定理说明调节映射的核为挠子群，像是 \(V_m(F)\) 中的满格。因此 \(K_{2m-1}(\mathcal O_F)\) 的秩就是上面由函数方程算出的消失阶。\cite[第~2~页第~1.1~节及第~5--6~页定理~2.1]{BurnsDeJeuGanglRahmYasaki2021Regulators}
 
 \subsection{首项与调节子格}
 \label{n3:subsec:3304:02}
 
 在 \(V_m(F)\) 中取各坐标属于 \(\mathbb Z(m-1)=(2\pi i)^{m-1}\mathbb Z\) 的格，规定它的余体积为一。以这个体积单位度量 \(\operatorname{reg}_{m,F}K_{2m-1}(\mathcal O_F)\) 的余体积，记为 \(R_m(F)>0\)。若 \(d_m=0\)，两个格都只有零向量，计算余体积的空行列式等于一，故 \(R_m(F)=1\)。于是 Borel 定理关于首项的结论可写为
 \begin{equation}\label{n3:eq:motivic-zeta-rational-reg}
- q_{m,F}:=\frac{\zeta_F^*(1-m)}{R_m(F)}\in\mathbb Q^\times,\qquad
+ q_{m,F}:=\frac{\zeta_F^*(1-m)}{R_m(F)}\in\mathbb Q^\times,\quad
  \zeta_F^*(1-m)=\frac{\zeta_F^{(d_m)}(1-m)}{d_m!}.
 \end{equation}
 \symidx{\(R_m(F)\)：数域高阶 Beilinson 调节子的余体积}
@@ -124,7 +124,7 @@
  v_p\bigl(\#K_{2m-2}(\mathcal O_F)\bigr)
     -v_p\bigl(\#K_{2m-1}(\mathcal O_F)_{\rm tors}\bigr).
 \end{equation}
-左边先作式~\eqref{n3:eq:motivic-zeta-rational-reg}的实数除法，所得数已知为非零有理数，因而可以对它取 \(p\) 进赋值。这里的 Dedekind zeta 函数保留所有有限位置的 Euler 因子，相应的 \(K\) 群取在整数环上。这一表述利用了整 Chern 类映射：在奇素数 \(p\) 处，它把 \(K_{2m-j}(\mathcal O_F)\otimes\mathbb Z_p\) 与 \(H^j_{\mathrm{\acute et}}(\mathcal O_F[1/p],\mathbb Z_p(m))\) 相联系，其中 \(j=1,2\)。当 \(F/\mathbb Q\) 为交换扩张时，原文推论~2.6 证明了含全部素数的首项公式。式~\eqref{n3:eq:motivic-odd-valuation}是它在奇素数处的推论；在二处则还要计及实位置与整比较映射的修正。\cite[式~(2.2)、定理~2.3及推论~2.6]{BurnsDeJeuGanglRahmYasaki2021Regulators}
+左边先作式~\eqref{n3:eq:motivic-zeta-rational-reg}的实数除法，所得数已知为非零有理数，因而可以对它取 \(p\) 进赋值。这里的 Dedekind \(\zeta\) 函数保留所有有限位置的 Euler 因子，相应的 \(K\) 群取在整数环上。这一表述利用了整 Chern 类映射：在奇素数 \(p\) 处，它把 \(K_{2m-j}(\mathcal O_F)\otimes\mathbb Z_p\) 与 \(H^j_{\mathrm{\acute et}}(\mathcal O_F[1/p],\mathbb Z_p(m))\) 相联系，其中 \(j=1,2\)。当 \(F/\mathbb Q\) 为交换扩张时，原文推论~2.6 证明了含全部素数的首项公式。式~\eqref{n3:eq:motivic-odd-valuation}是它在奇素数处的推论；在二处则还要计及实位置与整比较映射的修正。\cite[式~(2.2)、定理~2.3及推论~2.6]{BurnsDeJeuGanglRahmYasaki2021Regulators}
 
 \begin{example}\label{n3:exm:motivic-gaussian-negative-one}
  对虚二次域 \(F\) 和 \(m=2\)，上引原文的例~2.7 还计入了二处的因子，所得已证等式是
@@ -133,7 +133,7 @@
  \]
  取 \(F=\mathbb Q(i)\)。其判别式为 \(-4\)，故可取 \(\pi^{-s}\Gamma(s)\zeta_F(s)\) 为完成函数。写 \(s=-1+t\)，因 \(\Gamma(-1+t)=-1/t+O(1)\)，\cref{n3:prop:motivic-negative-order}表明完成函数在 \(-1\) 处等于 \(-\pi\zeta'_F(-1)\)。由函数方程，这也等于它在二处的值 \(\pi^{-2}\zeta_F(2)\)。把 \(\zeta_F(s)\) 分解为 \(\zeta(s)L(s,\chi_{-4})\)，代入 \(\zeta(2)=\pi^2/6\)，得
  \[
- \zeta'_F(-1)=-\frac{L(2,\chi_{-4})}{6\pi},\qquad
+ \zeta'_F(-1)=-\frac{L(2,\chi_{-4})}{6\pi},\quad
  \#K_2(\mathbb Z[i])\,R_2(\mathbb Q(i))
       =\frac{2}{\pi}\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^2}.
  \]

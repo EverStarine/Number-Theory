@@ -9,7 +9,7 @@
 \subsection{Hecke 代数的局部分解}
 \label{n3:subsec:2603:01}
 
-固定奇素数 \(p\)，令 \(\mathcal O\) 是有限扩张 \(E/\mathbb Q_p\) 的整数环，\(\varpi\) 是统一化元，\(k=\mathcal O/(\varpi)\)。在固定层的权二尖形式空间上，取各 Hecke 算子及所需的菱形算子生成的整 Hecke 代数，再把系数扩张到 \(\mathcal O\)，记所得代数为 \(\mathbf T\)。例如在 \(\Gamma_0(N)\) 和平凡特征的情形，只需取 \(T_n\) 在整 Fourier 展开格上的作用。这样的格有限自由，算子代数是其自同态环的一个 \(\mathcal O\)-子模，故有限且无挠，在离散赋值环上也就自由。权二情形的整结构及生成元见\cite[引理~4.1~及其前文]{DarmonDiamondTaylor1995Fermat}。
+固定奇素数 \(p\)，令 \(\mathcal O\) 是有限扩张 \(E/\mathbb Q_p\) 的整数环，\(\varpi\) 是统一化元，\(k=\mathcal O/(\varpi)\)。在固定层的权二尖点形式空间上，取各 Hecke 算子及所需的钻石算子生成的整 Hecke 代数，再把系数扩张到 \(\mathcal O\)，记所得代数为 \(\mathbf T\)。例如在 \(\Gamma_0(N)\) 和平凡特征的情形，只需取 \(T_n\) 在整 Fourier 展开格上的作用。这样的格有限自由，算子代数是其自同态环的一个 \(\mathcal O\)-子模，故有限且无挠，在离散赋值环上也就自由。权二情形的整结构及生成元见\cite[引理~4.1~及其前文]{DarmonDiamondTaylor1995Fermat}。
 
 \ProseParagraphBreak
 
@@ -45,7 +45,7 @@
 这里的 \(\operatorname{Frob}_\ell\) 取算术 Frobenius，每个分量上相应矩阵的迹和行列式分别为 \(a_\ell(f)\) 与 \(\ell\)。代数 \(T\) 有限自由。它只有一个剩余系统：各坐标映射模 \(\varpi\) 后相同，而各坐标的单位向量作为 \(T\)-模生成整个乘积环（因为 \(T\) 含有对角标量 \(\mathcal O\)），故乘积环在 \(T\) 上有限整，所以 \(T\) 的每个极大理想都是乘积环某个极大理想的缩回。故 \(T\) 是剩余域为 \(k\) 的完备局部环。
 
 \begin{proposition}\label{n3:prop:hecke-valued-descent}
- 在上述权二、奇素数及共同绝对不可约剩余表示的假设下，可以选择整基，使各个新形式的表示合成连续表示 \(\rho_T:G_{\mathbb Q,S}\to\operatorname{GL}_2(T)\)。它的行列式是 \(p\) 进分圆特征，且对每个 \(\ell\notin S\) 有 \(\operatorname{tr}\rho_T(\operatorname{Frob}_\ell)=T_\ell\)。
+ 设 \(p\) 是奇素数，\(\mathcal F\) 是特征平凡、具有共同绝对不可约剩余表示的有限非空权二新形式集，\(T\) 是由各 \(T_\ell\)（\(\ell\notin S\)）生成的上述代数。则可以选择整基，使各个新形式的表示合成连续表示 \(\rho_T:G_{\mathbb Q,S}\to\operatorname{GL}_2(T)\)。它的行列式是 \(p\) 进分圆特征，且对每个 \(\ell\notin S\) 有 \(\operatorname{tr}\rho_T(\operatorname{Frob}_\ell)=T_\ell\)。
 \end{proposition}
 \begin{proof}
  先取各分量表示的直积，矩阵元此时属于 \(\prod_f\mathcal O\)。其迹在各个好素数的 Frobenius 上都在 \(T\) 中。由\cref{n3:prop:frobenius-dense-comparison}，这些共轭类在每个有限商上遍历全部共轭类；迹连续，且有限 \(\mathcal O\)-模 \(T\) 紧，从而在乘积环中闭。于是每个群元素的迹都属于 \(T\)。
@@ -101,4 +101,4 @@
  例如 \(T_2=1-z\)，所以它在 \(T/3T\) 中还带有非零的一阶项。若先把两个坐标各自模三，就只能得到 \((1,1)\)。这两种约化不同，是因为 \(z/3=(0,1)\) 不在 \(T\) 中。
 \end{example}
 
-设想手中只有到这个具体 \(T\) 的满射，即使知道其所有特征零点和模三切空间，也还不能断定核为零。令 \(g(Z)=Z(Z-3)\)，在 \(\mathbb Z_3[[Z]]\) 中以 \((Zg,3g)\) 代替 \((g)\)，就得到一个满射到 \(T\) 的环。它的核由 \(g\) 的剩余类生成，且非零：若 \(g=(Za+3b)g\)，在整环中约去 \(g\) 就会得到 \(1\in(Z,3)\)。这个核被三消去，逆置三后消失。由于 \(g\in(3,Z)^2\)，两边向 \(\mathbb F_3[\varepsilon]/(\varepsilon^2)\) 的局部 \(\mathbb Z_3\)-代数映射也完全一样。\hyperref[n3:sec:2604]{下一节}将允许表示在若干新素数处有受控的分歧，从附加层的整结构中取得判断核是否消失的信息。
+即使一个到 \(T\) 的满射在特征零上诱导同构，在模三切空间上也诱导同构，它的核仍可能非零。令 \(g(Z)=Z(Z-3)\)。因为 \(T\) 是完备局部环，且 \(z^j=3^{j-1}z\)（\(j\ge1\)），将上述多项式呈示在 \((3,Z)\) 处完备化仍得到 \(T\simeq\mathbb Z_3[[Z]]/(g)\)。现在以 \((Zg,3g)\) 代替 \((g)\)，就得到从 \(\mathbb Z_3[[Z]]/(Zg,3g)\) 到 \(T\) 的自然满射。它的核由 \(g\) 的剩余类生成，且非零：若 \(g=(Za+3b)g\)，在整环中约去 \(g\) 就会得到 \(1\in(Z,3)\)。这个核被三消去，逆置三后消失。由于 \(g\in(3,Z)^2\)，两边向 \(\mathbb F_3[\varepsilon]/(\varepsilon^2)\) 的局部 \(\mathbb Z_3\)-代数映射也完全一样。\hyperref[n3:sec:2604]{下一节}将允许表示在若干新素数处有受控的分歧，从附加层的整结构中取得判断核是否消失的信息。

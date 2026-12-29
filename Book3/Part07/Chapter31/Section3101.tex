@@ -48,7 +48,7 @@
 识别为有限群之间的完美配对。对偶局部条件是 \(L_v^\perp\)，即与 \(L_v\) 中每个类配对均为零的类。对 \(E[p^m]\)，Weil 配对识别两个系数模。局部 Abel 簇对偶将对一个 Kummer 类的配对识别为对偶一侧的类在 \(H^1(K_v,E)[p^m]\) 中的像与局部点的配对。因而这个类与所有局部点配对都为零，当且仅当它在 \(H^1(K_v,E)[p^m]\) 中的像为零，也就是原类属于 Kummer 子群。\cite[第一章推论 2.3 及定理 3.2]{Milne-ADT}
 
 \begin{proposition}\label{n3:prop:selmer-unramified-annihilator}
- 设 \(v\) 是不在 \(p\) 上方的有限素位，且 \(M\) 在 \(v\) 处未分歧，则 \(M\) 与 \(M^*\) 的未分歧条件互为正交补。
+ 设 \(v\) 是数域 \(K\) 的有限素位，\(v\nmid p\)，\(M\) 是被 \(p^m\) 消去、在 \(v\) 处未分歧的有限 Galois 模。令 \(M^*=\operatorname{Hom}(M,\mu_{p^m})\)。则在局部 Tate 配对下， \(M\) 与 \(M^*\) 的未分歧条件互为正交补。
 \end{proposition}
 \begin{proof}
  由于单位根模在此处也未分歧，可在剩余域上先取两个类的杯积。这个杯积属于 \(H^2(k_v,\mu_{p^m})\)。有限域的 \(p\) 上同调维数为一，所以杯积为零，膨胀后仍为零。又因有限群自同态的核与余核等阶，未分歧子群的阶是 \(\#M^{\mathrm{Fr}_v=1}=\#H^0(K_v,M)\)。对 \(M^*\) 同理。在剩余特征异于 \(p\) 的位置，局部 Euler 示性数公式与局部对偶给出
@@ -67,7 +67,7 @@
 
 把条件逐处放宽为 \(L_v\subset L'_v\)。整体上有多少新类，取决于局部允许的增量能否与对偶 Selmer 群正交。以下用 \(B^\vee=\operatorname{Hom}(B,\mathbb Q/\mathbb Z)\) 表示有限群的对偶。
 \begin{proposition}\label{n3:prop:selmer-change-local}
- 写 \(S_L=H^1_L(K,M)\)，\(S^*_{L^\perp}=H^1_{L^\perp}(K,M^*)\)，并对 \(L'\) 采用同样的记号。有正合列
+ 设 \(K\) 为数域，\(p\) 为奇素数，有限 Galois 模 \(M\) 被 \(p^m\) 消去，\(M^*=\operatorname{Hom}(M,\mu_{p^m})\)。取包含无穷位、\(p\) 上方素位及 \(M\) 的所有分歧素位的有限集 \(S\)。设两组局部条件在 \(S\) 外均为未分歧条件，在每个 \(v\in S\) 处满足 \(L_v\subseteq L'_v\)。写 \(S_L=H^1_L(K,M)\)，\(S^*_{L^\perp}=H^1_{L^\perp}(K,M^*)\)，并对 \(L'\) 采用同样的记号。有正合列
  \[
  \begin{aligned}
  0\longrightarrow S_L\longrightarrow S_{L'}\longrightarrow
@@ -100,7 +100,7 @@
 
 在实位置，复共轭 \(c\) 的阶为二。奇数 \(p\) 时，在有限 \(p\) 群上可除以二取平均，正次上同调及修正的零次上同调均为零。若取 \(p=2\)，整体对偶在实位置使用 Tate 上同调。周期分解的微分交替为 \(c-1\) 与 \(1+c\)，所以
 \[
- \widehat H^0(\mathbb R,M)=M^{c=1}/(1+c)M,\qquad
+ \widehat H^0(\mathbb R,M)=M^{c=1}/(1+c)M,\quad
  H^1(\mathbb R,M)=\ker(1+c)/(c-1)M .
 \]
 例如对具有平凡作用的 \(\mathbb Z/4\mathbb Z\)，两群分别为模二的商与二挠子群，各有两个元素。以下分圆塔的控制定理取奇素数，因此无穷位置没有这项贡献。

@@ -21,7 +21,7 @@
 \begin{example}\label{n3:exm:appe-crystalline-filtrations}
  在 \(D=\mathbb Q_p e_1\oplus\mathbb Q_p e_2\) 上规定
  \[
-       \varphi e_1=e_2,\qquad \varphi e_2=p^3 e_1,\qquad N=0 .
+       \varphi e_1=e_2,\quad \varphi e_2=p^3 e_1,\quad N=0 .
  \]
  固定直线 \(M=\mathbb Q_p e_1\)，先后取 \((a,b)=(0,3)\) 与 \((a,b)=(1,2)\)，分别定义
  \[
@@ -32,9 +32,9 @@
      0,& i>b .
    \end{cases}
  \]
- 两套滤过各有两个一维的分次分量，分别位于次数 \(a,b\)，所以 \(t_H(D)=a+b=3\)。另一方面，\(\det\varphi=-p^3\)，故 \(t_N(D)=3\)。若 \(D\) 有真 \(\varphi\)-稳定直线，则 \(X^2-p^3\) 在 \(\mathbb Q_p\) 中有根，可是其根的赋值为 \(3/2\)，不属于 \(\mathbb Q_p^\times\) 的赋值群。因而只须检验整个空间的等式 \(t_H(D)=t_N(D)\)，即可知两套滤过都弱可容许。由\cref{n3:thm:weakly-admissible-semista}得到两个晶体表示。
+ 两套滤过各有两个一维的分次分量，分别位于次数 \(a,b\)，所以 \(t_H(D)=a+b=3\)。另一方面，\(\det\varphi=-p^3\)，故 \(t_N(D)=3\)。若 \(D\) 有真 \(\varphi\)-稳定直线，则 \(X^2-p^3\) 在 \(\mathbb Q_p\) 中有根，可是其根的赋值为 \(3/2\)，不属于 \(\mathbb Q_p^\times\) 的赋值群。因而只须检验整个空间的等式 \(t_H(D)=t_N(D)\)，即可知两套滤过都弱可容许。由\cref{n3:thm:weakly-admissible-semista}得到两个半稳定表示。由于 \(N=0\)，它们都是晶体表示。
 
- 为核对绝对不可约性，假设把系数扩张到有限扩张 \(L\) 后，表示有一条 Galois 不变直线。晶体表示的子表示仍是晶体表示，取周期后得到 \(D\otimes_{\mathbb Q_p}L\) 里一条 \(\varphi\)-稳定的 \(L\)-直线，它带有诱导滤过，并且自身弱可容许。见 \cite[定理~5.2.1、命题~6.3.3、定理~9.3.4]{BrinonConrad2009PadicHodge}。这里改变的是系数，故 \(\varphi\) 在线性扩张时固定 \(L\)。若再扩张系数使 \(X^2-p^3\) 分裂，候选直线只能是两条特征线之一。两条线上的特征值都有赋值 \(3/2\)，所以按 \(L\)-维数计算的 Newton 数都是 \(3/2\)。按 \(\mathbb Q_p\)-维数计算，会在 Hodge 数和 Newton 数上同时乘 \([L:\mathbb Q_p]\)。另一方面，\(\varphi e_1=e_2\)，所以这两条线都不同于 \(M\otimes_{\mathbb Q_p}L\)。任何一条线与它的交都是零，故其诱导滤过只在 \(a\) 处跳跃，Hodge 数为 \(a\)。取 \(a=0\) 或 \(1\) 时，Hodge 数均不等于 \(3/2\)，与弱可容许性矛盾。
+ 为核对绝对不可约性，设存在有限扩张 \(L/\mathbb Q_p\)，使表示扩张系数到 \(L\) 后有一条 Galois 不变直线。晶体表示的子表示仍是晶体表示，取周期后得到 \(D\otimes_{\mathbb Q_p}L\) 里一条 \(\varphi\)-稳定的 \(L\)-直线，它带有诱导滤过，并且自身弱可容许。见 \cite[定理~5.2.1、命题~6.3.3、定理~9.3.4]{BrinonConrad2009PadicHodge}。这里改变的是系数，故 \(\varphi\) 在线性扩张时固定 \(L\)。必要时再扩大 \(L\)，使 \(X^2-p^3\) 分裂。候选直线只能是两条特征线之一。仍取 \(v_p(p)=1\)，这两条线上的特征值都有赋值 \(3/2\)，所以按 \(L\)-维数计算的 Newton 数都是 \(3/2\)。按 \(\mathbb Q_p\)-维数计算，会在 Hodge 数和 Newton 数上同时乘 \([L:\mathbb Q_p]\)。另一方面，\(\varphi e_1=e_2\)，所以这两条线都不同于 \(M\otimes_{\mathbb Q_p}L\)。任何一条线与它的交都是零，故其诱导滤过只在 \(a\) 处跳跃，Hodge 数为 \(a\)。取 \(a=0\) 或 \(1\) 时，Hodge 数均不等于 \(3/2\)，与弱可容许性矛盾。
 
  两个表示的滤过跳跃不同，故其滤过模不同构，相应的晶体表示也不同构。它们具有同一个未加滤过的 \(\varphi\)-模，故有相同的 Weil--Deligne 参数。不过，\(p\) 进局部对应将它们送到两个不同构的 Banach 表示；从相同的 Weil--Deligne 参数无法区分这两种结果。
 \end{example}

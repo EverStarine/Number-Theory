@@ -13,7 +13,7 @@
 
 \ProseParagraphBreak
 
-对每个真标准抛物子群 \(P\)，令 \(U\) 为其幺幂根基，即上分块三角矩阵中对角块均为单位矩阵的子群。若对一切 \(g\) 均有
+对每个真标准抛物子群 \(P\)，令 \(U\) 为其幺幂根基，即上分块三角矩阵中对角块均为单位矩阵的子群。若对每个这样的 \(P\) 和一切 \(g\in G(\mathbb A_F)\) 均有
 \[
        \int_{U(F)\backslash U(\mathbb A_F)} f(ug)\,\mathrm du=0 ,
 \]
@@ -57,7 +57,7 @@
 \label{n3:subsec:3404:04}
 
 \begin{theoremdefinition}[Laurent Lafforgue]\label{n3:thm:ff-global-langlands}
- 设 \(X/\mathbb F_q\) 为光滑射影几何连通曲线，\(F=\mathbb F_q(X)\)，\(n\ge1\)，取素数 \(\ell\nmid q\)，并固定 \(\iota:\overline{\mathbb Q}_\ell\simeq\mathbb C\)。中心特征有限阶的 \(\mathrm{GL}_n(\mathbb A_F)\) 不可约尖点自守表示，与行列式有限阶、几乎处处未分歧且可在 \(\mathbb Q_\ell\) 的某个有限扩张上定义的 \(n\) 维连续不可约 \(\overline{\mathbb Q}_\ell\) 表示 \(G_F\to\mathrm{GL}_n(\overline{\mathbb Q}_\ell)\)，在同构类之间有唯一的双射 \(\pi\mapsto\sigma_\pi\)，使式~\eqref{n3:eq:ff-langlands-local-poly}在共同未分歧处成立。对应双方的分歧位置完全相同。这个双射称为\term[hanshuyuLanglandsduiying]{函数域上的 Langlands 对应}[Langlands correspondence over function fields]。
+ 设 \(X/\mathbb F_q\) 为光滑射影几何连通曲线，\(F=\mathbb F_q(X)\)，\(n\ge1\)，取素数 \(\ell\nmid q\)，并固定 \(\iota:\overline{\mathbb Q}_\ell\simeq\mathbb C\)。中心特征有限阶的 \(\mathrm{GL}_n(\mathbb A_F)\) 不可约尖点自守表示，与行列式有限阶、几乎处处未分歧且可在 \(\mathbb Q_\ell\) 的某个有限扩张上定义的 \(n\) 维连续不可约 \(\overline{\mathbb Q}_\ell\) 表示 \(G_F\to\mathrm{GL}_n(\overline{\mathbb Q}_\ell)\)，在同构类之间有唯一的双射 \(\pi\mapsto\sigma_\pi\)，使每个共同未分歧处 \(v\) 的 Satake 参数，按重数恰为 \(\sigma_\pi\) 在几何 Frobenius \(\Phi_v\) 上的特征值经 \(\iota\) 所得的像，即满足式~\eqref{n3:eq:ff-langlands-local-poly}。对应双方的分歧位置完全相同。这个双射称为\term[hanshuyuLanglandsduiying]{函数域上的 Langlands 对应}[Langlands correspondence over function fields]。
 \end{theoremdefinition}
 
 秩一情形是类域论，秩二情形由 Drinfeld 证明。任意秩的存在性采用 Laurent Lafforgue 定理。其证明在两条腿的 shtuka 的上同调中同时考察 Hecke 作用和两份 Galois 作用，以迹公式分离出所求表示；由 Galois 一侧回到自守一侧时还用到自守 \(L\) 函数的逆定理。进一步取两组对应 \(\pi\leftrightarrow\sigma_\pi\)、\(\pi'\leftrightarrow\sigma_{\pi'}\)。原文证明在每个位置，\(\pi_v\times\pi'_v\) 的 Rankin--Selberg 局部 \(L\) 因子与 \(\sigma_{\pi,v}\otimes\sigma_{\pi',v}\) 的局部 \(L\) 因子相等；在相同的局部加法特征与相容的测度规范下，两侧的局部 \(\varepsilon\) 因子也相等。\cite[引言第~2--3~页、定理~VI.9、命题~VI.11]{Lafforgue-Chtoucas}

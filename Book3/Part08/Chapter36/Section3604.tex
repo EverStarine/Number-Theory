@@ -4,7 +4,7 @@
 \section{Fargues–Fontaine 曲线与局部 Langlands 参数}
 \label{n3:sec:3604}
 
-\hyperref[n3:ch:35]{上一章}给出了两个不同的混合特征域，它们的倾斜彼此同构。固定一个代数闭的倾斜域后，每选一个它在 \(\mathbb Q_p\) 上的非倾斜化，就得到 Witt 向量环中一个 Fontaine 同态的核。按 Frobenius 作用取轨道后，这些非倾斜化对应于 Fargues--Fontaine 曲线上的经典点。下面再在一个经典点处更换向量丛的整格，写出局部 Hecke 对应的一次修改。
+\hyperref[n3:ch:35]{上一章}给出了两个不同的混合特征域，它们的倾斜彼此同构。固定一个代数闭的倾斜域 \(F\) 后，每选一个它在 \(\mathbb Q_p\) 上的非倾斜化，就得到 Witt 向量环中一个 Fontaine 同态的核。这里的赋值只计到等价，允许把绝对值换成它的正实数次幂。这样，\(F\) 上的 Frobenius 保持赋值的等价类。按 Frobenius 作用取轨道后，这些非倾斜化对应于 Fargues--Fontaine 曲线上的经典点。下面再在一个经典点处更换向量丛的整格，写出局部 Hecke 对应的一次修改。
 
 \subsection{Fargues–Fontaine 曲线}
 \label{n3:subsec:3604:01}
@@ -17,7 +17,7 @@
 
 \ProseParagraphBreak
 
-写 \(X=X_{F,E}\)。对最简分数 \(\lambda=d/h\)，其中 \(h>0\)，曲线上有稳定向量丛 \(\mathcal O_X(\lambda)\)，其秩为 \(h\)，次数为 \(d\)。例如取整数 \(n\) 时，把 \(Y\) 上的平凡线丛沿轨道用 \(p^{-n}\varphi\) 黏合，便得到 \(\mathcal O_X(n)\)。这里下降用的半线性算子有斜率 \(-n\)，所得线丛的次数是 \(n\)。对于在 \(F\) 上的这条曲线，向量丛分类定理断言，每个向量丛都同构于有限个 \(\mathcal O_X(\lambda)\) 的直和，各斜率及其重数唯一。斜率是次数除以秩；一个向量丛半稳定，是指其每个非零子丛的斜率均不超过全丛的斜率。\cite[第~II.2~节第~58~页、定理~II.2.14]{FarguesScholzeGeometrizationV4}
+写 \(X=X_{F,E}\)。对最简分数 \(\lambda=d/h\)，其中 \(h>0\)，曲线上有稳定向量丛 \(\mathcal O_X(\lambda)\)，其秩为 \(h\)，次数为 \(d\)。例如取整数 \(n\) 时，把 \(Y\) 上的平凡线丛沿轨道用 \(p^{-n}\varphi\) 黏合，便得到 \(\mathcal O_X(n)\)。这里下降用的半线性算子有斜率 \(-n\)，所得线丛的次数是 \(n\)。对于在 \(F\) 上的这条曲线，向量丛分类定理断言，每个向量丛都同构于有限个 \(\mathcal O_X(\lambda)\) 的直和，各斜率及其重数唯一。斜率是次数除以秩；一个向量丛半稳定，是指每个秩严格介于零和全丛秩之间的子丛的斜率均不超过全丛的斜率。若对这些子丛都成立严格不等式，就称它稳定。\cite[第~II.2~节第~58~页、定理~II.2.14]{FarguesScholzeGeometrizationV4}
 
 \newpage
 \begin{example}\label{n3:exm:ff-rank-two}
@@ -50,18 +50,18 @@
 
 \ProseParagraphBreak
 
-沿该对应作层的拉回与推出，并利用修改腿上的 Weil 群作用，可以构造同\chapref{n3:ch:34}类似的出游算子。每个不可约光滑 \(\overline{\mathbb Q}_\ell\)-表示从平凡 \(G\)-丛对应的子叠作零延拓，得到构造所需的层对象。Fargues 与 Scholze 证明，这些算子在该对象上的标量值唯一确定一个连续半单参数的共轭类。在环面情形，所得参数与局部类域论相容。\cite[第~I.9~节，命题~I.9.1、定理~I.9.6(i)]{FarguesScholzeGeometrizationV4}
+沿该对应作层的拉回与推出，并利用修改腿上的 Weil 群作用，可以构造同\chapref{n3:ch:34}类似的出游算子。给定 \(G(E)\) 的一个不可约光滑 \(\overline{\mathbb Q}_\ell\)-表示，先把它看作平凡 \(G\)-丛所对应的子叠上的层，再将这个层作零延拓。Fargues 与 Scholze 证明，这些算子在该对象上的标量值唯一确定一个连续半单参数的共轭类。在环面情形，所得参数与局部类域论相容。\cite[第~I.9~节，命题~I.9.1、定理~I.9.6(i)]{FarguesScholzeGeometrizationV4}
 
 \begin{example}\label{n3:exm:local-unramified-parameter}
- 在 \(G=\mathbb G_m\) 时，给定 \(a\in\overline{\mathbb Q}_\ell^\times\)，令 \(\chi(x)=a^{v_E(x)}\)，其中统一化元的赋值为一。这是 \(E^\times\) 的非分歧光滑特征。取把统一化元送到几何 Frobenius 的互反映射，所得参数在惯性群上平凡，且在几何 Frobenius 上取值 \(a\)。因 \(W_E/I_E\) 由该元生成，全部取值已经确定。固定这个参数后，算术 Frobenius 是几何 Frobenius 的逆，所以它在算术 Frobenius 上取 \(a^{-1}\)。
+ 在 \(G=\mathbb G_m\) 时，给定 \(a\in\overline{\mathbb Q}_\ell^\times\)，令 \(\chi(x)=a^{v_E(x)}\)，其中统一化元的赋值为一。这是 \(E^\times\) 的未分歧光滑特征。取把统一化元送到几何 Frobenius 的互反映射，所得参数在惯性群上平凡，且在几何 Frobenius 上取值 \(a\)。因 \(W_E/I_E\) 由该元生成，全部取值已经确定。固定这个参数后，算术 Frobenius 是几何 Frobenius 的逆，所以它在算术 Frobenius 上取 \(a^{-1}\)。
 \end{example}
 
 \subsection{整格的指数}
 \label{n3:subsec:3604:04}
 
-为了说明格的指数为何需要在整系数上计算，先在 \(\mathbb Z_p\) 上比较两条格，再分别反演 \(p\) 和模 \(p\)。例如设 \(\Lambda=\mathbb Z_p e_1\oplus\mathbb Z_p e_2\)，取 \(m\ge1\) 与
+为了说明格的指数为何需要在整系数上计算，先在 \(\mathbb Z_p\) 上比较两个格，再分别反演 \(p\) 和模 \(p\)。例如设 \(\Lambda=\mathbb Z_p e_1\oplus\mathbb Z_p e_2\)，取正整数 \(m\)，令
 \(\Lambda_m=\mathbb Z_p e_1\oplus p^m\mathbb Z_p e_2\)。
-包含映射的余核是 \(\mathbb Z/p^m\mathbb Z\)。张量 \(\mathbb Q_p\) 后，该映射变成同构，各个 \(m\) 都给出同一个有理空间。若先模 \(p\)，第二个基向量 \(p^m e_2\) 在 \(\Lambda_m/p\Lambda_m\) 中非零，在 \(\Lambda/p\Lambda\) 中却映为零。这里多出的核恰是对上述余核取 \(\operatorname{Tor}_1^{\mathbb Z_p}(-,\mathbb F_p)\) 所得的一维空间。因而在比较定理中把整系数的导出换底换成有理换底，会丢掉这里算出的指数。
+包含映射的余核是 \(\mathbb Z/p^m\mathbb Z\)。张量 \(\mathbb Q_p\) 后，该映射变成同构，各个 \(m\) 都给出同一个有理空间。若先模 \(p\)，第二个基向量 \(p^m e_2\) 在 \(\Lambda_m/p\Lambda_m\) 中非零，在 \(\Lambda/p\Lambda\) 中却映为零。这里多出的核恰是对上述余核取 \(\operatorname{Tor}_1^{\mathbb Z_p}(-,\mathbb F_p)\) 所得的一维空间。所以只比较有理空间会丢掉格的指数，模 \(p\) 也只能看出这个指数被 \(p\) 整除。
 
 \subsection{向量丛的局部修正}
 \label{n3:subsec:3604:05}
@@ -70,4 +70,4 @@
 
 \ProseParagraphBreak
 
-记 \(D=B_{\mathrm{dR}}^+\)。在秩二的格 \(D^2\) 中，将第一个基向量乘以 \(\xi\)，得到子格 \(L=\xi D e_1\oplus D e_2\)。商 \(D^2/L\) 是剩余域的一份副本。一般地，只规定商的长度为一时，商会被 \(\xi\) 消去，故 \(\xi D^2\subseteq L\)。此时 \(L/\xi D^2\) 是 \((F^\sharp)^2\) 中的一条直线。反过来，任一直线在约化映射 \(D^2\to(F^\sharp)^2\) 下的原像都是这样的格。故固定原格和长度一的下修正，所有选择由 \(\mathbb P^1(F^\sharp)\) 参数化。这样便算出了固定修改点、原格和相对位置时，Hecke 纤维在剩余域上的点。要从各纤维得到局部 Langlands 参数，还需对整个 Hecke 对应构造平展层的上同调，并比较不同修正点合并时的算子；这些步骤由几何 Satake 等价和出游算子的构造完成。\cite[第~I.6--I.9~节]{FarguesScholzeGeometrizationV4}
+记 \(D=B_{\mathrm{dR}}^+\)。在秩二的格 \(D^2\) 中，将第一个基向量乘以 \(\xi\)，得到子格 \(L=\xi D e_1\oplus D e_2\)。商 \(D^2/L\) 是剩余域的一份副本。一般地，只规定商的长度为一时，商会被 \(\xi\) 消去，故 \(\xi D^2\subseteq L\)。此时 \(L/\xi D^2\) 是 \((F^\sharp)^2\) 中的一条直线。反过来，任一直线在约化映射 \(D^2\to(F^\sharp)^2\) 下的原像都是这样的格。故固定原格后，长度一的下修正由 \(\mathbb P^1(F^\sharp)\) 参数化。这样便算出了固定修改点、原格和相对位置时，Hecke 纤维在剩余域上的点。要从各纤维得到局部 Langlands 参数，还需对整个 Hecke 对应构造平展层的上同调，并比较不同修正点合并时的算子；这些步骤由几何 Satake 等价和出游算子的构造完成。\cite[第~I.6--I.9~节]{FarguesScholzeGeometrizationV4}

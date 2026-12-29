@@ -51,11 +51,11 @@
            \bigoplus_{h\ge0}\mathfrak m^h/\mathfrak m^{h+1}
                    \simeq k[X,Y]
 \]
-由 \(\varpi,T\) 的一次像生成。设 \(I\) 是一个非零理想。取每个非零 \(f\in I\) 的最低次非零齐次分量，由这些分量生成 \(k[X,Y]\) 中的理想。多项式环是 Noether 环，故可从 \(I\) 取有限个 \(f_1,\ldots,f_s\)，使它们的首项已生成这个齐次理想。
+由 \(\varpi,T\) 的一次像生成。设 \(I\) 是一个非零理想。对每个非零 \(f\in I\)，取唯一的 \(h\) 使 \(f\in\mathfrak m^h\setminus\mathfrak m^{h+1}\)。称 \(f\) 在 \(\mathfrak m^h/\mathfrak m^{h+1}\) 中的像为它的首项。所有这些首项在 \(k[X,Y]\) 中生成一个齐次理想。多项式环是 Noether 环，故可从 \(I\) 取有限个 \(f_1,\ldots,f_s\)，使它们的首项已生成这个齐次理想。
 
 \ProseParagraphBreak
 
-给定 \(g\in I\)，若其首项的次数是 \(h\)，就把这个首项写成各 \(f_i\) 首项的齐次线性组合，把组合系数提升到 \(\Lambda\) 中再从 \(g\) 减去相应的 \(\sum_i b_i f_i\)。所得差属于 \(I\cap\mathfrak m^{h+1}\)。如果差非零就重复消去。随着 \(h\) 增大，第 \(i\) 个系数每次的改变量都属于 \(\mathfrak m^{h-h_i}\)，其中 \(h_i\) 为 \(f_i\) 的首项次数，没有用到的系数取零。因此各系数在 \(\Lambda\) 中收敛；余项趋于零，便得 \(g\in(f_1,\ldots,f_s)\)。这就证明所有理想均有限生成。环的维数还可由下面的多项式分解直接算出。
+给定 \(g\in I\)，若其首项的次数是 \(h\)，就把这个首项写成各 \(f_i\) 首项的齐次线性组合，把组合系数提升到 \(\Lambda\) 中再从 \(g\) 减去相应的 \(\sum_i b_i f_i\)。所得差属于 \(I\cap\mathfrak m^{h+1}\)。如果差非零就重复消去。若 \(f_i\) 的首项次数为 \(h_i\)，则 \(h<h_i\) 时无须用到 \(f_i\)，\(h\ge h_i\) 时第 \(i\) 个系数的改变量属于 \(\mathfrak m^{h-h_i}\)。随着 \(h\) 增大，各系数在 \(\Lambda\) 中收敛；余项趋于零，便得 \(g\in(f_1,\ldots,f_s)\)。这就证明所有理想均有限生成。环的维数还可由下面的多项式分解直接算出。
 
 \subsection{Weierstrass 除法与预备定理}
 \label{n3:subsec:2902:04}
@@ -63,14 +63,14 @@
 设 \(F\in\mathcal O[T]\) 首一，次数为 \(d\)，并满足 \(F\equiv T^d\bmod\varpi\)。称这样的 \(F\) 为\term[Weierstrassduoxiangshi]{Weierstrass 多项式}[distinguished polynomial]。允许 \(d=0\)，此时 \(F=1\)。有限层关系 \(\omega_n\) 就是次数为 \(p^n\) 的一个例子。
 
 \begin{theorem}[Weierstrass 除法与预备定理]\label{n3:thm:iwasawa-preparation}\termidx[Weierstrassyubeidingli]{Weierstrass 预备定理}\foreignidx{Weierstrass preparation theorem}\termidx[Weierstrasschufadingli]{Weierstrass 除法定理}\foreignidx{Weierstrass division theorem}
- 设 \(\mathcal O\) 为完备离散赋值环，\(R=\mathcal O[[T]]\)。若 \(f\in R\) 至少有一个单位系数，且第一个单位系数的下标为 \(d\)，则每个 \(g\in R\) 唯一地写成
+ 设 \(\mathcal O\) 为完备离散赋值环，\(\varpi\) 为统一化元，\(R=\mathcal O[[T]]\)。若 \(f\in R\) 至少有一个单位系数，且第一个单位系数的下标为 \(d\)，则每个 \(g\in R\) 唯一地写成
  \[
                        g=qf+r,\qquad q\in R,\quad r\in\mathcal O[T],\quad\deg r<d .
  \]
  这里允许零余式，\(d=0\) 时余式必为零。一般地，每个非零 \(f\in R\) 都有唯一分解 \(f=\varpi^a uF\)，其中 \(a\ge0\)，\(u\) 为单位，\(F\) 为 Weierstrass 多项式。
 \end{theorem}
 \begin{proof}
- 对任意级数 \(b=\sum b_jT^j\)，记 \(H(b)=\sum_{j\ge d} b_jT^{j-d}\)，即删去前 \(d\) 项再把下标平移 \(d\)。将 \(f\) 写成 \(T^dv+c\)，其中 \(v=H(f)\) 的常数项为单位，\(\deg c<d\) 且 \(c\in\varpi R\)。于是 \(v^{-1}f=T^d+b\)，其中 \(b=v^{-1}c\in\varpi R\)。先求除以 \(T^d+b\) 的商 \(s\)。要使 \(g-s(T^d+b)\) 不含次数达到 \(d\) 的项，恰须
+ 对任意级数 \(b=\sum b_jT^j\)，记 \(H(b)=\sum_{j\ge d} b_jT^{j-d}\)，即删去前 \(d\) 项再把下标平移 \(d\)。将 \(f\) 写成 \(T^dv+c\)，其中 \(v=H(f)\) 的常数项为单位，\(\deg c<d\) 且 \(c\in\varpi R\)。于是 \(v^{-1}f=T^d+b\)，其中 \(b=v^{-1}c\in\varpi R\)。先求除以 \(T^d+b\) 的商 \(s\)。要使 \(g-s(T^d+b)\) 不含次数大于或等于 \(d\) 的项，恰须
  \[
                             s=H(g)-H(bs).
  \]
@@ -98,7 +98,7 @@
 \label{n3:subsec:2902:05}
 
 \begin{proposition}\label{n3:prop:iwasawa-primes}
- \(\Lambda=\mathcal O[[T]]\) 是二维正则局部整环，也是唯一分解整环。其高度一素理想分别由 \(\varpi\) 或一个不可约的 Weierstrass 多项式生成，在这些素理想处的局部化都是离散赋值环。
+ 设 \(\mathcal O\) 为 \(p\) 进数域的整数环，\(\varpi\) 为统一化元。则 \(\Lambda=\mathcal O[[T]]\) 是二维正则局部整环，也是唯一分解整环。其高度一素理想分别由 \(\varpi\) 或一个不可约的 Weierstrass 多项式生成，在这些素理想处的局部化都是离散赋值环。
 \end{proposition}
 \begin{proof}
  由预备定理，只须分解 Weierstrass 多项式。由 Gauss 引理，这样一个首一多项式可以在 \(\mathcal O[T]\) 中写成首一不可约多项式的乘积。对每个因子模 \(\varpi\) 约化，首项仍为一，乘积是 \(T^d\)，所以每个因子也是 Weierstrass 多项式。设 \(P\) 是其中之一，则除法给出

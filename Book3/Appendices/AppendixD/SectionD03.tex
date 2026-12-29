@@ -4,7 +4,7 @@
 \section{高维模形式的 Fourier 展开}
 \label{n3:sec:D03}
 
-第二卷公式~(24.3) 用模曲线在尖点处的平移宽度确定局部参数。把尖点移到 \(\infty\) 后，若在新坐标 \(z\) 中平移宽度为 \(N\)，局部参数就是 \(e^{2\pi iz/N}\)。有多个实方向可供平移时，需要先找出这些平移向量组成的格。能够出现在 Fourier 展开中的指数项必须在该格的每次平移下都保持原值。
+第二卷公式~(24.3) 用模曲线在尖点处的平移宽度确定局部参数。把尖点移到 \(\infty\) 后，若在新坐标 \(z\) 中平移宽度为 \(N\)，局部参数就是 \(e^{2\pi iz/N}\)。有多个实方向可供平移时，先找出相应的平移格。以下只取变换因子为一的格平移，因而 Fourier 展开中的每个指数项都须在这些平移下保持原值。
 
 \ProseParagraphBreak
 
@@ -35,24 +35,24 @@
 \begin{example}\label{n3:exm:appd:trace-one}
  再取 \(F=\mathbb Q(\sqrt5)\)，\(\mathcal O_F=\mathbb Z[\omega]\)。将 \(\nu\in F\) 写成 \((r+s\omega)/\sqrt5\)，其中 \(r,s\in\mathbb Q\)。用 \(\omega^2=\omega+1\) 以及 \(\sqrt5\) 在两处嵌入下符号相反，得
  \[
-      \operatorname{Tr}(\nu)=s,\qquad
+      \operatorname{Tr}(\nu)=s,\quad
       \operatorname{Tr}(\nu\omega)=r+s .
  \]
  这两个迹都为整数，恰好等价于 \(r,s\in\mathbb Z\)，故 \(\mathcal O_F^\vee=(1/\sqrt5)\mathcal O_F\)。沿对角线代入同一个 \(z\) 后，指标 \(\nu\) 的指数项成为 \(e^{2\pi isz}\)。要算 \(e^{2\pi iz}\) 的系数，取 \(s=1\)，再检验全正性。因为 \(\sqrt5\) 的两个嵌入值正负相反，必须同时有 \(r+\omega>0\) 和 \(r+\omega'<0\)，故 \(r=-1,0\)。这两个指标互为共轭。交换两个坐标时，\cref{n3:exm:appd:hilbert-eisenstein}中的 \(g_2\) 不变，两个系数因此相等。它们之和就是 \(E_4\) 的一次项系数，第二卷公式~(24.10) 给出该系数为 \(240\)，所以这两个 Hilbert Fourier 系数各为 \(120\)。
 \end{example}
 
-在 Siegel 情形，令 \(g\) 为亏格，写 \(Z=X+iY\)，其中 \(X,Y\) 为实对称矩阵且 \(Y\) 正定。主同余子群 \(\Gamma_g(N)\) 由模 \(N\) 同余于单位阵的整辛矩阵组成。对于这个群，标量整数权 \(k\)、平凡特征的变换律为
+在 Siegel 情形，令 \(g\) 为亏格，写 \(Z=X+iY\)，其中 \(X,Y\) 为实对称矩阵且 \(Y\) 正定。对正整数 \(N\)，主同余子群 \(\Gamma_g(N)\) 由模 \(N\) 同余于单位阵的整辛矩阵组成。对于这个群，标量整数权 \(k\)、平凡特征的变换律为
 \[
    F\bigl((AZ+B)(CZ+D)^{-1}\bigr)
       =\det(CZ+D)^kF(Z).
 \]
-在 \(\mathfrak H_g\) 上全纯、满足这条变换律且在各零维有理尖点全纯的函数称为\term[Siegelmoxingshi]{Siegel 模形式}[Siegel modular form]。下面用 Fourier 系数刻画尖点处的条件。在标准尖点，用上三角分块矩阵作用，得到平移 \(Z\mapsto Z+B\)，其中 \(B\) 遍历 \(N\operatorname{Sym}_g(\mathbb Z)\)。因此 \(F\) 按 \(e^{2\pi i\operatorname{tr}(TZ)}\) 展开，实对称指标 \(T\) 恰须满足
+若函数在 \(\mathfrak H_g\) 上全纯，满足这条变换律，且在各零维有理尖点全纯，即各尖点的 Fourier 展开中只有半正定指标的系数可以非零，就称它为\term[Siegelmoxingshi]{Siegel 模形式}[Siegel modular form]。下面用 Fourier 系数刻画尖点处的条件。在标准尖点，用上三角分块矩阵作用，得到平移 \(Z\mapsto Z+B\)，其中 \(B\) 遍历 \(N\operatorname{Sym}_g(\mathbb Z)\)。因此 \(F\) 按 \(e^{2\pi i\operatorname{tr}(TZ)}\) 展开，实对称指标 \(T\) 恰须满足
 \[
-             NT_{ii}\in\mathbb Z,\qquad 2NT_{ij}\in\mathbb Z
+             NT_{ii}\in\mathbb Z,\quad 2NT_{ij}\in\mathbb Z
                      \quad (i<j).
 \]
 这是因为 \(\operatorname{tr}(TB)=\sum_iT_{ii}B_{ii}
-+2\sum_{i<j}T_{ij}B_{ij}\)，各个独立的 \(B_{ij}\) 可以遍历 \(N\mathbb Z\)。取 \(N=1\) 就得到通常的半整对称矩阵；换到其他尖点，先共轭所作用的群，再对相应的平移格取迹对偶。
++2\sum_{i<j}T_{ij}B_{ij}\)，各个独立的 \(B_{ij}\) 可以遍历 \(N\mathbb Z\)。取 \(N=1\) 就得到通常的半整对称矩阵；换到其他零维有理尖点，选取将标准尖点送到该尖点的辛矩阵 \(\rho=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\in\operatorname{Sp}_{2g}(\mathbb Q)\)，对 \((F|_k\rho)(Z)=\det(CZ+D)^{-k}F(\rho Z)\) 作展开。此时要对共轭群 \(\rho^{-1}\Gamma_g(N)\rho\) 的平移格取迹对偶。
 
 \ProseParagraphBreak
 
@@ -60,7 +60,9 @@
 
 \pagebreak[3]
 \begin{proposition}[Koecher 原理]\label{n3:prop:appd:positive-indices}
- 设 Hilbert 模群的同余子群作用在 \(d\ge2\) 个上半平面上，或 Siegel 主同余子群作用在亏格 \(g\ge2\) 的上半空间上。若一个全纯函数满足上面相应的整数权变换律，且特征平凡，则在标准无穷尖点，非零 Fourier 系数只能出现在如下指标上：Hilbert 情形是零或全正元，Siegel 标量权情形是半正定矩阵。
+ 设 \(F\) 是次数 \(d\ge2\) 的全实域，\(\Gamma\) 是 \(\mathrm{SL}_2(\mathcal O_F)\) 的同余子群。若 \(\mathfrak H^\Sigma\) 上的全纯函数对 \(\Gamma\) 满足整数权 \(\boldsymbol k\)、平凡特征的 Hilbert 变换律，则在标准无穷尖点，非零 Fourier 系数的指标只能是零或全正元。
+
+ 设 \(g\ge2\)，\(N\ge1\)。若 \(\mathfrak H_g\) 上的全纯函数对 Siegel 主同余子群 \(\Gamma_g(N)\) 满足标量整数权 \(k\)、平凡特征的变换律，则在标准无穷尖点，非零 Fourier 系数的指标必为半正定矩阵。
 \end{proposition}
 \begin{proof}
  对 Hilbert 情形，在式~\eqref{n3:eq:appd:hilbert-fourier}中固定每个 \(y_\sigma=1\)。实环面紧，积分公式给出与 \(\nu\) 无关的常数 \(M\)，使

@@ -1,0 +1,145 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：附录 E　算术张量几何与 Riemann 假设
+
+\chapter[算术张量几何与 Riemann 假设]{算术张量几何与 \mbox{Riemann 假设}}
+\label{n2:app:E}
+\BookChapterNumber{n2:app:E}
+
+\begin{chapterabstract}
+ 在有限域上，可以让曲线的每个有理点成为同一个函数的高重零点，再用极点的次数限制点数。在整数中，可以让许多素数的高次幂整除同一个非零整数，再用这个整数的大小估计加权素数和。本附录从这两个计算出发，说明张量的各处比较怎样用于素数分布问题。最后由临界线外零点引起的持续偏差和两条外引的张量估计，推导 Riemann 假设及其数域推广。
+\end{chapterabstract}
+
+\begin{learninggoals}
+ \begin{itemize}
+ \item 从局部参数算出消失阶，判断用辅助函数计数时哪些点还须另计。
+ \item 对不同素数分别换基，用同一个整数行列式估计加权素数和。
+ \item 计算共享指标的展开秩，辨别实处误差与有限处整除条件的作用。
+ \item 从平滑显式公式算出一对零点的贡献，说明反证中各项外部估计的前提和使用次序。
+ \end{itemize}
+\end{learninggoals}
+
+取五个连续整数，两两作差，共有十个差。若要求其中两个数模三相等，抽屉原理立刻就给出一对。但十个差里究竟能提出多少个因子三？按模三的剩余类分组，五个数分成大小为二、二、一的三组。前两组各给出一个三的倍数，差的绝对值又都不超过四，所以十个差的乘积恰有两个因子三。
+
+\ProseParagraphBreak
+
+若把三换成别的素数，分组便会改变，十个差的乘积却仍是原来的整数。这个简单的事实使我们能把各个素数处的重数相加。要用它来估计素数的分布，先得知道怎样安排重数，怎样保证得到的整数不为零。
+
+\ProseParagraphBreak
+
+学过\secref{n2:sec:0303}的读者可以从\secref{n2:sec:E01}重看有限域上的重数问题。关心卷首素数和的读者也可直接读\secref{n2:sec:E02}，其中行列式上界的证明只用到多项式、行列式和\secref{n2:sec:0801}的 Chebyshev 界。读过\secref{n2:sec:0902}的平滑显式公式以后，可沿\secref{n2:sec:E03}和\secref{n2:sec:E04}读到最后。张量的计算从基和坐标讲起，数域推广还会用到\chapref{n2:ch:07}中的 Artin \(L\) 函数。
+
+\ProseParagraphBreak
+
+最后两节依据 2026 年 12 月公开的预印本\cite{OpenAI-ArithmeticTensor,OpenAI-AdelicComparison,OpenAI-Dedekind}。整数行列式的估计、模二的秩下界和固定权的显式公式计算将在这里证明。一般数域上的张量比较、区间族的选取、容许张量族的构造和算术上界则在使用处列出所引结论及原文位置。读者可以由这些结论核对最后的反证。若要检查这些输入本身的证明，还须阅读相应的原稿。
+
+\input{Appendices/AppendixE/SectionE01}
+\input{Appendices/AppendixE/SectionE02}
+\input{Appendices/AppendixE/SectionE03}
+\input{Appendices/AppendixE/SectionE04}
+
+\begin{chaptersummary}
+ 开头五个连续整数所给的两个因子三，可以从差积直接数出，也可以在行列式中分别从三次列和四次列各提出一个。后一种办法把素数 \(p\) 的整除重数同各列次数除以 \(p\) 的商联系起来，因而得到权 \((\log p)/p\)。即使再用\appref{n2:app:A}得到双向估计，有界的误差仍会掩盖趋于零的偏差。为利用这样的偏差，既要让一整批伸缩参数共用一组区间，又要比较同一族张量在不同位置上的值。反证中，临界线外的零点使每个容许族的每个输出平均分得的超额都有非正的上极限，几何构造却给出超额趋于正无穷的一族。所引用的两条估计在相同的区间和相同的泛函上相遇，才得到矛盾。
+\end{chaptersummary}
+
+\BookExercises
+
+\begin{exercise}\label{n2:ex:appe:four-nodes}
+ 取四个节点 \(0,1,3,6\)，用差积求式~\eqref{n2:eq:aux-vandermonde}中 \(D\) 的值。分别在二处和三处写出换基后的四个多项式，并比较式~\eqref{n2:eq:aux-column-valuation}的下界与实际赋值。多出来的重数可以从哪些差看出？
+\end{exercise}
+\begin{solution}
+ 按较大节点分组，差积为
+ \[
+            D=1\cdot(3\cdot2)\cdot(6\cdot5\cdot3)=540
+              =2^2\cdot3^3\cdot5 .
+ \]
+ 在二处用 \(1,t,t^2-t,t(t^2-t)\)。后两列各能提出二，保证的重数是二。六个差中只有二和六是偶数，且都不能被四整除，故下界取到。
+
+ 在三处用 \(1,t,t^2,t^3-t\)，从最后一列能提出三，按换基公式只能保证 \(v_3(D)\ge1\)。实际有 \(3-0,6-0,6-3\) 三个差都被三整除，且没有一个被九整除，所以实际赋值为三。若把节点改为 \(0,1,2,3\)，三处的换基多项式不变，却只有 \(3-0\) 这一个差被三整除。多出的两次来自原题中三个节点同属一个模三剩余类。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appe:floors}
+ 固定一个素数 \(p\le M\)，写 \(M=ap+b\)，其中 \(0\le b<p\)。精确计算
+ \[
+               E_p(M)=\sum_{j=1}^M\left\{\frac jp\right\}.
+ \]
+ 证明 \(E_p(M)\le M/2\)，用 \(M=8,\ p=3\) 直接核对。由此可将\cref{n2:prop:aux-prime-sum}中的取整误差项改小到多少？
+\end{exercise}
+\begin{solution}
+ 把 \(1,\ldots,M\) 依次分成 \(a\) 段，每段 \(p\) 个数，末尾还余 \(b\) 个。每个完整段中的分数部分依次为
+ \[
+                    1/p,\ 2/p,\ \ldots,\ (p-1)/p,\ 0 ,
+ \]
+ 和为 \((p-1)/2\)。余下的 \(b\) 个数只贡献前 \(b\) 项。因此
+ \[
+         E_p(M)=\frac{a(p-1)}2+\frac{b(b+1)}{2p}
+              \le\frac{ap}2+\frac b2=\frac M2 .
+ \]
+ 这里用了 \(b+1\le p\)，公式也适用于没有余段的情形。取 \(M=8,\ p=3\)，有两个完整段，各贡献一，末两项 \(1/3,2/3\) 也贡献一，故损失为三。直接算 \(\sum_{j=1}^8\lfloor j/3\rfloor=9\)，而 \(L_8/3=12\)，差正好是三。
+
+ 乘以 \(\log p\) 再对 \(p\le M\) 求和，总损失至多为 \(M\theta(M)/2\)。除以 \(L_M\) 后，取整误差的上界便降为 \(\theta(M)/(M+1)\)。由 Chebyshev 界，\(\theta(M)\) 与 \(M\) 同阶，所以改小的这个上界仍不趋于零。
+\end{solution}
+
+\begin{exercise}\label{n2:ex:appe:denominator}
+ 在\cref{n2:prop:aux-binary-rank}中，仍设 \(G\) 为整数矩阵，改设 \(dM,dR\) 为整数矩阵，其中 \(d\) 为正奇数。证明
+ \[
+               \operatorname{rank}_{\mathbb Q}M\ge N-d^2\|R\|_F^2 .
+ \]
+ 若 \(d=2\)，清去分母以后，原证明中哪一步失效？在 \(N=2\) 时找一组 \(G=0,\ M=R\) 的例子，说明 \(R\) 中非零项的个数可以大于 \(\|R\|_F^2\)。最后试把 \(2^rG\) 移到左边，判断本题中含 \(d^2\) 的秩下界对任意正整数 \(d\) 是否仍成立。
+\end{exercise}
+\begin{solution}
+ 乘以 \(d\)，在整数矩阵中得到
+ \[
+                 dI_N=dM+2^r dG+dR .
+ \]
+ 当 \(d\) 为奇数时，左端模二仍为单位矩阵，右边中间一项为零。因此
+ \[
+      N\le\operatorname{rank}_{\mathbb F_2}\overline{dM}
+          +\operatorname{rank}_{\mathbb F_2}\overline{dR}
+       \le\operatorname{rank}_{\mathbb Q}M+\|dR\|_F^2 .
+ \]
+ 最后一步用到了非零子式的提升、整数矩阵中非零项的计数以及乘上非零有理数不改变秩。由于 \(\|dR\|_F^2=d^2\|R\|_F^2\)，所求不等式成立。
+
+ 当 \(d=2\) 时，\(2I_N\) 模二为零，秩不等式左端的 \(N\) 只得换成零。例如取 \(M=R=I_2/2\)，则原等式 \(I_2=M+R\) 成立，清去分母再模二却只得到 \(0=I_2+I_2\)。同时 \(R\) 有两个非零项，平方和为 \(1/2\)。这说明先清去分母再对整个等式模二的办法失效了。
+
+ 换一个次序。无论 \(d\) 是多少，\(I_N-2^rG\) 都是整数矩阵，模二成为单位矩阵，故它的行列式是奇数。于是 \(M+R=I_N-2^rG\) 在有理数域上满秩。因此
+ \[
+     N\le\operatorname{rank}_{\mathbb Q}M+\operatorname{rank}_{\mathbb Q}(dR)
+       \le\operatorname{rank}_{\mathbb Q}M+d^2\|R\|_F^2 .
+ \]
+ 这里最后一次估计利用了 \(dR\) 是整数矩阵。可见题中的秩下界对一切正整数 \(d\) 都成立。
+\end{solution}
+
+\begin{optionalexercise}\label{n2:ex:appe:diagonal-average}
+ 在相距一的两个点上取 \(T=\operatorname{diag}(a_1,\ldots,a_m)\)，其中 \(m\ge1\)，各 \(a_j\) 都是非零整数。固定 \(\lambda>0\)。用直和规则求 \(H(T)\) 与每个 \(B_p(T)\)。不使用式~\eqref{n2:eq:aux-adelic-integral}，证明
+ \[
+       0\le\sum_p\bigl(H(T)-B_p(T)\bigr)
+            \le\frac{\lambda}{m}\sum_{j=1}^m\log|a_j|
+            \le\lambda\log\|T\|_\infty .
+ \]
+ 中间的不等式何时取等？在 \(m>1\) 时，最右边的不等式还能取等吗？
+\end{optionalexercise}
+\begin{solution}
+ 两点的宽度为一。每个一阶块的几何泛函值为零，在 \(p\) 处的泛函值是 \(\lambda\log|a_j|_p\)。非零对角元的个数为 \(m\)，因此
+ \[
+          H(T)=\log m,\quad
+          B_p(T)=\log\left(\sum_{j=1}^m p^{-\lambda v_p(a_j)}\right).
+ \]
+ 这里每一个容许泛函都给出同一个值，因而上确界也就是这个值。各个指数 \(v_p(a_j)\) 非负，括号内的和至多为 \(m\)。若 \(p\) 不整除任何一个 \(a_j\)，便恰为 \(m\)。所以左端的和只有有限个非零项，各项都非负。
+
+ 将两对数之差写成一个平均值的负对数。由算术平均不小于几何平均，
+ \[
+  \begin{aligned}
+       H(T)-B_p(T)
+        &=-\log\left(\frac1m\sum_{j=1}^m p^{-\lambda v_p(a_j)}\right)\\
+        &\le -\log\left(\prod_{j=1}^m p^{-\lambda v_p(a_j)/m}\right)
+         =\frac{\lambda\log p}{m}\sum_{j=1}^m v_p(a_j).
+  \end{aligned}
+ \]
+ 对 \(p\) 求和，逐个 \(a_j\) 使用式~\eqref{n2:eq:integer-log-product}，便得中间的不等式。取等要求每一个 \(p\) 处的这 \(m\) 个赋值全相同。由整数的唯一分解，这等价于 \(|a_1|=\cdots=|a_m|\)。
+
+ 最后，单个对角元的绝对值不超过全部对角元的平方和的平方根。取对数再平均便得最右边的不等式。若 \(m>1\)，因为没有一个对角元是零，每一项比较都是严格的。即使中间的不等式取等，实处仍有余量。这个差距也可以估计。将算术平均与几何平均不等式用于 \(a_j^2\)，得到
+ \[
+      \|T\|_\infty^2=\sum_j a_j^2\ge m\Bigl(\prod_j a_j^2\Bigr)^{1/m}.
+ \]
+ 所以最右边两项之差至少为 \((\lambda/2)\log m\)。所有 \(a_j=1\) 时，有限处的和为零，实处恰好给出这个数。
+\end{solution}

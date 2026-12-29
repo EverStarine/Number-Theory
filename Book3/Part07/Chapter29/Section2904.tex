@@ -13,20 +13,20 @@
 
 \ProseParagraphBreak
 
-若 \(v\nmid p\) 是 \(K\) 的有限素位，由第一卷式~(15.16) 对局部交换商的描述，惯性群是单位群 \(\mathcal O_v^\times\) 在 \(\Gamma\) 中的像。记剩余特征为 \(\ell\)。主单位群是 pro-\(\ell\) 群，在 pro-\(p\) 群中的像平凡。于是单位群的像由剩余域的有限乘法群给出。\(\Gamma\) 无非平凡有限子群，这个像也是平凡的。因此只有 \(p\) 上方的素位可能分歧。若它们也全部不分歧，则每个 \(K_n\) 都包含在有限扩张 \(H_0\) 中，这与 \([K_n:K]=p^n\) 矛盾。对每个分歧素位，惯性群是 \(\Gamma\) 的非零闭子群，因而是开子群。取 \(m\) 足够大，使 \(\Gamma_m\) 包含在这些惯性群的交中。在 \(K_m\) 中记仍在塔中分歧的有限素位为 \(v_1,\ldots,v_s\)。每个 \(v_i\) 从此在塔中完全分歧，在任一更高层恰有一个延拓。参见\cite[命题~3.1.9、引理~3.1.10]{Sharifi-Iwasawa}。
+若 \(v\nmid p\) 是 \(K\) 的有限素位，由第一卷式~(15.16) 对局部交换商的描述，惯性群是单位群 \(\mathcal O_v^\times\) 在 \(\Gamma\) 中的像。记剩余特征为 \(\ell\)。主单位群是 pro-\(\ell\) 群，在 pro-\(p\) 群中的像平凡。于是单位群的像由剩余域的有限乘法群给出。\(\Gamma\) 无非平凡有限子群，这个像也是平凡的。因此只有 \(p\) 上方的素位可能分歧。若它们也全部不分歧，则每个 \(K_n\) 都包含在有限扩张 \(H_0\) 中，这与 \([K_n:K]=p^n\) 矛盾。对每个分歧素位，惯性群是 \(\Gamma\) 的非零闭子群，因而是开子群。分歧素位只有有限多个，故可取 \(m\) 足够大，使 \(\Gamma_m\) 包含在这些惯性群的交中。此时每个分歧素位在 \(\Gamma_m\) 中的惯性群都等于 \(\Gamma_m\)。在 \(K_m\) 中记仍在塔中分歧的有限素位为 \(v_1,\ldots,v_s\)。每个 \(v_i\) 从此在塔中完全分歧，在任一更高层恰有一个延拓。参见\cite[命题~3.1.9、引理~3.1.10]{Sharifi-Iwasawa}。
 
 \ProseParagraphBreak
 
 对 \(k\ge j\)，扩张 \(H_jK_k/K_k\) 仍是有限素位不分歧、实位完全分裂的交换 \(p\) 扩张，故 \(H_jK_k\subset H_k\)。在 Artin 同构下，理想的范数 \(A_k\to A_j\) 对应自同构在 \(H_j\) 上的限制。若 \(k\ge j\ge m\)，则 \(H_j\cap K_k=K_j\)，因为 \(K_k/K_j\) 的每个非平凡子扩张在 \(v_1\) 上方完全分歧。由此 \(\operatorname{Gal}(H_jK_k/K_k)\simeq\operatorname{Gal}(H_j/K_j)\)。因此
 \[
- A_k\twoheadrightarrow A_j,\qquad
+ A_k\twoheadrightarrow A_j,\quad
  \ker(N_{K_k/K_j})\simeq\operatorname{Gal}(H_k/H_jK_k).
 \]
 
 \subsection{非分歧 Iwasawa 模}
 \label{n3:subsec:2904:02}
 
-上面的包含关系给出 \(H_j\subset H_k\)（\(k\ge j\)）。取 \(L=\bigcup_{j\ge m}H_j\)，其中含有各层 \(K_j\)，故也含有 \(K_\infty\)。每个 \(H_j\) 由 \(K_j\) 上的极大性唯一确定，而 \(K_j/K\) 是 Galois 扩张，故 \(L/K\) 也是 Galois 扩张。一个固定 \(K_\infty\) 的自同构限制到各 \(H_j\)，就得到范数相容的理想类。反过来，范数相容意味着后一层自同构限制到前一层时与前一层自同构相同，因而它们在这列递增域的并上给出同一个自同构，且固定每个 \(K_j\)。只取 \(j\ge m\) 也能恢复其余坐标，因为只须逐层取范数。因此
+上面的包含关系给出 \(H_j\subset H_k\)（\(k\ge j\)）。取 \(L=\bigcup_{j\ge m}H_j\)，其中含有各层 \(K_j\)，故也含有 \(K_\infty\)。每个 \(H_j\) 由 \(K_j\) 上的极大性唯一确定，而 \(K_j/K\) 是 Galois 扩张，故各 \(H_j/K\) 都是 Galois 扩张。它们的次数均为 \(p\) 的幂，因而 \(L/K\) 是 Galois 扩张，其群是 pro-\(p\) 群。一个固定 \(K_\infty\) 的自同构限制到各 \(H_j\)，就得到范数相容的理想类。反过来，范数相容意味着后一层自同构限制到前一层时与前一层自同构相同，因而它们在这列递增域的并上给出同一个自同构，且固定每个 \(K_j\)。只取 \(j\ge m\) 也能恢复其余坐标，因为只须逐层取范数。因此
 \[
  X=\varprojlim_n A_n=\operatorname{Gal}(L/K_\infty).
 \]
@@ -43,7 +43,7 @@
 \subsection{惯性群与有限生成性}
 \label{n3:subsec:2904:03}
 
-记 \(G_n=\operatorname{Gal}(L/K_n)\)，并令 \(\omega_n=\gamma^{p^n}-1\in\Lambda\)。固定 \(n\ge m\)，在 \(L\) 中对每个 \(v_i\) 选一个延拓。它在 \(G_n\) 中的惯性群 \(J_{i,n}\) 映到 \(\Gamma_n\) 的惯性群上。由于 \(L/K_\infty\) 不分歧而 \(K_\infty/K_n\) 在该素位完全分歧，限制映射 \(J_{i,n}\to\Gamma_n\) 是同构。令 \(\sigma_{i,n}\in J_{i,n}\) 对应于 \(\gamma^{p^n}\)，取 \(\tau_n=\sigma_{1,n}\)。每个 \(g\in G_n\) 在 \(\Gamma_n\) 中的像可写为 \((\gamma^{p^n})^a\)，于是 \(g\tau_n^{-a}\in X\)。又因 \(\tau_n\) 生成的闭子群同构地映到 \(\Gamma_n\)，它与 \(X\) 的交平凡。于是 \(G_n\) 是这两个闭子群的半直积。对 \(x\in X\)，交换子 \(\tau_n x\tau_n^{-1}x^{-1}\) 在加法记号下是 \(\omega_n x\)。商去 \(\omega_n X\) 后，两个因子的元素彼此交换，而 \(X\) 与 \(\Gamma_n\) 本身都是交换群，故
+记 \(G_n=\operatorname{Gal}(L/K_n)\)，并令 \(\omega_n=\gamma^{p^n}-1\in\Lambda\)。在 \(L\) 中为每个 \(v_i\) 固定一个延拓，在各层都使用这个延拓。对 \(n\ge m\)，这个延拓在 \(G_n\) 中的惯性群 \(J_{i,n}\) 映到 \(\Gamma_n\) 的惯性群上。由于 \(L/K_\infty\) 不分歧而 \(K_\infty/K_n\) 在该素位完全分歧，限制映射 \(J_{i,n}\to\Gamma_n\) 是同构。令 \(\sigma_{i,n}\in J_{i,n}\) 对应于 \(\gamma^{p^n}\)，取 \(\tau_n=\sigma_{1,n}\)。每个 \(g\in G_n\) 在 \(\Gamma_n\) 中的像可写为 \((\gamma^{p^n})^a\)，于是 \(g\tau_n^{-a}\in X\)。又因 \(\tau_n\) 生成的闭子群同构地映到 \(\Gamma_n\)，它与 \(X\) 的交平凡。于是 \(G_n\) 是这两个闭子群的半直积。对 \(x\in X\)，交换子 \(\tau_n x\tau_n^{-1}x^{-1}\) 在加法记号下是 \(\omega_n x\)。\(\omega_n X\) 是紧群的连续像，因而闭。商去 \(\omega_n X\) 后，两个因子的元素彼此交换，而 \(X\) 与 \(\Gamma_n\) 本身都是交换群，故
 \[
  G_n^{\mathrm{ab}}\simeq (X/\omega_n X)\times\Gamma_n.
 \]
@@ -53,7 +53,7 @@
  Y_n=\omega_n X+
        \sum_{i=2}^s\mathbb Z_p\,(\sigma_{i,n}\tau_n^{-1}).
 \end{equation}
-右边各项都是紧群的连续像，有限个这样的子群相加仍紧，故已是闭子群。商去 \(\omega_nX\) 后，投影到有限群 \(A_n\) 的核由至多 \(s-1\) 个元素生成。因此\(X/\omega_n X\) 是有限生成的 \(\mathbb Z_p\) 模，且
+右边各项都是紧群的连续像，有限个这样的子群相加仍紧，故已是闭子群。商去 \(\omega_nX\) 后，投影到有限群 \(A_n\) 的核由至多 \(s-1\) 个元素生成。因此 \(X/\omega_n X\) 是有限生成的 \(\mathbb Z_p\)-模，且
 \begin{equation}\label{n3:eq:iwasawa-inertia-rank}
  \operatorname{rank}_{\mathbb Z_p}(X/\omega_n X)\le s-1 .
 \end{equation}
@@ -66,10 +66,10 @@
 \label{n3:subsec:2904:04}
 
 \begin{proposition}\label{n3:prop:iwasawa-class-torsion}
- \(X\) 是有限生成扭 \(\Lambda\) 模。
+ 设 \(K_\infty/K\) 是数域的 \(\mathbb Z_p\) 扩张，\(\Gamma=\operatorname{Gal}(K_\infty/K)\)，\(K_n\) 为第 \(n\) 层。则各层普通类群的 \(p\) 主部分在范数下的逆极限 \(X=\varprojlim_n\operatorname{Cl}(K_n)[p^\infty]\) 是有限生成扭 \(\mathbb Z_p[[\Gamma]]\)-模。
 \end{proposition}
 \begin{proof}
- 只须证明扭性。若 \(X\) 在 \(\Lambda\) 的分式域上有正秩，可在张量所得的向量空间上取一个非零线性泛函。对有限个模生成元的像清去公分母，就得到非零的 \(\Lambda\) 线性映射 \(X\to\Lambda\)。取它的像中一个非零元素 \(b\)，写 \(b=p^a u f(T)\)，其中 \(u\) 是单位，\(f\) 是 Weierstrass 多项式，允许 \(f=1\)。
+ \hyperref[n3:subsec:2904:03]{上一小节}已证有限生成性，只须证明扭性。若 \(X\) 在 \(\Lambda\) 的分式域上有正秩，可在张量所得的向量空间上取一个非零线性泛函。对有限个模生成元的像清去公分母，就得到非零的 \(\Lambda\) 线性映射 \(X\to\Lambda\)。取它的像中一个非零元素 \(b\)，写 \(b=p^a u f(T)\)，其中 \(u\) 是单位，\(f\) 是 Weierstrass 多项式，允许 \(f=1\)。
 
  令 \(R_n=\Lambda/(\omega_n)\)。映射 \(X/\omega_n X\to R_n\) 的像包含 \(bR_n\)。由于 \(\omega_n=(1+T)^{p^n}-1\) 是 \(p^n\) 次 Weierstrass 多项式，\(R_n\otimes_{\mathbb Z_p}\mathbb Q_p=\mathbb Q_p[T]/(\omega_n)\)。在这个代数中，\(p^a u\) 可逆，主理想 \((b)\) 等于 \((f)\)，相应商空间是 \(\mathbb Q_p[T]/(f,\omega_n)\)，其维数至多为 \(\deg f\)。所以 \(bR_n\) 的 \(\mathbb Z_p\) 秩至少为 \(p^n-\deg f\)，与 \eqref{n3:eq:iwasawa-inertia-rank} 对所有 \(n\ge m\) 成立矛盾。
 \end{proof}
@@ -87,9 +87,9 @@
 特别地，\(\nu_{m,m}=1\)。这正是相邻层之间范数元素的乘积。
 
 \begin{proposition}\label{n3:prop:iwasawa-layer-control}
- 令 \(Y=Y_m=\ker(X\to A_m)\)。对每个 \(n\ge m\)，有
+ 设数域的 \(\mathbb Z_p\) 扩张 \(K_\infty/K\) 从第 \(m\) 层起，所有仍然分歧的素位都完全分歧。记 \(A_n=\operatorname{Cl}(K_n)[p^\infty]\)、\(X=\varprojlim_n A_n\)，以 \(Y_n\) 表示范数逆极限投影 \(X\to A_n\) 的核。令 \(Y=Y_m\)。取 \(\operatorname{Gal}(K_\infty/K)\) 的拓扑生成元 \(\gamma\)，对 \(n\ge m\) 令 \(\nu_{n,m}=\sum_{a=0}^{p^{n-m}-1}\gamma^{ap^m}\)。则
  \[
-   Y_n=\nu_{n,m}Y,\qquad A_n\simeq X/\nu_{n,m}Y,\qquad
+   Y_n=\nu_{n,m}Y,\quad A_n\simeq X/\nu_{n,m}Y,\quad
    |A_n|=|A_m|\cdot |Y/\nu_{n,m}Y|.
  \]
 \end{proposition}
@@ -116,7 +116,7 @@
 
 \ProseParagraphBreak
 
-还要判定乘以 \(b\) 在 \(E\) 上的核。在 \(\Lambda/(p^a)\) 上按 \(p\) 的幂过滤，每个相继商都是 \(\mathbb F_p[[T]]\)。在这个整环中，由 \(b\omega_m=\omega_n\) 可将 \(b\) 约化为 \(T^{p^n-p^m}\)，所以乘以 \(b\) 在每个相继商上单射，在原模上也单射。在有限自由格 \(\Lambda/(g^e)\) 上，乘 \(b\) 的余核有限，故乘法矩阵的行列式非零，核为零。这里若 \(g\mid b\)，则 \(\Lambda/(g^e,b)\) 有一个无限商 \(\Lambda/(g)\)，与有限性矛盾；\(g\) 仍可以整除 \(\omega_m\)。
+还要判定乘以 \(b\) 在 \(E\) 上的核。在 \(\Lambda/(p^a)\) 上按 \(p\) 的幂过滤，每个相继商都是 \(\mathbb F_p[[T]]\)。在这个整环中，由 \(b\omega_m=\omega_n\) 可将 \(b\) 约化为 \(T^{p^n-p^m}\)，所以乘以 \(b\) 在每个相继商上单射，在原模上也单射。其余初等因子对应于有限自由 \(\mathbb Z_p\)-模 \(\Lambda/(g^e)\)，其中 \(g\) 是不可约 Weierstrass 多项式，\(e\ge1\)。在这样的模上，乘 \(b\) 的余核有限，故乘法矩阵的行列式非零，核为零。这里若 \(g\mid b\)，则 \(\Lambda/(g^e,b)\) 有一个无限商 \(\Lambda/(g)\)，与有限性矛盾；\(g\) 仍可以整除 \(\omega_m\)。
 
 \ProseParagraphBreak
 
@@ -129,7 +129,7 @@
 \begin{equation}\label{n3:eq:iwasawa-finite-error}
  |Y/bY|=|E/bE|\,|Y[b]|.
 \end{equation}
-由于 \(\nu_{n,m}\mid\nu_{n+1,m}\)，各 \(Y[\nu_{n,m}]\) 在 \(Y\) 内依次增大。它们又都在固定映射 \(Y\to C\) 下单射到同一个有限群 \(C\)，各子群的阶都不超过 \(|C|\)，因此从某层起不再变化。因而 \eqref{n3:eq:iwasawa-finite-error} 中两个商群的阶之比最终为常数。
+由于 \(\nu_{n,m}\mid\nu_{n+1,m}\)，各 \(Y[\nu_{n,m}]\) 在 \(Y\) 内依次增大。它们又都在固定映射 \(Y\to C\) 下单射到同一个有限群 \(C\)，故各子群的阶都不超过 \(|C|\)，从某层起便不再变化。这样，式~\eqref{n3:eq:iwasawa-finite-error} 中两个商群的阶之比最终为常数。
 
 \subsection{初等因子的长度增长}
 \label{n3:subsec:2904:07}
@@ -155,9 +155,9 @@
 \label{n3:subsec:2904:08}
 
 \begin{theorem}[Iwasawa 类数公式]\label{n3:thm:iwasawa-class-growth}\termidx[Iwasawaleishugongshi]{Iwasawa 类数公式}\foreignidx{Iwasawa class number formula}
- 设 \(K_\infty/K\) 为数域的 \(\mathbb Z_p\) 扩张，\(h_n\) 为第 \(n\) 层 \(K_n\) 的普通类数，其中 \([K_n:K]=p^n\)。记 \(X\) 的初等因子为 \(\Lambda/(p^{a_i})\) 和 \(\Lambda/(g_j^{e_j})\)，置
+ 设 \(K_\infty/K\) 为数域的 \(\mathbb Z_p\) 扩张，\(h_n\) 为第 \(n\) 层 \(K_n\) 的普通类数，其中 \([K_n:K]=p^n\)。令 \(\Lambda=\mathbb Z_p[[\operatorname{Gal}(K_\infty/K)]]\)，选定拓扑生成元后将它写成 \(\mathbb Z_p[[T]]\)。记各层普通类群的 \(p\) 主部分在范数下的逆极限为 \(X\)。设 \(X\) 的初等因子为 \(p^{a_i}\) 和 \(g_j^{e_j}\)，其中 \(g_j\) 为不可约 Weierstrass 多项式。置
  \[
-    \mu=\sum_i a_i,\qquad \lambda=\sum_j e_j\deg g_j .
+    \mu=\sum_i a_i,\quad \lambda=\sum_j e_j\deg g_j .
  \]
  则存在整数 \(\nu\) 与 \(N\ge0\)，使所有 \(n\ge N\) 均满足
  \[
@@ -166,24 +166,24 @@
  对给定的塔和编号，这三个系数唯一。
 \end{theorem}
 \begin{proof}
- 因为 \(|A_n|=p^{v_p(h_n)}\)，可以直接计算 \(A_n\) 的长度。取 \(N\ge m\)，使 \eqref{n3:eq:iwasawa-finite-error} 的有限群从 \(N\) 层起稳定，且每个 \(g_j^{e_j}\) 因子从这层起都按\subsecref{n3:subsec:2904:07}的等式增长。\cref{n3:prop:iwasawa-layer-control}中的 \(|A_m|\) 是固定因子。将 \eqref{n3:eq:iwasawa-p-length} 和各格的长度增量相加，得到
+ 因为 \(|A_n|=p^{v_p(h_n)}\)，可以直接计算 \(A_n\) 的长度。取 \(N\ge m\)，使式~\eqref{n3:eq:iwasawa-finite-error} 中的 \(Y[\nu_{n,m}]\) 从第 \(N\) 层起稳定，且每个 \(g_j^{e_j}\) 因子从这层起都按\subsecref{n3:subsec:2904:07}的等式增长。\cref{n3:prop:iwasawa-layer-control}中的 \(|A_m|\) 是固定因子。将 \eqref{n3:eq:iwasawa-p-length} 和各格的长度增量相加，得到
  \[
    v_p(h_{n+1})-v_p(h_n)=\mu(p-1)p^n+\lambda \qquad (n\ge N).
  \]
  从 \(N\) 开始累加，即得公式，其中 \(\nu=v_p(h_N)-\mu p^N-\lambda N\) 是整数。若另一组三个系数同样成立，比较一次差分并除以 \(p^n\)，令 \(n\) 趋于无穷，就得到相同的 \(\mu\)；再由差分求出 \(\lambda\)，代回任意一个高层的等式即得 \(\nu\)。
 \end{proof}
 
-类数的 \(p\) 部分有界当且仅当 \(\mu=\lambda=0\)，此时 \(X\) 是有限群。事实上两个和均为零恰好表示没有初等因子，因而 \(X\) 与零模伪同构。反过来，\(X\) 有限时，它到 \(A_n\) 的满射直接给出上界。上述类数公式及其模论形式见\cite[定理~2.4.7、3.2.14]{Sharifi-Iwasawa}。
+类数的 \(p\) 部分有界当且仅当 \(\mu=\lambda=0\)，此时 \(X\) 是有限群。事实上两个和均为零恰好表示没有初等因子，因而 \(X\) 与零模伪同构。反过来，\(X\) 有限时，它到 \(A_n\) 的投影在 \(n\ge m\) 时都是满射，故 \(|A_n|\le |X|\)。再计入有限个低层，就得到统一上界。上述类数公式及其模论形式见\cite[定理~2.4.7、3.2.14]{Sharifi-Iwasawa}。
 
 \subsection{分歧素位对类群商的影响}
 \label{n3:subsec:2904:09}
 
-若稳定层只有一个分歧素位，则 \eqref{n3:eq:iwasawa-inertia-kernel} 中的和为空，故 \(X/\omega_n X=A_n\) 对所有 \(n\ge m\) 成立。\cref{n3:exm:cyclotomic-tower-trivial-class}中的有理数域分圆塔还满足 \(A_n=0\)，所以 \(X=0\)，三个增长系数都为零。若有多个分歧素位，上式只给出 \(X/\omega_n X\to A_n\) 的核至多需要 \(s-1\) 个 \(\mathbb Z_p\) 生成元。即使核仅由一个元素生成，它也可能同构于 \(\mathbb Z_p\)，如下例。
+若稳定层只有一个分歧素位，则 \eqref{n3:eq:iwasawa-inertia-kernel} 中的和为空，故 \(X/\omega_n X=A_n\) 对所有 \(n\ge m\) 成立。\cref{n3:exm:cyclotomic-tower-trivial-class}中的有理数域分圆塔还满足 \(A_n=0\)，所以 \(X=0\)，三个增长系数都为零。若有多个分歧素位，上式只给出 \(X/\omega_n X\to A_n\) 的核至多需要 \(s-1\) 个 \(\mathbb Z_p\) 生成元。仅凭生成元的个数，还不能断定这个核有限。下面只用模的关系说明这一点。
 
 \begin{example}\label{n3:exm:iwasawa-inertia-model}
  在代数上取 \(X=\Lambda/(T)\simeq\mathbb Z_p\)，\(m=0\)，\(Y=p^a X\)，其中 \(a\ge0\)。因为 \(\gamma\) 在 \(X\) 上按恒等作用，\(\omega_n\) 的作用为零，\(\nu_{n,0}\) 的作用是乘以 \(p^n\)。逐层计算得到
  \[
-      X/\omega_n X=\mathbb Z_p,\qquad
+      X/\omega_n X=\mathbb Z_p,\quad
       X/\nu_{n,0}Y\simeq \mathbb Z/p^{n+a}\mathbb Z .
  \]
  左边到右边的自然映射有无限核 \(p^{n+a}\mathbb Z_p\)，右边有限群的长度却恰为 \(n+a\)。这个模算例中，\(T\) 整除 \(\omega_0\)，仍能从 \(\nu_{n,0}\) 的作用读出斜率 \(\lambda=1\)。

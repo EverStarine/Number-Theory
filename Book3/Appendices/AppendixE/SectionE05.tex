@@ -37,13 +37,13 @@
 在有中心特征且模 \(\varpi\) 约化具有有限长度的可容许酉 Banach 表示上，Colmez 构造了协变正合函子 \(\Pi\mapsto\mathbf V(\Pi)\)，其值为 \(G_{\mathbb Q_p}=\operatorname{Gal}(\overline{\mathbb Q}_p/\mathbb Q_p)\) 的有限维连续 \(L\)-表示。在这里绝对不可约的可容许酉表示自动满足上述中心特征和剩余有限长度条件。\cite[第~1.1~节、定理~1.4]{ColmezDospinescuPaskunas2014GL2}
 
 \begin{theoremdefinition}[\(\mathrm{GL}_2(\mathbb Q_p)\) 的 \(p\) 进局部 Langlands 对应]\label{n3:thm:appe-padic-local}
- 函子 \(\Pi\mapsto\mathbf V(\Pi)\) 在绝对不可约、非普通的可容许酉 \(L\)-Banach 表示的同构类与 \(G_{\mathbb Q_p}\) 的二维绝对不可约连续 \(L\)-表示的同构类之间给出双射。给定右边的 \(V\)，称左边对应的 \(\Pi(V)\) 为 \(V\) 的局部对应表示。
+ 设 \(L/\mathbb Q_p\) 为有限扩张。函子 \(\Pi\mapsto\mathbf V(\Pi)\) 在 \(\mathrm{GL}_2(\mathbb Q_p)\) 的绝对不可约、非普通的可容许酉 \(L\)-Banach 表示的同构类与 \(G_{\mathbb Q_p}\) 的二维绝对不可约连续 \(L\)-表示的同构类之间给出双射。给定右边的 \(V\)，称左边对应的 \(\Pi(V)\) 为 \(V\) 的局部对应表示。
 \end{theoremdefinition}
-这里引用 \cite[定理~1.1]{ColmezDospinescuPaskunas2014GL2}。要由 \(V\) 算出中心矩阵 \(xI_2\) 在 \(\Pi(V)\) 上所乘的标量 \(\delta_\Pi(x)\)，要先把 \(x\in\mathbb Q_p^\times\) 送入 Galois 群的交换化。采用第二卷第~32.2.1~小节的几何互反约定，即让 \(p\) 在未分歧商中对应于几何 Frobenius。设 \(\varepsilon\) 为 \(p\) 进分圆特征。按 \cite[推论~1.2、脚注~2]{ColmezDospinescuPaskunas2014GL2}，
+这里引用 \cite[定理~1.1]{ColmezDospinescuPaskunas2014GL2}。要由 \(V\) 算出中心矩阵 \(xI_2\) 在 \(\Pi(V)\) 上所乘的标量 \(\delta_\Pi(x)\)，先把 \(x\in\mathbb Q_p^\times\) 送入 Galois 群的交换化。采用第二卷第~32.2.1~小节的几何互反约定，即让 \(p\) 在未分歧商中对应于几何 Frobenius。设 \(\varepsilon\) 为 \(p\) 进分圆特征。按 \cite[推论~1.2、脚注~2]{ColmezDospinescuPaskunas2014GL2}，
 \[
  \delta_\Pi(x)
    =(\det V\cdot\varepsilon^{-1})(\operatorname{rec}_{\mathrm{geom}}(x)),
- \qquad
+ \quad
  \varepsilon(\operatorname{rec}_{\mathrm{geom}}(x))=x|x|_p .
 \]
 对 \(x=p\)，有 \(p|p|_p=1\)，所以中心特征只取 \(\det V\) 的值。对单位 \(x=u\in\mathbb Z_p^\times\)，有 \(u|u|_p=u\)，所以还须将行列式值除以 \(u\)。若从第一卷命题~15.5.1 的算术互反映射出发，则先取 \(\operatorname{Art}_{\rm ar}(x)\) 的逆，再在该群元素上求值。

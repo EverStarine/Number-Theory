@@ -70,7 +70,30 @@
 
 \ProseParagraphBreak
 
-也可以同时考虑所有有限扩域。取所有 \(m\ge1\) 的 \(F^m\) 不变空间之并，要求每个向量可由在某个有限扩域上定义的圈的 \(\mathbb Q_\ell\) 线性组合表示，见\cite[第~23~节，第~143~页]{Milne2013EtaleCohomology}。若猜想对每个有限扩域都成立，便能推出这个表述。反过来，若并集版本成立，对给定的有限扩域 \(k/\mathbb F_q\) 及其上一个不变类，可用更大的有限扩域 \(k'/k\) 上的 \(\mathbb Q_\ell\) 系数圈 \(Z\) 表示该类。记 \(m=[k':k]\)。沿有限投影 \(\pi:Y_{k'}\to Y_k\) 推下 \(Z\)。将 \(\pi_*Z\) 拉回几何纤维，得到 \(Z\) 的 \(m\) 个共轭圈之和。给定的类在 \(k\) 上不变，这些共轭圈的类都相同，因而 \(\pi_*Z/m\) 是在 \(k\) 上表示原类的圈。
+把簇换成 Abel 簇，或者把圈的余维限制为一，问题就有两种不同的特例。下面列出两份预印本中关于圈类映射满射的结论，均取 \(\ell\) 异于底域的特征，系数为 \(\mathbb Q_\ell\)。
+\begin{center}
+ \begin{tabular}{@{}lll@{}}
+  \toprule
+  底域 & 簇 & 圈的余维 \\
+  \midrule
+  有限域 & 任意 Abel 簇 \(A\) & \(0\le r\le\dim A\) \\
+  正特征有限生成域 & 任意光滑固有簇 & \(r=1\) \\
+  \bottomrule
+ \end{tabular}
+\end{center}
+第一行见 2026 年 10 月 6 日的预印本\cite[第~49~页，推论~8.3]{OpenAI-CMHodge}。该文用 Milne 关于这两个猜想的比较结果\footnote{詹姆斯·萨瑟兰·米尔恩（James Sutherland Milne，1942 年生），研究平展上同调、Abel 簇和代数圈。}，从复乘情形的有理 Hodge 猜想得到此推论。表中有限域上的 \(A\) 无须另加复乘假设。
+
+\ProseParagraphBreak
+
+第二行见 2026 年 12 月 19 日的预印本\cite[第~1~页，主定理]{OpenAI-TateDivisors}。此时除子模去主除子所得的群可写成 \(\operatorname{Pic}(Y)\)。若底域为 \(k\)，就要在 \(H^2_{\mathrm{\acute et}}(Y_{\bar k},\mathbb Q_\ell(1))\) 中取整个绝对 Galois 群的不变向量。当 \(k\) 是有限域时，几何 Frobenius 拓扑生成其绝对 Galois 群。由于作用连续，只需检验这一个元素。
+
+\ProseParagraphBreak
+
+例如在有限域上的四维 Abel 簇上，除子类可用表中的任一行来研究。若改问余维二的圈能否给出 \(H^4(2)\) 中的全部不变类，就只能用第一行。对一般光滑射影四维簇的余维二的圈，两行都没有给出答案。
+
+\ProseParagraphBreak
+
+回到有限域上的 \(Y\)，现在让底域遍历 \(\mathbb F_q\) 的所有有限扩域。取所有 \(m\ge1\) 的 \(F^m\) 不变空间之并，要求每个向量可由在某个有限扩域上定义的圈的 \(\mathbb Q_\ell\) 线性组合表示，见\cite[第~23~节，第~143~页]{Milne2013EtaleCohomology}。若猜想对每个有限扩域都成立，便能推出这个表述。反过来，若并集版本成立，对给定的有限扩域 \(k/\mathbb F_q\) 及其上一个不变类，可用更大的有限扩域 \(k'/k\) 上的 \(\mathbb Q_\ell\) 系数圈 \(Z\) 表示该类。记 \(m=[k':k]\)。沿有限投影 \(\pi:Y_{k'}\to Y_k\) 推下 \(Z\)。将 \(\pi_*Z\) 拉回几何纤维，得到 \(Z\) 的 \(m\) 个共轭圈之和。给定的类在 \(k\) 上不变，这些共轭圈的类都相同，因而 \(\pi_*Z/m\) 是在 \(k\) 上表示原类的圈。
 
 \ProseParagraphBreak
 

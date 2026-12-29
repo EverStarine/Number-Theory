@@ -9,7 +9,7 @@
 \subsection{Heegner 条件}
 \label{n3:subsec:3202:01}
 
-固定嵌入 \(K\subset\mathbb C\)，其中 \(K\) 为判别式 \(D_K<0\) 的虚二次域。本节采用经典的分裂情形：\(N\) 的每个素因子在 \(K\) 中都分裂。这称为\term[Heegnertiaojian]{Heegner 条件}[Heegner hypothesis]。\footnote{库尔特·黑格纳（Kurt Heegner，1893--1965），德国数学家，运用复乘与模函数研究同余数和虚二次域的类数一问题。}若 \(p^e\Vert N\)，在 \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\) 中选定一侧 \(\mathfrak p\)，将所选的 \(\mathfrak p^e\) 相乘得到理想 \(\mathfrak N\)。在分裂素数的一侧，局部整数环就是 \(\mathbb Z_p\)。因此 \(\mathcal O_K/\mathfrak p^e\simeq\mathbb Z/p^e\mathbb Z\)，中国剩余定理给出 \(\mathcal O_K/\mathfrak N\simeq\mathbb Z/N\mathbb Z\)。
+固定嵌入 \(K\subset\mathbb C\)，其中 \(K\) 为判别式 \(D_K<0\) 的虚二次域。本节采用经典的分裂情形：\(N\) 的每个素因子在 \(K\) 中都分裂。这称为\term[Heegnertiaojian]{Heegner 条件}[Heegner hypothesis]。\footnote{库尔特·黑格纳（Kurt Heegner，1893--1965），德国数学家，运用复乘与模函数研究同余数和虚二次域的类数一问题。}若 \(p^e\Vert N\)，在 \(p\mathcal O_K=\mathfrak p\bar{\mathfrak p}\) 中选定一侧 \(\mathfrak p\)，将所选的 \(\mathfrak p^e\) 相乘得到理想 \(\mathfrak N\)。由于 \(p\) 分裂，\(K\) 在 \(\mathfrak p\) 处的完备化是 \(\mathbb Q_p\)，其整数环是 \(\mathbb Z_p\)。因此 \(\mathcal O_K/\mathfrak p^e\simeq\mathbb Z/p^e\mathbb Z\)，中国剩余定理给出 \(\mathcal O_K/\mathfrak N\simeq\mathbb Z/N\mathbb Z\)。
 
 \ProseParagraphBreak
 
@@ -43,7 +43,7 @@
 记 \(H_c\) 为 \(\mathcal O_c\) 的环类域。\cref{n3:thm:cm-ring-reciprocity}已经确定 \(A_I\) 的 \(j\) 不变量的共轭。要查明 \(x_c([I])\) 的定义域，还须确定共轭怎样作用在核 \(C_I\) 上。
 
 \begin{proposition}\label{n3:prop:heegner-artin-action}
- 点 \(x_c([I])\) 在 \(H_c\) 上有定义，且它在 \(K\) 上的剩余域恰为 \(H_c\)。按算术 Artin 映射的约定，对每个可逆理想 \(\mathfrak a\) 有
+ 设虚二次域 \(K\) 满足层 \(N\) 的 Heegner 条件，\((c,N)=1\)，令 \(H_c\) 为序 \(\mathcal O_c=\mathbb Z+c\mathcal O_K\) 的环类域。对任一可逆分式 \(\mathcal O_c\) 理想 \(I\)，由选定取向的循环同源得到的点 \(x_c([I])\) 在 \(H_c\) 上有定义，且它在 \(K\) 上的剩余域恰为 \(H_c\)。按算术 Artin 映射的约定，对每个可逆理想 \(\mathfrak a\) 有
  \[
   \operatorname{Art}_c([\mathfrak a])\,x_c([I])
               = x_c([\mathfrak a^{-1}I]).
@@ -92,7 +92,7 @@
 现在固定 \(N\)，比较导子 \(c\) 与 \(c\ell\)。假定 \(D_K<-4\)，使各序的单位群都是 \(\{1,-1\}\)，并取在 \(K\) 中惰性的素数 \(\ell\nmid cND_K\)。改变的是曲线的复乘序，因此需要把 \(x_c\) 的全部循环 \(\ell\) 次商放在一起比较。
 
 \begin{proposition}\label{n3:prop:heegner-inert-trace}
- 设 \(a_\ell\) 为 \(f\) 的第 \(\ell\) 个 Fourier 系数。在上述条件下，
+ 设 \(E/\mathbb Q\) 为导子 \(N\) 的椭圆曲线，\(f\) 为其归一化权二新形式。设虚二次域 \(K\) 满足层 \(N\) 的 Heegner 条件，\(D_K<-4\)，\((c,N)=1\)，且 \(\ell\nmid cND_K\) 在 \(K\) 中惰性。固定取向和满足 \(\varphi(\infty)=O\) 的模参数化 \(\varphi:X_0(N)\to E\)。对两层的点 \(P_d=\varphi(x_d)\in E(H_d)\)（\(d=c,c\ell\)），有
  \[
         \operatorname{Tr}_{H_{c\ell}/H_c}P_{c\ell}=a_\ell P_c .
  \]
@@ -117,4 +117,4 @@
  两边取 \(\pi\) 的像。由\secref{n3:sec:2005}，\(T_\ell\) 在椭圆商上按 \([a_\ell]\) 作用，又因 \(\pi\) 在 \(\mathbb Q\) 上有定义，右边是 \(P_{c\ell}\) 的迹，故得所求等式。
 \end{proof}
 
-回到\cref{n3:exm:heegner-eleven-minus-seven}，Minkowski 界为 \(2\sqrt7/\pi<2\)，从而 \(H_1=K\)。三在 \(K\) 中惰性，因为 \(-7\bmod 3=2\)。所以 \([H_3:K]=4\)。取 \(E=X_0(11)\) 的椭圆曲线模型，按\cref{n3:exm:ordinary-control-eleven}，\(a_3=-1\)。这时导子三的点有四项相对共轭，曲线上的群和为 \(-P_1\)。这里的迹关系使高一层四个点的和可以直接用低一层的点写出。\hyperref[n3:sec:3203]{下一节}将用这种层间等式把辅助域上的点变成满足局部条件的上同调类。
+回到\cref{n3:exm:heegner-eleven-minus-seven}，Minkowski 界为 \(2\sqrt7/\pi<2\)，从而 \(H_1=K\)。三在 \(K\) 中惰性，因为 \(-7\bmod 3=2\)。所以 \([H_3:K]=4\)。取 \(E=X_0(11)\) 的椭圆曲线模型，按\cref{n3:exm:ordinary-control-eleven}，\(a_3=-1\)。模曲线点 \(x_3\) 在 \(K\) 上有四个不同的共轭。它们经模参数化所得的像即使有重合，计算 \(P_3\) 的迹时也要按群元素计入四项，其和为 \(a_3P_1=-P_1\)。\hyperref[n3:sec:3203]{下一节}将用这种层间等式把辅助域上的点变成满足局部条件的上同调类。

@@ -20,7 +20,7 @@
 
 \ProseParagraphBreak
 
-固定 \(p\) 处的嵌入。因为 \(p\) 在塔中完全分歧，每层只有一个地方 \(w\) 在 \(p\) 上方。无限层的局部分解群指 \(\operatorname{Gal}(\overline{\mathbb Q}_p/\bigcup_n K_{n,w})\)。记各层的局部分解群和惯性群为 \(G_{F,w}\) 和 \(I_{F,w}\)。设 \(\widetilde E/\mathbb F_p\) 是 \(E\) 的约化。普通约化的约化映射在 \(p\) 幂阶挠点上给出满射
+固定 \(p\) 处的嵌入。因为 \(p\) 在塔中完全分歧，每层只有一个地方 \(w\) 在 \(p\) 上方。无限层的局部分解群指 \(\operatorname{Gal}(\overline{\mathbb Q}_p/\bigcup_n K_{n,w})\)。记各层的局部分解群和惯性群为 \(G_{F,w}\) 和 \(I_{F,w}\)。设 \(\widetilde E/\mathbb F_p\) 是 \(E\) 的约化。由于约化是普通的，约化映射在 \(p\) 幂阶挠点上给出满射
 \[
  A\longrightarrow D=\widetilde E(\overline{\mathbb F}_p)[p^\infty]
        \simeq\mathbb Q_p/\mathbb Z_p .
@@ -46,7 +46,7 @@
 \begin{equation}\label{n3:eq:selmer-control-restriction}
  s_n:\mathcal S(K_n)\longrightarrow\mathcal S(K_\infty)^{\Gamma_n}.
 \end{equation}
-事实上 \(\mathcal S(K_\infty)=\varinjlim_m\mathcal S(K_m)\)，过渡映射为限制。为说明这一点，对整体群和惯性群分别用连续上同调的限制公式 \(H^1(\bigcap_m G_m,M)=\varinjlim_m H^1(G_m,M)\)，其中 \(G_m\) 是逐层递减的开子群，\(M\) 是离散系数。为验证这个公式，记交群为 \(G_\infty\)，先取其上的一个连续一次余链。它的值域离散，且 \(G_\infty\) 紧，所以存在 \(G_0\) 的开正规子群 \(U\)，使余链在 \(G_\infty/(U\cap G_\infty)\) 的各类上为常值。把余链从这个有限商延拓到 \(G_0/U\)，便得到 \(G_0\) 上的连续余链。延拓余链满足余圈恒等式的点对组成 \(G_0^2\) 中的开闭子集，因为系数离散、等式两边都连续。该子集含有交群的平方 \(G_\infty^2\)。递减的紧集 \(G_m^2\) 因此从某一层起全落在其中，于是限制到这一层已是余圈。若两个余圈在 \(G_\infty\) 上相差一个余边界，同样用这个等式在 \(G_0\) 中的开闭有效集，便知它在某个有限层已经成立。最后对映射 \(H(K_m)\to H^1(I_{K_m,w},D)\) 的核取正向极限即得结论。
+事实上 \(\mathcal S(K_\infty)=\varinjlim_m\mathcal S(K_m)\)，过渡映射为限制。为说明这一点，对整体群和惯性群分别用连续上同调的限制公式 \(H^1(\bigcap_m G_m,M)=\varinjlim_m H^1(G_m,M)\)，其中 \(G_m\) 是逐层递减的开子群，\(M\) 是离散系数。为验证这个公式，记交群为 \(G_\infty\)，先取其上的一个连续一次余圈，暂把它看作余链。它的值域离散，且 \(G_\infty\) 紧，所以存在 \(G_0\) 的开正规子群 \(U\)，使余链在 \(G_\infty/(U\cap G_\infty)\) 的各类上为常值。把余链从这个有限商延拓到 \(G_0/U\)，便得到 \(G_0\) 上的连续余链。延拓余链满足余圈恒等式的点对组成 \(G_0^2\) 中的开闭子集，因为系数离散、等式两边都连续。该子集含有交群的平方 \(G_\infty^2\)。递减的紧集 \(G_m^2\) 因此从某一层起全落在其中，于是限制到这一层已是余圈。若两个余圈在 \(G_\infty\) 上相差一个余边界，先把两个余圈限制到同一有限层。使该等式成立的元素组成一个包含 \(G_\infty\) 的开闭集，故等式在某个更高的有限层已经成立。最后利用直极限的正合性，对映射 \(H(K_m)\to H^1(I_{K_m,w},D)\) 的核取直极限即得结论。
 
 \ProseParagraphBreak
 
@@ -67,7 +67,7 @@
 \]
 特别地，\(B=0\) 时 \(h_n\) 是同构。此时若 \(c\in\mathcal S(K_\infty)^{\Gamma_n}\)，它有唯一的整体原像 \(b\in H(K_n)\)。将 \(b\) 局部化所得的元素属于 \(\ker j_n\)，因为上层的 \(c\) 满足普通局部条件。给 \(c\) 加上一个有限层 Selmer 类的限制，相当于给其原像加上这个类；由于该类满足有限层的局部条件，所得局部元素不变。反过来，若这个局部元素为零，\(b\) 就属于 \(\mathcal S(K_n)\)。于是
 \begin{equation}\label{n3:eq:selmer-local-control-obstruction}
- \ker s_n=0,\qquad
+ \ker s_n=0,\quad
  \operatorname{coker}s_n\hookrightarrow\ker j_n\qquad (B=0).
 \end{equation}
 局部核中的元素能否妨碍下降，还要看它是否是某个整体类的局部化。
@@ -102,18 +102,18 @@
 \label{n3:subsec:3102:05}
 
 \begin{theorem}\label{n3:thm:imprimitive-ordinary-control}
- 设 \(p\) 为奇素数，\(E/\mathbb Q\) 在 \(p\) 处有好普通约化，且 \(E(\mathbb Q)[p]=0\)。在有理数域的分圆 \(\mathbb Z_p\) 扩张中，放宽 \(E\) 的全部坏素数处的局部条件。则每个 \(s_n\) 都是单射，且
+ 设 \(p\) 为奇素数，\(E/\mathbb Q\) 在 \(p\) 处有好普通约化，且 \(E(\mathbb Q)[p]=0\)。设 \(K_\infty/\mathbb Q\) 为分圆 \(\mathbb Z_p\) 扩张，\(K_n\) 为次数 \(p^n\) 的子域，\(\Gamma_n=\operatorname{Gal}(K_\infty/K_n)\)。对 \(E[p^\infty]\) 在 \(p\) 处取普通局部条件，在坏素数处允许全部局部类，其余有限素位取未分歧条件，记所得 Selmer 群为 \(\mathcal S\)。则每个限制映射 \(s_n:\mathcal S(K_n)\to\mathcal S(K_\infty)^{\Gamma_n}\) 都是单射，且
  \[
    \#\operatorname{coker}s_n\le \#\widetilde E(\mathbb F_p)[p^\infty].
  \]
  特别地，若 \(p\nmid\#\widetilde E(\mathbb F_p)\)，则对所有 \(n\ge0\)，\(s_n\) 和 \(s_n^\vee\) 都是同构。
 \end{theorem}
 \begin{proof}
- 由底层没有有理 \(p\) 阶点，对 \(E(K_\infty)[p]\) 的轨道计数说明 \(E(K_\infty)[p^\infty]=0\)。将\cref{n3:eq:selmer-local-control-obstruction}与\cref{n3:eq:ordinary-local-control-bound}中的单射复合，就得到所述上界。若 \(p\) 与约化点数互素，右端群为零。这时 \(s_n\) 既单又满，取紧对偶即得另一同构。
+ 由底层没有有理 \(p\) 阶点，对 \(E(K_\infty)[p]\) 的轨道计数说明 \(E(K_\infty)[p^\infty]=0\)。将式~\eqref{n3:eq:selmer-local-control-obstruction}与式~\eqref{n3:eq:ordinary-local-control-bound}中的单射复合，就得到所述上界。若 \(p\) 与约化点数互素，右端群为零。这时 \(s_n\) 既单又满，取紧对偶即得另一同构。
 \end{proof}
 
 \begin{example}\label{n3:exm:ordinary-control-eleven}
  取 \(E=X_0(11)\)，\(p=3\)。该曲线只有坏素数 \(11\)，且\cref{n3:exm:ordinary-level-eleven}的模形式系数给出 \(a_2=-2\)、\(a_3=-1\)。因此 \(\#E(\mathbb F_2)=2+1-(-2)=5\)，\(\#E(\mathbb F_3)=3+1-(-1)=5\)。在好素数 \(2\) 处，约化核是形式群的一个 pro-\(2\) 群，所以约化在有理 \(3\) 阶挠点上是单射。由第一个点数得 \(E(\mathbb Q)[3]=0\)。又因 \(3\nmid a_3\)，曲线在 \(3\) 处有好普通约化，由第二个点数得 \(\widetilde E(\mathbb F_3)[3^\infty]=0\)。故放宽 \(11\) 处的条件后，每层的 Selmer 群都同构于塔顶的 \(\Gamma_n\) 不变量。
 \end{example}
 
-若在坏素数处也施加 Kummer 条件，下降时还须估计这些地方的局部核，并比较 \(p\) 处的 Kummer 像与普通条件。对由 Kummer 条件定义的经典 \(p\) 幂 Selmer 群，\term[Mazurkongzhidingli]{Mazur 控制定理}[Mazur's control theorem]在分圆塔及 \(p\) 上各处好普通约化的假设下给出一致有界的有限核与有限余核，见\cite[定理~1.2、第~2--3~节]{Greenberg1999IwasawaElliptic}。上面放宽坏处条件所得的显式上界仅涉及 \(p\) 处的约化点。
+若在坏素数处也施加 Kummer 条件，下降时还须估计这些地方的局部核，并比较 \(p\) 处的 Kummer 像与普通条件。对由 Kummer 条件定义的经典 \(p\) 幂 Selmer 群，\term[Mazurkongzhidingli]{Mazur 控制定理}[Mazur's control theorem]在分圆塔及 \(p\) 上各处好普通约化的假设下给出一致有界的有限核与有限余核，见\cite[定理~1.2、第~2--3~节]{Greenberg1999IwasawaElliptic}。上面放宽坏素数处的条件所得的显式上界仅涉及 \(p\) 处的约化点。

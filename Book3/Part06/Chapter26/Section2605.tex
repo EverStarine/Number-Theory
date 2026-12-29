@@ -66,7 +66,7 @@
 
  有限模的\term[shendu]{深度}[depth]是极大理想中模正则序列的最大长度。现在 \(\operatorname{depth}_A M_\infty\ge r+1=\dim A\)；对非零有限模，深度至多为环的维数。正则局部环上的非零有限模若有满深度，就是自由模，见\cite[引理~10.106.6，标签~00NT]{StacksProject}。故 \(M_\infty\) 在 \(A\) 上自由，且自由秩为正。特别地，在这个自由模上逐次检验正则性，就能在每个基向量所张的 \(A\) 的副本上检验。可知 \(y_1,\ldots,y_r\) 在 \(A\) 本身上也是正则序列。
 
- 设 \(B=A/(y_1,\ldots,y_r)\)。将 \(M_\infty\) 模去 \(\mathfrak a\) 正好就是模去 \(y_1,\ldots,y_r\)，故降下来的模在 \(B\) 上自由且非零。它对 \(B\) 的作用因而忠实，即只有零元素作用为零。另一方面，该模已经与 \(T\) 辨认，作用经过满射 \(B\twoheadrightarrow R\twoheadrightarrow T\)。复合映射核中的元素在这个自由模上作用为零，忠实性迫使这些元素为零。因此复合是同构，两次满射也都是同构。
+ 设 \(B=A/(y_1,\ldots,y_r)\)。将 \(M_\infty\) 模去 \(\mathfrak a\) 正好就是模去 \(y_1,\ldots,y_r\)，故降下来的模在 \(B\) 上自由且非零。所以 \(B\) 在这个模上的作用忠实，即只有零元素作用为零。另一方面，该模已经与 \(T\) 辨认，作用经过满射 \(B\twoheadrightarrow R\twoheadrightarrow T\)。复合映射核中的元素在这个自由模上作用为零，故由忠实性可知它们都是零。因此复合是同构，两次满射也都是同构。
 \end{proof}
 
 在有限平坦 \(\mathcal O\)-代数的情形，若能用 \(r\) 个形式变量及 \(r\) 个构成正则序列的关系作呈示，就称它是相对于 \(\mathcal O\) 的\term[wanquanjiaohuan]{完全交环}[complete intersection ring]。上面的证明表明，决定性的维数相等发生在两个幂级数环上。若形变生成元比辅助群变量多一个，同一条序列只给出比 \(\dim A\) 少一的深度下界，自由性就需要另外的依据。
@@ -98,7 +98,7 @@
    =\mathfrak p_R/(\mathfrak p_R^2+\varpi\mathfrak p_R)
    \simeq \mathfrak m_R/(\mathfrak m_R^2+\varpi R).
 \]
-取模 \(k\) 只给出相对余切空间的维数；保留 \(\Phi_R\) 则还能看出各个挠的循环因子分别被哪一幂的 \(\varpi\) 消去。
+只看模 \(\varpi\) 的余切空间，能读出的是所需生成元的最少数目；保留 \(\Phi_R\) 则还能看出各个挠的循环因子分别被哪一幂的 \(\varpi\) 消去。
 
 \begin{example}\label{n3:exm:tw-congruence-two-branches}
  设 \(a\) 是 \(\varpi\mathcal O\) 中的非零元，取 \(T=\mathcal O[X]/(X(X-a))\)，令 \(x\) 为 \(X\) 的像，在 \(x=0\) 处取增广。这个环在 \(\mathcal O\) 上以 \(1,x\) 为基，且模 \(\varpi\) 后是局部环 \(k[x]/(x^2)\)。在 \(0,a\) 两处同时求值，把 \(b+cx\) 送到 \((b,b+ca)\)，故 \(T\) 与 \(\mathcal O^2\) 中两坐标模 \(a\) 同余的有序对组成的环同构。增广理想由 \(x\) 生成，且 \(x^2=ax\)，故 \(\mathfrak p_T/\mathfrak p_T^2\simeq\mathcal O/(a)\)。再由 \((b+cx)x=(b+ca)x\)，其零化子由 \(x-a\) 生成，于是 \(\eta_T=(a)\)。长度两边都等于 \(v_\varpi(a)\)，其中 \(v_\varpi(\varpi)=1\)。若让 \(a=\varpi^s\) 随 \(s\ge1\) 变化，余切模模 \(\varpi\) 的维数始终为一，两次求值却要到模 \(\varpi^{s+1}\) 才能区分。这个算例参照\cite[定理~5.3~后的例~1]{DarmonDiamondTaylor1995Fermat}。
@@ -120,9 +120,13 @@
 
 \ProseParagraphBreak
 
-现在固定提升的行列式为 \(p\) 进分圆特征。在 \(p\) 处，提升模的每个有限离散商都须满足上述有限平坦条件。在有限处 \(v\ne p\)，若原来无分歧，就保持无分歧；若原来分歧，提升在惯性上须可化成对角元均为一的上三角表示。记这些条件的通用形变环为 \(R_{\varnothing}\)。在模形式一侧，取在上述最小条件下提升 \(\bar\rho\) 的权二新形式，菱形算子所对应的 Dirichlet 特征取平凡特征，且新形式的层整除 \(\bar\rho\) 的素于 \(p\) 的 Artin 导子 \(N\)。所取 \(T_{\varnothing}\) 是这些形式的系数环直积中由素数 \(\ell\nmid pN\) 处的 Hecke 算子生成的 \(\mathcal O\)-子代数，见\cite[引理~3.26--3.27]{DarmonDiamondTaylor1995Fermat}。
+现在固定提升的行列式为 \(p\) 进分圆特征。在 \(p\) 处，提升模的每个有限离散商都须满足上述有限平坦条件。在有限处 \(v\ne p\)，若原来无分歧，就保持无分歧；若原来分歧，提升在惯性上须可化成对角元均为一的上三角表示。记这些条件的通用形变环为 \(R_{\varnothing}\)。在模形式一侧，取在上述最小条件下提升 \(\bar\rho\) 的权二新形式，钻石算子所对应的 Dirichlet 特征取平凡特征，且新形式的层整除 \(\bar\rho\) 的素于 \(p\) 的 Artin 导子 \(N\)。固定各本征值域到 \(\overline{\mathbb Q}_p\) 的嵌入，并将本征值域与 \(E=\operatorname{Frac}(\mathcal O)\) 作合成。取各合成域的整数环的直积，令 \(T_{\varnothing}\) 为其中由素数 \(\ell\nmid pN\) 处的 Hecke 算子生成的 \(\mathcal O\)-子代数，见\cite[引理~3.26--3.27]{DarmonDiamondTaylor1995Fermat}。
 
 \begin{theorem}[最小层的 Taylor--Wiles 定理]\label{n3:thm:minimal-taylor-wiles-ring}
  设 \(p\) 是奇素数，\(\bar\rho:G_{\mathbb Q}\to\operatorname{GL}_2(k)\) 是一个由模形式产生的绝对不可约连续表示，行列式为模 \(p\) 分圆特征。若它在 \(p\) 处有限平坦，且对所有有限处 \(v\ne p\) 都有 \(\#\bar\rho(I_v)\mid p\)，则在固定分圆行列式、\(p\) 处有限平坦的最小形变问题中，到上述权二 Hecke 代数的自然满射 \(R_{\varnothing}\twoheadrightarrow T_{\varnothing}\) 是同构，且两环都是相对于 \(\mathcal O\) 的完全交环。
 \end{theorem}
-这是\cite[定理~3.42，\(\Sigma=\varnothing\)]{DarmonDiamondTaylor1995Fermat}的一个情形。为了构造补丁，必要时先扩大系数域，使有关的剩余特征值落在 \(k\) 中。该文引理~3.24 说明，这里的剩余表示限制到 \(G_{\mathbb Q(\sqrt{(-1)^{(p-1)/2}p})}\) 后仍绝对不可约，因而满足辅助素数选取定理的假设。按定理~2.49，可以为每个 \(n\) 选出恰好 \(r\) 个辅助素数，并使辅助形变环至多用 \(r\) 个变量生成。生成元不足 \(r\) 个时，可把 \(A\) 中多出的变量送到零。按推论~2.45、3.32，在形变环及 Hecke 代数两侧取增广都回到最小层；Hecke 代数作为辅助群环的有限自由性来自定理~3.31。将各循环因子商到阶 \(p^n\) 后，沿群环的商映射作基变换，原来的自由基仍是新模的基，故\cref{n3:prop:tw-patching-free-levels}的三项条件全部成立。系数扩张是忠实平坦的，满射的核在扩张后为零就已为零。完全交性质的下降见同书引理~3.39。在这个最小问题中，每个满足指定局部条件的整提升因而都经由 Hecke 代数；要把这一事实用于一条给定的椭圆曲线，首先要验证其剩余表示的模性，再认出相应的整局部条件。
+这是\cite[定理~3.42，\(\Sigma=\varnothing\)]{DarmonDiamondTaylor1995Fermat}的一个情形。若须扩大系数域以容纳剩余特征值，取有限扩张 \(E'/E\)，记其整数环为 \(\mathcal O'\)。由该文定理~2.41(a) 和引理~3.27(c)，新系数环上的形变环与 Hecke 代数分别是 \(R_{\varnothing}\otimes_{\mathcal O}\mathcal O'\) 与 \(T_{\varnothing}\otimes_{\mathcal O}\mathcal O'\)，两者之间的满射也是原满射的标量扩张。以下暂用原记号。
+
+\ProseParagraphBreak
+
+该文引理~3.24 说明，这里的剩余表示限制到 \(G_{\mathbb Q(\sqrt{(-1)^{(p-1)/2}p})}\) 后仍绝对不可约，因而满足辅助素数选取定理的假设。按定理~2.49，可以为每个 \(n\) 选出恰好 \(r\) 个辅助素数，并使辅助形变环至多用 \(r\) 个变量生成。生成元不足 \(r\) 个时，可把 \(A\) 中多出的变量送到零。按推论~2.45、3.32，在形变环及 Hecke 代数两侧取增广都回到最小层；Hecke 代数作为辅助群环的有限自由性来自定理~3.31。将各循环因子商到阶 \(p^n\) 后，沿群环的商映射作基变换，原来的自由基仍是新模的基，故\cref{n3:prop:tw-patching-free-levels}的三项条件全部成立。于是扩张系数后的满射是同构，目标环也是完全交环。由于 \(\mathcal O'\) 在 \(\mathcal O\) 上忠实平坦，原满射的核也为零。完全交性质的下降见同书引理~3.39。在这个最小问题中，每个满足指定局部条件的整提升因而都经由 Hecke 代数；要把这一事实用于一条给定的椭圆曲线，首先要验证其剩余表示的模性，再认出相应的整局部条件。

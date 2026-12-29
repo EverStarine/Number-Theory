@@ -1,0 +1,251 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：F.4 合成 Riemann--Roch 公式
+
+\section{合成 Riemann--Roch 公式}
+\label{n3:sec:F04}
+
+在曲线的自积上，沿对角线消失一次，两个方向都少了一次。但\subsecref{n3:subsec:F01:03}的计算表明，只把两边的次数各减一，所得的 Euler 示性数会偏大 \(g\)。在算术情形中也要分别问两个问题。沿平移后的对角线施加消失条件，两个方向各少了多少宽度？把这两个数扣去以后，示性数还要怎样修正？
+
+\subsection{对角线的重数与极点宽度}
+\label{n3:subsec:F04:01}
+
+固定两轴，只考虑有理数域上不带额外 Galois 标签的情形。记两个对数尺度为 \(t_1,t_2\)，取 \(t=t_1-t_2\)。先不给它们任何共同的消失条件，分别指定极点界 \(B_1,B_2\)，宽度为 \(a,b\)。这样一对条件称为一个矩形。由文献\cite[第~10~页，定理~2.8]{OpenAI-SyntheticI}，矩形的截面对象为
+\[
+              W(B_1,B_2)=W(B_1)\otimes W(B_2).
+\]
+由长度的乘法性，它的长度是 \(\max(a,0)\max(b,0)\)。这是零次上同调的长度，计算示性数还要考虑高次项。
+
+\ProseParagraphBreak
+
+现在让对角线随 \(t\) 平移。用实轴上非负、光滑且有紧支撑的函数 \(p(t)\) 指定在各个平移量处所要求的消失重数。这里 \(p\) 是函数，和前面记素数的字母含义不同。按从极点界中减去消失条件的约定，我们给矩形添上的是 \(-p\)，把所得数据记为 \(D=(B_1,B_2;-p)\)。
+
+\ProseParagraphBreak
+
+先回想一个局部计算。若二元幂级数在原点至少消失二重，就要求常数项和两个一次项都为零，不限制 \(xy\) 的系数。换成一般的整数重数 \(m\)，要检验的是总次数 \(i+j<m\) 的各项 \(x^iy^j\)。两个方向各自的消失阶在这里可以直接相加，因为计量两个方向所用的单位相同。
+
+\ProseParagraphBreak
+
+算术的两个尺度却可能不同。由 \(t=t_1-t_2\)，可知 \(e^{t_2}/e^{t_1}=e^{-t}\)。按原稿的约定，将第二轴的深度 \(r\) 换成第一轴的单位，便是 \(e^{-t}r\)。因此取第一轴的深度 \(s\) 和第二轴的深度 \(r\) 时，检验的范围为
+\begin{equation}\label{n3:eq:appf-depth-test}
+                           s+e^{-t}r<p(t).
+\end{equation}
+例如取 \(t=\log 2\)，若这时 \(p(t)=3\)，则 \(s=1,r=3\) 给出 \(1+3/2<3\)，而 \(s=1,r=4\) 恰好落在边界上。前一种情形有严格余量，因连续性，在足够小的邻域中仍能保留一部分余量。后一种情形在这一点就已经不满足严格不等式。
+
+\ProseParagraphBreak
+
+这里的检验怎样作用于截面？在两轴各取一个有界左闭右开区间 \(C_1,C_2\)，分别把极点界降低 \(X=s\mathbf1_{C_1}\) 和 \(Y=r\mathbf1_{C_2}\)，其中 \(s,r>0\)。若式~\eqref{n3:eq:appf-depth-test}在这两个区间的乘积上一致留有正余量，就要求截面在以下映射下为零：
+\[
+    W(B_1,B_2)\longrightarrow
+          \frac{W(B_1)}{W(B_1-X)}
+             \otimes\frac{W(B_2)}{W(B_2-Y)} .
+\]
+由于张量积对两边分别正合，可以先模去第一轴的子对象，再模去第二轴的子对象。这个映射的核因而是
+\[
+               W(B_1-X,B_2)+W(B_1,B_2-Y).
+\]
+要取和，是因为两个方向中有一个已经消失得足够多，这一项就不再出现在右边。比如幂级数 \(x^2+y^2\) 中，第一项沿 \(x\) 方向消失二重，第二项沿 \(y\) 方向消失二重，和在原点也消失二重，却既不被 \(x\) 整除，也不被 \(y\) 整除。对全部检验和共同细分再取这些核的交，才同时实施了所给的消失条件。记这个交为 \(Z(p)\)。在这里所取的非负光滑紧支撑情形，\(Z(p)\) 就是零次上同调对象 \(\Gamma_{\mathrm{arith}}(D)\)，见文献\cite[第~9~页，定义~2.5 和第~10~页，定理~2.8]{OpenAI-SyntheticI}。
+
+\begin{example}\label{n3:exm:appf-kernel-grid}
+ 取由十六个单项式 \(x^iy^j\)（\(0\le i,j<4\)）张成的 \(k\) 向量空间。在这个空间中取 \(f\)，做两次检验。第一次将它模去 \((x^2,y^3)\)，第二次模去 \((x^3,y)\)。要求两个余式都为零，还剩几个系数可以任意指定？
+
+ 先做第一次。若 \(i\ge2\) 或 \(j\ge3\)，这个单项式在商环中就是零。其余单项式给出商环的一组基，因此被检验的恰是左边两列、下面三行所围成的六个系数。通过这一次检验，意思是能写成 \(x^2g+y^3h\)。例如 \(x^2+y^3\) 可以通过，尽管两个幂都不能单独整除这个多项式。这说明一次检验的核为何是两个子空间的和。
+
+ 第二次检验只看最下一行的前三项。下表用甲、乙分别表示两次要检查的系数，空格表示任意。
+ \[
+ \begin{array}{ccccc}
+  \toprule
+  j\backslash i &0&1&2&3\\ \midrule
+  3&&&&\\
+  2&\text{甲}&\text{甲}&&\\
+  1&\text{甲}&\text{甲}&&\\
+  0&\text{甲乙}&\text{甲乙}&\text{乙}&\\
+  \bottomrule
+ \end{array}
+ \]
+ 两次都通过，要求 \(f\) 同时属于两个核，故取交。被要求为零的系数却要取两个矩形的并。常数项和 \(x\) 项被重复检查，独立条件共 \(6+3-2=7\) 个，留下九个自由系数。
+
+ 还可以把九个单项式逐组写出。最右一列有四个，都含 \(x^3\)。它左边一列除去底下一项还有三个，都含 \(x^2y\)。最左两列各剩顶上一项，都含 \(y^3\)。所以两次检验合起来等价于
+ \[
+                         f\in(x^3,x^2y,y^3).
+ \]
+ 这里的两个矩形只为说明核的取和与取交。算术情形中究竟要作哪些检验，还得由式~\eqref{n3:eq:appf-depth-test}在相应区间上的严格不等式决定。
+\end{example}
+
+还要把这些条件换算成两轴宽度的减少量。重数 \(p(t)\) 是用第一轴的单位给出的。若从第一轴改用第二轴的单位，就要反过来乘 \(e^t\)。例如在 \(t=\log2\) 处，第一轴的三个单位相当于第二轴的六个单位。按文献\cite[第~8--9~页，定义~2.3、2.4]{OpenAI-SyntheticI}，分别积累这些重数，得到
+\[
+          \int_{\mathbb R}p(t)\,\mathrm dt,\quad
+          \int_{\mathbb R}e^t p(t)\,\mathrm dt .
+\]
+为同时记下这两个数，置
+\begin{equation}\label{n3:eq:appf-transform}
+                    P(z)=\int_{\mathbb R}p(t)e^{zt}\,\mathrm dt .
+\end{equation}
+于是调整后的宽度就是
+\[
+                       w_1=a-P(0),\quad w_2=b-P(1).
+\]
+若 \(p\) 非零且支撑在正半轴内，则 \(e^t>1\) 的地方包含了全部正重数，第二轴被扣除的宽度严格大于第一轴。若把 \(p\) 整体向右平移 \(u\)，即换成 \(p(t-u)\)，换元可知第一项扣除量不变，第二项乘上 \(e^u\)。这样，两个宽度已经能区分某些总重数相同而位置不同的消失条件。
+
+\subsection{零点加权和与 Euler 示性数}
+\label{n3:subsec:F04:02}
+
+若沿有限域曲线自积的对角线消失一次，我们在两边的次数中各扣去一，又在示性数中扣去了亏格。后一个数等于曲线 \(\zeta\) 函数分子零点总数的一半。现在换成 Riemann \(\zeta\) 函数，非平凡零点有无穷多个。若每个都算一份，连要减去的数都不是有限的。平移对角线上的重数会给这些零点各配一个权，使这个和收敛。
+
+\ProseParagraphBreak
+
+记 \(\rho=\beta+i\gamma\) 为非平凡零点。由式~\eqref{n3:eq:appf-transform}，
+\[
+             P(\rho)=\int_{\mathbb R}p(t)e^{\beta t}e^{i\gamma t}\,\mathrm dt.
+\]
+当 \(|\gamma|\) 很大时，在 \(p\) 的支集内，最后一个因子的辐角已转过许多圈。要定量估计这种振荡的作用，令 \(g_\beta(t)=p(t)e^{\beta t}\)。取 \(R>0\) 使 \(p\) 的支集包含在 \((-R,R)\) 内。在 \(0\le\beta\le1\) 上有
+\[
+   \int_{-R}^R |g_\beta'(t)|\,\mathrm dt
+      \le e^R\int_{-R}^R\bigl(|p'(t)|+|p(t)|\bigr)\,\mathrm dt .
+\]
+右边与零点无关。若 \(|\gamma|\ge1\)，分部积分，边界项为零，得到
+\[
+     P(\rho)=-\frac1{i\gamma}
+                      \int_{-R}^R g_\beta'(t)e^{i\gamma t}\,\mathrm dt,
+          \quad |P(\rho)|\ll_p|\gamma|^{-1}.
+\]
+这里做一次分部积分已经够用，因为以下要把绝对值平方。
+
+\ProseParagraphBreak
+
+由第二卷第~9.1.4~小节的 Riemann--von Mangoldt 零点计数公式，纵标在 \(0<\gamma\le T\) 的零点数为 \(O(T\log T)\)，其中 \(T\ge2\)，重数照计。用共轭对称性一起计入负纵标。对 \(j=0,1,\ldots\)，有
+\[
+ \sum_{2^j\le|\gamma|<2^{j+1}}|P(\rho)|^2
+     \ll_p 2^{j+1}(j+1)\,2^{-2j}
+     \ll_p (j+1)2^{-j}.
+\]
+最后这些数的和收敛，而 \(|\gamma|<1\) 时只有有限多个零点。因此平方和收敛。若从 \(j=J\) 起截去尾部，令 \(j=J+k\) 再求和，就得到
+\begin{equation}\label{n3:eq:appf-zero-tail}
+          \sum_{|\gamma|\ge2^J}|P(\rho)|^2
+                        \ll_p (J+1)2^{-J}.
+\end{equation}
+以上只用到 \(0<\beta<1\)，没有要求各个零点的实部相同。《分析学》第三卷习题~26.9 改按 \(|\rho|\) 的大小截断。两种截法都能用同一个零点计数估计，因为 \(|\gamma|\le|\rho|\le|\gamma|+1\)。
+
+\ProseParagraphBreak
+
+下面引用合成理论的 Riemann--Roch 公式。原稿在证明这一公式时已经使用了关于 Artin \(L\) 函数的零点位置和全纯性的结果，见文献\cite[第~5、22~页]{OpenAI-SyntheticI}对其所引文献 [Ar] 定理~1.1 的说明。这里的整函数结论针对非平凡不可约表示的完成 \(L\) 函数。平凡表示对应的完成 \(\zeta\) 函数在零和一有单极点，对它的非平凡零点所用的位置结论已经包含 Riemann 假设。必须将这一依赖同上面独立的收敛证明分开。这里从所引公式考察零点对上同调长度的影响，不能反过来把它当作证明 Riemann 假设的出发点。
+
+\begin{theorem}[双轴的合成 Riemann--Roch 公式]\label{n3:thm:appf-synthetic-rr}
+ 取 \(a,b\in\mathbb R\)，在两轴上分别只给无穷位置极点界 \(a[\infty]\) 和 \(b[\infty]\)。设 \(p\) 为实轴上的非负光滑紧支撑函数，置 \(D=(a[\infty],b[\infty];-p)\)，\(P\) 如式~\eqref{n3:eq:appf-transform}。则
+ \begin{equation}\label{n3:eq:appf-synthetic-rr}
+       \chi(D)=(a-P(0))(b-P(1))-\frac12\sum_{\rho}|P(\rho)|^2 .
+ \end{equation}
+ 和遍历 Riemann \(\zeta\) 函数的非平凡零点，每个零点按重数计。
+\end{theorem}
+
+这是文献\cite[第~4~页，定理~1.3，式~(1.1)]{OpenAI-SyntheticI}。先取 \(p=0\)，则 \(P\) 恒为零，示性数为 \(ab\)。若 \(a<0<b\)，这个数为负，矩形的零次上同调长度却是零。两个数各自符合前面的定义，不能把 \(ab\) 一概看作截面对象的长度。
+
+\ProseParagraphBreak
+
+再将式~\eqref{n3:eq:appf-diag-chi}中的 \(a-g,b-g\) 写回 \((a+1-g)-1,(b+1-g)-1\)。在曲线上，原来两个因子的 Euler 特征各自减少一，乘积以外还扣去 \(g\)。在式~\eqref{n3:eq:appf-synthetic-rr}中，两因子的宽度依次减少 \(P(0),P(1)\)，乘积以外再扣去一个加权和的一半。曲线上每个零点的权都是一，在算术公式中则是 \(|P(\rho)|^2\)。这个对照说明两次扣除各自起什么作用。它没有把曲线上的上同调对象直接移到整数上。
+
+\begin{example}\label{n3:exm:appf-equal-width}
+ 把极点界 \(a,b\) 固定不动。能否改变对角线上的消失条件，使两轴扣去的宽度都照旧，Euler 示性数却发生变化？
+
+ 先把 \(p\) 向右平移 \(\log2\)，再另取一份向左平移 \(\log3\)。两份的第一轴扣除量都不变，第二轴扣除量却分别成为原来的两倍和三分之一。若给第一份权 \(\lambda\)，给第二份权 \(1-\lambda\)，要使第二轴也恰好扣去原来的量，只须解
+ \[
+                  2\lambda+\tfrac13(1-\lambda)=1 .
+ \]
+ 所得的 \(\lambda=2/5\) 在零和一之间，所以
+ \[
+            q(t)=\tfrac25 p(t-\log2)+\tfrac35 p(t+\log3)
+ \]
+ 仍是容许的非负光滑紧支撑函数。将这两个平移分别代入式~\eqref{n3:eq:appf-transform}，得到
+ \[
+              Q(z)=\bigl(\tfrac25\,2^z+\tfrac35\,3^{-z}\bigr)P(z).
+ \]
+ 此式在 \(z=0,1\) 处的乘数都是一。
+
+ 对非平凡零点 \(\rho=\beta+i\gamma\)，只用 \(0<\beta<1\) 就有
+ \[
+   |Q(\rho)|\le
+      \bigl(\tfrac25\,2^\beta+\tfrac35\, (1/3)^\beta\bigr)|P(\rho)|.
+ \]
+ 函数 \(x^\beta\) 在正半轴上严格凹。括号中是它在两个不同点的值的加权平均，严格小于它在加权平均点的值，也就是
+ \[
+                    \bigl(\tfrac25\cdot2+\tfrac35\cdot\tfrac13\bigr)^\beta=1 .
+ \]
+ 只要有一个零点处 \(P(\rho)\ne0\)，模平方和就严格减小。这样的 \(p\) 确实存在。固定一个非平凡零点，取原点附近一个小区间，使其上 \(\cos(\gamma t)>0\)。在这个区间内取非负且不恒为零的光滑紧支撑函数 \(p\)，则
+ \[
+               \Re P(\rho)=\int_{\mathbb R}p(t)e^{\beta t}
+                                   \cos(\gamma t)\,\mathrm dt>0 .
+ \]
+ 现在用所引的式~\eqref{n3:eq:appf-synthetic-rr}。乘积项没有改变，扣去的量变小，因而改用 \(q\) 后的示性数严格增大。由此可以看出，分别量出两个方向损失的宽度，仍不足以算出对角线的全部影响。
+\end{example}
+
+刚才固定了两个极点界。若容许同时改动它们，还有一种更直接的比较。把 \(p\) 换成 \(2p\)，再把 \(a,b\) 分别换成 \(a+P(0),b+P(1)\)。调整后的宽度仍为 \(a-P(0),b-P(1)\)，零点的模平方和却变为原来的四倍。下面只改一个极点界，先把乘积项调成零。
+
+\subsection{一次上同调的长度与零点分布}
+\label{n3:subsec:F04:03}
+
+固定 \(p\)，先在第一轴取 \(a=P(0)\)，使 \(w_1=0\)。无论第二轴的 \(b\) 取何值，式~\eqref{n3:eq:appf-synthetic-rr}都给出
+\[
+                       \chi(D)=-\tfrac12\sum_\rho |P(\rho)|^2 .
+\]
+若只用式~\eqref{n3:eq:appf-arith-euler}，还得把两项移到右边，才能写成
+\[
+  \ell(H^1_{\mathrm{arith}}(D))
+       =\tfrac12\sum_\rho|P(\rho)|^2
+           +\ell(H^0_{\mathrm{arith}}(D))+\ell(H^2_{\mathrm{arith}}(D)).
+\]
+后两项的长度都非负，因而到这里所得的还只是一次上同调长度的下界。
+
+\ProseParagraphBreak
+
+现在另用文献\cite[第~10~页，定理~2.8 第~(ii)~项]{OpenAI-SyntheticI}的消失结论。在两个轴上，只要调整后的两个宽度满足 \(w_1w_2\le0\)，就只有一次上同调可能非零。此处乘积恰为零，符合条件。因此
+\begin{equation}\label{n3:eq:appf-zero-length}
+          \ell(H^1_{\mathrm{arith}}(D))=\tfrac12\sum_\rho|P(\rho)|^2 .
+\end{equation}
+若原来选择 \(b=P(1)\)，让第一轴的 \(a\) 任取，同样可用这个结论。
+
+\ProseParagraphBreak
+
+右边是一个数。怎样看出里面有不同纵标的零点？依文献\cite[第~5~页]{OpenAI-SyntheticI}，保留原来的 \(p\)，再添上一份它的平移。给定 \(u\in\mathbb R\)，置
+\[
+                p_u(t)=p(t)+e^{-u/2}p(t-u).
+\]
+无论 \(u\) 正负，\(p_u\) 都是非负的光滑紧支撑函数。记其变换为 \(P_u\)。在第二项中换元 \(v=t-u\)，得到
+\[
+ \begin{aligned}
+        P_u(z)&=P(z)+e^{-u/2}\int_{\mathbb R}p(v)e^{z(v+u)}\,\mathrm dv\\
+              &=\bigl(1+e^{u(z-1/2)}\bigr)P(z).
+ \end{aligned}
+\]
+特别地，\(P_u(0)=(1+e^{-u/2})P(0)\)。极点界也得相应地改为 \(a_u=P_u(0)\)，才能继续保证第一轴调整后的宽度为零。记新的数据为 \(D_u=(a_u[\infty],b[\infty];-p_u)\)。
+
+\ProseParagraphBreak
+
+这里用到零点位置的结论。写 \(\rho=1/2+i\gamma\)，则
+\[
+       |1+e^{iu\gamma}|^2
+          =(1+e^{iu\gamma})(1+e^{-iu\gamma})
+          =2+2\cos(u\gamma).
+\]
+这就解释了为什么平移时要乘上 \(e^{-u/2}\)。它恰好抵消 \(e^{u\rho}\) 的模，留下相位。若只知道 \(\Re\rho=\beta\)，第二项的模就还含有因子 \(e^{u(\beta-1/2)}\)。于是由式~\eqref{n3:eq:appf-zero-length}，
+\begin{equation}\label{n3:eq:appf-cosine}
+      \ell(H^1_{\mathrm{arith}}(D_u))
+               =\sum_\rho |P(\rho)|^2(1+\cos(u\gamma)).
+\end{equation}
+
+先取 \(u=0\) 核对常数。这时 \(p_0=2p\)，右边成为 \(2\sum_\rho|P(\rho)|^2\)，恰为原来长度的四倍。再固定一个 \(\gamma\ne0\)，取 \(u=\pi/|\gamma|\)，这一个零点的贡献为零，取 \(u=2\pi/|\gamma|\)，贡献恢复到最大值 \(2|P(\rho)|^2\)。其他零点一般不会同时达到最大值。
+
+\ProseParagraphBreak
+
+还可以用平均把一个频率的系数单独取出来。记式~\eqref{n3:eq:appf-cosine}左边为 \(L(u)\)，给定 \(\tau>0\)，考察
+\[
+                       \frac1T\int_{-T}^T L(u)\cos(\tau u)\,\mathrm du .
+\]
+常数项乘上余弦后的平均趋于零。对每个 \(\gamma\)，用积化和差公式，所得的两项分别含 \(\cos((\gamma-\tau)u)\) 和 \(\cos((\gamma+\tau)u)\)。若 \(\gamma\ne\pm\tau\)，两个频率都非零，积分后再除以 \(T\) 都趋于零。若 \(\gamma=\tau\) 或 \(\gamma=-\tau\)，有一项恰是常数 \(1/2\)，在长为 \(2T\) 的区间上积分后再除以 \(T\)，恰好给出一。
+
+\ProseParagraphBreak
+
+为什么对每个零点分别求极限就够了？截去 \(|\gamma|\ge2^J\) 的项，对这个平均造成的误差至多为 \(4\sum_{|\gamma|\ge2^J}|P(\rho)|^2\)。由式~\eqref{n3:eq:appf-zero-tail}，这个上界与 \(T\) 无关，且随 \(J\) 增大趋于零。因此先对有限和取极限，再令 \(J\) 趋于无穷，得到
+\[
+     \lim_{T\to\infty}\frac1T\int_{-T}^T L(u)\cos(\tau u)\,\mathrm du
+                       =\sum_{|\gamma|=\tau}|P(\rho)|^2 .
+\]
+具体地说，若 \(1/2+i\tau\) 是 \(m\) 重零点，它的共轭零点也有同样的重数。因为 \(p\) 为实值，两个零点处的变换互为共轭，所得的系数就是 \(2m|P(1/2+i\tau)|^2\)。若所取的权恰好使 \(P(\rho)=0\)，相应频率就不会在这次计算中出现。反之，只要有一项不为零，平方和就为正，别的同频项不能将它抵消。

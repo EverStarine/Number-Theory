@@ -4,7 +4,7 @@
 \section{周期环的构造}
 \label{n3:sec:2502}
 
-取一列相容的本原单位根作为 \(\mathbb Q_p(1)\) 的基。Galois 元素对这列单位根作乘方，取对数后，指数便成为乘在对数上的标量。因此需要在一个能对这列单位根取对数的系数环中工作。对 Tate 曲线，还要处理从乘法周期的各级根来的挠点。作用在这些根上时，增加的是单位根的幂，取对数便可用减法消去这一项。
+取一列相容的本原 \(p^n\) 次单位根作为 \(\mathbb Q_p(1)\) 的基。若逐个取 \(p\) 进对数，每个单位根的对数都是零。我们把整列单位根看作一个倾斜元素，先作 Witt 乘法提升，再对提升所得的元素取对数。这时 Galois 作用中的乘方就化为对数上的数乘。对 Tate 曲线，Galois 元素还会把参数的各级根乘上相应的单位根。取对数后多出的加数，恰可用刚才构造的周期消去。
 
 \subsection{de Rham 周期域}
 \label{n3:subsec:2502:01}
@@ -110,7 +110,7 @@ Witt 向量上的 Frobenius \(\varphi\) 满足 \(\varphi([a])=[a^p]\)。但 \(\t
 \subsection{Frobenius 与单值算子}
 \label{n3:subsec:2502:04}
 
-在 \(B_{\mathrm{st}}=B_{\mathrm{cris}}[u]\) 上定义一个 \(B_{\mathrm{cris}}\)-线性导子 \(N=-\mathrm d/\mathrm du\)，称为\term[danzhisuanzi]{单值算子}[monodromy operator]。于是 \(N(u)=-1\)。在特征零的多项式环中，导数为零当且仅当多项式是常数，所以
+在 \(B_{\mathrm{st}}=B_{\mathrm{cris}}[u]\) 上定义一个 \(B_{\mathrm{cris}}\)-线性导子 \(N=-\mathrm d/\mathrm du\)，称为\term[danzhisuanzi]{单值算子}[monodromy operator]。于是 \(N(u)=-1\)。由于每个正整数在 \(B_{\mathrm{cris}}\) 中都可逆，导数为零当且仅当多项式是常数，所以
 \[
                     B_{\mathrm{st}}^{N=0}=B_{\mathrm{cris}} .
 \]
@@ -148,11 +148,11 @@ Witt 向量上的 Frobenius \(\varphi\) 满足 \(\varphi([a])=[a^p]\)。但 \(\t
           g(e_1)=\chi_p(g)e_1,\qquad
           g(e_2)=e_2+m c_p(g)e_1 .
  \]
- 在 \(B_{\mathrm{st}}\otimes V\) 中略去单位张量号，置
+ 在 \(B_{\mathrm{st}}\otimes V\) 中，先令 \(f_1=t^{-1}e_1\) 消去分圆特征。此时 \(g(e_2)-e_2=m c_p(g)t f_1\)。由于 \(g(u)-u=c_p(g)t\)，可以从 \(e_2\) 减去 \(mu f_1\) 来抵消这个差。于是取
  \[
                 f_1=t^{-1}e_1,\qquad f_2=e_2-mu f_1 .
  \]
- 第一式消去了分圆特征。第二式中，\(g(e_2)-e_2=m c_p(g)t f_1\)，而 \(g(mu f_1)-mu f_1\) 也是这一项，故 \(f_2\) 同样不变。反解得 \(e_1=tf_1,\ e_2=f_2+mu f_1\)，可见 \(f_1,f_2\) 是周期环上的基。在这组基下，向量不变当且仅当两个系数都被 \(G_K\) 固定，因此 \(D_{\mathrm{st}}(V)=\mathbb Q_p f_1\oplus\mathbb Q_p f_2\)。直接在基向量上作运算便有
+ 两个向量都被 \(G_K\) 固定。反解得 \(e_1=tf_1,\ e_2=f_2+mu f_1\)，可见 \(f_1,f_2\) 是周期环上的基。在这组基下，向量不变当且仅当两个系数都被 \(G_K\) 固定，因此 \(D_{\mathrm{st}}(V)=\mathbb Q_p f_1\oplus\mathbb Q_p f_2\)。直接在基向量上作运算便有
  \[
     \varphi(f_1)=p^{-1}f_1,\qquad \varphi(f_2)=f_2,\qquad
     N(f_1)=0,\qquad N(f_2)=m f_1 .

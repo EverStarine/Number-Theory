@@ -86,6 +86,21 @@ Poincaré 对偶给出了特征值的配对，还不能确定单个特征值的�
 
 \ProseParagraphBreak
 
+对于这样的曲线 \(C\)，把 \(F_1\) 的特征值按代数重数记为 \(\alpha_1,\ldots,\alpha_{2g}\)。用同一组数可以写出点数与生成函数
+\[
+ \#C(\mathbb F_{q^r})=1+q^r-\sum_{j=1}^{2g}\alpha_j^r,
+\]
+\[
+ Z(C,T)=\frac{\prod_{j=1}^{2g}(1-\alpha_jT)}{(1-T)(1-qT)}.
+\]
+点数公式用的是特征值的幂。若在 \(T\) 平面上找零点，则要解 \(1-\alpha_jT=0\)，得到 \(T=\alpha_j^{-1}\)。这些根的复绝对值都是 \(q^{-1/2}\)，与分母的根 \(1,q^{-1}\) 不同。所以分子给出的 \(2g\) 个零点按重数计一个也不会约掉。例如亏格一时，两个特征值的和是 \(q+1-\#C(\mathbb F_q)\)。当这个和为零时，分子就是 \(1+qT^2\)，仍有两个零点。
+
+\ProseParagraphBreak
+
+这个零点总数的一半恰好是曲线的亏格。若在 \(C\times C\) 上要求截面沿对角线消失，计算 Euler 示性数时也会出现一个与亏格有关的修正项。\secref{n3:sec:F01}将分别把对角线和两个方向的纤维之和从同一个除子中减去。把所得的两个 Euler 示性数相减，前者比后者少 \(g\)。
+
+\ProseParagraphBreak
+
 若 \(X\) 是两个光滑射影簇 \(Y,Z\) 的乘积，还可直接从两个因子的上同调计算各层的贡献。由\term[Kunnethgongshi]{Künneth 公式}[Künneth formula]\nobreak\footnote{金尼特（Hermann Lorenz Künneth，1892--1975），德国数学家，研究了乘积流形的 Betti 数。}，有与几何 Frobenius 作用相容的同构
 \[
  H^i(\bar Y\times_{\bar k}\bar Z,\mathbb Q_\ell)

@@ -1,0 +1,289 @@
+% !TeX root = ../../Book3.tex
+% 纲要标题：F.5 BSD 猜想的上同调方法
+
+\section{BSD 猜想的上同调方法}
+\label{n3:sec:F05}
+
+回到\secref{n3:sec:3204}中的椭圆曲线 \(E:y^2+y=x^3-x\)。我们在那里得到了一个有误差保证的不等式 \(L'(E,1)>1/225\)。只凭这条不等式和根数就能判断中心零点的阶数，却还算不出已知有限的 \(\operatorname{Sha}(E/\mathbb Q)\) 的阶。若要求出 BSD 公式中的群阶，究竟还要知道什么？先看有理点的秩是怎样进入 Taylor 展开的。
+
+\subsection{有理点的秩与中心零点的阶}
+\label{n3:subsec:F05:01}
+
+对任意椭圆曲线 \(E/\mathbb Q\)，按\secref{n3:sec:3201}的约定，在算术中心展开
+\[
+           L(E,1+z)=\sum_{j\ge0}c_j z^j,\quad
+           c_j=\frac{L^{(j)}(E,1)}{j!}.
+\]
+解析秩 \(r_{\rm an}\) 是第一个满足 \(c_j\ne0\) 的下标。先只问它是否至少为 \(m\)。只要依次检查 \(c_0,\ldots,c_{m-1}\) 是否全为零，无须知道第 \(m\) 项的值。同样，问有理点的秩 \(r\) 是否至少为 \(m\)，只要找到 \(m\) 个在自由商中线性无关的点，无须断定它们是否已经生成整个自由商。
+
+\ProseParagraphBreak
+
+因而，若给出如下两个方向，就能证明秩等式。2026 年 12 月 19 日的预印本\cite[第~1--2~页，定理~1.1 至 1.3]{OpenAI-BSDRank}对 \(\mathbb Q\) 上任一椭圆曲线和每个非负整数 \(m\) 分别给出了这两个结论。
+\begin{enumerate}
+ \item 若有 \(m\) 个有理点模去挠点后线性无关，则 \(c_j=0\) 对 \(0\le j<m\) 都成立。
+ \item 若 \(c_j=0\) 对 \(0\le j<m\) 都成立，则存在 \(m\) 个有理点模去挠点后线性无关。
+\end{enumerate}
+在第一条中取 \(m=r\)，得到 \(r_{\rm an}\ge r\)。在第二条中取 \(m=r_{\rm an}\)，得到 \(r\ge r_{\rm an}\)。这里对 \(m=0\) 约定没有需要检验的系数。若 \(c_0\ne0\)，用第一条的逆否命题，取 \(m=1\)，就知道曲线上没有无限阶的有理点。
+
+\ProseParagraphBreak
+
+对开头这条导子为 \(37\) 的曲线，根数为 \(-1\) 给出 \(c_0=0\)，前面的严格下界给出 \(c_1>0\)。按第二条取 \(m=1\)，可知存在无限阶点。能否再找一个与它独立的点？若能，第一条取 \(m=2\) 就会给出 \(c_1=0\)，与下界矛盾。因而秩恰好为一。在这条曲线上，正文的低秩定理已经足以完成这一步。正文还有进一步的计算，它用高度和有限枚举确定 \(P=(0,0)\) 是生成元。仅仅知道两个秩相等，没有给出这个点的指数。
+
+\ProseParagraphBreak
+
+有理点的独立性与解析函数的 Taylor 系数看起来相隔很远。先看一个点给多项式的系数加上了什么条件。把平面三次曲线上的有理点用互素的整数齐次坐标写为 \(Q=[x:y:z]\)。一次齐次式 \(aX+bY+cZ\) 要在 \(Q\) 处消失，系数就要满足 \(ax+by+cz=0\)。这在三维系数空间中给出一个平面。将 \(Q\) 平移到 \(Q+P\)，仍选互素的整数齐次坐标。平面的维数仍为二，但定义它的整系数、它与别的平面模各素数时的相对位置都可能改变。
+
+\begin{example}\label{n3:exm:appf-evaluation-five}
+ 取刚才导子为 \(37\) 的曲线。由\secref{n3:sec:3204}，有 \(4P=(2,-3)\)。取负点的公式是 \((x,y)\mapsto(x,-1-y)\)，故 \(-4P=(2,2)\)。两点在有理数域上不同，模五后却是同一点。五是好约化素数，约化与群运算相容，所以 \(8P\) 模五约化为单位元。
+
+\ProseParagraphBreak
+
+ 在这两个仿射点上，依次计算 \(ax+by+c\) 的值，得到
+ \[
+                      u=2a-3b+c,\quad v=2a+2b+c .
+ \]
+ 若 \(a,b,c\) 都是整数，就有 \(v-u=5b\)。反过来，给定整数 \(u,v\) 满足 \(v-u\equiv0\bmod5\)，只要取 \(b=(v-u)/5,\ a=0,\ c=u+3b\) 即可。因此像是 \(\mathbb Z^2\) 中指数为五的子格。余核是 \(\mathbb Z/5\mathbb Z\)，只在五处损失一层，其余素数处则可以任意指定这两个局部值。
+\end{example}
+
+这个例子给出了\subsecref{n3:subsec:F02:03}的求值差在椭圆曲线上的一种来源。若改用高次齐次式，同时指定许多点上的消失条件，便要合并许多类似的局部计算。原稿在从点推出消失的方向，沿独立点给出的方向平移这些条件，比较所定义子空间的高度。不同条件在模素数幂时发生重合，便会改变局部限制的总数。另一方面，平移所造成的高度变化还可用规范高度配对来估计。原稿第~4--8~页说明如何把两个估计相比较，再对辅助选择作平均，从而引入 \(L\) 函数的消失阶。这里引用该文定理~1.2、1.3，模五的计算只说明其中一个局部条件的由来。
+
+\ProseParagraphBreak
+
+即使已经知道 \(r_{\rm an}=r\)，第一个非零的 \(c_r\) 还有大小和符号。把 \(L(E,1+z)\) 整体乘以二，所有消失条件都原封不动，首项却增加一倍。为了确定首项，必须把有理点群中的整格、局部取值条件以及实周期的归一化一同保留下来。
+
+\subsection{Selmer 复形、周期与高度配对}
+\label{n3:subsec:F05:02}
+
+设 \(E\) 为数域 \(K\) 上的椭圆曲线。固定一个整数 \(m\ge2\)。由式~\eqref{n3:eq:selmer-multiplication-exact}，有正合列
+\[
+  0\longrightarrow E(K)/mE(K)
+    \longrightarrow\operatorname{Sel}^m(E/K)
+    \longrightarrow\operatorname{Sha}(E/K)[m]\longrightarrow0 .
+\]
+中项有限，所以末项也有限。若 \(E(K)\) 的秩为 \(r\)，挠子群为 \(T\)，那么最左边的非零项有 \(m^r\#(T/mT)\) 个元素。将有限群 \(T\) 上的乘 \(m\) 映射分别按核与像计数，得到 \(\#(T/mT)=\#T[m]\)。因此
+\begin{equation}\label{n3:eq:appf-selmer-size}
+      \#\operatorname{Sel}^m(E/K)
+            =m^r\,\#T[m]\cdot\#\operatorname{Sha}(E/K)[m] .
+\end{equation}
+例如在导子为 \(37\) 的上述曲线上，若 \(K=\mathbb Q\)，自由部分贡献 \(m\)，而 \(T\) 平凡。若能准确算出这一层 Selmer 群的阶，除以 \(m\) 就得到这一层局部化核的阶。
+
+\begin{example}\label{n3:exm:appf-primary-layers}
+ 对固定的素数 \(p\)，什么时候能知道再提高 \(p\) 的幂次也不会在 \(\operatorname{Sha}\) 中找到新元素？先比较两个有限群
+ \[
+          G=(\mathbb Z/4\mathbb Z)^2,\quad
+          G'=(\mathbb Z/8\mathbb Z)^2 .
+ \]
+ 这里用它们试算各层计数，暂不指定任何曲线。每个循环因子中，被二消去的元素都有两个，被四消去的元素都有四个。因此前两层的计数相同，直到第三层才能分辨。
+ \[
+ \begin{array}{cccc}
+    \toprule
+     M&\#M[2]&\#M[4]&\#M[8]\\ \midrule
+   G &4&16&16\\
+   G'&4&16&64\\
+   \bottomrule
+ \end{array}
+ \]
+ 对 \(G\)，为什么一看到最后两个数相等，就能断定后面不会再有变化？即使事先不知道 \(G\) 的分解，也可以作如下判断。
+
+ 设 \(M\) 是阿贝尔群，对每个 \(j\ge1\)，\(M[p^j]\) 都有限。记 \(M[p^\infty]=\bigcup_{s\ge1}M[p^s]\)。若有
+ \(\#M[p^j]=\#M[p^{j+1}]\)，由包含关系就知道两个子群相等。若有阶为 \(p^s\) 的元素 \(x\)，其中 \(s>j\)，则 \(p^{s-j-1}x\) 的阶恰为 \(p^{j+1}\)。它在后一层中，却不在前一层中，矛盾。故 \(M\) 的整个 \(p\) 主部分 \(M[p^\infty]\) 已经是 \(M[p^j]\)。
+
+ 用在式~\eqref{n3:eq:appf-selmer-size}上，应当比较的是
+ \[
+         \frac{\#\operatorname{Sel}^{p^j}(E/K)}
+                      {p^{jr}\,\#T[p^j]}
+ \]
+ 在相邻两层的值。分母中有来自有理点的因子，即使这一商不再变化，分子还可以继续增大。例如，设秩为一，且没有定义在 \(K\) 上的 \(p\) 阶点。此时 \(T[p^j]=0\)，因为更高的 \(p\) 幂阶点乘以适当的整数就会给出一个 \(p\) 阶点。若前后两层的商相等，Selmer 群的阶就恰好增大到原来的 \(p\) 倍。这个判别只回答了一个素数处的问题。
+\end{example}
+
+要得到整个 \(\operatorname{Sha}\) 的阶，能否只让 \(m\) 依次增大？看群 \(\mathbb Q/\mathbb Z\)。被 \(m\) 消去的元素恰有 \(m\) 个，由
+\[
+                      0,\ 1/m,\ \ldots,\ (m-1)/m
+\]
+代表。每个元素都被某个正整数消去，每一层都有限，全群却是无限的。即使知道对每个素数 \(p\) 的整个 \(p\) 主部分都有限，也还须排除无穷多个素数各自贡献一个非平凡群的可能。例如 \(\bigoplus_p\mathbb Z/p\mathbb Z\) 的每个 \(p\) 主部分只有 \(p\) 个元素。
+
+\ProseParagraphBreak
+
+反过来，若已经知道全群是挠群，并能找到一个整数 \(C\)，使所有元素的阶都不超过 \(C\)，取 \(M=\operatorname{lcm}(1,\ldots,C)\) 就有 \(\operatorname{Sha}=\operatorname{Sha}[M]\)。这时某一个有限层就够了。2026 年 12 月 19 日的预印本\cite[第~1~页，定理~1.1 及第~3~页，第~1.3~节]{OpenAI-ShaFinite}给出数域上 Abel 簇的 Tate--Shafarevich 群有限的结论。
+
+\ProseParagraphBreak
+
+为什么元素的阶很大会成为一个可以利用的条件？设 \(\xi\) 的阶为 \(h\)，取 \(2\le n\le h\)。元素 \(0,\xi,\ldots,(n-1)\xi\) 互异，并且对 \(0\le i<j<n\) 有
+\[
+        \operatorname{ord}((j-i)\xi)
+           =\frac{h}{\gcd(h,j-i)}\ge\frac{h}{n-1}.
+\]
+例如对 \(h\ge4\) 取 \(n=\lfloor\sqrt h\rfloor\)，当 \(h\) 趋于无穷时，点数和差的阶的下界都趋于无穷。原稿利用这一点，把问题转化为能否在所构造的度量空间中安放足够多的这样一些点。上式只证明了差的阶的下界。将阶与距离联系以及给出统一限制的论证，仍依赖该文。
+
+\ProseParagraphBreak
+
+现在回到式~\eqref{n3:eq:appf-selmer-size}。左边的 Selmer 群是怎样从局部条件产生的？取 \(m=p^j\)，令 \(M=E[p^j]\)。在每个位置 \(v\)，局部点经 Kummer 映射给出子群
+\[
+      U_v=\operatorname{im}\bigl(E(K_v)/p^jE(K_v)
+                           \longrightarrow H^1(K_v,M)\bigr).
+\]
+由局部 Kummer 正合列，\(U_v\) 也是 \(H^1(K_v,M)\to H^1(K_v,E)\) 的核。一个整体类属于 Selmer 群，当且仅当它限制到每个 \(v\) 后都在 \(U_v\) 中。
+
+\ProseParagraphBreak
+
+为什么还要把局部条件放进复形？先说明为什么可以只写出有限多个局部条件。取有理数域的一个由有限多个位置组成的集合 \(\Sigma\)，其中含无穷位置以及二、\(p\)、\(K/\mathbb Q\) 的分歧素数及坏约化位置下方的素数。由\cref{n3:prop:unramified-kummer-image}，在这组位置以外，局部 Kummer 像恰是无分歧子群。因而整体余链取自 \(G_{K,\Sigma}\)，即 \(K\) 在 \(\Sigma\) 以上各处之外无分歧的最大扩张的 Galois 群。以下 \(v\) 只遍历 \(K\) 中位于 \(\Sigma\) 上方的位置。
+
+\ProseParagraphBreak
+
+设 \(C^\bullet\) 为这个群的连续余链复形，\(C_v^\bullet\) 为相应的局部余链复形。记局部条件的复形为 \(U_v^\bullet\)，到 \(C_v^\bullet\) 的映射为 \(\iota_v\)。在一次上同调上要求 \(\iota_v\) 的像为 \(U_v\)。比较两个来源的局部数据，可用
+\[
+ \begin{aligned}
+       A^\bullet&=C^\bullet\oplus\bigoplus_v U_v^\bullet,\quad
+       B^\bullet=\bigoplus_v C_v^\bullet,\\
+       f(x,(u_v)_v)&=\bigl(\operatorname{res}_v x-\iota_v(u_v)\bigr)_v .
+ \end{aligned}
+\]
+把 \(f\) 的映射锥平移一次，取 \(S^i=A^i\oplus B^{i-1}\)，微分为
+\[
+                       d(a,b)=(d_Aa,f(a)-d_Bb).
+\]
+连用两次微分，第二项成为 \(f(d_Aa)-d_B f(a)=0\)。在一次余圈中，\(a\) 要是余圈，两个来源的差 \(f(a)\) 还要等于 \(d_B b\)。因此复形既记录差在上同调中为零，也保留了用来实现这一点的零次余链 \(b\)。
+
+\ProseParagraphBreak
+
+这就是\term[Selmerfuhe]{Selmer 复形}[Selmer complex]所用的基本构造。由长正合列可见，\(H^1(S^\bullet)\) 到 \(H^1(A^\bullet)\) 的像是 \(H^1(f)\) 的核，但这个映射本身的核还要看 \(H^0(f)\) 的余核。因而未核对零次项及各地条件之前，不能把这个一次上同调直接等同于通常的 Selmer 群。
+
+\ProseParagraphBreak
+
+预印本\cite[第~1~页，定义~1.1 及第~3--4~页，定理~1.5、推论~1.6]{OpenAI-SyntheticII}说明相应的算术上同调比较。在两个活动轴的情形，将 \(M\) 嵌入辅助局部模 \(E_v\)，使 \(U_v\) 恰是 \(H^1(K_v,M)\to H^1(K_v,E_v)\) 的核。对这些映射作比较，可以把相应截面对象中满足局部条件的核，认作由有限层 Selmer 群形成的对象。这里所比较的是带辅助系数的局部条件，不能仅由刚才的映射锥计算得到这项识别。这一步既不把任意合成上同调群直接认成 Galois 上同调群，也没有代替前面关于整个局部化核有限性的结论。
+
+\ProseParagraphBreak
+
+在自由部分上，需要比较的是格的体积。还取 \(E/\mathbb Q\) 的秩为一，设 \(P\) 模去挠点后生成自由商。按\secref{n3:sec:3201}的 BSD 配对 \(B\)，调节子 \(R_E=B(P,P)=2\widehat h(P)\)。若手里只有 \(Q=dP+T_0\)，其中 \(T_0\) 为挠点、\(d\ne0\)，则
+\[
+                  2\widehat h(Q)=d^2R_E .
+\]
+因而从 \(Q\) 恢复调节子须除以 \(d^2\)。配对的两边都改用了指数为 \(|d|\) 的子格的基，每边各贡献一个因子 \(|d|\)。高秩时相同的计算见\cref{n3:prop:bsd-subgroup-regulator}。
+
+\ProseParagraphBreak
+
+另一个体积来自实周期 \(\Omega_E=\int_{E(\mathbb R)}|\omega_E|\)，其中 \(\omega_E\) 是整体最小方程上的 Néron 微分，积分取遍所有实分支。原稿\cite[第~3--5~页，定理~1.1 及其后的说明]{OpenAI-SyntheticIII}把周期、高度与有限处的局部条件放进同一体积比较。在该定理规定的几何同源和总秩相同等条件下，首先得到的是两组体积的比。即使把两个体积同乘一个正常数，这个比也不变。要确定单个 \(L\) 函数的首项，下一步还须把绝对大小确定下来。
+
+\subsection{上同调行列式与 BSD 首项公式}
+\label{n3:subsec:F05:03}
+
+两个秩相同的格嵌在同一个实向量空间里，若较小的格在较大的格中指数为 \(d\)，它的基本平行多面体的体积就是原来的 \(d\) 倍。用基来计算，将小格的一组基在大格的一组基下写成列，所得整数矩阵的行列式绝对值恰好是 \(d\)。这个数既能在实向量空间中量得，也能在有限商群中数出。\subsecref{n3:subsec:F05:01}中的点对求值就给出了一个指数为五的例子。
+
+\ProseParagraphBreak
+
+先看最小的复形。在零次和一次各放一个秩一自由群，微分取乘以非零整数 \(n\)，得到
+\[
+                  0\longrightarrow\mathbb Z
+                   \xrightarrow{\ n\ }\mathbb Z\longrightarrow0.
+\]
+与 \(\mathbb Q\) 作张量积以后，微分成为同构，两个上同调都为零。若只保留这两个零空间，就连 \(n=1\) 和 \(n=5\) 都无法区分。保留两端的整基，比较这个同构在两基之间的行列式的绝对值，便得到 \(|n|\)。原来的一次上同调 \(\mathbb Z/n\mathbb Z\) 的阶恰好也是 \(|n|\)。
+
+\ProseParagraphBreak
+
+对有限维向量空间 \(V\)，记 \(\det V=\bigwedge^{\dim V}V\)，约定零空间的行列式线为底域。对由有限维向量空间组成的有界复形 \(C^\bullet\)，将偶数次的行列式线和奇数次行列式线的对偶相乘，得到
+\[
+                \det C^\bullet
+                    =\bigotimes_i(\det C^i)^{(-1)^i}.
+\]
+这里的负指数表示对偶。短正合列 \(0\to U\to V\to W\to0\) 给出 \(\det V\simeq\det U\otimes\det W\)。事实上，先给 \(U\) 选一组基，再补上 \(W\) 的基的提升。换一组提升只是给后面的向量加上前面的线性组合，外积不变。现在只在有限维向量空间中，像\subsecref{n3:subsec:F03:03}末尾那样写出余圈、余边界和上同调之间的两个短正合列。分别取行列式线后，每个 \(\det B^i\) 都与它的对偶配对消去，便留下各次上同调的行列式线，仍按偶次取原线、奇次取对偶的规则相乘。文献\cite[第~4~页]{OpenAI-SyntheticIII}对严格 Selmer 复形用的是这里的对偶约定，即奇次取原线，偶次取对偶。
+
+\ProseParagraphBreak
+
+这个算法应用在有整结构的比较中，既要追踪自由部分的基，也要追踪有限指数。对椭圆曲线，自由部分的高度配对给出调节子，微分与实积分给出周期。有限位置上，限制到约化光滑部分所造成的指数给出 \(c_\ell\)。上一小节的单个正合列尚不能确定这些因子如何相乘，更不能由它推出与解析首项相等。下面采用原稿给出的体积比较结论，先逐项核对归一化。
+
+\ProseParagraphBreak
+
+设 \(E/\mathbb Q\) 的秩为 \(r\)。用本卷的实周期和调节子，记
+\begin{equation}\label{n3:eq:appf-bsd-number}
+      B(E)=\frac{\Omega_E R_E\ \#\operatorname{Sha}(E/\mathbb Q)}
+                       {(\#E(\mathbb Q)_{\rm tors})^2}
+                  \prod_{\ell\mid N}c_\ell ,
+\end{equation}
+其中 \(N\) 是导子。秩为零时空行列式取一。文献\cite[第~1~页，定理~1.1，式~(1.1)]{OpenAI-StrongBSD}用除子 \(2[O]\) 所给的规范高度。它在点 \(P\) 上的值等于本卷的 \(2\widehat h(P)\)，所以相应的配对行列式恰好是 \(R_E\)。若每个矩阵元都少算因子二，行列式便会少一个因子 \(2^r\)。
+
+\ProseParagraphBreak
+
+该文对任意 \(E/\mathbb Q\) 的结论，按本卷未添 Gamma 因子、保留所有有限处 Euler 因子的 \(L\) 函数写为
+\begin{equation}\label{n3:eq:appf-bsd-leading}
+            L(E,1+z)=B(E)z^r+O(z^{r+1})\quad(z\to0).
+\end{equation}
+因此 \(B(E)=L^{(r)}(E,1)/r!\)。若只知道比较所得的两个体积之比，便还须找出共同的比例因子。该文第~7~页定理~1.8 及第~1.5~节说明如何在比较中利用低秩扭曲的结果。这里用到的是完整的首项定理。
+
+\ProseParagraphBreak
+
+回到\secref{n3:sec:3204}的曲线 \(y^2+y=x^3-x\)。本卷已经算出 \(r=1\)，\(P=(0,0)\) 生成自由部分，挠子群平凡，\(c_{37}=1\)。将这些数代入，就有
+\[
+          \frac{L'(E,1)}{2\Omega_E\widehat h(P)}
+                      =\#\operatorname{Sha}(E/\mathbb Q).
+\]
+正文从导数下界得到了左端的正性，又用高度证明了分母所用的点确为生成元。现在依靠所引的首项定理，得到的是这个数与右端群阶的精确等式。
+
+\ProseParagraphBreak
+
+再看数域 \(K\) 上维数为 \(g\) 的 Abel 簇 \(A\)。这时首项公式中要用到对偶簇 \(A^\vee\)。在 \(E\) 上，主极化将 \(E\) 与 \(E^\vee\) 识别，配对两端的有理点群可以用同一组基。对一般 \(A\)，分别取 \(A(K)\) 与 \(A^\vee(K)\) 模去挠点以后的整基 \(P_i,Q_j\)。二者秩相同，因为极化给出同源，有理点群的自由秩在同源下不变。取 Poincaré 线丛所给的高度配对，记
+\[
+                 R_K(A)=\left|\det(\langle P_i,Q_j\rangle_K)\right|.
+\]
+这里高度按 \(K\) 的各处相加，不再除以 \([K:\mathbb Q]\)。换任一端的整基只使行列式乘以 \(\pm1\)。两端的挠子群则要分别计算，不能先把其中一个群的阶平方。
+
+\ProseParagraphBreak
+
+为写清周期，取一份非零的不变最高次微分 \(\omega\)。在有限位置 \(v\) 取 Néron 模型的不变最高次微分格的一个整基 \(\omega_v^{\min}\)。按文献\cite[第~1--2~页，式~(1.1)、(1.2)]{OpenAI-SyntheticIV}的约定，若 \(D_K\) 为数域判别式，令
+\[
+    \Omega_K(A)=|D_K|^{-g/2}
+       \prod_{v\mid\infty}\int_{A(K_v)}|\omega|_v
+       \prod_{v\nmid\infty}\left|\frac{\omega}{\omega_v^{\min}}\right|_v .
+\]
+这里有限处的素元 \(\pi_v\) 满足 \(|\pi_v|_v=(Nv)^{-1}\)，其中 \(Nv\) 是剩余域的阶。复处用模的平方，每个复坐标的测度取 \(2\,\mathrm dx\,\mathrm dy\)。因此换 \(\omega\) 为 \(c\omega\) 时，全部因子合起来使周期乘上 \(\prod_v|c|_v=1\)。在 \(\mathbb Q\) 上取椭圆曲线整体最小方程的 Néron 微分，有限处的修正因子都为一，便回到前面的实周期。
+
+\begin{example}\label{n3:exm:appf-period}
+ 取 \(K=\mathbb Q(i)\)，在 \(K\) 上取一条椭圆曲线。将不变微分 \(\omega\) 换成 \((1+i)\omega\)。在无穷位置，通常的复绝对值只增大到 \(\sqrt2\) 倍，为什么周期中的积分却要乘二？
+
+ 在复坐标 \(z=x+iy\) 中写 \(\omega=f(z)\,\mathrm dz\)，面积元为 \(2|f(z)|^2\,\mathrm dx\,\mathrm dy\)。乘以 \(1+i\) 把 \(x+iy\) 送到 \((x-y)+i(x+y)\)。作为实平面上的线性变换，它的矩阵与行列式为
+ \[
+               \begin{pmatrix}1&-1\\1&1\end{pmatrix},
+               \quad 1\cdot1-(-1)\cdot1=2 .
+ \]
+ 因而由微分给出的面积元乘二。这正是使用平方模的原因。两个共轭嵌入合起来只给一个复位置，故这个二只出现一次。面积元约定中的常数二在新旧两个积分里都出现，取比时已经消去。
+
+ 再看有限位置。在 \(\mathbb Z[i]\) 中，模去 \(1+i\) 就有 \(i=-1\)，从 \(i^2=-1\) 得到 \(2=0\)，商环为 \(\mathbb F_2\)。于是 \(\mathfrak p=(1+i)\) 是范数为二的素理想。元素 \(1+i\) 在这里的赋值为一，在其余有限处都是单位。即使没有写出最小微分本身，也能算出相应两个修正因子的比
+ \[
+       \frac{|(1+i)\omega/\omega_{\mathfrak p}^{\min}|_{\mathfrak p}}
+            {|\omega/\omega_{\mathfrak p}^{\min}|_{\mathfrak p}}
+              =|1+i|_{\mathfrak p}=\frac12 .
+ \]
+ 数域判别式的因子保持原值，合起来恰为 \(2\cdot\tfrac12=1\)。若在复处只取通常的模，这次换微分就会让周期变为原来的 \(1/\sqrt2\)，公式右端就会依赖微分的选择，而左端的解析首项并未改变。
+\end{example}
+
+对每个有限位置，令 \(c_v\) 为 Néron 模型的特殊纤维的分支群在剩余域上的点数。记
+\begin{equation}\label{n3:eq:appf-bsd-abelian}
+          B_K(A)=\frac{\Omega_K(A)R_K(A)\ \#\operatorname{Sha}(A/K)}
+                 {\#A(K)_{\rm tors}\cdot\#A^\vee(K)_{\rm tors}}
+                    \prod_{v\nmid\infty}c_v .
+\end{equation}
+好约化处 \(c_v=1\)，所以只有有限多个因子需要计算。数域版首项公式见文献\cite[第~1--2~页，定理~1.1]{OpenAI-BSDAbelian}。为看清绝对值与符号各由哪一步确定，分三步读这一结论。
+
+\ProseParagraphBreak
+
+第一步是消失阶。记 \(r=\operatorname{rank}A(K)\)，写 \(z=s-1\)。所引合成上同调原稿\cite[第~3~页，定理~1.2、1.3]{OpenAI-SyntheticIV}在延拓到中心的分支上得到
+\[
+                        L(A/K,1+z)=z^r u(z),\quad u(0)\ne0 ,
+\]
+这里 \(u\) 在零附近全纯。这样便确定首个非零项的次数。
+
+\ProseParagraphBreak
+
+第二步是首项的模。该文比较的量可写成
+\[
+          \frac1{[K:\mathbb Q]}\log\frac{|u(0)|}{B_K(A)} .
+\]
+原稿先把它写成只依赖于几何资料的量，再证明这个量为零。因此 \(|u(0)|=B_K(A)\)。到这里即使只考虑实的首项，正负两个数仍然有相同的绝对值。
+
+\ProseParagraphBreak
+
+第三步是确定正号。对这里未扭曲的函数，文献\cite[第~6~页，定理~1.2]{OpenAI-BSDAbelian}给出在 \(\Re s>1\) 的单值全纯无零延拓。现在取从右边沿实轴到达中心的分支。在绝对收敛区域的实轴上，函数取正实值。由于实系数所给的共轭对称性在延拓中保持，且中间没有零点，沿实轴趋近一的过程中符号不变。取 \(z>0\)，则 \(z^{-r}L(A/K,1+z)>0\)，它的极限 \(u(0)\) 又非零，所以 \(u(0)>0\)。由此得到这个分支的首项公式
+\[
+             \frac{L^{(r)}(A/K,1)}{r!}=u(0)=B_K(A).
+\]
+
+这一步只用了到达中心所需的延拓和未扭曲函数在实轴上的正性。若作一般 Artin 扭曲，首项可能带有复相位，上述正号论证就不再适用。

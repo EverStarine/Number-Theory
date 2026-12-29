@@ -4,7 +4,7 @@
 \section{Shimura 数据}
 \label{n3:sec:D04}
 
-在\secref{n3:sec:D02}中，整辛群作用在周期矩阵上，同一轨道中的矩阵代表同一个带主极化的复 Abel 簇。要把这类参数空间写成由有理群构造的商，先把群扩大到实辛群，求 \(iI_g\) 的轨道及稳定群。给定 \(Z=X+iY\)，令 \(S=Y^{1/2}\) 为实对称正定平方根。分块矩阵
+在\secref{n3:sec:D02}中，整辛群作用在周期矩阵上，同一轨道中的矩阵代表同一个带主极化的复 Abel 簇。要把这类参数空间写成由有理群构造的商，先把群扩大到实辛群，求 \(iI_g\) 的轨道及稳定群。给定 \(Z=X+iY\in\mathfrak H_g\)，令 \(S=Y^{1/2}\) 为实对称正定平方根。分块矩阵
 \[
    \begin{pmatrix} S&XS^{-1}\\0&S^{-1}\end{pmatrix}
 \]
@@ -49,7 +49,7 @@
 \end{equation}
 其中 \(\gamma\in G(\mathbb Q)\) 把 \((h,aK)\) 送到 \((\gamma h\gamma^{-1},\gamma aK)\)。取一个连通分支 \(X^+\)，用 \(G(\mathbb Q)_+\) 表示保持 \(X^+\) 的有理点子群。由实逼近定理，\(G(\mathbb R)\) 的每个连通分支都含有 \(G(\mathbb Q)\) 中的点。因为 \(G(\mathbb R)\) 在 \(X\) 上的作用是传递的，其恒等分支又保持 \(X\) 的各个连通分支，所以 \(G(\mathbb Q)\) 已在这些分支上作传递作用。于是可以先把 \(h\) 移到 \(X^+\)，余下的等价关系只涉及 \(G(\mathbb Q)_+\)。让 \(a\) 遍历 \(G(\mathbb Q)_+\backslash G(\mathbb A_f)/K\) 的代表元，便可把上式写成
 \[
-  \coprod_{a}\Gamma_a\backslash X^+,\qquad
+  \coprod_{a}\Gamma_a\backslash X^+,\quad
        \Gamma_a=G(\mathbb Q)_+\cap aKa^{-1}.
 \]
 事实上，固定 \(aK\) 后，两个点 \((h_1,aK),(h_2,aK)\) 等价，恰好是存在 \(\gamma\in\Gamma_a\) 使 \(\gamma h_1\gamma^{-1}=h_2\)。改变双陪集代表只会共轭所得的群。对充分小的 \(K\)，Baily--Borel 的定理给各个算术商赋予复拟射影结构。任意层再由充分小的正规子层取有限商。这便得到用来考虑数域模型的复代数簇。实逼近、分解和代数结构分别见 \cite[定理~3.12、5.4，引理~5.13 及其后讨论]{Milne2017ShimuraVarieties}。

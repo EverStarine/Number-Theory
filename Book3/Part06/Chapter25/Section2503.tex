@@ -4,12 +4,12 @@
 \section{可容许表示与滤过模}
 \label{n3:sec:2503}
 
-\hyperref[n3:sec:2502]{上一节}的 Tate 曲线在半稳定周期环上有两个不变基向量，在晶体周期环上只有一个。要把这一区别用于一般表示，须先说明如何判断已找出的不变量能否成为周期环上的一组基。还可以先对 de Rham 周期域按 \(t\) 的幂取分次。在第 \(i\) 层，\(t^i\) 按分圆特征的 \(i\) 次幂变换，取不变量时就能逐个计算相应权的重数。
+\hyperref[n3:sec:2502]{上一节}的 Tate 曲线在半稳定周期环上有两个不变基向量，而晶体周期空间只有一维。要把这一区别用于一般表示，须先说明如何判断已找出的不变量能否成为周期环上的一组基。还可以先对 de Rham 周期域按 \(t\) 的幂取分次。在第 \(i\) 层，\(t^i\) 按分圆特征的 \(i\) 次幂变换，取不变量时就能逐个计算相应权的重数。
 
 \subsection{Hodge--Tate 分解}
 \label{n3:subsec:2503:01}
 
-设 \(K/\mathbb Q_p\) 是有限扩张，\(G_K=\operatorname{Gal}(\bar K/K)\)，\(C=\mathbb C_p\) 是 \(\bar K\) 的完备化，\(V\) 是有限维连续 \(\mathbb Q_p\)-表示。把分圆特征的 \(i\) 次幂记作 \(\mathbb Q_p(i)\)，并置 \(C(i)=C\otimes_{\mathbb Q_p}\mathbb Q_p(i)\)。\(G_K\) 同时作用在两个因子上，对 \(C\) 的标量作用是半线性的。对每个 \(i\in\mathbb Z\)，取
+设 \(K/\mathbb Q_p\) 是有限扩张，\(G_K=\operatorname{Gal}(\bar K/K)\)，\(C=\mathbb C_p\) 是 \(\bar K\) 的完备化，\(V\) 是有限维连续 \(\mathbb Q_p\)-表示。以 \(\mathbb Q_p(i)\) 表示 \(G_K\) 按分圆特征的 \(i\) 次幂作用的一维空间，并置 \(C(i)=C\otimes_{\mathbb Q_p}\mathbb Q_p(i)\)。\(G_K\) 同时作用在两个因子上，对 \(C\) 的标量作用是半线性的。对每个 \(i\in\mathbb Z\)，取
 \[
              D_{\mathrm{HT}}^i(V)=\bigl(C(i)\otimes_{\mathbb Q_p} V\bigr)^{G_K}.
 \]
@@ -62,7 +62,7 @@
 是否为同构。满足这一条件时称 \(V\) 是 \(B\)-\term[kerongxubiaoshi]{可容许表示}[admissible representation]。对上述三个环，依次称为晶体表示\termidx[jingtibiaoshi]{晶体表示}\foreignidx{crystalline representation}、\term[banwendingbiaoshi]{半稳定表示}[semistable representation]和\term[deRhambiaoshi]{de Rham 表示}[de Rham representation]。
 
 \begin{proposition}\label{n3:prop:period-dimension-test}
- 设 \(K/\mathbb Q_p\) 为有限扩张，\(V\) 为 \(d\) 维连续 \(\mathbb Q_p\)-表示。对上述任一周期环 \(B\)，映射 \(\alpha_B\) 是单射，且 \(\dim_E D_B(V)\le d\)。等号成立当且仅当 \(V\) 是 \(B\)-可容许表示。
+ 设 \(K/\mathbb Q_p\) 为有限扩张，\(V\) 为 \(G_K\) 的 \(d\) 维连续 \(\mathbb Q_p\)-表示。取 \(B=B_{\mathrm{cris}},B_{\mathrm{st}}\) 或 \(B_{\mathrm{dR}}\)，置 \(E=B^{G_K}\)。映射 \(\alpha_B\) 是单射，且 \(\dim_E D_B(V)\le d\)。等号成立当且仅当 \(V\) 是 \(B\)-可容许表示。
 \end{proposition}
 \begin{proof}
  这里用到周期环的两项性质。令 \(F=\operatorname{Frac}B\)，则 \(F^{G_K}=E\)；若 \(0\ne b\in B\) 且 \(\mathbb Q_p b\) 在 \(G_K\) 作用下稳定，则 \(b\) 在 \(B\) 中可逆。对 \(B_{\mathrm{dR}}\) 后一项就是域的性质，对另外两个环则是 Fontaine 周期环的正则性定理，见\cite[第~5.1~节、命题~9.1.6、9.2.11]{BrinonConrad2009PadicHodge}。
@@ -90,7 +90,7 @@
 对 de Rham 表示，\(D_{\mathrm{dR}}(V)\) 的维数为 \(d\)。它的滤过穷尽且分离：每个向量的有限多个系数都在某一 \(t^i B_{\mathrm{dR}}^+\) 中，而全部 \(t^i B_{\mathrm{dR}}^+\) 之交为零。因为空间有限维，各分次商维数之和就是 \(d\)。它们逐项嵌入 \(D_{\mathrm{HT}}^i(V)\)，而由式~\eqref{n3:eq:hodge-tate-evaluation} 右侧的维数，全部 \(D_{\mathrm{HT}}^i(V)\) 的维数之和至多为 \(d\)。于是每个嵌入都是同构，\(V\) 是 Hodge--Tate 表示。
 
 \begin{example}\label{n3:exm:ramified-character-periods}
- \hyperref[n3:sec:2502]{上一节}的 Tate 曲线给出半稳定而非晶体的表示：半稳定周期空间已有二维，但 \(N\) 非零，其核只有一维。要区分 de Rham 与半稳定，可取 \(K=\mathbb Q_p\)，令 \(L=K(\sqrt p)\)，并用 \(L/K\) 的非平凡二次特征作用在直线 \(\mathbb Q_p e\) 上。在 \(B_{\mathrm{dR}}\) 中，\(\sqrt p\otimes e\) 是非零不变向量，故这条线是 de Rham 表示。若 \(b\otimes e\) 是半稳定周期，先对 \(G_L\) 取不变量，得到 \(b\in B_{\mathrm{st}}^{G_L}=L_0\)。\(L/K\) 完全分歧，故 \(L_0=\mathbb Q_p\)。再取 \(L/K\) 的非平凡元素，它固定 \(b\) 却把 \(e\) 送到 \(-e\)，因此 \(b=0\)。这条表示在 \(K\) 上不半稳定，限制到 \(G_L\) 后则已平凡。
+ \hyperref[n3:sec:2502]{上一节}的 Tate 曲线给出半稳定而非晶体的表示：半稳定周期空间已有二维，但 \(N\) 非零，其核只有一维。要区分 de Rham 与半稳定，可取 \(K=\mathbb Q_p\)，令 \(L=K(\sqrt p)\)，并用 \(L/K\) 的非平凡二次特征作用在直线 \(\mathbb Q_p e\) 上。在 \(B_{\mathrm{dR}}\) 中，\(\sqrt p\otimes e\) 是非零不变向量，故这条线是 de Rham 表示。若 \(b\otimes e\) 是半稳定周期，先对 \(G_L\) 取不变量，得到 \(b\in B_{\mathrm{st}}^{G_L}=L_0\)。\(L/K\) 完全分歧，故 \(L_0=\mathbb Q_p\)。再取一个在 \(L/K\) 上作用非平凡的 \(g\in G_K\)，它固定 \(b\) 却把 \(e\) 送到 \(-e\)，因此 \(b=0\)。这条表示在 \(K\) 上不半稳定，限制到 \(G_L\) 后则已平凡。
 \end{example}
 
 Hodge--Tate 条件还允许一些在 \(C\) 上分裂、但没有足够 de Rham 周期的扩张。一个有代表性的例子是非分裂正合列
@@ -103,7 +103,7 @@ Hodge--Tate 条件还允许一些在 \(C\) 上分裂、但没有足够 de Rham �
 \subsection{Hodge 数与 Newton 数}
 \label{n3:subsec:2503:05}
 
-要从半稳定周期重建表示，先要知道什么样的线性代数数据可能来自周期。设 \(D\) 是有限维 \(K_0\)-空间，带有可逆的 \(\sigma\)-半线性算子 \(\varphi\) 和 \(K_0\)-线性幂零算子 \(N\)，其中 \(\sigma\) 是 \(K_0\) 上的 Witt Frobenius，且 \(N\varphi=p\varphi N\)。再在 \(D_K=K\otimes_{K_0}D\) 上给定递减、穷尽且分离的整数指标滤过。这样的数据称为\term[lvguophinmo]{滤过 \((\varphi,N)\)-模}[filtered \((\varphi,N)\)-module]。在半稳定周期上，\(\varphi\) 由周期环的单射诱导。由于它对 \(K_0\) 的自同构 \(\sigma\) 半线性，而周期空间是有限维的，故它也是满射。半稳定比较函子的滤过模表述见\cite[命题~9.2.14]{BrinonConrad2009PadicHodge}。
+要从半稳定周期重建表示，先要知道什么样的线性代数数据可能来自周期。设 \(D\) 是有限维 \(K_0\)-空间，带有可逆的 \(\sigma\)-半线性算子 \(\varphi\) 和 \(K_0\)-线性幂零算子 \(N\)，其中 \(\sigma\) 是 \(K_0\) 上的 Witt Frobenius，且 \(N\varphi=p\varphi N\)。再在 \(D_K=K\otimes_{K_0}D\) 上给定递减、穷尽且分离的整数指标滤过。这样的数据称为\term[lvguophinmo]{滤过 \((\varphi,N)\)-模}[filtered \((\varphi,N)\)-module]。在半稳定周期上，\(\varphi\) 由周期环的单射诱导。由于它对 \(K_0\) 的自同构 \(\sigma\) 半线性，而周期空间是有限维的，故它也是满射。再选一组半稳定周期基，把各基向量在 \(V\) 的一组基下展开。所得系数都是 \(u\) 的多项式。取 \(r\) 大于这些非零多项式的次数，则 \(N^r=(-\mathrm d/\mathrm du)^r\) 消去每个系数，故 \(N\) 在周期空间上幂零。半稳定比较函子的滤过模表述见\cite[命题~9.2.14]{BrinonConrad2009PadicHodge}。
 
 \ProseParagraphBreak
 
@@ -112,7 +112,7 @@ Hodge--Tate 条件还允许一些在 \(C\) 上分裂、但没有足够 de Rham �
   t_H(D)=\sum_i i\dim_K\operatorname{gr}^iD_K,\qquad
   t_N(D)=\frac1f\,v_p\bigl(\det\nolimits_{K_0}(\varphi^f\mid D)\bigr).
 \]
-取 \(f\) 次幂是因为 \(\sigma^f=1\)，所以 \(\varphi^f\) 是线性算子。若在一组基下写 \(\varphi(x)=A\sigma(x)\)，则 \(\varphi^f\) 的矩阵为 \(A\sigma(A)\cdots\sigma^{f-1}(A)\)。由于 \(\sigma\) 保持赋值，右式行列式的赋值等于 \(f v_p(\det A)\)。故 \(t_N\) 也可从半线性矩阵读出，所得数与基的选择无关。对于 \(\mathbb Q_p(1)\)，不变基 \(t^{-1}\otimes e\) 的 Frobenius 特征值是 \(p^{-1}\)，而滤过的跳跃指标是 \(-1\)，两数同为 \(-1\)。
+取 \(f\) 次幂是因为 \(\sigma^f=1\)，所以 \(\varphi^f\) 是线性算子。若在一组基下写 \(\varphi(x)=A\sigma(x)\)，则 \(\varphi^f\) 的矩阵为 \(A\sigma(A)\cdots\sigma^{f-1}(A)\)。由于 \(\sigma\) 保持赋值，右式行列式的赋值等于 \(f v_p(\det A)\)。故 \(t_N\) 也可从半线性矩阵读出，所得数与基的选择无关。对于 \(\mathbb Q_p(1)\)，Frobenius 在不变基 \(t^{-1}\otimes e\) 下的矩阵为 \((p^{-1})\)，故 \(t_N=v_p(p^{-1})=-1\)。滤过只在 \(-1\) 处跳跃，所以 \(t_H=-1\)。
 
 \ProseParagraphBreak
 

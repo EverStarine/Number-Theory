@@ -1,0 +1,179 @@
+% !TeX root = ../../Book2.tex
+% 纲要标题：E.2 行列式与素数计数
+
+\section{行列式与素数计数}
+\label{n2:sec:E02}
+
+\ProseParagraphBreak
+
+如果一个非零整数能被 \(2^2,3^2,5^2\) 分别整除，它的绝对值至少是多少？三个平方两两互素，所以这个整数必须是 \(4\cdot9\cdot25=900\) 的倍数。若又知道它的绝对值小于一千，就能断定它只可能是 \(900\) 或 \(-900\)。现在把问题倒过来。先给一个不太大的非零整数，若能证明许多素数都以较高的重数整除它，关于这些素数的大小和个数能得出什么结论？
+
+\subsection{整数的大小与素因子的重数}
+\label{n2:subsec:E02:01}
+
+\ProseParagraphBreak
+
+设 \(D\ne0\) 为整数。对每个素数 \(p\)，令 \(v_p(D)\) 为 \(p\) 在 \(\lvert D\rvert\) 的分解中出现的次数。把素因数分解取自然对数，得到
+\begin{equation}\label{n2:eq:integer-log-product}
+                 \log|D|=\sum_p v_p(D)\log p .
+\end{equation}
+右边只有有限项不为零。用 \(|D|_p=p^{-v_p(D)}\) 来写，这正是乘积公式 \(|D|\prod_p|D|_p=1\)。在曲线上，一个有理点处的单零点对零点总次数贡献一。现在 \(p\) 多整除 \(D\) 一次，右边就多计一个 \(\log p\)。特别是同样多一次整除，素数越大，所占的份额就越大。
+
+\ProseParagraphBreak
+
+取整数 \(M\ge2\)。假定对每个 \(p\le M\) 都已证明 \(p^{r_p}\mid D\)，其中 \(r_p\) 为非负整数。将式~\eqref{n2:eq:integer-log-product}中 \(p>M\) 的项舍去，在余下各项中只用已经知道的重数，就得
+\begin{equation}\label{n2:eq:local-cost-integer}
+             \sum_{p\le M}r_p\log p\le\log|D|.
+\end{equation}
+若能统一取 \(r_p=r\ge1\)，便有 \(r\theta(M)\le\log|D|\)，其中 \(\theta(M)=\sum_{p\le M}\log p\)。也就是说，\(|D|\) 至少为 \(\exp(r\theta(M))\)。若大的素数只能保证整除一两次，而小的素数能保证整除很多次，统一取最小的重数就会丢掉许多信息。下文会用到依赖于 \(p\) 的重数。
+
+\ProseParagraphBreak
+
+怎样得到这样一个 \(D\)？由 Fermat 小定理，任给整数 \(a\) 和素数 \(p\)，都有 \(p\mid a^p-a\)。若取 \(a=2\)，逐个计算前三个素数便得到
+\[
+          2^2-2=2,\quad 2^3-2=6,\quad 2^5-2=30 .
+\]
+最后一个数恰好同时被二、三、五整除。可是接着就有 \(2^7-2=126\)，它不能被五整除。Fermat 小定理对每个 \(p\) 给出的是相应的整数 \(2^p-2\)。把三十改成一百二十六时，原先在五处的整除性已经丢了。
+
+\ProseParagraphBreak
+
+当然，可以把 \(p\le M\) 时的这些整数全部乘起来。这样所得的数对每个 \(p\le M\) 都有一份保证，但它有多大？由于 \(2^{p-1}\le 2^p-2<2^p\)，乘积的对数至少为 \((\log2)\sum_{p\le M}(p-1)\)。对每个素数，单是为它放进的因子，所贡献的对数就可远远超过要估计的 \(\log p\)。例如 \(M=7\) 时，四个因子的乘积为 \(45360\)，而要让二、三、五、七各整除一次，\(210\) 就够了。
+
+\ProseParagraphBreak
+
+还有一种用法。先选一个值不为零的整数行列式。面对不同的 \(p\)，可以分别选取有利于提取 \(p\) 因子的列变换，只要每次变换前后的行列式相同即可。这样，\(t^p-t\) 仍然可以随 \(p\) 而变，最后记下各处整除重数的却是同一个整数。
+
+\subsection{Vandermonde 行列式的局部换基}
+\label{n2:subsec:E02:02}
+
+\ProseParagraphBreak
+
+取互不相同的整数 \(t_0,\ldots,t_M\)。将多项式 \(F(t)\) 在这些点的取值排成一列，记为
+\[
+             C(F)=\bigl(F(t_0),\ldots,F(t_M)\bigr)^{\mathsf T}.
+\]
+下面用的整数是 Vandermonde 行列式
+\begin{equation}\label{n2:eq:aux-vandermonde}
+ D=\det\bigl(C(1),C(t),\ldots,C(t^M)\bigr)
+     =\prod_{0\le i<j\le M}(t_j-t_i).
+\end{equation}
+为看清非零性和符号，暂时把最后一个节点换成变量 \(T\)。从最后一行展开，所得多项式的次数至多为 \(M\)，且 \(T^M\) 的系数恰为前 \(M\) 个节点、前 \(M\) 列的同类行列式。把 \(T\) 依次取为前 \(M\) 个节点，行列式都有两行相同。由此提出 \(\prod_{i=0}^{M-1}(T-t_i)\)，余下的因子就是刚才的首项系数。从一个节点时行列式为一开始归纳，便得差积公式。由于没有两个节点相同，乘积非零。
+
+\ProseParagraphBreak
+
+现在固定一个素数 \(p\le M\)。用 \(C(t^p)-C(t)\) 代替 \(C(t^p)\)，行列式不变，新列的每个分量都被 \(p\) 整除。若 \(2p\le M\)，还可以把 \(C(t^{2p})\) 换成
+\[
+  C\bigl((t^p-t)^2\bigr)=C(t^{2p})-2C(t^{p+1})+C(t^2).
+\]
+等号右边加进来的两列次数都小于 \(2p\)，所以这一步也不改变行列式。新列的每个分量却都能被 \(p^2\) 整除。要同时做两次变换，可以先换次数为 \(2p\) 的列，再换次数为 \(p\) 的列。这样即使 \(p=2\)，用到的 \(C(t^2)\) 仍是原来的列。
+
+\ProseParagraphBreak
+
+每添一个因子 \(t^p-t\)，次数增加 \(p\)，每个整数节点的函数值里就能再提出一个 \(p\)。给定次数 \(j\)，把它除以 \(p\)，写成 \(j=kp+s\)，其中 \(0\le s<p\)。令
+\[
+                F_j(t)=t^s(t^p-t)^k .
+\]
+这是首一的 \(j\) 次多项式。它与 \(t^j\) 的差只含低次项。因而把各列按 \(j=M,M-1,\ldots,0\) 的次序换成 \(C(F_j)\)，每一步都只是向当前列加上左侧尚未替换的各列的整数线性组合。也可以说，换基矩阵是对角元全为一的上三角整数矩阵，行列式为一。
+
+\ProseParagraphBreak
+
+对任一节点 \(t_i\)，数 \(t_i^p-t_i\) 是 \(p\) 的倍数。故从第 \(j\) 次幂所对应的整列里可以提出 \(p^{\lfloor j/p\rfloor}\)。提出后余下的仍是一个整数行列式，因而
+\begin{equation}\label{n2:eq:aux-column-valuation}
+                 v_p(D)\ge\sum_{j=0}^M\left\lfloor\frac jp\right\rfloor .
+\end{equation}
+这里得到的是下界。提出这些因子以后，没有理由断定余下的行列式模 \(p\) 可逆。
+
+\ProseParagraphBreak
+
+例如取 \(M=4\)，节点依次为 \(0,1,2,3,4\)。差积给出 \(D=1!\,2!\,3!\,4!=288\)。对二，五列保证的重数依次为 \(0,0,1,1,2\)，合起来是四。对三，五列保证的重数为 \(0,0,0,1,1\)，合起来是二。虽然 \(t^2-t\) 与 \(t^3-t\) 给出的换基不同，但 \(2^4\) 与 \(3^2\) 互素，又都整除同一个 \(D\)，故  \(2^4\cdot3^2\mid D\)。实际分解为 \(288=2^5\cdot3^2\)，可见在二处还多出了一次整除。
+
+\subsection{加权素数和的初步估计}
+\label{n2:subsec:E02:03}
+
+\ProseParagraphBreak
+
+选哪些节点，能使式~\eqref{n2:eq:aux-vandermonde}中行列式的绝对值尽量小？交换节点只改变行列式的符号。把互异的整数节点从小到大排列，便有 \(t_j-t_i\ge j-i\)。取连续整数就能使所有这些不等式同时成为等式。于是取 \(t_i=i\)，并记
+\[
+            D_M=\prod_{0\le i<j\le M}(j-i)=\prod_{j=1}^M j!,
+       \quad L_M=1+2+\cdots+M=\frac{M(M+1)}2 .
+\]
+在 \(D_M\) 中，第二个下标为 \(j\) 的差恰有 \(j\) 个，合起来正好有 \(L_M\) 个因子。每个因子至多为 \(M\)，故
+\begin{equation}\label{n2:eq:aux-size-bound}
+              \frac{\log D_M}{L_M}\le\log M .
+\end{equation}
+下面要用同一个 \(L_M\) 去除局部的整除重数。这一步会让素数 \(p\) 取得权 \(1/p\)。
+
+\begin{proposition}\label{n2:prop:aux-prime-sum}
+ 对整数 \(M\ge2\)，有
+ \[
+   \sum_{p\le M}\frac{\log p}{p}
+          \le\frac{\log D_M}{L_M}+\frac{2\theta(M)}{M+1}
+          \le\log M+O(1).
+ \]
+ 这里 \(p\) 遍历素数，最后的常数与 \(M\) 无关。
+\end{proposition}
+\begin{proof}
+ 固定 \(p\le M\)。若把式~\eqref{n2:eq:aux-column-valuation}中的每个取整号都去掉，所得的和就是 \(L_M/p\)。去掉取整号会把和增大，必须估计增大了多少。写 \(\{x\}=x-\lfloor x\rfloor\)，则
+ \[
+       \sum_{j=0}^M\left\lfloor\frac jp\right\rfloor
+            =\frac{L_M}{p}-\sum_{j=1}^M\left\{\frac jp\right\}
+            \ge\frac{L_M}{p}-M .
+ \]
+ 对 \(p\) 接近 \(M\) 的项，末尾这个下界甚至可能是负数。它仍是下界，关键在于把所有素数造成的损失合起来以后能否控制。
+
+\ProseParagraphBreak
+
+ 乘以 \(\log p\)，对 \(p\le M\) 求和，并用式~\eqref{n2:eq:local-cost-integer}，得到
+ \[
+       L_M\sum_{p\le M}\frac{\log p}{p}-M\theta(M)
+            \le\sum_{p\le M}v_p(D_M)\log p
+            \le\log D_M .
+ \]
+ 移项再除以 \(L_M\)，注意 \(M/L_M=2/(M+1)\)，便得第一个不等式。由\cref{n2:thm:pnt-chebyshev-bounds}，有一个绝对常数 \(C\) 使 \(\theta(M)\le CM\)。因此取整的总损失除以 \(L_M\) 后至多为 \(2C\)。再用式~\eqref{n2:eq:aux-size-bound}即得所求。
+\end{proof}
+
+\ProseParagraphBreak
+
+这里 \(1/p\) 的出现可以直接从列次看出。次数从零增加到 \(M\) 时，每隔 \(p\) 列，能够提出的 \(p\) 的个数就增加一。把每列所保证的次数相加，再与各列的次数总和比较，就出现了上述分数。若一开始便给所有素数取同一个重数，就看不到这种差别。
+
+\begin{example}\label{n2:exm:appe:missed-powers}
+ 连续节点的差积中，各处究竟还剩多少没有提出的因子？取 \(M=9\)，先看三处。式~\eqref{n2:eq:aux-column-valuation}给出的下界为
+ \[
+             0+0+0+1+1+1+2+2+2+3=12 .
+ \]
+ 直接在差积中数一遍。差为三的有七对，差为六的有四对，差为九的有一对。合起来有十二对，正好是上面的数。但差为九的那一对实际要贡献两次，所以 \(v_3(D_9)=13\)。
+
+ 再看二处。差为二的倍数的有 \(8+6+4+2=20\) 对。差又是四的倍数的有 \(6+2=8\) 对。最后差为八的还有两对。因此
+ \[
+                       v_2(D_9)=20+8+2=30 .
+ \]
+ 换列时每列只提出 \(2^{\lfloor j/2\rfloor}\)，合计二十次，少算了十次。要逐一查到这些因子，不必真的写出十阶行列式。
+
+ 对一般的 \(M\)，把较大的节点固定为 \(j\)，所有差就是 \(1,\ldots,j\)。先数其中被 \(p\) 整除的，再数被 \(p^2\) 整除的，每增加一层就再计一次。由此得到
+ \[
+       v_p(D_M)
+          =\sum_{j=1}^{M}\sum_{k\ge1}
+                    \left\lfloor\frac{j}{p^k}\right\rfloor .
+ \]
+ 这个式子说明了两种算法的关系。换列下界取了 \(k=1\) 的整层。对 \(p>\sqrt M\)，已经没有第二层，换列下界就是准确的赋值。对较小的 \(p\)，其余各层都有可能起作用。
+
+ 将所有多出的重数乘以 \(\log p\)，加起来，再除以 \(L_M\)。由于每个取整值至多为 \(j/p^k\)，得到
+ \[
+  0\le \frac{1}{L_M}\sum_{p\le M}\log p
+       \sum_{j=1}^M\sum_{k\ge2}\left\lfloor\frac{j}{p^k}\right\rfloor
+  \le \sum_{p\le M}\frac{\log p}{p(p-1)} .
+ \]
+ 右边的和有与 \(M\) 无关的上界，下面还会遇到它。这里能逐层计数，是因为连续节点给出了 \(D_M\) 的阶乘分解。若只掌握换列所给的整除性，就只能用已经提出的因子来估计。
+\end{example}
+
+有了\cref{n2:prop:aux-prime-sum}对加权素数和给出的上界，能否估出 \(\sum_{M<p\le2M}(\log p)/p\) 与 \(\log2\) 相差多少？先记 \(S(M)=\sum_{p\le M}(\log p)/p\)。本节给出 \(S(M)\) 的上界，直接把两个上界相减并不能给出 \(S(2M)-S(M)\) 的上界。借助\appref{n2:app:A}的式~\eqref{n2:eq:appa:mertens}还可以得到双向估计 \(S(M)=\log M+O(1)\)。事实上，该式还包括素数幂，多出来的部分至多为
+\[
+   \sum_{p}\sum_{k\ge2}\frac{\log p}{p^k}
+         =\sum_p\frac{\log p}{p(p-1)}
+         \le \sum_{n\ge2}\frac{\log n}{n(n-1)}<\infty .
+\]
+最后的级数可同 \(\sum_{n\ge2}n^{-3/2}\) 比较。
+
+\ProseParagraphBreak
+
+即使用了这个双向估计，相减后也只得到 \(\log2+O(1)\)。主项 \(\log2\) 是常数，误差也只知道有界。若要检测一个随 \(M\) 增大而趋于零的正偏差，这样的精度就远远不够了。我们还希望能指定素数所在的范围。看看连续整数节点在某个 \(p\) 处能贡献多少重数，就会发现这种选择受到很大的限制。

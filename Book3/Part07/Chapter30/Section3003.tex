@@ -11,7 +11,7 @@
 
 固定本原 Dirichlet 特征 \(\chi\)，将它的导子写成 \(mp^r\)，其中 \(p\nmid m\)。在选定的嵌入 \(\overline{\mathbb Q}\hookrightarrow\mathbb C_p\) 下，把特征值看作有限扩张 \(E/\mathbb Q_p\) 中的单位根。由中国剩余定理，\(X_m=\varprojlim_n\mathbb Z/(mp^n)\mathbb Z\) 的单位群是 \((\mathbb Z/m\mathbb Z)^\times\times\mathbb Z_p^\times\)。对 \(x\in X_m^\times\)，写 \(x_p\) 为它的第二个分量，分解
 \[
- x_p=\omega(x_p)\langle x_p\rangle,\qquad
+ x_p=\omega(x_p)\langle x_p\rangle,\quad
  \langle x_p\rangle\in1+q\mathbb Z_p,\qquad
  q=\begin{cases}p,&p>2,\\4,&p=2.\end{cases}
 \]
@@ -36,7 +36,7 @@
 \label{n3:subsec:3003:02}
 以下用整数点处的值说明比值与辅助整数 \(c\) 无关。
 \begin{theoremdefinition}[Kubota--Leopoldt]\label{n3:thm:kubota-interpolation}
-\symidx{\(L_p(s,\chi)\)：按本原特征归一化的 Kubota--Leopoldt 函数}设 \(\chi\) 为本原 Dirichlet 特征。式~\eqref{n3:eq:kubota-mellin}的比值与满足上述条件的 \(c\) 无关，称为 \(\chi\) 的\term[KubotaLeopoldthanshu]{Kubota--Leopoldt 函数}[Kubota--Leopoldt \(p\)-adic \(L\)-function]。设 \(k\ge1\) 为整数，以 \(\psi_k\) 表示在 \(X_m^\times\) 上诱导 \(\chi\omega^{-k}\) 的本原特征。按本原导子将 \(\psi_k\) 延拓到整数上，在不互素处取零。则
+\symidx{\(L_p(s,\chi)\)：按本原特征归一化的 Kubota--Leopoldt 函数}设 \(p\) 为素数，\(\chi\) 为导子 \(mp^r\) 的本原 Dirichlet 特征，\(p\nmid m\)。取与 \(mp\) 互素的整数 \(c>1\)，当 \(\chi\ne1\) 时还要求 \(\chi(c)\ne1\)。在 \(s\in\mathbb Z_p\) 上（\(\chi=1\) 时去掉 \(s=1\)），式~\eqref{n3:eq:kubota-mellin}的比值与所选的 \(c\) 无关，称为 \(\chi\) 的\term[KubotaLeopoldthanshu]{Kubota--Leopoldt 函数}[Kubota--Leopoldt \(p\)-adic \(L\)-function]。设 \(k\ge1\) 为整数，以 \(\psi_k\) 表示在 \(X_m^\times\) 上诱导 \(\chi\omega^{-k}\) 的本原特征。按本原导子将 \(\psi_k\) 延拓到整数上，在不互素处取零。则
  \begin{equation}\label{n3:eq:kubota-interpolation}
  L_p(1-k,\chi)
      =\bigl(1-\psi_k(p)p^{k-1}\bigr)L(1-k,\psi_k).
@@ -88,7 +88,7 @@
 \label{n3:subsec:3003:04}
 
 \begin{proposition}\label{n3:prop:kubota-residue}
- \(\chi\ne1\) 时，\(L_p(s,\chi)\) 在闭圆盘 \(|s|_p\le1\) 上解析。对平凡特征，\(\zeta_p(s)=L_p(s,1)\) 在这个圆盘上只有 \(s=1\) 一个单极点，留数是 \(1-p^{-1}\)。
+ 设 \(p\) 为素数，\(\chi\) 是本原 Dirichlet 特征。若 \(\chi\ne1\)，则 Kubota--Leopoldt 函数 \(L_p(s,\chi)\) 在闭圆盘 \(|s|_p\le1\) 上解析。对平凡特征，\(\zeta_p(s)=L_p(s,1)\) 在这个圆盘上只有 \(s=1\) 一个单极点，留数是 \(1-p^{-1}\)。
 \end{proposition}
 \begin{proof}
  在式~\eqref{n3:eq:kubota-residue-sum}中置 \(s=1\)。对 \(j>0\) 有 \(\binom 0j=0\)，故只余下 \(H_\chi(1)=F^{-1}\sum_a^*\chi(a)\)。若 \(\chi\ne1\)，取一个单位类 \(b\) 使 \(\chi(b)\ne1\)。乘以 \(b\) 置换所有单位类，故此和等于自身乘以 \(\chi(b)\)，只能为零。把 \(H_\chi(s)-H_\chi(1)\) 写成其幂级数中各个 \(s^j-1\) 项的和，再逐项除以 \(s-1\)。每个所得多项式 \(1+s+\cdots+s^{j-1}\) 的系数都在整数环里，故商仍在整个闭单位圆盘上解析。若 \(\chi=1\)，其本原导子为一，此时 \(m=1,\ F=p^h\)，求和有 \(F-F/p\) 项。因此 \(H_1(1)=1-1/p\ne0\)，这就是 \(\zeta_p\) 在 \(s=1\) 的留数。
@@ -97,11 +97,15 @@
 \subsection{分支的唯一性}
 \label{n3:subsec:3003:05}
 
-插值值已经确定了原定义域内的连续函数。要比较两个闭圆盘上的亚纯延拓，先各乘以 \(s-1\)，使它们都解析。两者之差在所有 \(s=1-k\)（\(k\ge1\)）处为零，特别是在 \(s=-p^j\) 处为零。这些非零点趋于零。若差的幂级数有首个非零项，该项在充分小的去心圆盘内决定差的绝对值，与这些零点矛盾。因此增大剩余类求和的模数 \(F\) 也给出同一个函数。
+插值值已经确定了原定义域内的连续函数。若闭单位圆盘上的两个延拓都至多在 \(s=1\) 有一个单极点，各乘以 \(s-1\) 后就都解析。两者之差在所有 \(s=1-k\)（\(k\ge1\)）处为零，特别是在 \(s=-p^j\) 处为零。这些非零点趋于零。若差的幂级数有首个非零项，该项在充分小的去心圆盘内决定差的绝对值，与这些零点矛盾。因此增大剩余类求和的模数 \(F\) 也给出同一个函数。
 
 \ProseParagraphBreak
 
-奇偶性决定一个分支是否恒为零。若 \(\chi(-1)=-1\)，则 \(\psi_k(-1)=-(-1)^k\)。对 \(k\ge2\)，将广义 Bernoulli 数的和中 \(a\) 与 \(F-a\) 配对，\(B_k(1-z)=(-1)^kB_k(z)\) 使两项相消。故 \(H_\chi(1-k)=0\)。这些 \(1-k\) 仍在 \(\mathbb Z_p\) 中稠密，由唯一性，整个奇特征分支恒为零。对于偶特征，若只想插值同一本原特征的复值，可让 \(k\) 固定在使 \(\omega^k\) 不变的同余类里。奇素数处的模数是 \(p-1\)，每一类整数在 \(\mathbb Z_p\) 中都稠密；二进情形须区分奇、偶两个开集，式~\eqref{n3:eq:kubota-residue-sum}在同一个解析圆盘上给出二者的值。
+奇偶性决定一个分支是否恒为零。若 \(\chi(-1)=-1\)，则 \(\psi_k(-1)=-(-1)^k\)。对 \(k\ge2\)，将广义 Bernoulli 数的和中 \(a\) 与 \(F-a\) 配对，\(B_k(1-z)=(-1)^kB_k(z)\) 使两项相消。故 \(H_\chi(1-k)=0\)。这些 \(1-k\) 仍在 \(\mathbb Z_p\) 中稠密，由唯一性，整个奇特征分支恒为零。若 \(\chi\) 为偶特征，取 \(k=2\)，则 \(\psi_2\) 也是偶特征。由绝对收敛的 Euler 乘积，\(L(2,\overline{\psi_2})\ne0\)。第二卷定理~5.3.3 的函数方程在 \(-1\) 和 \(2\) 处的 Gamma 因子均有限且非零，故 \(L(-1,\psi_2)\ne0\)。又 \(1-p\psi_2(p)\ne0\)，所以 \(L_p(-1,\chi)\ne0\)。
+
+\ProseParagraphBreak
+
+对于偶特征，若只想插值同一本原特征的复值，可让 \(k\) 固定在使 \(\omega^k\) 不变的同余类里。奇素数处的模数是 \(p-1\)，每一类整数在 \(\mathbb Z_p\) 中都稠密；二进情形须区分奇、偶两个开集，式~\eqref{n3:eq:kubota-residue-sum}在同一个解析圆盘上给出二者的值。
 
 \subsection{非正整数处的特殊值}
 \label{n3:subsec:3003:06}
@@ -114,7 +118,7 @@
  \]
  若取 \(\chi=1\)，则 \(\psi_2=\omega^{-2}\) 是本原的模五二次特征，在 \(1,2,3,4\) 上依次取 \(1,-1,-1,1\)，故 \(\psi_2(5)=0\)。利用 \(B_2(z)=z^2-z+1/6\)，常数项和一次项经加权求和都消失，得到
  \[
-      B_{2,\psi_2}=\frac{1-4-9+16}{5}=\frac45,\qquad
+      B_{2,\psi_2}=\frac{1-4-9+16}{5}=\frac45,\quad
       \zeta_5(-1)=L(-1,\psi_2)=-\frac25 .
  \]
  两个分支在同一个自变量 \(-1\) 上，一个取自去掉 \(5\) 处 Euler 因子的 Riemann \(\zeta\) 值，另一个取自导子为五的二次特征。

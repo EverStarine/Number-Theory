@@ -127,6 +127,26 @@
  用 \(O(T+2)\) 个单位区间覆盖 \([-T,T]\)。给定一段和一个区间，先对每个 \(\chi\) 取矩形上的上确界，再乘刚证的零点数上界。由式\eqref{n2:eq:density-block-maximal}，对所有 \(\chi\) 求和后，所得至多为 \(O(D^{2(1-\sigma)}\log^8(2D))\)。最后将各区间与各段相加，段数与上式前面的 \(K\) 一起再给出两次对数，得到定理。
 \end{proof}
 
+若只想估计 Riemann \(\zeta\) 函数的零点数，能否在上面的定理中令 \(Q=1\)？回看 \(\mathcal F(Q)\) 的定义，导子须满足 \(1<q\le Q\)，导子为一的平凡特征已经排除。因而即使把定义延伸到 \(Q=1\)，所得的也是空集。对单个函数另记
+\[
+ N_\zeta(\sigma,T)=
+ \#\{\,\rho=\beta+i\gamma:\zeta(\rho)=0,\ \beta\ge\sigma,\ |\gamma|\le T\,\},
+\]
+零点按重数计。Guth 与 Maynard 在 2024 年公布的大值估计给出
+\[
+ N_\zeta(\sigma,T)\le T^{15(1-\sigma)/(3+5\sigma)+o(1)}
+ \quad(T\to\infty),
+\]
+这里取 \(1/2\le\sigma\le1\)，见\cite[第 2 页，定理~1.2]{GuthMaynard-LargeValues}。
+
+\ProseParagraphBreak
+
+若想把指数写成固定常数乘 \(1-\sigma\)，可以在 \(\sigma\ge7/10\) 时用 \(3+5\sigma\ge13/2\)，得到系数 \(30/13\)。当 \(\sigma<7/10\) 时，\(3+5\sigma<13/2\)。此时改用同页列出的 Ingham 估计，指数中 \(1-\sigma\) 的系数为 \(3/(2-\sigma)\)，也不超过 \(30/13\)。在分界点 \(\sigma=7/10\)，两个系数都等于 \(30/13\)。合起来才得到该文式~(1.4) 的统一界
+\[
+ N_\zeta(\sigma,T)\le T^{30(1-\sigma)/13+o(1)}.
+\]
+例如取 \(\sigma=3/4\)，前一式的指数主项为 \(5/9\)，统一界给出 \(15/26\)。前者稍小，保留 \(\sigma\) 在分母中的位置就能看见这一点。下面要同时排除许多模数的特征零点，还需回到\cref{n2:thm:elementary-family-density}。
+
 % 纲要位置：数论计划纲要.md，第 1723 行。
 \subsection{几乎所有素数模上的素数分布}
 \label{n2:subsec:1004:04}

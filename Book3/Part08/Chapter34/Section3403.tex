@@ -22,14 +22,14 @@
 \subsection{两条腿的 shtuka}
 \label{n3:subsec:3403:02}
 
-令 \(S\) 是 \(\mathbb F_q\) 概形，写 \(X_S=X\times_{\mathbb F_q}S\)。态射 \(x:S\to X\) 的图像记为 \(\Gamma_x\subset X_S\)，它是相对有效 Cartier 除子。对 \(S\) 上的一族修改，要求余核是 \(\Gamma_x\) 上的线丛推前到 \(X_S\) 所得的层。这份余核作为 \(S\) 上的模局部自由，因而平坦。沿 \(S'\to S\) 换底时，正合列保持正合，余核成为新图像上的线丛。
+令 \(S\) 是 \(\mathbb F_q\) 概形，写 \(X_S=X\times_{\mathbb F_q}S\)。态射 \(x:S\to X\) 的图像记为 \(\Gamma_x\subset X_S\)，它是相对有效 Cartier 除子。对 \(S\) 上的一族修改，要求余核是 \(\Gamma_x\) 上的线丛推前到 \(X_S\) 所得的层。由于 \(\Gamma_x\to S\) 是同构，这个余核在 \(S\) 上平坦。沿 \(S'\to S\) 换底时，正合列保持正合，余核成为新图像上的线丛。
 
 \ProseParagraphBreak
 
 记 \(F_S\) 为 \(S\) 上的 \(q\) 次幂 Frobenius，置 \(\sigma=\operatorname{id}_X\times F_S\)。\symidx{\(\sigma^*E\)：沿参数概形的 Frobenius 拉回曲线上的丛}有了两个截面 \(x_\infty,x_0:S\to X\)，取 \(X_S\) 上秩 \(r\) 的向量丛和如下映射
 \begin{equation}\label{n3:eq:shtuka-two-legs}
        E_0 \xrightarrow{\ j\ } E_1
-           \xleftarrow{\ i\ } E_2,\qquad
+           \xleftarrow{\ i\ } E_2,\quad
        \theta:\sigma^*E_0\xrightarrow{\ \sim\ }E_2 .
 \end{equation}
 其中 \(j,i\) 都是单射。沿箭头 \(j\) 扩大一步，商支撑在 \(\Gamma_{x_\infty}\)；再从 \(E_1\) 缩小到 \(i(E_2)\)，商支撑在 \(\Gamma_{x_0}\)，两商均满足上述线丛条件。这组数据称为秩 \(r\) 的\term[shtuka]{右 shtuka}[right shtuka]。两个截面称为\term[shtukatui]{腿}[legs of a shtuka]，\(x_\infty\) 称为极腿，\(x_0\) 称为零腿。除去这两张图像，\(j^{-1}i\theta\) 将 \(\sigma^*E_0\) 与 \(E_0\) 认同。这里的拉回固定曲线坐标，只对参数概形作 Frobenius。\cite[第~17~页，定义~I.1]{Lafforgue-Chtoucas}
@@ -45,24 +45,24 @@
 
 每条腿还带有整数数据，记录各个格方向变化了多少。在一个几何纤维上，设修改前后的完备格为 \(\Lambda,\Lambda'\)，将它们放在同一分式向量空间中。先乘以足够高的 \(u\) 次幂，把 \(\Lambda'\) 移入 \(\Lambda\)，再应用离散赋值环上的初等因子定理并移回，就能取基使
 \[
-    \Lambda'=\bigoplus_{a=1}^r u^{-\lambda_a}k[[u]]e_a,\qquad
+    \Lambda'=\bigoplus_{a=1}^r u^{-\lambda_a}k[[u]]e_a,\quad
           \lambda_1\ge\cdots\ge\lambda_r .
 \]
 这里 \(k\) 为几何点的剩余域。初等因子的唯一性说明这个有序整数组是两格的内在量，称为\term[xiangduiweizhi]{相对位置}[relative position]。按这个符号，正、负初等修改分别有类型 \((1,0,\ldots,0)\) 与 \((0,\ldots,0,-1)\)。沿式~\eqref{n3:eq:shtuka-two-legs}的顺序，行列式满足
 \[
      \det E_2\simeq(\det E_0)(\Gamma_{x_\infty}-\Gamma_{x_0}),
-     \qquad \det E_2\simeq\sigma^*\det E_0 .
+     \quad \det E_2\simeq\sigma^*\det E_0 .
 \]
-在几何纤维上，\(\sigma\) 对系数域作自同构，故保持次数。这说明任意长的修改链若要以 \(\sigma^*E_0\) 收尾，各步的次数变化之和必须为零。若两条腿重合，定义仍保留中间丛 \(E_1\)；如果两次修改相互抵消，合成映射也无法恢复曾选定的中间丛。
+在几何纤维上，\(\sigma\) 对系数域作自同构，故保持次数。这说明任意长的修改链若要以 \(\sigma^*E_0\) 收尾，各步的次数变化之和必须为零。若两条腿重合，定义仍保留中间丛 \(E_1\)。例如在秩 \(r\ge2\) 的几何纤维上，先扩大格 \(\Lambda\)，再缩回原格。每条直线 \(L\subset u^{-1}\Lambda/\Lambda\) 的原像都可作中间格，而合成映射总是恒等，因而不能由它恢复所选的直线。
 
 \ProseParagraphBreak
 
-更一般地，给定一个递减整数组 \(\mu\)。规定位置以 \(\mu\) 为界，指几何点上的 \(\lambda\) 满足
+更一般地，给定一个弱递减的 \(r\) 元整数组 \(\mu=(\mu_1,\ldots,\mu_r)\)。规定位置以 \(\mu\) 为界，指几何点上的 \(\lambda\) 满足
 \[
   \sum_{a=1}^{j}\lambda_a\le\sum_{a=1}^{j}\mu_a\quad(1\le j<r),
-  \qquad \sum_{a=1}^r\lambda_a=\sum_{a=1}^r\mu_a .
+  \quad \sum_{a=1}^r\lambda_a=\sum_{a=1}^r\mu_a .
 \]
-各不等式可以在第 \(j\) 个外幂上检验，因为其中最大的分母次数恰是前 \(j\) 个 \(\lambda_a\) 的和。特别地，\(\lambda_1\le\mu_1,\ \lambda_r\ge\mu_r\)。令 \(b=\max(|\mu_1|,|\mu_r|)\)，必有 \(u^b\Lambda\subseteq\Lambda'\subseteq u^{-b}\Lambda\)。因此在一处寻找有界的格，只需求有限维空间 \(u^{-b}\Lambda/u^b\Lambda\) 中在乘以 \(u\) 下稳定的子空间，再核对上述外幂条件。初等负修改更为简单：对给定的丛和腿，只需在 \(r\) 维纤维中选一个超平面，参数空间为 \(\mathbb P^{r-1}\)。
+各不等式可以在第 \(j\) 个外幂上检验，因为使 \(\bigwedge^j\Lambda'\subseteq u^{-c}\bigwedge^j\Lambda\) 成立的最小整数 \(c\) 恰是前 \(j\) 个 \(\lambda_a\) 的和。特别地，\(\lambda_1\le\mu_1,\ \lambda_r\ge\mu_r\)。令 \(b=\max(|\mu_1|,|\mu_r|)\)，必有 \(u^b\Lambda\subseteq\Lambda'\subseteq u^{-b}\Lambda\)。因此在一处寻找有界的格，只需求有限维空间 \(u^{-b}\Lambda/u^b\Lambda\) 中在乘以 \(u\) 下稳定的子空间，再核对上述外幂条件。初等负修改更为简单：对给定的丛和腿，只需在 \(r\) 维纤维中选一个超平面，参数空间为 \(\mathbb P^{r-1}\)。
 
 \subsection{shtuka 模叠的截断}
 \label{n3:subsec:3403:04}
@@ -77,7 +77,7 @@
  事实上，第一项的截面是次数至多为 \(m\) 的多项式，第二项因次数为负而没有非零截面。在任何有限型参数族中，这个截面维数都有上界：由\subsecref{n3:subsec:1003:06}的上半连续性，截面维数小于 \(b\) 的开集随整数 \(b\) 增大而覆盖参数空间，拟紧性保证其中某一个开集已覆盖全空间。若固定次数为零的秩二模叠是拟紧的，就能用有限个有限型概形的平展图册覆盖它，在这些图册上分别取上界，便与 \(m+1\) 无界矛盾。
 \end{example}
 
-要得到有限型的开子叠，除固定 \(\deg E_0\) 外，还可以限制子丛的次数。在几何纤维上取与两支箭头相容的子丛 \(B_0\subset E_0,\ B_1\subset E_1\)，要求商无挠且两者的秩同为 \(s\)；相容意指 \(j(B_0)\) 与 \(i\theta(\sigma^*B_0)\) 都落在 \(B_1\) 中。取 Lafforgue 截断参数的值为零，则在这些子对象的滤过中，秩 \(s\) 的一项对应高度 \(\deg B_0-(s/r)\deg E_0\)。在每个滤过中依次连起这些点，并补上端点 \((0,0),(r,0)\)。给定一个上界多边形，要求所有这样的折线都在它的下方。Lafforgue 的截断定理说明，这个条件在固定次数的模叠中划出有限型开子叠；增大截断多边形可穷尽该次数的模叠。\cite[第~20--21~页，命题~I.3 及其后]{Lafforgue-Chtoucas}在上例中，第一直和因子本身给出秩一子对象，其高度为 \(m\)。因而任何固定的截断只会保留这族例子中的有限多个。
+要得到有限型的开子叠，除固定 \(\deg E_0\) 外，还可以限制子丛的次数。在几何纤维上取与两支箭头相容的子丛 \(B_0\subset E_0,\ B_1\subset E_1\)，要求商无挠且两者的秩同为 \(s\)；相容意指 \(j(B_0)\) 与 \(i\theta(\sigma^*B_0)\) 都落在 \(B_1\) 中。取 Lafforgue 截断参数的值为零，则在这些子对象的滤过中，秩 \(s\) 的一项对应高度 \(\deg B_0-(s/r)\deg E_0\)。在每个滤过中依次连起这些点，并补上端点 \((0,0),(r,0)\)。取一条同样以 \((0,0),(r,0)\) 为端点、斜率不增且只在整数处允许转折的折线作上界，要求每个滤过的折线处处不超过它。Lafforgue 的截断定理说明，这个条件在固定次数的模叠中划出有限型开子叠；增大截断多边形可穷尽该次数的模叠。\cite[第~20--21~页，命题~I.3 及其后]{Lafforgue-Chtoucas}在上例中，第一直和因子本身给出秩一子对象，其高度为 \(m\)。因而任何固定的截断只会保留这族例子中的有限多个。
 
 \subsection{Hecke 对应与部分 Frobenius}
 \label{n3:subsec:3403:05}
@@ -95,7 +95,7 @@
 
 \ProseParagraphBreak
 
-只移动零腿时，先在 \(E_1\) 中将 \(E_0\) 与 \(E_2\) 相交，得到 \(B\)。从 \(E_0\) 先缩小到 \(B\)，再扩大到 \(E_2\)，两步分别在原来的零腿和极腿处。改从 \(B\) 起步，就有 \(B\to E_2=\sigma^*E_0\leftarrow\sigma^*B\)。它的极腿仍为 \(x_\infty\)，零腿变为 \(F_X\circ x_0\)。在两腿的 Frobenius 迭代始终互不相遇的底上，两种操作给出两个\term[bufenFrobenius]{部分 Frobenius}[partial Frobenius]。依次对两条腿各做一次，相当于把整条修改链沿 \(\sigma\) 拉回一次。\cite[第~18--19~页，第~I.1b~节]{Lafforgue-Chtoucas}
+为只移动零腿，先假设原来的两条腿的图像不相交。在 \(E_1\) 中取 \(B=j(E_0)\cap i(E_2)\)。在零腿附近 \(B=i(E_2)\)，在极腿附近 \(B=j(E_0)\)。从 \(E_0\) 先缩小到 \(B\)，再扩大到 \(E_2\)，两步分别在原来的零腿和极腿处。改从 \(B\) 起步，就有 \(B\to E_2=\sigma^*E_0\leftarrow\sigma^*B\)。它的极腿仍为 \(x_\infty\)，零腿变为 \(F_X\circ x_0\)。在两腿的 Frobenius 迭代始终互不相遇的底上，两种操作给出两个\term[bufenFrobenius]{部分 Frobenius}[partial Frobenius]。依次对两条腿各做一次，相当于把整条修改链沿 \(\sigma\) 拉回一次。\cite[第~18--19~页，第~I.1b~节]{Lafforgue-Chtoucas}
 
 \ProseParagraphBreak
 

@@ -11,7 +11,7 @@
 
 令 \(q\) 是素数 \(p\) 的幂，\(X\) 是 \(\mathbb F_q\) 上光滑、射影、几何连通的曲线。在 \(X\) 上固定一个闭点 \(\infty\)，取
 \[
- A=\Gamma(X\setminus\{\infty\},\mathcal O_X),\qquad K=\mathbb F_q(X).
+ A=\Gamma(X\setminus\{\infty\},\mathcal O_X),\quad K=\mathbb F_q(X).
 \]
 这里 \(A\) 由只允许在 \(\infty\) 有极点的有理函数组成，分式域是 \(K\)。例如在射影直线上取仿射坐标 \(T\) 及通常的无穷远点，便有 \(A=\mathbb F_q[T]\)。对 \(0\ne a\in A\)，记 \(\deg_A(a)=\dim_{\mathbb F_q}A/(a)\)。把 \((a)\) 分解为各个有限位置的素理想幂，一个位置 \(v\) 的贡献是 \(v(a)[\kappa(v):\mathbb F_q]\)：相邻两次幂的商都是剩余域上的一维空间。由主除子次数为零，
 \[
@@ -26,10 +26,10 @@
 \subsection{Frobenius 扭多项式}
 \label{n3:subsec:3401:02}
 
-记 \(\tau(x)=x^q\)。在任一 \(L\)-代数上，这个运算都保持加法和 \(\mathbb F_q\) 的数乘。先乘 \(b\in L\) 再取 \(q\) 次幂，得到的是 \(b^qx^q\)。因而用复合做乘法时，应写 \(\tau b=b^q\tau\)。以此规则相乘的有限和 \(\sum_i b_i\tau^i\) 构成\term[Frobeniusniuduoxiangshihuan]{Frobenius 扭多项式环}[Frobenius twisted polynomial ring] \(L\{\tau\}\)。在这里 \(1=\tau^0\) 表示恒等映射，\(b_0\) 表示 \(x\mapsto b_0x\)。
+记 \(\tau(x)=x^q\)。在任一交换 \(L\)-代数上，这个运算都保持加法和 \(\mathbb F_q\) 的数乘。先乘 \(b\in L\) 再取 \(q\) 次幂，得到的是 \(b^qx^q\)。因而用复合做乘法时，应写 \(\tau b=b^q\tau\)。以此规则相乘的有限和 \(\sum_i b_i\tau^i\) 构成\term[Frobeniusniuduoxiangshihuan]{Frobenius 扭多项式环}[Frobenius twisted polynomial ring] \(L\{\tau\}\)。在这里 \(1=\tau^0\) 表示恒等映射，\(b_0\) 表示 \(x\mapsto b_0x\)。
 
 \begin{proposition}\label{n3:prop:drinfeld-additive-ring}
- 由 \(\sum_i b_i\tau^i\mapsto\sum_i b_ix^{q^i}\)，环 \(L\{\tau\}\) 可识别为加法群 \(\mathbb G_{a,L}\) 上所有保持 \(\mathbb F_q\) 数乘的多项式自同态所成的环。
+ 设 \(L\) 是含 \(\mathbb F_q\) 的域。由 \(\sum_i b_i\tau^i\mapsto\sum_i b_ix^{q^i}\)，环 \(L\{\tau\}\) 可识别为加法群 \(\mathbb G_{a,L}\) 上所有保持 \(\mathbb F_q\) 数乘的多项式自同态所成的环。
 \end{proposition}
 \begin{proof}
  对应下每一项都保持加法和数乘，且 \((b\tau^i)(c\tau^j)=bc^{q^i}\tau^{i+j}\) 正是复合的结果。不同的 \(i\) 给出不同次数，所以这个对应是单射。反过来，设 \(f(x)\in L[x]\) 满足多项式恒等式 \(f(x+y)=f(x)+f(y)\)。先得 \(f(0)=0\)。若 \(x^n\) 的系数非零，比较总次数为 \(n\) 的项，所有中间二项式系数 \(\binom{n}{k}\) 都必须在特征 \(p\) 下消失。写 \(n=\sum_j n_jp^j\)，则 \((1+Z)^n=\prod_j(1+Z^{p^j})^{n_j}\)。取最小的 \(j\) 使 \(n_j>0\)。右边 \(Z^{p^j}\) 的系数是 \(n_j\ne0\)。若 \(n>p^j\)，这就是一个不消失的中间项，故只能有 \(n=p^j\)。再比较 \(f(cx)=cf(x)\) 在 \(x^{p^j}\) 处的系数，可知 \(c^{p^j}=c\) 对所有 \(c\in\mathbb F_q\) 成立。设 \(q=p^e\)，因 \(p\) 次幂自同构在 \(\mathbb F_q\) 上的阶为 \(e\)，必有 \(e\mid j\)。所以 \(f\) 恰是所述 \(q\) 次幂单项式的线性组合。
@@ -43,7 +43,7 @@
 \begin{definition}\label{n3:def:drinfeld-module}
  给定结构映射 \(\gamma:A\to L\) 和正整数 \(r\)。设 \(\phi:A\to L\{\tau\}\) 是保持 \(\mathbb F_q\) 的环同态，写 \(a\mapsto\phi_a\)。若对每个 \(a\ne0\) 都有
  \[
-     \phi_a'(0)=\gamma(a),\qquad \deg_\tau\phi_a=r\deg_A(a),
+     \phi_a'(0)=\gamma(a),\quad \deg_\tau\phi_a=r\deg_A(a),
  \]
  就称 \(\phi\) 是 \(L\) 上秩为 \(r\) 的\term[Drinfeldmo]{Drinfeld 模}[Drinfeld module]。\footnote{弗拉基米尔·德林费尔德（\OriginalName{Владимир Гершонович Дринфельд}，Vladimir Drinfeld，1954 年生）引入任意秩的这类模，并用相关模空间研究函数域上的 Langlands 对应。}
 \end{definition}
@@ -52,7 +52,7 @@
 \begin{equation}\label{n3:eq:drinfeld-generator}
  \phi_T=\theta+g_1\tau+\cdots+g_r\tau^r,\qquad g_r\ne0,
 \end{equation}
-就有唯一的这样的作用。事实上，若 \(a=\sum_j a_jT^j\)，须取 \(\phi_a=\sum_j a_j\phi_T^j\)。常数 \(a_j\in\mathbb F_q\) 与 \(\tau\) 交换，故这确实给出环同态。各次复合的 \(\tau\) 次数依次为 \(0,r,2r,\ldots\)，最高次项无法被其余项抵消。又由复合的导数公式，\(\phi_a'(0)=a(\theta)\)，两条要求均已满足。
+就唯一确定了这个作用。事实上，若 \(a=\sum_j a_jT^j\)，须取 \(\phi_a=\sum_j a_j\phi_T^j\)。常数 \(a_j\in\mathbb F_q\) 与 \(\tau\) 交换，故这确实给出环同态。各次复合的 \(\tau\) 次数依次为 \(0,r,2r,\ldots\)，最高次项无法被其余项抵消。又由复合的导数公式，\(\phi_a'(0)=a(\theta)\)，两条要求均已满足。
 
 \begin{example}\label{n3:exm:drinfeld-char-rank}
  在 \(\mathbb F_q(T)\) 上取 \(\phi_T=T+\tau^2\)。其秩为二，普通多项式 \(Tx+x^{q^2}\) 的导数是 \(T\)，所以在代数闭包中有 \(q^2\) 个不同的根。把系数在 \(T=0\) 处约化，\(\bar\phi_T=\tau^2\) 仍给出秩二的模，\(A\)-特征却已变为 \((T)\)。此时零是唯一的几何根，重数为 \(q^2\)。在同一个剩余域上改取 \(\psi_T=\tau+\tau^2\)，秩和特征与 \(\bar\phi\) 都一样，但 \(\psi_T(x)=(x+x^q)^q\) 有 \(q\) 个不同的根，每个重数为 \(q\)。所以在特征素理想处，仅凭秩不能数出不同的扭点。
@@ -65,18 +65,18 @@
 
 \ProseParagraphBreak
 
-从一次项为 \(z\) 的形式级数 \(e(z)=\sum_{i\ge0}b_i z^{q^i}\) 出发。在 \(e(Tz)=Te(z)+e(z)^q\) 两端比较 \(z^{q^i}\) 的系数，得到 \(b_0=1\) 及 \((T^{q^i}-T)b_i=b_{i-1}^q\)。因此如下递推唯一确定了\term[Carlitzzhishu]{Carlitz 指数}[Carlitz exponential]：
+取形式级数 \(e(z)=\sum_{i\ge0}b_i z^{q^i}\)，规定 \(b_0=1\)。对 \(i\ge1\)，在 \(e(Tz)=Te(z)+e(z)^q\) 两端比较 \(z^{q^i}\) 的系数，得 \((T^{q^i}-T)b_i=b_{i-1}^q\)。因此如下递推唯一确定了\term[Carlitzzhishu]{Carlitz 指数}[Carlitz exponential]：
 \begin{equation}\label{n3:eq:carlitz-exponential-series}
- D_0=1,\qquad D_i=(T^{q^i}-T)D_{i-1}^q\quad(i\ge1),\qquad
+ D_0=1,\quad D_i=(T^{q^i}-T)D_{i-1}^q\quad(i\ge1),\qquad
  e_C(z)=\sum_{i\ge0}\frac{z^{q^i}}{D_i}.
 \end{equation}
 递推给出 \(\deg D_i=iq^i\)。在任意闭球 \(|z|_\infty\le R\) 上，第 \(i\) 项的绝对值至多为 \((R/q^i)^{q^i}\)，随 \(i\to\infty\) 趋于零。由非 Archimedes 三角不等式，级数在此球上一致收敛，因而在 \(\mathbb C_\infty\) 上处处有定义。逐项相加可知 \(e_C\) 保持加法和 \(\mathbb F_q\) 数乘。再对 \(e_C(Tz)=C_T(e_C(z))\) 作迭代和线性组合，即得 \(e_C(az)=C_a(e_C(z))\) 对所有 \(a\in A\) 成立。
 
 \begin{theoremdefinition}\label{n3:thm:carlitz-period-lattice}
- 存在 \(\widetilde\pi\in\mathbb C_\infty\)，使得 \(\ker e_C=\widetilde\pi A\)，且 \(|\widetilde\pi|_\infty=q^{q/(q-1)}\)。这个周期格的任一生成元称为 \term[Carlitzzhouqi]{Carlitz 周期}[Carlitz period]。对于 \(0\ne a\in A\)，指数诱导 \(A\)-模同构
+ 设 \(A=\mathbb F_q[T]\)，\(C_T(x)=Tx+x^q\)，\(e_C\) 为其 Carlitz 指数，取 \(|T|_\infty=q\)。存在 \(\widetilde\pi\in\mathbb C_\infty\)，使得 \(\ker e_C=\widetilde\pi A\)，且 \(|\widetilde\pi|_\infty=q^{q/(q-1)}\)。这个周期格的任一生成元称为 \term[Carlitzzhouqi]{Carlitz 周期}[Carlitz period]。对于 \(0\ne a\in A\)，指数诱导 \(A\)-模同构
  \[
        a^{-1}\widetilde\pi A/\widetilde\pi A
-               \xrightarrow{\ \sim\ } C[a],\qquad
+               \xrightarrow{\ \sim\ } C[a],\quad
        C[a]=\{x\in\mathbb C_\infty:C_a(x)=0\}.
  \]
 \end{theoremdefinition}
@@ -89,7 +89,7 @@
 
  取 \(\lambda^{q-1}=-T\)，则 \(C[T]=\mathbb F_q\lambda\)，且 \(|\lambda|_\infty=q^{1/(q-1)}<\rho\)。在半径 \(|\lambda|_\infty\) 的闭球中取唯一的 \(u\) 使 \(e_C(u)=\lambda\)，令 \(\widetilde\pi=Tu\)。由函数方程 \(e_C(\widetilde\pi)=C_T(\lambda)=0\)，又有 \(|\widetilde\pi|_\infty=q|\lambda|_\infty=\rho\)。因 \(e_C\) 把普通标量乘法变为 Carlitz 作用，\(\widetilde\pi\) 的每个 \(A\) 倍都在核中。反过来，若 \(e_C(z)=0\)，则 \(C_T(e_C(z/T))=0\)，故 \(e_C(z/T)=b\lambda\)，其中 \(b\in\mathbb F_q\)。写
  \[
-                 z=b\widetilde\pi+Tw,\qquad
+                 z=b\widetilde\pi+Tw,\quad
                  w=z/T-bu\in\ker e_C .
  \]
  当 \(|z|_\infty>\rho\) 时，\(|w|_\infty=|z|_\infty/q\)，可以反复除到绝对值至多为 \(\rho\)。当 \(|z|_\infty\le\rho\) 时，此式给出 \(|w|_\infty\le\rho/q<\rho\)。由第一段的单射性，\(w=0\)。逐次代回去即得 \(z\in\widetilde\pi A\)。

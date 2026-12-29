@@ -80,10 +80,27 @@
      (z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\ge n .
  \]
 \end{conjecture}
-\term[Schanuelcaixiang]{Schanuel 猜想}[Schanuel's conjecture]\footnote{斯蒂芬·沙努埃尔（Stephen H. Schanuel，1933--2014），美国数学家，研究同调代数与范畴论，提出了上述有关指数值的猜想。}的这一表述见\cite[第~7~节，猜想~6]{Waldschmidt2023FourExponentials}。取 \(n=1\) 时，假设就是 \(z_1\ne0\)。若 \(z_1\) 超越，它自己已可选入。若 \(z_1\) 是非零代数数，Hermite--Lindemann 定理说明 \(e^{z_1}\) 超越。这就无条件地证明了 \(n=1\) 的情形。对任意 \(n\)，若 \(z_1,\ldots,z_n\) 是在 \(\mathbb Q\) 上线性无关的代数数，由\cref{n3:prop:0204-independent-exp}可直接选出全部 \(n\) 个指数值。一般复数的情形仍是猜想。
+\term[Schanuelcaixiang]{Schanuel 猜想}[Schanuel's conjecture]\footnote{斯蒂芬·沙努埃尔（Stephen H. Schanuel，1933--2014），美国数学家，研究同调代数与范畴论，提出了上述有关指数值的猜想。}的这一表述见\cite[第~7~节，猜想~6]{Waldschmidt2023FourExponentials}。取 \(n=1\) 时，假设就是 \(z_1\ne0\)。若 \(z_1\) 超越，它自己已可选入。若 \(z_1\) 是非零代数数，Hermite--Lindemann 定理说明 \(e^{z_1}\) 超越。这就无条件地证明了 \(n=1\) 的情形。对任意 \(n\)，若 \(z_1,\ldots,z_n\) 是在 \(\mathbb Q\) 上线性无关的代数数，由\cref{n3:prop:0204-independent-exp}可直接选出全部 \(n\) 个指数值。
+
+\ProseParagraphBreak
+
+对一般复数，OpenAI 署期为 2026 年 12 月 9 日的预印本\cite[第 1 页，定理~1.1]{OpenAI-Schanuel}把右边的 \(n\) 换成了这组数在 \(\mathbb Q\) 上张成的向量空间的维数。这样就可以把线性相关的输入也写进同一个公式。例如取 \(z,2z\)，其中 \(z\ne0\)。它们只张成一维空间，\(e^{2z}=(e^z)^2\)，所以再添入 \(2z\) 和 \(e^{2z}\)并没有扩大 \(\mathbb Q(z,e^z)\)。对线性无关的 \(n\) 个数，原稿的下界恰好是 \(n\)，得到上面陈述的复数版 Schanuel 猜想。
+
+\ProseParagraphBreak
+
+在 \(p\) 进情形，先要保证指数级数有意义。固定素数 \(p\)，令 \(\mathbb C_p\) 为 \(\mathbb Q_p\) 的代数闭包的完备化，赋值按 \(v_p(p)=1\) 归一化。另一篇同日的预印本\cite[第 1 页，定理 A]{OpenAI-PadicSchanuel}要求每个 \(z_j\in\mathbb C_p\) 都满足
+\[
+ v_p(z_j)>\frac1{p-1}.
+\]
+例如在 \(p=2\) 时，\(4\) 符合条件，\(2\) 恰在边界上。由 \(v_p(m!)=\sum_{r\ge1}\lfloor m/p^r\rfloor\le m/(p-1)\)，对非零的 \(z_j\) 有
+\[
+ v_p\left(\frac{z_j^m}{m!}\right)\ge
+ m\left(v_p(z_j)-\frac1{p-1}\right)\longrightarrow+\infty .
+\]
+因此各项趋于零，由超度量不等式，任一有限尾和的绝对值不超过其中最大的项的绝对值，级数在完备域中收敛。零点处直接有 \(\exp_p(0)=1\)。原稿用这些 \(\exp_p(z_j)\) 代替复指数值，超越次数和输入的线性秩仍然都对 \(\mathbb Q\) 计算。下面的例子只用复数版。
 
 \begin{example}\label{n3:exm:0204-e-pi}
  若 Schanuel 猜想成立，则 \(e,\pi\) 在 \(\mathbb Q\) 上代数独立。事实上，取 \(z_1=1,\ z_2=i\pi\)。比较实部和虚部可知二者在 \(\mathbb Q\) 上线性无关。四个数为 \(1,i\pi,e,-1\)，其中的 \(1,-1\) 都是代数数，故猜想所断言的两个代数独立的数只能是 \(i\pi\) 与 \(e\)。
 
- 现在若有非零 \(P\in\mathbb Q[X,Y]\) 使 \(P(e,\pi)=0\)，把 \(P\) 看作 \(Y\) 的多项式。由于 \(e\) 超越，任一非零的系数多项式在 \(X=e\) 处取值仍非零，故 \(\pi\) 在 \(\mathbb Q(e)\) 上是代数元。再添入代数数 \(i\)，便知 \(i\pi\) 在 \(\mathbb Q(e)\) 上也是代数元。将相应多项式方程的系数清去分母，就得到 \(e,i\pi\) 之间的非零有理系数多项式关系，矛盾。这个论证依赖 Schanuel 猜想。
+ 现在若有非零 \(P\in\mathbb Q[X,Y]\) 使 \(P(e,\pi)=0\)，把 \(P\) 看作 \(Y\) 的多项式。由于 \(e\) 超越，任一非零的系数多项式在 \(X=e\) 处取值仍非零，故 \(\pi\) 在 \(\mathbb Q(e)\) 上是代数元。再添入代数数 \(i\)，便知 \(i\pi\) 在 \(\mathbb Q(e)\) 上也是代数元。将相应多项式方程的系数清去分母，就得到 \(e,i\pi\) 之间的非零有理系数多项式关系，矛盾。在这个推导中，外引的复数版结论用在了选出两个代数独立的数这一步。
 \end{example}

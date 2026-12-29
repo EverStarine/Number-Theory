@@ -22,7 +22,7 @@
 \begin{example}\label{n3:exm:appd-reflex-fields}
  对 Siegel 数据 \(G=\mathrm{GSp}_{2g}\)，在标准表示的复化上，\(\mu_h(t)\) 在两个互补的 Lagrange 子空间上分别作 \(t\) 倍和恒等变换。选取一对由辛形式配成对偶的基，它的共轭类便有代表 \(\operatorname{diag}(tI_g,I_g)\)，相似因子为 \(t\)。这个矩阵公式定义在 \(\mathbb Q\) 上，故反射域是 \(\mathbb Q\)。
 
- 再取虚二次域 \(F\subset\mathbb C\)，令 \(T=\operatorname{Res}_{F/\mathbb Q}\mathbb G_m\)，并取 \(h:\mathbb S\to T_{\mathbb R}\) 为所选嵌入给出的同构。按 \(F\) 的两个嵌入标号，\(T_{\mathbb C}\simeq\mathbb G_m^2\)，且 \(\mu_h(t)=(t,1)\)。环面内的共轭作用平凡。固定 \(F\) 的自同构保持两个标号，其他自同构将它们互换，把余特征送到 \((1,t)\)。所以 \(E(T,\{h\})=F\)。虽然 \(T\) 的伴随群是平凡群，两个嵌入在反射域的计算中仍然可辨。
+ 再取虚二次域 \(F\subset\mathbb C\)，令 \(T=\operatorname{Res}_{F/\mathbb Q}\mathbb G_m\)，并取 \(h:\mathbb S\to T_{\mathbb R}\) 为所选嵌入给出的同构。按 \(F\) 的两个嵌入标号，\(T_{\mathbb C}\simeq\mathbb G_m^2\)，且 \(\mu_h(t)=(t,1)\)。环面内的共轭作用平凡。逐点固定 \(F\) 的自同构保持两个标号，其他自同构将它们互换，把余特征送到 \((1,t)\)。所以 \(E(T,\{h\})=F\)。虽然 \(T\) 的伴随群是平凡群，两个嵌入在反射域的计算中仍然可辨。
 \end{example}
 
 为了说明什么条件能指定反射域上的模型，先找出可以用类域论计算共轭的点。设 \(K\subset G(\mathbb A_f)\) 为紧开子群，仍用 \([h,a]_K\) 表示双陪集中的点。如果 \(h\) 可经由 \(G\) 的某个 \(\mathbb Q\)-环面 \(T\) 的实化分解，就称 \([h,a]_K\) 为\term[teshudian]{特殊点}[special point]。记 \(E_h=E(T,\{h\})\)。固定 \(\mu_h\) 的自同构也保持它在 \(G\) 中的共轭类，故 \(E_h\) 包含 \(E(G,X)\)。利用定义在 \(E_h\) 上的 \(\mu_h\)，先作限制标量，再取环面的范数，得到同态
@@ -49,7 +49,7 @@
 
  写 \(\omega=(1+\sqrt{-23})/2\)。由于 \(\omega^2-\omega+6=0\)，商环 \(\mathcal O_F/(2,\omega)\) 是 \(\mathbb F_2\)。素理想 \(\mathfrak p=(2,\omega)\) 不是主理想：若它由 \(x+y\omega\) 生成，便须有
  \[
-     2=(x+y/2)^2+23y^2/4,\qquad x,y\in\mathbb Z.
+     2=(x+y/2)^2+23y^2/4,\quad x,y\in\mathbb Z.
  \]
  取 \(y\ne0\) 时右边至少为 \(23/4\)，而 \(y=0\) 时没有整数解。因此 \([\mathfrak p]\) 的阶是三。算术 Frobenius 把 \(j_{\mathcal O_F}\) 送到 \(j_{\mathfrak p^{-1}}\)，再作用一次才到 \(j_{\mathfrak p}\)。于是环面的反射域是 \(F\)，这个特殊点的 \(j\) 值却在 \(F\) 上有三个共轭。
 \end{example}

@@ -4,7 +4,7 @@
 \section{Siegel 周期矩阵}
 \label{n3:sec:D02}
 
-复椭圆曲线的周期格可写成 \(\mathbb Z+\tau\mathbb Z\)，其中 \(\operatorname{Im}\tau>0\)。到了 \(g\) 维，若能把 \(2g\) 个周期中的 \(g\) 个选为复坐标基，其余周期就能排成一个矩阵。主极化在周期格上给出完美的整交替形式。我们将用它来选取这两组周期，并从极化的条件推出矩阵的对称性和正定性。
+将复椭圆曲线的周期格除以一组正向基的第一个周期后，可写成 \(\mathbb Z+\tau\mathbb Z\)，其中 \(\operatorname{Im}\tau>0\)。到了 \(g\) 维，若能把 \(2g\) 个周期中的 \(g\) 个选为复坐标基，其余周期就能排成一个矩阵。主极化在周期格上给出完美的整交替形式。我们将用它来选取这两组周期，并从极化的条件推出周期矩阵的对称性及其虚部的正定性。
 
 \ProseParagraphBreak
 
@@ -31,14 +31,14 @@
 
  取虚部为 \(E\) 的正定 Hermitian 形式 \(H(u,v)=E(u,iv)+iE(u,v)\)。在上述复基中，其矩阵 \(S\) 为实对称正定矩阵，因为 \(E(a_i,a_j)=0\)。依次使用 \(E(a_i,b_j)=\delta_{ij}\) 和 \(E(b_i,b_j)=0\)，得到
  \[
-   SY=I_g,\qquad X^{\mathsf t}SY-Y^{\mathsf t}SX=0 .
+   SY=I_g,\quad X^{\mathsf t}SY-Y^{\mathsf t}SX=0 .
  \]
  故 \(Y=S^{-1}>0\) 且 \(X^{\mathsf t}=X\)。所选复基及各 \(b_j\) 在基下的坐标已经确定，故 \(Z\) 唯一。
 \end{proof}
 
 忘掉辛基以后，哪些矩阵表示同一个带极化的簇？令
 \[
- J=\begin{pmatrix}0&I_g\\-I_g&0\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&I_g\\-I_g&0\end{pmatrix},\quad
  \operatorname{Sp}_{2g}(\mathbb R)=\{\gamma\in\operatorname{GL}_{2g}(\mathbb R):
                                   \gamma^{\mathsf t}J\gamma=J\}.
 \]

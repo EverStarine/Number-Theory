@@ -4,7 +4,7 @@
 \section{Bernoulli 测度}
 \label{n3:sec:3002}
 
-第二卷定理~4.4.3 用 Bernoulli 数给出了 \(\zeta\) 函数在负奇数处的值。为了从积分得到这些数，我们先设法用 Bernoulli 多项式给每一个剩余类分配质量。多项式的乘法公式保证质量随细分相加，但所得分布的 \(p\) 进绝对值可能无界。下面从两个分布相减，消掉使分母不断增长的部分，再计算修正后测度的矩。
+第二卷定理~4.4.3 用 Bernoulli 数给出了 \(\zeta\) 函数在负奇数处的值。为了从积分得到这些数，我们先设法用 Bernoulli 多项式给每一个剩余类分配质量。多项式的乘法公式保证质量随细分相加，但所得分布的 \(p\) 进绝对值可能无界。下面将两个分布相减，消掉使分母不断增长的部分，再计算修正后测度的矩。
 
 \subsection{Bernoulli 分布}
 \label{n3:subsec:3002:01}
@@ -45,7 +45,7 @@
 设 \(U\subseteq\mathbb Z_p\) 是紧开集。计算 \(x^{k-1}\) 在 \(U\) 上的积分时，原本要对不断加细的分割取极限。恰好 \(k\) 次 Bernoulli 多项式给出了每个这样的积分的精确值。
 
 \begin{proposition}\label{n3:prop:regularized-bernoulli-moments}
- 对上述 \(\mu_c\)、任意整数 \(k\ge1\) 及任意紧开集 \(U\)，有
+ 设 \(p\) 为素数，\(c>1\) 为与 \(p\) 互素的整数，\(\mu_c=E_1-c[c]_*E_1\) 为修正的 Bernoulli 测度。对任意整数 \(k\ge1\) 及任意紧开集 \(U\subseteq\mathbb Z_p\)，有
  \[
    \int_U x^{k-1}\,\mathrm d\mu_c(x)
          =\frac{E_k(U)-c^k E_k(c^{-1}U)}{k}.
@@ -76,7 +76,7 @@
  在 \(U=\mathbb Z_p\) 上取 \(q=1,a=0\)，便有 \(D_k(U)=(1-c^k)B_k(0)\)。取 \(U=p\mathbb Z_p\) 时，\(c^{-1}U=U\)，而 \(E_k(U)=p^{k-1}B_k(0)\)。将后一个积分从前一个积分中减去，就得到单位群上的公式。
 \end{proof}
 
-非平凡的 Dirichlet 特征还可把各剩余类赋予不同的权。取导子为 \(f=mp^r>1\) 的本原特征 \(\psi\)，其中 \(p\nmid m\)，选定其值域到 \(\overline{\mathbb Q}_p\) 的嵌入，规定它在与 \(f\) 不互素的整数上取零。为同时记住模 \(m\) 和模 \(p^n\) 的剩余类，取
+还可以用非平凡的 Dirichlet 特征给各剩余类赋予不同的权。取导子为 \(f=mp^r>1\) 的本原特征 \(\psi\)，其中 \(p\nmid m\)，选定其值域到 \(\overline{\mathbb Q}_p\) 的嵌入，规定它在与 \(f\) 不互素的整数上取零。为同时记住模 \(m\) 和模 \(p^n\) 的剩余类，取
 \[
       X_m=\varprojlim_n\mathbb Z/(mp^n)\mathbb Z
            =\mathbb Z/m\mathbb Z\times\mathbb Z_p ,
@@ -107,7 +107,7 @@
 \subsection{Kummer 同余}
 \label{n3:subsec:3002:04}
 
-对单位 \(x\)，相差 \(\varphi(p^r)\) 次幂的两个幂函数在模 \(p^r\) 时取值相同。由于 \(\mu_c\) 在每个球上的质量都在 \(\mathbb Z_p\) 中，它们的积分也模 \(p^r\) 相等。这给出 Bernoulli 数在不同指标之间的\term[Kummertongyu]{Kummer 同余}[Kummer congruences]。
+对单位 \(x\)，只要两个指数之差是 \(\varphi(p^r)\) 的倍数，对应的两个幂函数在 \(x\) 处的值就模 \(p^r\) 同余。由于 \(\mu_c\) 在每个球上的质量都在 \(\mathbb Z_p\) 中，它们的积分也模 \(p^r\) 相等。这给出 Bernoulli 数在不同指标之间的\term[Kummertongyu]{Kummer 同余}[Kummer congruences]。
 
 \newpage
 \begin{theorem}[Kummer 同余]\label{n3:thm:bernoulli-kummer}
@@ -134,7 +134,7 @@
 \begin{example}\label{n3:exm:kummer-five-two-six}
  取 \(p=5,\ k=2,\ l=6\)。用 \(B_2=1/6\) 和 \(B_6=1/42\)，两个去掉 \(5\) 处 Euler 因子的数分别为
  \[
-        (1-5)\frac{B_2}{2}=-\frac13,\qquad
+        (1-5)\frac{B_2}{2}=-\frac13,\quad
         (1-5^5)\frac{B_6}{6}=-\frac{781}{63}.
  \]
  后者减去前者是 \(-760/63\)，其 \(5\) 进赋值为一。这里 \(6-2=4=\varphi(5)\)；要由定理保证模二十五相同，两个权还须模二十同余。

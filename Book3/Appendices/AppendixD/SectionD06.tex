@@ -7,14 +7,14 @@
 \hyperref[n3:sec:D05]{上一节}把特殊点定义为由环面给出的点。在模曲线上，给定一个周期格，怎样判断它是不是来自这样的环面？先用格上的乘法运算验证特殊点恰好对应有复乘的椭圆曲线。随后把一条模曲线对角嵌入两份模曲线的乘积，就能在同一个例子里计算正维特殊子簇的圈类。
 
 \begin{proposition}\label{n3:prop:appd-special-cm}
- 设 \(\tau\) 属于复上半平面，\(\Lambda_\tau=\mathbb Z+\mathbb Z\tau\)。模曲线上由 \(\tau\) 表示的点是特殊点，当且仅当 \(\tau\) 是虚二次无理数，也当且仅当 \(\mathbb C/\Lambda_\tau\) 有复乘。
+ 设 \(\tau\) 属于复上半平面，\(\Lambda_\tau=\mathbb Z+\mathbb Z\tau\)。在 \(\mathrm{GL}_2\) 的全级模曲线 \(Y(1)\) 上，由 \(\tau\) 表示的点是特殊点，当且仅当 \(\tau\) 是虚二次无理数，也当且仅当 \(\mathbb C/\Lambda_\tau\) 有复乘。
 \end{proposition}
 \begin{proof}
  置 \(V=\mathbb Q+\mathbb Q\tau\)，令 \(h_\tau(z)\) 在 \(V_{\mathbb R}\simeq\mathbb C\) 上作复数 \(z\) 的乘法。与\secref{n3:sec:D04}的坐标相配时，取 \((m,n)\mapsto m-\tau n\)。在 \(\tau=i\) 处，这使 \(h_\tau(i)\) 的矩阵恰为 \(J\)。若 \(\tau\) 是虚二次无理数，\(V=\mathbb Q(\tau)\) 是虚二次域。其乘法群经限制标量成为 \(\mathrm{GL}(V)\) 中的有理环面，在实数上正好容纳 \(h_\tau\) 的像。因此该点是特殊点。又因 \(\tau\) 乘 \(V\) 保持 \(V\)，清除在基 \(1,\tau\) 下的矩阵分母后，某个非零整数倍的 \(\tau\) 乘 \(\Lambda_\tau\) 保持 \(\Lambda_\tau\)。这给出了非实的整自同态。
 
  反过来，若 \(h_\tau\) 的像包含在一个有理环面 \(T\subset\mathrm{GL}(V)\) 中，则 \(T\) 的维数至少为二，因为复数乘法已给出一个二维实代数环面。把 \(T\) 扩张到代数闭包后可将它对角化，所以作为二维线性群的子群，其维数至多为二。于是 \(\operatorname{Lie}(T)\) 是二维的，里面可取一个定义在 \(\mathbb Q\) 上的非标量矩阵。它与 \(h_\tau(i)\) 交换，因而是复线性的。在复直线上，每个复线性算子都是乘某个复数 \(\alpha\)；由于矩阵在 \(\mathbb Q\) 上定义，还有 \(\alpha V\subseteq V\)。把 \(1,\tau\) 的像写回同一组基，得到
  \[
-             \alpha=a+b\tau,\qquad \alpha\tau=c+d\tau
+             \alpha=a+b\tau,\quad \alpha\tau=c+d\tau
              \qquad (a,b,c,d\in\mathbb Q).
  \]
  由非标量性有 \(b\ne0\)；消去 \(\alpha\) 得 \(b\tau^2+(a-d)\tau-c=0\)。因 \(\tau\) 非实，它恰为虚二次无理数。若从椭圆曲线有复乘出发，取一个非实整自同态，其在复直线上的提升也正是满足这些等式的乘法算子，故得到同一结论。
@@ -42,7 +42,7 @@
 具体地，对每个 \(n\) 把同一个线丛送入 \(H^2_{\mathrm{\acute et}}((C\times C)_{\bar k},\mu_{\ell^n})\)，再取逆极限并张量 \(\mathbb Q_\ell\)。各个连接同态与 Galois 作用交换，故所得扭曲上同调中的类由 \(\operatorname{Gal}(\bar k/k)\) 固定。
 
 \begin{proposition}\label{n3:prop:appd-diagonal}
- 设 \(C\) 是亏格为 \(g\) 的光滑射影连通复曲线。对角线与 \(C\times\{P\}\) 的交数为一，自交数为 \(2-2g\)。把对角线看成从第一因子到第二因子的对应，它在 \(H^1(C,\mathbb Q)\) 上诱导恒等算子。
+ 设 \(C\) 是亏格为 \(g\) 的光滑射影连通复曲线，\(P\in C\)。在 \(C\times C\) 中，对角线与 \(C\times\{P\}\) 的交数为一，自交数为 \(2-2g\)。把对角线看成从第一因子到第二因子的对应，它在 \(H^1(C,\mathbb Q)\) 上诱导恒等算子。
 \end{proposition}
 \begin{proof}
  对角线仅在 \((P,P)\) 处与所选纤维相遇，两个切线分别为 \(\{(v,v)\}\) 与 \(\{(v,0)\}\)，故横截相交，交数是一。沿对角线，曲面的切丛为 \(T_C\oplus T_C\)，切向量之差 \((v,w)\mapsto w-v\) 的核正是对角线切丛。因此法丛同构于 \(T_C\)。光滑除子的法丛等于其除子线丛在该除子上的限制，故自交数为 \(\deg T_C=-\deg\Omega^1_C=2-2g\)。

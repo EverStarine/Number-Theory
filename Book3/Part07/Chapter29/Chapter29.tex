@@ -22,7 +22,7 @@
 
 \ProseParagraphBreak
 
-先取各层普通理想类群中阶为 \(p\) 的幂的元素。每层选一个类，要求每个类的范数恰好等于下一低层所选的类。把所有这样的相容族组成一个模，就能同时研究整座塔的类群。Iwasawa\footnote{\OriginalHanName{岩澤健吉}（\OriginalHanName{いわさわ けんきち}，Kenkichi Iwasawa，1917--1998），日本数学家，研究了无穷代数扩张中理想类群的结构与类数的增长。} 的类数公式断言：设 \(h_n\) 是 \(\mathbb Z_p\) 扩张的第 \(n\) 层普通类数，则从充分高的层起，\(v_p(h_n)=\mu p^n+\lambda n+\nu\)，其中三个系数与 \(n\) 无关\cite[第~391~页]{Iwasawa-Infinite-Abelian}。
+先取各层普通理想类群中阶为 \(p\) 的幂的元素。在每层选一个类，要求从第 \(n+1\) 层取范数，恰好得到第 \(n\) 层所选的类。把所有这样的相容族组成一个模，就能同时研究整座塔的类群。Iwasawa\footnote{\OriginalHanName{岩澤健吉}（\OriginalHanName{いわさわ けんきち}，Kenkichi Iwasawa，1917--1998），日本数学家，研究了无穷代数扩张中理想类群的结构与类数的增长。} 的类数公式断言：设 \(h_n\) 是 \(\mathbb Z_p\) 扩张的第 \(n\) 层普通类数，则从充分高的层起，\(v_p(h_n)=\mu p^n+\lambda n+\nu\)，其中三个系数与 \(n\) 无关\cite[第~391~页]{Iwasawa-Infinite-Abelian}。
 % 人物资料：https://id.ndl.go.jp/auth/ndlna/00024036 ；https://www.ms.u-tokyo.ac.jp/library/iwasawa.pdf
 
 \ProseParagraphBreak
@@ -35,7 +35,7 @@
 \input{Part07/Chapter29/Section2904}
 
 \begin{chaptersummary}
-类数增长公式从某一层以后才采用统一的写法。先选第 \(m\) 层，使其以上仍分歧的素位都完全分歧，再比较极限模与各层类群。若 \(Y\) 是范数逆极限 \(X\) 投影到第 \(m\) 层的核，则第 \(n\) 层的核由范数元素 \(\nu_{n,m}\) 乘 \(Y\) 得到。因此 \(X/\nu_{n,m}Y\) 就是第 \(n\) 层的 \(p\) 主类群。计算其阶时，可将 \(Y\) 换成由初等因子组成的直和，再乘上一个最终恒定的有限修正项。由 \(p\) 的幂消去的因子给出 \(\mu p^n\)，由 Weierstrass 多项式消去的因子给出 \(\lambda n\)。\hyperref[n3:ch:30]{下一章}从测度的积分构造同一类幂级数，用它记录不同整数点处的 \(L\) 值。
+要说明类数为何从某一层起按同一个公式增长，先要了解分歧素位在塔中的分解。先选第 \(m\) 层，使其以上仍分歧的素位都完全分歧，再比较极限模与各层类群。若 \(Y\) 是范数逆极限 \(X\) 投影到第 \(m\) 层的核，则当 \(n\ge m\) 时，第 \(n\) 层的核由范数元素 \(\nu_{n,m}\) 乘 \(Y\) 得到。因此 \(X/\nu_{n,m}Y\) 就是第 \(n\) 层的 \(p\) 主类群。计算其阶时，可将 \(Y\) 换成由初等因子组成的直和，再乘上一个最终恒定的有限修正项。由 \(p\) 的幂消去的因子给出 \(\mu p^n\)，由 Weierstrass 多项式消去的因子给出 \(\lambda n\)。\hyperref[n3:ch:30]{下一章}从测度的积分构造同一类幂级数，用它记录不同整数点处的 \(L\) 值。
 \end{chaptersummary}
 
 \BookExercises
@@ -58,7 +58,7 @@
  设 \(\mathcal O\) 为 \(p\) 进数域的整数环，\(a\) 属于其极大理想，取 \(\Lambda=\mathcal O[[T]]\) 及 \(M=\Lambda/(T-a)\)。改取拓扑生成元 \(\gamma^u\)（\(u\in\mathbb Z_p^\times\)），写 \(S=(1+T)^u-1\)。求用 \(S\) 表示的特征理想，并在 \(a\ne0\) 时比较新根与 \(a\) 的赋值。
 \end{exercise}
 \begin{solution}
- 在 \(M\) 上对 \(T\) 求值于 \(a\)，给出 \(M\simeq\mathcal O\)。于是 \(S\) 按乘以 \(b=(1+a)^u-1\) 作用，且 \(b\) 仍属于极大理想。用 \(S-b\) 除任意 \(\mathcal O[[S]]\) 中的幂级数，所得常数余式就是它在 \(b\) 处的值，故求值的核为 \((S-b)\)。这是这个循环模的特征理想。二项展开的首项 \(ua\) 与 \(a\) 赋值相同，所有高次项 \(\binom uj a^j\) 的赋值都更大，因为 \(\binom uj\in\mathbb Z_p\)。所以 \(a\ne0\) 时 \(b\) 与 \(a\) 的赋值相同。两种坐标下均有 \(\mu=0,\ \lambda=1\)。
+ 在 \(M\) 上对 \(T\) 求值于 \(a\)，给出 \(M\simeq\mathcal O\)。于是 \(S\) 按乘以 \(b=(1+a)^u-1\) 作用，且 \(b\) 仍属于极大理想。用 \(S-b\) 除任意 \(\mathcal O[[S]]\) 中的幂级数，所得常数余式就是它在 \(b\) 处的值，故求值的核为 \((S-b)\)。这是这个循环模的特征理想。若 \(a\ne0\)，则二项展开的首项 \(ua\) 与 \(a\) 赋值相同，所有高次项 \(\binom uj a^j\) 的赋值都更大，因为 \(\binom uj\in\mathbb Z_p\)。所以 \(b\) 与 \(a\) 的赋值相同。两种坐标下均有 \(\mu=0,\ \lambda=1\)。
 \end{solution}
 
 \begin{exercise}\label{n3:ex:iwasawa-p-primary-exponents}
@@ -87,16 +87,16 @@
 \end{solution}
 
 \begin{exercise}\label{n3:ex:iwasawa-reindex-growth}
- 设从第 \(n\) 层起已知类数公式成立。怎样从连续三层的指数 \(e_n,e_{n+1},e_{n+2}\) 恢复三个系数？用一组数值 \(p=3,\ e_2=22,\ e_3=61,\ e_4=172\) 验算。另以原塔的第 \(r\) 层为底域，重新从零编号，增长系数如何改变？
+ 设从第 \(n\) 层起已知类数公式成立，记 \(e_j=v_p(h_j)\)。怎样从连续三层的指数 \(e_n,e_{n+1},e_{n+2}\) 恢复三个系数？用一组数值 \(p=3,\ e_2=22,\ e_3=61,\ e_4=172\) 验算。另以原塔的第 \(r\) 层为底域，重新从零编号，增长系数如何改变？
 \end{exercise}
 \begin{solution}
  写 \(e_n=\mu p^n+\lambda n+\nu\)。相邻两项之差为 \(\mu(p-1)p^n+\lambda\)，再取一次差便消去 \(\lambda\)。逐个解得
  \[
-   \mu=\frac{e_{n+2}-2e_{n+1}+e_n}{(p-1)^2p^n},\qquad
-   \lambda=e_{n+1}-e_n-\mu(p-1)p^n,\qquad
+   \mu=\frac{e_{n+2}-2e_{n+1}+e_n}{(p-1)^2p^n},\quad
+   \lambda=e_{n+1}-e_n-\mu(p-1)p^n,\quad
    \nu=e_n-\mu p^n-\lambda n .
  \]
- 题给数值的二次差为 \(72\)，分母为 \(36\)，故 \(\mu=2\)。再用 \(39-2\cdot2\cdot9=3\)，得 \(\lambda=3\)，故 \(\nu=22-18-6=-2\)。对重新编号的塔，第 \(k\) 层指数为 \(e_{r+k}=(p^r\mu)p^k+\lambda k+(\nu+r\lambda)\)，所以新系数依次为 \(p^r\mu,\lambda,\nu+r\lambda\)。
+ 题给数值的二次差为 \(72\)，分母为 \(36\)，故 \(\mu=2\)。再用 \(39-2\cdot2\cdot9=3\)，得 \(\lambda=3\)，故 \(\nu=22-18-6=-2\)。对重新编号的塔，当 \(r+k\ge n\) 时，第 \(k\) 层指数为 \(e_{r+k}=(p^r\mu)p^k+\lambda k+(\nu+r\lambda)\)，所以新系数依次为 \(p^r\mu,\lambda,\nu+r\lambda\)。
 \end{solution}
 
 \begin{exercise}\label{n3:ex:iwasawa-two-variable-null}

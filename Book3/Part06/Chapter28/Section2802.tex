@@ -4,7 +4,7 @@
 \section{Hida 的普通理论}
 \label{n3:sec:2802}
 
-层十一的权二新形式可以用五进单位根作 \(U_5\) 本征值。升到层五十五后，怎样在整个尖点形式空间中取出像它一样的普通形式？若一个本征值有正赋值，反复作用 \(U_5\) 会使相应向量趋于零；对于单位本征值，则可选取适当的幂，使算子趋于恒等。我们先用这种幂构造普通投影，再用 Hida 的控制定理比较不同权的普通部分。\footnote{\OriginalHanName{肥田晴三}（\OriginalHanName{ひだ はるぞう}，Haruzo Hida，1952 年生），日本数学家，构造了普通尖点本征形式的 \(p\) 进家族，并证明了普通 Hecke 代数的控制定理。}
+将层十一的权二新形式升到层五十五，可以选取一个线性组合，使它的 \(U_5\) 本征值是五进单位。怎样从整个尖点形式空间中取出普通部分？若一个本征值有正赋值，反复作用 \(U_5\) 会使相应向量趋于零；对于单位本征值，则可选取适当的幂，使算子趋于恒等。我们先用这种幂构造普通投影，再用 Hida 的控制定理比较不同权的普通部分。\footnote{\OriginalHanName{肥田晴三}（\OriginalHanName{ひだ はるぞう}，Haruzo Hida，1952 年生），日本数学家，构造了普通尖点本征形式的 \(p\) 进家族，并证明了普通 Hecke 代数的控制定理。}
 % 人物资料：https://mathsoc.jp/activity/awards/haruakilist/index.html；https://www.ams.org/journals/notices/201904/rnoti-p594.pdf。
 以下取 \(p\ge5\)，固定与 \(p\) 互素的层数 \(N\ge5\)，并取 \(v_p(p)=1\)。
 
@@ -16,13 +16,13 @@
  U_p\left(\sum_{n\ge1}a_nq^n\right)=\sum_{n\ge1}a_{pn}q^n .
 \]
 \symidx{\(U_p\)：在 \(q\) 展开中抽取下标为 \(p\) 的倍数的系数的算子}
-若 \(U_pf=\alpha f\) 且 \(\alpha\ne0\)，称 \(v_p(\alpha)\) 为这个本征形式的\term[xielv]{斜率}[slope]。斜率为零时，称 \(f\) 是\term[putongbenzhengxingshi]{普通本征形式}[ordinary eigenform]。对首项系数为一的形式，只需看 \(q\) 的一次项便知 \(\alpha=a_p\)。
+若 \(f\ne0\)、\(U_pf=\alpha f\) 且 \(\alpha\ne0\)，称 \(v_p(\alpha)\) 为这个本征形式的\term[xielv]{斜率}[slope]。斜率为零时，称 \(f\) 是\term[putongbenzhengxingshi]{普通本征形式}[ordinary eigenform]。当 \(a_1(f)=1\) 时，只需看 \(q\) 的一次项便知 \(\alpha=a_p\)。
 
 \ProseParagraphBreak
 
-若 \(p\) 不整除原来的层数，形式 \(f\) 在 \(p\) 处先给出的是 \(T_p\) 的本征值。设 \(f\) 的权为 \(k\ge2\)，特征为 \(\chi\)，且 \(T_pf=a_pf\)。把 \(f\) 和 \(V_pf=f(q^p)\) 都看作层 \(Np\) 的形式。按第二卷式~(25.3)，先在原层用 \(T_p\) 比较系数，再用升层后 \(U_p\) 抽取系数的公式，得到
+若原来的层数 \(N\) 与 \(p\) 互素，要从 \(T_p\) 的本征形式构造 \(U_p\) 的本征形式，可以先升层。设 \(f\) 是层 \(N\)、权 \(k\ge2\)、特征 \(\chi\) 的尖点形式，且 \(a_1(f)=1\)、\(T_pf=a_pf\)。把 \(f\) 和 \(V_pf=f(q^p)\) 都看作层 \(Np\) 的形式。按第二卷式~(25.3)，先在原层用 \(T_p\) 比较系数，再用升层后 \(U_p\) 抽取系数的公式，得到
 \[
- U_pf=a_pf-\chi(p)p^{k-1}V_pf,\qquad U_pV_pf=f .
+ U_pf=a_pf-\chi(p)p^{k-1}V_pf,\quad U_pV_pf=f .
 \]
 若 \(\alpha,\beta\) 是 \(X^2-a_pX+\chi(p)p^{k-1}\) 的两个根，则
 \[
@@ -36,7 +36,7 @@
  \[
                   q-2q^2-q^3+2q^4+q^5
  \]
- 起首，故 \(a_5=1\)。方程 \(X^2-X+5=0\) 的单位根可写成 \(\alpha=1+5u\)。代入并除以五得 \(1+u+5u^2=0\)，所以 \(\alpha\equiv21\bmod25\)，另一根 \(\beta=1-\alpha\equiv5\bmod25\)。在层五十五，普通稳定化为 \(f(q)-\beta f(q^5)\)。由于 \(f(q^5)\) 的首项是 \(q^5\)，稳定化后五次项的系数是 \(a_5-\beta=1-\beta=\alpha\)。
+ 起首，故 \(a_5=1\)。将方程 \(X^2-X+5=0\) 中为五进单位的那个根写成 \(\alpha=1+5u\)。代入并除以五得 \(1+u+5u^2=0\)，所以 \(\alpha\equiv21\bmod25\)，另一根 \(\beta=1-\alpha\equiv5\bmod25\)。在层五十五，普通稳定化为 \(f(q)-\beta f(q^5)\)。由于 \(f(q^5)\) 的首项是 \(q^5\)，稳定化后五次项的系数是 \(a_5-\beta=1-\beta=\alpha\)。
 \end{example}
 
 \subsection{普通投影}
@@ -62,7 +62,7 @@
 \subsection{普通 Hecke 代数}
 \label{n3:subsec:2802:03}
 
-在一个固定的经典空间中，普通投影和所有 Hecke 算子可交换。把算子 \(T_n\) 限制到普通部分，它们生成的交换整代数就是该空间的\term[putongHeckedaishu]{普通 Hecke 代数}[ordinary Hecke algebra]。这里用全部 \(n\ge1\)；若素数 \(\ell\) 整除层数，\(T_\ell\) 指 \(U_\ell\)。这能保留普通稳定化所选择的单位根。
+在一个固定的经典空间中，普通投影和所有 Hecke 算子可交换。把算子 \(T_n\) 限制到普通部分，它们生成的交换整代数就是该空间的\term[putongHeckedaishu]{普通 Hecke 代数}[ordinary Hecke algebra]。这里用全部 \(n\ge1\)；若素数 \(\ell\) 整除层数，\(T_\ell\) 指 \(U_\ell\)。特别地，\(U_p\) 的本征值就记录了普通稳定化所选的根。
 
 \ProseParagraphBreak
 
@@ -76,7 +76,7 @@
 
 要让权变化，先固定两项有限数据。取模 \(N\) 的特征 \(\chi\)，记 \(\omega\) 为 Teichmüller 特征，选取 \(j\bmod(p-1)\) 使 \(\chi(-1)(-1)^j=1\)。权空间上取有限分量为 \(\omega^j\) 的圆盘。在整数权 \(k\) 处，令 \(\varepsilon\) 为 \(\Gamma=1+p\mathbb Z_p\) 上的有限阶特征，并将它按平凡作用扩张到 \(\mu_{p-1}\)。定义
 \[
-             \eta_k=\omega^{j-k}\varepsilon,\qquad
+             \eta_k=\omega^{j-k}\varepsilon,\quad
              \kappa(x)=x^k\eta_k(x)\quad(x\in\mathbb Z_p^\times).
 \]
 如此 \(\kappa|_{\mu_{p-1}}=\omega^j\)，而相应经典形式的 Dirichlet 特征是 \(\chi\eta_k\)。特别地，\((\chi\eta_k)(-1)=(-1)^k\)，与经典权的奇偶性相符。采用\hyperref[n3:sec:2801]{上一节}的 \(\gamma=1+p\) 和 \(T=\kappa(\gamma)-1\)，这一权给 \(T\) 指定的值是 \(t_{k,\varepsilon}=\gamma^k\varepsilon(\gamma)-1\)。若改用以权二为原点的坐标 \(S=\gamma^{-2}(1+T)-1\)，则在同一点有 \(1+S=\gamma^{k-2}\varepsilon(\gamma)\)。这正是另一种常见写法中出现 \(k-2\) 的缘由。以下取含有 \(\chi\) 各值的整数环 \(\mathcal O\)，记 \(\Lambda=\mathcal O[[T]]\)。
@@ -89,7 +89,9 @@
 \label{n3:subsec:2802:04}
 
 \begin{theorem}[Hida 控制定理]\label{n3:thm:hida-ordinary-control}
- 在上述假设下，\(\mathbb T^{\mathrm{ord}}\) 是有限自由 \(\Lambda\)-模。设 \(k\ge2\)，\(\varepsilon\) 的阶为 \(p^r\)，取 \(\mathbb Q_p\) 的有限扩张，使其整数环 \(\mathcal O'\) 包含 \(\mathcal O\) 和 \(\varepsilon\) 的各值。置 \(t=t_{k,\varepsilon}\)，记 \(H^{\mathrm{ord}}_k(Np^{r+1},\chi\eta_k;\mathcal O')\) 为相应的经典普通 Hecke 代数。则有环同构
+ 设 \(p\ge5\) 为素数，\(N\ge5\) 与 \(p\) 互素，\(\chi\) 为模 \(N\) 的特征，\(\omega\) 为 Teichmüller 特征。取 \(j\bmod(p-1)\) 使 \(\chi(-1)(-1)^j=1\)，并取 \(\mathbb Q_p\) 的有限扩张，使其整数环 \(\mathcal O\) 含有 \(\chi\) 的各值。则驯层特征为 \(\chi\)、权分量为 \(\omega^j\) 的普通尖点 Hecke 代数 \(\mathbb T^{\mathrm{ord}}\) 是有限自由 \(\Lambda=\mathcal O[[T]]\)-模，其中 \(T=\kappa(1+p)-1\)。
+
+ 设 \(k\ge2\) 为整数，\(\varepsilon\) 为 \(\mathbb Z_p^\times\) 上阶为 \(p^r\) 的连续特征。置 \(\eta_k=\omega^{j-k}\varepsilon\)、\(t=(1+p)^k\varepsilon(1+p)-1\)。取含有 \(\mathcal O\) 和 \(\varepsilon\) 各值的有限扩张整数环 \(\mathcal O'\)，记 \(H^{\mathrm{ord}}_k(Np^{r+1},\chi\eta_k;\mathcal O')\) 为相应的经典普通 Hecke 代数。则有环同构
  \[
      \mathbb T^{\mathrm{ord}}\otimes_{\Lambda,\, T\mapsto t}\mathcal O'
        \ \simeq\ H^{\mathrm{ord}}_k(Np^{r+1},\chi\eta_k;\mathcal O'),
@@ -119,4 +121,4 @@
 
 \ProseParagraphBreak
 
-\cref{n3:exm:ordinary-stabilization-eleven}的形式就在 \(p=5,\ N=11,\ j=2,\ \chi=1\) 的分量上。在 \(k=2,\ \varepsilon=1\) 处，它是层五十五的普通本征形式，其原始层为十一。若仍取 \(\varepsilon=1\)，权取 \(k=6\)，则 \(\eta_6=\omega^{2-6}=1\)，同一分支在该权也有层五十五、平凡特征的经典普通本征形式。两点的系数同由 \(\mathbb I\) 中的元素专门化而来。控制定理指定的是容纳这些形式的层；要判定每个形式的原始层，仍须辨认其新旧分解。至于权一，或者圆盘上不能写成上述算术权的点，有限代数仍可在该点取值，上述 \(k\ge2\) 的控制定理却没有断言所得展开为经典形式。
+\cref{n3:exm:ordinary-stabilization-eleven}的形式就在 \(p=5,\ N=11,\ j=2,\ \chi=1\) 的分量上。在 \(k=2,\ \varepsilon=1\) 处，它是层五十五的普通本征形式，其原始层为十一。若仍取 \(\varepsilon=1\)，权取 \(k=6\)，则 \(\eta_6=\omega^{2-6}=1\)，同一分支在该权也有层五十五、平凡特征的经典普通本征形式。两点的第 \(n\) 个系数同由 \(\mathbb I\) 中的 \(T_n\bmod\mathfrak a\) 专门化而来。这就回答了章首的问题。系数是分支上的解析函数，未必能在整个权圆盘上写成权坐标的单值解析函数，见\cref{n3:ex:ramified-weight-family}。控制定理指定的是容纳这些形式的层；要判定每个形式的原始层，仍须辨认其新旧分解。至于权一，或者圆盘上不能写成上述算术权的点，有限代数仍可在该点取值，上述 \(k\ge2\) 的控制定理却没有断言所得展开为经典形式。

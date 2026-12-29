@@ -34,7 +34,7 @@
 \input{Part07/Chapter31/Section3105}
 
 \begin{chaptersummary}
-对好普通椭圆曲线，若底域没有有理 \(p\) 阶点，放宽坏素数处的条件后，有限层 Selmer 群单射到塔顶的不变量，余核嵌入约化曲线的 \(p\) 幂阶点群。取紧对偶，将不变量变为余不变量，便能在幂级数环上研究这些群。主猜想比较 Selmer 对偶的特征理想和插值幂级数生成的理想，两边要采用相同的有限特征和群作用约定。Kolyvagin 系统的非零首项给出对偶 Selmer 群的长度上界。在所述秩一情形，等号成立恰好要求系统本原。\hyperref[n3:ch:32]{下一章}将从 Heegner 点构造上同调类，利用中心导数来判断点是否有无穷阶。
+在有理数域的分圆 \(\mathbb Z_p\) 扩张中，设 \(p\) 是奇素数，椭圆曲线 \(E/\mathbb Q\) 在 \(p\) 处有好普通约化。若 \(E(\mathbb Q)[p]=0\)，放宽坏素数处的条件后，有限层 Selmer 群单射到塔顶的不变量，余核嵌入约化曲线的 \(p\) 幂阶点群。取紧对偶，将不变量变为余不变量，便能在幂级数环上研究这些群。主猜想比较 Selmer 对偶的特征理想和插值幂级数生成的理想，两边要采用相同的有限特征和群作用约定。Kolyvagin 系统的非零首项给出对偶 Selmer 群的长度上界。在所述秩一情形，等号成立恰好要求系统本原。\hyperref[n3:ch:32]{下一章}将从 Heegner 点构造上同调类，利用中心导数来判断点是否有无穷阶。
 \end{chaptersummary}
 
 \BookExercises
@@ -49,7 +49,7 @@
 \end{solution}
 
 \begin{exercise}\label{n3:ex:selmer-relax-index}
- 设 \(L\subset L'\) 只在一个位置不同，\(\#(L'_v/L_v)=p^2\)。若对偶 Selmer 群从 \(S^*_{L^\perp}\) 缩到 \(S^*_{(L')^\perp}\) 时其阶除以 \(p\)，求原 Selmer 群扩大的指数。若要实现全部局部增量，对偶群须满足什么条件？
+ 设 \(L\subset L'\) 只在一个位置不同，\(\#(L'_v/L_v)=p^2\)。若 \(S^*_{(L')^\perp}\) 在对偶 Selmer 群 \(S^*_{L^\perp}\) 中的指数为 \(p\)，求原 Selmer 群扩大的指数。若要实现全部局部增量，对偶群须满足什么条件？
 \end{exercise}
 \begin{solution}
  在\cref{n3:prop:selmer-change-local}的正合列中，从 \(L'_v/L_v\) 映到 \((S^*_{L^\perp})^\vee\) 的像，等于限制到较小对偶 Selmer 群时的核。按题设这个核有 \(p\) 个元素，故前一映射的核有 \(p^2/p=p\) 个元素。正合性把这个核与 \(S_{L'}/S_L\) 等同，所求指数为 \(p\)。一般地，全部局部增量都能实现，等价于上述像为零，即两个对偶 Selmer 群相等。
@@ -95,7 +95,7 @@
 \end{solution}
 
 \begin{exercise}\label{n3:ex:selmer-ks-change-generator}
- 设 \(G\) 为阶 \(m\) 的循环群，生成元为 \(\sigma\)。记 \(D_\sigma=\sum_{i=1}^{m-1}i\sigma^i\)，取与 \(m\) 互素的正整数 \(u\)。证明在 \((\mathbb Z/m\mathbb Z)[G]\) 中有 \(D_{\sigma^u}=u^{-1}D_\sigma\)。说明为什么换生成元不改变派生类是否为零。
+ 设 \(G\) 为阶 \(m>1\) 的循环群，生成元为 \(\sigma\)。记 \(D_\sigma=\sum_{i=1}^{m-1}i\sigma^i\)，取与 \(m\) 互素的正整数 \(u\)。证明在 \((\mathbb Z/m\mathbb Z)[G]\) 中有 \(D_{\sigma^u}=u^{-1}D_\sigma\)。设上同调的系数模被 \(m\) 消去，且所得不变类能唯一下降。说明为什么换生成元不改变派生类是否为零。
 \end{exercise}
 \begin{solution}
  对固定的 \(1\le j<m\)，幂 \(\sigma^j\) 在 \(D_{\sigma^u}\) 中的系数是唯一满足 \(ui\equiv j\bmod m\) 的 \(1\le i<m\)，故该系数模 \(m\) 等于 \(u^{-1}j\)。两个和中单位元的系数都是零，逐项比较即得等式。对被 \(m\) 消去的系数模，同一个类经两个算子得到的像相差单位 \(u^{-1}\)。若这些不变类能唯一下降，则底层两类也相差同一单位，因而同时为零或同时非零。
