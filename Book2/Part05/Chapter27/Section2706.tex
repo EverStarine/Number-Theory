@@ -1,0 +1,254 @@
+% !TeX root = ../../Book2.tex
+% 纲要位置：数论计划纲要.md，第 2401 至 2406 行。
+
+\OptionalSection{粒子占据数与分拆统计}{n2:sec:2706}
+
+整数 \(4\) 有五个分拆，其中只有 \(4\) 和 \(3+1\) 的部件互异。设 \(\epsilon>0\)，每个正能级 \(j\epsilon\) 恰对应一个单粒子基向量，其中 \(j=1,2,\ldots\)。若粒子数不限，总能量按粒子相加，分拆 \(2+1+1\) 就可以表示有一个粒子处在第二个状态，两个处在第一个状态。保持总能量 \(4\epsilon\) 不变，只改变是否容许重复占据的规定，状态数就从五变成二。本节先把这种对应写成概率模型，再用分拆乘积研究它的高温和高能量行为。
+
+\subsection{占据数与巨正则系综}
+\label{n2:subsec:2706:01}
+
+先用有限个单粒子能量本征基向量计数。具体说，在一个 \(M\) 维复内积空间中选定一组标准正交基 \(e_1,\ldots,e_M\) 和一个自伴算子 \(H\)，使 \(He_j=E_j e_j\)。称 \(H\) 为单粒子能量算子。不同基向量可以有同一能量。我们用非负整数 \(n_j\) 记录有多少个粒子处在 \(e_j\) 所代表的态，称为该态的\term[zhanjushu]{占据数}[occupation number]。粒子没有另加编号。假定没有相互作用，取总粒子数与总能量为
+\[
+ N(\mathbf n)=\sum_{j=1}^M n_j,\qquad
+ E(\mathbf n)=\sum_{j=1}^M E_j n_j .
+\]
+
+\ProseParagraphBreak
+
+下面考虑两种计数规则。对\term[bosezi]{玻色子}[boson]，每个 \(n_j\) 可以取任意非负整数。对\term[feimizi]{费米子}[fermion]，每个 \(n_j\) 只能取零或一。这两种规定可以从多粒子空间的基看出来。固定 \(N\) 时，分别以对称幂和外幂作为全同粒子的状态空间。在对称幂中交换两个因子不改变乘积，在外幂中交换两个因子则改变符号。对称幂的一组基为单项式 \(e_1^{n_1}\cdots e_M^{n_M}\)，总次数为 \(N\)。外幂的一组基为
+\[
+ e_{j_1}\wedge\cdots\wedge e_{j_N},\qquad
+ 1\le j_1<\cdots<j_N\le M .
+\]
+重复的因子使外积为零。于是两个费米子可以具有相同的能量，例如 \(E_1=E_2\) 时取 \(e_1\wedge e_2\)，却不能同时占据同一个单粒子态。这里选取哪一种幂是模型的物理输入，分拆的计数从选定这项输入以后开始。以下计数的都是占据数基向量，任意线性组合不另计为一个新的基向量。当 \(N=0\) 时两种零次幂都是 \(\mathbb C\)，全部占据数为零的真空态给下面的和贡献常数项一。若 \(N>M\)，费米情形没有允许的占据数组。
+
+\begin{definition}\label{n2:def:2706:grand}
+ 设系统可与外界交换能量和粒子，绝对温度 \(T>0\)，记 \(\beta=1/(k_{\mathrm B}T)\)，其中 \(k_{\mathrm B}\) 为 Boltzmann 常数\footnote{玻尔兹曼（Ludwig Eduard Boltzmann，1844--1906），奥地利物理学家，研究气体动理论和统计力学。}。取一个具有能量量纲的实参数 \(\mu\)，称为\term[huaxueshi]{化学势}[chemical potential]。在所选的占据数组上规定
+ \begin{equation}\label{n2:eq:2706:grand}
+  \Pr(\mathbf n)=\frac{e^{-\beta(E(\mathbf n)-\mu N(\mathbf n))}}{\Xi},
+  \qquad
+  \Xi=\sum_{\mathbf n}e^{-\beta(E(\mathbf n)-\mu N(\mathbf n))}.
+ \end{equation}
+ 若右端的和有限，称这个平衡概率模型为\term[juzhengzexizong]{巨正则系综}[grand canonical ensemble]，称 \(\Xi\) 为\term[jupeifenhanshu]{巨配分函数}[grand partition function]。
+\end{definition}
+
+若只增加一个处在第 \(j\) 个态的粒子，而且新旧两个占据数组都允许，概率之比为
+\[
+ y_j=e^{-\beta(E_j-\mu)}=z e^{-\beta E_j},\qquad z=e^{\beta\mu}.
+\]
+因此 \(\mu\) 控制不同粒子数之间的相对权重。若把粒子数固定在一个允许值 \(N\)，所有权重都含相同的因子 \(z^N\)，在条件概率中会约去。反过来，在展开 \(\Xi\) 时暂时保留 \(z\)，就能从 \(z^N\) 的系数单独取出恰有 \(N\) 个粒子时的配分函数。这同给分拆的每一个部件附加一个因子 \(z\) 完全一致。
+
+\subsection{两种量子统计的平均占据数}
+\label{n2:subsec:2706:02}
+
+只用有限个单粒子能量本征基向量计数，是否就能保证式~\eqref{n2:eq:2706:grand}中的和有限？若只有一个能量为 \(E_1\) 的态，玻色子的权重之和是 \(1+y_1+y_1^2+\cdots\)。当 \(\mu=E_1\) 时，其中每项都是一。费米子在同一情形下只有空和满两种可能，权重之和等于二。
+
+\begin{proposition}\label{n2:prop:2706:occupancy}
+ 设 \(M\ge1\)。玻色模型的巨配分函数有限当且仅当 \(\mu<\min_j E_j\)，费米模型则对一切实数 \(\mu\) 都有限。在各自的收敛范围内，各态占据数相互独立，且有
+ \begin{equation}\label{n2:eq:2706:occupancy}
+  \begin{aligned}
+   \Xi_{\mathrm B}&=\prod_{j=1}^M(1-y_j)^{-1},&
+   \mathbb E_{\mathrm B}n_j&=\frac{1}{e^{\beta(E_j-\mu)}-1},\\
+   \Xi_{\mathrm F}&=\prod_{j=1}^M(1+y_j),&
+   \mathbb E_{\mathrm F}n_j&=\frac{1}{e^{\beta(E_j-\mu)}+1}.
+  \end{aligned}
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 因能量与粒子数都可相加，每一组占据数的权重为 \(\prod_j y_j^{n_j}\)。先使各 \(n_j\) 独立地在有限范围内求和，分配律给出各个和的乘积。玻色情形再令每个上界趋向无穷，所有项非负，故可以逐次取极限。若某个 \(y_j\ge1\)，只看其他态全空的项就已发散。若全部 \(y_j<1\)，各等比级数的和就是第一行中的因子。费米情形每个因子只有两项。
+
+ 除以对应的巨配分函数，联合概率成为下列各占据数的边缘概率的乘积
+ \[
+  \Pr_{\mathrm B}(n_j=l)=(1-y_j)y_j^l\quad(l\ge0),\qquad
+  \Pr_{\mathrm F}(n_j=l)=\frac{y_j^l}{1+y_j}\quad(l=0,1).
+ \]
+ 这就证明了独立性。对 \(|y|<1\) 的等比级数求导再乘以 \(y\)，得 \(\sum_{l\ge0}l y^l=y/(1-y)^2\)。因此两种平均占据数依次是 \(y_j/(1-y_j)\) 与 \(y_j/(1+y_j)\)。将分子分母同时除以 \(y_j\) 即得公式。
+\end{proof}
+
+这两个平均占据数公式分别称为\term[BoseEinsteinfenbu]{Bose--Einstein 分布}[Bose--Einstein distribution]\footnote{玻色（Satyendra Nath Bose，1894--1974），印度物理学家，研究光量子的统计。爱因斯坦（Albert Einstein，1879--1955），理论物理学家，将这一计数方法用于理想气体。}与\term[FermiDiracfenbu]{Fermi--Dirac 分布}[Fermi--Dirac distribution]\footnote{费米（Enrico Fermi，1901--1954），意大利物理学家，研究粒子统计和核物理。狄拉克（Paul Adrien Maurice Dirac，1902--1984），英国物理学家，研究量子力学与粒子统计。}。例如 \(y_j=1/2\) 时，两个平均数分别是一与 \(1/3\)。前一个等于一，却仍有一半的概率这个态是空的。后一个恰是该态被占据的概率，因为允许的非零取值只有一。
+
+\ProseParagraphBreak
+
+这里独立的是巨正则系综中的占据数。若已知粒子总数，再看条件分布，占据数一般不再独立。以两个等能的态和一个粒子为例，无论采用哪一种统计，\((1,0),(0,1)\) 的条件概率都为 \(1/2\)。每个态都有一半的机会被占据，两者同时被占据的条件概率却为零。
+
+\subsection{等距能级上的分拆恒等式}
+\label{n2:subsec:2706:03}
+
+现在回到节首的能谱。每个能级 \(j\epsilon\) 恰有一个单粒子基向量，\(j=1,2,\ldots\)。在占据数组 \(\mathbf n=(n_1,n_2,\ldots)\) 中，只考虑有限多个分量非零的数组。写 \(q=e^{-\beta\epsilon}\)，则
+\[
+ e^{-\beta(E-\mu N)}=z^Nq^l,\qquad
+ N=\sum_{j\ge1}n_j,\qquad l=\sum_{j\ge1}j n_j .
+\]
+把 \(z,q\) 暂作形式变量。给定 \(l\)，大于 \(l\) 的部件不可能出现，因而截取前 \(M\) 个能级的乘积后，只要 \(M\ge l\)，\(q^l\) 的系数就不再改变。
+
+\begin{proposition}\label{n2:prop:2706:counting}
+ 令 \(p_N(l)\) 为 \(l\) 恰有 \(N\) 个部件的分拆数，\(b_N(l)\) 为其中部件互异的分拆数。规定空分拆计入 \(p_0(0),b_0(0)\)。有
+ \begin{equation}\label{n2:eq:2706:products}
+  \begin{aligned}
+   \Xi_{\mathrm B}(z,q)&=\prod_{j\ge1}(1-zq^j)^{-1}
+   =\sum_{l,N\ge0}p_N(l)z^Nq^l,\\
+   \Xi_{\mathrm F}(z,q)&=\prod_{j\ge1}(1+zq^j)
+   =\sum_{l,N\ge0}b_N(l)z^Nq^l .
+  \end{aligned}
+ \end{equation}
+ 对 \(0<q<1\) 和 \(z>0\)，费米乘积总收敛，玻色乘积作为概率的归一化因子有限当且仅当 \(zq<1\)。
+\end{proposition}
+\begin{proof}
+ 将 \(j\) 写 \(n_j\) 次，由大到小排列，就得到 \(l\) 的一个分拆。反过来，读出各部件的重数就恢复了占据数组。要求 \(n_j\le1\) 恰好要求部件互异。把有限乘积的计算用于每个系数即得两式。
+
+ 对实参数，在费米情形和 \(zq<1\) 的玻色情形，截断乘积按允许的数组逐步扩大求和范围，每个有限支集的数组最终都会出现。由 \(\log(1+u)\le u\) 对 \(u\ge0\) 成立，费米乘积的对数至多为 \(\sum_{j\ge1}zq^j=zq/(1-q)\)。若 \(zq<1\)，则
+ \[
+  0\le-\log(1-zq^j)\le\frac{zq^j}{1-zq}.
+ \]
+ 右侧也可求和。若 \(zq\ge1\)，只在第一个能级放入粒子就已使权重之和发散。
+\end{proof}
+
+取 \(\mu=0\)，便有 \(z=1\)。令 \(b(l)=\sum_N b_N(l)\)，由式~\eqref{n2:eq:2701:part-product} 和 \(1+x=(1-x^2)/(1-x)\)，得到
+\begin{equation}\label{n2:eq:2706:ratio}
+ \Xi_{\mathrm B}(1,q)=P(q),\qquad
+ \Xi_{\mathrm F}(1,q)=\frac{P(q)}{P(q^2)}
+ =\prod_{\substack{j\ge1\\j\text{ 为奇数}}}(1-q^j)^{-1}.
+\end{equation}
+因此所有能级均可用、每态至多占据一次的模型，同只许使用奇数能级、每态可重复占据的模型，在总能量 \(l\epsilon\) 处有相同的状态数。这就是\subsecref{n2:subsec:2701:03}的恒等式在这里的含义。
+
+\ProseParagraphBreak
+
+这个结论为什么要先取 \(z=1\)？在 \(l=4\) 时，互异部件分拆是 \(4,3+1\)，对应的粒子数多项式为 \(z+z^2\)。奇部件分拆是 \(3+1,1+1+1+1\)，对应 \(z^2+z^4\)。两个多项式在 \(z=1\) 时相等，系数却不同。即使使用全部能级，固定粒子数也会显示出一项能量差。若 \(j_1<\cdots<j_N\) 是正整数，则
+\[
+ j_1,\quad j_2-1,\quad\ldots,\quad j_N-(N-1)
+\]
+是非降的正整数列，反过来逐个加回所减的整数即可。故
+\begin{equation}\label{n2:eq:2706:staircase}
+ b_N(l)=p_N\left(l-\frac{N(N-1)}2\right),
+\end{equation}
+约定 \(m<0\) 时 \(p_N(m)=0\)。把这个等式对 \(l\) 求生成函数，得到
+\[
+ [z^N]\Xi_{\mathrm F}(z,q)
+ =q^{N(N-1)/2}[z^N]\Xi_{\mathrm B}(z,q).
+\]
+因而相同粒子数下，两种能谱相差一个固定的平移量 \(\epsilon N(N-1)/2\)。当 \(N\ge2\) 时费米模型的最低能量较高，\(N=0,1\) 时差为零。
+
+\subsection{模反演与平均能量}
+\label{n2:subsec:2706:04}
+
+固定 \(\mu=0\)，记 \(t=\beta\epsilon>0\)，因而 \(q=e^{-t}\)。把两种模型的巨配分函数分别记为
+\[
+ Z_{\mathrm B}(t)=P(e^{-t}),\qquad
+ Z_{\mathrm F}(t)=P(e^{-t})/P(e^{-2t}).
+\]
+设 \(D=E/\epsilon\) 是以 \(\epsilon\) 为单位的总能量。以下用 \(Z\) 代表两个函数之一，用相应的概率分布求期望。若 \(c(l)\) 为 \(p(l)\) 或 \(b(l)\)，则
+\[
+ \Pr_t(D=l)=\frac{c(l)e^{-tl}}{Z(t)},\qquad
+ \mathbb E_t D=-(\log Z(t))',\qquad
+ \operatorname{Var}_t(D)=(\log Z(t))'' .
+\]
+这里方差是 \(D\) 与其期望之差的平方的期望，因此 \(\operatorname{Var}_t(E)=\epsilon^2\operatorname{Var}_t(D)\)。事实上，\(Z(t)=\sum_l c(l)e^{-tl}\)，在 \(t\ge t_0>0\) 上逐项求两次导数都可用常数倍的 \(\sum_l c(l)e^{-t_0l/2}\) 控制。第一次求导使每项乘上 \(-l\)，第二次使原项乘上 \(l^2\)。再用 \((\log Z)''=Z''/Z-(Z'/Z)^2\) 就得到上式。
+
+\ProseParagraphBreak
+
+高温对应 \(t\downarrow0\)。由\subsecref{n2:subsec:2705:01}中的 Dedekind \(\eta\) 函数，取 \(\tau=it/(2\pi)\)，则
+\[
+ Z_{\mathrm B}(t)=\frac{e^{-t/24}}{\eta(\tau)},\qquad
+ Z_{\mathrm F}(t)=e^{t/24}\frac{\eta(2\tau)}{\eta(\tau)} .
+\]
+两式中指数的符号不同。这是因为在取商时，分母 \(P(e^{-2t})\) 已含有 \(e^{-2t/24}\)。以下记 \(A=\pi^2/6\)，令 \(R(t)=\log P(e^{-4\pi^2/t})\)。由式~\eqref{n2:eq:2705:inversion}，
+\begin{equation}\label{n2:eq:2706:grand-log}
+ \begin{aligned}
+  \log Z_{\mathrm B}(t)
+   &=\frac At+\frac12\log\frac{t}{2\pi}-\frac{t}{24}+R(t),\\
+  \log Z_{\mathrm F}(t)
+   &=\frac{A}{2t}-\frac12\log2+\frac{t}{24}+R(t)-R(2t).
+ \end{aligned}
+\end{equation}
+在第二行相减时，第一行中的 \(\log t\) 项完全抵消。
+
+\begin{proposition}\label{n2:prop:2706:thermal}
+ 当 \(t\downarrow0\) 时，两种模型中的平均能量满足
+ \[
+  \begin{aligned}
+   \mathbb E_{\mathrm B}E/\epsilon
+    &=\frac A{t^2}-\frac1{2t}+\frac1{24}
+      +O(t^{-2}e^{-4\pi^2/t}),\\
+   \mathbb E_{\mathrm F}E/\epsilon
+    &=\frac A{2t^2}-\frac1{24}
+      +O(t^{-2}e^{-2\pi^2/t}).
+  \end{aligned}
+ \]
+ 若分别令 \(a=A,A/2\)，则两种模型中都有
+ \(\operatorname{Var}_t(D)\sim 2a/t^3\)。
+\end{proposition}
+\begin{proof}
+ 由 \(P(0)=1\)，在零的邻域内有全纯的 \(h(w)=\log P(w)\)，取 \(h(0)=0\)。其前两阶导数在一个较小的闭圆盘上有界。令 \(w=e^{-4\pi^2/t}\)，则
+ \[
+  w'=\frac{4\pi^2}{t^2}w,\qquad
+  w''=\left(\frac{16\pi^4}{t^4}-\frac{8\pi^2}{t^3}\right)w .
+ \]
+ 因而由 \(R(t)=h(w)\) 得
+ \(R'(t)=O(t^{-2}e^{-4\pi^2/t})\) 和 \(R''(t)=O(t^{-4}e^{-4\pi^2/t})\)。换成 \(R(2t)\) 时，指数中的常数由 \(4\pi^2\) 变为 \(2\pi^2\)。现在对式~\eqref{n2:eq:2706:grand-log}求导并取负号，即得两个平均值。再对原式求两次导数，首项为 \(2a/t^3\)，其余各项都为 \(o(t^{-3})\)。
+\end{proof}
+
+在相同的高温下，费米模型与玻色模型的平均能量之比趋于 \(1/2\)。还可比较能量的标准差与平均值。二者的比值为
+\[
+ \frac{\sqrt{\operatorname{Var}_t(D)}}{\mathbb E_t D}
+ \sim\sqrt{\frac{2t}{a}} .
+\]
+于是能量本身的波动虽然增大，相对于平均值的波动却变小了。下一小节将用这个估计，反过来从配分函数研究指定能量处的状态数。
+
+\subsection{从能量集中到高能级的状态数}
+\label{n2:subsec:2706:05}
+
+现在把能量固定为 \(n\epsilon\)，允许粒子数变化。一个给定能级的状态数 \(c(n)\) 是生成函数的单个系数，而高温展开估计的是所有系数的加权和。要从和里找出指定的系数，可以先调节温度，使大部分概率集中在 \(n\) 的左邻，再利用相邻能级之间的计数关系。
+
+\begin{theorem}\label{n2:thm:2706:state-count}
+ 当 \(n\to\infty\) 时，玻色模型和费米模型在能级 \(n\epsilon\) 处的状态数分别满足
+ \[
+  \log p(n)\sim\pi\sqrt{\frac{2n}{3}},\qquad
+  \log b(n)\sim\pi\sqrt{\frac n3}.
+ \]
+\end{theorem}
+\begin{proof}
+ 同时处理两种情况。沿用上一小节的记号，\(c=p\) 时 \(a=\pi^2/6\)，\(c=b\) 时 \(a=\pi^2/12\)。由式~\eqref{n2:eq:2706:grand-log} 和\cref{n2:prop:2706:thermal}，
+ \[
+  \log Z(t)\sim a/t,\qquad
+  \mathbb E_t D\sim a/t^2,\qquad
+  \operatorname{Var}_t(D)\sim 2a/t^3 .
+ \]
+ 因为每项非负，\(c(n)e^{-tn}\le Z(t)\)。由此得到的上界
+ \(\log c(n)\le tn+\log Z(t)\) 的主要部分是 \(tn+a/t\)。在 \(t=\sqrt{a/n}\) 时两项相等，所以
+ \[
+  \limsup_{n\to\infty}\frac{\log c(n)}{\sqrt n}\le 2\sqrt a .
+ \]
+
+ 要得到下界，先注意 \(c(l)\le c(l+1)\)。对非空分拆，把最大部件增大一，得到的分拆有唯一的最大部件，因此可以倒回去。若原来部件互异，操作后仍然互异。空分拆则送到 \(1\)。这就给出了两种情形所需的单射。
+
+ 为了让集中区间内的每个系数都不超过 \(c(n)\)，这一次把均值移到 \(n\) 的左侧。固定 \(0<\delta<1/2\)，令
+ \[
+  t_n=\sqrt{\frac{a}{(1-\delta)n}},\qquad
+  I_n=[(1-2\delta)n,n].
+ \]
+ 此时 \(\mathbb E_{t_n}D=(1-\delta)n+o(n)\)，而方差为 \(O(n^{3/2})\)。对充分大的 \(n\)，若 \(D\notin I_n\)，则 \(|D-\mathbb E_{t_n}D|\ge\delta n/2\)。在求方差的和中只保留这些项，得
+ \[
+  \Pr_{t_n}(D\notin I_n)
+  \le\frac{4\operatorname{Var}_{t_n}(D)}{\delta^2n^2}
+  =O_\delta(n^{-1/2}).
+ \]
+ 因此至少一半的概率已落在 \(I_n\) 中。里面至多有 \(n+1\) 个整数，每个整数 \(l\) 满足 \(c(l)\le c(n)\)，同时 \(e^{-t_nl}\le e^{-t_n(1-2\delta)n}\)。于是
+ \[
+  \frac12 Z(t_n)
+  \le\sum_{l\in I_n\cap\mathbb Z}c(l)e^{-t_nl}
+  \le(n+1)c(n)e^{-t_n(1-2\delta)n}.
+ \]
+ 取对数并除以 \(\sqrt n\)，因 \(\log(2n+2)/\sqrt n\to0\)，得到
+ \[
+  \liminf_{n\to\infty}\frac{\log c(n)}{\sqrt n}
+  \ge\sqrt{a(1-\delta)}+(1-2\delta)\sqrt{\frac a{1-\delta}} .
+ \]
+ 让 \(\delta\downarrow0\) 后，下界也为 \(2\sqrt a\)。代入两个 \(a\) 即得结论。
+\end{proof}
+
+两种模型的平均能量之比和状态数对数之比有不同的极限。前者在同一高温下比较，费米模型与玻色模型之比趋于 \(1/2\)。后者在同一高能级比较，极限为 \(1/\sqrt2\)。从证明中的 \(tn+a/t\) 可以看出，使上界主项最小的温度随 \(a\) 一同改变，最后出现在指数中的是 \(\sqrt a\)。
+
+\ProseParagraphBreak
+
+若还要求状态数本身的渐近等价式，\cref{n2:thm:2705:asymptotic}给出了玻色情形中指数前的因子 \(1/(4\sqrt3\,n)\)。只用上面的区间估计无法算出这个因子，因为 \(\log n\) 在除以 \(\sqrt n\) 后消失。费米情形的精细计算见\cref{n2:ex:2705:distinct}。

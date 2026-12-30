@@ -1,6 +1,6 @@
 % !TeX root = ../../Book1.tex
 % 纲要标题：### 23.3 属内的等距类与表示数
-% 纲要位置：数论计划纲要.md，第 1134 行。
+% 纲要位置：数论计划纲要.md，第 1132 行。
 
 \section{属内的等距类与表示数}
 \label{n1:sec:2303}
@@ -11,7 +11,7 @@
 
 若型在实处不定且维数至少为三，一个适当旋量属只含一个适当类。要证明这一点，可以把各处旋量范数都平凡的有限 adèle 保定向等距提升到自旋群，再用有理自旋元同时逼近各处的提升。对正定整值二次格，同属各类的整数表示数可能不同。秩至少为五时，可以用实处和各素数处的表示密度计算这些表示数的加权平均。
 
-% 纲要位置：数论计划纲要.md，第 1136 行。
+% 纲要位置：数论计划纲要.md，第 1134 行。
 \subsection{自旋群对整格的作用}
 \label{n1:subsec:2303:01}
 
@@ -53,7 +53,7 @@
 	在 \(F=\mathbb Q_p\) 时，\(\mathrm{SL}_2(\mathbb Z_p)\) 的共轭保持迹零整矩阵格。反过来，若 \(A\in\mathrm{SL}_2(\mathbb Q_p)\) 的共轭保持这个格，用 Smith 标准形写 \(A=U_1\operatorname{diag}(p^a,p^{-a})U_2\)，其中 \(U_1,U_2\in\mathrm{GL}_2(\mathbb Z_p)\)。它们的共轭都保持这个格，故中间的对角阵也须如此。它将 \(E_{12},E_{21}\) 分别乘以 \(p^{2a},p^{-2a}\)，迫使 \(a=0\)。所以在这个同构下，\(\widetilde K_p\) 恰好对应 \(\mathrm{SL}_2(\mathbb Z_p)\)。
 \end{example}
 
-% 纲要位置：数论计划纲要.md，第 1137 行。
+% 纲要位置：数论计划纲要.md，第 1135 行。
 \subsection{自旋群的强逼近}
 \label{n1:subsec:2303:02}
 
@@ -82,7 +82,7 @@
 	令 \(V=L\otimes\mathbb Q\)，记 \(\widetilde K=\prod_p\widetilde K_p\)。由~\eqref{n1:eq:spin-cover-finite-adeles}，任一同适当旋量属的 \(M\) 均可写成 \(M=L(\gamma\rho_f(t))\)，其中 \(\gamma\in\mathrm{SO}(V)(\mathbb Q)\)，\(t\in\operatorname{Spin}(V)(\mathbb A_f)\)。实不定型各向同性。\cref{n1:thm:spin-strong-approximation}用于 \(S=\{\infty\}\)，给出 \(s\in\operatorname{Spin}(V)(\mathbb Q)\cap t\widetilde K\)。写 \(s=tk\)，其中 \(k\in\widetilde K\)。因 \(\rho_f(k)\) 在每个素数处保持 \(L_p\)，\(\rho_{\mathbb Q}(s)\) 与 \(\rho_f(t)\) 把 \(L\) 送到同一个格，故 \(M=\gamma\rho_{\mathbb Q}(s)L\)。右边的等距有理且保定向，限制在 \(L\) 上即给出所求整等距。
 \end{proof}
 
-% 纲要位置：数论计划纲要.md，第 1138 行。
+% 纲要位置：数论计划纲要.md，第 1136 行。
 \subsection{属的质量}
 \label{n1:subsec:2303:03}
 
@@ -116,7 +116,7 @@
 	对标准五平方格 \(L=\mathbb Z^5\)，长度为一的向量是五个坐标基向量及其负向量。整正交矩阵的列两两正交，故每个整自同构都是带符号的坐标置换。于是 \(a=2^5\cdot5!\)，而固定第一个基向量的子群有 \(2^4\cdot4!\) 个元素。十个单位向量在同一轨道上，确有 \(r_L(1)/a=10/(2^5\cdot5!)=1/(2^4\cdot4!)\)。
 \end{example}
 
-% 纲要位置：数论计划纲要.md，第 1139 行。
+% 纲要位置：数论计划纲要.md，第 1137 行。
 \subsection{Siegel 的平均表示数公式}
 \label{n1:subsec:2303:04}
 
@@ -185,5 +185,143 @@
 		N_3(1,L)=\binom51 2+\binom54 2^4=90,\qquad
 		\beta_3(1,L)=\frac{90}{3^4}=\frac{10}{9}.
 	\]
-	每个解都有一个非零坐标，\cref{n1:prop:regular-local-density}中的提升公式适用。此例 \(A=I_5\)，由 \(\Gamma(5/2)=3\sqrt\pi/4\) 得 \(\beta_\infty(1,L)=4\pi^2/3\)。将两因子与其余素数的密度相乘，所得是属平均 theta 级数的第一个正次数系数。若已知属中只有一个类，平均值就等于该格的表示数。章末两道选做题将证明五平方格具有这个性质，并算出上面的乘积等于 \(10\)。一般要恢复 \(r_L(m)\)，还需知道差 \(\Theta_L-\Theta_{\mathrm{gen}(L)}\) 的第 \(m\) 个系数。
+	每个解都有一个非零坐标，\cref{n1:prop:regular-local-density}中的提升公式适用。此例 \(A=I_5\)，由 \(\Gamma(5/2)=3\sqrt\pi/4\) 得 \(\beta_\infty(1,L)=4\pi^2/3\)。将两因子与其余素数的密度相乘，所得是属平均 theta 级数的第一个正次数系数。若已知属中只有一个类，平均值就等于该格的表示数。\cref{n1:ex:small-rank-unimodular-lattices}将证明五平方格具有这个性质，\cref{n1:ex:five-squares-euler-product}将算出上面的乘积等于 \(10\)。一般要恢复 \(r_L(m)\)，还需知道差 \(\Theta_L-\Theta_{\mathrm{gen}(L)}\) 的第 \(m\) 个系数。
 \end{example}
+
+% 纲要位置：数论计划纲要.md，第 1138 行。
+\subsection{格的能级与配分函数}
+\label{n1:subsec:2303:05}
+
+在五平方格上，\(Q(x)=1\) 有十个解。如果用 \(Q(x)\) 表示能量的大小，观察到同一能量时，就有十种可能的状态。现在设温度已知，怎样由表示数计算各个能量出现的概率？
+
+\ProseParagraphBreak
+
+给定秩为 \(n\ge1\) 的正定整值二次格 \((L,Q)\)。把每个格点 \(x\in L\) 看作一个微观状态，选定能量单位 \(\epsilon>0\)，规定
+\[
+	E(x)=\epsilon Q(x).
+\]
+能量的所有可能取值组成这个模型的\term[nengpu]{能谱}[energy spectrum]。当 \(r_L(m)>0\) 时，\(\epsilon m\) 是一个能级，其重数为 \(r_L(m)\)。例如 \(L=\mathbb Z^n\)、\(Q(x)=\sum_jx_j^2\) 时，能量为零的状态只有一个，最低的正能级有 \(2n\) 个状态。上述平方和模型还可由周期函数得到。在每个坐标周期均为 \(2\pi\) 的环面上，算子 \(-\epsilon\sum_j\partial_{\theta_j}^2\) 作用于 Fourier 模式 \(e^{i x\cdot\theta}\)，恰好乘以 \(\epsilon |x|^2\)。
+
+\begin{definition}\label{n1:def:lattice-gibbs}
+	设格与能量单位固定，系统同一个保持恒温的外部热库达到热平衡。给定绝对温度 \(T>0\)，记 \(\beta=1/(k_{\mathrm B}T)\)，其中 \(k_{\mathrm B}>0\) 为 Boltzmann 常数\footnote{玻尔兹曼（Ludwig Eduard Boltzmann，1844--1906），奥地利物理学家，研究气体动理论与统计力学。}，用来把温度换算为能量。规定状态 \(x\) 的概率与 \(e^{-\beta E(x)}\) 成正比，这样的概率模型称为\term[zhengzexizong]{正则系综}[canonical ensemble]。归一化所用的和
+	\begin{equation}\label{n1:eq:lattice-partition}
+		Z_L(\beta)=\sum_{x\in L}e^{-\beta E(x)}
+		=\sum_{m\ge0}r_L(m)e^{-\beta\epsilon m}
+		=\Theta_L\left(\frac{i\beta\epsilon}{2\pi}\right)
+	\end{equation}
+	称为\term[peifenhanshu]{配分函数}[partition function]。
+\end{definition}
+
+指数权重是模型的物理假设。此后便可以用本节的级数研究这个分布。由正定性知 \(1\le Z_L(\beta)<\infty\)，于是
+\[
+	\Pr_\beta(x)=\frac{e^{-\beta E(x)}}{Z_L(\beta)},\qquad
+	\Pr_\beta(E=\epsilon m)=\frac{r_L(m)e^{-\beta\epsilon m}}{Z_L(\beta)} .
+\]
+例如在五平方格上，第一正能级与零能级的概率之比是 \(10e^{-\beta\epsilon}\)。若 \(\beta\epsilon<\log 10\)，虽然每个单位向量出现的概率都小于零向量出现的概率，十个合在一起的概率却更大。
+
+\begin{proposition}\label{n1:prop:lattice-fluctuation}
+	以 \(U_L\) 表示能量的期望，以 \(\operatorname{Var}_\beta(E)\) 表示能量偏离期望的平方的期望。则
+	\begin{equation}\label{n1:eq:lattice-fluctuation}
+		U_L=-(\log Z_L)',\qquad
+		\operatorname{Var}_\beta(E)=(\log Z_L)'',\qquad
+		\frac{\mathrm dU_L}{\mathrm dT}
+		=\frac{\operatorname{Var}_\beta(E)}{k_{\mathrm B}T^2}>0 .
+	\end{equation}
+	前两个公式中的撇号表示对 \(\beta\) 求导。
+\end{proposition}
+\begin{proof}
+	固定 \(\beta_0>0\)。当 \(\beta\ge\beta_0\) 时，对 \(j=0,1,2\)，有
+	\[
+		E(x)^je^{-\beta E(x)}
+		\le C_j e^{-\beta_0E(x)/2},\qquad
+		C_j=\sup_{t\ge0}t^je^{-\beta_0t/2}<\infty .
+	\]
+	右端求和收敛，故可以逐项求导两次。第一次求导给出 \(-Z_L'/Z_L=U_L\)，第二次给出 \(Z_L''/Z_L\) 为 \(E^2\) 的期望。因此
+	\[
+		(\log Z_L)''=\frac{Z_L''}{Z_L}
+		-\left(\frac{Z_L'}{Z_L}\right)^2
+		=\sum_{x\in L}(E(x)-U_L)^2\Pr_\beta(x).
+	\]
+	零向量和任一非零向量能量不同，概率都为正，故方差严格为正。再用 \(\mathrm d\beta/\mathrm dT=-1/(k_{\mathrm B}T^2)\) 即得末式。
+\end{proof}
+
+在这个模型中，\(\mathrm dU_L/\mathrm dT\) 称为\term[rerong]{热容}[heat capacity]。因而同一个 theta 级数既给出能级的重数，又通过对数导数给出平均能量和能量涨落。若把 \(L\) 换成同属的另一个格，应先换用那个格自己的表示数。属平均公式给出的是配分函数的加权平均，对平均值取对数导数一般得不到用原权重平均的能量。事实上，记各类配分函数和平均能量为 \(Z_j,U_j\)，固定权重为 \(w_j\)，则
+\[
+	\overline Z=\sum_j w_jZ_j,\qquad
+	-\frac{\mathrm d}{\mathrm d\beta}\log\overline Z
+	=\sum_j\frac{w_jZ_j}{\overline Z}\,U_j .
+\]
+这些权重一般随温度而变。若属中只有一个类，或各类的 theta 级数相同，权重就保持不变。
+
+% 纲要位置：数论计划纲要.md，第 1139 行。
+\subsection{Poisson 求和与高低温展开}
+\label{n1:subsec:2303:06}
+
+温度很低时，式~\eqref{n1:eq:lattice-partition}中能量越高的项衰减越快。温度很高时，许多项都接近一，按能量从小到大累加便很慢。为了找到此时的主要贡献，选定 \(L\) 的一组整基，写 \(Q(x)=x^{\mathsf T}Ax\)，其中 \(A\) 为实对称正定矩阵。暂记
+\[
+	t=\beta\epsilon,\qquad S_A(t)=\sum_{x\in\mathbb Z^n}e^{-t x^{\mathsf T}Ax}.
+\]
+于是 \(Z_L(\beta)=S_A(t)\)。以下也对一般实对称正定矩阵使用 \(S_A\)，以便换到逆矩阵。
+
+\begin{proposition}\label{n1:prop:thermal-poisson}
+	对 \(t>0\)，有
+	\begin{equation}\label{n1:eq:thermal-poisson}
+		S_A(t)=\frac{(\pi/t)^{n/2}}{\sqrt{\det A}}\,
+		S_{A^{-1}}\left(\frac{\pi^2}{t}\right).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	用\subsecref{n1:subsec:1805:02}中展开周期高斯和的方法。令 \(f(y)=e^{-ty^{\mathsf T}Ay}\)。将它沿整数格平移后求和，得到周期函数
+	\(P(y)=\sum_{x\in\mathbb Z^n}f(y+x)\)。当 \(y\) 留在单位立方体内时，充分大的 \(|x|\) 满足 \(|y+x|\ge |x|/2\)，故级数绝对且一致收敛。对 \(h\in\mathbb Z^n\)，因 \(h\cdot x\) 为整数，各立方体上的积分拼成
+	\[
+		\int_{[0,1]^n}P(y)e^{-2\pi i h\cdot y}\,\mathrm dy
+		=\int_{\mathbb R^n} f(y)e^{-2\pi i h\cdot y}\,\mathrm dy .
+	\]
+	令 \(v=\sqrt{t/\pi}\,A^{1/2}y\)。这时体积元与相位分别变为
+	\[
+		\mathrm dy=\frac{(\pi/t)^{n/2}}{\sqrt{\det A}}\,\mathrm dv,\qquad
+		h\cdot y=\bigl(\sqrt{\pi/t}\,A^{-1/2}h\bigr)\cdot v.
+	\]
+	由 \(e^{-\pi|v|^2}\) 的 Fourier 变换仍是它自身，上式等于
+	\[
+		\frac{(\pi/t)^{n/2}}{\sqrt{\det A}}
+		\exp\left(-\frac{\pi^2}{t}h^{\mathsf T}A^{-1}h\right).
+	\]
+	这些系数也绝对可和，所得 Fourier 级数一致收敛，由唯一性其和为 \(P\)。在 \(y=0\) 处求值即得结论。
+\end{proof}
+
+这就是高斯函数的\term[Poissonqiuhe]{Poisson 求和公式}[Poisson summation formula]\footnote{泊松（Siméon Denis Poisson，1781--1840），法国数学家，研究数学物理和概率论。}。以 \(x^{\mathsf T}Ay\) 为内积，线性泛函 \(x\mapsto h^{\mathsf T}x\) 的代表向量为 \(A^{-1}h\)，其长度平方为 \(h^{\mathsf T}A^{-1}h\)。这解释了对偶一侧为什么出现逆矩阵。若改用二次型的极化形式 \(b_Q\)，内积会多一个因子二，不能把这两种约定中的对偶长度混用。
+
+\ProseParagraphBreak
+
+下文的撇号表示对 \(S_A\) 的自变量求导，因而 \(U_L/\epsilon=-S_A'(t)/S_A(t)\)。记 \(a\) 为 \(Q\) 的最小正值，\(d=r_L(a)\)，\(b>a\) 为下一个不同的正值。正定性保证每个有界区间中只有有限个格点型值。当 \(t\to\infty\) 时，
+\[
+	S_A(t)=1+d e^{-at}+O(e^{-bt}),\qquad
+	-S_A'(t)=ad e^{-at}+O(e^{-bt}).
+\]
+例如第二式中，从 \(Q(x)\ge b\) 的部分提出 \(e^{-bt}\)，在 \(t\ge1\) 时余和满足
+\(e^b\sum_x Q(x)e^{-Q(x)}<\infty\)。所以低温下
+\begin{equation}\label{n1:eq:low-temperature}
+	U_L=\epsilon\, ad e^{-at}
+	+O\left(\epsilon e^{-\min(b,2a)t}\right).
+\end{equation}
+这里 \(2a\) 来自除以 \(S_A(t)\) 时分母首个修正项与分子相乘。对五平方格，\(a=1,d=10,b=2\)，主项为 \(10\epsilon e^{-\beta\epsilon}\)。
+
+\ProseParagraphBreak
+
+现在让 \(t\downarrow0\)。记 \(a^\vee\) 为 \(h^{\mathsf T}A^{-1}h\) 在非零整数向量上的最小值，\(s=\pi^2/t\)。对式~\eqref{n1:eq:thermal-poisson}直接取对数导数，得到精确公式
+\[
+	\frac{U_L}{\epsilon}
+	=\frac{n}{2t}+\frac{\pi^2}{t^2}
+	\frac{S_{A^{-1}}'(s)}{S_{A^{-1}}(s)} .
+\]
+由于 \(s\to\infty\)，可把刚才估计低温尾和的办法用于右端。于是
+\begin{equation}\label{n1:eq:high-temperature}
+	\begin{aligned}
+		Z_L(\beta)&=\frac{(\pi/t)^{n/2}}{\sqrt{\det A}}
+		\left(1+O(e^{-\pi^2 a^\vee/t})\right),\\
+		U_L&=\frac n2 k_{\mathrm B}T
+		+O\left(\epsilon t^{-2}e^{-\pi^2 a^\vee/t}\right).
+	\end{aligned}
+\end{equation}
+平均能量的主项中已经没有 \(\det A\)，因为它在取对数后成为与温度无关的常数。按 \(n\) 个二次方向平均，有 \(U_L/n-k_{\mathrm B}T/2\to0\)。在任意有限的正温度下，对偶和的导数严格为负，所以总平均能量仍严格小于这一主项。

@@ -6,7 +6,7 @@
 \BookChapterNumber{n1:ch:23}
 
 \begin{chapterabstract}
-	一个整系数二次型在每个 \(\mathbb Z_p\) 上都能表示某个整数，在 \(\mathbb Z\) 上却未必能表示它。本章先用对偶格和判别式模研究整格，再把各处选定的局部格拼成整体格。整等距、同属和同旋量属给出不同的分类。对秩至少为五的正定整值二次格，Siegel 公式用各处的表示密度求出属内各等距类的加权平均表示数。判别式为 \(-23\) 的二元型说明同属的格可以有不同的表示数，五个平方之和则给出从密度求表示数的算例。
+	一个整系数二次型在每个 \(\mathbb Z_p\) 上都能表示某个整数，在 \(\mathbb Z\) 上却未必能表示它。本章先用对偶格和判别式模研究整格，再把各处选定的局部格拼成整体格。整等距、同属和同旋量属给出不同的分类。对秩至少为五的正定整值二次格，Siegel 公式用各处的表示密度求出属内各等距类的加权平均表示数。判别式为 \(-23\) 的二元型说明同属的格可以有不同的表示数，五个平方之和则给出从密度求表示数的算例。把格点按能量分组后，同一个表示数问题还给出离散能谱的重数。
 \end{chapterabstract}
 
 \begin{learninggoals}
@@ -15,6 +15,7 @@
 		\item 用有限 adèle 正交群的双陪集描述属内的类，用反射计算旋量范数。
 		\item 在虚二次域的范数格上区分适当类、适当旋量属与适当属。说明实不定且秩至少为三时强逼近怎样把适当旋量属归结为适当类。
 		\item 由素数幂模数下的解数求表示密度，按自同构群的阶计算正定属的平均表示数。
+		\item 从格的 theta 级数求平均能量和涨落，用 Poisson 求和比较高低温下的主项。
 	\end{itemize}
 \end{learninggoals}
 
@@ -34,7 +35,7 @@
 
 \ProseParagraphBreak
 
-对每个整数 \(m\)，局部整等距还给出两个同余方程 \(q_i(x,y)\equiv m\pmod{p^k}\) 的解集之间的双射。因此即使知道所有素数幂下的解数，也未必能恢复单个格的整数表示数。对于秩至少为五的正定整值二次格，\secref{n1:sec:2303}将各素数处的同余解数与实处的表示密度结合起来，计算属内各类的加权平均表示数。若一个属恰好只有一个整等距类，平均就等于该格自己的表示数。章末两道选做题用五平方格说明这一点。
+对每个整数 \(m\)，局部整等距还给出两个同余方程 \(q_i(x,y)\equiv m\pmod{p^k}\) 的解集之间的双射。因此即使知道所有素数幂下的解数，也未必能恢复单个格的整数表示数。对于秩至少为五的正定整值二次格，\secref{n1:sec:2303}将各素数处的同余解数与实处的表示密度结合起来，计算属内各类的加权平均表示数。若一个属恰好只有一个整等距类，平均就等于该格自己的表示数。\cref{n1:ex:small-rank-unimodular-lattices,n1:ex:five-squares-euler-product}用五平方格说明这一点。
 
 \input{Part06/Chapter23/Section2301}
 \input{Part06/Chapter23/Section2302}
@@ -50,6 +51,10 @@
 	\ProseParagraphBreak
 
 	在正定情形，取自同构群阶的倒数作权重，可以把同一属中各整等距类代表的表示数求平均。判别式为 \(-23\) 的例子里，两个普通类对 \(1\) 的表示数分别为 \(2,0\)，自同构群的阶分别为 \(4,2\)（见\cref{n1:ex:minus-twentythree-weighted-count}）。因此平均表示数为 \((2/4+0/2)/(1/4+1/2)=2/3\)。本章给出的 Siegel 公式适用于秩至少为五的正定整值二次格，将这种平均表示数写成实处的密度与各素数处同余密度的乘积。
+
+	\ProseParagraphBreak
+
+	若规定 \(E(x)=\epsilon Q(x)\)，在正虚轴上取 theta 级数就得到配分函数。低温下，平均能量的主项由最短非零向量的长度与个数决定。高温下，Poisson 求和把计算化为对偶格上的低温展开，零频项给出平均能量的主项 \(nk_{\mathrm B}T/2\)。
 \end{chaptersummary}
 
 \BookExercises
@@ -203,4 +208,35 @@
 		=\frac{12}{\pi^2}.
 	\]
 	由\cref{n1:ex:small-rank-unimodular-lattices}，五平方和的普通属只有一个类，所以属的加权平均就是本格的表示数。所求次数为 \((4\pi^2/3)(5/8)(12/\pi^2)=10\)。直接计数时，五个整数平方之和为 \(1\) 要求恰有一个坐标为 \(\pm1\)，所得十个向量为 \(\pm e_i\)（\(1\le i\le5\)）。
+\end{solution}
+
+% 页末空间不足时，先换页再生成题头的超链接锚点。
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<4\baselineskip\newpage\fi
+\begin{optionalexercise}\label{n1:ex:binary-lattice-temperature}
+	取章首的 \(q_1=x^2+xy+6y^2\) 和 \(q_2=2x^2+xy+3y^2\)，在同一个能量单位 \(\epsilon\) 下分别以 \(U_1,U_2\) 记相应的平均能量。求 \(T\downarrow0\) 时 \(U_1/U_2\) 的等价无穷大，并比较 \(T\to\infty\) 时两个配分函数的主项。
+\end{optionalexercise}
+\begin{solution}
+	配方得
+	\[
+		q_1=(x+y/2)^2+23y^2/4,\qquad
+		q_2=2(x+y/4)^2+23y^2/8 .
+	\]
+	当 \(y\ne0\) 时，两式分别严格大于 \(1\) 和 \(2\)。当 \(y=0\) 时，最小正值分别为 \(1\) 和 \(2\)，都只在 \(x=\pm1\) 处取得。记 \(t=\epsilon/(k_{\mathrm B}T)\)，由式~\eqref{n1:eq:low-temperature}，
+	\[
+		U_1\sim 2\epsilon e^{-t},\qquad
+		U_2\sim 4\epsilon e^{-2t},\qquad U_1/U_2\sim e^t/2 .
+	\]
+	两型的对称矩阵的行列式都是 \(23/4\)，故由式~\eqref{n1:eq:high-temperature}，高温时两个配分函数都与 \(2\pi/(\sqrt{23}\,t)\) 等价。低温主项读出各格最短向量的长度和个数，高温主项只用到维数与余体积。
+\end{solution}
+
+\begin{optionalexercise}\label{n1:ex:lattice-temperature-inversion}
+	对标准 \(n\) 平方格，令 \(s=\pi^2/t\)，记 \(u(t)=-S_{I_n}'(t)/S_{I_n}(t)\)。求 \(tu(t)+su(s)\)，并在 \(k_{\mathrm B}T=\epsilon/\pi\) 时求平均能量。
+\end{optionalexercise}
+\begin{solution}
+	标准矩阵等于其逆，故 \(S_{I_n}(t)=(\pi/t)^{n/2}S_{I_n}(s)\)。取对数并对 \(t\) 求导，用 \(\mathrm ds/\mathrm dt=-s/t\)，得
+	\[
+		-u(t)=-\frac{n}{2t}+\frac{s}{t}u(s),\qquad
+		tu(t)+su(s)=\frac n2 .
+	\]
+	题设温度恰使 \(t=s=\pi\)，于是 \(U_L=\epsilon u(\pi)=n\epsilon/(4\pi)\)。在这个温度，平均能量正好是高温主项 \(nk_{\mathrm B}T/2\) 的一半。
 \end{solution}

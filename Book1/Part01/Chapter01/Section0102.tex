@@ -213,12 +213,12 @@
 
 \ProseParagraphBreak
 
-Erdős 问题第 728 号的解答给出了这样的三元组\footnote{保罗·埃尔德什（Paul Erdős，1913--1996），匈牙利数学家，研究数论和组合数学。}。按 Sothanaphan 的整理稿\cite[第 2 页，定理~1]{Sothanaphan-FactorialGap}，任给实数 \(0<C_1<C_2\) 和 \(0<\varepsilon<1/2\)，有无穷多组正整数 \(a,b,n\) 同时满足
+Erdős 问题第 728 号涉及下列问题\footnote{保罗·埃尔德什（Paul Erdős，1913--1996），匈牙利数学家，研究数论和组合数学。}。任给实数 \(0<C_1<C_2\) 和 \(0<\varepsilon<1/2\)，是否有无穷多组正整数 \(a,b,n\) 同时满足
 \[
 	\begin{gathered}
 		\varepsilon n\le a,b\le(1-\varepsilon)n,\quad
 		C_1\log n<a+b-n<C_2\log n,\\
-		a!\,b!\mid n!\,(a+b-n)!.
+		a!\,b!\mid n!\,(a+b-n)!?
 	\end{gathered}
 \]
-例如先取 \(\varepsilon=1/4\)、\(C_1=1\)、\(C_2=2\)。此后即使要求 \(n\) 大于事先指定的数，仍能找到一组解，因为对每个固定的 \(n\)，允许的 \(a,b\) 只有有限多种。若反过来先指定 \(n\)，定理就没有保证一定能找到 \(a,b\)。整理稿说明，Kevin Barreto 操作 GPT-5.2 Pro 与 Aristotle 得到了 Lean 形式的证明，Nat Sothanaphan 将它整理成通常的数学证明。
+例如先取 \(\varepsilon=1/4\)、\(C_1=1\)、\(C_2=2\)。若答案是肯定的，就能使 \(n\) 超过事先指定的任意界，因为对每个固定的 \(n\)，允许的 \(a,b\) 只有有限多种。这与要求对每个充分大的 \(n\) 都找到 \(a,b\) 有何区别？后一个要求连一个例外的无穷子列都不允许。2026 年，Kevin Barreto 借助 GPT-5.2 Pro 和 Harmonic 的 Aristotle 得到了一份 Lean 证明稿，Nat Sothanaphan 又将它整理成通常的数学论证。上面的逐素数检验只处理给定的三元组，无穷性问题留在本节之外。

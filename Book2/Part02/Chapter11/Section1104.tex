@@ -172,31 +172,31 @@ Frantzikinakis 与 Host 证明了一个有附加假设的对数版本。若系�
 \subsection{普通二点相关}
 \label{n2:subsec:1104:05}
 
-以 \(n,n+1\) 为例，普通二点相关给区间尾部 \((X/2,X]\) 约一半的总权重，对数平均只给它约 \((\log 2)/\log X\) 的总权重。两份 2026 年的预印本给出了普通平均的定量估计。一份估计 Liouville 函数在固定的一对仿射式上的相关，另一份估计相邻整数上的 Möbius 相关。
+以 \(n,n+1\) 为例，普通二点相关给区间尾部 \((X/2,X]\) 约一半的总权重，对数平均只给它约 \((\log 2)/\log X\) 的总权重。2026 年，OpenAI 公布了关于 Liouville 函数在一对仿射式上相关的证明稿，Lichtman 也提出了相邻整数上 Möbius 相关的估计。下面把普通平均的估计作为假设，看它们各自能回答怎样的计数问题。
 
 \ProseParagraphBreak
 
-OpenAI 的预印本断言，存在绝对常数 \(c>0\)，对任意固定的整数 \(a_1,a_2\ge1,\ b_1,b_2\ge0\)，若 \(a_1b_2-a_2b_1\ne0\)，则对 \(X\ge3\) 有
+先假设，存在绝对常数 \(c>0\)，对任意固定的整数 \(a_1,a_2\ge1,\ b_1,b_2\ge0\)，若 \(a_1b_2-a_2b_1\ne0\)，则对 \(X\ge3\) 有
 \begin{equation}\label{n2:eq:ordinary-binary-liouville}
  \left|\sum_{n\le X}\lambda(a_1n+b_1)\lambda(a_2n+b_2)\right|
  \ll_{a_1,a_2,b_1,b_2}\frac X{(\log X)^c}.
 \end{equation}
-见\cite[定理~1.1，第~3~页]{OpenAI-OrdinaryTwoPoint}。固定正整数 \(h\)，取 \(a_1=a_2=1,\ b_1=0,\ b_2=h\)，令 \(X=N\) 并将上式除以 \(N\)，便有 \(C_\lambda(N;0,h)\to0\)。由\cref{n2:exm:two-signs-liouville}，四种符号对各占自然密度 \(1/4\)。行列式条件也有具体含义。若取多项式 \(n,2n\)，则每一项 \(\lambda(n)\lambda(2n)=\lambda(2)=-1\)。此外，式\eqref{n2:eq:ordinary-binary-liouville}的隐常数可以依赖于这对多项式，且原文未保证其有效性。若要让移位 \(h\) 随 \(X\) 变化，还须控制常数对 \(h\) 的依赖。
+在这个假设下，固定正整数 \(h\)，取 \(a_1=a_2=1,\ b_1=0,\ b_2=h\)，令 \(X=N\) 并将上式除以 \(N\)，便有 \(C_\lambda(N;0,h)\to0\)。由\cref{n2:exm:two-signs-liouville}，四种符号对各占自然密度 \(1/4\)。行列式条件也有具体含义。若取多项式 \(n,2n\)，则每一项 \(\lambda(n)\lambda(2n)=\lambda(2)=-1\)。此外，式\eqref{n2:eq:ordinary-binary-liouville}的隐常数可以依赖于这对多项式。若要让移位 \(h\) 随 \(X\) 变化，还须控制常数对 \(h\) 的依赖。
 
 \ProseParagraphBreak
 
-一般乘法函数的二点相关也可以用前文的素数距离来研究。设 \(f_1,f_2\) 为绝对值不超过 \(1\) 的复值乘法函数。若其中至少一个函数 \(f\) 对每个固定的 Dirichlet 特征 \(\chi\) 都满足
+更一般地，能否用前文的素数距离给出相关趋于零的充分条件？设 \(f_1,f_2\) 为绝对值不超过 \(1\) 的复值乘法函数。若其中至少一个函数 \(f\) 对每个固定的 Dirichlet 特征 \(\chi\) 都满足
 \[
  \inf_{|t|\le N}\ \sum_{p\le N}\frac{1-\Re(f(p)\overline{\chi(p)}p^{-it})}{p}
  \longrightarrow\infty\qquad(N\to\infty),
 \]
-则对固定的两个不同的非负整数移位 \(h_1,h_2\)，有 \(N^{-1}\sum_{n\le N}f_1(n+h_1)f_2(n+h_2)\to0\)，见\cite[式~(1.2)、定理~1.2，第~4~页]{OpenAI-OrdinaryTwoPoint}。对每个固定的 \(\chi\)，即使每次都在 \(|t|\le N\) 内重新挑选使 \(\chi(n)n^{it}\) 最接近 \(f\) 的频率，距离仍须趋于无穷。这里检验的频率范围远大于\cref{n2:thm:halasz-mean}中 \(T\le\log N\) 的范围。
+那么对固定的两个不同的非负整数移位 \(h_1,h_2\)，是否有 \(N^{-1}\sum_{n\le N}f_1(n+h_1)f_2(n+h_2)\to0\)？对每个固定的 \(\chi\)，即使每次都在 \(|t|\le N\) 内重新挑选使 \(\chi(n)n^{it}\) 最接近 \(f\) 的频率，距离仍须趋于无穷。这里检验的频率范围远大于\cref{n2:thm:halasz-mean}中 \(T\le\log N\) 的范围。
 
 \ProseParagraphBreak
 
-对相邻的 Möbius 值，Lichtman 的预印本给出，对每个固定的 \(0<\varepsilon<1\)，
+对相邻的 Möbius 值，我们考察另一个假设，对每个固定的 \(0<\varepsilon<1\)，
 \begin{equation}\label{n2:eq:ordinary-binary-moebius}
  \left|\sum_{n\le X}\mu(n)\mu(n+1)\right|
- \ll_\varepsilon \frac X{(\log X)^{1-\varepsilon}}\qquad (X\ge3),
+ \ll_\varepsilon \frac X{(\log X)^{1-\varepsilon}}\qquad (X\ge3).
 \end{equation}
-见\cite[定理~1.1，式~(1.4)]{Lichtman-BinaryChowla}。乘积只有在两个相邻整数都无平方时才可能非零，故这个估计说的是两者同号与异号的计数之差。与之相比，\(\lambda(n)\lambda(n+1)\) 的和计入了所有相邻整数对。本小节所引的两项定量估计都处理固定的两个线性多项式，未给出三个或更多互异移位的一般普通平均，见同文第~1~节。
+这一假设能控制哪些整数对？乘积只有在两个相邻整数都无平方时才可能非零，故这个估计说的是两者同号与异号的计数之差。与之相比，\(\lambda(n)\lambda(n+1)\) 的和计入了所有相邻整数对。即使这两个估计都成立，要研究三个互异移位的符号分布，还得估计三项乘积的平均。
